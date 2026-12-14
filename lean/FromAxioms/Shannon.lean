@@ -22,6 +22,13 @@ natural logarithm, so Boltzmann's constant `k` carries the choice of units.
 * `shannon_perm`: a permutation of the outcomes leaves the entropy fixed.
 * `shannon_blockSum_le`: grouping the outcomes into blocks does not raise the
   entropy. The entropy of the block sums is at most the entropy of the list.
+* `vonNeumann`: the entropy `S = -k tr(ρ log ρ)` of a matrix. The logarithm is
+  the continuous functional calculus, and `Real.log 0 = 0`.
+* `vonNeumann_eq_shannon`: for a positive semidefinite matrix this is the
+  Shannon entropy of its eigenvalues.
+* `vonNeumann_unitary`: a unitary change leaves that entropy fixed.
+* `vonNeumann_blockSum_le`: grouping those eigenvalues into blocks does not
+  raise it. The entropy of the block sums is at most the von Neumann entropy.
 -/
 
 namespace FromAxioms.Shannon
@@ -376,5 +383,74 @@ theorem equal_levels_entropy (k : ℝ) (W : ℕ) (hW : 0 < W) :
   rw [hodds]
   simpa [Fintype.card_fin] using
     uniform_entropy (ι := Fin W) k (by simpa [Fintype.card_fin] using hW)
+
+/-- The von Neumann entropy `S = -k tr(ρ log ρ)`.
+
+`cfc Real.log ρ` is the continuous functional calculus. On a zero eigenvalue,
+`Real.log 0 = 0`, so that level adds nothing, as a missing outcome does in
+`shannon`. -/
+noncomputable def vonNeumann {n : Type*} [Fintype n] [DecidableEq n]
+    (k : ℝ) (ρ : Matrix n n ℂ) : ℝ :=
+  -k * ((ρ * cfc Real.log ρ).trace).re
+
+/-- The trace `tr(ρ log ρ)` is the sum of `λ log λ` over the eigenvalues. -/
+private theorem mul_log_trace_re {n : Type*} [Fintype n] [DecidableEq n]
+    {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef) :
+    ((ρ * cfc Real.log ρ).trace).re =
+      ∑ i, hρ.isHermitian.eigenvalues i * log (hρ.isHermitian.eigenvalues i) := by
+  let h := hρ.isHermitian
+  let U := h.eigenvectorUnitary
+  let eig := h.eigenvalues
+  have hlog : cfc Real.log ρ =
+      Unitary.conjStarAlgAut ℂ _ U (diagonal (RCLike.ofReal ∘ log ∘ eig)) := by
+    rw [h.cfc_eq Real.log]
+    unfold IsHermitian.cfc
+    rfl
+  have hspec : ρ =
+      Unitary.conjStarAlgAut ℂ _ U (diagonal (RCLike.ofReal ∘ eig)) :=
+    h.spectral_theorem
+  rw [hlog]
+  conv_lhs => rw [hspec]
+  rw [← map_mul, diagonal_mul_diagonal, Unitary.conjStarAlgAut_apply, trace_mul_cycle,
+    Unitary.coe_star_mul_self U, one_mul, trace_diagonal, Complex.re_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [Function.comp_apply]
+  rw [← RCLike.ofReal_mul]
+  rfl
+
+/-- **The von Neumann entropy is the Shannon entropy of the eigenvalues.** -/
+theorem vonNeumann_eq_shannon {n : Type*} [Fintype n] [DecidableEq n]
+    (k : ℝ) {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef) :
+    vonNeumann k ρ = shannon k hρ.isHermitian.eigenvalues := by
+  unfold vonNeumann shannon
+  rw [mul_log_trace_re hρ]
+
+/-- **A unitary change leaves the von Neumann entropy fixed.** -/
+theorem vonNeumann_unitary {n : Type*} [Fintype n] [DecidableEq n]
+    (k : ℝ) {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef)
+    (U : Matrix.unitaryGroup n ℂ) :
+    vonNeumann k ((U : Matrix n n ℂ) * ρ * star (U : Matrix n n ℂ)) =
+      vonNeumann k ρ := by
+  let σ : Matrix n n ℂ := (U : Matrix n n ℂ) * ρ * star (U : Matrix n n ℂ)
+  have hUnit : IsUnit (U : Matrix n n ℂ) := (Unitary.toUnits U).isUnit
+  have hσ : σ.PosSemidef := hUnit.posSemidef_star_right_conjugate_iff.mpr hρ
+  have hchar : σ.charpoly = ρ.charpoly := by
+    dsimp [σ]
+    rw [charpoly_mul_comm, ← mul_assoc, Unitary.coe_star_mul_self U, one_mul]
+  have hev :
+      hσ.isHermitian.eigenvalues = hρ.isHermitian.eigenvalues :=
+    (hσ.isHermitian.eigenvalues_eq_eigenvalues_iff hρ.isHermitian).mpr hchar
+  rw [vonNeumann_eq_shannon k hσ, vonNeumann_eq_shannon k hρ, hev]
+
+/-- **Grouping the eigenvalues into blocks does not raise the entropy.**
+The eigenvalues are the odds of the levels of `ρ`. The Shannon entropy of the
+block sums is at most the von Neumann entropy. `k` is positive. -/
+theorem vonNeumann_blockSum_le {n : Type*} [Fintype n] [DecidableEq n]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k : ℝ) (hk : 0 < k) {ρ : Matrix n n ℂ} (hρ : ρ.PosSemidef) (f : n → κ) :
+    shannon k (blockSum f hρ.isHermitian.eigenvalues) ≤ vonNeumann k ρ := by
+  rw [vonNeumann_eq_shannon k hρ]
+  exact shannon_blockSum_le k hk f hρ.isHermitian.eigenvalues
+    fun i => hρ.eigenvalues_nonneg i
 
 end FromAxioms.Shannon

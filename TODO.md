@@ -13,18 +13,20 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
 ## Resume here
 
 - The root imports 50 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,846
+  cited, and the module is not named on a box. The map index counts 1,850
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `shannon_perm` and `shannon_blockSum_le` as
-  the latest proofs.
+  mission. The side panel lists `vonNeumann_eq_shannon`, `vonNeumann_unitary`,
+  and `vonNeumann_blockSum_le` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with `S = -tr(ρ log ρ)`. A unitary change leaves `S` fixed, and a
-  coarser description does not raise `S`. The parts obey
-  `S(A) + S(B) ≥ S(AB)`. Continue down the unproved list.
+- RESUME with the convexity of the state set: mixing two preparations mixes
+  the odds, and an outcome probability is a straight line in the state. Then
+  `S(A) + S(B) ≥ S(AB)`. The formula `S = -k tr(ρ log ρ)`, unitary
+  invariance, and the eigenvalue block bound are proved. Continue down the
+  unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
@@ -58,6 +60,12 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   `shannon_perm`. Grouping the outcomes into blocks does not raise it.
   `shannon_blockSum_le` says the entropy of the block sums is at most the
   entropy of the list.
+- [x] For a positive semidefinite matrix, `S = -k tr(ρ log ρ)`, by
+  `vonNeumann`. This is the Shannon entropy of the eigenvalues, by
+  `vonNeumann_eq_shannon`. A unitary change leaves `S` fixed, by
+  `vonNeumann_unitary`. Grouping those eigenvalues into blocks does not
+  raise it. `vonNeumann_blockSum_le` says the Shannon entropy of the block
+  sums is at most the von Neumann entropy.
 
 ## Fields and QED
 
@@ -147,29 +155,38 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
    Distinguish algebraic free fields and tree amplitudes from a continuum
    interacting QFT.
 
-## Still to prove (51)
+## Still to prove (58)
 
 In dependency order. An item comes after the items it rests on. For an
 assumption, try to prove it from the axioms. If that proof will not close,
 state it as an axiom and change the box. For a cited box, prove it and move
 the box to checked.
 
-- [ ] For a density matrix, `S = -tr(ρ log ρ)`. A unitary change leaves `S`
-  fixed, as a permutation does for a list of odds. Passing to a coarser
-  description does not raise `S`, as `shannon_blockSum_le` does for odds.
-  The parts obey `S(A) + S(B) ≥ S(AB)`.
+- [ ] Mixing two preparations and forgetting which one was made mixes the odds.
+  The states therefore form a convex set, and every outcome probability is a
+  straight-line function of the state. The setting box states this. Formalize
+  the argument, so convexity is a theorem about experiments. If the proof will
+  not close, the setting stays the axiom it is.
+- [ ] The parts of a density matrix obey `S(A) + S(B) ≥ S(AB)`.
 - [ ] Temperature is defined by `1/T = dS/dE`. A small change of energy at that
   temperature obeys `dE = T dS`. The black-hole first law in `Scales` is the
   special case already proved. A system in contact with a bath at temperature
   `T` occupies a level of energy `E` with odds proportional to `e^{-E/kT}`.
-  Planck's distribution is that rule for the modes of a field.
-- [ ] `given-turns`. Every rotation of a bit about a chosen axis is an allowed
-  change, including when the bit is one half of a pair. Step 2 only gives
-  enough rotations to move any pure state to any other. The published proof
-  uses that weaker fact.
-- [ ] `given-compact`. From the requirement that states stay states, the
-  reversible changes of a bit form a closed and bounded family. The page
-  argues boundedness. Closure is still a choice of setting.
+  Planck's distribution is that rule for the modes of a field. The same factor
+  gives the KMS period: a thermal two-point function repeats in imaginary time
+  with period `ℏ/(kT)`. That period is the second fact of
+  `given-horizon-fields`.
+- [ ] `given-turns`. Step 2 gives enough rotations to carry any pure state to any
+  other. The published proof of the three-dimensional ball uses that fact and
+  does not need a free turn about every axis. Formalize that argument. It
+  discharges the assumption that every rotation about a chosen axis is
+  allowed, including when the bit is one half of a pair.
+- [ ] A reversible change is a straight-line map of the state set onto itself.
+  That set is closed and bounded, so the family of such maps is bounded. This
+  is the boundedness half of `given-compact`.
+- [ ] `given-compact`. The reversible changes of a bit form a closed family.
+  Boundedness is the item above. Closure is still a choice of setting. If it
+  will not follow, that closure is the axiom.
 - [ ] From S1, the reversible changes satisfy `U(s + t) = U(s) U(t)`, the
   hypothesis of `Continuity.schrodinger_from_continuity`. Those changes are
   unitary, by `Qubit.U_unitary` for one bit, and that is the hypothesis of
@@ -188,10 +205,13 @@ the box to checked.
   exclusion principle, already checked for spin 1/2 and still open for every
   spin, puts at most two electrons in each level. That is why atoms have shells.
   The periodic table, bonds, and reactions stay off the list.
-- [ ] `given-linear`. A change of observer is a straight-line map of position
-  and time, and it keeps the direction of one axis. Straightness is the
-  standard reading of S1, and the algebra is a cited result. It is not yet
-  formalized.
+- [ ] `given-linear`. From S1, a change of frame is an affine map of position and
+  time: no place and no moment is special. `Relativity.one_parameter_family`
+  already turns a straight-line map into the one constant `K`. Extend that
+  family from one dimension of space to three. The map keeps the direction of
+  one axis. `Relativity` already turns a positive `K` into one top speed shared
+  by every observer. S2 is what forces `K > 0`. That top speed is checked once
+  this map is in place.
 - [ ] `Spin.little_group_massless` and `Spin.translations_act_trivially`
   describe the changes of frame that keep a light ray's momentum, and they
   force the shifts to act as zero. Build the massless particle those rules
@@ -226,8 +246,10 @@ the box to checked.
   That extension is published. Spin 0, spin 1/2 and the parity of the spin-1
   sum are already proved here.
 - [ ] `given-vertex`. A carrier attaches to one line of a collision at a single
-  vertex, and the particle travels with the propagator `1/(p² + m²)`. Derive
-  both from the field already built.
+  vertex, and the particle travels with the propagator `1/(p² + m²)`. The
+  propagator is the inverse of the free wave operator. The vertex is the
+  coupling the covariant derivative adds. Derive both from the field already
+  built.
 - [ ] `Composite.no_signalling` and `Composite.spacelike_commute` say that a
   change on one of two systems leaves the other system's odds fixed, and that
   the two changes commute. Extend both facts to field operators supported in
@@ -259,8 +281,10 @@ the box to checked.
 - [ ] `given-two-derivatives`. The equations of light and of gravity are linear
   in the field and have exactly two derivatives. Derive that restriction, or
   show that terms with more derivatives are forced to vanish at the energies
-  where the axioms apply. If neither closes, the two-derivative restriction
-  is an axiom.
+  where the axioms apply. `Scales.suppression_identity` makes each extra pair
+  of derivatives smaller by `(ℓ_P / r)²`, so the two-derivative classification
+  is the equation at those energies. If neither closes, the two-derivative
+  restriction is an axiom.
 - [ ] `Forces.charges_form_lie_algebra` assumes that the commutator of two charge
   matrices is a sum of those matrices. Prove that assumption from the soft
   factor for two spin-1 carriers at once, the same demand as
@@ -270,6 +294,10 @@ the box to checked.
   the static spin-2 exchange opposite signs. Prove that the negative sign is
   an attraction and the positive sign is a repulsion. S3 makes the spin-2
   sign an attraction, so like charges repel.
+- [ ] A freely falling lab sees the flat-space laws. Written so that they hold in
+  every coordinate system, those laws are the laws in curved spacetime.
+  `maxwell-curved` makes this step in words. Prove it. The tensor items then
+  carry an identity from one chart to every chart on a patch.
 - [ ] `Maxwell.fieldStrength` and `Maxwell.current` are tensors. If the equation
   holds in one coordinate system on a patch, it holds in every coordinate
   system on that patch. When the connection vanishes and the metric is
@@ -280,10 +308,14 @@ the box to checked.
   patch, it holds in every coordinate system on that patch.
 - [ ] The metric is the geometry every particle experiences. A free particle
   follows a geodesic of that metric, and a light ray is a geodesic of zero
-  length. `Maxwell.lorentz_force_from_field_equations` is the same path once
-  the charge feels the field. `given-rays` is the law for how neighboring
-  geodesics separate. In flat space the geodesic is uniform straight-line
-  motion. That is Newton's first law.
+  length. Those directions are the light cones of the metric. `Maxwell.lorentz_force_from_field_equations` is the same path once
+  the charge feels the field. The next item derives `given-rays`, the law for
+  how neighboring geodesics separate. In flat space the geodesic is uniform
+  straight-line motion. That is Newton's first law.
+- [ ] `given-rays`. Lean has no geodesics on a curved spacetime yet. Build them.
+  The separation of two neighboring light rays is a Jacobi field, and it obeys
+  `J'' = -KJ` in a frame moving with the rays. The trace of that law is
+  already identified with the Ricci tensor.
 - [ ] `Maxwell.lorentz_force_from_field_equations` says the divergence of the
   matter stress is minus the current contracted with the field. Derive the
   path of one point charge from that balance.
@@ -297,12 +329,11 @@ the box to checked.
   because the potential depends only on the separation. That is Newton's
   third law.
 - [ ] `einstein`. Iterating the weak-field equation on its own energy produces
-  Einstein's full equation, and that equation is the only one with two
-  derivatives that conserves energy and momentum. Conservation of Einstein's
-  tensor, and the match at first order, are already proved.
-- [ ] `given-rays`. Neighboring light rays obey geodesic deviation, `J'' = -KJ`,
-  in a frame moving with the rays. The trace of that law is already identified
-  with the Ricci tensor.
+  Einstein's full equation (Deser 1970), and the flat background used to start
+  that argument does not appear in the result. Only the metric does. The same
+  equation is the only one with two derivatives that conserves energy and
+  momentum (Lovelock 1971). Conservation of Einstein's tensor, and the match
+  at first order, are already proved.
 - [ ] `black-hole-radius`. Einstein's equation has the Schwarzschild solution: a
   mass `M` is wrapped in a horizon of radius `2GM/c²`, and nothing inside can
   signal out. This is the only spherically symmetric vacuum solution, so the
@@ -312,20 +343,37 @@ the box to checked.
   Schwarzschild's horizon is the example on the `black-hole-radius` line. The
   quantum theory of the region where the ray ends stays the Bonus item on the
   Planck length, the interior, and the beginning.
-- [ ] `given-horizon-fields`. The vacuum two-point function is
-  `1/(4π² × interval)`. A state at temperature `T` repeats in imaginary time
-  with period `ℏ/(k_B T)`. A fixed counting rule turns a mixing of wave modes
-  into a number of particles. That number in each mode is Planck's
+- [ ] The vacuum two-point function of a massless free field is
+  `1/(4π² × interval)`. This is the first fact of `given-horizon-fields`.
+- [ ] A mixing of wave modes with Bogoliubov coefficients `α` and `β` obeying
+  `α² - β² = 1` puts `β²` quanta in the mode.
+  `Unruh.planck_from_bogoliubov` turns that number into Planck's law. This is
+  the counting rule in `given-horizon-fields`.
+- [ ] `given-horizon-fields`. The vacuum two-point function is the massless-field
+  item above. A state at temperature `T` repeats in imaginary time with period
+  `ℏ/(k_B T)`, the KMS period on the temperature item. The counting rule is
+  the Bogoliubov item above, and that number in each mode is Planck's
   distribution at that temperature.
 - [ ] `Unruh.hawking_temperature` gives the temperature by matching the horizon
   to an accelerating observer. Prove the same temperature for a star that
   collapses to a black hole.
-- [ ] `given-cardy`. The horizon temperature is `κ/(2π)` and its entropy is the
-  circumference divided by `4G`. Cardy's leading count uses `c = 3L/(2G)`.
-  Thermal AdS has vacuum energy `-1/(8G)`.
+- [ ] Cardy's count. In a two-dimensional conformal theory the number of states
+  at high energy is the leading square-root formula. The central charge is
+  `c = 3L/(2G)`, already proved. `BTZ.rotating_cardy` is the comparison that
+  uses this count.
+- [ ] The classical mass of empty thermal anti-de Sitter space is `-1/(8G)`.
+  `BTZ.thermalAdS` defines that value. Compute it.
+- [ ] `given-cardy`. The horizon temperature is `κ/(2π)`, the Unruh temperature
+  of the near-horizon acceleration. That match is checked for Schwarzschild.
+  Apply it to the surface gravity `BTZ` already computes. The entropy is
+  `Scales.quarter_is_forced` on that horizon, the circumference divided by
+  `4G`. Cardy's leading count and the vacuum energy `-1/(8G)` are the two
+  items above.
 - [ ] `given-entropy-flow`. Along each light ray, matter has a differentiable
-  entropy flux that starts no larger than the rate of area loss, and whose
-  derivative is bounded by the null energy density times `2π/ℏ`.
+  entropy flux. Its derivative is bounded by the null energy density times
+  `2π/ℏ`. That bound is `dE = T dS` at the Unruh temperature. The flux starts
+  no larger than the rate of area loss. That initial bound is H on a patch,
+  so it waits on the area-bound item in Bonus.
 - [ ] `given-slab`. Two opposite light sheets through one slab use equal initial
   area units and zero initial expansion, measure the same total entropy, and
   have matching focusing budgets. With no shear and nonnegative null energy
@@ -406,7 +454,9 @@ will not close.
   distinguishable levels inside a closed surface is at most
   `exp(A / (4 ℓ_P²))`. A horizon that saturates
   the quarter-area law reaches that count. The page marks H as a conjecture.
-  Prove this count, so H is not an extra axiom.
+  Prove this count, so H is not an extra axiom. The initial bound in
+  `given-entropy-flow` is this count on a patch, so this proof does not use
+  that bound.
 - [ ] One boundary theory carries all three of these, with the same central
   charge `c = 3L/(2G)`: the stress tensor of `AdSStress.unique_stress`, the
   value `AdSSymmetry.central_charge`, and the interval entropies of

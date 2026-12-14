@@ -61,7 +61,7 @@ Each file follows one step of the page.
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
-| 4 | `Shannon` | the entropy of a state's odds |
+| 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
