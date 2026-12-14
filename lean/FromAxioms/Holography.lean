@@ -20,7 +20,8 @@ import FromAxioms.Scales
 * Two disjoint intervals have two noncrossing pairings. The shorter one switches
   with the product of the lengths, and the mutual information is the positive part
   of that gap. Three intervals have five noncrossing pairings, and those entropies
-  are monogamous.
+  are monogamous. The same three facts hold for the regulated arc length, with
+  each width replaced by `regFactor`.
 
 The arguments follow Bousso, Flanagan and Marolf (hep-th/0305149) and
 Ryu and Takayanagi (hep-th/0603001). No equivalence of quantum theories is assumed here.
@@ -954,6 +955,521 @@ theorem three_region_monogamy (κ ε x1 x2 x3 x4 x5 x6 : ℝ) (hκ : 0 ≤ κ) (
   refine mul_le_mul_of_nonneg_left ?_ hκ
   refine sub_le_sub_right (Real.log_le_log (mul_pos h10 hpABC) ?_) _
   simpa [pAB, pAC, pBC, p1, pABC, ℓ14, ℓ25, ℓ36, ℓ16] using key
+
+/-! ## Regulated pairings -/
+
+/-- The factor inside the regulated length, `ℓ + √(ℓ² - 4ε²)`. -/
+noncomputable def regFactor (ε ℓ : ℝ) : ℝ :=
+  ℓ + Real.sqrt (ℓ ^ 2 - 4 * ε ^ 2)
+
+theorem regFactor_eq_exp (ε ℓ : ℝ) (hε : 0 < ε) (hℓ : 2 * ε ≤ ℓ) :
+    regFactor ε ℓ = 2 * ε * Real.exp (Real.arcosh (ℓ / (2 * ε))) := by
+  have h1 : 1 ≤ ℓ / (2 * ε) := (one_le_div₀ (by positivity)).mpr hℓ
+  have hnn : 0 ≤ ℓ ^ 2 - 4 * ε ^ 2 := by nlinarith
+  unfold regFactor
+  rw [Real.exp_arcosh h1]
+  have hsq : (ℓ / (2 * ε)) ^ 2 - 1 = (ℓ ^ 2 - 4 * ε ^ 2) / (2 * ε) ^ 2 := by
+    field_simp
+    ring
+  rw [hsq, Real.sqrt_div hnn, Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 2 * ε)]
+  field_simp
+
+theorem regFactor_pos (ε ℓ : ℝ) (hε : 0 < ε) (hℓ : 2 * ε ≤ ℓ) :
+    0 < regFactor ε ℓ := by
+  rw [regFactor_eq_exp ε ℓ hε hℓ]
+  positivity
+
+/-- `arcosh` is concave on `[1, ∞)` because its derivative decreases there. -/
+theorem concaveOn_arcosh : ConcaveOn ℝ (Ici 1) Real.arcosh := by
+  refine AntitoneOn.concaveOn_of_deriv (convex_Ici 1) continuousOn_arcosh ?_ ?_
+  · rw [interior_Ici]
+    exact differentiableOn_arcosh
+  · rw [interior_Ici]
+    intro x hx y hy hxy
+    have hx1 : 1 < x := hx
+    have hy1 : 1 < y := hy
+    rw [(hasDerivAt_arcosh hx).deriv, (hasDerivAt_arcosh hy).deriv]
+    have hxsq : 0 < x ^ 2 - 1 := by nlinarith [hx1]
+    have hle : Real.sqrt (x ^ 2 - 1) ≤ Real.sqrt (y ^ 2 - 1) := by
+      refine Real.sqrt_le_sqrt ?_
+      nlinarith [hx1, hy1, hxy]
+    exact inv_anti₀ (Real.sqrt_pos.mpr hxsq) hle
+
+/-- A concave function gains less over a later interval of the same length. -/
+theorem concave_increment {f : ℝ → ℝ} {s : Set ℝ} (hf : ConcaveOn ℝ s f) {a b h : ℝ}
+    (ha : a ∈ s) (hb : b ∈ s) (hah : a + h ∈ s) (hbh : b + h ∈ s) (hab : a ≤ b)
+    (hh : 0 ≤ h) : f (b + h) - f b ≤ f (a + h) - f a := by
+  rcases hab.eq_or_lt with rfl | hab
+  · linarith
+  rcases hh.eq_or_lt with rfl | hh
+  · simp
+  set d : ℝ := h + (b - a)
+  have hd : 0 < d := by linarith
+  set lam : ℝ := h / d
+  have hlam0 : 0 ≤ lam := div_nonneg hh.le hd.le
+  have hlam1 : 0 ≤ 1 - lam := by
+    rw [sub_nonneg, div_le_one hd]
+    linarith
+  have hsum : lam + (1 - lam) = 1 := by ring
+  have hb_comb : lam * a + (1 - lam) * (b + h) = b := by
+    unfold lam
+    field_simp [hd.ne']
+    ring
+  have hah_comb : lam * (b + h) + (1 - lam) * a = a + h := by
+    unfold lam
+    field_simp [hd.ne']
+    ring
+  have hfb := hf.2 ha hbh hlam0 hlam1 hsum
+  have hfah := hf.2 hbh ha hlam0 hlam1 hsum
+  simp only [smul_eq_mul] at hfb hfah
+  rw [hb_comb] at hfb
+  rw [hah_comb] at hfah
+  linarith
+
+theorem regFactor_mono (ε : ℝ) (hε : 0 < ε) : MonotoneOn (regFactor ε) (Ici (2 * ε)) := by
+  intro x hx y hy hxy
+  rw [regFactor_eq_exp ε x hε hx, regFactor_eq_exp ε y hε hy]
+  have hx0 : 0 < x / (2 * ε) :=
+    div_pos (lt_of_lt_of_le (by positivity : 0 < 2 * ε) (mem_Ici.mp hx)) (by positivity)
+  have hy0 : 0 < y / (2 * ε) :=
+    div_pos (lt_of_lt_of_le (by positivity : 0 < 2 * ε) (mem_Ici.mp hy)) (by positivity)
+  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+  exact (Real.arcosh_le_arcosh hx0 hy0).mpr (div_le_div_of_nonneg_right hxy (by positivity))
+
+theorem regFactor_le (ε x y : ℝ) (hε : 0 < ε) (hx : 2 * ε ≤ x) (hxy : x ≤ y) :
+    regFactor ε x ≤ regFactor ε y :=
+  regFactor_mono ε hε (mem_Ici.mpr hx) (mem_Ici.mpr (hx.trans hxy)) hxy
+
+/-- `regFactor` of a middle width times the long span is at most the two overlaps. -/
+theorem regFactor_span (ε x y z : ℝ) (hε : 0 < ε) (hx : 0 ≤ x) (hz : 0 ≤ z)
+    (hy : 2 * ε ≤ y) :
+    regFactor ε y * regFactor ε (x + y + z) ≤
+      regFactor ε (x + y) * regFactor ε (y + z) := by
+  have hxy : 2 * ε ≤ x + y := by linarith
+  have hyz : 2 * ε ≤ y + z := by linarith
+  have hxyz : 2 * ε ≤ x + y + z := by linarith
+  rw [regFactor_eq_exp ε y hε hy, regFactor_eq_exp ε (x + y + z) hε hxyz,
+    regFactor_eq_exp ε (x + y) hε hxy, regFactor_eq_exp ε (y + z) hε hyz]
+  set kap : ℝ := 2 * ε
+  have hkap : 0 < kap := by positivity
+  have hmul (p q : ℝ) :
+      kap * Real.exp p * (kap * Real.exp q) = kap ^ 2 * Real.exp (p + q) := by
+    rw [Real.exp_add]
+    ring
+  rw [hmul, hmul]
+  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+  set a0 : ℝ := y / kap
+  set b0 : ℝ := (x + y) / kap
+  set h0 : ℝ := z / kap
+  have ha0 : 1 ≤ a0 := (one_le_div₀ hkap).mpr hy
+  have hb0 : 1 ≤ b0 := (one_le_div₀ hkap).mpr hxy
+  have ha_sum : a0 + h0 = (y + z) / kap := by
+    simp only [a0, h0]
+    exact (add_div y z kap).symm
+  have hb_sum : b0 + h0 = (x + y + z) / kap := by
+    simp only [b0, h0]
+    exact (add_div (x + y) z kap).symm
+  have hah : 1 ≤ a0 + h0 := by
+    rw [ha_sum]
+    exact (one_le_div₀ hkap).mpr hyz
+  have hbh : 1 ≤ b0 + h0 := by
+    rw [hb_sum]
+    exact (one_le_div₀ hkap).mpr hxyz
+  have hab0 : a0 ≤ b0 := by
+    rw [div_le_div_iff_of_pos_right hkap]
+    linarith
+  have hh0 : 0 ≤ h0 := by positivity
+  have hinc := concave_increment concaveOn_arcosh (mem_Ici.mpr ha0) (mem_Ici.mpr hb0)
+    (mem_Ici.mpr hah) (mem_Ici.mpr hbh) hab0 hh0
+  rw [← ha_sum, ← hb_sum]
+  linarith
+
+theorem surfaceLength_factor (L ℓ ε : ℝ) (hε : 0 < ε) (hℓ : 2 * ε < ℓ) :
+    surfaceLength L ℓ ε =
+      2 * L * (Real.log (regFactor ε ℓ) - Real.log (2 * ε)) := by
+  have hsqrt : 0 ≤ Real.sqrt (ℓ ^ 2 - 4 * ε ^ 2) := Real.sqrt_nonneg _
+  have hpos : 0 < ℓ + Real.sqrt (ℓ ^ 2 - 4 * ε ^ 2) := by linarith
+  unfold regFactor
+  rw [surfaceLength_eq L ℓ ε hε hℓ, Real.log_div hpos.ne' (by positivity)]
+
+/-- The product inequality behind three-interval monogamy, once four comparisons hold. -/
+theorem monogamy_of_bounds (A G B H C ℓ14 ℓ25 ℓ36 ℓ16 : ℝ) (hA : 0 < A) (hG : 0 < G)
+    (hB : 0 < B) (hH : 0 < H) (hC : 0 < C) (_h14 : 0 < ℓ14) (_h25 : 0 < ℓ25)
+    (_h36 : 0 < ℓ36)
+    (h16 : 0 < ℓ16) (span : ℓ14 * ℓ36 ≥ B * ℓ16) (across : ℓ14 * ℓ25 ≥ A * H)
+    (gaps : ℓ25 * ℓ36 ≥ C * G) (long : ℓ14 * ℓ25 * ℓ36 ≥ A * B * C) :
+    min (A * B) (ℓ14 * G) * min (A * C) (ℓ16 * ℓ25) * min (B * C) (ℓ36 * H) ≥
+      A * B * C * min (min (min (min (A * B * C) (ℓ14 * G * C)) (A * ℓ36 * H))
+        (ℓ16 * G * H)) (ℓ16 * ℓ25 * B) := by
+  set m5 : ℝ := min (min (min (min (A * B * C) (ℓ14 * G * C)) (A * ℓ36 * H))
+      (ℓ16 * G * H)) (ℓ16 * ℓ25 * B)
+  have m5_1 : m5 ≤ A * B * C := by
+    simp only [m5]
+    exact (min_le_left _ _).trans ((min_le_left _ _).trans
+      ((min_le_left _ _).trans (min_le_left _ _)))
+  have m5_2 : m5 ≤ ℓ14 * G * C := by
+    simp only [m5]
+    exact (min_le_left _ _).trans ((min_le_left _ _).trans
+      ((min_le_left _ _).trans (min_le_right _ _)))
+  have m5_3 : m5 ≤ A * ℓ36 * H := by
+    simp only [m5]
+    exact (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _))
+  have m5_4 : m5 ≤ ℓ16 * G * H := by
+    simp only [m5]
+    exact (min_le_left _ _).trans (min_le_right _ _)
+  have m5_5 : m5 ≤ ℓ16 * ℓ25 * B := by
+    simp only [m5]
+    exact min_le_right _ _
+  have finish (x y z p : ℝ) (hx : min (A * B) (ℓ14 * G) = x)
+      (hy : min (A * C) (ℓ16 * ℓ25) = y) (hz : min (B * C) (ℓ36 * H) = z)
+      (hp : m5 ≤ p) (hcmp : A * B * C * p ≤ x * y * z) :
+      min (A * B) (ℓ14 * G) * min (A * C) (ℓ16 * ℓ25) * min (B * C) (ℓ36 * H) ≥
+        A * B * C * m5 := by
+    rw [hx, hy, hz]
+    exact (mul_le_mul_of_nonneg_left hp (by positivity)).trans hcmp
+  rcases le_total (A * B) (ℓ14 * G) with hAB | hAB
+  · rcases le_total (B * C) (ℓ36 * H) with hBC | hBC
+    · rcases le_total (A * C) (ℓ16 * ℓ25) with hAC | hAC
+      · exact finish (A * B) (A * C) (B * C) (A * B * C) (min_eq_left hAB)
+          (min_eq_left hAC) (min_eq_left hBC) m5_1 (by apply le_of_eq; ring)
+      · exact finish (A * B) (ℓ16 * ℓ25) (B * C) (ℓ16 * ℓ25 * B) (min_eq_left hAB)
+          (min_eq_right hAC) (min_eq_left hBC) m5_5 (by apply le_of_eq; ring)
+    · rcases le_total (A * C) (ℓ16 * ℓ25) with hAC | hAC
+      · exact finish (A * B) (A * C) (ℓ36 * H) (A * ℓ36 * H) (min_eq_left hAB)
+          (min_eq_left hAC) (min_eq_right hBC) m5_3 (by apply le_of_eq; ring)
+      · apply finish (A * B) (ℓ16 * ℓ25) (ℓ36 * H) (ℓ16 * G * H) (min_eq_left hAB)
+          (min_eq_right hAC) (min_eq_right hBC) m5_4
+        calc
+          A * B * C * (ℓ16 * G * H) = A * B * ℓ16 * H * (C * G) := by ring
+          _ ≤ A * B * ℓ16 * H * (ℓ25 * ℓ36) :=
+            mul_le_mul_of_nonneg_left gaps (by positivity)
+          _ = (A * B) * (ℓ16 * ℓ25) * (ℓ36 * H) := by ring
+  · rcases le_total (B * C) (ℓ36 * H) with hBC | hBC
+    · rcases le_total (A * C) (ℓ16 * ℓ25) with hAC | hAC
+      · exact finish (ℓ14 * G) (A * C) (B * C) (ℓ14 * G * C) (min_eq_right hAB)
+          (min_eq_left hAC) (min_eq_left hBC) m5_2 (by apply le_of_eq; ring)
+      · apply finish (ℓ14 * G) (ℓ16 * ℓ25) (B * C) (ℓ16 * G * H) (min_eq_right hAB)
+          (min_eq_right hAC) (min_eq_left hBC) m5_4
+        calc
+          A * B * C * (ℓ16 * G * H) = B * C * ℓ16 * G * (A * H) := by ring
+          _ ≤ B * C * ℓ16 * G * (ℓ14 * ℓ25) :=
+            mul_le_mul_of_nonneg_left across (by positivity)
+          _ = (ℓ14 * G) * (ℓ16 * ℓ25) * (B * C) := by ring
+    · rcases le_total (A * C) (ℓ16 * ℓ25) with hAC | hAC
+      · apply finish (ℓ14 * G) (A * C) (ℓ36 * H) (ℓ16 * G * H) (min_eq_right hAB)
+          (min_eq_left hAC) (min_eq_right hBC) m5_4
+        calc
+          A * B * C * (ℓ16 * G * H) = A * C * G * H * (B * ℓ16) := by ring
+          _ ≤ A * C * G * H * (ℓ14 * ℓ36) :=
+            mul_le_mul_of_nonneg_left span (by positivity)
+          _ = (ℓ14 * G) * (A * C) * (ℓ36 * H) := by ring
+      · apply finish (ℓ14 * G) (ℓ16 * ℓ25) (ℓ36 * H) (ℓ16 * G * H)
+          (min_eq_right hAB) (min_eq_right hAC) (min_eq_right hBC) m5_4
+        calc
+          A * B * C * (ℓ16 * G * H) = ℓ16 * G * H * (A * B * C) := by ring
+          _ ≤ ℓ16 * G * H * (ℓ14 * ℓ25 * ℓ36) :=
+            mul_le_mul_of_nonneg_left long (by positivity)
+          _ = (ℓ14 * G) * (ℓ16 * ℓ25) * (ℓ36 * H) := by ring
+
+/-- The five noncrossing pairings, with each width replaced by `regFactor`. -/
+theorem monogamy_products_reg (ε a g b h c : ℝ) (hε : 0 < ε) (ha : 2 * ε < a)
+    (hg : 2 * ε < g) (hb : 2 * ε < b) (hh : 2 * ε < h) (hc : 2 * ε < c) :
+    let U := regFactor ε
+    min (U a * U b) (U (a + g + b) * U g) *
+        min (U a * U c) (U (a + g + b + h + c) * U (g + b + h)) *
+        min (U b * U c) (U (b + h + c) * U h) ≥
+      U a * U b * U c * min (min (min (min (U a * U b * U c)
+          (U (a + g + b) * U g * U c)) (U a * U (b + h + c) * U h))
+        (U (a + g + b + h + c) * U g * U h))
+        (U (a + g + b + h + c) * U (g + b + h) * U b) := by
+  intro U
+  have hA : 0 < U a := regFactor_pos ε a hε ha.le
+  have hG : 0 < U g := regFactor_pos ε g hε hg.le
+  have hB : 0 < U b := regFactor_pos ε b hε hb.le
+  have hH : 0 < U h := regFactor_pos ε h hε hh.le
+  have hC : 0 < U c := regFactor_pos ε c hε hc.le
+  have h14 : 0 < U (a + g + b) := regFactor_pos ε (a + g + b) hε (by linarith)
+  have h25 : 0 < U (g + b + h) := regFactor_pos ε (g + b + h) hε (by linarith)
+  have h36 : 0 < U (b + h + c) := regFactor_pos ε (b + h + c) hε (by linarith)
+  have h16 : 0 < U (a + g + b + h + c) :=
+    regFactor_pos ε (a + g + b + h + c) hε (by linarith)
+  refine monogamy_of_bounds (U a) (U g) (U b) (U h) (U c) (U (a + g + b))
+      (U (g + b + h)) (U (b + h + c)) (U (a + g + b + h + c))
+      hA hG hB hH hC h14 h25 h36 h16 ?_ ?_ ?_ ?_
+  · have hs :=
+      regFactor_span ε (a + g) b (h + c) hε (by linarith) (by linarith) hb.le
+    have hlong : (a + g) + b + (h + c) = a + g + b + h + c := by ring
+    have hov : b + (h + c) = b + h + c := by ring
+    simpa [hlong, hov] using hs
+  · have h1 := regFactor_le ε a (a + g + b) hε ha.le (by linarith)
+    have h2 := regFactor_le ε h (g + b + h) hε hh.le (by linarith)
+    calc
+      U a * U h ≤ U (a + g + b) * U h := mul_le_mul_of_nonneg_right h1 hH.le
+      _ ≤ U (a + g + b) * U (g + b + h) := mul_le_mul_of_nonneg_left h2 h14.le
+  · have h1 := regFactor_le ε g (g + b + h) hε hg.le (by linarith)
+    have h2 := regFactor_le ε c (b + h + c) hε hc.le (by linarith)
+    calc
+      U c * U g ≤ U c * U (g + b + h) := mul_le_mul_of_nonneg_left h1 hC.le
+      _ ≤ U (b + h + c) * U (g + b + h) := mul_le_mul_of_nonneg_right h2 h25.le
+      _ = U (g + b + h) * U (b + h + c) := by ring
+  · have h1 := regFactor_le ε a (a + g + b) hε ha.le (by linarith)
+    have h2 := regFactor_le ε b (g + b + h) hε hb.le (by linarith)
+    have h3 := regFactor_le ε c (b + h + c) hε hc.le (by linarith)
+    calc
+      U a * U b * U c ≤ U (a + g + b) * U b * U c :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hB.le) hC.le
+      _ ≤ U (a + g + b) * U (g + b + h) * U c :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2 h14.le) hC.le
+      _ ≤ U (a + g + b) * U (g + b + h) * U (b + h + c) :=
+        mul_le_mul_of_nonneg_left h3 (mul_pos h14 h25).le
+
+/-- The disconnected regulated pairing is shorter exactly when its factor product is. -/
+theorem pairing_switch_reg (L ε a b c d : ℝ) (hL : 0 < L) (hε : 0 < ε)
+    (hab : 2 * ε < b - a) (hgap : 2 * ε < c - b) (hcd : 2 * ε < d - c) :
+    surfaceLength L (b - a) ε + surfaceLength L (d - c) ε ≤
+        surfaceLength L (d - a) ε + surfaceLength L (c - b) ε ↔
+      regFactor ε (b - a) * regFactor ε (d - c) ≤
+        regFactor ε (d - a) * regFactor ε (c - b) := by
+  have hda : 2 * ε < d - a := by linarith
+  set kap : ℝ := 2 * L
+  have hkap : 0 < kap := by positivity
+  set delta : ℝ := Real.log (2 * ε)
+  have hform (ℓ : ℝ) (hℓ : 2 * ε < ℓ) :
+      surfaceLength L ℓ ε = kap * (Real.log (regFactor ε ℓ) - delta) := by
+    simpa [kap, delta] using surfaceLength_factor L ℓ ε hε hℓ
+  rw [hform (b - a) hab, hform (d - c) hcd, hform (d - a) hda, hform (c - b) hgap]
+  have hUa : 0 < regFactor ε (b - a) := regFactor_pos ε (b - a) hε hab.le
+  have hUc : 0 < regFactor ε (d - c) := regFactor_pos ε (d - c) hε hcd.le
+  have hUda : 0 < regFactor ε (d - a) := regFactor_pos ε (d - a) hε hda.le
+  have hUgap : 0 < regFactor ε (c - b) := regFactor_pos ε (c - b) hε hgap.le
+  have two (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :
+      kap * (Real.log p - delta) + kap * (Real.log q - delta) =
+        kap * (Real.log (p * q) - 2 * delta) := by
+    rw [Real.log_mul hp.ne' hq.ne']
+    ring
+  rw [two _ _ hUa hUc, two _ _ hUda hUgap, mul_le_mul_iff_of_pos_left hkap,
+    sub_le_sub_iff_right, Real.log_le_log_iff (mul_pos hUa hUc) (mul_pos hUda hUgap)]
+
+/-- Mutual information of two disjoint intervals for the regulated length. -/
+theorem mutual_information_reg (L ε a b c d : ℝ) (hε : 0 < ε) (hab : 2 * ε < b - a)
+    (hgap : 2 * ε < c - b) (hcd : 2 * ε < d - c) :
+    let disc := surfaceLength L (b - a) ε + surfaceLength L (d - c) ε
+    let conn := surfaceLength L (d - a) ε + surfaceLength L (c - b) ε
+    disc - min disc conn = max 0 (disc - conn) ∧
+      disc - conn = 2 * L * Real.log (regFactor ε (b - a) * regFactor ε (d - c) /
+        (regFactor ε (d - a) * regFactor ε (c - b))) := by
+  intro disc conn
+  have hda : 2 * ε < d - a := by linarith
+  set kap : ℝ := 2 * L
+  set delta : ℝ := Real.log (2 * ε)
+  have hform (ℓ : ℝ) (hℓ : 2 * ε < ℓ) :
+      surfaceLength L ℓ ε = kap * (Real.log (regFactor ε ℓ) - delta) := by
+    simpa [kap, delta] using surfaceLength_factor L ℓ ε hε hℓ
+  have hUa : 0 < regFactor ε (b - a) := regFactor_pos ε (b - a) hε hab.le
+  have hUc : 0 < regFactor ε (d - c) := regFactor_pos ε (d - c) hε hcd.le
+  have hUda : 0 < regFactor ε (d - a) := regFactor_pos ε (d - a) hε hda.le
+  have hUgap : 0 < regFactor ε (c - b) := regFactor_pos ε (c - b) hε hgap.le
+  have hdisc : disc = kap * (Real.log (regFactor ε (b - a) * regFactor ε (d - c)) -
+      2 * delta) := by
+    simp only [disc, hform (b - a) hab, hform (d - c) hcd]
+    rw [Real.log_mul hUa.ne' hUc.ne']
+    ring
+  have hconn : conn = kap * (Real.log (regFactor ε (d - a) * regFactor ε (c - b)) -
+      2 * delta) := by
+    simp only [conn, hform (d - a) hda, hform (c - b) hgap]
+    rw [Real.log_mul hUda.ne' hUgap.ne']
+    ring
+  refine ⟨sub_min_eq_max disc conn, ?_⟩
+  rw [hdisc, hconn, ← mul_sub]
+  have hcancel :
+      Real.log (regFactor ε (b - a) * regFactor ε (d - c)) - 2 * delta -
+          (Real.log (regFactor ε (d - a) * regFactor ε (c - b)) - 2 * delta) =
+        Real.log (regFactor ε (b - a) * regFactor ε (d - c)) -
+          Real.log (regFactor ε (d - a) * regFactor ε (c - b)) := by
+    ring
+  rw [hcancel, ← Real.log_div (mul_pos hUa hUc).ne' (mul_pos hUda hUgap).ne']
+
+/-- Monogamy for three disjoint intervals, using the regulated arc length. -/
+theorem three_region_monogamy_reg (L ε x1 x2 x3 x4 x5 x6 : ℝ) (hL : 0 ≤ L) (hε : 0 < ε)
+    (h12 : 2 * ε < x2 - x1) (h23 : 2 * ε < x3 - x2) (h34 : 2 * ε < x4 - x3)
+    (h45 : 2 * ε < x5 - x4) (h56 : 2 * ε < x6 - x5) :
+    let chord (u v : ℝ) := surfaceLength L (v - u) ε
+    let sA := chord x1 x2
+    let sB := chord x3 x4
+    let sC := chord x5 x6
+    let sAB := min (sA + sB) (chord x1 x4 + chord x2 x3)
+    let sBC := min (sB + sC) (chord x3 x6 + chord x4 x5)
+    let sAC := min (sA + sC) (chord x1 x6 + chord x2 x5)
+    let sABC := min (min (min (min (sA + sB + sC) (chord x1 x4 + chord x2 x3 + sC))
+        (sA + chord x3 x6 + chord x4 x5)) (chord x1 x6 + chord x2 x3 + chord x4 x5))
+        (chord x1 x6 + chord x2 x5 + sB)
+    sAB + sAC + sBC ≥ sA + sB + sC + sABC := by
+  intro chord sA sB sC sAB sBC sAC sABC
+  set a : ℝ := x2 - x1
+  set g : ℝ := x3 - x2
+  set b : ℝ := x4 - x3
+  set h : ℝ := x5 - x4
+  set c : ℝ := x6 - x5
+  have ha : 2 * ε < a := h12
+  have hg : 2 * ε < g := h23
+  have hb : 2 * ε < b := h34
+  have hh : 2 * ε < h := h45
+  have hc : 2 * ε < c := h56
+  set ℓ14 : ℝ := a + g + b
+  set ℓ25 : ℝ := g + b + h
+  set ℓ36 : ℝ := b + h + c
+  set ℓ16 : ℝ := a + g + b + h + c
+  have h14 : 2 * ε < ℓ14 := by linarith
+  have h25 : 2 * ε < ℓ25 := by linarith
+  have h36 : 2 * ε < ℓ36 := by linarith
+  have h16 : 2 * ε < ℓ16 := by linarith
+  have h14x : ℓ14 = x4 - x1 := by simp only [ℓ14, a, g, b]; ring
+  have h25x : ℓ25 = x5 - x2 := by simp only [ℓ25, g, b, h]; ring
+  have h36x : ℓ36 = x6 - x3 := by simp only [ℓ36, b, h, c]; ring
+  have h16x : ℓ16 = x6 - x1 := by simp only [ℓ16, a, g, b, h, c]; ring
+  set kap : ℝ := 2 * L
+  have hkap : 0 ≤ kap := by linarith
+  set delta : ℝ := Real.log (2 * ε)
+  have same (u v p : ℝ) (hp : p = v - u) (h0 : 2 * ε < p) :
+      chord u v = kap * (Real.log (regFactor ε p) - delta) := by
+    have hv : v - u = p := hp.symm
+    simpa [chord, kap, delta, hv] using surfaceLength_factor L p ε hε h0
+  have cA : sA = kap * (Real.log (regFactor ε a) - delta) := same x1 x2 a rfl ha
+  have cB : sB = kap * (Real.log (regFactor ε b) - delta) := same x3 x4 b rfl hb
+  have cC : sC = kap * (Real.log (regFactor ε c) - delta) := same x5 x6 c rfl hc
+  have cG : chord x2 x3 = kap * (Real.log (regFactor ε g) - delta) :=
+    same x2 x3 g rfl hg
+  have cH : chord x4 x5 = kap * (Real.log (regFactor ε h) - delta) :=
+    same x4 x5 h rfl hh
+  have c14 : chord x1 x4 = kap * (Real.log (regFactor ε ℓ14) - delta) := by
+    simpa [h14x] using same x1 x4 ℓ14 h14x h14
+  have c25 : chord x2 x5 = kap * (Real.log (regFactor ε ℓ25) - delta) := by
+    simpa [h25x] using same x2 x5 ℓ25 h25x h25
+  have c36 : chord x3 x6 = kap * (Real.log (regFactor ε ℓ36) - delta) := by
+    simpa [h36x] using same x3 x6 ℓ36 h36x h36
+  have c16 : chord x1 x6 = kap * (Real.log (regFactor ε ℓ16) - delta) := by
+    simpa [h16x] using same x1 x6 ℓ16 h16x h16
+  set Ua := regFactor ε a
+  set Ug := regFactor ε g
+  set Ub := regFactor ε b
+  set Uh := regFactor ε h
+  set Uc := regFactor ε c
+  set U14 := regFactor ε ℓ14
+  set U25 := regFactor ε ℓ25
+  set U36 := regFactor ε ℓ36
+  set U16 := regFactor ε ℓ16
+  have hUa : 0 < Ua := regFactor_pos ε a hε ha.le
+  have hUg : 0 < Ug := regFactor_pos ε g hε hg.le
+  have hUb : 0 < Ub := regFactor_pos ε b hε hb.le
+  have hUh : 0 < Uh := regFactor_pos ε h hε hh.le
+  have hUc : 0 < Uc := regFactor_pos ε c hε hc.le
+  have hU14 : 0 < U14 := regFactor_pos ε ℓ14 hε h14.le
+  have hU25 : 0 < U25 := regFactor_pos ε ℓ25 hε h25.le
+  have hU36 : 0 < U36 := regFactor_pos ε ℓ36 hε h36.le
+  have hU16 : 0 < U16 := regFactor_pos ε ℓ16 hε h16.le
+  have two (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :
+      kap * (Real.log p - delta) + kap * (Real.log q - delta) =
+        kap * (Real.log (p * q) - 2 * delta) := by
+    rw [Real.log_mul hp.ne' hq.ne']
+    ring
+  have three (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) :
+      kap * (Real.log p - delta) + kap * (Real.log q - delta) +
+          kap * (Real.log r - delta) =
+        kap * (Real.log (p * q * r) - 3 * delta) := by
+    rw [Real.log_mul (mul_pos hp hq).ne' hr.ne', Real.log_mul hp.ne' hq.ne']
+    ring
+  have logMin (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :
+      min (Real.log p) (Real.log q) = Real.log (min p q) := by
+    rcases le_total p q with hpq | hpq
+    · rw [min_eq_left hpq, min_eq_left ((Real.log_le_log_iff hp hq).2 hpq)]
+    · rw [min_eq_right hpq, min_eq_right ((Real.log_le_log_iff hq hp).2 hpq)]
+  have mulMin (x y : ℝ) : min (kap * x) (kap * y) = kap * min x y := by
+    rcases le_total x y with hxy | hxy
+    · rw [min_eq_left hxy, min_eq_left (mul_le_mul_of_nonneg_left hxy hkap)]
+    · rw [min_eq_right hxy, min_eq_right (mul_le_mul_of_nonneg_left hxy hkap)]
+  have pack3 (p q : ℝ) (hp : 0 < p) (hq : 0 < q) :
+      min (kap * (Real.log p - 3 * delta)) (kap * (Real.log q - 3 * delta)) =
+        kap * (Real.log (min p q) - 3 * delta) := by
+    rw [mulMin, min_sub_sub_right, logMin p q hp hq]
+  set pAB : ℝ := min (Ua * Ub) (U14 * Ug)
+  set pAC : ℝ := min (Ua * Uc) (U16 * U25)
+  set pBC : ℝ := min (Ub * Uc) (U36 * Uh)
+  set p1 : ℝ := Ua * Ub * Uc
+  set p2 : ℝ := U14 * Ug * Uc
+  set p3 : ℝ := Ua * U36 * Uh
+  set p4 : ℝ := U16 * Ug * Uh
+  set p5 : ℝ := U16 * U25 * Ub
+  set pABC : ℝ := min (min (min (min p1 p2) p3) p4) p5
+  have hAB0 : 0 < pAB := lt_min (mul_pos hUa hUb) (mul_pos hU14 hUg)
+  have hAC0 : 0 < pAC := lt_min (mul_pos hUa hUc) (mul_pos hU16 hU25)
+  have hBC0 : 0 < pBC := lt_min (mul_pos hUb hUc) (mul_pos hU36 hUh)
+  have h10 : 0 < p1 := mul_pos (mul_pos hUa hUb) hUc
+  have h20 : 0 < p2 := mul_pos (mul_pos hU14 hUg) hUc
+  have h30 : 0 < p3 := mul_pos (mul_pos hUa hU36) hUh
+  have h40 : 0 < p4 := mul_pos (mul_pos hU16 hUg) hUh
+  have h50 : 0 < p5 := mul_pos (mul_pos hU16 hU25) hUb
+  have hAB : sAB = kap * (Real.log pAB - 2 * delta) := by
+    simp only [sAB, pAB, cA, cB, c14, cG, Ua, Ub, U14, Ug]
+    rw [two (regFactor ε a) (regFactor ε b) hUa hUb,
+      two (regFactor ε ℓ14) (regFactor ε g) hU14 hUg, mulMin, min_sub_sub_right,
+      logMin (regFactor ε a * regFactor ε b) (regFactor ε ℓ14 * regFactor ε g)
+        (mul_pos hUa hUb) (mul_pos hU14 hUg)]
+  have hAC : sAC = kap * (Real.log pAC - 2 * delta) := by
+    simp only [sAC, pAC, cA, cC, c16, c25, Ua, Uc, U16, U25]
+    rw [two (regFactor ε a) (regFactor ε c) hUa hUc,
+      two (regFactor ε ℓ16) (regFactor ε ℓ25) hU16 hU25, mulMin, min_sub_sub_right,
+      logMin (regFactor ε a * regFactor ε c) (regFactor ε ℓ16 * regFactor ε ℓ25)
+        (mul_pos hUa hUc) (mul_pos hU16 hU25)]
+  have hBC : sBC = kap * (Real.log pBC - 2 * delta) := by
+    simp only [sBC, pBC, cB, cC, c36, cH, Ub, Uc, U36, Uh]
+    rw [two (regFactor ε b) (regFactor ε c) hUb hUc,
+      two (regFactor ε ℓ36) (regFactor ε h) hU36 hUh, mulMin, min_sub_sub_right,
+      logMin (regFactor ε b * regFactor ε c) (regFactor ε ℓ36 * regFactor ε h)
+        (mul_pos hUb hUc) (mul_pos hU36 hUh)]
+  have e1 : sA + sB + sC = kap * (Real.log p1 - 3 * delta) := by
+    simp only [p1, cA, cB, cC, Ua, Ub, Uc]
+    exact three (regFactor ε a) (regFactor ε b) (regFactor ε c) hUa hUb hUc
+  have e2 : chord x1 x4 + chord x2 x3 + sC = kap * (Real.log p2 - 3 * delta) := by
+    simp only [p2, c14, cG, cC, U14, Ug, Uc]
+    exact three (regFactor ε ℓ14) (regFactor ε g) (regFactor ε c) hU14 hUg hUc
+  have e3 : sA + chord x3 x6 + chord x4 x5 = kap * (Real.log p3 - 3 * delta) := by
+    simp only [p3, cA, c36, cH, Ua, U36, Uh]
+    exact three (regFactor ε a) (regFactor ε ℓ36) (regFactor ε h) hUa hU36 hUh
+  have e4 : chord x1 x6 + chord x2 x3 + chord x4 x5 =
+      kap * (Real.log p4 - 3 * delta) := by
+    simp only [p4, c16, cG, cH, U16, Ug, Uh]
+    exact three (regFactor ε ℓ16) (regFactor ε g) (regFactor ε h) hU16 hUg hUh
+  have e5 : chord x1 x6 + chord x2 x5 + sB = kap * (Real.log p5 - 3 * delta) := by
+    simp only [p5, c16, c25, cB, U16, U25, Ub]
+    exact three (regFactor ε ℓ16) (regFactor ε ℓ25) (regFactor ε b) hU16 hU25 hUb
+  have hABC : sABC = kap * (Real.log pABC - 3 * delta) := by
+    simp only [sABC, pABC, e1, e2, e3, e4, e5]
+    have h12 : 0 < min p1 p2 := lt_min h10 h20
+    have h123 : 0 < min (min p1 p2) p3 := lt_min h12 h30
+    have h1234 : 0 < min (min (min p1 p2) p3) p4 := lt_min h123 h40
+    rw [pack3 p1 p2 h10 h20, pack3 (min p1 p2) p3 h12 h30,
+      pack3 (min (min p1 p2) p3) p4 h123 h40,
+      pack3 (min (min (min p1 p2) p3) p4) p5 h1234 h50]
+  rw [hAB, hAC, hBC, e1, hABC]
+  have gatherL :
+      kap * (Real.log pAB - 2 * delta) + kap * (Real.log pAC - 2 * delta) +
+          kap * (Real.log pBC - 2 * delta) =
+        kap * (Real.log (pAB * pAC * pBC) - 6 * delta) := by
+    rw [Real.log_mul (mul_pos hAB0 hAC0).ne' hBC0.ne', Real.log_mul hAB0.ne' hAC0.ne']
+    ring
+  have hpABC : 0 < pABC := by
+    simp only [pABC]
+    exact lt_min (lt_min (lt_min (lt_min h10 h20) h30) h40) h50
+  have gatherR :
+      kap * (Real.log p1 - 3 * delta) + kap * (Real.log pABC - 3 * delta) =
+        kap * (Real.log (p1 * pABC) - 6 * delta) := by
+    rw [Real.log_mul h10.ne' hpABC.ne']
+    ring
+  rw [gatherL, gatherR]
+  refine mul_le_mul_of_nonneg_left ?_ hkap
+  refine sub_le_sub_right (Real.log_le_log (mul_pos h10 hpABC) ?_) _
+  simpa [pAB, pAC, pBC, p1, pABC, Ua, Ug, Ub, Uh, Uc, U14, U25, U36, U16] using
+    monogamy_products_reg ε a g b h c hε ha hg hb hh hc
 
 /-- In the nonrotating case the two chiral contributions to the Cardy formula are equal. -/
 theorem btz_entropy_eq_cardy (L G M : ℝ) (hL : 0 < L) (hG : 0 < G) :

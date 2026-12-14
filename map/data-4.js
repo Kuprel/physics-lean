@@ -114,10 +114,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`On a static slice in three bulk dimensions, use the least total length of admissible curves divided by \(4G\) as boundary entanglement entropy. We use units \(\hbar=c=k_B=1\). The identification with quantum entanglement is a physical input.`, d: [] },
 
     { id: 'area-entanglement', k: 'pr', c: 16.25, r: 16, l: 'The shortest arc|for an interval', t: 'The shortest AdS arc and its entropy', s: 'AdS and its boundary',
-      x: R`For endpoints on a semicircle at height \(\epsilon\), Lean proves that the arc minimizes length over differentiable competitors with integrable speed. It computes the exact regulated length. Subtracting the logarithmic expression below from length divided by \(4G\) gives a difference tending to zero. The logarithmic term satisfies strong subadditivity. For two disjoint intervals the shorter pairing switches with the product of the lengths, and the mutual information is the positive part of that gap. For three intervals the minimum over the five noncrossing pairings is monogamous.`,
+      x: R`For endpoints on a semicircle at height \(\epsilon\), Lean proves that the arc minimizes length over differentiable competitors with integrable speed. It computes the exact regulated length. Subtracting the logarithmic expression below from length divided by \(4G\) gives a difference tending to zero. The logarithmic term satisfies strong subadditivity. For two disjoint intervals the shorter pairing switches with a product comparison, and the mutual information is the positive part of that gap. For three intervals the minimum over the five noncrossing pairings is monogamous. The same three facts hold for the regulated length and for its logarithmic limit.`,
       eq: R`S=\frac{c}{3}\log\frac{\ell}{\epsilon}+o(1),\qquad c=\frac{3L}{2G}`,
-      g: R`Here \(\ell\) is the boundary width. The central charge labels the coefficient. The length calculation itself uses only geometry. Monogamy is proved for the logarithmic formula, whose identification with entanglement is the Ryu-Takayanagi input.`,
-      lean: ['Holography:semicircle_is_shortest', 'Holography:surface_endpoints', 'Holography:surfaceLength_eq', 'Holography:interval_entropy', 'Holography:interval_entropy_limit', 'Holography:strong_subadditivity', 'Holography:pairing_switch', 'Holography:mutual_information', 'Holography:monogamy_products', 'Holography:three_region_monogamy'],
+      g: R`Here \(\ell\) is the boundary width. The central charge labels the coefficient. The length calculation itself uses only geometry. Monogamy is proved for the regulated length and for its logarithmic limit. The identification with entanglement is the Ryu-Takayanagi input.`,
+      lean: ['Holography:semicircle_is_shortest', 'Holography:surface_endpoints', 'Holography:surfaceLength_eq', 'Holography:interval_entropy', 'Holography:interval_entropy_limit', 'Holography:strong_subadditivity', 'Holography:pairing_switch', 'Holography:mutual_information', 'Holography:monogamy_products', 'Holography:three_region_monogamy', 'Holography:pairing_switch_reg', 'Holography:mutual_information_reg', 'Holography:monogamy_products_reg', 'Holography:three_region_monogamy_reg'],
       d: ['ads', 'given-rt~'] },
 
     { id: 'btz', k: 'pr', c: 17.5, r: 16, l: 'A rotating black|hole in AdS₃', t: 'The rotating BTZ black hole', s: 'AdS and its boundary',
@@ -206,8 +206,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'area-entanglement', name: 'pairing_switch', say: 'The disconnected pairing is the shorter one exactly when its length product is.' },
-  { id: 'area-entanglement', name: 'mutual_information', say: 'Mutual information is the positive part of the gap between the two pairings.' },
-  { id: 'area-entanglement', name: 'monogamy_products', say: 'The five noncrossing pairings obey one product inequality.' },
-  { id: 'area-entanglement', name: 'three_region_monogamy', say: 'The entropies of three intervals are monogamous.' }
+  { id: 'area-entanglement', name: 'pairing_switch_reg', say: 'The disconnected regulated pairing is shorter exactly when its factor product is.' },
+  { id: 'area-entanglement', name: 'mutual_information_reg', say: 'Mutual information of the regulated lengths is the positive part of the gap.' },
+  { id: 'area-entanglement', name: 'monogamy_products_reg', say: 'The five noncrossing pairings obey one inequality on the regulated factors.' },
+  { id: 'area-entanglement', name: 'three_region_monogamy_reg', say: 'The regulated entropies of three intervals are monogamous.' }
 ];
