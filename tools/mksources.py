@@ -17,6 +17,7 @@ ORDER = [
     ('BitAxioms', '2 · BitAxioms', 'FromAxioms/BitAxioms.lean'),
     ('Counting', '3 · Counting', 'FromAxioms/Counting.lean'),
     ('Composite', '3, 5 · Composite', 'FromAxioms/Composite.lean'),
+    ('AffineBit', '2, 3 · AffineBit', 'FromAxioms/AffineBit.lean'),
     ('ThreeDimensions', '3 · ThreeDimensions', 'FromAxioms/ThreeDimensions.lean'),
     ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
     ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),

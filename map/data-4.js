@@ -252,9 +252,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'quarter-area', name: 'black_hole_first_law', say: 'With energy Mc² the entropy derivative gives the first law.' },
-  { id: 'gibbs', name: 'gibbs_max_entropy', say: 'Gibbs weights uniquely maximize entropy at their mean energy.' },
-  { id: 'gibbs', name: 'quantum_gibbs_bound', say: 'For a system initially in a Gibbs state, the energy change bounds the entropy change at fixed levels.' },
-  { id: 'boson-mode', name: 'mode_at_unruh', say: 'The geometric series reproduces the occupation at the Unruh temperature.' },
-  { id: 'kms', name: 'kms_boundary', say: 'A shift in imaginary time exchanges the two operators in a Gibbs expectation.' }
+  { id: 'rotations', name: 'fixed_state', say: 'Averaging the affine orbit of a state gives a state fixed by every symmetry.' },
+  { id: 'ball', name: 'affine_ball', say: 'Translating to a fixed point lets the linear ball theorem apply to affine symmetries.' },
+  { id: 'pole-flip', name: 'Round.smooth_flip', say: 'The A4 path gives a continuous family of orthogonal matrices reversing a pole.' },
+  { id: 'pole-flip', name: 'two_le_of_affine_bit', say: 'The ball has at least two dimensions for a nontrivial bit.' }
 ];

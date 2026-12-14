@@ -23,7 +23,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`For a bit, every measurement that is mathematically consistent with the states can be carried out. On the map it removes every flat part from the surface of the state space.`, d: [] },
     { id: 'given-compact', k: 'pr', c: 8.0, r: 2, l: 'Symmetries form|a closed, bounded|family', t: 'The symmetries form a closed, bounded family', s: 'Step 2',
       x: R`A reversible change is an invertible straight-line map of the state set onto itself. If that set is closed and bounded and has an interior, one constant bounds the linear part of every such map and the point where it sends the origin. A limit of such maps is again one, so the family is closed. In finitely many dimensions the family is a compact topological group.`,
-      g: R`The straight-line shape is the meaning of a reversible change in these theorems. The state set is closed and bounded, with an interior, in finitely many dimensions: that is A1. The averaging theorems still take a compact group of linear maps as a hypothesis.`,
+      g: R`The straight-line shape is the meaning of a reversible change in these theorems. The state set is closed and bounded, with an interior, in finitely many dimensions: that is A1. The affine group acts continuously, and translating to a fixed state gives its continuous linear action.`,
       lean: ['Symmetries:reversible_bounded', 'Symmetries:reversible_closed', 'Symmetries:reversible_compact', 'Symmetries:symmetry_topologicalGroup', 'Symmetries:symmetry_compactSpace'],
       d: ['setting~'] },
 
@@ -48,8 +48,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       g: R`The state space is taken to be closed and bounded, which is A1, and to have an inside, which only means that no coordinate is wasted.`,
       d: ['setting', 'A1', 'A3', 'A5'] },
     { id: 'rotations', k: 'pr', c: 8.0, r: 3, l: 'Symmetries can be|read as rotations', t: 'The symmetries can be read as rotations', s: 'Step 2',
-      x: R`Average any dot product over the whole family of reversible changes. The result is a dot product that every one of them preserves. The family also leaves one state in place, the center. So every reversible change is a rotation or a reflection about the center.`,
-      lean: ['Averaging:exists_invariant_inner', 'Averaging:exists_fixed_state', 'Averaging:rotations_about_a_center', 'Averaging:symmetries_are_isometries', 'Connections:invariant_inner_of_symmetries'],
+      x: R`Pick a state and average its images under the compact group of affine symmetries. Every symmetry leaves the average \(c\) fixed. In coordinates \(x-c\), each symmetry acts by its linear part. Averaging a dot product over these linear maps gives one they all preserve.`,
+      lean: ['AffineBit:action_continuous', 'AffineBit:fixed_state', 'AffineBit:linearPart_continuous', 'AffineBit:centered_action', 'AffineBit:centered_invariant', 'Averaging:exists_invariant_inner', 'Averaging:exists_fixed_state', 'Averaging:rotations_about_a_center', 'Averaging:symmetries_are_isometries', 'Connections:invariant_inner_of_symmetries'],
       d: ['setting', 'given-compact'] },
 
     { id: 'given-turns', k: 'as', c: 1.6, r: 4, l: 'A bit turns freely|about any axis', t: 'A bit can be turned freely about any axis', s: 'Assumed in Step 3',
@@ -61,9 +61,14 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'ball', k: 'pr', c: 5.6, r: 5, l: 'The bit is a ball', t: 'The bit is a ball', s: 'Step 2',
       x: R`A closed, bounded, convex state space whose surface points are all pure and all at one distance from the center is a round ball. It holds one bit and no more: two states can be told apart with certainty exactly when they are opposite points of the surface, and no three states can. How many dimensions the ball has is still open at this point.`,
-      lean: ['BitAxioms:bit_is_a_ball_from_axioms', 'BallFromSymmetry:bit_is_a_ball_from_symmetry', 'Ball:bit_is_a_ball_of_transitive', 'Ball:distinguishable_iff', 'Ball:no_three_distinguishable', 'Ball:unit_ball_satisfies_hypotheses'],
+      lean: ['AffineBit:affine_ball', 'AffineBit:convex_from_odds', 'AffineBit:unique_translated', 'AffineBit:Round.pure', 'BitAxioms:bit_is_a_ball_from_axioms', 'BallFromSymmetry:bit_is_a_ball_from_symmetry', 'Ball:bit_is_a_ball_of_transitive', 'Ball:distinguishable_iff', 'Ball:no_three_distinguishable', 'Ball:unit_ball_satisfies_hypotheses'],
       d: ['rotations', 'one-sphere', 'pure-surface', 'A1'] },
 
+    { id: 'pole-flip', k: 'pr', c: 5.1, r: 6, l: 'A continuous|flip of the poles', t: 'A4 rules out a one-dimensional ball', s: 'Steps 2 and 3',
+      x: R`Opposite points of the sphere represent pure states. A4 gives a continuous path of affine symmetries from the identity to one carrying the first point to the second. In ball coordinates their matrices are orthogonal throughout the path. On a line the only choices are \(1\) and \(-1\), so a continuous path cannot connect them.`,
+      eq: R`R(0)=I,\quad R(1)e_d=-e_d,\quad d\ge 2`,
+      lean: ['AffineBit:Round.antipodes', 'AffineBit:Round.orthogonal', 'AffineBit:rotation_continuous', 'AffineBit:rotation_one', 'AffineBit:Round.smooth_flip', 'AffineBit:two_le_of_affine_bit', 'ThreeDimensions:two_le_of_smooth_flip', 'Reversible:no_line_flip', 'Reversible:no_smooth_flip_line'],
+      d: ['ball', 'classical-bit', 'A4'] },
     { id: 'link-needs-three', k: 'pr', c: 3.4, r: 6, l: 'Two bits can link|only in three|dimensions', t: 'Two bits can be linked only if the ball has at most three dimensions', s: 'Step 3',
       x: R`Take two ball-shaped bits. The states of the pair that only ever read 00 or 11 never show two of the four outcomes, so by A3 they form one more bit and fill a ball of the same dimension. Lean proves that this is possible only if the ball has at most three dimensions. In four or more there is no room for the link. In three there is. The witness is the qubit matrix of Step 4 on the span of 00 and 11. It is a state exactly on the unit ball, and its ball coordinates are the shared bit.`,
       lean: ['ThreeDimensions:interacting_bits_force_three_dimensions', 'ThreeDimensions:invariant_subspace_is_everything', 'ThreeDimensions:sharedBit_facts', 'ThreeDimensions:qubitShared_satisfies_hypotheses', 'ThreeDimensions:reflections_invariant', 'ThreeDimensions:matchingState_isHermitian', 'ThreeDimensions:matchingState_trace', 'ThreeDimensions:matchingState_posSemidef_iff', 'ThreeDimensions:bloch_matching', 'ThreeDimensions:mem_qubitShared_iff'],
@@ -76,9 +81,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'three', k: 'pr', c: 2.8, r: 7, l: 'The ball has|three dimensions', t: 'The ball has exactly three dimensions', s: 'Step 3',
       x: R`The count allows 1, 3, 7 and so on. One dimension is the classical bit. A continuous flip of the pole rules it out, by Step 1. The link between two bits rules out everything above three. Three is left, with \(r=2\).`,
-      g: R`The continuous flip of this ball is an input. Step 1 turns that input into the exclusion of one dimension.`,
-      lean: ['ThreeDimensions:bit_has_three_dimensions_of_count', 'ThreeDimensions:bit_has_three_dimensions', 'ThreeDimensions:three_of_counting', 'ThreeDimensions:two_le_of_smooth_flip', 'Reversible:no_line_flip', 'Reversible:no_smooth_flip_line'],
-      d: ['count', 'classical-bit', 'link-needs-three'] },
+      g: R`A4 supplies the continuous flip. The counting laws and the assumptions about pairs are still inputs.`,
+      lean: ['ThreeDimensions:bit_has_three_dimensions_of_count', 'ThreeDimensions:bit_has_three_dimensions', 'ThreeDimensions:three_of_counting'],
+      d: ['count', 'pole-flip', 'link-needs-three'] },
 
     { id: 'qubit', k: 'pr', c: 4.6, r: 8, l: 'The ball is|a qubit', t: 'The three-dimensional ball is a qubit', s: 'Step 4',
       x: R`Every point \((x,y,z)\) of the ball is exactly one \(2\times2\) matrix \(\rho\). The matrix is a valid quantum state exactly when the point is in the ball, and pure exactly on the surface. The rule for odds becomes the trace rule. The matrix \(U(\theta)=e^{-i\theta\sigma_z/2}\) is unitary and turns the ball by the angle \(\theta\). A full turn gives \(U=-1\).`,

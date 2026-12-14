@@ -13,8 +13,8 @@ for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-Prove continuity of the symmetry action, average an orbit to find a fixed
-point and translate the state set so that point becomes the origin.
+Define `K(N)` from the span of unnormalized states. Prove the counting laws
+from independent preparations, local tomography and the proper faces of A3.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -126,7 +126,19 @@ Prove them for the physically defined regions, or find a direct proof.
 - [x] `ThreeDimensions.bit_has_three_dimensions` no longer assumes `2 ≤ n + 1`.
   `two_le_of_smooth_flip` derives `2 ≤ d` from a continuous flip of the pole.
   On a line that flip is `Reversible.no_smooth_flip_line`, from
-  `classical_bit_cannot_flip_smoothly`. The flip itself stays an input.
+  `classical_bit_cannot_flip_smoothly`. The path comes from A4 below.
+- [x] In [AffineBit.lean](lean/FromAxioms/AffineBit.lean), `action_continuous`
+  proves joint continuity. `fixed_state` averages an affine orbit in the compact
+  group of symmetries. After translation, `linearPart_continuous` and
+  `centered_invariant` give a continuous linear action on `S - c`.
+- [x] `convex_from_odds` applies `Setting.convex_of_forgetting` to separating
+  affine questions. `affine_ball` uses the compact topological group theorems,
+  transports the extreme points and `SureYesIsUnique`, and applies
+  `BitAxioms.bit_is_a_ball_from_axioms`. A4 is explicit in `SmoothlyTransitive`.
+- [x] `Round.pure` identifies the sphere of pure states for a nontrivial bit.
+  `Round.smooth_flip` carries the A4 path to continuous orthogonal matrices
+  with both endpoints. `two_le_of_affine_bit` applies `two_le_of_smooth_flip`
+  to prove `2 ≤ d`. See the [pole flip](index.html#pole-flip).
 
 ### Entropy
 
@@ -396,16 +408,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] **From affine to linear maps.** Prove continuity of the action of
-  `Symmetries.Symmetry S`. Average an orbit to find a fixed point `c` in `S`.
-  Translate by `c` and show that the linear parts act continuously on `S - c`.
-- [ ] **From compactness to the ball.** Use `Setting.convex_of_forgetting`,
-  `symmetry_topologicalGroup` and `symmetry_compactSpace` in a single application
-  of `BitAxioms.bit_is_a_ball_from_axioms`. Transport pure states and
-  `SureYesIsUnique` through the translation. Keep A4 explicit.
-- [ ] Carry an A4 path from the identity to a pole flip into the ball
-  coordinates. Supply the continuous orthogonal matrices and both endpoints
-  required by `ThreeDimensions.two_le_of_smooth_flip`.
 - [ ] Define `K(N)` by the dimension of the span of unnormalized states.
   Derive `Counting.CountMultiplies` from A2 and independent product
   preparations. Derive `Counting.CountIncreases` from the proper faces in A3.

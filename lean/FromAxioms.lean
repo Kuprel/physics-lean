@@ -25,6 +25,7 @@ import FromAxioms.Edge
 import FromAxioms.Horizon
 import FromAxioms.BitAxioms
 import FromAxioms.ThreeDimensions
+import FromAxioms.AffineBit
 import FromAxioms.Universal
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
@@ -68,6 +69,7 @@ Each file follows one step of the page.
 | The stage | `Setting`, `Symmetries` | mixtures, and a compact group of reversible maps |
 | 1 | `Reversible` | a classical bit cannot flip smoothly, a ball can |
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
+| 2, 3 | `AffineBit` | a fixed point for affine symmetries, ball coordinates and a pole flip |
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
