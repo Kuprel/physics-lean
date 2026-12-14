@@ -18,8 +18,8 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
   mission. The side panel lists `schrodingerResidual_sum` and
   `slow_packet_obeys_schrodinger` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the exchange sign. `quanta_are_bosons` and `fermi_exchange` are
-  the two cases of `Exchange.exchange_sign`. Continue down the unproved list.
+- RESUME with the two-qubit witness, then the one-dimensional ball, then the
+  exchange sign. Continue down the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
@@ -121,6 +121,12 @@ For an assumption, try to prove it from the axioms. If that proof will not
 close, state it as an axiom and change the box. For a cited box, prove it
 and move the box to checked.
 
+- [ ] `ThreeDimensions.qubitShared_satisfies_hypotheses` shows that the shared
+  bit written in ball coordinates meets the hypotheses of the three-dimensional
+  link. Prove that this witness is the usual family of two-qubit states.
+- [ ] `ThreeDimensions.bit_has_three_dimensions` excludes a one-dimensional ball
+  by the hypothesis `2 ≤ n + 1`. Derive that hypothesis from
+  `Reversible.classical_bit_cannot_flip_smoothly`.
 - [ ] `QuantumField.quanta_are_bosons` and `QuantumField.fermi_exchange` are the
   two cases of `Exchange.exchange_sign`. The boson exchange gives `+1` and the
   fermion exchange gives `-1`.
@@ -141,6 +147,10 @@ and move the box to checked.
   factor for two spin-1 carriers at once, the same demand as
   `Forces.charge_conservation`. The sign change of `f` and the Jacobi identity
   are already proved from the assumption.
+- [ ] `Forces.spin_one_and_two_opposite` gives the static spin-1 exchange and
+  the static spin-2 exchange opposite signs. Prove that the negative sign is
+  an attraction and the positive sign is a repulsion. S3 makes the spin-2
+  sign an attraction, so like charges repel.
 - [ ] Let `S` be the Shannon entropy of a list of odds. A permutation of the
   outcomes leaves `S` fixed. Replacing the list by its sums over blocks does
   not decrease `S`. For a density matrix, the same two facts hold with
@@ -177,6 +187,10 @@ and move the box to checked.
   algebra satisfies the free Dirac equation whose square is
   `QED.dirac_square_iff_clifford`, with the mass on the mass shell. The tree
   rules remain the `given-vertex` item.
+- [ ] `QuantumField.fock_canonical` is the rule `qp - pq = i` for the field and
+  its partner on the lattice. Identify that partner with the rate of change
+  of the field at a point. The continuum limit of the lattice is proved for
+  the relation between `ω` and `k`. Extend that limit to the field itself.
 - [ ] `given-linear`. A change of observer is a straight-line map of position
   and time, and it keeps the direction of one axis. Straightness is the
   standard reading of S1, and the algebra is a cited result. It is not yet
@@ -186,6 +200,9 @@ and move the box to checked.
   system on that patch. When the connection vanishes and the metric is
   Minkowski, `Maxwell.current` reduces to the divergence in
   `Forces.maxwell_unique`. The flat case is already checked for one plane wave.
+- [ ] The connection, the Riemann tensor and Einstein's tensor in `Curvature`
+  are tensors. If an identity among them holds in one coordinate system on a
+  patch, it holds in every coordinate system on that patch.
 - [ ] `given-entropy-flow`. Along each light ray, matter has a differentiable
   entropy flux that starts no larger than the rate of area loss, and whose
   derivative is bounded by the null energy density times `2π/ℏ`.
@@ -193,12 +210,22 @@ and move the box to checked.
   area units and zero initial expansion, measure the same total entropy, and
   have matching focusing budgets. With no shear and nonnegative null energy
   the budget is the energy density.
+- [ ] `Bekenstein.bekenstein_bound` bounds the entropy by the integral of the
+  focusing budget over a slab of width `2R`. Prove that this integral is the
+  mass of an isolated body.
 - [ ] Position and momentum are built as a pair with `xp - px = iℏ`, so the
   uncertainty relation is not an extra input.
 - [ ] `given-horizon-fields`. The vacuum two-point function is
   `1/(4π² × interval)`. A state at temperature `T` repeats in imaginary time
   with period `ℏ/(k_B T)`. A fixed counting rule turns a mixing of wave modes
   into a number of particles.
+- [ ] `Unruh.hawking_temperature` gives the temperature by matching the horizon
+  to an accelerating observer. Prove the same temperature for a star that
+  collapses to a black hole.
+- [ ] `Composite.no_signalling` and `Composite.spacelike_commute` say that a
+  change on one of two systems leaves the other system's odds fixed, and that
+  the two changes commute. Extend both facts to field operators supported in
+  regions that no signal can connect.
 - [ ] `every-spin`. For every finite spin, a whole spin commutes and a half-whole
   spin anticommutes. The same conclusion holds for a field that interacts,
   once it obeys the locality hypothesis already used for spin 0 and spin 1/2.
@@ -208,12 +235,19 @@ and move the box to checked.
   Einstein's full equation, and that equation is the only one with two
   derivatives that conserves energy and momentum. Conservation of Einstein's
   tensor, and the match at first order, are already proved.
+- [ ] `Maxwell.lorentz_force_from_field_equations` says the divergence of the
+  matter stress is minus the current contracted with the field. Derive the
+  path of one point charge from that balance.
 - [ ] `given-rt`. On a static slice in three bulk dimensions, the least length
   of an admissible curve divided by `4G` is the boundary entanglement entropy.
   This is the identification the AdS holographic theory has to discharge.
 - [ ] `anomalies`. A chiral gauge theory is consistent only when the four sums
   over the charges vanish. `Charges` still takes those sums as hypotheses.
   Discharge them. This is the Adler-Bell-Jackiw theorem.
+- [ ] `Spin.little_group_massless` and `Spin.translations_act_trivially`
+  describe the changes of frame that keep a light ray's momentum, and they
+  force the shifts to act as zero. Build the massless particle those rules
+  describe: two states of helicity.
 - [ ] `all-particles`. Every elementary system is one of the families already
   built, labelled by a mass and a spin or a helicity. Include the integral
   over the mass shell and the half-integer spin. This is the second half of
@@ -235,7 +269,9 @@ and move the box to checked.
 - [ ] `formula`. The most general low-energy formula built from the cast, obeying
   the rules already proved and keeping the terms with the fewest derivatives,
   is the five-part formula on the box: gravity, forces, matter, the Higgs
-  field and the masses.
+  field and the masses. The quantum corrections to Newton's law computed from
+  this formula are part of the same item. `Scales.suppression_identity` is
+  their size. The corrections themselves are cited (Donoghue 1994).
 - [ ] `quantum-theory`. The five axioms leave only quantum theory for any number
   of levels and for pairs. States are density matrices, reversible changes are
   unitary, and the odds are the trace rule. This is the Hardy and
