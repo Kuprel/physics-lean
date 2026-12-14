@@ -13,86 +13,13 @@ for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-Define `K(N)` from the span of unnormalized states. Prove the counting laws
-from independent preparations, local tomography and the proper faces of A3.
+Derive the real and quaternionic Hermitian matrix counts in `Counting.Kreal`
+and `Counting.Kquaternion`. Compare them with `Composite.hermitian_count`.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
 to its prerequisites in [Checked proofs](#checked-proofs), name the theorem
 and update the local proof map. Follow [Verification and handoff](#verification-and-handoff).
-
-## Derive H from the nine axioms
-
-**Target.** Define which experiments belong to a region with boundary area
-`A`. From the nine alone, prove that every region in that class has a largest
-perfectly readable count `N` with `log N ≤ A / (4 ℓ_P²)`. Separately explain
-when a horizon attains the bound. The definition of the class must be
-independent of the desired inequality. A conditional proof earns its own
-checkmark and leaves the physical premise open.
-
-### Define the claim before choosing a proof
-
-- [ ] State A1 to A5 and S1 to S4 for the same mathematical model. Map each
-  field of the model to the essay. Identify extra hypotheses in the existing
-  proofs, including dimension, regularity and the connection between energy
-  and the spacetime metric. Exhibit a model to check consistency.
-- [ ] Build `Region.reads W` from preparations and **one** measurement
-  distinguishing all `W` labels. Use `Capacity.capacity_le` and
-  `Capacity.capacity_attained` for finite quantum systems. Explain which
-  joint experiments a single observer can complete under S2. A1 concerns
-  one bit and gives no spatial density of bits.
-- [ ] Test the original quantifier over **every closed surface**. Compare a
-  spatial ball, the region accessible to an observer and an inward light
-  sheet. For the large-ball test below, either construct jointly readable
-  records at positive volume density or derive the obstruction to doing so.
-  Include closed universes and incomplete sheets. See
-  [Bousso, sections IV and VI](https://arxiv.org/pdf/hep-th/0203101#page=16).
-- [ ] Derive the required gravitational dynamics from S1 to S4. In
-  particular, close `given-linear`, `given-two-derivatives`, `einstein` and
-  `given-rays`. Keep Jacobson's local entropy law out of this derivation
-  so the proof cannot assume the area dependence it is meant to explain.
-
-### Supply one route to the upper bound
-
-Either route suffices. `AreaCapacity.Admissible` lists sufficient hypotheses.
-Prove them for the physically defined regions, or find a direct proof.
-
-- [ ] **Light sheets.** Derive the entropy gradient in `given-entropy-flow`.
-  Construct the nonexpanding sheet for each region, follow the record up to
-  caustics and prove `Crossing.through`. Account for records escaping through
-  another boundary. Show that different termination times still give the
-  integrability conditions in `Crossing`.
-- [ ] **Capture.** Derive `black-hole-radius` and the temperature inputs in
-  `given-horizon-fields`. Construct a witness for `Capturable` for an
-  isolated sphere. Bound the final area and account for radiation, auxiliary
-  matter and any record left outside. Determine which other surfaces qualify.
-- [ ] **Heat cost.** Starting with reversible dynamics and a thermal state,
-  use [entropy inequalities](#entropy) and
-  [Gibbs weights](#temperature-and-thermal-states) to bound the entropy
-  lost outside per unit energy absorbed. Derive `HeatLaw` in a controlled
-  limit. Track the correction if the temperature law stops at positive mass.
-  Invoking a second law with quarter-area entropy inserted would be circular.
-- [ ] **Join the proof.** Prove `area_limited_information` for every region
-  in the chosen domain with only the nine as physical premises. Audit each
-  hypothesis, including those hidden in definitions. State any restriction
-  on the original domain explicitly. If the universal version fails, give a
-  model satisfying all nine and a region violating it.
-
-### Explain horizon saturation
-
-- [ ] Derive a family of physically distinguishable horizon states. Show
-  that a reversible transfer to the full area exists and that the ensemble
-  accounts for the transferred entropy. A4 alone describes reversible
-  changes of pure states. Establish the thermodynamic equality separately.
-- [ ] Determine whether exact equality selects discrete areas
-  `A = 4 ℓ_P² log N`, or whether saturation is a large-area limit. In the
-  latter case bound the missing entropy `ε(A)` in `horizon_lower_count`
-  and prove `ε(A) / (A / (4 ℓ_P²)) → 0`. Separate the arithmetic rounding
-  loss from any physical loss.
-- [ ] **Close the mission.** Derive the upper bound and the applicable
-  equality or limit in the same model. Verify the nine starting points on
-  the map and check the final Lean theorem for extra physical premises.
-  A clean logical axiom audit alone cannot check those premises.
 
 ## Checked proofs
 
@@ -139,6 +66,14 @@ Prove them for the physically defined regions, or find a direct proof.
   `Round.smooth_flip` carries the A4 path to continuous orthogonal matrices
   with both endpoints. `two_le_of_affine_bit` applies `two_le_of_smooth_flip`
   to prove `2 ≤ d`. See the [pole flip](index.html#pole-flip).
+- [x] In [StateCount.lean](lean/FromAxioms/StateCount.lean), `K` is the
+  dimension of the span of weighted preparations. `count_multiplies` derives
+  `Counting.CountMultiplies` when separate measurements distinguish those
+  preparations and independent preparations realize every product.
+  `count_increases` derives `Counting.CountIncreases` when each new level is
+  the zero face of a new effect. `count_bit` makes `K(2)` one more than the
+  dimension of the normalized states, and `dimension_choices` gives
+  `2 ^ r - 1`.
 
 ### Entropy
 
@@ -408,10 +343,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] Define `K(N)` by the dimension of the span of unnormalized states.
-  Derive `Counting.CountMultiplies` from A2 and independent product
-  preparations. Derive `Counting.CountIncreases` from the proper faces in A3.
-  Prove `K(2)` is one more than the ball dimension.
 - [ ] Derive the real and quaternionic Hermitian matrix counts in
   `Counting.Kreal` and `Counting.Kquaternion`. Compare with the complex
   count in `Composite.hermitian_count`.
@@ -758,3 +689,76 @@ as assumptions even when all the mathematics downstream has been checked.
   that allow an approximately thermal spectrum.
 - [ ] Give initial conditions and evolution for the early universe.
   Derive the large-scale expansion and explain the entropy arrow.
+
+## Derive H from the nine axioms
+
+**Target.** Define which experiments belong to a region with boundary area
+`A`. From the nine alone, prove that every region in that class has a largest
+perfectly readable count `N` with `log N ≤ A / (4 ℓ_P²)`. Separately explain
+when a horizon attains the bound. The definition of the class must be
+independent of the desired inequality. A conditional proof earns its own
+checkmark and leaves the physical premise open.
+
+### Define the claim before choosing a proof
+
+- [ ] State A1 to A5 and S1 to S4 for the same mathematical model. Map each
+  field of the model to the essay. Identify extra hypotheses in the existing
+  proofs, including dimension, regularity and the connection between energy
+  and the spacetime metric. Exhibit a model to check consistency.
+- [ ] Build `Region.reads W` from preparations and **one** measurement
+  distinguishing all `W` labels. Use `Capacity.capacity_le` and
+  `Capacity.capacity_attained` for finite quantum systems. Explain which
+  joint experiments a single observer can complete under S2. A1 concerns
+  one bit and gives no spatial density of bits.
+- [ ] Test the original quantifier over **every closed surface**. Compare a
+  spatial ball, the region accessible to an observer and an inward light
+  sheet. For the large-ball test below, either construct jointly readable
+  records at positive volume density or derive the obstruction to doing so.
+  Include closed universes and incomplete sheets. See
+  [Bousso, sections IV and VI](https://arxiv.org/pdf/hep-th/0203101#page=16).
+- [ ] Derive the required gravitational dynamics from S1 to S4. In
+  particular, close `given-linear`, `given-two-derivatives`, `einstein` and
+  `given-rays`. Keep Jacobson's local entropy law out of this derivation
+  so the proof cannot assume the area dependence it is meant to explain.
+
+### Supply one route to the upper bound
+
+Either route suffices. `AreaCapacity.Admissible` lists sufficient hypotheses.
+Prove them for the physically defined regions, or find a direct proof.
+
+- [ ] **Light sheets.** Derive the entropy gradient in `given-entropy-flow`.
+  Construct the nonexpanding sheet for each region, follow the record up to
+  caustics and prove `Crossing.through`. Account for records escaping through
+  another boundary. Show that different termination times still give the
+  integrability conditions in `Crossing`.
+- [ ] **Capture.** Derive `black-hole-radius` and the temperature inputs in
+  `given-horizon-fields`. Construct a witness for `Capturable` for an
+  isolated sphere. Bound the final area and account for radiation, auxiliary
+  matter and any record left outside. Determine which other surfaces qualify.
+- [ ] **Heat cost.** Starting with reversible dynamics and a thermal state,
+  use [entropy inequalities](#entropy) and
+  [Gibbs weights](#temperature-and-thermal-states) to bound the entropy
+  lost outside per unit energy absorbed. Derive `HeatLaw` in a controlled
+  limit. Track the correction if the temperature law stops at positive mass.
+  Invoking a second law with quarter-area entropy inserted would be circular.
+- [ ] **Join the proof.** Prove `area_limited_information` for every region
+  in the chosen domain with only the nine as physical premises. Audit each
+  hypothesis, including those hidden in definitions. State any restriction
+  on the original domain explicitly. If the universal version fails, give a
+  model satisfying all nine and a region violating it.
+
+### Explain horizon saturation
+
+- [ ] Derive a family of physically distinguishable horizon states. Show
+  that a reversible transfer to the full area exists and that the ensemble
+  accounts for the transferred entropy. A4 alone describes reversible
+  changes of pure states. Establish the thermodynamic equality separately.
+- [ ] Determine whether exact equality selects discrete areas
+  `A = 4 ℓ_P² log N`, or whether saturation is a large-area limit. In the
+  latter case bound the missing entropy `ε(A)` in `horizon_lower_count`
+  and prove `ε(A) / (A / (4 ℓ_P²)) → 0`. Separate the arithmetic rounding
+  loss from any physical loss.
+- [ ] **Close the mission.** Derive the upper bound and the applicable
+  equality or limit in the same model. Verify the nine starting points on
+  the map and check the final Lean theorem for extra physical premises.
+  A clean logical axiom audit alone cannot check those premises.

@@ -252,8 +252,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'rotations', name: 'fixed_state', say: 'Averaging the affine orbit of a state gives a state fixed by every symmetry.' },
-  { id: 'ball', name: 'affine_ball', say: 'Translating to a fixed point lets the linear ball theorem apply to affine symmetries.' },
-  { id: 'pole-flip', name: 'Round.smooth_flip', say: 'The A4 path gives a continuous family of orthogonal matrices reversing a pole.' },
-  { id: 'pole-flip', name: 'two_le_of_affine_bit', say: 'The ball has at least two dimensions for a nontrivial bit.' }
+  { id: 'count', name: 'count_multiplies', say: 'Separate measurements and product preparations make the count multiply.' },
+  { id: 'count', name: 'count_increases', say: 'Each new level, as the zero face of a new effect, raises the count.' },
+  { id: 'count', name: 'count_bit', say: 'The total weight is one extra coordinate, so K(2) is one more than the ball dimension.' },
+  { id: 'count', name: 'dimension_choices', say: 'The counting laws leave 1, 3, 7, and so on as the allowed dimensions.' }
 ];

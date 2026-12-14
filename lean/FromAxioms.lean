@@ -26,6 +26,7 @@ import FromAxioms.Horizon
 import FromAxioms.BitAxioms
 import FromAxioms.ThreeDimensions
 import FromAxioms.AffineBit
+import FromAxioms.StateCount
 import FromAxioms.Universal
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
@@ -71,6 +72,7 @@ Each file follows one step of the page.
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
 | 2, 3 | `AffineBit` | a fixed point for affine symmetries, ball coordinates and a pole flip |
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
+| 3 | `StateCount` | the span of weighted preparations, and the counting laws |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
