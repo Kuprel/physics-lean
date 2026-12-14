@@ -61,7 +61,7 @@
 
     const types = model.DEBT_TYPES.filter(t => rows.some(r => r.d.type === t.key));
     el.append(K2.legend(types.map(t => ({ label: t.label, cat: K2.debtCat(t.key) })).concat([
-      { label: 'Of those, results whose box would fill if only this gap were settled', cat: 'checked', shape: 'box' },
+      { label: 'Results whose box would fill if only this gap were settled', cat: 'checked', shape: 'box' },
       { label: 'Results that would then rest on the axioms through Lean alone', cat: 'axiom', shape: 'dot' }])));
 
     const font = '12px ' + K2.css('--font-display');
@@ -75,7 +75,7 @@
     const rowH = narrow ? (two ? 58 : 40) : (two ? 34 : 26), barH = narrow ? 12 : 14;
     const top = 24, plotH = rows.length * rowH;
     const H = top + plotH + 28;
-    const s = K2.svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
+    const s = K2.svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group',
       'aria-label': `Bar chart of ${rows.length} gaps ranked by the number of results resting on each, out of ${n} results.` });
 
     /* grid and axis */
@@ -108,17 +108,18 @@
       g.append(a);
 
       const xb = x(r.blocks) - x0, xw = r.whole ? x(r.whole) - x0 : 0;
-      if (r.blocks > 0) {
-        /* the part that settling this gap alone would fill, from the baseline */
-        const full = r.whole && r.whole >= r.blocks;
-        if (xw > 0) g.append(K2.svg('path', { d: barPath(x0, by, full ? xb : xw, barH, full ? 4 : 0), fill: K2.color('checked') }));
-        if (!full) {
-          const start = xw > 0 ? xw + 2 : 0;
-          if (xb - start > 0.5) g.append(K2.svg('path', { d: barPath(x0 + start, by, xb - start, barH, 4), fill: K2.color(cat) }));
-        }
-        if (r.frees > 0) g.append(K2.svg('circle', { cx: x(r.frees), cy, r: 4.5, fill: K2.color('axiom'),
-          stroke: surface, 'stroke-width': 2 }));
+      /* the part that settling this gap alone would fill, from the baseline. Below a box with
+         alternatives a gap can free a result that does not rest on it (another route had only
+         this gap), so the blue part and the dot may reach past the bar. */
+      const full = r.whole && r.whole >= r.blocks;
+      if (xw > 0) g.append(K2.svg('path', { d: barPath(x0, by, xw, barH, full ? 4 : 0),
+        fill: K2.color('checked') }));
+      if (!full && r.blocks > 0) {
+        const start = xw > 0 ? xw + 2 : 0;
+        if (xb - start > 0.5) g.append(K2.svg('path', { d: barPath(x0 + start, by, xb - start, barH, 4), fill: K2.color(cat) }));
       }
+      if (r.frees > 0) g.append(K2.svg('circle', { cx: x(r.frees), cy, r: 4.5, fill: K2.color('axiom'),
+        stroke: surface, 'stroke-width': 2 }));
       g.append(K2.svg('text', { x: x(r.blocks) + 6, y: cy + 4, class: i === 0 ? 'strong' : null,
         style: 'font-variant-numeric:tabular-nums', text: r.blocks }));
 
@@ -155,22 +156,28 @@
     short: 'Which gap holds back the most',
     title(ctx) {
       const v = summary(ctx.model);
-      return v ? `${v.top.blocks} of ${v.n} results rest on one gap, yet no single gap frees more than ${Math.max(v.maxFrees, v.maxWhole)} on its own`
-        : 'Which gap holds back the most results';
+      if (!v) return 'Which gap holds back the most results';
+      const most = Math.max(v.maxFrees, v.maxWhole);
+      /* Below alternatives one gap can free more results than rest on any single gap. */
+      return `${v.top.blocks} of ${v.n} results rest on the same gap` + (most < v.top.blocks
+        ? `, yet no single gap frees more than ${most} on its own` : `; settling one gap alone frees up to ${most}`);
     },
     lede(ctx) {
       const v = summary(ctx.model);
-      if (!v) return 'Each bar counts the results that rest on one gap. Long bars with little blue show that most results rest on several gaps at once.';
-      return `Each bar counts the results that rest on one gap; the blue part and the dot count what settling that gap alone would free. ` +
+      if (!v) return 'Each bar counts the results that rest on its gap. Long bars with little blue show that most results rest on several gaps at once.';
+      return `Each bar counts the results that rest on its gap; the blue part and the dot count what settling that gap alone would free. ` +
         `The longest bar is ${nameHtml(v.top, ctx.model)}: ` +
         `${v.top.blocks} of the ${v.n} results rest on it. Yet ${v.none} of the ${v.rows.length} gaps would bring no result down to the axioms by themselves, ` +
         `because most results rest on several gaps at once. It is the combination that matters.`;
     },
-    how: 'For each result, the model collects everything above it on the map: the boxes that are assumed, cited or open, ' +
+    how: 'For each result, the model collects the gaps above it on the map: the boxes that are assumed, cited or open, ' +
       'and the arrows that Lean does not check (two checked boxes with no Lean proof path between them yet, or a step argued only in words). ' +
-      'A gap’s bar counts the results with that gap somewhere above them. The blue part, for boxes only, counts the results for which ' +
-      'it is the only assumed, cited or open box above, so settling it would fill their box on the map. The dot counts the results for which ' +
-      'it is the only gap of any kind, so they would then rest on the axioms through Lean-checked steps alone. The dashed line marks all results. ' +
+      'A box marked as having alternatives follows from any one of the boxes above it, so it needs only one route to be clear. ' +
+      'A gap’s bar counts the results that rest on it along every route. The blue part, for boxes only, counts the results whose box ' +
+      'on the map would fill if this gap alone were settled. The dot counts the results that would then rest on the axioms through ' +
+      'Lean-checked steps alone. Without alternatives both are results for which this is the only gap of its kind above them. ' +
+      'Below a box with alternatives a gap can also free a result that does not rest on it, when it is the last gap on one route, ' +
+      'so the blue part and the dot can reach past the bar. The dashed line marks all results. ' +
       'Names link to the box on the map; an arrow links to the box it points to.',
     render(el, ctx) {
       state.last = { el, ctx };

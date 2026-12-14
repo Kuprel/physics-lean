@@ -109,9 +109,10 @@
       const H = y + footH;
 
       const wrapper = K.el('div', { style: 'display:flex;width:max-content;min-width:100%' });
-      const left = K.svg('svg', { width: labelW, height: H, viewBox: `0 0 ${labelW} ${H}`,
+      const left = K.svg('svg', { width: labelW, height: H, viewBox: `0 0 ${labelW} ${H}`, role: 'group',
+        'aria-label': 'Results checked by machine, grouped by part, each a link to its box on the map',
         style: 'position:sticky;left:0;z-index:1;background:var(--surface);flex-shrink:0' });
-      const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'img',
+      const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'group',
         'aria-label': `Grid of ${m.results.length} results by ${cols.length} columns: ${dots} filled dots where a ` +
           `Lean proof reaches an axiom and ${rings} rings where only the map does. The table view lists them.` });
       wrapper.append(left, right);

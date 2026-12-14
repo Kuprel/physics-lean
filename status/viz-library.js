@@ -167,7 +167,7 @@
     const ink = K.css('--ink'), surface = K.css('--surface');
     const nameFont = '600 12px ' + K.css('--font-display'), countFont = '11px ' + K.css('--font-display');
     const headFont = '600 12px ' + K.css('--font-display');
-    const s = K.svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
+    const s = K.svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'group',
       'aria-label': `Treemap of ${S.mods.length} Lean modules holding ${S.total} theorems, grouped by part of the map and colored by the share of theorems a proof on the map reaches.` });
 
     S.groups.forEach(g => {
@@ -265,8 +265,8 @@
       'supporting library. A theorem counts as reached when the compiled Lean proof of some box on the map uses it, directly ' +
       'or through other theorems. The rectangles follow the squarified treemap method, so each area is proportional to the ' +
       'theorem count, and the frames are sized to leave room for their headings without shrinking the tiles inside. ' +
-      'The theorems here come from the index of compiled declarations, so their total can differ by a few from the count ' +
-      'of theorem lines in the source given in the tiles at the top of the page.',
+      'The theorems here come from the index of compiled declarations, the same count as the tile at the top of the page ' +
+      'and the map.',
     render
   });
 })();

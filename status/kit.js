@@ -78,6 +78,10 @@
   function hover(node, html, onEnter, onLeave, opts) {
     const content = typeof html === 'function' ? html : () => html;
     const live = opts && opts.live;
+    /* Chrome puts any SVG element with a focus listener in the tab order. A mark that was not given a
+       tabindex or a link on purpose is for the pointer only (the Table view has its numbers), so keep it out. */
+    if (node instanceof SVGElement && !node.hasAttribute('tabindex') && !(node.tagName.toLowerCase() === 'a' && node.hasAttribute('href')))
+      node.setAttribute('tabindex', '-1');
     node.addEventListener('mouseenter', e => { tip.show(e, content(e)); onEnter && onEnter(e); });
     node.addEventListener('mousemove', e => { if (live) { tip.show(e, content(e)); onEnter && onEnter(e); } else tip.move(e); });
     node.addEventListener('mouseleave', e => { tip.hide(); onLeave && onLeave(e); });
@@ -157,6 +161,61 @@
     return s.replace(/\s+$/, '') + '…';
   }
 
+  /* One tab stop per drawing. In an SVG with several links or focusable marks, Tab enters once (at the
+     mark last visited) and the arrow keys move between the marks in page order; Home and End jump to the
+     ends. The SVG is a named group, so each mark keeps its own name for a screen reader, and the Table view
+     still lists every link. rove(root) watches root, so a chart that redraws itself stays wired. */
+  const FOCUS = 'a[href], [tabindex]';
+  const roveItems = s => [...s.querySelectorAll(FOCUS)]
+    .filter(e => e.hasAttribute('data-rove') || e.getAttribute('tabindex') !== '-1');
+  function roveSetup(s) {
+    const items = roveItems(s);
+    if (!items.length) return;
+    /* role=img would hide the marks inside from assistive technology while the keyboard still stops on them */
+    if (!s.getAttribute('role') || s.getAttribute('role') === 'img') s.setAttribute('role', 'group');
+    items.forEach(e => {
+      e.setAttribute('data-rove', '');
+      if (!e.getAttribute('role') && e.tagName.toLowerCase() !== 'a' && e.getAttribute('aria-label'))
+        e.setAttribute('role', e.querySelector(FOCUS) ? 'group' : 'img');
+    });
+    if (items.length < 2) return;
+    const cur = items.includes(s.roveAt) ? s.roveAt : items[0];
+    items.forEach(e => e.setAttribute('tabindex', e === cur ? '0' : '-1'));
+    if (!s.hasAttribute('data-rove-hint')) {
+      s.setAttribute('data-rove-hint', '');
+      const label = s.getAttribute('aria-label');
+      s.setAttribute('aria-label', (label ? label.replace(/\.?\s*$/, '. ') : '') +
+        'Use the arrow keys to move between its ' + items.length + ' parts.');
+    }
+  }
+  function rove(root) {
+    const scan = () => root.querySelectorAll('svg').forEach(roveSetup);
+    new MutationObserver(scan).observe(root, { childList: true, subtree: true });
+    const where = e => {
+      const s = e.target.closest ? e.target.closest('svg') : null;
+      if (!s || !root.contains(s)) return null;
+      const items = roveItems(s), i = items.indexOf(e.target);
+      return i < 0 || items.length < 2 ? null : { s, items, i };
+    };
+    root.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const w = where(e);
+      if (!w) return;
+      const last = w.items.length - 1;
+      const j = { ArrowRight: w.i + 1, ArrowDown: w.i + 1, ArrowLeft: w.i - 1, ArrowUp: w.i - 1, Home: 0, End: last }[e.key];
+      if (j == null) return;
+      e.preventDefault();
+      w.items[Math.max(0, Math.min(last, j))].focus();
+    });
+    root.addEventListener('focusin', e => {
+      const w = where(e);
+      if (!w) return;
+      w.s.roveAt = e.target;
+      w.items.forEach(x => x.setAttribute('tabindex', x === e.target ? '0' : '-1'));
+    });
+    scan();
+  }
+
   const mapLink = id => '../#' + encodeURIComponent(id);
   const fmtDate = iso => new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const fmtDay = iso => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -172,7 +231,7 @@
   const scale = (d0, d1, r0, r1) => v => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0);
 
   window.StatusKit = { NS, css, CATS, boxCat, debtCat, color, wash, el, svg, esc, tip, hover, tipRow, legend,
-    rampLegend, ramp, RAMP, table, measure, wrap, clip, mapLink, fmtDate, fmtDay, plural, ticks, scale };
+    rampLegend, ramp, RAMP, table, rove, measure, wrap, clip, mapLink, fmtDate, fmtDay, plural, ticks, scale };
   const sections = [];
   window.StatusPage = { add(s) { sections.push(s); }, sections };
 })();

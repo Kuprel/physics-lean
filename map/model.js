@@ -5,6 +5,10 @@
      - a box above it that is assumed, cited or open, and
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
+   A box marked alternatives (such as H) follows from any one of its premises, so each arrow into it
+   is a separate route. A debt holds such a box back only if every route rests on it, and the box is
+   whole or strict as soon as one route is. Boxes below inherit this: a debt holds a box back when it
+   lies on every way of reaching the box from the axioms.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
 (function (root) {
   'use strict';
@@ -85,42 +89,86 @@
 
     const debtIndex = {};
     function debtFor(key, make) { return debtIndex[key] || (debtIndex[key] = make()); }
+    /* The debts one arrow adds on top of what its source box rests on: the source box, if assumed,
+       cited or open, and the arrow itself, if Lean does not check it. */
+    const edgeDebts = {};
+    edges.forEach(e => {
+      const ks = [], m = byId[e.from];
+      if (m && (m.k === 'as' || m.k === 'ci' || m.k === 'op')) {
+        ks.push('box:' + m.id);
+        debtFor('box:' + m.id, () => ({ key: 'box:' + m.id, type: m.k, id: m.id, label: m.t,
+          node: m, blocks: [], frees: [], freesWhole: [] }));
+      }
+      if (e.kind === 'missing' || e.kind === 'context' || e.kind === 'unknown') {
+        ks.push('arrow:' + e.key);
+        debtFor('arrow:' + e.key, () => ({ key: 'arrow:' + e.key, type: 'arrow', sub: e.kind,
+          edge: e, label: (byId[e.from] || {}).t + ' → ' + (byId[e.to] || {}).t, blocks: [], frees: [] }));
+      }
+      edgeDebts[e.key] = ks;
+    });
+    const alt = id => !!(byId[id] && byId[id].alternatives);
+    /* The debts every way of reaching a box rests on. Each arrow in is one route: an ordinary box
+       needs all of its routes, so their debts add up; a box with alternatives needs only one, so
+       only the debts its routes share count. The map runs downward, so the recursion ends. */
+    const needMemo = {};
+    function needed(id) {
+      if (needMemo[id]) return needMemo[id];
+      needMemo[id] = new Set();
+      const routes = (up[id] || []).map(e => new Set([...needed(e.from), ...edgeDebts[e.key]]));
+      let s;
+      if (alt(id) && routes.length) s = routes.reduce((a, b) => new Set([...a].filter(k => b.has(k))));
+      else { s = new Set(); routes.forEach(r => r.forEach(k => s.add(k))); }
+      return (needMemo[id] = s);
+    }
+    /* Whether a box is reached from the axioms once the debts that pass settled() are settled. */
+    function clearWith(settled) {
+      const memo = {};
+      const ok = id => {
+        if (id in memo) return memo[id];
+        memo[id] = false;
+        const routes = (up[id] || []).map(e => edgeDebts[e.key].every(settled) && ok(e.from));
+        return (memo[id] = !routes.length ? true : alt(id) ? routes.some(Boolean) : routes.every(Boolean));
+      };
+      return ok;
+    }
+    const isArrow = k => k.startsWith('arrow:');
+    const clearAll = clearWith(() => false), clearBoxes = clearWith(isArrow);
     const info = {};
     nodes.forEach(n => {
       const u = upstream(n.id);
-      const debts = [];
-      u.boxes.forEach(id => {
-        const m = byId[id];
-        if (m && (m.k === 'as' || m.k === 'ci' || m.k === 'op'))
-          debts.push(debtFor('box:' + id, () => ({ key: 'box:' + id, type: m.k, id: id, label: m.t,
-            node: m, blocks: [], frees: [], freesWhole: [] })));
-      });
-      u.arrows.forEach(e => {
-        if (e.kind === 'missing' || e.kind === 'context' || e.kind === 'unknown')
-          debts.push(debtFor('arrow:' + e.key, () => ({ key: 'arrow:' + e.key, type: 'arrow', sub: e.kind,
-            edge: e, label: (byId[e.from] || {}).t + ' → ' + (byId[e.to] || {}).t, blocks: [], frees: [] })));
-      });
-      const boxDebts = debts.filter(d => d.type !== 'arrow');
+      /* every debt on some route above, in the order boxes then arrows */
+      const above = [];
+      u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
+      u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
+      const need = needed(n.id);
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
-        debts: debts,
-        /* the map's filled box: nothing assumed, cited or open above it */
-        whole: n.k === 'pr' && !boxDebts.length,
-        /* stricter: every arrow above it is checked by Lean too */
-        strict: n.k === 'pr' && !debts.length
+        /* the debts that hold it back: those on every route above it */
+        debts: above.filter(d => need.has(d.key)),
+        /* debts on some routes above it but not all; empty unless a box with alternatives is above */
+        someRoutes: above.filter(d => !need.has(d.key)),
+        /* the map's filled box: some route above it rests on nothing assumed, cited or open */
+        whole: n.k === 'pr' && clearBoxes(n.id),
+        /* stricter: on that route every arrow is checked by Lean too */
+        strict: n.k === 'pr' && clearAll(n.id),
+        _above: above
       };
     });
     const results = nodes.filter(n => n.k === 'pr');
-    /* blocks: the results that rest on a debt. frees: the results for which it is the only debt,
-       so settling it alone makes them rest on the axioms through Lean-checked steps. freesWhole: the
-       results for which it is the only box assumed, cited or open above, so settling it alone fills
-       their box on the map. */
+    /* blocks: the results that rest on a debt on every route. frees: the results that settling it
+       alone would bring down to the axioms through Lean-checked steps. freesWhole: the results whose
+       box settling it alone would fill on the map. Without alternatives above a result, frees and
+       freesWhole are the results for which it is the only debt, or the only box debt. */
     results.forEach(n => {
-      const ds = info[n.id].debts, boxes = ds.filter(d => d.type !== 'arrow');
-      ds.forEach(d => d.blocks.push(n.id));
-      if (ds.length === 1) ds[0].frees.push(n.id);
-      if (boxes.length === 1) boxes[0].freesWhole.push(n.id);
+      const i = info[n.id];
+      i.debts.forEach(d => d.blocks.push(n.id));
+      i._above.forEach(d => {
+        if (!i.strict && clearWith(k => k === d.key)(n.id)) d.frees.push(n.id);
+        if (d.type !== 'arrow' && !i.whole && clearWith(k => k === d.key || isArrow(k))(n.id))
+          d.freesWhole.push(n.id);
+      });
     });
+    nodes.forEach(n => { delete info[n.id]._above; });
     const typeRank = {}; DEBT_TYPES.forEach((t, i) => { typeRank[t.key] = i; });
     const debts = Object.values(debtIndex).sort((p, q) =>
       typeRank[p.type] - typeRank[q.type] || q.blocks.length - p.blocks.length || p.label.localeCompare(q.label));

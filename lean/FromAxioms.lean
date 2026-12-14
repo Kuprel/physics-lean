@@ -64,6 +64,8 @@ import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
 import FromAxioms.Links
+import FromAxioms.GravityLinks
+import FromAxioms.FieldLinks
 import FromAxioms.Helicity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
@@ -129,6 +131,8 @@ Each file follows one step of the page.
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
+| Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
+| Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

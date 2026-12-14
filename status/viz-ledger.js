@@ -32,9 +32,18 @@
       return null;
     }
 
-    /* Columns: the debts, already sorted by type and then by how many results rest on each. */
-    const groups = m.DEBT_TYPES.map(t => ({ type: t.key, label: t.label, cols: m.debts.filter(d => d.type === t.key) }))
-      .filter(g => g.cols.length);
+    /* Columns: the debts, already sorted by type and then by how many results rest on each. A debt no
+       result rests on, on any route, would be an empty column, so it gets none: open boxes sit at the
+       ends of the map, and a cited box can have no result below it. A box group then names its share
+       of the map's boxes of that kind, so its count reads against the map's legend. */
+    const onSome = new Set();
+    m.results.forEach(n => (info[n.id].someRoutes || []).forEach(d => onSome.add(d.key)));
+    const kindOf = { as: 'as', ci: 'ci', op: 'op' };
+    const groups = m.DEBT_TYPES.map(t => {
+      const cols = m.debts.filter(d => d.type === t.key && (d.blocks.length || onSome.has(d.key)));
+      const all = kindOf[t.key] ? m.nodes.filter(n => n.k === kindOf[t.key]).length : cols.length;
+      return { type: t.key, label: t.label, cols, all };
+    }).filter(g => g.cols.length);
     const cols = [].concat(...groups.map(g => g.cols));
     const colIndex = new Map(cols.map((d, i) => [d.key, i]));
 
@@ -42,7 +51,8 @@
     const order = new Map(m.nodes.map((n, i) => [n.id, i]));
     const parts = m.PARTS.map(p => ({ key: p.key, label: p.label,
       rows: m.results.filter(n => info[n.id].part === p.key)
-        .sort((a, b) => info[a.id].debts.length - info[b.id].debts.length || order.get(a.id) - order.get(b.id)) }))
+        .sort((a, b) => info[b.id].strict - info[a.id].strict || info[a.id].debts.length - info[b.id].debts.length ||
+          order.get(a.id) - order.get(b.id)) }))
       .filter(p => p.rows.length);
 
     /* Sizes. The matrix fits the card when it can; on a phone it scrolls sideways under sticky row labels. */
@@ -50,7 +60,7 @@
     const GAP = 10, COUNT_W = 38, nGaps = groups.length - 1;
     const colP = Math.max(10, Math.min(13, Math.floor((W - (narrow ? 136 : 220) - COUNT_W - GAP * nGaps) / cols.length)));
     const rowP = Math.max(13, colP);
-    const labelW = narrow ? 136 : Math.max(220, Math.min(340, W - COUNT_W - GAP * nGaps - cols.length * colP - 2));
+    const labelW = narrow ? 136 : Math.max(220, Math.min(480, W - COUNT_W - GAP * nGaps - cols.length * colP - 2));
     const HEAD = narrow ? 170 : 190, TOP = HEAD + 6, BAND = 28, MARGIN = 48;
 
     const colX = []; let x = 0;
@@ -60,22 +70,27 @@
     const rows = []; let y = TOP;
     parts.forEach((p, pi) => {
       p.y = y; y += BAND;
-      p.rows.forEach(n => { rows.push({ n, y, part: p, debts: info[n.id].debts }); y += rowP; });
+      p.rows.forEach(n => {
+        rows.push({ n, y, part: p, debts: info[n.id].debts, some: info[n.id].someRoutes, done: info[n.id].strict });
+        y += rowP;
+      });
       if (pi < parts.length - 1) y += 6;
     });
     const matBottom = y + 6, H = matBottom + MARGIN + 8;
 
     /* Two SVGs side by side: the row labels stay put while the matrix scrolls on a narrow screen. */
-    const left = K.svg('svg', { width: labelW, height: H, role: 'img', 'aria-label': 'Results checked by machine, grouped by part', style: 'overflow:visible' });
-    const right = K.svg('svg', { width: rightW, height: H, role: 'img',
+    const left = K.svg('svg', { width: labelW, height: H, role: 'group', 'aria-label': 'Results checked by machine, grouped by part, each a link to its box on the map', style: 'overflow:visible' });
+    const right = K.svg('svg', { width: rightW, height: H, role: 'group',
       'aria-label': `A matrix of ${rows.length} results against ${cols.length} things they still rest on` });
     const wrap = K.el('div', { style: 'display:flex;width:max-content;min-width:100%' }, [
       K.el('div', { style: `position:sticky;left:0;z-index:1;background:var(--surface);flex:0 0 ${labelW}px` }, [left]),
       K.el('div', { style: 'flex:0 0 auto' }, [right])]);
 
     /* Legend: the type of each column, and the shading of a row with nothing left to settle. */
-    const legend = K.legend(groups.map(g => ({ label: g.label, cat: K.debtCat(g.type) })).concat([
-      { label: 'Result with no gap: every step above it is checked in Lean', color: K.color('checked'), fillColor: K.wash('checked') }]));
+    /* A box group's share is always in the legend too, since its header may have room only for the count. */
+    const legend = K.legend(groups.map(g => ({ cat: K.debtCat(g.type), label: g.all > g.cols.length
+      ? `${g.label}: ${g.cols.length} of the map's ${g.all} have a result resting on them` : g.label })).concat([
+      { label: 'Result with no gap on some route: every step on it is checked in Lean', color: K.color('checked'), fillColor: K.wash('checked') }]));
     /* The legend stays in view while the matrix scrolls sideways. */
     legend.style.cssText = `position:sticky;left:0;max-width:${Math.max(200, W)}px`;
     el.append(legend, wrap);
@@ -89,9 +104,16 @@
 
     /* Column group headers: the type in words, with a rule in its color beneath. */
     groups.forEach(g => {
-      const n = g.cols.length;
-      const text = K.clip(g.label + ' (' + n + ')', g.x1 - g.x0, fontBold);
-      right.append(K.svg('text', { x: g.x0, y: 12, class: 'strong', text }));
+      const n = g.cols.length, w = g.x1 - g.x0;
+      const full = g.label + ' (' + n + (g.all > n ? ' of ' + g.all : '') + ')';
+      /* A narrow group drops the share first (the hover title keeps it), then clips the name, never the count. */
+      const fits = t => K.measure(t, fontBold) <= w, short = g.label + ' (' + n + ')';
+      const count = ' (' + n + ')', room = w - K.measure(count, fontBold);
+      const text = fits(full) ? full : fits(short) ? short
+        : room >= 24 ? K.clip(g.label, room, fontBold) + count : K.clip(String(n), w, fontBold);
+      const head = K.svg('text', { x: g.x0, y: 12, class: 'strong', text });
+      if (text !== full) head.append(K.svg('title', { text: full }));
+      right.append(head);
       right.append(K.svg('rect', { x: g.x0 + 1, y: 17, width: g.x1 - g.x0 - 2, height: 3, rx: 1.5, fill: K.color(K.debtCat(g.type)) }));
     });
 
@@ -116,7 +138,7 @@
       return head + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(KIND_NOTE[d.type === 'arrow' ? d.sub : d.type] || '')}</div>` +
         K.tipRow('Type', typeLabel[d.type], cat) +
         K.tipRow('Results resting on it', d.blocks.length) +
-        (d.frees.length ? K.tipRow('Results it alone holds back', d.frees.length) : '');
+        (d.frees.length ? K.tipRow('Results settling it alone would free', d.frees.length) : '');
     }
     const colText = [];
     cols.forEach((d, i) => {
@@ -143,13 +165,15 @@
       left.append(t);
     });
 
-    /* Rows with no debt read as complete: a wash across the matrix, with a note on the first. */
+    /* Rows with nothing left to settle read as complete: a wash across the matrix, with a note on the first. */
     parts.forEach(p => {
-      const done = rows.filter(r => r.part === p && !r.debts.length);
+      const done = rows.filter(r => r.part === p && r.done);
       if (!done.length) return;
       const y0 = done[0].y, h = done.length * rowP;
       right.append(K.svg('rect', { x: 0, y: y0 + 1, width: matW, height: h - 2, rx: 3, fill: K.wash('checked') }));
-      const note = 'Nothing left to settle: every box and arrow above ' + (done.length === 1 ? 'it' : 'these') + ' is checked in Lean';
+      const note = done.some(r => r.some.length)
+        ? 'Nothing left to settle: each of these has a route on which every box and arrow is checked in Lean'
+        : 'Nothing left to settle: every box and arrow above ' + (done.length === 1 ? 'it' : 'these') + ' is checked in Lean';
       right.append(K.svg('text', { x: 6, y: y0 + rowP / 2 + 4, class: 'ink', text: K.clip(note, matW - 12, font) }));
     });
 
@@ -163,6 +187,15 @@
         r.set.add(i);
         cellG.append(K.svg('rect', { x: colX[i] + 1, y: r.y + 1, width: colP - 2, height: rowP - 2, rx: 2,
           fill: K.color(K.debtCat(d.type)) }));
+      });
+      /* below a box with alternatives: a gap on some routes but not all, drawn as a pale cell */
+      r.someSet = new Set();
+      r.some.forEach(d => {
+        const i = colIndex.get(d.key);
+        if (i == null) return;
+        r.someSet.add(i);
+        cellG.append(K.svg('rect', { x: colX[i] + 1, y: r.y + 1, width: colP - 2, height: rowP - 2, rx: 2,
+          fill: K.wash(K.debtCat(d.type)), stroke: K.color(K.debtCat(d.type)), 'stroke-width': 0.75 }));
       });
     });
     right.append(cellG);
@@ -183,8 +216,12 @@
       const by = {}; r.debts.forEach(d => { by[d.type] = (by[d.type] || 0) + 1; });
       return `<b>${K.esc(r.n.t)}</b><div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.debts.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
-          K.tipRow('All gaps', r.debts.length)
-          : '<div>Rests on nothing assumed, cited or open, and every arrow above it is checked in Lean.</div>');
+          K.tipRow('All gaps', r.debts.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
+          : r.done ? (r.some.length
+            ? '<div>One route above it rests on nothing assumed, cited or open, with every arrow checked in Lean.</div>' +
+              K.tipRow('Gaps on other routes', r.some.length)
+            : '<div>Rests on nothing assumed, cited or open, and every arrow above it is checked in Lean.</div>')
+          : K.tipRow('Gaps on some routes only', r.some.length));
     }
 
     /* Bottom margin: how many results rest on each debt, as short bars hanging from a baseline. */
@@ -225,10 +262,11 @@
     function cellTip(i, j) {
       const r = rows[j], d = cols[i], on = r.set.has(i);
       const name = d.type === 'arrow' ? debtName(d, 1e9) : d.label;
-      return `<b>${K.esc(r.n.t)}</b><div class="k" style="margin:.2rem 0 .35rem">${on ? 'rests on' : 'does not rest on'}</div>` +
+      const how = on ? 'rests on' : r.someSet.has(i) ? 'rests on, on some routes only,' : 'does not rest on';
+      return `<b>${K.esc(r.n.t)}</b><div class="k" style="margin:.2rem 0 .35rem">${how}</div>` +
         `<b>${K.esc(name)}</b><div class="k" style="margin:.2rem 0 .35rem">${K.esc(KIND_NOTE[d.type === 'arrow' ? d.sub : d.type] || '')}</div>` +
         K.tipRow('Type', typeLabel[d.type], K.debtCat(d.type)) +
-        K.tipRow('Gaps above this result', r.debts.length) +
+        K.tipRow('Gaps on every route above this result', r.debts.length) +
         K.tipRow('Results resting on this', d.blocks.length);
     }
     let cur = '';
@@ -277,7 +315,10 @@
         list: r.debts.length ? groups.map(g => {
           const ds = r.debts.filter(d => d.type === g.type).sort((p, q) => colIndex.get(p.key) - colIndex.get(q.key));
           return ds.length ? g.label + ': ' + ds.map(fullName).join('; ') + '.' : '';
-        }).filter(Boolean).join(' ') : 'Nothing: every box and arrow above it is checked in Lean.',
+        }).filter(Boolean).join(' ') : !r.done
+          ? 'No single gap: every route above it has one, but none lies on all of them (' + r.some.length + ' on some routes).'
+          : r.some.length ? 'Nothing on one route: every box and arrow on it is checked in Lean (' + r.some.length +
+            ' gaps lie on other routes).' : 'Nothing: every box and arrow above it is checked in Lean.',
         links: [].concat(...groups.map(g => {
           const ds = r.debts.filter(d => d.type === g.type).sort((p, q) => colIndex.get(p.key) - colIndex.get(q.key));
           if (!ds.length) return [];
@@ -293,19 +334,30 @@
     /* A checkable title, from the counts now. */
     title(ctx) {
       const m = ctx.model, n = m.results.length;
-      const ds = m.results.map(r => m.info[r.id].debts.length), some = ds.filter(Boolean);
-      if (!n || !some.length) return 'What each result still rests on';
-      return `${n - some.length} of the ${n} results rest on no gap; the others rest on ` +
-        `${Math.min(...some)} to ${Math.max(...some)} each`;
+      const open = m.results.filter(r => !m.info[r.id].strict);
+      if (!n || !open.length) return 'What each result still rests on';
+      /* A result below alternatives can need no single gap and still not be clear: every route has
+         some gap, but no gap is on all of them. Such results are counted apart, not as zero. */
+      const ds = open.map(r => m.info[r.id].debts.length).filter(k => k > 0), split = open.length - ds.length;
+      const head = `${n - open.length} of the ${n} results have a route with no gap`;
+      const rest = ds.length ? `${split ? '; ' + ds.length + ' others' : '; the others'} rest on ` +
+        (Math.min(...ds) === Math.max(...ds) ? ds[0] : `${Math.min(...ds)} to ${Math.max(...ds)}`) + ' each' : '';
+      const alt = split ? `; ${split} more have a gap on every route but none shared by all` : '';
+      return head + rest + alt;
     },
     lede: 'Each row is a result checked by machine; each column is something it still rests on that is not yet a ' +
       'Lean-checked step from the axioms. Look for the few columns at the left of each group that nearly every row ' +
       'shares, and for the shaded rows at the top of each part, which rest on nothing at all.',
-    how: 'A result rests on a gap when the gap lies on some path of arrows above it on the map. A gap is a box ' +
+    how: 'A result rests on a gap when the gap lies on a path of arrows above it on the map. A box marked as ' +
+      'having alternatives follows from any one of the boxes above it, so there a gap counts only when every ' +
+      'route has it; a gap on some routes only is drawn as a pale cell. A gap is a box ' +
       'that is assumed, cited or open, or an arrow that Lean does not check: an arrow between two checked boxes ' +
       'with no Lean proof path, or one argued only in words. Rows are grouped by part and sorted by their number ' +
       'of gaps, fewest first; columns are grouped by type and sorted by how many results rest on each, shown by ' +
-      'the bars along the bottom. Open boxes sit at the ends of the map, so no result rests on them. Hover a cell ' +
+      'the bars along the bottom. Only a gap that some result rests on gets a column, so where a group gives two ' +
+      'numbers, in the legend and in its header when there is room, the first counts the boxes of that kind that ' +
+      'hold a result back and the second all such boxes on the map. Open boxes sit at the ends of the map, so no result rests on them and they get no column. ' +
+      'Hover a cell ' +
       'for the pair, or click a row to open its box on the map.',
     render
   });

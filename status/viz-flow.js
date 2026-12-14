@@ -110,7 +110,7 @@
     place(2, (a, b) => a.pi - b.pi || a.hi - b.hi || a.fi - b.fi);
 
     const fullH = headH + H + 8;
-    const svg = K.svg('svg', { width: W, height: fullH, viewBox: `0 0 ${W} ${fullH}`, role: 'img',
+    const svg = K.svg('svg', { width: W, height: fullH, viewBox: `0 0 ${W} ${fullH}`, role: 'group',
       'aria-label': `Alluvial diagram of ${total} arrows: the kind of box each leaves, how it is justified, and the part it enters.` });
     const defs = K.svg('defs');
     svg.append(defs);

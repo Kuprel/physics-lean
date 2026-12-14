@@ -119,7 +119,7 @@
     const plotTop = lay[0].top, plotBottom = lay[lay.length - 1].bottom;
     const height = plotBottom + 40;
 
-    const svg = K.svg('svg', { class: 'history', width: W, height, role: 'img',
+    const svg = K.svg('svg', { class: 'history', width: W, height, role: 'group',
       'aria-label': 'Four step charts over the commit history: Lean theorems, boxes and checked boxes, arrows with and without a Lean proof, and items done and open on the list of things to prove. The table view lists every value.' });
     root.append(svg);
 
@@ -323,8 +323,8 @@
       const H = ((window.MAP_STATUS || {}).history || []);
       const a = H.find(p => p.proofArrows != null);
       return 'Each point is a commit on the main branch, read back with git by map/tools/status.js; the last point is ' +
-        'this version of the page, counted when it was published. Theorems are the lines that declare a theorem or lemma in the Lean library (in this version, only ' +
-        'modules the library imports). Boxes come from the map’s data files, arrows from the index of Lean proofs in map/formal.js' +
+        'this version of the page, counted when it was published. Theorems are the lines that declare a theorem or lemma in the Lean library, outside comments (in this version, only ' +
+        'modules the library imports), so the last point matches the count the map gives. Boxes come from the map’s data files, arrows from the index of Lean proofs in map/formal.js' +
         (a && a.sha !== NOW ? ', which first appears at commit ' + K.esc(a.sha) : '') + ', and items from the ticked and unticked lines of TODO.md. ' +
         'A count that a commit did not have yet is left out, so its line starts later. Each panel has its own scale from zero; times are in your ' +
         'time zone. Hover, or focus the chart and use the arrow keys, to read every count at a commit; "Even spacing" gives each commit the same width.';

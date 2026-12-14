@@ -102,6 +102,8 @@ window.MAP_SOURCES = {
   gibbs1902: {"a": "Josiah Willard Gibbs", "t": "Elementary Principles in Statistical Mechanics", "v": "Charles Scribner's Sons (reissued by Cambridge University Press, 2010)", "y": 1902, "u": "https://doi.org/10.1017/CBO9780511686948"},
   wehrl1978: {"a": "Alfred Wehrl", "t": "General properties of entropy", "v": "Reviews of Modern Physics 50, 221", "y": 1978, "u": "https://doi.org/10.1103/RevModPhys.50.221"},
   unruh1976: {"a": "William Unruh", "t": "Notes on black-hole evaporation", "v": "Physical Review D 14, 870", "y": 1976, "u": "https://doi.org/10.1103/PhysRevD.14.870"},
+  hartle1976: {"a": "James Hartle and Stephen Hawking", "t": "Path-integral derivation of black-hole radiance", "v": "Physical Review D 13, 2188", "y": 1976, "u": "https://doi.org/10.1103/PhysRevD.13.2188"},
+  wald1994: {"a": "Robert Wald", "t": "Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics", "v": "University of Chicago Press", "y": 1994, "u": "https://press.uchicago.edu/ucp/books/book/chicago/Q/bo3684008.html"},
   crispino2008: {"a": "Luís Crispino and others", "t": "The Unruh effect and its applications", "v": "Reviews of Modern Physics 80, 787", "y": 2008, "u": "https://doi.org/10.1103/RevModPhys.80.787"},
   martin1959: {"a": "Paul Martin and Julian Schwinger", "t": "Theory of Many-Particle Systems. I", "v": "Physical Review 115, 1342", "y": 1959, "u": "https://doi.org/10.1103/PhysRev.115.1342"},
   planck1901: {"a": "Max Planck", "t": "Ueber das Gesetz der Energieverteilung im Normalspectrum", "v": "Annalen der Physik 309, 553", "y": 1901, "u": "https://doi.org/10.1002/andp.19013090310"},

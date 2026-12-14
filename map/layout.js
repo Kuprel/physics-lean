@@ -32,20 +32,21 @@
     return out;
   }
 
-  /* The curve between two waypoints: it leaves and arrives vertically. */
+  /* The curve between two waypoints: it leaves and arrives vertically. `hs` gives other handles, for a
+     curve on its own track. */
   function handle(p, q) { return Math.min(Math.abs(q[1] - p[1]) * 0.5, 34); }
-  function curvePoint(p, q, t) {
+  function curvePoint(p, q, t, hs) {
     const h = handle(p, q), u = 1 - t;
-    const c1 = [p[0], p[1] + h], c2 = [q[0], q[1] - h];
+    const c1 = [p[0], p[1] + (hs ? hs[0] : h)], c2 = [q[0], q[1] - (hs ? hs[1] : h)];
     return [u * u * u * p[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * q[0],
       u * u * u * p[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * q[1]];
   }
 
   /* Is that curve clear of every box, apart from the two it joins? */
-  function curveClear(p, q, P, skip) {
+  function curveClear(p, q, P, skip, hs) {
     const steps = Math.max(12, Math.round((Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1])) / 9));
     for (let i = 0; i <= steps; i++) {
-      const pt = curvePoint(p, q, i / steps);
+      const pt = curvePoint(p, q, i / steps, hs);
       for (const r in P.rows) {
         const top = rowTop(+r), bot = top + (+r === 0 ? G.BANNER_H : G.NODEH);
         if (pt[1] < top - G.PAD || pt[1] > bot + G.PAD) continue;
@@ -93,15 +94,94 @@
     return pts;
   }
 
+  /* Arrows that pass a row through the same gap would share one vertical run and could not be told
+     apart. Each gets its own lane, LANE apart, in the order of where it comes from and goes to, so the
+     lanes do not cross. A lane that would bring its curves onto a box keeps the shared run. */
+  const LANE = 7;
+  function lanes(edges, P) {
+    const runs = {};
+    edges.forEach(e => {
+      for (let i = 1; i + 1 <= e.pts.length - 2; i++) {
+        const a = e.pts[i], b = e.pts[i + 1];
+        if (a[0] !== b[0] || b[1] - a[1] !== G.NODEH + 2 * (G.PAD + 4)) continue;
+        const r = Math.round((a[1] + G.PAD + 4 - G.ROW1_Y) / G.ROWH) + 1;
+        (runs[r] = runs[r] || []).push({ e: e, i: i, x: a[0] });
+      }
+    });
+    Object.keys(runs).forEach(r => {
+      const list = runs[r].sort((p, q) => p.x - q.x), boxes = P.rows[r] || [];
+      for (let s = 0; s < list.length;) {
+        let t = s + 1;
+        while (t < list.length && list[t].x - list[t - 1].x < LANE) t++;
+        const group = list.slice(s, t);
+        s = t;
+        if (group.length < 2) continue;
+        const base = group.reduce((sum, g) => sum + g.x, 0) / group.length;
+        let lo = -Infinity, hi = Infinity;
+        boxes.forEach(b => {
+          if (b.x + b.w <= base) lo = Math.max(lo, b.x + b.w + G.PAD + 1);
+          else if (b.x >= base) hi = Math.min(hi, b.x - G.PAD - 1);
+        });
+        const order = g => { const p = g.e.pts; return p[g.i - 1][0] + p[g.i + 2][0]; };
+        group.sort((p, q) => order(p) - order(q));
+        const span = (group.length - 1) * LANE;
+        const step = hi - lo < span ? (hi - lo) / (group.length - 1) : LANE;
+        const first = Math.min(Math.max(base - (group.length - 1) * step / 2, lo), hi - (group.length - 1) * step);
+        let last = -Infinity;
+        group.forEach((g, j) => {
+          const want = Math.min(hi, Math.max(first + j * step, last + step)), p = g.e.pts, old = p[g.i][0];
+          const skip = {}; skip[g.e.from] = 1; skip[g.e.to] = 1;
+          const fits = x => { p[g.i][0] = x; p[g.i + 1][0] = x; return curveClear(p[g.i - 1], p[g.i], P, skip) && curveClear(p[g.i + 1], p[g.i + 2], P, skip); };
+          if (![want, (want + old) / 2, want + step / 2, want - step / 2].some(fits)) fits(old);
+          last = p[g.i][0];
+        });
+      }
+    });
+  }
+
+  /* Long, shallow arrows between neighboring rows that fan out of one box (or into one box) would run on
+     top of each other across the gap. Each gets its own track: the one going farthest runs nearest the
+     box it shares, the nearest one farthest from it, so the fan does not cross itself. On track t the long
+     run of the curve sits that far down the gap, from 0 at the top to 1 at the bottom. A track that would
+     bring the curve near a box moves toward the middle. */
+  function trackHandles(p, q, track) { const dy = q[1] - p[1]; return [4 + track * (dy - 10), dy - 4 - track * (dy - 10)]; }
+  function tracks(edges, P) {
+    const wide = e => {
+      const a = P.byId[e.from], b = P.byId[e.to];
+      if (e.pts.length !== 2 || b.r - a.r !== 1) return 0;
+      const dx = e.pts[1][0] - e.pts[0][0], dy = e.pts[1][1] - e.pts[0][1];
+      return Math.abs(dx) > 2.5 * dy ? Math.sign(dx) : 0;
+    };
+    const fans = (keyOf, near) => {
+      const groups = {};
+      edges.forEach(e => { const s = wide(e); if (s && e.track == null) (groups[keyOf(e) + s] = groups[keyOf(e) + s] || []).push(e); });
+      Object.keys(groups).forEach(k => {
+        const g = groups[k];
+        if (g.length < 2) return;
+        g.sort((p, q) => Math.abs(p.pts[1][0] - p.pts[0][0]) - Math.abs(q.pts[1][0] - q.pts[0][0]));
+        g.forEach((e, i) => {
+          const u = i / (g.length - 1), t = near ? 0.75 - 0.5 * u : 0.25 + 0.5 * u;
+          const skip = {}; skip[e.from] = 1; skip[e.to] = 1;
+          const end = [e.pts[1][0], e.pts[1][1] - 5];
+          const fit = [t, (2 * t + 0.5) / 3, (t + 1) / 3].find(v => curveClear(e.pts[0], end, P, skip, trackHandles(e.pts[0], end, v)));
+          if (fit != null) e.track = fit;
+        });
+      });
+    };
+    fans(e => e.from, true);
+    fans(e => e.to, false);
+  }
+
   /* The path through the waypoints, and the arrowhead at its end. Routes always arrive from above. */
-  function pathOf(pts) {
+  function pathOf(pts, track) {
     const tip = pts[pts.length - 1];
     const p = pts.slice(0, -1).concat([[tip[0], tip[1] - 5]]);
     const f = v => v.toFixed(1);
     let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
     for (let i = 1; i < p.length; i++) {
       const A = p[i - 1], B = p[i], h = handle(A, B);
-      d += ' C' + f(A[0]) + ' ' + f(A[1] + h) + ' ' + f(B[0]) + ' ' + f(B[1] - h) + ' ' + f(B[0]) + ' ' + f(B[1]);
+      const hs = track == null ? [h, h] : trackHandles(A, B, track), ha = hs[0], hb = hs[1];
+      d += ' C' + f(A[0]) + ' ' + f(A[1] + ha) + ' ' + f(B[0]) + ' ' + f(B[1] - hb) + ' ' + f(B[0]) + ' ' + f(B[1]);
     }
     const head = [[tip[0], tip[1]], [tip[0] - 3.7, tip[1] - 7.5], [tip[0] + 3.7, tip[1] - 7.5]]
       .map(q => f(q[0]) + ',' + f(q[1])).join(' ');
@@ -126,9 +206,11 @@
         e.sx = b.r === 0 ? e.tx : spread(b, i, out[id].length);
       });
     });
+    edges.forEach(e => { e.pts = route(e, P); });
+    lanes(edges, P);
+    tracks(edges, P);
     edges.forEach(e => {
-      e.pts = route(e, P);
-      const g = pathOf(e.pts);
+      const g = pathOf(e.pts, e.track);
       e.d = g.d; e.head = g.head;
     });
     return { W: P.W, H: P.H, byId: P.byId, rows: P.rows, edges: edges, G: G, rowTop: rowTop, curveClear: curveClear };

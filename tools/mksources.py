@@ -68,6 +68,8 @@ ORDER = [
     ('AreaCapacity', 'Edge · AreaCapacity', 'FromAxioms/AreaCapacity.lean'),
     ('Connections', 'Across steps · Connections', 'FromAxioms/Connections.lean'),
     ('Links', 'Across steps · Links', 'FromAxioms/Links.lean'),
+    ('GravityLinks', 'Across steps · GravityLinks', 'FromAxioms/GravityLinks.lean'),
+    ('FieldLinks', 'Across steps · FieldLinks', 'FromAxioms/FieldLinks.lean'),
     ('AntiDeSitter', 'Edge · AntiDeSitter', 'FromAxioms/AntiDeSitter.lean'),
     ('AdSScalar', 'Edge · AdSScalar', 'FromAxioms/AdSScalar.lean'),
     ('BTZ', 'Edge · BTZ', 'FromAxioms/BTZ.lean'),

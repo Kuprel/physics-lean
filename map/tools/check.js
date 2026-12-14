@@ -48,10 +48,26 @@ for (const n of nodes) {
   }
 }
 
-/* 3. text rules */
-for (const n of nodes) for (const key of ['l', 't', 's', 'x', 'g']) {
+/* 3. text rules. No long dash (U+2013 or U+2014) in any text or formula, and no '--' inside
+   \text{...}, where KaTeX would set it as a long dash. */
+function textArgs(v) {
+  const out = [], re = /\\(?:text(?:rm|it|bf|sf|tt|normal)?|mbox)\s*\{/g;
+  let m;
+  while ((m = re.exec(v))) {
+    let depth = 1, i = re.lastIndex;
+    for (; i < v.length && depth; i++) {
+      if (v[i] === '\\') { i++; continue; }
+      if (v[i] === '{') depth++; else if (v[i] === '}') depth--;
+    }
+    out.push(v.slice(re.lastIndex, i - 1));
+  }
+  return out;
+}
+for (const n of nodes) for (const key of ['l', 't', 's', 'x', 'g', 'math', 'eq', 'srcNote']) {
   const v = n[key]; if (!v) continue;
-  if (/[–—]/.test(v)) bad('long dash in ' + n.id + '.' + key);
+  if (typeof v !== 'string') { bad(n.id + '.' + key + ' is not text'); continue; }
+  if (/[\u2013\u2014]/.test(v)) bad('long dash in ' + n.id + '.' + key);
+  for (const arg of textArgs(v)) if (arg.includes('--')) bad("'--' inside \\text in " + n.id + '.' + key + ': ' + arg);
   if (key === 'l') for (const line of v.split('|')) {
     const wpx = line.length * 6.5;
     if (!n.span && wpx > L.G.NODEW - 12) bad('label line too wide in ' + n.id + ': "' + line + '" (' + line.length + ' chars)');
@@ -68,17 +84,16 @@ for (const n of nodes) {
   for (const ref of n.src || []) {
     const key = ref.split('#')[0];
     if (!works[key]) bad('no such publication: ' + key + ' (in ' + n.id + ')');
-    if (/[–—]/.test(ref)) bad('long dash in a reference of ' + n.id);
+    if (/[\u2013\u2014]/.test(ref)) bad('long dash in a reference of ' + n.id);
     citedKeys.add(key);
   }
-  if (n.srcNote && /[–—]/.test(n.srcNote)) bad('long dash in ' + n.id + '.srcNote');
 }
 for (const [key, w] of Object.entries(works)) {
   if (!/^[a-z][a-z0-9]*$/.test(key)) bad('publication key not lower case letters and digits: ' + key);
   if (!citedKeys.has(key)) bad('publication never cited: ' + key);
   for (const f of ['a', 't', 'v', 'u']) {
     if (typeof w[f] !== 'string' || !w[f].trim()) bad('publication ' + key + ' lacks ' + f);
-    else if (/[–—]/.test(w[f])) bad('long dash in publication ' + key + '.' + f);
+    else if (/[\u2013\u2014]/.test(w[f])) bad('long dash in publication ' + key + '.' + f);
   }
   if (!Number.isInteger(w.y) || w.y < 1600 || w.y > 2100) bad('publication ' + key + ' has no year');
   if (typeof w.u === 'string' && !/^https:\/\/\S+$/.test(w.u)) bad('publication ' + key + ' address is not https');

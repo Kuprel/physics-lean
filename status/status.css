@@ -92,6 +92,7 @@ main{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 4rem;display:flex;flex-d
 .viz svg .hit{fill:transparent;cursor:pointer}
 .viz svg .hit:hover,.viz svg .hit.on{fill:var(--hover)}
 .viz svg a{text-decoration:none}
+.viz svg a:focus-visible,.viz svg [tabindex]:focus-visible{outline:2px solid var(--c-checked);outline-offset:1px}
 
 /* legend */
 .legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font:500 .82rem/1.2 var(--font-display);color:var(--muted);
