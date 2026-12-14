@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/* Writes map/status-data.js for the status page and the map's color modes.
+   Run from the repository after python3 map/tools/leanindex.py and node map/tools/check.js:
+     node map/tools/status.js
+   It reads the git history of main, the map data and the Lean proof index (decls.json). */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..', '..');
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
+  stdio: ['ignore', 'pipe', 'ignore'] });
+/* The text of a file at a commit, or null where the commit does not have it. */
+function show(sha, file) {
+  if (!show.files || show.files.sha !== sha) {
+    show.files = new Set(git('ls-tree', '-r', '--name-only', sha).trim().split('\n'));
+    show.files.sha = sha;
+  }
+  return show.files.has(file) ? git('show', sha + ':' + file) : null;
+}
+
+/* The map's boxes in a given version of the data files (null if they do not parse). */
+function boxesFrom(read) {
+  const ctx = { window: {} }; ctx.globalThis = ctx; vm.createContext(ctx);
+  let any = false;
+  for (const f of ['map/data-1.js', 'map/data-2.js', 'map/data-3.js', 'map/data-4.js', 'map/data.js']) {
+    const text = read(f);
+    if (text == null) continue;
+    try { vm.runInContext(text, ctx); any = true; } catch (e) { return null; }
+  }
+  return any && Array.isArray(ctx.window.MAP_NODES) ? ctx.window.MAP_NODES : null;
+}
+function linksFrom(text) {
+  if (text == null) return null;
+  const ctx = { window: {} }; vm.createContext(ctx);
+  try { vm.runInContext(text, ctx); } catch (e) { return null; }
+  return ctx.window.MAP_LINKS || null;
+}
+const DECL = /^(@\[[^\]]*\]\s*)?((private|protected|noncomputable)\s+)*(theorem|lemma)\s/;
+function countTheorems(files) {
+  let n = 0;
+  for (const text of files) for (const line of text.split('\n')) if (DECL.test(line)) n++;
+  return n;
+}
+function todoCounts(text) {
+  if (text == null) return { open: null, done: null };
+  const lines = text.split('\n');
+  return { open: lines.filter(l => l.startsWith('- [ ]')).length, done: lines.filter(l => l.startsWith('- [x]')).length };
+}
+function point(date, sha, read, list) {
+  const leanFiles = list().filter(f => /^lean\/FromAxioms\/[^/]+\.lean$/.test(f));
+  const nodes = boxesFrom(read);
+  const links = linksFrom(read('map/formal.js'));
+  const kinds = {};
+  if (links) Object.values(links).forEach(l => { kinds[l.kind] = (kinds[l.kind] || 0) + 1; });
+  const todo = todoCounts(read('TODO.md'));
+  return {
+    date, sha,
+    files: leanFiles.length,
+    theorems: countTheorems(leanFiles.map(f => read(f) || '')),
+    boxes: nodes ? nodes.length : null,
+    checked: nodes ? nodes.filter(n => n.k === 'pr').length : null,
+    arrows: links ? Object.keys(links).length : null,
+    proofArrows: links ? (kinds.proof || 0) : null,
+    missingArrows: links ? (kinds.missing || 0) : null,
+    todoOpen: todo.open, todoDone: todo.done,
+    _nodes: nodes
+  };
+}
+
+/* 1. history of main, oldest first, then the working tree */
+const commits = git('log', '--first-parent', '--reverse', '--format=%H %cI', 'HEAD').trim().split('\n')
+  .map(l => { const [sha, date] = l.split(' '); return { sha, date }; });
+const history = commits.map(c => point(c.date, c.sha.slice(0, 7), f => show(c.sha, f),
+  () => git('ls-tree', '-r', '--name-only', c.sha).trim().split('\n')));
+const tracked = git('ls-files').trim().split('\n');
+const untrackedLean = fs.readdirSync(path.join(ROOT, 'lean', 'FromAxioms'))
+  .filter(f => f.endsWith('.lean')).map(f => 'lean/FromAxioms/' + f);
+const importsText = fs.readFileSync(path.join(ROOT, 'lean', 'FromAxioms.lean'), 'utf8');
+/* Only modules the library imports count, so drafts in progress stay out. */
+const imported = new Set([...importsText.matchAll(/^import FromAxioms\.(\S+)/gm)].map(m => 'lean/FromAxioms/' + m[1] + '.lean'));
+const readNow = f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return null; } };
+const nowList = () => [...new Set(tracked.concat(untrackedLean))].filter(f => !f.startsWith('lean/FromAxioms/') || imported.has(f));
+history.push(point(new Date().toISOString(), 'working tree', readNow, nowList));
+
+/* 2. when each box was first checked by machine */
+const firstChecked = {};
+for (const p of history) for (const n of p._nodes || []) if (n.k === 'pr' && !firstChecked[n.id]) firstChecked[n.id] = p.date;
+history.forEach(p => { delete p._nodes; });
+
+/* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
+const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
+const nodes = boxesFrom(readNow);
+const axiomDecl = {};
+nodes.filter(n => n.k === 'ax' || n.k === 'setting').forEach(n => (n.lean || []).forEach(ref => { axiomDecl[ref] = n.id; }));
+function reach(refs) {
+  const seen = new Set(), stack = refs.filter(r => decls[r]);
+  while (stack.length) {
+    const r = stack.pop();
+    if (seen.has(r)) continue;
+    seen.add(r);
+    for (const u of (decls[r] || {}).uses || []) if (!seen.has(u)) stack.push(u);
+  }
+  return seen;
+}
+const leanAxioms = {};
+const used = new Set();
+for (const n of nodes) {
+  const seen = reach(n.lean || []);
+  seen.forEach(r => used.add(r));
+  const ax = new Set();
+  seen.forEach(r => { if (axiomDecl[r]) ax.add(axiomDecl[r]); });
+  if (n.k !== 'ax' && n.k !== 'setting') leanAxioms[n.id] = [...ax].sort();
+}
+const isThm = d => d.kind === 'theorem' || d.kind === 'lemma';
+const modules = {};
+for (const [ref, d] of Object.entries(decls)) {
+  const mod = ref.split(':')[0];
+  const m = modules[mod] || (modules[mod] = { module: mod, theorems: 0, used: 0, defs: 0, boxes: [] });
+  if (isThm(d)) { m.theorems++; if (used.has(ref)) m.used++; } else m.defs++;
+}
+for (const n of nodes) for (const ref of n.lean || []) {
+  const m = modules[ref.split(':')[0]];
+  if (m && !m.boxes.includes(n.id)) m.boxes.push(n.id);
+}
+for (const m of Object.values(modules)) {
+  const text = readNow('lean/FromAxioms/' + m.module + '.lean');
+  m.lines = text ? text.split('\n').length : null;
+}
+
+const out = { generated: new Date().toISOString(), history, firstChecked, leanAxioms,
+  modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
+fs.writeFileSync(path.join(ROOT, 'map', 'status-data.js'),
+  '/* Generated by map/tools/status.js. Do not edit. */\nwindow.MAP_STATUS = ' + JSON.stringify(out) + ';\n');
+console.log('history points', history.length, '| boxes first checked', Object.keys(firstChecked).length,
+  '| modules', out.modules.length, '| latest', JSON.stringify(history[history.length - 1]));

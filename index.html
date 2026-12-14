@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum axioms proof map</title>
-<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from nine axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, or by the name of a Lean theorem. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
+<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from nine axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, by the name of a Lean theorem, or by an author it cites. Each box lists the papers and books behind it. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="map/map.css">
@@ -13,7 +13,7 @@
 
 <header class="top">
   <h1>Proof map</h1>
-  <p class="deck">Every result on the way from nine axioms to the open problems, with how far a machine has checked each one. The story in full is on the page <a href="info/">All of physics from simple axioms</a>.</p>
+  <p class="deck">Every result on the way from nine axioms to the open problems, with how far a machine has checked each one. The story in full is on the page <a href="info/">All of physics from simple axioms</a>. How far each part has come is counted on the <a href="status/">status page</a>.</p>
 </header>
 
 <div class="bar" id="bar">
@@ -29,6 +29,16 @@
     <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>other link</span>
   </span>
   </div>
+  <label class="cmode" id="color"><span>Color</span>
+    <select id="color-mode">
+      <option value="status">Status</option>
+      <option value="unproved">Unproved above</option>
+      <option value="published">First published</option>
+      <option value="checked">First checked</option>
+      <option value="lean">Lean size</option>
+    </select>
+  </label>
+  <span class="ckey" id="color-key" hidden></span>
   <div class="search" id="search" role="search">
     <span class="glass"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
     <input id="q" type="search" placeholder="Search the map" aria-label="Search the map" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
@@ -72,8 +82,11 @@
 <script defer src="map/data-2.js"></script>
 <script defer src="map/data-3.js"></script>
 <script defer src="map/data-4.js"></script>
+<script defer src="map/sources.js"></script>
 <script defer src="map/formal.js"></script>
 <script defer src="map/layout.js"></script>
+<script defer src="map/status-data.js"></script>
+<script defer src="map/model.js"></script>
 <script defer src="map/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status of the proof map</title>
+<meta name="claude:search" content="Where a machine-checked derivation of physics from nine axioms stands. Charts show which results each assumption, citation, open question or unchecked arrow holds back, which single step would free the most results, how the Lean library grew commit by commit, when each result was first published, how the arrows from the axioms are justified, how large each part of the Lean library is, and which axioms each Lean proof reaches. Every chart has a table view and links back to its box on the proof map.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="status.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="crumbs" aria-label="Pages"><a href="../">Proof map</a><a href="../info/">All of physics from simple axioms</a></nav>
+  <h1>Status of the proof</h1>
+  <p class="deck">The map shows each result and what it rests on. This page counts. For every result it lists what still stands between it and the nine axioms: a box that is assumed, cited or open, or an arrow that a machine has not checked yet. Then it ranks those gaps by how many results each one holds back.</p>
+  <p class="stamp" id="stamp"></p>
+</header>
+
+<div class="tiles" id="tiles" aria-label="Totals"></div>
+<nav class="toc" id="toc" aria-label="Charts"></nav>
+<main id="main"></main>
+
+<script defer src="../map/data-1.js"></script>
+<script defer src="../map/data-2.js"></script>
+<script defer src="../map/data-3.js"></script>
+<script defer src="../map/data-4.js"></script>
+<script defer src="../map/sources.js"></script>
+<script defer src="../map/formal.js"></script>
+<script defer src="../map/status-data.js"></script>
+<script defer src="../map/layout.js"></script>
+<script defer src="../map/model.js"></script>
+<script defer src="kit.js"></script>
+<script defer src="viz-ledger.js"></script>
+<script defer src="viz-unlock.js"></script>
+<script defer src="viz-axioms.js"></script>
+<script defer src="viz-flow.js"></script>
+<script defer src="viz-history.js"></script>
+<script defer src="viz-years.js"></script>
+<script defer src="viz-library.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

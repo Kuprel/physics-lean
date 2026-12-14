@@ -3,6 +3,7 @@
   'use strict';
   const NODES = window.MAP_NODES || [], LINKS = window.MAP_LINKS || {};
   const RECENT = window.MAP_RECENT || [];
+  const SOURCES = window.MAP_SOURCES || {};
   if (!NODES.length || !window.MapLayout) return;
   const stats = window.MAP_LEAN;
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
@@ -185,6 +186,20 @@
         return head + body;
       }).join('')).join('');
   }
+  /* A reference is a key of MAP_SOURCES, optionally followed by # and a place in that work. */
+  function sourceOf(ref) {
+    const i = ref.indexOf('#');
+    return { s: SOURCES[i < 0 ? ref : ref.slice(0, i)], at: i < 0 ? '' : ref.slice(i + 1) };
+  }
+  function sourceList(n) {
+    const refs = (n.src || []).map(sourceOf).filter(r => r.s);
+    if (!refs.length)
+      return `<p class="note">${esc(n.srcNote || 'This box cites no publication.')}</p>`;
+    return '<ul class="sources">' + refs.map(({ s, at }) =>
+      `<li>${esc(s.a)}, <a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>, ` +
+      `${esc(s.v)} (${esc(s.y)})${at ? `. <span class="at">${esc(at)}</span>` : ''}</li>`).join('') + '</ul>' +
+      (n.srcNote ? `<p class="note">${esc(n.srcNote)}</p>` : '');
+  }
   function recentList() {
     return RECENT.map(r => `<li><button type="button" class="link fresh" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
@@ -208,11 +223,13 @@
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
     let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2>${esc(n.t)}</h2><p>${esc(n.x)}</p>`;
+    h += colorLine(n);
     const formula = n.math || n.eq || '';
     h += formula
       ? `<h3>In mathematics</h3><div class="eq">\\[${esc(formula)}\\]</div>`
       : `<h3>In mathematics</h3><p class="note">This claim has no mathematical statement.</p>`;
     h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
+    h += `<h3>In the literature</h3>${sourceList(n)}`;
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
@@ -230,7 +247,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
 <p>Zoom in and a box opens. Far away it is only a name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>
-<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub.</p>
+<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
@@ -682,6 +699,9 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.k]),
     x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
+    src: (n.src || []).map(sourceOf).filter(r => r.s).map(r => ({
+      s: r.s, f: fold(r.s.a + ' ' + r.s.t + ' ' + r.s.y)
+    })),
     lean: (n.lean || []).map(ref => {
       const i = ref.indexOf(':'), file = ref.slice(0, i) + '.lean', name = ref.slice(i + 1);
       return { file: file, name: name, f: fold(file + ' ' + name) };
@@ -708,10 +728,11 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
         else if (e.x.includes(t)) { v = 16; w = 'x'; }
         else if (e.lean.some(l => l.f.includes(t))) { v = 14; w = 'lean'; }
         else if (e.g.includes(t)) { v = 12; w = 'g'; }
+        else if (e.src.some(r => r.f.includes(t))) { v = 10; w = 'src'; }
         else if (e.tex.includes(t)) { v = 6; w = 'tex'; }
         else return;
         score += v;
-        if (!loose && (w === 'x' || w === 'g' || w === 'lean')) loose = { w: w, t: t };
+        if (!loose && (w === 'x' || w === 'g' || w === 'lean' || w === 'src')) loose = { w: w, t: t };
       }
       out.push({ n: e.n, e: e, score: score, loose: loose });
     });
@@ -752,6 +773,10 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (h.loose.w === 'lean') {
       const l = h.e.lean.find(l2 => l2.f.includes(h.loose.t));
       return l ? `<span class="hit-x lean">${markUp(l.file, terms)} ${markUp(l.name, terms)}</span>` : '';
+    }
+    if (h.loose.w === 'src') {
+      const r = h.e.src.find(r2 => r2.f.includes(h.loose.t));
+      return r ? `<span class="hit-x">${markUp(r.s.a + ', ' + r.s.t + ' (' + r.s.y + ')', terms)}</span>` : '';
     }
     const s = excerpt(h.loose.w === 'x' ? h.n.x : h.n.g, terms);
     return s ? `<span class="hit-x">${h.loose.w === 'g' ? 'Taken as given: ' : ''}${s}</span>` : '';
@@ -854,6 +879,100 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     e.preventDefault(); openSearch();
   });
+
+  /* ---------- color modes ---------- */
+  /* Status is the default look. Another mode fills each box from the blue ramp in map.css
+     (--ramp-0 is near zero, --ramp-n steps) and keeps the outlines, so the status still reads.
+     A box with no value keeps the plain surface. The mode is kept in the URL as ?color=. */
+  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
+    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
+  const DEBT_SAY = { as: ['assumed', 'assumed'], ci: ['cited', 'cited'], op: ['open', 'open'],
+    arrow: ['arrow without a Lean proof', 'arrows without a Lean proof'] };
+  const dayOf = (v, time) => new Date(v).toLocaleString('en-US', time
+    ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' });
+  const COLOR = {
+    unproved: { label: 'Unproved above', none: '', value: i => i.debts.length, end: String,
+      say: (i, v) => {
+        if (!v) return 'none';
+        const c = {}; i.debts.forEach(d => { c[d.type] = (c[d.type] || 0) + 1; });
+        return v + ' (' + Object.keys(DEBT_SAY).filter(t => c[t]).map(t => c[t] + ' ' + DEBT_SAY[t][c[t] === 1 ? 0 : 1]).join(', ') + ')';
+      } },
+    published: { label: 'First published', none: 'no cited work',
+      value: i => { const y = parseInt(i.year, 10); return isFinite(y) ? y : null; }, end: String,
+      say: (i, v) => v == null ? 'no cited work' : v + ', ' + i.works[0].a },
+    checked: { label: 'First checked', none: 'not checked',
+      value: i => { const t = i.firstChecked ? Date.parse(i.firstChecked) : NaN; return isFinite(t) ? t : null; },
+      end: (v, same) => dayOf(v, same).replace(/, \d{4}$/, ''), say: (i, v) => v == null ? 'not checked by machine' : dayOf(v) },
+    lean: { label: 'Lean size', none: 'no Lean name', value: i => i.theorems || null, end: String,
+      say: (i, v) => v == null ? 'no Lean name' : many(v, 'Lean name', 'Lean names') }
+  };
+  let colorMode = 'status';
+  const colorBin = {}, colorBox = $('color'), colorSel = $('color-mode'), colorKey = $('color-key');
+  function colorLine(n) {
+    const m = COLOR[colorMode];
+    if (!m || !MODEL) return '';
+    const i = MODEL.info[n.id], v = m.value(i), q = colorBin[n.id];
+    const sw = q == null ? '<i class="none"></i>' : `<i style="background:var(--ramp-${q})"></i>`;
+    return `<p class="cval">${sw}<span><b>${esc(m.label)}:</b> ${esc(m.say(i, v))}</span></p>`;
+  }
+  const rampN = () => clamp(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ramp-n'), 10) || 5, 2, 9);
+  function paintColor() {
+    const m = MODEL && COLOR[colorMode];
+    Object.keys(colorBin).forEach(id => { delete colorBin[id]; });
+    NODES.forEach(n => {
+      const g = nodeEl[n.id];
+      g.classList.remove('val', 'empty'); g.style.removeProperty('--cfill'); g.style.removeProperty('--cink');
+    });
+    if (!m) { world.removeAttribute('data-color'); colorKey.hidden = true; colorKey.innerHTML = ''; return; }
+    world.setAttribute('data-color', colorMode);
+    const steps = rampN(), vals = NODES.map(n => m.value(MODEL.info[n.id]));
+    const have = vals.filter(v => v != null).sort((a, b) => a - b), spans = [];
+    /* Equal-count steps: a value's step is the share of boxes below it, so equal values share a step. */
+    const stepFor = v => { let below = 0; while (below < have.length && have[below] < v) below++; return Math.min(steps - 1, Math.floor(below / have.length * steps)); };
+    NODES.forEach((n, j) => {
+      const v = vals[j], g = nodeEl[n.id];
+      if (v == null) { g.classList.add('empty'); return; }
+      const q = stepFor(v), s = spans[q] || (spans[q] = [v, v]);
+      s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v);
+      colorBin[n.id] = q; g.classList.add('val');
+      g.style.setProperty('--cfill', `var(--ramp-${q})`); g.style.setProperty('--cink', `var(--ramp-ink-${q})`);
+    });
+    const lo = have[0], hi = have[have.length - 1], same = have.length && dayOf(lo) === dayOf(hi);
+    const end = v => m.end(v, same);
+    let k = '';
+    if (have.length) {
+      k += `<span class="end">${esc(end(lo))}</span><span class="ramp">`;
+      for (let q = 0; q < steps; q++) {
+        const s = spans[q], t = !s ? 'No box' : s[0] === s[1] ? end(s[0]) : end(s[0]) + ' to ' + end(s[1]);
+        k += `<i style="background:var(--ramp-${q})" title="${esc(t)}"></i>`;
+      }
+      k += `</span><span class="end">${esc(end(hi))}</span>`;
+    }
+    if (have.length < NODES.length) k += `<span class="none"><i></i>${esc(m.none)}</span>`;
+    colorKey.innerHTML = k; colorKey.hidden = false;
+    colorKey.setAttribute('aria-label', m.label + (have.length ? ', from ' + end(lo) + ' in the lightest step to ' + end(hi) + ' in the deepest' : '') +
+      (have.length < NODES.length ? '. A plain box: ' + m.none + '.' : '.'));
+  }
+  function setColor(mode, write) {
+    colorMode = MODEL && COLOR[mode] ? mode : 'status';
+    colorSel.value = colorMode;
+    paintColor();
+    if (hovered || pinned) info(hovered || pinned);
+    if (!write) return;
+    try {
+      const u = new URL(location.href);
+      if (colorMode === 'status') u.searchParams.delete('color'); else u.searchParams.set('color', colorMode);
+      history.replaceState(null, '', u.href);
+    } catch (err) { /* the mode in the URL is optional */ }
+  }
+  colorKey.setAttribute('role', 'img');
+  if (!MODEL) colorBox.hidden = true;
+  colorSel.addEventListener('change', () => setColor(colorSel.value, true));
+  /* the ramp has its own steps per theme */
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', paintColor);
+  if (window.MutationObserver) new MutationObserver(paintColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  setColor(new URLSearchParams(location.search).get('color'), false);
 
   /* ---------- start ---------- */
   function fromHash(animate) {

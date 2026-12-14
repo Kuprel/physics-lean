@@ -36,6 +36,27 @@
   --new:#3dce7a; --new-wash:#132e22;
 }
 
+/* Color modes: the documented blue ramp (steps 100..700), --ramp-0 near zero.
+   Light drops 100 and 200 and dark drops 700, so the near-zero step clears 2:1 on the map
+   (validate_palette.js --ordinal). --ramp-ink-* is the label ink inside each step, chosen by APCA. */
+:root{
+  --ramp-n:5;
+  --ramp-0:#6aabf1; --ramp-1:#338ced; --ramp-2:#2370cd; --ramp-3:#1757ac; --ramp-4:#0e3d7e;
+  --ramp-ink-0:#141b27; --ramp-ink-1:#ffffff; --ramp-ink-2:#ffffff; --ramp-ink-3:#ffffff; --ramp-ink-4:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ramp-n:6;
+    --ramp-0:#1757ac; --ramp-1:#2370cd; --ramp-2:#338ced; --ramp-3:#6aabf1; --ramp-4:#9dc8f7; --ramp-5:#cce3fd;
+    --ramp-ink-0:#e9edf3; --ramp-ink-1:#e9edf3; --ramp-ink-2:#e9edf3; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
+  }
+}
+:root[data-theme="dark"]{
+  --ramp-n:6;
+  --ramp-0:#1757ac; --ramp-1:#2370cd; --ramp-2:#338ced; --ramp-3:#6aabf1; --ramp-4:#9dc8f7; --ramp-5:#cce3fd;
+  --ramp-ink-0:#e9edf3; --ramp-ink-1:#e9edf3; --ramp-ink-2:#e9edf3; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
@@ -70,6 +91,17 @@ h1{font:700 1.55rem/1.05 var(--font-display);letter-spacing:0;text-wrap:balance}
 .seg{flex:none;display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;padding:.28rem .7rem;font-size:.84rem;font-weight:650;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.cmode{flex:none;display:inline-flex;align-items:center;gap:.35rem;font-size:.84rem;font-weight:600;color:var(--muted)}
+.cmode select{field-sizing:content;height:2rem;padding:0 .4rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:650 .84rem/1 var(--font-display);cursor:pointer}
+.cmode select:hover{border-color:var(--muted)}
+.ckey{flex:none;display:inline-flex;align-items:center;gap:.25rem;font-size:.78rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ckey .ramp{display:inline-flex}
+.bar:has(.ckey:not([hidden])) .search{min-width:7.5rem}
+.ckey .ramp i{width:9px;height:13px}
+.ckey .ramp i:first-child{border-radius:3px 0 0 3px}
+.ckey .ramp i:last-child{border-radius:0 3px 3px 0}
+.ckey .none{display:inline-flex;align-items:center;gap:.25rem;margin-left:.15rem}
+.ckey .none i,.cval i.none{width:17px;height:13px;border:1.5px solid var(--muted);border-radius:3px;background:var(--surface)}
 
 /* ---------- search ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -159,6 +191,13 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .head.on{opacity:1}
 .edge.on.down{stroke:var(--ok)}
 .head.on.down{fill:var(--ok)}
+/* a color mode: the ramp fills the box, the status outline stays */
+#world[data-color] .node .shape{fill:var(--surface)}
+#world[data-color] .node.val .shape{fill:var(--cfill)}
+#world[data-color] .node.empty .shape{stroke:var(--muted)}
+#world[data-color] .node.val .copy text{fill:var(--cink)}
+#world[data-color] .node.empty .copy text{fill:var(--ink)}
+#world[data-color] .node.empty:not(.ax,.setting) .copy text:is(.more,.eq,.code){fill:var(--muted)}
 
 /* ---------- inspector ---------- */
 .panel{flex:none;width:min(410px,36vw);overflow:auto;background:var(--surface);border-left:1px solid var(--rule);padding:1rem 1.15rem 2rem;display:flex;flex-direction:column;gap:.8rem}
@@ -197,6 +236,10 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .lean .thm.new{color:var(--new);font-weight:600}
 .lean pre.sig{margin:.15rem 0 .7rem;padding:.4rem .55rem;white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
 .lean .fresh{margin-left:.45rem;font:700 .68rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--new)}
+.sources{display:flex;flex-direction:column;gap:.45rem;padding-left:1.05rem;font-size:.9rem;line-height:1.4}
+.sources a{color:inherit;font-style:italic;text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
+.sources a:hover{color:var(--ink)}
+.sources .at{color:var(--muted)}
 .recent{display:flex;flex-direction:column;gap:.4rem}
 .recent .link.fresh{border-color:var(--new);background:var(--new-wash)}
 .recent .link.fresh .dot{background:var(--new)}
@@ -209,6 +252,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .tally{font-family:var(--font-display);font-size:.95rem;font-variant-numeric:tabular-nums}
 .note{font-size:.92rem;color:var(--muted)}
 .panel kbd{padding:.04em .38em;border:1px solid var(--rule);border-radius:4px;font:500 .8em/1 var(--font-mono)}
+.cval{display:flex;align-items:center;gap:.5rem;font:500 .88rem/1.35 var(--font-display)}
+.cval i{flex:none;width:17px;height:13px;border-radius:3px}
 
 /* ---------- list view ---------- */
 .list{flex:1 1 auto;overflow:auto;padding:1.25rem clamp(16px,3vw,40px) 3rem}
@@ -245,6 +290,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
   .search input{font-size:1rem}
   .find{display:inline-flex;flex:none;align-items:center;justify-content:center;width:2.15rem;height:2rem;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
   .bar.searching .keys,.bar.searching .find{display:none}
+  .bar.searching .cmode,.bar.searching .ckey{display:none}
+  .cmode>span,.ckey .none{display:none}
   .bar.searching .search{display:flex;flex:1 1 auto;min-width:0}
   .hits{left:0;right:auto;width:calc(100vw - 2 * clamp(16px,2vw,28px));max-height:min(46vh,24rem)}
 }
