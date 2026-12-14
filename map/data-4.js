@@ -252,8 +252,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'purification', name: 'purification', say: 'Every density matrix is the reduction of a normalized pure state.' },
-  { id: 'pure-entropy', name: 'pure_nonzero_spectrum', say: 'The parts of a pure state share their nonzero eigenvalues with multiplicity.' },
-  { id: 'pure-entropy', name: 'pure_reduced_entropy', say: 'The parts of a pure state have equal entropy even when their dimensions differ.' },
-  { id: 'araki-lieb', name: 'araki_lieb', say: 'The difference in entropy between the parts cannot exceed the entropy of the whole.' }
+  { id: 'conditional-entropy', name: 'conditional_entropy_variational', say: 'An integral of maxima gives the entropy difference, including for states with zero eigenvalues.' },
+  { id: 'strong-subadditivity', name: 'discardC_commute', say: 'Tracing out A and C leaves the same state of B in either order.' },
+  { id: 'strong-subadditivity', name: 'strong_subadditivity', say: 'Conditioning on an additional system cannot increase conditional entropy.' }
 ];

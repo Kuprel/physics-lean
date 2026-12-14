@@ -12,9 +12,9 @@ result on the [proof map](index.html#H). Its two proofs and the conditions
 for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
-**Next proof in the main sequence** · [Strong subadditivity](#entanglement-and-measurement).
-Prove `S(ABC) + S(B) ≤ S(AB) + S(BC)` for arbitrary finite density matrices.
-Purification and the Araki-Lieb inequality are checked in [Entropy](#entropy).
+**Next proof in the main sequence** · [Projective measurement](#entanglement-and-measurement).
+Model an orthogonal record, derive the reduced and conditional states and
+prove repeatability. Check the qubit case against `Qubit.born_rule`.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -177,6 +177,13 @@ Prove them for the physically defined regions, or find a direct proof.
 - [x] For any finite bipartite density matrix and `k > 0`, `araki_lieb` proves
   `|S(A) - S(B)| ≤ S(AB)` by applying `pure_triangle` to a purification
   in both orders. See the [proof map](index.html#araki-lieb).
+- [x] In [StrongSubadditivity.lean](lean/FromAxioms/StrongSubadditivity.lean),
+  `conditional_entropy_variational` expresses `S(B) - S(AB)` as an integral
+  of maxima. The formula includes zero eigenvalues.
+- [x] `strong_subadditivity` proves `S(ABC) + S(B) ≤ S(AB) + S(BC)` for
+  every finite positive semidefinite matrix and `k ≥ 0`. Each test on `AB`
+  extends to `ABC` with the same value. The [proof](index.html#strong-subadditivity)
+  needs neither trace normalization nor the interval formulas in `Holography`.
 
 ### Fields and QED
 
@@ -348,9 +355,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### Entanglement and measurement
 
-- [ ] Prove strong subadditivity `S(ABC) + S(B) ≤ S(AB) + S(BC)` for finite
-  density matrices. The interval inequalities in `Holography` concern
-  specific length formulas. This result must work for arbitrary states.
 - [ ] For orthogonal projectors `Pᵢ` summing to the identity, write the outcome
   into an orthogonal record. Trace out the record to get `∑ᵢ Pᵢ ρ Pᵢ`.
   Condition on a positive-probability outcome to get `Pᵢ ρ Pᵢ / tr(ρ Pᵢ)`

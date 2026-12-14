@@ -26,6 +26,7 @@ ORDER = [
     ('Locc', '5 · Locc', 'FromAxioms/Locc.lean'),
     ('Universal', '4, 5 · Universal', 'FromAxioms/Universal.lean'),
     ('Entanglement', '5 · Entanglement', 'FromAxioms/Entanglement.lean'),
+    ('StrongSubadditivity', '5 · Strong subadditivity', 'FromAxioms/StrongSubadditivity.lean'),
     ('Relativity', '6 · Relativity', 'FromAxioms/Relativity.lean'),
     ('Spin', '7 · Spin', 'FromAxioms/Spin.lean'),
     ('Wigner', '7 · Wigner', 'FromAxioms/Wigner.lean'),
