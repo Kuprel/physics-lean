@@ -12,19 +12,19 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
 
 ## Resume here
 
-- The root imports 51 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,858
-  theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
+- The root imports 52 modules. `QEDMagnetic` is imported. Its `g-two` box stays
+  cited, and the module is not named on a box. The map index counts 1,880
+  theorems and lemmas. 115 boxes: 73 checked, 8 cited, 12 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `convex_of_forgetting`, `outcome_straight`,
-  and `preparations_convex` as the latest proofs.
+  mission. The side panel lists `reversible_bounded`, `reversible_closed`,
+  and `symmetry_compactSpace` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with `S(A) + S(B) ≥ S(AB)`. Mixing two preparations mixes the odds:
-  the states form a convex set, and an outcome probability is a straight line
-  in the state. The reversible straight-line map stays the setting. Continue
+- RESUME with `S(A) + S(B) ≥ S(AB)`. The reversible changes of a closed,
+  bounded state set with an interior form a compact group. The straight-line
+  shape stays the setting. Do not start the area-limited count. Continue
   down the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
@@ -42,7 +42,17 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   the state, by `outcome_straight`. Every list of odds between 0 and 1 is such
   a state, by `preparations_convex`. A coin asks one question, and its state
   space is the segment from 0 to 1, by `one_question_segment` and `coin_convex`.
-  The setting box keeps the reversible straight-line map, which is a later item.
+  The setting box keeps the straight-line shape of a reversible change.
+- [x] A reversible change is a straight-line map of the state set onto itself.
+  That set is closed and bounded and has an interior, so the family of such
+  maps is bounded, by `reversible_bounded`. This is the boundedness half of
+  `given-compact`.
+- [x] `given-compact`. The reversible changes of a bit form a closed family,
+  by `reversible_closed`. With the bound above, finitely many dimensions make
+  the family a compact group, by `reversible_compact`,
+  `symmetry_topologicalGroup`, and `symmetry_compactSpace`. The straight-line
+  shape is the meaning of a reversible change in these theorems. The closed
+  bounded state set, with an interior, is A1.
 
 ## The bit
 
@@ -165,7 +175,7 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
    Distinguish algebraic free fields and tree amplitudes from a continuum
    interacting QFT.
 
-## Still to prove (57)
+## Still to prove (55)
 
 In dependency order. An item comes after the items it rests on. For an
 assumption, try to prove it from the axioms. If that proof will not close,
@@ -186,12 +196,6 @@ the box to checked.
   does not need a free turn about every axis. Formalize that argument. It
   discharges the assumption that every rotation about a chosen axis is
   allowed, including when the bit is one half of a pair.
-- [ ] A reversible change is a straight-line map of the state set onto itself.
-  That set is closed and bounded, so the family of such maps is bounded. This
-  is the boundedness half of `given-compact`.
-- [ ] `given-compact`. The reversible changes of a bit form a closed family.
-  Boundedness is the item above. Closure is still a choice of setting. If it
-  will not follow, that closure is the axiom.
 - [ ] From S1, the reversible changes satisfy `U(s + t) = U(s) U(t)`, the
   hypothesis of `Continuity.schrodinger_from_continuity`. Those changes are
   unitary, by `Qubit.U_unitary` for one bit, and that is the hypothesis of

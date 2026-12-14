@@ -9,7 +9,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   return [
     { id: 'setting', k: 'ax', c: 0, r: 0, span: 9, l: 'The setting: experiments, mixtures and odds',
       t: 'The setting', s: 'Before the axioms',
-      x: R`An experiment prepares a system, may change it, and then asks a yes or no question. A state is the full list of odds for every question. Mixing two preparations with a coin toss gives another state, and the odds follow the mix. In Lean the first two readings are theorems. A set of states closed under that mixture is convex, and a question is a straight-line function on it. A reversible change is an invertible straight-line map of the set onto itself, and that reading is still this axiom. Every box on the map stands on this.`,
+      x: R`An experiment prepares a system, may change it, and then asks a yes or no question. A state is the full list of odds for every question. Mixing two preparations with a coin toss gives another state, and the odds follow the mix. In Lean the first two readings are theorems. A set of states closed under that mixture is convex, and a question is a straight-line function on it. A reversible change is an invertible straight-line map of the set onto itself, and that shape is this axiom. For a closed and bounded state set with an interior, the symmetries box proves that those maps form a compact group. Every box on the map stands on this.`,
       d: [] },
     { id: 'A1', k: 'ax', c: 0.2, r: 1, l: 'A1|Finiteness', t: 'A1. Finiteness', s: 'Axiom',
       x: R`The state of a bit is fixed by a finite list of numbers. On the map it makes the state space of a bit a closed, bounded shape in a space with finitely many dimensions.`, d: [] },
@@ -21,8 +21,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`Any pure state can be turned into any other pure state by a reversible change, and that change can be made gradually, with no jump. On the map it rules out the classical bit and later gives the Schrödinger equation.`, d: [] },
     { id: 'A5', k: 'ax', c: 6.6, r: 1, l: 'A5|All measurements', t: 'A5. All measurements', s: 'Axiom',
       x: R`For a bit, every measurement that is mathematically consistent with the states can be carried out. On the map it removes every flat part from the surface of the state space.`, d: [] },
-    { id: 'given-compact', k: 'as', c: 8.0, r: 1, l: 'Symmetries form|a closed, bounded|family', t: 'The symmetries form a closed, bounded family', s: 'Assumed in Step 2',
-      x: R`Lean takes as an assumption that the reversible changes of a bit form a compact group, which means a closed and bounded family of maps. The page argues that the family is bounded, because states must stay states. That argument is not formalized, and closure is a matter of how the setting is defined.`, d: [] },
+    { id: 'given-compact', k: 'pr', c: 8.0, r: 1, l: 'Symmetries form|a closed, bounded|family', t: 'The symmetries form a closed, bounded family', s: 'Step 2',
+      x: R`A reversible change is an invertible straight-line map of the state set onto itself. If that set is closed and bounded and has an interior, one constant bounds the linear part of every such map and the point where it sends the origin. A limit of such maps is again one, so the family is closed. In finitely many dimensions the family is a compact topological group.`,
+      g: R`The straight-line shape is the meaning of a reversible change in these theorems. The state set is closed and bounded, with an interior, in finitely many dimensions: that is A1. The averaging theorems still take a compact group of linear maps as a hypothesis.`,
+      lean: ['Symmetries:reversible_bounded', 'Symmetries:reversible_closed', 'Symmetries:reversible_compact', 'Symmetries:symmetry_topologicalGroup', 'Symmetries:symmetry_compactSpace'],
+      d: ['setting~'] },
 
     { id: 'complex-only', k: 'pr', c: 0.4, r: 2, l: 'Real and quaternion|versions fail A2', t: 'Only complex numbers pass A2', s: 'Step 3',
       x: R`Quantum theory can also be written with real numbers or with quaternions. Their counts of probabilities, \(\tfrac12N(N+1)\) and \(N(2N-1)\), do not multiply when systems are joined. The complex count \(N^2\) does. Lean also exhibits two different states of two real bits that agree on every pair of separate measurements.`,

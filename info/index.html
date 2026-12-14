@@ -282,7 +282,7 @@
   </div>
   <p>Two things to notice. First, only opposite points can be told apart with certainty, and no three points are all opposite to each other. A ball therefore holds exactly one bit, even though it has infinitely many pure states. That gap between what a system can be and what you can read out of it is the signature of quantum theory. Second, this formula is the Born rule. Step 4 translates it into its familiar form.</p>
   <div class="aside">
-    <p><b>Why rotations?</b> The symmetries form a group of matrices, and because they map a bounded set onto itself, the group is bounded too. Take the ordinary dot product and average it over the whole group: \(\langle u, v\rangle = \operatorname{avg}_{g}\,(g u)\cdot(g v)\). Every symmetry \(h\) leaves this averaged product unchanged, because averaging over all \(g\) and averaging over all \(g h\) are the same average. In coordinates where the averaged product looks like the ordinary one, every symmetry preserves lengths and angles, which makes it a rotation or a reflection. The center is found the same way: average \(g\,s\) over the group, for any state \(s\).</p>
+    <p><b>Why rotations?</b> The symmetries form a group of straight-line maps. A state set that is closed and bounded, and has an interior, forces that group to be bounded, and a limit of such maps is again one, so the group is compact. Take the ordinary dot product and average it over the whole group: \(\langle u, v\rangle = \operatorname{avg}_{g}\,(g u)\cdot(g v)\). Every symmetry \(h\) leaves this averaged product unchanged, because averaging over all \(g\) and averaging over all \(g h\) are the same average. In coordinates where the averaged product looks like the ordinary one, every symmetry preserves lengths and angles, which makes it a rotation or a reflection. The center is found the same way: average \(g\,s\) over the group, for any state \(s\).</p>
   </div>
 </section>
 
@@ -1158,8 +1158,9 @@
         <li>If that mixture is again a state, the set of states is convex. <span class="refs"><button type="button" class="ref" data-lean="Setting:convex_of_forgetting">convex_of_forgetting</button></span></li>
         <li>The odds of one question are a straight-line function of the state. <span class="refs"><button type="button" class="ref" data-lean="Setting:outcome_straight">outcome_straight</button></span></li>
         <li>Every list of odds between 0 and 1 is a state of this kind, so that set is convex. A coin asks one question, and its state space is the segment from 0 to 1. <span class="refs"><button type="button" class="ref" data-lean="Setting:preparations_convex">preparations_convex</button><button type="button" class="ref" data-lean="Setting:one_question_segment">one_question_segment</button><button type="button" class="ref" data-lean="Setting:coin_convex">coin_convex</button></span></li>
+        <li>A reversible change is an invertible straight-line map of the state set onto itself. If that set is closed and bounded and has an interior, one constant bounds every such map, and a limit of them is again one. In finitely many dimensions the family is a compact group. <span class="refs"><button type="button" class="ref" data-lean="Symmetries:reversible_bounded">reversible_bounded</button><button type="button" class="ref" data-lean="Symmetries:reversible_closed">reversible_closed</button><button type="button" class="ref" data-lean="Symmetries:reversible_compact">reversible_compact</button><button type="button" class="ref" data-lean="Symmetries:symmetry_topologicalGroup">symmetry_topologicalGroup</button><button type="button" class="ref" data-lean="Symmetries:symmetry_compactSpace">symmetry_compactSpace</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>The mixing law: forgetting which preparation was made replaces each odds by the weighted average, and the result is a state.</p></div>
+      <div class="rest"><b>Taken as given</b><p>The mixing law: forgetting which preparation was made replaces each odds by the weighted average, and the result is a state.</p><p>For the compact family: the straight-line shape of a reversible change, and a state set that is closed and bounded, with an interior, in finitely many dimensions.</p></div>
     </div>
 
     <div class="proof">
@@ -1186,7 +1187,7 @@
         <li>Two states of the ball can be told apart with certainty exactly when they are opposite points of its surface, and no three states can. The ball holds one bit and no more. <span class="refs"><button type="button" class="ref" data-lean="Ball:distinguishable_iff">distinguishable_iff</button><button type="button" class="ref" data-lean="Ball:no_three_distinguishable">no_three_distinguishable</button></span></li>
         <li>The ball itself meets every assumption used, so these theorems are not empty. <span class="refs"><button type="button" class="ref" data-lean="Ball:unit_ball_satisfies_hypotheses">unit_ball_satisfies_hypotheses</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>A5 and A3 for the bit, as written in the item on the left. They are axioms, so they enter as an assumption.</p><p>That the reversible changes form a compact group, which means a closed and bounded family of maps. The page argues that the family is bounded. Lean takes compactness as an assumption.</p></div>
+      <div class="rest"><b>Taken as given</b><p>A5 and A3 for the bit, as written in the item on the left. They are axioms, so they enter as an assumption.</p><p>The compact group of straight-line maps is the stage above. The averaging theorems take a compact group of linear maps as a hypothesis.</p></div>
     </div>
 
     <div class="proof">

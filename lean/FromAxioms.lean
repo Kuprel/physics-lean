@@ -1,4 +1,5 @@
 import FromAxioms.Setting
+import FromAxioms.Symmetries
 import FromAxioms.Reversible
 import FromAxioms.Averaging
 import FromAxioms.Ball
@@ -58,7 +59,7 @@ Each file follows one step of the page.
 
 | Step | File | What it checks |
 |------|------|----------------|
-| The stage | `Setting` | mixing preparations gives a convex set of states |
+| The stage | `Setting`, `Symmetries` | mixtures, and a compact group of reversible maps |
 | 1 | `Reversible` | a classical bit cannot flip smoothly, a ball can |
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |

@@ -206,7 +206,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'classical-bit', name: 'convex_of_forgetting', say: 'A set of states closed under a forgotten mixture is convex.' },
-  { id: 'classical-bit', name: 'outcome_straight', say: 'The odds of one question are a straight line in the state.' },
-  { id: 'classical-bit', name: 'preparations_convex', say: 'The lists of odds between 0 and 1 form a convex set.' }
+  { id: 'given-compact', name: 'reversible_bounded', say: 'One constant bounds every reversible straight-line map of a closed bounded state set.' },
+  { id: 'given-compact', name: 'reversible_closed', say: 'A limit of reversible straight-line maps is again one.' },
+  { id: 'given-compact', name: 'symmetry_compactSpace', say: 'The reversible changes form a compact group.' }
 ];

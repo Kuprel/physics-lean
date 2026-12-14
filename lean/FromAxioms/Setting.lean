@@ -16,7 +16,7 @@ weighted odds. Two facts follow, before any axiom.
   state space is the segment from 0 to 1.
 
 A reversible change, an invertible straight-line map of the state set onto
-itself, is not proved here.
+itself, is the subject of `Symmetries`.
 -/
 
 namespace FromAxioms.Setting
