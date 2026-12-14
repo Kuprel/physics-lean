@@ -23,6 +23,8 @@ ORDER = [
     ('TwoBits', '3 · TwoBits', 'FromAxioms/TwoBits.lean'),
     ('Turns', '3 · Turns', 'FromAxioms/Turns.lean'),
     ('BitChart', '3, 4 · BitChart', 'FromAxioms/BitChart.lean'),
+    ('SharedBall', '3 · SharedBall', 'FromAxioms/SharedBall.lean'),
+    ('QubitFromPairs', '3, 4 · QubitFromPairs', 'FromAxioms/QubitFromPairs.lean'),
     ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
     ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),
     ('Evolution', '4 · Evolution', 'FromAxioms/Evolution.lean'),

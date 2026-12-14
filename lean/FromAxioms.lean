@@ -30,6 +30,8 @@ import FromAxioms.StateCount
 import FromAxioms.TwoBits
 import FromAxioms.Turns
 import FromAxioms.BitChart
+import FromAxioms.SharedBall
+import FromAxioms.QubitFromPairs
 import FromAxioms.Universal
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
@@ -86,6 +88,8 @@ Each file follows one step of the page.
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
+| 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
+| 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |

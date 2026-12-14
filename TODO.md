@@ -12,8 +12,8 @@ first. Open items wait until then, including
 [Derive H from the nine axioms](#derive-h-from-the-nine-axioms) and [Bonus](#bonus).
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-Join Step 2's ball, Step 3's count and the chart onto the Bloch ball in one
-statement, so the two arrows still missing on the main sequence are checked.
+Every arrow from the axioms to the qubit is checked. Next is the pair step of
+`quantum-theory`: from the qubit to two qubits.
 
 **Deferred mission** · [Derive H from the nine axioms](#derive-h-from-the-nine-axioms).
 The only starting axioms are A1 to A5 and S1 to S4. H names a conditional
@@ -33,13 +33,10 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] Join the two halves of Step 3 to the chart in one statement, closing the
-  map arrows `ball>link-needs-three` and `three>qubit`. Show that the shared
-  bit of a pair is a ball through Step 2's `BitAxioms.bit_is_a_ball_from_axioms`
-  (so `TwoBits.SharedIsBit` follows from A3 read as "the shared states form a
-  bit"), and feed `Turns.bit_has_three_dimensions` into
-  `BitChart.bit_is_the_bloch_ball` in place of its hypothesis that the
-  dimension is 3.
+- [ ] `quantum-theory`, the pair step: from the qubit to two qubits. The
+  states of two bits in Pauli coordinates are the 4×4 density matrices, an
+  interaction between the bits is forced, and the trace rule holds (Masanes
+  and Müller 2011). In progress; see the item in Quantum theory and dynamics.
 
 ### Assumptions that can be proved
 
@@ -1045,6 +1042,12 @@ as assumptions even when all the mathematics downstream has been checked.
 
 ### The bit
 
+- [x] [SharedBall.lean](lean/FromAxioms/SharedBall.lean) shows by Step 2 that
+  the shared bit of a pair is a ball once its states meet the bit axioms
+  (`sharedIsBit_of_axioms`), and [QubitFromPairs.lean](lean/FromAxioms/QubitFromPairs.lean)
+  takes the chart's dimension from Step 3's count
+  (`bit_is_the_bloch_ball_of_pairs`). That the shared bit has as many
+  dimensions as each bit is read from A3.
 - [x] In [Turns.lean](lean/FromAxioms/Turns.lean), A4 (`BitGroup`), locality
   of changes made on one half of a pair, and one cited step replace the
   assumption that each bit turns freely about its pole. The cited step is
