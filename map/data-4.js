@@ -206,8 +206,6 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'obeys-axioms', name: 'state_entropy_eq_shannon', say: 'The entropy of a state is the Shannon entropy of its odds.' },
-  { id: 'obeys-axioms', name: 'equal_levels_entropy', say: 'W equally likely levels have entropy k log W.' },
-  { id: 'obeys-axioms', name: 'shannon_le_log', say: 'The entropy of any odds is at most k log W.' },
-  { id: 'obeys-axioms', name: 'shannon_eq_log_iff', say: 'Equality holds exactly when the outcomes are equally likely.' }
+  { id: 'obeys-axioms', name: 'shannon_perm', say: 'A permutation of the outcomes leaves the entropy fixed.' },
+  { id: 'obeys-axioms', name: 'shannon_blockSum_le', say: 'Grouping the outcomes into blocks does not raise the entropy.' }
 ];

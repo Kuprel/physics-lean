@@ -19,6 +19,9 @@ natural logarithm, so Boltzmann's constant `k` carries the choice of units.
 * `state_entropy_le`, `state_entropy_eq_iff`: the same bound for the odds of
   any state and any measurement. The odds are the trace rule, and they add up
   to one by `Capacity.probabilities_sum_to_one`.
+* `shannon_perm`: a permutation of the outcomes leaves the entropy fixed.
+* `shannon_blockSum_le`: grouping the outcomes into blocks does not raise the
+  entropy. The entropy of the block sums is at most the entropy of the list.
 -/
 
 namespace FromAxioms.Shannon
@@ -299,6 +302,67 @@ private theorem equalLevels_odds (W : ℕ) (j : Fin W) :
   rw [smul_mul, one_mul, trace_smul, trace_single_eq_same]
   change ((1 / (W : ℂ)) * (1 : ℂ)).re = 1 / (W : ℝ)
   rw [mul_one, one_div_nat_re W]
+
+/-- **A permutation of the outcomes leaves the entropy fixed.** -/
+theorem shannon_perm (k : ℝ) (p : ι → ℝ) (σ : Equiv.Perm ι) :
+    shannon k (p ∘ σ) = shannon k p := by
+  unfold shannon
+  congr 1
+  exact Equiv.sum_comp σ fun j => p j * log (p j)
+
+/-- The odds of one block: the sum of the odds of the outcomes sent there. -/
+noncomputable def blockSum {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (f : ι → κ) (p : ι → ℝ) (b : κ) : ℝ :=
+  ∑ i ∈ Finset.univ.filter (fun i => f i = b), p i
+
+/-- **Grouping outcomes does not raise the entropy.** `f` sorts the outcomes into
+blocks. The entropy of the block sums is at most the entropy of the original
+list. `k` is positive and the odds are nonnegative. -/
+theorem shannon_blockSum_le {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (k : ℝ) (hk : 0 < k) (f : ι → κ) (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    shannon k (blockSum f p) ≤ shannon k p := by
+  have hterm : ∀ i, p i * log (p i) ≤ p i * log (blockSum f p (f i)) := by
+    intro i
+    rcases (hp i).eq_or_lt with h0 | hpi
+    · rw [← h0]
+      simp [log_zero, zero_mul]
+    · have hmem : i ∈ Finset.univ.filter (fun j => f j = f i) := by simp
+      have hle : p i ≤ blockSum f p (f i) :=
+        Finset.single_le_sum (fun j _ => hp j) hmem
+      have hq : 0 < blockSum f p (f i) := lt_of_lt_of_le hpi hle
+      have hlog : log (p i) ≤ log (blockSum f p (f i)) :=
+        (log_le_log_iff hpi hq).mpr hle
+      exact mul_le_mul_of_nonneg_left hlog hpi.le
+  have hsum : ∑ i, p i * log (p i) ≤
+      ∑ i, p i * log (blockSum f p (f i)) :=
+    Finset.sum_le_sum fun i _ => hterm i
+  have hgroup : ∑ i, p i * log (blockSum f p (f i)) =
+      ∑ b, blockSum f p b * log (blockSum f p b) := by
+    have hinner : ∀ b, blockSum f p b * log (blockSum f p b) =
+        ∑ i ∈ Finset.univ.filter (fun i => f i = b),
+          p i * log (blockSum f p (f i)) := by
+      intro b
+      have hconst :
+          (∑ i ∈ Finset.univ.filter (fun i => f i = b),
+            p i * log (blockSum f p (f i))) =
+          (∑ i ∈ Finset.univ.filter (fun i => f i = b),
+            p i * log (blockSum f p b)) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have hf : f i = b := (Finset.mem_filter.mp hi).2
+        rw [hf]
+      rw [hconst, ← Finset.sum_mul]
+      unfold blockSum
+      rfl
+    simp_rw [hinner]
+    exact (Finset.sum_fiberwise_of_maps_to (fun i _ => Finset.mem_univ _)
+      (fun i => p i * log (blockSum f p (f i)))).symm
+  have hneg : -k ≤ 0 := neg_nonpos.mpr hk.le
+  unfold shannon
+  calc
+    -k * ∑ b, blockSum f p b * log (blockSum f p b)
+        = -k * ∑ i, p i * log (blockSum f p (f i)) := by rw [hgroup]
+    _ ≤ -k * ∑ i, p i * log (p i) :=
+      mul_le_mul_of_nonpos_left hsum hneg
 
 /-- **`W` equally likely levels have entropy `k log W`.** The state is the equal
 mixture of the levels, and the measurement reads the level. -/

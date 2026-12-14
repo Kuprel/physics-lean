@@ -13,20 +13,18 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
 ## Resume here
 
 - The root imports 50 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,844
+  cited, and the module is not named on a box. The map index counts 1,846
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `state_entropy_eq_shannon`,
-  `equal_levels_entropy`, `shannon_le_log` and `shannon_eq_log_iff` as the
-  latest proofs.
+  mission. The side panel lists `shannon_perm` and `shannon_blockSum_le` as
+  the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the Shannon entropy of a list of odds. A permutation leaves it
-  fixed. Replacing the list by its sums over blocks does not decrease it. The
-  same two facts for `S = -tr(ρ log ρ)`, and `S(A) + S(B) ≥ S(AB)`. Continue
-  down the unproved list.
+- RESUME with `S = -tr(ρ log ρ)`. A unitary change leaves `S` fixed, and a
+  coarser description does not raise `S`. The parts obey
+  `S(A) + S(B) ≥ S(AB)`. Continue down the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
@@ -56,6 +54,10 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   `shannon_le_log` and `shannon_eq_log_iff` prove that for a list of odds, and
   `state_entropy_le` and `state_entropy_eq_iff` prove it for a state's odds.
   The area-bound item in Bonus takes this inequality as an input.
+- [x] A permutation of the outcomes leaves the Shannon entropy fixed, by
+  `shannon_perm`. Grouping the outcomes into blocks does not raise it.
+  `shannon_blockSum_le` says the entropy of the block sums is at most the
+  entropy of the list.
 
 ## Fields and QED
 
@@ -152,11 +154,10 @@ assumption, try to prove it from the axioms. If that proof will not close,
 state it as an axiom and change the box. For a cited box, prove it and move
 the box to checked.
 
-- [ ] Let `S` be the Shannon entropy of a list of odds. A permutation of the
-  outcomes leaves `S` fixed. Replacing the list by its sums over blocks does
-  not decrease `S`. For a density matrix, the same two facts hold with
-  `S = -tr(ρ log ρ)` and a unitary change. The parts obey
-  `S(A) + S(B) ≥ S(AB)`.
+- [ ] For a density matrix, `S = -tr(ρ log ρ)`. A unitary change leaves `S`
+  fixed, as a permutation does for a list of odds. Passing to a coarser
+  description does not raise `S`, as `shannon_blockSum_le` does for odds.
+  The parts obey `S(A) + S(B) ≥ S(AB)`.
 - [ ] Temperature is defined by `1/T = dS/dE`. A small change of energy at that
   temperature obeys `dE = T dS`. The black-hole first law in `Scales` is the
   special case already proved. A system in contact with a bath at temperature
@@ -429,6 +430,14 @@ will not close.
   The shape of one family is the item in Still to prove. This line is why
   that cast is the one in our world. If it will not follow from the axioms,
   it becomes the axiom that names the particles and the numbers.
+- [ ] Which neutrino case is ours. `Charges.family` assumes no right-handed
+  neutrino, and that shape is the item in Still to prove. A right-handed
+  neutrino whose mass works like the electron's leaves one free charge:
+  `Charges.charges_with_right_handed_neutrino` keeps hydrogen neutral and
+  lets the neutrino and the neutron carry equal and opposite charges. A
+  neutrino that is its own antiparticle closes that freedom. The essay's
+  fine print says which case is true is not yet known. Derive the case. If
+  the proof will not close, name it in `given-cast`.
 - [ ] A continuum interacting quantum field theory in four dimensions, built
   as a mathematical object. The algebraic free fields and the tree amplitudes
   are already checked. No such interacting object is known. For the strong
@@ -492,4 +501,6 @@ will not close.
   the curvature is too violent for that starting point, which includes the
   beginning. Penrose's theorem, that a trapped surface ends a light ray, is
   the item in Still to prove. Give the state in that same finite space, and the rule that
-  takes it to the later universe with scale factor `a(t)`.
+  takes it to the later universe with scale factor `a(t)`. That state is
+  special enough that the entropy then increases on the way. That is the
+  arrow of time.
