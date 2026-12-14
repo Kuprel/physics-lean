@@ -34,9 +34,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['setting~'] },
 
     { id: 'complex-only', k: 'pr', c: 0.4, r: 3, l: 'Real and quaternion|versions fail A2', t: 'Only complex numbers pass A2', s: 'Step 3',
-      x: R`Quantum theory can also be written with real numbers or with quaternions. Their counts of probabilities, \(\tfrac12N(N+1)\) and \(N(2N-1)\), do not multiply when systems are joined. The complex count \(N^2\) does. Lean also exhibits two different states of two real bits that agree on every pair of separate measurements.`,
-      g: R`The two counting formulas for real numbers and quaternions are standard and are typed in as given.`,
-      lean: ['Counting:complex_multiplies', 'Counting:real_not_multiplies', 'Counting:quaternion_not_multiplies', 'Composite:hermitian_count', 'Composite:local_tomography_real_fails'],
+      x: R`Quantum theory can also be written with real numbers or with quaternions. Their counts of probabilities, \(\tfrac12N(N+1)\) and \(N(2N-1)\), do not multiply when systems are joined. The complex count \(N^2\) does. Each count is the real dimension of the Hermitian matrices. Lean also exhibits two different states of two real bits that agree on every pair of separate measurements.`,
+      lean: ['Counting:complex_multiplies', 'Counting:real_not_multiplies', 'Counting:quaternion_not_multiplies', 'Counting:real_hermitian_count', 'Counting:quaternion_hermitian_count', 'Counting:hermitian_counts', 'Composite:hermitian_count', 'Composite:local_tomography_real_fails'],
       d: ['A2'] },
     { id: 'count', k: 'pr', c: 2.2, r: 3, l: 'A bit needs|1, 3, 7, ... numbers', t: 'A bit needs 1, 3, 7, ... numbers', s: 'Step 3',
       x: R`Let \(K(N)\) be the dimension of the span of weighted preparations of an \(N\)-level system. Separate measurements and independent product preparations make \(K\) multiply. A new level, as the zero face of a new effect, makes \(K\) grow. Then \(K(N)=N^r\) for a whole number \(r\ge 1\). One coordinate for the total weight makes the normalized state space have \(2^r-1\) dimensions.`,

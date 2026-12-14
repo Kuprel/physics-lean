@@ -258,8 +258,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'count', name: 'count_multiplies', say: 'Separate measurements and product preparations make the count multiply.' },
-  { id: 'count', name: 'count_increases', say: 'Each new level, as the zero face of a new effect, raises the count.' },
-  { id: 'count', name: 'count_bit', say: 'The total weight is one extra coordinate, so K(2) is one more than the ball dimension.' },
-  { id: 'count', name: 'dimension_choices', say: 'The counting laws leave 1, 3, 7, and so on as the allowed dimensions.' }
+  { id: 'complex-only', name: 'real_hermitian_count', say: 'A real symmetric matrix has N(N+1)/2 real dimensions.' },
+  { id: 'complex-only', name: 'quaternion_hermitian_count', say: 'A quaternionic Hermitian matrix has N(2N-1) real dimensions.' },
+  { id: 'complex-only', name: 'hermitian_counts', say: 'The complex, real, and quaternionic Hermitian counts match the three formulas.' }
 ];

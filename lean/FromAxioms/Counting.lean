@@ -1,4 +1,5 @@
 import Mathlib
+import FromAxioms.Composite
 
 /-!
 # Step 3: counting fixes the dimension
@@ -15,6 +16,9 @@ So the ball of a bit has `d = 2 ^ r - 1` dimensions: 1, 3, 7, 15, and so on.
 
 The file also checks the four theories of the page's figure (classical, complex, real and
 quaternionic) against the two conditions, and it proves two small facts used in the text.
+`real_hermitian_count` and `quaternion_hermitian_count` derive the real and quaternionic
+formulas as the real dimensions of the Hermitian matrices. `hermitian_counts` compares
+them with the complex count `Composite.hermitian_count`.
 
 Nothing here says which exponent nature picks. That `r = 2` is the one that survives is a
 cited theorem on the page and is not proved in this file.
@@ -395,6 +399,302 @@ and complex quantum theory is `r = 2`. -/
 theorem classical_and_complex_exponents :
     (∀ N, Kclassical N = N ^ 1) ∧ (∀ N, Kcomplex N = N ^ 2) :=
   ⟨fun N => (pow_one N).symm, fun _ => rfl⟩
+
+/-! ## Hermitian counts for the three division algebras -/
+
+section HermitianCounts
+
+/-- Entries strictly above the diagonal of an `N` by `N` matrix. -/
+abbrev Upper (N : ℕ) := {p : Fin N × Fin N // p.1 < p.2}
+
+/-- The upper triangle, column by column. -/
+def upperSigma (N : ℕ) : Upper N ≃ (j : Fin N) × {i : Fin N // i < j} where
+  toFun p := ⟨p.1.2, ⟨p.1.1, p.2⟩⟩
+  invFun s := ⟨(s.2.1, s.1), s.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- The entries above `j` are `0, ..., j - 1`. -/
+lemma card_below {N : ℕ} (j : Fin N) : Fintype.card {i : Fin N // i < j} = j.val :=
+  Fintype.card_fin_lt_of_le (Nat.le_of_lt j.isLt)
+
+/-- There are `N (N - 1) / 2` entries strictly above the diagonal. -/
+lemma card_upper (N : ℕ) : Fintype.card (Upper N) = N * (N - 1) / 2 := by
+  rw [Fintype.card_congr (upperSigma N), Fintype.card_sigma]
+  simp_rw [card_below]
+  rw [Fin.sum_univ_eq_sum_range (fun n => n) N, Finset.sum_range_id]
+
+/-- A matrix built from a diagonal and two strictly triangular halves. -/
+def tri {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α) :
+    Matrix (Fin N) (Fin N) α :=
+  fun i j =>
+    if h : i < j then u ⟨(i, j), h⟩
+    else if h : j < i then dn ⟨(j, i), h⟩
+    else d i
+
+lemma tri_apply_diag {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α)
+    (i : Fin N) :
+    tri d u dn i i = d i := by
+  unfold tri
+  rw [dif_neg (lt_irrefl i), dif_neg (lt_irrefl i)]
+
+lemma tri_apply_upper {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α)
+    (p : Upper N) :
+    tri d u dn p.1.1 p.1.2 = u p := by
+  unfold tri
+  rw [dif_pos p.2]
+
+lemma tri_apply_lower {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α)
+    (p : Upper N) :
+    tri d u dn p.1.2 p.1.1 = dn p := by
+  unfold tri
+  rw [dif_neg (not_lt_of_gt p.2), dif_pos p.2]
+
+lemma tri_add {N : ℕ} {α : Type*} [Add α] (d₁ d₂ : Fin N → α)
+    (u₁ u₂ dn₁ dn₂ : Upper N → α) :
+    tri (d₁ + d₂) (u₁ + u₂) (dn₁ + dn₂) = tri d₁ u₁ dn₁ + tri d₂ u₂ dn₂ := by
+  ext i j
+  rw [Matrix.add_apply]
+  unfold tri
+  split_ifs <;> simp [Pi.add_apply]
+
+lemma tri_smul {N : ℕ} {α : Type*} [SMul ℝ α] (r : ℝ) (d : Fin N → α)
+    (u dn : Upper N → α) :
+    tri (r • d) (r • u) (r • dn) = r • tri d u dn := by
+  ext i j
+  rw [Matrix.smul_apply]
+  unfold tri
+  split_ifs <;> simp [Pi.smul_apply]
+
+lemma tri_real_isHermitian {N : ℕ} (d : Fin N → ℝ) (u : Upper N → ℝ) :
+    (tri d u u).IsHermitian := by
+  refine Matrix.IsHermitian.ext fun i j => ?_
+  rw [star_trivial]
+  obtain hij | rfl | hji := lt_trichotomy i j
+  · rw [tri_apply_upper (p := ⟨(i, j), hij⟩), tri_apply_lower (p := ⟨(i, j), hij⟩)]
+  · simp [tri_apply_diag]
+  · rw [tri_apply_lower (p := ⟨(j, i), hji⟩), tri_apply_upper (p := ⟨(j, i), hji⟩)]
+
+/-- Diagonal entries and the strict upper triangle determine a real symmetric matrix. -/
+def realChart {N : ℕ} : (Fin N → ℝ) × (Upper N → ℝ) →ₗ[ℝ]
+    selfAdjoint (Matrix (Fin N) (Fin N) ℝ) where
+  toFun p := ⟨tri p.1 p.2 p.2, tri_real_isHermitian p.1 p.2⟩
+  map_add' p q := by
+    apply Subtype.ext
+    rw [AddSubgroup.coe_add]
+    exact tri_add p.1 q.1 p.2 q.2 p.2 q.2
+  map_smul' r p := by
+    apply Subtype.ext
+    rw [selfAdjoint.val_smul]
+    exact tri_smul r p.1 p.2 p.2
+
+/-- Read the diagonal and the strict upper triangle. -/
+def realCoords {N : ℕ} (A : selfAdjoint (Matrix (Fin N) (Fin N) ℝ)) :
+    (Fin N → ℝ) × (Upper N → ℝ) :=
+  (fun i => (A : Matrix (Fin N) (Fin N) ℝ) i i,
+    fun p => (A : Matrix (Fin N) (Fin N) ℝ) p.1.1 p.1.2)
+
+lemma real_matrix_eq_tri {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (hA : A.IsHermitian) :
+    A = tri (fun i => A i i) (fun p => A p.1.1 p.1.2) (fun p => A p.1.1 p.1.2) := by
+  ext i j
+  unfold tri
+  by_cases hij : i < j
+  · rw [dif_pos hij]
+  · by_cases hji : j < i
+    · rw [dif_neg hij, dif_pos hji]
+      simpa using Matrix.IsHermitian.apply hA j i
+    · have heq : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij)
+      subst heq
+      rw [dif_neg (lt_irrefl i), dif_neg (lt_irrefl i)]
+
+lemma realChart_left {N : ℕ} (p : (Fin N → ℝ) × (Upper N → ℝ)) :
+    realCoords (realChart p) = p := by
+  refine Prod.ext (funext fun i => ?_) (funext fun q => ?_)
+  · change (realChart p : Matrix (Fin N) (Fin N) ℝ) i i = p.1 i
+    rw [show (realChart p : Matrix (Fin N) (Fin N) ℝ) = tri p.1 p.2 p.2 from rfl]
+    exact tri_apply_diag _ _ _ _
+  · change (realChart p : Matrix (Fin N) (Fin N) ℝ) q.1.1 q.1.2 = p.2 q
+    rw [show (realChart p : Matrix (Fin N) (Fin N) ℝ) = tri p.1 p.2 p.2 from rfl]
+    exact tri_apply_upper _ _ _ _
+
+lemma realChart_right {N : ℕ} (A : selfAdjoint (Matrix (Fin N) (Fin N) ℝ)) :
+    realChart (realCoords A) = A := by
+  apply Subtype.ext
+  rw [show (realChart (realCoords A) : Matrix (Fin N) (Fin N) ℝ) =
+      tri (realCoords A).1 (realCoords A).2 (realCoords A).2 from rfl]
+  exact (real_matrix_eq_tri (A : Matrix (Fin N) (Fin N) ℝ) A.property).symm
+
+lemma realChart_bijective {N : ℕ} : Function.Bijective (realChart (N := N)) :=
+  ⟨fun p q h => by simpa [realChart_left] using congrArg realCoords h,
+    fun A => ⟨realCoords A, realChart_right A⟩⟩
+
+/-- Symmetric matrices are the diagonal plus one strict triangle. -/
+noncomputable def realHermitianEquiv {N : ℕ} :
+    ((Fin N → ℝ) × (Upper N → ℝ)) ≃ₗ[ℝ]
+      selfAdjoint (Matrix (Fin N) (Fin N) ℝ) :=
+  LinearEquiv.ofBijective (realChart (N := N)) realChart_bijective
+
+/-- `N` diagonal entries and `N (N - 1) / 2` upper entries are `N (N + 1) / 2` numbers. -/
+lemma real_count_split (N : ℕ) : N + N * (N - 1) / 2 = N * (N + 1) / 2 := by
+  cases N with
+  | zero => rfl
+  | succ n =>
+    rw [Nat.add_comm, Nat.mul_comm (n + 1) (n + 2)]
+    exact (Nat.triangle_succ (n + 1)).symm
+
+/-- A real symmetric `N` by `N` matrix is `Kreal N` real numbers. -/
+theorem real_hermitian_count (N : ℕ) :
+    Module.finrank ℝ (selfAdjoint (Matrix (Fin N) (Fin N) ℝ)) = Kreal N := by
+  rw [← LinearEquiv.finrank_eq (realHermitianEquiv (N := N)), Module.finrank_prod,
+    Module.finrank_fin_fun ℝ, Module.finrank_fintype_fun_eq_card ℝ, card_upper]
+  simpa [Kreal] using real_count_split N
+
+open scoped Quaternion
+
+/-- `star (r • q) = star r • star q` for real `r`. Mathlib has the star, not this instance. -/
+local instance : StarModule ℝ ℍ[ℝ] where
+  star_smul r q := by rw [Quaternion.star_smul r q, star_trivial r]
+
+lemma tri_quaternion_isHermitian {N : ℕ} (d : Fin N → ℝ) (u : Upper N → ℍ[ℝ]) :
+    (tri (fun i => (d i : ℍ[ℝ])) u (fun p => star (u p))).IsHermitian := by
+  refine Matrix.IsHermitian.ext fun i j => ?_
+  obtain hij | rfl | hji := lt_trichotomy i j
+  · rw [tri_apply_upper (p := ⟨(i, j), hij⟩), tri_apply_lower (p := ⟨(i, j), hij⟩)]
+    simp
+  · simp [tri_apply_diag, Quaternion.star_coe]
+  · rw [tri_apply_lower (p := ⟨(j, i), hji⟩), tri_apply_upper (p := ⟨(j, i), hji⟩)]
+
+lemma qtri_add {N : ℕ} (d₁ d₂ : Fin N → ℝ) (u₁ u₂ : Upper N → ℍ[ℝ]) :
+    tri (fun i => ((d₁ + d₂) i : ℍ[ℝ])) (u₁ + u₂) (fun p => star ((u₁ + u₂) p)) =
+      tri (fun i => (d₁ i : ℍ[ℝ])) u₁ (fun p => star (u₁ p)) +
+        tri (fun i => (d₂ i : ℍ[ℝ])) u₂ (fun p => star (u₂ p)) := by
+  funext i j
+  rw [Matrix.add_apply]
+  unfold tri
+  split_ifs <;> simp [Pi.add_apply, star_add, Quaternion.coe_add]
+
+lemma qtri_smul {N : ℕ} (r : ℝ) (d : Fin N → ℝ) (u : Upper N → ℍ[ℝ]) :
+    tri (fun i => ((r • d) i : ℍ[ℝ])) (r • u) (fun p => star ((r • u) p)) =
+      r • tri (fun i => (d i : ℍ[ℝ])) u (fun p => star (u p)) := by
+  funext i j
+  rw [Matrix.smul_apply]
+  unfold tri
+  by_cases hij : i < j
+  · simp [dif_pos hij, Pi.smul_apply]
+  · by_cases hji : j < i
+    · simp [dif_neg hij, dif_pos hji, Pi.smul_apply]
+    · simp [dif_neg hij, dif_neg hji, Quaternion.coe_mul_eq_smul]
+
+/-- A quaternionic Hermitian matrix: real diagonal, free upper triangle, conjugate below. -/
+def quaternionChart {N : ℕ} : (Fin N → ℝ) × (Upper N → ℍ[ℝ]) →ₗ[ℝ]
+    selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ]) where
+  toFun p := ⟨tri (fun i => (p.1 i : ℍ[ℝ])) p.2 (fun q => star (p.2 q)),
+    tri_quaternion_isHermitian p.1 p.2⟩
+  map_add' p q := by
+    apply Subtype.ext
+    rw [AddSubgroup.coe_add]
+    exact qtri_add p.1 q.1 p.2 q.2
+  map_smul' r p := by
+    apply Subtype.ext
+    rw [selfAdjoint.val_smul]
+    exact qtri_smul r p.1 p.2
+
+/-- Read the real diagonal and the strict upper triangle. -/
+def quaternionCoords {N : ℕ} (A : selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ])) :
+    (Fin N → ℝ) × (Upper N → ℍ[ℝ]) :=
+  (fun i => ((A : Matrix (Fin N) (Fin N) ℍ[ℝ]) i i).re,
+    fun p => (A : Matrix (Fin N) (Fin N) ℍ[ℝ]) p.1.1 p.1.2)
+
+lemma quaternion_matrix_eq_tri {N : ℕ} (A : Matrix (Fin N) (Fin N) ℍ[ℝ])
+    (hA : A.IsHermitian) :
+    A = tri (fun i => ((A i i).re : ℍ[ℝ])) (fun p => A p.1.1 p.1.2)
+      (fun p => star (A p.1.1 p.1.2)) := by
+  funext i j
+  obtain hij | rfl | hji := lt_trichotomy i j
+  · rw [tri_apply_upper (p := ⟨(i, j), hij⟩)]
+  · rw [tri_apply_diag]
+    exact Quaternion.star_eq_self.mp (Matrix.IsHermitian.apply hA i i)
+  · rw [tri_apply_lower (p := ⟨(j, i), hji⟩)]
+    exact (Matrix.IsHermitian.apply hA i j).symm
+
+lemma quaternionChart_left {N : ℕ} (p : (Fin N → ℝ) × (Upper N → ℍ[ℝ])) :
+    quaternionCoords (quaternionChart p) = p := by
+  refine Prod.ext (funext fun i => ?_) (funext fun q => ?_)
+  · change ((quaternionChart p : Matrix (Fin N) (Fin N) ℍ[ℝ]) i i).re = p.1 i
+    rw [show (quaternionChart p : Matrix (Fin N) (Fin N) ℍ[ℝ]) =
+        tri (fun k => (p.1 k : ℍ[ℝ])) p.2 (fun t => star (p.2 t)) from rfl,
+      tri_apply_diag]
+    simp
+  · change (quaternionChart p : Matrix (Fin N) (Fin N) ℍ[ℝ]) q.1.1 q.1.2 = p.2 q
+    rw [show (quaternionChart p : Matrix (Fin N) (Fin N) ℍ[ℝ]) =
+        tri (fun k => (p.1 k : ℍ[ℝ])) p.2 (fun t => star (p.2 t)) from rfl]
+    exact tri_apply_upper _ _ _ _
+
+lemma quaternionChart_right {N : ℕ} (A : selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ])) :
+    quaternionChart (quaternionCoords A) = A := by
+  apply Subtype.ext
+  rw [show (quaternionChart (quaternionCoords A) : Matrix (Fin N) (Fin N) ℍ[ℝ]) =
+      tri (fun i => ((quaternionCoords A).1 i : ℍ[ℝ])) (quaternionCoords A).2
+        (fun p => star ((quaternionCoords A).2 p)) from rfl]
+  exact (quaternion_matrix_eq_tri (A : Matrix (Fin N) (Fin N) ℍ[ℝ]) A.property).symm
+
+lemma quaternionChart_bijective {N : ℕ} :
+    Function.Bijective (quaternionChart (N := N)) :=
+  ⟨fun p q h => by simpa [quaternionChart_left] using congrArg quaternionCoords h,
+    fun A => ⟨quaternionCoords A, quaternionChart_right A⟩⟩
+
+/-- Quaternionic Hermitian matrices are a real diagonal plus one strict triangle. -/
+noncomputable def quaternionHermitianEquiv {N : ℕ} :
+    ((Fin N → ℝ) × (Upper N → ℍ[ℝ])) ≃ₗ[ℝ]
+      selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ]) :=
+  LinearEquiv.ofBijective (quaternionChart (N := N)) quaternionChart_bijective
+
+lemma finrank_upper_quaternion (N : ℕ) :
+    Module.finrank ℝ (Upper N → ℍ[ℝ]) = Fintype.card (Upper N) * 4 := by
+  rw [← (Finsupp.linearEquivFunOnFinite ℝ (ℍ[ℝ]) (Upper N)).finrank_eq,
+    Module.finrank_finsupp, Quaternion.finrank_eq_four]
+
+/-- Each upper quaternion contributes four reals, and the diagonal contributes one. -/
+lemma quaternion_count_split (N : ℕ) :
+    N + N * (N - 1) / 2 * 4 = N * (2 * N - 1) := by
+  cases N with
+  | zero => rfl
+  | succ n =>
+    rw [Nat.add_sub_cancel n 1, Nat.mul_comm ((n + 1) * n / 2) 4]
+    have hd : 2 ∣ (n + 1) * n := Nat.two_dvd_mul_sub_one (n + 1)
+    have h4 : 4 * ((n + 1) * n / 2) = 2 * (n + 1) * n := by
+      rw [show 4 = 2 * 2 from rfl, Nat.mul_assoc, Nat.mul_div_cancel' hd, ← Nat.mul_assoc]
+    have hord : 2 * (n + 1) * n = (n + 1) * (2 * n) := by
+      rw [Nat.mul_comm 2 (n + 1), Nat.mul_assoc]
+    have hr : 2 * (n + 1) - 1 = 2 * n + 1 := by omega
+    calc
+      (n + 1) + 4 * ((n + 1) * n / 2)
+          = (n + 1) + 2 * (n + 1) * n := by rw [h4]
+      _ = (n + 1) + (n + 1) * (2 * n) := by rw [hord]
+      _ = (n + 1) * (1 + 2 * n) := by
+            nth_rw 1 [← Nat.mul_one (n + 1)]
+            rw [← Nat.mul_add]
+      _ = (n + 1) * (2 * n + 1) := by rw [Nat.add_comm 1 (2 * n)]
+      _ = (n + 1) * (2 * (n + 1) - 1) := by rw [hr.symm]
+
+/-- A quaternionic Hermitian `N` by `N` matrix is `Kquaternion N` real numbers. -/
+theorem quaternion_hermitian_count (N : ℕ) :
+    Module.finrank ℝ (selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ])) = Kquaternion N := by
+  rw [← LinearEquiv.finrank_eq (quaternionHermitianEquiv (N := N)),
+    Module.finrank_prod,
+    Module.finrank_fin_fun ℝ, finrank_upper_quaternion N, card_upper]
+  simpa [Kquaternion] using quaternion_count_split N
+
+/-- Complex, real, and quaternionic Hermitian matrices, as real dimensions. -/
+theorem hermitian_counts (N : ℕ) :
+    Module.finrank ℝ (selfAdjoint (Matrix (Fin N) (Fin N) ℂ)) = Kcomplex N ∧
+      Module.finrank ℝ (selfAdjoint (Matrix (Fin N) (Fin N) ℝ)) = Kreal N ∧
+      Module.finrank ℝ (selfAdjoint (Matrix (Fin N) (Fin N) ℍ[ℝ])) =
+        Kquaternion N := by
+  refine ⟨?_, real_hermitian_count N, quaternion_hermitian_count N⟩
+  simpa [Kcomplex] using Composite.hermitian_count N
+
+end HermitianCounts
 
 /-! ## Two small facts used in the text -/
 

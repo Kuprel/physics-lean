@@ -13,8 +13,9 @@ for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-Derive the real and quaternionic Hermitian matrix counts in `Counting.Kreal`
-and `Counting.Kquaternion`. Compare them with `Composite.hermitian_count`.
+Derive the nonnegative joint weights and the dimension of the `00, 11`
+face used by `ThreeDimensions.bit_has_three_dimensions_of_count` from the
+product measurements and A3. The two-qubit witness checks the converse.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -74,6 +75,12 @@ and update the local proof map. Follow [Verification and handoff](#verification-
   the zero face of a new effect. `count_bit` makes `K(2)` one more than the
   dimension of the normalized states, and `dimension_choices` gives
   `2 ^ r - 1`.
+- [x] In [Counting.lean](lean/FromAxioms/Counting.lean),
+  `real_hermitian_count` is the real dimension of the symmetric matrices,
+  `Kreal N = N * (N + 1) / 2`. `quaternion_hermitian_count` is the real
+  dimension of the quaternionic Hermitian matrices,
+  `Kquaternion N = N * (2 * N - 1)`. `hermitian_counts` places both beside
+  `Composite.hermitian_count`, the complex count `N ^ 2`.
 
 ### Entropy
 
@@ -343,9 +350,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] Derive the real and quaternionic Hermitian matrix counts in
-  `Counting.Kreal` and `Counting.Kquaternion`. Compare with the complex
-  count in `Composite.hermitian_count`.
 - [ ] Derive the nonnegative joint weights and the dimension of the `00, 11`
   face used by `ThreeDimensions.bit_has_three_dimensions_of_count` from the
   product measurements and A3. The two-qubit witness checks the converse.
