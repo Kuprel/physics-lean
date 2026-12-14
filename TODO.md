@@ -81,9 +81,9 @@ shorter or more elementary proof turns up, use it instead and say how it differs
 
 Not provable from the nine: `given-cast` (experiment supplies it),
 `given-local-heat` (Jacobson's physical input) and `given-rt` (rests on the
-[AdS/CFT conjecture](#measurement-and-holography)). `given-crossing` is a physical argument whose version for
-every closed surface fails; whether the version for readable records holds is
-open.
+[AdS/CFT conjecture](#measurement-and-holography)). `given-crossing` is a
+physical argument whose version for every closed surface fails; whether the
+version for readable records holds is open.
 
 ### Quantum theory and dynamics
 
