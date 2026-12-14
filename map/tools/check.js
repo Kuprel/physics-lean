@@ -89,16 +89,18 @@ for (const e of L.edges) {
   }
   (via ? formal : inWords).push(e.from + '>' + e.to + (via ? '   [' + via + ']' : ''));
 }
-fs.writeFileSync(path.join(dir, 'formal.js'),
+const allMods = new Set(Object.keys(decls).map(k => k.split(':')[0]));
+const totals = {files: allMods.size, theorems: Object.keys(decls).filter(isThm).length};
+if (!problems) fs.writeFileSync(path.join(dir, 'formal.js'),
   '/* Written by tools/check.js from the Lean sources. Joins between two checked boxes in which the\n' +
   '   later proof calls a theorem of the earlier box. */\n' +
+  'window.MAP_LEAN = ' + JSON.stringify(totals) + ';\n' +
   'window.MAP_FORMAL = ' + JSON.stringify(formal.map(s => s.split('   ')[0]), null, 0) + ';\n');
 
 /* 6. report */
 const count = {}; nodes.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
 const refs = new Set(); nodes.forEach(n => (n.lean || []).forEach(r => refs.add(r)));
 const mods = new Set([...refs].map(r => r.split(':')[0]));
-const allMods = new Set(Object.keys(decls).map(k => k.split(':')[0]));
 console.log('boxes', nodes.length, JSON.stringify(count), ' arrows', L.edges.length, ' bends', bends);
 console.log('canvas', L.W + ' x ' + L.H);
 console.log('Lean names used', refs.size, 'from', mods.size, 'files; files never named:', [...allMods].filter(m => !mods.has(m)).join(', ') || 'none');

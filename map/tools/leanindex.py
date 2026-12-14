@@ -64,9 +64,11 @@ def parse(module, text):
 
 def main():
     items = []
-    for f in sorted(os.listdir(ROOT)):
-        if f.endswith('.lean'):
-            items += parse(f[:-5], open(os.path.join(ROOT, f), encoding='utf-8').read())
+    with open(ROOT + '.lean', encoding='utf-8') as root:
+        modules = sorted(re.findall(r'^import FromAxioms\.(\w+)$', root.read(), re.M))
+    for module in modules:
+        with open(os.path.join(ROOT, module + '.lean'), encoding='utf-8') as source:
+            items += parse(module, source.read())
     by_full = {}
     for it in items:
         by_full.setdefault(it['full'], it)
