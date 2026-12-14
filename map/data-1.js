@@ -72,9 +72,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['ball'] },
 
     { id: 'three', k: 'pr', c: 2.8, r: 6, l: 'The ball has|three dimensions', t: 'The ball has exactly three dimensions', s: 'Step 3',
-      x: R`The count allows 1, 3, 7 and so on. One dimension is the classical bit, which Step 1 ruled out. The link between two bits rules out everything above three. Three is left, with \(r=2\).`,
-      g: R`Lean excludes one dimension by a written assumption. Step 1 is the reason for it, in words.`,
-      lean: ['ThreeDimensions:bit_has_three_dimensions_of_count', 'ThreeDimensions:bit_has_three_dimensions', 'ThreeDimensions:three_of_counting'],
+      x: R`The count allows 1, 3, 7 and so on. One dimension is the classical bit. A continuous flip of the pole rules it out, by Step 1. The link between two bits rules out everything above three. Three is left, with \(r=2\).`,
+      g: R`The continuous flip of this ball is an input. Step 1 turns that input into the exclusion of one dimension.`,
+      lean: ['ThreeDimensions:bit_has_three_dimensions_of_count', 'ThreeDimensions:bit_has_three_dimensions', 'ThreeDimensions:three_of_counting', 'ThreeDimensions:two_le_of_smooth_flip', 'Reversible:no_line_flip', 'Reversible:no_smooth_flip_line'],
       d: ['count', 'classical-bit', 'link-needs-three'] },
 
     { id: 'qubit', k: 'pr', c: 4.6, r: 7, l: 'The ball is|a qubit', t: 'The three-dimensional ball is a qubit', s: 'Step 4',

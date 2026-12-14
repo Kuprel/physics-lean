@@ -206,7 +206,6 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'link-needs-three', name: 'mem_qubitShared_iff', say: 'The shared bit is the usual family of two-qubit states.' },
-  { id: 'link-needs-three', name: 'bloch_matching', say: 'The embedded qubit has height s on both bits and the table [[a, b], [b, -a]].' },
-  { id: 'link-needs-three', name: 'matchingState_posSemidef_iff', say: 'The embedded matrix is a state exactly on the unit ball.' }
+  { id: 'three', name: 'two_le_of_smooth_flip', say: 'A continuous flip of the pole forces at least two dimensions.' },
+  { id: 'three', name: 'no_line_flip', say: 'A continuous family of scales of the segment never reaches the flip.' }
 ];

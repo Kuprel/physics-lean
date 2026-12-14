@@ -162,4 +162,70 @@ theorem ball_can_flip_smoothly :
   · ext i
     fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
+/-- Scaling `[0, 1]` about its midpoint. Scale `1` does nothing, and scale `-1` flips. -/
+noncomputable def segmentScale (a : ℝ) (ha : a ≠ 0) : ℝ ≃ᵃ[ℝ] ℝ :=
+  AffineEquiv.homothetyUnitsMulHom (1 / 2 : ℝ) (Units.mk0 a ha)
+
+private lemma sq_eq_one (a : ℝ) (h : a ^ 2 = 1) : a = 1 ∨ a = -1 := by
+  have hdiff : (a - 1) * (a + 1) = 0 := by
+    calc (a - 1) * (a + 1) = a ^ 2 - 1 := by ring
+      _ = 0 := sub_eq_zero.mpr h
+  rcases mul_eq_zero.mp hdiff with h | h
+  · left; linarith
+  · right; linarith
+
+private lemma segmentScale_zero (a : ℝ) (ha : a ≠ 0) :
+    segmentScale a ha 0 = (1 - a) / 2 := by
+  simp only [segmentScale, AffineEquiv.coe_homothetyUnitsMulHom_apply, AffineMap.homothety_apply,
+    vsub_eq_sub, vadd_eq_add, Units.val_mk0, smul_eq_mul]
+  ring
+
+private lemma segmentScale_image (a : ℝ) (ha : a ≠ 0) (hsq : a ^ 2 = 1) :
+    segmentScale a ha '' Icc 0 1 = Icc 0 1 := by
+  rcases sq_eq_one a hsq with rfl | rfl
+  · simp [segmentScale, Set.image_id]
+  · ext x
+    simp only [segmentScale, AffineEquiv.coe_homothetyUnitsMulHom_apply, AffineMap.homothety_apply,
+      Set.mem_image, Set.mem_Icc, vsub_eq_sub, vadd_eq_add, Units.val_mk0, smul_eq_mul]
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      constructor <;> linarith [hy.1, hy.2]
+    · intro hx
+      refine ⟨1 - x, ?_, ?_⟩
+      · constructor <;> linarith [hx.1, hx.2]
+      · ring
+
+/-- **One dimension cannot flip.** A continuous family of scales of the segment that starts
+at doing nothing never reaches the flip. This is Step 1, read on the line. -/
+theorem no_line_flip (a : ℝ → ℝ) (ha : ∀ t, a t ≠ 0) (hsq : ∀ t, a t ^ 2 = 1)
+    (hcont : Continuous a) (h0 : a 0 = 1) (t : ℝ) : a t ≠ -1 := by
+  intro ht
+  have hid := classical_bit_cannot_flip_smoothly (fun s => segmentScale (a s) (ha s))
+    (fun s => segmentScale_image (a s) (ha s) (hsq s)) ?_ ?_
+  have hzero : segmentScale (a t) (ha t) 0 = 0 := hid t 0
+  rw [segmentScale_zero, ht] at hzero
+  linarith
+  · have heq : (fun s => segmentScale (a s) (ha s) 0) = fun s => (1 - a s) / 2 := by
+      funext s
+      simp [segmentScale_zero]
+    rw [heq]
+    exact (continuous_const.sub hcont).div_const 2
+  · simp [segmentScale_zero, h0]
+
+/-- The same fact for a rotation of the line, which is multiplication by `±1`. -/
+theorem no_smooth_flip_line (R : ℝ → Matrix (Fin 1) (Fin 1) ℝ)
+    (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : Continuous fun t => R t 0 0) (h0 : R 0 = 1)
+    (t : ℝ) : R t 0 0 ≠ -1 := by
+  have ha : ∀ t, R t 0 0 ≠ 0 := by
+    intro t hz
+    have h := congr_fun (congr_fun (hR t) 0) 0
+    simp [Matrix.mul_apply, Matrix.transpose_apply, hz] at h
+  have hsq : ∀ t, (R t 0 0) ^ 2 = 1 := by
+    intro t
+    have h := congr_fun (congr_fun (hR t) 0) 0
+    simp [Matrix.mul_apply, Matrix.transpose_apply] at h
+    linarith
+  have hstart : R 0 0 0 = 1 := by simp [h0, Matrix.one_apply_eq]
+  exact no_line_flip (fun t => R t 0 0) ha hsq hcont hstart t
+
 end FromAxioms.Reversible

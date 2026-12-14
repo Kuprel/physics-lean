@@ -1,6 +1,7 @@
 import Mathlib
 import FromAxioms.Counting
 import FromAxioms.Qubit
+import FromAxioms.Reversible
 
 /-!
 # Why the ball of a bit has three dimensions
@@ -745,17 +746,40 @@ theorem three_of_counting {d r : ℕ} (h3 : d ≤ 3) (h2 : 2 ≤ d) (hr : d + 1 
   · omega
   · rfl
 
-/-- **The bit has three dimensions.** Add two facts to the theorem above. The bit is not
-classical, so its ball has at least two dimensions. And its dimension is `2 ^ r - 1`, which
-is what the counting of Step 3 gives. Then the ball has exactly three dimensions, and
+/-- The pole, as the last coordinate of a `d`-dimensional ball. -/
+def axis (d : ℕ) : Fin d → ℝ := fun i => if i.val + 1 = d then 1 else 0
+
+/-- **At least two dimensions.** A continuous family of rotations that starts at doing
+nothing and sends the pole to its opposite cannot live on a line. A line is the classical
+bit, and Step 1 says that bit cannot flip smoothly. -/
+theorem two_le_of_smooth_flip {d : ℕ} (hd : 0 < d) (R : ℝ → Matrix (Fin d) (Fin d) ℝ)
+    (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j) (h0 : R 0 = 1)
+    (hflip : (R 1).mulVec (axis d) = -axis d) : 2 ≤ d := by
+  by_contra hlt
+  have hd1 : d = 1 := by omega
+  subst hd1
+  have hne := Reversible.no_smooth_flip_line R hR (hcont 0 0) h0 1
+  have hentry : R 1 0 0 = -1 := by
+    have h := congr_fun hflip 0
+    simp [axis, Matrix.mulVec, dotProduct] at h
+    linarith
+  exact hne hentry
+
+/-- **The bit has three dimensions.** The ball admits a continuous flip of its pole, so
+Step 1 says it is not the classical bit and the dimension is at least two. The link forces
+the dimension to be at most three. The counting of Step 3 then leaves only three, with
 `r = 2`. -/
 theorem bit_has_three_dimensions (𝒮 : Set (Pair n))
     (hP : ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
     (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
-    (hnot : 2 ≤ n + 1) {r : ℕ} (hr : n + 1 + 1 = 2 ^ r) : n + 1 = 3 ∧ r = 2 :=
-  three_of_counting (interacting_bits_force_three_dimensions 𝒮 hP hL hA3) hnot hr
+    (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+    (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
+    (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1))
+    {r : ℕ} (hr : n + 1 + 1 = 2 ^ r) : n + 1 = 3 ∧ r = 2 := by
+  exact three_of_counting (interacting_bits_force_three_dimensions 𝒮 hP hL hA3)
+    (two_le_of_smooth_flip (Nat.succ_pos n) R hR hcont h0 hflip) hr
 
 /-- The same, with the counting of Step 3 spelled out. Let `K N` be the number of
 probabilities that fix a state of `N` levels. Let `K` multiply when systems are joined and
@@ -766,11 +790,14 @@ theorem bit_has_three_dimensions_of_count (𝒮 : Set (Pair n))
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
     (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
-    (hnot : 2 ≤ n + 1) (K : ℕ → ℕ)
+    (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
+    (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
+    (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1))
+    (K : ℕ → ℕ)
     (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) (hK : K 2 = n + 1 + 1) : n + 1 = 3 := by
   obtain ⟨r, -, hr, -⟩ := FromAxioms.Counting.bit_dimension K hmul hmono (n + 1) hK
-  exact (three_of_counting (interacting_bits_force_three_dimensions 𝒮 hP hL hA3) hnot hr).1
+  exact (bit_has_three_dimensions 𝒮 hP hL hA3 R hR hcont h0 hflip hr).1
 
 /-! ## Two dimensions across the pole: the exception
 
