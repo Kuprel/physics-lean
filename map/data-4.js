@@ -203,7 +203,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   ];
 })());
 
-/* Theorems proved in the latest pass. The side panel lists these on its own. */
+/* Theorems proved in the latest pass. The map draws these boxes and names in green.
+   Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
   { id: 'area-entanglement', name: 'pairing_switch', say: 'The disconnected pairing is the shorter one exactly when its length product is.' },
   { id: 'area-entanglement', name: 'mutual_information', say: 'Mutual information is the positive part of the gap between the two pairings.' },

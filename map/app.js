@@ -83,9 +83,9 @@
   order.forEach((n, i) => {
     const b = L.byId[n.id];
     const g = el('g', {
-      class: 'node ' + n.k + (n.conj ? ' conj' : '') + (n.whole ? ' whole' : '') + (n.span ? ' wide' : ''),
+      class: 'node ' + n.k + (n.conj ? ' conj' : '') + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (RECENT.some(r => r.id === n.id) ? ' fresh' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + (n.conj ? 'Axiom and conjecture' : KIND[n.k]) + '.'
+      'aria-label': n.t + '. ' + (n.conj ? 'Axiom and conjecture' : KIND[n.k]) + (RECENT.some(r => r.id === n.id) ? '. Recently proved' : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b));
@@ -168,7 +168,7 @@
       files[f].map(name => `<span class="thm${fresh.has(name) ? ' new' : ''}">${esc(name)}${fresh.has(name) ? '<b class="fresh">new</b>' : ''}</span>`).join('')).join('');
   }
   function recentList() {
-    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
+    return RECENT.map(r => `<li><button type="button" class="link fresh" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   function info(id) {
     const n = byId[id];
@@ -189,7 +189,7 @@
   const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="4 3"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
     panel.innerHTML = `<h2>How to read the map</h2>
-${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
+${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
 <p>Zoom in and a box opens. Far away it is only a name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>
@@ -310,11 +310,14 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   }
   function extraLines(n, slots, chars) {
     const out = [], bits = [];
+    const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
+    const names = (n.lean || []).map(ref => ref.slice(ref.indexOf(':') + 1));
+    names.filter(nm => fresh.has(nm)).forEach(nm => bits.push({ t: nm, k: 'code fresh', wrap: false }));
     const sen = firstSentence(n.x);
     if (sen && sen.toLowerCase() !== plainTex(n.t).toLowerCase()) bits.push({ t: sen, k: 'more', wrap: true });
     const eq = n.eq ? plainTex(n.eq) : '';
     if (eq) bits.push({ t: eq, k: 'eq', wrap: true });
-    (n.lean || []).slice(0, 3).forEach(ref => bits.push({ t: ref.slice(ref.indexOf(':') + 1), k: 'code', wrap: false }));
+    names.filter(nm => !fresh.has(nm)).slice(0, 3).forEach(nm => bits.push({ t: nm, k: 'code', wrap: false }));
     for (let i = 0; i < bits.length && out.length < slots; i++) {
       const lines = bits[i].wrap ? wrapWords(bits[i].t, chars) : [bits[i].t];
       for (let j = 0; j < lines.length && out.length < slots; j++) {
@@ -588,7 +591,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.k === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
-        `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
+        `<article class="item${RECENT.some(r => r.id === n.id) ? ' fresh' : ''}" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
         `<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
     }).join('');
