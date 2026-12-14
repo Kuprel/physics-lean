@@ -95,6 +95,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['obeys-axioms'] },
 
     { id: 'given-crossing', k: 'as', c: 14.02, r: 18, l: 'The whole record|crosses the sheet', t: 'Which records reach the light sheet?', s: 'Assumed at the edge',
+      math: R`S_{\mathrm{sheet}}\ge S_{\mathrm{record}}`,
       x: R`Suppose a light sheet starting on the surface carries at least the entropy of the record. This requires a physical argument about where the information goes. A closed surface by itself gives no such guarantee.`,
       lean: ['AreaCapacity:Crossing'], d: [] },
 
@@ -125,18 +126,21 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       alternatives: true, d: ['sheet-count', 'area-capacity'] },
 
     { id: 'bits', k: 'pr', c: 14, r: 22, l: 'When volume|outgrows area', t: 'Why the bound cannot coexist with a fixed spatial density of readable bits', s: 'The edge',
+      math: R`\text{a fixed positive density of jointly readable bits in large balls exceeds the area bound}`,
       x: R`If sufficiently large spatial balls each hold a fixed positive density of jointly readable bits, their counts exceed the area bound. A ball of radius \(1.7\times10^{26}\) metres would have a limit of about \(5\times10^{122}\) bits if the bound applied.`,
       g: R`This is a comparison of counts. Whether the bits can be read jointly, or whether the bound applies to a cosmological horizon, is a physical question.`,
       lean: ['AreaCapacity:large_ball_obstruction', 'AreaCapacity:no_uniform_bit_density', 'Edge:volume_count_over_area_bound', 'Edge:universe_qubits'],
       d: ['H'] },
 
     { id: 'saturation', k: 'pr', c: 11, r: 22, l: 'When a horizon|reaches the limit', t: 'When can a horizon reach the count exactly?', s: 'The edge',
+      math: R`p_i=\tfrac1N\quad\text{and}\quad\log N=\frac{A}{4G\hbar}`,
       x: R`If a readable ensemble accounts for the entropy transferred reversibly to a horizon of the full area, its levels must have equal probabilities and their number reaches the bound. An abstract register can realize any positive integer up to the bound. For some masses the exponential falls halfway between successive integers, so exact equality cannot hold at every real mass.`,
       g: R`A reversible transfer with such an ensemble is an extra hypothesis. The register checks mathematical consistency. It does not identify physical horizon states.`,
       lean: ['AreaCapacity:entropy_from_reversibility', 'AreaCapacity:horizon_lower_count', 'AreaCapacity:horizon_saturation', 'AreaCapacity:sharp_capacity', 'AreaCapacity:optimal_count', 'AreaCapacity:rounding_deficit', 'AreaCapacity:saturation_gap'],
       d: ['H', 'area-capacity'] },
 
     { id: 'given-slab', k: 'as', c: 11.85, r: 18, l: 'Two views of|the same slab', t: 'Two light sheets cross the same slab', s: 'Assumed at the edge',
+      math: R`A(0)\text{ equal},\ \theta(0)=0,\quad\text{both sheets measure the same total entropy}`,
       x: R`Use equal initial area units and zero initial expansion. Both directions measure the same total entropy. Their focusing budgets match under reversal. With no shear and nonnegative null energy the budget can be the energy density itself. Otherwise it must also account for shear.`,
       lean: ['Bekenstein:Slab'], d: [] },
 
@@ -161,6 +165,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['ads'] },
 
     { id: 'given-rt', k: 'as', c: 16.25, r: 16, l: 'How to read|boundary entropy', t: 'The Ryu-Takayanagi prescription', s: 'Assumed at the edge',
+      math: R`S=\frac{\mathrm{length}}{4G}`,
       x: R`On a static slice in three bulk dimensions, use the least total length of admissible curves divided by \(4G\) as boundary entanglement entropy. We use units \(\hbar=c=k_B=1\). The identification with quantum entanglement is a physical input.`,
       lean: ['Holography:surfaceLength', 'Holography:interval_entropy'], d: [] },
 
@@ -178,6 +183,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['ads'] },
 
     { id: 'given-cardy', k: 'as', c: 18.7, r: 17, l: 'Entropy and|temperature rules', t: 'Thermodynamic and conformal inputs', s: 'Assumed at the edge',
+      math: R`T=\frac{\kappa}{2\pi},\quad S=\frac{2\pi r_+}{4G},\quad c=\frac{3L}{2G}`,
       x: R`Assign temperature \(\kappa/(2\pi)\) and entropy equal to the horizon circumference divided by \(4G\). Compare with Cardy’s leading state-counting formula using \(c=3L/(2G)\). For thermal AdS take the classical vacuum energy \(-1/(8G)\).`,
       lean: ['BTZ:temperature', 'BTZ:entropy', 'BTZ:cardy', 'Holography:brownHenneaux', 'BTZ:thermalAdS'], d: [] },
 
@@ -222,34 +228,42 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['boundary-gravity'] },
 
     { id: 'holographic-theory', k: 'op', c: 15.6, r: 20, l: 'A holographic theory|of gravity', t: 'A holographic theory of gravity', s: 'Open',
+      math: R`\text{quantum gravity in anti-de Sitter space}=\text{a field theory on the boundary}`,
       x: R`Maldacena's conjecture (1997): quantum gravity in anti-de Sitter space is exactly a quantum field theory without gravity that lives on the boundary. It could explain which boundary states encode bulk information. It has passed many tests. It is not proved.`,
       d: ['entropy-bound', 'boundary-stress', 'central-charge', 'ads-killing', 'ads-scalar', 'area-entanglement', 'cardy', 'hawking-page'] },
 
     { id: 'interacting-fields', k: 'op', c: 8.2, r: 21, l: 'Interacting fields,|built exactly', t: 'Interacting fields, built exactly', s: 'Open',
+      math: R`\text{no exact interacting continuum quantum field theory in four dimensions is known}`,
       x: R`With interactions, physicists compute by adding corrections order by order, and the results match experiment to better than one part in a billion. But no one has built an interacting quantum field theory in four dimensions as a mathematical object. For the strong force this is one of the Clay millennium problems. QED on its own is widely expected not to exist at arbitrarily high energy. Until such an object exists, the join from the axioms to the full formula cannot be checked by machine.`,
       d: ['qed', 'free-field'] },
 
     { id: 'information-paradox', k: 'op', c: 9.7, r: 21, l: 'Does information|escape a black hole?', t: 'Does information escape a black hole?', s: 'Open',
+      math: R`\text{exactly thermal radiation would send a pure state to a mixed state}`,
       x: R`A black hole is warm, so it radiates and shrinks. If the radiation were exactly thermal, a black hole that evaporates would turn a pure state into a mixed one. That is against A4, which says change can be undone. Calculations since 2019 show how the entropy of the radiation can come back down, as reversible change requires. How the information gets out in a universe like ours is not settled.`,
       d: ['black-hole-temperature', 'quarter-area'] },
 
     { id: 'our-universe', k: 'op', c: 15.6, r: 23, l: 'Holography for a|universe like ours', t: 'Holography for a universe like ours', s: 'Open',
+      math: R`\text{does }\log N\le A/(4\ell_P^{2})\text{ hold on a cosmological horizon?}`,
       x: R`Does the conditional area bound apply to a cosmological horizon? If so, its radius sets a limit on the information an observer can access. The best understood holographic theory needs the opposite curvature and a boundary at infinity. No one knows what the holographic description of an expanding universe is, or where it would live.`,
       d: ['holographic-theory', 'bits'] },
 
     { id: 'vacuum-energy', k: 'op', c: 6.1, r: 21, l: 'Why empty space|weighs so little', t: 'Why empty space weighs so little', s: 'Open',
+      math: R`\tfrac12\sum_k\hbar\omega_k\ \text{would curve space far more than the measured }\Lambda`,
       x: R`Each mode of a field keeps an energy of \(\tfrac12\hbar\omega\) even when it is empty. Summed up to the Planck scale, that energy would curve space about \(10^{120}\) times more strongly than the measured cosmological constant does. Nothing in the axioms explains why the sum is so nearly zero and yet not zero.`,
       d: ['free-field', 'einstein'] },
 
     { id: 'dark-sector', k: 'op', c: 2.2, r: 21, l: 'Dark matter, and the|missing antimatter', t: 'Dark matter, and the missing antimatter', s: 'Open',
+      math: R`\rho_{\mathrm{dark}}\approx 5\,\rho_{\mathrm{known}},\qquad n_B\gg n_{\bar B}`,
       x: R`Galaxies and the early universe show about five times more matter than the known cast can supply. And the universe is made of matter with almost no antimatter, though the formula treats the two nearly alike. Neither fact is explained by anything on the map.`,
       d: ['formula'] },
 
     { id: 'measurement', k: 'op', c: 0.4, r: 21, l: 'What a|measurement is', t: 'What a measurement is', s: 'Open',
+      math: R`\text{the axioms fix the odds, not which process is a measurement or why one outcome occurs}`,
       x: R`The setting takes measurements and their outcomes as given, and the axioms say how the odds behave. They do not say which physical processes count as measurements, or why one outcome happens and not another. A diagonal record gives the probabilities of all the outcomes. It leaves open why one outcome is observed.`,
       d: ['quantum-theory', 'same-odds'] },
 
     { id: 'causal-order', k: 'op', c: 14.0, r: 21, l: 'No fixed order|of events', t: 'A world with no fixed order of events', s: 'Open',
+      math: R`\text{a mass in superposition puts the light cones, and the order of events, in superposition}`,
       x: R`Put a mass in a superposition of two places. Each place bends spacetime in its own way, so the light cones are in a superposition too, and with them the order of cause and effect. The setting and S2 both assume a fixed order. Theories in which the order itself is uncertain have been sketched. None is known to give back the formula at long distances.`,
       d: ['einstein'] }
   ];
