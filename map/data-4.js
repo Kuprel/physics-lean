@@ -240,8 +240,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['formula'] },
 
     { id: 'measurement', k: 'op', c: 0.4, r: 21, l: 'What a|measurement is', t: 'What a measurement is', s: 'Open',
-      x: R`The setting takes measurements and their outcomes as given, and the axioms say how the odds behave. They do not say which physical processes count as measurements, or why one outcome happens and not another. Decoherence explains why large things are not seen in two places at once. It does not settle the question.`,
-      d: ['quantum-theory'] },
+      x: R`The setting takes measurements and their outcomes as given, and the axioms say how the odds behave. They do not say which physical processes count as measurements, or why one outcome happens and not another. A diagonal record gives the probabilities of all the outcomes. It leaves open why one outcome is observed.`,
+      d: ['quantum-theory', 'same-odds'] },
 
     { id: 'causal-order', k: 'op', c: 14.0, r: 21, l: 'No fixed order|of events', t: 'A world with no fixed order of events', s: 'Open',
       x: R`Put a mass in a superposition of two places. Each place bends spacetime in its own way, so the light cones are in a superposition too, and with them the order of cause and effect. The setting and S2 both assume a fixed order. Theories in which the order itself is uncertain have been sketched. None is known to give back the formula at long distances.`,
@@ -252,7 +252,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'conditional-entropy', name: 'conditional_entropy_variational', say: 'An integral of maxima gives the entropy difference, including for states with zero eigenvalues.' },
-  { id: 'strong-subadditivity', name: 'discardC_commute', say: 'Tracing out A and C leaves the same state of B in either order.' },
-  { id: 'strong-subadditivity', name: 'strong_subadditivity', say: 'Conditioning on an additional system cannot increase conditional entropy.' }
+  { id: 'projective-measurement', name: 'Projective.forget_record', say: 'Tracing out the record gives a sum of projected states.' },
+  { id: 'projective-measurement', name: 'Projective.repeatable', say: 'An immediate repeat returns the same label and leaves the conditional state unchanged.' },
+  { id: 'projective-measurement', name: 'qubit_record', say: 'The recorded probability agrees with the Born rule on the Bloch ball.' },
+  { id: 'same-odds', name: 'same_odds_different_states', say: 'Two devices can agree on every probability and leave different states.' }
 ];

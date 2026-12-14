@@ -12,9 +12,9 @@ result on the [proof map](index.html#H). Its two proofs and the conditions
 for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
-**Next proof in the main sequence** · [Projective measurement](#entanglement-and-measurement).
-Model an orthogonal record, derive the reduced and conditional states and
-prove repeatability. Check the qubit case against `Qubit.born_rule`.
+**Next proof in the main sequence** · [Temperature and thermal states](#temperature-and-thermal-states).
+With work parameters fixed, derive `dE = T dS` from `dS/dE = 1/T` for `T > 0`.
+Connect the result to `Scales.first_law` with `E = M c²`.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -185,6 +185,24 @@ Prove them for the physically defined regions, or find a direct proof.
   extends to `ABC` with the same value. The [proof](index.html#strong-subadditivity)
   needs neither trace normalization nor the interval formulas in `Holography`.
 
+### Entanglement and measurement
+
+[Measurement.lean](lean/FromAxioms/Measurement.lean) models a finite orthogonal record.
+
+- [x] `writer_isometry` and `record_state` give a normalized joint state.
+  For orthogonal projectors summing to one, `Projective.record_distribution`
+  gives the Born probabilities on the diagonal. `Projective.forget_record`
+  leaves `∑ᵢ Pᵢ ρ Pᵢ` on the system.
+- [x] For a positive-probability label, `Projective.luders_rule` gives
+  `Pᵢ ρ Pᵢ / tr(ρ Pᵢ)`. `Projective.post_state` proves positivity and trace
+  one. `Projective.repeatable` gives the same label and state on repetition.
+  `qubit_record` checks rank one and `Qubit.born_rule`, and `qubit_update`
+  identifies the conditional state with the projector.
+- [x] `same_odds_different_states` exhibits two recording isometries with
+  [the same probabilities and different outputs](index.html#same-odds).
+  The Lüders rule assumes each projected component is recorded without
+  further change. Why one outcome occurs stays in [Bonus](#measurement-and-holography).
+
 ### Fields and QED
 
 - [x] `QED.lean` covers Clifford equivalence, four components, spin and frame changes.
@@ -352,16 +370,6 @@ Each box below is a theorem to prove or an assumption to discharge. A cited
 box becomes checked when Lean proves the stated claim with its actual
 hypotheses. For an assumed box, first try to derive it from the axioms.
 If a separate input is needed, state it explicitly and record why.
-
-### Entanglement and measurement
-
-- [ ] For orthogonal projectors `Pᵢ` summing to the identity, write the outcome
-  into an orthogonal record. Trace out the record to get `∑ᵢ Pᵢ ρ Pᵢ`.
-  Condition on a positive-probability outcome to get `Pᵢ ρ Pᵢ / tr(ρ Pᵢ)`
-  and prove repeatability. Check the rank-one qubit case against `Qubit.born_rule`.
-- [ ] Exhibit two state changes with the same outcome probabilities and
-  different conditional states. Identify the extra assumption used for the
-  projective update. The question of a single observed outcome stays in Bonus.
 
 ### Temperature and thermal states
 

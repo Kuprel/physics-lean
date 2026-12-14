@@ -28,6 +28,7 @@ import FromAxioms.ThreeDimensions
 import FromAxioms.Universal
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
+import FromAxioms.Measurement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
 import FromAxioms.Soft
@@ -72,6 +73,7 @@ Each file follows one step of the page.
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
+| 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
