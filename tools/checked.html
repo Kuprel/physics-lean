@@ -18,6 +18,17 @@
   <div class="proofs wide">
 
     <div class="proof">
+      <div class="proof-id"><b>The stage</b><span>Mixtures and straight-line odds</span></div>
+      <ul>
+        <li>Toss a coin between two preparations and forget which one was made. The odds of each question on that mixture are the weighted odds. <span class="refs"><button type="button" class="ref" data-lean="Setting:forgotten_eq_combo">forgotten_eq_combo</button></span></li>
+        <li>If that mixture is again a state, the set of states is convex. <span class="refs"><button type="button" class="ref" data-lean="Setting:convex_of_forgetting">convex_of_forgetting</button></span></li>
+        <li>The odds of one question are a straight-line function of the state. <span class="refs"><button type="button" class="ref" data-lean="Setting:outcome_straight">outcome_straight</button></span></li>
+        <li>Every list of odds between 0 and 1 is a state of this kind, so that set is convex. A coin asks one question, and its state space is the segment from 0 to 1. <span class="refs"><button type="button" class="ref" data-lean="Setting:preparations_convex">preparations_convex</button><button type="button" class="ref" data-lean="Setting:one_question_segment">one_question_segment</button><button type="button" class="ref" data-lean="Setting:coin_convex">coin_convex</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The mixing law: forgetting which preparation was made replaces each odds by the weighted average, and the result is a state.</p></div>
+    </div>
+
+    <div class="proof">
       <div class="proof-id"><b>Step 1</b><span>A classical bit cannot flip smoothly</span></div>
       <ul>
         <li>A reversible change carries pure states onto pure states. <span class="refs"><button type="button" class="ref" data-lean="Reversible:reversible_maps_pure_to_pure">reversible_maps_pure_to_pure</button></span></li>
@@ -25,7 +36,7 @@
         <li>So a reversible change of a classical bit that varies continuously in time, starting from &ldquo;leave it&rdquo;, never moves the bit at all. This is the clash with A4. <span class="refs"><button type="button" class="ref" data-lean="Reversible:classical_bit_cannot_flip_smoothly">classical_bit_cannot_flip_smoothly</button></span></li>
         <li>A ball has no such trouble. A continuous family of rotations carries its north pole to its south pole. <span class="refs"><button type="button" class="ref" data-lean="Reversible:ball_can_flip_smoothly">ball_can_flip_smoothly</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>The stage: states form a convex set, and a reversible change is an invertible straight-line map of that set onto itself.</p></div>
+      <div class="rest"><b>Taken as given</b><p>A reversible change is an invertible straight-line map of the state set onto itself. Convexity of the states is the stage above.</p></div>
     </div>
 
     <div class="proof">

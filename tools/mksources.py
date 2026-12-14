@@ -8,6 +8,7 @@ OUT = os.path.join(os.environ.get('SITE', ROOT), 'info', 'lean-sources.json')
 
 # (file key, tab label, path relative to the Lean project)
 ORDER = [
+    ('Setting', 'Stage · Setting', 'FromAxioms/Setting.lean'),
     ('Reversible', '1 · Reversible', 'FromAxioms/Reversible.lean'),
     ('Averaging', '2 · Averaging', 'FromAxioms/Averaging.lean'),
     ('Ball', '2 · Ball', 'FromAxioms/Ball.lean'),

@@ -206,7 +206,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'obeys-axioms', name: 'vonNeumann_eq_shannon', say: 'The von Neumann entropy is the Shannon entropy of the eigenvalues.' },
-  { id: 'obeys-axioms', name: 'vonNeumann_unitary', say: 'A unitary change leaves the von Neumann entropy fixed.' },
-  { id: 'obeys-axioms', name: 'vonNeumann_blockSum_le', say: 'Grouping the eigenvalues into blocks does not raise the entropy.' }
+  { id: 'classical-bit', name: 'convex_of_forgetting', say: 'A set of states closed under a forgotten mixture is convex.' },
+  { id: 'classical-bit', name: 'outcome_straight', say: 'The odds of one question are a straight line in the state.' },
+  { id: 'classical-bit', name: 'preparations_convex', say: 'The lists of odds between 0 and 1 form a convex set.' }
 ];

@@ -107,6 +107,7 @@
     <div class="say-math">\[ \begin{aligned} &amp;P(\text{outcome} \mid \lambda a + (1-\lambda)\,b) \\ &amp;\quad = \lambda\,P(\text{outcome} \mid a) \\ &amp;\quad\phantom{=}\; + (1-\lambda)\,P(\text{outcome} \mid b) \end{aligned} \]</div>
   </div>
   <p>Two consequences. The set of all states is <b>convex</b>: it contains the straight line between any two of its points. And each outcome probability is a <b>linear</b> function of the state, meaning a straight-line function, possibly plus a constant.</p>
+  <p>Both are checked. If the forgotten mixture of two states is again a state, the set of states is convex. The odds of one question on that mixture are the weighted odds, so each outcome probability is a straight line in the state. The lists of odds between 0 and 1 form one such set. A coin asks one question, and its states fill the segment from 0 to 1. <span class="status shown">shown here</span></p>
   <p>States that cannot be written as a mixture of other states are <b>pure</b>. They sit on the outer edge of the convex set. Everything else is <b>mixed</b>. For the coin the state space is a segment, and its two pure states are the ends.</p>
   <figure class="fig">
     <svg class="fig-svg" viewBox="0 0 560 120" role="img" aria-label="The states of a coin form a line segment. The two ends are the pure states, tails for sure and heads for sure. Points between them are mixtures.">
@@ -1151,6 +1152,17 @@
   <div class="proofs wide">
 
     <div class="proof">
+      <div class="proof-id"><b>The stage</b><span>Mixtures and straight-line odds</span></div>
+      <ul>
+        <li>Toss a coin between two preparations and forget which one was made. The odds of each question on that mixture are the weighted odds. <span class="refs"><button type="button" class="ref" data-lean="Setting:forgotten_eq_combo">forgotten_eq_combo</button></span></li>
+        <li>If that mixture is again a state, the set of states is convex. <span class="refs"><button type="button" class="ref" data-lean="Setting:convex_of_forgetting">convex_of_forgetting</button></span></li>
+        <li>The odds of one question are a straight-line function of the state. <span class="refs"><button type="button" class="ref" data-lean="Setting:outcome_straight">outcome_straight</button></span></li>
+        <li>Every list of odds between 0 and 1 is a state of this kind, so that set is convex. A coin asks one question, and its state space is the segment from 0 to 1. <span class="refs"><button type="button" class="ref" data-lean="Setting:preparations_convex">preparations_convex</button><button type="button" class="ref" data-lean="Setting:one_question_segment">one_question_segment</button><button type="button" class="ref" data-lean="Setting:coin_convex">coin_convex</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The mixing law: forgetting which preparation was made replaces each odds by the weighted average, and the result is a state.</p></div>
+    </div>
+
+    <div class="proof">
       <div class="proof-id"><b>Step 1</b><span>A classical bit cannot flip smoothly</span></div>
       <ul>
         <li>A reversible change carries pure states onto pure states. <span class="refs"><button type="button" class="ref" data-lean="Reversible:reversible_maps_pure_to_pure">reversible_maps_pure_to_pure</button></span></li>
@@ -1158,7 +1170,7 @@
         <li>So a reversible change of a classical bit that varies continuously in time, starting from &ldquo;leave it&rdquo;, never moves the bit at all. This is the clash with A4. <span class="refs"><button type="button" class="ref" data-lean="Reversible:classical_bit_cannot_flip_smoothly">classical_bit_cannot_flip_smoothly</button></span></li>
         <li>A ball has no such trouble. A continuous family of rotations carries its north pole to its south pole. <span class="refs"><button type="button" class="ref" data-lean="Reversible:ball_can_flip_smoothly">ball_can_flip_smoothly</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>The stage: states form a convex set, and a reversible change is an invertible straight-line map of that set onto itself.</p></div>
+      <div class="rest"><b>Taken as given</b><p>A reversible change is an invertible straight-line map of the state set onto itself. Convexity of the states is the stage above.</p></div>
     </div>
 
     <div class="proof">

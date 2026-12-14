@@ -12,27 +12,37 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
 
 ## Resume here
 
-- The root imports 50 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,850
+- The root imports 51 modules. `QEDMagnetic` is imported. Its `g-two` box stays
+  cited, and the module is not named on a box. The map index counts 1,858
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `vonNeumann_eq_shannon`, `vonNeumann_unitary`,
-  and `vonNeumann_blockSum_le` as the latest proofs.
+  mission. The side panel lists `convex_of_forgetting`, `outcome_straight`,
+  and `preparations_convex` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the convexity of the state set: mixing two preparations mixes
-  the odds, and an outcome probability is a straight line in the state. Then
-  `S(A) + S(B) ≥ S(AB)`. The formula `S = -k tr(ρ log ρ)`, unitary
-  invariance, and the eigenvalue block bound are proved. Continue down the
-  unproved list.
+- RESUME with `S(A) + S(B) ≥ S(AB)`. Mixing two preparations mixes the odds:
+  the states form a convex set, and an outcome probability is a straight line
+  in the state. The reversible straight-line map stays the setting. Continue
+  down the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
 - No skipped proofs or unchecked computational shortcuts. Try to prove every
   assumption from the axioms. Only when that proof will not close, make the
   statement an axiom. Keep Lean lines at most 100 characters and avoid long dashes.
+
+## The stage
+
+- [x] Mixing two preparations and forgetting which one was made mixes the odds.
+  `forgotten_eq_combo` says the forgotten mixture is the weighted sum of the
+  two states. If that mixture is again a state, the set of states is convex,
+  by `convex_of_forgetting`. The odds of one question are a straight line in
+  the state, by `outcome_straight`. Every list of odds between 0 and 1 is such
+  a state, by `preparations_convex`. A coin asks one question, and its state
+  space is the segment from 0 to 1, by `one_question_segment` and `coin_convex`.
+  The setting box keeps the reversible straight-line map, which is a later item.
 
 ## The bit
 
@@ -155,18 +165,13 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
    Distinguish algebraic free fields and tree amplitudes from a continuum
    interacting QFT.
 
-## Still to prove (58)
+## Still to prove (57)
 
 In dependency order. An item comes after the items it rests on. For an
 assumption, try to prove it from the axioms. If that proof will not close,
 state it as an axiom and change the box. For a cited box, prove it and move
 the box to checked.
 
-- [ ] Mixing two preparations and forgetting which one was made mixes the odds.
-  The states therefore form a convex set, and every outcome probability is a
-  straight-line function of the state. The setting box states this. Formalize
-  the argument, so convexity is a theorem about experiments. If the proof will
-  not close, the setting stays the axiom it is.
 - [ ] The parts of a density matrix obey `S(A) + S(B) ≥ S(AB)`.
 - [ ] Temperature is defined by `1/T = dS/dE`. A small change of energy at that
   temperature obeys `dE = T dS`. The black-hole first law in `Scales` is the
