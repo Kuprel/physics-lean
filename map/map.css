@@ -69,9 +69,10 @@ button{font:inherit;color:inherit}
 [hidden]{display:none !important}
 
 /* ---------- header ---------- */
-.top{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;padding:.75rem clamp(16px,2vw,28px) .6rem;background:var(--surface);border-bottom:1px solid var(--rule)}
-h1{font:700 1.55rem/1.05 var(--font-display);letter-spacing:0;text-wrap:balance}
-.deck{font-size:.98rem;color:var(--muted);max-width:44rem}
+.top{flex:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:1rem;padding:.45rem clamp(16px,2vw,28px) .4rem;background:var(--surface);border-bottom:1px solid var(--rule);min-width:0}
+h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
+.deck{flex:1 1 auto;min-width:0;font-size:.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toplinks{flex:none;display:flex;gap:1rem;font-family:var(--font-display);font-size:.9rem}
 .bar{position:relative;z-index:5;flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem .45rem;padding:.5rem clamp(16px,2vw,28px);border-bottom:1px solid var(--rule);font-family:var(--font-display)}
 /* one row: the arrow legend is left out when it does not fit. The padding keeps focus rings whole. */
 .keys{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .45rem;max-height:calc(2rem + 8px);padding:4px;margin:-4px;overflow:hidden}
@@ -278,9 +279,10 @@ main{flex:1 1 auto;min-height:0;display:flex}
   .stage{min-height:0;flex:1 1 56%}
   .panel{width:auto;flex:0 0 44%;border-left:0;border-top:1px solid var(--rule)}
   .hint{display:none}
-  .top{padding-top:.55rem;padding-bottom:.45rem}
-  h1{font-size:1.25rem}
-  .deck{font-size:.86rem;line-height:1.3}
+  .top{padding-top:.4rem;padding-bottom:.35rem}
+  h1{font-size:1.1rem}
+  .deck{display:none}
+  .toplinks{margin-left:auto}
   .bar{flex-wrap:nowrap;padding-top:.4rem;padding-bottom:.4rem}
   .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .keys::-webkit-scrollbar{display:none}
