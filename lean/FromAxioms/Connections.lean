@@ -136,25 +136,162 @@ theorem charge_from_poles (B : LinearMap.BilinForm ℝ V) (hB : ∀ a b, B a b =
 
 open HigherSpin
 
-/-- Frame changes act on momenta while the polarization label is fixed. -/
+/-- Frame changes act on momenta while the polarization label is fixed.
+
+Kept for compatibility. This demand asks for the same answer at every list of momenta at
+once, with no conservation and no mass shell. For spin `j ≠ 0` only zero couplings meet it
+(`same_in_every_frame_forces_zero`). The demand of S1 for one collision is
+`SameInEveryFrameAt`. -/
 def SameInEveryFrame (j : ℕ) (w : ι → ℂ) : Prop :=
   ∀ (a b : ℝ) (p : ι → Fin 4 → ℂ),
     soft j w (fun n => Gauge.act (Gauge.shiftFrame a b) (p n)) qUp pol = soft j w p qUp pol
 
+/-- Kept for compatibility. Its hypothesis holds only for `w = 0`
+(`same_in_every_frame_forces_zero`), so it says nothing about nonzero charges. Use
+`charge_from_frames_at`. -/
 theorem charge_from_frames (w : ι → ℂ) (frames : SameInEveryFrame 1 w)
     (p : ι → Fin 4 → ℂ) (hq : ∀ n, mink (p n) qUp ≠ 0) : ∑ n, w n = 0 :=
   (spin_one_charge_conservation w p qUp pol hq).mp
     ((Gauge.soft_frame_invariance_iff 1 w).mp frames p)
 
+/-- Kept for compatibility. Its hypothesis holds only for `ga = gb = 0`
+(`same_in_every_frame_forces_zero`), so it proves `ga = gb` only as `0 = 0`. Use
+`equal_couplings_from_frames_at`. -/
 theorem equal_couplings_from_frames (ga gb : ℂ)
     (frames : SameInEveryFrame 2 (weights ga gb)) : ga = gb :=
   (spin_two_equivalence_principle 1 1 1 (π / 2) ga gb one_pos one_pos one_ne_zero
     (by simp)).mp ((Gauge.soft_frame_invariance_iff 2 _).mp frames _)
 
+/-- Kept for compatibility. Its hypothesis already forces both couplings to vanish for every
+`j ≠ 0` (`same_in_every_frame_forces_zero`), so `3 ≤ j` does no work here. Use
+`higher_spin_from_frames_at`, where the bound is needed (`higher_spin_bound_is_needed`). -/
 theorem higher_spin_from_frames (j : ℕ) (hj : 3 ≤ j) (ga gb : ℂ)
     (frames : SameInEveryFrame j (weights ga gb)) : ga = 0 ∧ gb = 0 :=
   (no_force_of_spin_three_or_more 1 1 1 (π / 2) ga gb one_pos one_pos one_ne_zero
     (by simp) j hj).mp ((Gauge.soft_frame_invariance_iff j _).mp frames _)
+
+/-- **Why `SameInEveryFrame` is too strong.** It quantifies over every list of momenta,
+including one where only particle `n` has a nonzero momentum. There the soft factor is a
+single term, and the shift by `c = 1` kills its numerator. So for every spin `j ≠ 0` it forces
+every coupling to vanish. -/
+theorem same_in_every_frame_forces_zero [DecidableEq ι] (j : ℕ) (hj : j ≠ 0) (w : ι → ℂ)
+    (frames : SameInEveryFrame j w) : w = 0 := by
+  funext n
+  have inv := (Gauge.soft_frame_invariance_iff j w).mp frames
+  have h := inv (fun m => if m = n then ![1, 0, 0, 0] else 0) 1
+  simp only [soft] at h
+  rw [Finset.sum_eq_single n (by intro b _ hb; simp [hb, mink]) (by simp),
+    Finset.sum_eq_single n (by intro b _ hb; simp [hb, mink]) (by simp)] at h
+  simp [mink, pol, qUp] at h
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj
+  simpa [zero_pow (Nat.succ_ne_zero j)] using h
+
+/-! ### The frame demand for one collision
+
+S1 asks that observers in different frames who look at the same collision predict the same
+chances. `SameInEveryFrameAt` says this for one fixed collision with momenta `p`. The frames
+act on the momenta of that collision, so a collision that conserves momentum is seen by every
+observer as one that conserves momentum (`shifted_collision_conserves_momentum`), and each
+particle keeps its mass because the shifts keep spacetime products
+(`Gauge.mink_act_shiftFrame`). The theorems below redo the three steps with this demand, and
+witnesses show that nonzero couplings meet it. -/
+
+/-- The frame demand for one collision. Every observer in a frame shifted sideways sees the
+momenta `Λ p n` of the same collision, the same carrier momentum (the shifts fix it) and the
+same polarization label. The soft factor must give all of them the same answer. -/
+def SameInEveryFrameAt (j : ℕ) (w : ι → ℂ) (p : ι → Fin 4 → ℂ) : Prop :=
+  ∀ a b : ℝ,
+    soft j w (fun n => Gauge.act (Gauge.shiftFrame a b) (p n)) qUp pol = soft j w p qUp pol
+
+/-- Seen from the frame shifted by `(a, b)`, the soft factor of a collision equals the soft
+factor of the same collision with the polarization shifted by `(a + b i) q`. -/
+theorem soft_shifted_frame (j : ℕ) (w : ι → ℂ) (p : ι → Fin 4 → ℂ) (a b : ℝ) :
+    soft j w (fun n => Gauge.act (Gauge.shiftFrame a b) (p n)) qUp pol
+      = soft j w p qUp (pol + ((a : ℂ) + (b : ℂ) * Complex.I) • qUp) := by
+  have h := Gauge.soft_covariant j w (-a) (-b)
+    (fun n => Gauge.act (Gauge.shiftFrame a b) (p n)) Gauge.qC Gauge.pol
+  have back : (fun n => Gauge.act (Gauge.shiftFrame (-a) (-b))
+      (Gauge.act (Gauge.shiftFrame a b) (p n))) = p := by
+    funext n
+    rw [← Gauge.act_mul, Gauge.shiftFrame_inv_left, Gauge.act_one]
+  rw [back, Gauge.act_shiftFrame_momentum, Gauge.act_shiftFrame_pol] at h
+  have e : Gauge.pol - (((-a : ℝ) : ℂ) + ((-b : ℝ) : ℂ) * Complex.I) • Gauge.qC
+      = pol + ((a : ℂ) + (b : ℂ) * Complex.I) • qUp := by
+    show Gauge.pol - _ • Gauge.qC = Gauge.pol + _ • Gauge.qC
+    push_cast
+    module
+  rw [e] at h
+  exact h.symm
+
+/-- **The frame demand for one collision is the shift demand for that collision.** -/
+theorem same_in_every_frame_at_iff (j : ℕ) (w : ι → ℂ) (p : ι → Fin 4 → ℂ) :
+    SameInEveryFrameAt j w p ↔ Invariant j w p qUp pol := by
+  constructor
+  · intro h c
+    have hc := h c.re c.im
+    rw [soft_shifted_frame, Complex.re_add_im] at hc
+    exact hc
+  · intro h a b
+    rw [soft_shifted_frame]
+    exact h _
+
+/-- Every observer in a frame shifted sideways sees the collision of `HigherSpin.lean`
+conserve momentum. -/
+theorem shifted_collision_conserves_momentum (Ea Eb k θ a b : ℝ) :
+    Gauge.act (Gauge.shiftFrame a b) (pA Ea k) + Gauge.act (Gauge.shiftFrame a b) (pB Eb k)
+      = Gauge.act (Gauge.shiftFrame a b) (pA' Ea k θ)
+        + Gauge.act (Gauge.shiftFrame a b) (pB' Eb k θ) := by
+  simp only [Gauge.act, ← Matrix.mulVec_add]
+  rw [momentum_conserved]
+
+/-- **Spin 1, from frames, one collision at a time.** For any collision in which no particle
+moves along the carrier, the soft factor of a spin-1 carrier gives every observer the same
+answer exactly when the charges going in add up to the charges coming out. -/
+theorem charge_from_frames_at (w : ι → ℂ) (p : ι → Fin 4 → ℂ)
+    (hq : ∀ n, mink (p n) qUp ≠ 0) : SameInEveryFrameAt 1 w p ↔ ∑ n, w n = 0 := by
+  rw [same_in_every_frame_at_iff]
+  exact spin_one_charge_conservation w p qUp pol hq
+
+/-- Nonzero charges meet the spin-1 frame demand: in the collision of `HigherSpin.lean`, with
+charge 1 for each particle, every charge is nonzero and the demand holds. -/
+theorem charge_from_frames_at_nonzero :
+    SameInEveryFrameAt 1 (weights 1 1) (momenta 2 2 1 (π / 2)) ∧
+      ∀ n, weights (1 : ℂ) 1 n ≠ 0 := by
+  refine ⟨(same_in_every_frame_at_iff 1 _ _).mpr
+    (spin_one_no_constraint_here 2 2 1 (π / 2) 1 1), fun n => ?_⟩
+  fin_cases n <;> simp [weights]
+
+/-- **Spin 2, from frames, one collision at a time.** Two kinds of particle collide head on
+and are deflected. The soft factor of a spin-2 carrier gives every observer the same answer
+exactly when the carrier couples to both kinds with one strength. -/
+theorem equal_couplings_from_frames_at (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0 < Ea)
+    (hEb : 0 < Eb) (hk : k ≠ 0) (hθ : Real.sin θ ≠ 0) :
+    SameInEveryFrameAt 2 (weights ga gb) (momenta Ea Eb k θ) ↔ ga = gb := by
+  rw [same_in_every_frame_at_iff]
+  exact spin_two_equivalence_principle Ea Eb k θ ga gb hEa hEb hk hθ
+
+/-- Equal nonzero couplings meet the spin-2 frame demand. -/
+theorem equal_couplings_from_frames_at_nonzero :
+    SameInEveryFrameAt 2 (weights 1 1) (momenta 2 2 1 (π / 2)) :=
+  (equal_couplings_from_frames_at 2 2 1 (π / 2) 1 1 two_pos two_pos one_ne_zero
+    (by simp)).mpr rfl
+
+/-- **Spin 3 and up, from frames, one collision at a time.** For the same collision and every
+spin `j` from 3 up, the soft factor gives every observer the same answer only if the carrier
+couples to neither kind of particle. -/
+theorem higher_spin_from_frames_at (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0 < Ea)
+    (hEb : 0 < Eb) (hk : k ≠ 0) (hθ : Real.sin θ ≠ 0) (j : ℕ) (hj : 3 ≤ j) :
+    SameInEveryFrameAt j (weights ga gb) (momenta Ea Eb k θ) ↔ (ga = 0 ∧ gb = 0) := by
+  rw [same_in_every_frame_at_iff]
+  exact no_force_of_spin_three_or_more Ea Eb k θ ga gb hEa hEb hk hθ j hj
+
+/-- The bound `3 ≤ j` in `higher_spin_from_frames_at` is needed: for spin 1 and spin 2 the
+same collision with couplings 1 meets the frame demand. -/
+theorem higher_spin_bound_is_needed (j : ℕ) (h1 : 1 ≤ j) (h2 : j ≤ 2) :
+    SameInEveryFrameAt j (weights 1 1) (momenta 2 2 1 (π / 2)) := by
+  interval_cases j
+  · exact charge_from_frames_at_nonzero.1
+  · exact equal_couplings_from_frames_at_nonzero
 
 /-! ## From the classified equations to their waves -/
 
