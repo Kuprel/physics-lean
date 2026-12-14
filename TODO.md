@@ -42,6 +42,53 @@ If a separate input is needed, state it explicitly and record why.
   `EuclideanSpace ℝ (Fin 3)`. The trace calculation there is checked
   by `Connections.trace_of_separating_measurement`.
 
+### Assumptions that can be proved
+
+Seven assumed boxes on the map have a published or textbook proof from the
+nine axioms, and five more can be proved in part. They come right after the
+main sequence, in this order: most checked results resting on them first. Each
+line names the box, the proof to formalize and where its item is below. If a
+shorter or more elementary proof turns up, use it instead and say how it differs.
+
+1. `given-turns` (61 results). Masanes and Müller 2011, Sec. IV E, with the
+   classification of compact groups transitive on a sphere as one cited step.
+   Main sequence, above.
+2. `given-linear` (43). Lévy-Leblond 1976 and Berzi and Gorini 1969:
+   homogeneity, isotropy and the group property give straight-line frame
+   changes, then three dimensions of space. Item in Relativity and particles.
+3. `given-vertex` (28). Perturbation theory on the free fields, from the Dyson
+   series. Item in Relativity and particles.
+4. `given-two-derivatives` (23), in part. The exact form is false, since the
+   axioms allow more derivatives; prove that those terms are suppressed by
+   powers of the energy over the Planck energy. Item in Forces and geometry.
+5. `given-horizon-fields` (10). The massless two-point function, the KMS
+   condition and the counting rule for mixed modes are standard computations.
+   Item in Horizon fields and thermodynamics.
+6. `given-rays` (9). Geodesic deviation is a theorem of differential geometry;
+   build geodesics first. Item in Forces and geometry.
+7. `given-entropy-flow` (7), in part. Prove the two conditions for a gas or
+   fluid in local equilibrium (Flanagan, Marolf and Wald 2000; Bousso,
+   Flanagan and Marolf 2003). They fail for general matter. Item in Light
+   sheets and the gravity argument.
+8. `given-capture` (4), in part. The heat cost of erasing a record is a theorem
+   (Landauer; Reeb and Wolf 2014); a black hole as a succession of heat baths
+   is open. Item **Heat cost** in Supply one route to the upper bound.
+9. `given-cardy` (3). The temperature `κ/(2π)` follows from the horizon fields,
+   `AdSSymmetry.central_charge` already gives `c = 3L/(2G)`, and Cardy's formula
+   is a theorem of two-dimensional conformal field theory. Entropy equal to
+   area over `4G` stays an input. Item in Horizon fields and thermodynamics.
+10. `given-field` (2). Weinberg 1964 and 1995, chapter 5: free fields from
+    relativity and causality. Item in Relativity and particles.
+11. `given-slab` (2), in part. Exact without gravity, from conservation of
+    energy and the divergence theorem; only the weak-gravity version is
+    published with gravity. Item in Light sheets and the gravity argument.
+
+Not provable from the nine: `given-cast` (experiment supplies it),
+`given-local-heat` (Jacobson's physical input) and `given-rt` (rests on the
+AdS/CFT conjecture). `given-crossing` is a physical argument whose version for
+every closed surface fails; whether the version for readable records holds is
+open.
+
 ### Quantum theory and dynamics
 
 - [ ] Lift `Universal.generated_iff` from generators to the group. Give every
