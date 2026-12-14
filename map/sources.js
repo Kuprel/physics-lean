@@ -189,5 +189,8 @@ window.MAP_SOURCES = {
   schlosshauer2005: {"a": "Maximilian Schlosshauer", "t": "Decoherence, the measurement problem, and interpretations of quantum mechanics", "v": "Reviews of Modern Physics 76, 1267", "y": 2005, "u": "https://doi.org/10.1103/RevModPhys.76.1267"},
   zych2019: {"a": "Magdalena Zych and others", "t": "Bell's theorem for temporal order", "v": "Nature Communications 10, 3772", "y": 2019, "u": "https://doi.org/10.1038/s41467-019-11579-x"},
   hardy2005: {"a": "Lucien Hardy", "t": "Probability Theories with Dynamic Causal Structure: A New Framework for Quantum Gravity", "v": "arXiv:gr-qc/0509120", "y": 2005, "u": "https://arxiv.org/abs/gr-qc/0509120"},
-  oreshkov2012: {"a": "Ognyan Oreshkov and others", "t": "Quantum correlations with no causal order", "v": "Nature Communications 3, 1092", "y": 2012, "u": "https://doi.org/10.1038/ncomms2076"}
+  oreshkov2012: {"a": "Ognyan Oreshkov and others", "t": "Quantum correlations with no causal order", "v": "Nature Communications 3, 1092", "y": 2012, "u": "https://doi.org/10.1038/ncomms2076"},
+  montgomery1943: {"a": "Deane Montgomery and Hans Samelson", "t": "Transformation groups of spheres", "v": "Annals of Mathematics 44, 454", "y": 1943, "u": "https://doi.org/10.2307/1968975"},
+  borel1949: {"a": "Armand Borel", "t": "Some remarks about Lie groups transitive on spheres and tori", "v": "Bulletin of the American Mathematical Society 55, 580", "y": 1949, "u": "https://doi.org/10.1090/S0002-9904-1949-09251-0"},
+  fultonharris1991: {"a": "William Fulton and Joe Harris", "t": "Representation Theory: A First Course", "v": "Graduate Texts in Mathematics 129, Springer", "y": 1991, "u": "https://doi.org/10.1007/978-1-4612-0979-9"}
 };

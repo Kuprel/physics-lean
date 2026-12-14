@@ -28,6 +28,8 @@ import FromAxioms.ThreeDimensions
 import FromAxioms.AffineBit
 import FromAxioms.StateCount
 import FromAxioms.TwoBits
+import FromAxioms.Turns
+import FromAxioms.BitChart
 import FromAxioms.Universal
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
@@ -59,6 +61,12 @@ import FromAxioms.AdSStress
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
+import FromAxioms.Links
+import FromAxioms.Schwarzschild
+import FromAxioms.TwoQubitGroup
+import FromAxioms.CanonicalPair
+import FromAxioms.Evolution
+import FromAxioms.FrameLines
 
 /-!
 # From axioms
@@ -75,13 +83,19 @@ Each file follows one step of the page.
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
 | 3 | `StateCount` | the span of weighted preparations, and the counting laws |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
+| 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
+| 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
+| 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
+| 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
+| 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
+| 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft` | the menu of forces |
@@ -97,6 +111,7 @@ Each file follows one step of the page.
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
@@ -105,6 +120,7 @@ Each file follows one step of the page.
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |
+| Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.
