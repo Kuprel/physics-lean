@@ -81,7 +81,7 @@ shorter or more elementary proof turns up, use it instead and say how it differs
 
 Not provable from the nine: `given-cast` (experiment supplies it),
 `given-local-heat` (Jacobson's physical input) and `given-rt` (rests on the
-AdS/CFT conjecture). `given-crossing` is a physical argument whose version for
+[AdS/CFT conjecture](#measurement-and-holography)). `given-crossing` is a physical argument whose version for
 every closed surface fails; whether the version for readable records holds is
 open.
 
@@ -920,6 +920,38 @@ as assumptions even when all the mathematics downstream has been checked.
   projective update belongs to the finite measurement proofs above.
 - [ ] Construct a boundary theory matching `AdSStress`, `AdSSymmetry` and
   `Holography`. Identify the bulk regions it encodes and test saturation.
+- [ ] The AdS/CFT conjecture. Quantum gravity in a space that is
+  asymptotically anti-de Sitter in `d + 1` dimensions is the same theory as
+  a conformal field theory without gravity on its `d`-dimensional boundary.
+  Every state, observable and probability of one is a state, observable and
+  probability of the other.
+  - The original case (Maldacena 1997): type IIB string theory on
+    `AdS₅ × S⁵`, with `N` units of five-form flux, equals `N = 4`
+    super Yang-Mills theory with gauge group `SU(N)` in four dimensions. The
+    parameters match as `g_s = g²/(4π)` and `(L/ℓ_s)⁴ = g²N`.
+    Classical gravity is the limit of large `N` and large `g²N`.
+  - The dictionary (Gubser, Klebanov and Polyakov 1998; Witten 1998): the
+    bulk partition function, with a field `φ` held at `φ₀` on the boundary,
+    equals the boundary generating function,
+    `Z_bulk[φ → φ₀] = ⟨exp ∫ φ₀ O⟩_CFT`. A bulk field of mass `m` meets a
+    boundary operator `O` of dimension `Δ` with `Δ(Δ - d) = m²L²`.
+  - Consequences already checked in Lean as bulk statements. The relation
+    `Δ(Δ - d) = m²L²` is `AdSScalar.mass_dimension`. The central charge
+    `c = 3L/(2G)` of `AdS₃` (Brown and Henneaux 1986) is
+    `AdSSymmetry.central_charge`. With Cardy's formula (`given-cardy`) it
+    gives the BTZ entropy as area over `4G`.
+  - Consequence still assumed: the Ryu-Takayanagi formula
+    `S(A) = Area(γ_A)/(4G)`, the box `given-rt`. Lewkowycz and Maldacena
+    (2013) derive it from the dictionary.
+  - Proving the conjecture would discharge `given-rt` and close
+    `holographic-theory`. No proof is known, even for `AdS₅ × S⁵`. The
+    evidence is matched symmetries (the isometries of `AdS_{d+1}` are the
+    conformal group of the boundary), matched spectra and many computations
+    that agree on both sides. Keep it an assumption until a proof exists.
+    See [Maldacena](https://arxiv.org/abs/hep-th/9711200),
+    [Gubser, Klebanov and Polyakov](https://arxiv.org/abs/hep-th/9802109),
+    [Witten](https://arxiv.org/abs/hep-th/9802150) and
+    [Lewkowycz and Maldacena](https://arxiv.org/abs/1304.4926).
 - [ ] Construct a description of a cosmological horizon with no AdS
   boundary. Determine whether the area bound applies to its records.
 
