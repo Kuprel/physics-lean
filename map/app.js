@@ -112,7 +112,8 @@
       downSet = new Set(byId[id].desc); downSet.add(id);
       upSet.forEach(v => on.add(v)); downSet.forEach(v => on.add(v));
     } else if (kindFilter) NODES.forEach(n => { if (n.k === kindFilter) on.add(n.id); });
-    world.classList.toggle('dim', !!(id || kindFilter));
+    else if (searchSet) searchSet.forEach(v => on.add(v));
+    world.classList.toggle('dim', !!(id || kindFilter || searchSet));
     placeTip();
     NODES.forEach(n => { nodeEl[n.id].classList.toggle('on', on.has(n.id)); nodeEl[n.id].classList.toggle('sel', n.id === pinned); });
     L.edges.forEach(e => {
@@ -176,6 +177,7 @@
     panel.innerHTML = `<h2>How to read the map</h2>
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
+<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> One of the ten starting points, or the setting they are stated in. H is an axiom and also a conjecture.</span></li>
@@ -196,7 +198,7 @@
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
   }
-  function show() { const id = hovered || pinned; if (id) info(id); else intro(); }
+  function show() { const id = hovered || pinned; if (id) info(id); else if (searchSet) results(); else intro(); }
 
   /* ---------- zoom and pan ---------- */
   const view = { k: 1, x: 0, y: 0 }, zoomLevel = $('zoom-level');
@@ -363,6 +365,7 @@
     c.querySelector('b').textContent = count[c.dataset.kind] || 0;
     c.addEventListener('click', () => {
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
+      dropSearch();
       pinned = null; hovered = null; setHash(null); keys(); paint(); show(); setView('map');
     });
   });
@@ -374,18 +377,30 @@
   let listBuilt = false;
   function buildList() {
     const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', 'Checked by machine'], ['ax', 'Axioms and their setting']];
-    listIn.innerHTML = groups.map(gr => {
+    listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.k === gr[0]);
-      return `<section><h2><span class="sw ${gr[0]}"></span>${gr[1]} (${items.length})</h2>` + items.map(n =>
-        `<article class="item"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
+      return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
+        `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
         `<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
     }).join('');
-    math(listIn); listBuilt = true;
+    math(listIn); listBuilt = true; filterList();
+  }
+  function filterList() {
+    if (!listBuilt) return;
+    listIn.querySelectorAll('section').forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll('.item').forEach(a => { a.hidden = !!searchSet && !searchSet.has(a.dataset.id); if (!a.hidden) shown++; });
+      sec.hidden = !shown;
+      sec.querySelector('.n').textContent = searchSet ? `(${shown} of ${sec.dataset.n})` : `(${sec.dataset.n})`;
+    });
+    const found = $('found');
+    found.hidden = !searchSet; found.textContent = searchSet ? tally() : '';
   }
   function setView(v) {
     const isList = v === 'list';
     if (isList && !listBuilt) buildList();
+    if (isList) closeHits();
     main.hidden = isList; list.hidden = !isList;
     $('view-map').setAttribute('aria-pressed', String(!isList));
     $('view-list').setAttribute('aria-pressed', String(isList));
@@ -396,6 +411,199 @@
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
     setView('map'); pin(b.dataset.go); center(b.dataset.go, false);
+  });
+
+  /* ---------- search ---------- */
+  const qIn = $('q'), hitsEl = $('hits'), qClear = $('q-clear'), qStatus = $('q-status'), searchBox = $('search'), bar = $('bar');
+  const coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+  const TEX = /\\\(.+?\\\)/g, MAXHITS = 12;
+  /* lower case, no accents, straight quotes. The result is as long as the input, so places agree. */
+  function fold(s) {
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch < '\u0080') { out += ch.toLowerCase(); continue; }
+      if (ch === '’' || ch === '‘') { out += "'"; continue; }
+      const d = ch.normalize('NFD')[0].toLowerCase();
+      out += d.length === 1 ? d : ch;
+    }
+    return out;
+  }
+  const index = NODES.map(n => ({
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.conj ? 'axiom conjecture' : KIND[n.k])),
+    x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
+    tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '')),
+    lean: (n.lean || []).map(ref => {
+      const i = ref.indexOf(':'), file = ref.slice(0, i) + '.lean', name = ref.slice(i + 1);
+      return { file: file, name: name, f: fold(file + ' ' + name) };
+    })
+  }));
+  let hits = [], terms = [], searchSet = null, active = -1, blurTimer = 0;
+  /* Every word of the query must occur somewhere in a box. A match in the name counts most. */
+  function find(q) {
+    const ts = fold(q).split(/\s+/).filter(Boolean).slice(0, 8);
+    if (!ts.length) return null;
+    const out = [];
+    index.forEach(e => {
+      let score = 0, loose = null;
+      for (const t of ts) {
+        let v, w;
+        const i = e.t.indexOf(t);
+        if (e.id === t) { v = 100; w = 'id'; }
+        else if (i >= 0) {
+          let j = i;
+          while (j > 0 && /[a-z0-9]/.test(e.t[j - 1])) j = e.t.indexOf(t, j + 1);
+          v = j === 0 ? 70 : j > 0 ? 60 : 40; w = 't';
+        }
+        else if (e.s.includes(t)) { v = 22; w = 's'; }
+        else if (e.x.includes(t)) { v = 16; w = 'x'; }
+        else if (e.lean.some(l => l.f.includes(t))) { v = 14; w = 'lean'; }
+        else if (e.g.includes(t)) { v = 12; w = 'g'; }
+        else if (e.tex.includes(t)) { v = 6; w = 'tex'; }
+        else return;
+        score += v;
+        if (!loose && (w === 'x' || w === 'g' || w === 'lean')) loose = { w: w, t: t };
+      }
+      out.push({ n: e.n, e: e, score: score, loose: loose });
+    });
+    out.sort((p, q2) => q2.score - p.score || byPlace(p.n, q2.n));
+    return { terms: ts, hits: out };
+  }
+  function markUp(text, ts) {
+    const f = fold(text), spans = [];
+    ts.forEach(t => { for (let i = f.indexOf(t); i >= 0; i = f.indexOf(t, i + t.length)) spans.push([i, i + t.length]); });
+    if (!spans.length) return esc(text);
+    spans.sort((p, q2) => p[0] - q2[0]);
+    let out = '', at = 0;
+    spans.forEach(sp => {
+      if (sp[1] <= at) return;
+      const a = Math.max(sp[0], at);
+      out += esc(text.slice(at, a)) + '<mark>' + esc(text.slice(a, sp[1])) + '</mark>'; at = sp[1];
+    });
+    return out + esc(text.slice(at));
+  }
+  /* a few words around the first match. A formula is kept whole or left out. */
+  function excerpt(text, ts) {
+    const parts = text.split(/(\\\(.+?\\\)|\s+)/).filter(Boolean);
+    const isTex = p => p.startsWith('\\('), isGap = p => /^\s+$/.test(p);
+    const at = parts.findIndex(p => !isTex(p) && !isGap(p) && ts.some(t => fold(p).includes(t)));
+    if (at < 0) return '';
+    const size = p => isTex(p) ? Math.min(p.length - 4, 9) : isGap(p) ? 1 : p.length;
+    let a = at, b = at, room = 96 - size(parts[at]), lead = 34;
+    while (a > 0 && lead > 0 && room > 0) { a--; lead -= size(parts[a]); room -= size(parts[a]); }
+    while (b < parts.length - 1 && room > 0) { b++; room -= size(parts[b]); }
+    while (a > 0 && room > 0) { a--; room -= size(parts[a]); }
+    while (a < at && isGap(parts[a])) a++;
+    while (b > at && isGap(parts[b])) b--;
+    const body = parts.slice(a, b + 1).map(p => isTex(p) ? esc(p) : isGap(p) ? ' ' : markUp(p, ts)).join('');
+    return (a > 0 ? '… ' : '') + body + (b < parts.length - 1 ? ' …' : '');
+  }
+  function why(h) {
+    if (!h.loose) return '';
+    if (h.loose.w === 'lean') {
+      const l = h.e.lean.find(l2 => l2.f.includes(h.loose.t));
+      return l ? `<span class="hit-x lean">${markUp(l.file, terms)} ${markUp(l.name, terms)}</span>` : '';
+    }
+    const s = excerpt(h.loose.w === 'x' ? h.n.x : h.n.g, terms);
+    return s ? `<span class="hit-x">${h.loose.w === 'g' ? 'Taken as given: ' : ''}${s}</span>` : '';
+  }
+  function row(h, i) {
+    const n = h.n, step = stepOf(n);
+    return `<li class="hit" role="option" id="hit-${i}" data-hit="${i}" aria-selected="false"><span class="dot ${n.k}"></span><span class="hit-t">${markUp(n.t, terms)}</span>` +
+      `<span class="hit-k">${esc(n.conj ? 'Axiom and conjecture' : KIND[n.k])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
+  }
+  const tally = () => (hits.length ? many(hits.length, 'box matches', 'boxes match') : 'No box matches') + ' “' + qIn.value.trim() + '”.';
+  function results() {
+    panel.innerHTML = `<h2>Search</h2><p>${esc(tally())}${hits.length ? (hits.length === 1 ? ' It is' : ' They are') + ' lit on the map.' : ''}</p>` +
+      (hits.length ? `<div class="chips">${hits.map(h => link(h.n)).join('')}</div><p class="note">Pick a box to read it. Clear the search to see the whole map again.</p>`
+        : '<p class="note">Try a shorter word, a name such as Maxwell, or the name of a Lean theorem.</p>');
+    panel.scrollTop = 0;
+  }
+  function closeHits() {
+    hitsEl.hidden = true; hitsEl.innerHTML = ''; active = -1;
+    qIn.setAttribute('aria-expanded', 'false'); qIn.removeAttribute('aria-activedescendant');
+  }
+  function drawHits() {
+    if (document.activeElement !== qIn || !searchSet || !list.hidden) { closeHits(); return; }
+    const top = hits.slice(0, MAXHITS);
+    hitsEl.innerHTML = top.length
+      ? top.map(row).join('') + (hits.length > top.length ? `<li class="hits-more" role="presentation">Showing ${top.length} of ${hits.length}. All ${hits.length} are lit on the map.</li>` : '')
+      : '<li class="hits-more" role="presentation">No box matches. Try a shorter word.</li>';
+    hitsEl.hidden = false; hitsEl.scrollTop = 0; active = -1;
+    qIn.setAttribute('aria-expanded', 'true'); qIn.removeAttribute('aria-activedescendant');
+    math(hitsEl);
+  }
+  function setActive(i, byKey) {
+    const rows = hitsEl.querySelectorAll('.hit');
+    if (!rows.length) return;
+    active = i < 0 ? -1 : (i % rows.length);
+    rows.forEach((r, j) => r.setAttribute('aria-selected', String(j === active)));
+    if (active < 0) { qIn.removeAttribute('aria-activedescendant'); hover(null); return; }
+    qIn.setAttribute('aria-activedescendant', 'hit-' + active);
+    const id = hits[active].n.id;
+    if (byKey) rows[active].scrollIntoView({ block: 'nearest' });
+    hover(id);
+    if (byKey && !seen(id)) center(id, true);
+  }
+  function pick(i) {
+    const h = hits[i]; if (!h) return;
+    closeHits(); pin(h.n.id, { center: true });
+    if (coarse.matches) qIn.blur();
+  }
+  function runSearch() {
+    const res = find(qIn.value);
+    hits = res ? res.hits : []; terms = res ? res.terms : [];
+    searchSet = res ? new Set(hits.map(h => h.n.id)) : null;
+    searchBox.classList.toggle('has', !!qIn.value); qClear.hidden = !qIn.value;
+    if (res) { pinned = null; kindFilter = null; keys(); setHash(null); }
+    hovered = null;
+    paint(); show(); drawHits(); filterList();
+    qStatus.textContent = res ? tally() : '';
+    if (res && !list.hidden) list.scrollTop = 0;
+  }
+  /* forget the query without redrawing: the caller redraws */
+  function dropSearch() {
+    qIn.value = ''; hits = []; terms = []; searchSet = null;
+    searchBox.classList.remove('has'); qClear.hidden = true; qStatus.textContent = '';
+    if (document.activeElement !== qIn) bar.classList.remove('searching');
+    closeHits(); filterList();
+  }
+  function openSearch() { bar.classList.add('searching'); qIn.focus(); qIn.select(); }
+  qIn.addEventListener('input', runSearch);
+  qIn.addEventListener('focus', () => { clearTimeout(blurTimer); bar.classList.add('searching'); drawHits(); });
+  qIn.addEventListener('blur', () => {
+    blurTimer = setTimeout(() => { closeHits(); if (hovered) hover(null); if (!qIn.value) bar.classList.remove('searching'); }, 160);
+  });
+  qIn.addEventListener('keydown', e => {
+    const k = e.key, can = !!searchSet && hits.length > 0 && list.hidden;
+    if (k === 'ArrowDown' || k === 'ArrowUp') {
+      if (!can) return;
+      e.preventDefault();
+      if (hitsEl.hidden) drawHits();
+      const n = hitsEl.querySelectorAll('.hit').length;
+      setActive(k === 'ArrowDown' ? active + 1 : (active <= 0 ? n - 1 : active - 1), true);
+    } else if (k === 'Enter') {
+      if (can) { e.preventDefault(); pick(active < 0 ? 0 : active); }
+    } else if (k === 'Escape') {
+      if (qIn.value) { e.preventDefault(); qIn.value = ''; runSearch(); } else qIn.blur();
+    }
+  });
+  hitsEl.addEventListener('mousedown', e => e.preventDefault());
+  hitsEl.addEventListener('click', e => { const r = e.target.closest('.hit'); if (r) pick(+r.dataset.hit); });
+  hitsEl.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.target.closest('.hit');
+    if (r && +r.dataset.hit !== active) setActive(+r.dataset.hit, false);
+  });
+  hitsEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && active >= 0) setActive(-1, false); });
+  qClear.addEventListener('mousedown', e => e.preventDefault());
+  qClear.addEventListener('click', () => { qIn.value = ''; runSearch(); qIn.focus(); });
+  $('find').addEventListener('click', openSearch);
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    e.preventDefault(); openSearch();
   });
 
   /* ---------- start ---------- */

@@ -12,11 +12,40 @@ Written 2026-12-13, when work stopped at the usage limit.
 
 ## In progress, not verified (the three requests: QFT, QED, holography)
 
-Nothing in this section compiles yet. None of it is in the build, the audit or the repo.
+None of this is in the build or the audit. The quantum field files are in the repo as work in
+progress. The QED and holography pieces are only on the machine where they were written.
 
-1. `lean/FromAxioms/QuantumField.lean`: 669 lines, 33 theorems, no `sorry`, 5 errors.
-   See them with `cd lean && lake env lean FromAxioms/QuantumField.lean`.
-   Small scratch pieces: `lean/drafts/qft/`.
+1. `lean/FromAxioms/QuantumField.lean` (state on 2026-12-14). About one more hour of work.
+   - The file now compiles on its own (`cd lean && lake env lean FromAxioms/QuantumField.lean`,
+     exit 0, no warnings). It holds 3 of its 7 parts: the wave equation on a lattice, the normal
+     modes with `H = Σ ω (a†a + 1/2)`, and fixed sources with the force between them.
+     Its header comment already lists theorems for the other 4 parts. They are not in the file.
+   - Done and compiling, not yet pasted in: `lean/drafts/qft/quanta.lean`. Quanta are identical
+     particles (`energy_ladder`, `quanta_energy`, `quanta_are_bosons`, `number_reads_count`)
+     and fermions (`exclusion`, `fermi_exchange`, `occupation_zero_or_one`,
+     `fermi_energy_ladder`, `fermi_two_quanta_ne_zero`).
+   - Written, 3 errors left: `lean/drafts/qft/fock.lean` (it is `quanta.lean` plus the Fock
+     model; log in `fock.log`). Failing: `fockP_comm` (the `noncomm_ring` step times out:
+     expand by hand as in `fockQ_comm`) and `fock_canonical` (same step). Compiling:
+     `fock_commutator`, `fock_quanta_ne_zero`, `fock_energy_monomial`, `fock_levels`,
+     `fock_energy_floor`, `fock_vacuum_unique`, `finitely_many_levels_below`.
+   - Not written yet, planned:
+     - Waves. `wave k ω t x = exp(i(kx - ωt))`. `lattice_laplacian_plane_wave`,
+       `lattice_dispersion` (`ω² = m² + (2/a · sin(ka/2))²`), `continuum_limit` (via
+       `Real.sinc`), an error bound `k⁴a²/12`, `klein_gordon_plane_wave` (iff `ω² = k² + m²`),
+       `moving_body_solves_klein_gordon` (uses `Relativity.energy_momentum` with `c = 1`),
+       `shell_wave_solves_klein_gordon` (3+1 dimensions, iff `Wigner.interval p = -m²`),
+       `slow_limit` (`0 ≤ m + k²/2m - √(m²+k²) ≤ k⁴/8m³`), `schrodinger_plane_wave`,
+       `slow_quantum_obeys_schrodinger`.
+     - A model of the fermion rules on the exterior algebra (`fermiModel_rules`), with
+       `CliffordAlgebra.contractLeft_ι_mul` and `ExteriorAlgebra.ι_add_mul_swap`.
+     - `two_site_modes`: `O = (1/√2)[[1,1],[1,-1]]`, `ω = (m, √(m²+2))` for `twoSiteK`.
+     - Capstone: the lattice field on Fock space, with `q = Σ O (a + a†)/√(2ω)` and
+       `p = Σ O (-i)√(ω/2)(a - a†)`, so `lower O ω q p k = fockLower k` and the energy levels
+       of `hamiltonian K q p` are exactly `Σ ω (n + 1/2)`.
+   - Then: paste the parts in before `end FromAxioms.QuantumField`, make the header match,
+     and follow "Steps for each Lean file" below. Map boxes that turn to checked: `fock`,
+     `free-field`, `wave-equation`, `exchange-force`.
 2. QED: no file in the library yet. Partial pieces: `lean/drafts/qed/A.lean`, `B.lean`.
    Target file: `lean/FromAxioms/QED.lean`.
 3. Holography: no file in the library yet. Partial pieces: `lean/drafts/holo/p1.lean` to `p7.lean`.

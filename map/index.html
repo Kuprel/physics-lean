@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum axioms proof map</title>
-<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from ten axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
+<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from ten axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, or by the name of a Lean theorem. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="map.css">
@@ -28,6 +28,15 @@
     <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>join made in words</span>
   </span>
   </div>
+  <div class="search" id="search" role="search">
+    <span class="glass"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+    <input id="q" type="search" placeholder="Search the map" aria-label="Search the map" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <button type="button" id="q-clear" aria-label="Clear the search" hidden>&times;</button>
+    <ul class="hits" id="hits" role="listbox" aria-label="Boxes that match" hidden></ul>
+  </div>
+  <button type="button" class="find" id="find" aria-label="Search the map"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  <span class="vh" id="q-status" role="status"></span>
   <span class="seg" role="group" aria-label="View">
     <button type="button" id="view-map" aria-pressed="true">Map</button>
     <button type="button" id="view-list" aria-pressed="false">List</button>
