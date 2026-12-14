@@ -59,6 +59,31 @@ for (const n of nodes) for (const key of ['l', 't', 's', 'x', 'g']) {
   if (key === 'l' && v.split('|').length > 3) bad('more than three label lines in ' + n.id);
 }
 
+/* 3b. publications: every reference names a work in sources.js, every work is
+   cited, and each work has authors, a title, a venue, a year and a web address. */
+vm.runInContext(fs.readFileSync(path.join(dir, 'sources.js'), 'utf8'), ctx);
+const works = ctx.window.MAP_SOURCES || {}, citedKeys = new Set();
+for (const n of nodes) {
+  if (n.src !== undefined && !Array.isArray(n.src)) bad('src of ' + n.id + ' is not a list');
+  for (const ref of n.src || []) {
+    const key = ref.split('#')[0];
+    if (!works[key]) bad('no such publication: ' + key + ' (in ' + n.id + ')');
+    if (/[–—]/.test(ref)) bad('long dash in a reference of ' + n.id);
+    citedKeys.add(key);
+  }
+  if (n.srcNote && /[–—]/.test(n.srcNote)) bad('long dash in ' + n.id + '.srcNote');
+}
+for (const [key, w] of Object.entries(works)) {
+  if (!/^[a-z][a-z0-9]*$/.test(key)) bad('publication key not lower case letters and digits: ' + key);
+  if (!citedKeys.has(key)) bad('publication never cited: ' + key);
+  for (const f of ['a', 't', 'v', 'u']) {
+    if (typeof w[f] !== 'string' || !w[f].trim()) bad('publication ' + key + ' lacks ' + f);
+    else if (/[–—]/.test(w[f])) bad('long dash in publication ' + key + '.' + f);
+  }
+  if (!Number.isInteger(w.y) || w.y < 1600 || w.y > 2100) bad('publication ' + key + ' has no year');
+  if (typeof w.u === 'string' && !/^https:\/\/\S+$/.test(w.u)) bad('publication ' + key + ' address is not https');
+}
+
 /* 4. geometry: boxes apart, routes clear of boxes */
 for (const r in L.rows) {
   const row = L.rows[r];
