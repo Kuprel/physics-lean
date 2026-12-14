@@ -12,10 +12,8 @@ first. Open items wait until then, including
 [Derive H from the nine axioms](#derive-h-from-the-nine-axioms) and [Bonus](#bonus).
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-`given-turns`: replace the independent turns about the poles by A4, locality
-and one cited step, the classification of compact groups transitive on a
-sphere (Masanes and Müller 2011, Sec. IV E). Then carry the ball onto
-`EuclideanSpace ℝ (Fin 3)`.
+Join Step 2's ball, Step 3's count and the chart onto the Bloch ball in one
+statement, so the two arrows still missing on the main sequence are checked.
 
 **Deferred mission** · [Derive H from the nine axioms](#derive-h-from-the-nine-axioms).
 The only starting axioms are A1 to A5 and S1 to S4. H names a conditional
@@ -35,12 +33,13 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] `given-turns`. Replace the hypothesis of all independent turns about
-  a chosen axis with the published argument using transitivity on pure
-  states. Prove the dimension bound for a bit that is one half of a pair.
-- [ ] Transport the abstract state set and effects along an isometry to
-  `EuclideanSpace ℝ (Fin 3)`. The trace calculation there is checked
-  by `Connections.trace_of_separating_measurement`.
+- [ ] Join the two halves of Step 3 to the chart in one statement, closing the
+  map arrows `ball>link-needs-three` and `three>qubit`. Show that the shared
+  bit of a pair is a ball through Step 2's `BitAxioms.bit_is_a_ball_from_axioms`
+  (so `TwoBits.SharedIsBit` follows from A3 read as "the shared states form a
+  bit"), and feed `Turns.bit_has_three_dimensions` into
+  `BitChart.bit_is_the_bloch_ball` in place of its hypothesis that the
+  dimension is 3.
 
 ### Assumptions that can be proved
 
@@ -50,12 +49,12 @@ main sequence, in this order: most checked results resting on them first. Each
 line names the box, the proof to formalize and where its item is below. If a
 shorter or more elementary proof turns up, use it instead and say how it differs.
 
-1. `given-turns` (61 results). Masanes and Müller 2011, Sec. IV E, with the
-   classification of compact groups transitive on a sphere as one cited step.
-   Main sequence, above.
-2. `given-linear` (43). Lévy-Leblond 1976 and Berzi and Gorini 1969:
-   homogeneity, isotropy and the group property give straight-line frame
-   changes, then three dimensions of space. Item in Relativity and particles.
+1. Done: `given-turns` (61 results) is now the cited classification of
+   compact groups transitive on a sphere, used through `Turns`.
+2. `given-linear` (43), in part. Done: `FrameLines` derives straight-line maps
+   from homogeneity and continuity. Left: continuity itself, keeping the
+   direction of the `x` axis, and three dimensions of space. Item in
+   Relativity and particles.
 3. `given-vertex` (28). Perturbation theory on the free fields, from the Dyson
    series. Item in Relativity and particles.
 4. `given-two-derivatives` (23), in part. The exact form is false, since the
@@ -91,20 +90,15 @@ open.
 
 ### Quantum theory and dynamics
 
-- [ ] Lift `Universal.generated_iff` from generators to the group. Give every
-  element of `SU(4)` a traceless anti-Hermitian logarithm. Prove which
-  exponentials the allowed one-bit changes and one interaction can reach.
 - [ ] `quantum-theory`. Complete the Hardy and Masanes-Müller reconstruction
   for pairs and then for arbitrary finite capacity. Identify states, effects,
   reversible dynamics and the trace rule. The existing `obeys-axioms` box
   starts with quantum theory and checks the reverse implication.
-- [ ] Derive `U(s + t) = U(s) U(t)` from composition and time homogeneity in S1.
-  Supply a continuous unitary family to `Continuity.schrodinger_for_matrices`,
-  accounting for the choice of phase. Check the one-bit case with `Qubit.U_unitary`.
-- [ ] Build position and momentum on a common invariant domain, for example
+- [x] Build position and momentum on a common invariant domain, for example
   Schwartz functions with the `L²` inner product. Prove symmetry and
   `(xp - px)ψ = iℏψ` there and apply `Uncertainty.canonical_pair`.
-  `no_canonical_pair_of_matrices` rules out a finite matrix model.
+  `no_canonical_pair_of_matrices` rules out a finite matrix model. Done in
+  `CanonicalPair`: `heisenberg`, `commutator` and `exists_unit` (audit B5-4).
 - [ ] Extend `QuantumField.slow_packet_obeys_schrodinger` from finite sums
   in one dimension to wave packets in three dimensions. Bound the error
   after removing the rest phase and identify the Hamiltonian `p²/(2m)`.
@@ -119,11 +113,6 @@ open.
   spatial dimensions. Derive a bound on frame velocities from S2 to apply
   `Connections.bounded_frames`.
 
-- [ ] `Spin.little_group_massless` and `Spin.translations_act_trivially`
-  describe the changes of frame that keep a light ray's momentum, and they
-  force the shifts to act as zero. Build the massless particle those rules
-  describe: two states of helicity. For spin 2 those two states are the
-  graviton. A massive spin-2 particle would have five states.
 - [ ] `all-particles`. Every elementary system is one of the families already
   built, labelled by a mass and a spin or a helicity. Include the integral
   over the mass shell and the half-integer spin. This is the second half of
@@ -136,7 +125,8 @@ open.
 - [ ] Finish the uniform-field part of `QEDMagnetic`. For a uniform field along
   z in the symmetric gauge, the linear term is the orbital generator plus
   twice the spin generator, the quadratic term stays, and the tree-level
-  ratio is g = 2.
+  ratio is g = 2. Until then the `QEDMagnetic` module docstring must not
+  claim this result (also audit B10-8).
 - [ ] Prove the one-loop contribution `(g - 2)/2 = α/(2π)`. Move `g-two`
   to checked once both the tree and one-loop results are proved.
 
@@ -161,7 +151,9 @@ open.
 - [ ] `Composite.no_signalling` and `Composite.spacelike_commute` say that a
   change on one of two systems leaves the other system's odds fixed, and that
   the two changes commute. Extend both facts to field operators supported in
-  regions that no signal can connect.
+  regions that no signal can connect. Until then the `no-signal` box, essay
+  line ~1299 and the `Composite` header call `spacelike_commute` the
+  commuting of operators on separate factors, not S2 (also audit B2-8).
 - [ ] Specialize Maxwell to the Poincaré metric in `AntiDeSitter`: the
   source-free equation, charge conservation and the field stress, using that
   metric's Levi-Civita connection.
@@ -199,9 +191,15 @@ open.
   `Forces.charge_conservation`. The sign change of `f` and the Jacobi identity
   are already proved from the assumption.
 - [ ] `Forces.spin_one_and_two_opposite` gives the static spin-1 exchange and
-  the static spin-2 exchange opposite signs. Prove that the negative sign is
-  an attraction and the positive sign is a repulsion. S3 makes the spin-2
-  sign an attraction, so like charges repel.
+  the static spin-2 exchange opposite signs.
+  `Links.like_charges_repel_and_masses_attract` reads the signs as a push and
+  a pull, but takes `0 < m₁ * m₂` as a hypothesis, and
+  `Links.newton_weight_from_weak_field_equation` leaves the sign of `a` as a
+  normalization. Use S3 to prove attraction for any `0 < m₁` and `0 < m₂` and
+  to fix the sign of `a`. Name in the `push-pull` g that a spin-0 carrier
+  couples only to the trace. Fix the docstring of
+  `Forces.spin_one_and_two_opposite`, which cites S3 but treats equal sources
+  only (also audit B4-4).
 - [ ] A freely falling lab sees the flat-space laws. Written so that they hold in
   every coordinate system, those laws are the laws in curved spacetime.
   `maxwell-curved` makes this step in words. Prove it. The tensor items then
@@ -274,11 +272,14 @@ open.
 - [ ] The classical mass of empty thermal anti-de Sitter space is `-1/(8G)`.
   `BTZ.thermalAdS` defines that value. Compute it.
 - [ ] `given-cardy`. The horizon temperature is `κ/(2π)`, the Unruh temperature
-  of the near-horizon acceleration. That match is checked for Schwarzschild.
-  Apply it to the surface gravity `BTZ` already computes. The entropy is
-  `Scales.quarter_is_forced` on that horizon, the circumference divided by
-  `4G`. Cardy's leading count and the vacuum energy `-1/(8G)` are the two
-  items above.
+  of the near-horizon acceleration. For Schwarzschild, `Unruh.hawking_temperature`
+  puts `κ` in place of the acceleration by definition, so the match is not yet
+  proved there either (audit B8-2). Apply it to the surface gravity `BTZ`
+  already computes. The entropy is the circumference divided by `4G`, as in
+  `BTZ.entropy` and `BTZ.first_law`. `Scales.quarter_is_forced` covers only the
+  four-dimensional Schwarzschild hole; prove a three-dimensional version
+  (also audit B5-8). Cardy's leading count and the vacuum energy `-1/(8G)`
+  are the two items above.
 
 ### Light sheets and the gravity argument
 
@@ -342,6 +343,487 @@ open.
   charges. Three Yukawa matrices give a unitary mixing of the quarks, with
   one phase. The size of each entry stays among the measured numbers. This
   is the mass generation of Weinberg and Salam.
+
+## Fix what the audits found
+
+A full audit of the Lean library ran on 2026-12-14. It read about 60 modules
+of `lean/FromAxioms` in full and checked about 110 map boxes, and a skeptic tried to
+refute each critical and major finding. No checked theorem was found false.
+The problems are claims on the map, in the essay or in docstrings that are
+stronger than the Lean statements, inputs that a definition or a hypothesis
+puts in without naming them, and hypotheses that only trivial cases meet.
+Modules added since (`Links`, `Turns`, `BitChart`, `Evolution`,
+`CanonicalPair`, `TwoQubitGroup`, `Schwarzschild`, `FrameLines`, `Helicity`)
+were not part of it.
+Each line names the box and ends with its audit ID. The status was checked
+again against the current files after the audit. The findings of a
+proof-map audit are being merged into this section too. A line that says
+"see" points to an item earlier in this file that already covers it.
+
+### Critical and major
+
+**Critical: forces and geometry**
+
+- [ ] `equivalence`, `charge`, `no-spin-three`: `Connections.SameInEveryFrame`
+  quantifies over every momentum assignment, with no conservation and no mass
+  shell, so only zero couplings meet it. Restate it on the frame orbit of one
+  collision that conserves momentum, prove a per-process
+  `Gauge.soft_frame_invariance_iff`, and redo `equal_couplings_from_frames`,
+  `charge_from_frames` and `higher_spin_from_frames` with a witness where
+  `ga = gb ≠ 0`. Until then, drop them from the boxes and point the
+  `map/formal.js` edges `polarization-shift>equivalence`, `>charge` and
+  `>no-spin-three` at `Links.equivalence_principle_from_poles`,
+  `Connections.charge_from_poles` and `Links.no_long_range_force_from_poles`,
+  or mark them not checked. The frame-invariance sentence of the
+  Connections item under Checked proofs is reopened by this line (audit B4-1).
+
+**Quantum theory and dynamics**
+
+- [ ] Partly done: `schrodinger`. The box g now says continuity in time is
+  read from A4 only in words, and d has `A4~`. Still to fix: the
+  `Continuity` header (line 7), the `Continuity.schrodinger_from_continuity`
+  docstring (line 131), the `Evolution` header (line 8), essay line ~408
+  ("A4 says that change is reversible and gradual") and the Step 4 "Taken as
+  given" (~1239) credit A4 with continuity in time or leave it out. Name it
+  as a separate regularity assumption in each, and in the box g in place of
+  "is read from A4 in words", dropping `A4~` from d (audit B2-1).
+
+**Relativity and particles**
+
+- [ ] Partly done: `top-speed`. The box x and g now say that `E = γmc²` and
+  `p = γmv` are defined, not derived. Still open: `Relativity.energy_momentum`
+  takes `γ` as any real number and `c` not tied to `K`, and
+  `Links.moving_bodies_of_one_mass_are_one_particle` writes `E = γm` and
+  `p = γmw` in by hand, with `c = 1`.
+  The essay's Step 6 item on `E² = (pc)² + (mc²)²` (~1272) lists it as
+  checked with no such note. Name the inputs there, or derive `(E, p)` as a
+  4-vector under `F.mat` with `γ = F.A v` and `c² = 1/K` (audit B3-1).
+- [ ] `particle`: `Wigner.massiveParticle_total_weight` sums with `tsum` over
+  the uncountable `Shell m`, so for any smooth wave packet both sides are 0.
+  Prove that `d³p/E` is invariant under `timeKeeping` and state the total
+  weight as an integral. Until then, change "keeps total probability" in the
+  box x and at essay line ~1286 to say it covers only wave functions
+  supported on countably many momenta (audit B7-1).
+- [ ] Partly done: `massless`. `Helicity.light_ray_little_group` and
+  `light_ray_little_group_proper` are now in `lean/FromAxioms` and cited on
+  the box. Still to fix: the `Wigner` header (line 80) says the converse "is not proved here",
+  the `Spin.light_ray_fixed` docstring (line 259) says "exactly" without
+  citing `Helicity`, essay line ~1284 cites neither theorem, and the `Wigner`
+  header's "No particle without mass is built" (line 81) and the Step 7
+  "Taken as given" (~1288) are now false (audit B7-2).
+- [ ] `spin-statistics`: `SpinStatistics.fermion_energy_has_a_floor` and
+  `commutator_energy_has_no_floor` rest on the mode energy
+  `ω(a†a - bb†)`, which only a comment (`SpinStatistics.lean` line 658)
+  states. Add "the energy of one spin-½ mode is `ω(a†a - bb†)`" to
+  `given-field` and to the Step 8 "Taken as given" (~1304), citing Pauli
+  1940 and Weinberg, or make it a named Lean definition used by both
+  theorems (audit B7-3).
+
+**Fields and QED**
+
+- [ ] `free-field`: `lattice_fock_model` and `ring_fock_levels` leave `ω`
+  unrelated to `K`. State `K = O diag(ω²) Oᵀ` in them, prove the ring
+  frequencies `m² + 4 sin²(πn/N)`, and connect them to `latticeMomentum`.
+  Until then, drop "So the particles above are the ripples of a field" from
+  the box x (audit B10-2).
+- [ ] `exchange-force`: `QuantumField.sourced_hamiltonian` is an operator
+  identity, and in `lattice_fock_model` the sourced Hamiltonian has no
+  eigenvector when `J ≠ 0`. The box x still says "every energy level moves
+  down ... Nothing is neglected." Narrow it to "the sourced energy is the
+  free energy of a shifted field plus `-½ JᵀK⁻¹J`", or prove the level shift
+  on a completed Fock space together with `sourceEnergy ≤ 0` (audit B10-1).
+- [ ] Partly done: `coulomb`. d now has `given-vertex~`. Still open:
+  `QEDScattering.exchange` puts the minus sign in by definition, and that
+  sign is the repulsion the box x credits to Lean. Say in g that the given
+  rule includes its sign, and add `push-pull` to d. Then derive the sign
+  from a sourced vector field by tying `QEDScattering.static_exchange` to
+  `Links.coulomb_weight_from_maxwell_equation` and
+  `Links.like_charges_repel_and_masses_attract` (audit B9-1).
+
+**Forces and geometry**
+
+- [ ] `charge`: `Connections.charge_from_frames` applies only to all-zero
+  charges. The fix is the critical item at the top of this section (audit B12-1).
+- [ ] `equivalence`: `Connections.equal_couplings_from_frames` holds only as
+  `0 = 0`. The fix is the critical item at the top of this section (audit B12-2).
+- [ ] Partly done: `weak-einstein`. The box x and math now say that
+  conservation leaves one free number and blindness to changes of
+  coordinates fixes it, and d has `polarization-shift`. Still to fix: the
+  essay's Step 9 item (~1314) says conservation alone "leaves only
+  Einstein's" (audit B4-2).
+- [ ] Partly done: `range`. The box now cites `yukawa_deriv` and
+  `yukawa_deriv2`, takes the massive static equation from `free-field` and
+  says that step is argued in words. Still open: `Forces.yukawa_solves` has
+  no derivative in its statement; restate it with `HasDerivAt`. Say in g
+  that the decaying solution is chosen by hand and that `μ = mc/ħ` is put
+  in, prove the `free-field>range` arrow (now `missing`), and cite the
+  derivative results at essay line ~1318 (audit B4-3).
+- [ ] Partly done: `push-pull`. See the item on
+  `Forces.spin_one_and_two_opposite` in
+  [Forces and geometry](#forces-and-geometry) above (audit B4-4).
+
+**Horizon fields and thermodynamics**
+
+- [ ] Partly done: `warm-horizons`. The box now cites
+  `Unruh.planck_from_modes` and `mode_weight_ratio`. Still open:
+  `Unruh.planck_from_bogoliubov` assumes the ratio
+  `β² = exp(-2πω/a) α²`, which is the Boltzmann factor at the Unruh
+  temperature. Name that ratio in `given-horizon-fields` and in the essay's
+  "Taken as given" (~1379), or state the principal branch of `cpow` and
+  `μ = cω/a` as the assumptions of `planck_from_modes` in a g line. Fix essay
+  line ~1372 to match (audit B8-1).
+- [ ] Partly done: `black-hole-temperature`. The box x now calls `c⁴/4GM`
+  the surface gravity, and g says the state near the horizon is assumed.
+  Still open: `Unruh.hawking_temperature` puts `κ` in place of `a` by
+  definition. Add an assumed item that the state near the horizon has
+  period `2πc/κ` in Killing time, or join `euclidean_no_smaller_period` and
+  `near_horizon_limit` for the Schwarzschild metric. Call `c⁴/4GM` the
+  surface gravity at essay lines ~1366 and ~1373 (audit B8-2).
+
+### Minor
+
+**The stage and the bit**
+
+- [ ] Partly done: `ball`. `BitChart` is imported, and
+  `BitChart.isometries_satisfy_hypotheses` and `bloch_ball_example` give a
+  witness with a compact transitive group, but only the `qubit` box cites
+  them. The essay's "The ball itself meets every assumption used" (Step 2,
+  ~1200) and the `ball` box cite only `Ball.unit_ball_satisfies_hypotheses`,
+  which has no symmetry group. Cite the `BitChart` witnesses there, and give
+  one for `BallFromSymmetry.bit_is_a_ball_from_symmetry` too, or reword the
+  sentence to the hypotheses it covers (audit B1-1).
+- [ ] Step 2 essay (~1190): the first item credits the center to
+  `Averaging.exists_fixed_state`, which treats linear maps only. Cite
+  `AffineBit.fixed_state` there too, or say that the affine fixed point is
+  the next item (audit B1-2).
+- [ ] Partly done: `setting`, `classical-bit`. The setting x now says Lean
+  takes the mixing rule as the definition of a mixture, and the Checked
+  proofs entry says so. Still open: the `classical-bit` x presents the
+  mixing law, the `[0,1]` state space and `Setting.coin_convex` as results.
+  Give it a g line saying they hold by definition (audit B1-3).
+- [ ] Partly done: `A1`. `given-compact` now has an A1 edge, and the A1 box
+  names closedness and the interior. Still open: `Symmetries.FiniteShape` is
+  used by no theorem. State `Symmetries.reversible_compact` and
+  `symmetry_compactSpace` with `FiniteShape`, and name closedness and the
+  interior in the essay's A1 text (audit B1-4).
+- [ ] Step 2 essay (~1196): the joined-theorem item omits that the center lies
+  inside the state space. Add "with the center inside" and cite
+  `BallFromSymmetry.fixed_state_in_interior` (audit B1-6).
+- [ ] `ball`: the `BallFromSymmetry.bit_is_a_ball_from_symmetry` docstring
+  (line 389) says "Nothing about the shape is put in by hand", but `hface`
+  is strict convexity. Name `hface` as a shape input, the one A3 and A5
+  supply (audit B1-7).
+- [ ] `classical-bit`: the `Reversible.ball_can_flip_smoothly` docstring says
+  the rotations map the ball onto itself and keep the surface, which the
+  statement does not prove. Cut the claim to orthogonal matrices with a
+  continuous path, or prove the ball and surface facts (audit B1-8).
+- [ ] Partly done: `three`. The box now leads with
+  `Turns.bit_has_three_dimensions`, and the Checked proofs entry is
+  reworded. Still open: the docstring of
+  `ThreeDimensions.bit_has_three_dimensions` should say that its free path
+  encodes only `2 ≤ n + 1` and point to `AffineBit.two_le_of_affine_bit` and
+  `Turns.two_le_of_bitGroup` (audit B5-1).
+- [ ] Partly done: `A3`, `A5`. The A3 box now cites
+  `BitAxioms.SureYesIsUnique`, the joint A3 and A5 input. Still open: prove
+  a link between `StateCount.ProperFace`, `TwoBits.SharedIsBit` and the A3
+  half of `SureYesIsUnique`, or say in A3's g that they are three separate
+  readings (audit B5-2).
+- [ ] `count`, `ball`: no witness meets the hypotheses of
+  `StateCount.dimension_choices` or of `AffineBit.affine_ball` in dimension
+  2 or more. Build `StateCount.LocalTables` and `ProperFace` for complex
+  N-level quantum theory, and show the closed unit ball in `R^3` meets
+  `AffineBit.SmoothlyTransitive` with the rest of the `affine_ball`
+  hypotheses (`BitChart.isometries_satisfy_hypotheses` already gives
+  `SureYesIsUnique` for it) (audit B5-5).
+- [ ] Partly done: `complex-only`, `A2`. The box is retitled to compare the
+  real, complex and quaternion counts. Still open: the A2 x says "that is
+  what selects complex numbers", but classical probability (`K(N) = N`) also
+  passes A2. Say so, and that A4 rules it out at `pole-flip` (audit B2-4).
+- [ ] `Counting.lean` header (line 23) still calls `r = 2` a cited theorem not
+  proved in the file. Point it to `Turns.bit_has_three_dimensions` and
+  `ThreeDimensions.three_of_counting`, and name the inputs still open (the
+  cited `Turns.TurnsFromTransitivity` and the chart of the bit used for
+  pairs) (audit B2-12).
+
+**Quantum theory and dynamics**
+
+- [ ] `obeys-axioms`: A2 is checked in matrix form
+  (`Composite.local_tomography_complex`), not as `StateCount.LocalTables`,
+  and no `LocalTables` or `ProperFace` instance exists. Construct both for
+  N-level complex quantum theory and cite them in the box. One construction
+  closes this and the `StateCount` half of audit B5-5 (audit B2-2).
+- [ ] `qubit`, essay line ~1229: `Qubit.ρ_eigenvalue` gives a complex root of
+  the characteristic equation, and `Qubit.eigenvalue_roots` solves a real
+  equation in a free `s`, so they do not combine. Prove that every
+  eigenvalue of `ρ x y z` is `(1 ± √(x²+y²+z²))/2` and that both occur, and
+  cite it in place of the pair (audit B2-6).
+- [ ] `obeys-axioms`: `Capacity.capacity_le` covers pure states only, and its
+  docstring ("A1, the upper bound") and the `Capacity` header call it A1,
+  although A1 is `Symmetries.FiniteShape`. Extend it to density matrices and
+  relabel it as the capacity of N levels (audit B2-7).
+- [ ] `obeys-axioms`: the lean list includes the definition
+  `Composite.ptraceB` as if it were a check. Remove it and keep
+  `ptraceB_posSemidef`, `ptraceB_trace` and `reduced_state_alice`
+  (audit B2-10).
+- [ ] `qubit`: the `Qubit.U_rotates` docstring ("Reversible changes of the
+  ball are unitary matrices") and the `Qubit` header speak of all unitaries,
+  but the theorem covers only the z-axis turns `U θ`. Reword both, or prove
+  that every 2x2 unitary acts on the ball as a rotation in SO(3)
+  (audit B2-11).
+- [ ] `obeys-axioms`: `Shannon.state_entropy_eq_shannon` is `rfl` but is listed
+  as a check, and the box bundles about 15 entropy lemmas with A2, A3 and
+  A4. Drop the `rfl` lemma, and move the Shannon and von Neumann entropy
+  facts into their own entropy box below `obeys-axioms` (audit B3-5).
+- [ ] `obeys-axioms`: A3 is checked only for the face that never shows the last
+  level (`Universal.never_last_iff_padLast`, `padLast_probability`). Cite
+  `Universal.pad_probability_block` and `block_effect`. Prove the face of any
+  projector, or say in a g line that only the last-level face is checked
+  (audit B6-2).
+- [ ] Partly done: `universal`. The math line now reads `⊇ su(4)`, and g
+  covers the step to the group for `σz ⊗ σz`. Still open: cite
+  `Universal.generatedBy_iff_general` (the algebra is `u(4)` when
+  `tr X ≠ 0`) and say "every generator up to an overall phase" in x
+  (audit B6-3).
+
+**Entanglement and Bell**
+
+- [ ] `no-signal`: see the item on `Composite.no_signalling` in
+  [Relativity and particles](#relativity-and-particles) above (audit B2-8).
+- [ ] Partly done: `bell`. The box x now says "readings ±1". Still open:
+  `Capacity.chsh_separable` and `chsh_product_states` assume `A² = 1`, which
+  covers only sharp measurements, and essay line ~1257 does not say so.
+  Weaken the hypothesis to `-1 ≤ A ≤ 1`, or qualify the essay too
+  (audit B2-9).
+- [ ] `bell`, essay line ~1256: `Bell.tsirelson_bound` is one-sided and stays
+  at the operator level. Add the lower bound `-2√2 ≤ S` and prove
+  `|tr(ρS)| ≤ 2√2` for every density matrix `ρ` (audit B3-2).
+- [ ] `universal`, essay line ~1258: `Bell.entangling_dynamics` gives no
+  continuity of `V` in `t`, and its docstring claims a "fully entangled"
+  state that is not shown. Add `Continuous V` and prove that at `t = π/4`
+  the reduced state is `1/2`, or drop "fully" (audit B3-3).
+- [ ] `locc`: `Locc.Reachable` keeps the local dimensions fixed, so no
+  procedure can add an ancilla or discard a subsystem. Allow rounds that
+  change the local types, or say in a g line that the procedures act on
+  fixed local systems (audit B3-7).
+- [ ] Partly done: `bell`. The box now cites `Locc.singlet_not_separable`.
+  Still open: essay line ~1258 cites only `Bell.singlet_entangled`, which
+  rules out real product vectors only. Cite `singlet_not_separable` there,
+  or restate `singlet_entangled` over `ℂ` (audit B3-8).
+
+**Relativity and particles**
+
+- [ ] `top-speed`, essay line ~1271: `Relativity.light_speed_invariant`
+  excludes `u = -c` and is a fact about the formula. Write "c combined with
+  any speed other than -c is c", and say in x that
+  `Connections.bounded_frames` gives the frame statement (audit B3-4).
+- [ ] `frames`, `given-linear`: `Relativity.Frames.Relativity` and
+  `FrameLines.MapRelativity` assume reciprocity (`inv`, `inverse`), closure
+  under composition (`comp`, `compose`) and isotropy, which S1 does not
+  state. Name these three as assumptions in a g line of `frames` or in
+  `given-linear` (audit B3-6).
+- [ ] Partly done: `massless`. The box cites `Helicity.character_eq_helicity`,
+  `mirror_flips_helicity` and `finrank_eq_two`. Still open: say in the g line
+  that the two states need the mirror and that differentiability in the
+  angle is assumed (audit B4-6).
+- [ ] Partly done: `half-steps`. The box now says "at most `2s+1`" rungs.
+  Still open: the `Spin.spin_ladder` docstring (line 385) opens with "A
+  particle of spin s has 2s+1 spin states". Fix it, and cite
+  `Helicity.massive_spin_states`, which shows the `2s+1` lowered states are
+  independent, to state "exactly" (audit B4-7).
+- [ ] `soft-factor`: `Soft.fermion_soft_numerator` checks only the numerator
+  for spin ½, and its docstring's claim that the rest stays finite over the
+  pole is not proved. `Soft.graviton_soft_factor_outgoing` takes `trε` as a
+  free number with `htr : trε = 0`. Divide the spin-½ numerator by the pole
+  and show the leading factor plus a term of lower order in `q`. Define
+  `trε` as the metric trace of `ε` (audit B7-6).
+
+**Fields and QED**
+
+- [ ] Partly done: `charges`. The g line now says the W carries one unit, so
+  `down = up - 1` and `neutrino = electron + 1`. Still open: name that
+  `Charges.family` builds `Q = T3 + Y` into the hypercharges and that
+  `Charges.three_families` uses three identical copies. In the essay's
+  `hypercharges_forced` item (~1338), replace "a trivial one" with the
+  actual branch: no hypercharge on the doublets or the lepton single, and
+  `yu = -yd` on the quark singles (audit B4-10).
+- [ ] Partly done: `qed`, `coulomb`. Both now have `given-vertex~` in d, and
+  `given-vertex` names the spin-½ vertex. Still open: the rule that
+  one-photon exchange gives the static energy between two charges is in no
+  assumed box (audit B9-2).
+- [ ] `dirac`: `QED.full_turn` holds for any `γ`, because `QED.turn` puts the
+  half angle in by definition. Prove that any continuous family of spinor
+  maps that starts at `1` and intertwines the vector rotation by `t` equals
+  `turn γ μ ν t`, or state the half angle as a choice in the box
+  (audit B9-3).
+- [ ] `coulomb`: `QEDScattering.restCurrent` divides by 2 and takes the
+  imaginary part by hand so that the time component is `q`. Derive the
+  normalization from the spinor normalization and `QEDGauge.time_component`,
+  or state it as an input in the coulomb g line (audit B9-4).
+- [ ] Partly done: `qed`. `Links.gauge_principle_selects_maxwell_smooth`
+  meets `QEDGauge.PhaseLaw` with a real exponential phase. Still open: no
+  model meets the hypotheses of `QEDGauge.current_conserved`,
+  `dirac_source_conserved` or `maxwell_dirac_gauge` (conjugation `C`,
+  constants `ι : ℂ →+* A`, coupling `c = i e`). Build one, with a nonzero
+  conserved current (audit B9-5).
+- [ ] Partly done: `exchange-force`. The g line now says the two-point grid
+  has one distance, so a falling energy is not checked. Still open: the x
+  says "a field of spin 0 pulls like sources together". Prove on a longer
+  lattice that the interaction energy of like sources rises toward zero with
+  separation, or reword x to "lowers the energy" (audit B10-4).
+- [ ] `alpha`: `QEDCoulomb.alpha_free` solves the formula for `e`, which is
+  algebra. The x still says "Lean also checks that any positive value would
+  do as well. Nothing in the axioms fixes it." Say that Lean checks the
+  formula takes every positive value, and that the axioms leave `α` free is a
+  claim (audit B10-5).
+- [ ] `g-two`: see the `QEDMagnetic` item in
+  [Relativity and particles](#relativity-and-particles) above (audit B10-8).
+- [ ] `fock`: the `exchange>fock` edge rests on
+  `QuantumField.boson_exchange_sign`, where `Exchange.exchange_sign` does no
+  work, because `quanta_are_bosons` picks the sign. Cite
+  `Links.creation_rule_sign` on `fock`, make it the `exchange>fock` path in
+  `map/formal.js`, and list the arrow in the `Links` header (audit B10-9).
+
+**Forces and geometry**
+
+- [ ] `no-spin-three`: `Connections.higher_spin_from_frames` never needs
+  `3 ≤ j`. The fix is the critical item at the top of this section (audit B12-3).
+- [ ] `equivalence`: every cited theorem proves `ga = gb` for two kinds in one
+  collision, but the box states `g_1 = ... = g_n`. Prove the n-kind form by
+  chaining the two-kind result over pairs that can scatter, or restate the
+  box as pairwise equality (audit B4-5).
+- [ ] Partly done: `symmetry-group`. The box x now says Lie algebra. Still
+  open: `Forces.charges_form_lie_algebra` also assumes that the carrier
+  matrices are linearly independent (`hli`). Name that in its docstring and
+  in the box (audit B4-13).
+- [ ] `first-order`: the g line says the first-order Riemann tensor is
+  "checked for any small field", but `Curvature.riemann_to_first_order` has
+  a witness only in the nilpotent `WeakWave` model with one plane wave. Add
+  a witness with a general small field, or narrow the wording (audit B8-6).
+
+**Horizon fields and thermodynamics**
+
+- [ ] `black-hole-temperature`: the docstring of
+  `Horizon.black_hole_temperature_is_horizon_temperature` (line 201) calls
+  `c⁴/4GM` an acceleration and the pull of gravity at the horizon. Call it the
+  surface gravity. The essay lines are in the B8-2 item (audit B5-7).
+- [ ] Partly done: `given-rays`. The box now says the trace identity is
+  checked in the `screen` box, and `screen>jacobson` is marked `missing`.
+  Still open: `Raychaudhuri.jacobson_geometric_half` takes `tr K = R(k,k)` as
+  the hypothesis `htidal`, and essay line ~1379 calls the law an assumption.
+  Discharge `htidal` from `LightSheets.screen_trace` for every light ray
+  (audit B7-7).
+- [ ] `given-local-heat`: `Raychaudhuri.heat` defines the heat as
+  `-κ ∫ s T(k,k) ds`, the flux weighted by the approximate boost Killing
+  vector. Name that choice in the box x and in the Jacobson "Taken as
+  given" of the essay's edge block (~1379) (audit B7-8).
+- [ ] `kms`: the `Thermal.unruh_kms_period` docstring claims a statement about
+  exchanging the two insertions, but the proof only restates the
+  periodicity of `Unruh.vacuumOnWorldline`. Reword the docstring, or prove
+  the KMS relation with the operator order swapped (audit B8-3).
+- [ ] Partly done: `gibbs`. The Checked proofs entry now says what
+  `gibbs_from_bath` assumes. Still open: its docstring ("Assume a weakly
+  coupled bath with equal weights") and essay line ~1368 say the same as
+  before. Fix both, or build the bath model and derive the hypothesis
+  (audit B8-4).
+- [ ] Partly done: `boson-mode`. The box now says the weights are the Gibbs
+  weights and that Lean writes them down directly. Still open: add `gibbs`
+  to d, or derive `Thermal.modeWeight` from `Thermal.gibbs` on the levels
+  `nħω` (audit B8-5).
+- [ ] `black-hole-temperature`: the `Unruh.euclidean_no_smaller_period`
+  docstring says the plane closes up smoothly only at period `2π/w`, but the
+  theorem only shows that no shorter period returns the point. Reword it,
+  or prove smoothness at `ρ = 0` exactly at that period (audit B8-9).
+
+**Light sheets, holography and the edge**
+
+- [ ] Partly done: `smallest-length`. The box x now explains the factor `√2`
+  between the two estimates. Still open:
+  `Connections.uncertain_probe_horizon` does not use `Uncertainty.spread`,
+  so its two halves are not linked. Make the probe energy the momentum
+  spread times `c`, apply it to `CanonicalPair.position` and `momentum` for a
+  non-vacuous instance, and drop the box g's claim that the pair "is not
+  built" (audit B12-7).
+- [ ] `H`: `AreaCapacity.Crossing` takes no region and `Region` has no area, so
+  `A` in `area_limited_information` is a free number. Say this in the H and
+  `given-crossing` boxes, or add a surface to `Region` and tie `A` to it.
+  Construct a `Crossing` with `W ≥ 2` (audit B11-1).
+- [ ] `given-entropy-flow`, `given-slab`, `given-crossing`: no witness exists
+  for `LightSheets.Beam.Conditions`, `Bekenstein.Slab` or
+  `AreaCapacity.Crossing` with positive entropy. Build one model beam that
+  meets each with entropy above zero (audit B11-2).
+- [ ] `given-capture`: the heat law `T(m) ds/dm ≤ 1` in `AreaCapacity.HeatLaw`
+  is the generalized second law in differential form. Say so in the box x
+  and cite Bekenstein (audit B11-4).
+- [ ] `equal-record`: `AreaCapacity.perfect_readout` takes any matrix with
+  `P i i = 1` and `P i j = 0` and mentions no physical system. Restate it for
+  `W` states with `Setting.outcomeProb` or `Measurement.Projective`, or say in
+  the box that only the table of odds is used (audit B11-5).
+- [ ] `area-entanglement`: `Holography.mutual_information` is the identity
+  `x - min x y = max 0 (x - y)` plus nonnegativity. Define the mutual
+  information `S(A) + S(B) - S(AB)` from `interval_entropy` and the RT
+  minimum and prove it equals the positive part of the gap, or present it
+  in the box as a definition (audit B11-6).
+- [ ] `given-rt`: the two- and three-interval results minimize only over
+  noncrossing pairings of semicircles. Name that restriction in the
+  `given-rt` box, or prove that those pairings attain the minimum over all
+  admissible curves (audit B11-7).
+- [ ] `central-charge`: `AdSSymmetry.btz_scale` inserts `P = 2GM` and
+  `Q = -2GJ/L` by hand. Prove that `AdSGravity.metric` with these constants
+  equals `BTZ.metric` in the BTZ parameters (audit B12-4).
+- [ ] `boundary-gravity`: `AdSGravity.metric` is `BTZ.metric 1 (4P) (-(2Q)) r`,
+  which fixes `g_tq = r` (so `g_tr = 1`, Bondi `β = 0`), `g_qq = 0` and
+  `g_xx = r²`. Say in the box and the module doc that `β = 0` is part of the
+  ansatz, or derive it from the `rr` equation and the boundary condition
+  (audit B12-5).
+
+**Wording in TODO and essay only**
+
+- [ ] `given-cardy`: see the `given-cardy` item in
+  [Horizon fields and thermodynamics](#horizon-fields-and-thermodynamics)
+  above, now reworded (audit B5-8).
+- [ ] `warm-horizons`: essay line ~1038 calls the Unruh effect "a theorem
+  about the quantum fields of Step 8". Say that it follows from the three
+  cited facts in `given-horizon-fields` (audit B8-8).
+
+### Fixed since the audit
+
+- [x] `link-needs-three`: d now has `A2~`, `A3`, `A4`, `A5` and
+  `given-turns`, and g names the pair model (audit B5-3).
+- [x] `projective-measurement`: d has `quantum-theory`, and g says the
+  record model is a choice (audit B6-1).
+- [x] `fock`: x and g now state the commuting and anticommuting rules for two
+  adding operations next to the displayed rule (audit B10-3).
+- [x] `given-compact`: g no longer lists the proved continuity facts as
+  given (audit B1-5).
+- [x] `classical-bit`: the A4 edge is now `A4~` (audit B1-9).
+- [x] The Bonus line on matter and antimatter now says what
+  `causality_forces_statistics_and_antimatter` gives, and essay ~660 and ~1119
+  state the physics without crediting Lean (audit B7-9).
+- [x] `uncertainty`: `CanonicalPair` builds position and momentum on Schwartz
+  functions and applies `Uncertainty.canonical_pair` (audit B5-4). The essay's
+  "Taken as given" (~1379) still says the pair "was not built" and still lists
+  the formula for a black hole's radius as given; fix both.
+- [x] `A2`: the x now names independent product preparations (audit B5-6).
+- [x] `schrodinger`: d now has `quantum-theory` (audit B2-3).
+- [x] `no-signal`: the math line is the Kraus-sum form (audit B2-5).
+- [x] `particle`: x says "rotations and reflections" (audit B4-8).
+- [x] `exclusion`: x says two bosons can share a state (audit B4-9).
+- [x] `exchange`: the math line is the eigenvalue form (audit B4-11).
+- [x] `waves`: x and math say plane waves (audit B4-12).
+- [x] `spin-statistics`: `Links.pair_swap_sign_is_spin_sum_parity` and
+  `spin_half_quanta_anticommute` tie the sign to the creation operators
+  (audit B7-4).
+- [x] `particle`: x names reflections and the frames that keep the direction
+  of time, and no longer claims uniqueness (audit B7-5).
+- [x] `alpha`: g says the bound on `1/α` is a consistency check, since the
+  CODATA `ε₀` comes from `α` (audit B10-6).
+- [x] `wave-equation`: `Links.wave_equation_fixes_free_hamiltonian` gives
+  the Hamiltonian `k²/2m`, with a witness (audit B10-7).
+- [x] `curvature`: x names the family `a·G + Λg` (audit B8-7).
+- [x] `screen`: the box no longer cites `LightSheets.null_einstein`, and its
+  equation stops at `tr K = R(k,k)` (audit B11-3).
+- [x] `boundary-stress`: g says the tensor is defined as the metric
+  coefficients (audit B12-6).
 
 ## Machine-check every connection
 
@@ -474,8 +956,10 @@ as assumptions even when all the mathematics downstream has been checked.
   the cast's, and whose contribution to the photon's `Maxwell.current` is
   zero. If the proof will not close, add that species to `given-cast`.
 - [ ] Why there is more matter than antimatter.
-  `SpinStatistics.causality_forces_statistics_and_antimatter` gives every
-  charged particle a partner of equal mass and opposite charge, and the
+  `SpinStatistics.causality_forces_statistics_and_antimatter` gives the
+  exchange sign `ζ ε = -1` and equal weights `‖κ‖ = ‖lam‖` for the particle
+  and antiparticle parts of a field. Equal mass enters through the assumed
+  `given-field` box, and opposite charge is not proved (audit B7-9). The
   matter term of the formula pairs the two. Derive a nonzero surplus of
   quarks over antiquarks, a net baryon number, from the cast and from the
   expansion `a(t)` in the expanding-universe item in Still to prove. The
@@ -541,10 +1025,13 @@ as assumptions even when all the mathematics downstream has been checked.
   `forgotten_eq_combo` says the forgotten mixture is the weighted sum of the
   two states. If that mixture is again a state, the set of states is convex,
   by `convex_of_forgetting`. The odds of one question are a straight line in
-  the state, by `outcome_straight`. Every list of odds between 0 and 1 is such
-  a state, by `preparations_convex`. A coin asks one question, and its state
-  space is the segment from 0 to 1, by `one_question_segment` and `coin_convex`.
-  The setting box keeps the straight-line shape of a reversible change.
+  the state, by `outcome_straight`. Both `forgotten_eq_combo` and
+  `outcome_straight` hold by unfolding the definition of `forgotten`, so the
+  mixing law is a definition, not a result (audit B1-3). Every list of odds
+  between 0 and 1 is such a state, by `preparations_convex`. A coin asks one
+  question, and its state space is the segment from 0 to 1, by
+  `one_question_segment` and `coin_convex`. The setting box keeps the
+  straight-line shape of a reversible change.
 - [x] A reversible change is a straight-line map of the state set onto itself.
   That set is closed and bounded and has an interior, so the family of such
   maps is bounded, by `reversible_bounded`. This is the boundedness half of
@@ -558,6 +1045,21 @@ as assumptions even when all the mathematics downstream has been checked.
 
 ### The bit
 
+- [x] In [Turns.lean](lean/FromAxioms/Turns.lean), A4 (`BitGroup`), locality
+  of changes made on one half of a pair, and one cited step replace the
+  assumption that each bit turns freely about its pole. The cited step is
+  `TurnsFromTransitivity`, the classification of closed connected groups
+  transitive on a sphere of odd dimension (Montgomery and Samelson 1943,
+  Borel 1949; Masanes and Müller 2011, Sec. IV E): every turn about a pole, or
+  `G₂` in dimension 7, whose turns about a pole include `SU(3)`. `blocks_bound`
+  shows those still need at least nine dimensions. `bit_has_three_dimensions`
+  runs from product measurements, A3, A4 and locality to `n + 1 = 3`, and the
+  qubit meets every hypothesis.
+- [x] In [BitChart.lean](lean/FromAxioms/BitChart.lean), any bit of Step 2 is
+  carried by a straight-line map onto the unit ball of
+  `EuclideanSpace ℝ (Fin 3)`: symmetries become isometries, measurements
+  become `α + ⟪w, r⟫`, and a separating measurement gives the trace rule
+  (`bit_is_the_bloch_ball`). The dimension is still a hypothesis there.
 - [x] In [TwoBits.lean](lean/FromAxioms/TwoBits.lean), product measurements
   and A3 for the pair give the inputs of `ThreeDimensions`. A pair state is a
   straight-line table of odds, `odds_tripleOf` and `tripleOf_odds`, and
@@ -573,10 +1075,12 @@ as assumptions even when all the mathematics downstream has been checked.
   two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
   `00` and `11`. It is a state exactly when `s^2 + a^2 + b^2 ≤ 1`, and its
   ball coordinates are `shape s (reflectionOf (a, b))`.
-- [x] `ThreeDimensions.bit_has_three_dimensions` no longer assumes `2 ≤ n + 1`.
-  `two_le_of_smooth_flip` derives `2 ≤ d` from a continuous flip of the pole.
-  On a line that flip is `Reversible.no_smooth_flip_line`, from
-  `classical_bit_cannot_flip_smoothly`. The path comes from A4 below.
+- [x] `ThreeDimensions.bit_has_three_dimensions` takes a continuous flip of the
+  pole in place of `2 ≤ n + 1`. `two_le_of_smooth_flip` derives `2 ≤ d` from
+  that flip. On a line that flip is `Reversible.no_smooth_flip_line`, from
+  `classical_bit_cannot_flip_smoothly`. Its path is free, so the flip
+  hypotheses encode only `2 ≤ n + 1`. The A4 content is in
+  `AffineBit.two_le_of_affine_bit` and `Turns.two_le_of_bitGroup` (audit B5-1).
 - [x] In [AffineBit.lean](lean/FromAxioms/AffineBit.lean), `action_continuous`
   proves joint continuity. `fixed_state` averages an affine orbit in the compact
   group of symmetries. After translation, `linearPart_continuous` and
@@ -603,6 +1107,34 @@ as assumptions even when all the mathematics downstream has been checked.
   dimension of the quaternionic Hermitian matrices,
   `Kquaternion N = N * (2 * N - 1)`. `hermitian_counts` places both beside
   `Composite.hermitian_count`, the complex count `N ^ 2`.
+
+### Dynamics, frames and particles
+
+- [x] In [Evolution.lean](lean/FromAxioms/Evolution.lean), composition and
+  time homogeneity give `U(s + t) = U(s) U(t)` up to a phase, a continuous
+  choice of phases makes it exact (`bargmann_lift`), and
+  `schrodinger_from_composition` gives a Hermitian `H`. The one-bit turns have
+  `H = σz/2`. Continuity of each matrix entry in time is a hypothesis.
+- [x] In [TwoQubitGroup.lean](lean/FromAxioms/TwoQubitGroup.lean), every
+  unitary of determinant 1 in any dimension has a traceless anti-Hermitian
+  logarithm, and finitely many one-bit changes and `σz ⊗ σz` steps reach all
+  of `SU(4)` (`reachable_iff`), so every two-bit change up to a phase.
+- [x] In [FrameLines.lean](lean/FromAxioms/FrameLines.lean), a continuous
+  change of frame that treats every event alike is a straight-line map, and
+  so is one that carries steady motion to steady motion; both feed
+  `galileo_or_einstein_of_maps`.
+- [x] In [Helicity.lean](lean/FromAxioms/Helicity.lean), the changes of frame
+  that keep a light ray's momentum are exactly the plane motions, with a
+  mirror (`light_ray_little_group`). Each massless particle of whole-number
+  helicity `n ≠ 0` has two states (`finrank_eq_two`), the graviton's two
+  states have helicity `±2`, and a massive spin-2 particle has at least five
+  independent states.
+- [x] In [Schwarzschild.lean](lean/FromAxioms/Schwarzschild.lean),
+  Schwarzschild's metric solves Einstein's vacuum equation in two charts, one
+  of which crosses the horizon; the horizon is at `r = 2GM` with area
+  `4π(2GM)²`, and inside it every causal path moves inward (`no_escape`).
+- [x] In [Links.lean](lean/FromAxioms/Links.lean), one reviewed theorem for
+  each of 25 map arrows that joined two checked boxes without a Lean path.
 
 ### Entropy
 
@@ -688,8 +1220,9 @@ calculation from the assumptions about fields and horizons.
   into `dE = T dS`. `black_hole_first_law` changes between `E` and `M` using
   `E = M c²` and `Scales.first_law`.
 - [x] `gibbs_pos` and `gibbs_sum` normalize the finite Gibbs weights.
-  `gibbs_from_bath` assumes equally likely accessible joint microstates,
-  negligible interaction energy and log bath weights of the form `b - Eᵢ/(kT)`.
+  `gibbs_from_bath` assumes log weights of the form `b - Eᵢ/(kT)`, which is
+  the Boltzmann factor itself. No bath, coupling or equal-weight microstates
+  appear in Lean (audit B8-4).
   `gibbs_max_entropy` proves uniqueness at the Gibbs mean energy.
 - [x] `gibbs_energy_bound` and `quantum_gibbs_bound` give `T ΔS ≤ ΔE` for a
   change from a [Gibbs state](index.html#gibbs) at fixed levels. The
@@ -818,7 +1351,8 @@ and leaves the capacity of the region unspecified.
   amplitudes of two creation operators.
 - [x] Rule out Galilean boosts given bounded frame velocities.
 - [x] Derive charge conservation from scalar poles and polarization shifts.
-  Apply frame invariance to spin 1, spin 2 and higher-spin soft factors.
+  Applying frame invariance to spin 1, spin 2 and higher-spin soft factors
+  was reopened: only zero couplings meet `SameInEveryFrame` (audit B4-1).
 - [x] Prove null propagation for waves of the classified linear equations,
   the slow limit for a positive-frequency Klein-Gordon wave and the
   relation between `α` and the radial Coulomb force.

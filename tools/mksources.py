@@ -39,6 +39,7 @@ ORDER = [
     ('FrameLines', '6 · FrameLines', 'FromAxioms/FrameLines.lean'),
     ('Spin', '7 · Spin', 'FromAxioms/Spin.lean'),
     ('Wigner', '7 · Wigner', 'FromAxioms/Wigner.lean'),
+    ('Helicity', '7 · Helicity', 'FromAxioms/Helicity.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

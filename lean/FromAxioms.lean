@@ -62,6 +62,7 @@ import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
 import FromAxioms.Links
+import FromAxioms.Helicity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.CanonicalPair
@@ -97,6 +98,7 @@ Each file follows one step of the page.
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
+| 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
