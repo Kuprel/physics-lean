@@ -315,7 +315,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'complex-only', name: 'real_hermitian_count', say: 'A real symmetric matrix has N(N+1)/2 real dimensions.' },
-  { id: 'complex-only', name: 'quaternion_hermitian_count', say: 'A quaternionic Hermitian matrix has N(2N-1) real dimensions.' },
-  { id: 'complex-only', name: 'hermitian_counts', say: 'The complex, real, and quaternionic Hermitian counts match the three formulas.' }
+  { id: 'link-needs-three', name: 'odds_yes', say: 'The joint weight is four times the odds that both bits say yes.' },
+  { id: 'link-needs-three', name: 'odds_tripleOf', say: 'Every straight-line table of odds for a pair of bits is two states and a grid of correlations.' },
+  { id: 'link-needs-three', name: 'products_iff_weight_nonneg', say: 'Odds never negative for pairs of measurements is the same as nonnegative joint weights.' },
+  { id: 'link-needs-three', name: 'sharedBit_dimension', say: 'If the states that read only 00 or 11 form a bit, they span as many dimensions as a bit.' },
+  { id: 'link-needs-three', name: 'qubitPairs_satisfies_link_hypotheses', say: 'All states of two qubits, turned about their poles, meet every assumption of the link.' },
+  { id: 'three', name: 'qubit_bit_has_three_dimensions', say: 'The qubit meets every hypothesis of the count from pairs together.' }
 ];

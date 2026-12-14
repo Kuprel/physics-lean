@@ -12,9 +12,10 @@ first. Open items wait until then, including
 [Derive H from the nine axioms](#derive-h-from-the-nine-axioms) and [Bonus](#bonus).
 
 **Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
-Derive the nonnegative joint weights and the dimension of the `00, 11`
-face used by `ThreeDimensions.bit_has_three_dimensions_of_count` from the
-product measurements and A3. The two-qubit witness checks the converse.
+`given-turns`: replace the independent turns about the poles by A4, locality
+and one cited step, the classification of compact groups transitive on a
+sphere (Masanes and Müller 2011, Sec. IV E). Then carry the ball onto
+`EuclideanSpace ℝ (Fin 3)`.
 
 **Deferred mission** · [Derive H from the nine axioms](#derive-h-from-the-nine-axioms).
 The only starting axioms are A1 to A5 and S1 to S4. H names a conditional
@@ -34,9 +35,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### From the state set to the qubit
 
-- [ ] Derive the nonnegative joint weights and the dimension of the `00, 11`
-  face used by `ThreeDimensions.bit_has_three_dimensions_of_count` from the
-  product measurements and A3. The two-qubit witness checks the converse.
 - [ ] `given-turns`. Replace the hypothesis of all independent turns about
   a chosen axis with the published argument using transitivity on pure
   states. Prove the dimension bound for a bit that is one half of a pair.
@@ -513,6 +511,17 @@ as assumptions even when all the mathematics downstream has been checked.
 
 ### The bit
 
+- [x] In [TwoBits.lean](lean/FromAxioms/TwoBits.lean), product measurements
+  and A3 for the pair give the inputs of `ThreeDimensions`. A pair state is a
+  straight-line table of odds, `odds_tripleOf` and `tripleOf_odds`, and
+  `products_iff_weight_nonneg` makes odds never negative for every pair of
+  measurements the same as the nonnegative joint weights. `SharedIsBit` is A3
+  for the pair, and `sharedBit_dimension` gives the dimension of the `00, 11`
+  face. `link_needs_three`, `bit_has_three_dimensions_of_pairs` and
+  `bit_has_three_dimensions_of_spans` use them. The witness
+  `qubitPairs_satisfies_link_hypotheses` covers every state of two qubits with
+  every turn about the poles, and `qubit_satisfies_pairs_hypotheses` meets all
+  hypotheses of the count together. The turns stay the assumption `given-turns`.
 - [x] `mem_qubitShared_iff` identifies `qubitShared` with the usual family of
   two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
   `00` and `11`. It is a state exactly when `s^2 + a^2 + b^2 ≤ 1`, and its
