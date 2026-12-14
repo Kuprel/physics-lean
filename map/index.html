@@ -2,77 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum axioms proof map</title>
-<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from ten axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, or by the name of a Lean theorem. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="map.css">
+<link rel="canonical" href="../">
+<meta http-equiv="refresh" content="0; url=../">
+<title>Proof map</title>
+<script>location.replace("../" + location.hash)</script>
 </head>
 <body>
-
-<header class="top">
-  <h1>Proof map</h1>
-  <p class="deck">Every result on the way from ten axioms to the open problems, with how far a machine has checked each one. The story in full is on the page <a href="../index.html">All of physics from simple axioms</a>.</p>
-</header>
-
-<div class="bar" id="bar">
-  <div class="keys">
-  <button class="chip" type="button" id="key-ax" data-kind="ax" aria-pressed="false"><span class="sw ax"></span>Axiom <b></b></button>
-  <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false"><span class="sw pr"></span>Checked by machine <b></b></button>
-  <button class="chip" type="button" id="key-as" data-kind="as" aria-pressed="false"><span class="sw as"></span>Assumed <b></b></button>
-  <button class="chip" type="button" id="key-ci" data-kind="ci" aria-pressed="false"><span class="sw ci"></span>Cited <b></b></button>
-  <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false"><span class="sw op"></span>Open <b></b></button>
-  <span class="arrows">
-    <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>join checked by machine</span>
-    <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>join made in words</span>
-  </span>
-  </div>
-  <div class="search" id="search" role="search">
-    <span class="glass"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-    <input id="q" type="search" placeholder="Search the map" aria-label="Search the map" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
-    <kbd aria-hidden="true">/</kbd>
-    <button type="button" id="q-clear" aria-label="Clear the search" hidden>&times;</button>
-    <ul class="hits" id="hits" role="listbox" aria-label="Boxes that match" hidden></ul>
-  </div>
-  <button type="button" class="find" id="find" aria-label="Search the map"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-  <span class="vh" id="q-status" role="status"></span>
-  <span class="seg" role="group" aria-label="View">
-    <button type="button" id="view-map" aria-pressed="true">Map</button>
-    <button type="button" id="view-list" aria-pressed="false">List</button>
-  </span>
-</div>
-
-<main id="main">
-  <figure class="stage" id="stage">
-    <svg id="map" role="group" aria-label="Proof map. Boxes are results and arrows point from what is used to what follows. Axioms are at the top and open problems at the bottom."></svg>
-    <div class="zoom" role="group" aria-label="Zoom">
-      <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-      <output id="zoom-level" aria-label="Zoom level">100%</output>
-      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-      <button type="button" id="zoom-fit">Fit</button>
-    </div>
-    <div class="tip" id="tip" aria-hidden="true" hidden></div>
-    <p class="hint">Scroll or pinch to zoom. Drag to move.</p>
-    <figcaption>A map of the proof, from the ten axioms at the top to the open problems at the bottom. The same content is in the list view.</figcaption>
-  </figure>
-  <aside class="panel" id="panel" aria-live="polite" aria-label="Details of the selected box"></aside>
-</main>
-
-<section class="list" id="list" hidden aria-label="Every box of the map as a list">
-  <div class="list-in" id="list-in"></div>
-</section>
-
-<noscript><p style="padding:1rem">This map is drawn by a script. Turn on JavaScript to see it.</p></noscript>
-
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="data-1.js"></script>
-<script defer src="data-2.js"></script>
-<script defer src="data-3.js"></script>
-<script defer src="data-4.js"></script>
-<script defer src="formal.js"></script>
-<script defer src="layout.js"></script>
-<script defer src="app.js"></script>
+<p><a href="../">The proof map is the front page.</a></p>
 </body>
 </html>

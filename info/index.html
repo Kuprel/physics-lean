@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All of physics from simple axioms</title>
+<meta name="claude:search" content="An interactive essay that derives the laws of physics from a few plain statements about information, space and time, and checks the steps in the Lean proof assistant. Quantum theory is the opening. The same argument continues through relativity, particles, forces, gravity and one formula for everything measured so far, and it takes holography and quantum gravity as theorems still to prove. Readers drag sliders to steer a Bloch sphere, dial entanglement and balance particle charges. A long article with figures and equations.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Orbitron:wght@600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">One argument, from information to the laws of physics</p>
+    <h1>All of physics from simple axioms</h1>
+    <p class="deck">The mission is to write the laws of physics as one derivation, and to have a machine check every step that can be written in full. Quantum theory is the opening. Particles, forces, gravity and the formula for everything measured so far are later steps of the same argument.</p>
+    <p class="deck-2">It starts from five plain statements about probability and information. Ordinary probability obeys all five, until the fourth one insists on a single word: <em class="hl">continuous</em>. With that word, the quantum rules come out as consequences.</p>
+    <p class="deck-2">Four statements about space and time then lead to a top speed, particles, fields, the forces, Einstein's gravity and one formula. What remains, the area bound and a quantum theory of gravity, is the rest of the same job.</p>
+    <p class="prereq">You need vectors, matrices, complex numbers and basic probability. Every result is stated in words first and in symbols second, and eight figures let you try the ideas by hand. The reasoning that can be written in full has been checked line by line by a proof-checking program. <a href="#mission">The mission</a> says what the page is trying to finish, and <a href="#checked">a section near the end</a> says exactly which parts the program has checked.</p>
+  </div>
+  <figure class="hero-fig">
+    <svg viewBox="0 0 460 236" role="img" aria-label="A classical bit is a line segment with two end states. Requiring continuous change turns it into a sphere, the quantum bit.">
+      <line x1="70" y1="48" x2="70" y2="172" stroke="currentColor" stroke-width="2"/>
+      <circle cx="70" cy="48" r="6" style="fill:var(--c)"/>
+      <circle cx="70" cy="172" r="6" style="fill:var(--c)"/>
+      <text x="70" y="30" text-anchor="middle">0</text>
+      <text x="70" y="198" text-anchor="middle">1</text>
+      <text x="70" y="228" text-anchor="middle" class="svg-cap">classical bit</text>
+      <line x1="122" y1="110" x2="236" y2="110" stroke="currentColor" stroke-width="1.5"/>
+      <polygon points="236,104 249,110 236,116" fill="currentColor"/>
+      <text x="184" y="97" text-anchor="middle" class="svg-em">+ continuous</text>
+      <circle cx="350" cy="110" r="70" style="fill:var(--q-wash)" stroke="currentColor" stroke-opacity=".55" stroke-width="1.25"/>
+      <path d="M280 110 A70 20 0 0 0 420 110" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.25"/>
+      <path d="M280 110 A70 20 0 0 1 420 110" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="1.25"/>
+      <path d="M350 40 A50 70 0 0 1 350 180" fill="none" style="stroke:var(--q)" stroke-width="2"/>
+      <line x1="350" y1="110" x2="391" y2="70" style="stroke:var(--q)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="391" cy="70" r="6.5" style="fill:var(--q);stroke:var(--q-wash)" stroke-width="2"/>
+      <circle cx="350" cy="40" r="5" fill="currentColor"/>
+      <circle cx="350" cy="180" r="5" fill="currentColor"/>
+      <text x="350" y="25" text-anchor="middle">0</text>
+      <text x="350" y="203" text-anchor="middle">1</text>
+      <text x="350" y="228" text-anchor="middle" class="svg-cap">quantum bit</text>
+    </svg>
+  </figure>
+</header>
+
+<nav aria-label="Contents">
+  <ol>
+    <li><a href="#mission">The mission</a></li>
+  </ol>
+  <ol>
+    <li class="nav-h">Part one</li>
+    <li><a href="#stage">The stage</a></li>
+    <li><a href="#axioms">Five axioms</a></li>
+    <li><a href="#step-1"><span class="n">1</span>A bit cannot flip smoothly</a></li>
+    <li><a href="#step-2"><span class="n">2</span>The bit is a ball</a></li>
+    <li><a href="#step-3"><span class="n">3</span>Counting fixes the dimension</a></li>
+    <li><a href="#step-4"><span class="n">4</span>The ball is a qubit</a></li>
+    <li><a href="#step-5"><span class="n">5</span>Two bits</a></li>
+    <li><a href="#derived">What came out</a></li>
+  </ol>
+  <ol>
+    <li class="nav-h">Part two</li>
+    <li><a href="#everything">Four more axioms</a></li>
+    <li><a href="#step-6"><span class="n">6</span>A top speed</a></li>
+    <li><a href="#step-7"><span class="n">7</span>Particles</a></li>
+    <li><a href="#step-8"><span class="n">8</span>Fields and antimatter</a></li>
+    <li><a href="#step-9"><span class="n">9</span>The menu of forces</a></li>
+    <li><a href="#cast">The cast</a></li>
+    <li><a href="#step-10"><span class="n">10</span>The charges are forced</a></li>
+    <li><a href="#step-11"><span class="n">11</span>One formula</a></li>
+    <li><a href="#edge">The edge</a></li>
+    <li><a href="#beyond">A tenth axiom</a></li>
+    <li><a href="#ledger">The ledger</a></li>
+    <li><a href="#checked">Checked by machine</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= THE MISSION ================= -->
+<section id="mission">
+  <p class="eyebrow">Why this page exists</p>
+  <h2>The mission</h2>
+  <p>The laws used for a rock, a moon and a particle collision are pieces of one structure. This page tries to derive all of physics from simple axioms, and to check the derivation where a proof can be written in full.</p>
+  <p>Quantum theory is the first piece, not a separate subject that the rest is attached to by hand. Five statements about information leave only that theory, once change has to be continuous. Four statements about space and time then say what the same theory must do in a world: one top speed, particles labelled by mass and spin, fields and antimatter, a short menu of forces, Einstein's gravity, the charges of quarks and electrons, and one formula for everything measured so far.</p>
+  <p>The method does not change along the way. State the assumption. Draw the conclusion. Mark what was shown here, what is cited from a published proof, and what is still a conjecture. Where the argument can be written line by line, write it in Lean, a language in which a program checks every step. Each theorem is an if-then. The program checks the then. Experiment has to check the if.</p>
+  <p>Two jobs sit on the far side of the formula. The first is to account for everything that has been measured. The nine statements and the list of particles already do that, with about 28 numbers read off from experiment. The second is to keep working at every scale, including the Planck length and the inside of a horizon. That job is holography and quantum gravity. The page treats it as theorems still to prove: the bound on how many levels a region can hold, a complete theory of gravity in anti-de Sitter space, the same kind of description for a universe like ours, and an account of what those levels are and how they change.</p>
+  <p>A finished derivation would leave no cited step and no conjecture between the statements and the laws. This page is the attempt, with every gap left visible. The <a href="../">proof map</a> draws the whole path, from the statements at the top to the open problems at the bottom.</p>
+</section>
+
+<!-- ================= THE STAGE ================= -->
+<section id="stage">
+  <p class="eyebrow">Before any axiom</p>
+  <h2>The stage: experiments and probabilities</h2>
+  <p>Every experiment has the same three-part shape. You <b>prepare</b> a system, you may let it <b>change</b>, and then you <b>measure</b> it and see one of several outcomes. A physical theory has one job here: to give the probability of each outcome.</p>
+  <p>This is where every reconstruction of quantum theory begins. There are no waves and no particles yet, only tables of probabilities. Physicists call such a setup a <i>generalized probabilistic theory</i>. Classical probability is one example. Quantum theory will turn out to be another.</p>
+  <p>Call the <b>state</b> of a system a list of probabilities long enough to predict every measurement you could make on it. For a coin, one number does the job: the probability \(p\) of heads.</p>
+  <p>One fact follows before any axiom is stated. Suppose you prepare state \(a\) with probability \(\lambda\) and state \(b\) otherwise, and then forget which one you made. Every outcome now has the weighted average of its two probabilities.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Mixing two preparations mixes their states, and every outcome probability follows along in a straight line.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;P(\text{outcome} \mid \lambda a + (1-\lambda)\,b) \\ &amp;\quad = \lambda\,P(\text{outcome} \mid a) \\ &amp;\quad\phantom{=}\; + (1-\lambda)\,P(\text{outcome} \mid b) \end{aligned} \]</div>
+  </div>
+  <p>Two consequences. The set of all states is <b>convex</b>: it contains the straight line between any two of its points. And each outcome probability is a <b>linear</b> function of the state, meaning a straight-line function, possibly plus a constant.</p>
+  <p>States that cannot be written as a mixture of other states are <b>pure</b>. They sit on the outer edge of the convex set. Everything else is <b>mixed</b>. For the coin the state space is a segment, and its two pure states are the ends.</p>
+  <figure class="fig">
+    <svg class="fig-svg" viewBox="0 0 560 120" role="img" aria-label="The states of a coin form a line segment. The two ends are the pure states, tails for sure and heads for sure. Points between them are mixtures.">
+      <line x1="80" y1="56" x2="480" y2="56" stroke="currentColor" stroke-width="2"/>
+      <circle cx="80" cy="56" r="6.5" style="fill:var(--c)"/>
+      <circle cx="480" cy="56" r="6.5" style="fill:var(--c)"/>
+      <line x1="280" y1="49" x2="280" y2="63" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="380" cy="56" r="5.5" style="fill:var(--surface)" stroke="currentColor" stroke-width="2"/>
+      <text x="80" y="32" text-anchor="middle" class="svg-em">pure</text>
+      <text x="480" y="32" text-anchor="middle" class="svg-em">pure</text>
+      <text x="80" y="88" text-anchor="middle">tails for sure</text>
+      <text x="80" y="107" text-anchor="middle" class="svg-cap">p = 0</text>
+      <text x="480" y="88" text-anchor="middle">heads for sure</text>
+      <text x="480" y="107" text-anchor="middle" class="svg-cap">p = 1</text>
+      <text x="280" y="88" text-anchor="middle">fair coin</text>
+      <text x="280" y="107" text-anchor="middle" class="svg-cap">p = ½</text>
+      <text x="380" y="35" text-anchor="middle">a mixture, p = ¾</text>
+    </svg>
+    <figcaption>The state space of a coin. Its two ends are the only pure states, and every point between them is a mixture of the two. This segment is the classical bit.</figcaption>
+  </figure>
+  <p>One more word. A system has <b>\(N\) levels</b> if \(N\) is the largest number of states that a single measurement can tell apart with certainty. A coin has two levels. Any two-level system is a <b>bit</b>.</p>
+</section>
+
+<!-- ================= AXIOMS ================= -->
+<section id="axioms">
+  <p class="eyebrow">The starting point</p>
+  <h2>The five axioms</h2>
+  <p>Each axiom says what can be done with information. None of them mentions waves, amplitudes or complex numbers.</p>
+  <ol class="axioms wide">
+    <li><span class="ax-id">A1</span>
+      <div class="ax-main"><h3>Finiteness</h3><p>The state of a bit is fixed by a finite list of numbers.</p></div>
+      <p class="ax-read">Pinning down one bit never takes infinitely many measurements.</p></li>
+    <li><span class="ax-id">A2</span>
+      <div class="ax-main"><h3>Local tomography</h3><p>The state of a pair of systems is fixed by measurements made on each part separately, together with how the results correlate.</p></div>
+      <p class="ax-read">Two people who each hold one part can work out the joint state by measuring locally and comparing notes.</p></li>
+    <li><span class="ax-id">A3</span>
+      <div class="ax-main"><h3>Subspaces</h3><p>A system with \(N\) levels that never shows its \(N\)-th outcome behaves exactly like a system with \(N-1\) levels.</p></div>
+      <p class="ax-read">A three-way switch with one position taped over is a bit. Systems differ only in how many levels they have.</p></li>
+    <li><span class="ax-id">A4</span>
+      <div class="ax-main"><h3>Continuous reversibility</h3><p>Any pure state can be turned into any other pure state by a reversible change, and that change can be made <em class="hl">gradually, with no jump</em>.</p></div>
+      <p class="ax-read">Motion loses no information, and motion is smooth.</p></li>
+    <li><span class="ax-id">A5</span>
+      <div class="ax-main"><h3>All measurements</h3><p>For a bit, every measurement that is mathematically consistent with the states can be carried out.</p></div>
+      <p class="ax-read">If a rule gives every state a probability between 0 and 1 in a straight-line way, some device implements it. Nature hides no measurements.</p></li>
+  </ol>
+  <div class="callout">
+    <p><b>One phrase does the work.</b> Delete “gradually, with no jump” from A4 and exactly two theories satisfy the list: classical probability and quantum theory. Put the phrase back and only quantum theory remains. This is a theorem of Lluís Masanes and Markus Müller (2011), which sharpened Lucien Hardy's five axioms of 2001.</p>
+    <p>The same idea has a shorter, three-axiom form due to Borivoje Dakić and Časlav Brukner: an elementary system carries one bit, a composite is fixed by measurements on its parts, and any pure state can be converted into any other. A1 and A5 pin down the first, A2 is the second, A4 is the third, and A3 says that systems of equal capacity are alike. The surprise is the direction of the result. Smoothness is what makes a theory quantum, and jumps are what make it classical.</p>
+  </div>
+  <p>The five steps of Part one retrace the argument. Each step is marked with the axioms it uses, and each claim is marked <span class="status shown">shown here</span> or <span class="status cited">cited theorem</span>.</p>
+</section>
+
+<!-- ================= STEP 1 ================= -->
+<section id="step-1">
+  <p class="eyebrow">Step 1 <span class="uses">uses <span class="chip">A4</span></span></p>
+  <h2>A classical bit cannot flip smoothly</h2>
+  <p>Start with the classical bit. Its state space is the segment from the last section, with two pure states: certainly 0 and certainly 1.</p>
+  <p>A4 asks for a reversible change that takes 0 to 1. One exists, the flip. But A4 also asks that the change can be made gradually, and here the segment fails.</p>
+  <p>The reason is that a reversible change can never turn a pure state into a mixed one. If it did, running it backwards would rebuild a pure state out of two different ingredients, and that contradicts what pure means.</p>
+  <div class="say classical">
+    <span class="say-k">In words</span>
+    <p>Reversible changes send pure states to pure states.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\text{If } T(s) = \lambda a + (1-\lambda)\,b, \\ &amp;\text{then } s = \lambda\,T^{-1}(a) + (1-\lambda)\,T^{-1}(b), \\ &amp;\text{so } s \text{ is a mixture too.} \end{aligned} \]</div>
+  </div>
+  <p>So a gradual, reversible trip from 0 to 1 has to pass through pure states the whole way. The segment has only two pure states and nothing between them. Any gradual path runs through the interior, through coins that have partly forgotten their value, and forgetting cannot be undone. <span class="status shown">shown here</span></p>
+  <p>A bit that obeys A4 therefore needs a continuous family of pure states joining 0 to 1. The simplest shape that offers one is a circle, or a sphere.</p>
+
+  <figure class="fig wide" id="fig-flip">
+    <div class="fig-head">
+      <h3>Flip a bit, slowly</h3>
+      <p>Drag the slider to carry both bits from 0 to 1, and watch what happens halfway.</p>
+    </div>
+    <div class="flip-grid">
+      <div class="flip-panel">
+        <h4><span class="key c"></span>Classical bit: a segment</h4>
+        <svg class="fig-svg" viewBox="0 0 240 220" role="img" aria-label="A vertical segment from 0 at the top to 1 at the bottom, with a dot showing the state of the classical bit.">
+          <line x1="120" y1="30" x2="120" y2="190" stroke="currentColor" stroke-width="2"/>
+          <line x1="112" y1="110" x2="128" y2="110" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="120" cy="30" r="5" fill="currentColor"/>
+          <circle cx="120" cy="190" r="5" fill="currentColor"/>
+          <text x="120" y="16" text-anchor="middle">0</text>
+          <text x="120" y="212" text-anchor="middle">1</text>
+          <text x="140" y="114" class="svg-cap">fair coin</text>
+          <circle id="flip-c-dot" cx="120" cy="110" r="8" style="fill:var(--c);stroke:var(--surface)" stroke-width="2"/>
+        </svg>
+        <dl class="kv">
+          <dt>Chance of reading 0</dt><dd id="flip-c-p0">0.50</dd>
+          <dt>Purity (distance from the center)</dt><dd id="flip-c-pur">0.00</dd>
+        </dl>
+        <p class="flip-msg" id="flip-c-msg">A fair coin. The starting value is gone, and no reversible step can bring it back.</p>
+      </div>
+      <div class="flip-panel">
+        <h4><span class="key"></span>Round bit: a circle of pure states</h4>
+        <svg class="fig-svg" viewBox="0 0 240 220" role="img" aria-label="A disk with 0 at the top and 1 at the bottom. An arrow from the center points to the state, which moves along the rim.">
+          <circle cx="120" cy="110" r="80" style="fill:var(--q-wash)" stroke="currentColor" stroke-opacity=".55" stroke-width="1.25"/>
+          <circle cx="120" cy="110" r="2.5" fill="currentColor"/>
+          <circle cx="120" cy="30" r="5" fill="currentColor"/>
+          <circle cx="120" cy="190" r="5" fill="currentColor"/>
+          <text x="120" y="16" text-anchor="middle">0</text>
+          <text x="120" y="212" text-anchor="middle">1</text>
+          <line id="flip-q-arm" x1="120" y1="110" x2="200" y2="110" style="stroke:var(--q)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle id="flip-q-dot" cx="200" cy="110" r="8" style="fill:var(--q);stroke:var(--surface)" stroke-width="2"/>
+        </svg>
+        <dl class="kv">
+          <dt>Chance of reading 0</dt><dd id="flip-q-p0">0.50</dd>
+          <dt>Purity (distance from the center)</dt><dd id="flip-q-pur">1.00</dd>
+        </dl>
+        <p class="flip-msg" id="flip-q-msg">Still a pure state. A measurement along the arrow has a certain outcome.</p>
+      </div>
+    </div>
+    <div class="ctl">
+      <label for="flip-t">Progress of the flip</label>
+      <input type="range" id="flip-t" min="0" max="100" value="50">
+      <output id="flip-t-out" for="flip-t">50%</output>
+    </div>
+    <div class="btn-row"><button class="btn" id="flip-play" type="button">Play the flip</button></div>
+    <figcaption>Halfway through, both bits read 0 half the time. The classical bit has become a fair coin with no memory. The round bit is still pure: asked a sideways question instead of the 0-or-1 question, it answers with certainty.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= STEP 2 ================= -->
+<section id="step-2">
+  <p class="eyebrow">Step 2 <span class="uses">uses <span class="chip">A1</span><span class="chip">A3</span><span class="chip">A4</span><span class="chip">A5</span></span></p>
+  <h2>The bit is a ball</h2>
+  <p>Four short moves turn “a continuous family of pure states” into a definite shape. <span class="status shown">shown here</span></p>
+  <ol class="moves">
+    <li><h4>Reversible changes are symmetries</h4>
+      <p>A reversible change sends states to states and respects mixtures. So it acts on the state's list of numbers as an invertible matrix that maps the state space onto itself. By A1 the list is finite. Call its length \(d\).</p></li>
+    <li><h4>Symmetries can be made into rotations</h4>
+      <p>There is a choice of coordinates in which every one of these matrices is a rotation, possibly with a mirror flip. The same choice gives the state space a center that no symmetry moves. The center is the completely mixed state, the state of total ignorance.</p></li>
+    <li><h4>Pure states lie on a sphere</h4>
+      <p>Rotations keep every point at its distance from the center. A4 says any pure state can be rotated into any other, so all pure states are equally far from the center. Choose units in which that distance is 1.</p></li>
+    <li><h4>The sphere has no bald patch</h4>
+      <p>Suppose some patch of the unit sphere held no pure states. The state space is everything you can make by mixing pure states, so it would have a flat face there, like a ball with a slice cut off. The rim of that face holds more than one pure state.</p>
+      <p>Now take the yes-or-no measurement that answers yes with certainty exactly on that face. It is a straight-line rule with values between 0 and 1, so A5 says it can be performed. By A3, the states that are certain to answer yes form a one-level system. A one-level system has nothing to tell apart, so it has a single state. The face has many. That is a contradiction, and the patch cannot exist.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg class="fig-svg" viewBox="0 0 460 250" role="img" aria-label="A ball with a slice cut off. The cut leaves a flat face whose rim contains two different pure states, which the axioms forbid.">
+      <path d="M230 51.35 A95 95 0 0 1 230 198.65" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.25" stroke-dasharray="4 4"/>
+      <path d="M230 51.35 A95 95 0 1 0 230 198.65 Z" style="fill:var(--q-wash)" stroke="currentColor" stroke-opacity=".6" stroke-width="1.25"/>
+      <line x1="230" y1="51.35" x2="230" y2="198.65" style="stroke:var(--c)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="170" cy="125" r="3" fill="currentColor"/>
+      <text x="170" y="146" text-anchor="middle" class="svg-cap">center</text>
+      <circle cx="230" cy="51.35" r="5.5" fill="currentColor"/>
+      <circle cx="230" cy="198.65" r="5.5" fill="currentColor"/>
+      <text x="244" y="40">pure state</text>
+      <text x="244" y="226">pure state</text>
+      <line x1="296" y1="112" x2="252" y2="112" stroke="currentColor" stroke-width="1"/>
+      <text x="302" y="108">no pure states</text>
+      <text x="302" y="126">on this patch</text>
+      <line x1="296" y1="176" x2="234" y2="162" stroke="currentColor" stroke-width="1"/>
+      <text x="302" y="181" class="svg-em">flat face</text>
+    </svg>
+    <figcaption>If part of the sphere were missing, the state space would have a flat face. One measurement would then be certain for two different pure states, and A3 allows only one. So the ball is whole.</figcaption>
+  </figure>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The states of a bit fill a solid ball. Pure states are the surface, mixed states are the inside, and the center is total ignorance.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \text{states of a bit} \;=\; \{\, \mathbf r \in \mathbb R^{d} \;:\; |\mathbf r| \le 1 \,\} \]</div>
+  </div>
+  <p>The dimension \(d\) is still unknown. If \(d = 1\), the ball is a segment: the classical bit, which Step 1 ruled out. So \(d \ge 2\).</p>
+
+  <h3>The measurement rule comes with the shape</h3>
+  <p>What do yes-or-no measurements on a ball look like? The stage section says the chance of yes is a straight-line function of the state, and it has to stay between 0 and 1 everywhere on the ball. The sharpest such functions are each fixed by a direction \(\mathbf n\): yes is certain at the point \(\mathbf n\) on the surface and impossible at the opposite point.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The chance of yes is one half, plus half the shadow that the state casts on the measurement direction.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ P(\text{yes}) \;=\; \tfrac12\,\bigl(1 + \mathbf n\cdot\mathbf r\bigr) \]</div>
+  </div>
+  <p>Two things to notice. First, only opposite points can be told apart with certainty, and no three points are all opposite to each other. A ball therefore holds exactly one bit, even though it has infinitely many pure states. That gap between what a system can be and what you can read out of it is the signature of quantum theory. Second, this formula is the Born rule. Step 4 translates it into its familiar form.</p>
+  <div class="aside">
+    <p><b>Why rotations?</b> The symmetries form a group of matrices, and because they map a bounded set onto itself, the group is bounded too. Take the ordinary dot product and average it over the whole group: \(\langle u, v\rangle = \operatorname{avg}_{g}\,(g u)\cdot(g v)\). Every symmetry \(h\) leaves this averaged product unchanged, because averaging over all \(g\) and averaging over all \(g h\) are the same average. In coordinates where the averaged product looks like the ordinary one, every symmetry preserves lengths and angles, which makes it a rotation or a reflection. The center is found the same way: average \(g\,s\) over the group, for any state \(s\).</p>
+  </div>
+</section>
+
+<!-- ================= STEP 3 ================= -->
+<section id="step-3">
+  <p class="eyebrow">Step 3 <span class="uses">uses <span class="chip">A2</span><span class="chip">A3</span><span class="chip">A4</span></span></p>
+  <h2>Counting fixes the dimension</h2>
+  <p>How many numbers does a state need? Let \(K(N)\) be the count for a system with \(N\) levels. It is convenient to include one extra number for the overall normalization, the chance that the system is there at all. For the ball-shaped bit, \(K(2) = d + 1\).</p>
+  <p>A2 turns this count into a tight constraint. Say Alice's system needs \(K_A\) numbers and Bob's needs \(K_B\). A2 says the joint state is fixed by the table that sets each of Alice's measurements against each of Bob's. That table has \(K_A \times K_B\) independent entries, and none can be dropped, because Alice and Bob can prepare their systems independently. Levels multiply as well: two bits can hold four distinguishable messages.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Join two systems and both the number of levels and the count of numbers multiply.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ N_{AB} = N_A\,N_B, \qquad K_{AB} = K_A\,K_B \]</div>
+  </div>
+  <p>A3 says the count depends only on the number of levels, and a system with more levels needs more numbers. So \(K\) is an increasing function with \(K(N_A N_B) = K(N_A)\,K(N_B)\). The only functions like that are powers, \(K(N) = N^{r}\). And because \(K\) counts numbers, \(N^{r}\) has to be a whole number for every \(N\), which forces \(r\) itself to be a whole number. <span class="status shown">shown here</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The bit's ball can only have 1, 3, 7, 15, … dimensions.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ d + 1 = K(2) = 2^{r} \quad\Longrightarrow\quad d = 2^{r} - 1 \]</div>
+  </div>
+
+  <figure class="fig" id="fig-dim">
+    <div class="fig-head">
+      <h3>Which dimensions survive the count?</h3>
+      <p>Choose a dimension for the bit's ball. The count then dictates how many numbers a three-level and a five-level system must have.</p>
+    </div>
+    <div class="ctl">
+      <label for="dim-d">Dimension of the ball</label>
+      <input type="range" id="dim-d" min="1" max="15" value="2">
+      <output id="dim-d-out" for="dim-d">d = 2</output>
+    </div>
+    <dl class="kv">
+      <dt>Shape of the bit's state space</dt><dd id="dim-shape"></dd>
+      <dt>Numbers for one bit, K(2) = d + 1</dt><dd id="dim-k2"></dd>
+      <dt>Exponent r, from 2<sup>r</sup> = K(2)</dt><dd id="dim-r"></dd>
+      <dt>Numbers a three-level system must have, 3<sup>r</sup></dt><dd id="dim-k3"></dd>
+      <dt>Numbers a five-level system must have, 5<sup>r</sup></dt><dd id="dim-k5"></dd>
+    </dl>
+    <p class="verdict" id="dim-verdict"></p>
+  </figure>
+
+  <p>The same count separates quantum theory from its closest relatives. You can write down versions of quantum theory that use only real numbers, or that use quaternions in place of complex numbers. Both are consistent as mathematics. Both fail A2.</p>
+
+  <figure class="fig wide" id="fig-theories">
+    <div class="fig-head">
+      <h3>Who passes local tomography?</h3>
+      <p>Pick the number of levels on each side. A theory passes when the numbers Alice and Bob can gather locally, K<sub>A</sub> × K<sub>B</sub>, equal the numbers the pair really has.</p>
+    </div>
+    <div class="ctl">
+      <label for="th-na">Alice's levels</label>
+      <input type="range" id="th-na" min="2" max="6" value="2">
+      <output id="th-na-out" for="th-na"></output>
+    </div>
+    <div class="ctl">
+      <label for="th-nb">Bob's levels</label>
+      <input type="range" id="th-nb" min="2" max="6" value="2">
+      <output id="th-nb-out" for="th-nb"></output>
+    </div>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Theory</th><th class="num opt">K(N)</th><th class="num opt">K<sub>A</sub></th><th class="num opt">K<sub>B</sub></th><th class="num">K<sub>A</sub> × K<sub>B</sub></th><th class="num">Pair has</th><th>Verdict</th></tr></thead>
+        <tbody id="th-body"></tbody>
+      </table>
+    </div>
+    <figcaption>With real numbers, two bits have one number that no pair of local measurements can reach. It is the correlation of the two Y directions, which exists for the pair even though neither side can measure Y alone. With quaternions the local tables are larger than the pair can hold. Only classical probability and complex quantum theory balance.</figcaption>
+  </figure>
+
+  <p>Three cases are left to sort.</p>
+  <ul class="plain">
+    <li><b>\(d = 1\).</b> Here \(K = N\). This is classical probability. It passes the count and fails A4, as Step 1 showed.</li>
+    <li><b>\(d = 3\).</b> Here \(K = N^{2}\). It passes everything.</li>
+    <li><b>\(d = 7, 15, \dots\)</b> These pass the count and fail for a deeper reason. Take two bits. By A3, the states of the pair that only ever read “00” or “11” must themselves form a ball, with a continuum of pure states between 00 and 11. None of those in-between states can be made by preparing the two bits separately. They are <b>entangled</b>, and by A4 some reversible interaction must be able to create them. Masanes, Müller, Pérez-García and Augusiak proved in 2014 that two ball-shaped bits obeying A2 and A4 can interact in this way only when \(d = 3\). <span class="status cited">cited theorem</span></li>
+  </ul>
+  <p>So the bit's ball has three dimensions. Hardy's original route to the same answer is blunter: among the allowed exponents, take the smallest one that is not classical.</p>
+  <div class="aside">
+    <p><b>Why only 00 and 11 are unentangled.</b> Suppose Alice's bit is in state \(a\) and Bob's is in \(b\), prepared separately, and the pair never reads 01 or 10. The chance of 01 is \(P_a(0)\,P_b(1)\), so one of those two factors is zero. The same holds for \(P_a(1)\,P_b(0)\). Working through the cases leaves only “both certainly 0” and “both certainly 1”.</p>
+    <p><b>Three dimensions, twice.</b> The simplest quantum system has a three-dimensional state space, and physical space has three dimensions. For a spin-½ particle the direction \(\mathbf r\) is a literal direction in the lab. Whether this match is a coincidence is a question that Müller and Masanes have studied, and Step 7 comes back to it.</p>
+  </div>
+</section>
+
+<!-- ================= STEP 4 ================= -->
+<section id="step-4">
+  <p class="eyebrow">Step 4 <span class="uses">uses <span class="chip">A4</span> and the results of Steps 2 and 3</span></p>
+  <h2>The ball is a qubit</h2>
+  <p>A point in a three-dimensional ball has three coordinates, \(\mathbf r = (x, y, z)\). What follows is a change of notation and nothing more. Pack the three numbers into a 2×2 matrix:</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Every point of the ball becomes a 2×2 matrix, built from the identity and one fixed matrix for each of the three directions.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} \rho \;&amp;=\; \tfrac12\,(I + xX + yY + zZ) \\ &amp;=\; \frac12\begin{pmatrix} 1+z &amp; x-iy \\ x+iy &amp; 1-z \end{pmatrix} \end{aligned} \]
+    <div class="tight">\[ X = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\!,\;\; Y = \begin{pmatrix} 0 &amp; -i \\ i &amp; 0 \end{pmatrix}\!,\;\; Z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix} \]</div></div>
+  </div>
+  <p>Why these matrices? A bit needs \(K(2) = 4\) numbers. The 2×2 matrices that equal their own conjugate transpose (the Hermitian ones) form exactly a four-dimensional space, with \(I, X, Y, Z\) as a basis. The number \(i\) enters for a plain reason. Three independent directions need three independent matrices, and real symmetric 2×2 matrices with zero trace supply only two, \(X\) and \(Z\). The third direction needs \(Y\). Complex numbers are the price of the third dimension.</p>
+  <p>The matrix \(\rho\) has trace 1, and its two eigenvalues are \(\tfrac12(1 \pm |\mathbf r|)\). Neither is negative exactly when \(|\mathbf r| \le 1\). So the ball is the set of what textbooks call <b>density matrices</b>, and everything derived so far can be read in either language. <span class="status shown">shown here</span></p>
+  <div class="table-scroll wide">
+    <table class="tbl prose">
+      <thead><tr><th>In the ball</th><th>In matrix language</th></tr></thead>
+      <tbody>
+        <tr><td>A state: a point \(\mathbf r\) with \(|\mathbf r| \le 1\)</td><td>A density matrix \(\rho\): Hermitian, trace 1, no negative eigenvalues</td></tr>
+        <tr><td>A pure state: a point on the surface, at angles \(\theta\) and \(\varphi\)</td><td>\(\rho = |\psi\rangle\langle\psi|\) with \(|\psi\rangle = \cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle\)</td></tr>
+        <tr><td>The two poles, and a surface point between them</td><td>\(|0\rangle\), \(|1\rangle\), and a <b>superposition</b> of the two</td></tr>
+        <tr><td>Opposite points</td><td>Orthogonal vectors</td></tr>
+        <tr><td>Mixing: the straight line between two points</td><td>The weighted sum of two matrices</td></tr>
+        <tr><td>Measuring along \(\mathbf n\): \(P = \tfrac12(1 + \mathbf n\cdot\mathbf r)\)</td><td>The <b>Born rule</b>: \(P = \langle n|\rho|n\rangle = |\langle n|\psi\rangle|^{2}\)</td></tr>
+        <tr><td>A reversible change: a rotation of the ball</td><td>A <b>unitary</b> matrix \(U\): \(\rho \to U\rho\,U^{\dagger}\)</td></tr>
+        <tr><td>Steady rotation: \(\dot{\mathbf r} = \boldsymbol\omega \times \mathbf r\)</td><td>The <b>Schrödinger equation</b>: \(i\hbar\,\tfrac{d}{dt}|\psi\rangle = H|\psi\rangle\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Why probabilities are squared amplitudes</h3>
+  <p>Take a pure state at angle \(\theta\) from the top of the ball and measure along the vertical axis. The ball's rule gives a chance of \(\tfrac12(1 + \cos\theta)\) for the outcome 0. The half-angle identity turns that into \(\cos^{2}\tfrac{\theta}{2}\), the square of the number that multiplies \(|0\rangle\).</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The square in the Born rule is the half-angle formula. An amplitude lives at half the angle of its point on the ball.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ P(0) \;=\; \tfrac12\,(1 + \cos\theta) \;=\; \cos^{2}\tfrac{\theta}{2} \;=\; |\langle 0|\psi\rangle|^{2} \]</div>
+  </div>
+
+  <h3>Why time evolution is the Schrödinger equation</h3>
+  <p>A4 says that change is reversible and gradual. For a bit left alone under constant conditions, the change over a time \(t\) is a rotation \(R(t)\), and waiting for \(t\) and then for \(s\) is the same as waiting for \(t + s\). That second property is not in A1 to A5. It says the laws are the same at every time, which is part of S1 in Part two. The only rotations with that property turn at a steady rate about a fixed axis.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The state swings around a fixed axis at a constant rate. Written with matrices, that sentence is the Schrödinger equation.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \frac{d\mathbf r}{dt} = \boldsymbol\omega \times \mathbf r \quad\Longleftrightarrow\quad i\hbar\,\frac{d}{dt}|\psi\rangle = H\,|\psi\rangle \]
+    \[ H = \frac{\hbar}{2}\,(\omega_x X + \omega_y Y + \omega_z Z) \]</div>
+  </div>
+  <p>The two forms are one equation in two notations. The matrix \(H\) is the Hamiltonian, and its two eigenvalues differ by \(\hbar|\boldsymbol\omega|\). Energy is the rate of rotation, and \(\hbar\) converts between the two units.</p>
+  <p>This is the form of the equation and no more. Which axis and which rate, and so which \(H\), the axioms do not say. That depends on the system. The wave equation for a particle that moves through space needs infinitely many levels and one particular \(H\). It is not derived on this page.</p>
+
+  <figure class="fig wide" id="fig-bloch">
+    <div class="fig-head">
+      <h3>Steer a qubit</h3>
+      <p>Set a state, choose a measurement direction, and read the same facts in both languages. Drag the ball to turn it.</p>
+    </div>
+    <div class="bloch-grid">
+      <div class="bloch-canvas-wrap"><canvas id="bloch" tabindex="0" role="img" aria-label="The Bloch ball. A blue arrow from the center shows the state. A dashed line shows the measurement direction. Use the arrow keys to turn the view."></canvas></div>
+      <div class="stack">
+        <fieldset>
+          <legend>State r</legend>
+          <div class="ctl"><label for="b-th">Angle from the top, θ</label><input type="range" id="b-th" min="0" max="180" value="60"><output id="b-th-out" for="b-th"></output></div>
+          <div class="ctl"><label for="b-ph">Angle around, φ</label><input type="range" id="b-ph" min="0" max="360" value="40"><output id="b-ph-out" for="b-ph"></output></div>
+          <div class="ctl"><label for="b-r">Purity, |r|</label><input type="range" id="b-r" min="0" max="100" value="100"><output id="b-r-out" for="b-r"></output></div>
+        </fieldset>
+        <fieldset>
+          <legend>Measurement direction n</legend>
+          <div class="btn-row"><span class="lbl">Along</span>
+            <button class="btn" type="button" data-maxis="x">x</button>
+            <button class="btn" type="button" data-maxis="y">y</button>
+            <button class="btn" type="button" data-maxis="z">z</button>
+          </div>
+          <div class="ctl"><label for="b-mth">Angle from the top</label><input type="range" id="b-mth" min="0" max="180" value="0"><output id="b-mth-out" for="b-mth"></output></div>
+          <div class="ctl"><label for="b-mph">Angle around</label><input type="range" id="b-mph" min="0" max="360" value="0"><output id="b-mph-out" for="b-mph"></output></div>
+        </fieldset>
+        <fieldset>
+          <legend>Let time run</legend>
+          <div class="btn-row"><span class="lbl">Turn about</span>
+            <button class="btn" type="button" data-haxis="x">x</button>
+            <button class="btn" type="button" data-haxis="y">y</button>
+            <button class="btn" type="button" data-haxis="z">z</button>
+          </div>
+          <div class="btn-row"><button class="btn" id="b-play" type="button" aria-pressed="false">Play</button></div>
+        </fieldset>
+      </div>
+      <div class="stack">
+        <div class="stack" style="gap:.4rem"><h4>In the ball</h4><p class="num" id="b-vec"></p></div>
+        <div class="stack" style="gap:.4rem"><h4>As a matrix</h4>
+          <div class="read-line"><span class="num">ρ =</span>
+            <div class="matrix" role="img" aria-label="density matrix"><span id="r00"></span><span id="r01"></span><span id="r10"></span><span id="r11"></span></div>
+          </div>
+        </div>
+        <div class="stack" style="gap:.4rem"><h4>As a vector</h4><p class="psi" id="b-psi"></p></div>
+        <div class="stack" style="gap:.6rem"><h4>Chance of yes along n</h4>
+          <div class="meter-list">
+            <span>Predicted</span><div class="meter"><i id="b-pred"></i></div><span class="v" id="b-pred-out"></span>
+            <span>Observed</span><div class="meter"><i id="b-obs"></i></div><span class="v" id="b-obs-out"></span>
+          </div>
+          <div class="btn-row"><button class="btn" id="b-measure" type="button">Measure 200 fresh copies</button></div>
+          <p id="b-obs-msg" style="color:var(--muted)"></p>
+        </div>
+      </div>
+    </div>
+    <figcaption>The blue arrow is the state. The dashed line is the measurement direction, with a filled dot at its yes end. The small mark on the dashed line is the shadow of the state, and its position along the line is the chance of yes. Press Play and the arrow circles the chosen axis at a steady rate, which is the Schrödinger equation at work. Measure along the rotation axis and the chance never changes. Measure along another axis and it oscillates.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= STEP 5 ================= -->
+<section id="step-5">
+  <p class="eyebrow">Step 5 <span class="uses">uses <span class="chip">A2</span><span class="chip">A3</span><span class="chip">A4</span></span></p>
+  <h2>Two bits, and entanglement</h2>
+  <p>Step 3 gave the count for a pair of bits: \(K(4) = 16\), or 15 numbers once normalization is fixed. A2 says where those 15 live. Alice's bit alone accounts for three, her point in the ball. Bob's accounts for three more. The other nine are correlations: for each of Alice's three axes and each of Bob's, the average of the product of their two results.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>A pair of bits is described by Alice's three numbers, Bob's three numbers, and nine numbers that belong to neither of them alone.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ 15 \;=\; \underbrace{3}_{\text{Alice}} + \underbrace{3}_{\text{Bob}} + \underbrace{9}_{\text{correlations}} \]
+    \[ \rho_{AB} = \frac14 \sum_{i,j\,\in\,\{I,X,Y,Z\}} \langle \sigma_i \otimes \sigma_j \rangle \;\sigma_i \otimes \sigma_j \]</div>
+  </div>
+  <p>Step 3 also showed that the pair must have pure states that are not “a pure state for Alice and a pure state for Bob”. Those are the entangled states. In an entangled pure state the pair as a whole is known as well as anything can be known, while each bit on its own looks mixed. The nine correlation numbers carry what the six local numbers lack.</p>
+  <p>The complete structure follows from here. De la Torre, Masanes, Short and Müller showed in 2012 that two three-dimensional ball bits, joined under A2 and able to interact continuously and reversibly, have exactly the 4×4 density matrices as their states and the unitary matrices as their reversible changes. A3 then carries the result to any number of levels. <span class="status cited">cited theorem</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>States are density matrices. Reversible changes are unitary matrices. Probabilities come from the trace rule. Systems combine by the tensor product.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\rho \ge 0,\;\; \operatorname{tr}\rho = 1 &amp;\qquad &amp;\rho \to U\rho\,U^{\dagger} \\ &amp;P(E) = \operatorname{tr}(\rho\,E) &amp;\qquad &amp;\mathcal H_{AB} = \mathcal H_A \otimes \mathcal H_B \end{aligned} \]</div>
+  </div>
+  <p>That is the whole of finite-dimensional quantum theory.</p>
+
+  <figure class="fig wide" id="fig-pair">
+    <div class="fig-head">
+      <h3>Dial up entanglement</h3>
+      <p>The grid shows all 16 numbers of a two-bit state. Each one is something Alice and Bob can measure with local devices and a phone call.</p>
+    </div>
+    <div class="pair-grid">
+      <div class="stack">
+        <div class="btn-row" role="group" aria-label="Choose a state of the pair">
+          <button class="btn" type="button" data-pair="0">Product</button>
+          <button class="btn" type="button" data-pair="22">Partly entangled</button>
+          <button class="btn" type="button" data-pair="45">Fully entangled</button>
+          <button class="btn" type="button" data-pair="mix">Matching coins</button>
+        </div>
+        <div class="ctl"><label for="p-a">Entangling angle α</label><input type="range" id="p-a" min="0" max="45" value="22"><output id="p-a-out" for="p-a"></output></div>
+        <p class="psi" id="p-state"></p>
+        <dl class="kv"><dt>Purity of Alice's bit on its own</dt><dd id="p-pur"></dd></dl>
+        <p id="p-pur-msg" style="color:var(--muted)"></p>
+      </div>
+      <div class="heat-wrap">
+        <span class="heat-axis">Columns: what Bob measures. Rows: what Alice measures.</span>
+        <div class="heat" id="heat" role="group" aria-label="The sixteen averages of a two-bit state"></div>
+        <p class="heat-tip" id="heat-tip"></p>
+      </div>
+      <div class="stack">
+        <h4>Best score in the CHSH game</h4>
+        <div>
+          <div class="meter-top"><span style="right:29.29%;padding-right:.4rem">limit for pre-set answers</span></div>
+          <div class="meter"><i id="chsh-fill"></i><b class="ref" style="left:70.71%"></b></div>
+          <div class="meter-scale"><span style="left:0;top:.5rem">0</span><span style="left:70.71%;top:.5rem;transform:translateX(-50%)">2</span><span style="right:0;top:.5rem">2.83</span></div>
+        </div>
+        <p class="num" id="chsh-out" style="margin-top:.4rem"></p>
+        <p id="chsh-msg" style="color:var(--muted)"></p>
+      </div>
+    </div>
+    <figcaption>Blue cells are positive averages, orange cells are negative, and grey is zero. The top row is Bob's bit alone (3 numbers), the left column is Alice's alone (3), and the inner block holds the correlations (9). As α grows, the local numbers fade and the correlations take over. “Matching coins” is a classical mixture of 00 and 11: it agrees along z as well as the fully entangled state does, but its x and y correlations are missing.</figcaption>
+  </figure>
+  <p>The CHSH game is a test for correlations of this kind. Alice and Bob each choose between two measurement directions, many times over, and combine their four correlation averages into one score \(S\). If each bit carried pre-set answers to every question, \(S\) could never exceed 2. That is Bell's theorem. An entangled state can reach \(2\sqrt{1 + \sin^{2}2\alpha}\), which climbs to \(2\sqrt2 \approx 2.83\). Experiments have confirmed the higher value many times.</p>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section id="derived">
+  <p class="eyebrow">End of part one</p>
+  <h2>What came out</h2>
+  <p>Every rule that a first quantum course asks you to accept has now appeared as a consequence.</p>
+  <div class="table-scroll wide">
+    <table class="tbl prose">
+      <thead><tr><th>Textbook postulate</th><th>Where it came from</th></tr></thead>
+      <tbody>
+        <tr><td>States are vectors in a complex Hilbert space, or more generally density matrices</td><td>The ball (Steps 1 and 2, from A1, A3, A4, A5), its three dimensions (Step 3, from A2 and A3), and a change of notation (Step 4)</td></tr>
+        <tr><td>Superposition</td><td>The continuum of pure states that A4 demands (Step 1)</td></tr>
+        <tr><td>The Born rule</td><td>Probabilities are straight-line functions of the state (the stage), applied to a ball (Step 2)</td></tr>
+        <tr><td>Unitary evolution and the Schrödinger equation</td><td>A4, with the same laws at every time, which is part of S1 (Step 4)</td></tr>
+        <tr><td>Composite systems use the tensor product</td><td>A2 (Steps 3 and 5)</td></tr>
+        <tr><td>Entanglement</td><td>A3 applied to a pair of bits (Step 3), then counted (Step 5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What this page did not prove</h3>
+  <ul class="plain">
+    <li>The steps that were shown have since been checked by a proof-checking program. <a href="#checked">Checked by machine</a> lists what it confirmed and what it took as given.</li>
+    <li>Two results were cited and not shown: that only three-dimensional balls can interact, and that two bits extend to any number of levels. The proofs are in the papers under Sources.</li>
+    <li>Everything here has a finite number of levels. Position and momentum need infinitely many, which is reached as a limit.</li>
+    <li>The axioms give a framework and no particular physics. They do not say what the Hamiltonian of a hydrogen atom is. Part two takes that up.</li>
+    <li>The rule for updating a state after a measurement was left out.</li>
+    <li>The axioms are silent about what a quantum state <i>is</i>. They predict what you will see and say nothing about what lies behind it, so the arguments over interpretation stay open.</li>
+    <li>Other axiom lists lead to the same place. Chiribella, D'Ariano and Perinotti replace A4 and A5 with one principle: every mixed state is one part of a pure state of something larger.</li>
+  </ul>
+</section>
+
+<!-- ================= PART TWO ================= -->
+<section id="everything" class="part">
+  <p class="eyebrow">Part two</p>
+  <h2>From quantum theory to everything</h2>
+  <p class="lede">Part one produced a framework: states, reversible change and probabilities. It says nothing about space, time, particles or forces. Part two adds four statements about space and time and follows the logic as far as it will go. It goes a long way: to particles, to the forces, to Einstein's gravity, and to one formula that accounts for every experiment done so far.</p>
+  <div class="callout warn">
+    <p><b>Where this part stands.</b> A theory of everything has two jobs. The first is to account for everything that has been measured. The second is to keep working at every scale, with nothing put in by hand. Nine plain axioms and a short list of ingredients do the first job. That is established physics, though it is rarely laid out as a single derivation. The second job is the rest of the mission: prove the area bound, prove a holographic theory of gravity, and prove the version that describes a universe like ours. What is proved is marked. What is still a conjecture is marked too.</p>
+    <p>Claims in this part are marked <span class="status shown">shown here</span>, <span class="status cited">cited result</span> or <span class="status open">conjecture</span>. The arrangement into nine axioms and six steps is this page's own. The results it strings together belong to the people listed under Sources.</p>
+  </div>
+
+  <h3>Four more axioms</h3>
+  <p>The five axioms of Part one never say where or when. These four do. They take for granted that space has three dimensions and time has one, a point that Step 7 comes back to.</p>
+  <ol class="axioms wide">
+    <li><span class="ax-id">S1</span>
+      <div class="ax-main"><h4>Relativity</h4><p>The laws are the same in every place, at every time, in every direction, and for every observer who moves at a steady velocity.</p></div>
+      <p class="ax-read">A sealed lab that coasts through space cannot tell where it is, when it is, which way it faces or how fast it is going.</p></li>
+    <li><span class="ax-id">S2</span>
+      <div class="ax-main"><h4>Locality</h4><p>Influences travel at a finite speed. Nothing done here can change the odds of anything there before a signal could arrive, and experiments far apart do not disturb each other.</p></div>
+      <p class="ax-read">What happens in your lab stays in your lab until the news gets out.</p></li>
+    <li><span class="ax-id">S3</span>
+      <div class="ax-main"><h4>Stability</h4><p>There is a state of lowest energy, which is empty space. Nothing can drop below it.</p></div>
+      <p class="ax-read">The world has a floor. Without one, empty space would fall apart.</p></li>
+    <li><span class="ax-id">S4</span>
+      <div class="ax-main"><h4>Gravity</h4><p>One force has unlimited range, and its source is energy in every form: mass, motion and light alike.</p></div>
+      <p class="ax-read">Anything that has energy pulls on everything else. This is the only axiom on the list that names a force.</p></li>
+  </ol>
+  <p>With A1 to A5 that makes nine. Six more steps follow, numbered on from Part one. Step 6 gets relativity. Step 7 gets particles. Step 8 gets fields, antimatter and the exclusion principle. Step 9 gets the possible forces, with Einstein's gravity among them. Step 10 fixes the electric charges. Step 11 collects everything into one formula.</p>
+</section>
+
+<!-- ================= STEP 6 ================= -->
+<section id="step-6">
+  <p class="eyebrow">Step 6 <span class="uses">uses <span class="chip">S1</span><span class="chip">S2</span></span></p>
+  <h2>A top speed that everyone agrees on</h2>
+  <p>Take two observers, one coasting past the other at speed \(v\). S1 says neither of them is special. What rule converts the place and time \((x, t)\) that one assigns to an event into the \((x', t')\) of the other?</p>
+  <p>S1 leaves little freedom. The rule has to be a straight-line one, because no place and no moment is special. Undoing it has to be the same rule with \(v\) reversed, because neither observer is special. And two conversions in a row have to make a third of the same kind. Work through the algebra and a single undetermined constant is left, called \(K\) here. <span class="status cited">cited result</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Symmetry fixes how moving observers compare notes, up to one constant.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} x' &amp;= \gamma\,(x - vt), \qquad t' = \gamma\,(t - K v x), \\ \gamma &amp;= \frac{1}{\sqrt{1 - K v^{2}}} \end{aligned} \]</div>
+  </div>
+  <p>The constant could be negative, zero or positive. S2 decides.</p>
+  <ul class="plain">
+    <li><b>\(K &lt; 0\).</b> The rule is then an ordinary rotation that mixes space with time. Turn far enough and the future becomes the past, so cause and effect cannot be told apart. S2 needs “before” to mean something.</li>
+    <li><b>\(K = 0\).</b> This is Newton's world. Everyone shares one time and speeds simply add, so no speed limit can look the same to every observer. S2 says a limit exists, and S1 says all observers must agree on it.</li>
+    <li><b>\(K &gt; 0\).</b> Write \(K = 1/c^{2}\). Then \(c\) is a speed that every observer measures to be the same, and no amount of boosting gets past it.</li>
+  </ul>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>There is one top speed, the same for every observer. Speeds no longer simply add, and energy, momentum and mass are tied together.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ w = \frac{u + v}{1 + uv/c^{2}}, \qquad E^{2} = (pc)^{2} + (mc^{2})^{2} \]</div>
+  </div>
+  <p>This is Einstein's special relativity, reached without mentioning light. <span class="status shown">shown here, in outline</span> The first formula gives the speed \(w\) you get by adding speeds \(u\) and \(v\), and it never exceeds \(c\). The second holds for anything with energy \(E\), momentum \(p\) and mass \(m\). At rest it reads \(E = mc^{2}\).</p>
+  <p>The value of \(c\) is 299,792,458 meters per second. That number only records how the meter and the second were chosen. The axioms cannot predict it and do not need to.</p>
+</section>
+
+<!-- ================= STEP 7 ================= -->
+<section id="step-7">
+  <p class="eyebrow">Step 7 <span class="uses">uses <span class="chip">A1 to A5</span><span class="chip">S1</span><span class="chip">S3</span></span></p>
+  <h2>What a particle is</h2>
+  <p>Part one ended with states and reversible changes. Step 6 adds that shifting the lab, turning it or setting it moving changes no probability. In Part one's language, anything that leaves every probability alone acts on the states as a reversible change, a unitary matrix.</p>
+  <p>So every physical system comes with a family of unitary matrices, one for each shift, turn and boost, and they have to combine in the same way that the shifts, turns and boosts do. Ask for the simplest systems of this kind, the ones that cannot be split into parts that transform separately. In 1939 Eugene Wigner found all of them. <span class="status cited">cited theorem</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The simplest things that the symmetries of spacetime can act on are labelled by two numbers, a mass and a spin. As far as spacetime is concerned there is nothing else to say about them.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ m \ge 0, \qquad s \in \left\{0,\ \tfrac12,\ 1,\ \tfrac32,\ 2,\ \dots\right\} \]</div>
+  </div>
+  <p>That is what a particle is. Its mass says how its energy and momentum are tied together, through the formula of Step 6. Its spin says how its state responds when the lab is turned. A particle with mass and spin \(s\) has \(2s + 1\) spin states. A particle with no mass has at most two, however large its spin: the spin points along the motion or against it. Step 9 depends on that fact.</p>
+  <p>The half-steps in the list come straight from Part one. Turning the Bloch arrow of Step 4 through a full circle multiplies \(|\psi\rangle\) by \(-1\), which changes no probability. So quantum theory allows objects that need two full turns to come back to where they started. A spin-½ particle at rest is exactly the qubit of Step 4, and its Bloch arrow points along a direction in real space.</p>
+  <div class="aside">
+    <p><b>The strange entries.</b> Wigner's list has two more kinds of entry: particles that outrun light, and massless particles with infinitely many spin states. S3 rules out the first, because boosting such a particle can lower its energy without limit. The second has never been seen.</p>
+    <p><b>Three dimensions, again.</b> Step 3 found that the qubit's state space has three dimensions, and space has three as well. Markus Müller and Lluís Masanes proved in 2013 that the match is forced under one assumption. If direction in space is carried by the smallest possible systems, and those systems interact continuously and reversibly, then space has three dimensions and the systems are qubits. Max Tegmark has collected other reasons why three and one is special: with more dimensions of space neither atoms nor orbits are stable, and with more dimensions of time the future cannot be predicted from the present. These are arguments, and this page still counts the dimensions as an input.</p>
+  </div>
+</section>
+
+<!-- ================= STEP 8 ================= -->
+<section id="step-8">
+  <p class="eyebrow">Step 8 <span class="uses">uses <span class="chip">A1 to A5</span><span class="chip">S1</span><span class="chip">S2</span><span class="chip">S3</span></span></p>
+  <h2>Fields, antimatter and exclusion</h2>
+  <p>Now let particles interact, and hold on to S2: an experiment here must not change the odds of an experiment far away. Meeting that demand together with relativity and quantum theory is hard. Every theory known to manage it looks, at the energies experiments can reach, like a theory of <b>quantum fields</b>. A field attaches measurements to every point of space and time, arranged so that measurements at two points too far apart for a signal to connect never interfere. Particles are the ripples of fields, and they come in whole numbers. <span class="status cited">cited result</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>If no signal can pass between two measurements, the order in which they are made cannot matter.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;[\,\mathcal O(x),\ \mathcal O(y)\,] = 0 \\ &amp;\text{whenever } |\mathbf x - \mathbf y| &gt; c\,|t_x - t_y| \end{aligned} \]</div>
+  </div>
+  <p>Three consequences are theorems, and each has been confirmed. <span class="status cited">cited theorem</span></p>
+  <ul class="plain">
+    <li><b>Antimatter.</b> Every particle that carries a charge has a partner with the same mass and the opposite charge. Without the partner, measurements far apart would interfere. Paul Dirac predicted the anti-electron on these grounds, and it was found in 1932.</li>
+    <li><b>Identical particles.</b> All electrons are ripples of one field. That is why any two of them are exactly alike, and not just similar.</li>
+    <li><b>Exclusion.</b> Swap two identical particles. If their spin is a whole number the state is unchanged. If it is a half-whole number the state changes sign. A state that must equal minus itself is zero, so two identical spin-½ particles can never share a state. This is the exclusion principle. It is why atoms have shells, why chemistry exists and why matter takes up room. The proof needs S3.</li>
+  </ul>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Swapping two identical particles multiplies the state by plus one for whole-number spin and by minus one for half-whole spin.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\psi(\dots, a, \dots, b, \dots) \\ &amp;\quad = (-1)^{2s}\;\psi(\dots, b, \dots, a, \dots) \end{aligned} \]</div>
+  </div>
+  <div class="aside">
+    <p><b>How firm is this step?</b> The three consequences are rigorous theorems about quantum fields. The claim that fields are the only way to combine Part one with S1 and S2 is an argument due to Steven Weinberg. Physicists have accepted it for decades, but it has not been proved to a mathematician's standard. String theory, the best-known attempt to go beyond fields, still reduces to fields at the energies experiments can reach.</p>
+  </div>
+</section>
+
+<!-- ================= STEP 9 ================= -->
+<section id="step-9">
+  <p class="eyebrow">Step 9 <span class="uses">uses <span class="chip">A1 to A5</span><span class="chip">S1</span><span class="chip">S2</span><span class="chip">S3</span><span class="chip">S4</span></span></p>
+  <h2>The short menu of forces</h2>
+  <p>Two particles feel a force when they pass a third particle back and forth. That third particle is the force's <b>carrier</b>. A carrier of mass \(m\) reaches only a distance of about \(\hbar/mc\) before the force dies away. A force with unlimited range needs a carrier with no mass at all.</p>
+  <p>Massless carriers are delicate. Step 7 said that a massless particle has two spin states, where a massive particle of spin 1 has three and one of spin 2 has five. The field that describes the carrier still has the extra components, and the theory agrees with Step 6 only if the extras drop out of every probability. In 1964 Steven Weinberg worked out what that takes, one spin at a time. <span class="status cited">cited theorem</span></p>
+  <ol class="axioms nature wide">
+    <li><span class="ax-id">0</span>
+      <div class="ax-main"><h4>Spin 0: no protection</h4><p>Nothing special is required. But nothing holds the carrier's mass at zero either, and quantum effects generally give it one.</p></div>
+      <p class="ax-read">No long-range force of this kind is known. The Higgs particle has spin 0 and is heavy, so its reach is tiny.</p></li>
+    <li><span class="ax-id">1</span>
+      <div class="ax-main"><h4>Spin 1: a conserved charge</h4><p>The carrier must couple to a quantity that is conserved exactly, a charge. If the carriers carry charge themselves, their charges must fit together as a symmetry group. Like charges repel.</p></div>
+      <p class="ax-read">Electromagnetism, with Maxwell's equations. The strong and weak forces, with the Yang-Mills equations that generalize them.</p></li>
+    <li><span class="ax-id">2</span>
+      <div class="ax-main"><h4>Spin 2: energy, equally for all</h4><p>The carrier must couple to energy and momentum, and to every particle with exactly the same strength. Everything attracts everything.</p></div>
+      <p class="ax-read">Gravity.</p></li>
+    <li><span class="ax-id">3+</span>
+      <div class="ax-main"><h4>Spin 3 and up: nothing</h4><p>The requirements cannot all be met. Such a carrier cannot produce a long-range force.</p></div>
+      <p class="ax-read">None seen.</p></li>
+  </ol>
+  <p>Half-whole spins are missing from the menu for a reason from Step 8. A force between large bodies builds up when many carriers pile into the same state, and exclusion forbids that.</p>
+  <p>Now use S4. It says one force has unlimited range and takes energy in every form as its source. On the menu that can only be spin 2. A spin-1 carrier cannot act on light at all: light is its own antiparticle, and by Step 8 that forces its charge to be zero. A spin-0 carrier can respond to only one combination, energy density minus three times pressure, and for light that combination is exactly zero.</p>
+  <p>So gravity's carrier has spin 2, and the menu's requirement becomes a law of nature.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Every particle responds to gravity with exactly the same strength, whatever it is made of. All things fall alike.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\textstyle\sum_n \kappa_n\,p_n^{\mu} \ \text{ is conserved in every collision} \\ &amp;\Longrightarrow\quad \kappa_n = \kappa \ \text{ for every particle } n \end{aligned} \]</div>
+  </div>
+  <p>Here \(p_n^{\mu}\) is the energy and momentum of particle \(n\), and \(\kappa_n\) is the strength with which it couples to the carrier. The extra components cancel only if the sum is conserved in every collision. The only sum of that kind that nature conserves is total energy and momentum, with every particle weighted equally. So the couplings are all equal.</p>
+  <p>This is the <b>equivalence principle</b>, the assumption Einstein started from. Here it is a consequence. The MICROSCOPE satellite tested it in orbit with titanium and platinum and found no difference in how they fall, to about one part in \(10^{15}\).</p>
+  <p>One more turn of the same argument finishes the job. The carrier has energy, so by its own rule it must act as a source for itself. Following that requirement through, order by order, leads to a single answer at long distances. The carrier's field merges with flat spacetime into one object, the metric \(g_{\mu\nu}\), which every particle and every field experiences as the geometry of space and time. The equation it obeys is Einstein's. <span class="status cited">cited result</span></p>
+  <div class="say classical">
+    <span class="say-k">In words</span>
+    <p>The curvature of spacetime, on the left, equals the density and flow of energy and momentum, on the right.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ R_{\mu\nu} - \tfrac12\,R\,g_{\mu\nu} + \Lambda\,g_{\mu\nu} \;=\; \frac{8\pi G}{c^{4}}\;T_{\mu\nu} \]</div>
+  </div>
+  <p>Here \(g_{\mu\nu}\) is the metric, the rule for distances and times. \(R_{\mu\nu}\) and \(R\) measure its curvature. \(T_{\mu\nu}\) holds the energy and momentum of matter. \(G\) is Newton's constant, the one strength that every particle shares. \(\Lambda\) is the cosmological constant, a number the argument allows and does not fix.</p>
+  <p>Two more facts come along. Energy is never negative, by S3, so gravity always attracts, where a spin-1 force makes like charges repel. And gravity's ripples have to travel at exactly the top speed \(c\). In 2017 gravitational waves and light from the same pair of colliding neutron stars reached Earth within two seconds of each other, after a journey of 130 million years. That pins the two speeds together to about one part in \(10^{15}\).</p>
+
+  <h3>General relativity's own axioms, revisited</h3>
+  <p>General relativity is usually built on four principles of its own. Set beside the nine axioms, none of the four is needed as a separate assumption.</p>
+  <ol class="axioms now wide">
+    <li><span class="ax-id">G1</span>
+      <div class="ax-main"><h4>Light cones</h4><p>There is a top speed for signals, \(c\), and every observer measures the same value for it.</p></div>
+      <p class="ax-read">Step 6, from S1 and S2. In curved spacetime the metric says which way the cones point.</p></li>
+    <li><span class="ax-id">G2</span>
+      <div class="ax-main"><h4>Equivalence</h4><p>Inside a small, freely falling lab, no experiment can detect gravity.</p></div>
+      <p class="ax-read">A theorem. It is the equal coupling derived above.</p></li>
+    <li><span class="ax-id">G3</span>
+      <div class="ax-main"><h4>No background</h4><p>There is no fixed stage. The geometry of space and time is a physical thing that matter can bend, and the laws look the same in every coordinate system.</p></div>
+      <p class="ax-read">It emerges. The flat spacetime used to set up the argument leaves no trace in the final equations. Only the metric appears.</p></li>
+    <li><span class="ax-id">G4</span>
+      <div class="ax-main"><h4>Simplest response</h4><p>The equation that ties geometry to matter uses nothing beyond second derivatives of the geometry, and it conserves energy and momentum at every point.</p></div>
+      <p class="ax-read">A theorem at long distances. David Lovelock proved in 1971 that in four dimensions only one equation fits.</p></li>
+  </ol>
+  <p>So the two lists combine into something smaller than their sum. Quantum theory and special relativity leave room for exactly one theory of a long-range force whose source is energy, and that theory is general relativity. Gravity's four axioms shrink to one, S4.</p>
+  <div class="aside">
+    <p><b>The fine print.</b> The argument treats gravity as a ripple on flat spacetime and builds up from there. It delivers every equation of general relativity. It does not, by itself, say what happens where spacetime is too violently curved for any flat starting point, as it is inside a black hole or at the beginning of the universe. That gap returns in the section on the edge.</p>
+  </div>
+</section>
+
+<!-- ================= THE CAST ================= -->
+<section id="cast">
+  <p class="eyebrow">Read off from nature</p>
+  <h2>The cast</h2>
+  <p>The nine axioms set the rules. They do not say which particles exist. That list comes from experiment, and it is short.</p>
+  <div class="table-scroll wide">
+    <table class="tbl prose">
+      <thead><tr><th class="num">Spin</th><th>Who</th><th>What they do</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1/2</td><td><b>Matter.</b> Three families. Each has an up-type quark, a down-type quark, an electron-type particle and a neutrino. Every quark comes in three versions, called colours.</td><td>Everything is made of these. Ordinary matter uses only the first family: up quarks, down quarks and electrons.</td></tr>
+        <tr><td class="num">1</td><td><b>Carriers.</b> The photon. The W<sup>+</sup>, W<sup>−</sup> and Z. Eight gluons.</td><td>The electromagnetic force, the weak force, and the strong force, which acts on colour.</td></tr>
+        <tr><td class="num">2</td><td><b>Carrier.</b> The graviton. Its waves were first detected in 2015. Single gravitons are far beyond any detector.</td><td>Gravity, by Step 9.</td></tr>
+        <tr><td class="num">0</td><td><b>The Higgs particle.</b></td><td>Gives mass to the W, the Z and the matter particles.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>One more fact belongs to the cast. The weak force is lopsided. It acts only on particles whose spin is left-handed relative to their motion, and it ignores the right-handed ones.</p>
+  <p>Why this cast and no other is unknown. But the rules constrain it more than one might guess, as the next step shows.</p>
+</section>
+
+<!-- ================= STEP 10 ================= -->
+<section id="step-10">
+  <p class="eyebrow">Step 10 <span class="uses">uses <span class="chip">A1 to A5</span><span class="chip">S4</span><span class="chip">the cast</span></span></p>
+  <h2>The charges are forced</h2>
+  <p>Step 9 said that a spin-1 carrier is consistent only if its charge is conserved exactly. Quantum theory sets a trap here. When a force treats left-handed and right-handed particles differently, as the weak force does, a conservation law that holds on paper can fail once quantum effects are counted. The failure is called an <b>anomaly</b>. If it strikes a charge that a carrier depends on, the extra components of Step 9 leak into the predictions, and probabilities stop adding up to one. Part one is violated.</p>
+  <p>The size of each leak is a plain sum over the particles of a family, built from their charges. The theory is consistent only if every such sum is zero. <span class="status cited">cited result</span></p>
+  <p>Take the first family and ask what electric charges its members could have. Two facts cut the unknowns down to two.</p>
+  <ul class="plain">
+    <li>The weak force turns an up quark into a down quark, and a neutrino into an electron, by handing off a W particle. So the two charges in each pair differ by exactly the W's charge. Use that as the unit of charge.</li>
+    <li>The left-handed and right-handed versions of a particle must carry the same electric charge, or its mass would break the conservation of charge.</li>
+  </ul>
+  <p>Everything then follows from two numbers, the up quark's charge \(q_u\) and the electron's charge \(q_e\). The down quark has \(q_d = q_u - 1\) and the neutrino has \(q_\nu = q_e + 1\).</p>
+  <p>Three sums have to vanish. One protects the weak force. One protects gravity, because the leak can also run into the spin-2 carrier. The third involves the charges cubed. With the two facts above, the first sum is exactly twice the charge of a hydrogen atom, and the second is exactly the charge of the neutrino. <span class="status shown">shown here</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The books balance only if a proton's charge cancels an electron's exactly and the neutrino has no charge at all. That fixes every charge in the family.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\underbrace{2q_u + q_d}_{\text{proton}} \;+\; q_e = 0, \qquad q_\nu = 0 \\ &amp;\Longrightarrow\quad q_u = \tfrac23, \quad q_d = -\tfrac13, \quad q_e = -1 \end{aligned} \]</div>
+  </div>
+  <p>These are the measured charges. Nobody put them in. The third sum then vanishes as well, a check that the family did not have to pass.</p>
+  <p>The prediction is sharp, so it can be tested hard. If the charge of a hydrogen atom differed from zero by even one part in \(10^{18}\) of an electron's charge, the electric repulsion between two lumps of ordinary matter would beat their gravity, and stars could not hold together. A 2011 experiment went further. It applied an oscillating electric field to a gas and listened for the sound that slightly charged molecules would make. It found none, which puts the sum of the proton's and the electron's charges at zero to within one part in \(10^{21}\), and the neutron's charge too.</p>
+
+  <figure class="fig wide" id="fig-charge">
+    <div class="fig-head">
+      <h3>Choose the charges yourself</h3>
+      <p>Set the electric charge of the up quark and of the electron, with the sliders or by clicking the chart. The other charges follow. The family is consistent only where every sum in the table is zero.</p>
+    </div>
+    <div class="btn-row" role="group" aria-label="Jump to a set of charges"><span class="lbl">Jump to</span>
+      <button class="btn" type="button" data-charge="8,-12">Our world</button>
+      <button class="btn" type="button" data-charge="12,-12">Whole-number quarks</button>
+      <button class="btn" type="button" data-charge="12,-24">Neutral atoms, charged neutrino</button>
+    </div>
+    <div class="charge-grid">
+      <div class="chart-wrap" id="charge-chart">
+        <svg id="charge-svg" role="img" aria-label="Chart of the electron's charge against the up quark's charge. A blue line marks the choices for which a hydrogen atom is neutral, and an orange line marks the choices for which the neutrino is neutral. The two lines cross at a single point: up quark plus two thirds, electron minus one."></svg>
+        <div class="tip" id="charge-tip" hidden></div>
+      </div>
+      <div class="stack">
+        <div class="ctl">
+          <label for="ch-u">Up quark's charge</label>
+          <input type="range" id="ch-u" min="0" max="16" step="1" value="8">
+          <output id="ch-u-out" for="ch-u">+2/3</output>
+        </div>
+        <div class="ctl">
+          <label for="ch-e">Electron's charge</label>
+          <input type="range" id="ch-e" min="-24" max="0" step="1" value="-12">
+          <output id="ch-e-out" for="ch-e">−1</output>
+        </div>
+        <div class="btn-row"><button class="btn" type="button" id="ch-nur" aria-pressed="false">Add a right-handed neutrino</button></div>
+        <dl class="kv">
+          <dt>Up quark</dt><dd id="ch-qu">+2/3</dd>
+          <dt>Down quark</dt><dd id="ch-qd">−1/3</dd>
+          <dt>Electron</dt><dd id="ch-qe">−1</dd>
+          <dt>Neutrino</dt><dd id="ch-qn">0</dd>
+          <dt>Proton: two up, one down</dt><dd id="ch-qp">+1</dd>
+          <dt>Neutron: one up, two down</dt><dd id="ch-qneu">0</dd>
+          <dt>Hydrogen atom: proton and electron</dt><dd id="ch-qh">0</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Sum</th><th class="opt">What is added up</th><th class="num">Value</th><th>Must be zero</th></tr></thead>
+        <tbody>
+          <tr><td>Weak</td><td class="opt">The charges of all left-handed particles, with each quark counted three times for its colours. Equals twice the charge of a hydrogen atom.</td><td class="num" id="ch-s1">0</td><td id="ch-r1"><span class="status shown">Balanced</span></td></tr>
+          <tr><td>Gravity</td><td class="opt">Left-handed charges minus right-handed charges. Equals the charge of the neutrino.</td><td class="num" id="ch-s2">0</td><td id="ch-r2"><span class="status shown">Balanced</span></td></tr>
+          <tr><td>Cubic</td><td class="opt">Left minus right again, with every charge cubed. Left-handed partners each use the average charge of their pair.</td><td class="num" id="ch-s3">0</td><td id="ch-r3"><span class="status shown">Balanced</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="verdict" id="ch-verdict"><span class="tag ok">Consistent</span>Every sum is zero. These are the charges measured in our world, and no other choice on the chart balances.</p>
+    <figcaption>Charges are in units of the W particle's charge, which in our world equals the proton's. The blue line marks where the weak sum is zero and the orange line where the gravity sum is zero. They cross at one point. A fourth sum, for the strong force, is zero for any choice.</figcaption>
+  </figure>
+
+  <div class="aside">
+    <p><b>The fine print.</b> The sums above assume that no right-handed neutrino exists. If one does, and if neutrinos get their mass the way electrons do, the gravity sum vanishes for any choice of charges and one freedom returns. Atoms are still exactly neutral, but the neutrino and the neutron could then carry equal and opposite charges that only experiment can limit. If neutrinos are instead their own antiparticles, the freedom closes again. Which case is true is not yet known. The switch in the figure shows the difference.</p>
+    <p>The argument also takes the shape of the family as given: three colours, the weak pairs and the lopsidedness. It fixes the charges. It does not explain the cast.</p>
+  </div>
+</section>
+
+<!-- ================= STEP 11 ================= -->
+<section id="step-11">
+  <p class="eyebrow">Step 11 <span class="uses">uses <span class="chip">A1 to A5</span><span class="chip">S1 to S4</span><span class="chip">the cast</span></span></p>
+  <h2>One formula</h2>
+  <p>Now assemble. Richard Feynman found a compact way to state any quantum theory of the kind derived in Part one. To get the amplitude for one situation to turn into another, take every possible history that connects them, compute a single number \(S\) for each history, called its action, and add up \(e^{iS/\hbar}\) over all of them. Probabilities are squared amplitudes, as in Step 4. Stating a theory means stating \(S\).</p>
+  <p>The steps so far leave little choice about \(S\). It has to look the same everywhere, in every direction and at every speed, by Step 6. Its fields have to be the ones the cast calls for, by Steps 7 and 8. Their extra components have to cancel, by Step 9, and the anomaly sums have to vanish, by Step 10. Write down every term that passes. There are infinitely many, but they sort themselves by how quickly their effects fade with distance, and at any distance an experiment has reached only a handful matter. <span class="status cited">cited result</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The amplitude for anything to happen is a sum over histories. Each history is weighted by one formula with five kinds of term: gravity, forces, matter, the Higgs field and masses.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \text{amplitude} \;=\; \int \mathcal{D}[\text{histories}]\;\, e^{\,iS/\hbar} \]
+    \[ \begin{aligned} S \;=\; \int &amp; d^{4}x\,\sqrt{-g}\;\Big[\; \frac{R - 2\Lambda}{16\pi G} \\ &amp; -\,\tfrac14\,F_{\mu\nu}F^{\mu\nu} \;+\; i\,\bar\psi\,\gamma^{\mu}D_{\mu}\psi \\ &amp; -\,|D_{\mu}\Phi|^{2} \;-\; V(\Phi) \\ &amp; -\,\big(\bar\psi_{L}\,Y\,\Phi\,\psi_{R} + \text{h.c.}\big) \;\Big] \;+\; \cdots \end{aligned} \]</div>
+  </div>
+  <p>The formula is written in units where \(\hbar = c = 1\), with the sign convention in which time enters the metric with a minus sign. The dots stand for the terms that fade faster. Physicists sometimes call this the Core Theory. Here is what each piece says and why it has to be there.</p>
+  <ol class="axioms terms why wide">
+    <li><div class="ax-term">\( \dfrac{R - 2\Lambda}{16\pi G} \)</div>
+      <div class="ax-main"><h4>Gravity</h4><p>Spacetime has curvature \(R\), and energy bends it. Asking that \(S\) stay steady under small changes of the metric gives Einstein's equation.</p></div>
+      <p class="ax-read">S4 and Step 9. It is the slowest-fading term the rules allow.</p></li>
+    <li><div class="ax-term">\( -\tfrac14\,F_{\mu\nu}F^{\mu\nu} \)</div>
+      <div class="ax-main"><h4>Forces</h4><p>The spin-1 fields carry energy, and the strong and weak ones act on themselves. This term gives Maxwell's equations and their Yang-Mills versions.</p></div>
+      <p class="ax-read">Step 9. It is the only consistent way for massless spin-1 carriers to exist.</p></li>
+    <li><div class="ax-term">\( i\,\bar\psi\,\gamma^{\mu}D_{\mu}\psi \)</div>
+      <div class="ax-main"><h4>Matter</h4><p>Quarks, electrons and neutrinos move, and they feel the forces through \(D_{\mu}\). This is Dirac's equation.</p></div>
+      <p class="ax-read">Steps 7 and 8 for the form. Step 10 for the charges inside \(D_{\mu}\).</p></li>
+    <li><div class="ax-term">\( -|D_{\mu}\Phi|^{2} - V(\Phi) \)</div>
+      <div class="ax-main"><h4>The Higgs field</h4><p>A spin-0 field whose resting value is not zero. It gives mass to the W and the Z, which is why the weak force has such a short range.</p></div>
+      <p class="ax-read">Massive spin-1 carriers keep their probabilities below one at high energy only with help of this kind. The particle was predicted in 1964 and found in 2012.</p></li>
+    <li><div class="ax-term">\( -\big(\bar\psi_{L}\,Y\,\Phi\,\psi_{R} + \text{h.c.}\big) \)</div>
+      <div class="ax-main"><h4>Masses</h4><p>Matter particles get their mass by coupling to the Higgs field. The table of numbers \(Y\) sets how heavy each one is.</p></div>
+      <p class="ax-read">The lopsided weak force. This is the only way to give mass to particles whose left-handed and right-handed parts carry different charges.</p></li>
+  </ol>
+
+  <h3>What it accounts for</h3>
+  <p>Atoms and chemistry. Light. Nuclei, and why stars shine. Orbits, tides, the clocks on navigation satellites, the bending of starlight and the collisions of black holes. Every particle collision recorded so far. The physicist Sean Carroll has argued that, in this sense, the laws underlying everyday life are completely known: anything still undiscovered must be too heavy, too short-lived or too feebly coupled to affect a person, a planet or a star.</p>
+  <p>The formula does contain numbers that the axioms do not fix. There are three strengths for the spin-1 forces, two numbers for the Higgs field, nine masses for the quarks and electron-type particles, four numbers for how the quark families mix, one angle that is measured to be nearly zero, about seven more for the neutrinos, and two for gravity, \(G\) and \(\Lambda\). That makes about 28, each one read off from experiment.</p>
+
+  <h3>Why so short a formula can be trusted</h3>
+  <p>The terms hidden in the dots are not dropped for convenience. Each one is smaller than the terms shown by a power of a small ratio, and for gravity the ratio is known.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>In an experiment of size \(r\), gravity's missing terms are smaller than the ones kept by about the square of the Planck length over \(r\).</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} \frac{\text{left out}}{\text{kept}} \;&amp;\sim\; \Big(\frac{\ell_P}{r}\Big)^{2} = \Big(\frac{E}{E_P}\Big)^{2}, \\ \ell_P &amp;= \sqrt{\frac{G\hbar}{c^{3}}} \end{aligned} \]</div>
+  </div>
+  <p>The Planck length \(\ell_P\) is about \(1.6\times10^{-35}\) m. \(E\) is the energy of the experiment, and \(E_P = \sqrt{\hbar c^{5}/G}\) is the Planck energy, about \(1.2\times10^{19}\) GeV. For the most energetic collisions ever made, at the Large Hadron Collider, the ratio is about \(10^{-30}\). Other new physics could enter sooner than gravity's missing terms, and the same reasoning says it would show up first as small corrections of this kind.</p>
+
+  <h3>The first prediction of quantum gravity</h3>
+  <p>The formula treats gravity as a quantum field like the others, so it can be used to compute quantum corrections to Newton's law of gravity. The calculation was settled in 2003. <span class="status cited">cited result</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Newton's law gets two small corrections. One comes from relativity. The other is purely quantum, and its size is fixed with no free number.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} V(r) = -\frac{G\,m_1 m_2}{r}\,\Big[\, 1 \;&amp;+\; 3\,\frac{G\,(m_1 + m_2)}{r\,c^{2}} \\ &amp;+\; \frac{41}{10\pi}\,\frac{\ell_P^{2}}{r^{2}} \,\Big] \end{aligned} \]</div>
+  </div>
+  <p>The middle term is general relativity's, and its coefficient depends on how distance is defined. The last term does not. Any deeper theory that reduces to Einstein's gravity at long distances has to reproduce it, the number \(41/10\pi\) included. It is also hopelessly small.</p>
+  <div class="table-scroll">
+    <table class="tbl">
+      <thead><tr><th>Two bodies</th><th class="num">Relativity's term</th><th class="num">Quantum term</th></tr></thead>
+      <tbody>
+        <tr><td>Two protons, 10<sup>−15</sup> m apart</td><td class="num">7.5 × 10<sup>−39</sup></td><td class="num">3.4 × 10<sup>−40</sup></td></tr>
+        <tr><td>Two one-kilogram balls, 10 cm apart</td><td class="num">4.5 × 10<sup>−26</sup></td><td class="num">3.4 × 10<sup>−68</sup></td></tr>
+        <tr><td>Earth and Moon</td><td class="num">3.5 × 10<sup>−11</sup></td><td class="num">2.3 × 10<sup>−87</sup></td></tr>
+        <tr><td>Two Planck masses, one Planck length apart</td><td class="num">6</td><td class="num">1.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each entry is the size of a correction as a fraction of Newton's law. The last row is the message. The corrections stop being small exactly where the dots stop being negligible. The formula announces the limit of its own validity.</p>
+</section>
+
+<!-- ================= THE EDGE ================= -->
+<section id="edge">
+  <p class="eyebrow">The edge</p>
+  <h2>Where the formula stops</h2>
+  <p>The one formula is an expansion in powers of \((\ell_P/r)^{2}\). Far above the Planck length it is superb. At the Planck length every term hidden in the dots is as large as the terms kept, and each one brings a number that no experiment has measured. Three separate arguments say that this is a real limit and not a technical nuisance. Each comes from holding a quantum axiom and a gravity axiom at the same time.</p>
+
+  <h3>A smallest meaningful length</h3>
+  <p>Combine one quantum fact with one gravity fact.</p>
+  <ul class="plain">
+    <li><b>Quantum.</b> To locate something within a distance \(\Delta x\), you need a probe with energy of at least about \(\hbar c/\Delta x\). Finer detail costs more energy. This is the uncertainty relation between position and momentum.</li>
+    <li><b>Gravity.</b> Energy \(E\) packed inside a radius of \(2GE/c^{4}\) forms a black hole, and nothing inside a black hole's horizon can be seen from outside.</li>
+  </ul>
+  <p>Push \(\Delta x\) down and the probe's own horizon grows, until it swallows the region you were trying to see. <span class="status shown">shown here, as an estimate</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>Below a certain length, looking closer hides more than it reveals.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} \Delta x \;&amp;\gtrsim\; \frac{2G}{c^{4}}\cdot\frac{\hbar c}{\Delta x} \\ \Longrightarrow\quad \Delta x \;&amp;\gtrsim\; \sqrt{\frac{2G\hbar}{c^{3}}} \;\approx\; 2\times10^{-35}\ \text{m} \end{aligned} \]</div>
+  </div>
+  <p>That is the Planck length again, up to a factor of \(\sqrt2\). No experiment has come within fifteen powers of ten of it.</p>
+
+  <figure class="fig wide" id="fig-scale">
+    <div class="fig-head">
+      <h3>Two lengths for every mass</h3>
+      <p>Quantum theory gives every mass a blur, the finest scale at which it can be located. Gravity gives every mass a horizon radius, the size at which it would be a black hole. Move along the chart, or click it, to compare the two.</p>
+    </div>
+    <div class="btn-row" role="group" aria-label="Jump to a mass"><span class="lbl">Jump to</span>
+      <button class="btn" type="button" data-mass="9.109e-31">Electron</button>
+      <button class="btn" type="button" data-mass="1.673e-27">Proton</button>
+      <button class="btn" type="button" data-mass="cross">Crossing point</button>
+      <button class="btn" type="button" data-mass="70">Person</button>
+      <button class="btn" type="button" data-mass="5.972e24">Earth</button>
+      <button class="btn" type="button" data-mass="1.989e30">Sun</button>
+    </div>
+    <div class="ctl long">
+      <label for="scale-m">Mass</label>
+      <input type="range" id="scale-m" min="-32" max="32" step="0.02" value="-7.82">
+      <output id="scale-m-out" for="scale-m"></output>
+    </div>
+    <div class="chart-wrap" id="scale-chart">
+      <svg id="scale-svg" role="img" aria-label="Chart of two lengths against mass, on logarithmic scales. The quantum blur falls as mass grows and the horizon radius rises. The lines cross near 15 micrograms, where both lengths are about one Planck length."></svg>
+      <div class="tip" id="scale-tip" hidden></div>
+    </div>
+    <div class="scale-read">
+      <div class="stat"><span class="k"><span class="key"></span>Quantum blur, ħ/mc</span><span class="v" id="sc-blur"></span></div>
+      <div class="stat"><span class="k"><span class="key c"></span>Horizon radius, 2Gm/c²</span><span class="v" id="sc-hor"></span></div>
+      <div class="stat"><span class="k">Blur divided by horizon</span><span class="v" id="sc-ratio"></span></div>
+    </div>
+    <p class="verdict" id="scale-verdict"></p>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Object</th><th class="num opt">Mass</th><th class="num">Quantum blur</th><th class="num">Horizon radius</th><th class="opt">Larger of the two</th></tr></thead>
+        <tbody id="scale-tbody"></tbody>
+      </table>
+    </div>
+    <figcaption>Both axes are logarithmic: each gridline is a factor of 10<sup>10</sup> in mass or 10<sup>20</sup> in length. For light masses the blur is far wider than the horizon, so the mass can never be squeezed into its own horizon and its gravity can be ignored. For heavy masses the horizon is far wider than the blur, and gravity alone describes it. The lines cross near 15 micrograms, at about one Planck length. There a single quantum object would be its own black hole, and the one formula has nothing reliable to say.</figcaption>
+  </figure>
+
+  <h3>Information is bounded by area</h3>
+  <p>In the 1970s Jacob Bekenstein and Stephen Hawking combined quantum theory with a black hole's horizon and found that a black hole has a temperature and an entropy. Entropy counts hidden information. <span class="status cited">cited result</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>A black hole's entropy is one quarter of its horizon area, measured in squares one Planck length on a side. Heavier black holes are colder.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ S_{\text{BH}} \;=\; \frac{k_B\,A}{4\,\ell_P^{2}}, \qquad T_{\text{H}} \;=\; \frac{\hbar\,c^{3}}{8\pi\,G\,M\,k_B} \]</div>
+  </div>
+  <p>A black hole is also the fullest a region can get: add anything more and the horizon grows. So no region can hold more information than a black hole of the same size. <span class="status open">conjecture, well supported</span></p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>The number of levels of anything inside a closed surface is limited by the area of the surface, and the volume inside does not enter.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \ln N \;\le\; \frac{A}{4\,\ell_P^{2}} \]</div>
+  </div>
+  <p>Compare this with A1. Part one assumed that a bit needs finitely many numbers. Gravity adds that every bounded region is a finite-level system, and it supplies the number of levels. This is the holographic bound of Gerard 't Hooft, Leonard Susskind and Raphael Bousso.</p>
+
+  <figure class="fig" id="fig-holo">
+    <div class="fig-head">
+      <h3>How much can a region hold?</h3>
+      <p>Choose the radius of a sphere and read off the most information that could ever fit inside it.</p>
+    </div>
+    <div class="btn-row" role="group" aria-label="Jump to a radius"><span class="lbl">Jump to</span>
+      <button class="btn" type="button" data-radius="8.4e-16">Proton</button>
+      <button class="btn" type="button" data-radius="1e-2">Marble</button>
+      <button class="btn" type="button" data-radius="6.371e6">Earth</button>
+      <button class="btn" type="button" data-radius="4.4e26">Observable universe</button>
+    </div>
+    <div class="ctl long">
+      <label for="holo-r">Radius</label>
+      <input type="range" id="holo-r" min="-15.2" max="26.64" step="0.02" value="-2">
+      <output id="holo-r-out" for="holo-r"></output>
+    </div>
+    <dl class="kv">
+      <dt>Surface area</dt><dd id="holo-area"></dd>
+      <dt>Most information it can hold, by the area bound</dt><dd id="holo-bits"></dd>
+      <dt>Naive guess: one bit for every Planck-sized cell of volume</dt><dd id="holo-vol"></dd>
+      <dt>Mass of the black hole that exactly fills it</dt><dd id="holo-mass"></dd>
+    </dl>
+    <p class="verdict" id="holo-note"></p>
+    <figcaption>The bound in bits is A / (4 ℓ<sub>P</sub>² ln 2). For comparison, a one-terabyte drive stores about 8 × 10<sup>12</sup> bits.</figcaption>
+  </figure>
+
+  <p>Now set this beside Step 8. Fields have separate measurements at every point, so the information they can hold grows with volume. The figure shows how badly that overshoots. Taken literally down to the smallest scales, S2 claims far more independent parts than gravity allows.</p>
+
+  <h3>The order of events can blur</h3>
+  <p>Put a mass in a superposition of two places. By Step 9 each position bends the geometry in its own way, so the geometry is in a superposition too. Geometry sets the light cones, and light cones decide which events can influence which. So the order of cause and effect can itself be uncertain.</p>
+  <p>Part one assumed an order before it began: prepare, then change, then measure. S2 speaks of what happens before a signal could arrive. Both lean on a fixed order of events, and gravity does not supply one. Lucien Hardy has put the situation in one line: quantum theory is probabilistic with a fixed causal structure, general relativity is deterministic with a dynamical causal structure, so the full theory should be probabilistic with a dynamical causal structure.</p>
+  <p>Frameworks of that kind exist, among them Hardy's own and the process matrices of Ognyan Oreshkov, Fabio Costa and Časlav Brukner. Superposed orders of operations have even been built with photons in the lab, with no gravity involved. Nobody has yet shown that one of these frameworks reduces to the one formula at long distances. <span class="status open">open</span></p>
+</section>
+
+<!-- ================= A TENTH AXIOM ================= -->
+<section id="beyond">
+  <p class="eyebrow">Beyond the edge</p>
+  <h2>A tenth axiom</h2>
+  <p>A tenth axiom would have to deal with all three problems together. The most developed idea takes the second one, the area bound, and promotes it from a result to a principle.</p>
+  <ol class="axioms wide">
+    <li><span class="ax-id">H</span>
+      <div class="ax-main"><h4>Area-limited information <span class="status open">conjecture</span></h4><p>Everything inside a closed surface of area \(A\) is a single system with at most \(e^{A/4\ell_P^{2}}\) levels, and horizons reach that limit.</p></div>
+      <p class="ax-read">This is A1 with a number attached. Part one said that every system has finitely many levels. H says how many.</p></li>
+  </ol>
+
+  <h3>What it buys: gravity, a second time</h3>
+  <p>In 1995 Ted Jacobson showed that H comes close to implying gravity by itself. He took three ingredients. <span class="status cited">cited result</span></p>
+  <ol class="moves">
+    <li><h4>Horizons are warm</h4>
+      <p>An accelerating observer has a horizon, a surface that light from behind can never cross to reach them. Such an observer sees empty space as warm, with a temperature proportional to the acceleration \(a\): \(T = \hbar a / (2\pi c\,k_B)\). This is the Unruh effect, and it is a theorem about the quantum fields of Step 8.</p></li>
+    <li><h4>Horizons hide information by area</h4>
+      <p>Every small patch of such a horizon hides information in proportion to its area: \(S = k_B A / (4\ell_P^{2})\). This is H.</p></li>
+    <li><h4>Energy crossing a horizon is heat</h4>
+      <p>Heat obeys the oldest rule of thermodynamics: \(\delta Q = T\,\delta S\).</p></li>
+  </ol>
+  <p>Demand all three for every horizon patch through every point of spacetime. Energy flowing across a patch must then change its area by a definite amount, which means matter must focus light rays by a definite amount. That focusing rule is Einstein's equation.</p>
+  <div class="say">
+    <span class="say-k">In words</span>
+    <p>If horizons hide information in proportion to their area, then geometry has to bend in response to energy exactly as general relativity says.</p>
+    <span class="say-k">In symbols</span>
+    <div class="say-math">\[ \begin{aligned} &amp;\delta Q = T\,\delta S \ \text{ on every local horizon} \\ &amp;\Longrightarrow\quad R_{\mu\nu} - \tfrac12\,R\,g_{\mu\nu} + \Lambda\,g_{\mu\nu} = \frac{8\pi G}{c^{4}}\,T_{\mu\nu} \\ &amp;\text{with}\quad G = \frac{c^{3}}{4\hbar\,\eta} \end{aligned} \]</div>
+  </div>
+  <p>Here \(\eta\) is the information hidden per unit of horizon area. Read this way, Einstein's equation is an equation of state, like the ideal gas law. It describes the average behavior of some underlying parts without saying what the parts are. And Newton's constant stops being an independent number: the strength of gravity is set by how much information a horizon hides.</p>
+  <div class="aside">
+    <p><b>The step in the middle.</b> The heat is the energy flux through the patch, \(\delta Q = \int T_{\mu\nu}\,\chi^{\mu}\,d\Sigma^{\nu}\). The area change comes from the Raychaudhuri equation, which says how a bundle of light rays focuses when it passes through curvature: \(\delta A = -\int \lambda\,R_{\mu\nu}k^{\mu}k^{\nu}\,d\lambda\,dA\). Matching the two for every light-ray direction \(k^{\mu}\) forces \(R_{\mu\nu} + f\,g_{\mu\nu}\) to be proportional to \(T_{\mu\nu}\), and conservation of energy fixes \(f\) up to the constant \(\Lambda\).</p>
+  </div>
+  <p>Step 9 reached Einstein's equation by following a carrier. This route never mentions one. It uses quantum fields in flat spacetime, the area rule and thermodynamics. Two derivations that share nothing but their answer are the best evidence available that the combined structure is rigid. In the second picture gravity is not one more force on the menu. It is what the information limit looks like from far away.</p>
+
+  <h3>What else it buys</h3>
+  <ul class="plain">
+    <li><b>A number for A1.</b> Every bounded region gets a definite count of levels. The expansion of our universe is speeding up, which gives every observer a horizon about \(1.7\times10^{26}\) m away. H then says that everything one observer can ever see is a single quantum system of about \(5\times10^{122}\) qubits. That is large, and it is finite. <span class="status open">conjecture</span></li>
+    <li><b>A worked example.</b> In 1997 Juan Maldacena proposed a universe on paper in which this is exactly what happens. A theory with gravity in a certain curved space would be the same theory, in other variables, as an ordinary quantum system with no gravity that lives on the boundary of that space. It would obey Part one, and its gravity would obey H. The curvature of that space has the opposite sign to our universe's. Proving this case, and finding the matching description for a universe like ours, is the rest of the mission. <span class="status open">conjecture, heavily checked</span></li>
+  </ul>
+
+  <h3>What it costs</h3>
+  <p>S2 cannot be exactly true. If information grows with area, the point-by-point measurements of Step 8 cannot all be independent. Locality has to be an approximation that appears at long distances, and space itself may be one as well. Nobody yet knows the exact statement that should replace S2, or how to combine it with an order of events that can blur.</p>
+  <p>And H does not finish the second job. It counts the levels without saying what they are. String theory, loop quantum gravity and causal sets are different proposals for that, and none has experimental support yet. H is also silent about the cast and about the numbers in the one formula.</p>
+</section>
+
+<!-- ================= THE LEDGER ================= -->
+<section id="ledger">
+  <p class="eyebrow">The account</p>
+  <h2>The ledger</h2>
+  <p>Here is the whole account in one place: what the nine axioms deliver, what had to be put in by hand, and what is still missing.</p>
+  <div class="ledger wide">
+    <div>
+      <h3>Derived</h3>
+      <p class="count">from the nine axioms</p>
+      <ul>
+        <li>States, superposition, the Born rule, the form of the Schrödinger equation and entanglement <span class="at">Steps 1 to 5</span></li>
+        <li>One top speed for all observers <span class="at">Step 6</span></li>
+        <li>Particles, labelled by mass and spin <span class="at">Step 7</span></li>
+        <li>Antimatter, identical particles and the exclusion principle <span class="at">Step 8</span></li>
+        <li>Only three kinds of long-range force <span class="at">Step 9</span></li>
+        <li>Conservation of charge, Maxwell's equations and their strong and weak versions <span class="at">Step 9</span></li>
+        <li>All things fall alike, Einstein's equation, and gravity that only attracts <span class="at">Step 9</span></li>
+        <li>The charges of quarks and electrons, and neutral atoms <span class="at">Step 10</span></li>
+        <li>The form of the one formula <span class="at">Step 11</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Put in by hand</h3>
+      <p class="count">read off from experiment</p>
+      <ul>
+        <li>Three dimensions of space and one of time</li>
+        <li>The cast: which carriers exist, three families of matter, the lopsided weak force and one Higgs field</li>
+        <li>About 28 measured numbers, the strength of gravity among them</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Missing</h3>
+      <p class="count">not in the formula at all</p>
+      <ul>
+        <li>Dark matter. Astronomers find about five times more matter than the cast can supply.</li>
+        <li>The size of \(\Lambda\). Estimates of the energy of empty space overshoot the measured value by 55 to 120 powers of ten, depending on where the estimate is cut off.</li>
+        <li>Why there is more matter than antimatter.</li>
+        <li>What happens at the Planck length, inside black holes and at the beginning of the universe.</li>
+        <li>What a measurement is. The question Part one left open is still open.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Predictions that could have failed</h3>
+  <p>A derivation earns trust by sticking its neck out. These are the sharpest claims made above, with the best tests so far.</p>
+  <div class="table-scroll wide">
+    <table class="tbl prose">
+      <thead><tr><th>Prediction</th><th class="opt">From</th><th>Test</th><th>Result so far</th></tr></thead>
+      <tbody>
+        <tr><td>A hydrogen atom has no net charge</td><td class="opt">Step 10</td><td>Sound in a gas under an oscillating electric field, 2011</td><td>Zero to 1 part in 10<sup>21</sup></td></tr>
+        <tr><td>All materials fall alike</td><td class="opt">Step 9</td><td>Titanium and platinum in orbit, the MICROSCOPE satellite, 2022</td><td>Equal to about 1 part in 10<sup>15</sup></td></tr>
+        <tr><td>Gravity's ripples travel at the top speed</td><td class="opt">Step 9</td><td>Colliding neutron stars seen in gravitational waves and in light, 2017</td><td>Equal to about 1 part in 10<sup>15</sup></td></tr>
+        <tr><td>Every charged particle has a partner of equal mass and opposite charge</td><td class="opt">Step 8</td><td>Every particle examined since 1932</td><td>Confirmed</td></tr>
+        <tr><td>Gravity can entangle two masses</td><td class="opt">Step 9 with Part one</td><td>Proposed in 2017</td><td>Not yet done</td></tr>
+        <tr><td>Newton's law has a quantum correction of 41/10π times (ℓ<sub>P</sub>/r)²</td><td class="opt">Step 11</td><td>None within reach</td><td>Far too small to see</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The fifth row is the one to watch. Step 5 showed that entanglement is the mark of a quantum interaction, and two parties who exchange only classical signals can never create it. In 2017 Sougato Bose and colleagues, and separately Chiara Marletto and Vlatko Vedral, proposed an experiment built on that fact. Hold two tiny masses, each in a superposition of two places. Let them interact through gravity alone. Then check them for entanglement.</p>
+  <p>If entanglement appears, gravity's carrier obeys Part one, as Step 9 assumed. If it reliably fails to appear, the derivation breaks at Step 9 and gravity is not a force like the others. As far as this page knows, the experiment has not yet been done. It needs heavier masses in superposition and better isolation than any lab has reached.</p>
+
+  <h3>So is this a theory of everything?</h3>
+  <p>The nine axioms and the cast give a theory of everything measured so far. The known laws were not picked from a catalogue of equally good alternatives. Once the cast is given, they are close to the only laws the axioms allow. The ledger is the list of what that derivation still lacks: a reason for the cast, values for the 28 numbers, and a description of the Planck scale.</p>
+  <p>A finished theory would move the middle column of the ledger into the left one and empty the right one. The work after the formula is to prove the area bound from the arguments already on the page, to prove that quantum gravity in anti-de Sitter space is a quantum theory living on its boundary, and to give the same kind of description to a universe that expands. Those are the remaining theorems. The tenth axiom is the guess they start from.</p>
+
+  <h3>What this part did not prove</h3>
+  <ul class="plain">
+    <li>Steps 7, 8, 9 and 11 rest on cited results. The proofs are in the papers and books under Sources.</li>
+    <li>Step 8's claim that quantum fields are the only option is a physicist's argument and not a rigorous theorem.</li>
+    <li>Step 9 reaches Einstein's equation by working outward from flat spacetime. It is silent where no flat starting point exists.</li>
+    <li>Step 10 fixes the charges only once the shape of a family is given, and with the caveat about neutrinos.</li>
+    <li>Step 11 fixes the form of each term and not its size.</li>
+    <li>H is a conjecture. So is everything said about what lies beyond the Planck length.</li>
+    <li>The next section repeats the algebra of Steps 6 to 11 in a proof checker. That removes slips of logic. It does not remove any item from this list.</li>
+  </ul>
+</section>
+
+<!-- ================= CHECKED BY MACHINE ================= -->
+<section id="checked">
+  <p class="eyebrow">A second opinion</p>
+  <h2>Checked by machine</h2>
+  <p>An argument in words can hide a gap. So the whole path, from the bit through the formula and on into the geometry at the edge, was written out a second time in Lean, a language for mathematics in which a program checks every line of a proof. The program accepts a theorem only when each step follows from the definitions and the rules of logic. It cannot be talked into anything. Quantum theory is where the check begins. It is not where the check stops.</p>
+  <p>Read every result below as an if-then statement. The machine confirms that the conclusion follows from the assumptions written in the theorem. It cannot confirm that those assumptions describe nature. It also cannot confirm that a formal statement says what the words on this page say, so every statement is there to be read in the viewer below.</p>
+  <p>A separate page draws all of this as one picture: the <a href="../">proof map</a>. Each result is a box, each dependence is an arrow, and the path runs from the axioms at the top to the open problems at the bottom.</p>
+
+  <div class="lean-stats wide">
+    <div class="stat"><span class="v">1237</span><span class="k">theorems and lemmas accepted by Lean</span></div>
+    <div class="stat"><span class="v">32 files</span><span class="k">18,518 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
+    <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
+  </div>
+
+  <h3>What was checked, step by step</h3>
+  <p>Each row gives the statements the machine accepted, in plain words. The grey column lists what those statements take as given. Press a name to read the exact statement.</p>
+
+  <div class="proofs wide">
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 1</b><span>A classical bit cannot flip smoothly</span></div>
+      <ul>
+        <li>A reversible change carries pure states onto pure states. <span class="refs"><button type="button" class="ref" data-lean="Reversible:reversible_maps_pure_to_pure">reversible_maps_pure_to_pure</button></span></li>
+        <li>The classical bit has two pure states, and its only reversible changes are &ldquo;leave it&rdquo; and &ldquo;flip it&rdquo;. <span class="refs"><button type="button" class="ref" data-lean="Reversible:classical_bit_pure_states">classical_bit_pure_states</button><button type="button" class="ref" data-lean="Reversible:classical_bit_reversible">classical_bit_reversible</button></span></li>
+        <li>So a reversible change of a classical bit that varies continuously in time, starting from &ldquo;leave it&rdquo;, never moves the bit at all. This is the clash with A4. <span class="refs"><button type="button" class="ref" data-lean="Reversible:classical_bit_cannot_flip_smoothly">classical_bit_cannot_flip_smoothly</button></span></li>
+        <li>A ball has no such trouble. A continuous family of rotations carries its north pole to its south pole. <span class="refs"><button type="button" class="ref" data-lean="Reversible:ball_can_flip_smoothly">ball_can_flip_smoothly</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The stage: states form a convex set, and a reversible change is an invertible straight-line map of that set onto itself.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 2</b><span>The bit is a ball</span></div>
+      <ul>
+        <li>The symmetries of a state space can always be read as rotations. A compact group of straight-line maps has a dot product that every one of them preserves, found by averaging over the group. It also has a state that every one of them leaves in place, the center. <span class="refs"><button type="button" class="ref" data-lean="Averaging:exists_invariant_inner">exists_invariant_inner</button><button type="button" class="ref" data-lean="Averaging:exists_fixed_state">exists_fixed_state</button><button type="button" class="ref" data-lean="Averaging:rotations_about_a_center">rotations_about_a_center</button><button type="button" class="ref" data-lean="Averaging:symmetries_are_isometries">symmetries_are_isometries</button></span></li>
+        <li>If some reversible change carries any pure state to any other, then all pure states lie at one distance from the center. <span class="refs"><button type="button" class="ref" data-lean="Averaging:states_on_one_sphere">states_on_one_sphere</button><button type="button" class="ref" data-lean="Ball:pure_states_on_a_sphere">pure_states_on_a_sphere</button></span></li>
+        <li>If no measurement has two different best states, every point on the surface of the state space is pure. <span class="refs"><button type="button" class="ref" data-lean="Ball:frontier_pure_of_faces_points">frontier_pure_of_faces_points</button></span></li>
+        <li>A closed, bounded, convex state space with those two properties is a ball. <span class="refs"><button type="button" class="ref" data-lean="Ball:bit_is_a_ball_of_transitive">bit_is_a_ball_of_transitive</button><button type="button" class="ref" data-lean="Ball:ball_of_frontier_on_sphere">ball_of_frontier_on_sphere</button></span></li>
+        <li>Joined into one theorem. Take a closed, bounded, convex state space with an inside. Let its symmetries form a compact group that carries any pure state to any other, and let no measurement have two best states. Then the state space is a round ball about the fixed center, with distance measured by the dot product that the symmetries preserve. <span class="refs"><button type="button" class="ref" data-lean="BallFromSymmetry:bit_is_a_ball_from_symmetry">bit_is_a_ball_from_symmetry</button></span></li>
+        <li>The one assumption, in the axioms' own words. A5: every straight-line rule that gives each state a number from 0 to 1 is a measurement. A3: the states on which a measurement surely says yes form a system with one level, which has one state. Lean proves that this is exactly the same as &ldquo;no measurement has two different best states&rdquo;, and restates the theorem with it. <span class="refs"><button type="button" class="ref" data-lean="BitAxioms:SureYesIsUnique">SureYesIsUnique</button><button type="button" class="ref" data-lean="BitAxioms:sureYesIsUnique_iff">sureYesIsUnique_iff</button><button type="button" class="ref" data-lean="BitAxioms:bit_is_a_ball_from_axioms">bit_is_a_ball_from_axioms</button></span></li>
+        <li>On the ball, a probability that is a straight-line function of the state, sure for the state \(\mathbf n\) and impossible for \(-\mathbf n\), must be \(\tfrac12(1+\mathbf n\cdot\mathbf r)\). <span class="refs"><button type="button" class="ref" data-lean="Ball:born_rule_on_the_ball">born_rule_on_the_ball</button></span></li>
+        <li>Two states of the ball can be told apart with certainty exactly when they are opposite points of its surface, and no three states can. The ball holds one bit and no more. <span class="refs"><button type="button" class="ref" data-lean="Ball:distinguishable_iff">distinguishable_iff</button><button type="button" class="ref" data-lean="Ball:no_three_distinguishable">no_three_distinguishable</button></span></li>
+        <li>The ball itself meets every assumption used, so these theorems are not empty. <span class="refs"><button type="button" class="ref" data-lean="Ball:unit_ball_satisfies_hypotheses">unit_ball_satisfies_hypotheses</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>A5 and A3 for the bit, as written in the item on the left. They are axioms, so they enter as an assumption.</p><p>That the reversible changes form a compact group, which means a closed and bounded family of maps. The page argues that the family is bounded. Lean takes compactness as an assumption.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 3</b><span>Counting fixes the dimension</span></div>
+      <ul>
+        <li>Let \(K(N)\) be the number of probabilities that fix a state of an \(N\)-level system. If \(K\) multiplies when systems are combined, as A2 demands, and grows with \(N\), then \(K(N)=N^r\) for a whole number \(r\ge 1\). <span class="refs"><button type="button" class="ref" data-lean="Counting:counting_power_law">counting_power_law</button><button type="button" class="ref" data-lean="Counting:exponent_is_natural">exponent_is_natural</button></span></li>
+        <li>So the state space of a bit has \(2^r-1\) dimensions: one, three, seven and so on. <span class="refs"><button type="button" class="ref" data-lean="Counting:bit_dimension">bit_dimension</button></span></li>
+        <li>The counts of classical probability, \(N\), and of complex quantum theory, \(N^2\), pass the multiplication test. The counts of quantum theory over real numbers and over quaternions, \(\tfrac12N(N+1)\) and \(N(2N-1)\), fail it. <span class="refs"><button type="button" class="ref" data-lean="Counting:complex_multiplies">complex_multiplies</button><button type="button" class="ref" data-lean="Counting:real_not_multiplies">real_not_multiplies</button><button type="button" class="ref" data-lean="Counting:quaternion_not_multiplies">quaternion_not_multiplies</button></span></li>
+        <li>The complex count is derived and not just quoted. The Hermitian \(N\times N\) matrices form a space of \(N^2\) real dimensions. <span class="refs"><button type="button" class="ref" data-lean="Composite:hermitian_count">hermitian_count</button></span></li>
+        <li>Complex quantum theory obeys A2 itself, and not only the count: two states of a pair that agree on every pair of separate measurements are the same state. <span class="refs"><button type="button" class="ref" data-lean="Composite:local_tomography_complex">local_tomography_complex</button><button type="button" class="ref" data-lean="Composite:states_fixed_by_local_statistics">states_fixed_by_local_statistics</button></span></li>
+        <li>Real quantum theory breaks A2. Two different states of two real bits agree on every pair of separate measurements. <span class="refs"><button type="button" class="ref" data-lean="Composite:local_tomography_real_fails">local_tomography_real_fails</button></span></li>
+        <li>Two independent bits that never read 01 or 10 are surely 00 or surely 11. Every other state with those readings needs a link between the bits. <span class="refs"><button type="button" class="ref" data-lean="Counting:product_states_reading_only_00_11">product_states_reading_only_00_11</button></span></li>
+        <li>Why the ball has three dimensions. Take two ball-shaped bits. By A3, the states of the pair that surely read &ldquo;both 0 or both 1&rdquo; form one more bit. That is possible only if the ball has three dimensions or fewer. In four or more there is no room for the link. In three there is, and the witness is the family the qubit uses. <span class="refs"><button type="button" class="ref" data-lean="ThreeDimensions:interacting_bits_force_three_dimensions">interacting_bits_force_three_dimensions</button><button type="button" class="ref" data-lean="ThreeDimensions:invariant_subspace_is_everything">invariant_subspace_is_everything</button><button type="button" class="ref" data-lean="ThreeDimensions:qubitShared_satisfies_hypotheses">qubitShared_satisfies_hypotheses</button></span></li>
+        <li>With the count above, the ball has exactly three dimensions and \(r=2\). <span class="refs"><button type="button" class="ref" data-lean="ThreeDimensions:three_of_counting">three_of_counting</button><button type="button" class="ref" data-lean="ThreeDimensions:bit_has_three_dimensions_of_count">bit_has_three_dimensions_of_count</button><button type="button" class="ref" data-lean="ThreeDimensions:bit_has_three_dimensions">bit_has_three_dimensions</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>For the last two items: probabilities of pairs of measurements are never negative, a rotation of either ball about its pole is an allowed change, and A3 holds for the pair. Also that the ball has at least two dimensions. Step 1 is the reason for that, in words.</p><p>The witness in three dimensions is written in ball coordinates. That it is the usual family of two-qubit states is a comment and not a theorem.</p><p>The two counting formulas for real numbers and quaternions. They are standard and are typed in as given.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 4</b><span>The ball is a qubit</span></div>
+      <ul>
+        <li>Every Hermitian \(2\times 2\) matrix of trace one is \(\tfrac12(1+x\sigma_x+y\sigma_y+z\sigma_z)\) for exactly one point \((x,y,z)\). It is a valid state exactly when that point is in the unit ball, and pure exactly on the surface. <span class="refs"><button type="button" class="ref" data-lean="Qubit:hermitian_trace_one">hermitian_trace_one</button><button type="button" class="ref" data-lean="Qubit:ρ_posSemidef_iff">ρ_posSemidef_iff</button><button type="button" class="ref" data-lean="Qubit:ρ_pure_iff">ρ_pure_iff</button></span></li>
+        <li>Its two eigenvalues are \(\tfrac12(1\pm|\mathbf r|)\). <span class="refs"><button type="button" class="ref" data-lean="Qubit:ρ_eigenvalue">ρ_eigenvalue</button><button type="button" class="ref" data-lean="Qubit:eigenvalue_roots">eigenvalue_roots</button></span></li>
+        <li>The rule of Step 2 becomes the trace rule: \(\operatorname{tr}(\rho\rho')=\tfrac12(1+\mathbf r\cdot\mathbf r')\). <span class="refs"><button type="button" class="ref" data-lean="Qubit:born_rule">born_rule</button></span></li>
+        <li>The matrix \(U(\theta)=e^{-i\theta\sigma_z/2}\) is unitary and turns the ball by the angle \(\theta\). A full turn gives \(U(2\pi)=-1\). <span class="refs"><button type="button" class="ref" data-lean="Qubit:U_unitary">U_unitary</button><button type="button" class="ref" data-lean="Qubit:U_rotates">U_rotates</button><button type="button" class="ref" data-lean="Qubit:U_two_pi">U_two_pi</button></span></li>
+        <li>Continuity is enough for the Schr&ouml;dinger equation. Any family of unitary changes that composes in time and varies continuously has a rate of change at every moment, and obeys \(dU/dt=-iHU\) with one Hermitian \(H\). <span class="refs"><button type="button" class="ref" data-lean="Continuity:one_parameter_group_differentiable">one_parameter_group_differentiable</button><button type="button" class="ref" data-lean="Continuity:schrodinger_from_continuity">schrodinger_from_continuity</button><button type="button" class="ref" data-lean="Continuity:schrodinger_for_matrices">schrodinger_for_matrices</button><button type="button" class="ref" data-lean="Qubit:schrodinger_solution">schrodinger_solution</button></span></li>
+        <li>For any number of levels \(N\): at most \(N\) states can be told apart with certainty, and \(N\) can. The trace rule always returns a number from 0 to 1, and the chances of one measurement add up to 1. Unitary changes keep states valid and keep pure states pure. <span class="refs"><button type="button" class="ref" data-lean="Capacity:capacity_le">capacity_le</button><button type="button" class="ref" data-lean="Capacity:capacity_attained">capacity_attained</button><button type="button" class="ref" data-lean="Capacity:born_probability_valid">born_probability_valid</button><button type="button" class="ref" data-lean="Capacity:probabilities_sum_to_one">probabilities_sum_to_one</button><button type="button" class="ref" data-lean="Capacity:unitary_keeps_states">unitary_keeps_states</button></span></li>
+        <li>Quantum theory with \(N\) levels also obeys A3 and A4. A state gives the last level probability zero exactly when it is a state of the system with one level fewer, and the odds agree. Any pure state can be turned into any other by a continuous family of unitary changes. And the states are exactly the mixtures of pure states. <span class="refs"><button type="button" class="ref" data-lean="Universal:never_last_iff_padLast">never_last_iff_padLast</button><button type="button" class="ref" data-lean="Universal:padLast_probability">padLast_probability</button><button type="button" class="ref" data-lean="Universal:continuous_reversible_path">continuous_reversible_path</button><button type="button" class="ref" data-lean="Universal:state_iff_mixture">state_iff_mixture</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The step from one bit to \(N\) levels. The last two items check the easy direction: quantum theory with \(N\) levels obeys the rules. That the axioms force it remains cited.</p><p>For the Schr&ouml;dinger equation: that change composes in time, so the same stretch of time always brings the same change. A1 to A5 do not say this. S1 of Part two does: the laws are the same at every time. The theorem gives the form of the equation. It does not say which \(H\) a system has, and the wave equation for a particle moving in space is not derived.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 5</b><span>Two bits, and entanglement</span></div>
+      <ul>
+        <li>If every answer is fixed in advance, the CHSH score is exactly 2 in size. With any hidden cause shared by the two sides, it is at most 2. <span class="refs"><button type="button" class="ref" data-lean="Bell:chsh_deterministic">chsh_deterministic</button><button type="button" class="ref" data-lean="Bell:chsh_local_hidden_variables">chsh_local_hidden_variables</button></span></li>
+        <li>The singlet pair has correlation \(-\cos(a-b)\). At the angles of the page its score is \(2\sqrt2\) in size, which is more than 2. <span class="refs"><button type="button" class="ref" data-lean="Bell:corr_eq">corr_eq</button><button type="button" class="ref" data-lean="Bell:chsh_quantum">chsh_quantum</button><button type="button" class="ref" data-lean="Bell:two_lt">two_lt</button></span></li>
+        <li>No quantum state and no choice of measurements scores above \(2\sqrt2\). This one is in Lean's library already. <span class="refs"><button type="button" class="ref" data-lean="Bell:tsirelson_bound">tsirelson_bound</button></span></li>
+        <li>Without entanglement there is no violation. Any mixture of separately prepared pairs scores at most 2, for systems of any size. <span class="refs"><button type="button" class="ref" data-lean="Capacity:chsh_product_states">chsh_product_states</button><button type="button" class="ref" data-lean="Capacity:chsh_separable">chsh_separable</button></span></li>
+        <li>The singlet is not a product of two single states. A continuous unitary change turns the product state 00 into an entangled one. <span class="refs"><button type="button" class="ref" data-lean="Bell:singlet_entangled">singlet_entangled</button><button type="button" class="ref" data-lean="Bell:entangling_dynamics">entangling_dynamics</button></span></li>
+        <li>No signalling. Whatever is measured or changed on one side, the state of the other side stays exactly as it was, as long as the result has not been sent across. So do all its odds. <span class="refs"><button type="button" class="ref" data-lean="Composite:no_signalling">no_signalling</button><button type="button" class="ref" data-lean="Composite:no_signalling_unitary">no_signalling_unitary</button><button type="button" class="ref" data-lean="Composite:no_signalling_probability">no_signalling_probability</button><button type="button" class="ref" data-lean="Composite:reduced_state">reduced_state</button></span></li>
+        <li>Entanglement cannot be made from a distance. One side measures, sends the result, and the other side acts on it. Any number of such rounds turns unentangled states into unentangled states. They never beat the CHSH limit of 2, and they never reach the singlet. <span class="refs"><button type="button" class="ref" data-lean="Locc:Separable">Separable</button><button type="button" class="ref" data-lean="Locc:Separable.locc_round">Separable.locc_round</button><button type="button" class="ref" data-lean="Locc:Reachable.separable">Reachable.separable</button><button type="button" class="ref" data-lean="Locc:Reachable.chsh">Reachable.chsh</button><button type="button" class="ref" data-lean="Locc:singlet_not_reachable">singlet_not_reachable</button></span></li>
+        <li>One interaction is enough. Take every change of each bit alone and add a single interaction between the two. Their commutators produce every generator of change for the pair. Without the interaction only separate changes come out, and any interaction that is not a sum of separate ones will do. <span class="refs"><button type="button" class="ref" data-lean="Universal:generated_iff">generated_iff</button><button type="button" class="ref" data-lean="Universal:localGenerated_iff">localGenerated_iff</button><button type="button" class="ref" data-lean="Universal:interaction_not_localGenerated">interaction_not_localGenerated</button><button type="button" class="ref" data-lean="Universal:universal_iff_not_local">universal_iff_not_local</button><button type="button" class="ref" data-lean="Universal:mem_lieSpan_iff">mem_lieSpan_iff</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>Nothing beyond the textbook rules of Step 4.</p><p>The last item is a statement about generators of change. The step from generators to the full group of unitary changes is standard and was not formalized.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 6</b><span>A top speed that everyone agrees on</span></div>
+      <ul>
+        <li>Changes of frame that obey the relativity principle contain one free constant \(K\): \(x'=\gamma(x-vt)\), \(t'=\gamma(t-Kvx)\), with \(\gamma^2(1-Kv^2)=1\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:Frames.Relativity">Frames.Relativity</button><button type="button" class="ref" data-lean="Relativity:one_parameter_family">one_parameter_family</button></span></li>
+        <li>\(K\) cannot be negative. \(K=0\) is Galileo's world. \(K&gt;0\) is Einstein's, with a top speed \(c=1/\sqrt K\) that no frame reaches. <span class="refs"><button type="button" class="ref" data-lean="Relativity:K_nonneg">K_nonneg</button><button type="button" class="ref" data-lean="Relativity:galileo_or_einstein">galileo_or_einstein</button></span></li>
+        <li>Speeds add as \((u+v)/(1+uv/c^2)\). The sum stays below \(c\), and \(c\) added to anything is \(c\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:velocity_addition">velocity_addition</button><button type="button" class="ref" data-lean="Relativity:velocity_addition_lt">velocity_addition_lt</button><button type="button" class="ref" data-lean="Relativity:light_speed_invariant">light_speed_invariant</button></span></li>
+        <li>All frames agree on \(t^2-Kx^2\), and \(E^2=(pc)^2+(mc^2)^2\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:interval_invariant_of_relativity">interval_invariant_of_relativity</button><button type="button" class="ref" data-lean="Relativity:energy_momentum">energy_momentum</button></span></li>
+        <li>Both worlds do obey the principle, so the theorem is not empty. <span class="refs"><button type="button" class="ref" data-lean="Relativity:galilean_relativity">galilean_relativity</button><button type="button" class="ref" data-lean="Relativity:lorentz_relativity">lorentz_relativity</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>Changes of frame are straight-line maps, and space has one dimension here. That frames keep the direction of the \(x\) axis.</p><p>Which world is ours. Logic allows both. S2 chooses \(K&gt;0\), because it says influences travel at a finite speed.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 7</b><span>What a particle is</span></div>
+      <ul>
+        <li>The six generators of rotations and boosts obey the Lorentz algebra. Half the Pauli matrices obey the rotation part, with \(s(s+1)=\tfrac34\). <span class="refs"><button type="button" class="ref" data-lean="Spin:lorentz_generators">lorentz_generators</button><button type="button" class="ref" data-lean="Spin:spin_comm_xy">spin_comm_xy</button><button type="button" class="ref" data-lean="Spin:spin_half_casimir">spin_half_casimir</button></span></li>
+        <li>With mass: a change of frame that leaves a particle at rest is a rotation of space. So a massive particle carries a spin. <span class="refs"><button type="button" class="ref" data-lean="Spin:little_group_massive">little_group_massive</button></span></li>
+        <li>Wherever rotations act on a finite number of levels, the top value of the spin is a whole number divided by two, and the ladder below it has \(2s+1\) rungs. <span class="refs"><button type="button" class="ref" data-lean="Spin:spin_is_half_integer">spin_is_half_integer</button><button type="button" class="ref" data-lean="Spin:spin_ladder">spin_ladder</button></span></li>
+        <li>Without mass: the changes of frame that keep a light ray's momentum are one rotation and two sideways shifts. On a finite number of levels the shifts must act as zero. Only the rotation is left, which is why a massless particle has two states of helicity and not \(2s+1\). <span class="refs"><button type="button" class="ref" data-lean="Spin:light_ray_fixed">light_ray_fixed</button><button type="button" class="ref" data-lean="Spin:little_group_massless">little_group_massless</button><button type="button" class="ref" data-lean="Spin:translations_act_trivially">translations_act_trivially</button></span></li>
+        <li>The polarization of a spin-1 carrier has helicity one. The product of two has helicity two, which is how a spin-2 carrier is built. <span class="refs"><button type="button" class="ref" data-lean="Gauge:helicity_one">helicity_one</button><button type="button" class="ref" data-lean="Gauge:helicity_adds">helicity_adds</button><button type="button" class="ref" data-lean="Gauge:helicity_two">helicity_two</button></span></li>
+        <li>With mass, the whole particle is built. All momenta of one mass are turned into each other by changes of frame. What is left over after the standard boosts is a rotation or a reflection of space, so a spin extends to an action of every change of frame. The action composes correctly and keeps total probability, and the particle at rest responds to a rotation through its spin. <span class="refs"><button type="button" class="ref" data-lean="Wigner:shell_is_one_orbit">shell_is_one_orbit</button><button type="button" class="ref" data-lean="Wigner:little_group_iff">little_group_iff</button><button type="button" class="ref" data-lean="Wigner:wigner_rotation">wigner_rotation</button><button type="button" class="ref" data-lean="Wigner:wignerElement_mul">wignerElement_mul</button><button type="button" class="ref" data-lean="Wigner:particle_from_mass_and_spin">particle_from_mass_and_spin</button><button type="button" class="ref" data-lean="Wigner:particle_at_rest_has_spin">particle_at_rest_has_spin</button><button type="button" class="ref" data-lean="Wigner:massiveParticle_total_weight">massiveParticle_total_weight</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The second half of Wigner's theorem: that every particle arises in this way and that the families do not break into smaller ones. It needs infinitely many dimensions and remains cited.</p><p>In the construction, sums over momenta stand in for integrals, and the spin is a whole number. Half-whole spin needs the double cover of the rotations, which was not set up.</p><p>No particle without mass is built. What is checked there is that one rotation and two sideways shifts keep a light ray's momentum, and how they must act.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 8</b><span>Fields, antimatter and exclusion</span></div>
+      <ul>
+        <li>If swapping two identical particles only multiplies the state by a number, that number is \(+1\) or \(-1\). <span class="refs"><button type="button" class="ref" data-lean="Exchange:exchange_sign">exchange_sign</button></span></li>
+        <li>Every state of a pair splits in exactly one way into a part that keeps its sign under the swap and a part that flips it. <span class="refs"><button type="button" class="ref" data-lean="Exchange:symmetric_antisymmetric">symmetric_antisymmetric</button></span></li>
+        <li>A state that flips its sign gives zero chance of two particles in the same state. This is Pauli's exclusion, for two particles and for any number. <span class="refs"><button type="button" class="ref" data-lean="Exchange:pauli_exclusion">pauli_exclusion</button><button type="button" class="ref" data-lean="Exchange:pauli_exclusion_many">pauli_exclusion_many</button><button type="button" class="ref" data-lean="Exchange:slater_eq_zero_of_same_state">slater_eq_zero_of_same_state</button></span></li>
+        <li>States that keep their sign carry no such ban. <span class="refs"><button type="button" class="ref" data-lean="Exchange:bosons_can_share">bosons_can_share</button></span></li>
+        <li>Changes made to two separate systems commute, so the order of two far-apart experiments cannot matter. <span class="refs"><button type="button" class="ref" data-lean="Composite:spacelike_commute">spacelike_commute</button></span></li>
+        <li>Which sign goes with which spin, part one. The direction between two events that no signal can connect can be reversed by a change of frame. A direction inside the light cone cannot. So a quantity that all observers agree on takes the same value at \(x\) and at \(-x\) whenever no signal can connect the two. <span class="refs"><button type="button" class="ref" data-lean="SpinStatistics:spacelike_can_be_reversed">spacelike_can_be_reversed</button><button type="button" class="ref" data-lean="SpinStatistics:timelike_cannot_be_reversed">timelike_cannot_be_reversed</button><button type="button" class="ref" data-lean="SpinStatistics:invariant_function_even_on_spacelike">invariant_function_even_on_spacelike</button></span></li>
+        <li>Part two. S2 says two such measurements cannot disturb each other. For a free field that holds only if the sign matches the spin. The sum over spin states is even for spin 0, which forces \(+1\), and odd for spin \(\tfrac12\), which forces \(-1\). In both cases the antiparticle's part must be present with the same weight as the particle's. So antimatter exists. <span class="refs"><button type="button" class="ref" data-lean="SpinStatistics:scalarSum_even">scalarSum_even</button><button type="button" class="ref" data-lean="SpinStatistics:weylSum_odd">weylSum_odd</button><button type="button" class="ref" data-lean="SpinStatistics:causality_forces_statistics_and_antimatter">causality_forces_statistics_and_antimatter</button><button type="button" class="ref" data-lean="SpinStatistics:spin_zero_needs_commutator">spin_zero_needs_commutator</button><button type="button" class="ref" data-lean="SpinStatistics:spin_half_needs_anticommutator">spin_half_needs_anticommutator</button><button type="button" class="ref" data-lean="SpinStatistics:antiparticle_cannot_be_dropped">antiparticle_cannot_be_dropped</button></span></li>
+        <li>S3 agrees. For spin \(\tfrac12\), the rule with the sign \(-1\) gives an energy with a floor. The other rule gives an energy with none. <span class="refs"><button type="button" class="ref" data-lean="SpinStatistics:fermion_energy_has_a_floor">fermion_energy_has_a_floor</button><button type="button" class="ref" data-lean="SpinStatistics:commutator_energy_has_no_floor">commutator_energy_has_no_floor</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>Three facts about free fields, all cited: a field is a sum over momenta of a part that removes a particle and a part that creates an antiparticle, the antiparticle's spin sum is the particle's at the opposite momentum up to one sign, and the field's two-point function is not zero outside the light cone.</p><p>The cases checked are spin 0 and spin \(\tfrac12\), with the spin-1 sum shown to be even. The theorem for every spin remains cited.</p><p>The item on separate systems is checked for two systems side by side. Fields extend it to every pair of regions that no signal can connect. That extension is cited.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 9</b><span>The short menu of forces</span></div>
+      <ul>
+        <li>The sideways shifts of Step 7 are honest changes of frame. They leave the carrier's momentum alone and add a multiple of that momentum to its polarization. So &ldquo;the same odds in every frame&rdquo; means exactly that this extra piece drops out. <span class="refs"><button type="button" class="ref" data-lean="Gauge:shiftFrame_lorentz">shiftFrame_lorentz</button><button type="button" class="ref" data-lean="Gauge:every_shift_is_a_change_of_frame">every_shift_is_a_change_of_frame</button><button type="button" class="ref" data-lean="Gauge:frame_invariance_iff_shift_invariance">frame_invariance_iff_shift_invariance</button><button type="button" class="ref" data-lean="Gauge:soft_frame_invariance_iff">soft_frame_invariance_iff</button></span></li>
+        <li>Spin 1: the chance of emitting a soft carrier is the same in every frame exactly when the charges going in equal the charges coming out. <span class="refs"><button type="button" class="ref" data-lean="Forces:charge_conservation">charge_conservation</button><button type="button" class="ref" data-lean="HigherSpin:spin_one_charge_conservation">spin_one_charge_conservation</button></span></li>
+        <li>Spin 2: the same demand holds exactly when the carrier pulls on everything with one strength. This is the equivalence principle. <span class="refs"><button type="button" class="ref" data-lean="Forces:invariant2_iff">invariant2_iff</button><button type="button" class="ref" data-lean="Forces:equivalence_principle">equivalence_principle</button><button type="button" class="ref" data-lean="Forces:equivalence_principle_iff">equivalence_principle_iff</button><button type="button" class="ref" data-lean="HigherSpin:spin_two_equivalence_principle">spin_two_equivalence_principle</button></span></li>
+        <li>Any spin \(j\): the extra piece drops out exactly when \(j\) separate sums over the particles vanish. For spin 3 and above, an explicit collision of two particles shows that this forces both strengths to be zero. No such carrier makes a long-range force. <span class="refs"><button type="button" class="ref" data-lean="HigherSpin:invariant_iff">invariant_iff</button><button type="button" class="ref" data-lean="HigherSpin:no_force_of_spin_three_or_more">no_force_of_spin_three_or_more</button><button type="button" class="ref" data-lean="HigherSpin:carrier_menu">carrier_menu</button></span></li>
+        <li>Among field equations with two derivatives, charge conservation leaves only Maxwell's, and conservation of energy and momentum leaves only Einstein's, in its weak-field form. <span class="refs"><button type="button" class="ref" data-lean="Forces:maxwell_unique">maxwell_unique</button><button type="button" class="ref" data-lean="Forces:spin_two_equation_unique">spin_two_equation_unique</button><button type="button" class="ref" data-lean="Forces:only_einstein">only_einstein</button></span></li>
+        <li>In empty space, any wave of light or of curvature travels at the top speed, and such a wave of curvature exists. <span class="refs"><button type="button" class="ref" data-lean="Forces:light_travels_at_top_speed">light_travels_at_top_speed</button><button type="button" class="ref" data-lean="Forces:ripples_travel_at_top_speed">ripples_travel_at_top_speed</button><button type="button" class="ref" data-lean="Forces:gravitational_wave_exists">gravitational_wave_exists</button></span></li>
+        <li>For sources at rest, the exchange of spin 1 and of spin 2 come with opposite signs. Like charges repel and masses attract. <span class="refs"><button type="button" class="ref" data-lean="Forces:static_spin_one">static_spin_one</button><button type="button" class="ref" data-lean="Forces:static_spin_two">static_spin_two</button><button type="button" class="ref" data-lean="Forces:spin_one_and_two_opposite">spin_one_and_two_opposite</button></span></li>
+        <li>Light's energy and pressure cancel in the one quantity a spin-0 force could feel, so such a force cannot bend light. <span class="refs"><button type="button" class="ref" data-lean="Forces:maxwell_stress_traceless">maxwell_stress_traceless</button><button type="button" class="ref" data-lean="Forces:radiation_traceless">radiation_traceless</button></span></li>
+        <li>A carrier with mass gives the force \(e^{-\mu r}/r\), which fades by a factor \(e\) over each distance \(1/\mu\). <span class="refs"><button type="button" class="ref" data-lean="Forces:yukawa_solves">yukawa_solves</button><button type="button" class="ref" data-lean="Forces:yukawa_range">yukawa_range</button></span></li>
+        <li>Several spin-1 carriers: if their charges close under commutators, the numbers that say how they close obey the laws of a continuous symmetry group. <span class="refs"><button type="button" class="ref" data-lean="Forces:charges_form_lie_algebra">charges_form_lie_algebra</button></span></li>
+              <li>Where the soft factor comes from. A carrier attaches to one line of the collision through a vertex, and the particle then travels with a propagator. When the carrier is soft the propagator has a pole. Vertex over pole is \(e\,(p\cdot\varepsilon)/(p\cdot q)\), with the opposite sign for a particle that enters. Added over all lines, this is exactly the factor the step starts from. <span class="refs"><button type="button" class="ref" data-lean="Soft:pole_outgoing">pole_outgoing</button><button type="button" class="ref" data-lean="Soft:scalar_soft_factor_outgoing">scalar_soft_factor_outgoing</button><button type="button" class="ref" data-lean="Soft:scalar_soft_factor_incoming">scalar_soft_factor_incoming</button><button type="button" class="ref" data-lean="Soft:soft1_from_poles">soft1_from_poles</button></span></li>
+        <li>A particle of spin \(\tfrac12\) gives the same leading factor as one without spin, and a carrier of spin 2 gives \(g\,\varepsilon(p,p)/(p\cdot q)\). Dirac's matrices are written down and checked. <span class="refs"><button type="button" class="ref" data-lean="Soft:fermion_soft_numerator">fermion_soft_numerator</button><button type="button" class="ref" data-lean="Soft:gam_clifford">gam_clifford</button><button type="button" class="ref" data-lean="Soft:graviton_soft_factor_outgoing">graviton_soft_factor_outgoing</button></span></li>
+        <li>Curved geometry, built from the ground up with no approximation. For any metric there is exactly one connection without torsion that fits it. Its curvature obeys both Bianchi identities, the Ricci tensor is symmetric, and Einstein's tensor \(R_{\mu\nu}-\tfrac12Rg_{\mu\nu}\) has zero divergence. No other mix of the Ricci tensor and the metric does, apart from adding a constant multiple of the metric. <span class="refs"><button type="button" class="ref" data-lean="Curvature:exists_unique_connection">exists_unique_connection</button><button type="button" class="ref" data-lean="Curvature:first_bianchi">first_bianchi</button><button type="button" class="ref" data-lean="Curvature:second_bianchi">second_bianchi</button><button type="button" class="ref" data-lean="Curvature:ricci_symm">ricci_symm</button><button type="button" class="ref" data-lean="Curvature:contracted_bianchi">contracted_bianchi</button><button type="button" class="ref" data-lean="Curvature:einstein_tensor_conserved">einstein_tensor_conserved</button><button type="button" class="ref" data-lean="Curvature:conserved_iff">conserved_iff</button></span></li>
+        <li>The weak-field equation that conservation singled out above is Einstein's tensor to first order. For a metric that is flat plus one small wave, the exact tensor equals that equation up to terms of second order in the wave. So the conservation law found there is the Bianchi identity at first order. <span class="refs"><button type="button" class="ref" data-lean="Curvature:riemann_to_first_order">riemann_to_first_order</button><button type="button" class="ref" data-lean="Curvature:einstein_first_order_candidate">einstein_first_order_candidate</button><button type="button" class="ref" data-lean="Curvature:firstOrder_einstein_eq_candidate">firstOrder_einstein_eq_candidate</button><button type="button" class="ref" data-lean="Curvature:weak_field_conservation_from_bianchi">weak_field_conservation_from_bianchi</button></span></li>
+        <li>The assumptions of the last two items can be met: by smooth functions on \(\mathbb R^n\) with any smooth metric, and by a curved example with polynomial entries. <span class="refs"><button type="button" class="ref" data-lean="Curvature:smoothD_commuting">smoothD_commuting</button><button type="button" class="ref" data-lean="Curvature:smooth_einstein_tensor_conserved">smooth_einstein_tensor_conserved</button><button type="button" class="ref" data-lean="Curvature:curved_example_meets_assumptions">curved_example_meets_assumptions</button></span></li>
+        <li>Maxwell's equations in curved spacetime, with no approximation. The field built from a potential does not change when the potential is shifted by a gradient, and it obeys the equation without a source in every geometry. The equation with a source forces charge to be conserved in every geometry. Among candidate equations with four free numbers, two of them the strengths of curvature terms, blindness to that shift in every geometry leaves exactly one, up to scale. In flat spacetime it is the equation that conservation singled out above. <span class="refs"><button type="button" class="ref" data-lean="Maxwell:gauge_invariant">gauge_invariant</button><button type="button" class="ref" data-lean="Maxwell:homogeneous_maxwell_covariant">homogeneous_maxwell_covariant</button><button type="button" class="ref" data-lean="Maxwell:charge_conservation">charge_conservation</button><button type="button" class="ref" data-lean="Maxwell:source_must_be_conserved">source_must_be_conserved</button><button type="button" class="ref" data-lean="Maxwell:curved_maxwell_unique">curved_maxwell_unique</button><button type="button" class="ref" data-lean="Maxwell:flat_current_eq_candidate">flat_current_eq_candidate</button><button type="button" class="ref" data-lean="Maxwell:flat_current_conserved">flat_current_conserved</button></span></li>
+        <li>The energy and momentum of light. Its tensor is symmetric, has zero trace in four dimensions, and its divergence is the current times the field. Put it into Einstein's equation next to the energy of matter. Einstein's tensor has no divergence, so the energy and momentum of matter must change by exactly the current times the field. Einstein's equation and Maxwell's equations force the Lorentz force. <span class="refs"><button type="button" class="ref" data-lean="Maxwell:stress_symm">stress_symm</button><button type="button" class="ref" data-lean="Maxwell:stress_traceless_in_four_dimensions">stress_traceless_in_four_dimensions</button><button type="button" class="ref" data-lean="Maxwell:stress_divergence">stress_divergence</button><button type="button" class="ref" data-lean="Maxwell:lorentz_force_from_field_equations">lorentz_force_from_field_equations</button><button type="button" class="ref" data-lean="Maxwell:lorentz_force_of_metric">lorentz_force_of_metric</button></span></li>
+        <li>These statements hold for smooth fields on \(\mathbb R^n\) with any smooth metric, and a curved example has a field with a current that is not zero. <span class="refs"><button type="button" class="ref" data-lean="Maxwell:smooth_charge_conservation">smooth_charge_conservation</button><button type="button" class="ref" data-lean="Maxwell:smooth_stress_divergence">smooth_stress_divergence</button><button type="button" class="ref" data-lean="Maxwell:curved_example_has_current">curved_example_has_current</button><button type="button" class="ref" data-lean="Maxwell:curved_example_charge_conservation">curved_example_charge_conservation</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>Two rules of quantum field theory: a carrier attaches to a line through one vertex, and a particle travels between events with a propagator. Both are cited. The link from the sign of an exchange to push or pull.</p><p>The list of candidate equations, each with two derivatives.</p><p>The step from the weak-field equation to Einstein's full equation. Deser's argument and Lovelock's theorem remain cited. Lean checks what they rest on: the full tensor is conserved, nothing else of its kind is, and its first-order part is the weak-field equation.</p><p>Curved geometry is treated in one coordinate patch, with the inverse of the metric given. That the objects do not depend on the choice of coordinates is not treated.</p><p>That the law of light in curved spacetime is the flat law written for every coordinate system. This is the principle of equivalence, and the step is made in words. The flat limit is checked for one plane wave. The Lorentz force appears as a balance of energy and momentum, with Einstein's full equation as the starting point. The path of a single point charge is not treated.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 10</b><span>The charges are forced</span></div>
+      <ul>
+        <li>For one family of quarks and leptons, the four anomaly sums vanish exactly when the up quark has charge \(\tfrac23\) and the electron \(-1\). <span class="refs"><button type="button" class="ref" data-lean="Charges:charges_forced">charges_forced</button></span></li>
+        <li>Then the down quark has \(-\tfrac13\), the neutrino and the neutron 0, the proton 1, and hydrogen is exactly neutral. <span class="refs"><button type="button" class="ref" data-lean="Charges:our_world">our_world</button></span></li>
+        <li>Three families give the same answer. With a right-handed neutrino the charges are fixed only up to one line, on which hydrogen is still neutral. <span class="refs"><button type="button" class="ref" data-lean="Charges:three_families">three_families</button><button type="button" class="ref" data-lean="Charges:charges_with_right_handed_neutrino">charges_with_right_handed_neutrino</button><button type="button" class="ref" data-lean="Charges:on_the_line">on_the_line</button></span></li>
+        <li>With all five hypercharges left free, the sums allow only the pattern of our world, up to scale and a swap of names, or a trivial one. <span class="refs"><button type="button" class="ref" data-lean="Charges:hypercharges_forced">hypercharges_forced</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>That the four sums must vanish. This is a theorem of quantum field theory and is cited.</p><p>The shape of a family: which particles feel the strong and weak forces. That comes from experiment.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>Step 11</b><span>One formula</span></div>
+      <ul>
+        <li>\(G\), \(\hbar\) and \(c\) combine into a length, a time and a mass in exactly one way each. <span class="refs"><button type="button" class="ref" data-lean="Scales:planck_length_exponents">planck_length_exponents</button><button type="button" class="ref" data-lean="Scales:planck_time_exponents">planck_time_exponents</button><button type="button" class="ref" data-lean="Scales:planck_mass_exponents">planck_mass_exponents</button></span></li>
+        <li>The numbers on the page hold: the Planck length is between 1.616 and \(1.617\times10^{-35}\) m, and at the energy of the largest collider quantum gravity is weaker by a factor near \(10^{-30}\). <span class="refs"><button type="button" class="ref" data-lean="Scales:planck_length_value">planck_length_value</button><button type="button" class="ref" data-lean="Scales:planck_energy_value">planck_energy_value</button><button type="button" class="ref" data-lean="Scales:lhc_suppression_value">lhc_suppression_value</button><button type="button" class="ref" data-lean="Scales:suppression_identity">suppression_identity</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>The one formula itself, and the quantum corrections to gravity computed from it. Both remain cited.</p></div>
+    </div>
+
+    <div class="proof">
+      <div class="proof-id"><b>The edge</b><span>Where the formula stops, and the tenth axiom</span></div>
+      <ul>
+        <li>The uncertainty relation that the estimate starts from. For any two measurements \(A\) and \(B\) and any state, the product of their spreads is at least half the size of the average of \(AB-BA\). When \(AB-BA=i\hbar\), that is \(\hbar/2\). No pair of that kind fits into finitely many levels. <span class="refs"><button type="button" class="ref" data-lean="Uncertainty:robertson">robertson</button><button type="button" class="ref" data-lean="Uncertainty:canonical_pair">canonical_pair</button><button type="button" class="ref" data-lean="Uncertainty:spread_sq">spread_sq</button><button type="button" class="ref" data-lean="Uncertainty:no_canonical_pair_of_matrices">no_canonical_pair_of_matrices</button></span></li>
+        <li>A probe fine enough to see a distance has its own horizon. The horizon stays inside that distance exactly when the distance is at least \(\sqrt{2G\hbar/c^3}\), which is about \(2.3\times10^{-35}\) m. <span class="refs"><button type="button" class="ref" data-lean="Edge:smallest_length">smallest_length</button><button type="button" class="ref" data-lean="Edge:smallest_length_value">smallest_length_value</button></span></li>
+        <li>The quantum blur of a mass and its horizon are equal at one mass only, near 15 micrograms. Lighter things are wider than their horizons. <span class="refs"><button type="button" class="ref" data-lean="Edge:crossing_mass">crossing_mass</button><button type="button" class="ref" data-lean="Edge:crossing_mass_value">crossing_mass_value</button><button type="button" class="ref" data-lean="Edge:blur_wider_for_light_masses">blur_wider_for_light_masses</button></span></li>
+        <li>For a black hole, an entropy of one quarter of the area in Planck units fits the law \(dE=T\,dS\), and no other fraction does. A heavier black hole is colder. <span class="refs"><button type="button" class="ref" data-lean="Scales:first_law">first_law</button><button type="button" class="ref" data-lean="Scales:quarter_is_forced">quarter_is_forced</button><button type="button" class="ref" data-lean="Scales:entropy_eq_area_law">entropy_eq_area_law</button><button type="button" class="ref" data-lean="Edge:heavier_is_colder">heavier_is_colder</button></span></li>
+        <li>Counting one cell for each Planck volume overshoots the area bound by a factor that grows with the radius. The horizon of the visible universe allows about \(5\times10^{122}\) bits. <span class="refs"><button type="button" class="ref" data-lean="Edge:volume_count_over_area_bound">volume_count_over_area_bound</button><button type="button" class="ref" data-lean="Edge:universe_qubits">universe_qubits</button></span></li>
+        <li>An observer with steady acceleration has a horizon. No signal from behind one fixed light ray ever reaches them, however long they wait. A black hole's temperature is the temperature of such a horizon at the acceleration \(c^4/4GM\). <span class="refs"><button type="button" class="ref" data-lean="Horizon:accelerating_observer_has_a_horizon">accelerating_observer_has_a_horizon</button><button type="button" class="ref" data-lean="Horizon:observer_path">observer_path</button><button type="button" class="ref" data-lean="Horizon:black_hole_temperature_is_horizon_temperature">black_hole_temperature_is_horizon_temperature</button></span></li>
+        <li>Why such a horizon is warm. Along the path of an observer with steady acceleration \(a\), the vacuum's two-point function repeats in imaginary time with the period \(2\pi c/a\) and with no smaller one. It is exactly the thermal function of a field at rest, which is a sum over images. So the observer finds the temperature \(\hbar a/2\pi c k_B\), and the mixing of wave modes across the horizon gives Planck's spectrum at that temperature. <span class="refs"><button type="button" class="ref" data-lean="Unruh:vacuumOnWorldline_periodic">vacuumOnWorldline_periodic</button><button type="button" class="ref" data-lean="Unruh:vacuumOnWorldline_no_smaller_period">vacuumOnWorldline_no_smaller_period</button><button type="button" class="ref" data-lean="Unruh:vacuumOnWorldline_eq_thermal">vacuumOnWorldline_eq_thermal</button><button type="button" class="ref" data-lean="Unruh:thermal_eq_sum_of_images">thermal_eq_sum_of_images</button><button type="button" class="ref" data-lean="Unruh:unruh_temperature">unruh_temperature</button><button type="button" class="ref" data-lean="Unruh:planck_from_bogoliubov">planck_from_bogoliubov</button><button type="button" class="ref" data-lean="Unruh:planck_at_unruh_temperature">planck_at_unruh_temperature</button></span></li>
+        <li>Close to the horizon of a black hole the geometry is the one seen by an accelerated observer, with \(a=c^4/4GM\). The same rule then gives Hawking's temperature. <span class="refs"><button type="button" class="ref" data-lean="Unruh:near_horizon_limit">near_horizon_limit</button><button type="button" class="ref" data-lean="Unruh:surfaceGravity_schwarzschild">surfaceGravity_schwarzschild</button><button type="button" class="ref" data-lean="Unruh:hawking_temperature">hawking_temperature</button><button type="button" class="ref" data-lean="Unruh:hawking_temperature_eq_unruh">hawking_temperature_eq_unruh</button></span></li>
+        <li>The algebra inside Jacobson's argument. A quantity that vanishes along every light ray is a multiple of the metric. So if curvature and energy match along every light ray, they obey Einstein's equation up to one number at each point. <span class="refs"><button type="button" class="ref" data-lean="Horizon:multiple_of_metric">multiple_of_metric</button><button type="button" class="ref" data-lean="Horizon:einstein_up_to_metric">einstein_up_to_metric</button><button type="button" class="ref" data-lean="Horizon:light_ray_relation_iff">light_ray_relation_iff</button></span></li>
+        <li>The geometry inside Jacobson's argument. From the law for neighboring light rays comes Raychaudhuri's equation: the curvature along a ray sets the rate at which a bundle of rays draws together, so the area of a patch of horizon changes at a definite rate. If heat equals temperature times the change of entropy on every short stretch, then curvature and energy match along that light ray, \(R(k,k)=8\pi G\,T(k,k)\). The assumptions can all be met at once. <span class="refs"><button type="button" class="ref" data-lean="Raychaudhuri:riccati_of_jacobi">riccati_of_jacobi</button><button type="button" class="ref" data-lean="Raychaudhuri:raychaudhuri">raychaudhuri</button><button type="button" class="ref" data-lean="Raychaudhuri:area_rate">area_rate</button><button type="button" class="ref" data-lean="Raychaudhuri:focusing">focusing</button><button type="button" class="ref" data-lean="Raychaudhuri:clausius_gives_light_ray_relation">clausius_gives_light_ray_relation</button><button type="button" class="ref" data-lean="Raychaudhuri:jacobson_geometric_half">jacobson_geometric_half</button><button type="button" class="ref" data-lean="Raychaudhuri:jacobson_assumptions_can_hold">jacobson_assumptions_can_hold</button></span></li>
+        <li>The last step of the argument. If the Ricci tensor plus some multiple of the metric equals a conserved source, the Bianchi identity fixes that multiple: it is a constant minus half the scalar curvature. The result is Einstein's equation with a cosmological constant. For smooth fields the constant is a real number. <span class="refs"><button type="button" class="ref" data-lean="Curvature:cosmological_constant_step">cosmological_constant_step</button><button type="button" class="ref" data-lean="Curvature:einstein_equation_with_cosmological_constant">einstein_equation_with_cosmological_constant</button><button type="button" class="ref" data-lean="Curvature:smooth_einstein_equation">smooth_einstein_equation</button></span></li>
+        <li>The temperature of a horizon times its entropy for each unit of area is \(a c^2/(8\pi G)\). Planck's constant cancels, which is how a quantum axiom can give a classical law. <span class="refs"><button type="button" class="ref" data-lean="Horizon:heat_per_area">heat_per_area</button><button type="button" class="ref" data-lean="Scales:jacobson_constant">jacobson_constant</button></span></li>
+      </ul>
+      <div class="rest"><b>Taken as given</b><p>That position and momentum are a pair with \(AB-BA=i\hbar\). Such a pair needs infinitely many levels and was not built.</p><p>The formula for a black hole's radius. For the warmth of a horizon, three facts of quantum field theory: the vacuum's two-point function, the rule that a state is thermal when that function repeats in imaginary time, and the rule that counts particles from the mixing of modes. Hawking's own calculation, with a collapsing star, remains cited.</p><p>For the geometry inside Jacobson's argument: the law for neighboring light rays, \(J''=-KJ\), with the trace of \(K\) equal to the curvature along the ray. Lean's library has no light rays in curved spacetime, so this law is an assumption. The three parts of the argument are proved apart and joined in words.</p><p>H itself. It is a conjecture.</p></div>
+    </div>
+
+  </div>
+
+  <h3>Where the machine went past the page</h3>
+  <p>The page marks some results as cited and leans on others without proof. A good number of them turned out to be within reach, in whole or in part, and are proved in the files.</p>
+  <ul class="plain">
+    <li><b>Step 2.</b> The averaging argument is now a theorem, and so is the whole chain from symmetry to the ball.</li>
+    <li><b>Step 4.</b> The Schr&ouml;dinger equation needs no assumption that change has a rate. Continuity gives it.</li>
+    <li><b>Step 3.</b> The reason the ball has three dimensions is now a theorem. Two bits can share a bit only if it does.</li>
+    <li><b>Steps 3 to 5.</b> Quantum theory with any number of levels obeys A2, A3, A4 and the no-signalling part of S2. Real quantum theory fails A2 on a named pair of states.</li>
+    <li><b>Step 5.</b> Unentangled states stay within Bell's limit, and no exchange of separate operations and messages can lead from them to the singlet. One interaction between two bits generates every change of the pair.</li>
+    <li><b>Step 7.</b> A particle with mass is built from its mass and its spin, by Wigner's recipe.</li>
+    <li><b>Step 8.</b> The link between spin and the exchange sign, and the need for antimatter, are proved for spin 0 and spin \(\tfrac12\) from three cited facts about free fields.</li>
+    <li><b>Step 9.</b> Starting from the form of soft emission, Weinberg's argument is carried through for every spin. The shift of the polarization is no longer assumed. It is derived as a change of frame. Curved geometry is built from the ground up: Einstein's tensor is conserved exactly, and the weak-field equation is its first-order part. Maxwell's equations are proved in curved spacetime with no approximation, and together with Einstein's equation they force the Lorentz force.</li>
+    <li><b>The edge.</b> The general uncertainty relation is proved. So is the warmth of horizons, from three cited facts about fields. So are all three parts of Jacobson's argument, from one assumed law for light rays.</li>
+  </ul>
+
+  <figure class="fig wide" id="fig-lean">
+    <div class="fig-head">
+      <h3>The Lean source</h3>
+      <p>Every file of the project. Choose a file, or press a name in the table above to jump to its statement.</p>
+    </div>
+    <div class="btn-row" id="lean-files" aria-label="Lean files"></div>
+    <label class="lean-pick"><span>File</span><select id="lean-select" aria-label="Lean file"></select></label>
+    <div class="lean-bar"><span class="path" id="lean-path"></span><button type="button" class="btn" id="lean-copy">Copy this file</button></div>
+    <pre class="lean-src" id="lean-src" tabindex="0" aria-label="Lean source code"><span class="l">Loading the Lean files.</span></pre>
+    <figcaption>A statement starts with <code>theorem</code>, then a name, the assumptions in brackets, a colon and the claim. Everything after <code>:=</code> is the proof, which only the machine needs to read. Grey text is commentary.</figcaption>
+  </figure>
+
+  <h3>How to run the check</h3>
+  <p>The project is a standard Lean 4 project built on Mathlib, the community library of formal mathematics. It needs Lean 4.33.0 and the matching Mathlib, both of which the first command fetches.</p>
+  <pre class="cmd">lake exe cache get        # download Lean's library, already compiled
+lake build                # check every proof in the project
+lake env lean Audit.lean  # list each theorem and the axioms it rests on</pre>
+  <p>The last command prints the count of theorems and the axioms they use. It reports the standard three: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They are the ones ordinary mathematics uses.</p>
+
+  <h3>What the machine did not check</h3>
+  <ul class="plain">
+    <li><b>The axioms.</b> A1 to A5 and S1 to S4 are claims about nature. They enter the theorems as assumptions, each written out as mathematics. No program can prove them.</li>
+    <li><b>The translation.</b> Whether a formal statement means what the page says in words is a matter of reading it. The statements are short for that reason.</li>
+    <li><b>The cited theorems.</b> These remain on trust in the published proofs: the extension from one bit to \(N\) levels, the second half of Wigner's classification, the form of a free field and of soft emission, spin and statistics beyond spin \(\tfrac12\), Einstein's full equation from its weak-field form, the vanishing of anomalies, the quantum corrections to gravity, Hawking's own calculation, and the law for neighboring light rays.</li>
+    <li><b>The joins.</b> Most steps are proved one at a time, each from its own stated assumptions. That the conclusion of one step is the assumption of the next is, in most places, said in words and not checked. The <a href="../">proof map</a> shows which joins the machine checked.</li>
+    <li><b>A theory of everything.</b> None was proved, here or anywhere. The ledger above still stands as written. What the machine adds is confidence that the steps marked as shown contain no slip of logic or algebra.</li>
+  </ul>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <p class="eyebrow">Further reading</p>
+  <h2>Sources</h2>
+  <h3>A readable overview</h3>
+  <ul class="sources">
+    <li>Philip Ball, <a href="https://www.quantamagazine.org/quantum-theory-rebuilt-from-simple-physical-principles-20170830/">Quantum Theory Rebuilt From Simple Physical Principles</a>, Quanta Magazine, 2017.</li>
+  </ul>
+  <h3>Part one</h3>
+  <ul class="sources">
+    <li>Lucien Hardy, <a href="https://arxiv.org/abs/quant-ph/0101012">Quantum Theory From Five Reasonable Axioms</a>, 2001. The first reconstruction, and the counting argument of Step 3.</li>
+    <li>Borivoje Dakić and Časlav Brukner, <a href="https://arxiv.org/abs/0911.0695">Quantum Theory and Beyond: Is Entanglement Special?</a>, 2009. The three-axiom version.</li>
+    <li>Lluís Masanes and Markus Müller, <a href="https://arxiv.org/abs/1004.1483">A derivation of quantum theory from physical requirements</a>, New Journal of Physics 13, 063001 (2011). The five axioms used here, and the ball argument of Step 2.</li>
+    <li>Giulio Chiribella, Giacomo Mauro D'Ariano and Paolo Perinotti, <a href="https://arxiv.org/abs/1011.6451">Informational derivation of Quantum Theory</a>, Physical Review A 84, 012311 (2011).</li>
+    <li>Gonzalo de la Torre, Lluís Masanes, Anthony Short and Markus Müller, <a href="https://arxiv.org/abs/1110.5482">Deriving quantum theory from its local structure and reversibility</a>, Physical Review Letters 109, 090403 (2012). Cited in Step 5.</li>
+    <li>Lluís Masanes, Markus Müller, David Pérez-García and Remigiusz Augusiak, <a href="https://arxiv.org/abs/1111.4060">Entanglement and the three-dimensionality of the Bloch ball</a>, Journal of Mathematical Physics 55, 122203 (2014). Cited in Step 3.</li>
+  </ul>
+  <h3>Part two: Steps 6 to 9</h3>
+  <ul class="sources">
+    <li>Jean-Marc Lévy-Leblond, One more derivation of the Lorentz transformation, American Journal of Physics 44, 271 (1976). Step 6. The argument goes back to Vladimir Ignatowski in 1910.</li>
+    <li>Eugene Wigner, On Unitary Representations of the Inhomogeneous Lorentz Group, Annals of Mathematics 40, 149 (1939). Step 7.</li>
+    <li>Markus Müller and Lluís Masanes, <a href="https://arxiv.org/abs/1206.0630">Three-dimensionality of space and the quantum bit: an information-theoretic approach</a>, New Journal of Physics 15, 053040 (2013). Max Tegmark, <a href="https://arxiv.org/abs/gr-qc/9702052">On the dimensionality of spacetime</a>, Classical and Quantum Gravity 14, L69 (1997).</li>
+    <li>Steven Weinberg, The Quantum Theory of Fields, Volume 1: Foundations, Cambridge University Press, 1995. Raymond Streater and Arthur Wightman, PCT, Spin and Statistics, and All That, 1964. Step 8.</li>
+    <li>Steven Weinberg, Photons and Gravitons in S-Matrix Theory: Derivation of Charge Conservation and Equality of Gravitational and Inertial Mass, Physical Review 135, B1049 (1964), and Photons and Gravitons in Perturbation Theory: Derivation of Maxwell's and Einstein's Equations, Physical Review 138, B988 (1965). Step 9.</li>
+    <li>Stanley Deser, <a href="https://arxiv.org/abs/gr-qc/0411023">Self-Interaction and Gauge Invariance</a>, General Relativity and Gravitation 1, 9 (1970). David Lovelock, The Einstein tensor and its generalizations, Journal of Mathematical Physics 12, 498 (1971).</li>
+    <li>Pierre Touboul and others, <a href="https://arxiv.org/abs/2209.15487">MICROSCOPE Mission: Final Results of the Test of the Equivalence Principle</a>, Physical Review Letters 129, 121102 (2022).</li>
+    <li>LIGO, Virgo, Fermi GBM and INTEGRAL collaborations, <a href="https://arxiv.org/abs/1710.05834">Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A</a>, The Astrophysical Journal Letters 848, L13 (2017).</li>
+  </ul>
+  <h3>Part two: Steps 10 and 11</h3>
+  <ul class="sources">
+    <li>Claude Bouchiat, John Iliopoulos and Philippe Meyer, An anomaly-free version of Weinberg's model, Physics Letters B 38, 519 (1972). Luis Alvarez-Gaumé and Edward Witten, Gravitational anomalies, Nuclear Physics B 234, 269 (1984).</li>
+    <li>C. Q. Geng and R. E. Marshak, Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint, Physical Review D 39, 693 (1989). Joseph Minahan, Pierre Ramond and R. C. Warner, Comment on anomaly cancellation in the standard model, Physical Review D 41, 715 (1990).</li>
+    <li>K. S. Babu and Rabindra Mohapatra, Is there a connection between quantization of electric charge and a Majorana neutrino?, Physical Review Letters 63, 938 (1989). The caveat about neutrinos.</li>
+    <li>G. Bressi and others, <a href="https://arxiv.org/abs/1102.2766">Testing the neutrality of matter by acoustic means in a spherical resonator</a>, Physical Review A 83, 052101 (2011).</li>
+    <li>Sean Carroll, <a href="https://arxiv.org/abs/2101.07884">The Quantum Field Theory on Which the Everyday World Supervenes</a>, 2021.</li>
+    <li>John Donoghue, <a href="https://arxiv.org/abs/gr-qc/9405057">General relativity as an effective field theory: The leading quantum corrections</a>, Physical Review D 50, 3874 (1994). Niels Bjerrum-Bohr, John Donoghue and Barry Holstein, <a href="https://arxiv.org/abs/hep-th/0211072">Quantum Gravitational Corrections to the Nonrelativistic Scattering Potential of Two Masses</a>, Physical Review D 67, 084033 (2003).</li>
+  </ul>
+  <h3>Part two: the edge and beyond</h3>
+  <ul class="sources">
+    <li>Jacob Bekenstein, Black holes and entropy, Physical Review D 7, 2333 (1973). Stephen Hawking, Particle creation by black holes, Communications in Mathematical Physics 43, 199 (1975).</li>
+    <li>Raphael Bousso, <a href="https://arxiv.org/abs/hep-th/0203101">The holographic principle</a>, Reviews of Modern Physics 74, 825 (2002).</li>
+    <li>Ted Jacobson, <a href="https://arxiv.org/abs/gr-qc/9504004">Thermodynamics of Spacetime: The Einstein Equation of State</a>, Physical Review Letters 75, 1260 (1995), and <a href="https://arxiv.org/abs/1505.04753">Entanglement Equilibrium and the Einstein Equation</a>, Physical Review Letters 116, 201101 (2016).</li>
+    <li>Juan Maldacena, <a href="https://arxiv.org/abs/hep-th/9711200">The Large N Limit of Superconformal Field Theories and Supergravity</a>, Advances in Theoretical and Mathematical Physics 2, 231 (1998).</li>
+    <li>Lucien Hardy, <a href="https://arxiv.org/abs/gr-qc/0509120">Probability Theories with Dynamic Causal Structure: A New Framework for Quantum Gravity</a>, 2005.</li>
+    <li>Ognyan Oreshkov, Fabio Costa and Časlav Brukner, <a href="https://arxiv.org/abs/1105.4464">Quantum correlations with no causal order</a>, Nature Communications 3, 1092 (2012).</li>
+    <li>Sougato Bose and others, <a href="https://arxiv.org/abs/1707.06050">A Spin Entanglement Witness for Quantum Gravity</a>, Physical Review Letters 119, 240401 (2017). Chiara Marletto and Vlatko Vedral, <a href="https://arxiv.org/abs/1707.06036">Gravitationally-induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity</a>, Physical Review Letters 119, 240402 (2017).</li>
+  </ul>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

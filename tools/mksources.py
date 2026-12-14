@@ -4,7 +4,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN = os.path.join(ROOT, 'lean')
-OUT = os.path.join(os.environ.get('SITE', ROOT), 'lean-sources.json')
+OUT = os.path.join(os.environ.get('SITE', ROOT), 'info', 'lean-sources.json')
 
 # (file key, tab label, path relative to the Lean project)
 ORDER = [

@@ -3,15 +3,15 @@
 
 Usage: insert_checked.py THEOREMS FILES LINES
 Reads checked.html and fills.json (placeholder text) from this folder, and the
-Lean bundle that mksources.py wrote, then edits /Users/kuprel/quantum/index.html.
+Lean bundle that mksources.py wrote, then edits /Users/kuprel/quantum/info/index.html.
 Refuses to write if any reference button points at a name the bundle does not declare.
 """
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.environ.get('SITE', '/Users/kuprel/quantum')        # folder that holds the page
-PAGE = os.path.join(SITE, 'index.html')
-BUNDLE = os.path.join(SITE, 'lean-sources.json')
+SITE = os.environ.get('SITE', '/Users/kuprel/quantum')        # repository root
+PAGE = os.path.join(SITE, 'info', 'index.html')
+BUNDLE = os.path.join(SITE, 'info', 'lean-sources.json')
 FILLS = os.environ.get('FILLS', os.path.join(HERE, 'fills.json'))
 
 theorems, files, lines = sys.argv[1:4]

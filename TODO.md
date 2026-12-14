@@ -212,11 +212,12 @@ the box from assumed to axiom.
    Run `python3 map/tools/leanindex.py` then `node map/tools/check.js` from the root.
    The header count now comes from `formal.js`. Improve dependency detection using
    elaborated Lean constants in place of text matching.
-3. Update `tools/checked.html` and the short explanatory sections in `index.html`.
+3. Update `tools/checked.html` and the short explanatory sections in `info/index.html`.
    Run `python3 tools/mksources.py` then
    `python3 tools/insert_checked.py THEOREMS FILES LINES` with the printed counts.
    Render both local pages and check links, search and layout.
 4. The repository is public. GitHub Pages serves this site from `main`.
-   The proof map is https://kuprel.github.io/physics-lean/map/ and the essay
-   is https://kuprel.github.io/physics-lean/ . Push `main` after every major
-   theorem so the page stays current.
+   The proof map is https://kuprel.github.io/physics-lean/ and the long page
+   is https://kuprel.github.io/physics-lean/info/ . The old map address
+   redirects to the front page. Push `main` after every major theorem so the
+   page stays current.

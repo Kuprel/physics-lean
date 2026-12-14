@@ -77,6 +77,8 @@
     return el('rect', { class: 'shape', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx });
   }
   const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
+  const defs = el('defs');
+  svg.appendChild(defs);
   const nodeEl = {}, order = NODES.slice().sort(byPlace);
   order.forEach((n, i) => {
     const b = L.byId[n.id];
@@ -87,8 +89,12 @@
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b));
-    const lines = n.l.split('|'), LH = 15.5, y0 = b.cy - (lines.length - 1) * LH / 2 + 4.4;
-    lines.forEach((s, j) => g.appendChild(el('text', { x: b.cx, y: y0 + j * LH, class: j === 0 && n.k === 'ax' && !n.span ? 'tag' : null }, s)));
+    const clip = el('clipPath', { id: 'nclip-' + n.id, clipPathUnits: 'userSpaceOnUse' });
+    clip.appendChild(el('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: b.h - 2 }));
+    defs.appendChild(clip);
+    const copy = el('g', { class: 'copy', 'clip-path': 'url(#nclip-' + n.id + ')' });
+    g.appendChild(copy);
+    n._copy = copy; n._box = b;
     if (n.k !== 'ax') {
       const badge = el('g', { class: 'badge', transform: `translate(${b.x + 13} ${b.y + 1})` });
       badge.appendChild(el('circle', { r: 8.6 }));
@@ -186,6 +192,7 @@
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
+<p>Zoom in and a box opens. Far away it is only a name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>
 <p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
@@ -216,18 +223,121 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   function used() { touched = true; $('stage').classList.add('used'); }
   const box = () => svg.getBoundingClientRect();
   const fitK = () => { const r = box(); return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28) / L.H)); };
+  /* How many readable lines fit in a box of this height at zoom k.
+     The type stays about the same size on screen, so a closer box holds more lines. */
+  function lineBudget(k, h) {
+    const screenH = h * k;
+    if (screenH < 22) return { n: 0, fs: 12 / Math.max(k, 0.05), lh: 16 };
+    const screenFs = screenH < 34 ? 10.5 : 12.5;
+    const fs = screenFs / k, lh = fs * 1.28;
+    return { n: Math.max(1, Math.min(12, Math.floor((h - 7) / lh))), fs: fs, lh: lh };
+  }
+  const TEX_WORD = {
+    log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', sqrt: 'sqrt', min: 'min', max: 'max',
+    ell: 'ℓ', epsilon: 'ε', pi: 'π', hbar: 'ħ', times: '×', cdot: '·',
+    le: '≤', ge: '≥', neq: '≠', pm: '±', to: '→', infty: '∞',
+    alpha: 'α', beta: 'β', gamma: 'γ', kappa: 'κ', omega: 'ω', Omega: 'Ω',
+    partial: '∂', quad: ' ', qquad: ' ', mathrm: '', text: '', operatorname: ''
+  };
+  function plainTex(s) {
+    return String(s)
+      .replace(/\\\[([\s\S]*?)\\\]/g, ' $1 ')
+      .replace(/\\\(([\s\S]*?)\\\)/g, ' $1 ')
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+      .replace(/\\(?:text|mathrm|operatorname)\{([^{}]*)\}/g, '$1')
+      .replace(/\\([a-zA-Z]+)/g, (m, w) => Object.prototype.hasOwnProperty.call(TEX_WORD, w) ? TEX_WORD[w] : ' ')
+      .replace(/[{}_^$]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function firstSentence(s) {
+    const t = plainTex(s);
+    let cut = Math.min(t.length, 240);
+    for (let i = 40; i < t.length && i < 220; i++) {
+      if (t[i] === '.' && (i + 1 === t.length || t[i + 1] === ' ')) { cut = i + 1; break; }
+    }
+    return t.slice(0, cut).trim();
+  }
+  function wrapWords(text, chars) {
+    const words = text.split(' ').filter(Boolean), out = [];
+    let cur = '';
+    words.forEach(w => {
+      const next = cur ? cur + ' ' + w : w;
+      if (cur && next.length > chars) { out.push(cur); cur = w; }
+      else cur = next;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function ellip(s, chars) {
+    if (s.length <= chars) return s;
+    return s.slice(0, Math.max(1, chars - 1)).trimEnd() + '…';
+  }
+  function extraLines(n, slots, chars) {
+    const out = [], bits = [];
+    const sen = firstSentence(n.x);
+    if (sen && sen.toLowerCase() !== plainTex(n.t).toLowerCase()) bits.push({ t: sen, k: 'more', wrap: true });
+    if (n.eq && plainTex(n.eq)) bits.push({ t: plainTex(n.eq), k: 'eq', wrap: false });
+    (n.lean || []).slice(0, 3).forEach(ref => bits.push({ t: ref.slice(ref.indexOf(':') + 1), k: 'code', wrap: false }));
+    for (let i = 0; i < bits.length && out.length < slots; i++) {
+      const lines = bits[i].wrap ? wrapWords(bits[i].t, chars) : [ellip(bits[i].t, chars)];
+      for (let j = 0; j < lines.length && out.length < slots; j++) out.push({ t: lines[j], k: bits[i].k });
+    }
+    return out;
+  }
+  /* One short name until the whole label fits, then the statement, the formula and the theorems. */
+  function rowsFor(n, budget) {
+    const claim = n.l.split('|').map(s => s.trim()).filter(Boolean);
+    const chars = Math.max(4, Math.floor((n._box.w - (n.span ? 36 : 28)) / (budget.fs * 0.56)));
+    if (budget.n < claim.length) {
+      return [{ t: ellip(claim[0].replace(/[,:;]$/, ''), chars), k: n.k === 'ax' && !n.span ? 'tag' : '' }];
+    }
+    const rows = claim.map((t, j) => ({ t: ellip(t, chars), k: j === 0 && n.k === 'ax' && !n.span ? 'tag' : '' }));
+    extraLines(n, budget.n - claim.length, chars).forEach(row => rows.push(row));
+    return rows;
+  }
+  let detailKey = '';
+  function paintDetail() {
+    const probe = lineBudget(view.k, G.NODEH);
+    const wide = lineBudget(view.k, G.BANNER_H);
+    const key = probe.n + ':' + wide.n + ':' + Math.round(probe.fs * 2);
+    if (key === detailKey) return;
+    detailKey = key;
+    world.dataset.lod = String(probe.n);
+    NODES.forEach(n => {
+      const budget = n.span ? lineBudget(view.k, n._box.h) : probe;
+      const rows = budget.n ? rowsFor(n, budget) : [];
+      const g = n._copy;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      if (!rows.length) return;
+      const fs = budget.fs, lh = budget.lh, b = n._box;
+      const block = rows.length * lh;
+      let y = b.y + Math.max(fs * 0.92, (b.h - block) / 2 + fs * 0.78);
+      if (n.k !== 'ax' && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
+      const maxY = b.y + b.h - 3;
+      rows.forEach(row => {
+        if (y > maxY) return;
+        const text = el('text', { x: b.cx, y: y.toFixed(2), class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
+        text.style.fontSize = fs.toFixed(2) + 'px';
+        g.appendChild(text);
+        y += lh;
+      });
+    });
+  }
   function apply() {
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`);
     world.style.setProperty('--k', view.k.toFixed(3));
-    gReg.style.opacity = (clamp((0.74 - view.k) / 0.3, 0, 1) * 0.12).toFixed(3);
+    const far = clamp((0.62 - view.k) / 0.28, 0, 1);
+    gReg.style.opacity = (0.05 + far * 0.32).toFixed(3);
     zoomLevel.textContent = Math.round(view.k * 100) + '%';
+    paintDetail();
     placeTip();
   }
   /* a small name tag at the pointer, for when the map is too small to read */
   const tip = $('tip');
   function placeTip() {
     const id = hovered;
-    if (!id || view.k >= 0.8) { tip.hidden = true; return; }
+    if (!id || G.NODEH * view.k >= 22) { tip.hidden = true; return; }
     const b = L.byId[id], r = box(), above = b.y * view.k + view.y - 8;
     tip.textContent = byId[id].t;
     tip.classList.toggle('below', above < 44);
