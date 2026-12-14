@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Bundle the Lean sources into one JSON file for the page's viewer, and print the counts."""
+import json, os, re, sys
+
+LEAN = '/Users/kuprel/quantum/lean'
+OUT = os.path.join(os.environ.get('SITE', '/Users/kuprel/quantum'), 'lean-sources.json')
+
+# (file key, tab label, path relative to the Lean project)
+ORDER = [
+    ('Reversible', '1 · Reversible', 'FromAxioms/Reversible.lean'),
+    ('Averaging', '2 · Averaging', 'FromAxioms/Averaging.lean'),
+    ('Ball', '2 · Ball', 'FromAxioms/Ball.lean'),
+    ('BallFromSymmetry', '2 · BallFromSymmetry', 'FromAxioms/BallFromSymmetry.lean'),
+    ('BitAxioms', '2 · BitAxioms', 'FromAxioms/BitAxioms.lean'),
+    ('Counting', '3 · Counting', 'FromAxioms/Counting.lean'),
+    ('Composite', '3, 5 · Composite', 'FromAxioms/Composite.lean'),
+    ('ThreeDimensions', '3 · ThreeDimensions', 'FromAxioms/ThreeDimensions.lean'),
+    ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
+    ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),
+    ('Capacity', '4, 5 · Capacity', 'FromAxioms/Capacity.lean'),
+    ('Bell', '5 · Bell', 'FromAxioms/Bell.lean'),
+    ('Locc', '5 · Locc', 'FromAxioms/Locc.lean'),
+    ('Universal', '4, 5 · Universal', 'FromAxioms/Universal.lean'),
+    ('Relativity', '6 · Relativity', 'FromAxioms/Relativity.lean'),
+    ('Spin', '7 · Spin', 'FromAxioms/Spin.lean'),
+    ('Wigner', '7 · Wigner', 'FromAxioms/Wigner.lean'),
+    ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
+    ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
+    ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
+    ('HigherSpin', '9 · HigherSpin', 'FromAxioms/HigherSpin.lean'),
+    ('Gauge', '9 · Gauge', 'FromAxioms/Gauge.lean'),
+    ('Soft', '9 · Soft', 'FromAxioms/Soft.lean'),
+    ('Curvature', '9 · Curvature', 'FromAxioms/Curvature.lean'),
+    ('Maxwell', '9 · Maxwell', 'FromAxioms/Maxwell.lean'),
+    ('Charges', '10 · Charges', 'FromAxioms/Charges.lean'),
+    ('Scales', '11 · Scales', 'FromAxioms/Scales.lean'),
+    ('Uncertainty', 'Edge · Uncertainty', 'FromAxioms/Uncertainty.lean'),
+    ('Edge', 'Edge · Edge', 'FromAxioms/Edge.lean'),
+    ('Horizon', 'Edge · Horizon', 'FromAxioms/Horizon.lean'),
+    ('Raychaudhuri', 'Edge · Raychaudhuri', 'FromAxioms/Raychaudhuri.lean'),
+    ('Unruh', 'Edge · Unruh', 'FromAxioms/Unruh.lean'),
+    ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
+    ('Audit', 'Audit.lean', 'Audit.lean'),
+    ('Lakefile', 'lakefile.toml', 'lakefile.toml'),
+    ('Toolchain', 'lean-toolchain', 'lean-toolchain'),
+]
+
+DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(theorem|lemma)\s+(\S+)', re.M)
+recs, n_thm, n_lines, n_files, missing = [], 0, 0, 0, []
+for key, label, rel in ORDER:
+    path = os.path.join(LEAN, rel)
+    if not os.path.exists(path):
+        missing.append(rel)
+        continue
+    text = open(path, encoding='utf-8').read().rstrip('\n')
+    lines = text.count('\n') + 1
+    if rel.startswith('FromAxioms/'):
+        n_files += 1
+        n_lines += lines
+        n_thm += len(DECL.findall(re.sub(r'/-.*?-/', '', text, flags=re.S)))   # comments do not count
+    recs.append({'file': key, 'label': label, 'path': rel, 'lines': lines, 'text': text})
+
+with open(OUT, 'w', encoding='utf-8') as f:
+    f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in recs) + '\n]\n')
+
+print(f'files {n_files}  lines {n_lines}  theorems+lemmas {n_thm}  bundle {os.path.getsize(OUT)} bytes')
+if missing:
+    print('missing:', ', '.join(missing))
+# names available to the page's reference buttons
+if len(sys.argv) > 1 and sys.argv[1] == '--names':
+    for r in recs:
+        names = re.findall(r'^(?:private |protected |noncomputable )*(?:theorem|lemma|def|structure|abbrev)\s+(\S+)', r['text'], re.M)
+        print(r['file'], ' '.join(names))

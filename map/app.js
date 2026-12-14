@@ -1,0 +1,411 @@
+/* Proof map: draws the boxes and arrows, zoom and pan, the inspector, and the list view. */
+(function () {
+  'use strict';
+  const NODES = window.MAP_NODES || [], FORMAL = new Set(window.MAP_FORMAL || []);
+  if (!NODES.length || !window.MapLayout) return;
+  const LEAN_NOTE = 'The Lean project has 32 files and 1,237 theorems. It builds with no step skipped and adds no axioms of its own. A checked box means the machine accepted the statement from the assumptions written in that theorem. It cannot check that those assumptions describe nature.';
+  const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
+  const KIND = { ax: 'Axiom', pr: 'Checked by machine', as: 'Assumed', ci: 'Cited', op: 'Open' };
+  const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const many = (n, one, more) => n + ' ' + (n === 1 ? one : more);
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- the graph ---------- */
+  const up = {}, down = {};
+  L.edges.forEach(e => {
+    const a = byId[e.from], b = byId[e.to];
+    e.solid = b.k === 'pr' && ((a.k === 'ax' || a.k === 'as') ? !e.words : FORMAL.has(e.from + '>' + e.to));
+    (up[e.to] = up[e.to] || []).push(e);
+    (down[e.from] = down[e.from] || []).push(e);
+  });
+  function reach(id, map, key) {
+    const seen = new Set(), stack = [id];
+    while (stack.length) (map[stack.pop()] || []).forEach(e => { if (!seen.has(e[key])) { seen.add(e[key]); stack.push(e[key]); } });
+    return seen;
+  }
+  const byPlace = (p, q) => p.r - q.r || p.c - q.c;
+  NODES.forEach(n => {
+    n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
+    n.unproved = [...n.anc].map(i => byId[i]).filter(m => m.k !== 'ax' && m.k !== 'pr').sort(byPlace);
+    n.onH = [...n.anc].some(i => byId[i].conj);
+    n.whole = n.k === 'pr' && !n.unproved.length && !n.onH;
+  });
+
+  /* ---------- drawing ---------- */
+  const svg = $('map'), world = el('g', { id: 'world' });
+  const gReg = el('g', { 'aria-hidden': 'true' }), gGrp = el('g', { class: 'group', 'aria-hidden': 'true' });
+  const gEdge = el('g', { 'aria-hidden': 'true' }), gNode = el('g');
+  [gReg, gGrp, gEdge, gNode].forEach(g => world.appendChild(g));
+  svg.appendChild(world);
+
+  const at = (c, r) => [G.MX + c * G.COLW + G.NODEW / 2, L.rowTop(r) + G.NODEH / 2];
+  [['Quantum theory', 1.7, 4.45], ['Space and time', 11.7, 6.2], ['Particles and forces', 2.05, 10.5],
+    ['Gravity', 13.0, 15.5], ['Open problems', 8.2, 19.0]].forEach(t => {
+    const p = at(t[1], t[2]);
+    gReg.appendChild(el('text', { class: 'region', x: p[0], y: p[1] + 26 }, t[0]));
+  });
+  [['Part one. Five axioms about information', 'A1', 'given-compact'],
+    ['Part two. Four axioms about space and time', 'S1', 'S4'], ['The edge', 'H', 'H']].forEach(t => {
+    const a = L.byId[t[1]], b = L.byId[t[2]], y = G.ROW1_Y - 9;
+    gGrp.appendChild(el('text', { x: a.x, y: y - 8 }, t[0]));
+    gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
+  });
+
+  L.edges.forEach(e => {
+    e.path = el('path', { class: 'edge' + (e.solid ? '' : ' words'), d: e.d });
+    e.tip = el('polygon', { class: 'head', points: e.head });
+    gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
+  });
+
+  function shape(n, b) {
+    if (n.k === 'as') {
+      const c = 11, x = b.x, y = b.y, w = b.w, h = b.h;
+      return el('path', { class: 'shape', d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
+    }
+    const rx = n.k === 'ax' ? (n.span ? 11 : b.h / 2) : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
+    return el('rect', { class: 'shape', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx });
+  }
+  const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
+  const nodeEl = {}, order = NODES.slice().sort(byPlace);
+  order.forEach((n, i) => {
+    const b = L.byId[n.id];
+    const g = el('g', {
+      class: 'node ' + n.k + (n.conj ? ' conj' : '') + (n.whole ? ' whole' : '') + (n.span ? ' wide' : ''),
+      'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
+      'aria-label': n.t + '. ' + (n.conj ? 'Axiom and conjecture' : KIND[n.k]) + '.'
+    });
+    g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
+    g.appendChild(shape(n, b));
+    const lines = n.l.split('|'), LH = 15.5, y0 = b.cy - (lines.length - 1) * LH / 2 + 4.4;
+    lines.forEach((s, j) => g.appendChild(el('text', { x: b.cx, y: y0 + j * LH, class: j === 0 && n.k === 'ax' && !n.span ? 'tag' : null }, s)));
+    if (n.k !== 'ax') {
+      const badge = el('g', { class: 'badge', transform: `translate(${b.x + 13} ${b.y + 1})` });
+      badge.appendChild(el('circle', { r: 8.6 }));
+      badge.appendChild(n.k === 'op' ? el('text', { y: 4, 'text-anchor': 'middle' }, '?') : el('path', { d: GLYPH[n.k] }));
+      g.appendChild(badge);
+    }
+    const extra = n.unproved.length + (n.onH ? 1 : 0);
+    if (n.k === 'pr' && extra) {
+      const m = el('g', { class: 'more' });
+      m.appendChild(el('rect', { x: b.x + b.w - 37, y: b.y - 8, width: 30, height: 16, rx: 8 }));
+      m.appendChild(el('text', { x: b.x + b.w - 22, y: b.y + 3.6 }, '+' + extra));
+      g.appendChild(m);
+    }
+    gNode.appendChild(g); nodeEl[n.id] = g;
+  });
+
+  /* ---------- highlight ---------- */
+  let pinned = null, hovered = null, kindFilter = null;
+  function paint() {
+    const id = hovered || pinned, on = new Set();
+    let upSet = null, downSet = null;
+    if (id) {
+      upSet = new Set(byId[id].anc); upSet.add(id);
+      downSet = new Set(byId[id].desc); downSet.add(id);
+      upSet.forEach(v => on.add(v)); downSet.forEach(v => on.add(v));
+    } else if (kindFilter) NODES.forEach(n => { if (n.k === kindFilter) on.add(n.id); });
+    world.classList.toggle('dim', !!(id || kindFilter));
+    placeTip();
+    NODES.forEach(n => { nodeEl[n.id].classList.toggle('on', on.has(n.id)); nodeEl[n.id].classList.toggle('sel', n.id === pinned); });
+    L.edges.forEach(e => {
+      const isUp = !!upSet && upSet.has(e.from) && upSet.has(e.to);
+      const isDown = !!downSet && downSet.has(e.from) && downSet.has(e.to);
+      [e.path, e.tip].forEach(x => { x.classList.toggle('on', isUp || isDown); x.classList.toggle('down', isDown && !isUp); });
+    });
+  }
+
+  /* ---------- inspector ---------- */
+  const panel = $('panel');
+  function math(elm) {
+    if (!window.renderMathInElement) return;
+    try {
+      window.renderMathInElement(elm, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+    } catch (err) { /* the raw formula stays readable */ }
+  }
+  const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.k}"></span>${esc(n.t)}</button>`;
+  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.k].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
+  const pill = n => `<span class="pill ${n.k}">${n.conj ? 'Axiom and conjecture' : KIND[n.k]}</span>`;
+  function chain(n) {
+    const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
+    if (n.id === 'setting') return 'The frame in which the axioms are stated. ' + rest;
+    if (n.k === 'ax') return (n.conj ? 'An axiom, and a conjecture. ' : 'An axiom. ') + rest;
+    if (n.k === 'as') return 'Assumed. The proofs below take this as given. It is not one of the ten axioms. ' + rest;
+    if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
+    if (n.k === 'op') return 'Open. Nobody has derived this.';
+    const S = new Set(n.anc); S.add(n.id);
+    let joins = 0, words = 0;
+    L.edges.forEach(e => { if (S.has(e.from) && S.has(e.to)) { joins++; if (!e.solid) words++; } });
+    let s = 'The statement is checked by machine. ';
+    if (n.whole) s += n.anc.size ? 'Nothing unproved stands above it. Every box it rests on is an axiom or is checked too.' : 'It is pure mathematics and rests on no other box.';
+    else if (!n.unproved.length) s += 'It rests on H, which is a conjecture.';
+    else s += 'Above it ' + (n.unproved.length === 1 ? 'stands 1 box that is' : 'stand ' + n.unproved.length + ' boxes that are') + ' not' + (n.onH ? ', and the conjecture H.' : '.');
+    if (joins) s += ` Of the ${many(joins, 'arrow', 'arrows')} on the way down to it, ${joins - words} ${joins - words === 1 ? 'is a join' : 'are joins'} the machine checked and ${words} ${words === 1 ? 'is' : 'are'} made in words.`;
+    return s;
+  }
+  function leanList(n) {
+    const files = {};
+    (n.lean || []).forEach(ref => { const i = ref.indexOf(':'); (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push(ref.slice(i + 1)); });
+    return Object.keys(files).map(f => `<span><b>${esc(f)}.lean</b> ${files[f].map(esc).join(', ')}</span>`).join('');
+  }
+  function info(id) {
+    const n = byId[id];
+    const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
+    const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2>${esc(n.t)}</h2><p>${esc(n.x)}</p>`;
+    if (n.eq) h += `<div class="eq">\\[${esc(n.eq)}\\]</div>`;
+    if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
+    h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
+    if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
+    if (ups.length) h += `<h3>Rests on</h3><div class="chips">${ups.map(e => link(byId[e.from], e.solid ? '' : 'words')).join('')}</div>`;
+    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.solid ? '' : 'words')).join('')}</div>`;
+    if (n.lean) h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
+    panel.innerHTML = h; panel.scrollTop = 0; math(panel);
+  }
+  const count = {}; NODES.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
+  const wholeCount = NODES.filter(n => n.whole).length, solidCount = L.edges.filter(e => e.solid).length;
+  const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="4 3"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
+  function intro() {
+    panel.innerHTML = `<h2>How to read the map</h2>
+<p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
+<p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
+<h3>The boxes</h3>
+<ul class="keylist">
+<li><span class="sw ax"></span><span><b>Axiom.</b> One of the ten starting points, or the setting they are stated in. H is an axiom and also a conjecture.</span></li>
+<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has nothing unproved above it. A tag such as +3 counts the boxes above it that are assumed, cited or conjectured.</span></li>
+<li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
+<li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
+<li><span class="sw op"></span><span><b>Open.</b> Not known.</span></li>
+</ul>
+<h3>The arrows</h3>
+<ul class="keylist">
+<li>${line(false)}<span>The machine checked the join. The later proof calls the earlier theorem, or the earlier box is written into the theorem as an assumption.</span></li>
+<li>${line(true)}<span>The join is made in words. The later theorem starts from what the earlier one concludes, but no Lean theorem connects the two yet.</span></li>
+</ul>
+<h3>What remains</h3>
+<p>Three kinds of gap. The dashed arrows are joins that no machine has checked yet. The cited boxes are known physics that is not formalized here. The assumed boxes are extra inputs that the proofs need and the ten axioms do not supply. Below them all are the open problems, which nobody has solved. The buttons above the map light up each kind.</p>
+<h3>The count</h3>
+<p class="tally">${NODES.length} boxes: ${count.ax} axioms with their setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} nothing unproved above. Of ${L.edges.length} arrows, ${solidCount} are joins the machine checked.</p>
+<h3>The machine</h3>
+<p class="note">${esc(LEAN_NOTE)}</p>`;
+  }
+  function show() { const id = hovered || pinned; if (id) info(id); else intro(); }
+
+  /* ---------- zoom and pan ---------- */
+  const view = { k: 1, x: 0, y: 0 }, zoomLevel = $('zoom-level');
+  const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let touched = false, frame = 0;
+  function used() { touched = true; $('stage').classList.add('used'); }
+  const box = () => svg.getBoundingClientRect();
+  const fitK = () => { const r = box(); return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28) / L.H)); };
+  function apply() {
+    world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`);
+    world.style.setProperty('--k', view.k.toFixed(3));
+    gReg.style.opacity = (clamp((0.74 - view.k) / 0.3, 0, 1) * 0.12).toFixed(3);
+    zoomLevel.textContent = Math.round(view.k * 100) + '%';
+    placeTip();
+  }
+  /* a small name tag at the pointer, for when the map is too small to read */
+  const tip = $('tip');
+  function placeTip() {
+    const id = hovered;
+    if (!id || view.k >= 0.8) { tip.hidden = true; return; }
+    const b = L.byId[id], r = box(), above = b.y * view.k + view.y - 8;
+    tip.textContent = byId[id].t;
+    tip.classList.toggle('below', above < 44);
+    tip.style.left = clamp(b.cx * view.k + view.x, 96, Math.max(96, r.width - 96)) + 'px';
+    tip.style.top = (above < 44 ? (b.y + b.h) * view.k + view.y + 8 : above) + 'px';
+    tip.hidden = false;
+  }
+  function hold() {
+    const r = box(), w = L.W * view.k, h = L.H * view.k, m = 90;
+    view.x = clamp(view.x, m - w, r.width - m); view.y = clamp(view.y, m - h, r.height - m);
+  }
+  function go(t, animate) {
+    cancelAnimationFrame(frame);
+    if (!animate || reduce.matches) { view.k = t.k; view.x = t.x; view.y = t.y; hold(); apply(); return; }
+    const s = { k: view.k, x: view.x, y: view.y }, t0 = performance.now();
+    (function step(now) {
+      const u = clamp((now - t0) / 300, 0, 1), q = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      view.k = s.k + (t.k - s.k) * q; view.x = s.x + (t.x - s.x) * q; view.y = s.y + (t.y - s.y) * q;
+      apply();
+      if (u < 1) frame = requestAnimationFrame(step);
+    })(t0);
+  }
+  function fit(animate) { const r = box(), k = fitK(); go({ k: k, x: (r.width - L.W * k) / 2, y: (r.height - L.H * k) / 2 }, animate); }
+  function zoomAt(px, py, f) {
+    cancelAnimationFrame(frame);
+    const k = clamp(view.k * f, fitK() * 0.7, 3), wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
+    view.k = k; view.x = px - wx * k; view.y = py - wy * k; hold(); apply(); used();
+  }
+  function zoomBy(f) { const r = box(); zoomAt(r.width / 2, r.height / 2, f); }
+  function center(id, animate) {
+    const r = box(), b = L.byId[id], k = clamp(Math.max(view.k, 0.95), 0.2, 1.25);
+    touched = true;
+    go({ k: k, x: r.width / 2 - b.cx * k, y: r.height / 2 - b.cy * k }, animate);
+  }
+  function seen(id) {
+    const r = box(), b = L.byId[id], x = b.cx * view.k + view.x, y = b.cy * view.k + view.y;
+    return x > 60 && x < r.width - 60 && y > 40 && y < r.height - 40;
+  }
+
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = box(), f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : e.deltaMode ? 0.05 : 0.0017));
+    zoomAt(e.clientX - r.left, e.clientY - r.top, f);
+  }, { passive: false });
+  svg.addEventListener('dblclick', e => { const r = box(); zoomAt(e.clientX - r.left, e.clientY - r.top, 1.6); });
+
+  const ptrs = new Map();
+  let drag = null, moved = false, pinch = null;
+  svg.addEventListener('pointerdown', e => {
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    cancelAnimationFrame(frame);
+    if (ptrs.size === 1) { drag = { px: e.clientX, py: e.clientY, x: view.x, y: view.y }; moved = false; }
+    pinch = null;
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) {
+      const pq = [...ptrs.values()], r = box();
+      const d = Math.hypot(pq[0][0] - pq[1][0], pq[0][1] - pq[1][1]) || 1;
+      const mx = (pq[0][0] + pq[1][0]) / 2 - r.left, my = (pq[0][1] + pq[1][1]) / 2 - r.top;
+      if (pinch) { view.x += mx - pinch.mx; view.y += my - pinch.my; zoomAt(mx, my, d / pinch.d); }
+      pinch = { d: d, mx: mx, my: my }; moved = true;
+    } else if (drag) {
+      const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+      if (!moved && Math.hypot(dx, dy) > 4) {
+        moved = true; svg.classList.add('grabbing');
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+      }
+      if (moved) { view.x = drag.x + dx; view.y = drag.y + dy; hold(); apply(); used(); if (hovered) hover(null); }
+    }
+  });
+  function lift(e) {
+    ptrs.delete(e.pointerId); pinch = null;
+    if (ptrs.size === 1) { const p = [...ptrs.values()][0]; drag = { px: p[0], py: p[1], x: view.x, y: view.y }; }
+    if (!ptrs.size) { drag = null; svg.classList.remove('grabbing'); }
+  }
+  svg.addEventListener('pointerup', lift);
+  svg.addEventListener('pointercancel', lift);
+  svg.addEventListener('click', e => {
+    if (moved) { moved = false; return; }
+    const g = e.target.closest ? e.target.closest('.node') : null;
+    pin(g ? (pinned === g.dataset.id ? null : g.dataset.id) : null);
+  });
+
+  /* ---------- hover, pin, keyboard ---------- */
+  function hover(id) { if (hovered === id) return; hovered = id; paint(); show(); }
+  function setHash(id) {
+    try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); }
+    catch (err) { try { location.hash = id || ''; } catch (err2) { /* the hash is optional */ } }
+  }
+  function pin(id, opts) {
+    pinned = id; hovered = null;
+    if (id) { kindFilter = null; keys(); }
+    paint(); show(); setHash(id);
+    if (id && opts && opts.center) center(id, true);
+  }
+  gNode.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || (drag && moved)) return;
+    const g = e.target.closest('.node'); if (g) hover(g.dataset.id);
+  });
+  gNode.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const g = e.target.closest('.node');
+    if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) hover(null);
+  });
+  gNode.addEventListener('focusin', e => {
+    const g = e.target.closest('.node'); if (!g) return;
+    order.forEach(n => nodeEl[n.id].setAttribute('tabindex', n.id === g.dataset.id ? 0 : -1));
+    let keyboard = false;
+    try { keyboard = g.matches(':focus-visible'); } catch (err) { keyboard = true; }
+    if (keyboard) { hover(g.dataset.id); if (!seen(g.dataset.id)) center(g.dataset.id, true); }
+  });
+  gNode.addEventListener('focusout', () => hover(null));
+  function nearest(id, dx, dy) {
+    const a = L.byId[id]; let best = null, score = Infinity;
+    NODES.forEach(n => {
+      if (n.id === id) return;
+      const b = L.byId[n.id], ex = b.cx - a.cx, ey = b.cy - a.cy, along = ex * dx + ey * dy;
+      if (along <= 4) return;
+      const s = along + (Math.abs(ex * dy) + Math.abs(ey * dx)) * 2.2;
+      if (s < score) { score = s; best = n.id; }
+    });
+    return best;
+  }
+  const ARROW = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  svg.addEventListener('keydown', e => {
+    const g = e.target.closest ? e.target.closest('.node') : null, k = e.key;
+    if (k === '+' || k === '=') { zoomBy(1.3); return; }
+    if (k === '-' || k === '_') { zoomBy(1 / 1.3); return; }
+    if (k === '0') { fit(true); return; }
+    if (!g) return;
+    const id = g.dataset.id;
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); pin(pinned === id ? null : id); hover(id); }
+    else if (k === 'Escape') pin(null);
+    else if (ARROW[k]) { const t = nearest(id, ARROW[k][0], ARROW[k][1]); if (t) { e.preventDefault(); nodeEl[t].focus(); } }
+  });
+  panel.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) pin(b.dataset.go, { center: true }); });
+
+  /* ---------- key, zoom buttons, views ---------- */
+  const chips = [...document.querySelectorAll('.chip[data-kind]')];
+  function keys() { chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.kind === kindFilter))); }
+  chips.forEach(c => {
+    c.querySelector('b').textContent = count[c.dataset.kind] || 0;
+    c.addEventListener('click', () => {
+      kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
+      pinned = null; hovered = null; setHash(null); keys(); paint(); show(); setView('map');
+    });
+  });
+  $('zoom-in').addEventListener('click', () => zoomBy(1.35));
+  $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
+  $('zoom-fit').addEventListener('click', () => { touched = false; fit(true); });
+
+  const main = $('main'), list = $('list'), listIn = $('list-in');
+  let listBuilt = false;
+  function buildList() {
+    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', 'Checked by machine'], ['ax', 'Axioms and their setting']];
+    listIn.innerHTML = groups.map(gr => {
+      const items = order.filter(n => n.k === gr[0]);
+      return `<section><h2><span class="sw ${gr[0]}"></span>${gr[1]} (${items.length})</h2>` + items.map(n =>
+        `<article class="item"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
+        (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
+        `<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
+    }).join('');
+    math(listIn); listBuilt = true;
+  }
+  function setView(v) {
+    const isList = v === 'list';
+    if (isList && !listBuilt) buildList();
+    main.hidden = isList; list.hidden = !isList;
+    $('view-map').setAttribute('aria-pressed', String(!isList));
+    $('view-list').setAttribute('aria-pressed', String(isList));
+    if (!isList && !touched) fit(false);
+  }
+  $('view-map').addEventListener('click', () => setView('map'));
+  $('view-list').addEventListener('click', () => setView('list'));
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    setView('map'); pin(b.dataset.go); center(b.dataset.go, false);
+  });
+
+  /* ---------- start ---------- */
+  function fromHash(animate) {
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    if (byId[id]) { pinned = id; paint(); show(); center(id, animate); return true; }
+    return false;
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!touched) fit(false); else { hold(); apply(); } }).observe(svg);
+  window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
+  keys(); paint();
+  if (!fromHash(false)) { fit(false); intro(); }
+})();

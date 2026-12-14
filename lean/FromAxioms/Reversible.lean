@@ -1,0 +1,165 @@
+import Mathlib
+
+/-!
+# Step 1: a classical bit cannot flip smoothly
+
+The state space of a system is a convex set. Its pure states are the extreme points:
+the states that are not a mixture of two other states. A reversible change is an
+invertible affine map (a map that respects mixtures) sending the state space onto itself.
+
+This file checks the three claims of Step 1 of the page.
+
+* `reversible_maps_pure_to_pure`: reversible changes send pure states to pure states.
+* `classical_bit_reversible`, `classical_bit_cannot_flip_smoothly`: the classical bit,
+  whose state space is the segment `[0, 1]`, has only two reversible changes, and no
+  continuous family of them leads from "do nothing" to "flip".
+* `ball_can_flip_smoothly`: a ball does allow a smooth flip. Rotations do it.
+-/
+
+namespace FromAxioms.Reversible
+
+open Set Matrix
+
+section Pure
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- One half of `reversible_maps_pure_to_pure`. A reversible change never turns a pure
+state into a mixed one. If it did, running it backwards would write the pure state as a
+mixture of two other states. -/
+lemma image_extremePoints_subset (S : Set V) (T : V ≃ᵃ[ℝ] V) (hT : T '' S = S) :
+    T '' (S.extremePoints ℝ) ⊆ S.extremePoints ℝ := by
+  rintro _ ⟨x, hx, rfl⟩
+  rw [mem_extremePoints] at hx ⊢
+  obtain ⟨hxS, hext⟩ := hx
+  have hsymm : ∀ y ∈ S, T.symm y ∈ S := by
+    intro y hy
+    rw [← hT] at hy
+    obtain ⟨s, hs, rfl⟩ := hy
+    simpa using hs
+  refine ⟨by rw [← hT]; exact mem_image_of_mem T hxS, ?_⟩
+  intro y₁ hy₁ y₂ hy₂ hseg
+  -- run the change backwards: `x` lies between `T⁻¹ y₁` and `T⁻¹ y₂`
+  have hx' : x ∈ openSegment ℝ (T.symm y₁) (T.symm y₂) := by
+    obtain ⟨a, b, ha, hb, hab, hxy⟩ := hseg
+    refine ⟨a, b, ha, hb, hab, ?_⟩
+    have h := Convex.combo_affine_apply (f := (T.symm : V →ᵃ[ℝ] V)) (x := y₁) (y := y₂) hab
+    have h' : T.symm (a • y₁ + b • y₂) = a • T.symm y₁ + b • T.symm y₂ := h
+    rw [← h', hxy]
+    simp
+  obtain ⟨h1, h2⟩ := hext _ (hsymm y₁ hy₁) _ (hsymm y₂ hy₂) hx'
+  constructor
+  · rw [← h1]; simp
+  · rw [← h2]; simp
+
+/-- **Step 1, first claim.** Reversible changes send pure states to pure states, and every
+pure state is reached. In symbols: an invertible affine map that sends the state space `S`
+onto itself sends the set of extreme points of `S` onto itself. -/
+theorem reversible_maps_pure_to_pure (S : Set V) (T : V ≃ᵃ[ℝ] V) (hT : T '' S = S) :
+    T '' (S.extremePoints ℝ) = S.extremePoints ℝ := by
+  refine Subset.antisymm (image_extremePoints_subset S T hT) ?_
+  intro y hy
+  have hT' : T.symm '' S = S := by
+    ext z
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      rw [← hT] at hs
+      obtain ⟨u, hu, rfl⟩ := hs
+      simpa using hu
+    · intro hz
+      exact ⟨T z, by rw [← hT]; exact mem_image_of_mem T hz, by simp⟩
+  have hy' := image_extremePoints_subset S T.symm hT' (mem_image_of_mem T.symm hy)
+  exact ⟨T.symm y, hy', by simp⟩
+
+end Pure
+
+/-- The classical bit has exactly two pure states: certainly 0 and certainly 1. Its state
+space is the segment `[0, 1]`, where the number is the chance of reading 1. -/
+theorem classical_bit_pure_states : (Icc (0:ℝ) 1).extremePoints ℝ = {0, 1} :=
+  Set.extremePoints_Icc zero_le_one
+
+/-- The classical bit has only two reversible changes: do nothing, or flip. -/
+theorem classical_bit_reversible (T : ℝ ≃ᵃ[ℝ] ℝ) (hT : T '' Icc 0 1 = Icc 0 1) :
+    (∀ x, T x = x) ∨ (∀ x, T x = 1 - x) := by
+  have hpure := reversible_maps_pure_to_pure (Icc (0:ℝ) 1) T hT
+  rw [classical_bit_pure_states] at hpure
+  -- `T` is a straight line through its values at 0 and 1
+  have hline : ∀ x : ℝ, T x = (1 - x) * T 0 + x * T 1 := by
+    intro x
+    have h := T.apply_lineMap 0 1 x
+    rw [AffineMap.lineMap_apply_ring, AffineMap.lineMap_apply_ring] at h
+    have hx : (1 - x) * 0 + x * 1 = x := by ring
+    rw [hx] at h
+    exact h
+  have h0 : T 0 ∈ ({0, 1} : Set ℝ) := by
+    rw [← hpure]; exact mem_image_of_mem T (by simp)
+  have h1 : T 1 ∈ ({0, 1} : Set ℝ) := by
+    rw [← hpure]; exact mem_image_of_mem T (by simp)
+  simp only [mem_insert_iff, mem_singleton_iff] at h0 h1
+  have hne : T 0 ≠ T 1 := fun h => zero_ne_one (T.injective h)
+  rcases h0 with h0 | h0 <;> rcases h1 with h1 | h1
+  · exact absurd (h0.trans h1.symm) hne
+  · left; intro x; rw [hline, h0, h1]; ring
+  · right; intro x; rw [hline, h0, h1]; ring
+  · exact absurd (h0.trans h1.symm) hne
+
+/-- **Step 1, main claim.** A classical bit cannot flip smoothly. Take any family of
+reversible changes of the bit, one for each time `t`. Suppose the state "certainly 0" moves
+continuously and the family starts by doing nothing to it. Then every member of the family
+does nothing at all. In particular the flip is never reached. -/
+theorem classical_bit_cannot_flip_smoothly (γ : ℝ → (ℝ ≃ᵃ[ℝ] ℝ))
+    (hγ : ∀ t, γ t '' Icc 0 1 = Icc 0 1) (hcont : Continuous fun t => γ t 0)
+    (h0 : γ 0 0 = 0) : ∀ t x, γ t x = x := by
+  -- the state "certainly 0" is always sent to 0 or to 1
+  have hval : ∀ t, γ t 0 = 0 ∨ γ t 0 = 1 := by
+    intro t
+    rcases classical_bit_reversible (γ t) (hγ t) with h | h
+    · left; exact h 0
+    · right; rw [h 0]; norm_num
+  -- a continuous path cannot jump from 0 to 1 without passing 1/2
+  have hzero : ∀ t, γ t 0 = 0 := by
+    intro t
+    rcases hval t with h | h
+    · exact h
+    · exfalso
+      have hsub := intermediate_value_uIcc (f := fun s => γ s 0) (a := 0) (b := t)
+        hcont.continuousOn
+      have hmem : (1 / 2 : ℝ) ∈ uIcc (γ 0 0) (γ t 0) := by
+        rw [h0, h, uIcc_of_le zero_le_one]
+        exact mem_Icc.2 ⟨by norm_num, by norm_num⟩
+      obtain ⟨s, -, hs⟩ := hsub hmem
+      have hs' : γ s 0 = 1 / 2 := hs
+      rcases hval s with h' | h'
+      · rw [h'] at hs'; norm_num at hs'
+      · rw [h'] at hs'; norm_num at hs'
+  intro t x
+  rcases classical_bit_reversible (γ t) (hγ t) with h | h
+  · exact h x
+  · exfalso
+    have h' := h 0
+    rw [hzero t] at h'
+    norm_num at h'
+
+/-- **Step 1, contrast.** A ball does allow a smooth flip. There is a continuous family of
+rotations of three-dimensional space that starts at "do nothing" and ends at a rotation
+taking the north pole to the south pole. Every rotation maps the ball onto itself and keeps
+the surface, the pure states, on the surface. -/
+theorem ball_can_flip_smoothly :
+    ∃ R : ℝ → Matrix (Fin 3) (Fin 3) ℝ,
+      (∀ t, (R t)ᵀ * R t = 1) ∧ (∀ i j, Continuous fun t => R t i j) ∧ R 0 = 1 ∧
+        (R Real.pi).mulVec ![0, 0, 1] = ![0, 0, -1] := by
+  refine ⟨fun t => !![Real.cos t, 0, Real.sin t; 0, 1, 0; -Real.sin t, 0, Real.cos t],
+    ?_, ?_, ?_, ?_⟩
+  · intro t
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_three] <;>
+      nlinarith [Real.sin_sq_add_cos_sq t]
+  · intro i j
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  · ext i
+    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+
+end FromAxioms.Reversible
