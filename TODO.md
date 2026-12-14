@@ -111,6 +111,30 @@ version for readable records holds is open.
 - [ ] In three spatial dimensions derive a spanning family of signal paths
   from the observer model. Extend the one-dimensional boost classification
   to rotations and boosts in different directions. The affine part is proved.
+- [ ] `given-linear` by Zeeman's theorem, which would settle both items
+  above. Read S2 as an order on events: `p` can influence `q` exactly when
+  `q` is inside the future light cone of `p`, with the same `c` in every
+  frame. Read S1 as: a change of frame is a one-to-one map of all events onto
+  all events, and its inverse is a change of frame. When space has at least
+  two dimensions, every such map is a Lorentz map that keeps the direction of
+  time, times a uniform stretch, plus a shift
+  ([Zeeman 1964](https://doi.org/10.1063/1.1704140)). Composition, isotropy,
+  reciprocity, continuity and linearity are then consequences, not inputs.
+  In progress in the job `finish-given-linear`, which fixes the stretch by
+  clock reciprocity for now.
+- [ ] Fix the stretch from a mass in place of clock reciprocity. A uniform
+  stretch by `λ` multiplies every clock rate by `1/λ`. If some particle has
+  mass `m`, its Compton frequency `mc²/ħ` is a law of physics, so by S1 it is
+  the same in every frame, and `λ = 1`. This uses a massive particle, which the
+  map reaches only in Step 7; name that dependency on the box.
+- [ ] One theorem for `E² = (pc)² + (mc²)²` from the readings of S1 and S2.
+  Compose the Zeeman result (with the stretch fixed) and the four-momentum
+  theorems of audit B3-1 (`fourMomentum_mass_shell`,
+  `energy_momentum_of_frames`): for every change of frame, the energy and
+  momentum of a body of mass `m` satisfy the relation. Its only further input
+  is the definition of four-momentum as `m` times the rate of change of
+  position and of `c²` times time per unit of the body's own time. Cite it on
+  `top-speed` and in the essay's Step 6 item (~1272).
 
 - [ ] `all-particles`. Every elementary system is one of the families already
   built, labelled by a mass and a spin or a helicity. Include the integral
@@ -1018,6 +1042,12 @@ as assumptions even when all the mathematics downstream has been checked.
   that allow an approximately thermal spectrum.
 - [ ] Give initial conditions and evolution for the early universe.
   Derive the large-scale expansion and explain the entropy arrow.
+- [ ] Energy and momentum as Noether charges. Show that the quantities
+  conserved because the laws are the same at every time and every place (S1)
+  are, for a free body, `m` times its four-velocity, with energy scaled by
+  `c²`. Then the definition of four-momentum used for `E² = (pc)² + (mc²)²`
+  is derived, not chosen. Needs a Lagrangian or Hamiltonian framework for a
+  relativistic particle, which the library does not have yet.
 
 ## Verification and handoff
 
