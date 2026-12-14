@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum theory from five axioms</title>
-<meta name="claude:search" content="An interactive explainer for college students that rebuilds quantum theory from five plain axioms about probability and information, then adds four axioms about space and time and follows them to relativity, particles, forces, gravity and the charges of quarks and electrons. Readers drag sliders to steer a Bloch sphere, dial entanglement and balance particle charges, and can read the Lean proofs that check each step by machine. A long article with figures and equations, also called a quantum reconstruction or an axiomatic derivation of physics.">
+<title>All of physics from simple axioms</title>
+<meta name="claude:search" content="An interactive essay that derives the laws of physics from a few plain statements about information, space and time, and checks the steps in the Lean proof assistant. Quantum theory is the opening. The same argument continues through relativity, particles, forces, gravity and one formula for everything measured so far, and it takes holography and quantum gravity as theorems still to prove. Readers drag sliders to steer a Bloch sphere, dial entanglement and balance particle charges. A long article with figures and equations.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="styles.css">
@@ -13,12 +13,12 @@
 
 <header class="hero">
   <div class="hero-text">
-    <p class="eyebrow">Five steps to quantum theory, six more to gravity and the forces</p>
-    <h1>Quantum theory from five axioms</h1>
-    <p class="deck">Textbooks hand you complex amplitudes, Hilbert space and the Born rule as rules to accept. This page runs the logic the other way. It starts from five plain statements about probability and information, and the quantum rules come out as consequences.</p>
-    <p class="deck-2">Ordinary probability theory obeys all five statements, until the fourth one insists on a single word: <em class="hl">continuous</em>.</p>
-    <p class="deck-2">Part two adds four statements about space and time and follows them to particles, forces, Einstein's gravity and one formula for everything measured so far.</p>
-    <p class="prereq">You need vectors, matrices, complex numbers and basic probability. Every result is stated in words first and in symbols second, and eight figures let you try the ideas by hand. Much of the reasoning has also been checked line by line by a proof-checking program, and <a href="#checked">a section near the end</a> says exactly which parts.</p>
+    <p class="eyebrow">One argument, from information to the laws of physics</p>
+    <h1>All of physics from simple axioms</h1>
+    <p class="deck">The mission is to write the laws of physics as one derivation, and to have a machine check every step that can be written in full. Quantum theory is the opening. Particles, forces, gravity and the formula for everything measured so far are later steps of the same argument.</p>
+    <p class="deck-2">It starts from five plain statements about probability and information. Ordinary probability obeys all five, until the fourth one insists on a single word: <em class="hl">continuous</em>. With that word, the quantum rules come out as consequences.</p>
+    <p class="deck-2">Four statements about space and time then lead to a top speed, particles, fields, the forces, Einstein's gravity and one formula. What remains, the area bound and a quantum theory of gravity, is the rest of the same job.</p>
+    <p class="prereq">You need vectors, matrices, complex numbers and basic probability. Every result is stated in words first and in symbols second, and eight figures let you try the ideas by hand. The reasoning that can be written in full has been checked line by line by a proof-checking program. <a href="#mission">The mission</a> says what the page is trying to finish, and <a href="#checked">a section near the end</a> says exactly which parts the program has checked.</p>
   </div>
   <figure class="hero-fig">
     <svg viewBox="0 0 460 236" role="img" aria-label="A classical bit is a line segment with two end states. Requiring continuous change turns it into a sphere, the quantum bit.">
@@ -47,6 +47,9 @@
 </header>
 
 <nav aria-label="Contents">
+  <ol>
+    <li><a href="#mission">The mission</a></li>
+  </ol>
   <ol>
     <li class="nav-h">Part one</li>
     <li><a href="#stage">The stage</a></li>
@@ -77,6 +80,17 @@
 </nav>
 
 <main>
+
+<!-- ================= THE MISSION ================= -->
+<section id="mission">
+  <p class="eyebrow">Why this page exists</p>
+  <h2>The mission</h2>
+  <p>The laws used for a rock, a moon and a particle collision are pieces of one structure. This page tries to derive all of physics from simple axioms, and to check the derivation where a proof can be written in full.</p>
+  <p>Quantum theory is the first piece, not a separate subject that the rest is attached to by hand. Five statements about information leave only that theory, once change has to be continuous. Four statements about space and time then say what the same theory must do in a world: one top speed, particles labelled by mass and spin, fields and antimatter, a short menu of forces, Einstein's gravity, the charges of quarks and electrons, and one formula for everything measured so far.</p>
+  <p>The method does not change along the way. State the assumption. Draw the conclusion. Mark what was shown here, what is cited from a published proof, and what is still a conjecture. Where the argument can be written line by line, write it in Lean, a language in which a program checks every step. Each theorem is an if-then. The program checks the then. Experiment has to check the if.</p>
+  <p>Two jobs sit on the far side of the formula. The first is to account for everything that has been measured. The nine statements and the list of particles already do that, with about 28 numbers read off from experiment. The second is to keep working at every scale, including the Planck length and the inside of a horizon. That job is holography and quantum gravity. The page treats it as theorems still to prove: the bound on how many levels a region can hold, a complete theory of gravity in anti-de Sitter space, the same kind of description for a universe like ours, and an account of what those levels are and how they change.</p>
+  <p>A finished derivation would leave no cited step and no conjecture between the statements and the laws. This page is the attempt, with every gap left visible. The <a href="map/">proof map</a> draws the whole path, from the statements at the top to the open problems at the bottom.</p>
+</section>
 
 <!-- ================= THE STAGE ================= -->
 <section id="stage">
@@ -554,7 +568,7 @@
   <h2>From quantum theory to everything</h2>
   <p class="lede">Part one produced a framework: states, reversible change and probabilities. It says nothing about space, time, particles or forces. Part two adds four statements about space and time and follows the logic as far as it will go. It goes a long way: to particles, to the forces, to Einstein's gravity, and to one formula that accounts for every experiment done so far.</p>
   <div class="callout warn">
-    <p><b>Where this part stands.</b> A theory of everything has two jobs. The first is to account for everything that has been measured. The second is to keep working at every scale, with nothing put in by hand. Nine plain axioms and a short list of ingredients do the first job. That is established physics, though it is rarely laid out as a single derivation. Nobody has done the second job, and this page does not do it either. It ends with a tenth axiom that might help, marked as a conjecture, and a ledger of what is still unexplained.</p>
+    <p><b>Where this part stands.</b> A theory of everything has two jobs. The first is to account for everything that has been measured. The second is to keep working at every scale, with nothing put in by hand. Nine plain axioms and a short list of ingredients do the first job. That is established physics, though it is rarely laid out as a single derivation. The second job is the rest of the mission: prove the area bound, prove a holographic theory of gravity, and prove the version that describes a universe like ours. What is proved is marked. What is still a conjecture is marked too.</p>
     <p>Claims in this part are marked <span class="status shown">shown here</span>, <span class="status cited">cited result</span> or <span class="status open">conjecture</span>. The arrangement into nine axioms and six steps is this page's own. The results it strings together belong to the people listed under Sources.</p>
   </div>
 
@@ -1031,7 +1045,7 @@
   <h3>What else it buys</h3>
   <ul class="plain">
     <li><b>A number for A1.</b> Every bounded region gets a definite count of levels. The expansion of our universe is speeding up, which gives every observer a horizon about \(1.7\times10^{26}\) m away. H then says that everything one observer can ever see is a single quantum system of about \(5\times10^{122}\) qubits. That is large, and it is finite. <span class="status open">conjecture</span></li>
-    <li><b>A worked example.</b> In 1997 Juan Maldacena found a universe on paper in which this is exactly what happens. A theory with gravity in a certain curved space turns out to be the same theory, in other variables, as an ordinary quantum system with no gravity that lives on the boundary of that space. It obeys Part one, and its gravity obeys H. It is the one known case in which the second job is done. The curvature of that space has the opposite sign to our universe's, and no one has found the matching construction for ours. <span class="status open">conjecture, heavily checked</span></li>
+    <li><b>A worked example.</b> In 1997 Juan Maldacena proposed a universe on paper in which this is exactly what happens. A theory with gravity in a certain curved space would be the same theory, in other variables, as an ordinary quantum system with no gravity that lives on the boundary of that space. It would obey Part one, and its gravity would obey H. The curvature of that space has the opposite sign to our universe's. Proving this case, and finding the matching description for a universe like ours, is the rest of the mission. <span class="status open">conjecture, heavily checked</span></li>
   </ul>
 
   <h3>What it costs</h3>
@@ -1101,8 +1115,8 @@
   <p>If entanglement appears, gravity's carrier obeys Part one, as Step 9 assumed. If it reliably fails to appear, the derivation breaks at Step 9 and gravity is not a force like the others. As far as this page knows, the experiment has not yet been done. It needs heavier masses in superposition and better isolation than any lab has reached.</p>
 
   <h3>So is this a theory of everything?</h3>
-  <p>Not yet, and the ledger says exactly why. The nine axioms and the cast give a theory of everything measured so far. That is more than it sounds like: the known laws were not picked from a catalogue of equally good alternatives. Once the cast is given, they are close to the only laws the axioms allow.</p>
-  <p>What the axioms do not give is a reason for the cast, values for the 28 numbers, or a description of the Planck scale. The tenth axiom is a serious guess about the last of these. A finished theory would move the middle column of the ledger into the left one and empty the right one. No one knows how to do that yet.</p>
+  <p>The nine axioms and the cast give a theory of everything measured so far. The known laws were not picked from a catalogue of equally good alternatives. Once the cast is given, they are close to the only laws the axioms allow. The ledger is the list of what that derivation still lacks: a reason for the cast, values for the 28 numbers, and a description of the Planck scale.</p>
+  <p>A finished theory would move the middle column of the ledger into the left one and empty the right one. The work after the formula is to prove the area bound from the arguments already on the page, to prove that quantum gravity in anti-de Sitter space is a quantum theory living on its boundary, and to give the same kind of description to a universe that expands. Those are the remaining theorems. The tenth axiom is the guess they start from.</p>
 
   <h3>What this part did not prove</h3>
   <ul class="plain">
@@ -1120,7 +1134,7 @@
 <section id="checked">
   <p class="eyebrow">A second opinion</p>
   <h2>Checked by machine</h2>
-  <p>An argument in words can hide a gap. So the steps of this page were written out a second time in Lean, a language for mathematics in which a program checks every line of a proof. The program accepts a theorem only when each step follows from the definitions and the rules of logic. It cannot be talked into anything.</p>
+  <p>An argument in words can hide a gap. So the whole path, from the bit through the formula and on into the geometry at the edge, was written out a second time in Lean, a language for mathematics in which a program checks every line of a proof. The program accepts a theorem only when each step follows from the definitions and the rules of logic. It cannot be talked into anything. Quantum theory is where the check begins. It is not where the check stops.</p>
   <p>Read every result below as an if-then statement. The machine confirms that the conclusion follows from the assumptions written in the theorem. It cannot confirm that those assumptions describe nature. It also cannot confirm that a formal statement says what the words on this page say, so every statement is there to be read in the viewer below.</p>
   <p>A separate page draws all of this as one picture: the <a href="map/">proof map</a>. Each result is a box, each dependence is an arrow, and the path runs from the axioms at the top to the open problems at the bottom.</p>
 

@@ -7,20 +7,22 @@ Do not touch `fermat-abc/` or `hello-lean/`.
 
 ## Resume here
 
-- The last pre-expansion audit covered 32 modules and 1,237 theorems.
-  Local root and source viewer now list 48 proof modules. The map source index
-  counts 1,748 theorems and lemmas. 115 boxes, 72 checked, no layout or name errors.
-  These counts come from the latest map check.
-- The new Lean sources in `lean/FromAxioms/` are the working copies, including
-  files still untracked in git. Do not replace them with the older drafts.
-- `Holography` builds, including `three_region_monogamy`. The side panel
-  lists the new interval theorems. RESUME with the regulated lengths, then the
-  wave packet and the
-  one-particle join, then the uniform-field part of `QEDMagnetic`. Then prove
-  H, the AdS holographic theory, and holography for a universe like ours.
-  Then prove the eight cited boxes. Then prove the assumed boxes from the
-  axioms, and make one an axiom only when that proof will not close. Recheck
-  the build and audit before reporting completion.
+- The root imports 48 modules. `QEDMagnetic.lean` is written and is not
+  imported. The map index counts 1,748 theorems and lemmas. 115 boxes: 72
+  checked, 8 cited, 13 assumed, 11 open, 11 axioms. `check.js` reports no
+  problems. The imported sources contain no `sorry`. The `lake` audit has not
+  been rerun, and the essay's checked section still says 1,237 theorems and
+  32 files.
+- The essay is titled "All of physics from simple axioms" and states the
+  mission. The side panel lists `pairing_switch`, `mutual_information`,
+  `monogamy_products` and `three_region_monogamy`. Do not replace the working
+  copies in `lean/FromAxioms/` with the older drafts.
+- RESUME with the regulated lengths. Then the wave packet and the one-particle
+  join, then the uniform field and the one-loop excess in `QEDMagnetic`.
+  Then prove H, the AdS holographic theory, holography for a universe like
+  ours, and what the levels behind a horizon are. Then the cited boxes.
+  Then the assumed boxes, making one an axiom only when its proof will not
+  close. Recheck the build and audit before reporting completion.
 - No skipped proofs or unchecked computational shortcuts. Try to prove every
   assumption from the axioms. Only when that proof will not close, make the
   statement an axiom. Keep Lean lines at most 100 characters and avoid long dashes.
@@ -200,9 +202,11 @@ the box from assumed to axiom.
 
 ## Verification and handoff
 
-1. From `lean/` run `lake build` then `lake env lean Audit.lean`. Require no project
-   axioms or dependencies beyond propext, Classical.choice and Quot.sound.
-   Check warnings, line lengths and placeholders.
+1. From `lean/` run `lake build` then `lake env lean Audit.lean`. Until an
+   assumption has been shown not to follow, require no project axioms beyond
+   propext, Classical.choice and Quot.sound. An axiom is allowed only for a
+   statement on the assumed list whose proof will not close, and the box must
+   say so. Check warnings, line lengths and placeholders.
 2. Add imports and rows to `lean/FromAxioms.lean`, source entries to
    `tools/mksources.py`, exact references and hypotheses to `map/data-*.js`.
    Run `python3 map/tools/leanindex.py` then `node map/tools/check.js` from the root.

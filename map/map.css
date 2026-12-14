@@ -171,8 +171,14 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .link.words{border-style:dashed}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax{background:var(--axiom)}
-.lean{display:flex;flex-direction:column;gap:.35rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
+.lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
+.lean .file{margin-top:.35rem}
 .lean b{font-weight:500;color:var(--muted)}
+.lean .thm{display:block;padding-left:.15rem}
+.lean .fresh{margin-left:.45rem;font:700 .68rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.recent{display:flex;flex-direction:column;gap:.4rem}
+.recent .link{width:100%;align-items:flex-start;line-height:1.35}
+.recent .link b{font-family:var(--font-mono);font-weight:500;font-size:.78rem}
 .keylist{display:flex;flex-direction:column;gap:.5rem}
 .keylist li{display:grid;grid-template-columns:26px 1fr;gap:.55rem;align-items:start;font-size:.97rem}
 .keylist .sw{margin-top:.32rem}

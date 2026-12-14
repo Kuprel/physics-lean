@@ -3,69 +3,52 @@ import FromAxioms.Relativity
 import FromAxioms.Wigner
 
 /-!
-# A free quantum field, built exactly
+# A free quantum field on a finite lattice
 
-**Work in progress.** This file is not imported by the project yet and has not been audited.
-Of the results listed under "What is proved" below, three groups are in the file so far: the
-wave equation on a lattice, the normal modes, and fixed sources. The other groups, and the
-models `fock_canonical_pairs` and `two_site_modes`, are not written here yet. See `TODO.md`.
+In units ħ = c = 1, take the Heisenberg rule dO/dt = i(HO - OH) and the quadratic
+Hamiltonian H = (Σ p² + Σ K q q)/2. The site operators satisfy [qₓ,pᵧ] = i δₓᵧ,
+[qₓ,qᵧ] = [pₓ,pᵧ] = 0. The first results are conditional on those relations.
+The later construction realizes them on complex polynomials.
 
-A quantum field is a quantum system with one pair of quantities at every point of space: the
-value of the field there, and how fast that value changes. This file builds such a field
-exactly, for a space made of finitely many points, and proves what it does.
+## From the lattice to particles
 
-Units are chosen so that `ħ = 1` and `c = 1`. The rate of change of a quantity `O` is
-`dO/dt = i (H O - O H)`, where `H` is the energy. This is the same rule as in `Continuity.lean`,
-where a state changes by `U' = -i H U`.
+* `lattice_klein_gordon` and `klein_gordon_on_a_ring` give the equation of motion by
+  computing two commutators. A symmetric coupling gives q'' = -Kq.
+* For positive definite K, `normal_modes_exist` and `hamiltonian_eq_modes` give a complete
+  set of independent oscillators. Each contributes ω(a†a + 1/2) to H.
+* In `quanta_energy`, `quanta_are_bosons` and `number_reads_count`, creating a list of quanta
+  adds their energies. Reordering the list preserves the state. The number operator counts
+  occurrences of a mode.
+* `fock_commutator` and `fock_quanta_ne_zero` check the oscillator rules and unrestricted
+  occupation using differentiation and multiplication on polynomials. `fock_levels` classifies
+  the eigenvalues. `fock_energy_floor`, `fock_vacuum_unique` and `finitely_many_levels_below`
+  give the ground state and the finite number of occupation patterns under an energy cap.
+* `lattice_fock_model` builds the q and p for every positive definite K. The change of basis
+  recovers the very same oscillator operators, giving the exact eigenvalues of the site
+  Hamiltonian. `two_site_modes` and `ring_fock_levels` apply this to concrete geometries.
+* `fermiModel_rules` realizes the anticommutation relations on an exterior algebra. The
+  fermionic rules are a separate choice of statistics. `exclusion`, `fermi_exchange` and
+  `occupation_zero_or_one` prove their consequences.
 
-## What is taken as given
+## Waves and sources
 
-* **The canonical rule.** The value `q x` of the field at a site and its partner `p x` obey
-  `q x p y - p y q x = i` when `x = y` and `0` otherwise. Values at different sites commute,
-  and so do partners. This is how quantum theory treats a pair like position and momentum.
-* **The energy.** `H = 1/2 Σ p² + 1/2 Σ K q q`, where the matrix `K` couples each site to its
-  neighbors. It is the simplest energy that gives a wave equation.
+* `lattice_dispersion`, `continuum_limit` and `continuum_error` treat a plane wave sampled
+  at spacing a. The error in its squared frequency is at most k⁴a²/12. The limiting
+  equation agrees with `Relativity.energy_momentum` and the 3+1 dimensional mass shell
+  of `Wigner`, by `moving_body_solves_klein_gordon` and `shell_wave_solves_klein_gordon`.
+* For positive mass, `slow_limit` bounds the correction to k²/(2m) by k⁴/(8m³).
+  `schrodinger_plane_wave` gives the exact free wave equation for the quadratic energy.
+  `slow_quantum_obeys_schrodinger` bounds the differential residual for the relativistic
+  wave after removing its rest phase.
+* `sourced_hamiltonian` completes the square exactly for a prescribed static source J.
+  The constant shift is -Jᵀ K⁻¹ J / 2. `two_source_energy` extracts the cross term.
 
-Neither is empty: `fock_canonical_pairs` builds such a field, and `normal_modes_exist` and
-`two_site_modes` supply the modes.
+## Scope
 
-## What is proved
-
-* `rate_position`, `rate_momentum`, `lattice_klein_gordon`, `klein_gordon_on_a_ring`: the
-  field obeys the wave equation `q'' = -K q`. On a ring of sites this is the Klein-Gordon
-  equation with the second difference in place of the second derivative.
-* `mode_commutator`, `hamiltonian_eq_modes`: in the right coordinates the field is a set of
-  independent oscillators, one for each wave, and `H = Σ ω (a† a + 1/2)`.
-* `energy_ladder`, `quanta_energy`, `quanta_are_bosons`, `number_reads_count`: each oscillator
-  holds a whole number of quanta. A quantum of mode `j` adds the energy `ω j`. Energies add.
-  The state does not depend on the order in which the quanta are made. So the quanta are
-  identical particles, and they are bosons.
-* `fock_commutator`, `fock_energy_monomial`, `fock_levels`, `fock_energy_floor`,
-  `finitely_many_levels_below`: a model, called Fock space. Its energy levels are exactly
-  the sums of whole multiples of the `ω`. No level lies below the empty state. Below any
-  given energy there are only finitely many levels.
-* `lattice_laplacian_plane_wave`, `lattice_dispersion`, `continuum_limit`,
-  `klein_gordon_plane_wave`, `moving_body_solves_klein_gordon`,
-  `shell_wave_solves_klein_gordon`: a wave of wave number `k` has `ω² = m² + k²` when the
-  sites are close together. That is the relation between the energy and the momentum of a
-  particle of mass `m` from `Relativity.lean` and `Wigner.lean`.
-* `slow_limit`, `schrodinger_plane_wave`, `slow_quantum_obeys_schrodinger`: for a slow quantum
-  `ω` is `m + k²/2m`, up to an error of at most `k⁴/8m³`. So its wave obeys Schrödinger's
-  free wave equation up to that error.
-* `exclusion`, `occupation_zero_or_one`, `fermi_exchange`, `fermi_energy_ladder`,
-  `fermiModel_rules`: the same for modes that anticommute. No mode holds two quanta, and
-  swapping two quanta flips the sign. These quanta are fermions.
-* `sourced_hamiltonian`, `sourced_hamiltonian_eq_modes`, `two_source_energy`,
-  `like_sources_attract`: with fixed sources `J` every energy level moves down by
-  `1/2 J K⁻¹ J`. The part that depends on two sources is `-g₁ g₂ (K⁻¹) x y`, which is
-  negative for like sources on the smallest lattice. A field of spin 0 makes like sources
-  attract.
-
-## What is not proved
-
-Space is a finite set of sites, or the modes are finitely many. The limit of close sites is
-taken only for the relation between `ω` and `k`. The only interaction is with fixed sources.
-Fields that interact with each other are not built.
+The oscillator model is algebraic Fock space on the finite-particle domain. Statements
+about the spectrum here concern eigenvalues on polynomials. We do not claim a self-adjoint
+operator on a completed Hilbert space. The continuum results concern specific solutions
+and dispersion, without a construction of an interacting continuum field theory.
 -/
 
 namespace FromAxioms.QuantumField
@@ -477,9 +460,8 @@ theorem hamiltonian_eq_modes {X M : Type*} [Fintype X] [DecidableEq X] [Fintype 
     Finset.smul_sum]
   rw [add_comm]
 
-/-- **The waves exist.** Every symmetric coupling `K` that costs energy for any displacement
-has a full set of waves: an orthogonal `O` and positive `ω` with `K = O diag(ω²) Oᵀ`. This is
-the spectral theorem. So the assumptions of `hamiltonian_eq_modes` can always be met. -/
+/-- **The waves exist.** For every positive definite coupling K the spectral theorem gives
+an orthogonal O and positive ω with K = O diag(ω²) Oᵀ. -/
 theorem normal_modes_exist {X : Type*} [Fintype X] [DecidableEq X] (K : Matrix X X ℝ)
     (hK : K.PosDef) :
     ∃ (O : Matrix X X ℝ) (ω : X → ℝ), Oᵀ * O = 1 ∧ O * Oᵀ = 1 ∧ (∀ k, 0 < ω k) ∧
@@ -588,8 +570,8 @@ theorem sourced_hamiltonian {X : Type*} [Fintype X] [DecidableEq X] (K : Matrix 
   push_cast
   module
 
-/-- **With sources, the field is still a set of independent oscillators.** Every energy
-level of the field moves by the same amount, `sourceEnergy G J`. -/
+/-- **With sources, the field is still a set of independent oscillators.** The shifted
+operators obey the same relations, with a constant `sourceEnergy G J` added to H. -/
 theorem sourced_hamiltonian_eq_modes {X M : Type*} [Fintype X] [DecidableEq X] [Fintype M]
     [DecidableEq M] (K : Matrix X X ℝ) (hKs : ∀ x y, K x y = K y x) (G : Matrix X X ℝ)
     (hG : K * G = 1) (J : X → ℝ) (O : Matrix X M ℝ) (hO : Oᵀ * O = 1) (hO' : O * Oᵀ = 1)
@@ -661,9 +643,8 @@ theorem twoSite_green_pos (m : ℝ) (hm : m ≠ 0) : 0 < twoSiteG m 0 1 := by
     Matrix.cons_val_zero, smul_eq_mul, mul_one]
   positivity
 
-/-- **Like sources attract through a field of spin 0.** On the two-site lattice, two sources
-of the same sign have less energy together than the sum of what each has alone. So the field
-pulls them toward each other. Sources of opposite sign repel. -/
+/-- **Like sources have negative interaction energy.** On the two-site lattice, two sources
+of the same sign have less energy together than the sum of their individual energies. -/
 theorem like_sources_attract (m : ℝ) (hm : m ≠ 0) (g₁ g₂ : ℝ) (hg : 0 < g₁ * g₂) :
     sourceEnergy (twoSiteG m) (twoSources 0 1 g₁ g₂)
       < sourceEnergy (twoSiteG m) (twoSources 0 1 g₁ 0)
@@ -673,5 +654,1140 @@ theorem like_sources_attract (m : ℝ) (hm : m ≠ 0) (g₁ g₂ : ℝ) (hg : 0 
   linarith
 
 end Sources
+
+/-! ## Quanta are identical particles -/
+
+section Quanta
+
+variable {R : Type*} [Ring R] {M : Type*}
+
+/-- **The energy of a set of oscillators.** One term `ω (a† a + 1/2)` for each mode. This is
+the right side of `hamiltonian_eq_modes`. -/
+noncomputable def modeEnergy [Algebra ℂ R] [Fintype M] (ω : M → ℝ) (a ad : M → R) : R :=
+  ∑ k, (ω k : ℂ) • (ad k * a k + (1 / 2 : ℂ) • 1)
+
+/-- The number of quanta in mode `k`, as an operator: `a† a`. -/
+def number (a ad : M → R) (k : M) : R := ad k * a k
+
+/-- Raising mode `j` moves the count of mode `k` by one if `k = j`, and not at all if not. -/
+theorem number_commutator_raise [DecidableEq M] (a ad : M → R)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (hadd : ∀ k l, ad k * ad l = ad l * ad k) (k j : M) :
+    number a ad k * ad j - ad j * number a ad k = if k = j then ad j else 0 := by
+  have e : number a ad k * ad j - ad j * number a ad k
+      = ad k * (a k * ad j - ad j * a k) + (ad k * ad j - ad j * ad k) * a k := by
+    unfold number
+    noncomm_ring
+  rw [e, hcomm k j, hadd k j, sub_self, zero_mul, add_zero]
+  split_ifs with h
+  · rw [mul_one, h]
+  · rw [mul_zero]
+
+/-- Lowering mode `j` moves the count of mode `k` down by one if `k = j`. -/
+theorem number_commutator_lower [DecidableEq M] (a ad : M → R)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (haa : ∀ k l, a k * a l = a l * a k) (k j : M) :
+    number a ad k * a j - a j * number a ad k = if k = j then -a j else 0 := by
+  have e : number a ad k * a j - a j * number a ad k
+      = -((a j * ad k - ad k * a j) * a k) + ad k * (a k * a j - a j * a k) := by
+    unfold number
+    noncomm_ring
+  rw [e, hcomm j k, haa k j, sub_self, mul_zero, add_zero]
+  split_ifs with h1 h2 h2
+  · rw [one_mul, h1]
+  · exact absurd h1.symm h2
+  · exact absurd h2.symm h1
+  · rw [zero_mul, neg_zero]
+
+/-- The energy in terms of the counts. -/
+theorem modeEnergy_eq [Algebra ℂ R] [Fintype M] (ω : M → ℝ) (a ad : M → R) :
+    modeEnergy ω a ad = ∑ k, (ω k : ℂ) • number a ad k + (∑ k, (ω k : ℂ) / 2) • (1 : R) := by
+  unfold modeEnergy number
+  rw [Finset.sum_smul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  module
+
+/-- **Raising a mode adds its energy.** `H a† - a† H = ω a†`. -/
+theorem energy_commutator_raise [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω : M → ℝ)
+    (a ad : M → R)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (hadd : ∀ k l, ad k * ad l = ad l * ad k) (j : M) :
+    modeEnergy ω a ad * ad j - ad j * modeEnergy ω a ad = (ω j : ℂ) • ad j := by
+  rw [modeEnergy_eq]
+  have e : (∑ k, (ω k : ℂ) • number a ad k + (∑ k, (ω k : ℂ) / 2) • (1 : R)) * ad j
+        - ad j * (∑ k, (ω k : ℂ) • number a ad k + (∑ k, (ω k : ℂ) / 2) • (1 : R))
+      = ∑ k, (ω k : ℂ) • (number a ad k * ad j - ad j * number a ad k) := by
+    simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm,
+      one_mul, mul_one, smul_sub, Finset.sum_sub_distrib]
+    abel
+  rw [e]
+  simp only [number_commutator_raise a ad hcomm hadd, smul_ite, smul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true]
+
+/-- **Lowering a mode removes its energy.** `H a - a H = -ω a`. -/
+theorem energy_commutator_lower [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω : M → ℝ)
+    (a ad : M → R)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (haa : ∀ k l, a k * a l = a l * a k) (j : M) :
+    modeEnergy ω a ad * a j - a j * modeEnergy ω a ad = (-(ω j : ℂ)) • a j := by
+  rw [modeEnergy_eq]
+  have e : (∑ k, (ω k : ℂ) • number a ad k + (∑ k, (ω k : ℂ) / 2) • (1 : R)) * a j
+        - a j * (∑ k, (ω k : ℂ) • number a ad k + (∑ k, (ω k : ℂ) / 2) • (1 : R))
+      = ∑ k, (ω k : ℂ) • (number a ad k * a j - a j * number a ad k) := by
+    simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm,
+      one_mul, mul_one, smul_sub, Finset.sum_sub_distrib]
+    abel
+  rw [e]
+  simp only [number_commutator_lower a ad hcomm haa, smul_ite, smul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true, smul_neg, neg_smul]
+
+end Quanta
+
+/-! ### States -/
+
+section States
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V] {M : Type*}
+
+/-- **The energy ladder.** If a state has energy `E`, then adding a quantum of mode `j` gives
+the eigenvalue equation with `E + ω j`, and removing one gives it with `E - ω j`.
+Either resulting vector may be zero. -/
+theorem energy_ladder [Fintype M] [DecidableEq M] (ω : M → ℝ) (a ad : M → Module.End ℂ V)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (haa : ∀ k l, a k * a l = a l * a k) (hadd : ∀ k l, ad k * ad l = ad l * ad k)
+    (v : V) (E : ℂ) (hv : modeEnergy ω a ad v = E • v) (j : M) :
+    modeEnergy ω a ad (ad j v) = (E + ω j) • ad j v
+      ∧ modeEnergy ω a ad (a j v) = (E - ω j) • a j v := by
+  constructor
+  · have h := congrArg (fun T : Module.End ℂ V => T v) (energy_commutator_raise ω a ad hcomm hadd j)
+    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, hv,
+      map_smul] at h
+    rw [add_smul, ← h]
+    abel
+  · have h := congrArg (fun T : Module.End ℂ V => T v) (energy_commutator_lower ω a ad hcomm haa j)
+    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, hv,
+      map_smul] at h
+    rw [sub_smul, sub_eq_add_neg, ← neg_smul, ← h]
+    abel
+
+/-- The state with one quantum in each mode of the list `ks`, made from the empty state `Ω`. -/
+def quanta (ad : M → Module.End ℂ V) (Ω : V) (ks : List M) : V := (ks.map ad).prod Ω
+
+/-- Making one more quantum. -/
+theorem quanta_cons (ad : M → Module.End ℂ V) (Ω : V) (k : M) (ks : List M) :
+    quanta ad Ω (k :: ks) = ad k (quanta ad Ω ks) := by
+  simp [quanta, Module.End.mul_apply]
+
+/-- **The empty state has the sum of the zero-point energies.** Positivity and uniqueness
+of the ground state on polynomials are proved separately. -/
+theorem vacuum_energy [Fintype M] (ω : M → ℝ) (a ad : M → Module.End ℂ V) (Ω : V)
+    (hΩ : ∀ k, a k Ω = 0) :
+    modeEnergy ω a ad Ω = (∑ k, (ω k : ℂ) / 2) • Ω := by
+  rw [modeEnergy_eq]
+  simp [number, Module.End.mul_apply, hΩ, LinearMap.add_apply, LinearMap.sum_apply]
+
+/-- **Energies add.** A state with quanta in the modes `ks` has the energy of the empty
+state plus `ω k` for each quantum. Each quantum carries its own energy, as a particle does. -/
+theorem quanta_energy [Fintype M] [DecidableEq M] (ω : M → ℝ) (a ad : M → Module.End ℂ V)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (haa : ∀ k l, a k * a l = a l * a k) (hadd : ∀ k l, ad k * ad l = ad l * ad k)
+    (Ω : V) (hΩ : ∀ k, a k Ω = 0) (ks : List M) :
+    modeEnergy ω a ad (quanta ad Ω ks)
+      = ((∑ k, (ω k : ℂ) / 2) + ((ks.map ω).sum : ℝ)) • quanta ad Ω ks := by
+  induction ks with
+  | nil =>
+    have h : quanta ad Ω [] = Ω := by simp [quanta]
+    rw [h, vacuum_energy ω a ad Ω hΩ]
+    simp
+  | cons k ks ih =>
+    rw [quanta_cons, (energy_ladder ω a ad hcomm haa hadd _ _ ih k).1]
+    congr 1
+    simp only [List.map_cons, List.sum_cons]
+    push_cast
+    ring
+
+/-- **The quanta are bosons.** The state does not depend on the order in which the quanta
+were made: two lists that differ by a rearrangement give the same state. So the quanta of one
+mode cannot be told apart, and swapping two of them changes nothing. -/
+theorem quanta_are_bosons (ad : M → Module.End ℂ V) (hadd : ∀ k l, ad k * ad l = ad l * ad k)
+    (Ω : V) {ks ks' : List M} (h : ks.Perm ks') : quanta ad Ω ks = quanta ad Ω ks' := by
+  induction h with
+  | nil => rfl
+  | cons k _ ih => rw [quanta_cons, quanta_cons, ih]
+  | swap k l ks =>
+    have h := congrArg (fun T : Module.End ℂ V => T (quanta ad Ω ks)) (hadd l k)
+    simp only [Module.End.mul_apply] at h
+    rw [quanta_cons, quanta_cons, quanta_cons, quanta_cons, h]
+  | trans _ _ ih₁ ih₂ => rw [ih₁, ih₂]
+
+/-- **The number operator reads the count.** Applied to a state made of the quanta `ks`,
+the operator `a† a` of mode `j` gives back the state times the number of times `j` occurs in
+`ks`. So each mode holds a whole number of quanta. -/
+theorem number_reads_count [DecidableEq M] (a ad : M → Module.End ℂ V)
+    (hcomm : ∀ k l, a k * ad l - ad l * a k = if k = l then 1 else 0)
+    (hadd : ∀ k l, ad k * ad l = ad l * ad k) (Ω : V) (hΩ : ∀ k, a k Ω = 0) (j : M)
+    (ks : List M) :
+    number a ad j (quanta ad Ω ks) = ((ks.count j : ℕ) : ℂ) • quanta ad Ω ks := by
+  induction ks with
+  | nil =>
+    have h : quanta ad Ω [] = Ω := by simp [quanta]
+    simp [h, number, Module.End.mul_apply, hΩ]
+  | cons k ks ih =>
+    have h := congrArg (fun T : Module.End ℂ V => T (quanta ad Ω ks))
+      (number_commutator_raise a ad hcomm hadd j k)
+    simp only [LinearMap.sub_apply, Module.End.mul_apply, ih, map_smul] at h
+    rw [quanta_cons, eq_add_of_sub_eq h]
+    by_cases hjk : j = k
+    · subst hjk
+      rw [if_pos rfl, List.count_cons_self]
+      push_cast
+      rw [add_smul, one_smul]
+      exact add_comm _ _
+    · rw [if_neg hjk, List.count_cons_of_ne (Ne.symm hjk)]
+      simp
+
+end States
+
+/-! ## Quanta that exclude each other
+
+The same construction with a plus sign in place of the minus sign. -/
+
+section Fermi
+
+variable {R : Type*} [Ring R] {M : Type*}
+
+/-- **The exclusion principle.** If raising operators anticommute, raising the same mode
+twice gives zero. No mode holds two quanta. -/
+theorem exclusion [Algebra ℂ R] (cd : M → R) (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k : M) :
+    cd k * cd k = 0 := by
+  have h := hdd k k
+  have h2 : (2 : ℂ) • (cd k * cd k) = 0 := by rw [two_smul]; exact h
+  exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+
+/-- **Swapping two quanta flips the sign.** These quanta are fermions. -/
+theorem fermi_exchange (cd : M → R) (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k l : M) :
+    cd k * cd l = -(cd l * cd k) :=
+  eq_neg_of_add_eq_zero_left (hdd k l)
+
+/-- The count of a mode that excludes is its own square. -/
+theorem fermi_number_idempotent [Algebra ℂ R] [DecidableEq M] (c cd : M → R)
+    (hcd : ∀ k l, c k * cd l + cd l * c k = if k = l then 1 else 0)
+    (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k : M) :
+    (cd k * c k) * (cd k * c k) = cd k * c k := by
+  have h1 : c k * cd k = 1 - cd k * c k := by
+    have h := hcd k k
+    rw [if_pos rfl] at h
+    exact eq_sub_of_add_eq h
+  have h2 := exclusion cd hdd k
+  calc (cd k * c k) * (cd k * c k) = cd k * (c k * cd k) * c k := by noncomm_ring
+    _ = cd k * c k - (cd k * cd k) * c k * c k := by rw [h1]; noncomm_ring
+    _ = cd k * c k := by rw [h2]; noncomm_ring
+
+/-- **A mode that excludes holds zero quanta or one.** Any definite count is `0` or `1`. -/
+theorem occupation_zero_or_one [DecidableEq M] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (c cd : M → Module.End ℂ V)
+    (hcd : ∀ k l, c k * cd l + cd l * c k = if k = l then 1 else 0)
+    (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k : M) (v : V) (hv : v ≠ 0) (n : ℂ)
+    (hn : (cd k * c k) v = n • v) : n = 0 ∨ n = 1 := by
+  have h := congrArg (fun T : Module.End ℂ V => T v) (fermi_number_idempotent c cd hcd hdd k)
+  simp only [Module.End.mul_apply] at h hn
+  rw [hn, map_smul, map_smul, hn, smul_smul] at h
+  have h3 : (n * n - n) • v = 0 := by rw [sub_smul, h, sub_self]
+  have h4 : n * n - n = 0 := (smul_eq_zero.1 h3).resolve_right hv
+  have h5 : n * (n - 1) = 0 := by rw [← h4]; ring
+  rcases mul_eq_zero.1 h5 with h6 | h6
+  · exact Or.inl h6
+  · exact Or.inr (sub_eq_zero.1 h6)
+
+/-- The energy of modes that exclude: `Σ ω c† c`. -/
+noncomputable def fermiEnergy [Algebra ℂ R] [Fintype M] (ω : M → ℝ) (c cd : M → R) : R :=
+  ∑ k, (ω k : ℂ) • (cd k * c k)
+
+/-- **The same energy ladder.** Raising mode `j` adds the energy `ω j`, as for bosons. -/
+theorem fermi_energy_ladder [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω : M → ℝ)
+    (c cd : M → R)
+    (hcd : ∀ k l, c k * cd l + cd l * c k = if k = l then 1 else 0)
+    (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (j : M) :
+    fermiEnergy ω c cd * cd j - cd j * fermiEnergy ω c cd = (ω j : ℂ) • cd j := by
+  have hk : ∀ k, cd k * c k * cd j - cd j * (cd k * c k) = if k = j then cd j else 0 := by
+    intro k
+    have e : cd k * c k * cd j - cd j * (cd k * c k)
+        = cd k * (c k * cd j + cd j * c k) - (cd k * cd j + cd j * cd k) * c k := by
+      noncomm_ring
+    rw [e, hcd k j, hdd k j, zero_mul, sub_zero]
+    split_ifs with h
+    · rw [mul_one, h]
+    · rw [mul_zero]
+  unfold fermiEnergy
+  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  simp only [smul_mul_assoc, mul_smul_comm, ← smul_sub, hk, smul_ite, smul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+/-- **Two different modes can both be full.** With an empty state `Ω` that is not zero, the
+state with one quantum in each of two different modes is not zero. So exclusion forbids only
+two quanta in the same mode. -/
+theorem fermi_two_quanta_ne_zero [DecidableEq M] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (c cd : M → Module.End ℂ V)
+    (hcd : ∀ k l, c k * cd l + cd l * c k = if k = l then 1 else 0)
+    (Ω : V) (hΩ : ∀ k, c k Ω = 0) (hΩ0 : Ω ≠ 0) (k l : M) (hkl : k ≠ l) :
+    cd k (cd l Ω) ≠ 0 := by
+  have ap : ∀ (i j : M) (v : V), c i (cd j v) = (if i = j then v else 0) - cd j (c i v) := by
+    intro i j v
+    have h := congrArg (fun T : Module.End ℂ V => T v) (hcd i j)
+    simp only [LinearMap.add_apply, Module.End.mul_apply] at h
+    rw [eq_sub_iff_add_eq, h]
+    split_ifs <;> simp
+  intro h0
+  have h1 : c l (c k (cd k (cd l Ω))) = Ω := by
+    rw [ap k k, if_pos rfl, ap k l, if_neg hkl, hΩ k, map_zero, sub_zero, map_zero, sub_zero,
+      ap l l, if_pos rfl, hΩ l, map_zero, sub_zero]
+  rw [h0, map_zero, map_zero] at h1
+  exact hΩ0 h1.symm
+
+end Fermi
+
+/-! ## Fock space on polynomials
+
+Polynomials in one variable for each mode realize the bosonic rules. -/
+
+section Fock
+
+variable {M : Type*}
+
+/-- **Fock space.** Polynomials in one variable for each mode. The monomial with exponents
+`s` is the state with `s k` quanta in mode `k`. The constant `1` is the empty state. -/
+abbrev Fock (M : Type*) := MvPolynomial M ℂ
+
+/-- Raise mode `i`: multiply by the variable of that mode. -/
+noncomputable def fockRaise (i : M) : Module.End ℂ (Fock M) :=
+  LinearMap.mulLeft ℂ (MvPolynomial.X i)
+
+/-- Lower mode `i`: differentiate in the variable of that mode. -/
+noncomputable def fockLower (i : M) : Module.End ℂ (Fock M) :=
+  (MvPolynomial.pderiv i).toLinearMap
+
+/-- What raising does. -/
+theorem fockRaise_apply (i : M) (f : Fock M) : fockRaise i f = MvPolynomial.X i * f := rfl
+
+/-- What lowering does. -/
+theorem fockLower_apply (i : M) (f : Fock M) : fockLower i f = MvPolynomial.pderiv i f := rfl
+
+/-- **The rule of an oscillator holds in Fock space.** `a a† - a† a` is `1` for one mode and
+`0` for two different modes. -/
+theorem fock_commutator [DecidableEq M] (i j : M) :
+    fockLower i * fockRaise j - fockRaise j * fockLower i = if i = j then 1 else 0 := by
+  refine LinearMap.ext fun f => ?_
+  have e : (fockLower i * fockRaise j - fockRaise j * fockLower i) f
+      = MvPolynomial.pderiv i (MvPolynomial.X j) * f := by
+    simp only [LinearMap.sub_apply, Module.End.mul_apply, fockRaise_apply, fockLower_apply,
+      Derivation.leibniz, smul_eq_mul]
+    ring
+  rw [e]
+  by_cases h : i = j
+  · subst h
+    rw [MvPolynomial.pderiv_X_self, if_pos rfl, one_mul]
+    rfl
+  · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), if_neg h, zero_mul]
+    rfl
+
+/-- Raising two modes can be done in either order. -/
+theorem fockRaise_comm (i j : M) : fockRaise i * fockRaise j = fockRaise j * fockRaise i := by
+  refine LinearMap.ext fun f => ?_
+  simp only [Module.End.mul_apply, fockRaise_apply]
+  ring
+
+/-- Lowering two modes can be done in either order. -/
+theorem fockLower_comm (i j : M) : fockLower i * fockLower j = fockLower j * fockLower i := by
+  classical
+  refine LinearMap.ext fun f => ?_
+  simp only [Module.End.mul_apply, fockLower_apply]
+  by_cases h : i = j
+  · rw [h]
+  · ext m
+    simp only [MvPolynomial.coeff_pderiv, Finsupp.add_apply, Finsupp.single_eq_of_ne h,
+      Finsupp.single_eq_of_ne (Ne.symm h), add_zero, add_right_comm m]
+    ring
+
+/-- The empty state holds no quantum to remove. -/
+theorem fockLower_one (i : M) : fockLower i (1 : Fock M) = 0 := by
+  rw [fockLower_apply, MvPolynomial.pderiv_one]
+
+/-- In Fock space the state with the quanta `ks` is the product of their variables. -/
+theorem fock_quanta (ks : List M) :
+    quanta fockRaise (1 : Fock M) ks = (ks.map MvPolynomial.X).prod := by
+  induction ks with
+  | nil => simp [quanta]
+  | cons k ks ih => rw [quanta_cons, ih, fockRaise_apply, List.map_cons, List.prod_cons]
+
+/-- **Every state of quanta exists.** In Fock space no state made by adding quanta to the
+empty state is zero. So there is no limit to how many quanta a mode can hold. -/
+theorem fock_quanta_ne_zero (ks : List M) : quanta fockRaise (1 : Fock M) ks ≠ 0 := by
+  rw [fock_quanta]
+  refine List.prod_ne_zero fun h => ?_
+  obtain ⟨k, -, hk⟩ := List.mem_map.1 h
+  exact MvPolynomial.X_ne_zero k hk
+
+/-- The value of the field in mode `i`, in Fock space: `a + a†`. -/
+noncomputable def fockQ (i : M) : Module.End ℂ (Fock M) := fockLower i + fockRaise i
+
+/-- The partner of the field in mode `i`, in Fock space: `(a - a†) / 2i`. -/
+noncomputable def fockP (i : M) : Module.End ℂ (Fock M) :=
+  (-(I / 2)) • (fockLower i - fockRaise i)
+
+/-- The commutator of two linear combinations reduces to a scalar determinant. -/
+theorem fock_linear_commutator [DecidableEq M] (i j : M) (a b c d : ℂ) :
+    (a • fockLower i + b • fockRaise i) * (c • fockLower j + d • fockRaise j)
+      - (c • fockLower j + d • fockRaise j) * (a • fockLower i + b • fockRaise i)
+      = if i = j then (a * d - b * c) • (1 : Module.End ℂ (Fock M)) else 0 := by
+  refine (commutator_of_combinations (fockLower i) (fockRaise i) (fockLower j)
+    (fockRaise j) a b c d).trans ?_
+  rw [fockLower_comm i j, fockRaise_comm i j, sub_self, sub_self,
+    fock_commutator, fock_commutator, smul_zero, smul_zero, zero_add, add_zero]
+  by_cases h : i = j
+  · rw [if_pos h, if_pos h.symm, if_pos h]
+    exact (sub_smul (a * d) (b * c) (1 : Module.End ℂ (Fock M))).symm
+  · simp [h, Ne.symm h]
+
+/-- Field values in Fock space commute. -/
+theorem fockQ_comm (i j : M) : fockQ i * fockQ j = fockQ j * fockQ i := by
+  classical
+  simpa [fockQ, sub_eq_zero] using fock_linear_commutator i j 1 1 1 1
+
+theorem fockP_eq (i : M) : fockP i = (-(I / 2)) • fockLower i + (I / 2) • fockRaise i := by
+  rw [fockP, smul_sub, neg_smul, neg_smul, sub_neg_eq_add]
+
+/-- Partners in Fock space commute. -/
+theorem fockP_comm (i j : M) : fockP i * fockP j = fockP j * fockP i := by
+  classical
+  simpa [fockP_eq, sub_eq_zero] using
+    fock_linear_commutator i j (-(I / 2)) (I / 2) (-(I / 2)) (I / 2)
+
+/-- The value of a field and its partner satisfy the canonical rule. -/
+theorem fock_canonical [DecidableEq M] (i j : M) :
+    fockQ i * fockP j - fockP j * fockQ i
+      = if i = j then I • (1 : Module.End ℂ (Fock M)) else 0 := by
+  have h := fock_linear_commutator i j 1 1 (-(I / 2)) (I / 2)
+  rw [show 1 * (I / 2) - 1 * -(I / 2) = I by ring] at h
+  simpa only [one_smul, fockQ, fockP_eq] using h
+
+/-- **The canonical rule has a model.** For any set of sites there are operators `q` and `p`
+that meet the commutation assumptions of `lattice_klein_gordon`. -/
+theorem fock_canonical_pairs (X : Type*) [DecidableEq X] :
+    ∃ q p : X → Module.End ℂ (Fock X), (∀ x y, q x * q y = q y * q x)
+      ∧ (∀ x y, p x * p y = p y * p x)
+      ∧ ∀ x y, q x * p y - p y * q x = if x = y then I • (1 : Module.End ℂ (Fock X)) else 0 :=
+  ⟨fockQ, fockP, fockQ_comm, fockP_comm, fock_canonical⟩
+
+/-- The energy of the state with `s k` quanta in each mode `k`: `Σ ω (s + 1/2)`. -/
+noncomputable def level [Fintype M] (ω : M → ℝ) (s : M →₀ ℕ) : ℝ :=
+  ∑ k, ω k * ((s k : ℝ) + 1 / 2)
+
+/-- A level is the lowest level plus `ω` for each quantum. -/
+theorem level_eq [Fintype M] (ω : M → ℝ) (s : M →₀ ℕ) :
+    level ω s = level ω 0 + ∑ k, ω k * (s k : ℝ) := by
+  unfold level
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  simp only [Finsupp.coe_zero, Pi.zero_apply, Nat.cast_zero]
+  ring
+
+/-- **Each monomial has a definite energy.** The state with `s k` quanta in mode `k` has
+energy `Σ ω (s + 1/2)`. -/
+theorem fock_energy_monomial [Fintype M] (ω : M → ℝ) (s : M →₀ ℕ) (c : ℂ) :
+    modeEnergy ω fockLower fockRaise (MvPolynomial.monomial s c)
+      = ((level ω s : ℝ) : ℂ) • MvPolynomial.monomial s c := by
+  unfold modeEnergy level
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.add_apply,
+    Module.End.mul_apply, fockRaise_apply, fockLower_apply, MvPolynomial.X_mul_pderiv_monomial,
+    Module.End.one_apply]
+  push_cast
+  rw [Finset.sum_smul]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [← Nat.cast_smul_eq_nsmul ℂ (s k)]
+  module
+
+/-- The energy acts on each coefficient of a polynomial by the level of its monomial. -/
+theorem fock_energy_coeff [Fintype M] (ω : M → ℝ) (f : Fock M) (s : M →₀ ℕ) :
+    MvPolynomial.coeff s (modeEnergy ω fockLower fockRaise f)
+      = ((level ω s : ℝ) : ℂ) * MvPolynomial.coeff s f := by
+  classical
+  induction f using MvPolynomial.induction_on' with
+  | monomial t c =>
+    rw [fock_energy_monomial, MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial, smul_eq_mul]
+    split_ifs with h
+    · rw [h]
+    · rw [mul_zero, mul_zero]
+  | add p q hp hq =>
+    rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, mul_add]
+
+/-- **The energy levels of the field, exactly.** A number `E` is an energy level of Fock space
+if and only if `E = Σ ω (n + 1/2)` for whole numbers `n`, one for each mode. -/
+theorem fock_levels [Fintype M] (ω : M → ℝ) (E : ℂ) :
+    (∃ f : Fock M, f ≠ 0 ∧ modeEnergy ω fockLower fockRaise f = E • f)
+      ↔ ∃ s : M →₀ ℕ, E = ((level ω s : ℝ) : ℂ) := by
+  constructor
+  · rintro ⟨f, hf, h⟩
+    obtain ⟨s, hs⟩ := MvPolynomial.ne_zero_iff.1 hf
+    refine ⟨s, ?_⟩
+    have h2 := congrArg (MvPolynomial.coeff s) h
+    rw [fock_energy_coeff, MvPolynomial.coeff_smul, smul_eq_mul] at h2
+    exact (mul_right_cancel₀ hs h2).symm
+  · rintro ⟨s, rfl⟩
+    refine ⟨MvPolynomial.monomial s 1, ?_, fock_energy_monomial ω s 1⟩
+    rw [Ne, MvPolynomial.monomial_eq_zero]
+    exact one_ne_zero
+
+/-- **No level lies below the empty state.** If every `ω` is positive, the empty state has
+the least energy, and no other count of quanta has the same energy. -/
+theorem fock_energy_floor [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (s : M →₀ ℕ) :
+    level ω 0 ≤ level ω s ∧ (level ω s = level ω 0 ↔ s = 0) := by
+  have hnn : ∀ k ∈ Finset.univ, 0 ≤ ω k * (s k : ℝ) :=
+    fun k _ => mul_nonneg (hω k).le (Nat.cast_nonneg _)
+  rw [level_eq ω s]
+  refine ⟨le_add_of_nonneg_right (Finset.sum_nonneg hnn), ?_, ?_⟩
+  · intro h
+    have h0 : ∑ k, ω k * (s k : ℝ) = 0 := by linarith
+    have h1 := (Finset.sum_eq_zero_iff_of_nonneg hnn).1 h0
+    ext k
+    have h3 : (s k : ℝ) = 0 := (mul_eq_zero.1 (h1 k (Finset.mem_univ k))).resolve_left (hω k).ne'
+    simpa using h3
+  · rintro rfl
+    simp
+
+/-- **The empty state is the only state of least energy.** Up to a factor, the constant
+polynomial is the only state whose energy is the lowest level. -/
+theorem fock_vacuum_unique [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (f : Fock M)
+    (h : modeEnergy ω fockLower fockRaise f = ((level ω 0 : ℝ) : ℂ) • f) :
+    f = MvPolynomial.C (MvPolynomial.coeff 0 f) := by
+  classical
+  ext s
+  rw [MvPolynomial.coeff_C]
+  split_ifs with hs
+  · rw [← hs]
+  · have h2 := congrArg (MvPolynomial.coeff s) h
+    rw [fock_energy_coeff, MvPolynomial.coeff_smul, smul_eq_mul] at h2
+    by_contra hne
+    have h3 : ((level ω s : ℝ) : ℂ) = ((level ω 0 : ℝ) : ℂ) := mul_right_cancel₀ hne h2
+    have h4 : level ω s = level ω 0 := by exact_mod_cast h3
+    exact hs ((fock_energy_floor ω hω s).2.1 h4).symm
+
+/-- **Below any energy there are only finitely many levels.** With every `ω` positive, only
+finitely many counts of quanta have energy at most `E`. -/
+theorem finitely_many_levels_below [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (E : ℝ) :
+    {s : M →₀ ℕ | level ω s ≤ E}.Finite := by
+  classical
+  let b : M →₀ ℕ := Finsupp.equivFunOnFinite.symm fun k => ⌊E / ω k⌋₊
+  refine (Set.finite_Iic b).subset fun s hs => ?_
+  have hs' : level ω s ≤ E := hs
+  have hnn : ∀ k ∈ Finset.univ, 0 ≤ ω k * (s k : ℝ) :=
+    fun k _ => mul_nonneg (hω k).le (Nat.cast_nonneg _)
+  have h0 : 0 ≤ level ω (0 : M →₀ ℕ) := by
+    unfold level
+    refine Finset.sum_nonneg fun k _ => ?_
+    have := (hω k).le
+    positivity
+  rw [Set.mem_Iic, Finsupp.le_def]
+  intro k
+  have h1 : ω k * (s k : ℝ) ≤ ∑ j, ω j * (s j : ℝ) :=
+    Finset.single_le_sum hnn (Finset.mem_univ k)
+  have h2 : ω k * (s k : ℝ) ≤ E := by
+    have := level_eq ω s
+    linarith
+  have h3 : (s k : ℝ) ≤ E / ω k := by
+    rw [le_div_iff₀ (hω k)]
+    linarith
+  exact Nat.le_floor h3
+
+end Fock
+
+/-! ## The fermionic field on the exterior algebra -/
+
+section Exterior
+
+variable {M : Type*} [DecidableEq M]
+
+/-- The exterior algebra of the single particle modes. For finitely many modes the
+coordinate vectors span the entire single particle space. -/
+abbrev FermiSpace (M : Type*) := ExteriorAlgebra ℂ (M → ℂ)
+
+/-- Antisymmetric multiplication by the basis vector of mode `i`. -/
+noncomputable def fermiRaise (i : M) : Module.End ℂ (FermiSpace M) :=
+  LinearMap.mulLeft ℂ (ExteriorAlgebra.ι ℂ (Pi.single i 1 : M → ℂ))
+
+/-- Contraction with the coordinate of mode `i`. -/
+noncomputable def fermiLower (i : M) : Module.End ℂ (FermiSpace M) :=
+  CliffordAlgebra.contractLeft (Q := 0) (LinearMap.proj i)
+
+/-- Multiplying two exterior generators in opposite orders flips the sign. -/
+theorem fermiRaise_anticomm (i j : M) :
+    fermiRaise i * fermiRaise j + fermiRaise j * fermiRaise i = 0 := by
+  refine LinearMap.ext fun f => ?_
+  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiRaise, LinearMap.mulLeft_apply,
+    ← mul_assoc, ← add_mul, ExteriorAlgebra.ι_add_mul_swap, zero_mul, LinearMap.zero_apply]
+
+omit [DecidableEq M] in
+/-- Two contractions also anticommute. -/
+theorem fermiLower_anticomm (i j : M) :
+    fermiLower i * fermiLower j + fermiLower j * fermiLower i = 0 := by
+  refine LinearMap.ext fun f => ?_
+  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiLower, LinearMap.zero_apply]
+  exact add_eq_zero_iff_eq_neg.mpr (CliffordAlgebra.contractLeft_comm _ _ _)
+
+/-- Multiplication and contraction anticommute except in the same mode. -/
+theorem fermi_mixed (i j : M) :
+    fermiLower i * fermiRaise j + fermiRaise j * fermiLower i = if i = j then 1 else 0 := by
+  refine LinearMap.ext fun f => ?_
+  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiLower, fermiRaise,
+    LinearMap.mulLeft_apply, ExteriorAlgebra.ι, CliffordAlgebra.contractLeft_ι_mul,
+    sub_add_cancel, LinearMap.proj_apply, Pi.single_apply]
+  split <;> simp
+
+omit [DecidableEq M] in
+/-- The scalar unit is the vacuum. -/
+theorem fermiLower_one (i : M) : fermiLower i (1 : FermiSpace M) = 0 :=
+  CliffordAlgebra.contractLeft_one _ _
+
+/-- All three canonical anticommutation relations hold on one nontrivial space.
+The vacuum is nonzero and every lowering operator kills it. -/
+theorem fermiModel_rules (M : Type*) [DecidableEq M] :
+    (∀ i j : M, fermiLower i * fermiRaise j + fermiRaise j * fermiLower i =
+      if i = j then 1 else 0) ∧
+    (∀ i j : M, fermiRaise i * fermiRaise j + fermiRaise j * fermiRaise i = 0) ∧
+    (∀ i j : M, fermiLower i * fermiLower j + fermiLower j * fermiLower i = 0) ∧
+    (1 : FermiSpace M) ≠ 0 ∧ (∀ i : M, fermiLower i (1 : FermiSpace M) = 0) :=
+  ⟨fermi_mixed, fermiRaise_anticomm, fermiLower_anticomm, one_ne_zero, fermiLower_one⟩
+
+end Exterior
+
+/-! ## Realizing the lattice field on polynomial states
+
+We start with oscillators on polynomials and build the site operators. Transforming these
+back to normal modes recovers multiplication and differentiation exactly. This connects the
+spectrum on polynomials to the original nearest-neighbor Hamiltonian.
+-/
+
+section Realization
+
+variable {X M R : Type*} [Ring R] [Algebra ℂ R]
+
+/-- Undo the change of coordinates whenever the columns are orthonormal. -/
+theorem normal_inverse [Fintype X] [Fintype M] [DecidableEq M]
+    (O : Matrix X M ℝ) (hO : Oᵀ * O = 1) (v : M → R) (k : M) :
+    normal O (normal Oᵀ v) k = v k := by
+  have hc : ∀ j, ∑ x, (O x k : ℂ) * (O x j : ℂ) = if k = j then 1 else 0 := by
+    intro j
+    have h := congrFun (congrFun hO k) j
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at h
+    have h' := congrArg (fun r : ℝ => (r : ℂ)) h
+    simp only [Complex.ofReal_sum, Complex.ofReal_mul] at h'
+    rw [h']
+    split <;> simp
+  simp only [normal, Matrix.transpose_apply, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  simp only [← Finset.sum_smul, hc, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
+    Finset.mem_univ, if_true]
+
+/-- Scaling each value and inversely scaling its partner preserves the canonical rule. -/
+theorem scale_canonical [DecidableEq M] (q p : M → R)
+    (hqp : ∀ i j, q i * p j - p j * q i = if i = j then I • (1 : R) else 0)
+    (u v : M → ℂ) (h : ∀ k, u k * v k = 1) (i j : M) :
+    (u i • q i) * (v j • p j) - (v j • p j) * (u i • q i)
+      = if i = j then I • (1 : R) else 0 := by
+  rw [smul_mul_assoc, mul_smul_comm, smul_mul_assoc, mul_smul_comm,
+    smul_smul, smul_smul, mul_comm (v j), ← smul_sub, hqp]
+  split
+  · subst j
+    rw [h, one_smul]
+  · rw [smul_zero]
+
+theorem scale_comm (q : M → R) (hq : ∀ i j, q i * q j = q j * q i) (u : M → ℂ) (i j : M) :
+    (u i • q i) * (u j • q j) = (u j • q j) * (u i • q i) := by
+  rw [smul_mul_assoc, mul_smul_comm, smul_mul_assoc, mul_smul_comm,
+    smul_smul, smul_smul, mul_comm (u j), hq]
+
+/-- Recombining the normalized value and momentum recovers the oscillator operators. -/
+theorem recover_ladders (u v : R) (α β : ℂ) (h : α * β = 1 / 2) :
+    α • β • (u + v) + (I * β) • (2 * α) • (-(I / 2)) • (u - v) = u ∧
+    α • β • (u + v) + (-(I * β)) • (2 * α) • (-(I / 2)) • (u - v) = v := by
+  have e : I * β * (2 * α) * -(I / 2) = 1 / 2 := by
+    linear_combination h - (α * β) * Complex.I_mul_I
+  rw [neg_smul (I * β), smul_smul, h, smul_smul, smul_smul, e]
+  constructor <;> module
+
+/-- Site value from the oscillators, with normalization 1/√(2ω). -/
+noncomputable def siteQ [Fintype M] (O : Matrix X M ℝ) (ω : M → ℝ) :
+    X → Module.End ℂ (Fock M) :=
+  normal Oᵀ fun k => ((√(2 * ω k) : ℝ) : ℂ)⁻¹ • fockQ k
+
+/-- Site momentum from the oscillators, with normalization -i√(ω/2). -/
+noncomputable def siteP [Fintype M] (O : Matrix X M ℝ) (ω : M → ℝ) :
+    X → Module.End ℂ (Fock M) :=
+  normal Oᵀ fun k => (2 * ((√(ω k / 2) : ℝ) : ℂ)) • fockP k
+
+variable [Fintype M]
+
+theorem siteQ_comm (O : Matrix X M ℝ) (ω : M → ℝ) (x y : X) :
+    siteQ O ω x * siteQ O ω y = siteQ O ω y * siteQ O ω x :=
+  normal_comm Oᵀ _ (scale_comm fockQ fockQ_comm (fun k => ((√(2 * ω k) : ℝ) : ℂ)⁻¹)) x y
+
+theorem siteP_comm (O : Matrix X M ℝ) (ω : M → ℝ) (x y : X) :
+    siteP O ω x * siteP O ω y = siteP O ω y * siteP O ω x :=
+  normal_comm Oᵀ _ (scale_comm fockP fockP_comm (fun k => 2 * ((√(ω k / 2) : ℝ) : ℂ))) x y
+
+variable [DecidableEq X] [DecidableEq M]
+
+theorem site_canonical (O : Matrix X M ℝ) (hO' : O * Oᵀ = 1) (ω : M → ℝ)
+    (hω : ∀ k, 0 < ω k) (x y : X) :
+    siteQ O ω x * siteP O ω y - siteP O ω y * siteQ O ω x =
+      if x = y then I • (1 : Module.End ℂ (Fock M)) else 0 := by
+  apply normal_commutator Oᵀ (by rw [Matrix.transpose_transpose, hO'])
+  apply scale_canonical fockQ fockP fock_canonical
+  intro k
+  linear_combination 2 * (mode_scalars_complex (ω k) (hω k)).1
+
+variable [Fintype X]
+
+omit [DecidableEq X] in
+theorem site_operators_recover (O : Matrix X M ℝ) (hO : Oᵀ * O = 1) (ω : M → ℝ)
+    (hω : ∀ k, 0 < ω k) (k : M) :
+    lower O ω (siteQ O ω) (siteP O ω) k = fockLower k ∧
+    raise O ω (siteQ O ω) (siteP O ω) k = fockRaise k := by
+  rw [lower_eq, raise_eq, siteQ, siteP, normal_inverse O hO, normal_inverse O hO]
+  exact recover_ladders (fockLower k) (fockRaise k) _ _ (mode_scalars_complex (ω k) (hω k)).1
+
+/-- Diagonalization identifies the site Hamiltonian with the energy on polynomials. -/
+theorem site_hamiltonian (K : Matrix X X ℝ) (O : Matrix X M ℝ) (hO : Oᵀ * O = 1)
+    (hO' : O * Oᵀ = 1) (ω : M → ℝ) (hω : ∀ k, 0 < ω k)
+    (hK : K = O * Matrix.diagonal (fun k => ω k ^ 2) * Oᵀ) :
+    hamiltonian K (siteQ O ω) (siteP O ω) = modeEnergy ω fockLower fockRaise := by
+  rw [hamiltonian_eq_modes K O hO hO' ω hω hK _ _ (site_canonical O hO' ω hω)]
+  exact Finset.sum_congr rfl fun k _ => by
+    rw [(site_operators_recover O hO ω hω k).1, (site_operators_recover O hO ω hω k).2]
+
+/-- For every positive definite coupling there is an explicit field on polynomials.
+It obeys the canonical relations and the lattice Klein-Gordon equation. Its nonzero
+eigenvectors have exactly the oscillator levels, including the vacuum shift. -/
+theorem lattice_fock_model (K : Matrix X X ℝ) (hK : K.PosDef) :
+    ∃ (q p : X → Module.End ℂ (Fock X)) (ω : X → ℝ),
+      (∀ k, 0 < ω k) ∧ (∀ x y, q x * q y = q y * q x) ∧
+      (∀ x y, p x * p y = p y * p x) ∧
+      (∀ x y, q x * p y - p y * q x = if x = y then I • (1 : Module.End ℂ (Fock X)) else 0) ∧
+      (∀ x, rate (hamiltonian K q p) (rate (hamiltonian K q p) (q x)) =
+        -∑ y, (K x y : ℂ) • q y) ∧
+      (∀ E : ℂ, (∃ f : Fock X, f ≠ 0 ∧ hamiltonian K q p f = E • f)
+        ↔ ∃ s : X →₀ ℕ, E = ((level ω s : ℝ) : ℂ)) := by
+  obtain ⟨O, ω, hO, hO', hω, hk⟩ := normal_modes_exist K hK
+  have hqp := site_canonical O hO' ω hω
+  refine ⟨siteQ O ω, siteP O ω, ω, hω, siteQ_comm O ω, siteP_comm O ω, hqp, ?_, ?_⟩
+  · have hs : ∀ x y, K x y = K y x := by
+      intro x y
+      simpa using hK.isHermitian.apply y x
+    exact lattice_klein_gordon K hs _ _ (siteQ_comm O ω) (siteP_comm O ω) hqp
+  · rw [site_hamiltonian K O hO hO' ω hω hk]
+    exact fock_levels ω
+
+end Realization
+
+/-! ## Two sites and a periodic lattice -/
+
+/-- The two shapes are uniform motion and equal motion in opposite directions. -/
+noncomputable def twoSiteO : Matrix (Fin 2) (Fin 2) ℝ :=
+  (1 / Real.sqrt 2) • !![1, 1; 1, -1]
+
+noncomputable def twoSiteFreq (m : ℝ) : Fin 2 → ℝ := ![m, Real.sqrt (m ^ 2 + 2)]
+
+/-- The frequencies on the two-site spring are exactly m and √(m²+2). -/
+theorem two_site_modes (m : ℝ) (hm : 0 < m) :
+    twoSiteOᵀ * twoSiteO = 1 ∧ twoSiteO * twoSiteOᵀ = 1 ∧
+    (∀ k, 0 < twoSiteFreq m k) ∧
+    twoSiteK m = twoSiteO * Matrix.diagonal (fun k => twoSiteFreq m k ^ 2) * twoSiteOᵀ := by
+  have hr : Real.sqrt 2 ≠ 0 := by positivity
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hsym : twoSiteOᵀ = twoSiteO := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have hO : twoSiteOᵀ * twoSiteO = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [twoSiteO, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      field_simp <;> ring_nf <;> simp [hs]
+  refine ⟨hO, by rwa [hsym] at hO ⊢, ?_, ?_⟩
+  · intro k
+    fin_cases k <;> simp [twoSiteFreq] <;> positivity
+  · ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_diagonal, Matrix.mul_diagonal]
+    fin_cases i <;> fin_cases j <;>
+      simp [twoSiteO, twoSiteFreq, twoSiteK, Real.sq_sqrt (by positivity : 0 ≤ m ^ 2 + 2)] <;>
+      field_simp <;> rw [hs] <;> ring
+
+/-- Exact energy eigenvalues for two coupled field sites. -/
+theorem two_site_spectrum (m : ℝ) (hm : 0 < m) (E : ℂ) :
+    (∃ f : Fock (Fin 2), f ≠ 0 ∧
+      hamiltonian (twoSiteK m) (siteQ twoSiteO (twoSiteFreq m))
+        (siteP twoSiteO (twoSiteFreq m)) f = E • f) ↔
+      ∃ s : Fin 2 →₀ ℕ, E =
+        ((m * (s 0 + 1 / 2) + Real.sqrt (m ^ 2 + 2) * (s 1 + 1 / 2) : ℝ) : ℂ) := by
+  obtain ⟨hO, hO', hω, hK⟩ := two_site_modes m hm
+  rw [site_hamiltonian _ _ hO hO' _ hω hK, fock_levels]
+  simp only [level, Fin.sum_univ_two, twoSiteFreq, Matrix.cons_val_zero, Matrix.cons_val_one]
+
+/-- The forward difference on the ring, at unit spacing. -/
+def ringDiff (N : ℕ) [NeZero N] : Matrix (ZMod N) (ZMod N) ℝ := fun x y =>
+  (if y = x + 1 then 1 else 0) - (if y = x then 1 else 0)
+
+/-- The mass term plus the square of a first difference gives the original coupling. -/
+theorem ring_factorization (N : ℕ) [NeZero N] (m : ℝ) :
+    ringK N m = m ^ 2 • (1 : Matrix (ZMod N) (ZMod N) ℝ) + (ringDiff N)ᵀ * ringDiff N := by
+  ext x y
+  have hs : ∀ z : ZMod N, x = z + 1 ↔ z = x - 1 := fun z =>
+    ⟨fun h => by rw [h]; ring, fun h => by rw [h]; ring⟩
+  simp only [ringK, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply,
+    Matrix.mul_apply, Matrix.transpose_apply, ringDiff, hs, mul_sub, sub_mul,
+    Finset.sum_sub_distrib, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq',
+    Finset.mem_univ, if_true, sub_add_cancel, eq_comm (a := x)]
+  split_ifs <;> ring
+
+/-- A nonzero mass removes the uniform zero-frequency mode on every finite ring. -/
+theorem ring_posDef (N : ℕ) [NeZero N] (m : ℝ) (hm : m ≠ 0) : (ringK N m).PosDef := by
+  rw [ring_factorization]
+  apply (Matrix.PosDef.one.smul (sq_pos_of_ne_zero hm)).add_posSemidef
+  simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+    Matrix.posSemidef_conjTranspose_mul_self (ringDiff N)
+
+/-- The algebraic field on the massive ring really has the oscillator levels. -/
+theorem ring_fock_levels (N : ℕ) [NeZero N] (m : ℝ) (hm : m ≠ 0) :
+    ∃ (q p : ZMod N → Module.End ℂ (Fock (ZMod N))) (ω : ZMod N → ℝ),
+      (∀ k, 0 < ω k) ∧
+      (∀ x, rate (hamiltonian (ringK N m) q p) (rate (hamiltonian (ringK N m) q p) (q x))
+        = q (x + 1) + q (x - 1) - (2 : ℂ) • q x - ((m : ℂ) ^ 2) • q x) ∧
+      (∀ E : ℂ, (∃ f : Fock (ZMod N), f ≠ 0 ∧ hamiltonian (ringK N m) q p f = E • f)
+        ↔ ∃ s : ZMod N →₀ ℕ, E = ((level ω s : ℝ) : ℂ)) := by
+  obtain ⟨q, p, ω, hω, hqq, hpp, hqp, -, hlevels⟩ :=
+    lattice_fock_model _ (ring_posDef N m hm)
+  exact ⟨q, p, ω, hω, klein_gordon_on_a_ring N m q p hqq hpp hqp, hlevels⟩
+
+/-! ## The wave carried by a quantum
+
+The wave number k is held fixed as the lattice spacing a approaches zero. The following
+derivatives are ordinary derivatives of complex-valued functions of a real variable.
+-/
+
+section Waves
+
+open Filter Topology
+
+/-- A phase of unit modulus. -/
+noncomputable def phase (θ : ℝ) : ℂ := Complex.exp (θ * I)
+
+theorem phase_add (u v : ℝ) : phase (u + v) = phase u * phase v := by
+  rw [phase, Complex.ofReal_add, add_mul, Complex.exp_add]
+  rfl
+
+theorem phase_ne_zero (θ : ℝ) : phase θ ≠ 0 := Complex.exp_ne_zero _
+
+theorem norm_phase (θ : ℝ) : ‖phase θ‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
+
+/-- The second derivative along a real coordinate. -/
+noncomputable def second (f : ℝ → ℂ) : ℝ → ℂ := deriv (deriv f)
+
+theorem phase_derivative {f : ℝ → ℝ} {u x : ℝ} (h : HasDerivAt f u x) :
+    HasDerivAt (fun y => phase (f y)) ((u : ℂ) * I * phase (f x)) x := by
+  exact (h.ofReal_comp.mul_const I).cexp.congr_deriv (mul_comm _ _)
+
+theorem phase_second {f : ℝ → ℝ} {u : ℝ} (h : ∀ x, HasDerivAt f u x) (x : ℝ) :
+    second (fun y => phase (f y)) x = -((u : ℂ) ^ 2) * phase (f x) := by
+  have h' : deriv (fun y => phase (f y)) = fun y => (u : ℂ) * I * phase (f y) :=
+    funext fun y => (phase_derivative (h y)).deriv
+  rw [second, h', ((phase_derivative (h x)).const_mul ((u : ℂ) * I)).deriv]
+  linear_combination ((u : ℂ) ^ 2 * phase (f x)) * Complex.I_mul_I
+
+/-- A plane wave with wave number k and angular frequency ω. -/
+noncomputable def wave (k ω t x : ℝ) : ℂ := phase (k * x - ω * t)
+
+theorem wave_ne_zero (k ω t x : ℝ) : wave k ω t x ≠ 0 := phase_ne_zero _
+
+theorem norm_wave (k ω t x : ℝ) : ‖wave k ω t x‖ = 1 := norm_phase _
+
+theorem wave_time (k ω t x : ℝ) :
+    HasDerivAt (fun u => wave k ω u x) (-((ω : ℂ) * I) * wave k ω t x) t := by
+  have h := phase_derivative (((hasDerivAt_id' t).const_mul ω).const_sub (k * x))
+  unfold wave
+  simpa using h
+
+theorem wave_space (k ω t x : ℝ) :
+    HasDerivAt (wave k ω t) ((k : ℂ) * I * wave k ω t x) x := by
+  have h := phase_derivative (((hasDerivAt_id' x).const_mul k).sub_const (ω * t))
+  unfold wave
+  simpa using h
+
+theorem wave_time_second (k ω t x : ℝ) :
+    second (fun u => wave k ω u x) t = -((ω : ℂ) ^ 2) * wave k ω t x := by
+  have h := phase_second (fun u => ((hasDerivAt_id' u).const_mul ω).const_sub (k * x)) t
+  unfold wave
+  simpa using h
+
+theorem wave_space_second (k ω t x : ℝ) :
+    second (wave k ω t) x = -((k : ℂ) ^ 2) * wave k ω t x := by
+  have h := phase_second (fun y => ((hasDerivAt_id' y).const_mul k).sub_const (ω * t)) x
+  unfold wave
+  simpa using h
+
+/-- Second central difference divided by the square of the spacing. -/
+noncomputable def latticeLaplacian (a : ℝ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  (f (x + a) + f (x - a) - 2 * f x) / (a : ℂ) ^ 2
+
+/-- The effective wave number in the quadratic dispersion relation. -/
+noncomputable def latticeMomentum (k a : ℝ) : ℝ :=
+  2 / a * Real.sin (k * a / 2)
+
+theorem phase_difference (u : ℝ) :
+    phase u + phase (-u) - 2 = -4 * (Real.sin (u / 2) : ℂ) ^ 2 := by
+  have h : 2 * Real.cos u - 2 = -4 * Real.sin (u / 2) ^ 2 := by
+    rw [Real.sin_sq_eq_half_sub, mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
+    ring
+  have h' := congrArg (fun r : ℝ => (r : ℂ)) h
+  rw [phase, phase, Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg,
+    Real.sin_neg]
+  push_cast at h' ⊢
+  linear_combination h'
+
+/-- An exact eigenfunction of the difference operator for any nonzero spacing. -/
+theorem lattice_laplacian_plane_wave (a k ω t x : ℝ) (ha : a ≠ 0) :
+    latticeLaplacian a (wave k ω t) x =
+      -((latticeMomentum k a : ℂ) ^ 2) * wave k ω t x := by
+  have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha
+  have hplus : wave k ω t (x + a) = wave k ω t x * phase (k * a) := by
+    unfold wave
+    rw [← phase_add]
+    congr 1
+    ring
+  have hminus : wave k ω t (x - a) = wave k ω t x * phase (-(k * a)) := by
+    unfold wave
+    rw [← phase_add]
+    congr 1
+    ring
+  rw [latticeLaplacian, hplus, hminus, mul_comm (2 : ℂ), ← mul_add, ← mul_sub, phase_difference]
+  unfold latticeMomentum
+  push_cast
+  field_simp
+  ring
+
+theorem dispersion_iff (m k ω : ℝ) {z : ℂ} (hz : z ≠ 0) :
+    -((ω : ℂ) ^ 2) * z = -((k : ℂ) ^ 2) * z - (m : ℂ) ^ 2 * z ↔
+      ω ^ 2 = m ^ 2 + k ^ 2 := by
+  rw [← sub_mul, mul_left_inj' hz, ← neg_add', neg_inj, add_comm]
+  norm_cast
+
+/-- The discrete Klein-Gordon equation picks out exactly the lattice dispersion law. -/
+theorem lattice_dispersion (a m k ω t x : ℝ) (ha : a ≠ 0) :
+    second (fun u => wave k ω u x) t =
+        latticeLaplacian a (wave k ω t) x - (m : ℂ) ^ 2 * wave k ω t x ↔
+      ω ^ 2 = m ^ 2 + latticeMomentum k a ^ 2 := by
+  rw [wave_time_second, lattice_laplacian_plane_wave _ _ _ _ _ ha]
+  exact dispersion_iff _ _ _ (wave_ne_zero _ _ _ _)
+
+/-- The continuous Klein-Gordon equation has precisely the relativistic mass shell. -/
+theorem klein_gordon_plane_wave (m k ω t x : ℝ) :
+    second (fun u => wave k ω u x) t =
+        second (wave k ω t) x - (m : ℂ) ^ 2 * wave k ω t x ↔
+      ω ^ 2 = m ^ 2 + k ^ 2 := by
+  rw [wave_time_second, wave_space_second]
+  exact dispersion_iff _ _ _ (wave_ne_zero _ _ _ _)
+
+/-- The energy and momentum of a uniformly moving particle give such a wave. -/
+theorem moving_body_solves_klein_gordon (m v γ t x : ℝ) (hγ : γ ^ 2 * (1 - v ^ 2) = 1) :
+    second (fun u => wave (γ * m * v) (γ * m) u x) t =
+      second (wave (γ * m * v) (γ * m) t) x - (m : ℂ) ^ 2 * wave (γ * m * v) (γ * m) t x := by
+  rw [klein_gordon_plane_wave, add_comm]
+  simpa using Relativity.energy_momentum m v 1 γ one_ne_zero (by simpa using hγ)
+
+/-- The corresponding wave in three spatial dimensions. -/
+noncomputable def shellWave (p : Fin 4 → ℝ) (t x y z : ℝ) : ℂ :=
+  phase (p 1 * x + p 2 * y + p 3 * z - p 0 * t)
+
+/-- The Klein-Gordon equation in three spatial dimensions, evaluated at one event. -/
+def KleinGordon (m : ℝ) (ψ : ℝ → ℝ → ℝ → ℝ → ℂ) (t x y z : ℝ) : Prop :=
+  second (fun u => ψ u x y z) t =
+    second (fun u => ψ t u y z) x + second (fun u => ψ t x u z) y +
+      second (ψ t x y) z - (m : ℂ) ^ 2 * ψ t x y z
+
+/-- Both signs of energy solve the equation exactly when the four-momentum is on shell. -/
+theorem shell_wave_solves_klein_gordon (m : ℝ) (p : Fin 4 → ℝ) (t x y z : ℝ) :
+    KleinGordon m (shellWave p) t x y z ↔ Wigner.interval p = -m ^ 2 := by
+  unfold KleinGordon shellWave
+  have ht := phase_second (fun u => ((hasDerivAt_id' u).const_mul (p 0)).const_sub
+    (p 1 * x + p 2 * y + p 3 * z)) t
+  have hx := phase_second (fun u => ((((hasDerivAt_id' u).const_mul (p 1)).add_const
+    (p 2 * y)).add_const (p 3 * z)).sub_const (p 0 * t)) x
+  have hy := phase_second (fun u => ((((hasDerivAt_id' u).const_mul (p 2)).const_add
+    (p 1 * x)).add_const (p 3 * z)).sub_const (p 0 * t)) y
+  have hz := phase_second (fun u => (((hasDerivAt_id' u).const_mul (p 3)).const_add
+    (p 1 * x + p 2 * y)).sub_const (p 0 * t)) z
+  rw [ht, hx, hy, hz, ← add_mul, ← add_mul, ← sub_mul, mul_left_inj' (phase_ne_zero _)]
+  simp only [mul_one, Complex.ofReal_neg, neg_sq]
+  norm_cast
+  unfold Wigner.interval
+  constructor <;> intro h <;> linarith
+
+/-- Every momentum in the positive-energy family built in Wigner.lean gives a solution. -/
+theorem mass_shell_wave {m : ℝ} (p : Wigner.Shell m) (t x y z : ℝ) :
+    KleinGordon m (shellWave p.momentum) t x y z :=
+  (shell_wave_solves_klein_gordon _ _ _ _ _ _).mpr p.on_shell
+
+/-! ## Removing the spacing -/
+
+theorem lattice_momentum_sinc (k a : ℝ) (ha : a ≠ 0) :
+    latticeMomentum k a = k * Real.sinc (k * a / 2) := by
+  by_cases hk : k = 0
+  · simp [hk, latticeMomentum]
+  rw [latticeMomentum, Real.sinc_of_ne_zero (by positivity)]
+  field_simp
+
+/-- For any fixed wave number the discrete momentum tends to k. -/
+theorem continuum_momentum (k : ℝ) :
+    Tendsto (latticeMomentum k) (𝓝[≠] 0) (𝓝 k) := by
+  have hc : Continuous (fun a : ℝ => k * Real.sinc (k * a / 2)) := by fun_prop
+  have h := tendsto_nhdsWithin_of_tendsto_nhds (s := ({0} : Set ℝ)ᶜ) (hc.tendsto 0)
+  simp only [mul_zero, zero_div, Real.sinc_zero, mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with a ha
+  exact (lattice_momentum_sinc k a ha).symm
+
+/-- In the fine-grid limit the mass shell becomes ω² = m² + k². -/
+theorem continuum_limit (m k : ℝ) :
+    Tendsto (fun a => m ^ 2 + latticeMomentum k a ^ 2)
+      (𝓝[≠] 0) (𝓝 (m ^ 2 + k ^ 2)) :=
+  tendsto_const_nhds.add ((continuum_momentum k).pow 2)
+
+theorem continuum_frequency (m k : ℝ) :
+    Tendsto (fun a => Real.sqrt (m ^ 2 + latticeMomentum k a ^ 2))
+      (𝓝[≠] 0) (𝓝 (Real.sqrt (m ^ 2 + k ^ 2))) :=
+  (continuum_limit m k).sqrt
+
+theorem lattice_laplacian_limit (k ω t x : ℝ) :
+    Tendsto (fun a => latticeLaplacian a (wave k ω t) x)
+      (𝓝[≠] 0) (𝓝 (second (wave k ω t) x)) := by
+  rw [wave_space_second]
+  have h := ((Complex.continuous_ofReal.continuousAt.tendsto.comp
+    (continuum_momentum k)).pow 2).neg.mul_const (wave k ω t x)
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with a ha
+  exact (lattice_laplacian_plane_wave a k ω t x ha).symm
+
+/-- The squared sine error has a global quartic bound. -/
+theorem sine_squared_error (u : ℝ) :
+    0 ≤ u ^ 2 - Real.sin u ^ 2 ∧ u ^ 2 - Real.sin u ^ 2 ≤ u ^ 4 / 3 := by
+  refine ⟨sub_nonneg.mpr Real.sin_sq_le_sq, ?_⟩
+  have ha : |u + Real.sin u| ≤ 2 * |u| := by
+    linarith [abs_add_le u (Real.sin u), Real.abs_sin_le_abs (x := u)]
+  calc u ^ 2 - Real.sin u ^ 2 = (u - Real.sin u) * (u + Real.sin u) := by ring
+    _ ≤ |(u - Real.sin u) * (u + Real.sin u)| := le_abs_self _
+    _ = |u - Real.sin u| * |u + Real.sin u| := abs_mul _ _
+    _ ≤ (|u| ^ 3 / 6) * (2 * |u|) :=
+        mul_le_mul (Real.abs_sub_sin_le u) ha (abs_nonneg _) (by positivity)
+    _ = |u| ^ 4 / 3 := by ring
+    _ = u ^ 4 / 3 := by rw [Even.pow_abs (by decide : Even 4)]
+
+/-- Explicit error for squared frequencies. The lattice always underestimates ω². -/
+theorem continuum_error (m k a : ℝ) (ha : a ≠ 0) :
+    0 ≤ (m ^ 2 + k ^ 2) - (m ^ 2 + latticeMomentum k a ^ 2) ∧
+    (m ^ 2 + k ^ 2) - (m ^ 2 + latticeMomentum k a ^ 2) ≤ k ^ 4 * a ^ 2 / 12 := by
+  obtain ⟨hl, hu⟩ := sine_squared_error (k * a / 2)
+  have e : (m ^ 2 + k ^ 2) - (m ^ 2 + latticeMomentum k a ^ 2) =
+      4 / a ^ 2 * ((k * a / 2) ^ 2 - Real.sin (k * a / 2) ^ 2) := by
+    unfold latticeMomentum
+    field_simp
+    ring
+  rw [e]
+  refine ⟨mul_nonneg (by positivity) hl, ?_⟩
+  exact (mul_le_mul_of_nonneg_left hu (by positivity : 0 ≤ 4 / a ^ 2)).trans_eq
+    (by field_simp; ring)
+
+/-! ## Low momentum and the free Schrödinger equation -/
+
+/-- Remove the oscillation of the rest energy. -/
+noncomputable def kinetic (m k : ℝ) : ℝ := Real.sqrt (m ^ 2 + k ^ 2) - m
+
+theorem remove_rest_phase (m k t x : ℝ) :
+    phase (m * t) * wave k (Real.sqrt (m ^ 2 + k ^ 2)) t x = wave k (kinetic m k) t x := by
+  unfold wave kinetic
+  rw [← phase_add]
+  congr 1
+  ring
+
+/-- The exact relativistic correction to the quadratic kinetic energy. -/
+theorem kinetic_correction (m k : ℝ) (hm : 0 < m) :
+    k ^ 2 / (2 * m) - kinetic m k = kinetic m k ^ 2 / (2 * m) := by
+  unfold kinetic
+  field_simp
+  linear_combination -Real.sq_sqrt (by positivity : 0 ≤ m ^ 2 + k ^ 2)
+
+/-- A global error estimate, with no discarded Taylor terms. -/
+theorem slow_limit (m k : ℝ) (hm : 0 < m) :
+    0 ≤ m + k ^ 2 / (2 * m) - Real.sqrt (m ^ 2 + k ^ 2) ∧
+    m + k ^ 2 / (2 * m) - Real.sqrt (m ^ 2 + k ^ 2) ≤ k ^ 4 / (8 * m ^ 3) := by
+  have hk : 0 ≤ kinetic m k := by
+    refine sub_nonneg.mpr ?_
+    exact (Real.sqrt_sq hm.le).symm.trans_le (Real.sqrt_le_sqrt (by nlinarith))
+  have hc := kinetic_correction m k hm
+  have h0 : 0 ≤ kinetic m k ^ 2 / (2 * m) := by positivity
+  have he : kinetic m k ≤ k ^ 2 / (2 * m) := sub_nonneg.mp (h0.trans_eq hc.symm)
+  rw [show m + k ^ 2 / (2 * m) - Real.sqrt (m ^ 2 + k ^ 2) =
+      k ^ 2 / (2 * m) - kinetic m k by unfold kinetic; ring, hc]
+  refine ⟨h0, ?_⟩
+  calc kinetic m k ^ 2 / (2 * m) ≤ (k ^ 2 / (2 * m)) ^ 2 / (2 * m) :=
+        div_le_div_of_nonneg_right (pow_le_pow_left₀ hk he 2) (by positivity)
+    _ = _ := by ring
+
+/-- Ratio of the kinetic energy to k² as the momentum tends to zero. -/
+theorem kinetic_limit (m : ℝ) (hm : 0 < m) :
+    Tendsto (fun k => kinetic m k / k ^ 2) (𝓝[≠] 0) (𝓝 (1 / (2 * m))) := by
+  have hc : ContinuousAt (fun k : ℝ => 1 / (Real.sqrt (m ^ 2 + k ^ 2) + m)) 0 := by
+    fun_prop (disch := positivity)
+  have h := tendsto_nhdsWithin_of_tendsto_nhds (s := ({0} : Set ℝ)ᶜ) hc.tendsto
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero,
+    Real.sqrt_sq hm.le, ← two_mul] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with k hk
+  have hk' : k ≠ 0 := hk
+  unfold kinetic
+  field_simp
+  linear_combination -Real.sq_sqrt (by positivity : 0 ≤ m ^ 2 + k ^ 2)
+
+/-- The differential operator i∂ₜ + ∂ₓ²/(2m), whose kernel is the free equation. -/
+noncomputable def schrodingerResidual (m : ℝ) (ψ : ℝ → ℝ → ℂ) (t x : ℝ) : ℂ :=
+  I * deriv (fun u => ψ u x) t + second (ψ t) x / (2 * (m : ℂ))
+
+theorem wave_residual (m k ω t x : ℝ) :
+    schrodingerResidual m (wave k ω) t x =
+      ((ω - k ^ 2 / (2 * m) : ℝ) : ℂ) * wave k ω t x := by
+  rw [schrodingerResidual, (wave_time k ω t x).deriv, wave_space_second]
+  push_cast
+  linear_combination (-((ω : ℂ) * wave k ω t x)) * Complex.I_mul_I
+
+/-- A plane wave solves the free equation exactly at the quadratic dispersion. -/
+theorem schrodinger_plane_wave (m k ω t x : ℝ) :
+    I * deriv (fun u => wave k ω u x) t = -second (wave k ω t) x / (2 * (m : ℂ))
+      ↔ ω = k ^ 2 / (2 * m) := by
+  rw [neg_div, ← add_eq_zero_iff_eq_neg]
+  change schrodingerResidual m (wave k ω) t x = 0 ↔ _
+  rw [wave_residual, mul_eq_zero, or_iff_left (wave_ne_zero _ _ _ _),
+    Complex.ofReal_eq_zero, sub_eq_zero]
+
+/-- After removing rest energy, the residual of the *actual* relativistic wave is
+bounded uniformly in place and time by k⁴/(8m³). -/
+theorem slow_quantum_obeys_schrodinger (m k t x : ℝ) (hm : 0 < m) :
+    ‖schrodingerResidual m
+      (fun u y => phase (m * u) * wave k (Real.sqrt (m ^ 2 + k ^ 2)) u y) t x‖
+      ≤ k ^ 4 / (8 * m ^ 3) := by
+  have hψ : (fun u y => phase (m * u) * wave k (Real.sqrt (m ^ 2 + k ^ 2)) u y)
+      = wave k (kinetic m k) := funext fun u => funext fun y => remove_rest_phase m k u y
+  rw [hψ, wave_residual, norm_mul, norm_wave, mul_one, Complex.norm_real, Real.norm_eq_abs]
+  obtain ⟨hl, hu⟩ := slow_limit m k hm
+  rw [abs_of_nonpos (by unfold kinetic; linarith)]
+  unfold kinetic
+  linarith
+
+end Waves
 
 end FromAxioms.QuantumField

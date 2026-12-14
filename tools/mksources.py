@@ -2,8 +2,9 @@
 """Bundle the Lean sources into one JSON file for the page's viewer, and print the counts."""
 import json, os, re, sys
 
-LEAN = '/Users/kuprel/quantum/lean'
-OUT = os.path.join(os.environ.get('SITE', '/Users/kuprel/quantum'), 'lean-sources.json')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEAN = os.path.join(ROOT, 'lean')
+OUT = os.path.join(os.environ.get('SITE', ROOT), 'lean-sources.json')
 
 # (file key, tab label, path relative to the Lean project)
 ORDER = [
@@ -39,6 +40,22 @@ ORDER = [
     ('Horizon', 'Edge · Horizon', 'FromAxioms/Horizon.lean'),
     ('Raychaudhuri', 'Edge · Raychaudhuri', 'FromAxioms/Raychaudhuri.lean'),
     ('Unruh', 'Edge · Unruh', 'FromAxioms/Unruh.lean'),
+    ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
+    ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
+    ('LightSheets', 'Edge · LightSheets', 'FromAxioms/LightSheets.lean'),
+    ('Bekenstein', 'Edge · Bekenstein', 'FromAxioms/Bekenstein.lean'),
+    ('AntiDeSitter', 'Edge · AntiDeSitter', 'FromAxioms/AntiDeSitter.lean'),
+    ('AdSScalar', 'Edge · AdSScalar', 'FromAxioms/AdSScalar.lean'),
+    ('BTZ', 'Edge · BTZ', 'FromAxioms/BTZ.lean'),
+    ('AdSGravity', 'Edge · AdSGravity', 'FromAxioms/AdSGravity.lean'),
+    ('AdSBoundary', 'Edge · AdSBoundary', 'FromAxioms/AdSBoundary.lean'),
+    ('AdSStress', 'Edge · AdSStress', 'FromAxioms/AdSStress.lean'),
+    ('AdSSymmetry', 'Edge · AdSSymmetry', 'FromAxioms/AdSSymmetry.lean'),
+    ('AdSKilling', 'Edge · AdSKilling', 'FromAxioms/AdSKilling.lean'),
+    ('QuantumField', '8 · QuantumField', 'FromAxioms/QuantumField.lean'),
+    ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
+    ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
+    ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('Audit', 'Audit.lean', 'Audit.lean'),
     ('Lakefile', 'lakefile.toml', 'lakefile.toml'),

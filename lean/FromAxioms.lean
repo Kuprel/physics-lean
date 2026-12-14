@@ -30,6 +30,22 @@ import FromAxioms.Raychaudhuri
 import FromAxioms.Unruh
 import FromAxioms.Curvature
 import FromAxioms.Maxwell
+import FromAxioms.QED
+import FromAxioms.QEDGauge
+import FromAxioms.QEDScattering
+import FromAxioms.QEDCoulomb
+import FromAxioms.QuantumField
+import FromAxioms.Holography
+import FromAxioms.LightSheets
+import FromAxioms.Bekenstein
+import FromAxioms.AntiDeSitter
+import FromAxioms.AdSScalar
+import FromAxioms.BTZ
+import FromAxioms.AdSGravity
+import FromAxioms.AdSBoundary
+import FromAxioms.AdSStress
+import FromAxioms.AdSSymmetry
+import FromAxioms.AdSKilling
 
 /-!
 # From axioms
@@ -50,9 +66,21 @@ Each file follows one step of the page.
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
+| 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
+| 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
+| 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
+| 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
+| The edge | `Holography` | arcs, interval entropy and monogamy |
+| The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
+| The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
+| The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
+| The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
+| The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
+| The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

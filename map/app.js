@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const NODES = window.MAP_NODES || [], FORMAL = new Set(window.MAP_FORMAL || []);
+  const RECENT = window.MAP_RECENT || [];
   if (!NODES.length || !window.MapLayout) return;
   const stats = window.MAP_LEAN;
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
@@ -155,8 +156,13 @@
   }
   function leanList(n) {
     const files = {};
+    const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
     (n.lean || []).forEach(ref => { const i = ref.indexOf(':'); (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push(ref.slice(i + 1)); });
-    return Object.keys(files).map(f => `<span><b>${esc(f)}.lean</b> ${files[f].map(esc).join(', ')}</span>`).join('');
+    return Object.keys(files).map(f => `<span class="file"><b>${esc(f)}.lean</b></span>` +
+      files[f].map(name => `<span class="thm${fresh.has(name) ? ' new' : ''}">${esc(name)}${fresh.has(name) ? '<b class="fresh">new</b>' : ''}</span>`).join('')).join('');
+  }
+  function recentList() {
+    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   function info(id) {
     const n = byId[id];
@@ -177,6 +183,7 @@
   const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="4 3"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
     panel.innerHTML = `<h2>How to read the map</h2>
+${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
 <p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems.</p>
