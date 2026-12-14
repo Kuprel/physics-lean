@@ -233,20 +233,59 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     return { n: Math.max(1, Math.min(12, Math.floor((h - 7) / lh))), fs: fs, lh: lh };
   }
   const TEX_WORD = {
-    log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', sqrt: 'sqrt', min: 'min', max: 'max',
-    ell: 'ℓ', epsilon: 'ε', pi: 'π', hbar: 'ħ', times: '×', cdot: '·',
-    le: '≤', ge: '≥', neq: '≠', pm: '±', to: '→', infty: '∞',
-    alpha: 'α', beta: 'β', gamma: 'γ', kappa: 'κ', omega: 'ω', Omega: 'Ω',
-    partial: '∂', quad: ' ', qquad: ' ', mathrm: '', text: '', operatorname: ''
+    log: 'log', ln: 'ln', exp: 'exp', sin: 'sin', cos: 'cos', tan: 'tan',
+    sqrt: 'sqrt', min: 'min', max: 'max', det: 'det',
+    ell: 'ℓ', epsilon: 'ε', varepsilon: 'ε', pi: 'π', hbar: 'ħ',
+    times: '×', cdot: '·', circ: '∘',
+    le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠', ne: '≠',
+    pm: '±', mp: '∓', to: '→', rightarrow: '→', infty: '∞',
+    approx: '≈', sim: '∼', equiv: '≡', propto: '∝',
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
+    zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ',
+    lambda: 'λ', Lambda: 'Λ', mu: 'μ', nu: 'ν', xi: 'ξ',
+    rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ',
+    phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Omega: 'Ω',
+    partial: '∂', nabla: '∇', quad: ' ', qquad: ' ',
+    mathrm: '', text: '', operatorname: '', mathbf: '', mathbb: '', mathcal: '',
+    hat: '', bar: '', vec: '', tilde: '', dot: '', ddot: '',
+    big: '', Big: '', bigg: '', Bigg: '', left: '', right: '',
+    langle: '⟨', rangle: '⟩', sum: 'Σ', prod: 'Π', int: '∫',
+    dagger: '†', prime: '′', in: '∈', subset: '⊂',
+    ldots: '…', cdots: '…', dots: '…'
   };
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+  const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '+': '₊', '-': '₋' };
+  function scriptOf(body, map) {
+    let out = '';
+    for (const ch of body) out += Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch;
+    return out;
+  }
+  function fracBit(p) { return /[+\-*/=<>]/.test(p) ? '(' + p + ')' : p; }
   function plainTex(s) {
     return String(s)
       .replace(/\\\[([\s\S]*?)\\\]/g, ' $1 ')
       .replace(/\\\(([\s\S]*?)\\\)/g, ' $1 ')
-      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
-      .replace(/\\(?:text|mathrm|operatorname)\{([^{}]*)\}/g, '$1')
-      .replace(/\\([a-zA-Z]+)/g, (m, w) => Object.prototype.hasOwnProperty.call(TEX_WORD, w) ? TEX_WORD[w] : ' ')
+      .replace(/\\[,;! ]/g, ' ')
+      .replace(/\\t?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) => fracBit(a) + '/' + fracBit(b))
+      .replace(/\\t?frac\s*(\d)\s*(\d)/g, '$1/$2')
+      .replace(/\\(?:text|mathrm|operatorname)\{([^{}]*)\}/g, ' $1 ')
+      .replace(/\\([a-zA-Z]+)/g, (m, w) => {
+        if (!Object.prototype.hasOwnProperty.call(TEX_WORD, w)) return ' ';
+        const v = TEX_WORD[w];
+        if (!v) return '';
+        return /^[A-Za-z]{2,}$/.test(v) ? ' ' + v + ' ' : v;
+      })
+      .replace(/\^\{([^{}]*)\}/g, (_, body) => scriptOf(body, SUP))
+      .replace(/\^([0-9+\-])/g, (_, ch) => SUP[ch])
+      .replace(/_\{([^{}]*)\}/g, (_, body) => scriptOf(body, SUB))
+      .replace(/_([0-9+\-])/g, (_, ch) => SUB[ch])
       .replace(/[{}_^$]/g, '')
+      .replace(/([^<>=\s])=/g, '$1 =')
+      .replace(/=([^<>=\s])/g, '= $1')
+      .replace(/([^\s+])\+/g, '$1 +')
+      .replace(/\+([^\s+])/g, '+ $1')
+      .replace(/\s+([,.;:)])/g, '$1')
+      .replace(/([(\[])\s+/g, '$1')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -269,59 +308,109 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (cur) out.push(cur);
     return out;
   }
-  function ellip(s, chars) {
-    if (s.length <= chars) return s;
-    return s.slice(0, Math.max(1, chars - 1)).trimEnd() + '…';
-  }
   function extraLines(n, slots, chars) {
     const out = [], bits = [];
     const sen = firstSentence(n.x);
     if (sen && sen.toLowerCase() !== plainTex(n.t).toLowerCase()) bits.push({ t: sen, k: 'more', wrap: true });
-    if (n.eq && plainTex(n.eq)) bits.push({ t: plainTex(n.eq), k: 'eq', wrap: false });
+    const eq = n.eq ? plainTex(n.eq) : '';
+    if (eq) bits.push({ t: eq, k: 'eq', wrap: true });
     (n.lean || []).slice(0, 3).forEach(ref => bits.push({ t: ref.slice(ref.indexOf(':') + 1), k: 'code', wrap: false }));
     for (let i = 0; i < bits.length && out.length < slots; i++) {
-      const lines = bits[i].wrap ? wrapWords(bits[i].t, chars) : [ellip(bits[i].t, chars)];
-      for (let j = 0; j < lines.length && out.length < slots; j++) out.push({ t: lines[j], k: bits[i].k });
+      const lines = bits[i].wrap ? wrapWords(bits[i].t, chars) : [bits[i].t];
+      for (let j = 0; j < lines.length && out.length < slots; j++) {
+        if (lines[j].length > chars) { if (!bits[i].wrap) break; continue; }
+        out.push({ t: lines[j], k: bits[i].k });
+      }
     }
     return out;
   }
-  /* One short name until the whole label fits, then the statement, the formula and the theorems. */
+  function boxWidth(n) { return n._box.w - (n.span ? 36 : 28); }
+  function tagOf(n) { return n.k === 'ax' && !n.span ? 'tag' : ''; }
+  /* Every designed line, once each one fits. Otherwise only the first line. */
   function rowsFor(n, budget) {
     const claim = n.l.split('|').map(s => s.trim()).filter(Boolean);
-    const chars = Math.max(4, Math.floor((n._box.w - (n.span ? 36 : 28)) / (budget.fs * 0.56)));
+    const width = boxWidth(n);
+    const chars = Math.max(4, Math.floor(width / (budget.fs * 0.56)));
+    const brief = claim[0].replace(/[,:;]$/, '');
     if (budget.n < claim.length) {
-      return [{ t: ellip(claim[0].replace(/[,:;]$/, ''), chars), k: n.k === 'ax' && !n.span ? 'tag' : '' }];
+      return { rows: [{ t: brief, k: tagOf(n), fs: budget.fs }], claims: 1, width: width };
     }
-    const rows = claim.map((t, j) => ({ t: ellip(t, chars), k: j === 0 && n.k === 'ax' && !n.span ? 'tag' : '' }));
-    extraLines(n, budget.n - claim.length, chars).forEach(row => rows.push(row));
-    return rows;
+    const rows = claim.map((t, j) => ({ t: t, k: j === 0 ? tagOf(n) : '', fs: budget.fs }));
+    extraLines(n, budget.n - claim.length, chars).forEach(row => { row.fs = budget.fs; rows.push(row); });
+    return { rows: rows, claims: claim.length, width: width };
+  }
+  function textWidth(node) {
+    try { return node.getComputedTextLength(); }
+    catch (err) { return 0; }
+  }
+  /* Largest type that stays at least 8px on screen and still fits the box. */
+  function shrinkBrief(n, row, width) {
+    const b = n._box;
+    const minFs = 8 / Math.max(view.k, 0.05);
+    if (minFs > row.fs) return null;
+    const measure = fs => {
+      const probe = el('text', { x: b.cx, y: b.y + b.h / 2, class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
+      probe.style.fontSize = fs.toFixed(2) + 'px';
+      n._copy.appendChild(probe);
+      const w = textWidth(probe);
+      probe.remove();
+      return w;
+    };
+    if (measure(minFs) > width) return null;
+    if (measure(row.fs) <= width) return { t: row.t, k: row.k, fs: row.fs };
+    let lo = minFs, hi = row.fs, best = minFs;
+    for (let i = 0; i < 8; i++) {
+      const mid = (lo + hi) / 2;
+      if (measure(mid) <= width) { best = mid; lo = mid; }
+      else hi = mid;
+    }
+    return { t: row.t, k: row.k, fs: best };
   }
   let detailKey = '';
+  function layoutRows(n, rows) {
+    const g = n._copy, b = n._box;
+    while (g.firstChild) g.removeChild(g.firstChild);
+    if (!rows.length) return;
+    const lhOf = row => row.fs * 1.28;
+    const block = rows.reduce((sum, row) => sum + lhOf(row), 0);
+    const top = rows[0].fs;
+    let y = b.y + Math.max(top * 0.92, (b.h - block) / 2 + top * 0.78);
+    if (n.k !== 'ax' && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
+    const maxY = b.y + b.h - 3;
+    rows.forEach(row => {
+      const lh = lhOf(row);
+      if (y > maxY) return;
+      const text = el('text', { x: b.cx, y: y.toFixed(2), class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
+      text.style.fontSize = row.fs.toFixed(2) + 'px';
+      g.appendChild(text);
+      y += lh;
+    });
+  }
   function paintDetail() {
     const probe = lineBudget(view.k, G.NODEH);
     const wide = lineBudget(view.k, G.BANNER_H);
-    const key = probe.n + ':' + wide.n + ':' + Math.round(probe.fs * 2);
+    const key = probe.n + ':' + wide.n + ':' + Math.round(view.k * 40);
     if (key === detailKey) return;
     detailKey = key;
     world.dataset.lod = String(probe.n);
     NODES.forEach(n => {
       const budget = n.span ? lineBudget(view.k, n._box.h) : probe;
-      const rows = budget.n ? rowsFor(n, budget) : [];
-      const g = n._copy;
-      while (g.firstChild) g.removeChild(g.firstChild);
-      if (!rows.length) return;
-      const fs = budget.fs, lh = budget.lh, b = n._box;
-      const block = rows.length * lh;
-      let y = b.y + Math.max(fs * 0.92, (b.h - block) / 2 + fs * 0.78);
-      if (n.k !== 'ax' && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
-      const maxY = b.y + b.h - 3;
-      rows.forEach(row => {
-        if (y > maxY) return;
-        const text = el('text', { x: b.cx, y: y.toFixed(2), class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
-        text.style.fontSize = fs.toFixed(2) + 'px';
-        g.appendChild(text);
-        y += lh;
-      });
+      if (!budget.n) { while (n._copy.firstChild) n._copy.removeChild(n._copy.firstChild); return; }
+      const built = rowsFor(n, budget);
+      layoutRows(n, built.rows);
+      const kids = [...n._copy.children];
+      let overflow = false;
+      for (let i = 0; i < built.claims && i < kids.length; i++) {
+        if (textWidth(kids[i]) > built.width + 0.5) overflow = true;
+      }
+      if (overflow) {
+        const brief = shrinkBrief(n, { t: built.rows[0].t.replace(/[,:;]$/, ''), k: tagOf(n), fs: budget.fs }, built.width);
+        layoutRows(n, brief ? [brief] : []);
+        return;
+      }
+      for (let i = kids.length - 1; i >= built.claims; i--) {
+        if (textWidth(kids[i]) > built.width + 0.5) kids[i].remove();
+      }
     });
   }
   function apply() {
@@ -735,4 +824,5 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
   keys(); paint();
   if (!fromHash(false)) { fit(false); intro(); }
+  if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; apply(); });
 })();
