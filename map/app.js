@@ -50,12 +50,12 @@
   svg.appendChild(world);
 
   const at = (c, r) => [G.MX + c * G.COLW + G.NODEW / 2, L.rowTop(r) + G.NODEH / 2];
-  [['Quantum theory', 1.7, 4.45], ['Space and time', 11.7, 6.2], ['Particles and forces', 2.05, 10.5],
-    ['Gravity', 11.25, 12.45], ['Anti-de Sitter space', 17.0, 13.9], ['Open problems', 8.2, 20.0]].forEach(t => {
+  [['Quantum theory', 1.7, 5.45], ['Space and time', 11.7, 7.2], ['Particles and forces', 2.05, 11.5],
+    ['Gravity', 11.25, 13.45], ['Anti-de Sitter space', 17.0, 14.9], ['Open problems', 8.2, 21.0]].forEach(t => {
     const p = at(t[1], t[2]);
     gReg.appendChild(el('text', { class: 'region', x: p[0], y: p[1] + 26 }, t[0]));
   });
-  [['Part one. Five axioms about information', 'A1', 'given-compact'],
+  [['Part one. Five axioms about information', 'A1', 'A5'],
     ['Part two. Four axioms about space and time', 'S1', 'S4'], ['The edge', 'H', 'H']].forEach(t => {
     const a = L.byId[t[1]], b = L.byId[t[2]], y = G.ROW1_Y - 9;
     gGrp.appendChild(el('text', { x: a.x, y: y - 8 }, t[0]));
