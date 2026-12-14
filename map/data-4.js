@@ -18,10 +18,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['fock', 'schrodinger', 'particle'] },
 
     { id: 'wave-equation', k: 'pr', c: 8.2, r: 14, l: 'A slow particle|obeys Schrödinger’s|wave equation', t: 'A slow particle obeys Schrödinger’s wave equation', s: 'Step 8',
-      x: R`Take a wave of the free field with wave number \(k\) and remove the steady phase of its rest energy \(m\). What is left has frequency \(\sqrt{m^2+k^2}-m\). Lean proves that this differs from \(k^2/2m\) by at most \(k^4/8m^3\), and that a plane wave obeys the equation below exactly when its frequency is \(k^2/2m\). So the wave of a slow quantum obeys Schrödinger's wave equation up to that small error. This fixes the \(H\) of a free particle, which the Schrödinger box leaves open.`,
+      x: R`Take a wave of the free field with wave number \(k\) and remove the steady phase of its rest energy \(m\). What is left has frequency \(\sqrt{m^2+k^2}-m\). Lean proves that this differs from \(k^2/2m\) by at most \(k^4/8m^3\), and that a plane wave obeys the equation below exactly when its frequency is \(k^2/2m\). So the wave of a slow quantum obeys Schrödinger's wave equation up to that small error. A finite sum of such waves has a residual at most the sum of those single-wave errors. This fixes the \(H\) of a free particle, which the Schrödinger box leaves open.`,
       eq: R`i\,\partial_t\psi=-\frac{1}{2m}\,\nabla^{2}\psi`,
-      g: R`Checked for single plane waves in one dimension of space, with \(\hbar=c=1\). A general wave is a sum of plane waves. That step is made in words.`,
-      lean: ['QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger'],
+      g: R`Checked for a finite sum of plane waves in one dimension of space, with \(\hbar=c=1\). The error of the sum is at most the sum of the single-wave errors.`,
+      lean: ['QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger'],
       d: ['free-field', 'schrodinger'] },
 
     { id: 'exchange-force', k: 'pr', c: 5.5, r: 14, l: 'Forces come from|exchanged quanta', t: 'Forces come from exchanged quanta', s: 'Step 9',
@@ -206,8 +206,6 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'area-entanglement', name: 'pairing_switch_reg', say: 'The disconnected regulated pairing is shorter exactly when its factor product is.' },
-  { id: 'area-entanglement', name: 'mutual_information_reg', say: 'Mutual information of the regulated lengths is the positive part of the gap.' },
-  { id: 'area-entanglement', name: 'monogamy_products_reg', say: 'The five noncrossing pairings obey one inequality on the regulated factors.' },
-  { id: 'area-entanglement', name: 'three_region_monogamy_reg', say: 'The regulated entropies of three intervals are monogamous.' }
+  { id: 'wave-equation', name: 'schrodingerResidual_sum', say: 'The Schrödinger residual of a finite sum is the sum of the residuals.' },
+  { id: 'wave-equation', name: 'slow_packet_obeys_schrodinger', say: 'A finite sum of slow waves obeys Schrödinger up to the sum of the errors.' }
 ];

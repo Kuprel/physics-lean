@@ -39,7 +39,8 @@ The later construction realizes them on complex polynomials.
 * For positive mass, `slow_limit` bounds the correction to k²/(2m) by k⁴/(8m³).
   `schrodinger_plane_wave` gives the exact free wave equation for the quadratic energy.
   `slow_quantum_obeys_schrodinger` bounds the differential residual for the relativistic
-  wave after removing its rest phase.
+  wave after removing its rest phase. `slow_packet_obeys_schrodinger` adds those
+  errors over a finite sum of such waves.
 * `sourced_hamiltonian` completes the square exactly for a prescribed static source J.
   The constant shift is -Jᵀ K⁻¹ J / 2. `two_source_energy` extracts the cross term.
 
@@ -1787,6 +1788,92 @@ theorem slow_quantum_obeys_schrodinger (m k t x : ℝ) (hm : 0 < m) :
   rw [abs_of_nonpos (by unfold kinetic; linarith)]
   unfold kinetic
   linarith
+
+/-- The Schrödinger residual is linear over a constant factor. -/
+theorem schrodingerResidual_const_mul (m : ℝ) (c : ℂ) (ψ : ℝ → ℝ → ℂ) (t x : ℝ) :
+    schrodingerResidual m (fun u y => c * ψ u y) t x =
+      c * schrodingerResidual m ψ t x := by
+  unfold schrodingerResidual
+  rw [deriv_const_mul_field c]
+  have hsec : second (fun y => c * ψ t y) x = c * second (ψ t) x := by
+    rw [second, deriv_const_mul_field' c, deriv_const_mul_field c, second]
+  rw [hsec, div_eq_mul_inv, div_eq_mul_inv]
+  ring
+
+/-- The Schrödinger residual of a finite sum is the sum of the residuals. -/
+theorem schrodingerResidual_sum {ι : Type*} (m : ℝ) (ψ : ι → ℝ → ℝ → ℂ)
+    (s : Finset ι) (t x : ℝ)
+    (ht : ∀ i ∈ s, DifferentiableAt ℝ (fun u => ψ i u x) t)
+    (hy : ∀ i ∈ s, ∀ y, DifferentiableAt ℝ (ψ i t) y)
+    (hs : ∀ i ∈ s, DifferentiableAt ℝ (deriv (ψ i t)) x) :
+    schrodingerResidual m (fun u y => ∑ i ∈ s, ψ i u y) t x =
+      ∑ i ∈ s, schrodingerResidual m (ψ i) t x := by
+  have htime :
+      deriv (fun u => ∑ i ∈ s, ψ i u x) t =
+        ∑ i ∈ s, deriv (fun u => ψ i u x) t :=
+    deriv_fun_sum ht
+  have hderiv :
+      deriv (fun y => ∑ i ∈ s, ψ i t y) =
+        fun y => ∑ i ∈ s, deriv (ψ i t) y := by
+    funext y
+    exact deriv_fun_sum (fun i hi => hy i hi y)
+  have hspace :
+      second (fun y => ∑ i ∈ s, ψ i t y) x =
+        ∑ i ∈ s, second (ψ i t) x := by
+    rw [second, hderiv, deriv_fun_sum hs]
+    simp only [second]
+  rw [schrodingerResidual, htime, hspace, Finset.mul_sum, div_eq_mul_inv,
+    Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [schrodingerResidual, div_eq_mul_inv]
+
+/-- A finite sum of slow waves obeys Schrödinger's equation up to the sum of the errors. -/
+theorem slow_packet_obeys_schrodinger {ι : Type*} (m : ℝ) (c : ι → ℂ) (k : ι → ℝ)
+    (s : Finset ι) (t x : ℝ) (hm : 0 < m) :
+    ‖schrodingerResidual m (fun u y => ∑ i ∈ s, c i * phase (m * u) *
+        wave (k i) (Real.sqrt (m ^ 2 + (k i) ^ 2)) u y) t x‖ ≤
+      ∑ i ∈ s, ‖c i‖ * ((k i) ^ 4 / (8 * m ^ 3)) := by
+  have hform :
+      (fun u y => ∑ i ∈ s, c i * phase (m * u) *
+          wave (k i) (Real.sqrt (m ^ 2 + (k i) ^ 2)) u y) =
+        fun u y => ∑ i ∈ s, c i * wave (k i) (kinetic m (k i)) u y := by
+    funext u y
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [mul_assoc, remove_rest_phase]
+  let ψ : ι → ℝ → ℝ → ℂ := fun i u y =>
+    c i * wave (k i) (kinetic m (k i)) u y
+  have ht : ∀ i ∈ s, DifferentiableAt ℝ (fun u => ψ i u x) t := by
+    intro i _
+    exact ((wave_time (k i) (kinetic m (k i)) t x).const_mul
+      (c i)).differentiableAt
+  have hy : ∀ i ∈ s, ∀ y, DifferentiableAt ℝ (ψ i t) y := by
+    intro i _ y
+    exact ((wave_space (k i) (kinetic m (k i)) t y).const_mul
+      (c i)).differentiableAt
+  have hs : ∀ i ∈ s, DifferentiableAt ℝ (deriv (ψ i t)) x := by
+    intro i _
+    have hd :
+        deriv (ψ i t) = fun y => (c i * ((k i : ℂ) * I)) *
+          wave (k i) (kinetic m (k i)) t y := by
+      funext y
+      rw [deriv_const_mul_field (c i),
+        (wave_space (k i) (kinetic m (k i)) t y).deriv]
+      ring
+    rw [hd]
+    exact ((wave_space (k i) (kinetic m (k i)) t x).differentiableAt).const_mul _
+  rw [hform, schrodingerResidual_sum m ψ s t x ht hy hs]
+  refine (norm_sum_le s _).trans ?_
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [schrodingerResidual_const_mul m (c i) (wave (k i) (kinetic m (k i))) t x,
+    norm_mul]
+  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+  have hψ : (fun u y => phase (m * u) *
+        wave (k i) (Real.sqrt (m ^ 2 + (k i) ^ 2)) u y) =
+      wave (k i) (kinetic m (k i)) := by
+    funext u y
+    exact remove_rest_phase m (k i) u y
+  rw [← hψ]
+  exact slow_quantum_obeys_schrodinger m (k i) t x hm
 
 end Waves
 

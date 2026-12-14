@@ -9,17 +9,18 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
 ## Resume here
 
 - The root imports 49 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,770
+  cited, and the module is not named on a box. The map index counts 1,773
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `pairing_switch_reg`, `mutual_information_reg`,
-  `monogamy_products_reg` and `three_region_monogamy_reg` as the latest proofs.
+  mission. The side panel lists `schrodingerResidual_sum` and
+  `slow_packet_obeys_schrodinger` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the finite sum of slow plane waves. Continue down the unproved
-  list. Recheck the build and audit before reporting completion. Claims the
+- RESUME with the exchange sign. `quanta_are_bosons` and `fermi_exchange` are
+  the two cases of `Exchange.exchange_sign`. Continue down the unproved list.
+  Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
 - No skipped proofs or unchecked computational shortcuts. Try to prove every
@@ -84,6 +85,8 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
   the `g-two` box stays cited.
 - [x] Field modules are in the root and the source viewer. The `g-two` box stays
   cited.
+- [x] `slow_packet_obeys_schrodinger` bounds the Schrödinger residual of a finite
+  sum of slow plane waves by the sum of the single-wave errors.
 
 ## Verification and handoff
 
@@ -118,9 +121,6 @@ For an assumption, try to prove it from the axioms. If that proof will not
 close, state it as an axiom and change the box. For a cited box, prove it
 and move the box to checked.
 
-- [ ] Extend `slow_quantum_obeys_schrodinger` from one plane wave to a finite
-  sum. The map still says that a general wave is a sum of plane waves and
-  that this step is made in words.
 - [ ] `QuantumField.quanta_are_bosons` and `QuantumField.fermi_exchange` are the
   two cases of `Exchange.exchange_sign`. The boson exchange gives `+1` and the
   fermion exchange gives `-1`.

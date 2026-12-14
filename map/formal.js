@@ -1,4 +1,4 @@
 /* Written by tools/check.js from the Lean sources. Joins between two checked boxes in which the
    later proof calls a theorem of the earlier box. */
-window.MAP_LEAN = {"files":49,"theorems":1770};
+window.MAP_LEAN = {"files":49,"theorems":1773};
 window.MAP_FORMAL = ["rotations>ball","one-sphere>ball","pure-surface>ball","count>three","link-needs-three>three","maxwell>maxwell-curved","curvature>maxwell-curved","weak-einstein>first-order","curvature>first-order","maxwell-curved>lorentz-force","curvature>lorentz-force","focusing>jacobson","curvature>jacobson","warm-horizons>black-hole-temperature","fock>free-field","free-field>exchange-force","dirac>qed","gauge-principle>qed","qed>coulomb","curvature>screen","screen>entropy-bound","focusing>entropy-bound","ads>ads-scalar","ads>btz","ads>boundary-gravity","btz>boundary-gravity","boundary-gravity>boundary-stress","boundary-gravity>central-charge"];
