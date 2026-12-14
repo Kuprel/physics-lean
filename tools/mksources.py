@@ -46,6 +46,7 @@ ORDER = [
     ('Horizon', 'Edge · Horizon', 'FromAxioms/Horizon.lean'),
     ('Raychaudhuri', 'Edge · Raychaudhuri', 'FromAxioms/Raychaudhuri.lean'),
     ('Unruh', 'Edge · Unruh', 'FromAxioms/Unruh.lean'),
+    ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
     ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
     ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
     ('LightSheets', 'Edge · LightSheets', 'FromAxioms/LightSheets.lean'),

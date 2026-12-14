@@ -12,9 +12,9 @@ result on the [proof map](index.html#H). Its two proofs and the conditions
 for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
-**Next proof in the main sequence** · [Temperature and thermal states](#temperature-and-thermal-states).
-With work parameters fixed, derive `dE = T dS` from `dS/dE = 1/T` for `T > 0`.
-Connect the result to `Scales.first_law` with `E = M c²`.
+**Next proof in the main sequence** · [From the state set to the qubit](#from-the-state-set-to-the-qubit).
+Prove continuity of the symmetry action, average an orbit to find a fixed
+point and translate the state set so that point becomes the origin.
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -203,6 +203,29 @@ Prove them for the physically defined regions, or find a direct proof.
   The Lüders rule assumes each projected component is recorded without
   further change. Why one outcome occurs stays in [Bonus](#measurement-and-holography).
 
+### Temperature and thermal states
+
+[Thermal.lean](lean/FromAxioms/Thermal.lean) separates the finite Gibbs
+calculation from the assumptions about fields and horizons.
+
+- [x] At fixed work parameters and `T > 0`, `first_law` turns `dS/dE = 1/T`
+  into `dE = T dS`. `black_hole_first_law` changes between `E` and `M` using
+  `E = M c²` and `Scales.first_law`.
+- [x] `gibbs_pos` and `gibbs_sum` normalize the finite Gibbs weights.
+  `gibbs_from_bath` assumes equally likely accessible joint microstates,
+  negligible interaction energy and log bath weights of the form `b - Eᵢ/(kT)`.
+  `gibbs_max_entropy` proves uniqueness at the Gibbs mean energy.
+- [x] `gibbs_energy_bound` and `quantum_gibbs_bound` give `T ΔS ≤ ΔE` for a
+  change from a [Gibbs state](index.html#gibbs) at fixed levels. The
+  horizon transfer in `AreaCapacity.HeatLaw` remains open.
+- [x] `mode_sums` normalizes the geometric distribution and gives the mean
+  `1/(exp(ℏω/(kT)) - 1)`. `mode_at_unruh` matches `Unruh.planck_at_unruh_temperature`
+  with its mode normalization and mixing hypotheses.
+- [x] For finite Gibbs states, `kms_boundary` cycles the trace to exchange
+  the operators under a backward imaginary shift of `ℏ/(kT)`.
+  `unruh_kms_period` uses the evenness and KMS identity of the specified
+  worldline correlator. A general operator pair need not be periodic.
+
 ### Fields and QED
 
 - [x] `QED.lean` covers Clifford equivalence, four components, spin and frame changes.
@@ -370,20 +393,6 @@ Each box below is a theorem to prove or an assumption to discharge. A cited
 box becomes checked when Lean proves the stated claim with its actual
 hypotheses. For an assumed box, first try to derive it from the axioms.
 If a separate input is needed, state it explicitly and record why.
-
-### Temperature and thermal states
-
-- [ ] With all work parameters fixed, turn `dS/dE = 1/T` into `dE = T dS`
-  for `T > 0`. Recover `Scales.first_law` with `E = M c²`.
-- [ ] Normalize the Gibbs weights `exp(-Eᵢ/(k T))` for finitely many levels.
-  Prove they uniquely maximize Shannon entropy at their mean energy.
-  State the bath assumptions that give those weights.
-- [ ] Sum the geometric series for one boson mode of positive frequency.
-  Derive the mean occupation `1/(exp(ℏω/(k T)) - 1)` and match it to
-  `Unruh.planck_at_unruh_temperature`.
-- [ ] Derive the KMS boundary relation for a Gibbs state by cycling the trace.
-  Track the exchange of the two operators under the imaginary-time shift
-  `ℏ/(k T)`. Show why the bosonic correlator used in `Unruh` has that period.
 
 ### From the state set to the qubit
 

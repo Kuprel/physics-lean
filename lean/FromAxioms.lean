@@ -34,6 +34,7 @@ import FromAxioms.SpinStatistics
 import FromAxioms.Soft
 import FromAxioms.Raychaudhuri
 import FromAxioms.Unruh
+import FromAxioms.Thermal
 import FromAxioms.Curvature
 import FromAxioms.Maxwell
 import FromAxioms.QED
@@ -87,6 +88,7 @@ Each file follows one step of the page.
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
+| The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
