@@ -34,6 +34,7 @@ import FromAxioms.QED
 import FromAxioms.QEDGauge
 import FromAxioms.QEDScattering
 import FromAxioms.QEDCoulomb
+import FromAxioms.QEDMagnetic
 import FromAxioms.QuantumField
 import FromAxioms.Holography
 import FromAxioms.LightSheets

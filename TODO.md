@@ -1,28 +1,27 @@
 # Lean proof checklist
 
 Updated 2026-12-13 UTC. Proved items are above. Unproved items are at the
-bottom, easiest first. Prioritize holography and AdS/CFT, connect them to QFT
-and QED through actual theorems, and update this file and the local proof map
-at each milestone. Push `main` after every major theorem. Do not touch
-`fermat-abc/` or `hello-lean/`.
+bottom, easiest first. Formalize the published theorems, and connect them
+through actual theorems. A claim the literature has not proved is bonus.
+Update this file and the local proof map at each milestone. Push `main`
+after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
 
 ## Resume here
 
-- The root imports 48 modules. `QEDMagnetic.lean` is written and is not
-  imported. The map index counts 1,761 theorems and lemmas. 115 boxes: 72
-  checked, 8 cited, 13 assumed, 11 open, 11 axioms. `check.js` reports no
-  problems. The imported sources contain no `sorry`. The `lake` audit has not
-  been rerun, and the essay's checked section still says 1,237 theorems and
-  32 files.
+- The root imports 49 modules. `QEDMagnetic` is imported. Its `g-two` box stays
+  cited, and the module is not named on a box. The map index counts 1,770
+  theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
+  11 axioms. `check.js` reports no problems. The imported sources contain no
+  `sorry`. The `lake` audit has not been rerun, and the essay's checked section
+  still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
   mission. The side panel lists `pairing_switch_reg`, `mutual_information_reg`,
   `monogamy_products_reg` and `three_region_monogamy_reg` as the latest proofs.
-  Do not replace the working
-  copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the import of `QEDMagnetic`, then the finite sum of slow plane
-  waves. Continue down the unproved list. Recheck the build and audit before
-  reporting completion. The five ledger items are bonus, and only after
-  everything else is proved.
+  Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
+- RESUME with the finite sum of slow plane waves. Continue down the unproved
+  list. Recheck the build and audit before reporting completion. Claims the
+  literature has not proved are bonus, and only after the published results
+  are formalized.
 - No skipped proofs or unchecked computational shortcuts. Try to prove every
   assumption from the axioms. Only when that proof will not close, make the
   statement an axiom. Keep Lean lines at most 100 characters and avoid long dashes.
@@ -80,7 +79,11 @@ at each milestone. Push `main` after every major theorem. Do not touch
   propagators, the static kernel, Coulomb law and dimensionless coupling.
 - [x] `dirac_square` expands the square of the covariant Dirac operator into the
   wave operator and the six field-tensor terms.
-- [x] Field modules except QEDMagnetic are in the root, map and source viewer.
+- [x] `QEDMagnetic` is imported. It proves the square of the covariant Dirac
+  operator. The uniform-field ratio and the one-loop excess are still open, so
+  the `g-two` box stays cited.
+- [x] Field modules are in the root and the source viewer. The `g-two` box stays
+  cited.
 
 ## Verification and handoff
 
@@ -110,12 +113,11 @@ at each milestone. Push `main` after every major theorem. Do not touch
 
 ## Still to prove
 
-Easiest first. For an assumption, try to prove it from the axioms. If that
-proof will not close, state it as an axiom and change the box. For a cited
-box, prove it and move the box to checked.
+Easiest first. Each item here is a published result or a standard lemma.
+For an assumption, try to prove it from the axioms. If that proof will not
+close, state it as an axiom and change the box. For a cited box, prove it
+and move the box to checked.
 
-- [ ] Import `QEDMagnetic` in `FromAxioms.lean`. The `g-two` box stays cited
-  until the uniform-field proof and the one-loop excess are both checked.
 - [ ] Extend `slow_quantum_obeys_schrodinger` from one plane wave to a finite
   sum. The map still says that a general wave is a sum of plane waves and
   that this step is made in words.
@@ -143,10 +145,6 @@ box, prove it and move the box to checked.
   outcomes leaves `S` fixed. Replacing the list by its sums over blocks does
   not decrease `S`. For a density matrix, the same two facts hold with
   `S = -tr(ρ log ρ)` and a unitary change.
-- [ ] From `Holography.covariant_entropy_bound_for_bundle` and from `S ≤ k log W`,
-  the number of mutually distinguishable levels inside a closed surface is at
-  most `exp(A / (4 ℓ_P²))`. A horizon that saturates the quarter-area law
-  reaches that count. H is not an extra axiom.
 - [ ] Finish the uniform-field part of `QEDMagnetic`. For a uniform field along
   z in the symmetric gauge, the linear term is the orbital generator plus
   twice the spin generator, the quadratic term stays, and the tree-level
@@ -180,9 +178,9 @@ box, prove it and move the box to checked.
   `QED.dirac_square_iff_clifford`, with the mass on the mass shell. The tree
   rules remain the `given-vertex` item.
 - [ ] `given-linear`. A change of observer is a straight-line map of position
-  and time, in three dimensions of space, and it keeps the direction of one
-  axis. Straightness is the standard reading of S1. Neither that reading nor
-  the step from one dimension of space to three is formalized.
+  and time, and it keeps the direction of one axis. Straightness is the
+  standard reading of S1, and the algebra is a cited result. It is not yet
+  formalized.
 - [ ] `Maxwell.fieldStrength` and `Maxwell.current` are tensors. If the equation
   holds in one coordinate system on a patch, it holds in every coordinate
   system on that patch. When the connection vanishes and the metric is
@@ -201,9 +199,11 @@ box, prove it and move the box to checked.
   `1/(4π² × interval)`. A state at temperature `T` repeats in imaginary time
   with period `ℏ/(k_B T)`. A fixed counting rule turns a mixing of wave modes
   into a number of particles.
-- [ ] `every-spin`. For every finite spin, and for fields that interact, a whole
-  spin commutes and a half-whole spin anticommutes. Spin 0, spin 1/2 and the
-  parity of the spin-1 sum are already proved.
+- [ ] `every-spin`. For every finite spin, a whole spin commutes and a half-whole
+  spin anticommutes. The same conclusion holds for a field that interacts,
+  once it obeys the locality hypothesis already used for spin 0 and spin 1/2.
+  That extension is published. Spin 0, spin 1/2 and the parity of the spin-1
+  sum are already proved here.
 - [ ] `einstein`. Iterating the weak-field equation on its own energy produces
   Einstein's full equation, and that equation is the only one with two
   derivatives that conserves energy and momentum. Conservation of Einstein's
@@ -240,42 +240,113 @@ box, prove it and move the box to checked.
   of levels and for pairs. States are density matrices, reversible changes are
   unitary, and the odds are the trace rule. This is the Hardy and
   Masanes-Müller theorem, and almost every later box passes through it.
-- [ ] `given-cast`. Derive which particles exist: light, eight gluons, the W and
-  Z, three families of quarks and leptons, and the Higgs. This is the open
-  question of the cast. If it will not follow from the axioms, it becomes the
-  axiom that names the particles.
-- [ ] The Hilbert space of a region is finite-dimensional, of dimension at most
-  `exp(A / (4 ℓ_P²))`. It is not a copy of a field at every point. Name that
-  space, and the rule by which a state in it changes with time. For a horizon
-  of that area it is the same space as the boundary theory below.
+- [ ] An expanding universe, with scale factor `a(t)` and `ä > 0`, has an
+  observer horizon of finite area.
+
+## Bonus
+
+These have no proof in the literature yet. They come after every published
+result on this list is formalized. Easiest first. An assumption the
+literature treats as an input stays above, and becomes an axiom if its proof
+will not close.
+
+- [ ] A measurement is a partition of the pure states into outcomes. The chance
+  that a measurement along a surface point says yes is `Qubit.born_rule`, the
+  trace `(1 + r · n) / 2`. `Ball.born_rule_on_the_ball` is the same rule on
+  the ball, and `Capacity.probabilities_sum_to_one` says the chances of one
+  measurement add to 1. The state after the outcome is the pure state of the
+  outcome. That update is the rule Part one left out. Prove it is the only
+  update compatible with A2 and A5. A process counts as a measurement when
+  the interaction writes the outcome into a record and the reduced state is
+  diagonal in that basis. That is the decoherence on the map: a large object
+  is then not seen in two places at once. The diagonal record still lists
+  every outcome. Prove from A2 and A5 which one occurs. If the update will
+  not follow, it is the axiom. If the selection of one outcome will not
+  follow, that selection is the axiom.
+- [ ] From `Holography.covariant_entropy_bound_for_bundle` and from
+  `S ≤ k log W`, the number of mutually distinguishable levels inside a
+  closed surface is at most `exp(A / (4 ℓ_P²))`. A horizon that saturates
+  the quarter-area law reaches that count. The page marks H as a conjecture.
+  Prove this count, so H is not an extra axiom.
 - [ ] One boundary theory carries all three of these, with the same central
   charge `c = 3L/(2G)`: the stress tensor of `AdSStress.unique_stress`, the
   value `AdSSymmetry.central_charge`, and the interval entropies of
   `Holography.interval_entropy_limit`. Its Hilbert space is the Fock space of
-  that theory. H holds for the bulk regions.
-- [ ] An expanding universe, with scale factor `a(t)` and `ä > 0`, has an
-  observer horizon of finite area. The number of levels on that horizon is
-  the bound H for that area. Give the theory that lives on the horizon. It
-  has no boundary at infinity of the anti-de Sitter kind.
-
-## Bonus
-
-These five are what the ledger says the formula does not contain. They come
-after every other item on this list is proved. Easiest first.
-
-- [ ] A measurement is a partition of the pure states into outcomes. The odds of
-  an outcome are `Qubit.born_rule`, and the state after that outcome is the
-  pure state of the outcome. Prove this is the only rule compatible with A2
-  and A5. If the proof will not close, this rule is the axiom.
-- [ ] Dark matter. Astronomers find about five times more matter than the cast
-  supplies. Derive that matter. If the proof will not close, name the extra
-  matter in the cast.
-- [ ] Why there is more matter than antimatter. Derive the surplus from the
-  axioms and the cast.
-- [ ] The size of the cosmological constant. The formula allows `Λ` and does not
-  fix it. Estimates of the energy of empty space overshoot the measured value
-  by 55 to 120 powers of ten. Prove the measured size.
-- [ ] The Planck length, the inside of a black hole, and the beginning of the
-  universe. This is the proof of H together with the account of the levels
-  behind a horizon: what replaces the formula there, and what the universe
-  does at its start.
+  that theory. H holds for the bulk regions. For a horizon of that area the
+  bulk space and the boundary space are the same space. This is Maldacena's
+  conjecture. The AdS₃ length-entropy match in `given-rt` stays above,
+  because that calculation is published.
+- [ ] The finite-area observer horizon is the expanding-universe item in Still
+  to prove. The number of levels on that horizon is the bound H for that
+  area. Give the
+  theory that lives on the horizon. It has no boundary at infinity of the
+  anti-de Sitter kind. No such theory is known.
+- [ ] Derive the number of dimensions: three of space and one of time. The
+  ledger lists this count as put in by hand. If it will not follow from the
+  axioms, it is the axiom that names the dimension.
+- [ ] `given-cast`. Derive which particles exist: light, eight gluons, the W
+  and Z, three families of quarks and leptons, and the Higgs. Derive the
+  measured numbers in the formula, apart from `Λ`, which is the later item.
+  This is the open question of the cast. If it will not follow from the
+  axioms, it becomes the axiom that names the particles and the numbers.
+- [ ] A continuum interacting quantum field theory in four dimensions, built
+  as a mathematical object. The algebraic free fields and the tree amplitudes
+  are already checked. No such interacting object is known. For the strong
+  force the existence question is a Clay problem, and QED on its own is
+  widely expected not to exist at arbitrarily high energy. Until the object
+  exists, the join from the axioms to the full formula cannot be checked as
+  one object.
+- [ ] Dark matter. The quarks, leptons, gauge bosons and Higgs of the cast
+  supply the source `T` in
+  `Curvature.einstein_equation_with_cosmological_constant`. Galaxies and the
+  early universe require a density about five times that source. Derive
+  further degrees of freedom whose contribution to `T` is about five times
+  the cast's, and whose contribution to the photon's `Maxwell.current` is
+  zero. If the proof will not close, add that species to `given-cast`.
+- [ ] Why there is more matter than antimatter.
+  `SpinStatistics.causality_forces_statistics_and_antimatter` gives every
+  charged particle a partner of equal mass and opposite charge, and the
+  matter term of the formula pairs the two. Derive a nonzero surplus of
+  quarks over antiquarks, a net baryon number, from the cast and from the
+  expansion `a(t)` in the expanding-universe item in Still to prove. The
+  derivation breaks
+  conservation of baryon number, treats particles and antiparticles
+  differently under charge conjugation and under charge conjugation with
+  parity, and uses an expansion that is out of equilibrium.
+  `Charges.charges_forced` and `Charges.three_families` fix the charges. If
+  the proof will not close, name the extra ingredient in `given-cast`.
+- [ ] The size of `Λ`. `QuantumField.vacuum_energy` says the empty state carries
+  the sum of `ω / 2` over the modes, and `QuantumField.fock_energy_floor`
+  says that sum is the lowest level when every `ω` is positive. Cut off at
+  `Scales.planck_length_value`, this sum would curve space about `10^120`
+  times more than the measured cosmological constant. The essay's range,
+  depending on the cutoff, is 55 to 120 powers of ten.
+  `Curvature.einstein_equation_with_cosmological_constant` leaves `Λ` free,
+  and the formula's `(R - 2Λ) / (16πG)` allows it. Prove which finite part of
+  the sum the axioms remove. What remains is the measured `Λ`: nearly zero,
+  and yet not zero.
+- [ ] What the theory does at the Planck length, inside a black hole, and at
+  the start of the universe. The length is already
+  `Scales.planck_length_exponents`. `Edge.smallest_length` says a probe of
+  detail finer than `√(2 G ℏ / c³)` makes a black hole, and
+  `Scales.suppression_identity` makes every higher term in the formula as
+  large as the terms kept. State the theory that replaces the formula at
+  that length, and prove it gives the formula back at distances large
+  compared with `Scales.planck_length_value`. The space of a region is the
+  finite-dimensional space in the area-bound item above, of dimension at
+  most `exp(A / (4 ℓ_P²))`. Name that space, and the rule by which a state
+  in it changes with time. It is not a copy of a field at every point.
+  `Edge.volume_count_over_area_bound` makes a count of one cell per Planck
+  volume larger than the area bound, so the shorter modes are absent from
+  that space. Nobody yet knows the statement that replaces S2, nor a theory
+  in which the order of events is uncertain and that still gives the formula
+  at long distance. State both. A black hole radiates at
+  `Unruh.hawking_temperature`. Exact thermality would take a pure state to a
+  mixed state, and A4 says a change can be undone, so the final state has to
+  be pure. Prove the entropy of the radiation comes back down. This is the
+  `information-paradox` box for a universe with no anti-de Sitter boundary.
+  The theory on the cosmological horizon is the expanding-universe item in
+  this section. The flat-space derivation of Einstein's equation stops where
+  the curvature is too violent for that starting point, which includes the
+  beginning. Give the state in that same finite space, and the rule that
+  takes it to the later universe with scale factor `a(t)`.

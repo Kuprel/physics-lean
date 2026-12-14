@@ -56,6 +56,7 @@ ORDER = [
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
     ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
+    ('QEDMagnetic', '9 · QEDMagnetic', 'FromAxioms/QEDMagnetic.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('Audit', 'Audit.lean', 'Audit.lean'),
     ('Lakefile', 'lakefile.toml', 'lakefile.toml'),
