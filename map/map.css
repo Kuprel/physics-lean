@@ -1,12 +1,12 @@
 :root{
   /* Plan: a one-screen tool. A slim header, then the map on a cool paper ground with an inspector at the right.
-     Color means status only: blue checked, green latest proofs, amber assumed, slate cited, magenta open, ink axiom. */
+     Color means status only: blue checked, green latest proofs, amber assumed, slate cited, red open, ink axiom. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --ok:#1f6fd0; --ok-wash:#e3eefb;
   --given:#a86400; --given-wash:#fdf0cf;
   --cited:#5b6578; --cited-wash:#e7eaf0;
-  --open:#c21f5b; --open-wash:#fbe3ec;
+  --open:#d01212; --open-wash:#fde8e8;
   --axiom:#141b27; --axiom-ink:#ffffff;
   --new:#178a45; --new-wash:#e7f7ee;
   --font-display:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -20,7 +20,7 @@
     --ok:#5aa5f5; --ok-wash:#152a47;
     --given:#e0a030; --given-wash:#3a2c10;
     --cited:#9aa6bb; --cited-wash:#232a37;
-    --open:#f0669a; --open-wash:#3d1626;
+    --open:#ff5a5a; --open-wash:#3a1414;
     --axiom:#e9edf3; --axiom-ink:#0f131b;
     --new:#3dce7a; --new-wash:#1a4632;
   }
@@ -31,7 +31,7 @@
   --ok:#5aa5f5; --ok-wash:#152a47;
   --given:#e0a030; --given-wash:#3a2c10;
   --cited:#9aa6bb; --cited-wash:#232a37;
-  --open:#f0669a; --open-wash:#3d1626;
+  --open:#ff5a5a; --open-wash:#3a1414;
   --axiom:#e9edf3; --axiom-ink:#0f131b;
   --new:#3dce7a; --new-wash:#132e22;
 }

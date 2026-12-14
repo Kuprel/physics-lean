@@ -149,7 +149,7 @@
     if (n.k === 'ax') return (n.conj ? 'An axiom, and a conjecture. ' : 'An axiom. ') + rest;
     if (n.k === 'as') return 'Assumed. The proofs below take this as given. It is not one of the ten axioms. ' + rest;
     if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
-    if (n.k === 'op') return 'Open. Nobody has derived this.';
+    if (n.k === 'op') return 'Open. Not proved in the literature.';
     const S = new Set(n.anc); S.add(n.id);
     let joins = 0, words = 0;
     L.edges.forEach(e => { if (S.has(e.from) && S.has(e.to)) { joins++; if (!e.solid) words++; } });
@@ -200,7 +200,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 <li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has nothing unproved above it. A tag such as +3 counts the boxes above it that are assumed, cited or conjectured.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
-<li><span class="sw op"></span><span><b>Open.</b> Not known.</span></li>
+<li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
