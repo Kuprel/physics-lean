@@ -7,7 +7,15 @@ const ctx = { window: {} }; ctx.globalThis = ctx; vm.createContext(ctx);
 for (const f of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 const Layout = require(path.join(dir, 'layout.js'));
 const nodes = ctx.window.MAP_NODES;
-const decls = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
+const {sources, declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
+const crypto = require('crypto');
+if (!sources || !decls || !Object.entries(sources).every(([file, sha]) => {
+  const src = path.join(dir, '..', 'lean', file);
+  return fs.existsSync(src) && crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex') === sha;
+})) {
+  console.error('The Lean proof index is stale. Run python3 map/tools/leanindex.py first.');
+  process.exit(1);
+}
 let problems = 0;
 const bad = m => { problems++; console.log('PROBLEM  ' + m); };
 
@@ -16,14 +24,18 @@ const byId = {};
 for (const n of nodes) {
   if (byId[n.id]) bad('duplicate id ' + n.id);
   if (!/^[A-Za-z0-9-]+$/.test(n.id)) bad('id not hash safe: ' + n.id);
-  if (!['ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
+  if (!['setting', 'ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
   byId[n.id] = n;
 }
+const axioms = nodes.filter(n => n.k === 'ax').map(n => n.id).sort();
+if (axioms.join(' ') !== 'A1 A2 A3 A4 A5 S1 S2 S3 S4') bad('unexpected axioms: ' + axioms.join(' '));
+if (byId.setting?.k !== 'setting' || nodes.filter(n => n.k === 'setting').length !== 1)
+  bad('expected one setting separate from the nine axioms');
 const L = Layout.compute(nodes);
 for (const e of L.edges) {
   if (!byId[e.from]) { bad('unknown dependency ' + e.from + ' of ' + e.to); continue; }
   if (byId[e.from].r >= byId[e.to].r) bad('edge does not go down: ' + e.from + ' > ' + e.to);
-  if (e.words && !['ax', 'as'].includes(byId[e.from].k)) bad('~ on a box that is not an axiom or assumption: ' + e.from + ' > ' + e.to);
+  if (e.words && !['setting', 'ax', 'as'].includes(byId[e.from].k)) bad('~ on a box other than the setting, an axiom or an assumption: ' + e.from + ' > ' + e.to);
 }
 
 /* 2. every Lean name exists, and only checked boxes carry names */
@@ -63,48 +75,58 @@ for (const e of L.edges) {
   bends += e.pts.length - 2;
 }
 
-/* 5. joins the machine checked: the later box's theorems call the earlier box's theorems */
-const closureCache = {};
-function closure(ref) {
-  if (closureCache[ref]) return closureCache[ref];
-  const seen = new Set(), stack = [ref];
-  while (stack.length) {
-    const k = stack.pop();
-    if (seen.has(k)) continue;
-    seen.add(k);
-    for (const u of (decls[k] || { uses: [] }).uses) stack.push(u);
-  }
-  return (closureCache[ref] = seen);
-}
+/* 5. Audit every arrow. A checked dependency needs a concrete proof path.
+   A reference shared by both boxes is insufficient. Ignore definitions as
+   endpoints, but follow their bodies and private helpers between theorems. */
 const isThm = ref => decls[ref] && ['theorem', 'lemma'].includes(decls[ref].kind);
-const formal = [], inWords = [];
-for (const e of L.edges) {
-  const a = byId[e.from], b = byId[e.to];
-  if (!a || a.k !== 'pr' || b.k !== 'pr') continue;
-  const own = new Set((a.lean || []).filter(isThm));
-  let via = null;
-  for (const ref of b.lean || []) {
-    for (const u of closure(ref)) if (u !== ref && own.has(u)) { via = ref + ' uses ' + u; break; }
-    if (via) break;
+function proofPath(a, b) {
+  const targets = new Set(a.lean.filter(isThm));
+  const queue = b.lean.filter(isThm).map(ref => [ref]), seen = new Set();
+  for (let i = 0; i < queue.length; i++) {
+    const path = queue[i], ref = path[path.length - 1];
+    if (path.length > 1 && targets.has(ref)) return path;
+    if (seen.has(ref)) continue;
+    seen.add(ref);
+    for (const dep of decls[ref].uses) if (!seen.has(dep)) queue.push(path.concat(dep));
   }
-  (via ? formal : inWords).push(e.from + '>' + e.to + (via ? '   [' + via + ']' : ''));
+  return null;
 }
+function classify(a, b, e) {
+  if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
+  if (a.k === 'ci' || b.k === 'ci') return {kind: 'cited'};
+  if (e.words) return {kind: 'context'};
+  if (a.k !== 'pr' || b.k !== 'pr') return {kind: 'premise'};
+  const path = proofPath(a, b);
+  return path ? {kind: 'proof', path} : {kind: 'missing'};
+}
+const links = {}, byKind = {};
+for (const e of L.edges) {
+  const a = byId[e.from], b = byId[e.to], key = e.from + '>' + e.to;
+  if (!a || !b) continue;
+  if (links[key]) bad('duplicate arrow: ' + key);
+  const link = links[key] = classify(a, b, e);
+  (byKind[link.kind] ||= []).push(key);
+}
+if (Object.keys(links).length !== L.edges.length) bad('incomplete edge audit');
 const allMods = new Set(Object.keys(decls).map(k => k.split(':')[0]));
 const totals = {files: allMods.size, theorems: Object.keys(decls).filter(isThm).length};
 if (!problems) fs.writeFileSync(path.join(dir, 'formal.js'),
-  '/* Written by tools/check.js from the Lean sources. Joins between two checked boxes in which the\n' +
-  '   later proof calls a theorem of the earlier box. */\n' +
+  '/* Generated by map/tools/check.js. Proof paths run from caller to dependency. */\n' +
   'window.MAP_LEAN = ' + JSON.stringify(totals) + ';\n' +
-  'window.MAP_FORMAL = ' + JSON.stringify(formal.map(s => s.split('   ')[0]), null, 0) + ';\n');
+  'window.MAP_LINKS = {\n' + Object.entries(links).map(([k, v]) =>
+    '  ' + JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n};\n');
 
-/* 6. report */
+/* 6. Report coverage separately from errors in the data. */
 const count = {}; nodes.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
-const refs = new Set(); nodes.forEach(n => (n.lean || []).forEach(r => refs.add(r)));
+const refs = new Set(nodes.flatMap(n => n.lean || []));
 const mods = new Set([...refs].map(r => r.split(':')[0]));
 console.log('boxes', nodes.length, JSON.stringify(count), ' arrows', L.edges.length, ' bends', bends);
 console.log('canvas', L.W + ' x ' + L.H);
 console.log('Lean names used', refs.size, 'from', mods.size, 'files; files never named:', [...allMods].filter(m => !mods.has(m)).join(', ') || 'none');
-console.log('joins checked by machine (' + formal.length + '):'); formal.forEach(s => console.log('   ' + s));
-console.log('joins in words between checked boxes (' + inWords.length + '): ' + inWords.join('  '));
+console.log('arrows by evidence', Object.fromEntries(Object.entries(byKind).map(([k, v]) => [k, v.length])));
+for (const [k, v] of Object.entries(links))
+  console.log(v.kind, k, v.path ? v.path.join(' -> ') : '');
+if (process.argv.includes('--strict') && byKind.missing?.length)
+  bad(byKind.missing.length + ' arrows between checked boxes still lack a Lean proof path');
 console.log(problems ? problems + ' problems' : 'no problems');
 process.exit(problems ? 1 : 0);

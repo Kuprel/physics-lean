@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Scales: the Planck length, the Planck energy and black-hole entropy
 
-These are the formulas behind page Step 11 ("One formula"), "The edge" and the section on
-area-limited information (the conjecture `H`).
+These are the formulas behind page Step 11 ("One formula"), "The edge" and the
+local thermodynamic argument for gravity.
 
 * `planck_length_exponents`, `planck_time_exponents`, `planck_mass_exponents`: Newton's
   constant `G`, Planck's constant `ħ` and the top speed `c` combine into exactly one length,
@@ -182,7 +182,7 @@ theorem lhc_suppression_value :
   unfold G_SI hbar_SI c_SI GeV
   constructor <;> norm_num
 
-/-! ### Area-limited information (the conjecture `H`) -/
+/-! ### Entropy density on a local horizon -/
 
 /-- **The algebra behind `G = c ^ 3 / (4 ħ η)`.** Suppose every patch of horizon carries
 entropy `η` per unit area, and `η` is one quarter per Planck area, `η = 1 / (4 ℓ_P ^ 2)` with

@@ -17,7 +17,8 @@ geometric half, from one fact about curved spacetime that is taken as given.
 * **The temperature of a horizon.** A horizon with surface gravity `κ` has the temperature
   `ħ κ / (2 π)`. Units are chosen so that `c = 1` and Boltzmann's constant is `1`.
 * **Entropy is a multiple of area.** A patch of horizon of area `A` hides the entropy `η A`.
-  With `η = 1 / (4 ħ G)` this is the page's axiom H.
+  Jacobson's argument uses this local entropy law and reversible heat flow.
+  An upper bound on the number of readable states does not give that equality.
 
 ## What is proved
 

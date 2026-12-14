@@ -135,9 +135,10 @@ def area (B : Beam) (x : ℝ) : ℝ := (B.J x).det
 def energy (B : Beam) (x : ℝ) : ℝ := quad (B.T x) ray
 noncomputable def entropy (B : Beam) (L : ℝ) : ℝ := ∫ x in 0..L, B.s x * B.area x
 
-/-- The metric term f includes the scalar curvature and any cosmological constant.
+/-- Propagation along a beam, before choosing an initial entropy condition.
+The metric term f includes the scalar curvature and any cosmological constant.
 A positive determinant is needed only before the final cut. -/
-structure Conditions (B : Beam) (G ℏ L : ℝ) : Prop where
+structure Evolution (B : Beam) (G ℏ L : ℝ) : Prop where
   length : 0 ≤ L
   riemann : ∀ x ∈ Icc 0 L, RiemannSymmetries (B.R x)
   einstein : ∀ x ∈ Icc 0 L, ∃ f : ℝ, contraction (B.R x) - (8 * π * G) • B.T x = f • eta
@@ -147,9 +148,20 @@ structure Conditions (B : Beam) (G ℏ L : ℝ) : Prop where
   flow : ContinuousOn B.s (Icc 0 L)
   rate : ∀ x ∈ Ioo 0 L, HasDerivAt B.s (B.ds x) x
   gradient : ∀ x ∈ Ioo 0 L, B.ds x ≤ 2 * π / ℏ * B.energy x
+
+/-- The general bound allows a nonzero incoming entropy flux. -/
+structure Conditions (B : Beam) (G ℏ L : ℝ) : Prop extends B.Evolution G ℏ L where
   initial : B.s 0 ≤ -expansion B.J B.V 0 / (4 * (G * ℏ))
 
 variable {B : Beam} {G ℏ L : ℝ}
+
+/-- Start just outside the matter on a nonexpanding cut. No area law for
+information on that cut is needed. -/
+theorem Evolution.of_empty_cut (H : B.Evolution G ℏ L) (hG : 0 < G) (hh : 0 < ℏ)
+    (empty : B.s 0 = 0) (inward : expansion B.J B.V 0 ≤ 0) : B.Conditions G ℏ L := by
+  refine ⟨H, ?_⟩
+  rw [empty]
+  exact div_nonneg (neg_nonneg.mpr inward) (by positivity)
 
 theorem Conditions.trace (H : Conditions B G ℏ L) (x : ℝ) (hx : x ∈ Icc 0 L) :
     (B.K x).trace = 8 * π * G * B.energy x := by

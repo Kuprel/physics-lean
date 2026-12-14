@@ -1,5 +1,5 @@
 /* Proof map data, part 1 of 3: the setting, the five axioms, and quantum theory.
-   k: ax axiom, pr checked by machine, as assumed, ci cited, op open.
+   k: setting, ax axiom, pr checked by machine, as assumed, ci cited, op open.
    c, r: column and row on the grid. l: label in the box, | breaks the line.
    d: boxes this one rests on. A trailing ~ on an axiom or assumption means the use is argued in
    words and is not a written assumption of the Lean theorem. Joins between two checked boxes are
@@ -7,9 +7,9 @@
 window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   const R = String.raw;
   return [
-    { id: 'setting', k: 'ax', c: 0, r: 0, span: 9, l: 'The setting: experiments, mixtures and odds',
+    { id: 'setting', k: 'setting', c: 0, r: 0, span: 9, l: 'The setting: experiments, mixtures and odds',
       t: 'The setting', s: 'Before the axioms',
-      x: R`An experiment prepares a system, may change it, and then asks a yes or no question. A state is the full list of odds for every question. Mixing two preparations with a coin toss gives another state, and the odds follow the mix. In Lean the first two readings are theorems. A set of states closed under that mixture is convex, and a question is a straight-line function on it. A reversible change is an invertible straight-line map of the set onto itself, and that shape is this axiom. For a closed and bounded state set with an interior, the symmetries box proves that those maps form a compact group. Every box on the map stands on this.`,
+      x: R`An experiment prepares a system, may change it, and then asks a yes or no question. A state is the full list of odds for every question. Mixing two preparations with a coin toss gives another state, and the odds follow the mix. In Lean the first two readings are theorems. A set of states closed under that mixture is convex, and a question is a straight-line function on it. A reversible change is an invertible straight-line map of the set onto itself, and that shape is part of the setting. For a closed and bounded state set with an interior, the symmetries box proves that those maps form a compact group. Every box on the map stands on this.`,
       d: [] },
     { id: 'A1', k: 'ax', c: 0.2, r: 1, l: 'A1|Finiteness', t: 'A1. Finiteness', s: 'Axiom',
       x: R`The state of a bit is fixed by a finite list of numbers. On the map it makes the state space of a bit a closed, bounded shape in a space with finitely many dimensions.`, d: [] },
@@ -49,14 +49,14 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['setting', 'A1', 'A3', 'A5'] },
     { id: 'rotations', k: 'pr', c: 8.0, r: 3, l: 'Symmetries can be|read as rotations', t: 'The symmetries can be read as rotations', s: 'Step 2',
       x: R`Average any dot product over the whole family of reversible changes. The result is a dot product that every one of them preserves. The family also leaves one state in place, the center. So every reversible change is a rotation or a reflection about the center.`,
-      lean: ['Averaging:exists_invariant_inner', 'Averaging:exists_fixed_state', 'Averaging:rotations_about_a_center', 'Averaging:symmetries_are_isometries'],
+      lean: ['Averaging:exists_invariant_inner', 'Averaging:exists_fixed_state', 'Averaging:rotations_about_a_center', 'Averaging:symmetries_are_isometries', 'Connections:invariant_inner_of_symmetries'],
       d: ['setting', 'given-compact'] },
 
     { id: 'given-turns', k: 'as', c: 1.6, r: 4, l: 'A bit turns freely|about any axis', t: 'A bit can be turned freely about any axis', s: 'Assumed in Step 3',
       x: R`The proof that the ball has three dimensions assumes that every rotation of a bit about a chosen axis is an allowed change, also when the bit is one half of a pair. Step 2 gives less: enough rotations to move any pure state to any other. The published proof gets by with that, through a longer argument that is not formalized.`, d: [] },
     { id: 'one-sphere', k: 'pr', c: 7.2, r: 4, l: 'Pure states sit|on one sphere', t: 'All pure states sit at one distance from the center', s: 'Step 2',
       x: R`A4 says some reversible change carries any pure state to any other. Rotations keep distances. So every pure state lies at the same distance from the center.`,
-      lean: ['Averaging:states_on_one_sphere', 'Ball:pure_states_on_a_sphere'],
+      lean: ['Averaging:states_on_one_sphere', 'Ball:pure_states_on_a_sphere', 'Connections:sphere_from_rotations'],
       d: ['rotations', 'A4'] },
 
     { id: 'ball', k: 'pr', c: 5.6, r: 5, l: 'The bit is a ball', t: 'The bit is a ball', s: 'Step 2',
@@ -71,7 +71,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
     { id: 'odds-on-ball', k: 'pr', c: 6.8, r: 6, l: 'The rule for odds|on the ball', t: 'The rule for odds on the ball', s: 'Step 2',
       x: R`A probability that follows mixtures is a straight-line function of the state. On the ball, the question that is sure for the state \(\mathbf n\) and impossible for the opposite state \(-\mathbf n\) can only have the odds below.`,
       eq: R`p=\tfrac12\,(1+\mathbf n\cdot\mathbf r)`,
-      lean: ['Ball:born_rule_on_the_ball'],
+      lean: ['Ball:born_rule_on_the_ball', 'Connections:separating_measurement'],
       d: ['ball'] },
 
     { id: 'three', k: 'pr', c: 2.8, r: 7, l: 'The ball has|three dimensions', t: 'The ball has exactly three dimensions', s: 'Step 3',
@@ -83,7 +83,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
     { id: 'qubit', k: 'pr', c: 4.6, r: 8, l: 'The ball is|a qubit', t: 'The three-dimensional ball is a qubit', s: 'Step 4',
       x: R`Every point \((x,y,z)\) of the ball is exactly one \(2\times2\) matrix \(\rho\). The matrix is a valid quantum state exactly when the point is in the ball, and pure exactly on the surface. The rule for odds becomes the trace rule. The matrix \(U(\theta)=e^{-i\theta\sigma_z/2}\) is unitary and turns the ball by the angle \(\theta\). A full turn gives \(U=-1\).`,
       eq: R`\rho=\tfrac12\,(1+x\sigma_x+y\sigma_y+z\sigma_z),\qquad \operatorname{tr}(\rho\rho')=\tfrac12\,(1+\mathbf r\cdot\mathbf r')`,
-      lean: ['Qubit:hermitian_trace_one', 'Qubit:ρ_posSemidef_iff', 'Qubit:ρ_pure_iff', 'Qubit:born_rule', 'Qubit:U_unitary', 'Qubit:U_rotates', 'Qubit:U_two_pi'],
+      lean: ['Qubit:hermitian_trace_one', 'Qubit:ρ_posSemidef_iff', 'Qubit:ρ_pure_iff', 'Qubit:born_rule', 'Qubit:U_unitary', 'Qubit:U_rotates', 'Qubit:U_two_pi', 'Connections:trace_of_separating_measurement'],
       d: ['three', 'ball', 'odds-on-ball'] },
 
     { id: 'quantum-theory', k: 'ci', c: 3.4, r: 9, l: 'Quantum theory for|any number of levels', t: 'Quantum theory for any number of levels', s: 'Steps 4 and 5',
@@ -93,7 +93,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`A4 asks that change be continuous. S1 says the laws are the same at every time, so the same stretch of time always brings the same change: \(U(s+t)=U(s)\,U(t)\). Lean proves that any family of unitary changes that composes in time this way and varies continuously has a rate of change at every moment, and obeys the equation below with one fixed Hermitian matrix \(H\). No extra assumption of smoothness is needed.`,
       eq: R`\frac{dU}{dt}=-\,iHU`,
       g: R`The theorem gives the form of the equation and nothing more. It does not say which \(H\) a system has. A1 to A5 alone do not give it: the rule that change composes in time comes from S1. That change is unitary comes from the boxes above, and that join is made in words. The wave equation for a particle moving in space needs infinitely many levels and one particular \(H\). It is not derived.`,
-      lean: ['Continuity:one_parameter_group_differentiable', 'Continuity:schrodinger_from_continuity', 'Continuity:schrodinger_for_matrices', 'Qubit:schrodinger_solution'],
+      lean: ['Continuity:one_parameter_group_differentiable', 'Continuity:schrodinger_from_continuity', 'Continuity:schrodinger_for_matrices', 'Qubit:schrodinger_solution', 'Connections:qubit_generator'],
       d: ['qubit', 'A4', 'S1'] },
 
     { id: 'obeys-axioms', k: 'pr', c: 0.3, r: 10, l: 'Quantum theory|obeys A2, A3, A4', t: 'Quantum theory obeys A2, A3 and A4', s: 'Steps 3 to 5',

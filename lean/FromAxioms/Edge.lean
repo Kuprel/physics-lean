@@ -130,8 +130,8 @@ theorem volume_count_over_area_bound (R l : ℝ) (hR : 0 < R) (hl : 0 < l) :
 
 /-! ## Everything one observer can see -/
 
-/-- **About `5 × 10¹²²` qubits.** The expansion of the universe gives every observer a
-horizon about `R = 1.7e26` metres away. Its area is `4 π R²`. The area bound allows
+/-- **About `5 × 10¹²²` bits.** Take a sphere of radius `R = 1.7e26` metres.
+If the count bound applies, its area `4 π R²` gives a maximum of
 `A / (4 ℓ_P² ln 2) = π R² / (ℓ_P² ln 2)` bits. That number lies between `4.9e122` and
 `5.1e122`. -/
 theorem universe_qubits :

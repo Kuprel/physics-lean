@@ -47,6 +47,8 @@ ORDER = [
     ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
     ('LightSheets', 'Edge · LightSheets', 'FromAxioms/LightSheets.lean'),
     ('Bekenstein', 'Edge · Bekenstein', 'FromAxioms/Bekenstein.lean'),
+    ('AreaCapacity', 'Edge · AreaCapacity', 'FromAxioms/AreaCapacity.lean'),
+    ('Connections', 'Across steps · Connections', 'FromAxioms/Connections.lean'),
     ('AntiDeSitter', 'Edge · AntiDeSitter', 'FromAxioms/AntiDeSitter.lean'),
     ('AdSScalar', 'Edge · AdSScalar', 'FromAxioms/AdSScalar.lean'),
     ('BTZ', 'Edge · BTZ', 'FromAxioms/BTZ.lean'),

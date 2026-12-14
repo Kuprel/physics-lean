@@ -42,6 +42,7 @@ import FromAxioms.QuantumField
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.Bekenstein
+import FromAxioms.AreaCapacity
 import FromAxioms.AntiDeSitter
 import FromAxioms.AdSScalar
 import FromAxioms.BTZ
@@ -50,6 +51,7 @@ import FromAxioms.AdSBoundary
 import FromAxioms.AdSStress
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
+import FromAxioms.Connections
 
 /-!
 # From axioms
@@ -81,12 +83,14 @@ Each file follows one step of the page.
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
+| Across steps | `Connections` | proof links between the results above |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

@@ -1,14 +1,15 @@
 /* Proof map: draws the boxes and arrows, zoom and pan, the inspector, and the list view. */
 (function () {
   'use strict';
-  const NODES = window.MAP_NODES || [], FORMAL = new Set(window.MAP_FORMAL || []);
+  const NODES = window.MAP_NODES || [], LINKS = window.MAP_LINKS || {};
   const RECENT = window.MAP_RECENT || [];
   if (!NODES.length || !window.MapLayout) return;
   const stats = window.MAP_LEAN;
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { ax: 'Axiom', pr: 'Checked by machine', as: 'Assumed', ci: 'Cited', op: 'Open' };
+  const KIND = { setting: 'Setting', ax: 'Axiom', pr: 'Checked by machine', as: 'Assumed', ci: 'Cited', op: 'Open' };
+  const startingPoint = n => n.k === 'ax' || n.k === 'setting';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,8 +25,8 @@
   /* ---------- the graph ---------- */
   const up = {}, down = {};
   L.edges.forEach(e => {
-    const a = byId[e.from], b = byId[e.to];
-    e.solid = b.k === 'pr' && ((a.k === 'ax' || a.k === 'as') ? !e.words : FORMAL.has(e.from + '>' + e.to));
+    e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
+    e.style = e.evidence.kind === 'proof' ? 'proof' : e.evidence.kind === 'premise' ? 'premise' : 'words';
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
@@ -37,9 +38,8 @@
   const byPlace = (p, q) => p.r - q.r || p.c - q.c;
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
-    n.unproved = [...n.anc].map(i => byId[i]).filter(m => m.k !== 'ax' && m.k !== 'pr').sort(byPlace);
-    n.onH = [...n.anc].some(i => byId[i].conj);
-    n.whole = n.k === 'pr' && !n.unproved.length && !n.onH;
+    n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
+    n.whole = n.k === 'pr' && !n.unproved.length;
   });
 
   /* ---------- drawing ---------- */
@@ -56,14 +56,15 @@
     gReg.appendChild(el('text', { class: 'region', x: p[0], y: p[1] + 26 }, t[0]));
   });
   [['Part one. Five axioms about information', 'A1', 'A5'],
-    ['Part two. Four axioms about space and time', 'S1', 'S4'], ['The edge', 'H', 'H']].forEach(t => {
+    ['Part two. Four axioms about space and time', 'S1', 'S4']].forEach(t => {
     const a = L.byId[t[1]], b = L.byId[t[2]], y = G.ROW1_Y - 9;
     gGrp.appendChild(el('text', { x: a.x, y: y - 8 }, t[0]));
     gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
   });
 
   L.edges.forEach(e => {
-    e.path = el('path', { class: 'edge' + (e.solid ? '' : ' words'), d: e.d });
+    e.path = el('path', { class: 'edge ' + e.style, d: e.d,
+      'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head', points: e.head });
     gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
   });
@@ -73,7 +74,7 @@
       const c = 11, x = b.x, y = b.y, w = b.w, h = b.h;
       return el('path', { class: 'shape', d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
     }
-    const rx = n.k === 'ax' ? (n.span ? 11 : b.h / 2) : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
+    const rx = startingPoint(n) ? (n.span ? 11 : b.h / 2) : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
     return el('rect', { class: 'shape', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx });
   }
   const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
@@ -83,9 +84,9 @@
   order.forEach((n, i) => {
     const b = L.byId[n.id];
     const g = el('g', {
-      class: 'node ' + n.k + (n.conj ? ' conj' : '') + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (RECENT.some(r => r.id === n.id) ? ' fresh' : ''),
+      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (RECENT.some(r => r.id === n.id) ? ' fresh' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + (n.conj ? 'Axiom and conjecture' : KIND[n.k]) + (RECENT.some(r => r.id === n.id) ? '. Recently proved' : '') + '.'
+      'aria-label': n.t + '. ' + KIND[n.k] + (RECENT.some(r => r.id === n.id) ? '. Recently proved' : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b));
@@ -95,13 +96,13 @@
     const copy = el('g', { class: 'copy', 'clip-path': 'url(#nclip-' + n.id + ')' });
     g.appendChild(copy);
     n._copy = copy; n._box = b;
-    if (n.k !== 'ax') {
+    if (!startingPoint(n)) {
       const badge = el('g', { class: 'badge', transform: `translate(${b.x + 13} ${b.y + 1})` });
       badge.appendChild(el('circle', { r: 8.6 }));
       badge.appendChild(n.k === 'op' ? el('text', { y: 4, 'text-anchor': 'middle' }, '?') : el('path', { d: GLYPH[n.k] }));
       g.appendChild(badge);
     }
-    const extra = n.unproved.length + (n.onH ? 1 : 0);
+    const extra = n.unproved.length;
     if (n.k === 'pr' && extra) {
       const m = el('g', { class: 'more' });
       m.appendChild(el('rect', { x: b.x + b.w - 37, y: b.y - 8, width: 30, height: 16, rx: 8 }));
@@ -142,22 +143,22 @@
   }
   const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.k}"></span>${esc(n.t)}</button>`;
   const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.k].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
-  const pill = n => `<span class="pill ${n.k}">${n.conj ? 'Axiom and conjecture' : KIND[n.k]}</span>`;
+  const pill = n => `<span class="pill ${n.k}">${KIND[n.k]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
     if (n.id === 'setting') return 'The frame in which the axioms are stated. ' + rest;
-    if (n.k === 'ax') return (n.conj ? 'An axiom, and a conjecture. ' : 'An axiom. ') + rest;
-    if (n.k === 'as') return 'Assumed. The proofs below take this as given. It is not one of the ten axioms. ' + rest;
+    if (n.k === 'ax') return 'An axiom. ' + rest;
+    if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
     if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
     if (n.k === 'op') return 'Open. Not proved in the literature.';
     const S = new Set(n.anc); S.add(n.id);
-    let joins = 0, words = 0;
-    L.edges.forEach(e => { if (S.has(e.from) && S.has(e.to)) { joins++; if (!e.solid) words++; } });
-    let s = 'The statement is checked by machine. ';
-    if (n.whole) s += n.anc.size ? 'Nothing unproved stands above it. Every box it rests on is an axiom or is checked too.' : 'It is pure mathematics and rests on no other box.';
-    else if (!n.unproved.length) s += 'It rests on H, which is a conjecture.';
-    else s += 'Above it ' + (n.unproved.length === 1 ? 'stands 1 box that is' : 'stand ' + n.unproved.length + ' boxes that are') + ' not' + (n.onH ? ', and the conjecture H.' : '.');
-    if (joins) s += ` Of the ${many(joins, 'arrow', 'arrows')} on the way down to it, ${joins - words} ${joins - words === 1 ? 'is a join' : 'are joins'} the machine checked and ${words} ${words === 1 ? 'is' : 'are'} made in words.`;
+    const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
+    const proofs = edges.filter(e => e.style === 'proof').length;
+    const premises = edges.filter(e => e.style === 'premise').length;
+    let s = 'Lean checked the stated result under its hypotheses. ';
+    if (n.unproved.length) s += 'Its proof paths include ' + many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
+    if (edges.length) s += 'The paths above contain ' + many(proofs, 'Lean proof link', 'Lean proof links') + ', ' +
+      many(premises, 'stated premise', 'stated premises') + ' and ' + many(edges.length - proofs - premises, 'other link', 'other links') + '.';
     return s;
   }
   function leanList(n) {
@@ -170,6 +171,21 @@
   function recentList() {
     return RECENT.map(r => `<li><button type="button" class="link fresh" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
+  const linkNotes = {
+    premise: 'Stated premise. The argument uses this input as a hypothesis.',
+    missing: 'Separate proofs. No dependency between the listed Lean theorems was found.',
+    context: 'The physical interpretation is explained in words.',
+    open: 'This arrow concerns an open question.',
+    cited: 'This arrow uses a result cited from the literature.',
+    unknown: 'This arrow has no current proof index entry.'
+  };
+  function evidence(e) {
+    const {kind, path} = e.evidence;
+    const label = '<b>' + esc(byId[e.from].t) + '</b> ';
+    const explanation = kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' +
+      '<code>' + path.map(esc).join(' → ') + '</code>' : linkNotes[kind];
+    return '<li>' + label + explanation + '</li>';
+  }
   function info(id) {
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
@@ -179,14 +195,15 @@
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
-    if (ups.length) h += `<h3>Rests on</h3><div class="chips">${ups.map(e => link(byId[e.from], e.solid ? '' : 'words')).join('')}</div>`;
-    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.solid ? '' : 'words')).join('')}</div>`;
+    if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
+    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
+    if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
     if (n.lean) h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
     panel.innerHTML = h; panel.scrollTop = 0; math(panel);
   }
   const count = {}; NODES.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
-  const wholeCount = NODES.filter(n => n.whole).length, solidCount = L.edges.filter(e => e.solid).length;
-  const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="4 3"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
+  const wholeCount = NODES.filter(n => n.whole).length, proofCount = L.edges.filter(e => e.style === 'proof').length;
+  const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
     panel.innerHTML = `<h2>How to read the map</h2>
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
@@ -196,21 +213,22 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 <p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
-<li><span class="sw ax"></span><span><b>Axiom.</b> One of the ten starting points, or the setting they are stated in. H is an axiom and also a conjecture.</span></li>
-<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has nothing unproved above it. A tag such as +3 counts the boxes above it that are assumed, cited or conjectured.</span></li>
+<li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
+<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has nothing unproved above it. A tag such as +3 counts the boxes above it that are assumed, cited or open.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
 <li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
-<li>${line(false)}<span>The machine checked the join. The later proof calls the earlier theorem, or the earlier box is written into the theorem as an assumption.</span></li>
-<li>${line(true)}<span>The join is made in words. The later theorem starts from what the earlier one concludes, but no Lean theorem connects the two yet.</span></li>
+<li>${line()}<span><b>Proof.</b> A listed theorem uses an earlier theorem, directly or through other declarations. The index reads Lean’s compiled proof terms.</span></li>
+<li>${line('1 3')}<span><b>Premise.</b> The map records a starting point or hypothesis. The proof takes it as given.</span></li>
+<li>${line('4 3')}<span><b>Other link.</b> A citation, an open question, a physical interpretation, or two checked results without a proof linking them.</span></li>
 </ul>
 <h3>What remains</h3>
-<p>Three kinds of gap. The dashed arrows are joins that no machine has checked yet. The cited boxes are known physics that is not formalized here. The assumed boxes are extra inputs that the proofs need and the ten axioms do not supply. Below them all are the open problems, which nobody has solved. The buttons above the map light up each kind.</p>
+<p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">${NODES.length} boxes: ${count.ax} axioms with their setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} nothing unproved above. Of ${L.edges.length} arrows, ${solidCount} are joins the machine checked.</p>
+<p class="tally">${NODES.length} boxes: ${count.ax} axioms, one setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} nothing unproved above. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
   }
@@ -378,7 +396,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     const block = rows.reduce((sum, row) => sum + lhOf(row), 0);
     const top = rows[0].fs;
     let y = b.y + Math.max(top * 0.92, (b.h - block) / 2 + top * 0.78);
-    if (n.k !== 'ax' && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
+    if (!startingPoint(n) && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
     const maxY = b.y + b.h - 3;
     rows.forEach(row => {
       const lh = lhOf(row);
@@ -587,7 +605,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', 'Checked by machine'], ['ax', 'Axioms and their setting']];
+    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', 'Checked by machine'], ['ax', 'Axioms'], ['setting', 'Setting']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.k === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
@@ -641,7 +659,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     return out;
   }
   const index = NODES.map(n => ({
-    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.conj ? 'axiom conjecture' : KIND[n.k])),
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.k]),
     x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '')),
     lean: (n.lean || []).map(ref => {
@@ -721,7 +739,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   function row(h, i) {
     const n = h.n, step = stepOf(n);
     return `<li class="hit" role="option" id="hit-${i}" data-hit="${i}" aria-selected="false"><span class="dot ${n.k}"></span><span class="hit-t">${markUp(n.t, terms)}</span>` +
-      `<span class="hit-k">${esc(n.conj ? 'Axiom and conjecture' : KIND[n.k])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
+      `<span class="hit-k">${esc(KIND[n.k])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
   }
   const tally = () => (hits.length ? many(hits.length, 'box matches', 'boxes match') : 'No box matches') + ' “' + qIn.value.trim() + '”.';
   function results() {

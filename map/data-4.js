@@ -7,7 +7,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`One operation adds a particle to a mode and another removes one. If the two obey the rule below, Lean proves that each added particle raises the energy by its own amount, that energies add, that the order in which particles are added does not matter, and that a counter reads off how many there are. So these are identical particles, of the kind called bosons. With a plus sign in the rule, adding the same particle twice gives zero. That is the exclusion principle, and those particles are fermions. Lean builds both kinds, so neither rule is empty: polynomials for bosons and an exterior algebra for fermions. Swapping two bosons multiplies their state by +1, and swapping two fermions in different modes multiplies it by -1. Those are the two cases of the exchange sign.`,
       eq: R`a_i\,a_j^{\dagger}-a_j^{\dagger}\,a_i=\delta_{ij}`,
       g: R`The rule below is the starting point. That nature uses these two rules and no other is the box on exchange above.`,
-      lean: ['QuantumField:energy_ladder', 'QuantumField:quanta_energy', 'QuantumField:quanta_are_bosons', 'QuantumField:number_reads_count', 'QuantumField:exclusion', 'QuantumField:fermi_exchange', 'QuantumField:occupation_zero_or_one', 'QuantumField:fermi_two_quanta_ne_zero', 'QuantumField:fock_commutator', 'QuantumField:fock_quanta_ne_zero', 'QuantumField:fermiModel_rules', 'QuantumField:boson_exchange_sign', 'QuantumField:fermi_exchange_sign'],
+      lean: ['QuantumField:energy_ladder', 'QuantumField:quanta_energy', 'QuantumField:quanta_are_bosons', 'QuantumField:number_reads_count', 'QuantumField:exclusion', 'QuantumField:fermi_exchange', 'QuantumField:occupation_zero_or_one', 'QuantumField:fermi_two_quanta_ne_zero', 'QuantumField:fock_commutator', 'QuantumField:fock_quanta_ne_zero', 'QuantumField:fermiModel_rules', 'QuantumField:boson_exchange_sign', 'QuantumField:fermi_exchange_sign', 'Connections:exclusion_in_amplitudes'],
       d: ['exchange', 'exclusion'] },
 
     { id: 'free-field', k: 'pr', c: 8.8, r: 14, l: 'A free field,|built exactly', t: 'A free field, built exactly', s: 'Step 8',
@@ -21,7 +21,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`Take a wave of the free field with wave number \(k\) and remove the steady phase of its rest energy \(m\). What is left has frequency \(\sqrt{m^2+k^2}-m\). Lean proves that this differs from \(k^2/2m\) by at most \(k^4/8m^3\), and that a plane wave obeys the equation below exactly when its frequency is \(k^2/2m\). So the wave of a slow quantum obeys Schrödinger's wave equation up to that small error. A finite sum of such waves has a residual at most the sum of those single-wave errors. This fixes the \(H\) of a free particle, which the Schrödinger box leaves open.`,
       eq: R`i\,\partial_t\psi=-\frac{1}{2m}\,\nabla^{2}\psi`,
       g: R`Checked for a finite sum of plane waves in one dimension of space, with \(\hbar=c=1\). The error of the sum is at most the sum of the single-wave errors.`,
-      lean: ['QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger'],
+      lean: ['QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger', 'Connections:slow_limit_from_field'],
       d: ['free-field', 'schrodinger'] },
 
     { id: 'exchange-force', k: 'pr', c: 5.5, r: 15, l: 'Forces come from|exchanged quanta', t: 'Forces come from exchanged quanta', s: 'Step 9',
@@ -67,7 +67,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`From the charge of the electron, \(\hbar\), \(c\) and \(\varepsilon_0\) there is one combination without units, up to powers. It compares the energy between two electrons with \(\hbar c\) divided by their distance. Lean checks that it does not depend on the units used, and that the measured values put \(1/\alpha\) between 137.03599915 and 137.03599920. Lean also checks that any positive value would do as well. Nothing in the axioms fixes it.`,
       eq: R`\alpha=\frac{e^{2}}{4\pi\varepsilon_{0}\hbar c}\approx\frac{1}{137.036}`,
       g: R`The measured values of the charge, of Planck's constant and of \(\varepsilon_0\) are typed in.`,
-      lean: ['QEDCoulomb:dimensionless_iff', 'QEDCoulomb:alpha_eq_ratio', 'QEDCoulomb:alpha_unit_change', 'QEDCoulomb:alpha_free', 'QEDCoulomb:inverse_alpha_bounds', 'QEDCoulomb:inverse_alpha_value'],
+      lean: ['QEDCoulomb:dimensionless_iff', 'QEDCoulomb:alpha_eq_ratio', 'QEDCoulomb:alpha_unit_change', 'QEDCoulomb:alpha_free', 'QEDCoulomb:inverse_alpha_bounds', 'QEDCoulomb:inverse_alpha_value', 'Connections:alpha_from_force'],
       d: ['coulomb'] },
 
     { id: 'given-entropy-flow', k: 'as', c: 13.8, r: 17, l: 'Two conditions|on entropy flow', t: 'Two conditions on an entropy current', s: 'Assumed at the edge',
@@ -81,11 +81,57 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['curvature'] },
 
     { id: 'entropy-bound', k: 'pr', c: 12.95, r: 18, l: 'Entropy through|a sheet of light', t: 'The area bound for a whole light sheet', s: 'The edge',
-      x: R`Focusing propagates the initial entropy inequality along a ray. Integrating with the changing area and then over a measure of rays gives the generalized covariant entropy bound. Rays may stop at different distances. The final area may reach zero. This constrains entropy crossing the sheet, a narrower claim than H.`,
+      x: R`Focusing propagates the initial entropy inequality along a ray. Integrating with the changing area and then over a measure of rays gives the generalized covariant entropy bound. Rays may stop at different distances. The final area may reach zero. The next step relates that entropy to readable messages.`,
       eq: R`S\le\frac{A_0-A_1}{4G\hbar}`,
       g: R`Einstein’s equation, geodesic deviation, initially vanishing twist, regular rays before the final cut, the two local flow conditions and integrable totals.`,
       lean: ['Holography:twist_free_stays_twist_free', 'Holography:covariant_entropy_bound_for_bundle', 'LightSheets:Beam.Conditions.trace', 'LightSheets:Beam.Conditions.bound', 'LightSheets:light_sheet_bound'],
       d: ['screen', 'focusing', 'einstein', 'given-entropy-flow'] },
+
+    { id: 'equal-record', k: 'pr', c: 11.2, r: 16, l: 'Counting readable|messages', t: 'How an entropy limit bounds a count', s: 'The edge',
+      x: R`Choose equally often among \(W\) preparations that one measurement tells apart with certainty. The record has entropy \(\log W\) in units of \(k_B\). A common bound on the entropy of every such record gives a largest possible number of distinguishable messages, even if we started without a finite capacity.`,
+      eq: R`S_{\rm record}=\log W\le b\ \Longrightarrow\ W\le e^b`,
+      lean: ['AreaCapacity:record_entropy', 'AreaCapacity:perfect_readout', 'AreaCapacity:count_of_entropy_le', 'AreaCapacity:finite_capacity'],
+      d: ['obeys-axioms'] },
+
+    { id: 'given-crossing', k: 'as', c: 14.02, r: 18, l: 'The whole record|crosses the sheet', t: 'Which records reach the light sheet?', s: 'Assumed at the edge',
+      x: R`Suppose a light sheet starting on the surface carries at least the entropy of the record. This requires a physical argument about where the information goes. A closed surface by itself gives no such guarantee.`, d: [] },
+
+    { id: 'sheet-count', k: 'pr', c: 13.45, r: 20, l: 'Levels crossing|a light sheet', t: 'An area bound for messages crossing a light sheet', s: 'The edge',
+      x: R`Start a sheet of light just outside the matter, with zero entropy flux and rays that are parallel or drawing together. This supplies the initial inequality. The final area is nonnegative even when the rays meet. Every uniform record carried through that sheet obeys the count bound.`,
+      eq: R`W\le \exp\!\left(\frac{A}{4G\hbar}\right)`,
+      g: R`The record must cross the sheet. The ray equations and the local bound on the entropy gradient remain inputs. This argument uses \(c=k_B=1\).`,
+      lean: ['LightSheets:Beam.Evolution.of_empty_cut', 'AreaCapacity:final_area_nonneg', 'AreaCapacity:count_from_light_sheet'],
+      d: ['entropy-bound', 'equal-record', 'given-crossing'] },
+
+    { id: 'given-capture', k: 'as', c: 9.95, r: 19, l: 'Capture and the|local heat cost', t: 'Two assumptions about absorbing a record', s: 'Assumed at the edge',
+      x: R`For every readable message count, suppose a black hole can absorb all the entropy of the uniform record without its horizon exceeding the original area. As its mass \(m\) grows, the net entropy \(s\) lost outside obeys the inequality below. Use the Schwarzschild temperature for positive mass and take \(s\) continuous down to zero mass, in units \(c=k_B=1\).`,
+      eq: R`T(m)\,\frac{ds}{dm}\le 1`, d: [] },
+
+    { id: 'area-capacity', k: 'pr', c: 10.25, r: 20, l: 'Levels a black|hole can absorb', t: 'An area bound from the heat cost of capture', s: 'The edge',
+      x: R`For a Schwarzschild hole, integrating the local heat cost up to the final mass gives one quarter of the horizon area in Planck units. Apply this to the uniform record of each readable size. The region has a largest readable count \(N\). The proof starts without a formula for horizon entropy and uses no light sheet.`,
+      eq: R`\log N\le\frac{A}{4G\hbar}`,
+      g: R`Capture and the local heat cost are extra hypotheses. The argument does not show that every region permits these transfers.`,
+      lean: ['AreaCapacity:Capturable', 'AreaCapacity:HeatLaw', 'AreaCapacity:hawking_eq', 'AreaCapacity:net_le_of_cost_le', 'AreaCapacity:reference_cost', 'AreaCapacity:reference_net', 'AreaCapacity:entropy_from_cost', 'AreaCapacity:count_from_capture', 'AreaCapacity:area_capacity'],
+      d: ['equal-record', 'black-hole-temperature', 'given-capture'] },
+
+    { id: 'H', k: 'pr', c: 12.4, r: 21, l: 'H|Area-limited|information', t: 'H. Area-limited information under either condition', s: 'The edge',
+      x: R`A region has a largest readable count \(N\) if every finite record crosses a qualifying light sheet, or if a black hole can absorb the records within the area and the local heat law holds. Either argument gives the same bound. It applies to any shape meeting the conditions.`,
+      eq: R`\log N\le\frac{A}{4\ell_P^2}`,
+      g: R`The two routes are alternatives. Deriving either set of physical conditions from A1 to A5 and S1 to S4 remains open. Horizon saturation requires a further argument.`,
+      lean: ['AreaCapacity:Admissible', 'AreaCapacity:area_limited_information', 'AreaCapacity:readable_bits'],
+      alternatives: true, d: ['sheet-count', 'area-capacity'] },
+
+    { id: 'bits', k: 'pr', c: 14, r: 22, l: 'When volume|outgrows area', t: 'Why the bound cannot coexist with a fixed spatial density of readable bits', s: 'The edge',
+      x: R`If sufficiently large spatial balls each hold a fixed positive density of jointly readable bits, their counts exceed the area bound. A ball of radius \(1.7\times10^{26}\) metres would have a limit of about \(5\times10^{122}\) bits if the bound applied.`,
+      g: R`This is a comparison of counts. Whether the bits can be read jointly, or whether the bound applies to a cosmological horizon, is a physical question.`,
+      lean: ['AreaCapacity:large_ball_obstruction', 'AreaCapacity:no_uniform_bit_density', 'Edge:volume_count_over_area_bound', 'Edge:universe_qubits'],
+      d: ['H'] },
+
+    { id: 'saturation', k: 'pr', c: 11, r: 22, l: 'When a horizon|reaches the limit', t: 'When can a horizon reach the count exactly?', s: 'The edge',
+      x: R`If a readable ensemble accounts for the entropy transferred reversibly to a horizon of the full area, its levels must have equal probabilities and their number reaches the bound. An abstract register can realize any positive integer up to the bound. For some masses the exponential falls halfway between successive integers, so exact equality cannot hold at every real mass.`,
+      g: R`A reversible transfer with such an ensemble is an extra hypothesis. The register checks mathematical consistency. It does not identify physical horizon states.`,
+      lean: ['AreaCapacity:entropy_from_reversibility', 'AreaCapacity:horizon_lower_count', 'AreaCapacity:horizon_saturation', 'AreaCapacity:sharp_capacity', 'AreaCapacity:optimal_count', 'AreaCapacity:rounding_deficit', 'AreaCapacity:saturation_gap'],
+      d: ['H', 'area-capacity'] },
 
     { id: 'given-slab', k: 'as', c: 11.85, r: 18, l: 'Two views of|the same slab', t: 'Two light sheets cross the same slab', s: 'Assumed at the edge',
       x: R`Use equal initial area units and zero initial expansion. Both directions measure the same total entropy. Their focusing budgets match under reversal. With no shear and nonnegative null energy the budget can be the energy density itself. Otherwise it must also account for shear.`, d: [] },
@@ -100,7 +146,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
     { id: 'ads', k: 'pr', c: 15.0, r: 16, l: 'Anti-de Sitter|space in any|dimension', t: 'An exact anti-de Sitter solution in any dimension', s: 'AdS and its boundary',
       x: R`Lean constructs the smooth Poincaré metric in \(d+1\) dimensions, verifies its inverse and Levi-Civita connection, then computes every curvature component. The curvature is constant, \(-1/L^2\). For \(d=2\), Einstein’s equation holds with \(\Lambda=-1/L^2\).`,
       eq: R`R_{\mu\nu}=-\frac{d}{L^2}g_{\mu\nu},\quad\Lambda=-\frac{d(d-1)}{2L^2}`,
-      lean: ['AntiDeSitter:metric_connection', 'AntiDeSitter:smooth_warp', 'AntiDeSitter:smooth_inverse', 'AntiDeSitter:smooth_ads_curvature', 'AntiDeSitter:smooth_ads_ricci', 'AntiDeSitter:smooth_ads_einstein', 'AntiDeSitter:ads_three', 'AntiDeSitter:vacuum_of_ricci'],
+      lean: ['AntiDeSitter:metric_connection', 'AntiDeSitter:smooth_warp', 'AntiDeSitter:smooth_inverse', 'AntiDeSitter:smooth_ads_curvature', 'AntiDeSitter:smooth_ads_ricci', 'AntiDeSitter:smooth_ads_einstein', 'AntiDeSitter:ads_three', 'AntiDeSitter:vacuum_of_ricci', 'Connections:ads_einstein_conserved'],
       d: ['curvature'] },
 
     { id: 'ads-scalar', k: 'pr', c: 15, r: 17, l: 'A field near|the AdS boundary', t: 'Scalar modes and the Breitenlohner-Freedman bound', s: 'AdS and its boundary',
@@ -132,13 +178,13 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
     { id: 'cardy', k: 'pr', c: 17.5, r: 18, l: 'Cardy and the|BTZ horizon', t: 'Cardy’s expression matches the BTZ entropy', s: 'AdS and its boundary',
       x: R`The two square roots in Cardy’s expression use the energies \((ML+J)/2\) and \((ML-J)/2\). Their sum gives the outer circumference divided by \(4G\), including the extremal limit. Lean also verifies the rotating first law along differentiable variations of both radii.`,
       eq: R`S=\frac{2\pi r_+}{4G},\qquad dM=T\,dS+\Omega\,dJ`,
-      lean: ['BTZ:chiral_energies', 'BTZ:rotating_cardy', 'BTZ:first_law', 'BTZ:extremal', 'Holography:btz_entropy_eq_cardy'],
+      lean: ['BTZ:chiral_energies', 'BTZ:rotating_cardy', 'BTZ:first_law', 'BTZ:extremal', 'Holography:btz_entropy_eq_cardy', 'Connections:cardy_at_outer_root'],
       d: ['btz', 'given-cardy'] },
 
     { id: 'hawking-page', k: 'pr', c: 17.5, r: 19, l: 'The Hawking-Page|transition', t: 'Thermal AdS or a black hole?', s: 'AdS and its boundary',
       x: R`At fixed temperature and zero rotation, the equilibrium radius minimizes the black hole free energy. Comparing that minimum with thermal AdS gives one crossing. Below it thermal AdS has lower free energy. Above it the black hole does. This compares two classical candidates.`,
       eq: R`T_c=\frac{1}{2\pi L},\quad r_+(T_c)=L`,
-      lean: ['BTZ:thermal_lapse', 'BTZ:equilibrium_temperature', 'BTZ:free_energy_minimum', 'BTZ:hawking_page', 'BTZ:crossing_radius'],
+      lean: ['BTZ:thermal_lapse', 'BTZ:equilibrium_temperature', 'BTZ:free_energy_minimum', 'BTZ:hawking_page', 'BTZ:crossing_radius', 'Connections:transition_horizon'],
       d: ['btz', 'given-cardy'] },
 
 
@@ -160,7 +206,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`A conformal displacement of the boundary extends into the bulk. Lean differentiates the metric along that vector field. The two boundary stresses transform separately, each with a third derivative of the displacement. A cubic displacement determines the coefficient uniquely. It gives the same central charge that appears in the interval and black hole formulas.`,
       eq: R`\delta T=XT'+2X'T-\frac{c}{12}X''',\qquad c=\frac{3L}{2G}`,
       g: R`The normalization matches the two constant stresses to the rotating black hole energies. The result is a classical transformation law.`,
-      lean: ['AdSSymmetry:variation', 'AdSSymmetry:chiral_variation', 'AdSSymmetry:btz_scale', 'AdSSymmetry:central_charge', 'AdSSymmetry:bulk_to_ward'],
+      lean: ['AdSSymmetry:variation', 'AdSSymmetry:chiral_variation', 'AdSSymmetry:btz_scale', 'AdSSymmetry:central_charge', 'AdSSymmetry:bulk_to_ward', 'Connections:cardy_from_boundary_stress'],
       d: ['boundary-gravity', 'cardy'] },
 
     { id: 'ads-killing', k: 'pr', c: 18.7, r: 19, l: 'The AdS₃ Killing|equations', t: 'Which displacements preserve the vacuum metric?', s: 'AdS and its boundary',
@@ -170,19 +216,19 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['boundary-gravity'] },
 
     { id: 'holographic-theory', k: 'op', c: 15.6, r: 20, l: 'A holographic theory|of gravity', t: 'A holographic theory of gravity', s: 'Open',
-      x: R`Maldacena's conjecture (1997): quantum gravity in anti-de Sitter space is exactly a quantum field theory without gravity that lives on the boundary. If true, it is a complete quantum theory of gravity for such a space, and H holds in it. It has passed many tests. It is not proved.`,
+      x: R`Maldacena's conjecture (1997): quantum gravity in anti-de Sitter space is exactly a quantum field theory without gravity that lives on the boundary. It could explain which boundary states encode bulk information. It has passed many tests. It is not proved.`,
       d: ['entropy-bound', 'boundary-stress', 'central-charge', 'ads-killing', 'ads-scalar', 'area-entanglement', 'cardy', 'hawking-page'] },
 
     { id: 'interacting-fields', k: 'op', c: 8.2, r: 21, l: 'Interacting fields,|built exactly', t: 'Interacting fields, built exactly', s: 'Open',
       x: R`With interactions, physicists compute by adding corrections order by order, and the results match experiment to better than one part in a billion. But no one has built an interacting quantum field theory in four dimensions as a mathematical object. For the strong force this is one of the Clay millennium problems. QED on its own is widely expected not to exist at arbitrarily high energy. Until such an object exists, the join from the axioms to the full formula cannot be checked by machine.`,
       d: ['qed', 'free-field'] },
 
-    { id: 'information-paradox', k: 'op', c: 10.2, r: 21, l: 'Does information|escape a black hole?', t: 'Does information escape a black hole?', s: 'Open',
+    { id: 'information-paradox', k: 'op', c: 9.7, r: 21, l: 'Does information|escape a black hole?', t: 'Does information escape a black hole?', s: 'Open',
       x: R`A black hole is warm, so it radiates and shrinks. If the radiation were exactly thermal, a black hole that evaporates would turn a pure state into a mixed one. That is against A4, which says change can be undone. Calculations since 2019 show how the entropy of the radiation can come back down, as reversible change requires. How the information gets out in a universe like ours is not settled.`,
       d: ['black-hole-temperature', 'quarter-area'] },
 
-    { id: 'our-universe', k: 'op', c: 15.6, r: 21, l: 'Holography for a|universe like ours', t: 'Holography for a universe like ours', s: 'Open',
-      x: R`Our universe expands faster and faster, so it has a horizon of its own, and by H that horizon holds about \(10^{122}\) bits. The best understood holographic theory needs the opposite curvature and a boundary at infinity. No one knows what the holographic description of an expanding universe is, or where it would live.`,
+    { id: 'our-universe', k: 'op', c: 15.6, r: 23, l: 'Holography for a|universe like ours', t: 'Holography for a universe like ours', s: 'Open',
+      x: R`Does the conditional area bound apply to a cosmological horizon? If so, its radius sets a limit on the information an observer can access. The best understood holographic theory needs the opposite curvature and a boundary at infinity. No one knows what the holographic description of an expanding universe is, or where it would live.`,
       d: ['holographic-theory', 'bits'] },
 
     { id: 'vacuum-energy', k: 'op', c: 6.1, r: 21, l: 'Why empty space|weighs so little', t: 'Why empty space weighs so little', s: 'Open',
@@ -206,7 +252,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'given-compact', name: 'reversible_bounded', say: 'One constant bounds every reversible straight-line map of a closed bounded state set.' },
-  { id: 'given-compact', name: 'reversible_closed', say: 'A limit of reversible straight-line maps is again one.' },
-  { id: 'given-compact', name: 'symmetry_compactSpace', say: 'The reversible changes form a compact group.' }
+  { id: 'rotations', name: 'invariant_inner_of_symmetries', say: 'The compact family of reversible changes supplies the averaged dot product.' },
+  { id: 'one-sphere', name: 'sphere_from_rotations', say: 'States one rotation can carry into each other lie on one sphere.' },
+  { id: 'massless', name: 'little_group_of_light_ray', say: 'The symmetries of a light ray are one rotation and two shifts.' },
+  { id: 'smallest-length', name: 'uncertain_probe_horizon', say: 'A canonical pair sets the momentum that enters the smallest length.' },
+  { id: 'ads', name: 'ads_einstein_conserved', say: 'The anti-de Sitter Einstein tensor has zero divergence.' }
 ];
