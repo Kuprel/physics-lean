@@ -9,17 +9,17 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
 ## Resume here
 
 - The root imports 49 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,773
+  cited, and the module is not named on a box. The map index counts 1,812
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `schrodingerResidual_sum` and
-  `slow_packet_obeys_schrodinger` as the latest proofs.
+  mission. The side panel lists `mem_qubitShared_iff`, `bloch_matching` and
+  `matchingState_posSemidef_iff` as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the two-qubit witness, then the one-dimensional ball, then the
-  exchange sign. Continue down the unproved list.
+- RESUME with the one-dimensional ball, then the exchange sign. Continue down
+  the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
@@ -88,6 +88,13 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
 - [x] `slow_packet_obeys_schrodinger` bounds the Schrödinger residual of a finite
   sum of slow plane waves by the sum of the single-wave errors.
 
+## The three-dimensional bit
+
+- [x] `mem_qubitShared_iff` identifies `qubitShared` with the usual family of
+  two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
+  `00` and `11`. It is a state exactly when `s^2 + a^2 + b^2 ≤ 1`, and its
+  ball coordinates are `shape s (reflectionOf (a, b))`.
+
 ## Verification and handoff
 
 1. From `lean/` run `lake build` then `lake env lean Audit.lean`. Until an
@@ -121,9 +128,6 @@ For an assumption, try to prove it from the axioms. If that proof will not
 close, state it as an axiom and change the box. For a cited box, prove it
 and move the box to checked.
 
-- [ ] `ThreeDimensions.qubitShared_satisfies_hypotheses` shows that the shared
-  bit written in ball coordinates meets the hypotheses of the three-dimensional
-  link. Prove that this witness is the usual family of two-qubit states.
 - [ ] `ThreeDimensions.bit_has_three_dimensions` excludes a one-dimensional ball
   by the hypothesis `2 ≤ n + 1`. Derive that hypothesis from
   `Reversible.classical_bit_cannot_flip_smoothly`.

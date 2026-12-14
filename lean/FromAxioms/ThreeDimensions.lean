@@ -1,5 +1,6 @@
 import Mathlib
 import FromAxioms.Counting
+import FromAxioms.Qubit
 
 /-!
 # Why the ball of a bit has three dimensions
@@ -23,7 +24,8 @@ The proof has an algebraic heart, `invariant_subspace_is_everything`. In dimensi
 and above, a set of tables that is closed under rotations on both sides is either empty of
 content or holds every table. A shared bit would need a set of tables of dimension `n`
 inside a space of dimension `n * n`, and for `n ≥ 3` there is no such set. For `n = 2`
-there is one, and it is the one the qubit uses.
+there is one, and it is the one the qubit uses. `mem_qubitShared_iff` identifies that
+witness with the states of two qubits on the span of `00` and `11`.
 -/
 
 namespace FromAxioms.ThreeDimensions
@@ -894,10 +896,9 @@ theorem reflections_invariant :
 
 With `n = 2` the three assumptions hold together, so the theorem is not empty and its
 bound cannot be improved. The example is the shared bit of two qubits. A state of two
-qubits on the span of 00 and 11 is a point `(s, a, b)` of a unit ball. Its two bits sit at
-height `s`, and its table across the pole is `[[a, b], [b, -a]]`. That dictionary between
-such states and such triples is standard. It is used here as the definition of the
-example and is not derived from Step 4. -/
+qubits on the span of `00` and `11` is a point `(s, a, b)` of a unit ball. Its two bits
+sit at height `s`, and its table across the pole is `[[a, b], [b, -a]]`. The last section
+derives this dictionary from the qubit matrix of Step 4. -/
 
 /-- An inequality between real numbers. It says that a point `(s, p, q)` of the unit ball
 gives no negative probability to any pair of measurements. -/
@@ -1080,5 +1081,343 @@ theorem qubitShared_satisfies_hypotheses :
         turn R S ω ∈ qubitShared) ∧
     Module.finrank ℝ (vectorSpan ℝ (sharedBit qubitShared)) = 2 + 1 :=
   ⟨qubitShared_weight_nonneg, qubitShared_turn, finrank_qubitShared⟩
+
+/-! ## The witness is the usual two-qubit family
+
+A state of two qubits that reads only `00` or `11` is one qubit matrix, placed on that
+span. The two bits sit at one height on the pole, and the table across the pole is
+`[[a, b], [b, -a]]`. Those are the coordinates of `qubitShared`. -/
+
+open scoped Kronecker ComplexOrder
+
+noncomputable section
+
+/-- A matrix of one bit, placed on the span of `00` and `11`. The outcomes `01` and `10`
+stay empty. -/
+def onMatching (M : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
+  fun p q => if p.1 = p.2 ∧ q.1 = q.2 then M p.1 q.1 else 0
+
+/-- The qubit matrix of Step 4, placed on the span of `00` and `11`. -/
+def matchingState (a b s : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
+  onMatching (Qubit.ρ a b s)
+
+/-- The three Pauli matrices. The pole is `σz`. Across the pole, `0` is `σx` and `1` is
+`σy`. -/
+def pauli : Coord 2 → Matrix (Fin 2) (Fin 2) ℂ :=
+  Sum.elim (fun _ => Qubit.σz) fun i => if i = 0 then Qubit.σx else Qubit.σy
+
+theorem pauli_pole : pauli (Sum.inl ()) = Qubit.σz := rfl
+
+theorem pauli_zero : pauli (Sum.inr 0) = Qubit.σx := by
+  simp [pauli]
+
+theorem pauli_one : pauli (Sum.inr 1) = Qubit.σy := by
+  simp [pauli, show (1 : Fin 2) ≠ 0 by decide]
+
+/-- `fin_cases` writes `0` as `Fin.mk`, which is not the numeral `0`. -/
+theorem pauli_mk_zero (h : 0 < 2) : pauli (Sum.inr ⟨0, h⟩) = Qubit.σx := by
+  have hk : (⟨0, h⟩ : Fin 2) = 0 := Fin.ext (by simp)
+  simp [pauli, hk]
+
+/-- `fin_cases` writes `1` as `Fin.mk`, which is not the numeral `1`. -/
+theorem pauli_mk_one (h : 1 < 2) : pauli (Sum.inr ⟨1, h⟩) = Qubit.σy := by
+  simp [pauli]
+
+private lemma fin_zero_ne_one : (0 : Fin 2) ≠ 1 := by decide
+
+private lemma fin_one_ne_zero : (1 : Fin 2) ≠ 0 := by decide
+
+/-- The average of `A` on the first bit and `B` on the second. -/
+def expect (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)
+    (A B : Matrix (Fin 2) (Fin 2) ℂ) : ℂ :=
+  (ρ * (A ⊗ₖ B)).trace
+
+/-- The state of the first bit, read from the three Pauli averages. -/
+def blochLeft (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Coord 2 → ℝ :=
+  fun i => (expect ρ (pauli i) 1).re
+
+/-- The state of the second bit, read from the three Pauli averages. -/
+def blochRight (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Coord 2 → ℝ :=
+  fun j => (expect ρ 1 (pauli j)).re
+
+/-- The table of correlations, one entry for each pair of Pauli matrices. -/
+def blochCorr (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :
+    Matrix (Coord 2) (Coord 2) ℝ :=
+  fun i j => (expect ρ (pauli i) (pauli j)).re
+
+/-- The ball coordinates of a two-qubit state: two Bloch vectors and their correlations. -/
+def blochPair (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Pair 2 :=
+  (blochLeft ρ, blochRight ρ, blochCorr ρ)
+
+theorem trace_onMatching (M A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    ((onMatching M) * (A ⊗ₖ B)).trace =
+      M 0 0 * (A 0 0 * B 0 0) + M 0 1 * (A 1 0 * B 1 0) +
+        M 1 0 * (A 0 1 * B 0 1) + M 1 1 * (A 1 1 * B 1 1) := by
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two, onMatching, Matrix.kronecker_apply, fin_zero_ne_one, fin_one_ne_zero,
+    eq_self, and_true, and_false, if_true, if_false]
+  ring
+
+private lemma expect_corners (a b s : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    expect (matchingState a b s) A B =
+      Qubit.ρ a b s 0 0 * (A 0 0 * B 0 0) +
+        Qubit.ρ a b s 0 1 * (A 1 0 * B 1 0) +
+        Qubit.ρ a b s 1 0 * (A 0 1 * B 0 1) +
+        Qubit.ρ a b s 1 1 * (A 1 1 * B 1 1) := by
+  simpa [expect, matchingState] using trace_onMatching (Qubit.ρ a b s) A B
+
+private lemma expect_zI (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σz (1 : Matrix (Fin 2) (Fin 2) ℂ) = (s : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σz]
+  ring
+
+private lemma expect_xI (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σx (1 : Matrix (Fin 2) (Fin 2) ℂ) = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σx]
+
+private lemma expect_yI (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σy (1 : Matrix (Fin 2) (Fin 2) ℂ) = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σy]
+
+private lemma expect_Iz (a b s : ℝ) :
+    expect (matchingState a b s) (1 : Matrix (Fin 2) (Fin 2) ℂ) Qubit.σz = (s : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σz]
+  ring
+
+private lemma expect_Ix (a b s : ℝ) :
+    expect (matchingState a b s) (1 : Matrix (Fin 2) (Fin 2) ℂ) Qubit.σx = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σx]
+
+private lemma expect_Iy (a b s : ℝ) :
+    expect (matchingState a b s) (1 : Matrix (Fin 2) (Fin 2) ℂ) Qubit.σy = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σy]
+
+private lemma expect_zz (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σz Qubit.σz = 1 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σz]
+  ring
+
+private lemma expect_zx (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σz Qubit.σx = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σz, Qubit.σx]
+
+private lemma expect_zy (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σz Qubit.σy = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σz, Qubit.σy]
+
+private lemma expect_xz (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σx Qubit.σz = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σx, Qubit.σz]
+
+private lemma expect_yz (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σy Qubit.σz = 0 := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σy, Qubit.σz]
+
+private lemma expect_xx (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σx Qubit.σx = (a : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σx]
+  ring
+
+private lemma two_I_cancel (a b : ℝ) :
+    (↑a - ↑b * Complex.I) / 2 * Complex.I +
+        -((↑a + ↑b * Complex.I) / 2 * Complex.I) = (b : ℂ) := by
+  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  calc
+    (↑a - ↑b * Complex.I) / 2 * Complex.I +
+        -((↑a + ↑b * Complex.I) / 2 * Complex.I)
+      = ((↑a - ↑b * Complex.I) - (↑a + ↑b * Complex.I)) * Complex.I / 2 := by ring
+    _ = (-(2 * ↑b * Complex.I)) * Complex.I / 2 := by ring
+    _ = -(↑b * (Complex.I * Complex.I)) := by ring
+    _ = (b : ℂ) := by rw [hI]; ring
+
+private lemma expect_xy (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σx Qubit.σy = (b : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σx, Qubit.σy]
+  exact two_I_cancel a b
+
+private lemma expect_yx (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σy Qubit.σx = (b : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σy, Qubit.σx]
+  exact two_I_cancel a b
+
+private lemma expect_yy (a b s : ℝ) :
+    expect (matchingState a b s) Qubit.σy Qubit.σy = (-a : ℂ) := by
+  rw [expect_corners, Qubit.ρ_eq]
+  simp [Qubit.σy]
+  ring
+
+theorem onMatching_conjTranspose (M : Matrix (Fin 2) (Fin 2) ℂ) :
+    (onMatching M)ᴴ = onMatching (Mᴴ) := by
+  ext p q
+  by_cases hp : p.1 = p.2 <;> by_cases hq : q.1 = q.2 <;>
+    simp [Matrix.conjTranspose_apply, onMatching, hp, hq]
+
+theorem onMatching_isHermitian {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : M.IsHermitian) :
+    (onMatching M).IsHermitian := by
+  rw [Matrix.IsHermitian, onMatching_conjTranspose, hM]
+
+theorem onMatching_trace (M : Matrix (Fin 2) (Fin 2) ℂ) :
+    (onMatching M).trace = M.trace := by
+  simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+    onMatching, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, if_true,
+    if_false]
+  ring
+
+theorem onMatching_mulVec (M : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 × Fin 2 → ℂ)
+    (p : Fin 2 × Fin 2) :
+    (onMatching M *ᵥ v) p =
+      if p.1 = p.2 then (M *ᵥ fun i => v (i, i)) p.1 else 0 := by
+  simp only [Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, onMatching]
+  by_cases hp : p.1 = p.2
+  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, if_true,
+      if_false, zero_mul, add_zero, zero_add]
+  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, false_and, and_false, if_false, zero_mul,
+      add_zero]
+
+theorem onMatching_quad (M : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 × Fin 2 → ℂ) :
+    star v ⬝ᵥ (onMatching M *ᵥ v) =
+      star (fun i : Fin 2 => v (i, i)) ⬝ᵥ (M *ᵥ fun i => v (i, i)) := by
+  simp only [dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, onMatching_mulVec,
+    fin_zero_ne_one, fin_one_ne_zero, eq_self, if_true, if_false, Pi.star_apply]
+  ring
+
+/-- Placing a matrix on the span of `00` and `11` keeps positive semidefiniteness, and
+nothing else. -/
+theorem onMatching_posSemidef_iff (M : Matrix (Fin 2) (Fin 2) ℂ) :
+    (onMatching M).PosSemidef ↔ M.PosSemidef := by
+  constructor
+  · intro h
+    have hM : M = (onMatching M).submatrix (fun i : Fin 2 => (i, i)) (fun i => (i, i)) := by
+      ext i j
+      simp [Matrix.submatrix_apply, onMatching]
+    rw [hM]
+    exact h.submatrix _
+  · intro h
+    refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+      (onMatching_isHermitian h.isHermitian) fun v => ?_
+    rw [onMatching_quad]
+    exact h.dotProduct_mulVec_nonneg _
+
+/-- **The embedded matrix is Hermitian.** It is the first condition on a density matrix. -/
+theorem matchingState_isHermitian (a b s : ℝ) : (matchingState a b s).IsHermitian :=
+  onMatching_isHermitian (Qubit.ρ_isHermitian a b s)
+
+/-- **The embedded matrix has trace one.** The chances of the four outcomes add to one. -/
+theorem matchingState_trace (a b s : ℝ) : (matchingState a b s).trace = 1 := by
+  unfold matchingState
+  rw [onMatching_trace, Qubit.ρ_trace]
+
+/-- **The embedded matrix is a state exactly on the unit ball.** This is Step 4, read on
+the span of `00` and `11`. -/
+theorem matchingState_posSemidef_iff (a b s : ℝ) :
+    (matchingState a b s).PosSemidef ↔ s ^ 2 + a ^ 2 + b ^ 2 ≤ 1 := by
+  rw [matchingState, onMatching_posSemidef_iff, Qubit.ρ_posSemidef_iff]
+  constructor <;> intro h <;> linarith
+
+theorem blochLeft_matching (a b s : ℝ) :
+    blochLeft (matchingState a b s) = s • pole 2 := by
+  funext i
+  cases i with
+  | inl u =>
+    cases u
+    rw [blochLeft, pauli_pole, expect_zI]
+    simp [Pi.smul_apply, pole, Sum.elim_inl, smul_eq_mul]
+  | inr k =>
+    fin_cases k
+    · rw [blochLeft, pauli_mk_zero, expect_xI]
+      simp [Pi.smul_apply, pole, Sum.elim_inr, smul_eq_mul, mul_zero]
+    · rw [blochLeft, pauli_mk_one, expect_yI]
+      simp [Pi.smul_apply, pole, Sum.elim_inr, smul_eq_mul, mul_zero]
+
+theorem blochRight_matching (a b s : ℝ) :
+    blochRight (matchingState a b s) = s • pole 2 := by
+  funext j
+  cases j with
+  | inl u =>
+    cases u
+    rw [blochRight, pauli_pole, expect_Iz]
+    simp [Pi.smul_apply, pole, Sum.elim_inl, smul_eq_mul]
+  | inr k =>
+    fin_cases k
+    · rw [blochRight, pauli_mk_zero, expect_Ix]
+      simp [Pi.smul_apply, pole, Sum.elim_inr, smul_eq_mul, mul_zero]
+    · rw [blochRight, pauli_mk_one, expect_Iy]
+      simp [Pi.smul_apply, pole, Sum.elim_inr, smul_eq_mul, mul_zero]
+
+theorem blochCorr_matching (a b s : ℝ) :
+    blochCorr (matchingState a b s) =
+      Matrix.fromBlocks (1 : Matrix Unit Unit ℝ) 0 0 (reflectionOf (a, b)) := by
+  ext i j
+  cases i with
+  | inl u =>
+    cases u
+    cases j with
+    | inl v =>
+      cases v
+      rw [blochCorr, pauli_pole, expect_zz]
+      simp [Matrix.fromBlocks_apply₁₁, Matrix.one_apply_eq, Complex.one_re]
+    | inr l =>
+      fin_cases l
+      · rw [blochCorr, pauli_pole, pauli_mk_zero, expect_zx]
+        simp [Matrix.fromBlocks_apply₁₂, Complex.zero_re]
+      · rw [blochCorr, pauli_pole, pauli_mk_one, expect_zy]
+        simp [Matrix.fromBlocks_apply₁₂, Complex.zero_re]
+  | inr k =>
+    cases j with
+    | inl v =>
+      cases v
+      fin_cases k
+      · rw [blochCorr, pauli_mk_zero, pauli_pole, expect_xz]
+        simp [Matrix.fromBlocks_apply₂₁, Complex.zero_re]
+      · rw [blochCorr, pauli_mk_one, pauli_pole, expect_yz]
+        simp [Matrix.fromBlocks_apply₂₁, Complex.zero_re]
+    | inr l =>
+      fin_cases k <;> fin_cases l
+      · rw [blochCorr, pauli_mk_zero, expect_xx]
+        simp [Matrix.fromBlocks_apply₂₂, reflectionOf_apply, Complex.ofReal_re]
+      · rw [blochCorr, pauli_mk_zero, pauli_mk_one, expect_xy]
+        simp [Matrix.fromBlocks_apply₂₂, reflectionOf_apply, Complex.ofReal_re]
+      · rw [blochCorr, pauli_mk_one, pauli_mk_zero, expect_yx]
+        simp [Matrix.fromBlocks_apply₂₂, reflectionOf_apply, Complex.ofReal_re]
+      · rw [blochCorr, pauli_mk_one, expect_yy]
+        simp [Matrix.fromBlocks_apply₂₂, reflectionOf_apply, Complex.ofReal_re]
+
+/-- **The dictionary.** The ball coordinates of the embedded qubit are height `s` on both
+bits and the table `[[a, b], [b, -a]]` across the pole. -/
+theorem bloch_matching (a b s : ℝ) :
+    blochPair (matchingState a b s) = shape s (reflectionOf (a, b)) := by
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · exact blochLeft_matching a b s
+  · exact blochRight_matching a b s
+  · exact blochCorr_matching a b s
+
+/-- **The witness is the usual family of two-qubit states.** A triple lies in `qubitShared`
+exactly when it is the ball data of the qubit matrix of Step 4 placed on the span of `00`
+and `11`, for a point of the unit ball. -/
+theorem mem_qubitShared_iff (ω : Pair 2) :
+    ω ∈ qubitShared ↔ ∃ a b s : ℝ, s ^ 2 + a ^ 2 + b ^ 2 ≤ 1 ∧
+      ω = blochPair (matchingState a b s) := by
+  constructor
+  · rintro ⟨s, p, hball, rfl⟩
+    exact ⟨p.1, p.2, s, hball, (bloch_matching p.1 p.2 s).symm⟩
+  · rintro ⟨a, b, s, hball, rfl⟩
+    exact ⟨s, (a, b), hball, bloch_matching a b s⟩
+
+end
 
 end FromAxioms.ThreeDimensions

@@ -206,6 +206,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'wave-equation', name: 'schrodingerResidual_sum', say: 'The Schrödinger residual of a finite sum is the sum of the residuals.' },
-  { id: 'wave-equation', name: 'slow_packet_obeys_schrodinger', say: 'A finite sum of slow waves obeys Schrödinger up to the sum of the errors.' }
+  { id: 'link-needs-three', name: 'mem_qubitShared_iff', say: 'The shared bit is the usual family of two-qubit states.' },
+  { id: 'link-needs-three', name: 'bloch_matching', say: 'The embedded qubit has height s on both bits and the table [[a, b], [b, -a]].' },
+  { id: 'link-needs-three', name: 'matchingState_posSemidef_iff', say: 'The embedded matrix is a state exactly on the unit ball.' }
 ];
