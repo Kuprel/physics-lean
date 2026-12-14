@@ -19,6 +19,7 @@ ORDER = [
     ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
     ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),
     ('Capacity', '4, 5 · Capacity', 'FromAxioms/Capacity.lean'),
+    ('Shannon', '4 · Shannon', 'FromAxioms/Shannon.lean'),
     ('Bell', '5 · Bell', 'FromAxioms/Bell.lean'),
     ('Locc', '5 · Locc', 'FromAxioms/Locc.lean'),
     ('Universal', '4, 5 · Universal', 'FromAxioms/Universal.lean'),
