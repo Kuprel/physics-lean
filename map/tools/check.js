@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..');
 const ctx = { window: {} }; ctx.globalThis = ctx; vm.createContext(ctx);
-for (const f of ['data-1.js', 'data-2.js', 'data-3.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
+for (const f of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 const Layout = require(path.join(dir, 'layout.js'));
 const nodes = ctx.window.MAP_NODES;
 const decls = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));

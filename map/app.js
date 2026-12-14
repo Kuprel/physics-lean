@@ -48,7 +48,7 @@
 
   const at = (c, r) => [G.MX + c * G.COLW + G.NODEW / 2, L.rowTop(r) + G.NODEH / 2];
   [['Quantum theory', 1.7, 4.45], ['Space and time', 11.7, 6.2], ['Particles and forces', 2.05, 10.5],
-    ['Gravity', 13.0, 15.5], ['Open problems', 8.2, 19.0]].forEach(t => {
+    ['Gravity', 13.0, 16.5], ['Open problems', 8.2, 20.0]].forEach(t => {
     const p = at(t[1], t[2]);
     gReg.appendChild(el('text', { class: 'region', x: p[0], y: p[1] + 26 }, t[0]));
   });

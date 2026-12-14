@@ -2,7 +2,7 @@
 // usage: node tools/audit.js data-1.js [maxChars]
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const w = {}; const ctx = vm.createContext({ window: w, String });
-for (const f of ['data-1.js', 'data-2.js', 'data-3.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ctx);
+for (const f of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ctx);
 const decls = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const which = process.argv[2], MAX = +(process.argv[3] || 520);
 const only = new Set((fs.readFileSync(path.join(__dirname, '..', which), 'utf8').match(/id: '([^']+)'/g) || []).map(s => s.slice(5, -1)));
