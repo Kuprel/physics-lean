@@ -72,7 +72,7 @@
     <li><a href="#step-10"><span class="n">10</span>The charges are forced</a></li>
     <li><a href="#step-11"><span class="n">11</span>One formula</a></li>
     <li><a href="#edge">The edge</a></li>
-    <li><a href="#beyond">A tenth axiom</a></li>
+    <li><a href="#beyond">Where does the bound apply?</a></li>
     <li><a href="#ledger">The ledger</a></li>
     <li><a href="#checked">Checked by machine</a></li>
     <li><a href="#sources">Sources</a></li>
@@ -970,19 +970,30 @@
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ S_{\text{BH}} \;=\; \frac{k_B\,A}{4\,\ell_P^{2}}, \qquad T_{\text{H}} \;=\; \frac{\hbar\,c^{3}}{8\pi\,G\,M\,k_B} \]</div>
   </div>
-  <p>A black hole is also the fullest a region can get: add anything more and the horizon grows. So no region can hold more information than a black hole of the same size. <span class="status open">conjecture, well supported</span></p>
+  <h3 id="area-count">From entropy to a number of levels</h3>
+  <p>Suppose one measurement can tell \(W\) preparations apart with certainty. Pick one at random, giving them equal chances. The record of the answer has entropy exactly \(k_B\log W\). Equal chances matter here. Even a device with a million possible messages produces no uncertainty if it always sends the same one.</p>
+  <p>How could the area of a surface limit that record? Here are two ways to prove a bound. Both use extra physical assumptions. In the following argument take \(c=k_B=1\), so \(\ell_P^2=G\hbar\).</p>
+  <ol class="moves">
+    <li><h4>Follow the record through a sheet of light</h4>
+      <p>Start a family of light rays just outside the matter. Initially they are parallel or drawing together, and no entropy is flowing through them. Those two facts give the starting inequality for the <a href="../#entropy-bound">light-sheet bound</a>. With the ray equations and a local limit on how fast the entropy flux can grow, the entropy crossing the sheet is at most the area lost divided by \(4G\hbar\). This bounds the record if all its entropy crosses the sheet.</p></li>
+    <li><h4>Follow the heat as a black hole grows</h4>
+      <p>Suppose the hole can absorb the entropy of the record without its horizon growing past area \(A\). Let \(s(m)\) be the net entropy lost outside when the mass reaches \(m\). Assume the local heat cost \(T(m)\,s'(m)\le 1\). Using the Schwarzschild temperature \(T(m)=\hbar/(8\pi Gm)\) for positive masses and continuity down to zero gives</p>
+      <div class="say-math">\[ s(M)-s(0)\le\int_0^M \frac{8\pi Gm}{\hbar}\,dm = \frac{4\pi G M^2}{\hbar}=\frac{A_{\rm horizon}}{4G\hbar}. \]</div>
+      <p>Extending the temperature law down to arbitrarily small masses is an idealization. The argument never assumes an area law for entropy.</p></li>
+  </ol>
   <div class="say">
     <span class="say-k">In words</span>
-    <p>The number of levels of anything inside a closed surface is limited by the area of the surface, and the volume inside does not enter.</p>
+    <p><b><a href="../#H">H. Area-limited information.</a></b> If either argument applies to every readable message count in a region, there is a largest count \(N\). The area bounds it. <span class="status shown">shown here</span></p>
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ \ln N \;\le\; \frac{A}{4\,\ell_P^{2}} \]</div>
   </div>
-  <p>Compare this with A1. Part one assumed that a bit needs finitely many numbers. Gravity adds that every bounded region is a finite-level system, and it supplies the number of levels. This is the holographic bound of Gerard 't Hooft, Leonard Susskind and Raphael Bousso.</p>
+  <p><b>When is the limit reached?</b> Suppose the transfer is reversible, the horizon reaches area \(A\), and an ensemble of distinguishable horizon states accounts for all that entropy. The heat calculation then gives equality. Since \(W\) outcomes carry at most \(\log W\) units of entropy, the count must reach the bound and those states must have equal chances. <a href="../#saturation">Lean checks this implication</a>. Whether physical horizons supply such an ensemble is a separate question.</p>
+  <p>A number of levels is an integer. If the exponential is \(100.5\), at most 100 levels fit. The same gap occurs at arbitrarily large counts if mass varies continuously. The heat law and capture together allow any positive integer up to the rounded-down limit in an abstract model. For the largest such integer \(N\), rounding costs less than \(1/N\) units of entropy. The physical count could be smaller.</p>
 
   <figure class="fig" id="fig-holo">
     <div class="fig-head">
       <h3>How much can a region hold?</h3>
-      <p>Choose the radius of a sphere and read off the most information that could ever fit inside it.</p>
+      <p>Choose a sphere and compare the proposed area limit with one bit per cell of volume.</p>
     </div>
     <div class="btn-row" role="group" aria-label="Jump to a radius"><span class="lbl">Jump to</span>
       <button class="btn" type="button" data-radius="8.4e-16">Proton</button>
@@ -997,7 +1008,7 @@
     </div>
     <dl class="kv">
       <dt>Surface area</dt><dd id="holo-area"></dd>
-      <dt>Most information it can hold, by the area bound</dt><dd id="holo-bits"></dd>
+      <dt>Bit limit if the area bound applies</dt><dd id="holo-bits"></dd>
       <dt>Naive guess: one bit for every Planck-sized cell of volume</dt><dd id="holo-vol"></dd>
       <dt>Mass of the black hole that exactly fills it</dt><dd id="holo-mass"></dd>
     </dl>
@@ -1005,7 +1016,7 @@
     <figcaption>The bound in bits is A / (4 ℓ<sub>P</sub>² ln 2). For comparison, a one-terabyte drive stores about 8 × 10<sup>12</sup> bits.</figcaption>
   </figure>
 
-  <p>Now set this beside Step 8. Fields have separate measurements at every point, so the information they can hold grows with volume. The figure shows how badly that overshoots. Taken literally down to the smallest scales, S2 claims far more independent parts than gravity allows.</p>
+  <p>Double a sphere's radius. Its volume grows eightfold and its area fourfold. If a fixed density of bits can be read jointly in arbitrarily large balls, eventually their number exceeds the area limit. <a href="../#bits">Lean checks that conflict</a>. S2 restricts how signals travel. Whether a single experiment can collect all those bits is a further question.</p>
 
   <h3>The order of events can blur</h3>
   <p>Put a mass in a superposition of two places. By Step 9 each position bends the geometry in its own way, so the geometry is in a superposition too. Geometry sets the light cones, and light cones decide which events can influence which. So the order of cause and effect can itself be uncertain.</p>
@@ -1013,27 +1024,23 @@
   <p>Frameworks of that kind exist, among them Hardy's own and the process matrices of Ognyan Oreshkov, Fabio Costa and Časlav Brukner. Superposed orders of operations have even been built with photons in the lab, with no gravity involved. Nobody has yet shown that one of these frameworks reduces to the one formula at long distances. <span class="status open">open</span></p>
 </section>
 
-<!-- ================= A TENTH AXIOM ================= -->
+<!-- ================= BEYOND THE EDGE ================= -->
 <section id="beyond">
   <p class="eyebrow">Beyond the edge</p>
-  <h2>A tenth axiom</h2>
-  <p>A tenth axiom would have to deal with all three problems together. The most developed idea takes the second one, the area bound, and promotes it from a result to a principle.</p>
-  <ol class="axioms wide">
-    <li><span class="ax-id">H</span>
-      <div class="ax-main"><h4>Area-limited information <span class="status open">conjecture</span></h4><p>Everything inside a closed surface of area \(A\) is a single system with at most \(e^{A/4\ell_P^{2}}\) levels, and horizons reach that limit.</p></div>
-      <p class="ax-read">This is A1 with a number attached. Part one said that every system has finitely many levels. H says how many.</p></li>
-  </ol>
+  <h2>Where does the bound apply?</h2>
+  <p>The argument starts from nine axioms. A1 limits the data needed to describe one bit. S4 says that all energy gravitates. To derive <a href="#area-count">H</a> from those axioms, we still need to connect the number of readable messages to the energy, geometry and causal history of the region. <span class="status open">open</span></p>
+  <p>A closed surface alone is insufficient. In a large, nearly uniform universe, entropy in a spatial ball can grow with its volume. A light sheet from the boundary may reach only part of that matter. <a href="https://arxiv.org/pdf/hep-th/0203101#page=16">Bousso gives examples</a> where the spatial entropy bound fails. A proof about an observer's records must say which records the observer can collect.</p>
 
-  <h3>What it buys: gravity, a second time</h3>
-  <p>In 1995 Ted Jacobson showed that H comes close to implying gravity by itself. He took three ingredients. <span class="status cited">cited result</span></p>
+  <h3>A second route to gravity</h3>
+  <p>In 1995 Ted Jacobson related Einstein's equation to the thermodynamics of small horizon patches. His argument uses three physical inputs. <span class="status cited">cited result</span></p>
   <ol class="moves">
     <li><h4>Horizons are warm</h4>
       <p>An accelerating observer has a horizon, a surface that light from behind can never cross to reach them. Such an observer sees empty space as warm, with a temperature proportional to the acceleration \(a\): \(T = \hbar a / (2\pi c\,k_B)\). This is the Unruh effect, and it is a theorem about the quantum fields of Step 8.</p>
       <p>What connects time to temperature? In a finite <a href="../#gibbs">Gibbs state</a>, each energy level \(E_i\) has weight proportional to \(\exp[-E_i/(k_B T)]\). In a correlation of two observables, shifting one time back by \(i\hbar/(k_B T)\) <a href="../#kms">exchanges their order</a>. For the accelerated observer’s field correlation, exchanging the order merely reverses the time difference. The function is even, so the shift brings us back to the same value.</p></li>
     <li><h4>Horizons hide information by area</h4>
-      <p>Every small patch of such a horizon hides information in proportion to its area: \(S = k_B A / (4\ell_P^{2})\). This is H.</p></li>
+      <p>Assign each small horizon patch entropy \(S = k_B A / (4\ell_P^{2})\). This local entropy law is an input here. A bound on the number of messages alone would only give an inequality.</p></li>
     <li><h4>Energy crossing a horizon is heat</h4>
-      <p>Heat obeys the oldest rule of thermodynamics: \(\delta Q = T\,\delta S\).</p></li>
+      <p>Assume the exchange is reversible, so \(\delta Q = T\,\delta S\).</p></li>
   </ol>
   <p>Demand all three for every horizon patch through every point of spacetime. Energy flowing across a patch must then change its area by a definite amount, which means matter must focus light rays by a definite amount. That focusing rule is Einstein's equation.</p>
   <div class="say">
@@ -1046,17 +1053,14 @@
   <div class="aside">
     <p><b>The step in the middle.</b> The heat is the energy flux through the patch, \(\delta Q = \int T_{\mu\nu}\,\chi^{\mu}\,d\Sigma^{\nu}\). The area change comes from the Raychaudhuri equation, which says how a bundle of light rays focuses when it passes through curvature: \(\delta A = -\int \lambda\,R_{\mu\nu}k^{\mu}k^{\nu}\,d\lambda\,dA\). Matching the two for every light-ray direction \(k^{\mu}\) forces \(R_{\mu\nu} + f\,g_{\mu\nu}\) to be proportional to \(T_{\mu\nu}\), and conservation of energy fixes \(f\) up to the constant \(\Lambda\).</p>
   </div>
-  <p>Step 9 reached Einstein's equation by following a carrier. This route never mentions one. It uses quantum fields in flat spacetime, the area rule and thermodynamics. Two derivations that share nothing but their answer are the best evidence available that the combined structure is rigid. In the second picture gravity is not one more force on the menu. It is what the information limit looks like from far away.</p>
+  <p>Step 9 approached Einstein's equation through a force carrier. Jacobson instead assumes an entropy density and reversible heat flow on each local horizon. Using the light-sheet proof of H to justify that assumption would be circular. That proof already uses Einstein's equation.</p>
 
-  <h3>What else it buys</h3>
+  <h3>Which states carry the information?</h3>
   <ul class="plain">
-    <li><b>A number for A1.</b> Every bounded region gets a definite count of levels. The expansion of our universe is speeding up, which gives every observer a horizon about \(1.7\times10^{26}\) m away. H then says that everything one observer can ever see is a single quantum system of about \(5\times10^{122}\) qubits. That is large, and it is finite. <span class="status open">conjecture</span></li>
-    <li><b>A worked example.</b> In 1997 Juan Maldacena proposed a universe on paper in which this is exactly what happens. A theory with gravity in a certain curved space would be the same theory, in other variables, as an ordinary quantum system with no gravity that lives on the boundary of that space. It would obey Part one, and its gravity would obey H. The curvature of that space has the opposite sign to our universe's. Proving this case, and finding the matching description for a universe like ours, is the rest of the mission. <span class="status open">conjecture, heavily checked</span></li>
+    <li><b>Our universe.</b> For a horizon of radius \(1.7\times10^{26}\) m the area formula gives about \(5\times10^{122}\) bits. Applying the bound to everything an observer can see, and showing that the horizon attains it, remain open. <span class="status open">open</span></li>
+    <li><b>A theory on the boundary.</b> In 1997 Juan Maldacena proposed that gravity in anti-de Sitter space is equivalent to a quantum theory on its boundary. Such a correspondence could identify the states that account for horizon entropy. The curvature has the opposite sign to that of a universe like ours. <span class="status open">conjecture</span></li>
   </ul>
-
-  <h3>What it costs</h3>
-  <p>S2 cannot be exactly true. If information grows with area, the point-by-point measurements of Step 8 cannot all be independent. Locality has to be an approximation that appears at long distances, and space itself may be one as well. Nobody yet knows the exact statement that should replace S2, or how to combine it with an order of events that can blur.</p>
-  <p>And H does not finish the second job. It counts the levels without saying what they are. String theory, loop quantum gravity and causal sets are different proposals for that, and none has experimental support yet. H is also silent about the cast and about the numbers in the one formula.</p>
+  <p>A bound on the number of states leaves their identity and their dynamics undetermined. We also need to explain how the locality of Step 8 emerges at large distances if measurements at very short distances cease to be independent.</p>
 </section>
 
 <!-- ================= THE LEDGER ================= -->
@@ -1096,6 +1100,7 @@
         <li>Dark matter. Astronomers find about five times more matter than the cast can supply.</li>
         <li>The size of \(\Lambda\). Estimates of the energy of empty space overshoot the measured value by 55 to 120 powers of ten, depending on where the estimate is cut off.</li>
         <li>Why there is more matter than antimatter.</li>
+        <li>Which regions obey the area bound and when a horizon reaches it.</li>
         <li>What happens at the Planck length, inside black holes and at the beginning of the universe.</li>
         <li>What a measurement is. The question Part one left open is still open.</li>
       </ul>
@@ -1122,7 +1127,7 @@
 
   <h3>So is this a theory of everything?</h3>
   <p>The nine axioms and the cast give a theory of everything measured so far. The known laws were not picked from a catalogue of equally good alternatives. Once the cast is given, they are close to the only laws the axioms allow. The ledger is the list of what that derivation still lacks: a reason for the cast, values for the 28 numbers, and a description of the Planck scale.</p>
-  <p>A finished theory would move the middle column of the ledger into the left one and empty the right one. The work after the formula is to prove the area bound from the arguments already on the page, to prove that quantum gravity in anti-de Sitter space is a quantum theory living on its boundary, and to give the same kind of description to a universe that expands. Those are the remaining theorems. The tenth axiom is the guess they start from.</p>
+  <p>A finished theory would explain the entries in the middle column and resolve the questions on the right. For the area bound, the task is to derive the conditions for at least one of the two proofs from the nine axioms, then explain the physical states behind horizon entropy.</p>
 
   <h3>What this part did not prove</h3>
   <ul class="plain">
@@ -1131,7 +1136,7 @@
     <li>Step 9 reaches Einstein's equation by working outward from flat spacetime. It is silent where no flat starting point exists.</li>
     <li>Step 10 fixes the charges only once the shape of a family is given, and with the caveat about neutrinos.</li>
     <li>Step 11 fixes the form of each term and not its size.</li>
-    <li>H is a conjecture. So is everything said about what lies beyond the Planck length.</li>
+    <li>The area bound is conditional. Its physical scope and the microscopic explanation of horizon saturation remain open.</li>
     <li>The next section repeats the algebra of Steps 6 to 11 in a proof checker. That removes slips of logic. It does not remove any item from this list.</li>
   </ul>
 </section>
@@ -1344,13 +1349,19 @@
     </div>
 
     <div class="proof">
-      <div class="proof-id"><b>The edge</b><span>Where the formula stops, and the tenth axiom</span></div>
+      <div class="proof-id"><b>The edge</b><span>Where the formula stops and how area can bound information</span></div>
       <ul>
         <li>The uncertainty relation that the estimate starts from. For any two measurements \(A\) and \(B\) and any state, the product of their spreads is at least half the size of the average of \(AB-BA\). When \(AB-BA=i\hbar\), that is \(\hbar/2\). No pair of that kind fits into finitely many levels. <span class="refs"><button type="button" class="ref" data-lean="Uncertainty:robertson">robertson</button><button type="button" class="ref" data-lean="Uncertainty:canonical_pair">canonical_pair</button><button type="button" class="ref" data-lean="Uncertainty:spread_sq">spread_sq</button><button type="button" class="ref" data-lean="Uncertainty:no_canonical_pair_of_matrices">no_canonical_pair_of_matrices</button></span></li>
         <li>A probe fine enough to see a distance has its own horizon. The horizon stays inside that distance exactly when the distance is at least \(\sqrt{2G\hbar/c^3}\), which is about \(2.3\times10^{-35}\) m. <span class="refs"><button type="button" class="ref" data-lean="Edge:smallest_length">smallest_length</button><button type="button" class="ref" data-lean="Edge:smallest_length_value">smallest_length_value</button></span></li>
         <li>The quantum blur of a mass and its horizon are equal at one mass only, near 15 micrograms. Lighter things are wider than their horizons. <span class="refs"><button type="button" class="ref" data-lean="Edge:crossing_mass">crossing_mass</button><button type="button" class="ref" data-lean="Edge:crossing_mass_value">crossing_mass_value</button><button type="button" class="ref" data-lean="Edge:blur_wider_for_light_masses">blur_wider_for_light_masses</button></span></li>
         <li>For a black hole, an entropy of one quarter of the area in Planck units fits the law \(dE=T\,dS\), and no other fraction does. A heavier black hole is colder. <span class="refs"><button type="button" class="ref" data-lean="Scales:first_law">first_law</button><button type="button" class="ref" data-lean="Scales:quarter_is_forced">quarter_is_forced</button><button type="button" class="ref" data-lean="Scales:entropy_eq_area_law">entropy_eq_area_law</button><button type="button" class="ref" data-lean="Edge:heavier_is_colder">heavier_is_colder</button></span></li>
-        <li>Counting one cell for each Planck volume overshoots the area bound by a factor that grows with the radius. The horizon of the visible universe allows about \(5\times10^{122}\) bits. <span class="refs"><button type="button" class="ref" data-lean="Edge:volume_count_over_area_bound">volume_count_over_area_bound</button><button type="button" class="ref" data-lean="Edge:universe_qubits">universe_qubits</button></span></li>
+        <li>A perfectly readable record of \(W\) equally likely messages has entropy \(\log W\) in units of \(k_B\). Bounding that entropy for each finite experiment gives a largest readable count. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:perfect_readout">perfect_readout</button><button type="button" class="ref" data-lean="AreaCapacity:record_entropy">record_entropy</button><button type="button" class="ref" data-lean="AreaCapacity:count_of_entropy_le">count_of_entropy_le</button><button type="button" class="ref" data-lean="AreaCapacity:finite_capacity">finite_capacity</button></span></li>
+        <li>If the whole record passes through a light sheet that starts outside the matter and is initially nonexpanding, the area of its first cut bounds the count. The last cut can have zero area. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:final_area_nonneg">final_area_nonneg</button><button type="button" class="ref" data-lean="AreaCapacity:count_from_light_sheet">count_from_light_sheet</button></span></li>
+        <li>A separate proof uses capture by a Schwarzschild hole. Integrating the local heat cost bounds the transferred entropy by a quarter of the horizon area in Planck units. This bounds the capacity of a region that permits such capture. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:entropy_from_cost">entropy_from_cost</button><button type="button" class="ref" data-lean="AreaCapacity:count_from_capture">count_from_capture</button><button type="button" class="ref" data-lean="AreaCapacity:area_capacity">area_capacity</button></span></li>
+        <li>Either route gives a largest readable count \(N\) with \(\log N\le A/(4\ell_P^2)\). This bounds the number of jointly readable bits. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:area_limited_information">area_limited_information</button><button type="button" class="ref" data-lean="AreaCapacity:readable_bits">readable_bits</button></span></li>
+        <li>If a readable ensemble accounts for all the entropy of a reversible transfer at the full area, its probabilities are equal and its count reaches the limit. If it misses at most \(\varepsilon\) units of entropy, the count is at least \(e^{A/(4G\hbar)-\varepsilon}\) in units \(c=k_B=1\). <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:entropy_from_reversibility">entropy_from_reversibility</button><button type="button" class="ref" data-lean="AreaCapacity:horizon_lower_count">horizon_lower_count</button><button type="button" class="ref" data-lean="AreaCapacity:horizon_saturation">horizon_saturation</button></span></li>
+        <li>The largest integer compatible with capture and the heat law is the exponential rounded down. Rounding down to \(N\) costs less than \(1/N\) in entropy. The exponential itself can be halfway between consecutive integers, even at arbitrarily large counts. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:sharp_capacity">sharp_capacity</button><button type="button" class="ref" data-lean="AreaCapacity:optimal_count">optimal_count</button><button type="button" class="ref" data-lean="AreaCapacity:rounding_deficit">rounding_deficit</button><button type="button" class="ref" data-lean="AreaCapacity:saturation_gap">saturation_gap</button></span></li>
+        <li>A fixed positive density of jointly readable bits exceeds the bound in sufficiently large spatial balls. At a radius of \(1.7\times10^{26}\) m the formula gives about \(5\times10^{122}\) bits. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:large_ball_obstruction">large_ball_obstruction</button><button type="button" class="ref" data-lean="AreaCapacity:no_uniform_bit_density">no_uniform_bit_density</button><button type="button" class="ref" data-lean="Edge:volume_count_over_area_bound">volume_count_over_area_bound</button><button type="button" class="ref" data-lean="Edge:universe_qubits">universe_qubits</button></span></li>
         <li>An observer with steady acceleration has a horizon. No signal from behind one fixed light ray ever reaches them, however long they wait. A black hole's temperature is the temperature of such a horizon at the acceleration \(c^4/4GM\). <span class="refs"><button type="button" class="ref" data-lean="Horizon:accelerating_observer_has_a_horizon">accelerating_observer_has_a_horizon</button><button type="button" class="ref" data-lean="Horizon:observer_path">observer_path</button><button type="button" class="ref" data-lean="Horizon:black_hole_temperature_is_horizon_temperature">black_hole_temperature_is_horizon_temperature</button></span></li>
         <li>At fixed work parameters, \(dS/dE=1/T\) for positive temperature gives \(dE=T\,dS\). For a black hole one can change variables using \(E=Mc^2\). <span class="refs"><button type="button" class="ref" data-lean="Thermal:first_law">first_law</button><button type="button" class="ref" data-lean="Thermal:black_hole_first_law">black_hole_first_law</button></span></li>
         <li>For a weakly coupled bath, suppose accessible joint microstates have equal weight and the log of the available bath weight is \(b-E_i/(kT)\). This gives normalized Gibbs weights. They uniquely maximize entropy at their mean energy. <span class="refs"><button type="button" class="ref" data-lean="Thermal:gibbs_from_bath">gibbs_from_bath</button><button type="button" class="ref" data-lean="Thermal:gibbs_pos">gibbs_pos</button><button type="button" class="ref" data-lean="Thermal:gibbs_sum">gibbs_sum</button><button type="button" class="ref" data-lean="Thermal:gibbs_max_entropy">gibbs_max_entropy</button></span></li>
@@ -1362,9 +1373,9 @@
         <li>The algebra inside Jacobson's argument. A quantity that vanishes along every light ray is a multiple of the metric. So if curvature and energy match along every light ray, they obey Einstein's equation up to one number at each point. <span class="refs"><button type="button" class="ref" data-lean="Horizon:multiple_of_metric">multiple_of_metric</button><button type="button" class="ref" data-lean="Horizon:einstein_up_to_metric">einstein_up_to_metric</button><button type="button" class="ref" data-lean="Horizon:light_ray_relation_iff">light_ray_relation_iff</button></span></li>
         <li>The geometry inside Jacobson's argument. From the law for neighboring light rays comes Raychaudhuri's equation: the curvature along a ray sets the rate at which a bundle of rays draws together, so the area of a patch of horizon changes at a definite rate. If heat equals temperature times the change of entropy on every short stretch, then curvature and energy match along that light ray, \(R(k,k)=8\pi G\,T(k,k)\). The assumptions can all be met at once. <span class="refs"><button type="button" class="ref" data-lean="Raychaudhuri:riccati_of_jacobi">riccati_of_jacobi</button><button type="button" class="ref" data-lean="Raychaudhuri:raychaudhuri">raychaudhuri</button><button type="button" class="ref" data-lean="Raychaudhuri:area_rate">area_rate</button><button type="button" class="ref" data-lean="Raychaudhuri:focusing">focusing</button><button type="button" class="ref" data-lean="Raychaudhuri:clausius_gives_light_ray_relation">clausius_gives_light_ray_relation</button><button type="button" class="ref" data-lean="Raychaudhuri:jacobson_geometric_half">jacobson_geometric_half</button><button type="button" class="ref" data-lean="Raychaudhuri:jacobson_assumptions_can_hold">jacobson_assumptions_can_hold</button></span></li>
         <li>The last step of the argument. If the Ricci tensor plus some multiple of the metric equals a conserved source, the Bianchi identity fixes that multiple: it is a constant minus half the scalar curvature. The result is Einstein's equation with a cosmological constant. For smooth fields the constant is a real number. <span class="refs"><button type="button" class="ref" data-lean="Curvature:cosmological_constant_step">cosmological_constant_step</button><button type="button" class="ref" data-lean="Curvature:einstein_equation_with_cosmological_constant">einstein_equation_with_cosmological_constant</button><button type="button" class="ref" data-lean="Curvature:smooth_einstein_equation">smooth_einstein_equation</button></span></li>
-        <li>The temperature of a horizon times its entropy for each unit of area is \(a c^2/(8\pi G)\). Planck's constant cancels, which is how a quantum axiom can give a classical law. <span class="refs"><button type="button" class="ref" data-lean="Horizon:heat_per_area">heat_per_area</button><button type="button" class="ref" data-lean="Scales:jacobson_constant">jacobson_constant</button></span></li>
+        <li>The temperature of a horizon times its entropy for each unit of area is \(a c^2/(8\pi G)\). Planck's constant cancels from this product. <span class="refs"><button type="button" class="ref" data-lean="Horizon:heat_per_area">heat_per_area</button><button type="button" class="ref" data-lean="Scales:jacobson_constant">jacobson_constant</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>That position and momentum are a pair with \(AB-BA=i\hbar\). Such a pair needs infinitely many levels and was not built.</p><p>The formula for a black hole's radius. For the warmth of a horizon, three facts of quantum field theory: the vacuum's two-point function, the rule that a state is thermal when that function repeats in imaginary time, and the rule that counts particles from the mixing of modes. Hawking's own calculation, with a collapsing star, remains cited.</p><p>For the geometry inside Jacobson's argument: the law for neighboring light rays, \(J''=-KJ\), with the trace of \(K\) equal to the curvature along the ray. Lean's library has no light rays in curved spacetime, so this law is an assumption. The three parts of the argument are proved apart and joined in words.</p><p>H itself. It is a conjecture.</p></div>
+      <div class="rest"><b>Taken as given</b><p>That position and momentum are a pair with \(AB-BA=i\hbar\). Such a pair needs infinitely many levels and was not built.</p><p>The formula for a black hole's radius. For the warmth of a horizon, three facts of quantum field theory: the vacuum's two-point function, the rule that a state is thermal when that function repeats in imaginary time, and the rule that counts particles from the mixing of modes. Hawking's own calculation, with a collapsing star, remains cited.</p><p>Jacobson's argument assumes entropy proportional to area on each local horizon and reversible heat flow. It also needs the law for neighboring light rays, \(J''=-KJ\), with the trace of \(K\) equal to the curvature along the ray. Lean's library has no light rays in curved spacetime, so this law is an assumption. The three parts of the argument are proved apart and joined in words.</p><p>The light-sheet proof assumes the field and ray equations, a local bound on the entropy gradient and passage of the record through the sheet. The independent heat proof assumes capture within the given area and the local cost law down to arbitrarily small positive masses. Saturation also requires a reversible process and an ensemble that accounts for its entropy. Deriving these conditions from the nine axioms remains open.</p></div>
     </div>
 
   </div>

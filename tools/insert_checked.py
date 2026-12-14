@@ -3,13 +3,13 @@
 
 Usage: insert_checked.py THEOREMS FILES LINES
 Reads checked.html and fills.json (placeholder text) from this folder, and the
-Lean bundle that mksources.py wrote, then edits /Users/kuprel/quantum/info/index.html.
+Lean bundle that mksources.py wrote, then edits info/index.html.
 Refuses to write if any reference button points at a name the bundle does not declare.
 """
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.environ.get('SITE', '/Users/kuprel/quantum')        # repository root
+SITE = os.environ.get('SITE', os.path.dirname(HERE))
 PAGE = os.path.join(SITE, 'info', 'index.html')
 BUNDLE = os.path.join(SITE, 'info', 'lean-sources.json')
 FILLS = os.environ.get('FILLS', os.path.join(HERE, 'fills.json'))
@@ -58,16 +58,9 @@ if '#checked">Checked by machine' not in html:
     assert html.count(nav_old) == 1
     html = html.replace(nav_old, nav_new)
 
-# 3. the search description (kept under 600 characters)
-desc = ("An interactive explainer for college students that rebuilds quantum theory from five plain axioms "
-        "about probability and information, then adds four axioms about space and time and follows them to "
-        "relativity, particles, forces, gravity and the charges of quarks and electrons. Readers drag sliders "
-        "to steer a Bloch sphere, dial entanglement and balance particle charges, and can read the Lean proofs "
-        "that check each step by machine. A long article with figures and equations, also called a quantum "
-        "reconstruction or an axiomatic derivation of physics.")
+# 3. Validate the essay's own search description without overwriting it.
+desc, = re.findall(r'<meta name="claude:search" content="([^"]*)">', html)
 assert len(desc) < 600, len(desc)
-html, n = re.subn(r'<meta name="claude:search" content="[^"]*">', f'<meta name="claude:search" content="{desc}">', html)
-assert n == 1
 
 # 4. pointers from the two "did not prove" lists
 p1_old = '''  <h3>What this page did not prove</h3>
@@ -79,10 +72,10 @@ if 'have since been checked by a proof-checking program' not in html:
     assert html.count(p1_old) == 1
     html = html.replace(p1_old, p1_new)
 
-p2_old = '''    <li>H is a conjecture. So is everything said about what lies beyond the Planck length.</li>
+p2_old = '''    <li>The area bound is conditional. Its physical scope and the microscopic explanation of horizon saturation remain open.</li>
   </ul>
 '''
-p2_new = '''    <li>H is a conjecture. So is everything said about what lies beyond the Planck length.</li>
+p2_new = '''    <li>The area bound is conditional. Its physical scope and the microscopic explanation of horizon saturation remain open.</li>
     <li>The next section repeats the algebra of Steps 6 to 11 in a proof checker. That removes slips of logic. It does not remove any item from this list.</li>
   </ul>
 '''

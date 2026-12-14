@@ -556,7 +556,7 @@ function initHolo() {
     $('holo-bits').innerHTML = sciHTML(bits, 'bits');
     $('holo-vol').innerHTML = sciHTML(cells, 'bits');
     $('holo-mass').innerHTML = sciHTML(R * CL * CL / (2 * GN), 'kg');
-    $('holo-note').innerHTML = `Counting by volume overshoots the true limit by a factor of about ${pow10HTML(Math.round(Math.log10(cells / bits)))}. The bigger the region, the more wrong the volume count becomes.`;
+    $('holo-note').innerHTML = `The volume count exceeds the proposed area limit by a factor of about ${pow10HTML(Math.round(Math.log10(cells / bits)))}. This ratio grows in proportion to the radius.`;
     document.querySelectorAll('[data-radius]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(Math.log10(+b.dataset.radius) - lg) < 0.03)));
   };
   s.addEventListener('input', upd);
