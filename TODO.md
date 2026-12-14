@@ -12,10 +12,9 @@ result on the [proof map](index.html#H). Its two proofs and the conditions
 for equality are in [Area-limited information](#area-limited-information).
 The step from the nine to the physical conditions is open.
 
-**Next proof in the main sequence** · [Entanglement and measurement](#entanglement-and-measurement).
-Purify any density matrix using `Universal.mixture_of_orthogonal_pure_states`.
-The two parts of a pure state share their nonzero eigenvalues, and so their
-entropy. Deduce `|S(A) - S(B)| ≤ S(AB)`. Strong subadditivity comes after that.
+**Next proof in the main sequence** · [Strong subadditivity](#entanglement-and-measurement).
+Prove `S(ABC) + S(B) ≤ S(AB) + S(BC)` for arbitrary finite density matrices.
+Purification and the Araki-Lieb inequality are checked in [Entropy](#entropy).
 
 Work in dependency order. Prioritize published results over other open
 questions in [Bonus](#bonus). At each milestone move the proved item next
@@ -169,6 +168,15 @@ Prove them for the physically defined regions, or find a direct proof.
   gap vanishes exactly when `ρ = ρA ⊗ ρB`.
 - [x] The singlet has entropy zero, by `singlet_entropy`. Each reduced state
   has entropy `k log 2`, by `singlet_reduced_entropy`.
+- [x] In `Entanglement.lean`, `purification` uses
+  `Universal.mixture_of_orthogonal_pure_states` to express any finite density
+  matrix as the partial trace of a normalized pure state.
+- [x] `pure_nonzero_spectrum` proves that the parts of a pure state share
+  their nonzero eigenvalues with multiplicity, even in unequal dimensions.
+  `entropy_from_spectrum` and `pure_reduced_entropy` give equal entropies.
+- [x] For any finite bipartite density matrix and `k > 0`, `araki_lieb` proves
+  `|S(A) - S(B)| ≤ S(AB)` by applying `pure_triangle` to a purification
+  in both orders. See the [proof map](index.html#araki-lieb).
 
 ### Fields and QED
 
@@ -340,9 +348,6 @@ If a separate input is needed, state it explicitly and record why.
 
 ### Entanglement and measurement
 
-- [ ] Purify any density matrix using `Universal.mixture_of_orthogonal_pure_states`.
-  Prove that the two parts of a pure state have the same nonzero eigenvalues
-  with multiplicity, hence the same entropy. Deduce `|S(A) - S(B)| ≤ S(AB)`.
 - [ ] Prove strong subadditivity `S(ABC) + S(B) ≤ S(AB) + S(BC)` for finite
   density matrices. The interval inequalities in `Holography` concern
   specific length formulas. This result must work for arbitrary states.

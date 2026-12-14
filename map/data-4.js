@@ -252,11 +252,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'obeys-axioms', name: 'ptraceB', say: 'Summing over one factor leaves a positive state of the same trace.' },
-  { id: 'obeys-axioms', name: 'reduced_state_alice', say: 'Alice\'s local expectations are the expectations in her reduced state.' },
-  { id: 'obeys-axioms', name: 'shannon_mul', say: 'A product table has entropy equal to the sum of the two factors.' },
-  { id: 'obeys-axioms', name: 'shannon_subadd', say: 'A joint table has entropy at most the sum of its marginal entropies, with equality exactly for a product.' },
-  { id: 'obeys-axioms', name: 'vonNeumann_le_diag', say: 'The von Neumann entropy is at most the Shannon entropy of the diagonal in any orthonormal basis.' },
-  { id: 'obeys-axioms', name: 'vonNeumann_subadd', say: 'A state on a product has entropy at most the sum of its parts, with equality exactly for a product of the reduced states.' },
-  { id: 'obeys-axioms', name: 'singlet_entropy', say: 'The singlet has entropy zero, and each part has entropy k log 2.' }
+  { id: 'purification', name: 'purification', say: 'Every density matrix is the reduction of a normalized pure state.' },
+  { id: 'pure-entropy', name: 'pure_nonzero_spectrum', say: 'The parts of a pure state share their nonzero eigenvalues with multiplicity.' },
+  { id: 'pure-entropy', name: 'pure_reduced_entropy', say: 'The parts of a pure state have equal entropy even when their dimensions differ.' },
+  { id: 'araki-lieb', name: 'araki_lieb', say: 'The difference in entropy between the parts cannot exceed the entropy of the whole.' }
 ];

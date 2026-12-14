@@ -26,6 +26,7 @@ import FromAxioms.Horizon
 import FromAxioms.BitAxioms
 import FromAxioms.ThreeDimensions
 import FromAxioms.Universal
+import FromAxioms.Entanglement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
 import FromAxioms.Soft
@@ -68,6 +69,7 @@ Each file follows one step of the page.
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
+| 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |

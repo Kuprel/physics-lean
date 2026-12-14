@@ -530,6 +530,7 @@
     </div>
     <figcaption>Blue cells are positive averages, orange cells are negative, and grey is zero. The top row is Bob's bit alone (3 numbers), the left column is Alice's alone (3), and the inner block holds the correlations (9). As α grows, the local numbers fade and the correlations take over. “Matching coins” is a classical mixture of 00 and 11: it agrees along z as well as the fully entangled state does, but its x and y correlations are missing.</figcaption>
   </figure>
+  <p>How uncertain can Alice and Bob be about their own bits when the pair is in a known pure state? For the singlet, each bit alone looks like a fair coin. Each has entropy \(k\log 2\), while the pair has entropy zero. For any pure pair the two parts have equal entropy. Even for a mixed pair, the <a href="../#araki-lieb">Araki-Lieb inequality</a> says their entropies can differ by at most the entropy of the pair.</p>
   <p>The CHSH game is a test for correlations of this kind. Alice and Bob each choose between two measurement directions, many times over, and combine their four correlation averages into one score \(S\). If each bit carried pre-set answers to every question, \(S\) could never exceed 2. That is Bell's theorem. An entangled state can reach \(2\sqrt{1 + \sin^{2}2\alpha}\), which climbs to \(2\sqrt2 \approx 2.83\). Experiments have confirmed the higher value many times.</p>
 </section>
 
@@ -1140,8 +1141,8 @@
   <p>A separate page draws all of this as one picture: the <a href="../">proof map</a>. Each result is a box, each dependence is an arrow, and the path runs from the axioms at the top to the open problems at the bottom.</p>
 
   <div class="lean-stats wide">
-    <div class="stat"><span class="v">1237</span><span class="k">theorems and lemmas accepted by Lean</span></div>
-    <div class="stat"><span class="v">32 files</span><span class="k">18,518 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">1994</span><span class="k">theorems and lemmas accepted by Lean</span></div>
+    <div class="stat"><span class="v">55 files</span><span class="k">30,737 lines of definitions, statements and proofs</span></div>
     <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
     <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
   </div>
@@ -1226,6 +1227,10 @@
     <div class="proof">
       <div class="proof-id"><b>Step 5</b><span>Two bits, and entanglement</span></div>
       <ul>
+        <li>Tracing out either part of a finite pair leaves a valid state. The entropy of the pair is at most the sum of the two individual entropies, with equality exactly for a product state. <span class="refs"><button type="button" class="ref" data-lean="Composite:ptraceA_posSemidef">ptraceA_posSemidef</button><button type="button" class="ref" data-lean="Composite:ptraceB_posSemidef">ptraceB_posSemidef</button><button type="button" class="ref" data-lean="Composite:ptraceA_trace">ptraceA_trace</button><button type="button" class="ref" data-lean="Composite:ptraceB_trace">ptraceB_trace</button><button type="button" class="ref" data-lean="Shannon:vonNeumann_subadd">vonNeumann_subadd</button><button type="button" class="ref" data-lean="Shannon:vonNeumann_subadd_eq_iff">vonNeumann_subadd_eq_iff</button></span></li>
+        <li>Every density matrix can be obtained by tracing out one part of a pure state. <span class="refs"><button type="button" class="ref" data-lean="Entanglement:purification">purification</button></span></li>
+        <li>The parts of a pure state have the same nonzero eigenvalues, counted with multiplicity, so their entropies agree. For the singlet each part has entropy \(k\log 2\) and the pair has entropy zero. <span class="refs"><button type="button" class="ref" data-lean="Entanglement:pure_nonzero_spectrum">pure_nonzero_spectrum</button><button type="button" class="ref" data-lean="Entanglement:entropy_from_spectrum">entropy_from_spectrum</button><button type="button" class="ref" data-lean="Entanglement:pure_reduced_entropy">pure_reduced_entropy</button><button type="button" class="ref" data-lean="Shannon:singlet_entropy">singlet_entropy</button><button type="button" class="ref" data-lean="Shannon:singlet_reduced_entropy">singlet_reduced_entropy</button></span></li>
+        <li>For any finite pair the Araki-Lieb inequality bounds the difference in entropies, \(\lvert S(A)-S(B)\rvert\le S(AB)\). <span class="refs"><button type="button" class="ref" data-lean="Entanglement:pure_triangle">pure_triangle</button><button type="button" class="ref" data-lean="Entanglement:araki_lieb">araki_lieb</button></span></li>
         <li>If every answer is fixed in advance, the CHSH score is exactly 2 in size. With any hidden cause shared by the two sides, it is at most 2. <span class="refs"><button type="button" class="ref" data-lean="Bell:chsh_deterministic">chsh_deterministic</button><button type="button" class="ref" data-lean="Bell:chsh_local_hidden_variables">chsh_local_hidden_variables</button></span></li>
         <li>The singlet pair has correlation \(-\cos(a-b)\). At the angles of the page its score is \(2\sqrt2\) in size, which is more than 2. <span class="refs"><button type="button" class="ref" data-lean="Bell:corr_eq">corr_eq</button><button type="button" class="ref" data-lean="Bell:chsh_quantum">chsh_quantum</button><button type="button" class="ref" data-lean="Bell:two_lt">two_lt</button></span></li>
         <li>No quantum state and no choice of measurements scores above \(2\sqrt2\). This one is in Lean's library already. <span class="refs"><button type="button" class="ref" data-lean="Bell:tsirelson_bound">tsirelson_bound</button></span></li>
