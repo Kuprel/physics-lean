@@ -161,12 +161,29 @@
       many(premises, 'stated premise', 'stated premises') + ' and ' + many(edges.length - proofs - premises, 'other link', 'other links') + '.';
     return s;
   }
+  const GITHUB = 'https://github.com/kuprel/physics-lean/blob/main/lean/';
   function leanList(n) {
+    if (!(n.lean && n.lean.length))
+      return '<p class="note">This claim is not written in Lean.</p>';
+    const decls = window.MAP_DECLS || {};
     const files = {};
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
-    (n.lean || []).forEach(ref => { const i = ref.indexOf(':'); (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push(ref.slice(i + 1)); });
+    (n.lean || []).forEach(ref => {
+      const i = ref.indexOf(':');
+      (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push({ name: ref.slice(i + 1), ref: ref });
+    });
     return Object.keys(files).map(f => `<span class="file"><b>${esc(f)}.lean</b></span>` +
-      files[f].map(name => `<span class="thm${fresh.has(name) ? ' new' : ''}">${esc(name)}${fresh.has(name) ? '<b class="fresh">new</b>' : ''}</span>`).join('')).join('');
+      files[f].map(item => {
+        const d = decls[item.ref];
+        const mark = fresh.has(item.name) ? ' new' : '';
+        const badge = fresh.has(item.name) ? '<b class="fresh">new</b>' : '';
+        const name = esc(item.name) + badge;
+        const head = d
+          ? `<a class="thm${mark}" href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>`
+          : `<span class="thm${mark}">${name}</span>`;
+        const body = d && d.text ? `<pre class="sig">${esc(d.text)}</pre>` : '';
+        return head + body;
+      }).join('')).join('');
   }
   function recentList() {
     return RECENT.map(r => `<li><button type="button" class="link fresh" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
@@ -198,7 +215,7 @@
     if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
     if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
-    if (n.lean) h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
+    h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
     panel.innerHTML = h; panel.scrollTop = 0; math(panel);
   }
   const count = {}; NODES.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
@@ -210,7 +227,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
 <p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
 <p>Zoom in and a box opens. Far away it is only a name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>
-<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems.</p>
+<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems. A name under In Lean opens that line on GitHub.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>

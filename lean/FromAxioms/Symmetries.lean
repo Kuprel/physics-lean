@@ -75,6 +75,11 @@ abbrev Symmetry (S : Set V) := reversibleSubgroup S
 
 variable [FiniteDimensional ℝ V]
 
+/-- **A1. Finiteness.** The state set is closed and bounded and has an
+interior, in a space of finitely many dimensions. Compactness is that shape. -/
+def FiniteShape (S : Set V) : Prop :=
+  IsCompact S ∧ (interior S).Nonempty
+
 /-- The linear part of a straight-line bijection, as a continuous linear map,
 together with the point it sends the origin to. In finitely many dimensions
 every linear map is continuous, so nothing is lost. -/

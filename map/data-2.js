@@ -3,7 +3,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   const R = String.raw;
   return [
     { id: 'S1', k: 'ax', c: 9.4, r: 1, l: 'S1|Relativity', t: 'S1. Relativity', s: 'Axiom',
-      x: R`The laws are the same in every place, at every time, in every direction, and for every observer who moves at a steady velocity. On the map it fixes how two observers translate each other's positions and times, up to one constant.`, d: [] },
+      x: R`The laws are the same in every place, at every time, in every direction, and for every observer who moves at a steady velocity. On the map it fixes how two observers translate each other's positions and times, up to one constant.`,
+      lean: ['Relativity:Frames.Relativity'], d: [] },
     { id: 'S2', k: 'ax', c: 10.5, r: 1, l: 'S2|Locality', t: 'S2. Locality', s: 'Axiom',
       x: R`Influences travel at a finite speed. Nothing done here can change the odds of anything there before a signal could arrive, and experiments far apart do not disturb each other. On the map it picks the world with a top speed, and later ties spin to the exchange sign.`, d: [] },
     { id: 'S3', k: 'ax', c: 11.6, r: 1, l: 'S3|Stability', t: 'S3. Stability', s: 'Axiom',
@@ -12,7 +13,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`One force has unlimited range, and its source is energy in every form: mass, motion and light alike. On the map it says a massless carrier of spin 2 exists, and everything about gravity follows from that.`, d: [] },
 
     { id: 'given-linear', k: 'as', c: 10.4, r: 3, l: 'Frame changes are|straight-line maps', t: 'Changes of frame are straight-line maps', s: 'Assumed in Step 6',
-      x: R`Lean assumes that a change of observer is a straight-line map of position and time that keeps the direction of the \(x\) axis, and it works with one dimension of space. Straightness follows from S1 by a standard argument. The step to three dimensions of space is standard too. Neither is formalized.`, d: [] },
+      x: R`Lean assumes that a change of observer is a straight-line map of position and time that keeps the direction of the \(x\) axis, and it works with one dimension of space. Straightness follows from S1 by a standard argument. The step to three dimensions of space is standard too. Neither is formalized.`,
+      lean: ['Relativity:Frames'], d: [] },
     { id: 'frames', k: 'pr', c: 9.8, r: 4, l: 'One free constant|in every change|of frame', t: 'Every change of frame has the same one free constant', s: 'Step 6',
       x: R`If the laws look the same to every steadily moving observer, a change of frame can only have the form below, with one constant \(K\) shared by all observers. \(K\) cannot be negative. \(K=0\) is Galileo's world and \(K>0\) is Einstein's. Both obey the principle, so logic alone does not choose.`,
       eq: R`x'=\gamma\,(x-vt),\qquad t'=\gamma\,(t-Kvx),\qquad \gamma^{2}(1-Kv^{2})=1`,

@@ -72,7 +72,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'given-entropy-flow', k: 'as', c: 13.8, r: 17, l: 'Two conditions|on entropy flow', t: 'Two conditions on an entropy current', s: 'Assumed at the edge',
       x: R`Along each light ray, suppose matter has a differentiable entropy flux. Initially it fits within the rate of area loss. Its derivative is bounded by the null energy density times \(2\pi/\hbar\). These are local conditions on matter. We use \(c=k_B=1\).`,
-      eq: R`s(0)\le -\frac{\theta(0)}{4G\hbar},\quad s'\le\frac{2\pi}{\hbar}T(k,k)`, d: [] },
+      eq: R`s(0)\le -\frac{\theta(0)}{4G\hbar},\quad s'\le\frac{2\pi}{\hbar}T(k,k)`,
+      lean: ['LightSheets:Beam.Conditions'], d: [] },
 
     { id: 'screen', k: 'pr', c: 13.65, r: 16, l: 'Curvature seen|by a light ray', t: 'Why the light ray sees the Ricci tensor', s: 'The edge',
       x: R`In a frame aligned with the ray, time and the longitudinal direction cancel in the Ricci contraction. Only two transverse directions remain. Lean also checks that the cosmological term drops out when Einstein’s equation is evaluated on the ray.`,
@@ -94,7 +95,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['obeys-axioms'] },
 
     { id: 'given-crossing', k: 'as', c: 14.02, r: 18, l: 'The whole record|crosses the sheet', t: 'Which records reach the light sheet?', s: 'Assumed at the edge',
-      x: R`Suppose a light sheet starting on the surface carries at least the entropy of the record. This requires a physical argument about where the information goes. A closed surface by itself gives no such guarantee.`, d: [] },
+      x: R`Suppose a light sheet starting on the surface carries at least the entropy of the record. This requires a physical argument about where the information goes. A closed surface by itself gives no such guarantee.`,
+      lean: ['AreaCapacity:Crossing'], d: [] },
 
     { id: 'sheet-count', k: 'pr', c: 13.45, r: 20, l: 'Levels crossing|a light sheet', t: 'An area bound for messages crossing a light sheet', s: 'The edge',
       x: R`Start a sheet of light just outside the matter, with zero entropy flux and rays that are parallel or drawing together. This supplies the initial inequality. The final area is nonnegative even when the rays meet. Every uniform record carried through that sheet obeys the count bound.`,
@@ -105,7 +107,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'given-capture', k: 'as', c: 9.95, r: 19, l: 'Capture and the|local heat cost', t: 'Two assumptions about absorbing a record', s: 'Assumed at the edge',
       x: R`For every readable message count, suppose a black hole can absorb all the entropy of the uniform record without its horizon exceeding the original area. As its mass \(m\) grows, the net entropy \(s\) lost outside obeys the inequality below. Use the Schwarzschild temperature for positive mass and take \(s\) continuous down to zero mass, in units \(c=k_B=1\).`,
-      eq: R`T(m)\,\frac{ds}{dm}\le 1`, d: [] },
+      eq: R`T(m)\,\frac{ds}{dm}\le 1`,
+      lean: ['AreaCapacity:Capturable', 'AreaCapacity:HeatLaw'], d: [] },
 
     { id: 'area-capacity', k: 'pr', c: 10.25, r: 20, l: 'Levels a black|hole can absorb', t: 'An area bound from the heat cost of capture', s: 'The edge',
       x: R`For a Schwarzschild hole, integrating the local heat cost up to the final mass gives one quarter of the horizon area in Planck units. Apply this to the uniform record of each readable size. The region has a largest readable count \(N\). The proof starts without a formula for horizon entropy and uses no light sheet.`,
@@ -134,7 +137,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['H', 'area-capacity'] },
 
     { id: 'given-slab', k: 'as', c: 11.85, r: 18, l: 'Two views of|the same slab', t: 'Two light sheets cross the same slab', s: 'Assumed at the edge',
-      x: R`Use equal initial area units and zero initial expansion. Both directions measure the same total entropy. Their focusing budgets match under reversal. With no shear and nonnegative null energy the budget can be the energy density itself. Otherwise it must also account for shear.`, d: [] },
+      x: R`Use equal initial area units and zero initial expansion. Both directions measure the same total entropy. Their focusing budgets match under reversal. With no shear and nonnegative null energy the budget can be the energy density itself. Otherwise it must also account for shear.`,
+      lean: ['Bekenstein:Slab'], d: [] },
 
     { id: 'bekenstein', k: 'pr', c: 12.8, r: 19, l: 'Bekenstein’s|width bound', t: 'Bekenstein’s bound from opposite light sheets', s: 'The edge',
       x: R`A ray weights energy by the distance to its far end. The opposite ray weights it by the distance to the near end. Those distances add to the width \(2R\). Lean derives the bound for a measured family of ray pairs and checks when it fits below the quarter-area expression.`,
@@ -157,7 +161,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['ads'] },
 
     { id: 'given-rt', k: 'as', c: 16.25, r: 16, l: 'How to read|boundary entropy', t: 'The Ryu-Takayanagi prescription', s: 'Assumed at the edge',
-      x: R`On a static slice in three bulk dimensions, use the least total length of admissible curves divided by \(4G\) as boundary entanglement entropy. We use units \(\hbar=c=k_B=1\). The identification with quantum entanglement is a physical input.`, d: [] },
+      x: R`On a static slice in three bulk dimensions, use the least total length of admissible curves divided by \(4G\) as boundary entanglement entropy. We use units \(\hbar=c=k_B=1\). The identification with quantum entanglement is a physical input.`,
+      lean: ['Holography:surfaceLength', 'Holography:interval_entropy'], d: [] },
 
     { id: 'area-entanglement', k: 'pr', c: 16.25, r: 17, l: 'The shortest arc|for an interval', t: 'The shortest AdS arc and its entropy', s: 'AdS and its boundary',
       x: R`For endpoints on a semicircle at height \(\epsilon\), Lean proves that the arc minimizes length over differentiable competitors with integrable speed. It computes the exact regulated length. Subtracting the logarithmic expression below from length divided by \(4G\) gives a difference tending to zero. The logarithmic term satisfies strong subadditivity. For two disjoint intervals the shorter pairing switches with a product comparison, and the mutual information is the positive part of that gap. For three intervals the minimum over the five noncrossing pairings is monogamous. The same three facts hold for the regulated length and for its logarithmic limit.`,
@@ -173,7 +178,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       d: ['ads'] },
 
     { id: 'given-cardy', k: 'as', c: 18.7, r: 17, l: 'Entropy and|temperature rules', t: 'Thermodynamic and conformal inputs', s: 'Assumed at the edge',
-      x: R`Assign temperature \(\kappa/(2\pi)\) and entropy equal to the horizon circumference divided by \(4G\). Compare with Cardy’s leading state-counting formula using \(c=3L/(2G)\). For thermal AdS take the classical vacuum energy \(-1/(8G)\).`, d: [] },
+      x: R`Assign temperature \(\kappa/(2\pi)\) and entropy equal to the horizon circumference divided by \(4G\). Compare with Cardy’s leading state-counting formula using \(c=3L/(2G)\). For thermal AdS take the classical vacuum energy \(-1/(8G)\).`,
+      lean: ['BTZ:temperature', 'BTZ:entropy', 'BTZ:cardy', 'Holography:brownHenneaux', 'BTZ:thermalAdS'], d: [] },
 
     { id: 'cardy', k: 'pr', c: 17.5, r: 18, l: 'Cardy and the|BTZ horizon', t: 'Cardy’s expression matches the BTZ entropy', s: 'AdS and its boundary',
       x: R`The two square roots in Cardy’s expression use the energies \((ML+J)/2\) and \((ML-J)/2\). Their sum gives the outer circumference divided by \(4G\), including the extremal limit. Lean also verifies the rotating first law along differentiable variations of both radii.`,

@@ -192,7 +192,10 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .lean .file{margin-top:.35rem}
 .lean b{font-weight:500;color:var(--muted)}
 .lean .thm{display:block;padding-left:.15rem}
+.lean a.thm{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+.lean a.thm:hover{color:var(--ink)}
 .lean .thm.new{color:var(--new);font-weight:600}
+.lean pre.sig{margin:.15rem 0 .7rem;padding:.4rem .55rem;white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
 .lean .fresh{margin-left:.45rem;font:700 .68rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--new)}
 .recent{display:flex;flex-direction:column;gap:.4rem}
 .recent .link.fresh{border-color:var(--new);background:var(--new-wash)}
