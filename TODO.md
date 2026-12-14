@@ -1,39 +1,103 @@
 # Lean proof checklist
 
-Updated 2026-12-14 UTC. Proved items are above, in dependency order.
-A later item rests on what is above it. Unproved items are at the bottom,
-in the same order: do not take up an item before the items it rests on.
-When an item is proved, move it into the checked section at the place its
-dependencies require, and mark it done. Formalize the published theorems,
-and connect them through actual theorems. A claim the literature has not
-proved is bonus. Update this file and the local proof map at each milestone.
-Push `main` after every major theorem. Do not touch `fermat-abc/` or
-`hello-lean/`.
+Updated 2026-12-14 UTC. The aim of [the essay](info/index.html) is to derive
+the laws of physics from simple axioms. Formalize the published results and
+prove that each step supplies the hypotheses of the next.
 
 ## Resume here
 
-- The root imports 52 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,880
-  theorems and lemmas. 115 boxes: 73 checked, 8 cited, 12 assumed, 11 open,
-  11 axioms. `check.js` reports no problems. The imported sources contain no
-  `sorry`. The `lake` audit has not been rerun, and the essay's checked section
-  still says 1,237 theorems and 32 files.
-- The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `reversible_bounded`, `reversible_closed`,
-  and `symmetry_compactSpace` as the latest proofs.
-  Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with `S(A) + S(B) ≥ S(AB)`. The reversible changes of a closed,
-  bounded state set with an interior form a compact group. The straight-line
-  shape stays the setting. Do not start the area-limited count. Continue
-  down the unproved list.
-  Recheck the build and audit before reporting completion. Claims the
-  literature has not proved are bonus, and only after the published results
-  are formalized.
-- No skipped proofs or unchecked computational shortcuts. Try to prove every
-  assumption from the axioms. Only when that proof will not close, make the
-  statement an axiom. Keep Lean lines at most 100 characters and avoid long dashes.
+**Current mission** · [Derive H from the nine axioms](#derive-h-from-the-nine-axioms).
+The only starting axioms are A1 to A5 and S1 to S4. H names a conditional
+result on the [proof map](index.html#H). Its two proofs and the conditions
+for equality are in [Area-limited information](#area-limited-information).
+The step from the nine to the physical conditions is open.
 
-## The stage
+**Next proof in the main sequence** · [Entanglement and measurement](#entanglement-and-measurement).
+Purify any density matrix using `Universal.mixture_of_orthogonal_pure_states`.
+The two parts of a pure state share their nonzero eigenvalues, and so their
+entropy. Deduce `|S(A) - S(B)| ≤ S(AB)`. Strong subadditivity comes after that.
+
+Work in dependency order. Prioritize published results over other open
+questions in [Bonus](#bonus). At each milestone move the proved item next
+to its prerequisites in [Checked proofs](#checked-proofs), name the theorem
+and update the local proof map. Follow [Verification and handoff](#verification-and-handoff).
+
+## Derive H from the nine axioms
+
+**Target.** Define which experiments belong to a region with boundary area
+`A`. From the nine alone, prove that every region in that class has a largest
+perfectly readable count `N` with `log N ≤ A / (4 ℓ_P²)`. Separately explain
+when a horizon attains the bound. The definition of the class must be
+independent of the desired inequality. A conditional proof earns its own
+checkmark and leaves the physical premise open.
+
+### Define the claim before choosing a proof
+
+- [ ] State A1 to A5 and S1 to S4 for the same mathematical model. Map each
+  field of the model to the essay. Identify extra hypotheses in the existing
+  proofs, including dimension, regularity and the connection between energy
+  and the spacetime metric. Exhibit a model to check consistency.
+- [ ] Build `Region.reads W` from preparations and **one** measurement
+  distinguishing all `W` labels. Use `Capacity.capacity_le` and
+  `Capacity.capacity_attained` for finite quantum systems. Explain which
+  joint experiments a single observer can complete under S2. A1 concerns
+  one bit and gives no spatial density of bits.
+- [ ] Test the original quantifier over **every closed surface**. Compare a
+  spatial ball, the region accessible to an observer and an inward light
+  sheet. For the large-ball test below, either construct jointly readable
+  records at positive volume density or derive the obstruction to doing so.
+  Include closed universes and incomplete sheets. See
+  [Bousso, sections IV and VI](https://arxiv.org/pdf/hep-th/0203101#page=16).
+- [ ] Derive the required gravitational dynamics from S1 to S4. In
+  particular, close `given-linear`, `given-two-derivatives`, `einstein` and
+  `given-rays`. Keep Jacobson's local entropy law out of this derivation
+  so the proof cannot assume the area dependence it is meant to explain.
+
+### Supply one route to the upper bound
+
+Either route suffices. `AreaCapacity.Admissible` lists sufficient hypotheses.
+Prove them for the physically defined regions, or find a direct proof.
+
+- [ ] **Light sheets.** Derive the entropy gradient in `given-entropy-flow`.
+  Construct the nonexpanding sheet for each region, follow the record up to
+  caustics and prove `Crossing.through`. Account for records escaping through
+  another boundary. Show that different termination times still give the
+  integrability conditions in `Crossing`.
+- [ ] **Capture.** Derive `black-hole-radius` and the temperature inputs in
+  `given-horizon-fields`. Construct a witness for `Capturable` for an
+  isolated sphere. Bound the final area and account for radiation, auxiliary
+  matter and any record left outside. Determine which other surfaces qualify.
+- [ ] **Heat cost.** Starting with reversible dynamics and a thermal state,
+  use [entropy inequalities](#entropy) and
+  [Gibbs weights](#temperature-and-thermal-states) to bound the entropy
+  lost outside per unit energy absorbed. Derive `HeatLaw` in a controlled
+  limit. Track the correction if the temperature law stops at positive mass.
+  Invoking a second law with quarter-area entropy inserted would be circular.
+- [ ] **Join the proof.** Prove `area_limited_information` for every region
+  in the chosen domain with only the nine as physical premises. Audit each
+  hypothesis, including those hidden in definitions. State any restriction
+  on the original domain explicitly. If the universal version fails, give a
+  model satisfying all nine and a region violating it.
+
+### Explain horizon saturation
+
+- [ ] Derive a family of physically distinguishable horizon states. Show
+  that a reversible transfer to the full area exists and that the ensemble
+  accounts for the transferred entropy. A4 alone describes reversible
+  changes of pure states. Establish the thermodynamic equality separately.
+- [ ] Determine whether exact equality selects discrete areas
+  `A = 4 ℓ_P² log N`, or whether saturation is a large-area limit. In the
+  latter case bound the missing entropy `ε(A)` in `horizon_lower_count`
+  and prove `ε(A) / (A / (4 ℓ_P²)) → 0`. Separate the arithmetic rounding
+  loss from any physical loss.
+- [ ] **Close the mission.** Derive the upper bound and the applicable
+  equality or limit in the same model. Verify the nine starting points on
+  the map and check the final Lean theorem for extra physical premises.
+  A clean logical axiom audit alone cannot check those premises.
+
+## Checked proofs
+
+### The stage
 
 - [x] Mixing two preparations and forgetting which one was made mixes the odds.
   `forgotten_eq_combo` says the forgotten mixture is the weighted sum of the
@@ -54,7 +118,7 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   shape is the meaning of a reversible change in these theorems. The closed
   bounded state set, with an interior, is A1.
 
-## The bit
+### The bit
 
 - [x] `mem_qubitShared_iff` identifies `qubitShared` with the usual family of
   two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
@@ -64,18 +128,16 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   `two_le_of_smooth_flip` derives `2 ≤ d` from a continuous flip of the pole.
   On a line that flip is `Reversible.no_smooth_flip_line`, from
   `classical_bit_cannot_flip_smoothly`. The flip itself stays an input.
-- [x] `slow_packet_obeys_schrodinger` bounds the Schrödinger residual of a finite
-  sum of slow plane waves by the sum of the single-wave errors.
 
-## Entropy
+### Entropy
 
-- [x] The entropy of a state is the Shannon entropy of its odds.
-  `state_entropy_eq_shannon`. A system with `W` equally likely levels has
+- [x] For one measurement, `state_entropy_eq_shannon` gives the Shannon entropy
+  of its outcome probabilities. A system with `W` equally likely levels has
   entropy `k log W`, by `equal_levels_entropy`. The entropy is at most
   `k log W`, with equality exactly when those outcomes are equally likely.
   `shannon_le_log` and `shannon_eq_log_iff` prove that for a list of odds, and
   `state_entropy_le` and `state_entropy_eq_iff` prove it for a state's odds.
-  The area-bound item in Bonus takes this inequality as an input.
+  The equal mixture matters for the level count below.
 - [x] A permutation of the outcomes leaves the Shannon entropy fixed, by
   `shannon_perm`. Grouping the outcomes into blocks does not raise it.
   `shannon_blockSum_le` says the entropy of the block sums is at most the
@@ -86,29 +148,50 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   `vonNeumann_unitary`. Grouping those eigenvalues into blocks does not
   raise it. `vonNeumann_blockSum_le` says the Shannon entropy of the block
   sums is at most the von Neumann entropy.
+- [x] Both partial traces of a state are states. `ptraceB` sums over Bob and
+  leaves Alice, beside `ptraceA`. `ptraceA_posSemidef` and
+  `ptraceB_posSemidef` keep positivity. `ptraceA_trace` and `ptraceB_trace`
+  keep the trace. `reduced_state_alice` says the expectation of `E ⊗ 1` is
+  the expectation of `E` in Alice's reduced state.
+- [x] A joint probability table has Shannon entropy at most the sum of its
+  marginal entropies. For `k > 0`, `shannon_subadd` proves
+  `H(p) ≤ H(pA) + H(pB)`, including zero rows and columns. `shannon_mul`
+  is equality for a product table, and `shannon_subadd_eq_iff` says equality
+  holds exactly then.
+- [x] The von Neumann entropy is at most the Shannon entropy of the diagonal
+  in any orthonormal basis. `vonNeumann_le_diag` and `vonNeumann_eq_diag_iff`
+  give the bound and the equality case. `vonNeumann_le_diag_basis` and
+  `vonNeumann_eq_diag_basis_iff` read them after a unitary change of basis.
+  The constant `k` is positive, and zero eigenvalues are included.
+- [x] For a positive semidefinite matrix of trace one on a finite product,
+  `vonNeumann_subadd` proves `S(ρ) ≤ S(ρA) + S(ρB)`, where `ρA` is
+  `ptraceB ρ` and `ρB` is `ptraceA ρ`. `vonNeumann_subadd_eq_iff` says the
+  gap vanishes exactly when `ρ = ρA ⊗ ρB`.
+- [x] The singlet has entropy zero, by `singlet_entropy`. Each reduced state
+  has entropy `k log 2`, by `singlet_reduced_entropy`.
 
-## Fields and QED
+### Fields and QED
 
 - [x] `QED.lean` covers Clifford equivalence, four components, spin and frame changes.
   `QEDGauge` has gauge covariance, curvature and current conservation.
-- [x] `dirac_square` expands the square of the covariant Dirac operator into the
-  wave operator and the six field-tensor terms.
-- [x] `QEDMagnetic` is imported. It proves the square of the covariant Dirac
-  operator. The uniform-field ratio and the one-loop excess are still open, so
-  the `g-two` box stays cited.
+- [x] `QEDMagnetic.dirac_square` expands the square of the covariant Dirac
+  operator into the wave operator and the six field-tensor terms.
 - [x] `QEDScattering` and `QEDCoulomb` cover tree amplitudes and Ward cancellation,
   propagators, the static kernel, Coulomb law and dimensionless coupling.
-- [x] `QuantumField.lean` now contains the full assembled lattice, algebraic Fock
-  space, mode energies, boson and exterior-algebra fermion, dispersion, limit,
-  two-site, ring and source proofs. A compiled module exists. Recheck in the root.
+- [x] `QuantumField.lattice_fock_model` realizes the canonical relations,
+  the lattice wave equation and the oscillator levels on polynomials.
+  `rate_position` and `rate_momentum` give the two Heisenberg commutators.
+  `two_source_energy` gives the cross term for static sources.
+  `like_sources_attract` checks the energy sign on two sites.
+- [x] `continuum_limit` and `continuum_error` control the dispersion relation.
+  `slow_packet_obeys_schrodinger` bounds the Schrödinger residual of a finite
+  sum of slow plane waves by the sum of the single-wave errors.
 - [x] `boson_exchange_sign` and `fermi_exchange_sign` are the two cases of
   `Exchange.exchange_sign`. On polynomials, swapping two modes multiplies the
   state by `+1`, by `quanta_are_bosons`. On the exterior algebra, swapping two
   different modes multiplies the state by `-1`, by `fermi_exchange`.
-- [x] Field modules are in the root and the source viewer. The `g-two` box stays
-  cited.
 
-## Geometry and holography
+### Geometry and holography
 
 - [x] `LightSheets` derives the screen contraction and integrates the area loss over a
   measure of rays. `Bekenstein` proves the paired-sheet width bound with the
@@ -135,92 +218,215 @@ Push `main` after every major theorem. Do not touch `fermat-abc/` or
   first law and equality with the Cardy expression under its thermodynamic inputs.
 - [x] `BTZ` minimizes the nonrotating free energy and proves the unique
   Hawking-Page crossing for the two classical candidates.
-- [x] `AdSGravity`, `AdSBoundary`, `AdSStress` passed Lake builds.
-  In a specified ingoing Bondi gauge on the angular cover, smooth vacuum solutions
+- [x] In the ingoing Bondi gauge of `AdSGravity` on the angular cover, smooth vacuum solutions
   with flat boundary are equivalent to two chiral profiles and to symmetric
   traceless conserved stresses on the independent 1+1 plane.
-  `unique_metric` and `unique_stress` use actual limits at infinity.
-- [x] `AdSSymmetry` passed incremental Lean checking. `bulk_to_ward` computes the
+  `AdSStress.unique_metric` and `AdSStress.unique_stress` use limits at infinity.
+- [x] `AdSSymmetry.bulk_to_ward` computes the
   two stress variations from the bulk Lie derivative. `btz_scale` fixes the
   normalization and `central_charge` forces c = 3L/(2G) by a cubic test.
-- [x] `AdSKilling` builds. The vacuum Killing fields are the bulk lifts, at
+- [x] In `AdSKilling` the vacuum Killing fields are the bulk lifts, at
   vanishing stress, of a pair of quadratic chiral profiles. `projective_injective`
   and `killingVector_unique` make the pair of sl(2) matrices unique.
   `projective_bracket` and `killingVector_bracket` send the two matrix
   commutators to the Lie bracket of the bulk fields. The chiral copies commute.
 
+### Area-limited information
+
+[AreaCapacity.lean](lean/FromAxioms/AreaCapacity.lean) uses `c = k_B = 1`,
+so `ℓ_P² = Gℏ`. Neither route assumes H. Each starts with a finite experiment
+and leaves the capacity of the region unspecified.
+
+- [x] **Count distinguishable states.** `perfect_readout` and `record_entropy`
+  give exactly `log W` for an equal mixture of `W` perfectly readable messages.
+  `count_of_entropy_le` and `finite_capacity` turn a common entropy bound on
+  all these experiments into a largest readable count.
+- [x] **Start a light sheet without H.** For zero initial entropy flux and
+  nonpositive initial expansion, `LightSheets.Beam.Evolution.of_empty_cut`
+  supplies the initial inequality in `given-entropy-flow`.
+- [x] **Count messages crossing the sheet.** `count_from_light_sheet` uses
+  `LightSheets.light_sheet_bound` and `final_area_nonneg` to prove
+  `W ≤ exp(A / (4Gℏ))`. The record must cross the sheet. The field and ray
+  equations and the local gradient bound remain hypotheses.
+- [x] **Derive the quarter from heat transfer.** Let `s(m)` be the net
+  entropy removed from the exterior as a Schwarzschild hole grows.
+  `entropy_from_cost` integrates `T(m) s'(m) ≤ 1` using
+  `Unruh.hawking_temperature` and `Scales.first_law`. This uses the
+  temperature at all positive masses and continuity of `s` at zero.
+- [x] **H under capture and the local heat law.** `area_capacity` gives
+  a largest count `N ≤ exp(A / (4Gℏ))`. For each readable size,
+  `Capturable` requires a process that absorbs the entropy of the equal
+  mixture within area `A`. `HeatLaw` bounds the rate for all allowed transfers.
+- [x] **Horizon saturation.** If a readable ensemble accounts for the
+  entropy of a reversible transfer at the full area, `horizon_saturation`
+  forces equality and uniform probabilities. With at most `ε` nats missing,
+  `horizon_lower_count` gives at least `exp(A / (4Gℏ) - ε)` levels.
+- [x] **Check sharpness.** `sharp_capacity` and `optimal_count` show that the
+  largest count across the abstract models is the exponential rounded down.
+  `saturation_gap` gives positive masses where the exponential is `n + 1/2`
+  for any positive integer `n`. Exact equality at every real mass is impossible.
+
+- [x] **Join the alternatives.** `area_limited_information` proves H for
+  every `Admissible` region. `readable_bits` translates the result into bits.
+  Either route suffices. Proving it applies is a separate task.
+- [x] **Test spatial balls.** `large_ball_obstruction` and
+  `no_uniform_bit_density` show that a fixed positive density of jointly
+  readable bits eventually exceeds the area limit. This leaves open
+  whether a physical model of the nine allows that density.
+- [x] **Quantify rounding.** `rounding_deficit` bounds the entropy loss
+  from rounding down to `N` by less than `1/N` nats.
+
+### Connections between proofs
+
+[Connections.lean](lean/FromAxioms/Connections.lean) links the following results.
+
+- [x] Derive the trace rule for a separating measurement on the three-ball
+  and the Schrödinger generator for the qubit rotation.
+- [x] Connect the swap decomposition to exclusion and its version for
+  amplitudes of two creation operators.
+- [x] Rule out Galilean boosts given bounded frame velocities.
+- [x] Derive charge conservation from scalar poles and polarization shifts.
+  Apply frame invariance to spin 1, spin 2 and higher-spin soft factors.
+- [x] Prove null propagation for waves of the classified linear equations,
+  the slow limit for a positive-frequency Klein-Gordon wave and the
+  relation between `α` and the radial Coulomb force.
+- [x] Connect horizon periods to Jacobson's heat coefficient and the
+  Schwarzschild quarter. `sphere_from_slab` shows that equality requires
+  saturation of the width bound and the gravitational radius.
+- [x] Evaluate Cardy's expression at the outer BTZ root and with the central
+  charge fixed by the stress transformation. Locate the transition horizon.
+
+### Machine-check every connection
+
+- [x] Read compiled proofs with [MapIndex.lean](lean/MapIndex.lean).
+  Classify every arrow and show the theorem path in the inspector.
+- [ ] Run `node map/tools/check.js --strict` after indexing. For every
+  `missing` pair prove a theorem applying the earlier result to establish
+  the later claim. List it on the destination box. Keep this open until
+  the strict check passes. A shared definition alone is insufficient.
+- [ ] Review each `premise` and `context` link against the actual theorem
+  hypotheses. Formalize the translation from each physical statement.
+  Replace `cited` links as proofs land. Keep `open` questions distinct.
+- [ ] For boxes with several claims, verify the dependencies of each claim.
+  One theorem call currently establishes a link between two boxes.
+
 ## Verification and handoff
 
-1. From `lean/` run `lake build` then `lake env lean Audit.lean`. Until an
-   assumption has been shown not to follow, require no project axioms beyond
-   propext, Classical.choice and Quot.sound. An axiom is allowed only for a
-   statement on the assumed list whose proof will not close, and the box must
-   say so. Check warnings, line lengths and placeholders.
-2. Add imports and rows to `lean/FromAxioms.lean`, source entries to
-   `tools/mksources.py`, exact references and hypotheses to `map/data-*.js`.
-   Run `python3 map/tools/leanindex.py` then `node map/tools/check.js` from the root.
-   The header count now comes from `formal.js`. Improve dependency detection using
-   elaborated Lean constants in place of text matching.
-3. Update `tools/checked.html` and the short explanatory sections in `info/index.html`.
+1. Keep the nine starting axioms. State extra inputs as hypotheses and
+   track their derivation. No skipped proofs or unchecked shortcuts.
+   Keep Lean lines within 100 characters and avoid long dashes. Preserve
+   `lean/FromAxioms/` over older drafts. Leave `fermat-abc/` and `hello-lean/` alone.
+2. Add modules and rows to `lean/FromAxioms.lean`. From `lean/` run `lake build`
+   then `lake env lean Audit.lean`. Require no project axioms and only
+   `propext`, `Classical.choice` and `Quot.sound`. Check warnings and hypotheses.
+3. Update `map/data-*.js` and `MAP_RECENT`. From the root run
+   `python3 map/tools/leanindex.py` then `node map/tools/check.js`.
+   The index rebuilds Lean and the checker rejects stale sources.
+4. Update `tools/mksources.py`, `tools/checked.html` and `info/index.html`.
    Run `python3 tools/mksources.py` then
-   `python3 tools/insert_checked.py THEOREMS FILES LINES` with the printed counts.
-   Render both local pages and check links, search and layout.
-4. The repository is public. GitHub Pages serves this site from `main`.
-   The proof map is https://kuprel.github.io/physics-lean/ and the long page
-   is https://kuprel.github.io/physics-lean/info/ . The old map address
-   redirects to the front page. Push `main` after every major theorem so the
-   page stays current.
-5. Verify the updated field references and integrated build. Update the
-   Schrödinger, uncertainty, smallest length, force sign and area boxes.
-   Distinguish algebraic free fields and tree amplitudes from a continuum
-   interacting QFT.
+   `python3 tools/insert_checked.py THEOREMS FILES LINES` with the printed
+   counts. Check both pages, search, proof links and layout locally.
+5. GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/)
+   and [essay](https://kuprel.github.io/physics-lean/info/) from `main`.
+   The old map address redirects to the front page. Push `main` after
+   each major theorem when publishing.
 
-## Still to prove (55)
+## Still to prove
 
-In dependency order. An item comes after the items it rests on. For an
-assumption, try to prove it from the axioms. If that proof will not close,
-state it as an axiom and change the box. For a cited box, prove it and move
-the box to checked.
+Each box below is a theorem to prove or an assumption to discharge. A cited
+box becomes checked when Lean proves the stated claim with its actual
+hypotheses. For an assumed box, first try to derive it from the axioms.
+If a separate input is needed, state it explicitly and record why.
 
-- [ ] The parts of a density matrix obey `S(A) + S(B) ≥ S(AB)`.
-- [ ] Temperature is defined by `1/T = dS/dE`. A small change of energy at that
-  temperature obeys `dE = T dS`. The black-hole first law in `Scales` is the
-  special case already proved. A system in contact with a bath at temperature
-  `T` occupies a level of energy `E` with odds proportional to `e^{-E/kT}`.
-  Planck's distribution is that rule for the modes of a field. The same factor
-  gives the KMS period: a thermal two-point function repeats in imaginary time
-  with period `ℏ/(kT)`. That period is the second fact of
-  `given-horizon-fields`.
-- [ ] `given-turns`. Step 2 gives enough rotations to carry any pure state to any
-  other. The published proof of the three-dimensional ball uses that fact and
-  does not need a free turn about every axis. Formalize that argument. It
-  discharges the assumption that every rotation about a chosen axis is
-  allowed, including when the bit is one half of a pair.
-- [ ] From S1, the reversible changes satisfy `U(s + t) = U(s) U(t)`, the
-  hypothesis of `Continuity.schrodinger_from_continuity`. Those changes are
-  unitary, by `Qubit.U_unitary` for one bit, and that is the hypothesis of
-  `Continuity.schrodinger_for_matrices`. From `Universal.generated_iff`, the
-  exponentials of the generated trace-zero anti-Hermitian `4×4` matrices are
-  every special unitary `4×4` matrix.
-- [ ] `quantum-theory`. The five axioms leave only quantum theory for any number
-  of levels and for pairs. States are density matrices, reversible changes are
-  unitary, and the odds are the trace rule. This is the Hardy and
-  Masanes-Müller theorem, and almost every later box passes through it.
-- [ ] Position and momentum are built as a pair with `xp - px = iℏ`, so the
-  uncertainty relation is not an extra input.
-- [ ] A slow particle in space has Hamiltonian `p² / 2m`. An electron bound by
-  `QEDCoulomb.coulomb_force` has energies proportional to `-1/n²`. Those are
-  the levels of hydrogen, that operator plus the Coulomb potential. The
-  exclusion principle, already checked for spin 1/2 and still open for every
-  spin, puts at most two electrons in each level. That is why atoms have shells.
-  The periodic table, bonds, and reactions stay off the list.
-- [ ] `given-linear`. From S1, a change of frame is an affine map of position and
-  time: no place and no moment is special. `Relativity.one_parameter_family`
-  already turns a straight-line map into the one constant `K`. Extend that
-  family from one dimension of space to three. The map keeps the direction of
-  one axis. `Relativity` already turns a positive `K` into one top speed shared
-  by every observer. S2 is what forces `K > 0`. That top speed is checked once
-  this map is in place.
+### Entanglement and measurement
+
+- [ ] Purify any density matrix using `Universal.mixture_of_orthogonal_pure_states`.
+  Prove that the two parts of a pure state have the same nonzero eigenvalues
+  with multiplicity, hence the same entropy. Deduce `|S(A) - S(B)| ≤ S(AB)`.
+- [ ] Prove strong subadditivity `S(ABC) + S(B) ≤ S(AB) + S(BC)` for finite
+  density matrices. The interval inequalities in `Holography` concern
+  specific length formulas. This result must work for arbitrary states.
+- [ ] For orthogonal projectors `Pᵢ` summing to the identity, write the outcome
+  into an orthogonal record. Trace out the record to get `∑ᵢ Pᵢ ρ Pᵢ`.
+  Condition on a positive-probability outcome to get `Pᵢ ρ Pᵢ / tr(ρ Pᵢ)`
+  and prove repeatability. Check the rank-one qubit case against `Qubit.born_rule`.
+- [ ] Exhibit two state changes with the same outcome probabilities and
+  different conditional states. Identify the extra assumption used for the
+  projective update. The question of a single observed outcome stays in Bonus.
+
+### Temperature and thermal states
+
+- [ ] With all work parameters fixed, turn `dS/dE = 1/T` into `dE = T dS`
+  for `T > 0`. Recover `Scales.first_law` with `E = M c²`.
+- [ ] Normalize the Gibbs weights `exp(-Eᵢ/(k T))` for finitely many levels.
+  Prove they uniquely maximize Shannon entropy at their mean energy.
+  State the bath assumptions that give those weights.
+- [ ] Sum the geometric series for one boson mode of positive frequency.
+  Derive the mean occupation `1/(exp(ℏω/(k T)) - 1)` and match it to
+  `Unruh.planck_at_unruh_temperature`.
+- [ ] Derive the KMS boundary relation for a Gibbs state by cycling the trace.
+  Track the exchange of the two operators under the imaginary-time shift
+  `ℏ/(k T)`. Show why the bosonic correlator used in `Unruh` has that period.
+
+### From the state set to the qubit
+
+- [ ] **From affine to linear maps.** Prove continuity of the action of
+  `Symmetries.Symmetry S`. Average an orbit to find a fixed point `c` in `S`.
+  Translate by `c` and show that the linear parts act continuously on `S - c`.
+- [ ] **From compactness to the ball.** Use `Setting.convex_of_forgetting`,
+  `symmetry_topologicalGroup` and `symmetry_compactSpace` in a single application
+  of `BitAxioms.bit_is_a_ball_from_axioms`. Transport pure states and
+  `SureYesIsUnique` through the translation. Keep A4 explicit.
+- [ ] Carry an A4 path from the identity to a pole flip into the ball
+  coordinates. Supply the continuous orthogonal matrices and both endpoints
+  required by `ThreeDimensions.two_le_of_smooth_flip`.
+- [ ] Define `K(N)` by the dimension of the span of unnormalized states.
+  Derive `Counting.CountMultiplies` from A2 and independent product
+  preparations. Derive `Counting.CountIncreases` from the proper faces in A3.
+  Prove `K(2)` is one more than the ball dimension.
+- [ ] Derive the real and quaternionic Hermitian matrix counts in
+  `Counting.Kreal` and `Counting.Kquaternion`. Compare with the complex
+  count in `Composite.hermitian_count`.
+- [ ] Derive the nonnegative joint weights and the dimension of the `00, 11`
+  face used by `ThreeDimensions.bit_has_three_dimensions_of_count` from the
+  product measurements and A3. The two-qubit witness checks the converse.
+- [ ] `given-turns`. Replace the hypothesis of all independent turns about
+  a chosen axis with the published argument using transitivity on pure
+  states. Prove the dimension bound for a bit that is one half of a pair.
+- [ ] Transport the abstract state set and effects along an isometry to
+  `EuclideanSpace ℝ (Fin 3)`. The trace calculation there is checked
+  by `Connections.trace_of_separating_measurement`.
+
+### Quantum theory and dynamics
+
+- [ ] Lift `Universal.generated_iff` from generators to the group. Give every
+  element of `SU(4)` a traceless anti-Hermitian logarithm. Prove which
+  exponentials the allowed one-bit changes and one interaction can reach.
+- [ ] `quantum-theory`. Complete the Hardy and Masanes-Müller reconstruction
+  for pairs and then for arbitrary finite capacity. Identify states, effects,
+  reversible dynamics and the trace rule. The existing `obeys-axioms` box
+  starts with quantum theory and checks the reverse implication.
+- [ ] Derive `U(s + t) = U(s) U(t)` from composition and time homogeneity in S1.
+  Supply a continuous unitary family to `Continuity.schrodinger_for_matrices`,
+  accounting for the choice of phase. Check the one-bit case with `Qubit.U_unitary`.
+- [ ] Build position and momentum on a common invariant domain, for example
+  Schwartz functions with the `L²` inner product. Prove symmetry and
+  `(xp - px)ψ = iℏψ` there and apply `Uncertainty.canonical_pair`.
+  `no_canonical_pair_of_matrices` rules out a finite matrix model.
+- [ ] Extend `QuantumField.slow_packet_obeys_schrodinger` from finite sums
+  in one dimension to wave packets in three dimensions. Bound the error
+  after removing the rest phase and identify the Hamiltonian `p²/(2m)`.
+- [ ] Add the potential from `QEDCoulomb.coulomb_from_exchange`. Derive the
+  hydrogen bound energies proportional to `-1/n²`. Use spin and exclusion
+  to count two electrons per spatial orbital and `2n²` places in shell `n`.
+  The periodic table, bonds and reactions remain outside the scope.
+
+### Relativity and particles
+
+- [ ] `given-linear`. Derive affine frame changes and extend them to three
+  spatial dimensions. Derive a bound on frame velocities from S2 to apply
+  `Connections.bounded_frames`.
+
 - [ ] `Spin.little_group_massless` and `Spin.translations_act_trivially`
   describe the changes of frame that keep a light ray's momentum, and they
   force the shifts to act as zero. Build the massless particle those rules
@@ -239,8 +445,9 @@ the box to checked.
   z in the symmetric gauge, the linear term is the orbital generator plus
   twice the spin generator, the quadratic term stays, and the tree-level
   ratio is g = 2.
-- [ ] Prove the one-loop excess `α/2π` over g = 2. Then move the `g-two` box
-  from cited to checked.
+- [ ] Prove the one-loop contribution `(g - 2)/2 = α/(2π)`. Move `g-two`
+  to checked once both the tree and one-loop results are proved.
+
 - [ ] `QuantumField.fock_canonical` is the rule `qp - pq = i` for the field and
   its partner on the lattice. Identify that partner with the rate of change
   of the field at a point. The continuum limit of the lattice is proved for
@@ -287,13 +494,12 @@ the box to checked.
   surface makes the entropy of the radiation rise and then fall. This is the
   2019 calculation. It uses the length rule in `given-rt`. The same fall for
   a universe with no anti-de Sitter boundary stays in Bonus.
-- [ ] `given-two-derivatives`. The equations of light and of gravity are linear
-  in the field and have exactly two derivatives. Derive that restriction, or
-  show that terms with more derivatives are forced to vanish at the energies
-  where the axioms apply. `Scales.suppression_identity` makes each extra pair
-  of derivatives smaller by `(ℓ_P / r)²`, so the two-derivative classification
-  is the equation at those energies. If neither closes, the two-derivative
-  restriction is an axiom.
+### Forces and geometry
+
+- [ ] `given-two-derivatives`. Derive the two-derivative approximation for
+  the linearized equations. Bound the errors from higher terms using
+  `Scales.suppression_identity`. Suppression alone does not imply vanishing.
+
 - [ ] `Forces.charges_form_lie_algebra` assumes that the commutator of two charge
   matrices is a sum of those matrices. Prove that assumption from the soft
   factor for two spin-1 carriers at once, the same demand as
@@ -312,9 +518,10 @@ the box to checked.
   system on that patch. When the connection vanishes and the metric is
   Minkowski, `Maxwell.current` reduces to the divergence in
   `Forces.maxwell_unique`. The flat case is already checked for one plane wave.
-- [ ] The connection, the Riemann tensor and Einstein's tensor in `Curvature`
-  are tensors. If an identity among them holds in one coordinate system on a
-  patch, it holds in every coordinate system on that patch.
+- [ ] Derive the transformation law for connection coefficients, including
+  second derivatives of the coordinate change. Show that the extra terms
+  cancel in the Riemann and Einstein tensors.
+
 - [ ] The metric is the geometry every particle experiences. A free particle
   follows a geodesic of that metric, and a light ray is a geodesic of zero
   length. Those directions are the light cones of the metric. `Maxwell.lorentz_force_from_field_equations` is the same path once
@@ -347,11 +554,12 @@ the box to checked.
   mass `M` is wrapped in a horizon of radius `2GM/c²`, and nothing inside can
   signal out. This is the only spherically symmetric vacuum solution, so the
   radius is fixed by the mass alone. That is Birkhoff's theorem.
-- [ ] A closed trapped surface, together with the null energy condition, forces
-  a light ray to end after a finite parameter. This is Penrose's theorem.
-  Schwarzschild's horizon is the example on the `black-hole-radius` line. The
-  quantum theory of the region where the ray ends stays the Bonus item on the
-  Planck length, the interior, and the beginning.
+- [ ] Prove Penrose's theorem for a noncompact Cauchy hypersurface,
+  null convergence and a closed future trapped surface. Conclude future
+  null geodesic incompleteness.
+
+### Horizon fields and thermodynamics
+
 - [ ] The vacuum two-point function of a massless free field is
   `1/(4π² × interval)`. This is the first fact of `given-horizon-fields`.
 - [ ] A mixing of wave modes with Bogoliubov coefficients `α` and `β` obeying
@@ -378,11 +586,12 @@ the box to checked.
   `Scales.quarter_is_forced` on that horizon, the circumference divided by
   `4G`. Cardy's leading count and the vacuum energy `-1/(8G)` are the two
   items above.
-- [ ] `given-entropy-flow`. Along each light ray, matter has a differentiable
-  entropy flux. Its derivative is bounded by the null energy density times
-  `2π/ℏ`. That bound is `dE = T dS` at the Unruh temperature. The flux starts
-  no larger than the rate of area loss. That initial bound is H on a patch,
-  so it waits on the area-bound item in Bonus.
+
+### Light sheets and the gravity argument
+
+- [ ] `given-entropy-flow`. Give a matter model with a differentiable flux
+  and derive `s' ≤ (2π/ℏ) T(k,k)` on each generator. Show when the starting
+  inequality holds for cuts with nonzero flux. The empty cut is checked.
 - [ ] `given-slab`. Two opposite light sheets through one slab use equal initial
   area units and zero initial expansion, measure the same total entropy, and
   have matching focusing budgets. With no shear and nonnegative null energy
@@ -402,15 +611,18 @@ the box to checked.
 - [ ] A homogeneous isotropic metric reduces Einstein's equation to an equation
   for the scale factor `a(t)`. This is the Friedmann equation. de Sitter is
   the case with nothing in it but `Λ`.
-- [ ] An expanding universe, with scale factor `a(t)` and `ä > 0`, has an
-  observer horizon of finite area. The acceleration `ä > 0` is the case of
-  the Friedmann equation.
+- [ ] Prove a finite observer horizon when the future integral of `dt/a(t)`
+  converges. Test why acceleration alone is insufficient with
+  `a(t) = t log t` for `t > 1`.
+
+### Charges and the formula
+
 - [ ] `Charges.family` builds one family as three colours, a left-handed weak
   pair of quarks and one of leptons, and right-handed singles, with no
   right-handed neutrino. The W turns an up quark into a down quark and a
   neutrino into an electron, so `down = up - 1` and `neutrino = electron + 1`.
   `charges_forced` and `hypercharges_forced` take this shape as given. Derive
-  the shape. If the proof will not close, it is the axiom that names the
+  the shape. Until derived, keep the family as an input specifying the
   shape. Why this cast, and the measured numbers, stay on the Bonus line.
 - [ ] `anomalies`. A chiral gauge theory is consistent only when the four sums
   over the charges vanish. `Charges` still takes those sums as hypotheses.
@@ -440,55 +652,27 @@ the box to checked.
 
 ## Bonus
 
-These have no proof in the literature yet. They come after every published
-result on this list is formalized. Easiest first. An assumption the
-literature treats as an input stays above, and becomes an axiom if its proof
-will not close.
+These are research questions. Keep any additional physical principles visible
+as assumptions even when all the mathematics downstream has been checked.
 
-- [ ] A measurement is a partition of the pure states into outcomes. The chance
-  that a measurement along a surface point says yes is `Qubit.born_rule`, the
-  trace `(1 + r · n) / 2`. `Ball.born_rule_on_the_ball` is the same rule on
-  the ball, and `Capacity.probabilities_sum_to_one` says the chances of one
-  measurement add to 1. The state after the outcome is the pure state of the
-  outcome. That update is the rule Part one left out. Prove it is the only
-  update compatible with A2 and A5. A process counts as a measurement when
-  the interaction writes the outcome into a record and the reduced state is
-  diagonal in that basis. That is the decoherence on the map: a large object
-  is then not seen in two places at once. The diagonal record still lists
-  every outcome. Prove from A2 and A5 which one occurs. If the update will
-  not follow, it is the axiom. If the selection of one outcome will not
-  follow, that selection is the axiom.
-- [ ] From `Holography.covariant_entropy_bound_for_bundle` and from
-  `S ≤ k log W`, the inequality in the Shannon item, the number of mutually
-  distinguishable levels inside a closed surface is at most
-  `exp(A / (4 ℓ_P²))`. A horizon that saturates
-  the quarter-area law reaches that count. The page marks H as a conjecture.
-  Prove this count, so H is not an extra axiom. The initial bound in
-  `given-entropy-flow` is this count on a patch, so this proof does not use
-  that bound.
-- [ ] One boundary theory carries all three of these, with the same central
-  charge `c = 3L/(2G)`: the stress tensor of `AdSStress.unique_stress`, the
-  value `AdSSymmetry.central_charge`, and the interval entropies of
-  `Holography.interval_entropy_limit`. Its Hilbert space is the Fock space of
-  that theory. H holds for the bulk regions. For a horizon of that area the
-  bulk space and the boundary space are the same space. This is Maldacena's
-  conjecture. The AdS₃ length-entropy match in `given-rt` stays above,
-  because that calculation is published. The free-scalar dictionary and the
-  smearing of a bulk field are the items in Still to prove.
-- [ ] The finite-area observer horizon is the expanding-universe item in Still
-  to prove. The number of levels on that horizon is the bound H for that
-  area. Give the
-  theory that lives on the horizon. It has no boundary at infinity of the
-  anti-de Sitter kind. No such theory is known.
-- [ ] Derive the number of dimensions: three of space and one of time. The
-  ledger lists this count as put in by hand. If it will not follow from the
-  axioms, it is the axiom that names the dimension.
-- [ ] `given-cast`. Derive which particles exist: light, eight gluons, the W
-  and Z, three families of quarks and leptons, and the Higgs. Derive the
-  measured numbers in the formula, apart from `Λ`, which is the later item.
-  The shape of one family is the item in Still to prove. This line is why
-  that cast is the one in our world. If it will not follow from the axioms,
-  it becomes the axiom that names the particles and the numbers.
+
+### Measurement and holography
+
+- [ ] `measurement`. Determine which interactions make a stable record,
+  and whether the axioms select one outcome. A diagonal reduced state
+  still contains the probabilities of every outcome. The repeatable
+  projective update belongs to the finite measurement proofs above.
+- [ ] Construct a boundary theory matching `AdSStress`, `AdSSymmetry` and
+  `Holography`. Identify the bulk regions it encodes and test saturation.
+- [ ] Construct a description of a cosmological horizon with no AdS
+  boundary. Determine whether the area bound applies to its records.
+
+### The measured inputs
+
+- [ ] Derive three spatial dimensions and one time dimension.
+- [ ] `given-cast`. Explain the particle content, the number of families
+  and measured parameters. Keep unexplained values as experimental inputs.
+
 - [ ] Which neutrino case is ours. `Charges.family` assumes no right-handed
   neutrino, and that shape is the item in Still to prove. A right-handed
   neutrino whose mass works like the electron's leaves one free charge:
@@ -534,32 +718,15 @@ will not close.
   and the formula's `(R - 2Λ) / (16πG)` allows it. Prove which finite part of
   the sum the axioms remove. What remains is the measured `Λ`: nearly zero,
   and yet not zero.
-- [ ] What the theory does at the Planck length, inside a black hole, and at
-  the start of the universe. The length is already
-  `Scales.planck_length_exponents`. `Edge.smallest_length` says a probe of
-  detail finer than `√(2 G ℏ / c³)` makes a black hole, and
-  `Scales.suppression_identity` makes every higher term in the formula as
-  large as the terms kept. State the theory that replaces the formula at
-  that length, and prove it gives the formula back at distances large
-  compared with `Scales.planck_length_value`. The space of a region is the
-  finite-dimensional space in the area-bound item above, of dimension at
-  most `exp(A / (4 ℓ_P²))`. Name that space, and the rule by which a state
-  in it changes with time. It is not a copy of a field at every point.
-  `Edge.volume_count_over_area_bound` makes a count of one cell per Planck
-  volume larger than the area bound, so the shorter modes are absent from
-  that space. Nobody yet knows the statement that replaces S2, nor a theory
-  in which the order of events is uncertain and that still gives the formula
-  at long distance. State both. A black hole radiates at
-  `Unruh.hawking_temperature`. Exact thermality would take a pure state to a
-  mixed state, and A4 says a change can be undone, so the final state has to
-  be pure. Prove the entropy of the radiation comes back down. The rise and
-  fall in anti-de Sitter space is the item in Still to prove. This line is
-  the `information-paradox` box for a universe with no anti-de Sitter boundary.
-  The theory on the cosmological horizon is the expanding-universe item in
-  this section. The flat-space derivation of Einstein's equation stops where
-  the curvature is too violent for that starting point, which includes the
-  beginning. Penrose's theorem, that a trapped surface ends a light ray, is
-  the item in Still to prove. Give the state in that same finite space, and the rule that
-  takes it to the later universe with scale factor `a(t)`. That state is
-  special enough that the entropy then increases on the way. That is the
-  arrow of time.
+### Quantum gravity
+
+- [ ] Explain the microscopic theory at `Scales.planck_length_value`.
+  Recover the low-energy formula and quantify its corrections. Test
+  the probe estimate behind `Edge.smallest_length`.
+- [ ] `causal-order`. Describe superposed causal orders and recover S2
+  where a classical geometry emerges.
+- [ ] `information-paradox`. Show how radiation recovers a pure state
+  after evaporation without an AdS boundary. Track the correlations
+  that allow an approximately thermal spectrum.
+- [ ] Give initial conditions and evolution for the early universe.
+  Derive the large-scale expansion and explain the entropy arrow.

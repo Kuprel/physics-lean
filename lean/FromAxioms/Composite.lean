@@ -18,6 +18,9 @@ This file checks three claims of the page.
 * Rule S2 (no signalling) holds in quantum theory.
   Whatever Alice does to her half, Bob's reduced state stays the same.
   See `no_signalling`, `no_signalling_unitary` and `no_signalling_probability`.
+* `ptraceA` is Bob's reduced state and `ptraceB` is Alice's. Both keep
+  positivity and trace. See `ptraceA_posSemidef`, `ptraceB_posSemidef`,
+  `ptraceA_trace`, `ptraceB_trace`, `reduced_state` and `reduced_state_alice`.
 
 It also checks that operations on the two sides commute (`spacelike_commute`),
 that product states give product statistics (`product_correlations_factorize`),
@@ -210,6 +213,15 @@ omit [DecidableEq m] [Fintype n] [DecidableEq n] in
 theorem ptraceA_apply (ρ : Matrix (m × n) (m × n) ℂ) (j j' : n) :
     ptraceA ρ j j' = ∑ i, ρ (i, j) (i, j') := rfl
 
+/-- Alice's reduced state. Sum the state of the pair over Bob's levels. -/
+def ptraceB (ρ : Matrix (m × n) (m × n) ℂ) : Matrix m m ℂ :=
+  fun i i' => ∑ j, ρ (i, j) (i', j)
+
+omit [Fintype m] [DecidableEq m] [DecidableEq n] in
+/-- Entry formula for Alice's reduced state. -/
+theorem ptraceB_apply (ρ : Matrix (m × n) (m × n) ℂ) (i i' : m) :
+    ptraceB ρ i i' = ∑ j, ρ (i, j) (i', j) := rfl
+
 omit [DecidableEq n] in
 /-- Entry formula for a state of the pair times an observable of Bob alone. -/
 theorem mul_one_kronecker_apply (ρ : Matrix (m × n) (m × n) ℂ) (F : Matrix n n ℂ)
@@ -288,6 +300,286 @@ theorem no_signalling_probability {ι : Type*} [Fintype ι] (K : ι → Matrix m
       (ρ * ((1 : Matrix m m ℂ) ⊗ₖ F)).trace := by
   simp only [reduced_state]
   rw [← Matrix.trace_sum, ← Matrix.sum_mul, no_signalling K hK ρ]
+
+/-! ## Both reduced states are states -/
+
+omit [DecidableEq m] in
+/-- Entry formula for a state of the pair times an observable of Alice alone. -/
+theorem mul_kronecker_one_apply (ρ : Matrix (m × n) (m × n) ℂ) (E : Matrix m m ℂ)
+    (p : m × n) (i' : m) (j' : n) :
+    (ρ * (E ⊗ₖ (1 : Matrix n n ℂ))) p (i', j') = ∑ k, ρ p (k, j') * E k i' := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  suffices ∑ l, ρ p (k, l) * (E ⊗ₖ (1 : Matrix n n ℂ)) (k, l) (i', j') =
+      ρ p (k, j') * (E ⊗ₖ (1 : Matrix n n ℂ)) (k, j') (i', j') by
+    simp only [Matrix.kronecker_apply, Matrix.one_apply, if_true, mul_one] at this ⊢
+    exact this
+  apply Finset.sum_eq_single_of_mem j' (Finset.mem_univ _)
+  intro l _ hl
+  simp [hl]
+
+omit [DecidableEq m] in
+/-- Everything Alice can measure alone is fixed by her reduced state.
+The expectation of `E ⊗ₖ 1` in the state of the pair equals
+the expectation of `E` in Alice's reduced state. -/
+theorem reduced_state_alice (ρ : Matrix (m × n) (m × n) ℂ) (E : Matrix m m ℂ) :
+    (ρ * (E ⊗ₖ (1 : Matrix n n ℂ))).trace = (ptraceB ρ * E).trace := by
+  simp only [Matrix.trace, Matrix.diag_apply]
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [mul_kronecker_one_apply]
+  rw [Matrix.mul_apply, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [ptraceB_apply, ← Finset.sum_mul]
+
+omit [DecidableEq m] [DecidableEq n] in
+/-- Bob's reduced state has the same trace as the state of the pair. -/
+theorem ptraceA_trace (ρ : Matrix (m × n) (m × n) ℂ) :
+    (ptraceA ρ).trace = ρ.trace := by
+  simp only [Matrix.trace, Matrix.diag_apply]
+  rw [Fintype.sum_prod_type_right]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [ptraceA_apply]
+
+omit [DecidableEq m] [DecidableEq n] in
+/-- Alice's reduced state has the same trace as the state of the pair. -/
+theorem ptraceB_trace (ρ : Matrix (m × n) (m × n) ℂ) :
+    (ptraceB ρ).trace = ρ.trace := by
+  simp only [Matrix.trace, Matrix.diag_apply]
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [ptraceB_apply]
+
+/-- Swap the order of summation over three finite index types. -/
+private theorem sum_comm3 {α β γ M : Type*} [Fintype α] [Fintype β] [Fintype γ]
+    [AddCommMonoid M] (f : α → β → γ → M) :
+    ∑ c, ∑ b, ∑ a, f a b c = ∑ a, ∑ b, ∑ c, f a b c := by
+  rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)]
+
+omit [DecidableEq m] [DecidableEq n] in
+private theorem ptraceA_quadratic (ρ : Matrix (m × n) (m × n) ℂ) (x : n → ℂ) :
+    star x ⬝ᵥ ((ptraceA ρ) *ᵥ x) =
+      ∑ i, ∑ j, ∑ j', star (x j) * ρ (i, j) (i, j') * x j' := by
+  rw [Matrix.dot_mulVec_eq_sum_sum]
+  simp_rw [ptraceA_apply, mul_assoc, Finset.sum_mul, Finset.mul_sum, ← mul_assoc]
+  exact sum_comm3 fun i j j' => star (x j) * ρ (i, j) (i, j') * x j'
+
+omit [DecidableEq m] [DecidableEq n] in
+/-- A sum over the pair depends only on Alice's level `i` when the other levels vanish. -/
+private theorem sum_fix_left {β : Type*} [AddCommMonoid β] (i : m) (g : m × n → β)
+    (h : ∀ p, p.1 ≠ i → g p = 0) : ∑ p, g p = ∑ j, g (i, j) := by
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_eq_single i (fun i' _ hi => ?_)
+    (fun hnot => absurd (Finset.mem_univ i) hnot)
+  exact Finset.sum_eq_zero fun j _ => h (i', j) hi
+
+omit [DecidableEq m] [DecidableEq n] in
+/-- A sum over the pair depends only on Bob's level `j` when the other levels vanish. -/
+private theorem sum_fix_right {β : Type*} [AddCommMonoid β] (j : n) (g : m × n → β)
+    (h : ∀ p, p.2 ≠ j → g p = 0) : ∑ p, g p = ∑ i, g (i, j) := by
+  rw [Fintype.sum_prod_type_right]
+  refine Finset.sum_eq_single j (fun j' _ hj => ?_)
+    (fun hnot => absurd (Finset.mem_univ j) hnot)
+  exact Finset.sum_eq_zero fun i _ => h (i, j') hj
+
+omit [DecidableEq n] in
+private theorem ptraceA_slice_quadratic (ρ : Matrix (m × n) (m × n) ℂ)
+    (x : n → ℂ) (a : m) :
+    star (fun p : m × n => if p.1 = a then x p.2 else 0) ⬝ᵥ
+        (ρ *ᵥ fun p : m × n => if p.1 = a then x p.2 else 0) =
+      ∑ j, ∑ j', star (x j) * ρ (a, j) (a, j') * x j' := by
+  set v : m × n → ℂ := fun p => if p.1 = a then x p.2 else 0
+  have hv0 : ∀ p, p.1 ≠ a → v p = 0 := by
+    intro p hp
+    simp only [v, if_neg hp]
+  have hva : ∀ j, v (a, j) = x j := by
+    intro j
+    simp only [v, if_pos rfl]
+  have hexpand :
+      star v ⬝ᵥ (ρ *ᵥ v) =
+        ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q := by
+    rw [Matrix.dot_mulVec_eq_sum_sum]
+    refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => ?_
+    rw [Pi.star_apply]
+  have houter :
+      ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q =
+        ∑ j', ∑ p, star (v p) * ρ p (a, j') * v (a, j') := by
+    refine sum_fix_left a (fun q => ∑ p, star (v p) * ρ p q * v q) ?_
+    intro q hq
+    rw [hv0 q hq]
+    exact Finset.sum_eq_zero fun _ _ => mul_zero _
+  rw [hexpand, houter]
+  have hinner : ∀ j', ∑ p, star (v p) * ρ p (a, j') * v (a, j') =
+      ∑ j, star (x j) * ρ (a, j) (a, j') * x j' := by
+    intro j'
+    rw [hva]
+    refine (sum_fix_left a (fun p => star (v p) * ρ p (a, j') * x j') ?_).trans ?_
+    · intro p hp
+      rw [hv0 p hp, star_zero, zero_mul, zero_mul]
+    · refine Finset.sum_congr rfl fun _ _ => ?_
+      rw [hva]
+  simp_rw [hinner]
+  rw [Finset.sum_comm]
+
+omit [DecidableEq m] [DecidableEq n] in
+private theorem ptraceB_quadratic (ρ : Matrix (m × n) (m × n) ℂ) (x : m → ℂ) :
+    star x ⬝ᵥ ((ptraceB ρ) *ᵥ x) =
+      ∑ j, ∑ i, ∑ i', star (x i) * ρ (i, j) (i', j) * x i' := by
+  rw [Matrix.dot_mulVec_eq_sum_sum]
+  simp_rw [ptraceB_apply, mul_assoc, Finset.sum_mul, Finset.mul_sum, ← mul_assoc]
+  exact sum_comm3 fun j i i' => star (x i) * ρ (i, j) (i', j) * x i'
+
+omit [DecidableEq m] in
+private theorem ptraceB_slice_quadratic (ρ : Matrix (m × n) (m × n) ℂ)
+    (x : m → ℂ) (b : n) :
+    star (fun p : m × n => if p.2 = b then x p.1 else 0) ⬝ᵥ
+        (ρ *ᵥ fun p : m × n => if p.2 = b then x p.1 else 0) =
+      ∑ i, ∑ i', star (x i) * ρ (i, b) (i', b) * x i' := by
+  set v : m × n → ℂ := fun p => if p.2 = b then x p.1 else 0
+  have hv0 : ∀ p, p.2 ≠ b → v p = 0 := by
+    intro p hp
+    simp only [v, if_neg hp]
+  have hvb : ∀ i, v (i, b) = x i := by
+    intro i
+    simp only [v, if_pos rfl]
+  have hexpand :
+      star v ⬝ᵥ (ρ *ᵥ v) =
+        ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q := by
+    rw [Matrix.dot_mulVec_eq_sum_sum]
+    refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => ?_
+    rw [Pi.star_apply]
+  have houter :
+      ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q =
+        ∑ i', ∑ p, star (v p) * ρ p (i', b) * v (i', b) := by
+    refine sum_fix_right b (fun q => ∑ p, star (v p) * ρ p q * v q) ?_
+    intro q hq
+    rw [hv0 q hq]
+    exact Finset.sum_eq_zero fun _ _ => mul_zero _
+  rw [hexpand, houter]
+  have hinner : ∀ i', ∑ p, star (v p) * ρ p (i', b) * v (i', b) =
+      ∑ i, star (x i) * ρ (i, b) (i', b) * x i' := by
+    intro i'
+    rw [hvb]
+    refine (sum_fix_right b (fun p => star (v p) * ρ p (i', b) * x i') ?_).trans ?_
+    · intro p hp
+      rw [hv0 p hp, star_zero, zero_mul, zero_mul]
+    · refine Finset.sum_congr rfl fun _ _ => ?_
+      rw [hvb]
+  simp_rw [hinner]
+  rw [Finset.sum_comm]
+
+open scoped ComplexOrder
+
+omit [DecidableEq m] [DecidableEq n] [Fintype n] in
+private theorem ptraceA_isHermitian {ρ : Matrix (m × n) (m × n) ℂ}
+    (hρ : ρ.PosSemidef) : (ptraceA ρ).IsHermitian := by
+  ext j j'
+  rw [Matrix.conjTranspose_apply, ptraceA_apply, ptraceA_apply, star_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  exact hρ.isHermitian.apply (i, j) (i, j')
+
+omit [DecidableEq m] [DecidableEq n] [Fintype m] in
+private theorem ptraceB_isHermitian {ρ : Matrix (m × n) (m × n) ℂ}
+    (hρ : ρ.PosSemidef) : (ptraceB ρ).IsHermitian := by
+  ext i i'
+  rw [Matrix.conjTranspose_apply, ptraceB_apply, ptraceB_apply, star_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  exact hρ.isHermitian.apply (i, j) (i', j)
+
+omit [DecidableEq n] in
+/-- Bob's reduced state of a positive matrix is positive. -/
+theorem ptraceA_posSemidef {ρ : Matrix (m × n) (m × n) ℂ} (hρ : ρ.PosSemidef) :
+    (ptraceA ρ).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (ptraceA_isHermitian hρ) fun x => ?_
+  rw [ptraceA_quadratic ρ x]
+  have hsum := Finset.sum_congr (s₁ := Finset.univ) rfl
+    fun i _ => ptraceA_slice_quadratic ρ x i
+  rw [← hsum]
+  exact Finset.sum_nonneg fun i _ => hρ.dotProduct_mulVec_nonneg _
+
+omit [DecidableEq m] in
+/-- Alice's reduced state of a positive matrix is positive. -/
+theorem ptraceB_posSemidef {ρ : Matrix (m × n) (m × n) ℂ} (hρ : ρ.PosSemidef) :
+    (ptraceB ρ).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (ptraceB_isHermitian hρ) fun x => ?_
+  rw [ptraceB_quadratic ρ x]
+  have hsum := Finset.sum_congr (s₁ := Finset.univ) rfl
+    fun j _ => ptraceB_slice_quadratic ρ x j
+  rw [← hsum]
+  exact Finset.sum_nonneg fun j _ => hρ.dotProduct_mulVec_nonneg _
+
+omit [DecidableEq m] [DecidableEq n] [Fintype n] in
+/-- Tracing out Alice from a product leaves Bob's factor times Alice's trace. -/
+theorem ptraceA_kronecker (α : Matrix m m ℂ) (β : Matrix n n ℂ) :
+    ptraceA (α ⊗ₖ β) = α.trace • β := by
+  ext j j'
+  simp only [ptraceA_apply, Matrix.kronecker_apply, Matrix.smul_apply, Matrix.trace,
+    Matrix.diag_apply, smul_eq_mul]
+  rw [← Finset.sum_mul]
+
+omit [DecidableEq m] [DecidableEq n] [Fintype m] in
+/-- Tracing out Bob from a product leaves Alice's factor times Bob's trace. -/
+theorem ptraceB_kronecker (α : Matrix m m ℂ) (β : Matrix n n ℂ) :
+    ptraceB (α ⊗ₖ β) = β.trace • α := by
+  ext i i'
+  simp only [ptraceB_apply, Matrix.kronecker_apply, Matrix.smul_apply, Matrix.trace,
+    Matrix.diag_apply, smul_eq_mul]
+  rw [← Finset.mul_sum, mul_comm]
+
+private theorem trace_mul_conj {p : Type*} [Fintype p] (M U E : Matrix p p ℂ) :
+    (M * (U * E * Uᴴ)).trace = ((Uᴴ * M * U) * E).trace := by
+  rw [← Matrix.mul_assoc M (U * E) Uᴴ, ← Matrix.mul_assoc M U E]
+  rw [Matrix.trace_mul_cycle (M * U) E Uᴴ, ← Matrix.mul_assoc Uᴴ M U]
+
+omit [DecidableEq m] [DecidableEq n] in
+private theorem trace_basis_change (V ρ F : Matrix (m × n) (m × n) ℂ) :
+    ((Vᴴ * ρ * V) * F).trace = (ρ * (V * F * Vᴴ)).trace := by
+  rw [Matrix.mul_assoc (Vᴴ * ρ) V F, Matrix.trace_mul_cycle Vᴴ ρ (V * F)]
+  rw [Matrix.trace_mul_comm]
+
+omit [DecidableEq m] in
+/-- A change of basis on each side conjugates Alice's reduced state.
+Bob's factor must be unitary on the right, `UB * UBᴴ = 1`. -/
+theorem ptraceB_conj (UA : Matrix m m ℂ) (UB : Matrix n n ℂ) (hUB : UB * UBᴴ = 1)
+    (ρ : Matrix (m × n) (m × n) ℂ) :
+    ptraceB ((UA ⊗ₖ UB)ᴴ * ρ * (UA ⊗ₖ UB)) = UAᴴ * ptraceB ρ * UA := by
+  rw [Matrix.ext_iff_trace_mul_right]
+  intro E
+  rw [← reduced_state_alice]
+  set V : Matrix (m × n) (m × n) ℂ := UA ⊗ₖ UB
+  set F : Matrix (m × n) (m × n) ℂ := E ⊗ₖ (1 : Matrix n n ℂ)
+  have hVH : Vᴴ = UAᴴ ⊗ₖ UBᴴ := by
+    simp [V, Matrix.conjTranspose_kronecker]
+  have hVF : V * F = (UA * E) ⊗ₖ (UB * (1 : Matrix n n ℂ)) := by
+    simp [V, F, ← Matrix.mul_kronecker_mul]
+  rw [trace_basis_change V ρ F]
+  have hmove : V * F * Vᴴ = (UA * E * UAᴴ) ⊗ₖ (1 : Matrix n n ℂ) := by
+    rw [hVF, hVH, ← Matrix.mul_kronecker_mul, Matrix.mul_one, hUB]
+  rw [hmove, reduced_state_alice, trace_mul_conj]
+
+omit [DecidableEq n] in
+/-- A change of basis on each side conjugates Bob's reduced state.
+Alice's factor must be unitary on the right, `UA * UAᴴ = 1`. -/
+theorem ptraceA_conj (UA : Matrix m m ℂ) (UB : Matrix n n ℂ) (hUA : UA * UAᴴ = 1)
+    (ρ : Matrix (m × n) (m × n) ℂ) :
+    ptraceA ((UA ⊗ₖ UB)ᴴ * ρ * (UA ⊗ₖ UB)) = UBᴴ * ptraceA ρ * UB := by
+  rw [Matrix.ext_iff_trace_mul_right]
+  intro G
+  rw [← reduced_state]
+  set V : Matrix (m × n) (m × n) ℂ := UA ⊗ₖ UB
+  set F : Matrix (m × n) (m × n) ℂ := (1 : Matrix m m ℂ) ⊗ₖ G
+  have hVH : Vᴴ = UAᴴ ⊗ₖ UBᴴ := by
+    simp [V, Matrix.conjTranspose_kronecker]
+  have hVF : V * F = (UA * (1 : Matrix m m ℂ)) ⊗ₖ (UB * G) := by
+    simp [V, F, ← Matrix.mul_kronecker_mul]
+  rw [trace_basis_change V ρ F]
+  have hmove : V * F * Vᴴ = (1 : Matrix m m ℂ) ⊗ₖ (UB * G * UBᴴ) := by
+    rw [hVF, hVH, ← Matrix.mul_kronecker_mul, Matrix.mul_one, hUA]
+  rw [hmove, reduced_state, trace_mul_conj]
 
 /-! ## The two sides commute. Product states. -/
 
