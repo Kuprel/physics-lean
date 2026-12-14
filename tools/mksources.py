@@ -39,6 +39,7 @@ ORDER = [
     ('Measurement', '5 · Measurement', 'FromAxioms/Measurement.lean'),
     ('Relativity', '6 · Relativity', 'FromAxioms/Relativity.lean'),
     ('FrameLines', '6 · FrameLines', 'FromAxioms/FrameLines.lean'),
+    ('SignalFrames', '6 · SignalFrames', 'FromAxioms/SignalFrames.lean'),
     ('Spin', '7 · Spin', 'FromAxioms/Spin.lean'),
     ('Wigner', '7 · Wigner', 'FromAxioms/Wigner.lean'),
     ('Helicity', '7 · Helicity', 'FromAxioms/Helicity.lean'),

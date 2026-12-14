@@ -70,6 +70,7 @@ import FromAxioms.TwoQubitGroup
 import FromAxioms.CanonicalPair
 import FromAxioms.Evolution
 import FromAxioms.FrameLines
+import FromAxioms.SignalFrames
 
 /-!
 # From axioms
@@ -101,6 +102,7 @@ Each file follows one step of the page.
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
+| 6 | `SignalFrames` | clock signals give continuous frames and an invariant speed |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |

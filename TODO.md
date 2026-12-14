@@ -48,10 +48,9 @@ shorter or more elementary proof turns up, use it instead and say how it differs
 
 1. Done: `given-turns` (61 results) is now the cited classification of
    compact groups transitive on a sphere, used through `Turns`.
-2. `given-linear` (43), in part. Done: `FrameLines` derives straight-line maps
-   from homogeneity and continuity. Left: continuity itself, keeping the
-   direction of the `x` axis, and three dimensions of space. Item in
-   Relativity and particles.
+2. `given-linear` is proved under the frame and clock assumptions below.
+   See [the frame proofs](#dynamics-frames-and-particles).
+   The complete three-dimensional boost law remains open.
 3. `given-vertex` (28). Perturbation theory on the free fields, from the Dyson
    series. Item in Relativity and particles.
 4. `given-two-derivatives` (23), in part. The exact form is false, since the
@@ -106,9 +105,12 @@ version for readable records holds is open.
 
 ### Relativity and particles
 
-- [ ] `given-linear`. Derive affine frame changes and extend them to three
-  spatial dimensions. Derive a bound on frame velocities from S2 to apply
-  `Connections.bounded_frames`.
+- [ ] `given-linear`. Justify the time order and availability of clock
+  records from an operational model of S2. Derive reciprocity, isotropy
+  and composition from a precise observer model for S1.
+- [ ] In three spatial dimensions derive a spanning family of signal paths
+  from the observer model. Extend the one-dimensional boost classification
+  to rotations and boosts in different directions. The affine part is proved.
 
 - [ ] `all-particles`. Every elementary system is one of the families already
   built, labelled by a mass and a spin or a helicity. Include the integral
@@ -401,6 +403,10 @@ proof-map audit are being merged into this section too. A line that says
   weight as an integral. Until then, change "keeps total probability" in the
   box x and at essay line ~1286 to say it covers only wave functions
   supported on countably many momenta (audit B7-1).
+- [ ] Update `given-linear`, `frames` and `top-speed` on the map to cite
+  `SignalFrames.affine_frames`, `affine_of_spanning_signals` and `top_speed`.
+  Name the clock and frame assumptions and restrict the speed identity
+  to allowed velocities (audits B3-4 and B3-6).
 - [ ] Partly done: `massless`. `Helicity.light_ray_little_group` and
   `light_ray_little_group_proper` are now in `lean/FromAxioms` and cited on
   the box. Still to fix: the `Wigner` header (line 80) says the converse "is not proved here",
@@ -609,15 +615,6 @@ proof-map audit are being merged into this section too. A line that says
 
 **Relativity and particles**
 
-- [ ] `top-speed`, essay line ~1271: `Relativity.light_speed_invariant`
-  excludes `u = -c` and is a fact about the formula. Write "c combined with
-  any speed other than -c is c", and say in x that
-  `Connections.bounded_frames` gives the frame statement (audit B3-4).
-- [ ] `frames`, `given-linear`: `Relativity.Frames.Relativity` and
-  `FrameLines.MapRelativity` assume reciprocity (`inv`, `inverse`), closure
-  under composition (`comp`, `compose`) and isotropy, which S1 does not
-  state. Name these three as assumptions in a g line of `frames` or in
-  `given-linear` (audit B3-6).
 - [ ] Partly done: `massless`. The box cites `Helicity.character_eq_helicity`,
   `mirror_flips_helicity` and `finrank_eq_two`. Still open: say in the g line
   that the two states need the mirror and that differentiability in the
@@ -861,7 +858,7 @@ checkmark and leaves the physical premise open.
   Include closed universes and incomplete sheets. See
   [Bousso, sections IV and VI](https://arxiv.org/pdf/hep-th/0203101#page=16).
 - [ ] Derive the required gravitational dynamics from S1 to S4. In
-  particular, close `given-linear`, `given-two-derivatives`, `einstein` and
+  particular, close the inputs to `given-linear`, `given-two-derivatives`, `einstein` and
   `given-rays`. Keep Jacobson's local entropy law out of this derivation
   so the proof cannot assume the area dependence it is meant to explain.
 
@@ -1158,6 +1155,16 @@ as assumptions even when all the mathematics downstream has been checked.
   change of frame that treats every event alike is a straight-line map, and
   so is one that carries steady motion to steady motion; both feed
   `galileo_or_einstein_of_maps`.
+- [x] In [SignalFrames.lean](lean/FromAxioms/SignalFrames.lean), assume
+  homogeneous frame changes with uniformly moving origins, a moving frame,
+  reciprocity, mirror symmetry and closure under composition. A resting
+  clock can carry a record for any positive time. Every observer sees it
+  read later than it was written and within the common speed bound of S2.
+  In one space dimension this gives continuity, affine maps and positive
+  axis orientation (`affine_frames`). `top_speed` excludes Galileo and
+  gives an invariant speed. `lorentz_signal_family` supplies an example.
+  In any finite spatial dimension, including three, a homogeneous map is
+  affine given signal rays spanning spacetime (`affine_of_spanning_signals`).
 - [x] In [Helicity.lean](lean/FromAxioms/Helicity.lean), the changes of frame
   that keep a light ray's momentum are exactly the plane motions, with a
   mirror (`light_ray_little_group`). Each massless particle of whole-number

@@ -601,17 +601,18 @@
   <p class="eyebrow">Step 6 <span class="uses">uses <span class="chip">S1</span><span class="chip">S2</span></span></p>
   <h2>A top speed that everyone agrees on</h2>
   <p>Take two observers, one coasting past the other at speed \(v\). S1 says neither of them is special. What rule converts the place and time \((x, t)\) that one assigns to an event into the \((x', t')\) of the other?</p>
-  <p>S1 leaves little freedom. The rule has to be a straight-line one, because no place and no moment is special. Undoing it has to be the same rule with \(v\) reversed, because neither observer is special. And two conversions in a row have to make a third of the same kind. Work through the algebra and a single undetermined constant is left, called \(K\) here. <span class="status cited">cited result</span></p>
+  <p>Work first in one space dimension. To make S1 precise we assume that translating the starting event leaves displacements unchanged. Reversing the velocity undoes the change of frame, a mirror reverses the velocity, and two changes compose to a third, up to shifts of origin.</p>
+  <p>Imagine a clock storing a record for any positive time. Every observer sees it read later than it was written, with the distance between those events bounded by S2. This makes the clock's displacement continuous. A moving clock supplies a second direction, so the whole frame change is continuous. Homogeneity now makes it a straight-line map. The frame laws leave one constant \(K\).</p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>Symmetry fixes how moving observers compare notes, up to one constant.</p>
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ \begin{aligned} x' &amp;= \gamma\,(x - vt), \qquad t' = \gamma\,(t - K v x), \\ \gamma &amp;= \frac{1}{\sqrt{1 - K v^{2}}} \end{aligned} \]</div>
   </div>
-  <p>The constant could be negative, zero or positive. S2 decides.</p>
+  <p>Which values of the constant survive these tests?</p>
   <ul class="plain">
-    <li><b>\(K &lt; 0\).</b> The rule is then an ordinary rotation that mixes space with time. Turn far enough and the future becomes the past, so cause and effect cannot be told apart. S2 needs “before” to mean something.</li>
-    <li><b>\(K = 0\).</b> This is Newton's world. Everyone shares one time and speeds simply add, so no speed limit can look the same to every observer. S2 says a limit exists, and S1 says all observers must agree on it.</li>
+    <li><b>\(K &lt; 0\).</b> Repeating a boost would eventually reverse the axis. The frame laws and the time order of the clock readings rule this out.</li>
+    <li><b>\(K = 0\).</b> In Galileo's world velocities add. Repeating a nonzero boost would make the clock carry a record faster than the common signal bound.</li>
     <li><b>\(K &gt; 0\).</b> Write \(K = 1/c^{2}\). Then \(c\) is a speed that every observer measures to be the same, and no amount of boosting gets past it.</li>
   </ul>
   <div class="say">
@@ -620,7 +621,7 @@
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ w = \frac{u + v}{1 + uv/c^{2}}, \qquad E^{2} = (pc)^{2} + (mc^{2})^{2} \]</div>
   </div>
-  <p>This is Einstein's special relativity, reached without mentioning light. <span class="status shown">shown here, in outline</span> The first formula gives the speed \(w\) you get by adding speeds \(u\) and \(v\), and it never exceeds \(c\). The second holds for anything with energy \(E\), momentum \(p\) and mass \(m\). At rest it reads \(E = mc^{2}\).</p>
+  <p>This is Einstein's special relativity, reached without mentioning light. <span class="status shown">shown here, in outline</span> The first formula gives the speed \(w\) you get by adding speeds \(u\) and \(v\), and it stays below \(c\) in magnitude for subluminal inputs. The second follows for a massive particle from \(E=\gamma mc^2\) and \(p=\gamma mv\). At rest it reads \(E = mc^{2}\).</p>
   <p>The value of \(c\) is 299,792,458 meters per second. That number only records how the meter and the second were chosen. The axioms cannot predict it and do not need to.</p>
 </section>
 
@@ -1150,8 +1151,8 @@
   <p>A separate page draws all of this as one picture: the <a href="../">proof map</a>. Each result is a box, each dependence is an arrow, and the path runs from the axioms at the top to the open problems at the bottom.</p>
 
   <div class="lean-stats wide">
-    <div class="stat"><span class="v">2510</span><span class="k">theorems and lemmas accepted by Lean</span></div>
-    <div class="stat"><span class="v">69 files</span><span class="k">40,492 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">2646</span><span class="k">theorems and lemmas accepted by Lean</span></div>
+    <div class="stat"><span class="v">73 files</span><span class="k">42,888 lines of definitions, statements and proofs</span></div>
     <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
     <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
   </div>
@@ -1266,13 +1267,15 @@
     <div class="proof">
       <div class="proof-id"><b>Step 6</b><span>A top speed that everyone agrees on</span></div>
       <ul>
-        <li>Changes of frame that obey the relativity principle contain one free constant \(K\): \(x'=\gamma(x-vt)\), \(t'=\gamma(t-Kvx)\), with \(\gamma^2(1-Kv^2)=1\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:Frames.Relativity">Frames.Relativity</button><button type="button" class="ref" data-lean="Relativity:one_parameter_family">one_parameter_family</button></span></li>
+        <li>A signal bound for resting clocks makes homogeneous frame changes continuous and affine in one space dimension. It also fixes the direction of the axis and bounds every frame velocity. <span class="refs"><button type="button" class="ref" data-lean="SignalFrames:continuous_of_clock_signals">continuous_of_clock_signals</button><button type="button" class="ref" data-lean="SignalFrames:affine_frames">affine_frames</button><button type="button" class="ref" data-lean="SignalFrames:axis_and_speed">axis_and_speed</button><button type="button" class="ref" data-lean="SignalFrames:top_speed">top_speed</button></span></li>
+        <li>In any finite number of spatial dimensions, including three, the map is affine if signals can travel along directions spanning spacetime. <span class="refs"><button type="button" class="ref" data-lean="SignalFrames:affine_of_spanning_signals">affine_of_spanning_signals</button></span></li>
+        <li>Under the one-dimensional frame laws, affine changes contain one free constant \(K\): \(x'=\gamma(x-vt)\), \(t'=\gamma(t-Kvx)\), with \(\gamma^2(1-Kv^2)=1\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:Frames.Relativity">Frames.Relativity</button><button type="button" class="ref" data-lean="Relativity:one_parameter_family">one_parameter_family</button></span></li>
         <li>\(K\) cannot be negative. \(K=0\) is Galileo's world. \(K&gt;0\) is Einstein's, with a top speed \(c=1/\sqrt K\) that no frame reaches. <span class="refs"><button type="button" class="ref" data-lean="Relativity:K_nonneg">K_nonneg</button><button type="button" class="ref" data-lean="Relativity:galileo_or_einstein">galileo_or_einstein</button></span></li>
-        <li>Speeds add as \((u+v)/(1+uv/c^2)\). The sum stays below \(c\), and \(c\) added to anything is \(c\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:velocity_addition">velocity_addition</button><button type="button" class="ref" data-lean="Relativity:velocity_addition_lt">velocity_addition_lt</button><button type="button" class="ref" data-lean="Relativity:light_speed_invariant">light_speed_invariant</button></span></li>
+        <li>Speeds add as \((u+v)/(1+uv/c^2)\). Combining two subluminal speeds gives a subluminal speed. Combining \(c\) with any allowed frame velocity gives \(c\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:velocity_addition">velocity_addition</button><button type="button" class="ref" data-lean="Relativity:velocity_addition_lt">velocity_addition_lt</button><button type="button" class="ref" data-lean="Relativity:light_speed_invariant">light_speed_invariant</button></span></li>
         <li>All frames agree on \(t^2-Kx^2\), and \(E^2=(pc)^2+(mc^2)^2\). <span class="refs"><button type="button" class="ref" data-lean="Relativity:interval_invariant_of_relativity">interval_invariant_of_relativity</button><button type="button" class="ref" data-lean="Relativity:energy_momentum">energy_momentum</button></span></li>
-        <li>Both worlds do obey the principle, so the theorem is not empty. <span class="refs"><button type="button" class="ref" data-lean="Relativity:galilean_relativity">galilean_relativity</button><button type="button" class="ref" data-lean="Relativity:lorentz_relativity">lorentz_relativity</button></span></li>
+        <li>Both families obey the frame laws. Only the Lorentz family also meets the clock assumptions. <span class="refs"><button type="button" class="ref" data-lean="SignalFrames:lorentz_signal_family">lorentz_signal_family</button><button type="button" class="ref" data-lean="Relativity:galilean_relativity">galilean_relativity</button><button type="button" class="ref" data-lean="Relativity:lorentz_relativity">lorentz_relativity</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>Changes of frame are straight-line maps, and space has one dimension here. That frames keep the direction of the \(x\) axis.</p><p>Which world is ours. Logic allows both. S2 chooses \(K&gt;0\), because it says influences travel at a finite speed.</p></div>
+      <div class="rest"><b>Taken as given</b><p>In one space dimension we assume homogeneity, uniformly moving origins, at least one moving frame, reciprocity, mirror symmetry and closure under composition. Every observer sees a record held at rest read later than it was written, within the common signal bound of S2.</p><p>The higher-dimensional result assumes a spanning set of signal directions. The energy identity uses \(E=\gamma mc^2\) and \(p=\gamma mv\) as definitions.</p></div>
     </div>
 
     <div class="proof">
