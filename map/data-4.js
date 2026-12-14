@@ -4,10 +4,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   const R = String.raw;
   return [
     { id: 'fock', k: 'pr', c: 8.6, r: 12, l: 'Adding and removing|identical particles', t: 'Adding and removing identical particles', s: 'Step 8',
-      x: R`One operation adds a particle to a mode and another removes one. If the two obey the rule below, Lean proves that each added particle raises the energy by its own amount, that energies add, that the order in which particles are added does not matter, and that a counter reads off how many there are. So these are identical particles, of the kind called bosons. With a plus sign in the rule, adding the same particle twice gives zero. That is the exclusion principle, and those particles are fermions. Lean builds both kinds, so neither rule is empty: polynomials for bosons and an exterior algebra for fermions.`,
+      x: R`One operation adds a particle to a mode and another removes one. If the two obey the rule below, Lean proves that each added particle raises the energy by its own amount, that energies add, that the order in which particles are added does not matter, and that a counter reads off how many there are. So these are identical particles, of the kind called bosons. With a plus sign in the rule, adding the same particle twice gives zero. That is the exclusion principle, and those particles are fermions. Lean builds both kinds, so neither rule is empty: polynomials for bosons and an exterior algebra for fermions. Swapping two bosons multiplies their state by +1, and swapping two fermions in different modes multiplies it by -1. Those are the two cases of the exchange sign.`,
       eq: R`a_i\,a_j^{\dagger}-a_j^{\dagger}\,a_i=\delta_{ij}`,
-      g: R`The rule below is the starting point. That nature uses these two rules and no other is the box on exchange above. The join to that box is made in words.`,
-      lean: ['QuantumField:energy_ladder', 'QuantumField:quanta_energy', 'QuantumField:quanta_are_bosons', 'QuantumField:number_reads_count', 'QuantumField:exclusion', 'QuantumField:fermi_exchange', 'QuantumField:occupation_zero_or_one', 'QuantumField:fermi_two_quanta_ne_zero', 'QuantumField:fock_commutator', 'QuantumField:fock_quanta_ne_zero', 'QuantumField:fermiModel_rules'],
+      g: R`The rule below is the starting point. That nature uses these two rules and no other is the box on exchange above.`,
+      lean: ['QuantumField:energy_ladder', 'QuantumField:quanta_energy', 'QuantumField:quanta_are_bosons', 'QuantumField:number_reads_count', 'QuantumField:exclusion', 'QuantumField:fermi_exchange', 'QuantumField:occupation_zero_or_one', 'QuantumField:fermi_two_quanta_ne_zero', 'QuantumField:fock_commutator', 'QuantumField:fock_quanta_ne_zero', 'QuantumField:fermiModel_rules', 'QuantumField:boson_exchange_sign', 'QuantumField:fermi_exchange_sign'],
       d: ['exchange', 'exclusion'] },
 
     { id: 'free-field', k: 'pr', c: 8.8, r: 13, l: 'A free field,|built exactly', t: 'A free field, built exactly', s: 'Step 8',
@@ -206,6 +206,6 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'three', name: 'two_le_of_smooth_flip', say: 'A continuous flip of the pole forces at least two dimensions.' },
-  { id: 'three', name: 'no_line_flip', say: 'A continuous family of scales of the segment never reaches the flip.' }
+  { id: 'fock', name: 'boson_exchange_sign', say: 'Swapping two bosons multiplies their state by +1.' },
+  { id: 'fock', name: 'fermi_exchange_sign', say: 'Swapping two fermions in different modes multiplies their state by -1.' }
 ];

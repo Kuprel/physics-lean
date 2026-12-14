@@ -1,24 +1,27 @@
 # Lean proof checklist
 
-Updated 2026-12-13 UTC. Proved items are above. Unproved items are at the
-bottom, easiest first. Formalize the published theorems, and connect them
-through actual theorems. A claim the literature has not proved is bonus.
+Updated 2026-12-14 UTC. Proved items are above. Unproved items are at the
+bottom, easiest first. When an item is proved, move it into the checked
+section it belongs to and mark it done. Formalize the published theorems,
+and connect them through actual theorems. A claim the literature has not
+proved is bonus.
 Update this file and the local proof map at each milestone. Push `main`
 after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
 
 ## Resume here
 
 - The root imports 49 modules. `QEDMagnetic` is imported. Its `g-two` box stays
-  cited, and the module is not named on a box. The map index counts 1,818
+  cited, and the module is not named on a box. The map index counts 1,825
   theorems and lemmas. 115 boxes: 72 checked, 8 cited, 13 assumed, 11 open,
   11 axioms. `check.js` reports no problems. The imported sources contain no
   `sorry`. The `lake` audit has not been rerun, and the essay's checked section
   still says 1,237 theorems and 32 files.
 - The essay is titled "All of physics from simple axioms" and states the
-  mission. The side panel lists `two_le_of_smooth_flip` and `no_line_flip` as
-  the latest proofs.
+  mission. The side panel lists `boson_exchange_sign` and `fermi_exchange_sign`
+  as the latest proofs.
   Do not replace the working copies in `lean/FromAxioms/` with the older drafts.
-- RESUME with the exchange sign. Continue down the unproved list.
+- RESUME with the Shannon entropy of the odds, and `k log W`. Continue down
+  the unproved list.
   Recheck the build and audit before reporting completion. Claims the
   literature has not proved are bonus, and only after the published results
   are formalized.
@@ -86,6 +89,10 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
   cited.
 - [x] `slow_packet_obeys_schrodinger` bounds the Schrödinger residual of a finite
   sum of slow plane waves by the sum of the single-wave errors.
+- [x] `boson_exchange_sign` and `fermi_exchange_sign` are the two cases of
+  `Exchange.exchange_sign`. On polynomials, swapping two modes multiplies the
+  state by `+1`, by `quanta_are_bosons`. On the exterior algebra, swapping two
+  different modes multiplies the state by `-1`, by `fermi_exchange`.
 
 ## The three-dimensional bit
 
@@ -93,8 +100,9 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
   two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
   `00` and `11`. It is a state exactly when `s^2 + a^2 + b^2 ≤ 1`, and its
   ball coordinates are `shape s (reflectionOf (a, b))`.
-- [x] `two_le_of_smooth_flip` derives `2 ≤ n + 1` from a continuous flip of the
-  pole. `no_line_flip` is that fact for the segment, from
+- [x] `ThreeDimensions.bit_has_three_dimensions` no longer assumes `2 ≤ n + 1`.
+  `two_le_of_smooth_flip` derives `2 ≤ d` from a continuous flip of the pole.
+  On a line that flip is `Reversible.no_smooth_flip_line`, from
   `classical_bit_cannot_flip_smoothly`. The flip itself stays an input.
 
 ## Verification and handoff
@@ -123,21 +131,20 @@ after every major theorem. Do not touch `fermat-abc/` or `hello-lean/`.
    Distinguish algebraic free fields and tree amplitudes from a continuum
    interacting QFT.
 
-## Still to prove
+## Still to prove (52)
 
 Easiest first. Each item here is a published result or a standard lemma.
 For an assumption, try to prove it from the axioms. If that proof will not
 close, state it as an axiom and change the box. For a cited box, prove it
 and move the box to checked.
 
-- [ ] `QuantumField.quanta_are_bosons` and `QuantumField.fermi_exchange` are the
-  two cases of `Exchange.exchange_sign`. The boson exchange gives `+1` and the
-  fermion exchange gives `-1`.
 - [ ] The entropy of a state is the Shannon entropy of its odds. A system with
   `W` equally likely levels has entropy `k log W`.
 - [ ] Temperature is defined by `1/T = dS/dE`. A small change of energy at that
   temperature obeys `dE = T dS`. The black-hole first law in `Scales` is the
-  special case already proved.
+  special case already proved. A system in contact with a bath at temperature
+  `T` occupies a level of energy `E` with odds proportional to `e^{-E/kT}`.
+  Planck's distribution is that rule for the modes of a field.
 - [ ] `given-turns`. Every rotation of a bit about a chosen axis is an allowed
   change, including when the bit is one half of a pair. Step 2 only gives
   enough rotations to move any pure state to any other. The published proof
@@ -154,6 +161,22 @@ and move the box to checked.
   the static spin-2 exchange opposite signs. Prove that the negative sign is
   an attraction and the positive sign is a repulsion. S3 makes the spin-2
   sign an attraction, so like charges repel.
+- [ ] A mass `M` at rest produces the potential `-G M / r`. A slow mass `m` then
+  accelerates by `-G M / r²` along the line between them. This is Newton's
+  second law with the inverse-square force. `Forces.static_spin_two` is the
+  weight of the exchange, and the sign is the item above.
+  `QEDCoulomb.coulomb_force` is the same inverse-square statement for charges,
+  and it is already checked. The geodesic equation is the exact path this
+  approximates. The force of `A` on `B` is minus the force of `B` on `A`,
+  because the potential depends only on the separation. That is Newton's
+  third law.
+- [ ] A slow particle in space has Hamiltonian `p² / 2m`. An electron bound by
+  `QEDCoulomb.coulomb_force` has energies proportional to `-1/n²`. Those are
+  the levels of hydrogen, that operator plus the Coulomb potential. The
+  exclusion principle, already checked for spin 1/2 and still open for every
+  spin, puts at most
+  two electrons in each level. That is why atoms have shells. The periodic
+  table, bonds, and reactions stay off the list.
 - [ ] Let `S` be the Shannon entropy of a list of odds. A permutation of the
   outcomes leaves `S` fixed. Replacing the list by its sums over blocks does
   not decrease `S`. For a density matrix, the same two facts hold with
@@ -165,6 +188,10 @@ and move the box to checked.
 - [ ] Specialize Maxwell to the Poincaré metric in `AntiDeSitter`: the
   source-free equation, charge conservation and the field stress, using that
   metric's Levi-Civita connection.
+- [ ] `AdSScalar` classifies the radial solutions of a free field on the Poincaré
+  patch. A free bulk scalar at a point is an integral of its boundary values
+  against an explicit kernel. This is the smearing of Hamilton, Kabat,
+  Lifschytz and Lowe.
 - [ ] One theorem: the hypotheses of
   `Raychaudhuri.clausius_on_every_light_ray_gives_einstein` imply the
   conclusion of `Curvature.einstein_equation_with_cosmological_constant`.
@@ -184,7 +211,13 @@ and move the box to checked.
   Thermal AdS has vacuum energy `-1/(8G)`.
 - [ ] `black-hole-radius`. Einstein's equation has the Schwarzschild solution: a
   mass `M` is wrapped in a horizon of radius `2GM/c²`, and nothing inside can
-  signal out.
+  signal out. This is the only spherically symmetric vacuum solution, so the
+  radius is fixed by the mass alone. That is Birkhoff's theorem.
+- [ ] A closed trapped surface, together with the null energy condition, forces
+  a light ray to end after a finite parameter. This is Penrose's theorem.
+  Schwarzschild's horizon is the example on the `black-hole-radius` line. The
+  quantum theory of the region where the ray ends stays the Bonus item on the
+  Planck length, the interior, and the beginning.
 - [ ] A one-particle state of `QuantumField.lattice_fock_model` satisfies
   `QuantumField.lattice_klein_gordon`. A one-particle state of the exterior
   algebra satisfies the free Dirac equation whose square is
@@ -221,7 +254,8 @@ and move the box to checked.
 - [ ] `given-horizon-fields`. The vacuum two-point function is
   `1/(4π² × interval)`. A state at temperature `T` repeats in imaginary time
   with period `ℏ/(k_B T)`. A fixed counting rule turns a mixing of wave modes
-  into a number of particles.
+  into a number of particles. That number in each mode is Planck's
+  distribution at that temperature.
 - [ ] `Unruh.hawking_temperature` gives the temperature by matching the horizon
   to an accelerating observer. Prove the same temperature for a star that
   collapses to a black hole.
@@ -241,16 +275,32 @@ and move the box to checked.
 - [ ] `Maxwell.lorentz_force_from_field_equations` says the divergence of the
   matter stress is minus the current contracted with the field. Derive the
   path of one point charge from that balance.
+- [ ] The metric is the geometry every particle experiences. A free particle
+  follows a geodesic of that metric, and a light ray is a geodesic of zero
+  length. `Maxwell.lorentz_force_from_field_equations` is the same path once
+  the charge feels the field. `given-rays` is the law for how neighboring
+  geodesics separate. In flat space the geodesic is uniform straight-line
+  motion. That is Newton's first law.
 - [ ] `given-rt`. On a static slice in three bulk dimensions, the least length
   of an admissible curve divided by `4G` is the boundary entanglement entropy.
   This is the identification the AdS holographic theory has to discharge.
+  The published way to discharge it is the replica argument of Lewkowycz and
+  Maldacena.
+- [ ] `AdSScalar.mass_dimension` says a radial power `z^Δ` solves the wave
+  equation when `Δ(Δ - d) = m^2 L^2`. The larger root is the dimension of the
+  boundary operator the field creates, and the value of the field at the
+  boundary is the source for that operator. This is the rule of Gubser,
+  Klebanov, Polyakov and Witten for one free scalar. If the proof will not
+  close, it is an input of the holographic theory, beside `given-rt`. The
+  existence of the boundary theory stays the Bonus item.
 - [ ] `anomalies`. A chiral gauge theory is consistent only when the four sums
   over the charges vanish. `Charges` still takes those sums as hypotheses.
   Discharge them. This is the Adler-Bell-Jackiw theorem.
 - [ ] `Spin.little_group_massless` and `Spin.translations_act_trivially`
   describe the changes of frame that keep a light ray's momentum, and they
   force the shifts to act as zero. Build the massless particle those rules
-  describe: two states of helicity.
+  describe: two states of helicity. For spin 2 those two states are the
+  graviton. A massive spin-2 particle would have five states.
 - [ ] `all-particles`. Every elementary system is one of the families already
   built, labelled by a mass and a spin or a helicity. Include the integral
   over the mass shell and the half-integer spin. This is the second half of
@@ -269,18 +319,54 @@ and move the box to checked.
   show that terms with more derivatives are forced to vanish at the energies
   where the axioms apply. If neither closes, the two-derivative restriction
   is an axiom.
+- [ ] `Charges.family` builds one family as three colours, a left-handed weak
+  pair of quarks and one of leptons, and right-handed singles, with no
+  right-handed neutrino. The W turns an up quark into a down quark and a
+  neutrino into an electron, so `down = up - 1` and `neutrino = electron + 1`.
+  `charges_forced` and `hypercharges_forced` take this shape as given. Derive
+  the shape. If the proof will not close, it is the axiom that names the
+  shape. Why this cast, and the measured numbers, stay on the Bonus line.
+- [ ] The strong force acts on colour. A combination that can travel off on its
+  own is a colour singlet. Three quarks in a singlet are a baryon, and a quark
+  with an antiquark is a meson. The lightest baryons are the proton, two up
+  quarks and one down quark, and the neutron, one up and two down.
+  `Charges.proton`, `Charges.neutron` and `Charges.our_world` already fix
+  their electric charges, and hydrogen is neutral. The continuum theory that
+  keeps colour confined stays the Bonus item.
 - [ ] `formula`. The most general low-energy formula built from the cast, obeying
   the rules already proved and keeping the terms with the fewest derivatives,
   is the five-part formula on the box: gravity, forces, matter, the Higgs
   field and the masses. The quantum corrections to Newton's law computed from
   this formula are part of the same item. `Scales.suppression_identity` is
-  their size. The corrections themselves are cited (Donoghue 1994).
+  their size. The corrections themselves are cited (Donoghue 1994). The same
+  identity is the size of every higher term. Pure gravity has a divergence at
+  two loops that no redefinition of the existing terms absorbs (Goroff and
+  Sagnotti 1986). The theory that replaces the formula stays in Bonus.
+- [ ] A resting value of the Higgs field that is not zero gives the W and the Z
+  their masses and leaves the photon massless. The Yukawa term gives a mass
+  to a fermion whose left-handed and right-handed parts carry different
+  charges. Three Yukawa matrices give a unitary mixing of the quarks, with
+  one phase. The size of each entry stays among the measured numbers. This
+  is the mass generation of Weinberg and Salam.
 - [ ] `quantum-theory`. The five axioms leave only quantum theory for any number
   of levels and for pairs. States are density matrices, reversible changes are
   unitary, and the odds are the trace rule. This is the Hardy and
   Masanes-Müller theorem, and almost every later box passes through it.
+- [ ] Einstein's equation with a positive cosmological constant and nothing
+  else has the solution whose scale factor is `exp(t √(Λ/3))`. Its observer
+  horizon is finite. This is de Sitter space. Anti-de Sitter space, the
+  negative case, is already checked.
+- [ ] A homogeneous isotropic metric reduces Einstein's equation to an equation
+  for the scale factor `a(t)`. This is the Friedmann equation. de Sitter is
+  the case with nothing in it but `Λ`.
 - [ ] An expanding universe, with scale factor `a(t)` and `ä > 0`, has an
-  observer horizon of finite area.
+  observer horizon of finite area. The acceleration `ä > 0` is the case of
+  the Friedmann equation.
+- [ ] A black hole in anti-de Sitter space, joined to an auxiliary system, has
+  a quantum extremal surface: the least area plus the bulk entropy. That
+  surface makes the entropy of the radiation rise and then fall. This is the
+  2019 calculation. It uses the length rule in `given-rt`. The same fall for
+  a universe with no anti-de Sitter boundary stays in Bonus.
 
 ## Bonus
 
@@ -314,7 +400,8 @@ will not close.
   that theory. H holds for the bulk regions. For a horizon of that area the
   bulk space and the boundary space are the same space. This is Maldacena's
   conjecture. The AdS₃ length-entropy match in `given-rt` stays above,
-  because that calculation is published.
+  because that calculation is published. The free-scalar dictionary and the
+  smearing of a bulk field are the items in Still to prove.
 - [ ] The finite-area observer horizon is the expanding-universe item in Still
   to prove. The number of levels on that horizon is the bound H for that
   area. Give the
@@ -326,12 +413,14 @@ will not close.
 - [ ] `given-cast`. Derive which particles exist: light, eight gluons, the W
   and Z, three families of quarks and leptons, and the Higgs. Derive the
   measured numbers in the formula, apart from `Λ`, which is the later item.
-  This is the open question of the cast. If it will not follow from the
-  axioms, it becomes the axiom that names the particles and the numbers.
+  The shape of one family is the item in Still to prove. This line is why
+  that cast is the one in our world. If it will not follow from the axioms,
+  it becomes the axiom that names the particles and the numbers.
 - [ ] A continuum interacting quantum field theory in four dimensions, built
   as a mathematical object. The algebraic free fields and the tree amplitudes
   are already checked. No such interacting object is known. For the strong
-  force the existence question is a Clay problem, and QED on its own is
+  force the existence question is a Clay problem. The colour-singlet
+  combinations are the item in Still to prove. QED on its own is
   widely expected not to exist at arbitrarily high energy. Until the object
   exists, the join from the axioms to the full formula cannot be checked as
   one object.
@@ -382,10 +471,12 @@ will not close.
   at long distance. State both. A black hole radiates at
   `Unruh.hawking_temperature`. Exact thermality would take a pure state to a
   mixed state, and A4 says a change can be undone, so the final state has to
-  be pure. Prove the entropy of the radiation comes back down. This is the
-  `information-paradox` box for a universe with no anti-de Sitter boundary.
+  be pure. Prove the entropy of the radiation comes back down. The rise and
+  fall in anti-de Sitter space is the item in Still to prove. This line is
+  the `information-paradox` box for a universe with no anti-de Sitter boundary.
   The theory on the cosmological horizon is the expanding-universe item in
   this section. The flat-space derivation of Einstein's equation stops where
   the curvature is too violent for that starting point, which includes the
-  beginning. Give the state in that same finite space, and the rule that
+  beginning. Penrose's theorem, that a trapped surface ends a light ray, is
+  the item in Still to prove. Give the state in that same finite space, and the rule that
   takes it to the later universe with scale factor `a(t)`.

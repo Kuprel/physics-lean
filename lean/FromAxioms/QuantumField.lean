@@ -1,4 +1,5 @@
 import Mathlib
+import FromAxioms.Exchange
 import FromAxioms.Relativity
 import FromAxioms.Wigner
 
@@ -29,6 +30,9 @@ The later construction realizes them on complex polynomials.
 * `fermiModel_rules` realizes the anticommutation relations on an exterior algebra. The
   fermionic rules are a separate choice of statistics. `exclusion`, `fermi_exchange` and
   `occupation_zero_or_one` prove their consequences.
+* `boson_exchange_sign` and `fermi_exchange_sign` are the two cases of
+  `Exchange.exchange_sign` on these models. Bosons give `+1`, by `quanta_are_bosons`.
+  Fermions in two different modes give `-1`, by `fermi_exchange`.
 
 ## Waves and sources
 
@@ -1199,6 +1203,53 @@ theorem finitely_many_levels_below [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 
     linarith
   exact Nat.le_floor h3
 
+/-- Swap two modes of bosonic Fock space by renaming the variables. -/
+noncomputable def bosonSwap [DecidableEq M] (i j : M) : Module.End ℂ (Fock M) :=
+  (MvPolynomial.renameEquiv ℂ (Equiv.swap i j)).toLinearMap
+
+/-- Swapping two modes twice changes nothing. -/
+theorem bosonSwap_involutive [DecidableEq M] (i j : M) :
+    bosonSwap i j ∘ₗ bosonSwap i j = LinearMap.id := by
+  ext p
+  simp only [LinearMap.comp_apply, LinearMap.id_apply, bosonSwap,
+    AlgEquiv.toLinearMap_apply, MvPolynomial.renameEquiv_apply,
+    MvPolynomial.rename_rename]
+  have h : Equiv.swap i j ∘ Equiv.swap i j = id := by
+    ext k
+    exact Equiv.swap_apply_self i j k
+  rw [h, MvPolynomial.rename_id_apply]
+
+/-- The swap sends quanta in modes `i`, `j` to quanta in modes `j`, `i`. -/
+theorem bosonSwap_two [DecidableEq M] (i j : M) :
+    bosonSwap i j (quanta fockRaise (1 : Fock M) [i, j]) =
+      quanta fockRaise (1 : Fock M) [j, i] := by
+  rw [fock_quanta, fock_quanta]
+  simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+  unfold bosonSwap
+  rw [AlgEquiv.toLinearMap_apply, MvPolynomial.renameEquiv_apply, map_mul,
+    MvPolynomial.rename_X, MvPolynomial.rename_X, Equiv.swap_apply_left,
+    Equiv.swap_apply_right]
+
+/-- **Bosons exchange with sign `+1`.** Swapping two modes multiplies the two-quantum
+state by `+1`. The swap is an involution and the state is not zero, so
+`Exchange.exchange_sign` leaves only `+1` and `-1`. `quanta_are_bosons` selects `+1`. -/
+theorem boson_exchange_sign [DecidableEq M] (i j : M) :
+    bosonSwap i j (quanta fockRaise (1 : Fock M) [i, j]) =
+      (1 : ℂ) • quanta fockRaise (1 : Fock M) [i, j] := by
+  set ψ := quanta fockRaise (1 : Fock M) [i, j]
+  have hP : bosonSwap i j ∘ₗ bosonSwap i j = LinearMap.id := bosonSwap_involutive i j
+  have hψ : ψ ≠ 0 := fock_quanta_ne_zero [i, j]
+  have htwo : bosonSwap i j ψ = quanta fockRaise (1 : Fock M) [j, i] :=
+    bosonSwap_two i j
+  have hsame : ψ = quanta fockRaise (1 : Fock M) [j, i] :=
+    quanta_are_bosons fockRaise fockRaise_comm (1 : Fock M) (List.Perm.swap j i [])
+  have hact : bosonSwap i j ψ = (1 : ℂ) • ψ := by
+    rw [htwo, ← hsame]
+    exact (one_smul ℂ ψ).symm
+  rcases Exchange.exchange_sign (bosonSwap i j) hP ψ hψ 1 hact with _ | h
+  · exact hact
+  · exact absurd h (by norm_num : (1 : ℂ) ≠ -1)
+
 end Fock
 
 /-! ## The fermionic field on the exterior algebra -/
@@ -1257,6 +1308,78 @@ theorem fermiModel_rules (M : Type*) [DecidableEq M] :
     (∀ i j : M, fermiLower i * fermiLower j + fermiLower j * fermiLower i = 0) ∧
     (1 : FermiSpace M) ≠ 0 ∧ (∀ i : M, fermiLower i (1 : FermiSpace M) = 0) :=
   ⟨fermi_mixed, fermiRaise_anticomm, fermiLower_anticomm, one_ne_zero, fermiLower_one⟩
+
+/-- Swap two modes of the exterior algebra by renaming the basis vectors. -/
+noncomputable def fermiSwap (i j : M) : Module.End ℂ (FermiSpace M) :=
+  (ExteriorAlgebra.map (LinearMap.funLeft ℂ ℂ (Equiv.swap i j))).toLinearMap
+
+/-- Swapping two modes twice changes nothing. -/
+theorem fermiSwap_involutive (i j : M) :
+    fermiSwap i j ∘ₗ fermiSwap i j = LinearMap.id := by
+  unfold fermiSwap
+  rw [← AlgHom.comp_toLinearMap, ExteriorAlgebra.map_comp_map]
+  have hcomp : LinearMap.funLeft ℂ ℂ (Equiv.swap i j) ∘ₗ
+      LinearMap.funLeft ℂ ℂ (Equiv.swap i j) =
+      LinearMap.funLeft ℂ ℂ (id : M → M) := by
+    rw [← LinearMap.funLeft_comp]
+    congr 1
+    ext k
+    exact Equiv.swap_apply_self i j k
+  rw [hcomp]
+  have hid : LinearMap.funLeft ℂ ℂ (id : M → M) = LinearMap.id := by
+    refine LinearMap.ext fun v => ?_
+    rw [LinearMap.id_apply]
+    exact LinearMap.funLeft_id ℂ ℂ v
+  rw [hid, ExteriorAlgebra.map_id, AlgHom.toLinearMap_id]
+
+private theorem swap_single (i j : M) :
+    LinearMap.funLeft ℂ ℂ (Equiv.swap i j) (Pi.single i (1 : ℂ)) =
+      Pi.single j (1 : ℂ) := by
+  ext k
+  by_cases hij : i = j
+  · rw [hij, LinearMap.funLeft_apply, Equiv.swap_self, Equiv.refl_apply]
+  · rw [LinearMap.funLeft_apply]
+    by_cases hki : k = i
+    · rw [hki, Equiv.swap_apply_left, Pi.single_eq_of_ne (Ne.symm hij),
+        Pi.single_eq_of_ne hij]
+    · by_cases hkj : k = j
+      · rw [hkj, Equiv.swap_apply_right, Pi.single_eq_same, Pi.single_eq_same]
+      · rw [Equiv.swap_apply_of_ne_of_ne hki hkj, Pi.single_eq_of_ne hki,
+          Pi.single_eq_of_ne hkj]
+
+/-- The swap sends one quantum in mode `i` and one in mode `j` to the opposite order. -/
+theorem fermiSwap_two (i j : M) :
+    fermiSwap i j (fermiRaise i (fermiRaise j (1 : FermiSpace M))) =
+      fermiRaise j (fermiRaise i (1 : FermiSpace M)) := by
+  unfold fermiSwap fermiRaise
+  simp only [LinearMap.mulLeft_apply, AlgHom.toLinearMap_apply, map_mul, map_one,
+    ExteriorAlgebra.map_apply_ι]
+  have hi := swap_single i j
+  have hj := swap_single j i
+  rw [Equiv.swap_comm j i] at hj
+  rw [hi, hj]
+
+/-- **Fermions exchange with sign `-1`.** Swapping two different modes multiplies the
+two-quantum state by `-1`. The swap is an involution and the state is not zero, so
+`Exchange.exchange_sign` leaves only `+1` and `-1`. `fermi_exchange` selects `-1`. -/
+theorem fermi_exchange_sign (i j : M) (hij : i ≠ j) :
+    fermiSwap i j (fermiRaise i (fermiRaise j (1 : FermiSpace M))) =
+      (-1 : ℂ) • fermiRaise i (fermiRaise j (1 : FermiSpace M)) := by
+  set ψ := fermiRaise i (fermiRaise j (1 : FermiSpace M))
+  have hP : fermiSwap i j ∘ₗ fermiSwap i j = LinearMap.id := fermiSwap_involutive i j
+  have hψ : ψ ≠ 0 :=
+    fermi_two_quanta_ne_zero fermiLower fermiRaise fermi_mixed (1 : FermiSpace M)
+      fermiLower_one one_ne_zero i j hij
+  have htwo : fermiSwap i j ψ =
+      fermiRaise j (fermiRaise i (1 : FermiSpace M)) := fermiSwap_two i j
+  have hex := congrArg (fun T : Module.End ℂ (FermiSpace M) => T (1 : FermiSpace M))
+    (fermi_exchange fermiRaise fermiRaise_anticomm j i)
+  simp only [Module.End.mul_apply, LinearMap.neg_apply] at hex
+  have hact : fermiSwap i j ψ = (-1 : ℂ) • ψ := by
+    rw [htwo, hex, ← neg_one_smul ℂ ψ]
+  rcases Exchange.exchange_sign (fermiSwap i j) hP ψ hψ (-1) hact with h | _
+  · exact absurd h (by norm_num : (-1 : ℂ) ≠ 1)
+  · exact hact
 
 end Exterior
 
