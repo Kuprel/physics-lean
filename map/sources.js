@@ -1,6 +1,9 @@
 /* The papers and books behind the boxes of the proof map, keyed by first author and year.
    a authors, t title, v venue, y year, u link. A box cites them in its src list as key or key#place. */
 window.MAP_SOURCES = {
+  bargmann1964: {"a": "Valentine Bargmann", "t": "Note on Wigner's Theorem on Symmetry Operations", "v": "Journal of Mathematical Physics 5, 862-868", "y": 1964, "u": "https://doi.org/10.1063/1.1704188"},
+  kadison1965: {"a": "Richard V. Kadison", "t": "Transformations of states in operator theory and dynamics", "v": "Topology 3, 177-198", "y": 1965, "u": "https://doi.org/10.1016/0040-9383(65)90075-3"},
+  barenco1995: {"a": "Adriano Barenco et al.", "t": "Elementary gates for quantum computation", "v": "Physical Review A 52, 3457", "y": 1995, "u": "https://arxiv.org/abs/quant-ph/9503016"},
   hardy2001: {"a": "Lucien Hardy", "t": "Quantum Theory From Five Reasonable Axioms", "v": "arXiv:quant-ph/0101012", "y": 2001, "u": "https://arxiv.org/abs/quant-ph/0101012"},
   barrett2007: {"a": "Jonathan Barrett", "t": "Information processing in generalized probabilistic theories", "v": "Physical Review A 75, 032304", "y": 2007, "u": "https://doi.org/10.1103/PhysRevA.75.032304"},
   muller2021: {"a": "Markus Müller", "t": "Probabilistic theories and reconstructions of quantum theory", "v": "SciPost Physics Lecture Notes 28", "y": 2021, "u": "https://doi.org/10.21468/SciPostPhysLectNotes.28"},

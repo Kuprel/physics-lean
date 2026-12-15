@@ -660,9 +660,9 @@ OPEN  qubit: the Qubit.U_rotates docstring ("Reversible changes of the
   but the theorem covers only the z-axis turns U θ. Reword both, or prove
   that every 2x2 unitary acts on the ball as a rotation in SO(3)
   (audit B2-11).
-OPEN  obeys-axioms: A3 is checked for the face of one pure outcome
-  (Universal.never_outcome_iff). Prove it for the face of a projector of
-  any rank, or say so in a g line (audit B6-2).
+DONE  QuantumFaces.face and LevelFace.levelsFace_eq select any subset
+  of the basis outcomes, including faces of arbitrary finite rank.
+  The map specifies the chosen basis (audit B6-2).
 
 Entanglement and Bell
 
@@ -676,20 +676,18 @@ For g-two, see the QEDMagnetic item in
 
 MACHINE-CHECK EVERY CONNECTION
 
-DONE  node map/tools/check.js --strict passes. The index finds 122 proof
-  arrows and no missing links between checked results. Of 259 arrows in all,
-  54 are premises, 3 are argued in words, 39 cite results and 41 lead to
-  open questions. Run the strict check again after each map change.
-OPEN  Verify the seven premises with no matching hypothesis in the index.
-  They are A4 for two-qubits, given-two-derivatives for maxwell,
-  given-horizon-fields for warm-horizons, given-vertex for qed and
-  coulomb, given-rt for area-entanglement and given-cardy for cardy.
-  Review the physical meaning of the 47 matches as well.
+DONE  The map index finds 145 proof arrows and no missing links
+  between checked results. Of 282 arrows, 69 are premises, 5 are
+  argued in words, 22 cite results and 41 lead to open questions.
+OPEN  Review the 16 premise links without a matching top-level hypothesis.
+  The register conditions are bundled inside structures. In particular
+  A2, A3, A4 and A5 appear through the counted model and operational
+  inputs. Check the physical interpretation of the 53 matches as well.
 DONE  A2 and A5 in link-needs-three and two-qubits now use
-  product_odds_of_parts. A4 for the pair still needs transitivity
-  on the extreme states.
-OPEN  Formalize the three remaining links argued in words. They use S4 in
-  equivalence and given-cast in maxwell and qed.
+  product_odds_of_parts. Pair reachability is a separate hypothesis.
+OPEN  Review the five links argued in words. They concern local flips,
+  affine state symmetries, S4 in equivalence and the two uses of
+  given-cast in maxwell and qed.
 OPEN  For boxes with several claims, verify the dependencies of each claim.
   One theorem call currently establishes a link between two boxes.
 
