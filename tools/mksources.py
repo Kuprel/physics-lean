@@ -146,6 +146,8 @@ ORDER = [
     ('SpinWave', '7 · SpinWave', 'FromAxioms/SpinWave.lean'),
     ('SpinParticle', '7 · SpinParticle', 'FromAxioms/SpinParticle.lean'),
     ('LightMeasure', '7 · LightMeasure', 'FromAxioms/LightMeasure.lean'),
+    ('BorelFrames', '7 · BorelFrames', 'FromAxioms/BorelFrames.lean'),
+    ('ShellMeasure', '7 · ShellMeasure', 'FromAxioms/ShellMeasure.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

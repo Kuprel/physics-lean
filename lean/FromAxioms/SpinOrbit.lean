@@ -52,11 +52,18 @@ theorem column_ext {p q : Shell m}
   · change p.momentum 3 = q.momentum 3
     linarith
 
+/-- The two coordinates used for the triangular boost. -/
+def triangle (k p : Shell m) : Mat :=
+  let s := k.momentum 0 + k.momentum 3
+  let r := Real.sqrt ((p.momentum 0 + p.momentum 3)/s)
+  let z := (p.momentum 1 : ℂ) + p.momentum 2 * I
+  !![(r:ℂ), 0; z / (r * s), (r:ℂ)⁻¹]
+
 /-- The open chart t+z>0. The initial vector is along the time and z axes. -/
-theorem triangular (k p : Shell m)
+theorem triangular_formula (k p : Shell m)
     (hx : k.momentum 1 = 0) (hy : k.momentum 2 = 0)
     (hs : 0 < k.momentum 0 + k.momentum 3) (hp : 0 < p.momentum 0 + p.momentum 3) :
-    ∃ A : Spinor, A • k = p := by
+    ∃ A : Spinor, A • k = p ∧ mat A = triangle k p := by
   let s := k.momentum 0 + k.momentum 3
   let r := Real.sqrt ((p.momentum 0 + p.momentum 3)/s)
   have hr : 0 < r := Real.sqrt_pos.mpr (div_pos hp hs)
@@ -66,7 +73,7 @@ theorem triangular (k p : Shell m)
   have nz : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have ns : (s : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs.ne'
   let A : Spinor := ⟨!![(r:ℂ), 0; z / (r * s), (r:ℂ)⁻¹], by simp [det_fin_two, nz]⟩
-  refine ⟨A,column_ext hp ?_ ?_⟩
+  refine ⟨A,column_ext hp ?_ ?_,rfl⟩
   · rw [transform]
     simp [A,mat,pack,Matrix.mul_apply,Fin.sum_univ_two,hx,hy]
     have h := congrArg Complex.ofReal hr2
@@ -78,6 +85,13 @@ theorem triangular (k p : Shell m)
     change z / (r * s) * (s:ℂ) * r = z
     field_simp
 
+theorem triangular (k p : Shell m)
+    (hx : k.momentum 1 = 0) (hy : k.momentum 2 = 0)
+    (hs : 0 < k.momentum 0 + k.momentum 3) (hp : 0 < p.momentum 0 + p.momentum 3) :
+    ∃ A : Spinor, A • k = p := by
+  obtain ⟨A,hA,_⟩ := triangular_formula k p hx hy hs hp
+  exact ⟨A,hA⟩
+
 def flip : Spinor := ⟨!![0,-1;1,0], by simp [det_fin_two]⟩
 
 theorem flip_chart (p : Shell m) :
@@ -85,16 +99,31 @@ theorem flip_chart (p : Shell m) :
   have h := congrArg (fun X : Mat => (X 0 0).re) (transform flip p)
   simpa [flip,mat,pack,Matrix.mul_apply,Fin.sum_univ_two] using h
 
-theorem reach (k p : Shell m)
-    (hx : k.momentum 1 = 0) (hy : k.momentum 2 = 0)
-    (hs : 0 < k.momentum 0 + k.momentum 3) : ∃ A : Spinor, A • k = p := by
-  by_cases h : 0 < p.momentum 0 + p.momentum 3
-  · exact triangular k p hx hy hs h
+/-- On the second chart undo the half turn used to enter the first chart. -/
+def chart (k p : Shell m) : Mat :=
+  if 0 < p.momentum 0 + p.momentum 3 then triangle k p
+  else mat flip⁻¹ * triangle k (flip • p)
+
+def Axial (k : Shell m) : Prop :=
+  k.momentum 1 = 0 ∧ k.momentum 2 = 0 ∧ 0 < k.momentum 0 + k.momentum 3
+
+theorem chart_spec (k p : Shell m) (hk : Axial k) :
+    ∃ A : Spinor, A • k = p ∧ mat A = chart k p := by
+  obtain ⟨hx,hy,hs⟩ := hk
+  unfold chart
+  split_ifs with h
+  · exact triangular_formula k p hx hy hs h
   have hp : 0 < (flip • p).momentum 0 + (flip • p).momentum 3 := by
     rw [flip_chart]
     linarith [p.energy_pos]
-  obtain ⟨A,hA⟩ := triangular k _ hx hy hs hp
-  exact ⟨flip⁻¹ * A, by rw [mul_smul,hA,inv_smul_smul]⟩
+  obtain ⟨A,hA,e⟩ := triangular_formula k _ hx hy hs hp
+  exact ⟨flip⁻¹ * A, by rw [mul_smul,hA,inv_smul_smul],by rw [mat_mul,e]⟩
+
+theorem reach (k p : Shell m)
+    (hx : k.momentum 1 = 0) (hy : k.momentum 2 = 0)
+    (hs : 0 < k.momentum 0 + k.momentum 3) : ∃ A : Spinor, A • k = p := by
+  obtain ⟨A,hA,_⟩ := chart_spec k p ⟨hx,hy,hs⟩
+  exact ⟨A,hA⟩
 
 theorem massive (hm : 0 < m) (p : Shell m) : ∃ A : Spinor, A • rest hm = p :=
   reach _ _ rfl rfl (by simpa [rest] using hm)
@@ -102,18 +131,35 @@ theorem massive (hm : 0 < m) (p : Shell m) : ∃ A : Spinor, A • rest hm = p :
 theorem massless (p : Shell 0) : ∃ A : Spinor, A • lightRay = p :=
   reach _ _ rfl rfl (by change (0:ℝ) < 1 + 1; norm_num)
 
-/-- Normalize a choice of representatives to be the identity at the
-reference momentum. This is a choice of sets, with no continuity claim. -/
+/-- Use the explicit charts at the massive rest and light-ray reference points.
+The fallback retains the general construction at an arbitrary base point. -/
+def lift (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) : Spinor := by
+  classical
+  exact if hk : Axial k then (chart_spec k p hk).choose else (h p).choose
+
+theorem lift_mat (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (hk : Axial k) (p : Shell m) :
+    mat (lift k h p) = chart k p := by
+  rw [lift,dif_pos hk]
+  exact (chart_spec k p hk).choose_spec.2
+
+theorem lift_spec (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) :
+    lift k h p • k = p := by
+  unfold lift
+  split_ifs with hk
+  · exact (chart_spec k p hk).choose_spec.1
+  · exact (h p).choose_spec
+
+/-- Normalize the section to be the identity at the reference momentum. -/
 def representatives (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) : Spinor :=
-  (h p).choose * (h k).choose⁻¹
+  lift k h p * (lift k h k)⁻¹
 
 theorem at_base (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) :
     representatives k h k = 1 := mul_inv_cancel _
 
 theorem carries (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) :
     representatives k h p • k = p := by
-  rw [representatives,mul_smul,inv_smul_eq_iff.mpr (h k).choose_spec.symm]
-  exact (h p).choose_spec
+  rw [representatives,mul_smul,inv_smul_eq_iff.mpr (lift_spec k h k).symm]
+  exact lift_spec k h p
 
 end
 end FromAxioms.SpinOrbit
