@@ -8,6 +8,12 @@
 
   function boot() {
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
+    const latest = status.history?.at(-1);
+    if (latest?.todoProofs != null && latest.todoBonus != null) {
+      document.querySelector('.top .deck').append(K.el('br'), 'The TODO lists ',
+        K.el('strong', { text: K.plural(latest.todoProofs, 'proof task', 'proof tasks') }), ' and ',
+        K.el('strong', { text: K.plural(latest.todoBonus, 'bonus question', 'bonus questions') }), '.');
+    }
     const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
       layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });
     const ctx = { model, status, sources: window.MAP_SOURCES || {}, kit: K };

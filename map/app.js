@@ -101,16 +101,16 @@
     gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
   });
 
-  /* Headings sit in reserved spaces in the grid. The named boxes bound the
-     area to show when a reader jumps to a section. */
+  /* Frame the heading together with the boxes at the edges of its section. */
   const topic = $('zoom-topic');
-  const regions = L.headings.map(({ name, cx: x, y: top, w, ids }) => {
+  const regions = L.headings.map(heading => {
+    const { name, cx: x, y: top, w, ids } = heading;
     const y = top + G.NODEH / 2;
     const text = el('text', { class: 'region', x, y, dy: '0.35em' }, name);
     gReg.appendChild(text);
     topic.add(new Option(name, name));
     const maxSize = (w - 20) * 100 / measure(name, '700 100px ' + DISPLAY);
-    return { name, text, maxSize, boxes: ids.map(id => L.byId[id]) };
+    return { name, text, maxSize, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
@@ -746,8 +746,6 @@ ${find}
     const k = view.k;
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
     world.style.setProperty('--k', k.toFixed(3));
-    const far = clamp((0.62 - k) / 0.28, 0, 1);
-    gReg.style.opacity = (0.24 + far * 0.68).toFixed(3);
     /* titles keep a readable size far away and do not grow past about 19px on screen */
     regions.forEach(r => {
       const fs = Math.min(r.maxSize, clamp(48 * k, 8, 19) / k);
@@ -801,7 +799,7 @@ ${find}
   function initialView() {
     const r = box();
     if (fitK() * nameSize() >= NAME_MIN || !r.width) { fit(false); return; }
-    const k = clamp((r.width - 20) / (L.byId.A5.x + G.NODEW - L.byId.A1.x), 0.21, 0.38);
+    const k = clamp((r.width - 20) / (L.byId.A5.x + G.NODEW - L.byId.A1.x), 0.17, 0.38);
     go({ k, x: r.width / 2 - L.byId.A3.cx * k, y: 10 }, false);
   }
   function zoomAt(px, py, f) {
@@ -1051,8 +1049,8 @@ ${find}
     const boxes = region.boxes, r = box(), h = r.height - reserve().foot;
     const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
     const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
-    // Keep short labels legible even if a wide section needs panning on a phone.
-    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), 0.38, 1);
+    // Keep names visible even when the widest sections need panning on a phone.
+    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), (NAME_MIN + 1) / nameSize(), 1);
     go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, true);
   });
   const allLinks = $('all-links');

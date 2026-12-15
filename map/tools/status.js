@@ -83,8 +83,8 @@ function localIso(d) {
     `${p(d.getSeconds())}${off < 0 ? '-' : '+'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
 }
 function todoCounts(text, nodes) {
-  if (text == null) return { open: null, done: null };
-  const lines = text.split('\n');
+  if (text == null) return { open: null, done: null, proofs: null, bonus: null };
+  const lines = text.split(/\r?\n/);
   // Each task starts with a map ID on its own line. Older revisions used
   // inline IDs, plain-text labels or Markdown checkboxes.
   const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
@@ -92,10 +92,15 @@ function todoCounts(text, nodes) {
   const isTask = (line, i) => labels
     ? line.startsWith('OPEN  ') || line.startsWith('- [ ]')
     : (ids.has(line) && /^  \S/.test(lines[i + 1])) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
-  return {
-    open: lines.filter(isTask).length,
-    done: lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length
-  };
+  // Older lists can have more sections after Bonus. Leave the split unknown
+  // for revisions that predate the distinction between proofs and research.
+  const start = lines.findIndex(l => /^(?:## Bonus|(?:\d+ +)?BONUS RESEARCH QUESTIONS)$/.test(l));
+  const end = lines.findIndex((l, i) => i > start && /^(?:## |\d+ +[A-Z])/.test(l));
+  const open = lines.filter(isTask).length;
+  const done = lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length;
+  const bonus = start < 0 ? null : lines.filter((l, i) =>
+    i > start && (end < 0 || i < end) && isTask(l, i)).length;
+  return { open, done, proofs: bonus == null ? null : open - bonus, bonus };
 }
 function point(date, sha, read, list) {
   const leanFiles = list().filter(f => /^lean\/FromAxioms\/[^/]+\.lean$/.test(f));
@@ -113,7 +118,7 @@ function point(date, sha, read, list) {
     arrows: links ? Object.keys(links).length : null,
     proofArrows: links ? (kinds.proof || 0) : null,
     missingArrows: links ? (kinds.missing || 0) : null,
-    todoOpen: todo.open, todoDone: todo.done,
+    todoOpen: todo.open, todoDone: todo.done, todoProofs: todo.proofs, todoBonus: todo.bonus,
     _nodes: nodes
   };
 }

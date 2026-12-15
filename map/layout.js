@@ -1,7 +1,7 @@
 /* Proof map layout: grid positions to pixels, edge ports, and edge routes that go around boxes.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, BANNER_Y: 54, BANNER_H: 48, ROW1_Y: 132, PAD: 12 };
+  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, BANNER_Y: 54, BANNER_H: 48, ROW1_Y: 132, PAD: 10 };
 
   function rowTop(r) { return r === 0 ? G.BANNER_Y : G.ROW1_Y + (r - 1) * G.ROWH; }
 
@@ -34,14 +34,17 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Quantum theory', 1.6, 5, 2.9, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
-    ['Space and time', 15, 3, 3.1, ['S1', 'S4', 'mass-shell']],
-    ['Particles and forces', 1.8, 10, 3.6, ['spinor-frames', 'projective-measurement', 'spin-statistics', 'electron-shells', 'formula']],
-    ['Entropy', 9.6, 10, 2.1, ['purification', 'obeys-axioms', 'boson-mode', 'equal-record']],
-    ['Gravity and horizons', 14.5, 5, 4, ['top-speed', 'curvature', 'jacobson']],
-    ['Anti-de Sitter space', 16, 8, 3, ['ads', 'given-rt', 'given-cardy', 'boundary-stress', 'ads-killing']],
-    ['Black holes', 11.25, 17, 2.8, ['einstein', 'smallest-length', 'given-crossing', 'H']],
-    ['Open problems', 4.5, 22, 3.5, ['measurement', 'our-universe', 'theory-of-everything']]
+    ['Quantum theory', 1.5, 5, 2.45, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
+    ['Space and time', 14.5, 3, 2.55, ['S1', 'S4', 'mass-shell']],
+    ['Gravity and horizons', 13, 5, 3.35, ['top-speed', 'curvature', 'jacobson']],
+    ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'dirac', 'all-particles']],
+    ['Quantum fields', 7.5, 9, 2.25, ['exchange', 'given-field', 'spin-statistics', 'wave-equation', 'range']],
+    ['Entropy', 10.5, 9, 1.6, ['obeys-axioms', 'purification', 'boson-mode', 'equal-record']],
+    ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'holographic-theory']],
+    ['Forces', 1, 13, 1.6, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
+    ['Electrodynamics', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'electron-shells']],
+    ['Black holes', 11, 16, 2.4, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
+    ['Open problems', 5, 21, 3.5, ['measurement', 'holographic-theory', 'our-universe', 'theory-of-everything']]
   ];
   function headings(P) {
     return sections.map(([name, col, r, room, ids]) => {
@@ -68,6 +71,9 @@
   // Reserve the middle for a straight continuation and put the branches in
   // destination order on either side. Keep arrowheads clear of corner badges.
   function ports(groups, P, other, key) {
+    // Stagger incoming and outgoing branches so two links exchanging
+    // columns don't trace the same vertical segment between rows.
+    const spacing = key === 'tx' ? 28 : 20;
     for (const [id, edges] of Object.entries(groups)) {
       const b = P.byId[id];
       if (!b.r) continue;
@@ -78,7 +84,7 @@
       const pivot = mid < 0 ? (n - 1) / 2 : mid;
       edges.forEach((e, i) => {
         const count = i < pivot ? pivot : n - 1 - pivot;
-        e[key] = Math.round(b.cx + (i - pivot) * Math.min(24, (b.w / 2 - 26) / Math.max(count, 1)));
+        e[key] = Math.round(b.cx + (i - pivot) * Math.min(spacing, (b.w / 2 - 26) / Math.max(count, 1)));
       });
     }
   }
@@ -87,29 +93,48 @@
   // Prefer a straight continuation or a lane in the nearest free gutter. Short
   // connections choose first so their local routes stay close to the boxes.
   function lanes(edges, P) {
-    const occupied = {}, obstacles = Object.values(P.byId).concat(P.headings);
+    const occupied = {}, runs = {}, obstacles = Object.values(P.byId).concat(P.headings);
+    function run(r, x, end) {
+      if (x !== end) (runs[r] ||= []).push([Math.min(x, end), Math.max(x, end)]);
+    }
     const span = e => P.byId[e.to].r - P.byId[e.from].r;
     for (const e of [...edges].sort((a, b) => !!a.shortcut - !!b.shortcut || span(a) - span(b))) {
       const a = P.byId[e.from], b = P.byId[e.to];
-      if (span(e) === 1) continue;
+      if (span(e) === 1) { run(a.r, e.sx, e.tx); continue; }
       const blocked = obstacles.filter(o => o.r > a.r && o.r < b.r);
-      const used = [];
+      const used = [], cuts = [];
       for (let r = a.r + 1; r < b.r; r++) used.push(...(occupied[r] || []));
+      // Only the gaps strictly inside this span must be crossed. The
+      // first and last gaps have their own track ordering below.
+      for (let r = a.r + 1; r < b.r - 1; r++) cuts.push(...(runs[r] || []));
       let best = Infinity;
       function consider(x) {
+        if (!a.r && (x < a.x || x > a.x + a.w)) return;
         if (blocked.some(o => x > o.x - G.PAD && x < o.x + o.w + G.PAD)) return;
         const dx = Math.abs(x - e.sx), dy = Math.abs(x - e.tx);
-        let cost = dx + dy + 0.25 * Math.min(dx, dy) + (dx && dy ? 40 : 0);
+        let cost = dx + dy + 0.1 * Math.min(dx, dy) + (dx && dy ? 40 : 0);
         if (cost >= best) return;
-        for (const v of used) cost += Math.max(0, 9 - Math.abs(v - x)) * 25;
+        for (const v of used) {
+          const gap = Math.abs(v - x);
+          if (gap < 6) cost += P.W;
+          cost += Math.max(0, 9 - gap) * 25;
+        }
+        if (cost >= best) return;
+        // Count crossings on the vertical run and on both horizontal arms.
+        // A detour of up to one box height is worth avoiding a crossing.
+        for (const [lo, hi] of cuts) if (x > lo && x < hi) cost += G.NODEH;
+        for (const v of occupied[a.r] || []) if ((e.sx - v) * (x - v) < 0) cost += G.NODEH;
+        for (const v of occupied[b.r] || []) if ((e.tx - v) * (x - v) < 0) cost += G.NODEH;
         if (cost < best) { best = cost; e.lane = x; }
       }
       consider(e.sx); consider(e.tx);
-      // Sample twice in the narrowest gap between padded boxes.
-      for (let x = 12; x <= P.W - 12; x += 6) consider(x);
+      // Sample across the 16px left between adjacent padded boxes.
+      for (let x = 12; x <= P.W - 12; x += 4) consider(x);
       for (let r = a.r + 1; r < b.r; r++) (occupied[r] ||= []).push(e.lane);
       // The setting spans the canvas. Its arrows leave directly above their lane.
       if (a.r === 0) e.sx = e.lane;
+      run(a.r, e.sx, e.lane);
+      run(b.r - 1, e.lane, e.tx);
     }
   }
 
@@ -134,7 +159,8 @@
       const overlap = (p, q) => p.lo < q.hi + 9 && q.lo < p.hi + 9;
       const inside = (x, s) => x > s.lo && x < s.hi;
       // Crossings when a is above b occur at the start of b or the end of a.
-      const crosses = (a, b) => Number(inside(b.x, a)) + Number(inside(a.end, b));
+      // A shared vertical segment is harder to follow than a crossing.
+      const crosses = (a, b) => Math.abs(a.end - b.x) < 5 ? 10 : Number(inside(b.x, a)) + Number(inside(a.end, b));
       spans.sort((a, b) => (a.hi - a.lo) - (b.hi - b.lo));
       for (const s of spans) {
         let best = Infinity, at = 0, insert = true;
