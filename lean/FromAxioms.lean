@@ -161,6 +161,7 @@ import FromAxioms.SpinLift
 import FromAxioms.SpinLittle
 import FromAxioms.SpinTopology
 import FromAxioms.SpinPoincare
+import FromAxioms.PoincareCocycle
 import FromAxioms.SpinAccess
 import FromAxioms.SpinPower
 import FromAxioms.SpinWeights
@@ -397,6 +398,7 @@ Each file follows one step of the page.
 | 7 | `HelicityCover` | half-integer helicities on the double cover of the proper little group |
 | 7 | `SpinFrame`, `SpinOrbit`, `SpinLift`, `SpinLittle` | two spinor lifts of every proper future-preserving frame and the two momentum stabilizers |
 | 7 | `SpinTopology`, `SpinPoincare` | continuous two-sheeted covers of the Lorentz and Poincaré groups with both orientations fixed |
+| 7 | `PoincareCocycle` | unique splitting of the infinitesimal scalar central extension in 3+1 dimensions |
 | 7 | `SpinAccess` | two lifts for calibrated events after fixing parity and the orientation of the Wigner rotation |
 | 7 | `SpinPower`, `SpinWeights` | irreducible massive spin spaces of every integer and half-integer spin |
 | 7 | `SpinWave`, `SpinParticle` | Poincaré action on massive and massless wavefunctions and the full-turn sign |

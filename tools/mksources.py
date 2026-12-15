@@ -153,6 +153,7 @@ ORDER = [
     ('SpinLittle', '7 · SpinLittle', 'FromAxioms/SpinLittle.lean'),
     ('SpinTopology', '7 · SpinTopology', 'FromAxioms/SpinTopology.lean'),
     ('SpinPoincare', '7 · SpinPoincare', 'FromAxioms/SpinPoincare.lean'),
+    ('PoincareCocycle', '7 · PoincareCocycle', 'FromAxioms/PoincareCocycle.lean'),
     ('SpinAccess', '7 · SpinAccess', 'FromAxioms/SpinAccess.lean'),
     ('SpinPower', '7 · SpinPower', 'FromAxioms/SpinPower.lean'),
     ('SpinWeights', '7 · SpinWeights', 'FromAxioms/SpinWeights.lean'),
