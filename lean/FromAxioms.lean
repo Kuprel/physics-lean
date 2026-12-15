@@ -251,6 +251,14 @@ import FromAxioms.MixedEmission
 import FromAxioms.GravitySign
 import FromAxioms.VariationalResponse
 import FromAxioms.FierzPauli
+import FromAxioms.SpinTwoSpectrum
+import FromAxioms.SpinTwoConnection
+import FromAxioms.SpinTwoReduction
+import FromAxioms.SpinTwoWaves
+import FromAxioms.SpinTwoEquation
+import FromAxioms.SpinTwoPeriod
+import FromAxioms.SpinTwoShear
+import FromAxioms.SpinTwoDynamics
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -690,6 +698,10 @@ Each file follows one step of the page.
 | Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |
 | 9 | `GravitySign` | an energy floor for the shear mode fixes the sign of the static response |
 | 9 | `VariationalResponse`, `FierzPauli` | derive reciprocity by variation and fix the shear energy by matching the metric source to the weak Einstein equation |
+| 9 | `SpinTwoSpectrum` | an energy floor for all vacuum modes with observable curvature in all frames forces a conserved response to come from an action |
+| 9 | `SpinTwoConnection`, `SpinTwoReduction` | eliminate the independent connection and derive reciprocity of the metric response |
+| 9 | `SpinTwoWaves`, `SpinTwoEquation`, `SpinTwoPeriod` | derive the weak Einstein equation and its source coefficient by varying a real wave over one period |
+| 9 | `SpinTwoShear`, `SpinTwoDynamics` | identify the action selected by stability, remove the divergence and compute the shear energy and the sign of the static response |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
