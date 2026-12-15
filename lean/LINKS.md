@@ -12,7 +12,7 @@ The result column describes proofs on this branch. A conditional result proves t
 | 4 | `einstein` | `entropy-bound` | cited | No new proof here yet. |
 | 5 | `formula` | `planck` | cited | No new proof here yet. |
 | 6 | `first-order` | `einstein` | cited | Part. [FirstOrderAction](FromAxioms/FirstOrderAction.lean) identifies the cubic response and completes the first-order action modulo a divergence. The free action and prescription are inputs. |
-| 6 | `curvature` | `einstein` | cited | No new proof here yet. |
+| 6 | `curvature` | `einstein` | cited | Conditional. [PalatiniVariation.equation](FromAxioms/PalatiniVariation.lean) proves equivalence of local stationarity and the full field equation for a metric connection with volume density. The density variation and matter coupling are specified. General Lovelock classification is separate. |
 | 7 | `charge` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
 | 7 | `symmetry-group` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
 | 7 | `equivalence` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
