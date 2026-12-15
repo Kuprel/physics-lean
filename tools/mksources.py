@@ -50,6 +50,7 @@ ORDER = [
     ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
     ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),
     ('Evolution', '4 · Evolution', 'FromAxioms/Evolution.lean'),
+    ('Stone', '4 · Stone', 'FromAxioms/Stone.lean'),
     ('TimeReadout', '4 · TimeReadout', 'FromAxioms/TimeReadout.lean'),
     ('ContinuousLift', '4 · ContinuousLift', 'FromAxioms/ContinuousLift.lean'),
     ('Capacity', '4, 5 · Capacity', 'FromAxioms/Capacity.lean'),

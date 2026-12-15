@@ -4,10 +4,9 @@ CRITICAL PATH
 CANONICAL QUANTUM MECHANICS
 
 schrodinger
-  Prove Stone’s theorem for strongly continuous unitary time evolution on a
-  complex Hilbert space. Identify the full differentiability domain with
-  that of the unique self-adjoint generator and establish the converse by
-  spectral calculus.
+  Prove the converse of Stone.stone by spectral calculus. Construct the
+  strongly continuous unitary group for an arbitrary self-adjoint operator
+  and identify its generator with that operator.
 
 RELATIVISTIC STATES AND SYMMETRIES
 

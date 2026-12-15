@@ -260,6 +260,7 @@ import FromAxioms.CanonicalPair
 import FromAxioms.MomentumReadout
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
+import FromAxioms.Stone
 import FromAxioms.TimeReadout
 import FromAxioms.ContinuousLift
 import FromAxioms.FrameLines
@@ -328,6 +329,7 @@ Each file follows one step of the page.
 | 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
+| 4 | `Stone` | the unique self-adjoint generator and Schrödinger equation on its full differentiability domain |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
 | 4 | `MomentumReadout` | the two measured distributions in Heisenberg's inequality |
