@@ -126,30 +126,29 @@
     });
     const matBottom = y + 6, H = matBottom + MARGIN + 8;
 
-    // Scale all four panels together so the labels stay aligned with the cells.
-    const scale = Math.min(1, W / (labelW + rightW));
-    const svg = (width, height, label) => K.svg('svg', { width: width * scale, height: height * scale,
-      viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': label });
-    const corner = svg(labelW, HEAD, 'Evidence for all links on the map');
-    const headers = svg(rightW, HEAD, 'Column names, each linking to its destination on the map');
-    const left = svg(labelW, H, 'Row names, each linking to its box on the map');
-    const right = svg(rightW, H, 'Dependencies for ' + rows.length + ' rows and ' + cols.length + ' columns');
-    const band = (a, b, head) => K.el('div', { class: head ? 'ledger-head' : 'ledger-body' }, [a, b]);
-    const frame = K.el('div', { class: 'ledger-frame', tabindex: -1, role: 'region',
-      'aria-label': 'Proof dependencies' },
-      [band(corner, headers, true), band(left, right, false)]);
-    const tocHeight = document.getElementById('toc').offsetHeight;
-    frame.style.setProperty('--toc-height', tocHeight + 'px');
-    el.append(frame);
+    // One drawing keeps the headings, theorem rows and totals together in the page flow.
+    const width = labelW + rightW, height = HEAD + H;
+    const figure = K.svg('svg', { width, height, viewBox: `0 0 ${width} ${height}`,
+      tabindex: -1, role: 'group', 'aria-label': 'Proof dependencies' });
+    const group = (x, y, label) => K.svg('g', { transform: `translate(${x} ${y})`, role: 'group', 'aria-label': label });
+    const corner = group(0, 0, 'Evidence for all links on the map');
+    const headers = group(labelW, 0, 'Column names, each linking to its destination on the map');
+    const left = group(0, HEAD, 'Row names, each linking to its box on the map');
+    const right = group(labelW, HEAD, 'Dependencies for ' + rows.length + ' rows and ' + cols.length + ' columns');
+    figure.append(corner, headers, left, right,
+      K.svg('line', { class: 'grid', x1: labelW, x2: labelW, y1: 0, y2: height }),
+      K.svg('line', { class: 'axis', x1: 0, x2: width, y1: HEAD, y2: HEAD }));
+    el.append(figure);
     // A complete subject can occupy several screens before the first marked cell.
     if (parts.length > 1) {
       state.jump.hidden = false;
       state.jump.replaceChildren(new Option('Jump to group…', ''),
         ...parts.map(p => new Option(p.label, String(p.y))));
       state.jump.onchange = () => {
-        window.scrollBy(0, frame.getBoundingClientRect().top + Number(state.jump.value) * scale - tocHeight);
+        const point = new DOMPoint(0, Number(state.jump.value)).matrixTransform(left.getScreenCTM());
+        window.scrollBy(0, point.y - document.getElementById('toc').offsetHeight);
         state.jump.selectedIndex = 0;
-        frame.focus({ preventScroll: true });
+        figure.focus({ preventScroll: true });
       };
     }
     const kinds = m.counts.byKind;
@@ -313,7 +312,7 @@
     const hit = K.svg('rect', { x: 0, y: TOP, width: matW, height: matBottom - TOP, fill: 'transparent' });
     right.append(hit);
     function find(e) {
-      const r = right.getBoundingClientRect(), px = (e.clientX - r.left) / scale, py = (e.clientY - r.top) / scale;
+      const { x: px, y: py } = new DOMPoint(e.clientX, e.clientY).matrixTransform(right.getScreenCTM().inverse());
       const i = colX.findIndex(cx => px >= cx && px < cx + colP);
       const j = rows.findIndex(rw => py >= rw.y && py < rw.y + rowP);
       return { i: i < 0 ? null : i, j: j < 0 ? null : j };
