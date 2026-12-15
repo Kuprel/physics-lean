@@ -81,6 +81,8 @@ rules describe.
   including translations. `LightMeasure` proves preservation of total probability.
 * `SpinParticle.rest_multiplet` constructs an irreducible spin space of
   dimension `2s+1` for each spin, including five states for spin 2.
+* `SpinParticle.massless_sign` proves the sign under a full turn at
+  every point of the positive light cone.
 * Irreducibility and exhaustion for full spacetime representations are still
   part of the cited classification. Cancellation of the shift terms in
   `graviton_shift` from all probabilities also needs a physical argument.

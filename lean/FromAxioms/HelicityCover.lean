@@ -8,9 +8,8 @@ the other lift of the identity. A turn through 4π closes. Classify the
 finite-dimensional irreducible isometric actions continuous on turns by
 reducing to the ordinary little group with twice the angle.
 
-`SpinLittle.lightEquiv` identifies this group with the stabilizer on the
-spacetime double cover. `SpinWave.lightParticle` extends the helicity
-characters to wavefunctions on the full positive light cone.
+`SpinLittle.lightEquiv` identifies this group with the stabilizer on the spacetime cover.
+`SpinWave.lightParticle` extends the characters to the whole positive light cone.
 -/
 
 namespace FromAxioms.HelicityCover

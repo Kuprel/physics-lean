@@ -86,7 +86,11 @@ Scope and continuations.
   all integer and half-integer spins on the proper double cover.
 * `Helicity.light_ray_little_group` identifies the full ordinary stabilizer.
   `SpinLittle` identifies its proper spinor counterpart. `LightMeasure` proves
-  invariance and integrability of the probability density on the future light cone.
+  invariance of the probability integral and its convergence criterion on the
+  future light cone. Both arguments use `momentum_jacobian` below. Its
+  positivity hypotheses apply at every momentum for positive mass and
+  at every nonzero momentum for zero mass. The origin is excluded from
+  the change of variables in the massless case.
 -/
 
 namespace FromAxioms.Wigner

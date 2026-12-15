@@ -337,7 +337,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
-  { id: 'half-helicity', name: 'classification', say: 'At fixed lightlike momentum the double cover gives all half-integer helicities on finite polarization spaces.' },
+  { id: 'half-helicity', name: 'probability', say: 'Every helicity preserves total probability over the future light cone, excluding the zero momentum.' },
+  { id: 'particle', name: 'rest_multiplet', say: 'At each positive mass, spin n/2 has exactly n+1 states forming a single irreducible space at rest.' },
+  { id: 'spinor-frames', name: 'covering', say: 'Each proper, future-preserving spacetime motion has two continuous local lifts, including translations.' },
   { id: 'massless', name: 'mirror_classification', say: 'A mirror pairs opposite nonzero helicities. Helicity zero has a single parity state.' },
   { id: 'mass-shell', name: 'energy_momentum_in_every_frame', say: 'Varying a free path determines energy and momentum in every calibrated inertial frame.' },
   { id: 'rod-calibration', name: 'relativity', say: 'A common transverse length standard gives reciprocal clock rates.' },
