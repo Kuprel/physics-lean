@@ -34,11 +34,6 @@ given-light-sheet-record-crossing
   flux.
 
 fock-creation-annihilation
-  On the finite-particle domain prove the creation and annihilation adjoint
-  relations and the particle-number norm estimates. Show why fermionic
-  creation is bounded and bosonic creation on a nonzero mode is unbounded.
-
-fock-creation-annihilation
   Lift a one-particle unitary group to every particle number. Identify its
   generator as the closure of the sum of single-particle energies on a
   common core, including the vacuum sector.
