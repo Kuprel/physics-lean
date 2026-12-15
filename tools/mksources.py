@@ -175,6 +175,8 @@ ORDER = [
     ('NullOrbit', '7 · NullOrbit', 'FromAxioms/NullOrbit.lean'),
     ('MomentumProjection', '7 · MomentumProjection', 'FromAxioms/MomentumProjection.lean'),
     ('Imprimitivity', '7 · Imprimitivity', 'FromAxioms/Imprimitivity.lean'),
+    ('ShellDensity', '7 · ShellDensity', 'FromAxioms/ShellDensity.lean'),
+    ('RegularPacket', '7 · RegularPacket', 'FromAxioms/RegularPacket.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
