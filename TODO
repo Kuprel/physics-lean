@@ -2,187 +2,237 @@ PHYSICS TO PROVE
 
 RELATIVITY AND PARTICLES
 
-particle  Construct the double cover of the proper orthochronous Poincaré group
-  and identify its massive and massless little groups. Extend the massive
+particle
+  Construct the double cover of the proper orthochronous Poincaré group and
+  identify its massive and massless little groups. Extend the massive
   construction to half-integer spin and induce the helicity actions on
   wavefunctions over the future light cone.
 
-all-particles  Complete Wigner's classification of the positive-energy particle
+all-particles
+  Complete Wigner's classification of the positive-energy particle
   representations. Prove irreducibility and exhaustion for nonzero momenta.
   Treat continuous spin beyond finite polarization spaces.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
-free-field  Derive the free Klein-Gordon and Dirac equations on the respective
+free-field
+  Derive the free Klein-Gordon and Dirac equations on the respective
   one-particle sectors of bosonic and fermionic Fock space.
 
-free-field  Construct the continuum limit of the lattice field as a smeared
-  operator. Control the commutator and the vacuum correlations.
+free-field
+  Construct the continuum limit of the lattice field as a smeared operator.
+  Control the commutator and the vacuum correlations.
 
-given-field  Construct covariant free fields from particle and antiparticle
-  modes. Establish their mass and charge relations, the spin sums under momentum
+given-field
+  Construct covariant free fields from particle and antiparticle modes.
+  Establish their mass and charge relations, the spin sums under momentum
   reversal and a nonvanishing spacelike two-point function.
 
-every-spin  Prove spin-statistics for every finite spin and for interacting
-  fields satisfying the locality and spectrum hypotheses.
+every-spin
+  Prove spin-statistics for every finite spin and for interacting fields
+  satisfying the locality and spectrum hypotheses.
 
-no-signal  Prove spacelike commutation of local observables and no signalling
-  for operations supported in spacelike separated regions.
+no-signal
+  Prove spacelike commutation of local observables and no signalling for
+  operations supported in spacelike separated regions.
 
-given-vertex  Derive the tree amplitude for a specified interaction from the
-  Dyson expansion. Obtain the vertex from the covariant derivative, the
-  propagator from the free wave operator and the exchange sign.
+given-vertex
+  Derive the tree amplitude for a specified interaction from the Dyson
+  expansion. Obtain the vertex from the covariant derivative, the propagator
+  from the free wave operator and the exchange sign.
 
-g-two  Derive g = 2 for the Dirac particle in a uniform magnetic field. Obtain
-  the orbital and spin terms and retain the quadratic term.
+g-two
+  Derive g = 2 for the Dirac particle in a uniform magnetic field. Obtain the
+  orbital and spin terms and retain the quadratic term.
 
-g-two  Calculate the one-loop correction (g − 2)/2 = α/(2π).
+g-two
+  Calculate the one-loop correction (g − 2)/2 = α/(2π).
 
 FORCES AND SPACETIME
 
-equivalence  Determine which assumptions on a universal long-range interaction
-  imply a massless spin-2 carrier. Distinguish them from the constraints on the
+equivalence
+  Determine which assumptions on a universal long-range interaction imply a
+  massless spin-2 carrier. Distinguish them from the constraints on the
   couplings of a carrier of given spin.
 
-given-action  Derive reciprocity of the spin-2 response from a physical action.
-  Derive the shear kinetic energy and its normalization from that action.
+given-action
+  Derive reciprocity of the spin-2 response from a physical action. Derive the
+  shear kinetic energy and its normalization from that action.
 
-given-two-derivatives  Justify the derivative expansion for electromagnetic and
-  gravitational fields. Bound its coefficients, remainder and range of validity.
+given-two-derivatives
+  Justify the derivative expansion for electromagnetic and gravitational fields.
+  Bound its coefficients, remainder and range of validity.
 
-symmetry-group  Derive closure of the charge matrices under commutators from the
-  emission of two soft spin-1 carriers.
+symmetry-group
+  Derive closure of the charge matrices under commutators from the emission of
+  two soft spin-1 carriers.
 
-maxwell-curved  Show how local inertial laws extend to curved spacetime. Specify
-  the assumptions that exclude additional curvature couplings.
+maxwell-curved
+  Show how local inertial laws extend to curved spacetime. Specify the
+  assumptions that exclude additional curvature couplings.
 
-curvature  Derive the transformation of the connection under coordinate changes
-  and cancellation of its inhomogeneous terms in the Riemann and Einstein
-  tensors.
+curvature
+  Derive the transformation of the connection under coordinate changes and
+  cancellation of its inhomogeneous terms in the Riemann and Einstein tensors.
 
-maxwell-curved  Prove tensorial covariance of Maxwell's equations on a patch and
-  recover the flat divergence law for general fields.
+maxwell-curved
+  Prove tensorial covariance of Maxwell's equations on a patch and recover the
+  flat divergence law for general fields.
 
-given-rays  Derive timelike and null geodesic motion and recover uniform
-  straight-line motion in flat space.
+given-rays
+  Derive timelike and null geodesic motion and recover uniform straight-line
+  motion in flat space.
 
-focusing  Derive geodesic deviation J″ = −KJ in a transported screen frame from
-  a family of neighboring light rays.
+focusing
+  Derive geodesic deviation J″ = −KJ in a transported screen frame from a family
+  of neighboring light rays.
 
-lorentz-force  Obtain the trajectory of a point charge from stress balance.
+lorentz-force
+  Obtain the trajectory of a point charge from stress balance.
 
-push-pull  Derive the Newtonian potential −GM/r and inverse-square acceleration
-  in the weak-field, slow-motion limit. Derive equal and opposite forces for an
+push-pull
+  Derive the Newtonian potential −GM/r and inverse-square acceleration in the
+  weak-field, slow-motion limit. Derive equal and opposite forces for an
   isolated pair from translation invariance.
 
-einstein  Derive nonlinear gravity by coupling the free spin-2 field to its own
-  stress. Recover the metric field equation and eliminate the flat background
-  (Deser 1970).
+einstein
+  Derive nonlinear gravity by coupling the free spin-2 field to its own stress.
+  Recover the metric field equation and eliminate the flat background (Deser
+  1970).
 
-given-two-derivatives  Prove four-dimensional uniqueness for symmetric,
-  divergence-free natural metric tensors of order at most two (Lovelock 1971).
-  Establish affinity in the second derivatives and classify the
-  Lorentz-equivariant linear curvature terms without assuming a
-  Ricci-plus-metric ansatz.
+given-two-derivatives
+  Prove four-dimensional uniqueness for symmetric, divergence-free natural
+  metric tensors of order at most two (Lovelock 1971). Establish affinity in the
+  second derivatives and classify the Lorentz-equivariant linear curvature terms
+  without assuming a Ricci-plus-metric ansatz.
 
-black-hole-radius  Prove Birkhoff's theorem in spherical vacuum with Λ = 0,
-  including the domains of the Schwarzschild charts.
+black-hole-radius
+  Prove Birkhoff's theorem in spherical vacuum with Λ = 0, including the domains
+  of the Schwarzschild charts.
 
-black-hole-radius  Identify r = 2GM/c² globally as the boundary of the causal
-  past of future null infinity in the appropriate Schwarzschild spacetime.
+black-hole-radius
+  Identify r = 2GM/c² globally as the boundary of the causal past of future null
+  infinity in the appropriate Schwarzschild spacetime.
 
-focusing  Derive future null geodesic incompleteness from a trapped surface,
-  null convergence and a noncompact Cauchy hypersurface (Penrose).
+focusing
+  Derive future null geodesic incompleteness from a trapped surface, null
+  convergence and a noncompact Cauchy hypersurface (Penrose).
 
 HORIZONS, ENTROPY AND COSMOLOGY
 
-given-horizon-fields  Compute the massless vacuum two-point distribution,
-  including its boundary prescription and normalization.
+given-horizon-fields
+  Compute the massless vacuum two-point distribution, including its boundary
+  prescription and normalization.
 
-kms  Derive the KMS boundary relation with operator order exchanged. Match the
+kms
+  Derive the KMS boundary relation with operator order exchanged. Match the
   normalized continuum modes and their adjoints to accelerated observers'
   particle counts.
 
-black-hole-temperature  Derive the late-time outgoing spectrum after stellar
-  collapse and distinguish it from an equilibrium thermal state.
+black-hole-temperature
+  Derive the late-time outgoing spectrum after stellar collapse and distinguish
+  it from an equilibrium thermal state.
 
-given-entropy-flow  Construct a matter model with differentiable, nonzero
-  entropy flux satisfying the light-sheet gradient and initial-cut bounds.
+given-entropy-flow
+  Construct a matter model with differentiable, nonzero entropy flux satisfying
+  the light-sheet gradient and initial-cut bounds.
 
-given-slab  For opposite light sheets of an isolated slab, prove equality of the
-  entropy fluxes and match the focusing budgets. State the weak-gravity and
-  shear assumptions.
+given-slab
+  For opposite light sheets of an isolated slab, prove equality of the entropy
+  fluxes and match the focusing budgets. State the weak-gravity and shear
+  assumptions.
 
-bekenstein  Identify the integrated focusing budget with the isolated body's
-  mass, including stresses, flux through the sides and frame choice.
+bekenstein
+  Identify the integrated focusing budget with the isolated body's mass,
+  including stresses, flux through the sides and frame choice.
 
-einstein  Derive the Friedmann equations for a homogeneous isotropic metric and
-  the conservation law for its matter.
+einstein
+  Derive the Friedmann equations for a homogeneous isotropic metric and the
+  conservation law for its matter.
 
-warm-horizons  Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a
-  flat expanding slice and compute its observer horizon.
+warm-horizons
+  Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a flat expanding
+  slice and compute its observer horizon.
 
-warm-horizons  Characterize finite future observer horizons using ∫ dt/a(t).
-  Show why acceleration alone fails with a(t) = t log t for t > 1.
+warm-horizons
+  Characterize finite future observer horizons using ∫ dt/a(t). Show why
+  acceleration alone fails with a(t) = t log t for t > 1.
 
 ANTI-DE SITTER GRAVITY AND HOLOGRAPHY
 
-ads  Specialize the Maxwell equation, current conservation and field stress to
-  the Poincaré metric in anti-de Sitter space.
+ads
+  Specialize the Maxwell equation, current conservation and field stress to the
+  Poincaré metric in anti-de Sitter space.
 
-ads-scalar  Reconstruct a free bulk scalar from its boundary modes using the
-  explicit smearing kernel and its domain of validity.
+ads-scalar
+  Reconstruct a free bulk scalar from its boundary modes using the explicit
+  smearing kernel and its domain of validity.
 
-ads-scalar  Derive the scalar boundary source and operator dimension from the
-  holographic generating functional with specified boundary conditions.
+ads-scalar
+  Derive the scalar boundary source and operator dimension from the holographic
+  generating functional with specified boundary conditions.
 
-given-rt  Under the replica assumptions derive the static minimal-length entropy
-  rule in three bulk dimensions.
+given-rt
+  Under the replica assumptions derive the static minimal-length entropy rule in
+  three bulk dimensions.
 
-information-paradox  In an AdS black-hole model coupled to a bath, derive the
-  change of quantum extremal surface and the rise and fall of radiation entropy.
+information-paradox
+  In an AdS black-hole model coupled to a bath, derive the change of quantum
+  extremal surface and the rise and fall of radiation entropy.
 
-cardy  Prove Cardy's high-energy count for a two-dimensional conformal theory
-  under explicit spectral and modular assumptions. Match both chiral sectors to
-  a rotating BTZ black hole.
+cardy
+  Prove Cardy's high-energy count for a two-dimensional conformal theory under
+  explicit spectral and modular assumptions. Match both chiral sectors to a
+  rotating BTZ black hole.
 
-hawking-page  Compute the vacuum mass −1/(8G) of global AdS₃ with the same
-  energy normalization as the black-hole family.
+hawking-page
+  Compute the vacuum mass −1/(8G) of global AdS₃ with the same energy
+  normalization as the black-hole family.
 
-btz  Derive the rotating BTZ temperature from regularity in the corotating frame
+btz
+  Derive the rotating BTZ temperature from regularity in the corotating frame
   and fix its entropy, including the additive constant.
 
 PARTICLE CONTENT AND THE LOW-ENERGY THEORY
 
-charges  Derive the unit charge differences within weak doublets from their
+charges
+  Derive the unit charge differences within weak doublets from their
   representations and relate them to the family hypercharges.
 
-anomalies  Derive the four anomaly cancellation conditions from consistency of
-  the chiral gauge theory.
+anomalies
+  Derive the four anomaly cancellation conditions from consistency of the chiral
+  gauge theory.
 
-charges  Construct colour singlets for a quark-antiquark pair and three quarks.
-  Derive the charges of the uud and udd valence states.
+charges
+  Construct colour singlets for a quark-antiquark pair and three quarks. Derive
+  the charges of the uud and udd valence states.
 
-formula  Classify the leading gravity, gauge, matter, Higgs and Yukawa terms for
-  the specified fields, symmetries and power counting.
+formula
+  Classify the leading gravity, gauge, matter, Higgs and Yukawa terms for the
+  specified fields, symmetries and power counting.
 
-planck  Compute the quantum correction to Newton's potential and the two-loop
+planck
+  Compute the quantum correction to Newton's potential and the two-loop
   pure-gravity divergence that requires a new counterterm.
 
-formula  Derive the W, Z and fermion masses, the massless photon and the
-  three-family quark mixing matrix with one physical CP phase.
+formula
+  Derive the W, Z and fermion masses, the massless photon and the three-family
+  quark mixing matrix with one physical CP phase.
 
 READABLE INFORMATION
 
-equal-record  Derive the operational count of perfectly readable labels from
-  preparations and one distinguishing measurement in a finite system.
+equal-record
+  Derive the operational count of perfectly readable labels from preparations
+  and one distinguishing measurement in a finite system.
 
-equal-record  For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's
-  bound I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
+equal-record
+  For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
+  I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
 
-equal-record  Show how a fair bit encoded in two orthogonal qubit states carries
-  log 2 nats despite zero entropy difference between its average state and the
-  maximally mixed reference.
+equal-record
+  Show how a fair bit encoded in two orthogonal qubit states carries log 2 nats
+  despite zero entropy difference between its average state and the maximally
+  mixed reference.
 
 BONUS RESEARCH QUESTIONS
 
@@ -190,161 +240,190 @@ Only after all the established results above are proved.
 
 THE AREA BOUND FROM THE NINE AXIOMS
 
-H  Formulate A1–A5 and S1–S4 in one physical model. Determine whether the nine
+H
+  Formulate A1–A5 and S1–S4 in one physical model. Determine whether the nine
   fix the link between energy, measurements and spacetime.
 
-given-crossing  Characterize records one observer can read jointly under S2.
-  Compare spatial balls, observer regions and inward light sheets. Test large
-  balls at positive record density, closed universes and incomplete sheets
+given-crossing
+  Characterize records one observer can read jointly under S2. Compare spatial
+  balls, observer regions and inward light sheets. Test large balls at positive
+  record density, closed universes and incomplete sheets
   (https://arxiv.org/abs/hep-th/0203101).
 
-H  Derive sufficient gravitational dynamics from the nine without assuming an
+H
+  Derive sufficient gravitational dynamics from the nine without assuming an
   entropy proportional to area. Establish which regions obey log N ≤ A/(4 ℓ_P²)
   for the largest readable count N, or exhibit a model of the nine violating the
   bound.
 
-sheet-count  Can a nonexpanding sheet capture all records? Account for caustics,
-  different termination times and escape through other boundaries.
+sheet-count
+  Can a nonexpanding sheet capture all records? Account for caustics, different
+  termination times and escape through other boundaries.
 
-given-capture  Can capture by a black hole bound the count? Include radiation,
-  auxiliary matter, backreaction and information left outside.
+given-capture
+  Can capture by a black hole bound the count? Include radiation, auxiliary
+  matter, backreaction and information left outside.
 
-area-capacity  Can local heat costs establish the bound? Construct thermal baths
-  throughout the transfer, including correlations with the exterior and
-  corrections if the temperature law stops at positive mass.
+area-capacity
+  Can local heat costs establish the bound? Construct thermal baths throughout
+  the transfer, including correlations with the exterior and corrections if the
+  temperature law stops at positive mass.
 
-entropy-bound  Bound recoverable information with decoding errors by a sheet's
-  entropy budget, or give a physical counterexample. Compare
+entropy-bound
+  Bound recoverable information with decoding errors by a sheet's entropy
+  budget, or give a physical counterexample. Compare
   https://arxiv.org/abs/1404.5635 and https://arxiv.org/abs/1611.05821.
 
-saturation  Explain horizon saturation in the same model. Construct readable
-  microstates and reversible transfer. Does equality require discrete areas A =
-  4 ℓ_P² log N, or does the relative deficit vanish only in the large-area
-  limit?
+saturation
+  Explain horizon saturation in the same model. Construct readable microstates
+  and reversible transfer. Does equality require discrete areas A = 4 ℓ_P² log
+  N, or does the relative deficit vanish only in the large-area limit?
 
 FINITE QUANTUM SYSTEMS
 
-bell  How much noise destroys Bell nonlocality? For one copy of ρ(v) = v
-  |ψ⁻⟩⟨ψ⁻| + (1-v) I/4, determine the critical visibility for a local model for
-  all projective measurements. Use Locc.singlet_chsh_sqrt_two to obtain 2√2 v in
+bell
+  How much noise destroys Bell nonlocality? For one copy of ρ(v) = v |ψ⁻⟩⟨ψ⁻| +
+  (1-v) I/4, determine the critical visibility for a local model for all
+  projective measurements. Use Locc.singlet_chsh_sqrt_two to obtain 2√2 v in
   magnitude for those settings. The general threshold is the reciprocal of the
   real Grothendieck constant of order three
   (https://arxiv.org/abs/quant-ph/0606138). A certified improvement on the
   bounds (https://arxiv.org/abs/2302.04721) is a useful intermediate result.
 
-strong-subadditivity  Does the four-party Zhang-Yeung inequality hold for
-  quantum states? For all finite density matrices on ABCD, prove 2 I(A,B|C) +
-  I(A,C|B) + I(B,C|A) + I(A,B|D) + I(C,D) ≥ I(A,B) or certify a counterexample.
-  Define conditional mutual information using partial traces and derive its
-  nonnegativity from StrongSubadditivity.strong_subadditivity first. The
-  five-party violation (https://arxiv.org/pdf/2612.06097#page=1) conditions on
-  an extra quantum register. The four-party question
+strong-subadditivity
+  Does the four-party Zhang-Yeung inequality hold for quantum states? For all
+  finite density matrices on ABCD, prove 2 I(A,B|C) + I(A,C|B) + I(B,C|A) +
+  I(A,B|D) + I(C,D) ≥ I(A,B) or certify a counterexample. Define conditional
+  mutual information using partial traces and derive its nonnegativity from
+  StrongSubadditivity.strong_subadditivity first. The five-party violation
+  (https://arxiv.org/pdf/2612.06097#page=1) conditions on an extra quantum
+  register. The four-party question
   (https://qiqc-op.com/problem/op_42d3766b44e3a89b/) has no such condition.
 
-bell  Can enough copies reveal the nonlocality of every entangled state? Give
-  Alice and Bob n independent copies of a finite bipartite mixed state. Each
-  chooses a measurement on all of their own copies. They may neither communicate
-  nor discard trials, and share no extra entangled state. Must some finite n and
+bell
+  Can enough copies reveal the nonlocality of every entangled state? Give Alice
+  and Bob n independent copies of a finite bipartite mixed state. Each chooses a
+  measurement on all of their own copies. They may neither communicate nor
+  discard trials, and share no extra entangled state. Must some finite n and
   some finite choices of measurements violate a Bell inequality? A
   counterexample needs a local model for every n and every such choice. The
   single-copy singlet noise threshold above fixes a different set of
   experiments. See the teleportation result (https://arxiv.org/abs/1207.5485)
   and the remaining question (https://openquantumproblems.com/p/N12).
 
-locc  When can two labs distil Bell pairs from Werner states? On two d-level
-  systems with d ≥ 3 let F exchange the systems and set ρ = (I − F/2)/(d² −
-  d/2). Can local operations and classical communication distil entanglement
-  from this state for any d? Equivalently, decide whether (I − d P/2) raised to
-  the nth tensor power has nonnegative expectation on every vector of Schmidt
-  rank at most two across the labs, for every d and n. Here P projects onto the
+locc
+  When can two labs distil Bell pairs from Werner states? On two d-level systems
+  with d ≥ 3 let F exchange the systems and set ρ = (I − F/2)/(d² − d/2). Can
+  local operations and classical communication distil entanglement from this
+  state for any d? Equivalently, decide whether (I − d P/2) raised to the nth
+  tensor power has nonnegative expectation on every vector of Schmidt rank at
+  most two across the labs, for every d and n. Here P projects onto the
   normalized maximally entangled vector ∑ᵢ |ii⟩/√d. A single negative witness
   suffices. Two copies are covered (https://arxiv.org/abs/2607.24479). A
   preprint (https://arxiv.org/abs/2611.34921) claims examples for all copy
   counts nearer the positive partial transpose boundary. The endpoint above
   remains open (https://openquantumproblems.com/p/E2).
 
-quantum-theory  How much noise can a quantum message survive? A qubit is
-  unchanged with probability 1 − q and undergoes each of the three Pauli flips
-  with probability q/3. For independent uses, find the supremum of q in [0, 3/4]
-  allowing transmission of unknown qubits at a positive asymptotic rate with
-  error tending to zero, without a side channel or shared entanglement. Is it
-  1/4? A lower bound needs codes. A converse must cover arbitrary block lengths
-  and encodings. See the low-noise result (https://arxiv.org/abs/2612.22841) and
+quantum-theory
+  How much noise can a quantum message survive? A qubit is unchanged with
+  probability 1 − q and undergoes each of the three Pauli flips with probability
+  q/3. For independent uses, find the supremum of q in [0, 3/4] allowing
+  transmission of unknown qubits at a positive asymptotic rate with error
+  tending to zero, without a side channel or shared entanglement. Is it 1/4? A
+  lower bound needs codes. A converse must cover arbitrary block lengths and
+  encodings. See the low-noise result (https://arxiv.org/abs/2612.22841) and
   threshold bounds (https://openquantumproblems.com/p/C11).
 
 MEASUREMENT AND HOLOGRAPHY
 
-measurement  Which interactions produce stable measurement records? Do the
-  axioms select a single outcome?
+measurement
+  Which interactions produce stable measurement records? Do the axioms select a
+  single outcome?
 
-boundary-gravity  Construct a boundary theory realizing the bulk stress and
-  symmetry algebra. Identify the regions it encodes and test saturation.
+boundary-gravity
+  Construct a boundary theory realizing the bulk stress and symmetry algebra.
+  Identify the regions it encodes and test saturation.
 
-area-entanglement  Can boundary entropies alone rule out every static bulk? Take
-  finitely many disjoint regions on a boundary Cauchy slice and the leading
-  classical entropy of each nonempty union. Does every linear inequality obeyed
-  by static Ryu-Takayanagi areas also hold for Hubeny-Rangamani-Takayanagi
-  extremal areas in time-dependent asymptotically AdS spacetimes obeying the
-  null curvature condition? Prove the inclusion for any number of regions, or
-  give a spacetime, regions and a violated static inequality. A graph
-  construction assumes exposed regions for pairs of surfaces
-  (https://arxiv.org/abs/2602.04888). See also the test using Markov states
-  (https://arxiv.org/abs/2508.21823).
+area-entanglement
+  Can boundary entropies alone rule out every static bulk? Take finitely many
+  disjoint regions on a boundary Cauchy slice and the leading classical entropy
+  of each nonempty union. Does every linear inequality obeyed by static
+  Ryu-Takayanagi areas also hold for Hubeny-Rangamani-Takayanagi extremal areas
+  in time-dependent asymptotically AdS spacetimes obeying the null curvature
+  condition? Prove the inclusion for any number of regions, or give a spacetime,
+  regions and a violated static inequality. A graph construction assumes exposed
+  regions for pairs of surfaces (https://arxiv.org/abs/2602.04888). See also the
+  test using Markov states (https://arxiv.org/abs/2508.21823).
 
-holographic-theory  Establish AdS/CFT beyond the semiclassical limit. In
-  particular match states, observables, probabilities and generating functionals
-  for type IIB on AdS₅ × S⁵ with N flux units and four-dimensional N = 4 SU(N)
-  super Yang-Mills theory (https://arxiv.org/abs/hep-th/9711200).
+holographic-theory
+  Establish AdS/CFT beyond the semiclassical limit. In particular match states,
+  observables, probabilities and generating functionals for type IIB on AdS₅ ×
+  S⁵ with N flux units and four-dimensional N = 4 SU(N) super Yang-Mills theory
+  (https://arxiv.org/abs/hep-th/9711200).
 
-H  Describe a cosmological horizon without an AdS boundary. Does the area bound
+H
+  Describe a cosmological horizon without an AdS boundary. Does the area bound
   apply to its records?
 
 MEASURED INPUTS AND QUANTUM FIELDS
 
-our-universe  Explain three spatial dimensions and one time dimension.
+our-universe
+  Explain three spatial dimensions and one time dimension.
 
-theory-of-everything  Construct models of the same nine axioms differing in a
-  measured parameter, particle content or dimension. Find a distinguishing
-  observable.
+theory-of-everything
+  Construct models of the same nine axioms differing in a measured parameter,
+  particle content or dimension. Find a distinguishing observable.
 
-why-this-cast  Explain the particle representations, number of families and
-  measured parameters.
+why-this-cast
+  Explain the particle representations, number of families and measured
+  parameters.
 
-charges  Determine whether neutrinos are their own antiparticles and what fixes
-  charge quantization in a model with right-handed neutrinos.
+charges
+  Determine whether neutrinos are their own antiparticles and what fixes charge
+  quantization in a model with right-handed neutrinos.
 
-formula  Explain suppression of strong CP violation while allowing weak CP
-  violation. Relate the mechanism to the physical QCD angle and the neutron
-  electric dipole bound (https://arxiv.org/abs/2609.00620).
+formula
+  Explain suppression of strong CP violation while allowing weak CP violation.
+  Relate the mechanism to the physical QCD angle and the neutron electric dipole
+  bound (https://arxiv.org/abs/2609.00620).
 
-interacting-fields  Construct four-dimensional quantum Yang-Mills theory for
-  every compact simple gauge group and prove a positive mass gap.
+interacting-fields
+  Construct four-dimensional quantum Yang-Mills theory for every compact simple
+  gauge group and prove a positive mass gap.
 
-interacting-fields  Construct continuum QCD with dynamical quarks. Derive
-  confinement and the low-energy hadron spectrum.
+interacting-fields
+  Construct continuum QCD with dynamical quarks. Derive confinement and the
+  low-energy hadron spectrum.
 
-qed  Determine the ultraviolet completion of QED.
+qed
+  Determine the ultraviolet completion of QED.
 
-dark-sector  Identify the source of dark matter and predict its abundance,
-  gravitational effects and interactions with ordinary matter.
+dark-sector
+  Identify the source of dark matter and predict its abundance, gravitational
+  effects and interactions with ordinary matter.
 
-our-universe  Explain the observed baryon asymmetry through the particle
-  dynamics and expansion history of the universe.
+our-universe
+  Explain the observed baryon asymmetry through the particle dynamics and
+  expansion history of the universe.
 
-vacuum-energy  Explain the small positive cosmological constant, including the
-  gravitational effect of vacuum energy.
+vacuum-energy
+  Explain the small positive cosmological constant, including the gravitational
+  effect of vacuum energy.
 
 QUANTUM GRAVITY
 
-planck-scale-physics  Find the microscopic dynamics at the Planck scale, recover
-  the low-energy theory and quantify its corrections.
+planck-scale-physics
+  Find the microscopic dynamics at the Planck scale, recover the low-energy
+  theory and quantify its corrections.
 
-causal-order  Describe superposed causal orders and recover S2 in the classical
-  spacetime limit.
+causal-order
+  Describe superposed causal orders and recover S2 in the classical spacetime
+  limit.
 
-information-paradox  Show how an evaporating black hole can return a pure state
-  without an AdS boundary. Reconcile the correlations with a nearly thermal
-  spectrum.
+information-paradox
+  Show how an evaporating black hole can return a pure state without an AdS
+  boundary. Reconcile the correlations with a nearly thermal spectrum.
 
-our-universe  Derive the initial conditions and evolution of the early universe
-  and explain the entropy arrow.
+our-universe
+  Derive the initial conditions and evolution of the early universe and explain
+  the entropy arrow.

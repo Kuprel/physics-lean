@@ -85,10 +85,10 @@ function localIso(d) {
 function todoCounts(text, nodes) {
   if (text == null) return { open: null, done: null };
   const lines = text.split('\n');
-  // A task starts with a map ID and two spaces. Use each revision's own
-  // IDs and keep the old plain-text labels and Markdown checkboxes readable.
+  // Each task starts with a map ID on its own line. Older revisions used
+  // inline IDs, plain-text labels or Markdown checkboxes.
   const ids = new Set((nodes || []).map(n => n.id));
-  const isTask = line => ids.has(/^(\S+)  \S/.exec(line)?.[1]);
+  const isTask = line => ids.has(line) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
   return {
     open: lines.filter(l => isTask(l) || l.startsWith('OPEN  ') || l.startsWith('- [ ]')).length,
     done: lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length
