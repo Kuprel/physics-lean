@@ -353,28 +353,41 @@ theorem net_le_of_cost_le (hG : 0 < G) (hh : 0 < ℏ) (hM : 0 ≤ M)
   unfold Transfer.net
   linarith
 
-/-- A comparison function, computed from the first law. No physical
-process is assumed to have this entropy or even to be reversible. -/
+/-- A comparison function, `4 π G m ^ 2 / ℏ`. No physical process is assumed to have this
+entropy or even to be reversible. The two facts used about it below are computed here, not
+taken from the box on a quarter of the area, so this route does not rest on that box. -/
 noncomputable def reference (G ℏ M : ℝ) : Transfer M where
   entropy := Scales.entropy G ℏ 1 1
   continuous := by unfold Scales.entropy; fun_prop
   smooth := by intros; unfold Scales.entropy; fun_prop
 
+/-- The comparison entropy `4 π G m ^ 2 / ℏ` changes at the rate `8 π G m / ℏ`. -/
+theorem reference_deriv (G ℏ m : ℝ) :
+    HasDerivAt (Scales.entropy G ℏ 1 1) (8 * π * G * m / ℏ) m := by
+  have h := ((hasDerivAt_pow 2 m).const_mul (4 * π * G)).div_const ℏ
+  have hf : Scales.entropy G ℏ 1 1 = fun x => 4 * π * G * x ^ 2 / ℏ := by
+    funext x
+    simp only [Scales.entropy]
+    ring
+  rw [hf]
+  refine h.congr_deriv ?_
+  push_cast
+  ring
+
 theorem reference_cost (hG : 0 < G) (hh : 0 < ℏ) (hm : 0 < m) :
     (reference G ℏ M).cost G ℏ m = 1 := by
-  have ht := hawking_pos hG hh hm
-  rw [hawking_eq hG hm] at ht
   unfold Transfer.cost
   change hawking G ℏ m * deriv (Scales.entropy G ℏ 1 1) m = 1
-  rw [hawking_eq hG hm, (Scales.first_law G ℏ 1 1 hG hh one_pos one_pos m hm).deriv,
-    one_pow, mul_one_div_cancel ht.ne']
+  rw [hawking_eq hG hm, (reference_deriv G ℏ m).deriv]
+  unfold Scales.temperature
+  field_simp
 
 theorem reference_net (hG : 0 < G) (hh : 0 < ℏ) :
     (reference G ℏ M).net = Scales.area G 1 M / (4 * (G * ℏ)) := by
-  have hz : Scales.entropy G ℏ 1 1 0 = 0 := by simp [Scales.entropy]
   change Scales.entropy G ℏ 1 1 M - Scales.entropy G ℏ 1 1 0 = _
-  rw [hz, sub_zero, Scales.entropy_eq_area_law G ℏ 1 1 M hG hh one_pos]
-  simp
+  unfold Scales.entropy Scales.area
+  field_simp
+  ring
 
 /-- Integrating the local cost gives the quarter without assuming an area ansatz. -/
 theorem entropy_from_cost (hG : 0 < G) (hh : 0 < ℏ) (hM : 0 ≤ M)

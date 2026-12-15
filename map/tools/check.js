@@ -154,11 +154,25 @@ function proofPath(a, b) {
   }
   return null;
 }
+/* A premise is checked when a theorem named on the destination box takes one of the source's
+   Lean names as a hypothesis (an axiom or an assumption), or uses it in its statement (the
+   setting, which defines the objects). 'hyps' and 'stmt' come from MapIndex.lean; a
+   conclusion of the form not P counts P as a hypothesis. The path is [theorem, name]. */
+function premiseCheck(a, b) {
+  if (!['setting', 'ax', 'as'].includes(a.k) || b.k !== 'pr') return null;
+  const src = new Set(a.lean || []), field = a.k === 'setting' ? 'stmt' : 'hyps';
+  for (const ref of (b.lean || []).filter(isThm))
+    for (const name of decls[ref][field] || []) if (src.has(name)) return [ref, name];
+  return null;
+}
 function classify(a, b, e) {
   if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
   if (a.k === 'ci' || b.k === 'ci') return {kind: 'cited'};
   if (e.words) return {kind: 'context'};
-  if (a.k !== 'pr' || b.k !== 'pr') return {kind: 'premise'};
+  if (a.k !== 'pr' || b.k !== 'pr') {
+    const path = premiseCheck(a, b);
+    return path ? {kind: 'premise', path} : {kind: 'premise'};
+  }
   const path = proofPath(a, b);
   return path ? {kind: 'proof', path} : {kind: 'missing'};
 }
@@ -240,6 +254,8 @@ console.log('boxes', nodes.length, JSON.stringify(count), ' arrows', L.edges.len
 console.log('canvas', L.W + ' x ' + L.H);
 console.log('Lean names used', refs.size, 'from', mods.size, 'files; files never named:', [...allMods].filter(m => !mods.has(m)).join(', ') || 'none');
 console.log('arrows by evidence', Object.fromEntries(Object.entries(byKind).map(([k, v]) => [k, v.length])));
+console.log('premises checked in Lean (a theorem of the box takes the input):',
+  (byKind.premise || []).filter(k => links[k].path).length, 'of', (byKind.premise || []).length);
 for (const [k, v] of Object.entries(links))
   console.log(v.kind, k, v.path ? v.path.join(' -> ') : '');
 if (process.argv.includes('--strict') && byKind.missing?.length)

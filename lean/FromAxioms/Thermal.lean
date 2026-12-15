@@ -15,9 +15,11 @@ bath with the given total energy is equally likely, and the number of bath micro
 exponential in the bath's energy, which says that the bath's entropy is linear in its energy.
 
 For one boson mode, summing the geometric series gives the mean occupation.
-`modeWeight_eq_gibbs_limit` shows that the weights of the mode are the limit of the finite
-Gibbs weights on the levels `n ħ ω`, and `modeMean_eq_gibbs_limit` that the mean is the limit of
-the finite Gibbs means. `mode_at_unruh_from_modes` matches the mean with the
+`gibbs_mode_levels` applies `gibbs_from_bath` to write the finite Gibbs weights on the levels
+`n ħ ω` as boson weights over their partial sum. Through it, `modeWeight_eq_gibbs_limit` shows
+that the weights of the mode are the limit of the finite Gibbs weights, and
+`modeMean_eq_gibbs_limit` that the mean is the limit of the finite Gibbs means.
+`mode_at_unruh_from_modes` matches the mean with the
 mode calculation, with the ratio of the two coefficients taken from the mode.
 
 For finite Gibbs states the KMS boundary shift exchanges two operators.
@@ -391,6 +393,25 @@ theorem finite_bath_example :
 
 /-! ## The boson mode as a limit of Gibbs states -/
 
+/-- **The Gibbs weights of a truncated mode.** On the levels `0, ε, 2 ε, ..., N ε` of one mode,
+the Gibbs weight of the level `m ε` is the boson weight `modeWeight (ε / (k T)) m` divided by
+the total boson weight of the kept levels. The proof applies `gibbs_from_bath`: the log of each
+boson weight is affine in the energy, with slope `-1 / (k T)`. -/
+theorem gibbs_mode_levels (ε k T : ℝ) (hx : 0 < ε / (k * T)) (N : ℕ) (m : Fin (N + 1)) :
+    gibbs (fun m : Fin (N + 1) => (m : ℝ) * ε) k T m = modeWeight (ε / (k * T)) m /
+      ∑ j ∈ Finset.range (N + 1), modeWeight (ε / (k * T)) j := by
+  have hr : 0 < 1 - exp (-(ε / (k * T))) :=
+    sub_pos.mpr (exp_lt_one_iff.mpr (neg_lt_zero.mpr hx))
+  have hw : ∀ j : Fin (N + 1), 0 < modeWeight (ε / (k * T)) j :=
+    fun j => mul_pos hr (pow_pos (exp_pos _) _)
+  have bath : ∀ j : Fin (N + 1), log (modeWeight (ε / (k * T)) j) =
+      log (1 - exp (-(ε / (k * T)))) - (j : ℝ) * ε / (k * T) := by
+    intro j
+    rw [modeWeight, log_mul hr.ne' (pow_pos (exp_pos _) _).ne', log_pow, log_exp]
+    ring
+  rw [← gibbs_from_bath _ (fun j : Fin (N + 1) => modeWeight (ε / (k * T)) j) k T _ hw bath m,
+    Fin.sum_univ_eq_sum_range (fun j => modeWeight (ε / (k * T)) j)]
+
 /-- **The boson weights are Gibbs weights.** Take the first `n + N + 1` levels `0, ε, 2 ε, ...`
 of a mode, with `ε = ħ ω`. As `N` grows, the finite Gibbs weight of the level `n ε` tends to
 `modeWeight (ε / (k T)) n`. -/
@@ -398,31 +419,12 @@ theorem modeWeight_eq_gibbs_limit (ε k T : ℝ) (hx : 0 < ε / (k * T)) (n : �
     Filter.Tendsto
       (fun N : ℕ => gibbs (fun m : Fin (n + N + 1) => (m : ℝ) * ε) k T ⟨n, by omega⟩)
       Filter.atTop (nhds (modeWeight (ε / (k * T)) n)) := by
-  set x := ε / (k * T) with hxdef
-  have hr : exp (-x) < 1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr hx)
-  have hterm : ∀ m : ℕ, exp (-((m : ℝ) * ε) / (k * T)) = exp (-x) ^ m := by
-    intro m
-    rw [← exp_nat_mul, hxdef]
-    congr 1
-    ring
-  have hgibbs : ∀ N : ℕ,
-      gibbs (fun m : Fin (n + N + 1) => (m : ℝ) * ε) k T ⟨n, by omega⟩
-        = exp (-x) ^ n / ∑ m ∈ Finset.range (n + N + 1), exp (-x) ^ m := by
-    intro N
-    unfold gibbs partition
-    simp only [hterm]
-    rw [Fin.sum_univ_eq_sum_range (fun m => exp (-x) ^ m)]
-  simp only [hgibbs]
-  have hsum := (hasSum_geometric_of_lt_one (exp_pos _).le hr).tendsto_sum_nat
-  have hlim : Filter.Tendsto (fun N : ℕ => ∑ m ∈ Finset.range (n + N + 1), exp (-x) ^ m)
-      Filter.atTop (nhds (1 - exp (-x))⁻¹) :=
-    hsum.comp (Filter.tendsto_atTop_atTop.mpr fun b => ⟨b, fun N hN => by omega⟩)
-  have h0 : (1 - exp (-x))⁻¹ ≠ 0 := inv_ne_zero (sub_pos.mpr hr).ne'
-  have h := (tendsto_const_nhds (x := exp (-x) ^ n)).div hlim h0
-  have hw : modeWeight x n = exp (-x) ^ n / (1 - exp (-x))⁻¹ := by
-    rw [modeWeight, div_inv_eq_mul, mul_comm]
-  rw [hw]
-  exact h
+  have z := (mode_sums hx).1.tendsto_sum_nat.comp (Filter.tendsto_add_atTop_nat (n + 1))
+  have l := (tendsto_const_nhds (x := modeWeight (ε / (k * T)) n)).div z one_ne_zero
+  rw [div_one] at l
+  refine l.congr fun N => ?_
+  rw [gibbs_mode_levels ε k T hx, Pi.div_apply, Function.comp_apply,
+    show N + (n + 1) = n + N + 1 by omega]
 
 /-- **The Bose mean is a Gibbs mean.** Take the first `N + 1` levels `0, ε, 2 ε, ..., N ε` of a
 mode, with `ε = ħ ω`. As `N` grows, the mean number of quanta in the finite Gibbs state tends
@@ -432,31 +434,18 @@ theorem modeMean_eq_gibbs_limit (ε k T : ℝ) (hx : 0 < ε / (k * T)) :
       (fun N : ℕ => ∑ m : Fin (N + 1),
         (m : ℝ) * gibbs (fun m : Fin (N + 1) => (m : ℝ) * ε) k T m)
       Filter.atTop (nhds (1 / (exp (ε / (k * T)) - 1))) := by
-  set x := ε / (k * T) with hxdef
-  have hr : exp (-x) < 1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr hx)
-  have h0 : 1 - exp (-x) ≠ 0 := (sub_pos.mpr hr).ne'
-  have hterm : ∀ m : ℕ, exp (-((m : ℝ) * ε) / (k * T)) = exp (-x) ^ m := by
-    intro m
-    rw [← exp_nat_mul, hxdef]
-    congr 1
-    ring
   obtain ⟨h1, h2⟩ := mode_sums hx
-  have heq : ∀ N : ℕ,
-      ∑ m : Fin (N + 1), (m : ℝ) * gibbs (fun m : Fin (N + 1) => (m : ℝ) * ε) k T m
-        = (∑ m ∈ Finset.range (N + 1), (m : ℝ) * modeWeight x m)
-          / ∑ m ∈ Finset.range (N + 1), modeWeight x m := by
-    intro N
-    unfold gibbs partition
-    simp only [hterm, ← mul_div_assoc, ← Finset.sum_div]
-    rw [Fin.sum_univ_eq_sum_range (fun m => (m : ℝ) * exp (-x) ^ m),
-      Fin.sum_univ_eq_sum_range (fun m => exp (-x) ^ m)]
-    simp only [modeWeight, mul_left_comm (_ : ℝ) (1 - exp (-x)), ← Finset.mul_sum]
-    rw [mul_div_mul_left _ _ h0]
-  simp only [heq]
   have hN := Filter.tendsto_add_atTop_nat 1
   have h := (h2.tendsto_sum_nat.comp hN).div (h1.tendsto_sum_nat.comp hN) one_ne_zero
   rw [div_one] at h
-  exact h
+  refine h.congr fun N => ?_
+  simp only [gibbs_mode_levels ε k T hx, Pi.div_apply, Function.comp_apply]
+  rw [Fin.sum_univ_eq_sum_range (fun j => (j : ℝ) * (modeWeight (ε / (k * T)) j /
+      ∑ i ∈ Finset.range (N + 1), modeWeight (ε / (k * T)) i)), Finset.sum_div]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- The hypothesis of the three theorems above can hold: a spacing equal to `k T`. -/
+example : 0 < (1 : ℝ) / (1 * 1) := by norm_num
 
 /-- At the Unruh temperature the mean number agrees with the mode calculation, with the
 ratio of the two coefficients taken from the mode itself. -/

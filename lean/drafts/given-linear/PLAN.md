@@ -99,12 +99,12 @@ def shadow (S : Set (E × ℝ)) : Set (E × ℝ) := {z | ∀ p ∈ S, Unrelated 
 def CausalAuto (f : E × ℝ ≃ E × ℝ) : Prop := ∀ p q, Before p q ↔ Before (f p) (f q)
 /-- Time the new frame assigns to one tick of a clock at rest at the old origin. -/
 def rate (f : E × ℝ → E × ℝ) : ℝ := (f (0, 1) - f 0).2
-/-- Clock-rate reciprocity, an extra input motivated by S1: a clock at rest in either frame is
-found by the other frame to tick at the same rate. The group reading of S1 alone does not give
-it: the dilations `p ↦ r • p + a` form a group that treats every frame alike, and they break it
-(`dilation_not_reciprocal` in M3). It fixes the dilation that Zeeman's theorem leaves open. It
-differs from the velocity reciprocity of Berzi and Gorini (1969), doi:10.1063/1.1665000, which
-they derive rather than assume. -/
+/-- Clock-rate reciprocity, an extra input motivated by S1: the clock at rest at the origin of
+either frame is found by the other frame to take the same time for one tick. The group reading
+of S1 alone does not give it: the dilations `p ↦ r • p + a` form a group that treats every
+frame alike, and they break it (`dilation_not_reciprocal` in M3). It fixes the dilation that
+Zeeman's theorem leaves open. It differs from the velocity reciprocity of Berzi and Gorini
+(1969), doi:10.1063/1.1665000, which they derive rather than assume. -/
 def ClockReciprocity (f : E × ℝ ≃ E × ℝ) : Prop := rate f = rate f.symm
 ```
 
@@ -235,14 +235,51 @@ Imports `FromAxioms.Wigner`.
   inverse does not keep influence, so a set of such maps closed under inverses is impossible);
   the dilation group satisfies `speed` and `influence` but not `reciprocity`; the 1+1
   example of M2 shows the dimension hypothesis is needed.
+* Done (as built, `Causality.lean`, lines 1 to 1380 are CausalLorentz.lean with the extra
+  `import FromAxioms.Wigner`): `BeforeC`, `minkC` (`minkC_self`: `‖x‖² - c² t²`), `stretch`
+  (`beforeC_iff`, `minkC_eq`), `rescale`, `causalAuto_rescale`, `rate_rescale`,
+  `structure Relativity` (fields `speed`, `influence`, `reciprocity` as planned),
+  `Relativity.causalAuto`. The per-map form `poincare_of_speed (hE) (hc : c ≠ 0) (h1) (h2)
+  (hr : rate g = rate g.symm)` carries the proof; `poincare_of_relativity` is its corollary and
+  uses only closure under inverses. In 3+1: `toCoords`/`ofCoords` (coordinates (t, x, y, z)),
+  `interval_toCoords`, `isFrame_of_interval` (polarization), `poincare_3d` (matrix in
+  coordinates (c t, x, y, z) is in `Wigner.timeKeeping`), `lorentzPart`, `poincareMap`,
+  `poincareGroup (hc : c ≠ 0)`, `relativity_poincareGroup`, `le_poincareGroup`, and
+  `relativity_iff (hc : 0 < c) G : Relativity c G ↔ G ≤ poincareGroup hc.ne'`. Witness
+  `poincare_relativity` (boost at speed 3c/5, `boostMatrix`). Counterexamples
+  `galilean_not_relativity` (every Galilean boost u ≠ 0), `one_way_example` (`halfSpace`, also
+  not Poincaré), `dilation_not_relativity` (`dilationGroup`, `doubling`), `plane_relativity`
+  (`fixingGroup` in 1+1 meets `Relativity 1` and contains `planeMap`).
+* Review fixes (as built): the headlines of `Relativity`, `poincare_of_relativity`,
+  `le_poincareGroup` and `relativity_iff` now name clock-rate reciprocity next to S1 and S2;
+  the `influence` field and the M4 header repeat that reading S2 as this order assumes every
+  speed below c is possible in every direction; the reciprocity wording (here and in the shared
+  `ClockReciprocity` docstring of M1 to M4) is "the clock at rest at the origin of either frame
+  is found by the other frame to take the same time for one tick"; `dilation_not_relativity`
+  also proves that, for c ≠ 0, `doubling` is not a Poincaré map for speed c; new
+  `reflectMatrix` (diagonal (1, -1, -1, -1)), `isFrame_reflectMatrix`, `det_reflectMatrix`
+  (det = -1) and `reflection_mem_poincareGroup` (the poincareGroup for every c > 0 contains
+  `(x, t) ↦ (-x, t)`, with matrix of determinant -1), so the claim that orientation is not
+  fixed is proved for `Relativity c`, not only for c = 1 maps.
 
-### M5 (optional) `CausalFrames.lean`: the boosts along x give `Frames.Relativity` (about 3 hours)
+### M5 (optional) `CausalFrames.lean`: the boosts along x give `Frames.Relativity` (done)
 
-From M4: the elements of G that keep the y and z coordinates and move the origin at velocity v
-along x have, on the (x, t) block, the matrix of `Relativity.lorentz c` at v. So the hypotheses
-`A_neg`, `C_neg`, `D_neg`, `inv` and `comp` of `Frames.Relativity`, which the map now lists as
-assumed, are derived for that family (whenever G contains a frame at each such velocity), and
-`frames` and `top-speed` can cite this together with `poincare_of_relativity`.
+As built (namespace `FromAxioms.Causality`, after a verbatim copy of `Causality.lean`; the
+imports are unchanged, since `FromAxioms.Relativity` comes in through `SignalFrames`):
+* `IsBoostAlong e g v A C D`: `0 < A` and, for `y` orthogonal to `e`,
+  `g (s • e + y, t) = ((A * (s - v * t)) • e + y, C * s + D * t)`.
+* `boost_along_eq (hE) (h : Relativity c G) (he : ‖e‖ = 1) (hg : g ∈ G) (hb)`:
+  `v ∈ Set.Ioo (-c) c ∧ A = gam c v ∧ C = -(v / c ^ 2) * A ∧ D = A` (from
+  `poincare_of_relativity`). Helpers `boost_along_apply`, `boost_along_inv`, `boost_along_mul`.
+* `frames_of_relativity (hE) (h) (he) (F : Relativity.Frames) (hreal) (hall) (hmove)`:
+  `F.Relativity ∧ ∀ v ∈ F.Vel, v ∈ Set.Ioo (-c) c ∧ F.A v = gam c v ∧
+  F.C v = -(v / c ^ 2) * F.A v ∧ F.D v = F.A v`. `hreal`: every frame of `F` is a boost along
+  `e` in `G` with `F`'s coefficients; `hall`: `F` has a frame at every velocity at which `G` has
+  a boost along `e`; `hmove`: some frame of `F` moves.
+* Witness `frames_witness` (Poincaré group in 3+1, x axis, `Relativity.lorentz c`), built from
+  `boostAlongMatrix`, `isFrame_boostAlongMatrix`, `boostAlongMap`, `isBoostAlong_boostAlongMap`.
+* Counterexamples `two_speeds_not_relativity` (`hall` needed), `bot_not_relativity` (`hmove`
+  needed), `mirror_mem_poincareGroup` (`0 < A` is not derived from `Relativity c`).
 
 ## Map after installation
 
@@ -254,9 +291,14 @@ by a signal slower than the top speed" means q is strictly inside the future lig
 every such speed is possible in every direction, and this is the same in every frame (S2);
 clock-rate reciprocity (an extra input motivated by S1, listed as assumed and not as part of
 S1) fixes the unit; space has at least two dimensions; spatial orientation is
-not fixed.
-`frames` can cite `poincare_of_relativity` (and M5); `top-speed` no longer needs the argument in
-words that S2 excludes K = 0.
+not fixed (`Causality:reflection_mem_poincareGroup`). In 3+1 it can also cite
+`Causality:poincare_3d` and `Causality:relativity_iff`. Headlines copied into the g line must
+name clock-rate reciprocity next to S1 and S2, never "from S1 and S2" alone.
+`frames` can cite `poincare_of_relativity` and `CausalFrames:frames_of_relativity` (its g line:
+isotropy, reciprocity and closure are derived for the boosts along one direction of a group that
+meets `Relativity c`, given a moving boost and that boosts keep the direction of the x axis);
+`top-speed` can cite `CausalFrames:boost_along_eq` and no longer needs the argument in words
+that S2 excludes K = 0.
 
 ## Sources (checked on Crossref or arXiv)
 

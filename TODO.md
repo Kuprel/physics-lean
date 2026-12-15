@@ -13,9 +13,9 @@ first. Open items wait until then, including
 
 **Next proof in the main sequence** · [From the qubit to two qubits](#from-the-qubit-to-two-qubits).
 Every arrow from the axioms to the qubit has a Lean proof or a stated premise,
-except three argued in words (`setting>given-compact`, `A2>link-needs-three`,
-`A4>classical-bit`) and the cited classification `given-turns`. Next is the
-pair step of `quantum-theory`: from the qubit to two qubits.
+except one argued in words (`A2>link-needs-three`) and the cited classification
+`given-turns`. Next is the pair step of `quantum-theory`: from the qubit to two
+qubits.
 
 **Deferred mission** · [Derive H from the nine axioms](#derive-h-from-the-nine-axioms).
 The only starting axioms are A1 to A5 and S1 to S4. H names a conditional
@@ -57,18 +57,18 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   dimensions, a bijection that keeps the causal order both ways is affine;
   `plane_example` shows it fails with one) and M3 `CausalLorentz` (`zeeman`
   and `poincare_of_causal`: the map is a Poincaré map once clock
-  reciprocity fixes the stretch; with a boost witness). Left: M4 `Causality` (S1 and S2 for frame
-  changes in 3+1 dimensions, any `c`) and the optional M5 `CausalFrames`.
-- [ ] **Two connections.** `gibbs>boson-mode`: route the two limits of
-  `Thermal` (`modeWeight_eq_gibbs_limit`, `modeMean_eq_gibbs_limit`) through
-  a lemma built on `Thermal.gibbs_from_bath`, so the checker finds the path.
-  `polarization-shift>weak-einstein` cannot be proved as drawn
-  (`FieldLinks.polarization_shift_fixes_no_equation`). Remove that arrow,
-  name the input (proposed `FixesExchange`: the equation fixes the exchange
-  between two sources) in `given-two-derivatives`, and prove a new theorem
-  (to be named `only_einstein_of_fixes_exchange`) deriving the gauge
-  condition from it. Then check every premise and context arrow against the
-  hypotheses of the theorems it feeds.
+  reciprocity fixes the stretch; with a boost witness) and M4 `Causality`
+  (S1 and S2 for frame changes in 3+1 dimensions, any `c`). Left: the
+  optional M5 `CausalFrames`, then joining the files into the library.
+- [ ] **`given-action`.** The weak-field equation now takes Feynman's input
+  that the spin-2 equation comes from an action (Feynman 1995, sections
+  3.5-3.7), stated as `Reciprocity.Reciprocal` on the new assumed box
+  `given-action`. `Reciprocity.gauge_of_reciprocal` derives blindness to
+  changes of coordinates from it and a conserved source, and
+  `reciprocal_iff_gauge` shows that with a conserved source the two are
+  equivalent, so the input is a restatement, not a weaker demand. Formalize
+  a published route that gives it (van Nieuwenhuizen 1973 was proposed), or
+  keep it as a named input.
 - [ ] **Four written plans, each to be corrected before proving.** Each file
   ends with a skeptic's findings, some major; fix the plan first.
   - [main-next](lean/drafts/plans/main-next.md): the main sequence after the
@@ -314,12 +314,13 @@ surface fails; whether the version for readable records holds is open.
 - [ ] `Forces.spin_one_and_two_opposite` gives the static spin-1 exchange and
   the static spin-2 exchange opposite signs.
   `Forces.masses_attract_like_charges_repel` proves attraction for any
-  `0 < m₁` and `0 < m₂`, with S3 given in words, and
+  `0 < m₁` and `0 < m₂`, and
   `Links.like_charges_repel_and_masses_attract` covers every pair of positive
-  masses through `0 < m₁ * m₂`. Left: fix the sign of `a` in
-  `Links.newton_weight_from_weak_field_equation`, now a normalization, and
-  optionally derive `0 < m` from S3 in place of the hypothesis (also audit
-  B4-4).
+  masses through `0 < m₁ * m₂`. `PremiseLinks.masses_attract_of_floor` takes
+  S3 as `EnergyFloor` and derives both masses positive for bodies whose
+  energy is not the floor itself. Left: fix the sign of `a` in
+  `Links.newton_weight_from_weak_field_equation`, now a normalization (also
+  audit B4-4).
 - [ ] A freely falling lab sees the flat-space laws. Written so that they hold in
   every coordinate system, those laws are the laws in curved spacetime.
   `maxwell-curved` makes part of this step in Lean
@@ -502,9 +503,10 @@ proof-map audit are being merged into this section too. A line that says
   and `p = γmw` by hand through `Relativity.energy_momentum` with `c = 1`.
   Rebuild it on `Relativity.energy_momentum_lorentz` with the family
   `Relativity.lorentz 1` (audit B3-1).
-- [ ] Cite `SignalFrames.affine_frames`, `affine_of_spanning_signals` and
-  `top_speed` on `given-linear`, `frames` and `top-speed`, and name the
-  clock assumptions there (audits B3-4 and B3-6).
+- [ ] `SignalFrames.affine_frames` and `top_speed` are on `top-speed`, S2
+  lists `ClockSignals`, and `top-speed` names the clock reading. Cite
+  `affine_of_spanning_signals` on `given-linear` or `frames` (audits B3-4
+  and B3-6).
 
 **Fields and QED**
 
@@ -564,12 +566,15 @@ proof-map audit are being merged into this section too. A line that says
 - [ ] Review each `premise` and `context` link against the actual theorem
   hypotheses. Formalize the translation from each physical statement.
   Replace `cited` links as proofs land. Keep `open` questions distinct.
+  `check.js` now checks a premise when a theorem on the destination box
+  takes a Lean name of the source box as a hypothesis (for the setting: uses
+  it in its statement), and prints the count. `PartOnePremises` and
+  `PremiseLinks` state the axioms and assumed boxes for many of them. Left:
+  every premise it prints without a path, every `context` (`~`) arrow, and
+  `A2~>link-needs-three`, which needs a chart from the bit to the pair's
+  coordinates.
 - [ ] For boxes with several claims, verify the dependencies of each claim.
   One theorem call currently establishes a link between two boxes.
-- [ ] Name `SignalFrames` on a map box. The checker lists it among the files
-  no box names. Its proof that frame changes are affine in one space
-  dimension, under named frame and clock assumptions, belongs on
-  `given-linear` or `frames` until the Zeeman route replaces it.
 
 ## Derive H from the nine axioms
 

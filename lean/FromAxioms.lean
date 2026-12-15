@@ -18,6 +18,7 @@ import FromAxioms.Exchange
 import FromAxioms.Forces
 import FromAxioms.HigherSpin
 import FromAxioms.Gauge
+import FromAxioms.Reciprocity
 import FromAxioms.Charges
 import FromAxioms.Scales
 import FromAxioms.Uncertainty
@@ -65,6 +66,7 @@ import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
 import FromAxioms.Links
+import FromAxioms.PremiseLinks
 import FromAxioms.GravityLinks
 import FromAxioms.FieldLinks
 import FromAxioms.Helicity
@@ -75,6 +77,7 @@ import FromAxioms.SmallestLength
 import FromAxioms.Evolution
 import FromAxioms.FrameLines
 import FromAxioms.SignalFrames
+import FromAxioms.PartOnePremises
 
 /-!
 # From axioms
@@ -96,6 +99,7 @@ Each file follows one step of the page.
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
 | 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
+| 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
@@ -111,7 +115,7 @@ Each file follows one step of the page.
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
-| 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft` | the menu of forces |
+| 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
@@ -137,6 +141,7 @@ Each file follows one step of the page.
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
+| Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

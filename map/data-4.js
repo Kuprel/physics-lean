@@ -37,9 +37,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'dirac', k: 'pr', c: 5.8, r: 13, l: 'Dirac spinors|and the mass shell', n: 'Dirac spinors', t: 'Dirac spinors and the mass shell', s: 'Step 8',
       src: ["dirac1928", "weinberg1995#Chapter 5", "peskin1995#Section 3.2"],
-      x: R`For a symbol linear in momentum, squaring to the relativistic quadratic form is equivalent to the Clifford rule. Complex matrix representations have dimension divisible by four. Lean checks the two two-dimensional eigenspaces on the massive shell and spin one half. It also checks the change of sign under a full turn, and that the half angle behind it is forced, not chosen: only multiples of the identity commute with all four of Dirac's matrices, so a family of spin matrices of determinant one that starts at the identity, changes continuously and follows a rotation must turn by half the angle. At a full turn it is \(-1\), while every vector is back where it started.`,
+      x: R`For a symbol linear in momentum, squaring to the relativistic quadratic form is equivalent to the Clifford rule. Lean checks that Dirac's four matrices obey it. Complex matrix representations have dimension divisible by four. Lean checks the two two-dimensional eigenspaces on the massive shell and spin one half. A momentum of positive energy carries a solution of Dirac's equation exactly when a change of frame carries the particle at rest to it, so Dirac's momenta form one of the families of the box on particles. It also checks the change of sign under a full turn, and that the half angle behind it is forced, not chosen: only multiples of the identity commute with all four of Dirac's matrices, so a family of spin matrices of determinant one that starts at the identity, changes continuously and follows a rotation must turn by half the angle. At a full turn it is \(-1\), while every vector is back where it started.`,
       eq: R`\gamma^{\mu}\gamma^{\nu}+\gamma^{\nu}\gamma^{\mu}=2\,\eta^{\mu\nu}`,
-      lean: ['QED:commute_gam_scalar', 'QED:turn_det', 'QED:turn_forced', 'QED:full_turn_forced', 'QED:turn_is_spin_family', 'Links:dirac_momenta_form_one_orbit', 'Links:clifford_spin_is_one_half', 'QED:dirac_square_iff_clifford', 'QED:dirac_solution_iff', 'QED:clifford_dimension', 'QED:dirac_two_plus_two', 'QED:dirac_spin_half', 'QED:turn_intertwines', 'QED:boost_intertwines', 'QED:full_turn'],
+      lean: ['Soft:gam_clifford', 'QED:commute_gam_scalar', 'QED:turn_det', 'QED:turn_forced', 'QED:full_turn_forced', 'QED:turn_is_spin_family', 'Links:dirac_momenta_form_one_orbit', 'Links:clifford_spin_is_one_half', 'QED:dirac_square_iff_clifford', 'QED:dirac_solution_iff', 'QED:clifford_dimension', 'QED:dirac_two_plus_two', 'QED:dirac_spin_half', 'QED:turn_intertwines', 'QED:boost_intertwines', 'QED:full_turn'],
       d: ['particle', 'half-steps'] },
 
     { id: 'gauge-principle', k: 'pr', c: 2.8, r: 16, l: 'A local phase|needs a field', n: 'Local phase', t: 'A phase that varies from place to place needs a field', s: 'Step 9',
@@ -56,7 +56,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       eq: R`\big(\gamma^{\mu}D_{\mu}+m\big)\psi=0,\qquad \partial^{\mu}F_{\mu\nu}=-e\,j_{\nu}`,
       g: R`The fields are ordinary functions, not operators. The rules that say which diagrams to add are taken as given, and only the lowest order is treated. The loops, whose corrections match experiment to better than one part in a billion, are cited. Whether the full theory exists is an open box below.`,
       lean: ['QEDGauge:example_maxwell_dirac', 'QEDGauge:example_nonzero', 'QEDGauge:example_current_conserved', 'QEDGauge:example_gauge', 'Links:maxwell_source_iff_conserved', 'QEDGauge:current_gauge_invariant', 'QEDGauge:current_conserved', 'QEDGauge:dirac_source_conserved', 'QEDGauge:maxwell_dirac_gauge', 'QEDScattering:photon_right_inverse', 'QEDScattering:photon_conserved', 'QEDScattering:photon_maxwell', 'QEDScattering:electron_inverse', 'QEDScattering:vertex_identity', 'QEDScattering:compton_ward', 'QEDScattering:compton_gauge', 'QEDScattering:compton_shift', 'QEDScattering:forward_rest'],
-      d: ['dirac', 'gauge-principle', 'maxwell', 'given-vertex~', 'given-cast~'] },
+      d: ['dirac', 'gauge-principle', 'maxwell', 'given-vertex', 'given-cast~'] },
 
     { id: 'coulomb', k: 'pr', c: 3.4, r: 18, l: 'Coulomb’s law|from one|exchanged photon', n: 'Coulomb', t: 'Coulomb’s law from one exchanged photon', s: 'Step 9',
       src: ["coulomb1785", "zee2010#Chapter I.5"],
@@ -64,7 +64,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       eq: R`V(r)=\frac{q_1q_2}{4\pi\varepsilon_0\,r},\qquad F=\frac{q_1q_2}{4\pi\varepsilon_0\,r^{2}}`,
       g: R`That the exchange of one photon, sign included, gives the energy between two charges is the rule of the lowest order. It is taken as given. Lean checks that the sign is that of the shared field energy. The current of a charge at rest is the Dirac current of a spinor at rest, scaled to one particle and multiplied by the charge. That the force is minus the slope of the energy is the usual reading of a potential. The step from wave number to distance is proved against smooth test functions, because the integral does not converge on its own.`,
       lean: ['QEDScattering:wave_energy_nonneg', 'QEDScattering:static_exchange_field_energy', 'QEDScattering:static_exchange_sign', 'QEDScattering:restCurrent_eq_chargeCurrent', 'QEDScattering:chargeCurrent_time', 'QEDScattering:static_exchange', 'QEDScattering:rest_exchange', 'QEDCoulomb:fourier_inverse_square', 'QEDCoulomb:coulomb_from_exchange', 'QEDCoulomb:poisson_point_source', 'QEDCoulomb:coulomb_force', 'QEDCoulomb:force_sign'],
-      d: ['qed', 'given-vertex~'] },
+      d: ['qed', 'given-vertex'] },
 
     { id: 'g-two', k: 'ci', c: 5.0, r: 17, l: 'The electron’s|magnet: g = 2', n: 'g = 2', t: 'The electron’s magnet: g = 2', s: 'Step 9',
       src: ["dirac1928", "schwinger1948", "foley1948"],
@@ -85,7 +85,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       src: ["strominger2004#Sec. 5.1, conditions i and ii", "bousso2003b#Sec. III A", "flanagan2000#Eqs. (1.10) and (1.11)"],
       x: R`Along each light ray, suppose matter has a differentiable entropy flux. Initially it fits within the rate of area loss. Its derivative is bounded by the null energy density times \(2\pi/\hbar\). These are local conditions on matter. Lean gives a model beam, with a fixed curvature tensor that focuses the rays and positive null energy, that meets them and carries positive entropy. We use \(c=k_B=1\).`,
       eq: R`s(0)\le -\frac{\theta(0)}{4G\hbar},\quad s'\le\frac{2\pi}{\hbar}T(k,k)`,
-      lean: ['LightSheets:Beam.Conditions', 'Bekenstein:model_slab'], d: [] },
+      lean: ['LightSheets:Beam.Conditions', 'Bekenstein:model_conditions', 'Bekenstein:model_entropy_pos'], d: [] },
 
     { id: 'screen', k: 'pr', c: 13.65, r: 16, l: 'Curvature seen|by a light ray', n: 'Ray sees Ricci', t: 'Why the light ray sees the Ricci tensor', s: 'The edge',
       src: ["sachs1961", "poisson2004#Ch. 2"],
@@ -134,7 +134,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`For a Schwarzschild hole, integrating the local heat cost up to the final mass shows that the net entropy taken in is at most one quarter of the horizon area in Planck units. Apply this to the uniform record of each readable size. The region has a largest readable count \(N\). The proof starts without a formula for horizon entropy and uses no light sheet.`,
       eq: R`\log N\le\frac{A}{4G\hbar}`,
       g: R`Capture and the local heat cost are extra hypotheses. The argument does not show that every region permits these transfers.`,
-      lean: ['AreaCapacity:Capturable', 'AreaCapacity:HeatLaw', 'AreaCapacity:hawking_eq', 'AreaCapacity:net_le_of_cost_le', 'AreaCapacity:reference_cost', 'AreaCapacity:reference_net', 'AreaCapacity:entropy_from_cost', 'AreaCapacity:count_from_capture', 'AreaCapacity:area_capacity'],
+      lean: ['AreaCapacity:hawking_eq', 'AreaCapacity:net_le_of_cost_le', 'AreaCapacity:reference_cost', 'AreaCapacity:reference_net', 'AreaCapacity:entropy_from_cost', 'AreaCapacity:count_from_capture', 'AreaCapacity:area_capacity'],
       d: ['equal-record', 'black-hole-temperature', 'given-capture'] },
 
     { id: 'H', k: 'pr', c: 12.4, r: 21, l: 'H|Area-limited|information', n: 'H: area limit', t: 'H. Area-limited information under either condition', s: 'The edge',
@@ -177,9 +177,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'ads', k: 'pr', c: 15.0, r: 16, l: 'Anti-de Sitter|space in any|dimension', n: 'AdS space', t: 'An exact anti-de Sitter solution in any dimension', s: 'AdS and its boundary',
       src: ["hawking1973#Sec. 5.2", "aharony2000#Sec. 2.2.1"],
-      x: R`Lean constructs the smooth Poincaré metric in \(d+1\) dimensions, verifies its inverse and Levi-Civita connection, then computes every curvature component. The curvature is constant, \(-1/L^2\). For \(d=2\), Einstein’s equation holds with \(\Lambda=-1/L^2\). This box is geometry. That gravity obeys this equation is assumed in the box on gravity with negative \(\Lambda\).`,
+      x: R`Lean constructs the smooth Poincaré metric in \(d+1\) dimensions, verifies its inverse and Levi-Civita connection, then computes every curvature component. The curvature is constant, \(-1/L^2\). For \(d=2\), Einstein’s equation holds with \(\Lambda=-1/L^2\). Its Einstein tensor has zero divergence, as the box on curvature shows for every smooth metric. This box is geometry. That gravity obeys this equation is assumed in the box on gravity with negative \(\Lambda\).`,
       eq: R`R_{\mu\nu}=-\frac{d}{L^2}g_{\mu\nu},\quad\Lambda=-\frac{d(d-1)}{2L^2}`,
-      lean: ['AntiDeSitter:metric_connection', 'AntiDeSitter:smooth_warp', 'AntiDeSitter:smooth_inverse', 'AntiDeSitter:smooth_ads_curvature', 'AntiDeSitter:smooth_ads_ricci', 'AntiDeSitter:smooth_ads_einstein', 'AntiDeSitter:ads_three', 'AntiDeSitter:vacuum_of_ricci', 'Connections:ads_einstein_conserved'],
+      lean: ['AntiDeSitter:metric_connection', 'AntiDeSitter:smooth_warp', 'AntiDeSitter:smooth_inverse', 'AntiDeSitter:smooth_ads_curvature', 'AntiDeSitter:smooth_ads_ricci', 'AntiDeSitter:smooth_ads_einstein', 'AntiDeSitter:ads_three', 'Connections:ads_einstein_conserved'],
       d: ['curvature'] },
 
     { id: 'ads-scalar', k: 'pr', c: 15, r: 17, l: 'A field near|the AdS boundary', n: 'AdS field', t: 'Scalar modes and the Breitenlohner-Freedman bound', s: 'AdS and its boundary',
@@ -198,18 +198,18 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'area-entanglement', k: 'pr', c: 16.25, r: 17, l: 'The shortest arc|for an interval', n: 'Shortest arc', t: 'The shortest AdS arc and its entropy', s: 'AdS and its boundary',
       src: ["ryu2006", "hayden2013#Sec. 3.1", "rangamani2017#Ch. 4 and 6"],
-      x: R`For endpoints on a semicircle at height \(\epsilon\), Lean proves that the arc minimizes length over differentiable competitors with integrable speed. It computes the exact regulated length. Subtracting the logarithmic expression below from length divided by \(4G\) gives a difference tending to zero. For two overlapping intervals the logarithmic term satisfies strong subadditivity. For two disjoint intervals the shorter pairing switches with a product comparison. Defining the mutual information as \(S(A)+S(B)-S(AB)\), Lean proves it is the positive part of that gap, and that it is positive exactly when the cross ratio \((b-a)(d-c)/((c-a)(d-b))\) exceeds one half. The crossing pairing is never shorter than either noncrossing one. For three intervals the minimum over the five noncrossing pairings is monogamous. The pairing switch, the mutual information and monogamy are also proved for the exact regulated length. Strong subadditivity is proved only for the logarithmic term.`,
+      x: R`For endpoints on a semicircle at height \(\epsilon\), Lean proves that the arc minimizes length over differentiable competitors with integrable speed. It computes the exact regulated length. Subtracting the logarithmic expression below from length divided by \(4G\) gives a difference tending to zero. If the metric solves Einstein's equation with a cosmological constant \(\Lambda\), the box on anti-de Sitter space gives \(\Lambda=-1/L^2\), so the coefficient \(3L/(2G)\) is \(3/(2G\sqrt{-\Lambda})\). For two overlapping intervals the logarithmic term satisfies strong subadditivity. For two disjoint intervals the shorter pairing switches with a product comparison. Defining the mutual information as \(S(A)+S(B)-S(AB)\), Lean proves it is the positive part of that gap, and that it is positive exactly when the cross ratio \((b-a)(d-c)/((c-a)(d-b))\) exceeds one half. The crossing pairing is never shorter than either noncrossing one. For three intervals the minimum over the five noncrossing pairings is monogamous. The pairing switch, the mutual information and monogamy are also proved for the exact regulated length. Strong subadditivity is proved only for the logarithmic term.`,
       eq: R`S=\frac{c}{3}\log\frac{\ell}{\epsilon}+o(1),\qquad c=\frac{3L}{2G}`,
       g: R`Here \(\ell\) is the boundary width. The central charge labels the coefficient. The length calculation itself uses only geometry. Monogamy is proved for the regulated length and for its logarithmic limit. The identification with entanglement is the Ryu-Takayanagi input. So is taking the union's entropy as the least over noncrossing pairings by semicircles. The half-plane length element \(L\sqrt{dx^2+dz^2}/z\) is written into Lean directly. That it is the metric of a static slice of the anti-de Sitter solution is argued in words. Lean does tie the coefficient to that solution: if the solution obeys Einstein's equation with a constant \(\Lambda\), the coefficient of the logarithm is \(1/(2G\sqrt{-\Lambda})\), which is \(c/3\).`,
       lean: ['Links:interval_entropy_from_cosmological_constant', 'Holography:semicircle_is_shortest', 'Holography:surface_endpoints', 'Holography:surfaceLength_eq', 'Holography:interval_entropy', 'Holography:interval_entropy_limit', 'Holography:strong_subadditivity', 'Holography:pairing_switch', 'Holography:mutual_information', 'Holography:mutualInfo_eq', 'Holography:mutualInfo_pos_iff', 'Holography:crossing_pairing_longer', 'Holography:monogamy_products', 'Holography:three_region_monogamy', 'Holography:pairing_switch_reg', 'Holography:mutual_information_reg', 'Holography:mutualInfoReg_eq', 'Holography:monogamy_products_reg', 'Holography:three_region_monogamy_reg'],
-      d: ['ads', 'given-rt~'] },
+      d: ['ads', 'given-rt'] },
 
     { id: 'btz', k: 'pr', c: 17.5, r: 17, l: 'A rotating black|hole in AdS₃', n: 'BTZ hole', t: 'The rotating BTZ black hole', s: 'AdS and its boundary',
       src: ["banados1992", "banados1993", "carlip1995"],
       x: R`In ingoing coordinates, the metric remains invertible at both horizons. Lean checks the vacuum equation, the transformation to stationary coordinates and the horizon radii. It derives the surface gravity from the acceleration of the outer null generator. This calculation is local on the angular cover.`,
       eq: R`\kappa=\frac{r_+^2-r_-^2}{L^2 r_+}`,
       lean: ['BTZ:smooth_chart', 'BTZ:smooth_inverse', 'BTZ:local_ads', 'BTZ:btz_curvature', 'BTZ:btz_einstein', 'BTZ:stationary_form', 'BTZ:horizons', 'BTZ:horizon_null', 'BTZ:generator_acceleration'],
-      d: ['ads'] },
+      d: ['curvature'] },
 
     { id: 'given-cardy', k: 'as', c: 18.7, r: 17, l: 'Entropy and|temperature rules', n: 'Entropy rules', t: 'Thermodynamic and conformal inputs', s: 'Assumed for AdS',
       src: ["hawking1975", "cardy1986", "brown1986"],
@@ -244,7 +244,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       eq: R`P+Q=F(t+x),\qquad P-Q=H(t-x)`,
       g: R`Smooth vacuum Einstein gravity in a fixed ingoing Bondi gauge on the angular cover, with negative cosmological constant. Beyond the gauge, the ansatz also sets \(g_{tr}=1\), that is Bondi's \(\beta=0\). In the general treatment the radial field equation and the boundary conditions force this. Here it is assumed. The result concerns classical solutions in this family.`,
       lean: ['AdSGravity:bulk_connection', 'AdSGravity:einstein_iff_ricci', 'AdSGravity:radial_ode', 'AdSGravity:vacuum_iff_conserved', 'AdSBoundary:exclude_growing', 'AdSBoundary:field_equations', 'AdSBoundary:chiral_pair', 'AdSBoundary:solution_reconstruct', 'AdSBoundary:readout_reconstruct', 'AdSBoundary:reconstruct_readout', 'AdSBoundary:correspondence', 'AdSBoundary:solution_values'],
-      d: ['ads', 'btz', 'given-ads-gravity'] },
+      d: ['btz', 'given-ads-gravity'] },
 
     { id: 'boundary-stress', k: 'pr', c: 15.15, r: 19, l: 'One stress tensor,|one bulk metric', n: 'Stress tensor', t: 'The stress tensor fixes the classical metric', s: 'AdS and its boundary',
       src: ["banados1999", "skenderis2000", "balasubramanian1999"],

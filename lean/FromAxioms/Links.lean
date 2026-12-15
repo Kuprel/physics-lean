@@ -114,7 +114,9 @@ theorem spin_one_ladder_in_spacetime_vectors_has_three_rungs :
   simp only [map_sub, map_mul, map_smul] at hxy hyz hzx
   -- `ε₊` has spin `1` along z
   have hz : Matrix.toLinAlgEquiv' Spin.Vec.J3 Gauge.pol = (1 : ℂ) • Gauge.pol := by
-    rw [Matrix.toLinAlgEquiv'_apply, Gauge.helicity_one.1, one_smul]
+    rw [Matrix.toLinAlgEquiv'_apply, one_smul]
+    ext i
+    fin_cases i <;> simp [Spin.Vec.J3, Gauge.pol, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
   -- and it cannot be raised
   have htop : (Matrix.toLinAlgEquiv' Spin.Vec.J1 + Complex.I • Matrix.toLinAlgEquiv' Spin.Vec.J2)
       Gauge.pol = 0 := by
@@ -525,7 +527,7 @@ Conclusion: swapping two quanta multiplies the pair by `ε`, and the antiparticl
 same weight as the particle part. For spin 0 (`ε = +1`) the pair is unchanged, for spin 1/2
 (`ε = -1`) it changes sign.
 
-The proof applies the exchange box: `Exchange.exchange_sign` (through `creation_rule_sign`)
+The proof applies the exchange box: `Exchange.exchange_sign`, as in `creation_rule_sign`,
 shows that `ζ` is `+1` or `-1`, which is the hypothesis on `ζ` that the causality argument
 needs. That argument then gives `ζ ε = -1`. -/
 theorem pair_swap_sign_is_spin_sum_parity (ad : K → R) (ζ : ℂ)
@@ -537,9 +539,15 @@ theorem pair_swap_sign_is_spin_sum_parity (ad : K → R) (ζ : ℂ)
     (hcausal : ((‖κ‖ ^ 2 : ℝ) : ℂ) * D x + ζ * ((ε * ‖lam‖ ^ 2 : ℝ) : ℂ) * D (-x) = 0) :
     (∀ k l, ad l * ad k = (ε : ℂ) • (ad k * ad l)) ∧ ‖κ‖ = ‖lam‖ := by
   obtain ⟨z, hz, rfl⟩ : ∃ z : ℝ, (z = 1 ∨ z = -1) ∧ (z : ℂ) = ζ := by
-    rcases creation_rule_sign ad ζ hrule k₀ l₀ hpair with h | h
-    · exact ⟨1, Or.inl rfl, by rw [h]; norm_num⟩
-    · exact ⟨-1, Or.inr rfl, by rw [h]; norm_num⟩
+    have hΨ : (fun k l => ad k * ad l) ≠ 0 := fun h => hpair (congrFun (congrFun h k₀) l₀)
+    have hswap : pairLabelSwap (fun k l => ad k * ad l) = (-ζ) • fun k l => ad k * ad l := by
+      funext k l
+      show ad l * ad k = (-ζ) • (ad k * ad l)
+      rw [neg_smul, eq_neg_iff_add_eq_zero]
+      exact hrule l k
+    rcases Exchange.exchange_sign pairLabelSwap rfl _ hΨ (-ζ) hswap with h | h
+    · exact ⟨-1, Or.inr rfl, by push_cast; linear_combination h⟩
+    · exact ⟨1, Or.inl rfl, by push_cast; linear_combination h⟩
   have hc : ((‖κ‖ ^ 2 : ℝ) : ℂ) * D x + ((z * ε * ‖lam‖ ^ 2 : ℝ) : ℂ) * D (-x) = 0 := by
     rw [← hcausal]
     push_cast
@@ -566,7 +574,7 @@ sum `SpinStatistics.weylSum` obey `weylSum (-p) = ε weylSum p`. Then the creati
 anticommute, so the pair states are antisymmetric, and the antiparticle part has the same
 weight as the particle part.
 
-The proof applies `Exchange.exchange_sign` (through `creation_rule_sign`) to get `ζ = ±1`,
+The proof applies `Exchange.exchange_sign`, as in `creation_rule_sign`, to get `ζ = ±1`,
 which `SpinStatistics.spin_half_needs_anticommutator` needs, and that theorem gives
 `ζ = +1`. -/
 theorem spin_half_quanta_anticommute (ad : K → R) (ζ : ℂ)
@@ -579,9 +587,15 @@ theorem spin_half_quanta_anticommute (ad : K → R) (ζ : ℂ)
     (hcausal : ((‖κ‖ ^ 2 : ℝ) : ℂ) * D x + ζ * ((ε * ‖lam‖ ^ 2 : ℝ) : ℂ) * D (-x) = 0) :
     (∀ k l, ad l * ad k = -(ad k * ad l)) ∧ ‖κ‖ = ‖lam‖ := by
   obtain ⟨z, hz, rfl⟩ : ∃ z : ℝ, (z = 1 ∨ z = -1) ∧ (z : ℂ) = ζ := by
-    rcases creation_rule_sign ad ζ hrule k₀ l₀ hpair with h | h
-    · exact ⟨1, Or.inl rfl, by rw [h]; norm_num⟩
-    · exact ⟨-1, Or.inr rfl, by rw [h]; norm_num⟩
+    have hΨ : (fun k l => ad k * ad l) ≠ 0 := fun h => hpair (congrFun (congrFun h k₀) l₀)
+    have hswap : pairLabelSwap (fun k l => ad k * ad l) = (-ζ) • fun k l => ad k * ad l := by
+      funext k l
+      show ad l * ad k = (-ζ) • (ad k * ad l)
+      rw [neg_smul, eq_neg_iff_add_eq_zero]
+      exact hrule l k
+    rcases Exchange.exchange_sign pairLabelSwap rfl _ hΨ (-ζ) hswap with h | h
+    · exact ⟨-1, Or.inr rfl, by push_cast; linear_combination h⟩
+    · exact ⟨1, Or.inl rfl, by push_cast; linear_combination h⟩
   have hc : ((‖κ‖ ^ 2 : ℝ) : ℂ) * D x + ((z * ε * ‖lam‖ ^ 2 : ℝ) : ℂ) * D (-x) = 0 := by
     rw [← hcausal]
     push_cast

@@ -70,6 +70,12 @@ def index(rows, modules):
             else:
                 pending.extend(deps.get(dep, ()))
         out[key]['uses'] = sorted(uses)
+    # Hypotheses and statement, for translations from the setting, axioms and assumptions.
+    rows_by_id = {r['id']: r for r in rows}
+    for raw, key in names.items():
+        row = rows_by_id[raw]
+        out[key]['hyps'] = sorted({names[h] for h in row.get('hyps', ()) if h in names})
+        out[key]['stmt'] = sorted({names[h] for h in row.get('stmt', ()) if h in names})
     found = {k.split(':')[0] for k in out}
     if found != set(modules):
         raise ValueError(f'missing modules: {set(modules) - found}')
