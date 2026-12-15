@@ -184,6 +184,8 @@ ORDER = [
     ('FiberForm', '7 · FiberForm', 'FromAxioms/FiberForm.lean'),
     ('GramCompletion', '7 · GramCompletion', 'FromAxioms/GramCompletion.lean'),
     ('LittleFiber', '7 · LittleFiber', 'FromAxioms/LittleFiber.lean'),
+    ('OrbitTransform', '7 · OrbitTransform', 'FromAxioms/OrbitTransform.lean'),
+    ('OrbitUnitary', '7 · OrbitUnitary', 'FromAxioms/OrbitUnitary.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
