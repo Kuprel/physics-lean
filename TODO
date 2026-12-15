@@ -168,6 +168,10 @@ Work through the published results and their connections before Bonus.
 
 Quantum theory and dynamics
 
+DONE  Schrodinger3.dispersion and slow_plane identify the free
+  Hamiltonian p²/(2m) by taking all three spatial derivatives. The
+  exact mass-shell wave with its rest phase removed has residual at
+  most |p|⁴/(8m³), uniformly in space and time for m > 0.
 OPEN  Extend QuantumField.slow_packet_obeys_schrodinger from finite sums
   in one dimension to wave packets in three dimensions. Bound the error
   after removing the rest phase and identify the Hamiltonian p²/(2m).

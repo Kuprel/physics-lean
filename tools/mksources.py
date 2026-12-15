@@ -153,6 +153,7 @@ ORDER = [
     ('AdSSymmetry', 'Edge · AdSSymmetry', 'FromAxioms/AdSSymmetry.lean'),
     ('AdSKilling', 'Edge · AdSKilling', 'FromAxioms/AdSKilling.lean'),
     ('QuantumField', '8 · QuantumField', 'FromAxioms/QuantumField.lean'),
+    ('Schrodinger3', '4, 8 · Schrodinger3', 'FromAxioms/Schrodinger3.lean'),
     ('ModeCount', '8 · ModeCount', 'FromAxioms/ModeCount.lean'),
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
