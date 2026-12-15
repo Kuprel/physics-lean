@@ -259,3 +259,22 @@ Cited: none new (uses M3's `SwapAndCnot` only through item 8).
   `0`. Small bridge.
 * Lemma 7 from A3 read with transformations, to retire `SwapAndCnot`.
 * Arbitrary capacity `2^m`, then A3 for other capacities.
+
+As built (M4): `main/PairStates.lean`, clean, no warnings. Restates `exists_blochPair_eq`,
+`trace_mul_re`, `mem_qubitPairs_iff`, `blochPair_conj` (M1), `blochPair_local`,
+`pure_eq_local_shared`, `qubitPairs_subset`, `localPair_qubitPairs`,
+`exists_unitary_of_rotations`, `extremePoints_qubitPairs`, `exists_unitary_mulVec` (M2),
+`reversible_keeps_length`, `shared_is_qubit`, `swapAndCnot_of_gates` (M3, `SwapAndCnot` written
+out), each only where used. `reversible_keeps_trace` takes `hG` in the form "maps two-qubit
+states into two-qubit states" and returns, for density matrices, density-matrix images with the
+same `tr(ρ σ)` (complex, not only the real part). `pair_is_two_qubits` derives `hloc`, `hL` and
+the product "both read 1" from `hlocG`, `hG` and "both read 0"; its witness is
+`qubitPairs_meets_chain_hypotheses`. `main/check/MergeCheck.lean` instantiates every restated
+hypothesis with the proved M1-M3 theorems (all four files saved as `Scratch.Main.*` oleans).
+
+Review fixes (M4): docstrings of the module, `reversible_keeps_trace`,
+`qubitPairs_meets_states_hypotheses` and `pair_is_two_qubits` reworded so they do not overstate
+(Wigner needs the restriction to pure states; B, linearity, hlocG, hG and htrans are named as
+further assumptions; hlocG's source is stated). Added the witness
+`qubitPairs_meets_trace_hypotheses` (only `blochPair_conj` used) for `reversible_keeps_trace`;
+check/MergeCheck.lean fills it with `PairPauli.blochPair_conj`.

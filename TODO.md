@@ -45,9 +45,11 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   reviewed: M1 `PairPauli` (Pauli coordinates and the trace rule), M2
   `PairLocal` (local turns and pure states) and M3 `PairLength` (their
   Lemma 8 and Theorem 5, with their Lemma 7 as the named hypothesis
-  `SwapAndCnot`; `swapAndCnot_of_gates` meets it with two-qubit gates).
-  Left: M4 `PairStates` (the states are the 4×4 density
-  matrices, and the trace rule holds for all of them).
+  `SwapAndCnot`; `swapAndCnot_of_gates` meets it with two-qubit gates) and
+  M4 `PairStates` (`pair_is_two_qubits`: the states are the 4×4 density
+  matrices, and the trace rule holds for all of them). Left: join the four
+  files into the library (each restates the earlier ones' results as
+  hypotheses) and put the result on the map.
 - [ ] **`given-linear` by Zeeman's theorem.** Plan:
   [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
   Done and reviewed: M1 `CausalCone` (light cones, light rays and their
