@@ -123,6 +123,7 @@ import FromAxioms.LevelFace
 import FromAxioms.AnyLevels
 import FromAxioms.ManyTables
 import FromAxioms.TableLocality
+import FromAxioms.ChartOrientation
 import FromAxioms.ModelOperations
 import FromAxioms.LevelIdentification
 import FromAxioms.RegisterModel
@@ -205,6 +206,7 @@ Each file follows one step of the page.
 | 5 | `ManyBitPauli`, `GroupFromGenerators`, `ManyQubitGroup` | exact synthesis on a register |
 | 4, 5 | `RegisterPair`, `ManyBits`, `StateEffects` | register states, changes and effects |
 | 4, 5 | `LevelFace`, `AnyLevels` | support, compression and extension on a face |
+| 5 | `ChartOrientation` | common site orientations from swaps and three-site marginals |
 | 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
 | 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |

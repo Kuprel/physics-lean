@@ -82,6 +82,7 @@ ORDER = [
     ('LevelFace', '4, 5 · LevelFace', 'FromAxioms/LevelFace.lean'),
     ('AnyLevels', '4, 5 · AnyLevels', 'FromAxioms/AnyLevels.lean'),
     ('ManyTables', '4, 5 · ManyTables', 'FromAxioms/ManyTables.lean'),
+    ('ChartOrientation', '4, 5 · ChartOrientation', 'FromAxioms/ChartOrientation.lean'),
     ('TableLocality', '4, 5 · TableLocality', 'FromAxioms/TableLocality.lean'),
     ('ModelOperations', '4, 5 · ModelOperations', 'FromAxioms/ModelOperations.lean'),
     ('LevelIdentification', '4, 5 · LevelIdentification', 'FromAxioms/LevelIdentification.lean'),

@@ -117,6 +117,14 @@ DONE  N6b witness. QuantumExample.lean proves
   QuantumConsequences gives the resulting ray action, projected odds,
   realizable statistics and composition of gates.
 
+DONE  ChartOrientation.common_axes proves that the relative signs of
+  overlapping pairs come from one sign per site. It uses Bell preparation
+  with a spectator, a physical swap in the chosen pair chart and a valid
+  marginal after discard. Partial transpose fails on the Bell projector.
+  independent_choices_fail gives inconsistent signs on three pairs without
+  these links. compatibleCharts_of_overlap derives CompatibleCharts when
+  the indicated pair operations act on normalized independent products.
+
 SCOPE  The proof starts with QubitFromModel.Model and QuantumTheory.Inputs.
   The nine starting axioms are unchanged. In particular the count alone
   does not select the agreement face, give the pair action or establish
