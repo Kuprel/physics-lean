@@ -380,6 +380,21 @@
   }
   /* The Lean names of a box. Each opens to its docstring and statement; a box with many names starts
      with them closed, so the panel stays short. */
+  function leanName(ref) {
+    const [file, name] = ref.split(':');
+    return name.startsWith('FromAxioms.') ? name : `FromAxioms.${file}.${name}`;
+  }
+  function nodeNames(n) {
+    const refs = n.lean || [], decls = window.MAP_DECLS || {};
+    const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
+    const entry = ref => {
+      const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
+      return d ? `<a href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
+    };
+    const first = refs.length ? `<span>Lean · ${entry(refs[0])}</span>` : '<span>No Lean declaration listed</span>';
+    const more = refs.length > 1 ? `<details><summary>${many(refs.length - 1, 'more declaration', 'more declarations')}</summary>${refs.slice(1).map(entry).join('')}</details>` : '';
+    return `<div class="node-names">${id}${first}${more}</div>`;
+  }
   function leanList(n) {
     const decls = window.MAP_DECLS || {};
     const files = {};
@@ -394,7 +409,7 @@
         const d = decls[item.ref];
         const mark = fresh.has(item.name) ? ' new' : '';
         const badge = fresh.has(item.name) ? '<b class="fresh">new</b>' : '';
-        const name = esc(item.name) + badge;
+        const name = esc(leanName(item.ref)) + badge;
         const href = d ? `${GITHUB}${d.file}#L${d.line}` : '';
         if (!(d && d.text)) return `<div class="decl bare">` + (d
           ? `<a class="thm${mark}" href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
@@ -447,7 +462,7 @@
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
-    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2><p>${esc(n.x)}</p>`;
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}<p>${esc(n.x)}</p>`;
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
@@ -1097,7 +1112,7 @@ ${find}
     })),
     lean: (n.lean || []).map(ref => {
       const i = ref.indexOf(':'), file = ref.slice(0, i) + '.lean', name = ref.slice(i + 1);
-      return { file: file, name: name, f: fold(file + ' ' + name) };
+      return { file: file, name: name, f: fold(file + ' ' + name + ' ' + leanName(ref)) };
     })
   }));
   let hits = [], terms = [], searchSet = null, active = -1, blurTimer = 0;

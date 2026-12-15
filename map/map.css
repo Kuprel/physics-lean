@@ -279,6 +279,12 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .pill.as{border-color:var(--given);background:var(--given-wash);border-style:dashed}
 .pill.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted}
 .pill.op{border-color:var(--open);background:var(--open-wash);border-style:dashed}
+.node-names{display:grid;gap:.28rem;margin:.55rem 0 .9rem;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.node-names code{font:500 .78rem/1.45 var(--font-mono);color:var(--ink);user-select:text}
+.node-names a{color:inherit;text-underline-offset:.15em}
+.node-names a:hover code{color:var(--ok)}
+.node-names summary{cursor:pointer}
+.node-names details a{display:block;margin-top:.3rem}
 .step{font-size:.8rem;font-weight:600;color:var(--muted)}
 div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;background:var(--bg);border-radius:8px;font-size:.98rem;line-height:1.55;text-align:center}
 /* a formula wraps like text: words in the formula's font, math pieces whole */
