@@ -154,10 +154,6 @@ black-hole-radius
 
 PARTICLE CONTENT AND THE LOW-ENERGY THEORY
 
-charges
-  Derive the unit charge differences within weak doublets from their
-  representations and relate them to the family hypercharges.
-
 anomalies
   Derive the four anomaly cancellation conditions from consistency of the chiral
   gauge theory.
@@ -167,11 +163,6 @@ given-cast
   allowed electric charges after symmetry breaking. Determine which
   multiplets would change the invisible width of the Z and compute the
   leading width per light neutrino.
-
-charges
-  Construct colour singlets for a quark-antiquark pair and three quarks.
-  Derive the total charge operator on the uud and udd states and recover
-  Charges.proton and Charges.neutron from its eigenvalues.
 
 formula
   Classify the leading gravity, gauge, matter, Higgs and Yukawa terms for the
@@ -186,15 +177,6 @@ planck
   derivative order. Identify the four-derivative curvature combinations
   redundant on shell in pure four-dimensional gravity without a cosmological
   term.
-
-READABLE INFORMATION
-
-equal-record
-  Build an AreaCapacity.Region from a reconstructed N-level system. Let
-  reads W mean that one measurement distinguishes W preparations perfectly.
-  For N ≥ 1 use Capacity.capacity_le_mixed and a basis measurement to prove
-  the largest count is N. Apply AreaCapacity.perfect_readout_states to
-  uniform records.
 
 HORIZONS, ENTROPY AND COSMOLOGY
 
@@ -296,10 +278,6 @@ cardy
   energy window from explicit spectral and modular assumptions. When both
   chiral energies are large, bound the error in PhysicalInputs.CardyEstimate
   and use BTZ.rotating_cardy to compare with the horizon entropy.
-
-hawking-page
-  Compute the vacuum mass −1/(8G) of global AdS₃ with the same energy
-  normalization as the black-hole family.
 
 OTHER SOLVED
 ============

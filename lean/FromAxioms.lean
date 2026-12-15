@@ -21,6 +21,8 @@ import FromAxioms.HigherSpin
 import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
+import FromAxioms.WeakDoublet
+import FromAxioms.ColourSinglets
 import FromAxioms.Scales
 import FromAxioms.DerivativeExpansion
 import FromAxioms.Uncertainty
@@ -128,9 +130,11 @@ import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.Bekenstein
 import FromAxioms.AreaCapacity
+import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
 import FromAxioms.AdSScalar
 import FromAxioms.BTZ
+import FromAxioms.AdSVacuumEnergy
 import FromAxioms.AdSGravity
 import FromAxioms.AdSBoundary
 import FromAxioms.AdSStress
@@ -432,6 +436,7 @@ Each file follows one step of the page.
 | 8, 9 | `Hydrogen` | hydrogen energies and spatial multiplicities in regular channels |
 | 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
+| 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
@@ -442,8 +447,10 @@ Each file follows one step of the page.
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
+| The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
+| The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
