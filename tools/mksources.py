@@ -162,6 +162,8 @@ ORDER = [
     ('MomentumSpectrum', '7 · MomentumSpectrum', 'FromAxioms/MomentumSpectrum.lean'),
     ('HaarOrbit', '7 · HaarOrbit', 'FromAxioms/HaarOrbit.lean'),
     ('SpinIrrep', '7 · SpinIrrep', 'FromAxioms/SpinIrrep.lean'),
+    ('ShellPackets', '7 · ShellPackets', 'FromAxioms/ShellPackets.lean'),
+    ('SpinLabels', '7 · SpinLabels', 'FromAxioms/SpinLabels.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
