@@ -75,6 +75,13 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
     dimensions, through jets of the metric, in 7 milestones.
   - [turns](lean/drafts/plans/turns.md): the scope of `given-turns`: which
     weaker statement the uses need, in 3 milestones.
+- [ ] **Plans being written,** by reading only, each checked by a skeptic and
+  revised, into `lean/drafts/plans/`: `given-two-derivatives` (suppression of
+  higher-derivative terms), `given-horizon-fields`, `given-rays` (geodesics
+  and geodesic deviation), `given-entropy-flow` (the Flanagan, Marolf and Wald
+  conditions for a fluid), then `given-cardy`, `given-field` (Weinberg's free
+  fields), `given-slab` (without gravity) and the three items for
+  `E² = (pc)² + (mc²)²`.
 
 ### From the state set to the qubit
 
