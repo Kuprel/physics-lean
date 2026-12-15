@@ -181,6 +181,9 @@ import FromAxioms.GramCompletion
 import FromAxioms.LittleFiber
 import FromAxioms.OrbitTransform
 import FromAxioms.OrbitUnitary
+import FromAxioms.OrbitCovariance
+import FromAxioms.OrbitTranslation
+import FromAxioms.LittleCyclic
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -370,6 +373,7 @@ Each file follows one step of the page.
 | 7 | `OrbitContinuity`, `DensityControl`, `OrbitValue` | continuous momentum densities for regular packets and independence of the frame |
 | 7 | `RegularSpace`, `FiberForm`, `GramCompletion`, `LittleFiber` | recover a nonzero Hilbert space with a strongly continuous little-group action at fixed momentum |
 | 7 | `OrbitTransform`, `OrbitUnitary` | a unitary transform onto the full space of square-integrable sections |
+| 7 | `OrbitCovariance`, `OrbitTranslation`, `LittleCyclic` | the induction theorem for an arbitrary eligible particle, including irreducibility at the reference momentum |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
