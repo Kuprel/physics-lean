@@ -94,6 +94,17 @@ import FromAxioms.Soft
 import FromAxioms.TreePoles
 import FromAxioms.DoubleSoft
 import FromAxioms.Raychaudhuri
+import FromAxioms.GeodesicVariation
+import FromAxioms.RayScreens
+import FromAxioms.MetricMotion
+import FromAxioms.NullScreens
+import FromAxioms.OpticalPhase
+import FromAxioms.MaxwellOptics
+import FromAxioms.OpticalScreen
+import FromAxioms.RayTransport
+import FromAxioms.RayBundle
+import FromAxioms.ScreenProjection
+import FromAxioms.Rays
 import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
@@ -453,6 +464,9 @@ Each file follows one step of the page.
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
+| The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
+| 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
+| The edge | `RayTransport`, `RayBundle`, `ScreenProjection`, `Rays` | construct a local null pencil from a metric and derive focusing and the geometric part of the heat argument |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
