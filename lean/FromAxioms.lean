@@ -162,6 +162,9 @@ import FromAxioms.ContinuousSpin
 import FromAxioms.CircleSpectrum
 import FromAxioms.ContinuousLabels
 import FromAxioms.ParticleSpectrum
+import FromAxioms.CyclicIsometry
+import FromAxioms.SpectralCharacters
+import FromAxioms.TranslationSpectrum
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -344,6 +347,7 @@ Each file follows one step of the page.
 | 7 | `ContinuousSpin` | the two continuous-spin circle actions and their strongly continuous induction |
 | 7 | `CircleSpectrum`, `ContinuousLabels` | irreducibility and classification by radius and full-turn sign within continuous spin |
 | 7 | `ParticleSpectrum` | positive energy and nontrivial translations for the three constructed families |
+| 7 | `CyclicIsometry`, `SpectralCharacters`, `TranslationSpectrum` | cyclic spectral representation, localization and sharpness of real invariants |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
