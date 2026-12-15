@@ -449,6 +449,8 @@ ORDER = [
     ('FierzPauli', '9 · FierzPauli', 'FromAxioms/FierzPauli.lean'),
     ('SpinTwoConnection', '9 · SpinTwoConnection', 'FromAxioms/SpinTwoConnection.lean'),
     ('SpinTwoDynamics', '9 · SpinTwoDynamics', 'FromAxioms/SpinTwoDynamics.lean'),
+    ('CurvatureBranch', '9 · CurvatureBranch', 'FromAxioms/CurvatureBranch.lean'),
+    ('GravitonMomentum', '9 · GravitonMomentum', 'FromAxioms/GravitonMomentum.lean'),
     ('SpinTwoEquation', '9 · SpinTwoEquation', 'FromAxioms/SpinTwoEquation.lean'),
     ('SpinTwoPeriod', '9 · SpinTwoPeriod', 'FromAxioms/SpinTwoPeriod.lean'),
     ('SpinTwoReduction', '9 · SpinTwoReduction', 'FromAxioms/SpinTwoReduction.lean'),

@@ -275,6 +275,8 @@ import FromAxioms.SpinTwoEquation
 import FromAxioms.SpinTwoPeriod
 import FromAxioms.SpinTwoShear
 import FromAxioms.SpinTwoDynamics
+import FromAxioms.CurvatureBranch
+import FromAxioms.GravitonMomentum
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -722,6 +724,7 @@ Each file follows one step of the page.
 | 9 | `SpinTwoConnection`, `SpinTwoReduction` | eliminate the independent connection and derive reciprocity of the metric response |
 | 9 | `SpinTwoWaves`, `SpinTwoEquation`, `SpinTwoPeriod` | derive the weak Einstein equation and its source coefficient by varying a real wave over one period |
 | 9 | `SpinTwoShear`, `SpinTwoDynamics` | identify the action selected by stability, remove the divergence and compute the shear energy and the sign of the static response |
+| 9 | `CurvatureBranch`, `GravitonMomentum` | scalar curvature polarizations and momentum support of the helicity ±2 translation representations |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
