@@ -1,13 +1,12 @@
-/* The matrix includes link destinations outside the Lean library so that
-   arrows into cited results and open problems each have a visible cell. */
+/* The ledger tracks outstanding inputs separately from links between theorems. */
 (function () {
   'use strict';
   const K = window.StatusKit;
   const KIND_NOTE = {
     as: 'An additional input to the derivation.',
-    ci: 'A result taken from the literature.',
+    ci: 'The literature supplies the full claim. Lean checks the specific results listed on the map.',
     op: 'An open research problem.',
-    cited: 'This link involves a result cited from the literature.',
+    cited: 'A citation supplies this link.',
     open: 'This link involves an open research problem.',
     missing: 'No Lean proof path connects these results.',
     context: 'The argument for this link is given in words.',
@@ -158,7 +157,7 @@
     const counts = [
       ['Proof paths', kinds.proof || 0],
       ['Matched premises', kinds.premise || 0],
-      ['Cited links', kinds.cited || 0],
+      ...(kinds.cited ? [['Cited links', kinds.cited]] : []),
       ...(kinds.open ? [['Open links', kinds.open]] : []),
       ...(unknown ? [['Other gaps', unknown]] : []),
       ['Unproven links', m.unproven.length]
@@ -383,7 +382,7 @@
         { key: 'part', label: 'Group' },
         { key: 'n', label: 'Total', num: true },
         { key: 'boxes', label: 'Inputs', links: r => r.boxes },
-        { key: 'links', label: 'Unproven links', links: r => r.links },
+        ...(groups.some(g => g.type === 'arrow') ? [{ key: 'links', label: 'Unproven links', links: r => r.links }] : []),
         { key: 'some', label: 'Some routes only', links: r => r.some }
       ],
       rows: rows.map(r => ({
@@ -399,21 +398,20 @@
       return m.counts.strict + ' of ' + m.results.length + ' Lean results have a complete route from the axioms and setting';
     },
     lede({ model: m }) {
-      const { cited = 0, open = 0 } = m.counts.byKind;
-      const missing = m.unproven.filter(e => m.byId[e.from].k === 'pr' && m.byId[e.to].k === 'pr').length;
+      const { proof = 0, premise = 0 } = m.counts.byKind;
+      const remaining = m.unproven.length;
+      const summary = remaining
+        ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
+        : 'All ' + m.edges.length + ' map links are checked. ';
       const problems = m.nodes.filter(n => n.k === 'op').length;
-      return K.plural(m.unproven.length, 'unproven dependency', 'unproven dependencies') +
-        ' have their own columns. ' + K.plural(cited, 'link involves', 'links involve') + ' cited results. ' +
-        (open ? K.plural(open, 'link involves', 'links involve') + ' open problems. ' : '') +
-        (missing ? K.plural(missing, 'link between Lean results lacks', 'links between Lean results lack') +
-          ' a checked proof path. ' : 'Every link between Lean results has a checked proof path. ') +
+      return summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
+        K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement. ' +
         '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
     },
-    how: 'Select a column heading to open its destination on the map. Solid cells are required on every route. ' +
-      'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. A cited result ' +
-      'and a link involving it have separate columns. Reading links between open problems and results do not enter the proof totals. ' +
-      'The proof count includes only Lean results. ' +
-      'A matched premise checks that Lean uses an input. The input itself can still be an assumption.',
+    how: 'Select a column heading to open it on the map. Solid cells are required on every route. ' +
+      'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. ' +
+      'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +
+      'and a matched premise can still be an assumption. Only Lean results count toward the proof total.',
     render
   });
 })();

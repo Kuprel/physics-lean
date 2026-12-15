@@ -55,8 +55,7 @@ test('Status includes the exact MapID or link ID in hover text', () => {
   vm.runInContext(read('status/kit.js'), env);
   const { StatusKit: kit } = env.window;
   for (const node of nodes) assert.ok(kit.mapTitle(node.t, node.id).includes('<code>' + node.id + '</code>'));
-  for (const [key, e] of Object.entries(links)) {
-    if (e.kind !== 'cited') continue;
+  for (const key of Object.keys(links)) {
     assert.ok(kit.mapTitle('Link', ...key.split('>')).includes(key.replace('>', '&gt;')));
   }
 });

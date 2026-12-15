@@ -1,17 +1,16 @@
 # Map ID changes
 
-185 map IDs changed. The other 51 kept their existing names. Each new ID links to the live map. Old bookmarks still open the corresponding node.
+Each row lists an earlier bookmark and its current destination. Links open the live map.
 
 Use the new IDs on their own lines in TODO. The prefix `given-` identifies assumptions. Lean namespaces, declaration names and research targets are unchanged.
 
-The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. The scalar exchange example under `given-vertex` is complete. The more general assumption describes what is required beyond that model.
+The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. Lean now derives external-leg factorization for the specified finite scattering model.
 
-## Assumptions (19)
+## Assumptions (18)
 
 | Former ID | Current ID |
 | --- | --- |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
-| `given-vertex` | [`given-external-leg-factorization`](https://kuprel.github.io/physics-lean/#given-external-leg-factorization) |
 | `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
 | `given-two-derivatives` | [`given-two-derivative-gravity`](https://kuprel.github.io/physics-lean/#given-two-derivative-gravity) |
 | `given-action` | [`given-spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#given-spin-two-reciprocity) |
@@ -45,20 +44,16 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
 | `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
 
-## Lean results (132)
+## Lean results (126)
 
 | Former ID | Current ID |
 | --- | --- |
-| `given-compact` | [`compact-reversible-symmetries`](https://kuprel.github.io/physics-lean/#compact-reversible-symmetries) |
-| `given-conditioning` | [`conditional-states`](https://kuprel.github.io/physics-lean/#conditional-states) |
-| `given-products` | [`product-state-preparation`](https://kuprel.github.io/physics-lean/#product-state-preparation) |
+| `given-external-leg-factorization` | [`external-leg-factorization`](https://kuprel.github.io/physics-lean/#external-leg-factorization) |
 | `complex-only` | [`complex-state-count`](https://kuprel.github.io/physics-lean/#complex-state-count) |
 | `count` | [`bit-dimension-count`](https://kuprel.github.io/physics-lean/#bit-dimension-count) |
 | `classical-bit` | [`classical-bit-flip`](https://kuprel.github.io/physics-lean/#classical-bit-flip) |
 | `pure-surface` | [`pure-boundary-states`](https://kuprel.github.io/physics-lean/#pure-boundary-states) |
 | `rotations` | [`rotational-symmetries`](https://kuprel.github.io/physics-lean/#rotational-symmetries) |
-| `given-weights` | [`rotation-weight-planes`](https://kuprel.github.io/physics-lean/#rotation-weight-planes) |
-| `given-turns` | [`transitive-sphere-actions`](https://kuprel.github.io/physics-lean/#transitive-sphere-actions) |
 | `pole-turns` | [`pole-stabilizers`](https://kuprel.github.io/physics-lean/#pole-stabilizers) |
 | `one-sphere` | [`pure-state-sphere`](https://kuprel.github.io/physics-lean/#pure-state-sphere) |
 | `ball` | [`bit-state-ball`](https://kuprel.github.io/physics-lean/#bit-state-ball) |
@@ -69,7 +64,6 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `three` | [`three-dimensional-bit-ball`](https://kuprel.github.io/physics-lean/#three-dimensional-bit-ball) |
 | `qubit` | [`bloch-ball-qubit`](https://kuprel.github.io/physics-lean/#bloch-ball-qubit) |
 | `pair-group` | [`two-qubit-reversible-group`](https://kuprel.github.io/physics-lean/#two-qubit-reversible-group) |
-| `given-registers` | [`shared-qubit-registers`](https://kuprel.github.io/physics-lean/#shared-qubit-registers) |
 | `many-bits` | [`qubit-register-reconstruction`](https://kuprel.github.io/physics-lean/#qubit-register-reconstruction) |
 | `quantum-theory` | [`finite-quantum-reconstruction`](https://kuprel.github.io/physics-lean/#finite-quantum-reconstruction) |
 | `schrodinger` | [`schrodinger-evolution`](https://kuprel.github.io/physics-lean/#schrodinger-evolution) |
@@ -84,7 +78,6 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `universal` | [`universal-two-qubit-interactions`](https://kuprel.github.io/physics-lean/#universal-two-qubit-interactions) |
 | `uncertainty` | [`uncertainty-relation`](https://kuprel.github.io/physics-lean/#uncertainty-relation) |
 | `measured-uncertainty` | [`position-momentum-uncertainty`](https://kuprel.github.io/physics-lean/#position-momentum-uncertainty) |
-| `given-linear` | [`affine-lorentz-transformations`](https://kuprel.github.io/physics-lean/#affine-lorentz-transformations) |
 | `frames` | [`inertial-frame-transformations`](https://kuprel.github.io/physics-lean/#inertial-frame-transformations) |
 | `top-speed` | [`invariant-speed`](https://kuprel.github.io/physics-lean/#invariant-speed) |
 | `spinor-frames` | [`lorentz-double-cover`](https://kuprel.github.io/physics-lean/#lorentz-double-cover) |
@@ -216,9 +209,9 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `boundary-realization` | [`bulk-boundary-stress-matching`](https://kuprel.github.io/physics-lean/#bulk-boundary-stress-matching) |
 | `evaporation-unitarity` | [`black-hole-evaporation-unitarity`](https://kuprel.github.io/physics-lean/#black-hole-evaporation-unitarity) |
 
-## Unproven links (13)
+## Checked links involving cited results (13)
 
-Link IDs use the source and destination separated by `>`. All of these dependencies still involve a cited result.
+Link IDs use the source and destination separated by `>`. Each link below now has a verified path between named Lean theorems. The full claims still have citations.
 
 | Former link ID | Current link ID |
 | --- | --- |

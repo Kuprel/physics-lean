@@ -1,20 +1,16 @@
 CRITICAL PATH
 =============
 
-einstein-tensor-conservation
-  Derive the transformation of the connection under coordinate changes and
-  cancellation of its inhomogeneous terms in the Riemann and Einstein
-  tensors.
-
 given-spin-two-reciprocity
-  Derive reciprocity of the spin-2 response from a physical action. Derive
-  the shear kinetic energy and its normalization from that action.
+  Justify the action hypothesis for the spin-2 response used in the
+  weak-field uniqueness argument. VariationalResponse.action_iff proves
+  the equivalence to reciprocity. FierzPauli.energy fixes the shear
+  energy for the specified action.
 
 given-two-derivative-gravity
-  For a specified low-energy model of gravity, justify the two-derivative
-  truncation. Derive a scale and bounds on higher coefficients over a stated
-  energy range sufficient for DerivativeExpansion.error_bound. The massive
-  response and collider estimates cover particular operators.
+  Justify the two-derivative ansatz in the weak-field uniqueness argument
+  without presupposing the Einstein operator. GravityGap.low_energy
+  bounds the higher terms in a gapped model that starts with that operator.
 
 given-light-sheet-regularity
   Extend the locally constructed null pencil along a specified light sheet
@@ -32,16 +28,6 @@ given-light-sheet-record-crossing
   complete light sheet when the region lies in its causal past and the
   entropy current has no outward leakage. Account for any remaining boundary
   flux.
-
-fock-creation-annihilation
-  Lift a one-particle unitary group to every particle number. Identify its
-  generator as the closure of the sum of single-particle energies on a
-  common core, including the vacuum sector.
-
-free-lattice-field
-  Construct the Pauli–Jordan distribution from the retarded and advanced
-  Green functions. Prove causal support and the equal-time field and
-  momentum commutators, including their normalization.
 
 given-free-field-modes
   Extend the explicit charged massless scalar construction to covariant
@@ -155,18 +141,20 @@ free-propagator-limits
   momentum.
 
 general-spin-statistics
-  Prove spin-statistics for every finite spin and for interacting fields
-  satisfying the locality and spectrum hypotheses.
+  Extend the exchange sign in SmearedSpin.covariant_exchange to the
+  general interacting-field theorem. Derive the required two-point data
+  and spacelike boundary conditions from the field hypotheses.
 
 gauge-anomaly-cancellation
-  Derive cancellation of the four anomaly traces from consistency of the
-  chiral gauge theory. The reduction of those traces to charge sums is
-  checked in AnomalyTraces.
+  Derive the regulated current and polarization tests from consistency
+  of the chiral gauge theory. UniversalWard.four_iff relates the tests
+  to the four charge sums for the stated spectra.
 
 leading-gravity-matter-action
-  Complete the classification of leading gravity, gauge, matter and scalar
-  terms for the specified representations, symmetries and power counting.
-  Use the checked neutral Yukawa terms and invariant doublet potential.
+  Complete the classification of independent terms at leading order for
+  the specified fields and symmetries. LeadingOperators constrains the
+  field counts. Account for contractions, boundary terms and equivalent
+  choices of fields.
 
 leading-gravity-matter-action
   Derive the W, Z and fermion masses, the massless photon and the
@@ -178,10 +166,10 @@ weak-doublet-charges
   the invisible Z width and compute the leading width per light neutrino.
 
 collider-gravity-bound
-  Derive gravitational effective-theory power counting by loop order and
-  derivative order. Identify the four-derivative curvature combinations
-  redundant on shell in pure four-dimensional gravity without a cosmological
-  term.
+  Complete the on-shell classification of four-derivative terms in pure
+  four-dimensional gravity at zero cosmological constant. ActionScale
+  proves loop power counting and removes Ricci-squared and scalar-curvature
+  squared terms by a field redefinition. Account for the Euler density.
 
 OTHER SOLVED
 ============
@@ -1166,8 +1154,6 @@ electron-shells
 
 UNSOLVED
 ========
-
-Only after all the established results above are proved.
 
 gravity-coupling-from-nine-axioms
   Build one physical model of A1–A5 and S1–S4 in 3+1 dimensions. Use the

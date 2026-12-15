@@ -9,14 +9,14 @@ fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8')
 const sections = ['Critical Path', 'Other Solved', 'Unsolved'];
 const headings = sections.map(s => s.toUpperCase());
 // Question links share the same hash as the map, its views and older bookmarks.
-const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems', 'given-labs']);
+const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems']);
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [];
   let section, next = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (!line || line === 'Only after all the established results above are proved.') continue;
+    if (!line) continue;
     if (headings.includes(line)) {
       if (line !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
       section = sections[next++];

@@ -13,6 +13,8 @@ const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8'
 /* Reuse identical blobs across commits. In particular, a map-only edit
    should not require a new git process for each file in the Lean library. */
 const blobs = new Map();
+// Recover historical proof dates even after a bookmark has been retired.
+const historicalNames = new Map();
 function atCommit({ sha, date }) {
   const files = new Map();
   for (const entry of git('ls-tree', '-r', '-z', sha).split('\0')) {
@@ -26,6 +28,9 @@ function atCommit({ sha, date }) {
     if (!blobs.has(id)) blobs.set(id, git('cat-file', 'blob', id));
     return blobs.get(id);
   };
+  const renames = read('map/ID-changes.md') || '';
+  for (const [, oldId, id] of renames.matchAll(/^\| `([\w-]+)` \| \[`([\w-]+)`\]/gm))
+    historicalNames.set(oldId, id);
   return point(date, sha.slice(0, 7), read, () => [...files.keys()]);
 }
 
@@ -124,7 +129,7 @@ history.push(point(localIso(new Date()), 'working tree', readNow, nowList));
 const firstChecked = {};
 for (const p of history) for (const n of p._nodes || []) {
   // A change of URL keeps the date the result was first checked.
-  if (n.k === 'pr') firstChecked[canonical(n.id)] ??= p.date;
+  if (n.k === 'pr') firstChecked[canonical(historicalNames.get(n.id) || n.id)] ??= p.date;
 }
 history.forEach(p => { delete p._nodes; });
 

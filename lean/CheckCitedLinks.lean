@@ -16,7 +16,7 @@ lake build FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.Einst
 lake env lean CheckCitedLinks.lean
 ```
 
-Rows follow the unproven links on Status, using the renamed IDs.
+Rows follow the links involving cited results in the map ID record.
 Each row names an upstream theorem and a downstream theorem. Search only
 compiled bodies, including private helpers, and require a nonempty path.
 Audit the logical axioms used by each endpoint and by the other

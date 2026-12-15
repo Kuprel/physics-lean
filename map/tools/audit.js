@@ -10,7 +10,7 @@ for (const file of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'researc
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), ctx);
   if (which === '--all' || file === which) selected.push(...w.MAP_NODES.slice(start));
 }
-const boxes = selected.filter(n => n.k === 'pr');
+const boxes = selected.filter(n => n.k === 'pr' || (n.k === 'ci' && n.lean?.length));
 if (!boxes.length) throw Error('Select --all or a map data file');
 const byId = Object.fromEntries(w.MAP_NODES.map(n => [n.id, n]));
 const checked = new Set();
@@ -32,15 +32,15 @@ for (const n of boxes) {
     checked.add(r);
     const one = { k: 'pr', lean: [r] };
     for (const p of parents) {
-      const trace = p.k === 'pr' ? proofPath(p, one) : premiseCheck(p, one);
+      const trace = p.k === 'pr' || p.k === 'ci' ? proofPath(p, one) : premiseCheck(p, one);
       if (!trace) continue;
       found.add(p.id);
       paths++;
-      console.log('    ' + p.id + (p.k === 'pr' ? ' via ' : ' input ') + trace.slice(1).join(' → '));
+      console.log('    ' + p.id + (p.k === 'pr' || p.k === 'ci' ? ' via ' : ' input ') + trace.slice(1).join(' → '));
     }
   }
   for (const p of parents) {
-    if (p.k === 'ci' || p.k === 'op') console.log('  Literature or open question:', p.id);
+    if (['cited', 'open'].includes(w.MAP_LINKS[p.id + '>' + n.id]?.kind)) console.log('  Literature or open question:', p.id);
     else if (!found.has(p.id)) throw Error('No declaration supports ' + p.id + ' > ' + n.id);
   }
 }

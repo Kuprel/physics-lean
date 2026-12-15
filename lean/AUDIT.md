@@ -1,5 +1,7 @@
 # Proof and map audit · 15 December 2026
 
+## Original audit scope
+
 For the Lean sources at `65fbc0c`, the [Lean audit](Audit.lean) covered 9,004
 theorem declarations across 243 modules, including private and generated proofs.
 The audit checked the first 234 modules together and the nine additions in two batches.
@@ -32,22 +34,35 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 | Field equations and signs | The kinetic convention, derivative ansatz and force normalization were understated. The range calculation used a derivative formula without the derivative in its conclusion. | [GravitySign](FromAxioms/GravitySign.lean) bounds the shear kinetic energy and excludes the zero coefficient using a positive source. The sign also uses conservation and reciprocity. [PhysicalLinks](FromAxioms/PhysicalLinks.lean) proves the derivative statement and connects the static exchange to Maxwell's equation. The Yukawa exponential governs the field multiplied by distance. |
 | Charge and QED | The neutrino example gave the wrong atomic prediction. The static exchange, spinor and magnetic-moment descriptions could imply more than the calculations. | [Charges](FromAxioms/Charges.lean) and the interactive example agree. At up-quark charge 1 and electron charge −2 with the extra neutrino, hydrogen is neutral and deuterium has charge +1. The map identifies the tree and one-photon inputs, normalization, and the limits of the anomaly and coupling calculations. [DiracMoment](FromAxioms/DiracMoment.lean) proves the uniform-field coefficient g = 2 with the quadratic term. The loop correction remains a separate task. |
 | Quantum fields | Finite lattices, polynomial states, operator domains and continuum time evolution were mixed together. | The map now gives the model and domain for each result, including the shifted static sources. The exchange arrow uses `Links.creation_rule_sign`. Covariant interacting fields and an operator continuum limit require more work. |
-| Gravity | The old plan treated Einstein's equation as one open item. | [HeatEquation.einstein_from_horizons](FromAxioms/HeatEquation.lean) gives a single cosmological constant on a smooth four-dimensional chart under the local heat and area law, the screen geometry and stress conservation. The [plan](drafts/plans/einstein.md) separates that theorem from the self-coupling and uniqueness problems. A proof of the area law cannot reuse a premise that already assumes it. |
+| Gravity | The old plan treated Einstein's equation as one open item. | [HeatEquation.einstein_from_horizons](FromAxioms/HeatEquation.lean) gives a single cosmological constant on a smooth four-dimensional chart under the local heat and area law, the screen geometry and stress conservation. Self-coupling and uniqueness require separate arguments. A proof of the area law cannot reuse a premise that already assumes it. |
 | Thermal physics | Imaginary periodicity alone need not imply a general thermal state. Horizon time, surface gravity and factors of the speed of light needed an explicit link. | [PhysicalLinks](FromAxioms/PhysicalLinks.lean) includes the normalization at infinity and the temperature formula. The map separates the thermal reading, horizon correlator, finite Gibbs bath, KMS identities and geometric period calculation. |
 | Area bounds and AdS | Information capacity needs a physical connection to area. A leading Cardy estimate or a restricted surface minimum could read as an unrestricted equality. | The two routes to H retain their crossing and capture conditions, including how the area enters. The map identifies the readout table, beam and slab examples, the allowed pairings, the metric ansatz and the counting input. [PhysicalInputs](FromAxioms/PhysicalInputs.lean) proves a finite-cutoff interval inequality and carries the counting error through the entropy comparison. |
 
-## Map verification
+## Current map
 
-| Check | Result |
-| --- | --- |
-| All 172 boxes | 130 machine-checked results, 16 assumptions, 5 citations, 11 open topics, 9 axioms and the setting. |
-| All 322 arrows | 185 compiled proof paths and 74 matched premises. The remaining 22 touch cited results and 41 touch open topics. No unmatched premise or missing proof path between checked results. |
-| Individual statements | The map lists 1,664 different declarations across all 243 modules. The per-theorem report covers 1,474 distinct theorems on checked boxes. A matched arrow proves a particular use. Other statements in the box can have different inputs. |
-| Reconstruction | Every incoming arrow is checked against `Reconstruction.quantum_theory` itself. Its starting points are the setting and A1–A5 in the operational forms above. No S axiom is required. |
-| Status | 85 of 130 results have a route without a separate assumption, citation, open question or unverified link. This counts boxes and arrows. Conditions inside theorem statements still apply. |
-| Overview and questions | The setting and nine axioms lead to 30 landmarks in six expandable branches. The map assigns individual links to all 33 research entries in [TODO](../TODO) across 27 parent boxes. Their links are separate from proof arrows. |
-| Theorem explorer | The boxes directly name 1,513 theorems and lemmas. Proof and statement references reach a further 3,167. The other 347 remain searchable by name and module. |
-| Rendering | Section titles have reserved space and routes avoid every unrelated box. The full map initially hides 61 direct links with an alternate path. Selecting either endpoint restores its direct links. **All links** shows all 322. The same graph drives the status page. |
+The [proof map](https://kuprel.github.io/physics-lean/) contains 236 boxes.
+These include 169 Lean results, 18 assumptions, three cited results, 36 open
+questions, nine axioms and the experimental setting. Of the 322 arrows, 249
+follow compiled proof terms and 73 match inputs to Lean statements. Open
+questions have reading links separate from the proof graph.
+
+[CheckCitedLinks.lean](CheckCitedLinks.lean) follows all 13 paths involving
+the cited boxes. Their endpoints state conditional results about the exchange
+sign, regulated currents and specified action terms. The full spin-statistics
+theorem for interacting fields, general anomaly cancellation and the complete
+effective action still rely on the literature.
+
+[ExternalFactorization](FromAxioms/ExternalFactorization.lean) derives external
+poles in a finite scattering process. [MixedEmission](FromAxioms/MixedEmission.lean)
+applies the calculation to scalar and Dirac particles. The assumptions on
+the hard process and the wave still apply.
+
+The [status page](https://kuprel.github.io/physics-lean/status/) lists 119 of
+169 Lean results with a route from the setting and axioms alone. Conditions
+in individual statements still apply. Each cited box has a separate row
+and can be an input even when its incoming and outgoing links are checked.
+The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
+the full index, including theorems outside the proof paths.
 
 [Checking instructions](README.md) include the commands for the library, logical
 audit, dependency index and per-theorem report. The historical findings were

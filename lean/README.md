@@ -1,8 +1,7 @@
 # Checking a proof and publishing its dependencies
 
 The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lean).
-Files in [drafts](drafts/) are outside that build. The [physics list](../TODO)
-tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
+The [physics list](../TODO) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
 [UnsolvedTargets.lean](UnsolvedTargets.lean) collects the open research statements in TODO order.
@@ -17,11 +16,11 @@ and [proof list](../tools/checked.html). Run these commands from the repository 
 
 ```sh
 python3 map/tools/leanindex.py
-(cd lean && lake env lean Audit.lean)
+(cd lean && lake env lean Audit.lean && lake env lean CheckCitedLinks.lean)
 node map/tools/check.js --strict
 node map/tools/audit.js --all
 node map/tools/status.js
-node --test map/tools/catalogue.test.js map/tools/ledger.test.js
+node --test map/tools/*.test.js
 python3 tools/mksources.py
 python3 tools/insert_checked.py THEOREMS FILES LINES
 ```
@@ -37,6 +36,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * Audit.lean reports declared axioms and the logical dependencies of theorems.
   Expect no project axioms and only propext, Classical.choice and Quot.sound.
   Physical premises appear in theorem arguments and structures.
+* [CheckCitedLinks.lean](CheckCitedLinks.lean) follows the proof terms for the
+  links involving cited claims. In the map data, each such link names a pair
+  of theorems in `via`, with the source first and the destination second.
+  The map checks the pair against the Lean index and keeps the full scope
+  of the literature claim separate.
 * A checked arrow identifies a particular path between declarations. Open the
   theorem to check its hypotheses, direction and scope. Different statements in
   the same box can have different inputs. The per-theorem matches appear under
@@ -54,7 +58,8 @@ Give each new physical claim a stable MapID in the relevant map data file.
 Use a descriptive ID with hyphens. The `given-` prefix identifies an assumption.
 The [ID changes](../map/ID-changes.md) list the former and current IDs.
 Use the current ID in TODO, dependencies, and links. [ids.js](../map/ids.js)
-keeps old bookmarks and the dates of the first checked proofs working.
+keeps supported bookmarks working. The status generator reads prior ID changes
+from Git to preserve the dates of first proofs when a redirect is retired.
 Place each result, assumption or citation once in [branches.js](../map/branches.js).
 Each subject has five landmarks and a list of further results. Use `d` for
 proof dependencies and `related` for useful reading links. The theorem explorer

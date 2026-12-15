@@ -203,12 +203,11 @@
       info[n.id].theorems = (n.lean || []).length;
     });
 
-    /* Each link gets a column, even when its destination is outside the Lean
-       results. The same route intersection as the proof map determines which
-       cells are required, including below alternative derivations such as H. */
+    /* Keep cited claims on their own rows even when their individual links
+       have checked Lean paths. Only unverified links get separate columns. */
     function ledger() {
       const targets = new Set(unproven.map(e => e.to));
-      const rows = nodes.filter(n => n.k === 'pr' || targets.has(n.id)).map(n => {
+      const rows = nodes.filter(n => n.k === 'pr' || n.k === 'ci' || targets.has(n.id)).map(n => {
         const i = info[n.id], required = needed(n.id);
         const marks = i.debts.slice(), some = i.someRoutes.slice();
         for (const e of i.arrowsAbove) {

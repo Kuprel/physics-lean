@@ -109,6 +109,10 @@ import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
 import FromAxioms.Curvature
+import FromAxioms.CoordinateChange
+import FromAxioms.RiemannChange
+import FromAxioms.EinsteinChange
+import FromAxioms.SmoothCoordinates
 import FromAxioms.Maxwell
 import FromAxioms.QED
 import FromAxioms.QEDGauge
@@ -131,6 +135,13 @@ import FromAxioms.FockSteps
 import FromAxioms.FiniteParticles
 import FromAxioms.FockBounds
 import FromAxioms.BoseGrowth
+import FromAxioms.StoneCore
+import FromAxioms.InvariantFlow
+import FromAxioms.WordTensor
+import FromAxioms.WordEvolution
+import FromAxioms.ExchangeMotion
+import FromAxioms.WordEnergy
+import FromAxioms.FockGenerator
 import FromAxioms.LatticeEvolution
 import FromAxioms.OneParticle
 import FromAxioms.ParticleWaves
@@ -175,6 +186,11 @@ import FromAxioms.VacuumNormalization
 import FromAxioms.TimeSmearing
 import FromAxioms.VacuumTest
 import FromAxioms.VacuumBoundary
+import FromAxioms.GreenImpulse
+import FromAxioms.GreenResponse
+import FromAxioms.PauliJordan
+import FromAxioms.CausalCommutator
+import FromAxioms.CauchyOperators
 import FromAxioms.ThermalImages
 import FromAxioms.ThermalDensity
 import FromAxioms.ThermalSpectrum
@@ -216,6 +232,19 @@ import FromAxioms.ScatteringLaw
 import FromAxioms.ScalarWaves
 import FromAxioms.PhysicalEmission
 import FromAxioms.WardResidue
+import FromAxioms.SoftShell
+import FromAxioms.RegularLeg
+import FromAxioms.HardResponse
+import FromAxioms.InternalResponse
+import FromAxioms.SoftProcess
+import FromAxioms.ExternalFactorization
+import FromAxioms.CliffordLeg
+import FromAxioms.DiracLeg
+import FromAxioms.DiracHelicity
+import FromAxioms.DiracMetric
+import FromAxioms.DiracCollision
+import FromAxioms.ScalarLeg
+import FromAxioms.MixedEmission
 import FromAxioms.GravitySign
 import FromAxioms.VariationalResponse
 import FromAxioms.FierzPauli
@@ -391,6 +420,31 @@ import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
 import FromAxioms.GravityGap
 import FromAxioms.GravityActionLinks
+import FromAxioms.CoupledAction
+import FromAxioms.ActionScale
+import FromAxioms.WardTraces
+import FromAxioms.ChiralRegulator
+import FromAxioms.SpectralBoost
+import FromAxioms.LocalSpin
+import FromAxioms.SpinContinuation
+import FromAxioms.ParticleExchange
+import FromAxioms.VertexRules
+import FromAxioms.ChiralAlgebra
+import FromAxioms.RegulatedWard
+import FromAxioms.GaugeCurvature
+import FromAxioms.MetricGaugeTerm
+import FromAxioms.GravityDensity
+import FromAxioms.SmearedSpin
+import FromAxioms.ExchangeVertices
+import FromAxioms.UniversalWard
+import FromAxioms.ChargeTests
+import FromAxioms.MatterVertices
+import FromAxioms.LeadingOperators
+import FromAxioms.DiracVariation
+import FromAxioms.HeavySector
+import FromAxioms.NeutralSpectrum
+import FromAxioms.CurvedDoublet
+import FromAxioms.EinsteinFrame
 
 /-!
 # From axioms
@@ -541,6 +595,7 @@ Each file follows one step of the page.
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
+| 9, the edge | `CoordinateChange`, `RiemannChange`, `EinsteinChange`, `SmoothCoordinates` | coordinate changes for the Levi-Civita connection, Riemann and Einstein tensors, with conservation on overlaps |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
@@ -555,6 +610,12 @@ Each file follows one step of the page.
 | 9 | `ExchangeEquation`, `ScatteringLaw` | obtain the soft limits for all first-order scalar solutions and deduce charge conservation and equal couplings from frame independence |
 | 9 | `ScalarWaves`, `PhysicalEmission` | read the vertices from the scalar wave operators and derive the residues for arbitrary physical Maxwell and linearized gravity waves |
 | 9 | `WardResidue` | derive universal spin-one and spin-two scalar residues from local Ward identities at an arbitrary simple mass pole |
+| 9 | `SoftShell`, `RegularLeg` | recover the external current from the on-shell Ward identity and solve the singular equation at a nondegenerate mass shell |
+| 9 | `HardResponse`, `InternalResponse` | derive the regular internal term by implicit differentiation and exhibit the pole that an internal resonance can add |
+| 9 | `SoftProcess`, `ExternalFactorization` | derive each external residue, the finite subleading limit and the scattering criterion for any finite set of external state spaces |
+| 9 | `CliffordLeg`, `DiracLeg` | construct the projection and current from the Clifford relation and obtain the photon pole from Maxwell and Dirac equations |
+| 9 | `DiracHelicity`, `DiracMetric`, `DiracCollision` | derive helicity conditions and the metric insertion, then verify nonzero photon and graviton residues in a spinor collision |
+| 9 | `ScalarLeg`, `MixedEmission` | match the scalar action and propagator, then derive photon and graviton factorization for any finite mixture of scalar and Dirac states |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
@@ -562,9 +623,11 @@ Each file follows one step of the page.
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `ExchangeSpace`, `ParticleWords`, `FockLayers`, `FockOccupation` | symmetric and alternating word spaces, vacuum, one-particle sector and complete normalized occupation bases |
 | 8 | `FockSlices`, `FockInsertion`, `FockAdjoint`, `FockSteps`, `FiniteParticles`, `FockBounds`, `BoseGrowth` | creation and annihilation on finite-particle states, adjoint identities, number bounds and the difference between fermions and bosons |
+| 8 | `StoneCore`, `InvariantFlow`, `WordTensor`, `WordEvolution`, `ExchangeMotion`, `WordEnergy`, `FockGenerator` | second quantization on every particle sector, the invariant core, the sum of one-particle generators and zero vacuum energy |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
+| 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
 | 8 | `ThermalPacket`, `PacketLadder`, `KMSCount` | normalized continuum packets, adjoints on the polynomial domain and the accelerated vacuum count |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
@@ -623,6 +686,16 @@ Each file follows one step of the page.
 | Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |
 | 9 | `GravitySign` | an energy floor for the shear mode fixes the sign of the static response |
 | 9 | `VariationalResponse`, `FierzPauli` | derive reciprocity by variation and fix the shear energy by matching the metric source to the weak Einstein equation |
+| 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
+| 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
+| 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
+| 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
+| 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
+| 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
+| 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
+| 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
+| 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
+| 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
