@@ -1,16 +1,17 @@
 CRITICAL PATH
 =============
 
-given-spin-two-reciprocity
-  Justify the action hypothesis for the spin-2 response used in the
-  weak-field uniqueness argument. VariationalResponse.action_iff proves
-  the equivalence to reciprocity. FierzPauli.energy fixes the shear
-  energy for the specified action.
-
 given-two-derivative-gravity
   Justify the two-derivative ansatz in the weak-field uniqueness argument
   without presupposing the Einstein operator. GravityGap.low_energy
   bounds the higher terms in a gapped model that starts with that operator.
+
+linearized-einstein-equation
+  Prove SpinTwoSpectrum.Covers for the physical weak-field model. For
+  every vacuum wave with nonzero linearized curvature, show that either
+  its momentum or its negative lies in the closure of the physical
+  momentum spectrum. SpinTwoSpectrum.action then gives the action from
+  conservation, Lorentz covariance and the energy bound.
 
 given-light-sheet-regularity
   Extend the locally constructed null pencil along a specified light sheet
