@@ -23,7 +23,7 @@ The result column describes proofs on this branch. A conditional result proves t
 | 8 | `every-spin` | `formula` | cited | No new proof here yet. |
 | 8 | `all-particles` | `formula` | cited | No new proof here yet. |
 | 8 | `qed` | `formula` | cited | No new proof here yet. |
-| 9 | `spin-statistics` | `every-spin` | cited | No new proof here yet. |
+| 9 | `spin-statistics` | `every-spin` | cited | Conditional. [SpinContinuation](FromAxioms/SpinContinuation.lean) derives the sign at arbitrary spin from analyticity, boost covariance, locality and spectral positivity. A separate free-field theorem gives the exchange law on creation pairs. |
 | 10 | `quantum-theory` | `measurement` | open | Open research question. |
 | 10 | `same-odds` | `measurement` | open | Open research question. |
 | 11 | `black-hole-temperature` | `information-paradox` | open | Open research question. |
