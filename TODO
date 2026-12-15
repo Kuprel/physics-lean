@@ -1480,6 +1480,15 @@ formula
   at those minima by a fixed experimental upper limit supplied independently
   of the fit (https://arxiv.org/abs/2609.00620).
 
+continuous-spin
+  Can a continuous-spin particle scatter from ordinary matter? In 3+1
+  dimensions fix a nonzero continuous-spin radius and a massive scalar.
+  Construct a theory with nonzero connected scattering between them,
+  or prove an obstruction for that spectrum. Require Poincaré covariance,
+  crossing, perturbative unitarity and factorization on physical poles at
+  every order. Specify the analyticity domain and treatment of soft quanta.
+  Compare https://arxiv.org/abs/2406.17017.
+
 interacting-fields
   For every compact simple gauge group construct a nontrivial pure quantum
   Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms for gauge-invariant
@@ -1503,6 +1512,27 @@ qed
   correlators converge to a reflection-positive continuum theory and
   4πr² times the magnitude of the static force tends to a nonzero limit?
   Construct such a sequence or rule out all such sequences.
+
+qed
+  Does every excitation of a bound atom below ionization escape as light?
+  Take the Pauli–Fierz Hamiltonian for one electron bound to a fixed
+  nucleus with weak coupling, a smooth ultraviolet cutoff and no infrared
+  cutoff. Assume the dressed ground space is the only point spectrum
+  below ionization. Prove or refute that outgoing photon states built
+  on this space span the entire subthreshold spectral subspace after
+  closure. Derive any bound needed on soft photons from the dynamics.
+  Compare https://arxiv.org/abs/2512.21307.
+
+gibbs
+  Does the critical three-dimensional Ising model have a unique conformal
+  scaling limit? At zero field on the infinite cubic lattice with
+  nearest-neighbor ferromagnetic coupling, normalize the magnetization
+  field to unit variance against a fixed nonnegative smooth test function
+  of compact support. Prove convergence along every sequence of spacings
+  tending to zero to the same non-Gaussian field, or show where this
+  fails. Establish conformal covariance of all separated spin correlations
+  with a common scaling dimension and a nonzero connected four-point
+  function. Compare https://arxiv.org/abs/2611.35889.
 
 dark-sector
   Test a real scalar S as dark matter with symmetry S ↦ −S and interaction
