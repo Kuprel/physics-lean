@@ -172,6 +172,9 @@ import FromAxioms.MomentumProjection
 import FromAxioms.Imprimitivity
 import FromAxioms.ShellDensity
 import FromAxioms.RegularPacket
+import FromAxioms.OrbitContinuity
+import FromAxioms.DensityControl
+import FromAxioms.OrbitValue
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -358,6 +361,7 @@ Each file follows one step of the page.
 | 7 | `SharpMass`, `NullOrbit` | one future mass shell and the spectral measure class of every irreducible positive-energy action |
 | 7 | `MomentumProjection`, `Imprimitivity` | orthogonal momentum projections, countable additivity, covariance and irreducibility |
 | 7 | `ShellDensity`, `RegularPacket` | dense bounded spectral packets and a nonzero packet regular under frame changes |
+| 7 | `OrbitContinuity`, `DensityControl`, `OrbitValue` | continuous momentum densities for regular packets and independence of the frame |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
