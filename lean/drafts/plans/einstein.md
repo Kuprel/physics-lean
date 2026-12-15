@@ -5,9 +5,9 @@ the full metric equation with a single cosmological constant on a smooth chart.
 It assumes a local heat and area law on light rays, compatible frames and
 screen geometry, and a conserved stress tensor. The proof uses the smooth
 contracted Bianchi identity in [Curvature](../../FromAxioms/Curvature.lean).
-The map shows this derivation under `jacobson`.
+The map shows this derivation under `jacobson-einstein-equation`.
 
-Two distinct problems remain. The `einstein` box asks how a spin-2 field couples
+Two distinct problems remain. The `einstein-equation-from-action` box asks how a spin-2 field couples
 to its own energy. Four-dimensional uniqueness asks which natural metric
 tensors can enter the equation. Existing proofs for the linearized equation
 and for an assumed curvature ansatz leave both questions open. This plan
@@ -63,24 +63,24 @@ There the extra Lovelock tensors appear, and in 4D they vanish identically.
 `IdenticallyConserved` is Lovelock's own hypothesis, sourced to those two papers. The
 physical reading used here is: every conserved `T` can be a source for every metric (S1
 translations, and S4, gravity's own energy included). That reading is not a citation of a
-box downstream of `einstein`. In particular it is not a citation of `lorentz-force`. That
-box has `d: ['maxwell-curved', 'einstein', 'curvature']` and derives matter conservation
-from Einstein's equation, so using it to justify the hypothesis of `einstein` would be
+box downstream of `einstein-equation-from-action`. In particular it is not a citation of `lorentz-force`. That
+box has `d: ['curved-spacetime-maxwell', 'einstein-equation-from-action', 'einstein-tensor-conservation']` and derives matter conservation
+from Einstein's equation, so using it to justify the hypothesis of `einstein-equation-from-action` would be
 circular.
 
 The law is a tensorial concomitant in Lovelock's sense. On this map that covariance is a
-named hypothesis `Natural` on the `einstein` box, sourced to Lovelock 1971 and 1972. It is
-not the existing `given-two-derivatives` assumption. That assumption stays word for word:
+named hypothesis `Natural` on the `einstein-equation-from-action` box, sourced to Lovelock 1971 and 1972. It is
+not the existing `given-two-derivative-gravity` assumption. That assumption stays word for word:
 its math text is "the equations searched are linear in the field and have exactly two
 derivatives", and its `x` text says the uniqueness proofs for light and for gravity search
 among equations that are linear in the field and have exactly two derivatives. Lovelock's
-concomitant is allowed to be nonlinear, so `given-two-derivatives` is not added to `d`,
-and `weak-einstein` is not added to `d` either. Lovelock does not derive the full equation
+concomitant is allowed to be nonlinear, so `given-two-derivative-gravity` is not added to `d`,
+and `linearized-einstein-equation` is not added to `d` either. Lovelock does not derive the full equation
 from the weak field.
 
 The algebraic work builds on `Curvature.lean`. It can yield `Λ`. The Jacobson box is
 already `pr` and also yields `G + Λ g` proportional to `T`, but it is not used. See
-section 9. The `einstein` box must not gain `jacobson` in `d`.
+section 9. The `einstein-equation-from-action` box must not gain `jacobson-einstein-equation` in `d`.
 
 **Recommendation: formalize Lovelock. Keep Deser in the box text as the physical reading
 of S4** ("gravity's own energy is a source"), cited but not formalized, and mention the
@@ -206,8 +206,8 @@ is `∑ a, R a d a b`, as in `Curvature.ricci`.
   stays named until M5 exists. M5 is not scheduled, so this hypothesis is not discharged.
 * `Natural E` (Stage 2). Unchanged by coordinate changes tangent to the identity at the
   point, and `E (linJet P j) = Pᵀ (E j) P` under linear changes. Source: Lovelock 1971
-  and 1972, "tensorial concomitant". This is the covariance hypothesis on the `einstein`
-  box. It does not reword `given-two-derivatives`.
+  and 1972, "tensorial concomitant". This is the covariance hypothesis on the `einstein-equation-from-action`
+  box. It does not reword `given-two-derivative-gravity`.
 * `PointwiseLaw E F`. The smooth law agrees with `F` on `(g(x), Riem(x))`. This assumes
   the replacement step (M3). Source of that step: Kolář, Michor, Slovák 1993.
 * `IdenticallyConserved E`, and in Stage 2 `IdenticallyConservedJet E`. The divergence
@@ -294,8 +294,8 @@ a named hypothesis. Do not cite Epstein 1975 for it (Riemannian signature). Nava
 
 ### M7 `Ratio.lean` (not started, 8-10 h)
 
-Uses: `Curvature.SmoothFn`, `smoothD`, `leviCivita`, `curvature`, `ricci`, `scalar`,
-`einstein`, `divergence`, `conserved_iff`, `smooth_einstein_tensor_conserved`,
+Uses: `Curvature.SmoothFn`, `smoothD`, `leviCivita`, `einstein-tensor-conservation`, `ricci`, `scalar`,
+`einstein-equation-from-action`, `divergence`, `conserved_iff`, `smooth_einstein_tensor_conserved`,
 `smooth_einstein_equation`. Not `smooth_constant`. Not `firstOrder_einstein_eq_candidate`.
 Not `Links.newton_weight_from_weak_field_equation` as a computation of `8πG`.
 

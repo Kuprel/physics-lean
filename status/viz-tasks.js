@@ -8,34 +8,6 @@
   const proofs = [...queues.critical, ...queues.other];
   const boxes = new Set(proofs.flatMap(g => Object.keys(g.parents)));
 
-  // Take the intersection from the same model as the matrix. The names and
-  // counts here change when a premise is discharged or a new route is added.
-  StatusPage.add({
-    id: 'critical', order: 15, short: 'Critical path',
-    title: 'Two ways to prove the area bound',
-    lede: 'The checked theorem <a href="../#H">H</a> requires the shared inputs and either route below. ' +
-      'The <a href="../#area-bound">bound from the nine axioms alone</a> is still open.',
-    render(el, { model: m }) {
-      const common = m.info.H.debts, ids = m.byId.H.d;
-      const cols = K.el('div', { class: 'bound-paths' });
-      function group(name, href, entries) {
-        const list = K.el('ul', {});
-        for (const d of entries) list.append(K.el('li', {}, [K.el('a', {
-          href: K.mapLink(d.id || d.edge.to), text: d.label
-        })]));
-        cols.append(K.el('section', {}, [
-          K.el('h3', {}, [K.el('a', { href, text: name + ' (' + entries.length + ')' })]),
-          entries.length ? list : K.el('p', { text: 'No extra inputs.' })
-        ]));
-      }
-      group('Shared inputs', K.mapLink('H'), common);
-      for (const id of ids) group(id === 'sheet-count' ? 'Light-sheet route' : 'Capture route', K.mapLink(id),
-        m.info[id].debts.filter(d => !common.includes(d)));
-      el.append(cols);
-    },
-    how: 'Each link opens the corresponding map box. The first three groups of the ' +
-      '<a href="../#proofs/critical">critical path in TODO</a> list the remaining proof tasks for these inputs.'
-  });
   StatusPage.add({
     id: 'tasks', order: 20, short: 'TODO by subject',
     title: size(proofs) + ' proof tasks across ' + boxes.size + ' map boxes',

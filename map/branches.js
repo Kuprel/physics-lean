@@ -2,152 +2,152 @@
 window.MAP_BRANCHES = [
   { title: "Geometry of a bit",
     landmarks: {
-      "ball": "The bit is a ball",
-      "three": "A three-dimensional ball",
-      "qubit": "The ball is a qubit",
+      "bit-state-ball": "The bit is a ball",
+      "three-dimensional-bit-ball": "A three-dimensional ball",
+      "bloch-ball-qubit": "The ball is a qubit",
       "two-qubits": "Two-qubit states",
-      "quantum-model": "The qubit model"
+      "qubit-model-witness": "The qubit model"
     },
     more: [
-      "given-compact", "given-conditioning", "given-products", "complex-only", "count",
-      "classical-bit", "pure-surface", "rotations", "given-weights", "given-turns",
-      "pole-turns", "one-sphere", "pole-flip", "link-needs-three", "odds-on-ball",
+      "compact-reversible-symmetries", "conditional-states", "product-state-preparation", "complex-state-count", "bit-dimension-count",
+      "classical-bit-flip", "pure-boundary-states", "rotational-symmetries", "rotation-weight-planes", "transitive-sphere-actions",
+      "pole-stabilizers", "pure-state-sphere", "continuous-pole-flip", "interacting-bit-dimension-bound", "bit-ball-probabilities",
       "swap-cnot"
     ] },
   { title: "Quantum systems",
     landmarks: {
-      "many-bits": "Registers of bits",
-      "quantum-theory": "Finite quantum theory",
-      "perfect-capacity": "Perfect readout",
-      "schrodinger": "Schrödinger’s equation",
+      "qubit-register-reconstruction": "Registers of bits",
+      "finite-quantum-reconstruction": "Finite quantum theory",
+      "perfect-readout-capacity": "Perfect readout",
+      "schrodinger-evolution": "Schrödinger’s equation",
       "stone-generator": "Stone’s theorem"
     },
     more: [
-      "pair-trace-rule", "pair-group", "given-registers", "state-automorphisms", "matrix-reconstruction",
-      "obeys-axioms", "continuous-lift", "universal", "uncertainty", "measured-uncertainty"
+      "pair-trace-rule", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
+      "quantum-model-axioms", "continuous-unitary-lift", "universal-two-qubit-interactions", "uncertainty-relation", "position-momentum-uncertainty"
     ] },
   { title: "Quantum information",
     landmarks: {
       "projective-measurement": "Projective measurement",
-      "bell": "CHSH violation",
-      "no-signal": "No signalling",
+      "singlet-chsh-violation": "CHSH violation",
+      "no-signalling": "No signalling",
       "quantum-entropy": "The entropy of quantum states",
       "strong-subadditivity": "Strong subadditivity"
     },
     more: [
-      "same-odds", "tsirelson-bound", "noisy-chsh", "locc", "purification",
-      "pure-entropy", "subadditivity", "araki-lieb", "conditional-entropy", "gibbs"
+      "measurement-disturbance", "tsirelson-bound", "noisy-chsh", "locc-entanglement", "purification",
+      "equal-subsystem-entropies", "subadditivity", "araki-lieb", "conditional-entropy", "gibbs-entropy-maximum"
     ] },
   { title: "Spacetime and spin",
     landmarks: {
-      "frames": "One frame constant",
-      "top-speed": "Invariant speed",
+      "inertial-frame-transformations": "One frame constant",
+      "invariant-speed": "Invariant speed",
       "mass-shell": "Energy and momentum from the free action",
-      "spinor-frames": "Two lifts of a spacetime motion",
-      "half-steps": "Spin comes in half steps"
+      "lorentz-double-cover": "Two lifts of a spacetime motion",
+      "spin-quantization": "Spin comes in half steps"
     },
     more: [
-      "signal-relay", "given-linear", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
-      "polarization-shift", "spin-lift", "joint-momentum", "energy-cone"
+      "signal-relay", "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
+      "polarization-shift", "projective-poincare-lift", "joint-momentum-measure", "positive-energy-spectrum"
     ] },
   { title: "Particle families",
     landmarks: {
-      "particle": "Massive particles",
-      "massless": "Massless helicities",
+      "massive-particle-representation": "Massive particles",
+      "helicity-reflection": "Massless helicities",
       "continuous-spin": "Continuous spin",
-      "all-particles": "Particle classification",
-      "spin-statistics": "Spin and statistics"
+      "positive-energy-classification": "Particle classification",
+      "free-spin-statistics": "Spin and statistics"
     },
     more: [
-      "particle-hilbert", "frame-independence", "particle-irreducibility", "particle-labels", "continuous-spin-labels",
-      "positive-energy-families", "half-helicity", "exchange", "exclusion", "given-field",
-      "every-spin"
+      "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
+      "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "given-free-field-modes",
+      "general-spin-statistics"
     ] },
   { title: "Free fields",
     landmarks: {
-      "fock": "Fock space",
-      "free-field": "Free lattice field",
-      "one-particle": "One quantum above the vacuum",
-      "scalar-field": "Charged scalar field",
-      "vacuum-normalization": "Scalar vacuum normalization"
+      "fock-creation-annihilation": "Fock space",
+      "free-lattice-field": "Free lattice field",
+      "one-particle-sector": "One quantum above the vacuum",
+      "charged-scalar-field": "Charged scalar field",
+      "scalar-vacuum-correlator": "Scalar vacuum normalization"
     },
     more: [
-      "lattice-dynamics", "lattice-dispersion", "klein-gordon", "dirac-packets", "wave-equation",
-      "exchange-force", "dirac", "range", "propagators", "occupation-basis"
+      "lattice-dynamics", "lattice-dispersion", "klein-gordon-packets", "dirac-packets", "schrodinger-wave-equation",
+      "static-source-interaction", "dirac-mass-shell", "yukawa-range", "free-propagator-limits", "fock-occupation-basis"
     ] },
   { title: "Forces and QED",
     landmarks: {
-      "soft-factor": "The factor for emitting a soft carrier",
-      "charge": "Charge conservation",
-      "maxwell": "Maxwell’s equations",
-      "qed": "Quantum electrodynamics",
-      "hydrogen": "Hydrogen’s energy levels"
+      "soft-emission-factor": "The factor for emitting a soft carrier",
+      "charge-conservation": "Charge conservation",
+      "flat-spacetime-maxwell": "Maxwell’s equations",
+      "quantum-electrodynamics": "Quantum electrodynamics",
+      "hydrogen-spectrum": "Hydrogen’s energy levels"
     },
     more: [
-      "given-vertex", "tree-poles", "scalar-vertex", "radiative-modes", "dirac-soft", "no-spin-three", "given-vector-equation",
-      "double-soft", "symmetry-group", "gauge-principle", "compton-tree", "static-exchange",
-      "coulomb", "electron-shells", "g-two", "alpha", "push-pull"
+      "given-external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "given-two-derivative-electromagnetism",
+      "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
+      "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
     ] },
   { title: "Matter and charge",
     landmarks: {
-      "given-cast": "Observed particles and charges",
+      "given-particle-content": "Observed particles and charges",
       "anomaly-traces": "Anomaly traces",
-      "charges": "Charge quantization",
-      "yukawa": "Allowed Yukawa couplings",
-      "formula": "Low-energy action"
+      "charge-quantization-from-anomalies": "Charge quantization",
+      "neutral-yukawa-couplings": "Allowed Yukawa couplings",
+      "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
-      "anomalies", "weak-charges", "colour-singlet", "higgs-potential"
+      "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },
   { title: "Gravity and actions",
     landmarks: {
-      "equivalence": "Universal coupling",
-      "weak-einstein": "Weak gravity",
-      "curvature": "Curvature: why Einstein’s tensor is conserved",
-      "einstein": "Einstein’s equation",
+      "universal-gravitational-coupling": "Universal coupling",
+      "linearized-einstein-equation": "Weak gravity",
+      "einstein-tensor-conservation": "Curvature: why Einstein’s tensor is conserved",
+      "einstein-equation-from-action": "Einstein’s equation",
       "lorentz-force": "Lorentz force"
     },
     more: [
-      "given-two-derivatives", "given-action", "field-variation", "action-completion", "first-order",
-      "waves", "maxwell-curved", "maxwell-action", "planck-units", "massive-response",
-      "planck"
+      "given-two-derivative-gravity", "given-spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
+      "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
+      "collider-gravity-bound"
     ] },
   { title: "Rays and horizons",
     landmarks: {
       "geodesic-motion": "Geodesic motion",
-      "null-pencil": "Local focusing",
-      "black-hole-radius": "Schwarzschild radius",
-      "black-hole-temperature": "Hawking temperature",
-      "quarter-area": "Black-hole entropy"
+      "null-geodesic-deviation": "Local focusing",
+      "schwarzschild-radius": "Schwarzschild radius",
+      "hawking-temperature": "Hawking temperature",
+      "black-hole-area-entropy": "Black-hole entropy"
     },
     more: [
-      "screen", "given-rays", "maxwell-rays", "focusing", "given-horizon-fields",
-      "warm-horizons", "kms", "boson-mode", "given-local-heat", "jacobson",
-      "given-horizon-state", "smallest-length"
+      "null-screen-ricci-trace", "given-light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
+      "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
+      "given-stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },
   { title: "Area bounds",
     landmarks: {
-      "entropy-bound": "Light-sheet entropy",
-      "sheet-count": "Light-sheet count",
-      "area-capacity": "Capture bound",
-      "H": "Area-limited information",
-      "register-region": "Area bound for a finite register"
+      "light-sheet-entropy-bound": "Light-sheet entropy",
+      "light-sheet-record-bound": "Light-sheet count",
+      "capture-record-bound": "Capture bound",
+      "conditional-area-bound": "Area-limited information",
+      "register-area-bound": "Area bound for a finite register"
     },
     more: [
-      "given-entropy-flow", "equal-record", "given-crossing", "given-capture", "given-heat",
-      "bits", "saturation", "given-slab", "bekenstein"
+      "given-entropy-flux-bounds", "entropy-to-record-count", "given-light-sheet-record-crossing", "given-fixed-area-capture", "given-capture-heat-bound",
+      "fixed-bit-density-obstruction", "horizon-bound-equality", "given-opposing-light-sheets", "bekenstein-bound"
     ] },
   { title: "AdS and holography",
     landmarks: {
-      "ads": "Anti-de Sitter space in any dimension",
-      "btz": "A rotating black hole in AdS₃",
-      "boundary-gravity": "Boundary gravity",
-      "cardy": "Cardy entropy",
-      "area-entanglement": "Entanglement and area"
+      "anti-de-sitter-metric": "Anti-de Sitter space in any dimension",
+      "rotating-btz-black-hole": "A rotating black hole in AdS₃",
+      "ads3-boundary-reconstruction": "Boundary gravity",
+      "cardy-btz-entropy": "Cardy entropy",
+      "ads-interval-entropy": "Entanglement and area"
     },
     more: [
-      "ads-scalar", "given-rt", "given-btz", "given-cardy", "hawking-page",
-      "given-ads-gravity", "boundary-stress", "central-charge", "ads-killing", "ads-vacuum-energy",
-      "ads-rigidity"
+      "ads-scalar-modes", "given-ryu-takayanagi", "given-btz-thermal-reference", "given-cardy-state-count", "hawking-page-transition",
+      "given-ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
+      "ads3-vacuum-rigidity"
     ] },
 ];

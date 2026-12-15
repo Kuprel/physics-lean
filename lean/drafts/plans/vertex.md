@@ -1,10 +1,10 @@
-# Plan: replace `given-vertex` with a specified interaction and a theorem
+# Plan: replace `given-external-leg-factorization` with a specified interaction and a theorem
 
 Key: vertex. Status: plan revised. M1 is `lean/drafts/vertex/Born.lean`. This session does not edit `map/`, `TODO.md`, or `lean/FromAxioms/`.
 
 ## 1. What the box carries now
 
-`given-vertex` (map/data-2.js, id `given-vertex`, k `as`, no `lean`, no `g`) assumes six things at once:
+`given-external-leg-factorization` (map/data-2.js, id `given-external-leg-factorization`, k `as`, no `lean`, no `g`) assumes six things at once:
 
 1. the vertex of a spinless line with a spin-1 carrier, `e (p+p')·ε`;
 2. the spin-½ vertex `e γ·ε` and the spin-2 vertex `g[ε(p,p')+ε(p',p)]`;
@@ -15,10 +15,10 @@ Key: vertex. Status: plan revised. M1 is `lean/drafts/vertex/Born.lean`. This se
 
 It has three direct users:
 
-* `soft-factor` uses it as a premise (formal.js `"given-vertex>soft-factor": premise`).
-* `qed` and `coulomb` use it as context (`given-vertex~`).
+* `soft-emission-factor` uses it as a premise (formal.js `"given-external-leg-factorization>soft-emission-factor": premise`).
+* `quantum-electrodynamics` and `one-photon-coulomb-law` use it as context (`given-external-leg-factorization~`).
 
-Through `soft-factor` the 29 checked results rest on it. They include charge, no-spin-three, equivalence, symmetry-group, maxwell, weak-einstein, gauge-principle, lorentz-force, push-pull, curvature-side boxes, planck, bekenstein, area-capacity and H. Descendants of `soft-factor` from `d` in map/data-*.js: 43 boxes, 29 of kind `pr`.
+Through `soft-emission-factor` the 29 checked results rest on it. They include charge, no-spin-three, equivalence, symmetry-group, maxwell, weak-einstein, gauge-principle, lorentz-force, push-pull, curvature-side boxes, planck, bekenstein, area-capacity and H. Descendants of `soft-emission-factor` from `d` in map/data-*.js: 43 boxes, 29 of kind `pr`.
 
 The Lean that consumes these rules takes "vertex over propagator" as a formula written into the statement. It never derives it:
 
@@ -36,7 +36,7 @@ Free-field material that is already checked and can be reused:
 
 None of these has an interaction cubic in the fields, and none has perturbation theory. `SpinStatistics.vectorSum` is the real spin-1 sum used for parity. It is not `Σ u ū` or `Σ v v̄`.
 
-## 2. The decision: what replaces `given-vertex`
+## 2. The decision: what replaces `given-external-leg-factorization`
 
 Two changes replace it. Neither is installed in this session.
 
@@ -50,14 +50,14 @@ Two changes replace it. Neither is installed in this session.
 
 **Second, a smaller assumed box `given-interaction`, "A specified interaction, read at lowest order".** It keeps only what cannot be proved in a finite model:
 
-* (a) The interaction is the stated local coupling. The collision is a contact product `λ Σ_x Π_n φ_n(x)` of distinct charged species. The carrier of spin `j` couples by `j` spatial derivatives of each charged field, with its own strength `g_n`. The coupling is chosen so that the on-shell matrix element reproduces the vertex Weinberg (1964) derived from Lorentz invariance. It is not derived here from a local derivative coupling, and it is not "the coupling the covariant derivative adds": that reading would use `gauge-principle`, which is a descendant of `soft-factor`. Gauge invariance is not assumed. The charges `g_n` are free, and charge conservation is still derived downstream.
+* (a) The interaction is the stated local coupling. The collision is a contact product `λ Σ_x Π_n φ_n(x)` of distinct charged species. The carrier of spin `j` couples by `j` spatial derivatives of each charged field, with its own strength `g_n`. The coupling is chosen so that the on-shell matrix element reproduces the vertex Weinberg (1964) derived from Lorentz invariance. It is not derived here from a local derivative coupling, and it is not "the coupling the covariant derivative adds": that reading would use `local-phase-invariance`, which is a descendant of `soft-emission-factor`. Gauge invariance is not assumed. The charges `g_n` are free, and charge conservation is still derived downstream.
 * (b) The amplitude that experiment measures is the lowest-order T-matrix element `⟨f|V|ψ⁺⟩` between free states with equal energy. This is the S-matrix reading of Lippmann-Schwinger and of Weinberg 1995 §3.5: asymptotic states are free, and `iε` is set aside because the pole denominators are kept nonzero. The second-order Dyson coefficient is not this element (see M1b).
 * (c) The carrier's polarization is spatial and across its momentum, in the given frame (radiation gauge). In Lean this is the Prop `RadiationGauge q e`, with a witness. Item 4 of §1, `q·ε = 0`, stays here. It does not become a theorem. Downstream proofs evaluate `HigherSpin.soft` and `Forces.soft1` at `e + c q`, where the time component need not vanish. That extension is not derived (see M5).
 
 So the 29 results would rest on `given-interaction`, a strictly smaller assumption, through `tree-rules`. Items 3 and 5 of §1, and the scalar parts of items 1 and 2, become theorems. Item 4 does not.
 
-* The spin-½ vertex is M7, not started here. Until it lands, the fermion lemmas in `soft-factor` and `qed` keep `given-interaction~` as context, plus `given-field~` for the spinor sums.
-* The Coulomb sign (item 6) is the corrected identity in M6. M6 does not by itself make the exchange the energy: the Coulomb-gauge Hamiltonian is a further input of `coulomb`, not of (a).
+* The spin-½ vertex is M7, not started here. Until it lands, the fermion lemmas in `soft-emission-factor` and `quantum-electrodynamics` keep `given-interaction~` as context, plus `given-free-field-modes~` for the spinor sums.
+* The Coulomb sign (item 6) is the corrected identity in M6. M6 does not by itself make the exchange the energy: the Coulomb-gauge Hamiltonian is a further input of `one-photon-coulomb-law`, not of (a).
 
 ### How this proof differs from the literature
 
@@ -65,7 +65,7 @@ The textbook route goes: Dyson series, then Wick's theorem, then Feynman propaga
 
 * `(2ω)⁻¹ [1/(P0−ω) + 1/(−P0−ω)] = 1/(P0²−ω²) = −1/(P·P+m²)`, hence the factor `-λ` in front of `Links.spinPoleTerm`.
 
-For spin ½ the same partial-fraction identity, with the minus sign on the antiparticle ordering, cancels the `γ⁰` pieces. That minus sign is the fermion ordering. M3 does not derive it, and it does not tie back to `spin-statistics`. The spin sums `Σ u ū` and `Σ v v̄` are not in the library. M7a has to fix the convention `Σ v v̄ = −N(−ω)` before the sign means the antiparticle numerator.
+For spin ½ the same partial-fraction identity, with the minus sign on the antiparticle ordering, cancels the `γ⁰` pieces. That minus sign is the fermion ordering. M3 does not derive it, and it does not tie back to `free-spin-statistics`. The spin sums `Σ u ū` and `Σ v v̄` are not in the library. M7a has to fix the convention `Σ v v̄ = −N(−ω)` before the sign means the antiparticle numerator.
 
 What this buys, inside that scope:
 
@@ -100,7 +100,7 @@ DOIs were checked against Crossref for title, authors and year.
 | `TreeVertex.RadiationGauge (q : Fin 4 → ℝ) (e : Fin 4 → ℂ) : Prop` | `e 0 = 0 ∧ q 1 * e 1 + q 2 * e 2 + q 3 * e 3 = 0`. This implies `HigherSpin.mink (Links.complexVec q) e = 0`. | Weinberg 1995 ch. 8; weinberg1964 | Real null `qRad := ![1, 0, 0, 1]` (not `HigherSpin.qUp`, which is `Fin 4 → ℂ`) and `HigherSpin.pol` = `(0, 1, I, 0)`. `Links.complexVec qRad = HigherSpin.qUp`. |
 | `TreeVertex.NoUmklapp (π : G → Fin 3 → ℝ) (k q : G) : Prop` | `π (k + q) = π k + π q ∧ π (-(k + q)) = -(π k + π q)`. Both the line and the negated line. | model condition | `N = 8`, `π k = (2 * Real.pi / N) * (ZMod.valMinAbs k : ℝ)`, representatives in `(-N/2, N/2]`. For `k = q = 1`, `valMinAbs` keeps `1+1` and `-(1+1)` unwrapped. |
 | (words only, box `given-interaction`) | the measured amplitude is `⟨f\|V\|ψ⁺⟩` at equal energy, not the raw second-order Dyson coefficient | lippmann1950; weinberg1995 §3.5 | n/a, a reading |
-| (words only, input of `coulomb`, not of `tree-rules`) | the static interaction is the Coulomb-gauge Hamiltonian `H_C`: `½ ρ G ρ` from Gauss's law, plus the transverse coupling | weinberg1995 ch. 8 | n/a, a reading. Not item (a). |
+| (words only, input of `one-photon-coulomb-law`, not of `tree-rules`) | the static interaction is the Coulomb-gauge Hamiltonian `H_C`: `½ ρ G ρ` from Gauss's law, plus the transverse coupling | weinberg1995 ch. 8 | n/a, a reading. Not item (a). |
 
 Energy conservation `E_i = E_f` and nonzero pole denominators (`Forces.minkowski (p n) q ≠ 0`) are kinematic hypotheses, not new Props. The same is done now in `QEDScattering.compton_ward`.
 
@@ -108,7 +108,7 @@ The M5 witness that meets `E_i = E_f` with the square-root dispersion: put the i
 
 ## 5. Milestones
 
-Each milestone is one Lean file under `lean/drafts/vertex/`, not under `lean/FromAxioms/`. Installing into `FromAxioms` is later, and not this session. The critical path for `soft-factor` is M1, M3, M4a, M4b, M5. M4b proves matrix elements with `MvPolynomial.coeff`, so M2 is not on the critical path. M1b and M2 are the optional Dyson/Wick route. M6 and M7 are not started here. M7 is blocked on M7a.
+Each milestone is one Lean file under `lean/drafts/vertex/`, not under `lean/FromAxioms/`. Installing into `FromAxioms` is later, and not this session. The critical path for `soft-emission-factor` is M1, M3, M4a, M4b, M5. M4b proves matrix elements with `MvPolynomial.coeff`, so M2 is not on the critical path. M1b and M2 are the optional Dyson/Wick route. M6 and M7 are not started here. M7 is blocked on M7a.
 
 ### M1 `Born.lean`: the resolvent series in a ring and in finite dimensions (3 h)
 
@@ -211,7 +211,7 @@ theorem wrong_sign_not_covariant {R} [Ring R] [Algebra ℝ R] (γ0 K : R) (P0 ω
       = (P0 + ω)⁻¹ • ((ω⁻¹ : ℝ) • K - γ0)
 ```
 
-`two_orderings_spinor` is not a derivation of the fermion sign, and M3 does not mention `spin-statistics`. The identification with `QEDScattering.electron` waits until M7a has fixed `Σ v v̄ = -N(-ω)`. Reuses `Forces.minkowski_apply`. Witness: `P0 = 2`, `ω = 1`.
+`two_orderings_spinor` is not a derivation of the fermion sign, and M3 does not mention `free-spin-statistics`. The identification with `QEDScattering.electron` waits until M7a has fixed `Σ v v̄ = -N(-ω)`. Reuses `Forces.minkowski_apply`. Witness: `P0 = 2`, `ω = 1`.
 
 ### M4a `Grid.lean`: the periodic grid and the fields (part of 10-15 h)
 
@@ -248,7 +248,7 @@ theorem mode_is_one_orbit {m : ℝ} (hm : 0 < m) (v : Fin 3 → ℝ) :
     ∃ Λ : Wigner.timeKeeping, Λ • Wigner.rest hm = Wigner.shellPoint hm v
 ```
 
-`linear_field_matrix` uses `QuantumField.fock_commutator`. That is the proof path `fock>tree-rules`. `mode_is_one_orbit` is `Wigner.shell_is_one_orbit`. That is the proof path `particle>tree-rules`.
+`linear_field_matrix` uses `QuantumField.fock_commutator`. That is the proof path `fock-creation-annihilation>tree-rules`. `mode_is_one_orbit` is `Wigner.shell_is_one_orbit`. That is the proof path `massive-particle-representation>tree-rules`.
 
 `spatialDot e (π k) = HigherSpin.mink e (Links.complexVec p)` when `e 0 = 0`. That is the numerator of `Links.spinPoleTerm` only together with `RadiationGauge`, which stays a hypothesis.
 
@@ -274,15 +274,15 @@ theorem emission_amplitude_ne_zero :
     -- in-particle at rest, mass = ω_b(π q) + |π q|, so E_i = E_f
 ```
 
-`radiation_gauge_decomp` is the lemma that splits a transverse polarization. Using it to move off radiation gauge needs `∑ s g = 0` for spin 1, which is charge conservation, a descendant of `soft-factor`. That step is not taken. For `j = 1`, `soft(e) = soft(e_rad) + c * ∑ s g` is not a theorem of this file.
+`radiation_gauge_decomp` is the lemma that splits a transverse polarization. Using it to move off radiation gauge needs `∑ s g = 0` for spin 1, which is charge conservation, a descendant of `soft-emission-factor`. That step is not taken. For `j = 1`, `soft(e) = soft(e_rad) + c * ∑ s g` is not a theorem of this file.
 
-Later text of `soft-factor`, at install: the box is derived for radiation-gauge polarizations. Values at `e + c q` are the same formula in another frame, which is the reading `polarization-shift` already assumes. Do not say `q·ε = 0` was proved.
+Later text of `soft-emission-factor`, at install: the box is derived for radiation-gauge polarizations. Values at `e + c q` are the same formula in another frame, which is the reading `polarization-shift` already assumes. Do not say `q·ε = 0` was proved.
 
 Reuses M3 `two_orderings` and `covariant_denominator`, M4b, `Links.spinPoleTerm_eq`, `Links.spin_soft_factor_from_poles`. The result is exact for every `q` allowed by `NoUmklapp` and the pole hypotheses. The soft limit is not required.
 
 ### M6 `CoulombGauge.lean`: the Coulomb identity and its sign (4 h; not started)
 
-Does not by itself finish `coulomb`, and does not discharge audit B9-2. `given-interaction` (a) is not the Coulomb-gauge Hamiltonian. Gauss's law puts `½ ρ G ρ` into `H_C`; that Hamiltonian is an input of `coulomb`. Weinberg chapter 8 is the citation, at chapter level: the Coulomb term cancels the non-covariant part of the propagator. What is left of the audit, once `H_C` is named, is "the first-order energy shift is `⟨H_C⟩`" plus "transverse exchange vanishes for a current with `J⃗ = 0`".
+Does not by itself finish `one-photon-coulomb-law`, and does not discharge audit B9-2. `given-interaction` (a) is not the Coulomb-gauge Hamiltonian. Gauss's law puts `½ ρ G ρ` into `H_C`; that Hamiltonian is an input of `one-photon-coulomb-law`. Weinberg chapter 8 is the citation, at chapter level: the Coulomb term cancels the non-covariant part of the propagator. What is left of the audit, once `H_C` is named, is "the first-order energy shift is `⟨H_C⟩`" plus "transverse exchange vanishes for a current with `J⃗ = 0`".
 
 `gauss_constraint_energy` is classical and close to the existing `static_exchange_field_energy`. It does not replace that input.
 
@@ -302,9 +302,9 @@ theorem coulomb_plus_transverse (ξ : ℝ) (k J J' : Fin 4 → ℝ)
 
 Check, and a lemma: if `k 0 = 0` and `J = ![q₁, 0, 0, 0]`, `J' = ![q₂, 0, 0, 0]`, the left side is `q₁ * q₂ / |k⃗|²`, which is `QEDScattering.static_exchange`. The transverse sum is zero. This uses `exchange_conserved`: `exchange = -Forces.kdot J' J / Forces.ksq k`.
 
-At install, `coulomb` names `H_C` in its text. Prefer a context reading from `maxwell` (Gauss's law is already upstream of `coulomb`, so no cycle) over putting `H_C` into item (a). Do not add `H_C` to the premise of `tree-rules`.
+At install, `one-photon-coulomb-law` names `H_C` in its text. Prefer a context reading from `flat-spacetime-maxwell` (Gauss's law is already upstream of `one-photon-coulomb-law`, so no cycle) over putting `H_C` into item (a). Do not add `H_C` to the premise of `tree-rules`.
 
-The B9-1 sentence in TODO is a different request: add `push-pull` to `d`, or tie `QEDScattering.static_exchange` to `Links.coulomb_weight_from_maxwell_equation` and `Links.like_charges_repel_and_masses_attract`. M6 may cite those lemmas. It is not ticked in this session.
+The B9-1 sentence in TODO is a different request: add `electric-repulsion-gravitational-attraction` to `d`, or tie `QEDScattering.static_exchange` to `Links.coulomb_weight_from_maxwell_equation` and `Links.like_charges_repel_and_masses_attract`. M6 may cite those lemmas. It is not ticked in this session.
 
 ### M7a `SpinSums.lean`: Dirac projectors (about 6 h, not started)
 
@@ -321,59 +321,59 @@ The B9-1 sentence in TODO is a different request: add `push-pull` to `d`, or tie
 
 * **Fock bookkeeping (M4b/M5).** Matrix elements of cubic operators on `MvPolynomial (Mode ι) ℂ` are the cost. Distinct species and modes occupied at most once avoid Bose factors. M4b's one `linear_field_matrix` is the only coefficient lemma M5 should call.
 * **Umklapp.** Labels add in `ZMod N`. `NoUmklapp` includes the negated line, and `π` uses `valMinAbs`. The witness stays inside `(-N/2, N/2]`.
-* **Not `lattice_fock_model`.** Dispersion is `√(π²+m²)` with a spectral derivative, not `ringK`. The box must say so. Do not depend on `free-field`: there is no proof path. An optional Klein-Gordon tie is a separate later lemma, not an arrow, unless it is actually proved and listed.
+* **Not `lattice_fock_model`.** Dispersion is `√(π²+m²)` with a spectral derivative, not `ringK`. The box must say so. Do not depend on `free-lattice-field`: there is no proof path. An optional Klein-Gordon tie is a separate later lemma, not an arrow, unless it is actually proved and listed.
 * **Radiation gauge is frame-dependent.** The derived amplitude is `M·e` for spatial transverse `e`. `polarization-shift` keeps its own reading. The new box must not claim covariance of `e`, and must not claim the value at `e + c q`.
 * **Scope.** Contact hard vertex only. Weinberg 1964 covers a general hard amplitude by pole dominance. The `g` line must say "for a contact collision".
 * **Signs.** The overall `-λ` matches `two_orderings` plus `covariant_denominator`. Overall factors of `i` are stripped, as in `QEDScattering`. Fix the scalar `extNorm` once, in M5.
 * **M1's series.** `‖V G0‖ < 1` is not a hypothesis one can drop. It is not a `tree-rules` input.
 * **Wick recursion,** if M2 is done: `termination_by us.length`.
-* **Map cycle.** `tree-rules` may depend on `fock` and `particle`. Ancestors of those, checked, contain no descendant of `soft-factor`. It must not depend on `gauge-principle` or `maxwell`. It must not depend on `free-field`.
+* **Map cycle.** `tree-rules` may depend on `fock-creation-annihilation` and `particle`. Ancestors of those, checked, contain no descendant of `soft-emission-factor`. It must not depend on `local-phase-invariance` or `flat-spacetime-maxwell`. It must not depend on `free-lattice-field`.
 
 ## 7. Later install (not this session)
 
 Do not edit the map or TODO now. Do not tick any TODO item now. Line numbers in TODO go stale; the anchors below are the text.
 
-`check.js` requires every arrow to go down (`from.r < to.r`) and, for an arrow between two checked boxes, a Lean proof path. `free-field>tree-rules` has none: M4 uses `Fock` and `fock_commutator`, not a `free-field` theorem, and the dispersion is not `ringK`. Drop `free-field` from `d`.
+`check.js` requires every arrow to go down (`from.r < to.r`) and, for an arrow between two checked boxes, a Lean proof path. `free-lattice-field>tree-rules` has none: M4 uses `Fock` and `fock_commutator`, not a `free-lattice-field` theorem, and the dispersion is not `ringK`. Drop `free-lattice-field` from `d`.
 
-**Rows.** `fock` is row 13, `free-field` row 14, `soft-factor` row 12. Dependencies must sit strictly above. Planned layout, then a geometry pass (`check.js`: boxes at least 8px apart, routes clear):
+**Rows.** `fock-creation-annihilation` is row 13, `free-lattice-field` row 14, `soft-emission-factor` row 12. Dependencies must sit strictly above. Planned layout, then a geometry pass (`check.js`: boxes at least 8px apart, routes clear):
 
-* Move `fock` from row 13 to row 12. Column `c 8.6` collides with `all-particles` at `c 8.5` on that row, so the column moves too. Row 12 is still below `exchange` (row 10) and `exclusion` (row 11).
-* Put `given-interaction` where `given-vertex` sits (row 11).
-* Put `tree-rules` at row 13, below `fock`.
-* Put `soft-factor` at row 14.
-* Increase the row of every descendant of `soft-factor` by 2, and of no other box. An arrow into a descendant from a non-descendant stays downward. An arrow between two descendants keeps its gap. Non-descendants that share a destination row (`dirac`, `schrodinger`, `free-field`, `given-cast`, `given-two-derivatives`, `range`, and the open boxes) are not shifted; the geometry pass has to separate columns.
+* Move `fock-creation-annihilation` from row 13 to row 12. Column `c 8.6` collides with `positive-energy-classification` at `c 8.5` on that row, so the column moves too. Row 12 is still below `exchange` (row 10) and `pauli-exclusion` (row 11).
+* Put `given-interaction` where `given-external-leg-factorization` sits (row 11).
+* Put `tree-rules` at row 13, below `fock-creation-annihilation`.
+* Put `soft-emission-factor` at row 14.
+* Increase the row of every descendant of `soft-emission-factor` by 2, and of no other box. An arrow into a descendant from a non-descendant stays downward. An arrow between two descendants keeps its gap. Non-descendants that share a destination row (`dirac-mass-shell`, `schrodinger-evolution`, `free-lattice-field`, `given-particle-content`, `given-two-derivative-gravity`, `range`, and the open boxes) are not shifted; the geometry pass has to separate columns.
 
 **`map/data-2.js`, when that layout is done.**
 
-* Replace `given-vertex` with `given-interaction` (k `as`). `math` and `x` hold (a), (b) and (c) only. `src`: `["weinberg1964", "lippmann1950", "weinberg1995#Section 3.5"]`. `d: []`. Item (c) is where `q·ε = 0` goes. Do not say it was proved.
+* Replace `given-external-leg-factorization` with `given-interaction` (k `as`). `math` and `x` hold (a), (b) and (c) only. `src`: `["weinberg1964", "lippmann1950", "weinberg1995#Section 3.5"]`. `d: []`. Item (c) is where `q·ε = 0` goes. Do not say it was proved.
 * Add `tree-rules` (k `pr`).
   * x: the contact interaction on Fock space; two time orders add to `1/(p²+m²)`; the local coupling reproduces the on-shell vertex `2g(e·p)^j` for a radiation-gauge `e`; the order-`λg` element is the sum of vertex over propagator. Not the norm-bounded series, and not `e + c q`.
   * lean: `Born:lippmann_schwinger`, `Born:born_two`, `Born:second_order_element`, `Born:lambda_g_coeff`, `Orderings:two_orderings`, `Orderings:covariant_denominator`, `Grid:plane_wave_sum`, `TreeVertex:linear_field_matrix`, `TreeVertex:hard_conjugate_vanishes`, `TreeVertex:mode_is_one_orbit`, `SoftFromInteraction:radiation_gauge_decomp`, `SoftFromInteraction:emission_cross`, `SoftFromInteraction:soft_from_interaction`, `SoftFromInteraction:emission_amplitude_ne_zero`. Not `Born:resolvent_series`. Not Wick unless M2 is installed.
   * src: `["dyson1949", "lippmann1950", "weinberg1964", "weinberg1995#Section 3.5 and Chapter 6", "peskin1995#Sections 4.2 to 4.4"]`. Add `wick1950` only if M2 is installed.
-  * d: `['given-interaction', 'fock', 'particle']`.
+  * d: `['given-interaction', 'fock-creation-annihilation', 'particle']`.
 * Proof paths those arrows need:
   * `given-interaction>tree-rules`: premise. An assumption has no Lean path; `check.js` classifies it as premise.
-  * `fock>tree-rules`: `TreeVertex.linear_field_matrix` uses `QuantumField.fock_commutator`.
-  * `particle>tree-rules`: `TreeVertex.mode_is_one_orbit` uses `Wigner.shell_is_one_orbit`.
-* `soft-factor`: d becomes `['tree-rules', 'particle']`. The existing path `particle>soft-factor` is `Links.soft_factor_of_particle_in_its_rest_frame` → `Wigner.shell_is_one_orbit` and stays if that theorem stays on the box. x/g: derived for radiation-gauge polarizations; `e + c q` is the reading `polarization-shift` already states. Until M7, the fermion sentence keeps `given-field~`.
+  * `fock-creation-annihilation>tree-rules`: `TreeVertex.linear_field_matrix` uses `QuantumField.fock_commutator`.
+  * `massive-particle-representation>tree-rules`: `TreeVertex.mode_is_one_orbit` uses `Wigner.shell_is_one_orbit`.
+* `soft-emission-factor`: d becomes `['tree-rules', 'particle']`. The existing path `massive-particle-representation>soft-emission-factor` is `Links.soft_factor_of_particle_in_its_rest_frame` → `Wigner.shell_is_one_orbit` and stays if that theorem stays on the box. x/g: derived for radiation-gauge polarizations; `e + c q` is the reading `polarization-shift` already states. Until M7, the fermion sentence keeps `given-free-field-modes~`.
 
 **`map/data-4.js`.**
 
-* `qed`: replace `given-vertex~` with `given-interaction~`. M7 would add `DiracTree` names and drop the sentence that the diagram rules are given. Not this session.
-* `coulomb`: name `H_C` in g, cited at Weinberg chapter 8. Context from `maxwell` is allowed (upstream). d may become `['qed', 'tree-rules', 'push-pull']` only after the B9-1 tie exists as a real proof path. Add `CoulombGauge:coulomb_plus_transverse` only when M6 is installed. Rewrite g so it no longer says the sign "is taken as given", and keep the test-function remark. Do not claim B9-2 is closed by the identity alone.
+* `quantum-electrodynamics`: replace `given-external-leg-factorization~` with `given-interaction~`. M7 would add `DiracTree` names and drop the sentence that the diagram rules are given. Not this session.
+* `one-photon-coulomb-law`: name `H_C` in g, cited at Weinberg chapter 8. Context from `flat-spacetime-maxwell` is allowed (upstream). d may become `['quantum-electrodynamics', 'tree-rules', 'electric-repulsion-gravitational-attraction']` only after the B9-1 tie exists as a real proof path. Add `CoulombGauge:coulomb_plus_transverse` only when M6 is installed. Rewrite g so it no longer says the sign "is taken as given", and keep the test-function remark. Do not claim B9-2 is closed by the identity alone.
 
-**`map/formal.js`.** Regenerated by `tools/check.js`. Replace the three `given-vertex>` keys when the boxes change. `tools/mksources.py` runs at install, not now.
+**`map/formal.js`.** Regenerated by `tools/check.js`. Replace the three `given-external-leg-factorization>` keys when the boxes change. `tools/mksources.py` runs at install, not now.
 
 **`map/sources.js`.** Add `dyson1949`, `wick1950`, `lippmann1950`, and optionally `isserlis1918`, with the DOIs in §3. `peskin1995` already uses the 2018 DOI; do not change the key.
 
 **TODO.md**, by text, still open after this session:
 
-* Table row `given-vertex` | "Derive the tree rules from a specified interaction and the Dyson series." Rewrite at install: the tree rules are the draft milestones; the Dyson coefficient is not the T element; spin ½ is M7.
-* The sentence "The tree rules remain the `given-vertex` item." inside the one-particle `lattice_fock_model` item. Point it at M7, not at a ticked box.
-* The open item that begins `` `given-vertex`. A carrier attaches to one line `` and says "The vertex is the coupling the covariant derivative adds. Derive both from the field already built." Rewrite that sentence. The vertex in this plan is the local coupling chosen to reproduce Weinberg's 1964 on-shell vertex. The covariant-derivative coupling is `gauge-principle`, and using it here would cycle. Do not tick the item just because M5 exists: the item asks for a derivation from the field already built, and the propagator half is still tied to `given-interaction` (b).
-* Audit text `` `coulomb`: add `push-pull` to d, or tie `QEDScattering.static_exchange` to `Links.coulomb_weight_from_maxwell_equation` and `Links.like_charges_repel_and_masses_attract` (audit B9-1). `` Not ticked now.
+* Table row `given-external-leg-factorization` | "Derive the tree rules from a specified interaction and the Dyson series." Rewrite at install: the tree rules are the draft milestones; the Dyson coefficient is not the T element; spin ½ is M7.
+* The sentence "The tree rules remain the `given-external-leg-factorization` item." inside the one-particle `lattice_fock_model` item. Point it at M7, not at a ticked box.
+* The open item that begins `` `given-external-leg-factorization`. A carrier attaches to one line `` and says "The vertex is the coupling the covariant derivative adds. Derive both from the field already built." Rewrite that sentence. The vertex in this plan is the local coupling chosen to reproduce Weinberg's 1964 on-shell vertex. The covariant-derivative coupling is `local-phase-invariance`, and using it here would cycle. Do not tick the item just because M5 exists: the item asks for a derivation from the field already built, and the propagator half is still tied to `given-interaction` (b).
+* Audit text `` `one-photon-coulomb-law`: add `electric-repulsion-gravitational-attraction` to d, or tie `QEDScattering.static_exchange` to `Links.coulomb_weight_from_maxwell_equation` and `Links.like_charges_repel_and_masses_attract` (audit B9-1). `` Not ticked now.
 * There is no audit-B9-2 line in the present TODO.md. Do not tick one by an old line number. If it is restored, its content is the Coulomb-gauge Hamiltonian, and M6 does not close it alone.
-* New open items, at install, not now: the `iε` reading (item b); pole dominance for a non-contact hard amplitude (Weinberg 1964); M7a spin sums; `H_C` as an input of `coulomb`.
+* New open items, at install, not now: the `iε` reading (item b); pole dominance for a non-contact hard amplitude (Weinberg 1964); M7a spin sums; `H_C` as an input of `one-photon-coulomb-law`.
 
 ## Resolved
 
@@ -385,11 +385,11 @@ Do not edit the map or TODO now. Do not tick any TODO item now. Line numbers in 
 - `NoUmklapp`: `π` uses `ZMod.valMinAbs`, and the Prop requires both `π(k+q) = π k + π q` and `π(-(k+q)) = -(π k + π q)`.
 - Witness types: `RadiationGauge` is witnessed by real `![1,0,0,1]` and `HigherSpin.pol`, not by complex `HigherSpin.qUp`. With `N = 8`, `|π q| = 2π/8`. The nonzero amplitude puts the incoming particle at rest with mass `ω_b(π q) + |π q|`, so `E_i = E_f`.
 - Critical path: M4 no longer calls M2. M4b proves coefficients with `MvPolynomial.coeff`. M2 stays off the path. The path is M1, M3, M4a, M4b, M5.
-- Map rows: not edited here. `free-field` is dropped from `d` because `free-field>tree-rules` has no proof path. Install layout: `fock` to row 12 (column must move), `tree-rules` at 13, `soft-factor` at 14, descendants of `soft-factor` down by 2. Paths: premise `given-interaction`, `fock_commutator`, `Wigner.shell_is_one_orbit`.
+- Map rows: not edited here. `free-lattice-field` is dropped from `d` because `free-lattice-field>tree-rules` has no proof path. Install layout: `fock-creation-annihilation` to row 12 (column must move), `tree-rules` at 13, `soft-emission-factor` at 14, descendants of `soft-emission-factor` down by 2. Paths: premise `given-interaction`, `fock_commutator`, `Wigner.shell_is_one_orbit`.
 - TODO lines: citations are by the item's text, not by line number. Nothing is ticked now. The "covariant derivative" sentence has to be rewritten, not merely checked off.
-- B9-2: M6 does not discharge it. `H_C` is an input of `coulomb`, from Weinberg chapter 8, not item (a). The audit reduces to `⟨H_C⟩` plus a vanishing transverse exchange at `J⃗ = 0`.
+- B9-2: M6 does not discharge it. `H_C` is an input of `one-photon-coulomb-law`, from Weinberg chapter 8, not item (a). The audit reduces to `⟨H_C⟩` plus a vanishing transverse exchange at `J⃗ = 0`.
 - M1 scope: `resolvent_series` needs `‖V G0‖ < 1` and is kept out of `tree-rules`. Fock is not given that norm. `lambda_g_cross` and `lambda_g_coeff` are the bilinearity lemmas, on a `ℂ`-algebra, not a Fock definition.
 - Estimates: M4 is split into M4a and M4b at 10-15 h, M5 is 8-12 h, and M7 waits on M7a (`Σ u ū`, `Σ v v̄`) at about 15-20 h together. M7 is not started.
 - Citations: `peskin1995` is named as the 2018 CRC reissue. Item (a) is a local coupling chosen to reproduce the 1964 on-shell vertex, not that vertex derived from a local coupling. The unverified chapter-6 remark is deleted.
 - Place of the files: milestones are under `lean/drafts/vertex/`. M1 is `Born.lean` there. `lean/FromAxioms/` is untouched.
-- Left as the second reader had them: the scalar ordering identity and the factor `-λ`; the Mathlib names and the library names listed in the old "checked and fine" note; the 43/29 count; `fock`, `free-field` and `given-field` are not descendants of `soft-factor`.
+- Left as the second reader had them: the scalar ordering identity and the factor `-λ`; the Mathlib names and the library names listed in the old "checked and fine" note; the 43/29 count; `fock-creation-annihilation`, `free-lattice-field` and `given-free-field-modes` are not descendants of `soft-emission-factor`.

@@ -32,6 +32,15 @@
       else e.setAttribute(k, attrs[k]);
     }
     (kids || []).forEach(c => c != null && e.append(c));
+    // HTML map links in the subject lists, axiom key and alternative tables.
+    // SVG marks supply their own titles, counts and dependency information.
+    if (tag === 'a' && attrs.href?.startsWith('../#')) {
+      const id = attrs.href.slice(4), boxes = window.STATUS_CTX?.model.byId;
+      if (boxes && Object.hasOwn(boxes, id)) {
+        e.setAttribute('aria-description', 'Map ID ' + id);
+        hover(e, () => mapTitle(boxes[id].t, id));
+      }
+    }
     return e;
   }
   function svg(tag, attrs, kids) {
@@ -89,6 +98,11 @@
     node.addEventListener('blur', e => { tip.hide(); onLeave && onLeave(e); });
   }
   const tipRow = (k, v, cat) => `<div class="row"><span class="k">${cat ? `<i class="sw" style="background:${color(cat)}"></i>` : ''}${esc(k)}</span><span>${esc(v)}</span></div>`;
+
+  function mapTitle(title, ...ids) {
+    const label = ids.length > 1 ? 'Link ID' : 'Map ID';
+    return '<b>' + esc(title) + '</b><div class="map-id">' + label + ' <code>' + esc(ids.join('>')) + '</code></div>';
+  }
 
   /* A legend: items { label, cat?, color?, shape?: box|dashed|dotted|dot|ring|line, count? }. */
   function legend(items) {
@@ -230,7 +244,7 @@
   }
   const scale = (d0, d1, r0, r1) => v => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0);
 
-  window.StatusKit = { NS, css, CATS, boxCat, debtCat, color, wash, el, svg, esc, tip, hover, tipRow, legend,
+  window.StatusKit = { NS, css, CATS, boxCat, debtCat, color, wash, el, svg, esc, tip, hover, tipRow, mapTitle, legend,
     rampLegend, ramp, RAMP, table, rove, measure, wrap, clip, mapLink, fmtDate, fmtDay, plural, ticks, scale };
   const sections = [];
   window.StatusPage = { add(s) { sections.push(s); }, sections };

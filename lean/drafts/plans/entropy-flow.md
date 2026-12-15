@@ -1,4 +1,4 @@
-# Plan: `given-entropy-flow` (two conditions on an entropy current), in part
+# Plan: `given-entropy-flux-bounds` (two conditions on an entropy current), in part
 
 Revised after a skeptic's review. The points adopted are folded into the text below. The points not adopted
 are listed, with reasons, in the last section.
@@ -8,28 +8,28 @@ are listed, with reasons, in the last section.
 * Box: `map/data-4.js:84`, `k: 'as'`, `d: []`. It cites strominger2004 (Sec. 5.1, conditions i and ii),
   bousso2003b (Sec. III A) and flanagan2000 (Eqs. 1.10, 1.11). Its Lean refs are
   `LightSheets:Beam.Conditions` and `Bekenstein:model_slab`.
-* Its only direct user is `entropy-bound` (`data-4.js:97`). Through that box, `sheet-count`, `bekenstein`,
+* Its only direct user is `light-sheet-entropy-bound` (`data-4.js:97`). Through that box, `light-sheet-record-bound`, `bekenstein-bound`,
   `holographic-theory` and the boxes after them depend on it. That makes 7 results.
 * The Lean code (`lean/FromAxioms/LightSheets.lean`, namespace `FromAxioms.LightSheets`):
   `Beam.Evolution` has the fields `flow : ContinuousOn B.s (Icc 0 L)`, `rate : ∀ x ∈ Ioo 0 L, HasDerivAt B.s (B.ds x) x`
   and `gradient : ∀ x ∈ Ioo 0 L, B.ds x ≤ 2 * π / ℏ * B.energy x` (BFM 3.5), besides the geometric fields
-  `length`, `riemann`, `einstein` (`∃ f, contraction (B.R x) - (8πG) • B.T x = f • eta`), `deviation`, `regular`,
+  `length`, `riemann`, `einstein-equation-from-action` (`∃ f, contraction (B.R x) - (8πG) • B.T x = f • eta`), `deviation`, `regular`,
   `twistFree`. `Beam.Conditions` adds `initial : B.s 0 ≤ -expansion B.J B.V 0 / (4 * (G * ℏ))`
   (Strominger and Thompson, condition ii). `Evolution.of_empty_cut` covers `s 0 = 0` (BFM 3.6).
   `Conditions.before_cut`, `Conditions.bound` and `light_sheet_bound` give the generalized bound.
   `Bekenstein.modelBeam` is a witness with `s 0 = 0` (`model_conditions`, `model_entropy_pos`, `model_slab`),
   built from a curvature tensor whose tidal matrix is the identity.
 * TODO (HEAD, `git show HEAD:TODO.md`). Items are named by their text; the line numbers are those of HEAD.
-  * "Light sheets and the gravity argument" (lines 375 to 377): "`given-entropy-flow`. Give a matter model with a
+  * "Light sheets and the gravity argument" (lines 375 to 377): "`given-entropy-flux-bounds`. Give a matter model with a
     differentiable flux and derive `s' ≤ (2π/ℏ) T(k,k)` on each generator. Show when the starting inequality holds
     for cuts with nonzero flux. The empty cut is checked."
-  * Priority list item 7 (line 129): "`given-entropy-flow` (7), in part. Prove the two conditions for a gas or
+  * Priority list item 7 (line 129): "`given-entropy-flux-bounds` (7), in part. Prove the two conditions for a gas or
     fluid in local equilibrium (Flanagan, Marolf and Wald 2000; Bousso, Flanagan and Marolf 2003)."
-  * Audit B11-2 (lines 761 to 764): "`given-entropy-flow`, `given-slab`, `given-crossing`: no witness exists for
+  * Audit B11-2 (lines 761 to 764): "`given-entropy-flux-bounds`, `given-opposing-light-sheets`, `given-light-sheet-record-crossing`: no witness exists for
     `LightSheets.Beam.Conditions`, `Bekenstein.Slab` or `AreaCapacity.Crossing` with positive entropy." The
     `Beam.Conditions` and `Bekenstein.Slab` parts are already met by `Bekenstein.model_slab` (with
     `model_conditions`, `model_entropy_pos`). Only the `Crossing` part is open, and it is outside this plan.
-  * H section, open item **Light sheets** (line 848): "Derive the entropy gradient in `given-entropy-flow`. ..."
+  * H section, open item **Light sheets** (line 848): "Derive the entropy gradient in `given-entropy-flux-bounds`. ..."
 
 What this plan proves: the matter model is a perfect fluid in local equilibrium on each generator. Both
 FMW conditions and the BFM gradient condition follow from named fluid inputs. There is a witness fluid
@@ -481,7 +481,7 @@ at fixed `t`.
 
 ## 6. Map and TODO changes when done
 
-**`given-entropy-flow`** (`data-4.js:84`): keep `k: 'as'` (the thermal scale is still assumed). New `x`, roughly:
+**`given-entropy-flux-bounds`** (`data-4.js:84`): keep `k: 'as'` (the thermal scale is still assumed). New `x`, roughly:
 "For a perfect fluid in local equilibrium the flux is σω and the null energy is at least Tω times it, so the
 gradient condition follows from one input: the redshifted entropy density rises by at most 2π times itself
 per thermal length ℏ/T (FMW's 'gradient small compared with T²', with the Doppler term). FMW's two pointwise
@@ -494,23 +494,23 @@ Add `lean` (keys as `leanindex.py` makes them, `Module:name` without the `FromAx
 `'FluidFlux:gradient_of_scale'`, `'FluidFlux:fmw_square'`, `'FluidFlux:fmw_slope'`, `'FluidFlux:radiation_scale'`,
 `'FluidBeam:fluid_conditions'`, `'InitialCut:initial_iff'`, `'InitialCut:Evolution.bound_with_inflow'`,
 `'InitialCut:guedens'`. Keep `'LightSheets:Beam.Conditions'` and `'Bekenstein:model_slab'`.
-**`entropy-bound`**: no change from M1 to M3. After M4, either add `'LocalBousso:Local.original'` and
+**`light-sheet-entropy-bound`**: no change from M1 to M3. After M4, either add `'LocalBousso:Local.original'` and
 `'LocalBousso:local_light_sheet_bound'` with `"flanagan2000#Sec. II D"`, or add a new `pr` box
-`local-bousso` ("Bousso's bound from pointwise conditions") with `d: ['screen', 'focusing', 'einstein', 'given-entropy-flow']`.
+`local-bousso` ("Bousso's bound from pointwise conditions") with `d: ['null-screen-ricci-trace', 'null-geodesic-focusing', 'einstein-equation-from-action', 'given-entropy-flux-bounds']`.
 Regenerate `map/tools/decls.json` and the Lean section as the project's tools do, and check that every new ref resolves.
 
 **TODO.md** (items named by text; HEAD line numbers in parentheses):
-* "Light sheets and the gravity argument", item "`given-entropy-flow`. Give a matter model ..." (375 to 377):
-  replace with the residual: "`given-entropy-flow`. For a fluid the conditions reduce to `FluidFlux.ThermalScale`
+* "Light sheets and the gravity argument", item "`given-entropy-flux-bounds`. Give a matter model ..." (375 to 377):
+  replace with the residual: "`given-entropy-flux-bounds`. For a fluid the conditions reduce to `FluidFlux.ThermalScale`
   and `Equilibrium`. Derive the thermal scale from kinetic theory or a thermal state, and relate `ω'` to the
   fluid's acceleration, shear and expansion."
-* Priority item 7, "`given-entropy-flow` (7), in part" (129): say the fluid case is proved up to the thermal-scale
+* Priority item 7, "`given-entropy-flux-bounds` (7), in part" (129): say the fluid case is proved up to the thermal-scale
   input, and the starting inequality is characterized (`InitialCut.initial_iff`).
-* Audit B11-2, "`given-entropy-flow`, `given-slab`, `given-crossing`: no witness exists ..." (761 to 764): the
+* Audit B11-2, "`given-entropy-flux-bounds`, `given-opposing-light-sheets`, `given-light-sheet-record-crossing`: no witness exists ..." (761 to 764): the
   `Beam.Conditions` and `Bekenstein.Slab` parts are already met by `Bekenstein.model_slab`; `FluidBeam.fluid_conditions`
-  adds a witness with nonzero initial flux. Reduce the item to `given-crossing` (`AreaCapacity.Crossing`) only.
-* H section, **Light sheets** (848): "Derive the entropy gradient in `given-entropy-flow`" becomes "derive the
-  thermal scale in `given-entropy-flow`".
+  adds a witness with nonzero initial flux. Reduce the item to `given-light-sheet-record-crossing` (`AreaCapacity.Crossing`) only.
+* H section, **Light sheets** (848): "Derive the entropy gradient in `given-entropy-flux-bounds`" becomes "derive the
+  thermal scale in `given-entropy-flux-bounds`".
 * Add an item for BFM's sliver step (a smooth ramp under a gradient condition with slack, see the risks), and
   M4 as its own item if it is deferred. Save this plan in `lean/drafts/plans/entropy-flow.md`, list it in TODO,
   and drop fixed items rather than keeping a fixed list.

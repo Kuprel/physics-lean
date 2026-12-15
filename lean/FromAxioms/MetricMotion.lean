@@ -1,7 +1,7 @@
 import FromAxioms.RayScreens
 
 /-!
-# Free motion for the metric action (given-rays)
+# Free motion for the metric action (given-light-sheet-regularity)
 
 Use the quadratic affine-parameter action for both massive and massless
 motion. The physical input is stationarity under fixed-endpoint variations.

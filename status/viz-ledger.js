@@ -73,7 +73,9 @@
     const state = filters(el, ctx, allGroups);
     const name = id => m.byId[id].n || id;
     const shortName = d => d.edge ? name(d.edge.from) + ' → ' + name(d.edge.to) : name(d.id);
-    const matches = d => [d.label, shortName(d), d.key, d.sub].join(' ').toLowerCase().includes(state.query);
+    const queryId = window.MapIds.searchLink(state.query);
+    const matches = d => [d.label, shortName(d), d.key, d.sub].join(' ').toLowerCase().includes(state.query) ||
+      (d.edge ? d.edge.key : d.id) === queryId || d.edge?.from === queryId || d.edge?.to === queryId;
     const groups = allGroups.filter(g => !state.type || g.type === state.type)
       .map(g => ({ ...g, cols: g.cols.filter(matches) })).filter(g => g.cols.length);
     const cols = groups.flatMap(g => g.cols);
@@ -188,8 +190,11 @@
     });
 
     function note(d) { return KIND_NOTE[d.sub || d.type] || KIND_NOTE.unknown; }
+    function columnTitle(d) {
+      return d.edge ? K.mapTitle(d.label, d.edge.from, d.edge.to) : K.mapTitle(d.label, d.id);
+    }
     function debtTip(d) {
-      return '<b>' + K.esc(d.label) + '</b><div class="k" style="margin:.2rem 0 .35rem">' + K.esc(note(d)) +
+      return columnTitle(d) + '<div class="k" style="margin:.2rem 0 .35rem">' + K.esc(note(d)) +
         '</div>' + K.tipRow('Rows requiring this', count(d), K.debtCat(d.type)) +
         (d.blocks ? K.tipRow('Lean results requiring this', d.blocks.length) : '') +
         (d.frees?.length ? K.tipRow('Results settling it alone would free', d.frees.length) : '');
@@ -273,7 +278,7 @@
     });
     function rowTip(r) {
       const by = {}; r.marks.forEach(d => { by[d.type] = (by[d.type] || 0) + 1; });
-      return `<b>${K.esc(r.n.t)}</b><div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
+      return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
           : r.done ? (r.some.length
@@ -320,10 +325,9 @@
     }
     function cellTip(i, j) {
       const r = rows[j], d = cols[i], on = r.set.has(i);
-      const name = d.label;
       const how = on ? 'rests on' : r.someSet.has(i) ? 'rests on, on some routes only,' : 'does not rest on';
-      return `<b>${K.esc(r.n.t)}</b><div class="k" style="margin:.2rem 0 .35rem">${how}</div>` +
-        `<b>${K.esc(name)}</b><div class="k" style="margin:.2rem 0 .35rem">${K.esc(note(d))}</div>` +
+      return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${how}</div>` +
+        columnTitle(d) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(note(d))}</div>` +
         K.tipRow('Type', typeLabel[d.type], K.debtCat(d.type)) +
         K.tipRow('Required columns for this row', r.marks.length) +
         K.tipRow('Rows requiring this', count(d));

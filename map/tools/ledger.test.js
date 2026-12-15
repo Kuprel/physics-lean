@@ -12,12 +12,12 @@ test('every unproven map link has one column and a cell at its destination', () 
   const { columns, rows } = m.ledger();
   const keys = new Set(columns.map(d => d.key));
   const ids = id => new Set(m.info[id].debts.map(d => d.id));
-  const sheets = ids('sheet-count'), capture = ids('area-capacity');
-  assert.deepEqual(ids('H'), new Set([...sheets].filter(id => capture.has(id))));
-  assert.deepEqual(new Set(m.info.H.someRoutes.map(d => d.id)),
-    new Set([...sheets, ...capture].filter(id => !ids('H').has(id))));
-  assert.ok(sheets.has('given-crossing') && !capture.has('given-crossing'));
-  assert.ok(['given-capture', 'given-heat'].every(id => capture.has(id) && !sheets.has(id)));
+  const sheets = ids('light-sheet-record-bound'), capture = ids('capture-record-bound');
+  assert.deepEqual(ids('conditional-area-bound'), new Set([...sheets].filter(id => capture.has(id))));
+  assert.deepEqual(new Set(m.info['conditional-area-bound'].someRoutes.map(d => d.id)),
+    new Set([...sheets, ...capture].filter(id => !ids('conditional-area-bound').has(id))));
+  assert.ok(sheets.has('given-light-sheet-record-crossing') && !capture.has('given-light-sheet-record-crossing'));
+  assert.ok(['given-fixed-area-capture', 'given-capture-heat-bound'].every(id => capture.has(id) && !sheets.has(id)));
   assert.ok(m.unproven.every(e => m.byId[e.from].k !== 'op' && m.byId[e.to].k !== 'op'));
   assert.ok(rows.every(r => r.n.k !== 'op'));
   assert.equal(keys.size, columns.length);

@@ -1,4 +1,4 @@
-# Plan: close `given-linear` by Zeeman's theorem, with a shorter proof
+# Plan: close `affine-lorentz-transformations` by Zeeman's theorem, with a shorter proof
 
 ## Route
 
@@ -305,7 +305,7 @@ imports are unchanged, since `FromAxioms.Relativity` comes in through `SignalFra
 
 ## Map after installation
 
-`given-linear` becomes a proved box citing `Causality:poincare_of_relativity`,
+`affine-lorentz-transformations` becomes a proved box citing `Causality:poincare_of_relativity`,
 `CausalAffine:affine_of_causal`, `CausalLorentz:zeeman`, `CausalLorentz:poincare_of_causal`.
 Its g line names exactly what is still assumed: changes of frame are one-to-one maps of all
 events onto all events and their inverses are changes of frame (S1); "q can be reached from p
@@ -319,7 +319,7 @@ name clock-rate reciprocity next to S1 and S2, never "from S1 and S2" alone.
 `frames` can cite `CausalFrames:frames_of_relativity` or
 `CausalFrames:boostFrames_relativity` (not `poincare_of_relativity`, which uses clock-rate
 reciprocity). Its g line: isotropy, reciprocity and closure are derived for the boosts along
-one direction of a group that meets S1 and S2 (`Causal c`, read as for `given-linear`, with
+one direction of a group that meets S1 and S2 (`Causal c`, read as for `affine-lorentz-transformations`, with
 every speed below c possible in every direction, but without clock-rate reciprocity) when
 space has at least two dimensions, given that a boost keeps every
 place coordinate orthogonal to its direction (lengths across the motion are unchanged; this
@@ -327,7 +327,7 @@ fixes the unit in place of clock-rate reciprocity), that it keeps the direction 
 that the group has a boost along x at some nonzero velocity, and (for `frames_of_relativity`)
 that the family has a frame at every velocity at which the group has a boost along x (`hall`;
 `boostFrames_relativity` has it built in).
-`top-speed` can cite `CausalFrames:boost_along_eq` and no longer needs the argument in words
+`invariant-speed` can cite `CausalFrames:boost_along_eq` and no longer needs the argument in words
 that S2 excludes K = 0.
 
 ## Sources (checked on Crossref or arXiv)

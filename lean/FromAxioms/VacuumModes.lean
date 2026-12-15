@@ -1,7 +1,7 @@
 import FromAxioms.Unruh
 
 /-!
-# Massless positive-frequency modes and the accelerated strip (given-horizon-fields)
+# Massless positive-frequency modes and the accelerated strip (given-horizon-thermometry)
 
 Units c = 1. Choose the free massless scalar shell in 3+1 dimensions.
 Use p = (ω + k₁)/2 and q = (ω - k₁)/2. After the azimuth is integrated

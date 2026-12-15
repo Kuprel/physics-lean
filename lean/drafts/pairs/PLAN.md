@@ -1,6 +1,6 @@
 # Plan: the pair step (one qubit to two qubits)
 
-TODO.md, "Quantum theory and dynamics", item `quantum-theory`, first half: the
+TODO.md, "Quantum theory and dynamics", item `finite-quantum-reconstruction`, first half: the
 Hardy and Masanes-Mueller reconstruction for two bits. Source read: the local
 copy of arXiv:1004.1483 (Masanes and Mueller, New J. Phys. 13 (2011) 063001)
 in `scratchpad/dl_1004_1483/paper.txt` (same text as `scratchpad/mm2011.txt`),

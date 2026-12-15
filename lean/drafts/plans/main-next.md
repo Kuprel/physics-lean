@@ -177,8 +177,8 @@ Compactness of SO(3) follows from closedness and bounds on each entry.
 
 ### Map and TODO after step 1
 
-The map links B1 and B3 in `three`, B2 in `link-needs-three`, and B4 in
-`quantum-model`. The qubit and two-qubit boxes list the corresponding
+The map links B1 and B3 in `three`, B2 in `interacting-bit-dimension-bound`, and B4 in
+`qubit-model-witness`. The qubit and two-qubit boxes list the corresponding
 assembled theorems. B5-2 stays open until the remaining face and
 uniqueness conditions are proved.
 
@@ -436,15 +436,15 @@ unitary conjugation to reduce every antiunitary to the transpose.
   `SwapAndCnot` is now proved (`SwapCnot.swapAndCnot_of_extension`).
 * New boxes in data-1.js, Step 4:
   * `swap-cnot` (k 'pr'): "A3 gives a classical swap and CNOT", src `masanes2011#Lemma 7`,
-    d ['link-needs-three', 'A3', 'A4'], lean `SwapCnot:*`.
+    d ['interacting-bit-dimension-bound', 'A3', 'A4'], lean `SwapCnot:*`.
   * `state-automorphisms` (k 'pr'): "Reversible changes are unitary or antiunitary", src
     `bargmann1964`, `kadison1965` (add both to sources.js with the DOIs above),
     lean `StateAutomorphisms:*`, `KadisonWigner:*`.
-  * `pair-group` (k 'pr'): "The reversible changes of two qubits are PU(4)", src
+  * `two-qubit-reversible-group` (k 'pr'): "The reversible changes of two qubits are PU(4)", src
     `masanes2011#Theorem 6`, d ['two-qubits' (pair-step box), 'swap-cnot',
     'state-automorphisms', 'A3'].
 * Box `A3` lists extension and restriction as additional inputs from MM.
-  State the one-factor mirror choice in `two-qubits` and `pair-group`.
+  State the one-factor mirror choice in `two-qubits` and `two-qubit-reversible-group`.
 
 ## Step 3. Arbitrary finite capacity
 
@@ -602,7 +602,7 @@ charts, coordinate subspaces and block unitaries.
 
 ### Map and TODO after step 3
 
-* Keep `quantum-theory` cited until the model-level assembly is proved.
+* Keep `finite-quantum-reconstruction` cited until the model-level assembly is proved.
   A conditional Hermitian result gets a separate box. Preserve `muller2021`
   and list every remaining input and the mirror qualification. Target links:
   `QuantumTheory:quantum_theory_from_axioms`, `QuantumTheory:quantum_theory_meets_axioms`,
@@ -610,7 +610,7 @@ charts, coordinate subspaces and block unitaries.
   `ManyQubitGroup:unitary_of_two_qubit`. Rewrite x to drop "Its proof is long and is not
   formalized here" only after N6b. Keep the source for exact gate synthesis.
 
-* Box `schrodinger`, g: "from the cited quantum theory for N levels, and that join is made
+* Box `schrodinger-evolution`, g: "from the cited quantum theory for N levels, and that join is made
   in words" becomes the checked theorem.
 * Move N1 through N6b to Checked proofs when the reconstruction includes the
   allowed measurements and their probabilities. Update the essay sentences
@@ -640,7 +640,7 @@ proof obligation of this approach.
 
 State N4's hpair separately until derived from PairLocality and D3. Identify
 group elements by their action on the Hermitian span, since their extensions
-to arbitrary complex matrices need not be unique. Keep `given-turns` cited.
+to arbitrary complex matrices need not be unique. Keep `transitive-sphere-actions` cited.
 
 ## Risks
 

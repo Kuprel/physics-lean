@@ -34,19 +34,19 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Quantum theory', 1.5, 5, 2.45, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
-    ['Space and time', 14.5, 3, 2.55, ['S1', 'S4', 'mass-shell']],
-    ['Gravity and horizons', 13, 5, 3.35, ['top-speed', 'curvature', 'jacobson']],
-    ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'frame-independence', 'all-particles']],
-    ['Measurement', 0.20, 9, 1.62, ['projective-measurement', 'same-odds', 'tsirelson-bound', 'bell', 'noisy-chsh', 'universal']],
-    ['Quantum fields', 8.1, 9, 2.25, ['joint-momentum', 'energy-cone', 'exchange', 'given-field', 'fock', 'free-field', 'lattice-dynamics', 'one-particle', 'klein-gordon', 'dirac-packets', 'wave-equation', 'range']],
-    ['Entropy and heat', 10.65, 9, 2.6, ['locc', 'obeys-axioms', 'purification', 'gibbs', 'boson-mode', 'equal-record', 'strong-subadditivity']],
-    ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'ads-vacuum-energy', 'ads-rigidity']],
-    ['Forces', 1.25, 13, 1.4, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
-    ['QED and atoms', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'hydrogen', 'electron-shells']],
-    ['Black holes', 11.6, 16, 2.5, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
-    ['Actions and scales', 6, 21, 3.25, ['action-completion', 'maxwell-action', 'planck-units', 'massive-response', 'planck']],
-    ['Matter and charge', 1.8, 21, 3.1, ['anomaly-traces', 'weak-charges', 'colour-singlet', 'yukawa', 'higgs-potential']]
+    ['Quantum theory', 1.5, 5, 2.45, ['a1-finiteness', 'a5-all-measurements', 'shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
+    ['Space and time', 14.5, 3, 2.55, ['s1-relativity', 's4-gravity', 'mass-shell']],
+    ['Gravity and horizons', 13, 5, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
+    ['Particles', 5.5, 8, 1.65, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
+    ['Measurement', 0.20, 9, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
+    ['Quantum fields', 8.1, 9, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'given-free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
+    ['Entropy and heat', 10.65, 9, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
+    ['Anti-de Sitter space', 15.5, 8, 2.95, ['anti-de-sitter-metric', 'given-ryu-takayanagi', 'given-ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
+    ['Forces', 1.25, 13, 1.4, ['soft-emission-factor', 'given-particle-content', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
+    ['QED and atoms', 4.5, 17, 2.35, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
+    ['Black holes', 11.6, 16, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'given-light-sheet-record-crossing', 'conditional-area-bound']],
+    ['Actions and scales', 6, 21, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
+    ['Matter and charge', 1.8, 21, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
   function headings(P) {
     const groups = new Map();
@@ -222,7 +222,7 @@
     shortcuts(nodes, inc);
     ports(inc, P, 'from', 'tx');
     ports(out, P, 'to', 'sx');
-    for (const e of out.setting || []) e.sx = e.tx;
+    for (const e of out['experimental-setting'] || []) e.sx = e.tx;
     lanes(edges, P);
     // Sort again by the actual lanes to avoid crossings just outside a box.
     ports(inc, P, 'from', 'tx');

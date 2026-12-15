@@ -1,4 +1,4 @@
-# Plan `horizon-fields`: prove the three facts of `given-horizon-fields`
+# Plan `horizon-fields`: prove the three facts of `given-horizon-thermometry`
 
 Key: horizon-fields. Status: plan only, revised after one skeptic's review. Nothing under
 /Users/kuprel/quantum was edited and no Lean was compiled. TODO references are to the committed TODO at
@@ -6,7 +6,7 @@ HEAD f8c6233 ("Finish the six partly fixed audit findings ..."), which moved whi
 
 ## 1. What the box carries now
 
-`given-horizon-fields` (map/data-3.js:95, k 'as', c 12.0, r 11, src kubo1957, haag1967, birrell1982,
+`given-horizon-thermometry` (map/data-3.js:95, k 'as', c 12.0, r 11, src kubo1957, haag1967, birrell1982,
 lean `Unruh:inertial`, `Unruh:kmsTemperature`, d []) assumes three facts, which are also listed in the
 docstring of Unruh.lean ("What is taken as given"):
 
@@ -16,7 +16,7 @@ docstring of Unruh.lean ("What is taken as given"):
 2. KMS: a two-point function that is even and repeats in imaginary time with period `P` belongs to a
    state at temperature `ħ/(k_B P)`. In Lean this is the definition `Unruh.kmsTemperature` and the docstring of
    `Unruh.thermal` ("the two-point function of a massless field at rest in a heat bath").
-   The `kms` box adds a caveat: `Thermal.unruh_kms_relation` reads `s ↦ -s` as the swap of the two
+   The `kms-boundary-condition` box adds a caveat: `Thermal.unruh_kms_relation` reads `s ↦ -s` as the swap of the two
    insertions, "that reading is not proved here" (also in the docstrings of `unruh_kms_relation` and
    `unruh_kms_period`, Thermal.lean:283-287 and 478-482).
 3. The counting rule: an observer counts `β²` quanta in a mode with `α² - β² = 1`, with `α`, `β` the sizes
@@ -24,13 +24,13 @@ docstring of Unruh.lean ("What is taken as given"):
    the principal branch)". `Unruh.planck_from_bogoliubov`, `planck_from_modes`, `unruh_mode_ratio`,
    `planck_at_unruh_from_modes`, `Thermal.mode_at_unruh(_from_modes)` and the untracked `ModeCount` use it.
 
-Users. Only arrow out: `given-horizon-fields>warm-horizons` (premise). Recomputed from `d` in map/data-*.js
-(merging patches by id): the 10 checked descendants are `warm-horizons`, `kms`, `boson-mode`, `jacobson`,
-`black-hole-temperature`, `quarter-area`, `area-capacity`, `H`, `saturation`, `bits` (plus open boxes
-`planck-scale-physics`, `information-paradox`, `our-universe`, `theory-of-everything`). `cardy`,
-`given-cardy` and `hawking-page` do not rest on it on the map.
+Users. Only arrow out: `given-horizon-thermometry>horizon-temperature` (premise). Recomputed from `d` in map/data-*.js
+(merging patches by id): the 10 checked descendants are `horizon-temperature`, `kms-boundary-condition`, `thermal-boson-occupation`, `jacobson-einstein-equation`,
+`hawking-temperature`, `black-hole-area-entropy`, `capture-record-bound`, `H`, `horizon-bound-equality`, `bits` (plus open boxes
+`planck-scale-physics`, `information-paradox`, `our-universe`, `theory-of-everything`). `cardy-btz-entropy`,
+`given-cardy-state-count` and `hawking-page-transition` do not rest on it on the map.
 
-`given-horizon-state` (the black hole's state is the one empty to a falling observer) is a separate box and
+`given-stationary-horizon-correlator` (the black hole's state is the one empty to a falling observer) is a separate box and
 stays as it is; this plan is about flat space and the accelerated observer.
 
 ## 2. What exists and is reused
@@ -43,7 +43,7 @@ stays as it is; this plan is about flat space and the accelerated observer.
   (`-(a(t - x/c))/c = e^{-aτ/c}`, so `U = t - x/c < 0` on the observer's worldline), `rindler_mode_eq_cpow`,
   `unruh_mode_ratio`, `planck_at_unruh_from_modes`, `unruh_modes_normalizable`.
 * Horizon.lean: `obsX c a τ = (c²/a) cosh(aτ/c)`, `obsT c a τ = (c/a) sinh(aτ/c)`.
-* Thermal.lean: `gibbs`, `partition`, `density`, `density_state`, `evolve`
+* Thermal.lean: `gibbs-entropy-maximum`, `partition`, `density`, `density_state`, `evolve`
   (`evolve E ℏ z X = e^{i(E_i - E_j) z/ℏ} X_ij`), `kms_boundary` (its proof uses `density_state`),
   `modeWeight x n = (1 - e^{-x}) e^{-nx}`, `mode_sums`, `modeWeight_eq_gibbs_limit`, `modeMean_eq_gibbs_limit`,
   `unruh_kms_relation`, `unruh_kms_period`.
@@ -133,7 +133,7 @@ theorems: `thermalSwapped β s r = thermalTwoPoint β (-s) r` (at `r = 0` the in
 general `r` one term is flipped by `k₁ ↦ -k₁`), and `thermalTwoPoint β (s - iβ) r = thermalTwoPoint β (-s) r`
 (pointwise from (b), since `n` is Planck's number in every mode). Together: the KMS relation with the order
 swapped, for `0 < Im s < β`. With `vacuum_on_worldline_is_bath` at `s - iβ` (which lies in the strip), the
-worldline function shifted back by `iβ` is the swapped correlator of that bath. This settles the `kms` box's
+worldline function shifted back by `iβ` is the swapped correlator of that bath. This settles the `kms-boundary-condition` box's
 caveat for the bath, and, through the equality of functions, for `Thermal.unruh_kms_relation`.
 
 **Fact 3: positive frequency fixes the side, and the observer's mode is in a Gibbs state.** Unruh's argument
@@ -190,7 +190,7 @@ derived from positive frequency.
   "Thermal States and Modular Automorphisms", pp. 199-270, doi:10.1007/978-3-642-61458-3_5. New key `haag1996`.
 * N. D. Birrell, P. C. W. Davies, Quantum Fields in Curved Space, CUP (1982), doi:10.1017/CBO9780511622632.
   Already `birrell1982`. Mode expansion of the free field and the massless Wightman function.
-* R. Kubo (1957) and P. C. Martin, J. Schwinger (1959) stay on the `kms` box as they are.
+* R. Kubo (1957) and P. C. Martin, J. Schwinger (1959) stay on the `kms-boundary-condition` box as they are.
 
 I did not verify equation numbers in Birrell and Davies or section numbers inside Haag's Chapter V, so the
 plan cites only the chapter. The finite-dimensional uniqueness proof in M2 is our own short argument through
@@ -278,7 +278,7 @@ noncomputable def fieldOp {M : Type*} [Fintype M] (u : M → ℂ) : Module.End �
   ∑ k, (u k • QuantumField.fockLower k + (starRingEnd ℂ (u k)) • QuantumField.fockRaise k)
 theorem fock_two_point {M : Type*} [Fintype M] [DecidableEq M] (u v : M → ℂ) :
     MvPolynomial.constantCoeff ((fieldOp u * fieldOp v) 1) = ∑ k, u k * starRingEnd ℂ (v k)
-  -- written through QuantumField.fock_commutator and fockLower_one (the map arrow fock>vacuum-two-point
+  -- written through QuantumField.fock_commutator and fockLower_one (the map arrow fock-creation-annihilation>vacuum-two-point
   -- needs this call path)
 ```
 Witnesses: `modeIntegral_eq` at `z = 1`; `modeIntegral_on_worldline` at `a = 1, τ = 1, τ' = 0`;
@@ -429,7 +429,7 @@ theorem reduced_mean (α β : ℝ) (hβ : 0 < β) (hlt : β < α) (hn : α ^ 2 -
 
 /-- `α² - β² = 1` is exactly the oscillator commutator. Converse of `ModeCount.canonical`; the computation
 `[b, b†] = (α² - β²) • 1` holds for all `i j`, including `i = j`. Proof through `ModeCount.canonical` and
-`QuantumField.fock_commutator` (the map arrow fock>unruh-modes needs this call path). -/
+`QuantumField.fock_commutator` (the map arrow fock-creation-annihilation>unruh-modes needs this call path). -/
 theorem canonical_iff {M : Type*} [DecidableEq M] (i j : M) (α β : ℝ) :
     ModeCount.lower i j α β * ModeCount.raise i j α β - ModeCount.raise i j α β * ModeCount.lower i j α β = 1
       ↔ α ^ 2 - β ^ 2 = 1
@@ -519,7 +519,7 @@ theorem fact_two (a : ℝ) (ha : 0 < a) (s : ℂ) (h1 : 0 < s.im) (h2 : s.im < 2
     Unruh.vacuumOnWorldline 1 a (s - ((2 * π / a : ℝ) : ℂ) * Complex.I)
       = ThermalModes.thermalSwapped (2 * π / a) s 0
   -- vacuum_on_worldline_is_bath at s - iβ (Im in (-β, 0), Re = s.re > 0), then thermal_kms_swapped
-  -- (whose proof goes through KMSGibbs.mode_kms_iff_planck: the arrow thermal-period>warm-horizons)
+  -- (whose proof goes through KMSGibbs.mode_kms_iff_planck: the arrow thermal-period>horizon-temperature)
 
 /-- **Fact 3.** With `α`, `β` the sizes of the positive-frequency mode on the near and far side, and the pair
 in Unruh's vacuum, the observer's mode is Gibbs at Unruh's temperature with mean `β²`. -/
@@ -592,7 +592,7 @@ Total about 30-35 hours (M1a 3, M1b 6-7, M2 3, M3 5-6, M4 4, M5 5-6, M6 2, map a
 7. M5's `integral_tsum` needs a.e. strong measurability of each term and the summable bound; the bound comes from
    M1b at real `z`, so M1b must also give the norm integral. `thermalSwapped_eq` at general `r` needs the
    reflection `p.1 ↦ -p.1` on the product measure (through `integral_prod` and `integral_neg_eq_self` on `ℝ`).
-8. The map rows move (section 8): `warm-horizons`, `kms` and `boson-mode` go down three to four rows into crowded
+8. The map rows move (section 8): `horizon-temperature`, `kms-boundary-condition` and `thermal-boson-occupation` go down three to four rows into crowded
    rows 16-17. The geometry checks of check.js decide the columns; budget an hour.
 
 ## 8. Map and TODO changes when done
@@ -605,8 +605,8 @@ to a theorem in the dependency's lean list. Every arrow must go down: the depend
 * New box `vacuum-two-point` (k 'pr', r 14), "The vacuum two-point function of a massless field". eq
   `\langle\phi\phi\rangle=\frac{1}{4\pi^{2}(r^{2}-(t-i\epsilon)^{2})}`. lean: `TwoPoint:modeIntegral_eq`,
   `TwoPoint:modeIntegral_eq_wightman`, `TwoPoint:modeIntegral_tendsto`, `TwoPoint:modeIntegral_on_worldline`,
-  `TwoPoint:wightman_at_rest`, `TwoPoint:fock_two_point`. src: birrell1982, crispino2008. d: ['fock']
-  (path `fock_two_point` to `QuantumField:fock_commutator`). Not `free-field`: no theorem here uses one of its
+  `TwoPoint:wightman_at_rest`, `TwoPoint:fock_two_point`. src: birrell1982, crispino2008. d: ['fock-creation-annihilation']
+  (path `fock_two_point` to `QuantumField:fock_commutator`). Not `free-lattice-field`: no theorem here uses one of its
   theorems. x: the continuum function is defined as the mode integral, the finite-mode sum is proved, values
   at real separations (scope of section 3).
 * New box `thermal-period` (k 'pr', r 15), "A period in imaginary time is a temperature". lean:
@@ -614,36 +614,36 @@ to a theorem in the dependency's lean list. Every arrow must go down: the depend
   `KMSGibbs:modeTwoPoint_of_gibbs`, `KMSGibbs:number_basis_ladder`, `KMSGibbs:mode_kms_iff_planck`,
   `ThermalModes:thermalTwoPoint_eq_images`, `ThermalModes:thermalTwoPoint_at_rest`,
   `ThermalModes:vacuum_on_worldline_is_bath`, `ThermalModes:thermal_kms`, `ThermalModes:thermalSwapped_eq`,
-  `ThermalModes:thermal_kms_swapped`. src: haag1967, haag1996, kubo1957. d: ['gibbs', 'vacuum-two-point']
+  `ThermalModes:thermal_kms_swapped`. src: haag1967, haag1996, kubo1957. d: ['gibbs-entropy-maximum', 'vacuum-two-point']
   (paths: `gibbs_isKMS` to `Thermal:kms_boundary` to `Thermal:density_state`; `thermalTwoPoint_eq_images` to
-  `TwoPoint:modeIntegral_eq`). Not `boson-mode` (it rests on `warm-horizons`, so that would be a cycle), even
-  though `modeTwoPoint_of_gibbs` uses `Thermal:mode_sums`. A new box, not the `kms` box, because `kms` rests on
-  `warm-horizons` and this must sit upstream of it.
+  `TwoPoint:modeIntegral_eq`). Not `thermal-boson-occupation` (it rests on `horizon-temperature`, so that would be a cycle), even
+  though `modeTwoPoint_of_gibbs` uses `Thermal:mode_sums`. A new box, not the `kms-boundary-condition` box, because `kms-boundary-condition` rests on
+  `horizon-temperature` and this must sit upstream of it.
 * New box `unruh-modes` (k 'pr', r 14), "Positive frequency fixes the mixing, and the observer's mode is Gibbs".
   lean: the M3 theorems (`PositiveFrequency:posFreqWave_eq`, `posFreqWave_tendsto`, `boundary_ratio`,
   `mirror_is_negative_frequency`, `mode_ratio_from_positive_frequency`), `PairVacuum:pairVacuum_iff`,
   `PairVacuum:squeezed_pairVacuum`, `PairVacuum:reduced_is_gibbs`, `PairVacuum:reduced_mean`,
   `PairVacuum:canonical_iff`, `PairVacuum:pair_vacuum_at_unruh`, `ModeCount:vacuum_count`.
-  src: unruh1976, crispino2008#Section II.C. d: ['given-horizon-fields', 'fock'] (premise; and the path
-  `canonical_iff` to `ModeCount.canonical` to `QuantumField:fock_commutator`). No `gibbs` arrow: M4 uses
-  `Thermal.modeWeight`/`mode_sums`, which sit on `boson-mode`. g: the 1+1 (`U`-only) scope of risk 3.
-* `given-horizon-fields` (stays r 11): keep the id (stable arrows), retitle "The vacuum of Unruh's modes", l
+  src: unruh1976, crispino2008#Section II.C. d: ['given-horizon-thermometry', 'fock-creation-annihilation'] (premise; and the path
+  `canonical_iff` to `ModeCount.canonical` to `QuantumField:fock_commutator`). No `gibbs-entropy-maximum` arrow: M4 uses
+  `Thermal.modeWeight`/`mode_sums`, which sit on `thermal-boson-occupation`. g: the 1+1 (`U`-only) scope of risk 3.
+* `given-horizon-thermometry` (stays r 11): keep the id (stable arrows), retitle "The vacuum of Unruh's modes", l
   `The vacuum of|Unruh's modes`, math `(\alpha b_R-\beta b_L^\dagger)|0\rangle=0`, src unruh1976,
-  crispino2008#Section II.C, bisognano1975, bisognano1976 (kubo1957 and haag1967 stay cited on `kms`,
-  birrell1982 on `warm-horizons`). x: the `PairVacuum` statement and the five unproved steps of section 6.
+  crispino2008#Section II.C, bisognano1975, bisognano1976 (kubo1957 and haag1967 stay cited on `kms-boundary-condition`,
+  birrell1982 on `horizon-temperature`). x: the `PairVacuum` statement and the five unproved steps of section 6.
   lean: ['PairVacuum:PairVacuum', 'HorizonFields:horizon_fields_can_hold'].
-* `warm-horizons`: moves from r 12 to r 16 (its new dependencies sit at r 14 and 15). d becomes
-  ['vacuum-two-point', 'thermal-period', 'unruh-modes', 'top-speed']; add `HorizonFields:fact_one`, `fact_two`,
+* `horizon-temperature`: moves from r 12 to r 16 (its new dependencies sit at r 14 and 15). d becomes
+  ['vacuum-two-point', 'thermal-period', 'unruh-modes', 'invariant-speed']; add `HorizonFields:fact_one`, `fact_two`,
   `fact_three` to lean (paths: `fact_one` to `modeIntegral_on_worldline`; `fact_two` through `thermal_kms_swapped`
   and `thermal_kms` to `KMSGibbs:mode_kms_iff_planck`; `fact_three` to `pair_vacuum_at_unruh`). Rewrite g: the ratio
   and the side are derived from positive frequency; `planck_from_bogoliubov` and `planck_at_unruh_temperature` keep
   the ratio as a hypothesis, `planck_at_unruh_from_modes` and `HorizonFields:fact_three` derive it.
-* Forced row moves (computed from the d lists with the new arrows; nothing else moves): `kms` 13 to 17,
-  `boson-mode` 14 to 17. Rows 16-17 are crowded (row 17 has einstein@10.4, jacobson@12.4,
-  given-entropy-flow@13.8); pick columns, or put `kms`/`boson-mode` at r 18, until the geometry checks pass. New
+* Forced row moves (computed from the d lists with the new arrows; nothing else moves): `kms-boundary-condition` 13 to 17,
+  `thermal-boson-occupation` 14 to 17. Rows 16-17 are crowded (row 17 has einstein@10.4, jacobson@12.4,
+  given-entropy-flux-bounds@13.8); pick columns, or put `kms-boundary-condition`/`thermal-boson-occupation` at r 18, until the geometry checks pass. New
   boxes need c values near 12 (r 14 has boson-mode@11.8 today, which moves out; r 15 has curvature@11.4,
   focusing@13).
-* `kms` box: replace "that reading is not proved here" with: the bath's swapped order is proved to be the
+* `kms-boundary-condition` box: replace "that reading is not proved here" with: the bath's swapped order is proved to be the
   function at `-s` (`ThermalModes:thermalSwapped_eq`), and the worldline function shifted by `iħ/(kT)` is that
   bath's swapped correlator (`HorizonFields:fact_two`); along the worldline itself, exchanging the two events
   gives the function at `-s` at real separations (`TwoPoint:modeIntegral_on_worldline`). Add
@@ -664,19 +664,19 @@ to a theorem in the dependency's lean list. Every arrow must go down: the depend
 TODO.md (committed version, HEAD f8c6233, section "Horizon fields and thermodynamics", lines 364-376):
 
 * Delete the four items "The vacuum two-point function of a massless free field ...", "A mixing of wave modes
-  with Bogoliubov coefficients ...", "The KMS condition for the field state ..." and "`given-horizon-fields`. The
-  vacuum two-point function is the massless-field item above ...". (The older audit items B8-1 on `warm-horizons`
+  with Bogoliubov coefficients ...", "The KMS condition for the field state ..." and "`given-horizon-thermometry`. The
+  vacuum two-point function is the massless-field item above ...". (The older audit items B8-1 on `horizon-temperature`
   and B8-3 on the `unruh_kms_period` docstring were already deleted in f8c6233; the docstring edit at the end of
   M6 settles what B8-3 asked.)
-* Item 5 of the ranked list (line 131) becomes: "`given-horizon-fields` (10), now only `PairVacuum`. Prove the five
+* Item 5 of the ranked list (line 131) becomes: "`given-horizon-thermometry` (10), now only `PairVacuum`. Prove the five
   steps behind it: positive-frequency smearing annihilates the vacuum in a continuum Fock model, the operator of
   Unruh's mode function through the Klein-Gordon product, the conjugate far-side piece, the continuum limit of
   the discrete frequencies, and completeness of Unruh's modes (Crispino, Higuchi and Matsas 2008, Sec. II.F).
   Extend M3 to transverse momentum (Bessel modes, Sec. II.E)." Add the same as one item under "Horizon fields and
   thermodynamics".
-* Line 83, "Plans being written": drop `given-horizon-fields` from that list once the plan is saved.
+* Line 83, "Plans being written": drop `given-horizon-thermometry` from that list once the plan is saved.
 * Per "plans in lean/drafts": copy this plan to lean/drafts/plans/horizon-fields.md and list it in TODO with
-  `main-next`, `vertex`, `einstein`, `turns` (line 70 on) when the user approves.
+  `main-next`, `vertex`, `einstein-equation-from-action`, `turns` (line 70 on) when the user approves.
 * Add the optional M1c (box sums to the integral) and M6b (continuation uniqueness) only if asked.
 
 ## 9. Skeptic points not adopted, or adopted with changes
@@ -689,11 +689,11 @@ Every point was checked and all are adopted. Four were adopted with changes:
   `fact_two` uses, the two forms agree pointwise; at general `r`, `thermalSwapped_eq` needs one reflection
   `k₁ ↦ -k₁` (risk 7). I also state `thermal_kms` without the strip hypothesis, since the equality is of the same
   integral and the strip is not used; convergence is a separate theorem (`thermalTwoPoint_integrable`).
-* Map mechanics (point 11). Adopted, and one more problem found: every arrow must go down in rows, and `fock`
-  (r 13) and `gibbs` (r 12) sit below `warm-horizons` (r 12). So the new boxes cannot feed `warm-horizons` where it
-  is. The plan now moves `warm-horizons` to r 16 and `kms`, `boson-mode` to r 17 (computed; no other box moves).
+* Map mechanics (point 11). Adopted, and one more problem found: every arrow must go down in rows, and `fock-creation-annihilation`
+  (r 13) and `gibbs-entropy-maximum` (r 12) sit below `horizon-temperature` (r 12). So the new boxes cannot feed `horizon-temperature` where it
+  is. The plan now moves `horizon-temperature` to r 16 and `kms-boundary-condition`, `thermal-boson-occupation` to r 17 (computed; no other box moves).
   I also moved the `ThermalModes` theorems into `thermal-period` (d gibbs, vacuum-two-point) so that every arrow
-  into `warm-horizons` has a call path (`fact_two` reaches `KMSGibbs:mode_kms_iff_planck` through `thermal_kms`).
+  into `horizon-temperature` has a call path (`fact_two` reaches `KMSGibbs:mode_kms_iff_planck` through `thermal_kms`).
 * TODO (point 12). The committed TODO moved to f8c6233 while this plan was written; the B8-3 item the skeptic
   named is already deleted there, and its successor "The KMS condition for the field state" (line 370) is the
   one this plan deletes. The essay lines are 1388 and 1404 in the current file.

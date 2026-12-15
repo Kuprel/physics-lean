@@ -4,6 +4,7 @@
      node map/tools/status.js
    It reads the git history of main, the map data and the Lean proof index (decls.json). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const { canonical } = require('../ids');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
@@ -145,7 +146,10 @@ history.push(point(localIso(new Date()), 'working tree', readNow, nowList));
 
 /* 2. when each box was first checked by machine */
 const firstChecked = {};
-for (const p of history) for (const n of p._nodes || []) if (n.k === 'pr' && !firstChecked[n.id]) firstChecked[n.id] = p.date;
+for (const p of history) for (const n of p._nodes || []) {
+  // A change of URL keeps the date the result was first checked.
+  if (n.k === 'pr') firstChecked[canonical(n.id)] ??= p.date;
+}
 history.forEach(p => { delete p._nodes; });
 
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */

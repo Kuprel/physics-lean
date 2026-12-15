@@ -125,13 +125,13 @@
       const colTip = c => {
         const statement = c.traced ? 'Lean statement: ' + c.node.lean.join(', ')
           : 'No Lean statement yet, so no Lean proof can reach it: this column shows rings only.';
-        return `<b>${K.esc(c.node.t)}</b><div class="k">${K.esc(statement)}</div>` +
+        return K.mapTitle(c.node.t, c.id) + `<div class="k">${K.esc(statement)}</div>` +
           K.tipRow('Results reaching it in Lean', c.lean, 'checked') +
           K.tipRow('Results with it above on the map', c.map);
       };
       const rowTip = n => {
         const r = rowInfo[n.id];
-        return `<b>${K.esc(n.t)}</b><div class="k">${K.esc(n.s || '')}</div>` +
+        return K.mapTitle(n.t, n.id) + `<div class="k">${K.esc(n.s || '')}</div>` +
           K.tipRow('Reached in Lean', list(r.inLean), 'checked') + K.tipRow('Only on the map', list(r.mapOnly));
       };
 
@@ -203,7 +203,7 @@
             : s.state === 'map' ? (c.traced ? 'Above the result on the map; no Lean proof reaches it yet.'
               : 'Above the result on the map; it has no Lean statement for a proof to reach.')
             : 'Not above this result.';
-          K.hover(g, () => `<b>${K.esc(c.node.t)}</b> for <b>${K.esc(n.t)}</b><div class="k">${K.esc(say)}</div>`,
+          K.hover(g, () => K.mapTitle(c.node.t, c.id) + ' for ' + K.mapTitle(n.t, n.id) + `<div class="k">${K.esc(say)}</div>`,
             () => { showRow(it.y); showCol(j); }, hide);
           right.append(g);
         });

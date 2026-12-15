@@ -1,21 +1,21 @@
-# Plan: the `given-rays` box (how neighboring light rays move)
+# Plan: the `given-light-sheet-regularity` box (how neighboring light rays move)
 
-Status today. `given-rays` is `k: 'as'` in `map/data-3.js:124`. Its sources are levicivita1927, synge1934 and
+Status today. `given-light-sheet-regularity` is `k: 'as'` in `map/data-3.js:124`. Its sources are levicivita1927, synge1934 and
 misner1973#Chapter 11, its `d` is empty, and its `lean` lists `Raychaudhuri:Deviation`, `Raychaudhuri:ScreenFrame`
-and `Raychaudhuri:screenTidal`. It has one direct user, `focusing`. With it, 14 boxes are downstream: `focusing`,
-`jacobson`, `entropy-bound`, `bekenstein`, `quarter-area`, `planck-scale-physics`, `sheet-count`,
-`holographic-theory`, `theory-of-everything`, `H`, `information-paradox`, `our-universe`, `bits` and `saturation`.
+and `Raychaudhuri:screenTidal`. It has one direct user, `null-geodesic-focusing`. With it, 14 boxes are downstream: `null-geodesic-focusing`,
+`jacobson-einstein-equation`, `light-sheet-entropy-bound`, `bekenstein-bound`, `black-hole-area-entropy`, `planck-scale-physics`, `light-sheet-record-bound`,
+`holographic-theory`, `theory-of-everything`, `H`, `information-paradox`, `our-universe`, `bits` and `horizon-bound-equality`.
 These are counted with the `d` fields of `map/data-*.js`. The TODO calls them the 9 results resting on it.
 TODO items (in the committed `TODO.md`, named by section because line numbers drift): item 6 of "Assumptions
-that can be proved"; the `given-rays` item of "Forces and geometry" and the geodesic item just before it;
+that can be proved"; the `given-light-sheet-regularity` item of "Forces and geometry" and the geodesic item just before it;
 audit B7-7 under "Fix what the audits found", Minor, "Horizon fields and thermodynamics"; the "close the
 inputs" item under "Derive H from the nine axioms", "Define the claim before choosing a proof"; and the
-"Plans being written" entry of "Work in progress and plans", which lists `given-rays`.
+"Plans being written" entry of "Work in progress and plans", which lists `given-light-sheet-regularity`.
 
 ## 0. What the users of the box actually need
 
 Every use goes through one structure, `Raychaudhuri.Deviation J J' K t`: `J` has derivative `J'` and `J'` has
-derivative `-K J`. It is a hypothesis of `riccati_of_jacobi`, `raychaudhuri`, `focusing`,
+derivative `-K J`. It is a hypothesis of `riccati_of_jacobi`, `raychaudhuri`, `null-geodesic-focusing`,
 `expansion_continuous_near`, `true_area_limit`, `jacobson_geometric_half`,
 `jacobson_geometric_half_of_riemann` and `GravityLinks.jacobson_from_screen`. Nothing says where `J` and `K`
 come from. The Jacobson chain also needs, for every light ray `k ≠ 0` at one point `p`:
@@ -54,7 +54,7 @@ the Ricci tensor as a sum over the lowered one. The new work evaluates these obj
    `X(s, λ)` of geodesics that is C³ in both variables. Its separation `ξ = ∂_λ X` and `η = ∂_λ ∂_s X` obey
    the linearized geodesic equation `ξ' = η`, `η' = -(∂_ξ Γ)(v, v) - 2Γ(v, η)`. The mixed partials commute
    by `ContDiffAt.isSymmSndFDerivAt`. Then an algebraic identity, which uses torsion-freeness and the
-   definition of `curvature`, shows that `(ξ, η + Γ(v)ξ)` is a Jacobi pair. In matrix form the identity is
+   definition of `einstein-tensor-conservation`, shows that `(ξ, η + Γ(v)ξ)` is a Jacobi pair. In matrix form the identity is
    `R(u, w) = ∂_u Γ(w) - ∂_w Γ(u) + Γ(u)Γ(w) - Γ(w)Γ(u)` together with `Γ(u)w = Γ(w)u`.
 4. **The screen (M4).** Along a null geodesic with tangent `v`, carry a screen `(l, e₀, e₁)` by parallel
    transport. Let `J_ab = g(e_a, ξ_b)` and `J'_ab = g(e_a, w_b)`. By the product rule,
@@ -67,7 +67,7 @@ the Ricci tensor as a sum over the lowered one. The new work evaluates these obj
 5. **The join (M6).** `jacobson_geometric_half_of_riemann` with `hdev`, `hdet`, `hpar` and `hscreen`
    replaced by one hypothesis per light ray: `J k` is the screen matrix of a parallel Jacobi bundle of the
    metric `g` along its null geodesic from `p` in the direction `k`. Existence of such bundles for every
-   light ray of every smooth metric is proved (M4). So `given-rays` stops being an input.
+   light ray of every smooth metric is proved (M4). So `given-light-sheet-regularity` stops being an input.
 6. **A curved witness (M5).** A plane wave in Kerr-Schild form, `g = η + H n nᵀ` with
    `H = -(x₂² + x₃²)/4` and `n = (1, 1, 0, 0)`. Since `n` is null, its inverse is `η - H m mᵀ` with
    `m = η n`, and `Curvature.first_order_inverse` gives this directly. On the line `x₂ = x₃ = 0`, `g = η`
@@ -117,7 +117,7 @@ these are choices that make the formal route short.
   `ds² = -dt² + dx² + dy² + dz² + H (dt + dx)²` with `H` quadratic in the transverse coordinates. The box
   text mentions the plane wave, so this is a new entry `griffiths2009`.
 
-`misner1973#Chapter 11` stays as the physics source. `poisson2004#Section 2.4` stays on `focusing`.
+`misner1973#Chapter 11` stays as the physics source. `poisson2004#Section 2.4` stays on `null-geodesic-focusing`.
 
 ## 3. Milestones
 
@@ -188,13 +188,13 @@ theorem flat_chris (x : Fin 4 → ℝ) (c : Fin 4) :
 ```
 
 Uses: `Curvature.SmoothFn`, `smoothD`, `smoothD_apply`, `smooth_differentiable`, `leviCivita`,
-`leviCivita_torsion_free`, `leviCivita_compatible`, `curvature`, `curvature_antisymm`,
+`leviCivita_torsion_free`, `leviCivita_compatible`, `einstein-tensor-conservation`, `curvature_antisymm`,
 `lowered_curvature_antisymm`, `smoothD_commuting`, `ricci`, `ricci_eq_sum_lowered`, `flat`,
 `flat_mul_flat`, `flat_apply`; `Forces.eta_00` to `eta_33`, `Forces.eta_of_ne`; `Horizon.eta`; Mathlib
 `Pi.evalAlgHom`, `HasFDerivAt.comp_hasDerivAt`, `hasDerivAt_pi`, `HasDerivAt.dotProduct`-style sums
 (`HasDerivAt.fun_sum`, `HasDerivAt.mul`).
 
-One evaluation map, shared with the `einstein` plan. `lean/drafts/plans/einstein.md` (its M7 `Lovelock.lean`)
+One evaluation map, shared with the `einstein-equation-from-action` plan. `lean/drafts/plans/einstein.md` (its M7 `Lovelock.lean`)
 writes `def evalAt (x) (M : M4) : Matrix (Fin 4) (Fin 4) ℝ := fun a b => M a b x`, a matrix-valued map
 with the same name and a different type. Keep this plan's scalar algebra map `Along.evalAt` and write
 einstein's matrix evaluation as `M.map (evalAt x)`, the pattern of `gAt` here. Then products evaluate by
@@ -476,7 +476,7 @@ agree because `Horizon.eta` is diagonal. `hR` comes from `Curvature.ricci_symm` 
 The flat witness gets `hp` from `Along.gAt_flat`.
 Stretch witness for every metric: with `T = Ric(p)/(8πG)`, `f = 0`, the bundles from
 `exists_screenBundle`, and `Tk k s = -θ(s)/(8πG s)` (value `R(k, k)/(8πG)` at `s = 0`, continuous by
-`focusing`), Clausius holds exactly. This shows that the theorem is not empty for any metric, curved
+`null-geodesic-focusing`), Clausius holds exactly. This shows that the theorem is not empty for any metric, curved
 ones included.
 
 Named hypotheses: none. The box's assumption is removed, not renamed. What remains are regularity and
@@ -510,7 +510,7 @@ C³ family in `screenBundle_of_family`.
    `Γ = 0` and `waveInv = eta`, so that `fin_cases` runs over few nonzero entries. `wave_riemV_line` needs
    the whole vector, not only the screen block, which is why M5 is now about 7 h. Batch the fixes before
    compiling (queue is full).
-8. **Overlap.** The `einstein` plan (`lean/drafts/plans/einstein.md`, M7) also evaluates `SmoothFn`
+8. **Overlap.** The `einstein-equation-from-action` plan (`lean/drafts/plans/einstein.md`, M7) also evaluates `SmoothFn`
    matrices, with a matrix-valued `evalAt` of the same name. One definition: this plan's scalar
    `Along.evalAt` (an algebra map), with einstein's matrix version written `M.map (evalAt x)` (see M1). The
    untracked `DerivativeExpansion`, `Landauer` and `ModeCount` do not touch geometry; no overlap.
@@ -521,8 +521,8 @@ Estimates: M1 5 h, M2 6 h, M3 9 h, M4 5 h, M5 7 h, M6 3 h; about 35 h in all.
 
 ## 5. Map and TODO changes when done
 
-Map (the `given-rays` box in `map/data-3.js`, and any patch entries with that id in later data files):
-* Rename the id `given-rays` to `rays` (no box uses `rays` yet) and update `focusing.d`. Set `k: 'pr'` and
+Map (the `given-light-sheet-regularity` box in `map/data-3.js`, and any patch entries with that id in later data files):
+* Rename the id `given-light-sheet-regularity` to `rays` (no box uses `rays` yet) and update `focusing.d`. Set `k: 'pr'` and
   `s: 'The edge'`, and keep the label and `math: J''=-KJ`.
 * `src`: `levicivita1927`, `synge1934`, `wald1984#Sections 3.3 and 9.2`, `docarmo1992#Chapters 2, 3 and 5`,
   `hawking1973#Section 4.2`, `griffiths2009#Chapter 17`, `misner1973#Chapter 11`. Add two entries to
@@ -542,7 +542,7 @@ Map (the `given-rays` box in `map/data-3.js`, and any patch entries with that id
   `Jacobi:jacobi_of_linearized`, `Jacobi:jacobi_of_family`, `ScreenBundle:deviation_of_jacobi`,
   `ScreenBundle:exists_screenBundle`, `ScreenBundle:screenBundle_of_family`, `PlaneWave:wave_screenBundle`,
   and keep `Raychaudhuri:Deviation`, `Raychaudhuri:screenTidal`.
-* `d: ['curvature']`, plus what `tools/check.js` computes (for example `screen` through `exists_screenFrame`).
+* `d: ['einstein-tensor-conservation']`, plus what `tools/check.js` computes (for example `null-screen-ricci-trace` through `exists_screenFrame`).
 * `jacobson.lean`: add `Rays:jacobson_of_metric` and `Rays:jacobson_of_metric_assumptions_can_hold`. Shorten
   `jacobson.g`, since the tidal trace is now computed from the metric's own bundles.
 * Update the header of `Raychaudhuri.lean` ("What is taken as given": geodesic deviation) to point to
@@ -552,20 +552,20 @@ Map (the `given-rays` box in `map/data-3.js`, and any patch entries with that id
 
 TODO (sections of the committed `TODO.md`; line numbers drift, so find each by its text):
 * When this plan is saved as `lean/drafts/plans/rays.md`: in "Work in progress and plans", remove
-  `given-rays` from the "Plans being written" entry and add a line for it to the list of saved plans
+  `given-light-sheet-regularity` from the "Plans being written" entry and add a line for it to the list of saved plans
   (`[rays](lean/drafts/plans/rays.md)`: geodesics, Jacobi fields and the screen bundle of every light ray,
   in 6 milestones), with the unfinished milestones. Also add the `evalAt` note to `einstein.md` M7 (see M1).
-* When done: delete item 6 ("`given-rays` (9). Geodesic deviation is a theorem of differential
+* When done: delete item 6 ("`given-light-sheet-regularity` (9). Geodesic deviation is a theorem of differential
   geometry...") of "Assumptions that can be proved", renumber, and lower the count in its opening sentence.
-* In "Forces and geometry", delete the item "`given-rays`. Lean has no geodesics on a curved spacetime yet."
+* In "Forces and geometry", delete the item "`given-light-sheet-regularity`. Lean has no geodesics on a curved spacetime yet."
   In the item before it ("The metric is the geometry every particle experiences...") replace "The next item
-  derives `given-rays`, the law for how neighboring geodesics separate." with "`Geodesic.Geodesic` is the
+  derives `given-light-sheet-regularity`, the law for how neighboring geodesics separate." with "`Geodesic.Geodesic` is the
   geodesic and `Geodesic.flat_line` is Newton's first law. What is left is to show that a free particle
   follows one."
-* Delete audit item B7-7 ("Partly done: `given-rays`...", under "Fix what the audits found", Minor, "Horizon
+* Delete audit item B7-7 ("Partly done: `given-light-sheet-regularity`...", under "Fix what the audits found", Minor, "Horizon
   fields and thermodynamics"). `Rays.jacobson_of_metric` computes `K`, so `htidal` is discharged for the
   metric's own bundles. Update the essay line it names.
-* In "Derive H from the nine axioms", "Define the claim before choosing a proof", remove `given-rays` from
+* In "Derive H from the nine axioms", "Define the claim before choosing a proof", remove `given-light-sheet-regularity` from
   the item "Derive the required gravitational dynamics from S1 to S4" ("close the inputs to ...").
 
 ## Skeptic points not adopted

@@ -87,15 +87,15 @@
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
   const parts = [];
-  [['Five axioms about information', 'A1', 'A5'],
-    ['Four axioms about space and time', 'S1', 'S4']].forEach(t => {
+  [['Five axioms about information', 'a1-finiteness', 'a5-all-measurements'],
+    ['Four axioms about space and time', 's1-relativity', 's4-gravity']].forEach(t => {
     const a = L.byId[t[1]], b = L.byId[t[2]], y = G.BANNER_Y - 10;
     const text = el('text', { x: a.x, y: y - 8 }, t[0]);
     gGrp.appendChild(text);
     gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
     /* width per px of type, uppercase with .06em letter spacing */
     /* part two may run past S4 into the empty band up to the banner's end, so both headings reach one size */
-    const end = t[2] === 'S4' ? L.W - G.MX : b.x + b.w;
+    const end = t[2] === 's4-gravity' ? L.W - G.MX : b.x + b.w;
     parts.push({ text: text, room: end - a.x, per: measure(t[0].toUpperCase(), '700 100px ' + DISPLAY) / 100 + t[0].length * 0.06 });
   });
 
@@ -354,11 +354,11 @@
     });
   }
   const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.status}"></span>${esc(n.t)}</button>`;
-  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.status].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
+  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.status].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
   const pill = n => `<span class="pill ${n.status}">${KIND[n.status]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
-    if (n.id === 'setting') return 'The frame in which the axioms are stated. ' + rest;
+    if (n.k === 'setting') return 'The frame in which the axioms are stated. ' + rest;
     if (n.k === 'ax') return 'An axiom. ' + rest;
     if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
     if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
@@ -794,10 +794,10 @@ ${find}
     zoomLevel.textContent = Math.round(k * 100) + '%';
     paintDetail();
     // Keep the setting's title on the visible part of its full-width banner.
-    const banner = L.byId.setting;
+    const banner = L.byId['experimental-setting'];
     const left = Math.max(banner.x, -view.x / k);
     const right = Math.min(banner.x + banner.w, (box().width - view.x) / k);
-    byId.setting._copy.querySelectorAll('text').forEach(t => t.setAttribute('x', (left + right) / 2));
+    byId['experimental-setting']._copy.querySelectorAll('text').forEach(t => t.setAttribute('x', (left + right) / 2));
     placeTip();
   }
   /* A small name tag above a box, for when the map is too small to read: at the pointer, or on the box
@@ -837,8 +837,8 @@ ${find}
   function initialView() {
     const r = box();
     if (fitK() * nameSize() >= NAME_MIN || !r.width) { fit(false); return; }
-    const k = clamp((r.width - 20) / (L.byId.A5.x + G.NODEW - L.byId.A1.x), 0.17, 0.38);
-    go({ k, x: r.width / 2 - L.byId.A3.cx * k, y: 10 }, false);
+    const k = clamp((r.width - 20) / (L.byId['a5-all-measurements'].x + G.NODEW - L.byId['a1-finiteness'].x), 0.17, 0.38);
+    go({ k, x: r.width / 2 - L.byId['a3-subspaces'].cx * k, y: 10 }, false);
   }
   function zoomAt(px, py, f) {
     cancelAnimationFrame(frame);
@@ -1187,7 +1187,7 @@ ${find}
       for (const t of ts) {
         let v, w;
         const i = e.t.indexOf(t);
-        if (e.id === t) { v = 100; w = 'id'; }
+        if (e.id === window.MapIds.searchId(t)) { v = 100; w = 'id'; }
         else if (i >= 0) {
           let j = i;
           while (j > 0 && /[a-z0-9]/.test(e.t[j - 1])) j = e.t.indexOf(t, j + 1);
@@ -1482,23 +1482,10 @@ ${find}
 
   /* ---------- start ---------- */
   function fromHash(animate) {
-    let [hash, target] = location.hash.slice(1).split('/');
-    let id = hash === 'given-labs' ? 'setting' : hash;
-    // Old question bookmarks included a type tag. Resolve only known questions.
-    const [tag, ...parts] = id.split('-');
-    if (tag === 'rq' && !Object.hasOwn(byId, id)) {
-      const name = parts.join('-');
-      if (catalogue.questions.some(t => t.id === name)) {
-        id = name;
-        history.replaceState(history.state, '', '#' + name);
-      }
-    }
-    if (Object.hasOwn(window.MAP_TOPICS, id)) {
-      const group = window.MAP_TOPICS[id];
-      if (group.length === 1) id = group[0];
-      else { target = id; id = 'research'; }
-      history.replaceState(history.state, '', '#' + id + (target ? '/' + target : ''));
-    }
+    const hash = location.hash.slice(1);
+    const route = window.MapIds.resolve(hash, byId, window.MAP_TOPICS);
+    if (route !== hash) history.replaceState(history.state, '', '#' + route);
+    const [id, target] = route.split('/');
     const boxId = Object.hasOwn(byId, id);
     const viewName = ['overview', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'map';
     const wasHidden = main.hidden;

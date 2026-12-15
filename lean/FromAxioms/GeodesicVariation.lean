@@ -1,7 +1,7 @@
 import FromAxioms.Curvature
 
 /-!
-# Varying affinely parametrized geodesics (given-rays)
+# Varying affinely parametrized geodesics (given-light-sheet-regularity)
 
 The first parameter is distance along a ray in affine units. The other two
 label neighboring rays. Pull the connection back along a smooth family in

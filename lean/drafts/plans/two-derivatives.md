@@ -1,11 +1,13 @@
-# Plan: `given-two-derivatives` (field equations with two derivatives)
+# Two-derivative equations
+
+The original plan covered two inputs now tracked separately in TODO. Use `given-two-derivative-gravity` for spin two and `given-two-derivative-electromagnetism` for spin one.
 
 Key: two-derivatives. Revised after the skeptic's review (all points adopted; see the last
-section). Status: assumed box `given-two-derivatives` (`map/data-2.js:136`, `k: 'as'`, src
-weinberg1979, donoghue1994). It has two direct users: `maxwell` (`data-2.js:161`) and
-`weak-einstein` (`data-2.js:174`). Through them it reaches `waves`, `push-pull`, `maxwell-curved`,
-`first-order`, `gauge-principle`, `qed`, `einstein` and everything after them: 23 checked results.
-Committed TODO: priority item 4 ("`given-two-derivatives` (23), in part. The exact form is false,
+section). Status: assumed box `given-two-derivative-gravity` (`map/data-2.js:136`, `k: 'as'`, src
+weinberg1979, donoghue1994). It has two direct users: `flat-spacetime-maxwell` (`data-2.js:161`) and
+`linearized-einstein-equation` (`data-2.js:174`). Through them it reaches `light-and-gravity-wave-speed`, `electric-repulsion-gravitational-attraction`, `curved-spacetime-maxwell`,
+`einstein-tensor-linearization`, `local-phase-invariance`, `quantum-electrodynamics`, `einstein-equation-from-action` and everything after them: 23 checked results.
+Committed TODO: priority item 4 ("`given-two-derivative-gravity` (23), in part. The exact form is false,
 since the axioms allow more derivatives; prove that those terms are suppressed by powers of the
 energy over the Planck energy") and the item under "Forces and geometry" ("Derive the two-derivative
 approximation for the linearized equations. Bound the errors from higher terms using
@@ -173,7 +175,7 @@ paywalls, so the claim about the extra massive modes is cited to Burgess eq. (4.
 ## 3. What the plan builds on
 
 * `Forces` (all reused, nothing re-proved): `candidate`, `candidate1`, `divergence`, `pureGauge`,
-  `einstein`, `einstein_eq_candidate`, `conserved_iff`, `gauge_invariant_iff`,
+  `einstein-equation-from-action`, `einstein_eq_candidate`, `conserved_iff`, `gauge_invariant_iff`,
   `spin_two_equation_unique`, `only_einstein`, `einstein_passes`, `maxwell_unique`,
   `maxwell_field_strength`, the test data `tK`, `tH11`, `tH12`, `tH22` and their `_symm` lemmas,
   `forall_fin4`, `vec4_0`..`vec4_3`, `sgn_0`..`sgn_3`, `eta_00`..`eta_32`, `ksq`, `kdot`, `contract`
@@ -201,12 +203,12 @@ paywalls, so the claim about the extra massive modes is cited to Burgess eq. (4.
   install: define `ReciprocalOp` there and `Reciprocal a b c d e := ∀ k, ReciprocalOp (candidate a
   b c d e k)` (its proofs change only by an unfold).
 * `FieldLinks.polarization_shift_fixes_no_equation`: unchanged; still the reason the
-  `polarization-shift>weak-einstein` arrow goes.
+  `polarization-shift>linearized-einstein-equation` arrow goes.
 * Mathlib: `HasSum.norm_le_of_bounded`, `hasSum_geometric_of_lt_one`, `HasSum.mul_left`,
   `hasSum_nat_add_iff'`, `hasSum_sum_of_ne_finset_zero`, `Polynomial.eval_eq_sum_range`,
   `Polynomial.continuous`, `squeeze_zero'`, `Polynomial.eq_of_infinite_eval_eq` (only for the
   polynomial corollary of `gauge_of_fixes_exchange_below`).
-* Not touched: `Curvature` (the `first-order` box keeps its theorems), `Gauge`, `ModeCount`,
+* Not touched: `Curvature` (the `einstein-tensor-linearization` box keeps its theorems), `Gauge`, `ModeCount`,
   `Landauer` (unrelated).
 
 Proof technique for every "iff": at the wave `k_s = ![(1 - s)/2, (1 + s)/2, 0, 0]`, with `E =
@@ -542,7 +544,7 @@ Hours: M1 6, M2 7, M3 8, M4 7 (optional). Core total about 21.
 * The ansatz is still an input. Without M4 the six structures are assumed; with M4 only their
   `k`-dependence is. Parity-odd structures do not exist for this case in four dimensions (no
   `ε` term is linear in a symmetric `h` with one `k`); M4 would confirm it.
-* Linear equations only. The `einstein` box (Lovelock, plan `lean/drafts/plans/einstein.md`) still
+* Linear equations only. The `einstein-equation-from-action` box (Lovelock, plan `lean/drafts/plans/einstein.md`) still
   assumes "at most two derivatives of the metric" for the full nonlinear equation. This plan makes
   that the leading term at weak field only; the nonlinear higher-curvature terms (`R²`, `Rμν Rμν`
   in the full equation, and the cubic `R³/m²` of Burgess eq. (3.1), which does not enter the linear
@@ -574,19 +576,19 @@ Hours: M1 6, M2 7, M3 8, M4 7 (optional). Core total about 21.
 
 Map (`map/data-2.js`, merge by id):
 
-* `given-two-derivatives` stays `k: 'as'` but shrinks. New `l: 'Field equations|are|covariant'`,
+* `given-two-derivative-gravity` stays `k: 'as'` but shrinks. New `l: 'Field equations|are|covariant'`,
   `t: 'Field equations are covariant'`, `src: ["weinberg1979", "donoghue1994", "burgess2004"]`,
   `math`: for one wave the equation is a sum of the covariant structures, with a function of `k²`
   in front of each. `x`: any number of derivatives is allowed, and nonlocal terms too; what is
   assumed is covariance; for the explicit bounds also that the coefficients are a derivative series
   of two-scale size. `lean: ['AllOrders:Covariant', 'AllOrders:Covariant1', 'AllOrders:SimplePole',
   'AllOrders:Local', 'AllOrders:PlanckSized']`. The action input `ReciprocalOp` goes in
-  `given-action` if the connect job adds that box (with `Reciprocity:Reciprocal` defined through
+  `given-spin-two-reciprocity` if the connect job adds that box (with `Reciprocity:Reciprocal` defined through
   it); otherwise it is listed here. Only one of the two names is listed as the input.
 * New box `two-derivatives`, `k: 'pr'`, Step 9, `l: 'At low energy|two derivatives|dominate'`,
   `src: ["donoghue1994#Section 3", "burgess2004#Sections 3.2 and 4.1.2", "nieuwenhuizen1973"]`,
-  `d: ['given-two-derivatives', 'given-action']` (or without `given-action`). No arrow to `planck`:
-  `planck` is downstream of `einstein`, so that arrow would close a cycle; `Scales` lemmas are only
+  `d: ['given-two-derivative-gravity', 'given-spin-two-reciprocity']` (or without `given-spin-two-reciprocity`). No arrow to `collider-gravity-bound`:
+  `collider-gravity-bound` is downstream of `einstein-equation-from-action`, so that arrow would close a cycle; `Scales` lemmas are only
   listed. `x`: spin 1: every conserved covariant equation is Maxwell's times a function of `k²`;
   spin 2: Einstein's times a function plus the R² term; the R² term changes the force between two
   sources by `Cb (E/E_P)²` below the heavy scale, with no massless pole, and at first order by a
@@ -599,9 +601,9 @@ Map (`map/data-2.js`, merge by id):
   `coefficient_error`, `graviton_exchange_low_energy`, `correction_no_massless_pole`,
   `correction_first_order`, `planck_suppression`, `lhc_exchange_correction`, `planck_example`,
   `graviton_exchange_witness`, `DerivativeExpansion:error_bound`, `Scales:suppression_identity`.
-* `maxwell`: `d: ['charge', 'two-derivatives', 'given-cast']`; add to `x` one sentence that at any
+* `flat-spacetime-maxwell`: `d: ['charge', 'two-derivatives', 'given-particle-content']`; add to `x` one sentence that at any
   number of derivatives a conserved covariant equation is Maxwell's times a function of `k²`.
-* `weak-einstein`: `d: ['equivalence', 'two-derivatives', 'given-action']` (the
+* `linearized-einstein-equation`: `d: ['equivalence', 'two-derivatives', 'given-spin-two-reciprocity']` (the
   `polarization-shift` arrow removed per the connect job); keep the two-derivative uniqueness
   theorems, add `AllOrders:einstein_all_orders` and `AllOrders:exchange_all_orders` to `lean`.
 * `sources.js`: add `nieuwenhuizen1973` (Nucl. Phys. B 60, 478, 1973,
@@ -610,14 +612,14 @@ Map (`map/data-2.js`, merge by id):
 
 TODO (`TODO.md`):
 
-* Delete priority item 4 and the `given-two-derivatives` item under "Forces and geometry".
-* In "Two connections", replace "name the input `FixesExchange` ... in `given-two-derivatives`" by
+* Delete priority item 4 and the `given-two-derivative-gravity` item under "Forces and geometry".
+* In "Two connections", replace "name the input `FixesExchange` ... in `given-two-derivative-gravity`" by
   the outcome: the input is `ReciprocalOp` (or `FixesExchangeBelow`), because the exact
   `FixesExchange` forbids the R² term (`exact_fixes_exchange_forbids_r_squared`).
-* Add, under "Forces and geometry": "`given-two-derivatives` now assumes covariance only (plus a
+* Add, under "Forces and geometry": "`given-two-derivative-gravity` now assumes covariance only (plus a
   two-scale derivative series for the explicit bounds). Optional: prove the six structures from
   rotations at one wave vector (plan M4). Open: the higher-curvature terms of the full nonlinear
-  equation, which the `einstein` plan still truncates at two derivatives; bounds above the
+  equation, which the `einstein-equation-from-action` plan still truncates at two derivatives; bounds above the
   electron mass, where the series in `E/m` fails."
 * List this plan as `lean/drafts/plans/two-derivatives.md` with the other written plans.
 

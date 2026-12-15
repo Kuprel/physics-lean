@@ -32,8 +32,8 @@ for (const n of nodes) {
   byId[n.id] = n;
 }
 const axioms = nodes.filter(n => n.k === 'ax').map(n => n.id).sort();
-if (axioms.join(' ') !== 'A1 A2 A3 A4 A5 S1 S2 S3 S4') bad('unexpected axioms: ' + axioms.join(' '));
-if (byId.setting?.k !== 'setting' || nodes.filter(n => n.k === 'setting').length !== 1)
+if (axioms.join(' ') !== 'a1-finiteness a2-local-tomography a3-subspaces a4-continuous-reversibility a5-all-measurements s1-relativity s2-locality s3-stability s4-gravity') bad('unexpected axioms: ' + axioms.join(' '));
+if (byId['experimental-setting']?.k !== 'setting' || nodes.filter(n => n.k === 'setting').length !== 1)
   bad('expected one setting separate from the nine axioms');
 for (const n of nodes) for (const dep of n.d || []) {
   if (!byId[dep.replace(/~$/, '')]) bad('unknown dependency ' + dep + ' of ' + n.id);

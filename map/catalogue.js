@@ -57,8 +57,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   }
   function overview() {
     if (atlas.childElementCount) return;
-    const axioms = prefix => Object.values(byId).filter(n => n.k === 'ax' && n.id.startsWith(prefix)).sort(byPlace)
-      .map(n => `<a href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${n.id}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('');
+    const axioms = prefix => Object.values(byId).filter(n => n.k === 'ax' && n.l.startsWith(prefix)).sort(byPlace)
+      .map(n => `<a href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${esc(n.l.split('|')[0])}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('');
     const lanes = branches.map((branch, i) => {
       return `<section class="branch"><h3><span>${String(i + 1).padStart(2, '0')}</span>${esc(branch.title)}</h3>
         ${Object.entries(branch.landmarks).map(([id, label]) => tile(id, label)).join('')}
@@ -76,7 +76,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         <div class="atlas-key">${legend.map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
-        <a class="setting-link" href="#setting">The experimental setting</a>
+        <a class="setting-link" href="#experimental-setting">The experimental setting</a>
         <div class="axiom-row"><div>${axioms('A')}</div><div>${axioms('S')}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
@@ -143,7 +143,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#H">H</a>. Either the light-sheet route or the capture route suffices. Later groups address other parts of the map. Other Solved lists further results to formalize. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#conditional-area-bound">H</a>. Either the light-sheet route or the capture route suffices. Later groups address other parts of the map. Other Solved lists further results to formalize. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
@@ -159,7 +159,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     select.value = group || '';
     let limit = 100;
     function draw() {
-      const q = input.value.trim(), words = query(q), id = q.startsWith('@') ? q.slice(1).toLowerCase() : '';
+      const q = input.value.trim(), words = query(q);
+      const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
       const rows = items.filter(t => {
         if (section?.value && t.section !== section.value) return false;
         const category = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.group;

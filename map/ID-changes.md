@@ -1,0 +1,237 @@
+# Map ID changes
+
+185 map IDs changed. The other 51 kept their existing names. Each new ID links to the live map. Old bookmarks still open the corresponding node.
+
+Use the new IDs on their own lines in TODO. The prefix `given-` identifies assumptions. Lean namespaces, declaration names and research targets are unchanged.
+
+The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. The scalar exchange example under `given-vertex` is complete. The more general assumption describes what is required beyond that model.
+
+## Assumptions (19)
+
+| Former ID | Current ID |
+| --- | --- |
+| `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
+| `given-vertex` | [`given-external-leg-factorization`](https://kuprel.github.io/physics-lean/#given-external-leg-factorization) |
+| `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
+| `given-two-derivatives` | [`given-two-derivative-gravity`](https://kuprel.github.io/physics-lean/#given-two-derivative-gravity) |
+| `given-action` | [`given-spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#given-spin-two-reciprocity) |
+| `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
+| `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
+| `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
+| `given-rays` | [`given-light-sheet-regularity`](https://kuprel.github.io/physics-lean/#given-light-sheet-regularity) |
+| `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
+| `given-entropy-flow` | [`given-entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#given-entropy-flux-bounds) |
+| `given-crossing` | [`given-light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#given-light-sheet-record-crossing) |
+| `given-capture` | [`given-fixed-area-capture`](https://kuprel.github.io/physics-lean/#given-fixed-area-capture) |
+| `given-slab` | [`given-opposing-light-sheets`](https://kuprel.github.io/physics-lean/#given-opposing-light-sheets) |
+| `given-rt` | [`given-ryu-takayanagi`](https://kuprel.github.io/physics-lean/#given-ryu-takayanagi) |
+| `given-cardy` | [`given-cardy-state-count`](https://kuprel.github.io/physics-lean/#given-cardy-state-count) |
+| `given-ads-gravity` | [`given-ads-einstein-equation`](https://kuprel.github.io/physics-lean/#given-ads-einstein-equation) |
+| `given-heat` | [`given-capture-heat-bound`](https://kuprel.github.io/physics-lean/#given-capture-heat-bound) |
+| `given-btz` | [`given-btz-thermal-reference`](https://kuprel.github.io/physics-lean/#given-btz-thermal-reference) |
+
+## Setting and axioms (10)
+
+| Former ID | Current ID |
+| --- | --- |
+| `setting` | [`experimental-setting`](https://kuprel.github.io/physics-lean/#experimental-setting) |
+| `A1` | [`a1-finiteness`](https://kuprel.github.io/physics-lean/#a1-finiteness) |
+| `A2` | [`a2-local-tomography`](https://kuprel.github.io/physics-lean/#a2-local-tomography) |
+| `A3` | [`a3-subspaces`](https://kuprel.github.io/physics-lean/#a3-subspaces) |
+| `A4` | [`a4-continuous-reversibility`](https://kuprel.github.io/physics-lean/#a4-continuous-reversibility) |
+| `A5` | [`a5-all-measurements`](https://kuprel.github.io/physics-lean/#a5-all-measurements) |
+| `S1` | [`s1-relativity`](https://kuprel.github.io/physics-lean/#s1-relativity) |
+| `S2` | [`s2-locality`](https://kuprel.github.io/physics-lean/#s2-locality) |
+| `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
+| `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
+
+## Lean results (132)
+
+| Former ID | Current ID |
+| --- | --- |
+| `given-compact` | [`compact-reversible-symmetries`](https://kuprel.github.io/physics-lean/#compact-reversible-symmetries) |
+| `given-conditioning` | [`conditional-states`](https://kuprel.github.io/physics-lean/#conditional-states) |
+| `given-products` | [`product-state-preparation`](https://kuprel.github.io/physics-lean/#product-state-preparation) |
+| `complex-only` | [`complex-state-count`](https://kuprel.github.io/physics-lean/#complex-state-count) |
+| `count` | [`bit-dimension-count`](https://kuprel.github.io/physics-lean/#bit-dimension-count) |
+| `classical-bit` | [`classical-bit-flip`](https://kuprel.github.io/physics-lean/#classical-bit-flip) |
+| `pure-surface` | [`pure-boundary-states`](https://kuprel.github.io/physics-lean/#pure-boundary-states) |
+| `rotations` | [`rotational-symmetries`](https://kuprel.github.io/physics-lean/#rotational-symmetries) |
+| `given-weights` | [`rotation-weight-planes`](https://kuprel.github.io/physics-lean/#rotation-weight-planes) |
+| `given-turns` | [`transitive-sphere-actions`](https://kuprel.github.io/physics-lean/#transitive-sphere-actions) |
+| `pole-turns` | [`pole-stabilizers`](https://kuprel.github.io/physics-lean/#pole-stabilizers) |
+| `one-sphere` | [`pure-state-sphere`](https://kuprel.github.io/physics-lean/#pure-state-sphere) |
+| `ball` | [`bit-state-ball`](https://kuprel.github.io/physics-lean/#bit-state-ball) |
+| `pole-flip` | [`continuous-pole-flip`](https://kuprel.github.io/physics-lean/#continuous-pole-flip) |
+| `link-needs-three` | [`interacting-bit-dimension-bound`](https://kuprel.github.io/physics-lean/#interacting-bit-dimension-bound) |
+| `odds-on-ball` | [`bit-ball-probabilities`](https://kuprel.github.io/physics-lean/#bit-ball-probabilities) |
+| `quantum-model` | [`qubit-model-witness`](https://kuprel.github.io/physics-lean/#qubit-model-witness) |
+| `three` | [`three-dimensional-bit-ball`](https://kuprel.github.io/physics-lean/#three-dimensional-bit-ball) |
+| `qubit` | [`bloch-ball-qubit`](https://kuprel.github.io/physics-lean/#bloch-ball-qubit) |
+| `pair-group` | [`two-qubit-reversible-group`](https://kuprel.github.io/physics-lean/#two-qubit-reversible-group) |
+| `given-registers` | [`shared-qubit-registers`](https://kuprel.github.io/physics-lean/#shared-qubit-registers) |
+| `many-bits` | [`qubit-register-reconstruction`](https://kuprel.github.io/physics-lean/#qubit-register-reconstruction) |
+| `quantum-theory` | [`finite-quantum-reconstruction`](https://kuprel.github.io/physics-lean/#finite-quantum-reconstruction) |
+| `schrodinger` | [`schrodinger-evolution`](https://kuprel.github.io/physics-lean/#schrodinger-evolution) |
+| `continuous-lift` | [`continuous-unitary-lift`](https://kuprel.github.io/physics-lean/#continuous-unitary-lift) |
+| `obeys-axioms` | [`quantum-model-axioms`](https://kuprel.github.io/physics-lean/#quantum-model-axioms) |
+| `perfect-capacity` | [`perfect-readout-capacity`](https://kuprel.github.io/physics-lean/#perfect-readout-capacity) |
+| `pure-entropy` | [`equal-subsystem-entropies`](https://kuprel.github.io/physics-lean/#equal-subsystem-entropies) |
+| `same-odds` | [`measurement-disturbance`](https://kuprel.github.io/physics-lean/#measurement-disturbance) |
+| `bell` | [`singlet-chsh-violation`](https://kuprel.github.io/physics-lean/#singlet-chsh-violation) |
+| `locc` | [`locc-entanglement`](https://kuprel.github.io/physics-lean/#locc-entanglement) |
+| `no-signal` | [`no-signalling`](https://kuprel.github.io/physics-lean/#no-signalling) |
+| `universal` | [`universal-two-qubit-interactions`](https://kuprel.github.io/physics-lean/#universal-two-qubit-interactions) |
+| `uncertainty` | [`uncertainty-relation`](https://kuprel.github.io/physics-lean/#uncertainty-relation) |
+| `measured-uncertainty` | [`position-momentum-uncertainty`](https://kuprel.github.io/physics-lean/#position-momentum-uncertainty) |
+| `given-linear` | [`affine-lorentz-transformations`](https://kuprel.github.io/physics-lean/#affine-lorentz-transformations) |
+| `frames` | [`inertial-frame-transformations`](https://kuprel.github.io/physics-lean/#inertial-frame-transformations) |
+| `top-speed` | [`invariant-speed`](https://kuprel.github.io/physics-lean/#invariant-speed) |
+| `spinor-frames` | [`lorentz-double-cover`](https://kuprel.github.io/physics-lean/#lorentz-double-cover) |
+| `particle` | [`massive-particle-representation`](https://kuprel.github.io/physics-lean/#massive-particle-representation) |
+| `particle-hilbert` | [`particle-hilbert-spaces`](https://kuprel.github.io/physics-lean/#particle-hilbert-spaces) |
+| `frame-independence` | [`momentum-frame-equivalence`](https://kuprel.github.io/physics-lean/#momentum-frame-equivalence) |
+| `exchange` | [`particle-exchange-sign`](https://kuprel.github.io/physics-lean/#particle-exchange-sign) |
+| `half-steps` | [`spin-quantization`](https://kuprel.github.io/physics-lean/#spin-quantization) |
+| `massless` | [`helicity-reflection`](https://kuprel.github.io/physics-lean/#helicity-reflection) |
+| `exclusion` | [`pauli-exclusion`](https://kuprel.github.io/physics-lean/#pauli-exclusion) |
+| `spin-statistics` | [`free-spin-statistics`](https://kuprel.github.io/physics-lean/#free-spin-statistics) |
+| `soft-factor` | [`soft-emission-factor`](https://kuprel.github.io/physics-lean/#soft-emission-factor) |
+| `half-helicity` | [`half-integer-helicity`](https://kuprel.github.io/physics-lean/#half-integer-helicity) |
+| `particle-labels` | [`particle-representation-equivalence`](https://kuprel.github.io/physics-lean/#particle-representation-equivalence) |
+| `all-particles` | [`positive-energy-classification`](https://kuprel.github.io/physics-lean/#positive-energy-classification) |
+| `charge` | [`charge-conservation`](https://kuprel.github.io/physics-lean/#charge-conservation) |
+| `no-spin-three` | [`higher-spin-soft-decoupling`](https://kuprel.github.io/physics-lean/#higher-spin-soft-decoupling) |
+| `equivalence` | [`universal-gravitational-coupling`](https://kuprel.github.io/physics-lean/#universal-gravitational-coupling) |
+| `symmetry-group` | [`charge-lie-algebra`](https://kuprel.github.io/physics-lean/#charge-lie-algebra) |
+| `maxwell` | [`flat-spacetime-maxwell`](https://kuprel.github.io/physics-lean/#flat-spacetime-maxwell) |
+| `range` | [`yukawa-range`](https://kuprel.github.io/physics-lean/#yukawa-range) |
+| `weak-einstein` | [`linearized-einstein-equation`](https://kuprel.github.io/physics-lean/#linearized-einstein-equation) |
+| `scalar-vertex` | [`scalar-emission-vertex`](https://kuprel.github.io/physics-lean/#scalar-emission-vertex) |
+| `tree-poles` | [`tree-level-soft-poles`](https://kuprel.github.io/physics-lean/#tree-level-soft-poles) |
+| `double-soft` | [`double-soft-charge-closure`](https://kuprel.github.io/physics-lean/#double-soft-charge-closure) |
+| `spin-lift` | [`projective-poincare-lift`](https://kuprel.github.io/physics-lean/#projective-poincare-lift) |
+| `joint-momentum` | [`joint-momentum-measure`](https://kuprel.github.io/physics-lean/#joint-momentum-measure) |
+| `energy-cone` | [`positive-energy-spectrum`](https://kuprel.github.io/physics-lean/#positive-energy-spectrum) |
+| `radiative-modes` | [`physical-wave-polarizations`](https://kuprel.github.io/physics-lean/#physical-wave-polarizations) |
+| `curvature` | [`einstein-tensor-conservation`](https://kuprel.github.io/physics-lean/#einstein-tensor-conservation) |
+| `waves` | [`light-and-gravity-wave-speed`](https://kuprel.github.io/physics-lean/#light-and-gravity-wave-speed) |
+| `push-pull` | [`electric-repulsion-gravitational-attraction`](https://kuprel.github.io/physics-lean/#electric-repulsion-gravitational-attraction) |
+| `maxwell-curved` | [`curved-spacetime-maxwell`](https://kuprel.github.io/physics-lean/#curved-spacetime-maxwell) |
+| `first-order` | [`einstein-tensor-linearization`](https://kuprel.github.io/physics-lean/#einstein-tensor-linearization) |
+| `einstein` | [`einstein-equation-from-action`](https://kuprel.github.io/physics-lean/#einstein-equation-from-action) |
+| `charges` | [`charge-quantization-from-anomalies`](https://kuprel.github.io/physics-lean/#charge-quantization-from-anomalies) |
+| `black-hole-radius` | [`schwarzschild-radius`](https://kuprel.github.io/physics-lean/#schwarzschild-radius) |
+| `planck` | [`collider-gravity-bound`](https://kuprel.github.io/physics-lean/#collider-gravity-bound) |
+| `gibbs` | [`gibbs-entropy-maximum`](https://kuprel.github.io/physics-lean/#gibbs-entropy-maximum) |
+| `warm-horizons` | [`horizon-temperature`](https://kuprel.github.io/physics-lean/#horizon-temperature) |
+| `kms` | [`kms-boundary-condition`](https://kuprel.github.io/physics-lean/#kms-boundary-condition) |
+| `boson-mode` | [`thermal-boson-occupation`](https://kuprel.github.io/physics-lean/#thermal-boson-occupation) |
+| `focusing` | [`null-geodesic-focusing`](https://kuprel.github.io/physics-lean/#null-geodesic-focusing) |
+| `jacobson` | [`jacobson-einstein-equation`](https://kuprel.github.io/physics-lean/#jacobson-einstein-equation) |
+| `black-hole-temperature` | [`hawking-temperature`](https://kuprel.github.io/physics-lean/#hawking-temperature) |
+| `smallest-length` | [`gravitational-resolution-limit`](https://kuprel.github.io/physics-lean/#gravitational-resolution-limit) |
+| `quarter-area` | [`black-hole-area-entropy`](https://kuprel.github.io/physics-lean/#black-hole-area-entropy) |
+| `field-variation` | [`euler-lagrange-noether`](https://kuprel.github.io/physics-lean/#euler-lagrange-noether) |
+| `action-completion` | [`spin-two-self-coupling`](https://kuprel.github.io/physics-lean/#spin-two-self-coupling) |
+| `massive-response` | [`heavy-mass-expansion`](https://kuprel.github.io/physics-lean/#heavy-mass-expansion) |
+| `weak-charges` | [`weak-doublet-charges`](https://kuprel.github.io/physics-lean/#weak-doublet-charges) |
+| `colour-singlet` | [`colour-singlet-charges`](https://kuprel.github.io/physics-lean/#colour-singlet-charges) |
+| `yukawa` | [`neutral-yukawa-couplings`](https://kuprel.github.io/physics-lean/#neutral-yukawa-couplings) |
+| `null-pencil` | [`null-geodesic-deviation`](https://kuprel.github.io/physics-lean/#null-geodesic-deviation) |
+| `maxwell-rays` | [`maxwell-geometric-optics`](https://kuprel.github.io/physics-lean/#maxwell-geometric-optics) |
+| `fock` | [`fock-creation-annihilation`](https://kuprel.github.io/physics-lean/#fock-creation-annihilation) |
+| `free-field` | [`free-lattice-field`](https://kuprel.github.io/physics-lean/#free-lattice-field) |
+| `one-particle` | [`one-particle-sector`](https://kuprel.github.io/physics-lean/#one-particle-sector) |
+| `klein-gordon` | [`klein-gordon-packets`](https://kuprel.github.io/physics-lean/#klein-gordon-packets) |
+| `wave-equation` | [`schrodinger-wave-equation`](https://kuprel.github.io/physics-lean/#schrodinger-wave-equation) |
+| `exchange-force` | [`static-source-interaction`](https://kuprel.github.io/physics-lean/#static-source-interaction) |
+| `dirac` | [`dirac-mass-shell`](https://kuprel.github.io/physics-lean/#dirac-mass-shell) |
+| `gauge-principle` | [`local-phase-invariance`](https://kuprel.github.io/physics-lean/#local-phase-invariance) |
+| `qed` | [`quantum-electrodynamics`](https://kuprel.github.io/physics-lean/#quantum-electrodynamics) |
+| `coulomb` | [`one-photon-coulomb-law`](https://kuprel.github.io/physics-lean/#one-photon-coulomb-law) |
+| `hydrogen` | [`hydrogen-spectrum`](https://kuprel.github.io/physics-lean/#hydrogen-spectrum) |
+| `g-two` | [`electron-g-factor`](https://kuprel.github.io/physics-lean/#electron-g-factor) |
+| `alpha` | [`fine-structure-constant`](https://kuprel.github.io/physics-lean/#fine-structure-constant) |
+| `screen` | [`null-screen-ricci-trace`](https://kuprel.github.io/physics-lean/#null-screen-ricci-trace) |
+| `entropy-bound` | [`light-sheet-entropy-bound`](https://kuprel.github.io/physics-lean/#light-sheet-entropy-bound) |
+| `equal-record` | [`entropy-to-record-count`](https://kuprel.github.io/physics-lean/#entropy-to-record-count) |
+| `sheet-count` | [`light-sheet-record-bound`](https://kuprel.github.io/physics-lean/#light-sheet-record-bound) |
+| `area-capacity` | [`capture-record-bound`](https://kuprel.github.io/physics-lean/#capture-record-bound) |
+| `H` | [`conditional-area-bound`](https://kuprel.github.io/physics-lean/#conditional-area-bound) |
+| `bits` | [`fixed-bit-density-obstruction`](https://kuprel.github.io/physics-lean/#fixed-bit-density-obstruction) |
+| `saturation` | [`horizon-bound-equality`](https://kuprel.github.io/physics-lean/#horizon-bound-equality) |
+| `bekenstein` | [`bekenstein-bound`](https://kuprel.github.io/physics-lean/#bekenstein-bound) |
+| `ads` | [`anti-de-sitter-metric`](https://kuprel.github.io/physics-lean/#anti-de-sitter-metric) |
+| `ads-scalar` | [`ads-scalar-modes`](https://kuprel.github.io/physics-lean/#ads-scalar-modes) |
+| `area-entanglement` | [`ads-interval-entropy`](https://kuprel.github.io/physics-lean/#ads-interval-entropy) |
+| `btz` | [`rotating-btz-black-hole`](https://kuprel.github.io/physics-lean/#rotating-btz-black-hole) |
+| `cardy` | [`cardy-btz-entropy`](https://kuprel.github.io/physics-lean/#cardy-btz-entropy) |
+| `hawking-page` | [`hawking-page-transition`](https://kuprel.github.io/physics-lean/#hawking-page-transition) |
+| `boundary-gravity` | [`ads3-boundary-reconstruction`](https://kuprel.github.io/physics-lean/#ads3-boundary-reconstruction) |
+| `boundary-stress` | [`boundary-stress-to-metric`](https://kuprel.github.io/physics-lean/#boundary-stress-to-metric) |
+| `central-charge` | [`brown-henneaux-central-charge`](https://kuprel.github.io/physics-lean/#brown-henneaux-central-charge) |
+| `ads-killing` | [`ads-killing-fields`](https://kuprel.github.io/physics-lean/#ads-killing-fields) |
+| `scalar-field` | [`charged-scalar-field`](https://kuprel.github.io/physics-lean/#charged-scalar-field) |
+| `vacuum-normalization` | [`scalar-vacuum-correlator`](https://kuprel.github.io/physics-lean/#scalar-vacuum-correlator) |
+| `compton-tree` | [`tree-level-compton-scattering`](https://kuprel.github.io/physics-lean/#tree-level-compton-scattering) |
+| `static-exchange` | [`maxwell-static-exchange`](https://kuprel.github.io/physics-lean/#maxwell-static-exchange) |
+| `register-region` | [`register-area-bound`](https://kuprel.github.io/physics-lean/#register-area-bound) |
+| `ads-rigidity` | [`ads3-vacuum-rigidity`](https://kuprel.github.io/physics-lean/#ads3-vacuum-rigidity) |
+| `propagators` | [`free-propagator-limits`](https://kuprel.github.io/physics-lean/#free-propagator-limits) |
+| `occupation-basis` | [`fock-occupation-basis`](https://kuprel.github.io/physics-lean/#fock-occupation-basis) |
+| `dirac-soft` | [`dirac-soft-photon-emission`](https://kuprel.github.io/physics-lean/#dirac-soft-photon-emission) |
+
+## Cited results (3)
+
+| Former ID | Current ID |
+| --- | --- |
+| `every-spin` | [`general-spin-statistics`](https://kuprel.github.io/physics-lean/#general-spin-statistics) |
+| `anomalies` | [`gauge-anomaly-cancellation`](https://kuprel.github.io/physics-lean/#gauge-anomaly-cancellation) |
+| `formula` | [`leading-gravity-matter-action`](https://kuprel.github.io/physics-lean/#leading-gravity-matter-action) |
+
+## Open problems (21)
+
+| Former ID | Current ID |
+| --- | --- |
+| `projective-visibility` | [`singlet-projective-visibility`](https://kuprel.github.io/physics-lean/#singlet-projective-visibility) |
+| `measurement-outcomes` | [`single-measurement-outcome`](https://kuprel.github.io/physics-lean/#single-measurement-outcome) |
+| `distinct-models` | [`energy-ratios-across-models`](https://kuprel.github.io/physics-lean/#energy-ratios-across-models) |
+| `superposed-orders` | [`superposed-causal-orders`](https://kuprel.github.io/physics-lean/#superposed-causal-orders) |
+| `planck-dynamics` | [`planck-scale-graviton-dispersion`](https://kuprel.github.io/physics-lean/#planck-scale-graviton-dispersion) |
+| `nine-axiom-model` | [`gravity-coupling-from-nine-axioms`](https://kuprel.github.io/physics-lean/#gravity-coupling-from-nine-axioms) |
+| `critical-ising` | [`critical-3d-ising-limit`](https://kuprel.github.io/physics-lean/#critical-3d-ising-limit) |
+| `atomic-scattering` | [`atomic-radiative-decay`](https://kuprel.github.io/physics-lean/#atomic-radiative-decay) |
+| `particle-content` | [`cp-violation-three-families`](https://kuprel.github.io/physics-lean/#cp-violation-three-families) |
+| `neutrino-charges` | [`majorana-charge-quantization`](https://kuprel.github.io/physics-lean/#majorana-charge-quantization) |
+| `dark-matter` | [`scalar-dark-matter`](https://kuprel.github.io/physics-lean/#scalar-dark-matter) |
+| `baryon-asymmetry` | [`heavy-neutrino-baryogenesis`](https://kuprel.github.io/physics-lean/#heavy-neutrino-baryogenesis) |
+| `cosmological-constant` | [`vacuum-energy-gravity`](https://kuprel.github.io/physics-lean/#vacuum-energy-gravity) |
+| `joint-records` | [`jointly-accessible-records`](https://kuprel.github.io/physics-lean/#jointly-accessible-records) |
+| `area-bound` | [`area-bound-from-nine-axioms`](https://kuprel.github.io/physics-lean/#area-bound-from-nine-axioms) |
+| `sheet-completeness` | [`light-sheet-completeness`](https://kuprel.github.io/physics-lean/#light-sheet-completeness) |
+| `black-hole-capture` | [`capture-with-backreaction`](https://kuprel.github.io/physics-lean/#capture-with-backreaction) |
+| `heat-cost` | [`correlated-bath-heat-cost`](https://kuprel.github.io/physics-lean/#correlated-bath-heat-cost) |
+| `imperfect-decoding` | [`imperfect-decoding-entropy`](https://kuprel.github.io/physics-lean/#imperfect-decoding-entropy) |
+| `boundary-realization` | [`bulk-boundary-stress-matching`](https://kuprel.github.io/physics-lean/#bulk-boundary-stress-matching) |
+| `evaporation-unitarity` | [`black-hole-evaporation-unitarity`](https://kuprel.github.io/physics-lean/#black-hole-evaporation-unitarity) |
+
+## Unproven links (13)
+
+Link IDs use the source and destination separated by `>`. All of these dependencies still involve a cited result.
+
+| Former link ID | Current link ID |
+| --- | --- |
+| `spin-statistics>every-spin` | `free-spin-statistics>general-spin-statistics` |
+| `charge>anomalies` | `charge-conservation>gauge-anomaly-cancellation` |
+| `symmetry-group>anomalies` | `charge-lie-algebra>gauge-anomaly-cancellation` |
+| `equivalence>anomalies` | `universal-gravitational-coupling>gauge-anomaly-cancellation` |
+| `anomalies>charges` | `gauge-anomaly-cancellation>charge-quantization-from-anomalies` |
+| `charges>formula` | `charge-quantization-from-anomalies>leading-gravity-matter-action` |
+| `symmetry-group>formula` | `charge-lie-algebra>leading-gravity-matter-action` |
+| `maxwell-curved>formula` | `curved-spacetime-maxwell>leading-gravity-matter-action` |
+| `einstein>formula` | `einstein-equation-from-action>leading-gravity-matter-action` |
+| `every-spin>formula` | `general-spin-statistics>leading-gravity-matter-action` |
+| `all-particles>formula` | `positive-energy-classification>leading-gravity-matter-action` |
+| `qed>formula` | `quantum-electrodynamics>leading-gravity-matter-action` |
+| `formula>planck` | `leading-gravity-matter-action>collider-gravity-bound` |

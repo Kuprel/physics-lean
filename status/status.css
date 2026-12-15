@@ -156,11 +156,13 @@ table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabula
 table.data tr:hover td{background:var(--hover)}
 
 /* tooltip */
-.tip{position:fixed;z-index:20;pointer-events:none;max-width:22rem;background:var(--surface);color:var(--ink);
+.tip{position:fixed;z-index:20;pointer-events:none;max-width:min(22rem,calc(100vw - 16px));background:var(--surface);color:var(--ink);
   border:1px solid var(--rule);border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.16);padding:.55rem .7rem;
   font:400 .82rem/1.4 var(--font-display);opacity:0;transition:opacity .08s}
 .tip.on{opacity:1}
 .tip b{font-weight:650}
+.tip .map-id{margin:.15rem 0 .3rem;color:var(--muted);overflow-wrap:anywhere}
+.tip .map-id code{color:var(--ink);font-size:.8rem}
 .tip .k{color:var(--muted)}
 .tip .row{display:flex;justify-content:space-between;gap:1rem}
 .tip .row span:last-child{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
@@ -187,14 +189,6 @@ table.data tr:hover td{background:var(--hover)}
 }
 
 /* Open work is grouped separately from the Lean dependency matrix. */
-.bound-paths {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-.bound-paths section {border-top:2px solid var(--c-assumed);padding-top:.8rem}
-.bound-paths section:first-child {border-color:var(--c-checked)}
-.bound-paths h3 {margin:0;font-size:1rem}
-.bound-paths ul {padding:0;margin:.5rem 0 0;list-style:none}
-.bound-paths li {padding:.35rem 0}
-.bound-paths li a {color:var(--ink);text-decoration:none}
-.bound-paths li a:hover {text-decoration:underline}
 .task-subjects {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2rem;
   font:500 .88rem/1.35 var(--font-display)}
 .task-subjects h3 {margin:0 0 .6rem;font-size:1rem}
@@ -211,5 +205,5 @@ table.data tr:hover td{background:var(--hover)}
 .task-subjects details[open] {grid-column:1/-1}
 .task-subjects ul {margin:.4rem 0 0;padding:0 .75rem;border-left:2px solid var(--rule)}
 .task-subjects li {padding:.24rem 0}
-@media (max-width:1050px) {.task-subjects,.bound-paths {grid-template-columns:1fr}}
+@media (max-width:1050px) {.task-subjects {grid-template-columns:1fr}}
 @media (max-width:520px) {.task-subjects .subject {grid-template-columns:1fr}}

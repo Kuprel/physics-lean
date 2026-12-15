@@ -39,8 +39,8 @@ in SphereRecovery discharge the mathematical inputs of the earlier proofs.
 `shared_bit_bound` includes the exceptional case. `bit_dimension` derives
 three dimensions from the counted model. `pair_states` keeps the face
 extension, reachability and possible mirror in the two-qubit statement.
-The proof map follows `given-weights` to `given-turns` to `pole-turns` and
-`link-needs-three`.
+The proof map follows `rotation-weight-planes` to `transitive-sphere-actions` to `pole-stabilizers` and
+`interacting-bit-dimension-bound`.
 
 ## Historical analysis
 
@@ -53,8 +53,8 @@ The original estimates and recommendations below predate the proof by weights.
 `Turns.bit_has_three_dimensions_of_transitive`, `Turns.qubit_bit_has_three_dimensions_of_transitive`,
 `Turns.bit_has_three_dimensions` (Turns.lean), and `QubitFromPairs.bit_is_the_bloch_ball_of_pairs` and
 `QubitFromPairs.bloch_ball_of_pairs_example`. `Counting.lean` names it only in its docstring. On the map the only
-arrow out of `given-turns` is `given-turns>link-needs-three` (kind `cited`), and the 64 dependants all come
-through `link-needs-three`.
+arrow out of `transitive-sphere-actions` is `transitive-sphere-actions>interacting-bit-dimension-bound` (kind `cited`), and the 64 dependants all come
+through `interacting-bit-dimension-bound`.
 
 **What the proof does with it.** `link_needs_three_of_transitive` uses `hTT` once. It gets a set of turns about the
 pole and feeds it to the table algebra:
@@ -136,7 +136,7 @@ is their fundamental `G₂` is still cited.
 
 No further source (Borel 1950 or a modern survey) is added until its DOI and its text are both checked.
 
-Drop `fultonharris1991#Exercise 22.27` from `given-turns` at install time. The exercise number was not
+Drop `fultonharris1991#Exercise 22.27` from `transitive-sphere-actions` at install time. The exercise number was not
 verified. Their `G₂` is the fundamental representation; Bryant's phi-stabilizer is tied to it only by the
 cited identification above.
 
@@ -358,7 +358,7 @@ When a later session installs the drafts:
   Its input becomes `hS : ∀ (hn : Even n), 4 ≤ n → PoleTurnsSpreadAt n hn`, discharged by
   `spreadAt_of_classification` when the cited `Prop` is assumed. The qubit example at `n = 2` does not
   need that `Prop`.
-* `map/data-1.js`, box `given-turns`:
+* `map/data-1.js`, box `transitive-sphere-actions`:
   * `t`: "Which closed groups can move every point of an even-dimensional sphere to every other".
   * `src`: `masanes2011#Section IV E`, `masanes2014#Section IV A`, `masanes2014#Appendix A`,
     `masanes2014#Appendix F.2`, `bryant2006`, and `montgomery1943` / `borel1949` only as cited by those
@@ -371,12 +371,12 @@ When a later session installs the drafts:
     is why `PoleTurnsSpreadAt` requires `Even n`. The `SU(3)` polynomial check is proved. The list of groups
     stays cited. Do not attribute a specific theorem to Montgomery-Samelson or Borel.
   * `lean`: the draft names, after they have been installed.
-* `link-needs-three`: the proof needs that no two-sided table space has dimension `n` or `n + 1`
+* `interacting-bit-dimension-bound`: the proof needs that no two-sided table space has dimension `n` or `n + 1`
   (`PoleTurnsSpreadAt`, for even `n` with `4 ≤ n`), which the cited linear form gives.
-* `map/formal.js`: keep `given-turns>link-needs-three` as `cited`.
+* `map/formal.js`: keep `transitive-sphere-actions>interacting-bit-dimension-bound` as `cited`.
 * `map/sources.js`: add `bryant2006`. Add `hopfsamelson1940` and `steenrod1951` only if the note in §1.3
   goes on the page. Do not add Milnor until that paper is checked.
-* `TODO.md`: mark the scope note done only after install, and replace the "Published · `given-turns`" item
+* `TODO.md`: mark the scope note done only after install, and replace the "Published · `transitive-sphere-actions`" item
   with a note that M1 to M3 narrow the citation as above, that `Spin(7)` is not needed, and that the
   classification stays cited (estimate > 1000 h). Do not schedule a proof of it.
 

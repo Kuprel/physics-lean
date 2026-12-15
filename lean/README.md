@@ -51,6 +51,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 ## Updating the map and research list
 
 Give each new physical claim a stable MapID in the relevant map data file.
+Use a descriptive ID with hyphens. The `given-` prefix identifies an assumption.
+The [ID changes](../map/ID-changes.md) list the former and current IDs.
+Use the current ID in TODO, dependencies, and links. [ids.js](../map/ids.js)
+keeps old bookmarks and the dates of the first checked proofs working.
 Place each result, assumption or citation once in [branches.js](../map/branches.js).
 Each subject has five landmarks and a list of further results. Use `d` for
 proof dependencies and `related` for useful reading links. The theorem explorer
