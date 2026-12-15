@@ -13,6 +13,13 @@ given-field
   Establish their mass and charge relations, the spin sums under momentum
   reversal and a nonvanishing spacelike two-point function.
 
+given-field
+  Derive the Källén–Lehmann representation of the connected vacuum two-point
+  function of a Hermitian scalar field from positivity, translation and
+  Lorentz covariance and the spectrum condition. For an isolated stable mass
+  with nonzero field overlap, identify the positive point mass in the
+  spectral measure and the residue of the propagator pole.
+
 every-spin
   Prove spin-statistics for every finite spin and for interacting fields
   satisfying the locality and spectrum hypotheses.
@@ -21,10 +28,23 @@ no-signal
   Prove spacelike commutation of local observables and no signalling for
   operations supported in spacelike separated regions.
 
+interacting-fields
+  Construct Haag–Ruelle incoming and outgoing scattering states for an
+  isolated positive-mass shell in a local theory with a unique vacuum,
+  positive energy and local operators coupling to that shell. Prove the
+  limits for packets with disjoint velocity supports and extend them to
+  isometries from the asymptotic Fock space.
+
 given-vertex
   Derive the tree amplitude for a specified interaction from the Dyson
   expansion. Obtain the vertex from the covariant derivative, the propagator
   from the free wave operator and the exchange sign.
+
+qed
+  Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
+  the charge-stripped vertex and the inverse electron propagator. Prove it
+  order by order in a gauge-preserving regularization of QED. Verify it at
+  one loop and deduce Z₁ = Z₂ in a compatible renormalization scheme.
 
 g-two
   Calculate the one-loop correction (g − 2)/2 = α/(2π).
