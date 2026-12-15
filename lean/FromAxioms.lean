@@ -302,6 +302,17 @@ import FromAxioms.RodCalibration
 import FromAxioms.FreeAction
 import FromAxioms.ParticleFrames
 import FromAxioms.PartOnePremises
+import FromAxioms.FirstOrderAction
+import FromAxioms.PalatiniVariation
+import FromAxioms.EinsteinForce
+import FromAxioms.EinsteinSheet
+import FromAxioms.SphericalVacuum
+import FromAxioms.AnomalyTraces
+import FromAxioms.MaxwellAction
+import FromAxioms.HiggsTerms
+import FromAxioms.MassiveResponse
+import FromAxioms.PlanckResponse
+import FromAxioms.GravityActionLinks
 
 /-!
 # From axioms
@@ -447,8 +458,10 @@ Each file follows one step of the page.
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
+| 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
+| 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
@@ -471,9 +484,11 @@ Each file follows one step of the page.
 | 8, 9 | `Hydrogen` | hydrogen energies and spatial multiplicities in regular channels |
 | 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
+| 10 | `AnomalyTraces`, `HiggsTerms` | charge constraints from chiral traces, neutral Yukawa couplings and the scalar potential |
 | 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
+| 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
 | 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
@@ -483,7 +498,9 @@ Each file follows one step of the page.
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
+| The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
