@@ -1,3 +1,4 @@
+import FromAxioms.PairLocal
 import FromAxioms.Turns
 import FromAxioms.TwoBits
 
@@ -552,9 +553,9 @@ for `B` the ordinary dot product of triples, and for `𝒢` the set made of the 
 `localPair A A'`, the SWAP gate and the CNOT gate, the last two acting on triples as in
 `swapAndCnot_of_gates`. Then `B` is positive and kept by every change in `𝒢`, `𝒢` holds every
 pair of local rotations, and `𝒢` meets `SwapAndCnot`. The SWAP and CNOT maps are shown here to
-be the actions of the quantum gates. That each `localPair A A'` is the action of a product
-`U ⊗ V` of one-qubit unitaries is a standard fact that this file does not prove
-(`TwoBits.turn_blochPair` proves it for turns about the poles). -/
+be the actions of the quantum gates, and each `localPair A A'` is the action of a product
+`U ⊗ V` of one-qubit unitaries by `PairLocal.exists_unitary_of_rotations`. So every change in
+`𝒢` is the action of a two-qubit unitary. -/
 theorem reversible_keeps_length_hypotheses_hold :
     ∃ (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ) (𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)),
       (∀ v, v ≠ 0 → 0 < B v v) ∧ (∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v) ∧
@@ -899,7 +900,8 @@ Assume nonnegative odds for product measurements (`hP`), A3 for the pair (`hA3`:
 bit is a straight-line image of the unit ball of a bit), and that each ball can be turned
 about its pole by every rotation (`hL`). Assume that the two products "both read 0" and "both
 read 1" are states (`h00`, `h11`). Finally assume that every extreme state of the shared bit
-has length 3. This last assumption is not proved here. It would follow from three facts: the
+has length 3. This file does not prove this last assumption; `PairStates.length_of_extreme`
+does, and `PairStates.pair_is_two_qubits` uses it. It follows from three facts: the
 reversible changes keep length (`reversible_keeps_length`); by A4 they carry the product "both
 read 0", which has length 3, to every extreme state of `𝒮`; and every extreme state of the
 shared bit is an extreme state of `𝒮`, because the shared bit is a face of `𝒮` (the states

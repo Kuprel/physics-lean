@@ -40,16 +40,23 @@ kept in `lean/drafts/`, which Lean does not build. To install one, move it
 into `lean/FromAxioms`, register it in `FromAxioms.lean` and
 `tools/mksources.py`, and follow [Verification and handoff](#verification-and-handoff).
 
-- [ ] **Pair step of `quantum-theory`** (Masanes and Müller 2011). Plan:
-  [lean/drafts/pairs/PLAN.md](lean/drafts/pairs/PLAN.md). Done and
-  reviewed: M1 `PairPauli` (Pauli coordinates and the trace rule), M2
-  `PairLocal` (local turns and pure states) and M3 `PairLength` (their
-  Lemma 8 and Theorem 5, with their Lemma 7 as the named hypothesis
-  `SwapAndCnot`; `swapAndCnot_of_gates` meets it with two-qubit gates) and
-  M4 `PairStates` (`pair_is_two_qubits`: the states are the 4×4 density
-  matrices, and the trace rule holds for all of them). Left: join the four
-  files into the library (each restates the earlier ones' results as
-  hypotheses) and put the result on the map.
+- [ ] **Pair step of `quantum-theory`, the rest** (Masanes and Müller 2011).
+  Plans: [lean/drafts/pairs/PLAN.md](lean/drafts/pairs/PLAN.md) (M1 to M4,
+  done and installed) and [main-next](lean/drafts/plans/main-next.md).
+  `PairStates.pair_is_two_qubits` gives the states of two bits as the 4×4
+  density matrices up to a mirror of one chart, and
+  `PairStates.measurement_trace_rule` gives the trace rule, from named inputs
+  (box `two-qubits`). Still open: prove Masanes and Müller's Lemma 7, the
+  hypothesis `hsc` (`PairLength.SwapAndCnot`), from A3 and A4 (their
+  Appendix A); obtain the invariant form `B` (`hBpos`, `hBinv`) from
+  `Averaging.exists_invariant_inner` for the compact group of reversible
+  changes of the pair, after carrying the triples to a Euclidean space (their
+  Lemma 2); derive `hlocG`, that every pair of local rotations is a
+  reversible change, from `Turns` and locality; and the dynamics: the
+  reversible changes are exactly the unitary conjugations, the group `PU(4)`,
+  so an interaction between the bits is forced (their Section IV I).
+  `PairStates.pair_keeps_trace` gives the hypothesis of Wigner's theorem for
+  that step, in the first case.
 - [ ] **`given-linear` by Zeeman's theorem.** Plan:
   [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
   Done and reviewed: M1 `CausalCone` (light cones, light rays and their
@@ -109,15 +116,13 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   interaction between the bits is forced, and the trace rule holds (Masanes
   and Müller 2011). In progress; see Pair step in
   [Work in progress and plans](#work-in-progress-and-plans).
-- [ ] Prove the two inputs that `PairLength.reversible_keeps_length` takes
-  as given: reversible changes act linearly on the Pauli coordinates of a
-  pair (Masanes and Müller, Lemma 1), and they fix the maximally mixed state,
-  the zero triple (their eq. 12). Until then name both on the theorem and on
-  the `quantum-theory` box. Both follow from A1 to A5 in the paper.
-- [ ] Give `reversible_keeps_length` a witness built from real two-qubit
-  unitaries. The present one uses a map that swaps two coordinates and is not
-  the action of any unitary, so it shows only that the hypotheses are
-  consistent, not that quantum theory meets them.
+- [ ] Prove the two inputs that `PairStates.pair_is_two_qubits` names as
+  `haff` and `hfix`: reversible changes act as affine maps on the Pauli
+  coordinates of a pair (Masanes and Müller, Lemma 1), and they fix the
+  maximally mixed state, the zero triple (their eq. 12). Together they make
+  each change linear, which `PairLength.reversible_keeps_length` still takes
+  through the type of its set `𝒢`. Both are named on the `two-qubits` box.
+  Both follow from A1 to A5 in the paper.
 
 ### Assumptions that can be proved
 
@@ -869,6 +874,28 @@ as assumptions even when all the mathematics downstream has been checked.
   two-qubit states. `matchingState a b s` is the Step 4 matrix on the span of
   `00` and `11`. It is a state exactly when `s^2 + a^2 + b^2 ≤ 1`, and its
   ball coordinates are `shape s (reflectionOf (a, b))`.
+- [x] The pair step, in [PairPauli.lean](lean/FromAxioms/PairPauli.lean),
+  [PairLocal.lean](lean/FromAxioms/PairLocal.lean),
+  [PairLength.lean](lean/FromAxioms/PairLength.lean) and
+  [PairStates.lean](lean/FromAxioms/PairStates.lean) (Masanes and Müller
+  2011, Section IV I and Appendix A). Each triple is read from exactly one
+  Hermitian 4×4 matrix of trace one, and lies in `qubitPairs` exactly when
+  that matrix is positive semidefinite (`exists_unique_trace_rule`,
+  `mem_qubitPairs_iff`). Local unitaries act as `localPair A B`, and every
+  pair of rotations arises (`blochPair_local`, `exists_unitary_of_rotations`).
+  By the Schmidt form, a convex set that holds the shared bit of two qubits
+  (`qubitShared`) and is closed under local rotations holds every two-qubit
+  state (`qubitPairs_subset`). Their Lemma 8 (`reversible_keeps_length`) and
+  the end of Theorem 5 (`shared_is_qubit`) take Lemma 7 as the named
+  hypothesis `SwapAndCnot`, which the SWAP and CNOT gates meet
+  (`swapAndCnot_of_gates`). `pair_is_two_qubits` joins the four files with
+  none of their results as hypotheses: the state set is `qubitPairs` or its
+  mirror in the second chart. `measurement_trace_rule` gives the trace rule
+  for every measurement, and `pair_keeps_trace` shows that in the first case
+  every reversible change keeps `tr(ρσ)`. The named inputs are `haff`,
+  `hfix`, `hG`, the form `B`, `hlocG`, `hsc` and `htrans`, and
+  `qubitPairs_meets_chain_hypotheses` meets all of them with every unitary
+  conjugation and the dot product.
 - [x] `ThreeDimensions.bit_has_three_dimensions` takes a continuous flip of the
   pole in place of `2 ≤ n + 1`. `two_le_of_smooth_flip` derives `2 ≤ d` from
   that flip. On a line that flip is `Reversible.no_smooth_flip_line`, from

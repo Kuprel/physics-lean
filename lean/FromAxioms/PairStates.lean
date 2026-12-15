@@ -1,3 +1,4 @@
+import FromAxioms.PairLength
 import FromAxioms.Turns
 import FromAxioms.TwoBits
 import FromAxioms.Universal
@@ -19,35 +20,40 @@ written out in full: the length of `ω` is `|x|² + |y|² + Σ T_ij²`.
   the last hypothesis of `PairLength.shared_is_qubit`.
 * `pure_mem_extremePoints`: if the shared bit is the shared bit of two qubits and the local
   rotations keep the state set, every pure two-qubit state is an extreme state.
-* `states_eq_qubitPairs`: under the same hypotheses, with a set of reversible changes that keeps
-  length and reaches every extreme state from "both read 0", the state set is exactly the set
-  of two-qubit states (Masanes and Mueller, Theorem 6).
+* `states_eq_qubitPairs`: under the same hypotheses, with a set of affine reversible changes
+  that fix the zero triple, keep length and reach every extreme state from "both read 0", the
+  state set is exactly the set of two-qubit states (Masanes and Mueller, Theorem 6).
 * `measurement_trace_rule`: every straight-line rule that gives each two-qubit state a number
   between 0 and 1 is `ρ ↦ re tr(E ρ)` for a matrix `E` with `0 ≤ E ≤ 1`.
-* `reversible_keeps_trace`: a change that keeps length and keeps the two-qubit states keeps
-  `tr(ρ σ)` between density matrices. Restricted to pure states (which go to pure states, since
-  `tr ρ²` is kept), this is the hypothesis of Wigner's theorem, the next step, not used here.
+* `reversible_keeps_trace`: an affine change that fixes the zero triple, keeps length and keeps
+  the two-qubit states keeps `tr(ρ σ)` between density matrices. Restricted to pure states
+  (which go to pure states, since `tr ρ²` is kept), this is the hypothesis of Wigner's theorem,
+  the next step, not used here.
 * `pair_is_two_qubits`: the whole chain, from the axioms' readings plus the named inputs listed
-  in its docstring. A convex state set
-  with nonnegative product odds, A3 for the pair, the product "both read 0", and a set of linear
-  reversible changes that keeps a positive form, holds the local rotations, meets the cited
-  swap and CNOT condition and reaches every extreme state from "both read 0", is the set of
-  two-qubit states, or its mirror image in the chart of the second bit.
+  in its docstring. A convex state set with nonnegative product odds, A3 for the pair, the
+  product "both read 0", and a set of reversible changes that are affine, fix the zero triple,
+  keep a positive form, hold the local rotations, meet the cited swap and CNOT condition and
+  reach every extreme state from "both read 0", is the set of two-qubit states, or its mirror
+  image in the chart of the second bit.
+* `pair_keeps_trace`: under the hypotheses of `pair_is_two_qubits` on the reversible changes,
+  when the states are the two-qubit states (its first case), every reversible change keeps
+  `tr(ρ σ)`.
 * `qubitPairs_meets_states_hypotheses`, `qubitPairs_meets_trace_hypotheses`,
   `measurement_trace_rule_hypotheses_hold`, `qubitPairs_meets_chain_hypotheses`: with two
   qubits, the unitary conjugations and the dot product of triples, every hypothesis of these
   theorems holds.
 
-Results proved in the earlier files of this step (`PairPauli`, `PairLocal`, `PairLength`) enter
-as hypotheses with the same names and statements, so this file checks on its own against the
-library. Each one is a theorem there, not a cited result.
+The results of the earlier files of this step (`PairPauli`, `PairLocal`, `PairLength`) are used
+as proved theorems; none of them is a hypothesis here.
 
-What is taken for granted. The reversible changes are linear maps of triples. This holds when
-they act linearly on states and keep the maximally mixed state, the zero triple, fixed
-(Masanes and Mueller, Lemma 1 and eq. (12)); neither fact is proved here. In
+What is taken for granted, each as a named hypothesis. The reversible changes are maps of
+triples that are affine (`haff`: Masanes and Mueller, Lemma 1, reversible changes act linearly on
+unnormalized states) and fix the zero triple, the maximally mixed state of the pair (`hfix`:
+their eq. (12)); together these make each change linear. Neither fact is proved here. In
 `pair_is_two_qubits` the invariant positive form `B` is a hypothesis: for a compact group it is
 an average over the group (`Averaging.exists_invariant_inner`, after carrying the triples to a
-Euclidean space), and the swap and CNOT condition is Masanes and Mueller's Lemma 7, cited.
+Euclidean space), and the swap and CNOT condition `PairLength.SwapAndCnot` is Masanes and
+Mueller's Lemma 7, cited.
 
 How the proof differs from the paper. Masanes and Mueller argue that each rank-one projector
 `|ψ⟩⟨ψ|` gives an allowed measurement and that these effects generate all effects. Here the
@@ -290,15 +296,15 @@ theorem extremePoints_of_sharedBit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) {ω 
   obtain ⟨e3, e4⟩ := zero_of _ _ p3 p4 k2
   exact hω.2 ⟨hx₁, e1, e3⟩ ⟨hx₂, e2, e4⟩ ⟨a, b, ha, hb, hab, hx⟩
 
-/-- **A4 gives the extreme states of the shared bit length 3.** Let `𝒢` be a set of linear
-changes of triples that keep length, and assume that every extreme state of `𝒮` is the image
-of the product "both read 0" under some change in `𝒢` (A4 read with the reversible changes:
-they carry each pure state to each other). With nonnegative product odds, every extreme state
-of the shared bit is an extreme state of `𝒮` (`extremePoints_of_sharedBit`), so it has the
-length of "both read 0", which is 3. This is the last hypothesis of
-`PairLength.shared_is_qubit`. -/
+/-- **A4 gives the extreme states of the shared bit length 3.** Let `𝒢` be a set of changes of
+triples (any maps; linearity is not needed here) that keep length, and assume that every extreme
+state of `𝒮` is the image of the product "both read 0" under some change in `𝒢` (A4 read with
+the reversible changes: they carry each pure state to each other). With nonnegative product
+odds, every extreme state of the shared bit is an extreme state of `𝒮`
+(`extremePoints_of_sharedBit`), so it has the length of "both read 0", which is 3. This is the
+last hypothesis of `PairLength.shared_is_qubit`. -/
 theorem length_of_extreme {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮)
-    {𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)}
+    {𝒢 : Set (Pair 2 → Pair 2)}
     (hlen : ∀ g ∈ 𝒢, ∀ ω : Pair 2,
       (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 + ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
         ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j)
@@ -316,27 +322,19 @@ theorem length_of_extreme {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮)
 /-- **Every pure two-qubit state is an extreme state.** Assume nonnegative product odds, that
 the shared bit of `𝒮` is the shared bit of two qubits, and that local rotations keep `𝒮`.
 Then the reading of `|ψ⟩⟨ψ|`, for every unit vector `ψ` of two qubits, is an extreme point of
-`𝒮`. Proof: by the Schmidt form (`pure_eq_local_shared`, proved in `PairLocal`) the pure state
-is a local unitary image of a pure state of the shared bit, and local unitaries act on triples
-as local rotations (`blochPair_local`, proved in `PairLocal`). A pure state of the shared bit is
-a point of the sphere of a ball, so it is extreme in the shared bit, hence in `𝒮`
-(`extremePoints_of_sharedBit`), and local rotations that keep `𝒮` keep its extreme points. -/
+`𝒮`. Proof: by the Schmidt form (`PairLocal.pure_eq_local_shared`) the pure state is a local
+unitary image of a pure state of the shared bit, and local unitaries act on triples as local
+rotations (`PairLocal.blochPair_local`). A pure state of the shared bit is a point of the sphere
+of a ball, so it is extreme in the shared bit, hence in `𝒮` (`extremePoints_of_sharedBit`), and
+local rotations that keep `𝒮` keep its extreme points. -/
 theorem pure_mem_extremePoints
-    (blochPair_local : ∀ {U V : Matrix (Fin 2) (Fin 2) ℂ}, Uᴴ * U = 1 → Vᴴ * V = 1 →
-      ∃ A ∈ Turns.rotationsThree, ∃ B ∈ Turns.rotationsThree,
-        ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) = Turns.localPair A B (blochPair ρ))
-    (pure_eq_local_shared : ∀ {ψ : Fin 2 × Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 →
-      ∃ U V : Matrix (Fin 2) (Fin 2) ℂ, Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧
-        ∃ a b s : ℝ, s ^ 2 + a ^ 2 + b ^ 2 = 1 ∧
-          Universal.ketbra ψ ψ = (U ⊗ₖ V) * matchingState a b s * (U ⊗ₖ V)ᴴ)
     {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hshared : sharedBit 𝒮 = qubitShared)
     (hloc : ∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ 𝒮,
       Turns.localPair A B ω ∈ 𝒮)
     {ψ : Fin 2 × Fin 2 → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
     blochPair (Universal.ketbra ψ ψ) ∈ 𝒮.extremePoints ℝ := by
-  obtain ⟨U, V, hU, hV, a, b, s, hs, hψeq⟩ := pure_eq_local_shared hψ
-  obtain ⟨A, hA, B, hB, hAB⟩ := blochPair_local hU hV
+  obtain ⟨U, V, hU, hV, a, b, s, hs, hψeq⟩ := PairLocal.pure_eq_local_shared hψ
+  obtain ⟨A, hA, B, hB, hAB⟩ := PairLocal.blochPair_local hU hV
   have hM : (matchingState a b s).IsHermitian :=
     ((matchingState_posSemidef_iff a b s).mpr hs.le).isHermitian
   rw [hψeq, hAB _ hM, bloch_matching]
@@ -346,46 +344,32 @@ theorem pure_mem_extremePoints
     exact shape_mem_extremePoints hs
   exact localPair_mem_extremePoints hA hB hloc hext
 
+/-! ## Affine changes that fix the zero triple -/
+
+/-- An affine change of triples that fixes the zero triple is linear. -/
+private theorem exists_linear {g : Pair 2 → Pair 2}
+    (haff : ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : g 0 = 0) :
+    ∃ L : Pair 2 →ₗ[ℝ] Pair 2, ⇑L = g := by
+  obtain ⟨f, rfl⟩ := haff
+  refine ⟨f.linear, funext fun v => ?_⟩
+  have h := f.linearMap_vsub v 0
+  simpa [vsub_eq_sub, hfix] using h
+
+/-- Each change of a set of affine changes that fix the zero triple is a linear map whose
+underlying function lies in the set. -/
+private theorem linear_set {𝒢 : Set (Pair 2 → Pair 2)}
+    (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0) :
+    ∀ g ∈ 𝒢, ∃ L : Pair 2 →ₗ[ℝ] Pair 2, ⇑L ∈ 𝒢 ∧ ⇑L = g := by
+  intro g hg
+  obtain ⟨L, hL⟩ := exists_linear (haff g hg) (hfix g hg)
+  refine ⟨L, ?_, hL⟩
+  rw [hL]
+  exact hg
+
 /-! ## The states are the density matrices -/
 
-/-- **The states of the pair are exactly the two-qubit states** (Masanes and Mueller 2011,
-Theorem 6).
-
-Hypotheses on the state set `𝒮`: it is convex (mixtures), product measurements get
-nonnegative odds (A5 for each bit), its shared bit is the shared bit of two qubits (what
-`PairLength.shared_is_qubit` gives, up to a relabeling), and local rotations keep it. On the
-set `𝒢` of reversible changes: each one carries `𝒮` onto itself, keeps length
-(`PairLength.reversible_keeps_length`), and every extreme state of `𝒮` is the image of the
-product "both read 0" under one of them (A4). The other hypotheses are results of `PairPauli`
-and `PairLocal`, restated with the same names.
-
-Lower inclusion: `qubitPairs_subset` (Schmidt form and mixtures). Upper inclusion: write a
-state as the reading of a Hermitian matrix `ρ` of trace one. For a unit vector `ψ` the pure
-state `|ψ⟩⟨ψ|` is extreme (`pure_mem_extremePoints`), so it is `g` of "both read 0" for a `g`
-in `𝒢`. Write the state as `g ω'` with `ω'` in `𝒮`. Since `g` keeps dot products,
-`4 ⟨ψ|ρ|ψ⟩ = 1 + dot(g ω', g p₀₀) = 1 + dot(ω', p₀₀)`, which is the weight of "0 and 0" in
-`ω'` and so is nonnegative. Hence `ρ` is positive semidefinite. -/
-theorem states_eq_qubitPairs
-    (exists_blochPair_eq : ∀ ω : Pair 2, ∃ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-      ρ.IsHermitian ∧ ρ.trace = 1 ∧ blochPair ρ = ω)
-    (trace_mul_re : ∀ {ρ σ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → σ.trace = 1 →
-      (ρ * σ).trace.re = (1 + ((blochPair ρ).1 ⬝ᵥ (blochPair σ).1 +
-        (blochPair ρ).2.1 ⬝ᵥ (blochPair σ).2.1 +
-          ∑ i, ∑ j, (blochPair ρ).2.2 i j * (blochPair σ).2.2 i j)) / 4)
-    (mem_qubitPairs_iff : ∀ {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → (blochPair ρ ∈ qubitPairs ↔ ρ.PosSemidef))
-    (blochPair_local : ∀ {U V : Matrix (Fin 2) (Fin 2) ℂ}, Uᴴ * U = 1 → Vᴴ * V = 1 →
-      ∃ A ∈ Turns.rotationsThree, ∃ B ∈ Turns.rotationsThree,
-        ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) = Turns.localPair A B (blochPair ρ))
-    (pure_eq_local_shared : ∀ {ψ : Fin 2 × Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 →
-      ∃ U V : Matrix (Fin 2) (Fin 2) ℂ, Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧
-        ∃ a b s : ℝ, s ^ 2 + a ^ 2 + b ^ 2 = 1 ∧
-          Universal.ketbra ψ ψ = (U ⊗ₖ V) * matchingState a b s * (U ⊗ₖ V)ᴴ)
-    (qubitPairs_subset : ∀ {𝒮 : Set (Pair 2)}, Convex ℝ 𝒮 → qubitShared ⊆ 𝒮 →
-      (∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ 𝒮,
-        Turns.localPair A B ω ∈ 𝒮) → qubitPairs ⊆ 𝒮)
+/-- `states_eq_qubitPairs` for a set of linear changes. -/
+private theorem states_eq_linear
     {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮)
     (hshared : sharedBit 𝒮 = qubitShared)
     (hloc : ∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ 𝒮,
@@ -397,14 +381,14 @@ theorem states_eq_qubitPairs
     (htrans : ∀ ω ∈ 𝒮.extremePoints ℝ, ∃ g ∈ 𝒢,
       g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω) :
     𝒮 = qubitPairs := by
-  refine Set.Subset.antisymm (fun ω hω => ?_) (qubitPairs_subset hconv ?_ hloc)
+  refine Set.Subset.antisymm (fun ω hω => ?_) (PairLocal.qubitPairs_subset hconv ?_ hloc)
   swap
   · intro ν hν
     rw [← hshared] at hν
     exact hν.1
-  obtain ⟨ρ, hρ, htr, rfl⟩ := exists_blochPair_eq ω
-  refine (mem_qubitPairs_iff hρ htr).mpr (posSemidef_of_unit hρ fun ψ hψ => ?_)
-  have hext := pure_mem_extremePoints blochPair_local pure_eq_local_shared hP hshared hloc hψ
+  obtain ⟨ρ, hρ, htr, rfl⟩ := PairPauli.exists_blochPair_eq ω
+  refine (PairPauli.mem_qubitPairs_iff hρ htr).mpr (posSemidef_of_unit hρ fun ψ hψ => ?_)
+  have hext := pure_mem_extremePoints hP hshared hloc hψ
   obtain ⟨g, hg, hgψ⟩ := htrans _ hext
   have hmem : blochPair ρ ∈ g '' 𝒮 := by
     rw [hG g hg]
@@ -413,7 +397,7 @@ theorem states_eq_qubitPairs
   have hk : (Universal.ketbra ψ ψ).trace = 1 := by
     rw [Universal.ketbra_trace]
     exact hψ
-  have ht := trace_mul_re hρ htr hk
+  have ht := PairPauli.trace_mul_re hρ htr hk
   have hd : dt (blochPair ρ) (blochPair (Universal.ketbra ψ ψ)) = dt ω' p₀₀ := by
     rw [← hgω', ← hgψ]
     exact dt_map (hlen g hg) ω' p₀₀
@@ -423,6 +407,46 @@ theorem states_eq_qubitPairs
   change 0 ≤ (1 + dt (blochPair ρ) (blochPair (Universal.ketbra ψ ψ))) / 4
   rw [hd]
   linarith
+
+/-- **The states of the pair are exactly the two-qubit states** (Masanes and Mueller 2011,
+Theorem 6).
+
+Hypotheses on the state set `𝒮`: it is convex (mixtures), product measurements get
+nonnegative odds (A5 for each bit), its shared bit is the shared bit of two qubits (what
+`PairLength.shared_is_qubit` gives, up to a relabeling), and local rotations keep it. On the
+set `𝒢` of reversible changes, taken as maps of triples: each one is affine (`haff`, Masanes
+and Mueller, Lemma 1) and fixes the zero triple, the maximally mixed state (`hfix`, their
+eq. (12)); each carries `𝒮` onto itself (`hG`), keeps length
+(`PairLength.reversible_keeps_length`), and every extreme state of `𝒮` is the image of the
+product "both read 0" under one of them (A4). The results of `PairPauli` and `PairLocal` that
+the proof uses are proved there.
+
+Lower inclusion: `PairLocal.qubitPairs_subset` (Schmidt form and mixtures). Upper inclusion:
+write a state as the reading of a Hermitian matrix `ρ` of trace one. For a unit vector `ψ` the
+pure state `|ψ⟩⟨ψ|` is extreme (`pure_mem_extremePoints`), so it is `g` of "both read 0" for a
+`g` in `𝒢`. Write the state as `g ω'` with `ω'` in `𝒮`. Since `g` is linear (by `haff` and
+`hfix`) and keeps length, it keeps dot products, so
+`4 ⟨ψ|ρ|ψ⟩ = 1 + dot(g ω', g p₀₀) = 1 + dot(ω', p₀₀)`, which is the weight of "0 and 0" in
+`ω'` and so is nonnegative. Hence `ρ` is positive semidefinite. -/
+theorem states_eq_qubitPairs
+    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮)
+    (hshared : sharedBit 𝒮 = qubitShared)
+    (hloc : ∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ 𝒮,
+      Turns.localPair A B ω ∈ 𝒮)
+    (𝒢 : Set (Pair 2 → Pair 2))
+    (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0)
+    (hG : ∀ g ∈ 𝒢, g '' 𝒮 = 𝒮)
+    (hlen : ∀ g ∈ 𝒢, ∀ ω : Pair 2,
+      (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 + ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
+        ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j)
+    (htrans : ∀ ω ∈ 𝒮.extremePoints ℝ, ∃ g ∈ 𝒢,
+      g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω) :
+    𝒮 = qubitPairs := by
+  refine states_eq_linear hconv hP hshared hloc {L | ⇑L ∈ 𝒢} (fun L hL => hG _ hL)
+    (fun L hL => hlen _ hL) fun ω hω => ?_
+  obtain ⟨g, hg, hgω⟩ := htrans ω hω
+  obtain ⟨L, hL, rfl⟩ := linear_set haff hfix g hg
+  exact ⟨L, hL, hgω⟩
 
 /-! ## The trace rule for measurements -/
 
@@ -465,23 +489,16 @@ triples that gives every two-qubit state a number between 0 and 1. Then there is
 matrix `E` with `0 ≤ E` and `0 ≤ 1 - E` (an effect) such that `f` gives the state read from
 `ρ` the number `re tr(E ρ)`, for every matrix `ρ` of trace one. Proof: the straight-line part of
 `f` is the dot product with a triple `w`, which is the reading of a Hermitian matrix `R` of
-trace one (`exists_blochPair_eq`). By `trace_mul_re`, `E = 4 R + (f 0 - 1) 1` works. Applied to
-the pure states `|ψ⟩⟨ψ|`, the bounds on `f` give `0 ≤ ⟨ψ|E|ψ⟩ ≤ 1`. Both earlier results are
-proved in `PairPauli` and restated here as hypotheses. -/
+trace one (`PairPauli.exists_blochPair_eq`). By `PairPauli.trace_mul_re`,
+`E = 4 R + (f 0 - 1) 1` works. Applied to the pure states `|ψ⟩⟨ψ|`, the bounds on `f` give
+`0 ≤ ⟨ψ|E|ψ⟩ ≤ 1`. -/
 theorem measurement_trace_rule
-    (exists_blochPair_eq : ∀ ω : Pair 2, ∃ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-      ρ.IsHermitian ∧ ρ.trace = 1 ∧ blochPair ρ = ω)
-    (trace_mul_re : ∀ {ρ σ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → σ.trace = 1 →
-      (ρ * σ).trace.re = (1 + ((blochPair ρ).1 ⬝ᵥ (blochPair σ).1 +
-        (blochPair ρ).2.1 ⬝ᵥ (blochPair σ).2.1 +
-          ∑ i, ∑ j, (blochPair ρ).2.2 i j * (blochPair σ).2.2 i j)) / 4)
     (f : Pair 2 →ᵃ[ℝ] ℝ) (hf : ∀ ω ∈ qubitPairs, 0 ≤ f ω ∧ f ω ≤ 1) :
     ∃ E : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, E.PosSemidef ∧ (1 - E).PosSemidef ∧
       ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.trace = 1 →
         f (blochPair ρ) = (E * ρ).trace.re := by
   obtain ⟨w, hw⟩ := exists_dt f.linear
-  obtain ⟨R, hR, hRtr, hRw⟩ := exists_blochPair_eq w
+  obtain ⟨R, hR, hRtr, hRw⟩ := PairPauli.exists_blochPair_eq w
   have hfu : ∀ u, f u = f.linear u + f 0 := by
     intro u
     have h := f.linearMap_vsub u 0
@@ -494,7 +511,7 @@ theorem measurement_trace_rule
   have hrule : ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.trace = 1 →
       f (blochPair ρ) = (E * ρ).trace.re := by
     intro ρ hρ
-    have h := trace_mul_re hR hRtr hρ
+    have h := PairPauli.trace_mul_re hR hRtr hρ
     rw [hRw] at h
     rw [hfu, hw, hE, Matrix.add_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul,
       Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, hρ, Complex.add_re, smul_eq_mul,
@@ -533,22 +550,21 @@ private theorem im_trace_mul {ι : Type*} [Fintype ι] {ρ σ : Matrix ι ι ℂ
   simp only [Complex.star_def, Complex.conj_im] at h2
   linarith
 
-/-- **Reversible changes keep `tr(ρ σ)`.** Let `𝒢` be a set of linear changes of triples that
-keep length and carry two-qubit states to two-qubit states. For two density matrices `ρ` and
-`σ` and a change `g` in `𝒢`, the images `g ρ` and `g σ` are again density matrices `ρ'` and `σ'`,
-and `tr(ρ' σ') = tr(ρ σ)`. Proof: for density matrices `tr(ρ σ) = (1 + dot)/4` in Pauli
-coordinates (`trace_mul_re`, proved in `PairPauli`), and a linear change that keeps length keeps
-dot products. Taking `σ = ρ` shows that `g` keeps `tr(ρ²)`, so it carries pure states to pure
-states; this remark is not a separate theorem here. Restricted to pure states, the result is the
-hypothesis of Wigner's theorem (E. P. Wigner 1931; V. Bargmann, J. Math. Phys. 5 (1964) 862),
-which is not used here. `qubitPairs_meets_trace_hypotheses` shows the hypotheses can hold. -/
+/-- **Reversible changes keep `tr(ρ σ)`.** Let `𝒢` be a set of changes of triples that are
+affine (`haff`, Masanes and Mueller, Lemma 1), fix the zero triple, the maximally mixed state
+(`hfix`, their eq. (12)), keep length and carry two-qubit states to two-qubit states. For two
+density matrices `ρ` and `σ` and a change `g` in `𝒢`, the images `g ρ` and `g σ` are again
+density matrices `ρ'` and `σ'`, and `tr(ρ' σ') = tr(ρ σ)`. Proof: for density matrices
+`tr(ρ σ) = (1 + dot)/4` in Pauli coordinates (`PairPauli.trace_mul_re`), and a change that is
+linear (by `haff` and `hfix`) and keeps length keeps dot products. Taking `σ = ρ` shows that `g`
+keeps `tr(ρ²)`, so it carries pure states to pure states; this remark is not a separate theorem
+here. Restricted to pure states, the result is the hypothesis of Wigner's theorem
+(E. P. Wigner 1931; V. Bargmann, J. Math. Phys. 5 (1964) 862), which is not used here.
+`qubitPairs_meets_trace_hypotheses` shows the hypotheses can hold. -/
 theorem reversible_keeps_trace
-    (trace_mul_re : ∀ {ρ σ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → σ.trace = 1 →
-      (ρ * σ).trace.re = (1 + ((blochPair ρ).1 ⬝ᵥ (blochPair σ).1 +
-        (blochPair ρ).2.1 ⬝ᵥ (blochPair σ).2.1 +
-          ∑ i, ∑ j, (blochPair ρ).2.2 i j * (blochPair σ).2.2 i j)) / 4)
-    {𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)} (hG : ∀ g ∈ 𝒢, ∀ ω ∈ qubitPairs, g ω ∈ qubitPairs)
+    {𝒢 : Set (Pair 2 → Pair 2)}
+    (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0)
+    (hG : ∀ g ∈ 𝒢, ∀ ω ∈ qubitPairs, g ω ∈ qubitPairs)
     (hlen : ∀ g ∈ 𝒢, ∀ ω : Pair 2,
       (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 + ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
         ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j) :
@@ -558,11 +574,13 @@ theorem reversible_keeps_trace
         σ'.PosSemidef ∧ σ'.trace = 1 ∧ blochPair ρ' = g (blochPair ρ) ∧
         blochPair σ' = g (blochPair σ) ∧ (ρ' * σ').trace = (ρ * σ).trace := by
   intro g hg ρ σ hρ hρtr hσ hσtr
-  obtain ⟨ρ', ⟨hρ', hρ'tr⟩, e1⟩ := hG g hg _ ⟨ρ, ⟨hρ, hρtr⟩, rfl⟩
-  obtain ⟨σ', ⟨hσ', hσ'tr⟩, e2⟩ := hG g hg _ ⟨σ, ⟨hσ, hσtr⟩, rfl⟩
+  obtain ⟨L, -, rfl⟩ := linear_set haff hfix g hg
+  obtain ⟨ρ', ⟨hρ', hρ'tr⟩, e1⟩ := hG _ hg _ ⟨ρ, ⟨hρ, hρtr⟩, rfl⟩
+  obtain ⟨σ', ⟨hσ', hσ'tr⟩, e2⟩ := hG _ hg _ ⟨σ, ⟨hσ, hσtr⟩, rfl⟩
   refine ⟨ρ', σ', hρ', hρ'tr, hσ', hσ'tr, e1, e2, Complex.ext ?_ ?_⟩
-  · rw [trace_mul_re hρ'.isHermitian hρ'tr hσ'tr, trace_mul_re hρ.isHermitian hρtr hσtr, e1, e2]
-    exact congrArg (fun t => (1 + t) / 4) (dt_map (hlen g hg) _ _)
+  · rw [PairPauli.trace_mul_re hρ'.isHermitian hρ'tr hσ'tr,
+      PairPauli.trace_mul_re hρ.isHermitian hρtr hσtr, e1, e2]
+    exact congrArg (fun t => (1 + t) / 4) (dt_map (hlen _ hg) _ _)
   · rw [im_trace_mul hρ'.isHermitian hσ'.isHermitian, im_trace_mul hρ.isHermitian hσ.isHermitian]
 
 /-! ## The hypotheses hold for two qubits -/
@@ -647,88 +665,81 @@ private theorem conj_image_eq {g : Pair 2 →ₗ[ℝ] Pair 2}
     simp only [← Matrix.mul_assoc]
     rw [hU', Matrix.one_mul, Matrix.mul_assoc, hU', Matrix.mul_one]
 
+/-- The changes of triples that act as conjugation by a unitary 4 by 4 matrix and keep length,
+as linear maps. -/
+private def conjLin : Set (Pair 2 →ₗ[ℝ] Pair 2) :=
+  {g | ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, Uᴴ * U = 1 ∧
+    (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
+      blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
+    ∀ ω : Pair 2, dt (g ω) (g ω) = dt ω ω}
+
 /-- **The hypotheses of `states_eq_qubitPairs` hold for two qubits.** Take for `𝒢` the actions
-on triples of conjugation by unitary 4 by 4 matrices (`blochPair_conj`, proved in `PairPauli`).
-The set of two-qubit states is convex, gives nonnegative odds to product measurements, has the
-shared bit of two qubits, and is kept by local rotations (`localPair_qubitPairs`, proved in
-`PairLocal`). Each change in `𝒢` carries it onto itself and keeps length, and each extreme state
-is a pure state `|ψ⟩⟨ψ|` (`extremePoints_qubitPairs`, proved in `PairLocal`) with `ψ = U e₀₀`
-for a unitary `U` (`exists_unitary_mulVec`, proved in `PairLocal`), so it is reached from "both
-read 0". -/
-theorem qubitPairs_meets_states_hypotheses
-    (blochPair_conj : ∀ {U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, Uᴴ * U = 1 →
-      ∃ g : Pair 2 →ₗ[ℝ] Pair 2,
-        (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
-        ∀ ω : Pair 2, (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 +
-            ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
-          ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j)
-    (localPair_qubitPairs : ∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree,
-      ∀ ω ∈ qubitPairs, Turns.localPair A B ω ∈ qubitPairs)
-    (extremePoints_qubitPairs : ∀ {ω : Pair 2}, ω ∈ qubitPairs.extremePoints ℝ →
-      ∃ ψ : Fin 2 × Fin 2 → ℂ, star ψ ⬝ᵥ ψ = 1 ∧ ω = blochPair (Universal.ketbra ψ ψ))
-    (exists_unitary_mulVec : ∀ {ψ : Fin 2 × Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 →
-      ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-        Uᴴ * U = 1 ∧ U *ᵥ Pi.single ((0 : Fin 2), (0 : Fin 2)) 1 = ψ) :
-    ∃ 𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2),
+on triples of conjugation by unitary 4 by 4 matrices (`PairPauli.blochPair_conj`). They are
+linear, so affine, and fix the zero triple. The set of two-qubit states is convex, gives
+nonnegative odds to product measurements, has the shared bit of two qubits, and is kept by local
+rotations (`PairLocal.localPair_qubitPairs`). Each change in `𝒢` carries it onto itself and
+keeps length, and each extreme state is a pure state `|ψ⟩⟨ψ|`
+(`PairLocal.extremePoints_qubitPairs`) with `ψ = U e₀₀` for a unitary `U`
+(`PairLocal.exists_unitary_mulVec`), so it is reached from "both read 0". -/
+theorem qubitPairs_meets_states_hypotheses :
+    ∃ 𝒢 : Set (Pair 2 → Pair 2),
       Convex ℝ qubitPairs ∧ Nonneg qubitPairs ∧ sharedBit qubitPairs = qubitShared ∧
       (∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ qubitPairs,
         Turns.localPair A B ω ∈ qubitPairs) ∧
+      (∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) ∧ (∀ g ∈ 𝒢, g 0 = 0) ∧
       (∀ g ∈ 𝒢, g '' qubitPairs = qubitPairs) ∧
       (∀ g ∈ 𝒢, ∀ ω : Pair 2,
         (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 + ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
           ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j) ∧
       ∀ ω ∈ qubitPairs.extremePoints ℝ, ∃ g ∈ 𝒢,
         g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω := by
-  refine ⟨{g | ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, Uᴴ * U = 1 ∧
-      (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-        blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
-      ∀ ω : Pair 2, dt (g ω) (g ω) = dt ω ω},
+  refine ⟨(fun L : Pair 2 →ₗ[ℝ] Pair 2 => (⇑L : Pair 2 → Pair 2)) '' conjLin,
     convex_qubitPairs, weight_nonneg_of_products qubitPairs_products, sharedBit_qubitPairs,
-    localPair_qubitPairs, ?_, ?_, ?_⟩
-  · rintro g ⟨U, hU, hUg, -⟩
+    PairLocal.localPair_qubitPairs, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact ⟨g.toAffineMap, rfl⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact map_zero g
+  · rintro _ ⟨g, ⟨U, hU, hUg, -⟩, rfl⟩
     exact conj_image_eq hU hUg
-  · rintro g ⟨-, -, -, h⟩
+  · rintro _ ⟨g, ⟨-, -, -, h⟩, rfl⟩
     exact h
   · intro ω hω
-    obtain ⟨ψ, hψ, rfl⟩ := extremePoints_qubitPairs hω
-    obtain ⟨U, hU, hUψ⟩ := exists_unitary_mulVec hψ
-    obtain ⟨g, hg1, hg2⟩ := blochPair_conj hU
-    refine ⟨g, ⟨U, hU, hg1, hg2⟩, ?_⟩
+    obtain ⟨ψ, hψ, rfl⟩ := PairLocal.extremePoints_qubitPairs hω
+    obtain ⟨U, hU, hUψ⟩ := PairLocal.exists_unitary_mulVec hψ
+    obtain ⟨g, hg1, hg2⟩ := PairPauli.blochPair_conj hU
+    refine ⟨g, ⟨g, ⟨U, hU, hg1, hg2⟩, rfl⟩, ?_⟩
     rw [p00_eq_ketbra, ← hg1 _ (Universal.ketbra_posSemidef _).isHermitian, conj_ketbra, hUψ]
 
 /-- **The hypotheses of `reversible_keeps_trace` hold for two qubits.** Take for `𝒢` the
-actions on triples of conjugation by unitary 4 by 4 matrices (`blochPair_conj`, proved in
-`PairPauli`). Every unitary has such an action in `𝒢`, so `𝒢` is not empty; each change in `𝒢`
-carries two-qubit states to two-qubit states and keeps length. The remaining hypothesis,
-`trace_mul_re`, is proved in `PairPauli`. -/
-theorem qubitPairs_meets_trace_hypotheses
-    (blochPair_conj : ∀ {U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, Uᴴ * U = 1 →
-      ∃ g : Pair 2 →ₗ[ℝ] Pair 2,
-        (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
-        ∀ ω : Pair 2, (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 +
-            ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
-          ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j) :
-    ∃ 𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2),
+actions on triples of conjugation by unitary 4 by 4 matrices (`PairPauli.blochPair_conj`).
+Every unitary has such an action in `𝒢`, so `𝒢` is not empty; each change in `𝒢` is linear, so
+affine, fixes the zero triple, carries two-qubit states to two-qubit states and keeps
+length. -/
+theorem qubitPairs_meets_trace_hypotheses :
+    ∃ 𝒢 : Set (Pair 2 → Pair 2),
       (∀ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, Uᴴ * U = 1 → ∃ g ∈ 𝒢,
         ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
           blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
+      (∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) ∧ (∀ g ∈ 𝒢, g 0 = 0) ∧
       (∀ g ∈ 𝒢, ∀ ω ∈ qubitPairs, g ω ∈ qubitPairs) ∧
       ∀ g ∈ 𝒢, ∀ ω : Pair 2,
         (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 + ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
           ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j := by
-  refine ⟨{g | ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, Uᴴ * U = 1 ∧
-      (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-        blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
-      ∀ ω : Pair 2, dt (g ω) (g ω) = dt ω ω}, ?_, ?_, ?_⟩
+  refine ⟨(fun L : Pair 2 →ₗ[ℝ] Pair 2 => (⇑L : Pair 2 → Pair 2)) '' conjLin,
+    ?_, ?_, ?_, ?_, ?_⟩
   · intro U hU
-    obtain ⟨g, hg1, hg2⟩ := blochPair_conj hU
-    exact ⟨g, ⟨U, hU, hg1, hg2⟩, hg1⟩
-  · rintro g ⟨U, hU, hUg, -⟩ ω hω
+    obtain ⟨g, hg1, hg2⟩ := PairPauli.blochPair_conj hU
+    exact ⟨g, ⟨g, ⟨U, hU, hg1, hg2⟩, rfl⟩, hg1⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact ⟨g.toAffineMap, rfl⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact map_zero g
+  · rintro _ ⟨g, ⟨U, hU, hUg, -⟩, rfl⟩ ω hω
+    change g ω ∈ qubitPairs
     rw [← conj_image_eq hU hUg]
     exact ⟨ω, hω, rfl⟩
-  · rintro g ⟨-, -, -, h⟩
+  · rintro _ ⟨g, ⟨-, -, -, h⟩, rfl⟩
     exact h
 
 /-- The weight of "0 and 0" divided by four, less its constant part, as a linear map. -/
@@ -907,93 +918,19 @@ private theorem extremePoints_m (𝒮 : Set (Pair 2)) :
   have h := image_extremePoints (𝕜 := ℝ) mEquiv 𝒮
   exact h.symm
 
-/-- **The pair is two qubits.** This is the whole chain of the pair step, from the axioms'
-readings plus the named inputs listed below, assembled from the four files of this step.
-
-Hypotheses on the state set `𝒮`: it is convex; product measurements get nonnegative odds (A5
-for each bit, `Turns.Nonneg`); the states that never read `01` or `10` form a bit (A3 for the
-pair, `TwoBits.SharedIsBit`); and the product "both read 0" is a state. On the set `𝒢` of
-reversible changes, taken as linear maps of triples: each carries `𝒮` onto itself; each keeps a
-bilinear form `B` with `B v v > 0` for `v ≠ 0` (Masanes and Mueller, Lemma 2, for a compact
-group); `𝒢` holds every pair of local rotations (`hlocG`). This combines the qubit step (A4
-for one bit: the reversible changes of a bit are all rotations of its three-dimensional ball;
-Masanes and Mueller, Section IV E, cited in `Turns` as `TurnsFromTransitivity`) with locality
-(a reversible change of one bit is allowed when the bit is half of a pair, and acts on triples
-as `localPair A A'`); neither link is proved in this file. `𝒢` also holds a swap and a CNOT on
-the four pole products (`hsc`, the body of `PairLength.SwapAndCnot`, written out: Masanes and
-Mueller, Appendix A, Lemma 7, cited); and every extreme state of `𝒮` is the image of "both read
-0" under some change in `𝒢` (A4). The other hypotheses are results of `PairPauli`, `PairLocal`
-and `PairLength`, restated with the same names; each is a theorem there. Of the inputs, only the
-swap and CNOT condition is a cited published result; the form `B`, the linearity of `𝒢`,
-`hlocG`, `hG` and `htrans` are further assumptions (see the module docstring).
-
-The changes in `𝒢` are taken to be linear maps of triples (see the module docstring).
-`qubitPairs_meets_chain_hypotheses` shows that all hypotheses hold for two qubits.
-
-Conclusion: `𝒮` is the set of two-qubit states, or its image under the mirror of the second
-chart is. The mirror reverses one axis across the pole of the second ball; it relabels that
-ball's chart and is not a physical change. In the second case every hypothesis is carried
-through the mirror, and `states_eq_qubitPairs` applies to the mirrored set. -/
-theorem pair_is_two_qubits
-    (exists_blochPair_eq : ∀ ω : Pair 2, ∃ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-      ρ.IsHermitian ∧ ρ.trace = 1 ∧ blochPair ρ = ω)
-    (trace_mul_re : ∀ {ρ σ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → σ.trace = 1 →
-      (ρ * σ).trace.re = (1 + ((blochPair ρ).1 ⬝ᵥ (blochPair σ).1 +
-        (blochPair ρ).2.1 ⬝ᵥ (blochPair σ).2.1 +
-          ∑ i, ∑ j, (blochPair ρ).2.2 i j * (blochPair σ).2.2 i j)) / 4)
-    (mem_qubitPairs_iff : ∀ {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},
-      ρ.IsHermitian → ρ.trace = 1 → (blochPair ρ ∈ qubitPairs ↔ ρ.PosSemidef))
-    (blochPair_local : ∀ {U V : Matrix (Fin 2) (Fin 2) ℂ}, Uᴴ * U = 1 → Vᴴ * V = 1 →
-      ∃ A ∈ Turns.rotationsThree, ∃ B ∈ Turns.rotationsThree,
-        ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) = Turns.localPair A B (blochPair ρ))
-    (pure_eq_local_shared : ∀ {ψ : Fin 2 × Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 →
-      ∃ U V : Matrix (Fin 2) (Fin 2) ℂ, Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧
-        ∃ a b s : ℝ, s ^ 2 + a ^ 2 + b ^ 2 = 1 ∧
-          Universal.ketbra ψ ψ = (U ⊗ₖ V) * matchingState a b s * (U ⊗ₖ V)ᴴ)
-    (qubitPairs_subset : ∀ {𝒮 : Set (Pair 2)}, Convex ℝ 𝒮 → qubitShared ⊆ 𝒮 →
-      (∀ A ∈ Turns.rotationsThree, ∀ B ∈ Turns.rotationsThree, ∀ ω ∈ 𝒮,
-        Turns.localPair A B ω ∈ 𝒮) → qubitPairs ⊆ 𝒮)
-    (reversible_keeps_length : ∀ {𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)}
-      (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ), (∀ v, v ≠ 0 → 0 < B v v) →
-      (∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v) →
-      (∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, localPair A A' ∈ 𝒢) →
-      ((∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-          g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-            (δ • pole 2, ε • pole 2, Matrix.vecMulVec (δ • pole 2) (ε • pole 2))) ∧
-        (∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-          g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-            (ε • pole 2, (ε * δ) • pole 2, Matrix.vecMulVec (ε • pole 2) ((ε * δ) • pole 2)))) →
-      ∀ g ∈ 𝒢, ∀ ω : Pair 2,
-        (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 +
-            ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
-          ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j)
-    (shared_is_qubit : ∀ {𝒮 : Set (Pair 2)}, Nonneg 𝒮 → SharedIsBit 𝒮 →
-      (∀ R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ,
-        ∀ S ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮) →
-      ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮 →
-      ((-pole 2, -pole 2, Matrix.vecMulVec (-pole 2) (-pole 2)) : Pair 2) ∈ 𝒮 →
-      (∀ ω ∈ (sharedBit 𝒮).extremePoints ℝ,
-        ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j = 3) →
-      sharedBit 𝒮 = qubitShared ∨
-        sharedBit 𝒮 = localPair 1 (aboutPole !![1, 0; 0, -1]) '' qubitShared)
+/-- `pair_is_two_qubits` for a set of linear changes. -/
+private theorem chain_linear
     {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hA3 : SharedIsBit 𝒮)
     (h00 : ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮)
     (𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)) (hG : ∀ g ∈ 𝒢, g '' 𝒮 = 𝒮)
     (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v)
     (hBinv : ∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v)
     (hlocG : ∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, localPair A A' ∈ 𝒢)
-    (hsc : (∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-        g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-          (δ • pole 2, ε • pole 2, Matrix.vecMulVec (δ • pole 2) (ε • pole 2))) ∧
-      (∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-        g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-          (ε • pole 2, (ε * δ) • pole 2, Matrix.vecMulVec (ε • pole 2) ((ε * δ) • pole 2))))
+    (hsc : PairLength.SwapAndCnot 𝒢)
     (htrans : ∀ ω ∈ 𝒮.extremePoints ℝ, ∃ g ∈ 𝒢,
       g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω) :
     𝒮 = qubitPairs ∨ localPair 1 (aboutPole !![1, 0; 0, -1]) '' 𝒮 = qubitPairs := by
-  have hlen := reversible_keeps_length B hBpos hBinv hlocG hsc
+  have hlen := PairLength.reversible_keeps_length B hBpos hBinv hlocG hsc
   have hloc : ∀ A ∈ rotationsThree, ∀ B ∈ rotationsThree, ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮 := by
     intro A hA B' hB' ω hω
     rw [← hG _ (hlocG A hA B' hB')]
@@ -1006,11 +943,13 @@ theorem pair_is_two_qubits
   have h11 : ((-pole 2, -pole 2, Matrix.vecMulVec (-pole 2) (-pole 2)) : Pair 2) ∈ 𝒮 := by
     rw [← p11_of_p00]
     exact hloc _ flipD_mem _ flipD_mem _ h00
-  have hlen3 := length_of_extreme hP hlen htrans
-  rcases shared_is_qubit hP hA3 hL h00 h11 hlen3 with hs | hs
+  have hlen3 := length_of_extreme (𝒢 := (fun L : Pair 2 →ₗ[ℝ] Pair 2 => ⇑L) '' 𝒢) hP
+    (by rintro _ ⟨g, hg, rfl⟩; exact hlen g hg) fun ω hω => by
+      obtain ⟨g, hg, hgω⟩ := htrans ω hω
+      exact ⟨g, ⟨g, hg, rfl⟩, hgω⟩
+  rcases PairLength.shared_is_qubit hP hA3 hL h00 h11 hlen3 with hs | hs
   · left
-    exact states_eq_qubitPairs exists_blochPair_eq trace_mul_re mem_qubitPairs_iff
-      blochPair_local pure_eq_local_shared qubitPairs_subset hconv hP hs hloc 𝒢 hG hlen htrans
+    exact states_eq_linear hconv hP hs hloc 𝒢 hG hlen htrans
   · right
     -- Carry every hypothesis through the mirror of the second chart.
     have hconv' : Convex ℝ (𝕞 '' 𝒮) := hconv.linear_image _
@@ -1057,10 +996,90 @@ theorem pair_is_two_qubits
       obtain ⟨g, hg, rfl⟩ := htrans ω hω
       refine ⟨𝕞 ∘ₗ g ∘ₗ 𝕞, ⟨g, hg, rfl⟩, ?_⟩
       simp only [LinearMap.comp_apply, m_p00]
-    exact states_eq_qubitPairs exists_blochPair_eq trace_mul_re mem_qubitPairs_iff
-      blochPair_local pure_eq_local_shared qubitPairs_subset hconv' hP' hshared' hloc' 𝒢' hG'
-      hlen' htrans'
+    exact states_eq_linear hconv' hP' hshared' hloc' 𝒢' hG' hlen' htrans'
 
+
+/-- **The pair is two qubits.** This is the whole chain of the pair step, from the axioms'
+readings plus the named inputs listed below, assembled from the four files of this step
+(`PairPauli`, `PairLocal`, `PairLength` and this one), whose results it uses as proved theorems.
+
+Hypotheses on the state set `𝒮`: it is convex (`hconv`); product measurements get nonnegative
+odds (`hP`, A5 for each bit, `Turns.Nonneg`); the states that never read `01` or `10` form a bit
+(`hA3`, A3 for the pair, `TwoBits.SharedIsBit`); and the product "both read 0" is a state
+(`h00`). On the set `𝒢` of reversible changes, taken as maps of triples: each is affine (`haff`,
+Masanes and Mueller, Lemma 1: reversible changes act linearly on unnormalized states); each fixes
+the zero triple, the maximally mixed state of the pair (`hfix`, their eq. (12)); each carries `𝒮`
+onto itself (`hG`); each keeps a bilinear form `B` with `B v v > 0` for `v ≠ 0` (`hBpos`,
+`hBinv`; Masanes and Mueller, Lemma 2, for a compact group); `𝒢` holds every pair of local
+rotations (`hlocG`). This combines the qubit step (A4 for one bit: the reversible changes of a
+bit are all rotations of its three-dimensional ball; Masanes and Mueller, Section IV E, cited in
+`Turns` as `TurnsFromTransitivity`) with locality (a reversible change of one bit is allowed when
+the bit is half of a pair, and acts on triples as `localPair A A'`); neither link is proved here.
+The linear maps in `𝒢` hold a swap and a CNOT on the four pole products (`hsc`,
+`PairLength.SwapAndCnot`: Masanes and Mueller, Appendix A, Lemma 7, cited); and every extreme
+state of `𝒮` is the image of "both read 0" under some change in `𝒢` (`htrans`, A4). Of these
+inputs, only `hsc` is a published statement taken as is. `haff`, `hfix` and the form `B` are
+assumed in the form that the published results above would give; they are not proved here.
+`hG`, `hlocG` and `htrans` are readings of the axioms and of locality (see the module
+docstring).
+`qubitPairs_meets_chain_hypotheses` shows that all hypotheses hold for two qubits.
+
+Conclusion: `𝒮` is the set of two-qubit states, or its image under the mirror of the second
+chart is. The mirror reverses one axis across the pole of the second ball; it relabels that
+ball's chart and is not a physical change. Proof: by `haff` and `hfix` each change is linear;
+Lemma 8 (`PairLength.reversible_keeps_length`) makes it keep length; A4 gives the extreme states
+of the shared bit length 3 (`length_of_extreme`), so the shared bit is the round qubit or its
+mirror (`PairLength.shared_is_qubit`); in the second case every hypothesis is carried through
+the mirror, and `states_eq_qubitPairs` applies. -/
+theorem pair_is_two_qubits
+    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hA3 : SharedIsBit 𝒮)
+    (h00 : ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮)
+    (𝒢 : Set (Pair 2 → Pair 2))
+    (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0)
+    (hG : ∀ g ∈ 𝒢, g '' 𝒮 = 𝒮)
+    (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v)
+    (hBinv : ∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v)
+    (hlocG : ∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, ⇑(localPair A A') ∈ 𝒢)
+    (hsc : PairLength.SwapAndCnot {L : Pair 2 →ₗ[ℝ] Pair 2 | ⇑L ∈ 𝒢})
+    (htrans : ∀ ω ∈ 𝒮.extremePoints ℝ, ∃ g ∈ 𝒢,
+      g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω) :
+    𝒮 = qubitPairs ∨ localPair 1 (aboutPole !![1, 0; 0, -1]) '' 𝒮 = qubitPairs := by
+  refine chain_linear hconv hP hA3 h00 {L | ⇑L ∈ 𝒢} (fun L hL => hG _ hL) B hBpos
+    (fun L hL => hBinv _ hL) hlocG hsc fun ω hω => ?_
+  obtain ⟨g, hg, hgω⟩ := htrans ω hω
+  obtain ⟨L, hL, rfl⟩ := linear_set haff hfix g hg
+  exact ⟨L, hL, hgω⟩
+
+/-- **In the first case of `pair_is_two_qubits`, every reversible change keeps `tr(ρ σ)`.** Take
+the hypotheses of `pair_is_two_qubits` on the set `𝒢` of reversible changes (`haff`, `hfix`,
+`hG`, the form `B`, `hlocG` and `hsc`), and suppose that the states are the two-qubit states
+(`h`), the first case of its conclusion. Then every change in `𝒢` carries density matrices to
+density matrices and keeps `tr(ρ σ)`. Proof: Lemma 8 (`PairLength.reversible_keeps_length`)
+makes each change keep length, and `reversible_keeps_trace` applies. In the mirror case the
+changes keep the mirror image of the two-qubit states instead, and this theorem does not apply.
+`qubitPairs_meets_chain_hypotheses` shows that the hypotheses hold for two qubits. -/
+theorem pair_keeps_trace
+    {𝒮 : Set (Pair 2)} (𝒢 : Set (Pair 2 → Pair 2))
+    (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0)
+    (hG : ∀ g ∈ 𝒢, g '' 𝒮 = 𝒮)
+    (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v)
+    (hBinv : ∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v)
+    (hlocG : ∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, ⇑(localPair A A') ∈ 𝒢)
+    (hsc : PairLength.SwapAndCnot {L : Pair 2 →ₗ[ℝ] Pair 2 | ⇑L ∈ 𝒢})
+    (h : 𝒮 = qubitPairs) :
+    ∀ g ∈ 𝒢, ∀ ρ σ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.PosSemidef → ρ.trace = 1 →
+      σ.PosSemidef → σ.trace = 1 →
+      ∃ ρ' σ' : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ'.PosSemidef ∧ ρ'.trace = 1 ∧
+        σ'.PosSemidef ∧ σ'.trace = 1 ∧ blochPair ρ' = g (blochPair ρ) ∧
+        blochPair σ' = g (blochPair σ) ∧ (ρ' * σ').trace = (ρ * σ).trace := by
+  subst h
+  have hlen := PairLength.reversible_keeps_length (𝒢 := {L : Pair 2 →ₗ[ℝ] Pair 2 | ⇑L ∈ 𝒢}) B
+    hBpos (fun L hL => hBinv _ hL) hlocG hsc
+  refine reversible_keeps_trace haff hfix (fun g hg ω hω => ?_) (fun g hg ω => ?_)
+  · rw [← hG g hg]
+    exact ⟨ω, hω, rfl⟩
+  · obtain ⟨L, hL, rfl⟩ := linear_set haff hfix g hg
+    exact hlen L hL ω
 
 /-! ## The hypotheses of the whole chain hold for two qubits -/
 
@@ -1111,61 +1130,21 @@ private theorem kronecker_unitary {U V : Matrix (Fin 2) (Fin 2) ℂ} (hU : Uᴴ 
 states, for `𝒢` the changes of triples that act as conjugation by a unitary 4 by 4 matrix, and
 for `B` the dot product of triples. The state set is convex, gives nonnegative odds to product
 measurements, meets A3 for the pair (`TwoBits.qubitPairs_sharedIsBit`), and contains "both read
-0". Each change in `𝒢` carries it onto itself and keeps the dot product, since it keeps length
-(`blochPair_conj`, proved in `PairPauli`). Every pair of local rotations is in `𝒢`
-(`exists_unitary_of_rotations`, proved in `PairLocal`), the SWAP and CNOT gates give the swap
-and CNOT condition (`swapAndCnot_of_gates`, proved in `PairLength`), and every extreme state is
-reached from "both read 0" (`extremePoints_qubitPairs`, `exists_unitary_mulVec`, proved in
-`PairLocal`). -/
-theorem qubitPairs_meets_chain_hypotheses
-    (exists_blochPair_eq : ∀ ω : Pair 2, ∃ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-      ρ.IsHermitian ∧ ρ.trace = 1 ∧ blochPair ρ = ω)
-    (blochPair_conj : ∀ {U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}, Uᴴ * U = 1 →
-      ∃ g : Pair 2 →ₗ[ℝ] Pair 2,
-        (∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair (U * ρ * Uᴴ) = g (blochPair ρ)) ∧
-        ∀ ω : Pair 2, (g ω).1 ⬝ᵥ (g ω).1 + (g ω).2.1 ⬝ᵥ (g ω).2.1 +
-            ∑ i, ∑ j, (g ω).2.2 i j * (g ω).2.2 i j =
-          ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j)
-    (exists_unitary_of_rotations : ∀ {A B : Matrix (Coord 2) (Coord 2) ℝ},
-      A ∈ Turns.rotationsThree → B ∈ Turns.rotationsThree →
-      ∃ U V : Matrix (Fin 2) (Fin 2) ℂ, Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧
-        ∀ ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, ρ.IsHermitian →
-          blochPair ((U ⊗ₖ V) * ρ * (U ⊗ₖ V)ᴴ) = Turns.localPair A B (blochPair ρ))
-    (swapAndCnot_of_gates : ∀ S C : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-      (∀ p q, S p q = if p = q.swap then 1 else 0) →
-      (∀ p q, C p q = if p = (q.1, q.2 + q.1) then 1 else 0) →
-      Sᴴ * S = 1 ∧ Cᴴ * C = 1 ∧
-        ∃ gs gc : Pair 2 →ₗ[ℝ] Pair 2,
-          (∀ ρ, blochPair (S * ρ * Sᴴ) = gs (blochPair ρ)) ∧
-          (∀ ρ, blochPair (C * ρ * Cᴴ) = gc (blochPair ρ)) ∧
-          ((∃ g ∈ ({gs, gc} : Set (Pair 2 →ₗ[ℝ] Pair 2)), ∀ ε δ : ℝ,
-              (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-              g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-                (δ • pole 2, ε • pole 2, Matrix.vecMulVec (δ • pole 2) (ε • pole 2))) ∧
-            (∃ g ∈ ({gs, gc} : Set (Pair 2 →ₗ[ℝ] Pair 2)), ∀ ε δ : ℝ,
-              (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-              g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-                (ε • pole 2, (ε * δ) • pole 2,
-                  Matrix.vecMulVec (ε • pole 2) ((ε * δ) • pole 2)))))
-    (extremePoints_qubitPairs : ∀ {ω : Pair 2}, ω ∈ qubitPairs.extremePoints ℝ →
-      ∃ ψ : Fin 2 × Fin 2 → ℂ, star ψ ⬝ᵥ ψ = 1 ∧ ω = blochPair (Universal.ketbra ψ ψ))
-    (exists_unitary_mulVec : ∀ {ψ : Fin 2 × Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 →
-      ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
-        Uᴴ * U = 1 ∧ U *ᵥ Pi.single ((0 : Fin 2), (0 : Fin 2)) 1 = ψ) :
+0". Each change in `𝒢` is linear, so affine, and fixes the zero triple; it carries the state set
+onto itself and keeps the dot product, since it keeps length (`PairPauli.blochPair_conj`). Every
+pair of local rotations is in `𝒢` (`PairLocal.exists_unitary_of_rotations`), the SWAP and CNOT
+gates give the swap and CNOT condition (`PairLength.swapAndCnot_of_gates`), and every extreme
+state is reached from "both read 0" (`PairLocal.extremePoints_qubitPairs`,
+`PairLocal.exists_unitary_mulVec`). -/
+theorem qubitPairs_meets_chain_hypotheses :
     Convex ℝ qubitPairs ∧ Nonneg qubitPairs ∧ SharedIsBit qubitPairs ∧
       ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ qubitPairs ∧
-      ∃ (𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)) (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ),
+      ∃ (𝒢 : Set (Pair 2 → Pair 2)) (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ),
+        (∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) ∧ (∀ g ∈ 𝒢, g 0 = 0) ∧
         (∀ g ∈ 𝒢, g '' qubitPairs = qubitPairs) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
         (∀ g ∈ 𝒢, ∀ u v, B (g u) (g v) = B u v) ∧
-        (∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, localPair A A' ∈ 𝒢) ∧
-        ((∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-            g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-              (δ • pole 2, ε • pole 2, Matrix.vecMulVec (δ • pole 2) (ε • pole 2))) ∧
-          (∃ g ∈ 𝒢, ∀ ε δ : ℝ, (ε = 1 ∨ ε = -1) → (δ = 1 ∨ δ = -1) →
-            g (ε • pole 2, δ • pole 2, Matrix.vecMulVec (ε • pole 2) (δ • pole 2)) =
-              (ε • pole 2, (ε * δ) • pole 2,
-                Matrix.vecMulVec (ε • pole 2) ((ε * δ) • pole 2)))) ∧
+        (∀ A ∈ rotationsThree, ∀ A' ∈ rotationsThree, ⇑(localPair A A') ∈ 𝒢) ∧
+        PairLength.SwapAndCnot {L : Pair 2 →ₗ[ℝ] Pair 2 | ⇑L ∈ 𝒢} ∧
         ∀ ω ∈ qubitPairs.extremePoints ℝ, ∃ g ∈ 𝒢,
           g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω := by
   set 𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2) := {g | ∃ U : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
@@ -1173,8 +1152,8 @@ theorem qubitPairs_meets_chain_hypotheses
       blochPair (U * ρ * Uᴴ) = g (blochPair ρ)} with h𝒢
   have hlen : ∀ g ∈ 𝒢, ∀ ω, dt (g ω) (g ω) = dt ω ω := by
     rintro g ⟨U, hU, hUg⟩ ω
-    obtain ⟨g', hg'1, hg'2⟩ := blochPair_conj hU
-    obtain ⟨ρ, hρ, -, rfl⟩ := exists_blochPair_eq ω
+    obtain ⟨g', hg'1, hg'2⟩ := PairPauli.blochPair_conj hU
+    obtain ⟨ρ, hρ, -, rfl⟩ := PairPauli.exists_blochPair_eq ω
     rw [← hUg ρ hρ, hg'1 ρ hρ]
     exact hg'2 _
   have hp00 : p₀₀ ∈ qubitPairs := by
@@ -1182,7 +1161,7 @@ theorem qubitPairs_meets_chain_hypotheses
     refine ⟨_, ⟨Universal.ketbra_posSemidef _, ?_⟩, rfl⟩
     rw [Universal.ketbra_trace]
     simp
-  obtain ⟨hSu, hCu, gs, gc, hgs, hgc, hsw, hcn⟩ := swapAndCnot_of_gates
+  obtain ⟨hSu, hCu, gs, gc, hgs, hgc, hsw, hcn⟩ := PairLength.swapAndCnot_of_gates
     (Matrix.of fun p q => if p = q.swap then 1 else 0)
     (Matrix.of fun p q => if p = (q.1, q.2 + q.1) then 1 else 0) (fun _ _ => rfl)
     (fun _ _ => rfl)
@@ -1191,21 +1170,27 @@ theorem qubitPairs_meets_chain_hypotheses
     · exact ⟨_, hSu, fun ρ _ => hgs ρ⟩
     · exact ⟨_, hCu, fun ρ _ => hgc ρ⟩
   refine ⟨convex_qubitPairs, weight_nonneg_of_products qubitPairs_products,
-    qubitPairs_sharedIsBit, hp00, 𝒢, dtB, ?_, fun v hv => dt_self_pos hv,
-    fun g hg u v => dt_map (hlen g hg) u v, ?_, ?_, ?_⟩
-  · rintro g ⟨U, hU, hUg⟩
+    qubitPairs_sharedIsBit, hp00, (fun L : Pair 2 →ₗ[ℝ] Pair 2 => (⇑L : Pair 2 → Pair 2)) '' 𝒢,
+    dtB, ?_, ?_, ?_, fun v hv => dt_self_pos hv, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact ⟨g.toAffineMap, rfl⟩
+  · rintro _ ⟨g, -, rfl⟩
+    exact map_zero g
+  · rintro _ ⟨g, ⟨U, hU, hUg⟩, rfl⟩
     exact conj_image_eq hU hUg
+  · rintro _ ⟨g, hg, rfl⟩ u v
+    exact dt_map (hlen g hg) u v
   · intro A hA A' hA'
-    obtain ⟨U, V, hU, hV, hUV⟩ := exists_unitary_of_rotations hA hA'
-    exact ⟨U ⊗ₖ V, kronecker_unitary hU hV, hUV⟩
+    obtain ⟨U, V, hU, hV, hUV⟩ := PairLocal.exists_unitary_of_rotations hA hA'
+    exact ⟨localPair A A', ⟨U ⊗ₖ V, kronecker_unitary hU hV, hUV⟩, rfl⟩
   · obtain ⟨g, hg, hg'⟩ := hsw
     obtain ⟨g2, hg2, hg2'⟩ := hcn
-    exact ⟨⟨g, hsub g hg, hg'⟩, ⟨g2, hsub g2 hg2, hg2'⟩⟩
+    exact ⟨⟨g, ⟨g, hsub g hg, rfl⟩, hg'⟩, ⟨g2, ⟨g2, hsub g2 hg2, rfl⟩, hg2'⟩⟩
   · intro ω hω
-    obtain ⟨ψ, hψ, rfl⟩ := extremePoints_qubitPairs hω
-    obtain ⟨U, hU, hUψ⟩ := exists_unitary_mulVec hψ
-    obtain ⟨g, hg1, -⟩ := blochPair_conj hU
-    refine ⟨g, ⟨U, hU, hg1⟩, ?_⟩
+    obtain ⟨ψ, hψ, rfl⟩ := PairLocal.extremePoints_qubitPairs hω
+    obtain ⟨U, hU, hUψ⟩ := PairLocal.exists_unitary_mulVec hψ
+    obtain ⟨g, hg1, -⟩ := PairPauli.blochPair_conj hU
+    refine ⟨g, ⟨g, ⟨U, hU, hg1⟩, rfl⟩, ?_⟩
     rw [p00_eq_ketbra, ← hg1 _ (Universal.ketbra_posSemidef _).isHermitian, conj_ketbra, hUψ]
 
 end

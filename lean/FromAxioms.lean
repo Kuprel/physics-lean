@@ -33,6 +33,10 @@ import FromAxioms.Turns
 import FromAxioms.BitChart
 import FromAxioms.SharedBall
 import FromAxioms.QubitFromPairs
+import FromAxioms.PairPauli
+import FromAxioms.PairLocal
+import FromAxioms.PairLength
+import FromAxioms.PairStates
 import FromAxioms.Universal
 import FromAxioms.QuantumCone
 import FromAxioms.Entanglement
@@ -105,6 +109,8 @@ Each file follows one step of the page.
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
+| 5 | `PairPauli`, `PairLocal` | Pauli coordinates of a pair, local unitaries, pure states |
+| 5 | `PairLength`, `PairStates` | two bits are two qubits: density matrices, the trace rule |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |

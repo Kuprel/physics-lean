@@ -1,3 +1,4 @@
+import FromAxioms.PairPauli
 import FromAxioms.Turns
 import FromAxioms.TwoQubitGroup
 import FromAxioms.Universal
