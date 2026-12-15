@@ -150,6 +150,9 @@ import FromAxioms.BorelFrames
 import FromAxioms.ShellMeasure
 import FromAxioms.WaveHilbert
 import FromAxioms.ParticleHilbert
+import FromAxioms.FrameChange
+import FromAxioms.MomentumSpectrum
+import FromAxioms.HaarOrbit
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -311,6 +314,7 @@ Each file follows one step of the page.
 | 7 | `LightMeasure` | probability and integrability on the punctured future light cone |
 | 7 | `BorelFrames`, `ShellMeasure` | measurable momentum frames and the invariant Borel measures on both shells |
 | 7 | `WaveHilbert`, `ParticleHilbert` | strongly continuous unitary representations on the massive and massless L² spaces |
+| 7 | `FrameChange`, `MomentumSpectrum`, `HaarOrbit` | unitary equivalence of frame choices, momentum distributions and Haar transport |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
