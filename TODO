@@ -876,6 +876,40 @@ OPEN  Does the four-party Zhang-Yeung inequality hold for quantum states?
   on an extra quantum register. The four-party question (https://qiqc-op.com/problem/op_42d3766b44e3a89b/)
   has no such condition.
 
+OPEN  Can enough copies reveal the nonlocality of every entangled state?
+  Give Alice and Bob n independent copies of a finite bipartite mixed
+  state. Each chooses a measurement on all of their own copies. They may
+  neither communicate nor discard trials, and share no extra entangled
+  state. Must some finite n and some finite choices of measurements
+  violate a Bell inequality? A counterexample needs a local model for
+  every n and every such choice. The single-copy singlet noise threshold
+  above fixes a different set of experiments. See the teleportation
+  result (https://arxiv.org/abs/1207.5485) and the remaining question
+  (https://openquantumproblems.com/p/N12).
+
+OPEN  When can two labs distil Bell pairs from Werner states?
+  On two d-level systems with d ≥ 3 let F exchange the systems and set
+  ρ = (I − F/2)/(d² − d/2). Can local operations and classical
+  communication distil entanglement from this state for any d? Equivalently,
+  decide whether (I − d P/2) raised to the nth tensor power has nonnegative
+  expectation on every vector of Schmidt rank at most two across the labs,
+  for every d and n. Here P projects onto the normalized maximally
+  entangled vector ∑ᵢ |ii⟩/√d. A single negative witness suffices.
+  Two copies are covered (https://arxiv.org/abs/2607.24479). A preprint
+  (https://arxiv.org/abs/2611.34921) claims examples for all copy counts
+  nearer the positive partial transpose boundary. The endpoint above
+  remains open (https://openquantumproblems.com/p/E2).
+
+OPEN  How much noise can a quantum message survive?
+  A qubit is unchanged with probability 1 − q and undergoes each of the
+  three Pauli flips with probability q/3. For independent uses, find the
+  supremum of q in [0, 3/4] allowing transmission of unknown qubits at
+  a positive asymptotic rate with error tending to zero, without a side
+  channel or shared entanglement. Is it 1/4? A lower bound needs codes.
+  A converse must cover arbitrary block lengths and encodings. See the
+  low-noise result (https://arxiv.org/abs/2612.22841) and threshold
+  bounds (https://openquantumproblems.com/p/C11).
+
 MEASUREMENT AND HOLOGRAPHY
 
 OPEN  measurement. Determine which interactions make a stable record,
@@ -885,6 +919,16 @@ OPEN  measurement. Determine which interactions make a stable record,
   Entanglement and measurement below.
 OPEN  Construct a boundary theory matching AdSStress, AdSSymmetry and
   Holography. Identify the bulk regions it encodes and test saturation.
+OPEN  Can boundary entropies alone rule out every static bulk?
+  Take finitely many disjoint regions on a boundary Cauchy slice and the
+  leading classical entropy of each nonempty union. Does every linear
+  inequality obeyed by static Ryu-Takayanagi areas also hold for
+  Hubeny-Rangamani-Takayanagi extremal areas in time-dependent
+  asymptotically AdS spacetimes obeying the null curvature condition?
+  Prove the inclusion for any number of regions, or give a spacetime,
+  regions and a violated static inequality. A graph construction assumes
+  exposed regions for pairs of surfaces (https://arxiv.org/abs/2602.04888).
+  See also the test using Markov states (https://arxiv.org/abs/2508.21823).
 OPEN  The AdS/CFT conjecture. Quantum gravity in a space that is
   asymptotically anti-de Sitter in d + 1 dimensions is the same theory as
   a conformal field theory without gravity on its d-dimensional boundary.
