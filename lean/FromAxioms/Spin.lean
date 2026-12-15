@@ -14,11 +14,15 @@ algebra that the classification rests on.
 * Spin one half is the qubit: the Pauli matrices obey the rules of rotations, and
   `s (s + 1) = 3/4` (`spin_comm_xy`, `spin_half_casimir`, and the lemmas before them).
 * `little_group_massless`: from the commutation rules of rotations `J` and boosts `K`,
-  the three symmetries that are left over for a particle moving at the top speed are one
-  rotation `J3` and two more, `A` and `B`, that behave like shifts of a plane.
+  three of the symmetries that are left over for a particle moving at the top speed are one
+  rotation `J3` and two more, `A` and `B`. They obey the rules of the turn and the two
+  shifts of a plane. That there are no others is not proved here.
 * `lorentz_generators`, `light_ray_fixed`: the commutation rules are not an empty
   assumption. The ordinary 4×4 matrices that rotate and boost `(t, x, y, z)` obey them, and
-  `A`, `B`, `J3` are symmetries that leave a light ray alone.
+  `A`, `B`, `J3` are symmetries that leave a light ray alone. Every change of frame that
+  keeps the ray is a turn about `z` and a sideways shift, perhaps with a mirror
+  (`Helicity.light_ray_little_group`; with determinant one there is no mirror,
+  `Helicity.light_ray_little_group_proper`).
 * `translations_act_trivially`: with finitely many spin states and symmetries that keep
   probabilities (Hermitian generators), `A` and `B` must be zero. Only `J3` is left, so a
   massless particle carries a single number, its helicity.
@@ -258,8 +262,11 @@ theorem lorentz_generators :
   K3_K1 := by lorentz_entries
 
 /-- `A = J2 + K1`, `B = -J1 + K2` and `J3` are symmetries that leave a light ray along z
-alone: each of them sends the vector `(1, 0, 0, 1)` to zero. So they are exactly the
-left-over symmetries of a massless particle moving along z. -/
+alone: each of them sends the vector `(1, 0, 0, 1)` to zero. So they are among the left-over
+symmetries of a massless particle moving along z. That there are no others is not proved here.
+For the changes of frame themselves, `Helicity.light_ray_little_group` shows that every change
+of frame that keeps the ray is a turn about z and a sideways shift, perhaps followed by a
+mirror. -/
 theorem light_ray_fixed :
     (Vec.J2 + Vec.K1).mulVec Vec.lightRay = 0 ∧
       (-Vec.J1 + Vec.K2).mulVec Vec.lightRay = 0 ∧

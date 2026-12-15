@@ -12,7 +12,8 @@ This file checks three claims of the page.
 * Rule A2 (local tomography) holds in quantum theory over the complex numbers.
   The numbers `trace (ρ * (A ⊗ₖ B))`, for Hermitian `A` and `B`, fix the state `ρ` of the pair.
   See `local_tomography_complex` and `states_fixed_by_local_statistics`. This is A2 in matrix
-  form. The cone form `StateCount.LocalTables` used by the count of Step 3 is not built here.
+  form. The cone form `StateCount.LocalTables` used by the count of Step 3 is built for
+  quantum theory in `QuantumCone.quantumTables`, which imports this file.
 * Rule A2 fails in quantum theory over the real numbers.
   Two different states of a pair of real bits give the same statistics
   for every pair of local measurements. See `local_tomography_real_fails`.

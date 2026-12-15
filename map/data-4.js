@@ -107,7 +107,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`Choose equally often among \(W\) preparations that one measurement tells apart with certainty. The record has entropy \(\log W\) in units of \(k_B\). A common bound on the entropy of every such record gives a largest possible number of distinguishable messages, even if we started without a finite capacity.`,
       eq: R`S_{\rm record}=\log W\le b\ \Longrightarrow\ W\le e^b`,
       lean: ['AreaCapacity:record_entropy', 'AreaCapacity:perfect_readout', 'AreaCapacity:perfect_readout_states', 'AreaCapacity:perfect_readout_levels', 'AreaCapacity:count_of_entropy_le', 'AreaCapacity:finite_capacity'],
-      d: ['obeys-axioms'] },
+      d: ['quantum-entropy'] },
 
     { id: 'given-crossing', k: 'as', c: 14.02, r: 18, l: 'The whole record|crosses the sheet', t: 'Which records reach the light sheet?', s: 'Assumed at the edge',
       src: ["bousso1999#Sec. 3.4", "bousso2002#Sec. IV.B and VI.C.1"],

@@ -5,9 +5,15 @@ import FromAxioms.Qubit
 /-!
 # Evolution in time: the group law, the choice of phase, and the Schrödinger equation
 
-Step 4 of the page reads A4 as steady rotation. `Continuity.schrodinger_for_matrices` turns a
-continuous family of unitary matrices `U t` that composes like time, `U (s + t) = U s * U t`,
-into the Schrödinger equation. This file supplies that family.
+Step 4 of the page reads the change that time brings as steady rotation.
+`Continuity.schrodinger_for_matrices` turns a continuous family of unitary matrices `U t` that
+composes like time, `U (s + t) = U s * U t`, into the Schrödinger equation. This file supplies
+that family.
+
+Continuity in time is a regularity assumption of its own, as in `Continuity.lean`. It is not
+rule A4 of the page. A4 says that any pure state can be carried to any other along a continuous
+path of reversible changes; it says nothing about how the change brought by a wait of `t`
+depends on `t`.
 
 ## Where the group law comes from
 
@@ -53,9 +59,20 @@ can always be removed. In finite dimensions there is a short proof.
 
 ## What is not checked
 
-The matrices `U t` are assumed to be chosen so that their entries are continuous in `t`. A4
-speaks of continuous change of states, that is of rays. That a family of rays that changes
-continuously has such a continuous choice of matrices is not proved here.
+The matrices `U t` are assumed to be chosen so that their entries are continuous in `t`. This
+is assumed, not derived from A1 to A5 or S1 to S4. Two points are left open. First, continuity
+in time is a regularity input of its own, even for the states: A4 gives a path between two
+states, not continuity of the change in the waiting time. Second, a physical change acts on
+rays, and that a family of rays that changes continuously has a continuous choice of matrices
+is not proved here.
+
+For a family that obeys the group law exactly, continuity at time zero is enough
+(`Continuity.continuous_of_continuousAt_zero`, `Continuity.schrodinger_from_continuity_at_zero`).
+The theorems here that allow phases (`bargmann_lift`, `schrodinger_up_to_phase`,
+`schrodinger_from_composition`, `evolution_is_exponential`) assume continuity at every time, and
+continuity at time zero would not do for them. For one level, take `U t = 1` for every `t`
+except `U 5 = -1`. This family obeys the group law up to a phase and is continuous near time
+zero, but no continuous choice of phases makes it obey the group law exactly.
 
 ## Source
 
@@ -151,7 +168,8 @@ matrix for each time `t`, with every entry continuous in `t`. Suppose the family
 group law up to a phase: for all `s` and `t`, `U (s + t) = c • (U s * U t)` for some complex
 number `c` of length one, which may depend on `s` and `t`. Then there is a continuous phase
 `φ t` of length one such that the family `φ t • U t` obeys the group law exactly. Each
-`φ t • U t` is the same physical change as `U t`. -/
+`φ t • U t` is the same physical change as `U t`. Continuity is assumed at every time, not only
+at time zero; the header says why that matters when phases are allowed. -/
 theorem bargmann_lift (U : ℝ → Matrix (Fin N) (Fin N) ℂ) (hunit : ∀ t, (U t)ᴴ * U t = 1)
     (hcont : ∀ i j, Continuous fun t => U t i j)
     (hproj : ∀ s t, EqUpToPhase (U (s + t)) (U s * U t)) :

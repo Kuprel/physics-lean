@@ -33,6 +33,7 @@ import FromAxioms.BitChart
 import FromAxioms.SharedBall
 import FromAxioms.QubitFromPairs
 import FromAxioms.Universal
+import FromAxioms.QuantumCone
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -70,6 +71,7 @@ import FromAxioms.Helicity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.CanonicalPair
+import FromAxioms.SmallestLength
 import FromAxioms.Evolution
 import FromAxioms.FrameLines
 import FromAxioms.SignalFrames
@@ -88,6 +90,7 @@ Each file follows one step of the page.
 | 2, 3 | `AffineBit` | a fixed point for affine symmetries, ball coordinates and a pole flip |
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
 | 3 | `StateCount` | the span of weighted preparations, and the counting laws |
+| 3 | `QuantumCone` | quantum theory meets every input of the count, with `r = 2` |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
@@ -118,6 +121,7 @@ Each file follows one step of the page.
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
+| The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |

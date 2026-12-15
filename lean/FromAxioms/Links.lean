@@ -260,7 +260,7 @@ end
 end Group1
 
 /-!
-## Group 2: arrows into Dirac, spin and statistics
+## Group 2: arrows into Dirac, spin and statistics, Fock space
 
 Each main theorem below applies a result of the box an arrow starts from, to prove something
 that the box the arrow ends at claims. The other theorems are helpers, or show that the
@@ -272,6 +272,10 @@ assumptions of a main theorem can be met.
 * `clifford_spin_is_one_half` (half steps to Dirac): in every representation of Clifford's
   rule a top spin state has spin `1/2`, and its ladder has two rungs. It uses
   `Spin.spin_is_half_integer` and `Spin.spin_ladder`.
+* `creation_rule_sign` (exchange to Fock space): if the creation operators obey
+  `a†(k) a†(l) + ζ a†(l) a†(k) = 0` and some pair `a†(k₀) a†(l₀)` is not zero, then `ζ` is
+  `+1` or `-1`, so the rule is a commutator or an anticommutator. It uses
+  `Exchange.exchange_sign`.
 * `pair_swap_sign_is_spin_sum_parity` (exchange to spin and statistics): the sign that a swap
   of two quanta gives is the parity of the spin sum. It uses `Exchange.exchange_sign`.
 * `spin_one_sum_is_even` (particle to spin and statistics): the spin sum of a particle of spin
