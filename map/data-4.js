@@ -404,6 +404,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'field-variation', name: 'stationary_iff', say: 'For smooth fields, stationarity under compactly supported variations is equivalent to the Euler-Lagrange equations.' },
   { id: 'occupation-basis', name: 'identify_basis', say: 'The one-particle space in either exchange sector recovers the original Hilbert space.' },
   { id: 'dirac-soft', name: 'same_factor', say: 'The Dirac and scalar responses give the same leading soft photon factor.' },
   { id: 'energy-cone', name: 'projective', say: 'The future-cone condition is equivalent to nonnegative energy for all timelike observers after the projective action is lifted.' },

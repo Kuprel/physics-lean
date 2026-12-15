@@ -170,10 +170,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['Thermal:first_law', 'Thermal:black_hole_first_law', 'Scales:first_law', 'Scales:quarter_is_forced', 'Scales:entropy_eq_area_law', 'Holography:black_hole_saturates_bekenstein', 'Holography:bekenstein_eq_area_bound_iff', 'Connections:quarter_from_period', 'Connections:sphere_from_slab'],
       d: ['black-hole-temperature', 'bekenstein'] },
 
-    { id: 'field-variation', k: 'pr', c: 9.5, r: 17, l: 'Compactly supported|action variation', n: 'Variation', t: 'First variation of a field action', s: 'Step 9',
-      x: R`For smooth fields, a smooth Lagrangian of the field and first derivatives, and compactly supported variations, Lean moves the variation through the integral. Integration by parts and boundary charges are further steps.`,
+    { id: 'field-variation', k: 'pr', c: 9.5, r: 17, l: 'Field equations|and Noether currents', n: 'Field action', t: 'Euler-Lagrange equations and Noether currents', s: 'Step 9',
+      x: R`For a smooth field and a smooth first-order Lagrangian, integration by parts makes stationarity under compactly supported variations equivalent to the Euler-Lagrange equations. Translations and internal symmetries give conserved currents. On a spacetime box, the change in charge equals the negative of the outward flux through the sides. A complex scalar field gives an explicit example.`,
       related: ['given-action', 'action-completion', 'maxwell-action'],
-      lean: ['FirstVariation:FromAxioms.FieldAction.first_variation'],
+      lean: ['FirstVariation:FromAxioms.FieldAction.first_variation', 'FieldEuler:by_parts', 'FieldEuler:stationary_iff', 'FieldNoether:stress_identity', 'FieldNoether:rotation_identity', 'FieldCharge:variation_faces', 'FieldCharge:balance', 'FieldCharge:translations', 'FieldCharge:rotations', 'ScalarNoether:current_eq', 'ScalarNoether:balance'],
       d: [] },
 
     { id: 'action-completion', k: 'pr', c: 9.5, r: 16, l: 'Spin-two|self-coupling', n: 'Metric action', t: 'Completing the free spin-two action', s: 'Step 9',
