@@ -194,6 +194,7 @@ ORDER = [
     ('UnitarySchur', '7 · UnitarySchur', 'FromAxioms/UnitarySchur.lean'),
     ('MassiveExhaustion', '7 · MassiveExhaustion', 'FromAxioms/MassiveExhaustion.lean'),
     ('ParticleTransfer', '7 · ParticleTransfer', 'FromAxioms/ParticleTransfer.lean'),
+    ('MassiveClassification', '7 · MassiveClassification', 'FromAxioms/MassiveClassification.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

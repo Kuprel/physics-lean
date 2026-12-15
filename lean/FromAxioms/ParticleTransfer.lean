@@ -63,5 +63,20 @@ theorem transfer (R : Realization U L μ)
     (inv g.linear⁻¹).quasiMeasurePreserving.ae (ae μ T (R.T x))] with q a b c d
   rw [a,b,c,d,map_smul,e]
 
+theorem by_model (R : Realization U L μ) (M : SpinIrrep.Model L μ K)
+    (T : R.F ≃ₗᵢ[ℂ] K) (e : ∀ a x, T (R.D a x) = M.D a (T x)) :
+    Equivalent U M.U := by
+  refine transfer R M.inv M.D M.U ?_ T e
+  intro g f
+  have eq : M.U g f = M.U (MomentumSpectrum.translate g.shift)
+      (M.U (Imprimitivity.frame g.linear) f) := by
+    nth_rw 1 [← Imprimitivity.factor g]
+    rw [map_mul]
+    rfl
+  rw [eq]
+  filter_upwards [M.law g.shift (M.U (Imprimitivity.frame g.linear) f),
+    M.frame g.linear f] with p a b
+  rw [a]
+  exact congrArg (phase g.shift p • ·) b
 end
 end FromAxioms.ParticleTransfer
