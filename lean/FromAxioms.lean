@@ -102,6 +102,7 @@ import FromAxioms.QEDCoulomb
 import FromAxioms.QEDMagnetic
 import FromAxioms.DiracMoment
 import FromAxioms.QuantumField
+import FromAxioms.DiagonalEnergy
 import FromAxioms.Schrodinger3
 import FromAxioms.WavePackets
 import FromAxioms.RadialGrowth
@@ -360,6 +361,7 @@ Each file follows one step of the page.
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
+| 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |

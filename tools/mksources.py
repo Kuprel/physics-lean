@@ -221,6 +221,7 @@ ORDER = [
     ('AdSSymmetry', 'Edge · AdSSymmetry', 'FromAxioms/AdSSymmetry.lean'),
     ('AdSKilling', 'Edge · AdSKilling', 'FromAxioms/AdSKilling.lean'),
     ('QuantumField', '8 · QuantumField', 'FromAxioms/QuantumField.lean'),
+    ('DiagonalEnergy', '8 · DiagonalEnergy', 'FromAxioms/DiagonalEnergy.lean'),
     ('Schrodinger3', '4, 8 · Schrodinger3', 'FromAxioms/Schrodinger3.lean'),
     ('WavePackets', '4, 8 · WavePackets', 'FromAxioms/WavePackets.lean'),
     ('RadialGrowth', '8 · RadialGrowth', 'FromAxioms/RadialGrowth.lean'),
