@@ -16,7 +16,7 @@ This branch adds standalone Lean modules. The main branch owns the shared import
 | 10 | `given-cardy` | Conditional count | [CardyWindow](FromAxioms/CardyWindow.lean) proves a two-sector spectral count and rotating BTZ estimate with error at most 2D + log 2 + log(1 + τ). | Modular inversion with relative vacuum tail τ, a second-moment bound for the window of half width D, positive sector energies, and the Brown–Henneaux central charge for BTZ. |
 | 11 | `given-crossing` | Partial | [RecordCrossing](FromAxioms/RecordCrossing.lean) proves the bit constraint for one cut, entropy subadditivity for lossless codes, and constructs a Crossing on a specified finite sheet. | Realizable routing, a joint decoder and local entropy calibration on the boundary of the region. |
 | 12 | `given-capture` | Partial | [CaptureBudget](FromAxioms/CaptureBudget.lean) derives finite and differential heat bounds, proves capture iff the count bound for the comparison register, and shows both routes fail for one bit at one Planck area. | Finite bath, step energy accounting and temperature range. The comparison register does not model gravitational dynamics. Actual transfer availability remains open. |
-| 13 | `given-local-heat` | In progress |  |  |
-| 14 | `given-rt` | Queued |  |  |
+| 13 | `given-local-heat` | Conditional proof | [LocalEquilibrium](FromAxioms/LocalEquilibrium.lean) derives the first variation at Gibbs equilibrium, obtains both heat laws for calibrated patches, and proves their equivalence to the null field equation. | Identify boost energy and area entropy with the patch variations. The equivalence prevents treating those identifications as mere geometry. |
+| 14 | `given-rt` | In progress |  |  |
 | 15 | `given-ads-gravity` | Model choice |  | Selecting dimension and the sign of the cosmological constant. |
 | 16 | `given-cast` | Empirical input |  | Which species and parameters occur. |
