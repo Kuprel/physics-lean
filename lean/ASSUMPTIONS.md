@@ -1,0 +1,22 @@
+# Assumption proofs
+
+This branch adds standalone Lean modules. The main branch owns the shared imports, TODO and generated map. Rows follow the proposed order of difficulty. A checked result proves the stated implication. Its remaining physical inputs are listed separately. Nothing in this table changes the nine axioms.
+
+| Rank | MapID | Progress | Result | Remaining input or question |
+|---:|---|---|---|---|
+| 1 | `given-rays` | Checked | [MetricMotion.free_deviation](FromAxioms/MetricMotion.lean) gives the screen equation from stationary motion. [RayScreens.focusing_from_family](FromAxioms/RayScreens.lean) gives the initial focusing rate. [GeodesicVariation.jacobi](FromAxioms/GeodesicVariation.lean) handles arbitrary smooth charts. | A metric, a smooth family, the free action principle and a transported transverse screen. Identifying physical signals with these rays still needs dynamics. |
+| 2 | `given-field` | On main | Free-field work is coordinated on the other branch. | Field content and mode construction. |
+| 3 | `given-horizon-fields` | Partial | [VacuumModes](FromAxioms/VacuumModes.lean) integrates the regulated shell, takes the off-cone limit, proves strip analyticity and reverses the order at finite regulator. | Free scalar shell and normalization. Distributional limits at singularities and the field operators still need work. |
+| 4 | `given-action` | Next |  |  |
+| 5 | `given-vertex` | On main | QED work is coordinated on the other branch. | Interaction and perturbation theory. |
+| 6 | `given-slab` | Queued |  |  |
+| 7 | `given-two-derivatives` | Queued |  |  |
+| 8 | `given-entropy-flow` | Queued |  |  |
+| 9 | `given-horizon-state` | Queued |  |  |
+| 10 | `given-cardy` | Queued |  |  |
+| 11 | `given-crossing` | Scratch | An abstract one-bit register fails both routes at one Planck area. | Tie the record to the physical sheet. |
+| 12 | `given-capture` | Scratch | The same register satisfies the differential heat law. | Justify available transfers and area from the dynamics. |
+| 13 | `given-local-heat` | Queued |  |  |
+| 14 | `given-rt` | Queued |  |  |
+| 15 | `given-ads-gravity` | Model choice |  | Selecting dimension and the sign of the cosmological constant. |
+| 16 | `given-cast` | Empirical input |  | Which species and parameters occur. |
