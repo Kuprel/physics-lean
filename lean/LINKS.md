@@ -18,8 +18,8 @@ The result column describes proofs on this branch. A conditional result proves t
 | 7 | `equivalence` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
 | 8 | `charges` | `formula` | cited | Part. [HiggsTerms.yukawa](FromAxioms/HiggsTerms.lean) classifies all three neutral single-doublet Yukawa couplings for the listed family and rules out bare left-right masses. |
 | 8 | `symmetry-group` | `formula` | cited | Part. [HiggsTerms.potential](FromAxioms/HiggsTerms.lean) derives the invariant scalar potential from SU(2) symmetry and a polynomial of degree at most four on one real axis. |
-| 8 | `maxwell-curved` | `formula` | cited | No new proof here yet. |
-| 8 | `einstein` | `formula` | cited | No new proof here yet. |
+| 8 | `maxwell-curved` | `formula` | cited | Part. [MaxwellAction](FromAxioms/MaxwellAction.lean) proves the local variational equation, gauge invariance, stress and both quadratic remainders of the Abelian term. |
+| 8 | `einstein` | `formula` | cited | Part. [FirstOrderAction.metric_action](FromAxioms/FirstOrderAction.lean) recovers the scalar curvature density. [PalatiniVariation](FromAxioms/PalatiniVariation.lean) computes the boundary term and field equation. |
 | 8 | `every-spin` | `formula` | cited | No new proof here yet. |
 | 8 | `all-particles` | `formula` | cited | No new proof here yet. |
 | 8 | `qed` | `formula` | cited | No new proof here yet. |
