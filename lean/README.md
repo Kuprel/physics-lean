@@ -5,6 +5,12 @@ Files in [drafts](drafts/) are outside that build. The [physics list](../TODO)
 tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
+[BonusTargets.lean](BonusTargets.lean) collects the open research statements in TODO order.
+They are propositions to investigate. Where a model is an input, constructing it
+from the conditions in TODO is part of the problem. The file is separate from
+the proved library. Check it from this directory with `lake build FromAxioms`
+followed by `lake env lean BonusTargets.lean`.
+
 For a new result, add its import and table row to FromAxioms.lean and its module
 to [mksources.py](../tools/mksources.py). Update the relevant map data, essay
 and [proof list](../tools/checked.html). Run these commands from the repository root.

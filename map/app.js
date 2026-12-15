@@ -143,10 +143,12 @@
     const above = many(extra, 'assumed, cited or open box', 'assumed, cited or open boxes') + ' on every route above';
     const questions = catalogue.questionCount(n.id);
     const research = questions ? many(questions, 'related research question', 'related research questions') : '';
+    const tasks = catalogue.proofCount(n.id);
+    const taskLabel = many(tasks, 'proof task', 'proof tasks');
     const g = el('g', {
       class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (research ? '. ' + research : '') + '.'
+      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (tasks ? '. ' + taskLabel : '') + (research ? '. ' + research : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b, 0, 'shape'));
@@ -171,6 +173,13 @@
       m.appendChild(el('rect', { x: cx - pw / 2, y: cy - 8, width: pw, height: 16, rx: 8 }));
       m.appendChild(el('text', { x: cx, y: cy + 3.6 }, tag));
       g.appendChild(m);
+    }
+    if (tasks) {
+      const tag = el('g', { class: 'task-count', transform: `translate(${b.x + b.w - 5} ${b.y + 2})` });
+      tag.appendChild(el('title', {}, taskLabel));
+      tag.appendChild(el('rect', { x: -15, y: -11, width: 30, height: 22, rx: 7 }));
+      tag.appendChild(el('text', { y: 5 }, tasks));
+      g.appendChild(tag);
     }
     if (questions) {
       const note = el('g', { class: 'questions', transform: `translate(${b.x + b.w - 6} ${b.y + b.h - 3})` });
@@ -515,10 +524,12 @@
       : '<p>Hover to read a box. Click to keep it open and press <kbd>Esc</kbd> to release it.</p>';
     const zoom = '<p>Choose <b>Jump to…</b> to explore a section and <b>Fit</b> to see the whole map. Drag to move. Zoom in to read the statement, formula and Lean theorems.</p>';
     const find = (touch ? '<p>To find a box, use the search at the top. ' : '<p>To find a box, type in the search field, or press <kbd>/</kbd> first. ') +
-      'It looks in the names, in the text and in the names of the Lean theorems. Open a Lean name to see its statement and a link to the source on GitHub. Cited results and open questions may have no declaration. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>';
+      'Search covers the names, explanations, Lean theorems, TODO entries and cited authors. Open a Lean name to see its statement and source on GitHub.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
 <p>Read from the axioms down. Select a box to see every direct link, with its inputs above and its consequences in blue below.</p>
+<p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="#research">${catalogue.questions.length} research questions</a><br>
+<a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
 ${use}
 ${zoom}
 <p>The map hides some direct arrows where another path connects the same boxes. <b>All links</b> shows all ${L.edges.length} arrows.</p>
@@ -898,6 +909,7 @@ ${find}
   svg.addEventListener('click', e => {
     if (moved) { moved = false; return; }
     const g = e.target.closest ? e.target.closest('.node') : null;
+    if (g && e.target.closest('.task-count')) { location.hash = 'proofs/' + g.dataset.id; return; }
     if (g && e.target.closest('.questions')) { location.hash = 'research/' + g.dataset.id; return; }
     const touch = pointerKind !== 'mouse';
     /* the near-tap fallback only at far zoom, where boxes are smaller than a finger; closer in, a tap
@@ -1108,7 +1120,7 @@ ${find}
     $('bar').hidden = !isMap && !isList;
     document.body.classList.toggle('listing', isList);
     for (const a of document.querySelectorAll('.views a')) {
-      if (a.id === 'view-' + (v === 'proofs' ? 'research' : v)) a.setAttribute('aria-current', 'page');
+      if (a.id === 'view-' + v) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
     if (!atlas.hidden) catalogue.overview();
@@ -1138,6 +1150,7 @@ ${find}
     return out;
   }
   const index = NODES.map(n => ({
+    tasks: catalogue.tasksFor(n.id).map(t => ({ t, f: fold(t.group + ' ' + t.text) })),
     n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
@@ -1172,9 +1185,10 @@ ${find}
         else if (e.g.includes(t)) { v = 12; w = 'g'; }
         else if (e.src.some(r => r.f.includes(t))) { v = 10; w = 'src'; }
         else if (e.tex.includes(t)) { v = 6; w = 'tex'; }
+        else if (e.tasks.some(task => task.f.includes(t))) { v = 4; w = 'task'; }
         else return;
         score += v;
-        if (!loose && (w === 'x' || w === 'g' || w === 'lean' || w === 'src')) loose = { w: w, t: t };
+        if (!loose && ['x', 'g', 'lean', 'src', 'task'].includes(w)) loose = { w, t };
       }
       out.push({ n: e.n, e: e, score: score, loose: loose });
     });
@@ -1212,6 +1226,10 @@ ${find}
   }
   function why(h) {
     if (!h.loose) return '';
+    if (h.loose.w === 'task') {
+      const { t } = h.e.tasks.find(task => task.f.includes(h.loose.t));
+      return `<span class="hit-x">${t.id ? 'Research' : 'Proof task'} · ${excerpt(t.text, terms) || esc(t.group)}</span>`;
+    }
     if (h.loose.w === 'lean') {
       const l = h.e.lean.find(l2 => l2.f.includes(h.loose.t));
       return l ? `<span class="hit-x mono">${markUp(l.file, terms)} ${markUp(l.name, terms)}</span>` : '';
@@ -1335,6 +1353,10 @@ ${find}
   const dayOf = (v, time) => new Date(v).toLocaleString('en-US', time
     ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' });
   const COLOR = {
+    tasks: { label: 'Proof tasks', none: 'no tasks',
+      note: 'Select a blue number to read the proof tasks attached to that box. A task can extend an existing result. The outline still shows its proof status.',
+      value: (i, n) => catalogue.proofCount(n.id) || null, end: String,
+      say: (i, v) => v ? many(v, 'proof task', 'proof tasks') : 'no proof tasks' },
     unproved: { label: 'Gaps above', none: '', value: i => i.debts.length, end: String,
       note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. The status page counts the same gaps. The +N tags, which count boxes only, are hidden in this mode.',
       say: (i, v) => {
@@ -1359,7 +1381,7 @@ ${find}
   function colorLine(n) {
     const m = COLOR[colorMode];
     if (!m || !MODEL) return '';
-    const i = MODEL.info[n.id], v = m.value(i), s = colorSteps[colorBin[n.id]];
+    const i = MODEL.info[n.id], v = m.value(i, n), s = colorSteps[colorBin[n.id]];
     const sw = s ? `<i style="background:var(--ramp-${s.q})"></i>` : '<i class="none"></i>';
     const where = s ? ` <span class="step">Step ${colorBin[n.id] + 1} of ${colorSteps.length}: ${esc(stepText(s))}.</span>` : '';
     return `<p class="cval">${sw}<span><b>${esc(m.label)}:</b> ${esc(m.say(i, v))}.${where}</span></p>`;
@@ -1385,7 +1407,7 @@ ${find}
     });
     if (!m) { world.removeAttribute('data-color'); colorKey.hidden = true; colorKey.innerHTML = ''; return; }
     world.setAttribute('data-color', colorMode);
-    const steps = rampN(), vals = NODES.map(n => m.value(MODEL.info[n.id]));
+    const steps = rampN(), vals = NODES.map(n => m.value(MODEL.info[n.id], n));
     const have = vals.filter(v => v != null).sort((a, b) => a - b);
     const lo = have[0], hi = have[have.length - 1], fine = hi - lo < 3 * 864e5;
     /* Equal-count steps: a value's step is the share of boxes below it, so equal values share a step.

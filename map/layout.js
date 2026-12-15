@@ -38,13 +38,15 @@
     ['Space and time', 14.5, 3, 2.55, ['S1', 'S4', 'mass-shell']],
     ['Gravity and horizons', 13, 5, 3.35, ['top-speed', 'curvature', 'jacobson']],
     ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'frame-independence', 'all-particles']],
-    ['Quantum fields', 7.5, 9, 2.25, ['exchange', 'given-field', 'spin-statistics', 'wave-equation', 'range']],
-    ['Entropy', 10.5, 9, 1.6, ['obeys-axioms', 'purification', 'boson-mode', 'equal-record']],
+    ['Measurement', 0.20, 9, 1.62, ['projective-measurement', 'same-odds', 'tsirelson-bound', 'bell', 'noisy-chsh', 'universal']],
+    ['Quantum fields', 7.5, 9, 2.25, ['exchange', 'given-field', 'fock', 'free-field', 'lattice-dynamics', 'one-particle', 'klein-gordon', 'dirac-packets', 'wave-equation', 'range']],
+    ['Entropy and heat', 10.65, 9, 2.6, ['locc', 'obeys-axioms', 'purification', 'gibbs', 'boson-mode', 'equal-record', 'strong-subadditivity']],
     ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'holographic-theory']],
     ['Forces', 1, 13, 1.6, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
-    ['Electrodynamics', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'electron-shells']],
+    ['QED and atoms', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'hydrogen', 'electron-shells']],
     ['Black holes', 11, 16, 2.4, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
-    ['Research topics', 5, 21, 3.5, ['measurement', 'holographic-theory', 'our-universe', 'theory-of-everything']]
+    ['Research topics', 1.6, 21, 3.15, ['measurement', 'interacting-fields', 'holographic-theory', 'our-universe', 'theory-of-everything']],
+    ['Cosmology', 5.5, 21, 2.5, ['dark-sector', 'vacuum-energy', 'our-universe', 'einstein']]
   ];
   function headings(P) {
     return sections.map(([name, col, r, room, ids]) => {

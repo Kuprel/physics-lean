@@ -6,26 +6,32 @@
   const nav = document.createElement('nav');
   nav.className = 'views';
   nav.setAttribute('aria-label', 'Main navigation');
-  for (const [id, label, path] of [
+  const counts = window.MAP_STATUS?.history?.at(-1);
+  const links = [
     ['map', 'Full map', '#map'],
+    ['status', 'Status', 'status/'],
     ['overview', 'Overview', '#overview'],
     ['list', 'List', '#list'],
-    ['research', 'Research', '#research'],
+    ['proofs', 'Proof tasks', '#proofs', counts?.todoProofs],
+    ['research', 'Research', '#research', counts?.todoBonus],
     ['theorems', 'Theorems', '#theorems'],
-    ['about', 'About', 'info/'],
-    ['status', 'Status', 'status/']
-  ]) {
+    ['about', 'About', 'info/']
+  ];
+  // Keep the same reading order when the header wraps to two rows.
+  const views = document.createElement('span'), work = document.createElement('span');
+  nav.append(views, work);
+  for (const [index, [id, label, path, count]] of links.entries()) {
     const link = document.createElement('a');
     link.id = 'view-' + id;
     link.href = root + path;
     link.textContent = label;
     if (id === page) link.setAttribute('aria-current', 'page');
-    if (id === 'research') {
+    if (count != null) {
       const badge = document.createElement('b');
-      badge.textContent = window.MAP_STATUS?.history?.at(-1)?.todoBonus ?? '';
+      badge.textContent = count;
       link.append(' ', badge);
     }
-    nav.append(link);
+    (index < 4 ? views : work).append(link);
   }
   header.append(nav);
 })();

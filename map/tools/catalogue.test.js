@@ -1,7 +1,7 @@
 // Run with node --test map/tools/catalogue.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-const { readTasks, theoremIndex, checkBranches } = require('./catalogue');
+const { readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
 
 test('a MapID and prose suffice for a proof task or a new research question', () => {
   const text = [
@@ -53,8 +53,17 @@ test('the overview and both queues agree with the checked-in data', () => {
   assert.equal(branches.length, 6);
   assert.equal(branches.flatMap(b => Object.keys(b.landmarks)).length, 30);
   assert.deepEqual(readTasks(read('../TODO'), nodes), JSON.parse(JSON.stringify(tasks)));
-  assert.equal(tasks.filter(t => t.id).length, status.history.at(-1).todoBonus);
-  assert.equal(tasks.filter(t => !t.id).length, status.history.at(-1).todoProofs);
+  const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
+  assert.equal(research.length, status.history.at(-1).todoBonus);
+  assert.equal(proofs.length, status.history.at(-1).todoProofs);
+  assert.deepEqual({ proofs: taskGroups(proofs), research: taskGroups(research) },
+    JSON.parse(JSON.stringify(status.queues)));
+  const lines = read('../lean/BonusTargets.lean').split(/\r?\n/);
+  const linked = research.filter(t => t.target);
+  assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
+  assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
+  for (const { target, targetLine } of linked)
+    assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
   assert.equal(rows.length, lean.theorems);
   assert.equal(new Set(rows.map(row => row[0])).size, lean.theorems);
   const ids = new Set(nodes.map(n => n.id));

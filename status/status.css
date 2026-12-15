@@ -7,6 +7,7 @@
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --grid:#e7e9ee; --axis:#c2c6ce; --hover:rgba(20,27,39,.06);
   --c-checked:#1f6fd0; --c-assumed:#a86400; --c-cited:#5b6578; --c-open:#d01212; --c-arrow:#6a4ce2;
+  --proved-wash:#e4f7eb;
   --c-checked-wash:#e3eefb; --c-assumed-wash:#fdf0cf; --c-cited-wash:#e7eaf0; --c-open-wash:#fde8e8;
   --c-arrow-wash:#ece8fc; --c-axiom:#141b27; --c-axiom-ink:#ffffff;
   /* sequential ramp (documented blue, steps 100..700), light end near the surface */
@@ -22,6 +23,7 @@
     --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
     --grid:#232a37; --axis:#3a4354; --hover:rgba(233,237,243,.07);
     --c-checked:#4f95e0; --c-assumed:#d0901c; --c-cited:#8c98ad; --c-open:#f05252; --c-arrow:#9887ef;
+    --proved-wash:#103627;
     --c-checked-wash:#152a47; --c-assumed-wash:#3a2c10; --c-cited-wash:#232a37; --c-open-wash:#3a1414;
     --c-arrow-wash:#261f45; --c-axiom:#e9edf3; --c-axiom-ink:#0f131b;
     --seq-0:#0e3d7e; --seq-1:#1757ac; --seq-2:#1b64be; --seq-3:#338ced; --seq-4:#6aabf1; --seq-5:#9dc8f7;
@@ -33,6 +35,7 @@
   --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
   --grid:#232a37; --axis:#3a4354; --hover:rgba(233,237,243,.07);
   --c-checked:#4f95e0; --c-assumed:#d0901c; --c-cited:#8c98ad; --c-open:#f05252; --c-arrow:#9887ef;
+  --proved-wash:#103627;
   --c-checked-wash:#152a47; --c-assumed-wash:#3a2c10; --c-cited-wash:#232a37; --c-open-wash:#3a1414;
   --c-arrow-wash:#261f45; --c-axiom:#e9edf3; --c-axiom-ink:#0f131b;
   --seq-0:#0e3d7e; --seq-1:#1757ac; --seq-2:#1b64be; --seq-3:#338ced; --seq-4:#6aabf1; --seq-5:#9dc8f7;
@@ -90,6 +93,8 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 /* Column controls stay outside the matrix so they remain usable on narrow screens. */
 .ledger-toolbar,.ledger-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .ledger-toolbar{justify-content:space-between;margin:0 0 .8rem}
+.ledger-jump{width:10rem;max-width:100%;min-height:34px;margin-left:auto}
+.viz:has(.chart[hidden]) .ledger-jump{display:none}
 .ledger-toolbar input{width:15rem;max-width:100%;border:1px solid var(--rule);border-radius:7px;
   background:var(--surface);color:var(--ink);padding:.45rem .65rem;font:500 .85rem/1.2 var(--font-display)}
 .ledger-filters .btn{display:inline-flex;align-items:center;gap:.4rem;min-height:34px}
@@ -107,7 +112,7 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .ledger-head svg a:hover text,.ledger-head svg a:focus-visible text{fill:var(--ink);font-weight:650}
 .ledger-body svg:first-child a:hover text{font-weight:650}
 @media (max-width:640px) {
-  .ledger-toolbar input{width:100%;font-size:1rem}
+  .ledger-toolbar input,.ledger-jump{width:100%;font-size:1rem}
   .ledger-filters .btn{padding:.4rem .5rem;gap:.3rem;font-size:.76rem}
 }
 @media print {
@@ -183,3 +188,23 @@ table.data tr:hover td{background:var(--hover)}
   .controls,.toc{display:none}
   .viz{break-inside:avoid;border-color:#999}
 }
+
+/* Open work is grouped separately from the Lean dependency matrix. */
+.task-subjects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 3rem;
+  font:500 .88rem/1.35 var(--font-display)}
+.task-subjects h3 {margin:0 0 .6rem;font-size:1rem}
+.task-subjects .proofs {--accent:var(--c-checked)}
+.task-subjects .research {--accent:var(--c-open)}
+.task-subjects .subject {display:grid;grid-template-columns:minmax(0,1fr) 7.2rem;gap:.4rem .8rem;align-items:baseline;padding:.48rem 0}
+.task-subjects a {text-decoration:none}
+.task-subjects a:hover {text-decoration:underline}
+.task-subjects .subject-name,.task-subjects li {display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums}
+.task-subjects .subject-name {padding-bottom:.35rem;
+  background:linear-gradient(to right,var(--accent) var(--fraction),var(--grid) var(--fraction)) left bottom / 100% 3px no-repeat}
+.task-subjects details {font-size:.8rem;color:var(--muted)}
+.task-subjects summary {cursor:pointer}
+.task-subjects details[open] {grid-column:1/-1}
+.task-subjects ul {margin:.4rem 0 0;padding:0 .75rem;border-left:2px solid var(--rule)}
+.task-subjects li {padding:.24rem 0}
+@media (max-width:950px) {.task-subjects {grid-template-columns:1fr}}
+@media (max-width:520px) {.task-subjects .subject {grid-template-columns:1fr}}

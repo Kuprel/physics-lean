@@ -54,7 +54,8 @@ window.MAP_BRANCHES = [
       "exchange", "given-field", "given-vertex", "exclusion", "every-spin",
       "soft-factor", "polarization-shift", "given-cast", "charge", "no-spin-three",
       "symmetry-group", "range", "anomalies", "push-pull", "charges",
-      "fock", "wave-equation", "exchange-force", "dirac", "gauge-principle",
+      "fock", "one-particle", "klein-gordon", "dirac-packets", "lattice-dynamics",
+      "wave-equation", "exchange-force", "dirac", "gauge-principle",
       "coulomb", "hydrogen", "electron-shells", "g-two", "alpha",
       "why-this-cast", "interacting-fields", "dark-sector", "theory-of-everything", "lattice-dispersion"
     ] },

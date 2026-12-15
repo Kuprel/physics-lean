@@ -26,29 +26,37 @@
   font-size:.75rem; font-weight:650; font-variant-numeric:tabular-nums; padding:.11rem .38rem;
   border-radius:5px; color:light-dark(#d01212,#ff5a5a); background:light-dark(#fde8e8,#3a1414);
 }
-.site-header .views b:empty {display:none}
-@media (max-width:850px) {
+.site-header .views span {display:contents}
+.site-header #view-proofs b {color:light-dark(#1757ac,#84b9f3); background:light-dark(#e3eefb,#152a47)}
+@media (max-width:940px) {
   .site-header {gap:0 1.2rem; font-size:.82rem}
   .site-header .brand {font-size:1.1rem; min-height:2.5rem}
   .site-header .views {column-gap:1rem}
   .site-header .views a {padding:.6rem 0 .5rem}
 }
-@media (max-width:700px) {
+@media (max-width:780px) {
   .site-header {padding-inline:12px}
   .site-header .views {width:100%; justify-content:space-between; column-gap:.5rem}
   .site-header .views a {padding:.4rem 0 .5rem}
 }
-/* On phones the brand and seven links form two rows of four. */
-@media (max-width:460px) {
+/* Keep the four map views beside the brand and the four reference links below. */
+@media (max-width:580px) {
   .site-header {
-    display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between;
-    gap:0 .3rem; font-size:clamp(.75rem,3.55vw,.86rem);
+    display:grid; grid-template-columns:auto 1fr;
+    gap:0 clamp(.45rem,3vw,1.25rem); font-size:clamp(.73rem,3.43vw,.86rem);
   }
   .site-header .brand {font-size:1rem; gap:.4rem}
   .site-header .views {display:contents}
-  .site-header .views a {justify-self:center; padding:0; line-height:37px}
-  .site-header #view-research {justify-self:start}
+  .site-header .views span {display:flex; justify-content:space-between; align-items:center}
+  .site-header .views span:last-child {grid-column:1/-1}
+  .site-header .views a {padding:0; line-height:37px}
   .site-header .views b {font-size:.7rem; padding:.08rem .26rem}
+}
+@media (max-width:355px) {
+  .site-header {padding-inline:8px}
+  .site-header .brand {font-size:.94rem; gap:.25rem}
+  .site-header .brand::before {width:1.25rem}
+  .site-header .views b {padding:.05rem .15rem}
 }
 @media print {
   .site-header {display:none}

@@ -1,5 +1,11 @@
 const { createHash } = require('node:crypto');
+const fs = require('node:fs'), path = require('node:path');
 const labels = require('./questions');
+const targets = new Map();
+fs.readFileSync(path.join(__dirname, '../../lean/BonusTargets.lean'), 'utf8').split(/\r?\n/).forEach((line, i) => {
+  const match = /^def (\w+)\b/.exec(line);
+  if (match) targets.set(match[1], i + 1);
+});
 
 // A MapID can have several questions. Match on content so moving a question
 // within TODO never swaps its link with another one under the same result.
@@ -8,8 +14,9 @@ function questionLabel({ parent, text, line }) {
     parent === box && text.toLowerCase().includes(phrase.toLowerCase()));
   if (matches.length > 1) throw Error('Ambiguous research labels at TODO line ' + line);
   if (matches.length) {
-    const [, , id, title] = matches[0];
-    return { id, title };
+    const [, , id, title, target] = matches[0];
+    if (!targets.has(target)) throw Error('Missing BonusTargets.' + target + ' for ' + id);
+    return { id, title, target, targetLine: targets.get(target) };
   }
   // A plain TODO entry works on its own, even without a custom title.
   const key = createHash('sha256').update(text).digest('hex').slice(0, 10);
@@ -83,4 +90,16 @@ function checkBranches(branches, nodes) {
   if (left.size) throw Error('Missing from the overview branches: ' + [...left].join(', '));
 }
 
-module.exports = { readTasks, theoremIndex, checkBranches };
+// Count tasks by subject and MapID. Keep TODO order for the group links on the status page.
+function taskGroups(tasks) {
+  const groups = new Map();
+  for (const { group, parent } of tasks) {
+    if (!groups.has(group)) groups.set(group, { group, count: 0, parents: {} });
+    const row = groups.get(group);
+    row.count++;
+    row.parents[parent] = (row.parents[parent] || 0) + 1;
+  }
+  return [...groups.values()];
+}
+
+module.exports = { readTasks, theoremIndex, checkBranches, taskGroups };

@@ -5,9 +5,12 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const groups = items => [...new Set(items.map(t => t.group))];
   const totals = new Map(), related = new Map();
-  for (const { id, parent } of tasks) {
-    if (!totals.has(parent)) totals.set(parent, { questions: 0, proofs: 0 });
-    totals.get(parent)[id ? 'questions' : 'proofs']++;
+  for (const task of tasks) {
+    const { id, parent } = task;
+    if (!totals.has(parent)) totals.set(parent, { questions: 0, proofs: 0, tasks: [] });
+    const entry = totals.get(parent);
+    entry[id ? 'questions' : 'proofs']++;
+    entry.tasks.push(task);
   }
   for (const n of Object.values(byId)) for (const id of n.related || []) {
     for (const [a, b] of [[id, n.id], [n.id, id]]) {
@@ -16,6 +19,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     }
   }
   const questionCount = id => totals.get(id)?.questions || 0;
+  const proofCount = id => totals.get(id)?.proofs || 0;
+  const tasksFor = id => totals.get(id)?.tasks || [];
   const plural = (count, label) => `${count} ${label}${count === 1 ? '' : 's'}`;
   const format = n => n.toLocaleString('en-US');
   const query = q => q.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -52,6 +57,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         </button></section>`;
     }).join('');
     const legend = [['strict', 'From axioms in Lean'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
+    const subjects = (view, title, items) => `<div class="frontier ${view}">
+      <a href="#${view}"><span>${title}</span> <b>${items.length}</b></a>
+      <div>${groups(items).map((g, i) => `<a href="#${view}/group-${i + 1}">${esc(g.replace(' from the nine axioms', ''))} <b>${items.filter(t => t.group === g).length}</b></a>`).join('')}</div>
+    </div>`;
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>From nine axioms to physics</h2>
         <div class="atlas-key">${legend.map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
@@ -61,10 +70,9 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         <div class="axiom-row"><div>${axioms('A')}</div><div>${axioms('S')}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
-      <div class="frontier"><a href="#research"><span>Research questions</span> <b>${questions.length}</b></a>
-        <div>${groups(questions).map((g, i) => `<a href="#research/group-${i + 1}">${esc(g.replace(' from the nine axioms', ''))} <b>${questions.filter(q => q.group === g).length}</b></a>`).join('')}</div>
-      </div>
-      <p class="atlas-foot">Select a result to trace its dependencies on the <a href="#map">full map</a>. A red question mark opens related research. <a href="#proofs">View ${proofs.length} proof tasks</a>.</p>
+      ${subjects('proofs', 'Proof tasks', proofs)}
+      ${subjects('research', 'Research questions', questions)}
+      <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research. <a href="?color=tasks#map">Show proof task counts on the graph</a>.</p>
     </div>`;
     const expansion = atlas.querySelector('.branch-results');
     const toggles = [...atlas.querySelectorAll('.branch button')];
@@ -92,7 +100,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
 
   const github = 'https://github.com/kuprel/physics-lean/blob/main/';
   function taskCard(t, focus) {
-    const row = `<div class="entry-meta">${mapLink(t.parent)}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
+    const target = t.target ? `<a class="lean-target" href="${github}lean/BonusTargets.lean#L${t.targetLine}" title="BonusTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
+    const row = `<div class="entry-meta">${mapLink(t.parent)}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) return `<article class="work-entry">${row}<p>${esc(t.text)}</p></article>`;
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">${esc(t.id)}</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
@@ -117,11 +126,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? 'Established results still to formalize. Each task is linked to the relevant result on the map.'
-      : 'Each question links to a related result or topic. Its proof status stays separate. Open a title to read the complete question.';
-    const tabs = isIndex ? '' : `<div class="queue-nav"><a href="#research" ${!isProof ? 'aria-current="page"' : ''}>Research ${questions.length}</a><a href="#proofs" ${isProof ? 'aria-current="page"' : ''}>Proof tasks ${proofs.length}</a></div>`;
+      : isProof ? `Established results still to formalize, grouped into ${labels.length} subjects. A task can extend an already checked result. <a href="?color=tasks#map">View task counts on the graph</a>.`
+      : 'These questions are open. Select a title to read the full question or follow its Lean statement to see the precise target and model inputs.';
     page.innerHTML = `<div class="directory">
-      <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2>${tabs}</div>
+      <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
       <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by theorem, module' : 'by text, ID'} or @MapID">
       <select aria-label="Filter ${heading.toLowerCase()}"><option value="">${isIndex ? 'All connections' : 'All subjects'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>
@@ -172,5 +180,5 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     page.scrollTop = 0;
     draw();
   }
-  return { overview, catalogue, taskLinks, questionCount, related, questions, proofs };
+  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, related, questions, proofs };
 };

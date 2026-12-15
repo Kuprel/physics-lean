@@ -145,7 +145,7 @@ history.forEach(p => { delete p._nodes; });
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
-const { readTasks, theoremIndex } = require('./catalogue');
+const { readTasks, theoremIndex, taskGroups } = require('./catalogue');
 const tasks = readTasks(readNow('TODO'), nodes);
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);
@@ -192,6 +192,7 @@ for (const m of Object.values(modules)) {
 
 const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
+out.queues = { proofs: taskGroups(tasks.filter(t => !t.id)), research: taskGroups(tasks.filter(t => t.id)) };
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==
     out.modules.reduce((s, m) => s + m.used, 0)) throw Error('Rebuild the Lean index before publishing');

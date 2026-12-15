@@ -44,8 +44,9 @@
       state.query = input.value.toLowerCase().trim();
       ctx.redraw();
     });
+    state.jump = K.el('select', { class: 'ledger-jump btn', 'aria-label': 'Jump to a group of results' });
     state.summary = K.el('span', { role: 'status', class: 'ledger-count' });
-    el.before(K.el('div', { class: 'ledger-toolbar' }, [tabs, input]), state.summary);
+    el.before(K.el('div', { class: 'ledger-toolbar' }, [tabs, state.jump, input]), state.summary);
     controls.set(el, state);
     return state;
   }
@@ -80,6 +81,7 @@
     const visible = d => colIndex.has(d.key);
     const filtered = state.type || state.query;
     const selected = entries.filter(r => !filtered || r.marks.some(visible) || r.some.some(visible));
+    state.jump.hidden = true;
     state.summary.textContent = filtered && cols.length ? K.plural(cols.length, 'column', 'columns') +
       ' · ' + K.plural(selected.length, 'matching row', 'matching rows') : '';
     if (!cols.length) {
@@ -88,16 +90,17 @@
       return null;
     }
 
-    // Keep the extra destinations separate from both categories of Lean results.
+    // Follow the derivation in reading order, including parts proved in full.
+    // Only the extra destinations belong outside the sections of Lean results.
     const parts = [
       ...m.PARTS.map(p => ({ label: p.label, rows: selected.filter(r =>
-        r.n.k === 'pr' && !r.done && info[r.n.id].part === p.key) })),
+        r.n.k === 'pr' && info[r.n.id].part === p.key) })),
       { label: 'Cited results', rows: selected.filter(r => r.n.k === 'ci') },
       { label: 'Open topics', rows: selected.filter(r => r.n.k === 'op') },
-      { label: 'Other inputs', rows: selected.filter(r => !['pr', 'ci', 'op'].includes(r.n.k)) },
-      { label: 'From the axioms in Lean', rows: selected.filter(r => r.done) }
+      { label: 'Other inputs', rows: selected.filter(r => !['pr', 'ci', 'op'].includes(r.n.k)) }
     ].filter(p => p.rows.length);
-    for (const p of parts) p.rows.sort((a, b) => b.marks.filter(visible).length - a.marks.filter(visible).length);
+    for (const p of parts) p.rows.sort((a, b) => b.done - a.done ||
+      a.marks.filter(visible).length - b.marks.filter(visible).length);
     /* Sizes. The matrix fits the card when it can; on a phone it scrolls sideways under sticky row labels. */
     const W = ctx.width || 900, narrow = W < 640;
     const GAP = 10, COUNT_W = 42, nGaps = groups.length - 1;
@@ -136,6 +139,17 @@
     frame.style.setProperty('--labels', labelW + 'px');
     frame.style.setProperty('--headers', HEAD + 'px');
     el.append(frame);
+    // A complete subject can occupy several screens before the first marked cell.
+    if (parts.length > 1) {
+      state.jump.hidden = false;
+      state.jump.replaceChildren(new Option('Jump to group…', ''),
+        ...parts.map(p => new Option(p.label, String(p.y))));
+      state.jump.onchange = () => {
+        frame.scrollTop = Number(state.jump.value);
+        state.jump.selectedIndex = 0;
+        frame.focus({ preventScroll: true });
+      };
+    }
     const kinds = m.counts.byKind;
     const unknown = m.unproven.filter(e => !['cited', 'open'].includes(e.kind)).length;
     const counts = [
@@ -213,7 +227,7 @@
       const done = rows.filter(r => r.part === p && r.done);
       if (!done.length) return;
       const y0 = done[0].y, h = done.length * rowP;
-      right.append(K.svg('rect', { x: 0, y: y0 + 1, width: matW, height: h - 2, rx: 3, fill: K.wash('checked') }));
+      right.append(K.svg('rect', { x: 0, y: y0 + 1, width: matW, height: h - 2, rx: 3, fill: 'var(--proved-wash)' }));
       const note = 'Each of these results has a complete Lean route from the axioms and setting.';
       if (!done[0].some.length) right.append(K.svg('text', { x: 6, y: y0 + rowP / 2 + 4, class: 'ink',
         text: K.clip(note, matW - 12, font) }));
