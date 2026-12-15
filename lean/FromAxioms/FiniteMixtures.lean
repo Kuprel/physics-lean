@@ -178,7 +178,8 @@ theorem products_iff (hs : Separates E) (hc : Conditions T u E) (hb : ClosedCone
       obtain ⟨z,hz⟩ := h a ha b he'.1
       exact ⟨z,hz.1,product_of_extreme T u v E (span_tests E hs) hc he' hz⟩
   obtain ⟨z,hz,hz'⟩ := hprod
-  exact ⟨u.total x • z,P.scale hz _ (u.pos _ hx h0).le,by rw [map_smul,hz',TensorProduct.smul_tmul',← he]⟩
+  exact ⟨u.total x • z,P.scale hz _ (u.pos _ hx h0).le,
+    by rw [map_smul,hz',TensorProduct.smul_tmul',← he]⟩
 
 theorem products_of_labs {I J : Type*} (D : TestsFor A) (R : TestsFor B)
     (hc : Complete R.tests) (ho : Odds T D.tests R.tests)

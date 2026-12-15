@@ -94,6 +94,7 @@ ORDER = [
     ('QuantumOperations', '4, 5 · QuantumOperations', 'FromAxioms/QuantumOperations.lean'),
     ('QuantumFaces', '4, 5 · QuantumFaces', 'FromAxioms/QuantumFaces.lean'),
     ('QuantumPairExample', '4, 5 · QuantumPairExample', 'FromAxioms/QuantumPairExample.lean'),
+    ('RegisterLocality', '4, 5 · RegisterLocality', 'FromAxioms/RegisterLocality.lean'),
     ('QuantumExample', '4, 5 · QuantumExample', 'FromAxioms/QuantumExample.lean'),
     ('QuantumConsequences', '4, 5 · QuantumConsequences', 'FromAxioms/QuantumConsequences.lean'),
     ('Entanglement', '5 · Entanglement', 'FromAxioms/Entanglement.lean'),

@@ -125,6 +125,16 @@ DONE  ChartOrientation.common_axes proves that the relative signs of
   these links. compatibleCharts_of_overlap derives CompatibleCharts when
   the indicated pair operations act on normalized independent products.
 
+DONE  RegisterLocality.independent_faces separates extension from
+  restriction for the same embedded face. Both examples keep all
+  quantum states, bounded tests and unitaries. Allowing transpose at
+  the smaller size defeats extension. Allowing it at the larger size
+  defeats restriction. restriction_of_face supplies RegisterModel.Restriction
+  from matching coordinates and changes on the selected pair face.
+  restriction_independent and locality_independent remove one clause of
+  ConsistentTables each. The second example fixes the zero preparation
+  and does not have arbitrary pure-state reachability.
+
 SCOPE  The proof starts with QubitFromModel.Model and QuantumTheory.Inputs.
   The nine starting axioms are unchanged. In particular the count alone
   does not select the agreement face, give the pair action or establish

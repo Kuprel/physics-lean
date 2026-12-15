@@ -16,8 +16,9 @@ variable {N k : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι] (d : ι ≃ Fin 
   (e : Fin k ↪ ι)
 local notation "A" => Matrix (Fin k) (Fin k) ℂ
 
-theorem face :
-    ∃ j : Space k →ₗ[ℝ] Space N, LevelIdentification (family k) (family N) (chart d) e j := by
+theorem face_with_chart :
+    ∃ j : Space k →ₗ[ℝ] Space N, (∀ x, chart d (j x) = padN e x.val) ∧
+      LevelIdentification (family k) (family N) (chart d) e j := by
   let j := (chart d).leftInverse ∘ₗ padN e ∘ₗ (Submodule.subtype
     (Submodule.span ℝ (quantumSystem k).states))
   have eq (x : Space k) : chart d (j x) = padN e x.val := by
@@ -30,7 +31,7 @@ theorem face :
     (chart_mem d _).mp (by rw [eq]; exact pad_mem e hx)
   have hr := identifies_chart d
   have hs := identifies_chart (Equiv.refl (Fin k))
-  refine ⟨j,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨j,eq,?_,?_,?_,?_,?_,?_⟩
   · intro x _ y _ he
     exact Subtype.ext (pad_injective e (by rw [← eq,← eq,he]))
   · ext y
@@ -79,6 +80,11 @@ theorem face :
     refine ⟨g,hg,fun x hx => ?_⟩
     rw [he _ (mem hx),eq,probability,hg' x hx]
     rfl
+
+theorem face :
+    ∃ j : Space k →ₗ[ℝ] Space N, LevelIdentification (family k) (family N) (chart d) e j := by
+  obtain ⟨j,_,h⟩ := face_with_chart d e
+  exact ⟨j,h⟩
 
 end
 end FromAxioms.QuantumFaces

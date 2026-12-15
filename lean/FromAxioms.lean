@@ -135,6 +135,7 @@ import FromAxioms.QuantumOperations
 import FromAxioms.QuantumFaces
 import FromAxioms.QuantumPairExample
 import FromAxioms.QuantumExample
+import FromAxioms.RegisterLocality
 import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
@@ -214,6 +215,7 @@ Each file follows one step of the page.
 | 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
 | 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
+| 4, 5 | `RegisterLocality` | independence of extension, restriction and the role of pair locality |
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
