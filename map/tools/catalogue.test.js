@@ -1,7 +1,7 @@
 // Run with node --test map/tools/catalogue.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-const { readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
+const { todoCounts, readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
 
 test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
   const nodes = [
@@ -27,6 +27,17 @@ test('an open problem keeps its stable ID and Lean target when TODO is reordered
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'visibility' }))), /repeated Lean target/);
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'noSuchTarget' }))), /Missing/);
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, k: 'op' }))), /Proof task needs/);
+});
+
+test('history counts each TODO task even when its ID lands before its map node', () => {
+  const todo = [
+    'CRITICAL PATH', 'SHARED INPUTS', 'new-input', '  First task.', '  Its continuation.',
+    'new-input', '  A separate task.', 'OTHER SOLVED', 'FIELDS', 'other-id', '  Extension.',
+    'UNSOLVED', 'FIELDS', 'open-problem', '  Research question.'
+  ].join('\n');
+  const expected = { open: 4, done: 0, critical: 2, proofs: 3, unsolved: 1 };
+  assert.deepEqual(todoCounts(todo, []), expected);
+  assert.deepEqual(todoCounts(todo, [{ id: 'new-input' }]), expected);
 });
 
 test('theorem search keeps nearest ties across statements, definitions and proofs', () => {

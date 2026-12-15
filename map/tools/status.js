@@ -5,6 +5,7 @@
    It reads the git history of main, the map data and the Lean proof index (decls.json). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { canonical } = require('../ids');
+const { readTasks, theoremIndex, taskGroups, todoCounts } = require('./catalogue');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
@@ -83,31 +84,6 @@ function localIso(d) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:` +
     `${p(d.getSeconds())}${off < 0 ? '-' : '+'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
 }
-function todoCounts(text, nodes) {
-  if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
-  const lines = text.split(/\r?\n/);
-  // Each task starts with a map ID on its own line. Older revisions used
-  // inline IDs, plain-text labels or Markdown checkboxes.
-  const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
-  const ids = new Set((nodes || []).map(n => n.id));
-  const isTask = (line, i) => labels
-    ? line.startsWith('OPEN  ') || line.startsWith('- [ ]')
-    : (ids.has(line) && /^  \S/.test(lines[i + 1])) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
-  // Some older lists put more sections after the research questions. Identify
-  // the original Markdown section by the introductory sentence under its heading.
-  const start = lines.findIndex((l, i) => l === 'UNSOLVED' ||
-    /^(?:\d+ +)?[A-Z]+ RESEARCH QUESTIONS$/.test(l) ||
-    (l.startsWith('## ') && /^These (?:five are what the ledger|have no proof in the literature|are research questions)/.test(lines[i + 2])));
-  const end = lines.findIndex((l, i) => i > start && /^(?:## |\d+ +[A-Z])/.test(l));
-  const open = lines.filter(isTask).length;
-  const done = lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length;
-  const unsolved = start < 0 ? null : lines.filter((l, i) =>
-    i > start && (end < 0 || i < end) && isTask(l, i)).length;
-  const proofs = unsolved == null ? null : open - unsolved;
-  const split = lines.indexOf('OTHER SOLVED');
-  const critical = split < 0 ? null : lines.slice(0, split).filter(isTask).length;
-  return { open, done, proofs, unsolved, critical };
-}
 function point(date, sha, read, list) {
   const leanFiles = list().filter(f => /^lean\/FromAxioms\/[^/]+\.lean$/.test(f));
   const nodes = boxesFrom(read);
@@ -155,7 +131,6 @@ history.forEach(p => { delete p._nodes; });
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
-const { readTasks, theoremIndex, taskGroups } = require('./catalogue');
 const tasks = readTasks(readNow('TODO'), nodes);
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);

@@ -101,4 +101,35 @@ function taskGroups(tasks) {
   return [...groups.values()];
 }
 
-module.exports = { readTasks, theoremIndex, checkBranches, taskGroups };
+function todoCounts(text, nodes) {
+  if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
+  const lines = text.split(/\r?\n/);
+  // Each task starts with a map ID on its own line. Older revisions used
+  // inline IDs, plain-text labels or Markdown checkboxes.
+  const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
+  const ids = new Set((nodes || []).map(n => n.id));
+  // A TODO revision can introduce IDs before the corresponding map commit.
+  // Count its indented entries independently. readTasks checks all live IDs.
+  const structured = lines.includes('CRITICAL PATH') && lines.includes('OTHER SOLVED');
+  const isTask = (line, i) => structured
+    ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(line) && /^  \S/.test(lines[i + 1])
+    : labels
+    ? line.startsWith('OPEN  ') || line.startsWith('- [ ]')
+    : (ids.has(line) && /^  \S/.test(lines[i + 1])) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
+  // Some older lists put more sections after the research questions. Identify
+  // the original Markdown section by the introductory sentence under its heading.
+  const start = lines.findIndex((l, i) => l === 'UNSOLVED' ||
+    /^(?:\d+ +)?[A-Z]+ RESEARCH QUESTIONS$/.test(l) ||
+    (l.startsWith('## ') && /^These (?:five are what the ledger|have no proof in the literature|are research questions)/.test(lines[i + 2])));
+  const end = lines.findIndex((l, i) => i > start && /^(?:## |\d+ +[A-Z])/.test(l));
+  const open = lines.filter(isTask).length;
+  const done = lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length;
+  const unsolved = start < 0 ? null : lines.filter((l, i) =>
+    i > start && (end < 0 || i < end) && isTask(l, i)).length;
+  const proofs = unsolved == null ? null : open - unsolved;
+  const split = lines.indexOf('OTHER SOLVED');
+  const critical = split < 0 ? null : lines.slice(0, split).filter(isTask).length;
+  return { open, done, proofs, unsolved, critical };
+}
+
+module.exports = { todoCounts, readTasks, theoremIndex, checkBranches, taskGroups };
