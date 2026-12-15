@@ -266,20 +266,42 @@ Imports `FromAxioms.Wigner`.
 
 As built (namespace `FromAxioms.Causality`, after a verbatim copy of `Causality.lean`; the
 imports are unchanged, since `FromAxioms.Relativity` comes in through `SignalFrames`):
-* `IsBoostAlong e g v A C D`: `0 < A` and, for `y` orthogonal to `e`,
-  `g (s • e + y, t) = ((A * (s - v * t)) • e + y, C * s + D * t)`.
-* `boost_along_eq (hE) (h : Relativity c G) (he : ‖e‖ = 1) (hg : g ∈ G) (hb)`:
-  `v ∈ Set.Ioo (-c) c ∧ A = gam c v ∧ C = -(v / c ^ 2) * A ∧ D = A` (from
-  `poincare_of_relativity`). Helpers `boost_along_apply`, `boost_along_inv`, `boost_along_mul`.
-* `frames_of_relativity (hE) (h) (he) (F : Relativity.Frames) (hreal) (hall) (hmove)`:
-  `F.Relativity ∧ ∀ v ∈ F.Vel, v ∈ Set.Ioo (-c) c ∧ F.A v = gam c v ∧
+* `Causal c G`: the fields `speed` and `influence` of `Relativity c G`, without clock-rate
+  reciprocity; `Relativity.toCausal`; `causal_dilationGroup` (the dilations meet `Causal c` but
+  not `Relativity c`, so `Causal` is strictly weaker).
+* `exists_orth_ne` and `poincare_of_fixed`: a map that keeps the order for speed `c` both ways
+  and fixes the origin and one nonzero place `(y, 0)` is a Poincaré map. This replaces
+  clock-rate reciprocity by the fixed place (in Zeeman's form `‖y‖² = λ ‖y‖²`, so `λ = 1`).
+* `IsBoostForm e g v A C D`: for `y` orthogonal to `e`,
+  `g (s • e + y, t) = ((A * (s - v * t)) • e + y, C * s + D * t)`; `IsBoostAlong` adds `0 < A`.
+* `boost_form_eq (hE) (h : Causal c G) (he) (hg) (hb : IsBoostForm ..)`:
+  `v ∈ Set.Ioo (-c) c ∧ D = gam c v ∧ C = -(v / c ^ 2) * D ∧ A ^ 2 = D ^ 2`.
+* `boost_along_eq (hE) (h : Causal c G) (he : ‖e‖ = 1) (hg : g ∈ G) (hb : IsBoostAlong ..)`:
+  `v ∈ Set.Ioo (-c) c ∧ A = gam c v ∧ C = -(v / c ^ 2) * A ∧ D = A`. Helpers
+  `boost_along_apply`, `boost_along_inv`, `boost_along_mul`, all with `h : Causal c G`.
+* `frames_of_relativity (hE) (h : Causal c G) (he) (F : Relativity.Frames) (hreal) (hall)
+  (hmove)`: `F.Relativity ∧ ∀ v ∈ F.Vel, v ∈ Set.Ioo (-c) c ∧ F.A v = gam c v ∧
   F.C v = -(v / c ^ 2) * F.A v ∧ F.D v = F.A v`. `hreal`: every frame of `F` is a boost along
   `e` in `G` with `F`'s coefficients; `hall`: `F` has a frame at every velocity at which `G` has
   a boost along `e`; `hmove`: some frame of `F` moves.
-* Witness `frames_witness` (Poincaré group in 3+1, x axis, `Relativity.lorentz c`), built from
-  `boostAlongMatrix`, `isFrame_boostAlongMatrix`, `boostAlongMap`, `isBoostAlong_boostAlongMap`.
-* Counterexamples `two_speeds_not_relativity` (`hall` needed), `bot_not_relativity` (`hmove`
-  needed), `mirror_mem_poincareGroup` (`0 < A` is not derived from `Relativity c`).
+* `boostFrames c e G` (all boosts along `e` in `G`, Einstein's coefficients) and
+  `boostFrames_relativity (hE) (h : Causal c G) (he) (hmove : ∃ g ∈ G, ∃ v A C D, v ≠ 0 ∧
+  IsBoostAlong e g v A C D)`: `(boostFrames c e G).Relativity ∧ Vel ⊆ Set.Ioo (-c) c`. Here
+  `hreal` and `hall` are not hypotheses.
+* Witnesses `frames_witness` (Poincaré group in 3+1 meets `Causal c`, x axis,
+  `Relativity.lorentz c`) and `boostFrames_poincareGroup` (the Poincaré group has a moving boost
+  along x, and `boostFrames c x poincareGroup = Relativity.lorentz c`), built from
+  `causal_poincareGroup`, `boostAlongMatrix`, `isFrame_boostAlongMatrix`, `boostAlongMap`,
+  `isBoostAlong_boostAlongMap`.
+* Counterexamples: `two_speeds_not_relativity` (every hypothesis of `frames_of_relativity` but
+  `hall` holds, `hall` fails, the conclusion fails), `bot_not_relativity` (`hmove` needed, also
+  for `boostFrames`), `mirrorFrames_not_relativity` (with `IsBoostForm` in place of
+  `IsBoostAlong`, the boosts followed by the mirror of x meet the other hypotheses but not
+  `Frames.Relativity`, so `0 < A` is needed). `mirror_mem_poincareGroup` shows only that
+  `0 < A` is not derived from `Relativity c` (the mirror has `IsBoostForm` with `A = -1`).
+* Install: `CausalFrames` imports `FromAxioms.Causality` and the verbatim copy of
+  `Causality.lean` (lines 1 to 2133) is deleted. Keep the `local notation "E3"` line of the M5
+  part, since the one in `Causality` is local to that file.
 
 ## Map after installation
 
@@ -294,9 +316,17 @@ S1) fixes the unit; space has at least two dimensions; spatial orientation is
 not fixed (`Causality:reflection_mem_poincareGroup`). In 3+1 it can also cite
 `Causality:poincare_3d` and `Causality:relativity_iff`. Headlines copied into the g line must
 name clock-rate reciprocity next to S1 and S2, never "from S1 and S2" alone.
-`frames` can cite `poincare_of_relativity` and `CausalFrames:frames_of_relativity` (its g line:
-isotropy, reciprocity and closure are derived for the boosts along one direction of a group that
-meets `Relativity c`, given a moving boost and that boosts keep the direction of the x axis);
+`frames` can cite `CausalFrames:frames_of_relativity` or
+`CausalFrames:boostFrames_relativity` (not `poincare_of_relativity`, which uses clock-rate
+reciprocity). Its g line: isotropy, reciprocity and closure are derived for the boosts along
+one direction of a group that meets S1 and S2 (`Causal c`, read as for `given-linear`, with
+every speed below c possible in every direction, but without clock-rate reciprocity) when
+space has at least two dimensions, given that a boost keeps every
+place coordinate orthogonal to its direction (lengths across the motion are unchanged; this
+fixes the unit in place of clock-rate reciprocity), that it keeps the direction of the x axis,
+that the group has a boost along x at some nonzero velocity, and (for `frames_of_relativity`)
+that the family has a frame at every velocity at which the group has a boost along x (`hall`;
+`boostFrames_relativity` has it built in).
 `top-speed` can cite `CausalFrames:boost_along_eq` and no longer needs the argument in words
 that S2 excludes K = 0.
 

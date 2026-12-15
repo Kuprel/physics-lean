@@ -65,8 +65,9 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   `plane_example` shows it fails with one) and M3 `CausalLorentz` (`zeeman`
   and `poincare_of_causal`: the map is a Poincaré map once clock
   reciprocity fixes the stretch; with a boost witness) and M4 `Causality`
-  (S1 and S2 for frame changes in 3+1 dimensions, any `c`). Left: the
-  optional M5 `CausalFrames`, then joining the files into the library.
+  (S1 and S2 for frame changes in 3+1 dimensions, any `c`) and M5
+  `CausalFrames` (the boosts along x meet `Frames.Relativity`). Left: join
+  the files into the library and make `given-linear` a checked box.
 - [ ] **`given-action`.** The weak-field equation now takes Feynman's input
   that the spin-2 equation comes from an action (Feynman 1995, sections
   3.5-3.7), stated as `Reciprocity.Reciprocal` on the new assumed box
