@@ -135,6 +135,13 @@ import FromAxioms.FockSteps
 import FromAxioms.FiniteParticles
 import FromAxioms.FockBounds
 import FromAxioms.BoseGrowth
+import FromAxioms.StoneCore
+import FromAxioms.InvariantFlow
+import FromAxioms.WordTensor
+import FromAxioms.WordEvolution
+import FromAxioms.ExchangeMotion
+import FromAxioms.WordEnergy
+import FromAxioms.FockGenerator
 import FromAxioms.LatticeEvolution
 import FromAxioms.OneParticle
 import FromAxioms.ParticleWaves
@@ -586,6 +593,7 @@ Each file follows one step of the page.
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `ExchangeSpace`, `ParticleWords`, `FockLayers`, `FockOccupation` | symmetric and alternating word spaces, vacuum, one-particle sector and complete normalized occupation bases |
 | 8 | `FockSlices`, `FockInsertion`, `FockAdjoint`, `FockSteps`, `FiniteParticles`, `FockBounds`, `BoseGrowth` | creation and annihilation on finite-particle states, adjoint identities, number bounds and the difference between fermions and bosons |
+| 8 | `StoneCore`, `InvariantFlow`, `WordTensor`, `WordEvolution`, `ExchangeMotion`, `WordEnergy`, `FockGenerator` | second quantization on every particle sector, the invariant core, the sum of one-particle generators and zero vacuum energy |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |

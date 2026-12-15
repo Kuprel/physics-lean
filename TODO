@@ -28,11 +28,6 @@ given-light-sheet-record-crossing
   entropy current has no outward leakage. Account for any remaining boundary
   flux.
 
-fock-creation-annihilation
-  Lift a one-particle unitary group to every particle number. Identify its
-  generator as the closure of the sum of single-particle energies on a
-  common core, including the vacuum sector.
-
 free-lattice-field
   Construct the Pauli–Jordan distribution from the retarded and advanced
   Green functions. Prove causal support and the equal-time field and
