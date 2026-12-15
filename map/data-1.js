@@ -372,5 +372,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       g: R`The wave is a normalized Schwartz function on the real line. Frequency is measured in cycles per unit length.`,
       lean: ['MomentumReadout:measured', 'MomentumReadout:variance_momentum', 'MomentumReadout:plancherel'],
       d: ['uncertainty'] },
+
+    { id: 'stone-generator', k: 'pr', c: 4.7, r: 7, l: 'Self-adjoint|generators', n: 'Stone theorem', t: 'Stone’s theorem on a Hilbert space', s: 'Step 4',
+      x: R`Every strongly continuous one-parameter unitary group has a self-adjoint generator. Conversely each self-adjoint operator determines a unique group. Schrödinger’s equation holds on the generator domain, which the group preserves.`,
+      related: ['continuous-lift', 'schrodinger'],
+      lean: ['Stone:stone', 'Stone:equation', 'StoneCayley:unitary_op', 'StoneMultiplier:derivative', 'StoneSpectral:realizes', 'StoneConverse:stone_iff'],
+      d: [] }
   ];
 })());

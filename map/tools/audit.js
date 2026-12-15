@@ -5,7 +5,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const { isThm, proofPath, premiseCheck } = require('./evidence.js');
 const which = process.argv[2] || '--all', limit = Number(process.argv[3] || Infinity);
 const w = {}, ctx = vm.createContext({ window: w }), selected = [];
-for (const file of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'formal.js']) {
+for (const file of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'research.js', 'formal.js']) {
   const start = w.MAP_NODES?.length || 0;
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), ctx);
   if (which === '--all' || file === which) selected.push(...w.MAP_NODES.slice(start));

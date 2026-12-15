@@ -41,7 +41,7 @@
 .branch button[aria-expanded=true]::after {transform:rotate(225deg);vertical-align:-3px}
 .branch button:hover,.branch button[aria-expanded=true],.branch-results button:hover {color:var(--ok)}
 .branch button[aria-expanded=false] span:last-child,.branch button[aria-expanded=true] span:first-child {display:none}
-.branch-results {grid-column:1/-1;grid-row:2;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:9px 18px 19px}
+.branch-results {grid-column:1/-1;grid-row:var(--desktop-row);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:9px 18px 19px}
 .branch-results>div:first-child {display:flex;align-items:center;justify-content:space-between}
 .branch-results h3 {font-size:1rem;line-height:1.2}
 .branch-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}

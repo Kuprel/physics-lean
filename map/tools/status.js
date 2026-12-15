@@ -31,7 +31,7 @@ function atCommit({ sha, date }) {
 function boxesFrom(read) {
   const ctx = { window: {} }; ctx.globalThis = ctx; vm.createContext(ctx);
   let any = false;
-  for (const f of ['map/data-1.js', 'map/data-2.js', 'map/data-3.js', 'map/data-4.js', 'map/data.js']) {
+  for (const f of ['map/data-1.js', 'map/data-2.js', 'map/data-3.js', 'map/data-4.js', 'map/research.js', 'map/data.js']) {
     const text = read(f);
     if (text == null) continue;
     try { vm.runInContext(text, ctx); any = true; } catch (e) { return null; }
@@ -200,7 +200,11 @@ for (const m of Object.values(modules)) {
 
 const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
-out.queues = { proofs: taskGroups(tasks.filter(t => !t.id)), research: taskGroups(tasks.filter(t => t.id)) };
+out.queues = {
+  critical: taskGroups(tasks.filter(t => t.section === 'Critical Path')),
+  other: taskGroups(tasks.filter(t => t.section === 'Other Solved')),
+  research: taskGroups(tasks.filter(t => t.id))
+};
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==
     out.modules.reduce((s, m) => s + m.used, 0)) throw Error('Rebuild the Lean index before publishing');

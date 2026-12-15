@@ -21,7 +21,7 @@ python3 map/tools/leanindex.py
 node map/tools/check.js --strict
 node map/tools/audit.js --all
 node map/tools/status.js
-node --test map/tools/catalogue.test.js
+node --test map/tools/catalogue.test.js map/tools/ledger.test.js
 python3 tools/mksources.py
 python3 tools/insert_checked.py THEOREMS FILES LINES
 ```
@@ -50,40 +50,30 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 
 ## Updating the map and research list
 
-Give a new physical claim a stable MapID in the relevant map data file.
-Place it once in [branches.js](../map/branches.js), either among the five
-landmarks of a branch or among its expanded results. Use `d` for dependencies
-and `related` for links to other results that are useful to read alongside it.
-The theorem explorer includes every indexed theorem and lemma, including those
-without a path to a box.
+Give each new physical claim a stable MapID in the relevant map data file.
+Place each result, assumption or citation once in [branches.js](../map/branches.js).
+Each subject has five landmarks and a list of further results. Use `d` for
+proof dependencies and `related` for useful reading links. The theorem explorer
+includes every indexed theorem and lemma, even those outside the map.
 
 The three sections of [TODO](../TODO) are in priority order.
 
-* **Critical Path** covers established results needed to supply a premise,
-  replace a citation or connect steps in the current map's checked results.
-* **Other Solved** covers other established results awaiting formalization,
+* **Critical Path** begins with the inputs shared by both routes to the
+  conditional area bound H. The light-sheet and capture groups describe
+  alternative routes. The remaining subjects supply other missing premises,
+  links or cited steps in the map.
+* **Other Solved** covers established results to formalize beyond those steps,
   including extensions and applications of mapped theorems.
-* **Unsolved** collects open research questions for after those proofs.
+* **Unsolved** lists research questions. Each question has its own map box.
 
-Classify each task by what it proves. One MapID can occur in all three
-sections. For example, deriving nonlinear gravity by self-coupling fills a
-citation for `einstein`. The positive mass theorem is a further result under
-the same MapID. Section placement has no effect on the map's proof status.
-
-Keep the subject headings within each section. Put the related MapID on
-its own line and indent the description by two spaces.
-
-```text
-H
-  Derive the bound or exhibit a counterexample.
-```
-
-Several questions can share a MapID. The map generates a title and link for
-each new question. [questions.js](../map/tools/questions.js) supplies optional
-short titles and permanent links, matched by MapID and a distinctive phrase.
-Keep the link and update the phrase there if the wording changes. Research
-links have no effect on proof colors.
+Keep the subject headings within each section. Put the MapID on its own line
+and indent the description by two spaces. Proof tasks may share a MapID.
+For each research question use its permanent ID in TODO and define the same
+ID once in [research.js](../map/research.js). Specify the title, map labels,
+related results and the definition name in [UnsolvedTargets.lean](UnsolvedTargets.lean).
+The map reads the full problem from TODO. Keep older topic bookmarks in
+`MAP_TOPICS`. Research links never supply a premise to a proof.
 
 After editing TODO, regenerate both `map/status-data.js` and
-`map/catalogue-data.js` with `node map/tools/status.js`. Run the catalogue tests
-to compare the generated entries with the source.
+`map/catalogue-data.js` with `node map/tools/status.js`. Run the catalogue
+and ledger tests to compare the generated entries with the source.

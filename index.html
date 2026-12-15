@@ -26,11 +26,11 @@
   <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Highlight Lean proofs that still depend on extra inputs or unverified links"><span class="sw pr"></span><span class="nm">Conditional</span> <b></b></button>
   <button class="chip" type="button" id="key-as" data-kind="as" aria-pressed="false" title="Light up the assumed boxes"><span class="sw as"></span><span class="nm">Assumed</span> <b></b></button>
   <button class="chip" type="button" id="key-ci" data-kind="ci" aria-pressed="false" title="Light up the cited boxes"><span class="sw ci"></span><span class="nm">Cited</span> <b></b></button>
-  <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Highlight broad research topics. The Research view lists individual questions."><span class="sw op"></span><span class="nm">Open topics</span> <b></b></button>
+  <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Show every open problem, grouped by subject."><span class="sw op"></span><span class="nm">Unsolved</span> <b></b></button>
   <span class="arrows">
     <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span class="aw">Lean </span>link</span>
     <span class="premise"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>unmatched<span class="aw"> premise</span></span>
-    <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>cited or open</span>
+    <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>cited</span>
     <span class="gap"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 2.5 1.2 2.5"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>no proof<span class="aw"> yet</span></span>
   </span>
   <button type="button" class="akey" id="akey" popovertarget="akey-pop" aria-label="What the arrows mean" title="What the arrows mean"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 4.5H14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18.5 4.5L13 2V7Z" fill="currentColor"/><path d="M2 11.5H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M18.5 11.5L13 9V14Z" fill="currentColor"/></svg></button>
@@ -40,7 +40,7 @@
     <ul>
       <li><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Lean link.</b> A theorem uses an earlier result or its statement names a premise.</span></li>
       <li><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Unmatched premise.</b> This input still needs a match in Lean.</span></li>
-      <li><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Cited or open.</b> This link includes a citation or an open question.</span></li>
+      <li><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Cited.</b> This link uses a cited result. Research questions have separate reading links in the panel.</span></li>
       <li class="gap"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 2.5 1.2 2.5"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>No proof yet.</b> Two checked results with no Lean proof between them, or a link argued in words.</span></li>
     </ul>
   </div>
@@ -107,6 +107,7 @@
 <script defer src="map/data-2.js"></script>
 <script defer src="map/data-3.js"></script>
 <script defer src="map/data-4.js"></script>
+<script defer src="map/research.js"></script>
 <script defer src="map/sources.js"></script>
 <script defer src="map/formal.js"></script>
 <script defer src="map/layout.js"></script>

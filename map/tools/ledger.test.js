@@ -5,12 +5,21 @@ const { build } = require('../model');
 
 test('every unproven map link has one column and a cell at its destination', () => {
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'formal'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_NODES: nodes, MAP_LINKS: links } = ctx.window;
   const m = build({ nodes, links, layout: require('../layout') });
   const { columns, rows } = m.ledger();
   const keys = new Set(columns.map(d => d.key));
+  const ids = id => new Set(m.info[id].debts.map(d => d.id));
+  const sheets = ids('sheet-count'), capture = ids('area-capacity');
+  assert.deepEqual(ids('H'), new Set([...sheets].filter(id => capture.has(id))));
+  assert.deepEqual(new Set(m.info.H.someRoutes.map(d => d.id)),
+    new Set([...sheets, ...capture].filter(id => !ids('H').has(id))));
+  assert.ok(sheets.has('given-crossing') && !capture.has('given-crossing'));
+  assert.ok(['given-capture', 'given-heat'].every(id => capture.has(id) && !sheets.has(id)));
+  assert.ok(m.unproven.every(e => m.byId[e.from].k !== 'op' && m.byId[e.to].k !== 'op'));
+  assert.ok(rows.every(r => r.n.k !== 'op'));
   assert.equal(keys.size, columns.length);
   const byId = new Map(rows.map(r => [r.n.id, r]));
   assert.equal(byId.size, rows.length);

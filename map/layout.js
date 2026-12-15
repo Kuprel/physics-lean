@@ -15,7 +15,7 @@
       const b = n.span
         ? { x: G.MX, y: rowTop(0), w: W - 2 * G.MX, h: G.BANNER_H }
         : { x: Math.round(G.MX + n.c * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
-      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r;
+      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.group = n.researchGroup;
       byId[n.id] = b;
       (rows[n.r] = rows[n.r] || []).push(b);
     });
@@ -39,17 +39,24 @@
     ['Gravity and horizons', 13, 5, 3.35, ['top-speed', 'curvature', 'jacobson']],
     ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'frame-independence', 'all-particles']],
     ['Measurement', 0.20, 9, 1.62, ['projective-measurement', 'same-odds', 'tsirelson-bound', 'bell', 'noisy-chsh', 'universal']],
-    ['Quantum fields', 7.5, 9, 2.25, ['exchange', 'given-field', 'fock', 'free-field', 'lattice-dynamics', 'one-particle', 'klein-gordon', 'dirac-packets', 'wave-equation', 'range']],
+    ['Quantum fields', 8.1, 9, 2.25, ['joint-momentum', 'energy-cone', 'exchange', 'given-field', 'fock', 'free-field', 'lattice-dynamics', 'one-particle', 'klein-gordon', 'dirac-packets', 'wave-equation', 'range']],
     ['Entropy and heat', 10.65, 9, 2.6, ['locc', 'obeys-axioms', 'purification', 'gibbs', 'boson-mode', 'equal-record', 'strong-subadditivity']],
-    ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'holographic-theory']],
-    ['Forces', 1, 13, 1.6, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
+    ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'ads-vacuum-energy', 'ads-rigidity']],
+    ['Forces', 1.25, 13, 1.4, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
     ['QED and atoms', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'hydrogen', 'electron-shells']],
-    ['Black holes', 11, 16, 2.4, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
-    ['Research topics', 1.6, 21, 3.15, ['measurement', 'interacting-fields', 'holographic-theory', 'our-universe', 'theory-of-everything']],
-    ['Cosmology', 5.5, 21, 2.5, ['dark-sector', 'vacuum-energy', 'our-universe', 'einstein']]
+    ['Black holes', 11.6, 16, 2.5, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
+    ['Actions and scales', 6, 21, 3.25, ['action-completion', 'maxwell-action', 'planck-units', 'massive-response', 'planck']],
+    ['Matter and charge', 1.8, 21, 3.1, ['anomaly-traces', 'weak-charges', 'colour-singlet', 'yukawa', 'higgs-potential']]
   ];
   function headings(P) {
-    return sections.map(([name, col, r, room, ids]) => {
+    const groups = new Map();
+    for (const b of Object.values(P.byId)) {
+      if (!b.group) continue;
+      if (!groups.has(b.group)) groups.set(b.group, []);
+      groups.get(b.group).push(b.id);
+    }
+    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 23, 2.85, ids]);
+    return [...sections, ...research].map(([name, col, r, room, ids]) => {
       const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
       return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };
     });

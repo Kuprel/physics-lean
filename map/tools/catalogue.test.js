@@ -3,45 +3,30 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 const { readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
 
-test('a MapID may appear in all three sections with different tasks', () => {
-  const text = [
-    'CRITICAL PATH', 'SOME TOPIC', '', 'H', '  A proof task.', '',
-    'OTHER SOLVED', 'SOME TOPIC', '', 'H', '  An independent result.', '',
-    'UNSOLVED', 'ANOTHER TOPIC', '',
-    'H', '  First question', '  continued. Further details.', '',
-    'H', '  Second question.'
-  ].join('\n');
-  const parse = s => readTasks(s, [{ id: 'H' }]);
-  const tasks = parse(text);
-  assert.deepEqual(tasks.map(t => t.section), ['Critical Path', 'Other Solved', 'Unsolved', 'Unsolved']);
-  assert.equal(tasks[0].id, undefined);
-  assert.equal(tasks[1].id, undefined);
-  assert.match(tasks[2].id, /^H-[a-f0-9]{10}$/);
-  assert.notEqual(tasks[2].id, tasks[3].id);
-  assert.equal(tasks[2].title, 'First question continued.');
-  assert.equal(tasks[2].text, 'First question continued. Further details.');
-  assert.equal(tasks[2].line, 16);
-  assert.equal(parse(text.replace('question\n  continued', 'question continued'))[2].id, tasks[2].id);
-  assert.throws(() => parse(text + '\n\nH\n  Second question.'), /Duplicate research ID/);
-  assert.throws(() => parse(text.replace('H\n  A proof', 'missing\n  A proof')), /known MapID/);
-  assert.throws(() => parse(text.replace('OTHER SOLVED\n', '')), /Unexpected TODO section/);
-  assert.throws(() => parse(text.split('UNSOLVED')[0]), /Missing TODO section/);
-  assert.throws(() => parse(text.replace('ANOTHER TOPIC', '')), /known MapID and a group/);
-});
-
-test('custom links follow the question when two entries under one MapID change order', () => {
-  const parse = entries => readTasks('CRITICAL PATH\nOTHER SOLVED\nUNSOLVED\nSOME TOPIC\n' +
-    entries.map(s => 'bell\n  ' + s).join('\n\n'), [{ id: 'bell' }]).map(t => t.id);
-  const first = 'Find the critical visibility.', second = 'Can enough copies reveal nonlocality?';
-  assert.deepEqual(parse([first, second]), ['projective-visibility', 'many-copy-nonlocality']);
-  assert.deepEqual(parse([second, first]), ['many-copy-nonlocality', 'projective-visibility']);
-  assert.deepEqual(parse([second]), ['many-copy-nonlocality']);
-});
-
-test('a question link cannot shadow a MapID', () => {
-  const text = 'CRITICAL PATH\nOTHER SOLVED\nUNSOLVED\nSOME TOPIC\nbell\n  Find the critical visibility.';
-  assert.throws(() => readTasks(text, [{ id: 'bell' }, { id: 'projective-visibility' }]),
-    /Duplicate research ID projective-visibility/);
+test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
+  const nodes = [
+    { id: 'bell', k: 'pr' },
+    { id: 'visibility', k: 'op', t: 'Visibility', target: 'visibility' },
+    { id: 'multiple', k: 'op', t: 'Multiple copies', target: 'manyCopyNonlocality' }
+  ];
+  const parse = (entries, supplied = nodes) => readTasks([
+    'CRITICAL PATH', 'QUANTUM', 'bell', '  A proof task.',
+    'OTHER SOLVED', 'QUANTUM', 'bell', '  An extension.',
+    'UNSOLVED', 'QUANTUM', ...entries
+  ].join('\n'), supplied);
+  const first = 'visibility\n  First question\n  continued.', second = 'multiple\n  A second question.';
+  const tasks = parse([first, second]);
+  assert.equal(tasks[2].text, 'First question continued.');
+  assert.equal(tasks[2].target, 'visibility');
+  assert.equal(tasks[2].line, 11);
+  assert.deepEqual(parse([second, first]).slice(2).map(t => t.id), ['multiple', 'visibility']);
+  assert.throws(() => parse([first]), /missing from TODO/);
+  assert.throws(() => parse([first, first]), /Duplicate research ID/);
+  assert.throws(() => parse(['bell\n  Open?']), /Expected an open problem/);
+  assert.throws(() => parse(['absent\n  Open?']), /known MapID/);
+  assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'visibility' }))), /repeated Lean target/);
+  assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'noSuchTarget' }))), /Missing/);
+  assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, k: 'op' }))), /Proof task needs/);
 });
 
 test('theorem search keeps nearest ties across statements, definitions and proofs', () => {
@@ -57,13 +42,18 @@ test('theorem search keeps nearest ties across statements, definitions and proof
 test('the overview and all three TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'branches', 'catalogue-data', 'formal', 'status-data'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'formal', 'status-data'])
     vm.runInContext(read(file + '.js'), ctx);
   const { MAP_NODES: nodes, MAP_BRANCHES: branches, MAP_TASKS: tasks, MAP_THEOREMS: rows,
     MAP_LEAN: lean, MAP_STATUS: status } = ctx.window;
   checkBranches(branches, nodes);
-  assert.equal(branches.length, 6);
-  assert.equal(branches.flatMap(b => Object.keys(b.landmarks)).length, 30);
+  assert.ok(branches.every(b => Object.keys(b.landmarks).length === 5));
+  const problems = nodes.filter(n => n.k === 'op');
+  const visible = ctx.window.MAP_RESEARCH.flatMap(g => g.questions.map(q => q.id));
+  assert.deepEqual([...visible].sort(), [...problems.map(n => n.id)].sort());
+  assert.ok(Object.values(ctx.window.MAP_TOPICS).flat().every(id => visible.includes(id)));
+  assert.ok(problems.every(q => q.related.length && !q.d?.length));
+  assert.ok(nodes.every(n => !n.d?.some(id => visible.includes(id))));
   assert.deepEqual(readTasks(read('../TODO'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
@@ -71,7 +61,11 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
-  assert.deepEqual({ proofs: taskGroups(proofs), research: taskGroups(research) },
+  assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
+  assert.deepEqual({
+    critical: taskGroups(proofs.filter(t => t.section === 'Critical Path')),
+    other: taskGroups(proofs.filter(t => t.section === 'Other Solved')),
+    research: taskGroups(research) },
     JSON.parse(JSON.stringify(status.queues)));
   const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
   const linked = research.filter(t => t.target);
@@ -86,5 +80,22 @@ test('the overview and all three TODO sections agree with the checked-in data', 
     assert.ok(line > 0);
     assert.equal(steps === -1, !parents.length);
     assert.ok(parents.every(id => ids.has(id)));
+  }
+});
+
+test('each question opens its exact TODO text from its box and its related results', () => {
+  const ctx = vm.createContext({ window: {}, document: { getElementById: () => null } });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'catalogue'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const byId = Object.fromEntries(ctx.window.MAP_NODES.map(n => [n.id, n]));
+  const catalogue = ctx.window.createCatalogue({ byId });
+  for (const q of catalogue.questions) {
+    assert.equal(byId[q.id].x, q.text);
+    assert.equal(byId[q.id].target, q.target);
+    assert.equal(catalogue.questionCount(q.id), 0);
+    for (const id of byId[q.id].related) {
+      assert.ok(catalogue.related.get(id).includes(q.id));
+      assert.ok(catalogue.tasksFor(id).includes(q));
+    }
   }
 });

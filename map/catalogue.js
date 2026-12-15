@@ -7,11 +7,19 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const groups = (items, field = 'group') => [...new Set(items.map(t => t[field]))];
   const totals = new Map(), related = new Map();
   for (const task of tasks) {
-    const { id, parent } = task;
-    if (!totals.has(parent)) totals.set(parent, { questions: 0, proofs: 0, tasks: [] });
-    const entry = totals.get(parent);
-    entry[id ? 'questions' : 'proofs']++;
-    entry.tasks.push(task);
+    // The node owns the question text. Nearby claims keep their research shortcuts.
+    if (task.id) {
+      const question = byId[task.id];
+      if (!question) continue;
+      question.x = task.text;
+      question.question = task;
+    }
+    for (const id of task.id ? byId[task.id].related : [task.parent]) {
+      if (!totals.has(id)) totals.set(id, { questions: 0, proofs: 0, tasks: [] });
+      const entry = totals.get(id);
+      entry[task.id ? 'questions' : 'proofs']++;
+      entry.tasks.push(task);
+    }
   }
   for (const n of Object.values(byId)) for (const id of n.related || []) {
     for (const [a, b] of [[id, n.id], [n.id, id]]) {
@@ -31,6 +39,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   };
   const mapLink = id => `<a class="map-ref" href="#${id}" title="${esc(byId[id].t)}"><span class="sw ${byId[id].status}"></span>${esc(id)}</a>`;
   const taskLinks = id => {
+    if (byId[id].k === 'op') return `<div class="task-links"><a class="question-link" href="#research/${id}">Read in Unsolved ↗</a></div>`;
     const t = totals.get(id);
     if (!t) return '';
     return '<div class="task-links">' +
@@ -51,7 +60,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const axioms = prefix => Object.values(byId).filter(n => n.k === 'ax' && n.id.startsWith(prefix)).sort(byPlace)
       .map(n => `<a href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${n.id}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('');
     const lanes = branches.map((branch, i) => {
-      return `<section class="branch"><h3><span>0${i + 1}</span>${esc(branch.title)}</h3>
+      return `<section class="branch"><h3><span>${String(i + 1).padStart(2, '0')}</span>${esc(branch.title)}</h3>
         ${Object.entries(branch.landmarks).map(([id, label]) => tile(id, label)).join('')}
         <button aria-expanded="false" aria-controls="branch-results" aria-label="Expand ${esc(branch.title)}">
           <span>Show ${branch.more.length} more</span><span>Show less</span>
@@ -73,6 +82,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
       ${subjects('proofs', 'Proof tasks', proofs)}
       ${subjects('research', 'Unsolved', questions)}
+      <div class="branches research-grid">${window.MAP_RESEARCH.map(g =>
+        `<section class="branch"><h3>${esc(g.name)}</h3>${g.questions.map(q => tile(q.id)).join('')}</section>`).join('')}</div>
       <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research. <a href="?color=tasks#map">Show proof task counts on the graph</a>.</p>
     </div>`;
     const expansion = atlas.querySelector('.branch-results');
@@ -86,6 +97,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       expansion.hidden = !branch;
       if (!branch) return;
       // Put the results directly under the selected row at every breakpoint.
+      expansion.style.setProperty('--desktop-row', Math.floor(index / 6) + 2);
       expansion.style.setProperty('--tablet-row', Math.floor(index / 3) + 2);
       expansion.style.setProperty('--phone-row', Math.floor(index / 2) + 2);
       const more = branch.more.map(id => byId[id]).sort(byPlace);
@@ -104,7 +116,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const target = t.target ? `<a class="lean-target" href="${github}lean/UnsolvedTargets.lean#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
     const row = `<div class="entry-meta">${mapLink(t.parent)}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) return `<article class="work-entry">${row}<p>${esc(t.text)}</p></article>`;
-    return `<article class="work-entry question"><a class="permalink" href="#${t.id}">${esc(t.id)}</a>
+    return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
   }
   function theoremRow([ref, line, steps, ids]) {
@@ -119,16 +131,20 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const items = isIndex ? theorems : isProof ? proofs : questions;
     const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] : groups(items);
     const single = view === 'research' && questions.find(t => t.id === target);
-    const parent = Object.hasOwn(byId, target) ? target : '';
-    const group = !isIndex && /^group-\d+$/.test(target) ? labels[Number(target.slice(6)) - 1] : '';
+    const topic = view === 'research' && Object.hasOwn(window.MAP_TOPICS, target) ? window.MAP_TOPICS[target] : null;
+    const parent = topic || Object.hasOwn(byId, target) ? target : '';
+    const part = isProof && /^(critical|other)(?:-(\d+))?$/.exec(target || '');
+    const sectionName = part ? proofSections[part[1]] : '';
+    const group = part?.[2] ? groups(items.filter(t => t.section === sectionName))[Number(part[2]) - 1]
+      : !isIndex && /^group-\d+$/.test(target) ? labels[Number(target.slice(6)) - 1] : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Proof tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? 'Both sections list established results awaiting Lean proofs. Critical Path supplies inputs for results on the map. Other Solved covers independent results and extensions. <a href="?color=tasks#map">View task counts on the graph</a>.'
-      : 'These questions are open. Select a title to read the full question or follow its Lean statement to see the precise target and model inputs.';
+      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#H">H</a>. Either the light-sheet route or the capture route suffices. Later groups address other parts of the map. Other Solved lists further results to formalize. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
@@ -138,7 +154,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <span role="status"></span></div><div class="entries"></div></div>`;
     const input = page.querySelector('input'), select = page.querySelector('.category'), results = page.querySelector('.entries');
     const section = page.querySelector('.todo-section');
-    if (section) section.value = proofSections[target] || '';
+    if (section) section.value = sectionName;
     input.value = single ? single.id : parent ? '@' + parent : '';
     select.value = group || '';
     let limit = 100;
@@ -148,10 +164,15 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         if (section?.value && t.section !== section.value) return false;
         const category = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.group;
         if (select.value && category !== select.value) return false;
-        if (id) return (isIndex ? t[3] : [t.parent]).some(p => p.toLowerCase() === id);
+        if (id) {
+          if (topic && id === target) return topic.includes(t.id);
+          const near = isIndex ? t[3] : t.id ? [t.id, ...byId[t.id].related] : [t.parent];
+          return near.some(p => p.toLowerCase() === id);
+        }
+        if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
         return match(isIndex ? `${t[0]} FromAxioms.${t[0].replace(':', '.')} ${t[3].join(' ')}` :
-          [t.id, t.title, t.parent, byId[t.parent].t, t.group, t.text].join(' '), words);
+          [t.id, t.title, t.parent, byId[t.parent].t, t.group, t.target, t.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select.value || section?.value ? '<button class="reset-directory">Show all</button>' : '';

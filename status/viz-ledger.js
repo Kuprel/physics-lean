@@ -1,14 +1,14 @@
 /* The matrix includes link destinations outside the Lean library so that
-   arrows into cited results and open topics each have a visible cell. */
+   arrows into cited results and open problems each have a visible cell. */
 (function () {
   'use strict';
   const K = window.StatusKit;
   const KIND_NOTE = {
     as: 'An additional input to the derivation.',
     ci: 'A result taken from the literature.',
-    op: 'An open research topic.',
+    op: 'An open research problem.',
     cited: 'This link involves a result cited from the literature.',
-    open: 'This link involves an open research topic.',
+    open: 'This link involves an open research problem.',
     missing: 'No Lean proof path connects these results.',
     context: 'The argument for this link is given in words.',
     unmatched: 'The index could not match this input to a Lean statement.',
@@ -96,7 +96,7 @@
       ...m.PARTS.map(p => ({ label: p.label, rows: selected.filter(r =>
         r.n.k === 'pr' && info[r.n.id].part === p.key) })),
       { label: 'Cited results', rows: selected.filter(r => r.n.k === 'ci') },
-      { label: 'Open topics', rows: selected.filter(r => r.n.k === 'op') },
+      { label: 'Open problems', rows: selected.filter(r => r.n.k === 'op') },
       { label: 'Other inputs', rows: selected.filter(r => !['pr', 'ci', 'op'].includes(r.n.k)) }
     ].filter(p => p.rows.length);
     for (const p of parts) p.rows.sort((a, b) => b.done - a.done ||
@@ -157,8 +157,9 @@
       ['Proof paths', kinds.proof || 0],
       ['Matched premises', kinds.premise || 0],
       ['Cited links', kinds.cited || 0],
-      ['Open links', kinds.open || 0],
-      ['Other gaps', unknown]
+      ...(kinds.open ? [['Open links', kinds.open]] : []),
+      ...(unknown ? [['Other gaps', unknown]] : []),
+      ['Unproven links', m.unproven.length]
     ];
     corner.append(K.svg('text', { x: 0, y: 12, class: 'strong', text: 'All map links' }),
       K.svg('text', { x: labelW - 12, y: 12, 'text-anchor': 'end', class: 'strong', text: m.edges.length }));
@@ -396,14 +397,17 @@
     lede({ model: m }) {
       const { cited = 0, open = 0 } = m.counts.byKind;
       const missing = m.unproven.filter(e => m.byId[e.from].k === 'pr' && m.byId[e.to].k === 'pr').length;
-      return 'Each unproven link has its own column. ' + K.plural(cited, 'link involves', 'links involve') +
-        ' cited results and ' + K.plural(open, 'link involves', 'links involve') + ' open topics. ' +
+      const problems = m.nodes.filter(n => n.k === 'op').length;
+      return K.plural(m.unproven.length, 'unproven dependency', 'unproven dependencies') +
+        ' have their own columns. ' + K.plural(cited, 'link involves', 'links involve') + ' cited results. ' +
+        (open ? K.plural(open, 'link involves', 'links involve') + ' open problems. ' : '') +
         (missing ? K.plural(missing, 'link between Lean results lacks', 'links between Lean results lack') +
-          ' a checked proof path.' : 'Every link between Lean results has a checked proof path.');
+          ' a checked proof path. ' : 'Every link between Lean results has a checked proof path. ') +
+        '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
     },
     how: 'Select a column heading to open its destination on the map. Solid cells are required on every route. ' +
       'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. A cited result ' +
-      'and a link involving it have separate columns. Open inputs are open topics with outgoing links. ' +
+      'and a link involving it have separate columns. Reading links between open problems and results do not enter the proof totals. ' +
       'The proof count includes only Lean results. ' +
       'A matched premise checks that Lean uses an input. The input itself can still be an assumption.',
     render

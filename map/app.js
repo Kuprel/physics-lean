@@ -9,7 +9,7 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open research topic' };
+  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
   const startingPoint = n => n.k === 'ax' || n.k === 'setting';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
@@ -200,6 +200,9 @@
       upSet = new Set(byId[id].anc); upSet.add(id);
       downSet = new Set(byId[id].desc); downSet.add(id);
       upSet.forEach(v => on.add(v)); downSet.forEach(v => on.add(v));
+      for (const other of catalogue.related.get(id) || []) {
+        if (byId[id].k === 'op' || byId[other].k === 'op') on.add(other);
+      }
     } else if (kindFilter) NODES.forEach(n => { if (n.status === kindFilter) on.add(n.id); });
     else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
@@ -359,7 +362,7 @@
     if (n.k === 'ax') return 'An axiom. ' + rest;
     if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
     if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
-    if (n.k === 'op') return 'Open research topic. See the related questions for the precise scope of each problem.';
+    if (n.k === 'op') return 'This is an open research problem. The linked results give background. No proof is claimed.';
     const S = new Set(n.anc); S.add(n.id);
     const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
     const proofs = edges.filter(e => e.style === 'proof').length;
@@ -409,6 +412,7 @@
   function nodeNames(n) {
     const refs = n.lean || [], decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
+    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${GITHUB}UnsolvedTargets.lean#L${n.question.targetLine}" target="_blank" rel="noopener noreferrer"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
       return d ? `<a href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
@@ -491,7 +495,7 @@
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
-    h += formula
+    if (n.k !== 'op') h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
@@ -502,14 +506,17 @@
     if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
     if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
     const related = catalogue.related.get(id);
-    if (related) h += '<h3>Related results</h3><div class="chips">' + related.map(v => link(byId[v])).join('') + '</div>';
+    for (const [open, label] of [[false, 'Related results'], [true, 'Open problems']]) {
+      const ids = (related || []).filter(v => (byId[v].k === 'op') === open);
+      if (ids.length) h += '<h3>' + label + '</h3><div class="chips">' + ids.map(v => link(byId[v])).join('') + '</div>';
+    }
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
     const shut = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
-    h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
+    if (n.k !== 'op') h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
       `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>');
     if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
-    h += `<h3>In the literature</h3>${sourceList(n)}`;
+    if (n.src?.length || n.srcNote) h += `<h3>In the literature</h3>${sourceList(n)}`;
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
   }
@@ -540,13 +547,13 @@ ${zoom}
 <li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the theorem, but every route on the map still needs an extra input or an unverified link. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
-<li><span class="sw op"></span><span><b>Open topic.</b> Red question badges link to <a href="#research">${catalogue.questions.length} individual research questions</a> across the map.</span></li>
+<li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Red badges on results open the related questions.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
 <li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
 <li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>
-<li>${line('4 3')}<span><b>Cited or open.</b> At least one end of this link is a cited result or an open question.</span></li>
+<li>${line('4 3')}<span><b>Cited.</b> The link involves a cited result. Related research appears separately in the panel.</span></li>
 <li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
@@ -555,7 +562,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open topics. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -1024,6 +1031,10 @@ ${find}
   chips.forEach(c => {
     c.querySelector('b').textContent = count[c.dataset.kind] || 0;
     c.addEventListener('click', () => {
+      if (c.dataset.kind === 'op') {
+        location.hash = kindFilter === 'op' ? 'map' : 'unsolved';
+        return;
+      }
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
       dropSearch();
       pinned = null; hovered = null; keys(); paint(); show(); setView('map'); setHash('map');
@@ -1068,13 +1079,16 @@ ${find}
     dropSearch();
     kindFilter = null; keys();
     pin(null, { push: !!pinned });
-    const boxes = region.boxes, r = box(), h = r.height - reserve().foot;
+    frameBoxes(region.boxes);
+  });
+  function frameBoxes(boxes, animate = true) {
+    const r = box(), h = r.height - reserve().foot;
     const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
     const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
     // Keep names visible even when the widest sections need panning on a phone.
     const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), (NAME_MIN + 1) / nameSize(), 1);
-    go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, true);
-  });
+    go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, animate);
+  }
   const allLinks = $('all-links');
   allLinks.addEventListener('click', () => {
     const all = world.classList.toggle('all-links');
@@ -1087,7 +1101,7 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open research topics'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
+    const groups = [['op', 'Open problems'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
@@ -1151,8 +1165,8 @@ ${find}
   }
   const index = NODES.map(n => ({
     tasks: catalogue.tasksFor(n.id).map(t => ({ t, f: fold(t.group + ' ' + t.text) })),
-    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
-    x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
+    x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
     src: (n.src || []).map(sourceOf).filter(r => r.s).map(r => ({
       s: r.s, f: fold(r.s.a + ' ' + r.s.t + ' ' + r.s.y)
@@ -1468,7 +1482,7 @@ ${find}
 
   /* ---------- start ---------- */
   function fromHash(animate) {
-    const [hash, target] = location.hash.slice(1).split('/');
+    let [hash, target] = location.hash.slice(1).split('/');
     let id = hash === 'given-labs' ? 'setting' : hash;
     // Old question bookmarks included a type tag. Resolve only known questions.
     const [tag, ...parts] = id.split('-');
@@ -1479,13 +1493,26 @@ ${find}
         history.replaceState(history.state, '', '#' + name);
       }
     }
+    if (Object.hasOwn(window.MAP_TOPICS, id)) {
+      const group = window.MAP_TOPICS[id];
+      if (group.length === 1) id = group[0];
+      else { target = id; id = 'research'; }
+      history.replaceState(history.state, '', '#' + id + (target ? '/' + target : ''));
+    }
     const boxId = Object.hasOwn(byId, id);
-    const question = catalogue.questions.some(t => t.id === id);
-    const viewName = boxId ? 'map' : question ? 'research' :
-      ['overview', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'map';
+    const viewName = ['overview', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'map';
     const wasHidden = main.hidden;
-    setView(viewName, question ? id : target);
+    setView(viewName, target);
     if (viewName !== 'map') return;
+    kindFilter = null;
+    if (id === 'unsolved') {
+      dropSearch(); used();
+      pinned = null; hovered = null; kept = null; kindFilter = 'op';
+      keys(); paint(); show();
+      frameBoxes(regions.filter(r => r.name.startsWith('Open · ')).flatMap(r => r.boxes), animate && !wasHidden);
+      return;
+    }
+    keys();
     if (boxId) {
       dropSearch();
       pinned = id; hovered = null; kept = null; kindFilter = null; keys();
