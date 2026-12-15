@@ -132,6 +132,8 @@ import FromAxioms.PhysicalLinks
 import FromAxioms.PhysicalInputs
 import FromAxioms.GravitySign
 import FromAxioms.Helicity
+import FromAxioms.FiniteHelicity
+import FromAxioms.HelicityCover
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -282,7 +284,9 @@ Each file follows one step of the page.
 | 6 | `FreeAction` | endpoint variation, conserved charges, straight motion and the low-speed limit |
 | 6–7 | `ParticleFrames` | covariance and the full positive mass shell in three spatial dimensions |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
-| 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
+| 7 | `Helicity` | the little group of a light ray and its action on helicities |
+| 7 | `FiniteHelicity` | finite irreducible polarizations with and without reflections |
+| 7 | `HelicityCover` | half-integer helicities on the double cover of the proper little group |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |

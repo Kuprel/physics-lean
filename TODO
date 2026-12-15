@@ -2,9 +2,13 @@ PHYSICS TO PROVE
 
 RELATIVITY AND PARTICLES
 
-OPEN  Complete Wigner's classification of positive-energy irreducible
-  representations, including half-integer spin. Specify the restrictions
-  on massless representations needed for a helicity classification.
+OPEN  Construct the double cover of the proper orthochronous Poincaré
+  group and identify its massive and massless little groups. Extend the
+  massive construction to half-integer spin and induce the helicity
+  actions on wavefunctions over the future light cone.
+OPEN  Complete Wigner's classification of the positive-energy particle
+  representations. Prove irreducibility and exhaustion for nonzero
+  momenta. Treat continuous spin beyond finite polarization spaces.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
 

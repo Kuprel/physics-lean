@@ -132,6 +132,8 @@ ORDER = [
     ('Spin', '7 · Spin', 'FromAxioms/Spin.lean'),
     ('Wigner', '7 · Wigner', 'FromAxioms/Wigner.lean'),
     ('Helicity', '7 · Helicity', 'FromAxioms/Helicity.lean'),
+    ('FiniteHelicity', '7 · FiniteHelicity', 'FromAxioms/FiniteHelicity.lean'),
+    ('HelicityCover', '7 · HelicityCover', 'FromAxioms/HelicityCover.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
