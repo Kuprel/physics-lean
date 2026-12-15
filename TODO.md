@@ -78,16 +78,25 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
     dimensions, through jets of the metric, in 7 milestones.
   - [turns](lean/drafts/plans/turns.md): the scope of `given-turns`: which
     weaker statement the uses need, in 3 milestones.
-- [ ] **Plans being written,** by reading only, each checked by a skeptic and
-  revised, into `lean/drafts/plans/`: `given-two-derivatives` (suppression of
-  higher-derivative terms), `given-horizon-fields`, `given-rays` (geodesics
-  and geodesic deviation), `given-entropy-flow` (the Flanagan, Marolf and Wald
-  conditions for a fluid), then `given-cardy`, `given-field` (Weinberg's free
+- [ ] **Four more plans, checked and revised.** A skeptic checked each one
+  and the planner revised it; points not adopted are listed at the end.
+  - [two-derivatives](lean/drafts/plans/two-derivatives.md): allow any number
+    of derivatives; for one wave, conservation and gauge invariance leave
+    Einstein's operator plus one curvature-squared term, whose exchange
+    correction is a contact term suppressed at low energy. 4 milestones.
+  - [horizon-fields](lean/drafts/plans/horizon-fields.md): the massless
+    two-point function, the KMS condition and the counting rule for mixed
+    modes, joined in `HorizonFields`. 8 milestones.
+  - [rays](lean/drafts/plans/rays.md): geodesics and Jacobi fields in
+    coordinates, a screen bundle along each light ray, and `given-rays`
+    from them. 6 milestones.
+  - [entropy-flow](lean/drafts/plans/entropy-flow.md): the Flanagan, Marolf
+    and Wald conditions for a fluid in local equilibrium. 3 milestones and 3
+    optional.
+- [ ] **Plans being written,** read-only, each checked and revised, into
+  `lean/drafts/plans/`: `given-cardy`, `given-field` (Weinberg's free
   fields), `given-slab` (without gravity) and the three items for
   `E² = (pc)² + (mc²)²`.
-
-### From the qubit to two qubits
-
 - [ ] `quantum-theory`, the pair step: from the qubit to two qubits. The
   states of two bits in Pauli coordinates are the 4×4 density matrices, an
   interaction between the bits is forced, and the trace rule holds (Masanes
