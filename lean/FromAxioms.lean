@@ -181,6 +181,17 @@ import FromAxioms.SpinLittle
 import FromAxioms.SpinTopology
 import FromAxioms.SpinPoincare
 import FromAxioms.PoincareCocycle
+import FromAxioms.CentralPhases
+import FromAxioms.SpinElementary
+import FromAxioms.SpinBruhat
+import FromAxioms.SpinRootLift
+import FromAxioms.SpinProjective
+import FromAxioms.SpinAffine
+import FromAxioms.TranslationPhases
+import FromAxioms.TranslationCovariance
+import FromAxioms.ProjectivePoincare
+import FromAxioms.StrongUnitary
+import FromAxioms.SpinorFrames
 import FromAxioms.SpinAccess
 import FromAxioms.SpinPower
 import FromAxioms.SpinWeights
@@ -429,6 +440,9 @@ Each file follows one step of the page.
 | 7 | `SpinFrame`, `SpinOrbit`, `SpinLift`, `SpinLittle` | two spinor lifts of every proper future-preserving frame and the two momentum stabilizers |
 | 7 | `SpinTopology`, `SpinPoincare` | continuous two-sheeted covers of the Lorentz and Poincaré groups with both orientations fixed |
 | 7 | `PoincareCocycle` | unique splitting of the infinitesimal scalar central extension in 3+1 dimensions |
+| 7 | `CentralPhases`, `SpinElementary`, `SpinBruhat`, `SpinRootLift`, `SpinProjective` | canonical shear lifts and a unique continuous lift of projective Lorentz transformations |
+| 7 | `SpinAffine`, `TranslationPhases`, `TranslationCovariance`, `ProjectivePoincare` | commuting translations and the exact semidirect product law on the spin cover |
+| 7 | `StrongUnitary`, `SpinorFrames` | strong unitary topology, the sign of a full turn and a lift to the universal covering group |
 | 7 | `SpinAccess` | two lifts for calibrated events after fixing parity and the orientation of the Wigner rotation |
 | 7 | `SpinPower`, `SpinWeights` | irreducible massive spin spaces of every integer and half-integer spin |
 | 7 | `SpinWave`, `SpinParticle` | Poincaré action on massive and massless wavefunctions and the full-turn sign |

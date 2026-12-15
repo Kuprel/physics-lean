@@ -3,11 +3,6 @@ CRITICAL PATH
 
 RELATIVISTIC STATES AND SYMMETRIES
 
-spinor-frames
-  Lift continuous projective unitary actions of the connected Poincaré group
-  to unitary actions of its universal cover and control the global phase
-  ambiguity.
-
 positive-energy-families
   Construct the joint projection-valued spectral measure of the four
   translation generators from strong continuity. Relate its support in the
