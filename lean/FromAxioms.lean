@@ -210,6 +210,8 @@ import FromAxioms.ScalarWaves
 import FromAxioms.PhysicalEmission
 import FromAxioms.WardResidue
 import FromAxioms.GravitySign
+import FromAxioms.VariationalResponse
+import FromAxioms.FierzPauli
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -609,6 +611,7 @@ Each file follows one step of the page.
 | Across steps | `PhysicalLinks` | derivatives of the Yukawa field, static exchange and normalized horizon time |
 | Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |
 | 9 | `GravitySign` | an energy floor for the shear mode fixes the sign of the static response |
+| 9 | `VariationalResponse`, `FierzPauli` | derive reciprocity by variation and fix the shear energy by matching the metric source to the weak Einstein equation |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
