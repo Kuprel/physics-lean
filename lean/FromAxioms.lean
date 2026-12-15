@@ -178,6 +178,8 @@ import FromAxioms.RadiativeModes
 import FromAxioms.StaticResponse
 import FromAxioms.FourierDirac
 import FromAxioms.CovariantTree
+import FromAxioms.DiracResponse
+import FromAxioms.SoftResponse
 import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
@@ -496,6 +498,7 @@ Each file follows one step of the page.
 | 9 | `MetricVertex` | first variation of the metric volume and the scalar coupling to a traceless wave |
 | 9 | `RadiativeModes`, `StaticResponse` | physical polarizations from the vacuum field equations and interaction energy for all solutions with Dirac rest currents |
 | 9 | `FourierDirac`, `CovariantTree` | recover the Compton amplitude from the covariant Dirac derivative on finite Fourier sums |
+| 9 | `DiracResponse`, `SoftResponse` | derive the Compton limit for every first-order Dirac solution and match its soft photon residue to the scalar one |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
