@@ -97,6 +97,9 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   `lean/drafts/plans/`: `given-cardy`, `given-field` (Weinberg's free
   fields), `given-slab` (without gravity) and the three items for
   `E² = (pc)² + (mc²)²`.
+
+### From the qubit to two qubits
+
 - [ ] `quantum-theory`, the pair step: from the qubit to two qubits. The
   states of two bits in Pauli coordinates are the 4×4 density matrices, an
   interaction between the bits is forced, and the trace rule holds (Masanes
