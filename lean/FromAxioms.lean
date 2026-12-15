@@ -191,6 +191,8 @@ import FromAxioms.DeviceExample
 import FromAxioms.PerfectReadout
 import FromAxioms.MatrixLabs
 import FromAxioms.MatrixBasis
+import FromAxioms.ChartDevices
+import FromAxioms.MatrixReconstruction
 import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
 import FromAxioms.MomentumReadout
@@ -300,6 +302,7 @@ Each file follows one step of the page.
 | 4, 5 | `PerfectReadout` | A3 for every complete measurement of the matrix family |
 | 4, 5 | `MatrixLabs` | the original cones, tests, separate controls and joint probabilities |
 | 4, 5 | `MatrixBasis` | register devices under arbitrary changes of basis and simultaneous transposition |
+| 4, 5 | `ChartDevices`, `MatrixReconstruction` | the full reconstruction applied to one matrix family in every permitted calibration |
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |

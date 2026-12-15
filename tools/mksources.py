@@ -117,6 +117,8 @@ ORDER = [
     ('PerfectReadout', '4, 5 · PerfectReadout', 'FromAxioms/PerfectReadout.lean'),
     ('MatrixLabs', '4, 5 · MatrixLabs', 'FromAxioms/MatrixLabs.lean'),
     ('MatrixBasis', '4, 5 · MatrixBasis', 'FromAxioms/MatrixBasis.lean'),
+    ('ChartDevices', '4, 5 · ChartDevices', 'FromAxioms/ChartDevices.lean'),
+    ('MatrixReconstruction', '4, 5 · MatrixReconstruction', 'FromAxioms/MatrixReconstruction.lean'),
     ('QuantumExample', '4, 5 · QuantumExample', 'FromAxioms/QuantumExample.lean'),
     ('QuantumConsequences', '4, 5 · QuantumConsequences', 'FromAxioms/QuantumConsequences.lean'),
     ('Entanglement', '5 · Entanglement', 'FromAxioms/Entanglement.lean'),
