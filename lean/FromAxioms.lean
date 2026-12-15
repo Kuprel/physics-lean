@@ -227,6 +227,8 @@ import FromAxioms.DiracLeg
 import FromAxioms.DiracHelicity
 import FromAxioms.DiracMetric
 import FromAxioms.DiracCollision
+import FromAxioms.ScalarLeg
+import FromAxioms.MixedEmission
 import FromAxioms.GravitySign
 import FromAxioms.VariationalResponse
 import FromAxioms.FierzPauli
@@ -571,6 +573,7 @@ Each file follows one step of the page.
 | 9 | `SoftProcess`, `ExternalFactorization` | derive each external residue, the finite subleading limit and the scattering criterion for any finite set of external state spaces |
 | 9 | `CliffordLeg`, `DiracLeg` | construct the projection and current from the Clifford relation and obtain the photon pole from Maxwell and Dirac equations |
 | 9 | `DiracHelicity`, `DiracMetric`, `DiracCollision` | derive helicity conditions and the metric insertion, then verify nonzero photon and graviton residues in a spinor collision |
+| 9 | `ScalarLeg`, `MixedEmission` | match the scalar action and propagator, then derive photon and graviton factorization for any finite mixture of scalar and Dirac states |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
