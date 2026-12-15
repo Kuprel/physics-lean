@@ -1,0 +1,143 @@
+import FromAxioms.MeasureWard
+import FromAxioms.SpectralFields
+import FromAxioms.ActionCovariance
+
+/-!
+# Checks for the three cited nodes in Status order
+
+Run in the Lean directory.
+
+```sh
+lake build FromAxioms.MeasureWard FromAxioms.SpectralFields FromAxioms.ActionCovariance
+lake env lean CheckCitedNodes.lean
+```
+
+The following are mathematical theorems with hypotheses. The first
+takes the mode spectrum and gauge invariance of the chiral measure as
+input. The second uses linear vacuum states, positive covariant spectra,
+local cyclicity, a common spacelike exchange law of unknown sign and a
+real test pair for an active component. The third is a classification
+of local polynomials for the minimal family and one doublet at the
+specified derivative and dimension bounds. The metric change and surface
+identities state which additional hypotheses are needed to use them.
+
+Check the actual conclusions as well as the terms compiled by Lean.
+-/
+
+open FromAxioms
+
+section Anomaly
+open ChiralRegulator ChiralMeasure Charges
+
+example (R : Regulator) (B C : Background) (l : List Kind) (hl : AnomalyTraces.Allowed l)
+    (hi : ChiralRegulator.index B ≠ ChiralRegulator.index C) (h : consistent R B C l) :
+    strongSum l = 0 ∧ weakSum l = 0 ∧ gravitySum l = 0 ∧ cubicSum l = 0 :=
+  gauge_anomaly_cancellation R B C l hl hi h
+
+end Anomaly
+
+section Statistics
+open InteractingStatistics SpectralFields
+
+example {ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [AddCommGroup F] [Module ℂ F] {n : ℕ} (φ : InteractingStatistics.Field ι F H n) (L : LinearTests φ)
+    (ha : ∀ i, φ.adj (φ.adj i) = i)
+    (hu : ∀ i, φ.up (φ.adj i) = φ.up i) (hd : ∀ i, φ.down (φ.adj i) = φ.down i)
+    (active : ∃ i v, φ.X i v ≠ 0 ∧ Nonempty (SpectralFields.Pair φ i))
+    (locality : ∃ z, localAt φ.X φ.sep z) (i j : ι) (f g : F) (sep : φ.sep f g) :
+    (Even n → φ.X i f * φ.X j g = φ.X j g * φ.X i f) ∧
+    (Odd n → φ.X i f * φ.X j g = -(φ.X j g * φ.X i f)) :=
+  every_pair φ L ha hu hd active locality i j f g sep
+
+end Statistics
+
+section Action
+open ActionBasis Charges ChiralRegulator
+
+example {M : Type*} [AddCommGroup M] [Module ℂ M] {A : Type*} [AddCommGroup A]
+    [StarAddMonoid A] {n : ℕ} {q r : ℝ} (P : Word →₀ M)
+    {R : ChiralMeasure.Regulator} {B C : Background} (hn : 0 < n)
+    (hi : ChiralRegulator.index B ≠ ChiralRegulator.index C)
+    (h : ChiralMeasure.consistent R B C (ChargeTests.copies n (family q r)))
+    (eval : Word → M → A) (zero : ∀ w, eval w 0 = 0)
+    (real : ∀ w ∈ yukawa, eval (bar w) (P (bar w)) = star (eval w (P w)))
+    (allowed : ActionCovariance.tests P q r) :
+    P.support ⊆ basis ∧ P.sum eval =
+      sector P eval gravity + sector P eval gauge + sector P eval matter +
+       (sector P eval scalar + sector P eval potential) +
+       (LeadingAction.masses P eval + star (LeadingAction.masses P eval)) := by
+  have result := ActionCovariance.leading_gravity_matter_action P hn hi h eval zero real
+  exact ⟨result.1.mp allowed,result.2 allowed⟩
+
+end Action
+
+open Lean Elab Command
+
+run_cmd do
+  let rows : Array (String × Name × Array Name) := #[
+    ("gauge-anomaly-cancellation", ``ChiralMeasure.gauge_anomaly_cancellation,
+      #[``ChiralMeasure.volume, ``ChiralMeasure.degeneracy, ``ChiralMeasure.invariant_iff,
+        ``AnomalyTraces.cancel_iff]),
+    ("gauge-anomaly-cancellation", ``MeasureWard.current_from_measure,
+      #[``ChiralMeasure.character, ``RegulatedWard.current_limit]),
+    ("gauge-anomaly-cancellation", ``MeasureWard.polarization,
+      #[``ChiralMeasure.criterion, ``RegulatedWard.test, ``WardTraces.universal]),
+    ("general-spin-statistics", ``SpectralFields.every_pair,
+      #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
+        ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
+        ``SpacelikeSmearing.rapid, ``SpacelikeSmearing.interchange,
+        ``SpectralBoost.complex_boost, ``SpacelikeBoundary.positive]),
+    ("leading-gravity-matter-action", ``ActionCovariance.leading_gravity_matter_action,
+      #[``ActionCovariance.parity, ``ActionCovariance.alternating, ``ActionBasis.classification,
+        ``ChiralMeasure.gauge_anomaly_cancellation, ``MatterVertices.pairs, ``ActionBasis.decompose]),
+    ("leading-gravity-matter-action", ``LeadingAction.gauge_form,
+      #[``InternalContractions.adjoint, ``InternalContractions.no_mixing]),
+    ("leading-gravity-matter-action", ``LeadingAction.fermion,
+      #[``InternalContractions.fundamental, ``SpinorContractions.kinetic_iff]),
+    ("leading-gravity-matter-action", ``LeadingAction.yukawa_form,
+      #[``InternalContractions.fundamental, ``SpinorContractions.weak_iff]),
+    ("leading-gravity-matter-action", ``LeadingAction.bosonic,
+      #[``GravityDensity.reduce, ``MetricGaugeTerm.reduce, ``ActionBoundary.second_order]),
+    ("leading-gravity-matter-action", ``EinsteinFrame.parameters, #[``CurvedDoublet.classify]),
+    ("leading-gravity-matter-action", ``EinsteinFrame.leading, #[``EinsteinFrame.transform])]
+  let env ← getEnv
+  let audit := fun (n : Name) => do
+    unless (env.find? n).any (·.isTheorem) do throwError "Expected a theorem at {n}"
+    for a in ← collectAxioms n do
+      unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+        throwError "Unexpected axiom {a} in {n}"
+  let mut total := 0
+  for (id, target, sources) in rows do
+    audit target
+    let mut todo := #[target]
+    let mut seen : NameSet := {}
+    let mut i := 0
+    while i < todo.size && !sources.all (fun s => seen.contains s) do
+      let n := todo[i]!
+      i := i + 1
+      if seen.contains n then continue
+      seen := seen.insert n
+      let some info := env.find? n | continue
+      let some body := info.value? (allowOpaque := true) | continue
+      for dep in body.getUsedConstants do
+        if (`FromAxioms).isPrefixOf (privateToUserName dep) then todo := todo.push dep
+    for source in sources do
+      unless seen.contains source do throwError "Missing proof dependency {target} on {source}"
+      total := total + 1
+    IO.println s!"{id}  {target}  ({sources.size} checked dependencies)"
+  let modules : Array Name := #[
+    `FromAxioms.ChiralMeasure, `FromAxioms.MeasureWard,
+    `FromAxioms.LorentzSpectrum, `FromAxioms.InteractingStatistics,
+    `FromAxioms.SpacelikeSmearing, `FromAxioms.SpacelikeBoundary, `FromAxioms.SpectralFields,
+    `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions, `FromAxioms.InternalContractions,
+    `FromAxioms.ActionBoundary, `FromAxioms.LeadingAction, `FromAxioms.ActionCovariance]
+  let mut count := 0
+  for mod in modules do
+    let some idx := env.getModuleIdx? mod | throwError "Module not loaded {mod}"
+    let before := count
+    for info in env.header.moduleData[idx.toNat]!.constants do
+      if info.isTheorem then
+        audit info.name
+        count := count + 1
+    unless before < count do throwError "No theorems audited in {mod}"
+  IO.println s!"Verified {total} dependencies and audited {count} theorems in {modules.size} modules"
