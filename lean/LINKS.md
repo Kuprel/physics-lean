@@ -7,7 +7,7 @@ The result column describes proofs on this branch. A conditional result proves t
 | Rank | Source | Destination | Map | Result on this branch |
 |---:|---|---|---|---|
 | 1 | `anomalies` | `charges` | cited | Proved implication. [AnomalyTraces.family_cancel](FromAxioms/AnomalyTraces.lean) shows that cancellation of the cubic and linear generator traces for the listed family is equivalent to the up charge 2/3 and electron charge −1. |
-| 2 | `einstein` | `lorentz-force` | cited | No new proof here yet. |
+| 2 | `einstein` | `lorentz-force` | cited | Proved implication. [EinsteinForce.from_action](FromAxioms/EinsteinForce.lean) derives the field equation, then the force on matter for a Maxwell potential and nonzero coupling. |
 | 3 | `einstein` | `black-hole-radius` | cited | No new proof here yet. |
 | 4 | `einstein` | `entropy-bound` | cited | No new proof here yet. |
 | 5 | `formula` | `planck` | cited | No new proof here yet. |
