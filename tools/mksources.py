@@ -138,6 +138,8 @@ ORDER = [
     ('SpinOrbit', '7 · SpinOrbit', 'FromAxioms/SpinOrbit.lean'),
     ('SpinLift', '7 · SpinLift', 'FromAxioms/SpinLift.lean'),
     ('SpinLittle', '7 · SpinLittle', 'FromAxioms/SpinLittle.lean'),
+    ('SpinTopology', '7 · SpinTopology', 'FromAxioms/SpinTopology.lean'),
+    ('SpinPoincare', '7 · SpinPoincare', 'FromAxioms/SpinPoincare.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
