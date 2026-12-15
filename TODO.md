@@ -991,16 +991,6 @@ as assumptions even when all the mathematics downstream has been checked.
   is derived, not chosen. Needs a Lagrangian or Hamiltonian framework for a
   relativistic particle, which the library does not have yet.
 
-## Proof map display
-
-- [ ] Give each box a short name to show at the opening zoom. Ordinary boxes
-  are blank until about 52% zoom, so the first view shows shapes without
-  words. This needs a new short-name field in `map/data-*.js`.
-- [ ] Balance the layout. The visual audit found some regions crowded and
-  others sparse; fixing it means moving boxes (their `c` and `r` fields).
-  Region titles, lanes and tracks follow the data.
-- [ ] Add the favicon to the status page and the essay, as on the map.
-
 ## Verification and handoff
 
 1. Keep the nine starting axioms. State extra inputs as hypotheses and
