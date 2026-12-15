@@ -42,18 +42,20 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
 
 - [ ] **Pair step of `quantum-theory`** (Masanes and Müller 2011). Plan:
   [lean/drafts/pairs/PLAN.md](lean/drafts/pairs/PLAN.md). Done and
-  reviewed: M1 `PairPauli` (Pauli coordinates and the trace rule) and M2
-  `PairLocal` (local turns and pure states). Left: M3 `PairLength` (their
+  reviewed: M1 `PairPauli` (Pauli coordinates and the trace rule), M2
+  `PairLocal` (local turns and pure states) and M3 `PairLength` (their
   Lemma 8 and Theorem 5, with their Lemma 7 as the named hypothesis
-  `SwapAndCnot`) and M4 `PairStates` (the states are the 4×4 density
+  `SwapAndCnot`; `swapAndCnot_of_gates` meets it with two-qubit gates).
+  Left: M4 `PairStates` (the states are the 4×4 density
   matrices, and the trace rule holds for all of them).
 - [ ] **`given-linear` by Zeeman's theorem.** Plan:
   [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
   Done and reviewed: M1 `CausalCone` (light cones, light rays and their
   shadows) and M2 `CausalAffine` (`affine_of_causal`: with two or more space
   dimensions, a bijection that keeps the causal order both ways is affine;
-  `plane_example` shows it fails with one). Left: M3 `CausalLorentz` (Zeeman's theorem, with the
-  stretch fixed by clock reciprocity), M4 `Causality` (S1 and S2 for frame
+  `plane_example` shows it fails with one) and M3 `CausalLorentz` (`zeeman`
+  and `poincare_of_causal`: the map is a Poincaré map once clock
+  reciprocity fixes the stretch; with a boost witness). Left: M4 `Causality` (S1 and S2 for frame
   changes in 3+1 dimensions, any `c`) and the optional M5 `CausalFrames`.
 - [ ] **Two connections.** `gibbs>boson-mode`: route the two limits of
   `Thermal` (`modeWeight_eq_gibbs_limit`, `modeMean_eq_gibbs_limit`) through

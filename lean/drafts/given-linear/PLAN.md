@@ -15,16 +15,19 @@ inverse of a change of frame is again a change of frame (neither of two observer
 preferred). Together: `CausalAuto f := ∀ p q, Before p q ↔
 Before (f p) (f q)` for a bijection `f : E × ℝ ≃ E × ℝ`.
 
-Zeeman (1964) proved that, when space has at least two dimensions, such an f is a translation
-times a dilation times an orthochronous Lorentz map. No linearity, continuity, homogeneity,
-isotropy, composition law or one-dimensional reduction is assumed. The leftover dilation is
-fixed by one named hypothesis:
+Zeeman (1964) proved, for 3+1 dimensions, that such an f is a translation times a dilation
+times an orthochronous Lorentz map; he remarked that this depends on space having more than one
+dimension. M3 proves it whenever space has finite dimension at least 2. No linearity,
+continuity, homogeneity, isotropy, composition law or one-dimensional reduction is assumed.
+The leftover dilation is fixed by one named hypothesis:
 
 * `ClockReciprocity f`: the time that the new frame assigns to one tick of a clock at rest in
   the old frame equals the time that the old frame assigns to one tick of a clock at rest in
-  the new frame, `rate f = rate f.symm` with `rate f := (f (0, 1) - f 0).2`. This is S1 read
-  for clocks. It differs from the velocity reciprocity of Berzi and Gorini (1969), which they
-  derive rather than assume. Here it is the only input besides the readings of S1 and S2.
+  the new frame, `rate f = rate f.symm` with `rate f := (f (0, 1) - f 0).2`. It is an extra
+  input motivated by S1, not implied by the group reading of S1: the dilations form a group that
+  treats every frame alike and break it (`dilation_not_reciprocal`). It differs from the
+  velocity reciprocity of Berzi and Gorini (1969), which they derive rather than assume. Here
+  it is the only input besides the readings of S1 and S2 and the dimension bound.
 
 The result is then: every change of frame is `p ↦ Λ p + a` with Λ keeping the interval
 `‖x‖² - t²` and the direction of time (orientation of space is not fixed; Zeeman's group has the
@@ -96,10 +99,12 @@ def shadow (S : Set (E × ℝ)) : Set (E × ℝ) := {z | ∀ p ∈ S, Unrelated 
 def CausalAuto (f : E × ℝ ≃ E × ℝ) : Prop := ∀ p q, Before p q ↔ Before (f p) (f q)
 /-- Time the new frame assigns to one tick of a clock at rest at the old origin. -/
 def rate (f : E × ℝ → E × ℝ) : ℝ := (f (0, 1) - f 0).2
-/-- Clock-rate reciprocity, S1 read for clocks: a clock at rest in either frame is found by
-the other frame to tick at the same rate. It fixes the dilation that Zeeman's theorem leaves
-open. It differs from the velocity reciprocity of Berzi and Gorini (1969),
-doi:10.1063/1.1665000, which they derive rather than assume. -/
+/-- Clock-rate reciprocity, an extra input motivated by S1: a clock at rest in either frame is
+found by the other frame to tick at the same rate. The group reading of S1 alone does not give
+it: the dilations `p ↦ r • p + a` form a group that treats every frame alike, and they break it
+(`dilation_not_reciprocal` in M3). It fixes the dilation that Zeeman's theorem leaves open. It
+differs from the velocity reciprocity of Berzi and Gorini (1969), doi:10.1063/1.1665000, which
+they derive rather than assume. -/
 def ClockReciprocity (f : E × ℝ ≃ E × ℝ) : Prop := rate f = rate f.symm
 ```
 
@@ -188,7 +193,24 @@ Starts with M1 and M2 (or takes `affine_of_causal` and `lightBefore_map` as hypo
 * Witness `lorentz_causalAuto`: every affine bijection `p ↦ Λ p + a` with Λ keeping `mink` and
   `0 < (Λ (0, 1)).2` is a `CausalAuto` with `ClockReciprocity`.
 * Counterexample `dilation_not_reciprocal`: `p ↦ 2 • p` is a `CausalAuto` and is not
-  `ClockReciprocity` (rates 2 and 1/2). So the unit condition is needed.
+  `ClockReciprocity` (rates 2 and 1/2), and no linear map keeping `mink` gives it. So the unit
+  condition is needed.
+* Done (as built): `zeeman` and `poincare_of_causal` take only `hE` and `hf` (and `hr`), with
+  no `[FiniteDimensional ℝ E]` binder. `future_iff_mink_neg {v w} (hv : mink v v < 0)
+  (hw : mink w w < 0) : (0 < v.2 ↔ 0 < w.2) ↔ mink v w < 0`. `lorentz_causalAuto (Λ : (E × ℝ)
+  →ₗ[ℝ] (E × ℝ)) (hΛ) (ht) (a) (f : E × ℝ ≃ E × ℝ) (hf : ∀ p, f p = Λ p + a)` takes the
+  bijection as given, since in infinite dimensions a map keeping `mink` need not be onto.
+  Also `mink_time_left`, `mink_time_time`, the boost `boost e` at speed 3/5 with
+  `boost_apply`, `boost_neg_boost`, `mink_boost`, the witnesses `boost_witness` and
+  `minkowski_lorentz_witness` (a genuine boost in 3+1 meets every hypothesis of
+  `poincare_of_causal`), and `plane_not_poincare` (the 1+1 example meets `CausalAuto` and
+  `ClockReciprocity` but is not Poincaré). `dilation_not_reciprocal` holds for every E and
+  also records `rate f = 2`, `rate f.symm = 1 / 2` and that `f` is not `p ↦ f 0 + Λ p` for any
+  `Λ` keeping `mink`. `reflection_witness R` and `minkowski_reflection_witness` show that
+  `(x, t) ↦ (R x, t)` for a linear isometry `R` of space (in 3+1, `(x, t) ↦ (-x, t)`, which
+  reverses spatial orientation) meets `CausalAuto` and `ClockReciprocity`. Zeeman states the
+  conformal step in one sentence ("multiplying f by a scalar if necessary, f leaves Q
+  invariant"); `conformal_of_null` proves it.
 
 ### M4 `Causality.lean`: S1 and S2 for a group of frame changes, 3+1, any c (about 4 hours)
 
@@ -230,7 +252,8 @@ Its g line names exactly what is still assumed: changes of frame are one-to-one 
 events onto all events and their inverses are changes of frame (S1); "q can be reached from p
 by a signal slower than the top speed" means q is strictly inside the future light cone of p,
 every such speed is possible in every direction, and this is the same in every frame (S2);
-clock-rate reciprocity fixes the unit; space has at least two dimensions; spatial orientation is
+clock-rate reciprocity (an extra input motivated by S1, listed as assumed and not as part of
+S1) fixes the unit; space has at least two dimensions; spatial orientation is
 not fixed.
 `frames` can cite `poincare_of_relativity` (and M5); `top-speed` no longer needs the argument in
 words that S2 excludes K = 0.

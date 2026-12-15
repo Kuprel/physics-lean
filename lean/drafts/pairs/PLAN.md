@@ -199,6 +199,15 @@ Namespace `FromAxioms.PairLength`. Imports `FromAxioms.Turns`,
 
 Cited: `SwapAndCnot` (MM Lemma 7).
 
+As built: `reversible_keeps_length` has no `hBsymm` (symmetry is never used).
+`invariant_plane_cases` takes `P ≠ ⊥` and `P ≠ ⊤`. Added
+`swapAndCnot_of_gates` (the SWAP and CNOT gates meet `SwapAndCnot`), and
+`invariant_plane_cases_hypotheses_hold`; the Lemma 8 witness `𝒢` is the local
+rotations with SWAP and CNOT. `Averaging.exists_invariant_inner` needs an inner
+product space, so M4 must carry `Pair 2` to `EuclideanSpace ℝ (Fin 15)` and pull
+`B` back. Linearity of `𝒢` on triples also encodes that reversible changes fix
+the maximally mixed state (MM eq. (12)); list both with MM Lemma 1 as open.
+
 ### M4. `main/PairStates.lean`: the states are the density matrices; the trace rule (about 5 h)
 
 Namespace `FromAxioms.PairStates`. Imports `FromAxioms.Turns`,
