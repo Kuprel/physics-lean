@@ -82,12 +82,15 @@ function localIso(d) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:` +
     `${p(d.getSeconds())}${off < 0 ? '-' : '+'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
 }
-function todoCounts(text) {
+function todoCounts(text, nodes) {
   if (text == null) return { open: null, done: null };
   const lines = text.split('\n');
-  // Before the plain-text checklist, commits used Markdown checkboxes.
+  // A task starts with a map ID and two spaces. Use each revision's own
+  // IDs and keep the old plain-text labels and Markdown checkboxes readable.
+  const ids = new Set((nodes || []).map(n => n.id));
+  const isTask = line => ids.has(/^(\S+)  \S/.exec(line)?.[1]);
   return {
-    open: lines.filter(l => l.startsWith('OPEN  ') || l.startsWith('- [ ]')).length,
+    open: lines.filter(l => isTask(l) || l.startsWith('OPEN  ') || l.startsWith('- [ ]')).length,
     done: lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length
   };
 }
@@ -97,7 +100,7 @@ function point(date, sha, read, list) {
   const links = linksFrom(read('map/formal.js'));
   const kinds = {};
   if (links) Object.values(links).forEach(l => { kinds[l.kind] = (kinds[l.kind] || 0) + 1; });
-  const todo = todoCounts(read('TODO') ?? read('TODO.md'));
+  const todo = todoCounts(read('TODO') ?? read('TODO.md'), nodes);
   return {
     date, sha,
     files: leanFiles.length,
