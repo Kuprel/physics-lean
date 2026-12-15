@@ -6,8 +6,8 @@ This branch adds standalone Lean modules. The main branch owns the shared import
 |---:|---|---|---|---|
 | 1 | `given-rays` | Checked | [MetricMotion.free_deviation](FromAxioms/MetricMotion.lean) gives the screen equation from stationary motion. [RayScreens.focusing_from_family](FromAxioms/RayScreens.lean) gives the initial focusing rate. [GeodesicVariation.jacobi](FromAxioms/GeodesicVariation.lean) handles arbitrary smooth charts. | A metric, a smooth family, the free action principle and a transported transverse screen. Identifying physical signals with these rays still needs dynamics. |
 | 2 | `given-field` | On main | Free-field work is coordinated on the other branch. | Field content and mode construction. |
-| 3 | `given-horizon-fields` | Partial | [VacuumModes](FromAxioms/VacuumModes.lean) integrates the regulated shell, takes the off-cone limit, proves strip analyticity and reverses the order at finite regulator. | Free scalar shell and normalization. Distributional limits at singularities and the field operators still need work. |
-| 4 | `given-action` | Next |  |  |
+| 3 | `given-horizon-fields` | Partial | [VacuumModes](FromAxioms/VacuumModes.lean) proves convergence, the regulated two-point formula, its off-cone limit, strip analyticity and reversed order at finite regulator. [ThermalCriterion](FromAxioms/ThermalCriterion.lean) proves finite operator KMS iff Gibbs and the full mode distribution from pair weights. | Free scalar shell, mode normalization, the pair recurrence and identification of physical modes. Singular boundary distributions require further work. |
+| 4 | `given-action` | In progress |  |  |
 | 5 | `given-vertex` | On main | QED work is coordinated on the other branch. | Interaction and perturbation theory. |
 | 6 | `given-slab` | Queued |  |  |
 | 7 | `given-two-derivatives` | Queued |  |  |
