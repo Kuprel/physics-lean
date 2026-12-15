@@ -1,0 +1,67 @@
+# Map link proofs
+
+Snapshot [f52fd1b](https://github.com/Kuprel/physics-lean/commit/f52fd1b) has 328 links. There are 195 proofs and 74 premise links. The table ranks the 18 cited and 41 open links by estimated difficulty, with ties by destination. A cited link can connect a cited source to an existing theorem that already takes the source equation as a hypothesis.
+
+The result column describes proofs on this branch. A conditional result proves the stated implication under the listed hypotheses. A partial result proves a narrower claim. Neither label changes the shared map. The main worktree owns its imports and generated files.
+
+| Rank | Source | Destination | Map | Result on this branch |
+|---:|---|---|---|---|
+| 1 | `anomalies` | `charges` | cited | No new proof here yet. |
+| 2 | `einstein` | `lorentz-force` | cited | No new proof here yet. |
+| 3 | `einstein` | `black-hole-radius` | cited | No new proof here yet. |
+| 4 | `einstein` | `entropy-bound` | cited | No new proof here yet. |
+| 5 | `formula` | `planck` | cited | No new proof here yet. |
+| 6 | `first-order` | `einstein` | cited | Part. [FirstOrderAction](FromAxioms/FirstOrderAction.lean) identifies the cubic response and completes the first-order action modulo a divergence. The free action and prescription are inputs. |
+| 6 | `curvature` | `einstein` | cited | No new proof here yet. |
+| 7 | `charge` | `anomalies` | cited | No new proof here yet. |
+| 7 | `symmetry-group` | `anomalies` | cited | No new proof here yet. |
+| 7 | `equivalence` | `anomalies` | cited | No new proof here yet. |
+| 8 | `charges` | `formula` | cited | No new proof here yet. |
+| 8 | `symmetry-group` | `formula` | cited | No new proof here yet. |
+| 8 | `maxwell-curved` | `formula` | cited | No new proof here yet. |
+| 8 | `einstein` | `formula` | cited | No new proof here yet. |
+| 8 | `every-spin` | `formula` | cited | No new proof here yet. |
+| 8 | `all-particles` | `formula` | cited | No new proof here yet. |
+| 8 | `qed` | `formula` | cited | No new proof here yet. |
+| 9 | `spin-statistics` | `every-spin` | cited | No new proof here yet. |
+| 10 | `quantum-theory` | `measurement` | open | Open research question. |
+| 10 | `same-odds` | `measurement` | open | Open research question. |
+| 11 | `black-hole-temperature` | `information-paradox` | open | Open research question. |
+| 11 | `quarter-area` | `information-paradox` | open | Open research question. |
+| 11 | `schrodinger` | `information-paradox` | open | Open research question. |
+| 12 | `free-field` | `vacuum-energy` | open | Open research question. |
+| 12 | `einstein` | `vacuum-energy` | open | Open research question. |
+| 13 | `given-cast` | `why-this-cast` | open | Open research question. |
+| 13 | `formula` | `why-this-cast` | open | Open research question. |
+| 13 | `alpha` | `why-this-cast` | open | Open research question. |
+| 14 | `einstein` | `causal-order` | open | Open research question. |
+| 15 | `saturation` | `planck-scale-physics` | open | Open research question. |
+| 15 | `bits` | `planck-scale-physics` | open | Open research question. |
+| 15 | `smallest-length` | `planck-scale-physics` | open | Open research question. |
+| 15 | `quarter-area` | `planck-scale-physics` | open | Open research question. |
+| 15 | `jacobson` | `planck-scale-physics` | open | Open research question. |
+| 15 | `planck` | `planck-scale-physics` | open | Open research question. |
+| 15 | `holographic-theory` | `planck-scale-physics` | open | Open research question. |
+| 16 | `entropy-bound` | `holographic-theory` | open | Open research question. |
+| 16 | `boundary-stress` | `holographic-theory` | open | Open research question. |
+| 16 | `central-charge` | `holographic-theory` | open | Open research question. |
+| 16 | `ads-killing` | `holographic-theory` | open | Open research question. |
+| 16 | `ads-scalar` | `holographic-theory` | open | Open research question. |
+| 16 | `area-entanglement` | `holographic-theory` | open | Open research question. |
+| 16 | `cardy` | `holographic-theory` | open | Open research question. |
+| 16 | `hawking-page` | `holographic-theory` | open | Open research question. |
+| 17 | `qed` | `interacting-fields` | open | Open research question. |
+| 17 | `free-field` | `interacting-fields` | open | Open research question. |
+| 18 | `holographic-theory` | `our-universe` | open | Open research question. |
+| 18 | `H` | `our-universe` | open | Open research question. |
+| 18 | `bits` | `our-universe` | open | Open research question. |
+| 19 | `formula` | `dark-sector` | open | Open research question. |
+| 20 | `why-this-cast` | `theory-of-everything` | open | Open research question. |
+| 20 | `planck-scale-physics` | `theory-of-everything` | open | Open research question. |
+| 20 | `interacting-fields` | `theory-of-everything` | open | Open research question. |
+| 20 | `information-paradox` | `theory-of-everything` | open | Open research question. |
+| 20 | `our-universe` | `theory-of-everything` | open | Open research question. |
+| 20 | `vacuum-energy` | `theory-of-everything` | open | Open research question. |
+| 20 | `dark-sector` | `theory-of-everything` | open | Open research question. |
+| 20 | `measurement` | `theory-of-everything` | open | Open research question. |
+| 20 | `causal-order` | `theory-of-everything` | open | Open research question. |
