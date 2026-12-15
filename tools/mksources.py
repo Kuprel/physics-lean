@@ -161,6 +161,7 @@ ORDER = [
     ('AngularData', '8, 9 · AngularData', 'FromAxioms/AngularData.lean'),
     ('SolidHarmonics', '8, 9 · SolidHarmonics', 'FromAxioms/SolidHarmonics.lean'),
     ('Hydrogen', '8, 9 · Hydrogen', 'FromAxioms/Hydrogen.lean'),
+    ('ElectronShells', '7, 8, 9 · ElectronShells', 'FromAxioms/ElectronShells.lean'),
     ('ModeCount', '8 · ModeCount', 'FromAxioms/ModeCount.lean'),
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),

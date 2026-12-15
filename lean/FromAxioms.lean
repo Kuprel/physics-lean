@@ -103,6 +103,7 @@ import FromAxioms.HydrogenSpace
 import FromAxioms.AngularData
 import FromAxioms.SolidHarmonics
 import FromAxioms.Hydrogen
+import FromAxioms.ElectronShells
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
@@ -255,6 +256,7 @@ Each file follows one step of the page.
 | 8, 9 | `AngularData` | dimension of homogeneous harmonic coefficient arrays |
 | 8, 9 | `SolidHarmonics` | faithful evaluation of harmonic polynomials and their derivatives |
 | 8, 9 | `Hydrogen` | hydrogen energies and spatial multiplicities in regular channels |
+| 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |

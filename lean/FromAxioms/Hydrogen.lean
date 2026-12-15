@@ -1,4 +1,5 @@
 import FromAxioms.SolidHarmonics
+import FromAxioms.WavePackets
 
 /-!
 # The regular bound states of hydrogen
@@ -16,6 +17,17 @@ open scoped Topology
 noncomputable section
 
 variable {m γ q ε E : ℝ} {n : ℕ}
+
+/-- On a packet the kinetic part multiplies by |p|²/(2m) in momentum
+space, and the static part multiplies by the exchange potential in space. -/
+theorem packet_hamiltonian {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {c : α → ℂ} {p : α → Space} {ω : α → ℝ}
+    (d : WavePackets.Data μ c p) (hw : Measurable ω) (m q ε t : ℝ) (x : Space) :
+    operator m (coupling q ε) (WavePackets.packet μ c p ω t) x =
+      (∫ a, c a * (Schrodinger3.quadratic m (p a) : ℂ) *
+        Schrodinger3.plane (p a) (ω a) t x ∂μ) +
+      (QEDCoulomb.potential q (-q) ε x : ℂ) * WavePackets.packet μ c p ω t x := by
+  rw [with_potential,WavePackets.operator d hw]
 
 theorem coupling_pos (hq : q ≠ 0) (hε : 0 < ε) : 0 < coupling q ε := by
   unfold coupling

@@ -195,8 +195,13 @@ DONE  HydrogenSpace.exchange and Hydrogen.coulomb_equation use the
   Hydrogen.shell_dimension proves that the complex span of all regular
   separated modes in shell n has dimension n². A spectral theorem for
   arbitrary operator domains is outside this result.
-OPEN  Use spin and exclusion
-  to count two electrons per spatial orbital and 2n² places in shell n.
+DONE  ElectronShells.projections and dimension give two spin directions
+  per orbital. capacity_from_spin uses the free-field spin-statistics
+  hypotheses and a common exchange sign for fields and particle labels.
+  per_orbital and shell_capacity bound the occupancy by two per spatial
+  orbital and 2n² in shell n. attainable gives a Slater determinant at
+  every allowed occupancy, including the full shell. The first four
+  capacities are 2, 8, 18, 32. These are independent-electron capacities.
   The periodic table, bonds and reactions remain outside the scope.
 
 RELATIVITY AND PARTICLES
