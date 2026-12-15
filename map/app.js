@@ -37,9 +37,10 @@
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
-  for (const style of ['premise', 'gap']) {
-    const legend = document.querySelector('.arrows .' + style);
-    if (legend) legend.hidden = !L.edges.some(e => style === 'gap' ? e.gap : e.style === style);
+  const arrowKinds = new Set(L.edges.map(e => e.gap ? 'gap' : e.evidence.kind === 'cited' ? 'cited' : e.style));
+  for (const style of ['premise', 'cited', 'gap']) {
+    for (const legend of document.querySelectorAll('.arrows .' + style + ', .akey-pop .' + style))
+      legend.hidden = !arrowKinds.has(style);
   }
   function reach(id, map, key) {
     const seen = new Set(), stack = [id];
@@ -361,7 +362,9 @@
     if (n.k === 'setting') return 'The frame in which the axioms are stated. ' + rest;
     if (n.k === 'ax') return 'An axiom. ' + rest;
     if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
-    if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
+    if (n.k === 'ci') return n.lean?.length
+      ? 'Lean checks the specific results and dependencies listed here. The full claim still draws on the cited literature.'
+      : 'The full claim comes from the cited literature.';
     if (n.k === 'op') return 'This is an open research problem. The linked results give background. No proof is claimed.';
     const S = new Set(n.anc); S.add(n.id);
     const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
@@ -466,14 +469,14 @@
       (n.srcNote ? `<p class="note">${esc(n.srcNote)}</p>` : '');
   }
   function recentList() {
-    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot ${byId[r.id].status}"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
+    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot ${byId[r.id].status}"></span><span><b>${esc(r.name.replace(/^FromAxioms\..*?\.([^.]+\.[^.]+)$/, '$1'))}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   const linkNotes = {
     premise: 'Unmatched premise. This input is listed on the map. The index has yet to find a matching Lean statement.',
     missing: 'Separate proofs. No dependency between the listed Lean theorems was found.',
     context: 'The physical interpretation is explained in words.',
     open: 'This arrow concerns an open question.',
-    cited: 'This arrow uses a result cited from the literature.',
+    cited: 'A citation supplies this link.',
     unknown: 'This arrow has no current proof index entry.'
   };
   function evidence(e) {
@@ -498,7 +501,7 @@
     if (n.k !== 'op') h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
-    if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
+    if (n.g) h += `<h3>${n.k === 'ci' ? 'What Lean checks' : 'Taken as given'}</h3><p class="given">${esc(n.g)}</p>`;
     /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
@@ -523,6 +526,7 @@
   const count = { strict: 0, pr: 0 };
   NODES.forEach(n => { count[n.status] = (count[n.status] || 0) + 1; });
   const proofCount = L.edges.filter(e => e.style === 'proof').length;
+  const premiseCount = L.edges.filter(e => e.style === 'checked-input').length;
   const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
     const touch = coarse.matches;
@@ -546,15 +550,15 @@ ${zoom}
 <li><span class="sw strict"></span><span><b>Proved from axioms in Lean.</b> At least one complete route uses only the axioms and the stated setting. Lean checks every step on that route. Individual theorems can still have conditions.</span></li>
 <li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the theorem, but every route on the map still needs an extra input or an unverified link. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
-<li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
+<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>
 <li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Red badges on results open the related questions.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
 <li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
-<li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>
-<li>${line('4 3')}<span><b>Cited.</b> The link involves a cited result. Related research appears separately in the panel.</span></li>
-<li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
+${arrowKinds.has('premise') ? `<li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
+${arrowKinds.has('cited') ? `<li>${line('4 3')}<span><b>Cited.</b> A citation supplies this link.</span></li>` : ''}
+${arrowKinds.has('gap') ? `<li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>` : ''}
 </ul>
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
 <h3>Search</h3>
@@ -562,7 +566,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -1101,7 +1105,7 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open problems'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
+    const groups = [['op', 'Open problems'], ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>

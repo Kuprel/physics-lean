@@ -33,9 +33,41 @@ test('every unproven map link has one column and a cell at its destination', () 
     assert.equal([...row.marks, ...row.some].filter(d => d.key === key).length, 1, key);
   }
   for (const n of nodes.filter(n => n.k === 'as')) assert.ok(keys.has('box:' + n.id), n.id);
+  for (const n of nodes.filter(n => n.k === 'ci')) {
+    assert.ok(byId.has(n.id), n.id);
+    assert.equal(byId.get(n.id).done, false);
+    assert.ok(keys.has('box:' + n.id), n.id);
+  }
   for (const d of columns) assert.ok(rows.some(r => r.marks.includes(d) || r.some.includes(d)), d.key);
   assert.equal(rows.filter(r => r.n.k === 'pr').length, m.counts.results);
   assert.equal(rows.filter(r => r.done).length, m.counts.strict);
+});
+
+test('verified links to and from cited claims match the selected theorem pairs', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_DECLS: decls } = ctx.window;
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const suite = fs.readFileSync(path.join(__dirname, '../../lean/CheckCitedLinks.lean'), 'utf8');
+  const pairs = new Map();
+  for (const [, key, a, b] of suite.matchAll(/\("([\w>-]+)",\s*``([\w.]+),\s*``([\w.]+)\)/g))
+    pairs.set(key, [a, b]);
+  assert.ok(pairs.size);
+  for (const [key, evidence] of Object.entries(links)) {
+    const [from, to] = key.split('>').map(id => byId.get(id));
+    if (from.k !== 'ci' && to.k !== 'ci') continue;
+    const [source, target] = to.via[from.id];
+    assert.deepEqual(pairs.get(key), [source, target].map(ref => ref.replace(':', '.')), key);
+    pairs.delete(key);
+    assert.equal(evidence.kind, 'proof', key);
+    assert.ok(evidence.path.length >= 2 && evidence.callers.includes(target), key);
+    assert.equal(evidence.path[0], target, key);
+    assert.equal(evidence.path.at(-1), source, key);
+    assert.ok(from.lean.includes(source) && to.lean.includes(target), key);
+    for (const name of [source, target]) assert.ok(['theorem', 'lemma'].includes(decls[name].kind), name);
+  }
+  assert.deepEqual([...pairs.keys()], [], 'Lean dependency checks missing from the map');
 });
 
 function fixture(kinds, links) {
@@ -46,6 +78,19 @@ function fixture(kinds, links) {
   });
   return build({ nodes, links, layout: { compute: () => ({ edges }) } });
 }
+
+test('a checked use of a cited claim keeps its input column without an arrow gap', () => {
+  const m = fixture({ a: 'pr', c: 'ci', b: 'pr' }, {
+    'a>c': { kind: 'proof', path: ['C', 'A'] },
+    'c>b': { kind: 'proof', path: ['B', 'C'] }
+  });
+  assert.equal(m.unproven.length, 0);
+  const { columns, rows } = m.ledger();
+  assert.deepEqual(columns.map(d => d.key), ['box:c']);
+  assert.deepEqual(rows.map(r => r.n.id), ['a', 'c', 'b']);
+  assert.deepEqual(rows[2].marks.map(d => d.key), ['box:c']);
+  assert.equal(rows[2].done, false);
+});
 
 test('an optional link stays optional downstream and does not double-count the citation', () => {
   const m = fixture({ ax: 'ax', x: 'pr', source: 'ci', y: 'pr', either: 'pr', z: 'pr', q: 'op' }, {

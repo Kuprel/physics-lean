@@ -3,10 +3,8 @@
 (function (root) {
   'use strict';
   const former = Object.freeze({
-    'given-labs': 'experimental-setting',
     // Assumptions
     'given-field': 'given-free-field-modes',
-    'given-vertex': 'given-external-leg-factorization',
     'given-cast': 'given-particle-content',
     'given-two-derivatives': 'given-two-derivative-gravity',
     'given-action': 'given-spin-two-reciprocity',
@@ -36,16 +34,12 @@
     'S3': 's3-stability',
     'S4': 's4-gravity',
     // Lean results
-    'given-compact': 'compact-reversible-symmetries',
-    'given-conditioning': 'conditional-states',
-    'given-products': 'product-state-preparation',
+    'given-external-leg-factorization': 'external-leg-factorization',
     'complex-only': 'complex-state-count',
     'count': 'bit-dimension-count',
     'classical-bit': 'classical-bit-flip',
     'pure-surface': 'pure-boundary-states',
     'rotations': 'rotational-symmetries',
-    'given-weights': 'rotation-weight-planes',
-    'given-turns': 'transitive-sphere-actions',
     'pole-turns': 'pole-stabilizers',
     'one-sphere': 'pure-state-sphere',
     'ball': 'bit-state-ball',
@@ -56,7 +50,6 @@
     'three': 'three-dimensional-bit-ball',
     'qubit': 'bloch-ball-qubit',
     'pair-group': 'two-qubit-reversible-group',
-    'given-registers': 'shared-qubit-registers',
     'many-bits': 'qubit-register-reconstruction',
     'quantum-theory': 'finite-quantum-reconstruction',
     'schrodinger': 'schrodinger-evolution',
@@ -71,7 +64,6 @@
     'universal': 'universal-two-qubit-interactions',
     'uncertainty': 'uncertainty-relation',
     'measured-uncertainty': 'position-momentum-uncertainty',
-    'given-linear': 'affine-lorentz-transformations',
     'frames': 'inertial-frame-transformations',
     'top-speed': 'invariant-speed',
     'spinor-frames': 'lorentz-double-cover',

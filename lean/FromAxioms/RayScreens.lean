@@ -2,7 +2,7 @@ import FromAxioms.GeodesicVariation
 import FromAxioms.Raychaudhuri
 
 /-!
-# Geodesic deviation on a transported light screen (given-light-sheet-regularity)
+# Geodesic deviation on a transported light screen
 
 A screen is represented by two unit vectors E and their metric duals P.
 Parallel transport of a covector is the rule for differentiating its readings

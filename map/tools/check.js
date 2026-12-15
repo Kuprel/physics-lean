@@ -186,17 +186,21 @@ for (const e of L.edges.filter(e => e.shortcut)) {
 const { isThm, proofPath, premiseCheck } = require('./evidence.js');
 function classify(a, b, e) {
   if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
-  if (a.k === 'ci' || b.k === 'ci') return {kind: 'cited'};
   if (e.words) return {kind: 'context'};
-  // For a box advertising one reconstruction, check all inputs against
-  // that proof. A designated source theorem must belong to the source box.
-  const target = b.via?.[a.id];
+  // A cited claim may have narrower Lean theorems. Only certify an arrow
+  // touching it when both specific endpoints were selected and Lean connects them.
+  const via = b.via?.[a.id];
+  if ((a.k === 'ci' || b.k === 'ci') && !Array.isArray(via)) return {kind: 'cited'};
+  const [target, caller] = Array.isArray(via) ? via : [via, b.mainProof];
+  if (Array.isArray(via) && (via.length !== 2 || !isThm(target) || !isThm(caller)))
+    bad('expected a pair of Lean theorems for ' + a.id + ' > ' + b.id);
   if (target && !a.lean?.includes(target)) bad('unknown source theorem for ' + a.id + ' > ' + b.id);
+  if (caller && !b.lean?.includes(caller)) bad('unknown destination theorem for ' + a.id + ' > ' + b.id);
   const source = target ? { ...a, lean: [target] } : a;
-  const premise = a.k !== 'pr';
+  const premise = a.k !== 'pr' && a.k !== 'ci';
   const match = premise ? premiseCheck : proofPath;
   const paths = (b.lean || []).filter(isThm).map(ref => match(source, { k: b.k, lean: [ref] })).filter(Boolean);
-  const path = b.mainProof ? paths.find(p => p[0] === b.mainProof)
+  const path = caller ? paths.find(p => p[0] === caller)
     : paths.sort((p, q) => p.length - q.length)[0];
   if (!path) return { kind: premise ? 'premise' : 'missing' };
   return { kind: premise ? 'premise' : 'proof', path, callers: paths.map(p => p[0]) };
