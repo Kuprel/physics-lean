@@ -143,9 +143,9 @@ SCOPE  The proof starts with QubitFromModel.Model and QuantumTheory.Inputs.
   the register assumptions. Chart compatibility across pairs, operational
   extension and restriction, and classical processing are explicit.
   See sections 2 and 3 for questions about weakening the inputs.
-  The project audit counts 4,212 theorems with declaration locations.
-  The map and essay index 4,202 explicit theorem and lemma declarations
-  in 150 modules. There are no project axioms and no dependencies beyond
+  The project audit counts 4,326 theorems with declaration locations.
+  The map and essay index 4,315 explicit theorem and lemma declarations
+  in 159 modules. There are no project axioms and no dependencies beyond
   propext, Classical.choice and Quot.sound.
 
 AFTER THE MAIN SEQUENCE
@@ -745,8 +745,8 @@ For g-two, see the QEDMagnetic item in
 
 MACHINE-CHECK EVERY CONNECTION
 
-DONE  The map index finds 145 proof arrows and no missing links
-  between checked results. Of 282 arrows, 69 are premises, 5 are
+DONE  The map index finds 151 proof arrows and no missing links
+  between checked results. Of 288 arrows, 69 are premises, 5 are
   argued in words, 22 cite results and 41 lead to open questions.
 OPEN  Review the 16 premise links without a matching top-level hypothesis.
   The register conditions are bundled inside structures. In particular

@@ -21,10 +21,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'wave-equation', k: 'pr', c: 7.3, r: 16, l: 'A slow particle:|Schrödinger’s|wave equation', n: 'Slow particle', t: 'A slow particle obeys Schrödinger’s wave equation', s: 'Step 8',
       src: ["schrodinger1926", "zee2010#Chapter III.5"],
-      x: R`Take a wave of the free field with wave number \(k\) and remove the steady phase of its rest energy \(m\). What is left has frequency \(\sqrt{m^2+k^2}-m\). Lean proves that this differs from \(k^2/2m\) by at most \(k^4/8m^3\), and that a plane wave obeys the equation below exactly when its frequency is \(k^2/2m\). So the wave of a slow quantum obeys Schrödinger's wave equation up to that small error. A finite sum of such waves has a residual at most the sum of the single-wave errors, each weighted by the size of its amplitude. Lean also checks that if finitely many plane-wave packets obey the equation below exactly, the \(H\) of the Schrödinger box must be the energies \(k^2/2m\). So for a slow free particle, up to that small error, the wave equation fixes the \(H\) that the Schrödinger box leaves open.`,
-      eq: R`i\,\partial_t\psi=-\frac{1}{2m}\,\nabla^{2}\psi`,
-      g: R`Checked for a finite sum of plane waves in one dimension of space, with \(\hbar=c=1\). The error of the sum is at most the sum of the single-wave errors, each weighted by the size of its amplitude.`,
-      lean: ['Links:wave_equation_fixes_free_hamiltonian', 'QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger', 'Connections:slow_limit_from_field'],
+      x: R`A free particle of momentum \(p\) has energy \(\sqrt{m^2+|p|^2}\). Remove the steady rotation due to the rest energy \(m\). The remaining frequency differs from \(|p|^2/(2m)\) by at most \(|p|^4/(8m^3)\). Lean takes all three spatial derivatives and proves that a plane wave obeys the equation below exactly when its frequency is \(|p|^2/(2m)\). The same equation holds for a continuous superposition of these waves. For waves with the exact relativistic frequency, after removing the rest phase, the error in the equation is bounded by the integral of the single-wave errors weighted by the absolute amplitude.`,
+      eq: R`i\,\partial_t\psi=-\frac{1}{2m}\,\nabla^{2}\psi,\qquad H(p)=\frac{|p|^2}{2m}`,
+      g: R`Three spatial dimensions, \(m>0\) and \(\hbar=c=1\). For the exact free equation the amplitude and its product with \(|p|^2\) must be absolutely integrable. The uniform error estimate also requires a finite fourth absolute moment. It bounds the residual of the differential equation at each place and time.`,
+      lean: ['Links:wave_equation_fixes_free_hamiltonian', 'QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger', 'Connections:slow_limit_from_field', 'Schrodinger3:plane_on_shell', 'Schrodinger3:plane_free', 'Schrodinger3:dispersion', 'Schrodinger3:remove_rest', 'Schrodinger3:slow_plane', 'WavePackets:operator', 'WavePackets:free_equation', 'WavePackets:continuous_packet', 'WavePackets:relativistic', 'WavePackets:finite_packet'],
       d: ['free-field', 'schrodinger'] },
 
     { id: 'exchange-force', k: 'pr', c: 4.5, r: 16, l: 'Forces come from|exchanged quanta', n: 'Force carriers', t: 'Forces come from exchanged quanta', s: 'Step 9',
@@ -65,6 +65,22 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       g: R`That the exchange of one photon, sign included, gives the energy between two charges is the rule of the lowest order. It is taken as given. Lean checks that the sign is that of the shared field energy. The current of a charge at rest is the Dirac current of a spinor at rest, scaled to one particle and multiplied by the charge. That the force is minus the slope of the energy is the usual reading of a potential. The step from wave number to distance is proved against smooth test functions, because the integral does not converge on its own.`,
       lean: ['QEDScattering:wave_energy_nonneg', 'QEDScattering:static_exchange_field_energy', 'QEDScattering:static_exchange_sign', 'QEDScattering:restCurrent_eq_chargeCurrent', 'QEDScattering:chargeCurrent_time', 'QEDScattering:static_exchange', 'QEDScattering:rest_exchange', 'QEDCoulomb:fourier_inverse_square', 'QEDCoulomb:coulomb_from_exchange', 'QEDCoulomb:poisson_point_source', 'QEDCoulomb:coulomb_force', 'QEDCoulomb:force_sign'],
       d: ['qed', 'given-vertex'] },
+
+    { id: 'hydrogen', k: 'pr', c: 4.35, r: 20, l: 'Hydrogen’s|energy levels', n: 'Hydrogen', t: 'Which energies can bind an electron to a proton?', s: 'Steps 8 and 9',
+      src: ["sakurai2020", "coulomb1785"],
+      x: R`For opposite charges, the static photon exchange gives the attractive energy \(-\gamma/r\). Add it to the slow particle’s kinetic energy. Separate the wave into a harmonic polynomial of degree \(\ell\) and a radial factor. Write a negative energy as \(-\kappa^2/(2m)\) and factor out \(e^{-\kappa r}\). Each differentiation of the remaining radial equation increases a coefficient by \(2\kappa\). Lean proves that finite probability forces that coefficient to reach zero after some number \(j\) of steps. This gives \(m\gamma/\kappa=\ell+j+1=n\). A polynomial solution exists for every such \(j\). The second level binds the electron one quarter as strongly as the first.`,
+      eq: R`E_n=-\frac{m\gamma^2}{2n^2},\qquad \gamma=\frac{q^2}{4\pi\varepsilon_0},\qquad n=1,2,\ldots`,
+      g: R`One nonrelativistic electron in the static field of a fixed point charge. Units are \(\hbar=c=1\). The classification covers regular separated solutions with finite squared norm. Lean checks the three-dimensional equation away from the nucleus and finite probability mass over all space.`,
+      lean: ['HydrogenSpace:exchange', 'HydrogenSpace:separated', 'Hydrogen:packet_hamiltonian', 'RadialGrowth:terminate', 'HydrogenRadial:energy_iff', 'HydrogenRadial:shell_iff', 'HydrogenRadial:proportional', 'Hydrogen:spectrum', 'Hydrogen:available', 'Hydrogen:coulomb_equation', 'Hydrogen:finite_mass', 'AngularData:angular_dimension', 'SolidHarmonics:solid', 'Hydrogen:card_orbitals', 'Hydrogen:independent', 'Hydrogen:span_regular', 'Hydrogen:shell_dimension'],
+      d: ['wave-equation', 'coulomb'] },
+
+    { id: 'electron-shells', k: 'pr', c: 4.35, r: 21, l: 'How many|electrons fit|in a shell?', n: 'Shells', t: 'How many electrons fit in a shell?', s: 'Steps 7 to 9',
+      src: ["pauli1925", "sakurai2020"],
+      x: R`In shell \(n\), the angular degree \(\ell\) runs from zero to \(n-1\). For each degree there is one radial shape and \(2\ell+1\) independent angular patterns. That makes \(n^2\) spatial orbitals. Each has two spin projections. If two electrons have the same orbital and spin, exchanging them leaves their labels unchanged but reverses the sign of the amplitude. It must be zero. Conversely, a determinant gives a nonzero state even when every spin-orbital is filled. The first four capacities are 2, 8, 18 and 32.`,
+      eq: R`2\sum_{\ell=0}^{n-1}(2\ell+1)=2n^2`,
+      g: R`Independent electrons with spin one half, using the regular hydrogen orbitals. The spin-statistics argument uses the same exchange sign for the field and for the particle labels. The count gives the capacity of a shell. Filling order in a many-electron atom also depends on interactions.`,
+      lean: ['ElectronShells:projections', 'ElectronShells:independent', 'ElectronShells:dimension', 'ElectronShells:per_orbital', 'ElectronShells:orbital_capacity', 'ElectronShells:attainable', 'ElectronShells:shell_capacity', 'ElectronShells:capacity_from_spin', 'ElectronShells:first_shells'],
+      d: ['hydrogen', 'half-steps', 'exclusion', 'spin-statistics'] },
 
     { id: 'g-two', k: 'ci', c: 4.5, r: 18, l: 'The electron’s|magnet: g = 2', n: 'g = 2', t: 'The electron’s magnet: g = 2', s: 'Step 9',
       src: ["dirac1928", "schwinger1948", "foley1948"],
@@ -321,10 +337,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
-  { id: 'count', name: 'consecutive_faces_insufficient', say: 'Consecutive faces used in the count cannot supply the two special bit conditions.' },
-  { id: 'many-bits', name: 'common_axes', say: 'Swapping one member of a Bell pair with a spectator fixes the relative orientations of overlapping pairs.' },
-  { id: 'given-products', name: 'conditioning_iff', say: 'When Bob’s tests recognize every allowed state, nonnegative joint probabilities give valid conditional states.' },
-  { id: 'given-products', name: 'separation_insufficient', say: 'Noisy tests can distinguish states yet miss an invalid conditional preparation.' },
-  { id: 'given-products', name: 'products_of_labs', say: 'Finite mixtures suffice to prepare each product, with no assumption about limits of joint states.' },
-  { id: 'many-bits', name: 'independent_faces', say: 'Allowing transpose at just one size separates extension from restriction of changes.' }
+  { id: 'electron-shells', name: 'shell_capacity', say: 'Exclusion permits every occupancy up to two electrons per spatial orbital, or 2n² in a shell.' },
+  { id: 'hydrogen', name: 'shell_dimension', say: 'The regular hydrogen modes in shell n span exactly n² independent spatial states.' },
+  { id: 'hydrogen', name: 'spectrum', say: 'The negative energies of regular Coulomb channels fall in the ratio 1, 1/4, 1/9 and so on.' },
+  { id: 'wave-equation', name: 'relativistic', say: 'The fourth momentum moment of the absolute amplitude bounds the error in the free wave equation.' },
+  { id: 'wave-equation', name: 'continuous_packet', say: 'Continuous momentum packets solve the free Schrödinger equation in three spatial dimensions.' }
 ];
