@@ -31,6 +31,45 @@ box becomes checked when Lean proves the stated claim with its actual
 hypotheses. For an assumed box, first try to derive it from the axioms.
 If a separate input is needed, state it explicitly and record why.
 
+### Work in progress and plans
+
+If a job below stops, restart it from its plan. Finished milestones are
+kept in `lean/drafts/`, which Lean does not build. To install one, move it
+into `lean/FromAxioms`, register it in `FromAxioms.lean` and
+`tools/mksources.py`, and follow [Verification and handoff](#verification-and-handoff).
+
+- [ ] **Pair step of `quantum-theory`** (Masanes and Müller 2011). Plan:
+  [lean/drafts/pairs/PLAN.md](lean/drafts/pairs/PLAN.md). Done and
+  reviewed: M1 `PairPauli` (Pauli coordinates and the trace rule) and M2
+  `PairLocal` (local turns and pure states). Left: M3 `PairLength` (their
+  Lemma 8 and Theorem 5, with their Lemma 7 as the named hypothesis
+  `SwapAndCnot`) and M4 `PairStates` (the states are the 4×4 density
+  matrices, and the trace rule holds for all of them).
+- [ ] **`given-linear` by Zeeman's theorem.** Plan:
+  [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
+  Done and reviewed: M1 `CausalCone` (light cones, light rays and their
+  shadows). Left: M2 `CausalAffine` (a bijection that keeps the causal order
+  both ways is affine), M3 `CausalLorentz` (Zeeman's theorem, with the
+  stretch fixed by clock reciprocity), M4 `Causality` (S1 and S2 for frame
+  changes in 3+1 dimensions, any `c`) and the optional M5 `CausalFrames`.
+- [ ] **Two connections.** `gibbs>boson-mode`: route the two limits of
+  `Thermal` (`modeWeight_eq_gibbs_limit`, `modeMean_eq_gibbs_limit`) through
+  a lemma built on `Thermal.gibbs_from_bath`, so the checker finds the path.
+  `polarization-shift>weak-einstein` cannot be proved as drawn
+  (`FieldLinks.polarization_shift_fixes_no_equation`). Remove that arrow,
+  name the input `FixesExchange` (the equation fixes the exchange between
+  two sources) in `given-two-derivatives`, and derive the gauge condition
+  from it (`only_einstein_of_fixes_exchange`). Then check every premise and
+  context arrow against the hypotheses of the theorems it feeds.
+- [ ] **Plans to write next,** by reading only, into `lean/drafts/plans/`:
+  the main sequence after the pair step (the chart from the bit of Step 3
+  into the pair model; their Lemma 7 and the reversible group `PU(4)`;
+  many bits and any number of levels); `given-vertex` (tree rules from a
+  named interaction through the Dyson series and Wick's theorem); `einstein`
+  (Lovelock's theorem with `Curvature`, or Deser's self-coupling); and the
+  scope of `given-turns` (whether the uses need the full classification,
+  with `G₂` and `Spin(7)`, or a weaker statement with a short proof).
+
 ### From the state set to the qubit
 
 - [ ] `quantum-theory`, the pair step: from the qubit to two qubits. The
