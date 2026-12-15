@@ -121,6 +121,8 @@ DONE  ChartOrientation.common_axes proves that the relative signs of
   overlapping pairs come from one sign per site. It uses Bell preparation
   with a spectator, a physical swap in the chosen pair chart and a valid
   marginal after discard. Partial transpose fails on the Bell projector.
+  branch_iff_chart identifies this test with the original choice of
+  Pauli coordinates, including PairStates.mEquiv.
   independent_choices_fail gives inconsistent signs on three pairs without
   these links. compatibleCharts_of_overlap derives CompatibleCharts when
   the indicated pair operations act on normalized independent products.
@@ -141,9 +143,10 @@ SCOPE  The proof starts with QubitFromModel.Model and QuantumTheory.Inputs.
   the register assumptions. Chart compatibility across pairs, operational
   extension and restriction, and classical processing are explicit.
   See sections 2 and 3 for questions about weakening the inputs.
-  The project audit counts 4,138 written theorems and lemmas. There are
-  no project axioms and no dependencies beyond propext, Classical.choice
-  and Quot.sound.
+  The project audit counts 4,212 theorems with declaration locations.
+  The map and essay index 4,202 explicit theorem and lemma declarations
+  in 150 modules. There are no project axioms and no dependencies beyond
+  propext, Classical.choice and Quot.sound.
 
 AFTER THE MAIN SEQUENCE
 

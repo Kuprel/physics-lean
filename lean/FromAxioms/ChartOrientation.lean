@@ -27,6 +27,57 @@ theorem compose (s t : Bool) (A : Mat) :
 
 theorem mirror_product (A B : Q) : mirror (A ⊗ₖ B) = A ⊗ₖ Bᵀ := rfl
 
+open ThreeDimensions TwoBits
+
+theorem expect_mirror (A : Mat) (X Y : Q) :
+    expect (mirror A) X Y = expect A X Yᵀ := by
+  simp only [expect,trace,diag_apply,mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two,
+    mirror,of_apply,kronecker_apply,transpose_apply]
+  ac_rfl
+
+theorem reflected_row (A : Mat) (X : Q) :
+    (fun i => (expect (mirror A) X (ThreeDimensions.pauli i)).re) =
+    aboutPole !![1,0;0,-1] *ᵥ (fun i => (expect A X (ThreeDimensions.pauli i)).re) := by
+  have hx : Qubit.σxᵀ = Qubit.σx := by ext i j; fin_cases i <;> fin_cases j <;> rfl
+  have hz : Qubit.σzᵀ = Qubit.σz := by ext i j; fin_cases i <;> fin_cases j <;> rfl
+  have hy : Qubit.σyᵀ = -Qubit.σy := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Qubit.σy]
+  have hneg (Y : Q) : expect A X (-Y) = -expect A X Y := by
+    have hk : X ⊗ₖ (-Y) = -(X ⊗ₖ Y) := by ext i j; simp
+    rw [expect,hk,Matrix.mul_neg,trace_neg]; rfl
+  funext j
+  simp only [expect_mirror,mulVec,dotProduct,Fintype.sum_sum_type,Fin.sum_univ_two]
+  rcases j with u|j
+  · cases u; simp [aboutPole,pauli_pole,hz,pauli_zero,pauli_one]
+  · fin_cases j <;>
+      simp [aboutPole,pauli_zero,pauli_one,hx,hy,hneg]
+
+/-- The matrix mirror is exactly the reflection used in the two branches
+of the original Pauli-table reconstruction. -/
+theorem bloch_mirror (A : Mat) :
+    blochPair (mirror A) = PairStates.mEquiv (blochPair A) := by
+  change _ = Turns.localPair 1 (aboutPole !![1,0;0,-1]) (blochPair A)
+  simp only [Turns.localPair,LinearMap.coe_mk,AddHom.coe_mk,one_mulVec,one_mul]
+  refine Prod.ext ?_ (Prod.ext (reflected_row A 1) ?_)
+  · funext i
+    simp [blochPair,blochLeft,expect_mirror]
+  · ext i j
+    simpa only [blochPair,blochCorr,mul_apply,transpose_apply,mulVec,dotProduct,mul_comm]
+      using congrFun (reflected_row A (ThreeDimensions.pauli i)) j
+
+theorem branch_iff_chart (s : Bool) {A : Mat} (ha : A.IsHermitian) (ht : A.trace = 1) :
+    A ∈ branch s ↔ (if s then PairStates.mEquiv (blochPair A) else blochPair A) ∈ qubitPairs := by
+  have hm : (mirror A).IsHermitian := by
+    ext i j
+    exact congrArg (fun B : Mat => B (i.1,j.2) (j.1,i.2)) ha.eq
+  have ht' : (mirror A).trace = 1 := ht
+  cases s
+  · change A.PosSemidef ∧ A.trace = 1 ↔ blochPair A ∈ qubitPairs
+    rw [PairPauli.mem_qubitPairs_iff ha ht,and_iff_left ht]
+  · change (mirror A).PosSemidef ∧ (mirror A).trace = 1 ↔
+      PairStates.mEquiv (blochPair A) ∈ qubitPairs
+    rw [← bloch_mirror,PairPauli.mem_qubitPairs_iff hm ht',and_iff_left ht']
+
 def v : Index → ℂ := fun i => if i.1 = i.2 then 1 else 0
 def w : Index → ℂ := fun i => if i.1 = i.2 then 0 else if i.1 = 0 then 1 else -1
 def bell : Mat := (1/2 : ℝ) • ketbra v v

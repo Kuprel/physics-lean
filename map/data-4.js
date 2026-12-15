@@ -321,11 +321,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
-  { id: 'given-turns', name: 'higher_sphere_classification', say: 'In odd ambient dimensions from five up, only dimension seven allows a proper closed connected transitive rotation group.' },
-  { id: 'given-weights', name: 'weight_reduction', say: 'Commuting rotations give a fixed pole and a plane for each pair of opposite weights.' },
-  { id: 'given-weights', name: 'recover', say: 'The six operators of the hexagon determine the real group up to an orthogonal change of coordinates.' },
-  { id: 'pole-turns', name: 'turns_from_transitivity', say: 'The classification gives the rotations that can fix a pole.' },
-  { id: 'link-needs-three', name: 'shared_bit_bound', say: 'Even the exceptional pole rotations require more correlations than a seven-dimensional shared bit allows.' },
-  { id: 'three', name: 'bit_dimension', say: 'The counted model gives a three-dimensional bit without an extra sphere hypothesis.' },
-  { id: 'two-qubits', name: 'pair_states', say: 'The pair theorem uses the proved rotation bound and retains the face extension and reachability assumptions.' }
+  { id: 'count', name: 'consecutive_faces_insufficient', say: 'Consecutive faces used in the count cannot supply the two special bit conditions.' },
+  { id: 'many-bits', name: 'common_axes', say: 'Swapping one member of a Bell pair with a spectator fixes the relative orientations of overlapping pairs.' },
+  { id: 'given-products', name: 'conditioning_iff', say: 'When Bob’s tests recognize every allowed state, nonnegative joint probabilities give valid conditional states.' },
+  { id: 'given-products', name: 'separation_insufficient', say: 'Noisy tests can distinguish states yet miss an invalid conditional preparation.' },
+  { id: 'given-products', name: 'products_of_labs', say: 'Finite mixtures suffice to prepare each product, with no assumption about limits of joint states.' },
+  { id: 'many-bits', name: 'independent_faces', say: 'Allowing transpose at just one size separates extension from restriction of changes.' }
 ];
