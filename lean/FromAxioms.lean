@@ -289,6 +289,9 @@ import FromAxioms.WeakExamples
 import FromAxioms.WeakGravity
 import FromAxioms.CurvatureBranch
 import FromAxioms.GravitonMomentum
+import FromAxioms.CurvatureTranslations
+import FromAxioms.CurvaturePackets
+import FromAxioms.PhysicalSpinTwo
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -742,6 +745,7 @@ Each file follows one step of the page.
 | 9 | `WeakProfile`, `WeakExamples` | a nonreciprocal model with a massive correction and a fourth-order counterexample to symmetry alone |
 | 9 | `WeakGravity` | relate the full response to observable free waves and derive the Einstein approximation under spectrum coverage and stability |
 | 9 | `CurvatureBranch`, `GravitonMomentum` | scalar curvature polarizations and momentum support of the helicity ±2 translation representations |
+| 9 | `CurvatureTranslations`, `CurvaturePackets`, `PhysicalSpinTwo` | weak-field spectrum coverage from translation coefficients and elimination of the scalar channel by the energy bound |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
