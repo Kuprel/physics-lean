@@ -148,6 +148,8 @@ ORDER = [
     ('LightMeasure', '7 · LightMeasure', 'FromAxioms/LightMeasure.lean'),
     ('BorelFrames', '7 · BorelFrames', 'FromAxioms/BorelFrames.lean'),
     ('ShellMeasure', '7 · ShellMeasure', 'FromAxioms/ShellMeasure.lean'),
+    ('WaveHilbert', '7 · WaveHilbert', 'FromAxioms/WaveHilbert.lean'),
+    ('ParticleHilbert', '7 · ParticleHilbert', 'FromAxioms/ParticleHilbert.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
