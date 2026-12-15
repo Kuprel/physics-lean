@@ -10,6 +10,72 @@ free-field
   Construct the continuum limit of the lattice field as a smeared operator.
   Control the commutator and the vacuum correlations.
 
+fock
+  Construct symmetric and antisymmetric Fock spaces over a separable
+  one-particle Hilbert space. Identify the finite-mode occupation basis with
+  the normalized polynomial and exterior-algebra states.
+
+fock
+  On the finite-particle domain prove the creation and annihilation adjoint
+  relations and the particle-number norm estimates. Show why fermionic
+  creation is bounded and bosonic creation on a nonzero mode is unbounded.
+
+fock
+  Lift a one-particle unitary group to every particle number. Identify its
+  generator as the closure of the sum of single-particle energies on a
+  common core, including the vacuum sector.
+
+free-field
+  For positive stiffness prove that the finite occupation vectors are a core
+  for the lattice Hamiltonian. Prove compactness of its resolvent and
+  completeness of its eigenvectors, with the exact level multiplicities.
+
+free-field
+  Derive the vacuum covariance matrices of lattice positions and momenta
+  from the stiffness matrix. Compute the characteristic function of a real
+  linear combination and prove Wick factorization of all vacuum moments.
+
+exchange-force
+  Implement the static source displacement by a unitary on completed lattice
+  Fock space. Prove the shift of the Hamiltonian on its domain and identify
+  the displaced ground state, its overlap with the vacuum and its energy.
+
+lattice-dispersion
+  Prove convergence of wave packet evolution as the grid spacing tends to
+  zero at fixed periodic volume. Bound the error on a specified momentum
+  band and separate the sampling error from the dispersion error.
+
+free-field
+  Take the infinite-volume limit of a massive periodic scalar field on
+  Schwartz test functions. Prove independence of the chosen boxes and
+  identify the limiting vacuum two-point distribution and its Fourier
+  support.
+
+free-field
+  Construct the Pauli–Jordan distribution from the retarded and advanced
+  Green functions. Prove causal support and the equal-time field and
+  momentum commutators, including their normalization.
+
+free-field
+  Treat the massless scalar limit in three spatial dimensions on test
+  functions. Isolate the periodic zero mode and determine which local
+  observables admit a limit when the mass regulator is removed.
+
+dirac
+  Build the free Dirac Hamiltonian on square-integrable spinors. Prove
+  essential self-adjointness on smooth compactly supported spinors, compute
+  its spectral projectors and identify the conserved positive norm.
+
+dirac
+  Derive the conserved spinor current and finite propagation speed for the
+  Dirac Cauchy problem. Prove Lorentz invariance of the current flux between
+  spacelike Cauchy surfaces for localized data.
+
+given-field
+  Construct the free Maxwell field on the two-helicity photon space. Prove
+  covariance and locality of its field strength, the Maxwell equations and
+  gauge independence of its coupling to a conserved test current.
+
 given-field
   Construct covariant free fields from particle and antiparticle modes.
   Establish their mass and charge relations, the spin sums under momentum
@@ -21,6 +87,46 @@ given-field
   Lorentz covariance and the spectrum condition. For an isolated stable mass
   with nonzero field overlap, identify the positive point mass in the
   spectral measure and the residue of the propagator pole.
+
+given-field
+  Reconstruct a vacuum Hilbert space, a common dense domain and local scalar
+  fields from tempered Wightman functions satisfying covariance, positivity,
+  locality, the spectrum condition and clustering. Prove uniqueness up to
+  unitary equivalence.
+
+given-field
+  Prove the Reeh–Schlieder theorem for a vacuum representation with the
+  spectrum condition. Derive separation for a bounded region from cyclicity
+  of its spacelike complement and locality.
+
+spin-statistics
+  Prove the CPT theorem for finite-component Wightman fields under the
+  analytic continuation and locality hypotheses. Derive equality of particle
+  and antiparticle masses and reversal of an additive internal charge.
+
+no-signal
+  Show that a unital operation with local Kraus operators fixes every
+  spacelike observable. Prove explicitly how conditioning on a selected
+  outcome can change the distant state without changing its unconditioned
+  statistics.
+
+interacting-fields
+  Derive the Euclidean reconstruction theorem for scalar Schwinger functions
+  satisfying reflection positivity and the required regularity and growth
+  bounds. Recover positive time evolution and the corresponding Minkowski
+  vacuum correlators.
+
+interacting-fields
+  Construct a non-Gaussian massive scalar field with a stable quartic
+  interaction in two spacetime dimensions at weak coupling. Remove the
+  cutoffs, verify the field axioms and exhibit a nonzero connected
+  four-point function.
+
+interacting-fields
+  Prove Haag’s theorem for scalar fields with the required vacuum,
+  covariance and equal-time unitary equivalence assumptions. Show what goes
+  wrong with a global interaction picture relative to a free field of fixed
+  mass.
 
 every-spin
   Prove spin-statistics for every finite spin and for interacting fields
@@ -37,10 +143,95 @@ interacting-fields
   limits for packets with disjoint velocity supports and extend them to
   isometries from the asymptotic Fock space.
 
+interacting-fields
+  Derive the LSZ reduction formula for stable massive scalar particles.
+  Recover the scattering amplitude from time-ordered correlation functions,
+  including the mass-shell limits and one residue factor per external leg.
+
+interacting-fields
+  For a scattering operator unitary on the specified channels, derive the
+  optical theorem with the correct phase-space measures. Verify its first
+  nontrivial order for massive scalar two-body scattering.
+
+interacting-fields
+  Derive the tree expansion of a time-ordered product by Wick contractions,
+  including fermionic permutation signs, symmetry factors and cancellation
+  of disconnected vacuum diagrams.
+
+given-vertex
+  Take the distributional boundary values of the free scalar, spinor and
+  gauge propagators. Match the time-ordering prescription, equal-time
+  contact terms and momentum-space inverses away from their poles.
+
+soft-factor
+  Derive the leading soft photon and graviton factors by isolating the
+  external-leg poles in tree amplitudes. Bound the remainder away from
+  collinear configurations and state the conditions on the hard momenta.
+
+no-spin-three
+  Derive the leading soft constraint for a massless integer-spin carrier in
+  a Lorentz-invariant scattering theory with factorizing poles. Prove the
+  obstruction to a nonzero long-range coupling of spin above two for generic
+  hard scattering.
+
+qed
+  Normalize relativistic states and derive invariant flux, phase space and
+  the differential cross section from scattering probabilities for narrow
+  incoming packets. Include the symmetry factor for identical final
+  particles.
+
+qed
+  Compute the unpolarized Compton differential cross section from both tree
+  diagrams. Prove the Klein–Nishina formula and its low-energy Thomson
+  limit.
+
+qed
+  Compute the tree cross sections for electron–positron annihilation to a
+  muon pair and for electron–electron scattering. Check the mass threshold
+  and the interference sign from exchange of identical final particles.
+
+coulomb
+  For two separated smooth charge densities shrink each support to its
+  center at fixed charge. Subtract the two self-energies and prove that
+  the remaining field energy and force converge to QEDCoulomb.potential
+  and QEDCoulomb.coulomb_force independently of the profiles.
+
 given-vertex
   Derive the tree amplitude for a specified interaction from the Dyson
   expansion. Obtain the vertex from the covariant derivative, the propagator
   from the free wave operator and the exchange sign.
+
+qed
+  Renormalize the one-loop electron self-energy and vacuum polarization with
+  an explicit regulator. Prove transversality of the latter and derive the
+  mass, field and charge counterterms in a fixed scheme.
+
+alpha
+  Extract the QED beta function from the photon two-point function at one
+  loop. Derive the leading logarithmic running above a charged fermion
+  threshold and the low-energy decoupling limit in a physical subtraction
+  scheme.
+
+qed
+  Derive the on-shell electromagnetic form factors of a spin-half particle.
+  Relate F₁(0) to its charge and F₂(0) to its anomalous magnetic moment by
+  taking the weak magnetic field limit.
+
+qed
+  At the first radiative order combine virtual corrections and unresolved
+  real soft photons in a specified massive scattering process. Prove
+  cancellation of the infrared regulator and retain the detector energy
+  resolution.
+
+qed
+  Derive the Uehling correction to the static potential from a subtracted
+  dispersion relation. Control the large-distance decay for positive
+  electron mass.
+
+interacting-fields
+  Prove the forest subtraction formula for massive four-dimensional scalar
+  perturbation theory at nonexceptional momenta. Establish convergence at
+  each fixed order with overlapping ultraviolet subdivergences.
 
 qed
   Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
@@ -56,6 +247,152 @@ hydrogen
   form. Prove its negative-energy eigenspaces are exactly the spans of
   the regular modes in Hydrogen.span_regular, with multiplicity n² before
   adding spin.
+
+hydrogen
+  Separate center of mass and relative motion for a finite-mass nucleus and
+  one electron. Derive the reduced mass and predict the leading isotope
+  shift of the spectral lines.
+
+hydrogen
+  Prove that the essential spectrum of the attractive Coulomb Hamiltonian is
+  the nonnegative half-line. Construct the radial continuum spectral measure
+  and rule out positive bound states.
+
+hydrogen
+  In the subcritical Dirac–Coulomb problem specify the self-adjoint
+  realization, derive the discrete energies and obtain the fine-structure
+  splitting through order α⁴ with a remainder estimate.
+
+hydrogen
+  Calculate the leading logarithmic Lamb shift in the nonrelativistic
+  effective theory. Show how the arbitrary separation scale cancels between
+  high and low photon energies.
+
+hydrogen
+  Derive electric-dipole selection rules for bound hydrogen states from
+  rotations and parity. Calculate the leading spontaneous emission rate for
+  the 2p to 1s transition using transverse photon modes.
+
+electron-shells
+  Prove that the lowest energy of noninteracting electrons in a confining
+  potential is the sum of the lowest available spin-orbital energies.
+  Identify the ground-state degeneracy of a partly filled shell.
+
+electron-shells
+  Prove the fermionic kinetic energy bound in terms of the integral of the
+  density to power 5/3. Combine it with an electrostatic inequality to
+  obtain a lower bound linear in the number of particles for Coulomb matter
+  at bounded nuclear charge.
+
+electron-shells
+  Construct the Hartree–Fock energy of a Slater determinant. Derive the
+  direct and exchange terms and the variational equations with orthonormal
+  orbitals.
+
+CANONICAL QUANTUM MECHANICS
+
+uncertainty
+  On L² of Euclidean space prove that position and momentum on Schwartz
+  functions are essentially self-adjoint. Determine their maximal domains
+  and show that their exponentials implement phase shifts and translations.
+
+uncertainty
+  Prove Stone–von Neumann uniqueness for finitely many canonical pairs. At
+  fixed nonzero ℏ identify every regular irreducible representation of the
+  Weyl relations with the Schrödinger representation up to unitary
+  equivalence.
+
+measured-uncertainty
+  Characterize equality in the position–momentum uncertainty bound for
+  states of finite variance. Identify all normalized minimizers and derive
+  the covariance term for rotated and squeezed quadratures.
+
+schrodinger
+  Prove Stone’s theorem for strongly continuous unitary time evolution on a
+  complex Hilbert space. Identify the full differentiability domain with
+  that of the unique self-adjoint generator and establish the converse by
+  spectral calculus.
+
+schrodinger
+  Prove the unitary propagator, composition law and convergent time-ordered
+  expansion for a norm-continuous time-dependent bounded Hamiltonian. Bound
+  the truncation error in terms of its integrated norm.
+
+schrodinger
+  Prove the quantum adiabatic theorem for a smooth finite-dimensional
+  Hamiltonian with a uniformly isolated spectral band. Bound leakage with
+  the run time and compute the geometric phase of a spin in a rotating
+  field.
+
+wave-equation
+  For a smooth potential with bounded first and second derivatives establish
+  Ehrenfest’s equations on an invariant domain. Bound the difference between
+  the mean quantum force and the classical force using the position
+  variance.
+
+wave-equation
+  Derive the harmonic oscillator eigenbasis and propagator on L² of the
+  line. Prove completeness of the Hermite functions and the motion and
+  spreading of displaced Gaussian states.
+
+wave-equation
+  For a short-range potential with a stated decay rate, construct the
+  incoming and outgoing wave operators. Derive the first Born term and a
+  remainder bound for a specified small coupling and incident energy.
+
+gauge-principle
+  For a charged particle on a ring with magnetic flux, derive the
+  flux-dependent energy levels and persistent current. Prove invariance
+  under shifts by an integer flux quantum.
+
+RELATIVISTIC STATES AND SYMMETRIES
+
+given-linear
+  Derive the affine action of inertial frames from preservation of timelike
+  straight worldlines and an explicit calibration rule. Identify where
+  continuity and the dimension enter.
+
+spinor-frames
+  Lift continuous projective unitary actions of the connected Poincaré group
+  to unitary actions of its universal cover. Prove triviality of the
+  infinitesimal central extension in 3+1 dimensions and control the global
+  phase ambiguity.
+
+positive-energy-families
+  Construct the joint projection-valued spectral measure of the four
+  translation generators from strong continuity. Relate its support in the
+  future cone to nonnegative energy for every future timelike observer.
+
+particle-hilbert
+  Derive the Poincaré Lie algebra on a dense invariant space of smooth
+  vectors and prove the transformation law for the four generators. Identify
+  the quadratic mass Casimir on each irreducible family.
+
+particle-labels
+  Compute the Pauli–Lubanski invariant and its relation to spin on the
+  massive representations. On a helicity representation prove
+  proportionality of the Pauli–Lubanski vector to momentum.
+
+continuous-spin-labels
+  Compute the Pauli–Lubanski invariant on the continuous-spin representation
+  and relate its magnitude to the radius in the light little group. Prove
+  that the rotation weights form an unbounded helicity tower.
+
+massless
+  Extend the connected massless helicity representations by spatial parity.
+  Prove that a nonzero helicity requires the opposite helicity and construct
+  the parity operator on the paired space.
+
+particle
+  Prove the Galilean contraction on specified smooth massive wave packets
+  after removing the rest phase. Recover the mass central charge in the
+  boost–translation commutator.
+
+exchange
+  Compute the fundamental group of the configuration space of
+  indistinguishable particles in three spatial dimensions and in the plane.
+  Derive the one-dimensional exchange phases from permutation and braid
+  representations respectively.
 
 FORCES AND SPACETIME
 
