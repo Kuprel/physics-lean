@@ -1,5 +1,5 @@
 import FromAxioms.MeasureWard
-import FromAxioms.SpectralFields
+import FromAxioms.SpacetimeFields
 import FromAxioms.ActionCovariance
 
 /-!
@@ -8,7 +8,7 @@ import FromAxioms.ActionCovariance
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.MeasureWard FromAxioms.SpectralFields FromAxioms.ActionCovariance
+lake build FromAxioms.MeasureWard FromAxioms.SpacetimeFields FromAxioms.ActionCovariance
 lake env lean CheckCitedNodes.lean
 ```
 
@@ -16,10 +16,10 @@ The following are mathematical theorems with hypotheses. The first
 takes the mode spectrum and gauge invariance of the chiral measure as
 input. The second uses linear vacuum states, positive covariant spectra,
 local cyclicity, a common spacelike exchange law of unknown sign and a
-real test pair for an active component. The third is a classification
-of local polynomials for the minimal family and one doublet at the
-specified derivative and dimension bounds. The metric change and surface
-identities state which additional hypotheses are needed to use them.
+family of real spacelike tests for an active component. The third
+classifies local polynomials for the minimal family and one doublet
+at the stated derivative and dimension bounds. The metric change and
+surface identities state the additional hypotheses they require.
 
 Check the actual conclusions as well as the terms compiled by Lean.
 -/
@@ -43,11 +43,11 @@ example {ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [AddCommGroup F] [Module ℂ F] {n : ℕ} (φ : InteractingStatistics.Field ι F H n) (L : LinearTests φ)
     (ha : ∀ i, φ.adj (φ.adj i) = i)
     (hu : ∀ i, φ.up (φ.adj i) = φ.up i) (hd : ∀ i, φ.down (φ.adj i) = φ.down i)
-    (active : ∃ i v, φ.X i v ≠ 0 ∧ Nonempty (SpectralFields.Pair φ i))
+    (active : ∃ i v, φ.X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests φ i))
     (locality : ∃ z, localAt φ.X φ.sep z) (i j : ι) (f g : F) (sep : φ.sep f g) :
     (Even n → φ.X i f * φ.X j g = φ.X j g * φ.X i f) ∧
     (Odd n → φ.X i f * φ.X j g = -(φ.X j g * φ.X i f)) :=
-  every_pair φ L ha hu hd active locality i j f g sep
+  SpacetimeFields.general_spin_statistics φ L ha hu hd active locality i j f g sep
 
 end Statistics
 
@@ -87,6 +87,9 @@ run_cmd do
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
         ``SpacelikeSmearing.rapid, ``SpacelikeSmearing.interchange,
         ``SpectralBoost.complex_boost, ``SpacelikeBoundary.positive]),
+    ("general-spin-statistics", ``SpacetimeFields.general_spin_statistics,
+      #[``SpacetimeFields.narrow, ``SpacetimeFields.limit, ``SpectralFields.polarization,
+        ``InteractingStatistics.signal, ``SpacelikeBoundary.exchange]),
     ("leading-gravity-matter-action", ``ActionCovariance.leading_gravity_matter_action,
       #[``ActionCovariance.parity, ``ActionCovariance.alternating, ``ActionBasis.classification,
         ``ChiralMeasure.gauge_anomaly_cancellation, ``MatterVertices.pairs, ``ActionBasis.decompose]),
@@ -129,7 +132,8 @@ run_cmd do
     `FromAxioms.ChiralMeasure, `FromAxioms.MeasureWard,
     `FromAxioms.LorentzSpectrum, `FromAxioms.InteractingStatistics,
     `FromAxioms.SpacelikeSmearing, `FromAxioms.SpacelikeBoundary, `FromAxioms.SpectralFields,
-    `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions, `FromAxioms.InternalContractions,
+    `FromAxioms.SpacetimeFields, `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions,
+    `FromAxioms.InternalContractions,
     `FromAxioms.ActionBoundary, `FromAxioms.LeadingAction, `FromAxioms.ActionCovariance]
   let mut count := 0
   for mod in modules do
