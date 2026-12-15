@@ -513,7 +513,7 @@ ${zoom}
 <ul class="keylist">
 <li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
 <li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>
-<li>${line('4 3')}<span><b>Other link.</b> A citation or an open question.</span></li>
+<li>${line('4 3')}<span><b>Cited or open.</b> At least one end of this link is a cited result or an open question.</span></li>
 <li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}

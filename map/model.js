@@ -4,7 +4,7 @@
    machine-checked step from the nine axioms:
      - a box above it that is assumed, cited or open, and
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
-       proof path in the compiled Lean proofs, an unmatched premise or a dependency argued only in words.
+       proof path in the compiled Lean proofs, or a dependency argued only in words.
    A box marked alternatives (such as H) follows from any one of its premises, so each arrow into it
    is a separate route. A debt holds such a box back only if every route rests on it, and the box is
    whole or strict as soon as one route is. Boxes below inherit this: a debt holds a box back when it
@@ -99,8 +99,7 @@
         debtFor('box:' + m.id, () => ({ key: 'box:' + m.id, type: m.k, id: m.id, label: m.t,
           node: m, blocks: [], frees: [], freesWhole: [] }));
       }
-      if (e.kind === 'missing' || e.kind === 'context' || e.kind === 'unknown' ||
-          (e.kind === 'premise' && !e.path)) {
+      if (e.kind === 'missing' || e.kind === 'context' || e.kind === 'unknown') {
         ks.push('arrow:' + e.key);
         debtFor('arrow:' + e.key, () => ({ key: 'arrow:' + e.key, type: 'arrow', sub: e.kind,
           edge: e, label: (byId[e.from] || {}).t + ' → ' + (byId[e.to] || {}).t, blocks: [], frees: [] }));

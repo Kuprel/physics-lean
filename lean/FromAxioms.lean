@@ -77,6 +77,7 @@ import FromAxioms.Apart
 import FromAxioms.TestCones
 import FromAxioms.NoisyTests
 import FromAxioms.FiniteMixtures
+import FromAxioms.Postselection
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -140,6 +141,7 @@ import FromAxioms.ModelOperations
 import FromAxioms.LevelIdentification
 import FromAxioms.RegisterModel
 import FromAxioms.QuantumTheory
+import FromAxioms.QuantumLinks
 import FromAxioms.QuantumOperations
 import FromAxioms.QuantumFaces
 import FromAxioms.QuantumPairExample
@@ -175,6 +177,7 @@ Each file follows one step of the page.
 | 3 | `QuantumCone` | quantum theory meets every input of the count, with `r = 2` |
 | 3 | `Products` | independent preparations from a pure marginal and local changes |
 | 3 | `TestCones`, `NoisyTests`, `FiniteMixtures` | conditioning, its limits, and exact products from separate controls |
+| 3 | `Postselection` | conditional preparation from the frequencies of selected runs |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | three dimensions from A4, locality and the pole turns |
@@ -224,6 +227,7 @@ Each file follows one step of the page.
 | 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
 | 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
+| 4, 5 | `QuantumLinks` | controlled gates from A4 and classification of reversible state maps |
 | 4, 5 | `RegisterLocality` | independence of extension, restriction and the role of pair locality |
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
