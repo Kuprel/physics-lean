@@ -52,10 +52,6 @@ given-opposing-light-sheets
   entropy fluxes and match the focusing budgets. State the weak-gravity and
   shear assumptions.
 
-bekenstein-bound
-  Identify the integrated focusing budget with the isolated body's mass,
-  including stresses, flux through the sides and frame choice.
-
 black-hole-area-entropy
   Derive the Noether-charge entropy of a stationary bifurcate horizon from a
   generally covariant gravitational Lagrangian. Evaluate it for Einstein

@@ -164,6 +164,10 @@ import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.Bekenstein
+import FromAxioms.NullSlabFlux
+import FromAxioms.NullStress
+import FromAxioms.IsolatedSlab
+import FromAxioms.BekensteinMass
 import FromAxioms.AreaCapacity
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
@@ -713,6 +717,7 @@ Each file follows one step of the page.
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
