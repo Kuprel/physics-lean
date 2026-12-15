@@ -115,6 +115,9 @@ import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
 import FromAxioms.GroupFromGenerators
 import FromAxioms.ManyQubitGroup
+import FromAxioms.RegisterPair
+import FromAxioms.ManyBits
+import FromAxioms.StateEffects
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution

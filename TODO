@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  N4. Derive states, changes and effects for a finite register.
+NEXT  N5. Pass from a register to an arbitrary number of levels.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -81,9 +81,14 @@ DONE  N2. GroupFromGenerators.specialUnitary_subset uses a Hermitian
   basis and the inverse function theorem in any finite dimension.
 DONE  N3. ManyQubitGroup.unitary_of_two_qubit gives exact generation
   up to phase given all one- and two-site Pauli rotations. A quarter
-  turn adds a site to a shorter string. N4 and N6 must supply these gates.
-OPEN  N4 and N5. Derive the states, changes and effects of the register.
-  Use A3 to pass to any number of levels under the matrix hypotheses.
+  turn adds a site to a shorter string.
+DONE  N4. RegisterPair.pairSteps_of_local permutes arbitrary sites into
+  place. ManyBits.manyBits_states_eq needs a single product preparation
+  and its nonnegative odds, convex normalized Hermitian coordinates and
+  locality. manyBits_group_eq restricts changes to a four-outcome face
+  with D3. StateEffects.affine_effect and manyBits_effects give both
+  directions of the trace rule using classical outcome processing.
+OPEN  N5. Use A3 to pass to any number of levels under the matrix hypotheses.
 OPEN  N6a and N6b. Reconstruction. Construct compatible coordinates from
   the tables and check states, effects, reversible changes and probabilities
   under one embedding. Apply the finite result to that model.
