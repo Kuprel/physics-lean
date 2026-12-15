@@ -155,6 +155,8 @@ ORDER = [
     ('QuantumField', '8 · QuantumField', 'FromAxioms/QuantumField.lean'),
     ('Schrodinger3', '4, 8 · Schrodinger3', 'FromAxioms/Schrodinger3.lean'),
     ('WavePackets', '4, 8 · WavePackets', 'FromAxioms/WavePackets.lean'),
+    ('RadialGrowth', '8 · RadialGrowth', 'FromAxioms/RadialGrowth.lean'),
+    ('HydrogenRadial', '8 · HydrogenRadial', 'FromAxioms/HydrogenRadial.lean'),
     ('ModeCount', '8 · ModeCount', 'FromAxioms/ModeCount.lean'),
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),

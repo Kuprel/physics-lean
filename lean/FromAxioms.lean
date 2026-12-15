@@ -97,6 +97,8 @@ import FromAxioms.QEDMagnetic
 import FromAxioms.QuantumField
 import FromAxioms.Schrodinger3
 import FromAxioms.WavePackets
+import FromAxioms.RadialGrowth
+import FromAxioms.HydrogenRadial
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
@@ -264,6 +266,8 @@ Each file follows one step of the page.
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
 | 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
 | 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
+| 8 | `RadialGrowth` | growth and termination for the radial equation |
+| 8 | `HydrogenRadial` | regular Coulomb channels and their negative energies |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.

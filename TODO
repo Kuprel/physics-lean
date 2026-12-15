@@ -179,6 +179,13 @@ DONE  WavePackets.free_equation proves the three-dimensional free
   relativistic controls the residual of the rest-phase-removed packet
   by the fourth absolute moment divided by 8m³. finite_packet recovers
   finite sums by counting measure.
+DONE  HydrogenRadial.energy_iff gives every negative energy in a regular
+  Coulomb channel and excludes the others. For angular degree l, the
+  principal number is l+j+1 with j a natural number. RadialGrowth.terminate
+  excludes the growing branch using square integrability. The polynomial
+  solutions are constructed in the other direction. proportional gives
+  radial uniqueness up to scale. The radial factor is smooth at zero
+  after taking out the homogeneous harmonic polynomial.
 OPEN  Add the potential from QEDCoulomb.coulomb_from_exchange. Derive the
   hydrogen bound energies proportional to -1/n². Use spin and exclusion
   to count two electrons per spatial orbital and 2n² places in shell n.
