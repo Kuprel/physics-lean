@@ -222,9 +222,9 @@
         (r.debts.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('All gaps', r.debts.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
           : r.done ? (r.some.length
-            ? '<div>One route above it rests on nothing assumed, cited or open, with every arrow checked in Lean.</div>' +
+            ? '<div>One route has no gaps beyond the stated axioms and setting.</div>' +
               K.tipRow('Gaps on other routes', r.some.length)
-            : '<div>Rests on nothing assumed, cited or open, and every arrow above it is checked in Lean.</div>')
+            : '<div>No additional assumptions, citations or unproved steps on this route. The axioms and setting still apply.</div>')
           : K.tipRow('Gaps on some routes only', r.some.length));
     }
 
@@ -349,9 +349,9 @@
       const alt = split ? `; ${split} more have a gap on every route but none shared by all` : '';
       return head + rest + alt;
     },
-    lede: 'Each row is a result checked by machine; each column is something it still rests on that is not yet a ' +
-      'Lean-checked step from the axioms. Look for the few columns at the left of each group that nearly every row ' +
-      'shares, and for the shaded rows at the top of each part, which rest on nothing at all.',
+    lede: 'Each row shows a result checked in Lean. Columns show what it still needs beyond the axioms and the setting. ' +
+      'Shaded rows have a route with no such gaps. For quantum theory the setting includes keeping selected outcomes ' +
+      'and running a device beside an idle bit. Click a row to see its precise hypotheses.',
     how: 'A result rests on a gap when the gap lies on a path of arrows above it on the map. A box marked as ' +
       'having alternatives follows from any one of the boxes above it, so there a gap counts only when every ' +
       'route has it; a gap on some routes only is drawn as a pale cell. A gap is a box ' +

@@ -75,8 +75,10 @@ theorem moving_bodies_of_one_mass_are_one_particle {m : ℝ} (hm : 0 < m) {u v :
       P.momentum = ![Relativity.gam 1 w * m, Relativity.gam 1 w * m * w, 0, 0] := by
     intro w hw
     have hw' : w ∈ Set.Ioo (-1 : ℝ) 1 := abs_lt.mp hw
-    have hγ := Relativity.gam_sq one_pos hw'
-    have hE := Relativity.energy_momentum m w 1 (Relativity.gam 1 w) one_ne_zero hγ
+    have hv' : -w ∈ (Relativity.lorentz 1).Vel :=
+      abs_lt.mp (show |-w| < 1 by rwa [abs_neg])
+    obtain ⟨hp, he, hE, -⟩ := Relativity.lorentz_energy_momentum 1 one_pos m hv'
+    rw [he, hp, neg_neg] at hE
     have hpos : 0 < Relativity.gam 1 w * m := mul_pos (Relativity.gam_pos one_pos hw') hm
     refine ⟨⟨![Relativity.gam 1 w * m, Relativity.gam 1 w * m * w, 0, 0], ?_, hpos⟩, rfl⟩
     show -(Relativity.gam 1 w * m) ^ 2 + (Relativity.gam 1 w * m * w) ^ 2 + 0 ^ 2 + 0 ^ 2

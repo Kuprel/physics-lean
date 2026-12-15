@@ -22,16 +22,11 @@
       if (!n) return 'Which axioms each result uses, in Lean and on the map';
       return `${lean} of the ${n} results reach an axiom in Lean; ${map} more have one above them only on the map`;
     },
-    lede: 'Each row is a result checked by machine; each column is the setting or one of the nine axioms. ' +
-      'A filled dot means the Lean proof of the result reaches the axiom’s own Lean statement; a ring ' +
-      'means only the map draws the axiom above it. Look for the filled dots: they are the results whose Lean ' +
-      'proof starts from the axioms themselves. A ring marks a Lean proof that takes what it needs as ' +
-      'hypotheses instead.',
-    how: 'A dot: following the compiled Lean proofs of a box’s theorems through every theorem and ' +
-      'definition they use reaches the Lean statement of the axiom. A ring: the axiom is an ancestor of ' +
-      'the box along the map’s arrows, and no Lean path reaches it. The setting counts as reached through ' +
-      'its own Lean theorems. S2, S3 and S4 have no Lean statement yet, so those three columns can show ' +
-      'only rings. Totals count results, not dots.',
+    lede: 'Each column represents the setting or one of the nine axioms. A filled dot means the Lean declarations ' +
+      'listed for the result reach a declaration for that starting point. A ring means only the map shows the connection.',
+    how: 'The chart follows the theorems and definitions used by each result. A dot can come from any theorem in the row, ' +
+      'including a hypothesis in its statement. To see what a particular theorem assumes, open the result on the map. ' +
+      'For finite quantum theory, look for quantum_theory in Reconstruction.lean.',
     render(el, ctx) {
       const m = ctx.model, info = m.info;
       const cols = m.nodes.filter(n => n.k === 'setting').concat(m.axioms).map(n => {

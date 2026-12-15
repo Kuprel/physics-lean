@@ -8,13 +8,23 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
   stdio: ['ignore', 'pipe', 'ignore'] });
-/* The text of a file at a commit, or null where the commit does not have it. */
-function show(sha, file) {
-  if (!show.files || show.files.sha !== sha) {
-    show.files = new Set(git('ls-tree', '-r', '--name-only', sha).trim().split('\n'));
-    show.files.sha = sha;
+/* Reuse identical blobs across commits. In particular, a map-only edit
+   should not require a new git process for each file in the Lean library. */
+const blobs = new Map();
+function atCommit({ sha, date }) {
+  const files = new Map();
+  for (const entry of git('ls-tree', '-r', '-z', sha).split('\0')) {
+    const end = entry.indexOf('\t');
+    if (end < 0) continue;
+    files.set(entry.slice(end + 1), entry.slice(0, end).split(' ')[2]);
   }
-  return show.files.has(file) ? git('show', sha + ':' + file) : null;
+  const read = file => {
+    const id = files.get(file);
+    if (!id) return null;
+    if (!blobs.has(id)) blobs.set(id, git('cat-file', 'blob', id));
+    return blobs.get(id);
+  };
+  return point(date, sha.slice(0, 7), read, () => [...files.keys()]);
 }
 
 /* The map's boxes in a given version of the data files (null if they do not parse). */
@@ -57,9 +67,13 @@ function stripComments(text) {
   }
   return out;
 }
+const counts = new Map();
 function countTheorems(files) {
   let n = 0;
-  for (const text of files) for (const line of stripComments(text).split('\n')) if (DECL.test(line)) n++;
+  for (const text of files) {
+    if (!counts.has(text)) counts.set(text, stripComments(text).split('\n').filter(line => DECL.test(line)).length);
+    n += counts.get(text);
+  }
   return n;
 }
 /* A time in the same form as git's %cI, with the local offset, so every point of the history reads alike. */
@@ -101,8 +115,7 @@ function point(date, sha, read, list) {
 /* 1. history of main, oldest first, then the working tree */
 const commits = git('log', '--first-parent', '--reverse', '--format=%H %cI', 'HEAD').trim().split('\n')
   .map(l => { const [sha, date] = l.split(' '); return { sha, date }; });
-const history = commits.map(c => point(c.date, c.sha.slice(0, 7), f => show(c.sha, f),
-  () => git('ls-tree', '-r', '--name-only', c.sha).trim().split('\n')));
+const history = commits.map(atCommit);
 const tracked = git('ls-files').trim().split('\n');
 const untrackedLean = fs.readdirSync(path.join(ROOT, 'lean', 'FromAxioms'))
   .filter(f => f.endsWith('.lean')).map(f => 'lean/FromAxioms/' + f);

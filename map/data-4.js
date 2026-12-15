@@ -337,9 +337,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
-  { id: 'electron-shells', name: 'shell_capacity', say: 'Exclusion permits every occupancy up to two electrons per spatial orbital, or 2n² in a shell.' },
-  { id: 'hydrogen', name: 'shell_dimension', say: 'The regular hydrogen modes in shell n span exactly n² independent spatial states.' },
-  { id: 'hydrogen', name: 'spectrum', say: 'The negative energies of regular Coulomb channels fall in the ratio 1, 1/4, 1/9 and so on.' },
-  { id: 'wave-equation', name: 'relativistic', say: 'The fourth momentum moment of the absolute amplitude bounds the error in the free wave equation.' },
-  { id: 'wave-equation', name: 'continuous_packet', say: 'Continuous momentum packets solve the free Schrödinger equation in three spatial dimensions.' }
+  { id: 'quantum-theory', name: 'quantum_theory', say: 'A3 removes one outcome at a time to recover every positive finite number of levels.' },
+  { id: 'many-bits', name: 'registers', say: 'The same register coordinates give the states, reversible changes and measurement probabilities.' },
+  { id: 'given-registers', name: 'exact_group', say: 'One spare bit rules out transposition at every register size.' },
+  { id: 'given-products', name: 'products', say: 'Independent choices give exact product states even when limits of preparations are unavailable.' },
+  { id: 'given-conditioning', name: 'conditions', say: 'Keeping actual outcomes suffices to identify the conditional state.' }
 ];

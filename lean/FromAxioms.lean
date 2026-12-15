@@ -78,6 +78,10 @@ import FromAxioms.TestCones
 import FromAxioms.NoisyTests
 import FromAxioms.FiniteMixtures
 import FromAxioms.Postselection
+import FromAxioms.ProductSupport
+import FromAxioms.ProductLimits
+import FromAxioms.JointProducts
+import FromAxioms.Laboratory
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -147,6 +151,16 @@ import FromAxioms.QuantumFaces
 import FromAxioms.QuantumPairExample
 import FromAxioms.QuantumExample
 import FromAxioms.RegisterLocality
+import FromAxioms.ReversibleChoice
+import FromAxioms.StarGates
+import FromAxioms.LocalExperiments
+import FromAxioms.Spectator
+import FromAxioms.SiteAxes
+import FromAxioms.Readout
+import FromAxioms.OmitOutcome
+import FromAxioms.OperationalRegisters
+import FromAxioms.Reconstruction
+import FromAxioms.DeviceExample
 import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
@@ -178,6 +192,10 @@ Each file follows one step of the page.
 | 3 | `Products` | independent preparations from a pure marginal and local changes |
 | 3 | `TestCones`, `NoisyTests`, `FiniteMixtures` | conditioning, its limits, and exact products from separate controls |
 | 3 | `Postselection` | conditional preparation from the frequencies of selected runs |
+| 3 | `ProductSupport` | supporting functionals for possibly nonclosed preparation cones |
+| 3 | `ProductLimits` | limits at extreme marginals without assuming attainable limits |
+| 3 | `JointProducts` | exact products from separate choices and conditioning in both labs |
+| 3 | `Laboratory` | building the counted model from actual local tests and separate controls |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | three dimensions from A4, locality and the pole turns |
@@ -229,6 +247,16 @@ Each file follows one step of the page.
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
 | 4, 5 | `QuantumLinks` | controlled gates from A4 and classification of reversible state maps |
 | 4, 5 | `RegisterLocality` | independence of extension, restriction and the role of pair locality |
+| 4, 5 | `ReversibleChoice` | a counterexample with all pure paths and subspaces but an extra transpose |
+| 4, 5 | `StarGates` | gates on pairs sharing one site generate all pair gates |
+| 4, 5 | `LocalExperiments` | linear action on a register from tests on uncorrelated inputs |
+| 4, 5 | `Spectator` | a spare bit excludes transposition on every register |
+| 4, 5 | `SiteAxes` | one choice of bit axes for registers of every size |
+| 4, 5 | `Readout` | random post-processing from deterministic events and coins |
+| 4, 5 | `OmitOutcome` | one-outcome subspaces give the descent to every finite level count |
+| 4, 5 | `OperationalRegisters` | reconstruction of states, gates and tests from experiments on one shared site |
+| 4, 5 | `Reconstruction` | quantum theory from A1 to A5 and the operational setting |
+| 4, 5 | `DeviceExample` | independent operations on the original tables of the complex matrix family |
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
