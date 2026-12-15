@@ -28,11 +28,6 @@ given-light-sheet-record-crossing
   entropy current has no outward leakage. Account for any remaining boundary
   flux.
 
-free-lattice-field
-  Construct the Pauli–Jordan distribution from the retarded and advanced
-  Green functions. Prove causal support and the equal-time field and
-  momentum commutators, including their normalization.
-
 given-free-field-modes
   Extend the explicit charged massless scalar construction to covariant
   massive scalar and spinor fields. Derive particle and antiparticle masses,

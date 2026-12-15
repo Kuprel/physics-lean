@@ -186,6 +186,11 @@ import FromAxioms.VacuumNormalization
 import FromAxioms.TimeSmearing
 import FromAxioms.VacuumTest
 import FromAxioms.VacuumBoundary
+import FromAxioms.GreenImpulse
+import FromAxioms.GreenResponse
+import FromAxioms.PauliJordan
+import FromAxioms.CausalCommutator
+import FromAxioms.CauchyOperators
 import FromAxioms.ThermalImages
 import FromAxioms.ThermalDensity
 import FromAxioms.ThermalSpectrum
@@ -597,6 +602,7 @@ Each file follows one step of the page.
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
+| 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
 | 8 | `ThermalPacket`, `PacketLadder`, `KMSCount` | normalized continuum packets, adjoints on the polynomial domain and the accelerated vacuum count |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
