@@ -222,6 +222,11 @@ import FromAxioms.HardResponse
 import FromAxioms.InternalResponse
 import FromAxioms.SoftProcess
 import FromAxioms.ExternalFactorization
+import FromAxioms.CliffordLeg
+import FromAxioms.DiracLeg
+import FromAxioms.DiracHelicity
+import FromAxioms.DiracMetric
+import FromAxioms.DiracCollision
 import FromAxioms.GravitySign
 import FromAxioms.VariationalResponse
 import FromAxioms.FierzPauli
@@ -564,6 +569,8 @@ Each file follows one step of the page.
 | 9 | `SoftShell`, `RegularLeg` | recover the external current from the on-shell Ward identity and solve the singular equation at a nondegenerate mass shell |
 | 9 | `HardResponse`, `InternalResponse` | derive the regular internal term by implicit differentiation and exhibit the pole that an internal resonance can add |
 | 9 | `SoftProcess`, `ExternalFactorization` | derive each external residue, the finite subleading limit and the scattering criterion for any finite set of external state spaces |
+| 9 | `CliffordLeg`, `DiracLeg` | construct the projection and current from the Clifford relation and obtain the photon pole from Maxwell and Dirac equations |
+| 9 | `DiracHelicity`, `DiracMetric`, `DiracCollision` | derive helicity conditions and the metric insertion, then verify nonzero photon and graviton residues in a spinor collision |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
