@@ -514,6 +514,20 @@ import FromAxioms.HeavySector
 import FromAxioms.NeutralSpectrum
 import FromAxioms.CurvedDoublet
 import FromAxioms.EinsteinFrame
+import FromAxioms.LorentzSpectrum
+import FromAxioms.InteractingStatistics
+import FromAxioms.SpacelikeSmearing
+import FromAxioms.SpacelikeBoundary
+import FromAxioms.SpectralFields
+import FromAxioms.SpacetimeFields
+import FromAxioms.ChiralMeasure
+import FromAxioms.MeasureWard
+import FromAxioms.ActionBasis
+import FromAxioms.SpinorContractions
+import FromAxioms.InternalContractions
+import FromAxioms.ActionBoundary
+import FromAxioms.LeadingAction
+import FromAxioms.ActionCovariance
 
 /-!
 # From axioms
@@ -780,14 +794,17 @@ Each file follows one step of the page.
 | 9 | `CurvatureTranslations`, `CurvaturePackets`, `PhysicalSpinTwo` | weak-field spectrum coverage from translation coefficients and elimination of the scalar channel by the energy bound |
 | 9 | `WeakFieldPackets`, `MetricResponse` | long-wavelength coverage and regularity for the metric response derived by varying the independent connection |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
+| 8 | `LorentzSpectrum`, `InteractingStatistics`, `SpacelikeSmearing`, `SpacelikeBoundary`, `SpectralFields`, `SpacetimeFields` | the spin-statistics rule for interacting fields with spacelike tests of finite width |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
 | 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
+| 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
+| 11 | `ActionBasis`, `SpinorContractions`, `InternalContractions`, `ActionBoundary`, `LeadingAction`, `ActionCovariance` | classification of the leading local action for minimal fermion families and a single scalar doublet |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
