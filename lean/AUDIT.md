@@ -41,9 +41,9 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 ## Current map
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 236 boxes.
-These include 169 Lean results, 18 assumptions, three cited results, 36 open
-questions, nine axioms and the experimental setting. Of the 322 arrows, 249
-follow compiled proof terms and 73 match inputs to Lean statements. Open
+These include 170 Lean results, 17 assumptions, three cited results, 36 open
+questions, nine axioms and the experimental setting. Of the 324 arrows, 250
+follow compiled proof terms and 74 match inputs to Lean statements. Open
 questions have reading links separate from the proof graph.
 
 [CheckCitedLinks.lean](CheckCitedLinks.lean) follows all 13 paths involving
@@ -57,9 +57,19 @@ poles in a finite scattering process. [MixedEmission](FromAxioms/MixedEmission.l
 applies the calculation to scalar and Dirac particles. The assumptions on
 the hard process and the wave still apply.
 
-The [status page](https://kuprel.github.io/physics-lean/status/) lists 119 of
-169 Lean results with a route from the setting and axioms alone. Conditions
-in individual statements still apply. Each cited box has a separate row
+[SpinTwoSpectrum](FromAxioms/SpinTwoSpectrum.lean) derives reciprocity and a
+quadratic action for the conserved two-derivative response. Applying its
+energy argument requires a Lorentz-covariant spectrum that covers observable
+vacuum modes. [SpinTwoDynamics](FromAxioms/SpinTwoDynamics.lean) fixes the
+shear normalization. Spectrum coverage for the physical weak-field model
+remains in [TODO](../TODO).
+
+The [status page](https://kuprel.github.io/physics-lean/status/) uses green only when
+all dependency chains start at axioms or the experimental setting, the
+Lean evidence reaches at least one mapped axiom, and every link is checked.
+Any citation, assumption, open problem or unsupported starting point on
+any branch prevents green. Bibliographic references alone do not supply a
+premise. Conditions in individual statements still apply. Each cited box has a separate row
 and can be an input even when its incoming and outgoing links are checked.
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.

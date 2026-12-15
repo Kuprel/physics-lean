@@ -7,7 +7,6 @@
     'given-field': 'given-free-field-modes',
     'given-cast': 'given-particle-content',
     'given-two-derivatives': 'given-two-derivative-gravity',
-    'given-action': 'given-spin-two-reciprocity',
     'given-vector-equation': 'given-two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',
@@ -34,6 +33,7 @@
     'S3': 's3-stability',
     'S4': 's4-gravity',
     // Lean results
+    'given-spin-two-reciprocity': 'spin-two-reciprocity',
     'given-external-leg-factorization': 'external-leg-factorization',
     'complex-only': 'complex-state-count',
     'count': 'bit-dimension-count',

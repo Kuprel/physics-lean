@@ -170,15 +170,11 @@
         `${v.top.blocks} of the ${v.n} results rest on it. Yet ${v.none} of the ${v.rows.length} gaps would bring no result down to the axioms by themselves, ` +
         `because most results rest on several gaps at once. It is the combination that matters.`;
     },
-    how: 'For each result, the model collects the gaps above it on the map: the boxes that are assumed, cited or open, ' +
-      'and the arrows that Lean does not check (two checked boxes with no Lean proof path between them yet, or a step argued only in words). ' +
-      'A box marked as having alternatives follows from any one of the boxes above it, so it needs only one route to be clear. ' +
-      'A gap’s bar counts the results that rest on it along every route. The blue part, for boxes only, counts the results whose box ' +
-      'on the map would fill if this gap alone were settled. The dot counts the results that would then rest on the axioms through ' +
-      'Lean-checked steps alone. Without alternatives both are results for which this is the only gap of its kind above them. ' +
-      'Below a box with alternatives a gap can also free a result that does not rest on it, when it is the last gap on one route, ' +
-      'so the blue part and the dot can reach past the bar. The dashed line marks all results. ' +
-      'Names link to the box on the map; an arrow links to the box it points to.',
+    how: 'Each bar counts the results that require this input on every route. ' +
+      'The blue section counts the boxes that would have no assumed, cited or open inputs left if this one were settled. ' +
+      'The dot counts the results that would then qualify as proved from the axioms. Every branch must be checked in Lean ' +
+      'and lead back to the axioms or the stated setting. The dashed line marks all results. ' +
+      'Select a name to open the box on the map. An arrow links to its destination.',
     render(el, ctx) {
       state.last = { el, ctx };
       let btn = ctx.controls && ctx.controls.querySelector('[data-unlock-all]');

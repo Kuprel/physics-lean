@@ -100,7 +100,8 @@
       { label: 'Open problems', rows: selected.filter(r => r.n.k === 'op') },
       { label: 'Other inputs', rows: selected.filter(r => !['pr', 'ci', 'op'].includes(r.n.k)) }
     ].filter(p => p.rows.length);
-    for (const p of parts) p.rows.sort((a, b) => b.done - a.done ||
+    const empty = r => !r.marks.length && !r.some.length;
+    for (const p of parts) p.rows.sort((a, b) => b.done - a.done || empty(b) - empty(a) ||
       a.marks.filter(visible).length - b.marks.filter(visible).length);
     /* Fit the whole matrix to the card and let the page handle vertical scrolling. */
     const W = ctx.width || 900, narrow = W < 640;
@@ -228,15 +229,18 @@
       left.append(t);
     });
 
-    /* Rows with nothing left to settle read as complete: a wash across the matrix, with a note on the first. */
+    // A zero in the input columns alone does not establish an axiom derivation.
+    function band(group, fill, label) {
+      if (!group.length) return;
+      const y0 = group[0].y, h = group.length * rowP;
+      right.append(K.svg('rect', { x: 0, y: y0 + 1, width: matW, height: h - 2, rx: 3, fill }));
+      right.append(K.svg('text', { x: 6, y: y0 + rowP / 2 + 4, class: 'ink',
+        text: K.clip(label, matW - 12, font) }));
+    }
     parts.forEach(p => {
-      const done = rows.filter(r => r.part === p && r.done);
-      if (!done.length) return;
-      const y0 = done[0].y, h = done.length * rowP;
-      right.append(K.svg('rect', { x: 0, y: y0 + 1, width: matW, height: h - 2, rx: 3, fill: 'var(--proved-wash)' }));
-      const note = 'Each of these results has a complete Lean route from the axioms and setting.';
-      if (!done[0].some.length) right.append(K.svg('text', { x: 6, y: y0 + rowP / 2 + 4, class: 'ink',
-        text: K.clip(note, matW - 12, font) }));
+      const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
+      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'Every dependency traces to the axioms and setting.');
+      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Lean proofs without a full derivation from the axioms.');
     });
 
     /* Cells. */
@@ -280,11 +284,12 @@
       return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
-          : r.done ? (r.some.length
-            ? '<div>One route has no gaps beyond the stated axioms and setting.</div>' +
-              K.tipRow('Columns on other routes', r.some.length)
-            : '<div>No separate gaps on this route. Check the theorem for conditions stated inside the box.</div>')
-          : K.tipRow('Some routes only', r.some.length));
+          : r.done ? '<div>Every dependency traces to the axioms and setting in Lean.</div>'
+          : r.some.length ? K.tipRow('Some routes only', r.some.length)
+          : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
+          : info[r.n.id].roots.length ? K.tipRow('Starting points without an axiom derivation',
+            info[r.n.id].roots.map(id => m.byId[id].n || m.byId[id].t).join(', '))
+          : '<div>The Lean index does not trace this result to a mapped axiom.</div>');
     }
 
     /* The footer counts all rows, including the separate cited and open groups. */
@@ -380,6 +385,7 @@
       columns: [
         { key: 'title', label: 'Map box', link: r => K.mapLink(r.id) },
         { key: 'part', label: 'Group' },
+        { key: 'proof', label: 'Proof status' },
         { key: 'n', label: 'Total', num: true },
         { key: 'boxes', label: 'Inputs', links: r => r.boxes },
         ...(groups.some(g => g.type === 'arrow') ? [{ key: 'links', label: 'Unproven links', links: r => r.links }] : []),
@@ -387,6 +393,7 @@
       ],
       rows: rows.map(r => ({
         id: r.n.id, title: r.n.t, part: r.part.label, n: r.marks.length,
+        proof: r.done ? 'From axioms' : r.n.k === 'pr' ? 'Conditional' : r.part.label,
         boxes: names(r.marks.filter(d => !d.edge)), links: names(r.marks.filter(d => d.edge)), some: names(r.some)
       }))
     };
@@ -395,7 +402,7 @@
   StatusPage.add({
     id: 'ledger', order: 10, short: 'What each result rests on',
     title({ model: m }) {
-      return m.counts.strict + ' of ' + m.results.length + ' Lean results have a complete route from the axioms and setting';
+      return m.counts.strict + ' of ' + m.results.length + ' Lean results trace fully to the axioms and setting';
     },
     lede({ model: m }) {
       const { proof = 0, premise = 0 } = m.counts.byKind;
@@ -408,7 +415,9 @@
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement. ' +
         '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
     },
-    how: 'Select a column heading to open it on the map. Solid cells are required on every route. ' +
+    how: 'Green requires at least one mapped axiom in the Lean proof and a checked chain back to the axioms or setting on every branch. ' +
+      'Even a single cited input rules out green. A zero means there are no required inputs in the visible columns. Blue rows still lack a full axiom derivation. ' +
+      'Select a column heading to open it on the map. Solid cells are required on every route. ' +
       'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. ' +
       'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +
       'and a matched premise can still be an assumption. Only Lean results count toward the proof total.',

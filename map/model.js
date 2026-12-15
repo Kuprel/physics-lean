@@ -5,10 +5,10 @@
      - a box above it that is assumed, cited or open, and
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
-   A box marked alternatives (such as H) follows from any one of its premises, so each arrow into it
-   is a separate route. A debt holds such a box back only if every route rests on it, and the box is
-   whole or strict as soon as one route is. Boxes below inherit this: a debt holds a box back when it
-   lies on every way of reaching the box from the axioms.
+   The ledger distinguishes required inputs from those used on only some routes.
+   Green is stricter. Every branch must lead back to axioms or the experimental
+   setting, with at least one axiom reached in Lean. An alternative route cannot
+   hide a citation, assumption, open problem or unchecked step.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
 (function (root) {
   'use strict';
@@ -136,19 +136,22 @@
       else { s = new Set(); routes.forEach(r => r.forEach(k => s.add(k))); }
       return (needMemo[id] = s);
     }
-    /* Whether a box is reached from the axioms once the debts that pass settled() are settled. */
-    function clearWith(settled) {
-      const memo = {};
-      const ok = id => {
-        if (id in memo) return memo[id];
-        memo[id] = false;
-        const routes = (up[id] || []).map(e => edgeDebts[e.key].every(settled) && ok(e.from));
-        return (memo[id] = !routes.length ? true : alt(id) ? routes.some(Boolean) : routes.every(Boolean));
-      };
-      return ok;
+    // Only actual dependencies enter the proof test. Bibliographic references
+    // and related reading do not supply premises.
+    function foundation(n, u) {
+      const roots = [], axioms = [];
+      for (const id of [n.id, ...u.boxes]) {
+        const kind = byId[id]?.k;
+        if (kind === 'ax') axioms.push(id);
+        else if (kind === 'pr' && !up[id]?.length) roots.push(id);
+      }
+      // A matched axiom premise is evidence even in a standalone graph.
+      // On the site the Lean index also checks transitive declaration use.
+      const reached = status.leanAxioms?.[n.id] || [];
+      const hasAxiom = axioms.some(id => reached.includes(id) ||
+        (up[n.id] || []).some(e => e.from === id && e.kind === 'premise'));
+      return { roots, hasAxiom };
     }
-    const isArrow = k => k.startsWith('arrow:');
-    const clearAll = clearWith(() => false), clearBoxes = clearWith(isArrow);
     const info = {};
     nodes.forEach(n => {
       const u = upstream(n.id);
@@ -157,32 +160,32 @@
       u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
       u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
       const need = needed(n.id);
+      const { roots, hasAxiom } = foundation(n, u);
+      const checked = [...u.arrows].every(e => e.kind === 'proof' || e.kind === 'premise');
+      const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
+      const anchored = hasAxiom && !roots.length;
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
         /* the debts that hold it back: those on every route above it */
         debts: above.filter(d => need.has(d.key)),
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
-        /* the map's filled box: some route above it rests on nothing assumed, cited or open */
-        whole: n.k === 'pr' && clearBoxes(n.id),
-        /* stricter: on that route every arrow is checked by Lean too */
-        strict: n.k === 'pr' && clearAll(n.id),
+        roots, hasAxiom, whole,
+        strict: whole && anchored && checked,
         _above: above
       };
     });
     const results = nodes.filter(n => n.k === 'pr');
-    /* blocks: the results that rest on a debt on every route. frees: the results that settling it
-       alone would bring down to the axioms through Lean-checked steps. freesWhole: the results whose
-       box settling it alone would fill on the map. Without alternatives above a result, frees and
-       freesWhole are the results for which it is the only debt, or the only box debt. */
+    // Required marks count only shared inputs. To turn a result green, settling
+    // a single input must clear every route, including the optional ones.
     results.forEach(n => {
       const i = info[n.id];
       i.debts.forEach(d => d.blocks.push(n.id));
-      i._above.forEach(d => {
-        if (!i.strict && clearWith(k => k === d.key)(n.id)) d.frees.push(n.id);
-        if (d.type !== 'arrow' && !i.whole && clearWith(k => k === d.key || isArrow(k))(n.id))
-          d.freesWhole.push(n.id);
-      });
+      const inputs = i._above.filter(d => d.type !== 'arrow');
+      if (inputs.length === 1) inputs[0].freesWhole.push(n.id);
+      if (i.hasAxiom && !i.roots.length && i._above.length === 1 &&
+          ![...i.arrowsAbove].some(e => extraLinks.has(e.key)))
+        i._above[0].frees.push(n.id);
     });
     nodes.forEach(n => { delete info[n.id]._above; });
     const typeRank = {}; DEBT_TYPES.forEach((t, i) => { typeRank[t.key] = i; });

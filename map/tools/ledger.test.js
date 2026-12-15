@@ -92,7 +92,7 @@ test('a checked use of a cited claim keeps its input column without an arrow gap
   assert.equal(rows[2].done, false);
 });
 
-test('an optional link stays optional downstream and does not double-count the citation', () => {
+test('even an optional citation rules out green on this box and its descendants', () => {
   const m = fixture({ ax: 'ax', x: 'pr', source: 'ci', y: 'pr', either: 'pr', z: 'pr', q: 'op' }, {
     'ax>x': { kind: 'premise', path: ['X', 'A'] },
     'source>y': { kind: 'cited' },
@@ -106,7 +106,7 @@ test('an optional link stays optional downstream and does not double-count the c
   assert.deepEqual(rows.get('y').marks.map(d => d.key), ['box:source', 'arrow:source>y']);
   for (const id of ['either', 'z']) {
     const row = rows.get(id);
-    assert.equal(row.done, true);
+    assert.equal(row.done, false);
     assert.deepEqual(row.marks, []);
     assert.deepEqual(row.some.map(d => d.key), ['box:source', 'arrow:source>y']);
   }
@@ -128,4 +128,56 @@ test('missing evidence, context and unmatched premises each retain a distinct co
   assert.deepEqual(r.marks.filter(d => !d.edge).map(d => d.id), ['b']);
   assert.deepEqual(Object.fromEntries(r.marks.filter(d => d.edge).map(d => [d.edge.from, d.sub])),
     { a: 'unmatched', c: 'missing', d: 'context', e: 'missing', f: 'unknown' });
+});
+
+test('green requires an axiom and complete evidence on every branch', () => {
+  const nodes = [
+    ['a', 'ax'], ['s', 'setting'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['settingOnly', 'pr'],
+    ['good', 'pr'], ['citation', 'ci'], ['given', 'as'], ['open', 'op'], ['optional', 'pr'],
+    ['bad', 'pr'], ['later', 'pr'], ['assumed', 'pr'], ['incomplete', 'pr'], ['unrelated', 'pr']
+  ].map(([id, k]) => ({id, k, t: id, alternatives: id === 'optional'}));
+  const links = {};
+  for (const [from, to] of [['a', 'axiomatic'], ['s', 'settingOnly'], ['s', 'good'], ['given', 'assumed'],
+    ['axiomatic', 'good'], ['good', 'optional'], ['citation', 'optional'], ['optional', 'later'],
+    ['good', 'bad'], ['leaf', 'bad'], ['good', 'assumed'], ['good', 'incomplete'], ['open', 'incomplete'],
+    ['good', 'unrelated']]) {
+    const kind = ['a', 's', 'given'].includes(from) ? 'premise' : 'proof';
+    links[from + '>' + to] = { kind, path: [to, from] };
+  }
+  const edges = Object.keys(links).map(key => {
+    const [from, to] = key.split('>');
+    return { from, to };
+  });
+  const leanAxioms = Object.fromEntries(nodes.map(n => [n.id, ['a']]));
+  leanAxioms.unrelated = [];
+  const m = build({ nodes, links, status: { leanAxioms }, layout: { compute: () => ({ edges }) } });
+  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'good']);
+  assert.deepEqual(m.info.bad.roots, ['leaf']);
+  assert.equal(m.info.optional.someRoutes[0].id, 'citation');
+  assert.equal(m.info.later.strict, false);
+});
+
+test('all green map results have checked foundations and agree with Status', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_STATUS: status } = ctx.window;
+  const m = build({ nodes, links, status, layout: require('../layout') });
+  const green = m.ledger().rows.filter(r => r.done);
+  assert.ok(green.length && green.length < m.results.length);
+  for (const { n, marks, some } of green) {
+    const i = m.info[n.id];
+    assert.equal(n.k, 'pr');
+    assert.ok(i.strict && !marks.length && !some.length, n.id);
+    assert.ok(i.leanAxioms.some(id => m.byId[id].k === 'ax' && i.ancestors.has(id)), n.id);
+    for (const id of [n.id, ...i.ancestors]) {
+      if (['ax', 'setting'].includes(m.byId[id].k)) continue;
+      assert.equal(m.byId[id].k, 'pr', id);
+      assert.ok(m.up[id]?.length, id);
+      for (const e of m.up[id]) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
+    }
+  }
+  assert.equal(m.byId['spin-two-reciprocity'].k, 'pr');
+  assert.equal(m.info['spin-two-reciprocity'].strict, false);
+  assert.equal(links['spin-two-reciprocity>linearized-einstein-equation'].kind, 'proof');
 });

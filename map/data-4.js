@@ -404,6 +404,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'spin-two-reciprocity', name: 'reciprocal', say: 'An energy floor forces reciprocity of a conserved spin-two response when the spectrum includes the observable vacuum modes.' },
+  { id: 'kms-boundary-condition', name: 'identity', say: 'The modular operator and the imaginary-time generator agree on their full domain under the stated KMS conditions.' },
   { id: 'external-leg-factorization', name: 'FromAxioms.SoftShell.Process.Observed.factorizes', say: 'The field equations give the external poles and regular internal term for a finite scattering process.' },
   { id: 'fock-occupation-basis', name: 'number_generator', say: 'One-particle evolution determines the generator at every particle number.' },
   { id: 'einstein-tensor-conservation', name: 'conserved_in_coordinates', say: 'Conservation of the Einstein tensor transfers across overlapping smooth charts.' },

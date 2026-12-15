@@ -48,14 +48,14 @@
     return seen;
   }
   const byPlace = (p, q) => p.r - q.r || p.c - q.c;
-  /* The shared model knows that a box with alternatives needs only one of its routes. unproved: the
+  /* The model checks all branches for green. unproved: the
      assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
   const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
     sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
-    // Use the status ledger's test for a complete route, including its arrows.
+    // The map and status ledger share a single test for green.
     // Keep the underlying proof kind for the graph and the Lean evidence.
     n.status = n.k;
     if (MODEL) {
@@ -371,12 +371,20 @@
     const proofs = edges.filter(e => e.style === 'proof').length;
     const matched = edges.filter(e => e.style === 'checked-input').length;
     const unmatched = edges.filter(e => e.style === 'premise').length;
-    let s = 'Lean checked the stated result under its hypotheses. ';
+    const info = MODEL?.info[n.id];
+    let s = info?.strict ? 'Every dependency is checked in Lean back to the axioms and setting. ' :
+      'Lean checked the stated result under its hypotheses. ';
+    if (info && !info.strict && !n.unproved.length && !n.unprovedSome.length) {
+      if (info.roots.includes(n.id)) s += 'This proof has no incoming dependency from the axioms on the map. ';
+      else if (info.roots.length) s += 'The map has no derivation from the axioms for ' +
+        new Intl.ListFormat('en').format(info.roots.map(id => '“' + byId[id].t + '”')) + '. ';
+      else if (!info.hasAxiom) s += 'The Lean index does not trace this result to a mapped axiom. ';
+    }
     const some = n.unprovedSome.length;
     if (n.unproved.length) s += (some ? 'Every route above it includes ' : 'Its proof paths include ') +
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
     if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
-      ' on some routes but not all, and one complete route is enough. ';
+      ' on some routes only. These dependencies still count when assigning green. ';
     const counts = [[proofs, 'Lean proof link'], [matched, 'checked premise'], [unmatched, 'unmatched premise'],
       [edges.filter(e => e.evidence.kind === 'cited').length, 'citation link'],
       [edges.filter(e => e.evidence.kind === 'open').length, 'open question link'],
@@ -547,8 +555,8 @@ ${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw strict"></span><span><b>Proved from axioms in Lean.</b> At least one complete route uses only the axioms and the stated setting. Lean checks every step on that route. Individual theorems can still have conditions.</span></li>
-<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the theorem, but every route on the map still needs an extra input or an unverified link. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
+<li><span class="sw strict"></span><span><b>Proved from axioms in Lean.</b> Every dependency must be checked in Lean and lead back to the axioms or the stated setting. The proof must use at least one mapped axiom. A cited or assumed input on any branch rules out green.</span></li>
+<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked a theorem under its stated hypotheses. The map still has an extra input, an unchecked link or a starting point without an axiom derivation. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>
 <li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Red badges on results open the related questions.</span></li>
@@ -566,7 +574,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a fully checked dependency tree rooted in the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;

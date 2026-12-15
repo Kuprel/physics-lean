@@ -6,14 +6,13 @@ Use the new IDs on their own lines in TODO. The prefix `given-` identifies assum
 
 The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. Lean now derives external-leg factorization for the specified finite scattering model.
 
-## Assumptions (18)
+## Assumptions (17)
 
 | Former ID | Current ID |
 | --- | --- |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
 | `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
 | `given-two-derivatives` | [`given-two-derivative-gravity`](https://kuprel.github.io/physics-lean/#given-two-derivative-gravity) |
-| `given-action` | [`given-spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#given-spin-two-reciprocity) |
 | `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
@@ -44,10 +43,11 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
 | `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
 
-## Lean results (126)
+## Lean results (127)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-spin-two-reciprocity` | [`spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#spin-two-reciprocity) |
 | `given-external-leg-factorization` | [`external-leg-factorization`](https://kuprel.github.io/physics-lean/#external-leg-factorization) |
 | `complex-only` | [`complex-state-count`](https://kuprel.github.io/physics-lean/#complex-state-count) |
 | `count` | [`bit-dimension-count`](https://kuprel.github.io/physics-lean/#bit-dimension-count) |
