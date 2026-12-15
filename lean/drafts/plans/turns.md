@@ -1,8 +1,14 @@
 # Plan `turns`: scope of the cited box `given-turns`
 
-The cited classification stays cited. This session does not prove it and adds no axiom.
-Draft proofs live under `lean/drafts/sphere-groups/`. Nothing in `lean/FromAxioms/`,
-`map/`, or `TODO.md` is edited here. Those edits are install steps for later.
+**Installed progress.** The map now runs from `given-turns` through
+`pole-turns` to `link-needs-three`. The classification for odd dimensions
+from five up remains a hypothesis, `G2Form.HigherSphereClassification`.
+[SphereThree](../../FromAxioms/SphereThree.lean) proves the dimension-three
+case directly. [G2Form](../../FromAxioms/G2Form.lean) proves the special
+unitary inclusion and handles the choice of frame. Its final theorem
+derives `TurnsFromTransitivity` from the remaining hypothesis.
+[Spread](../../FromAxioms/Spread.lean) contains the installed M1 result.
+The original analysis and estimates below describe the earlier library.
 
 ## 1. What the library uses, and the answer to the scope question
 

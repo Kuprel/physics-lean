@@ -322,12 +322,14 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'planck', name: 'two_derivative_error', say: 'A bound on the coefficients controls the full tail of a derivative expansion.' },
-  { id: 'boson-mode', name: 'count_from_modes', say: 'Two normalized modes give the Planck count in polynomial Fock space.' },
-  { id: 'area-capacity', name: 'heat_law', say: 'Finite heat baths imply a local heat law when both approximation errors vanish fast enough.' },
-  { id: 'three', name: 'exists_coord_chart', say: 'The bit used in the count has coordinates that put a chosen pure state at the pole.' },
-  { id: 'three', name: 'bitGroup_of_paths', say: 'The original changes of the bit give a closed group of orthogonal matrices with the paths of A4.' },
-  { id: 'qubit', name: 'isMeasurement_iff', say: 'A rule gives valid odds on the ball exactly when it does on the original bit.' },
-  { id: 'qubit', name: 'ruleOf_yes_pole', say: 'A test that perfectly separates the pole from another state is fixed on the entire ball.' },
-  { id: 'three', name: 'qubit_coord_chart', say: 'The construction works for the single bit with the quantum count.' }
+  { id: 'quantum-model', name: 'quantum_model_meets_hypotheses', say: 'Ordinary qubits satisfy the count, agreement and rotation requirements together.' },
+  { id: 'quantum-model', name: 'pairStates_eq', say: 'The table gives exactly the two-qubit density matrices in Pauli coordinates.' },
+  { id: 'pole-turns', name: 'transitive_iff', say: 'In three dimensions a transitive rotation group contains every rotation.' },
+  { id: 'pole-turns', name: 'exceptional_turns', say: 'The exceptional three-form allows all the required SU(3) turns.' },
+  { id: 'link-needs-three', name: 'pairTriple_product', say: 'Independent preparations give the outer product of the two local vectors.' },
+  { id: 'link-needs-three', name: 'sharedIsBit_of_properFace', say: 'The specified face where both answers agree becomes a copy of the bit.' },
+  { id: 'three', name: 'model_meets_pair_hypotheses', say: 'The count and the dimension argument now use the same preparations.' },
+  { id: 'qubit', name: 'odds_pairTriple', say: 'Every pair of local tests keeps its original joint probability.' },
+  { id: 'qubit', name: 'bit_is_the_bloch_ball_of_model', say: 'The dimension match follows from the model and the cited sphere classification.' },
+  { id: 'two-qubits', name: 'pair_step_inputs_of_model', say: 'The actual group of pair changes includes every pair of rotations.' }
 ];

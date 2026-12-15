@@ -1,5 +1,13 @@
 # Plan main-next: after the pair step (bridge, dynamics, any number of levels)
 
+**B1 through B4 are installed. D1 is next.** The sketches below record
+the design. See [PairTables](../../FromAxioms/PairTables.lean) for the
+weighted equivalence, [QubitFromModel](../../FromAxioms/QubitFromModel.lean)
+for the hypotheses and [QuantumSystems](../../FromAxioms/QuantumSystems.lean)
+for the quantum example. The latter uses [QuantumReadings](../../FromAxioms/QuantumReadings.lean).
+The three-dimensional rotation result is proved directly in SphereThree.
+The higher-dimensional exclusion can use the weaker bound in Spread.
+
 The four pair milestones in [the pair plan](../pairs/PLAN.md) are installed.
 `PairStates.pair_is_two_qubits` gives two alternatives under named inputs.
 Either the triples are the two-qubit states or they become those states after a
@@ -72,9 +80,9 @@ consequences: `n` is defined from `finrank V` and `K := StateCount.K F`.
 * `LocalOddsNonneg C L` requires nonnegative product odds on the cone of
   `F 4` for every pair of affine effects of the bit (A2 and A5).
 * `PairAction` supplies a group acting linearly and reversibly on weighted
-  preparations of `F 4`, preserving its cone and total weight. Require a compact
-  convex normalized base with interior relative to weight one. Prove the affine
-  restriction from this action. Deriving the action itself from operational
+  preparations of `F 4`, preserving its cone and total weight. B2 proves convexity and
+  the affine restriction. D1 needs compactness and interior relative to
+  weight one (`PairTables.RegularBase`) for averaging. Deriving the action itself from operational
   transformations remains a separate obligation.
 * `LocalChanges` requires, for each g and h, one element of that group whose
   action on **all** tables is the tensor product of their weighted lifts.
@@ -97,9 +105,9 @@ It returns n, the affine equivalence K, the center, `finrank ℝ V = n + 1`,
 `ruleOf` is a linear equivalence from coordinate rules to affine functionals.
 Use `ruleOf_apply`, `ruleOf_sure`, `isMeasurement_iff` and `ruleOf_yes_pole`
 to transport tests in B2. The single-bit example is `qubit_coord_chart`.
-B4 still needs to check locality on the pair.
+B4 checks locality on the pair with SO(3).
 
-### B2. `lean/FromAxioms/PairTables.lean` from the tables of `F 4` to triples (7 to 9 h)
+### B2. `lean/FromAxioms/PairTables.lean` from the tables of `F 4` to triples (installed)
 
 Imports `BitCoords`, `FromAxioms.StateCount`, `FromAxioms.TwoBits`. `L := h2 2 2 _ _`.
 
@@ -136,66 +144,42 @@ Define the group as the **image of this action**. Prove identity, composition,
 inverse, and membership of both local changes from `LocalChanges`. After D1
 fixes zero, pass to the linear parts. Use two qubits as the B4 witness.
 
-### B3. `lean/FromAxioms/QubitFromModel.lean`: assembly (about 4 h)
+### B3. `lean/FromAxioms/QubitFromModel.lean`: assembly (installed)
 
-```lean
-theorem rotationsThree_subset {𝒢 : Set (Matrix (Coord 2) (Coord 2) ℝ)} (hTT : Turns.TurnsFromTransitivity)
-    (hG : Turns.BitGroup 𝒢) : Turns.rotationsThree ⊆ 𝒢
-theorem model_meets_pair_hypotheses (...model...) : ∃ n K, Module.finrank ℝ V = n + 1 ∧
-    StateCount.K F 2 = n + 1 + 1 ∧ Turns.BitGroup (Set.range (coordMatrix ρ K)) ∧
-    (hloc for pairStates) ∧ (hprod for pairStates) ∧ TwoBits.SharedIsBit pairStates ∧
-    products of poles ∈ pairStates
-theorem bit_is_the_bloch_ball_of_model (bit hypotheses without transitivity) (action) (hpath : A4Paths ρ S)
-    (hTT : Turns.TurnsFromTransitivity) (F) (h2) (h3) (C : WeightedChart (F 2) S)
-    (hodds : LocalOddsNonneg C (h2 2 2 _ _)) (hloc : LocalChanges ρ C (h2 2 2 _ _) action)
-    (hA3 : PairFaceIsBit C (h2 2 2 _ _)) :
-    Module.finrank ℝ V = 3 ∧ <conclusion of BitChart.bit_is_the_bloch_ball>
-theorem pair_step_inputs_of_model : ...  -- with n = 2: Turns.Nonneg pairStates, SharedIsBit,
-    -- turn closure (hL), p00/p11 ∈ pairStates, ∀ A A' ∈ rotationsThree, localPair A A' keeps pairStates
-```
+`QubitFromModel.Model` collects the single-bit assumptions, counted family,
+weighted chart, agreement face, nonnegative local odds and pair action.
+`model_meets_pair_hypotheses` produces one chart with all these properties.
+The dimension match follows from `StateCount.count_bit`. The exclusion
+of dimensions above three uses either `TurnsFromTransitivity` or the
+weaker `Spread.PoleTurnsSpreadAt` for even n at least four.
 
-`K 2 = n + 2` comes from `StateCount.count_bit F C hint` together with `finrank V = n + 1`.
-`n + 1 = 3` comes from `Turns.bit_has_three_dimensions` with `StateCount.count_multiplies`
-and `StateCount.count_increases`. `rotationsThree_subset` goes like this: by
-`Turns.BitGroup.core` and `hTT` (whose first case is the only one for `n = 2`), every
-`aboutPole R` lies in `𝒢`. A rotation `A` sends the pole to `u`. Some `B` in the core
-also sends the pole to `u` and has determinant 1. Then `B⁻¹A = aboutPole R` by
-`Turns.eq_aboutPole_of_mulVec_pole`, so `A ∈ 𝒢`. `pair_step_inputs_of_model` gives the
-pair step its state and local hypotheses. D1 must still supply the invariant
-form, the fixed center and the classical permutations. After D1, apply
-`PairStates.pair_is_two_qubits` and return the disjunction with its mirror.
+`bit_is_the_bloch_ball_of_model` derives the Bloch ball and its trace rule.
+`pair_step_inputs_of_model` supplies the pair hypotheses including both
+pole products and every pair of local rotations. Once the dimension is
+three, `SphereThree.rotationsThree_subset` proves that all rotations are
+available without a classification. D1 must still supply the invariant
+form, the fixed center, the classical permutations and transitivity on
+extreme states. Keep both alternatives in `PairStates.pair_is_two_qubits`.
 
-### B4. `lean/FromAxioms/QuantumSystems.lean` (about 7 h)
+### B4. `lean/FromAxioms/QuantumSystems.lean` (installed)
 
-Reuse `QuantumCone.quantumSystem`, `quantumTables`, `quantumFace` and
-`BitCoords.blochChart`. The span count already has a quantum witness in
-`QuantumCone.quantum_dimension_choices`. The B1 example uses the full
-symmetry group of one ball. For the pair use SO(3), since independent
-reflections need not preserve quantum states.
+The model uses `QuantumCone.quantumSystem`, `quantumTables`, `quantumFace`
+and `BitCoords.blochChart`. `QuantumReadings.readings_trace` identifies
+the readings on the weighted span. `QuantumSystems.shared` checks the
+agreement face using `ThreeDimensions.onMatching_posSemidef_iff`.
+Compactness of SO(3) follows from closedness and bounds on each entry.
+`local_changes` lifts a pair of rotations to a tensor product of unitaries.
 
-Prove compactness by closedness and bounded entries. Lift local rotations by
-tensor products of unitaries, using the Pauli labels of the original chart.
-Use `finProdFinEquiv` for the product basis and
-`ThreeDimensions.onMatching_posSemidef_iff` for the 00 and 11 face.
-Prove `quantum_model_meets_hypotheses` for the B3 model, except for the
-cited classification hTT.
+`quantum_model_meets_hypotheses` checks all fields of B3 together.
+`pairStates_eq` identifies the states in these coordinates with
+`TwoBits.qubitPairs`. Neither theorem uses the sphere classification.
 
 ### Map and TODO after step 1
 
-* Move B2, B3 and B4 to Checked proofs as each is completed. Name
-  `bit_is_the_bloch_ball_of_model` and `pair_step_inputs_of_model`. Keep
-  B5-2 open until the remaining face and uniqueness conditions are proved.
-* Add `QubitFromModel:bit_is_the_bloch_ball_of_model` and `PairTables:odds_pairTriple`
-  to `qubit`. Update the scope to say that the bit, its count and its pair
-  have been identified in one model.
-* Box `three` should add `QubitFromModel:model_meets_pair_hypotheses`.
-* Box `link-needs-three`: in g, "The two bits are unit balls in shared coordinates" becomes
-  derived. Add `PairTables:sharedIsBit_of_properFace`, `PairTables:pairStates_local`.
-* Box `A3`: g now says that `PairTables.sharedIsBit_of_properFace` derives `SharedIsBit`
-  from the specified 01 + 10 face. List h3 and bit uniqueness separately.
-* Box `A2`: add `PairTables:odds_pairTriple`.
-
----------------------------------------------------------------------------------------
+The map links B1 and B3 in `three`, B2 in `link-needs-three`, and B4 in
+`quantum-model`. The qubit and two-qubit boxes list the corresponding
+assembled theorems. B5-2 stays open until the remaining face and
+uniqueness conditions are proved.
 
 ## Step 2. Dynamics
 

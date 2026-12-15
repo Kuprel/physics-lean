@@ -71,7 +71,11 @@ function localIso(d) {
 function todoCounts(text) {
   if (text == null) return { open: null, done: null };
   const lines = text.split('\n');
-  return { open: lines.filter(l => l.startsWith('- [ ]')).length, done: lines.filter(l => l.startsWith('- [x]')).length };
+  // Before the plain-text checklist, commits used Markdown checkboxes.
+  return {
+    open: lines.filter(l => l.startsWith('OPEN  ') || l.startsWith('- [ ]')).length,
+    done: lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length
+  };
 }
 function point(date, sha, read, list) {
   const leanFiles = list().filter(f => /^lean\/FromAxioms\/[^/]+\.lean$/.test(f));
@@ -79,7 +83,7 @@ function point(date, sha, read, list) {
   const links = linksFrom(read('map/formal.js'));
   const kinds = {};
   if (links) Object.values(links).forEach(l => { kinds[l.kind] = (kinds[l.kind] || 0) + 1; });
-  const todo = todoCounts(read('TODO.md'));
+  const todo = todoCounts(read('TODO') ?? read('TODO.md'));
   return {
     date, sha,
     files: leanFiles.length,

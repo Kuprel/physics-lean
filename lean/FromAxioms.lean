@@ -31,9 +31,16 @@ import FromAxioms.AffineBit
 import FromAxioms.StateCount
 import FromAxioms.TwoBits
 import FromAxioms.Turns
+import FromAxioms.SphereThree
+import FromAxioms.G2Form
+import FromAxioms.Spread
 import FromAxioms.BitChart
 import FromAxioms.SharedBall
 import FromAxioms.BitCoords
+import FromAxioms.PairTables
+import FromAxioms.QubitFromModel
+import FromAxioms.QuantumReadings
+import FromAxioms.QuantumSystems
 import FromAxioms.QubitFromPairs
 import FromAxioms.PairPauli
 import FromAxioms.PairLocal
@@ -41,6 +48,7 @@ import FromAxioms.PairLength
 import FromAxioms.PairStates
 import FromAxioms.Universal
 import FromAxioms.QuantumCone
+import FromAxioms.Products
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -107,11 +115,19 @@ Each file follows one step of the page.
 | 3 | `Counting`, `Composite`, `ThreeDimensions` | the count `K(N) = N ^ r`, three dimensions |
 | 3 | `StateCount` | the span of weighted preparations, and the counting laws |
 | 3 | `QuantumCone` | quantum theory meets every input of the count, with `r = 2` |
+| 3 | `Products` | independent preparations from a pure marginal and local changes |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
+| 3 | `SphereThree` | transitive rotations in three dimensions give all of SO(3) |
+| 3 | `G2Form` | special unitary pole turns from the exceptional three-form |
+| 3 | `Spread` | the weaker dimension bound on spaces of correlation tables |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
 | 3, 4 | `BitCoords` | the original bit, count, changes and effects in pair coordinates |
+| 3, 4 | `PairTables` | the joint table, its product odds, shared face and local changes |
+| 3, 4 | `QubitFromModel` | the Bloch ball from the same counted bit and pair |
+| 3, 4 | `QuantumReadings` | Pauli readings of weighted tables give the trace rule |
+| 3, 4 | `QuantumSystems` | a single quantum model for the count, bit, agreement face and pair action |
 | 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
 | 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
