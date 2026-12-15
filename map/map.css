@@ -9,6 +9,7 @@
   --open:#d01212; --open-wash:#fde8e8;
   --axiom:#141b27; --axiom-ink:#ffffff;
   --new:#178a45; --new-wash:#e7f7ee;
+  --gap:#6a4ce2;
   --font-display:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:"STIX Two Text","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -23,8 +24,10 @@
     --open:#ff5a5a; --open-wash:#3a1414;
     --axiom:#e9edf3; --axiom-ink:#0f131b;
     --new:#3dce7a; --new-wash:#1a4632;
+    --gap:#9887ef;
   }
 }
+/* ?theme=dark: the same tokens as the block above; keep the two identical */
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
@@ -33,32 +36,35 @@
   --cited:#9aa6bb; --cited-wash:#232a37;
   --open:#ff5a5a; --open-wash:#3a1414;
   --axiom:#e9edf3; --axiom-ink:#0f131b;
-  --new:#3dce7a; --new-wash:#132e22;
+  --new:#3dce7a; --new-wash:#1a4632;
+  --gap:#9887ef;
 }
 
 /* Color modes: the documented blue ramp (steps 100..700), --ramp-0 near zero.
    Light drops 100 and 200 and dark drops 700, so the near-zero step clears 2:1 on the map
-   (validate_palette.js --ordinal). --ramp-ink-* is the label ink inside each step, chosen by APCA. */
+   (validate_palette.js --ordinal). --ramp-ink-* is the label ink inside each step: at least 4.5:1 (WCAG)
+   on its step, so dark ink on the middle step and white on the deep dark-theme steps. */
 :root{
   --ramp-n:5;
   --ramp-0:#6aabf1; --ramp-1:#338ced; --ramp-2:#2370cd; --ramp-3:#1757ac; --ramp-4:#0e3d7e;
-  --ramp-ink-0:#141b27; --ramp-ink-1:#ffffff; --ramp-ink-2:#ffffff; --ramp-ink-3:#ffffff; --ramp-ink-4:#ffffff;
+  --ramp-ink-0:#141b27; --ramp-ink-1:#141b27; --ramp-ink-2:#ffffff; --ramp-ink-3:#ffffff; --ramp-ink-4:#ffffff;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ramp-n:6;
     --ramp-0:#1757ac; --ramp-1:#2370cd; --ramp-2:#338ced; --ramp-3:#6aabf1; --ramp-4:#9dc8f7; --ramp-5:#cce3fd;
-    --ramp-ink-0:#e9edf3; --ramp-ink-1:#e9edf3; --ramp-ink-2:#e9edf3; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
+    --ramp-ink-0:#ffffff; --ramp-ink-1:#ffffff; --ramp-ink-2:#0f131b; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
   }
 }
 :root[data-theme="dark"]{
   --ramp-n:6;
   --ramp-0:#1757ac; --ramp-1:#2370cd; --ramp-2:#338ced; --ramp-3:#6aabf1; --ramp-4:#9dc8f7; --ramp-5:#cce3fd;
-  --ramp-ink-0:#e9edf3; --ramp-ink-1:#e9edf3; --ramp-ink-2:#e9edf3; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
+  --ramp-ink-0:#ffffff; --ramp-ink-1:#ffffff; --ramp-ink-2:#0f131b; --ramp-ink-3:#0f131b; --ramp-ink-4:#0f131b; --ramp-ink-5:#0f131b;
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
+/* a one-screen tool: the map, the panel and the list scroll inside, never the page */
+html,body{height:100%;overflow:hidden}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.5}
 p,h1,h2,h3,ul,figure{margin:0}
@@ -74,21 +80,64 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 .deck{flex:1 1 auto;min-width:0;font-size:.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toplinks{flex:none;display:flex;gap:1rem;font-family:var(--font-display);font-size:.9rem}
 .bar{position:relative;z-index:5;flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem .45rem;padding:.5rem clamp(16px,2vw,28px);border-bottom:1px solid var(--rule);font-family:var(--font-display)}
-/* one row: the arrow legend is left out when it does not fit. The padding keeps focus rings whole. */
-.keys{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .45rem;max-height:calc(2rem + 8px);padding:4px;margin:-4px;overflow:hidden}
-.chip{display:inline-flex;align-items:center;gap:.42rem;padding:.26rem .62rem .26rem .46rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
+/* The legend takes the room the controls leave, and it is a size container, so it shows the richest
+   form that fits: the names and the arrow key; a shorter name; no arrow key; then swatches with counts,
+   the names kept for screen readers and in the tooltips. What still does not fit scrolls, with a fade
+   at the edge that has more (app.js sets more-l and more-r). The padding keeps focus rings whole. */
+.keys{flex:1 1 0;min-width:0;container:keys/inline-size;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;padding:4px;margin:-4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.keys::-webkit-scrollbar{display:none}
+.keys.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent)}
+.keys.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 2.5rem),transparent)}
+.keys.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:.42rem;padding:.26rem .62rem .26rem .46rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip b{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sw{flex:none;width:19px;height:13px;border:1.6px solid var(--ink);border-radius:4px;background:var(--surface)}
 .sw.ax,.sw.setting{background:var(--axiom);border-color:var(--axiom);border-radius:7px}
 .sw.pr{border-color:var(--ok);background:var(--ok-wash)}
+.sw.pr.fresh{border-color:var(--new);background:var(--new-wash)}
 .sw.as{border-color:var(--given);background:var(--given-wash);border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
 .sw.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted;border-radius:1px}
 .sw.op{border-color:var(--open);background:var(--open-wash);border-style:dashed;border-radius:7px}
-.arrows{display:inline-flex;align-items:center;gap:.35rem .8rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);font-weight:500}
+.arrows{flex:none;display:inline-flex;align-items:center;gap:.8rem;margin-left:.4rem;font-size:.82rem;color:var(--muted);font-weight:500}
 .arrows span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 .arrows svg{width:34px;height:8px;color:var(--ink)}
+.arrows .gap svg,.akey-pop .gap svg{color:var(--gap)}
+/* Where the arrow key does not fit, a button in its place opens it as a popover (app.js places it). */
+.akey{display:none;flex:none;align-items:center;justify-content:center;width:2rem;height:2rem;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.akey svg{display:block;width:20px;height:16px}
+.akey:hover{border-color:var(--muted)}
+.akey.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.akey-pop{position:fixed;inset:auto;margin:0;width:max-content;max-width:min(23rem,calc(100vw - 16px));padding:.6rem .8rem .7rem;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgb(0 0 0 / .18);font:500 .84rem/1.35 var(--font-display)}
+.akey-h{margin:0 0 .4rem;font-weight:700}
+.akey-pop ul{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.akey-pop li{display:flex;align-items:flex-start;gap:.65rem;color:var(--muted)}
+.akey-pop li svg{flex:none;width:34px;height:8px;margin-top:.45em;color:var(--ink)}
+.akey-pop b{color:var(--ink);font-weight:650}
+/* the tiers, widest first; the widths are the content of each form with a little to spare. The short
+   arrow names (proof, no proof, other) keep the full ones for screen readers. */
+@container keys (width < 71.2rem){ .chip .long{display:none} }
+@container keys (width < 66.2rem){ .arrows{gap:.6rem;margin-left:.2rem} .arrows svg{width:24px} }
+@container keys (width < 63rem){ .arrows .aw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} }
+@container keys (width < 57.4rem){ .chip .long{display:inline} .bar .arrows{display:none} .akey{display:inline-flex} }
+@container keys (width < 44.2rem){ .chip .long{display:none} }
+@container keys (width < 39.2rem){ .akey{display:none} }
+@container keys (width < 37.2rem){
+  .akey{display:inline-flex}
+  .chip{gap:.22rem;padding:.26rem .36rem .26rem .3rem}
+  .chip+.chip{margin-left:-.15rem}
+  .chip .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .chip .sw{width:14px;height:11px}
+  .chip b{font-size:.8rem}
+}
+@container keys (width < 18rem){ .akey{display:none} }
+/* a finger's key button is wider, so its tiers start a little wider */
+@media (pointer:coarse){
+  @container keys (width < 44.7rem){ .chip .long{display:none} }
+  @container keys (width < 39.8rem) and (width >= 37.2rem){ .akey{display:none} }
+  @container keys (width < 18.4rem){ .akey{display:none} }
+}
 .seg{flex:none;display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;padding:.28rem .7rem;font-size:.84rem;font-weight:650;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
@@ -97,8 +146,7 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 .cmode select:hover{border-color:var(--muted)}
 .ckey{flex:none;display:inline-flex;align-items:center;gap:.25rem;font-size:.78rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ckey .ramp{display:inline-flex}
-.bar:has(.ckey:not([hidden])) .search{min-width:7.5rem}
-.ckey .ramp i{width:9px;height:13px}
+.ckey .ramp i{width:14px;height:13px}
 .ckey .ramp i:first-child{border-radius:3px 0 0 3px}
 .ckey .ramp i:last-child{border-radius:0 3px 3px 0}
 .ckey .none{display:inline-flex;align-items:center;gap:.25rem;margin-left:.15rem}
@@ -106,7 +154,7 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 
 /* ---------- search ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.search{position:relative;flex:0 1 13rem;min-width:9.5rem;display:flex;align-items:center}
+.search{position:relative;flex:0 1 13rem;min-width:11rem;display:flex;align-items:center}
 .search .glass{position:absolute;left:.62rem;display:flex;color:var(--muted);pointer-events:none}
 .search .glass svg,.find svg{display:block;width:15px;height:15px}
 .search input{width:100%;height:2rem;margin:0;padding:0 2rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:500 .88rem/1 var(--font-display);-webkit-appearance:none;appearance:none}
@@ -118,14 +166,14 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 .search input:focus~kbd,.search.has kbd{display:none}
 #q-clear{position:absolute;right:.22rem;width:1.6rem;height:1.6rem;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer}
 #q-clear:hover{color:var(--ink);background:var(--bg)}
-.find{display:none}
+.find{display:none;flex:none;align-items:center;justify-content:center;width:2.15rem;height:2rem;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
 .hits{position:absolute;z-index:30;top:calc(100% + 6px);right:0;width:min(27rem,calc(100vw - 2rem));max-height:min(66vh,31rem);overflow:auto;overscroll-behavior:contain;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
 .hit{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.5rem;row-gap:.08rem;align-items:start;padding:.42rem .6rem .46rem .5rem;border-radius:7px;cursor:pointer}
 .hit .dot{margin-top:.42rem}
 .hit-t{font:650 .9rem/1.25 var(--font-display);text-wrap:balance}
 .hit-k{grid-column:2;font:500 .76rem/1.3 var(--font-display);color:var(--muted)}
 .hit-x{grid-column:2;margin-top:.12rem;font-family:var(--font-body);font-size:.88rem;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
-.hit-x.lean{font:400 .76rem/1.4 var(--font-mono)}
+.hit-x.mono{font:400 .76rem/1.4 var(--font-mono)}
 .hit[aria-selected="true"]{background:var(--bg);box-shadow:inset 2.5px 0 0 var(--ink)}
 .hits-more{padding:.45rem .6rem .4rem;font:500 .78rem/1.3 var(--font-display);color:var(--muted)}
 .hit+.hits-more{margin-top:3px;border-top:1px solid var(--rule)}
@@ -139,7 +187,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:4px;font-family:var(--font-display)}
 .zoom button{min-width:34px;height:34px;padding:0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
 .zoom button:hover{border-color:var(--muted)}
-.zoom output{min-width:3.2rem;text-align:center;font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.zoom output{min-width:3.2rem;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 .35rem;border-radius:8px;background:var(--surface);font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .hint{position:absolute;right:12px;bottom:14px;font:500 .8rem/1.2 var(--font-display);color:var(--muted);background:var(--surface);border:1px solid var(--rule);padding:.3rem .6rem;border-radius:8px;pointer-events:none;transition:opacity .4s}
 .stage.used .hint{opacity:0}
 .tip{position:absolute;z-index:3;transform:translate(-50%,-100%);max-width:17rem;padding:.32rem .6rem;border-radius:8px;background:var(--ink);color:var(--surface);font:600 .82rem/1.25 var(--font-display);text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 4px 14px rgb(0 0 0 / .22)}
@@ -147,15 +195,21 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .stage figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---------- the drawing ---------- */
-.region{font:700 66px/1 var(--font-display);letter-spacing:0;fill:var(--ink);text-anchor:middle;pointer-events:none}
+/* Region titles sit in empty places beside their boxes, above the arrows, with a halo of the ground. */
+.region{font:700 66px/1 var(--font-display);letter-spacing:0;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
+#world.dim .region{opacity:.3}
 .group text{font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 .group line{stroke:var(--rule);stroke-width:1.5}
-.edge{fill:none;stroke:var(--ink);stroke-width:calc(1.25px * max(1, .62 / var(--k, 1)));opacity:.36}
-.edge.words{stroke-dasharray:5 4}
-.edge.premise{stroke-dasharray:1 3;stroke-linecap:round}
-.head{fill:var(--ink);opacity:.5}
+/* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
+.edge{--z:max(1, .62 / var(--k, 1));fill:none;stroke:var(--ink);stroke-width:calc(1.25px * var(--z));opacity:.5}
+.edge.words{stroke-dasharray:calc(5px * var(--z)) calc(4px * var(--z))}
+.edge.premise{stroke-dasharray:calc(.5px * var(--z)) calc(3.5px * var(--z));stroke-linecap:round}
+.edge.gap{stroke:var(--gap);opacity:.8;stroke-dasharray:calc(6px * var(--z)) calc(3px * var(--z)) calc(1.5px * var(--z)) calc(3px * var(--z))}
+.head{fill:var(--ink);opacity:.6}
+.head.gap{fill:var(--gap);opacity:.85}
 .node{cursor:pointer;outline:none}
 .node .shape{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.node .cfill{display:none;stroke:none;pointer-events:none}
 .node text{font:600 12.5px/1.15 var(--font-display);fill:var(--ink);text-anchor:middle;pointer-events:none}
 .node .line.more{font-weight:500}
 .node .line.eq{font-style:italic}
@@ -181,27 +235,43 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node.pr .badge circle{fill:var(--ok)} .node.as .badge circle{fill:var(--given)}
 .node.fresh .badge circle{fill:var(--new)}
 .node.ci .badge circle{fill:var(--cited)} .node.op .badge circle{fill:var(--open)}
-.more rect{fill:var(--surface);stroke:var(--given);stroke-width:1.3}
-.more text{font:700 10px/1 var(--font-display);fill:var(--ink)}
+.plus rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.plus text{font:700 10px/1 var(--font-display);fill:var(--ink)}
 .node.sel .shape{stroke-width:3.6}
 .node.ax.sel .shape,.node.setting.sel .shape{stroke:var(--ok)}
 #world.dim .node:not(.on){opacity:.17}
 #world.dim .edge:not(.on){opacity:.05}
 #world.dim .head:not(.on){opacity:.05}
-.edge.on{opacity:1;stroke-width:calc(2.1px * max(1, .62 / var(--k, 1)))}
+.edge.on{opacity:1;stroke-width:calc(2.1px * var(--z))}
 .head.on{opacity:1}
 .edge.on.down{stroke:var(--ok)}
 .head.on.down{fill:var(--ok)}
-/* a color mode: the ramp fills the box, the status outline stays */
+/* A color mode: the ramp fills the box inside a mat of the surface, and the status outline stays. */
 #world[data-color] .node .shape{fill:var(--surface)}
-#world[data-color] .node.val .shape{fill:var(--cfill)}
-#world[data-color] .node.empty .shape{stroke:var(--muted)}
+#world[data-color] .node.val .cfill{display:inline;fill:var(--cfill)}
 #world[data-color] .node.val .copy text{fill:var(--cink)}
 #world[data-color] .node.empty .copy text{fill:var(--ink)}
 #world[data-color] .node.empty:not(.ax,.setting) .copy text:is(.more,.eq,.code){fill:var(--muted)}
+/* Gaps above counts boxes and arrows; the +N tags count boxes only, so they step aside. */
+#world[data-color="unproved"] .plus{display:none}
 
 /* ---------- inspector ---------- */
-.panel{flex:none;width:min(410px,36vw);overflow:auto;background:var(--surface);border-left:1px solid var(--rule);padding:1rem 1.15rem 2rem;display:flex;flex-direction:column;gap:.8rem}
+/* position:relative holds KaTeX's hidden MathML, which is placed absolutely, inside the scroller */
+.panel{position:relative;flex:none;width:min(410px,36vw);overflow:auto;overscroll-behavior:contain;background:var(--surface);border-left:1px solid var(--rule);padding:1rem 1.15rem 2rem}
+.panel-body{display:flex;flex-direction:column;gap:.8rem}
+.panel-body>*{flex:none}
+.panel-body h2:focus{outline:none}
+.panel-body h2:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+/* close and size buttons, at the top right while the panel scrolls */
+/* The strip is clear at the top of the panel, where the title leaves room for the buttons. Once the
+   panel scrolls it turns opaque, so text passes under it rather than around the buttons. */
+.panel-tools{position:sticky;top:-1rem;z-index:2;display:flex;justify-content:flex-end;gap:.3rem;height:2.8rem;margin:-1rem -1.15rem -1.8rem;padding:.4rem .55rem 0;pointer-events:none;border-bottom:1px solid transparent;transition:background-color .15s,border-color .15s}
+.panel.scrolled.pinned .panel-tools{background:var(--surface);border-bottom-color:var(--rule)}
+.ptool{pointer-events:auto;display:none;align-items:center;justify-content:center;width:2rem;height:2rem;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer}
+.ptool:hover{color:var(--ink);border-color:var(--muted)}
+.ptool svg{display:block;width:16px;height:16px}
+.panel.pinned .ptool.close{display:inline-flex}
+.panel.pinned .panel-body>:first-child{padding-right:2.4rem}
 .panel h2{font:700 1.32rem/1.15 var(--font-display);letter-spacing:0;text-wrap:balance}
 .panel h3{font:700 .76rem/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
 .panel p{max-width:36rem}
@@ -213,8 +283,16 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .pill.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted}
 .pill.op{border-color:var(--open);background:var(--open-wash);border-style:dashed}
 .step{font-size:.8rem;font-weight:600;color:var(--muted)}
-.panel>*{flex:none}
-.eq{overflow-x:auto;padding:.5rem .6rem;background:var(--bg);border-radius:8px;font-size:.98rem}
+div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;background:var(--bg);border-radius:8px;font-size:.98rem;line-height:1.55;text-align:center}
+/* a formula wraps like text: words in the formula's font, math pieces whole */
+.eq .fl{display:block;text-wrap:balance}
+.eq .fl+.fl{margin-top:.25rem}
+.eq .tx{font-family:KaTeX_Main,"Times New Roman",serif;font-size:1.21em}
+.eq .g1{word-spacing:.75em}
+.eq .g2{word-spacing:1.75em}
+.nw{white-space:nowrap}
+/* a formula still too wide: a shadow at the edge that has more */
+.eq.wide{text-align:left;background:linear-gradient(to right,var(--bg) 40%,transparent) left/2rem 100% no-repeat local,linear-gradient(to left,var(--bg) 40%,transparent) right/2rem 100% no-repeat local,radial-gradient(farthest-side at 0 50%,color-mix(in srgb,var(--ink) 30%,transparent),transparent) left/.8rem 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--ink) 30%,transparent),transparent) right/.8rem 100% no-repeat scroll,var(--bg)}
 .given{border-left:3px solid var(--given);padding-left:.7rem}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .link{display:inline-flex;align-items:center;gap:.38rem;padding:.2rem .55rem .2rem .42rem;border:1px solid var(--rule);border-radius:7px;background:var(--bg);font:600 .82rem/1.25 var(--font-display);cursor:pointer;text-align:left}
@@ -225,17 +303,31 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .evidence summary{font-weight:600;cursor:pointer}
 .evidence ul{padding-left:1.1rem}
 .evidence li{margin:.6rem 0}
+.evidence li>b{display:block;font-family:var(--font-display);font-size:.86rem}
 .evidence code{display:block;font:500 .77rem/1.5 var(--font-mono);overflow-wrap:anywhere;margin-top:.25rem}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax,.dot.setting{background:var(--axiom)}
 .lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
 .lean .file{margin-top:.35rem}
 .lean b{font-weight:500;color:var(--muted)}
-.lean .thm{display:block;padding-left:.15rem}
+.lean .decl summary{cursor:pointer;padding-left:.15rem}
+.lean .decl summary .thm{padding-left:0}
+.lean a.src{display:inline-block;margin-top:.35rem;font:500 .74rem/1.3 var(--font-mono);color:var(--muted);text-decoration:underline;text-underline-offset:.15em}
+.lean a.src:hover{color:var(--ink)}
+.lean .decl summary::marker{color:var(--muted)}
+.lean .decl.bare{padding-left:1.15rem}
+.lean .thm{padding-left:.15rem}
+.lean .decl-in{margin:.2rem 0 .7rem;padding:.45rem .6rem;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+.lean .doc{font:400 .9rem/1.45 var(--font-body);overflow-wrap:break-word;margin-bottom:.4rem}
+.lean .doc p+p,.lean .doc p+ul,.lean .doc ul+p{margin-top:.4rem}
+.lean .doc ul{list-style:disc;padding-left:1.1rem}
+.lean .doc li{margin-top:.2rem}
+.lean .doc b{font-weight:650;color:var(--ink)}
+.lean .doc code{font:400 .8rem/1.4 var(--font-mono)}
 .lean a.thm{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 .lean a.thm:hover{color:var(--ink)}
 .lean .thm.new{color:var(--new);font-weight:600}
-.lean pre.sig{margin:.15rem 0 .7rem;padding:.4rem .55rem;white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+.lean pre.sig{margin:0;white-space:pre-wrap;font:inherit}
 .lean .fresh{margin-left:.45rem;font:700 .68rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--new)}
 .sources{display:flex;flex-direction:column;gap:.45rem;padding-left:1.05rem;font-size:.9rem;line-height:1.4}
 .sources a{color:inherit;font-style:italic;text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
@@ -257,7 +349,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .cval i{flex:none;width:17px;height:13px;border-radius:3px}
 
 /* ---------- list view ---------- */
-.list{flex:1 1 auto;overflow:auto;padding:1.25rem clamp(16px,3vw,40px) 3rem}
+.list{position:relative;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:1.25rem clamp(16px,3vw,40px) 3rem}
 .list-in{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:1.6rem}
 .list h2{font:700 1.3rem/1.15 var(--font-display);letter-spacing:0;display:flex;gap:.6rem;align-items:center}
 .list h2 .n{font-variant-numeric:tabular-nums}
@@ -268,33 +360,95 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .item h3{font:700 1.05rem/1.2 var(--font-display)}
 .item .show{align-self:flex-start;border:1px solid var(--rule);border-radius:7px;background:var(--bg);padding:.2rem .6rem;font:600 .8rem/1.3 var(--font-display);cursor:pointer}
 .item .show:hover{border-color:var(--ink)}
+body.listing .cmode,body.listing .ckey{display:none}
 
+/* Below 1100px, and below 1400px while a color key is shown, the search field waits behind the
+   magnifier, so the legend keeps its names. While it is open it takes the place of the color controls. */
 @media (max-width:1100px){
-  .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .keys::-webkit-scrollbar{display:none}
-  .bar .arrows{display:none}
+  .search{display:none;flex:0 1 18rem;min-width:0}
+  .search kbd{display:none}
+  .find{display:inline-flex}
+  .bar.searching .find,.bar.searching .cmode,.bar.searching .ckey{display:none}
+  .bar.searching .search{display:flex}
+}
+@media (min-width:1101px) and (max-width:1400px){
+  body:not(.listing) .bar:has(.ckey:not([hidden])) .search{display:none;flex:0 1 18rem;min-width:0}
+  body:not(.listing) .bar:has(.ckey:not([hidden])) .search kbd{display:none}
+  body:not(.listing) .bar:has(.ckey:not([hidden])) .find{display:inline-flex}
+  body:not(.listing) .bar.searching:has(.ckey:not([hidden])) :is(.find,.cmode,.ckey){display:none}
+  body:not(.listing) .bar.searching:has(.ckey:not([hidden])) .search{display:flex}
+}
+.find:hover{border-color:var(--muted)}
+/* With a color key shown, the word Color gives its room to the legend; it stays in the accessibility tree. */
+@media (max-width:1400px){
+  .bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media (max-width:860px){
   main{flex-direction:column}
   .stage{min-height:0;flex:1 1 56%}
   .panel{width:auto;flex:0 0 44%;border-left:0;border-top:1px solid var(--rule)}
-  .hint{display:none}
+  main.tall .stage{flex-basis:24%}
+  main.tall .panel{flex-basis:76%}
+  main.tall .ptool.tall svg{transform:rotate(180deg)}
+  .ptool.tall{display:inline-flex}
+  .panel.scrolled .panel-tools{background:var(--surface);border-bottom-color:var(--rule)}
+  .panel-body>:first-child{padding-right:2.4rem}
+  .panel.pinned .panel-body>:first-child{padding-right:4.7rem}
+  .hint{max-width:calc(100% - 220px)}
   .top{padding-top:.4rem;padding-bottom:.35rem}
   h1{font-size:1.1rem}
   .deck{display:none}
   .toplinks{margin-left:auto}
-  .bar{flex-wrap:nowrap;padding-top:.4rem;padding-bottom:.4rem}
-  .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .keys::-webkit-scrollbar{display:none}
-  .bar .arrows{display:none}
-  .search{display:none}
-  .search kbd{display:none}
+  /* Two rows: the legend with Map and List, then the color mode, its key and the search. The ::after
+     is the line break; it is a row of no height, so each half of the row gap is spent twice. */
+  .bar{flex-wrap:wrap;row-gap:.2rem;padding-top:.4rem;padding-bottom:.4rem}
+  .bar::after{content:"";order:1;flex-basis:100%;height:0}
+  .cmode,.ckey,.search,.find{order:2}
+  .ckey{flex:1 1 0;min-width:0;container:ckey/inline-size}
+  .find{margin-left:auto}
+  .bar.searching .search{flex:1 1 auto;min-width:0}
   .search input{font-size:1rem}
-  .find{display:inline-flex;flex:none;align-items:center;justify-content:center;width:2.15rem;height:2rem;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
-  .bar.searching .keys,.bar.searching .find{display:none}
-  .bar.searching .cmode,.bar.searching .ckey{display:none}
-  .cmode>span,.ckey .none{display:none}
-  .bar.searching .search{display:flex;flex:1 1 auto;min-width:0}
   .hits{left:0;right:auto;width:calc(100vw - 2 * clamp(16px,2vw,28px));max-height:min(46vh,24rem)}
+  /* the key gives up its words, then its end values, before it would run over */
+  @container ckey (width < 15.5rem){ .ckey .none .w{display:none} }
+  @container ckey (width < 9rem){ .ckey .end{display:none} }
+  .ckey .ramp i{width:10px}
+  .bar:has(.ckey:not([hidden])) .cmode>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+/* On a phone the word Color gives its room to the key; it stays in the accessibility tree. */
+@media (max-width:600px){
+  .seg button{padding-left:.6rem;padding-right:.6rem}
+  .bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* A phone on its side: one row of controls and the panel beside the map, so the map keeps its height. */
+@media (max-width:860px) and (max-height:500px) and (orientation:landscape){
+  .bar{flex-wrap:nowrap;padding-top:.3rem;padding-bottom:.3rem}
+  .bar::after{display:none}
+  .cmode,.ckey,.search,.find{order:0}
+  .ckey{flex:none;container-type:normal}
+  .ckey .none .w{display:none}
+  .bar .cmode>span,.bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .find{margin-left:0}
+  .bar.searching .keys{display:none}
+  .top{padding-top:.25rem;padding-bottom:.2rem}
+  main{flex-direction:row}
+  .stage,main.tall .stage{flex:1 1 auto}
+  .panel,main.tall .panel{flex:none;width:min(42vw,360px);border-top:0;border-left:1px solid var(--rule)}
+  .ptool.tall{display:none}
+  .panel-body>:first-child{padding-right:0}
+  .panel.pinned .panel-body>:first-child{padding-right:2.4rem}
+}
+/* the smallest phones on their side: the panel beside the map gives the key's values */
+@media (max-width:700px) and (max-height:500px) and (orientation:landscape){
+  .ckey .end{display:none}
+}
+/* Fingers: every control in the bar is at least 40px tall. */
+@media (pointer:coarse){
+  .chip,.seg button,.cmode select,.find,.akey,.search input{min-height:2.5rem}
+  .find,.akey{width:2.5rem}
+}
+/* on a narrow phone the hint has no room beside the zoom buttons, so it waits at the top of the map */
+@media (max-width:600px){
+  .hint{top:10px;bottom:auto;left:10px;right:auto;max-width:calc(100% - 20px)}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}

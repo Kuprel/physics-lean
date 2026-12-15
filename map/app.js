@@ -25,9 +25,13 @@
 
   /* ---------- the graph ---------- */
   const up = {}, down = {};
+  /* An arrow between two results that Lean does not check (no proof path, or argued in words) is a gap,
+     as on the status page. It is drawn as an other link in the gap color. */
+  const KINDS = (window.MapModel && window.MapModel.LINK_KINDS) || {};
   L.edges.forEach(e => {
     e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
     e.style = e.evidence.kind === 'proof' ? 'proof' : e.evidence.kind === 'premise' ? 'premise' : 'words';
+    e.gap = e.style === 'words' && (KINDS[e.evidence.kind] || { cat: 'arrow' }).cat === 'arrow';
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
@@ -37,60 +41,170 @@
     return seen;
   }
   const byPlace = (p, q) => p.r - q.r || p.c - q.c;
+  /* The shared model knows that a box with alternatives needs only one of its routes. unproved: the
+     assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
+  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
+    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
+  const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
-    n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
-    n.whole = n.k === 'pr' && !n.unproved.length;
+    if (MODEL) {
+      const i = MODEL.info[n.id];
+      n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes); n.whole = i.whole;
+    } else {
+      n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
+      n.unprovedSome = []; n.whole = n.k === 'pr' && !n.unproved.length;
+    }
   });
 
   /* ---------- drawing ---------- */
+  /* ?theme=dark or ?theme=light overrides the system setting, as on the status page. */
+  const themeParam = new URLSearchParams(location.search).get('theme');
+  if (/^(dark|light)$/.test(themeParam || '')) document.documentElement.dataset.theme = themeParam;
   const svg = $('map'), world = el('g', { id: 'world' });
-  const gReg = el('g', { 'aria-hidden': 'true' }), gGrp = el('g', { class: 'group', 'aria-hidden': 'true' });
+  const gReg = el('g', { class: 'regions', 'aria-hidden': 'true' }), gGrp = el('g', { class: 'group', 'aria-hidden': 'true' });
   const gEdge = el('g', { 'aria-hidden': 'true' }), gNode = el('g');
-  [gReg, gGrp, gEdge, gNode].forEach(g => world.appendChild(g));
+  [gGrp, gEdge, gReg, gNode].forEach(g => world.appendChild(g));
   svg.appendChild(world);
 
-  const at = (c, r) => [G.MX + c * G.COLW + G.NODEW / 2, L.rowTop(r) + G.NODEH / 2];
-  [['Quantum theory', 1.7, 5.45], ['Space and time', 11.7, 7.2], ['Particles and forces', 2.05, 11.5],
-    ['Gravity', 11.25, 13.45], ['Anti-de Sitter space', 17.0, 14.9], ['Open problems', 8.2, 21.0]].forEach(t => {
-    const p = at(t[1], t[2]);
-    gReg.appendChild(el('text', { class: 'region', x: p[0], y: p[1] + 26 }, t[0]));
-  });
+  /* Text widths, measured with the page's own fonts. */
+  const rootStyle = getComputedStyle(document.documentElement);
+  const DISPLAY = rootStyle.getPropertyValue('--font-display').trim() || 'system-ui, sans-serif';
+  const MONO = rootStyle.getPropertyValue('--font-mono').trim() || 'monospace';
+  const pen = document.createElement('canvas').getContext('2d');
+  function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
+
+  const parts = [];
   [['Part one. Five axioms about information', 'A1', 'A5'],
     ['Part two. Four axioms about space and time', 'S1', 'S4']].forEach(t => {
     const a = L.byId[t[1]], b = L.byId[t[2]], y = G.ROW1_Y - 9;
-    gGrp.appendChild(el('text', { x: a.x, y: y - 8 }, t[0]));
+    const text = el('text', { x: a.x, y: y - 8 }, t[0]);
+    gGrp.appendChild(text);
     gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
+    /* width per px of type, uppercase with .06em letter spacing */
+    /* part two may run past S4 into the empty band up to the banner's end, so both headings reach one size */
+    const end = t[2] === 'S4' ? L.W - G.MX : b.x + b.w;
+    parts.push({ text: text, room: end - a.x, per: measure(t[0].toUpperCase(), '700 100px ' + DISPLAY) / 100 + t[0].length * 0.06 });
   });
 
   L.edges.forEach(e => {
-    e.path = el('path', { class: 'edge ' + e.style, d: e.d,
+    e.path = el('path', { class: 'edge ' + e.style + (e.gap ? ' gap' : ''), d: e.d,
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
-    e.tip = el('polygon', { class: 'head', points: e.head });
+    e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
     gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
   });
 
-  function shape(n, b) {
+  /* Region titles. Each names a group of boxes and sits in an empty place beside it, found from the
+     boxes themselves, so the titles follow the layout. They are drawn above the arrows with a halo. */
+  const partOf = window.MapModel ? window.MapModel.partOf : null;
+  const stepSix = n => /\bStep 6\b/.test(n.s || '');
+  const REGIONS = partOf ? [
+    ['Quantum theory', n => partOf(n) === 'one'],
+    ['Space and time', n => partOf(n) === 'two' && stepSix(n)],
+    ['Particles and forces', n => partOf(n) === 'two' && !stepSix(n)],
+    ['Gravity and horizons', n => partOf(n) === 'edge'],
+    ['Anti-de Sitter space', n => partOf(n) === 'ads'],
+    ['Open problems', n => partOf(n) === 'open']
+  ] : [];
+  const regions = [];
+  (function placeRegions() {
+    const boxes = Object.keys(L.byId).map(id => L.byId[id]);
+    const gapTo = (r, b) => Math.hypot(Math.max(0, b.x - (r.x + r.w), r.x - (b.x + b.w)), Math.max(0, b.y - (r.y + r.h), r.y - (b.y + b.h)));
+    const hits = (r, b, m) => r.x < b.x + b.w + m && r.x + r.w > b.x - m && r.y < b.y + b.h + m && r.y + r.h > b.y - m;
+    /* boxes by row, to test a place against the rows it spans only */
+    const rowList = Object.keys(L.rows).map(r => ({ top: L.rowTop(+r), bot: L.rowTop(+r) + (+r === 0 ? G.BANNER_H : G.NODEH), boxes: L.rows[r] }));
+    const blocked = (r, m) => rowList.some(row => r.y < row.bot + m && r.y + r.h > row.top - m && row.boxes.some(b => hits(r, b, m)));
+    let marks = null;
+    const crossings = r => {
+      if (!marks) {
+        marks = [];
+        /* points along each arrow, from the cubic pieces of its path */
+        L.edges.forEach(e => {
+          const v = e.d.match(/-?\d+(\.\d+)?/g).map(Number);
+          for (let i = 2; i + 5 < v.length; i += 6) {
+            const x0 = v[i - 2], y0 = v[i - 1];
+            for (let t = 0; t < 1; t += 0.1) {
+              const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+              marks.push(a * x0 + b * v[i] + c * v[i + 2] + d * v[i + 4], a * y0 + b * v[i + 1] + c * v[i + 3] + d * v[i + 5]);
+            }
+          }
+        });
+      }
+      let c = 0;
+      for (let i = 0; i < marks.length; i += 2) if (marks[i] > r.x && marks[i] < r.x + r.w && marks[i + 1] > r.y && marks[i + 1] < r.y + r.h) c++;
+      return c;
+    };
+    const taken = [];
+    REGIONS.forEach(([name, test]) => {
+      const own = NODES.filter(test).map(n => L.byId[n.id]);
+      if (!own.length) return;
+      const mine = new Set(own.map(b => b.id));
+      const x0 = Math.min(...own.map(b => b.x)), x1 = Math.max(...own.map(b => b.x + b.w));
+      const y0 = Math.min(...own.map(b => b.y)), y1 = Math.max(...own.map(b => b.y + b.h));
+      let best = null;
+      for (const F of [60, 52, 44, 38]) {
+        const w = measure(name, '700 ' + F + 'px ' + DISPLAY), h = F * 0.78, found = [];
+        const near = boxes.filter(b => b.r > 0 && !mine.has(b.id) && b.x < x1 + 400 && b.x + b.w > x0 - w - 400 && b.y < y1 + 400 && b.y + b.h > y0 - 500);
+        for (let y = y0 - 150; y <= y1 + 60; y += 14) {
+          for (let x = x0 - w - 40; x <= x1 + 40; x += 20) {
+            const r = { x: x, y: y, w: w, h: h };
+            if (r.x < 4 || r.x + r.w > L.W - 4 || r.y < G.ROW1_Y + G.NODEH + 14 || r.y + r.h > L.H - 4) continue;
+            if (blocked(r, 14) || taken.some(t => hits(r, t, 30))) continue;
+            let d1 = Infinity, d2 = Infinity, d3 = Infinity;
+            own.forEach(b => { const d = gapTo(r, b); if (d < d1) { d3 = d2; d2 = d1; d1 = d; } else if (d < d2) { d3 = d2; d2 = d; } else if (d < d3) d3 = d; });
+            const dSome = (d1 + Math.min(d2, d1 + 400) + Math.min(d3, d1 + 400)) / 3;
+            let dOther = 400;
+            near.forEach(b => { const d = gapTo(r, b); if (d < dOther) dOther = d; });
+            const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+            const inside = cx > x0 && cx < x1 && cy > y0 && cy < y1 ? 0 : 60;
+            found.push({ r: r, F: F, s: d1 + dSome * 0.5 + Math.max(0, d1 + 50 - dOther) * 2 + inside });
+          }
+        }
+        /* the closest places, then fewer arrows under the title */
+        const short = found.sort((p, q) => p.s - q.s).slice(0, 24);
+        short.forEach(c => { c.s += crossings(c.r) * 3; });
+        const top = short.sort((p, q) => p.s - q.s)[0];
+        if (top && top.s < 260) { best = top; break; }
+        if (top && (!best || top.s < best.s)) best = top;
+      }
+      if (!best) return;
+      taken.push(best.r);
+      const text = el('text', { class: 'region', x: best.r.x + best.r.w / 2, y: best.r.y + best.r.h * 0.92 }, name);
+      gReg.appendChild(text);
+      regions.push({ text: text, F: best.F });
+    });
+  })();
+
+  /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
+     of the surface color, so the status outline keeps its contrast against any step of the ramp. */
+  function shape(n, b, inset, cls) {
+    const i = inset || 0, x = b.x + i, y = b.y + i, w = b.w - 2 * i, h = b.h - 2 * i;
     if (n.k === 'as') {
-      const c = 11, x = b.x, y = b.y, w = b.w, h = b.h;
-      return el('path', { class: 'shape', d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
+      const c = Math.max(2, 11 - i * 0.6);
+      return el('path', { class: cls, d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
     }
     const rx = startingPoint(n) ? (n.span ? 11 : b.h / 2) : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
-    return el('rect', { class: 'shape', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx });
+    return el('rect', { class: cls, x: x, y: y, width: w, height: h, rx: Math.max(1, rx - i) });
   }
   const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
+  /* The status badge sits on the top left corner and the +N tag on the top right corner, clear of the text
+     and of the arrowheads, which arrive between a fifth and four fifths of the width. */
+  const CORNER = { op: 5.5, as: 4, ci: 2.5 };
+  const isFresh = n => RECENT.some(r => r.id === n.id);
   const defs = el('defs');
   svg.appendChild(defs);
   const nodeEl = {}, order = NODES.slice().sort(byPlace);
   order.forEach((n, i) => {
-    const b = L.byId[n.id];
+    const b = L.byId[n.id], extra = n.k === 'pr' ? n.unproved.length : 0;
+    const above = many(extra, 'assumed, cited or open box', 'assumed, cited or open boxes') + ' on every route above';
     const g = el('g', {
-      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (RECENT.some(r => r.id === n.id) ? ' fresh' : ''),
+      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (isFresh(n) ? ' fresh' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + KIND[n.k] + (RECENT.some(r => r.id === n.id) ? '. Recently proved' : '') + '.'
+      'aria-label': n.t + '. ' + KIND[n.k] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
-    g.appendChild(shape(n, b));
+    g.appendChild(shape(n, b, 0, 'shape'));
+    g.appendChild(shape(n, b, 3.5, 'cfill'));
     const clip = el('clipPath', { id: 'nclip-' + n.id, clipPathUnits: 'userSpaceOnUse' });
     clip.appendChild(el('rect', { x: b.x + 1, y: b.y + 1, width: b.w - 2, height: b.h - 2 }));
     defs.appendChild(clip);
@@ -98,16 +212,18 @@
     g.appendChild(copy);
     n._copy = copy; n._box = b;
     if (!startingPoint(n)) {
-      const badge = el('g', { class: 'badge', transform: `translate(${b.x + 13} ${b.y + 1})` });
+      const o = CORNER[n.k] || 3;
+      const badge = el('g', { class: 'badge', transform: `translate(${b.x + o} ${b.y + o})` });
       badge.appendChild(el('circle', { r: 8.6 }));
       badge.appendChild(n.k === 'op' ? el('text', { y: 4, 'text-anchor': 'middle' }, '?') : el('path', { d: GLYPH[n.k] }));
       g.appendChild(badge);
     }
-    const extra = n.unproved.length;
-    if (n.k === 'pr' && extra) {
-      const m = el('g', { class: 'more' });
-      m.appendChild(el('rect', { x: b.x + b.w - 37, y: b.y - 8, width: 30, height: 16, rx: 8 }));
-      m.appendChild(el('text', { x: b.x + b.w - 22, y: b.y + 3.6 }, '+' + extra));
+    if (extra) {
+      const tag = '+' + extra, pw = tag.length > 2 ? 29 : 25, cx = b.x + b.w - 3, cy = b.y;
+      const m = el('g', { class: 'plus' });
+      m.appendChild(el('title', {}, tag + ': ' + above));
+      m.appendChild(el('rect', { x: cx - pw / 2, y: cy - 8, width: pw, height: 16, rx: 8 }));
+      m.appendChild(el('text', { x: cx, y: cy + 3.6 }, tag));
       g.appendChild(m);
     }
     gNode.appendChild(g); nodeEl[n.id] = g;
@@ -135,12 +251,142 @@
   }
 
   /* ---------- inspector ---------- */
-  const panel = $('panel');
+  /* #panel scrolls; its content is drawn into #panel-body, under the close and size buttons. */
+  const scroller = $('panel'), panel = $('panel-body');
+  /* the button strip turns opaque once the panel has scrolled */
+  scroller.addEventListener('scroll', () => scroller.classList.toggle('scrolled', scroller.scrollTop > 0), { passive: true });
+  /* A formula in running text keeps the punctuation after it on its line. */
+  function gluePunctuation(elm) {
+    elm.querySelectorAll('.katex').forEach(k => {
+      if (k.closest('.eq, .nw')) return;
+      const host = k.parentNode.tagName === 'SPAN' && k.parentNode.childNodes.length === 1 ? k.parentNode : k;
+      const next = host.nextSibling;
+      if (!next || next.nodeType !== 3) return;
+      const m = /^[.,;:!?)\]’”]+/.exec(next.nodeValue);
+      if (!m) return;
+      const nw = document.createElement('span');
+      nw.className = 'nw';
+      host.parentNode.insertBefore(nw, host);
+      nw.appendChild(host);
+      nw.appendChild(document.createTextNode(m[0]));
+      next.nodeValue = next.nodeValue.slice(m[0].length);
+    });
+  }
   function math(elm) {
     if (!window.renderMathInElement) return;
     try {
-      window.renderMathInElement(elm, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+      window.renderMathInElement(elm, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+        ignoredClasses: ['eq'], throwOnError: false });
+      gluePunctuation(elm);
     } catch (err) { /* the raw formula stays readable */ }
+  }
+  /* A display formula that can wrap. KaTeX cannot break a display formula, and many of these are
+     statements in words, so the words in \text{} are set as running text in the formula's font and the
+     math between them in display style. A line breaks at a space in the words, at a top-level \quad,
+     \; or control space, and after a relation. Lines of an aligned block become lines of their own. */
+  /* A sized delimiter, \big( or \Bigr], opens (+1) or closes (-1) a pair the way \left and \right do;
+     a bare \big| is neither. */
+  function sized(cmd, rest) {
+    const m = /^(big|Big|bigg|Bigg)([lr]?)$/.exec(cmd);
+    if (!m) return 0;
+    if (m[2]) return m[2] === 'l' ? 1 : -1;
+    if (/^\s*(\(|\[|\\\{|\\langle|\\lvert|\\lVert|\\lfloor|\\lceil)/.test(rest)) return 1;
+    if (/^\s*(\)|\]|\\\}|\\rangle|\\rvert|\\rVert|\\rfloor|\\rceil)/.test(rest)) return -1;
+    return 0;
+  }
+  function texPieces(s) {
+    const out = [];
+    let buf = '', depth = 0, pair = 0, i = 0;
+    const flush = () => { if (buf.trim()) out.push({ t: 'math', v: buf }); buf = ''; };
+    while (i < s.length) {
+      const c = s[i];
+      if (c === '\\') {
+        const m = /^\\([a-zA-Z]+|[^a-zA-Z])/.exec(s.slice(i)), cmd = m[1];
+        const top = depth === 0 && pair === 0;
+        if (top && /^(text|textrm|mbox)$/.test(cmd)) {
+          let j = i + m[0].length;
+          while (s[j] === ' ') j++;
+          if (s[j] === '{') {
+            let d = 1, e = j + 1;
+            while (e < s.length && d) { if (s[e] === '\\') { e += 2; continue; } if (s[e] === '{') d++; else if (s[e] === '}') d--; e++; }
+            const body = s.slice(j + 1, e - 1);
+            if (!/[\\$]/.test(body)) { flush(); out.push({ t: 'text', v: body }); i = e; continue; }
+          }
+        }
+        if (top && /^(quad|qquad| |;)$/.test(cmd)) { flush(); out.push({ t: 'gap', v: cmd }); i += m[0].length; continue; }
+        if (cmd === 'left' || cmd === 'begin') pair++;
+        else if (cmd === 'right' || cmd === 'end') pair--;
+        else pair += sized(cmd, s.slice(i + m[0].length));
+        buf += m[0]; i += m[0].length; continue;
+      }
+      if (c === '{') depth++; else if (c === '}') depth--;
+      buf += c; i++;
+    }
+    flush();
+    /* lone punctuation between words and a gap goes with the words */
+    out.forEach((p, j) => { if (p.t === 'math' && /^\s*[,.;:]+\s*$/.test(p.v)) { p.t = 'text'; p.v = p.v.trim(); } });
+    return out;
+  }
+  /* KaTeX breaks a line after a relation or a binary operator. Only the relation is a good place, so a
+     top-level +, - or product is followed by \nobreak: |t_x - t_y| stays whole. A long sum held in one
+     sized bracket, as in S = \int [ ... ], has no relation to break at, so directly inside the outer
+     \big or \Big pair a line may break after a term; a bracket nested in it stays whole. */
+  function keepTerms(v) {
+    let out = '', depth = 0, pair = 0, big = 0;
+    const keep = () => !depth && !pair && big !== 1;
+    for (let i = 0; i < v.length; i++) {
+      const c = v[i];
+      if (c === '\\') {
+        const m = /^\\([a-zA-Z]+|[^a-zA-Z])/.exec(v.slice(i)), cmd = m[1];
+        if (cmd === 'left' || cmd === 'begin') pair++; else if (cmd === 'right' || cmd === 'end') pair--;
+        else big += sized(cmd, v.slice(i + m[0].length));
+        out += m[0]; i += m[0].length - 1;
+        if (keep() && /^(cdot|times|pm|mp|otimes|oplus|circ)$/.test(cmd)) out += '\\nobreak ';
+        continue;
+      }
+      if (c === '{') depth++; else if (c === '}') depth--;
+      out += c;
+      if (keep() && (c === '+' || c === '-')) out += '\\nobreak ';
+    }
+    return out;
+  }
+  function formulaLine(s) {
+    const pieces = texPieces(s);
+    /* A word written against a formula, as in \text{propagator}=, joins the formula as \text{}, so the
+       two never break apart and the relation keeps its spacing. */
+    pieces.forEach((p, j) => {
+      const next = pieces[j + 1];
+      if (!next || next.t === 'gap' || p.t === next.t || p.t === 'gap') return;
+      if (p.t === 'text') {
+        const w = /\S+$/.exec(p.v);
+        if (w && !/[#%&_^~{}]/.test(w[0])) { p.v = p.v.slice(0, w.index); next.v = `\\text{${w[0]}}` + next.v; }
+      } else {
+        const w = /^\S+/.exec(next.v);
+        if (w && !/[#%&_^~{}]/.test(w[0])) { next.v = next.v.slice(w[0].length); p.v += `\\text{${w[0]}}`; }
+      }
+    });
+    return '<span class="fl">' + pieces.map(p => {
+      if (p.t === 'gap') return p.v === 'qquad' ? '<span class="g2"> </span>' : p.v === 'quad' ? '<span class="g1"> </span>' : ' ';
+      if (p.t === 'text') return p.v ? `<span class="tx">${esc(p.v)}</span>` : '';
+      try { return window.katex.renderToString('\\displaystyle ' + keepTerms(p.v), { throwOnError: false }); }
+      catch (err) { return esc(p.v); }
+    }).join('') + '</span>';
+  }
+  function formulaHTML(s) {
+    if (!window.katex) return esc('\\[' + s + '\\]');
+    const env = /^\s*\\begin\{(aligned|gathered)\}([\s\S]*)\\end\{\1\}\s*$/.exec(s);
+    const lines = env ? env[2].split(/\\\\/).map(l => l.replace(/&/g, '').trim()).filter(Boolean) : [s];
+    return lines.map(formulaLine).join('');
+  }
+  /* A formula still too wide scrolls sideways, with a shadow at the edge that has more, and can take
+     focus so the keyboard can scroll it. */
+  function markWide() {
+    panel.querySelectorAll('.eq').forEach(e => {
+      const wide = e.scrollWidth > e.clientWidth + 1;
+      e.classList.toggle('wide', wide);
+      if (wide) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Formula, scrolls sideways'); }
+      else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); }
+    });
   }
   const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.k}"></span>${esc(n.t)}</button>`;
   const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.k].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
@@ -157,15 +403,39 @@
     const proofs = edges.filter(e => e.style === 'proof').length;
     const premises = edges.filter(e => e.style === 'premise').length;
     let s = 'Lean checked the stated result under its hypotheses. ';
-    if (n.unproved.length) s += 'Its proof paths include ' + many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
+    const some = n.unprovedSome.length;
+    if (n.unproved.length) s += (some ? 'Every route above it includes ' : 'Its proof paths include ') +
+      many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
+    if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
+      ' on some routes but not all, and one complete route is enough. ';
     if (edges.length) s += 'The paths above contain ' + many(proofs, 'Lean proof link', 'Lean proof links') + ', ' +
       many(premises, 'stated premise', 'stated premises') + ' and ' + many(edges.length - proofs - premises, 'other link', 'other links') + '.';
     return s;
   }
   const GITHUB = 'https://github.com/kuprel/physics-lean/blob/main/lean/';
+  /* A declaration's text is its docstring and then its signature. The docstring is prose: its lines are
+     joined, and a line that starts with * or - starts an item of a list. */
+  function declParts(text) {
+    const m = /^\s*\/--([\s\S]*?)-\/\s*([\s\S]*)$/.exec(text || '');
+    return m ? { doc: m[1].trim(), sig: m[2].trim() } : { doc: '', sig: (text || '').trim() };
+  }
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  function docHTML(doc) {
+    return doc.split(/\n\s*\n/).map(par => {
+      const items = [], lines = par.split('\n');
+      let lead = [];
+      lines.forEach(l => {
+        if (/^\s*[*-]\s/.test(l)) items.push(l.replace(/^\s*[*-]\s+/, ''));
+        else if (items.length) items[items.length - 1] += ' ' + l.trim();
+        else lead.push(l.trim());
+      });
+      return (lead.length ? `<p>${inline(lead.join(' '))}</p>` : '') +
+        (items.length ? `<ul>${items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>` : '');
+    }).join('');
+  }
+  /* The Lean names of a box. Each opens to its docstring and statement; a box with many names starts
+     with them closed, so the panel stays short. */
   function leanList(n) {
-    if (!(n.lean && n.lean.length))
-      return '<p class="note">This claim is not written in Lean.</p>';
     const decls = window.MAP_DECLS || {};
     const files = {};
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
@@ -173,17 +443,23 @@
       const i = ref.indexOf(':');
       (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push({ name: ref.slice(i + 1), ref: ref });
     });
+    const open = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length <= 3;
     return Object.keys(files).map(f => `<span class="file"><b>${esc(f)}.lean</b></span>` +
       files[f].map(item => {
         const d = decls[item.ref];
         const mark = fresh.has(item.name) ? ' new' : '';
         const badge = fresh.has(item.name) ? '<b class="fresh">new</b>' : '';
         const name = esc(item.name) + badge;
-        const head = d
-          ? `<a class="thm${mark}" href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>`
-          : `<span class="thm${mark}">${name}</span>`;
-        const body = d && d.text ? `<pre class="sig">${esc(d.text)}</pre>` : '';
-        return head + body;
+        const href = d ? `${GITHUB}${d.file}#L${d.line}` : '';
+        if (!(d && d.text)) return `<div class="decl bare">` + (d
+          ? `<a class="thm${mark}" href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
+          : `<span class="thm${mark}">${name}</span>`) + '</div>';
+        /* the name alone opens the details, and the link to the source sits inside them, so a
+           summary never holds a second control */
+        const p = declParts(d.text);
+        return `<details class="decl"${open ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
+          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') +
+          `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a></div></details>`;
       }).join('')).join('');
   }
   /* A reference is a key of MAP_SOURCES, optionally followed by # and a place in that work. */
@@ -218,40 +494,54 @@
       '<code>' + path.map(esc).join(' → ') + '</code>' : linkNotes[kind];
     return '<li>' + label + explanation + '</li>';
   }
+  let shownId = null, kept = null;
   function info(id) {
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
-    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2>${esc(n.t)}</h2><p>${esc(n.x)}</p>`;
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2><p>${esc(n.x)}</p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
     h += formula
-      ? `<h3>In mathematics</h3><div class="eq">\\[${esc(formula)}\\]</div>`
+      ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">This claim has no mathematical statement.</p>`;
-    h += `<h3>In Lean</h3><div class="lean">${leanList(n)}</div>`;
-    h += `<h3>In the literature</h3>${sourceList(n)}`;
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
+    /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
+    if (n.k === 'pr' && n.unprovedSome.length) h += `<p class="note">On some routes only:</p><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
     if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
     if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
-    panel.innerHTML = h; panel.scrollTop = 0; math(panel);
+    const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
+    const shut = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
+    h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
+      `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>');
+    h += `<h3>In the literature</h3>${sourceList(n)}`;
+    panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
+    shownId = id; scroller.classList.toggle('pinned', id === pinned);
   }
   const count = {}; NODES.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
   const wholeCount = NODES.filter(n => n.whole).length, proofCount = L.edges.filter(e => e.style === 'proof').length;
-  const line = dash => `<svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
+  const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
-    panel.innerHTML = `<h2>How to read the map</h2>
-${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
+    const touch = coarse.matches;
+    const use = touch
+      ? '<p>Tap a box to read it here in plain words. That also lights up everything it rests on, back to the axioms (a box of pure mathematics, such as curvature, rests on none), and in blue everything that follows from it. Tap it again to let it go.</p>'
+      : '<p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms (a box of pure mathematics, such as curvature, rests on none), and in blue everything that follows from it. Press <kbd>Esc</kbd> to let it go.</p>';
+    const zoom = (touch ? '<p>Pinch to zoom and drag to move. ' : '<p>Scroll or pinch to zoom and drag to move. ') +
+      'Zoom in and a box opens. Far away only the axioms and the regions are named: point at a box, or tap it, to see its name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>';
+    const find = (touch ? '<p>To find a box, use the search at the top. ' : '<p>To find a box, type in the search field, or press <kbd>/</kbd> first. ') +
+      'It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub, and the arrow beside it shows its statement. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>';
+    panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
+${colorGuide()}
 <p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
-<p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms, and in blue everything that follows from it.</p>
-<p>Zoom in and a box opens. Far away it is only a name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>
-<p>To find a box, type in the search field, or press <kbd>/</kbd> first. It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>
+${use}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has nothing unproved above it. A tag such as +3 counts the boxes above it that are assumed, cited or open.</span></li>
+<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has a complete route above it with no box that is assumed, cited or open; an ordinary box needs every box above it, while a box marked as having alternatives needs only one of them. An arrow on that route may still lack a Lean proof. A tag such as +3 counts the assumed, cited or open boxes that every route above it passes through.</span></li>
+<li><span class="sw pr fresh"></span><span><b>Recently proved.</b> A checked box drawn in green, for the latest proofs listed below.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
 <li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
@@ -260,31 +550,57 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 <ul class="keylist">
 <li>${line()}<span><b>Proof.</b> A listed theorem uses an earlier theorem, directly or through other declarations. The index reads Lean’s compiled proof terms.</span></li>
 <li>${line('1 3')}<span><b>Premise.</b> The map records a starting point or hypothesis. The proof takes it as given.</span></li>
-<li>${line('4 3')}<span><b>Other link.</b> A citation, an open question, a physical interpretation, or two checked results without a proof linking them.</span></li>
+<li>${line('4 3')}<span><b>Other link.</b> A citation or an open question.</span></li>
+<li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
+${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
+<h3>Zoom and search</h3>
+${zoom}
+${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">${NODES.length} boxes: ${count.ax} axioms, one setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} nothing unproved above. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
+<p class="tally">${NODES.length} boxes: ${count.ax} axioms, one setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} a complete route above with no assumed, cited or open box. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
+    scroller.scrollTop = 0; shownId = null;
   }
-  function show() { const id = hovered || pinned; if (id) info(id); else if (searchSet) results(); else intro(); }
+  /* While a box is pinned, a box passed over with the mouse shows in the panel for a moment. The pinned
+     box's panel is kept aside as it was, scrolled and opened, and comes back when the pointer leaves. */
+  function show() {
+    const id = hovered || pinned;
+    if (id && id === shownId) { scroller.classList.toggle('pinned', id === pinned); return; }
+    if (pinned && shownId === pinned && id !== pinned) kept = { id: pinned, nodes: [...panel.childNodes], top: scroller.scrollTop };
+    if (id && kept && kept.id === id) {
+      panel.replaceChildren(...kept.nodes); scroller.scrollTop = kept.top; kept = null;
+      shownId = id; scroller.classList.add('pinned'); return;
+    }
+    if (kept && kept.id !== pinned) kept = null;
+    if (id) info(id);
+    else { shownId = null; scroller.classList.remove('pinned'); if (searchSet) results(); else intro(); }
+  }
 
   /* ---------- zoom and pan ---------- */
   const view = { k: 1, x: 0, y: 0 }, zoomLevel = $('zoom-level');
   const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let touched = false, frame = 0;
-  function used() { touched = true; $('stage').classList.add('used'); }
+  /* The hint at the foot of the stage goes once the map is used: zoomed, dragged, or a box opened. */
+  function hideHint() { $('stage').classList.add('used'); }
+  function used() { touched = true; hideHint(); }
   const box = () => svg.getBoundingClientRect();
-  const fitK = () => { const r = box(); return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28) / L.H)); };
-  /* How many readable lines fit in a box of this height at zoom k.
-     The type stays about the same size on screen, so a closer box holds more lines. */
+  // Fit keeps clear of the zoom buttons and hint at the foot of the stage, and on narrow phones of the hint at the top.
+  const narrow = matchMedia('(max-width:600px)');
+  const reserve = () => ({ top: narrow.matches ? 40 : 0, foot: 48 });
+  const fitK = () => { const r = box(), m = reserve();
+    return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28 - m.top - m.foot) / L.H)); };
+  /* Labels. Up to 100% the type grows with the map, so every box shows its whole designed label at one
+     size. Past 100% the type keeps its screen size and a closer box holds more lines: the first sentence,
+     the formula and the Lean names. Below READ px on screen a box shows no words, except the axiom tags,
+     the setting and the titles, which keep a readable screen size. */
+  const LABEL = 12.5, READ = 6.5, TAG = 11;
+  const isFar = k => LABEL * k < READ;
   function lineBudget(k, h) {
-    const screenH = h * k;
-    if (screenH < 22) return { n: 0, fs: 12 / Math.max(k, 0.05), lh: 16 };
-    const screenFs = screenH < 34 ? 10.5 : 12.5;
-    const fs = screenFs / k, lh = fs * 1.28;
+    const fs = k >= 1 ? LABEL / k : LABEL, lh = fs * 1.28;
     return { n: Math.max(1, Math.min(12, Math.floor((h - 7) / lh))), fs: fs, lh: lh };
   }
   const TEX_WORD = {
@@ -352,18 +668,30 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     }
     return t.slice(0, cut).trim();
   }
-  function wrapWords(text, chars) {
+  const WEIGHT = { more: '500', eq: 'italic 600', code: '450', 'code fresh': '650', tag: '800' };
+  const fontOf = (kind, fs) => (WEIGHT[kind] || '600') + ' ' + fs.toFixed(2) + 'px ' + (/code/.test(kind) ? MONO : DISPLAY);
+  const widthOf = (t, kind, fs) => measure(t, fontOf(kind, fs));
+  /* End a line with an ellipsis, shortened to fit. */
+  function ellipsis(t, kind, fs, width) {
+    let s = t.replace(/[\s,;:.…]+$/, '');
+    while (s && widthOf(s + '…', kind, fs) > width) s = (s.includes(' ') ? s.slice(0, s.lastIndexOf(' ')) : s.slice(0, -1)).replace(/[\s,;:.]+$/, '');
+    return s + '…';
+  }
+  function wrapWords(text, kind, fs, width) {
     const words = text.split(' ').filter(Boolean), out = [];
     let cur = '';
     words.forEach(w => {
       const next = cur ? cur + ' ' + w : w;
-      if (cur && next.length > chars) { out.push(cur); cur = w; }
+      if (cur && widthOf(next, kind, fs) > width) { out.push(cur); cur = w; }
       else cur = next;
     });
     if (cur) out.push(cur);
-    return out;
+    return out.map(t => widthOf(t, kind, fs) > width ? ellipsis(t, kind, fs, width) : t);
   }
-  function extraLines(n, slots, chars) {
+  /* The lines added below the label as a box comes closer. A text that does not fit whole is shown only
+     if three or more of its lines fit; it then ends with an ellipsis and nothing comes after it.
+     A Lean name that does not fit is left out. */
+  function extraLines(n, slots, width, fs) {
     const out = [], bits = [];
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
     const names = (n.lean || []).map(ref => ref.slice(ref.indexOf(':') + 1));
@@ -373,124 +701,104 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     const eq = n.eq ? plainTex(n.eq) : '';
     if (eq) bits.push({ t: eq, k: 'eq', wrap: true });
     names.filter(nm => !fresh.has(nm)).slice(0, 3).forEach(nm => bits.push({ t: nm, k: 'code', wrap: false }));
-    for (let i = 0; i < bits.length && out.length < slots; i++) {
-      const lines = bits[i].wrap ? wrapWords(bits[i].t, chars) : [bits[i].t];
-      for (let j = 0; j < lines.length && out.length < slots; j++) {
-        if (lines[j].length > chars) { if (!bits[i].wrap) break; continue; }
-        out.push({ t: lines[j], k: bits[i].k });
+    for (const bit of bits) {
+      const room = slots - out.length;
+      if (room <= 0) break;
+      if (!bit.wrap) { if (widthOf(bit.t, bit.k, fs) <= width) out.push({ t: bit.t, k: bit.k, fs: fs }); continue; }
+      const lines = wrapWords(bit.t, bit.k, fs, width);
+      if (lines.length > room) {
+        if (room < 3) continue;
+        lines.length = room;
+        lines[room - 1] = ellipsis(lines[room - 1], bit.k, fs, width);
+        lines.forEach(t => out.push({ t: t, k: bit.k, fs: fs }));
+        break;
       }
+      lines.forEach(t => out.push({ t: t, k: bit.k, fs: fs }));
     }
     return out;
   }
   function boxWidth(n) { return n._box.w - (n.span ? 36 : 28); }
   function tagOf(n) { return n.k === 'ax' && !n.span ? 'tag' : ''; }
-  /* Every designed line, once each one fits. Otherwise only the first line. */
-  function rowsFor(n, budget) {
-    const claim = n.l.split('|').map(s => s.trim()).filter(Boolean);
-    const width = boxWidth(n);
-    const chars = Math.max(4, Math.floor(width / (budget.fs * 0.56)));
-    const brief = claim[0].replace(/[,:;]$/, '');
-    if (budget.n < claim.length) {
-      return { rows: [{ t: brief, k: tagOf(n), fs: budget.fs }], claims: 1, width: width };
+  /* The rows of a box at zoom k. The designed lines always go together: if one is too wide, all of them
+     shrink to the size that fits, so a label is never cut to its first words. */
+  function rowsFor(n, k) {
+    const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
+    if (n.span) {
+      const fs = Math.min(Math.max(k >= 1 ? 14 / k : 14, 10.5 / k), b.h * 0.74);
+      if (fs * k < 6) return [];
+      const one = claim.join(' '), w = widthOf(one, '', fs);
+      const rows = [{ t: one, k: '', fs: w > width ? fs * width / w : fs }];
+      const slots = Math.floor((b.h - 7) / (fs * 1.28)) - 1;
+      return slots > 0 ? rows.concat(extraLines(n, slots, width, Math.min(fs, LABEL / k))) : rows;
     }
-    const rows = claim.map((t, j) => ({ t: t, k: j === 0 ? tagOf(n) : '', fs: budget.fs }));
-    extraLines(n, budget.n - claim.length, chars).forEach(row => { row.fs = budget.fs; rows.push(row); });
-    return { rows: rows, claims: claim.length, width: width };
-  }
-  function textWidth(node) {
-    try { return node.getComputedTextLength(); }
-    catch (err) { return 0; }
-  }
-  /* Largest type that stays at least 8px on screen and still fits the box. */
-  function shrinkBrief(n, row, width) {
-    const b = n._box;
-    const minFs = 8 / Math.max(view.k, 0.05);
-    if (minFs > row.fs) return null;
-    const measure = fs => {
-      const probe = el('text', { x: b.cx, y: b.y + b.h / 2, class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
-      probe.style.fontSize = fs.toFixed(2) + 'px';
-      n._copy.appendChild(probe);
-      const w = textWidth(probe);
-      probe.remove();
-      return w;
-    };
-    if (measure(minFs) > width) return null;
-    if (measure(row.fs) <= width) return { t: row.t, k: row.k, fs: row.fs };
-    let lo = minFs, hi = row.fs, best = minFs;
-    for (let i = 0; i < 8; i++) {
-      const mid = (lo + hi) / 2;
-      if (measure(mid) <= width) { best = mid; lo = mid; }
-      else hi = mid;
+    if (isFar(k)) {
+      const fs = Math.min(TAG / k, b.h * 0.62);
+      return n.k === 'ax' && fs * k >= 7 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
     }
-    return { t: row.t, k: row.k, fs: best };
+    const budget = lineBudget(k, b.h), tag = tagOf(n);
+    const widest = Math.max(...claim.map((t, j) => widthOf(t, j ? '' : tag, budget.fs)));
+    const fs = widest > width ? budget.fs * width / widest : budget.fs;
+    const rows = claim.map((t, j) => ({ t: t, k: j ? '' : tag, fs: fs }));
+    const slots = budget.n - claim.length;
+    return slots > 0 ? rows.concat(extraLines(n, slots, width, budget.fs)) : rows;
   }
   let detailKey = '';
+  /* Rows centered as a block on the box, by the middle of their capitals. */
   function layoutRows(n, rows) {
     const g = n._copy, b = n._box;
     while (g.firstChild) g.removeChild(g.firstChild);
     if (!rows.length) return;
     const lhOf = row => row.fs * 1.28;
     const block = rows.reduce((sum, row) => sum + lhOf(row), 0);
-    const top = rows[0].fs;
-    let y = b.y + Math.max(top * 0.92, (b.h - block) / 2 + top * 0.78);
-    if (!startingPoint(n) && rows.length > n.l.split('|').length) y = Math.max(y, b.y + 14);
+    let y = b.y + (b.h - block) / 2 + lhOf(rows[0]) / 2 + rows[0].fs * 0.35;
     const maxY = b.y + b.h - 3;
     rows.forEach(row => {
-      const lh = lhOf(row);
       if (y > maxY) return;
       const text = el('text', { x: b.cx, y: y.toFixed(2), class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
       text.style.fontSize = row.fs.toFixed(2) + 'px';
       g.appendChild(text);
-      y += lh;
+      y += lhOf(row);
     });
   }
   function paintDetail() {
-    const probe = lineBudget(view.k, G.NODEH);
-    const wide = lineBudget(view.k, G.BANNER_H);
-    const key = probe.n + ':' + wide.n + ':' + Math.round(view.k * 40);
+    const k = view.k, far = isFar(k);
+    const key = (far ? 'far' : lineBudget(k, G.NODEH).n) + ':' + Math.round(k * 40);
     if (key === detailKey) return;
     detailKey = key;
-    world.dataset.lod = String(probe.n);
-    NODES.forEach(n => {
-      const budget = n.span ? lineBudget(view.k, n._box.h) : probe;
-      if (!budget.n) { while (n._copy.firstChild) n._copy.removeChild(n._copy.firstChild); return; }
-      const built = rowsFor(n, budget);
-      layoutRows(n, built.rows);
-      const kids = [...n._copy.children];
-      let overflow = false;
-      for (let i = 0; i < built.claims && i < kids.length; i++) {
-        if (textWidth(kids[i]) > built.width + 0.5) overflow = true;
-      }
-      if (overflow) {
-        const brief = shrinkBrief(n, { t: built.rows[0].t.replace(/[,:;]$/, ''), k: tagOf(n), fs: budget.fs }, built.width);
-        layoutRows(n, brief ? [brief] : []);
-        return;
-      }
-      for (let i = kids.length - 1; i >= built.claims; i--) {
-        if (textWidth(kids[i]) > built.width + 0.5) kids[i].remove();
-      }
-    });
+    world.dataset.lod = far ? '0' : String(lineBudget(k, G.NODEH).n);
+    NODES.forEach(n => layoutRows(n, rowsFor(n, k)));
   }
   function apply() {
-    world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`);
-    world.style.setProperty('--k', view.k.toFixed(3));
-    const far = clamp((0.62 - view.k) / 0.28, 0, 1);
-    gReg.style.opacity = (0.05 + far * 0.32).toFixed(3);
-    zoomLevel.textContent = Math.round(view.k * 100) + '%';
+    const k = view.k;
+    world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
+    world.style.setProperty('--k', k.toFixed(3));
+    const far = clamp((0.62 - k) / 0.28, 0, 1);
+    gReg.style.opacity = (0.08 + far * 0.4).toFixed(3);
+    /* titles keep a readable size far away and do not grow past about 30px on screen */
+    regions.forEach(r => {
+      const fs = Math.min(r.F, 30 / k);
+      r.text.style.fontSize = fs.toFixed(1) + 'px';
+      r.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
+    });
+    parts.forEach(p => { p.text.style.fontSize = Math.max(13, Math.min(9.5 / k, p.room / p.per)).toFixed(1) + 'px'; });
+    zoomLevel.textContent = Math.round(k * 100) + '%';
     paintDetail();
     placeTip();
   }
-  /* a small name tag at the pointer, for when the map is too small to read */
+  /* A small name tag above a box, for when the map is too small to read: at the pointer, or on the box
+     a finger picked. */
   const tip = $('tip');
+  let tapped = false;
   function placeTip() {
-    const id = hovered;
-    if (!id || G.NODEH * view.k >= 22) { tip.hidden = true; return; }
+    const id = hovered || (tapped && pinned);
+    if (!id || !isFar(view.k)) { tip.hidden = true; return; }
     const b = L.byId[id], r = box(), above = b.y * view.k + view.y - 8;
     tip.textContent = byId[id].t;
     tip.classList.toggle('below', above < 44);
-    tip.style.left = clamp(b.cx * view.k + view.x, 96, Math.max(96, r.width - 96)) + 'px';
-    tip.style.top = (above < 44 ? (b.y + b.h) * view.k + view.y + 8 : above) + 'px';
     tip.hidden = false;
+    const half = tip.offsetWidth / 2 + 6;
+    tip.style.left = clamp(b.cx * view.k + view.x, half, Math.max(half, r.width - half)) + 'px';
+    tip.style.top = (above < 44 ? (b.y + b.h) * view.k + view.y + 8 : above) + 'px';
   }
   function hold() {
     const r = box(), w = L.W * view.k, h = L.H * view.k, m = 90;
@@ -507,17 +815,23 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
       if (u < 1) frame = requestAnimationFrame(step);
     })(t0);
   }
-  function fit(animate) { const r = box(), k = fitK(); go({ k: k, x: (r.width - L.W * k) / 2, y: (r.height - L.H * k) / 2 }, animate); }
+  function fit(animate) { const r = box(), k = fitK(), m = reserve();
+    go({ k: k, x: (r.width - L.W * k) / 2, y: m.top + (r.height - m.top - m.foot - L.H * k) / 2 }, animate); }
   function zoomAt(px, py, f) {
     cancelAnimationFrame(frame);
     const k = clamp(view.k * f, fitK() * 0.7, 3), wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
     view.k = k; view.x = px - wx * k; view.y = py - wy * k; hold(); apply(); used();
   }
   function zoomBy(f) { const r = box(); zoomAt(r.width / 2, r.height / 2, f); }
+  /* Center a box. Near an edge of the map, such as the setting banner at the top, the map's edge stays
+     at the side of the stage instead of leaving an empty band. */
   function center(id, animate) {
-    const r = box(), b = L.byId[id], k = clamp(Math.max(view.k, 0.95), 0.2, 1.25);
+    const r = box(), b = L.byId[id], k = clamp(Math.max(view.k, 0.95), 0.2, 1.25), m = 16;
+    let x = r.width / 2 - b.cx * k, y = r.height / 2 - b.cy * k;
+    if (L.W * k > r.width - 2 * m) x = clamp(x, r.width - m - L.W * k, m);
+    if (L.H * k > r.height - 2 * m) y = clamp(y, r.height - m - L.H * k, m);
     touched = true;
-    go({ k: k, x: r.width / 2 - b.cx * k, y: r.height / 2 - b.cy * k }, animate);
+    go({ k: k, x: x, y: y }, animate);
   }
   function seen(id) {
     const r = box(), b = L.byId[id], x = b.cx * view.k + view.x, y = b.cy * view.k + view.y;
@@ -533,7 +847,9 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 
   const ptrs = new Map();
   let drag = null, moved = false, pinch = null;
+  let pointerKind = 'mouse';
   svg.addEventListener('pointerdown', e => {
+    pointerKind = e.pointerType || 'mouse';
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     cancelAnimationFrame(frame);
     if (ptrs.size === 1) { drag = { px: e.clientX, py: e.clientY, x: view.x, y: view.y }; moved = false; }
@@ -564,23 +880,57 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   }
   svg.addEventListener('pointerup', lift);
   svg.addEventListener('pointercancel', lift);
+  /* At far zoom a finger may land beside a small box: take the nearest box within 22px of the tap. */
+  function nearBox(e) {
+    const r = box(), wx = (e.clientX - r.left - view.x) / view.k, wy = (e.clientY - r.top - view.y) / view.k;
+    let best = null, d = 22 / view.k;
+    NODES.forEach(n => {
+      const b = L.byId[n.id], dd = Math.hypot(Math.max(0, b.x - wx, wx - b.x - b.w), Math.max(0, b.y - wy, wy - b.y - b.h));
+      if (dd < d) { d = dd; best = n.id; }
+    });
+    return best;
+  }
   svg.addEventListener('click', e => {
     if (moved) { moved = false; return; }
     const g = e.target.closest ? e.target.closest('.node') : null;
-    pin(g ? (pinned === g.dataset.id ? null : g.dataset.id) : null);
+    const touch = pointerKind !== 'mouse';
+    /* the near-tap fallback only at far zoom, where boxes are smaller than a finger; closer in, a tap
+       on the background between boxes clears the selection */
+    const id = g ? g.dataset.id : (touch && isFar(view.k)) ? nearBox(e) : null;
+    pin(id ? (pinned === id ? null : id) : null, { push: true });
+    tapped = touch && !!pinned;
+    placeTip();
   });
 
   /* ---------- hover, pin, keyboard ---------- */
   function hover(id) { if (hovered === id) return; hovered = id; paint(); show(); }
-  function setHash(id) {
-    try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); }
+  /* A box the reader opens is a step in the browser's history, so Back returns to the box before. */
+  function setHash(id, push) {
+    const same = (location.hash || '').slice(1) === (id || '');
+    try {
+      const url = id ? '#' + id : location.pathname + location.search;
+      if (push && !same) history.pushState(null, '', url); else history.replaceState(null, '', url);
+    }
     catch (err) { try { location.hash = id || ''; } catch (err2) { /* the hash is optional */ } }
   }
+  const panelStatus = $('panel-status');
   function pin(id, opts) {
-    pinned = id; hovered = null;
-    if (id) { kindFilter = null; keys(); }
-    paint(); show(); setHash(id);
+    pinned = id; hovered = null; tapped = false; kept = null;
+    if (id) { kindFilter = null; keys(); hideHint(); }
+    paint(); show(); setHash(id, opts && opts.push);
+    panelStatus.textContent = id ? byId[id].t + '. ' + KIND[byId[id].k] + '. Its details are in the panel.' : '';
     if (id && opts && opts.center) center(id, true);
+  }
+  /* Focus moves to the new heading of the panel, so a keyboard reader stays in the panel. */
+  function focusHead() { const h = panel.querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
+  /* Focus returns to a box without opening it in the panel, as a keyboard focus would. */
+  let quiet = false;
+  function focusNode(id) { if (!nodeEl[id]) return; quiet = true; nodeEl[id].focus({ preventScroll: true }); quiet = false; }
+  function unpin() {
+    const was = pinned;
+    if (!was) return;
+    pin(null, { push: true });
+    focusNode(was);
   }
   gNode.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse' || (drag && moved)) return;
@@ -591,14 +941,17 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     const g = e.target.closest('.node');
     if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) hover(null);
   });
-  gNode.addEventListener('focusin', e => {
-    const g = e.target.closest('.node'); if (!g) return;
+  /* Focus is followed on the stage, an HTML element: a focus listener on an SVG group would make the
+     group itself a tab stop in Chrome. */
+  const stage = $('stage');
+  stage.addEventListener('focusin', e => {
+    const g = e.target.closest ? e.target.closest('.node') : null; if (!g) return;
     order.forEach(n => nodeEl[n.id].setAttribute('tabindex', n.id === g.dataset.id ? 0 : -1));
     let keyboard = false;
     try { keyboard = g.matches(':focus-visible'); } catch (err) { keyboard = true; }
-    if (keyboard) { hover(g.dataset.id); if (!seen(g.dataset.id)) center(g.dataset.id, true); }
+    if (keyboard && !quiet) { hover(g.dataset.id); if (!seen(g.dataset.id)) center(g.dataset.id, true); }
   });
-  gNode.addEventListener('focusout', () => hover(null));
+  stage.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.node')) hover(null); });
   function nearest(id, dx, dy) {
     const a = L.byId[id]; let best = null, score = Infinity;
     NODES.forEach(n => {
@@ -618,11 +971,31 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (k === '0') { fit(true); return; }
     if (!g) return;
     const id = g.dataset.id;
-    if (k === 'Enter' || k === ' ') { e.preventDefault(); pin(pinned === id ? null : id); hover(id); }
-    else if (k === 'Escape') pin(null);
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); pin(pinned === id ? null : id, { push: true }); hover(id); }
+    else if (k === 'Escape') pin(null, { push: true });
     else if (ARROW[k]) { const t = nearest(id, ARROW[k][0], ARROW[k][1]); if (t) { e.preventDefault(); nodeEl[t].focus(); } }
   });
-  panel.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) pin(b.dataset.go, { center: true }); });
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (b) { pin(b.dataset.go, { center: true, push: true }); focusHead(); }
+  });
+  $('panel-close').addEventListener('click', unpin);
+  /* On a phone the panel can take most of the height, to read, and give it back to the map. */
+  const tallBtn = $('panel-tall');
+  tallBtn.addEventListener('click', () => {
+    const tall = $('main').classList.toggle('tall');
+    tallBtn.setAttribute('aria-expanded', String(tall));
+    tallBtn.setAttribute('aria-label', tall ? 'Make the panel shorter' : 'Make the panel taller');
+    /* the map changed height, so bring the box back into view */
+    requestAnimationFrame(() => { if (pinned) center(pinned, true); });
+  });
+  /* Escape lets go of the pinned box from anywhere but a field; on the map the map's own key does it. */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !pinned || e.defaultPrevented) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || svg.contains(t))) return;
+    unpin();
+  });
 
   /* ---------- key, zoom buttons, views ---------- */
   const chips = [...document.querySelectorAll('.chip[data-kind]')];
@@ -635,6 +1008,51 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
       pinned = null; hovered = null; setHash(null); keys(); paint(); show(); setView('map');
     });
   });
+  /* The legend scrolls when even its smallest form does not fit; a fade marks the edge that has more. */
+  const keysEl = document.querySelector('.keys');
+  function keyFade() {
+    const more = keysEl.scrollWidth - keysEl.clientWidth;
+    keysEl.classList.toggle('more-l', more > 1 && keysEl.scrollLeft > 1);
+    keysEl.classList.toggle('more-r', more > 1 && keysEl.scrollLeft < more - 1);
+  }
+  keysEl.addEventListener('scroll', keyFade, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(keyFade).observe(keysEl);
+  if (document.fonts) document.fonts.ready.then(keyFade);
+  keyFade();
+  /* Tab follows the eye. Where the bar has two rows, Map and List share the legend's row, so they
+     follow it in the page; elsewhere they sit at the end of the bar and come last. */
+  const segEl = document.querySelector('.bar .seg');
+  const mq = q => window.matchMedia ? window.matchMedia(q) : { matches: false };
+  const narrowBar = mq('(max-width: 860px)'), sideBar = mq('(max-width: 860px) and (max-height: 500px) and (orientation: landscape)');
+  function placeSeg() {
+    const up = narrowBar.matches && !sideBar.matches;
+    if (up === (keysEl.nextElementSibling === segEl)) return;
+    const f = document.activeElement;
+    if (up) keysEl.after(segEl); else keysEl.parentNode.append(segEl);
+    if (f && segEl.contains(f)) f.focus();
+  }
+  [narrowBar, sideBar].forEach(m => m.addEventListener && m.addEventListener('change', placeSeg));
+  placeSeg();
+  /* Where the arrow key does not fit in the bar, its button opens it under the button, inside the window.
+     Escape closes it and nothing else, so a pinned box stays pinned. */
+  const akey = $('akey'), akeyPop = $('akey-pop');
+  if (akeyPop && akeyPop.showPopover) {
+    const placePop = w => {
+      const b = akey.getBoundingClientRect();
+      akeyPop.style.left = Math.max(8, Math.min(b.left, innerWidth - 8 - w)) + 'px';
+      akeyPop.style.top = Math.round(b.bottom + 6) + 'px';
+    };
+    akeyPop.addEventListener('beforetoggle', e => { if (e.newState === 'open') placePop(Math.min(368, innerWidth - 16)); });
+    akeyPop.addEventListener('toggle', e => {
+      const open = e.newState === 'open';
+      akey.classList.toggle('on', open);
+      if (open) placePop(akeyPop.offsetWidth);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && akeyPop.matches(':popover-open')) { e.preventDefault(); akeyPop.hidePopover(); akey.focus(); }
+    }, true);
+    addEventListener('resize', () => { if (akeyPop.matches(':popover-open')) akeyPop.hidePopover(); });
+  } else if (akey) akey.remove();
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
   $('zoom-fit').addEventListener('click', () => { touched = false; fit(true); });
@@ -668,6 +1086,8 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (isList && !listBuilt) buildList();
     if (isList) closeHits();
     main.hidden = isList; list.hidden = !isList;
+    /* the list draws no colors, so the color mode and its key step aside */
+    document.body.classList.toggle('listing', isList);
     $('view-map').setAttribute('aria-pressed', String(!isList));
     $('view-list').setAttribute('aria-pressed', String(isList));
     if (!isList && !touched) fit(false);
@@ -676,12 +1096,13 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   $('view-list').addEventListener('click', () => setView('list'));
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
-    setView('map'); pin(b.dataset.go); center(b.dataset.go, false);
+    setView('map'); pin(b.dataset.go, { push: true }); center(b.dataset.go, false); focusNode(b.dataset.go);
   });
 
   /* ---------- search ---------- */
   const qIn = $('q'), hitsEl = $('hits'), qClear = $('q-clear'), qStatus = $('q-status'), searchBox = $('search'), bar = $('bar');
   const coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+  if (coarse.matches) document.querySelector('.hint').textContent = 'Pinch to zoom and drag to move. Tap a box to read it.';
   const TEX = /\\\(.+?\\\)/g, MAXHITS = 12;
   /* lower case, no accents, straight quotes. The result is as long as the input, so places agree. */
   function fold(s) {
@@ -772,7 +1193,7 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (!h.loose) return '';
     if (h.loose.w === 'lean') {
       const l = h.e.lean.find(l2 => l2.f.includes(h.loose.t));
-      return l ? `<span class="hit-x lean">${markUp(l.file, terms)} ${markUp(l.name, terms)}</span>` : '';
+      return l ? `<span class="hit-x mono">${markUp(l.file, terms)} ${markUp(l.name, terms)}</span>` : '';
     }
     if (h.loose.w === 'src') {
       const r = h.e.src.find(r2 => r2.f.includes(h.loose.t));
@@ -788,10 +1209,10 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   }
   const tally = () => (hits.length ? many(hits.length, 'box matches', 'boxes match') : 'No box matches') + ' “' + qIn.value.trim() + '”.';
   function results() {
-    panel.innerHTML = `<h2>Search</h2><p>${esc(tally())}${hits.length ? (hits.length === 1 ? ' It is' : ' They are') + ' lit on the map.' : ''}</p>` +
+    panel.innerHTML = `<h2 tabindex="-1">Search</h2><p>${esc(tally())}${hits.length ? (hits.length === 1 ? ' It is' : ' They are') + ' lit on the map.' : ''}</p>` +
       (hits.length ? `<div class="chips">${hits.map(h => link(h.n)).join('')}</div><p class="note">Pick a box to read it. Clear the search to see the whole map again.</p>`
         : '<p class="note">Try a shorter word, a name such as Maxwell, or the name of a Lean theorem.</p>');
-    panel.scrollTop = 0;
+    scroller.scrollTop = 0; shownId = null;
   }
   function closeHits() {
     hitsEl.hidden = true; hitsEl.innerHTML = ''; active = -1;
@@ -821,8 +1242,8 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   }
   function pick(i) {
     const h = hits[i]; if (!h) return;
-    closeHits(); pin(h.n.id, { center: true });
-    if (coarse.matches) qIn.blur();
+    closeHits(); pin(h.n.id, { center: true, push: true });
+    if (coarse.matches) { qIn.blur(); focusHead(); }
   }
   function runSearch() {
     const res = find(qIn.value);
@@ -882,43 +1303,58 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
 
   /* ---------- color modes ---------- */
   /* Status is the default look. Another mode fills each box from the blue ramp in map.css
-     (--ramp-0 is near zero, --ramp-n steps) and keeps the outlines, so the status still reads.
-     A box with no value keeps the plain surface. The mode is kept in the URL as ?color=. */
-  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
-    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
+     (--ramp-0 is near zero, --ramp-n steps) inside a mat of the surface color, and keeps the status
+     outlines, so the status still reads. A box with no value keeps the plain surface. The mode is kept
+     in the URL as ?color=. */
   const DEBT_SAY = { as: ['assumed', 'assumed'], ci: ['cited', 'cited'], op: ['open', 'open'],
     arrow: ['arrow without a Lean proof', 'arrows without a Lean proof'] };
   const dayOf = (v, time) => new Date(v).toLocaleString('en-US', time
     ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' });
   const COLOR = {
-    unproved: { label: 'Unproved above', none: '', value: i => i.debts.length, end: String,
+    unproved: { label: 'Gaps above', none: '', value: i => i.debts.length, end: String,
+      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. The status page counts the same gaps. The +N tags, which count boxes only, are hidden in this mode.',
       say: (i, v) => {
-        if (!v) return 'none';
         const c = {}; i.debts.forEach(d => { c[d.type] = (c[d.type] || 0) + 1; });
-        return v + ' (' + Object.keys(DEBT_SAY).filter(t => c[t]).map(t => c[t] + ' ' + DEBT_SAY[t][c[t] === 1 ? 0 : 1]).join(', ') + ')';
+        const some = i.someRoutes.length ? ', and ' + i.someRoutes.length + ' more on some routes only' : '';
+        if (!v) return some ? 'none on every route' + some : 'none';
+        return v + ' (' + Object.keys(DEBT_SAY).filter(t => c[t]).map(t => c[t] + ' ' + DEBT_SAY[t][c[t] === 1 ? 0 : 1]).join(', ') + ')' + some;
       } },
-    published: { label: 'First published', none: 'no cited work',
+    published: { label: 'First published', none: 'no cited work', note: 'The year of the earliest work a box cites.',
       value: i => { const y = parseInt(i.year, 10); return isFinite(y) ? y : null; }, end: String,
       say: (i, v) => v == null ? 'no cited work' : v + ', ' + i.works[0].a },
-    checked: { label: 'First checked', none: 'not checked',
+    checked: { label: 'First checked', none: 'not checked', note: 'When Lean first checked the box, from the history of the repository.',
       value: i => { const t = i.firstChecked ? Date.parse(i.firstChecked) : NaN; return isFinite(t) ? t : null; },
-      end: (v, same) => dayOf(v, same).replace(/, \d{4}$/, ''), say: (i, v) => v == null ? 'not checked by machine' : dayOf(v) },
-    lean: { label: 'Lean size', none: 'no Lean name', value: i => i.theorems || null, end: String,
+      end: (v, fine) => dayOf(v, fine).replace(/, \d{4}$/, ''), say: (i, v) => v == null ? 'not checked by machine' : dayOf(v) },
+    lean: { label: 'Lean size', none: 'no Lean name', note: 'How many Lean names a box lists.', value: i => i.theorems || null, end: String,
       say: (i, v) => v == null ? 'no Lean name' : many(v, 'Lean name', 'Lean names') }
   };
-  let colorMode = 'status';
+  let colorMode = 'status', colorSteps = [];
   const colorBin = {}, colorBox = $('color'), colorSel = $('color-mode'), colorKey = $('color-key');
+  [...colorSel.options].forEach(o => { if (COLOR[o.value]) o.textContent = COLOR[o.value].label; });
+  const stepText = s => s.lo === s.hi ? s.say(s.lo) : s.say(s.lo) + ' to ' + s.say(s.hi);
   function colorLine(n) {
     const m = COLOR[colorMode];
     if (!m || !MODEL) return '';
-    const i = MODEL.info[n.id], v = m.value(i), q = colorBin[n.id];
-    const sw = q == null ? '<i class="none"></i>' : `<i style="background:var(--ramp-${q})"></i>`;
-    return `<p class="cval">${sw}<span><b>${esc(m.label)}:</b> ${esc(m.say(i, v))}</span></p>`;
+    const i = MODEL.info[n.id], v = m.value(i), s = colorSteps[colorBin[n.id]];
+    const sw = s ? `<i style="background:var(--ramp-${s.q})"></i>` : '<i class="none"></i>';
+    const where = s ? ` <span class="step">Step ${colorBin[n.id] + 1} of ${colorSteps.length}: ${esc(stepText(s))}.</span>` : '';
+    return `<p class="cval">${sw}<span><b>${esc(m.label)}:</b> ${esc(m.say(i, v))}.${where}</span></p>`;
+  }
+  /* the key of a color mode, at the top of the panel's guide */
+  function colorGuide() {
+    const m = COLOR[colorMode];
+    if (!m || !MODEL) return '';
+    const none = NODES.filter(n => colorBin[n.id] == null).length;
+    return `<h3>Color: ${esc(m.label)}</h3><ul class="keylist">` + colorSteps.map(s =>
+      `<li><span class="sw" style="background:var(--ramp-${s.q});border-color:var(--ramp-${s.q})"></span><span>${esc(stepText(s))} <span class="step">(${many(s.count, 'box', 'boxes')})</span></span></li>`).join('') +
+      (none && m.none ? `<li><span class="sw"></span><span>Plain: ${esc(m.none)} <span class="step">(${many(none, 'box', 'boxes')})</span></span></li>` : '') +
+      `</ul><p class="note">${esc(m.note)} Steps split the boxes into groups of about equal size where ties allow, so the steps are not equal ranges.</p>`;
   }
   const rampN = () => clamp(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ramp-n'), 10) || 5, 2, 9);
   function paintColor() {
     const m = MODEL && COLOR[colorMode];
     Object.keys(colorBin).forEach(id => { delete colorBin[id]; });
+    colorSteps = [];
     NODES.forEach(n => {
       const g = nodeEl[n.id];
       g.classList.remove('val', 'empty'); g.style.removeProperty('--cfill'); g.style.removeProperty('--cink');
@@ -926,38 +1362,47 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
     if (!m) { world.removeAttribute('data-color'); colorKey.hidden = true; colorKey.innerHTML = ''; return; }
     world.setAttribute('data-color', colorMode);
     const steps = rampN(), vals = NODES.map(n => m.value(MODEL.info[n.id]));
-    const have = vals.filter(v => v != null).sort((a, b) => a - b), spans = [];
-    /* Equal-count steps: a value's step is the share of boxes below it, so equal values share a step. */
-    const stepFor = v => { let below = 0; while (below < have.length && have[below] < v) below++; return Math.min(steps - 1, Math.floor(below / have.length * steps)); };
+    const have = vals.filter(v => v != null).sort((a, b) => a - b);
+    const lo = have[0], hi = have[have.length - 1], fine = hi - lo < 3 * 864e5;
+    /* Equal-count steps: a value's step is the share of boxes below it, so equal values share a step.
+       No more steps than distinct values, and a step no box falls in is dropped. The steps left keep
+       the two ends of the ramp and spread evenly between them. */
+    const bins = Math.min(steps, new Set(have).size);
+    const binOf = v => { let below = 0; while (below < have.length && have[below] < v) below++; return Math.min(bins - 1, Math.floor(below / have.length * bins)); };
+    const byBin = {};
+    vals.forEach(v => {
+      if (v == null) return;
+      const s = byBin[binOf(v)] || (byBin[binOf(v)] = { lo: v, hi: v, count: 0 });
+      s.lo = Math.min(s.lo, v); s.hi = Math.max(s.hi, v); s.count++;
+    });
+    const usedBins = Object.keys(byBin).map(Number).sort((a, b) => a - b), u = usedBins.length;
+    colorSteps = usedBins.map((b, i) => Object.assign(byBin[b], { q: u === 1 ? steps - 1 : Math.round(i * (steps - 1) / (u - 1)), say: v => m.end(v, fine) }));
     NODES.forEach((n, j) => {
       const v = vals[j], g = nodeEl[n.id];
       if (v == null) { g.classList.add('empty'); return; }
-      const q = stepFor(v), s = spans[q] || (spans[q] = [v, v]);
-      s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v);
-      colorBin[n.id] = q; g.classList.add('val');
+      const i = usedBins.indexOf(binOf(v)), q = colorSteps[i].q;
+      colorBin[n.id] = i; g.classList.add('val');
       g.style.setProperty('--cfill', `var(--ramp-${q})`); g.style.setProperty('--cink', `var(--ramp-ink-${q})`);
     });
-    const lo = have[0], hi = have[have.length - 1], same = have.length && dayOf(lo) === dayOf(hi);
-    const end = v => m.end(v, same);
+    const end = v => m.end(v, false);   /* the bar has room for the short form; the guide gives times */
     let k = '';
     if (have.length) {
       k += `<span class="end">${esc(end(lo))}</span><span class="ramp">`;
-      for (let q = 0; q < steps; q++) {
-        const s = spans[q], t = !s ? 'No box' : s[0] === s[1] ? end(s[0]) : end(s[0]) + ' to ' + end(s[1]);
-        k += `<i style="background:var(--ramp-${q})" title="${esc(t)}"></i>`;
-      }
+      colorSteps.forEach(s => { k += `<i style="background:var(--ramp-${s.q})" title="${esc(stepText(s) + ': ' + many(s.count, 'box', 'boxes'))}"></i>`; });
       k += `</span><span class="end">${esc(end(hi))}</span>`;
     }
-    if (have.length < NODES.length) k += `<span class="none"><i></i>${esc(m.none)}</span>`;
+    if (have.length < NODES.length) k += `<span class="none" title="${esc('A plain box: ' + m.none)}"><i></i><span class="w">${esc(m.none)}</span></span>`;
     colorKey.innerHTML = k; colorKey.hidden = false;
-    colorKey.setAttribute('aria-label', m.label + (have.length ? ', from ' + end(lo) + ' in the lightest step to ' + end(hi) + ' in the deepest' : '') +
+    colorKey.setAttribute('aria-label', m.label + (u ? ', in ' + many(u, 'step', 'steps') + ', from the first to the last: ' + colorSteps.map(stepText).join('; ') : '') +
       (have.length < NODES.length ? '. A plain box: ' + m.none + '.' : '.'));
   }
   function setColor(mode, write) {
     colorMode = MODEL && COLOR[mode] ? mode : 'status';
     colorSel.value = colorMode;
     paintColor();
+    kept = null;
     if (hovered || pinned) info(hovered || pinned);
+    else if (!searchSet && write) intro();
     if (!write) return;
     try {
       const u = new URL(location.href);
@@ -970,17 +1415,24 @@ ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</u
   colorSel.addEventListener('change', () => setColor(colorSel.value, true));
   /* the ramp has its own steps per theme */
   const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', paintColor);
-  if (window.MutationObserver) new MutationObserver(paintColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const repaint = () => { paintColor(); if (!hovered && !pinned && !searchSet) intro(); };
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', repaint);
+  if (window.MutationObserver) new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   setColor(new URLSearchParams(location.search).get('color'), false);
 
   /* ---------- start ---------- */
   function fromHash(animate) {
     const id = decodeURIComponent((location.hash || '').slice(1));
-    if (byId[id]) { pinned = id; paint(); show(); center(id, animate); return true; }
+    if (byId[id]) {
+      if (pinned !== id) { pinned = id; kept = null; }
+      hideHint(); paint(); show(); center(id, animate);
+      if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].k] + '. Its details are in the panel.';
+      return true;
+    }
     return false;
   }
   if (window.ResizeObserver) new ResizeObserver(() => { if (!touched) fit(false); else { hold(); apply(); } }).observe(svg);
+  if (window.ResizeObserver) new ResizeObserver(markWide).observe(scroller);
   window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
   keys(); paint();
   if (!fromHash(false)) { fit(false); intro(); }
