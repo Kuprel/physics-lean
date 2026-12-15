@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  N5. Pass from a register to an arbitrary number of levels.
+NEXT  N6. Assemble the reconstruction on the model’s tables.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -88,7 +88,11 @@ DONE  N4. RegisterPair.pairSteps_of_local permutes arbitrary sites into
   locality. manyBits_group_eq restricts changes to a four-outcome face
   with D3. StateEffects.affine_effect and manyBits_effects give both
   directions of the trace rule using classical outcome processing.
-OPEN  N5. Use A3 to pass to any number of levels under the matrix hypotheses.
+DONE  N5. LevelFace.levelsFace_eq recovers the supported block for any
+  injection of finite outcome sets. AnyLevels.levelsFace_changes and
+  levelsFace_effects give both directions under the named A3 clauses.
+  A face unitary acts as identity on the complement when extended.
+  Compression preserves all probabilities on the face.
 OPEN  N6a and N6b. Reconstruction. Construct compatible coordinates from
   the tables and check states, effects, reversible changes and probabilities
   under one embedding. Apply the finite result to that model.

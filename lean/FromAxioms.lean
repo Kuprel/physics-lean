@@ -118,6 +118,8 @@ import FromAxioms.ManyQubitGroup
 import FromAxioms.RegisterPair
 import FromAxioms.ManyBits
 import FromAxioms.StateEffects
+import FromAxioms.LevelFace
+import FromAxioms.AnyLevels
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
