@@ -337,6 +337,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'half-helicity', name: 'classification', say: 'At fixed lightlike momentum the double cover gives all half-integer helicities on finite polarization spaces.' },
+  { id: 'massless', name: 'mirror_classification', say: 'A mirror pairs opposite nonzero helicities. Helicity zero has a single parity state.' },
+  { id: 'mass-shell', name: 'energy_momentum_in_every_frame', say: 'Varying a free path determines energy and momentum in every calibrated inertial frame.' },
+  { id: 'rod-calibration', name: 'relativity', say: 'A common transverse length standard gives reciprocal clock rates.' },
+  { id: 'signal-relay', name: 'relay_iff', say: 'Two light signals and a relay identify the strict future of an event.' },
   { id: 'jacobson', name: 'einstein_from_horizons', say: 'The local horizon law and stress conservation give one cosmological constant across the chart.' },
   { id: 'push-pull', name: 'static_response', say: 'A lower bound on the shear kinetic energy fixes the sign for a nonzero static source.' },
   { id: 'quantum-theory', name: 'quantum_theory', say: 'A3 removes one outcome at a time to recover every positive finite number of levels.' },

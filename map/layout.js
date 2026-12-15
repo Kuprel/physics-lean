@@ -35,7 +35,7 @@
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
     ['Quantum theory', 1.6, 5, 2.9, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
-    ['Space and time', 15, 3, 3.1, ['S1', 'S4', 'top-speed']],
+    ['Space and time', 15, 3, 3.1, ['S1', 'S4', 'mass-shell']],
     ['Particles and forces', 1.8, 10, 3.6, ['projective-measurement', 'spin-statistics', 'electron-shells', 'formula']],
     ['Entropy', 9.6, 10, 2.1, ['purification', 'obeys-axioms', 'boson-mode', 'equal-record']],
     ['Gravity and horizons', 14.5, 5, 4, ['top-speed', 'curvature', 'jacobson']],
