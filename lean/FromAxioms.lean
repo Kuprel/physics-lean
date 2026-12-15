@@ -140,6 +140,10 @@ import FromAxioms.SpinLift
 import FromAxioms.SpinLittle
 import FromAxioms.SpinTopology
 import FromAxioms.SpinPoincare
+import FromAxioms.SpinPower
+import FromAxioms.SpinWeights
+import FromAxioms.SpinWave
+import FromAxioms.SpinParticle
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -295,6 +299,8 @@ Each file follows one step of the page.
 | 7 | `HelicityCover` | half-integer helicities on the double cover of the proper little group |
 | 7 | `SpinFrame`, `SpinOrbit`, `SpinLift`, `SpinLittle` | two spinor lifts of every proper future-preserving frame and the two momentum stabilizers |
 | 7 | `SpinTopology`, `SpinPoincare` | continuous two-sheeted covers of the Lorentz and Poincaré groups with both orientations fixed |
+| 7 | `SpinPower`, `SpinWeights` | irreducible massive spin spaces of every integer and half-integer spin |
+| 7 | `SpinWave`, `SpinParticle` | Poincaré action on massive and massless wavefunctions and the full-turn sign |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
