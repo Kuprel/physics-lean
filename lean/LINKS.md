@@ -6,16 +6,16 @@ The result column describes proofs on this branch. A conditional result proves t
 
 | Rank | Source | Destination | Map | Result on this branch |
 |---:|---|---|---|---|
-| 1 | `anomalies` | `charges` | cited | No new proof here yet. |
+| 1 | `anomalies` | `charges` | cited | Proved implication. [AnomalyTraces.family_cancel](FromAxioms/AnomalyTraces.lean) shows that cancellation of the cubic and linear generator traces for the listed family is equivalent to the up charge 2/3 and electron charge −1. |
 | 2 | `einstein` | `lorentz-force` | cited | No new proof here yet. |
 | 3 | `einstein` | `black-hole-radius` | cited | No new proof here yet. |
 | 4 | `einstein` | `entropy-bound` | cited | No new proof here yet. |
 | 5 | `formula` | `planck` | cited | No new proof here yet. |
 | 6 | `first-order` | `einstein` | cited | Part. [FirstOrderAction](FromAxioms/FirstOrderAction.lean) identifies the cubic response and completes the first-order action modulo a divergence. The free action and prescription are inputs. |
 | 6 | `curvature` | `einstein` | cited | No new proof here yet. |
-| 7 | `charge` | `anomalies` | cited | No new proof here yet. |
-| 7 | `symmetry-group` | `anomalies` | cited | No new proof here yet. |
-| 7 | `equivalence` | `anomalies` | cited | No new proof here yet. |
+| 7 | `charge` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
+| 7 | `symmetry-group` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
+| 7 | `equivalence` | `anomalies` | cited | Part. [AnomalyTraces.polynomial](FromAxioms/AnomalyTraces.lean) extracts all four coefficients from diagonal gauge and gravitational traces. The quantum anomaly theorem is still cited. |
 | 8 | `charges` | `formula` | cited | No new proof here yet. |
 | 8 | `symmetry-group` | `formula` | cited | No new proof here yet. |
 | 8 | `maxwell-curved` | `formula` | cited | No new proof here yet. |
