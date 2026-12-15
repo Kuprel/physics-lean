@@ -138,6 +138,7 @@ import FromAxioms.AdSScalar
 import FromAxioms.BTZ
 import FromAxioms.AdSVacuumEnergy
 import FromAxioms.AdSGravity
+import FromAxioms.VacuumRigidity
 import FromAxioms.AdSBoundary
 import FromAxioms.AdSStress
 import FromAxioms.AdSSymmetry
@@ -462,6 +463,7 @@ Each file follows one step of the page.
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
 | The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
+| The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |

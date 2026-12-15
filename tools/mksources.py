@@ -259,6 +259,7 @@ ORDER = [
     ('BTZ', 'Edge · BTZ', 'FromAxioms/BTZ.lean'),
     ('AdSVacuumEnergy', 'Edge · AdSVacuumEnergy', 'FromAxioms/AdSVacuumEnergy.lean'),
     ('AdSGravity', 'Edge · AdSGravity', 'FromAxioms/AdSGravity.lean'),
+    ('VacuumRigidity', 'Edge · VacuumRigidity', 'FromAxioms/VacuumRigidity.lean'),
     ('AdSBoundary', 'Edge · AdSBoundary', 'FromAxioms/AdSBoundary.lean'),
     ('AdSStress', 'Edge · AdSStress', 'FromAxioms/AdSStress.lean'),
     ('AdSSymmetry', 'Edge · AdSSymmetry', 'FromAxioms/AdSSymmetry.lean'),

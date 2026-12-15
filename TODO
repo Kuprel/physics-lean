@@ -226,11 +226,6 @@ bekenstein
 
 ANTI-DE SITTER GRAVITY AND HOLOGRAPHY
 
-given-ads-gravity
-  Derive the relation between the AdS radius and the cosmological term in
-  arbitrary dimension. In three spacetime dimensions prove local constant
-  curvature for every vacuum solution with negative cosmological constant.
-
 boundary-stress
   Vary the regulated gravitational action including the extrinsic-curvature
   term and local counterterm. Prove that the renormalized Brown–York stress
