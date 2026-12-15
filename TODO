@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  N6. Assemble the reconstruction on the model’s tables.
+NEXT  N6b. Assemble the finite theorem and check the quantum example.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -93,9 +93,16 @@ DONE  N5. LevelFace.levelsFace_eq recovers the supported block for any
   levelsFace_effects give both directions under the named A3 clauses.
   A face unitary acts as identity on the complement when extended.
   Compression preserves all probabilities on the face.
-OPEN  N6a and N6b. Reconstruction. Construct compatible coordinates from
-  the tables and check states, effects, reversible changes and probabilities
-  under one embedding. Apply the finite result to that model.
+DONE  N6a. ManyTables.assemble iterates the model's actual tomography
+  tables. Its linear coordinates cover the Hermitian span. The proof of
+  ManyTables.product supplies the zero preparation and product formula.
+  TableLocality.gate_on_tables extends an action from separate factors
+  to all inputs. RegisterModel.register derives the states, operations
+  and odds. Aligned, CompatibleCharts and ConsistentTables specify the
+  chart choice, pair locality, positivity, restriction and processing.
+  SelectedLevels.identify uses a single LevelIdentification for all three.
+OPEN  N6b. Assemble the classification, pair, register and face arguments
+  in the counted model and check the standard quantum realization.
 
 AFTER THE MAIN SEQUENCE
 

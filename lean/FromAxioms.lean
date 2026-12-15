@@ -120,6 +120,11 @@ import FromAxioms.ManyBits
 import FromAxioms.StateEffects
 import FromAxioms.LevelFace
 import FromAxioms.AnyLevels
+import FromAxioms.ManyTables
+import FromAxioms.TableLocality
+import FromAxioms.ModelOperations
+import FromAxioms.LevelIdentification
+import FromAxioms.RegisterModel
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
