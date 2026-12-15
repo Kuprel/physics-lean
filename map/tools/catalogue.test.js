@@ -1,7 +1,7 @@
 // Run with node --test map/tools/catalogue.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-const { todoCounts, readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
+const { todoCounts, readTasks, theoremIndex, checkBranches } = require('./catalogue');
 
 test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
   const nodes = [
@@ -69,15 +69,11 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
-  assert.ok(research.every(t => t.section === 'Unsolved'));
+  assert.ok(proofs.every(t => t.section === 'Other Solved' ? !t.group : t.group));
+  assert.ok(research.every(t => t.section === 'Unsolved' && t.group));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
-  assert.deepEqual({
-    critical: taskGroups(proofs.filter(t => t.section === 'Critical Path')),
-    other: taskGroups(proofs.filter(t => t.section === 'Other Solved')),
-    research: taskGroups(research) },
-    JSON.parse(JSON.stringify(status.queues)));
   const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
@@ -92,6 +88,26 @@ test('the overview and all three TODO sections agree with the checked-in data', 
     assert.equal(steps === -1, !parents.length);
     assert.ok(parents.every(id => ids.has(id)));
   }
+});
+
+test('Other Solved has one ordered list and retains task ranks in searches', () => {
+  const fields = {};
+  const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
+  const tasks = ['a', 'b', 'a'].map((parent, i) =>
+    ({ section: 'Other Solved', parent, group: '', text: 'Task ' + i, line: i + 1 }));
+  const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
+    document: { getElementById: () => page }, history: { replaceState() {} } });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
+  const byId = { a: { t: 'First' }, b: { t: 'Second' } };
+  ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'other');
+  const results = () => fields['.entries'].innerHTML;
+  const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?TODO#L(\d+)"/g)].map(m => m.slice(1));
+  assert.equal(fields['.category'].hidden, true);
+  assert.doesNotMatch(results(), /<h4>/);
+  assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
+  fields.input.value = '@a';
+  fields.input.input();
+  assert.deepEqual(ranks(), [['1', '1'], ['3', '3']]);
 });
 
 test('each question opens its exact TODO text from its box and its related results', () => {

@@ -4,7 +4,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS, theorems = window.MAP_THEOREMS;
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const proofSections = { critical: 'Critical Path', other: 'Other Solved' };
-  const groups = (items, field = 'group') => [...new Set(items.map(t => t[field]))];
+  const groups = (items, field = 'group') => [...new Set(items.map(t => t[field]).filter(Boolean))];
+  const ranks = new Map(proofs.filter(t => t.section === proofSections.other).map((t, i) => [t, i + 1]));
   const totals = new Map(), related = new Map();
   for (const task of tasks) {
     // The node owns the question text. Nearby claims keep their research shortcuts.
@@ -69,7 +70,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const legend = [['strict', 'From axioms in Lean'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
     const subjects = (view, title, items) => `<div class="frontier ${view}">
       <a href="#${view}"><span>${title}</span> <b>${items.length}</b></a>
-      <div>${groups(items).map((g, i) => `<a href="#${view}/group-${i + 1}">${esc(g.replace(' from the nine axioms', ''))} <b>${items.filter(t => t.group === g).length}</b></a>`).join('')}</div>
+      <div>${groups(items).map((g, i) => `<a href="#${view}/group-${i + 1}">${esc(g.replace(' from the nine axioms', ''))} <b>${items.filter(t => t.group === g).length}</b></a>`).join('')}
+        ${view === 'proofs' ? `<a href="#proofs/other">Other Solved <b>${ranks.size}</b></a>` : ''}</div>
     </div>`;
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>From nine axioms to physics</h2>
@@ -143,7 +145,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#conditional-area-bound">H</a>. Either the light-sheet route or the capture route suffices. Later groups address other parts of the map. Other Solved lists further results to formalize. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#conditional-area-bound">H</a>. Either the light-sheet route or the capture route suffices. <a href="#proofs/other">Other Solved</a> ranks further results by their likely usefulness for the open problems. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
@@ -159,6 +161,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     select.value = group || '';
     let limit = 100;
     function draw() {
+      if (isProof) {
+        select.hidden = section.value === proofSections.other;
+        if (select.hidden) select.value = '';
+      }
       const q = input.value.trim(), words = query(q);
       const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
       const rows = items.filter(t => {
@@ -186,6 +192,12 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         for (const name of groups(rows, 'section')) {
           const entries = rows.filter(t => t.section === name);
           if (isProof) html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
+          if (name === proofSections.other) {
+            html += '<p class="explain">Most relevant first, with priority given to finite quantum systems and AdS/CFT. Ranks stay the same when you search.</p>';
+            html += '<ol class="ranked-tasks">' + entries.map(t =>
+              `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
+            continue;
+          }
           for (const group of groups(entries)) {
             const block = entries.filter(t => t.group === group);
             html += `<section><${tag}>${esc(group)} <span>${block.length}</span></${tag}><div class="work-items">${block.map(t => taskCard(t, single && t.id === target)).join('')}</div></section>`;

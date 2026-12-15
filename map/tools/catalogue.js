@@ -20,7 +20,9 @@ function readTasks(text, nodes) {
     if (headings.includes(line)) {
       if (line !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
       section = sections[next++];
-      group = null;
+      // Other Solved is one reading order. A subject heading is required only
+      // in the critical path and research sections.
+      group = section === 'Other Solved' ? '' : null;
       if (lines[i + 1] === '='.repeat(line.length)) i++;
       continue;
     }
@@ -29,7 +31,7 @@ function readTasks(text, nodes) {
       group = (line[0] + line.slice(1).toLowerCase()).replace('Anti-de sitter', 'Anti-de Sitter');
       continue;
     }
-    if (!known.has(line) || !group) throw Error('TODO line ' + (i + 1) + ' needs a known MapID and a group');
+    if (!known.has(line) || group === null) throw Error('TODO line ' + (i + 1) + ' needs a known MapID and a group');
     const task = { parent: line, section, group, line: i + 1 };
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
@@ -89,18 +91,6 @@ function checkBranches(branches, nodes) {
   if (left.size) throw Error('Missing from the overview branches: ' + [...left].join(', '));
 }
 
-// Count tasks by subject and MapID. Keep TODO order for the group links on the status page.
-function taskGroups(tasks) {
-  const groups = new Map();
-  for (const { group, parent } of tasks) {
-    if (!groups.has(group)) groups.set(group, { group, count: 0, parents: {} });
-    const row = groups.get(group);
-    row.count++;
-    row.parents[parent] = (row.parents[parent] || 0) + 1;
-  }
-  return [...groups.values()];
-}
-
 function todoCounts(text, nodes) {
   if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
   const lines = text.split(/\r?\n/);
@@ -132,4 +122,4 @@ function todoCounts(text, nodes) {
   return { open, done, proofs, unsolved, critical };
 }
 
-module.exports = { todoCounts, readTasks, theoremIndex, checkBranches, taskGroups };
+module.exports = { todoCounts, readTasks, theoremIndex, checkBranches };

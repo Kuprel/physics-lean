@@ -49,17 +49,14 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
   }
 });
 
-test('Status includes the exact MapID or link ID in hover text and keeps the subject list', () => {
+test('Status includes the exact MapID or link ID in hover text', () => {
   const env = vm.createContext({ window: { MAP_STATUS: status },
     document: { createElement: () => ({ getContext: () => null }) } });
   vm.runInContext(read('status/kit.js'), env);
-  const { StatusKit: kit, StatusPage: page } = env.window;
+  const { StatusKit: kit } = env.window;
   for (const node of nodes) assert.ok(kit.mapTitle(node.t, node.id).includes('<code>' + node.id + '</code>'));
   for (const [key, e] of Object.entries(links)) {
     if (e.kind !== 'cited') continue;
     assert.ok(kit.mapTitle('Link', ...key.split('>')).includes(key.replace('>', '&gt;')));
   }
-  env.StatusPage = page;
-  vm.runInContext(read('status/viz-tasks.js'), env);
-  assert.deepEqual(Array.from(page.sections, s => s.id), ['tasks']);
 });

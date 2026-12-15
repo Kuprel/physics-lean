@@ -80,6 +80,10 @@
 .directory-tools span {font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .entries h3,.entries h4 {margin:1.25rem 0 .7rem;font:650 1.06rem/1.35 var(--font-display)}
 .entries .todo-heading {font-size:1.3rem;border-bottom:1px solid var(--rule);padding-bottom:.6rem}
+.ranked-tasks {margin:1rem 0;padding-inline-start:3rem;max-width:56rem}
+.ranked-tasks li {margin-bottom:.8rem;padding-inline-start:.35rem}
+.ranked-tasks li::marker {font:500 .88rem var(--font-mono);color:var(--ok)}
+.ranked-tasks .work-entry p {margin-bottom:0}
 .work-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .work-entry {background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;overflow-wrap:anywhere}
 .work-entry.question {border-left:3px solid var(--open)}

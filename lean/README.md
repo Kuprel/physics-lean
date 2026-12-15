@@ -66,11 +66,13 @@ The three sections of [TODO](../TODO) are in priority order.
   conditional area bound H. The light-sheet and capture groups describe
   alternative routes. The remaining subjects supply other missing premises,
   links or cited steps in the map.
-* **Other Solved** covers established results to formalize beyond those steps,
-  including extensions and applications of mapped theorems.
+* **Other Solved** ranks established results by their expected usefulness
+  for the open questions. Keep one ordered list without subject headings.
+  Prioritize direct connections, especially finite quantum systems and
+  AdS/CFT. For close calls, favor tasks with more of the proof already in Lean.
 * **Unsolved** lists research questions. Each question has its own map box.
 
-Keep the subject headings within each section. Put the MapID on its own line
+Keep the subject headings in Critical Path and Unsolved. Put the MapID on its own line
 and indent the description by two spaces. Proof tasks may share a MapID.
 For each research question use its permanent ID in TODO and define the same
 ID once in [research.js](../map/research.js). Specify the title, map labels,

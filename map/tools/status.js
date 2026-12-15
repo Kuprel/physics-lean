@@ -5,7 +5,7 @@
    It reads the git history of main, the map data and the Lean proof index (decls.json). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { canonical } = require('../ids');
-const { readTasks, theoremIndex, taskGroups, todoCounts } = require('./catalogue');
+const { readTasks, theoremIndex, todoCounts } = require('./catalogue');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
@@ -179,11 +179,6 @@ for (const m of Object.values(modules)) {
 
 const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
-out.queues = {
-  critical: taskGroups(tasks.filter(t => t.section === 'Critical Path')),
-  other: taskGroups(tasks.filter(t => t.section === 'Other Solved')),
-  research: taskGroups(tasks.filter(t => t.id))
-};
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==
     out.modules.reduce((s, m) => s + m.used, 0)) throw Error('Rebuild the Lean index before publishing');
