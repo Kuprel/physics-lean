@@ -77,6 +77,15 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   states of two bits in Pauli coordinates are the 4×4 density matrices, an
   interaction between the bits is forced, and the trace rule holds (Masanes
   and Müller 2011). In progress; see the item in Quantum theory and dynamics.
+- [ ] Prove the two inputs that `PairLength.reversible_keeps_length` takes
+  as given: reversible changes act linearly on the Pauli coordinates of a
+  pair (Masanes and Müller, Lemma 1), and they fix the maximally mixed state,
+  the zero triple (their eq. 12). Until then name both on the theorem and on
+  the `quantum-theory` box. Both follow from A1 to A5 in the paper.
+- [ ] Give `reversible_keeps_length` a witness built from real two-qubit
+  unitaries. The present one uses a map that swaps two coordinates and is not
+  the action of any unitary, so it shows only that the hypotheses are
+  consistent, not that quantum theory meets them.
 
 ### Assumptions that can be proved
 
@@ -783,6 +792,10 @@ proof-map audit are being merged into this section too. A line that says
   Replace `cited` links as proofs land. Keep `open` questions distinct.
 - [ ] For boxes with several claims, verify the dependencies of each claim.
   One theorem call currently establishes a link between two boxes.
+- [ ] Name `SignalFrames` on a map box. The checker lists it among the files
+  no box names. Its proof that frame changes are affine in one space
+  dimension, under named frame and clock assumptions, belongs on
+  `given-linear` or `frames` until the Zeeman route replaces it.
 
 ## Derive H from the nine axioms
 
@@ -977,6 +990,16 @@ as assumptions even when all the mathematics downstream has been checked.
   `c²`. Then the definition of four-momentum used for `E² = (pc)² + (mc²)²`
   is derived, not chosen. Needs a Lagrangian or Hamiltonian framework for a
   relativistic particle, which the library does not have yet.
+
+## Proof map display
+
+- [ ] Give each box a short name to show at the opening zoom. Ordinary boxes
+  are blank until about 52% zoom, so the first view shows shapes without
+  words. This needs a new short-name field in `map/data-*.js`.
+- [ ] Balance the layout. The visual audit found some regions crowded and
+  others sparse; fixing it means moving boxes (their `c` and `r` fields).
+  Region titles, lanes and tracks follow the data.
+- [ ] Add the favicon to the status page and the essay, as on the map.
 
 ## Verification and handoff
 
