@@ -400,52 +400,45 @@
         (items.length ? `<ul>${items.map(t => `<li>${inline(t)}</li>`).join('')}</ul>` : '');
     }).join('');
   }
-  /* The Lean names of a box. Each opens to its docstring and statement; a box with many names starts
-     with them closed, so the panel stays short. */
   function leanName(ref) {
     const [file, name] = ref.split(':');
     return name.startsWith('FromAxioms.') ? name : `FromAxioms.${file}.${name}`;
   }
-  function nodeNames(n) {
-    const refs = n.lean || [], decls = window.MAP_DECLS || {};
-    const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
-    const entry = ref => {
-      const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
-      return d ? `<a href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
-    };
-    const first = refs.length ? `<span>Lean · ${entry(refs[0])}</span>` : '<span>No Lean declaration listed</span>';
-    const more = refs.length > 1 ? `<details><summary>${many(refs.length - 1, 'more declaration', 'more declarations')}</summary>${refs.slice(1).map(entry).join('')}</details>` : '';
-    return `<div class="node-names">${id}${first}${more}</div>`;
+  /* Count only results explicitly assigned to this box. Nearby dependencies live in the catalogue. */
+  function nodeProofs(n) {
+    const decls = window.MAP_DECLS || {}, results = [], other = [];
+    for (const ref of n.lean || []) {
+      (['theorem', 'lemma'].includes(decls[ref]?.kind) ? results : other).push(ref);
+    }
+    const count = many(results.length, 'Lean theorem', 'Lean theorems');
+    const jump = results.length ? `<button type="button" aria-controls="box-theorems" class="jump-theorems">${count}</button>` : '';
+    const meta = `<div class="node-names"><span>Map ID <code>${esc(n.id)}</code></span>${jump}</div>`;
+    const list = results.length
+      ? `<h3 id="box-theorems" tabindex="-1">Theorems in this box (${results.length})</h3>${leanList(n, results)}`
+      : '<p class="note">No Lean theorems are listed for this box.</p>';
+    const extra = other.length ? `<h3>Lean definitions and other declarations (${other.length})</h3>${leanList(n, other)}` : '';
+    return { meta, body: list + extra };
   }
-  function leanList(n) {
+  function leanList(n, refs) {
     const decls = window.MAP_DECLS || {};
-    const files = {};
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
-    (n.lean || []).forEach(ref => {
-      const i = ref.indexOf(':');
-      (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push({ name: ref.slice(i + 1), ref: ref });
-    });
-    const open = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length <= 3;
-    return Object.keys(files).map(f => `<span class="file"><b>${esc(f)}.lean</b></span>` +
-      files[f].map(item => {
-        const d = decls[item.ref];
-        const mark = fresh.has(item.name) ? ' new' : '';
-        const badge = fresh.has(item.name) ? '<b class="fresh">new</b>' : '';
-        const name = esc(leanName(item.ref)) + badge;
-        const href = d ? `${GITHUB}${d.file}#L${d.line}` : '';
-        if (!(d && d.text)) return `<div class="decl bare">` + (d
-          ? `<a class="thm${mark}" href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
-          : `<span class="thm${mark}">${name}</span>`) + '</div>';
-        /* the name alone opens the details, and the link to the source sits inside them, so a
-           summary never holds a second control */
-        const p = declParts(d.text);
-        const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
-        const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
-          inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
-        return `<details class="decl"${open ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
-          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') +
-          matched + `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a></div></details>`;
-      }).join('')).join('');
+    return '<ul class="lean">' + refs.map(ref => {
+      const d = decls[ref], full = leanName(ref);
+      const recent = fresh.has(ref.slice(ref.indexOf(':') + 1));
+      const mark = recent ? ' new' : '';
+      const name = esc(full.replace(/^FromAxioms\./, '')) + (recent ? '<b class="fresh">new</b>' : '');
+      const href = d ? `${GITHUB}${d.file}#L${d.line}` : '';
+      if (!d?.text) return '<li class="decl bare">' + (d
+        ? `<a class="thm${mark}" href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
+        : `<span class="thm${mark}">${name}</span>`) + '</li>';
+      const p = declParts(d.text);
+      const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(ref));
+      const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
+        inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
+      return `<li><details class="decl"><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
+        (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') +
+        matched + `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer">${esc(full)} · GitHub, line ${d.line}</a></div></details></li>`;
+    }).join('') + '</ul>';
   }
   /* A reference is a key of MAP_SOURCES, optionally followed by # and a place in that work. */
   function sourceOf(ref) {
@@ -487,15 +480,16 @@
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
-    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}${catalogue.taskLinks(id)}<p>${esc(n.x)}</p>`;
+    const proofs = nodeProofs(n);
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${proofs.meta}${catalogue.taskLinks(id)}<p>${esc(n.x)}</p>`;
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
+    h += proofs.body;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
     h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
-      : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
+      : `<h3>In mathematics</h3><p class="note">Open a Lean declaration above to read its statement.</p>`;
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
-    /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
     if (n.k === 'pr' && n.unprovedSome.length) h += `<p class="note">On some routes only:</p><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
@@ -504,11 +498,7 @@
     const related = catalogue.related.get(id);
     if (related) h += '<h3>Related results</h3><div class="chips">' + related.map(v => link(byId[v])).join('') + '</div>';
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
-    const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
-    const shut = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
-    h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
-      `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>');
-    if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
+    if (n.lean?.length) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     h += `<h3>In the literature</h3>${sourceList(n)}`;
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
@@ -997,6 +987,12 @@ ${find}
     else if (ARROW[k]) { const t = nearest(id, ARROW[k][0], ARROW[k][1]); if (t) { e.preventDefault(); nodeEl[t].focus(); } }
   });
   panel.addEventListener('click', e => {
+    if (e.target.closest('.jump-theorems')) {
+      const heading = $('box-theorems');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+      return;
+    }
     const b = e.target.closest('[data-go]');
     if (b) { pin(b.dataset.go, { center: true, push: true }); focusHead(); }
   });
