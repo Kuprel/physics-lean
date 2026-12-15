@@ -176,6 +176,10 @@ import FromAxioms.CausalAffine
 import FromAxioms.CausalLorentz
 import FromAxioms.Causality
 import FromAxioms.CausalFrames
+import FromAxioms.SignalAccess
+import FromAxioms.RodCalibration
+import FromAxioms.FreeAction
+import FromAxioms.ParticleFrames
 import FromAxioms.PartOnePremises
 
 /-!
@@ -273,6 +277,10 @@ Each file follows one step of the page.
 | 6 | `CausalLorentz` | Zeeman's theorem: a Lorentz map times a stretch, plus a shift |
 | 6 | `Causality` | S1, S2 and clock-rate reciprocity give the Poincaré group |
 | 6 | `CausalFrames` | boosts along one direction meet the frame laws without reciprocity |
+| 6 | `SignalAccess` | slow signals or a light relay determine the timelike order |
+| 6 | `RodCalibration` | a transverse length standard fixes the scale and gives reciprocal clock rates |
+| 6 | `FreeAction` | endpoint variation, conserved charges, straight motion and the low-speed limit |
+| 6–7 | `ParticleFrames` | covariance and the full positive mass shell in three spatial dimensions |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |

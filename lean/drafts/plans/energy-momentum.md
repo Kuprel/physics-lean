@@ -1,23 +1,29 @@
 # From frame changes to particle energy
 
-The goal is a mass-shell theorem for arbitrary inertial observers. Keep its three
-physical inputs separate so their logical roles can be tested.
+The proofs keep the signal protocol, the choice of units and the law of
+motion separate. Here is where each enters.
 
-1. Specify signal access and the spatial dimension. Derive preservation of the
-   timelike order in both directions, or use lightlike separation to establish
-   the order. Take the Poincaré transformation up to scale from `CausalLorentz.zeeman`.
-   Use a dilation as the test that cone preservation alone leaves a free scale.
-2. Calibrate the clocks throughout the group. Compare symmetry of transverse rods
-   with a shared massive clock of fixed proper frequency. The latter construction
-   takes the existence of a massive particle as an input. Use the resulting scale
-   to specialize `Causality.poincare_3d`.
-3. Vary the free proper-time action under translations and identify the conserved
-   charges with four-momentum. Prove preservation of its norm and of the future
-   branch. Match the one-axis conventions of `Relativity.energy_momentum_lorentz`
-   and the four-vector used by `Wigner.Shell`. Restore c before taking the rest
-   and low-speed limits.
+1. `SignalAccess.slow_iff` uses every velocity of norm less than c.
+   `SignalAccess.relay_iff` uses only light in every direction. A relay
+   without a direct trip identifies the strict future even for a receiver
+   at the same place. One spatial dimension suffices. Agreement on trips
+   and inverse changes of frame give agreement on the order.
+2. In finite spatial dimension at least two, the causal map can still
+   have an overall dilation. `RodCalibration.dilation` gives an example.
+   `RodCalibration.relativity` compares lengths of separations simultaneous
+   in both frames. Such a nonzero separation always exists. The comparison
+   fixes the dilation and gives reciprocal clock rates for the whole group.
+3. `FreeAction.charges` differentiates the action −mc²Δτ at an endpoint.
+   `Charges.unique` determines momentum and energy from their coefficients.
+   `stationary_straight` characterizes stationary joints of timelike segments
+   for positive mass. `signed_boost` checks both signs of the observer's
+   velocity against the one-axis proof. `rest` and `low_speed` recover
+   rest energy and the leading kinetic energy.
+4. `ParticleFrames.energy_momentum_in_every_frame` uses one Lorentz matrix
+   for displacements and charges and gives E² = |p|²c² + m²c⁴ with E > 0.
+   `from_rest` and `onto` produce every point on `Wigner.Shell (m*c)`
+   from the rest worldline under the full time-preserving Poincaré group.
+   A subgroup need not reach every momentum.
 
-As a regression case use two signed velocities in opposite directions.
-The velocity of a body at rest as seen by a moving observer has the opposite
-sign from the observer's velocity. Treat massless motion separately since
-proper time vanishes along a null trajectory.
+This argument uses timelike paths. At a null displacement proper time is
+zero and the derivative proof no longer applies.
