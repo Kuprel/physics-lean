@@ -28,9 +28,9 @@ out by A4 (a continuous flip of the poles), not by the count.
 That `r = 2` is the one that survives is checked in other files:
 `ThreeDimensions.three_of_counting` reads `d = 3, r = 2` off the count once `2 ≤ d ≤ 3`, and
 `Turns.bit_has_three_dimensions` proves `d = 3` for a ball-shaped bit and a pair of such bits.
-Two inputs there remain open: the cited theorem `Turns.TurnsFromTransitivity` on groups that
-move every point of a sphere to every other, and the chart of the bit onto the ball used for
-pairs, which no theorem supplies yet.
+`SphereRecovery.turns_from_transitivity` supplies the required turns on the sphere.
+`BitCoords.exists_coord_chart` gives the chart onto the ball, and
+`QubitFromModel.model_meets_pair_hypotheses` supplies the hypotheses for the pair.
 -/
 
 namespace FromAxioms.Counting

@@ -110,7 +110,7 @@ theorem cubicSum_family (qu qe : ℝ) :
   ring
 
 /-- The weak sum is the charge of a hydrogen atom. So the weak sum vanishes exactly when
-atoms are neutral. -/
+a proton and an electron together are neutral. -/
 theorem weakSum_eq_hydrogen (qu qe : ℝ) : weakSum (family qu qe) = hydrogen qu qe := by
   rw [weakSum_family]; unfold hydrogen proton down; ring
 
@@ -178,13 +178,28 @@ theorem charges_with_right_handed_neutrino (qu qe : ℝ) :
     refine ⟨rfl, by linarith, rfl, ?_⟩
     rw [show 3 * qu + qe - 1 = 0 by linarith]; ring
 
-/-- On that line atoms are still neutral, and the neutron's charge is minus the
-neutrino's. This is the page's third preset, "Neutral atoms, charged neutrino". -/
+/-- On that line a proton and an electron cancel, and each neutron carries
+the opposite of the neutrino charge. -/
 theorem on_the_line (qu qe : ℝ) (h : Consistent (familyWithNeutrino qu qe)) :
     hydrogen qu qe = 0 ∧ neutron qu = -neutrino qe := by
   have h' := (charges_with_right_handed_neutrino qu qe).mp h
   unfold hydrogen proton neutron down neutrino
   constructor <;> linarith
+
+/-- For an atom with Z protons, Z electrons and N neutrons, each
+proton cancels one electron. The neutrons can leave a residual charge. -/
+theorem atomic_charge (qu qe : ℝ) (h : Consistent (familyWithNeutrino qu qe)) (Z N : ℕ) :
+    Z * proton qu + Z * qe + N * neutron qu = -(N * neutrino qe) := by
+  obtain ⟨hp, hn⟩ := on_the_line qu qe h
+  rw [← mul_add, show proton qu + qe = 0 from hp, mul_zero, zero_add, hn, mul_neg]
+
+/-- The alternative charges in the interactive example balance every
+anomaly sum and give deuterium charge +1. -/
+theorem charged_deuterium :
+    Consistent (familyWithNeutrino 1 (-2)) ∧
+      hydrogen 1 (-2) = 0 ∧ hydrogen 1 (-2) + neutron 1 = 1 := by
+  rw [charges_with_right_handed_neutrino]
+  norm_num [hydrogen, proton, neutron, down]
 
 /-! ## Three families -/
 

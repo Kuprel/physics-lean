@@ -20,11 +20,11 @@
       const lean = m.results.filter(r => m.info[r.id].leanAxioms.length).length;
       const map = m.results.filter(r => !m.info[r.id].leanAxioms.length && [...m.info[r.id].ancestors].some(a => ax.has(a))).length;
       if (!n) return 'Which axioms each result uses, in Lean and on the map';
-      return `${lean} of the ${n} results reach an axiom in Lean; ${map} more have one above them only on the map`;
+      return `${lean} of the ${n} results reach a starting point in Lean. ${map} more have one above them only on the map`;
     },
     lede: 'Each column represents the setting or one of the nine axioms. A filled dot means the Lean declarations ' +
       'listed for the result reach a declaration for that starting point. A ring means only the map shows the connection.',
-    how: 'The chart follows the theorems and definitions used by each result. A dot can come from any theorem in the row, ' +
+    how: 'The chart follows proof bodies and statements to the named definitions of the premises. A dot can come from any theorem in the row, ' +
       'including a hypothesis in its statement. To see what a particular theorem assumes, open the result on the map. ' +
       'For finite quantum theory, look for quantum_theory in Reconstruction.lean.',
     render(el, ctx) {

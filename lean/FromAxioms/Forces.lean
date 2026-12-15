@@ -1232,7 +1232,7 @@ theorem static_spin_two (m₁ m₂ : ℝ) :
 /-- **Like charges repel where masses attract, for two equal sources.** For two copies of
 one source the spin-1 exchange and the spin-2 exchange have opposite signs, whatever the
 signs of `e` and `m`. The sign decides between pulling and pushing. For two different
-bodies, the sign of `m₁ m₂` matters, and that is where S3 enters: see
+bodies, the sign of `m₁ m₂` matters. The positivity hypotheses appear in
 `masses_attract_like_charges_repel`. The numerators of the two exchanges are written into
 `static_spin_one` and `static_spin_two`. `Links.coulomb_weight_from_maxwell_equation` and
 `Links.newton_weight_from_weak_field_equation` derive them from the field equations. -/
@@ -1249,11 +1249,11 @@ theorem spin_one_and_two_opposite (e m : ℝ) (he : e ≠ 0) (hm : m ≠ 0) :
     linarith
 
 /-- **Like charges repel and all masses attract.** Two bodies at rest with energies `m₁`
-and `m₂`, and two charges `e₁` and `e₂` of the same sign. S3 says that no energy is
-negative, so a body at rest with nonzero energy has `0 < m₁`; the theorem takes `0 < m₁` and
-`0 < m₂` as hypotheses. Then the spin-2 exchange is positive
-for every pair of bodies, not only for equal ones, while the spin-1 exchange between like
-charges is negative. The two signs are opposite. -/
+and `m₂` above the vacuum and two charges `e₁` and `e₂` of the same sign.
+We assume positive rest energies for both bodies. S3 alone gives a lower bound.
+In the normalization shown, spin-2 exchange has a positive numerator and spin-1
+exchange between like charges has a negative one. For the sign of the spin-2
+response under a bound on the kinetic energy, see `GravitySign.static_response`. -/
 theorem masses_attract_like_charges_repel (e₁ e₂ m₁ m₂ : ℝ) (he : 0 < e₁ * e₂)
     (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) :
     (∑ μ, ∑ ν, eta μ ν * staticCurrent e₁ μ * staticCurrent e₂ ν) < 0 ∧

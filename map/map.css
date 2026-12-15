@@ -98,6 +98,7 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 .sw.op{border-color:var(--open);background:var(--open-wash);border-style:dashed;border-radius:7px}
 .arrows{flex:none;display:inline-flex;align-items:center;gap:.8rem;margin-left:.4rem;font-size:.82rem;color:var(--muted);font-weight:500}
 .arrows span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.arrows span[hidden]{display:none}
 .arrows svg{width:34px;height:8px;color:var(--ink)}
 .arrows .gap svg,.akey-pop .gap svg{color:var(--gap)}
 /* Where the arrow key does not fit, a button in its place opens it as a popover (app.js places it). */
@@ -114,7 +115,8 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 /* the tiers, widest first; the widths are the content of each form with a little to spare. The short
    arrow names (proof, no proof, other) keep the full ones for screen readers. */
 @container keys (width < 71.2rem){ .chip .long{display:none} }
-@container keys (width < 66.2rem){ .arrows{gap:.6rem;margin-left:.2rem} .arrows svg{width:24px} }
+@container keys (width < 66.2rem){ .arrows{gap:.6rem;margin-left:.2rem} .arrows span[hidden]{display:none}
+.arrows svg{width:24px} }
 @container keys (width < 63rem){ .arrows .aw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} }
 @container keys (width < 57.4rem){ .chip .long{display:inline} .bar .arrows{display:none} .akey{display:inline-flex} }
 @container keys (width < 44.2rem){ .chip .long{display:none} }
@@ -183,6 +185,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:4px;font-family:var(--font-display)}
 .zoom button,.zoom select{min-width:34px;height:34px;padding:0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
 .zoom select{width:7rem;color:var(--ink);font:650 .84rem/1 var(--font-display);margin-left:4px}
+#all-links{white-space:nowrap;font-size:.83rem}
+#all-links[aria-pressed=true]{color:var(--axiom-ink);background:var(--axiom);border-color:var(--axiom)}
 .zoom button:hover,.zoom select:hover{border-color:var(--muted)}
 .zoom output{min-width:3.2rem;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 .35rem;border-radius:8px;background:var(--surface);font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .hint{position:absolute;right:12px;bottom:14px;font:500 .8rem/1.2 var(--font-display);color:var(--muted);background:var(--surface);border:1px solid var(--rule);padding:.3rem .6rem;border-radius:8px;pointer-events:none;transition:opacity .4s}
@@ -198,6 +202,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .group text{font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 .group line{stroke:var(--rule);stroke-width:1.5}
 /* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
+#world:not(.all-links) .shortcut:not(.direct){display:none}
 .edge{--z:max(1, .62 / var(--k, 1));fill:none;stroke:var(--ink);stroke-width:calc(1.25px * var(--z));opacity:.5}
 .edge.words{stroke-dasharray:calc(5px * var(--z)) calc(4px * var(--z))}
 .edge.premise{stroke-dasharray:calc(.5px * var(--z)) calc(3.5px * var(--z));stroke-linecap:round}
@@ -239,7 +244,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
 #world.dim .node:not(.on){opacity:.17}
 #world.dim .edge:not(.on){opacity:.05}
 #world.dim .head:not(.on){opacity:.05}
-.edge.on{opacity:1;stroke-width:calc(2.1px * var(--z))}
+.edge.on{opacity:.5;stroke-width:calc(1.6px * var(--z))}
+.edge.on.direct{opacity:1;stroke-width:calc(2.6px * var(--z))}
 .head.on{opacity:1}
 .edge.on.down{stroke:var(--ok)}
 .head.on.down{fill:var(--ok)}
@@ -311,6 +317,7 @@ div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;backgr
 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink)}
 .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax,.dot.setting{background:var(--axiom)}
 .lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
+.lean .matches{margin:.7rem 0 .35rem;color:var(--muted);font:600 .78rem/1.35 var(--font-display)}
 .lean .file{margin-top:.35rem}
 .lean b{font-weight:500;color:var(--muted)}
 .lean .decl summary{cursor:pointer;padding-left:.15rem}
@@ -452,8 +459,14 @@ body.listing .cmode,body.listing .ckey{display:none}
   .zoom{left:50%;transform:translateX(-50%)}
   .zoom button,.zoom select,.zoom output{height:38px}
 }
-@container (max-width:330px){
-  .zoom select{width:6rem;margin-left:0}
+@container (max-width:415px){
+  .zoom{gap:3px}
+  .zoom button,.zoom select{padding:0 .4rem}
+  .zoom select{width:5.4rem;margin-left:0}
   .zoom output{min-width:2.6rem}
+}
+@container (max-width:345px){
+  .zoom output{display:none}
+  #all-links{font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}

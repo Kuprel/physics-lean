@@ -9,28 +9,31 @@ It walks over every theorem of the project and lists the logical axioms each one
 A clean run reports only the three standard axioms of Lean and Mathlib: `propext`,
 `Classical.choice` and `Quot.sound`. A `sorry` anywhere would show up here as `sorryAx`.
 
-It prints two counts. The first is the number of theorems and lemmas written out in the
-files. The second also counts the helper theorems that Lean generates by itself.
+The scan covers every imported project module, including private declarations,
+generated helpers and declarations written outside the usual namespace.
+Unexpected logical axioms make the command fail.
 -/
 
 open Lean Elab Command
 
 run_cmd do
   let env ← getEnv
-  -- a theorem belongs to the project if its name starts with `FromAxioms`, private or not
-  let ours (n : Name) : Bool := (`FromAxioms).isPrefixOf (privateToUserName n)
-  let thms := env.constants.fold (init := (#[] : Array Name)) fun acc n ci =>
-    if ours n then
+  let mut thms : Array Name := #[]
+  let mut declared : Array Name := #[]
+  let mut seen : NameSet := {}
+  let mut modules : Nat := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless (`FromAxioms).isPrefixOf mod.module do continue
+    if mod.module != `FromAxioms then modules := modules + 1
+    for n in data.constNames, ci in data.constants do
+      if seen.contains n then continue
+      seen := seen.insert n
       match ci with
-      | .thmInfo _ => acc.push n
-      | _ => acc
-    else acc
-  let declared := env.constants.fold (init := (#[] : Array Name)) fun acc n ci =>
-    if ours n then
-      match ci with
-      | .axiomInfo _ => acc.push n
-      | _ => acc
-    else acc
+      | .thmInfo _ => thms := thms.push n
+      | .axiomInfo _ => declared := declared.push n
+      | _ => pure ()
+  if modules == 0 || thms.isEmpty then throwError "No installed proofs found"
+  logInfo m!"project modules checked (excluding the import file): {modules}"
   let mut used : Array Name := #[]
   let mut bad : Array (Name × Name) := #[]
   let mut written : Nat := 0
@@ -45,8 +48,10 @@ run_cmd do
         used := used.push a
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         bad := bad.push (n, a)
-  logInfo m!"theorems and lemmas written in the files: {written}"
+  logInfo m!"theorem declarations with source locations, excluding projections: {written}"
   logInfo m!"theorems checked, with the ones Lean generates: {thms.size}"
   logInfo m!"axioms declared inside the project: {declared}"
   logInfo m!"axioms used by any theorem: {used}"
   logInfo m!"theorems using anything beyond propext, Classical.choice, Quot.sound: {bad}"
+  unless declared.isEmpty && bad.isEmpty do
+    throwError "Unexpected logical axioms in the installed library"

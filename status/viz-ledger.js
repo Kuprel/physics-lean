@@ -224,7 +224,7 @@
           : r.done ? (r.some.length
             ? '<div>One route has no gaps beyond the stated axioms and setting.</div>' +
               K.tipRow('Gaps on other routes', r.some.length)
-            : '<div>No additional assumptions, citations or unproved steps on this route. The axioms and setting still apply.</div>')
+            : '<div>No separate gaps on this route. Check the theorem for conditions stated inside the box.</div>')
           : K.tipRow('Gaps on some routes only', r.some.length));
     }
 
@@ -349,8 +349,8 @@
       const alt = split ? `; ${split} more have a gap on every route but none shared by all` : '';
       return head + rest + alt;
     },
-    lede: 'Each row shows a result checked in Lean. Columns show what it still needs beyond the axioms and the setting. ' +
-      'Shaded rows have a route with no such gaps. For quantum theory the setting includes keeping selected outcomes ' +
+    lede: 'Each row shows a result checked in Lean. Columns count separate assumptions, citations and unverified links on the map. ' +
+      'Shaded rows have a route with no such gaps. Individual theorems may still have conditions. The quantum setting includes keeping selected outcomes ' +
       'and running a device beside an idle bit. Click a row to see its precise hypotheses.',
     how: 'A result rests on a gap when the gap lies on a path of arrows above it on the map. A box marked as ' +
       'having alternatives follows from any one of the boxes above it, so there a gap counts only when every ' +

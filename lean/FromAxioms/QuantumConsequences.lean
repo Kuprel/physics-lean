@@ -1,4 +1,4 @@
-import FromAxioms.QuantumTheory
+import FromAxioms.Reconstruction
 
 /-!
 # Using the reconstructed coordinates
@@ -9,6 +9,7 @@ the state left by a measuring device.
 -/
 namespace FromAxioms.QuantumConsequences
 open Matrix StateCount QubitFromModel QuantumTheory ModelOperations StateAutomorphisms
+open ThreeDimensions Turns TwoBits PairFromModel OperationalRegisters
 open KadisonWigner StateEffects Universal
 open scoped ComplexOrder
 noncomputable section
@@ -16,13 +17,23 @@ noncomputable section
 variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [Group H] {ρ : G →* (V →L[ℝ] V)} {S : Set V}
-  {M : Model ρ S F H} {O : Family F} (h : Inputs M O) {N : ℕ} (hn : 1 ≤ N)
+  {M : Model ρ S F H} {O : Family F} {N : ℕ}
+
+/-- The operational pair and laboratory rules suffice for each corollary. -/
+structure Rules (M : Model ρ S F H) (O : Family F) : Prop where
+  subspace : OmitOutcome.A3 O
+  extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
+    SwapCnot.Extends (M.states K) (linearMaps (M.changes K))
+  paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
+    QuantumLinks.PairPaths (M.states K) (M.changes K)
+  wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K
+
+variable (h : Rules M O) (hn : 1 ≤ N)
 local notation "A" => Matrix (Fin N) (Fin N) ℂ
 include h hn
 
-theorem coordinates : Reconstructed O N := by
-  obtain ⟨_,_,_,_,_,_,_,hr⟩ := quantum_theory_from_axioms M O h
-  exact hr N hn
+theorem coordinates : Reconstructed O N :=
+  (Reconstruction.all_levels O M h.subspace h.extend h.paths h.wire).2 N hn
 
 /-- All matrix preparations can be used, with the predicted statistics
 of every effect in one common chart. -/

@@ -99,8 +99,8 @@ at every point away from the source (`r ≠ 0`). With time held still the equati
 `∇²φ = M² φ`. For a field that depends only on the distance `r`, the left side is
 `φ'' + (2 / r) φ'`, and `Forces.yukawa_solves` (with `Forces.yukawa_deriv` and
 `Forces.yukawa_deriv2`) gives `φ'' + (2 / r) φ' = m² φ`. So the `μ` of the range box is the
-carrier's mass `m` (in units where `ħ = c = 1`), and since `m > 0` the field fades by a
-factor `e` over each distance `1 / m`.
+carrier's mass `m` (in units where `ħ = c = 1`). Increasing the distance by `1 / m`
+multiplies `r` times the field by `1 / e` for `m > 0` and `r > 0`.
 
 The theorem shows that Yukawa's field is a solution, not that it is the only one.
 

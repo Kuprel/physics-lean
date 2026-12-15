@@ -37,6 +37,10 @@
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
+  for (const style of ['premise', 'gap']) {
+    const legend = document.querySelector('.arrows .' + style);
+    if (legend) legend.hidden = !L.edges.some(e => style === 'gap' ? e.gap : e.style === style);
+  }
   function reach(id, map, key) {
     const seen = new Set(), stack = [id];
     while (stack.length) (map[stack.pop()] || []).forEach(e => { if (!seen.has(e[key])) { seen.add(e[key]); stack.push(e[key]); } });
@@ -77,9 +81,9 @@
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
   const parts = [];
-  [['Part one. Five axioms about information', 'A1', 'A5'],
-    ['Part two. Four axioms about space and time', 'S1', 'S4']].forEach(t => {
-    const a = L.byId[t[1]], b = L.byId[t[2]], y = G.ROW1_Y - 9;
+  [['Five axioms about information', 'A1', 'A5'],
+    ['Four axioms about space and time', 'S1', 'S4']].forEach(t => {
+    const a = L.byId[t[1]], b = L.byId[t[2]], y = G.BANNER_Y - 10;
     const text = el('text', { x: a.x, y: y - 8 }, t[0]);
     gGrp.appendChild(text);
     gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
@@ -93,27 +97,19 @@
     e.path = el('path', { class: 'edge ' + e.style + (e.gap ? ' gap' : ''), d: e.d,
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
+    if (e.shortcut && !e.gap) [e.path, e.tip].forEach(x => x.classList.add('shortcut'));
     gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
   });
 
   /* Headings sit in reserved spaces in the grid. The named boxes bound the
      area to show when a reader jumps to a section. */
   const topic = $('zoom-topic');
-  const regions = [
-    ['Quantum theory', 1.25, 6.5, 3.2, ['A1', 'given-compact', 'quantum-theory']],
-    ['Space and time', 13.7, 3.6, 4.4, ['S1', 'S4', 'top-speed']],
-    ['Particles and forces', 1.7, 10, 3.9, ['given-vertex', 'given-field', 'qed', 'formula']],
-    ['Entropy', 9.4, 10, 3.2, ['obeys-axioms', 'boson-mode', 'equal-record']],
-    ['Gravity and horizons', 15.2, 4.8, 5.6, ['top-speed', 'curvature', 'jacobson']],
-    ['Anti-de Sitter space', 17.1, 7.5, 3.8, ['ads', 'given-cardy', 'boundary-stress', 'ads-killing']],
-    ['Black holes', 12.35, 14.95, 3.3, ['weak-einstein', 'smallest-length', 'H']],
-    ['Open problems', 4.1, 22, 6, ['measurement', 'our-universe', 'theory-of-everything']]
-  ].map(([name, col, row, room, ids]) => {
-    const x = G.MX + col * G.COLW + G.NODEW / 2, y = L.rowTop(row) + G.NODEH / 2;
+  const regions = L.headings.map(({ name, cx: x, y: top, w, ids }) => {
+    const y = top + G.NODEH / 2;
     const text = el('text', { class: 'region', x, y, dy: '0.35em' }, name);
     gReg.appendChild(text);
     topic.add(new Option(name, name));
-    const maxSize = room * G.COLW * 100 / measure(name, '700 100px ' + DISPLAY);
+    const maxSize = (w - 20) * 100 / measure(name, '700 100px ' + DISPLAY);
     return { name, text, maxSize, boxes: ids.map(id => L.byId[id]) };
   });
 
@@ -188,7 +184,7 @@
     L.edges.forEach(e => {
       const isUp = !!upSet && upSet.has(e.from) && upSet.has(e.to);
       const isDown = !!downSet && downSet.has(e.from) && downSet.has(e.to);
-      [e.path, e.tip].forEach(x => { x.classList.toggle('on', isUp || isDown); x.classList.toggle('down', isDown && !isUp); });
+      [e.path, e.tip].forEach(x => { x.classList.toggle('direct', e.from === id || e.to === id); x.classList.toggle('on', isUp || isDown); x.classList.toggle('down', isDown && !isUp); });
     });
   }
 
@@ -351,10 +347,12 @@
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
     if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
       ' on some routes but not all, and one complete route is enough. ';
-    if (edges.length) s += 'The paths above contain ' + many(proofs, 'Lean proof link', 'Lean proof links') + ', ' +
-      many(matched, 'checked premise', 'checked premises') +
-      (unmatched ? ', ' + many(unmatched, 'unmatched premise', 'unmatched premises') : '') + ' and ' +
-      many(edges.length - proofs - matched - unmatched, 'other link', 'other links') + '.';
+    const counts = [[proofs, 'Lean proof link'], [matched, 'checked premise'], [unmatched, 'unmatched premise'],
+      [edges.filter(e => e.evidence.kind === 'cited').length, 'citation link'],
+      [edges.filter(e => e.evidence.kind === 'open').length, 'open question link'],
+      [edges.filter(e => e.gap).length, 'link without a proof', 'links without a proof']];
+    const labels = counts.filter(([n]) => n).map(([n, one, plural]) => many(n, one, plural || one + 's'));
+    if (labels.length) s += 'The paths above contain ' + new Intl.ListFormat('en').format(labels) + '.';
     return s;
   }
   const GITHUB = 'https://github.com/kuprel/physics-lean/blob/main/lean/';
@@ -417,9 +415,12 @@
         /* the name alone opens the details, and the link to the source sits inside them, so a
            summary never holds a second control */
         const p = declParts(d.text);
+        const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
+        const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
+          inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
         return `<details class="decl"${open ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
           (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') +
-          `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a></div></details>`;
+          matched + `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a></div></details>`;
       }).join('')).join('');
   }
   /* A reference is a key of MAP_SOURCES, optionally followed by # and a place in that work. */
@@ -454,7 +455,7 @@
       (byId[e.from].k === 'setting' ? 'Checked premise. The Lean statement refers to this part of the setting.' :
         'Checked premise. The theorem takes this input as a hypothesis.') :
       kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
-    const explanation = note ? note + '<code>' + path.map(esc).join(' → ') + '</code>' : linkNotes[kind];
+    const explanation = note ? note + '<code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code>' : linkNotes[kind];
     return '<li>' + label + explanation + '</li>';
   }
   let shownId = null, kept = null;
@@ -468,7 +469,7 @@
     const formula = n.math || n.eq || '';
     h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
-      : `<h3>In mathematics</h3><p class="note">This claim has no mathematical statement.</p>`;
+      : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
     if (n.g) h += `<h3>Taken as given</h3><p class="given">${esc(n.g)}</p>`;
     /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
@@ -495,16 +496,17 @@
       : '<p>Hover to read a box. Click to keep it open and press <kbd>Esc</kbd> to release it.</p>';
     const zoom = '<p>Choose <b>Jump to…</b> to explore a section and <b>Fit</b> to see the whole map. Drag to move. Zoom in to read the statement, formula and Lean theorems.</p>';
     const find = (touch ? '<p>To find a box, use the search at the top. ' : '<p>To find a box, type in the search field, or press <kbd>/</kbd> first. ') +
-      'It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub, and the arrow beside it shows its statement. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>';
+      'It looks in the names, in the text and in the names of the Lean theorems. Open a Lean name to see its statement and a link to the source on GitHub. Cited results and open questions may have no declaration. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
-<p>Start with the nine axioms at the top. Follow the arrows down to see which results use them. Selecting a box highlights its premises above and its consequences in blue below.</p>
+<p>Read from the axioms down. Select a box to see every direct link, with its inputs above and its consequences in blue below.</p>
 ${use}
 ${zoom}
+<p>The overview leaves out direct arrows where another path connects the same boxes. <b>All links</b> shows all ${L.edges.length} arrows.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has a complete route above it with no box that is assumed, cited or open; an ordinary box needs every box above it, while a box marked as having alternatives needs only one of them. An arrow on that route may still lack a Lean proof. A tag such as +3 counts the assumed, cited or open boxes that every route above it passes through.</span></li>
+<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has a route with no separate assumed, cited or open box. Individual theorems can still have conditions. See <b>Taken as given</b> and the statement for details. A tag such as +3 counts the assumed, cited or open boxes that every route above it passes through.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
 <li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
@@ -559,7 +561,7 @@ ${find}
      the formula and the Lean names. Below READ px on screen a box shows its short name instead, all names
      at one size that fits every box but no more than NAME_MAX px on screen, and none once that falls
      under NAME_MIN px. The axiom tags, the setting and the titles keep a readable screen size. */
-  const LABEL = 12.5, READ = 6.5, TAG = 11, NAME_MAX = 9, NAME_MIN = 5.9;
+  const LABEL = 12.5, READ = 6.5, TAG = 11, NAME_MAX = 10, NAME_MIN = 4.6;
   const isFar = k => LABEL * k < READ;
   function lineBudget(k, h) {
     const fs = k >= 1 ? LABEL / k : LABEL, lh = fs * 1.28;
@@ -696,7 +698,7 @@ ${find}
     if (isFar(k)) {
       if (n.k === 'ax') {
         const fs = Math.min(TAG / k, b.h * 0.62);
-        return fs * k >= 7 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
+        return fs * k >= 5 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
       }
       const fs = Math.min(nameSize(), NAME_MAX / k);
       if (!n.n || fs * k < NAME_MIN) return [];
@@ -755,6 +757,11 @@ ${find}
     parts.forEach(p => { p.text.style.fontSize = Math.max(13, Math.min(9.5 / k, p.room / p.per)).toFixed(1) + 'px'; });
     zoomLevel.textContent = Math.round(k * 100) + '%';
     paintDetail();
+    // Keep the setting's title on the visible part of its full-width banner.
+    const banner = L.byId.setting;
+    const left = Math.max(banner.x, -view.x / k);
+    const right = Math.min(banner.x + banner.w, (box().width - view.x) / k);
+    byId.setting._copy.querySelectorAll('text').forEach(t => t.setAttribute('x', (left + right) / 2));
     placeTip();
   }
   /* A small name tag above a box, for when the map is too small to read: at the pointer, or on the box
@@ -789,6 +796,14 @@ ${find}
   }
   function fit(animate) { const r = box(), k = fitK(), m = reserve();
     go({ k: k, x: (r.width - L.W * k) / 2, y: m.top + (r.height - m.top - m.foot - L.H * k) / 2 }, animate); }
+  // When a full view would erase every label, open at the information
+  // axioms. Fit still gives the full graph and Jump to works at every size.
+  function initialView() {
+    const r = box();
+    if (fitK() * nameSize() >= NAME_MIN || !r.width) { fit(false); return; }
+    const k = clamp((r.width - 20) / (L.byId.A5.x + G.NODEW - L.byId.A1.x), 0.21, 0.38);
+    go({ k, x: r.width / 2 - L.byId.A3.cx * k, y: 10 }, false);
+  }
   function zoomAt(px, py, f) {
     cancelAnimationFrame(frame);
     const k = clamp(view.k * f, fitK() * 0.7, 3), wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
@@ -1040,9 +1055,14 @@ ${find}
     const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), 0.38, 1);
     go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, true);
   });
+  const allLinks = $('all-links');
+  allLinks.addEventListener('click', () => {
+    const all = world.classList.toggle('all-links');
+    allLinks.setAttribute('aria-pressed', String(all));
+  });
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
-  $('zoom-fit').addEventListener('click', () => { touched = false; fit(true); });
+  $('zoom-fit').addEventListener('click', () => { used(); fit(true); });
 
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
@@ -1077,7 +1097,7 @@ ${find}
     document.body.classList.toggle('listing', isList);
     $('view-map').setAttribute('aria-pressed', String(!isList));
     $('view-list').setAttribute('aria-pressed', String(isList));
-    if (!isList && !touched) fit(false);
+    if (!isList && !touched) initialView();
   }
   $('view-map').addEventListener('click', () => setView('map'));
   $('view-list').addEventListener('click', () => setView('list'));
@@ -1419,10 +1439,10 @@ ${find}
     }
     return false;
   }
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!touched) fit(false); else { hold(); apply(); } }).observe(svg);
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!touched) initialView(); else { hold(); apply(); } }).observe(svg);
   if (window.ResizeObserver) new ResizeObserver(markWide).observe(scroller);
   window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
   keys(); paint();
-  if (!fromHash(false)) { fit(false); intro(); }
+  if (!fromHash(false)) { initialView(); intro(); }
   if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; sharedName = 0; NODES.forEach(n => { n._name = null; }); apply(); });
 })();

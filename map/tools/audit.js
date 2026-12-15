@@ -1,27 +1,47 @@
-// Print, for each checked box, its claims next to the actual Lean statements it names.
-// usage: node tools/audit.js data-1.js [maxChars]
+#!/usr/bin/env node
+// Compare claims and Lean statements, one proof at a time. Run check.js --strict first.
+// Usage: node map/tools/audit.js [--all | data-1.js] [maxChars]
 const vm = require('vm'), fs = require('fs'), path = require('path');
-const w = {}; const ctx = vm.createContext({ window: w, String });
-for (const f of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ctx);
-const {declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
-const which = process.argv[2], MAX = +(process.argv[3] || 520);
-const only = new Set((fs.readFileSync(path.join(__dirname, '..', which), 'utf8').match(/id: '([^']+)'/g) || []).map(s => s.slice(5, -1)));
-const byId = {}; w.MAP_NODES.forEach(n => byId[n.id] = n);
-const LEAN = path.join(__dirname, '..', '..', 'lean', 'FromAxioms');
-const cache = {};
-function sig(ref) {
-  const [mod, name] = ref.split(':'); const d = decls[ref];
-  if (!d) return '(not found)';
-  const lines = cache[mod] || (cache[mod] = fs.readFileSync(path.join(LEAN, mod + '.lean'), 'utf8').split('\n'));
-  let s = '';
-  for (let i = d.line - 1; i < Math.min(lines.length, d.line + 40); i++) { s += lines[i] + ' '; if (/:=\s*(by)?\s*$/.test(lines[i]) || /:=/.test(lines[i]) && i > d.line - 1) break; }
-  s = s.replace(/\s+/g, ' ').replace(/:=.*$/, '').trim();
-  return s.length > MAX ? s.slice(0, MAX) + ' …' : s;
+const { isThm, proofPath, premiseCheck } = require('./evidence.js');
+const which = process.argv[2] || '--all', limit = Number(process.argv[3] || Infinity);
+const w = {}, ctx = vm.createContext({ window: w }), selected = [];
+for (const file of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'formal.js']) {
+  const start = w.MAP_NODES?.length || 0;
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), ctx);
+  if (which === '--all' || file === which) selected.push(...w.MAP_NODES.slice(start));
 }
-w.MAP_NODES.filter(n => n.k === 'pr' && only.has(n.id)).forEach(n => {
+const boxes = selected.filter(n => n.k === 'pr');
+if (!boxes.length) throw Error('Select --all or a map data file');
+const byId = Object.fromEntries(w.MAP_NODES.map(n => [n.id, n]));
+const checked = new Set();
+let paths = 0;
+for (const n of boxes) {
   console.log('\n## ' + n.id + ' | ' + n.t);
-  console.log('deps: ' + (n.d || []).map(d => { const id = d.replace('~', ''); return d + '[' + byId[id].k + ']'; }).join(', '));
-  console.log('X: ' + n.x);
-  if (n.g) console.log('G: ' + n.g);
-  (n.lean || []).forEach(r => console.log('  • ' + r + ' :: ' + sig(r)));
-});
+  console.log('Claim:', n.x);
+  if (n.g) console.log('Scope:', n.g);
+  const parents = n.d.map(d => byId[d.replace(/~$/, '')]);
+  const found = new Set();
+  for (const r of n.lean) {
+    const decl = w.MAP_DECLS[r];
+    if (!decl) throw Error('Missing declaration ' + r);
+    const sig = decl.text.replace(/^\s*\/--[\s\S]*?-\/\s*/, '').replace(/\s+/g, ' ');
+    const name = r.split(':')[1].split('.').pop();
+    if (!sig.includes(name)) throw Error('Missing statement ' + r);
+    console.log('  ' + r + ' @ ' + decl.line, sig.length > limit ? sig.slice(0, limit) + ' …' : sig);
+    if (!isThm(r)) continue;
+    checked.add(r);
+    const one = { k: 'pr', lean: [r] };
+    for (const p of parents) {
+      const trace = p.k === 'pr' ? proofPath(p, one) : premiseCheck(p, one);
+      if (!trace) continue;
+      found.add(p.id);
+      paths++;
+      console.log('    ' + p.id + (p.k === 'pr' ? ' via ' : ' input ') + trace.slice(1).join(' → '));
+    }
+  }
+  for (const p of parents) {
+    if (p.k === 'ci' || p.k === 'op') console.log('  Literature or open question:', p.id);
+    else if (!found.has(p.id)) throw Error('No declaration supports ' + p.id + ' > ' + n.id);
+  }
+}
+console.log('\nReviewed', boxes.length, 'boxes,', checked.size, 'distinct theorems,', paths, 'matches with incoming boxes.');

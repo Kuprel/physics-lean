@@ -49,6 +49,7 @@
     open: { label: 'Open', cat: 'open' },
     missing: { label: 'No Lean proof yet', cat: 'arrow' },
     context: { label: 'Argued in words', cat: 'arrow' },
+    unmatched: { label: 'Unmatched premise', cat: 'arrow' },
     unknown: { label: 'Not indexed', cat: 'arrow' }
   };
 
@@ -60,7 +61,7 @@
     const L = opts.layout.compute(nodes);
     const edges = L.edges.map(e => {
       const ev = links[e.from + '>' + e.to] || { kind: 'unknown' };
-      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind: ev.kind,
+      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind: ev.kind === 'premise' && !ev.path ? 'unmatched' : ev.kind,
         path: ev.path || null };
     });
     const up = {}, down = {};
@@ -99,7 +100,7 @@
         debtFor('box:' + m.id, () => ({ key: 'box:' + m.id, type: m.k, id: m.id, label: m.t,
           node: m, blocks: [], frees: [], freesWhole: [] }));
       }
-      if (e.kind === 'missing' || e.kind === 'context' || e.kind === 'unknown') {
+      if (LINK_KINDS[e.kind]?.cat === 'arrow') {
         ks.push('arrow:' + e.key);
         debtFor('arrow:' + e.key, () => ({ key: 'arrow:' + e.key, type: 'arrow', sub: e.kind,
           edge: e, label: (byId[e.from] || {}).t + ' → ' + (byId[e.to] || {}).t, blocks: [], frees: [] }));

@@ -1,7 +1,7 @@
 /* Proof map layout: grid positions to pixels, edge ports, and edge routes that go around boxes.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  const G = { COLW: 160, NODEW: 144, ROWH: 96, NODEH: 58, MX: 28, BANNER_Y: 22, BANNER_H: 38, ROW1_Y: 118, PAD: 9 };
+  const G = { COLW: 200, NODEW: 144, ROWH: 108, NODEH: 58, MX: 42, BANNER_Y: 54, BANNER_H: 42, ROW1_Y: 132, PAD: 14 };
 
   function rowTop(r) { return r === 0 ? G.BANNER_Y : G.ROW1_Y + (r - 1) * G.ROWH; }
 
@@ -32,188 +32,168 @@
     return out;
   }
 
-  /* The curve between two waypoints: it leaves and arrives vertically. `hs` gives other handles, for a
-     curve on its own track. */
-  function handle(p, q) { return Math.min(Math.abs(q[1] - p[1]) * 0.5, 34); }
-  function curvePoint(p, q, t, hs) {
-    const h = handle(p, q), u = 1 - t;
-    const c1 = [p[0], p[1] + (hs ? hs[0] : h)], c2 = [q[0], q[1] - (hs ? hs[1] : h)];
-    return [u * u * u * p[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * q[0],
-      u * u * u * p[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * q[1]];
+  // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
+  const sections = [
+    ['Quantum theory', 1.6, 5, 2.9, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
+    ['Space and time', 15, 3, 3.1, ['S1', 'S4', 'top-speed']],
+    ['Particles and forces', 1.8, 10, 3.6, ['projective-measurement', 'spin-statistics', 'electron-shells', 'formula']],
+    ['Entropy', 9.6, 10, 2.1, ['purification', 'obeys-axioms', 'boson-mode', 'equal-record']],
+    ['Gravity and horizons', 14.5, 5, 4, ['top-speed', 'curvature', 'jacobson']],
+    ['Anti-de Sitter space', 16, 8, 3, ['ads', 'given-rt', 'given-cardy', 'boundary-stress', 'ads-killing']],
+    ['Black holes', 11.25, 17, 2.8, ['einstein', 'smallest-length', 'given-crossing', 'H']],
+    ['Open problems', 4.5, 22, 3.5, ['measurement', 'our-universe', 'theory-of-everything']]
+  ];
+  function headings(P) {
+    return sections.map(([name, col, r, room, ids]) => {
+      const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
+      return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };
+    });
   }
 
-  /* Is that curve clear of every box, apart from the two it joins? */
-  function curveClear(p, q, P, skip, hs) {
-    const steps = Math.max(12, Math.round((Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1])) / 9));
-    for (let i = 0; i <= steps; i++) {
-      const pt = curvePoint(p, q, i / steps, hs);
-      for (const r in P.rows) {
-        const top = rowTop(+r), bot = top + (+r === 0 ? G.BANNER_H : G.NODEH);
-        if (pt[1] < top - G.PAD || pt[1] > bot + G.PAD) continue;
-        for (const b of P.rows[r]) {
-          if (skip[b.id]) continue;
-          if (pt[0] > b.x - G.PAD && pt[0] < b.x + b.w + G.PAD) return false;
-        }
+  // An overview may omit a direct link only if a longer path remains. Keep
+  // the two independent proofs of a result with alternatives separate.
+  function shortcuts(nodes, incoming) {
+    const above = new Map();
+    for (const n of [...nodes].sort((a, b) => a.r - b.r)) {
+      const via = new Set(), edges = incoming[n.id] || [];
+      if (!n.alternatives) {
+        for (const e of edges) for (const id of above.get(e.from) || []) via.add(id);
+        for (const e of edges) e.shortcut = via.has(e.from) && !e.words;
+        for (const e of edges) via.add(e.from);
       }
+      above.set(n.id, via);
     }
-    return true;
   }
 
-  /* Nearest x to `x` that is not inside any box of the row (with padding). */
-  function freeX(x, boxes, toward) {
-    const inside = v => boxes.find(b => v > b.x - G.PAD - 2 && v < b.x + b.w + G.PAD + 2);
-    if (!inside(x)) return x;
-    let left = x, right = x, hit;
-    while ((hit = inside(left))) left = hit.x - G.PAD - 8;
-    while ((hit = inside(right))) right = hit.x + hit.w + G.PAD + 8;
-    const dl = x - left, dr = right - x;
-    if (Math.abs(dl - dr) < 24) return toward < x ? left : right;
-    return dl < dr ? left : right;
+  // Reserve the middle for a straight continuation and put the branches in
+  // destination order on either side. Keep arrowheads clear of corner badges.
+  function ports(groups, P, other, key) {
+    for (const [id, edges] of Object.entries(groups)) {
+      const b = P.byId[id];
+      if (!b.r) continue;
+      const target = e => e.lane ?? P.byId[e[other]].cx;
+      edges.sort((p, q) => target(p) - target(q) || P.byId[p[other]].r - P.byId[q[other]].r);
+      const n = edges.length;
+      const mid = edges.findIndex(e => target(e) === b.cx && !e.shortcut);
+      const pivot = mid < 0 ? (n - 1) / 2 : mid;
+      edges.forEach((e, i) => {
+        const count = i < pivot ? pivot : n - 1 - pivot;
+        e[key] = Math.round(b.cx + (i - pivot) * Math.min(24, 46 / Math.max(count, 1)));
+      });
+    }
   }
 
+  // A long connection uses one vertical lane through all intermediate rows.
+  // Prefer a straight continuation or a lane in the nearest free gutter. Short
+  // connections choose first so their local routes stay close to the boxes.
+  function lanes(edges, P) {
+    const occupied = {}, obstacles = Object.values(P.byId).concat(P.headings);
+    const span = e => P.byId[e.to].r - P.byId[e.from].r;
+    for (const e of [...edges].sort((a, b) => !!a.shortcut - !!b.shortcut || span(a) - span(b))) {
+      const a = P.byId[e.from], b = P.byId[e.to];
+      if (span(e) === 1) continue;
+      const blocked = obstacles.filter(o => o.r > a.r && o.r < b.r);
+      const used = [];
+      for (let r = a.r + 1; r < b.r; r++) used.push(...(occupied[r] || []));
+      let best = Infinity;
+      function consider(x) {
+        if (blocked.some(o => x > o.x - G.PAD && x < o.x + o.w + G.PAD)) return;
+        const dx = Math.abs(x - e.sx), dy = Math.abs(x - e.tx);
+        let cost = dx + dy + 0.25 * Math.min(dx, dy) + (dx && dy ? 40 : 0);
+        if (cost >= best) return;
+        for (const v of used) cost += Math.max(0, 9 - Math.abs(v - x)) * 25;
+        if (cost < best) { best = cost; e.lane = x; }
+      }
+      consider(e.sx); consider(e.tx);
+      for (let x = 12; x <= P.W - 12; x += 9) consider(x);
+      for (let r = a.r + 1; r < b.r; r++) (occupied[r] ||= []).push(e.lane);
+      // The setting spans the canvas. Its arrows leave directly above their lane.
+      if (a.r === 0) e.sx = e.lane;
+    }
+  }
+
+  // Allocate horizontal tracks between each pair of rows. Two non-overlapping
+  // runs can reuse a track. For a fan, keep the longest run closest to its hub.
+  function tracks(edges, P) {
+    const gaps = {};
+    function add(e, r, x, end, key) {
+      if (x === end) return;
+      const lo = Math.min(x, end), hi = Math.max(x, end);
+      (gaps[r] ||= []).push({ e, key, x, end, lo, hi });
+    }
+    for (const e of edges) {
+      const a = P.byId[e.from], b = P.byId[e.to];
+      add(e, a.r, e.sx, e.lane ?? e.tx, 'exit');
+      if (e.lane != null) add(e, b.r - 1, e.lane, e.tx, 'entry');
+    }
+    for (const [r, spans] of Object.entries(gaps)) {
+      const y0 = rowTop(+r) + (+r ? G.NODEH : G.BANNER_H) + 10;
+      const y1 = rowTop(+r + 1) - 13;
+      const rows = [];
+      const overlap = (p, q) => p.lo < q.hi + 9 && q.lo < p.hi + 9;
+      const inside = (x, s) => x > s.lo && x < s.hi;
+      // Crossings when a is above b occur at the start of b or the end of a.
+      const crosses = (a, b) => Number(inside(b.x, a)) + Number(inside(a.end, b));
+      spans.sort((a, b) => (a.hi - a.lo) - (b.hi - b.lo));
+      for (const s of spans) {
+        let best = Infinity, at = 0, insert = true;
+        for (let i = 0; i <= rows.length; i++) {
+          const reuse = rows[i] && !rows[i].some(t => overlap(t, s));
+          let cost = reuse ? 0 : 1.5;
+          rows.forEach((row, j) => row.forEach(t => {
+            cost += j < i ? crosses(t, s) : crosses(s, t);
+          }));
+          if (cost < best) { best = cost; at = i; insert = !reuse; }
+        }
+        if (insert) rows.splice(at, 0, [s]); else rows[at].push(s);
+      }
+      const step = Math.min(9, (y1 - y0) / Math.max(1, rows.length - 1));
+      rows.forEach((row, i) => row.forEach(s => {
+        s.e[s.key] = Math.round((y0 + y1 + step * (2 * i - rows.length + 1)) * 50) / 100;
+      }));
+    }
+  }
+
+  // Rounded elbows stay within the reserved clearance on both incident runs.
   function route(e, P) {
     const a = P.byId[e.from], b = P.byId[e.to];
-    const start = [e.sx, a.y + a.h], end = [e.tx, b.y];
-    const skip = {}; skip[a.id] = 1; skip[b.id] = 1;
-    let pts = [start];
-    for (let r = a.r + 1; r < b.r; r++) {
-      const top = rowTop(r), bot = top + G.NODEH, yc = (top + bot) / 2;
-      const t = (yc - start[1]) / (end[1] - start[1]);
-      const x = freeX(start[0] + (end[0] - start[0]) * t, P.rows[r] || [], end[0]);
-      pts.push([x, top - G.PAD - 4], [x, bot + G.PAD + 4]);
+    const pts = [[e.sx, a.y + a.h]];
+    if (e.exit != null) pts.push([e.sx, e.exit], [e.lane ?? e.tx, e.exit]);
+    if (e.entry != null) pts.push([e.lane, e.entry], [e.tx, e.entry]);
+    pts.push([e.tx, b.y]);
+    e.pts = pts;
+    const tip = b.y, path = pts.slice(0, -1).concat([[e.tx, tip - 5]]);
+    let d = 'M' + path[0];
+    const dist = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
+    for (let i = 1; i < path.length - 1; i++) {
+      const p = path[i], a = path[i - 1], b = path[i + 1];
+      const radius = Math.min(8, dist(p, a) / 2, dist(p, b) / 2);
+      const toward = q => p.map((v, j) => +(v + Math.sign(q[j] - v) * radius).toFixed(2));
+      d += 'L' + toward(a) + 'Q' + p + ' ' + toward(b);
     }
-    pts.push(end);
-    /* Drop every waypoint the route does not need. */
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (let i = 1; i < pts.length - 1; i++) {
-        if (curveClear(pts[i - 1], pts[i + 1], P, skip)) { pts.splice(i, 1); changed = true; break; }
-      }
-    }
-    return pts;
-  }
-
-  /* Arrows that pass a row through the same gap would share one vertical run and could not be told
-     apart. Each gets its own lane, LANE apart, in the order of where it comes from and goes to, so the
-     lanes do not cross. A lane that would bring its curves onto a box keeps the shared run. */
-  const LANE = 7;
-  function lanes(edges, P) {
-    const runs = {};
-    edges.forEach(e => {
-      for (let i = 1; i + 1 <= e.pts.length - 2; i++) {
-        const a = e.pts[i], b = e.pts[i + 1];
-        if (a[0] !== b[0] || b[1] - a[1] !== G.NODEH + 2 * (G.PAD + 4)) continue;
-        const r = Math.round((a[1] + G.PAD + 4 - G.ROW1_Y) / G.ROWH) + 1;
-        (runs[r] = runs[r] || []).push({ e: e, i: i, x: a[0] });
-      }
-    });
-    Object.keys(runs).forEach(r => {
-      const list = runs[r].sort((p, q) => p.x - q.x), boxes = P.rows[r] || [];
-      for (let s = 0; s < list.length;) {
-        let t = s + 1;
-        while (t < list.length && list[t].x - list[t - 1].x < LANE) t++;
-        const group = list.slice(s, t);
-        s = t;
-        if (group.length < 2) continue;
-        const base = group.reduce((sum, g) => sum + g.x, 0) / group.length;
-        let lo = -Infinity, hi = Infinity;
-        boxes.forEach(b => {
-          if (b.x + b.w <= base) lo = Math.max(lo, b.x + b.w + G.PAD + 1);
-          else if (b.x >= base) hi = Math.min(hi, b.x - G.PAD - 1);
-        });
-        const order = g => { const p = g.e.pts; return p[g.i - 1][0] + p[g.i + 2][0]; };
-        group.sort((p, q) => order(p) - order(q));
-        const span = (group.length - 1) * LANE;
-        const step = hi - lo < span ? (hi - lo) / (group.length - 1) : LANE;
-        const first = Math.min(Math.max(base - (group.length - 1) * step / 2, lo), hi - (group.length - 1) * step);
-        let last = -Infinity;
-        group.forEach((g, j) => {
-          const want = Math.min(hi, Math.max(first + j * step, last + step)), p = g.e.pts, old = p[g.i][0];
-          const skip = {}; skip[g.e.from] = 1; skip[g.e.to] = 1;
-          const fits = x => { p[g.i][0] = x; p[g.i + 1][0] = x; return curveClear(p[g.i - 1], p[g.i], P, skip) && curveClear(p[g.i + 1], p[g.i + 2], P, skip); };
-          if (![want, (want + old) / 2, want + step / 2, want - step / 2].some(fits)) fits(old);
-          last = p[g.i][0];
-        });
-      }
-    });
-  }
-
-  /* Long, shallow arrows between neighboring rows that fan out of one box (or into one box) would run on
-     top of each other across the gap. Each gets its own track: the one going farthest runs nearest the
-     box it shares, the nearest one farthest from it, so the fan does not cross itself. On track t the long
-     run of the curve sits that far down the gap, from 0 at the top to 1 at the bottom. A track that would
-     bring the curve near a box moves toward the middle. */
-  function trackHandles(p, q, track) { const dy = q[1] - p[1]; return [4 + track * (dy - 10), dy - 4 - track * (dy - 10)]; }
-  function tracks(edges, P) {
-    const wide = e => {
-      const a = P.byId[e.from], b = P.byId[e.to];
-      if (e.pts.length !== 2 || b.r - a.r !== 1) return 0;
-      const dx = e.pts[1][0] - e.pts[0][0], dy = e.pts[1][1] - e.pts[0][1];
-      return Math.abs(dx) > 2.5 * dy ? Math.sign(dx) : 0;
-    };
-    const fans = (keyOf, near) => {
-      const groups = {};
-      edges.forEach(e => { const s = wide(e); if (s && e.track == null) (groups[keyOf(e) + s] = groups[keyOf(e) + s] || []).push(e); });
-      Object.keys(groups).forEach(k => {
-        const g = groups[k];
-        if (g.length < 2) return;
-        g.sort((p, q) => Math.abs(p.pts[1][0] - p.pts[0][0]) - Math.abs(q.pts[1][0] - q.pts[0][0]));
-        g.forEach((e, i) => {
-          const u = i / (g.length - 1), t = near ? 0.75 - 0.5 * u : 0.25 + 0.5 * u;
-          const skip = {}; skip[e.from] = 1; skip[e.to] = 1;
-          const end = [e.pts[1][0], e.pts[1][1] - 5];
-          const fit = [t, (2 * t + 0.5) / 3, (t + 1) / 3].find(v => curveClear(e.pts[0], end, P, skip, trackHandles(e.pts[0], end, v)));
-          if (fit != null) e.track = fit;
-        });
-      });
-    };
-    fans(e => e.from, true);
-    fans(e => e.to, false);
-  }
-
-  /* The path through the waypoints, and the arrowhead at its end. Routes always arrive from above. */
-  function pathOf(pts, track) {
-    const tip = pts[pts.length - 1];
-    const p = pts.slice(0, -1).concat([[tip[0], tip[1] - 5]]);
-    const f = v => v.toFixed(1);
-    let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
-    for (let i = 1; i < p.length; i++) {
-      const A = p[i - 1], B = p[i], h = handle(A, B);
-      const hs = track == null ? [h, h] : trackHandles(A, B, track), ha = hs[0], hb = hs[1];
-      d += ' C' + f(A[0]) + ' ' + f(A[1] + ha) + ' ' + f(B[0]) + ' ' + f(B[1] - hb) + ' ' + f(B[0]) + ' ' + f(B[1]);
-    }
-    const head = [[tip[0], tip[1]], [tip[0] - 3.7, tip[1] - 7.5], [tip[0] + 3.7, tip[1] - 7.5]]
-      .map(q => f(q[0]) + ',' + f(q[1])).join(' ');
-    return { d: d, head: head };
+    e.d = d + 'L' + path[path.length - 1];
+    e.head = [[e.tx, tip], [e.tx - 3.5, tip - 7], [e.tx + 3.5, tip - 7]].join(' ');
   }
 
   function compute(nodes) {
     const P = place(nodes), edges = parseEdges(nodes);
+    P.headings = headings(P);
     const inc = {}, out = {};
-    edges.forEach(e => { (inc[e.to] = inc[e.to] || []).push(e); (out[e.from] = out[e.from] || []).push(e); });
-    const spread = (box, i, n) => n === 1 ? box.cx : box.x + box.w * (0.2 + 0.6 * i / (n - 1));
-    Object.keys(inc).forEach(id => {
-      const b = P.byId[id];
-      inc[id].sort((p, q) => P.byId[p.from].cx - P.byId[q.from].cx || P.byId[q.from].r - P.byId[p.from].r);
-      inc[id].forEach((e, i) => { e.tx = spread(b, i, inc[id].length); });
-    });
-    Object.keys(out).forEach(id => {
-      const b = P.byId[id];
-      out[id].sort((p, q) => P.byId[p.to].cx - P.byId[q.to].cx);
-      out[id].forEach((e, i) => {
-        /* The banner drops a straight line onto each box that rests on it. */
-        e.sx = b.r === 0 ? e.tx : spread(b, i, out[id].length);
-      });
-    });
-    edges.forEach(e => { e.pts = route(e, P); });
+    for (const e of edges) {
+      (inc[e.to] ||= []).push(e);
+      (out[e.from] ||= []).push(e);
+    }
+    shortcuts(nodes, inc);
+    ports(inc, P, 'from', 'tx');
+    ports(out, P, 'to', 'sx');
+    for (const e of out.setting || []) e.sx = e.tx;
     lanes(edges, P);
+    // Sort again by the actual lanes to avoid crossings just outside a box.
+    ports(inc, P, 'from', 'tx');
+    ports(out, P, 'to', 'sx');
     tracks(edges, P);
-    edges.forEach(e => {
-      const g = pathOf(e.pts, e.track);
-      e.d = g.d; e.head = g.head;
-    });
-    return { W: P.W, H: P.H, byId: P.byId, rows: P.rows, edges: edges, G: G, rowTop: rowTop, curveClear: curveClear };
+    edges.forEach(e => route(e, P));
+    return { ...P, edges, G, rowTop };
   }
 
   /* The short name a box shows when the map is too far out for its label: one line, or two lines broken

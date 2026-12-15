@@ -61,8 +61,8 @@ can always be removed. In finite dimensions there is a short proof.
 
 The matrices `U t` are assumed to be chosen so that their entries are continuous in `t`. This
 is assumed, not derived from A1 to A5 or S1 to S4. Two points are left open. First, continuity
-in time is a regularity input of its own, even for the states: A4 gives a path between two
-states, not continuity of the change in the waiting time. Second, a physical change acts on
+in time is a regularity input of its own. A4 gives a path between two pure states.
+Continuity as a function of the waiting time requires a separate argument. Second, a physical change acts on
 rays, and that a family of rays that changes continuously has a continuous choice of matrices
 is not proved here.
 

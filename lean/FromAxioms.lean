@@ -126,7 +126,11 @@ import FromAxioms.Connections
 import FromAxioms.Links
 import FromAxioms.PremiseLinks
 import FromAxioms.GravityLinks
+import FromAxioms.HeatEquation
 import FromAxioms.FieldLinks
+import FromAxioms.PhysicalLinks
+import FromAxioms.PhysicalInputs
+import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
@@ -309,7 +313,11 @@ Each file follows one step of the page.
 | Across steps | `Connections` | proof links between the results above |
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
+| The edge | `HeatEquation` | local heat and focusing on every ray give one cosmological constant |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
+| Across steps | `PhysicalLinks` | derivatives of the Yukawa field, static exchange and normalized horizon time |
+| Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |
+| 9 | `GravitySign` | an energy floor for the shear mode fixes the sign of the static response |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.

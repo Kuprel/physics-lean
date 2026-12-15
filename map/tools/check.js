@@ -31,6 +31,10 @@ const axioms = nodes.filter(n => n.k === 'ax').map(n => n.id).sort();
 if (axioms.join(' ') !== 'A1 A2 A3 A4 A5 S1 S2 S3 S4') bad('unexpected axioms: ' + axioms.join(' '));
 if (byId.setting?.k !== 'setting' || nodes.filter(n => n.k === 'setting').length !== 1)
   bad('expected one setting separate from the nine axioms');
+for (const n of nodes) for (const dep of n.d || []) {
+  if (!byId[dep.replace(/~$/, '')]) bad('unknown dependency ' + dep + ' of ' + n.id);
+}
+if (problems) process.exit(1);
 const L = Layout.compute(nodes);
 for (const e of L.edges) {
   if (!byId[e.from]) { bad('unknown dependency ' + e.from + ' of ' + e.to); continue; }
@@ -42,10 +46,17 @@ for (const e of L.edges) {
    and the setting may name the declaration that states them. */
 for (const n of nodes) {
   if (n.k === 'pr' && !(n.lean && n.lean.length)) bad(n.id + ' is a checked box without Lean names');
+  if (n.k === 'pr' && !n.lean?.some(r => ['theorem', 'lemma'].includes(decls[r]?.kind)))
+    bad(n.id + ' lists no theorem');
+  if (new Set(n.lean || []).size !== (n.lean || []).length) bad('duplicate Lean reference in ' + n.id);
   for (const ref of n.lean || []) {
     const d = decls[ref];
     if (!d) bad('no such Lean declaration: ' + ref + ' (in ' + n.id + ')');
   }
+}
+
+for (const item of ctx.window.MAP_RECENT || []) {
+  if (!byId[item.id]?.lean?.some(r => r.endsWith(':' + item.name))) bad('stale recent proof ' + item.name);
 }
 
 /* 3. text rules. No long dash (U+2013 or U+2014) in any text or formula, and no '--' inside
@@ -129,52 +140,59 @@ for (const r in L.rows) {
     if (row[i].x < row[i - 1].x + row[i - 1].w + 8) bad('boxes too close in row ' + r + ': ' + row[i - 1].id + ' and ' + row[i].id);
   }
 }
+const obstacles = Object.values(L.byId).concat(L.headings);
+for (const h of L.headings) {
+  for (const id of h.ids) if (!byId[id]) bad('unknown zoom target ' + id);
+  if (obstacles.some(b => b !== h && b.r === h.r && h.x < b.x + b.w + 8 && b.x < h.x + h.w + 8))
+    bad('overlapping heading ' + h.name);
+}
 let bends = 0;
+const visible = {};
 for (const e of L.edges) {
-  const skip = {}; skip[e.from] = 1; skip[e.to] = 1;
+  if (!e.shortcut) (visible[e.to] ||= []).push(e.from);
+  const key = e.from + ' > ' + e.to;
+  const a = L.byId[e.from], b = L.byId[e.to];
+  if (e.pts[0][1] !== a.y + a.h || e.pts.at(-1)[1] !== b.y || e.sx < a.x || e.sx > a.x + a.w ||
+      e.tx < b.x + 24 || e.tx > b.x + b.w - 24) bad('arrow misses endpoint ' + key);
   for (let i = 1; i < e.pts.length; i++) {
-    if (!L.curveClear(e.pts[i - 1], e.pts[i], { rows: L.rows }, skip)) bad('route crosses a box: ' + e.from + ' > ' + e.to);
+    const [x, y] = e.pts[i - 1], [u, v] = e.pts[i];
+    if (![x, y, u, v].every(Number.isFinite) || x < 0 || x > L.W || y > v || (x !== u && y !== v))
+      bad('invalid segment ' + key);
+    // The exact rectangle of each straight run, with clearance for the rounded elbows.
+    for (const o of obstacles) {
+      if (o.id === e.from || o.id === e.to) continue;
+      if (Math.min(x, u) < o.x + o.w + 9 && Math.max(x, u) > o.x - 9 &&
+          y < o.y + o.h + 9 && v > o.y - 9) bad('route crosses ' + o.id + ' on ' + key);
+    }
   }
   bends += e.pts.length - 2;
+}
+for (const e of L.edges.filter(e => e.shortcut)) {
+  const seen = new Set([e.to]);
+  for (const id of seen) for (const parent of visible[id] || []) seen.add(parent);
+  if (!seen.has(e.from)) bad('overview disconnects ' + e.from + ' > ' + e.to);
 }
 
 /* 5. Audit every arrow. A checked dependency needs a concrete proof path.
    A reference shared by both boxes is insufficient. Ignore definitions as
    endpoints, but follow their bodies and private helpers between theorems. */
-const isThm = ref => decls[ref] && ['theorem', 'lemma'].includes(decls[ref].kind);
-function proofPath(a, b) {
-  const targets = new Set((a.lean || []).filter(isThm));
-  const queue = (b.lean || []).filter(isThm).map(ref => [ref]), seen = new Set();
-  for (let i = 0; i < queue.length; i++) {
-    const path = queue[i], ref = path[path.length - 1];
-    if (path.length > 1 && targets.has(ref)) return path;
-    if (seen.has(ref)) continue;
-    seen.add(ref);
-    for (const dep of decls[ref].uses) if (!seen.has(dep)) queue.push(path.concat(dep));
-  }
-  return null;
-}
-/* A premise is checked when a theorem named on the destination box takes one of the source's
-   Lean names as a hypothesis (an axiom or an assumption), or uses it in its statement (the
-   setting, which defines the objects). 'hyps' and 'stmt' come from MapIndex.lean; a
-   conclusion of the form not P counts P as a hypothesis. The path is [theorem, name]. */
-function premiseCheck(a, b) {
-  if (!['setting', 'ax', 'as'].includes(a.k) || b.k !== 'pr') return null;
-  const src = new Set(a.lean || []), field = a.k === 'setting' ? 'stmt' : 'hyps';
-  for (const ref of (b.lean || []).filter(isThm))
-    for (const name of decls[ref][field] || []) if (src.has(name)) return [ref, name];
-  return null;
-}
+const { isThm, proofPath, premiseCheck } = require('./evidence.js');
 function classify(a, b, e) {
   if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
   if (a.k === 'ci' || b.k === 'ci') return {kind: 'cited'};
   if (e.words) return {kind: 'context'};
-  if (a.k !== 'pr' || b.k !== 'pr') {
-    const path = premiseCheck(a, b);
-    return path ? {kind: 'premise', path} : {kind: 'premise'};
-  }
-  const path = proofPath(a, b);
-  return path ? {kind: 'proof', path} : {kind: 'missing'};
+  // For a box advertising one reconstruction, check all inputs against
+  // that proof. A designated source theorem must belong to the source box.
+  const target = b.via?.[a.id];
+  if (target && !a.lean?.includes(target)) bad('unknown source theorem for ' + a.id + ' > ' + b.id);
+  const source = target ? { ...a, lean: [target] } : a;
+  const premise = a.k !== 'pr';
+  const match = premise ? premiseCheck : proofPath;
+  const paths = (b.lean || []).filter(isThm).map(ref => match(source, { k: b.k, lean: [ref] })).filter(Boolean);
+  const path = b.mainProof ? paths.find(p => p[0] === b.mainProof)
+    : paths.sort((p, q) => p.length - q.length)[0];
+  if (!path) return { kind: premise ? 'premise' : 'missing' };
+  return { kind: premise ? 'premise' : 'proof', path, callers: paths.map(p => p[0]) };
 }
 const links = {}, byKind = {};
 for (const e of L.edges) {
@@ -214,31 +232,37 @@ function declText(ref, d) {
     while (k >= 0 && !lines[k].includes('/-')) k--;
     if (k >= 0 && lines[k].includes('/--')) doc = lines.slice(k, end + 1).join('\n').trim();
   }
-  const out = [];
-  const start = d.line - 1;
-  const nextDecl = /^(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|scoped\s+)*(theorem|lemma|def|abbrev|structure|inductive|instance|class)\b/;
-  const nextStop = /^(namespace|end|variable|section|open|set_option)\b|^\//;
-  for (let i = start; i < Math.min(lines.length, start + 16); i++) {
-    const row = lines[i];
-    if (i > start && !/^\s/.test(row) && (nextDecl.test(row.trim()) || nextStop.test(row.trim()))) break;
-    const at = row.indexOf(':=');
-    if (at >= 0) {
-      const rest = row.slice(at + 2).trim();
-      out.push(rest === '' || rest === 'by' || rest.startsWith('by ') || rest.length > 80
-        ? row.slice(0, at).trimEnd() : row.trimEnd());
+  // The compiled declaration range bounds the excerpt. A named argument
+  // (x := value) or a local let in the statement does not start the proof.
+  const source = lines.slice(d.line - 1, d.lastLine).join('\n').trim();
+  if (!isThm(ref)) return (doc ? doc + '\n' : '') + source;
+  let depth = 0, binding = false;
+  const tokens = /--[^\n]*|\/-[\s\S]*?-\/|"(?:\\.|[^"\\])*"|\blet[I]?\b|[([{⟨⦃]|[)\]}⟩⦄]|:=/gu;
+  let sig = source;
+  for (const m of source.matchAll(tokens)) {
+    const token = m[0];
+    if ('([{⟨⦃'.includes(token)) depth++;
+    else if (')]}⟩⦄'.includes(token)) depth--;
+    else if (depth === 0 && token.startsWith('let')) binding = true;
+    else if (depth === 0 && token === ':=') {
+      if (binding) { binding = false; continue; }
+      sig = source.slice(0, m.index).trimEnd();
       break;
     }
-    out.push(row.trimEnd());
   }
-  let text = (doc ? doc + '\n' : '') + out.join('\n').trim();
-  if (text.length > 900) text = text.slice(0, 900).trimEnd() + ' …';
-  return text;
+  return (doc ? doc + '\n' : '') + sig;
 }
 const shown = {};
 for (const ref of refs) {
   const d = decls[ref];
   if (!d) continue;
   shown[ref] = { file: 'FromAxioms/' + ref.split(':')[0] + '.lean', line: d.line, kind: d.kind, text: declText(ref, d) };
+}
+if (process.argv.includes('--strict')) {
+  for (const [key, link] of Object.entries(links)) {
+    if (link.kind === 'missing' || link.kind === 'context' || (link.kind === 'premise' && !link.path))
+      bad('unverified dependency ' + key);
+  }
 }
 if (!problems) fs.writeFileSync(path.join(dir, 'formal.js'),
   '/* Generated by map/tools/check.js. Proof paths run from caller to dependency. */\n' +
@@ -258,7 +282,5 @@ console.log('premises checked in Lean (a theorem of the box takes the input):',
   (byKind.premise || []).filter(k => links[k].path).length, 'of', (byKind.premise || []).length);
 for (const [k, v] of Object.entries(links))
   console.log(v.kind, k, v.path ? v.path.join(' -> ') : '');
-if (process.argv.includes('--strict') && byKind.missing?.length)
-  bad(byKind.missing.length + ' arrows between checked boxes still lack a Lean proof path');
 console.log(problems ? problems + ' problems' : 'no problems');
 process.exit(problems ? 1 : 0);

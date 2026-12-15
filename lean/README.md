@@ -1,0 +1,42 @@
+# Checking a proof and publishing its dependencies
+
+The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lean).
+Files in [drafts](drafts/) are outside that build. The [physics list](../TODO)
+tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
+its claims and describes the physical hypotheses in ordinary language.
+
+For a new result, add its import and table row to FromAxioms.lean and its module
+to [mksources.py](../tools/mksources.py). Update the relevant map data, essay
+and [proof list](../tools/checked.html). Run these commands from the repository root.
+
+```sh
+python3 map/tools/leanindex.py
+(cd lean && lake env lean Audit.lean)
+node map/tools/check.js --strict
+node map/tools/audit.js --all
+node map/tools/status.js
+python3 tools/mksources.py
+python3 tools/insert_checked.py THEOREMS FILES LINES
+```
+
+The first command builds the library. Substitute the counts printed by mksources.py
+in the last command. Commit the generated map, status and essay data with their sources.
+GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
+[status](https://kuprel.github.io/physics-lean/status/) and
+[essay](https://kuprel.github.io/physics-lean/info/) from main.
+
+## Reading the checks
+
+* Audit.lean reports declared axioms and the logical dependencies of theorems.
+  Expect no project axioms and only propext, Classical.choice and Quot.sound.
+  Physical premises appear in theorem arguments and structures.
+* A checked arrow identifies a particular path between declarations. Open the
+  theorem to check its hypotheses, direction and scope. Different statements in
+  the same box can have different inputs. The per-theorem matches appear under
+  each Lean statement and in the output of audit.js.
+* The status grid combines the declarations listed on each box. Its ledger
+  counts dependencies beyond the setting and axioms. For the finite reconstruction,
+  start with [Reconstruction.quantum_theory](FromAxioms/Reconstruction.lean).
+  The laboratory rules are explicit in [Laboratory](FromAxioms/Laboratory.lean)
+  and [OperationalRegisters](FromAxioms/OperationalRegisters.lean). The subspace
+  axiom is in [OmitOutcome](FromAxioms/OmitOutcome.lean).

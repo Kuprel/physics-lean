@@ -54,7 +54,7 @@ def index(rows, modules):
             if key in out:
                 raise ValueError(f'duplicate declaration {key}')
             names[row['id']] = key
-            out[key] = dict(kind=kind, line=line)
+            out[key] = dict(kind=kind, line=line, lastLine=row['lastLine'])
 
     # Project through generated helpers until the next named declaration.
     # check.js can then follow arbitrarily long paths between named theorems.
@@ -82,13 +82,13 @@ def index(rows, modules):
     return out
 
 
-def main():
+def write_index(rows):
     root = (LEAN / 'FromAxioms.lean').read_text(encoding='utf-8')
     modules = sorted(re.findall(r'^import FromAxioms\.(\w+)$', root, re.M))
     sources = ['FromAxioms.lean', 'MapIndex.lean', 'lean-toolchain', 'lake-manifest.json']
     sources.extend(f'FromAxioms/{mod}.lean' for mod in modules)
     hashes = {f: hashlib.sha256((LEAN / f).read_bytes()).hexdigest() for f in sources}
-    out = index(compiled(), modules)
+    out = index(rows, modules)
     data = dict(sources=hashes, declarations=out)
     (HERE / 'decls.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     n = sum(row['kind'] in ('theorem', 'lemma') for row in out.values())
@@ -96,4 +96,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    write_index(compiled())

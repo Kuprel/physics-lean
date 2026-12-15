@@ -611,7 +611,7 @@ function initCharge() {
     let grav = 6 * (U - 6) - 3 * U - 3 * (U - 12) + 2 * (E + 6) - E;
     let cub = 6 * Math.pow(U - 6, 3) - 3 * Math.pow(U, 3) - 3 * Math.pow(U - 12, 3) + 2 * Math.pow(E + 6, 3) - Math.pow(E, 3);
     if (st.nuR) { grav -= E + 12; cub -= Math.pow(E + 12, 3); }
-    return { weak: 3 * U + E - 12, grav, cub };   // in sixths, twelfths and 1728ths of the unit
+    return { weak: 3 * U + E - 12, grav, cub };   // in twelfths, twelfths and 1728ths of the unit
   };
 
   function render() {
@@ -675,7 +675,7 @@ function initCharge() {
     $('ch-qp').textContent = frac(3 * U - 12, 12);
     $('ch-qneu').textContent = frac(3 * U - 24, 12);
     $('ch-qh').textContent = frac(hyd, 12);
-    $('ch-s1').textContent = frac(s.weak, 6);
+    $('ch-s1').textContent = frac(s.weak, 12);
     $('ch-s2').textContent = frac(s.grav, 12);
     $('ch-s3').textContent = s.cub === 0 ? '0' : (s.cub > 0 ? '+' : '') + fmt(s.cub / 1728, 3);
     const cell = (id, zero, text) => $(id).replaceChildren(el('span', 'status ' + (zero ? 'shown' : 'open'), text));
@@ -690,11 +690,11 @@ function initCharge() {
         ? 'Every sum is zero. These are the charges measured in our world. With a right-handed neutrino they are no longer the only choice: every point on the blue line balances.'
         : 'Every sum is zero. These are the charges measured in our world, and no other choice on the chart balances.';
     } else if (ok) {
-      msg = `Every sum is zero, but this is not our world. Atoms are neutral, the neutrino has charge ${frac(E + 12, 12)} and the neutron has charge ${frac(3 * U - 24, 12)}.`;
+      msg = `Every sum is zero. A proton cancels an electron. The neutrino has charge ${frac(E + 12, 12)}. Each neutron contributes ${frac(3 * U - 24, 12)}, so deuterium carries that charge.`;
     } else if (s.weak !== 0) {
       msg = `A hydrogen atom would carry charge ${frac(hyd, 12)}, and probabilities would not add up to one.`;
     } else {
-      msg = `Atoms are neutral, but the neutrino carries charge ${frac(E + 12, 12)}. The theory fails as soon as gravity is included.`;
+      msg = `Ordinary hydrogen is neutral. The neutrino has charge ${frac(E + 12, 12)}. Without a right-handed neutrino both the gravity and cubic sums fail.`;
     }
     $('ch-verdict').replaceChildren(el('span', 'tag ' + (ok ? 'ok' : 'no'), ok ? 'Consistent' : 'Inconsistent'), document.createTextNode(msg));
     document.querySelectorAll('[data-charge]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.charge === U + ',' + E)));

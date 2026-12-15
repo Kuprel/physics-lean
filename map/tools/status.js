@@ -134,15 +134,17 @@ history.forEach(p => { delete p._nodes; });
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
+// Witnesses and examples on a starting box are not themselves premises.
 const axiomDecl = {};
-nodes.filter(n => n.k === 'ax' || n.k === 'setting').forEach(n => (n.lean || []).forEach(ref => { axiomDecl[ref] = n.id; }));
+nodes.filter(n => n.k === 'ax' || n.k === 'setting').forEach(n => (n.lean || []).forEach(ref => { if (!['theorem', 'lemma'].includes(decls[ref].kind)) (axiomDecl[ref] ||= []).push(n.id); }));
 function reach(refs) {
   const seen = new Set(), stack = refs.filter(r => decls[r]);
   while (stack.length) {
     const r = stack.pop();
     if (seen.has(r)) continue;
     seen.add(r);
-    for (const u of (decls[r] || {}).uses || []) if (!seen.has(u)) stack.push(u);
+    for (const u of decls[r].uses) if (!seen.has(u)) stack.push(u);
+    for (const u of decls[r].stmt) if (!seen.has(u)) stack.push(u);
   }
   return seen;
 }
@@ -152,7 +154,7 @@ for (const n of nodes) {
   const seen = reach(n.lean || []);
   seen.forEach(r => used.add(r));
   const ax = new Set();
-  seen.forEach(r => { if (axiomDecl[r]) ax.add(axiomDecl[r]); });
+  seen.forEach(r => { for (const id of axiomDecl[r] || []) ax.add(id); });
   if (n.k !== 'ax' && n.k !== 'setting') leanAxioms[n.id] = [...ax].sort();
 }
 const isThm = d => d.kind === 'theorem' || d.kind === 'lemma';

@@ -30,10 +30,12 @@ run_cmd do
         return acc
     let hyps := (hyps.filter ours).map toString
     let stmt := (info.type.getUsedConstants.filter ours).map toString
-    let line := (← findDeclarationRanges? name).map (·.selectionRange.pos.line)
+    let ranges ← findDeclarationRanges? name
+    let line := ranges.map (·.selectionRange.pos.line)
+    let lastLine := ranges.map (·.range.endPos.line)
     let row := Json.mkObj [
       ("id", toJson (toString name)), ("name", toJson (toString (privateToUserName name))),
-      ("module", toJson (toString mod)), ("line", toJson line),
+      ("module", toJson (toString mod)), ("line", toJson line), ("lastLine", toJson lastLine),
       ("theorem", toJson info.isTheorem), ("uses", toJson deps), ("hyps", toJson hyps),
       ("stmt", toJson stmt)]
     IO.println ("MAP " ++ row.compress)

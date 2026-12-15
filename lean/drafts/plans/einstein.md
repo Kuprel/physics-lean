@@ -1,31 +1,21 @@
-# Plan: the `einstein` box (Einstein's full equation)
+# Einstein’s equation, self-coupling and uniqueness
 
-Status today: `einstein` is `k: 'ci'` in `map/data-3.js`, citing einstein1915, deser1970,
-lovelock1971, with `d: ['first-order', 'curvature']`. It has 6 direct dependents and 23
-transitive dependents, counted from the `d` fields of `map/data-*.js`. That count stays.
-The box is not proved. This session does not install anything and does not edit the map,
-`TODO.md`, or `lean/FromAxioms/`.
+[HeatEquation.einstein_from_horizons](../../FromAxioms/HeatEquation.lean) derives
+the full metric equation with a single cosmological constant on a smooth chart.
+It assumes a local heat and area law on light rays, compatible frames and
+screen geometry, and a conserved stress tensor. The proof uses the smooth
+contracted Bianchi identity in [Curvature](../../FromAxioms/Curvature.lean).
+The map shows this derivation under `jacobson`.
 
-The TODO items below are cited by their text, not by line number.
+Two distinct problems remain. The `einstein` box asks how a spin-2 field couples
+to its own energy. Four-dimensional uniqueness asks which natural metric
+tensors can enter the equation. Existing proofs for the linearized equation
+and for an assumed curvature ansatz leave both questions open. This plan
+compares the routes and develops the second one.
 
-* "`einstein`. Iterating the weak-field equation on its own energy produces Einstein's full
-  equation (Deser 1970)..."
-* "Derive the transformation law for connection coefficients, including second derivatives
-  of the coordinate change. Show that the extra terms cancel in the Riemann and Einstein
-  tensors."
-* "Derive the required gravitational dynamics from S1 to S4. In particular, close the
-  inputs to `given-linear`, `given-two-derivatives`, `einstein` and `given-rays`. Keep
-  Jacobson's local entropy law out of this derivation so the proof cannot assume the area
-  dependence it is meant to explain."
-
-Milestones of this session live under `lean/drafts/einstein/`, not under `lean/FromAxioms/`.
-`k` stays `'ci'` until Stage 2. Stage 1 does not make the box proved.
-
-What this session starts, in `lean/drafts/einstein/Isotropic.lean`: the constant
-Lorentz-invariant tensors, the witness that `a Ric + b R g + λ g` is a `CurvatureLaw`, and
-transport of that form from `eta` under an extra hypothesis `IsotropicAtEta`. That file
-does not prove the linear equivariant classification, does not prove `b = -a/2`, and does
-not prove uniqueness in four dimensions. M5 is not scheduled.
+The [isotropy draft](../einstein/Isotropic.lean) treats constant invariants, a
+witness for `CurvatureLaw` and transport under `IsotropicAtEta`. It still needs a
+linear equivariant classification and the affinity argument in section 6.
 
 ## 1. The two routes compared
 
@@ -249,13 +239,7 @@ of an existing assumption box.
 
 ## 5. Milestones
 
-Files under `lean/drafts/einstein/`. Nothing here is copied into `lean/FromAxioms/` in
-this session.
-
-Scheduled work without M5 is about 62-75 hours. If M5 is later scheduled after the
-invariance identities are copied from Lovelock 1971 section 2, add 15-25 hours and split
-that step in two. The whole route is then about 80-100 hours. The old total of about 45
-hours counted the linear classification and the 5-index argument as short.
+The working files are in `lean/drafts/einstein/`.
 
 ### M6a `Isotropic.lean` (started)
 
@@ -378,9 +362,9 @@ stays non-zero on the support.
 
 ### Order
 
-M6a is started. Then M6b, M7, M1, M2, M3, M4a, M4b, if a later session continues. M5 is
-not in this order. `lovelock_four` and `lovelock_four_jets` are not stated until M5 and
-M6b exist. Stage 1 does not make `einstein` proved.
+M6a has a partial draft. M6b, M7, M1, M2, M3, M4a and M4b can proceed
+independently of M5. The final results `lovelock_four` and `lovelock_four_jets`
+need both M5 and M6b.
 
 ## 6. Why M5 is not scheduled
 
@@ -447,69 +431,19 @@ non-symmetric 1972 extension.
 ## 8. Risks
 
 * M5 is not a fallback hypothesis hiding inside a proof. Affinity stays an explicit field
-  of `CurvatureLaw` until a later session writes the free-variable identities.
-* M6b is a large `linarith` problem. Compile time is part of the 12-20 h. The constant
+  of `CurvatureLaw` until the free-variable identities are proved.
+* M6b is a large `linarith` problem. Check compilation time early. The constant
   piece is not a model of that cost: it has no curvature indices.
 * M2 and M4a: higher derivatives of compositions through `fderiv`.
 * M4b: the polynomial `q` has to be solved order by order; the inverse is then the
   adjugate formula, which is smooth on `det P ≠ 0`.
 * The witness curvature must use the library sign.
-* Deser stays unformalized. The box text, when it is eventually rewritten, says so and
-  cites Padmanabhan 2008 and Butcher, Hobson, and Lasenby 2009 next to Deser 1970 and
-  Deser 2010.
+* A uniqueness proof would still leave the dynamical self-coupling argument
+  open. See the discussion of Deser and its limitations in section 1.
 
-## 9. Jacobson is not this derivation
+## 9. Scope of the heat argument
 
-The Jacobson box is already proved, from the screen entropy and the focusing of light
-rays, and it yields Einstein's equation with a cosmological term. It is not an input to
-`einstein`. The TODO item quoted in the status section says to keep Jacobson's local
-entropy law out of the derivation of the dynamics from S1 to S4, so the proof cannot
-assume the area dependence it is meant to explain. `Horizon.lean` is the algebraic half
-of that argument (`multiple_of_metric`). This derivation does not import the entropy law,
-and `d` does not gain `jacobson`.
-
-## 10. Later install steps (not done in this session)
-
-Do not edit `map/`, `TODO.md`, `lean/FromAxioms.lean`, or `tools/mksources.py` for this
-plan. When a later session installs a finished proof:
-
-* Leave `k: 'ci'` until Stage 2 has removed `PointwiseLaw` and `CurvatureLaw`.
-* `g` text, while those two remain: one coordinate patch; Lorentzian signature at every
-  point; `Natural` (Lovelock 1971 and 1972); `IdenticallyConserved` (Lovelock's
-  hypothesis); `PointwiseLaw`; `CurvatureLaw`. After Stage 2, drop the last two.
-* Do not add `given-two-derivatives`, `weak-einstein`, `jacobson`, or `lorentz-force` to
-  `d`. Leave `d: ['first-order', 'curvature']`.
-* Do not reword `given-two-derivatives`.
-* Sources to add before `mksources.py`: lovelock1972, kolar1993, deser2010,
-  padmanabhan2008, butcher2009. navarro2008 and arXiv:1005.2386 are cross-checks in the
-  text, not the proof. Then `map/formal.js`, the `FromAxioms.lean` imports, and the
-  headers of `Forces.lean` and `Curvature.lean`.
-* The `einstein` TODO item can be checked only when the hypotheses that remain are the
-  ones the text names, and when Deser is still described as not formalized.
-* The connection-transformation TODO item is only partly touched, at jet level, by M2.
-* The S1-to-S4 TODO item stays open while `given-two-derivatives`, `given-rays`, or
-  `Natural` remain inputs. Jacobson's law stays out.
-
-## Resolved
-
-Kept, already correct, and not changed: the eight DOIs and four arXiv ids; the named
-declarations in `Curvature`, `Horizon`, `Forces`, and `Links`; Mathlib's
-`AlternatingMap.map_eq_zero_of_not_injective`, `IsSymmSndFDerivAt`, and `ContDiffBump`;
-the direction of `pullCurv` and the index order of `ricciOf`; the boost `(5/4, 3/4)`;
-the witness scalar `R = 2(1+t²)` and `∂₀ R = 4t` at `t = 1`; and `conserved_iff` with
-`φ = b • scalar + Λ`.
-
-1. Circular `lorentz-force`: sections 1 and 4 justified `IdenticallyConserved` by S4 and `lorentz-force`, whose `d` contains `einstein`. Changed: `IdenticallyConserved` is Lovelock's own hypothesis (1971 and 1972), read physically as "every conserved `T` can be a source for every metric" (S1 translations and S4), and no box downstream of `einstein` is cited.
-2. Stage 1 was described as one hypothesis and was going to set `k: 'pr'`. `PointwiseLaw` assumes the normal-coordinate replacement (M3) and `CurvatureLaw` assumes affinity (M5), both stronger than Lovelock's hypothesis. Changed: `k` stays `'ci'` until Stage 2, and the `g` text lists `PointwiseLaw` and `CurvatureLaw` by name until then.
-3. `CurvatureLaw.affine`, `.covariant`, and `IdenticallyConservedJet` quantified over every `g0`, including singular metrics, and the two stages disagreed on invertible versus Lorentzian. Changed: all three are restricted to Lorentzian `g0`.
-4. `IsLorentzian` as `∃ P, g0 = Pᵀ η P` was said to remove Sylvester, which is false for `jet3_realized`. Changed: M4b builds `g(x) = P(x)ᵀ η P(x)` with `P(x) = P0 + χ(x) q(x)`, solved by `δP = (1/2) η P0^{-T} δg`, Lorentzian where `det P ≠ 0`, with `ginv` smooth via `Matrix.inv_def` and `contDiffAt_inv`.
-5. M5 in the `R` variables was ill-posed (the derivative is fixed only up to the annihilator), and the paper's 5-index derivation was not written. Changed: M5 is not scheduled; section 6 records the first-index identity this divergence does give, records Navarro and Navarro arXiv:1005.2386 as a cross-check on the normal subspace, and records that the free-variable invariance identities (Lovelock 1971 section 2, Lovelock-Rund (4.5)-(4.12)) were not readable.
-6. `weak_limit_fixes_scale` was a stub, and it claimed that `Links.newton_weight_from_weak_field_equation` computes `κ = 8πG`. Changed: the lemma is dropped; `a ≠ 0` is the named hypothesis that gravity exists; Newton's limit defines `G`; the linearization matches `Forces.einstein` only for `Λ = 0` in the wave algebra, which is not the type of `E`.
-7. The replacement step was attributed to Thomas, and Navarro-Sancho 2008 was cited as if it were the second-order source. Changed: the citation is Kolář, Michor, and Slovák, Springer 1993, doi:10.1007/978-3-662-02950-3, and Navarro-Sancho 2008 is a weight cross-check only.
-8. The total of about 45 hours was not believable (M6 alone is 12-20 h of linear algebra, M5 was unworked). Changed: M4 is split into M4a and M4b, M6 is split into M6a (started) and M6b (12-20 h), M5 is unscheduled at 15-25 h, scheduled work is about 62-75 h, and the route with M5 is about 80-100 h.
-9. `Jet2` and `Jet3` were structures, so `fderiv` had no norm, and `CurvArray` used `Matrix` in the domain of `E`. Changed: `Jet2`, `Jet3`, and `Curv` are products of Pi types, and `E` does not take a `Matrix` domain.
-10. The Jacobson route was not addressed. Changed: section 9 keeps the local entropy law out, quotes the S1-to-S4 TODO item, and states that `einstein` does not gain `jacobson` in `d`.
-11. TODO items were cited by stale line numbers (the plan said 283, 257, and 760). Changed: they are cited by the bullet text in the status section, and `TODO.md` is not edited.
-12. The plan reworded `given-two-derivatives`, which the linear uniqueness proofs use in its present sense. Changed: that text stays "linear in the field and exactly two derivatives"; covariance is the named hypothesis `Natural` on the `einstein` box, sourced to Lovelock 1971 and 1972, and it is not added to `d`.
-13. Minor: M7 listed unused `Curvature.smooth_constant`; `jetEinstein` was used in `lovelock_four_jets` before it was defined; the divergence index for a non-symmetric `E` was unstated. Changed: `smooth_constant` is dropped; `jetEinstein` is defined in M1; divergence contracts the first index as `Curvature.divergence` does; the 1972 PDF was not checked; the dependent count stays 6 direct and 23 transitive.
-14. Milestones were files under `lean/FromAxioms/`. Changed: this session writes under `lean/drafts/einstein/`, and section 10 records map and import edits as later install steps.
+The heat argument assumes an entropy change proportional to the area change
+of a local horizon. A derivation of the area law from gravitational dynamics
+must establish the needed dynamics independently. Reusing the heat argument
+for that step would put the conclusion among its own premises.
