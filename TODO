@@ -1,13 +1,6 @@
 CRITICAL PATH
 =============
 
-CANONICAL QUANTUM MECHANICS
-
-schrodinger
-  Prove the converse of Stone.stone by spectral calculus. Construct the
-  strongly continuous unitary group for an arbitrary self-adjoint operator
-  and identify its generator with that operator.
-
 RELATIVISTIC STATES AND SYMMETRIES
 
 spinor-frames
