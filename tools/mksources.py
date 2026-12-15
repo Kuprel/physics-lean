@@ -164,6 +164,7 @@ ORDER = [
     ('SpinIrrep', '7 · SpinIrrep', 'FromAxioms/SpinIrrep.lean'),
     ('ShellPackets', '7 · ShellPackets', 'FromAxioms/ShellPackets.lean'),
     ('SpinLabels', '7 · SpinLabels', 'FromAxioms/SpinLabels.lean'),
+    ('ContinuousSpin', '7 · ContinuousSpin', 'FromAxioms/ContinuousSpin.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
