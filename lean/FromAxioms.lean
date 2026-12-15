@@ -125,6 +125,7 @@ import FromAxioms.TableLocality
 import FromAxioms.ModelOperations
 import FromAxioms.LevelIdentification
 import FromAxioms.RegisterModel
+import FromAxioms.QuantumTheory
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution

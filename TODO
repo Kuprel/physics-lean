@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  N6b. Assemble the finite theorem and check the quantum example.
+NEXT  N6b witness. Check the added operational inputs for complex quantum theory.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -101,8 +101,13 @@ DONE  N6a. ManyTables.assemble iterates the model's actual tomography
   and odds. Aligned, CompatibleCharts and ConsistentTables specify the
   chart choice, pair locality, positivity, restriction and processing.
   SelectedLevels.identify uses a single LevelIdentification for all three.
-OPEN  N6b. Assemble the classification, pair, register and face arguments
-  in the counted model and check the standard quantum realization.
+DONE  N6b forward theorem. QuantumTheory.quantum_theory_from_axioms
+  derives dimension three and the pair group in one of the two charts,
+  then applies register reconstruction and the selected face for every N ≥ 1.
+  ModelOperations.Identifies gives one affine identification for normalized
+  states, reversible changes and tests in both directions. The input is
+  QubitFromModel.Model together with QuantumTheory.Inputs.
+OPEN  N6b witness. Verify the additional inputs for the quantum model.
 
 AFTER THE MAIN SEQUENCE
 
