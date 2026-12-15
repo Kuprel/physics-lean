@@ -134,6 +134,10 @@ import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
+import FromAxioms.SpinFrame
+import FromAxioms.SpinOrbit
+import FromAxioms.SpinLift
+import FromAxioms.SpinLittle
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -287,6 +291,7 @@ Each file follows one step of the page.
 | 7 | `Helicity` | the little group of a light ray and its action on helicities |
 | 7 | `FiniteHelicity` | finite irreducible polarizations with and without reflections |
 | 7 | `HelicityCover` | half-integer helicities on the double cover of the proper little group |
+| 7 | `SpinFrame`, `SpinOrbit`, `SpinLift`, `SpinLittle` | two spinor lifts of every proper future-preserving frame and the two momentum stabilizers |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
