@@ -99,6 +99,10 @@ import FromAxioms.Schrodinger3
 import FromAxioms.WavePackets
 import FromAxioms.RadialGrowth
 import FromAxioms.HydrogenRadial
+import FromAxioms.HydrogenSpace
+import FromAxioms.AngularData
+import FromAxioms.SolidHarmonics
+import FromAxioms.Hydrogen
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
@@ -243,6 +247,14 @@ Each file follows one step of the page.
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
+| 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
+| 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
+| 8 | `RadialGrowth` | growth and termination for the radial equation |
+| 8 | `HydrogenRadial` | regular Coulomb channels and their negative energies |
+| 8, 9 | `HydrogenSpace` | separation of the Coulomb Hamiltonian in three spatial dimensions |
+| 8, 9 | `AngularData` | dimension of homogeneous harmonic coefficient arrays |
+| 8, 9 | `SolidHarmonics` | faithful evaluation of harmonic polynomials and their derivatives |
+| 8, 9 | `Hydrogen` | hydrogen energies and spatial multiplicities in regular channels |
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
@@ -264,10 +276,6 @@ Each file follows one step of the page.
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
-| 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
-| 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
-| 8 | `RadialGrowth` | growth and termination for the radial equation |
-| 8 | `HydrogenRadial` | regular Coulomb channels and their negative energies |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.

@@ -186,8 +186,16 @@ DONE  HydrogenRadial.energy_iff gives every negative energy in a regular
   solutions are constructed in the other direction. proportional gives
   radial uniqueness up to scale. The radial factor is smooth at zero
   after taking out the homogeneous harmonic polynomial.
-OPEN  Add the potential from QEDCoulomb.coulomb_from_exchange. Derive the
-  hydrogen bound energies proportional to -1/n². Use spin and exclusion
+DONE  HydrogenSpace.exchange and Hydrogen.coulomb_equation use the
+  static QED interaction of opposite charges. Hydrogen.spectrum gives
+  E_n = -m q⁴ / (2 (4π ε)² n²) in units ℏ = c = 1. Each wave solves the
+  three-dimensional equation away from the nucleus and has finite
+  probability mass over all space. AngularData.angular_dimension and
+  SolidHarmonics.solid construct 2l+1 harmonic polynomials in degree l.
+  Hydrogen.shell_dimension proves that the complex span of all regular
+  separated modes in shell n has dimension n². A spectral theorem for
+  arbitrary operator domains is outside this result.
+OPEN  Use spin and exclusion
   to count two electrons per spatial orbital and 2n² places in shell n.
   The periodic table, bonds and reactions remain outside the scope.
 

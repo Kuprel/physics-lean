@@ -87,7 +87,8 @@ theorem dispersion (m : ℝ) (p x : Space) (ω t : ℝ) :
     I * deriv (fun s => plane p ω s x) t = free m (plane p ω t) x ↔ ω = quadratic m p := by
   rw [← sub_eq_zero]
   change residual _ _ _ _ = 0 ↔ _
-  rw [plane_residual,mul_eq_zero,or_iff_left (show plane p ω t x ≠ 0 from phase_ne_zero _),ofReal_eq_zero,sub_eq_zero]
+  rw [plane_residual,mul_eq_zero,or_iff_left (show plane p ω t x ≠ 0 from phase_ne_zero _),
+    ofReal_eq_zero,sub_eq_zero]
 
 theorem remove_rest (m t : ℝ) (p x : Space) :
     phase (m*t) * plane p (energy m p) t x = plane p (slow m p) t x := by
