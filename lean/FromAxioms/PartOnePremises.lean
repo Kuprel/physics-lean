@@ -558,8 +558,8 @@ theorem bitTurns_subset_rotations {n : ℕ} (hdim : Module.finrank ℝ V = n + 1
 `Turns.link_needs_three_of_transitive`, with its group of turns `hG` derived from A1 and A4
 of the bit and its round coordinates (`bitGroup_of_A4`). Locality (`hloc`) is stated for the
 turns of the bit in those coordinates. That the pair's coordinates `Pair n` are those same
-coordinates is part of `hloc`, not derived. The cited classification `hTT` stays a
-hypothesis. -/
+coordinates is part of `hloc`, not derived. `SphereRecovery.turns_from_transitivity`
+supplies `hTT`. -/
 theorem link_needs_three_of_A4 (hTT : Turns.TurnsFromTransitivity) {n : ℕ}
     (hdim : Module.finrank ℝ V = n + 1) (hA1 : FiniteShape S)
     (h4 : AffineBit.SmoothlyTransitive S) {c : V} {r : ℝ} {T : V ≃ₗ[ℝ] Ed}
@@ -574,8 +574,8 @@ end BitTurns
 
 local notation "R3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The hypotheses of `link_needs_three_of_A4` can hold together, apart from the cited
-`hTT`.** The bit is the unit ball of three dimensions and the pair is two qubits. The ball
+/-- **The system hypotheses of `link_needs_three_of_A4` can hold together.**
+The bit is the unit ball of three dimensions and the pair is two qubits. The ball
 meets A1 and A4 and has round coordinates `T`. In any such coordinates the turns of the bit
 are rotations (`bitTurns_subset_rotations`), and two qubits allow every rotation that keeps
 the pole on either half (`Turns.qubitShared_local`). -/

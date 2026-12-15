@@ -8,8 +8,8 @@ import FromAxioms.Turns
 assumes that the space `V` where the bit lives has dimension 3. `Turns.bit_has_three_dimensions`
 proves a count of three for a bit drawn as a ball in the coordinates `Coord n`, which are
 `n + 1` numbers, from A4 for the bit, locality, A5 for product measurements, A3 for the pair,
-the count `K` of numbers that fix a state, and one cited theorem of mathematics
-(`Turns.TurnsFromTransitivity`). This file joins the two.
+the count `K` of numbers that fix a state, and the pole theorem proved in
+`SphereRecovery.turns_from_transitivity`. This file joins the two.
 
 ## What joins them, and what does not
 
@@ -26,9 +26,9 @@ pair's coordinates is a separate bridge, not made here.
   `hn`.
 * `unit_ball_and_qubit_pairs_meet_hypotheses`: the closed unit ball in `ℝ³` with the group of
   all linear maps that keep lengths, together with the shared bit of two qubits, meets every
-  hypothesis except the cited one.
-* `bloch_ball_of_pairs_example`: the main theorem applied to that example, given the cited
-  statement.
+  hypothesis about these systems.
+* `bloch_ball_of_pairs_example`: the main theorem applied to that example, using the pole
+  theorem.
 -/
 
 namespace FromAxioms.QubitFromPairs
@@ -48,7 +48,7 @@ dimension 3.
 Here that assumption is replaced by the following.
 
 * For some `n`, a pair state set `𝒮` and a group `𝒢` of `(n + 1) × (n + 1)` matrices, all the
-  hypotheses of `Turns.bit_has_three_dimensions` hold: the cited classification `hTT`; A4 for
+  hypotheses of `Turns.bit_has_three_dimensions` hold: the pole theorem `hTT`; A4 for
   the bit drawn as the unit ball in `n + 1` coordinates (`hG`); locality for changes that keep
   the pole (`hloc`); A5 for product measurements on the pair (`hprod`); A3 for the pair
   (`hA3`); and a count `K` that multiplies over pairs, grows, and gives `n + 2` numbers for a
@@ -109,14 +109,14 @@ theorem bit_is_the_bloch_ball_of_pairs {G V : Type*}
 /-- The ordinary space `ℝ³`. -/
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The hypotheses can hold together, apart from the cited one.** Take the closed unit ball
+/-- **The system hypotheses can hold together.** Take the closed unit ball
 in `ℝ³` as the state space, acted on by the group of all linear maps of `ℝ³` that keep lengths
 (as in `BitChart.isometries_satisfy_hypotheses`). For the pair, take `n = 2`, the rotations of a
 ball of three dimensions as the group `𝒢`, the shared bit of two qubits
 (`ThreeDimensions.qubitShared`) as the pair states, and the complex count `K N = N ^ 2` (as in
-`Turns.qubit_meets_transitive_hypotheses`). Then every hypothesis of
-`bit_is_the_bloch_ball_of_pairs` holds except the cited statement `hTT`, which is a theorem of
-the literature and is not proved here. In particular `ℝ³` has dimension `2 + 1`. -/
+`Turns.qubit_meets_transitive_hypotheses`). This checks every hypothesis about the
+systems, including the equality of dimensions. `SphereRecovery.turns_from_transitivity`
+supplies the general pole theorem `hTT`. -/
 theorem unit_ball_and_qubit_pairs_meet_hypotheses :
     (∀ v : E3, Continuous fun g : unitary (E3 →L[ℝ] E3) => (unitary _).subtype g v) ∧
     IsCompact (closedBall (0 : E3) 1) ∧ Convex ℝ (closedBall (0 : E3) 1) ∧
@@ -141,11 +141,11 @@ theorem unit_ball_and_qubit_pairs_meet_hypotheses :
     TwoBits.qubitShared_satisfies_link_hypotheses.1, TwoBits.qubitShared_sharedIsBit,
     q5, q6, q7, h8⟩
 
-/-- **The main theorem applied to the example.** Given the cited statement `hTT`, the
+/-- **The main theorem applied to the example.** Given the pole theorem `hTT`, the
 hypotheses of `unit_ball_and_qubit_pairs_meet_hypotheses` feed
 `bit_is_the_bloch_ball_of_pairs`, which gives a chart `T` of `ℝ³` that sends the closed unit
-ball onto itself and in which every length keeping map stays length keeping. This checks that
-the theorem can be used; `hTT` stays a hypothesis because it is cited, not proved. -/
+ball onto itself and in which every length keeping map stays length keeping. Here `hTT` is
+supplied by `SphereRecovery.turns_from_transitivity`. -/
 theorem bloch_ball_of_pairs_example (hTT : Turns.TurnsFromTransitivity) :
     ∃ T : E3 ≃ᵃ[ℝ] E3, T '' closedBall 0 1 = closedBall 0 1 ∧
       ∀ g : unitary (E3 →L[ℝ] E3), ∃ U : E3 ≃ₗᵢ[ℝ] E3,

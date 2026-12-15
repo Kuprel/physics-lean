@@ -112,8 +112,8 @@ by the hypotheses of `sharedIsBit_of_axioms`: the states of the pair that never 
 of Step 2. That the shared bit has the same dimension `n + 1` as each of the two bits is
 assumed here, not derived (`hdim`). `hprod` is as in `link_needs_three`: every state of the
 pair gives nonnegative odds to "yes and yes" for every pair of measurements, one on each bit.
-`hL` is the assumption given-turns, which is not in the words of the axioms: each ball can be
-turned about its pole by every rotation `R` or `S`, whatever is done to the other ball. -/
+Here `hL` allows all independent pole rotations. The argument in
+`SphereRecovery.shared_bit_bound` also covers the exceptional pole group. -/
 theorem link_needs_three_of_axioms {G V : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]

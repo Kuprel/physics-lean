@@ -11,7 +11,7 @@ noncomputable section
 
 local notation "M" => Matrix (Coord 6) (Coord 6) ℝ
 
-/-- What remains to prove in the absence of an axial symmetry. -/
+/-- The case without an axial symmetry, proved in `SphereRecovery.nonaxial_cases`. -/
 def NonaxialCases : Prop :=
   (∀ n, Even n → 4 ≤ n → ∀ 𝒢 : Set (Matrix (Coord n) (Coord n) ℝ),
     TransitiveRotations 𝒢 → aboutPole (-1) ∉ 𝒢 → n = 6) ∧

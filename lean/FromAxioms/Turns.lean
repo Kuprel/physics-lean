@@ -7,7 +7,7 @@ import FromAxioms.TwoBits
 `ThreeDimensions.interacting_bits_force_three_dimensions` proves that a bit which can share a
 bit with a partner lives in a ball of at most three dimensions. One of its assumptions, `hL`,
 says that each ball of the pair can be turned about its pole by every rotation. This file
-replaces that assumption by A4, by locality and by one cited theorem of mathematics.
+uses A4, locality and the theorem `SphereRecovery.turns_from_transitivity` instead.
 
 ## The setting
 
@@ -27,15 +27,14 @@ map is a symmetry of the ball, mirrors included, and a mirror of one bit of a pa
 physical change. For two qubits it carries the tables `[[a, b], [b, -a]]` of the shared bit
 to `[[a, b], [-b, a]]`, outside their span.
 
-## What is taken as given
+## What transitivity gives
 
-One theorem of mathematics is cited, not proved: `TurnsFromTransitivity`, the conclusion of
-Masanes and Müller (2011), Section IV E. It enters every theorem that uses it as a hypothesis
-`hTT`, not as an axiom. It says that a closed connected group of rotations of a ball of odd
-dimension that moves every pure state to every other either holds every rotation about the
-pole, or the ball has seven dimensions and the turns about the pole include a copy of `SU(3)`.
-The second case is real: the exceptional group `G₂` acts on a ball of seven dimensions in that
-way. So A4 alone does not give every turn about the pole, and the proof must treat `G₂`.
+`SphereRecovery.turns_from_transitivity` proves `TurnsFromTransitivity`,
+the conclusion of Masanes and Müller (2011), Section IV E. This file
+takes the result as `hTT` so the dimension argument can be used independently.
+A closed connected transitive rotation group in odd ambient dimension
+contains all pole rotations or acts in dimension seven with a copy of
+SU(3) fixing the pole. The exceptional group G₂ realizes the second case.
 
 ## The proof
 
@@ -48,13 +47,13 @@ way. So A4 alone does not give every turn about the pole, and the proof must tre
 ## Main results
 
 * `block_heart`, `blocks_bound`: the algebra for block turns.
-* `TransitiveRotations`, `TurnsFromTransitivity` (cited), `BitGroup`, `BitGroup.core`.
+* `TransitiveRotations`, `TurnsFromTransitivity`, `BitGroup`, `BitGroup.core`.
 * `link_needs_three_of_transitive`, `link_needs_three_of_local`: `n + 1 ≤ 3` for odd `d`.
 * `two_le_of_bitGroup`: A4 alone gives `d ≥ 2`.
 * `bit_has_three_dimensions_of_transitive`: with the counting of Step 3, `n + 1 = 3`.
 * `rotations_bitGroup`, `qubit_meets_transitive_hypotheses`: the hypotheses can all hold, with
   the qubit and the group of all rotations of a ball of three dimensions.
-* `rotations_transitiveRotations`, `rotations_first_case`: for that group the cited statement
+* `rotations_transitiveRotations`, `rotations_first_case`: for that group the pole theorem
   holds, in its first case, by a direct proof.
 -/
 
@@ -385,7 +384,7 @@ theorem blocks_bound (hn : 1 ≤ n) (hP : Nonneg 𝒮)
 
 end Frame
 
-/-! ## The cited input: what transitivity gives about the turns about a pole -/
+/-! ## The turns about a pole obtained from transitivity -/
 
 /-- A matrix is a rotation exactly when it keeps lengths and has determinant one. This is
 `ThreeDimensions.mem_rotations_iff` for any finite set of coordinates. -/
@@ -416,7 +415,7 @@ noncomputable def realify (U : Matrix (Fin 3) (Fin 3) ℂ) :
   (1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ U.map Complex.re +
     !![(0 : ℝ), 1; -1, 0] ⊗ₖ U.map Complex.im
 
-/-- **Cited, not proved: the turns about a pole that transitivity gives.** Let the ball have
+/-- **The turns about a pole that transitivity gives.** Let the ball have
 odd dimension `d = n + 1` (so `n` is even), and let `𝒢` be a closed connected group of
 rotations of it that carries every unit vector to every other (`TransitiveRotations`). Then
 one of two things holds.
@@ -427,7 +426,8 @@ one of two things holds.
 
 This is the conclusion of Masanes and Müller, "A derivation of quantum theory from physical
 requirements", New J. Phys. 13, 063001 (2011), Section IV E, written in the coordinates
-`Coord n` of this project. It rests on two published theorems.
+`Coord n` of this project. `SphereRecovery.turns_from_transitivity` proves the result
+in Lean. The published argument uses two theorems.
 
 1. The classification of compact connected Lie groups that act transitively and effectively
    on a sphere: Montgomery and Samelson, "Transformation groups of spheres", Ann. of Math. 44
@@ -441,12 +441,9 @@ requirements", New J. Phys. 13, 063001 (2011), Section IV E, written in the coor
    across that vector as on `ℂ³` (Fulton and Harris, Representation Theory, Exercise 22.27;
    Masanes and Müller, eq. (23)). This gives the second case.
 
-Both are proved theorems; nothing here rests on a conjecture. The statement covers every odd
-`d`, not only `2 ^ r - 1`: for `d = 1` no rotation moves the pole to its opposite, and the
-first case holds anyway since `SO(0)` holds only the identity; for `d = 3, 5` and every odd
-`d ≠ 7` only the first case occurs. It is weaker than the published statement in one way: it
-names only the turns about the pole, not the whole group. It is used as a hypothesis `hTT`,
-never as an axiom. -/
+The statement covers every odd `d`. The first case is automatic at `d = 1` and is
+proved directly at `d = 3` in `SphereThree`. For odd `d ≥ 5`, the classification of
+the entire group is `SphereRecovery.higher_sphere_classification`. -/
 def TurnsFromTransitivity : Prop :=
   ∀ (n : ℕ) (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)), Even n → TransitiveRotations 𝒢 →
     (∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, aboutPole R ∈ 𝒢) ∨
@@ -537,7 +534,7 @@ theorem aboutPole_mem_rotations {R : Matrix (Fin n) (Fin n) ℝ}
 /-! ## The dimension bound for a bit that is half of a pair -/
 
 /-- **Two bits that share a bit live in at most three dimensions, from A4.** Let the ball have
-odd dimension `d = n + 1`. Assume the cited `TurnsFromTransitivity` (`hTT`); A4 for one bit,
+odd dimension `d = n + 1`. Use `TurnsFromTransitivity` (`hTT`); A4 for one bit,
 with reversible changes `𝒢` (`hG`); that changes in `𝒢` that keep the pole, made on either
 bit or both, carry states of the pair to states (`hloc`); nonnegative weights (`hP`); and A3
 for the pair (`hA3`). Then `n + 1 ≤ 3`. The turns about the poles are no longer assumed. -/
@@ -622,7 +619,7 @@ theorem two_le_of_bitGroup {𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)} (hG : B
   rw [hd, hentry] at hdet
   norm_num at hdet
 
-/-- **The bit has three dimensions, from A4, locality and the cited classification.** Take the
+/-- **The bit has three dimensions, from A4, locality and the pole theorem.** Take the
 assumptions of `link_needs_three_of_transitive` without the parity of `n`, and add the
 counting of Step 3 as in `ThreeDimensions.bit_has_three_dimensions_of_count`: `K N` numbers fix
 a state of `N` levels, `K` multiplies when systems are joined (`hmul`), grows with `N`
@@ -649,7 +646,7 @@ theorem bit_has_three_dimensions_of_transitive (hTT : TurnsFromTransitivity)
 
 Take `n = 2`, a ball of three dimensions, and let `𝒢` be the group of all its rotations. This
 section checks that `𝒢` meets A4 (`rotations_bitGroup`), that it meets the hypotheses of the
-cited statement and its first case (`rotations_transitiveRotations`, `rotations_first_case`),
+pole theorem and its first case (`rotations_transitiveRotations`, `rotations_first_case`),
 and that with `qubitShared` and the complex count every hypothesis of
 `bit_has_three_dimensions_of_transitive` other than `hTT` holds. -/
 
@@ -924,8 +921,8 @@ theorem isPathConnected_rotationsThree : IsPathConnected rotationsThree := by
   rw [hAeq]
   exact joinedIn_mul rotationsThree_mul hjB (joinedIn_aboutPole_planeTurn φ)
 
-/-- **The rotations of a ball of three dimensions meet the hypotheses of the cited
-statement.** They form a closed connected group of rotations that carries every unit vector to
+/-- **The rotations of a ball of three dimensions meet the hypotheses of the pole
+theorem.** They form a closed connected group of rotations that carries every unit vector to
 every other. -/
 theorem rotations_transitiveRotations : TransitiveRotations rotationsThree where
   one_mem := Submonoid.one_mem _
@@ -938,9 +935,9 @@ theorem rotations_transitiveRotations : TransitiveRotations rotationsThree where
     obtain ⟨A, hA, -, hAuv⟩ := rotations_bitGroup.transitive u v hu hv
     exact ⟨A, hA, hAuv⟩
 
-/-- **The cited statement holds for the rotations of a ball of three dimensions, in its first
+/-- **The pole theorem holds for the rotations of a ball of three dimensions, in its first
 case.** The group meets the hypotheses of `TurnsFromTransitivity` with `n = 2`, and it holds
-every rotation about the pole. So, for this group, the conclusion of the cited statement is
+every rotation about the pole. So, for this group, the conclusion of the pole theorem is
 proved here directly. -/
 theorem rotations_first_case : TransitiveRotations rotationsThree ∧
     ∀ R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ, aboutPole R ∈ rotationsThree :=
@@ -975,7 +972,7 @@ theorem qubit_meets_transitive_hypotheses :
 
 /-- `bit_has_three_dimensions_of_transitive` applied to the hypotheses of
 `qubit_meets_transitive_hypotheses`. It checks that those are exactly its hypotheses with
-`n = 2`, given the cited statement, where its conclusion `2 + 1 = 3` holds. -/
+`n = 2`, given the pole theorem, where its conclusion `2 + 1 = 3` holds. -/
 theorem qubit_bit_has_three_dimensions_of_transitive (hTT : TurnsFromTransitivity) :
     2 + 1 = 3 :=
   bit_has_three_dimensions_of_transitive hTT qubitShared rotationsThree rotations_bitGroup
@@ -988,7 +985,7 @@ end Qubit
 
 The two halves of the argument meet here. `TwoBits` reads the pair's states as tables of
 odds and turns A5 for product measurements into nonnegative weights, and A3 for the pair
-into the dimension of the shared bit. This file turns A4 and locality, with the cited
+into the dimension of the shared bit. This file turns A4 and locality, with the sphere
 classification, into the turns about the pole that `ThreeDimensions` needs. -/
 
 section Pairs
@@ -997,7 +994,7 @@ open TwoBits
 
 /-- **The bit has three dimensions.** Take a bit whose states form a ball of dimension
 `n + 1`, and a pair of such bits. The hypotheses are:
-* `hTT`: the cited classification of groups that move every point of a sphere to every other;
+* `hTT` is the pole theorem proved by `SphereRecovery.turns_from_transitivity`.
 * `hG`: A4 for the bit, a closed group of rotations that carries every pure state to every
   other along a path inside the group;
 * `hloc`: a change of one bit that keeps its pole, made on each half of the pair, is an

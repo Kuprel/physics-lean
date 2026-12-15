@@ -322,14 +322,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'given-products', name: 'products_of_separate_labs', say: 'Separate controls and valid conditioning give product states under the stated closure and compactness conditions.' },
-  { id: 'count', name: 'count_of_labs', say: 'With local tomography and the separate lab conditions, the number of parameters multiplies.' },
-  { id: 'two-qubits', name: 'pair_is_two_qubits_of_model', say: 'The counted model gives the two-qubit states up to a possible mirror under explicit operational conditions.' },
-  { id: 'two-qubits', name: 'swapAndCnot_of_extension', say: 'Extending changes of two faces gives the classical swap and controlled flip.' },
-  { id: 'two-qubits', name: 'symmetry_fixes_zero', say: 'Every reversible change fixes the center of the pair.' },
-  { id: 'quantum-model', name: 'quantum_pair_inputs', say: 'Unitary changes extend from the required faces and reach every pure state.' },
-  { id: 'three', name: 'three_of_blocks', say: 'The count reduces the rotation test to dimensions 7, 15, 31 and up.' },
-  { id: 'pole-turns', name: 'full_of_axial', say: 'One axial turn and transitivity force all rotations in odd dimension.' },
-  { id: 'pole-turns', name: 'exceptional_example', say: 'The exceptional group moves any point of the six-sphere to any other.' },
-  { id: 'pole-turns', name: 'stabilizer_at_pole', say: 'The rotations fixing a pole in the exceptional group form exactly SU(3).' }
+  { id: 'given-turns', name: 'higher_sphere_classification', say: 'In odd ambient dimensions from five up, only dimension seven allows a proper closed connected transitive rotation group.' },
+  { id: 'given-weights', name: 'weight_reduction', say: 'Commuting rotations give a fixed pole and a plane for each pair of opposite weights.' },
+  { id: 'given-weights', name: 'recover', say: 'The six operators of the hexagon determine the real group up to an orthogonal change of coordinates.' },
+  { id: 'pole-turns', name: 'turns_from_transitivity', say: 'The classification gives the rotations that can fix a pole.' },
+  { id: 'link-needs-three', name: 'shared_bit_bound', say: 'Even the exceptional pole rotations require more correlations than a seven-dimensional shared bit allows.' },
+  { id: 'three', name: 'bit_dimension', say: 'The counted model gives a three-dimensional bit without an extra sphere hypothesis.' },
+  { id: 'two-qubits', name: 'pair_states', say: 'The pair theorem uses the proved rotation bound and retains the face extension and reachability assumptions.' }
 ];

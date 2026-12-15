@@ -9,7 +9,7 @@ import FromAxioms.SphereThree
 The dimension, the group and the state set used for the pair all come from
 the same model. The model distinguishes the consecutive faces used in counting,
 the particular mismatch face of a pair and the uniqueness assumption on the bit.
-The classification of transitive sphere groups remains an explicit input.
+`SphereRecovery` supplies the pole turns and proves `bit_dimension` for this model.
 -/
 
 namespace FromAxioms.QubitFromModel

@@ -5,8 +5,8 @@ import FromAxioms.SphereThree
 
 The stabilizer is defined by equations in seven real coordinates. We check
 the inclusion needed for the exceptional case in any orthogonal frame.
-Only the identification of the higher-dimensional transitive groups remains
-an input to the deduction of pole turns.
+`SphereRecovery.higher_sphere_classification` supplies the classification
+used in the deduction of pole turns.
 -/
 
 namespace FromAxioms.G2Form
@@ -214,7 +214,8 @@ namespace FromAxioms.G2Form
 open Matrix ThreeDimensions Turns Set
 noncomputable section
 
-/-- Remaining input about odd-dimensional balls of dimension at least five. -/
+/-- Classification in odd ambient dimension at least five, proved in
+`SphereRecovery.higher_sphere_classification`. -/
 def HigherSphereClassification : Prop :=
   (∀ n, Even n → 4 ≤ n → n ≠ 6 → ∀ 𝒢 : Set (Matrix (Coord n) (Coord n) ℝ),
     TransitiveRotations 𝒢 → 𝒢 = Matrix.specialOrthogonalGroup (Coord n) ℝ) ∧

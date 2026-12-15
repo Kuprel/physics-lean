@@ -22,13 +22,11 @@ the axioms. The third stays a separate assumption.
 * **A3 for the pair.** By A3 the states that never read `01` or `10` form a bit. `SharedIsBit`
   says this in ball coordinates, and `sharedBit_dimension` turns it into the third assumption,
   the dimension count `n + 1`.
-* **Turns about the poles.** The second assumption, `hL`, says that each ball can be turned
-  about its pole by every rotation, whatever is done to the other ball. It stays an assumption
-  here, the one named given-turns on the proof map, and it does not follow from A4. A4 asks
-  only that reversible changes carry every pure state to every other. For a ball of seven
-  dimensions the group G2 does that, yet it turns the ball about a pole only by the rotations
-  in SU(3), not by every rotation (a standard fact that is not formalized here). Read for every
-  axis, as the name given-turns intends, the assumption is strictly stronger than A4.
+* **Turns about the poles.** The hypothesis `hL` allows every rotation about
+  each pole independently. A4 alone allows the seven-dimensional group G₂,
+  whose pole group is SU(3) (`Exceptional.stabilizer_at_pole`).
+  `SphereRecovery.shared_bit_bound` proves the bound for odd dimensions
+  using A4 and locality, including that exceptional possibility.
 
 `qubitPairs_satisfies_link_hypotheses` checks that the set of all states of two qubits meets
 the three hypotheses of `link_needs_three`. Its turns are conjugations by the unitary matrices
@@ -354,9 +352,8 @@ theorem sharedBit_dimension {𝒮 : Set (Pair n)} (h : SharedIsBit 𝒮) :
 restated. `hprod`: every state of the pair gives nonnegative odds to "yes and yes" for every
 pair of measurements, one on each bit, where by A5 the measurements of one bit are the rules
 with values from 0 to 1 on the ball. `hA3`: by A3 the states that never read `01` or `10` form
-a bit. The third assumption, `hL`, is not in the words of the axioms: each ball can be turned
-about its pole by every rotation, whatever is done to the other ball. It is the assumption
-named given-turns on the proof map, and it does not follow from A4 (see the module notes). -/
+a bit. Here `hL` allows every rotation about either pole. For the bound from A4
+and locality in odd dimension, see `SphereRecovery.shared_bit_bound`. -/
 theorem link_needs_three (𝒮 : Set (Pair n))
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : Rule n, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
@@ -370,7 +367,7 @@ continuous path of rotations from the identity to a flip of the pole gives `2 �
 supplies such a path (`AffineBit.Round.smooth_flip`), but here the path is a hypothesis. A
 count `K` that multiplies and grows, with `n + 2` numbers for a bit, allows only the dimensions
 `2 ^ r - 1`. Only three is left. The hypotheses `hprod` and `hA3` restate A5 and A3 as in
-`link_needs_three`, and `hL` is the assumption given-turns. The count `K`, its two laws and its
+`link_needs_three`, and `hL` gives all pole rotations. The count `K`, its two laws and its
 value `K 2 = n + 2` are hypotheses here (`bit_has_three_dimensions_of_spans` takes the laws
 from A2 and A3). -/
 theorem bit_has_three_dimensions_of_pairs (𝒮 : Set (Pair n))
@@ -393,7 +390,7 @@ over the unit ball used here, so a bit needs `n + 2` numbers. No theorem supplie
 is a hypothesis. The set `𝒮` of states of the pair is any set of triples: it is not tied to
 `F 4`, the system with four levels. A3 enters in two separate forms, as `h3` (a new level is a
 proper face) and as `hA3` (the states of the pair that never read `01` or `10` form a bit). The
-assumption `hL` is given-turns, as in `link_needs_three`. -/
+assumption `hL` gives all pole rotations, as in `link_needs_three`. -/
 theorem bit_has_three_dimensions_of_spans (F : ℕ → StateCount.System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → StateCount.LocalTables (F a) (F b) (F (a * b)))
     (h3 : ∀ m, 1 ≤ m → StateCount.ProperFace (F m) (F (m + 1)))

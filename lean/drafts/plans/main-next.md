@@ -6,7 +6,8 @@ weighted equivalence, [QubitFromModel](../../FromAxioms/QubitFromModel.lean)
 for the hypotheses and [QuantumSystems](../../FromAxioms/QuantumSystems.lean)
 for the quantum example. The latter uses [QuantumReadings](../../FromAxioms/QuantumReadings.lean).
 The three-dimensional rotation result is proved directly in SphereThree.
-The higher-dimensional exclusion can use the weaker bound in Spread.
+[SphereRecovery](../../FromAxioms/SphereRecovery.lean) proves the higher
+sphere classification and applies it in `bit_dimension` and `pair_states`.
 
 The four pair milestones in [the pair plan](../pairs/PLAN.md) are installed.
 `PairStates.pair_is_two_qubits` gives two alternatives under named inputs.
@@ -222,8 +223,8 @@ theorem under this extension rule and reachability from 00. It retains both
 charts. [QuantumChanges](../../FromAxioms/QuantumChanges.lean) checks these
 conditions for the actual B4 group by extending an invariant unitary block
 by the identity. [CountedTurns](../../FromAxioms/CountedTurns.lean) supplies
-an alternative conditional theorem using only the block test in dimensions
-left by the count.
+an alternative proof using the block test in dimensions left by the count.
+`SphereRecovery.counted_blocks` proves that test.
 
 D3 still needs the restriction clause. State separately that a change
 preserving the face with first bit 0 restricts there to a permitted change

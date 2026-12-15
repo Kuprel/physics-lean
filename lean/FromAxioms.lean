@@ -36,6 +36,15 @@ import FromAxioms.G2Form
 import FromAxioms.SphereGroups
 import FromAxioms.Exceptional
 import FromAxioms.SphereCases
+import FromAxioms.SphereWeights
+import FromAxioms.SphereFrame
+import FromAxioms.SphereLie
+import FromAxioms.SphereCartan
+import FromAxioms.SphereEigen
+import FromAxioms.SphereStrings
+import FromAxioms.SphereSpectrum
+import FromAxioms.SphereHexagon
+import FromAxioms.SphereRecovery
 import FromAxioms.Spread
 import FromAxioms.BitChart
 import FromAxioms.SharedBall
@@ -127,12 +136,21 @@ Each file follows one step of the page.
 | 3 | `Products` | independent preparations from a pure marginal and local changes |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
-| 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
+| 3 | `Turns` | three dimensions from A4, locality and the pole turns |
 | 3 | `SphereThree` | transitive rotations in three dimensions give all of SO(3) |
 | 3 | `G2Form` | special unitary pole turns from the exceptional three-form |
 | 3 | `SphereGroups` | one axial symmetry forces the full rotation group in odd dimension |
 | 3 | `Exceptional` | transitivity of the exceptional group and its exact pole group |
 | 3 | `SphereCases` | reduction to the case without an axial symmetry |
+| 3 | `SphereWeights` | orthogonal weight axes or a hexagon under the root and action hypotheses |
+| 3 | `SphereFrame` | uniqueness in a hexagon frame and classification from weight reduction |
+| 3 | `SphereLie` | generators of closed groups and evaluation on the tangent space |
+| 3 | `SphereCartan` | commuting generators, one-dimensional root spaces and brackets |
+| 3 | `SphereEigen` | joint eigenspaces, the fixed pole and the nonzero weight lines |
+| 3 | `SphereStrings` | integrality, reflection of weights and raising operators |
+| 3 | `SphereSpectrum` | real weight planes and generation by the weight operators |
+| 3 | `SphereHexagon` | the seven-dimensional representation in a weight basis |
+| 3 | `SphereRecovery` | classification of transitive rotations and the pole turns |
 | 3, 5 | `CountedTurns` | a sufficient rotation subgroup in the dimensions left by counting |
 | 3 | `Spread` | the weaker dimension bound on spaces of correlation tables |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |

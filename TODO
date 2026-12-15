@@ -25,8 +25,9 @@ DONE  B2. PairTables.lean reads both local states and the correlations from
   uses the specified weight-preserving face for the mismatch effect.
 DONE  B3. QubitFromModel.lean proves model_meets_pair_hypotheses,
   bit_is_the_bloch_ball_of_model and pair_step_inputs_of_model. The count,
-  dimension and changes all refer to the same preparations. The sphere
-  classification remains cited. See the separate A3 question under 3.
+  dimension and changes all refer to the same preparations.
+  SphereRecovery.bit_dimension now gives finrank ℝ V = 3 directly from
+  Model. See the separate A3 question under 3.
 DONE  B4. QuantumReadings.lean proves that the measured probabilities
   are trace pairings. QuantumSystems.quantum_model_meets_hypotheses
   checks the B3 inputs together for complex qubits. Disagreement has
@@ -45,7 +46,9 @@ DONE  D1. PairFromModel.pair_is_two_qubits_of_model applies the pair
   using the extension of changes on two specified faces. Extends and
   PairFromModel.Reaches are explicit readings of A3 and A4 for the pair.
   QuantumChanges.quantum_pair_inputs checks both on the B4 action.
-  CountedTurns.pair_of_blocks gives an alternative to the spread input.
+  SphereRecovery.pair_states supplies the proved dimension bound to D1.
+  The model, face extension and reachability remain explicit. The
+  alternative proof CountedTurns.pair_of_blocks uses the proved counted_blocks.
 
 The published target for quantum-theory is
 Masanes and Müller, section IV I (https://arxiv.org/pdf/1004.1483#page=11).
@@ -515,11 +518,9 @@ DONE  SphereGroups.full_iff gives the full rotation group exactly when
   SphereCases.classification_iff reduces the classification to NonaxialCases.
   CountedTurns.three_of_blocks needs only BlockInput on the counted
   dimensions 7, 15, 31 and up. exceptional_blocks checks the example.
-OPEN  Turns (lean/drafts/plans/turns.md). Prove NonaxialCases, or prove
-  BlockInput for the count. NonaxialCases would give HigherSphereClassification
-  for odd dimensions from five up. Without an axial turn, show d = 7,
-  three-form preservation in some orthogonal frame and inclusion of its
-  SU(3) pole group. The guarded PoleTurnsSpreadAt also suffices for D1.
+DONE  The classification of transitive rotation groups and its applications
+  to B3 and D1 are in section 8 under THE BIT. See info/spheres.html
+  and lean/drafts/plans/turns.md.
 
 Four more reviewed plans cover higher derivatives (lean/drafts/plans/two-derivatives.md),
 horizon fields (lean/drafts/plans/horizon-fields.md),
@@ -594,11 +595,9 @@ MINOR
 
 The stage and the bit
 
-OPEN  link-needs-three (TwoBits): the module notes (lines 25-31) and the
-  docstrings near lines 357, 373 and 396 still call hL, the turns about the
-  poles, the assumption given-turns. On the map given-turns is now the
-  cited classification, and Turns.bit_has_three_dimensions_of_transitive
-  reaches n + 1 = 3 without hL. Reword them (TODO audit, 2026-12-14).
+DONE  The TwoBits and SharedBall notes now distinguish the assumption
+  of all independent pole rotations from the proved sphere classification.
+  The general bound is SphereRecovery.shared_bit_bound.
 
 Quantum theory and dynamics
 
@@ -967,16 +966,26 @@ exists_coord_chart derives finrank ℝ V = n + 1 and K 2 = n + 2 and
 transports the action with paths to Turns.BitGroup. isMeasurement_iff
 and ruleOf_yes_pole transport tests. qubit_coord_chart checks the
 quantum cone.
-DONE  In Turns.lean, A4 (BitGroup), locality
-  of changes made on one half of a pair, and one cited step replace the
-  assumption that each bit turns freely about its pole. The cited step
-  is now HigherSphereClassification for odd ball dimensions at least five
-  (Montgomery and Samelson 1943, Borel 1949, Masanes and Müller 2011,
-  Sec. IV E). G2Form derives the SU(3) turns in dimension 7. blocks_bound
-  shows those still need at least nine dimensions. bit_has_three_dimensions
-  runs from the cited step, product measurements, A3, A4, locality and the
-  Step 3 count K (taken as a hypothesis) to n + 1 = 3, and the qubit
-  meets every hypothesis.
+DONE  SphereRecovery.higher_sphere_classification proves the full statement
+  G2Form.HigherSphereClassification. In odd ambient dimension d at least
+  five, every closed connected subgroup of SO(d) transitive on the unit
+  sphere is SO(d) or, in dimension seven, an orthogonal conjugate of G₂.
+  Exceptional.exceptional_example realizes the proper case, and its pole
+  stabilizer is SU(3). The three-dimensional case is SphereThree.transitive_iff.
+  SphereLie proves generation by exponentials and surjectivity onto the
+  tangent plane. SphereCartan, SphereEigen and SphereStrings give the root
+  spaces, the fixed pole and the weight lines. SphereSpectrum constructs
+  Spectrum. SphereWeights.full_or_six gives all rotations or a hexagon.
+  SphereHexagon recovers the six operators and their brackets. SphereFrame
+  proves uniqueness. SphereRecovery.recover identifies the real group and
+  weight_reduction proves WeightReduction. No classification input remains.
+DONE  SphereRecovery.turns_from_transitivity proves TurnsFromTransitivity.
+  Together with A4 and locality it supplies the turns used by the shared
+  bit argument. In dimension seven the exceptional turns alone require
+  nine independent correlations. SphereRecovery.counted_blocks and spread
+  supply both versions of the dimension bound. With product measurements,
+  A3 for the pair and the count, the bit has dimension three. Ordinary
+  qubits realize the model and the additional pair hypotheses.
 DONE  In BitChart.lean, any bit of Step 2 is
   carried by a straight-line map onto the unit ball of
   EuclideanSpace ℝ (Fin 3): symmetries become isometries, measurements
@@ -992,7 +1001,7 @@ DONE  In TwoBits.lean, product measurements
   bit_has_three_dimensions_of_spans use them. The witness
   qubitPairs_satisfies_link_hypotheses covers every state of two qubits with
   every turn about the poles, and qubit_satisfies_pairs_hypotheses meets all
-  hypotheses of the count together. The classification given-turns stays cited.
+  hypotheses of the count together.
 DONE  mem_qubitShared_iff identifies qubitShared with the usual family of
   two-qubit states. matchingState a b s is the Step 4 matrix on the span of
   00 and 11. It is a state exactly when s^2 + a^2 + b^2 ≤ 1, and its

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Cstyle%3E.k%7Bfill:%23141b27%7D.s%7Bstroke:%23141b27%7D%40media%20(prefers-color-scheme:dark)%7B.k%7Bfill:%23e6ebf3%7D.s%7Bstroke:%23e6ebf3%7D%7D%3C/style%3E%3Crect%20class=%27k%27%20x=%279%27%20y=%272%27%20width=%2714%27%20height=%279%27%20rx=%274.5%27/%3E%3Cpath%20class=%27s%27%20d=%27M16%2011v8%27%20stroke-width=%272.2%27/%3E%3Crect%20x=%274%27%20y=%2719%27%20width=%2724%27%20height=%2711%27%20rx=%273%27%20fill=%27%23e3eefb%27%20stroke=%27%231f6fd0%27%20stroke-width=%272.4%27/%3E%3C/svg%3E">
+<title>Why seven dimensions are exceptional · Sphere groups</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+main{padding-top:2rem}
+section>nav{padding:0;font-size:.95rem}
+code{font-size:.85em;overflow-wrap:anywhere}
+.katex-display{max-width:100%}
+.fig svg{width:100%;max-width:31rem;margin:auto}
+.fig text{font:16px var(--font-display);fill:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<section>
+<nav><a href="../#given-turns">Proof map</a> &nbsp; / &nbsp; <a href="./#step-3">Step 3</a></nav>
+<p class="eyebrow">Sphere groups · A proof in odd ambient dimension</p>
+<h1>Why seven dimensions are exceptional</h1>
+<p class="lede">Which closed, connected groups of rotations can move every point of a sphere to every other point? For odd \(d\ge5\) the answer is \(SO(d)\), with one further possibility when \(d=7\).</p>
+<p>Here \(d\) counts the coordinates in the surrounding space. The exceptional group acts on \(S^6\). In an orthonormal frame it is the group \(G_2\) preserving the three-form
+\[
+\phi=dt\wedge\omega
+      +\operatorname{Re}(dz_1\wedge dz_2\wedge dz_3)
+\]
+on \(\mathbb R\oplus\mathbb C^3\), where the two-form \(\omega\) takes \(v,w\) to \(\operatorname{Im}\sum_j\overline v_j w_j\). We first show that there is room for at most one exception. Then we check that this group realizes it.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 480 226" role="img" aria-label="Two perpendicular pairs of weights on the left. Three pairs at sixty degree intervals forming a regular hexagon on the right.">
+<g stroke="var(--axis)" stroke-width="1.4" fill="none">
+<circle cx="114" cy="98" r="76"/><circle cx="366" cy="98" r="76"/>
+<path d="M114 22V174M38 98H190M290 98H442M328 32.18L404 163.82M328 163.82L404 32.18"/>
+<path d="M114 86h12v12"/>
+</g>
+<path d="M290 98L328 32.18H404L442 98L404 163.82H328Z" stroke="var(--q)" stroke-width="2" fill="var(--q-wash)" fill-opacity=".46"/>
+<g fill="var(--q-ink)">
+<circle cx="114" cy="22" r="6"/><circle cx="114" cy="174" r="6"/><circle cx="38" cy="98" r="6"/><circle cx="190" cy="98" r="6"/>
+<circle cx="290" cy="98" r="6"/><circle cx="442" cy="98" r="6"/><circle cx="328" cy="32.18" r="6"/><circle cx="404" cy="32.18" r="6"/><circle cx="328" cy="163.82" r="6"/><circle cx="404" cy="163.82" r="6"/>
+</g>
+<g text-anchor="middle"><text x="114" y="212">Perpendicular axes</text><text x="366" y="212">One hexagon</text></g>
+</svg>
+<figcaption>Each opposite pair represents one real plane of rotation. The left pattern can have any number of perpendicular axes. The right pattern has precisely three pairs. The planes account for six dimensions and the fixed pole adds one.</figcaption>
+</figure>
+<div class="callout"><p><b>Checked in Lean.</b> The <a href="#checks">formal proof</a> starts with a closed, connected subgroup of \(SO(d)\) acting transitively on the unit sphere. It derives the weights, recovers the group from its generators and proves the classification.</p></div>
+
+<h2>1. From motions to matrices</h2>
+<p>Let \(G\subseteq SO(d)\) satisfy the hypotheses. Put
+\[
+\mathfrak g=\{A:\exp(tA)\in G\text{ for every real }t\}.
+\]
+We first show why these matrices form a vector space. Suppose \(X_j\to0\), \(\exp X_j\in G\) and \(a_jX_j\to A\) for positive \(a_j\to\infty\). For real \(t\) choose integers \(k_j\) with \(k_j/a_j\to t\). Then
+\[
+(\exp X_j)^{k_j}=\exp(k_j X_j)\longrightarrow\exp(tA).
+\]
+Closedness gives \(A\in\mathfrak g\). For a differentiable curve \(g(s)\) in the group through the identity, take \(X_j=\log g(1/j)\) and \(a_j=j\). The local logarithm exists because the derivative of the exponential at zero is the identity. This gives \(g'(0)\in\mathfrak g\).</p>
+<p>For \(A,B\in\mathfrak g\), apply this to \(\exp(sA)\exp(sB)\) to get \(A+B\in\mathfrak g\). Scalar multiples follow from the definition. Differentiating orthogonality gives \(A^T=-A\). Conjugation by group elements preserves \(\mathfrak g\), so differentiating \(\exp(sA)B\exp(-sA)\) within this closed vector space gives \([A,B]=AB-BA\in\mathfrak g\).</p>
+
+<h3>Why the generators give the whole group</h3>
+<p>For any two complementary subspaces \(P,Q\) of the space of real matrices, the map
+\[
+(X,Y)\longmapsto\exp X\exp Y,\qquad X\in P,\quad Y\in Q
+\]
+has invertible derivative \((X,Y)\mapsto X+Y\) at zero. Use the inverse function theorem to write matrices near the identity this way, with both factors near zero.</p>
+<p>Take \(Q=\mathfrak g\). For a member of \(G\), cancellation gives \(\exp X\in G\). If there were nonzero \(X_j\in P\) of this kind approaching zero, a subsequence of \(X_j/\|X_j\|\) would tend to a unit vector in \(P\). The limit argument above puts that vector in \(\mathfrak g\), a contradiction. Thus near the identity every member is an exponential from \(\mathfrak g\). The subgroup generated by these exponentials is open in \(G\). All its cosets are open, so connectedness gives the entire group.</p>
+
+<h3>Why every tangent velocity occurs</h3>
+<p>Fix a unit vector \(u\) and a nonzero \(v\perp u\). By transitivity take group elements sending \(u\) to \((u+sv)/\|u+sv\|\) as \(s\) decreases to zero. The group is compact, so some subsequence converges to a matrix \(B\) fixing \(u\). Multiply each element on the right by \(B^{-1}\). This leaves its image of \(u\) unchanged and makes the sequence tend to the identity.</p>
+<p>Use the same factorization with \(Q=\{Y\in\mathfrak g:Yu=0\}\). The second factor fixes \(u\), so the first factors \(\exp X_j\in G\) still move \(u\) in the plane of \(u,v\). Pass to a subsequence with \(X_j/\|X_j\|\to A\). As before, \(A\) is a unit vector in \(P\cap\mathfrak g\). Then
+\[
+\frac{(\exp X_j-I)u}{\|X_j\|}\longrightarrow Au.
+\]
+The limit lies in the plane, is perpendicular to \(u\) by skew symmetry and is nonzero because \(A\notin Q\). Rescaling \(A\) gives the desired velocity \(v\). In particular, \(\mathfrak g u=u^\perp\).</p>
+
+<h2>2. Weights and roots</h2>
+<p>Choose a maximal commuting subspace \(\mathfrak t\) of \(\mathfrak g\). Work on \(V=\mathbb C^d\) and write \(L=\mathfrak g+i\mathfrak g\), \(\mathfrak h=-i\mathfrak t\). The matrices \(H\) in \(\mathfrak h\) are commuting Hermitian matrices. Simultaneous diagonalization splits \(V\) into spaces \(V_b\) with \(Hv=b(H)v\). The real linear functionals \(b\) are called weights. Write \(W\) for the nonzero weights.</p>
+<p>The same splitting for \(X\mapsto[H,X]\) on \(L\) gives root spaces \(L_a\) for the nonzero functionals \(a\) in a set \(R\). Indeed, these commuting operators are self-adjoint for the Hilbert–Schmidt inner product. The common zero space for the adjoint operators is \(\mathfrak h_{\mathbb C}\) by maximality, applied to real and imaginary parts. Products of operators add the shifts of weights. In particular,
+\[
+L_aV_b\subseteq V_{a+b},\qquad [L_a,L_b]\subseteq L_{a+b},
+\]
+with missing spaces zero and \(L_0=\mathfrak h_{\mathbb C}\). Complex conjugation takes \(b\) to \(-b\) and \(a\) to \(-a\). For \(X\in L\), \(X^*=-\overline X\).</p>
+<p>Give \(\mathfrak h\) the real inner product \(\operatorname{tr}(HK)\) and use it to identify linear functionals with vectors. Denote by \(H_a\) the vector representing \(a\). For \(X,Y\in L_a\), cyclicity of trace gives
+\[
+[X,Y^*]=\operatorname{tr}(XY^*)H_a.
+\]
+Both sides lie in the zero space and pairing with any \(H\in\mathfrak h\) gives \(a(H)\operatorname{tr}(XY^*)\).</p>
+<p>Each root space has dimension one. Fix \(X\ne0\) in \(L_a\). On \(L\) the adjoint of \(D=[X,\cdot]\) is \(D^*=[X^*,\cdot]\). On \(L_{ka}\) their commutator \([D,D^*]\) acts by \(k\|X\|_{\rm HS}^2|a|^2\). For \(k>0\) this implies \(\|D^*Y\|^2-\|DY\|^2>0\) for \(Y\ne0\). But \(Y\in L_a\) perpendicular to \(X\) has \(D^*Y=0\) by the trace formula. Also \(Y\in L_{2a}\) has \(D^*Y\in L_a\) perpendicular to \(X\), since \(DX=0\). This proves both simplicity of the root spaces and \(2a\notin R\).</p>
+
+<h3>Why reflection and integrality hold</h3>
+<p>Rescale \(X\in L_a\) to make \([X,X^*]=2H_a/|a|^2=H'\). On \(V\) use \(E=X,F=X^*,D=H'\). On \(L\) use their commutators instead. In both cases \(F=E^*\), \([E,F]=D\), and the commutators of \(D\) with \(E,F\) are \(2E,-2F\).</p>
+<p>Within any line of weights \(b+\mathbb Z a\), start with a highest vector \(v\), so \(Ev=0\) and \(Dv=m v\). Commuting \(E\) past the factors \(F\) gives by induction
+\[
+E F^j v=j(m-j+1) F^{j-1}v .
+\]
+If \(F^qv\) is the last nonzero vector, taking \(j=q+1\) gives \(m=q\). The string therefore has eigenvalues \(q,q-2,\ldots,-q\). Its orthogonal complement in the line is invariant under both operators and the diagonal matrices, so repeat until the space is exhausted. Thus for every root \(a\) and every weight or root \(b\), the integer and reflection are given by
+\[
+k=\frac{2(a,b)}{|a|^2}\in\mathbb Z,\qquad s_a b=b-ka.
+\]
+The reflection preserves the respective set of weights or roots. The string pairs the two positions with opposite eigenvalues. The reflection is invertible, so a nonzero weight stays nonzero.</p>
+
+<h2>3. What transitivity forces</h2>
+<p>Choose \(H\) outside the finitely many hyperplanes \(a(H)=0\) for \(a\in W\). Its kernel is exactly \(V_0\). The real matrix \(iH\) is skew-symmetric in odd dimension, so its determinant is zero. This gives a real unit vector \(u\in V_0\). The map \(L\to u^\perp_{\mathbb C}\), \(X\mapsto Xu\), is surjective by Section 1 and preserves weights. The zero-weight space in the domain, \(\mathfrak h_{\mathbb C}\), kills \(u\), so \(V_0=\mathbb C u\). Each other weight space is the image of its root space. Consequently
+\[
+W\subseteq R,\qquad \dim_{\mathbb C}V_a=1\ (a\in W),\qquad |W|=d-1 .
+\]</p>
+<p>To recover real directions, choose a unit vector in one weight line from each opposite pair. Its real and imaginary parts are orthogonal with equal length because the vector and its conjugate are orthogonal. These give a real basis of that plane. On the plane, \(\exp(i\pi H)\) rotates by a signed angle \(\pi a(H)\). Thus either value \(a(H)=\pm1\) negates both directions.</p>
+<p>If \(a,b\in W\) are perpendicular, take a real unit vector in the plane for \(\pm a\). Its possible velocities must include the entire plane for \(\pm b\). The shift rule forces \(b-a\) or \(b+a\) to be a root. Reflection in \(a\) exchanges the two, so both are roots.</p>
+
+<h3>All weights have the same length</h3>
+<p>For perpendicular weights, integrality at the root \(a+b\) makes \(2|a|^2/(|a|^2+|b|^2)\) an integer strictly between zero and two. Thus it is one. For unequal lengths take \(|a|>|b|\), changing a sign to make \((a,b)>0\). Integrality and Cauchy–Schwarz now give \(2(a,b)=|a|^2\). The integer \(k=|a|^2/|b|^2\) is greater than one and at most four. Equality at four forces \(a=2b\), excluded above.</p>
+<p>For \(k=2\), reflection of \(a\) in \(b\) gives \(c=a-2b\). For \(k=3\), first take \(-s_a b=a-b\) and reflect it in \(b\) to get the same \(c\). In either case \(c\in W\) and \(c\perp a\). The preceding paragraph makes \(a-c=2b\) a root, a contradiction.</p>
+
+<h3>An acute pair forces another root</h3>
+<p>Write \(s=|a|^2\) for the common squared length. For two distinct, nonopposite weights, integrality gives inner product \(0\) or \(\pm s/2\). We claim that when \((a,b)=s/2\), the sum \(a+b\) is a root. This additional fact will rule out larger arrangements of weights.</p>
+<p>Choose unit vectors \(v_c\) in each weight line with \(v_{-c}=\bar v_c\). Normalize \(X_c\in L_c\) by \(X_c u=v_c\). Since \(X_c\) is skew for the complex bilinear dot product, \(X_c v_{-c}=-u\) and \(X_c^*v_c=u\). There is no weight \(2c\). Thus \([X_c,X_c^*]v_c=v_c\), and the trace formula gives
+\[
+[X_c,X_c^*]v_e=\frac{(c,e)}s v_e.
+\]
+Set \(A=X_a,\ B=X_b,\ v=v_a,\ w=v_{-b}\). Since \(|a+b|^2=3s\), neither sign of \(a+b\) is a weight. Hence \(Bv=A^*w=0\). Applying the last identity gives \(A^*Aw=w/2\) and \(BB^*v=v/2\).</p>
+<p>If \(a+b\) were absent from the roots, then \(A,B\) would commute. This gives \(BAw=ABw=-v\). Yet
+\[
+1=|\langle BAw,v\rangle|
+  \le \|Aw\|\,\|B^*v\|=\tfrac12 .
+\]
+This proves the claim.</p>
+
+<h2>4. Perpendicular axes or a single hexagon</h2>
+<p>If all distinct weight axes are perpendicular, take a parameter \(H\in\mathfrak h\) on which one weight from each pair evaluates to one. For instance take the sum of their representing vectors divided by \(s\). Now \(\exp(i\pi H)\in G\) fixes \(u\) and negates \(u^\perp\). Conjugating produces that operation around every axis. Each is the negative of a hyperplane reflection. Every rotation is an even product of reflections, so \(G=SO(d)\).</p>
+<p>Otherwise choose \((a,b)=s/2\) by changing a sign. Reflection gives \(a-b\) as a weight, and Section 3 gives \(a+b\) as a root. For any \(c\) outside \(\{\pm a,\pm b\}\), the integer
+\[
+\frac{2(a+b,c)}{3s}
+\]
+has absolute value at most \(2/3\), so \((a,c)=-(b,c)\). If both were zero, the root \(a+c\) would give \(2(a+c,b)/|a+c|^2=1/2\), impossible. Thus \(c\) has inner product \(\pm s\) with \(a-b\), which also has squared length \(s\). Equality in Cauchy–Schwarz gives \(c=\pm(a-b)\).</p>
+<p>There are exactly six nonzero weights. Along with the single zero weight this gives \(d=7\). It remains to check that this geometry determines the group.</p>
+
+<h2>5. The hexagon determines the matrices</h2>
+<p>Label three alternating vertices \(\alpha_0,\alpha_1,\alpha_2\) so that their sum is zero, for instance \(a,-b,b-a\). Use indices modulo three. Write \(p_i=v_{\alpha_i}\), \(q_i=\bar p_i\), \(X_i=X_{\alpha_i}\), and \(Y_i=\bar X_i=-X_i^*\). In the orthonormal complex basis \(u,p_0,p_1,p_2,q_0,q_1,q_2\), the only possible nonzero entries of \(X_i\) are described by
+\[
+\begin{aligned}
+X_i u&=p_i,& X_i q_i&=-u,\\
+X_i p_{i+1}&=c_i q_{i+2},&
+X_i p_{i+2}&=-c_i q_{i+1}.
+\end{aligned}
+\]
+The shift rule gives the positions. Skew symmetry for the bilinear dot product, which pairs \(p_i\) with \(q_i\), gives the signs. Multiplying the three \(p_i\) by phases and renormalizing the \(X_i\) multiplies all three \(c_i\) by the product of those phases. Choose it to make \(c_0\) real and nonnegative.</p>
+<p>The diagonal matrix \([X_i,Y_i]\) belongs to \(\mathfrak h_{\mathbb C}\). Its trace on the three \(p\) lines is zero because their weights sum to zero. Its three diagonal entries there are \(-1, |c_i|^2, |c_i|^2\) in cyclic order. Hence \(2|c_i|^2=1\). The bracket \([X_i,X_{i+1}]\) has root \(-\alpha_{i+2}\), so is proportional to \(Y_{i+2}\). Applying the two sides first to \(u\) and then to \(q_i\) gives
+\[
+(c_i+c_{i+1})\overline{c_{i+2}}=1,\qquad
+c_i+c_{i+1}=2c_{i+2}.
+\]
+The three cyclic equations and our phase choice force every \(c_i=1/\sqrt2\).</p>
+
+<h3>Why the six matrices suffice</h3>
+<p>Let \(\mathfrak k\subseteq\mathfrak g\) be the stabilizer algebra of \(u\). Its orthogonal complement \(\mathfrak m\) for the trace inner product has dimension six. The complexified complement is exactly the span of \(X_i,Y_i\). Indeed evaluation at \(u\) kills the torus and the root spaces outside \(W\), and is injective on the six indicated lines with independent images. Distinct weight spaces are orthogonal.</p>
+<p>Invariance of the trace pairing gives \([\mathfrak k,\mathfrak m]\subseteq\mathfrak m\). If \(Z\in\mathfrak k\) is perpendicular to every \([P,Q]\) with \(P,Q\in\mathfrak m\), then \([Z,P]\) is both in \(\mathfrak m\) and perpendicular to it, hence zero. Since \(Zu=0\), we have \(Z(Pu)=0\). These \(Pu\) span \(u^\perp\), so \(Z=0\). Thus \(\mathfrak m\) and its brackets span \(\mathfrak g\). The six matrices determine the full complexified algebra.</p>
+<p>Conjugation interchanges \(p_i,q_i\) and fixes \(u\). In the real basis \((p_i+q_i)/\sqrt2,\ (p_i-q_i)/(i\sqrt2)\), a real vector with coordinates \(x_i,y_i\) has components \((x_i-iy_i)/\sqrt2\) and \((x_i+iy_i)/\sqrt2\) on the two weight lines. These are exactly the coordinates used in the matrix calculation. Matching these bases between two actions is therefore a real orthogonal change of coordinates. The real algebra is the part fixed by conjugation. By Section 1 it determines the connected group. This proves uniqueness up to orthogonal conjugacy.</p>
+
+<h2>6. Identify the exception</h2>
+<p>Let \(K\) be the orthogonal stabilizer of \(\phi\) and let \(u\) be the unit vector in the \(t\) direction. The defining equations are closed. Any member fixing \(u\) preserves both the Euclidean metric and \(\omega=\phi(u,\cdot,\cdot)\) on the equator. Together they give the Hermitian product, so the map there is unitary. It preserves the real part of complex volume, forcing its determinant to have real part one and thus to equal one. Conversely \(SU(3)\) preserves both terms of \(\phi\). This identifies the pole group.</p>
+<p>The pole group moves any unit equatorial vector to any other. Complete each to a unitary basis and adjust the last column to fix its determinant. It is also path connected. Diagonalize a unitary matrix, choose arguments of the eigenvalues summing to zero and scale the arguments continuously to zero.</p>
+<p>Write \(z_j=x_j-i y_j\). There is a symmetry of \(\phi\) sending the pole to the first equatorial axis. In real coordinates it is
+\[
+(t,x_1,x_2,x_3,y_1,y_2,y_3)\mapsto
+(-x_1,t,y_3,x_3,y_1,y_2,-x_2).
+\]
+It is orthogonal. To check the form, suppress the differential and wedge signs. The substitution fixes \(-t x_1 y_1\), interchanges \(-t x_2 y_2\) with \(-x_1 y_2 y_3\), and interchanges \(-t x_3 y_3\) with \(x_1 x_2 x_3\). It fixes the other two terms \(-y_1 x_2 y_3\) and \(-y_1 y_2 x_3\).</p>
+<p>Given a unit target \(v\), choose a unit \(w\) perpendicular to both \(u\) and \(v\). Compose the displayed symmetry with a pole rotation to send \(u\) to \(w\). Conjugating the pole group by that composition gives a connected subgroup transitive on the unit sphere in \(w^\perp\). It can move \(u\) to \(v\) along a path from the identity. Every element of \(K\) differs from such a motion by a pole rotation, so \(K\) is connected and lies in \(SO(7)\). It is proper since negating all six equatorial coordinates reverses the volume term while preserving orientation.</p>
+<p>This example cannot have the perpendicular pattern, which would give the whole rotation group. It must therefore give the hexagon. By uniqueness every proper example is conjugate to it. This proves the stated list. The argument uses odd ambient dimension at the zero-weight step and makes no claim in even ambient dimension. The result agrees with the list in <a href="https://arxiv.org/pdf/1004.1483#page=8">Masanes and Müller, Section IV E</a>.</p>
+
+<h2 id="checks">What Lean checks</h2>
+<p>The final theorem is <a href="https://github.com/kuprel/physics-lean/blob/main/lean/FromAxioms/SphereRecovery.lean"><code>SphereRecovery.higher_sphere_classification</code></a>. Its statement uses the original definition <code>G2Form.HigherSphereClassification</code>. The project writes \(d=n+1\), with the first coordinate reserved for the pole.</p>
+<ul class="plain">
+<li><b>From rotations to weights.</b> <code>SphereLie</code> proves generation by exponentials and evaluation onto the tangent space. <code>SphereCartan</code>, <code>SphereEigen</code> and <code>SphereStrings</code> construct the root and weight spaces, the fixed pole and the raising operators.</li>
+<li><b>From weights to dimension.</b> <code>SphereSpectrum</code> constructs the real planes. <code>SphereWeights.full_or_six</code> proves the dichotomy and the count of six.</li>
+<li><b>Recovering the group.</b> <code>SphereHexagon</code> checks the matrices in the ordered basis. <code>SphereFrame.unique</code> proves uniqueness of their coefficients. <code>SphereRecovery.recover</code> gives the real group and <code>weight_reduction</code> proves the complete reduction. <code>Exceptional.exceptional_example</code> supplies the proper example.</li>
+<li><b>Using the result.</b> <a href="../#pole-turns">The rotations fixing a pole</a> give the <a href="../#three">three dimensions of the bit</a> under the model assumptions. The <a href="../#two-qubits">two-qubit theorem</a> also uses face extension and reachability.</li>
+</ul>
+<p><a href="../#given-turns">Return to the proof map</a> · <a href="./#fig-lean">Read the Lean sources</a></p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) renderMathInElement(document.querySelector('main'))</script>
+</body>
+</html>

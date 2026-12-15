@@ -1,24 +1,50 @@
-# Plan `turns`: scope of the cited box `given-turns`
+# Sphere groups in odd ambient dimension
 
-**Installed progress.** The map now runs from `given-turns` through
-`pole-turns` to `link-needs-three`. The classification for odd dimensions
-from five up remains a hypothesis, `G2Form.HigherSphereClassification`.
-[SphereThree](../../FromAxioms/SphereThree.lean) proves the dimension-three
-case directly. [G2Form](../../FromAxioms/G2Form.lean) proves the special
-unitary inclusion and handles the choice of frame. Its final theorem
-derives `TurnsFromTransitivity` from the remaining hypothesis.
-[Spread](../../FromAxioms/Spread.lean) contains the installed M1 result.
-[SphereGroups](../../FromAxioms/SphereGroups.lean) proves that a single
-axial turn forces all rotations. [Exceptional](../../FromAxioms/Exceptional.lean)
-proves transitivity and identifies the exact pole group.
-[SphereCases](../../FromAxioms/SphereCases.lean) gives an equivalence
-with the remaining nonaxial cases. For the main sequence,
-[CountedTurns](../../FromAxioms/CountedTurns.lean) only needs a subgroup
-acting by repeated rotations of size m with m² greater than the ball
-dimension, for nonaxial groups in dimensions 7, 15, 31 and up. This is
-verified for the exceptional example and remains open in general.
+**Proved in Lean.** [SphereRecovery](../../FromAxioms/SphereRecovery.lean)
+proves `higher_sphere_classification : G2Form.HigherSphereClassification`.
+For odd ambient dimension at least five a closed connected rotation group
+transitive on the unit sphere is the full rotation group, with one other
+possibility in dimension seven up to an orthogonal change of coordinates.
+[Exceptional](../../FromAxioms/Exceptional.lean) realizes that possibility
+and identifies the stabilizer of a pole. [SphereThree](../../FromAxioms/SphereThree.lean)
+handles three dimensions directly.
 
-The original analysis and estimates below describe the earlier library.
+## From a group to its weights
+
+[The written proof](../../../info/spheres.html) follows the construction.
+[SphereLie](../../FromAxioms/SphereLie.lean) proves generation by exponentials
+and evaluation onto each tangent space. [SphereCartan](../../FromAxioms/SphereCartan.lean)
+constructs a maximal commuting family and proves that every nonzero root
+space is a line. [SphereEigen](../../FromAxioms/SphereEigen.lean) constructs
+a pole and identifies the weight lines. [SphereStrings](../../FromAxioms/SphereStrings.lean)
+proves integrality and reflection using raising and lowering operators.
+[SphereSpectrum](../../FromAxioms/SphereSpectrum.lean) constructs the real
+planes and proves generation by the weight operators and their brackets.
+
+## From the weights back to the group
+
+[SphereWeights](../../FromAxioms/SphereWeights.lean) gives perpendicular
+axes or six weights forming one hexagon. [SphereGroups](../../FromAxioms/SphereGroups.lean)
+identifies the full group in the perpendicular case.
+[SphereHexagon](../../FromAxioms/SphereHexagon.lean) computes the matrices
+and brackets in the exceptional basis. [SphereFrame](../../FromAxioms/SphereFrame.lean)
+proves that the bracket equations determine a unique presentation.
+`SphereRecovery.recover` identifies the real connected group, and
+`SphereRecovery.weight_reduction` proves the previously missing reduction.
+
+## Applications
+
+`turns_from_transitivity`, `nonaxial_cases`, `counted_blocks` and `spread`
+in SphereRecovery discharge the mathematical inputs of the earlier proofs.
+`shared_bit_bound` includes the exceptional case. `bit_dimension` derives
+three dimensions from the counted model. `pair_states` keeps the face
+extension, reachability and possible mirror in the two-qubit statement.
+The proof map follows `given-weights` to `given-turns` to `pole-turns` and
+`link-needs-three`.
+
+## Historical analysis
+
+The original estimates and recommendations below predate the proof by weights.
 
 ## 1. What the library uses, and the answer to the scope question
 
