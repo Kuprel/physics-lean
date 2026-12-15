@@ -3,10 +3,9 @@ PHYSICS TO PROVE
 RELATIVITY AND PARTICLES
 
 all-particles
-  Prove Wigner exhaustion after the single-shell and measure-class theorems.
-  Recover the little-group action of an arbitrary irreducible representation
-  by unitary induction. Prove that all possible little-group actions reduce
-  to massive spin, finite helicity or continuous spin.
+  Prove that inducing the recovered action at one momentum gives back the
+  original particle. Prove irreducibility of this internal action and classify
+  its possibilities as massive spin, finite helicity or continuous spin.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
