@@ -165,6 +165,8 @@ ORDER = [
     ('ShellPackets', '7 · ShellPackets', 'FromAxioms/ShellPackets.lean'),
     ('SpinLabels', '7 · SpinLabels', 'FromAxioms/SpinLabels.lean'),
     ('ContinuousSpin', '7 · ContinuousSpin', 'FromAxioms/ContinuousSpin.lean'),
+    ('CircleSpectrum', '7 · CircleSpectrum', 'FromAxioms/CircleSpectrum.lean'),
+    ('ContinuousLabels', '7 · ContinuousLabels', 'FromAxioms/ContinuousLabels.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

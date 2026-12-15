@@ -3,11 +3,11 @@ PHYSICS TO PROVE
 RELATIVITY AND PARTICLES
 
 all-particles
-  Prove irreducibility for continuous spin and distinguish the radius and
-  full-turn sign. Prove that the massive, finite helicity and continuous-spin
-  families exhaust the strongly continuous irreducible unitary representations
-  of the Poincaré double cover on separable Hilbert spaces with positive
-  energy and nontrivial translations.
+  Prove exhaustion in Wigner's classification. Starting from an arbitrary
+  strongly continuous irreducible unitary representation of the Poincaré
+  double cover on a separable Hilbert space with positive energy and
+  nontrivial translations, prove equivalence to a massive spin, finite
+  helicity or continuous-spin representation.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
 

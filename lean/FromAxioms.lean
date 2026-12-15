@@ -158,6 +158,8 @@ import FromAxioms.SpinIrrep
 import FromAxioms.ShellPackets
 import FromAxioms.SpinLabels
 import FromAxioms.ContinuousSpin
+import FromAxioms.CircleSpectrum
+import FromAxioms.ContinuousLabels
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -338,6 +340,7 @@ Each file follows one step of the page.
 | 7 | `SpinIrrep` | irreducibility on the massive spin and finite helicity Hilbert spaces |
 | 7 | `ShellPackets`, `SpinLabels` | nonzero wave packets and exact equivalence criteria for mass, spin and signed helicity |
 | 7 | `ContinuousSpin` | the two continuous-spin circle actions and their strongly continuous induction |
+| 7 | `CircleSpectrum`, `ContinuousLabels` | irreducibility and classification by radius and full-turn sign within continuous spin |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
