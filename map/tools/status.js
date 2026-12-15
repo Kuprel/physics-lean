@@ -143,9 +143,8 @@ if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== qu
     latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
     latest.todoOtherSolved !== tasks.filter(t => t.section === 'Other Solved').length)
   throw Error('TODO totals differ from the current map catalogue');
-// Witnesses and examples on a starting box are not themselves premises.
-const axiomDecl = {};
-nodes.filter(n => n.k === 'ax' || n.k === 'setting').forEach(n => (n.lean || []).forEach(ref => { if (!['theorem', 'lemma'].includes(decls[ref].kind)) (axiomDecl[ref] ||= []).push(n.id); }));
+// Library coverage also includes definitions and statements. The proof
+// classification below follows a theorem's proof and its actual premises.
 function reach(refs) {
   const seen = new Set(), stack = refs.filter(r => decls[r]);
   while (stack.length) {
@@ -157,14 +156,16 @@ function reach(refs) {
   }
   return seen;
 }
-const leanAxioms = {};
+const trace = require('./axioms').proofInputs(nodes, decls);
+const leanAxioms = {}, axiomPaths = {};
 const used = new Set();
 for (const n of nodes) {
   const seen = reach(n.lean || []);
   seen.forEach(r => used.add(r));
-  const ax = new Set();
-  seen.forEach(r => { for (const id of axiomDecl[r] || []) ax.add(id); });
-  if (n.k !== 'ax' && n.k !== 'setting') leanAxioms[n.id] = [...ax].sort();
+  if (n.k === 'ax' || n.k === 'setting') continue;
+  const paths = trace(n);
+  leanAxioms[n.id] = Object.keys(paths).sort();
+  if (leanAxioms[n.id].length) axiomPaths[n.id] = paths;
 }
 const isThm = d => d.kind === 'theorem' || d.kind === 'lemma';
 const modules = {};
@@ -182,7 +183,7 @@ for (const m of Object.values(modules)) {
   m.lines = text ? text.split('\n').length : null;
 }
 
-const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms,
+const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==

@@ -6,9 +6,9 @@
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
    The ledger distinguishes required inputs from those used on only some routes.
-   Green is stricter. Every branch must lead back to axioms or the experimental
-   setting, with at least one axiom reached in Lean. An alternative route cannot
-   hide a citation, assumption, open problem or unchecked step.
+   Green requires a mapped axiom in the result's Lean proof. A proved helper
+   needs no incoming map arrow. A citation, assumption, open problem or
+   unchecked step on any branch still prevents green.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
 (function (root) {
   'use strict';
@@ -136,22 +136,6 @@
       else { s = new Set(); routes.forEach(r => r.forEach(k => s.add(k))); }
       return (needMemo[id] = s);
     }
-    // Only actual dependencies enter the proof test. Bibliographic references
-    // and related reading do not supply premises.
-    function foundation(n, u) {
-      const roots = [], axioms = [];
-      for (const id of [n.id, ...u.boxes]) {
-        const kind = byId[id]?.k;
-        if (kind === 'ax') axioms.push(id);
-        else if (kind === 'pr' && !up[id]?.length) roots.push(id);
-      }
-      // A matched axiom premise is evidence even in a standalone graph.
-      // On the site the Lean index also checks transitive declaration use.
-      const reached = status.leanAxioms?.[n.id] || [];
-      const hasAxiom = axioms.some(id => reached.includes(id) ||
-        (up[n.id] || []).some(e => e.from === id && e.kind === 'premise'));
-      return { roots, hasAxiom };
-    }
     const info = {};
     nodes.forEach(n => {
       const u = upstream(n.id);
@@ -160,18 +144,22 @@
       u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
       u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
       const need = needed(n.id);
-      const { roots, hasAxiom } = foundation(n, u);
+      // The Lean proof can use an axiom even without an arrow from that axiom.
+      // Standalone maps without an index can still show a matched direct premise.
+      const leanAxioms = status.leanAxioms?.[n.id] ?? (up[n.id] || [])
+        .filter(e => e.kind === 'premise' && (!n.mainProof || e.path[0] === n.mainProof))
+        .map(e => e.from).filter(id => ['ax', 'setting'].includes(byId[id]?.k));
+      const hasAxiom = leanAxioms.some(id => byId[id]?.k === 'ax');
       const checked = [...u.arrows].every(e => e.kind === 'proof' || e.kind === 'premise');
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
-      const anchored = hasAxiom && !roots.length;
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
         /* the debts that hold it back: those on every route above it */
         debts: above.filter(d => need.has(d.key)),
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
-        roots, hasAxiom, whole,
-        strict: whole && anchored && checked,
+        leanAxioms, axiomPaths: status.axiomPaths?.[n.id] || {}, hasAxiom, whole,
+        strict: whole && hasAxiom && checked,
         _above: above
       };
     });
@@ -183,7 +171,7 @@
       i.debts.forEach(d => d.blocks.push(n.id));
       const inputs = i._above.filter(d => d.type !== 'arrow');
       if (inputs.length === 1) inputs[0].freesWhole.push(n.id);
-      if (i.hasAxiom && !i.roots.length && i._above.length === 1 &&
+      if (i.hasAxiom && i._above.length === 1 &&
           ![...i.arrowsAbove].some(e => extraLinks.has(e.key)))
         i._above[0].frees.push(n.id);
     });
@@ -202,7 +190,6 @@
       info[n.id].works = works;
       info[n.id].year = works.length ? works[0].y : null;
       info[n.id].firstChecked = (status.firstChecked || {})[n.id] || null;
-      info[n.id].leanAxioms = (status.leanAxioms || {})[n.id] || [];
       info[n.id].theorems = (n.lean || []).length;
     });
 

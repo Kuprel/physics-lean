@@ -4,15 +4,14 @@ Each row lists an earlier bookmark and its current destination. Links open the l
 
 Use the new IDs on their own lines in TODO. The prefix `given-` identifies assumptions. Lean namespaces, declaration names and research targets are unchanged.
 
-The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. Lean now derives external-leg factorization for the specified finite scattering model.
+The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
 
-## Assumptions (17)
+## Assumptions (16)
 
 | Former ID | Current ID |
 | --- | --- |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
 | `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
-| `given-two-derivatives` | [`given-two-derivative-gravity`](https://kuprel.github.io/physics-lean/#given-two-derivative-gravity) |
 | `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
@@ -43,10 +42,12 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
 | `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
 
-## Lean results (127)
+## Lean results (129)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-two-derivatives` | [`two-derivative-gravity`](https://kuprel.github.io/physics-lean/#two-derivative-gravity) |
+| `given-two-derivative-gravity` | [`two-derivative-gravity`](https://kuprel.github.io/physics-lean/#two-derivative-gravity) |
 | `given-spin-two-reciprocity` | [`spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#spin-two-reciprocity) |
 | `given-external-leg-factorization` | [`external-leg-factorization`](https://kuprel.github.io/physics-lean/#external-leg-factorization) |
 | `complex-only` | [`complex-state-count`](https://kuprel.github.io/physics-lean/#complex-state-count) |

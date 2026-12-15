@@ -404,8 +404,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'linearized-einstein-equation', name: 'physical', say: 'The weak metric response is regular and its graviton spectrum covers all observable free waves.' },
+  { id: 'two-derivative-gravity', name: 'FromAxioms.WeakField.Regular.low_energy', say: 'The two-derivative approximation follows from symmetry, conservation and regularity with a fourth-order error bound.' },
+  { id: 'spin-two-reciprocity', name: 'covers', say: 'Helicity and scalar curvature packets provide a joint spectrum that covers every observable free mode.' },
+  { id: 'kms-boundary-condition', name: 'temperature', say: 'The scalar vacuum satisfies the KMS condition at the Unruh temperature for every pair of wedge observables.' },
   { id: 'spin-two-reciprocity', name: 'reciprocal', say: 'An energy floor forces reciprocity of a conserved spin-two response when the spectrum includes the observable vacuum modes.' },
-  { id: 'kms-boundary-condition', name: 'identity', say: 'The modular operator and the imaginary-time generator agree on their full domain under the stated KMS conditions.' },
   { id: 'external-leg-factorization', name: 'FromAxioms.SoftShell.Process.Observed.factorizes', say: 'The field equations give the external poles and regular internal term for a finite scattering process.' },
   { id: 'fock-occupation-basis', name: 'number_generator', say: 'One-particle evolution determines the generator at every particle number.' },
   { id: 'einstein-tensor-conservation', name: 'conserved_in_coordinates', say: 'Conservation of the Einstein tensor transfers across overlapping smooth charts.' },

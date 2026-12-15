@@ -172,8 +172,8 @@
     },
     how: 'Each bar counts the results that require this input on every route. ' +
       'The blue section counts the boxes that would have no assumed, cited or open inputs left if this one were settled. ' +
-      'The dot counts the results that would then qualify as proved from the axioms. Every branch must be checked in Lean ' +
-      'and lead back to the axioms or the stated setting. The dashed line marks all results. ' +
+      'The dot counts results that would then have a Lean proof using a mapped axiom and no outstanding dependencies on any branch. ' +
+      'The dashed line marks all results. ' +
       'Select a name to open the box on the map. An arrow links to its destination.',
     render(el, ctx) {
       state.last = { el, ctx };

@@ -41,9 +41,9 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 ## Current map
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 236 boxes.
-These include 170 Lean results, 17 assumptions, three cited results, 36 open
-questions, nine axioms and the experimental setting. Of the 324 arrows, 250
-follow compiled proof terms and 74 match inputs to Lean statements. Open
+These include 171 Lean results, 16 assumptions, three cited results, 36 open
+questions, nine axioms and the experimental setting. Of the 322 arrows, 250
+follow compiled proof terms and 72 match inputs to Lean statements. Open
 questions have reading links separate from the proof graph.
 
 [CheckCitedLinks.lean](CheckCitedLinks.lean) follows all 13 paths involving
@@ -57,19 +57,34 @@ poles in a finite scattering process. [MixedEmission](FromAxioms/MixedEmission.l
 applies the calculation to scalar and Dirac particles. The assumptions on
 the hard process and the wave still apply.
 
-[SpinTwoSpectrum](FromAxioms/SpinTwoSpectrum.lean) derives reciprocity and a
-quadratic action for the conserved two-derivative response. Applying its
-energy argument requires a Lorentz-covariant spectrum that covers observable
-vacuum modes. [SpinTwoDynamics](FromAxioms/SpinTwoDynamics.lean) fixes the
-shear normalization. Spectrum coverage for the physical weak-field model
-remains in [TODO](../TODO).
+[WeakResponse](FromAxioms/WeakResponse.lean) derives the two-derivative
+approximation with a fourth-order error bound from regularity, symmetry,
+Lorentz covariance and conservation. [WeakGravity](FromAxioms/WeakGravity.lean)
+uses the energy floor and spectrum coverage to select the Einstein ratio.
+[PhysicalSpinTwo](FromAxioms/PhysicalSpinTwo.lean) proves coverage and
+covariance for the joint spectrum of helicity and curvature packets.
+[WeakFieldPackets](FromAxioms/WeakFieldPackets.lean) transfers the result
+to the original response. [MetricResponse](FromAxioms/MetricResponse.lean)
+checks regularity, coverage and the energy bound for the response obtained
+from the joint variation of metric and connection with nonzero coupling.
 
-The [status page](https://kuprel.github.io/physics-lean/status/) uses green only when
-all dependency chains start at axioms or the experimental setting, the
-Lean evidence reaches at least one mapped axiom, and every link is checked.
-Any citation, assumption, open problem or unsupported starting point on
-any branch prevents green. Bibliographic references alone do not supply a
-premise. Conditions in individual statements still apply. Each cited box has a separate row
+[BisognanoWichmann](FromAxioms/BisognanoWichmann.lean) proves the KMS
+condition at the Unruh temperature for every pair of observables in the
+right wedge algebra. It starts with a cyclic scalar Weyl vacuum and the
+specified spectrum. The finite Gibbs trace and the thermal interpretation
+of a worldline correlator are separate calculations.
+
+The [map](../index.html) and [status page](https://kuprel.github.io/physics-lean/status/)
+use green when a listed Lean proof reaches a mapped axiom as a hypothesis,
+all links are checked, and no branch has a cited, assumed or open input.
+The index starts at the selected main theorem when one is specified.
+Otherwise it follows the listed theorems. It traces compiled proof bodies
+to the hypotheses of the theorems they use. For example, the proof of
+`Reconstruction.quantum_theory` has premises matching A1 through A5.
+It also uses the independent lemma `SphereRecovery.weight_reduction`.
+That lemma needs no incoming map arrow. The setting alone does not
+qualify a result for green. Conditions in individual statements still
+apply. Each cited box has a separate row
 and can be an input even when its incoming and outgoing links are checked.
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.

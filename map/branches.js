@@ -108,7 +108,7 @@ window.MAP_BRANCHES = [
       "lorentz-force": "Lorentz force"
     },
     more: [
-      "given-two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
+      "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
       "collider-gravity-bound"
     ] },

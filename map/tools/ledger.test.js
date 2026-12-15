@@ -130,31 +130,51 @@ test('missing evidence, context and unmatched premises each retain a distinct co
     { a: 'unmatched', c: 'missing', d: 'context', e: 'missing', f: 'unknown' });
 });
 
-test('green requires an axiom and complete evidence on every branch', () => {
+test('green follows the Lean proof even when a helper or the result has no incoming arrows', () => {
   const nodes = [
     ['a', 'ax'], ['s', 'setting'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['settingOnly', 'pr'],
     ['good', 'pr'], ['citation', 'ci'], ['given', 'as'], ['open', 'op'], ['optional', 'pr'],
-    ['bad', 'pr'], ['later', 'pr'], ['assumed', 'pr'], ['incomplete', 'pr'], ['unrelated', 'pr']
+    ['withHelper', 'pr'], ['later', 'pr'], ['assumed', 'pr'], ['incomplete', 'pr'], ['unrelated', 'pr'],
+    ['noArrow', 'pr'], ['missingLink', 'pr']
   ].map(([id, k]) => ({id, k, t: id, alternatives: id === 'optional'}));
   const links = {};
   for (const [from, to] of [['a', 'axiomatic'], ['s', 'settingOnly'], ['s', 'good'], ['given', 'assumed'],
     ['axiomatic', 'good'], ['good', 'optional'], ['citation', 'optional'], ['optional', 'later'],
-    ['good', 'bad'], ['leaf', 'bad'], ['good', 'assumed'], ['good', 'incomplete'], ['open', 'incomplete'],
-    ['good', 'unrelated']]) {
+    ['good', 'withHelper'], ['leaf', 'withHelper'], ['good', 'assumed'], ['good', 'incomplete'], ['open', 'incomplete'],
+    ['good', 'unrelated'], ['leaf', 'missingLink']]) {
     const kind = ['a', 's', 'given'].includes(from) ? 'premise' : 'proof';
     links[from + '>' + to] = { kind, path: [to, from] };
   }
+  links['leaf>missingLink'].path = [];
   const edges = Object.keys(links).map(key => {
     const [from, to] = key.split('>');
     return { from, to };
   });
-  const leanAxioms = Object.fromEntries(nodes.map(n => [n.id, ['a']]));
+  const leanAxioms = Object.fromEntries(nodes.filter(n => n.k === 'pr').map(n => [n.id, ['a']]));
+  leanAxioms.leaf = [];
+  leanAxioms.settingOnly = ['s'];
   leanAxioms.unrelated = [];
   const m = build({ nodes, links, status: { leanAxioms }, layout: { compute: () => ({ edges }) } });
-  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'good']);
-  assert.deepEqual(m.info.bad.roots, ['leaf']);
+  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'good', 'withHelper', 'noArrow']);
+  assert.deepEqual(m.debts.find(d => d.id === 'given').frees, ['assumed']);
   assert.equal(m.info.optional.someRoutes[0].id, 'citation');
   assert.equal(m.info.later.strict, false);
+});
+
+test('axiom evidence uses hypotheses in compiled proofs and respects the selected theorem', () => {
+  const theorem = (uses = [], hyps = [], stmt = hyps) => ({kind: 'theorem', uses, hyps, stmt});
+  const decls = {
+    A: {kind: 'def', uses: []}, S: {kind: 'structure', uses: []},
+    example: theorem(), usesA: theorem([], ['A']), helper: theorem(['usesA']),
+    derived: theorem(['helper']), mentionsA: theorem(['A'], [], ['A', 'usesA']),
+    usesExample: theorem(['example']), settingOnly: theorem([], [], ['S'])
+  };
+  const trace = require('./axioms').proofInputs([
+    {id: 'a', k: 'ax', lean: ['A', 'example']}, {id: 's', k: 'setting', lean: ['S']}
+  ], decls);
+  assert.deepEqual(trace({lean: ['derived']}), {a: ['derived', 'helper', 'usesA', 'A']});
+  assert.deepEqual(trace({lean: ['mentionsA', 'usesExample', 'A']}), {});
+  assert.deepEqual(trace({lean: ['usesA', 'settingOnly'], mainProof: 'settingOnly'}), {s: ['settingOnly', 'S']});
 });
 
 test('all green map results have checked foundations and agree with Status', () => {
@@ -169,15 +189,36 @@ test('all green map results have checked foundations and agree with Status', () 
     const i = m.info[n.id];
     assert.equal(n.k, 'pr');
     assert.ok(i.strict && !marks.length && !some.length, n.id);
-    assert.ok(i.leanAxioms.some(id => m.byId[id].k === 'ax' && i.ancestors.has(id)), n.id);
+    assert.ok(i.leanAxioms.some(id => m.byId[id].k === 'ax'), n.id);
+    for (const ax of i.leanAxioms) {
+      const path = i.axiomPaths[ax];
+      assert.ok(path.length >= 2 && n.lean.includes(path[0]), n.id);
+      if (n.mainProof) assert.equal(path[0], n.mainProof);
+      assert.ok(m.byId[ax].lean.includes(path.at(-1)), ax);
+    }
     for (const id of [n.id, ...i.ancestors]) {
       if (['ax', 'setting'].includes(m.byId[id].k)) continue;
       assert.equal(m.byId[id].k, 'pr', id);
-      assert.ok(m.up[id]?.length, id);
-      for (const e of m.up[id]) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
+      for (const e of m.up[id] || []) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
     }
   }
-  assert.equal(m.byId['spin-two-reciprocity'].k, 'pr');
-  assert.equal(m.info['spin-two-reciprocity'].strict, false);
-  assert.equal(links['spin-two-reciprocity>linearized-einstein-equation'].kind, 'proof');
+  const quantum = m.info['finite-quantum-reconstruction'];
+  assert.ok(quantum.strict && quantum.ancestors.has('rotation-weight-planes'));
+  assert.equal(m.info['rotation-weight-planes'].strict, false);
+  assert.equal(quantum.leanAxioms.filter(id => m.byId[id].k === 'ax').length, 5);
+  for (const id of quantum.leanAxioms)
+    assert.deepEqual(quantum.axiomPaths[id], links[id + '>finite-quantum-reconstruction'].path);
+  const order = 'two-derivative-gravity', spin = 'spin-two-reciprocity', equation = 'linearized-einstein-equation';
+  assert.equal(m.byId[order].k, 'pr');
+  assert.ok(!m.ledger().columns.some(c => c.id === order));
+  for (const id of [spin, equation]) {
+    assert.equal(links[order + '>' + id].kind, 'proof');
+    assert.ok(m.info[id].strict && m.info[id].leanAxioms.includes('s3-stability'), id);
+  }
+  assert.equal(links[spin + '>' + equation].kind, 'proof');
+  assert.ok(m.byId[equation].lean.includes('MetricResponse:physical'));
+  const kms = m.byId['kms-boundary-condition'];
+  assert.equal(kms.mainProof, 'BisognanoWichmann:temperature');
+  assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
+  assert.ok(!m.info[kms.id].ancestors.has('given-horizon-thermometry'));
 });

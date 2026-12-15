@@ -239,7 +239,7 @@
     }
     parts.forEach(p => {
       const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
-      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'Every dependency traces to the axioms and setting.');
+      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'The Lean proof uses a mapped axiom and all dependencies are checked.');
       band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Lean proofs without a full derivation from the axioms.');
     });
 
@@ -284,12 +284,11 @@
       return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
-          : r.done ? '<div>Every dependency traces to the axioms and setting in Lean.</div>'
+          : r.done ? K.tipRow('Axioms in the Lean proof', info[r.n.id].leanAxioms
+            .filter(id => m.byId[id]?.k === 'ax').map(id => id.split('-')[0].toUpperCase()).join(', '))
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
           : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
-          : info[r.n.id].roots.length ? K.tipRow('Starting points without an axiom derivation',
-            info[r.n.id].roots.map(id => m.byId[id].n || m.byId[id].t).join(', '))
-          : '<div>The Lean index does not trace this result to a mapped axiom.</div>');
+          : '<div>The indexed proof has no mapped axiom among its premises.</div>');
     }
 
     /* The footer counts all rows, including the separate cited and open groups. */
@@ -402,7 +401,7 @@
   StatusPage.add({
     id: 'ledger', order: 10, short: 'What each result rests on',
     title({ model: m }) {
-      return m.counts.strict + ' of ' + m.results.length + ' Lean results trace fully to the axioms and setting';
+      return m.counts.strict + ' of ' + m.results.length + ' Lean results follow from mapped axioms with all dependencies checked';
     },
     lede({ model: m }) {
       const { proof = 0, premise = 0 } = m.counts.byKind;
@@ -415,8 +414,8 @@
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement. ' +
         '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
     },
-    how: 'Green requires at least one mapped axiom in the Lean proof and a checked chain back to the axioms or setting on every branch. ' +
-      'Even a single cited input rules out green. A zero means there are no required inputs in the visible columns. Blue rows still lack a full axiom derivation. ' +
+    how: 'Green means a Lean proof uses a mapped axiom and every link is checked. Independently proved lemmas are allowed. ' +
+      'An assumed, cited or open input on any branch rules out green. A zero means there are no required inputs in the visible columns. ' +
       'Select a column heading to open it on the map. Solid cells are required on every route. ' +
       'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. ' +
       'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +
