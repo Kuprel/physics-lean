@@ -1,6 +1,9 @@
-import FromAxioms.ActionScale
-import FromAxioms.ChiralRegulator
-import FromAxioms.VertexRules
+import FromAxioms.NeutralSpectrum
+import FromAxioms.GaugeCurvature
+import FromAxioms.EinsteinFrame
+import FromAxioms.LeadingOperators
+import FromAxioms.DiracVariation
+import FromAxioms.HeavySector
 
 /-!
 # Proof-term checks for the thirteen citation arrows
@@ -8,56 +11,67 @@ import FromAxioms.VertexRules
 Run from the Lean directory.
 
 ```sh
-lake build FromAxioms.ActionScale FromAxioms.ChiralRegulator FromAxioms.VertexRules
+lake build FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.EinsteinFrame \
+  FromAxioms.LeadingOperators FromAxioms.DiracVariation FromAxioms.HeavySector
 lake env lean CheckCitedLinks.lean
 ```
 
-The link labels follow the current IDs in `map/ID-changes.md`.
+Rows follow the unproven links on Status, using the renamed IDs.
 Each row names an upstream theorem and a downstream theorem. Search only
 compiled bodies, including private helpers, and require a nonempty path.
-Check the logical axioms used by each downstream theorem as well.
+Audit the logical axioms used by each endpoint and by the other
+theorems in the modules proving these links. This includes the
+Einstein-frame calculation of the scalar-curvature coupling.
 
-The endpoints below are specific results for the named subjects. Passing
-this check does not promote the three citation boxes or assert that the
-given spectral models and action terms exhaust their physical scope.
+The checks apply to the statements in the imported modules. In particular
+the anomaly calculation uses a regulated spectrum, the exchange argument
+uses positive two-point spectral data and the action analysis specifies
+the field content, derivative order and allowed contractions.
 -/
 open Lean Elab Command FromAxioms
 
 run_cmd do
   let checks : Array (String × Name × Name) := #[
-    ("free-spin-statistics>general-spin-statistics",
-      ``SpinStatistics.causality_forces_statistics_and_antimatter, ``LocalSpin.statistics),
     ("charge-conservation>gauge-anomaly-cancellation",
-      ``HigherSpin.spin_one_charge_conservation, ``ChiralRegulator.sums),
+      ``HigherSpin.spin_one_charge_conservation, ``RegulatedWard.test_iff),
     ("charge-lie-algebra>gauge-anomaly-cancellation",
-      ``Links.definite_charge_commutator, ``WardTraces.selection),
+      ``Links.definite_charge_commutator, ``NeutralSpectrum.full),
     ("universal-gravitational-coupling>gauge-anomaly-cancellation",
-      ``HigherSpin.spin_two_equivalence_principle, ``ChiralRegulator.sums),
+      ``HigherSpin.spin_two_equivalence_principle, ``UniversalWard.four_iff),
     ("gauge-anomaly-cancellation>charge-quantization-from-anomalies",
-      ``ChiralRegulator.sums, ``ChiralRegulator.neutral_matter),
+      ``UniversalWard.four_iff, ``ChargeTests.quantization),
+    ("free-spin-statistics>general-spin-statistics",
+      ``SpinStatistics.spacelike_can_be_reversed, ``SmearedSpin.covariant_exchange),
     ("charge-quantization-from-anomalies>leading-gravity-matter-action",
-      ``Charges.charges_forced, ``VertexRules.nondifferentiated),
+      ``Charges.charges_forced, ``MatterVertices.from_tests),
     ("charge-lie-algebra>leading-gravity-matter-action",
-      ``Forces.charges_form_lie_algebra, ``CoupledAction.gauge_contraction),
+      ``Forces.charges_form_lie_algebra, ``GaugeCurvature.quartic),
     ("curved-spacetime-maxwell>leading-gravity-matter-action",
-      ``Maxwell.charge_conservation, ``CoupledAction.current_conserved),
+      ``Maxwell.charge_conservation, ``MetricGaugeTerm.equations),
     ("einstein-equation-from-action>leading-gravity-matter-action",
-      ``PalatiniVariation.equation, ``CoupledAction.coupled_iff),
+      ``PalatiniVariation.equation, ``GravityDensity.coupled),
     ("general-spin-statistics>leading-gravity-matter-action",
-      ``LocalSpin.statistics, ``VertexRules.nondifferentiated),
+      ``SmearedSpin.covariant_exchange, ``ExchangeVertices.parity),
     ("positive-energy-classification>leading-gravity-matter-action",
-      ``AllParticles.all_particles, ``VertexRules.nondifferentiated),
+      ``AllParticles.all_particles, ``LeadingOperators.nondifferentiated),
     ("quantum-electrodynamics>leading-gravity-matter-action",
-      ``QEDGauge.maxwell_dirac_gauge, ``CoupledAction.dirac_gauge),
+      ``QEDGauge.maxwell_dirac_gauge, ``DiracVariation.gauge),
     ("leading-gravity-matter-action>collider-gravity-bound",
-      ``CoupledAction.combine, ``ActionScale.collider_bound)]
+      ``CoupledAction.combine, ``HeavySector.collider)]
   let env ← getEnv
-  for (label, source, target) in checks do
-    for n in [source,target] do
-      unless (env.find? n).any (·.isTheorem) do throwError "Expected a theorem at {n}"
+  let audit := fun (target : Name) => do
+    unless (env.find? target).any (·.isTheorem) do throwError "Expected a theorem at {target}"
     for a in ← collectAxioms target do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "Unexpected axiom {a} in {target}"
+  let mut subjects : NameSet := {}
+  for t in [``ChiralAlgebra.from_absorption, ``EinsteinFrame.leading] do
+    subjects := subjects.insert t.getPrefix
+    audit t
+  for (label, source, target) in checks do
+    subjects := subjects.insert target.getPrefix
+    audit source
+    audit target
     let mut seen : NameSet := {}
     let mut todo := #[(target,[target])]
     let mut i := 0
@@ -79,3 +93,9 @@ run_cmd do
         unless seen.contains dep do todo := todo.push (dep,dep :: path)
     unless found do throwError "No compiled dependency from {target} to {source} for {label}"
   IO.println s!"Verified {checks.size} theorem dependencies"
+  let mut count := 0
+  for (n, info) in env.constants do
+    if info.isTheorem && subjects.contains (privateToUserName n).getPrefix then
+      audit n
+      count := count + 1
+  IO.println s!"Verified logical axioms of {count} theorems including private helpers"
