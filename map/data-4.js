@@ -322,14 +322,14 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Theorems proved in the latest pass. The map draws these boxes and names in green.
    Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
 window.MAP_RECENT = [
-  { id: 'quantum-model', name: 'quantum_model_meets_hypotheses', say: 'Ordinary qubits satisfy the count, agreement and rotation requirements together.' },
-  { id: 'quantum-model', name: 'pairStates_eq', say: 'The table gives exactly the two-qubit density matrices in Pauli coordinates.' },
-  { id: 'pole-turns', name: 'transitive_iff', say: 'In three dimensions a transitive rotation group contains every rotation.' },
-  { id: 'pole-turns', name: 'exceptional_turns', say: 'The exceptional three-form allows all the required SU(3) turns.' },
-  { id: 'link-needs-three', name: 'pairTriple_product', say: 'Independent preparations give the outer product of the two local vectors.' },
-  { id: 'link-needs-three', name: 'sharedIsBit_of_properFace', say: 'The specified face where both answers agree becomes a copy of the bit.' },
-  { id: 'three', name: 'model_meets_pair_hypotheses', say: 'The count and the dimension argument now use the same preparations.' },
-  { id: 'qubit', name: 'odds_pairTriple', say: 'Every pair of local tests keeps its original joint probability.' },
-  { id: 'qubit', name: 'bit_is_the_bloch_ball_of_model', say: 'The dimension match follows from the model and the cited sphere classification.' },
-  { id: 'two-qubits', name: 'pair_step_inputs_of_model', say: 'The actual group of pair changes includes every pair of rotations.' }
+  { id: 'given-products', name: 'products_of_separate_labs', say: 'Separate controls and valid conditioning give product states under the stated closure and compactness conditions.' },
+  { id: 'count', name: 'count_of_labs', say: 'With local tomography and the separate lab conditions, the number of parameters multiplies.' },
+  { id: 'two-qubits', name: 'pair_is_two_qubits_of_model', say: 'The counted model gives the two-qubit states up to a possible mirror under explicit operational conditions.' },
+  { id: 'two-qubits', name: 'swapAndCnot_of_extension', say: 'Extending changes of two faces gives the classical swap and controlled flip.' },
+  { id: 'two-qubits', name: 'symmetry_fixes_zero', say: 'Every reversible change fixes the center of the pair.' },
+  { id: 'quantum-model', name: 'quantum_pair_inputs', say: 'Unitary changes extend from the required faces and reach every pure state.' },
+  { id: 'three', name: 'three_of_blocks', say: 'The count reduces the rotation test to dimensions 7, 15, 31 and up.' },
+  { id: 'pole-turns', name: 'full_of_axial', say: 'One axial turn and transitivity force all rotations in odd dimension.' },
+  { id: 'pole-turns', name: 'exceptional_example', say: 'The exceptional group moves any point of the six-sphere to any other.' },
+  { id: 'pole-turns', name: 'stabilizer_at_pole', say: 'The rotations fixing a pole in the exceptional group form exactly SU(3).' }
 ];

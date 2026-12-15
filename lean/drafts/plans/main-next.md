@@ -1,6 +1,6 @@
 # Plan main-next: after the pair step (bridge, dynamics, any number of levels)
 
-**B1 through B4 are installed. D1 is next.** The sketches below record
+**B1 through B4 and D1 are installed. W1 is next.** The sketches below record
 the design. See [PairTables](../../FromAxioms/PairTables.lean) for the
 weighted equivalence, [QubitFromModel](../../FromAxioms/QubitFromModel.lean)
 for the hypotheses and [QuantumSystems](../../FromAxioms/QuantumSystems.lean)
@@ -81,8 +81,8 @@ consequences: `n` is defined from `finrank V` and `K := StateCount.K F`.
   `F 4` for every pair of affine effects of the bit (A2 and A5).
 * `PairAction` supplies a group acting linearly and reversibly on weighted
   preparations of `F 4`, preserving its cone and total weight. B2 proves convexity and
-  the affine restriction. D1 needs compactness and interior relative to
-  weight one (`PairTables.RegularBase`) for averaging. Deriving the action itself from operational
+  the affine restriction. D1 averages on the compact closure of the
+  normalized states and proves interior from the available product states. Deriving the action itself from operational
   transformations remains a separate obligation.
 * `LocalChanges` requires, for each g and h, one element of that group whose
   action on **all** tables is the tensor product of their weighted lifts.
@@ -157,9 +157,9 @@ weaker `Spread.PoleTurnsSpreadAt` for even n at least four.
 `pair_step_inputs_of_model` supplies the pair hypotheses including both
 pole products and every pair of local rotations. Once the dimension is
 three, `SphereThree.rotationsThree_subset` proves that all rotations are
-available without a classification. D1 must still supply the invariant
-form, the fixed center, the classical permutations and transitivity on
-extreme states. Keep both alternatives in `PairStates.pair_is_two_qubits`.
+available without a classification. D1 supplies the invariant form, fixed center and classical
+permutations under the face extension condition. Reachability of all
+extreme states from 00 remains an explicit assumption. Keep both alternatives in `PairStates.pair_is_two_qubits`.
 
 ### B4. `lean/FromAxioms/QuantumSystems.lean` (installed)
 
@@ -201,7 +201,37 @@ it rather than cite it. With linearity, Bargmann's projective-geometry argument 
 phase cocycle on one fixed basis. That proof is shorter than the published ones. No named
 hypothesis is needed for Wigner.
 
-### D1. `lean/FromAxioms/SwapCnot.lean`: MM Lemma 7 from A3, and linearity (about 8 h)
+### D1. Installed pair result
+
+[PairCenter](../../FromAxioms/PairCenter.lean) proves nonempty interior
+and compactness of the closure. Local rotations force the fixed point to
+be zero. Averaging the conjugated representation on Euclidean space gives
+the invariant form. The proof keeps the model action on its original states.
+
+[SwapCnot](../../FromAxioms/SwapCnot.lean) derives the four-outcome
+version of Lemma 7. The face extension hypothesis is needed only on the
+two faces with allowed outcomes {01,10} and {10,11}. On each, a reversible
+change preserving the face must agree with a change mapping the larger
+face excluding 00 into itself. The sum of the four products is zero.
+This forces unit probability of 00 on the image of 00. Nonnegative
+weights give uniqueness directly by steering, and linearity fixes the
+fourth product.
+
+[PairFromModel](../../FromAxioms/PairFromModel.lean) assembles the model
+theorem under this extension rule and reachability from 00. It retains both
+charts. [QuantumChanges](../../FromAxioms/QuantumChanges.lean) checks these
+conditions for the actual B4 group by extending an invariant unitary block
+by the identity. [CountedTurns](../../FromAxioms/CountedTurns.lean) supplies
+an alternative conditional theorem using only the block test in dimensions
+left by the count.
+
+D3 still needs the restriction clause. State separately that a change
+preserving the face with first bit 0 restricts there to a permitted change
+of the other bit. The D1 extension proof does not establish that clause.
+
+#### Original D1 design sketch for the later restriction clause
+
+The signatures below are historical. Use the installed names above.
 
 Imports `FromAxioms.Turns`, `FromAxioms.TwoBits`, `FromAxioms.AffineBit`, `FromAxioms.Averaging`,
 and the merged `PairLength` (for `SwapAndCnot`).
@@ -395,7 +425,7 @@ unitary conjugation to reduce every antiunitary to the transpose.
 
 * TODO "Quantum theory and dynamics": tick **Dynamics** (name `PairGroup.pair_group_eq`).
   Its question about justifying `σz ⊗ σz` is answered by `zz_mem`. Add a line that
-  `SwapAndCnot` is now proved (`SwapCnot.swapAndCnot_of_subspaceChanges`).
+  `SwapAndCnot` is now proved (`SwapCnot.swapAndCnot_of_extension`).
 * New boxes in data-1.js, Step 4:
   * `swap-cnot` (k 'pr'): "A3 gives a classical swap and CNOT", src `masanes2011#Lemma 7`,
     d ['link-needs-three', 'A3', 'A4'], lean `SwapCnot:*`.

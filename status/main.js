@@ -1,4 +1,4 @@
-/* Builds the status page: the tiles, then each registered chart with its table view.
+/* Builds each registered chart and its table view.
    ?theme=dark|light sets the theme; ?only=id renders one chart (for screenshots). */
 (function () {
   'use strict';
@@ -13,26 +13,6 @@
     const ctx = { model, status, sources: window.MAP_SOURCES || {}, kit: K };
     window.STATUS_CTX = ctx;
 
-    const last = status.history[status.history.length - 1] || {};
-    const lean = window.MAP_LEAN && window.MAP_LEAN.theorems != null ? window.MAP_LEAN : last;
-    if (status.generated) document.getElementById('stamp').textContent =
-      'Counted from the map and the Lean library on ' + K.fmtDay(status.generated) + '.';
-    const c = model.counts, bk = c.byKind;
-    const tiles = [
-      [c.results, 'of ' + c.boxes, 'boxes are results checked by machine'],
-      [c.whole, '', 'results have a route above them with nothing assumed, cited or open (filled boxes on the map)'],
-      [c.strict, '', 'results also have such a route with a Lean proof on every arrow'],
-      [bk.proof || 0, 'of ' + c.arrows, 'arrows have a Lean proof; ' + (bk.premise || 0) + ' more are stated premises'],
-      /* The Lean totals come from formal.js when it is loaded, so this tile and the map's note show one number. */
-      [lean.theorems != null ? lean.theorems.toLocaleString() : '?', '', 'Lean theorems in ' + (lean.files || '?') + ' files'],
-      [last.todoOpen != null ? last.todoOpen : '?', 'open', 'items left on the list of things to prove' +
-        (last.todoDone != null ? '; ' + last.todoDone + ' done' : '')]
-    ];
-    const tileRoot = document.getElementById('tiles');
-    tiles.forEach(([v, small, label]) => tileRoot.append(K.el('div', { class: 'tile' }, [
-      K.el('div', { class: 'v', html: K.esc(v) + (small ? ` <small>${K.esc(small)}</small>` : '') }),
-      K.el('div', { class: 'l', text: label })])));
-
     const only = params.get('only');
     const list = P.sections.slice().sort((a, b) => a.order - b.order).filter(s => !only || s.id === only);
     const toc = document.getElementById('toc'), main = document.getElementById('main');
@@ -46,12 +26,12 @@
       /* the charts above the one a reader jumps to are drawn first, so nothing above it moves */
       link.addEventListener('click', () => drawUpTo(k));
       toc.append(link);
-      jump.add(new Option((k + 1) + '. ' + link.textContent, s.id));
+      jump.add(new Option(link.textContent, s.id));
       const chart = K.el('div', { class: 'chart' });
       const tableWrap = K.el('div', { class: 'tablewrap', hidden: '' });
       const toggle = K.el('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: 'Table', hidden: '' });
       const sec = K.el('section', { class: 'viz', id: s.id, 'aria-labelledby': s.id + '-h' }, [
-        K.el('header', {}, [K.el('div', {}, [K.el('div', { class: 'chapter', text: (k + 1) + ' / ' + list.length + '   ' + link.textContent }),
+        K.el('header', {}, [K.el('div', {}, [K.el('div', { class: 'chapter', text: link.textContent }),
           K.el('h2', { id: s.id + '-h' })]),
           K.el('div', { class: 'controls' }, [toggle])]),
         K.el('p', { class: 'lede' }),

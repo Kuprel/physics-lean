@@ -33,6 +33,9 @@ import FromAxioms.TwoBits
 import FromAxioms.Turns
 import FromAxioms.SphereThree
 import FromAxioms.G2Form
+import FromAxioms.SphereGroups
+import FromAxioms.Exceptional
+import FromAxioms.SphereCases
 import FromAxioms.Spread
 import FromAxioms.BitChart
 import FromAxioms.SharedBall
@@ -46,9 +49,15 @@ import FromAxioms.PairPauli
 import FromAxioms.PairLocal
 import FromAxioms.PairLength
 import FromAxioms.PairStates
+import FromAxioms.PairCenter
+import FromAxioms.SwapCnot
+import FromAxioms.PairFromModel
+import FromAxioms.QuantumChanges
+import FromAxioms.CountedTurns
 import FromAxioms.Universal
 import FromAxioms.QuantumCone
 import FromAxioms.Products
+import FromAxioms.Apart
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -116,10 +125,15 @@ Each file follows one step of the page.
 | 3 | `StateCount` | the span of weighted preparations, and the counting laws |
 | 3 | `QuantumCone` | quantum theory meets every input of the count, with `r = 2` |
 | 3 | `Products` | independent preparations from a pure marginal and local changes |
+| 3 | `Apart` | product preparations from separate controls and valid conditioning |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
 | 3 | `SphereThree` | transitive rotations in three dimensions give all of SO(3) |
 | 3 | `G2Form` | special unitary pole turns from the exceptional three-form |
+| 3 | `SphereGroups` | one axial symmetry forces the full rotation group in odd dimension |
+| 3 | `Exceptional` | transitivity of the exceptional group and its exact pole group |
+| 3 | `SphereCases` | reduction to the case without an axial symmetry |
+| 3, 5 | `CountedTurns` | a sufficient rotation subgroup in the dimensions left by counting |
 | 3 | `Spread` | the weaker dimension bound on spaces of correlation tables |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
@@ -137,6 +151,10 @@ Each file follows one step of the page.
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
 | 5 | `PairPauli`, `PairLocal` | Pauli coordinates of a pair, local unitaries, pure states |
 | 5 | `PairLength`, `PairStates` | two bits are two qubits: density matrices, the trace rule |
+| 5 | `PairCenter` | the fixed center and invariant inner product of a pair |
+| 5 | `SwapCnot` | classical swap and controlled negation from face extension |
+| 5 | `PairFromModel` | two-qubit states up to a mirror in the counted model |
+| 5 | `QuantumChanges` | face extension and pure-state reachability for the quantum model |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |

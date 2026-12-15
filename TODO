@@ -1,7 +1,7 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  D1. Derive the remaining pair hypotheses in the model of B3.
-      Start with the fixed center and the invariant inner product.
+NEXT  W1. Prove that an affine automorphism of density matrices preserves
+      overlaps, including the mirror choice for a pair.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -34,6 +34,19 @@ DONE  B4. QuantumReadings.lean proves that the measured probabilities
   every table, including entangled ones. pairStates_eq recovers exactly
   the two-qubit density matrices. This example uses no classification.
 
+DONE  D1. PairFromModel.pair_is_two_qubits_of_model applies the pair
+  theorem to the B3 image group with the possible mirror explicit.
+  PairCenter derives interior from independent preparations and compactness
+  of the closure from nonnegative odds. Averaging there gives the fixed
+  center and invariant inner product. The original state set need not be
+  assumed closed. quantum_regular proves RegularBase for ordinary qubits.
+  SwapCnot.sure00_unique uses only nonnegative product weights.
+  swapAndCnot_of_extension proves the classical permutations of Lemma 7
+  using the extension of changes on two specified faces. Extends and
+  PairFromModel.Reaches are explicit readings of A3 and A4 for the pair.
+  QuantumChanges.quantum_pair_inputs checks both on the B4 action.
+  CountedTurns.pair_of_blocks gives an alternative to the spread input.
+
 The published target for quantum-theory is
 Masanes and Müller, section IV I (https://arxiv.org/pdf/1004.1483#page=11).
 obeys-axioms starts with quantum theory and checks the converse.
@@ -44,14 +57,6 @@ the second bit explicit. Nonnegative product odds alone are insufficient.
 The swap operator divided by two gives nonnegative odds on product effects
 but has eigenvalue −1/2 on the singlet.
 
-OPEN  D1. Pair hypotheses. Derive PairLength.SwapAndCnot (Lemma 7)
-  and the fixed maximally mixed state (hfix). PairTables supplies haff.
-  Supply PairTables.RegularBase for averaging. Prove compactness and
-  nonempty interior of the normalized pair states, including the
-  quantum example. PairTables.pairStates_convex gives convexity.
-  Obtain the invariant form from Averaging.exists_invariant_inner for
-  the compact pair group. Use pair_step_inputs_of_model for hlocG.
-  Supply all hypotheses of PairStates.pair_is_two_qubits in the B3 model.
 OPEN  W1 and W2. Symmetries. For either chart, prove that affine
   automorphisms preserve overlaps. Prove the unitary or antiunitary
   alternatives of Wigner's theorem. PairStates.pair_keeps_trace already
@@ -406,8 +411,18 @@ DONE  Products.tomography_without_products checks that A2 alone
   products_of_pure_marginal derives all products from one pair with a
   pure marginal, valid conditioning, local changes and mixtures of the
   marginal orbits that generate both cones.
-OPEN  Derive those operational inputs from the original assumptions
-  or justify independent preparation as part of the definition of a pair.
+DONE  Apart.products_of_separate_labs derives all products from separate
+  control of the local preparations, no signalling, valid conditioning,
+  separating tests, positive weights, a compact right base and a closed
+  joint cone. products_iff_marginals proves the exact equivalence with
+  simultaneous availability of arbitrary marginals under the regularity
+  and conditioning hypotheses. count_of_labs, dimension_choices_of_labs
+  and quaternion_excluded use this implication. classical_setup works at
+  every positive pair of sizes. locked_marginals and locked_without_products
+  allow every local distribution separately but forbid the outcome 01.
+OPEN  given-labs. Justify the operational and topological inputs of
+  Apart.Setup for general systems. The locked example refutes A2 alone.
+  It does not settle logical independence from all five axioms.
 
 given-action
   A reciprocal spin-2 operator is an extra input. See Forces and geometry.
@@ -493,11 +508,18 @@ DONE  Turns M1 and the pole-turn part of M2. Spread.lean proves the
   weaker bound on correlation tables. SphereThree.transitive_iff proves
   the full three-dimensional case directly. G2Form.lean checks the SU(3)
   turns of the seven-dimensional three-form in any orthogonal frame.
-OPEN  Turns (lean/drafts/plans/turns.md). Prove HigherSphereClassification
-  for odd dimensions from five up, or prove the guarded PoleTurnsSpreadAt
-  directly. The first route gives TurnsFromTransitivity by
-  turnsFromTransitivity_of_classification. The second suffices for
-  Coordinates.three_of_spread and pair_step_inputs_of_model.
+DONE  SphereGroups.full_iff gives the full rotation group exactly when
+  the axial turn is present. Exceptional.exceptional_example proves the
+  three-form stabilizer really is a proper closed connected transitive
+  subgroup. stabilizer_at_pole identifies its pole group as SU(3).
+  SphereCases.classification_iff reduces the classification to NonaxialCases.
+  CountedTurns.three_of_blocks needs only BlockInput on the counted
+  dimensions 7, 15, 31 and up. exceptional_blocks checks the example.
+OPEN  Turns (lean/drafts/plans/turns.md). Prove NonaxialCases, or prove
+  BlockInput for the count. NonaxialCases would give HigherSphereClassification
+  for odd dimensions from five up. Without an axial turn, show d = 7,
+  three-form preservation in some orthogonal frame and inclusion of its
+  SU(3) pole group. The guarded PoleTurnsSpreadAt also suffices for D1.
 
 Four more reviewed plans cover higher derivatives (lean/drafts/plans/two-derivatives.md),
 horizon fields (lean/drafts/plans/horizon-fields.md),

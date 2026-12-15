@@ -8,6 +8,16 @@ case directly. [G2Form](../../FromAxioms/G2Form.lean) proves the special
 unitary inclusion and handles the choice of frame. Its final theorem
 derives `TurnsFromTransitivity` from the remaining hypothesis.
 [Spread](../../FromAxioms/Spread.lean) contains the installed M1 result.
+[SphereGroups](../../FromAxioms/SphereGroups.lean) proves that a single
+axial turn forces all rotations. [Exceptional](../../FromAxioms/Exceptional.lean)
+proves transitivity and identifies the exact pole group.
+[SphereCases](../../FromAxioms/SphereCases.lean) gives an equivalence
+with the remaining nonaxial cases. For the main sequence,
+[CountedTurns](../../FromAxioms/CountedTurns.lean) only needs a subgroup
+acting by repeated rotations of size m with m² greater than the ball
+dimension, for nonaxial groups in dimensions 7, 15, 31 and up. This is
+verified for the exceptional example and remains open in general.
+
 The original analysis and estimates below describe the earlier library.
 
 ## 1. What the library uses, and the answer to the scope question
