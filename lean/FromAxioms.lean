@@ -205,6 +205,10 @@ import FromAxioms.TomitaGraph
 import FromAxioms.StripTransforms
 import FromAxioms.ImaginaryTime
 import FromAxioms.ModularFlow
+import FromAxioms.StripIntegral
+import FromAxioms.WedgeWave
+import FromAxioms.WedgeTest
+import FromAxioms.WedgeDecay
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -646,6 +650,7 @@ Each file follows one step of the page.
 | 8 | `ThermalPacket`, `PacketLadder`, `KMSCount` | normalized continuum packets, adjoints on the polynomial domain and the accelerated vacuum count |
 | 8 | `ModularStrip`, `ModularGraph`, `TomitaGraph` | analytic strip estimates, KMS limits on the closed adjoint graph and the positive modular operator |
 | 8 | `StripTransforms`, `ImaginaryTime`, `ModularFlow` | identify the full graph of the vacuum modular operator with the analytic generator via midpoint reflection and the resolvent |
+| 8 | `StripIntegral`, `WedgeWave`, `WedgeTest`, `WedgeDecay` | complex boosts of wedge-localized scalar waves and uniform spectral estimates from null derivatives |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
