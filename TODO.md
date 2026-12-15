@@ -85,11 +85,15 @@ main sequence, in this order: most checked results resting on them first. Each
 line names the box, the proof to formalize and where its item is below. If a
 shorter or more elementary proof turns up, use it instead and say how it differs.
 
-1. Done: `given-turns` (61 results) is now the cited classification of
-   compact groups transitive on a sphere, used through `Turns`.
-2. `given-linear` is proved under the frame and clock assumptions below.
-   See [the frame proofs](#dynamics-frames-and-particles).
-   The complete three-dimensional boost law remains open.
+1. `given-turns` (64 results). Not proved: the map cites the classification
+   of compact groups that move every point of a sphere to every other
+   (Montgomery and Samelson 1943, Borel 1949), and `Turns` takes it as the
+   hypothesis `TurnsFromTransitivity`. Proving it, or the weaker statement
+   the uses need, is the item in From the state set to the qubit.
+2. `given-linear` (45), in part. Still assumed on the map. `SignalFrames`
+   proves affine frame changes in one space dimension under named frame and
+   clock assumptions; the route by Zeeman's theorem, which needs neither, is
+   in progress (Work in progress and plans).
 3. `given-vertex` (28). Perturbation theory on the free fields, from the Dyson
    series. Item in Relativity and particles.
 4. `given-two-derivatives` (23), in part. The exact form is false, since the
