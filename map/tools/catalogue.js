@@ -20,13 +20,15 @@ function questionLabel({ parent, text, line }) {
   }
   // A plain TODO entry works on its own, even without a custom title.
   const key = createHash('sha256').update(text).digest('hex').slice(0, 10);
-  return { id: 'rq-' + parent + '-' + key, title: text.split(/(?<=[.?!])\s/, 1)[0] };
+  return { id: parent + '-' + key, title: text.split(/(?<=[.?!])\s/, 1)[0] };
 }
 
 /* A MapID can have tasks in all three sections. Priority belongs to the task
    and does not change the dependencies or proof status of the map box. */
 const sections = ['Critical Path', 'Other Solved', 'Unsolved'];
 const headings = sections.map(s => s.toUpperCase());
+// Question links share the same hash as the map, its views and older bookmarks.
+const reserved = new Set(['map', 'overview', 'list', 'research', 'proofs', 'theorems', 'given-labs']);
 function readTasks(text, nodes) {
   const known = new Set(nodes.map(n => n.id)), ids = new Set();
   const lines = text.split(/\r?\n/), tasks = [];
@@ -54,7 +56,8 @@ function readTasks(text, nodes) {
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
     if (section === 'Unsolved') {
       Object.assign(task, questionLabel(task));
-      if (ids.has(task.id) || known.has(task.id)) throw Error('Duplicate research ID ' + task.id);
+      if (ids.has(task.id) || known.has(task.id) || reserved.has(task.id))
+        throw Error('Duplicate research ID ' + task.id);
       ids.add(task.id);
     }
     tasks.push(task);

@@ -34,7 +34,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const t = totals.get(id);
     if (!t) return '';
     return '<div class="task-links">' +
-      (t.questions ? `<a class="rq-link" href="#research/${id}">${plural(t.questions, 'research question')} ↗</a>` : '') +
+      (t.questions ? `<a class="question-link" href="#research/${id}">${plural(t.questions, 'research question')} ↗</a>` : '') +
       (t.proofs ? `<a href="#proofs/${id}">${plural(t.proofs, 'proof task')} ↗</a>` : '') + '</div>';
   };
 
@@ -44,7 +44,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const name = esc(label || n.l.replaceAll('|', ' '));
     const title = esc(`${n.t} · ${kinds[n.status]}`);
     return `<div class="landmark ${n.status}"><a class="claim" href="#${id}" title="${title}" aria-label="${title}">${name}</a>` +
-      (count ? `<a class="rq-count" href="#research/${id}" aria-label="${plural(count, 'research question')} for ${name}" title="${plural(count, 'research question')}">?${count > 1 ? ' ' + count : ''}</a>` : '') + '</div>';
+      (count ? `<a class="question-count" href="#research/${id}" aria-label="${plural(count, 'research question')} for ${name}" title="${plural(count, 'research question')}">?${count > 1 ? ' ' + count : ''}</a>` : '') + '</div>';
   }
   function overview() {
     if (atlas.childElementCount) return;

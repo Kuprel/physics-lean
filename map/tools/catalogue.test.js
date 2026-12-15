@@ -16,7 +16,7 @@ test('a MapID may appear in all three sections with different tasks', () => {
   assert.deepEqual(tasks.map(t => t.section), ['Critical Path', 'Other Solved', 'Unsolved', 'Unsolved']);
   assert.equal(tasks[0].id, undefined);
   assert.equal(tasks[1].id, undefined);
-  assert.match(tasks[2].id, /^rq-/);
+  assert.match(tasks[2].id, /^H-[a-f0-9]{10}$/);
   assert.notEqual(tasks[2].id, tasks[3].id);
   assert.equal(tasks[2].title, 'First question continued.');
   assert.equal(tasks[2].text, 'First question continued. Further details.');
@@ -33,9 +33,15 @@ test('custom links follow the question when two entries under one MapID change o
   const parse = entries => readTasks('CRITICAL PATH\nOTHER SOLVED\nUNSOLVED\nSOME TOPIC\n' +
     entries.map(s => 'bell\n  ' + s).join('\n\n'), [{ id: 'bell' }]).map(t => t.id);
   const first = 'Find the critical visibility.', second = 'Can enough copies reveal nonlocality?';
-  assert.deepEqual(parse([first, second]), ['rq-projective-visibility', 'rq-many-copy-nonlocality']);
-  assert.deepEqual(parse([second, first]), ['rq-many-copy-nonlocality', 'rq-projective-visibility']);
-  assert.deepEqual(parse([second]), ['rq-many-copy-nonlocality']);
+  assert.deepEqual(parse([first, second]), ['projective-visibility', 'many-copy-nonlocality']);
+  assert.deepEqual(parse([second, first]), ['many-copy-nonlocality', 'projective-visibility']);
+  assert.deepEqual(parse([second]), ['many-copy-nonlocality']);
+});
+
+test('a question link cannot shadow a MapID', () => {
+  const text = 'CRITICAL PATH\nOTHER SOLVED\nUNSOLVED\nSOME TOPIC\nbell\n  Find the critical visibility.';
+  assert.throws(() => readTasks(text, [{ id: 'bell' }, { id: 'projective-visibility' }]),
+    /Duplicate research ID projective-visibility/);
 });
 
 test('theorem search keeps nearest ties across statements, definitions and proofs', () => {

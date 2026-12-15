@@ -1469,7 +1469,16 @@ ${find}
   /* ---------- start ---------- */
   function fromHash(animate) {
     const [hash, target] = location.hash.slice(1).split('/');
-    const id = hash === 'given-labs' ? 'setting' : hash;
+    let id = hash === 'given-labs' ? 'setting' : hash;
+    // Old question bookmarks included a type tag. Resolve only known questions.
+    const [tag, ...parts] = id.split('-');
+    if (tag === 'rq' && !Object.hasOwn(byId, id)) {
+      const name = parts.join('-');
+      if (catalogue.questions.some(t => t.id === name)) {
+        id = name;
+        history.replaceState(history.state, '', '#' + name);
+      }
+    }
     const boxId = Object.hasOwn(byId, id);
     const question = catalogue.questions.some(t => t.id === id);
     const viewName = boxId ? 'map' : question ? 'research' :
