@@ -96,6 +96,7 @@ import FromAxioms.QEDCoulomb
 import FromAxioms.QEDMagnetic
 import FromAxioms.QuantumField
 import FromAxioms.Schrodinger3
+import FromAxioms.WavePackets
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
@@ -262,6 +263,7 @@ Each file follows one step of the page.
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
 | 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
+| 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
