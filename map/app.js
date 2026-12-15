@@ -1451,7 +1451,7 @@ ${find}
     const boxId = Object.hasOwn(byId, id);
     const question = catalogue.questions.some(t => t.id === id);
     const viewName = boxId ? 'map' : question ? 'research' :
-      ['map', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'overview';
+      ['overview', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'map';
     const wasHidden = main.hidden;
     setView(viewName, question ? id : target);
     if (viewName !== 'map') return;

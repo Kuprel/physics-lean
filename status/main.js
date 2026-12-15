@@ -71,7 +71,8 @@
       jump.selectedIndex = index + 1;
     }
     function checkWidth(v) {
-      const wide = !v.chart.hidden && v.chart.scrollWidth > v.chart.clientWidth + 1;
+      const area = v.chart.querySelector('.ledger-frame') || v.chart;
+      const wide = !v.chart.hidden && area.scrollWidth > area.clientWidth + 1;
       v.sec.querySelector('.scroll-note').hidden = !wide || !['ledger', 'axioms'].includes(v.s.id);
     }
     /* The table view is built when it is first shown, and again after the chart is redrawn. */
@@ -81,7 +82,8 @@
       if (v.out && v.out.columns) v.tableWrap.append(K.table(v.out.columns, v.out.rows));
       v.tableFor = v.out;
     }
-    const cfg = (v) => Object.assign({ width: v.chart.clientWidth || v.lede.clientWidth || 900, controls: v.controls }, ctx);
+    const cfg = (v) => Object.assign({ width: v.chart.clientWidth || v.sec.querySelector('header').clientWidth || 900,
+      controls: v.controls, redraw: () => drawOne(v) }, ctx);
     function heads() {
       views.forEach(v => {
         try {

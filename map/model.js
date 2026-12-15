@@ -61,8 +61,10 @@
     const L = opts.layout.compute(nodes);
     const edges = L.edges.map(e => {
       const ev = links[e.from + '>' + e.to] || { kind: 'unknown' };
-      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind: ev.kind === 'premise' && !ev.path ? 'unmatched' : ev.kind,
-        path: ev.path || null };
+      const hasPath = Array.isArray(ev.path) && ev.path.length >= 2;
+      const kind = ev.kind === 'premise' && !hasPath ? 'unmatched' :
+        ev.kind === 'proof' && !hasPath ? 'missing' : ev.kind;
+      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null };
     });
     const up = {}, down = {};
     edges.forEach(e => { (up[e.to] = up[e.to] || []).push(e); (down[e.from] = down[e.from] || []).push(e); });
@@ -107,6 +109,15 @@
       }
       edgeDebts[e.key] = ks;
     });
+    // Open and cited links get columns too. Keep them separate from the
+    // debts above so the map still counts the underlying input only once.
+    const unproven = edges.filter(e => e.kind !== 'proof' && e.kind !== 'premise');
+    const extraLinks = new Map();
+    for (const e of unproven) {
+      const key = 'arrow:' + e.key;
+      if (!debtIndex[key]) extraLinks.set(e.key, { key, type: 'arrow', sub: e.kind, edge: e,
+        label: byId[e.from].t + ' → ' + byId[e.to].t });
+    }
     const alt = id => !!(byId[id] && byId[id].alternatives);
     /* The debts every way of reaching a box rests on. Each arrow in is one route: an ordinary box
        needs all of its routes, so their debts add up; a box with alternatives needs only one, so
@@ -115,7 +126,11 @@
     function needed(id) {
       if (needMemo[id]) return needMemo[id];
       needMemo[id] = new Set();
-      const routes = (up[id] || []).map(e => new Set([...needed(e.from), ...edgeDebts[e.key]]));
+      const routes = (up[id] || []).map(e => {
+        const route = new Set([...needed(e.from), ...edgeDebts[e.key]]);
+        if (extraLinks.has(e.key)) route.add(extraLinks.get(e.key).key);
+        return route;
+      });
       let s;
       if (alt(id) && routes.length) s = routes.reduce((a, b) => new Set([...a].filter(k => b.has(k))));
       else { s = new Set(); routes.forEach(r => r.forEach(k => s.add(k))); }
@@ -188,8 +203,25 @@
       info[n.id].theorems = (n.lean || []).length;
     });
 
+    /* Each link gets a column, even when its destination is outside the Lean
+       results. The same route intersection as the proof map determines which
+       cells are required, including below alternative derivations such as H. */
+    function ledger() {
+      const targets = new Set(unproven.map(e => e.to));
+      const rows = nodes.filter(n => n.k === 'pr' || targets.has(n.id)).map(n => {
+        const i = info[n.id], required = needed(n.id);
+        const marks = i.debts.slice(), some = i.someRoutes.slice();
+        for (const e of i.arrowsAbove) {
+          const column = extraLinks.get(e.key);
+          if (column) (required.has(column.key) ? marks : some).push(column);
+        }
+        return { n, marks, some, done: i.strict };
+      });
+      return { columns: [...debts, ...extraLinks.values()], rows };
+    }
+
     return {
-      nodes, byId, edges, up, down, info, results, debts, PARTS, DEBT_TYPES, LINK_KINDS, partOf,
+      nodes, byId, edges, up, down, info, results, debts, unproven, ledger, PARTS, DEBT_TYPES, LINK_KINDS, partOf,
       axioms: nodes.filter(n => n.k === 'ax'),
       counts: {
         boxes: nodes.length,

@@ -43,14 +43,15 @@ html{background:var(--bg);color:var(--ink)}
 body{margin:0;font:17px/1.55 var(--font-body);-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
 a:hover{color:var(--c-checked)}
-.top{max-width:1180px;margin:0 auto;padding:2rem 1.5rem 1rem}
+.top,.toc,main{max-width:1600px;margin:0 auto}
+.top{padding:2rem 1.5rem 1rem}
 .top .crumbs{font:600 .85rem/1 var(--font-display);color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
 .top h1{font:700 clamp(1.7rem,3.6vw,2.5rem)/1.1 var(--font-display);margin:0 0 .6rem;letter-spacing:-.01em}
 .top .deck{max-width:46rem;margin:0;color:var(--muted)}
 .top .deck strong{white-space:nowrap}
 
 /* table of contents */
-.toc{max-width:1180px;margin:0 auto;padding:.25rem 1.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+.toc{padding:.25rem 1.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem .5rem}
 .toc a{font:600 .8rem/1 var(--font-display);text-decoration:none;color:var(--muted);border:1px solid var(--rule);
   border-radius:999px;padding:.4rem .7rem;background:var(--surface)}
 .toc a:hover{color:var(--ink);border-color:var(--axis)}
@@ -66,7 +67,7 @@ a:hover{color:var(--c-checked)}
 }
 
 /* sections */
-main{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
+main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .viz{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.25rem 1rem;scroll-margin-top:4.25rem}
 .viz header{display:flex;align-items:flex-start;gap:1rem;justify-content:space-between}
 .viz .chapter{color:var(--muted);font:650 .77rem/1.25 var(--font-display);margin-bottom:.35rem}
@@ -82,9 +83,38 @@ main{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 4rem;display:flex;flex-d
 .viz .chart{position:relative;width:100%;overflow-x:auto}
 .viz .chart svg{display:block;font-family:var(--font-display)}
 .viz .tablewrap{max-height:34rem;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.viz .tablewrap:empty{display:none}
 .viz .how{font:400 .86rem/1.5 var(--font-display);color:var(--muted);margin:.8rem 0 0;max-width:60rem}
 .viz .empty{font:500 .95rem/1.5 var(--font-display);color:var(--muted);padding:2rem 0}
 .viz .error{font:500 .9rem/1.5 var(--font-mono);color:var(--c-open);white-space:pre-wrap}
+
+/* Column controls stay outside the matrix so they remain usable on narrow screens. */
+.ledger-toolbar,.ledger-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.ledger-toolbar{justify-content:space-between;margin:0 0 .8rem}
+.ledger-toolbar input{width:15rem;max-width:100%;border:1px solid var(--rule);border-radius:7px;
+  background:var(--surface);color:var(--ink);padding:.45rem .65rem;font:500 .85rem/1.2 var(--font-display)}
+.ledger-filters .btn{display:inline-flex;align-items:center;gap:.4rem;min-height:34px}
+.ledger-filters .btn:not([data-group=""])::before{content:"";height:.65rem;width:.65rem;border-radius:2px;
+  background:var(--mark);outline:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.ledger-filters b{font-variant-numeric:tabular-nums}
+.ledger-count{display:block;margin:-.2rem 0 .6rem;color:var(--muted);font:500 .82rem/1.3 var(--font-display)}
+.ledger-count:empty{display:none}
+.ledger-frame{max-height:clamp(410px,75vh,62rem);overflow:auto;scroll-margin-top:4.25rem;scroll-padding-left:var(--labels);
+  scroll-padding-top:var(--headers);scrollbar-color:var(--axis) var(--surface)}
+.ledger-head,.ledger-body{display:flex;width:max-content;min-width:100%}
+.ledger-head{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule);background:var(--surface)}
+.ledger-frame svg{flex:none}
+.ledger-frame svg:first-child{position:sticky;left:0;z-index:1;background:var(--surface);border-right:1px solid var(--grid)}
+.ledger-head svg a:hover text,.ledger-head svg a:focus-visible text{fill:var(--ink);font-weight:650}
+.ledger-body svg:first-child a:hover text{font-weight:650}
+@media (max-width:640px) {
+  .ledger-toolbar input{width:100%;font-size:1rem}
+  .ledger-filters .btn{padding:.4rem .5rem;gap:.3rem;font-size:.76rem}
+}
+@media print {
+  .ledger-frame{max-height:none;overflow:visible}
+  .ledger-toolbar{display:none}
+}
 
 /* chart text and chrome */
 .viz svg text{fill:var(--muted);font-size:11px}
