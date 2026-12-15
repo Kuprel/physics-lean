@@ -14,7 +14,7 @@
     render(el, ctx) {
       const columns = K.el('div', { class: 'task-subjects' });
       el.append(columns);
-      for (const [view, title] of [['proofs', 'Proof tasks'], ['research', 'Research questions']]) {
+      for (const [view, title] of [['proofs', 'Proof tasks'], ['research', 'Unsolved']]) {
         const groups = queues[view];
         const section = K.el('section', { class: view });
         section.append(K.el('h3', {}, [K.el('a', { href: '../#' + view, text: title + ' (' + size(groups) + ')' })]));

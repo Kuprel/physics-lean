@@ -9,11 +9,12 @@
   function boot() {
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
     const latest = status.history?.at(-1);
-    if (latest?.todoProofs != null && latest.todoBonus != null) {
-      document.querySelector('.top .deck').append(K.el('br'), 'The TODO lists ',
-        K.el('a', { href: '../#proofs', text: K.plural(latest.todoProofs, 'proof task', 'proof tasks') }), ' and ',
-        K.el('a', { href: '../#research', text: K.plural(latest.todoBonus, 'research question', 'research questions') }),
-        '. Browse ', K.el('a', { href: '../#theorems', text: 'the Lean theorem index' }), '.');
+    if (latest?.todoCritical != null) {
+      document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
+        K.el('a', { href: '../#proofs/critical', text: 'Critical Path (' + latest.todoCritical + ')' }), ' · ',
+        K.el('a', { href: '../#proofs/other', text: 'Other Solved (' + latest.todoOtherSolved + ')' }), ' · ',
+        K.el('a', { href: '../#research', text: 'Unsolved (' + latest.todoUnsolved + ')' }), ' · ',
+        K.el('a', { href: '../#theorems', text: 'Lean theorem index' }));
     }
     const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
       layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });

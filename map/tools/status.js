@@ -83,7 +83,7 @@ function localIso(d) {
     `${p(d.getSeconds())}${off < 0 ? '-' : '+'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
 }
 function todoCounts(text, nodes) {
-  if (text == null) return { open: null, done: null, proofs: null, bonus: null };
+  if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
   const lines = text.split(/\r?\n/);
   // Each task starts with a map ID on its own line. Older revisions used
   // inline IDs, plain-text labels or Markdown checkboxes.
@@ -92,15 +92,20 @@ function todoCounts(text, nodes) {
   const isTask = (line, i) => labels
     ? line.startsWith('OPEN  ') || line.startsWith('- [ ]')
     : (ids.has(line) && /^  \S/.test(lines[i + 1])) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
-  // Older lists can have more sections after Bonus. Leave the split unknown
-  // for revisions that predate the distinction between proofs and research.
-  const start = lines.findIndex(l => /^(?:## Bonus|(?:\d+ +)?BONUS RESEARCH QUESTIONS)$/.test(l));
+  // Some older lists put more sections after the research questions. Identify
+  // the original Markdown section by the introductory sentence under its heading.
+  const start = lines.findIndex((l, i) => l === 'UNSOLVED' ||
+    /^(?:\d+ +)?[A-Z]+ RESEARCH QUESTIONS$/.test(l) ||
+    (l.startsWith('## ') && /^These (?:five are what the ledger|have no proof in the literature|are research questions)/.test(lines[i + 2])));
   const end = lines.findIndex((l, i) => i > start && /^(?:## |\d+ +[A-Z])/.test(l));
   const open = lines.filter(isTask).length;
   const done = lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length;
-  const bonus = start < 0 ? null : lines.filter((l, i) =>
+  const unsolved = start < 0 ? null : lines.filter((l, i) =>
     i > start && (end < 0 || i < end) && isTask(l, i)).length;
-  return { open, done, proofs: bonus == null ? null : open - bonus, bonus };
+  const proofs = unsolved == null ? null : open - unsolved;
+  const split = lines.indexOf('OTHER SOLVED');
+  const critical = split < 0 ? null : lines.slice(0, split).filter(isTask).length;
+  return { open, done, proofs, unsolved, critical };
 }
 function point(date, sha, read, list) {
   const leanFiles = list().filter(f => /^lean\/FromAxioms\/[^/]+\.lean$/.test(f));
@@ -118,7 +123,8 @@ function point(date, sha, read, list) {
     arrows: links ? Object.keys(links).length : null,
     proofArrows: links ? (kinds.proof || 0) : null,
     missingArrows: links ? (kinds.missing || 0) : null,
-    todoOpen: todo.open, todoDone: todo.done, todoProofs: todo.proofs, todoBonus: todo.bonus,
+    todoOpen: todo.open, todoDone: todo.done, todoProofs: todo.proofs, todoUnsolved: todo.unsolved,
+    ...(todo.critical == null ? {} : { todoCritical: todo.critical, todoOtherSolved: todo.proofs - todo.critical }),
     _nodes: nodes
   };
 }
@@ -149,7 +155,9 @@ const { readTasks, theoremIndex, taskGroups } = require('./catalogue');
 const tasks = readTasks(readNow('TODO'), nodes);
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);
-if (latest.todoProofs !== tasks.length - questions || latest.todoBonus !== questions)
+if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
+    latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
+    latest.todoOtherSolved !== tasks.filter(t => t.section === 'Other Solved').length)
   throw Error('TODO totals differ from the current map catalogue');
 // Witnesses and examples on a starting box are not themselves premises.
 const axiomDecl = {};

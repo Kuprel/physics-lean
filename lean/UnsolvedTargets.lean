@@ -4,9 +4,9 @@ import FromAxioms.Measurement
 import FromAxioms.Charges
 
 /-!
-# Bonus research targets
+# Unsolved research targets
 
-These are statements to investigate, with one numbered target per TODO entry.
+These are statements to investigate, with one target per entry in Unsolved.
 There are no proofs of the targets here. A target may be false.
 
 When a physical model has not been formalized, the arguments specify where its
@@ -19,7 +19,7 @@ The arguments cannot be freely chosen to force the desired conclusion.
 open FromAxioms Filter Set
 open scoped Topology ComplexOrder
 noncomputable section
-namespace BonusTargets
+namespace UnsolvedTargets
 
 /-! ## Areas and records -/
 
@@ -378,5 +378,5 @@ def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
       Real.log (volume n 0 x)}) atTop (𝓝 1)
 
-end BonusTargets
+end UnsolvedTargets
 end

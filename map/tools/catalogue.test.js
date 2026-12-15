@@ -3,28 +3,34 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 const { readTasks, theoremIndex, checkBranches, taskGroups } = require('./catalogue');
 
-test('a MapID and prose suffice for a proof task or a new research question', () => {
+test('a MapID may appear in all three sections with different tasks', () => {
   const text = [
-    'SOME TOPIC', '', 'H', '  A proof task.', '',
-    'BONUS RESEARCH QUESTIONS', 'ANOTHER TOPIC', '',
+    'CRITICAL PATH', 'SOME TOPIC', '', 'H', '  A proof task.', '',
+    'OTHER SOLVED', 'SOME TOPIC', '', 'H', '  An independent result.', '',
+    'UNSOLVED', 'ANOTHER TOPIC', '',
     'H', '  First question', '  continued. Further details.', '',
     'H', '  Second question.'
   ].join('\n');
   const parse = s => readTasks(s, [{ id: 'H' }]);
   const tasks = parse(text);
+  assert.deepEqual(tasks.map(t => t.section), ['Critical Path', 'Other Solved', 'Unsolved', 'Unsolved']);
   assert.equal(tasks[0].id, undefined);
-  assert.match(tasks[1].id, /^rq-/);
-  assert.notEqual(tasks[1].id, tasks[2].id);
-  assert.equal(tasks[1].title, 'First question continued.');
-  assert.equal(tasks[1].text, 'First question continued. Further details.');
-  assert.equal(tasks[1].line, 9);
-  assert.equal(parse(text.replace('question\n  continued', 'question continued'))[1].id, tasks[1].id);
+  assert.equal(tasks[1].id, undefined);
+  assert.match(tasks[2].id, /^rq-/);
+  assert.notEqual(tasks[2].id, tasks[3].id);
+  assert.equal(tasks[2].title, 'First question continued.');
+  assert.equal(tasks[2].text, 'First question continued. Further details.');
+  assert.equal(tasks[2].line, 16);
+  assert.equal(parse(text.replace('question\n  continued', 'question continued'))[2].id, tasks[2].id);
   assert.throws(() => parse(text + '\n\nH\n  Second question.'), /Duplicate research ID/);
   assert.throws(() => parse(text.replace('H\n  A proof', 'missing\n  A proof')), /known MapID/);
+  assert.throws(() => parse(text.replace('OTHER SOLVED\n', '')), /Unexpected TODO section/);
+  assert.throws(() => parse(text.split('UNSOLVED')[0]), /Missing TODO section/);
+  assert.throws(() => parse(text.replace('ANOTHER TOPIC', '')), /known MapID and a group/);
 });
 
 test('custom links follow the question when two entries under one MapID change order', () => {
-  const parse = entries => readTasks('BONUS RESEARCH QUESTIONS\nSOME TOPIC\n' +
+  const parse = entries => readTasks('CRITICAL PATH\nOTHER SOLVED\nUNSOLVED\nSOME TOPIC\n' +
     entries.map(s => 'bell\n  ' + s).join('\n\n'), [{ id: 'bell' }]).map(t => t.id);
   const first = 'Find the critical visibility.', second = 'Can enough copies reveal nonlocality?';
   assert.deepEqual(parse([first, second]), ['rq-projective-visibility', 'rq-many-copy-nonlocality']);
@@ -42,7 +48,7 @@ test('theorem search keeps nearest ties across statements, definitions and proof
   ]);
 });
 
-test('the overview and both queues agree with the checked-in data', () => {
+test('the overview and all three TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'branches', 'catalogue-data', 'formal', 'status-data'])
@@ -54,11 +60,14 @@ test('the overview and both queues agree with the checked-in data', () => {
   assert.equal(branches.flatMap(b => Object.keys(b.landmarks)).length, 30);
   assert.deepEqual(readTasks(read('../TODO'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
-  assert.equal(research.length, status.history.at(-1).todoBonus);
+  assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
+  assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
+  assert.ok(research.every(t => t.section === 'Unsolved'));
+  assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual({ proofs: taskGroups(proofs), research: taskGroups(research) },
     JSON.parse(JSON.stringify(status.queues)));
-  const lines = read('../lean/BonusTargets.lean').split(/\r?\n/);
+  const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);

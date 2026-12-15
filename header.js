@@ -13,7 +13,7 @@
     ['overview', 'Overview', '#overview'],
     ['list', 'List', '#list'],
     ['proofs', 'Proof tasks', '#proofs', counts?.todoProofs],
-    ['research', 'Research', '#research', counts?.todoBonus],
+    ['research', 'Unsolved', '#research', counts?.todoUnsolved],
     ['theorems', 'Theorems', '#theorems'],
     ['about', 'About', 'info/']
   ];

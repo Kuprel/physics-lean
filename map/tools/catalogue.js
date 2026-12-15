@@ -2,7 +2,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs'), path = require('node:path');
 const labels = require('./questions');
 const targets = new Map();
-fs.readFileSync(path.join(__dirname, '../../lean/BonusTargets.lean'), 'utf8').split(/\r?\n/).forEach((line, i) => {
+fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8').split(/\r?\n/).forEach((line, i) => {
   const match = /^def (\w+)\b/.exec(line);
   if (match) targets.set(match[1], i + 1);
 });
@@ -15,7 +15,7 @@ function questionLabel({ parent, text, line }) {
   if (matches.length > 1) throw Error('Ambiguous research labels at TODO line ' + line);
   if (matches.length) {
     const [, , id, title, target] = matches[0];
-    if (!targets.has(target)) throw Error('Missing BonusTargets.' + target + ' for ' + id);
+    if (!targets.has(target)) throw Error('Missing UnsolvedTargets.' + target + ' for ' + id);
     return { id, title, target, targetLine: targets.get(target) };
   }
   // A plain TODO entry works on its own, even without a custom title.
@@ -23,34 +23,43 @@ function questionLabel({ parent, text, line }) {
   return { id: 'rq-' + parent + '-' + key, title: text.split(/(?<=[.?!])\s/, 1)[0] };
 }
 
-/* The current TODO is the source of both queues. The MapID relates a task to
-   a result, without introducing a proof dependency or changing its status. */
+/* A MapID can have tasks in all three sections. Priority belongs to the task
+   and does not change the dependencies or proof status of the map box. */
+const sections = ['Critical Path', 'Other Solved', 'Unsolved'];
+const headings = sections.map(s => s.toUpperCase());
 function readTasks(text, nodes) {
   const known = new Set(nodes.map(n => n.id)), ids = new Set();
   const lines = text.split(/\r?\n/), tasks = [];
-  let group, research = false;
+  let group, section, next = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line || line === 'Only after all the established results above are proved.') continue;
-    if (line === 'BONUS RESEARCH QUESTIONS') { research = true; group = null; continue; }
+    if (headings.includes(line)) {
+      if (line !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
+      section = sections[next++];
+      group = null;
+      if (lines[i + 1] === '='.repeat(line.length)) i++;
+      continue;
+    }
+    if (!section) throw Error('TODO must start with ' + headings[0]);
     if (/^[A-Z][A-Z, -]+$/.test(line) && !known.has(line) && !/^  /.test(lines[i + 1])) {
       group = (line[0] + line.slice(1).toLowerCase()).replace('Anti-de sitter', 'Anti-de Sitter');
       continue;
     }
     if (!known.has(line) || !group) throw Error('TODO line ' + (i + 1) + ' needs a known MapID and a group');
-    const task = { parent: line, group, line: i + 1 };
+    const task = { parent: line, section, group, line: i + 1 };
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
     task.text = body.join(' ');
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
-    if (research) {
+    if (section === 'Unsolved') {
       Object.assign(task, questionLabel(task));
       if (ids.has(task.id) || known.has(task.id)) throw Error('Duplicate research ID ' + task.id);
       ids.add(task.id);
     }
     tasks.push(task);
   }
-  if (!research) throw Error('Missing research section in TODO');
+  if (next !== headings.length) throw Error('Missing TODO section ' + headings[next]);
   return tasks;
 }
 

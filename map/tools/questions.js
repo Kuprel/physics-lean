@@ -1,5 +1,5 @@
 /* Optional labels for the research view. Each row gives the MapID, a distinctive
-   phrase in the question, its permanent link, display title and definition in BonusTargets.lean. */
+   phrase in the question, its permanent link, display title and definition in UnsolvedTargets.lean. */
 module.exports = [
   ["H", "one physical model", "rq-nine-axiom-model", "Do the nine axioms fix how energy sources gravity?", "gravitationalCoupling"],
   ["given-crossing", "read jointly", "rq-joint-records", "Which records can reach one observer?", "jointRecords"],

@@ -3,7 +3,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const atlas = document.getElementById('atlas'), page = document.getElementById('catalogue');
   const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS, theorems = window.MAP_THEOREMS;
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
-  const groups = items => [...new Set(items.map(t => t.group))];
+  const proofSections = { critical: 'Critical Path', other: 'Other Solved' };
+  const groups = (items, field = 'group') => [...new Set(items.map(t => t[field]))];
   const totals = new Map(), related = new Map();
   for (const task of tasks) {
     const { id, parent } = task;
@@ -71,7 +72,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
       ${subjects('proofs', 'Proof tasks', proofs)}
-      ${subjects('research', 'Research questions', questions)}
+      ${subjects('research', 'Unsolved', questions)}
       <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research. <a href="?color=tasks#map">Show proof task counts on the graph</a>.</p>
     </div>`;
     const expansion = atlas.querySelector('.branch-results');
@@ -100,7 +101,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
 
   const github = 'https://github.com/kuprel/physics-lean/blob/main/';
   function taskCard(t, focus) {
-    const target = t.target ? `<a class="lean-target" href="${github}lean/BonusTargets.lean#L${t.targetLine}" title="BonusTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
+    const target = t.target ? `<a class="lean-target" href="${github}lean/UnsolvedTargets.lean#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
     const row = `<div class="entry-meta">${mapLink(t.parent)}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) return `<article class="work-entry">${row}<p>${esc(t.text)}</p></article>`;
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">${esc(t.id)}</a>
@@ -122,25 +123,29 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const group = !isIndex && /^group-\d+$/.test(target) ? labels[Number(target.slice(6)) - 1] : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
-    const heading = isIndex ? 'Theorem explorer' : isProof ? 'Proof tasks' : 'Research questions';
+    const heading = isIndex ? 'Theorem explorer' : isProof ? 'Proof tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? `Established results still to formalize, grouped into ${labels.length} subjects. A task can extend an already checked result. <a href="?color=tasks#map">View task counts on the graph</a>.`
+      : isProof ? 'Both sections list established results awaiting Lean proofs. Critical Path supplies inputs for results on the map. Other Solved covers independent results and extensions. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : 'These questions are open. Select a title to read the full question or follow its Lean statement to see the precise target and model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
       <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by theorem, module' : 'by text, ID'} or @MapID">
-      <select aria-label="Filter ${heading.toLowerCase()}"><option value="">${isIndex ? 'All connections' : 'All subjects'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>
+      ${isProof ? `<select class="todo-section" aria-label="TODO section"><option value="">Both sections</option>${Object.values(proofSections).map(s => `<option>${s}</option>`).join('')}</select>` : ''}
+      <select class="category" aria-label="Filter ${heading.toLowerCase()}"><option value="">${isIndex ? 'All connections' : 'All subjects'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>
       <span role="status"></span></div><div class="entries"></div></div>`;
-    const input = page.querySelector('input'), select = page.querySelector('select'), results = page.querySelector('.entries');
+    const input = page.querySelector('input'), select = page.querySelector('.category'), results = page.querySelector('.entries');
+    const section = page.querySelector('.todo-section');
+    if (section) section.value = proofSections[target] || '';
     input.value = single ? single.id : parent ? '@' + parent : '';
     select.value = group || '';
     let limit = 100;
     function draw() {
       const q = input.value.trim(), words = query(q), id = q.startsWith('@') ? q.slice(1).toLowerCase() : '';
       const rows = items.filter(t => {
+        if (section?.value && t.section !== section.value) return false;
         const category = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.group;
         if (select.value && category !== select.value) return false;
         if (id) return (isIndex ? t[3] : [t.parent]).some(p => p.toLowerCase() === id);
@@ -149,15 +154,20 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           [t.id, t.title, t.parent, byId[t.parent].t, t.group, t.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
-      let html = q || select.value ? '<button class="reset-directory">Show all</button>' : '';
+      let html = q || select.value || section?.value ? '<button class="reset-directory">Show all</button>' : '';
       if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
         html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;
         if (limit < rows.length) html += `<button class="load-more">Show ${Math.min(rows.length - limit, 100)} more</button>`;
       } else {
-        for (const group of groups(rows)) {
-          const block = rows.filter(t => t.group === group);
-          html += `<section><h3>${esc(group)} <span>${block.length}</span></h3><div class="work-items">${block.map(t => taskCard(t, single && t.id === target)).join('')}</div></section>`;
+        const tag = isProof ? 'h4' : 'h3';
+        for (const name of groups(rows, 'section')) {
+          const entries = rows.filter(t => t.section === name);
+          if (isProof) html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
+          for (const group of groups(entries)) {
+            const block = entries.filter(t => t.group === group);
+            html += `<section><${tag}>${esc(group)} <span>${block.length}</span></${tag}><div class="work-items">${block.map(t => taskCard(t, single && t.id === target)).join('')}</div></section>`;
+          }
         }
       }
       results.innerHTML = html;
@@ -172,9 +182,14 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       draw();
     }
     input.addEventListener('input', filter);
+    section?.addEventListener('change', filter);
     select.addEventListener('change', filter);
     results.addEventListener('click', e => {
-      if (e.target.matches('.reset-directory')) { input.value = ''; select.value = ''; filter(); input.focus(); }
+      if (e.target.matches('.reset-directory')) {
+        input.value = ''; select.value = '';
+        if (section) section.value = '';
+        filter(); input.focus();
+      }
       if (e.target.matches('.load-more')) { limit += 100; draw(); }
     });
     page.scrollTop = 0;
