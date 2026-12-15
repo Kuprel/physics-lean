@@ -1,8 +1,10 @@
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
 free-field
-  Derive the free Klein-Gordon and Dirac equations on the respective
-  one-particle sectors of bosonic and fermionic Fock space.
+  Extend the one-particle Klein–Gordon and Dirac equations from finite
+  packets to the continuum mass-shell Hilbert spaces. Prove the equations
+  pointwise for smooth compactly supported momentum data and in the sense
+  of distributions for arbitrary square-integrable data.
 
 free-field
   Construct the continuum limit of the lattice field as a smeared operator.
