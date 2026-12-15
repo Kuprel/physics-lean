@@ -603,7 +603,7 @@ private theorem blochPair_smul (c : ℝ) (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 ×
   · ext i k
     simp [blochPair, blochCorr, expect, Matrix.trace_smul]
 
-private def blochPairL : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ →ₗ[ℝ] Pair 2 where
+def blochPairL : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ →ₗ[ℝ] Pair 2 where
   toFun := blochPair
   map_add' := blochPair_add
   map_smul' := blochPair_smul
@@ -890,7 +890,7 @@ private theorem p11_of_p00 :
 /-- The mirror of the second chart, as a linear map of triples. -/
 local notation "𝕞" => localPair 1 𝔽
 
-private theorem m_m (ω : Pair 2) : 𝕞 (𝕞 ω) = ω := by
+theorem m_m (ω : Pair 2) : 𝕞 (𝕞 ω) = ω := by
   rw [localPair_comp, Matrix.mul_one, F_mul, localPair_one]
 
 private theorem m_image_image (X : Set (Pair 2)) : 𝕞 '' (𝕞 '' X) = X := by
@@ -910,7 +910,7 @@ private theorem weight_m (ω : Pair 2) (a b : Coord 2 → ℝ) :
     weight (𝕞 ω) a b = weight ω a (𝔽 *ᵥ b) := by
   rw [weight_localPair, Matrix.transpose_one, Matrix.one_mulVec, F_transpose]
 
-private def mEquiv : Pair 2 ≃ₗ[ℝ] Pair 2 :=
+def mEquiv : Pair 2 ≃ₗ[ℝ] Pair 2 :=
   LinearEquiv.ofLinearMap 𝕞 𝕞 (LinearMap.ext fun ω => m_m ω) (LinearMap.ext fun ω => m_m ω)
 
 private theorem extremePoints_m (𝒮 : Set (Pair 2)) :

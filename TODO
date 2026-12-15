@@ -1,7 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  W1. Prove that an affine automorphism of density matrices preserves
-      overlaps, including the mirror choice for a pair.
+NEXT  D3. Identify the reversible changes of a pair up to an overall phase.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -60,10 +59,15 @@ the second bit explicit. Nonnegative product odds alone are insufficient.
 The swap operator divided by two gives nonnegative odds on product effects
 but has eigenvalue −1/2 on the singlet.
 
-OPEN  W1 and W2. Symmetries. For either chart, prove that affine
-  automorphisms preserve overlaps. Prove the unitary or antiunitary
-  alternatives of Wigner's theorem. PairStates.pair_keeps_trace already
-  covers the direct chart under the stated pair hypotheses.
+DONE  W1. StateAutomorphisms.affine_keeps_overlap proves preservation of
+  trace overlaps for every affine map onto the finite density matrices.
+  Pure states are exactly the extreme points. Complete orthogonal families
+  remain complete and orthogonal. PairWigner.pair_keeps_overlap works in
+  either chart selected by choose_chart.
+DONE  W2. KadisonWigner.eq_conj_or_conj_transpose and affine_wigner give
+  a unitary or antiunitary implementation. conj_ne_conj_transpose separates
+  the alternatives from dimension two on. PairWigner.pair_wigner applies
+  the classification after the same choice of chart for all changes.
 OPEN  D3. Dynamics. Identify the connected reversible group as PU(4)
   in the chosen coordinates. Derive an entangling change. Justify the
   local changes and interaction before using TwoQubitGroup.reachable_iff.

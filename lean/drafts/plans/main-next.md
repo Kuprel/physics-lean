@@ -1,6 +1,6 @@
 # Plan main-next: after the pair step (bridge, dynamics, any number of levels)
 
-**B1 through B4 and D1 are installed. W1 is next.** The sketches below record
+**B1 through B4, D1, W1 and W2 are installed. D3 is next.** The sketches below record
 the design. See [PairTables](../../FromAxioms/PairTables.lean) for the
 weighted equivalence, [QubitFromModel](../../FromAxioms/QubitFromModel.lean)
 for the hypotheses and [QuantumSystems](../../FromAxioms/QuantumSystems.lean)
@@ -307,6 +307,13 @@ to supply `hBpos` and `hBinv`.
 Witness for `SubspaceChanges`: for qubits, a unitary that keeps the face `L` is block
 diagonal `V ⊕ W` on `span L ⊕ span Lᶜ`. Take `g = conj (V ⊕ 1)`. For restrict, the block is
 `|0⟩⟨0| ⊗ U₂`, and its rotation lies in `rotationsThree` (`PairLocal.blochPair_local`).
+
+The installed W1 and W2 proofs use a different route from the sketches below.
+StateAutomorphisms proves that the identity is fixed by comparing it with
+all pure projectors. Spectral expansion then gives preservation of squares.
+KadisonWigner fixes the diagonal projectors and the uniform ray, and uses a
+single complex probe per row to determine the sign. PairWigner transports
+both results to either chart.
 
 ### W1. `lean/FromAxioms/StateAutomorphisms.lean`: automorphisms of D_N keep overlaps (about 6 h)
 

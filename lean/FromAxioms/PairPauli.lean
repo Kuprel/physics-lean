@@ -279,14 +279,14 @@ private theorem blochPair_smul_one (c : ℂ) :
   · rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Universal.P_trace, if_neg hj,
       smul_zero, Complex.zero_re]
 
-private theorem blochPair_pairMatrix (ω : Pair 2) : blochPair (pairMatrix ω) = ω := by
+theorem blochPair_pairMatrix (ω : Pair 2) : blochPair (pairMatrix ω) = ω := by
   rw [pairMatrix, blochPair_add, blochPair_smul_one, blochPair_lin, zero_add]
 
-private theorem pairMatrix_isHermitian (ω : Pair 2) : (pairMatrix ω).IsHermitian := by
+theorem pairMatrix_isHermitian (ω : Pair 2) : (pairMatrix ω).IsHermitian := by
   refine Matrix.IsHermitian.add ?_ (lin_isHermitian ω)
   simp [Matrix.IsHermitian, Matrix.conjTranspose_smul]
 
-private theorem trace_pairMatrix (ω : Pair 2) : (pairMatrix ω).trace = 1 := by
+theorem trace_pairMatrix (ω : Pair 2) : (pairMatrix ω).trace = 1 := by
   rw [pairMatrix, Matrix.trace_add, trace_lin, Matrix.trace_smul, Matrix.trace_one]
   simp
 
@@ -323,6 +323,19 @@ private theorem trace_mul_eq {X Y : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
     Matrix.trace_smul, Matrix.trace_one, trace_lin, smul_eq_mul]
   simp
   ring
+
+/-- Reconstruct a trace-one Hermitian matrix from its fifteen real coordinates. -/
+def pairAffine : Pair 2 →ᵃ[ℝ] Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ where
+  toFun := pairMatrix
+  linear :=
+    { toFun := lin
+      map_add' := lin_add
+      map_smul' := fun c v => (lin_smul c v).trans (Complex.coe_smul c _) }
+  map_vadd' := by
+    intro p v
+    change pairMatrix (v + p) = lin v + pairMatrix p
+    rw [pairMatrix, pairMatrix, lin_add]
+    abel
 
 /-! ## The exported results -/
 

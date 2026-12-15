@@ -58,6 +58,9 @@ import FromAxioms.PairPauli
 import FromAxioms.PairLocal
 import FromAxioms.PairLength
 import FromAxioms.PairStates
+import FromAxioms.StateAutomorphisms
+import FromAxioms.KadisonWigner
+import FromAxioms.PairWigner
 import FromAxioms.PairCenter
 import FromAxioms.SwapCnot
 import FromAxioms.PairFromModel
