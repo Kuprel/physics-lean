@@ -195,6 +195,12 @@ import FromAxioms.ComplexSchur
 import FromAxioms.RadialAverage
 import FromAxioms.ShearContinuity
 import FromAxioms.PlaneCharacter
+import FromAxioms.CircleWeight
+import FromAxioms.ShearRadius
+import FromAxioms.LightModes
+import FromAxioms.CyclicMatch
+import FromAxioms.LightExhaustion
+import FromAxioms.AllParticles
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -388,6 +394,7 @@ Each file follows one step of the page.
 | 7 | `CompactMoments`, `SpinMoments`, `UnitarySchur`, `MassiveExhaustion`, `ParticleTransfer` | exhaustion of the irreducible actions at rest by symmetric spin powers and transport of internal equivalences to wavefunctions |
 | 7 | `MassiveClassification` | the positive-mass classification for arbitrary eligible representations |
 | 7 | `LightPlane`, `ComplexSchur`, `RadialAverage`, `ShearContinuity`, `PlaneCharacter` | a continuous plane character obtained from the shifts of any irreducible action at a light ray |
+| 7 | `CircleWeight`, `ShearRadius`, `LightModes`, `CyclicMatch`, `LightExhaustion`, `AllParticles` | complete Wigner classification with one unique massive spin, finite helicity or continuous spin label |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
