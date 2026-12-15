@@ -15,12 +15,6 @@ given-two-derivatives
   energy range sufficient for DerivativeExpansion.error_bound. The massive
   response and collider estimates cover particular operators.
 
-field-variation
-  Starting from the compactly supported first variation, integrate by parts
-  to obtain the Euler–Lagrange equations and Noether currents for
-  translations and internal rotations. Identify the boundary contributions
-  to the charges.
-
 given-action
   Derive reciprocity of the spin-2 response from a physical action. Derive
   the shear kinetic energy and its normalization from that action.

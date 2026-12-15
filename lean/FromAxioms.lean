@@ -166,6 +166,10 @@ import FromAxioms.VacuumModes
 import FromAxioms.ScalarField
 import FromAxioms.VacuumNormalization
 import FromAxioms.FirstVariation
+import FromAxioms.FieldEuler
+import FromAxioms.FieldNoether
+import FromAxioms.FieldCharge
+import FromAxioms.ScalarNoether
 import FromAxioms.GravityLinks
 import FromAxioms.HeatEquation
 import FromAxioms.FieldLinks
@@ -512,6 +516,7 @@ Each file follows one step of the page.
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
+| 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
