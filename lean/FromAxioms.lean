@@ -157,6 +157,11 @@ import FromAxioms.AdSKilling
 import FromAxioms.Connections
 import FromAxioms.Links
 import FromAxioms.PremiseLinks
+import FromAxioms.FieldPolynomials
+import FromAxioms.VacuumModes
+import FromAxioms.ScalarField
+import FromAxioms.VacuumNormalization
+import FromAxioms.FirstVariation
 import FromAxioms.GravityLinks
 import FromAxioms.HeatEquation
 import FromAxioms.FieldLinks
@@ -445,6 +450,8 @@ Each file follows one step of the page.
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
+| 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
+| 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
