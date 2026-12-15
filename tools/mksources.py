@@ -41,6 +41,7 @@ ORDER = [
     ('BitChart', '3, 4 · BitChart', 'FromAxioms/BitChart.lean'),
     ('SharedBall', '3 · SharedBall', 'FromAxioms/SharedBall.lean'),
     ('BitCoords', '3, 4 · BitCoords', 'FromAxioms/BitCoords.lean'),
+    ('CountFaces', '3, 4 · CountFaces', 'FromAxioms/CountFaces.lean'),
     ('PairTables', '3, 4 · PairTables', 'FromAxioms/PairTables.lean'),
     ('QubitFromModel', '3, 4 · QubitFromModel', 'FromAxioms/QubitFromModel.lean'),
     ('QuantumReadings', '3, 4 · QuantumReadings', 'FromAxioms/QuantumReadings.lean'),

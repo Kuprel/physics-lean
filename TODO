@@ -606,9 +606,15 @@ Each line names the box and ends with its audit ID. The findings of a
 proof-map audit are being merged into this section too. A line that says
 "see" points to an item earlier in this file that already covers it.
 
-OPEN  A3 (B5-2). Check whether the consecutive faces used in the count
-  imply the weight-preserving 01 + 10 face and uniqueness of a sure-yes
-  test on the bit. QubitFromModel.Model still takes all three separately.
+DONE  A3 (B5-2). CountFaces.consecutive_faces_insufficient gives a
+  classical simplex with n² vertices at label n. It has all consecutive
+  faces, local tables, products and nonnegative product odds. A test
+  on the four-vertex simplex has two distinct sure-yes states. For any
+  binary test attaining both answers the agreement face has p² + q²
+  vertices with p,q positive, so it cannot be a four-vertex simplex.
+  Thus the count version of A3 gives neither condition. The index here
+  is a label. It does not impose a capacity of n distinguishable states.
+  The stronger operational subspace clauses remain explicit.
 
 CRITICAL AND MAJOR
 

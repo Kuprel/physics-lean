@@ -50,6 +50,7 @@ import FromAxioms.BitChart
 import FromAxioms.SharedBall
 import FromAxioms.BitCoords
 import FromAxioms.PairTables
+import FromAxioms.CountFaces
 import FromAxioms.QubitFromModel
 import FromAxioms.QuantumReadings
 import FromAxioms.QuantumSystems
@@ -181,6 +182,7 @@ Each file follows one step of the page.
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
 | 3, 4 | `BitCoords` | the original bit, count, changes and effects in pair coordinates |
+| 3, 4 | `CountFaces` | consecutive proper faces alone do not give the two bit-face properties |
 | 3, 4 | `PairTables` | the joint table, its product odds, shared face and local changes |
 | 3, 4 | `QubitFromModel` | the Bloch ball from the same counted bit and pair |
 | 3, 4 | `QuantumReadings` | Pauli readings of weighted tables give the trace rule |
