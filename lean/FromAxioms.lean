@@ -199,6 +199,9 @@ import FromAxioms.KMSBoundary
 import FromAxioms.ThermalPacket
 import FromAxioms.PacketLadder
 import FromAxioms.KMSCount
+import FromAxioms.ModularStrip
+import FromAxioms.ModularGraph
+import FromAxioms.TomitaGraph
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -630,6 +633,7 @@ Each file follows one step of the page.
 | 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
 | 8 | `ThermalPacket`, `PacketLadder`, `KMSCount` | normalized continuum packets, adjoints on the polynomial domain and the accelerated vacuum count |
+| 8 | `ModularStrip`, `ModularGraph`, `TomitaGraph` | analytic strip estimates, KMS limits on the closed adjoint graph and the positive modular operator |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
