@@ -153,6 +153,7 @@ ORDER = [
     ('FrameChange', '7 · FrameChange', 'FromAxioms/FrameChange.lean'),
     ('MomentumSpectrum', '7 · MomentumSpectrum', 'FromAxioms/MomentumSpectrum.lean'),
     ('HaarOrbit', '7 · HaarOrbit', 'FromAxioms/HaarOrbit.lean'),
+    ('SpinIrrep', '7 · SpinIrrep', 'FromAxioms/SpinIrrep.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
