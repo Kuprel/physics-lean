@@ -52,6 +52,7 @@ window.MAP_SOURCES = {
   einstein1916: {"a": "Albert Einstein", "t": "Die Grundlage der allgemeinen Relativitätstheorie", "v": "Annalen der Physik 49, 769", "y": 1916, "u": "https://doi.org/10.1002/andp.19163540702"},
   levyleblond1976: {"a": "Jean-Marc Lévy-Leblond", "t": "One more derivation of the Lorentz transformation", "v": "American Journal of Physics 44, 271", "y": 1976, "u": "https://doi.org/10.1119/1.10490"},
   ignatowski1910: {"a": "Vladimir Ignatowski", "t": "Einige allgemeine Bemerkungen zum Relativitätsprinzip", "v": "Physikalische Zeitschrift 11, 972", "y": 1910, "u": "https://de.wikisource.org/wiki/Einige_allgemeine_Bemerkungen_%C3%BCber_das_Relativit%C3%A4tsprinzip"},
+  zeeman1964: {"a": "E. C. Zeeman", "t": "Causality Implies the Lorentz Group", "v": "Journal of Mathematical Physics 5, 490", "y": 1964, "u": "https://doi.org/10.1063/1.1704140"},
   berzi1969: {"a": "Vittorio Berzi and Vittorio Gorini", "t": "Reciprocity Principle and the Lorentz Transformations", "v": "Journal of Mathematical Physics 10, 1518", "y": 1969, "u": "https://doi.org/10.1063/1.1665000"},
   wigner1939: {"a": "Eugene Wigner", "t": "On Unitary Representations of the Inhomogeneous Lorentz Group", "v": "Annals of Mathematics 40, 149", "y": 1939, "u": "https://doi.org/10.2307/1968551"},
   heisenberg1926: {"a": "Werner Heisenberg", "t": "Mehrkörperproblem und Resonanz in der Quantenmechanik", "v": "Zeitschrift für Physik 38, 411", "y": 1926, "u": "https://doi.org/10.1007/BF01397160"},

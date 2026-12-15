@@ -57,17 +57,6 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   so an interaction between the bits is forced (their Section IV I).
   `PairStates.pair_keeps_trace` gives the hypothesis of Wigner's theorem for
   that step, in the first case.
-- [ ] **`given-linear` by Zeeman's theorem.** Plan:
-  [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
-  Done and reviewed: M1 `CausalCone` (light cones, light rays and their
-  shadows) and M2 `CausalAffine` (`affine_of_causal`: with two or more space
-  dimensions, a bijection that keeps the causal order both ways is affine;
-  `plane_example` shows it fails with one) and M3 `CausalLorentz` (`zeeman`
-  and `poincare_of_causal`: the map is a Poincaré map once clock
-  reciprocity fixes the stretch; with a boost witness) and M4 `Causality`
-  (S1 and S2 for frame changes in 3+1 dimensions, any `c`) and M5
-  `CausalFrames` (the boosts along x meet `Frames.Relativity`). Left: join
-  the files into the library and make `given-linear` a checked box.
 - [ ] **`given-action`.** The weak-field equation now takes Feynman's input
   that the spin-2 equation comes from an action (Feynman 1995, sections
   3.5-3.7), stated as `Reciprocity.Reciprocal` on the new assumed box
@@ -127,7 +116,8 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
 
 ### Assumptions that can be proved
 
-Twelve boxes, eleven assumed and the cited `given-turns`, have a published or
+Twelve boxes, ten assumed, the cited `given-turns` and the checked
+`given-linear` (for its remaining inputs, in part), have a published or
 textbook proof: five in full and seven in part. They come right after the
 main sequence, in this order: most checked results resting on them first. Each
 line names the box, the proof to formalize and where its item is below. If a
@@ -139,12 +129,13 @@ shorter or more elementary proof turns up, use it instead and say how it differs
    hypothesis `TurnsFromTransitivity`. Proving it, or the weaker statement
    the uses need, is the `turns` plan in
    [Work in progress and plans](#work-in-progress-and-plans).
-2. `given-linear` (45), in part. Still assumed on the map. `SignalFrames`
-   proves affine frame changes in one space dimension under named frame and
-   clock assumptions. The route by Zeeman's theorem drops the frame
-   assumptions of `SignalFrames` but still fixes the stretch by clock-rate
-   reciprocity, reads S2 as the strict light-cone order and needs at least
-   two space dimensions. It is in progress (Work in progress and plans).
+2. `given-linear` (45), in part. Now a checked box: `Causality.relativity_iff`
+   and `poincare_of_relativity` prove that every change of frame is a
+   Poincaré map, from S1 read as a group and S2 read as the strict light-cone
+   order. Three inputs stay open: that every speed below `c` is possible in
+   every direction (the order reading), clock-rate reciprocity (Einstein 1905,
+   Section 3, fixes the same factor by symmetry), and at least two space
+   dimensions. Items in Relativity and particles.
 3. `given-vertex` (29). Perturbation theory on the free fields, from the Dyson
    series. Item in Relativity and particles.
 4. `given-two-derivatives` (23), in part. The exact form is false, since the
@@ -206,31 +197,42 @@ surface fails; whether the version for readable records holds is open.
 
 ### Relativity and particles
 
-- [ ] `given-linear`. Justify the time order and availability of clock
-  records from an operational model of S2. Derive reciprocity, isotropy
-  and composition from a precise observer model for S1.
-- [ ] In three spatial dimensions derive a spanning family of signal paths
-  from the observer model. Extend the one-dimensional boost classification
-  to rotations and boosts in different directions. The affine part is proved.
-- [ ] `given-linear` by Zeeman's theorem, which would settle both items
-  above. Read S2 as an order on events: `p` can influence `q` exactly when
-  `q` is inside the future light cone of `p`, with the same `c` in every
-  frame. Read S1 as: a change of frame is a one-to-one map of all events onto
-  all events, and its inverse is a change of frame. When space has at least
-  two dimensions, every such map is a Lorentz map that keeps the direction of
-  time, times a uniform stretch, plus a shift
-  ([Zeeman 1964](https://doi.org/10.1063/1.1704140)). Composition, isotropy,
-  reciprocity, continuity and linearity are then consequences, not inputs.
-  In progress: see [Work in progress and plans](#work-in-progress-and-plans)
-  (plan `lean/drafts/given-linear/PLAN.md`), which fixes the stretch by
-  clock reciprocity for now.
-- [ ] Fix the stretch from a mass in place of clock reciprocity. A uniform
+- [ ] `given-linear`: derive the order reading of S2. S2 alone says that
+  influence stays inside the closed light cone. `Causality.Relativity` reads
+  it as the strict order `BeforeC c` (`q` can be reached from `p` by a signal
+  slower than `c`), which also takes every speed below `c` to be possible in
+  every direction, the same in every frame. Derive this from an operational
+  model of signals. Or start from light signals: by Zeeman's Lemma 1 a
+  bijection that keeps the light-like relation both ways keeps the order
+  (`CausalCone.lightBefore_iff_order` is its key step), and
+  [Borchers and Hegerfeldt 1972](https://doi.org/10.1007/BF01645780) treat
+  maps that keep only light-like separation. That route takes light to reach
+  every direction in place of every slower speed.
+- [ ] `given-linear`: derive clock-rate reciprocity (`ClockReciprocity`, the
+  field `reciprocity` of `Causality.Relativity`), or replace it. Without it
+  the result is a Lorentz map times a stretch, plus a shift
+  (`CausalLorentz.zeeman`; `Causality.dilation_not_relativity`). Einstein
+  (1905, Section 3) fixes the same factor from `φ(v)φ(-v) = 1` and the
+  symmetry `φ(v) = φ(-v)` of a rod across the motion.
+  `CausalFrames.poincare_of_fixed` already fixes the stretch of one map that
+  keeps a place across its motion, and `boostFrames_relativity` uses it for
+  the boosts along one direction. Find a condition on the whole group, read
+  from S1, under which every member has stretch 1, and prove that it turns
+  `CausalFrames.Causal c G` into `Causality.Relativity c G`.
+- [ ] `given-linear`: the number of space dimensions is an input.
+  `poincare_of_relativity` needs at least two (`plane_relativity`: it fails
+  in one) and `relativity_iff` is stated for three. No box derives it.
+  Müller and Masanes (2013), cited in the essay, relate three dimensions of
+  space to the bit under assumptions of their own.
+- [ ] Fix the stretch from a mass in place of clock-rate reciprocity
+  (`ClockReciprocity`, an extra input of `given-linear`). A uniform
   stretch by `λ` multiplies every clock rate by `1/λ`. If some particle has
   mass `m`, its Compton frequency `mc²/ħ` is a law of physics, so by S1 it is
   the same in every frame, and `λ = 1`. This uses a massive particle, which the
   map reaches only in Step 7; name that dependency on the box.
 - [ ] One theorem for `E² = (pc)² + (mc²)²` from the readings of S1 and S2.
-  Compose the Zeeman result (with the stretch fixed) and the four-momentum
+  Compose `Causality.poincare_3d` (the stretch fixed by clock-rate
+  reciprocity) or `CausalFrames.boost_along_apply` and the four-momentum
   theorems of audit B3-1 (`fourMomentum_mass_shell`,
   `energy_momentum_of_frames`): for every change of frame, the energy and
   momentum of a body of mass `m` satisfy the relation. Its only further input
@@ -509,10 +511,6 @@ proof-map audit are being merged into this section too. A line that says
   and `p = γmw` by hand through `Relativity.energy_momentum` with `c = 1`.
   Rebuild it on `Relativity.energy_momentum_lorentz` with the family
   `Relativity.lorentz 1` (audit B3-1).
-- [ ] `SignalFrames.affine_frames` and `top_speed` are on `top-speed`, S2
-  lists `ClockSignals`, and `top-speed` names the clock reading. Cite
-  `affine_of_spanning_signals` on `given-linear` or `frames` (audits B3-4
-  and B3-6).
 
 **Fields and QED**
 
@@ -609,9 +607,11 @@ checkmark and leaves the physical premise open.
   Include closed universes and incomplete sheets. See
   [Bousso, sections IV and VI](https://arxiv.org/pdf/hep-th/0203101#page=16).
 - [ ] Derive the required gravitational dynamics from S1 to S4. In
-  particular, close the inputs to `given-linear`, `given-two-derivatives`, `einstein` and
-  `given-rays`. Keep Jacobson's local entropy law out of this derivation
-  so the proof cannot assume the area dependence it is meant to explain.
+  particular, close the remaining inputs to `given-linear` (the order
+  reading, clock-rate reciprocity, the dimension of space),
+  `given-two-derivatives`, `einstein` and `given-rays`. Keep Jacobson's
+  local entropy law out of this derivation so the proof cannot assume the
+  area dependence it is meant to explain.
 
 ### Supply one route to the upper bound
 
@@ -965,6 +965,37 @@ as assumptions even when all the mathematics downstream has been checked.
   gives an invariant speed. `lorentz_signal_family` supplies an example.
   In any finite spatial dimension, including three, a homogeneous map is
   affine given signal rays spanning spacetime (`affine_of_spanning_signals`).
+- [x] **`given-linear` by Zeeman's theorem.** In
+  [CausalCone.lean](lean/FromAxioms/CausalCone.lean),
+  [CausalAffine.lean](lean/FromAxioms/CausalAffine.lean),
+  [CausalLorentz.lean](lean/FromAxioms/CausalLorentz.lean),
+  [Causality.lean](lean/FromAxioms/Causality.lean) and
+  [CausalFrames.lean](lean/FromAxioms/CausalFrames.lean), S2 is read as the
+  order `BeforeC c` (`q` can be reached from `p` by a signal slower than `c`),
+  kept by every change of frame, and S1 as a group of one-to-one maps of all
+  events onto all events. When space has at least two dimensions,
+  `affine_of_causal` makes a map that keeps the order both ways affine and
+  `zeeman` makes it a Lorentz map times a stretch, plus a shift (Zeeman 1964,
+  by a different route: parallel light rays from their shadows, additivity
+  from parallelograms, real multiples from
+  `SignalFrames.affine_of_spanning_signals`).
+  Clock-rate reciprocity fixes the stretch (`poincare_of_causal`,
+  `poincare_of_relativity`). In 3+1, `relativity_iff`: a group meets
+  `Relativity c` exactly when it lies in `poincareGroup`. These inputs are
+  needed: `dilation_not_relativity` (reciprocity), `one_way_example`
+  (inverses), `plane_relativity` (two space dimensions);
+  `galilean_not_relativity` breaks S2, and `reflection_mem_poincareGroup`
+  shows the orientation of space is not fixed. Without reciprocity,
+  `boostFrames_relativity` derives `Frames.Relativity` (isotropy,
+  reciprocity, closure) for the boosts along one direction of a group meeting
+  `Causal c`, given the boost form (`IsBoostAlong`) and one moving boost;
+  `frames_of_relativity` derives `C v = -(v/c²) A v`, so `K = 1/c²`. In two
+  or more space dimensions the order reading, with clock-rate reciprocity,
+  takes the place of the frame and clock hypotheses of `SignalFrames`, and
+  its spanning signal rays follow from the order. `SignalFrames` is not
+  superseded in one space dimension, where the order alone does not give
+  straight lines (`plane_example`), and its `affine_of_spanning_signals` is a
+  step of `affine_of_causal`.
 - [x] In [Helicity.lean](lean/FromAxioms/Helicity.lean), the changes of frame
   that keep a light ray's momentum are exactly the plane motions, with a
   mirror (`light_ray_little_group`). Each massless particle of whole-number

@@ -190,7 +190,7 @@ def framesOf (Vel : Set ℝ) (φ : ℝ → Event → Event) : Frames where
 theorem framesOf_mat (Vel : Set ℝ) (φ : ℝ → Event → Event) (v : ℝ) :
     (framesOf Vel φ).mat v = matOf (φ v) v := rfl
 
-/-- **`given-linear`: straightness from S1.** Take a family of changes of frame `φ v`, one for
+/-- **Straightness from S1.** Take a family of changes of frame `φ v`, one for
 each velocity `v` in `Vel`. Let each be homogeneous and continuous, with the origin of the new
 frame moving at `v`. Then the family is a `Frames` family in the sense of `Relativity.lean`:
 each `φ v` is the matrix `F.mat v`, after a shift `φ v 0` that only resets the new clock. -/

@@ -81,6 +81,11 @@ import FromAxioms.SmallestLength
 import FromAxioms.Evolution
 import FromAxioms.FrameLines
 import FromAxioms.SignalFrames
+import FromAxioms.CausalCone
+import FromAxioms.CausalAffine
+import FromAxioms.CausalLorentz
+import FromAxioms.Causality
+import FromAxioms.CausalFrames
 import FromAxioms.PartOnePremises
 
 /-!
@@ -118,6 +123,10 @@ Each file follows one step of the page.
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
 | 6 | `SignalFrames` | clock signals give continuous frames and an invariant speed |
+| 6 | `CausalCone`, `CausalAffine` | light rays from the order of S2; a map keeping it is affine |
+| 6 | `CausalLorentz` | Zeeman's theorem: a Lorentz map times a stretch, plus a shift |
+| 6 | `Causality` | S1, S2 and clock-rate reciprocity give the Poincaré group |
+| 6 | `CausalFrames` | boosts along one direction meet the frame laws without reciprocity |
 | 7 | `Spin`, `Wigner` | mass and spin, and a particle built from them |
 | 7 | `Helicity` | the little group of a light ray, and two helicity states per massless particle |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |

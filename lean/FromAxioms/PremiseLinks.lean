@@ -26,20 +26,21 @@ open Matrix Filter Topology
 
 noncomputable section
 
-/-! ## The assumed box on frame changes -/
+/-! ## The frame assumptions of the one-dimensional proofs -/
 
 section Frames
 
 open FrameLines Relativity
 
-/-- **`given-linear`, as Lean reads it.** Each change of frame is continuous, and it keeps
-the direction of the `x` axis: the image of the unit of place lies on the positive side of
-the image of the origin event. -/
+/-- **The frame assumptions of the one-dimensional proofs.** Each change of frame is
+continuous, and it keeps the direction of the `x` axis: the image of the unit of place lies
+on the positive side of the image of the origin event. `SignalFrames` derives both. -/
 def ContinuousKeepsAxis (Vel : Set ℝ) (φ : ℝ → Event → Event) : Prop :=
   (∀ v ∈ Vel, Continuous (φ v)) ∧ ∀ v ∈ Vel, 0 < φ v ![1, 0] 0 - φ v 0 0
 
-/-- **Galileo or Einstein from S1 and the assumed box.** S1 supplies homogeneity and the
-relativity principle for the maps. The assumed box supplies continuity and the kept axis. -/
+/-- **Galileo or Einstein from S1 and `ContinuousKeepsAxis`.** S1 supplies homogeneity and
+the relativity principle for the maps. `ContinuousKeepsAxis` supplies continuity and the
+kept axis. -/
 theorem galileo_or_einstein_of_given_linear (Vel : Set ℝ) (φ : ℝ → Event → Event)
     (hom : ∀ v ∈ Vel, Homogeneous (φ v)) (origin : ∀ v ∈ Vel, OriginMoves (φ v) v)
     (h : MapRelativity Vel φ) (clock : ∀ v ∈ Vel, φ v 0 = 0)
@@ -54,7 +55,7 @@ theorem galileo_or_einstein_of_given_linear (Vel : Set ℝ) (φ : ℝ → Event 
   rwa [h0, sub_zero] at h2
 
 /-- The hypotheses can hold: the Lorentz maps meet every hypothesis of
-`galileo_or_einstein_of_given_linear`, the assumed box included. -/
+`galileo_or_einstein_of_given_linear`, `ContinuousKeepsAxis` included. -/
 theorem given_linear_can_hold (c : ℝ) (hc : 0 < c) :
     (∀ v ∈ (lorentz c).Vel, Homogeneous (mapsOf (lorentz c) v)) ∧
       (∀ v ∈ (lorentz c).Vel, OriginMoves (mapsOf (lorentz c) v) v) ∧
