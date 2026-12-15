@@ -12,6 +12,7 @@ import FromAxioms.Capacity
 import FromAxioms.Shannon
 import FromAxioms.Bell
 import FromAxioms.Locc
+import FromAxioms.NoisyBell
 import FromAxioms.Relativity
 import FromAxioms.Spin
 import FromAxioms.Exchange
@@ -189,6 +190,7 @@ import FromAxioms.Reconstruction
 import FromAxioms.DeviceExample
 import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
+import FromAxioms.MomentumReadout
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
 import FromAxioms.FrameLines
@@ -258,8 +260,10 @@ Each file follows one step of the page.
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
+| 4 | `MomentumReadout` | the two measured distributions in Heisenberg's inequality |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
+| 5 | `NoisyBell` | white noise and the exact CHSH threshold for the singlet settings |
 | 5 | `PairPauli`, `PairLocal` | Pauli coordinates of a pair, local unitaries, pure states |
 | 5 | `PairLength`, `PairStates` | two bits are two qubits: density matrices, the trace rule |
 | 5 | `PairCenter` | the fixed center and invariant inner product of a pair |
