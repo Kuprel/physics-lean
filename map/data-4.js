@@ -319,8 +319,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   ];
 })());
 
-/* Theorems proved in the latest pass. The map draws these boxes and names in green.
-   Replace this list when the next pass lands, so green keeps meaning the latest proofs. */
+/* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
   { id: 'given-turns', name: 'higher_sphere_classification', say: 'In odd ambient dimensions from five up, only dimension seven allows a proper closed connected transitive rotation group.' },
   { id: 'given-weights', name: 'weight_reduction', say: 'Commuting rotations give a fixed pole and a plane for each pair of opposite weights.' },

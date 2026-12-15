@@ -423,9 +423,10 @@ DONE  Apart.products_of_separate_labs derives all products from separate
   and quaternion_excluded use this implication. classical_setup works at
   every positive pair of sizes. locked_marginals and locked_without_products
   allow every local distribution separately but forbid the outcome 01.
-OPEN  given-labs. Justify the operational and topological inputs of
-  Apart.Setup for general systems. The locked example refutes A2 alone.
-  It does not settle logical independence from all five axioms.
+  Separate preparations (Apart.SeparateLabs) are part of the setting.
+OPEN  given-conditioning. Justify the remaining inputs of Apart.Setup
+  for general systems. These are separating tests, valid conditioning,
+  positive weights, a compact normalized base and a closed joint cone.
 
 given-action
   A reciprocal spin-2 operator is an extra input. See Forces and geometry.

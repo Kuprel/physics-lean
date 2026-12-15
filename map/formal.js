@@ -3,7 +3,8 @@ window.MAP_LEAN = {"files":119,"theorems":3897};
 window.MAP_LINKS = {
   "setting>given-compact": {"kind":"premise","path":["Symmetries:reversible_compact_of_finiteShape","Symmetries:reversible"]},
   "A1>given-compact": {"kind":"premise","path":["Symmetries:reversible_compact_of_finiteShape","Symmetries:FiniteShape"]},
-  "given-labs>given-products": {"kind":"premise","path":["Apart:products_of_separate_labs","Apart:ClosedCone"]},
+  "setting>given-products": {"kind":"premise","path":["Apart:products_of_separate_labs","Apart:SeparateLabs"]},
+  "given-conditioning>given-products": {"kind":"premise","path":["Apart:products_of_separate_labs","Apart:ClosedCone"]},
   "A2>given-products": {"kind":"premise","path":["Apart:products_of_separate_labs","StateCount:LocalTomography"]},
   "A2>complex-only": {"kind":"premise","path":["Apart:quaternion_excluded","StateCount:LocalTomography"]},
   "given-products>complex-only": {"kind":"proof","path":["Apart:quaternion_excluded","Apart:Setup.products"]},

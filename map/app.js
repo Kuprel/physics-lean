@@ -138,7 +138,7 @@
     const b = L.byId[n.id], extra = n.k === 'pr' ? n.unproved.length : 0;
     const above = many(extra, 'assumed, cited or open box', 'assumed, cited or open boxes') + ' on every route above';
     const g = el('g', {
-      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : '') + (isFresh(n) ? ' fresh' : ''),
+      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
       'aria-label': n.t + '. ' + KIND[n.k] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + '.'
     });
@@ -417,7 +417,7 @@
       (n.srcNote ? `<p class="note">${esc(n.srcNote)}</p>` : '');
   }
   function recentList() {
-    return RECENT.map(r => `<li><button type="button" class="link fresh" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
+    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   const linkNotes = {
     premise: 'Stated premise. The argument uses this input as a hypothesis.',
@@ -482,7 +482,6 @@ ${zoom}
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
 <li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has a complete route above it with no box that is assumed, cited or open; an ordinary box needs every box above it, while a box marked as having alternatives needs only one of them. An arrow on that route may still lack a Lean proof. A tag such as +3 counts the assumed, cited or open boxes that every route above it passes through.</span></li>
-<li><span class="sw pr fresh"></span><span><b>Recently proved.</b> A checked box drawn in green, for the latest proofs listed below.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
 <li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
@@ -494,7 +493,7 @@ ${zoom}
 <li>${line('4 3')}<span><b>Other link.</b> A citation or an open question.</span></li>
 <li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
-${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
+${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul>` : ''}
 <h3>Search</h3>
 ${find}
 <h3>What remains</h3>
@@ -1029,7 +1028,7 @@ ${find}
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.k === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
-        `<article class="item${RECENT.some(r => r.id === n.id) ? ' fresh' : ''}" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
+        `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
         `<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
     }).join('');
@@ -1387,7 +1386,8 @@ ${find}
 
   /* ---------- start ---------- */
   function fromHash(animate) {
-    const id = decodeURIComponent((location.hash || '').slice(1));
+    const hash = decodeURIComponent((location.hash || '').slice(1));
+    const id = hash === 'given-labs' ? 'setting' : hash;
     if (byId[id]) {
       if (pinned !== id) { pinned = id; kept = null; }
       hideHint(); paint(); show(); center(id, animate);
