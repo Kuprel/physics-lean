@@ -71,9 +71,16 @@ DONE  W2. KadisonWigner.eq_conj_or_conj_transpose and affine_wigner give
 OPEN  D3. Dynamics. Identify the connected reversible group as PU(4)
   in the chosen coordinates. Derive an entangling change. Justify the
   local changes and interaction before using TwoQubitGroup.reachable_iff.
-OPEN  N1 to N5. Finite systems. Build the many-bit coordinates, prove
-  generation by two-qubit gates and use A3 to pass from powers of two to
-  any number of levels under the matrix hypotheses.
+DONE  N1. ManyBitPauli.trace_pauliString_mul, expand_hermitian and
+  exists_unique_trace_rule_many recover the entire Hermitian matrix
+  from a register of local Pauli readings. Positivity is a separate step.
+DONE  N2. GroupFromGenerators.specialUnitary_subset uses a Hermitian
+  basis and the inverse function theorem in any finite dimension.
+DONE  N3. ManyQubitGroup.unitary_of_two_qubit gives exact generation
+  up to phase given all one- and two-site Pauli rotations. A quarter
+  turn adds a site to a shorter string. N4 and N6 must supply these gates.
+OPEN  N4 and N5. Derive the states, changes and effects of the register.
+  Use A3 to pass to any number of levels under the matrix hypotheses.
 OPEN  N6a and N6b. Reconstruction. Construct compatible coordinates from
   the tables and check states, effects, reversible changes and probabilities
   under one embedding. Apply the finite result to that model.

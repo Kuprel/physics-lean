@@ -109,6 +109,9 @@ import FromAxioms.FieldLinks
 import FromAxioms.Helicity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
+import FromAxioms.ManyBitPauli
+import FromAxioms.GroupFromGenerators
+import FromAxioms.ManyQubitGroup
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
