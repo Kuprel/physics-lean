@@ -30,7 +30,9 @@
   const KINDS = (window.MapModel && window.MapModel.LINK_KINDS) || {};
   L.edges.forEach(e => {
     e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
-    e.style = e.evidence.kind === 'proof' ? 'proof' : e.evidence.kind === 'premise' ? 'premise' : 'words';
+    const {kind, path} = e.evidence;
+    e.style = kind === 'proof' ? 'proof' : kind !== 'premise' ? 'words' :
+      path && path.length >= 2 ? 'checked-input' : 'premise';
     e.gap = e.style === 'words' && (KINDS[e.evidence.kind] || { cat: 'arrow' }).cat === 'arrow';
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
@@ -341,7 +343,8 @@
     const S = new Set(n.anc); S.add(n.id);
     const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
     const proofs = edges.filter(e => e.style === 'proof').length;
-    const premises = edges.filter(e => e.style === 'premise').length;
+    const matched = edges.filter(e => e.style === 'checked-input').length;
+    const unmatched = edges.filter(e => e.style === 'premise').length;
     let s = 'Lean checked the stated result under its hypotheses. ';
     const some = n.unprovedSome.length;
     if (n.unproved.length) s += (some ? 'Every route above it includes ' : 'Its proof paths include ') +
@@ -349,7 +352,9 @@
     if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
       ' on some routes but not all, and one complete route is enough. ';
     if (edges.length) s += 'The paths above contain ' + many(proofs, 'Lean proof link', 'Lean proof links') + ', ' +
-      many(premises, 'stated premise', 'stated premises') + ' and ' + many(edges.length - proofs - premises, 'other link', 'other links') + '.';
+      many(matched, 'checked premise', 'checked premises') +
+      (unmatched ? ', ' + many(unmatched, 'unmatched premise', 'unmatched premises') : '') + ' and ' +
+      many(edges.length - proofs - matched - unmatched, 'other link', 'other links') + '.';
     return s;
   }
   const GITHUB = 'https://github.com/kuprel/physics-lean/blob/main/lean/';
@@ -420,7 +425,7 @@
     return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   const linkNotes = {
-    premise: 'Stated premise. The argument uses this input as a hypothesis.',
+    premise: 'Unmatched premise. This input is listed on the map. The index has yet to find a matching Lean statement.',
     missing: 'Separate proofs. No dependency between the listed Lean theorems was found.',
     context: 'The physical interpretation is explained in words.',
     open: 'This arrow concerns an open question.',
@@ -430,8 +435,11 @@
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
-    const explanation = kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' +
-      '<code>' + path.map(esc).join(' → ') + '</code>' : linkNotes[kind];
+    const note = e.style === 'checked-input' ?
+      (byId[e.from].k === 'setting' ? 'Checked premise. The Lean statement refers to this part of the setting.' :
+        'Checked premise. The theorem takes this input as a hypothesis.') :
+      kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
+    const explanation = note ? note + '<code>' + path.map(esc).join(' → ') + '</code>' : linkNotes[kind];
     return '<li>' + label + explanation + '</li>';
   }
   let shownId = null, kept = null;
@@ -488,8 +496,8 @@ ${zoom}
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
-<li>${line()}<span><b>Proof.</b> A listed theorem uses an earlier theorem, directly or through other declarations. The index reads Lean’s compiled proof terms.</span></li>
-<li>${line('1 3')}<span><b>Premise.</b> The map records a starting point or hypothesis. The proof takes it as given.</span></li>
+<li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
+<li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>
 <li>${line('4 3')}<span><b>Other link.</b> A citation or an open question.</span></li>
 <li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
