@@ -1,18 +1,28 @@
 PHYSICS TO PROVE
 
+FINITE QUANTUM THEORY
+
+quantum-theory
+  Apply Reconstruction.quantum_theory to one family of complex matrix
+  laboratories. Verify the joint laboratory rules and the device rules
+  in every required chart, using the same preparations, tests and dynamics
+  throughout.
+
 RELATIVITY AND PARTICLES
 
 all-particles
-  Construct the unitary particle representations on square-integrable
-  wavefunctions. Choose measurable frames on each momentum shell, pass to
-  equality almost everywhere and prove strong continuity.
-
-all-particles
-  Complete Wigner's classification of the positive-energy particle
-  representations. Prove irreducibility and exhaustion for nonzero momenta.
-  Treat continuous spin beyond finite polarization spaces.
+  Distinguish the massive spin and finite helicity labels up to unitary
+  equivalence. Construct the continuous-spin representations and distinguish
+  their labels. Prove these families exhaust the strongly continuous
+  irreducible unitary representations of the Poincaré double cover on
+  separable Hilbert spaces with positive energy and nontrivial translations.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
+
+free-field
+  Complete the finite lattice Fock space with positive stiffness. Construct
+  a self-adjoint Hamiltonian and prove that its unitary evolution preserves
+  the finite-particle domain. On that domain derive q″ = −Kq in real time.
 
 free-field
   Derive the free Klein-Gordon and Dirac equations on the respective
@@ -47,6 +57,12 @@ g-two
 g-two
   Calculate the one-loop correction (g − 2)/2 = α/(2π).
 
+hydrogen
+  Construct the attractive Coulomb Hamiltonian on L²(ℝ³) from its energy
+  form. Prove its negative-energy eigenspaces are exactly the spans of
+  the regular modes in Hydrogen.span_regular, with multiplicity n² before
+  adding spin.
+
 FORCES AND SPACETIME
 
 equivalence
@@ -59,8 +75,9 @@ given-action
   shear kinetic energy and its normalization from that action.
 
 given-two-derivatives
-  Justify the derivative expansion for electromagnetic and gravitational fields.
-  Bound its coefficients, remainder and range of validity.
+  Derive a low-energy expansion to a stated order for specified models of
+  electromagnetism and gravity. Bound the coefficients and remainder over a
+  stated energy range. Identify when DerivativeExpansion.error_bound applies.
 
 symmetry-group
   Derive closure of the charge matrices under commutators from the emission of
@@ -75,8 +92,10 @@ curvature
   cancellation of its inhomogeneous terms in the Riemann and Einstein tensors.
 
 maxwell-curved
-  Prove tensorial covariance of Maxwell's equations on a patch and recover the
-  flat divergence law for general fields.
+  Prove covariance of Maxwell's equations under changes of coordinates on
+  overlapping charts. For a flat metric in inertial coordinates identify
+  Maxwell.current on the field strength of any potential with
+  Links.potentialOperator at coefficients 1 and −1.
 
 given-rays
   Derive timelike and null geodesic motion and recover uniform straight-line
@@ -124,17 +143,18 @@ given-horizon-fields
   prescription and normalization.
 
 kms
-  Derive the KMS boundary relation with operator order exchanged. Match the
-  normalized continuum modes and their adjoints to accelerated observers'
-  particle counts.
+  For the accelerated vacuum, prove strip analyticity and identify the
+  two distributional boundary values with opposite operator order.
+  Match normalized continuum modes and their adjoints to particle counts.
 
 black-hole-temperature
   Derive the late-time outgoing spectrum after stellar collapse and distinguish
   it from an equilibrium thermal state.
 
 given-entropy-flow
-  Construct a matter model with differentiable, nonzero entropy flux satisfying
-  the light-sheet gradient and initial-cut bounds.
+  Derive the light-sheet gradient bound for a differentiable entropy flux
+  from a specified matter model and explicit assumptions on its gradients.
+  Exhibit a positive flux at the initial cut and verify the expansion bound.
 
 given-slab
   For opposite light sheets of an isolated slab, prove equality of the entropy
@@ -180,9 +200,10 @@ information-paradox
   extremal surface and the rise and fall of radiation entropy.
 
 cardy
-  Prove Cardy's high-energy count for a two-dimensional conformal theory under
-  explicit spectral and modular assumptions. Match both chiral sectors to a
-  rotating BTZ black hole.
+  For a two-dimensional conformal theory, derive Cardy's count in a specified
+  energy window from explicit spectral and modular assumptions. When both
+  chiral energies are large, bound the error in PhysicalInputs.CardyEstimate
+  and use BTZ.rotating_cardy to compare with the horizon entropy.
 
 hawking-page
   Compute the vacuum mass −1/(8G) of global AdS₃ with the same energy
@@ -203,8 +224,9 @@ anomalies
   gauge theory.
 
 charges
-  Construct colour singlets for a quark-antiquark pair and three quarks. Derive
-  the charges of the uud and udd valence states.
+  Construct colour singlets for a quark-antiquark pair and three quarks.
+  Derive the total charge operator on the uud and udd states and recover
+  Charges.proton and Charges.neutron from its eigenvalues.
 
 formula
   Classify the leading gravity, gauge, matter, Higgs and Yukawa terms for the
@@ -221,17 +243,27 @@ formula
 READABLE INFORMATION
 
 equal-record
-  Derive the operational count of perfectly readable labels from preparations
-  and one distinguishing measurement in a finite system.
+  Build an AreaCapacity.Region from a reconstructed N-level system. Let
+  reads W mean that one measurement distinguishes W preparations perfectly.
+  For N ≥ 1 use Capacity.capacity_le_mixed and a basis measurement to prove
+  the largest count is N. Apply AreaCapacity.perfect_readout_states to
+  uniform records.
+
+strong-subadditivity
+  Define quantum conditional mutual information by partial traces. Use
+  StrongSubadditivity.strong_subadditivity to prove its nonnegativity
+  and deduce that discarding a subsystem cannot increase mutual information.
 
 equal-record
   For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
   I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
 
 equal-record
-  Show how a fair bit encoded in two orthogonal qubit states carries log 2 nats
-  despite zero entropy difference between its average state and the maximally
-  mixed reference.
+  Prove the Holevo bound for a finite ensemble and one measurement.
+  Combine it with Fano's bound to show (1−ε) log W ≤ log N + h(ε) for
+  W equiprobable messages in N levels with decoding error ε. For two
+  equiprobable orthogonal qubit states, recover log 2 nats of readable
+  information even though the average state is the maximally mixed reference.
 
 BONUS RESEARCH QUESTIONS
 
@@ -274,29 +306,27 @@ entropy-bound
   https://arxiv.org/abs/1404.5635 and https://arxiv.org/abs/1611.05821.
 
 saturation
-  Explain horizon saturation in the same model. Construct readable microstates
-  and reversible transfer. Does equality require discrete areas A = 4 ℓ_P² log
-  N, or does the relative deficit vanish only in the large-area limit?
+  Construct readable horizon microstates and a reversible transfer in the
+  same physical model. Which areas, if any, admit exact saturation? Does
+  the fractional shortfall vanish for large areas? Separate the physical
+  deficit from the rounding loss in AreaCapacity.rounding_deficit.
 
 FINITE QUANTUM SYSTEMS
 
 bell
-  How much noise destroys Bell nonlocality? For one copy of ρ(v) = v |ψ⁻⟩⟨ψ⁻| +
-  (1-v) I/4, determine the critical visibility for a local model for all
-  projective measurements. Use Locc.singlet_chsh_sqrt_two to obtain 2√2 v in
-  magnitude for those settings. The general threshold is the reciprocal of the
-  real Grothendieck constant of order three
-  (https://arxiv.org/abs/quant-ph/0606138). A certified improvement on the
-  bounds (https://arxiv.org/abs/2302.04721) is a useful intermediate result.
+  For one copy of ρ(v) = v |ψ⁻⟩⟨ψ⁻| + (1−v) I/4, determine the critical
+  visibility for a local model for all projective measurements. It is the
+  reciprocal of the real Grothendieck constant of order three
+  (https://arxiv.org/abs/quant-ph/0606138). Certify or improve the estimates
+  reported at https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
+  compare with the published bounds (https://arxiv.org/abs/2302.04721).
 
 strong-subadditivity
   Does the four-party Zhang-Yeung inequality hold for quantum states? For all
   finite density matrices on ABCD, prove 2 I(A,B|C) + I(A,C|B) + I(B,C|A) +
-  I(A,B|D) + I(C,D) ≥ I(A,B) or certify a counterexample. Define conditional
-  mutual information using partial traces and derive its nonnegativity from
-  StrongSubadditivity.strong_subadditivity first. The five-party violation
-  (https://arxiv.org/pdf/2612.06097#page=1) conditions on an extra quantum
-  register. The four-party question
+  I(A,B|D) + I(C,D) ≥ I(A,B) or certify a counterexample. The five-party
+  violation (https://arxiv.org/abs/2612.06097) conditions on an extra
+  quantum register. The four-party question
   (https://qiqc-op.com/problem/op_42d3766b44e3a89b/) has no such condition.
 
 bell
@@ -318,10 +348,11 @@ locc
   tensor power has nonnegative expectation on every vector of Schmidt rank at
   most two across the labs, for every d and n. Here P projects onto the
   normalized maximally entangled vector ∑ᵢ |ii⟩/√d. A single negative witness
-  suffices. Two copies are covered (https://arxiv.org/abs/2607.24479). A
-  preprint (https://arxiv.org/abs/2611.34921) claims examples for all copy
-  counts nearer the positive partial transpose boundary. The endpoint above
-  remains open (https://openquantumproblems.com/p/E2).
+  suffices. See the two-copy proof (https://arxiv.org/abs/2607.24479)
+  and a reported three-copy proof (https://hexagonmath.org/2611.00464v1).
+  The all-copy examples claimed at https://arxiv.org/abs/2611.34921 are
+  nearer the positive partial transpose boundary. The question here concerns
+  the endpoint (https://openquantumproblems.com/p/E2).
 
 quantum-theory
   How much noise can a quantum message survive? A qubit is unchanged with
@@ -360,7 +391,7 @@ holographic-theory
   S⁵ with N flux units and four-dimensional N = 4 SU(N) super Yang-Mills theory
   (https://arxiv.org/abs/hep-th/9711200).
 
-H
+our-universe
   Describe a cosmological horizon without an AdS boundary. Does the area bound
   apply to its records?
 
@@ -401,7 +432,7 @@ dark-sector
   Identify the source of dark matter and predict its abundance, gravitational
   effects and interactions with ordinary matter.
 
-our-universe
+dark-sector
   Explain the observed baryon asymmetry through the particle dynamics and
   expansion history of the universe.
 

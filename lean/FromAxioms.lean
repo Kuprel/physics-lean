@@ -188,6 +188,7 @@ import FromAxioms.OmitOutcome
 import FromAxioms.OperationalRegisters
 import FromAxioms.Reconstruction
 import FromAxioms.DeviceExample
+import FromAxioms.PerfectReadout
 import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
 import FromAxioms.MomentumReadout
@@ -294,6 +295,7 @@ Each file follows one step of the page.
 | 4, 5 | `OperationalRegisters` | reconstruction of states, gates and tests from experiments on one shared site |
 | 4, 5 | `Reconstruction` | quantum theory from A1 to A5 and the operational setting |
 | 4, 5 | `DeviceExample` | independent operations on the original tables of the complex matrix family |
+| 4, 5 | `PerfectReadout` | A3 for every complete measurement of the matrix family |
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |

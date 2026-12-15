@@ -114,6 +114,7 @@ ORDER = [
     ('OperationalRegisters', '4, 5 · OperationalRegisters', 'FromAxioms/OperationalRegisters.lean'),
     ('Reconstruction', '4, 5 · Reconstruction', 'FromAxioms/Reconstruction.lean'),
     ('DeviceExample', '4, 5 · DeviceExample', 'FromAxioms/DeviceExample.lean'),
+    ('PerfectReadout', '4, 5 · PerfectReadout', 'FromAxioms/PerfectReadout.lean'),
     ('QuantumExample', '4, 5 · QuantumExample', 'FromAxioms/QuantumExample.lean'),
     ('QuantumConsequences', '4, 5 · QuantumConsequences', 'FromAxioms/QuantumConsequences.lean'),
     ('Entanglement', '5 · Entanglement', 'FromAxioms/Entanglement.lean'),
