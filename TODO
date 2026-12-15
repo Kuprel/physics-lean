@@ -41,11 +41,6 @@ given-horizon-thermometry
   Rindler wedge. Normalize the modes with the Klein–Gordon product and
   derive both Bogoliubov coefficients, including their phase convention.
 
-kms-boundary-condition
-  Prove the Bisognano–Wichmann relation for the free scalar wedge algebra.
-  Identify vacuum modular flow with Lorentz boosts and derive the
-  accelerated temperature for all wedge observables.
-
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
   extended Schwarzschild solution. Prove the exterior KMS property in

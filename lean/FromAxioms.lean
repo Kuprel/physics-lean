@@ -213,6 +213,11 @@ import FromAxioms.WedgeBoost
 import FromAxioms.WedgeCorrelation
 import FromAxioms.DoubleCommutant
 import FromAxioms.VacuumAlgebra
+import FromAxioms.CyclicFlow
+import FromAxioms.WeylVacuum
+import FromAxioms.WedgeGroup
+import FromAxioms.WedgeDynamics
+import FromAxioms.BisognanoWichmann
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -656,6 +661,7 @@ Each file follows one step of the page.
 | 8 | `StripTransforms`, `ImaginaryTime`, `ModularFlow` | identify the full graph of the vacuum modular operator with the analytic generator via midpoint reflection and the resolvent |
 | 8 | `StripIntegral`, `WedgeWave`, `WedgeTest`, `WedgeDecay` | complex boosts of wedge-localized scalar waves and uniform spectral estimates from null derivatives |
 | 8 | `WedgeBoost`, `WedgeCorrelation`, `DoubleCommutant`, `VacuumAlgebra` | two orderings of the wedge covariance and equality of vacuum graphs on the Weyl generators and their double commutant |
+| 8 | `CyclicFlow`, `WeylVacuum`, `WedgeGroup`, `WedgeDynamics`, `BisognanoWichmann` | prove Bisognano–Wichmann for the scalar Weyl vacuum and derive the Unruh temperature for every bounded wedge observable |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
