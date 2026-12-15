@@ -595,9 +595,10 @@ ${find}
     return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28 - m.top - m.foot) / L.H)); };
   /* Labels. Up to 100% the type grows with the map, so every box shows its whole designed label at one
      size. Past 100% the type keeps its screen size and a closer box holds more lines: the first sentence,
-     the formula and the Lean names. Below READ px on screen a box shows no words, except the axiom tags,
-     the setting and the titles, which keep a readable screen size. */
-  const LABEL = 12.5, READ = 6.5, TAG = 11;
+     the formula and the Lean names. Below READ px on screen a box shows its short name instead, all names
+     at one size that fits every box but no more than NAME_MAX px on screen, and none once that falls
+     under NAME_MIN px. The axiom tags, the setting and the titles keep a readable screen size. */
+  const LABEL = 12.5, READ = 6.5, TAG = 11, NAME_MAX = 9, NAME_MIN = 5.9;
   const isFar = k => LABEL * k < READ;
   function lineBudget(k, h) {
     const fs = k >= 1 ? LABEL / k : LABEL, lh = fs * 1.28;
@@ -668,7 +669,7 @@ ${find}
     }
     return t.slice(0, cut).trim();
   }
-  const WEIGHT = { more: '500', eq: 'italic 600', code: '450', 'code fresh': '650', tag: '800' };
+  const WEIGHT = { more: '500', eq: 'italic 600', code: '450', 'code fresh': '650', tag: '800', name: '650' };
   const fontOf = (kind, fs) => (WEIGHT[kind] || '600') + ' ' + fs.toFixed(2) + 'px ' + (/code/.test(kind) ? MONO : DISPLAY);
   const widthOf = (t, kind, fs) => measure(t, fontOf(kind, fs));
   /* End a line with an ellipsis, shortened to fit. */
@@ -732,8 +733,13 @@ ${find}
       return slots > 0 ? rows.concat(extraLines(n, slots, width, Math.min(fs, LABEL / k))) : rows;
     }
     if (isFar(k)) {
-      const fs = Math.min(TAG / k, b.h * 0.62);
-      return n.k === 'ax' && fs * k >= 7 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
+      if (n.k === 'ax') {
+        const fs = Math.min(TAG / k, b.h * 0.62);
+        return fs * k >= 7 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
+      }
+      const fs = Math.min(nameSize(), NAME_MAX / k);
+      if (!n.n || fs * k < NAME_MIN) return [];
+      return window.MapLayout.nameLines(nameFitOf(n), fs).map(t => ({ t: t, k: 'name', fs: fs, lh: fs * window.MapLayout.NAME.LH }));
     }
     const budget = lineBudget(k, b.h), tag = tagOf(n);
     const widest = Math.max(...claim.map((t, j) => widthOf(t, j ? '' : tag, budget.fs)));
@@ -742,13 +748,18 @@ ${find}
     const slots = budget.n - claim.length;
     return slots > 0 ? rows.concat(extraLines(n, slots, width, budget.fs)) : rows;
   }
+  /* Every short name is drawn at one size, the largest at which all of them fit, so the far map reads
+     evenly and a zoom shows either every name or none. Both are measured once the fonts are in. */
+  let sharedName = 0;
+  const nameFitOf = n => n._name || (n._name = window.MapLayout.nameFit(n.n, t => widthOf(t, 'name', 100) / 100, n.k));
+  const nameSize = () => sharedName || (sharedName = Math.min(...NODES.filter(n => n.n).map(n => nameFitOf(n).fs)));
   let detailKey = '';
   /* Rows centered as a block on the box, by the middle of their capitals. */
   function layoutRows(n, rows) {
     const g = n._copy, b = n._box;
     while (g.firstChild) g.removeChild(g.firstChild);
     if (!rows.length) return;
-    const lhOf = row => row.fs * 1.28;
+    const lhOf = row => row.lh || row.fs * 1.28;
     const block = rows.reduce((sum, row) => sum + lhOf(row), 0);
     let y = b.y + (b.h - block) / 2 + lhOf(rows[0]) / 2 + rows[0].fs * 0.35;
     const maxY = b.y + b.h - 3;
@@ -1436,5 +1447,5 @@ ${find}
   window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
   keys(); paint();
   if (!fromHash(false)) { fit(false); intro(); }
-  if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; apply(); });
+  if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; sharedName = 0; NODES.forEach(n => { n._name = null; }); apply(); });
 })();

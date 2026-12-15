@@ -63,7 +63,7 @@ function textArgs(v) {
   }
   return out;
 }
-for (const n of nodes) for (const key of ['l', 't', 's', 'x', 'g', 'math', 'eq', 'srcNote']) {
+for (const n of nodes) for (const key of ['l', 'n', 't', 's', 'x', 'g', 'math', 'eq', 'srcNote']) {
   const v = n[key]; if (!v) continue;
   if (typeof v !== 'string') { bad(n.id + '.' + key + ' is not text'); continue; }
   if (/[\u2013\u2014]/.test(v)) bad('long dash in ' + n.id + '.' + key);
@@ -73,6 +73,29 @@ for (const n of nodes) for (const key of ['l', 't', 's', 'x', 'g', 'math', 'eq',
     if (!n.span && wpx > L.G.NODEW - 12) bad('label line too wide in ' + n.id + ': "' + line + '" (' + line.length + ' chars)');
   }
   if (key === 'l' && v.split('|').length > 3) bad('more than three label lines in ' + n.id);
+}
+
+/* 3a. short names. Every box but the axioms and the setting has a short name n, shown when the map is
+   too far out for its label: one to three words that tell the boxes apart. A soft hyphen (U+00AD) may
+   mark where a long word breaks. The map draws all names at one size, so each must fit its box (an open
+   box is narrower) in one or two lines at NAME.MIN or more, or every name on a small screen goes blank.
+   The width is the label measure, 6.5px a character at 12.5px, but names are set bolder and larger, so
+   wide letters count more and thin ones less. The classes follow the 650-weight system font, and on every
+   name the map has now this measure is at least as wide as the browser's, so a name that passes renders at
+   NAME.MIN or more. */
+const NAMEW = t => [...t].reduce((w, ch) => w + (/[ijlI.,:;'! ]/.test(ch) ? 0.5 : /[frt]/.test(ch) ? 0.7 : ch === '-' ? 0.85
+  : /[mM]/.test(ch) ? 1.65 : ch === 'w' ? 1.5 : ch === 'W' ? 1.85 : /\p{Lu}/u.test(ch) ? 1.4 : /[0-9=+]/.test(ch) ? 1.25 : 1.1), 0) * 6.5 / 12.5;
+const names = {};
+for (const n of nodes) {
+  if (n.k === 'ax' || n.k === 'setting') continue;
+  if (typeof n.n !== 'string' || !n.n.trim()) { bad(n.id + ' has no short name n'); continue; }
+  const flat = n.n.split('\u00AD').join('');
+  if (n.n !== n.n.trim() || /\s{2}|\||\u00AD\u00AD|\u00AD[\s-]|[\s-]\u00AD|^\u00AD|\u00AD$/.test(n.n)) bad('stray space, soft hyphen or | in the short name of ' + n.id);
+  if (flat.split(' ').length > 3 || flat.length > 16) bad('short name of ' + n.id + ' is longer than three words or 16 characters: ' + flat);
+  const fit = Layout.nameFit(n.n, NAMEW, n.k);
+  if (fit.fs < Layout.NAME.MIN) bad('short name of ' + n.id + ' fits only at ' + fit.fs.toFixed(1) + 'px, under ' + Layout.NAME.MIN + ': ' + fit.lines.join(' | '));
+  if (names[flat]) bad('short name ' + flat + ' used by both ' + names[flat] + ' and ' + n.id);
+  names[flat] = n.id;
 }
 
 /* 3b. publications: every reference names a work in sources.js, every work is

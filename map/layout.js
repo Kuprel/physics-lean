@@ -216,7 +216,39 @@
     return { W: P.W, H: P.H, byId: P.byId, rows: P.rows, edges: edges, G: G, rowTop: rowTop, curveClear: curveClear };
   }
 
-  const api = { compute: compute, G: G, rowTop: rowTop };
+  /* The short name a box shows when the map is too far out for its label: one line, or two lines broken
+     at a space, at a soft hyphen (U+00AD, shown as '-' at the break and dropped elsewhere) or after a
+     hyphen in a name of one word. width(t) is the width of t at a 1px font. Two lines stand close, LH
+     apart, and fill the height of the box. One line may run nearly the width of the box, but less in an
+     open box, whose round ends and '?' badge come in further (W1OP); two lines keep clear of the corner
+     badge and +N tag. The map draws every name at one shared size, so each name must fit at MIN map px
+     or more: about 6 screen px at the fit zoom of a 1536x730 window, a 1920x1080 laptop at 125% scaling. */
+  const NAME = { W1: G.NODEW - 10, W1OP: G.NODEW - 34, W2: G.NODEW - 28, ONE: 34, TWO: (G.NODEH - 7) / 1.86, LH: 0.92, MIN: 25.6 };
+  const SHY = '­';
+  /* The largest size of each form: one line, and the best break into two. fs is the larger of the two. */
+  function nameFit(text, width, kind) {
+    const flat = text.split(SHY).join(''), w1 = kind === 'op' ? NAME.W1OP : NAME.W1;
+    const one = { fs: Math.min(NAME.ONE, w1 / width(flat)), lines: [flat] };
+    let two = null;
+    const words = flat.includes(' ');
+    for (let i = 1; i < text.length; i++) {
+      const cut = text[i] === ' ' ? [text.slice(0, i), text.slice(i + 1)]
+        : text[i] === SHY ? [text.slice(0, i) + '-', text.slice(i + 1)]
+        : !words && text[i - 1] === '-' ? [text.slice(0, i), text.slice(i)] : null;
+      if (!cut) continue;
+      const lines = cut.map(t => t.split(SHY).join(''));
+      if (!lines[0].trim() || !lines[1].trim()) continue;
+      const w = Math.max(width(lines[0]), width(lines[1]));
+      if (!two || w < two.w) two = { w: w, lines: lines };
+    }
+    if (two) two = { fs: Math.min(NAME.TWO, NAME.W2 / two.w), lines: two.lines };
+    return { fs: Math.max(one.fs, two ? two.fs : 0), one: one, two: two,
+      lines: two && two.fs > one.fs ? two.lines : one.lines };
+  }
+  /* The lines of a name drawn at size fs: one line if it fits, else two. */
+  function nameLines(fit, fs) { return fit.one.fs >= fs || !fit.two ? fit.one.lines : fit.two.lines; }
+
+  const api = { compute: compute, G: G, rowTop: rowTop, NAME: NAME, nameFit: nameFit, nameLines: nameLines };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MapLayout = api;
 })(typeof window !== 'undefined' ? window : globalThis);

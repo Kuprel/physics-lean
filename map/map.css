@@ -212,6 +212,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node .cfill{display:none;stroke:none;pointer-events:none}
 .node text{font:600 12.5px/1.15 var(--font-display);fill:var(--ink);text-anchor:middle;pointer-events:none}
 .node .line.more{font-weight:500}
+.node .line.name{font-weight:650}
 .node .line.eq{font-style:italic}
 .node .line.code{font-family:var(--font-mono);font-weight:450}
 .node:not(.ax,.setting) .line.more,.node:not(.ax,.setting) .line.eq,.node:not(.ax,.setting) .line.code{fill:var(--muted)}
