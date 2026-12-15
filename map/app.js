@@ -9,7 +9,7 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { setting: 'Setting', ax: 'Axiom', pr: 'Checked by machine', as: 'Assumed', ci: 'Cited', op: 'Open' };
+  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open' };
   const startingPoint = n => n.k === 'ax' || n.k === 'setting';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
@@ -54,8 +54,12 @@
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
+    // Use the status ledger's test for a complete route, including its arrows.
+    // Keep the underlying proof kind for the graph and the Lean evidence.
+    n.status = n.k;
     if (MODEL) {
       const i = MODEL.info[n.id];
+      if (i.strict) n.status = 'strict';
       n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes); n.whole = i.whole;
     } else {
       n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
@@ -136,9 +140,9 @@
     const b = L.byId[n.id], extra = n.k === 'pr' ? n.unproved.length : 0;
     const above = many(extra, 'assumed, cited or open box', 'assumed, cited or open boxes') + ' on every route above';
     const g = el('g', {
-      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.span ? ' wide' : ''),
+      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + KIND[n.k] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + '.'
+      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b, 0, 'shape'));
@@ -176,7 +180,7 @@
       upSet = new Set(byId[id].anc); upSet.add(id);
       downSet = new Set(byId[id].desc); downSet.add(id);
       upSet.forEach(v => on.add(v)); downSet.forEach(v => on.add(v));
-    } else if (kindFilter) NODES.forEach(n => { if (n.k === kindFilter) on.add(n.id); });
+    } else if (kindFilter) NODES.forEach(n => { if (n.status === kindFilter) on.add(n.id); });
     else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
     placeTip();
@@ -326,9 +330,9 @@
       else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); }
     });
   }
-  const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.k}"></span>${esc(n.t)}</button>`;
-  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.k].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
-  const pill = n => `<span class="pill ${n.k}">${KIND[n.k]}</span>`;
+  const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.status}"></span>${esc(n.t)}</button>`;
+  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.status].toLowerCase()) ? n.s : n.k === 'ax' ? (/^A\d/.test(n.id) ? 'Part one' : 'Part two') : '';
+  const pill = n => `<span class="pill ${n.status}">${KIND[n.status]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
     if (n.id === 'setting') return 'The frame in which the axioms are stated. ' + rest;
@@ -438,7 +442,7 @@
       (n.srcNote ? `<p class="note">${esc(n.srcNote)}</p>` : '');
   }
   function recentList() {
-    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot pr"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
+    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot ${byId[r.id].status}"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   const linkNotes = {
     premise: 'Unmatched premise. This input is listed on the map. The index has yet to find a matching Lean statement.',
@@ -486,8 +490,9 @@
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
   }
-  const count = {}; NODES.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });
-  const wholeCount = NODES.filter(n => n.whole).length, proofCount = L.edges.filter(e => e.style === 'proof').length;
+  const count = { strict: 0, pr: 0 };
+  NODES.forEach(n => { count[n.status] = (count[n.status] || 0) + 1; });
+  const proofCount = L.edges.filter(e => e.style === 'proof').length;
   const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   function intro() {
     const touch = coarse.matches;
@@ -506,7 +511,8 @@ ${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw pr"></span><span><b>Checked by machine.</b> The statement is proved in Lean from the assumptions written in the theorem. A filled box has a route with no separate assumed, cited or open box. Individual theorems can still have conditions. See <b>Taken as given</b> and the statement for details. A tag such as +3 counts the assumed, cited or open boxes that every route above it passes through.</span></li>
+<li><span class="sw strict"></span><span><b>Proved from axioms in Lean.</b> At least one complete route uses only the axioms and the stated setting. Lean checks every step on that route. Individual theorems can still have conditions.</span></li>
+<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the theorem, but every route on the map still needs an extra input or an unverified link. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
 <li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
@@ -524,7 +530,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">${NODES.length} boxes: ${count.ax} axioms, one setting, ${count.pr} checked by machine, ${count.as} assumed, ${count.ci} cited, ${count.op} open. ${many(wholeCount, 'checked box has', 'checked boxes have')} a complete route above with no assumed, cited or open box. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -903,7 +909,7 @@ ${find}
     pinned = id; hovered = null; tapped = false; kept = null;
     if (id) { kindFilter = null; keys(); hideHint(); }
     paint(); show(); setHash(id, opts && opts.push);
-    panelStatus.textContent = id ? byId[id].t + '. ' + KIND[byId[id].k] + '. Its details are in the panel.' : '';
+    panelStatus.textContent = id ? byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.' : '';
     if (id && opts && opts.center) center(id, true);
   }
   /* Focus moves to the new heading of the panel, so a keyboard reader stays in the panel. */
@@ -1065,9 +1071,9 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', 'Checked by machine'], ['ax', 'Axioms'], ['setting', 'Setting']];
+    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
-      const items = order.filter(n => n.k === gr[0]);
+      const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
         `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
@@ -1122,7 +1128,7 @@ ${find}
     return out;
   }
   const index = NODES.map(n => ({
-    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.k]),
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold(n.x.replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
     src: (n.src || []).map(sourceOf).filter(r => r.s).map(r => ({
@@ -1209,8 +1215,8 @@ ${find}
   }
   function row(h, i) {
     const n = h.n, step = stepOf(n);
-    return `<li class="hit" role="option" id="hit-${i}" data-hit="${i}" aria-selected="false"><span class="dot ${n.k}"></span><span class="hit-t">${markUp(n.t, terms)}</span>` +
-      `<span class="hit-k">${esc(KIND[n.k])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
+    return `<li class="hit" role="option" id="hit-${i}" data-hit="${i}" aria-selected="false"><span class="dot ${n.status}"></span><span class="hit-t">${markUp(n.t, terms)}</span>` +
+      `<span class="hit-k">${esc(KIND[n.status])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
   }
   const tally = () => (hits.length ? many(hits.length, 'box matches', 'boxes match') : 'No box matches') + ' “' + qIn.value.trim() + '”.';
   function results() {
@@ -1432,7 +1438,7 @@ ${find}
     if (byId[id]) {
       if (pinned !== id) { pinned = id; kept = null; }
       hideHint(); paint(); show(); center(id, animate);
-      if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].k] + '. Its details are in the panel.';
+      if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.';
       return true;
     }
     return false;
