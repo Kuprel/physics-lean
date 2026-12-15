@@ -1476,8 +1476,8 @@ The charge box (`Forces.charge_conservation`) turns this into conservation of th
 `h` at each absorption: `λ j + e a = λ i` whenever `T a i j ≠ 0`. That gives the commutator
 `T h T a - T a T h = (e a) T a`. It is the closing rule `[T h, T a] = Σ f h a c T c` of the
 symmetry-group box, with the numbers `f h a c` equal to `e a` for `c = a` and zero otherwise.
-Only commutators with a charge of this definite kind are obtained. Those between two carriers
-that both change the charges would need two soft carriers at once, which is not formalized. -/
+This calculation uses a diagonal generator. For general charge matrices,
+`DoubleSoft.closure` uses two successive soft limits. -/
 theorem definite_charge_commutator {V N K : Type*} [AddCommGroup V] [Module ℝ V] [Fintype K]
     [DecidableEq K] (B : LinearMap.BilinForm ℝ V) (p : Fin 3 → V) (q : V)
     (hq : ∀ n, B (p n) q ≠ 0) (T : N → Matrix K K ℂ) (h : N) (lam : K → ℝ)

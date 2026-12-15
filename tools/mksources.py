@@ -218,6 +218,8 @@ ORDER = [
     ('HigherSpin', '9 · HigherSpin', 'FromAxioms/HigherSpin.lean'),
     ('Gauge', '9 · Gauge', 'FromAxioms/Gauge.lean'),
     ('Soft', '9 · Soft', 'FromAxioms/Soft.lean'),
+    ('TreePoles', '9 · TreePoles', 'FromAxioms/TreePoles.lean'),
+    ('DoubleSoft', '9 · DoubleSoft', 'FromAxioms/DoubleSoft.lean'),
     ('Reciprocity', '9 · Reciprocity', 'FromAxioms/Reciprocity.lean'),
     ('Curvature', '9 · Curvature', 'FromAxioms/Curvature.lean'),
     ('Maxwell', '9 · Maxwell', 'FromAxioms/Maxwell.lean'),

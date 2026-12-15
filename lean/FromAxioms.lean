@@ -91,6 +91,8 @@ import FromAxioms.Measurement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
 import FromAxioms.Soft
+import FromAxioms.TreePoles
+import FromAxioms.DoubleSoft
 import FromAxioms.Raychaudhuri
 import FromAxioms.Unruh
 import FromAxioms.Thermal
@@ -421,6 +423,7 @@ Each file follows one step of the page.
 | 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
+| 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |

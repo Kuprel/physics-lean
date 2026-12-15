@@ -60,27 +60,12 @@ given-vertex
   expansion. Obtain the vertex from the covariant derivative, the propagator
   from the free wave operator and the exchange sign.
 
-soft-factor
-  Derive the leading soft photon and graviton factors by isolating the
-  external-leg poles in tree amplitudes. Bound the remainder away from
-  collinear configurations and state the conditions on the hard momenta.
-
-no-spin-three
-  Derive the leading soft constraint for a massless integer-spin carrier in
-  a Lorentz-invariant scattering theory with factorizing poles. Prove the
-  obstruction to a nonzero long-range coupling of spin above two for generic
-  hard scattering.
-
 FORCES AND SPACETIME
 
 given-two-derivatives
   Derive a low-energy expansion to a stated order for specified models of
   electromagnetism and gravity. Bound the coefficients and remainder over a
   stated energy range. Identify when DerivativeExpansion.error_bound applies.
-
-symmetry-group
-  Derive closure of the charge matrices under commutators from the emission of
-  two soft spin-1 carriers.
 
 given-action
   Derive the Euler–Lagrange equations and Noether current for a
