@@ -171,6 +171,8 @@ ORDER = [
     ('CyclicIsometry', '7 · CyclicIsometry', 'FromAxioms/CyclicIsometry.lean'),
     ('SpectralCharacters', '7 · SpectralCharacters', 'FromAxioms/SpectralCharacters.lean'),
     ('TranslationSpectrum', '7 · TranslationSpectrum', 'FromAxioms/TranslationSpectrum.lean'),
+    ('SharpMass', '7 · SharpMass', 'FromAxioms/SharpMass.lean'),
+    ('NullOrbit', '7 · NullOrbit', 'FromAxioms/NullOrbit.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

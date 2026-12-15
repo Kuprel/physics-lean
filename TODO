@@ -3,11 +3,10 @@ PHYSICS TO PROVE
 RELATIVITY AND PARTICLES
 
 all-particles
-  Prove exhaustion in Wigner's classification. Starting from an arbitrary
-  strongly continuous irreducible unitary representation of the Poincaré
-  double cover on a separable Hilbert space with positive energy and
-  nontrivial translations, prove equivalence to a massive spin, finite
-  helicity or continuous-spin representation.
+  Prove Wigner exhaustion after the single-shell and measure-class theorems.
+  Recover the little-group action of an arbitrary irreducible representation
+  by unitary induction. Prove that all possible little-group actions reduce
+  to massive spin, finite helicity or continuous spin.
 
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
