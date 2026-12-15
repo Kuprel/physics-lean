@@ -200,6 +200,7 @@ import FromAxioms.ExchangeEquation
 import FromAxioms.ScatteringLaw
 import FromAxioms.ScalarWaves
 import FromAxioms.PhysicalEmission
+import FromAxioms.WardResidue
 import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
@@ -527,6 +528,7 @@ Each file follows one step of the page.
 | 9 | `ExchangeGauge`, `ExchangeFrames` | verify spin-two gauge cancellation, frame covariance and the full TreePoles.Scattering interface for photons and gravitons |
 | 9 | `ExchangeEquation`, `ScatteringLaw` | obtain the soft limits for all first-order scalar solutions and deduce charge conservation and equal couplings from frame independence |
 | 9 | `ScalarWaves`, `PhysicalEmission` | read the vertices from the scalar wave operators and derive the residues for arbitrary physical Maxwell and linearized gravity waves |
+| 9 | `WardResidue` | derive universal spin-one and spin-two scalar residues from local Ward identities at an arbitrary simple mass pole |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
