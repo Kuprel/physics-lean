@@ -56,7 +56,7 @@
       return all;
     }
     const rows = state.all ? all : all.slice(0, TOP);
-    const W = Math.max(300, ctx.width || 900);
+    const W = Math.max(270, ctx.width || 900);
     const narrow = W < 560;
 
     const types = model.DEBT_TYPES.filter(t => rows.some(r => r.d.type === t.key));

@@ -115,7 +115,12 @@ ol.axioms.terms>li{grid-template-columns:12.5rem minmax(0,1.25fr) minmax(0,1fr)}
 .fig{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:1.15rem;font-size:.9375rem;line-height:1.45}
 .fig.plain{background:none;border:0;padding:0}
 .fig-head{display:flex;flex-direction:column;gap:.25rem}
-.fig-head h3{font-size:1.15rem}
+.fig-head h3{font-size:1.15rem;text-wrap:balance}
+.fig-head{padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.fig:target{border-color:var(--q);scroll-margin-top:1rem}
+.fig .btn-row{row-gap:.5rem}
+.fig .btn{min-height:2.15rem}
+.fig .ctl output{color:var(--q-ink);font-weight:600}
 .fig-head p{color:var(--muted)}
 .fig figcaption{color:var(--muted);font-size:.875rem;max-width:48rem}
 .fig-svg{display:block;width:100%;height:auto;margin:0 auto}
@@ -159,7 +164,7 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
 .tbl th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:650;border-bottom-color:var(--axis)}
 .tbl td.num,.tbl th.num{text-align:right;white-space:nowrap}
 .tbl td.num{font-family:var(--font-mono);font-size:.84rem;font-variant-numeric:tabular-nums}
-.tbl.prose{font-family:var(--font-body);font-size:1.02rem;line-height:1.5}
+.tbl.prose{overflow-wrap:anywhere;font-family:var(--font-body);font-size:1.02rem;line-height:1.5}
 .tbl.prose th{font-family:var(--font-display)}
 .key{display:inline-block;width:14px;height:0;border-top:3px solid var(--q);border-radius:2px;vertical-align:.28em;margin-right:.4rem}
 .key.c{border-top-color:var(--c)}
@@ -186,6 +191,8 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
 
 /* pair */
 .pair-grid{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:1.5rem 2.2rem;align-items:start}
+.pair-odds{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem .8rem;background:var(--q-wash);color:var(--q-ink);font-weight:600;border-radius:8px}
+.pair-odds output{font:600 1.1rem/1 var(--font-mono)}
 .heat-wrap{display:flex;flex-direction:column;gap:.5rem;max-width:17rem}
 .heat{display:grid;grid-template-columns:1.7rem repeat(4,3.5rem);gap:2px;font-size:.8125rem}
 .heat .h{display:grid;place-items:center;color:var(--muted);font-weight:650;min-height:1.5rem}
@@ -244,8 +251,8 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
 .proof .rest{font-size:1rem;line-height:1.5;color:var(--muted);display:flex;flex-direction:column;gap:.55rem}
 .proof .rest b{display:block;color:var(--ink);font-family:var(--font-display);font-size:.8125rem;letter-spacing:.04em}
 .refs{display:inline-flex;flex-wrap:wrap;gap:.28rem;vertical-align:baseline}
-.ref{font-family:var(--font-mono);font-size:.72rem;line-height:1.35;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:5px;padding:.06rem .36rem;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
-.ref:hover{border-color:var(--ink)}
+button.ref{font-family:var(--font-mono);font-size:.72rem;line-height:1.35;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:5px;padding:.06rem .36rem;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+button.ref:hover{border-color:var(--ink)}
 .lean-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
 .lean-bar .path{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
 .lean-pick{display:none;gap:.6rem;align-items:center;font-family:var(--font-display);font-weight:600;font-size:.875rem}
@@ -266,7 +273,10 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
   .hero-fig{max-width:26rem}
   .bloch-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .bloch-canvas-wrap{grid-column:1 / -1}
-  .pair-grid{grid-template-columns:minmax(0,1fr)}
+  .pair-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+  .pair-grid>.stack:last-child{grid-column:1 / -1}
+  .heat-wrap{justify-self:center;width:100%}
+  .heat{grid-template-columns:1.5rem repeat(4,minmax(0,3.5rem))}
   .charge-grid,.ledger{grid-template-columns:minmax(0,1fr)}
   .proof{grid-template-columns:minmax(0,1fr)}
   .lean-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -279,6 +289,12 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
   ol.axioms.terms>li>.ax-read{grid-column:1}
 }
 @media (max-width:640px){
+  section p,section li{overflow-wrap:anywhere}
+  .refs{max-width:100%}
+  .fig{gap:1rem}
+  .fig .stack{gap:.9rem}
+  .fig .btn{min-height:2.4rem}
+  .pair-grid{grid-template-columns:minmax(0,1fr)}
   .tbl .opt{display:none}
   .tbl th,.tbl td{padding-right:.6rem}
 }
@@ -293,7 +309,7 @@ legend{padding:0;font-weight:700;margin-bottom:.35rem}
   .ctl.long{grid-template-columns:minmax(0,1fr) 8.6rem}
   .ctl label{grid-column:1 / -1}
   .scale-read{grid-template-columns:minmax(0,1fr)}
-  .heat{grid-template-columns:1.5rem repeat(4,minmax(0,3.5rem))}
+  .heat .cell{font-size:clamp(.68rem,3.4vw,.81rem)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;scroll-behavior:auto !important}

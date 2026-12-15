@@ -71,7 +71,7 @@
   function draw(root, ctx, H) {
     const old = root.querySelector('svg.history');
     if (old) old.remove();
-    const W = Math.max(320, Math.floor(ctx.width || 900));
+    const W = Math.max(270, Math.floor(ctx.width || 900));
     const narrow = W < 560;
     const font = '11px ' + K.css('--font-display');
     const fontB = '600 11px ' + K.css('--font-display');

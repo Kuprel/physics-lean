@@ -18,7 +18,7 @@
      as composited colors in both modes; premise is the lighter checked treatment. */
   const HOW = [
     { key: 'proof', cat: 'checked', a: 0.75, note: 'a proof path in the compiled Lean proofs' },
-    { key: 'premise', cat: 'checked', a: 0.35, note: 'the Lean theorem takes the source box as a hypothesis' },
+    { key: 'premise', cat: 'checked', a: 0.35, note: 'the map records the source box as an input' },
     { key: 'cited', cat: 'cited', a: 0.75, note: 'the arrow leaves or enters a cited box' },
     { key: 'open', cat: 'open', a: 0.65, note: 'the arrow leaves or enters an open box' },
     { key: 'missing', cat: 'arrow', a: 0.75, note: 'two checked boxes with no Lean proof path between them yet' },
@@ -38,7 +38,7 @@
   }
 
   function render(el, ctx) {
-    const m = ctx.model, W = Math.max(300, Math.floor(ctx.width)), narrow = W < 640;
+    const m = ctx.model, W = Math.max(270, Math.floor(ctx.width)), narrow = W < 640;
     const kindToFrom = {};
     FROM.forEach((f, i) => f.kinds.forEach(k => { kindToFrom[k] = i; }));
     const howIndex = {};
@@ -244,16 +244,19 @@
     title(ctx) {
       const c = ctx.model.counts, by = c.byKind || {};
       if (!c.arrows) return 'How the arrows of the map are justified';
-      return `A Lean proof justifies ${by.proof || 0} of the ${c.arrows} arrows, and a Lean theorem states ` +
-        `${by.premise || 0} more as premises`;
+      return `Lean proofs connect ${by.proof || 0} of ${c.arrows} arrows. The map lists ${by.premise || 0} premises.`;
     },
-    lede: 'Each band is a bundle of arrows on the map, followed from the kind of box they leave, through what ' +
-      'justifies them, to the part of the derivation they enter. Look at how much of the flow is blue: solid blue ' +
-      'is a Lean proof and fainter blue is a premise a Lean theorem states, so both are checked by machine.',
+    lede(ctx) {
+      const premises = ctx.model.edges.filter(e => e.kind === 'premise');
+      const matched = premises.filter(e => e.path).length;
+      return `Read from left to right. Each band groups arrows by their starting point, evidence and destination. ` +
+        `The wider the band, the more arrows it represents. The index matches ${matched} of the ${premises.length} ` +
+        'premises to Lean statements. The other premises still need review.';
+    },
     how: 'Every arrow on the map is counted once. The left column is the kind of box it leaves (the setting and the ' +
       'nine axioms count together). The middle column is the kind recorded for it by the map\'s checker from the ' +
       'compiled Lean proofs: a <b>Lean proof</b> is a proof path between the two boxes\' theorems; a <b>stated ' +
-      'premise</b> is a source the Lean theorem takes as a hypothesis; <b>cited</b> and <b>open</b> arrows leave or ' +
+      'premise</b> is an input recorded on the map; <b>cited</b> and <b>open</b> arrows leave or ' +
       'enter a cited or open box; <b>no Lean proof yet</b> joins two checked boxes with no proof path between them; ' +
       'and <b>argued in words</b> (hatched) is a dependency explained only in prose. The right column is the part ' +
       'of the derivation of the box it enters. Band width is the number of arrows. Hover a band or a column label ' +

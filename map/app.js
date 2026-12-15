@@ -94,86 +94,26 @@
     gEdge.appendChild(e.path); gEdge.appendChild(e.tip);
   });
 
-  /* Region titles. Each names a group of boxes and sits in an empty place beside it, found from the
-     boxes themselves, so the titles follow the layout. They are drawn above the arrows with a halo. */
-  const partOf = window.MapModel ? window.MapModel.partOf : null;
-  const stepSix = n => /\bStep 6\b/.test(n.s || '');
-  const REGIONS = partOf ? [
-    ['Quantum theory', n => partOf(n) === 'one'],
-    ['Space and time', n => partOf(n) === 'two' && stepSix(n)],
-    ['Particles and forces', n => partOf(n) === 'two' && !stepSix(n)],
-    ['Gravity and horizons', n => partOf(n) === 'edge'],
-    ['Anti-de Sitter space', n => partOf(n) === 'ads'],
-    ['Open problems', n => partOf(n) === 'open']
-  ] : [];
-  const regions = [];
-  (function placeRegions() {
-    const boxes = Object.keys(L.byId).map(id => L.byId[id]);
-    const gapTo = (r, b) => Math.hypot(Math.max(0, b.x - (r.x + r.w), r.x - (b.x + b.w)), Math.max(0, b.y - (r.y + r.h), r.y - (b.y + b.h)));
-    const hits = (r, b, m) => r.x < b.x + b.w + m && r.x + r.w > b.x - m && r.y < b.y + b.h + m && r.y + r.h > b.y - m;
-    /* boxes by row, to test a place against the rows it spans only */
-    const rowList = Object.keys(L.rows).map(r => ({ top: L.rowTop(+r), bot: L.rowTop(+r) + (+r === 0 ? G.BANNER_H : G.NODEH), boxes: L.rows[r] }));
-    const blocked = (r, m) => rowList.some(row => r.y < row.bot + m && r.y + r.h > row.top - m && row.boxes.some(b => hits(r, b, m)));
-    let marks = null;
-    const crossings = r => {
-      if (!marks) {
-        marks = [];
-        /* points along each arrow, from the cubic pieces of its path */
-        L.edges.forEach(e => {
-          const v = e.d.match(/-?\d+(\.\d+)?/g).map(Number);
-          for (let i = 2; i + 5 < v.length; i += 6) {
-            const x0 = v[i - 2], y0 = v[i - 1];
-            for (let t = 0; t < 1; t += 0.1) {
-              const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-              marks.push(a * x0 + b * v[i] + c * v[i + 2] + d * v[i + 4], a * y0 + b * v[i + 1] + c * v[i + 3] + d * v[i + 5]);
-            }
-          }
-        });
-      }
-      let c = 0;
-      for (let i = 0; i < marks.length; i += 2) if (marks[i] > r.x && marks[i] < r.x + r.w && marks[i + 1] > r.y && marks[i + 1] < r.y + r.h) c++;
-      return c;
-    };
-    const taken = [];
-    REGIONS.forEach(([name, test]) => {
-      const own = NODES.filter(test).map(n => L.byId[n.id]);
-      if (!own.length) return;
-      const mine = new Set(own.map(b => b.id));
-      const x0 = Math.min(...own.map(b => b.x)), x1 = Math.max(...own.map(b => b.x + b.w));
-      const y0 = Math.min(...own.map(b => b.y)), y1 = Math.max(...own.map(b => b.y + b.h));
-      let best = null;
-      for (const F of [60, 52, 44, 38]) {
-        const w = measure(name, '700 ' + F + 'px ' + DISPLAY), h = F * 0.78, found = [];
-        const near = boxes.filter(b => b.r > 0 && !mine.has(b.id) && b.x < x1 + 400 && b.x + b.w > x0 - w - 400 && b.y < y1 + 400 && b.y + b.h > y0 - 500);
-        for (let y = y0 - 150; y <= y1 + 60; y += 14) {
-          for (let x = x0 - w - 40; x <= x1 + 40; x += 20) {
-            const r = { x: x, y: y, w: w, h: h };
-            if (r.x < 4 || r.x + r.w > L.W - 4 || r.y < G.ROW1_Y + G.NODEH + 14 || r.y + r.h > L.H - 4) continue;
-            if (blocked(r, 14) || taken.some(t => hits(r, t, 30))) continue;
-            let d1 = Infinity, d2 = Infinity, d3 = Infinity;
-            own.forEach(b => { const d = gapTo(r, b); if (d < d1) { d3 = d2; d2 = d1; d1 = d; } else if (d < d2) { d3 = d2; d2 = d; } else if (d < d3) d3 = d; });
-            const dSome = (d1 + Math.min(d2, d1 + 400) + Math.min(d3, d1 + 400)) / 3;
-            let dOther = 400;
-            near.forEach(b => { const d = gapTo(r, b); if (d < dOther) dOther = d; });
-            const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-            const inside = cx > x0 && cx < x1 && cy > y0 && cy < y1 ? 0 : 60;
-            found.push({ r: r, F: F, s: d1 + dSome * 0.5 + Math.max(0, d1 + 50 - dOther) * 2 + inside });
-          }
-        }
-        /* the closest places, then fewer arrows under the title */
-        const short = found.sort((p, q) => p.s - q.s).slice(0, 24);
-        short.forEach(c => { c.s += crossings(c.r) * 3; });
-        const top = short.sort((p, q) => p.s - q.s)[0];
-        if (top && top.s < 260) { best = top; break; }
-        if (top && (!best || top.s < best.s)) best = top;
-      }
-      if (!best) return;
-      taken.push(best.r);
-      const text = el('text', { class: 'region', x: best.r.x + best.r.w / 2, y: best.r.y + best.r.h * 0.92 }, name);
-      gReg.appendChild(text);
-      regions.push({ text: text, F: best.F });
-    });
-  })();
+  /* Headings sit in reserved spaces in the grid. The named boxes bound the
+     area to show when a reader jumps to a section. */
+  const topic = $('zoom-topic');
+  const regions = [
+    ['Quantum theory', 1.25, 6.5, 3.2, ['A1', 'given-compact', 'quantum-theory']],
+    ['Space and time', 13.7, 3.6, 4.4, ['S1', 'S4', 'top-speed']],
+    ['Particles and forces', 1.7, 10, 3.9, ['given-vertex', 'given-field', 'qed', 'formula']],
+    ['Entropy', 9.4, 10, 3.2, ['obeys-axioms', 'boson-mode', 'equal-record']],
+    ['Gravity and horizons', 15.2, 4.8, 5.6, ['top-speed', 'curvature', 'jacobson']],
+    ['Anti-de Sitter space', 17.1, 7.5, 3.8, ['ads', 'given-cardy', 'boundary-stress', 'ads-killing']],
+    ['Black holes', 12.35, 14.95, 3.3, ['weak-einstein', 'smallest-length', 'H']],
+    ['Open problems', 4.1, 22, 6, ['measurement', 'our-universe', 'theory-of-everything']]
+  ].map(([name, col, row, room, ids]) => {
+    const x = G.MX + col * G.COLW + G.NODEW / 2, y = L.rowTop(row) + G.NODEH / 2;
+    const text = el('text', { class: 'region', x, y, dy: '0.35em' }, name);
+    gReg.appendChild(text);
+    topic.add(new Option(name, name));
+    const maxSize = room * G.COLW * 100 / measure(name, '700 100px ' + DISPLAY);
+    return { name, text, maxSize, boxes: ids.map(id => L.byId[id]) };
+  });
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
      of the surface color, so the status outline keeps its contrast against any step of the ramp. */
@@ -527,16 +467,16 @@
   function intro() {
     const touch = coarse.matches;
     const use = touch
-      ? '<p>Tap a box to read it here in plain words. That also lights up everything it rests on, back to the axioms (a box of pure mathematics, such as curvature, rests on none), and in blue everything that follows from it. Tap it again to let it go.</p>'
-      : '<p>Hover over a box to read it here in plain words. Click it to keep it. That also lights up everything it rests on, back to the axioms (a box of pure mathematics, such as curvature, rests on none), and in blue everything that follows from it. Press <kbd>Esc</kbd> to let it go.</p>';
-    const zoom = (touch ? '<p>Pinch to zoom and drag to move. ' : '<p>Scroll or pinch to zoom and drag to move. ') +
-      'Zoom in and a box opens. Far away only the axioms and the regions are named: point at a box, or tap it, to see its name. Closer, the statement written for the box. Closer still, the formula and the theorems.</p>';
+      ? '<p>Tap a box to read it. Tap again to release it.</p>'
+      : '<p>Hover to read a box. Click to keep it open and press <kbd>Esc</kbd> to release it.</p>';
+    const zoom = '<p>Choose <b>Jump to…</b> to explore a section and <b>Fit</b> to see the whole map. Drag to move. Zoom in to read the statement, formula and Lean theorems.</p>';
     const find = (touch ? '<p>To find a box, use the search at the top. ' : '<p>To find a box, type in the search field, or press <kbd>/</kbd> first. ') +
       'It looks in the names, in the text and in the names of the Lean theorems. Every box is stated in mathematics and in Lean. A name under In Lean opens that line on GitHub, and the arrow beside it shows its statement. Under In the literature, a box names the papers and books where its result was first proved or its principle stated. Search finds those authors too.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
-<p>Each box is one result. An arrow runs from a box to a result that uses it. The axioms are in the top row and the open problems are at the bottom.</p>
+<p>Start with the nine axioms at the top. Follow the arrows down to see which results use them. Selecting a box highlights its premises above and its consequences in blue below.</p>
 ${use}
+${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
@@ -554,8 +494,7 @@ ${use}
 <li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>
 </ul>
 ${RECENT.length ? `<h3>Recently proved</h3><ul class="recent">${recentList()}</ul><p class="note">The latest proofs are green on the map.</p>` : ''}
-<h3>Zoom and search</h3>
-${zoom}
+<h3>Search</h3>
 ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
@@ -588,9 +527,8 @@ ${find}
   function hideHint() { $('stage').classList.add('used'); }
   function used() { touched = true; hideHint(); }
   const box = () => svg.getBoundingClientRect();
-  // Fit keeps clear of the zoom buttons and hint at the foot of the stage, and on narrow phones of the hint at the top.
-  const narrow = matchMedia('(max-width:600px)');
-  const reserve = () => ({ top: narrow.matches ? 40 : 0, foot: 48 });
+  // Leave the bottom of the stage clear for navigation.
+  const reserve = () => ({ top: 0, foot: 54 });
   const fitK = () => { const r = box(), m = reserve();
     return Math.max(0.05, Math.min((r.width - 28) / L.W, (r.height - 28 - m.top - m.foot) / L.H)); };
   /* Labels. Up to 100% the type grows with the map, so every box shows its whole designed label at one
@@ -784,10 +722,10 @@ ${find}
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
     world.style.setProperty('--k', k.toFixed(3));
     const far = clamp((0.62 - k) / 0.28, 0, 1);
-    gReg.style.opacity = (0.08 + far * 0.4).toFixed(3);
-    /* titles keep a readable size far away and do not grow past about 30px on screen */
+    gReg.style.opacity = (0.24 + far * 0.68).toFixed(3);
+    /* titles keep a readable size far away and do not grow past about 19px on screen */
     regions.forEach(r => {
-      const fs = Math.min(r.F, 30 / k);
+      const fs = Math.min(r.maxSize, clamp(48 * k, 8, 19) / k);
       r.text.style.fontSize = fs.toFixed(1) + 'px';
       r.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
     });
@@ -1064,6 +1002,21 @@ ${find}
     }, true);
     addEventListener('resize', () => { if (akeyPop.matches(':popover-open')) akeyPop.hidePopover(); });
   } else if (akey) akey.remove();
+  topic.addEventListener('change', () => {
+    const region = regions.find(r => r.name === topic.value);
+    if (!region) return;
+    topic.value = '';
+    used();
+    dropSearch();
+    kindFilter = null; keys();
+    pin(null, { push: !!pinned });
+    const boxes = region.boxes, r = box(), h = r.height - reserve().foot;
+    const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
+    const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
+    // Keep short labels legible even if a wide section needs panning on a phone.
+    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), 0.38, 1);
+    go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, true);
+  });
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
   $('zoom-fit').addEventListener('click', () => { touched = false; fit(true); });
@@ -1113,7 +1066,7 @@ ${find}
   /* ---------- search ---------- */
   const qIn = $('q'), hitsEl = $('hits'), qClear = $('q-clear'), qStatus = $('q-status'), searchBox = $('search'), bar = $('bar');
   const coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
-  if (coarse.matches) document.querySelector('.hint').textContent = 'Pinch to zoom and drag to move. Tap a box to read it.';
+  if (coarse.matches) document.querySelector('.hint').textContent = 'Pinch to zoom. Drag to move.';
   const TEX = /\\\(.+?\\\)/g, MAXHITS = 12;
   /* lower case, no accents, straight quotes. The result is as long as the input, so places agree. */
   function fold(s) {

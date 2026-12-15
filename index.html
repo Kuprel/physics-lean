@@ -74,10 +74,13 @@
       <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
       <output id="zoom-level" aria-label="Zoom level">100%</output>
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-      <button type="button" id="zoom-fit">Fit</button>
+      <button type="button" id="zoom-fit" aria-label="Fit the whole map">Fit</button>
+      <select id="zoom-topic" aria-label="Zoom to a section">
+        <option value="">Jump to…</option>
+      </select>
     </div>
     <div class="tip" id="tip" aria-hidden="true" hidden></div>
-    <p class="hint">Scroll or pinch to zoom. A box opens as you come closer. Drag to move.</p>
+    <p class="hint">Scroll to zoom. Drag to move.</p>
     <figcaption>A map of the proof, from the nine axioms at the top to the open problems at the bottom. The same content is in the list view.</figcaption>
   </figure>
   <aside class="panel" id="panel" aria-label="Details of the selected box">

@@ -21,6 +21,7 @@ import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
 import FromAxioms.Scales
+import FromAxioms.DerivativeExpansion
 import FromAxioms.Uncertainty
 import FromAxioms.Edge
 import FromAxioms.Horizon
@@ -32,6 +33,7 @@ import FromAxioms.TwoBits
 import FromAxioms.Turns
 import FromAxioms.BitChart
 import FromAxioms.SharedBall
+import FromAxioms.BitCoords
 import FromAxioms.QubitFromPairs
 import FromAxioms.PairPauli
 import FromAxioms.PairLocal
@@ -48,6 +50,7 @@ import FromAxioms.Soft
 import FromAxioms.Raychaudhuri
 import FromAxioms.Unruh
 import FromAxioms.Thermal
+import FromAxioms.Landauer
 import FromAxioms.Curvature
 import FromAxioms.Maxwell
 import FromAxioms.QED
@@ -56,6 +59,7 @@ import FromAxioms.QEDScattering
 import FromAxioms.QEDCoulomb
 import FromAxioms.QEDMagnetic
 import FromAxioms.QuantumField
+import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.Bekenstein
@@ -107,6 +111,7 @@ Each file follows one step of the page.
 | 3 | `Turns` | A4, locality and a cited classification give the turns; three dimensions |
 | 3 | `BitChart` | the bit carried onto the unit ball in ℝ³: rotations, measurements, trace rule |
 | 3 | `SharedBall` | the shared bit of a pair is a ball, by Step 2 |
+| 3, 4 | `BitCoords` | the original bit, count, changes and effects in pair coordinates |
 | 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
 | 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
@@ -135,13 +140,16 @@ Each file follows one step of the page.
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
+| 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
 | 10 | `Charges` | the electric charges |
 | 11 | `Scales` | Planck units and black hole entropy |
+| 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
+| The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |

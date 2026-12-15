@@ -85,13 +85,13 @@
       el.append(key);
 
       /* Geometry. */
-      const W = ctx.width, narrow = W < 600;
+      const W = ctx.width, narrow = W < 720;
       const fontRow = (narrow ? '11px ' : '12px ') + K.css('--font-display'), fontHead = '600 11px ' + K.css('--font-display');
       const longest = Math.max(...m.results.map(n => K.measure(n.t, fontRow)));
-      const colW = narrow ? 30 : 44, gapG = narrow ? 6 : 10;
+      const colW = narrow ? Math.min(34, Math.max(18, Math.floor((W - 184) / 9))) : 44, gapG = narrow ? 4 : 10;
       const widths = cols.map(c => c.isSetting ? Math.max(colW, Math.ceil(K.measure(c.label, fontHead)) + 10) : colW);
       const gridW = widths.reduce((a, b) => a + b, 0) + 2 * gapG + 4;
-      const labelW = narrow ? 172 : Math.max(220, Math.min(Math.ceil(longest) + 20, W - gridW - 4, 520));
+      const labelW = narrow ? Math.max(104, Math.min(220, W - gridW - 2)) : Math.max(220, Math.min(Math.ceil(longest) + 20, W - gridW - 4, 520));
       const xs = [];
       let x = 2;
       cols.forEach((c, j) => {
@@ -160,7 +160,7 @@
           ? K.svg('circle', { cx: 6, cy: ty + 10, r: 4.5, style: 'fill:var(--c-checked)' })
           : K.svg('circle', { cx: 6, cy: ty + 10, r: 4, style: 'fill:none;stroke:var(--muted);stroke-width:1.5' });
         left.append(mark, K.svg('text', { x: 18, y: ty + 14, class: kind === 'lean' ? 'ink' : null,
-          text: label + (narrow ? '' : ' (results)') }));
+          text: narrow ? (kind === 'lean' ? 'In Lean' : 'On map') : label + ' (results)' }));
         cols.forEach((c, j) => {
           const g = K.svg('g', {});
           g.append(K.svg('rect', { class: 'hit', x: xs[j], y: ty, width: widths[j], height: totH, rx: 3 }),

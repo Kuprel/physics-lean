@@ -148,7 +148,7 @@
       el.append(K.el('p', { class: 'empty', text: 'The Lean library has not been counted yet: run map/tools/status.js to fill in the modules.' }));
       return null;
     }
-    const W = Math.max(280, Math.floor(ctx.width || 900));
+    const W = Math.max(270, Math.floor(ctx.width || 900));
     const narrow = W < 560;
     const H = narrow ? Math.round(Math.min(1000, W * 2.3)) : Math.round(Math.min(680, Math.max(440, W * 0.56)));
 

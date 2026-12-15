@@ -51,7 +51,7 @@ a:hover{color:var(--c-checked)}
 
 /* stat tiles */
 .tiles{max-width:1180px;margin:0 auto;padding:.5rem 1.5rem 1rem;display:grid;gap:.75rem;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  grid-template-columns:repeat(6,minmax(0,1fr))}
 .tile{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.85rem 1rem .9rem}
 .tile .v{font:700 2rem/1.05 var(--font-display);letter-spacing:-.01em}
 .tile .v small{font-size:.95rem;font-weight:600;color:var(--muted);margin-left:.2rem}
@@ -63,10 +63,22 @@ a:hover{color:var(--c-checked)}
   border-radius:999px;padding:.4rem .7rem;background:var(--surface)}
 .toc a:hover{color:var(--ink);border-color:var(--axis)}
 
+/* Keep chart navigation handy even at the end of a long matrix. */
+.toc{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:.6rem}
+.toc select{display:none}
+.toc a[aria-current]{border-color:var(--ink);color:var(--ink)}
+@media (max-width:1120px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toc a{display:none}
+  .toc select{display:block;width:100%;height:2.5rem;border:1px solid var(--rule);border-radius:8px;
+    padding:0 .7rem;color:var(--ink);background:var(--surface);font:600 .9rem/1 var(--font-display)}
+}
+
 /* sections */
 main{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
-.viz{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.25rem 1rem;scroll-margin-top:1rem}
+.viz{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.25rem 1.25rem 1rem;scroll-margin-top:4.25rem}
 .viz header{display:flex;align-items:flex-start;gap:1rem;justify-content:space-between}
+.viz .chapter{color:var(--muted);font:650 .77rem/1.25 var(--font-display);margin-bottom:.35rem}
 .viz h2{font:700 1.3rem/1.2 var(--font-display);margin:0}
 .viz .lede{margin:.35rem 0 .9rem;max-width:48rem}
 .viz .controls{display:flex;gap:.4rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
@@ -75,6 +87,7 @@ main{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 4rem;display:flex;flex-d
 .btn:hover{border-color:var(--axis);background:var(--hover)}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .btn:focus-visible,.toc a:focus-visible{outline:2px solid var(--c-checked);outline-offset:2px}
+.viz .scroll-note{font:500 .8rem/1.4 var(--font-display);color:var(--muted);margin:0 0 .6rem}
 .viz .chart{position:relative;width:100%;overflow-x:auto}
 .viz .chart svg{display:block;font-family:var(--font-display)}
 .viz .tablewrap{max-height:34rem;overflow:auto;border:1px solid var(--rule);border-radius:8px}
@@ -134,7 +147,17 @@ table.data tr:hover td{background:var(--hover)}
 
 @media (max-width:640px){
   body{font-size:16px}
-  .viz{padding:1rem .8rem .8rem}
+  .top,.toc,main,.tiles{padding-inline:.75rem}
+  .top{padding-top:1.25rem}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .tile{padding:.75rem}
+  .tile .v{font-size:1.55rem}
+  .tile .l{font-size:.8rem}
+  .viz{padding:1rem .75rem .8rem}
+  .viz h2{font-size:1.14rem;text-wrap:pretty}
+  .viz .controls{justify-content:flex-start}
+  .viz .lede{line-height:1.4}
+  .btn{min-height:36px}
   .viz header{flex-direction:column;gap:.5rem}
 }
 @media (forced-colors:active){

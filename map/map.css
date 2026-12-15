@@ -181,12 +181,13 @@ mark{padding:0 1px;border-radius:3px;background:var(--rule);background:color-mix
 
 /* ---------- stage ---------- */
 main{flex:1 1 auto;min-height:0;display:flex}
-.stage{position:relative;flex:1 1 auto;min-width:0;min-height:280px;margin:0;overflow:hidden}
+.stage{container-type:inline-size;position:relative;flex:1 1 auto;min-width:0;min-height:280px;margin:0;overflow:hidden}
 #map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 #map.grabbing{cursor:grabbing}
 .zoom{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:4px;font-family:var(--font-display)}
-.zoom button{min-width:34px;height:34px;padding:0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
-.zoom button:hover{border-color:var(--muted)}
+.zoom button,.zoom select{min-width:34px;height:34px;padding:0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+.zoom select{width:7rem;color:var(--ink);font:650 .84rem/1 var(--font-display);margin-left:4px}
+.zoom button:hover,.zoom select:hover{border-color:var(--muted)}
 .zoom output{min-width:3.2rem;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 .35rem;border-radius:8px;background:var(--surface);font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .hint{position:absolute;right:12px;bottom:14px;font:500 .8rem/1.2 var(--font-display);color:var(--muted);background:var(--surface);border:1px solid var(--rule);padding:.3rem .6rem;border-radius:8px;pointer-events:none;transition:opacity .4s}
 .stage.used .hint{opacity:0}
@@ -196,7 +197,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 
 /* ---------- the drawing ---------- */
 /* Region titles sit in empty places beside their boxes, above the arrows, with a halo of the ground. */
-.region{font:700 66px/1 var(--font-display);letter-spacing:0;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
+.region{font:700 48px/1 var(--font-display);letter-spacing:0;fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
 #world.dim .region{opacity:.3}
 .group text{font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 .group line{stroke:var(--rule);stroke-width:1.5}
@@ -205,6 +206,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .edge.words{stroke-dasharray:calc(5px * var(--z)) calc(4px * var(--z))}
 .edge.premise{stroke-dasharray:calc(.5px * var(--z)) calc(3.5px * var(--z));stroke-linecap:round}
 .edge.gap{stroke:var(--gap);opacity:.8;stroke-dasharray:calc(6px * var(--z)) calc(3px * var(--z)) calc(1.5px * var(--z)) calc(3px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge:not(.gap){opacity:.34}
+#world[data-lod="0"]:not(.dim) .edge.words{opacity:.27}
 .head{fill:var(--ink);opacity:.6}
 .head.gap{fill:var(--gap);opacity:.85}
 .node{cursor:pointer;outline:none}
@@ -448,8 +451,13 @@ body.listing .cmode,body.listing .ckey{display:none}
   .chip,.seg button,.cmode select,.find,.akey,.search input{min-height:2.5rem}
   .find,.akey{width:2.5rem}
 }
-/* on a narrow phone the hint has no room beside the zoom buttons, so it waits at the top of the map */
-@media (max-width:600px){
-  .hint{top:10px;bottom:auto;left:10px;right:auto;max-width:calc(100% - 20px)}
+@container (max-width:560px){
+  .hint{display:none}
+  .zoom{left:50%;transform:translateX(-50%)}
+  .zoom button,.zoom select,.zoom output{height:38px}
+}
+@container (max-width:330px){
+  .zoom select{width:6rem;margin-left:0}
+  .zoom output{min-width:2.6rem}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}

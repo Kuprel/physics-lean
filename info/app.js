@@ -226,6 +226,10 @@ function initBloch() {
   function update() {
     const [x, y, z] = B.v, r = Math.hypot(x, y, z), n = nvec();
     const p = clamp((1 + dot(n, B.v)) / 2, 0, 1);
+    document.querySelectorAll('[data-north]').forEach(b => {
+      const matches = n[2] > 0.99999 && Math.abs(z - r) < 1e-6 && Math.abs(100 * r - Number(b.dataset.north)) < 1e-6;
+      b.setAttribute('aria-pressed', String(matches));
+    });
     $('b-th-out').textContent = sl.th.value + '°';
     $('b-ph-out').textContent = sl.ph.value + '°';
     $('b-r-out').textContent = fmt(r);
@@ -287,6 +291,12 @@ function initBloch() {
     B.shots = null; update();
   }));
   document.querySelectorAll('[data-haxis]').forEach((b) => b.addEventListener('click', () => { B.axis = b.dataset.haxis; update(); }));
+  document.querySelectorAll('[data-north]').forEach(b => b.addEventListener('click', () => {
+    setPlaying(false);
+    sl.th.value = sl.ph.value = sl.mth.value = sl.mph.value = 0;
+    sl.r.value = b.dataset.north;
+    B.shots = null; fromSliders(); update();
+  }));
   $('b-play').addEventListener('click', () => setPlaying(!B.playing));
   $('b-measure').addEventListener('click', () => {
     const p = clamp((1 + dot(nvec(), B.v)) / 2, 0, 1);
@@ -372,13 +382,18 @@ function initPair() {
   };
 
   const upd = () => {
-    const deg = +s.value, a = deg * DEG, mix = st.mode === 'mix';
+    const deg = +s.value, a = deg * DEG, mix = st.mode !== 'pure', independent = st.mode === 'independent';
     const az = mix ? 0 : Math.cos(2 * a);
-    const T = mix ? [0, 0, 1] : [Math.sin(2 * a), -Math.sin(2 * a), 1];
+    const T = mix ? [0, 0, independent ? 0 : 1] : [Math.sin(2 * a), -Math.sin(2 * a), 1];
     st.M = [[1, 0, 0, az], [0, T[0], 0, 0], [0, 0, T[1], 0], [az, 0, 0, T[2]]];
+    // Average (1 + a)(1 + b)/4, with the two z averages and their correlation.
+    const both = (1 + st.M[3][0] + st.M[0][3] + st.M[3][3]) / 4;
+    $('p-odds').textContent = (100 * both).toFixed(1) + '%';
     $('p-a-out').textContent = mix ? '–' : deg + '°';
     s.disabled = mix;
-    $('p-state').textContent = mix
+    $('p-state').textContent = independent
+      ? 'Each of 00, 01, 10 and 11 occurs one quarter of the time.'
+      : mix
       ? 'Half the time 00, half the time 11. No superposition involved.'
       : `|ψ⟩ = ${fmt(Math.cos(a))} |00⟩ + ${fmt(Math.sin(a))} |11⟩`;
     const pur = Math.abs(az);
@@ -391,19 +406,21 @@ function initPair() {
     const S = 2 * Math.sqrt(T[2] * T[2] + Math.max(T[0] * T[0], T[1] * T[1]));
     $('chsh-fill').style.width = (S / (2 * Math.SQRT2) * 100).toFixed(2) + '%';
     $('chsh-out').textContent = 'S = ' + fmt(S);
-    $('chsh-msg').textContent = S > 2.005
+    $('chsh-msg').textContent = independent
+      ? 'All nine correlations vanish. Independent fair coins give a score of zero.'
+      : S > 2.005
       ? 'Above 2. No set of answers fixed in advance can produce these correlations.'
       : 'Exactly 2. Answers fixed in advance can account for everything this state does.';
     document.querySelectorAll('[data-pair]').forEach((b) => {
       const k = b.dataset.pair;
-      b.setAttribute('aria-pressed', String(k === 'mix' ? mix : (!mix && +k === deg)));
+      b.setAttribute('aria-pressed', String(mix ? k === st.mode : +k === deg));
     });
     paint();
   };
   s.addEventListener('input', () => { st.mode = 'pure'; upd(); });
   document.querySelectorAll('[data-pair]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.pair;
-    if (k === 'mix') st.mode = 'mix'; else { st.mode = 'pure'; s.value = k; }
+    if (k === 'mix' || k === 'independent') st.mode = k; else { st.mode = 'pure'; s.value = k; }
     upd();
   }));
   upd();

@@ -58,12 +58,12 @@
     /* Sizes. The matrix fits the card when it can; on a phone it scrolls sideways under sticky row labels. */
     const W = ctx.width || 900, narrow = W < 640;
     const GAP = 10, COUNT_W = 38, nGaps = groups.length - 1;
-    const colP = Math.max(10, Math.min(13, Math.floor((W - (narrow ? 136 : 220) - COUNT_W - GAP * nGaps) / cols.length)));
-    const rowP = Math.max(13, colP);
+    const colP = Math.max(12, Math.min(15, Math.floor((W - (narrow ? 136 : 220) - COUNT_W - GAP * nGaps) / cols.length)));
+    const rowP = narrow ? 18 : 16;
     const labelW = narrow ? 136 : Math.max(220, Math.min(480, W - COUNT_W - GAP * nGaps - cols.length * colP - 2));
     const HEAD = narrow ? 170 : 190, TOP = HEAD + 6, BAND = 28, MARGIN = 48;
 
-    const colX = []; let x = 0;
+    const colX = []; let x = 2;
     groups.forEach((g, gi) => { if (gi) x += GAP; g.x0 = x; g.cols.forEach(() => { colX.push(x); x += colP; }); g.x1 = x; });
     const matW = x, countX = matW + COUNT_W - 4, rightW = matW + COUNT_W;
 
@@ -118,7 +118,7 @@
     });
 
     /* Column labels, rotated, each a link to its box on the map (an arrow links to the box it points into). */
-    const labH = HEAD - 30;
+    const labH = HEAD - 34;
     function debtName(d, w) {
       if (d.type !== 'arrow') return K.clip(d.label, w, font);
       const a = (m.byId[d.edge.from] || {}).t || d.edge.from, b = (m.byId[d.edge.to] || {}).t || d.edge.to;
@@ -159,9 +159,13 @@
         left.append(K.svg('line', { class: 'grid', x1: 0, x2: labelW, y1: p.y - 3, y2: p.y - 3 }));
         right.append(K.svg('line', { class: 'grid', x1: 0, x2: rightW, y1: p.y - 3, y2: p.y - 3 }));
       }
+      const count = K.plural(p.rows.length, 'result', 'results');
+      const room = labelW - K.measure(count, '12px ' + K.css('--font-display')) - 14;
+      const fontTitle = '700 12px ' + K.css('--font-display');
+      const label = K.measure(p.label, fontTitle) <= room ? p.label : p.label.split(':')[0];
       const t = K.svg('text', { x: 0, y: p.y + 18, class: 'title' }, [
-        K.svg('tspan', { text: p.label }),
-        K.svg('tspan', { dx: 8, style: 'font-weight:400;fill:var(--muted)', text: K.plural(p.rows.length, 'result', 'results') })]);
+        K.svg('tspan', { text: K.clip(label, room, fontTitle) }),
+        K.svg('tspan', { dx: 8, style: 'font-weight:400;fill:var(--muted)', text: count })]);
       left.append(t);
     });
 

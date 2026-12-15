@@ -18,7 +18,7 @@
     <h1>All of physics from simple axioms</h1>
     <p class="deck">The mission is to write the laws of physics as one derivation, and to have a machine check every step that can be written in full. Quantum theory is the opening. Particles, forces, gravity and the formula for everything measured so far are later steps of the same argument.</p>
     <p class="deck-2">It starts from five plain statements about probability and information. Ordinary probability obeys all five, until the fourth one insists on a single word: <em class="hl">continuous</em>. With that word, the quantum rules come out as consequences.</p>
-    <p class="deck-2">Four statements about space and time then lead to a top speed, particles, fields, the forces, Einstein's gravity and one formula. What remains, the area bound and a quantum theory of gravity, is the rest of the same job.</p>
+    <p class="deck-2">Four statements about space and time lead us to particles, fields and gravity. Along the way we need extra assumptions. The <a href="../">proof map</a> shows where each one enters.</p>
     <p class="prereq">You need vectors, matrices, complex numbers and basic probability. Every result is stated in words first and in symbols second, and eight figures let you try the ideas by hand. The reasoning that can be written in full has been checked line by line by a proof-checking program. <a href="#mission">The mission</a> says what the page is trying to finish, and <a href="#checked">a section near the end</a> says exactly which parts the program has checked.</p>
   </div>
   <figure class="hero-fig">
@@ -89,7 +89,7 @@
   <p>The laws used for a rock, a moon and a particle collision are pieces of one structure. This page tries to derive all of physics from simple axioms, and to check the derivation where a proof can be written in full.</p>
   <p>Quantum theory is the first piece, not a separate subject that the rest is attached to by hand. Five statements about information leave only that theory, once change has to be continuous. Four statements about space and time then say what the same theory must do in a world: one top speed, particles labelled by mass and spin, fields and antimatter, a short menu of forces, Einstein's gravity, the charges of quarks and electrons, and one formula for everything measured so far.</p>
   <p>The method does not change along the way. State the assumption. Draw the conclusion. Mark what was shown here, what is cited from a published proof, and what is still a conjecture. Where the argument can be written line by line, write it in Lean, a language in which a program checks every step. Each theorem is an if-then. The program checks the then. Experiment has to check the if.</p>
-  <p>Two jobs sit on the far side of the formula. The first is to account for everything that has been measured. The nine statements and the list of particles already do that, with about 28 numbers read off from experiment. The second is to keep working at every scale, including the Planck length and the inside of a horizon. That job is holography and quantum gravity. The page treats it as theorems still to prove: the bound on how many levels a region can hold, a complete theory of gravity in anti-de Sitter space, the same kind of description for a universe like ours, and an account of what those levels are and how they change.</p>
+  <p>Two jobs remain. The first is to connect the laws we use to the starting axioms and identify what experiment still has to supply, including the cast of particles and about 28 measured numbers. The second is to find out what happens at the Planck length and inside a horizon.</p>
   <p>A finished derivation would leave no cited step and no conjecture between the statements and the laws. This page is the attempt, with every gap left visible. The <a href="../">proof map</a> draws the whole path, from the statements at the top to the open problems at the bottom.</p>
 </section>
 
@@ -291,7 +291,8 @@
 <section id="step-3">
   <p class="eyebrow">Step 3 <span class="uses">uses <span class="chip">A2</span><span class="chip">A3</span><span class="chip">A4</span></span></p>
   <h2>Counting fixes the dimension</h2>
-  <p>How many numbers does a state need? Let \(K(N)\) be the count for a system with \(N\) levels. It is convenient to include one extra number for the overall normalization, the chance that the system is there at all. For the ball-shaped bit, \(K(2) = d + 1\).</p>
+  <p>How many numbers does a state need? Call the count for a system with \(N\) levels \(K(N)\). We count the weight of a preparation, too. Suppose a source sends a bit on half its trials. We need one number to record how often the source fires and \(d\) numbers to say where the bit lands in the ball when it does.</p>
+  <p>Write the weight as \(t\) and the point as \(\mathbf r\). The list we keep is \((t,t\mathbf r)\). This way we can add two lists to combine their contributions. If the source never fires, every entry is zero. The ball has an interior, so all \(d\) directions count independently. Including the weight gives \(K(2)=d+1\).</p>
   <p>A2 turns this count into a tight constraint. Say Alice's system needs \(K_A\) numbers and Bob's needs \(K_B\). A2 says the joint state is fixed by the table that sets each of Alice's measurements against each of Bob's. That table has \(K_A \times K_B\) independent entries, and none can be dropped, because Alice and Bob can prepare their systems independently. Levels multiply as well: two bits can hold four distinguishable messages.</p>
   <div class="say">
     <span class="say-k">In words</span>
@@ -359,9 +360,13 @@
     <li><b>\(d = 3\).</b> Here \(K = N^{2}\). It passes everything.</li>
     <li><b>\(d = 7, 15, \dots\)</b> These pass the count and fail for a deeper reason. Take two bits. By A3, the states of the pair that only ever read “00” or “11” must themselves form a ball, with a continuum of pure states between 00 and 11. None of those in-between states can be made by preparing the two bits separately. They are <b>entangled</b>, and by A4 some reversible interaction must be able to create them. Masanes, Müller, Pérez-García and Augusiak proved in 2014 that two ball-shaped bits obeying A2 and A4 can interact in this way only when \(d = 3\). <span class="status cited">cited theorem</span></li>
   </ul>
-  <p>So the bit's ball has three dimensions. Hardy's original route to the same answer is blunter: among the allowed exponents, take the smallest one that is not classical.</p>
+  <p>So \(d=3\). The count picks out \(1,3,7,\ldots\), the continuous flip rules out 1, and the argument about a pair rules out everything above 3. Together they give \(K(2)=4\) and \(K(N)=N^2\).</p>
+  <div class="callout">
+    <p><b>Is it still the same bit?</b> Pick a pure state and call it north. A test that always says yes there and always says no somewhere else must be the north-pole test. Halfway from the center to north it says yes three times in four. <a href="#fig-bloch">Try this test on the ball.</a> Describe the same state and test in different coordinates and the prediction stays the same.</p>
+    <p><a href="../#three">Lean checks this change of coordinates</a> for the bit whose preparations we counted. It carries every allowed test and every continuous path of reversible changes into the ball. For a pair there is one more check to make. Do the original joint probabilities agree with the ones calculated from the two balls and their correlations? <a href="#step-5">Step 5</a> spells out what that requires.</p>
+  </div>
   <div class="aside">
-    <p><b>Why only 00 and 11 are unentangled.</b> Suppose Alice's bit is in state \(a\) and Bob's is in \(b\), prepared separately, and the pair never reads 01 or 10. The chance of 01 is \(P_a(0)\,P_b(1)\), so one of those two factors is zero. The same holds for \(P_a(1)\,P_b(0)\). Working through the cases leaves only “both certainly 0” and “both certainly 1”.</p>
+    <p><b>Why only 00 and 11 can be prepared independently.</b> Suppose Alice's bit is in state \(a\) and Bob's is in \(b\), prepared separately, and the pair never reads 01 or 10. The chance of 01 is \(P_a(0)\,P_b(1)\), so one of those two factors is zero. The same holds for \(P_a(1)\,P_b(0)\). Working through the cases leaves only “both certainly 0” and “both certainly 1”.</p>
     <p><b>Three dimensions, twice.</b> The simplest quantum system has a three-dimensional state space, and physical space has three dimensions. For a spin-½ particle the direction \(\mathbf r\) is a literal direction in the lab. Whether this match is a coincidence is a question that Müller and Masanes have studied, and Step 7 comes back to it.</p>
   </div>
 </section>
@@ -370,7 +375,7 @@
 <section id="step-4">
   <p class="eyebrow">Step 4 <span class="uses">uses <span class="chip">A4</span> and the results of Steps 2 and 3</span></p>
   <h2>The ball is a qubit</h2>
-  <p>A point in a three-dimensional ball has three coordinates, \(\mathbf r = (x, y, z)\). What follows is a change of notation and nothing more. Pack the three numbers into a 2×2 matrix:</p>
+  <p>Keep the north pole we chose in Step 3 and call its direction \(z\). A point in the ball now has three coordinates, \(\mathbf r=(x,y,z)\). We can pack the same three numbers into a 2×2 matrix.</p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>Every point of the ball becomes a 2×2 matrix, built from the identity and one fixed matrix for each of the three directions.</p>
@@ -390,7 +395,7 @@
         <tr><td>Opposite points</td><td>Orthogonal vectors</td></tr>
         <tr><td>Mixing: the straight line between two points</td><td>The weighted sum of two matrices</td></tr>
         <tr><td>Measuring along \(\mathbf n\): \(P = \tfrac12(1 + \mathbf n\cdot\mathbf r)\)</td><td>The <b>Born rule</b>: \(P = \langle n|\rho|n\rangle = |\langle n|\psi\rangle|^{2}\)</td></tr>
-        <tr><td>A reversible change: a rotation of the ball</td><td>A <b>unitary</b> matrix \(U\): \(\rho \to U\rho\,U^{\dagger}\)</td></tr>
+        <tr><td>A rotation of the ball</td><td>A <b>unitary</b> matrix \(U\): \(\rho \to U\rho\,U^{\dagger}\)</td></tr>
         <tr><td>Steady rotation: \(\dot{\mathbf r} = \boldsymbol\omega \times \mathbf r\)</td><td>The <b>Schrödinger equation</b>: \(i\hbar\,\tfrac{d}{dt}|\psi\rangle = H|\psi\rangle\)</td></tr>
       </tbody>
     </table>
@@ -406,7 +411,8 @@
   </div>
 
   <h3>Why time evolution is the Schrödinger equation</h3>
-  <p>Reversible changes of a bit, which A4 guarantees exist, are rotations of the ball. For a bit left alone under constant conditions, the change over a time \(t\) is a rotation \(R(t)\), and waiting for \(t\) and then for \(s\) is the same as waiting for \(t + s\). That second property is not in A1 to A5. It says the laws are the same at every time, which is part of S1 in Part two. We also take as given that \(R(t)\) varies continuously with \(t\). A4 does not supply this: A4 gives a continuous path between any two states, which is a different statement. The only rotations with both properties, composing in time and varying continuously, turn at a steady rate about a fixed axis.</p>
+  <p>A reversible change that starts at the identity and varies continuously is a rotation of the ball. A reflection would reverse the orientation of the axes, and that cannot happen along a continuous path of length-preserving maps.</p>
+  <p>Now leave the bit alone under constant conditions. Write \(R(t)\) for its rotation after time \(t\). Waiting for \(t\) and then for \(s\) gives the same change as waiting for \(t+s\). This uses the part of S1 that says the laws are the same at every time. We also assume that \(R(t)\) varies continuously with time. A4 guarantees a path between pure states, but it leaves open which path a particular clock will trace. Together the two time assumptions give a steady rotation about a fixed axis, possibly at zero speed.</p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>The state swings around a fixed axis at a constant rate. Written with matrices, that sentence is the Schrödinger equation.</p>
@@ -427,9 +433,14 @@
       <div class="stack">
         <fieldset>
           <legend>State r</legend>
+          <div class="btn-row" role="group" aria-label="Try a north-pole test">
+            <button class="btn" type="button" data-north="0">Center</button>
+            <button class="btn" type="button" data-north="50">Halfway north</button>
+            <button class="btn" type="button" data-north="100">North</button>
+          </div>
           <div class="ctl"><label for="b-th">Angle from the top, θ</label><input type="range" id="b-th" min="0" max="180" value="60"><output id="b-th-out" for="b-th"></output></div>
           <div class="ctl"><label for="b-ph">Angle around, φ</label><input type="range" id="b-ph" min="0" max="360" value="40"><output id="b-ph-out" for="b-ph"></output></div>
-          <div class="ctl"><label for="b-r">Purity, |r|</label><input type="range" id="b-r" min="0" max="100" value="100"><output id="b-r-out" for="b-r"></output></div>
+          <div class="ctl"><label for="b-r">Distance from center, |r|</label><input type="range" id="b-r" min="0" max="100" value="100"><output id="b-r-out" for="b-r"></output></div>
         </fieldset>
         <fieldset>
           <legend>Measurement direction n</legend>
@@ -477,7 +488,7 @@
 <section id="step-5">
   <p class="eyebrow">Step 5 <span class="uses">uses <span class="chip">A2</span><span class="chip">A3</span><span class="chip">A4</span></span></p>
   <h2>Two bits, and entanglement</h2>
-  <p>Step 3 gave the count for a pair of bits: \(K(4) = 16\), or 15 numbers once normalization is fixed. A2 says where those 15 live. Alice's bit alone accounts for three, her point in the ball. Bob's accounts for three more. The other nine are correlations: for each of Alice's three axes and each of Bob's, the average of the product of their two results.</p>
+  <p>Step 3 gave \(K(4)=16\). Once we fix the weight at 1, we have 15 numbers left. Three locate Alice’s bit in its ball and three locate Bob’s. To find the remaining nine, let each person choose one of three axes and record the result as \(+1\) or \(-1\). For each of the nine choices of axes, multiply their results and take the average.</p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>A pair of bits is described by Alice's three numbers, Bob's three numbers, and nine numbers that belong to neither of them alone.</p>
@@ -485,8 +496,15 @@
     <div class="say-math">\[ 15 \;=\; \underbrace{3}_{\text{Alice}} + \underbrace{3}_{\text{Bob}} + \underbrace{9}_{\text{correlations}} \]
     \[ \rho_{AB} = \frac14 \sum_{i,j\,\in\,\{I,X,Y,Z\}} \langle \sigma_i \otimes \sigma_j \rangle \;\sigma_i \otimes \sigma_j \]</div>
   </div>
-  <p>Step 3 also showed that the pair must have pure states that are not “a pure state for Alice and a pure state for Bob”. Those are the entangled states. In an entangled pure state the pair as a whole is known as well as anything can be known, while each bit on its own looks mixed. The nine correlation numbers carry what the six local numbers lack.</p>
-  <p>The complete structure follows from here. De la Torre, Masanes, Short and Müller showed in 2012 that two three-dimensional ball bits, joined under A2 and able to interact continuously and reversibly, have exactly the 4×4 density matrices as their states and the unitary matrices as their reversible changes. A3 then carries the result to any number of levels. <span class="status cited">cited theorem</span></p>
+  <h3>What the nine correlations tell us</h3>
+  <p>Suppose Alice and Bob both measure north. Each sees a fair coin. If their results always agree, both get \(+1\) together half the time. If the coins are independent, both get \(+1\) together only a quarter of the time. The two individual states are identical in these experiments. The correlation changes from 1 to 0. <a href="#fig-pair">Compare the two grids.</a></p>
+  <p>Call their individual averages \(x\) and \(y\), and the average of the product \(T\). For results \(a,b=\pm1\), the quantity \((1+a)(1+b)/4\) equals 1 when both are positive and 0 otherwise. Averaging gives</p>
+  <div class="say-math">\[ P(+,+)=\frac{1+x+y+T}{4}. \]</div>
+  <p>That identity gives us a precise test for the link between Steps 3 and 5. Take the original table of preparations and measurements from A2. Express each bit in the coordinates of Step 3. For <em>every</em> pair of local tests, the table and the 15 numbers must give the same joint probabilities. Lean checks the formula in ball coordinates. Connecting it to the original table for the same preparations is still open in the formal proof.</p>
+  <p>The fair coins could share a classical instruction to agree. That alone would tell us nothing about entanglement. What matters in Step 3 is that the pair can be <b>pure</b> while each bit separately is mixed. No independent preparation or random mixture of independent preparations can make such a state.</p>
+  <h3>From two bits to any number of levels</h3>
+  <p>Which lists of 15 numbers describe physical states? <a href="../#two-qubits">The checked two-bit theorem</a> gives exactly the \(4\times4\) density matrices and the trace rule for probabilities, once we allow for a possible mirror reversal of Bob’s coordinate axes. It assumes properties of the reversible changes, including that the bits can be turned separately and that certain changes permute the four classical outcomes.</p>
+  <p>Deriving those properties and identifying all the reversible changes takes a further argument. The <a href="../#quantum-theory">full reconstruction</a> gives unitary changes for the pair and extends the result to any finite number of levels. This part still relies on the published proof. <span class="status cited">cited theorem</span></p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>States are density matrices. Reversible changes are unitary matrices. Probabilities come from the trace rule. Systems combine by the tensor product.</p>
@@ -507,10 +525,15 @@
           <button class="btn" type="button" data-pair="22">Partly entangled</button>
           <button class="btn" type="button" data-pair="45">Fully entangled</button>
           <button class="btn" type="button" data-pair="mix">Matching coins</button>
+          <button class="btn" type="button" data-pair="independent">Independent coins</button>
         </div>
         <div class="ctl"><label for="p-a">Entangling angle α</label><input type="range" id="p-a" min="0" max="45" value="22"><output id="p-a-out" for="p-a"></output></div>
         <p class="psi" id="p-state"></p>
-        <dl class="kv"><dt>Purity of Alice's bit on its own</dt><dd id="p-pur"></dd></dl>
+        <div class="pair-odds">
+          <label for="p-odds">Both get +1 when testing north</label>
+          <output id="p-odds" for="p-a"></output>
+        </div>
+        <dl class="kv"><dt>Distance of Alice’s bit from center</dt><dd id="p-pur"></dd></dl>
         <p id="p-pur-msg" style="color:var(--muted)"></p>
       </div>
       <div class="heat-wrap">
@@ -529,7 +552,7 @@
         <p id="chsh-msg" style="color:var(--muted)"></p>
       </div>
     </div>
-    <figcaption>Blue cells are positive averages, orange cells are negative, and grey is zero. The top row is Bob's bit alone (3 numbers), the left column is Alice's alone (3), and the inner block holds the correlations (9). As α grows, the local numbers fade and the correlations take over. “Matching coins” is a classical mixture of 00 and 11: it agrees along z as well as the fully entangled state does, but its x and y correlations are missing.</figcaption>
+    <figcaption>Blue cells are positive averages, orange cells are negative, and grey is zero. The top row is Bob's bit alone (3 numbers), the left column is Alice's alone (3), and the inner block holds the correlations (9). As α grows, the local numbers fade and the correlations take over. Compare the two coin settings. The local averages stay at zero. Only the bottom-right cell changes. The fully entangled state agrees along z too, but it also has x and y correlations.</figcaption>
   </figure>
   <p>How uncertain can Alice and Bob be about their own bits when the pair is in a known pure state? For the singlet, each bit alone looks like a fair coin. Each has entropy \(k\log 2\), while the pair has entropy zero. For any pure pair the two parts have equal entropy. Even for a mixed pair, the <a href="../#araki-lieb">Araki-Lieb inequality</a> says their entropies can differ by at most the entropy of the pair.</p>
   <p>Suppose Bob also has access to a third system \(C\). The conditional entropy of Alice’s system given Bob’s is \(S(AB)-S(B)\). With access to \(C\) it becomes \(S(ABC)-S(BC)\). This second number can only be smaller or equal. That is <a href="../#strong-subadditivity">strong subadditivity</a>, and it holds for every finite quantum state.</p>
@@ -547,11 +570,11 @@
     <table class="tbl prose">
       <thead><tr><th>Textbook postulate</th><th>Where it came from</th></tr></thead>
       <tbody>
-        <tr><td>States are vectors in a complex Hilbert space, or more generally density matrices</td><td>The ball (Steps 1 and 2, from A1, A3, A4, A5), its three dimensions (Step 3, from A2 and A3), and a change of notation (Step 4)</td></tr>
+        <tr><td>States are vectors in a complex Hilbert space, or more generally density matrices</td><td>The ball and its dimension (Steps 1 to 3), matrix coordinates for one bit (Step 4), and the cited extension to any finite number of levels (Step 5)</td></tr>
         <tr><td>Superposition</td><td>The continuum of pure states that A4 demands (Step 1)</td></tr>
         <tr><td>The Born rule</td><td>Probabilities are straight-line functions of the state (the stage), applied to a ball (Step 2)</td></tr>
-        <tr><td>Unitary evolution and the Schrödinger equation</td><td>Reversible changes are rotations of the ball (Steps 1 to 4). The same laws at every time, which is part of S1, and change that varies continuously in time, which is taken as given (Step 4)</td></tr>
-        <tr><td>Composite systems use the tensor product</td><td>A2 (Steps 3 and 5)</td></tr>
+        <tr><td>Unitary evolution and the Schrödinger equation</td><td>Continuous changes from the identity are rotations of the ball (Steps 1 to 4). The same laws at every time, which is part of S1, and change that varies continuously in time, which is taken as given (Step 4)</td></tr>
+        <tr><td>Composite systems use the tensor product</td><td>Local tests and independent preparations (Step 3), together with the reconstruction in Step 5</td></tr>
         <tr><td>Entanglement</td><td>A3 applied to a pair of bits (Step 3), then counted (Step 5)</td></tr>
       </tbody>
     </table>
@@ -559,7 +582,7 @@
   <h3>What this page did not prove</h3>
   <ul class="plain">
     <li>The steps that were shown have since been checked by a proof-checking program. <a href="#checked">Checked by machine</a> lists what it confirmed and what it took as given.</li>
-    <li>Two results were cited and not shown: that only three-dimensional balls can interact, and that two bits extend to any number of levels. The proofs are in the papers under Sources.</li>
+    <li>The dimension argument uses a cited result about rotations. The single-bit coordinates are checked. The formal proof still needs to connect the pair’s table to those coordinates, derive the assumptions about its reversible changes and extend the result to all finite systems.</li>
     <li>Everything here has a finite number of levels. Position and momentum need infinitely many, which is reached as a limit.</li>
     <li>The axioms give a framework and no particular physics. They do not say what the Hamiltonian of a hydrogen atom is. Part two takes that up.</li>
     <li>The rule for updating a state after a measurement was left out.</li>
@@ -1069,11 +1092,11 @@
 <section id="ledger">
   <p class="eyebrow">The account</p>
   <h2>The ledger</h2>
-  <p>Here is the whole account in one place: what the nine axioms deliver, what had to be put in by hand, and what is still missing.</p>
+  <p>Here is the whole account in one place: what follows under the stated assumptions, what we supply and what is still missing.</p>
   <div class="ledger wide">
     <div>
       <h3>Derived</h3>
-      <p class="count">from the nine axioms</p>
+      <p class="count">under the stated assumptions</p>
       <ul>
         <li>States, superposition, the Born rule, the form of the Schrödinger equation and entanglement <span class="at">Steps 1 to 5</span></li>
         <li>One top speed for all observers <span class="at">Step 6</span></li>
@@ -1088,9 +1111,10 @@
     </div>
     <div>
       <h3>Put in by hand</h3>
-      <p class="count">read off from experiment</p>
+      <p class="count">measurements and extra assumptions</p>
       <ul>
         <li>Three dimensions of space and one of time</li>
+        <li>Independent preparations, the clock assumptions in Step 6 and the restrictions on field equations in Step 9. The <a href="../status/#ledger">full list</a> shows which results depend on them.</li>
         <li>The cast: which carriers exist, three families of matter, the lopsided weak force and one Higgs field</li>
         <li>About 28 measured numbers, the strength of gravity among them</li>
       </ul>
@@ -1128,7 +1152,7 @@
   <p>If entanglement appears, gravity's carrier obeys Part one, as Step 9 assumed. If it reliably fails to appear, the derivation breaks at Step 9 and gravity is not a force like the others. As far as this page knows, the experiment has not yet been done. It needs heavier masses in superposition and better isolation than any lab has reached.</p>
 
   <h3>So is this a theory of everything?</h3>
-  <p>The nine axioms and the cast give a theory of everything measured so far. The known laws were not picked from a catalogue of equally good alternatives. Once the cast is given, they are close to the only laws the axioms allow. The ledger is the list of what that derivation still lacks: a reason for the cast, values for the 28 numbers, and a description of the Planck scale.</p>
+  <p>No. We can trace many familiar laws back to a small set of principles, but several steps still need extra assumptions. For example, the field equations in Step 9 keep only two derivatives. We can bound the error from the higher terms once we have a suitable expansion. We still need to justify that expansion for the fields in question.</p>
   <p>A finished theory would explain the entries in the middle column and resolve the questions on the right. For the area bound, the task is to derive the conditions for at least one of the two proofs from the nine axioms, then explain the physical states behind horizon entropy.</p>
 
   <h3>What this part did not prove</h3>
@@ -1152,8 +1176,8 @@
   <p>A separate page draws all of this as one picture: the <a href="../">proof map</a>. Each result is a box, each dependence is an arrow, and the path runs from the axioms at the top to the open problems at the bottom.</p>
 
   <div class="lean-stats wide">
-    <div class="stat"><span class="v">2671</span><span class="k">theorems and lemmas accepted by Lean</span></div>
-    <div class="stat"><span class="v">76 files</span><span class="k">43,354 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">3481</span><span class="k">theorems and lemmas accepted by Lean</span></div>
+    <div class="stat"><span class="v">93 files</span><span class="k">58,720 lines of definitions, statements and proofs</span></div>
     <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
     <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
   </div>
@@ -1220,9 +1244,10 @@
         <li>A state of two bits gives odds to every pair of measurements, one on each bit. Those odds are a straight-line table, as A2 says: the two states and a grid of correlations. Every such table that gives the two sure answers odds one is the table of exactly one such triple. The weight used below is four times the odds that both bits say yes, so odds that are never negative make it never negative. For two qubits the table is the trace rule. <span class="refs"><button type="button" class="ref" data-lean="TwoBits:odds_tripleOf">odds_tripleOf</button><button type="button" class="ref" data-lean="TwoBits:tripleOf_odds">tripleOf_odds</button><button type="button" class="ref" data-lean="TwoBits:odds_yes">odds_yes</button><button type="button" class="ref" data-lean="TwoBits:weight_nonneg_of_products">weight_nonneg_of_products</button><button type="button" class="ref" data-lean="TwoBits:odds_blochPair">odds_blochPair</button><button type="button" class="ref" data-lean="TwoBits:qubit_products">qubit_products</button></span></li>
         <li>Why the ball has three dimensions. Take two ball-shaped bits. By A3, the states of the pair that surely read &ldquo;both 0 or both 1&rdquo; form one more bit: a straight-line copy of the ball, so they span as many dimensions as a bit. That is possible only if the ball has three dimensions or fewer. In four or more there is no room for the link. In three there is. The witness is the qubit matrix of Step 4 on the span of 00 and 11, and it is a state exactly on the unit ball. Every state of two qubits, with every turn of the two balls about their poles, meets each assumption, and the states that read only 00 or 11 are exactly this witness. <span class="refs"><button type="button" class="ref" data-lean="TwoBits:sharedBit_dimension">sharedBit_dimension</button><button type="button" class="ref" data-lean="TwoBits:link_needs_three">link_needs_three</button><button type="button" class="ref" data-lean="ThreeDimensions:interacting_bits_force_three_dimensions">interacting_bits_force_three_dimensions</button><button type="button" class="ref" data-lean="ThreeDimensions:invariant_subspace_is_everything">invariant_subspace_is_everything</button><button type="button" class="ref" data-lean="TwoBits:sharedBit_qubitPairs">sharedBit_qubitPairs</button><button type="button" class="ref" data-lean="TwoBits:qubitPairs_satisfies_link_hypotheses">qubitPairs_satisfies_link_hypotheses</button><button type="button" class="ref" data-lean="ThreeDimensions:qubitShared_satisfies_hypotheses">qubitShared_satisfies_hypotheses</button><button type="button" class="ref" data-lean="ThreeDimensions:mem_qubitShared_iff">mem_qubitShared_iff</button><button type="button" class="ref" data-lean="ThreeDimensions:bloch_matching">bloch_matching</button><button type="button" class="ref" data-lean="ThreeDimensions:matchingState_posSemidef_iff">matchingState_posSemidef_iff</button></span></li>
         <li>A4 joins the identity to a symmetry reversing a pole. In ball coordinates the path consists of orthogonal matrices with continuous entries. Its endpoints rule out a one-dimensional ball. <span class="refs"><button type="button" class="ref" data-lean="AffineBit:Round.antipodes">Round.antipodes</button><button type="button" class="ref" data-lean="AffineBit:Round.orthogonal">Round.orthogonal</button><button type="button" class="ref" data-lean="AffineBit:rotation_continuous">rotation_continuous</button><button type="button" class="ref" data-lean="AffineBit:rotation_one">rotation_one</button><button type="button" class="ref" data-lean="AffineBit:Round.smooth_flip">Round.smooth_flip</button><button type="button" class="ref" data-lean="AffineBit:two_le_of_affine_bit">two_le_of_affine_bit</button></span></li>
+        <li>The bit whose preparations we counted can be drawn in the coordinates used for pairs. Choose any pure state as the pole. The ball has \(n+1\) coordinates and the weighted count is \(n+2\). The changes of the bit become orthogonal matrices, and its measurements give exactly the same odds in either set of coordinates. Lean checks this construction on the single qubit. <span class="refs"><button type="button" class="ref" data-lean="BitCoords:exists_coord_chart">exists_coord_chart</button><button type="button" class="ref" data-lean="BitCoords:bitGroup_of_paths">bitGroup_of_paths</button><button type="button" class="ref" data-lean="BitCoords:isMeasurement_iff">isMeasurement_iff</button><button type="button" class="ref" data-lean="BitCoords:ruleOf_yes_pole">ruleOf_yes_pole</button><button type="button" class="ref" data-lean="BitCoords:qubit_coord_chart">qubit_coord_chart</button></span></li>
         <li>With the count above, the ball has exactly three dimensions and \(r=2\). A continuous flip of the pole rules out one dimension, by Step 1. <span class="refs"><button type="button" class="ref" data-lean="TwoBits:bit_has_three_dimensions_of_spans">bit_has_three_dimensions_of_spans</button><button type="button" class="ref" data-lean="TwoBits:bit_has_three_dimensions_of_pairs">bit_has_three_dimensions_of_pairs</button><button type="button" class="ref" data-lean="ThreeDimensions:three_of_counting">three_of_counting</button><button type="button" class="ref" data-lean="ThreeDimensions:bit_has_three_dimensions_of_count">bit_has_three_dimensions_of_count</button><button type="button" class="ref" data-lean="ThreeDimensions:bit_has_three_dimensions">bit_has_three_dimensions</button><button type="button" class="ref" data-lean="ThreeDimensions:two_le_of_smooth_flip">two_le_of_smooth_flip</button><button type="button" class="ref" data-lean="Reversible:no_line_flip">no_line_flip</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>For the span count: one cone of weighted preparations for each number of levels, local tables for every product, a proper face for each new level, and a weight chart whose normalized states have an interior.</p><p>The upper bound assumes that each state of the pair gives odds that are not negative to every pair of measurements, one on each bit, that the states never reading 01 or 10 form a straight-line copy of the ball, which is A3, and that each ball can be turned about its pole on its own. The two bits are unit balls in shared coordinates. Carrying the ball of Step 2 into those coordinates is not yet checked. The path of reversible changes comes from A4.</p></div>
+      <div class="rest"><b>Taken as given</b><p>For the span count: one cone of weighted preparations for each number of levels, local tables for every product, a proper face for each new level, and a weight chart whose normalized states have an interior.</p><p>The upper bound assumes that each state of the pair gives odds that are not negative to every pair of measurements, one on each bit, that the states never reading 01 or 10 form a straight-line copy of the ball, which is A3, and that each ball can be turned about its pole on its own. It remains to prove that the pair tables give the same product probabilities when both bits use the chart from Step 2. The path of reversible changes comes from A4.</p></div>
     </div>
 
     <div class="proof">
@@ -1372,6 +1397,8 @@
         <li>If a readable ensemble accounts for all the entropy of a reversible transfer at the full area, its probabilities are equal and its count reaches the limit. If it misses at most \(\varepsilon\) units of entropy, the count is at least \(e^{A/(4G\hbar)-\varepsilon}\) in units \(c=k_B=1\). <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:entropy_from_reversibility">entropy_from_reversibility</button><button type="button" class="ref" data-lean="AreaCapacity:horizon_lower_count">horizon_lower_count</button><button type="button" class="ref" data-lean="AreaCapacity:horizon_saturation">horizon_saturation</button></span></li>
         <li>The largest integer compatible with capture and the heat law is the exponential rounded down. Rounding down to \(N\) costs less than \(1/N\) in entropy. The exponential itself can be halfway between consecutive integers, even at arbitrarily large counts. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:sharp_capacity">sharp_capacity</button><button type="button" class="ref" data-lean="AreaCapacity:optimal_count">optimal_count</button><button type="button" class="ref" data-lean="AreaCapacity:rounding_deficit">rounding_deficit</button><button type="button" class="ref" data-lean="AreaCapacity:saturation_gap">saturation_gap</button></span></li>
         <li>A fixed positive density of jointly readable bits exceeds the bound in sufficiently large spatial balls. At a radius of \(1.7\times10^{26}\) m the formula gives about \(5\times10^{122}\) bits. <span class="refs"><button type="button" class="ref" data-lean="AreaCapacity:large_ball_obstruction">large_ball_obstruction</button><button type="button" class="ref" data-lean="AreaCapacity:no_uniform_bit_density">no_uniform_bit_density</button><button type="button" class="ref" data-lean="Edge:volume_count_over_area_bound">volume_count_over_area_bound</button><button type="button" class="ref" data-lean="Edge:universe_qubits">universe_qubits</button></span></li>
+        <li>On the specified space of wave functions, position and momentum satisfy \([X,P]=i\hbar\). Their spreads obey \(\Delta x\,\Delta p\ge\hbar/2\). <span class="refs"><button type="button" class="ref" data-lean="CanonicalPair:commutator">commutator</button><button type="button" class="ref" data-lean="CanonicalPair:heisenberg">heisenberg</button><button type="button" class="ref" data-lean="CanonicalPair:exists_unit">exists_unit</button></span></li>
+        <li>In the Schwarzschild solution the lapse vanishes at the horizon radius. Lean checks the horizon area, surface gravity and the inward motion of future causal paths inside. <span class="refs"><button type="button" class="ref" data-lean="Schwarzschild:lapse_eq_zero_iff">lapse_eq_zero_iff</button><button type="button" class="ref" data-lean="Schwarzschild:horizon_area">horizon_area</button><button type="button" class="ref" data-lean="Schwarzschild:surface_gravity">surface_gravity</button><button type="button" class="ref" data-lean="Schwarzschild:no_escape">no_escape</button></span></li>
         <li>An observer with steady acceleration has a horizon. No signal from behind one fixed light ray ever reaches them, however long they wait. A black hole's temperature is the temperature of such a horizon, with the acceleration replaced by the surface gravity \(\kappa=c^4/4GM\): the acceleration of an observer hovering just outside the horizon, scaled down by the redshift seen from far away, in the limit at the horizon. <span class="refs"><button type="button" class="ref" data-lean="Horizon:accelerating_observer_has_a_horizon">accelerating_observer_has_a_horizon</button><button type="button" class="ref" data-lean="Horizon:observer_path">observer_path</button><button type="button" class="ref" data-lean="Horizon:black_hole_temperature_is_horizon_temperature">black_hole_temperature_is_horizon_temperature</button><button type="button" class="ref" data-lean="Horizon:surface_gravity_is_redshifted_hover">surface_gravity_is_redshifted_hover</button></span></li>
         <li>At fixed work parameters, \(dS/dE=1/T\) for positive temperature gives \(dE=T\,dS\). For a black hole one can change variables using \(E=Mc^2\). <span class="refs"><button type="button" class="ref" data-lean="Thermal:first_law">first_law</button><button type="button" class="ref" data-lean="Thermal:black_hole_first_law">black_hole_first_law</button></span></li>
         <li>Put a system in contact with a finite bath, and let every joint microstate with the given total energy be equally likely. If the number of bath microstates grows like \(e^{E_B/(kT)}\) with the bath's energy \(E_B\), the system's levels get the normalized Gibbs weights. They uniquely maximize entropy at their mean energy. <span class="refs"><button type="button" class="ref" data-lean="Thermal:gibbs_from_finite_bath">gibbs_from_finite_bath</button><button type="button" class="ref" data-lean="Thermal:gibbs_from_bath">gibbs_from_bath</button><button type="button" class="ref" data-lean="Thermal:gibbs_pos">gibbs_pos</button><button type="button" class="ref" data-lean="Thermal:gibbs_sum">gibbs_sum</button><button type="button" class="ref" data-lean="Thermal:gibbs_max_entropy">gibbs_max_entropy</button></span></li>
@@ -1387,7 +1414,7 @@
         <li>The last step of the argument. If the Ricci tensor plus some multiple of the metric equals a conserved source, the Bianchi identity fixes that multiple: it is a constant minus half the scalar curvature. The result is Einstein's equation with a cosmological constant. For smooth fields the constant is a real number. <span class="refs"><button type="button" class="ref" data-lean="Curvature:cosmological_constant_step">cosmological_constant_step</button><button type="button" class="ref" data-lean="Curvature:einstein_equation_with_cosmological_constant">einstein_equation_with_cosmological_constant</button><button type="button" class="ref" data-lean="Curvature:smooth_einstein_equation">smooth_einstein_equation</button></span></li>
         <li>The temperature of a horizon times its entropy for each unit of area is \(a c^2/(8\pi G)\). Planck's constant cancels from this product. <span class="refs"><button type="button" class="ref" data-lean="Horizon:heat_per_area">heat_per_area</button><button type="button" class="ref" data-lean="Scales:jacobson_constant">jacobson_constant</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>For the smallest length, two estimates: that the probe's energy is at least \(c\) times its momentum spread, and that the horizon of that energy must lie inside \(\Delta x\). Lean builds position and momentum on wave functions, with \(AB-BA=i\hbar\), proves the momentum floor \(\hbar/(2\Delta x)\), and with the two estimates derives \(\Delta x\ge\sqrt{G\hbar/c^3}\). The rougher energy \(\hbar c/\Delta x\) behind the extra \(\sqrt2\) is a further estimate.</p><p>The formula for a black hole's radius. For a warm horizon we assume the free massless vacuum correlator and the thermal interpretation of its boundary values under imaginary time translation. The mode calculation assumes \(\beta^2=e^{-2\pi\mu}\alpha^2\) or derives the ratio from normalized principal-branch modes \(x^{i\mu}\) on opposite sides of zero, with \(\mu=c\omega/a\). Identifying these modes with the field remains a physical input. To pass from the accelerated observer to a black hole, one more input is assumed: the fields just outside the horizon are in the state that freely falling observers see as empty. Hawking's own calculation, with a collapsing star, derives that and remains cited.</p><p>Jacobson's argument assumes entropy proportional to area on each local horizon and reversible heat flow. The heat is the flow of energy weighted by the boost that keeps the local horizon, \(\delta Q=-\kappa\int s\,T(k,k)\,ds\) along each ray, and Einstein's equation depends on this choice of weight. It also needs the law for neighboring light rays, \(J''=-KJ\). Lean's library has no light rays in curved spacetime, so this law is an assumption. The temperature of each patch rests on the three facts about fields near a horizon above. The law is taken with \(K\) equal to the curvature \(R(e_a,k,e_b,k)\) across the ray. That the trace of \(K\) then equals the curvature along the ray is proved for every light ray, and Jacobson's proof is checked with that identity in place. The three parts of the argument are proved apart and joined in words.</p><p>The light-sheet proof assumes the field and ray equations, a local bound on the entropy gradient and passage of the record through the sheet. The independent heat proof assumes capture within the given area and the local cost law down to arbitrarily small positive masses. The finite-bath derivation requires errors in entropy loss and energy gain that vanish after division by the mass increment. Saturation also requires a reversible process and an ensemble that accounts for its entropy. Deriving these conditions from the nine axioms remains open.</p></div>
+      <div class="rest"><b>Taken as given</b><p>For the smallest length, two estimates: that the probe's energy is at least \(c\) times its momentum spread, and that the horizon of that energy must lie inside \(\Delta x\). Lean builds position and momentum on wave functions, with \(AB-BA=i\hbar\), proves the momentum floor \(\hbar/(2\Delta x)\), and with the two estimates derives \(\Delta x\ge\sqrt{G\hbar/c^3}\). The rougher energy \(\hbar c/\Delta x\) behind the extra \(\sqrt2\) is a further estimate.</p><p>The Schwarzschild calculation describes a particular spacetime. Applying the radius to a localized probe assumes that a horizon forms. Identifying the global event horizon requires the causal structure of the full spacetime. For a warm horizon we assume the free massless vacuum correlator and the thermal interpretation of its boundary values under imaginary time translation. The mode calculation assumes \(\beta^2=e^{-2\pi\mu}\alpha^2\) or derives the ratio from normalized principal-branch modes \(x^{i\mu}\) on opposite sides of zero, with \(\mu=c\omega/a\). Identifying these modes with the field remains a physical input. To pass from the accelerated observer to a black hole, one more input is assumed: the fields just outside the horizon are in the state that freely falling observers see as empty. Hawking's own calculation, with a collapsing star, derives that and remains cited.</p><p>Jacobson's argument assumes entropy proportional to area on each local horizon and reversible heat flow. The heat is the flow of energy weighted by the boost that keeps the local horizon, \(\delta Q=-\kappa\int s\,T(k,k)\,ds\) along each ray, and Einstein's equation depends on this choice of weight. It also needs the law for neighboring light rays, \(J''=-KJ\). Lean's library has no light rays in curved spacetime, so this law is an assumption. The temperature of each patch rests on the three facts about fields near a horizon above. The law is taken with \(K\) equal to the curvature \(R(e_a,k,e_b,k)\) across the ray. That the trace of \(K\) then equals the curvature along the ray is proved for every light ray, and Jacobson's proof is checked with that identity in place. The three parts of the argument are proved apart and joined in words.</p><p>The light-sheet proof assumes the field and ray equations, a local bound on the entropy gradient and passage of the record through the sheet. The independent heat proof assumes capture within the given area and the local cost law down to arbitrarily small positive masses. The finite-bath derivation requires errors in entropy loss and energy gain that vanish after division by the mass increment. Saturation also requires a reversible process and an ensemble that accounts for its entropy. Deriving these conditions from the nine axioms remains open.</p></div>
     </div>
 
   </div>
@@ -1403,7 +1430,7 @@
     <li><b>Step 7.</b> A particle with mass is built from its mass and its spin, by Wigner's recipe.</li>
     <li><b>Step 8.</b> The link between spin and the exchange sign, and the need for antimatter, are proved for spin 0 and spin \(\tfrac12\) from four cited facts about free fields.</li>
     <li><b>Step 9.</b> Starting from the form of soft emission, Weinberg's argument is carried through for every spin. The shift of the polarization is no longer assumed. It is derived as a change of frame. Curved geometry is built from the ground up: Einstein's tensor is conserved exactly, and the weak-field equation is its first-order part. Maxwell's equations are proved in curved spacetime with no approximation, and together with Einstein's equation they force the Lorentz force.</li>
-    <li><b>The edge.</b> The general uncertainty relation is proved. So is the warmth of horizons, from three cited facts about fields. So are the three parts of Jacobson's argument, each on its own, and joining them is done in words. They rest on three inputs that are assumed, not derived: the law for neighboring light rays, the local heat law (each patch of a local horizon has entropy proportional to its area, and energy crossing it is reversible heat), and the three facts about fields near a horizon that make the horizon warm. That the trace of the tidal matrix is the curvature along the ray, \(\operatorname{tr}K=R(k,k)\), is proved for every light ray and is used inside the Lean proof of Jacobson's geometric step.</li>
+    <li><b>The edge.</b> The general uncertainty relation is proved. The thermal calculation assumes the vacuum correlator, its thermal interpretation and the physical identification of the modes. So are the three parts of Jacobson's argument, each on its own, and joining them is done in words. They rest on three inputs that are assumed, not derived: the law for neighboring light rays, the local heat law (each patch of a local horizon has entropy proportional to its area, and energy crossing it is reversible heat), and the three facts about fields near a horizon that make the horizon warm. That the trace of the tidal matrix is the curvature along the ray, \(\operatorname{tr}K=R(k,k)\), is proved for every light ray and is used inside the Lean proof of Jacobson's geometric step.</li>
   </ul>
 
   <figure class="fig wide" id="fig-lean">

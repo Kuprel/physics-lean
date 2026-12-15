@@ -36,6 +36,9 @@
     const only = params.get('only');
     const list = P.sections.slice().sort((a, b) => a.order - b.order).filter(s => !only || s.id === only);
     const toc = document.getElementById('toc'), main = document.getElementById('main');
+    const jump = K.el('select', { 'aria-label': 'Jump to chart' });
+    jump.add(new Option('Jump to a chart…', ''));
+    toc.append(jump);
     /* title and lede may be strings or functions of ctx; they are recomputed on every draw. */
     const val = (v, c) => typeof v === 'function' ? v(c) : v;
     const views = list.map((s, k) => {
@@ -43,26 +46,47 @@
       /* the charts above the one a reader jumps to are drawn first, so nothing above it moves */
       link.addEventListener('click', () => drawUpTo(k));
       toc.append(link);
+      jump.add(new Option((k + 1) + '. ' + link.textContent, s.id));
       const chart = K.el('div', { class: 'chart' });
       const tableWrap = K.el('div', { class: 'tablewrap', hidden: '' });
       const toggle = K.el('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: 'Table', hidden: '' });
       const sec = K.el('section', { class: 'viz', id: s.id, 'aria-labelledby': s.id + '-h' }, [
-        K.el('header', {}, [K.el('div', {}, [K.el('h2', { id: s.id + '-h' })]),
+        K.el('header', {}, [K.el('div', {}, [K.el('div', { class: 'chapter', text: (k + 1) + ' / ' + list.length + '   ' + link.textContent }),
+          K.el('h2', { id: s.id + '-h' })]),
           K.el('div', { class: 'controls' }, [toggle])]),
-        K.el('p', { class: 'lede' }), chart, tableWrap,
+        K.el('p', { class: 'lede' }),
+        K.el('p', { class: 'scroll-note', hidden: '', text: 'Scroll sideways for more columns. The row names stay in place.' }),
+        chart, tableWrap,
         s.how ? K.el('p', { class: 'how', html: s.how }) : null]);
       main.append(sec);
       K.rove(chart);
-      const v = { s, k, sec, chart, tableWrap, toggle, controls: sec.querySelector('.controls'), h2: sec.querySelector('h2'),
+      const v = { s, k, sec, link, chart, tableWrap, toggle, controls: sec.querySelector('.controls'), h2: sec.querySelector('h2'),
         lede: sec.querySelector('.lede'), drawn: false, out: null, tableFor: null };
       toggle.addEventListener('click', () => {
         const on = toggle.getAttribute('aria-pressed') !== 'true';
         toggle.setAttribute('aria-pressed', String(on));
         if (on) table(v);
         chart.hidden = on; tableWrap.hidden = !on;
+        checkWidth(v);
       });
       return v;
     });
+    jump.addEventListener('change', () => {
+      const v = views.find(v => v.s.id === jump.value);
+      if (v) { v.link.click(); v.sec.scrollIntoView(); }
+    });
+    function current() {
+      const index = views.reduce((i, v) => v.sec.getBoundingClientRect().top <= toc.offsetHeight + 24 ? v.k : i, -1);
+      views.forEach(v => {
+        if (v.k === index) v.link.setAttribute('aria-current', 'location');
+        else v.link.removeAttribute('aria-current');
+      });
+      jump.selectedIndex = index + 1;
+    }
+    function checkWidth(v) {
+      const wide = !v.chart.hidden && v.chart.scrollWidth > v.chart.clientWidth + 1;
+      v.sec.querySelector('.scroll-note').hidden = !wide || !['ledger', 'axioms'].includes(v.s.id);
+    }
     /* The table view is built when it is first shown, and again after the chart is redrawn. */
     function table(v) {
       if (v.tableFor === v.out) return;
@@ -70,7 +94,7 @@
       if (v.out && v.out.columns) v.tableWrap.append(K.table(v.out.columns, v.out.rows));
       v.tableFor = v.out;
     }
-    const cfg = (v) => Object.assign({ width: v.chart.clientWidth || 900, controls: v.controls }, ctx);
+    const cfg = (v) => Object.assign({ width: v.chart.clientWidth || v.lede.clientWidth || 900, controls: v.controls }, ctx);
     function heads() {
       views.forEach(v => {
         try {
@@ -91,6 +115,7 @@
         v.out = out && out.columns ? out : null;
         v.toggle.hidden = !v.out;
         if (v.toggle.getAttribute('aria-pressed') === 'true') table(v);
+        checkWidth(v);
       } catch (err) {
         v.chart.append(K.el('p', { class: 'error', text: 'This chart failed to draw: ' + (err && err.stack || err) }));
         console.error(err);
@@ -117,13 +142,15 @@
     if (io) views.forEach(v => io.observe(v.sec)); else drawUpTo(views.length - 1);
     addEventListener('beforeprint', () => drawUpTo(views.length - 1));
     /* A redraw keeps to the charts already drawn; the rest take the new width when they are reached. */
-    function draw() { heads(); views.forEach(v => { if (v.drawn) drawOne(v); }); }
+    function draw() { heads(); views.forEach(v => { if (v.drawn) drawOne(v); }); current(); }
     let lastW = innerWidth, timer = 0;
     addEventListener('resize', () => {
-      if (Math.abs(innerWidth - lastW) < 24) return;
+      if (innerWidth === lastW) return;
       lastW = innerWidth; clearTimeout(timer); timer = setTimeout(draw, 150);
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+    addEventListener('scroll', current, { passive: true });
+    current();
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

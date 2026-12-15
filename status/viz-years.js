@@ -87,7 +87,7 @@
       label: K.CATS[c].label, cat: c, count: counts[c], fillColor: c === 'axiom' ? K.css('--surface') : K.wash(c),
       shape: 'dot' + (({ dashed: ' dashed', dotted: ' dotted' })[K.CATS[c].outline] || '') }))));
 
-    const W = Math.max(320, ctx.width), x0 = 12, x1 = W - 14;
+    const W = Math.max(270, ctx.width), x0 = 12, x1 = W - 14;
     const years = items.map(it => it.year);
     const sc = makeScale(Math.min(...years), Math.max(...years), x0, x1);
     items.forEach(it => { it.x = sc.x(it.year); });
