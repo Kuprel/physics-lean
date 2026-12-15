@@ -8,7 +8,7 @@ The result column describes proofs on this branch. A conditional result proves t
 |---:|---|---|---|---|
 | 1 | `anomalies` | `charges` | cited | Proved implication. [AnomalyTraces.family_cancel](FromAxioms/AnomalyTraces.lean) shows that cancellation of the cubic and linear generator traces for the listed family is equivalent to the up charge 2/3 and electron charge −1. |
 | 2 | `einstein` | `lorentz-force` | cited | Proved implication. [EinsteinForce.from_action](FromAxioms/EinsteinForce.lean) derives the field equation, then the force on matter for a Maxwell potential and nonzero coupling. |
-| 3 | `einstein` | `black-hole-radius` | cited | No new proof here yet. |
+| 3 | `einstein` | `black-hole-radius` | cited | Proved in the one-function ingoing spherical ansatz. [SphericalVacuum](FromAxioms/SphericalVacuum.lean) proves vacuum iff the lapse has constant mass parameter and locates its zero at r = 2m, with m = GM in the map. This does not assume a lapse profile or assert general spherical uniqueness. |
 | 4 | `einstein` | `entropy-bound` | cited | Proved implication. [EinsteinSheet.integrated](FromAxioms/EinsteinSheet.lean) derives the field equation and beam source law, then integrates with variable cutoffs. The chart, optical evolution, entropy conditions and integrability are inputs. |
 | 5 | `formula` | `planck` | cited | No new proof here yet. |
 | 6 | `first-order` | `einstein` | cited | Part. [FirstOrderAction](FromAxioms/FirstOrderAction.lean) identifies the cubic response and completes the first-order action modulo a divergence. The free action and prescription are inputs. |
