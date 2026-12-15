@@ -61,13 +61,13 @@ condition is put on the metric, so the results hold for space and for spacetime 
   the last step of Jacobson's argument for smooth fields on `ℝⁿ`. There the cosmological
   constant is a real number.
 
-## What is not here
+## Scope
 
-Each theorem is a statement in one coordinate patch. A space that needs several patches, and
-the fact that these objects do not depend on the choice of coordinates, are not treated. The
-first-order theorems for the Ricci tensor and for Einstein's tensor are for one plane wave on
-the flat background. That is the setting of the file on forces. The first-order theorem for
-the Riemann tensor has a witness with any smooth small field, `smooth_small_field_riemann`.
+This file treats one coordinate patch. `CoordinateChange`, `RiemannChange`, `EinsteinChange`
+and `SmoothCoordinates` prove the transformation laws and conservation on overlaps. A global
+atlas is outside their scope. The first-order theorems for the Ricci and Einstein tensors
+treat a single plane wave on a flat background, as in the file on forces. For the Riemann
+tensor, `smooth_small_field_riemann` treats any smooth small field.
 -/
 
 open Matrix

@@ -109,6 +109,10 @@ import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
 import FromAxioms.Curvature
+import FromAxioms.CoordinateChange
+import FromAxioms.RiemannChange
+import FromAxioms.EinsteinChange
+import FromAxioms.SmoothCoordinates
 import FromAxioms.Maxwell
 import FromAxioms.QED
 import FromAxioms.QEDGauge
@@ -554,6 +558,7 @@ Each file follows one step of the page.
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
+| 9, the edge | `CoordinateChange`, `RiemannChange`, `EinsteinChange`, `SmoothCoordinates` | coordinate changes for the Levi-Civita connection, Riemann and Einstein tensors, with conservation on overlaps |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |

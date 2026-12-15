@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-einstein-tensor-conservation
-  Derive the transformation of the connection under coordinate changes and
-  cancellation of its inhomogeneous terms in the Riemann and Einstein
-  tensors.
-
 given-spin-two-reciprocity
   Derive reciprocity of the spin-2 response from a physical action. Derive
   the shear kinetic energy and its normalization from that action.
