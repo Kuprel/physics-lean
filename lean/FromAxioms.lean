@@ -345,6 +345,9 @@ import FromAxioms.ParticleFrames
 import FromAxioms.PartOnePremises
 import FromAxioms.FirstOrderAction
 import FromAxioms.PalatiniVariation
+import FromAxioms.SpinTwoSource
+import FromAxioms.DensityVariation
+import FromAxioms.SpinTwoVariation
 import FromAxioms.EinsteinForce
 import FromAxioms.EinsteinSheet
 import FromAxioms.SphericalVacuum
@@ -505,6 +508,7 @@ Each file follows one step of the page.
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
+| 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |

@@ -19,12 +19,6 @@ given-action
   Derive reciprocity of the spin-2 response from a physical action. Derive
   the shear kinetic energy and its normalization from that action.
 
-action-completion
-  Identify the source from the normalized free spin-two action with the
-  background response in FirstOrderAction. Derive the coupling prescription
-  from that source and match the stress and density conventions in the local
-  metric variation.
-
 LIGHT SHEET ROUTE
 
 given-rays
