@@ -168,6 +168,10 @@ import FromAxioms.NullSlabFlux
 import FromAxioms.NullStress
 import FromAxioms.IsolatedSlab
 import FromAxioms.BekensteinMass
+import FromAxioms.NoetherPotential
+import FromAxioms.CovariantDensity
+import FromAxioms.GravityCharge
+import FromAxioms.BifurcationCharge
 import FromAxioms.AreaCapacity
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
@@ -718,6 +722,7 @@ Each file follows one step of the page.
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
+| The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
 | The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
