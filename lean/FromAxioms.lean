@@ -222,6 +222,10 @@ import FromAxioms.TranslationSpectrum
 import FromAxioms.SharpMass
 import FromAxioms.NullOrbit
 import FromAxioms.MomentumProjection
+import FromAxioms.VectorMeasure
+import FromAxioms.TranslationAlgebra
+import FromAxioms.TranslationCoordinates
+import FromAxioms.JointMomentum
 import FromAxioms.Imprimitivity
 import FromAxioms.ShellDensity
 import FromAxioms.RegularPacket
@@ -462,6 +466,7 @@ Each file follows one step of the page.
 | 7 | `CyclicIsometry`, `SpectralCharacters`, `TranslationSpectrum` | cyclic spectral representation, localization and sharpness of real invariants |
 | 7 | `SharpMass`, `NullOrbit` | one future mass shell and the spectral measure class of every irreducible positive-energy action |
 | 7 | `MomentumProjection`, `Imprimitivity` | orthogonal momentum projections, countable additivity, covariance and irreducibility |
+| 7 | `VectorMeasure`, `TranslationAlgebra`, `TranslationCoordinates`, `JointMomentum` | joint projection-valued momentum measure of every strongly continuous spacetime translation action |
 | 7 | `ShellDensity`, `RegularPacket` | dense bounded spectral packets and a nonzero packet regular under frame changes |
 | 7 | `OrbitContinuity`, `DensityControl`, `OrbitValue` | continuous momentum densities for regular packets and independence of the frame |
 | 7 | `RegularSpace`, `FiberForm`, `GramCompletion`, `LittleFiber` | recover a nonzero Hilbert space with a strongly continuous little-group action at fixed momentum |
