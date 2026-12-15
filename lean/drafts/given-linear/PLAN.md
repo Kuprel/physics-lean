@@ -153,7 +153,7 @@ Starts with M1. Imports `FromAxioms.SignalFrames`.
 * `step_const (hE : 2 ≤ finrank ℝ E) ... : f (x + k) - f x = f k - f 0` for every null k
   (future, then past, then `null_avoiding_closure` by `AddSubmonoid.closure_induction`).
 * `additive_of_causal : f (p + q) = f p + f q - f 0` (by `null_closure`).
-* `affine_of_causal (hE : 2 ≤ finrank ℝ E) [FiniteDimensional ℝ E] (hf : CausalAuto f) :
+* `affine_of_causal (hE : 2 ≤ finrank ℝ E) (hf : CausalAuto f) :
   ∃ L : (E × ℝ) →L[ℝ] (E × ℝ), ∀ p, f p = f 0 + L p` via
   `SignalFrames.affine_of_spanning_signals` with `D = {d | ‖d.1‖ < d.2}`, `s = 1`
   (`span D = ⊤` since (0, 1) ∈ D and (w, ‖w‖ + 1) ∈ D).
@@ -162,12 +162,22 @@ Starts with M1. Imports `FromAxioms.SignalFrames`.
   u = t + x, w = t - x put `f (u, w) = (u ^ 3, w ^ 3)`; it is a `CausalAuto` and satisfies
   `ClockReciprocity`, but it is not affine. So `hE` is needed.
 
+* Done (as built): also `unrelated_map`, `image_cone`, `lightBefore_shift`, `lightBefore_or_neg`,
+  `span_future_cone`, `causalAuto_witness (R : E ≃ₗᵢ[ℝ] E) (hr : 0 < r) (a)` (maps
+  `p ↦ r • (R p.1, p.2) + a`), `minkowski_affine_witness`, and the defs `cubeEquiv`,
+  `lightCoord`, `planeMap` used by `plane_example`. `step_const` takes `hk : mink k k = 0`.
+  `affine_of_causal` has no `[FiniteDimensional ℝ E]` binder: it follows from `hE` by
+  `Module.finite_of_finrank_pos`, so M3 should not add it either. `planeMap_light` and
+  `plane_step_not_const` show that the conclusion of `step_const` fails when E = ℝ.
+  No M2 witness contains a Lorentz boost (that is M3's `lorentz_causalAuto`), so the map boxes
+  must not cite M2 as showing that the Lorentz group meets `CausalAuto`.
+
 ### M3 `CausalLorentz.lean`: Zeeman's theorem and the unit (about 3 hours)
 
 Starts with M1 and M2 (or takes `affine_of_causal` and `lightBefore_map` as hypotheses).
 * `conformal_of_null (L : (E × ℝ) →ₗ[ℝ] (E × ℝ)) (h : ∀ v, mink v v = 0 → mink (L v) (L v) = 0) :
   ∃ lam : ℝ, ∀ v w, mink (L v) (L w) = lam * mink v w`.
-* `zeeman (hE : 2 ≤ finrank ℝ E) [FiniteDimensional ℝ E] (hf : CausalAuto f) :
+* `zeeman (hE : 2 ≤ finrank ℝ E) (hf : CausalAuto f) :
   ∃ lam : ℝ, 0 < lam ∧ ∃ Λ : (E × ℝ) →L[ℝ] (E × ℝ), (∀ v w, mink (Λ v) (Λ w) = mink v w) ∧
   0 < (Λ (0, 1)).2 ∧ ∀ p, f p = f 0 + Real.sqrt lam • Λ p`.
 * `future_iff_mink_neg`: two timelike vectors point the same way in time iff their product is

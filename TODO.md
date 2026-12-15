@@ -48,8 +48,9 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
 - [ ] **`given-linear` by Zeeman's theorem.** Plan:
   [lean/drafts/given-linear/PLAN.md](lean/drafts/given-linear/PLAN.md).
   Done and reviewed: M1 `CausalCone` (light cones, light rays and their
-  shadows). Left: M2 `CausalAffine` (a bijection that keeps the causal order
-  both ways is affine), M3 `CausalLorentz` (Zeeman's theorem, with the
+  shadows) and M2 `CausalAffine` (`affine_of_causal`: with two or more space
+  dimensions, a bijection that keeps the causal order both ways is affine;
+  `plane_example` shows it fails with one). Left: M3 `CausalLorentz` (Zeeman's theorem, with the
   stretch fixed by clock reciprocity), M4 `Causality` (S1 and S2 for frame
   changes in 3+1 dimensions, any `c`) and the optional M5 `CausalFrames`.
 - [ ] **Two connections.** `gibbs>boson-mode`: route the two limits of
