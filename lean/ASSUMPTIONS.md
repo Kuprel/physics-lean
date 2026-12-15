@@ -10,8 +10,8 @@ This branch adds standalone Lean modules. The main branch owns the shared import
 | 4 | `given-action` | Checked | [VariationalResponse](FromAxioms/VariationalResponse.lean) proves reciprocity iff an action generates the response, fixes the normalized action, derives shear momentum and energy, and excludes a conserved counterexample. | The physical response must have a scalar action with the specified source and time conventions. Conservation alone is insufficient. |
 | 5 | `given-vertex` | On main | QED work is coordinated on the other branch. | Interaction and perturbation theory. |
 | 6 | `given-slab` | Checked | [IsolatedSlab.width](FromAxioms/IsolatedSlab.lean) derives equal entropy from a conserved stream current and impermeable walls, and a common reversed bound from two independent focusing budgets. | A slab with unit null speed and regular sheets. The larger cost includes shear. Equality to rest mass requires additional physics. |
-| 7 | `given-two-derivatives` | In progress |  |  |
-| 8 | `given-entropy-flow` | Queued |  |  |
+| 7 | `given-two-derivatives` | Model checked | [MassiveResponse](FromAxioms/MassiveResponse.lean) derives the series, coefficient bound and all finite remainders for Maxwell and gravity symbols coupled to a single massive pole. A conserved gauge-invariant example violates two-derivative scaling. | Choice of massive sector and scale. An exact cutoff does not follow from the spin-one tests. |
+| 8 | `given-entropy-flow` | In progress |  |  |
 | 9 | `given-horizon-state` | Queued |  |  |
 | 10 | `given-cardy` | Queued |  |  |
 | 11 | `given-crossing` | Scratch | An abstract one-bit register fails both routes at one Planck area. | Tie the record to the physical sheet. |
