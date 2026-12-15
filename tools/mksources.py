@@ -454,6 +454,8 @@ ORDER = [
     ('CurvatureTranslations', '9 · CurvatureTranslations', 'FromAxioms/CurvatureTranslations.lean'),
     ('CurvaturePackets', '9 · CurvaturePackets', 'FromAxioms/CurvaturePackets.lean'),
     ('PhysicalSpinTwo', '9 · PhysicalSpinTwo', 'FromAxioms/PhysicalSpinTwo.lean'),
+    ('WeakFieldPackets', '9 · WeakFieldPackets', 'FromAxioms/WeakFieldPackets.lean'),
+    ('MetricResponse', '9 · MetricResponse', 'FromAxioms/MetricResponse.lean'),
     ('SpinTwoEquation', '9 · SpinTwoEquation', 'FromAxioms/SpinTwoEquation.lean'),
     ('SpinTwoPeriod', '9 · SpinTwoPeriod', 'FromAxioms/SpinTwoPeriod.lean'),
     ('SpinTwoReduction', '9 · SpinTwoReduction', 'FromAxioms/SpinTwoReduction.lean'),

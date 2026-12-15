@@ -292,6 +292,8 @@ import FromAxioms.GravitonMomentum
 import FromAxioms.CurvatureTranslations
 import FromAxioms.CurvaturePackets
 import FromAxioms.PhysicalSpinTwo
+import FromAxioms.WeakFieldPackets
+import FromAxioms.MetricResponse
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -746,6 +748,7 @@ Each file follows one step of the page.
 | 9 | `WeakGravity` | relate the full response to observable free waves and derive the Einstein approximation under spectrum coverage and stability |
 | 9 | `CurvatureBranch`, `GravitonMomentum` | scalar curvature polarizations and momentum support of the helicity ±2 translation representations |
 | 9 | `CurvatureTranslations`, `CurvaturePackets`, `PhysicalSpinTwo` | weak-field spectrum coverage from translation coefficients and elimination of the scalar channel by the energy bound |
+| 9 | `WeakFieldPackets`, `MetricResponse` | long-wavelength coverage and regularity for the metric response derived by varying the independent connection |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
