@@ -62,18 +62,18 @@ includes every indexed theorem and lemma, even those outside the map.
 
 The three sections of [TODO](../TODO) are in priority order.
 
-* **Critical Path** begins with the inputs shared by both routes to the
-  conditional area bound H. The light-sheet and capture groups describe
-  alternative routes. The remaining subjects supply other missing premises,
-  links or cited steps in the map.
+* **Critical Path** places prerequisites before the tasks that use them,
+  across all subjects. Prioritize inputs shared by both routes to the
+  conditional area bound H. Either light sheets or capture suffice for H.
 * **Other Solved** ranks established results by their expected usefulness
-  for the open questions. Keep one ordered list without subject headings.
-  Prioritize direct connections, especially finite quantum systems and
-  AdS/CFT. For close calls, favor tasks with more of the proof already in Lean.
+  for the open questions. Prioritize direct connections, especially finite
+  quantum systems and AdS/CFT. For close calls, favor tasks with more of the
+  proof already in Lean.
 * **Unsolved** lists research questions. Each question has its own map box.
 
-Keep the subject headings in Critical Path and Unsolved. Put the MapID on its own line
-and indent the description by two spaces. Proof tasks may share a MapID.
+Keep just these three section headings, with no subject headings. Put the
+MapID on its own line and indent the description by two spaces. Proof tasks
+may share a MapID.
 For each research question use its permanent ID in TODO and define the same
 ID once in [research.js](../map/research.js). Specify the title, map labels,
 related results and the definition name in [UnsolvedTargets.lean](UnsolvedTargets.lean).

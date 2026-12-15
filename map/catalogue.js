@@ -4,8 +4,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS, theorems = window.MAP_THEOREMS;
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const proofSections = { critical: 'Critical Path', other: 'Other Solved' };
-  const groups = (items, field = 'group') => [...new Set(items.map(t => t[field]).filter(Boolean))];
-  const ranks = new Map(proofs.filter(t => t.section === proofSections.other).map((t, i) => [t, i + 1]));
+  const sections = Object.values(proofSections);
+  const ranks = new Map();
+  for (const name of sections) {
+    proofs.filter(t => t.section === name).forEach((t, i) => ranks.set(t, i + 1));
+  }
   const totals = new Map(), related = new Map();
   for (const task of tasks) {
     // The node owns the question text. Nearby claims keep their research shortcuts.
@@ -68,11 +71,6 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         </button></section>`;
     }).join('');
     const legend = [['strict', 'From axioms in Lean'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
-    const subjects = (view, title, items) => `<div class="frontier ${view}">
-      <a href="#${view}"><span>${title}</span> <b>${items.length}</b></a>
-      <div>${groups(items).map((g, i) => `<a href="#${view}/group-${i + 1}">${esc(g.replace(' from the nine axioms', ''))} <b>${items.filter(t => t.group === g).length}</b></a>`).join('')}
-        ${view === 'proofs' ? `<a href="#proofs/other">Other Solved <b>${ranks.size}</b></a>` : ''}</div>
-    </div>`;
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>From nine axioms to physics</h2>
         <div class="atlas-key">${legend.map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
@@ -82,8 +80,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         <div class="axiom-row"><div>${axioms('A')}</div><div>${axioms('S')}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
-      ${subjects('proofs', 'Proof tasks', proofs)}
-      ${subjects('research', 'Unsolved', questions)}
+      <nav class="frontier" aria-label="TODO sections">
+        ${Object.entries(proofSections).map(([key, name]) =>
+          `<a href="#proofs/${key}">${name} <b>${proofs.filter(t => t.section === name).length}</b></a>`).join('')}
+        <a href="#research">Unsolved <b>${questions.length}</b></a>
+      </nav>
       <div class="branches research-grid">${window.MAP_RESEARCH.map(g =>
         `<section class="branch"><h3>${esc(g.name)}</h3>${g.questions.map(q => tile(q.id)).join('')}</section>`).join('')}</div>
       <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research. <a href="?color=tasks#map">Show proof task counts on the graph</a>.</p>
@@ -131,46 +132,39 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   function catalogue(view, target) {
     const isIndex = view === 'theorems', isProof = view === 'proofs';
     const items = isIndex ? theorems : isProof ? proofs : questions;
-    const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] : groups(items);
+    const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] : sections;
     const single = view === 'research' && questions.find(t => t.id === target);
     const topic = view === 'research' && Object.hasOwn(window.MAP_TOPICS, target) ? window.MAP_TOPICS[target] : null;
     const parent = topic || Object.hasOwn(byId, target) ? target : '';
     const part = isProof && /^(critical|other)(?:-(\d+))?$/.exec(target || '');
     const sectionName = part ? proofSections[part[1]] : '';
-    const group = part?.[2] ? groups(items.filter(t => t.section === sectionName))[Number(part[2]) - 1]
-      : !isIndex && /^group-\d+$/.test(target) ? labels[Number(target.slice(6)) - 1] : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Proof tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? 'Critical Path starts with the inputs shared by both proofs of <a href="#conditional-area-bound">H</a>. Either the light-sheet route or the capture route suffices. <a href="#proofs/other">Other Solved</a> ranks further results by their likely usefulness for the open problems. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : isProof ? '<a href="#proofs/critical">Critical Path</a> puts prerequisites first, starting with inputs shared by both proofs of <a href="#conditional-area-bound">H</a>. Either the light-sheet route or the capture route suffices. <a href="#proofs/other">Other Solved</a> ranks further results by their likely usefulness for the open problems. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
       <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by theorem, module' : 'by text, ID'} or @MapID">
-      ${isProof ? `<select class="todo-section" aria-label="TODO section"><option value="">Both sections</option>${Object.values(proofSections).map(s => `<option>${s}</option>`).join('')}</select>` : ''}
-      <select class="category" aria-label="Filter ${heading.toLowerCase()}"><option value="">${isIndex ? 'All connections' : 'All subjects'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>
+      ${isProof || isIndex ? `<select class="${isProof ? 'todo-section' : 'category'}" aria-label="${isProof ? 'TODO section' : 'Theorem connection'}">
+        <option value="">${isProof ? 'Both sections' : 'All connections'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>` : ''}
       <span role="status"></span></div><div class="entries"></div></div>`;
-    const input = page.querySelector('input'), select = page.querySelector('.category'), results = page.querySelector('.entries');
-    const section = page.querySelector('.todo-section');
-    if (section) section.value = sectionName;
+    const input = page.querySelector('input'), select = page.querySelector('select'), results = page.querySelector('.entries');
+    if (select) select.value = sectionName;
     input.value = single ? single.id : parent ? '@' + parent : '';
-    select.value = group || '';
     let limit = 100;
     function draw() {
-      if (isProof) {
-        select.hidden = section.value === proofSections.other;
-        if (select.hidden) select.value = '';
-      }
       const q = input.value.trim(), words = query(q);
       const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
       const rows = items.filter(t => {
-        if (section?.value && t.section !== section.value) return false;
-        const category = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.group;
-        if (select.value && category !== select.value) return false;
+        if (select?.value) {
+          const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
+          if (label !== select.value) return false;
+        }
         if (id) {
           if (topic && id === target) return topic.includes(t.id);
           const near = isIndex ? t[3] : t.id ? [t.id, ...byId[t.id].related] : [t.parent];
@@ -179,30 +173,26 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
         return match(isIndex ? `${t[0]} FromAxioms.${t[0].replace(':', '.')} ${t[3].join(' ')}` :
-          [t.id, t.title, t.parent, byId[t.parent].t, t.group, t.target, t.text].join(' '), words);
+          [t.id, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
-      let html = q || select.value || section?.value ? '<button class="reset-directory">Show all</button>' : '';
+      let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';
       if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
         html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;
         if (limit < rows.length) html += `<button class="load-more">Show ${Math.min(rows.length - limit, 100)} more</button>`;
-      } else {
-        const tag = isProof ? 'h4' : 'h3';
-        for (const name of groups(rows, 'section')) {
+      } else if (isProof) {
+        for (const name of sections) {
           const entries = rows.filter(t => t.section === name);
-          if (isProof) html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
-          if (name === proofSections.other) {
+          if (!entries.length) continue;
+          html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
+          if (name === proofSections.other)
             html += '<p class="explain">Most relevant first, with priority given to finite quantum systems and AdS/CFT. Ranks stay the same when you search.</p>';
-            html += '<ol class="ranked-tasks">' + entries.map(t =>
-              `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
-            continue;
-          }
-          for (const group of groups(entries)) {
-            const block = entries.filter(t => t.group === group);
-            html += `<section><${tag}>${esc(group)} <span>${block.length}</span></${tag}><div class="work-items">${block.map(t => taskCard(t, single && t.id === target)).join('')}</div></section>`;
-          }
+          html += '<ol class="ranked-tasks">' + entries.map(t =>
+            `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
         }
+      } else {
+        html += `<div class="work-items">${rows.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;
       }
       results.innerHTML = html;
     }
@@ -216,12 +206,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       draw();
     }
     input.addEventListener('input', filter);
-    section?.addEventListener('change', filter);
-    select.addEventListener('change', filter);
+    select?.addEventListener('change', filter);
     results.addEventListener('click', e => {
       if (e.target.matches('.reset-directory')) {
-        input.value = ''; select.value = '';
-        if (section) section.value = '';
+        input.value = '';
+        if (select) select.value = '';
         filter(); input.focus();
       }
       if (e.target.matches('.load-more')) { limit += 100; draw(); }

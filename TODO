@@ -1,19 +1,20 @@
 CRITICAL PATH
 =============
 
-SHARED INPUTS FOR THE AREA BOUND
+einstein-tensor-conservation
+  Derive the transformation of the connection under coordinate changes and
+  cancellation of its inhomogeneous terms in the Riemann and Einstein
+  tensors.
+
+given-spin-two-reciprocity
+  Derive reciprocity of the spin-2 response from a physical action. Derive
+  the shear kinetic energy and its normalization from that action.
 
 given-two-derivative-gravity
   For a specified low-energy model of gravity, justify the two-derivative
   truncation. Derive a scale and bounds on higher coefficients over a stated
   energy range sufficient for DerivativeExpansion.error_bound. The massive
   response and collider estimates cover particular operators.
-
-given-spin-two-reciprocity
-  Derive reciprocity of the spin-2 response from a physical action. Derive
-  the shear kinetic energy and its normalization from that action.
-
-LIGHT SHEET ROUTE
 
 given-light-sheet-regularity
   Extend the locally constructed null pencil along a specified light sheet
@@ -32,7 +33,26 @@ given-light-sheet-record-crossing
   entropy current has no outward leakage. Account for any remaining boundary
   flux.
 
-CAPTURE ROUTE
+fock-creation-annihilation
+  On the finite-particle domain prove the creation and annihilation adjoint
+  relations and the particle-number norm estimates. Show why fermionic
+  creation is bounded and bosonic creation on a nonzero mode is unbounded.
+
+fock-creation-annihilation
+  Lift a one-particle unitary group to every particle number. Identify its
+  generator as the closure of the sum of single-particle energies on a
+  common core, including the vacuum sector.
+
+free-lattice-field
+  Construct the Pauli–Jordan distribution from the retarded and advanced
+  Green functions. Prove causal support and the equal-time field and
+  momentum commutators, including their normalization.
+
+given-free-field-modes
+  Extend the explicit charged massless scalar construction to covariant
+  massive scalar and spinor fields. Derive particle and antiparticle masses,
+  charges, spin sums under momentum reversal and a nonzero spacelike
+  two-point function.
 
 given-horizon-thermometry
   Construct the positive-frequency splitting of a free scalar field in a
@@ -62,94 +82,14 @@ given-fixed-area-capture
   AreaCapacity.Capturable. Bound escaping flux and state the no-leakage
   hypotheses. Keep the general backreaction question separate.
 
-PARTICLES AND FREE FIELDS
+given-opposing-light-sheets
+  For opposite light sheets of an isolated slab, prove equality of the
+  entropy fluxes and match the focusing budgets. State the weak-gravity and
+  shear assumptions.
 
-fock-creation-annihilation
-  On the finite-particle domain prove the creation and annihilation adjoint
-  relations and the particle-number norm estimates. Show why fermionic
-  creation is bounded and bosonic creation on a nonzero mode is unbounded.
-
-fock-creation-annihilation
-  Lift a one-particle unitary group to every particle number. Identify its
-  generator as the closure of the sum of single-particle energies on a
-  common core, including the vacuum sector.
-
-free-lattice-field
-  Construct the Pauli–Jordan distribution from the retarded and advanced
-  Green functions. Prove causal support and the equal-time field and
-  momentum commutators, including their normalization.
-
-given-free-field-modes
-  Extend the explicit charged massless scalar construction to covariant
-  massive scalar and spinor fields. Derive particle and antiparticle masses,
-  charges, spin sums under momentum reversal and a nonzero spacelike
-  two-point function.
-
-given-free-field-modes
-  Construct the free Maxwell field on the two-helicity photon space. Prove
-  covariance and locality of its field strength, the Maxwell equations and
-  gauge independence of its coupling to a conserved test current.
-
-general-spin-statistics
-  Prove spin-statistics for every finite spin and for interacting fields
-  satisfying the locality and spectrum hypotheses.
-
-ELECTROMAGNETISM AND GEOMETRY
-
-free-propagator-limits
-  Combine the fixed-momentum boundary values for scalar, spinor and photon
-  propagators into spacetime distributions. Control the low-momentum
-  endpoint and prove the contact identities after integration over spatial
-  momentum.
-
-given-two-derivative-electromagnetism
-  Justify the two-derivative electromagnetic operator in a specified
-  low-energy model. Bound the coefficients and remainder and state the
-  energy interval where the bound applies.
-
-einstein-tensor-conservation
-  Derive the transformation of the connection under coordinate changes and
-  cancellation of its inhomogeneous terms in the Riemann and Einstein
-  tensors.
-
-curved-spacetime-maxwell
-  Prove covariance of Maxwell's equations under changes of coordinates on
-  overlapping charts. For a flat metric in inertial coordinates identify
-  Maxwell.current on the field strength of any potential with
-  Links.potentialOperator at coefficients 1 and −1.
-
-curved-spacetime-maxwell
-  Show how local inertial laws extend to curved spacetime. Specify the
-  assumptions that exclude additional curvature couplings.
-
-PARTICLE CONTENT AND THE LOW-ENERGY THEORY
-
-gauge-anomaly-cancellation
-  Derive cancellation of the four anomaly traces from consistency of the
-  chiral gauge theory. The reduction of those traces to charge sums is
-  checked in AnomalyTraces.
-
-weak-doublet-charges
-  Extend the one-family charge calculation to the specified set of chiral
-  representations after symmetry breaking. Determine which multiplets change
-  the invisible Z width and compute the leading width per light neutrino.
-
-leading-gravity-matter-action
-  Complete the classification of leading gravity, gauge, matter and scalar
-  terms for the specified representations, symmetries and power counting.
-  Use the checked neutral Yukawa terms and invariant doublet potential.
-
-leading-gravity-matter-action
-  Derive the W, Z and fermion masses, the massless photon and the
-  three-family quark mixing matrix with one physical CP phase.
-
-collider-gravity-bound
-  Derive gravitational effective-theory power counting by loop order and
-  derivative order. Identify the four-derivative curvature combinations
-  redundant on shell in pure four-dimensional gravity without a cosmological
-  term.
-
-OTHER HORIZON AND ENTROPY RESULTS
+bekenstein-bound
+  Identify the integrated focusing budget with the isolated body's mass,
+  including stresses, flux through the sides and frame choice.
 
 black-hole-area-entropy
   Derive the Noether-charge entropy of a stationary bifurcate horizon from a
@@ -167,25 +107,10 @@ jacobson-einstein-equation
   the approximate boost energy on shrinking causal horizons. Prove the
   needed stress-flux limit with its remainder and identify the heat input.
 
-given-opposing-light-sheets
-  For opposite light sheets of an isolated slab, prove equality of the
-  entropy fluxes and match the focusing budgets. State the weak-gravity and
-  shear assumptions.
-
-bekenstein-bound
-  Identify the integrated focusing budget with the isolated body's mass,
-  including stresses, flux through the sides and frame choice.
-
-ANTI-DE SITTER GRAVITY AND HOLOGRAPHY
-
 boundary-stress-to-metric
   Vary the regulated gravitational action including the extrinsic-curvature
   term and local counterterm. Prove that the renormalized Brown–York stress
   on a flat boundary agrees with AdSStress in physical units.
-
-given-ryu-takayanagi
-  Under the replica assumptions derive the static minimal-length entropy
-  rule in three bulk dimensions.
 
 given-btz-thermal-reference
   Derive the rotating BTZ temperature from regularity in the corotating
@@ -203,6 +128,65 @@ cardy-btz-entropy
   When both chiral energies are large, bound the error in
   PhysicalInputs.CardyEstimate and use BTZ.rotating_cardy to compare with
   the horizon entropy.
+
+given-ryu-takayanagi
+  Under the replica assumptions derive the static minimal-length entropy
+  rule in three bulk dimensions.
+
+given-two-derivative-electromagnetism
+  Justify the two-derivative electromagnetic operator in a specified
+  low-energy model. Bound the coefficients and remainder and state the
+  energy interval where the bound applies.
+
+curved-spacetime-maxwell
+  Prove covariance of Maxwell's equations under changes of coordinates on
+  overlapping charts. For a flat metric in inertial coordinates identify
+  Maxwell.current on the field strength of any potential with
+  Links.potentialOperator at coefficients 1 and −1.
+
+curved-spacetime-maxwell
+  Show how local inertial laws extend to curved spacetime. Specify the
+  assumptions that exclude additional curvature couplings.
+
+given-free-field-modes
+  Construct the free Maxwell field on the two-helicity photon space. Prove
+  covariance and locality of its field strength, the Maxwell equations and
+  gauge independence of its coupling to a conserved test current.
+
+free-propagator-limits
+  Combine the fixed-momentum boundary values for scalar, spinor and photon
+  propagators into spacetime distributions. Control the low-momentum
+  endpoint and prove the contact identities after integration over spatial
+  momentum.
+
+general-spin-statistics
+  Prove spin-statistics for every finite spin and for interacting fields
+  satisfying the locality and spectrum hypotheses.
+
+gauge-anomaly-cancellation
+  Derive cancellation of the four anomaly traces from consistency of the
+  chiral gauge theory. The reduction of those traces to charge sums is
+  checked in AnomalyTraces.
+
+leading-gravity-matter-action
+  Complete the classification of leading gravity, gauge, matter and scalar
+  terms for the specified representations, symmetries and power counting.
+  Use the checked neutral Yukawa terms and invariant doublet potential.
+
+leading-gravity-matter-action
+  Derive the W, Z and fermion masses, the massless photon and the
+  three-family quark mixing matrix with one physical CP phase.
+
+weak-doublet-charges
+  Extend the one-family charge calculation to the specified set of chiral
+  representations after symmetry breaking. Determine which multiplets change
+  the invisible Z width and compute the leading width per light neutrino.
+
+collider-gravity-bound
+  Derive gravitational effective-theory power counting by loop order and
+  derivative order. Identify the four-derivative curvature combinations
+  redundant on shell in pure four-dimensional gravity without a cosmological
+  term.
 
 OTHER SOLVED
 ============
@@ -1190,8 +1174,6 @@ UNSOLVED
 
 Only after all the established results above are proved.
 
-THE AREA BOUND FROM THE NINE AXIOMS
-
 gravity-coupling-from-nine-axioms
   Build one physical model of A1–A5 and S1–S4 in 3+1 dimensions. Use the
   same states for lab tests, time evolution and gravity. Set c = 1 and the
@@ -1258,8 +1240,6 @@ horizon-saturation
   which n equality holds. Bound log ⌊exp sₙ⌋ − log Wₙ separately from
   the integer rounding loss in AreaCapacity.rounding_deficit.
 
-FINITE QUANTUM SYSTEMS
-
 singlet-projective-visibility
   Let the critical visibility v* be the supremum of v in [0,1] for which
   every finite set of local projective measurements on NoisyBell.state v
@@ -1308,8 +1288,6 @@ depolarizing-capacity
   [0,3/4] is 1/4 (https://arxiv.org/abs/2612.22841,
   https://openquantumproblems.com/p/C11).
 
-MEASUREMENT AND HOLOGRAPHY
-
 single-measurement-outcome
   Let Pᵢ be orthogonal pointer projectors summing to I and Kⱼ the Kraus
   operators of the subsequent channel. Prove that stable measurement records
@@ -1351,8 +1329,6 @@ cosmological-horizon
   the observer's patch on one slice and perfectly decoded by the observer,
   prove log W ≤ π/(GℏH²) or give an explicit solution and code violating
   it. Include the stress of the preparations in the metric evolution.
-
-MEASURED INPUTS AND QUANTUM FIELDS
 
 spacetime-dimension
   State the nine axioms on flat spacetime of signature (p,q) with p,q ≥ 1
@@ -1473,8 +1449,6 @@ vacuum-energy-gravity
   leaves this limit unchanged with all gravitational parameters fixed,
   while a localized positive mass still produces a nonzero gravitational
   response.
-
-QUANTUM GRAVITY
 
 planck-scale-graviton-dispersion
   Give a microscopic Hamiltonian with unitary dynamics at the Planck scale

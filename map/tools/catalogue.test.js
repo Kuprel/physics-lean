@@ -10,15 +10,16 @@ test('an open problem keeps its stable ID and Lean target when TODO is reordered
     { id: 'multiple', k: 'op', t: 'Multiple copies', target: 'manyCopyNonlocality' }
   ];
   const parse = (entries, supplied = nodes) => readTasks([
-    'CRITICAL PATH', 'QUANTUM', 'bell', '  A proof task.',
-    'OTHER SOLVED', 'QUANTUM', 'bell', '  An extension.',
-    'UNSOLVED', 'QUANTUM', ...entries
+    'CRITICAL PATH', 'bell', '  A proof task.',
+    'OTHER SOLVED', 'bell', '  An extension.',
+    'UNSOLVED', ...entries
   ].join('\n'), supplied);
   const first = 'visibility\n  First question\n  continued.', second = 'multiple\n  A second question.';
   const tasks = parse([first, second]);
   assert.equal(tasks[2].text, 'First question continued.');
   assert.equal(tasks[2].target, 'visibility');
-  assert.equal(tasks[2].line, 11);
+  assert.equal(tasks[2].line, 8);
+  assert.throws(() => parse(['QUANTUM', first, second]), /known MapID/);
   assert.deepEqual(parse([second, first]).slice(2).map(t => t.id), ['multiple', 'visibility']);
   assert.throws(() => parse([first]), /missing from TODO/);
   assert.throws(() => parse([first, first]), /Duplicate research ID/);
@@ -69,8 +70,8 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
-  assert.ok(proofs.every(t => t.section === 'Other Solved' ? !t.group : t.group));
-  assert.ok(research.every(t => t.section === 'Unsolved' && t.group));
+  assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
+  assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
@@ -90,11 +91,25 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   }
 });
 
-test('Other Solved has one ordered list and retains task ranks in searches', () => {
+test('Critical Path respects the order of dependencies on the map', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_TASKS: tasks, MAP_NODES: nodes, MAP_LINKS: links } = ctx.window;
+  const { info } = require('../model').build({ nodes, links, layout: require('../layout') });
+  const critical = tasks.filter(t => t.section === 'Critical Path');
+  for (const [i, t] of critical.entries()) {
+    for (const later of critical.slice(i + 1))
+      assert.ok(!info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);
+  }
+});
+
+test('each proof section has one ordered list and retains task ranks in searches', () => {
   const fields = {};
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
   const tasks = ['a', 'b', 'a'].map((parent, i) =>
-    ({ section: 'Other Solved', parent, group: '', text: 'Task ' + i, line: i + 1 }));
+    ({ section: 'Other Solved', parent, text: 'Task ' + i, line: i + 1 }));
+  tasks.unshift({ section: 'Critical Path', parent: 'a', text: 'Prerequisite', line: 20 });
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
@@ -102,12 +117,15 @@ test('Other Solved has one ordered list and retains task ranks in searches', () 
   ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'other');
   const results = () => fields['.entries'].innerHTML;
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?TODO#L(\d+)"/g)].map(m => m.slice(1));
-  assert.equal(fields['.category'].hidden, true);
+  assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
   fields.input.value = '@a';
   fields.input.input();
   assert.deepEqual(ranks(), [['1', '1'], ['3', '3']]);
+  fields.select.value = 'Critical Path';
+  fields.select.change();
+  assert.deepEqual(ranks(), [['1', '20']]);
 });
 
 test('each question opens its exact TODO text from its box and its related results', () => {

@@ -1164,7 +1164,7 @@ ${find}
     return out;
   }
   const index = NODES.map(n => ({
-    tasks: catalogue.tasksFor(n.id).map(t => ({ t, f: fold(t.group + ' ' + t.text) })),
+    tasks: catalogue.tasksFor(n.id).map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
     n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
@@ -1242,7 +1242,7 @@ ${find}
     if (!h.loose) return '';
     if (h.loose.w === 'task') {
       const { t } = h.e.tasks.find(task => task.f.includes(h.loose.t));
-      return `<span class="hit-x">${t.id ? 'Research' : 'Proof task'} · ${excerpt(t.text, terms) || esc(t.group)}</span>`;
+      return `<span class="hit-x">${esc(t.section)} · ${excerpt(t.text, terms) || esc(t.parent)}</span>`;
     }
     if (h.loose.w === 'lean') {
       const l = h.e.lean.find(l2 => l2.f.includes(h.loose.t));

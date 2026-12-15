@@ -13,26 +13,19 @@ const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'pr
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [];
-  let group, section, next = 0;
+  let section, next = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line || line === 'Only after all the established results above are proved.') continue;
     if (headings.includes(line)) {
       if (line !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
       section = sections[next++];
-      // Other Solved is one reading order. A subject heading is required only
-      // in the critical path and research sections.
-      group = section === 'Other Solved' ? '' : null;
       if (lines[i + 1] === '='.repeat(line.length)) i++;
       continue;
     }
     if (!section) throw Error('TODO must start with ' + headings[0]);
-    if (/^[A-Z][A-Z, -]+$/.test(line) && !known.has(line) && !/^  /.test(lines[i + 1])) {
-      group = (line[0] + line.slice(1).toLowerCase()).replace('Anti-de sitter', 'Anti-de Sitter');
-      continue;
-    }
-    if (!known.has(line) || group === null) throw Error('TODO line ' + (i + 1) + ' needs a known MapID and a group');
-    const task = { parent: line, section, group, line: i + 1 };
+    if (!known.has(line)) throw Error('TODO line ' + (i + 1) + ' needs a known MapID');
+    const task = { parent: line, section, line: i + 1 };
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
     task.text = body.join(' ');
