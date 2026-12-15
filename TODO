@@ -45,11 +45,6 @@ kms-boundary-condition
   accelerated temperature for all wedge observables.
 
 schwarzschild-radius
-  Construct the Kruskal extension of Schwarzschild. Prove regularity at the
-  horizon and curvature blowup at the central singularity. Identify the four
-  regions and their causal relations.
-
-schwarzschild-radius
   Identify r = 2GM/c² globally as the boundary of the causal past of future
   null infinity in the appropriate Schwarzschild spacetime.
 
