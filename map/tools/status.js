@@ -87,10 +87,13 @@ function todoCounts(text, nodes) {
   const lines = text.split('\n');
   // Each task starts with a map ID on its own line. Older revisions used
   // inline IDs, plain-text labels or Markdown checkboxes.
+  const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
   const ids = new Set((nodes || []).map(n => n.id));
-  const isTask = line => ids.has(line) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
+  const isTask = (line, i) => labels
+    ? line.startsWith('OPEN  ') || line.startsWith('- [ ]')
+    : (ids.has(line) && /^  \S/.test(lines[i + 1])) || ids.has(/^(\S+)  \S/.exec(line)?.[1]);
   return {
-    open: lines.filter(l => isTask(l) || l.startsWith('OPEN  ') || l.startsWith('- [ ]')).length,
+    open: lines.filter(isTask).length,
     done: lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length
   };
 }
