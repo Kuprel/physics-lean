@@ -43,10 +43,6 @@ given-vertex
   from the free wave operator and the exchange sign.
 
 g-two
-  Derive g = 2 for the Dirac particle in a uniform magnetic field. Obtain the
-  orbital and spin terms and retain the quadratic term.
-
-g-two
   Calculate the one-loop correction (g − 2)/2 = α/(2π).
 
 hydrogen

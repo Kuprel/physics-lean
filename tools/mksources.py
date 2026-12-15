@@ -228,6 +228,7 @@ ORDER = [
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
     ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
     ('QEDMagnetic', '9 · QEDMagnetic', 'FromAxioms/QEDMagnetic.lean'),
+    ('DiracMoment', '9 · DiracMoment', 'FromAxioms/DiracMoment.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('Audit', 'Audit.lean', 'Audit.lean'),
     ('Lakefile', 'lakefile.toml', 'lakefile.toml'),

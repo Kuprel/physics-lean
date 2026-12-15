@@ -5,13 +5,13 @@ import FromAxioms.QEDGauge
 
 We square the full first-order operator. The six mixed pairs of derivatives
 produce the six components of the same field tensor as in Maxwell's equation
-(`dirac_square`). That is all this file proves.
+(`dirac_square`). The commuting partial derivatives, the constant complex
+scalars and the constant coupling are the inputs to the calculation.
 
-Not yet proved here: in a uniform magnetic field along z, in the symmetric gauge, the
-linear magnetic term of the squared equation contains the orbital generator Lz and twice
-the spin generator Sz, which is the value g = 2, with a quadratic term beside it. That
-step is the classical result of Dirac (1928), and it is the open item of the g = 2 box.
-No anomalous magnetic moment from quantum loops is computed here either.
+`DiracMoment.g_two` specializes this identity to the symmetric gauge in
+a uniform magnetic field. It derives both the orbital and the spin terms
+and keeps the quadratic term. Radiative corrections require a separate
+calculation.
 -/
 
 namespace FromAxioms.QEDMagnetic
