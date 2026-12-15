@@ -170,6 +170,10 @@ import FromAxioms.PhysicalInputs
 import FromAxioms.TreeResponse
 import FromAxioms.DiracModes
 import FromAxioms.ComptonResponse
+import FromAxioms.CausalPole
+import FromAxioms.TimeOrdered
+import FromAxioms.FreePropagators
+import FromAxioms.MetricVertex
 import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
@@ -475,6 +479,8 @@ Each file follows one step of the page.
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
+| 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |
+| 9 | `MetricVertex` | first variation of the metric volume and the scalar coupling to a traceless wave |
 | 9 | `MaxwellAction`, `EinsteinForce` | variation of the electromagnetic action and the force on matter from metric stationarity |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
