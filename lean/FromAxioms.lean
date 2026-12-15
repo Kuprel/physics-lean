@@ -372,6 +372,8 @@ import FromAxioms.MaxwellAction
 import FromAxioms.HiggsTerms
 import FromAxioms.MassiveResponse
 import FromAxioms.PlanckResponse
+import FromAxioms.GappedResponse
+import FromAxioms.GravityGap
 import FromAxioms.GravityActionLinks
 
 /-!
@@ -570,6 +572,7 @@ Each file follows one step of the page.
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |
+| 11 | `GappedResponse`, `GravityGap` | derive the expansion scale, all higher coefficients and the truncation error from a gravity action with finitely many massive scalar fields |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
 | 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
