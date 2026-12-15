@@ -167,6 +167,7 @@ ORDER = [
     ('ContinuousSpin', '7 · ContinuousSpin', 'FromAxioms/ContinuousSpin.lean'),
     ('CircleSpectrum', '7 · CircleSpectrum', 'FromAxioms/CircleSpectrum.lean'),
     ('ContinuousLabels', '7 · ContinuousLabels', 'FromAxioms/ContinuousLabels.lean'),
+    ('ParticleSpectrum', '7 · ParticleSpectrum', 'FromAxioms/ParticleSpectrum.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
