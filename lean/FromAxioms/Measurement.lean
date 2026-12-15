@@ -14,9 +14,9 @@ open why a single outcome is observed.
 
 Everything here is stated inside quantum theory with any finite number `N` of levels: states
 are density matrices, operations are given by operators `Kᵢ` with `∑ Kᵢ† Kᵢ = 1`, and the odds
-of an outcome follow the trace rule `tr(ρ E)`. For `N` levels that framework is the cited
-reconstruction theorem, not something proved from the axioms in this library. Only the qubit
-examples at the end rest on the derived qubit alone.
+of an outcome follow the trace rule `tr(ρ E)`. The finite reconstruction in `QuantumTheory` supplies the
+states, reversible changes and odds under its explicit operational inputs. The particular
+operators describing the state after a measurement are extra data here.
 -/
 
 namespace FromAxioms.Measurement

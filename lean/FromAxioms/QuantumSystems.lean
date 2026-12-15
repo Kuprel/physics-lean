@@ -309,8 +309,9 @@ open QubitFromModel
 changes in every field of the model. -/
 def model : Model rotate S quantumSystem H := by
   have hd : 2 ≤ Module.finrank ℝ E := by rw [finrank_euclideanSpace_fin]; decide
-  obtain ⟨-, -, -, hs, hconv, hi, -, -, -, hu⟩ := AffineBit.ball_symmetry_hypotheses hd
-  exact ⟨rotate_cont, hs, hconv, hi, rotate_stable, rotate_paths, hu,
+  have h := (AffineBit.ball_symmetry_hypotheses hd).2.2.2
+  have hi := h.2.2.1
+  exact ⟨rotate_cont, h.1, h.2.1, hi, rotate_stable, rotate_paths, h.2.2.2.2.2.2,
     fun a b _ _ => quantumTables a b, fun m _ => quantumFace m, blochChart, positive,
     shared, action, local_changes hi⟩
 

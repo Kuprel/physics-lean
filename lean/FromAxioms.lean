@@ -126,6 +126,11 @@ import FromAxioms.ModelOperations
 import FromAxioms.LevelIdentification
 import FromAxioms.RegisterModel
 import FromAxioms.QuantumTheory
+import FromAxioms.QuantumOperations
+import FromAxioms.QuantumFaces
+import FromAxioms.QuantumPairExample
+import FromAxioms.QuantumExample
+import FromAxioms.QuantumConsequences
 import FromAxioms.CanonicalPair
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
@@ -193,6 +198,15 @@ Each file follows one step of the page.
 | 5 | `SwapCnot` | classical swap and controlled negation from face extension |
 | 5 | `PairFromModel` | two-qubit states up to a mirror in the counted model |
 | 5 | `QuantumChanges` | face extension and pure-state reachability for the quantum model |
+| 4, 5 | `StateAutomorphisms`, `KadisonWigner`, `PairWigner` | overlap and affine symmetries |
+| 5 | `UnitaryActions`, `PairGates`, `PairGroup` | the pair group in either chart |
+| 5 | `ManyBitPauli`, `GroupFromGenerators`, `ManyQubitGroup` | exact synthesis on a register |
+| 4, 5 | `RegisterPair`, `ManyBits`, `StateEffects` | register states, changes and effects |
+| 4, 5 | `LevelFace`, `AnyLevels` | support, compression and extension on a face |
+| 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
+| 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
+| 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
+| 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |

@@ -33,17 +33,22 @@ def RegisterInputs (K : V ≃ᵃ[ℝ] (Coord 2 → ℝ)) (J : Chart) : Prop :=
       ∃ (e : Fin N ↪ Bits (n+1)) (j : (F N).Space →ₗ[ℝ] (F (size n)).Space),
         LevelIdentification (O N) (O (size n)) (matrix M.tables b n) e j
 
-/-- Extension and restriction of face changes are separate clauses.
-The two inputs on the last two lines are asked only in coordinates that
-pass the pair-state test. -/
-structure Inputs : Prop where
-  extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
-    SwapCnot.Extends (M.states K) (linearMaps (M.changes K))
-  reach : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Reaches (M.states K) (M.changes K)
-  restrict : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
-    ∀ J, Orientation J → ⇑J '' M.states K = qubitPairs → Restricts (M.changes K) J
-  registers : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
-    ∀ J, Orientation J → ⇑J '' M.states K = qubitPairs → RegisterInputs M O K J
+/-- Operational data after selecting the bit axes. Once the pair theorem
+supplies an admissible orientation, choose one that is consistent with
+the register. No condition is placed on unused coordinate conventions. -/
+structure PairInputs (K : V ≃ᵃ[ℝ] (Coord 2 → ℝ)) : Prop where
+  extend : SwapCnot.Extends (M.states K) (linearMaps (M.changes K))
+  reach : Reaches (M.states K) (M.changes K)
+  compatible : ∀ J, Orientation J → ⇑J '' M.states K = qubitPairs →
+    ∃ L, Orientation L ∧ ⇑L '' M.states K = qubitPairs ∧
+      Restricts (M.changes K) L ∧ RegisterInputs M O K L
+
+/-- When the counted model admits three ball coordinates, its axes can
+be chosen so that the operational inputs hold. The dimension theorem
+below supplies the premise. The labels may stay unchanged. -/
+def Inputs : Prop :=
+  ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
+    ∃ L : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M L ∧ PairInputs M O L
 
 def Reconstructed (N : ℕ) : Prop :=
   ∃ C : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ, Identifies (O N) C
@@ -73,13 +78,25 @@ theorem quantum_theory_from_axioms (h : Inputs M O) :
   obtain ⟨n,K,hk⟩ := model_meets_pair_hypotheses M
   have hn : n = 2 := Nat.succ.inj (hk.three SphereRecovery.turns_from_transitivity)
   subst n
-  have hs := SphereThree.rotationsThree_subset hk.group
-  obtain ⟨J,ho,hj,hd⟩ := group_of_changes (pairStates_convex _ _ _)
-    (weight_nonneg_of_products hk.products) hk.prepared hk.shared
-    (fun _ hT => pairGroup_preserves _ _ K M.inside M.action hT)
-    (fun A ha B hb => hk.local_mem A (hs ha) B (hs hb))
-    (h.extend K hk) (h.reach K hk) (h.restrict K hk)
-  exact ⟨hk.dim,K,J,hk,ho,hj,hd,from_registers M O hk.ball hd (h.registers K hk J ho hj)⟩
+  obtain ⟨L,hl,ha⟩ := h K hk
+  obtain ⟨J,ho,hj⟩ := choose_chart (pair_of_coordinates M hl ha.extend ha.reach)
+  obtain ⟨J',ho',hj',hr,hreg⟩ := ha.compatible J ho hj
+  have hs := SphereThree.rotationsThree_subset hl.group
+  have localR : LocalRotations (M.changes L) :=
+    fun A hA B hB => hl.local_mem A (hs hA) B (hs hB)
+  have hg : ∀ T ∈ M.changes L, T '' M.states L = M.states L :=
+    fun _ hT => pairGroup_preserves _ _ L M.inside M.action hT
+  have hsc : PairLength.SwapAndCnot (linearMaps (M.changes L)) := by
+    refine SwapCnot.swapAndCnot_of_extension (weight_nonneg_of_products hl.products)
+      hl.prepared ?_ ?_ ha.extend
+    · rintro g ⟨T,hT,he⟩
+      rw [← he]
+      exact hg T hT
+    · intro A hA B hB
+      obtain ⟨T,hT,he⟩ := localR A hA B hB
+      exact ⟨T,hT,funext he⟩
+  have hd := pair_group_eq ho' hj' localR hg hsc hr
+  exact ⟨hk.dim,L,J',hl,ho',hj',hd,from_registers M O hl.ball hd hreg⟩
 
 end
 end FromAxioms.QuantumTheory

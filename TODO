@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  N6b witness. Check the added operational inputs for complex quantum theory.
+DONE  Main sequence through N6b, with the operational hypotheses below.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -107,7 +107,25 @@ DONE  N6b forward theorem. QuantumTheory.quantum_theory_from_axioms
   ModelOperations.Identifies gives one affine identification for normalized
   states, reversible changes and tests in both directions. The input is
   QubitFromModel.Model together with QuantumTheory.Inputs.
-OPEN  N6b witness. Verify the additional inputs for the quantum model.
+DONE  N6b witness. QuantumExample.lean proves
+  QuantumTheory.quantum_theory_meets_axioms and reconstructed_example
+  for the original complex cones. The numbered register chart agrees
+  with the iterated local tables. QuantumPairExample checks restriction
+  with a spectator. QuantumFaces.face checks extension and restriction
+  for the same embedding of every smaller system. The example chooses
+  the standard axes, which suffice for the compatible chart condition.
+  QuantumConsequences gives the resulting ray action, projected odds,
+  realizable statistics and composition of gates.
+
+SCOPE  The proof starts with QubitFromModel.Model and QuantumTheory.Inputs.
+  The nine starting axioms are unchanged. In particular the count alone
+  does not select the agreement face, give the pair action or establish
+  the register assumptions. Chart compatibility across pairs, operational
+  extension and restriction, and classical processing are explicit.
+  See sections 2 and 3 for questions about weakening the inputs.
+  The project audit counts 4,138 written theorems and lemmas. There are
+  no project axioms and no dependencies beyond propext, Classical.choice
+  and Quot.sound.
 
 AFTER THE MAIN SEQUENCE
 
