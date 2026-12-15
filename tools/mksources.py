@@ -311,6 +311,8 @@ ORDER = [
     ('KruskalMetric', 'Edge · KruskalMetric', 'FromAxioms/KruskalMetric.lean'),
     ('KruskalCurvature', 'Edge · KruskalCurvature', 'FromAxioms/KruskalCurvature.lean'),
     ('KruskalCausal', 'Edge · KruskalCausal', 'FromAxioms/KruskalCausal.lean'),
+    ('NullInfinity', 'Edge · NullInfinity', 'FromAxioms/NullInfinity.lean'),
+    ('EventHorizon', 'Edge · EventHorizon', 'FromAxioms/EventHorizon.lean'),
     ('SphericalVacuum', 'Edge · SphericalVacuum', 'FromAxioms/SphericalVacuum.lean'),
     ('GravityActionLinks', 'Edge · GravityActionLinks', 'FromAxioms/GravityActionLinks.lean'),
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),

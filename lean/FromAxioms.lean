@@ -305,6 +305,8 @@ import FromAxioms.KruskalChart
 import FromAxioms.KruskalMetric
 import FromAxioms.KruskalCurvature
 import FromAxioms.KruskalCausal
+import FromAxioms.NullInfinity
+import FromAxioms.EventHorizon
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
 import FromAxioms.GroupFromGenerators
@@ -592,6 +594,7 @@ Each file follows one step of the page.
 | The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
+| The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |

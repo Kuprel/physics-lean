@@ -44,10 +44,6 @@ kms-boundary-condition
   Identify vacuum modular flow with Lorentz boosts and derive the
   accelerated temperature for all wedge observables.
 
-schwarzschild-radius
-  Identify r = 2GM/c² globally as the boundary of the causal past of future
-  null infinity in the appropriate Schwarzschild spacetime.
-
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
   extended Schwarzschild solution. Prove the exterior KMS property in
