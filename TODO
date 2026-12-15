@@ -1,11 +1,6 @@
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
 free-field
-  Complete the finite lattice Fock space with positive stiffness. Construct
-  a self-adjoint Hamiltonian and prove that its unitary evolution preserves
-  the finite-particle domain. On that domain derive q″ = −Kq in real time.
-
-free-field
   Derive the free Klein-Gordon and Dirac equations on the respective
   one-particle sectors of bosonic and fermionic Fock space.
 
