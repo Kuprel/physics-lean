@@ -27,13 +27,13 @@ theorem on_shell (q : Wigner.Shell m) (b : Spinor) :
   rw [polarize, mulVec_add, mulVec_mulVec, QED.massive_square _ m (dispersion q),
     smul_mulVec, one_mulVec, mulVec_smul, smul_add, smul_smul, add_comm]
 
-/-- Only the energy is inverted. The mass may be zero. -/
-theorem all_polarizations (q : Wigner.Shell m) (u : Spinor) :
-    (∃ b, polarize q b = u) ↔ slash gam q.momentum *ᵥ u = (I * m) • u := by
-  constructor
-  · rintro ⟨b, rfl⟩
-    exact on_shell q b
-  intro hu
+/-- Projection onto the allowed spinors. Only the energy is inverted,
+so the same formula works on the light cone. -/
+def project (q : Wigner.Shell m) (u : Spinor) : Spinor :=
+  polarize q (((2 * -q.momentum 0 : ℝ) : ℂ)⁻¹ • (gam 0 *ᵥ u))
+
+theorem project_fix (q : Wigner.Shell m) (u : Spinor)
+    (hu : slash gam q.momentum *ᵥ u = (I * m) • u) : project q u = u := by
   have h := Soft.slash_anticomm gam Soft.gam_clifford q.momentum (Pi.single 0 1)
   rw [QED.slash_single, QED.dot_expand, QED.real_smul_matrix] at h
   simp only [Pi.single_eq_same, Pi.single_eq_of_ne (by decide : (1 : Fin 4) ≠ 0),
@@ -43,9 +43,16 @@ theorem all_polarizations (q : Wigner.Shell m) (u : Spinor) :
   simp only [add_mulVec, ← mulVec_mulVec, hu, mulVec_smul, smul_mulVec, one_mulVec] at v
   let z : ℂ := ((2 * -q.momentum 0 : ℝ) : ℂ)
   have hz : z ≠ 0 := ofReal_ne_zero.mpr (mul_ne_zero two_ne_zero (neg_ne_zero.mpr q.energy_pos.ne'))
-  refine ⟨z⁻¹ • (gam 0 *ᵥ u), ?_⟩
-  rw [polarize, mulVec_smul, smul_comm (I * m : ℂ), ← smul_add, v]
+  rw [project, polarize, mulVec_smul, smul_comm (I * m : ℂ), ← smul_add, v]
   exact inv_smul_smul₀ hz u
+
+theorem all_polarizations (q : Wigner.Shell m) (u : Spinor) :
+    (∃ b, polarize q b = u) ↔ slash gam q.momentum *ᵥ u = (I * m) • u := by
+  constructor
+  · rintro ⟨b, rfl⟩
+    exact on_shell q b
+  · intro hu
+    exact ⟨_, project_fix q u hu⟩
 
 theorem nontrivial (q : Wigner.Shell m) : ∃ b, polarize q b ≠ 0 := by
   obtain ⟨u, hu, he⟩ := (QED.dirac_solution_iff q.momentum m).2 (dispersion q)

@@ -1,12 +1,6 @@
 FIELDS AND QUANTUM ELECTRODYNAMICS
 
 free-field
-  Extend the one-particle Klein–Gordon and Dirac equations from finite
-  packets to the continuum mass-shell Hilbert spaces. Prove the equations
-  pointwise for smooth compactly supported momentum data and in the sense
-  of distributions for arbitrary square-integrable data.
-
-free-field
   Construct the continuum limit of the lattice field as a smeared operator.
   Control the commutator and the vacuum correlations.
 

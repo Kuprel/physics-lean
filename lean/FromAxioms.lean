@@ -109,6 +109,11 @@ import FromAxioms.LatticeEvolution
 import FromAxioms.OneParticle
 import FromAxioms.ParticleWaves
 import FromAxioms.DiracPackets
+import FromAxioms.ContinuumWave
+import FromAxioms.ShellDecay
+import FromAxioms.WeakWaves
+import FromAxioms.WavePairing
+import FromAxioms.DiracProjection
 import FromAxioms.Schrodinger3
 import FromAxioms.WavePackets
 import FromAxioms.RadialGrowth
@@ -412,6 +417,7 @@ Each file follows one step of the page.
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
+| 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
