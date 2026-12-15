@@ -46,10 +46,8 @@ given-horizon-fields
   derive both Bogoliubov coefficients, including their phase convention.
 
 kms
-  Take the two distributional boundary limits of the accelerated scalar
-  correlator with opposite operator order. Use the checked strip identity at
-  finite regulator. Match normalized continuum modes and adjoints to
-  particle counts.
+  Match both spectral weights in KMSBoundary.kms to normalized continuum
+  modes, their adjoints and the vacuum particle count.
 
 kms
   Prove the Bisognano–Wichmann relation for the free scalar wedge algebra.
