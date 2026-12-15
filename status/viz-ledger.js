@@ -101,11 +101,11 @@
     ].filter(p => p.rows.length);
     for (const p of parts) p.rows.sort((a, b) => b.done - a.done ||
       a.marks.filter(visible).length - b.marks.filter(visible).length);
-    /* Sizes. The matrix fits the card when it can; on a phone it scrolls sideways under sticky row labels. */
+    /* Fit the whole matrix to the card and let the page handle vertical scrolling. */
     const W = ctx.width || 900, narrow = W < 640;
     const GAP = 10, COUNT_W = 42, nGaps = groups.length - 1;
     const baseWidth = narrow ? Math.min(150, Math.round(W * .44)) : 204;
-    const colP = Math.max(narrow ? 18 : 12, Math.min(21, Math.floor((W - baseWidth - COUNT_W - GAP * nGaps - 3) / cols.length)));
+    const colP = Math.max(12, Math.min(21, Math.floor((W - baseWidth - COUNT_W - GAP * nGaps - 3) / cols.length)));
     const rowP = narrow ? 23 : 20;
     const labelW = narrow ? baseWidth : Math.max(baseWidth, Math.min(420, W - COUNT_W - GAP * nGaps - cols.length * colP - 3));
     const HEAD = Math.ceil(Math.max(115, ...cols.map(d => K.measure(shortName(d), font)))) + 37;
@@ -126,18 +126,20 @@
     });
     const matBottom = y + 6, H = matBottom + MARGIN + 8;
 
-    // Keep both sets of labels visible while the matrix scrolls in either direction.
-    const svg = (width, height, label) => K.svg('svg', { width, height, role: 'group', 'aria-label': label });
+    // Scale all four panels together so the labels stay aligned with the cells.
+    const scale = Math.min(1, W / (labelW + rightW));
+    const svg = (width, height, label) => K.svg('svg', { width: width * scale, height: height * scale,
+      viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-label': label });
     const corner = svg(labelW, HEAD, 'Evidence for all links on the map');
     const headers = svg(rightW, HEAD, 'Column names, each linking to its destination on the map');
     const left = svg(labelW, H, 'Row names, each linking to its box on the map');
     const right = svg(rightW, H, 'Dependencies for ' + rows.length + ' rows and ' + cols.length + ' columns');
     const band = (a, b, head) => K.el('div', { class: head ? 'ledger-head' : 'ledger-body' }, [a, b]);
-    const frame = K.el('div', { class: 'ledger-frame', tabindex: 0, role: 'region',
-      'aria-label': 'Proof dependencies. Scroll to see more rows and columns.' },
+    const frame = K.el('div', { class: 'ledger-frame', tabindex: -1, role: 'region',
+      'aria-label': 'Proof dependencies' },
       [band(corner, headers, true), band(left, right, false)]);
-    frame.style.setProperty('--labels', labelW + 'px');
-    frame.style.setProperty('--headers', HEAD + 'px');
+    const tocHeight = document.getElementById('toc').offsetHeight;
+    frame.style.setProperty('--toc-height', tocHeight + 'px');
     el.append(frame);
     // A complete subject can occupy several screens before the first marked cell.
     if (parts.length > 1) {
@@ -145,7 +147,7 @@
       state.jump.replaceChildren(new Option('Jump to group…', ''),
         ...parts.map(p => new Option(p.label, String(p.y))));
       state.jump.onchange = () => {
-        frame.scrollTop = Number(state.jump.value);
+        window.scrollBy(0, frame.getBoundingClientRect().top + Number(state.jump.value) * scale - tocHeight);
         state.jump.selectedIndex = 0;
         frame.focus({ preventScroll: true });
       };
@@ -311,7 +313,7 @@
     const hit = K.svg('rect', { x: 0, y: TOP, width: matW, height: matBottom - TOP, fill: 'transparent' });
     right.append(hit);
     function find(e) {
-      const r = right.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      const r = right.getBoundingClientRect(), px = (e.clientX - r.left) / scale, py = (e.clientY - r.top) / scale;
       const i = colX.findIndex(cx => px >= cx && px < cx + colP);
       const j = rows.findIndex(rw => py >= rw.y && py < rw.y + rowP);
       return { i: i < 0 ? null : i, j: j < 0 ? null : j };

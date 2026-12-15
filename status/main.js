@@ -72,9 +72,8 @@
       jump.selectedIndex = index + 1;
     }
     function checkWidth(v) {
-      const area = v.chart.querySelector('.ledger-frame') || v.chart;
-      const wide = !v.chart.hidden && area.scrollWidth > area.clientWidth + 1;
-      v.sec.querySelector('.scroll-note').hidden = !wide || !['ledger', 'axioms'].includes(v.s.id);
+      const wide = v.s.id === 'axioms' && !v.chart.hidden && v.chart.scrollWidth > v.chart.clientWidth + 1;
+      v.sec.querySelector('.scroll-note').hidden = !wide;
     }
     /* The table view is built when it is first shown, and again after the chart is redrawn. */
     function table(v) {

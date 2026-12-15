@@ -103,12 +103,11 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .ledger-filters b{font-variant-numeric:tabular-nums}
 .ledger-count{display:block;margin:-.2rem 0 .6rem;color:var(--muted);font:500 .82rem/1.3 var(--font-display)}
 .ledger-count:empty{display:none}
-.ledger-frame{max-height:clamp(410px,75vh,62rem);overflow:auto;scroll-margin-top:4.25rem;scroll-padding-left:var(--labels);
-  scroll-padding-top:var(--headers);scrollbar-color:var(--axis) var(--surface)}
-.ledger-head,.ledger-body{display:flex;width:max-content;min-width:100%}
-.ledger-head{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule);background:var(--surface)}
+#ledger .chart{overflow:visible}
+.ledger-head,.ledger-body{display:flex}
+.ledger-head{position:sticky;top:var(--toc-height);z-index:2;border-bottom:1px solid var(--rule);background:var(--surface)}
 .ledger-frame svg{flex:none}
-.ledger-frame svg:first-child{position:sticky;left:0;z-index:1;background:var(--surface);border-right:1px solid var(--grid)}
+.ledger-frame svg:first-child{box-shadow:inset -1px 0 var(--grid)}
 .ledger-head svg a:hover text,.ledger-head svg a:focus-visible text{fill:var(--ink);font-weight:650}
 .ledger-body svg:first-child a:hover text{font-weight:650}
 @media (max-width:640px) {
@@ -116,7 +115,7 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
   .ledger-filters .btn{padding:.4rem .5rem;gap:.3rem;font-size:.76rem}
 }
 @media print {
-  .ledger-frame{max-height:none;overflow:visible}
+  .ledger-head{position:static}
   .ledger-toolbar{display:none}
 }
 
