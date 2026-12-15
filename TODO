@@ -1,17 +1,13 @@
 CRITICAL PATH
 =============
 
-given-two-derivative-gravity
-  Justify the two-derivative ansatz in the weak-field uniqueness argument
-  without presupposing the Einstein operator. GravityGap.low_energy
-  bounds the higher terms in a gapped model that starts with that operator.
-
 linearized-einstein-equation
-  Prove SpinTwoSpectrum.Covers for the physical weak-field model. For
-  every vacuum wave with nonzero linearized curvature, show that either
-  its momentum or its negative lies in the closure of the physical
-  momentum spectrum. SpinTwoSpectrum.action then gives the action from
-  conservation, Lorentz covariance and the energy bound.
+  Verify WeakField.Regular for the physical weak-field response, including
+  four continuous derivatives at zero momentum. Prove WeakField.CoversWaves
+  for its physical momentum spectrum. For each wave whose source per unit
+  curvature tends to zero at long wavelengths, show that one momentum sign
+  lies in the closure of that spectrum. WeakField.Regular.coverage gives
+  the equivalent SpinTwoSpectrum.Covers test for the derived operator.
 
 given-light-sheet-regularity
   Extend the locally constructed null pencil along a specified light sheet
