@@ -275,6 +275,17 @@ import FromAxioms.RodCalibration
 import FromAxioms.FreeAction
 import FromAxioms.ParticleFrames
 import FromAxioms.PartOnePremises
+import FromAxioms.FirstOrderAction
+import FromAxioms.PalatiniVariation
+import FromAxioms.EinsteinForce
+import FromAxioms.EinsteinSheet
+import FromAxioms.SphericalVacuum
+import FromAxioms.AnomalyTraces
+import FromAxioms.MaxwellAction
+import FromAxioms.HiggsTerms
+import FromAxioms.MassiveResponse
+import FromAxioms.PlanckResponse
+import FromAxioms.GravityActionLinks
 
 /-!
 # From axioms

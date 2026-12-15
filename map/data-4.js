@@ -155,7 +155,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`Focusing propagates the initial entropy inequality along a ray. With Einstein’s equation the cosmological term drops out on the ray, so \(\operatorname{tr}K=8\pi G\,T(k,k)\). Integrating with the changing area and then over a measure of rays gives the generalized covariant entropy bound. Rays may stop at different distances. The final area may reach zero. The next step relates that entropy to readable messages.`,
       eq: R`S\le\frac{A_0-A_1}{4G\hbar}`,
       g: R`Einstein’s equation, geodesic deviation, initially vanishing twist, regular rays before the final cut, the two local flow conditions and integrable totals.`,
-      lean: ['LightSheets:atEvent_einstein', 'LightSheets:null_einstein', 'Holography:twist_free_stays_twist_free', 'Holography:covariant_entropy_bound_for_bundle', 'LightSheets:Beam.Conditions.trace', 'LightSheets:Beam.Conditions.bound', 'LightSheets:light_sheet_bound'],
+      lean: ['LightSheets:atEvent_einstein', 'LightSheets:null_einstein', 'Holography:twist_free_stays_twist_free', 'Holography:covariant_entropy_bound_for_bundle', 'LightSheets:Beam.Conditions.trace', 'LightSheets:Beam.Conditions.bound', 'LightSheets:light_sheet_bound', 'EinsteinSheet:field', 'EinsteinSheet:conditions', 'EinsteinSheet:integrated'],
       d: ['screen', 'focusing', 'einstein', 'given-entropy-flow'] },
 
     { id: 'equal-record', k: 'pr', c: 12.5, r: 14, l: 'Counting readable|messages', n: 'Message count', t: 'How an entropy limit bounds a count', s: 'The edge',
@@ -291,7 +291,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
     { id: 'given-ads-gravity', k: 'as', c: 14.5, r: 12, l: 'Gravity with|negative Λ', n: 'Negative Λ', t: 'Einstein gravity with a negative cosmological constant', s: 'Assumed for AdS',
       src: ["banados1992", "barnich2012#Section III"],
       math: R`G_{\mu\nu}+\Lambda g_{\mu\nu}=0,\quad \Lambda=-1/L^{2}`,
-      x: R`Take as the law of motion Einstein’s vacuum equation with a negative cosmological constant. It is the vacuum case of Einstein’s full equation, which is cited. The number of dimensions and the sign of \(\Lambda\) are a choice of model: S1 to S4 describe four dimensions, and the measured \(\Lambda\) is positive.`,
+      x: R`Take as the law of motion Einstein’s vacuum equation with a negative cosmological constant. It is the vacuum case of the field equation obtained by varying the gravitational action. The number of dimensions and the sign of \(\Lambda\) are a choice of model: S1 to S4 describe four dimensions, and the measured \(\Lambda\) is positive.`,
       lean: ['AdSGravity:Vacuum'], d: [] },
 
     { id: 'boundary-gravity', k: 'pr', c: 14.5, r: 14, l: 'Gravity from two|boundary waves', n: 'Boundary waves', t: 'A reversible boundary description of classical three-dimensional gravity', s: 'AdS and its boundary',
