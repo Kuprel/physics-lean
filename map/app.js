@@ -561,7 +561,7 @@ ${find}
      the formula and the Lean names. Below READ px on screen a box shows its short name instead, all names
      at one size that fits every box but no more than NAME_MAX px on screen, and none once that falls
      under NAME_MIN px. The axiom tags, the setting and the titles keep a readable screen size. */
-  const LABEL = 12.5, READ = 6.5, TAG = 11, NAME_MAX = 10, NAME_MIN = 4.6;
+  const LABEL = 14.5, READ = 7.5, TAG = 12.5, NAME_MAX = 11, NAME_MIN = 4.6;
   const isFar = k => LABEL * k < READ;
   function lineBudget(k, h) {
     const fs = k >= 1 ? LABEL / k : LABEL, lh = fs * 1.28;

@@ -1,7 +1,7 @@
 /* Proof map layout: grid positions to pixels, edge ports, and edge routes that go around boxes.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  const G = { COLW: 200, NODEW: 144, ROWH: 108, NODEH: 58, MX: 42, BANNER_Y: 54, BANNER_H: 42, ROW1_Y: 132, PAD: 14 };
+  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, BANNER_Y: 54, BANNER_H: 48, ROW1_Y: 132, PAD: 12 };
 
   function rowTop(r) { return r === 0 ? G.BANNER_Y : G.ROW1_Y + (r - 1) * G.ROWH; }
 
@@ -78,7 +78,7 @@
       const pivot = mid < 0 ? (n - 1) / 2 : mid;
       edges.forEach((e, i) => {
         const count = i < pivot ? pivot : n - 1 - pivot;
-        e[key] = Math.round(b.cx + (i - pivot) * Math.min(24, 46 / Math.max(count, 1)));
+        e[key] = Math.round(b.cx + (i - pivot) * Math.min(24, (b.w / 2 - 26) / Math.max(count, 1)));
       });
     }
   }
@@ -105,7 +105,8 @@
         if (cost < best) { best = cost; e.lane = x; }
       }
       consider(e.sx); consider(e.tx);
-      for (let x = 12; x <= P.W - 12; x += 9) consider(x);
+      // Sample twice in the narrowest gap between padded boxes.
+      for (let x = 12; x <= P.W - 12; x += 6) consider(x);
       for (let r = a.r + 1; r < b.r; r++) (occupied[r] ||= []).push(e.lane);
       // The setting spans the canvas. Its arrows leave directly above their lane.
       if (a.r === 0) e.sx = e.lane;
