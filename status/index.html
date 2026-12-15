@@ -8,14 +8,19 @@
 <meta name="claude:search" content="Explore the gaps behind each result on the proof map and see which axioms its Lean proof uses. Both charts include table views and links to the proof map.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="status.css">
+<link rel="stylesheet" href="../header.css">
+<script defer src="../map/status-data.js"></script>
+<script defer src="../header.js"></script>
 </head>
 <body>
+<header class="site-header" data-page="status">
+  <a class="brand" href="../#map">Proof map</a>
+</header>
 
-<header class="top">
-  <nav class="crumbs" aria-label="Pages"><a href="../">Proof map</a><a href="../info/">All of physics from simple axioms</a></nav>
+<div class="top">
   <h1>Status of the proof</h1>
   <p class="deck">See which gaps remain in each proof and which axioms it uses.</p>
-</header>
+</div>
 
 <nav class="toc" id="toc" aria-label="Charts"></nav>
 <main id="main"></main>
@@ -26,7 +31,6 @@
 <script defer src="../map/data-4.js"></script>
 <script defer src="../map/sources.js"></script>
 <script defer src="../map/formal.js"></script>
-<script defer src="../map/status-data.js"></script>
 <script defer src="../map/layout.js"></script>
 <script defer src="../map/model.js"></script>
 <script defer src="kit.js"></script>

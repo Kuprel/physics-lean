@@ -15,7 +15,6 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       related.get(a).push(b);
     }
   }
-  document.querySelector('#view-research b').textContent = questions.length;
   const questionCount = id => totals.get(id)?.questions || 0;
   const plural = (count, label) => `${count} ${label}${count === 1 ? '' : 's'}`;
   const format = n => n.toLocaleString('en-US');

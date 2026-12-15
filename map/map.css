@@ -75,10 +75,7 @@ button{font:inherit;color:inherit}
 [hidden]{display:none !important}
 
 /* ---------- header ---------- */
-.top{flex:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:1rem;padding:.45rem clamp(16px,2vw,28px) .4rem;background:var(--surface);border-bottom:1px solid var(--rule);min-width:0}
-h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
 .deck{flex:1 1 auto;min-width:0;font-size:.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toplinks{flex:none;display:flex;gap:1rem;font-family:var(--font-display);font-size:.9rem}
 .bar{position:relative;z-index:5;flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem .45rem;padding:.5rem clamp(16px,2vw,28px);border-bottom:1px solid var(--rule);font-family:var(--font-display)}
 /* The legend takes the room the controls leave, and it is a size container, so it shows the richest
    form that fits: the names and the arrow key; a shorter name; no arrow key; then swatches with counts,
@@ -404,10 +401,7 @@ body.listing .cmode,body.listing .ckey{display:none}
   .panel-body>:first-child{padding-right:2.4rem}
   .panel.pinned .panel-body>:first-child{padding-right:4.7rem}
   .hint{max-width:calc(100% - 220px)}
-  .top{padding-top:.4rem;padding-bottom:.35rem}
-  h1{font-size:1.1rem}
   .deck{display:none}
-  .toplinks{margin-left:auto}
   /* Two rows: the legend, then the color mode, its key and the search. The ::after
      is the line break; it is a row of no height, so each half of the row gap is spent twice. */
   .bar{flex-wrap:wrap;row-gap:.2rem;padding-top:.4rem;padding-bottom:.4rem}
@@ -442,7 +436,6 @@ body.listing .cmode,body.listing .ckey{display:none}
   .bar .cmode>span,.bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .find{margin-left:0}
   .bar.searching .keys{display:none}
-  .top{padding-top:.25rem;padding-bottom:.2rem}
   main{flex-direction:row}
   .stage,main.tall .stage{flex:1 1 auto}
   .panel,main.tall .panel{flex:none;width:min(42vw,360px);border-top:0;border-left:1px solid var(--rule)}
