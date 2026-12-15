@@ -15,6 +15,7 @@ python3 map/tools/leanindex.py
 node map/tools/check.js --strict
 node map/tools/audit.js --all
 node map/tools/status.js
+node --test map/tools/catalogue.test.js
 python3 tools/mksources.py
 python3 tools/insert_checked.py THEOREMS FILES LINES
 ```
@@ -40,3 +41,30 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   The laboratory rules are explicit in [Laboratory](FromAxioms/Laboratory.lean)
   and [OperationalRegisters](FromAxioms/OperationalRegisters.lean). The subspace
   axiom is in [OmitOutcome](FromAxioms/OmitOutcome.lean).
+
+## Updating the map and research list
+
+Give a new physical claim a stable MapID in the relevant map data file.
+Place it once in [branches.js](../map/branches.js), either among the five
+landmarks of a branch or among its expanded results. Use `d` for dependencies
+and `related` for links to other results that are useful to read alongside it.
+The theorem explorer includes every indexed theorem and lemma, including those
+without a path to a box.
+
+In both sections of [TODO](../TODO), put the related MapID on its own line
+and indent the description by two spaces.
+
+```text
+H
+  Derive the bound or exhibit a counterexample.
+```
+
+Several questions can share a MapID. The map generates a title and link for
+each new question. [questions.js](../map/tools/questions.js) supplies optional
+short titles and permanent links, matched by MapID and a distinctive phrase.
+Keep the link and update the phrase there if the wording changes. Research
+links have no effect on proof colors.
+
+After editing TODO, regenerate both `map/status-data.js` and
+`map/catalogue-data.js` with `node map/tools/status.js`. Run the catalogue tests
+to compare the generated entries with the source.

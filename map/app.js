@@ -9,7 +9,7 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open' };
+  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open research topic' };
   const startingPoint = n => n.k === 'ax' || n.k === 'setting';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
@@ -66,6 +66,8 @@
       n.unprovedSome = []; n.whole = n.k === 'pr' && !n.unproved.length;
     }
   });
+
+  const catalogue = window.createCatalogue({ byId, kinds: KIND, esc, byPlace });
 
   /* ---------- drawing ---------- */
   /* ?theme=dark or ?theme=light overrides the system setting, as on the status page. */
@@ -139,10 +141,12 @@
   order.forEach((n, i) => {
     const b = L.byId[n.id], extra = n.k === 'pr' ? n.unproved.length : 0;
     const above = many(extra, 'assumed, cited or open box', 'assumed, cited or open boxes') + ' on every route above';
+    const questions = catalogue.questionCount(n.id);
+    const research = questions ? many(questions, 'related research question', 'related research questions') : '';
     const g = el('g', {
       class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + '.'
+      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (research ? '. ' + research : '') + '.'
     });
     g.appendChild(el('rect', { class: 'ring', x: b.x - 5, y: b.y - 5, width: b.w + 10, height: b.h + 10, rx: 13 }));
     g.appendChild(shape(n, b, 0, 'shape'));
@@ -167,6 +171,13 @@
       m.appendChild(el('rect', { x: cx - pw / 2, y: cy - 8, width: pw, height: 16, rx: 8 }));
       m.appendChild(el('text', { x: cx, y: cy + 3.6 }, tag));
       g.appendChild(m);
+    }
+    if (questions) {
+      const note = el('g', { class: 'questions', transform: `translate(${b.x + b.w - 6} ${b.y + b.h - 3})` });
+      note.appendChild(el('title', {}, research));
+      note.appendChild(el('rect', { x: -12, y: -9, width: 24, height: 18, rx: 9 }));
+      note.appendChild(el('text', { y: 4, 'text-anchor': 'middle' }, '?' + questions));
+      g.appendChild(note);
     }
     gNode.appendChild(g); nodeEl[n.id] = g;
   });
@@ -339,7 +350,7 @@
     if (n.k === 'ax') return 'An axiom. ' + rest;
     if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
     if (n.k === 'ci') return 'Cited. An established result taken from the literature. The machine has not checked it here.';
-    if (n.k === 'op') return 'Open. Not proved in the literature.';
+    if (n.k === 'op') return 'Open research topic. See the related questions for the precise scope of each problem.';
     const S = new Set(n.anc); S.add(n.id);
     const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
     const proofs = edges.filter(e => e.style === 'proof').length;
@@ -467,7 +478,7 @@
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
-    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}<p>${esc(n.x)}</p>`;
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}${catalogue.taskLinks(id)}<p>${esc(n.x)}</p>`;
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
@@ -481,11 +492,14 @@
     if (n.k === 'pr' && n.unprovedSome.length) h += `<p class="note">On some routes only:</p><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
     if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
     if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
+    const related = catalogue.related.get(id);
+    if (related) h += '<h3>Related results</h3><div class="chips">' + related.map(v => link(byId[v])).join('') + '</div>';
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
     const shut = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
     h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
       `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>');
+    if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     h += `<h3>In the literature</h3>${sourceList(n)}`;
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
@@ -507,7 +521,7 @@ ${colorGuide()}
 <p>Read from the axioms down. Select a box to see every direct link, with its inputs above and its consequences in blue below.</p>
 ${use}
 ${zoom}
-<p>The overview leaves out direct arrows where another path connects the same boxes. <b>All links</b> shows all ${L.edges.length} arrows.</p>
+<p>The map hides some direct arrows where another path connects the same boxes. <b>All links</b> shows all ${L.edges.length} arrows.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
@@ -515,7 +529,7 @@ ${zoom}
 <li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the theorem, but every route on the map still needs an extra input or an unverified link. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 <li><span class="sw ci"></span><span><b>Cited.</b> Established physics or mathematics that is not checked here.</span></li>
-<li><span class="sw op"></span><span><b>Open.</b> Not proved in the literature.</span></li>
+<li><span class="sw op"></span><span><b>Open topic.</b> Red question badges link to <a href="#research">${catalogue.questions.length} individual research questions</a> across the map.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
@@ -530,7 +544,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open topics. ${many(count.strict, 'result has', 'results have')} a complete proof route from the axioms and setting. Of ${L.edges.length} arrows, ${proofCount} link theorems through compiled Lean proofs.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -884,6 +898,7 @@ ${find}
   svg.addEventListener('click', e => {
     if (moved) { moved = false; return; }
     const g = e.target.closest ? e.target.closest('.node') : null;
+    if (g && e.target.closest('.questions')) { location.hash = 'research/' + g.dataset.id; return; }
     const touch = pointerKind !== 'mouse';
     /* the near-tap fallback only at far zoom, where boxes are smaller than a finger; closer in, a tap
        on the background between boxes clears the selection */
@@ -897,6 +912,7 @@ ${find}
   function hover(id) { if (hovered === id) return; hovered = id; paint(); show(); }
   /* A box the reader opens is a step in the browser's history, so Back returns to the box before. */
   function setHash(id, push) {
+    if (!id) id = !list.hidden ? 'list' : 'map';
     const same = (location.hash || '').slice(1) === (id || '');
     try {
       const url = id ? '#' + id : location.pathname + location.search;
@@ -923,7 +939,9 @@ ${find}
     pin(null, { push: true });
     focusNode(was);
   }
-  gNode.addEventListener('pointerover', e => {
+  // A hash change can place a different box under a stationary pointer.
+  // Wait for actual movement before replacing the selected result's panel.
+  gNode.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || (drag && moved)) return;
     const g = e.target.closest('.node'); if (g) hover(g.dataset.id);
   });
@@ -982,7 +1000,7 @@ ${find}
   });
   /* Escape lets go of the pinned box from anywhere but a field; on the map the map's own key does it. */
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !pinned || e.defaultPrevented) return;
+    if (main.hidden || e.key !== 'Escape' || !pinned || e.defaultPrevented) return;
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || svg.contains(t))) return;
     unpin();
@@ -996,7 +1014,7 @@ ${find}
     c.addEventListener('click', () => {
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
       dropSearch();
-      pinned = null; hovered = null; setHash(null); keys(); paint(); show(); setView('map');
+      pinned = null; hovered = null; keys(); paint(); show(); setView('map'); setHash('map');
     });
   });
   /* The legend scrolls when even its smallest form does not fit; a fade marks the edge that has more. */
@@ -1010,20 +1028,6 @@ ${find}
   if (window.ResizeObserver) new ResizeObserver(keyFade).observe(keysEl);
   if (document.fonts) document.fonts.ready.then(keyFade);
   keyFade();
-  /* Tab follows the eye. Where the bar has two rows, Map and List share the legend's row, so they
-     follow it in the page; elsewhere they sit at the end of the bar and come last. */
-  const segEl = document.querySelector('.bar .seg');
-  const mq = q => window.matchMedia ? window.matchMedia(q) : { matches: false };
-  const narrowBar = mq('(max-width: 860px)'), sideBar = mq('(max-width: 860px) and (max-height: 500px) and (orientation: landscape)');
-  function placeSeg() {
-    const up = narrowBar.matches && !sideBar.matches;
-    if (up === (keysEl.nextElementSibling === segEl)) return;
-    const f = document.activeElement;
-    if (up) keysEl.after(segEl); else keysEl.parentNode.append(segEl);
-    if (f && segEl.contains(f)) f.focus();
-  }
-  [narrowBar, sideBar].forEach(m => m.addEventListener && m.addEventListener('change', placeSeg));
-  placeSeg();
   /* Where the arrow key does not fit in the bar, its button opens it under the button, inside the window.
      Escape closes it and nothing else, so a pinned box stays pinned. */
   const akey = $('akey'), akeyPop = $('akey-pop');
@@ -1071,13 +1075,13 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
+    const groups = [['op', 'Open research topics'], ['ci', 'Cited, not checked here'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
         `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
-        `<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
+        `${catalogue.taskLinks(n.id)}<button type="button" class="show" data-go="${n.id}">Show on the map</button></article>`).join('') + '</section>';
     }).join('');
     math(listIn); listBuilt = true; filterList();
   }
@@ -1092,19 +1096,25 @@ ${find}
     const found = $('found');
     found.hidden = !searchSet; found.textContent = searchSet ? tally() : '';
   }
-  function setView(v) {
-    const isList = v === 'list';
+  const atlas = $('atlas'), directory = $('catalogue');
+  function setView(v, target = '') {
+    const isList = v === 'list', isMap = v === 'map';
     if (isList && !listBuilt) buildList();
-    if (isList) closeHits();
-    main.hidden = isList; list.hidden = !isList;
-    /* the list draws no colors, so the color mode and its key step aside */
+    if (!isMap) { closeHits(); cancelAnimationFrame(frame); }
+    main.hidden = !isMap;
+    list.hidden = !isList;
+    atlas.hidden = v !== 'overview';
+    directory.hidden = !['theorems', 'research', 'proofs'].includes(v);
+    $('bar').hidden = !isMap && !isList;
     document.body.classList.toggle('listing', isList);
-    $('view-map').setAttribute('aria-pressed', String(!isList));
-    $('view-list').setAttribute('aria-pressed', String(isList));
-    if (!isList && !touched) initialView();
+    for (const a of document.querySelectorAll('.views a')) {
+      if (a.id === 'view-' + (v === 'proofs' ? 'research' : v)) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    if (!atlas.hidden) catalogue.overview();
+    if (!directory.hidden) catalogue.catalogue(v, target);
+    if (isMap && !touched) initialView();
   }
-  $('view-map').addEventListener('click', () => setView('map'));
-  $('view-list').addEventListener('click', () => setView('list'));
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
     setView('map'); pin(b.dataset.go, { push: true }); center(b.dataset.go, false); focusNode(b.dataset.go);
@@ -1234,7 +1244,7 @@ ${find}
     const top = hits.slice(0, MAXHITS);
     hitsEl.innerHTML = top.length
       ? top.map(row).join('') + (hits.length > top.length ? `<li class="hits-more" role="presentation">Showing ${top.length} of ${hits.length}. All ${hits.length} are lit on the map.</li>` : '')
-      : '<li class="hits-more" role="presentation">No box matches. Try a shorter word.</li>';
+      : '<li class="hits-more" role="presentation">No box matches. Try the Theorems or Research tab.</li>';
     hitsEl.hidden = false; hitsEl.scrollTop = 0; active = -1;
     qIn.setAttribute('aria-expanded', 'true'); qIn.removeAttribute('aria-activedescendant');
     math(hitsEl);
@@ -1309,7 +1319,10 @@ ${find}
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    e.preventDefault(); openSearch();
+    e.preventDefault();
+    if (!directory.hidden) { directory.querySelector('input').focus(); return; }
+    if (!atlas.hidden) { setView('map'); setHash('map', true); }
+    openSearch();
   });
 
   /* ---------- color modes ---------- */
@@ -1433,20 +1446,31 @@ ${find}
 
   /* ---------- start ---------- */
   function fromHash(animate) {
-    const hash = decodeURIComponent((location.hash || '').slice(1));
+    const [hash, target] = location.hash.slice(1).split('/');
     const id = hash === 'given-labs' ? 'setting' : hash;
-    if (byId[id]) {
-      if (pinned !== id) { pinned = id; kept = null; }
-      hideHint(); paint(); show(); center(id, animate);
+    const boxId = Object.hasOwn(byId, id);
+    const question = catalogue.questions.some(t => t.id === id);
+    const viewName = boxId ? 'map' : question ? 'research' :
+      ['map', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'overview';
+    const wasHidden = main.hidden;
+    setView(viewName, question ? id : target);
+    if (viewName !== 'map') return;
+    if (boxId) {
+      dropSearch();
+      pinned = id; hovered = null; kept = null; kindFilter = null; keys();
+      hideHint(); paint(); show(); center(id, animate && !wasHidden);
       if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.';
-      return true;
+    } else {
+      pinned = null; hovered = null; kept = null; paint(); show();
+      touched = false; initialView();
     }
-    return false;
   }
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!touched) initialView(); else { hold(); apply(); } }).observe(svg);
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    if (main.hidden) return;
+    if (!touched) initialView(); else { hold(); apply(); }
+  }).observe(svg);
   if (window.ResizeObserver) new ResizeObserver(markWide).observe(scroller);
-  window.addEventListener('hashchange', () => { if (!fromHash(true) && pinned) pin(null); });
-  keys(); paint();
-  if (!fromHash(false)) { initialView(); intro(); }
+  window.addEventListener('hashchange', () => fromHash(true));
+  keys(); paint(); fromHash(false);
   if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; sharedName = 0; NODES.forEach(n => { n._name = null; }); apply(); });
 })();

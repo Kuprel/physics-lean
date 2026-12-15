@@ -1,5 +1,3 @@
-PHYSICS TO PROVE
-
 RELATIVITY AND PARTICLES
 
 all-particles
@@ -258,188 +256,288 @@ Only after all the established results above are proved.
 THE AREA BOUND FROM THE NINE AXIOMS
 
 H
-  Formulate A1–A5 and S1–S4 in one physical model. Determine whether the nine
-  fix the link between energy, measurements and spacetime.
+  Build one physical model of A1–A5 and S1–S4 in 3+1 dimensions. Use the
+  same states for lab tests, time evolution and gravity. Set c = 1 and the
+  vacuum energy to zero. For a stationary spherical source of energy E,
+  let a(r) be the inward acceleration of a distant probe. Do the nine imply
+  that r² a(r) tends to G E with one G > 0 for every source? Prove this or
+  give a model with two positive source energies that violates it.
 
 given-crossing
-  Characterize records one observer can read jointly under S2. Compare spatial
-  balls, observer regions and inward light sheets. Test large balls at positive
-  record density, closed universes and incomplete sheets
-  (https://arxiv.org/abs/hep-th/0203101).
+  Represent S2 signals by a finite directed acyclic graph. Each link has
+  its own integer bit capacity. Place independent bits at vertices and
+  fix an observer event o. Prove the bits can be read jointly at o exactly
+  when each vertex set excluding o starts with at most as many bits as
+  its outgoing links can carry. Give a spatial ball in a closed expanding
+  universe whose records fail this test (https://arxiv.org/abs/hep-th/0203101).
 
 H
-  Derive sufficient gravitational dynamics from the nine without assuming an
-  entropy proportional to area. Establish which regions obey log N ≤ A/(4 ℓ_P²)
-  for the largest readable count N, or exhibit a model of the nine violating the
-  bound.
+  In a model of the nine with G, ℏ > 0 and c = 1, take a compact causal
+  diamond whose two null boundaries meet on a smooth surface of area A.
+  On a slice bounded by that surface let W ≥ 1 preparations agree outside
+  and be perfectly distinguishable by one experiment in the diamond.
+  Prove log W ≤ A/(4Gℏ) or give a model and code violating it. Derive any
+  gravitational dynamics used. Do not assume AreaCapacity.Admissible.
 
 sheet-count
-  Can a nonexpanding sheet capture all records? Account for caustics, different
-  termination times and escape through other boundaries.
+  Let B be a spacelike ball with compact future domain of dependence in a
+  globally hyperbolic spacetime with nonnegative null Ricci curvature.
+  Follow the inward future nonexpanding sheet from its boundary, stopping
+  each ray at its first caustic or intersection with another ray. Must every
+  future-inextendible timelike path from the interior of B hit that sheet?
+  Prove this or exhibit a metric, a ball and an escaping path.
 
 given-capture
-  Can capture by a black hole bound the count? Include radiation, auxiliary
-  matter, backreaction and information left outside.
+  For a spherical body of radius R and mass M with 0 < 2GM < R, define
+  allowed transfers by the coupled matter and metric evolution. Prove or
+  refute AreaCapacity.Capturable for capture by a black hole with area at
+  most 4πR². For each readable W ≥ 1 the drop in total exterior entropy
+  must be at least log W, counting radiation and auxiliary systems. A
+  counterexample must rule out every allowed transfer for one code size.
 
 area-capacity
-  Can local heat costs establish the bound? Construct thermal baths throughout
-  the transfer, including correlations with the exterior and corrections if the
-  temperature law stops at positive mass.
+  Derive local heat costs for a transfer from mass m₀ > 0 to M > m₀.
+  At mass m couple the entire exterior unitarily to a bath with Gibbs
+  marginal at ℏ/(8πGm). Let the heat absorbed by each bath equal the mass
+  increment. If the sum of initial exterior–bath mutual informations is
+  bounded by C, prove in the limit of vanishing step size that the exterior
+  entropy drop is at most 4πG(M² − m₀²)/ℏ + C. Keep the cost below m₀
+  separate.
 
 entropy-bound
-  Bound recoverable information with decoding errors by a sheet's entropy
-  budget, or give a physical counterexample. Compare
+  Send W ≥ 2 equiprobable messages through a nonexpanding light sheet
+  using free fields with weak gravitational backreaction. Let ΔA be the
+  area loss for the average state. For a measurement on the sheet with
+  decoding errors of probability ε, prove or refute
+  log W − h(ε) − ε log(W−1) ≤ I(message, output) ≤ ΔA/(4Gℏ), where h is
+  binary entropy in nats. Derive the information bound without identifying
+  mutual information with vacuum-subtracted entropy. Compare
   https://arxiv.org/abs/1404.5635 and https://arxiv.org/abs/1611.05821.
 
 saturation
-  Construct readable horizon microstates and a reversible transfer in the
-  same physical model. Which areas, if any, admit exact saturation? Does
-  the fractional shortfall vanish for large areas? Separate the physical
-  deficit from the rounding loss in AreaCapacity.rounding_deficit.
+  In one model construct horizons of areas Aₙ tending to infinity, Wₙ
+  perfectly readable horizon microstates and allowed reversible transfers.
+  For sₙ = Aₙ/(4Gℏ), prove log Wₙ ≤ sₙ and log Wₙ/sₙ → 1. Determine for
+  which n equality holds. Bound log ⌊exp sₙ⌋ − log Wₙ separately from
+  the integer rounding loss in AreaCapacity.rounding_deficit.
 
 FINITE QUANTUM SYSTEMS
 
 bell
-  For one copy of ρ(v) = v |ψ⁻⟩⟨ψ⁻| + (1−v) I/4, determine the critical
-  visibility for a local model for all projective measurements. It is the
-  reciprocal of the real Grothendieck constant of order three
-  (https://arxiv.org/abs/quant-ph/0606138). Certify or improve the estimates
-  reported at https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
-  compare with the published bounds (https://arxiv.org/abs/2302.04721).
+  Let the critical visibility v* be the supremum of v in [0,1] for which
+  every finite set of local projective measurements on NoisyBell.state v
+  admits a convex mixture of deterministic local responses. Give a computable
+  sequence of certified rational bounds lₙ ≤ v* ≤ uₙ with uₙ − lₙ ≤ 2⁻ⁿ.
+  Prove v* = 1/K_G(3) for the real Grothendieck constant of order three
+  (https://arxiv.org/abs/quant-ph/0606138). Compare the bounds at
+  https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
+  https://arxiv.org/abs/2302.04721.
 
 strong-subadditivity
-  Does the four-party Zhang-Yeung inequality hold for quantum states? For all
-  finite density matrices on ABCD, prove 2 I(A,B|C) + I(A,C|B) + I(B,C|A) +
-  I(A,B|D) + I(C,D) ≥ I(A,B) or certify a counterexample. The five-party
-  violation (https://arxiv.org/abs/2612.06097) conditions on an extra
-  quantum register. The four-party question
-  (https://qiqc-op.com/problem/op_42d3766b44e3a89b/) has no such condition.
+  Prove the four-party Zhang-Yeung inequality for every finite density
+  matrix on ABCD or give a matrix with a certified strict violation.
+  Use the von Neumann entropies of the indicated reduced states to test
+  2 I(A,B|C) + I(A,C|B) + I(B,C|A) + I(A,B|D) + I(C,D) ≥ I(A,B).
+  No fifth conditioning register is allowed. Compare
+  https://qiqc-op.com/problem/op_42d3766b44e3a89b/ and
+  https://arxiv.org/abs/2612.06097.
 
 bell
-  Can enough copies reveal the nonlocality of every entangled state? Give Alice
-  and Bob n independent copies of a finite bipartite mixed state. Each chooses a
-  measurement on all of their own copies. They may neither communicate nor
-  discard trials, and share no extra entangled state. Must some finite n and
-  some finite choices of measurements violate a Bell inequality? A
-  counterexample needs a local model for every n and every such choice. The
-  single-copy singlet noise threshold above fixes a different set of
-  experiments. See the teleportation result (https://arxiv.org/abs/1207.5485)
-  and the remaining question (https://openquantumproblems.com/p/N12).
+  For every finite bipartite density matrix ρ with ¬Locc.Separable ρ,
+  prove that enough copies reveal nonlocality or exhibit a counterexample.
+  Find n ≥ 1 and finite families of local measurements on ρ⊗ⁿ whose joint
+  probability table lies outside the convex hull of deterministic local
+  responses. Allow joint measurements within each lab, no communication,
+  no discarded trials and no extra shared state. A counterexample must give
+  local models for every n and all such measurements. See
+  https://arxiv.org/abs/1207.5485 and https://openquantumproblems.com/p/N12.
 
 locc
-  When can two labs distil Bell pairs from Werner states? On two d-level systems
-  with d ≥ 3 let F exchange the systems and set ρ = (I − F/2)/(d² − d/2). Can
-  local operations and classical communication distil entanglement from this
-  state for any d? Equivalently, decide whether (I − d P/2) raised to the nth
-  tensor power has nonnegative expectation on every vector of Schmidt rank at
-  most two across the labs, for every d and n. Here P projects onto the
-  normalized maximally entangled vector ∑ᵢ |ii⟩/√d. A single negative witness
-  suffices. See the two-copy proof (https://arxiv.org/abs/2607.24479)
-  and a reported three-copy proof (https://hexagonmath.org/2611.00464v1).
-  The all-copy examples claimed at https://arxiv.org/abs/2611.34921 are
-  nearer the positive partial transpose boundary. The question here concerns
-  the endpoint (https://openquantumproblems.com/p/E2).
+  For the Werner states ρ = (I − F/2)/(d² − d/2), with F the swap on two
+  d-level systems, decide distillability at this endpoint. Let P project
+  onto ∑ᵢ |ii⟩/√d. Prove ⟨x,(I − dP/2)⊗ⁿ x⟩ ≥ 0 for every d ≥ 3, n ≥ 1
+  and unit vector x of Schmidt rank at most two across the labs, or give
+  d, n and x with a negative value. Compare the cases and parameters in
+  https://arxiv.org/abs/2607.24479, https://hexagonmath.org/2611.00464v1,
+  https://arxiv.org/abs/2611.34921 and https://openquantumproblems.com/p/E2.
 
 quantum-theory
-  How much noise can a quantum message survive? A qubit is unchanged with
-  probability 1 − q and undergoes each of the three Pauli flips with probability
-  q/3. For independent uses, find the supremum of q in [0, 3/4] allowing
-  transmission of unknown qubits at a positive asymptotic rate with error
-  tending to zero, without a side channel or shared entanglement. Is it 1/4? A
-  lower bound needs codes. A converse must cover arbitrary block lengths and
-  encodings. See the low-noise result (https://arxiv.org/abs/2612.22841) and
-  threshold bounds (https://openquantumproblems.com/p/C11).
+  Send a quantum message through independent qubit channels that apply
+  I, X, Y, Z with probabilities 1−q, q/3, q/3, q/3. Call q achievable if
+  for some r > 0 there are trace-preserving completely positive encoders
+  and decoders for at least rn qubits in n uses for all large n, with
+  entanglement fidelity tending to one. Allow no side channel or shared
+  entanglement. Prove or refute that the supremum of achievable q in
+  [0,3/4] is 1/4 (https://arxiv.org/abs/2612.22841,
+  https://openquantumproblems.com/p/C11).
 
 MEASUREMENT AND HOLOGRAPHY
 
 measurement
-  Which interactions produce stable measurement records? Do the axioms select a
-  single outcome?
+  Let Pᵢ be orthogonal pointer projectors summing to I and Kⱼ the Kraus
+  operators of the subsequent channel. Prove that stable measurement records
+  (every state in each slot remains there after any number of steps) are
+  equivalent to (I−Pᵢ) Kⱼ Pᵢ = 0 for every i,j. If two slots have positive
+  Born weights, prove that Measurement.record before conditioning has
+  support in no single slot.
 
 boundary-gravity
-  Construct a boundary theory realizing the bulk stress and symmetry algebra.
-  Identify the regions it encodes and test saturation.
+  For AdS₃ radius L > 0 and G > 0, construct a positive-energy unitary
+  boundary representation of the bulk stress modes. On a common invariant
+  dense domain prove the two Virasoro algebras commute and each has central
+  charge 3L/(2G). For a regulated boundary interval exhibit an isometry V
+  from a bulk code and prove every operator O in its wedge has an interval
+  representative B with BV = VO. Determine the largest such code dimension.
 
 area-entanglement
-  Can boundary entropies alone rule out every static bulk? Take finitely many
-  disjoint regions on a boundary Cauchy slice and the leading classical entropy
-  of each nonempty union. Does every linear inequality obeyed by static
-  Ryu-Takayanagi areas also hold for Hubeny-Rangamani-Takayanagi extremal areas
-  in time-dependent asymptotically AdS spacetimes obeying the null curvature
-  condition? Prove the inclusion for any number of regions, or give a spacetime,
-  regions and a violated static inequality. A graph construction assumes exposed
-  regions for pairs of surfaces (https://arxiv.org/abs/2602.04888). See also the
-  test using Markov states (https://arxiv.org/abs/2508.21823).
+  For n ≥ 2 disjoint boundary regions take the vector of areas for all
+  nonempty unions with a common cutoff and homology rule. For every real
+  coefficient vector c, prove that c·A ≥ 0 for all static Ryu–Takayanagi
+  vectors implies c·A ≥ 0 for all time-dependent Hubeny–Rangamani–Takayanagi
+  vectors in asymptotically AdS spacetimes with null convergence. Otherwise
+  give n, c, a proof of the static inequality and a geometry violating it.
+  See https://arxiv.org/abs/2602.04888 and https://arxiv.org/abs/2508.21823.
 
 holographic-theory
-  Establish AdS/CFT beyond the semiclassical limit. In particular match states,
-  observables, probabilities and generating functionals for type IIB on AdS₅ ×
-  S⁵ with N flux units and four-dimensional N = 4 SU(N) super Yang-Mills theory
-  (https://arxiv.org/abs/hep-th/9711200).
+  State exact AdS/CFT for each finite N ≥ 2 at matched couplings. Construct
+  the physical Hilbert spaces of type IIB on AdS₅ × S⁵ with N flux units and
+  four-dimensional N = 4 SU(N) super Yang–Mills theory independently. Give
+  a unitary map carrying vacuum to vacuum, intertwining time evolution and
+  conjugating the specified bulk observables to their boundary partners.
+  Prove equality of the normalized generating functionals for every smooth
+  compactly supported source (https://arxiv.org/abs/hep-th/9711200).
 
 our-universe
-  Describe a cosmological horizon without an AdS boundary. Does the area bound
-  apply to its records?
+  Take a future-complete observer in a spacetime approaching de Sitter
+  expansion rate H > 0, with no AdS boundary. Assume the cosmological horizon
+  tends to area 4π/H² in units c = 1. For W ≥ 1 preparations confined to
+  the observer's patch on one slice and perfectly decoded by the observer,
+  prove log W ≤ π/(GℏH²) or give an explicit solution and code violating
+  it. Include the stress of the preparations in the metric evolution.
 
 MEASURED INPUTS AND QUANTUM FIELDS
 
 our-universe
-  Explain three spatial dimensions and one time dimension.
+  State the nine axioms on flat spacetime of signature (p,q) with p,q ≥ 1
+  and a closed convex future cone with nonempty interior, containing no
+  line and invariant under the identity component of the isometry group
+  fixing the origin. Do they force three spatial dimensions and one time
+  dimension? Prove p = 3 and q = 1 or construct a model with a different
+  signature. Keep the dimension of the bit state space separate.
 
 theory-of-everything
-  Construct models of the same nine axioms differing in a measured parameter,
-  particle content or dimension. Find a distinguishing observable.
+  Construct two models of the same nine axioms in 3+1 dimensions with
+  the same protocol for preparing three labelled energy levels. In each
+  model order their energies E₀ < E₁ < E₂. Require distinct values of
+  (E₂−E₀)/(E₁−E₀). Give one timed interference experiment whose
+  two predicted probabilities differ after calibrating the first gap.
 
 why-this-cast
-  Explain the particle representations, number of families and measured
-  parameters.
+  Test whether the number of families is forced. For N ≥ 1 take N copies
+  of Charges.family (2/3) (−1), one Higgs doublet and two nonsingular N × N
+  quark Yukawa matrices with distinct singular values in each sector.
+  Classify the N for which the anomaly sums vanish and the unitary mixing
+  matrix V has Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 for some i,k,j,l. For N = 3
+  prove uniqueness of the up-type mass ratios or give two distinct spectra.
 
 charges
-  Determine whether neutrinos are their own antiparticles and what fixes charge
-  quantization in a model with right-handed neutrinos.
+  In Charges.familyWithNeutrino with all four anomaly sums zero, require
+  a nonzero right-handed Majorana mass invariant under every electric phase.
+  Prove that this forces qν = 0, qᵤ = 2/3 and qₑ = −1. For a nonsingular
+  neutrino mass matrix with distinct masses prove the mass eigenfields can
+  be chosen as their own antiparticles. With only a Dirac mass, exhibit a
+  consistent assignment with qν ≠ 0.
 
 formula
-  Explain suppression of strong CP violation while allowing weak CP violation.
-  Relate the mechanism to the physical QCD angle and the neutron electric dipole
-  bound (https://arxiv.org/abs/2609.00620).
+  Construct a three-family model of strong CP suppression with nonsingular
+  quark mass matrices Mᵤ and M_d and a dynamical phase a. For every bare
+  angle θ, derive a vacuum potential whose global minima obey
+  θ + arg det(Mᵤ M_d) + a = 0 modulo 2π while the quark mixing matrix
+  has a nonzero CP-odd quartet. Bound the neutron electric dipole moment
+  at those minima by a fixed experimental upper limit supplied independently
+  of the fit (https://arxiv.org/abs/2609.00620).
 
 interacting-fields
-  Construct four-dimensional quantum Yang-Mills theory for every compact simple
-  gauge group and prove a positive mass gap.
+  For every compact simple gauge group construct a nontrivial pure quantum
+  Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms for gauge-invariant
+  fields. Normalize the vacuum energy to zero. Prove the Hamiltonian has
+  some positive spectrum and no spectrum in (0,Δ) for some Δ > 0. See
+  https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf.
 
 interacting-fields
-  Construct continuum QCD with dynamical quarks. Derive confinement and the
-  low-energy hadron spectrum.
+  Construct continuum QCD as the infinite-volume, zero-spacing limit of
+  SU(3) lattice gauge theory with two dynamical quarks of fixed equal
+  positive renormalized mass. Prove that every finite-energy asymptotic
+  particle transforms trivially under global colour. For pion and nucleon
+  two-point functions C(t) at zero momentum prove −log |C(t)|/t tends to
+  a positive mass and give certified bounds on their mass ratio.
 
 qed
-  Determine the ultraviolet completion of QED.
+  Test an ultraviolet completion of one-flavour QED. At fixed reference
+  distance r > 0 and charged mass threshold m > 0, take noncompact lattice
+  U(1) gauge fields and a Wilson fermion. Can bare parameters be chosen as
+  the spacing tends to zero and volume to infinity so gauge-invariant
+  correlators converge to a reflection-positive continuum theory and
+  4πr² times the magnitude of the static force tends to a nonzero limit?
+  Construct such a sequence or rule out all such sequences.
 
 dark-sector
-  Identify the source of dark matter and predict its abundance, gravitational
-  effects and interactions with ordinary matter.
+  Test a real scalar S as dark matter with symmetry S ↦ −S and interaction
+  λ S² |H|² with the Higgs field H. Fix the expansion history, initial
+  thermal state, allowed parameter ranges and observational bounds first.
+  Prove or refute existence of one mass and coupling in those ranges for
+  which the Boltzmann evolution gives a relic density in the allowed
+  interval, the linear matter power lies in the given bands at every
+  sampled scale and the nucleon scattering cross section obeys its limit.
 
 dark-sector
-  Explain the observed baryon asymmetry through the particle dynamics and
-  expansion history of the universe.
+  For two heavy Majorana neutrinos with specified masses and complex
+  couplings, derive the decay and inverse-decay rates in an expanding
+  radiation bath. Start in thermal equilibrium with zero baryon asymmetry.
+  Include washout and conversion of lepton number to baryon number. Prove
+  or refute that a parameter choice in independently fixed ranges gives a
+  limiting net baryon number per photon in the supplied positive interval.
 
 vacuum-energy
-  Explain the small positive cosmological constant, including the gravitational
-  effect of vacuum energy.
+  Fix a positive observational interval for the cosmological constant.
+  Construct a generally covariant matter and gravity model for which the
+  late-time expansion rate H has a cutoff-independent limit with 3H² in
+  that interval. Prove that shifting the matter Lagrangian by any constant
+  leaves this limit unchanged with all gravitational parameters fixed,
+  while a localized positive mass still produces a nonzero gravitational
+  response.
 
 QUANTUM GRAVITY
 
 planck-scale-physics
-  Find the microscopic dynamics at the Planck scale, recover the low-energy
-  theory and quantify its corrections.
+  Give a microscopic Hamiltonian with unitary dynamics at the Planck scale
+  and identify its low-energy graviton modes. In units c = 1 set q = Gℏ|k|².
+  Derive α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 from the dynamics and prove
+  |ω(k)²/|k|² − 1 − αq| ≤ Cq² for every 0 < q ≤ q₀ with the same
+  constants for all regulator values.
 
 causal-order
-  Describe superposed causal orders and recover S2 in the classical spacetime
-  limit.
+  Model superposed causal orders by a control qubit selecting VU or UV on
+  a finite target. With control |+⟩ and U = X, V = Z, give a measurement
+  distinguishing coherent control from the equal incoherent mixture.
+  After dephasing the control, prove for arbitrary local instruments that
+  in each branch the earlier outcome probabilities are independent of
+  the later instrument. For spacelike separated tensor factors prove both
+  directions of S2 no signalling.
 
 information-paradox
-  Show how an evaporating black hole can return a pure state without an AdS
-  boundary. Reconcile the correlations with a nearly thermal spectrum.
+  Model an evaporating black hole without an AdS boundary by successive
+  isometries emitting one packet at a time. For each input dimension d ≥ 2,
+  construct a sequence with a one-dimensional final interior and an
+  isometry from the input to the radiation. For every pure input prove
+  the final radiation entropy is zero while, for each fixed k, every
+  k-packet marginal approaches the product of the assigned Hawking Gibbs
+  states in trace norm, uniformly over inputs as the packet count grows.
 
 our-universe
-  Derive the initial conditions and evolution of the early universe and explain
-  the entropy arrow.
+  For expanding cosmologies indexed by system size N, specify dynamics,
+  a finite partition of phase space and a probability law for initial
+  conditions derived from a boundary rule. Set S(t) to the log of the
+  phase volume of the occupied cell at time t. Without conditioning on
+  low initial entropy, derive c > 0 and times tₙ > 0 for which the
+  probability of S(tₙ) − S(0) ≥ cN tends to one as N tends to infinity.

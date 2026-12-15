@@ -37,14 +37,14 @@
     ['Quantum theory', 1.5, 5, 2.45, ['A1', 'A5', 'given-registers', 'quantum-model', 'quantum-theory']],
     ['Space and time', 14.5, 3, 2.55, ['S1', 'S4', 'mass-shell']],
     ['Gravity and horizons', 13, 5, 3.35, ['top-speed', 'curvature', 'jacobson']],
-    ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'dirac', 'all-particles']],
+    ['Particles', 5.5, 8, 1.65, ['spinor-frames', 'particle', 'half-steps', 'frame-independence', 'all-particles']],
     ['Quantum fields', 7.5, 9, 2.25, ['exchange', 'given-field', 'spin-statistics', 'wave-equation', 'range']],
     ['Entropy', 10.5, 9, 1.6, ['obeys-axioms', 'purification', 'boson-mode', 'equal-record']],
     ['Anti-de Sitter space', 15.5, 8, 2.95, ['ads', 'given-rt', 'given-ads-gravity', 'boundary-stress', 'holographic-theory']],
     ['Forces', 1, 13, 1.6, ['soft-factor', 'given-cast', 'maxwell', 'einstein', 'formula']],
     ['Electrodynamics', 4.5, 17, 2.35, ['maxwell', 'gauge-principle', 'g-two', 'alpha', 'electron-shells']],
     ['Black holes', 11, 16, 2.4, ['einstein', 'smallest-length', 'given-entropy-flow', 'given-crossing', 'H']],
-    ['Open problems', 5, 21, 3.5, ['measurement', 'holographic-theory', 'our-universe', 'theory-of-everything']]
+    ['Research topics', 5, 21, 3.5, ['measurement', 'holographic-theory', 'our-universe', 'theory-of-everything']]
   ];
   function headings(P) {
     return sections.map(([name, col, r, room, ids]) => {

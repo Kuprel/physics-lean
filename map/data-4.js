@@ -15,11 +15,17 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       src: ["born1926", "zee2010#Chapter I.3", "peskin1995#Chapter 2"],
       x: R`Coupled oscillators on a finite lattice have independent normal modes. On polynomial Fock space Lean proves the canonical commutators, the double-commutator wave equation and the energy levels. Each mode contributes an integer number of quanta and a zero-point energy.`,
       eq: R`\ddot\phi=\nabla^{2}\phi-m^{2}\phi,\qquad H=\sum_k\omega_k\big(a_k^{\dagger}a_k+\tfrac12\big)`,
-      g: R`The stiffness matrix is positive definite. On the ring this rules out the massless zero mode. The fine-grid limit concerns the frequency relation. A separate time-evolution theorem uses a norm-continuous unitary group in a complete normed algebra. Applying it to the unbounded Fock operators needs a domain argument.`,
-      lean: ['Links:heisenberg_rule_from_schrodinger', 'Links:field_wave_equation_holds_in_time', 'Links:field_wave_iff_moving_particle', 'QuantumField:rate_position', 'QuantumField:rate_momentum', 'QuantumField:lattice_klein_gordon', 'QuantumField:klein_gordon_on_a_ring', 'QuantumField:mode_commutator', 'QuantumField:hamiltonian_eq_modes', 'QuantumField:normal_modes_exist', 'QuantumField:lattice_fock_model', 'QuantumField:lattice_fock_modes', 'QuantumField:ring_fock_levels', 'QuantumField:ring_mode_frequencies', 'QuantumField:ring_field_spectrum', 'QuantumField:ringFreqSq_eq_dispersion', 'QuantumField:two_site_spectrum', 'QuantumField:fock_levels', 'QuantumField:fock_energy_floor', 'QuantumField:fock_vacuum_unique', 'QuantumField:finitely_many_levels_below', 'QuantumField:lattice_dispersion', 'QuantumField:continuum_limit', 'QuantumField:continuum_error', 'QuantumField:klein_gordon_plane_wave', 'QuantumField:moving_body_solves_klein_gordon', 'QuantumField:mass_shell_wave'],
+      g: R`The stiffness matrix is positive definite. On the ring this rules out the massless zero mode. The fine-grid limit concerns the frequency relation. A separate time-evolution theorem uses a norm-continuous unitary group in a complete normed algebra. The diagonal energy operator on square-summable sequences is self-adjoint on its maximal domain. Connecting it to the polynomial Fock operators and their time evolution still needs a domain argument.`,
+      lean: ['Links:heisenberg_rule_from_schrodinger', 'Links:field_wave_equation_holds_in_time', 'Links:field_wave_iff_moving_particle', 'QuantumField:rate_position', 'QuantumField:rate_momentum', 'QuantumField:lattice_klein_gordon', 'QuantumField:klein_gordon_on_a_ring', 'QuantumField:mode_commutator', 'QuantumField:hamiltonian_eq_modes', 'QuantumField:normal_modes_exist', 'QuantumField:lattice_fock_model', 'QuantumField:lattice_fock_modes', 'QuantumField:ring_fock_levels', 'QuantumField:ring_mode_frequencies', 'QuantumField:ring_field_spectrum', 'QuantumField:ringFreqSq_eq_dispersion', 'QuantumField:two_site_spectrum', 'QuantumField:fock_levels', 'DiagonalEnergy:self_adjoint', 'QuantumField:fock_energy_floor', 'QuantumField:fock_vacuum_unique', 'QuantumField:finitely_many_levels_below', 'QuantumField:lattice_dispersion', 'QuantumField:continuum_momentum', 'QuantumField:klein_gordon_plane_wave', 'QuantumField:moving_body_solves_klein_gordon', 'QuantumField:mass_shell_wave'],
       d: ['fock', 'schrodinger', 'particle'] },
+    { id: 'lattice-dispersion', k: 'pr', c: 8.5, r: 14, l: 'The frequency|as the grid shrinks', n: 'Grid limit', t: 'The lattice frequency approaches the continuum value with a controlled error', s: 'Step 8',
+      x: R`For a wave of fixed wave number \(k\), the lattice replaces \(k\) by \(2\sin(ka/2)/a\). As the spacing \(a\) shrinks, the squared frequency approaches \(m^2+k^2\) from below. The error is at most quadratic in the spacing.`,
+      eq: R`0\le m^2+k^2-\omega_a^2\le k^4a^2/12`,
+      g: R`The estimate concerns the mode frequency. Constructing a continuum field as an operator on test functions requires a further limit.`,
+      lean: ['QuantumField:continuum_error', 'QuantumField:continuum_limit', 'QuantumField:continuum_frequency', 'QuantumField:lattice_laplacian_limit'],
+      d: ['free-field'] },
 
-    { id: 'wave-equation', k: 'pr', c: 6, r: 14, l: 'A slow particle:|Schrödinger’s|wave equation', n: 'Slow particle', t: 'A slow particle obeys Schrödinger’s wave equation', s: 'Step 8',
+    { id: 'wave-equation', k: 'pr', c: 8.5, r: 15, l: 'A slow particle:|Schrödinger’s|wave equation', n: 'Slow particle', t: 'A slow particle obeys Schrödinger’s wave equation', s: 'Step 8',
       src: ["schrodinger1926", "zee2010#Chapter III.5"],
       x: R`A free particle of momentum \(p\) has energy \(\sqrt{m^2+|p|^2}\). Remove the steady rotation due to the rest energy \(m\). The remaining frequency differs from \(|p|^2/(2m)\) by at most \(|p|^4/(8m^3)\). Lean takes all three spatial derivatives and proves that a plane wave obeys the equation below exactly when its frequency is \(|p|^2/(2m)\). The same equation holds for a continuous superposition of these waves. For waves with the exact relativistic frequency, after removing the rest phase, the error in the equation is bounded by the integral of the single-wave errors weighted by the absolute amplitude.`,
       eq: R`i\,\partial_t\psi=-\frac{1}{2m}\,\nabla^{2}\psi,\qquad H(p)=\frac{|p|^2}{2m}`,
@@ -27,7 +33,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['Links:wave_equation_fixes_free_hamiltonian', 'QuantumField:remove_rest_phase', 'QuantumField:slow_limit', 'QuantumField:kinetic_limit', 'QuantumField:schrodinger_plane_wave', 'QuantumField:slow_quantum_obeys_schrodinger', 'QuantumField:schrodingerResidual_const_mul', 'QuantumField:schrodingerResidual_sum', 'QuantumField:slow_packet_obeys_schrodinger', 'Connections:slow_limit_from_field', 'Schrodinger3:plane_on_shell', 'Schrodinger3:plane_free', 'Schrodinger3:dispersion', 'Schrodinger3:remove_rest', 'Schrodinger3:slow_plane', 'WavePackets:operator', 'WavePackets:free_equation', 'WavePackets:continuous_packet', 'WavePackets:relativistic', 'WavePackets:finite_packet'],
       d: ['free-field', 'schrodinger'] },
 
-    { id: 'exchange-force', k: 'pr', c: 7, r: 14, l: 'Static sources|in a free field', n: 'Force carriers', t: 'The interaction energy of static sources in a free field', s: 'Step 9',
+    { id: 'exchange-force', k: 'pr', c: 7.5, r: 15, l: 'Static sources|in a free field', n: 'Force carriers', t: 'The interaction energy of static sources in a free field', s: 'Step 9',
       src: ["yukawa1935", "zee2010#Chapter I.4"],
       x: R`Hold sources fixed in a free field. Lean proves that the energy with the sources is the energy of a field shifted to a new resting place, plus a fixed number, as in the equation below. On polynomials centered at this displaced equilibrium the levels are each level of the free field, moved down by the same amount \(\tfrac12 J^{T}K^{-1}J\), which is never negative. The part of that amount that needs both sources is their potential energy. On a ring of points Lean finds it exactly. For like sources it is negative, and it rises as the sources move apart, up to half way around the ring. So pulling like sources apart costs energy: the field pulls them together, and the field carries the force.`,
       eq: R`E=E_{0}-\tfrac12\,J^{T}K^{-1}J`,
@@ -82,11 +88,12 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['ElectronShells:projections', 'ElectronShells:independent', 'ElectronShells:dimension', 'ElectronShells:per_orbital', 'ElectronShells:orbital_capacity', 'ElectronShells:attainable', 'ElectronShells:shell_capacity', 'ElectronShells:capacity_from_spin', 'ElectronShells:first_shells'],
       d: ['hydrogen', 'half-steps', 'exclusion', 'spin-statistics'] },
 
-    { id: 'g-two', k: 'ci', c: 1.5, r: 17, l: 'The electron’s|magnet: g = 2', n: 'g = 2', t: 'The electron’s magnet: g = 2', s: 'Step 9',
+    { id: 'g-two', k: 'pr', c: 1.5, r: 17, l: 'The electron’s|magnet: g = 2', n: 'g = 2', t: 'The electron’s magnet: g = 2', s: 'Step 9',
       src: ["dirac1928", "schwinger1948", "foley1948"],
-      x: R`Squaring Dirac's equation in a uniform magnetic field \(B\) along \(z\), in the symmetric gauge, shows the spin counted twice next to motion in a circle, so \(g=2\) (Dirac 1928). Experiment finds 2.0023, and the excess comes from loops (Schwinger 1948). Lean checks the first step: the square of the coupled Dirac operator is the wave operator plus the field strength, which enters multiplied by products of two gamma matrices, the spin generators. Reading off \(g=2\) in a uniform field, and the loop correction, are not yet checked.`,
+      x: R`In a uniform magnetic field, the square of the minimally coupled Dirac operator contains the orbital angular momentum and twice the spin. This relative factor gives \(g=2\). Lean derives both terms in the symmetric gauge and retains the term quadratic in the field. The radiative correction to the magnetic moment is a separate calculation.`,
       eq: R`(\gamma\cdot D)^{2}=\partial^{2}+eB\,(L_z+2S_z)-\tfrac14\,e^{2}B^{2}\,(x^{2}+y^{2})`,
-      lean: ['QEDMagnetic:dirac_square'],
+      g: R`The partial derivatives commute, and the field and charge are constant. The proof uses the coupled Dirac equation in an external field.`,
+      lean: ['DiracMoment:g_two', 'DiracMoment:equation', 'DiracMoment:orbital_term', 'DiracMoment:clifford_spin', 'QEDMagnetic:dirac_square'],
       d: ['dirac', 'gauge-principle'] },
 
     { id: 'alpha', k: 'pr', c: 1.5, r: 19, l: 'QED’s strength|is a pure|number', n: 'QED strength', t: 'The strength of QED is a pure number', s: 'Step 10',
@@ -337,6 +344,11 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'g-two', name: 'g_two', say: 'In a uniform magnetic field, the coefficient of spin is twice the orbital coefficient.' },
+  { id: 'positive-energy-families', name: 'continuous_spin', say: 'The continuous-spin family also satisfies the positive-energy particle conditions.' },
+  { id: 'matrix-reconstruction', name: 'all_levels', say: 'One concrete family realizes the reconstruction at every positive finite size.' },
+  { id: 'measured-uncertainty', name: 'measured', say: 'The position and momentum distributions obey the uncertainty bound.' },
+  { id: 'noisy-chsh', name: 'violation', say: 'For the chosen settings, a noisy singlet violates the CHSH bound precisely above visibility 1/√2.' },
   { id: 'half-helicity', name: 'probability', say: 'Every helicity preserves total probability over the future light cone, excluding the zero momentum.' },
   { id: 'particle', name: 'rest_multiplet', say: 'At each positive mass, spin n/2 has exactly n+1 states forming a single irreducible space at rest.' },
   { id: 'spinor-frames', name: 'covering', say: 'Each proper, future-preserving spacetime motion has two continuous local lifts, including translations.' },

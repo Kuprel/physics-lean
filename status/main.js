@@ -11,8 +11,9 @@
     const latest = status.history?.at(-1);
     if (latest?.todoProofs != null && latest.todoBonus != null) {
       document.querySelector('.top .deck').append(K.el('br'), 'The TODO lists ',
-        K.el('strong', { text: K.plural(latest.todoProofs, 'proof task', 'proof tasks') }), ' and ',
-        K.el('strong', { text: K.plural(latest.todoBonus, 'bonus question', 'bonus questions') }), '.');
+        K.el('a', { href: '../#proofs', text: K.plural(latest.todoProofs, 'proof task', 'proof tasks') }), ' and ',
+        K.el('a', { href: '../#research', text: K.plural(latest.todoBonus, 'research question', 'research questions') }),
+        '. Browse ', K.el('a', { href: '../#theorems', text: 'the Lean theorem index' }), '.');
     }
     const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
       layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });

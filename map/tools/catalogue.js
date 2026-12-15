@@ -1,0 +1,86 @@
+const { createHash } = require('node:crypto');
+const labels = require('./questions');
+
+// A MapID can have several questions. Match on content so moving a question
+// within TODO never swaps its link with another one under the same result.
+function questionLabel({ parent, text, line }) {
+  const matches = labels.filter(([box, phrase]) =>
+    parent === box && text.toLowerCase().includes(phrase.toLowerCase()));
+  if (matches.length > 1) throw Error('Ambiguous research labels at TODO line ' + line);
+  if (matches.length) {
+    const [, , id, title] = matches[0];
+    return { id, title };
+  }
+  // A plain TODO entry works on its own, even without a custom title.
+  const key = createHash('sha256').update(text).digest('hex').slice(0, 10);
+  return { id: 'rq-' + parent + '-' + key, title: text.split(/(?<=[.?!])\s/, 1)[0] };
+}
+
+/* The current TODO is the source of both queues. The MapID relates a task to
+   a result, without introducing a proof dependency or changing its status. */
+function readTasks(text, nodes) {
+  const known = new Set(nodes.map(n => n.id)), ids = new Set();
+  const lines = text.split(/\r?\n/), tasks = [];
+  let group, research = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line || line === 'Only after all the established results above are proved.') continue;
+    if (line === 'BONUS RESEARCH QUESTIONS') { research = true; group = null; continue; }
+    if (/^[A-Z][A-Z, -]+$/.test(line) && !known.has(line) && !/^  /.test(lines[i + 1])) {
+      group = (line[0] + line.slice(1).toLowerCase()).replace('Anti-de sitter', 'Anti-de Sitter');
+      continue;
+    }
+    if (!known.has(line) || !group) throw Error('TODO line ' + (i + 1) + ' needs a known MapID and a group');
+    const task = { parent: line, group, line: i + 1 };
+    const body = [];
+    while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
+    task.text = body.join(' ');
+    if (!task.text) throw Error('Empty task at TODO line ' + task.line);
+    if (research) {
+      Object.assign(task, questionLabel(task));
+      if (ids.has(task.id) || known.has(task.id)) throw Error('Duplicate research ID ' + task.id);
+      ids.add(task.id);
+    }
+    tasks.push(task);
+  }
+  if (!research) throw Error('Missing research section in TODO');
+  return tasks;
+}
+
+// Multi-source breadth-first search. Keep every box tied for shortest
+// distance, including boxes that name the same declaration directly.
+function theoremIndex(nodes, decls) {
+  const reached = new Map(), queue = [];
+  function visit(name, steps, ids) {
+    if (!reached.has(name)) {
+      reached.set(name, { steps, boxes: new Set() });
+      queue.push(name);
+    }
+    const entry = reached.get(name);
+    if (entry.steps === steps) for (const id of ids) entry.boxes.add(id);
+  }
+  for (const n of nodes) for (const ref of n.lean || []) visit(ref, 0, [n.id]);
+  for (const name of queue) {
+    const { steps, boxes } = reached.get(name), d = decls[name];
+    for (const dep of [...d.uses, ...d.stmt]) visit(dep, steps + 1, boxes);
+  }
+  const rows = [];
+  for (const [ref, d] of Object.entries(decls)) {
+    if (d.kind !== 'theorem' && d.kind !== 'lemma') continue;
+    const hit = reached.get(ref);
+    rows.push([ref, d.line, hit ? hit.steps : -1, hit ? [...hit.boxes] : []]);
+  }
+  return rows;
+}
+
+function checkBranches(branches, nodes) {
+  const left = new Set(nodes.filter(n => !['ax', 'setting'].includes(n.k)).map(n => n.id));
+  for (const b of branches) {
+    for (const id of [...Object.keys(b.landmarks), ...b.more]) {
+      if (!left.delete(id)) throw Error('Unknown or repeated branch member ' + id);
+    }
+  }
+  if (left.size) throw Error('Missing from the overview branches: ' + [...left].join(', '));
+}
+
+module.exports = { readTasks, theoremIndex, checkBranches };

@@ -139,9 +139,6 @@ h1{font:700 1.2rem/1.1 var(--font-display);letter-spacing:0;white-space:nowrap}
   .chip b{font-size:.8rem}
 }
 @container keys (width < 22rem){ .akey{display:none} }
-.seg{flex:none;display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface)}
-.seg button{border:0;background:none;padding:.28rem .7rem;font-size:.84rem;font-weight:650;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .cmode{flex:none;display:inline-flex;align-items:center;gap:.35rem;font-size:.84rem;font-weight:600;color:var(--muted)}
 .cmode select{field-sizing:content;height:2rem;padding:0 .4rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:650 .84rem/1 var(--font-display);cursor:pointer}
 .cmode select:hover{border-color:var(--muted)}
@@ -411,7 +408,7 @@ body.listing .cmode,body.listing .ckey{display:none}
   h1{font-size:1.1rem}
   .deck{display:none}
   .toplinks{margin-left:auto}
-  /* Two rows: the legend with Map and List, then the color mode, its key and the search. The ::after
+  /* Two rows: the legend, then the color mode, its key and the search. The ::after
      is the line break; it is a row of no height, so each half of the row gap is spent twice. */
   .bar{flex-wrap:wrap;row-gap:.2rem;padding-top:.4rem;padding-bottom:.4rem}
   .bar::after{content:"";order:1;flex-basis:100%;height:0}
@@ -429,12 +426,10 @@ body.listing .cmode,body.listing .ckey{display:none}
 }
 /* On a phone the word Color gives its room to the key; it stays in the accessibility tree. */
 @media (max-width:600px){
-  .seg button{padding-left:.6rem;padding-right:.6rem}
   .bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 /* Give all six status filters the first row on narrow phones. */
 @media (max-width:440px) and (orientation:portrait){
-  .seg{order:2}
   .bar:has(.ckey:not([hidden])) .ckey{order:3;flex-basis:100%}
 }
 /* A phone on its side: one row of controls and the panel beside the map, so the map keeps its height. */
@@ -461,7 +456,7 @@ body.listing .cmode,body.listing .ckey{display:none}
 }
 /* Fingers: every control in the bar is at least 40px tall. */
 @media (pointer:coarse){
-  .chip,.seg button,.cmode select,.find,.akey,.search input{min-height:2.5rem}
+  .chip,.cmode select,.find,.akey,.search input{min-height:2.5rem}
   .find,.akey{width:2.5rem}
 }
 @container (max-width:560px){

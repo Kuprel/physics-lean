@@ -7,6 +7,10 @@ const ctx = { window: {} }; ctx.globalThis = ctx; vm.createContext(ctx);
 for (const f of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx);
 const Layout = require(path.join(dir, 'layout.js'));
 const nodes = ctx.window.MAP_NODES;
+const { readTasks, checkBranches } = require('./catalogue');
+vm.runInContext(fs.readFileSync(path.join(dir, 'branches.js'), 'utf8'), ctx);
+checkBranches(ctx.window.MAP_BRANCHES, nodes);
+readTasks(fs.readFileSync(path.join(dir, '..', 'TODO'), 'utf8'), nodes);
 const {sources, declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const crypto = require('crypto');
 if (!sources || !decls || !Object.entries(sources).every(([file, sha]) => {
@@ -35,6 +39,9 @@ for (const n of nodes) for (const dep of n.d || []) {
   if (!byId[dep.replace(/~$/, '')]) bad('unknown dependency ' + dep + ' of ' + n.id);
 }
 if (problems) process.exit(1);
+for (const n of nodes) for (const id of n.related || []) {
+  if (!byId[id] || n.id === id) bad('invalid related result ' + id + ' on ' + n.id);
+}
 const L = Layout.compute(nodes);
 for (const e of L.edges) {
   if (!byId[e.from]) { bad('unknown dependency ' + e.from + ' of ' + e.to); continue; }
