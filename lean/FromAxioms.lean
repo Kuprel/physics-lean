@@ -167,6 +167,9 @@ import FromAxioms.HeatEquation
 import FromAxioms.FieldLinks
 import FromAxioms.PhysicalLinks
 import FromAxioms.PhysicalInputs
+import FromAxioms.TreeResponse
+import FromAxioms.DiracModes
+import FromAxioms.ComptonResponse
 import FromAxioms.GravitySign
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
@@ -445,6 +448,7 @@ Each file follows one step of the page.
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
+| 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 8, 9 | `QED` | Dirac spinors, the Clifford relations, changes of frame |
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
