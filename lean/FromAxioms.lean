@@ -120,6 +120,10 @@ import FromAxioms.QuantumField
 import FromAxioms.DiagonalEnergy
 import FromAxioms.FockMotion
 import FromAxioms.CompletedFock
+import FromAxioms.ExchangeSpace
+import FromAxioms.ParticleWords
+import FromAxioms.FockLayers
+import FromAxioms.FockOccupation
 import FromAxioms.LatticeEvolution
 import FromAxioms.OneParticle
 import FromAxioms.ParticleWaves
@@ -504,6 +508,7 @@ Each file follows one step of the page.
 | 8 | `QuantumField` | a free field on a lattice: modes, quanta, exact levels, slow limit |
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
+| 8 | `ExchangeSpace`, `ParticleWords`, `FockLayers`, `FockOccupation` | symmetric and alternating word spaces, vacuum, one-particle sector and complete normalized occupation bases |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |

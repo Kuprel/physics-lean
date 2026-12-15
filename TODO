@@ -103,11 +103,6 @@ given-capture
 PARTICLES AND FREE FIELDS
 
 fock
-  Construct symmetric and antisymmetric Fock spaces over a separable
-  one-particle Hilbert space. Identify the finite-mode occupation basis with
-  the normalized polynomial and exterior-algebra states.
-
-fock
   On the finite-particle domain prove the creation and annihilation adjoint
   relations and the particle-number norm estimates. Show why fermionic
   creation is bounded and bosonic creation on a nonzero mode is unbounded.
