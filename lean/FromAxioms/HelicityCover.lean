@@ -8,8 +8,9 @@ the other lift of the identity. A turn through 4π closes. Classify the
 finite-dimensional irreducible isometric actions continuous on turns by
 reducing to the ordinary little group with twice the angle.
 
-This constructs the cover at fixed lightlike momentum. Extending it to
-the full spacetime group is a separate problem.
+`SpinLittle.lightEquiv` identifies this group with the stabilizer on the
+spacetime double cover. `SpinWave.lightParticle` extends the helicity
+characters to wavefunctions on the full positive light cone.
 -/
 
 namespace FromAxioms.HelicityCover

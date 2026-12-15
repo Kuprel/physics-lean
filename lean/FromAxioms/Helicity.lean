@@ -71,21 +71,19 @@ rules describe.
   `2 s + 1` independent states of the ladder. For spin 2 that is five, so at least five
   dimensions.
 
-## What is not proved here
+## Further results and limits
 
-* `helicity_pair_invariant` and `finrank_eq_two` take as a named assumption that the shifts
-  act as nothing. For one state this is proved for the group (`character_kills_shifts`). For
-  many states it is proved only for the generators (`Spin.translations_act_trivially`).
-* Half-whole helicities, such as those of a neutrino, need the group of complex 2×2 matrices
-  of determinant one in place of the changes of frame. That group is not set up here.
-* As in `Wigner.lean`, the wave functions are plain functions on the massless momenta. The
-  integral over them, which makes the action unitary, is not built.
-* That every massless particle arises in this way is the second half of Wigner's theorem.
-* `character_eq_helicity` assumes differentiability in the angle, where Wigner assumes only
-  continuity. A helicity state in a general representation is assumed, not derived.
-* For spin 2 with mass, exactly five states for an indivisible particle is not proved: that
-  needs the span of the ladder to be closed under raising.
-* That the shift terms of `graviton_shift` drop out of every chance is not proved here.
+* `FiniteHelicity` proves that shifts act trivially on finite polarization
+  spaces for isometric actions continuous on turns. It derives the helicity
+  character and its differentiability.
+* `SpinLittle` identifies the light-ray stabilizer inside SL(2,ℂ) with the
+  group in `HelicityCover`. `SpinWave` constructs its action on wavefunctions
+  including translations. `LightMeasure` proves preservation of total probability.
+* `SpinParticle.rest_multiplet` constructs an irreducible spin space of
+  dimension `2s+1` for each spin, including five states for spin 2.
+* Irreducibility and exhaustion for full spacetime representations are still
+  part of the cited classification. Cancellation of the shift terms in
+  `graviton_shift` from all probabilities also needs a physical argument.
 -/
 
 namespace FromAxioms.Helicity

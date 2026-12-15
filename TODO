@@ -2,11 +2,10 @@ PHYSICS TO PROVE
 
 RELATIVITY AND PARTICLES
 
-particle
-  Construct the double cover of the proper orthochronous Poincaré group and
-  identify its massive and massless little groups. Extend the massive
-  construction to half-integer spin and induce the helicity actions on
-  wavefunctions over the future light cone.
+all-particles
+  Construct the unitary particle representations on square-integrable
+  wavefunctions. Choose measurable frames on each momentum shell, pass to
+  equality almost everywhere and prove strong continuity.
 
 all-particles
   Complete Wigner's classification of the positive-energy particle

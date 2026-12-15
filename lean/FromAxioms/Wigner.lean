@@ -69,7 +69,7 @@ Wigner's theorem has a second half. It says that every particle arises in this w
 the families do not break into smaller ones. That half needs the theory of unitary
 representations on spaces with infinitely many dimensions. It is cited, not proved here.
 
-Four more limits.
+Scope and continuations.
 
 * The wave functions here are plain functions on the mass shell. The total probability is
   the integral `∫ |ψ(p)|² d³p / E` (`massiveParticle_total_probability`). The older sum
@@ -78,19 +78,15 @@ Four more limits.
   wave functions that are nonzero at countably many momenta.
 * The representation `U` is built and shown to exist. That it is the only representation
   with these properties is not shown.
-* The representation of the rotations is an honest one, which covers whole-number spin. For
-  half-number spin the same recipe is run with the group of 2×2 complex matrices of
-  determinant one in place of the changes of frame. Part 1 covers that case as it stands,
-  but the action of that group on the mass shell was not set up.
-* The group used here keeps the direction of time but still contains the mirror images of
-  space. So the left-over piece is shown to be a rotation or a reflection. That it is a
-  rotation when the change of frame has determinant one is shown for the little group
-  (`little_group_proper_iff`) but not for the Wigner rotation itself, because the
-  determinant of the standard boost was not computed.
-* Without mass, this file shows only that the listed changes of frame leave the light ray
-  alone. That there are no others, apart from mirror images, is proved in `Helicity.lean`
-  (`Helicity.light_ray_little_group`), which imports this file. The particle without mass
-  is built there too (`Helicity.masslessParticle`).
+* The ordinary group here includes spatial reflections. `SpinAccess.det_boost`
+  and `SpinAccess.orientation` show that the standard boost has determinant one
+  and the Wigner rotation has the orientation of the given frame change.
+* `SpinOrbit` implements the action of SL(2,ℂ) on both shells. `SpinPoincare`
+  includes translations, and `SpinParticle` constructs the wavefunctions for
+  all integer and half-integer spins on the proper double cover.
+* `Helicity.light_ray_little_group` identifies the full ordinary stabilizer.
+  `SpinLittle` identifies its proper spinor counterpart. `LightMeasure` proves
+  invariance and integrability of the probability density on the future light cone.
 -/
 
 namespace FromAxioms.Wigner
@@ -1102,8 +1098,8 @@ theorem shellFlow_eq (hm : 0 < m) (Λ : timeKeeping) :
 /-- One component of the momentum, as a linear map. -/
 abbrev proj3 (i : Fin 3) : (Fin 3 → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
 
-/-- The energy, as a function of the momentum, has a derivative. -/
-theorem hasFDerivAt_energyOf (hm : 0 < m) (v : Fin 3 → ℝ) :
+/-- Away from zero energy the derivative also works at mass zero. -/
+theorem energy_gradient (v : Fin 3 → ℝ) (hE : 0 < energyOf m v) :
     ∃ E' : (Fin 3 → ℝ) →L[ℝ] ℝ, HasFDerivAt (energyOf m) E' v ∧
       ∀ k, E' (Pi.single k 1) = v k / energyOf m v := by
   have hs : HasFDerivAt (fun w : Fin 3 → ℝ => m ^ 2 + (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2))
@@ -1113,12 +1109,18 @@ theorem hasFDerivAt_energyOf (hm : 0 < m) (v : Fin 3 → ℝ) :
       have := (hasFDerivAt_apply (𝕜 := ℝ) (F' := fun _ : Fin 3 => ℝ) i v).pow 2
       simpa [pow_one, mul_comm] using this
     exact (((h 0).add (h 1)).add (h 2)).const_add _
-  have hne : m ^ 2 + (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) ≠ 0 := by positivity
+  have hne : m ^ 2 + (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) ≠ 0 :=
+    (Real.sqrt_pos.mp hE).ne'
   refine ⟨_, hs.sqrt hne, ?_⟩
   intro k
-  have hE := energyOf_pos hm v
   unfold energyOf at hE ⊢
   fin_cases k <;> simp <;> field_simp
+
+/-- The energy, as a function of the momentum, has a derivative. -/
+theorem hasFDerivAt_energyOf (hm : 0 < m) (v : Fin 3 → ℝ) :
+    ∃ E' : (Fin 3 → ℝ) →L[ℝ] ℝ, HasFDerivAt (energyOf m) E' v ∧
+      ∀ k, E' (Pi.single k 1) = v k / energyOf m v :=
+  energy_gradient v (energyOf_pos hm v)
 
 /-! ### The Jacobian of a change of frame on the mass shell -/
 
@@ -1168,18 +1170,22 @@ theorem energyOf_shellFlow (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
   simp [shellPoint, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three]
   ring
 
-/-- **The Jacobian of a change of frame on the mass shell.** Label the shell by the momentum
-`v`. The change of frame `Λ` moves `v` to `shellFlow Λ v`. This map has a derivative, and the
-size of its Jacobian determinant is the ratio of the energies after and before. -/
-theorem shellFlow_jacobian (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
-    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (shellFlow hm Λ) L v ∧
-      |L.det| = energyOf m (shellFlow hm Λ v) / energyOf m v := by
-  obtain ⟨E', hE, hE'⟩ := hasFDerivAt_energyOf hm v
+/-- The spatial Jacobian at a positive-energy point, for either kind of shell.
+Only the time component and its positivity are needed at the chosen point. -/
+theorem momentum_jacobian (Λ : timeKeeping) (F : (Fin 3 → ℝ) → Fin 3 → ℝ) (v : Fin 3 → ℝ)
+    (hv : 0 < energyOf m v) (hout : 0 < energyOf m (F v))
+    (space : F = fun w i => toMatrix Λ i.succ 0 * energyOf m w
+      + ∑ k : Fin 3, toMatrix Λ i.succ k.succ * w k)
+    (time : energyOf m (F v) = toMatrix Λ 0 0 * energyOf m v
+      + ∑ k : Fin 3, toMatrix Λ 0 k.succ * v k) :
+    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt F L v ∧
+      |L.det| = energyOf m (F v) / energyOf m v := by
+  obtain ⟨E', hE, hE'⟩ := energy_gradient v hv
   set A := toMatrix Λ
   let L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
     ContinuousLinearMap.pi fun i => A i.succ 0 • E' + ∑ k : Fin 3, A i.succ k.succ • proj3 k
-  have hL : HasFDerivAt (shellFlow hm Λ) L v := by
-    rw [shellFlow_eq]
+  have hL : HasFDerivAt F L v := by
+    rw [space]
     refine hasFDerivAt_pi.2 fun i => ?_
     refine (hE.const_mul (A i.succ 0)).add (HasFDerivAt.fun_sum fun k _ => ?_)
     exact (hasFDerivAt_apply (𝕜 := ℝ) (F' := fun _ : Fin 3 => ℝ) k v).const_mul _
@@ -1189,16 +1195,24 @@ theorem shellFlow_jacobian (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
     ext i k
     simp [L, LinearMap.toMatrix'_apply, hE', Pi.single_apply]
     ring
-  have hdet : L.det = A.det * (energyOf m (shellFlow hm Λ v) / energyOf m v) := by
-    have hpos := energyOf_pos hm v
+  have hdet : L.det = A.det * (energyOf m (F v) / energyOf m v) := by
     rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', hmat, det_space_block_update,
-      (isFrame_toMatrix Λ).adjugate_eq, energyOf_shellFlow]
+      (isFrame_toMatrix Λ).adjugate_eq, time]
     simp only [Matrix.smul_apply, smul_eq_mul, frameInv_zero_zero, frameInv_succ_zero]
     rw [Fin.sum_univ_three, Fin.sum_univ_three]
     field_simp
     ring
   rw [hdet, abs_mul, (isFrame_toMatrix Λ).abs_det, one_mul, abs_of_pos]
-  exact div_pos (energyOf_pos hm _) (energyOf_pos hm v)
+  exact div_pos hout hv
+
+/-- **The Jacobian of a change of frame on the mass shell.** Label the shell by the momentum
+`v`. The change of frame `Λ` moves `v` to `shellFlow Λ v`. This map has a derivative, and the
+size of its Jacobian determinant is the ratio of the energies after and before. -/
+theorem shellFlow_jacobian (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
+    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (shellFlow hm Λ) L v ∧
+      |L.det| = energyOf m (shellFlow hm Λ v) / energyOf m v :=
+  momentum_jacobian Λ _ v (energyOf_pos hm v) (energyOf_pos hm _)
+    (shellFlow_eq hm Λ) (energyOf_shellFlow hm Λ v)
 
 /-! ### The measure `d³p / E` is the same in every frame -/
 
