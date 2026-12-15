@@ -62,14 +62,19 @@ into `lean/FromAxioms`, register it in `FromAxioms.lean` and
   two sources) in `given-two-derivatives`, and derive the gauge condition
   from it (`only_einstein_of_fixes_exchange`). Then check every premise and
   context arrow against the hypotheses of the theorems it feeds.
-- [ ] **Plans to write next,** by reading only, into `lean/drafts/plans/`:
-  the main sequence after the pair step (the chart from the bit of Step 3
-  into the pair model; their Lemma 7 and the reversible group `PU(4)`;
-  many bits and any number of levels); `given-vertex` (tree rules from a
-  named interaction through the Dyson series and Wick's theorem); `einstein`
-  (Lovelock's theorem with `Curvature`, or Deser's self-coupling); and the
-  scope of `given-turns` (whether the uses need the full classification,
-  with `G₂` and `Spin(7)`, or a weaker statement with a short proof).
+- [ ] **Four written plans, each to be corrected before proving.** Each file
+  ends with a skeptic's findings, some major; fix the plan first.
+  - [main-next](lean/drafts/plans/main-next.md): the main sequence after the
+    pair step, in 14 milestones. The bridge from the bit of Step 3 to the pair
+    model, proving Masanes and Müller's Lemma 7 and the reversible group
+    `PU(4)` (with Wigner's theorem proved, not cited), then many bits and any
+    number of levels, ending in `quantum_theory_from_axioms`.
+  - [vertex](lean/drafts/plans/vertex.md): `given-vertex`, tree rules from a
+    named interaction through the Dyson series, in 8 milestones.
+  - [einstein](lean/drafts/plans/einstein.md): Lovelock's theorem in four
+    dimensions, through jets of the metric, in 7 milestones.
+  - [turns](lean/drafts/plans/turns.md): the scope of `given-turns`: which
+    weaker statement the uses need, in 3 milestones.
 
 ### From the state set to the qubit
 
