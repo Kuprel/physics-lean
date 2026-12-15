@@ -153,7 +153,7 @@ AFTER THE MAIN SEQUENCE
   1   Published results by topic
   2   Inputs and draft plans
   3   Audit findings and proof connections
-  4   Long-term goal H, the area bound from the nine axioms
+  4   Known results needed for H, the area bound
   5   Bonus research questions
   6   Verification and handoff
   7   Reading the checklist
@@ -162,7 +162,10 @@ AFTER THE MAIN SEQUENCE
 The essay is in info/index.html. The proof map is index.html. The nine
 starting axioms are A1 through A5 and S1 through S4. H is a conditional
 result, and deriving its physical assumptions from the nine is open.
-Work through the published results and their connections before Bonus.
+Finish the Lean proofs of all known results and their connections in
+sections 1 to 4 before starting Bonus. Keep questions with no known
+solution in section 5. If a solution appears, move the established result
+to the appropriate proof queue with its source and hypotheses.
 
 1   PUBLISHED RESULTS BY TOPIC
 
@@ -239,6 +242,11 @@ OPEN  Fix the stretch from a mass in place of clock-rate reciprocity
   mass m, its Compton frequency mc²/ħ is a law of physics, so by S1 it is
   the same in every frame, and λ = 1. This uses a massive particle, which the
   map reaches only in Step 7; name that dependency on the box.
+OPEN  Derive energy and momentum as Noether charges of the free
+  relativistic particle action. Show that translations in space and
+  time give the four-momentum m times four-velocity, with energy scaled
+  by c². Connect this to the definition in fourMomentum_mass_shell.
+  Record the choice of action and the role of S1.
 OPEN  One theorem for E² = (pc)² + (mc²)² from the readings of S1 and S2.
   Compose Causality.poincare_3d (the stretch fixed by clock-rate
   reciprocity) or CausalFrames.boost_along_apply and the four-momentum
@@ -760,7 +768,26 @@ OPEN  Review the five links argued in words. They concern local flips,
 OPEN  For boxes with several claims, verify the dependencies of each claim.
   One theorem call currently establishes a link between two boxes.
 
-4   DERIVE H FROM THE NINE AXIOMS
+4   KNOWN RESULTS NEEDED FOR H
+
+OPEN  In a finite quantum system build Region.reads W from preparations
+  and one measurement distinguishing all W labels. Use Capacity.capacity_le
+  and Capacity.capacity_attained to identify the largest readable count.
+OPEN  For a uniform message X on W ≥ 2 labels and
+  a decoded label Y with error probability ε, formalize Fano's inequality
+  log W - h(ε) - ε log(W-1) ≤ I(X,Y) in nats. Here h is binary entropy.
+  Recover AreaCapacity.perfect_readout at zero error.
+OPEN  Encode a fair bit into two orthogonal qubit states. Show that the
+  average state equals the maximally mixed reference and its entropy
+  difference is zero, while a measurement recovers log 2 nats.
+  This tests which entropy enters an information bound.
+
+5   BONUS RESEARCH QUESTIONS
+
+Start these only after all the established results above are proved.
+Keep additional physical principles visible as assumptions.
+
+DERIVE H FROM THE NINE AXIOMS
 
 Target. Define which experiments belong to a region with boundary area
 A. From the nine alone, prove that every region in that class has a largest
@@ -775,11 +802,9 @@ OPEN  State A1 to A5 and S1 to S4 for the same mathematical model. Map each
   field of the model to the essay. Identify extra hypotheses in the existing
   proofs, including dimension, regularity and the connection between energy
   and the spacetime metric. Exhibit a model to check consistency.
-OPEN  Build Region.reads W from preparations and one measurement
-  distinguishing all W labels. Use Capacity.capacity_le and
-  Capacity.capacity_attained for finite quantum systems. Explain which
-  joint experiments a single observer can complete under S2. A1 concerns
-  one bit and gives no spatial density of bits.
+OPEN  Determine which joint experiments a single observer can complete
+  under S2. Relate the count from section 4 to accessible regions. A1
+  concerns one bit and gives no spatial density of bits.
 OPEN  Test the original quantifier over every closed surface. Compare a
   spatial ball, the region accessible to an observer and an inward light
   sheet. For the large-ball test below, either construct jointly readable
@@ -821,17 +846,11 @@ OPEN  Join the proof. Prove area_limited_information for every region
 
 READABLE INFORMATION WITH ERRORS
 
-OPEN  Published. For a uniform message X on W ≥ 2 labels and
-  a decoded label Y with error probability ε, formalize Fano's inequality
-  log W - h(ε) - ε log(W-1) ≤ I(X,Y) in nats. Here h is binary entropy.
-  Recover AreaCapacity.perfect_readout at zero error.
-OPEN  Research. Fix an observer, allowed encodings and a light sheet.
+OPEN  Fix an observer, allowed encodings and a light sheet.
   Bound the information the observer can recover by the sheet's entropy
   budget, or give a physical counterexample. Identify the hypothesis that
-  replaces Crossing.through. As a finite test, encode a fair bit into
-  two orthogonal qubit states. The average state equals the maximally
-  mixed reference, so its entropy difference is zero even though a
-  measurement recovers log 2 nats. Compare the
+  replaces Crossing.through. Use the qubit example in section 4.
+  Compare the
   quantum Bousso bound (https://arxiv.org/abs/1404.5635) with the
   communication bound (https://arxiv.org/abs/1611.05821).
 
@@ -850,11 +869,6 @@ OPEN  Close the mission. Derive the upper bound and the applicable
   equality or limit in the same model. Verify the nine starting points on
   the map and check the final Lean theorem for extra physical premises.
   A clean logical axiom audit alone cannot check those premises.
-
-5   BONUS RESEARCH QUESTIONS
-
-These are research questions. Keep any additional physical principles visible
-as assumptions even when all the mathematics downstream has been checked.
 
 FINITE QUANTUM SYSTEMS
 
@@ -1045,12 +1059,6 @@ OPEN  information-paradox. Show how radiation recovers a pure state
   that allow an approximately thermal spectrum.
 OPEN  Give initial conditions and evolution for the early universe.
   Derive the large-scale expansion and explain the entropy arrow.
-OPEN  Energy and momentum as Noether charges. Show that the quantities
-  conserved because the laws are the same at every time and every place (S1)
-  are, for a free body, m times its four-velocity, with energy scaled by
-  c². Then the definition of four-momentum used for E² = (pc)² + (mc²)²
-  is derived, not chosen. Needs a Lagrangian or Hamiltonian framework for a
-  relativistic particle, which the library does not have yet.
 
 6   VERIFICATION AND HANDOFF
 
