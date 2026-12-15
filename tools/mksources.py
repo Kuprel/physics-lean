@@ -173,6 +173,8 @@ ORDER = [
     ('TranslationSpectrum', '7 · TranslationSpectrum', 'FromAxioms/TranslationSpectrum.lean'),
     ('SharpMass', '7 · SharpMass', 'FromAxioms/SharpMass.lean'),
     ('NullOrbit', '7 · NullOrbit', 'FromAxioms/NullOrbit.lean'),
+    ('MomentumProjection', '7 · MomentumProjection', 'FromAxioms/MomentumProjection.lean'),
+    ('Imprimitivity', '7 · Imprimitivity', 'FromAxioms/Imprimitivity.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),

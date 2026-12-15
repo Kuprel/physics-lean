@@ -167,6 +167,8 @@ import FromAxioms.SpectralCharacters
 import FromAxioms.TranslationSpectrum
 import FromAxioms.SharpMass
 import FromAxioms.NullOrbit
+import FromAxioms.MomentumProjection
+import FromAxioms.Imprimitivity
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -351,6 +353,7 @@ Each file follows one step of the page.
 | 7 | `ParticleSpectrum` | positive energy and nontrivial translations for the three constructed families |
 | 7 | `CyclicIsometry`, `SpectralCharacters`, `TranslationSpectrum` | cyclic spectral representation, localization and sharpness of real invariants |
 | 7 | `SharpMass`, `NullOrbit` | one future mass shell and the spectral measure class of every irreducible positive-energy action |
+| 7 | `MomentumProjection`, `Imprimitivity` | orthogonal momentum projections, countable additivity, covariance and irreducibility |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
