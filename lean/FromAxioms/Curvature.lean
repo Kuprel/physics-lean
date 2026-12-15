@@ -38,13 +38,18 @@ condition is put on the metric, so the results hold for space and for spacetime 
 * `contracted_bianchi`: the divergence of the Ricci tensor is half the derivative of the
   scalar curvature.
 * `einstein_tensor_conserved`: Einstein's tensor has zero divergence. `conserved_iff` says
-  that no other combination of the Ricci tensor and the metric has this property.
+  that a number times the Ricci tensor plus a function times the metric has zero divergence
+  exactly when it is a multiple of Einstein's tensor plus a constant times the metric.
 * `cosmological_constant_step` and `einstein_equation_with_cosmological_constant`: the last
   step of Jacobson's argument. If the Ricci tensor plus an unknown function times the metric
   equals a constant times a conserved source, then Einstein's equation holds with a
   cosmological constant.
 * `lowered_curvature_formula`, `riemann_to_first_order`, `weak_field_riemann`: the Riemann
   tensor in terms of the metric, and its weak-field limit.
+* `small_field_riemann`, `smooth_small_field_riemann`: for the flat metric plus `ε h`, with
+  `ε² = 0` and `h` any symmetric matrix of functions, the Riemann tensor is exactly `ε` times
+  the first-order expression in `h`. For smooth functions on `ℝ⁴` this is any smooth small
+  field, not one wave.
 * `WeakWave.einstein_first_order`: for the flat metric plus one small wave, Einstein's tensor
   agrees to first order with the first-order tensor that the file on forces starts from.
   `firstOrder_einstein` is the same statement in a model where first order is exact.
@@ -61,7 +66,8 @@ condition is put on the metric, so the results hold for space and for spacetime 
 Each theorem is a statement in one coordinate patch. A space that needs several patches, and
 the fact that these objects do not depend on the choice of coordinates, are not treated. The
 first-order theorems for the Ricci tensor and for Einstein's tensor are for one plane wave on
-the flat background. That is the setting of the file on forces.
+the flat background. That is the setting of the file on forces. The first-order theorem for
+the Riemann tensor has a witness with any smooth small field, `smooth_small_field_riemann`.
 -/
 
 open Matrix
@@ -917,7 +923,8 @@ theorem leviCivita_mem (I : Ideal A) (hI : ∀ c a b, δ c (g a b) ∈ I) (c a b
 /-- **The Riemann tensor to first order.** Let the ideal `I` contain every first derivative
 of the metric. Then the Riemann tensor equals half a combination of four second derivatives
 of the metric, up to terms in `I * I`. Those are terms with two first derivatives as
-factors. -/
+factors. `small_field_riemann` meets the assumptions with the flat metric plus `ε h` for any
+symmetric `h`. -/
 theorem riemann_to_first_order (hδ : Commuting δ) (hg : gᵀ = g) (hinv : g * ginv = 1)
     (htf : TorsionFree Γ) (hc : Compatible δ Γ g) (I : Ideal A)
     (hI : ∀ c a b, δ c (g a b) ∈ I) (a b c d : Fin n) :
@@ -1735,5 +1742,162 @@ theorem smooth_einstein_equation (g ginv : Matrix (Fin n) (Fin n) (SmoothFn n))
   exact hE
 
 end Smooth
+
+/-! ## Any small field, to first order
+
+The first-order statement `riemann_to_first_order` works modulo an ideal of small
+quantities. Here is a model in which it applies to any small field, not only to one wave.
+Elements of `TrivSqZeroExt R R` are `x + ε y` with `x` and `y` in `R` and `ε² = 0`. The
+derivatives of `R` act on both parts. The metric is the flat one plus `ε h`, where `h` is any
+symmetric matrix of elements of `R`. With `R` the smooth functions on `ℝ⁴`, `h` is any smooth
+field.
+-/
+
+section SmallField
+
+variable {R : Type*} [CommRing R] [Algebra ℝ R]
+
+/-- A derivative of `R`, applied to both parts of `x + ε y`. As a linear map. -/
+def dualLin (D : Derivation ℝ R R) : TrivSqZeroExt R R →ₗ[ℝ] TrivSqZeroExt R R where
+  toFun x := TrivSqZeroExt.inl (D x.fst) + TrivSqZeroExt.inr (D x.snd)
+  map_add' x y := by
+    refine TrivSqZeroExt.ext ?_ ?_
+    · simp
+    · simp
+  map_smul' r x := by
+    refine TrivSqZeroExt.ext ?_ ?_ <;> simp
+
+/-- The same derivative on `x + ε y`, with `ε² = 0`. It obeys the product rule. -/
+def dualDer (D : Derivation ℝ R R) : Derivation ℝ (TrivSqZeroExt R R) (TrivSqZeroExt R R) :=
+  Derivation.mk' (dualLin D) (by
+    intro a b
+    refine TrivSqZeroExt.ext ?_ ?_
+    · simp [dualLin]
+    · simp [dualLin]
+      ring)
+
+/-- The derivative acts on the part outside `ε` as on `R`. -/
+theorem dualDer_fst (D : Derivation ℝ R R) (x : TrivSqZeroExt R R) :
+    (dualDer D x).fst = D x.fst := by
+  simp [dualDer, dualLin]
+
+/-- The derivative acts on the part along `ε` as on `R`. -/
+theorem dualDer_snd (D : Derivation ℝ R R) (x : TrivSqZeroExt R R) :
+    (dualDer D x).snd = D x.snd := by
+  simp [dualDer, dualLin]
+
+/-- If the derivatives of `R` commute, so do their extensions. -/
+theorem dualDer_commuting {δ : Fin n → Derivation ℝ R R} (hδ : Commuting δ) :
+    Commuting fun i => dualDer (δ i) := by
+  intro i j f
+  refine TrivSqZeroExt.ext ?_ ?_
+  · simp only [dualDer_fst, hδ i j]
+  · simp only [dualDer_snd, hδ i j]
+
+/-- The small quantities: those with no part outside `ε`. -/
+def epsPart : Ideal (TrivSqZeroExt R R) := RingHom.ker (TrivSqZeroExt.fstHom ℝ R R)
+
+/-- A quantity is small exactly when its part outside `ε` is zero. -/
+theorem mem_epsPart (x : TrivSqZeroExt R R) : x ∈ epsPart ↔ x.fst = 0 := by
+  rw [epsPart, RingHom.mem_ker]
+  rfl
+
+/-- In this model the terms of second order are exactly zero. -/
+theorem epsPart_mul_epsPart : (epsPart : Ideal (TrivSqZeroExt R R)) * epsPart = ⊥ := by
+  rw [eq_bot_iff, Ideal.mul_le]
+  intro x hx y hy
+  rw [mem_epsPart] at hx hy
+  rw [Ideal.mem_bot]
+  refine TrivSqZeroExt.ext ?_ ?_
+  · simp [hx, hy]
+  · simp [hx, hy]
+
+/-- The metric `η + ε h`, for any matrix `h` of elements of `R`. -/
+def smallMetric (h : Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 4) (Fin 4) (TrivSqZeroExt R R) :=
+  flat + (TrivSqZeroExt.inr 1 : TrivSqZeroExt R R) • h.map TrivSqZeroExt.inl
+
+/-- Its inverse, `η - ε η h η`. -/
+def smallInverse (h : Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 4) (Fin 4) (TrivSqZeroExt R R) :=
+  flat - flat * ((TrivSqZeroExt.inr 1 : TrivSqZeroExt R R) • h.map TrivSqZeroExt.inl) * flat
+
+/-- The entries of the metric `η + ε h`. -/
+theorem smallMetric_apply (h : Matrix (Fin 4) (Fin 4) R) (a b : Fin 4) :
+    smallMetric h a b
+      = TrivSqZeroExt.inl (algebraMap ℝ R (Forces.eta a b)) + TrivSqZeroExt.inr (h a b) := by
+  refine TrivSqZeroExt.ext ?_ ?_
+  · simp [smallMetric, flat_apply]
+    rfl
+  · simp [smallMetric, flat_apply]
+    rfl
+
+/-- `smallInverse` is the inverse of the metric. -/
+theorem smallMetric_inverse (h : Matrix (Fin 4) (Fin 4) R) :
+    smallMetric h * smallInverse h = 1 := by
+  refine first_order_inverse flat_mul_flat ?_
+  have he : (TrivSqZeroExt.inr 1 : TrivSqZeroExt R R) * TrivSqZeroExt.inr 1 = 0 :=
+    TrivSqZeroExt.inr_mul_inr R 1 1
+  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, he, zero_smul]
+
+/-- The metric is symmetric when `h` is. -/
+theorem smallMetric_symm (h : Matrix (Fin 4) (Fin 4) R) (hh : hᵀ = h) :
+    (smallMetric h)ᵀ = smallMetric h := by
+  refine Matrix.ext fun a b => ?_
+  rw [Matrix.transpose_apply, smallMetric_apply, smallMetric_apply, eta_comm b a]
+  congr 2
+  exact congrFun (congrFun hh a) b
+
+/-- Every first derivative of the metric is small. -/
+theorem smallMetric_deriv_mem (δ : Fin 4 → Derivation ℝ R R) (h : Matrix (Fin 4) (Fin 4) R)
+    (c a b : Fin 4) : dualDer (δ c) (smallMetric h a b) ∈ epsPart := by
+  rw [mem_epsPart, dualDer_fst, smallMetric_apply]
+  simp
+
+/-- Two derivatives of the metric are `ε` times two derivatives of `h`. -/
+theorem smallMetric_second_deriv (δ : Fin 4 → Derivation ℝ R R)
+    (h : Matrix (Fin 4) (Fin 4) R) (x y a b : Fin 4) :
+    dualDer (δ x) (dualDer (δ y) (smallMetric h a b))
+      = TrivSqZeroExt.inr (δ x (δ y (h a b))) := by
+  refine TrivSqZeroExt.ext ?_ ?_
+  · rw [dualDer_fst, dualDer_fst, smallMetric_apply]
+    simp
+  · rw [dualDer_snd, dualDer_snd, smallMetric_apply]
+    simp
+
+/-- **The Riemann tensor of any small field.** For the flat metric plus `ε h`, with `ε² = 0`
+and `h` any symmetric matrix, the Riemann tensor with all indices down is exactly `ε` times
+half the usual combination of four second derivatives of `h`. This is
+`riemann_to_first_order` with its assumptions met, and the terms of second order are zero
+in the model. -/
+theorem small_field_riemann {δ : Fin 4 → Derivation ℝ R R} (hδ : Commuting δ)
+    (h : Matrix (Fin 4) (Fin 4) R) (hh : hᵀ = h) (a b c d : Fin 4) :
+    (smallMetric h * curvature (fun i => dualDer (δ i))
+        (leviCivita (fun i => dualDer (δ i)) (smallMetric h) (smallInverse h)) c d) a b
+      = TrivSqZeroExt.inr ((1 / 2 : ℝ) • (δ b (δ c (h a d)) + δ a (δ d (h b c))
+          - δ a (δ c (h b d)) - δ b (δ d (h a c)))) := by
+  have hg := smallMetric_symm h hh
+  have hinv := smallMetric_inverse h
+  have key := riemann_to_first_order (fun i => dualDer (δ i))
+    (leviCivita (fun i => dualDer (δ i)) (smallMetric h) (smallInverse h))
+    (smallMetric h) (smallInverse h) (dualDer_commuting hδ) hg hinv
+    (leviCivita_torsion_free _ _ _ hg) (leviCivita_compatible _ _ _ hg hinv) epsPart
+    (smallMetric_deriv_mem δ h) a b c d
+  rw [epsPart_mul_epsPart, Ideal.mem_bot, sub_eq_zero] at key
+  rw [key]
+  simp only [smallMetric_second_deriv]
+  refine TrivSqZeroExt.ext ?_ ?_ <;> simp
+
+end SmallField
+
+/-- **Any smooth small field.** The same for a field `h` of smooth functions on `ℝ⁴`. So the
+first-order Riemann tensor holds for every smooth small field on the flat background, not
+only for one plane wave. -/
+theorem smooth_small_field_riemann (h : Matrix (Fin 4) (Fin 4) (SmoothFn 4)) (hh : hᵀ = h)
+    (a b c d : Fin 4) :
+    (smallMetric h * curvature (fun i => dualDer (smoothD 4 i))
+        (leviCivita (fun i => dualDer (smoothD 4 i)) (smallMetric h) (smallInverse h)) c d) a b
+      = TrivSqZeroExt.inr ((1 / 2 : ℝ) • (smoothD 4 b (smoothD 4 c (h a d))
+          + smoothD 4 a (smoothD 4 d (h b c)) - smoothD 4 a (smoothD 4 c (h b d))
+          - smoothD 4 b (smoothD 4 d (h a c)))) :=
+  small_field_riemann (smoothD_commuting 4) h hh a b c d
 
 end FromAxioms.Curvature

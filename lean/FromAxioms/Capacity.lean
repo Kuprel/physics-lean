@@ -8,8 +8,11 @@ states are density matrices, reversible changes are unitary matrices, and probab
 from the trace rule. This file checks the other direction for some of those rules. It starts
 from the textbook theory of a system with `N` levels and proves that the rules hold.
 
-* A1, a finite capacity. `capacity_le`: no measurement tells more than `N` states of an
-  `N`-level system apart perfectly. `capacity_attained`: `N` states can be told apart.
+* The capacity of `N` levels. `capacity_le`: no measurement tells more than `N` pure states of
+  an `N`-level system apart perfectly. `capacity_le_mixed`: the same for any states, pure or
+  mixed. `capacity_attained`, `capacity_le_mixed_attained`: `N` states can be told apart. (Rule
+  A1 of the page is a different statement, that a state is fixed by finitely many numbers; see
+  `Symmetries.FiniteShape`.)
 * A5 side, valid odds. `born_probability_valid`: the trace rule `P(E) = tr(ρE)` always returns
   a real number between 0 and 1. `probabilities_sum_to_one`: the chances of the outcomes of
   one measurement add up to 1.
@@ -17,7 +20,9 @@ from the textbook theory of a system with `N` levels and proves that the rules h
   sends states to states, keeps pure states pure, and changes no probability when the state
   and the measurement are changed together.
 * Step 5. `chsh_product_states`, `chsh_separable`: a pair prepared without entanglement never
-  beats the bound 2 in the CHSH game, even with shared randomness.
+  beats the bound 2 in the CHSH game, even with shared randomness, for sharp measurements with
+  readings `±1`. `chsh_product_states_unsharp`, `chsh_separable_unsharp`: the same for any
+  two-outcome measurements, with observables between `-1` and `1`.
 
 Conventions. A state is a matrix `ρ` that is positive semidefinite with trace 1. An outcome of
 a measurement is a matrix `E` with `E` and `1 - E` positive semidefinite. A pure state is a
@@ -30,13 +35,14 @@ namespace FromAxioms.Capacity
 open Matrix
 open scoped ComplexOrder MatrixOrder Kronecker
 
-/-! ## A1: an `N`-level system holds exactly `N` distinguishable states -/
+/-! ## An `N`-level system holds exactly `N` distinguishable states -/
 
-/-- **A1, the upper bound.** Take a system with `N` levels, `k` pure states `ψ i`, and `k`
-outcomes `E j` of one measurement. Suppose the measurement tells the states apart perfectly:
-in the state `ψ i` the outcome `E i` is certain, and every other outcome is impossible. Then
+/-- **The capacity of `N` levels, the upper bound.** Take a system with `N` levels, `k` pure
+states `ψ i`, and `k` outcomes `E j` of one measurement. Suppose the measurement tells the
+states apart perfectly: in the state `ψ i` the outcome `E i` is certain, and every other
+outcome is impossible. Then
 `k ≤ N`. A system with `N` levels never holds more than `N` perfectly distinguishable
-states. -/
+pure states. `capacity_le_mixed` extends this to mixed states. -/
 theorem capacity_le {N k : ℕ} (ψ : Fin k → (Fin N → ℂ)) (E : Fin k → Matrix (Fin N) (Fin N) ℂ)
     (hE : ∀ j, (E j).PosSemidef)
     (hyes : ∀ i, star (ψ i) ⬝ᵥ (E i *ᵥ ψ i) = 1)
@@ -67,10 +73,10 @@ theorem capacity_le {N k : ℕ} (ψ : Fin k → (Fin N → ℂ)) (E : Fin k → 
   have hcard := hli.fintype_card_le_finrank
   simpa using hcard
 
-/-- **A1, the bound is reached.** A system with `N` levels has `N` states and one measurement
-with `N` outcomes that tells them apart perfectly. The outcomes are valid: each is positive
-and together they add up to the identity. With `capacity_le` this says that `N` levels means
-exactly `N` perfectly distinguishable states, as A1 asks. -/
+/-- **The capacity of `N` levels, the bound is reached.** A system with `N` levels has `N`
+states and one measurement with `N` outcomes that tells them apart perfectly. The outcomes
+are valid: each is positive and together they add up to the identity. With `capacity_le` this
+says that `N` levels means exactly `N` perfectly distinguishable states. -/
 theorem capacity_attained (N : ℕ) :
     ∃ (ψ : Fin N → (Fin N → ℂ)) (E : Fin N → Matrix (Fin N) (Fin N) ℂ),
       (∀ j, (E j).PosSemidef) ∧ (∑ j, E j = 1) ∧
@@ -100,6 +106,99 @@ theorem capacity_attained (N : ℕ) :
     exact (key i i).trans (if_pos rfl)
   · intro i j hij
     exact (key i j).trans (if_neg hij)
+
+/-- The counting step behind both capacity bounds. If `k` vectors `ψ i` and `k` matrices `E j`
+satisfy `E j ψ i = 0` for `i ≠ j` and `E i ψ i ≠ 0`, the vectors are linearly independent,
+so `k ≤ N`. -/
+theorem card_le_of_separating {N k : ℕ} (ψ : Fin k → (Fin N → ℂ))
+    (E : Fin k → Matrix (Fin N) (Fin N) ℂ) (hzero : ∀ i j, i ≠ j → E j *ᵥ ψ i = 0)
+    (hne : ∀ j, E j *ᵥ ψ j ≠ 0) : k ≤ N := by
+  have hli : LinearIndependent ℂ ψ := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc j
+    have hsum : ∑ i, E j *ᵥ (c i • ψ i) = E j *ᵥ (c j • ψ j) :=
+      Finset.sum_eq_single j
+        (fun i _ hij => by rw [Matrix.mulVec_smul, hzero i j hij, smul_zero])
+        (fun hj => absurd (Finset.mem_univ j) hj)
+    have h1 : E j *ᵥ (∑ i, c i • ψ i) = c j • (E j *ᵥ ψ j) := by
+      rw [Matrix.mulVec_sum, hsum, Matrix.mulVec_smul]
+    rw [hc, Matrix.mulVec_zero] at h1
+    rcases smul_eq_zero.mp h1.symm with h | h
+    · exact h
+    · exact absurd h (hne j)
+  have hcard := hli.fintype_card_le_finrank
+  simpa using hcard
+
+/-- Two positive semidefinite matrices whose product has trace zero multiply to zero. Write
+`ρ = Rᴴ R` and `E = Sᴴ S`. Then `tr(ρ E)` is the sum of the squared sizes of the entries of
+`R Sᴴ`, so `R Sᴴ = 0`, and `E ρ = Sᴴ (R Sᴴ)ᴴ R = 0`. -/
+theorem mul_eq_zero_of_trace_mul_eq_zero {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ E : Matrix n n ℂ)
+    (hρ : ρ.PosSemidef) (hE : E.PosSemidef) (h : (ρ * E).trace = 0) : E * ρ = 0 := by
+  obtain ⟨R, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hρ.nonneg
+  obtain ⟨S, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hE.nonneg
+  simp only [Matrix.star_eq_conjTranspose] at h ⊢
+  have h1 : (Rᴴ * R * (Sᴴ * S)).trace = ((R * Sᴴ)ᴴ * (R * Sᴴ)).trace := by
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+    rw [show Rᴴ * R * (Sᴴ * S) = (Rᴴ * R * Sᴴ) * S by simp only [Matrix.mul_assoc],
+      Matrix.trace_mul_comm]
+    simp only [Matrix.mul_assoc]
+  rw [h1, Matrix.trace_conjTranspose_mul_self_eq_zero_iff] at h
+  have h2 : S * Rᴴ = 0 := by
+    rw [← Matrix.conjTranspose_conjTranspose (S * Rᴴ), Matrix.conjTranspose_mul,
+      Matrix.conjTranspose_conjTranspose, h, Matrix.conjTranspose_zero]
+  calc Sᴴ * S * (Rᴴ * R) = Sᴴ * (S * Rᴴ) * R := by simp only [Matrix.mul_assoc]
+    _ = 0 := by rw [h2, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- **The capacity of `N` levels, for mixed states.** Take a system with `N` levels, `k` states
+`ρ i` (positive semidefinite matrices), and `k` outcomes `E j` of one measurement (positive
+semidefinite matrices). Suppose the measurement tells the states apart perfectly: in the state
+`ρ i` the outcome `E i` has chance `tr(ρ i E i) = 1`, and every other outcome has chance 0.
+Then `k ≤ N`. This extends `capacity_le` from pure states to all states. The trace of `ρ i`
+and the sum of the outcomes are not needed for the bound. -/
+theorem capacity_le_mixed {N k : ℕ} (ρ E : Fin k → Matrix (Fin N) (Fin N) ℂ)
+    (hρ : ∀ i, (ρ i).PosSemidef) (hE : ∀ j, (E j).PosSemidef)
+    (hyes : ∀ i, (ρ i * E i).trace = 1) (hno : ∀ i j, i ≠ j → (ρ i * E j).trace = 0) :
+    k ≤ N := by
+  -- an impossible outcome kills the state
+  have hzero : ∀ i j, i ≠ j → E j * ρ i = 0 := fun i j hij =>
+    mul_eq_zero_of_trace_mul_eq_zero _ _ (hρ i) (hE j) (hno i j hij)
+  -- a certain outcome does not, so some column of the state survives it
+  have hex : ∀ i, ∃ u, E i *ᵥ (ρ i *ᵥ u) ≠ 0 := by
+    intro i
+    by_contra hcon
+    simp only [not_exists, not_not] at hcon
+    have h0 : E i * ρ i = 0 := by
+      rw [Matrix.ext_iff_mulVec]
+      intro v
+      rw [← Matrix.mulVec_mulVec, hcon v, Matrix.zero_mulVec]
+    have h1 := hyes i
+    rw [Matrix.trace_mul_comm, h0, Matrix.trace_zero] at h1
+    exact zero_ne_one h1
+  choose u hu using hex
+  refine card_le_of_separating (fun i => ρ i *ᵥ u i) E (fun i j hij => ?_) hu
+  rw [Matrix.mulVec_mulVec, hzero i j hij, Matrix.zero_mulVec]
+
+/-- **The mixed-state capacity bound is reached.** The hypotheses of `capacity_le_mixed` hold
+with `k = N`: take `ρ i = E i =` the projection onto the `i`-th level. So the bound `k ≤ N` is
+sharp and the hypotheses are not vacuous. -/
+theorem capacity_le_mixed_attained (N : ℕ) :
+    ∃ ρ E : Fin N → Matrix (Fin N) (Fin N) ℂ,
+      (∀ i, (ρ i).PosSemidef) ∧ (∀ j, (E j).PosSemidef) ∧
+      (∀ i, (ρ i * E i).trace = 1) ∧ (∀ i j, i ≠ j → (ρ i * E j).trace = 0) := by
+  have hpsd : ∀ j : Fin N, (Matrix.single j j (1 : ℂ)).PosSemidef := by
+    intro j
+    rw [← Matrix.diagonal_single]
+    refine Matrix.PosSemidef.diagonal fun l => ?_
+    by_cases h : l = j
+    · subst h
+      simp
+    · simp [h]
+  refine ⟨fun i => Matrix.single i i 1, fun j => Matrix.single j j 1, hpsd, hpsd, ?_, ?_⟩
+  · intro i
+    simp [Matrix.single_mul_single_same, Matrix.trace_single_eq_same]
+  · intro i j hij
+    simp [hij]
 
 /-! ## The trace rule gives valid odds -/
 
@@ -247,9 +346,10 @@ theorem trace_kronecker_mul (α A : Matrix m m ℂ) (β B : Matrix n n ℂ) :
   rw [← Matrix.mul_kronecker_mul, Matrix.trace_kronecker]
 
 /-- **No entanglement, no violation: product states.** Alice holds a state `α` and Bob holds
-a state `β`, prepared separately. Each of them picks one of two yes-or-no measurements with
-readings `+1` and `-1`. Then the CHSH combination of the four average products has size at
-most 2. -/
+a state `β`, prepared separately. Each of them picks one of two sharp yes-or-no measurements
+with readings `+1` and `-1` (`A * A = 1`). Then the CHSH combination of the four average
+products has size at most 2. For any two-outcome measurements see `chsh_product_states_unsharp`.
+-/
 theorem chsh_product_states (α : Matrix m m ℂ) (β : Matrix n n ℂ)
     (hα : α.PosSemidef) (hαtr : α.trace = 1) (hβ : β.PosSemidef) (hβtr : β.trace = 1)
     (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ)
@@ -279,7 +379,8 @@ theorem chsh_product_states (α : Matrix m m ℂ) (β : Matrix n n ℂ)
 /-- **No entanglement, no violation: mixtures.** Let the pair be in any mixture of separately
 prepared states: with chance `p k` Alice holds `α k` and Bob holds `β k`. This covers every
 preparation that uses shared randomness and no entanglement. Then the CHSH combination still
-has size at most 2. Step 5's quantum value `2√2` therefore needs entanglement. -/
+has size at most 2, for sharp measurements with readings `±1`. Step 5's quantum value `2√2`
+therefore needs entanglement. `chsh_separable_unsharp` drops the sharpness. -/
 theorem chsh_separable {κ : Type*} [Fintype κ] (p : κ → ℝ) (hp : ∀ k, 0 ≤ p k)
     (hp1 : ∑ k, p k = 1) (α : κ → Matrix m m ℂ) (β : κ → Matrix n n ℂ)
     (hα : ∀ k, (α k).PosSemidef) (hαtr : ∀ k, (α k).trace = 1)
@@ -294,5 +395,116 @@ theorem chsh_separable {κ : Type*} [Fintype κ] (p : κ → ℝ) (hp : ∀ k, 0
       hA₀ hA₁ hB₀ hB₁ hA₀sq hA₁sq hB₀sq hB₁sq
 
 end CHSH
+
+/-! ### Any two-outcome measurement, not only sharp ones -/
+
+section Unsharp
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A yes-or-no question with readings in `[-1, 1]` has an average between -1 and 1. Here `A`
+is any observable with `-1 ≤ A ≤ 1`, that is `1 - A` and `1 + A` positive semidefinite. This
+covers every two-outcome measurement: with outcome matrices `E` and `1 - E`, the observable is
+`A = 2E - 1`. The average `tr(α A)` is a real number of size at most one. -/
+theorem expectation_bound_of_le (α A : Matrix n n ℂ) (hα : α.PosSemidef) (htr : α.trace = 1)
+    (hminus : (1 - A).PosSemidef) (hplus : (1 + A).PosSemidef) :
+    |((α * A).trace).re| ≤ 1 ∧ ((α * A).trace).im = 0 := by
+  obtain ⟨h1, h2⟩ := trace_mul_posSemidef_nonneg α _ hα hminus
+  obtain ⟨h3, _⟩ := trace_mul_posSemidef_nonneg α _ hα hplus
+  have tminus : (α * (1 - A)).trace = 1 - (α * A).trace := by
+    rw [Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub, htr]
+  have tplus : (α * (1 + A)).trace = 1 + (α * A).trace := by
+    rw [Matrix.mul_add, Matrix.mul_one, Matrix.trace_add, htr]
+  rw [tminus, Complex.sub_re, Complex.one_re] at h1
+  rw [tminus, Complex.sub_im, Complex.one_im] at h2
+  rw [tplus, Complex.add_re, Complex.one_re] at h3
+  exact ⟨abs_le.mpr ⟨by linarith, by linarith⟩, by linarith⟩
+
+/-- A sharp observable with readings `+1` and `-1` (Hermitian, `A * A = 1`) lies between `-1`
+and `1`. So the theorems of this section include the sharp case. -/
+theorem sharp_le_one (A : Matrix n n ℂ) (hA : A.IsHermitian) (hA2 : A * A = 1) :
+    (1 - A).PosSemidef ∧ (1 + A).PosSemidef := by
+  have hminus : (1 - A) = (1 / 2 : ℂ) • ((1 - A)ᴴ * (1 - A)) := by
+    rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hA.eq]
+    simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, hA2]
+    rw [← sub_eq_zero]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.zero_apply, smul_eq_mul]
+    ring
+  have hplus : (1 + A) = (1 / 2 : ℂ) • ((1 + A)ᴴ * (1 + A)) := by
+    rw [Matrix.conjTranspose_add, Matrix.conjTranspose_one, hA.eq]
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one, hA2]
+    rw [← sub_eq_zero]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply,
+      smul_eq_mul]
+    ring
+  have hhalf : (0 : ℂ) ≤ 1 / 2 := by
+    rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by push_cast; ring]
+    exact Complex.zero_le_real.mpr (by norm_num)
+  constructor
+  · rw [hminus]
+    exact (Matrix.posSemidef_conjTranspose_mul_self _).smul hhalf
+  · rw [hplus]
+    exact (Matrix.posSemidef_conjTranspose_mul_self _).smul hhalf
+
+end Unsharp
+
+section CHSHUnsharp
+
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+
+/-- **No entanglement, no violation, for any two-outcome measurements: product states.** As
+`chsh_product_states`, but each of the four observables need only lie between `-1` and `1`
+(`1 - A` and `1 + A` positive semidefinite). This covers every two-outcome measurement, sharp
+or not. -/
+theorem chsh_product_states_unsharp (α : Matrix m m ℂ) (β : Matrix n n ℂ)
+    (hα : α.PosSemidef) (hαtr : α.trace = 1) (hβ : β.PosSemidef) (hβtr : β.trace = 1)
+    (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ)
+    (hA₀m : (1 - A₀).PosSemidef) (hA₀p : (1 + A₀).PosSemidef)
+    (hA₁m : (1 - A₁).PosSemidef) (hA₁p : (1 + A₁).PosSemidef)
+    (hB₀m : (1 - B₀).PosSemidef) (hB₀p : (1 + B₀).PosSemidef)
+    (hB₁m : (1 - B₁).PosSemidef) (hB₁p : (1 + B₁).PosSemidef) :
+    |(((α ⊗ₖ β) * (A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁)).trace).re| ≤ 2 := by
+  obtain ⟨ha₀, ia₀⟩ := expectation_bound_of_le α A₀ hα hαtr hA₀m hA₀p
+  obtain ⟨ha₁, ia₁⟩ := expectation_bound_of_le α A₁ hα hαtr hA₁m hA₁p
+  obtain ⟨hb₀, ib₀⟩ := expectation_bound_of_le β B₀ hβ hβtr hB₀m hB₀p
+  obtain ⟨hb₁, ib₁⟩ := expectation_bound_of_le β B₁ hβ hβtr hB₁m hB₁p
+  have key : ((α ⊗ₖ β) * (A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁)).trace
+      = (α * A₀).trace * (β * B₀).trace + (α * A₀).trace * (β * B₁).trace
+        + (α * A₁).trace * (β * B₀).trace - (α * A₁).trace * (β * B₁).trace := by
+    rw [Matrix.mul_sub, Matrix.mul_add, Matrix.mul_add, Matrix.trace_sub, Matrix.trace_add,
+      Matrix.trace_add, trace_kronecker_mul, trace_kronecker_mul, trace_kronecker_mul,
+      trace_kronecker_mul]
+  have hre : ((α * A₀).trace * (β * B₀).trace + (α * A₀).trace * (β * B₁).trace
+        + (α * A₁).trace * (β * B₀).trace - (α * A₁).trace * (β * B₁).trace).re
+      = ((α * A₀).trace).re * ((β * B₀).trace).re + ((α * A₀).trace).re * ((β * B₁).trace).re
+        + ((α * A₁).trace).re * ((β * B₀).trace).re
+        - ((α * A₁).trace).re * ((β * B₁).trace).re := by
+    simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, ia₀, ia₁, ib₀, ib₁, mul_zero,
+      sub_zero]
+  rw [key, hre]
+  exact chsh_real _ _ _ _ ha₀ ha₁ hb₀ hb₁
+
+/-- **No entanglement, no violation, for any two-outcome measurements: mixtures.** As
+`chsh_separable`, but each of the four observables need only lie between `-1` and `1`. Any
+mixture of separately prepared states, measured with any two-outcome measurements, has a CHSH
+combination of size at most 2. -/
+theorem chsh_separable_unsharp {κ : Type*} [Fintype κ] (p : κ → ℝ) (hp : ∀ k, 0 ≤ p k)
+    (hp1 : ∑ k, p k = 1) (α : κ → Matrix m m ℂ) (β : κ → Matrix n n ℂ)
+    (hα : ∀ k, (α k).PosSemidef) (hαtr : ∀ k, (α k).trace = 1)
+    (hβ : ∀ k, (β k).PosSemidef) (hβtr : ∀ k, (β k).trace = 1)
+    (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ)
+    (hA₀m : (1 - A₀).PosSemidef) (hA₀p : (1 + A₀).PosSemidef)
+    (hA₁m : (1 - A₁).PosSemidef) (hA₁p : (1 + A₁).PosSemidef)
+    (hB₀m : (1 - B₀).PosSemidef) (hB₀p : (1 + B₀).PosSemidef)
+    (hB₁m : (1 - B₁).PosSemidef) (hB₁p : (1 + B₁).PosSemidef) :
+    |(((∑ k, p k • (α k ⊗ₖ β k)) *
+        (A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁)).trace).re| ≤ 2 :=
+  mixture_bound p hp hp1 (fun k => α k ⊗ₖ β k) _ 2 fun k =>
+    chsh_product_states_unsharp (α k) (β k) (hα k) (hαtr k) (hβ k) (hβtr k) A₀ A₁ B₀ B₁
+      hA₀m hA₀p hA₁m hA₁p hB₀m hB₀p hB₁m hB₁p
+
+end CHSHUnsharp
 
 end FromAxioms.Capacity

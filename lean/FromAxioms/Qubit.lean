@@ -12,7 +12,10 @@ three dimensions. This file checks that the three-dimensional ball is the famili
   in the unit ball.
 * `ρ_pure_iff`: the pure states are the surface of the ball.
 * `born_rule`: the trace rule of quantum theory is the ball's rule `(1 + n·r) / 2`.
-* `U_rotates`, `U_two_pi`: unitary matrices rotate the ball, and a full turn is the matrix `-1`.
+* `ρ_eigenvalues_iff`: the eigenvalues of `ρ x y z` are `(1 ± |r|) / 2`, and both occur.
+* `U_rotates`, `U_two_pi`: the unitary matrices `U θ = exp (-i θ σz / 2)` turn the ball about
+  the z axis by the angle `θ`, and a full turn is the matrix `-1`. Only this family of turns
+  is checked here, not every unitary matrix.
 * `schrodinger_forced`: a differentiable family of reversible changes obeys the Schrödinger
   equation with a Hermitian `H`.
 * `schrodinger_solution`: for a Hermitian `H`, `exp(-i t H)` is such a family.
@@ -223,6 +226,60 @@ theorem eigenvalue_roots (s lam : ℝ) :
       linarith
   · rintro (h | h) <;> subst h <;> ring
 
+/-- A real root of the characteristic equation is an eigenvalue: some nonzero vector `v` has
+`ρ v = lam v`. -/
+private lemma ρ_has_eigenvector (x y z lam : ℝ)
+    (h : lam ^ 2 - lam + (1 - (x ^ 2 + y ^ 2 + z ^ 2)) / 4 = 0) :
+    ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ρ x y z *ᵥ v = (lam : ℂ) • v := by
+  have hC : (lam : ℂ) ^ 2 - lam + (1 - ((x : ℂ) ^ 2 + (y : ℂ) ^ 2 + (z : ℂ) ^ 2)) / 4 = 0 := by
+    exact_mod_cast h
+  have hdet : (ρ x y z - (lam : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
+    rw [Matrix.det_fin_two]
+    simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq,
+      Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
+      Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), ρ_00, ρ_01, ρ_10, ρ_11,
+      smul_eq_mul, mul_one, mul_zero, sub_zero]
+    linear_combination hC + ((y : ℂ) ^ 2 / 4) * Complex.I_sq
+  obtain ⟨v, hv, hv0⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  refine ⟨v, hv, ?_⟩
+  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero] at hv0
+  exact hv0
+
+/-- **The eigenvalues of a state are `(1 + |r|) / 2` and `(1 - |r|) / 2`.** Here
+`|r| = √(x² + y² + z²)` is the length of the point. A complex number `lam` is an eigenvalue of
+`ρ x y z` (some nonzero vector `v` has `ρ v = lam v`) exactly when it is one of these two
+numbers. So every eigenvalue has this form, and both values occur. This joins
+`ρ_eigenvalue` and `eigenvalue_roots` into one statement. -/
+theorem ρ_eigenvalues_iff (x y z : ℝ) (lam : ℂ) :
+    (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ρ x y z *ᵥ v = lam • v) ↔
+      lam = (((1 + √(x ^ 2 + y ^ 2 + z ^ 2)) / 2 : ℝ) : ℂ)
+        ∨ lam = (((1 - √(x ^ 2 + y ^ 2 + z ^ 2)) / 2 : ℝ) : ℂ) := by
+  have hs : √(x ^ 2 + y ^ 2 + z ^ 2) ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 :=
+    Real.sq_sqrt (by positivity)
+  constructor
+  · rintro ⟨v, hv, h⟩
+    have hc := ρ_eigenvalue x y z v hv lam h
+    have hsC : ((√(x ^ 2 + y ^ 2 + z ^ 2) : ℝ) : ℂ) ^ 2
+        = (x : ℂ) ^ 2 + (y : ℂ) ^ 2 + (z : ℂ) ^ 2 := by
+      exact_mod_cast hs
+    have h2 : (lam - (((1 + √(x ^ 2 + y ^ 2 + z ^ 2)) / 2 : ℝ) : ℂ))
+        * (lam - (((1 - √(x ^ 2 + y ^ 2 + z ^ 2)) / 2 : ℝ) : ℂ)) = 0 := by
+      push_cast at hc ⊢
+      linear_combination hc - hsC / 4
+    rcases mul_eq_zero.mp h2 with h3 | h3
+    · exact Or.inl (sub_eq_zero.mp h3)
+    · exact Or.inr (sub_eq_zero.mp h3)
+  · intro hl
+    have hroot : ∀ t : ℝ, (t = (1 + √(x ^ 2 + y ^ 2 + z ^ 2)) / 2
+        ∨ t = (1 - √(x ^ 2 + y ^ 2 + z ^ 2)) / 2) →
+        t ^ 2 - t + (1 - (x ^ 2 + y ^ 2 + z ^ 2)) / 4 = 0 := by
+      intro t ht
+      rw [← hs]
+      exact (eigenvalue_roots _ t).mpr ht
+    rcases hl with rfl | rfl
+    · exact ρ_has_eigenvector x y z _ (hroot _ (Or.inl rfl))
+    · exact ρ_has_eigenvector x y z _ (hroot _ (Or.inr rfl))
+
 /-- A state is pure (the matrix is a projection) exactly when the point lies on the surface of
 the ball. Mixed states are the inside. -/
 theorem ρ_pure_iff (x y z : ℝ) :
@@ -248,7 +305,7 @@ theorem born_rule (x y z a b c : ℝ) :
   apply Complex.ext <;>
     simp [Matrix.trace, Fin.sum_univ_two] <;> ring
 
-/-! ### Rotations of the ball are unitary matrices -/
+/-! ### Turns of the ball about the z axis are unitary matrices -/
 
 /-- The phase `exp (i w)`. -/
 private def ph (w : ℝ) : ℂ := Complex.exp ((w : ℂ) * Complex.I)
@@ -371,7 +428,9 @@ theorem U_unitary (θ : ℝ) : (U θ)ᴴ * U θ = 1 := by
   rw [U_conjTranspose, ← U_add, neg_add_cancel, U_zero]
 
 /-- The unitary matrix `U θ` acts on states as a rotation of the ball about the z axis by the
-angle `θ`. Reversible changes of the ball are unitary matrices acting on the state matrix. -/
+angle `θ`: the state matrix `ρ` becomes `U θ ρ (U θ)ᴴ`. Only this one family of turns is
+covered. That every `2 × 2` unitary matrix acts on the ball as a rotation is not proved
+here. -/
 theorem U_rotates (θ x y z : ℝ) :
     U θ * ρ x y z * (U θ)ᴴ
       = ρ (x * Real.cos θ - y * Real.sin θ) (x * Real.sin θ + y * Real.cos θ) z := by

@@ -46,6 +46,9 @@ Three inputs come from quantum field theory. They are cited. They are not proved
 * That the spin sum of the antiparticle part is `ε` times the spin sum of the particle part
   at the opposite momentum, where `ε` is the parity of the spin sum.
 * That the two-point function `D` is not zero at spacelike separation.
+* For Pauli's argument from S3: that one mode of a spin 1/2 field with frequency `ω` has the
+  energy `ω (a† a - b b†)`, with the minus sign on the antiparticle term. This is
+  `modeEnergy` and `modeEnergyMap` below (Pauli 1940; Weinberg, sections 5.2 and 7.5).
 
 ## Main results
 
@@ -65,7 +68,9 @@ Three inputs come from quantum field theory. They are cited. They are not proved
 * `spin_zero_needs_commutator`, `spin_half_needs_anticommutator`: the two cases of Step 8.
 * `fermion_energy_has_a_floor`, `commutator_energy_has_no_floor`: Pauli's argument from S3
   for spin 1/2. `fermion_mode_exists` and `boson_mode_exists` show that both rules can be
-  met.
+  met. `modeEnergy_has_a_floor` and `modeEnergyMap_no_floor` state the same two facts for the
+  named mode energy `ω (a† a - b b†)`, and `modeEnergyMap_no_floor_assumptions_hold` shows
+  that the assumptions of the second can be met.
 -/
 
 namespace FromAxioms.SpinStatistics
@@ -656,8 +661,9 @@ theorem spin_half_needs_anticommutator
 
 For spin 1/2 there is a second road to the same answer, and it uses S3. One mode of the field
 has the energy `ω (a† a - b b†)`. Here `a` removes a particle and `b` removes an
-antiparticle. The second term comes with a minus sign. What happens next depends on the rule
-that `b` and `b†` obey.
+antiparticle. The second term comes with a minus sign. This form of the energy is taken from
+quantum field theory and is not derived here. It is named `modeEnergy` below. What happens
+next depends on the rule that `b` and `b†` obey.
 -/
 
 /-- With the rule of fermions, `b b† + b† b = 1`, the minus sign turns around:
@@ -738,6 +744,113 @@ theorem boson_mode_exists :
   · intro v
     simp [Polynomial.derivative_mul]
   · simp
+
+/-! ## The energy of one mode, as a definition
+
+The theorems above are about `a† a - b b†`. The physics behind them is that one mode of a
+free field of spin 1/2 with frequency `ω` has the energy `ω (a† a - b b†)`: the particle part
+counts quanta with a plus sign, and the antiparticle part comes with `- b b†`, in the order
+in which the field's expansion produces it. This form is taken from quantum field theory
+(W. Pauli, Phys. Rev. 58 (1940) 716; S. Weinberg, The Quantum Theory of Fields, Volume I,
+sections 5.2 and 7.5). It is an input of the argument, not a consequence of S3. The
+definitions below name it, so that both halves of the argument use the same energy. -/
+
+/-- **The energy of one mode of a spin 1/2 field**, `ω (a† a - b b†)`, on finitely many
+levels. `a` removes a particle and `b` removes an antiparticle. This form is taken as
+given. -/
+def modeEnergy {n : Type*} [Fintype n] [DecidableEq n] (ω : ℝ) (a b : Matrix n n ℂ) :
+    Matrix n n ℂ :=
+  (ω : ℂ) • (aᴴ * a - b * bᴴ)
+
+/-- **With the rule of fermions the mode energy has a floor.** If `ω ≥ 0` and
+`b b† + b† b = 1`, then `modeEnergy ω a b + ω` is never negative: the energy is never below
+`-ω`. -/
+theorem modeEnergy_has_a_floor {n : Type*} [Fintype n] [DecidableEq n]
+    (ω : ℝ) (hω : 0 ≤ ω) (a b : Matrix n n ℂ) (hb : b * bᴴ + bᴴ * b = 1) :
+    (modeEnergy ω a b + (ω : ℂ) • (1 : Matrix n n ℂ)).PosSemidef := by
+  have h : modeEnergy ω a b + (ω : ℂ) • (1 : Matrix n n ℂ)
+      = (ω : ℂ) • (aᴴ * a - b * bᴴ + 1) := by
+    unfold modeEnergy
+    rw [smul_add]
+  rw [h]
+  have hω' : (0 : ℂ) ≤ (ω : ℂ) := by exact_mod_cast hω
+  exact (fermion_energy_has_a_floor a b hb).smul hω'
+
+/-- **The energy of one mode, on any space of states.** The same `ω (a† a - b b†)`, with the
+four operators `a`, `a†`, `b`, `b†` given as linear maps. Here `ad` stands for `a†` and `bd`
+for `b†`. -/
+def modeEnergyMap {E : Type*} [AddCommGroup E] [Module ℂ E] (ω : ℝ)
+    (a ad b bd : E →ₗ[ℂ] E) : E →ₗ[ℂ] E :=
+  (ω : ℂ) • (ad ∘ₗ a - b ∘ₗ bd)
+
+/-- **With the rule of bosons the mode energy has no floor.** Suppose `b b† - b† b = 1`, and
+some state `vac ≠ 0` is empty of particles and of antiparticles. Suppose adding an
+antiparticle does not disturb the particle count: `a` commutes with `b†`. Then for every
+whole number `n` the mode energy has the value `-ω (n + 1)` on some state. -/
+theorem modeEnergyMap_eigen_of_commutator {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (ω : ℝ) (a ad b bd : E →ₗ[ℂ] E) (hcomm : ∀ v, b (bd v) - bd (b v) = v)
+    (hab : ∀ v, a (bd v) = bd (a v))
+    (vac : E) (ha : a vac = 0) (hvac : b vac = 0) (hne : vac ≠ 0) (n : ℕ) :
+    ∃ w : E, w ≠ 0 ∧ modeEnergyMap ω a ad b bd w = (-(ω * ((n : ℝ) + 1)) : ℂ) • w := by
+  have haw : ∀ k : ℕ, a (bd^[k] vac) = 0 := by
+    intro k
+    induction k with
+    | zero => simpa using ha
+    | succ k ih => rw [Function.iterate_succ_apply', hab, ih, map_zero]
+  have key : ∀ k : ℕ, bd^[k] vac ≠ 0 ∧ bd (b (bd^[k] vac)) = (k : ℂ) • bd^[k] vac := by
+    intro k
+    induction k with
+    | zero => exact ⟨hne, by simp [hvac]⟩
+    | succ k ih =>
+      obtain ⟨hk, hN⟩ := ih
+      have hw : bd^[k + 1] vac = bd (bd^[k] vac) := Function.iterate_succ_apply' _ _ _
+      have hstep : b (bd (bd^[k] vac)) = ((k : ℂ) + 1) • bd^[k] vac := by
+        have h := hcomm (bd^[k] vac)
+        rw [hN, sub_eq_iff_eq_add] at h
+        rw [h]
+        module
+      rw [hw]
+      refine ⟨?_, ?_⟩
+      · intro h0
+        rw [h0, map_zero] at hstep
+        have hk1 : ((k : ℂ) + 1) ≠ 0 := Nat.cast_add_one_ne_zero k
+        rcases smul_eq_zero.mp hstep.symm with h | h
+        · exact hk1 h
+        · exact hk h
+      · rw [hstep, map_smul]
+        push_cast
+        rfl
+  obtain ⟨hw, hN⟩ := key n
+  refine ⟨bd^[n] vac, hw, ?_⟩
+  have h := hcomm (bd^[n] vac)
+  rw [hN, sub_eq_iff_eq_add] at h
+  simp only [modeEnergyMap, LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.comp_apply,
+    haw n, map_zero, zero_sub, h]
+  push_cast
+  module
+
+/-- **No floor, said directly.** With the rule of bosons and `ω > 0`, the mode energy has
+eigenvalues below every bound. This breaks S3. -/
+theorem modeEnergyMap_no_floor {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (ω : ℝ) (hω : 0 < ω) (a ad b bd : E →ₗ[ℂ] E) (hcomm : ∀ v, b (bd v) - bd (b v) = v)
+    (hab : ∀ v, a (bd v) = bd (a v))
+    (vac : E) (ha : a vac = 0) (hvac : b vac = 0) (hne : vac ≠ 0) (c : ℝ) :
+    ∃ (w : E) (e : ℝ), w ≠ 0 ∧ e < c ∧ modeEnergyMap ω a ad b bd w = (e : ℂ) • w := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (-c / ω)
+  obtain ⟨w, hw, he⟩ := modeEnergyMap_eigen_of_commutator ω a ad b bd hcomm hab vac ha hvac
+    hne n
+  refine ⟨w, -(ω * ((n : ℝ) + 1)), hw, ?_, by rw [he]; push_cast; rfl⟩
+  have h1 : -c < ω * n := by rwa [div_lt_iff₀ hω, mul_comm] at hn
+  nlinarith
+
+/-- The assumptions of `modeEnergyMap_no_floor` can all be met: take the harmonic oscillator
+of `boson_mode_exists` for the antiparticle and `a = a† = 0`. -/
+theorem modeEnergyMap_no_floor_assumptions_hold :
+    ∃ (a b bd : Polynomial ℂ →ₗ[ℂ] Polynomial ℂ) (vac : Polynomial ℂ),
+      (∀ v, b (bd v) - bd (b v) = v) ∧ (∀ v, a (bd v) = bd (a v)) ∧
+        a vac = 0 ∧ b vac = 0 ∧ vac ≠ 0 := by
+  obtain ⟨b, bd, vac, h1, h2, h3⟩ := boson_mode_exists
+  exact ⟨0, b, bd, vac, h1, fun v => by simp, by simp, h2, h3⟩
 
 end
 

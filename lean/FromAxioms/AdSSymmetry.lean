@@ -141,7 +141,8 @@ theorem central_charge (L G c : ℝ) :
   linarith [hf he]
 
 /-- The mass and spin convention of BTZ fixes the stress scale. In the dimensionless
-chart the constant coefficients are P = 2GM and Q = -2GJ/L. -/
+chart the constant coefficients are P = 2GM and Q = -2GJ/L. That these coefficients
+give the BTZ metric of mass M and spin J is `btz_dictionary`. -/
 theorem btz_scale (L G β : ℝ) (hL : L ≠ 0) (hG : G ≠ 0) :
     (∀ M J : ℝ, β * (2 * G * M + (-2 * G * J / L)) = (M * L - J) / 2 ∧
       β * (2 * G * M - (-2 * G * J / L)) = (M * L + J) / 2) ↔ β = L / (4 * G) := by
@@ -153,6 +154,26 @@ theorem btz_scale (L G β : ℝ) (hL : L ≠ 0) (hG : G ≠ 0) :
     linarith
   · rintro rfl M J
     constructor <;> field_simp <;> ring
+
+/-- **The BTZ dictionary.** Write `L ℓ = 1`, so `ℓ = 1/L`. Take the BTZ metric in its own
+ingoing chart, with `k = ℓ²`, `m = 8GM` and `a = 4GJ`, at the radius `L r`. Change
+coordinates by `v = L t`, keep `q` up to the constant `log L`, and keep the angle `x`. The
+Jacobian is `diag(L, 1, 1)`. The pulled-back metric is `L²` times the Bondi metric of
+`AdSGravity` with the constant coefficients `P = 2GM` and `Q = -2GJ ℓ = -2GJ/L`. This ties
+the normalization in `btz_scale` to the mass and spin of the BTZ solution. -/
+theorem btz_dictionary {A : Type*} [CommRing A] (L ℓ G M J r : A) (hL : L * ℓ = 1) :
+    Matrix.transpose (Matrix.diagonal ![L, 1, 1]) *
+        BTZ.metric (ℓ ^ 2) (8 * G * M) (4 * G * J) (L * r) * Matrix.diagonal ![L, 1, 1] =
+      L ^ 2 • AdSGravity.metric r (2 * G * M) (-(2 * G * J * ℓ)) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [BTZ.metric, AdSGravity.metric, Matrix.mul_apply, Matrix.diagonal_apply]
+  · linear_combination (-(L ^ 2 * r ^ 2) * (L * ℓ + 1)) * hL
+  · ring
+  · linear_combination (-(4 * G * J * L)) * hL
+  · ring
+  · linear_combination (-(4 * G * J * L)) * hL
+  · ring
 
 /-- Directly project the Lie derivative of the physical bulk metric to the two
 normalized null stresses. The same c as in the interval and Cardy formulas results. -/

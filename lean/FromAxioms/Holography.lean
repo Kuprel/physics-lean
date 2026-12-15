@@ -18,10 +18,15 @@ import FromAxioms.Scales
   We compute its exact value and its logarithmic asymptote. The central charge and
   the Cardy expression enter as inputs to the comparisons.
 * Two disjoint intervals have two noncrossing pairings. The shorter one switches
-  with the product of the lengths, and the mutual information is the positive part
-  of that gap. Three intervals have five noncrossing pairings, and those entropies
-  are monogamous. The same three facts hold for the regulated arc length, with
-  each width replaced by `regFactor`.
+  with the product of the lengths. `mutualInfo` defines S(A) + S(B) - S(AB), and
+  `mutualInfo_eq` shows it is the positive part of that gap. It is positive exactly
+  when the cross ratio exceeds one half. Three intervals have five noncrossing
+  pairings, and those entropies are monogamous. The same facts hold for the
+  regulated arc length, with each width replaced by `regFactor`.
+* For several intervals the entropy of the union is the least total length over the
+  noncrossing pairings of the endpoints by semicircles. This restriction is an input.
+  `crossing_pairing_longer` shows that for two intervals the crossing pairing is never
+  shorter. Curves that do not pair the endpoints by semicircles are not compared.
 
 The arguments follow Bousso, Flanagan and Marolf (hep-th/0305149) and
 Ryu and Takayanagi (hep-th/0603001). No equivalence of quantum theories is assumed here.
@@ -675,8 +680,9 @@ theorem sub_min_eq_max (x y : ℝ) : x - min x y = max 0 (x - y) := by
   · rw [min_eq_left h, sub_self, max_eq_left (sub_nonpos.mpr h)]
   · rw [min_eq_right h, max_eq_right (sub_nonneg.mpr h)]
 
-/-- Mutual information of two disjoint intervals in the logarithmic formula.
-The value is the amount by which the disconnected pairing exceeds the minimum. -/
+/-- The identity behind the mutual information of two disjoint intervals in the
+logarithmic formula: a number minus its minimum with another is the positive part of the
+gap. It is the algebra only. `mutualInfo_eq` states the result for `mutualInfo`. -/
 theorem mutual_information (κ ε a b c d : ℝ) (hκ : 0 ≤ κ) (hε : 0 < ε) (hab : a < b)
     (hbc : b < c) (hcd : c < d) :
     let disc := κ * Real.log ((b - a) / ε) + κ * Real.log ((d - c) / ε)
@@ -695,6 +701,78 @@ theorem mutual_information (κ ε a b c d : ℝ) (hκ : 0 ≤ κ) (hε : 0 < ε)
   refine ⟨sub_min_eq_max disc conn, ?_⟩
   rw [sub_min_eq_max]
   exact le_max_left 0 (disc - conn)
+
+/-- The entropy of the union of two disjoint intervals `[a, b]` and `[c, d]` under the
+Ryu-Takayanagi rule in its logarithmic form. The minimum runs over the two noncrossing
+ways of joining the four endpoints in pairs by semicircles. Restricting to these pairings
+is an input. `crossing_pairing_longer` shows that the remaining, crossing pairing is never
+shorter, but curves that do not pair the endpoints by semicircles are not compared. -/
+noncomputable def unionEntropy (κ ε a b c d : ℝ) : ℝ :=
+  min (κ * Real.log ((b - a) / ε) + κ * Real.log ((d - c) / ε))
+    (κ * Real.log ((d - a) / ε) + κ * Real.log ((c - b) / ε))
+
+/-- The mutual information `S(A) + S(B) - S(AB)` of two disjoint intervals, with each
+single interval given by its own arc and the union by `unionEntropy`. -/
+noncomputable def mutualInfo (κ ε a b c d : ℝ) : ℝ :=
+  κ * Real.log ((b - a) / ε) + κ * Real.log ((d - c) / ε) - unionEntropy κ ε a b c d
+
+/-- **Mutual information of two intervals.** It is `κ` times the positive part of the
+logarithm of `(b - a)(d - c) / ((d - a)(c - b))`, and it does not depend on the cutoff. -/
+theorem mutualInfo_eq (κ ε a b c d : ℝ) (hκ : 0 ≤ κ) (hε : 0 < ε) (hab : a < b)
+    (hbc : b < c) (hcd : c < d) :
+    mutualInfo κ ε a b c d =
+      κ * max 0 (Real.log ((b - a) * (d - c) / ((d - a) * (c - b)))) := by
+  have h1 : 0 < (b - a) / ε := div_pos (by linarith) hε
+  have h2 : 0 < (d - c) / ε := div_pos (by linarith) hε
+  have h3 : 0 < (d - a) / ε := div_pos (by linarith) hε
+  have h4 : 0 < (c - b) / ε := div_pos (by linarith) hε
+  have hgap : κ * Real.log ((b - a) / ε) + κ * Real.log ((d - c) / ε) -
+      (κ * Real.log ((d - a) / ε) + κ * Real.log ((c - b) / ε)) =
+      κ * Real.log ((b - a) * (d - c) / ((d - a) * (c - b))) := by
+    rw [← mul_add, ← mul_add, ← mul_sub, ← Real.log_mul h1.ne' h2.ne',
+      ← Real.log_mul h3.ne' h4.ne', ← Real.log_div (mul_pos h1 h2).ne' (mul_pos h3 h4).ne']
+    congr 2
+    field_simp
+  rw [mutualInfo, unionEntropy, sub_min_eq_max, hgap, mul_max_of_nonneg _ _ hκ, mul_zero]
+
+/-- **When two intervals share information.** For `κ > 0` the mutual information is
+positive exactly when the cross ratio `(b - a)(d - c) / ((c - a)(d - b))` exceeds one half.
+The proof uses Ptolemy's identity `(c - a)(d - b) = (b - a)(d - c) + (d - a)(c - b)`. -/
+theorem mutualInfo_pos_iff (κ ε a b c d : ℝ) (hκ : 0 < κ) (hε : 0 < ε) (hab : a < b)
+    (hbc : b < c) (hcd : c < d) :
+    0 < mutualInfo κ ε a b c d ↔ (c - a) * (d - b) < 2 * ((b - a) * (d - c)) := by
+  have hp : 0 < (d - a) * (c - b) := mul_pos (by linarith) (by linarith)
+  have hq : 0 < (b - a) * (d - c) := mul_pos (by linarith) (by linarith)
+  have ptolemy : (c - a) * (d - b) = (b - a) * (d - c) + (d - a) * (c - b) := by ring
+  rw [mutualInfo_eq κ ε a b c d hκ.le hε hab hbc hcd, mul_pos_iff_of_pos_left hκ,
+    lt_max_iff, lt_self_iff_false, false_or, Real.log_pos_iff (div_pos hq hp).le,
+    one_lt_div hp, ptolemy]
+  constructor <;> intro h <;> linarith
+
+/-- **The crossing pairing is never shorter.** Joining `a` to `c` and `b` to `d` gives a
+logarithmic length at least that of either noncrossing pairing, so `unionEntropy` is also
+the least over all three ways of pairing the four endpoints. The reason is Ptolemy's
+identity `(c - a)(d - b) = (b - a)(d - c) + (d - a)(c - b)`. -/
+theorem crossing_pairing_longer (κ ε a b c d : ℝ) (hκ : 0 ≤ κ) (hε : 0 < ε) (hab : a < b)
+    (hbc : b < c) (hcd : c < d) :
+    max (κ * Real.log ((b - a) / ε) + κ * Real.log ((d - c) / ε))
+        (κ * Real.log ((d - a) / ε) + κ * Real.log ((c - b) / ε)) ≤
+      κ * Real.log ((c - a) / ε) + κ * Real.log ((d - b) / ε) := by
+  have hpos : ∀ x y : ℝ, x < y → 0 < (y - x) / ε := fun x y h => div_pos (by linarith) hε
+  have key : ∀ p q r s : ℝ, 0 < p → 0 < q → 0 < r → 0 < s → p * q ≤ r * s →
+      κ * Real.log p + κ * Real.log q ≤ κ * Real.log r + κ * Real.log s := by
+    intro p q r s hp hq hr hs h
+    rw [← mul_add, ← mul_add, ← Real.log_mul hp.ne' hq.ne', ← Real.log_mul hr.ne' hs.ne']
+    exact mul_le_mul_of_nonneg_left (Real.log_le_log (mul_pos hp hq) h) hκ
+  have hca := hpos a c (hab.trans hbc)
+  have hdb := hpos b d (hbc.trans hcd)
+  have hε2 : 0 < ε * ε := mul_pos hε hε
+  refine max_le (key _ _ _ _ (hpos a b hab) (hpos c d hcd) hca hdb ?_)
+    (key _ _ _ _ (hpos a d (hab.trans (hbc.trans hcd))) (hpos b c hbc) hca hdb ?_)
+  · rw [div_mul_div_comm, div_mul_div_comm, div_le_div_iff_of_pos_right hε2]
+    nlinarith [mul_pos (sub_pos.mpr (hab.trans (hbc.trans hcd))) (sub_pos.mpr hbc)]
+  · rw [div_mul_div_comm, div_mul_div_comm, div_le_div_iff_of_pos_right hε2]
+    nlinarith [mul_pos (sub_pos.mpr hab) (sub_pos.mpr hcd)]
 
 /-- The product form of three-interval monogamy. Each factor is a length product
 of one noncrossing pairing, and the last minimum runs over all five. -/
@@ -1250,7 +1328,8 @@ theorem pairing_switch_reg (L ε a b c d : ℝ) (hL : 0 < L) (hε : 0 < ε)
   rw [two _ _ hUa hUc, two _ _ hUda hUgap, mul_le_mul_iff_of_pos_left hkap,
     sub_le_sub_iff_right, Real.log_le_log_iff (mul_pos hUa hUc) (mul_pos hUda hUgap)]
 
-/-- Mutual information of two disjoint intervals for the regulated length. -/
+/-- The identity behind the regulated mutual information, with the gap in closed form.
+`mutualInfoReg_eq` states the result for `mutualInfoReg`. -/
 theorem mutual_information_reg (L ε a b c d : ℝ) (hε : 0 < ε) (hab : 2 * ε < b - a)
     (hgap : 2 * ε < c - b) (hcd : 2 * ε < d - c) :
     let disc := surfaceLength L (b - a) ε + surfaceLength L (d - c) ε
@@ -1288,6 +1367,23 @@ theorem mutual_information_reg (L ε a b c d : ℝ) (hε : 0 < ε) (hab : 2 * ε
           Real.log (regFactor ε (d - a) * regFactor ε (c - b)) := by
     ring
   rw [hcancel, ← Real.log_div (mul_pos hUa hUc).ne' (mul_pos hUda hUgap).ne']
+
+/-- The mutual information of two disjoint intervals for the regulated arc length, as
+lengths: the two single arcs minus the shorter noncrossing pairing. Dividing by `4G`
+gives the entropy. -/
+noncomputable def mutualInfoReg (L ε a b c d : ℝ) : ℝ :=
+  surfaceLength L (b - a) ε + surfaceLength L (d - c) ε -
+    min (surfaceLength L (b - a) ε + surfaceLength L (d - c) ε)
+      (surfaceLength L (d - a) ε + surfaceLength L (c - b) ε)
+
+/-- The regulated mutual information is `2L` times the positive part of the logarithm of
+the ratio of `regFactor` products. -/
+theorem mutualInfoReg_eq (L ε a b c d : ℝ) (hL : 0 ≤ L) (hε : 0 < ε) (hab : 2 * ε < b - a)
+    (hgap : 2 * ε < c - b) (hcd : 2 * ε < d - c) :
+    mutualInfoReg L ε a b c d = 2 * L * max 0 (Real.log (regFactor ε (b - a) *
+      regFactor ε (d - c) / (regFactor ε (d - a) * regFactor ε (c - b)))) := by
+  obtain ⟨h1, h2⟩ := mutual_information_reg L ε a b c d hε hab hgap hcd
+  rw [mutualInfoReg, h1, h2, mul_max_of_nonneg _ _ (by positivity), mul_zero]
 
 /-- Monogamy for three disjoint intervals, using the regulated arc length. -/
 theorem three_region_monogamy_reg (L ε x1 x2 x3 x4 x5 x6 : ℝ) (hL : 0 ≤ L) (hε : 0 < ε)

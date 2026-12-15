@@ -16,6 +16,9 @@ For shear-free beams with the null energy condition, p can be the null energy
 density itself. For other beams the budget must also cover shear. The measured
 entropies of the two sheets and the reversed energy profiles are physical inputs.
 This is a sufficient-condition version of the argument in hep-th/0210295.
+
+`model_slab` shows that the hypotheses can hold with positive entropy: a model beam
+meets `Slab`, and so `Conditions`, in both directions.
 -/
 
 namespace FromAxioms.Bekenstein
@@ -225,5 +228,158 @@ theorem bekenstein_bound (μ : Measure X) (outward inward : X → Beam) (P : X �
     (∫ y, (outward y).entropy (2 * R) ∂μ) ≤
       2 * π * R * (∫ y, (∫ x in 0..2 * R, P y x) ∂μ) / ℏ := by
   exact (width_bound μ outward inward P hG hh H K ho hi he hs).trans_eq (by ring)
+
+/-! ## A model slab with positive entropy
+
+The hypotheses of `Slab` are not vacuous, even with positive entropy. Take a curvature
+tensor whose tidal matrix along the ray is the identity, and the stress that Einstein's
+equation with no cosmological term gives it, so the null energy is the constant
+`1 / (4πG)`. Rays that start parallel then focus as `cos x`, and the area of a cross
+section is `cos² x`. The entropy flux grows from zero at the largest rate the gradient
+condition allows. This is a consistency check of the hypotheses, not a model of a
+particular body.
+-/
+
+open FromAxioms.Horizon
+
+/-- The components of the two-form `e_m ∧ e_1` in an adapted frame. -/
+def wedge (m a b : Fin 4) : ℝ :=
+  (if a = m ∧ b = 1 then 1 else 0) - (if a = 1 ∧ b = m then 1 else 0)
+
+theorem wedge_skew (m a b : Fin 4) : wedge m a b = -wedge m b a := by
+  unfold wedge
+  simp only [and_comm]
+  ring
+
+/-- A curvature tensor with the two symmetries, built from two two-forms. -/
+def modelRiemann : Tensor := fun a b c e =>
+  wedge 2 a b * wedge 2 c e + wedge 3 a b * wedge 3 c e
+
+theorem model_symmetries : RiemannSymmetries modelRiemann := by
+  constructor
+  · intro a b c e
+    simp only [modelRiemann]
+    rw [wedge_skew 2 a b, wedge_skew 3 a b]
+    ring
+  · intro a b c e
+    simp only [modelRiemann]
+    ring
+
+/-- Along the ray the tidal matrix of the model is the identity. -/
+theorem model_tidal : tidal modelRiemann = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [tidal, modelRiemann, wedge, ray, quad_vec]
+
+theorem quad_smul (c : ℝ) (S : Form) (k : Fin 4 → ℝ) : quad (c • S) k = c * quad S k := by
+  simp [quad, Matrix.smul_mulVec, dotProduct_smul]
+
+/-- The model beam. `J = cos x`, `V = -sin x` and the entropy flux is `x / (2Gℏ)`. -/
+noncomputable def modelBeam (G ℏ : ℝ) : Beam where
+  J x := Real.cos x • (1 : Screen)
+  V x := (-Real.sin x) • (1 : Screen)
+  R _ := modelRiemann
+  T _ := (8 * π * G)⁻¹ • contraction modelRiemann
+  s x := x / (2 * (G * ℏ))
+  ds _ := 1 / (2 * (G * ℏ))
+
+theorem model_energy (G ℏ x : ℝ) : (modelBeam G ℏ).energy x = (8 * π * G)⁻¹ * 2 := by
+  change quad ((8 * π * G)⁻¹ • contraction modelRiemann) ray = _
+  rw [quad_smul, ← screen_trace model_symmetries, model_tidal]
+  simp
+
+theorem model_area (G ℏ x : ℝ) : (modelBeam G ℏ).area x = Real.cos x ^ 2 := by
+  simp [Beam.area, modelBeam]
+
+theorem model_theta_zero (G ℏ : ℝ) : theta (modelBeam G ℏ) 0 = 0 := by
+  simp [theta, expansion, deformation, modelBeam]
+
+/-- The beam evolves as required on any affine length up to one. -/
+theorem model_evolution {G ℏ L : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hL0 : 0 ≤ L) (hL : L ≤ 1) :
+    (modelBeam G ℏ).Evolution G ℏ L := by
+  have hπ : (8 * π * G) ≠ 0 := by positivity
+  refine ⟨hL0, fun _ _ => model_symmetries, fun _ _ => ⟨0, ?_⟩, fun x _ => ⟨?_, ?_⟩,
+    fun x hx => ?_, ?_, ?_, fun x _ => ?_, fun x _ => ?_⟩
+  · change contraction modelRiemann - (8 * π * G) • ((8 * π * G)⁻¹ • contraction modelRiemann)
+      = (0 : ℝ) • eta
+    rw [smul_smul, mul_inv_cancel₀ hπ, one_smul, sub_self, zero_smul]
+  · change HasDerivAt (fun x => Real.cos x • (1 : Screen)) ((-Real.sin x) • (1 : Screen)) x
+    rw [hasDerivAt_matrix_iff]
+    intro i j
+    simp only [Matrix.smul_apply, smul_eq_mul]
+    exact (Real.hasDerivAt_cos x).mul_const _
+  · change HasDerivAt (fun x => (-Real.sin x) • (1 : Screen))
+      (-(tidal modelRiemann * (Real.cos x • (1 : Screen)))) x
+    rw [model_tidal, one_mul, ← neg_smul, hasDerivAt_matrix_iff]
+    intro i j
+    simp only [Matrix.smul_apply, smul_eq_mul]
+    exact (Real.hasDerivAt_sin x).neg.mul_const _
+  · rw [model_area]
+    have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [hx.1, Real.pi_gt_three], by linarith [hx.2, Real.pi_gt_three]⟩
+    positivity
+  · simp [deformation, modelBeam, Matrix.IsSymm]
+  · exact continuousOn_id.div_const _
+  · exact (hasDerivAt_id x).div_const _
+  · change 1 / (2 * (G * ℏ)) ≤ 2 * π / ℏ * (modelBeam G ℏ).energy x
+    rw [model_energy]
+    apply le_of_eq
+    field_simp
+    ring
+
+theorem model_conditions {G ℏ L : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hL0 : 0 ≤ L) (hL : L ≤ 1) :
+    (modelBeam G ℏ).Conditions G ℏ L :=
+  (model_evolution hG hh hL0 hL).of_empty_cut hG hh (by simp [modelBeam])
+    (model_theta_zero G ℏ).le
+
+/-- The model carries positive entropy across any positive length up to one. -/
+theorem model_entropy_pos {G ℏ L : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hL0 : 0 < L) (hL : L ≤ 1) :
+    0 < (modelBeam G ℏ).entropy L := by
+  unfold Beam.entropy
+  simp only [model_area]
+  apply intervalIntegral.intervalIntegral_pos_of_pos_on _ _ hL0
+  · exact (by fun_prop : Continuous fun x => (modelBeam G ℏ).s x * Real.cos x ^ 2)
+      |>.intervalIntegrable _ _
+  · intro x hx
+    have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [hx.1, Real.pi_gt_three], by linarith [hx.2, Real.pi_gt_three]⟩
+    have hs : 0 < (modelBeam G ℏ).s x := by
+      change 0 < x / (2 * (G * ℏ))
+      exact div_pos hx.1 (by positivity)
+    positivity
+
+theorem shear_scalar (t : ℝ) : shear (t • (1 : Screen)) = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [shear] <;> ring
+
+/-- **The slab hypotheses can hold with positive entropy.** The model beam meets `Slab`
+with the null energy itself as the budget, on any width up to one, and carries positive
+entropy. The same beam, read in the opposite direction, has the same constant profile. -/
+theorem model_slab {G ℏ L : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hL0 : 0 < L) (hL : L ≤ 1) :
+    Slab (modelBeam G ℏ) G ℏ L (modelBeam G ℏ).energy ∧
+      Slab (modelBeam G ℏ) G ℏ L (fun x => (modelBeam G ℏ).energy (L - x)) ∧
+      0 < (modelBeam G ℏ).entropy L := by
+  have hs : Slab (modelBeam G ℏ) G ℏ L (modelBeam G ℏ).energy := by
+    refine shear_free hG (model_conditions hG hh hL0.le hL) (by simp [model_area])
+      (model_theta_zero G ℏ) ?_ ?_ ?_
+    · rw [show (modelBeam G ℏ).energy = fun _ => (8 * π * G)⁻¹ * 2 from
+        funext (model_energy G ℏ)]
+      exact continuousOn_const
+    · intro x _
+      rw [model_energy]
+      positivity
+    · intro x hx
+      have hc : Real.cos x ≠ 0 := (Real.cos_pos_of_mem_Ioo
+        ⟨by linarith [hx.1, Real.pi_gt_three], by linarith [hx.2, Real.pi_gt_three]⟩).ne'
+      have hinv : (Real.cos x • (1 : Screen))⁻¹ = (Real.cos x)⁻¹ • (1 : Screen) :=
+        Matrix.inv_eq_right_inv (by simp [smul_smul, inv_mul_cancel₀ hc])
+      change shear ((-Real.sin x) • (1 : Screen) * (Real.cos x • (1 : Screen))⁻¹) = 0
+      rw [hinv, smul_mul_smul_comm, one_mul]
+      exact shear_scalar _
+  refine ⟨hs, ?_, model_entropy_pos hG hh hL0 hL⟩
+  have he : (fun x => (modelBeam G ℏ).energy (L - x)) = (modelBeam G ℏ).energy := by
+    funext x
+    simp only [model_energy]
+  rw [he]
+  exact hs
 
 end FromAxioms.Bekenstein

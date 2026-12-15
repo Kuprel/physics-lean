@@ -8,12 +8,17 @@ Step 5 of the page puts two bits together and tests them with the CHSH game.
 * `chsh_deterministic`, `chsh_local_hidden_variables`: if the outcomes are fixed in advance by
   shared hidden data, the CHSH number is at most 2.
 * `corr_eq`: for the singlet state of two qubits the correlation is `-cos (a - b)`.
-* `singlet_entangled`: the singlet is not a product of one state for each bit.
+* `singlet_entangled`: the singlet is not a product of one real vector for each bit.
+  `singlet_entangled_complex` says the same for complex vectors. `Locc.singlet_not_separable`
+  shows more: no mixture of product states is the singlet.
 * `chsh_quantum`, `two_lt`: the singlet reaches `2√2`, which is more than 2.
-* `tsirelson_bound`: no quantum state and no quantum measurements reach more than `2√2`
-  (this is Mathlib's `tsirelson_inequality`, restated).
-* `entangling_dynamics`: a reversible, continuous interaction takes the product state `00`
-  through a family of entangled states towards `11`.
+* `tsirelson_bound`, `tsirelson_lower_bound`: for yes-or-no measurements on two sides that
+  commute, the CHSH operator lies between `-2√2` and `2√2` (Mathlib's `tsirelson_inequality`,
+  restated, and the same with two signs flipped). `Locc.tsirelson_state` turns this into the
+  bound `|tr(ρ S)| ≤ 2√2` for every density matrix `ρ` of a pair.
+* `entangling_dynamics`, `entangling_dynamics_maximal`: a reversible interaction, continuous in
+  time, takes the product state `00` through a family of entangled states. At `t = π/4` the
+  state is maximally entangled: each qubit alone is in the state `1/2` times the identity.
 -/
 
 namespace FromAxioms.Bell
@@ -120,12 +125,28 @@ theorem corr_eq (a b : ℝ) : corr a b = -Real.cos (a - b) := by
   simp [corr, singlet, Fintype.sum_prod_type, Fin.sum_univ_two, obs, Real.cos_sub]
   ring
 
-/-- The singlet is entangled. It cannot be made by giving each qubit a state of its own. -/
+/-- The singlet is entangled. It cannot be made by giving each qubit a state of its own. The
+vectors here are real. `singlet_entangled_complex` allows complex ones, and
+`Locc.singlet_not_separable` rules out mixtures of product states as well. -/
 theorem singlet_entangled : ¬ ∃ u v : Fin 2 → ℝ, ∀ i j, singlet (i, j) = u i * v j := by
   rintro ⟨u, v, h⟩
   have h00 : (0 : ℝ) = u 0 * v 0 := by simpa [singlet] using h 0 0
   have h01 : (1 : ℝ) = u 0 * v 1 := by simpa [singlet] using h 0 1
   have h10 : (-1 : ℝ) = u 1 * v 0 := by simpa [singlet] using h 1 0
+  rcases mul_eq_zero.mp h00.symm with h0 | h0
+  · rw [h0, zero_mul] at h01
+    exact one_ne_zero h01
+  · rw [h0, mul_zero] at h10
+    exact one_ne_zero (neg_eq_zero.mp h10)
+
+/-- The singlet is entangled, with complex amplitudes allowed. No pair of complex vectors `u`
+and `v` gives `singlet (i, j) = u i * v j`. -/
+theorem singlet_entangled_complex :
+    ¬ ∃ u v : Fin 2 → ℂ, ∀ i j, (singlet (i, j) : ℂ) = u i * v j := by
+  rintro ⟨u, v, h⟩
+  have h00 : (0 : ℂ) = u 0 * v 0 := by simpa [singlet] using h 0 0
+  have h01 : (1 : ℂ) = u 0 * v 1 := by simpa [singlet] using h 0 1
+  have h10 : (-1 : ℂ) = u 1 * v 0 := by simpa [singlet] using h 1 0
   rcases mul_eq_zero.mp h00.symm with h0 | h0
   · rw [h0, zero_mul] at h01
     exact one_ne_zero h01
@@ -160,15 +181,42 @@ theorem sqrt_two_cubed : (√2 : ℝ) ^ 3 = 2 * √2 := by
 
 /-- Tsirelson's bound, restated from Mathlib's `tsirelson_inequality`. Take any quantum setting.
 Each of the four measurements is self-adjoint and squares to one, and each measurement of the
-first party commutes with each measurement of the second. Then the CHSH combination is at most
-`2√2`. So no quantum state beats the size of the value in `chsh_quantum`. This is the top of the
-page's CHSH meter. -/
+first party commutes with each measurement of the second. Then the CHSH operator is at most
+`2√2` times the identity, in the order of a star-ordered ring. This is one side of an operator
+inequality. `tsirelson_lower_bound` gives the other side, and `Locc.tsirelson_state` takes the
+average in a density matrix: `|tr(ρ S)| ≤ 2√2`. So no quantum state beats the size of the value
+in `chsh_quantum`. This is the top of the page's CHSH meter. -/
 theorem tsirelson_bound {R : Type*} [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
     [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R] (A₀ A₁ B₀ B₁ : R)
     (T : IsCHSHTuple A₀ A₁ B₀ B₁) :
     A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ (2 * √2) • (1 : R) := by
   have h := tsirelson_inequality A₀ A₁ B₀ B₁ T
   rwa [sqrt_two_cubed] at h
+
+/-- **Tsirelson's bound from below.** Under the same hypotheses the CHSH operator is at least
+`-2√2` times the identity. The proof applies `tsirelson_bound` with `B₀` and `B₁` negated. -/
+theorem tsirelson_lower_bound {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
+    [StarOrderedRing R] [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R] (A₀ A₁ B₀ B₁ : R)
+    (T : IsCHSHTuple A₀ A₁ B₀ B₁) :
+    -((2 * √2) • (1 : R)) ≤ A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ := by
+  have T' : IsCHSHTuple A₀ A₁ (-B₀) (-B₁) :=
+    { A₀_inv := T.A₀_inv
+      A₁_inv := T.A₁_inv
+      B₀_inv := by rw [neg_sq]; exact T.B₀_inv
+      B₁_inv := by rw [neg_sq]; exact T.B₁_inv
+      A₀_sa := T.A₀_sa
+      A₁_sa := T.A₁_sa
+      B₀_sa := by rw [star_neg, T.B₀_sa]
+      B₁_sa := by rw [star_neg, T.B₁_sa]
+      A₀B₀_commutes := by rw [mul_neg, neg_mul, T.A₀B₀_commutes]
+      A₀B₁_commutes := by rw [mul_neg, neg_mul, T.A₀B₁_commutes]
+      A₁B₀_commutes := by rw [mul_neg, neg_mul, T.A₁B₀_commutes]
+      A₁B₁_commutes := by rw [mul_neg, neg_mul, T.A₁B₁_commutes] }
+  have h := tsirelson_bound A₀ A₁ (-B₀) (-B₁) T'
+  have e : A₀ * -B₀ + A₀ * -B₁ + A₁ * -B₀ - A₁ * -B₁
+      = -(A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁) := by noncomm_ring
+  rw [e] at h
+  exact neg_le.mpr h
 
 /-! ### A reversible interaction that entangles -/
 
@@ -239,7 +287,8 @@ theorem V_unitary (t : ℝ) : (V t)ᴴ * V t = 1 := by
   rw [comb_conjTranspose, comb_mul, h1, h2, one_smul, zero_smul, sub_zero]
 
 /-- Running the interaction for the time `s + t` is the same as running it for `t` and then
-for `s`. So the changes form a continuous family, as A4 of the page asks. -/
+for `s`. So the changes compose like time. That they also depend continuously on `t` is
+`V_continuous`. -/
 theorem V_add (s t : ℝ) : V (s + t) = V s * V t := by
   have e1 : ((Real.cos (s + t) : ℝ) : ℂ) = (Real.cos s : ℂ) * (Real.cos t : ℂ)
       + ((Real.sin s : ℂ) * Complex.I) * ((Real.sin t : ℂ) * Complex.I) := by
@@ -254,6 +303,13 @@ theorem V_add (s t : ℝ) : V (s + t) = V s * V t := by
     ring
   unfold V
   rw [comb_mul, e1, e2]
+
+/-- The changes `V t` depend continuously on the time `t`. -/
+theorem V_continuous : Continuous V := by
+  unfold V
+  exact ((Complex.continuous_ofReal.comp Real.continuous_cos).smul continuous_const).sub
+    (((Complex.continuous_ofReal.comp Real.continuous_sin).mul continuous_const).smul
+      continuous_const)
 
 /-- The top left entry of the first column of `V t`. -/
 private lemma V_00 (t : ℝ) : V t (0, 0) (0, 0) = (Real.cos t : ℂ) := by
@@ -312,14 +368,46 @@ theorem V_entangles (t : ℝ) (ht : Real.sin t * Real.cos t ≠ 0) :
 /-- A reversible interaction makes entanglement. There is a family `U t` of unitary matrices on
 two qubits that starts at the identity and composes like time. At every time `t` with
 `sin t * cos t ≠ 0` it has turned the product state `00` into a state that is not a product.
-The family used is `V t = cos t - i sin t (σx ⊗ σx)`. Step 5 of the page dials a pair from a
-product state to a fully entangled one. This says a continuous reversible change can do that. -/
+The family used is `V t = cos t - i sin t (σx ⊗ σx)`. This statement does not include that the
+family is continuous, nor how entangled the state gets. `entangling_dynamics_maximal` adds both:
+the family is continuous, and at `t = π/4` the state is maximally entangled. -/
 theorem entangling_dynamics :
     ∃ U : ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,
       U 0 = 1 ∧ (∀ t, (U t)ᴴ * U t = 1) ∧ (∀ s t, U (s + t) = U s * U t) ∧
       ∀ t, Real.sin t * Real.cos t ≠ 0 →
         ¬ ∃ u v : Fin 2 → ℂ, ∀ i j, (U t).mulVec (Pi.single (0, 0) 1) (i, j) = u i * v j :=
   ⟨V, V_zero, V_unitary, V_add, V_entangles⟩
+
+/-- Alice's reduced state of a vector `ψ` of two qubits: `ρ_A = tr_B |ψ⟩⟨ψ|`, with entries
+`∑ j, ψ (i, j) * conj (ψ (i', j))`. -/
+def reducedA (ψ : Fin 2 × Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.of fun i i' => ∑ j, ψ (i, j) * star (ψ (i', j))
+
+/-- At `t = π/4` the interaction has made a maximally entangled state from `00`: Alice's reduced
+state is `1/2` times the identity, so her qubit alone is completely random. -/
+theorem V_quarter_maximal :
+    reducedA ((V (Real.pi / 4)).mulVec (Pi.single (0, 0) 1)) = (1 / 2 : ℂ) • 1 := by
+  have h2 : (√2 / 2 : ℝ) * (√2 / 2) = 1 / 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+  rw [V_state, Real.cos_pi_div_four, Real.sin_pi_div_four]
+  generalize (√2 / 2 : ℝ) = c at h2 ⊢
+  ext i i'
+  fin_cases i <;> fin_cases i' <;>
+    simp [reducedA, Fin.sum_univ_two, Complex.ext_iff] <;> nlinarith [h2]
+
+/-- **A continuous interaction dials a product state to a maximally entangled one.** The family
+`U t` of unitary matrices on two qubits is continuous in `t`, starts at the identity and
+composes like time. At every time with `sin t * cos t ≠ 0` it has turned the product state `00`
+into a state that is not a product, and at `t = π/4` Alice's reduced state is `1/2` times the
+identity. This is what Step 5 of the page means by dialing a pair from a product state to a
+fully entangled one. -/
+theorem entangling_dynamics_maximal :
+    ∃ U : ℝ → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ, Continuous U ∧
+      U 0 = 1 ∧ (∀ t, (U t)ᴴ * U t = 1) ∧ (∀ s t, U (s + t) = U s * U t) ∧
+      (∀ t, Real.sin t * Real.cos t ≠ 0 →
+        ¬ ∃ u v : Fin 2 → ℂ, ∀ i j, (U t).mulVec (Pi.single (0, 0) 1) (i, j) = u i * v j) ∧
+      reducedA ((U (Real.pi / 4)).mulVec (Pi.single (0, 0) 1)) = (1 / 2 : ℂ) • 1 :=
+  ⟨V, V_continuous, V_zero, V_unitary, V_add, V_entangles, V_quarter_maximal⟩
 
 end
 

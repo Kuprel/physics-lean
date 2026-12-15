@@ -25,8 +25,12 @@ Three facts of quantum field theory are cited and not proved here.
    condition. For a field at rest it comes from a sum over images, one for each turn of
    imaginary time.
 3. The number of quanta that an observer counts in a mode is `β²`, where the Bogoliubov
-   coefficients `α` and `β` of the mode obey `α² - β² = 1`. Their ratio is fixed by how the
-   mode continues across the horizon.
+   coefficients `α` and `β` of the mode obey `α² - β² = 1`. Here `α` and `β` are the sizes of
+   the mode on the observer's side of the horizon and on the far side, after the mode is
+   continued around the horizon in the direction that Lean's principal branch of the complex
+   power takes. That direction is the one fixed by positive frequency for a freely falling
+   observer. The ratio `β / α` then follows from the mode, see
+   `planck_at_unruh_from_modes`.
 
 One definition is also taken from general relativity: the surface gravity of a black hole is
 `c² f'(r_s) / 2`, where `f r = 1 - r_s / r`.
@@ -47,14 +51,27 @@ One definition is also taken from general relativity: the surface gravity of a b
 * `norm_cpow_I_of_neg`, `norm_continued_mode`, `mode_weight_ratio`: a mode `x ^ (i μ)`
   continued to the other side of the horizon changes size by the factor `e ^ (-π μ)`.
 * `planck_from_bogoliubov`, `planck_from_modes`, `planck_at_unruh_temperature`: with fact 3
-  this gives Planck's law at the same temperature.
+  this gives Planck's law at the same temperature. The first and the last take the ratio
+  `β² = e ^ (-2 π c ω / a) α²` as a hypothesis, which is the Boltzmann factor itself.
+* `null_coordinate`, `rindler_mode_eq_cpow`, `unruh_mode_ratio`, `planck_at_unruh_from_modes`:
+  the observer's mode of frequency `ω` is `x ^ (i μ)` in the light-cone coordinate `x`, with
+  `μ = c ω / a`. So the ratio comes from the mode, and with fact 3 alone the observer counts
+  Planck's number of quanta at Unruh's temperature. `unruh_modes_normalizable` shows the
+  normalization can be met.
 * `surfaceGravity_schwarzschild`, `hawking_temperature`: the surface gravity of a black hole
   is `c⁴ / (4 G M)`, and the same rule then gives Hawking's temperature.
 * `properDistance_hasDerivAt`, `properDistance_continuousAt`, `near_horizon_limit`: close to
   the horizon of a black hole the geometry is the one seen by an accelerated observer.
 * `euclidean_speed`, `euclidean_periodic`, `euclidean_no_smaller_period`: in imaginary time
-  that geometry is a flat plane in polar coordinates, and it closes up only with the period
-  `2 π c / κ`.
+  that geometry is a flat plane in polar coordinates, and the polar angle first comes back
+  after the imaginary time `2 π c / κ`.
+* `properDistance_pos`, `cone_ratio_tendsto`, `no_cone_iff`, `no_cone_at_period`: in the
+  imaginary-time geometry of the black hole, a small circle around the horizon has
+  circumference over radius tending to `P κ / c` when imaginary time has period `P`. There is
+  no cone point at the horizon exactly when this limit is `2 π`, that is when `P = 2 π c / κ`.
+* `hawking_temperature_of_no_cone`: if the period of imaginary time leaves no cone point,
+  then with fact 2 the temperature is Hawking's. That the state of the fields has this period,
+  the state that is regular at the horizon, is taken as given.
 -/
 
 namespace FromAxioms.Unruh
@@ -497,7 +514,11 @@ theorem mode_weight_ratio (x μ : ℝ) (hx : 0 < x) :
 `β² = e ^ (-2 π ω / a) α²`, then
 `β² = 1 / (e ^ (2 π ω / a) - 1)`. By fact 3 this is the number of quanta of frequency `ω`
 that the observer counts. It is Planck's law at the temperature `a / (2 π)`, in units with
-`ħ = c = k_B = 1`. The assumptions can be met, see `bogoliubov_exists`. -/
+`ħ = c = k_B = 1`. The assumptions can be met, see `bogoliubov_exists`.
+
+The second hypothesis is the Boltzmann factor at that temperature, so this theorem alone
+does not explain where the temperature comes from. `planck_at_unruh_from_modes` derives the
+ratio from the mode. -/
 theorem planck_from_bogoliubov (α β ω a : ℝ) (ha : 0 < a) (hω : 0 < ω)
     (h1 : α ^ 2 - β ^ 2 = 1) (h2 : β ^ 2 = Real.exp (-(2 * π * ω / a)) * α ^ 2) :
     β ^ 2 = 1 / (Real.exp (2 * π * ω / a) - 1) := by
@@ -554,9 +575,11 @@ theorem planck_exponent (hbar c kB a ω : ℝ) (hh : hbar ≠ 0) (hc : c ≠ 0) 
   have hπ := Real.pi_ne_zero
   field_simp
 
-/-- **Planck's law at Unruh's temperature, in ordinary units.** The weight across the
-horizon for a mode of frequency `ω` is `e ^ (-2 π c ω / a)`. Then the number of quanta is
-`1 / (e ^ (ħ ω / (k_B T)) - 1)` with `T` the temperature of `unruh_temperature`. -/
+/-- **Planck's law at Unruh's temperature, in ordinary units.** Suppose the weight across the
+horizon for a mode of frequency `ω` is `e ^ (-2 π c ω / a)`, the hypothesis `h2`. Then the
+number of quanta is `1 / (e ^ (ħ ω / (k_B T)) - 1)` with `T` the temperature of
+`unruh_temperature`. `planck_at_unruh_from_modes` proves the same with `h2` taken from the
+mode. -/
 theorem planck_at_unruh_temperature (hbar c kB a ω α β : ℝ) (hh : 0 < hbar) (hc : 0 < c)
     (hk : 0 < kB) (ha : 0 < a) (hω : 0 < ω) (h1 : α ^ 2 - β ^ 2 = 1)
     (h2 : β ^ 2 = Real.exp (-(2 * π * (c * ω) / a)) * α ^ 2) :
@@ -609,7 +632,11 @@ theorem surfaceGravity_schwarzschild (G c M : ℝ) (hG : 0 < G) (hc : 0 < c) (hM
 
 /-- **Hawking's temperature.** Put the surface gravity in the place of the acceleration.
 The period of imaginary time is `2 π c / κ`, and the temperature that goes with it is
-`ħ c³ / (8 π G M k_B)`, the formula of `FromAxioms.Scales.temperature`. -/
+`ħ c³ / (8 π G M k_B)`, the formula of `FromAxioms.Scales.temperature`.
+
+This theorem only evaluates fact 2 at the period `2 π c / κ`. Why the period is `2 π c / κ`
+is `hawking_temperature_of_no_cone`: it is the one period with no cone point at the horizon
+of the imaginary-time geometry. -/
 theorem hawking_temperature (G hbar c kB M : ℝ) (hG : 0 < G) (hc : 0 < c) (hk : 0 < kB)
     (hM : 0 < M) :
     kmsTemperature hbar kB (2 * π * c / surfaceGravity c (2 * G * M / c ^ 2))
@@ -868,8 +895,9 @@ theorem euclidean_periodic (w ρ τ : ℝ) (hw : w ≠ 0) :
   rw [h, Real.cos_add_two_pi, Real.sin_add_two_pi]
 
 /-- **It comes back no sooner.** Away from the horizon, where `ρ ≠ 0`, no imaginary time
-shorter than `2 π / w` brings the point back. So the plane closes up smoothly only when
-imaginary time has the period `2 π / w = 2 π c / κ`. -/
+`T` with `0 < T < 2 π / w` brings the point back. This is a statement about the polar angle
+only. It does not show that other periods leave a cone point at `ρ = 0`. That is
+`no_cone_iff`, for the geometry of the black hole itself. -/
 theorem euclidean_no_smaller_period (w ρ T : ℝ) (hw : 0 < w) (hρ : ρ ≠ 0) (hT : 0 < T)
     (hlt : T < 2 * π / w) :
     (ρ * Real.cos (w * T), ρ * Real.sin (w * T))
@@ -886,5 +914,167 @@ theorem euclidean_no_smaller_period (w ρ T : ℝ) (hw : 0 < w) (hρ : ρ ≠ 0)
     linarith
   have h0 := (Real.cos_eq_one_iff_of_lt_of_lt (by linarith [Real.pi_pos]) hwT2).mp hcos
   linarith
+
+/-! ## The ratio of the two coefficients, from the mode -/
+
+/-- The light-cone coordinate `t - x / c` of the accelerated observer, scaled by `-a / c`, is
+`e ^ (-a τ / c)`. It is positive on the observer's side of the horizon and would be negative
+on the far side. -/
+theorem null_coordinate (c a τ : ℝ) (hc : c ≠ 0) (ha : a ≠ 0) :
+    -(a * (obsT c a τ - obsX c a τ / c)) / c = Real.exp (-(a * τ / c)) := by
+  unfold obsT obsX
+  rw [Real.sinh_eq, Real.cosh_eq]
+  field_simp
+  ring
+
+/-- **The observer's mode is a power of the light-cone coordinate.** A wave of frequency `ω`
+in the observer's own time, `e ^ (-i ω τ)`, is `x ^ (i μ)` with `x` the scaled light-cone
+coordinate of `null_coordinate` and `μ = c ω / a`. This is the mode to which
+`mode_weight_ratio` applies. -/
+theorem rindler_mode_eq_cpow (c a ω τ : ℝ) (hc : c ≠ 0) (ha : a ≠ 0) :
+    Complex.exp (-(Complex.I * (ω : ℂ) * (τ : ℂ)))
+      = ((-(a * (obsT c a τ - obsX c a τ / c)) / c : ℝ) : ℂ)
+          ^ (Complex.I * ((c * ω / a : ℝ) : ℂ)) := by
+  rw [null_coordinate c a τ hc ha]
+  have hx : ((Real.exp (-(a * τ / c)) : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast (Real.exp_pos _).ne'
+  rw [Complex.cpow_def_of_ne_zero hx, ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp]
+  have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha
+  have hc' : (c : ℂ) ≠ 0 := by exact_mod_cast hc
+  congr 1
+  push_cast
+  field_simp
+
+/-- **The ratio of the two coefficients, from the mode.** Take the mode `x ^ (i μ)` with
+`μ = c ω / a` and one common factor `N` on both sides of the horizon. Let `α` be its size on
+the near side and `β` its size on the far side, continued by Lean's principal branch. Then
+`β² = e ^ (-2 π c ω / a) α²`. This is the hypothesis `h2` of
+`planck_at_unruh_temperature`, now proved. -/
+theorem unruh_mode_ratio (c a ω x N : ℝ) (hx : 0 < x) :
+    (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      = Real.exp (-(2 * π * (c * ω) / a))
+        * (N * ‖((x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2 := by
+  rw [mul_pow, mul_pow, mode_weight_ratio x _ hx]
+  rw [show 2 * π * (c * ω / a) = 2 * π * (c * ω) / a by ring]
+  ring
+
+/-- **Planck's law at Unruh's temperature, from the mode.** With `α` and `β` the sizes of the
+mode `x ^ (i c ω / a)` on the two sides of the horizon, as in `unruh_mode_ratio`, and
+`α² - β² = 1`, the number `β²` that fact 3 counts is `1 / (e ^ (ħ ω / (k_B T)) - 1)` with `T`
+Unruh's temperature. No ratio of the coefficients is assumed. -/
+theorem planck_at_unruh_from_modes (hbar c kB a ω x N : ℝ) (hh : 0 < hbar) (hc : 0 < c)
+    (hk : 0 < kB) (ha : 0 < a) (hω : 0 < ω) (hx : 0 < x)
+    (hnorm : (N * ‖((x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      - (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2 = 1) :
+    (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      = 1 / (Real.exp (hbar * ω / (kB * kmsTemperature hbar kB (2 * π * c / a))) - 1) :=
+  planck_at_unruh_temperature hbar c kB a ω _ _ hh hc hk ha hω hnorm
+    (unruh_mode_ratio c a ω x N hx)
+
+/-- The normalization of `planck_at_unruh_from_modes` can be met. -/
+theorem unruh_modes_normalizable (c a ω x : ℝ) (hc : 0 < c) (ha : 0 < a) (hω : 0 < ω)
+    (hx : 0 < x) :
+    ∃ N : ℝ, 0 < N ∧ (N * ‖((x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      - (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2 = 1 := by
+  rw [norm_cpow_I_of_pos x _ hx, norm_cpow_I_of_neg x _ hx]
+  have hp : 0 < π * (c * ω / a) := by positivity
+  have hE : Real.exp (-(π * (c * ω / a))) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hE0 := Real.exp_pos (-(π * (c * ω / a)))
+  generalize Real.exp (-(π * (c * ω / a))) = e at hE hE0
+  have hd : 0 < 1 - e ^ 2 := by nlinarith
+  refine ⟨1 / √(1 - e ^ 2), by positivity, ?_⟩
+  rw [mul_pow, mul_pow, div_pow, Real.sq_sqrt hd.le, one_pow,
+    ← mul_sub, one_div_mul_cancel hd.ne']
+
+/-! ## Distance from the horizon -/
+
+/-- The proper distance from the horizon is positive outside it. -/
+theorem properDistance_pos (rs r : ℝ) (hrs : 0 < rs) (hr : rs < r) :
+    0 < properDistance rs r := by
+  unfold properDistance
+  have h1 : 0 < √(r * (r - rs)) :=
+    Real.sqrt_pos.mpr (mul_pos (hrs.trans hr) (sub_pos.mpr hr))
+  have hA : 1 ≤ √(r / rs) := by
+    rw [Real.one_le_sqrt]
+    rw [one_le_div hrs]
+    exact hr.le
+  have h2 : 0 ≤ Real.log (√(r / rs) + √(r / rs - 1)) :=
+    Real.log_nonneg (by linarith [Real.sqrt_nonneg (r / rs - 1)])
+  have h3 : 0 ≤ rs * Real.log (√(r / rs) + √(r / rs - 1)) := mul_nonneg hrs.le h2
+  linarith
+
+/-! ## The period from the geometry of a black hole
+
+In imaginary time `t = -i τ` the geometry outside a black hole is
+`f r c² dτ² + dr² / f r`, with no sign change. Let `τ` repeat with the period `P`. A small
+circle at the radius `r` around the horizon then has circumference `c √(f r) P` and radius
+`properDistance rs r`. The geometry has no cone point at the horizon exactly when
+circumference over radius tends to `2 π` there. This is the argument of Gibbons and Hawking.
+-/
+
+/-- **The cone angle at the horizon.** When imaginary time has the period `P`, circumference
+over radius of small circles around the horizon tends to `P κ / c`, with `κ` the surface
+gravity. -/
+theorem cone_ratio_tendsto (c rs P : ℝ) (hc : 0 < c) (hrs : 0 < rs) :
+    Filter.Tendsto (fun r => c * P * √(lapse rs r) / properDistance rs r)
+      (nhdsWithin rs (Set.Ioi rs)) (nhds (P * surfaceGravity c rs / c)) := by
+  have hκ : 0 ≤ surfaceGravity c rs / c ^ 2 := by
+    rw [surfaceGravity_eq c rs hrs.ne']
+    positivity
+  have h1 := (near_horizon_surface_gravity c rs hc hrs).sqrt
+  rw [Real.sqrt_sq hκ] at h1
+  have h2 := h1.const_mul (c * P)
+  have h3 : c * P * (surfaceGravity c rs / c ^ 2) = P * surfaceGravity c rs / c := by
+    field_simp
+  rw [h3] at h2
+  refine h2.congr' ?_
+  refine eventually_nhdsWithin_of_forall fun r hr => ?_
+  have hρ := properDistance_pos rs r hrs hr
+  simp only
+  rw [Real.sqrt_div' _ (sq_nonneg _), Real.sqrt_sq hρ.le]
+  ring
+
+/-- **No cone point exactly at the period `2 π c / κ`.** The limit `P κ / c` of
+`cone_ratio_tendsto` is `2 π` exactly when `P = 2 π c / κ`. -/
+theorem no_cone_iff (c rs P : ℝ) (hc : 0 < c) (hrs : 0 < rs) :
+    P * surfaceGravity c rs / c = 2 * π ↔ P = 2 * π * c / surfaceGravity c rs := by
+  have hκ : 0 < surfaceGravity c rs := by
+    rw [surfaceGravity_eq c rs hrs.ne']
+    positivity
+  constructor
+  · intro h
+    field_simp
+    field_simp at h
+    linarith
+  · intro h
+    rw [h]
+    field_simp
+
+/-- At the period `2 π c / κ` the cone ratio tends to `2 π`. -/
+theorem no_cone_at_period (c rs : ℝ) (hc : 0 < c) (hrs : 0 < rs) :
+    Filter.Tendsto (fun r => c * (2 * π * c / surfaceGravity c rs) * √(lapse rs r)
+        / properDistance rs r) (nhdsWithin rs (Set.Ioi rs)) (nhds (2 * π)) := by
+  have h := cone_ratio_tendsto c rs (2 * π * c / surfaceGravity c rs) hc hrs
+  rwa [(no_cone_iff c rs _ hc hrs).mpr rfl] at h
+
+/-- **Hawking's temperature from a smooth horizon.** Suppose the period `P` of imaginary time
+leaves no cone point at the horizon of a black hole of mass `M`. Then `P = 2 π c / κ`, and
+with fact 2 the temperature is Hawking's. That the state of the fields has this period, the
+state that is regular at the horizon, is taken as given. `no_cone_at_period` shows the
+hypothesis can be met. -/
+theorem hawking_temperature_of_no_cone (G hbar c kB M P : ℝ) (hG : 0 < G) (hc : 0 < c)
+    (hk : 0 < kB) (hM : 0 < M)
+    (hP : Filter.Tendsto
+      (fun r => c * P * √(lapse (2 * G * M / c ^ 2) r) / properDistance (2 * G * M / c ^ 2) r)
+      (nhdsWithin (2 * G * M / c ^ 2) (Set.Ioi (2 * G * M / c ^ 2))) (nhds (2 * π))) :
+    P = 2 * π * c / surfaceGravity c (2 * G * M / c ^ 2) ∧
+      kmsTemperature hbar kB P = FromAxioms.Scales.temperature G hbar c kB M := by
+  have hrs : 0 < 2 * G * M / c ^ 2 := by positivity
+  have h := cone_ratio_tendsto c _ P hc hrs
+  have heq := tendsto_nhds_unique h hP
+  have hPeq := (no_cone_iff c _ P hc hrs).mp heq
+  refine ⟨hPeq, ?_⟩
+  rw [hPeq]
+  exact hawking_temperature G hbar c kB M hG hc hk hM
 
 end FromAxioms.Unruh

@@ -20,8 +20,17 @@ quaternionic) against the two conditions, and it proves two small facts used in 
 formulas as the real dimensions of the Hermitian matrices. `hermitian_counts` compares
 them with the complex count `Composite.hermitian_count`.
 
-Nothing here says which exponent nature picks. That `r = 2` is the one that survives is a
-cited theorem on the page and is not proved in this file.
+Nothing here says which exponent nature picks, and the count alone does not pick complex
+numbers: classical probability (`r = 1`) passes it too (`four_theories`). Among the three
+quantum theories of the figure it keeps only the complex one; classical probability is ruled
+out by A4 (a continuous flip of the poles), not by the count.
+
+That `r = 2` is the one that survives is checked in other files:
+`ThreeDimensions.three_of_counting` reads `d = 3, r = 2` off the count once `2 ≤ d ≤ 3`, and
+`Turns.bit_has_three_dimensions` proves `d = 3` for a ball-shaped bit and a pair of such bits.
+Two inputs there remain open: the cited theorem `Turns.TurnsFromTransitivity` on groups that
+move every point of a sphere to every other, and the chart of the bit onto the ball used for
+pairs, which no theorem supplies yet.
 -/
 
 namespace FromAxioms.Counting
@@ -399,6 +408,15 @@ and complex quantum theory is `r = 2`. -/
 theorem classical_and_complex_exponents :
     (∀ N, Kclassical N = N ^ 1) ∧ (∀ N, Kcomplex N = N ^ 2) :=
   ⟨fun N => (pow_one N).symm, fun _ => rfl⟩
+
+/-- **The four theories against the count.** The counts of classical probability and of complex
+quantum theory multiply when systems are joined. Those of real and of quaternionic quantum
+theory do not. So the count rules out real and quaternionic quantum theory, and keeps both
+classical probability and complex quantum theory. -/
+theorem four_theories :
+    CountMultiplies Kclassical ∧ CountMultiplies Kcomplex ∧
+      ¬ CountMultiplies Kreal ∧ ¬ CountMultiplies Kquaternion :=
+  ⟨classical_multiplies, complex_multiplies, real_not_multiplies, quaternion_not_multiplies⟩
 
 /-! ## Hermitian counts for the three division algebras -/
 

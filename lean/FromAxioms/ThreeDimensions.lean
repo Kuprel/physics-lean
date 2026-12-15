@@ -768,7 +768,15 @@ theorem two_le_of_smooth_flip {d : ℕ} (hd : 0 < d) (R : ℝ → Matrix (Fin d)
 /-- **The bit has three dimensions.** The ball admits a continuous flip of its pole, so
 Step 1 says it is not the classical bit and the dimension is at least two. The link forces
 the dimension to be at most three. The counting of Step 3 then leaves only three, with
-`r = 2`. -/
+`r = 2`.
+
+The path `R` is a free hypothesis here, not tied to the symmetries of any state space. So
+`hR`, `hcont`, `h0` and `hflip` together say no more than `2 ≤ n + 1`: in dimension two or
+more a turn in the plane of the last two coordinates meets them, as
+`Reversible.ball_can_flip_smoothly` does in three after rescaling time so the flip comes at
+`t = 1`, and in dimension one nothing does. The
+A4 content, that the symmetries of the bit supply such a path, is
+`AffineBit.two_le_of_affine_bit` and `Turns.two_le_of_bitGroup`. -/
 theorem bit_has_three_dimensions (𝒮 : Set (Pair n))
     (hP : ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,

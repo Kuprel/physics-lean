@@ -16,6 +16,9 @@ and has an interior, two further facts follow.
 * `reversible_compact`: in finitely many dimensions the family is compact.
 * `symmetry_topologicalGroup`, `symmetry_compactSpace`: with the topology of
   that embedding, the family is a compact topological group.
+* `reversible_compact_of_finiteShape`, `symmetry_topologicalGroup_of_finiteShape`,
+  `symmetry_compactSpace_of_finiteShape`: the same, from `FiniteShape`, which is A1.
+  `finiteShape_closedBall` shows that A1 can hold.
 
 The straight-line shape is the meaning of a reversible change used here. That
 the state set is closed and bounded, in finitely many dimensions, is A1, taken
@@ -592,6 +595,32 @@ theorem symmetry_compactSpace {S : Set V} (hS : IsCompact S)
       exact ⟨⟨e, he⟩, trivial, rfl⟩
   rw [him]
   exact reversible_compact hS hInt
+
+/-! ## The same results from A1 as stated -/
+
+/-- **A1 gives a compact family.** The family of reversible changes is compact for every
+state set with the shape A1 asks for. -/
+theorem reversible_compact_of_finiteShape {S : Set V} (hA1 : FiniteShape S) :
+    IsCompact (chart '' reversible S) :=
+  reversible_compact hA1.1 hA1.2
+
+/-- **A1 gives a topological group.** -/
+theorem symmetry_topologicalGroup_of_finiteShape {S : Set V} (hA1 : FiniteShape S) :
+    IsTopologicalGroup (Symmetry S) :=
+  symmetry_topologicalGroup hA1.1 hA1.2
+
+/-- **A1 gives a compact group.** The reversible changes of a state set with the shape A1
+asks for form a compact topological group. -/
+theorem symmetry_compactSpace_of_finiteShape {S : Set V} (hA1 : FiniteShape S) :
+    CompactSpace (Symmetry S) :=
+  symmetry_compactSpace hA1.1 hA1.2
+
+/-- **A1 can hold.** In finitely many dimensions the closed unit ball has the shape A1 asks
+for. -/
+theorem finiteShape_closedBall : FiniteShape (closedBall (0 : V) 1) := by
+  refine ⟨isCompact_closedBall _ _, 0, ?_⟩
+  rw [interior_closedBall _ one_ne_zero]
+  exact mem_ball_self one_pos
 
 end
 

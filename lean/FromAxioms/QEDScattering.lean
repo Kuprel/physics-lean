@@ -17,7 +17,11 @@ choose a distributional prescription at a pole.
   require no soft-momentum limit.
 
 The tree rules specify which diagrams to sum and how to attach a polarization to
-a vertex. These are physical inputs, as are the external Dirac equations.
+a vertex. These are physical inputs, as are the external Dirac equations. The sign of the
+static exchange is part of the rules. `static_exchange_field_energy` checks it against
+Maxwell's energy density: the exchange is the cross term of the energy of the two fields.
+The current of a charge at rest is derived from the Dirac current of the rest spinor,
+normalized to one particle (`restCurrent_eq_chargeCurrent`).
 -/
 
 namespace FromAxioms.QEDScattering
@@ -110,7 +114,9 @@ theorem photon_solves_wave {A : Type*} [CommRing A] [Algebra ℝ A]
   rw [Maxwell.flat_current_eq_candidate δ k _ φ hφ, (photon_maxwell ξ k J hk hc).1]
 
 /-- With the mostly-plus metric we use minus the current contraction for the
-static interaction kernel. -/
+static interaction kernel. The minus sign is part of the given rule of the lowest order.
+`static_exchange_field_energy` checks that it is the sign of the field's energy: for two
+charges at rest the exchange is the cross term of Maxwell's energy density of their fields. -/
 noncomputable def exchange (ξ : ℝ) (k J J' : Four) : ℝ := -kdot J' (photon ξ k J)
 
 theorem exchange_conserved (ξ : ℝ) (k J J' : Four) (hc : kdot k J = 0) :
@@ -126,6 +132,68 @@ theorem static_exchange (ξ q₁ q₂ : ℝ) (k : Four) (h0 : k 0 = 0) :
     simp [kdot, Fin.sum_univ_four, h0]
   rw [exchange_conserved _ _ _ _ hc, Forces.ksq_eq]
   simp [kdot, sgn, Fin.sum_univ_four, h0, sq, mul_comm q₁ q₂]
+
+/-! ### Why the exchange carries a minus sign -/
+
+/-- The field strength of a plane-wave potential with wave vector `k`:
+`F μ ν = k μ * A ν - k ν * A μ`, with the common factor of `i` from the derivative dropped. -/
+def waveField (k A : Four) : Fin 4 → Fin 4 → ℝ := fun μ ν => k μ * A ν - k ν * A μ
+
+/-- The energy density of the field, the time-time entry of Maxwell's energy and momentum
+`Forces.maxwellStress`, is half the sum of the squares of the six entries of the field. -/
+theorem wave_energy (k A : Four) :
+    Forces.maxwellStress (waveField k A) 0 0 =
+      (waveField k A 0 1 ^ 2 + waveField k A 0 2 ^ 2 + waveField k A 0 3 ^ 2 +
+        waveField k A 1 2 ^ 2 + waveField k A 1 3 ^ 2 + waveField k A 2 3 ^ 2) / 2 := by
+  simp only [Forces.maxwellStress, waveField, Fin.sum_univ_four, Forces.sgn_0, Forces.sgn_1,
+    Forces.sgn_2, Forces.sgn_3, Forces.eta_00]
+  ring
+
+/-- The energy of the field is never negative. -/
+theorem wave_energy_nonneg (k A : Four) : 0 ≤ Forces.maxwellStress (waveField k A) 0 0 := by
+  rw [wave_energy]
+  positivity
+
+/-- **The minus sign in `exchange` is the sign of the field's energy.** Two charges at rest
+each make a field through the photon propagator. The energy of the sum of the two fields is
+the energy of each alone plus a cross term, and the cross term is exactly `exchange`. Since
+the energy of a field is never negative (`wave_energy_nonneg`), its cross term for two like
+charges is positive: like charges raise the energy, at every wave vector. So the sign that
+the definition of `exchange` writes in is the one that Maxwell's energy density gives. That
+the cross term of the field energy is the energy between the two charges is the reading of
+the lowest order. -/
+theorem static_exchange_field_energy (ξ q₁ q₂ : ℝ) (k : Four) (h0 : k 0 = 0) :
+    exchange ξ k ![q₁, 0, 0, 0] ![q₂, 0, 0, 0] =
+      Forces.maxwellStress (waveField k
+          (photon ξ k ![q₁, 0, 0, 0] + photon ξ k ![q₂, 0, 0, 0])) 0 0 -
+        Forces.maxwellStress (waveField k (photon ξ k ![q₁, 0, 0, 0])) 0 0 -
+        Forces.maxwellStress (waveField k (photon ξ k ![q₂, 0, 0, 0])) 0 0 := by
+  have hc : ∀ q : ℝ, kdot k ![q, 0, 0, 0] = 0 := fun q => by
+    simp [kdot, Fin.sum_univ_four, h0]
+  have hks : ksq k = k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 := by
+    rw [Forces.ksq_eq, h0]
+    ring
+  rw [static_exchange ξ q₁ q₂ k h0, wave_energy, wave_energy, wave_energy,
+    photon_conserved ξ k _ (hc q₁), photon_conserved ξ k _ (hc q₂), hks]
+  simp only [waveField, Pi.add_apply, Forces.vec4_0, Forces.vec4_1, Forces.vec4_2,
+    Forces.vec4_3, h0]
+  by_cases hs : k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 = 0
+  · simp only [hs, div_zero]
+    ring
+  · field_simp
+    ring
+
+/-- **Like charges raise the field energy.** For two charges at rest of the same sign the
+exchange is positive at every nonzero spatial wave vector, and for opposite signs it is
+negative. With `static_exchange_field_energy` this is the sign of the cross term of the
+field energy. -/
+theorem static_exchange_sign (ξ q₁ q₂ : ℝ) (k : Four) (h0 : k 0 = 0)
+    (hk : k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 ≠ 0) :
+    (0 < exchange ξ k ![q₁, 0, 0, 0] ![q₂, 0, 0, 0] ↔ 0 < q₁ * q₂) ∧
+      (exchange ξ k ![q₁, 0, 0, 0] ![q₂, 0, 0, 0] < 0 ↔ q₁ * q₂ < 0) := by
+  have hp : 0 < k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm hk)
+  rw [static_exchange ξ q₁ q₂ k h0]
+  exact ⟨div_pos_iff_of_pos_right hp, by rw [div_lt_iff₀ hp, zero_mul]⟩
 
 /-! ## The electron -/
 
@@ -340,7 +408,52 @@ theorem rest_vertices (μ : Fin 4) :
     Matrix.mulVec, dotProduct, Fin.sum_univ_four]
   ring
 
-/-- Normalize the resting time component to the charge. -/
+/-- The Dirac current of a constant spinor `u`, as in `QEDGauge.current` with the complex
+numbers as the fields: the adjoint row is the conjugate of `u` times `-γ⁰`. -/
+def diracCurrent (u : Spinor) (μ : Fin 4) : ℂ := (star u ᵥ* (-Soft.g0)) ⬝ᵥ (gam μ *ᵥ u)
+
+/-- The time component of the Dirac current is the density `∑ |uᵢ|²`, as in
+`QEDGauge.time_component`. -/
+theorem diracCurrent_time (u : Spinor) : diracCurrent u 0 = ∑ i, star (u i) * u i := by
+  have h : -Soft.g0 * gam 0 = 1 := by
+    change -Soft.g0 * Soft.g0 = 1
+    rw [neg_mul, Soft.g00, neg_neg]
+  rw [diracCurrent, ← dotProduct_mulVec, mulVec_mulVec, h, one_mulVec]
+  rfl
+
+/-- The current of a particle of charge `q` in the state `u`: the Dirac current divided by
+its density, so that the state holds one particle per unit volume, times the charge. -/
+noncomputable def chargeCurrent (q : ℝ) (u : Spinor) : Four :=
+  fun μ => q * (diracCurrent u μ).re / (diracCurrent u 0).re
+
+/-- With one particle per unit volume the charge density is the charge. -/
+theorem chargeCurrent_time (q : ℝ) (u : Spinor) (h : (diracCurrent u 0).re ≠ 0) :
+    chargeCurrent q u 0 = q := by
+  rw [chargeCurrent, mul_div_assoc, div_self h, mul_one]
+
+/-- The outgoing row of the rest electron is its Dirac adjoint, up to the factor `i`. -/
+theorem restOut_adjoint : restOut = I • (star restIn ᵥ* (-Soft.g0)) := by
+  have hs : star restIn = ![1, 0, -I, 0] := by
+    ext i
+    fin_cases i <;> simp [restIn]
+  rw [hs]
+  ext j
+  fin_cases j <;> simp [restOut, Soft.g0]
+
+/-- The vertex between the two rest spinors is `i` times the Dirac current. -/
+theorem rest_sandwich_current (μ : Fin 4) :
+    sandwich restIn restOut (gam μ) = I * diracCurrent restIn μ := by
+  rw [sandwich, restOut_adjoint, smul_dotProduct, smul_eq_mul, diracCurrent]
+
+/-- The rest spinor has density two. -/
+theorem rest_density : diracCurrent restIn 0 = 2 := by
+  rw [diracCurrent_time]
+  simp [restIn, Fin.sum_univ_four]
+  norm_num
+
+/-- Normalize the resting time component to the charge. The factor `q / 2` and the
+imaginary part are not chosen by hand: `restCurrent_eq_chargeCurrent` shows that this is the
+current of one particle of charge `q` in the rest state, built from the Dirac current. -/
 noncomputable def restCurrent (q : ℝ) : Four :=
   fun μ => q / 2 * (sandwich restIn restOut (gam μ)).im
 
@@ -348,6 +461,16 @@ theorem rest_current (q : ℝ) : restCurrent q = ![q, 0, 0, 0] := by
   funext μ
   rw [restCurrent, rest_vertices]
   fin_cases μ <;> simp
+
+/-- **The rest current is the Dirac current of one particle.** The current used for a charge
+at rest is the Dirac current of the rest spinor (whose density is two), divided by that
+density and multiplied by the charge. -/
+theorem restCurrent_eq_chargeCurrent (q : ℝ) : restCurrent q = chargeCurrent q restIn := by
+  funext μ
+  rw [restCurrent, chargeCurrent, rest_sandwich_current, rest_density, Complex.mul_im,
+    Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_add]
+  norm_num
+  ring
 
 /-- The current contraction for two resting spinors has the static kernel. -/
 theorem rest_exchange (ξ q₁ q₂ : ℝ) (k : Four) (h0 : k 0 = 0) :

@@ -31,6 +31,10 @@ That is Einstein's equation up to the one number `f` at each point.
   `a c² / (8 π G)`. Planck's constant cancels, which is why the result is a classical law.
 * `accelerating_observer_has_a_horizon`: no signal from behind the light ray `x = c t` ever
   reaches an observer with steady acceleration.
+* `surface_gravity_is_redshifted_hover`: the number `c⁴ / (4 G M)` in Hawking's temperature is
+  the surface gravity, the limit at the horizon of the hovering acceleration times the
+  redshift factor. `hoverAcceleration_tendsto_atTop`: the hovering acceleration itself grows
+  without bound there. The formula for the hovering acceleration is an input.
 
 ## What is still missing
 
@@ -198,9 +202,14 @@ theorem heat_per_area (G hbar c kB a : ℝ) (hG : 0 < G) (hh : 0 < hbar) (hc : 0
   field_simp
   ring
 
-/-- The two temperatures agree. The temperature of a black hole of mass `M` is the
-temperature of a horizon seen at the acceleration `c⁴ / (4 G M)`. That acceleration is the
-pull of gravity at the horizon of the hole. -/
+/-- The two temperatures agree, as algebra. Put the number `c⁴ / (4 G M)` in the place of the
+acceleration in Unruh's formula `ħ a / (2 π c k_B)`, and the result is Hawking's temperature of
+a black hole of mass `M`. That number is not the acceleration of anything at the horizon. It is
+the surface gravity `κ`: the acceleration of an observer who hovers at a fixed radius just
+outside the horizon, multiplied by the redshift factor to a distant observer, in the limit at
+the horizon (`surface_gravity_is_redshifted_hover`). The hovering observer's own acceleration
+grows without bound there (`hoverAcceleration_tendsto_atTop`). This theorem does not show why
+`κ` belongs in Unruh's formula. -/
 theorem black_hole_temperature_is_horizon_temperature (G hbar c kB M : ℝ) (hG : 0 < G)
     (hc : 0 < c) (hk : 0 < kB) (hM : 0 < M) :
     hbar * c ^ 3 / (8 * Real.pi * G * M * kB)
@@ -243,5 +252,99 @@ theorem accelerating_observer_has_a_horizon (c a t₀ x₀ τ : ℝ) (hc : 0 < c
   have h1 := observer_ahead_of_light c a τ hc ha
   have h2 : obsX c a τ - x₀ ≤ c * (obsT c a τ - t₀) := (le_abs_self _).trans h
   linarith
+
+/-! ## The surface gravity of a black hole -/
+
+/-- The acceleration that a rocket needs to hover at the radius `r` outside a black hole whose
+horizon has the radius `rs`, measured by the rocket's own accelerometer. This is the standard
+formula `c² f' / (2 √f)` of general relativity for the static observer in the Schwarzschild
+geometry, with `f = 1 - rs / r`. It is an input here: this file does not derive it from the
+metric. -/
+noncomputable def hoverAcceleration (c rs r : ℝ) : ℝ :=
+  c ^ 2 * rs / (2 * r ^ 2 * Real.sqrt (1 - rs / r))
+
+/-- The redshift factor `√(1 - rs / r)`: the rate of a clock hovering at the radius `r`,
+compared with a clock far away. -/
+noncomputable def redshift (rs r : ℝ) : ℝ := Real.sqrt (1 - rs / r)
+
+/-- Seen from far away, the hovering acceleration is scaled down by the redshift factor, and
+what remains is `c² rs / (2 r²)`, which is `G M / r²` when `rs = 2 G M / c²`. -/
+theorem hover_times_redshift (c rs r : ℝ) (hr : 0 < r) (hrs : rs < r) :
+    hoverAcceleration c rs r * redshift rs r = c ^ 2 * rs / (2 * r ^ 2) := by
+  unfold hoverAcceleration redshift
+  have h1 : 0 < 1 - rs / r := by
+    rw [sub_pos, div_lt_one hr]
+    exact hrs
+  have h2 : Real.sqrt (1 - rs / r) ≠ 0 := (Real.sqrt_pos.mpr h1).ne'
+  generalize Real.sqrt (1 - rs / r) = s at h2 ⊢
+  field_simp
+
+/-- The value `c² rs / (2 r²)` tends to `c² / (2 rs)` as `r` comes down to `rs`. -/
+theorem redshifted_limit (c rs : ℝ) (hrs : 0 < rs) :
+    Filter.Tendsto (fun r : ℝ => c ^ 2 * rs / (2 * r ^ 2))
+      (nhdsWithin rs (Set.Ioi rs)) (nhds (c ^ 2 / (2 * rs))) := by
+  have hca : ContinuousAt (fun r : ℝ => c ^ 2 * rs / (2 * r ^ 2)) rs :=
+    continuousAt_const.div (by fun_prop) (by positivity)
+  have hv : c ^ 2 * rs / (2 * rs ^ 2) = c ^ 2 / (2 * rs) := by
+    field_simp
+  rw [← hv]
+  exact hca.tendsto.mono_left nhdsWithin_le_nhds
+
+/-- **The surface gravity.** As the hovering radius comes down to the horizon, the hovering
+acceleration times the redshift factor tends to `c² / (2 rs)`. -/
+theorem hover_times_redshift_tendsto (c rs : ℝ) (hrs : 0 < rs) :
+    Filter.Tendsto (fun r => hoverAcceleration c rs r * redshift rs r)
+      (nhdsWithin rs (Set.Ioi rs)) (nhds (c ^ 2 / (2 * rs))) := by
+  refine (redshifted_limit c rs hrs).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  exact (hover_times_redshift c rs r (hrs.trans hr) hr).symm
+
+/-- **The surface gravity of a black hole of mass `M` is `c⁴ / (4 G M)`.** Its horizon has the
+radius `2 G M / c²`. The hovering acceleration, scaled down by the redshift to a distant
+observer, tends to `c⁴ / (4 G M)` at the horizon. This is the number that
+`black_hole_temperature_is_horizon_temperature` puts in Unruh's formula, and the value of
+`Unruh.surfaceGravity_schwarzschild`. -/
+theorem surface_gravity_is_redshifted_hover (G c M : ℝ) (hG : 0 < G) (hc : 0 < c)
+    (hM : 0 < M) :
+    Filter.Tendsto (fun r => hoverAcceleration c (2 * G * M / c ^ 2) r
+        * redshift (2 * G * M / c ^ 2) r)
+      (nhdsWithin (2 * G * M / c ^ 2) (Set.Ioi (2 * G * M / c ^ 2)))
+      (nhds (c ^ 4 / (4 * G * M))) := by
+  have h := hover_times_redshift_tendsto c (2 * G * M / c ^ 2) (by positivity)
+  have hv : c ^ 2 / (2 * (2 * G * M / c ^ 2)) = c ^ 4 / (4 * G * M) := by
+    field_simp
+    ring
+  rwa [hv] at h
+
+/-- **The hovering observer's own acceleration has no limit.** As the radius comes down to
+the horizon, the acceleration the rocket needs grows without bound. So the surface gravity is
+not the acceleration of anything at the horizon; it is a limit of redshifted accelerations. -/
+theorem hoverAcceleration_tendsto_atTop (c rs : ℝ) (hc : c ≠ 0) (hrs : 0 < rs) :
+    Filter.Tendsto (hoverAcceleration c rs) (nhdsWithin rs (Set.Ioi rs)) Filter.atTop := by
+  have hfun : hoverAcceleration c rs =
+      fun r => c ^ 2 * rs / (2 * r ^ 2) * (redshift rs r)⁻¹ := by
+    funext r
+    unfold hoverAcceleration redshift
+    rw [div_mul_eq_div_div, div_eq_mul_inv (c ^ 2 * rs / (2 * r ^ 2))]
+  have hcont : ContinuousAt (redshift rs) rs := by
+    unfold redshift
+    exact Real.continuous_sqrt.continuousAt.comp
+      (continuousAt_const.sub (continuousAt_const.div continuousAt_id hrs.ne'))
+  have h0 : redshift rs rs = 0 := by
+    simp [redshift, hrs.ne']
+  have hred : Filter.Tendsto (redshift rs) (nhdsWithin rs (Set.Ioi rs))
+      (nhdsWithin 0 (Set.Ioi 0)) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · rw [← h0]
+      exact hcont.tendsto.mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with r hr
+      have hr' : rs < r := hr
+      have h1 : 0 < 1 - rs / r := by
+        rw [sub_pos, div_lt_one (hrs.trans hr')]
+        exact hr'
+      exact Real.sqrt_pos.mpr h1
+  rw [hfun]
+  have hC : 0 < c ^ 2 / (2 * rs) := by positivity
+  exact (redshifted_limit c rs hrs).pos_mul_atTop hC (tendsto_inv_nhdsGT_zero.comp hred)
 
 end FromAxioms.Horizon

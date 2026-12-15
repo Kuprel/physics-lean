@@ -24,9 +24,17 @@ Main results:
 * `K_nonneg`: `K < 0` contradicts the relativity principle.
 * `galilean_of_K_zero`, `lorentz_of_K_pos`: the two surviving cases.
 * `velocity_addition`, `velocity_addition_lt`, `light_speed_invariant`: how velocities combine.
+* `light_ray_invariant`, `light_speed_invariant_of_frames`: a signal at speed `c` moves at
+  speed `c` in every frame.
 * `interval_invariant`, `energy_momentum`: what all observers agree on.
+* `energy_momentum_of_frames`, `energy_momentum_lorentz`: `E = γ m c ^ 2`, `p = γ m u` and
+  `E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2`, with `γ` from the change of frame and `c ^ 2 = 1 / K`,
+  once energy and momentum are defined as `m` times the image of `(0, 1)` (`fourMomentum`).
 * `galilean_relativity`, `lorentz_relativity`: both surviving cases really do satisfy the
   hypotheses, so the hypotheses are not empty.
+
+The relativity principle is the structure `Frames.Relativity`. Besides the two fields read off
+S1, it assumes isotropy, reciprocity and closure under composition (see its docstring).
 -/
 
 namespace FromAxioms.Relativity
@@ -54,7 +62,14 @@ def Frames.mat (F : Frames) (v : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![F.A v, -v * F.A v; F.C v, F.D v]
 
 /-- The relativity principle for a family of changes of frame. No frame is special, no
-direction is special, and changes of frame can be undone and chained. -/
+direction is special, and changes of frame can be undone and chained.
+
+Only `neg_mem` and `exists_ne` are read off S1 directly. The other fields are three further
+assumptions, standard in the derivations of Ignatowski, Berzi and Gorini, and Levy-Leblond,
+but not written in S1:
+* isotropy (`A_neg`, `C_neg`, `D_neg`): seen in a mirror, the boost `v` is the boost `-v`;
+* reciprocity (`inv`): undoing the boost `v` is the boost `-v`;
+* closure (`comp`): two changes of frame in a row are again a change of frame. -/
 structure Frames.Relativity (F : Frames) : Prop where
   /-- if a frame can move at `v`, a frame can move at `-v` -/
   neg_mem : ∀ v ∈ F.Vel, -v ∈ F.Vel
@@ -349,9 +364,12 @@ theorem velocity_addition_lt (c u v : ℝ) (hc : 0 < c) (hu : |u| < c) (hv : |v|
       div_pos (mul_pos (by linarith) (by linarith)) hc
     linarith
 
-/-- **Step 6, the top speed is the same for everyone.** Combine the speed `c` with any other
-velocity `u` by Einstein's rule. The result is still `c`. The only exception is `u = -c`,
-where the rule divides by zero. -/
+/-- **Step 6, the top speed is the same for everyone, as a formula.** Combine the speed `c`
+with any velocity `u` other than `-c` by Einstein's rule. The result is still `c`. At `u = -c`
+the rule divides by zero. This is a fact about the formula only. The statements about frames
+are `light_ray_invariant` (a signal at speed `c` in one frame moves at speed `c` in every
+frame, with no exception) and `light_speed_invariant_of_frames` (every frame velocity `v`
+obeys `|v| < c` and combines with `c` to give `c`). -/
 theorem light_speed_invariant (c u : ℝ) (hc : c ≠ 0) (hu : u + c ≠ 0) :
     (u + c) / (1 + u * c / c ^ 2) = c := by
   have h1 : 1 + u * c / c ^ 2 = (u + c) / c := by
@@ -381,8 +399,11 @@ theorem interval_invariant_of_relativity (F : Frames) (h : F.Relativity) (K : �
   rw [hm] at hxt
   exact interval_invariant K v (F.A v) x t x' t' (A_sq F h K hK hv) hxt
 
-/-- **Step 6, energy and momentum.** With energy `E = γ m c ^ 2` and momentum `p = γ m v`,
-`E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2`. A body at rest has energy `m c ^ 2`. -/
+/-- **Step 6, energy and momentum, as algebra.** If energy is `E = γ m c ^ 2` and momentum is
+`p = γ m v`, with `γ ^ 2 (1 - v ^ 2 / c ^ 2) = 1`, then `E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2`.
+Here `E`, `p` and `γ` are written in by hand and `c` is not tied to a family of frames. The
+version that gets `γ` from the change of frame and `c ^ 2 = 1 / K` from the family is
+`energy_momentum_of_frames`, with `energy_momentum_lorentz` for the Lorentz branch. -/
 theorem energy_momentum (m v c γ : ℝ) (hc : c ≠ 0) (hγ : γ ^ 2 * (1 - v ^ 2 / c ^ 2) = 1) :
     (γ * m * c ^ 2) ^ 2 = (γ * m * v * c) ^ 2 + (m * c ^ 2) ^ 2 := by
   have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc
@@ -566,6 +587,134 @@ theorem lorentz_K (c : ℝ) :
   intro v _
   show -(v / c ^ 2) * gam c v = -(1 / c ^ 2) * v * gam c v
   ring
+
+/-! ### Light rays and energy-momentum, seen through a change of frame -/
+
+/-- **Step 6, light moves at `c` in every frame.** Let the family have constant `K` with
+`K c ^ 2 = 1`. Take a signal that moves at speed `c` to the right (`s = 1`) or to the left
+(`s = -1`) in one frame: it passes the event `(s c t, t)`. The change of frame with any
+velocity `v` of the family sends this event to an event `(x', t')` with `x' = s c t'`. So the
+signal moves at the same speed `c` in the new frame. -/
+theorem light_ray_invariant (F : Frames) (h : F.Relativity) (K : ℝ)
+    (hK : ∀ v ∈ F.Vel, F.C v = -K * v * F.A v) (c : ℝ) (hc : K * c ^ 2 = 1) (s : ℝ)
+    (hs : s ^ 2 = 1) {v : ℝ} (hv : v ∈ F.Vel) (t x' t' : ℝ)
+    (hxt : F.mat v *ᵥ ![s * c * t, t] = ![x', t']) : x' = s * c * t' := by
+  have h0 := congrFun hxt 0
+  have h1 := congrFun hxt 1
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Frames.mat] at h0 h1
+  rw [hK v hv, D_eq_A F h v hv] at h1
+  linear_combination -h0 + s * c * h1 + (v * F.A v * t) * hc + (K * v * F.A v * c ^ 2 * t) * hs
+
+/-- **Step 6, the top speed combined with any frame velocity is the top speed.** In a family
+that obeys the relativity principle, never turns the `x` axis around, and has constant
+`K = 1 / c ^ 2` with `c > 0`, every frame velocity `v` has `|v| < c`, and Einstein's rule
+combines `v` with `c` to give `c`. Here the exception `v = -c` of `light_speed_invariant`
+cannot occur. -/
+theorem light_speed_invariant_of_frames (F : Frames) (h : F.Relativity)
+    (hpos : ∀ v ∈ F.Vel, 0 < F.A v) (K : ℝ) (hK : ∀ v ∈ F.Vel, F.C v = -K * v * F.A v)
+    (c : ℝ) (hc0 : 0 < c) (hc : K * c ^ 2 = 1) {v : ℝ} (hv : v ∈ F.Vel) :
+    |v| < c ∧ (v + c) / (1 + v * c / c ^ 2) = c := by
+  have hKc : K = (1 / c) ^ 2 := by
+    field_simp
+    linear_combination hc
+  have hKpos : 0 < K := by rw [hKc]; positivity
+  have hcK : c = 1 / √K := by
+    rw [hKc, Real.sqrt_sq (by positivity), one_div_one_div]
+  have hlt := (lorentz_of_K_pos F h hpos K hKpos hK c hcK v hv).1
+  refine ⟨hlt, light_speed_invariant c v hc0.ne' ?_⟩
+  have := neg_abs_le v
+  linarith
+
+/-- The energy and momentum of a body of mass `m`, as the column `(p, E / c ^ 2)`, seen from
+the frame with velocity `v` when the body is at rest in the original frame. It is the image
+under the change of frame of the column `(0, m)`, which is `m` times the body's displacement
+`(0, 1)` per unit of its own time. This is the standard definition of the energy-momentum
+vector as mass times the rate of change of position and of time per unit of the body's own
+time. The factor `γ` is not written in: it comes out of the change of frame
+(`fourMomentum_eq`). -/
+def Frames.fourMomentum (F : Frames) (m v : ℝ) : Fin 2 → ℝ := F.mat v *ᵥ ![0, m]
+
+/-- Seen from the frame with velocity `v`, the body moves at velocity `-v`. Its momentum is
+`γ m (-v)` and its energy over `c ^ 2` is `γ m`, with `γ = F.A v` the stretch factor of the
+change of frame. -/
+theorem fourMomentum_eq (F : Frames) (h : F.Relativity) (m : ℝ) {v : ℝ} (hv : v ∈ F.Vel) :
+    F.fourMomentum m v = ![F.A v * m * (-v), F.A v * m] := by
+  ext i
+  fin_cases i
+  · simp [Frames.fourMomentum, Frames.mat, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    ring
+  · simp [Frames.fourMomentum, Frames.mat, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+      D_eq_A F h v hv]
+
+/-- **The mass shell.** For any constant `K` of the family, the energy-momentum column
+`(p, ε)` with `ε = E / c ^ 2` obeys `ε ^ 2 - K p ^ 2 = m ^ 2` in every frame. This is the
+invariance of the interval applied to `(0, m)`. -/
+theorem fourMomentum_mass_shell (F : Frames) (h : F.Relativity) (K : ℝ)
+    (hK : ∀ v ∈ F.Vel, F.C v = -K * v * F.A v) (m : ℝ) {v : ℝ} (hv : v ∈ F.Vel) :
+    F.fourMomentum m v 1 ^ 2 - K * F.fourMomentum m v 0 ^ 2 = m ^ 2 := by
+  have hxt : F.mat v *ᵥ ![0, m] = ![F.fourMomentum m v 0, F.fourMomentum m v 1] := by
+    ext i
+    fin_cases i <;> rfl
+  have := interval_invariant_of_relativity F h K hK hv 0 m _ _ hxt
+  simpa using this
+
+/-- **Step 6, energy and momentum from the change of frame.** Let the family have constant
+`K` with `K c ^ 2 = 1`. Take momentum `p = (F.fourMomentum m v) 0` and energy
+`E = c ^ 2 (F.fourMomentum m v) 1`. Then `E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2` in every frame of
+the family. Nothing but the definition of `fourMomentum` is put in by hand. -/
+theorem energy_momentum_of_frames (F : Frames) (h : F.Relativity) (K : ℝ)
+    (hK : ∀ v ∈ F.Vel, F.C v = -K * v * F.A v) (c : ℝ) (hc : K * c ^ 2 = 1) (m : ℝ) {v : ℝ}
+    (hv : v ∈ F.Vel) :
+    (c ^ 2 * F.fourMomentum m v 1) ^ 2 =
+      (F.fourMomentum m v 0 * c) ^ 2 + (m * c ^ 2) ^ 2 := by
+  have hs := fourMomentum_mass_shell F h K hK m hv
+  linear_combination c ^ 4 * hs + (F.fourMomentum m v 0 ^ 2 * c ^ 2) * hc
+
+/-- **Step 6, `E = γ m c ^ 2` and `p = γ m u` on the Lorentz branch.** Let the family obey the
+relativity principle, never turn the `x` axis around, and have constant `K = 1 / c ^ 2` with
+`c > 0`. A body of mass `m` at rest in one frame moves, seen from the frame with velocity
+`v`, at velocity `u = -v` with `|u| < c`. Its momentum is `γ m u` and its energy is
+`γ m c ^ 2`, with `γ = 1 / √(1 - u ^ 2 / c ^ 2)`, and `E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2`.
+So `energy_momentum` holds with `E` and `p` derived and `γ` and `c` tied to the family. -/
+theorem energy_momentum_lorentz (F : Frames) (h : F.Relativity)
+    (hpos : ∀ v ∈ F.Vel, 0 < F.A v) (K : ℝ) (hK : ∀ v ∈ F.Vel, F.C v = -K * v * F.A v)
+    (c : ℝ) (hc0 : 0 < c) (hc : K * c ^ 2 = 1) (m : ℝ) {v : ℝ} (hv : v ∈ F.Vel) :
+    |(-v)| < c ∧ F.fourMomentum m v 0 = gam c (-v) * m * (-v) ∧
+      c ^ 2 * F.fourMomentum m v 1 = gam c (-v) * m * c ^ 2 ∧
+      (c ^ 2 * F.fourMomentum m v 1) ^ 2 =
+        (F.fourMomentum m v 0 * c) ^ 2 + (m * c ^ 2) ^ 2 := by
+  have hKc : K = (1 / c) ^ 2 := by
+    field_simp
+    linear_combination hc
+  have hKpos : 0 < K := by rw [hKc]; positivity
+  have hcK : c = 1 / √K := by
+    rw [hKc, Real.sqrt_sq (by positivity), one_div_one_div]
+  obtain ⟨hlt, hA, -, -⟩ := lorentz_of_K_pos F h hpos K hKpos hK c hcK v hv
+  have hg : F.A v = gam c (-v) := by rw [gam_neg, hA, gam]
+  have hp := fourMomentum_eq F h m hv
+  refine ⟨by rwa [abs_neg], ?_, ?_, energy_momentum_of_frames F h K hK c hc m hv⟩
+  · rw [hp, hg]
+    simp
+  · rw [hp, hg]
+    simp
+    ring
+
+/-- The hypotheses of `energy_momentum_lorentz` and `light_speed_invariant_of_frames` can be
+met: in Einstein's family with top speed `c`, a body of mass `m` at rest in one frame has,
+seen from the frame with velocity `v`, momentum `γ m (-v)` and energy `γ m c ^ 2` with
+`E ^ 2 = (p c) ^ 2 + (m c ^ 2) ^ 2`, and `v` combined with `c` is `c`. -/
+theorem lorentz_energy_momentum (c : ℝ) (hc : 0 < c) (m : ℝ) {v : ℝ}
+    (hv : v ∈ (lorentz c).Vel) :
+    (lorentz c).fourMomentum m v 0 = gam c (-v) * m * (-v) ∧
+      c ^ 2 * (lorentz c).fourMomentum m v 1 = gam c (-v) * m * c ^ 2 ∧
+      (c ^ 2 * (lorentz c).fourMomentum m v 1) ^ 2 =
+        ((lorentz c).fourMomentum m v 0 * c) ^ 2 + (m * c ^ 2) ^ 2 ∧
+      (v + c) / (1 + v * c / c ^ 2) = c := by
+  have hKc : 1 / c ^ 2 * c ^ 2 = 1 := by field_simp
+  obtain ⟨-, h1, h2, h3⟩ := energy_momentum_lorentz (lorentz c) (lorentz_relativity c hc)
+    (lorentz_pos c hc) (1 / c ^ 2) (lorentz_K c) c hc hKc m hv
+  exact ⟨h1, h2, h3, (light_speed_invariant_of_frames (lorentz c) (lorentz_relativity c hc)
+    (lorentz_pos c hc) (1 / c ^ 2) (lorentz_K c) c hc hKc hv).2⟩
 
 /-! ### Step 6 in one statement -/
 

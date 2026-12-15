@@ -32,7 +32,9 @@ theorem record_entropy {W : ℕ} (hW : 0 < W) : recordEntropy W = log W := by
   rw [recordEntropy, Shannon.equal_levels_entropy 1 W hW, one_mul]
 
 /-- Any perfect readout has exactly this entropy when the inputs are
-equiprobable, regardless of the dimension of the system carrying them. -/
+equiprobable, regardless of the dimension of the system carrying them. Here the
+readout is only a table of odds `P i j`, the chance of outcome `j` on input `i`.
+`perfect_readout_states` states it for states and one measurement of the setting. -/
 theorem perfect_readout {W : ℕ} (hW : 0 < W) (P : Fin W → Fin W → ℝ)
     (hit : ∀ i, P i i = 1) (miss : ∀ i j, i ≠ j → P i j = 0) :
     Shannon.shannon 1 (fun j => ∑ i, 1 / (W : ℝ) * P i j) = recordEntropy W := by
@@ -43,6 +45,35 @@ theorem perfect_readout {W : ℕ} (hW : 0 < W) (P : Fin W → Fin W → ℝ)
     · simp
   rw [hu, record_entropy hW]
   simpa using Shannon.uniform_entropy (ι := Fin W) 1 (by simpa using hW)
+
+/-- **A perfect readout of W states.** Take `W` states `ρ i` of a system with any finite
+number of levels and one measurement `E` with `W` outcomes. If the trace rule gives
+outcome `i` with certainty on state `i`, and never another outcome, then the equal mixture
+of the states, read by that measurement, has the entropy of the record. Only the odds
+`tr(ρ i E j)` enter, so the dimension of the system does not matter. -/
+theorem perfect_readout_states {n : Type*} [Fintype n] [DecidableEq n] {W : ℕ} (hW : 0 < W)
+    (ρ : Fin W → Matrix n n ℂ) (E : Fin W → Matrix n n ℂ)
+    (hit : ∀ i, ((ρ i * E i).trace).re = 1)
+    (miss : ∀ i j, i ≠ j → ((ρ i * E j).trace).re = 0) :
+    Shannon.stateEntropy 1 (∑ i, (1 / (W : ℂ)) • ρ i) E = recordEntropy W := by
+  have hodds : (fun j => (((∑ i, (1 / (W : ℂ)) • ρ i) * E j).trace).re) =
+      fun j => ∑ i, 1 / (W : ℝ) * ((ρ i * E j).trace).re := by
+    funext j
+    rw [Finset.sum_mul, Matrix.trace_sum, Complex.re_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
+      show (1 / (W : ℂ)) = ((1 / (W : ℝ) : ℝ) : ℂ) by push_cast; rfl, Complex.re_ofReal_mul]
+  rw [Shannon.state_entropy_eq_shannon, hodds]
+  exact perfect_readout hW _ hit miss
+
+/-- The hypotheses of `perfect_readout_states` hold: the `W` levels of a `W`-level system,
+read by the level measurement. -/
+theorem perfect_readout_levels {W : ℕ} (hW : 0 < W) :
+    Shannon.stateEntropy 1 (∑ i : Fin W, (1 / (W : ℂ)) •
+      Matrix.single i i (1 : ℂ)) (Shannon.levelRead W) = recordEntropy W := by
+  refine perfect_readout_states hW _ _ (fun i => ?_) (fun i j hij => ?_)
+  · simp [Shannon.levelRead]
+  · simp [Shannon.levelRead, hij]
 
 /-- The equal mixture turns an entropy bound into a bound on the number of messages.
 An upper bound on the entropy of one arbitrary distribution would not suffice. -/
@@ -79,7 +110,13 @@ theorem final_area_nonneg {B : Beam} {L : ℝ} (h : B.Conditions G ℏ L) (hL : 
 
 /-- The record of the equal mixture must actually pass through this sheet.
 The initial flux is zero and the initial expansion is nonpositive. The
-entropy gradient, Einstein equation and deviation law remain inputs. -/
+entropy gradient, Einstein equation and deviation law remain inputs.
+
+`A` is the total initial area of the rays, the integral of `area 0` over the
+transverse measure. The structure names no region and no surface, so nothing here
+says that `A` is the area of the boundary of the region whose records are counted.
+That identification is part of the physical input. `modelCrossing` and
+`crossing_exists` show that the hypotheses can hold for any number of messages. -/
 structure Crossing (G ℏ A : ℝ) (W : ℕ) where
   X : Type
   [measurable : MeasurableSpace X]
@@ -111,12 +148,162 @@ theorem count_from_light_sheet (hG : 0 < G) (hh : 0 < ℏ) {W : ℕ} (c : Crossi
   exact through.trans (h.trans (div_le_div_of_nonneg_right
     (sub_le_self _ hend) (by positivity)))
 
+/-! ## A model crossing
+
+`Crossing` can be met with any number of messages. The beam below has a curvature tensor
+whose tidal matrix along the ray is the identity and the stress that Einstein's equation
+with no cosmological term gives it. Its rays start parallel with zero entropy flux and
+focus as `cos x`. The flux then grows at the largest rate the gradient condition allows.
+Weighting one such ray by `c` gives initial area `c` and `c` times its entropy. This checks
+that the hypotheses are consistent. It is not a model of a particular body.
+
+The definitions here repeat `Bekenstein.wedge`, `Bekenstein.modelRiemann` and
+`Bekenstein.modelBeam`, because this file does not import `Bekenstein`. A later cleanup
+should move one shared model beam into `LightSheets` and use it in both places.
+-/
+
+open FromAxioms.Horizon in
+/-- The components of the two-form `e_m ∧ e_1` in an adapted frame. -/
+def sheetWedge (m a b : Fin 4) : ℝ :=
+  (if a = m ∧ b = 1 then 1 else 0) - (if a = 1 ∧ b = m then 1 else 0)
+
+theorem sheetWedge_skew (m a b : Fin 4) : sheetWedge m a b = -sheetWedge m b a := by
+  unfold sheetWedge
+  simp only [and_comm]
+  ring
+
+/-- A curvature tensor with the two symmetries, built from two two-forms. -/
+def sheetRiemann : Tensor := fun a b c e =>
+  sheetWedge 2 a b * sheetWedge 2 c e + sheetWedge 3 a b * sheetWedge 3 c e
+
+theorem sheet_symmetries : RiemannSymmetries sheetRiemann := by
+  constructor
+  · intro a b c e
+    simp only [sheetRiemann]
+    rw [sheetWedge_skew 2 a b, sheetWedge_skew 3 a b]
+    ring
+  · intro a b c e
+    simp only [sheetRiemann]
+    ring
+
+open FromAxioms.Horizon in
+theorem sheet_tidal : tidal sheetRiemann = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [tidal, sheetRiemann, sheetWedge, ray, quad_vec]
+
+/-- The model ray: `J = cos x`, `V = -sin x`, and entropy flux `x / (2Gℏ)`. -/
+noncomputable def sheetBeam (G ℏ : ℝ) : Beam where
+  J x := Real.cos x • (1 : Screen)
+  V x := (-Real.sin x) • (1 : Screen)
+  R _ := sheetRiemann
+  T _ := (8 * π * G)⁻¹ • contraction sheetRiemann
+  s x := x / (2 * (G * ℏ))
+  ds _ := 1 / (2 * (G * ℏ))
+
+open FromAxioms.Horizon in
+theorem sheet_energy (G ℏ x : ℝ) : (sheetBeam G ℏ).energy x = (8 * π * G)⁻¹ * 2 := by
+  change quad ((8 * π * G)⁻¹ • contraction sheetRiemann) ray = _
+  have h : ∀ (c : ℝ) (S : Form) (k : Fin 4 → ℝ), quad (c • S) k = c * quad S k := by
+    intro c S k
+    simp [quad, Matrix.smul_mulVec, dotProduct_smul]
+  rw [h, ← screen_trace sheet_symmetries, sheet_tidal]
+  simp
+
+theorem sheet_area (G ℏ x : ℝ) : (sheetBeam G ℏ).area x = Real.cos x ^ 2 := by
+  simp [Beam.area, sheetBeam]
+
+theorem sheet_expansion_zero (G ℏ : ℝ) :
+    expansion (sheetBeam G ℏ).J (sheetBeam G ℏ).V 0 = 0 := by
+  simp [expansion, deformation, sheetBeam]
+
+open FromAxioms.Horizon in
+/-- The model ray evolves as required on any affine length up to one. -/
+theorem sheet_evolution (hG : 0 < G) (hh : 0 < ℏ) {L : ℝ} (hL0 : 0 ≤ L) (hL : L ≤ 1) :
+    (sheetBeam G ℏ).Evolution G ℏ L := by
+  have hπ : (8 * π * G) ≠ 0 := by positivity
+  refine ⟨hL0, fun _ _ => sheet_symmetries, fun _ _ => ⟨0, ?_⟩, fun x _ => ⟨?_, ?_⟩,
+    fun x hx => ?_, ?_, ?_, fun x _ => ?_, fun x _ => ?_⟩
+  · change contraction sheetRiemann - (8 * π * G) • ((8 * π * G)⁻¹ • contraction sheetRiemann)
+      = (0 : ℝ) • eta
+    rw [smul_smul, mul_inv_cancel₀ hπ, one_smul, sub_self, zero_smul]
+  · change HasDerivAt (fun x => Real.cos x • (1 : Screen)) ((-Real.sin x) • (1 : Screen)) x
+    rw [hasDerivAt_matrix_iff]
+    intro i j
+    simp only [Matrix.smul_apply, smul_eq_mul]
+    exact (Real.hasDerivAt_cos x).mul_const _
+  · change HasDerivAt (fun x => (-Real.sin x) • (1 : Screen))
+      (-(tidal sheetRiemann * (Real.cos x • (1 : Screen)))) x
+    rw [sheet_tidal, one_mul, ← neg_smul, hasDerivAt_matrix_iff]
+    intro i j
+    simp only [Matrix.smul_apply, smul_eq_mul]
+    exact (Real.hasDerivAt_sin x).neg.mul_const _
+  · rw [sheet_area]
+    have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [hx.1, Real.pi_gt_three], by linarith [hx.2, Real.pi_gt_three]⟩
+    positivity
+  · simp [deformation, sheetBeam, Matrix.IsSymm]
+  · exact continuousOn_id.div_const _
+  · exact (hasDerivAt_id x).div_const _
+  · change 1 / (2 * (G * ℏ)) ≤ 2 * π / ℏ * (sheetBeam G ℏ).energy x
+    rw [sheet_energy]
+    apply le_of_eq
+    field_simp
+    ring
+
+/-- The model ray carries positive entropy over unit length. -/
+theorem sheet_entropy_pos (hG : 0 < G) (hh : 0 < ℏ) : 0 < (sheetBeam G ℏ).entropy 1 := by
+  unfold Beam.entropy
+  simp only [sheet_area]
+  apply intervalIntegral.intervalIntegral_pos_of_pos_on _ _ one_pos
+  · exact (by fun_prop : Continuous fun x => (sheetBeam G ℏ).s x * Real.cos x ^ 2)
+      |>.intervalIntegrable _ _
+  · intro x hx
+    have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo
+      ⟨by linarith [hx.1, Real.pi_gt_three], by linarith [hx.2, Real.pi_gt_three]⟩
+    have hs : 0 < (sheetBeam G ℏ).s x := by
+      change 0 < x / (2 * (G * ℏ))
+      exact div_pos hx.1 (by positivity)
+    positivity
+
+/-- One model ray of unit length with transverse weight `c`. It is a `Crossing` with
+initial area `c` for any record whose entropy is at most `c` times the ray's entropy. -/
+noncomputable def modelCrossing (hG : 0 < G) (hh : 0 < ℏ) {W : ℕ} {c : ℝ} (hc : 0 ≤ c)
+    (h : recordEntropy W ≤ c * (sheetBeam G ℏ).entropy 1) : Crossing G ℏ c W where
+  X := Unit
+  μ := c.toNNReal • Measure.dirac ()
+  B _ := sheetBeam G ℏ
+  L _ := 1
+  rays := ae_of_all _ fun _ => ⟨sheet_evolution hG hh zero_le_one le_rfl, one_pos,
+    by simp [sheetBeam], (sheet_expansion_zero G ℏ).le⟩
+  hs := integrable_const _
+  ha := integrable_const _
+  hb := integrable_const _
+  area := by
+    rw [integral_smul_nnreal_measure, integral_dirac, sheet_area, Real.cos_zero, NNReal.smul_def,
+      Real.coe_toNNReal _ hc]
+    simp
+  through := by
+    rw [integral_smul_nnreal_measure, integral_dirac, NNReal.smul_def, Real.coe_toNNReal _ hc,
+      smul_eq_mul]
+    exact h
+
+/-- **Crossings exist for every number of messages.** -/
+theorem crossing_exists (hG : 0 < G) (hh : 0 < ℏ) {W : ℕ} (hW : 0 < W) :
+    ∃ A, 0 < A ∧ Nonempty (Crossing G ℏ A W) := by
+  have he := sheet_entropy_pos hG hh
+  have hl : 0 ≤ Real.log W := Real.log_nonneg (by exact_mod_cast hW)
+  refine ⟨(Real.log W + 1) / (sheetBeam G ℏ).entropy 1, by positivity,
+    ⟨modelCrossing hG hh (by positivity) ?_⟩⟩
+  rw [record_entropy hW, div_mul_cancel₀ _ he.ne']
+  linarith
+
 /-! ## A thermodynamic route independent of light sheets
 
 Let s(m) be the net entropy removed from the exterior as the hole grows to
 mass m. The local cost rule is T(m) s'(m) ≤ 1. Reversible transfer gives
 equality. This is a differential second-law hypothesis in energy units.
-We require continuity down to mass zero, but never evaluate the temperature
+It is Bekenstein's generalized second law: the horizon entropy gained covers the
+entropy lost outside. We require continuity down to mass zero, but never evaluate the temperature
 there. Extending the semiclassical law to arbitrarily small positive masses
 is an idealization.
 -/
@@ -223,7 +410,11 @@ def Capturable (R : Region) (G A : ℝ) : Prop :=
     R.available M p ∧ 0 ≤ M ∧ Scales.area G 1 M ≤ A ∧ recordEntropy W ≤ p.net
 
 /-- The differential second law concerns only the allowed transfers. It
-mentions neither surface area nor the number of distinguishable states. -/
+mentions neither surface area nor the number of distinguishable states.
+
+By the first law `T dS_BH = dm`, the condition `T ds/dm ≤ 1` says `ds ≤ dS_BH`: the
+entropy lost outside is at most the entropy the horizon gains. This is Bekenstein's
+generalized second law in differential form, applied along each allowed transfer. -/
 def HeatLaw (R : Region) (G ℏ : ℝ) : Prop :=
   ∀ M (p : Transfer M), R.available M p → ∀ m ∈ Ioo 0 M, p.cost G ℏ m ≤ 1
 
@@ -248,7 +439,10 @@ theorem area_capacity (hG : 0 < G) (hh : 0 < ℏ) (cap : Capturable R G A)
   finite_capacity R.one (count_from_capture hG hh cap law)
 
 /-- A region qualifies if each nonempty experiment admits a light sheet,
-or if the whole region allows capture subject to the local heat cost. -/
+or if the whole region allows capture subject to the local heat cost.
+`Region` has no surface. In both routes `A` is a number that the hypotheses tie to an
+area: the initial area of the light sheet, or the largest horizon area of the capture.
+That it is the area of the region's boundary is not stated here. -/
 def Admissible (R : Region) (G ℏ A : ℝ) : Prop :=
   (∀ W, R.reads W → 0 < W → Nonempty (Crossing G ℏ A W)) ∨
     (Capturable R G A ∧ HeatLaw R G ℏ)
@@ -387,6 +581,21 @@ theorem sharp_capacity (hG : 0 < G) (hh : 0 < ℏ) (N : ℕ) (hn : 1 ≤ N)
   · intro M p hp m hm
     change p = reference G ℏ M at hp
     rw [hp, reference_cost hG hh hm.1]
+
+/-- **The light-sheet route of H is not vacuous.** The finite register that reads at most
+`N` messages, for example `N = 2`, meets the first condition of `Admissible`: every record
+it can read crosses a model light sheet of one common initial area. -/
+theorem sheet_route_nonvacuous (hG : 0 < G) (hh : 0 < ℏ) (N : ℕ) (hn : 1 ≤ N) :
+    ∃ A, 0 < A ∧ ∀ W, (register G ℏ N hn).reads W → 0 < W → Nonempty (Crossing G ℏ A W) := by
+  have he := sheet_entropy_pos hG hh
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast hn
+  have hl : 0 ≤ Real.log N := Real.log_nonneg hN
+  refine ⟨(Real.log N + 1) / (sheetBeam G ℏ).entropy 1, by positivity, fun W hw hW =>
+    ⟨modelCrossing hG hh (by positivity) ?_⟩⟩
+  have hw' : (W : ℝ) ≤ N := by exact_mod_cast (show W ≤ N from hw)
+  have hlog := Real.log_le_log (by exact_mod_cast hW) hw'
+  rw [record_entropy hW, div_mul_cancel₀ _ he.ne']
+  linarith
 
 /-- For any area, rounding down gives the exact largest count compatible
 with the two assumptions across all regions in the model. -/

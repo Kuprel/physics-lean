@@ -28,7 +28,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- **A5 and A3 for the bit.** Take any rule `s ↦ g s + b` that gives every state a number
 between 0 and 1 and gives some state 0. By A5 it is a measurement. By A3 the states it
-gives 1 form a system with one level, so there is at most one of them. -/
+gives 1 form a system with one level, so there is at most one of them.
+
+For a compact state set with an inside this is the same as "no measurement has two best
+states" (`sureYesIsUnique_iff`), that is, the surface has no flat parts. It is one of three
+separate forms of A3 in this library. `StateCount.ProperFace` is A3 for the count and
+`TwoBits.SharedIsBit` is A3 for a pair. No theorem derives one form from another. -/
 def SureYesIsUnique (S : Set V) : Prop :=
   ∀ (g : V →L[ℝ] ℝ) (b : ℝ), (∀ s ∈ S, 0 ≤ g s + b ∧ g s + b ≤ 1) → (∃ s ∈ S, g s + b = 0) →
     ∀ x ∈ S, ∀ y ∈ S, g x + b = 1 → g y + b = 1 → x = y

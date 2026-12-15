@@ -14,7 +14,9 @@ The tree prescription identifies the static current contraction divided by the
 vacuum permittivity with the Fourier kernel of the interaction energy. The
 force is minus the derivative of that energy with respect to separation.
 
-The final numerical bounds use the 2022 CODATA inputs in SI units.
+The final numerical bounds use the 2022 CODATA inputs in SI units. In the revised SI the
+charge and Planck's constant are exact, and the CODATA value of ε₀ is computed from the
+measured α. So the bounds on 1/α check the formula and the units, not α itself.
 -/
 
 namespace FromAxioms.QEDCoulomb
@@ -192,7 +194,9 @@ theorem fourier_inverse_square (φ : 𝓢(Space, ℂ)) :
 noncomputable def staticMomentum (k : Space) : Four :=
   ![0, 2 * π * k 0, 2 * π * k 1, 2 * π * k 2]
 
-/-- The tree exchange divided by the vacuum permittivity. -/
+/-- The tree exchange divided by the vacuum permittivity. Its sign is the sign of the cross
+term of Maxwell's energy density of the two static fields
+(`QEDScattering.static_exchange_field_energy`). -/
 noncomputable def staticKernel (ξ q₁ q₂ ε : ℝ) (k : Space) : ℝ :=
   exchange ξ (staticMomentum k) (restCurrent q₁) (restCurrent q₂) / ε
 
@@ -328,7 +332,11 @@ theorem alpha_unit_change (e ħ c ε Q L M T : ℝ)
   simp only [div_eq_mul_inv, mul_inv, inv_inv, mul_pow]
   field_simp
 
-/-- Every positive value can be attained if the charge is free. -/
+/-- Every positive value can be attained if the charge is free. This is algebra on the
+formula only. That the equations of the theory leave the charge free is a separate fact:
+`QEDGauge.example_maxwell_dirac` solves the coupled equations of Dirac and Maxwell for every
+real value of the charge, in a simple massless solution where the charge enters through
+Maxwell's equation only. -/
 theorem alpha_free (a ħ c ε : ℝ) (ha : 0 < a) (hh : 0 < ħ) (hc : 0 < c) (hε : 0 < ε) :
     ∃ e > 0, alpha e ħ c ε = a := by
   refine ⟨Real.sqrt (a * (4 * π * ε * ħ * c)), by positivity, ?_⟩
@@ -352,7 +360,10 @@ theorem inverse_alpha_SI (ε : ℝ) :
 /-- For ε₀ within one quoted standard uncertainty of the 2022 CODATA central value,
 8.8541878188(14) × 10⁻¹² F/m, inverse α lies between these bounds.
 The standard uncertainty supplies the premise for this conditional calculation.
-See https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf -/
+See https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+In the revised SI the charge and h are exact, and CODATA computes ε₀ = e²/(2αhc) from the
+measured α, which is `inverse_alpha_SI` read backwards. So this is a check of the formula,
+the 4π and the units against CODATA, not an independent measurement of α. -/
 theorem inverse_alpha_bounds (ε : ℝ) (lo : 8.8541878174e-12 ≤ ε)
     (hi : ε ≤ 8.8541878202e-12) :
     137.03599915 < (alpha chargeSI (planckSI / (2 * π)) Scales.c_SI ε)⁻¹ ∧
@@ -362,7 +373,8 @@ theorem inverse_alpha_bounds (ε : ℝ) (lo : 8.8541878174e-12 ≤ ε)
   norm_num at *
   constructor <;> linarith
 
-/-- The central measurement gives α⁻¹ close to 137.036. -/
+/-- The central CODATA value of ε₀ gives α⁻¹ close to 137.036. Since that value of ε₀ is
+computed from the measured α, this is a consistency check, as in `inverse_alpha_bounds`. -/
 theorem inverse_alpha_value :
     137.03599915 < (alpha chargeSI (planckSI / (2 * π)) Scales.c_SI 8.8541878188e-12)⁻¹ ∧
     (alpha chargeSI (planckSI / (2 * π)) Scales.c_SI 8.8541878188e-12)⁻¹ < 137.03599920 :=

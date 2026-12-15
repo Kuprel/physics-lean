@@ -8,6 +8,12 @@ coordinate gauge start with **two arbitrary functions of all three coordinates**
 
     ds²/L² = (4P - r²) dt² + 2r dt dq + 4Q dt dx + r² dx².
 
+The ansatz fixes more than the coordinates. Since dq = dr/r, the term 2r dt dq is
+2 dt dr, so g_tr = 1: in Bondi's notation the function β in e^(2β) is zero. The other
+conditions g_rr = 0, g_rx = 0 and g_xx = r² are the Bondi gauge. In the general
+treatment of Barnich and coauthors the rr equation and the boundary conditions force
+β = 0. Here β = 0 is part of the ansatz.
+
 First the radial equations constrain Q and P. Once the growing solution for Q is
 excluded by the flat boundary condition, the remaining equations are exactly the two
 conservation equations of a traceless stress tensor in one space and one time dimension.
@@ -25,7 +31,9 @@ abbrev Mat (A : Type*) := Matrix (Fin 3) (Fin 3) A
 
 variable {A : Type*} [CommRing A] (r u P Q : A)
 
-/-- The unit-radius metric in Bondi gauge. The coordinate order is (t, q, x). -/
+/-- The unit-radius metric in Bondi gauge. The coordinate order is (t, q, x).
+It has g_rr = g_rx = 0 and g_xx = r², which is the Bondi gauge. It also sets g_tr = 1,
+that is Bondi's β = 0, which is assumed here rather than derived. -/
 def metric : Mat A := BTZ.metric 1 (4 * P) (-(2 * Q)) r
 
 def inverse : Mat A := BTZ.inverse 1 (4 * P) (-(2 * Q)) r u

@@ -25,7 +25,10 @@ real combinations and commutators. `Generated` is the case `H = σz ⊗ σz`.
   under commutators, and `i σz ⊗ σz` is not in it.
 * `generatedBy_of_antiHermitian_traceless`, `generatedBy_iff`, `universal_iff_not_local`,
   `generatedBy_iff_general`: the same holds for every Hermitian `H` that is not of the form
-  `A ⊗ 1 + 1 ⊗ B`, and for no other Hermitian `H`.
+  `A ⊗ 1 + 1 ⊗ B`, and for no other Hermitian `H`. Exactly: if `H` has trace zero, the closure
+  is the anti-Hermitian matrices of trace zero (`su(4)`). If `H` has a trace, the closure also
+  holds `i` times the identity and is every anti-Hermitian matrix (`u(4)`). Either way it holds
+  every generator of a unitary change of the pair up to an overall phase.
 * `generatedBy_iff_mem_lieSpan`, `mem_lieSpan_iff`: the same closure as a Lie span in the
   sense of Mathlib.
 
@@ -44,7 +47,11 @@ vector `ψ`, or the matrix `ketbra ψ ψ`.
 * A3, `never_last_iff_pad`, `pad_probability`: the states of a system with one more level
   that never show that level are exactly the states of the smaller system with zeros added,
   and all the odds agree. `never_last_iff_padLast` and `padLast_probability` say the same
-  with the levels numbered from `0` to `N`.
+  with the levels numbered from `0` to `N`. `pad_probability_block` and `block_effect` carry
+  every measurement of the larger system to one of the smaller system with the same odds.
+  `never_rotated_last_iff` and `never_outcome_iff` give A3 for the outcome of any unit vector
+  `w`, not only the last level: a unitary turns `w` into the last level.
+  `rotated_padLast_odds` says every measurement keeps its odds on that face.
 
 What stays cited: that the axioms allow nothing else.
 -/
@@ -944,7 +951,8 @@ theorem generatedBy_of_antiHermitian_traceless {H : M4} (hH : Hᴴ = H)
 
 /-- **Any interaction with trace zero gives the same answer as `σz ⊗ σz`.** If the
 Hamiltonian is Hermitian with trace zero and joins the two qubits, the matrices that can be
-built are exactly the anti-Hermitian ones of trace zero. -/
+built are exactly the anti-Hermitian ones of trace zero. The trace-zero hypothesis is needed
+for the equality: with a trace the closure is larger (`generatedBy_iff_general`). -/
 theorem generatedBy_iff {H : M4} (hH : Hᴴ = H) (htrH : H.trace = 0)
     (hnl : ¬ ∃ A B : M2, H = A ⊗ₖ (1 : M2) + (1 : M2) ⊗ₖ B) (X : M4) :
     GeneratedBy H X ↔ Xᴴ = -X ∧ X.trace = 0 :=
@@ -953,7 +961,9 @@ theorem generatedBy_iff {H : M4} (hH : Hᴴ = H) (htrH : H.trace = 0)
 
 /-- **An interaction is universal exactly when it joins the two qubits.** A Hermitian
 Hamiltonian lets every anti-Hermitian matrix of trace zero be built exactly when it is not
-a sum of a change of the first qubit and a change of the second. -/
+a sum of a change of the first qubit and a change of the second. This says the closure
+contains `su(4)`. It equals `su(4)` when the Hamiltonian has trace zero (`generatedBy_iff`) and
+is `u(4)` otherwise (`generatedBy_iff_general`). -/
 theorem universal_iff_not_local {H : M4} (hH : Hᴴ = H) :
     (∀ X : M4, Xᴴ = -X → X.trace = 0 → GeneratedBy H X) ↔
       ¬ ∃ A B : M2, H = A ⊗ₖ (1 : M2) + (1 : M2) ⊗ₖ B := by
@@ -1619,6 +1629,118 @@ give the same chance as the state and the measurement of the smaller system. -/
 theorem padLast_probability {N : ℕ} (ρ E : Matrix (Fin N) (Fin N) ℂ) :
     (padLast ρ * padLast E).trace = (ρ * E).trace := by
   rw [padLast, padLast, Matrix.submatrix_mul_equiv, trace_relabel, pad_probability]
+
+/-! ## A3 for the outcome of any unit vector -/
+
+/-- Conjugating two matrices by the same unitary does not change the trace of their product. -/
+theorem trace_conj_mul_conj {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (hU : Uᴴ * U = 1) (X Y : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) :
+    (U * X * Uᴴ * (U * Y * Uᴴ)).trace = (X * Y).trace := by
+  have h : U * X * Uᴴ * (U * Y * Uᴴ) = U * (X * Y) * Uᴴ := by
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Uᴴ U, hU, Matrix.one_mul]
+  rw [h, Matrix.trace_mul_cycle, hU, Matrix.one_mul]
+
+/-- **A3 in a turned basis.** Let `U` be unitary. A state never gives the outcome
+`U P_N U†`, the level `N` seen in the basis that `U` makes, exactly when it is `U ρ' U†` for a
+state `ρ'` of the levels `0` to `N - 1` with zeros added. -/
+theorem never_rotated_last_iff {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (hU : U ∈ Matrix.unitaryGroup (Fin (N + 1)) ℂ) (σ : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) :
+    (σ.PosSemidef ∧ σ.trace = 1 ∧ (σ * (U * lastProjector N * Uᴴ)).trace = 0) ↔
+      ∃ ρ : Matrix (Fin N) (Fin N) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧
+        σ = U * padLast ρ * Uᴴ := by
+  have h1 : U * Uᴴ = 1 := by
+    rw [← Matrix.star_eq_conjTranspose]
+    exact Matrix.mem_unitaryGroup_iff.mp hU
+  have h2 : Uᴴ * U = 1 := by
+    rw [← Matrix.star_eq_conjTranspose]
+    exact Matrix.mem_unitaryGroup_iff'.mp hU
+  have hσ : σ = U * (Uᴴ * σ * U) * Uᴴ := by
+    simp only [← Matrix.mul_assoc, h1, Matrix.one_mul]
+    rw [Matrix.mul_assoc, h1, Matrix.mul_one]
+  have htr : (Uᴴ * σ * U).trace = σ.trace := by
+    rw [Matrix.trace_mul_cycle, h1, Matrix.one_mul]
+  have hlast : (σ * (U * lastProjector N * Uᴴ)).trace = (Uᴴ * σ * U * lastProjector N).trace := by
+    conv_lhs => rw [hσ]
+    exact trace_conj_mul_conj U h2 _ _
+  constructor
+  · rintro ⟨hp, ht, h0⟩
+    obtain ⟨ρ, hρ, hρt, hτ⟩ := (never_last_iff_padLast (Uᴴ * σ * U)).mp
+      ⟨hp.conjTranspose_mul_mul_same U, htr.trans ht, hlast.symm.trans h0⟩
+    refine ⟨ρ, hρ, hρt, ?_⟩
+    calc σ = U * (Uᴴ * σ * U) * Uᴴ := hσ
+      _ = U * padLast ρ * Uᴴ := by rw [hτ]
+  · rintro ⟨ρ, hρ, hρt, rfl⟩
+    obtain ⟨hp, ht, h0⟩ := (never_last_iff_padLast (padLast ρ)).mpr ⟨ρ, hρ, hρt, rfl⟩
+    refine ⟨hp.mul_mul_conjTranspose_same U, ?_, ?_⟩
+    · rw [Matrix.trace_mul_cycle, h2, Matrix.one_mul, ht]
+    · rw [trace_conj_mul_conj U h2]
+      exact h0
+
+/-- The outcome "level `N`" turned by a unitary `U` is the projector on the vector that `U`
+makes from level `N`. -/
+theorem conj_lastProjector {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) :
+    U * lastProjector N * Uᴴ
+      = ketbra (U *ᵥ Pi.single (Fin.last N) 1) (U *ᵥ Pi.single (Fin.last N) 1) := by
+  have hs : star (Pi.single (Fin.last N) 1 : Fin (N + 1) → ℂ)
+      = (Pi.single (Fin.last N) 1 : Fin (N + 1) → ℂ) := by
+    funext k
+    by_cases hk : k = Fin.last N
+    · subst hk
+      simp
+    · simp [hk]
+  rw [lastProjector, Matrix.single_eq_single_vecMulVec_single, Matrix.mul_vecMulVec,
+    Matrix.vecMulVec_mul, ketbra, Matrix.star_mulVec, hs]
+
+/-- **A3 for the outcome of any unit vector.** Let `w` be a unit vector of `N + 1` levels.
+There is a unitary `U` that turns level `N` into `w`. A state never gives the outcome `w`
+exactly when it is `U ρ' U†` for a state `ρ'` of the levels `0` to `N - 1` with zeros added.
+So a system that never shows `w` is a system with one level fewer, in the basis that `U`
+makes. `rotated_padLast_odds` says that every measurement of the larger system has the
+same odds on such a state as some measurement of the smaller one. -/
+theorem never_outcome_iff {N : ℕ} (w : Fin (N + 1) → ℂ) (hw : star w ⬝ᵥ w = 1) :
+    ∃ U ∈ Matrix.unitaryGroup (Fin (N + 1)) ℂ, U * lastProjector N * Uᴴ = ketbra w w ∧
+      ∀ σ : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ,
+        (σ.PosSemidef ∧ σ.trace = 1 ∧ (σ * ketbra w w).trace = 0) ↔
+          ∃ ρ : Matrix (Fin N) (Fin N) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧
+            σ = U * padLast ρ * Uᴴ := by
+  have he : star (Pi.single (Fin.last N) 1 : Fin (N + 1) → ℂ)
+      ⬝ᵥ (Pi.single (Fin.last N) 1 : Fin (N + 1) → ℂ) = 1 := by
+    simp
+  obtain ⟨V, -, -, -, hV, hVw⟩ := continuous_reversible_path _ w he hw
+  have hP : V 1 * lastProjector N * (V 1)ᴴ = ketbra w w := by
+    rw [conj_lastProjector, hVw]
+  refine ⟨V 1, hV 1, hP, fun σ => ?_⟩
+  rw [← hP]
+  exact never_rotated_last_iff (V 1) (hV 1) σ
+
+/-- **Every measurement keeps its odds on the face of a turned level.** Let `U` be unitary and
+`ρ` a matrix of the levels `0` to `N - 1`. For every outcome `F` of a measurement of `N + 1`
+levels (`0 ≤ F ≤ 1`) there is an outcome `F'` of a measurement of `N` levels with the same
+odds: `tr(U (padLast ρ) U† F) = tr(ρ F')`. With `U = 1` this is the face that never shows the
+last level. -/
+theorem rotated_padLast_odds {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (hU : Uᴴ * U = 1) (ρ : Matrix (Fin N) (Fin N) ℂ) (F : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
+    (hF : F.PosSemidef) (hF1 : (1 - F).PosSemidef) :
+    ∃ F' : Matrix (Fin N) (Fin N) ℂ, F'.PosSemidef ∧ (1 - F').PosSemidef ∧
+      (U * padLast ρ * Uᴴ * F).trace = (ρ * F').trace := by
+  set e := levelEquiv N
+  set G : Matrix (Fin N ⊕ Unit) (Fin N ⊕ Unit) ℂ := (Uᴴ * F * U).submatrix e.symm e.symm
+  have hG : G.PosSemidef := (hF.conjTranspose_mul_mul_same U).submatrix _
+  have hG1 : (1 - G).PosSemidef := by
+    have h : 1 - G = (Uᴴ * (1 - F) * U).submatrix e.symm e.symm := by
+      rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, hU]
+      ext i j
+      simp [G, Matrix.one_apply]
+    rw [h]
+    exact (hF1.conjTranspose_mul_mul_same U).submatrix _
+  obtain ⟨h1, h2⟩ := block_effect G hG hG1
+  refine ⟨G.toBlocks₁₁, h1, h2, ?_⟩
+  have hGe : G.submatrix e e = Uᴴ * F * U := by
+    ext i j
+    simp [G]
+  rw [Matrix.mul_assoc, Matrix.trace_mul_cycle, Matrix.trace_mul_comm, ← hGe, padLast,
+    Matrix.submatrix_mul_equiv, trace_relabel, pad_probability_block]
 
 end
 

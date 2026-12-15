@@ -5,15 +5,19 @@ import Mathlib
 
 A state is the list of odds for every question. Toss a coin between two
 preparations and forget which one was made. The odds of that mixture are the
-weighted odds. Two facts follow, before any axiom.
+weighted odds. That mixing law is not derived here: it is the definition of
+`forgotten`. The facts below unfold it, before any axiom.
 
 * `forgotten_eq_combo`: the forgotten mixture is the weighted sum of the two
-  states.
+  states. This holds by the definition of `forgotten`.
 * `convex_of_forgetting`: a set of states closed under that mixture is convex.
 * `outcome_straight`: the odds of one question are a straight line in the state.
+  This too unfolds the definition.
 * `preparations_convex`: the lists of odds between 0 and 1 form such a set.
 * `one_question_segment`, `coin_convex`: a coin asks one question, and its
-  state space is the segment from 0 to 1.
+  state space is the segment from 0 to 1. That the coin's states are all the
+  odds from 0 to 1 is the definition of `preparations`, so these are checks of
+  the definitions, not consequences of an axiom.
 
 A reversible change, an invertible straight-line map of the state set onto
 itself, is the subject of `Symmetries`.
@@ -33,7 +37,8 @@ def forgotten {Q : Type*} (t : ℝ) (a b : State Q) : State Q :=
   fun q => t * a q + (1 - t) * b q
 
 /-- **The odds follow the mix.** The forgotten mixture is the weighted sum of
-the two states in the space of lists. -/
+the two states in the space of lists. This is the definition of `forgotten`,
+restated with the vector operations. -/
 theorem forgotten_eq_combo {Q : Type*} (t : ℝ) (a b : State Q) :
     forgotten t a b = t • a + (1 - t) • b := by
   ext q
@@ -105,7 +110,9 @@ theorem one_question_segment :
       exact hp
     · simp [outcomeProb_apply]
 
-/-- **The coin is a segment.** Its state space is the segment from 0 to 1. -/
+/-- **The coin is a segment.** Its state space is the segment from 0 to 1, which
+is convex. The state space is all odds from 0 to 1 by the definition of
+`preparations`; the content is that it is closed under mixing. -/
 theorem coin_convex : Convex ℝ (Icc (0 : ℝ) 1) := by
   rw [← one_question_segment]
   exact (preparations_convex Unit).affine_image (outcomeProb ())

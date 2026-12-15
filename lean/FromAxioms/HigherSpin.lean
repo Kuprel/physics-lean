@@ -21,8 +21,9 @@ What is assumed and what is proved:
 * Proved: `soft_shift_iff` and `invariant_iff` turn "the answer does not depend on the
   frame" into `j` plain equations. For spin 1 the single equation is conservation of charge
   (`spin_one_charge_conservation`). For a real collision of two kinds of particle, spin 2
-  forces the two couplings to be equal (`spin_two_equivalence_principle`), and every spin
-  from 3 up forces both couplings to vanish (`no_force_of_spin_three_or_more`).
+  forces the two couplings to be equal (`spin_two_equivalence_principle`, and for any
+  number of kinds that can scatter pairwise `spin_two_equivalence_principle_many`), and
+  every spin from 3 up forces both couplings to vanish (`no_force_of_spin_three_or_more`).
   `carrier_menu` puts the three cases in one statement.
 -/
 
@@ -501,6 +502,21 @@ theorem spin_two_equivalence_principle (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0
     · have ht : t = 0 := by omega
       subst ht
       ring
+
+/-- **Spin 2: all things fall alike, for any number of kinds.** Take kinds of particle
+labelled by `i`, with couplings `g i` and energies `E i`, and suppose every two kinds `i` and
+`j` can meet in the head-on collision above (momentum `k i j`, angle `θ i j`, deflected). A
+massless spin-2 carrier gives the same answer in every frame for all these collisions
+exactly when all the couplings are equal: `g 1 = g 2 = ... = g n`. -/
+theorem spin_two_equivalence_principle_many {κ : Type*} (g : κ → ℂ) (E : κ → ℝ)
+    (hE : ∀ i, 0 < E i) (k θ : κ → κ → ℝ) (hk : ∀ i j, k i j ≠ 0)
+    (hθ : ∀ i j, Real.sin (θ i j) ≠ 0) :
+    (∀ i j, Invariant 2 (weights (g i) (g j)) (momenta (E i) (E j) (k i j) (θ i j)) qUp pol)
+      ↔ ∀ i j, g i = g j :=
+  ⟨fun h i j => (spin_two_equivalence_principle _ _ _ _ _ _ (hE i) (hE j) (hk i j)
+      (hθ i j)).mp (h i j),
+    fun h i j => (spin_two_equivalence_principle _ _ _ _ _ _ (hE i) (hE j) (hk i j)
+      (hθ i j)).mpr (h i j)⟩
 
 /-- **Spin 3 and up: nothing.** For the same collision and every spin `j` from 3 up, a
 massless carrier gives the same answer in every frame only if it couples to neither kind of

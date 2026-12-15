@@ -73,7 +73,10 @@ def neutron (qu : ℝ) : ℝ := qu + 2 * down qu
 def hydrogen (qu qe : ℝ) : ℝ := proton qu + qe
 
 /-- One family without a right-handed neutrino. A left-handed pair has the average charge
-of its two members as hypercharge. A right-handed single has its own charge. -/
+of its two members as hypercharge. A right-handed single has its own charge. This builds
+in the rule `Q = T3 + Y` that links electric charge to hypercharge (with `T3 = ±1/2` in a
+pair and `0` in a single), and with `down` and `neutrino` it builds in that the W carries
+one unit of charge. `hypercharges_forced` drops both inputs. -/
 def family (qu qe : ℝ) : List Kind :=
   [ { colours := 3, partners := 2, hand := 1, Y := (qu + down qu) / 2 },
     { colours := 3, partners := 1, hand := -1, Y := qu },
@@ -200,7 +203,10 @@ theorem cubicSum_append (l₁ l₂ : List Kind) :
     cubicSum (l₁ ++ l₂) = cubicSum l₁ + cubicSum l₂ := by
   simp [cubicSum]
 
-/-- Three identical families, as in nature, force the same charges as one family. -/
+/-- Three identical families force the same charges as one family. The three copies are
+given the same two charges `qu` and `qe` by hand. With charges chosen separately for each
+family the sums no longer force them: see `three_families_free` and
+`three_families_not_forced`. -/
 theorem three_families (qu qe : ℝ) :
     Consistent (family qu qe ++ family qu qe ++ family qu qe) ↔ qu = 2 / 3 ∧ qe = -1 := by
   unfold Consistent
@@ -211,6 +217,43 @@ theorem three_families (qu qe : ℝ) :
     constructor <;> linarith
   · rintro ⟨rfl, rfl⟩
     norm_num
+
+/-- **Three families with separate charges.** Give each family its own up-quark charge and
+electron charge. The four sums over the three families vanish exactly when the three
+hydrogen atoms have total charge zero, the three neutrino charges add up to zero, and one
+of the neutrino charges is zero. (For three numbers that add up to zero, the sum of the
+cubes is three times the product.) -/
+theorem three_families_free (qu₁ qe₁ qu₂ qe₂ qu₃ qe₃ : ℝ) :
+    Consistent (family qu₁ qe₁ ++ family qu₂ qe₂ ++ family qu₃ qe₃) ↔
+      hydrogen qu₁ qe₁ + hydrogen qu₂ qe₂ + hydrogen qu₃ qe₃ = 0 ∧
+        neutrino qe₁ + neutrino qe₂ + neutrino qe₃ = 0 ∧
+        neutrino qe₁ * neutrino qe₂ * neutrino qe₃ = 0 := by
+  unfold Consistent
+  simp only [strongSum_append, weakSum_append, gravitySum_append, cubicSum_append,
+    strongSum_family, weakSum_family, gravitySum_family, cubicSum_family]
+  unfold hydrogen proton down neutrino
+  constructor
+  · rintro ⟨-, hw, hg, hc⟩
+    have h3 : qe₃ + 1 = -(qe₁ + 1) - (qe₂ + 1) := by linarith
+    refine ⟨by linarith, by linarith, ?_⟩
+    rw [h3]
+    rw [h3] at hc
+    linear_combination (1 / 3 : ℝ) * hc + (1 / 2 : ℝ) * hw
+  · rintro ⟨hh, hn, hp⟩
+    have h3 : qe₃ + 1 = -(qe₁ + 1) - (qe₂ + 1) := by linarith
+    refine ⟨by norm_num, by linarith, by linarith, ?_⟩
+    rw [h3] at hp ⊢
+    linear_combination (3 : ℝ) * hp - (3 / 2 : ℝ) * hh
+
+/-- **With separate charges, three families do not force our charges.** The first family
+has up-quark charge `1/3` and electron charge `0`, the second `1` and `-2`, the third ours.
+All four sums vanish, though the first two families differ from ours. -/
+theorem three_families_not_forced :
+    Consistent (family (1 / 3) 0 ++ family 1 (-2) ++ family (2 / 3) (-1)) ∧
+      ¬ ((1 / 3 : ℝ) = 2 / 3 ∧ (0 : ℝ) = -1) ∧ ¬ ((1 : ℝ) = 2 / 3 ∧ (-2 : ℝ) = -1) := by
+  refine ⟨(three_families_free _ _ _ _ _ _).mpr ?_, by norm_num⟩
+  unfold hydrogen proton down neutrino
+  norm_num
 
 /-! ## The general statement, with five free hypercharges
 
@@ -247,7 +290,8 @@ theorem cubicSum_generic (yQ yu yd yL ye : ℝ) :
   ring
 
 /-- **Hypercharges are forced up to scale.** The four sums vanish in exactly three ways.
-Either the two pairs and the lepton single carry no hypercharge at all, or the hypercharges
+Either the two pairs and the lepton single carry no hypercharge, while the two quark
+singles carry opposite hypercharges `yu = -yd` (which may be nonzero), or the hypercharges
 stand in the ratios 1 : 4 : -2 : -3 : -6 seen in nature, or the same with the names of the
 two quark singles swapped. -/
 theorem hypercharges_forced (yQ yu yd yL ye : ℝ) :

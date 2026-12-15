@@ -1,16 +1,17 @@
 import FromAxioms.QEDGauge
 
 /-!
-# Minimal coupling and the Dirac value g = 2
+# Minimal coupling: the square of the Dirac operator
 
-We first square the full first-order operator. The six mixed pairs of derivatives
-produce the six components of the same field tensor as in Maxwell's equation.
-In a uniform magnetic field along z, use the symmetric gauge. The linear magnetic
-term in the squared equation then contains the orbital generator Lz and twice the
-spin generator Sz. The quadratic term is kept as well.
+We square the full first-order operator. The six mixed pairs of derivatives
+produce the six components of the same field tensor as in Maxwell's equation
+(`dirac_square`). That is all this file proves.
 
-This is the exact prediction of the minimally coupled Dirac equation. No anomalous
-magnetic moment from quantum loops is computed here.
+Not yet proved here: in a uniform magnetic field along z, in the symmetric gauge, the
+linear magnetic term of the squared equation contains the orbital generator Lz and twice
+the spin generator Sz, which is the value g = 2, with a quadratic term beside it. That
+step is the classical result of Dirac (1928), and it is the open item of the g = 2 box.
+No anomalous magnetic moment from quantum loops is computed here either.
 -/
 
 namespace FromAxioms.QEDMagnetic

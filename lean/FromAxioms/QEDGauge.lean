@@ -13,6 +13,12 @@ The coupling c in the derivative D = ∂ - cA is i times the real charge.
 * The minimally coupled Dirac equation transforms covariantly.
 * The current is gauge invariant. Its conservation follows from the Dirac equation
   and conjugation, without imposing an independent equation on the adjoint spinor.
+* The hypotheses can be met. On complex polynomials in the four coordinates,
+  `example_maxwell_dirac` solves Dirac's and Maxwell's equations together for every real
+  charge, with a massless spinor. There the coupling term of Dirac's equation vanishes, so the
+  charge enters through Maxwell's equation only. `example_nonzero` shows that the spinor,
+  its current and, for a nonzero charge, the field are not zero. A massive solution needs
+  exponentials, which polynomials do not have.
 
 This is classical field algebra. We use units ℏ = 1, the mostly positive metric and
 the matrices of `Soft`. We choose the sign of the current so its time component is
@@ -314,5 +320,136 @@ theorem maxwell_dirac_gauge (hδ : Commuting δ) (e m : ℝ) (P : Fin 4 → A) (
   refine ⟨gauge_transformed_solution δ ι hu P _ ψ h.1, ?_⟩
   rw [field_unchanged δ hδ, source, current_gauge_invariant ι C u hc]
   exact h.2
+
+/-! ## The hypotheses can be met by a field that is not zero -/
+
+section Example
+
+open MvPolynomial
+
+/-- Complex polynomials in the four coordinates of spacetime. -/
+abbrev Poly := MvPolynomial (Fin 4) ℂ
+
+/-- The four partial derivatives, as derivations over the real numbers. -/
+noncomputable def polyD (μ : Fin 4) : Derivation ℝ Poly Poly :=
+  (pderiv μ : Derivation ℂ Poly Poly).restrictScalars ℝ
+
+theorem polyD_apply (μ : Fin 4) (f : Poly) : polyD μ f = pderiv μ f := rfl
+
+/-- Complex numbers as constant polynomials. -/
+noncomputable def polyConst : ℂ →+* Poly := MvPolynomial.C
+
+/-- Complex conjugation, applied to every coefficient. -/
+noncomputable def polyConj : Poly →+* Poly := MvPolynomial.map (starRingEnd ℂ)
+
+/-- The partial derivatives commute. -/
+theorem polyD_commuting : Commuting polyD := by
+  intro i j f
+  simp only [polyD_apply]
+  have h : ⁅(pderiv i : Derivation ℂ Poly Poly), (pderiv j : Derivation ℂ Poly Poly)⁆ = 0 := by
+    refine MvPolynomial.derivation_ext fun k => ?_
+    have h1 : ∀ a b : Fin 4, pderiv a (pderiv b (X k : Poly)) = 0 := by
+      intro a b
+      rw [pderiv_X]
+      simp only [Pi.single_apply]
+      split_ifs <;> simp
+    rw [Derivation.commutator_apply, h1, h1]
+    simp
+  have h2 := DFunLike.congr_fun h f
+  rw [Derivation.commutator_apply] at h2
+  exact sub_eq_zero.mp h2
+
+/-- Constants have no derivative. -/
+theorem polyD_const (μ : Fin 4) (z : ℂ) : polyD μ (polyConst z) = 0 := pderiv_C
+
+/-- Conjugation commutes with the derivatives. -/
+theorem polyD_conj (μ : Fin 4) (f : Poly) : polyD μ (polyConj f) = polyConj (polyD μ f) :=
+  pderiv_map
+
+/-- Conjugation acts on constants as complex conjugation. -/
+theorem polyConj_const (z : ℂ) : polyConj (polyConst z) = polyConst (star z) := map_C _ _
+
+/-- A constant spinor with one nonzero entry. Its current is `(1, 0, 0, -1)`
+(`example_current`), a massless electron moving in the -z direction. It is killed by
+`γ⁰ + γ³`, so the coupling to `examplePotential` drops out of Dirac's equation. -/
+noncomputable def exampleSpinor : Spinor Poly := ![1, 0, 0, 0]
+
+/-- A potential along the light-like direction `(1, 0, 0, 1)` that grows as the square of the
+coordinate x. Its field is not zero, and its divergence is the current of `exampleSpinor`
+times the charge. -/
+noncomputable def examplePotential (e : ℝ) : Fin 4 → Poly :=
+  ![(e / 2) • X 1 ^ 2, 0, 0, (e / 2) • X 1 ^ 2]
+
+/-- The current of the example spinor. Its density is one. -/
+theorem example_current :
+    current polyConst polyConj exampleSpinor = ![1, 0, 0, -1] := by
+  funext μ
+  fin_cases μ <;>
+    simp [current, pair, exampleSpinor, gamma, Soft.gam, Soft.g0, Soft.g1, Soft.g2, Soft.g3,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_four, polyConj, polyConst]
+
+/-- **The coupled equations have a solution for every value of the charge.** For each real
+`e`, the massless example spinor and the example potential solve Dirac's equation with the
+coupling `i e` and Maxwell's equation with the Dirac current as source. On this solution the
+coupling term of Dirac's equation vanishes, so the charge enters through Maxwell's equation
+only. -/
+theorem example_maxwell_dirac (e : ℝ) :
+    MaxwellDirac polyD polyConst polyConj e 0 (examplePotential e) exampleSpinor := by
+  constructor
+  · funext i
+    fin_cases i <;>
+      simp [dirac, D, cov, gamma, Soft.gam, Soft.g0, Soft.g1, Soft.g2, Soft.g3,
+        Matrix.mulVec, dotProduct, Fin.sum_univ_four, exampleSpinor, examplePotential,
+        polyConst]
+  · have h2 : ∀ i : Fin 4, pderiv i (2 : Poly) = 0 := fun i => by
+      rw [← map_ofNat (MvPolynomial.C : ℂ →+* Poly) 2, pderiv_C]
+    have h2' : (2 : ℝ) • (1 : Poly) = 2 := by rw [two_smul, one_add_one_eq_two]
+    funext d
+    rw [source, example_current]
+    fin_cases d <;>
+      simp [Maxwell.current, Curvature.divergence, Curvature.nablaLow, Curvature.dMat,
+        Curvature.flat_apply, Fin.sum_univ_four, examplePotential, polyD_apply, pderiv_X,
+        Matrix.mulVec, dotProduct, Forces.eta, Forces.sgn, Pi.single_apply, h2]
+    all_goals
+      rw [← h2', smul_smul]
+      congr 1
+      ring
+
+/-- The example is not empty: the spinor and its current are not zero, and for a nonzero
+charge neither is the field. -/
+theorem example_nonzero (e : ℝ) (he : e ≠ 0) :
+    exampleSpinor ≠ 0 ∧ current polyConst polyConj exampleSpinor ≠ 0 ∧
+      fieldStrength polyD (examplePotential e) ≠ 0 := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · have h0 := congrFun h 0
+    simp [exampleSpinor] at h0
+  · have h0 := congrFun h 0
+    simp [example_current] at h0
+  · have h10 := congrFun (congrFun h 1) 0
+    have hv := congrArg (MvPolynomial.eval fun _ => (1 : ℂ)) h10
+    simp [examplePotential, polyD_apply, pderiv_X, Algebra.smul_def] at hv
+    exact he hv
+
+/-- The current of the example is conserved, as `current_conserved` says. All of its
+hypotheses are met, with the coupling `i e`. -/
+theorem example_current_conserved (e : ℝ) :
+    ∑ μ, polyD μ (current polyConst polyConj exampleSpinor μ) = 0 := by
+  have hP : ∀ μ, polyConj (examplePotential e μ) = examplePotential e μ := by
+    intro μ
+    fin_cases μ <;> simp [examplePotential, polyConj, Algebra.smul_def, map_ofNat]
+  exact current_conserved polyD polyConst polyConj (fun μ z => polyD_const μ z)
+    polyD_conj polyConj_const _ (by rw [polyConj_const]; simp) (examplePotential e) hP
+    (polyConst (0 : ℝ)) (by rw [polyConj_const]; simp) exampleSpinor
+    (example_maxwell_dirac e).1
+
+/-- The hypotheses of `maxwell_dirac_gauge` are met: a constant phase of -1 carries the
+example solution to a solution. -/
+theorem example_gauge (e : ℝ) :
+    MaxwellDirac polyD polyConst polyConj e 0 (examplePotential e + grad polyD 0)
+      ((-1 : Poly) • exampleSpinor) :=
+  maxwell_dirac_gauge polyD polyConst polyConj polyD_commuting e 0 _ _ 0 (-1)
+    (fun μ => by simp) (by simp) (example_maxwell_dirac e)
+
+end Example
 
 end FromAxioms.QEDGauge

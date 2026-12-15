@@ -505,6 +505,9 @@ noncomputable def turn (γ : Fin 4 → R) (μ ν : Fin 4) (t : ℝ) : R :=
 noncomputable def boost (γ : Fin 4 → R) (ν : Fin 4) (t : ℝ) : R :=
   rotor γ 0 ν (Real.cosh (t / 2)) (Real.sinh (t / 2))
 
+/-- The turn by 2π is -1. This holds for any γ, because `turn` puts the half angle in by
+definition. That the half angle is forced by Dirac's matrices is `turn_forced`, and the sign
+change for any family of spin matrices that follows a rotation is `full_turn_forced`. -/
 theorem full_turn (γ : Fin 4 → R) (μ ν : Fin 4) : turn γ μ ν (2 * Real.pi) = -1 := by
   simp [turn, rotor]
 
@@ -723,5 +726,217 @@ theorem dirac_solution_iff (p : Fin 4 → ℝ) (m : ℝ) :
         Module.finrank_pos_iff.mp (by rw [hdim]; norm_num)
       obtain ⟨u, hu⟩ := exists_ne (0 : Module.End.eigenspace (slash gam p).toLin' (Complex.I * m))
       exact ⟨u.val, fun h => hu (Subtype.ext h), Module.End.mem_eigenspace_iff.mp u.property⟩
+
+/-! ## The half angle is forced by the Clifford rule -/
+
+section HalfAngle
+
+open Complex (I)
+
+/-- Evaluate the entries of Dirac's matrices and clear the square of `i`. -/
+local macro "schur_norm" : tactic =>
+  `(tactic| (simp [Fin.sum_univ_four, gam, g0, g1, g2, g3] <;> ring_nf <;>
+    simp only [Complex.I_sq] <;> ring_nf))
+
+/-- **Only multiples of the identity commute with all four of Dirac's matrices.** The
+coefficients below solve the sixty-four linear equations on the sixteen entries. -/
+theorem commute_gam_scalar (M : DiracMat) (h : ∀ μ, M * gam μ = gam μ * M) :
+    M = M 0 0 • (1 : DiracMat) := by
+  have e : ∀ μ i j, ∑ k, M i k * gam μ k j = ∑ k, gam μ i k * M k j := fun μ i j => by
+    rw [← Matrix.mul_apply, ← Matrix.mul_apply, h μ]
+  have h01 : M 0 1 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((1/2)) * e 1 0 2 + ((-1/2) * I) * e 2 0 2
+  have h02 : M 0 2 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((-1/2)) * e 0 0 0 + ((1/2)) * e 3 0 0
+  have h03 : M 0 3 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((1/2)) * e 1 0 0 + ((-1/2) * I) * e 2 0 0
+  have h10 : M 1 0 = 0 := by
+    linear_combination (norm := schur_norm)
+      (1) * e 0 1 2 + ((-1/2)) * e 1 0 2 + ((-1/2) * I) * e 2 0 2
+  have h11 : M 1 1 = M 0 0 := by
+    linear_combination (norm := schur_norm)
+      (1) * e 0 1 3 + (-1) * e 1 0 3
+  have h12 : M 1 2 = 0 := by
+    linear_combination (norm := schur_norm)
+      (-1) * e 0 1 0 + ((1/2)) * e 1 0 0 + ((1/2) * I) * e 2 0 0
+  have h13 : M 1 3 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((1/2)) * e 0 0 0 + (-1) * e 0 1 1 + (1) * e 1 0 1 + ((-1/2)) * e 3 0 0
+  have h20 : M 2 0 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((-1/2)) * e 0 0 0 + ((-1/2)) * e 3 0 0
+  have h21 : M 2 1 = 0 := by
+    linear_combination (norm := schur_norm)
+      (-1) * e 0 0 1 + ((-1/2)) * e 1 0 0 + ((1/2) * I) * e 2 0 0
+  have h22 : M 2 2 = M 0 0 := by
+    linear_combination (norm := schur_norm)
+      (-1) * e 0 0 2
+  have h23 : M 2 3 = 0 := by
+    linear_combination (norm := schur_norm)
+      (-1) * e 0 0 3 + ((1/2)) * e 1 0 2 + ((-1/2) * I) * e 2 0 2
+  have h30 : M 3 0 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((-1/2)) * e 1 0 0 + ((-1/2) * I) * e 2 0 0
+  have h31 : M 3 1 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((-1/2)) * e 0 0 0 + (-1) * e 1 0 1 + ((1/2)) * e 3 0 0
+  have h32 : M 3 2 = 0 := by
+    linear_combination (norm := schur_norm)
+      ((-1/2)) * e 1 0 2 + ((-1/2) * I) * e 2 0 2
+  have h33 : M 3 3 = M 0 0 := by
+    linear_combination (norm := schur_norm)
+      (-1) * e 1 0 3
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [h01, h02, h03, h10, h11, h12, h13, h20, h21, h22, h23, h30, h31, h32, h33]
+
+/-- A continuous complex function that starts at one and whose fourth power is always one
+is constantly one. Its real part would otherwise pass through one half, which no fourth root
+of one has. -/
+theorem eq_one_of_pow_four {f : ℝ → ℂ} (hf : Continuous f) (h0 : f 0 = 1)
+    (h4 : ∀ t, f t ^ 4 = 1) (t : ℝ) : f t = 1 := by
+  have hroots : ∀ z : ℂ, z ^ 4 = 1 → z = 1 ∨ z.re ≤ 0 := by
+    intro z hz
+    have hp : (z - 1) * ((z + 1) * ((z - I) * (z + I))) = 0 := by
+      linear_combination hz + (1 - z ^ 2) * Complex.I_sq
+    rcases mul_eq_zero.mp hp with h | hp
+    · exact Or.inl (sub_eq_zero.mp h)
+    right
+    rcases mul_eq_zero.mp hp with h | hp
+    · rw [eq_neg_of_add_eq_zero_left h]
+      norm_num
+    rcases mul_eq_zero.mp hp with h | h
+    · rw [sub_eq_zero.mp h, Complex.I_re]
+    · rw [eq_neg_of_add_eq_zero_left h, Complex.neg_re, Complex.I_re, neg_zero]
+  by_contra hne
+  have hre : (f t).re ≤ 0 := (hroots _ (h4 t)).resolve_left hne
+  have hc : Continuous fun s => (f s).re := Complex.continuous_re.comp hf
+  have hmem : (1 / 2 : ℝ) ∈ Set.uIcc (f 0).re (f t).re := by
+    rw [h0, Complex.one_re, Set.mem_uIcc]
+    right
+    constructor <;> linarith
+  obtain ⟨s, -, hs⟩ := intermediate_value_uIcc hc.continuousOn hmem
+  rcases hroots _ (h4 s) with h | h
+  · simp only [h, Complex.one_re] at hs
+    norm_num at hs
+  · simp only at hs
+    linarith
+
+/-- The turn by the angle t is continuous in t. -/
+theorem turn_continuous (μ ν : Fin 4) : Continuous (turn gam μ ν) := by
+  unfold turn rotor
+  fun_prop
+
+/-- The turn by the angle zero is the identity. -/
+theorem turn_zero (μ ν : Fin 4) : turn gam μ ν 0 = 1 := by
+  simp [turn, rotor]
+
+variable {μ ν : Fin 4} (hne : μ ≠ ν) (hμ : eta μ μ = 1) (hν : eta ν ν = 1)
+include hne hμ hν
+
+/-- Turning back undoes the turn. -/
+theorem turn_neg_mul (t : ℝ) : turn gam μ ν (-t) * turn gam μ ν t = 1 := by
+  rw [turn_add gam Soft.gam_clifford hne hμ hν, neg_add_cancel, turn_zero]
+
+theorem turn_mul_neg (t : ℝ) : turn gam μ ν t * turn gam μ ν (-t) = 1 := by
+  rw [turn_add gam Soft.gam_clifford hne hμ hν, add_neg_cancel, turn_zero]
+
+omit hν in
+/-- Conjugating by γμ reverses the turn. -/
+theorem gam_turn_gam (t : ℝ) : gam μ * turn gam μ ν t * gam μ = turn gam μ ν (-t) := by
+  have hsq := gamma_square gam Soft.gam_clifford μ
+  have hanti := gamma_anti gam Soft.gam_clifford hne.symm
+  rw [hμ, one_smul] at hsq
+  have h : gam μ * (gam μ * gam ν) * gam μ = -(gam μ * gam ν) := by
+    rw [← mul_assoc, hsq, one_mul, hanti]
+  simp only [turn, rotor, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one, hsq, h,
+    neg_div, Real.cos_neg, Real.sin_neg, neg_neg, smul_neg, ← neg_smul]
+
+/-- **A turn has determinant one.** Its determinant is the same for t and -t, because the two
+turns are conjugate, and their product is one. So the determinant squares to one, and it is
+one at t = 0 and continuous. -/
+theorem turn_det (t : ℝ) : (turn gam μ ν t).det = 1 := by
+  have hsq := gamma_square gam Soft.gam_clifford μ
+  rw [hμ, one_smul] at hsq
+  have hsym : ∀ s, (turn gam μ ν (-s)).det = (turn gam μ ν s).det := by
+    intro s
+    rw [← gam_turn_gam hne hμ, Matrix.det_mul, Matrix.det_mul, mul_comm (gam μ).det,
+      mul_assoc, ← Matrix.det_mul, hsq, Matrix.det_one, mul_one]
+  have h2 : ∀ s, (turn gam μ ν s).det ^ 4 = 1 := by
+    intro s
+    have h := congrArg Matrix.det (turn_mul_neg hne hμ hν s)
+    rw [Matrix.det_mul, hsym, Matrix.det_one] at h
+    rw [show (turn gam μ ν s).det ^ 4 = ((turn gam μ ν s).det * (turn gam μ ν s).det) ^ 2 by
+      ring, h, one_pow]
+  exact eq_one_of_pow_four (turn_continuous μ ν).matrix_det
+    (by rw [turn_zero, Matrix.det_one]) h2 t
+
+/-- **The half angle is forced.** Take any continuous family of spin matrices `S t` with
+determinant one, starting at the identity, such that each `S t` carries Dirac's momentum
+operator to that of the momentum turned by the angle `t` in the plane μν. Then `S t` is
+`turn gam μ ν t`. The proof uses the Clifford rule and the fact, checked on the entries of
+Dirac's matrices, that any matrix commuting with all four of them is a multiple of the
+identity (`commute_gam_scalar`). The determinant and continuity fix the multiple. -/
+theorem turn_forced (S : ℝ → DiracMat) (hS : Continuous S) (h0 : S 0 = 1)
+    (hdet : ∀ t, (S t).det = 1)
+    (hint : ∀ t p, S t * slash gam p =
+      slash gam (mix μ ν (Real.cos t) (-Real.sin t) (Real.sin t) p) * S t) (t : ℝ) :
+    S t = turn gam μ ν t := by
+  set c : ℝ → ℂ := fun s => (turn gam μ ν (-s) * S s) 0 0 with hc
+  have hback : ∀ s p, turn gam μ ν (-s) *
+      slash gam (mix μ ν (Real.cos s) (-Real.sin s) (Real.sin s) p) =
+      slash gam p * turn gam μ ν (-s) := by
+    intro s p
+    have h := turn_intertwines gam Soft.gam_clifford hne hμ hν s p
+    calc turn gam μ ν (-s) * slash gam (mix μ ν (Real.cos s) (-Real.sin s) (Real.sin s) p)
+        = turn gam μ ν (-s) * (slash gam (mix μ ν (Real.cos s) (-Real.sin s)
+            (Real.sin s) p) * turn gam μ ν s) * turn gam μ ν (-s) := by
+          simp only [mul_assoc, turn_mul_neg hne hμ hν, mul_one]
+      _ = slash gam p * turn gam μ ν (-s) := by
+          rw [← h, ← mul_assoc, turn_neg_mul hne hμ hν, one_mul]
+  have hscalar : ∀ s, turn gam μ ν (-s) * S s = c s • (1 : DiracMat) := by
+    intro s
+    refine commute_gam_scalar _ fun ρ => ?_
+    rw [← slash_single gam ρ, mul_assoc, hint, ← mul_assoc, hback, mul_assoc]
+  have hform : ∀ s, S s = c s • turn gam μ ν s := by
+    intro s
+    calc S s = turn gam μ ν s * (turn gam μ ν (-s) * S s) := by
+          rw [← mul_assoc, turn_mul_neg hne hμ hν, one_mul]
+      _ = c s • turn gam μ ν s := by rw [hscalar, Matrix.mul_smul, mul_one]
+  have h4 : ∀ s, c s ^ 4 = 1 := by
+    intro s
+    have h := hdet s
+    rw [hform, Matrix.det_smul, turn_det hne hμ hν, Fintype.card_fin, mul_one] at h
+    exact h
+  have hcont : Continuous c :=
+    (((turn_continuous μ ν).comp continuous_neg).matrix_mul hS).matrix_elem 0 0
+  have hc0 : c 0 = 1 := by
+    simp only [hc, neg_zero, turn_zero, h0, mul_one, Matrix.one_apply_eq]
+  rw [hform, eq_one_of_pow_four hcont hc0 h4, one_smul]
+
+/-- **A full turn changes the sign of a spinor.** For any family as in `turn_forced`, the
+spin matrix at the angle 2π is -1, while the turn by 2π leaves every momentum as it was. -/
+theorem full_turn_forced (S : ℝ → DiracMat) (hS : Continuous S) (h0 : S 0 = 1)
+    (hdet : ∀ t, (S t).det = 1)
+    (hint : ∀ t p, S t * slash gam p =
+      slash gam (mix μ ν (Real.cos t) (-Real.sin t) (Real.sin t) p) * S t) :
+    S (2 * Real.pi) = -1 ∧
+      ∀ p, mix μ ν (Real.cos (2 * Real.pi)) (-Real.sin (2 * Real.pi))
+        (Real.sin (2 * Real.pi)) p = p := by
+  refine ⟨by rw [turn_forced hne hμ hν S hS h0 hdet hint, full_turn], fun p => ?_⟩
+  simp [mix]
+
+/-- The hypotheses of `turn_forced` are met: the turns themselves form such a family. -/
+theorem turn_is_spin_family :
+    Continuous (turn gam μ ν) ∧ turn gam μ ν 0 = 1 ∧ (∀ t, (turn gam μ ν t).det = 1) ∧
+      ∀ t p, turn gam μ ν t * slash gam p =
+        slash gam (mix μ ν (Real.cos t) (-Real.sin t) (Real.sin t) p) * turn gam μ ν t :=
+  ⟨turn_continuous μ ν, turn_zero μ ν, turn_det hne hμ hν,
+    turn_intertwines gam Soft.gam_clifford hne hμ hν⟩
+
+end HalfAngle
 
 end FromAxioms.QED

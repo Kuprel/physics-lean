@@ -10,7 +10,9 @@ can never be found in the same state (the exclusion principle).
 This file proves the algebra behind those sentences.
 
 * `exchange_sign`: a swap done twice is no change, so a state that the swap only rescales
-  is rescaled by `+1` or by `-1`. There is no third option.
+  is rescaled by `+1` or by `-1`. There is no third option. (The swap itself is not `±1`:
+  on a pair of distinct states it mixes them. The claim is about the number that
+  multiplies a state the swap only rescales.)
 * `symmetric_antisymmetric`: every state splits in exactly one way into a part that the swap
   keeps and a part whose sign the swap flips.
 * `pauli_exclusion`, `pauli_exclusion_many`: an amplitude that flips sign under a swap
@@ -18,7 +20,8 @@ This file proves the algebra behind those sentences.
 * `slater_antisymmetric`, `slater_eq_zero_of_same_state`, `slater_eq_zero_of_same_place`:
   the determinant built from single-particle wavefunctions is such an amplitude, and it is
   zero when two particles are put into one state.
-* `bosons_can_share`: the symmetric product has no such restriction.
+* `bosons_can_share`, `bosons_can_share_many`: the symmetric product has no such
+  restriction, for two particles and for any number `N`.
 
 What is *not* proved here: that the sign is `+1` for whole-number spin and `-1` for
 half-odd spin (the spin-statistics theorem), and that antiparticles must exist. Those need
@@ -168,5 +171,18 @@ theorem bosons_can_share {α : Type*} (φ : α → ℂ) :
   refine ⟨fun a b => mul_comm _ _, fun a ha => mul_ne_zero ha ha, ?_⟩
   rintro ⟨a, ha⟩
   exact ⟨a, a, mul_ne_zero ha ha⟩
+
+/-- **Any number of bosons can share one state.** Put `N` particles into the same
+single-particle wavefunction `φ`, with amplitude `∏ i, φ (x i)`. The amplitude does not
+change under any rearrangement of the particles, so in particular under every swap. And
+wherever `φ` is not zero, the amplitude for finding all `N` particles at that one place is
+not zero either. Compare `pauli_exclusion_many`, where that amplitude is always zero. -/
+theorem bosons_can_share_many {α : Type*} {N : ℕ} (φ : α → ℂ) :
+    (∀ (x : Fin N → α) (σ : Equiv.Perm (Fin N)), ∏ i, φ ((x ∘ σ) i) = ∏ i, φ (x i)) ∧
+      ∀ a, φ a ≠ 0 → ∏ _i : Fin N, φ a ≠ 0 := by
+  refine ⟨fun x σ => ?_, fun a ha => ?_⟩
+  · exact Equiv.prod_comp σ (fun i => φ (x i))
+  · rw [Finset.prod_const]
+    exact pow_ne_zero _ ha
 
 end FromAxioms.Exchange

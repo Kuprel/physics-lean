@@ -9,9 +9,21 @@ The stronger energy inequality also holds for quantum states with coherence.
 It compares states at fixed energy levels. Applying it to a changing horizon
 requires independent physical input.
 
+`gibbs_from_bath` takes the Boltzmann factor as its hypothesis. `gibbs_from_finite_bath`
+derives the Gibbs weights from a finite bath model: every joint microstate of system and
+bath with the given total energy is equally likely, and the number of bath microstates is
+exponential in the bath's energy, which says that the bath's entropy is linear in its energy.
+
 For one boson mode, summing the geometric series gives the mean occupation.
+`modeWeight_eq_gibbs_limit` shows that the weights of the mode are the limit of the finite
+Gibbs weights on the levels `n ħ ω`, and `modeMean_eq_gibbs_limit` that the mean is the limit of
+the finite Gibbs means. `mode_at_unruh_from_modes` matches the mean with the
+mode calculation, with the ratio of the two coefficients taken from the mode.
+
 For finite Gibbs states the KMS boundary shift exchanges two operators.
-The specific even correlator on the accelerated worldline has a period.
+For the specific correlator on the accelerated worldline, `unruh_kms_relation` shows that
+the shift by `ħ / (k T)` sends `s` to `-s`, and `unruh_kms_period` that, the correlator
+being even, the shift is a period.
 -/
 
 namespace FromAxioms.Thermal
@@ -72,9 +84,10 @@ theorem gibbs_sum (E : I → ℝ) (k T : ℝ) : ∑ i, gibbs E k T i = 1 := by
   exact div_self (partition_pos E k T).ne'
 
 omit [Nonempty I] in
-/-- Assume a weakly coupled bath with equal weights for the accessible joint
-microstates. For each level, the log of its available bath weight is affine
-in the energy taken from the bath, with slope -1/(kT). -/
+/-- The last step of a bath argument. The hypothesis `bath` says that the log of each weight
+is a constant minus `E i / (k T)`. That is the Boltzmann factor itself, so nothing about a
+bath is proved here. `gibbs_from_finite_bath` derives the hypothesis from a finite bath
+model with equally likely joint microstates. -/
 theorem gibbs_from_bath (E w : I → ℝ) (k T b : ℝ) (hw : ∀ i, 0 < w i)
     (bath : ∀ i, log (w i) = b - E i / (k * T)) :
     ∀ i, w i / (∑ j, w j) = gibbs E k T i := by
@@ -152,7 +165,10 @@ theorem gibbs_max_entropy (E p : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T
   · exact sub_nonpos.mp (nonpos_of_mul_nonpos_right hle ht)
   · exact ⟨fun h => hiff.mp (by rw [h, sub_self, mul_zero]), fun h => by rw [h]⟩
 
-/-- Probability of n quanta for a mode whose energy spacing divided by kT is x. -/
+/-- Probability of n quanta for a mode whose energy spacing divided by kT is x. It is written
+down as the geometric distribution. `modeWeight_eq_gibbs_limit` shows that it is the limit of
+the finite Gibbs weights on the levels `0, ε, 2 ε, ...`, and `modeMean_eq_gibbs_limit` does the
+same for the mean. -/
 def modeWeight (x : ℝ) (n : ℕ) := (1 - exp (-x)) * exp (-x) ^ n
 
 /-- Normalization and mean number from the geometric series. -/
@@ -264,8 +280,11 @@ theorem kms_boundary (E : I → ℝ) {k T ℏ : ℝ} (hk : 0 < k) (ht : 0 < T) (
   refine ⟨(density_state E k T).1, (density_state E k T).2, ?_⟩
   rw [shift E hk ht hh, ← trace_mul_cycle]
 
-/-- If exchanging the two insertions sends s to -s and the correlator is even,
-the KMS boundary shift is a period. The Unruh correlator has both properties. -/
+/-- With `T` the Unruh temperature, the step `ħ / (k T)` back in imaginary time is a period of
+the accelerated observer's correlator. The proof rewrites `ħ / (k T)` as `2 π c / a` and uses
+`Unruh.vacuumOnWorldline_kms` and evenness. It restates the periodicity of that function.
+That swapping the two field insertions sends `s` to `-s` is not proved here. With that
+reading, `unruh_kms_relation` is the KMS relation of `kms_boundary`. -/
 theorem unruh_kms_period (ℏ c k a : ℝ) (hh : 0 < ℏ) (hc : 0 < c) (hk : 0 < k)
     (ha : 0 < a) (s : ℂ) :
     let T := Unruh.kmsTemperature ℏ k (2 * π * c / a)
@@ -277,6 +296,201 @@ theorem unruh_kms_period (ℏ c k a : ℝ) (hh : 0 < ℏ) (hc : 0 < c) (hk : 0 <
     have hπ := Real.pi_pos
     field_simp
   rw [eq, Unruh.vacuumOnWorldline_kms c a hc.ne' ha.ne', Unruh.vacuumOnWorldline_neg]
+
+/-! ## A finite bath
+
+The system has levels `i` with energies `E i`. The bath has finitely many microstates `b`
+with energies `EB b`. Joint microstates whose energies add up to `Etot` are accessible, and
+each of them is equally likely.
+-/
+
+omit [Nonempty I] in
+/-- The number of bath microstates that leave the system at level `i` with total energy
+`Etot`. -/
+def bathCount {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ) (Etot : ℝ) (i : I) : ℕ :=
+  (Finset.univ.filter fun b => E i + EB b = Etot).card
+
+omit [Nonempty I] in
+/-- The joint microstates of system and bath with total energy `Etot`. -/
+def accessible {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ) (Etot : ℝ) :
+    Finset (I × B) :=
+  Finset.univ.filter fun p => E p.1 + EB p.2 = Etot
+
+omit [Nonempty I] in
+/-- The probability of level `i` when every accessible joint microstate is equally likely. -/
+def marginal {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ) (Etot : ℝ) (i : I) : ℝ :=
+  ((accessible E EB Etot).filter fun p : I × B => p.1 = i).card / (accessible E EB Etot).card
+
+omit [Nonempty I] in
+/-- The accessible joint microstates with the system at level `i` are counted by the bath. -/
+theorem card_level {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ) (Etot : ℝ) (i : I) :
+    ((accessible E EB Etot).filter fun p : I × B => p.1 = i).card
+      = bathCount E EB Etot i := by
+  classical
+  unfold accessible bathCount
+  rw [Finset.filter_filter]
+  refine Finset.card_bij (fun p _ => p.2) ?_ ?_ ?_
+  · intro p hp
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+    rw [← hp.2]
+    exact hp.1
+  · intro p hp q hq he
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp hq
+    exact Prod.ext (hp.2.trans hq.2.symm) he
+  · intro b hb
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hb
+    exact ⟨(i, b), by simp [hb], rfl⟩
+
+omit [Nonempty I] in
+/-- The accessible joint microstates, counted level by level. -/
+theorem card_accessible {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ) (Etot : ℝ) :
+    (accessible E EB Etot).card = ∑ i, bathCount E EB Etot i := by
+  classical
+  rw [Finset.card_eq_sum_card_fiberwise (f := fun p : I × B => p.1)
+    (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
+  exact Finset.sum_congr rfl fun i _ => card_level E EB Etot i
+
+omit [Nonempty I] in
+/-- **Gibbs weights from a finite bath.** Let every accessible joint microstate be equally
+likely. Suppose the number of bath microstates at the bath energy `Etot - E i` is
+`exp (s₀ + (Etot - E i) / (k T))`. That is, the bath's entropy `k log (count)` is linear in its
+energy with slope `1 / T`. Then the probability of each level is its Gibbs weight. -/
+theorem gibbs_from_finite_bath {B : Type*} [Fintype B] (E : I → ℝ) (EB : B → ℝ)
+    (Etot k T s₀ : ℝ)
+    (hbath : ∀ i, (bathCount E EB Etot i : ℝ) = exp (s₀ + (Etot - E i) / (k * T))) (i : I) :
+    marginal E EB Etot i = gibbs E k T i := by
+  have hw : ∀ i, 0 < (bathCount E EB Etot i : ℝ) := fun i => by rw [hbath]; exact exp_pos _
+  have h := gibbs_from_bath E (fun i => (bathCount E EB Etot i : ℝ)) k T
+    (s₀ + Etot / (k * T)) hw (fun i => by rw [hbath, log_exp]; ring) i
+  rw [← h, marginal, card_level, card_accessible]
+  push_cast
+  rfl
+
+/-- The assumptions of `gibbs_from_finite_bath` can be met, with two levels of different
+energy. -/
+theorem finite_bath_example :
+    bathCount ![(0 : ℝ), 1] ![(1 : ℝ), 1, 0] 1 0 = 2 ∧
+      bathCount ![(0 : ℝ), 1] ![(1 : ℝ), 1, 0] 1 1 = 1 ∧
+      ∀ i, (bathCount ![(0 : ℝ), 1] ![(1 : ℝ), 1, 0] 1 i : ℝ)
+        = exp (0 + (1 - ![(0 : ℝ), 1] i) / (1 * (1 / log 2))) := by
+  have h0 : bathCount ![(0 : ℝ), 1] ![(1 : ℝ), 1, 0] 1 0 = 2 := by
+    unfold bathCount
+    rw [Finset.card_filter, Fin.sum_univ_three]
+    norm_num [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+  have h1 : bathCount ![(0 : ℝ), 1] ![(1 : ℝ), 1, 0] 1 1 = 1 := by
+    unfold bathCount
+    rw [Finset.card_filter, Fin.sum_univ_three]
+    norm_num [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+  refine ⟨h0, h1, fun i => ?_⟩
+  fin_cases i
+  · simp only [Fin.zero_eta, Matrix.cons_val_zero, h0]
+    rw [zero_add, sub_zero, one_mul, one_div_one_div, exp_log two_pos]
+    norm_num
+  · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, h1]
+    norm_num
+
+/-! ## The boson mode as a limit of Gibbs states -/
+
+/-- **The boson weights are Gibbs weights.** Take the first `n + N + 1` levels `0, ε, 2 ε, ...`
+of a mode, with `ε = ħ ω`. As `N` grows, the finite Gibbs weight of the level `n ε` tends to
+`modeWeight (ε / (k T)) n`. -/
+theorem modeWeight_eq_gibbs_limit (ε k T : ℝ) (hx : 0 < ε / (k * T)) (n : ℕ) :
+    Filter.Tendsto
+      (fun N : ℕ => gibbs (fun m : Fin (n + N + 1) => (m : ℝ) * ε) k T ⟨n, by omega⟩)
+      Filter.atTop (nhds (modeWeight (ε / (k * T)) n)) := by
+  set x := ε / (k * T) with hxdef
+  have hr : exp (-x) < 1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr hx)
+  have hterm : ∀ m : ℕ, exp (-((m : ℝ) * ε) / (k * T)) = exp (-x) ^ m := by
+    intro m
+    rw [← exp_nat_mul, hxdef]
+    congr 1
+    ring
+  have hgibbs : ∀ N : ℕ,
+      gibbs (fun m : Fin (n + N + 1) => (m : ℝ) * ε) k T ⟨n, by omega⟩
+        = exp (-x) ^ n / ∑ m ∈ Finset.range (n + N + 1), exp (-x) ^ m := by
+    intro N
+    unfold gibbs partition
+    simp only [hterm]
+    rw [Fin.sum_univ_eq_sum_range (fun m => exp (-x) ^ m)]
+  simp only [hgibbs]
+  have hsum := (hasSum_geometric_of_lt_one (exp_pos _).le hr).tendsto_sum_nat
+  have hlim : Filter.Tendsto (fun N : ℕ => ∑ m ∈ Finset.range (n + N + 1), exp (-x) ^ m)
+      Filter.atTop (nhds (1 - exp (-x))⁻¹) :=
+    hsum.comp (Filter.tendsto_atTop_atTop.mpr fun b => ⟨b, fun N hN => by omega⟩)
+  have h0 : (1 - exp (-x))⁻¹ ≠ 0 := inv_ne_zero (sub_pos.mpr hr).ne'
+  have h := (tendsto_const_nhds (x := exp (-x) ^ n)).div hlim h0
+  have hw : modeWeight x n = exp (-x) ^ n / (1 - exp (-x))⁻¹ := by
+    rw [modeWeight, div_inv_eq_mul, mul_comm]
+  rw [hw]
+  exact h
+
+/-- **The Bose mean is a Gibbs mean.** Take the first `N + 1` levels `0, ε, 2 ε, ..., N ε` of a
+mode, with `ε = ħ ω`. As `N` grows, the mean number of quanta in the finite Gibbs state tends
+to `1 / (exp (ε / (k T)) - 1)`, the mean of `mode_sums`. -/
+theorem modeMean_eq_gibbs_limit (ε k T : ℝ) (hx : 0 < ε / (k * T)) :
+    Filter.Tendsto
+      (fun N : ℕ => ∑ m : Fin (N + 1),
+        (m : ℝ) * gibbs (fun m : Fin (N + 1) => (m : ℝ) * ε) k T m)
+      Filter.atTop (nhds (1 / (exp (ε / (k * T)) - 1))) := by
+  set x := ε / (k * T) with hxdef
+  have hr : exp (-x) < 1 := exp_lt_one_iff.mpr (neg_lt_zero.mpr hx)
+  have h0 : 1 - exp (-x) ≠ 0 := (sub_pos.mpr hr).ne'
+  have hterm : ∀ m : ℕ, exp (-((m : ℝ) * ε) / (k * T)) = exp (-x) ^ m := by
+    intro m
+    rw [← exp_nat_mul, hxdef]
+    congr 1
+    ring
+  obtain ⟨h1, h2⟩ := mode_sums hx
+  have heq : ∀ N : ℕ,
+      ∑ m : Fin (N + 1), (m : ℝ) * gibbs (fun m : Fin (N + 1) => (m : ℝ) * ε) k T m
+        = (∑ m ∈ Finset.range (N + 1), (m : ℝ) * modeWeight x m)
+          / ∑ m ∈ Finset.range (N + 1), modeWeight x m := by
+    intro N
+    unfold gibbs partition
+    simp only [hterm, ← mul_div_assoc, ← Finset.sum_div]
+    rw [Fin.sum_univ_eq_sum_range (fun m => (m : ℝ) * exp (-x) ^ m),
+      Fin.sum_univ_eq_sum_range (fun m => exp (-x) ^ m)]
+    simp only [modeWeight, mul_left_comm (_ : ℝ) (1 - exp (-x)), ← Finset.mul_sum]
+    rw [mul_div_mul_left _ _ h0]
+  simp only [heq]
+  have hN := Filter.tendsto_add_atTop_nat 1
+  have h := (h2.tendsto_sum_nat.comp hN).div (h1.tendsto_sum_nat.comp hN) one_ne_zero
+  rw [div_one] at h
+  exact h
+
+/-- At the Unruh temperature the mean number agrees with the mode calculation, with the
+ratio of the two coefficients taken from the mode itself. -/
+theorem mode_at_unruh_from_modes (ℏ c k a ω x N : ℝ) (hh : 0 < ℏ) (hc : 0 < c)
+    (hk : 0 < k) (ha : 0 < a) (hw : 0 < ω) (hx : 0 < x)
+    (hnorm : (N * ‖((x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      - (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2 = 1) :
+    let T := Unruh.kmsTemperature ℏ k (2 * π * c / a)
+    HasSum (fun n : ℕ => (n : ℝ) * modeWeight (ℏ * ω / (k * T)) n)
+      ((N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2) := by
+  have h2 : (N * ‖((-x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2
+      = exp (-(2 * π * (c * ω) / a))
+        * (N * ‖((x : ℝ) : ℂ) ^ (Complex.I * ((c * ω / a : ℝ) : ℂ))‖) ^ 2 := by
+    rw [mul_pow, mul_pow, Unruh.mode_weight_ratio x _ hx,
+      show 2 * π * (c * ω / a) = 2 * π * (c * ω) / a by ring]
+    ring
+  exact mode_at_unruh ℏ c k a ω _ _ hh hc hk ha hw hnorm h2
+
+/-- **The KMS relation for the accelerated observer.** With `T` the Unruh temperature, the step
+`ħ / (k T)` back in imaginary time turns the accelerated observer's correlator at `s` into
+its value at `-s`. Reading `s ↦ -s` as the swap of the two field insertions, as for a state
+that does not change in time, this is the KMS relation of `kms_boundary`. That reading is
+not proved here. -/
+theorem unruh_kms_relation (ℏ c k a : ℝ) (hh : 0 < ℏ) (hc : 0 < c) (hk : 0 < k)
+    (ha : 0 < a) (s : ℂ) :
+    let T := Unruh.kmsTemperature ℏ k (2 * π * c / a)
+    Unruh.vacuumOnWorldline c a (s - (ℏ / (k * T) : ℝ) * Complex.I) =
+      Unruh.vacuumOnWorldline c a (-s) := by
+  intro T
+  have eq : ℏ / (k * T) = 2 * π * c / a := by
+    unfold T Unruh.kmsTemperature
+    have hπ := Real.pi_pos
+    field_simp
+  rw [eq, Unruh.vacuumOnWorldline_kms c a hc.ne' ha.ne']
 
 end
 

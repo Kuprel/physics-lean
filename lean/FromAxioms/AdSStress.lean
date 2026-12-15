@@ -7,6 +7,11 @@ On the 1+1 dimensional boundary use independent smooth coordinates (t,x).
 An arbitrary symmetric, traceless and conserved stress tensor gives a unique
 gauge-fixed Einstein metric in the class studied in `AdSBoundary`. Its stress
 is read off from the subleading metric at the conformal boundary.
+
+Here the stress is defined as those subleading coefficients: T_tt = T_xx = P and
+T_tx = Q. That the Brown-York stress of the cutoff surface, with the counterterm of
+Balasubramanian and Kraus (hep-th/9902121), is a fixed constant multiple of this tensor
+in the limit is cited, not proved. `AdSSymmetry.btz_scale` fixes the factor from the BTZ energies.
 -/
 
 namespace FromAxioms.AdSStress

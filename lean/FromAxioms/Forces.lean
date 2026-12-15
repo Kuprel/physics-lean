@@ -17,12 +17,17 @@ What is assumed and what is proved:
   (all things fall alike), and spin 3 allows no coupling at all.
 * Part 2 takes the most general second-order field equation that can be written down
   for a symmetric field in flat spacetime and proves that conservation of the source
-  plus gauge invariance leave exactly one: the linearized Einstein equation.
+  plus gauge invariance leave exactly one: the linearized Einstein equation. Conservation
+  alone leaves two free numbers (`conserved_not_gauge_invariant`).
   The same is done for spin 1, which gives Maxwell's equations.
-* Part 3 checks that a carrier of mass `m` gives a force of range `ħ / (m c)`.
+* Part 3 checks that a carrier of mass `m` gives a force of range `ħ / (m c)`. It takes as
+  input the static radial field equation `φ'' + (2 / r) φ' = μ² φ` with `μ = m c / ħ`,
+  proves that its solutions that die away far from the source are multiples of
+  `e^{-μ r} / r` (`decaying_radial_solution`), and reads off the range.
 * Part 4 proves claims the step makes in passing: gravity's ripples and light both travel
-  at the top speed, a spin-0 carrier cannot see light, spin-1 and spin-2 exchange have
-  opposite signs, and carriers that carry charge need a symmetry group.
+  at the top speed (one plane wave at a time), a spin-0 carrier cannot see light, spin-1 and
+  spin-2 exchange have opposite signs, and the mixing numbers of carriers that carry charge
+  obey the laws of a Lie algebra.
 
 Not proved here: that soft factors have this form (quantum field theory), and the step
 from the linearized equation to Einstein's full equation (Deser 1970, Lovelock 1971).
@@ -440,6 +445,27 @@ theorem equivalence_principle_iff (Ea Eb k θ ga gb : ℝ) (hEa : 0 < Ea) (hEb :
       universal_coupling_invariant minkowski minkowski_symm _ gb _ qDown
         (hq_down Ea Eb k θ hEa hEb) (scattering_sum_zero Ea Eb k θ)⟩
 
+/-- **All things fall alike, for any number of kinds.** Take kinds of particle labelled by
+`i`, with couplings `g i` to a massless spin-2 carrier and energies `E i`. Suppose every two
+kinds `i` and `j` can meet in the head-on collision above (momentum `k i j`, angle `θ i j`,
+deflected). Then the carrier gives the same answer in every frame, for every such
+collision, exactly when all the couplings are equal. The two-kind result
+`equivalence_principle_iff` is applied to each pair. -/
+theorem equivalence_principle_many {κ : Type*} (g E : κ → ℝ) (hE : ∀ i, 0 < E i)
+    (k θ : κ → κ → ℝ) (hk : ∀ i j, k i j ≠ 0) (hθ : ∀ i j, Real.sin (θ i j) ≠ 0) :
+    (∀ i j,
+      Invariant2 minkowski ![-1, -1, 1, 1] ![g i, g j, g i, g j]
+          ![pA (E i) (k i j), pB (E j) (k i j), pA' (E i) (k i j) (θ i j),
+            pB' (E j) (k i j) (θ i j)] qUp ∧
+        Invariant2 minkowski ![-1, -1, 1, 1] ![g i, g j, g i, g j]
+          ![pA (E i) (k i j), pB (E j) (k i j), pA' (E i) (k i j) (θ i j),
+            pB' (E j) (k i j) (θ i j)] qDown) ↔
+      ∀ i j, g i = g j :=
+  ⟨fun h i j => (equivalence_principle_iff _ _ _ _ _ _ (hE i) (hE j) (hk i j) (hθ i j)).mp
+      (h i j),
+    fun h i j => (equivalence_principle_iff _ _ _ _ _ _ (hE i) (hE j) (hk i j) (hθ i j)).mpr
+      (h i j)⟩
+
 /-- **No long-range force of spin 3.** For the same collision, a massless spin-3 carrier
 whose effect is the same in every frame cannot couple to either particle. -/
 theorem no_spin_three_force (Ea Eb k θ ga gb : ℝ) (hEa : 0 < Ea) (hEb : 0 < Eb)
@@ -699,6 +725,20 @@ theorem spin_two_equation_unique (a b c d e : ℝ) :
   · rintro ⟨h1, h2, h3, h4⟩
     exact ⟨⟨h1, h4, by linarith⟩, ⟨h1, h2, by linarith⟩⟩
 
+/-- **Conservation alone is not enough.** The equation with `a = 1`, `b = -1`, `c = 0`,
+`d = 0`, `e = 1` can be attached to a conserved source, but it does not ignore changes of
+coordinates. So conservation leaves two free numbers (`conserved_iff`), and it is the
+demand of gauge invariance, which a massless spin-2 field needs to keep two states, that
+fixes the second one. -/
+theorem conserved_not_gauge_invariant :
+    (∀ (k : Fin 4 → ℝ) (h : Fin 4 → Fin 4 → ℝ), (∀ μ ν, h μ ν = h ν μ) →
+        ∀ ν, divergence k (candidate 1 (-1) 0 0 1 k h) ν = 0) ∧
+      ¬ (∀ (k ξ : Fin 4 → ℝ) (μ ν : Fin 4), candidate 1 (-1) 0 0 1 k (pureGauge k ξ) μ ν = 0) :=
+  ⟨(conserved_iff 1 (-1) 0 0 1).mpr ⟨rfl, rfl, by norm_num⟩,
+    fun h => by
+      have h2 := ((gauge_invariant_iff 1 (-1) 0 0 1).mp h).2.1
+      norm_num at h2⟩
+
 /-! ### That one equation is Einstein's, to first order -/
 
 /-- The curvature (Riemann tensor) of the metric `flat + h`, to first order in `h`, for one
@@ -826,6 +866,165 @@ theorem yukawa_range (μ r : ℝ) (hμ : μ ≠ 0) (hr : r ≠ 0) (hr' : r + 1 /
   congr 1
   rw [mul_add, mul_one_div_cancel hμ]
   ring
+
+/-! ### The radial equation, with derivatives, and which solution is the force
+
+`yukawa_solves` checks an identity between the closed forms of the derivatives. The results
+below state the same with `HasDerivAt`, find every solution of the radial equation, and show
+that asking the field to die away far from the source picks the Yukawa solution. The
+equation itself, `φ'' + (2 / r) φ' = μ² φ` with `μ = m c / ħ`, is an input: it is the static
+form of the field equation of a free carrier of mass `m` (the Klein-Gordon equation) for a
+field that depends only on the distance `r`. That step is not proved here. -/
+
+/-- The first derivative of the Yukawa field, as a function. -/
+def yukawa' (μ r : ℝ) : ℝ := -(μ * r + 1) * Real.exp (-(μ * r)) / (r * r)
+
+/-- The second derivative of the Yukawa field, as a function. -/
+def yukawa'' (μ r : ℝ) : ℝ := (μ ^ 2 * (r * r) + 2 * μ * r + 2) * Real.exp (-(μ * r)) / (r * r * r)
+
+/-- **The Yukawa field solves the radial equation, with real derivatives.** Away from the
+source, `yukawa'` is the derivative of `yukawa`, `yukawa''` is the derivative of `yukawa'`,
+and together they obey `φ'' + (2 / r) φ' = μ² φ`. -/
+theorem yukawa_radial (μ r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (yukawa μ) (yukawa' μ r) r ∧ HasDerivAt (yukawa' μ) (yukawa'' μ r) r ∧
+      yukawa'' μ r + 2 / r * yukawa' μ r = μ ^ 2 * yukawa μ r :=
+  ⟨yukawa_deriv μ r hr, yukawa_deriv2 μ r hr, yukawa_solves μ r hr⟩
+
+/-- A function whose derivative is zero at every positive `r` takes one value on `r > 0`. -/
+theorem const_on_pos {F : ℝ → ℝ} (hF : ∀ r, 0 < r → HasDerivAt F 0 r) {r : ℝ} (hr : 0 < r) :
+    F r = F 1 :=
+  isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+    (fun x hx => (hF x hx).differentiableAt.differentiableWithinAt)
+    (fun x hx => (hF x hx).deriv) hr (show (0 : ℝ) < 1 from one_pos)
+
+/-- **Every solution of the radial equation.** For `μ > 0`, a field `φ` with derivative `φ'`
+and second derivative `φ''` on `r > 0` that obeys `φ'' + (2 / r) φ' = μ² φ` there is a mix of
+two solutions: the Yukawa field `e^{-μ r} / r`, which dies away, and `e^{μ r} / r`, which
+grows without bound. -/
+theorem radial_solutions {μ : ℝ} (hμ : 0 < μ) (φ φ' φ'' : ℝ → ℝ)
+    (h1 : ∀ r, 0 < r → HasDerivAt φ (φ' r) r) (h2 : ∀ r, 0 < r → HasDerivAt φ' (φ'' r) r)
+    (heq : ∀ r, 0 < r → φ'' r + 2 / r * φ' r = μ ^ 2 * φ r) :
+    ∃ A B : ℝ, ∀ r, 0 < r → φ r = A * yukawa μ r + B * (Real.exp (μ * r) / r) := by
+  -- `u = r φ` obeys `u'' = μ² u`, and `w = u' + μ u` obeys `w' = μ w`.
+  have hμ0 : μ ≠ 0 := hμ.ne'
+  have hw' : ∀ r, 0 < r → HasDerivAt (fun x => φ x + x * φ' x + μ * (x * φ x))
+      (μ * (φ r + r * φ' r + μ * (r * φ r))) r := by
+    intro r hr
+    have hu : HasDerivAt (fun x => x * φ x) (1 * φ r + r * φ' r) r :=
+      (hasDerivAt_id r).mul (h1 r hr)
+    have hv : HasDerivAt (fun x => x * φ' x) (1 * φ' r + r * φ'' r) r :=
+      (hasDerivAt_id r).mul (h2 r hr)
+    have e2 : r * φ'' r + 2 * φ' r = μ ^ 2 * (r * φ r) := by
+      have e := heq r hr
+      have hr0 : r ≠ 0 := hr.ne'
+      have e3 : r * φ'' r + 2 * φ' r = r * (φ'' r + 2 / r * φ' r) := by
+        rw [mul_add, ← mul_assoc, show r * (2 / r) = 2 by field_simp]
+      rw [e3, e]
+      ring
+    refine (((h1 r hr).add hv).add (hu.const_mul μ)).congr_deriv ?_
+    linear_combination e2
+  -- `w e^{-μ r}` is constant.
+  obtain ⟨C, hC⟩ : ∃ C : ℝ, ∀ r, 0 < r →
+      (φ r + r * φ' r + μ * (r * φ r)) * Real.exp (-(μ * r)) = C := by
+    refine ⟨_, fun r hr => const_on_pos
+      (F := fun x => (φ x + x * φ' x + μ * (x * φ x)) * Real.exp (-(μ * x)))
+      (fun x hx => ?_) hr⟩
+    have hE : HasDerivAt (fun y : ℝ => Real.exp (-(μ * y)))
+        (Real.exp (-(μ * x)) * (-(μ * 1))) x :=
+      (((hasDerivAt_id x).const_mul μ).neg).exp
+    refine ((hw' x hx).mul hE).congr_deriv ?_
+    ring
+  have hwC : ∀ r, 0 < r → φ r + r * φ' r + μ * (r * φ r) = C * Real.exp (μ * r) := by
+    intro r hr
+    rw [← hC r hr, mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
+  -- `u e^{μ r} - C e^{2 μ r} / (2 μ)` is constant.
+  have hc : C / (2 * μ) * (2 * μ) = C := by field_simp
+  obtain ⟨D, hD⟩ : ∃ D : ℝ, ∀ r, 0 < r →
+      r * φ r * Real.exp (μ * r) - C / (2 * μ) * Real.exp (μ * r) ^ 2 = D := by
+    refine ⟨_, fun r hr => const_on_pos
+      (F := fun x => x * φ x * Real.exp (μ * x) - C / (2 * μ) * Real.exp (μ * x) ^ 2)
+      (fun x hx => ?_) hr⟩
+    have hE : HasDerivAt (fun y : ℝ => Real.exp (μ * y)) (Real.exp (μ * x) * (μ * 1)) x :=
+      ((hasDerivAt_id x).const_mul μ).exp
+    have hE2 : HasDerivAt (fun y : ℝ => Real.exp (μ * y) ^ 2)
+        (2 * Real.exp (μ * x) * (Real.exp (μ * x) * (μ * 1))) x :=
+      (hE.pow 2).congr_deriv (by norm_num)
+    have hu : HasDerivAt (fun y => y * φ y) (1 * φ x + x * φ' x) x :=
+      (hasDerivAt_id x).mul (h1 x hx)
+    refine ((hu.mul hE).sub (hE2.const_mul (C / (2 * μ)))).congr_deriv ?_
+    have e := hwC x hx
+    linear_combination Real.exp (μ * x) * e - Real.exp (μ * x) ^ 2 * hc
+  refine ⟨D, C / (2 * μ), fun r hr => ?_⟩
+  have hr0 : r ≠ 0 := hr.ne'
+  have hpos : Real.exp (μ * r) ≠ 0 := (Real.exp_pos _).ne'
+  rw [yukawa, Real.exp_neg, ← hD r hr]
+  field_simp
+  ring
+
+/-- `r e^{-μ r}` dies away as `r` grows, for `μ > 0`. -/
+theorem tendsto_mul_exp_neg {μ : ℝ} (hμ : 0 < μ) :
+    Filter.Tendsto (fun r => r * Real.exp (-(μ * r))) Filter.atTop (nhds 0) := by
+  have h := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp
+    (Filter.Tendsto.const_mul_atTop hμ Filter.tendsto_id)
+  have h2 := h.const_mul (1 / μ)
+  rw [mul_zero] at h2
+  refine h2.congr fun r => ?_
+  simp only [Function.comp_apply, id, pow_one]
+  field_simp
+
+/-- `e^{-μ r}` dies away as `r` grows, for `μ > 0`. -/
+theorem tendsto_exp_neg_mul {μ : ℝ} (hμ : 0 < μ) :
+    Filter.Tendsto (fun r => Real.exp (-(μ * r))) Filter.atTop (nhds 0) :=
+  Real.tendsto_exp_neg_atTop_nhds_zero.comp
+    (Filter.Tendsto.const_mul_atTop hμ Filter.tendsto_id)
+
+/-- **The Yukawa field dies away far from the source.** So it meets the hypothesis of
+`decaying_radial_solution`. -/
+theorem yukawa_tendsto_zero {μ : ℝ} (hμ : 0 < μ) :
+    Filter.Tendsto (yukawa μ) Filter.atTop (nhds 0) := by
+  have h := (tendsto_exp_neg_mul hμ).mul tendsto_inv_atTop_zero
+  rw [mul_zero] at h
+  refine h.congr fun r => ?_
+  rw [yukawa, div_eq_mul_inv]
+
+/-- **The force of a carrier with mass is the Yukawa field.** For `μ > 0`, a solution of
+the radial equation on `r > 0` that dies away far from the source is a multiple of
+`e^{-μ r} / r`. The growing solution is ruled out by the demand that the field vanish far
+away, which is a choice of boundary condition, not a consequence of the equation. -/
+theorem decaying_radial_solution {μ : ℝ} (hμ : 0 < μ) (φ φ' φ'' : ℝ → ℝ)
+    (h1 : ∀ r, 0 < r → HasDerivAt φ (φ' r) r) (h2 : ∀ r, 0 < r → HasDerivAt φ' (φ'' r) r)
+    (heq : ∀ r, 0 < r → φ'' r + 2 / r * φ' r = μ ^ 2 * φ r)
+    (hdecay : Filter.Tendsto φ Filter.atTop (nhds 0)) :
+    ∃ A : ℝ, ∀ r, 0 < r → φ r = A * yukawa μ r := by
+  obtain ⟨A, B, hAB⟩ := radial_solutions hμ φ φ' φ'' h1 h2 heq
+  -- `φ r · r e^{-μ r} = A e^{-2 μ r} + B` tends both to `0` and to `B`.
+  have hlim0 : Filter.Tendsto (fun r => φ r * (r * Real.exp (-(μ * r)))) Filter.atTop
+      (nhds 0) := by
+    have h := hdecay.mul (tendsto_mul_exp_neg hμ)
+    rwa [mul_zero] at h
+  have hlimB : Filter.Tendsto (fun r => φ r * (r * Real.exp (-(μ * r)))) Filter.atTop
+      (nhds B) := by
+    have h := (((tendsto_exp_neg_mul hμ).pow 2).const_mul A).add_const B
+    rw [zero_pow two_ne_zero, mul_zero, zero_add] at h
+    refine h.congr' ?_
+    filter_upwards [Filter.eventually_gt_atTop 0] with r hr
+    rw [hAB r hr, yukawa]
+    have hexp : Real.exp (-(μ * r)) = (Real.exp (μ * r))⁻¹ := Real.exp_neg _
+    have hpos : 0 < Real.exp (μ * r) := Real.exp_pos _
+    rw [hexp]
+    field_simp
+  have hB : B = 0 := tendsto_nhds_unique hlimB hlim0
+  refine ⟨A, fun r hr => ?_⟩
+  rw [hAB r hr, hB, zero_mul, add_zero]
+
+/-- The hypotheses of `decaying_radial_solution` can be met: the Yukawa field meets them. -/
+theorem yukawa_meets_radial {μ : ℝ} (hμ : 0 < μ) :
+    (∀ r, 0 < r → HasDerivAt (yukawa μ) (yukawa' μ r) r) ∧
+      (∀ r, 0 < r → HasDerivAt (yukawa' μ) (yukawa'' μ r) r) ∧
+      (∀ r, 0 < r → yukawa'' μ r + 2 / r * yukawa' μ r = μ ^ 2 * yukawa μ r) ∧
+      Filter.Tendsto (yukawa μ) Filter.atTop (nhds 0) :=
+  ⟨fun r hr => (yukawa_radial μ r hr.ne').1, fun r hr => (yukawa_radial μ r hr.ne').2.1,
+    fun r hr => (yukawa_radial μ r hr.ne').2.2, yukawa_tendsto_zero hμ⟩
 
 /-! ## Part 4. Waves, and what each spin can couple to
 
@@ -1014,7 +1213,8 @@ def staticStress (m : ℝ) : Fin 4 → Fin 4 → ℝ :=
 of the two currents, and that is `-(e₁ e₂)`. -/
 theorem static_spin_one (e₁ e₂ : ℝ) :
     ∑ μ, ∑ ν, eta μ ν * staticCurrent e₁ μ * staticCurrent e₂ ν = -(e₁ * e₂) := by
-  simp only [Fin.sum_univ_four, staticCurrent, vec4_0, vec4_1, vec4_2, vec4_3, eta_00, eta_11, eta_22, eta_33, eta_01, eta_02, eta_03,
+  simp only [Fin.sum_univ_four, staticCurrent, vec4_0, vec4_1, vec4_2, vec4_3, eta_00, eta_11,
+    eta_22, eta_33, eta_01, eta_02, eta_03,
     eta_10, eta_12, eta_13, eta_20, eta_21, eta_23, eta_30, eta_31, eta_32]
   ring
 
@@ -1024,14 +1224,18 @@ theorem static_spin_two (m₁ m₂ : ℝ) :
     ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
       1 / 2 * (eta μ ρ * eta ν σ + eta μ σ * eta ν ρ - eta μ ν * eta ρ σ)
         * staticStress m₁ μ ν * staticStress m₂ ρ σ = m₁ * m₂ / 2 := by
-  simp only [Fin.sum_univ_four, staticStress, vec4_0, vec4_1, vec4_2, vec4_3, eta_00, eta_11, eta_22, eta_33, eta_01, eta_02, eta_03,
+  simp only [Fin.sum_univ_four, staticStress, vec4_0, vec4_1, vec4_2, vec4_3, eta_00, eta_11,
+    eta_22, eta_33, eta_01, eta_02, eta_03,
     eta_10, eta_12, eta_13, eta_20, eta_21, eta_23, eta_30, eta_31, eta_32]
   ring
 
-/-- **Like charges repel where masses attract.** For two equal sources the spin-1 exchange
-and the spin-2 exchange have opposite signs. The sign decides between pulling and pushing.
-Energy is never negative (S3), which makes gravity attract. The same rule then makes like
-charges repel. -/
+/-- **Like charges repel where masses attract, for two equal sources.** For two copies of
+one source the spin-1 exchange and the spin-2 exchange have opposite signs, whatever the
+signs of `e` and `m`. The sign decides between pulling and pushing. For two different
+bodies, the sign of `m₁ m₂` matters, and that is where S3 enters: see
+`masses_attract_like_charges_repel`. The numerators of the two exchanges are written into
+`static_spin_one` and `static_spin_two`. `Links.coulomb_weight_from_maxwell_equation` and
+`Links.newton_weight_from_weak_field_equation` derive them from the field equations. -/
 theorem spin_one_and_two_opposite (e m : ℝ) (he : e ≠ 0) (hm : m ≠ 0) :
     (∑ μ, ∑ ν, eta μ ν * staticCurrent e μ * staticCurrent e ν) < 0 ∧
       0 < ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
@@ -1042,6 +1246,24 @@ theorem spin_one_and_two_opposite (e m : ℝ) (he : e ≠ 0) (hm : m ≠ 0) :
   · have := mul_self_pos.mpr he
     linarith
   · have := mul_self_pos.mpr hm
+    linarith
+
+/-- **Like charges repel and all masses attract.** Two bodies at rest with energies `m₁`
+and `m₂`, and two charges `e₁` and `e₂` of the same sign. S3 says that no energy is
+negative, so a body at rest with nonzero energy has `0 < m₁`; the theorem takes `0 < m₁` and
+`0 < m₂` as hypotheses. Then the spin-2 exchange is positive
+for every pair of bodies, not only for equal ones, while the spin-1 exchange between like
+charges is negative. The two signs are opposite. -/
+theorem masses_attract_like_charges_repel (e₁ e₂ m₁ m₂ : ℝ) (he : 0 < e₁ * e₂)
+    (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) :
+    (∑ μ, ∑ ν, eta μ ν * staticCurrent e₁ μ * staticCurrent e₂ ν) < 0 ∧
+      0 < ∑ μ, ∑ ν, ∑ ρ, ∑ σ,
+        1 / 2 * (eta μ ρ * eta ν σ + eta μ σ * eta ν ρ - eta μ ν * eta ρ σ)
+          * staticStress m₁ μ ν * staticStress m₂ ρ σ := by
+  rw [static_spin_one, static_spin_two]
+  constructor
+  · linarith
+  · have := mul_pos hm₁ hm₂
     linarith
 
 /-! ### Spin-1 carriers that carry charge: the charges form a symmetry group -/
@@ -1067,11 +1289,13 @@ theorem bracket_bracket (T : n → R) (f : n → n → n → ℂ)
   rw [Finset.sum_smul]
 
 /-- **Charged carriers need a symmetry group.** Let several spin-1 carriers act on the
-particles through matrices `T a`, one for each carrier. Suppose acting in two orders
-differs by a mix of the same matrices, with mixing numbers `f`. That is what it means for
-the carriers to carry charge themselves. Then `f` obeys the two rules that define the
-structure of a continuous symmetry group (a Lie algebra): it changes sign when two
-carriers are swapped, and it obeys the Jacobi identity. -/
+particles through matrices `T a`, one for each carrier, and suppose these matrices are
+linearly independent (`hli`): no carrier's matrix is a mix of the others. Suppose acting in
+two orders differs by a mix of the same matrices, with mixing numbers `f`. That is what it
+means for the carriers to carry charge themselves. Then `f` obeys the two laws of a Lie
+algebra: it changes sign when two carriers are swapped, and it obeys the Jacobi identity.
+A Lie algebra is the infinitesimal form of a continuous symmetry group. Building the group
+itself from it is not done here. -/
 theorem charges_form_lie_algebra (T : n → R) (f : n → n → n → ℂ)
     (hli : LinearIndependent ℂ T)
     (hcl : ∀ a b, T a * T b - T b * T a = ∑ c, f a b c • T c) :

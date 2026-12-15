@@ -14,6 +14,13 @@ full affine symmetry group. Translation there makes its action linear.
 The ball theorem uses transitivity on pure states and the unique sure-yes
 condition. The path part of A4 then gives a continuous orthogonal flip,
 excluding dimension one for a nontrivial state space.
+
+The last section shows that the hypotheses can hold. In every dimension from
+two up, the closed unit ball meets every hypothesis of `affine_ball`
+(`ball_meets_affine_hypotheses`, `ball_affine_example`) and, with its compact
+group of reversible changes, every hypothesis of
+`BallFromSymmetry.bit_is_a_ball_from_symmetry` (`ball_symmetry_hypotheses`,
+`ball_is_a_ball_from_symmetry`). A4 holds there by `ball_smoothlyTransitive`.
 -/
 
 namespace FromAxioms.AffineBit
@@ -289,5 +296,259 @@ theorem two_le_of_affine_bit [Nontrivial V] {Q : Type*}
   exact two_le_of_smooth_flip Module.finrank_pos R hR hc h0 h1
 
 end
+
+
+/-! ## Witnesses: the unit ball meets every hypothesis
+
+In every dimension from two up the closed unit ball, with the group of all its reversible
+changes, meets every hypothesis of `affine_ball` and of
+`BallFromSymmetry.bit_is_a_ball_from_symmetry`. The paths of A4 are built from pairs of
+mirrors. -/
+
+noncomputable section Witness
+
+open BallFromSymmetry Metric
+open scoped RealInnerProductSpace
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- **The center of the unit ball does not move.** Every reversible change of the closed unit
+ball sends the origin to itself. If it sent the origin to `b ≠ 0`, the state that it sends to
+the far point `-b / ‖b‖` would have an opposite state sent outside the ball. -/
+theorem ball_symmetry_fixes_center (g : Symmetry (closedBall (0 : V) 1)) : g.val 0 = 0 := by
+  by_contra hb
+  set b := g.val 0 with hbdef
+  have hbpos : 0 < ‖b‖ := norm_pos_iff.mpr hb
+  set u : V := ‖b‖⁻¹ • b with hudef
+  have hu : ‖u‖ = 1 := by
+    rw [hudef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hbpos.ne']
+  have hgS : g.val '' closedBall 0 1 = closedBall 0 1 := g.property
+  have hmem : -u ∈ g.val '' closedBall 0 1 := by
+    rw [hgS, mem_closedBall_zero_iff, norm_neg, hu]
+  obtain ⟨x, hx, hgx⟩ := hmem
+  have hx' : -x ∈ closedBall (0 : V) 1 := by
+    rw [mem_closedBall_zero_iff, norm_neg]; exact mem_closedBall_zero_iff.mp hx
+  have hmid : g.val (-x) = (2 : ℝ) • b - g.val x := by
+    rw [apply_eq_chart g.val (-x), apply_eq_chart g.val x, map_neg, hbdef, apply_eq_chart g.val 0,
+      map_zero, zero_add]
+    module
+  have hin := maps_states g hx'
+  rw [hmid, hgx, mem_closedBall_zero_iff] at hin
+  have heq : (2 : ℝ) • b - -u = (2 + ‖b‖⁻¹) • b := by rw [hudef]; module
+  rw [heq, norm_smul, Real.norm_of_nonneg (by positivity), add_mul,
+    inv_mul_cancel₀ hbpos.ne'] at hin
+  linarith
+
+/-- On the unit ball the linear part of a reversible change is the change itself. -/
+theorem ball_linearPart (g : Symmetry (closedBall (0 : V) 1)) (x : V) :
+    linearPart (closedBall (0 : V) 1) g x = g.val x := by
+  have h := apply_eq_chart g.val x
+  rw [chart_snd, ball_symmetry_fixes_center, add_zero] at h
+  exact h.symm
+
+/-- A map that keeps lengths and the origin is a reversible change of the unit ball. -/
+def ofIsometry (L : V ≃ₗᵢ[ℝ] V) : Symmetry (closedBall (0 : V) 1) :=
+  ⟨L.toLinearEquiv.toAffineEquiv, by
+    show _ '' _ = _
+    simp⟩
+
+omit [FiniteDimensional ℝ V] in
+theorem ofIsometry_apply (L : V ≃ₗᵢ[ℝ] V) (x : V) : (ofIsometry L).val x = L x := rfl
+
+/-- The mirror in the plane at right angles to `v`. -/
+def ballMirror (v : V) : V ≃ₗᵢ[ℝ] V := (ℝ ∙ v)ᗮ.reflection
+
+omit [FiniteDimensional ℝ V] in
+theorem ballMirror_apply (v x : V) :
+    ballMirror v x = x - (2 * (⟪v, x⟫ / ‖v‖ ^ 2)) • v := by
+  rw [ballMirror, Submodule.reflection_orthogonal_apply, Submodule.reflection_apply,
+    Submodule.starProjection_singleton]
+  module
+
+
+omit [FiniteDimensional ℝ V] in
+theorem ballMirror_mirror (v x : V) : ballMirror v (ballMirror v x) = x :=
+  Submodule.reflection_reflection _ x
+
+/-- The turn made of the mirror at right angles to `v`, then the one at right angles
+to `w`. -/
+def ballTurn (w v : V) : Symmetry (closedBall (0 : V) 1) :=
+  ofIsometry ((ballMirror v).trans (ballMirror w))
+
+omit [FiniteDimensional ℝ V] in
+theorem ballTurn_apply (w v x : V) : (ballTurn w v).val x = ballMirror w (ballMirror v x) := rfl
+
+/-- **A turn joined to doing nothing.** Slide the first mirror from `w` to `v` along the
+segment between them. If the segment misses the origin, every mirror on the way is defined,
+and the turn `ballTurn w v` is joined to doing nothing by a continuous path. -/
+theorem joined_ballTurn {w v : V} (hne : ∀ t ∈ Icc (0 : ℝ) 1, (1 - t) • w + t • v ≠ 0) :
+    Joined (1 : Symmetry (closedBall (0 : V) 1)) (ballTurn w v) := by
+  let u : unitInterval → V := fun t => (1 - (t : ℝ)) • w + (t : ℝ) • v
+  let f : unitInterval → Symmetry (closedBall (0 : V) 1) := fun t => ballTurn w (u t)
+  have hu : Continuous u := by fun_prop
+  have hn (t : unitInterval) : ‖u t‖ ^ 2 ≠ 0 :=
+    pow_ne_zero 2 (norm_ne_zero_iff.mpr (hne t t.2))
+  have hf : Continuous f := by
+    rw [(symmetry_chart_embedding _).continuous_iff]
+    refine Continuous.prodMk ?_ ?_
+    · rw [continuous_clm_apply]
+      intro y
+      change Continuous fun t => ballMirror w (ballMirror (u t) y)
+      simp_rw [ballMirror_apply (u _) y]
+      refine (ballMirror w).continuous.comp (continuous_const.sub ?_)
+      exact (continuous_const.mul ((hu.inner continuous_const).div (hu.norm.pow 2) hn)).smul hu
+    · change Continuous fun t => ballMirror w (ballMirror (u t) 0)
+      simp only [map_zero]
+      exact continuous_const
+  have h0 : f 0 = 1 := by
+    refine Subtype.ext (AffineEquiv.ext fun x => ?_)
+    change ballMirror w (ballMirror ((1 - ((0 : unitInterval) : ℝ)) • w +
+      ((0 : unitInterval) : ℝ) • v) x) = x
+    simp only [Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
+    exact ballMirror_mirror w x
+  have h1 : f 1 = ballTurn w v := by
+    change ballTurn w ((1 - ((1 : unitInterval) : ℝ)) • w +
+      ((1 : unitInterval) : ℝ) • v) = _
+    simp only [Set.Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
+  exact ⟨{ toFun := f, continuous_toFun := hf, source' := h0, target' := h1 }⟩
+
+omit [FiniteDimensional ℝ V] in
+theorem ballMirror_self (v : V) : ballMirror v v = -v :=
+  Submodule.reflection_orthogonalComplement_singleton_eq_neg v
+
+/-- **A4 holds for the unit ball.** In two or more dimensions, any point of the unit sphere
+is carried to any other by a turn joined to doing nothing. For `b ≠ -a` the turn is
+`ballTurn b (a + b)`. For `b = -a` it is `ballTurn c a`, with `c` a unit vector at right
+angles to `a`, which exists because there are at least two dimensions. -/
+theorem ball_smoothlyTransitive (hV : 2 ≤ Module.finrank ℝ V) :
+    SmoothlyTransitive (closedBall (0 : V) 1) := by
+  have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := ℝ) (M := V) (by omega)
+  intro a ha b hb
+  rw [StrictConvexSpace.extremePoints_closedBall_eq_sphere] at ha hb
+  have na : ‖a‖ = 1 := mem_sphere_zero_iff_norm.mp ha
+  have nb : ‖b‖ = 1 := mem_sphere_zero_iff_norm.mp hb
+  by_cases hab : b = -a
+  · -- a unit vector at right angles to `a`
+    obtain ⟨c, hc⟩ : ∃ c : V, c ∈ (ℝ ∙ a)ᗮ ∧ c ≠ 0 := by
+      have h := (ℝ ∙ a).finrank_add_finrank_orthogonal
+      have h1 : Module.finrank ℝ (ℝ ∙ a) ≤ 1 :=
+        (finrank_span_singleton (ne_zero_of_norm_ne_zero (by rw [na]; exact one_ne_zero))).le
+      have hpos : 0 < Module.finrank ℝ (ℝ ∙ a)ᗮ := by omega
+      obtain ⟨⟨c, hcm⟩, hc0⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hpos
+      exact ⟨c, hcm, fun h => hc0 (Subtype.ext h)⟩
+    have hac : ⟪a, c⟫ = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (Submodule.mem_span_singleton_self a) hc.1
+    have hca : ⟪c, a⟫ = 0 := by rw [real_inner_comm]; exact hac
+    refine ⟨ballTurn c a, joined_ballTurn fun t _ h => ?_, ?_⟩
+    · have e1 := congrArg (fun z => ⟪a, z⟫) h
+      have e2 := congrArg (fun z => ⟪c, z⟫) h
+      simp only [inner_add_right, inner_smul_right, hac, real_inner_self_eq_norm_sq, na,
+        inner_zero_right] at e1 e2
+      rw [hca] at e2
+      have hc2 : 0 < ‖c‖ ^ 2 := by have := norm_pos_iff.mpr hc.2; positivity
+      nlinarith
+    · rw [ballTurn_apply, ballMirror_self, map_neg, ballMirror_apply, real_inner_comm, hac,
+        zero_div, mul_zero, zero_smul, sub_zero, hab]
+  · refine ⟨ballTurn b (a + b), joined_ballTurn fun t ht h => ?_, ?_⟩
+    · have h' : b = -(t • a) := by
+        rw [eq_neg_iff_add_eq_zero, ← h]; module
+      have ht1 : t = 1 := by
+        have := congrArg norm h'
+        rw [norm_neg, norm_smul, nb, na, mul_one, Real.norm_of_nonneg ht.1] at this
+        exact this.symm
+      exact hab (by rw [h', ht1, one_smul])
+    · have hneg : ballMirror (a + b) a = -b := by
+        have := Submodule.reflection_sub (show ‖a‖ = ‖-b‖ by rw [norm_neg, na, nb])
+        rwa [sub_neg_eq_add] at this
+      rw [ballTurn_apply, hneg, map_neg, ballMirror_self, neg_neg]
+
+omit [FiniteDimensional ℝ V] in
+theorem ball_interior : (interior (closedBall (0 : V) 1)).Nonempty := by
+  rw [interior_closedBall _ one_ne_zero]
+  exact ⟨0, mem_ball_self one_pos⟩
+
+/-- The odds of the questions `q`, read as `⟪q, x⟫`. They are straight-line in the state and
+tell states apart. -/
+def innerOdds : V →ᵃ[ℝ] Setting.State V :=
+  (LinearMap.pi fun q : V => ((innerSL ℝ q : V →L[ℝ] ℝ) : V →ₗ[ℝ] ℝ)).toAffineMap
+
+omit [FiniteDimensional ℝ V] in
+theorem innerOdds_apply (x q : V) : innerOdds x q = ⟪q, x⟫ := rfl
+
+/-- **The unit ball meets every hypothesis of `affine_ball`**, in every dimension from two
+up: odds that tell states apart and follow mixtures, a closed bounded state set with an
+interior, A4 with its continuous paths, and the joint A3 and A5 input. -/
+theorem ball_meets_affine_hypotheses (hV : 2 ≤ Module.finrank ℝ V) :
+    Function.Injective (innerOdds : V →ᵃ[ℝ] Setting.State V) ∧
+    (∀ a ∈ innerOdds '' closedBall (0 : V) 1, ∀ b ∈ innerOdds '' closedBall (0 : V) 1,
+      ∀ t : ℝ, 0 ≤ t → t ≤ 1 → Setting.forgotten t a b ∈ innerOdds '' closedBall (0 : V) 1) ∧
+    IsCompact (closedBall (0 : V) 1) ∧ (interior (closedBall (0 : V) 1)).Nonempty ∧
+    SmoothlyTransitive (closedBall (0 : V) 1) ∧
+    BitAxioms.SureYesIsUnique (closedBall (0 : V) 1) := by
+  refine ⟨fun x y h => ext_inner_left ℝ fun q => ?_, ?_, isCompact_closedBall _ _,
+    ball_interior, ball_smoothlyTransitive hV,
+    BitAxioms.sureYesIsUnique_of_no_two_best_states _ fun f hf x hx y hy hxm hym =>
+      Ball.closedBall_faces_are_points f hf x hx y hy hxm hym⟩
+  · exact congrFun h q
+  · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ t h0 h1
+    refine ⟨t • x + (1 - t) • y, convex_closedBall 0 1 hx hy h0 (by linarith) (by ring), ?_⟩
+    rw [Setting.forgotten_eq_combo]
+    funext q
+    simp only [innerOdds_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, inner_add_right,
+      inner_smul_right]
+
+/-- **`affine_ball` is not empty.** In every dimension from two up it applies to the unit
+ball. -/
+theorem ball_affine_example (hV : 2 ≤ Module.finrank ℝ V) :
+    ∃ c r T, Round (closedBall (0 : V) 1) c r T := by
+  obtain ⟨he, hmix, hS, hi, h4, hu⟩ := ball_meets_affine_hypotheses hV
+  exact affine_ball innerOdds he hmix hS hi h4 hu
+
+/-- **The unit ball meets every hypothesis of `bit_is_a_ball_from_symmetry`** with its own
+group of reversible changes, in every dimension from two up. The group is a compact
+topological group, it acts continuously and linearly, it carries any pure state to any
+other, and no measurement has two best states. So that theorem, and
+`BitAxioms.bit_is_a_ball_from_axioms`, are not empty beyond the segment. -/
+theorem ball_symmetry_hypotheses (hV : 2 ≤ Module.finrank ℝ V) :
+    IsTopologicalGroup (Symmetry (closedBall (0 : V) 1)) ∧
+    CompactSpace (Symmetry (closedBall (0 : V) 1)) ∧
+    (∀ v, Continuous fun g : Symmetry (closedBall (0 : V) 1) =>
+      linearPart (closedBall (0 : V) 1) g v) ∧
+    IsCompact (closedBall (0 : V) 1) ∧ Convex ℝ (closedBall (0 : V) 1) ∧
+    (interior (closedBall (0 : V) 1)).Nonempty ∧
+    (∀ g, linearPart (closedBall (0 : V) 1) g '' closedBall (0 : V) 1 ⊆ closedBall (0 : V) 1) ∧
+    (∀ a ∈ (closedBall (0 : V) 1).extremePoints ℝ, ∀ b ∈ (closedBall (0 : V) 1).extremePoints ℝ,
+      ∃ g, linearPart (closedBall (0 : V) 1) g a = b) ∧
+    (∀ f : V →L[ℝ] ℝ, f ≠ 0 → ∀ x ∈ closedBall (0 : V) 1, ∀ y ∈ closedBall (0 : V) 1,
+      (∀ z ∈ closedBall (0 : V) 1, f z ≤ f x) → (∀ z ∈ closedBall (0 : V) 1, f z ≤ f y) →
+        x = y) ∧
+    BitAxioms.SureYesIsUnique (closedBall (0 : V) 1) := by
+  refine ⟨symmetry_topologicalGroup (isCompact_closedBall _ _) ball_interior,
+    symmetry_compactSpace (isCompact_closedBall _ _) ball_interior,
+    fun v => (linearPart_continuous _).clm_apply continuous_const, isCompact_closedBall _ _,
+    convex_closedBall _ _, ball_interior, ?_, ?_,
+    fun f hf x hx y hy hxm hym => Ball.closedBall_faces_are_points f hf x hx y hy hxm hym,
+    (ball_meets_affine_hypotheses hV).2.2.2.2.2⟩
+  · rintro g _ ⟨x, hx, rfl⟩
+    rw [ball_linearPart]
+    exact maps_states g hx
+  · intro a ha b hb
+    obtain ⟨g, -, hg⟩ := ball_smoothlyTransitive hV a ha b hb
+    exact ⟨g, by rw [ball_linearPart]; exact hg⟩
+
+/-- **The joined theorem applied in every dimension from two up.** For the unit ball and its
+group of reversible changes, `bit_is_a_ball_from_symmetry` gives its dot product, center and
+radius. -/
+theorem ball_is_a_ball_from_symmetry (hV : 2 ≤ Module.finrank ℝ V) :
+    ∃ (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (c : V) (r : ℝ), 0 < r ∧
+      (∀ u v, B u v = B v u) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
+      (∀ g u v, B (linearPart (closedBall (0 : V) 1) g u)
+        (linearPart (closedBall (0 : V) 1) g v) = B u v) ∧
+      (∀ g, linearPart (closedBall (0 : V) 1) g c = c) ∧
+      closedBall (0 : V) 1 = {s | B (s - c) (s - c) ≤ r ^ 2} := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, -⟩ := ball_symmetry_hypotheses hV
+  exact bit_is_a_ball_from_symmetry (linearPart _) h3 _ h4 h5 h6 h7 h8 h9
+
+end Witness
 
 end FromAxioms.AffineBit

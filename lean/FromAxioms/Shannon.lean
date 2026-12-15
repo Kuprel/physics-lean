@@ -240,7 +240,10 @@ theorem shannon_eq_log_iff (k : ℝ) (p : ι → ℝ) (hk : 0 < k) (hp : ∀ i, 
     rw [hp']
     exact uniform_entropy k (card_pos_of_sum_one hsum)
 
-/-- **The entropy of a state is the Shannon entropy of its odds.** -/
+/-- The entropy of a state for one measurement is the Shannon entropy of its odds. This holds
+by definition (the proof is `rfl`): it only unfolds `stateEntropy`, so it checks nothing.
+The facts with content are `measurement_odds` (the odds are probabilities) and the bounds on
+`shannon` below. -/
 theorem state_entropy_eq_shannon {n : Type*} [Fintype n] [DecidableEq n]
     (k : ℝ) (ρ : Matrix n n ℂ) (E : ι → Matrix n n ℂ) :
     stateEntropy k ρ E = shannon k (fun a => ((ρ * E a).trace).re) := rfl

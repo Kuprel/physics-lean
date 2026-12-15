@@ -19,7 +19,8 @@ The later construction realizes them on complex polynomials.
   set of independent oscillators. Each contributes ω(a†a + 1/2) to H.
 * In `quanta_energy`, `quanta_are_bosons` and `number_reads_count`, creating a list of quanta
   adds their energies. Reordering the list preserves the state. The number operator counts
-  occurrences of a mode.
+  occurrences of a mode. That reordering changes nothing restates the hypothesis that two
+  creation operators commute, which is assumed beside [a, a†] = 1.
 * `fock_commutator` and `fock_quanta_ne_zero` check the oscillator rules and unrestricted
   occupation using differentiation and multiplication on polynomials. `fock_levels` classifies
   the eigenvalues. `fock_energy_floor`, `fock_vacuum_unique` and `finitely_many_levels_below`
@@ -27,12 +28,18 @@ The later construction realizes them on complex polynomials.
 * `lattice_fock_model` builds the q and p for every positive definite K. The change of basis
   recovers the very same oscillator operators, giving the exact eigenvalues of the site
   Hamiltonian. `two_site_modes` and `ring_fock_levels` apply this to concrete geometries.
+  Their statements leave the frequencies ω unnamed. `lattice_fock_modes` states that
+  K = O diag(ω²) Oᵀ, and `ring_field_spectrum` finds the ring frequencies
+  √(m² + 4 sin²(πn/N)), which obey the lattice dispersion law (`ringFreqSq_eq_dispersion`).
 * `fermiModel_rules` realizes the anticommutation relations on an exterior algebra. The
-  fermionic rules are a separate choice of statistics. `exclusion`, `fermi_exchange` and
-  `occupation_zero_or_one` prove their consequences.
-* `boson_exchange_sign` and `fermi_exchange_sign` are the two cases of
-  `Exchange.exchange_sign` on these models. Bosons give `+1`, by `quanta_are_bosons`.
-  Fermions in two different modes give `-1`, by `fermi_exchange`.
+  fermionic rules are a separate choice of statistics. `exclusion` and `fermi_exchange`
+  restate the hypothesis that two creation operators anticommute; `occupation_zero_or_one`
+  also uses the rule {c, c†} = 1.
+* `boson_exchange_sign` and `fermi_exchange_sign` compute the exchange sign on these models:
+  `+1` for bosons, by `quanta_are_bosons`, and `-1` for fermions in two different modes, by
+  `fermi_exchange`. The sign comes from those rules; `Exchange.exchange_sign` adds nothing
+  there. The result that uses the exchange box to allow only these two rules is
+  `Links.creation_rule_sign`.
 
 ## Waves and sources
 
@@ -47,6 +54,11 @@ The later construction realizes them on complex polynomials.
   errors over a finite sum of such waves.
 * `sourced_hamiltonian` completes the square exactly for a prescribed static source J.
   The constant shift is -Jᵀ K⁻¹ J / 2. `two_source_energy` extracts the cross term.
+  This is an identity between operators. `sourced_fock_levels` turns it into levels: on the
+  field displaced by K⁻¹ J the sourced energy has exactly the free levels, each moved by
+  -Jᵀ K⁻¹ J / 2, which `sourceEnergy_nonpos` shows is never positive.
+* `ring_like_sources_attract` shows on a ring of N sites that the energy shared by two like
+  sources is negative and rises as they move apart, up to half way around: an attraction.
 
 ## Scope
 
@@ -522,10 +534,16 @@ the coupling `K`: minus one half of `J G J`. -/
 noncomputable def sourceEnergy {X : Type*} [Fintype X] (G : Matrix X X ℝ) (J : X → ℝ) : ℝ :=
   -(1 / 2 * (J ⬝ᵥ G *ᵥ J))
 
-/-- **Fixed sources shift the field and lower the energy.** Add the term `-Σ J q` to the
-energy: a source of strength `J x` sits at each site and pulls on the field. Let `G` be the
-inverse of `K`. Then the new energy is the old energy written for the shifted field
-`q - G J`, plus the number `sourceEnergy G J`. Nothing is neglected. -/
+/-- **Fixed sources shift the field.** Add the term `-Σ J q` to the energy: a source of
+strength `J x` sits at each site and pulls on the field. Let `G` be the inverse of `K`. Then
+the new energy is the old energy written for the shifted field `q - G J`, plus the number
+`sourceEnergy G J`. Nothing is neglected.
+
+This is an identity between operators. It says nothing yet about energy levels: in the model
+of `lattice_fock_model` the sourced energy has no eigenvector when `J ≠ 0`, by a degree
+argument that is not formalized here. The levels are in
+`sourced_fock_levels`, which uses the displaced field, and the sign of `sourceEnergy G J` is
+in `sourceEnergy_nonpos`. -/
 theorem sourced_hamiltonian {X : Type*} [Fintype X] [DecidableEq X] (K : Matrix X X ℝ)
     (hK : ∀ x y, K x y = K y x) (G : Matrix X X ℝ) (hG : K * G = 1) (J : X → ℝ)
     (q p : X → R) :
@@ -576,7 +594,8 @@ theorem sourced_hamiltonian {X : Type*} [Fintype X] [DecidableEq X] (K : Matrix 
   module
 
 /-- **With sources, the field is still a set of independent oscillators.** The shifted
-operators obey the same relations, with a constant `sourceEnergy G J` added to H. -/
+operators obey the same relations, with a constant `sourceEnergy G J` added to H. Like
+`sourced_hamiltonian` this is an operator identity; `sourced_fock_levels` gives the levels. -/
 theorem sourced_hamiltonian_eq_modes {X M : Type*} [Fintype X] [DecidableEq X] [Fintype M]
     [DecidableEq M] (K : Matrix X X ℝ) (hKs : ∀ x y, K x y = K y x) (G : Matrix X X ℝ)
     (hG : K * G = 1) (J : X → ℝ) (O : Matrix X M ℝ) (hO : Oᵀ * O = 1) (hO' : O * Oᵀ = 1)
@@ -649,7 +668,10 @@ theorem twoSite_green_pos (m : ℝ) (hm : m ≠ 0) : 0 < twoSiteG m 0 1 := by
   positivity
 
 /-- **Like sources have negative interaction energy.** On the two-site lattice, two sources
-of the same sign have less energy together than the sum of their individual energies. -/
+of the same sign have less energy together than the sum of their individual energies. The
+two-site lattice has a single distance, so this shows a lower energy, not a force. The name is
+kept for compatibility. That the shared energy rises with distance, so that like sources
+attract, is `ring_like_sources_attract`. -/
 theorem like_sources_attract (m : ℝ) (hm : m ≠ 0) (g₁ g₂ : ℝ) (hg : 0 < g₁ * g₂) :
     sourceEnergy (twoSiteG m) (twoSources 0 1 g₁ g₂)
       < sourceEnergy (twoSiteG m) (twoSources 0 1 g₁ 0)
@@ -813,7 +835,10 @@ theorem quanta_energy [Fintype M] [DecidableEq M] (ω : M → ℝ) (a ad : M →
 
 /-- **The quanta are bosons.** The state does not depend on the order in which the quanta
 were made: two lists that differ by a rearrangement give the same state. So the quanta of one
-mode cannot be told apart, and swapping two of them changes nothing. -/
+mode cannot be told apart, and swapping two of them changes nothing.
+
+This restates the hypothesis `hadd` that two creation operators commute, extended from one
+swap to any rearrangement. That hypothesis is assumed beside the rule `a a† - a† a = 1`. -/
 theorem quanta_are_bosons (ad : M → Module.End ℂ V) (hadd : ∀ k l, ad k * ad l = ad l * ad k)
     (Ω : V) {ks ks' : List M} (h : ks.Perm ks') : quanta ad Ω ks = quanta ad Ω ks' := by
   induction h with
@@ -862,14 +887,17 @@ section Fermi
 variable {R : Type*} [Ring R] {M : Type*}
 
 /-- **The exclusion principle.** If raising operators anticommute, raising the same mode
-twice gives zero. No mode holds two quanta. -/
+twice gives zero. No mode holds two quanta. This is the hypothesis `hdd` for `k = l`, divided
+by two. The rule `c c† + c† c = 1` alone does not give it: `c = c† = σₓ/√2` obeys that rule
+and has `c† c† = 1/2` (`anticommutator_alone_allows_double`). -/
 theorem exclusion [Algebra ℂ R] (cd : M → R) (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k : M) :
     cd k * cd k = 0 := by
   have h := hdd k k
   have h2 : (2 : ℂ) • (cd k * cd k) = 0 := by rw [two_smul]; exact h
   exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
 
-/-- **Swapping two quanta flips the sign.** These quanta are fermions. -/
+/-- **Swapping two quanta flips the sign.** These quanta are fermions. This restates the
+hypothesis `hdd`. -/
 theorem fermi_exchange (cd : M → R) (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k l : M) :
     cd k * cd l = -(cd l * cd k) :=
   eq_neg_of_add_eq_zero_left (hdd k l)
@@ -1232,7 +1260,9 @@ theorem bosonSwap_two [DecidableEq M] (i j : M) :
 
 /-- **Bosons exchange with sign `+1`.** Swapping two modes multiplies the two-quantum
 state by `+1`. The swap is an involution and the state is not zero, so
-`Exchange.exchange_sign` leaves only `+1` and `-1`. `quanta_are_bosons` selects `+1`. -/
+`Exchange.exchange_sign` leaves only `+1` and `-1`. `quanta_are_bosons` selects `+1`.
+The sign is already fixed by `quanta_are_bosons`, so the exchange box does no work here. The
+theorem that uses it to restrict the creation rule is `Links.creation_rule_sign`. -/
 theorem boson_exchange_sign [DecidableEq M] (i j : M) :
     bosonSwap i j (quanta fockRaise (1 : Fock M) [i, j]) =
       (1 : ℂ) • quanta fockRaise (1 : Fock M) [i, j] := by
@@ -1361,7 +1391,9 @@ theorem fermiSwap_two (i j : M) :
 
 /-- **Fermions exchange with sign `-1`.** Swapping two different modes multiplies the
 two-quantum state by `-1`. The swap is an involution and the state is not zero, so
-`Exchange.exchange_sign` leaves only `+1` and `-1`. `fermi_exchange` selects `-1`. -/
+`Exchange.exchange_sign` leaves only `+1` and `-1`. `fermi_exchange` selects `-1`.
+The sign is already fixed by `fermi_exchange`, so the exchange box does no work here. The
+theorem that uses it to restrict the creation rule is `Links.creation_rule_sign`. -/
 theorem fermi_exchange_sign (i j : M) (hij : i ≠ j) :
     fermiSwap i j (fermiRaise i (fermiRaise j (1 : FermiSpace M))) =
       (-1 : ℂ) • fermiRaise i (fermiRaise j (1 : FermiSpace M)) := by
@@ -1490,7 +1522,10 @@ theorem site_hamiltonian (K : Matrix X X ℝ) (O : Matrix X M ℝ) (hO : Oᵀ * 
 
 /-- For every positive definite coupling there is an explicit field on polynomials.
 It obeys the canonical relations and the lattice Klein-Gordon equation. Its nonzero
-eigenvectors have exactly the oscillator levels, including the vacuum shift. -/
+eigenvectors have exactly the oscillator levels, including the vacuum shift.
+
+The statement does not tie the frequencies `ω` to `K`; the proof takes them from
+`normal_modes_exist`. `lattice_fock_modes` states the tie `K = O diag(ω²) Oᵀ`. -/
 theorem lattice_fock_model (K : Matrix X X ℝ) (hK : K.PosDef) :
     ∃ (q p : X → Module.End ℂ (Fock X)) (ω : X → ℝ),
       (∀ k, 0 < ω k) ∧ (∀ x y, q x * q y = q y * q x) ∧
@@ -1578,7 +1613,9 @@ theorem ring_posDef (N : ℕ) [NeZero N] (m : ℝ) (hm : m ≠ 0) : (ringK N m).
   simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
     Matrix.posSemidef_conjTranspose_mul_self (ringDiff N)
 
-/-- The algebraic field on the massive ring really has the oscillator levels. -/
+/-- The algebraic field on the massive ring really has the oscillator levels. The
+statement leaves `ω` unnamed; `ring_field_spectrum` gives the frequencies
+`√(m² + 4 sin²(πn/N))`. -/
 theorem ring_fock_levels (N : ℕ) [NeZero N] (m : ℝ) (hm : m ≠ 0) :
     ∃ (q p : ZMod N → Module.End ℂ (Fock (ZMod N))) (ω : ZMod N → ℝ),
       (∀ k, 0 < ω k) ∧
@@ -1999,5 +2036,572 @@ theorem slow_packet_obeys_schrodinger {ι : Type*} (m : ℝ) (c : ι → ℂ) (k
   exact slow_quantum_obeys_schrodinger m (k i) t x hm
 
 end Waves
+
+/-! ## The levels of the field with fixed sources
+
+`sourced_hamiltonian` is an identity between operators. It does not by itself say what the
+energy levels are. In the polynomial model of `lattice_fock_model` the sourced energy has no
+eigenvector at all when `J ≠ 0`: its raising part takes the top degree of a polynomial up by
+one. That degree argument is not formalized here. The field that the sources hold displaced
+is a different set of operators on the same space: `q x + (G J) x`, which obeys the same
+canonical rules. On it the sourced energy has exactly the free levels, each moved by
+`sourceEnergy G J`, and that number is never positive.
+-/
+
+section SourcedLevels
+
+variable {X : Type*} [Fintype X] [DecidableEq X]
+
+/-- **The energy of fixed sources is never positive.** If the coupling `K` is positive
+definite and `G` is its inverse, then `sourceEnergy G J = -½ Jᵀ G J` is at most `0`, and it
+is `0` only when there are no sources. -/
+theorem sourceEnergy_nonpos (K G : Matrix X X ℝ) (hK : K.PosDef) (hG : K * G = 1)
+    (J : X → ℝ) : sourceEnergy G J ≤ 0 ∧ (sourceEnergy G J = 0 ↔ J = 0) := by
+  have hGi : K⁻¹ = G := Matrix.inv_eq_right_inv hG
+  have hGpd : G.PosDef := hGi ▸ hK.inv
+  have hpos : ∀ v : X → ℝ, v ≠ 0 → 0 < v ⬝ᵥ G *ᵥ v := fun v hv => by
+    simpa using hGpd.dotProduct_mulVec_pos hv
+  unfold sourceEnergy
+  by_cases hJ : J = 0
+  · subst hJ
+    simp
+  · have := hpos J hJ
+    refine ⟨by linarith, ?_⟩
+    simp only [hJ, iff_false]
+    linarith
+
+/-- The site field of the polynomial model, displaced by the number `c x` at each site. -/
+noncomputable def displacedQ {M : Type*} [Fintype M] (O : Matrix X M ℝ) (ω : M → ℝ)
+    (c : X → ℝ) : X → Module.End ℂ (Fock M) :=
+  shifted (siteQ O ω) (fun x => -c x)
+
+omit [Fintype X] [DecidableEq X] in
+theorem displacedQ_comm {M : Type*} [Fintype M] (O : Matrix X M ℝ) (ω : M → ℝ) (c : X → ℝ)
+    (x y : X) : displacedQ O ω c x * displacedQ O ω c y = displacedQ O ω c y * displacedQ O ω c x :=
+  shifted_comm _ _ (siteQ_comm O ω) x y
+
+omit [Fintype X] in
+theorem displaced_canonical {M : Type*} [Fintype M] [DecidableEq M] (O : Matrix X M ℝ)
+    (hO' : O * Oᵀ = 1) (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (c : X → ℝ) (x y : X) :
+    displacedQ O ω c x * siteP O ω y - siteP O ω y * displacedQ O ω c x =
+      if x = y then I • (1 : Module.End ℂ (Fock M)) else 0 :=
+  shifted_canonical _ _ _ (site_canonical O hO' ω hω) x y
+
+omit [Fintype X] [DecidableEq X] in
+/-- Measured from the displacement `c`, the displaced field is the site field again. -/
+theorem shifted_displacedQ {M : Type*} [Fintype M] (O : Matrix X M ℝ) (ω : M → ℝ)
+    (c : X → ℝ) : shifted (displacedQ O ω c) c = siteQ O ω := by
+  funext x
+  simp only [shifted, displacedQ, Complex.ofReal_neg, neg_smul, sub_neg_eq_add,
+    add_sub_cancel_right]
+
+/-- **The levels with sources, for given normal modes.** Let `K = O diag(ω²) Oᵀ` with `O`
+orthogonal and every `ω` positive, and let `G` be the inverse of `K`. On the field displaced
+by `G J`, the energy with sources `H - Σ J q` has exactly the levels `Σ ω (n + 1/2)` of the
+free field, each moved by the same number `sourceEnergy G J = -½ Jᵀ K⁻¹ J`. -/
+theorem sourced_site_levels {M : Type*} [Fintype M] [DecidableEq M] (K : Matrix X X ℝ)
+    (hKs : ∀ x y, K x y = K y x) (G : Matrix X X ℝ) (hG : K * G = 1) (J : X → ℝ)
+    (O : Matrix X M ℝ) (hO : Oᵀ * O = 1) (hO' : O * Oᵀ = 1) (ω : M → ℝ) (hω : ∀ k, 0 < ω k)
+    (hK : K = O * Matrix.diagonal (fun k => ω k ^ 2) * Oᵀ) (E : ℂ) :
+    (∃ f : Fock M, f ≠ 0 ∧ (hamiltonian K (displacedQ O ω (G *ᵥ J)) (siteP O ω)
+        - ∑ x, (J x : ℂ) • displacedQ O ω (G *ᵥ J) x) f = E • f)
+      ↔ ∃ s : M →₀ ℕ, E = ((level ω s + sourceEnergy G J : ℝ) : ℂ) := by
+  rw [sourced_hamiltonian K hKs G hG J, shifted_displacedQ,
+    site_hamiltonian K O hO hO' ω hω hK]
+  have key : ∀ f : Fock M,
+      (modeEnergy ω fockLower fockRaise + ((sourceEnergy G J : ℝ) : ℂ) • 1) f = E • f
+        ↔ modeEnergy ω fockLower fockRaise f = (E - ((sourceEnergy G J : ℝ) : ℂ)) • f := by
+    intro f
+    rw [LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply, sub_smul,
+      eq_sub_iff_add_eq]
+  simp only [key]
+  rw [fock_levels]
+  refine exists_congr fun s => ?_
+  push_cast
+  constructor <;> intro h <;> linear_combination h
+
+/-- **Fixed sources lower every level by the same amount.** For every positive definite
+coupling `K` with inverse `G` there are normal modes `K = O diag(ω²) Oᵀ`, and on polynomials:
+
+* the free field `siteQ`, `siteP` has exactly the levels `Σ ω (n + 1/2)`;
+* the field displaced by `G J` obeys the same canonical rules, and with the sources `J`
+  its energy has exactly the levels `Σ ω (n + 1/2) + sourceEnergy G J`;
+* `sourceEnergy G J = -½ Jᵀ K⁻¹ J` is at most `0`, and is `0` only without sources.
+
+The displaced field is the one the sources hold in place. Without the displacement the sourced
+energy has no eigenvector on polynomials, by the degree argument of the section header, which
+is not formalized. -/
+theorem sourced_fock_levels (K : Matrix X X ℝ) (hK : K.PosDef) (G : Matrix X X ℝ)
+    (hG : K * G = 1) (J : X → ℝ) :
+    ∃ (O : Matrix X X ℝ) (ω : X → ℝ), Oᵀ * O = 1 ∧ O * Oᵀ = 1 ∧ (∀ k, 0 < ω k) ∧
+      K = O * Matrix.diagonal (fun k => ω k ^ 2) * Oᵀ ∧
+      (∀ E : ℂ, (∃ f : Fock X, f ≠ 0 ∧ hamiltonian K (siteQ O ω) (siteP O ω) f = E • f)
+        ↔ ∃ s : X →₀ ℕ, E = ((level ω s : ℝ) : ℂ)) ∧
+      (∀ x y, displacedQ O ω (G *ᵥ J) x * displacedQ O ω (G *ᵥ J) y
+        = displacedQ O ω (G *ᵥ J) y * displacedQ O ω (G *ᵥ J) x) ∧
+      (∀ x y, displacedQ O ω (G *ᵥ J) x * siteP O ω y - siteP O ω y * displacedQ O ω (G *ᵥ J) x
+        = if x = y then I • (1 : Module.End ℂ (Fock X)) else 0) ∧
+      (∀ E : ℂ, (∃ f : Fock X, f ≠ 0 ∧ (hamiltonian K (displacedQ O ω (G *ᵥ J)) (siteP O ω)
+          - ∑ x, (J x : ℂ) • displacedQ O ω (G *ᵥ J) x) f = E • f)
+        ↔ ∃ s : X →₀ ℕ, E = ((level ω s + sourceEnergy G J : ℝ) : ℂ)) ∧
+      sourceEnergy G J ≤ 0 ∧ (sourceEnergy G J = 0 ↔ J = 0) := by
+  obtain ⟨O, ω, hO, hO', hω, hk⟩ := normal_modes_exist K hK
+  have hKs : ∀ x y, K x y = K y x := fun x y => by simpa using hK.isHermitian.apply y x
+  refine ⟨O, ω, hO, hO', hω, hk, ?_, displacedQ_comm O ω _,
+    displaced_canonical O hO' ω hω _, sourced_site_levels K hKs G hG J O hO hO' ω hω hk,
+    sourceEnergy_nonpos K G hK hG J⟩
+  intro E
+  rw [site_hamiltonian K O hO hO' ω hω hk]
+  exact fock_levels ω E
+
+end SourcedLevels
+
+/-! ## The frequencies of the field on a ring
+
+The coupling `ringK N m` multiplies the plane wave `x ↦ e^{2πi n x / N}` by
+`m² + 4 sin²(πn/N)`. The plane waves form a basis, so these numbers, counted with
+multiplicity, are the squares of the normal-mode frequencies. They obey the lattice
+dispersion law of `lattice_dispersion` with wave number `2πn/N` and spacing `1`.
+-/
+
+section RingFrequencies
+
+/-- A real symmetric matrix written as `O diag(d) Oᵀ` with `Oᵀ O = 1` has the
+characteristic polynomial `∏ (X - d k)`. -/
+theorem charpoly_of_modes {X : Type*} [Fintype X] [DecidableEq X] (K O : Matrix X X ℝ)
+    (hO : Oᵀ * O = 1) (d : X → ℝ) (hK : K = O * Matrix.diagonal d * Oᵀ) :
+    K.charpoly = ∏ k, (Polynomial.X - Polynomial.C (d k)) := by
+  rw [hK, Matrix.charpoly_mul_comm, ← Matrix.mul_assoc, hO, Matrix.one_mul,
+    Matrix.charpoly_diagonal]
+
+/-- The roots of `∏ (X - g i)`, with multiplicity, are the values `g i`. -/
+theorem roots_prod_univ {ι : Type*} [Fintype ι] (g : ι → ℂ) :
+    (∏ i, (Polynomial.X - Polynomial.C (g i))).roots = Finset.univ.val.map g := by
+  have h : (Finset.univ.val.map g).map (fun a => Polynomial.X - Polynomial.C a)
+      = Finset.univ.val.map (fun i => Polynomial.X - Polynomial.C (g i)) := Multiset.map_map _ _ _
+  rw [Finset.prod_eq_multiset_prod, ← h, Polynomial.roots_multiset_prod_X_sub_C]
+
+/-- Two functions on finite types with the same values, counted with multiplicity, differ
+by a relabeling. -/
+theorem exists_equiv_of_map_eq {ι κ γ : Type*} [Fintype ι] [Fintype κ] [DecidableEq γ]
+    (f : ι → γ) (g : κ → γ) (h : Finset.univ.val.map f = Finset.univ.val.map g) :
+    ∃ σ : ι ≃ κ, ∀ i, g (σ i) = f i := by
+  classical
+  have hc : ∀ c, Fintype.card {a // f a = c} = Fintype.card {b // g b = c} := by
+    intro c
+    have h1 := congrArg (Multiset.count c) h
+    rw [Multiset.count_map, Multiset.count_map] at h1
+    rw [Fintype.card_subtype, Fintype.card_subtype]
+    simpa [Finset.card_def, Finset.filter_val, eq_comm] using h1
+  exact ⟨Equiv.ofFiberEquiv fun c => Fintype.equivOfCardEq (hc c), Equiv.ofFiberEquiv_map _⟩
+
+/-- Relabeling the modes relabels the levels. -/
+theorem level_equiv {M M' : Type*} [Fintype M] [Fintype M'] (g : M' → ℝ) (σ : M ≃ M')
+    (s : M →₀ ℕ) : level (fun k => g (σ k)) s = level g (Finsupp.equivMapDomain σ s) := by
+  unfold level
+  rw [← Equiv.sum_comp σ (fun n => g n * (((Finsupp.equivMapDomain σ s) n : ℝ) + 1 / 2))]
+  simp [Finsupp.equivMapDomain_apply]
+
+variable (N : ℕ) [NeZero N] (m : ℝ)
+
+/-- The squared frequency of the wave with wave number `2πn/N` on a ring of `N` sites at unit
+spacing: `m² + 4 sin²(πn/N)`. -/
+noncomputable def ringFreqSq (n : ZMod N) : ℝ :=
+  m ^ 2 + 4 * Real.sin (Real.pi * n.val / N) ^ 2
+
+/-- The frequency of the wave `n` on the ring: `√(m² + 4 sin²(πn/N))`. -/
+noncomputable def ringFreq (n : ZMod N) : ℝ := √(ringFreqSq N m n)
+
+omit [NeZero N] in
+/-- **The ring frequencies obey the lattice dispersion law.** At spacing `1` and wave number
+`2πn/N`, `ringFreqSq` is `m² + latticeMomentum²`, the law that `lattice_dispersion` finds for
+plane waves. -/
+theorem ringFreqSq_eq_dispersion (n : ZMod N) :
+    ringFreqSq N m n = m ^ 2 + latticeMomentum (2 * Real.pi * n.val / N) 1 ^ 2 := by
+  unfold ringFreqSq latticeMomentum
+  have h : 2 * Real.pi * n.val / N * 1 / 2 = Real.pi * n.val / N := by ring
+  rw [h]
+  ring
+
+/-- The plane waves on the ring, as the columns of a matrix: `x ↦ e^{2πi x n / N}`. -/
+noncomputable def ringWaves : Matrix (ZMod N) (ZMod N) ℂ :=
+  Matrix.of fun x n => ZMod.stdAddChar (x * n)
+
+/-- The inverse of `ringWaves`. -/
+noncomputable def ringWavesInv : Matrix (ZMod N) (ZMod N) ℂ :=
+  Matrix.of fun n y => (N : ℂ)⁻¹ * ZMod.stdAddChar (-(n * y))
+
+theorem ringWaves_mul_inv : ringWaves N * ringWavesInv N = 1 := by
+  ext x y
+  simp only [ringWaves, ringWavesInv, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply]
+  have h : ∀ n : ZMod N, ZMod.stdAddChar (x * n) * ((N : ℂ)⁻¹ * ZMod.stdAddChar (-(n * y)))
+      = (N : ℂ)⁻¹ * ZMod.stdAddChar (n * (x - y)) := by
+    intro n
+    rw [mul_left_comm, ← AddChar.map_add_eq_mul]
+    congr 2
+    ring
+  simp only [h, ← Finset.mul_sum]
+  rw [AddChar.sum_mulShift (x - y) (ZMod.isPrimitive_stdAddChar N), ZMod.card]
+  have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne N)
+  by_cases hxy : x = y
+  · simp [hxy, hN]
+  · simp [hxy, sub_eq_zero]
+
+/-- The number by which the coupling of the ring multiplies the plane wave `n`. -/
+noncomputable def ringEigen (n : ZMod N) : ℂ :=
+  (m : ℂ) ^ 2 + 2 - ZMod.stdAddChar n - ZMod.stdAddChar (-n)
+
+/-- **Plane waves are the normal modes of the ring.** -/
+theorem ringK_waves :
+    (ringK N m).map Complex.ofRealHom * ringWaves N
+      = ringWaves N * Matrix.diagonal (ringEigen N m) := by
+  ext x n
+  rw [Matrix.mul_diagonal]
+  simp only [Matrix.mul_apply, Matrix.map_apply, ringK, ringWaves, Matrix.of_apply,
+    Complex.ofRealHom_eq_coe]
+  have h : ∀ y : ZMod N, ((((if y = x then m ^ 2 + 2 else 0) - (if y = x + 1 then 1 else 0)
+      - (if y = x - 1 then 1 else 0) : ℝ)) : ℂ) * ZMod.stdAddChar (y * n)
+      = (if y = x then ((m : ℂ) ^ 2 + 2) * ZMod.stdAddChar (y * n) else 0)
+        - (if y = x + 1 then ZMod.stdAddChar (y * n) else 0)
+        - (if y = x - 1 then ZMod.stdAddChar (y * n) else 0) := by
+    intro y
+    split_ifs <;> push_cast <;> ring
+  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  have e1 : ZMod.stdAddChar ((x + 1) * n) = ZMod.stdAddChar (x * n) * ZMod.stdAddChar n := by
+    rw [add_mul, one_mul, AddChar.map_add_eq_mul]
+  have e2 : ZMod.stdAddChar ((x - 1) * n)
+      = ZMod.stdAddChar (x * n) * ZMod.stdAddChar (-n) := by
+    rw [sub_mul, one_mul, sub_eq_add_neg, AddChar.map_add_eq_mul]
+  rw [e1, e2]
+  unfold ringEigen
+  ring
+
+/-- The eigenvalue of the plane wave `n` is the real number `m² + 4 sin²(πn/N)`. -/
+theorem ringEigen_eq (n : ZMod N) : ringEigen N m n = (ringFreqSq N m n : ℂ) := by
+  set θ : ℝ := 2 * Real.pi * n.val / N
+  have h1 : ZMod.stdAddChar n = Complex.exp (θ * I) := by
+    rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply]
+    congr 1
+    simp only [θ]
+    push_cast
+    ring
+  have h2 : ZMod.stdAddChar (-n) = Complex.exp ((-θ : ℝ) * I) := by
+    rw [AddChar.map_neg_eq_inv, h1, ← Complex.exp_neg]
+    congr 1
+    push_cast
+    ring
+  have hc : ZMod.stdAddChar n + ZMod.stdAddChar (-n) = ((2 * Real.cos θ : ℝ) : ℂ) := by
+    rw [h1, h2, Complex.exp_mul_I, Complex.exp_mul_I, ← Complex.ofReal_cos,
+      ← Complex.ofReal_cos, ← Complex.ofReal_sin, ← Complex.ofReal_sin, Real.cos_neg,
+      Real.sin_neg]
+    push_cast
+    ring
+  have hθ : θ = 2 * (Real.pi * n.val / N) := by simp only [θ]; ring
+  have hr : 2 - 2 * Real.cos θ = 4 * Real.sin (Real.pi * n.val / N) ^ 2 := by
+    rw [hθ, Real.cos_two_mul]
+    have := Real.sin_sq_add_cos_sq (Real.pi * n.val / N)
+    linear_combination -4 * this
+  unfold ringEigen ringFreqSq
+  have hc' : (m : ℂ) ^ 2 + 2 - ZMod.stdAddChar n - ZMod.stdAddChar (-n)
+      = (m : ℂ) ^ 2 + 2 - (ZMod.stdAddChar n + ZMod.stdAddChar (-n)) := by ring
+  rw [hc', hc, ← hr]
+  push_cast
+  ring
+
+/-- The characteristic polynomial of the ring coupling is `∏ (X - (m² + 4 sin²(πn/N)))`. -/
+theorem ring_charpoly :
+    ((ringK N m).map Complex.ofRealHom).charpoly
+      = ∏ n, (Polynomial.X - Polynomial.C ((ringFreqSq N m n : ℝ) : ℂ)) := by
+  have hFG := ringWaves_mul_inv N
+  have hGF : ringWavesInv N * ringWaves N = 1 := mul_eq_one_comm.1 hFG
+  have h : (ringK N m).map Complex.ofRealHom
+      = ringWaves N * Matrix.diagonal (ringEigen N m) * ringWavesInv N := by
+    rw [← ringK_waves, Matrix.mul_assoc, hFG, Matrix.mul_one]
+  rw [h, Matrix.charpoly_mul_comm, ← Matrix.mul_assoc, hGF, Matrix.one_mul,
+    Matrix.charpoly_diagonal]
+  simp only [ringEigen_eq]
+
+/-- **The normal-mode frequencies of the ring.** Whenever `ringK N m = O diag(ω²) Oᵀ` with
+`O` orthogonal, the numbers `ω k²`, counted with multiplicity, are the numbers
+`m² + 4 sin²(πn/N)` for `n = 0, ..., N - 1`. -/
+theorem ring_mode_frequencies (O : Matrix (ZMod N) (ZMod N) ℝ) (ω : ZMod N → ℝ)
+    (hO : Oᵀ * O = 1) (hK : ringK N m = O * Matrix.diagonal (fun k => ω k ^ 2) * Oᵀ) :
+    Finset.univ.val.map (fun k => ω k ^ 2) = Finset.univ.val.map (ringFreqSq N m) := by
+  have h2 := ring_charpoly N m
+  rw [Matrix.charpoly_map, charpoly_of_modes _ O hO _ hK, Polynomial.map_prod] at h2
+  simp only [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C,
+    Complex.ofRealHom_eq_coe] at h2
+  have h3 := congrArg Polynomial.roots h2
+  rw [roots_prod_univ, roots_prod_univ] at h3
+  apply Multiset.map_injective Complex.ofReal_injective
+  rw [Multiset.map_map, Multiset.map_map]
+  exact h3
+
+/-- **The quantum field on a ring, with its frequencies.** On a ring of `N` sites with mass
+`m ≠ 0` there are site operators on polynomials that obey the canonical rules and the
+Klein-Gordon equation of the ring, and whose energy has exactly the levels
+`Σₙ ωₙ (sₙ + 1/2)` for whole numbers `sₙ`, where `ωₙ = √(m² + 4 sin²(πn/N))` is the frequency
+of the wave with wave number `2πn/N` (`ringFreqSq_eq_dispersion`). So the quanta have the
+energies of the plane waves of the lattice dispersion law, with wave number `2πn/N` read as the
+momentum. Only the energies are proved: no momentum operator appears, and the normal modes are
+matched to the labels `n` through a relabeling of the list of frequencies. -/
+theorem ring_field_spectrum (hm : m ≠ 0) :
+    ∃ q p : ZMod N → Module.End ℂ (Fock (ZMod N)),
+      (∀ x y, q x * q y = q y * q x) ∧ (∀ x y, p x * p y = p y * p x) ∧
+      (∀ x y, q x * p y - p y * q x
+        = if x = y then I • (1 : Module.End ℂ (Fock (ZMod N))) else 0) ∧
+      (∀ x, rate (hamiltonian (ringK N m) q p) (rate (hamiltonian (ringK N m) q p) (q x))
+        = q (x + 1) + q (x - 1) - (2 : ℂ) • q x - ((m : ℂ) ^ 2) • q x) ∧
+      ∀ E : ℂ, (∃ f : Fock (ZMod N), f ≠ 0 ∧ hamiltonian (ringK N m) q p f = E • f)
+        ↔ ∃ s : ZMod N →₀ ℕ, E = ((level (ringFreq N m) s : ℝ) : ℂ) := by
+  obtain ⟨O, ω, hO, hO', hω, hK⟩ := normal_modes_exist _ (ring_posDef N m hm)
+  obtain ⟨σ, hσ⟩ := exists_equiv_of_map_eq _ _ (ring_mode_frequencies N m O ω hO hK)
+  have hωσ : ω = fun k => ringFreq N m (σ k) := by
+    funext k
+    unfold ringFreq
+    rw [hσ k, Real.sqrt_sq (hω k).le]
+  have hqp := site_canonical O hO' ω hω
+  refine ⟨siteQ O ω, siteP O ω, siteQ_comm O ω, siteP_comm O ω, hqp,
+    klein_gordon_on_a_ring N m _ _ (siteQ_comm O ω) (siteP_comm O ω) hqp, fun E => ?_⟩
+  rw [site_hamiltonian _ O hO hO' ω hω hK, fock_levels]
+  constructor
+  · rintro ⟨s, rfl⟩
+    refine ⟨Finsupp.equivMapDomain σ s, ?_⟩
+    rw [hωσ, level_equiv]
+  · rintro ⟨s, rfl⟩
+    refine ⟨Finsupp.equivMapDomain σ.symm s, ?_⟩
+    rw [hωσ, level_equiv]
+    congr 3
+    ext n
+    simp [Finsupp.equivMapDomain_apply]
+
+end RingFrequencies
+
+/-! ## The normal modes in the lattice model -/
+
+/-- **`lattice_fock_model` with its frequencies named.** For a positive definite coupling `K`,
+the frequencies `ω` of the polynomial model are those of the normal modes: `K = O diag(ω²) Oᵀ`
+with `O` orthogonal. So `ω k²` are the eigenvalues of `K`, and the levels of the site
+Hamiltonian are exactly `Σ ω (n + 1/2)`. -/
+theorem lattice_fock_modes {X : Type*} [Fintype X] [DecidableEq X] (K : Matrix X X ℝ)
+    (hK : K.PosDef) :
+    ∃ (O : Matrix X X ℝ) (ω : X → ℝ), Oᵀ * O = 1 ∧ O * Oᵀ = 1 ∧ (∀ k, 0 < ω k) ∧
+      K = O * Matrix.diagonal (fun k => ω k ^ 2) * Oᵀ ∧
+      ∀ E : ℂ, (∃ f : Fock X, f ≠ 0 ∧ hamiltonian K (siteQ O ω) (siteP O ω) f = E • f)
+        ↔ ∃ s : X →₀ ℕ, E = ((level ω s : ℝ) : ℂ) := by
+  obtain ⟨O, ω, hO, hO', hω, hk⟩ := normal_modes_exist K hK
+  refine ⟨O, ω, hO, hO', hω, hk, fun E => ?_⟩
+  rw [site_hamiltonian K O hO hO' ω hω hk]
+  exact fock_levels ω E
+
+/-! ## The force between two sources on a ring
+
+On the two-site lattice of `like_sources_attract` there is only one distance, so a falling
+energy cannot be seen there. On a ring of `N` sites the inverse of the coupling is known in
+closed form. With `cosh μ = 1 + m²/2`, the static field at distance `d` from a unit source is
+`cosh (μ (d - N/2)) / (2 sinh μ sinh (μ N / 2))`. It is positive and it falls as `d` grows up to
+half way around the ring. So the energy shared by two like sources rises as they move apart:
+the force between them is an attraction.
+-/
+
+section RingGreen
+
+variable (N : ℕ) [NeZero N] (m : ℝ)
+
+/-- The rate at which the static field of a source falls off on the ring: `cosh μ = 1 + m²/2`. -/
+noncomputable def ringMu : ℝ := Real.arcosh (1 + m ^ 2 / 2)
+
+theorem cosh_ringMu : 2 * Real.cosh (ringMu m) = m ^ 2 + 2 := by
+  unfold ringMu
+  rw [Real.cosh_arcosh (le_add_of_nonneg_right (by positivity))]
+  ring
+
+theorem ringMu_pos (hm : m ≠ 0) : 0 < ringMu m :=
+  Real.arcosh_pos (by have := sq_pos_of_ne_zero hm; linarith)
+
+/-- The static field at distance `t` around the ring, before it is normalized. -/
+noncomputable def ringProfile (t : ℝ) : ℝ := Real.cosh (ringMu m * (t - N / 2))
+
+/-- **The inverse of the ring coupling.** Entry `(x, y)` is the static field at `y` of a unit
+source at `x`. `ringK_mul_ringG` checks that it is the inverse. -/
+noncomputable def ringG : Matrix (ZMod N) (ZMod N) ℝ := fun x y =>
+  ringProfile N m (y - x).val / (2 * Real.sinh (ringMu m) * Real.sinh (ringMu m * N / 2))
+
+omit [NeZero N] in
+theorem ringProfile_step (t : ℝ) :
+    ringProfile N m (t + 1) + ringProfile N m (t - 1) = (m ^ 2 + 2) * ringProfile N m t := by
+  unfold ringProfile
+  rw [← cosh_ringMu m]
+  have h1 : ringMu m * (t + 1 - N / 2) = ringMu m * (t - N / 2) + ringMu m := by ring
+  have h2 : ringMu m * (t - 1 - N / 2) = ringMu m * (t - N / 2) - ringMu m := by ring
+  rw [h1, h2, Real.cosh_add, Real.cosh_sub]
+  ring
+
+omit [NeZero N] in
+theorem ringProfile_zero :
+    (m ^ 2 + 2) * ringProfile N m 0 - 2 * ringProfile N m 1
+      = 2 * Real.sinh (ringMu m) * Real.sinh (ringMu m * N / 2) := by
+  unfold ringProfile
+  rw [← cosh_ringMu m]
+  have h1 : ringMu m * (0 - N / 2) = -(ringMu m * N / 2) := by ring
+  have h2 : ringMu m * (1 - N / 2) = -(ringMu m * N / 2 - ringMu m) := by ring
+  rw [h1, h2, Real.cosh_neg, Real.cosh_neg, Real.cosh_sub]
+  ring
+
+omit [NeZero N] in
+theorem ringProfile_reflect (t : ℝ) : ringProfile N m (N - t) = ringProfile N m t := by
+  unfold ringProfile
+  rw [← Real.cosh_neg]
+  congr 1
+  ring
+
+/-- The profile is periodic: at any whole-number position `j ≤ N` it agrees with the profile
+at `j` read as a site of the ring. -/
+theorem ringProfile_of_cast (w : ZMod N) (j : ℕ) (hj : j ≤ N) (hw : (j : ZMod N) = w) :
+    ringProfile N m w.val = ringProfile N m j := by
+  rcases lt_or_eq_of_le hj with h | h
+  · rw [← hw, ZMod.val_cast_of_lt h]
+  · subst h
+    rw [← hw, ZMod.natCast_self, ZMod.val_zero, Nat.cast_zero]
+    have := ringProfile_reflect j m 0
+    rw [sub_zero] at this
+    exact this.symm
+
+theorem ringG_denom_pos (hm : m ≠ 0) :
+    0 < 2 * Real.sinh (ringMu m) * Real.sinh (ringMu m * N / 2) := by
+  have hμ := ringMu_pos m hm
+  have hN : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have h1 : 0 < Real.sinh (ringMu m) := Real.sinh_pos_iff.2 hμ
+  have h2 : 0 < Real.sinh (ringMu m * N / 2) := Real.sinh_pos_iff.2 (by positivity)
+  exact mul_pos (mul_pos two_pos h1) h2
+
+/-- **`ringG` is the inverse of the ring coupling.** -/
+theorem ringK_mul_ringG (hm : m ≠ 0) : ringK N m * ringG N m = 1 := by
+  have hD := (ringG_denom_pos N m hm).ne'
+  ext x y
+  have hsum : (ringK N m * ringG N m) x y = (m ^ 2 + 2) * ringG N m x y
+      - ringG N m (x + 1) y - ringG N m (x - 1) y := by
+    simp only [Matrix.mul_apply, ringK, sub_mul, ite_mul, zero_mul, one_mul,
+      Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  rw [hsum, Matrix.one_apply]
+  simp only [ringG]
+  have e1 : y - (x + 1) = (y - x) - 1 := by ring
+  have e2 : y - (x - 1) = (y - x) + 1 := by ring
+  have hxy : x = y ↔ y - x = 0 := by rw [sub_eq_zero, eq_comm]
+  rw [e1, e2]
+  generalize y - x = w at hxy ⊢
+  have hv : w.val < N := ZMod.val_lt w
+  have hwv : ((w.val : ℕ) : ZMod N) = w := ZMod.natCast_zmod_val w
+  have hplus : ringProfile N m (w + 1).val = ringProfile N m (w.val + 1 : ℕ) :=
+    ringProfile_of_cast N m _ (w.val + 1) hv (by push_cast; rw [hwv])
+  rw [hplus]
+  have hdiv : ∀ A B C : ℝ, (m ^ 2 + 2) * (A / (2 * Real.sinh (ringMu m)
+      * Real.sinh (ringMu m * N / 2))) - B / (2 * Real.sinh (ringMu m)
+      * Real.sinh (ringMu m * N / 2)) - C / (2 * Real.sinh (ringMu m)
+      * Real.sinh (ringMu m * N / 2))
+      = ((m ^ 2 + 2) * A - B - C) / (2 * Real.sinh (ringMu m)
+        * Real.sinh (ringMu m * N / 2)) := fun A B C => by ring
+  rw [hdiv]
+  by_cases h0 : w.val = 0
+  · have hw0 : w = 0 := (ZMod.val_eq_zero w).1 h0
+    have hminus : ringProfile N m (w - 1).val = ringProfile N m (N - 1 : ℕ) :=
+      ringProfile_of_cast N m _ (N - 1) (Nat.sub_le N 1)
+        (by rw [hw0, Nat.cast_sub NeZero.one_le, ZMod.natCast_self]; simp)
+    rw [hminus, if_pos (hxy.2 hw0), h0, Nat.cast_sub NeZero.one_le, ringProfile_reflect]
+    push_cast
+    have hz := ringProfile_zero N m
+    rw [show (m ^ 2 + 2) * ringProfile N m 0 - ringProfile N m 1 - ringProfile N m 1
+      = 2 * Real.sinh (ringMu m) * Real.sinh (ringMu m * N / 2) by linarith]
+    exact div_self hD
+  · have hw0 : w ≠ 0 := fun h => h0 ((ZMod.val_eq_zero w).2 h)
+    have h1 : 1 ≤ w.val := Nat.one_le_iff_ne_zero.2 h0
+    have hminus : ringProfile N m (w - 1).val = ringProfile N m (w.val - 1 : ℕ) :=
+      ringProfile_of_cast N m _ (w.val - 1) (by omega)
+        (by rw [Nat.cast_sub h1, hwv]; simp)
+    rw [hminus, if_neg (fun h => hw0 (hxy.1 h)), Nat.cast_sub h1]
+    push_cast
+    have := ringProfile_step N m (w.val : ℝ)
+    rw [show (m ^ 2 + 2) * ringProfile N m (w.val : ℝ) - ringProfile N m ((w.val : ℝ) - 1)
+      - ringProfile N m ((w.val : ℝ) + 1) = 0 by linarith, zero_div]
+
+/-- The static field of a point source is positive everywhere on the ring. -/
+theorem ringG_pos (hm : m ≠ 0) (x y : ZMod N) : 0 < ringG N m x y :=
+  div_pos (Real.cosh_pos _) (ringG_denom_pos N m hm)
+
+/-- **The static field falls with distance, up to half way around the ring.** -/
+theorem ringG_falls (hm : m ≠ 0) (r r' : ℕ) (hr : r < r') (hr' : 2 * r' ≤ N) :
+    ringG N m 0 (r' : ZMod N) < ringG N m 0 (r : ZMod N) := by
+  have hμ := ringMu_pos m hm
+  have hrN : r < N := by omega
+  have hr'N : r' < N := by omega
+  unfold ringG
+  rw [sub_zero, sub_zero, ZMod.val_cast_of_lt hrN, ZMod.val_cast_of_lt hr'N]
+  apply div_lt_div_of_pos_right _ (ringG_denom_pos N m hm)
+  unfold ringProfile
+  rw [Real.cosh_lt_cosh]
+  have h1 : (r : ℝ) < r' := by exact_mod_cast hr
+  have h2 : 2 * (r' : ℝ) ≤ N := by exact_mod_cast hr'
+  rw [abs_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hμ.le (by linarith)),
+    abs_of_nonpos (mul_nonpos_of_nonneg_of_nonpos hμ.le (by linarith))]
+  nlinarith
+
+/-- The energy that two sources share: the energy of the pair minus the energies of each
+source alone. -/
+noncomputable def interaction {X : Type*} [Fintype X] [DecidableEq X] (G : Matrix X X ℝ)
+    (x y : X) (g₁ g₂ : ℝ) : ℝ :=
+  sourceEnergy G (twoSources x y g₁ g₂) - sourceEnergy G (twoSources x y g₁ 0)
+    - sourceEnergy G (twoSources x y 0 g₂)
+
+/-- **Like sources attract on a ring.** Put a source of strength `g₁` at site `0` and one of
+strength `g₂` at site `r` of a ring of `N` sites with mass `m ≠ 0`, and let `G` be the inverse
+of the coupling (`ringK_mul_ringG`). If the sources are alike (`g₁ g₂ > 0`), the energy they
+share is negative, and it rises as the second source moves from `r` to a farther site `r'`, up
+to half way around the ring. Moving like sources apart costs energy, so the force between them
+pulls them together. -/
+theorem ring_like_sources_attract (hm : m ≠ 0) (g₁ g₂ : ℝ) (hg : 0 < g₁ * g₂) (r r' : ℕ)
+    (hr : r < r') (hr' : 2 * r' ≤ N) :
+    interaction (ringG N m) 0 (r : ZMod N) g₁ g₂ < 0 ∧
+      interaction (ringG N m) 0 (r : ZMod N) g₁ g₂
+        < interaction (ringG N m) 0 (r' : ZMod N) g₁ g₂ := by
+  have hG := ringK_mul_ringG N m hm
+  have hI : ∀ s : ZMod N, interaction (ringG N m) 0 s g₁ g₂ = -(g₁ * g₂ * ringG N m 0 s) := by
+    intro s
+    unfold interaction
+    rw [two_source_energy (ringK N m) (ringG N m) (ringK_symm N m) hG]
+    ring
+  rw [hI, hI]
+  have hpos := ringG_pos N m hm 0 (r : ZMod N)
+  have hfall := ringG_falls N m hm r r' hr hr'
+  constructor
+  · nlinarith
+  · nlinarith
+
+end RingGreen
+
+/-! ## Exclusion needs its own rule -/
+
+/-- **The rule `c c† + c† c = 1` alone does not exclude.** The matrix `c = σₓ/√2` is its own
+adjoint and obeys `c c† + c† c = 1`, yet `c† c† = 1/2` is not zero. So `exclusion` needs its
+hypothesis that two creation operators anticommute. -/
+theorem anticommutator_alone_allows_double :
+    ∃ c : Matrix (Fin 2) (Fin 2) ℂ, c.conjTranspose = c ∧
+      c * c.conjTranspose + c.conjTranspose * c = 1 ∧ c.conjTranspose * c.conjTranspose ≠ 0 := by
+  set a : ℂ := (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) with ha_def
+  have ha : a * a = 1 / 2 := by
+    rw [ha_def, ← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt (by norm_num)]
+    norm_num
+  have hs : star a = a := Complex.conj_ofReal _
+  have hc : (!![0, a; a, 0] : Matrix (Fin 2) (Fin 2) ℂ).conjTranspose = !![0, a; a, 0] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose_apply, hs]
+  refine ⟨!![0, a; a, 0], hc, ?_, ?_⟩
+  · rw [hc, Matrix.mul_fin_two, Matrix.one_fin_two]
+    simp only [mul_zero, zero_mul, add_zero, zero_add, ha]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num
+  · rw [hc, Matrix.mul_fin_two]
+    intro h
+    have h00 := congrFun (congrFun h 0) 0
+    simp [ha] at h00
 
 end FromAxioms.QuantumField

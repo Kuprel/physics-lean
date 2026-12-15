@@ -53,6 +53,12 @@ Part 2 is special relativity.
 * `particle_at_rest_has_spin`: in that representation the particle at rest responds to a
   rotation through the chosen spin.
 * `spin_zero_particle`, `vectorSpin`: the cases of spin zero and spin one.
+* `integral_shell_invariant`, `integrable_shell_invariant`: the measure `d³p / E` on the mass
+  shell is the same in every frame. The proof is the change of variables formula, with the
+  Jacobian `E(Λ p) / E(p)` of `shellFlow_jacobian`.
+* `massiveParticle_total_probability`, `massiveParticle_integrable_iff`: so the total
+  probability `∫ |ψ(p)|² d³p / E` of a wave function is the same in every frame, and it is
+  finite in one frame exactly when it is finite in every frame.
 * `planeMotion_mul`, `planeMotion_fixes_momentum`: without mass, the rotation about the
   direction of travel and the two sideways shifts of `Gauge.lean` leave the momentum of a
   light ray alone. Together they obey the rule for the moves of a flat plane.
@@ -65,8 +71,13 @@ representations on spaces with infinitely many dimensions. It is cited, not prov
 
 Four more limits.
 
-* The wave functions here are plain functions on the mass shell, and the total weight is a
-  plain sum. The physical version uses an integral over the mass shell.
+* The wave functions here are plain functions on the mass shell. The total probability is
+  the integral `∫ |ψ(p)|² d³p / E` (`massiveParticle_total_probability`). The older sum
+  `massiveParticle_total_weight` is kept for compatibility. A sum over the uncountably many
+  points of the shell is zero for every smooth wave packet, so it says something only about
+  wave functions that are nonzero at countably many momenta.
+* The representation `U` is built and shown to exist. That it is the only representation
+  with these properties is not shown.
 * The representation of the rotations is an honest one, which covers whole-number spin. For
   half-number spin the same recipe is run with the group of 2×2 complex matrices of
   determinant one in place of the changes of frame. Part 1 covers that case as it stands,
@@ -76,9 +87,10 @@ Four more limits.
   rotation when the change of frame has determinant one is shown for the little group
   (`little_group_proper_iff`) but not for the Wigner rotation itself, because the
   determinant of the standard boost was not computed.
-* Without mass, only the listed changes of frame are shown to leave the light ray alone.
-  That there are no others, apart from mirror images, is not proved here. No particle
-  without mass is built.
+* Without mass, this file shows only that the listed changes of frame leave the light ray
+  alone. That there are no others, apart from mirror images, is proved in `Helicity.lean`
+  (`Helicity.light_ray_little_group`), which imports this file. The particle without mass
+  is built there too (`Helicity.masslessParticle`).
 -/
 
 namespace FromAxioms.Wigner
@@ -242,7 +254,10 @@ theorem induced_summable_iff (hD : ∀ h v, ‖D h v‖ = ‖v‖) (g : G) (ψ :
 squared sizes of a wave function over all points is the same before and after. This stands
 for the statement that the action is unitary. The physical version replaces the sum by an
 integral over the mass shell. When the sum does not converge, Lean reads both sides as zero,
-so `induced_summable_iff` is the companion statement. -/
+so `induced_summable_iff` is the companion statement. On the mass shell, which has
+uncountably many points, the sum is zero for every wave function that is nonzero at
+uncountably many points, so there `massiveParticle_total_probability` is the statement to
+use. -/
 theorem induced_total_weight (hD : ∀ h v, ‖D h v‖ = ‖v‖) (g : G) (ψ : X → V) :
     ∑' x, ‖induced k L hL D g ψ x‖ ^ 2 = ∑' x, ‖ψ x‖ ^ 2 := by
   have h : ∀ x,
@@ -905,11 +920,14 @@ theorem wignerRotation_mul (hm : 0 < m) (Λ₁ Λ₂ : timeKeeping) (p : Shell m
   rw [wignerElement_mul, map_mul]
 
 /-- **A mass and a spin give a particle.** Let `m > 0` be a mass and let `ρ` be a
-representation of the rotations and reflections of space on a space `W` of spin states. Then
-the time-keeping changes of frame act on the wave functions over the mass shell, the action
-respects the group law, and it does what the textbook formula says. A state with the sharp
-momentum `p` goes to a state with the sharp momentum `Λ p`, and its spin is turned by the
-Wigner rotation. -/
+representation of the rotations and reflections of space, the group `O(3)`, on a space `W` of
+spin states. Then the time-keeping changes of frame act on the wave functions over the mass
+shell, the action respects the group law, and it does what the textbook formula says. A
+state with the sharp momentum `p` goes to a state with the sharp momentum `Λ p`, and its spin
+is turned by the Wigner rotation.
+
+The theorem gives such an action. It does not say that the action is the only one. The
+group is that of the time-keeping changes of frame, mirror images of space included. -/
 theorem particle_from_mass_and_spin (hm : 0 < m) {W : Type*} [AddCommGroup W] [Module ℂ W]
     (ρ : Matrix.orthogonalGroup (Fin 3) ℝ →* Module.End ℂ W) :
     ∃ U : timeKeeping →* Module.End ℂ (Shell m → W),
@@ -969,8 +987,13 @@ theorem vectorSpin_apply (R : Matrix.orthogonalGroup (Fin 3) ℝ) (w : Fin 3 →
     vectorSpin R w = (R : Matrix (Fin 3) (Fin 3) ℝ).map (algebraMap ℝ ℂ) *ᵥ w :=
   rfl
 
-/-- If the spin states keep their length when the particle at rest is turned, the total
-weight of a wave function over the mass shell is the same in every frame. -/
+/-- If the spin states keep their length when the particle at rest is turned, the sum of
+`‖ψ(p)‖²` over the points of the mass shell is the same in every frame.
+
+Kept for compatibility. The sum runs over the uncountably many points of the shell with
+equal weight, so for every smooth wave packet both sides are zero. It says something only
+about wave functions that are nonzero at countably many momenta. The physical statement,
+with the integral `∫ ‖ψ(p)‖² d³p / E`, is `massiveParticle_total_probability`. -/
 theorem massiveParticle_total_weight (hm : 0 < m) {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] (D : MulAction.stabilizer timeKeeping (rest hm) →* Module.End ℂ V)
     (hD : ∀ h v, ‖D h v‖ = ‖v‖) (Λ : timeKeeping) (ψ : Shell m → V) :
@@ -978,6 +1001,296 @@ theorem massiveParticle_total_weight (hm : 0 < m) {V : Type*} [NormedAddCommGrou
   induced_total_weight (rest hm) (boostFrame hm) (boostFrame_rest hm) D hD Λ ψ
 
 end Particle
+
+/-! ## The integral over the mass shell -/
+
+section Measure
+
+open MeasureTheory
+
+
+variable {m : ℝ}
+
+/-- The energy `√(m² + |v|²)` of a particle of mass `m` with momentum `v`. -/
+def energyOf (m : ℝ) (v : Fin 3 → ℝ) : ℝ :=
+  Real.sqrt (m ^ 2 + (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2))
+
+theorem energyOf_pos (hm : 0 < m) (v : Fin 3 → ℝ) : 0 < energyOf m v :=
+  Real.sqrt_pos.2 (by positivity)
+
+theorem energyOf_sq (m : ℝ) (v : Fin 3 → ℝ) :
+    energyOf m v ^ 2 = m ^ 2 + (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) :=
+  Real.sq_sqrt (by positivity)
+
+/-- The three components of the momentum, without the energy. -/
+def spatial (p : Fin 4 → ℝ) : Fin 3 → ℝ := ![p 1, p 2, p 3]
+
+/-- The point of the mass shell with momentum `v`. -/
+def shellPoint (hm : 0 < m) (v : Fin 3 → ℝ) : Shell m where
+  momentum := ![energyOf m v, v 0, v 1, v 2]
+  on_shell := by
+    simp only [interval, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    rw [energyOf_sq]
+    ring
+  energy_pos := by simpa using energyOf_pos hm v
+
+theorem spatial_shellPoint (hm : 0 < m) (v : Fin 3 → ℝ) :
+    spatial (shellPoint hm v).momentum = v := by
+  funext i
+  fin_cases i <;> rfl
+
+/-- On the upper shell the energy is fixed by the momentum. -/
+theorem Shell.energy_eq (p : Shell m) : p.momentum 0 = energyOf m (spatial p.momentum) := by
+  have h := p.on_shell
+  have h0 := p.energy_pos
+  unfold interval at h
+  unfold energyOf spatial
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+  rw [eq_comm, Real.sqrt_eq_iff_mul_self_eq_of_pos h0]
+  linarith
+
+theorem shellPoint_spatial (hm : 0 < m) (p : Shell m) :
+    shellPoint hm (spatial p.momentum) = p := by
+  apply Shell.ext
+  funext i
+  fin_cases i
+  · exact (Shell.energy_eq p).symm
+  · rfl
+  · rfl
+  · rfl
+
+/-- The mass shell, labeled by the momentum alone. -/
+def shellEquiv (hm : 0 < m) : Shell m ≃ (Fin 3 → ℝ) where
+  toFun p := spatial p.momentum
+  invFun := shellPoint hm
+  left_inv := shellPoint_spatial hm
+  right_inv := spatial_shellPoint hm
+
+/-- A change of frame, seen on the momentum alone. -/
+def shellFlow (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  spatial (Λ • shellPoint hm v).momentum
+
+theorem shellPoint_shellFlow (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
+    shellPoint hm (shellFlow hm Λ v) = Λ • shellPoint hm v :=
+  shellPoint_spatial hm _
+
+theorem shellFlow_injective (hm : 0 < m) (Λ : timeKeeping) :
+    Function.Injective (shellFlow hm Λ) := by
+  intro v w h
+  have h2 := congrArg (shellPoint hm) h
+  rw [shellPoint_shellFlow, shellPoint_shellFlow, smul_left_cancel_iff] at h2
+  rw [← spatial_shellPoint hm v, ← spatial_shellPoint hm w, h2]
+
+theorem shellFlow_surjective (hm : 0 < m) (Λ : timeKeeping) :
+    Function.Surjective (shellFlow hm Λ) := by
+  intro w
+  refine ⟨spatial (Λ⁻¹ • shellPoint hm w).momentum, ?_⟩
+  unfold shellFlow
+  rw [shellPoint_spatial, smul_inv_smul, spatial_shellPoint]
+
+/-- `shellFlow`, written out. -/
+theorem shellFlow_eq (hm : 0 < m) (Λ : timeKeeping) :
+    shellFlow hm Λ = fun v i => toMatrix Λ i.succ 0 * energyOf m v
+      + ∑ k : Fin 3, toMatrix Λ i.succ k.succ * v k := by
+  funext v i
+  fin_cases i <;>
+    simp [shellFlow, spatial, shellPoint, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
+      Fin.sum_univ_three] <;> ring
+
+/-- One component of the momentum, as a linear map. -/
+abbrev proj3 (i : Fin 3) : (Fin 3 → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj i
+
+/-- The energy, as a function of the momentum, has a derivative. -/
+theorem hasFDerivAt_energyOf (hm : 0 < m) (v : Fin 3 → ℝ) :
+    ∃ E' : (Fin 3 → ℝ) →L[ℝ] ℝ, HasFDerivAt (energyOf m) E' v ∧
+      ∀ k, E' (Pi.single k 1) = v k / energyOf m v := by
+  have hs : HasFDerivAt (fun w : Fin 3 → ℝ => m ^ 2 + (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2))
+      ((2 * v 0) • proj3 0 + (2 * v 1) • proj3 1 + (2 * v 2) • proj3 2) v := by
+    have h : ∀ i : Fin 3, HasFDerivAt (fun w : Fin 3 → ℝ => w i ^ 2) ((2 * v i) • proj3 i) v := by
+      intro i
+      have := (hasFDerivAt_apply (𝕜 := ℝ) (F' := fun _ : Fin 3 => ℝ) i v).pow 2
+      simpa [pow_one, mul_comm] using this
+    exact (((h 0).add (h 1)).add (h 2)).const_add _
+  have hne : m ^ 2 + (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) ≠ 0 := by positivity
+  refine ⟨_, hs.sqrt hne, ?_⟩
+  intro k
+  have hE := energyOf_pos hm v
+  unfold energyOf at hE ⊢
+  fin_cases k <;> simp <;> field_simp
+
+/-! ### The Jacobian of a change of frame on the mass shell -/
+
+/-- **The determinant of a matrix plus a column times a row.** For any 4×4 matrix `A` and any
+`u`, the 3×3 matrix `A_{ik} + A_{i0} u_k` (with `i, k` running over space) has determinant
+`adj(A)₀₀ - Σ_k u_k adj(A)_{k0}`. This is expansion along a row, written out. -/
+theorem det_space_block_update (A : Matrix (Fin 4) (Fin 4) ℝ) (u : Fin 3 → ℝ) :
+    (Matrix.of fun i k : Fin 3 => A i.succ k.succ + A i.succ 0 * u k).det
+      = A.adjugate 0 0 - ∑ k : Fin 3, u k * A.adjugate k.succ 0 := by
+  simp only [Matrix.adjugate_fin_succ_eq_det_submatrix, Fin.sum_univ_three, Matrix.det_fin_three,
+    Matrix.of_apply, Matrix.submatrix_apply]
+  simp [Fin.succAbove, Fin.lt_def]
+  ring
+
+/-- The adjugate of a change of frame is its determinant times its inverse. -/
+theorem IsFrame.adjugate_eq {A : Matrix (Fin 4) (Fin 4) ℝ} (h : IsFrame A) :
+    A.adjugate = A.det • frameInv A := by
+  calc A.adjugate = A.adjugate * (A * frameInv A) := by rw [h.mul_inv, Matrix.mul_one]
+    _ = (A.adjugate * A) * frameInv A := by rw [Matrix.mul_assoc]
+    _ = A.det • frameInv A := by rw [Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul]
+
+/-- The first column of the inverse of a matrix, below the top entry. -/
+theorem frameInv_succ_zero (A : Matrix (Fin 4) (Fin 4) ℝ) (k : Fin 3) :
+    frameInv A k.succ 0 = -A 0 k.succ := by
+  fin_cases k <;>
+    simp [frameInv, Matrix.mul_apply, Fin.sum_univ_four, Gauge.metric, Matrix.vecMul,
+      dotProduct]
+
+/-- A change of frame has determinant `1` or `-1`. -/
+theorem IsFrame.abs_det {A : Matrix (Fin 4) (Fin 4) ℝ} (h : IsFrame A) : |A.det| = 1 := by
+  have h1 := congrArg Matrix.det h.eq
+  have hη : (Gauge.metric).det = -1 := by
+    rw [metric_eq_diagonal, Matrix.det_diagonal]
+    simp [Fin.prod_univ_four]
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hη] at h1
+  have h2 : A.det * A.det = 1 := by linarith
+  have h3 : |A.det| * |A.det| = 1 := by rw [← abs_mul, h2, abs_one]
+  nlinarith [abs_nonneg A.det]
+
+/-- The energy after a change of frame, written out. -/
+theorem energyOf_shellFlow (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
+    energyOf m (shellFlow hm Λ v) = toMatrix Λ 0 0 * energyOf m v
+      + ∑ k : Fin 3, toMatrix Λ 0 k.succ * v k := by
+  have h : energyOf m (shellFlow hm Λ v) = (Λ • shellPoint hm v).momentum 0 :=
+    (Shell.energy_eq _).symm
+  rw [h]
+  simp [shellPoint, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Fin.sum_univ_three]
+  ring
+
+/-- **The Jacobian of a change of frame on the mass shell.** Label the shell by the momentum
+`v`. The change of frame `Λ` moves `v` to `shellFlow Λ v`. This map has a derivative, and the
+size of its Jacobian determinant is the ratio of the energies after and before. -/
+theorem shellFlow_jacobian (hm : 0 < m) (Λ : timeKeeping) (v : Fin 3 → ℝ) :
+    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (shellFlow hm Λ) L v ∧
+      |L.det| = energyOf m (shellFlow hm Λ v) / energyOf m v := by
+  obtain ⟨E', hE, hE'⟩ := hasFDerivAt_energyOf hm v
+  set A := toMatrix Λ
+  let L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
+    ContinuousLinearMap.pi fun i => A i.succ 0 • E' + ∑ k : Fin 3, A i.succ k.succ • proj3 k
+  have hL : HasFDerivAt (shellFlow hm Λ) L v := by
+    rw [shellFlow_eq]
+    refine hasFDerivAt_pi.2 fun i => ?_
+    refine (hE.const_mul (A i.succ 0)).add (HasFDerivAt.fun_sum fun k _ => ?_)
+    exact (hasFDerivAt_apply (𝕜 := ℝ) (F' := fun _ : Fin 3 => ℝ) k v).const_mul _
+  refine ⟨L, hL, ?_⟩
+  have hmat : LinearMap.toMatrix' (L : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ))
+      = Matrix.of fun i k : Fin 3 => A i.succ k.succ + A i.succ 0 * (v k / energyOf m v) := by
+    ext i k
+    simp [L, LinearMap.toMatrix'_apply, hE', Pi.single_apply]
+    ring
+  have hdet : L.det = A.det * (energyOf m (shellFlow hm Λ v) / energyOf m v) := by
+    have hpos := energyOf_pos hm v
+    rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', hmat, det_space_block_update,
+      (isFrame_toMatrix Λ).adjugate_eq, energyOf_shellFlow]
+    simp only [Matrix.smul_apply, smul_eq_mul, frameInv_zero_zero, frameInv_succ_zero]
+    rw [Fin.sum_univ_three, Fin.sum_univ_three]
+    field_simp
+    ring
+  rw [hdet, abs_mul, (isFrame_toMatrix Λ).abs_det, one_mul, abs_of_pos]
+  exact div_pos (energyOf_pos hm _) (energyOf_pos hm v)
+
+/-! ### The measure `d³p / E` is the same in every frame -/
+
+/-- **The measure `d³p / E` is unchanged by a change of frame.** Label the mass shell by the
+momentum `v` and weigh each momentum by one over its energy. For every function `g` on the
+mass shell, integrating `g` after a time-keeping change of frame `Λ` gives the same result as
+integrating `g` itself. This is the standard fact that `d³p / E` is Lorentz invariant
+(Weinberg, The Quantum Theory of Fields, Volume I, section 2.5). The proof is the change of
+variables formula, with the Jacobian of `shellFlow_jacobian`. When the integral does not
+converge, Lean reads both sides as zero, so `integrable_shell_invariant` is the companion. -/
+theorem integral_shell_invariant (hm : 0 < m) (Λ : timeKeeping) {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (g : Shell m → F) :
+    ∫ v, (energyOf m v)⁻¹ • g (Λ • shellPoint hm v)
+      = ∫ v, (energyOf m v)⁻¹ • g (shellPoint hm v) := by
+  choose L hL hdet using shellFlow_jacobian hm Λ
+  have h := integral_image_eq_integral_abs_det_fderiv_smul volume MeasurableSet.univ
+    (fun v _ => (hL v).hasFDerivWithinAt) (shellFlow_injective hm Λ).injOn
+    (fun w => (energyOf m w)⁻¹ • g (shellPoint hm w))
+  rw [Set.image_univ, (shellFlow_surjective hm Λ).range_eq, Measure.restrict_univ] at h
+  rw [h]
+  congr 1
+  funext v
+  rw [hdet, shellPoint_shellFlow, smul_smul]
+  congr 1
+  have h1 := energyOf_pos hm (shellFlow hm Λ v)
+  have h2 := energyOf_pos hm v
+  field_simp
+
+/-- **Integrability is unchanged as well.** A function on the mass shell can be integrated
+against `d³p / E` after a change of frame exactly when it can be before. -/
+theorem integrable_shell_invariant (hm : 0 < m) (Λ : timeKeeping) {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (g : Shell m → F) :
+    Integrable (fun v => (energyOf m v)⁻¹ • g (Λ • shellPoint hm v))
+      ↔ Integrable (fun v => (energyOf m v)⁻¹ • g (shellPoint hm v)) := by
+  choose L hL hdet using shellFlow_jacobian hm Λ
+  have h := integrableOn_image_iff_integrableOn_abs_det_fderiv_smul volume MeasurableSet.univ
+    (fun v _ => (hL v).hasFDerivWithinAt) (shellFlow_injective hm Λ).injOn
+    (fun w => (energyOf m w)⁻¹ • g (shellPoint hm w))
+  rw [Set.image_univ, (shellFlow_surjective hm Λ).range_eq, integrableOn_univ,
+    integrableOn_univ] at h
+  rw [h]
+  have e : (fun v => |(L v).det| • (energyOf m (shellFlow hm Λ v))⁻¹
+      • g (shellPoint hm (shellFlow hm Λ v)))
+      = fun v => (energyOf m v)⁻¹ • g (Λ • shellPoint hm v) := by
+    funext v
+    rw [hdet, shellPoint_shellFlow, smul_smul]
+    congr 1
+    have h1 := energyOf_pos hm (shellFlow hm Λ v)
+    have h2 := energyOf_pos hm v
+    field_simp
+  rw [e]
+
+end Measure
+
+section Probability
+
+open MeasureTheory
+
+variable {m : ℝ}
+
+/-- The size of the moved wave function at a point is the size of the old one at the point
+the change of frame came from. -/
+theorem norm_massiveParticle (hm : 0 < m) {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℂ V] (D : MulAction.stabilizer timeKeeping (rest hm) →* Module.End ℂ V)
+    (hD : ∀ h v, ‖D h v‖ = ‖v‖) (Λ : timeKeeping) (ψ : Shell m → V) (p : Shell m) :
+    ‖massiveParticle hm D Λ ψ p‖ = ‖ψ (Λ⁻¹ • p)‖ := by
+  show ‖induced (rest hm) (boostFrame hm) (boostFrame_rest hm) D Λ ψ p‖ = _
+  rw [induced_apply, hD]
+
+/-- **Total probability is kept.** Suppose the spin states keep their length when the particle
+at rest is turned. Then the total probability `∫ |ψ(p)|² d³p / E` of a wave function over the
+mass shell is the same in every frame. This is the integral over the mass shell that physics
+uses, so it covers smooth wave packets. -/
+theorem massiveParticle_total_probability (hm : 0 < m) {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℂ V] (D : MulAction.stabilizer timeKeeping (rest hm) →* Module.End ℂ V)
+    (hD : ∀ h v, ‖D h v‖ = ‖v‖) (Λ : timeKeeping) (ψ : Shell m → V) :
+    ∫ v, (energyOf m v)⁻¹ * ‖massiveParticle hm D Λ ψ (shellPoint hm v)‖ ^ 2
+      = ∫ v, (energyOf m v)⁻¹ * ‖ψ (shellPoint hm v)‖ ^ 2 := by
+  simp_rw [norm_massiveParticle hm D hD]
+  exact integral_shell_invariant hm Λ⁻¹ (fun p => ‖ψ p‖ ^ 2)
+
+/-- **Finite total probability is kept.** A wave function has a finite total probability
+`∫ |ψ(p)|² d³p / E` after a change of frame exactly when it had one before. -/
+theorem massiveParticle_integrable_iff (hm : 0 < m) {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℂ V] (D : MulAction.stabilizer timeKeeping (rest hm) →* Module.End ℂ V)
+    (hD : ∀ h v, ‖D h v‖ = ‖v‖) (Λ : timeKeeping) (ψ : Shell m → V) :
+    Integrable (fun v => (energyOf m v)⁻¹ * ‖massiveParticle hm D Λ ψ (shellPoint hm v)‖ ^ 2)
+      ↔ Integrable (fun v => (energyOf m v)⁻¹ * ‖ψ (shellPoint hm v)‖ ^ 2) := by
+  simp_rw [norm_massiveParticle hm D hD]
+  exact integrable_shell_invariant hm Λ⁻¹ (fun p => ‖ψ p‖ ^ 2)
+
+end Probability
 
 /-! ## Without mass: the moves of a flat plane -/
 

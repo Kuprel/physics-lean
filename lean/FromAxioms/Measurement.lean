@@ -11,6 +11,12 @@ choice Kᵢ = Pᵢ. This implements the Lüders update without further disturban
 inside the selected subspace. The last example shows why the probabilities
 alone cannot impose this choice. Conditioning on an observed outcome leaves
 open why a single outcome is observed.
+
+Everything here is stated inside quantum theory with any finite number `N` of levels: states
+are density matrices, operations are given by operators `Kᵢ` with `∑ Kᵢ† Kᵢ = 1`, and the odds
+of an outcome follow the trace rule `tr(ρ E)`. For `N` levels that framework is the cited
+reconstruction theorem, not something proved from the axioms in this library. Only the qubit
+examples at the end rest on the derived qubit alone.
 -/
 
 namespace FromAxioms.Measurement
@@ -109,6 +115,8 @@ theorem branch_trace (ρ : Matrix N N ℂ) (i : I) :
     (branch P ρ i).trace = (ρ * P i).trace := by
   rw [h.branch_formula, trace_mul_cycle, h.idem, trace_mul_comm]
 
+/-- Reading the record gives label `i` with the trace-rule probability `tr(ρ Pᵢ)`, and
+different labels do not interfere. The trace rule itself is the cited quantum theory. -/
 theorem record_distribution (ρ : Matrix N N ℂ) :
     ptraceA (record P ρ) = diagonal (fun i => (ρ * P i).trace) := by
   ext i j
@@ -125,6 +133,9 @@ theorem record_distribution (ρ : Matrix N N ℂ) :
     Matrix.zero_mul, trace_zero]
 
 omit [DecidableEq I] in
+/-- The Lüders rule. With the choice `Kᵢ = Pᵢ`, the state given label `i` is
+`Pᵢ ρ Pᵢ / tr(ρ Pᵢ)`. The choice is a model of the device, not a consequence of the odds
+(`same_odds_different_states`). -/
 theorem luders_rule (ρ : Matrix N N ℂ) (i : I) :
     conditioned P ρ i = (ρ * P i).trace⁻¹ • (P i * ρ * P i) := by
   rw [conditioned, h.branch_trace, h.branch_formula]

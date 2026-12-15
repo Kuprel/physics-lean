@@ -13,7 +13,9 @@ This file checks the three claims of Step 1 of the page.
 * `classical_bit_reversible`, `classical_bit_cannot_flip_smoothly`: the classical bit,
   whose state space is the segment `[0, 1]`, has only two reversible changes, and no
   continuous family of them leads from "do nothing" to "flip".
-* `ball_can_flip_smoothly`: a ball does allow a smooth flip. Rotations do it.
+* `ball_can_flip_smoothly`, `orthogonal_maps_ball`, `ball_flips_smoothly`: a ball does allow
+  a smooth flip. Rotations do it, and each rotation maps the ball and its surface onto
+  themselves.
 -/
 
 namespace FromAxioms.Reversible
@@ -141,9 +143,10 @@ theorem classical_bit_cannot_flip_smoothly (γ : ℝ → (ℝ ≃ᵃ[ℝ] ℝ))
     norm_num at h'
 
 /-- **Step 1, contrast.** A ball does allow a smooth flip. There is a continuous family of
-rotations of three-dimensional space that starts at "do nothing" and ends at a rotation
-taking the north pole to the south pole. Every rotation maps the ball onto itself and keeps
-the surface, the pure states, on the surface. -/
+`3 × 3` matrices `R t` with `(R t)ᵀ R t = 1`, so each keeps lengths, that starts at "do
+nothing" and at `t = π` takes the north pole to the south pole. That each such matrix maps
+the ball onto itself and the surface, the pure states, onto the surface is
+`orthogonal_maps_ball` below, and `ball_flips_smoothly` joins the two. -/
 theorem ball_can_flip_smoothly :
     ∃ R : ℝ → Matrix (Fin 3) (Fin 3) ℝ,
       (∀ t, (R t)ᵀ * R t = 1) ∧ (∀ i j, Continuous fun t => R t i j) ∧ R 0 = 1 ∧
@@ -161,6 +164,49 @@ theorem ball_can_flip_smoothly :
     fin_cases i <;> fin_cases j <;> simp
   · ext i
     fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+
+/-- A matrix with `Rᵀ R = 1` keeps the dot product of a vector with itself. -/
+theorem orthogonal_keeps_length {n : ℕ} (R : Matrix (Fin n) (Fin n) ℝ) (hR : Rᵀ * R = 1)
+    (v : Fin n → ℝ) : R.mulVec v ⬝ᵥ R.mulVec v = v ⬝ᵥ v :=
+  calc R.mulVec v ⬝ᵥ R.mulVec v = Matrix.vecMul v Rᵀ ⬝ᵥ R.mulVec v := by
+        rw [Matrix.vecMul_transpose]
+    _ = v ⬝ᵥ Rᵀ.mulVec (R.mulVec v) := (Matrix.dotProduct_mulVec _ _ _).symm
+    _ = v ⬝ᵥ v := by rw [Matrix.mulVec_mulVec, hR, Matrix.one_mulVec]
+
+/-- **A rotation keeps the ball and its surface.** A matrix with `Rᵀ R = 1` maps the solid
+unit ball `v ⬝ v ≤ 1` onto itself, and the unit sphere `v ⬝ v = 1`, the pure states, onto
+itself. Onto, because `R Rᵀ = 1` too, so `Rᵀ` undoes `R`. -/
+theorem orthogonal_maps_ball {n : ℕ} (R : Matrix (Fin n) (Fin n) ℝ) (hR : Rᵀ * R = 1) :
+    R.mulVec '' {v | v ⬝ᵥ v ≤ 1} = {v | v ⬝ᵥ v ≤ 1} ∧
+      R.mulVec '' {v | v ⬝ᵥ v = 1} = {v | v ⬝ᵥ v = 1} := by
+  have hR' : R * Rᵀ = 1 := mul_eq_one_comm.mp hR
+  have hRt : (Rᵀ)ᵀ * Rᵀ = 1 := by rw [Matrix.transpose_transpose]; exact hR'
+  have back (w : Fin n → ℝ) : R.mulVec (Rᵀ.mulVec w) = w := by
+    rw [Matrix.mulVec_mulVec, hR', Matrix.one_mulVec]
+  constructor <;> ext w <;> constructor
+  · rintro ⟨v, hv, rfl⟩
+    simpa only [Set.mem_ofPred_eq, orthogonal_keeps_length R hR] using hv
+  · intro hw
+    refine ⟨Rᵀ.mulVec w, ?_, back w⟩
+    simpa only [Set.mem_ofPred_eq, orthogonal_keeps_length Rᵀ hRt] using hw
+  · rintro ⟨v, hv, rfl⟩
+    simpa only [Set.mem_ofPred_eq, orthogonal_keeps_length R hR] using hv
+  · intro hw
+    refine ⟨Rᵀ.mulVec w, ?_, back w⟩
+    simpa only [Set.mem_ofPred_eq, orthogonal_keeps_length Rᵀ hRt] using hw
+
+/-- **Step 1, contrast, in full.** There is a continuous family of `3 × 3` matrices, starting
+at "do nothing", each of which maps the solid unit ball onto itself and its surface onto
+itself, and which at `t = π` takes the north pole to the south pole. -/
+theorem ball_flips_smoothly :
+    ∃ R : ℝ → Matrix (Fin 3) (Fin 3) ℝ,
+      (∀ t, (R t).mulVec '' {v | v ⬝ᵥ v ≤ 1} = {v | v ⬝ᵥ v ≤ 1}) ∧
+      (∀ t, (R t).mulVec '' {v | v ⬝ᵥ v = 1} = {v | v ⬝ᵥ v = 1}) ∧
+      (∀ i j, Continuous fun t => R t i j) ∧ R 0 = 1 ∧
+        (R Real.pi).mulVec ![0, 0, 1] = ![0, 0, -1] := by
+  obtain ⟨R, hR, hc, h0, hπ⟩ := ball_can_flip_smoothly
+  exact ⟨R, fun t => (orthogonal_maps_ball (R t) (hR t)).1,
+    fun t => (orthogonal_maps_ball (R t) (hR t)).2, hc, h0, hπ⟩
 
 /-- Scaling `[0, 1]` about its midpoint. Scale `1` does nothing, and scale `-1` flips. -/
 noncomputable def segmentScale (a : ℝ) (ha : a ≠ 0) : ℝ ≃ᵃ[ℝ] ℝ :=

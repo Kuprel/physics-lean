@@ -11,14 +11,19 @@ geometric half, from one fact about curved spacetime that is taken as given.
 * **Geodesic deviation.** Follow a thin bundle of light rays along one of them, with `s`
   measuring how far along. Let `J s` be the matrix that turns the sideways separations at the
   start into the sideways separations at `s`. Then `J'' = -K J`, where `K s` is the tidal
-  matrix at `s`. The trace of `K` is the curvature along the ray, `R(k, k)`. This is the
-  structure `Deviation` below. Lean's library has no geodesics on a curved spacetime, so this
-  law is an assumption here and not a theorem.
+  matrix at `s`, the curvature `R(e_a, k, e_b, k)` on two unit vectors `e` across the ray.
+  This is the structure `Deviation` below. Lean's library has no geodesics on a curved
+  spacetime, so this law is an assumption here and not a theorem. That the trace of `K` is
+  the curvature along the ray, `R(k, k)`, is proved for every light ray
+  (`screen_trace_eq_ricci`).
 * **The temperature of a horizon.** A horizon with surface gravity `κ` has the temperature
   `ħ κ / (2 π)`. Units are chosen so that `c = 1` and Boltzmann's constant is `1`.
 * **Entropy is a multiple of area.** A patch of horizon of area `A` hides the entropy `η A`.
   Jacobson's argument uses this local entropy law and reversible heat flow.
   An upper bound on the number of readable states does not give that equality.
+* **The heat is weighted by the boost.** The heat that crosses the horizon is the flow of
+  energy `T(k, k)` along each ray weighted by `κ s`, the boost that keeps the local horizon
+  (`heat`). This choice is Jacobson's, and the derivation of Einstein's equation needs it.
 
 ## What is proved
 
@@ -36,6 +41,14 @@ geometric half, from one fact about curved spacetime that is taken as given.
   With `η = 1 / (4 ħ G)` that is `8 π G T(k, k) = R(k, k)`.
 * `jacobson_geometric_half`: if this holds for every light ray at one point, then
   `R + f g = 8 π G T` there, for one number `f`. This joins the file to `Horizon.lean`.
+  It takes the trace of the tidal matrix as a hypothesis, `htidal`.
+* `screen_trace_eq_ricci`: for every light ray with a screen, the trace of the tidal matrix
+  `R(e_a, k, e_b, k)` is `R(k, k)`, for any curvature tensor that changes sign when either
+  pair of slots is swapped. `exists_screenFrame`: every light ray `k ≠ 0` has a screen.
+* `jacobson_geometric_half_of_riemann`: `jacobson_geometric_half` with `htidal` derived from
+  `screen_trace_eq_ricci`. `jacobson_riemann_assumptions_can_hold` shows that its
+  assumptions can all be met. `GravityLinks.jacobson_from_screen` makes the same join
+  through `LightSheets.screen_trace`.
   `clausius_on_every_light_ray_gives_einstein` is the same step stated for the expansions
   alone, and `einstein_gives_clausius` is its converse in the simplest model.
 * `true_area_limit`: the true area `det J` of the bundle changes by the same amount.
@@ -424,7 +437,12 @@ area: the integral of the expansion. -/
 noncomputable def areaChange (θ : ℝ → ℝ) (ε : ℝ) : ℝ := ∫ s in (-ε)..0, θ s
 
 /-- The heat that crosses the horizon over the same stretch, for each unit of area. `κ` is
-the surface gravity and `Tk s` is the flow of energy along the ray at `s`. -/
+the surface gravity and `Tk s` is the flow of energy `T(k, k)` along the ray at `s`.
+
+The flow is weighted by `-κ s`: this is the approximate boost Killing vector of the local
+horizon, which vanishes at the point `s = 0`. So the heat is `-κ ∫ s T(k, k) ds`, the energy
+measured by the boost that keeps the horizon. The weighting is Jacobson's choice and an input
+of the argument; the derivation of Einstein's equation needs this choice. -/
 noncomputable def heat (κ : ℝ) (Tk : ℝ → ℝ) (ε : ℝ) : ℝ := -κ * ∫ s in (-ε)..0, s * Tk s
 
 /-- The limit behind both estimates. If `g` is continuous near `0`, then the integral of
@@ -679,7 +697,10 @@ thin bundle of rays along `k`, and suppose:
   `4 ħ G`.
 
 Then `R + f g = 8 π G T` at that point, for one number `f`. This is Einstein's equation up
-to that number. -/
+to that number.
+
+The third hypothesis, `htidal`, is derived in `jacobson_geometric_half_of_riemann` from the
+form of the tidal matrix, `K = R(e_a, k, e_b, k)` in a screen of the ray. -/
 theorem jacobson_geometric_half
     (Ric T : Matrix (Fin 4) (Fin 4) ℝ) (hR : Ric.IsSymm) (hT : T.IsSymm)
     (hbar G κ : ℝ) (hh : hbar ≠ 0) (hG : G ≠ 0) (hκ : κ ≠ 0)
@@ -865,5 +886,309 @@ theorem true_area_limit (J J' K : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     unfold areaChange
     rw [hftc]
   exact key.congr' heq
+
+/-! ## The trace of the tidal matrix is the curvature along the ray, for every light ray -/
+
+/-- The product `x · y` of two spacetime vectors, with the metric `eta`. -/
+def mdot (x y : Fin 4 → ℝ) : ℝ := x ⬝ᵥ (eta *ᵥ y)
+
+/-- **A screen for a light ray.** For the light ray `k`, a second light ray `l` with
+`k · l = -1`, and two unit vectors `e 0`, `e 1` across both rays and across each other. The
+two vectors `e` span the sideways directions in which a thin bundle along `k` spreads. -/
+structure ScreenFrame (k l : Fin 4 → ℝ) (e : Fin 2 → Fin 4 → ℝ) : Prop where
+  kk : mdot k k = 0
+  ll : mdot l l = 0
+  kl : mdot k l = -1
+  ke : ∀ a, mdot k (e a) = 0
+  le : ∀ a, mdot l (e a) = 0
+  ee : ∀ a b, mdot (e a) (e b) = if a = b then 1 else 0
+
+/-- The curvature seen along `k`: `R(·, k, ·, k)`, for a tensor `Rm` with four slots. -/
+def tidalForm (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (k : Fin 4 → ℝ) (μ ρ : Fin 4) : ℝ :=
+  ∑ ν, ∑ σ, Rm μ ν ρ σ * k ν * k σ
+
+/-- **The tidal matrix of a screen**, `K_ab = R(e_a, k, e_b, k)`. This is the matrix that
+geodesic deviation puts in `J'' = -K J` when the separations are measured along the
+screen. -/
+def screenTidal (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (k : Fin 4 → ℝ)
+    (e : Fin 2 → Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  Matrix.of fun a b => ∑ μ, ∑ ρ, e a μ * e b ρ * tidalForm Rm k μ ρ
+
+/-- **The Ricci tensor** of a tensor `Rm` with four slots: the trace over the first and the
+third slot, `R_{νσ} = Σ η^{μρ} R_{μνρσ}`. The metric is its own inverse. -/
+def ricciOf (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of fun ν σ => ∑ μ, ∑ ρ, eta μ ρ * Rm μ ν ρ σ
+
+/-- The metric squares to one. -/
+theorem eta_mul_eta : eta * eta = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [eta, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- **The metric from a screen.** If `k, l, e 0, e 1` form a screen, the metric is
+`-(k lᵀ + l kᵀ) + e₀ e₀ᵀ + e₁ e₁ᵀ`. -/
+theorem ScreenFrame.metric_eq {k l : Fin 4 → ℝ} {e : Fin 2 → Fin 4 → ℝ}
+    (h : ScreenFrame k l e) (μ ρ : Fin 4) :
+    eta μ ρ = -(k μ * l ρ + l μ * k ρ) + e 0 μ * e 0 ρ + e 1 μ * e 1 ρ := by
+  let M : Matrix (Fin 4) (Fin 4) ℝ := Matrix.of fun μ i => ![k, l, e 0, e 1] i μ
+  let G : Matrix (Fin 4) (Fin 4) ℝ := !![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1]
+  have hsym : ∀ x y, mdot x y = mdot y x := by
+    intro x y
+    simp [mdot, dotProduct, Matrix.mulVec, Fin.sum_univ_four, eta]
+    ring
+  have hgram : Mᵀ * eta * M = G := by
+    have e00 := h.ee 0 0
+    have e01 := h.ee 0 1
+    have e10 := h.ee 1 0
+    have e11 := h.ee 1 1
+    have k0 := h.ke 0
+    have k1 := h.ke 1
+    have l0 := h.le 0
+    have l1 := h.le 1
+    have hlk : mdot l k = -1 := by rw [hsym]; exact h.kl
+    simp only [if_true, Fin.zero_eq_one_iff, Fin.one_eq_zero_iff] at e00 e01 e10 e11
+    ext i j
+    have hentry : (Mᵀ * eta * M) i j = mdot (![k, l, e 0, e 1] i) (![k, l, e 0, e 1] j) := by
+      simp [M, mdot, Matrix.mul_apply, dotProduct, Matrix.mulVec, Fin.sum_univ_four]
+      ring
+    rw [hentry]
+    fin_cases i <;> fin_cases j <;> simp [G] <;>
+      first
+      | exact h.kk
+      | exact h.kl
+      | exact h.ll
+      | assumption
+      | (rw [hsym]; assumption)
+  have hG : G * G = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [G, Matrix.mul_apply, Fin.sum_univ_four]
+  have hleft : (G * Mᵀ * eta) * M = 1 := by
+    rw [Matrix.mul_assoc G, Matrix.mul_assoc G, hgram, hG]
+  have hright : M * (G * Mᵀ * eta) = 1 := mul_eq_one_comm.mp hleft
+  have hfinal : M * G * Mᵀ = eta := by
+    calc M * G * Mᵀ = M * G * Mᵀ * (eta * eta) := by rw [eta_mul_eta, Matrix.mul_one]
+      _ = (M * (G * Mᵀ * eta)) * eta := by simp only [Matrix.mul_assoc]
+      _ = eta := by rw [hright, Matrix.one_mul]
+  rw [← hfinal]
+  simp [M, G, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- A form with two slots, from the tidal form: `x, z ↦ R(x, k, z, k)`. -/
+def tidalPair (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (k x z : Fin 4 → ℝ) : ℝ :=
+  ∑ μ, ∑ ρ, x μ * z ρ * tidalForm Rm k μ ρ
+
+/-- A tensor that changes sign when its first two slots are swapped gives zero when both are
+filled with the same vector. -/
+theorem contract_first_pair (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h1 : ∀ a b c d, Rm b a c d = -Rm a b c d) (k : Fin 4 → ℝ) (ρ σ : Fin 4) :
+    ∑ μ, ∑ ν, k μ * k ν * Rm μ ν ρ σ = 0 := by
+  have hs : ∑ μ, ∑ ν, k μ * k ν * Rm μ ν ρ σ = ∑ μ, ∑ ν, k ν * k μ * Rm ν μ ρ σ :=
+    Finset.sum_comm
+  have hn : ∑ μ, ∑ ν, k ν * k μ * Rm ν μ ρ σ = -∑ μ, ∑ ν, k μ * k ν * Rm μ ν ρ σ := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun μ _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun ν _ => ?_
+    rw [h1 μ ν]
+    ring
+  linarith
+
+/-- The same for the last two slots. -/
+theorem contract_last_pair (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h2 : ∀ a b c d, Rm a b d c = -Rm a b c d) (k : Fin 4 → ℝ) (μ ν : Fin 4) :
+    ∑ ρ, ∑ σ, k ρ * k σ * Rm μ ν ρ σ = 0 := by
+  have hs : ∑ ρ, ∑ σ, k ρ * k σ * Rm μ ν ρ σ = ∑ ρ, ∑ σ, k σ * k ρ * Rm μ ν σ ρ :=
+    Finset.sum_comm
+  have hn : ∑ ρ, ∑ σ, k σ * k ρ * Rm μ ν σ ρ = -∑ ρ, ∑ σ, k ρ * k σ * Rm μ ν ρ σ := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun ρ _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [h2 μ ν ρ σ]
+    ring
+  linarith
+
+/-- `R(k, k, z, k) = 0`. -/
+theorem tidalPair_left (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h1 : ∀ a b c d, Rm b a c d = -Rm a b c d) (k z : Fin 4 → ℝ) : tidalPair Rm k k z = 0 := by
+  have e : tidalPair Rm k k z = ∑ ρ, ∑ σ, z ρ * k σ * ∑ μ, ∑ ν, k μ * k ν * Rm μ ν ρ σ := by
+    simp only [tidalPair, tidalForm, Fin.sum_univ_four]
+    ring
+  rw [e]
+  simp [contract_first_pair Rm h1]
+
+/-- `R(x, k, k, k) = 0`. -/
+theorem tidalPair_right (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h2 : ∀ a b c d, Rm a b d c = -Rm a b c d) (k x : Fin 4 → ℝ) : tidalPair Rm k x k = 0 := by
+  have e : tidalPair Rm k x k = ∑ μ, ∑ ν, x μ * k ν * ∑ ρ, ∑ σ, k ρ * k σ * Rm μ ν ρ σ := by
+    simp only [tidalPair, tidalForm, Fin.sum_univ_four]
+    ring
+  rw [e]
+  simp [contract_last_pair Rm h2]
+
+/-- **The trace of the tidal matrix is the curvature along the ray, for every light ray.**
+Let `Rm` be a tensor with four slots that changes sign when the first two or the last two
+slots are swapped, as the Riemann tensor does. For every light ray `k` with a screen, the
+trace of the tidal matrix `R(e_a, k, e_b, k)` is `R(k, k)`, the Ricci tensor on the ray. This
+is the identity behind `htidal` in `jacobson_geometric_half`. -/
+theorem screen_trace_eq_ricci (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h1 : ∀ a b c d, Rm b a c d = -Rm a b c d) (h2 : ∀ a b c d, Rm a b d c = -Rm a b c d)
+    {k l : Fin 4 → ℝ} {e : Fin 2 → Fin 4 → ℝ} (hf : ScreenFrame k l e) :
+    (screenTidal Rm k e).trace = quad (ricciOf Rm) k := by
+  have hq : quad (ricciOf Rm) k = ∑ μ, ∑ ρ, eta μ ρ * tidalForm Rm k μ ρ := by
+    simp only [quad, ricciOf, tidalForm, dotProduct, Matrix.mulVec, Matrix.of_apply,
+      Fin.sum_univ_four]
+    ring
+  have hsplit : ∑ μ, ∑ ρ, eta μ ρ * tidalForm Rm k μ ρ
+      = -(tidalPair Rm k k l + tidalPair Rm k l k) + tidalPair Rm k (e 0) (e 0)
+        + tidalPair Rm k (e 1) (e 1) := by
+    simp only [hf.metric_eq, tidalPair]
+    simp only [Fin.sum_univ_four]
+    ring
+  rw [hq, hsplit, tidalPair_left Rm h1, tidalPair_right Rm h2]
+  simp [Matrix.trace, screenTidal, tidalPair, Fin.sum_univ_two]
+
+/-- The product of two spacetime vectors, written out. -/
+theorem mdot_eq (x y : Fin 4 → ℝ) :
+    mdot x y = -(x 0 * y 0) + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 := by
+  simp [mdot, dotProduct, Matrix.mulVec, Fin.sum_univ_four, eta]
+
+/-- **Every light ray has a screen.** For every light ray `k ≠ 0` there are a second light
+ray `l` and two unit vectors `e` that form a screen. So the hypothesis `ScreenFrame` of
+`jacobson_geometric_half_of_riemann` can be met on every light ray. -/
+theorem exists_screenFrame {k : Fin 4 → ℝ} (hk : IsLightRay k) (h0 : k ≠ 0) :
+    ∃ l e, ScreenFrame k l e := by
+  have hk' : k 0 ^ 2 = k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 := by
+    have := hk
+    unfold IsLightRay quad at this
+    simp [dotProduct, Matrix.mulVec, Fin.sum_univ_four, eta] at this
+    linarith
+  have hk0 : k 0 ≠ 0 := by
+    intro h
+    apply h0
+    have h1 : k 1 = 0 := by nlinarith [sq_nonneg (k 1), sq_nonneg (k 2), sq_nonneg (k 3)]
+    have h2 : k 2 = 0 := by nlinarith [sq_nonneg (k 1), sq_nonneg (k 2), sq_nonneg (k 3)]
+    have h3 : k 3 = 0 := by nlinarith [sq_nonneg (k 1), sq_nonneg (k 2), sq_nonneg (k 3)]
+    funext i
+    fin_cases i <;> simp [h, h1, h2, h3]
+  have hk0sq : k 0 ^ 2 ≠ 0 := pow_ne_zero 2 hk0
+  set l : Fin 4 → ℝ := (1 / (2 * k 0 ^ 2)) • ![k 0, -k 1, -k 2, -k 3] with hl
+  have kk : mdot k k = 0 := by rw [mdot_eq]; linarith
+  have ll : mdot l l = 0 := by
+    rw [mdot_eq]
+    simp [hl]
+    field_simp
+    linarith
+  have kl : mdot k l = -1 := by
+    rw [mdot_eq]
+    simp [hl]
+    field_simp
+    linarith
+  by_cases hρ : k 1 ^ 2 + k 2 ^ 2 = 0
+  · have h1 : k 1 = 0 := by nlinarith [sq_nonneg (k 1), sq_nonneg (k 2)]
+    have h2 : k 2 = 0 := by nlinarith [sq_nonneg (k 1), sq_nonneg (k 2)]
+    refine ⟨l, ![![0, 1, 0, 0], ![0, 0, 1, 0]], ⟨kk, ll, kl, ?_, ?_, ?_⟩⟩
+    · intro a
+      fin_cases a <;> simp [mdot_eq, h1, h2]
+    · intro a
+      fin_cases a <;> simp [mdot_eq, hl, h1, h2]
+    · intro a b
+      fin_cases a <;> fin_cases b <;> simp [mdot_eq]
+  · have hρpos : 0 < k 1 ^ 2 + k 2 ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm hρ)
+    set ρ := Real.sqrt (k 1 ^ 2 + k 2 ^ 2) with hρdef
+    set r := Real.sqrt (k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2) with hrdef
+    have hρ0 : 0 < ρ := Real.sqrt_pos.2 hρpos
+    have hr0 : 0 < r := Real.sqrt_pos.2 (by positivity)
+    have hρ2 : ρ ^ 2 = k 1 ^ 2 + k 2 ^ 2 := Real.sq_sqrt hρpos.le
+    have hr2 : r ^ 2 = k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2 := Real.sq_sqrt (by positivity)
+    refine ⟨l, ![![0, -k 2 / ρ, k 1 / ρ, 0],
+      ![0, k 1 * k 3 / (ρ * r), k 2 * k 3 / (ρ * r), -ρ / r]], ⟨kk, ll, kl, ?_, ?_, ?_⟩⟩
+    · intro a
+      fin_cases a <;> simp [mdot_eq] <;> field_simp <;>
+        first | ring1 | linear_combination k 3 * hρ2 | linear_combination -(k 3) * hρ2
+    · intro a
+      fin_cases a <;> simp [mdot_eq, hl] <;> field_simp <;>
+        first | ring1 | linear_combination k 3 * hρ2
+    · intro a b
+      fin_cases a <;> fin_cases b <;> simp [mdot_eq] <;> field_simp <;> ring_nf <;>
+        nlinarith [hρ2, hr2]
+
+/-- **The geometric half of Jacobson's argument, with the tidal trace derived.** The same as
+`jacobson_geometric_half`, with one change. The hypothesis `htidal`, that the trace of the
+tidal matrix is `R(k, k)`, is replaced by what geodesic deviation says the tidal matrix is:
+at the point, `K = R(e_a, k, e_b, k)` in a screen of the ray, for a curvature tensor `Rm`
+that changes sign when either pair of slots is swapped and whose Ricci tensor is `Ric`.
+`screen_trace_eq_ricci` then gives the trace on every light ray. The bundles are needed only
+for light rays `k ≠ 0`. `GravityLinks.jacobson_from_screen` makes the same join through
+`LightSheets.screen_trace`; this proof is self-contained and asks only that `Rm` change sign
+when either pair of slots is swapped. -/
+theorem jacobson_geometric_half_of_riemann
+    (Ric T : Matrix (Fin 4) (Fin 4) ℝ) (hR : Ric.IsSymm) (hT : T.IsSymm)
+    (hbar G κ : ℝ) (hh : hbar ≠ 0) (hG : G ≠ 0) (hκ : κ ≠ 0)
+    (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h1 : ∀ a b c d, Rm b a c d = -Rm a b c d) (h2 : ∀ a b c d, Rm a b d c = -Rm a b c d)
+    (hRic : Ric = ricciOf Rm)
+    (J J' K : (Fin 4 → ℝ) → ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Tk : (Fin 4 → ℝ) → ℝ → ℝ)
+    (hdev : ∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ s in 𝓝 (0 : ℝ), Deviation (J k) (J' k) (K k) s)
+    (hdet : ∀ k, IsLightRay k → k ≠ 0 → (J k 0).det ≠ 0)
+    (hpar : ∀ k, IsLightRay k → k ≠ 0 → deformation (J k) (J' k) 0 = 0)
+    (hscreen : ∀ k, IsLightRay k → k ≠ 0 →
+      ∃ l e, ScreenFrame k l e ∧ K k 0 = screenTidal Rm k e)
+    (hflux : ∀ k, IsLightRay k → k ≠ 0 → Tk k 0 = quad T k)
+    (hTc : ∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ s in 𝓝 (0 : ℝ), ContinuousAt (Tk k) s)
+    (hclausius : ∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      heat κ (Tk k) ε = hbar * κ / (2 * Real.pi)
+        * (1 / (4 * hbar * G) * areaChange (expansion (J k) (J' k)) ε)) :
+    ∃ f : ℝ, Ric + f • eta = (8 * Real.pi * G) • T := by
+  refine light_ray_relations_give_einstein Ric T hR hT G fun k hk => ?_
+  by_cases h0 : k = 0
+  · subst h0
+    simp [quad]
+  have htid : (K k 0).trace = quad Ric k := by
+    obtain ⟨l, e, hf, hKe⟩ := hscreen k hk h0
+    rw [hKe, hRic]
+    exact screen_trace_eq_ricci Rm h1 h2 hf
+  have hfoc := focusing (J k) (J' k) (K k) (hdev k hk h0).self_of_nhds (hdet k hk h0)
+    (hpar k hk h0)
+  rw [htid] at hfoc
+  have h := clausius_with_quarter_area (expansion (J k) (J' k)) (Tk k) (quad Ric k) κ hbar G
+    (expansion_eq_zero_of_parallel _ _ (hpar k hk h0)) hfoc
+    (expansion_continuous_near (J k) (J' k) (K k) (hdev k hk h0) (hdet k hk h0))
+    (hTc k hk h0) hκ hh hG (hclausius k hk h0)
+  rw [hflux k hk h0] at h
+  exact h
+
+/-- **The assumptions of `jacobson_geometric_half_of_riemann` can all hold at once.** In flat
+spacetime, with no curvature and no energy, every light ray has a screen
+(`exists_screenFrame`), the model bundles with `ρ = 0` obey geodesic deviation, and the
+Clausius relation holds with no heat and no change of area. -/
+theorem jacobson_riemann_assumptions_can_hold (hbar G κ : ℝ) (hh : hbar ≠ 0) (hG : G ≠ 0) :
+    ∃ (J J' K : (Fin 4 → ℝ) → ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Tk : (Fin 4 → ℝ) → ℝ → ℝ),
+      (∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ s in 𝓝 (0 : ℝ), Deviation (J k) (J' k) (K k) s) ∧
+      (∀ k, IsLightRay k → k ≠ 0 → (J k 0).det ≠ 0) ∧
+      (∀ k, IsLightRay k → k ≠ 0 → deformation (J k) (J' k) 0 = 0) ∧
+      (∀ k, IsLightRay k → k ≠ 0 →
+        ∃ l e, ScreenFrame k l e ∧ K k 0 = screenTidal (fun _ _ _ _ => 0) k e) ∧
+      (∀ k, IsLightRay k → k ≠ 0 → Tk k 0 = quad 0 k) ∧
+      (∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ s in 𝓝 (0 : ℝ), ContinuousAt (Tk k) s) ∧
+      (∀ k, IsLightRay k → k ≠ 0 → ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+        heat κ (Tk k) ε = hbar * κ / (2 * Real.pi)
+          * (1 / (4 * hbar * G) * areaChange (expansion (J k) (J' k)) ε)) := by
+  refine ⟨fun _ => modelJ 0, fun _ => modelJ' 0, fun _ => modelK 0, fun _ _ => 0,
+    fun k _ _ => Eventually.of_forall fun s => model_deviation 0 s, fun k _ _ => model_det 0,
+    fun k _ _ => model_parallel 0, fun k hk h0 => ?_, fun k _ _ => by simp [quad],
+    fun k _ _ => Eventually.of_forall fun s => continuousAt_const,
+    fun k hk _ => Eventually.of_forall fun ε => ?_⟩
+  · obtain ⟨l, e, hf⟩ := exists_screenFrame hk h0
+    refine ⟨l, e, hf, ?_⟩
+    ext a b
+    simp [modelK, screenTidal, tidalForm]
+  · have hfun : expansion (modelJ 0) (modelJ' 0) = fun s => -(quad 0 k) * s := by
+      funext s
+      rw [model_expansion]
+      simp [quad]
+    rw [hfun]
+    have hE : (0 : Matrix (Fin 4) (Fin 4) ℝ) + (0 : ℝ) • eta = (8 * Real.pi * G) • 0 := by
+      simp
+    have := einstein_gives_clausius 0 0 0 hbar G κ hh hG hE k hk ε
+    simpa [quad] using this
 
 end FromAxioms.Raychaudhuri

@@ -12,7 +12,11 @@ local thermodynamic argument for gravity.
 * `suppression_identity`: `(ℓ_P / r) ^ 2 = (E / E_P) ^ 2`, the size of what the one formula
   leaves out.
 * `first_law`, `quarter_is_forced`: the area law for black-hole entropy and Hawking's
-  temperature fit together as thermodynamics, and only with the factor one quarter.
+  temperature fit together as thermodynamics, and only with the factor one quarter. Both are
+  about the four-dimensional Schwarzschild hole.
+* `quarter_is_forced_three`: the same for the nonrotating three-dimensional BTZ hole. Given its
+  mass and temperature, and an entropy proportional to its circumference, the first law holds
+  only when the entropy is the circumference divided by `4 G`.
 * `planck_length_value`, `planck_energy_value`, `lhc_suppression_value`: the numbers quoted
   on the page, checked from the measured constants.
 * `jacobson_constant`: the algebra behind `G = c ^ 3 / (4 ħ η)`.
@@ -143,6 +147,41 @@ theorem quarter_is_forced (G hbar c kB : ℝ) (hG : 0 < G) (hh : 0 < hbar) (hc :
       ring
     rw [hfun]
     exact first_law G hbar c kB hG hh hc hk M hM
+
+/-- **The quarter is forced in three dimensions too.** This is the three-dimensional
+companion of `quarter_is_forced`, for the nonrotating BTZ black hole of anti-de Sitter space
+with radius `L`, in units with `ħ = c = k_B = 1`. Label the hole by its horizon radius `p`.
+Its mass is `p ^ 2 / (8 G L ^ 2)` and its temperature is `κ / (2 π)` with surface gravity
+`κ = p ^ 2 / (L ^ 2 p)`: these are `BTZ.mass L G p 0` and `BTZ.temperature L p 0`, written
+out because this file does not import `BTZ`. Suppose the entropy is `η` times the
+circumference `2 π p` divided by `G`, which in three dimensions is a length. The first law
+`dM = T dS` holds for every size of hole only when `η = 1/4`, which is `BTZ.entropy`. The
+formulas for the mass and the temperature are inputs here. -/
+theorem quarter_is_forced_three (L G η : ℝ) (hL : L ≠ 0) (hG : G ≠ 0) :
+    (∀ p > 0, deriv (fun x => x ^ 2 / (8 * G * L ^ 2)) p =
+        p ^ 2 / (L ^ 2 * p) / (2 * π) * deriv (fun x => η * (2 * π * x / G)) p) ↔
+      η = 1 / 4 := by
+  have hM : ∀ p : ℝ, deriv (fun x => x ^ 2 / (8 * G * L ^ 2)) p = 2 * p / (8 * G * L ^ 2) := by
+    intro p
+    have h := (hasDerivAt_pow 2 p).div_const (8 * G * L ^ 2)
+    rw [h.deriv]
+    norm_num
+  have hS : ∀ p : ℝ, deriv (fun x => η * (2 * π * x / G)) p = η * (2 * π / G) := by
+    intro p
+    have h := (((hasDerivAt_id' p).const_mul (2 * π)).div_const G).const_mul η
+    rw [h.deriv]
+    ring
+  have hπ : (π : ℝ) ≠ 0 := Real.pi_ne_zero
+  constructor
+  · intro H
+    have h1 := H 1 one_pos
+    rw [hM, hS] at h1
+    field_simp at h1
+    linarith
+  · rintro rfl p hp
+    rw [hM, hS]
+    field_simp
+    ring
 
 /-! ### The numbers on the page -/
 

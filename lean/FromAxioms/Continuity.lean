@@ -4,16 +4,25 @@ import FromAxioms.Qubit
 /-!
 # Continuity is enough for the Schrödinger equation
 
-Rule A4 of the page asks that reversible change be continuous. Step 4 of the page reads this
-as steady rotation and arrives at the Schrödinger equation. The file `Qubit.lean` proves that
-step under one extra assumption: the family of changes `U t` has a rate of change at time
-zero. This file removes the extra assumption. Continuity alone gives the rate of change.
+Step 4 of the page reads the change that time brings as a steady rotation and arrives at the
+Schrödinger equation. The file `Qubit.lean` proves that step under the assumption that the
+family of changes `U t` has a rate of change at time zero. This file replaces that assumption
+by a weaker one: `U t` varies continuously with `t`. Continuity then gives the rate of change.
+
+Continuity in time is a regularity assumption of its own. It is not rule A4 of the page. A4
+says that any pure state can be carried to any other along a continuous path of reversible
+changes; it says nothing about how the change brought by a wait of `t` depends on `t`. A family
+that composes like time can fail to be continuous: if `f` is an additive function of `ℝ` that is
+not linear, the turns by the angle `f t` compose like time, but they jump about near `t = 0`
+and have no rate of change. So this
+file takes continuity as a hypothesis, and `continuous_of_continuousAt_zero` shows that
+continuity at time zero is enough: a very short wait changes almost nothing.
 
 ## Setting
 
 * `A` is a complete normed algebra, for example the complex `n × n` matrices.
 * `U t` is the change that time `t` brings. It composes like time: `U (s + t) = U s * U t`.
-* `U` is continuous in `t`.
+* `U` is continuous in `t`. This is assumed, not derived from A1 to A5.
 
 ## Main results
 
@@ -23,6 +32,8 @@ zero. This file removes the extra assumption. Continuity alone gives the rate of
   time obeys the Schrödinger equation `dU/dt = -(i H) U` with a Hermitian `H`.
 * `schrodinger_for_matrices`: the same for a system with `N` levels, stated entry by entry
   with no norm in the statement.
+* `continuous_of_continuousAt_zero`, `schrodinger_from_continuity_at_zero`: continuity at time
+  zero alone is enough.
 * `exponential_family_meets_assumptions`: the family `exp (-(i t H))` is continuous, unitary
   and composes like time, so the assumptions can be met.
 
@@ -128,8 +139,9 @@ one for each time, that composes like time (`U (s + t) = U s * U t`), keeps prob
 `dU/dt = -(i H) U` at every time. That is the Schrödinger equation `i dU/dt = H U`, in units
 where `ħ = 1`.
 
-Compare `Qubit.schrodinger_forced`, which assumes a rate of change at time zero. Here the
-word "continuous" of A4 is all that is used.
+Compare `Qubit.schrodinger_forced`, which assumes a rate of change at time zero. Here only
+continuity in time is assumed. That is a regularity hypothesis of its own: rule A4 of the page
+gives a continuous path between any two pure states, which is a different statement.
 
 The setting is any complete complex normed star algebra with continuous star, for example
 the complex `n × n` matrices. -/
@@ -152,6 +164,31 @@ theorem schrodinger_from_continuity {A : Type*} [NormedRing A] [StarRing A] [Nor
     have h := hG 0
     rwa [hU0, mul_one] at h
   exact Qubit.schrodinger_forced U G hgroup hunit hderiv
+
+/-- **Continuity at time zero is enough.** A family that composes like time is continuous at
+every time as soon as it is continuous at time zero, because `U (t + h) = U t * U h`. -/
+theorem continuous_of_continuousAt_zero {A : Type*} [NormedRing A] (U : ℝ → A)
+    (hgroup : ∀ s t, U (s + t) = U s * U t) (hc : ContinuousAt U 0) :
+    Continuous U := by
+  rw [continuous_iff_continuousAt]
+  intro t
+  have hshift : (fun s => U t * U (s - t)) = U := by
+    funext s
+    rw [← hgroup, add_sub_cancel]
+  have hsub : ContinuousAt (fun s : ℝ => s - t) t := (continuous_sub_right t).continuousAt
+  have hc' : ContinuousAt (fun s => U (s - t)) t :=
+    ContinuousAt.comp_of_eq hc hsub (sub_self t)
+  rw [← hshift]
+  exact continuousAt_const.mul hc'
+
+/-- **The Schrödinger equation from continuity at time zero.** As
+`schrodinger_from_continuity`, with continuity assumed only at time zero. -/
+theorem schrodinger_from_continuity_at_zero {A : Type*} [NormedRing A] [StarRing A]
+    [NormedAlgebra ℂ A] [StarModule ℂ A] [ContinuousStar A] [CompleteSpace A]
+    (U : ℝ → A) (hgroup : ∀ s t, U (s + t) = U s * U t) (hunit : ∀ t, star (U t) * U t = 1)
+    (hc : ContinuousAt U 0) :
+    ∃ H : A, star H = H ∧ ∀ t, HasDerivAt U (-(Complex.I • H) * U t) t :=
+  schrodinger_from_continuity U hgroup hunit (continuous_of_continuousAt_zero U hgroup hc)
 
 /-- **The assumptions can be met.** For a Hermitian `H` the family `U t = exp (-(i t H))`
 composes like time, keeps probabilities, and is continuous. So `schrodinger_from_continuity`
@@ -176,7 +213,8 @@ open scoped Matrix Matrix.Norms.L2Operator
 
 /-- **The Schrödinger equation for `N` levels, from continuity.** Let `U t` be an `N × N`
 complex matrix for each time `t`. Suppose the family composes like time, every `U t` is
-unitary, and every entry of `U t` is a continuous function of `t`. Then there is a Hermitian
+unitary, and every entry of `U t` is a continuous function of `t` (an assumption of its own,
+not rule A4). Then there is a Hermitian
 matrix `H`, the Hamiltonian, such that every entry of `U` has a derivative at every time and
 `dU/dt = -(i H) U`.
 

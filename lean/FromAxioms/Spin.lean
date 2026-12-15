@@ -24,9 +24,11 @@ algebra that the classification rests on.
   massless particle carries a single number, its helicity.
 * `spin_is_half_integer`, `spin_ladder`: for a particle with mass, where all three rotations
   are left over, the top spin value `s` satisfies `2 s = 0, 1, 2, ...`, and stepping down
-  from the top state stops after `2 s + 1` states.
-* `little_group_massive`: the symmetries that leave a particle at rest alone are exactly
-  rotations of space.
+  from the top state gives zero after at most `2 s + 1` states. That the `2 s + 1` states
+  before that are nonzero and linearly independent, so that the ladder has exactly
+  `2 s + 1` rungs, is `Helicity.massive_spin_states`.
+* `little_group_massive`: the symmetries that leave a particle at rest alone do not mix time
+  with space, and act on space by a rotation or a reflection (the group O(3)).
 
 Conventions. Commutators are written out: `a * b - b * a`. Units have `ħ = 1`.
 -/
@@ -286,8 +288,11 @@ open scoped ComplexOrder
 spin states (the matrices are `n × n`), and its left-over symmetries `J`, `A`, `B` obey the
 rules found in `little_group_massless`: `A` and `B` commute, `[J, A] = i B`, `[J, B] = -i A`.
 If the symmetries keep probabilities, so that `B` is Hermitian, then `A = 0` and `B = 0`.
-Only the rotation `J` about the direction of motion acts. Its value is the helicity, and with
-a mirror image that makes two spin states: left and right. -/
+Only the rotation `J` about the direction of motion acts, and its value is the helicity.
+This theorem is about the generators only. That one state carries one helicity, and that a
+mirror pairs helicity `h` with `-h` to give exactly two states, are proved for the group in
+`Helicity.character_eq_helicity`, `Helicity.mirror_flips_helicity` and
+`Helicity.finrank_eq_two`; the two states need the mirror. -/
 theorem translations_act_trivially {n : Type*} [Fintype n] [DecidableEq n] (J A B : Matrix n n ℂ)
     (hB : B.IsHermitian) (hAB : A * B = B * A)
     (hJA : J * A - A * J = Complex.I • B) (hJB : J * B - B * J = -(Complex.I • A)) :
@@ -382,10 +387,12 @@ theorem spin_is_half_integer (Jx Jy Jz : Module.End ℂ V)
           exact htop }
     exact P.exists_nat
 
-/-- A particle of spin `s` has `2 s + 1` spin states. With the same hypotheses, and
-`2 s = n`, stepping down from the top state with the lowering operator `Jx - i Jy` gives
-zero after `n + 1` steps. So the ladder below the top state has at most `n + 1 = 2 s + 1`
-rungs. -/
+/-- The ladder of a particle of spin `s` stops. With the same hypotheses, and `2 s = n`,
+stepping down from the top state with the lowering operator `Jx - i Jy` gives zero after
+`n + 1` steps. So the ladder below the top state has at most `n + 1 = 2 s + 1` rungs. The
+matching lower bound, that the first `2 s + 1` rungs are nonzero and linearly independent,
+is `Helicity.massive_spin_states`; together they give exactly `2 s + 1` states on the
+ladder. -/
 theorem spin_ladder (Jx Jy Jz : Module.End ℂ V)
     (hxy : Jx * Jy - Jy * Jx = Complex.I • Jz) (hyz : Jy * Jz - Jz * Jy = Complex.I • Jx)
     (hzx : Jz * Jx - Jx * Jz = Complex.I • Jy)
@@ -412,7 +419,7 @@ theorem spin_ladder (Jx Jy Jz : Module.End ℂ V)
 
 end Massive
 
-/-! ## A particle at rest: the left-over symmetries are rotations -/
+/-! ## A particle at rest: the left-over symmetries are rotations and reflections -/
 
 /-- What is left over for a particle with mass. Let `Λ` be a symmetry of special relativity
 (it keeps the interval `-t² + x² + y² + z²`), and suppose it leaves a particle at rest alone

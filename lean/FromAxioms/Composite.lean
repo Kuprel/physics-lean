@@ -11,7 +11,8 @@ This file checks three claims of the page.
 
 * Rule A2 (local tomography) holds in quantum theory over the complex numbers.
   The numbers `trace (ρ * (A ⊗ₖ B))`, for Hermitian `A` and `B`, fix the state `ρ` of the pair.
-  See `local_tomography_complex` and `states_fixed_by_local_statistics`.
+  See `local_tomography_complex` and `states_fixed_by_local_statistics`. This is A2 in matrix
+  form. The cone form `StateCount.LocalTables` used by the count of Step 3 is not built here.
 * Rule A2 fails in quantum theory over the real numbers.
   Two different states of a pair of real bits give the same statistics
   for every pair of local measurements. See `local_tomography_real_fails`.
@@ -22,7 +23,9 @@ This file checks three claims of the page.
   positivity and trace. See `ptraceA_posSemidef`, `ptraceB_posSemidef`,
   `ptraceA_trace`, `ptraceB_trace`, `reduced_state` and `reduced_state_alice`.
 
-It also checks that operations on the two sides commute (`spacelike_commute`),
+It also checks that operators acting on separate factors commute (`spacelike_commute`, an
+identity of Kronecker products; that measurements in regions no signal can connect are such
+operators is a statement about fields, not proved here),
 that product states give product statistics (`product_correlations_factorize`),
 that local operations keep product vectors product (`local_unitaries_keep_products`),
 and that an `N` level system has `N ^ 2` real parameters (`hermitian_count`).
@@ -583,8 +586,11 @@ theorem ptraceA_conj (UA : Matrix m m ℂ) (UB : Matrix n n ℂ) (hUA : UA * UA�
 
 /-! ## The two sides commute. Product states. -/
 
-/-- Operations on the two sides commute (page Step 8).
-Alice's measurement and Bob's measurement can be done in either order. -/
+/-- Operators on separate factors commute: `(A ⊗ 1) (1 ⊗ B) = (1 ⊗ B) (A ⊗ 1)`.
+This is an identity of Kronecker products. When Alice's operation acts on her factor only and
+Bob's on his only, the order of the two does not matter. Step 8 of the page uses it for
+far-apart experiments; that such experiments act on separate factors (rule S2 for fields) is
+taken as given there, not proved here. -/
 theorem spacelike_commute (A : Matrix m m ℂ) (B : Matrix n n ℂ) :
     (A ⊗ₖ (1 : Matrix n n ℂ)) * ((1 : Matrix m m ℂ) ⊗ₖ B) =
       ((1 : Matrix m m ℂ) ⊗ₖ B) * (A ⊗ₖ (1 : Matrix n n ℂ)) := by

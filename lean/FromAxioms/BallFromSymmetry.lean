@@ -35,14 +35,17 @@ from these hypotheses.
 * `hS`: every symmetry sends the state space into itself.
 * `htrans`: the symmetries can turn any pure state into any other. This is what A4 says
   about pure states.
-* `hface`: a yes or no measurement is certain to say yes on at most one state. On the page
-  this comes from A5 and A3, as `Ball.lean` explains.
+* `hface`: a yes or no measurement is certain to say yes on at most one state. This is a
+  hypothesis on the shape: the surface of `S` has no flat parts. On the page this comes
+  from A5 and A3, as `Ball.lean` and `BitAxioms.lean` explain.
 
 ## What is not shown
 
 * That the hypotheses follow from the axioms of the page. They are taken as given.
 * The dimension of the ball. The theorem says nothing about it. The example at the end of
-  this file has dimension one.
+  this file has dimension one. `AffineBit.ball_symmetry_hypotheses` gives one in every
+  dimension from two up, with the compact group of all reversible changes of the unit ball,
+  and `AffineBit.ball_is_a_ball_from_symmetry` applies this theorem to it.
 
 ## Main results
 
@@ -61,7 +64,8 @@ from these hypotheses.
   more than one point, the pure states are exactly the surface of the ball.
 * `surface_fails_in_a_single_point`: why that extra condition is there.
 * `segment_satisfies_hypotheses`, `segment_is_a_ball`: an example that meets every
-  hypothesis. So the theorem is not empty.
+  hypothesis. So the theorem is not empty. `AffineBit` adds examples in every dimension
+  from two up.
 -/
 
 namespace FromAxioms.BallFromSymmetry
@@ -386,9 +390,12 @@ Then there are a dot product `B`, a center `c` and a radius `r > 0` such that:
 `B` is symmetric and positive, no symmetry changes `B`, no symmetry moves `c`, and the state
 space is exactly the solid ball of radius `r` around `c`, with distance measured by `B`.
 
-Nothing about the shape is put in by hand. The dot product comes from averaging over the
-group, the center comes from averaging a state over the group, and the ball comes from the
-two hypotheses about pure states and measurements. -/
+One hypothesis is about the shape. `hface`, that no measurement has two best states, says
+the surface of `S` has no flat parts: `S` is strictly convex. On the page it is the joint
+input of A5 and A3, written in their words as `BitAxioms.SureYesIsUnique`. The rest is
+derived. The dot product comes from averaging over the group, the center comes from
+averaging a state over the group, `fixed_state_in_interior` puts the center inside, and the
+roundness comes from `htrans` and `hface` together. -/
 theorem bit_is_a_ball_from_symmetry {G V : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
