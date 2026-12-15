@@ -201,6 +201,7 @@ import FromAxioms.LightModes
 import FromAxioms.CyclicMatch
 import FromAxioms.LightExhaustion
 import FromAxioms.AllParticles
+import FromAxioms.ClassifiedFrames
 import FromAxioms.Schwarzschild
 import FromAxioms.TwoQubitGroup
 import FromAxioms.ManyBitPauli
@@ -395,6 +396,7 @@ Each file follows one step of the page.
 | 7 | `MassiveClassification` | the positive-mass classification for arbitrary eligible representations |
 | 7 | `LightPlane`, `ComplexSchur`, `RadialAverage`, `ShearContinuity`, `PlaneCharacter` | a continuous plane character obtained from the shifts of any irreducible action at a light ray |
 | 7 | `CircleWeight`, `ShearRadius`, `LightModes`, `CyclicMatch`, `LightExhaustion`, `AllParticles` | complete Wigner classification with one unique massive spin, finite helicity or continuous spin label |
+| 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |

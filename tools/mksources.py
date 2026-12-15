@@ -206,6 +206,7 @@ ORDER = [
     ('CyclicMatch', '7 · CyclicMatch', 'FromAxioms/CyclicMatch.lean'),
     ('LightExhaustion', '7 · LightExhaustion', 'FromAxioms/LightExhaustion.lean'),
     ('AllParticles', '7 · AllParticles', 'FromAxioms/AllParticles.lean'),
+    ('ClassifiedFrames', '7 · ClassifiedFrames', 'FromAxioms/ClassifiedFrames.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
     ('SpinStatistics', '8 · SpinStatistics', 'FromAxioms/SpinStatistics.lean'),
     ('Forces', '9 · Forces', 'FromAxioms/Forces.lean'),
