@@ -165,6 +165,9 @@ import FromAxioms.FieldPolynomials
 import FromAxioms.VacuumModes
 import FromAxioms.ScalarField
 import FromAxioms.VacuumNormalization
+import FromAxioms.TimeSmearing
+import FromAxioms.VacuumTest
+import FromAxioms.VacuumBoundary
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -532,6 +535,7 @@ Each file follows one step of the page.
 | 8 | `ExchangeSpace`, `ParticleWords`, `FockLayers`, `FockOccupation` | symmetric and alternating word spaces, vacuum, one-particle sector and complete normalized occupation bases |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
+| 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |

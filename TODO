@@ -40,11 +40,6 @@ given-crossing
 
 CAPTURE ROUTE
 
-vacuum-normalization
-  Extend the regulated massless two-point function and equal-time
-  normalization to the full distributional boundary value on spacetime test
-  functions, including the light cone.
-
 given-horizon-fields
   Construct the positive-frequency splitting of a free scalar field in a
   Rindler wedge. Normalize the modes with the Klein–Gordon product and
