@@ -485,9 +485,23 @@ DONE  Apart.products_of_separate_labs derives all products from separate
   every positive pair of sizes. locked_marginals and locked_without_products
   allow every local distribution separately but forbid the outcome 01.
   Separate preparations (Apart.SeparateLabs) are part of the setting.
-OPEN  given-conditioning. Justify the remaining inputs of Apart.Setup
-  for general systems. These are separating tests, valid conditioning,
-  positive weights, a compact normalized base and a closed joint cone.
+DONE  given-conditioning. TestCones derives positive weights from
+  separating tests with complements. On a pointed cone, a complete
+  description by test inequalities implies separation. The inequalities
+  give closedness and compact normalized bases. With all bounded tests,
+  completeness is equivalent to closedness by Hahn-Banach separation.
+  conditioning_iff derives conditioning from nonnegative joint odds
+  when the right tests characterize the cone.
+  FiniteMixtures.products_iff uses induction on the dimension of the
+  directions bounded by a preparation. It needs no joint closure or
+  separate base compactness assumption. products_of_labs combines
+  separate controls, separating tests with complements, complete right
+  tests and nonnegative odds. products_of_unrestricted replaces right
+  completeness by a closed right cone and all bounded tests.
+  NoisyTests.separation_insufficient gives a counterexample with separate
+  controls, separating tests, compact bases, a closed joint cone and
+  legal odds. The right test list is incomplete. Neither conditioning
+  nor all products follow. A5 only grants all tests on a bit.
 
 given-action
   A reciprocal spin-2 operator is an extra input. See Forces and geometry.

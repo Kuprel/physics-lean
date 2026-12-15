@@ -74,6 +74,9 @@ import FromAxioms.Universal
 import FromAxioms.QuantumCone
 import FromAxioms.Products
 import FromAxioms.Apart
+import FromAxioms.TestCones
+import FromAxioms.NoisyTests
+import FromAxioms.FiniteMixtures
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
 import FromAxioms.Measurement
@@ -161,6 +164,7 @@ Each file follows one step of the page.
 | 3 | `StateCount` | the span of weighted preparations, and the counting laws |
 | 3 | `QuantumCone` | quantum theory meets every input of the count, with `r = 2` |
 | 3 | `Products` | independent preparations from a pure marginal and local changes |
+| 3 | `TestCones`, `NoisyTests`, `FiniteMixtures` | conditioning, its limits, and exact products from separate controls |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
 | 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
 | 3 | `Turns` | three dimensions from A4, locality and the pole turns |
