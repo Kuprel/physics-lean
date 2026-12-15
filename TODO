@@ -1,6 +1,6 @@
 LEAN PROOFS     15 December 2026 UTC
 
-NEXT  D3. Identify the reversible changes of a pair up to an overall phase.
+NEXT  N4. Derive states, changes and effects for a finite register.
 
 MAIN SEQUENCE     Derive quantum theory for every finite number of levels
 
@@ -68,9 +68,12 @@ DONE  W2. KadisonWigner.eq_conj_or_conj_transpose and affine_wigner give
   a unitary or antiunitary implementation. conj_ne_conj_transpose separates
   the alternatives from dimension two on. PairWigner.pair_wigner applies
   the classification after the same choice of chart for all changes.
-OPEN  D3. Dynamics. Identify the connected reversible group as PU(4)
-  in the chosen coordinates. Derive an entangling change. Justify the
-  local changes and interaction before using TwoQubitGroup.reachable_iff.
+DONE  D3. PairGroup.group_of_changes proves both inclusions in either
+  chart. PairGates.zz_mem turns a controlled flip into the interaction
+  even when the flip comes with phases or transposition. Local rotations
+  and exact synthesis supply all unitaries. PairGroup.Restricts makes
+  explicit the restriction to a bit face and the independent application
+  of that bit change. The trace of three preparations excludes transpose.
 DONE  N1. ManyBitPauli.trace_pauliString_mul, expand_hermitian and
   exists_unique_trace_rule_many recover the entire Hermitian matrix
   from a register of local Pauli readings. Positivity is a separate step.

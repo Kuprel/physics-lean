@@ -61,6 +61,9 @@ import FromAxioms.PairStates
 import FromAxioms.StateAutomorphisms
 import FromAxioms.KadisonWigner
 import FromAxioms.PairWigner
+import FromAxioms.UnitaryActions
+import FromAxioms.PairGates
+import FromAxioms.PairGroup
 import FromAxioms.PairCenter
 import FromAxioms.SwapCnot
 import FromAxioms.PairFromModel

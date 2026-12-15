@@ -128,7 +128,7 @@ private theorem weight_segment (ω₁ ω₂ : Pair 2) {a b : ℝ} (hab : a + b =
 
 /-! ## Local changes as linear equivalences -/
 
-private theorem localPair_comp (A B C D : Matrix (Coord 2) (Coord 2) ℝ) (ω : Pair 2) :
+theorem localPair_comp (A B C D : Matrix (Coord 2) (Coord 2) ℝ) (ω : Pair 2) :
     localPair A B (localPair C D ω) = localPair (A * C) (B * D) ω := by
   simp [localPair, Matrix.mulVec_mulVec, Matrix.transpose_mul, Matrix.mul_assoc]
 
@@ -830,7 +830,7 @@ private theorem flip_transpose :
 private theorem F_transpose : 𝔽ᵀ = 𝔽 := by
   rw [aboutPole_transpose, flip_transpose]
 
-private theorem F_mul : 𝔽 * 𝔽 = 1 := by
+theorem F_mul : 𝔽 * 𝔽 = 1 := by
   have h : (!![1, 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℝ) * !![1, 0; 0, -1] = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -847,7 +847,7 @@ private theorem F_pole : 𝔽 *ᵥ pole 2 = pole 2 := aboutPole_mulVec_pole _
 private theorem F_neg_pole : 𝔽 *ᵥ -pole 2 = -pole 2 := by
   rw [Matrix.mulVec_neg, F_pole]
 
-private theorem FBF_mem {B : Matrix (Coord 2) (Coord 2) ℝ} (hB : B ∈ rotationsThree) :
+theorem FBF_mem {B : Matrix (Coord 2) (Coord 2) ℝ} (hB : B ∈ rotationsThree) :
     𝔽 * B * 𝔽 ∈ rotationsThree := by
   have hB1 := (mem_rotations_iff'.mp hB)
   refine mem_rotations_iff'.mpr ⟨?_, ?_⟩
