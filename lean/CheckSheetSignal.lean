@@ -1,15 +1,15 @@
 import FromAxioms.SheetSignal
 import FromAxioms.SignalBudget
-import FromAxioms.ResetExperiment
+import FromAxioms.ResetGlobal
 import UnsolvedTargets
 
 /-!
 # Scope of the noisy light-sheet claim
 
 Check the same target with two kinds of sender. SheetSignal uses
-incoming packets with tails. ResetExperiment uses a normalized mode
-confined to the sheet. Its two output covariances determine both
-the detector statistics and the source of the focusing equation.
+incoming packets with tails. ResetGlobal uses a normalized mode
+confined to the sheet. A single vacuum and two local resets determine
+both the detector statistics and the source of the focusing equation.
 
 In the Lean directory, after building the imported FromAxioms modules,
 compile the targets with `lake env lean -o .lake/build/lib/lean/UnsolvedTargets.olean UnsolvedTargets.lean`
@@ -40,14 +40,17 @@ namespace LocalResetCheck
 open FromAxioms.LocalReset
 
 theorem local_target_fails {ℏ η : ℝ} (hh : 0 < ℏ) (he : 0 < η) :
-    ∃ R G, LinkedExperiment (MeasureTheory.Measure.dirac ()) G ℏ R η ∧
+    ∃ R G, GlobalExperiment (MeasureTheory.Measure.dirac ()) G ℏ R η ∧
       ¬ UnsolvedTargets.imperfectDecoding 2 (actualError (orbital R)) (actualInfo (orbital R))
         (fieldLoss (MeasureTheory.Measure.dirac ()) G ℏ R) G ℏ := by
-  obtain ⟨R,G,h,_⟩ := physical_counterexample (MeasureTheory.Measure.dirac ()) hh he
+  obtain ⟨R,G,h⟩ := continuum_counterexample (MeasureTheory.Measure.dirac ()) hh he
   have herr : actualError (orbital R) ∈ Set.Icc (0:ℝ) 1 := by rw [h.error]; norm_num
   exact ⟨R,G,h,fun claim => h.violation.2.not_ge (claim le_rfl herr h.data.coupling hh).2⟩
 
 #print axioms local_target_fails
+#print axioms FromAxioms.LocalReset.continuum_counterexample
+#print axioms FromAxioms.LocalReset.Family.full_vacuum
+#print axioms FromAxioms.LocalReset.exterior
 #print axioms FromAxioms.LocalReset.physical_counterexample
 #print axioms FromAxioms.LocalReset.simultaneous
 #print axioms FromAxioms.LocalReset.sourced
