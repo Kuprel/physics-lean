@@ -750,6 +750,10 @@ import FromAxioms.GaussianInteriors
 import FromAxioms.TorusReflection
 import FromAxioms.QuarticReflection
 import FromAxioms.QuarticTori
+import FromAxioms.GaussianDisplacement
+import FromAxioms.GibbsShift
+import FromAxioms.HermiteResponse
+import FromAxioms.LocalQuartic
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1401,6 +1405,7 @@ Each file follows one step of the page.
 | 9 | `QuarticResponse`, `QuarticLattice`, `QuarticLimit` | Massive square lattice, two-vertex response and a sufficient criterion for a gapped non-Gaussian limit |
 | 9 | `GaussianInteriors`, `TorusReflection`, `QuarticReflection` | Site reflection positivity of the Wick quartic Gibbs integral on even square tori |
 | 9 | `QuarticTori` | Even tori, normalized reflection-positive Schwinger functionals and a joint limit criterion |
+| 9 | `GaussianDisplacement`, `GibbsShift`, `HermiteResponse`, `LocalQuartic` | Gaussian displacement, integration by parts and local control of the connected fourth moment |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
