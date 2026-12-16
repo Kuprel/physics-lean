@@ -18,12 +18,6 @@ charged-scalar-field
     dimensionless spectra at k = aH are P_R = H²/(8π²εM²) and P_T = 2H²/(π²M²),
     with reduced Planck mass M, ε = −Ḣ/H² and ℏ = c = 1.
 
-wightman-reconstruction
-  Exponential decay of Euclidean correlations implies a spectral gap. Let H ≥ 0
-  be self-adjoint with unit vacuum Ω and HΩ = 0. For a common Δ > 0, suppose
-  each ψ in a dense subset of Ω⊥ satisfies ⟨ψ, exp(−tH)ψ⟩ ≤ C_ψ exp(−Δt)
-  for all t ≥ 0 with C_ψ finite. Then H has no spectrum in (0,Δ).
-
 hawking-temperature
   - After collapse to a Schwarzschild black hole, a massless scalar has late-time
     outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.

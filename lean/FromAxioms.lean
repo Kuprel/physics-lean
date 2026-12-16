@@ -898,6 +898,8 @@ import FromAxioms.Evolution
 import FromAxioms.SpinPropagation
 import FromAxioms.Stone
 import FromAxioms.StoneCayley
+import FromAxioms.EuclideanDecay
+import FromAxioms.EuclideanGap
 import FromAxioms.StoneMultiplier
 import FromAxioms.StoneSpectral
 import FromAxioms.StoneConverse
@@ -1114,6 +1116,7 @@ Each file follows one step of the page.
 | 4 | `SpinPropagation` | infinite-volume spin dynamics and a weighted Lieb–Robinson bound |
 | 4 | `Stone` | the unique self-adjoint generator and Schrödinger equation on its full differentiability domain |
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
+| 4 | `EuclideanDecay`, `EuclideanGap` | The spectral gap of an unbounded Hamiltonian from dense Euclidean decay |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
 | 4 | `CanonicalPair` | position and momentum on Schwartz functions, and Heisenberg's bound |
 | 4 | `MomentumReadout` | the two measured distributions in Heisenberg's inequality |
