@@ -1018,11 +1018,6 @@ schrodinger-wave-equation
      line. Prove completeness of the Hermite functions and the motion and
      spreading of displaced Gaussian states.
 
-einstein-tensor-conservation
-  Construct normal coordinates from the exponential map and derive the
-  quadratic metric expansion in terms of curvature. Match parallel transport
-  around a small loop to the curvature operator.
-
 maxwell-geometric-optics
   For Maxwell waves on a smooth metric, control the error of the
   short-wavelength expansion before the first caustic. Relate the formal

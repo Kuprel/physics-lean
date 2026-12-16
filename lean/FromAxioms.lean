@@ -212,6 +212,10 @@ import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
 import FromAxioms.Curvature
+import FromAxioms.ChartTaylor
+import FromAxioms.NormalMetric
+import FromAxioms.ParallelSegment
+import FromAxioms.TransportSquare
 import FromAxioms.LovelockAffinity
 import FromAxioms.LovelockFrame
 import FromAxioms.Lovelock
@@ -996,6 +1000,7 @@ Each file follows one step of the page.
 | 9 | `CarrierRange`, `SoftScaling`, `CarrierSelection` | range and energy tests for the presence of a spin-two mode, and the separate condition for equal couplings |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
+| 9, the edge | `ChartTaylor`, `NormalMetric`, `ParallelSegment`, `TransportSquare` | exponential normal coordinates and cubic error estimates for the metric and small-loop parallel transport |
 | 9, the edge | `LovelockAffinity` | four-dimensional Lovelock theorem, affinity in the second derivatives of the metric |
 | 9, the edge | `LovelockFrame`, `Lovelock` | Lorentz classification and the unique metric and Einstein coefficients for a conserved natural tensor |
 | 9, the edge | `MetricJets`, `CurvedVariation`, `InfinitesimalChart`, `LieCurvature`, `MetricFamilies` | first variations of Ricci and Einstein on curved backgrounds, Lie derivatives for coordinate changes, and smooth families |
