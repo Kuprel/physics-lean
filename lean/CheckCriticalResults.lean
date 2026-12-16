@@ -34,6 +34,7 @@ import FromAxioms.NormalizedReplica
 import FromAxioms.CauchyDiamonds
 import FromAxioms.FrontGenerators
 import FromAxioms.NormalCoordinates
+import FromAxioms.PenroseVariation
 
 /-!
 # Critical Path proof audit
@@ -61,6 +62,13 @@ be inspected independently of the other theorem groups.
   from the first variation in causally convex normal coordinates.
   The frame supplies the local logarithm, geodesic uniqueness on
   the normal axes and differentiable families with fixed endpoint.
+* NullVariation.Atlas.penrose gives a future normal whose affine
+  lifetime is at most 2/|θ₀|. It uses maximal affine domains, the
+  local atlas above and smooth two-parameter variations on existing
+  compact segments, with the metric and connection identities of a
+  parallel null frame. It derives the timelike perturbation and
+  deadline without assuming a rescaled metric expansion, Jacobi
+  equation, Cauchy time or complete flow.
 * Steps.penrose uses the given Cauchy section directly. If the front
   were compact, the causal future of the source and the causal past
   of the front would cover spacetime. Their intersections with the
@@ -285,3 +293,8 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.NullVariation.Frame.normal
 #print axioms FromAxioms.NullVariation.Frame.corner
 #print axioms FromAxioms.NullVariation.Atlas.steps
+#print axioms FromAxioms.NullVariation.Coefficients.perturb
+#print axioms FromAxioms.NullVariation.Variation.second
+#print axioms FromAxioms.NullVariation.Variation.shortcut
+#print axioms FromAxioms.NullVariation.deadline
+#print axioms FromAxioms.NullVariation.Atlas.penrose
