@@ -14,6 +14,12 @@ particle-exchange-sign
   representations respectively.
   → spacetime-dimension
 
+massive-particle-representation
+  Prove the Galilean contraction on specified smooth massive wave packets
+  after removing the rest phase. Recover the mass central charge in the
+  boost–translation commutator.
+  → gravity-coupling-from-nine-axioms
+
 universal-gravitational-coupling
   Determine which assumptions on a universal long-range interaction imply a
   massless spin-2 carrier. Distinguish them from the constraints on the
@@ -26,10 +32,49 @@ linearized-einstein-equation
   traceless modes modulo residual gauge.
   → gravity-coupling-from-nine-axioms
 
+einstein-tensor-linearization
+  Derive the first variations of the Ricci and Einstein tensors for
+  arbitrary smooth metric perturbations on a curved background. Show that a
+  pure coordinate perturbation gives the Lie derivative of the background
+  tensor.
+  → gravity-coupling-from-nine-axioms
+
+yukawa-range
+  Construct the three-dimensional Yukawa Green function with its point
+  source in the distributional equation. Derive exponential decay at
+  infinity and the Coulomb limit as the carrier mass tends to zero.
+  → gravity-coupling-from-nine-axioms
+
 electric-repulsion-gravitational-attraction
   Derive the Newtonian potential −GM/r and inverse-square acceleration in the
   weak-field, slow-motion limit. Derive equal and opposite forces for an
   isolated pair from translation invariance.
+  → gravity-coupling-from-nine-axioms
+
+schrodinger-wave-equation
+  For a smooth potential with bounded first and second derivatives establish
+  Ehrenfest’s equations on an invariant domain. Bound the difference between
+  the mean quantum force and the classical force using the position
+  variance.
+  → gravity-coupling-from-nine-axioms
+
+einstein-equation-from-action
+  Prove four-dimensional uniqueness for symmetric, divergence-free natural
+  metric tensors of order at most two (Lovelock 1971). Establish affinity in
+  the second derivatives and classify the Lorentz-equivariant linear
+  curvature terms without assuming a Ricci-plus-metric ansatz.
+  → gravity-coupling-from-nine-axioms
+
+einstein-equation-from-action
+  Derive the metric field equation from the Einstein–Hilbert action with
+  cosmological constant and the boundary term for a fixed induced metric on
+  a smooth non-null boundary.
+  → gravity-coupling-from-nine-axioms
+
+einstein-equation-from-action
+  Derive the Gauss–Codazzi equations, Hamiltonian constraint and momentum
+  constraints for a spacelike slice. Prove constraint propagation for the
+  reduced Einstein system in wave coordinates.
   → gravity-coupling-from-nine-axioms
 
 einstein-equation-from-action
@@ -41,6 +86,12 @@ einstein-equation-from-action
 schwarzschild-radius
   Prove Birkhoff's theorem in spherical vacuum with Λ = 0, including the domains
   of the Schwarzschild charts.
+  → gravity-coupling-from-nine-axioms
+
+schwarzschild-radius
+  Derive the Schwarzschild null and timelike effective potentials. Compute
+  the photon sphere, the innermost stable circular orbit and the leading
+  perihelion advance, light deflection and radar delay.
   → gravity-coupling-from-nine-axioms
 
 light-sheet-entropy-bound
@@ -436,11 +487,6 @@ no-signalling
   Prove spacelike commutation of local observables and no signalling for
   operations supported in spacelike separated regions.
 
-einstein-equation-from-action
-  Derive the metric field equation from the Einstein–Hilbert action with
-  cosmological constant and the boundary term for a fixed induced metric on
-  a smooth non-null boundary.
-
 anti-de-sitter-metric
   Specialize the Maxwell equation, current conservation and field stress to the
   Poincaré metric in anti-de Sitter space.
@@ -535,12 +581,6 @@ continuous-spin-labels
   and relate its magnitude to the radius in the light little group. Prove
   that the rotation weights form an unbounded helicity tower.
 
-einstein-equation-from-action
-  Prove four-dimensional uniqueness for symmetric, divergence-free natural
-  metric tensors of order at most two (Lovelock 1971). Establish affinity in
-  the second derivatives and classify the Lorentz-equivariant linear
-  curvature terms without assuming a Ricci-plus-metric ansatz.
-
 entropy-to-record-count
   Prove the classical source coding theorem for independent finite-alphabet
   messages. Give a typical-set code with vanishing error and a converse
@@ -585,17 +625,6 @@ hawking-temperature
   Derive the zeroth and first laws for a stationary Einstein–Maxwell black
   hole. Identify the work terms for charge and angular momentum and recover
   the area coefficient from the Hawking temperature.
-
-einstein-equation-from-action
-  Derive the Gauss–Codazzi equations, Hamiltonian constraint and momentum
-  constraints for a spacelike slice. Prove constraint propagation for the
-  reduced Einstein system in wave coordinates.
-
-einstein-tensor-linearization
-  Derive the first variations of the Ricci and Einstein tensors for
-  arbitrary smooth metric perturbations on a curved background. Show that a
-  pure coordinate perturbation gives the Lie derivative of the background
-  tensor.
 
 null-geodesic-focusing
   Derive future null geodesic incompleteness from a trapped surface, null
@@ -933,12 +962,6 @@ position-momentum-uncertainty
   states of finite variance. Identify all normalized minimizers and derive
   the covariance term for rotated and squeezed quadratures.
 
-schrodinger-wave-equation
-  For a smooth potential with bounded first and second derivatives establish
-  Ehrenfest’s equations on an invariant domain. Bound the difference between
-  the mean quantum force and the classical force using the position
-  variance.
-
 quantum-electrodynamics
   Normalize relativistic states and derive invariant flux, phase space and
   the differential cross section from scattering probabilities for narrow
@@ -973,16 +996,6 @@ light-and-gravity-wave-speed
   Derive the gravitational strain measured by freely falling test masses
   from the linearized Riemann tensor. Obtain the far-zone quadrupole
   waveform and leading radiated power of a slow compact source.
-
-schwarzschild-radius
-  Derive the Schwarzschild null and timelike effective potentials. Compute
-  the photon sphere, the innermost stable circular orbit and the leading
-  perihelion advance, light deflection and radar delay.
-
-yukawa-range
-  Construct the three-dimensional Yukawa Green function with its point
-  source in the distributional equation. Derive exponential decay at
-  infinity and the Coulomb limit as the carrier mass tends to zero.
 
 collider-gravity-bound
   Compute the quantum correction to Newton's potential and the two-loop
@@ -1037,11 +1050,6 @@ quantum-electrodynamics
   Compute the tree cross sections for electron–positron annihilation to a
   muon pair and for electron–electron scattering. Check the mass threshold
   and the interference sign from exchange of identical final particles.
-
-massive-particle-representation
-  Prove the Galilean contraction on specified smooth massive wave packets
-  after removing the rest phase. Recover the mass central charge in the
-  boost–translation commutator.
 
 electron-shells
   Prove the fermionic kinetic energy bound in terms of the integral of the
