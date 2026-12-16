@@ -15,6 +15,7 @@ import FromAxioms.HomologyCuts
 import FromAxioms.BTZInterval
 import FromAxioms.IslandTransition
 import FromAxioms.ConfinedFilling
+import FromAxioms.ContinuumSlater
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -80,3 +81,10 @@ import FromAxioms.ConfinedFilling
 #print axioms FromAxioms.ConfinedOrbitals.Trap.determinant
 #print axioms FromAxioms.ConfinedOrbitals.Trap.diagonalization
 #print axioms FromAxioms.ConfinedOrbitals.Trap.minimum
+#print axioms FromAxioms.CoulombKernel.direct
+#print axioms FromAxioms.CoulombKernel.Orbitals.four_point
+#print axioms FromAxioms.CoulombKernel.Orbitals.interaction
+#print axioms FromAxioms.OrbitalVariation.variation
+#print axioms FromAxioms.OrbitalVariation.equations
+#print axioms FromAxioms.CoulombKernel.Orbitals.energy_eq
+#print axioms FromAxioms.CoulombKernel.Orbitals.stationary_equations
