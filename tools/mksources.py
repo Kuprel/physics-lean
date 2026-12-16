@@ -566,6 +566,7 @@ ORDER = [
     ('PhysicalTime', '9 · PhysicalTime', 'FromAxioms/PhysicalTime.lean'),
     ('TransferSupport', '9 · TransferSupport', 'FromAxioms/TransferSupport.lean'),
     ('ScalarHamiltonian', '9 · ScalarHamiltonian', 'FromAxioms/ScalarHamiltonian.lean'),
+    ('ScalarBoundary', '9 · ScalarBoundary', 'FromAxioms/ScalarBoundary.lean'),
     ('ThinBand', '9 · ThinBand', 'FromAxioms/ThinBand.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
