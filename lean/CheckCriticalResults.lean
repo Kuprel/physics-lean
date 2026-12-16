@@ -33,6 +33,7 @@ import FromAxioms.HorizonArea
 import FromAxioms.NormalizedReplica
 import FromAxioms.CauchyDiamonds
 import FromAxioms.FrontGenerators
+import FromAxioms.NormalCoordinates
 
 /-!
 # Critical Path proof audit
@@ -56,6 +57,10 @@ be inspected independently of the other theorem groups.
   the two crossing properties of an acausal Cauchy surface, continuous
   causal paths and compact local links. Section.closed proves that the
   full causal relation is closed, even for paths that leave a chart.
+* NullVariation.Atlas.steps derives the normal and corner properties
+  from the first variation in causally convex normal coordinates.
+  The frame supplies the local logarithm, geodesic uniqueness on
+  the normal axes and differentiable families with fixed endpoint.
 * Steps.penrose uses the given Cauchy section directly. If the front
   were compact, the causal future of the source and the causal past
   of the front would cover spacetime. Their intersections with the
@@ -276,3 +281,7 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CausalPatches.incomplete_of_rays
 #print axioms FromAxioms.CausalPatches.Steps.generate
 #print axioms FromAxioms.CausalPatches.Steps.penrose
+#print axioms FromAxioms.NullVariation.Family.first
+#print axioms FromAxioms.NullVariation.Frame.normal
+#print axioms FromAxioms.NullVariation.Frame.corner
+#print axioms FromAxioms.NullVariation.Atlas.steps

@@ -7,9 +7,8 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Derive the local normal and corner properties for Penrose’s theorem
-    from spacetime geometry. Construct the adapted null charts or derive
-    the finite affine bound directly from a geodesic variation.
+  - Derive the finite affine bound in Penrose’s theorem directly from
+    a geodesic variation, without assuming an adapted metric expansion.
   - Derive the free scalar replica expansion for a locally stationary
     null cut, including summability and an o(A) remainder in the second
     derivative of vacuum-subtracted entropy.
