@@ -22,6 +22,9 @@ import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
 import FromAxioms.WeakDoublet
+import FromAxioms.NeutralDecay
+import FromAxioms.ChiralCharges
+import FromAxioms.InvisibleMixing
 import FromAxioms.ColourSinglets
 import FromAxioms.Scales
 import FromAxioms.DerivativeExpansion
@@ -784,6 +787,7 @@ Each file follows one step of the page.
 | 10 | `AnomalyTraces`, `HiggsTerms` | charge constraints from chiral traces, neutral Yukawa couplings and the scalar potential |
 | 10 | `GaugeMasses`, `YukawaSpectrum`, `MassRephasing`, `QuarkConvention`, `QuarkPhase`, `BrokenFamily` | vector and fermion masses, the photon null direction and a single physical phase for three-family quark mixing |
 | 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |
+| 10 | `NeutralDecay`, `ChiralCharges`, `InvisibleMixing` | chiral charges, the invisible Z width per light neutrino and the inclusive sum with sterile mixing |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |

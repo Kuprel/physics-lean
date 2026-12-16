@@ -65,11 +65,6 @@ given-free-field-modes
   covariance and locality of its field strength, the Maxwell equations and
   gauge independence of its coupling to a conserved test current.
 
-weak-doublet-charges
-  Extend the one-family charge calculation to the specified set of chiral
-  representations after symmetry breaking. Determine which multiplets change
-  the invisible Z width and compute the leading width per light neutrino.
-
 collider-gravity-bound
   Complete the on-shell classification of four-derivative terms in pure
   four-dimensional gravity at zero cosmological constant. ActionScale
