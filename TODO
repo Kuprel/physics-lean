@@ -2,12 +2,6 @@ CRITICAL PATH
 =============
 
 quantum-entropy
-  Prove the sharp continuity bound for entropy in trace distance and a
-  conditional entropy bound independent of the dimension of the conditioning
-  system.
-  → quantum-zhang-yeung
-
-quantum-entropy
   Prove positivity, the equality criterion and data processing for quantum
   relative entropy under every finite-dimensional quantum channel. Treat
   nonsupported states with infinite relative entropy.

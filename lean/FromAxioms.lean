@@ -90,6 +90,12 @@ import FromAxioms.JointProducts
 import FromAxioms.Laboratory
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
+import FromAxioms.EntropySplitting
+import FromAxioms.ClassicalContinuity
+import FromAxioms.TraceDistance
+import FromAxioms.EntropyContinuity
+import FromAxioms.EntropyMixing
+import FromAxioms.ConditionalContinuity
 import FromAxioms.Measurement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
@@ -717,6 +723,7 @@ Each file follows one step of the page.
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
+| 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
