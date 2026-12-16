@@ -1,3 +1,7 @@
+import FromAxioms.ObserverAction
+import FromAxioms.AxiomExperiments
+import FromAxioms.MixedVacuum
+import FromAxioms.ExperimentLimits
 import FromAxioms.RoughSpectrum
 import FromAxioms.FiniteHistoryTests
 import FromAxioms.ObservedTests
@@ -13,7 +17,7 @@ import FromAxioms.ActionSeries
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.RoughSpectrum FromAxioms.FiniteHistoryTests FromAxioms.ObservedTests FromAxioms.VacuumCurvature
+lake build FromAxioms.RoughSpectrum FromAxioms.ObserverAction FromAxioms.MixedVacuum FromAxioms.ExperimentLimits
 lake env lean CheckCitedNodes.lean
 ```
 
@@ -25,7 +29,8 @@ The general results use Model and Rules for the finite laboratories.
 * Charge. Reconstruct one binary detector. Integrate straight currents
   and compare probabilities under frame changes fixing a light ray.
   The two crossing experiments and the particle family specify the
-  physical model. The general multiplet results use chiral indices.
+  physical model. Only the soft limits at three settings must agree.
+  Different matter lists can give identical signals in every cell.
 * Statistics. Reconstruct operators on the common domain of histories.
   For linear combinations of isometries one jointly approximable state
   always exists. For composing translations with stationary limiting
@@ -35,14 +40,25 @@ The general results use Model and Rules for the finite laboratories.
   gives an example that has no representation with such a moment.
   The finite tests use a common time resolution and allow errors
   tending to zero.
-  The spin law still uses component and packet laws, active spacelike
-  tests and local pulses with two no-signalling comparisons.
+  Calibrated scans and a first-order intensity comparison at rest give
+  the single-component measure and its finite-boost scaling. The local
+  controls, labels and spacelike test are constructed for a scalar
+  zero mode. Their availability in a general field remains an input.
 * Action. Use the second variation of a smooth finite-dimensional energy
   at its minimum with the standard kinetic term. Identify exactly which
   sources have a static pole. Bound the response after removing the pole.
   For the massive modes derive convergence and the leading estimate from
   finitely many symmetric source vertices, the Hermitian readout and the
-  two charge probes. The general series theorem assumes convergence.
+  two charge probes. Continuous gapped operators need no dimension bound.
+  For a normalized quadratic symbol, S1 on a continuous family of
+  Lorentz boosts gives the field equation at every momentum in range.
+  In the spin-two current model one long-range source and frame tests on
+  connected collisions give universal coupling of the pole to energy.
+  The general series theorem assumes convergence.
+
+AxiomExperiments.from_axioms uses the original laboratory hypotheses
+and one binary effect throughout. The field and experimental inputs are
+conditional. ExperimentLimits checks specific failures of stronger claims.
 
 Check the actual conclusions as well as the terms compiled by Lean.
 -/
@@ -181,6 +197,24 @@ run_cmd do
         ``Reconstruction.all_levels, ``QuantumConsequences.projection_reading,
         ``TransitionMeter.reading, ``FrameDetector.family_test, ``FrameDetector.single,
         ``LabInterference.no_signal, ``LabInterference.density]),
+    ("gauge-anomaly-cancellation", ``SoftDetector.gauge_anomaly_cancellation,
+      #[``SoftDetector.compatible, ``SoftDetector.iff_zero, ``SoftDetector.sampled,
+        ``SoftDetector.compare, ``SoftDetector.probability_limit, ``SoftDetector.amplitude,
+        ``RayEmission.factor, ``FrameDetector.family_test, ``FluxPump.family_iff]),
+    ("gauge-anomaly-cancellation", ``SoftDetector.strict,
+      #[``SoftDetector.iff_zero, ``RayEmission.allowed, ``TransitionMeter.same]),
+    ("gauge-anomaly-cancellation", ``ProbeModels.concrete,
+      #[``ProbeModels.construct, ``ProbeModels.all_beams, ``FluxPump.realizable, ``FluxPump.net,
+        ``ProbeModels.alternatives, ``ProbeModels.unchanged, ``ProbeModels.cell,
+        ``ProbeModels.distinct, ``ProbeModels.fails, ``ObservedTests.concrete]),
+    ("gauge-anomaly-cancellation", ``ProbeModels.identical,
+      #[``ProbeModels.cell]),
+    ("gauge-anomaly-cancellation", ``AxiomExperiments.from_axioms,
+      #[``AxiomExperiments.from_rules, ``AxiomExperiments.with_port, ``AxiomExperiments.anomaly,
+        ``ObservedTests.same_effect, ``ObservedTests.calibration,
+        ``SoftDetector.gauge_anomaly_cancellation, ``ProbeModels.construct,
+        ``Laboratory.positive, ``Laboratory.unique,
+        ``QuantumConsequences.projection_reading, ``Reconstruction.all_levels]),
     ("general-spin-statistics", ``SpectralFields.every_pair,
       #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
@@ -242,6 +276,35 @@ run_cmd do
         ``SpectralUniqueness.primitive_derivative, ``SpectralUniqueness.boundary_unique,
         ``HistoryStatistics.exchange, ``LabInterference.no_signal,
         ``PulseStatistics.recover, ``Reconstruction.all_levels]),
+    ("general-spin-statistics", ``WindowTests.general_spin_statistics,
+      #[``WindowTests.simultaneous, ``WindowTests.convergence, ``WindowTests.local_response,
+        ``WindowTests.no_counts, ``WindowTests.tempered, ``WindowTests.moment,
+        ``WindowLimits.recover, ``WindowLimits.bounded, ``WindowLimits.growth_of_scan,
+        ``WindowBoost.covariance, ``WindowBoost.read, ``WindowBoost.integrate, ``WindowBoost.scale,
+        ``WindowBoost.propagate, ``WindowBoost.compose, ``WindowBoost.floor,
+        ``WindowBoost.intensity, ``FiniteHistoryTests.general_spin_statistics,
+        ``HistoryStatistics.exchange]),
+    ("general-spin-statistics", ``ScalarControls.concrete,
+      #[``ScalarControls.from_rules, ``ScalarControls.matrixRules, ``ScalarControls.no_signal,
+        ``ScalarControls.independent, ``ScalarControls.invariant, ``ScalarControls.generate,
+        ``ScalarControls.apply_turn, ``ScalarControls.two, ``ScalarControls.insertion,
+        ``ScalarLaboratory.samples, ``ScalarLaboratory.exact_average, ``ScalarLaboratory.energy,
+        ``ScalarLaboratory.near, ``ScalarLaboratory.dark, ``ScalarLaboratory.tail,
+        ``ScalarLaboratory.cutoff, ``ScalarLaboratory.compare, ``ScalarLaboratory.active,
+        ``ScalarLaboratory.separated, ``SpacelikeWindow.regular, ``SpacelikeWindow.parts,
+        ``SpacelikeWindow.nonzero, ``WindowTests.general_spin_statistics,
+        ``PulseStatistics.recover, ``LabInterference.no_signal]),
+    ("general-spin-statistics", ``ExperimentLimits.energy_and_calibration,
+      #[``ExperimentLimits.weight, ``ScalarLaboratory.compare, ``ScalarLaboratory.near]),
+    ("general-spin-statistics", ``ExperimentLimits.restricted_controls,
+      #[``ScalarControls.independent]),
+    ("general-spin-statistics", ``AxiomExperiments.from_axioms,
+      #[``WindowTests.general_spin_statistics, ``FiniteHistoryTests.tests,
+        ``HistoryStatistics.exchange, ``PulseStatistics.recover, ``LabInterference.no_signal,
+        ``Reconstruction.all_levels]),
+    ("general-spin-statistics", ``AxiomExperiments.concrete,
+      #[``ScalarControls.concrete, ``AxiomExperiments.with_port, ``ObservedTests.same_effect,
+        ``MatrixReconstruction.subspace, ``ChartDevices.wiring]),
     ("leading-gravity-matter-action", ``ActionSeries.in_every_gauge,
       #[``ConnectionJets.factor, ``ConnectionJets.invariant, ``ConnectionJets.normal,
         ``ConnectionJets.all_curvatures, ``ActionSeries.leading_gravity_matter_action,
@@ -280,6 +343,37 @@ run_cmd do
         ``VacuumCurvature.range_iff, ``VacuumCurvature.response, ``FiniteGap.compact_gap,
         ``FrameDetector.from_laboratories, ``Reconstruction.all_levels,
         ``MassiveExpansion.leading_gravity_matter_action, ``ActionSeries.tailBound]),
+    ("leading-gravity-matter-action", ``FiniteGap.Gap.solve,
+      #[``FiniteGap.Gap.represents, ``FiniteGap.Gap.coercive]),
+    ("leading-gravity-matter-action", ``FieldRealization.concrete,
+      #[``FieldRealization.leading_gravity_matter_action, ``FieldRealization.smooth,
+        ``FieldRealization.ground, ``FieldRealization.equation_iff, ``FieldRealization.second,
+        ``FieldRealization.symmetries, ``FieldRealization.elimination, ``FieldRealization.signal,
+        ``KineticFrame.compatible, ``KineticFrame.forced, ``KineticFrame.split,
+        ``MassiveExpansion.effective, ``FiniteGap.Gap.eliminate, ``ActionSeries.tailBound]),
+    ("leading-gravity-matter-action", ``MixedVacuum.leading_gravity_matter_action,
+      #[``MixedVacuum.long_range, ``MixedVacuum.light_kernel, ``MixedVacuum.heavy_mode,
+        ``MixedVacuum.hessian, ``MixedVacuum.solve, ``MixedVacuum.active, ``MixedVacuum.stability,
+        ``MixedVacuum.smooth, ``MixedVacuum.minimum, ``FieldRealization.symmetries,
+        ``VacuumCurvature.response, ``MassiveExpansion.leading_gravity_matter_action]),
+    ("leading-gravity-matter-action", ``EnergyCoupling.coupling,
+      #[``EnergyCoupling.connected, ``EnergyCoupling.equality, ``EnergyCoupling.single,
+        ``EnergyCoupling.measured, ``EnergyCoupling.static_limit, ``EnergyCoupling.solves,
+        ``EnergyCoupling.scale, ``SpinTwoDetector.universal, ``SpinTwoDetector.limit,
+        ``SpinTwoDetector.amplitude, ``SpinTwoDetector.linear, ``HigherSpin.collision_sum,
+        ``RayEmission.factor, ``RayEmission.allowed, ``VacuumCurvature.range_iff,
+        ``VacuumCurvature.estimate]),
+    ("leading-gravity-matter-action", ``AxiomExperiments.from_axioms,
+      #[``AxiomExperiments.with_port, ``AxiomExperiments.action, ``EnergyCoupling.coupling,
+        ``VacuumCurvature.stable, ``VacuumCurvature.response, ``SoftDetector.compatible,
+        ``MassiveExpansion.leading_gravity_matter_action, ``Reconstruction.all_levels]),
+    ("leading-gravity-matter-action", ``ObserverAction.leading_gravity_matter_action,
+      #[``ObserverAction.transfer, ``ObserverAction.identify, ``ObserverAction.momentum,
+        ``ObserverAction.iff_normal, ``ObserverAction.recover, ``ObserverAction.frame,
+        ``ObserverAction.reverse, ``ObserverAction.preserves, ``KineticFrame.forced,
+        ``KineticFrame.split, ``AxiomExperiments.from_rules, ``AxiomExperiments.action,
+        ``VacuumCurvature.stable, ``MassiveExpansion.exact_action, ``ActionSeries.tailBound,
+        ``Reconstruction.all_levels]),
     ("leading-gravity-matter-action", ``EinsteinFrame.parameters, #[``CurvedDoublet.classify]),
     ("leading-gravity-matter-action", ``EinsteinFrame.leading, #[``EinsteinFrame.transform])]
   let env ← getEnv
@@ -324,7 +418,13 @@ run_cmd do
     `FromAxioms.HistorySpectrum, `FromAxioms.HistoryMotion, `FromAxioms.IntervalEnergy,
     `FromAxioms.HistoryEnergy, `FromAxioms.FiniteHistoryTests,
     `FromAxioms.FiniteGap, `FromAxioms.GapResponse, `FromAxioms.MassiveExpansion,
-    `FromAxioms.VacuumCurvature, `FromAxioms.ObservedTests]
+    `FromAxioms.VacuumCurvature, `FromAxioms.ObservedTests,
+    `FromAxioms.SoftDetector, `FromAxioms.ProbeModels, `FromAxioms.WindowBoost,
+    `FromAxioms.WindowLimits, `FromAxioms.WindowTests, `FromAxioms.SpacelikeWindow,
+    `FromAxioms.ScalarLaboratory, `FromAxioms.ScalarControls, `FromAxioms.KineticFrame,
+    `FromAxioms.FieldRealization, `FromAxioms.MixedVacuum, `FromAxioms.ExperimentLimits,
+    `FromAxioms.SpinTwoDetector, `FromAxioms.EnergyCoupling, `FromAxioms.AxiomExperiments,
+    `FromAxioms.ObserverAction]
   let mut count := 0
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "Module not loaded {mod}"
