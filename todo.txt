@@ -6,6 +6,87 @@ charged-scalar-field
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
 
+locc-entanglement
+  - Separable states have positive partial transpose. For two qubits the converse
+    holds. The noisy singlet is separable iff v ≤ 1/3.
+  - A bipartite pure state converts deterministically to another by local
+    operations and classical communication iff its squared Schmidt vector is
+    majorized by the target’s. Each two-level mixing step admits such a protocol.
+
+singlet-chsh-violation
+  For a two-qubit state with correlation matrix T, maximal CHSH for projective
+  spin measurements is 2√(s₁²+s₂²), where s₁,s₂ are the largest singular values of
+  T. For the noisy singlet with v ≤ 1/√2, no choice of projective spin
+  measurements violates CHSH.
+
+projective-measurement
+  - Every finite quantum instrument admits a unitary coupling and pointer
+    measurement.
+  - Every finite positive operator valued measurement admits effects Eᵢ = V†PᵢV
+    for a single isometry V and an orthogonal resolution of the identity Pᵢ.
+
+singlet-projective-visibility
+  Let v* be the supremum of v ∈ [0,1] for which all finite families of local
+  projective measurements on NoisyBell.state v admit mixtures of deterministic
+  local responses. Then v* = 1/K_G(3) for the real Grothendieck constant of order
+  three. Computable rational bounds satisfy lₙ ≤ v* ≤ uₙ and uₙ−lₙ ≤ 2⁻ⁿ.
+
+electron-shells
+  - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
+    electrostatic inequality imply a lower energy bound linear in particle count
+    for Coulomb matter with bounded nuclear charges.
+  - For N noninteracting electrons in a confining potential the ground energy is
+    the sum of the N lowest spin-orbital energies. Occupying k of g degenerate
+    orbitals in the last shell gives multiplicity C(g,k).
+  - The Slater determinant energy is the Hartree–Fock functional with direct and
+    exchange terms. Stationarity under orbital orthonormality gives the
+    Hartree–Fock equations.
+  - For weak BCS pairing with attraction g > 0, constant density of states N₀ per
+    spin and cutoff energy E_c, the zero-temperature gap satisfies Δ₀ ∼ 2E_c
+    exp(−1/(gN₀)) and Δ₀/(k_B T_c) → π exp(−γ) as gN₀ → 0, with Euler’s constant
+    γ.
+
+thermal-boson-occupation
+  - Derive the boson and fermion occupations 1/(exp(β(E−μ))∓1) from the grand
+    canonical partition function. For bosons, show that convergence requires
+    the chemical potential to lie below the lowest mode energy.
+  - In the thermodynamic limit the two-helicity photon gas has energy density per
+    angular frequency u(ω) = ℏω³/[π²c³(exp(ℏω/(k_B T))−1)]. Its total density is u
+    = π²(k_B T)⁴/(15ℏ³c³), pressure u/3 and emitted flux cu/4.
+  - For a homogeneous ideal gas of spinless nonrelativistic bosons at T > 0, the
+    three-dimensional critical density is n_c = ζ(3/2)[mk_B T/(2πℏ²)]^(3/2). The
+    condensate density is max(0,n−n_c). In one and two dimensions the critical
+    density is infinite.
+
+null-geodesic-focusing
+  - For a regular future event horizon with future-complete generators and null
+    convergence, area cannot decrease between cuts, including contributions from
+    generators entering between them.
+  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
+    future null geodesic incompleteness.
+  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
+    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
+    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
+    geodesic.
+  - For a free scalar on a null plane with affine tangent k, a locally stationary
+    cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
+    derivative of vacuum-subtracted entropy for a deformation localized to
+    transverse area A.
+
+ads-interval-entropy
+  - Static holographic entropies with a common cutoff and homology rule satisfy
+    strong subadditivity and monogamy of mutual information for general regions.
+  - For a two-dimensional conformal field theory on a line, the replica limit
+    gives interval entropy S = (c/3) log[(β/πε)sinh(πℓ/β)] at inverse temperature
+    β, with cutoff ε and interval length ℓ. The vacuum limit is (c/3) log(ℓ/ε).
+    Both match the corresponding regulated BTZ and AdS₃ geodesic lengths divided
+    by 4G, with ℏ = 1.
+  - In a specified evaporating AdS black-hole model coupled to a bath, a change of
+    minimizing quantum extremal surface turns radiation entropy growth into decay.
+  - A one-dimensional finite-range spin chain with bounded local dimension, unique
+    ground state and uniform spectral gap has exponential clustering and uniformly
+    bounded interval entropy.
+
 ASSUMPTIONS
 ===========
 
@@ -383,23 +464,6 @@ one-photon-coulomb-law
   independently of their profiles to QEDCoulomb.potential and
   QEDCoulomb.coulomb_force.
 
-locc-entanglement
-  - Separable states have positive partial transpose. For two qubits the converse
-    holds. The noisy singlet is separable iff v ≤ 1/3.
-  - A bipartite pure state converts deterministically to another by local
-    operations and classical communication iff its squared Schmidt vector is
-    majorized by the target’s. Each two-level mixing step admits such a protocol.
-
-horizon-temperature
-  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
-    observer horizon radius is √(3/Λ) in units c = 1.
-  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
-    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
-  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
-    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
-    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
-    −1/3. For w = −1 the exponential solution has only a future event horizon.
-
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
   signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,
@@ -410,20 +474,15 @@ ads3-boundary-reconstruction
   chiral data. The holonomies of constant-stress solutions distinguish global AdS
   from BTZ quotients.
 
-null-geodesic-focusing
-  - For a regular future event horizon with future-complete generators and null
-    convergence, area cannot decrease between cuts, including contributions from
-    generators entering between them.
-  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
-    future null geodesic incompleteness.
-  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
-    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
-    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
-    geodesic.
-  - For a free scalar on a null plane with affine tangent k, a locally stationary
-    cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
-    derivative of vacuum-subtracted entropy for a deformation localized to
-    transverse area A.
+horizon-temperature
+  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
+    observer horizon radius is √(3/Λ) in units c = 1.
+  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
+    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
+  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
+    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
+    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
+    −1/3. For w = −1 the exponential solution has only a future event horizon.
 
 geodesic-motion
   For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
@@ -447,26 +506,6 @@ brown-henneaux-central-charge
   The integrable classical charges on the asymptotic AdS₃ boundary circle have two
   commuting Virasoro Poisson algebras with central charge 3L/(2G) and cylinder
   vacuum shift −c/24 per sector.
-
-singlet-chsh-violation
-  For a two-qubit state with correlation matrix T, maximal CHSH for projective
-  spin measurements is 2√(s₁²+s₂²), where s₁,s₂ are the largest singular values of
-  T. For the noisy singlet with v ≤ 1/√2, no choice of projective spin
-  measurements violates CHSH.
-
-ads-interval-entropy
-  - Static holographic entropies with a common cutoff and homology rule satisfy
-    strong subadditivity and monogamy of mutual information for general regions.
-  - For a two-dimensional conformal field theory on a line, the replica limit
-    gives interval entropy S = (c/3) log[(β/πε)sinh(πℓ/β)] at inverse temperature
-    β, with cutoff ε and interval length ℓ. The vacuum limit is (c/3) log(ℓ/ε).
-    Both match the corresponding regulated BTZ and AdS₃ geodesic lengths divided
-    by 4G, with ℏ = 1.
-  - In a specified evaporating AdS black-hole model coupled to a bath, a change of
-    minimizing quantum extremal surface turns radiation entropy growth into decay.
-  - A one-dimensional finite-range spin chain with bounded local dimension, unique
-    ground state and uniform spectral gap has exponential clustering and uniformly
-    bounded interval entropy.
 
 ads-scalar-modes
   - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
@@ -549,23 +588,11 @@ uncertainty-relation
     functions. Their closures have maximal multiplication and weak-derivative
     domains and generate phase shifts and translations.
 
-projective-measurement
-  - Every finite quantum instrument admits a unitary coupling and pointer
-    measurement. Identical effects can give different conditional output states.
-  - Every finite positive operator valued measurement admits effects Eᵢ = V†PᵢV
-    for a single isometry V and an orthogonal resolution of the identity Pᵢ.
-
 single-measurement-outcome
   For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
   operators Kⱼ, each slot remains invariant under every iterate iff (I−Pᵢ)KⱼPᵢ = 0
   for all i,j. With two positive Born weights the unconditioned record is
   supported in no single slot.
-
-singlet-projective-visibility
-  Let v* be the supremum of v ∈ [0,1] for which all finite families of local
-  projective measurements on NoisyBell.state v admit mixtures of deterministic
-  local responses. Then v* = 1/K_G(3) for the real Grothendieck constant of order
-  three. Computable rational bounds satisfy lₙ ≤ v* ≤ uₙ and uₙ−lₙ ≤ 2⁻ⁿ.
 
 measurement-disturbance
   - Repeatable sharp instruments preserve their outcome subspaces. Nondisturbance
@@ -642,18 +669,6 @@ gravitational-resolution-limit
   the trapped-surface threshold and the energy-spread versus radial-resolution
   bound have explicit profile-dependent constants.
 
-thermal-boson-occupation
-  - Grand canonical boson and fermion occupations are 1/(exp(β(E−μ))∓1),
-    respectively. The boson partition function requires chemical potential below
-    the lowest mode energy.
-  - In the thermodynamic limit the two-helicity photon gas has energy density per
-    angular frequency u(ω) = ℏω³/[π²c³(exp(ℏω/(k_B T))−1)]. Its total density is u
-    = π²(k_B T)⁴/(15ℏ³c³), pressure u/3 and emitted flux cu/4.
-  - For a homogeneous ideal gas of spinless nonrelativistic bosons at T > 0, the
-    three-dimensional critical density is n_c = ζ(3/2)[mk_B T/(2πℏ²)]^(3/2). The
-    condensate density is max(0,n−n_c). In one and two dimensions the critical
-    density is infinite.
-
 position-momentum-uncertainty
   A normalized pure state on the line with finite position and momentum variances
   obeys Var(x)Var(p) − Cov(x,p)² ≥ ℏ²/4 for symmetrized covariance, with equality
@@ -663,21 +678,6 @@ position-momentum-uncertainty
 lorentz-force
   A point charge q subject only to the external field F obeys m∇ᵤu = qF(·,u)♯ by
   local stress balance, where u is its four-velocity.
-
-electron-shells
-  - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
-    electrostatic inequality imply a lower energy bound linear in particle count
-    for Coulomb matter with bounded nuclear charges.
-  - For N noninteracting electrons in a confining potential the ground energy is
-    the sum of the N lowest spin-orbital energies. Occupying k of g degenerate
-    orbitals in the last shell gives multiplicity C(g,k).
-  - The Slater determinant energy is the Hartree–Fock functional with direct and
-    exchange terms. Stationarity under orbital orthonormality gives the
-    Hartree–Fock equations.
-  - For weak BCS pairing with attraction g > 0, constant density of states N₀ per
-    spin and cutoff energy E_c, the zero-temperature gap satisfies Δ₀ ∼ 2E_c
-    exp(−1/(gN₀)) and Δ₀/(k_B T_c) → π exp(−γ) as gN₀ → 0, with Euler’s constant
-    γ.
 
 electron-g-factor
   The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).

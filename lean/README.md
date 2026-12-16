@@ -119,9 +119,10 @@ physical input needs a separate box.
 
 [todo.txt](../todo.txt) lists four sections.
 
-* **Critical Path** groups the priorities for the Yang–Mills mass gap and
-  black hole evaporation. Put prerequisites before their dependents within
-  this section. The status generator preserves this order.
+* **Critical Path** groups priorities for the Yang–Mills mass gap, black hole
+  evaporation and [open sharp quantum problems](https://openquantumproblems.com/sharp).
+  Put prerequisites before their dependents within this section. The status
+  generator preserves this order.
 * **Assumptions** lists the extra inputs of existing proofs, ordered by how
   many mapped results require each input.
 * **Solved** lists established results awaiting formalization. Every
