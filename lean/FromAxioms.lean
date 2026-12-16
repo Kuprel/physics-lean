@@ -779,6 +779,7 @@ import FromAxioms.TreeConvolution
 import FromAxioms.UniformClustering
 import FromAxioms.SkeletonRemainder
 import FromAxioms.UniformFourth
+import FromAxioms.SmearFourth
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1455,6 +1456,7 @@ Each file follows one step of the page.
 | 9 | `UniformClustering` | Exponential two-point decay and a quadratic covariance correction at fixed coupling, uniformly in volume and mesh |
 | 9 | `SkeletonRemainder` | A second comparison bounds the tree approximation error by a convolution of repeated-site correlations |
 | 9 | `UniformFourth` | Uniform quadratic error for the interacting four-point tree diagram at fixed coupling |
+| 9 | `SmearFourth` | A common negative fourth-cumulant margin for a fixed smooth source on fully interacting growing tori |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
