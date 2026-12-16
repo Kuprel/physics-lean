@@ -20,6 +20,8 @@ import FromAxioms.SchrodingerTrap
 import FromAxioms.PhotonModes
 import FromAxioms.BoseCondensate
 import FromAxioms.PenroseSplitting
+import FromAxioms.RegularHorizon
+import FromAxioms.NullEntropy
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -119,3 +121,12 @@ import FromAxioms.PenroseSplitting
 #print axioms FromAxioms.HorizonCuts.twist_free
 #print axioms FromAxioms.HorizonCuts.NormalRay.no_focal
 #print axioms FromAxioms.CauchyFront.penrose
+#print axioms FromAxioms.HorizonCuts.graph_area
+#print axioms FromAxioms.HorizonCuts.FutureRegular.orientation
+#print axioms FromAxioms.HorizonCuts.FutureRegular.compare
+#print axioms FromAxioms.HorizonCuts.area_gain
+#print axioms FromAxioms.NullEntropy.removable
+#print axioms FromAxioms.NullEntropy.reflected
+#print axioms FromAxioms.NullEntropy.square
+#print axioms FromAxioms.NullEntropy.sign
+#print axioms FromAxioms.NullEntropy.small_area
