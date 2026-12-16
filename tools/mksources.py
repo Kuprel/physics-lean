@@ -563,6 +563,7 @@ ORDER = [
     ('PlaneReflection', '9 · PlaneReflection', 'FromAxioms/PlaneReflection.lean'),
     ('BulkPackets', '9 · BulkPackets', 'FromAxioms/BulkPackets.lean'),
     ('FieldProducts', '9 · FieldProducts', 'FromAxioms/FieldProducts.lean'),
+    ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
     ('SmoothExcitation', '9 · SmoothExcitation', 'FromAxioms/SmoothExcitation.lean'),
     ('AsymptoticGap', '9 · AsymptoticGap', 'FromAxioms/AsymptoticGap.lean'),
     ('BulkReconstruction', '9 · BulkReconstruction', 'FromAxioms/BulkReconstruction.lean'),

@@ -791,6 +791,7 @@ import FromAxioms.BulkTransport
 import FromAxioms.PlaneReflection
 import FromAxioms.BulkPackets
 import FromAxioms.FieldProducts
+import FromAxioms.ConnectedBoundary
 import FromAxioms.SmoothExcitation
 import FromAxioms.AsymptoticGap
 import FromAxioms.BulkReconstruction
@@ -1497,6 +1498,7 @@ Each file follows one step of the page.
 | 9 | `PlaneReflection` | Reflection positivity for all polynomials in future-supported continuum Schwartz tests and quarter-turn symmetry |
 | 9 | `BulkPackets` | Undamped vectors for forward Schwartz sources, their exact continuum Schwinger pairings and real-time boundary values |
 | 9 | `FieldProducts` | Analytic continuation and exponential clustering for two packets of arbitrary finite products of signed forward Schwartz fields |
+| 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
 | 9 | `SmoothExcitation` | A single smooth positive-time source with a nonzero excitation orthogonal to the vacuum and strictly negative fourth cumulant |
 | 9 | `AsymptoticGap`, `BulkReconstruction` | Dimension-independent spectral reconstruction from long-time decay, with a bulk scalar pairing criterion |
 | 9 | `TransferDecay` | Scalar translations and the sharp exponential transfer bound on centered positive-time words |
