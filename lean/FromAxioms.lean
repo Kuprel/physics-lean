@@ -165,6 +165,11 @@ import FromAxioms.QuantumChannels
 import FromAxioms.CodeRecovery
 import FromAxioms.FiveGraph
 import FromAxioms.ChoiRank
+import FromAxioms.SemigroupGenerator
+import FromAxioms.ConditionalChoi
+import FromAxioms.LindbladSplit
+import FromAxioms.LindbladFlow
+import FromAxioms.HamiltonianFlow
 import FromAxioms.StateExtension
 import FromAxioms.Broadcast
 import FromAxioms.BroadcastBasis
@@ -943,6 +948,7 @@ Each file follows one step of the page.
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
 | 5 | `CodeRecovery`, `FiveGraph` | Knill–Laflamme criterion, construction of a recovery channel and exact correction of arbitrary one-qubit noise on the five-cycle |
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
+| 5 | `SemigroupGenerator`, `ConditionalChoi`, `LindbladSplit`, `LindbladFlow`, `HamiltonianFlow` | finite-dimensional Lindblad theorem in both directions and unitary Hamiltonian dynamics |
 | 5 | `StateExtension` | unique linear extension of affine state maps, the idle reference test and the transpose counterexample |
 | 5 | `Broadcast`, `BroadcastBasis`, `Cloning` | exact broadcasting of commuting states and the pure-state cloning criterion |
 | 5 | `Stinespring` | minimum environment dimension, unitary equivalence of dilations and pure-input implementation |

@@ -842,15 +842,11 @@ gibbs-entropy-maximum
      relation with explicit time reversal.
 
 schrodinger-evolution
-  1. Characterize the generators of norm-continuous finite-dimensional
-     quantum dynamical semigroups in Lindblad form. Prove complete
-     positivity of the generated evolution and identify the purely
-     Hamiltonian case.
-  2. Prove the unitary propagator, composition law and convergent
+  1. Prove the unitary propagator, composition law and convergent
      time-ordered expansion for a norm-continuous time-dependent bounded
      Hamiltonian. Bound the truncation error in terms of its integrated
      norm.
-  3. Prove the quantum adiabatic theorem for a smooth finite-dimensional
+  2. Prove the quantum adiabatic theorem for a smooth finite-dimensional
      Hamiltonian with a uniformly isolated spectral band. Bound leakage with
      the run time and compute the geometric phase of a spin in a rotating
      field.
