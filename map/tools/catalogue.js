@@ -6,6 +6,27 @@ fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8')
   if (match) targets.set(match[1], i + 1);
 });
 
+function proofText(body) {
+  const task = {};
+  task.text = body.join(' ');
+  // Retain the numbered proof obligations under a single map ID.
+  // Wrapped prose stays in the same paragraph.
+  if (body.some(line => /^1\. /.test(line))) {
+    const parts = [], intro = [];
+    for (const line of body) {
+      const heading = line.match(/^(\d+)\. (.+)$/);
+      if (heading && Number(heading[1]) === parts.length + 1) {
+        parts.push({ title: heading[2], lines: [] });
+      } else {
+        (parts.length ? parts.at(-1).lines : intro).push(line);
+      }
+    }
+    task.intro = intro.join(' ');
+    task.parts = parts.map(({title, lines}) => ({title, text: lines.join(' ')}));
+  }
+  return task;
+}
+
 // Each unsolved entry names its own map node. Proof tasks can share a result.
 const sections = ['Critical Path', 'Assumptions', 'Other Solved', 'Unsolved'];
 const headings = sections.map(s => s.toUpperCase());
@@ -13,7 +34,7 @@ const headings = sections.map(s => s.toUpperCase());
 const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems']);
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
-  const lines = text.split(/\r?\n/), tasks = [];
+  const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
   let section, next = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -31,6 +52,10 @@ function readTasks(text, nodes) {
     if ((known.get(parent).k === 'as') !== (section === 'Assumptions'))
       throw Error('Assumption in the wrong section or unexpected input at TODO line ' + (i + 1));
     const task = { parent, section, line: i + 1 };
+    if (section !== 'Unsolved') {
+      if (proofIds.has(line)) throw Error('Group repeated TODO ID ' + line + ' under its first heading');
+      proofIds.add(line);
+    }
     if (proof) {
       const { target } = proof;
       if (section === 'Unsolved' || used.has(target) || !targets.has(target))
@@ -40,6 +65,15 @@ function readTasks(text, nodes) {
     }
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
+    // A shared ID stays on the critical path. Its additional tasks have no research destinations.
+    const extra = body.indexOf('Other Solved');
+    if (extra !== -1) {
+      const rest = body.splice(extra).slice(1);
+      if (section !== 'Critical Path' || !body.at(-1)?.startsWith('→') ||
+          !rest.length || rest.some(l => l === 'Other Solved' || l.startsWith('→')))
+        throw Error('Invalid Other Solved subsection at TODO line ' + task.line);
+      task.other = proofText(rest);
+    }
     if (body.at(-1)?.startsWith('→')) {
       const goals = body.pop().slice(1).split(',').map(s => s.trim());
       if (section !== 'Critical Path' || new Set(goals).size !== goals.length ||
@@ -47,22 +81,8 @@ function readTasks(text, nodes) {
         throw Error('Invalid research destination at TODO line ' + i);
       task.goals = goals;
     }
-    task.text = body.join(' ');
-    // Retain the numbered proof obligations under a single map ID.
-    // Wrapped prose stays in the same paragraph.
-    if (section !== 'Unsolved' && body.some(line => /^1\. /.test(line))) {
-      const parts = [], intro = [];
-      for (const line of body) {
-        const heading = line.match(/^(\d+)\. (.+)$/);
-        if (heading && Number(heading[1]) === parts.length + 1) {
-          parts.push({ title: heading[2], lines: [] });
-        } else {
-          (parts.length ? parts.at(-1).lines : intro).push(line);
-        }
-      }
-      task.intro = intro.join(' ');
-      task.parts = parts.map(({title, lines}) => ({title, text: lines.join(' ')}));
-    }
+    if (section === 'Unsolved') task.text = body.join(' ');
+    else Object.assign(task, proofText(body));
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
     if (section === 'Unsolved') {
       const { k, id, t: title, target } = known.get(line);
@@ -154,4 +174,20 @@ function todoCounts(text, nodes) {
   return counts;
 }
 
-module.exports = { todoCounts, readTasks, theoremIndex, checkBranches };
+// Move whole entries, preserving their text and the previous order for ties.
+// Only solid cells in the dependency table count toward the rank.
+function orderAssumptions(text, tasks, model) {
+  const inputs = tasks.filter(t => t.section === 'Assumptions');
+  if (inputs.length < 2) return text;
+  const count = new Map(model.debts.filter(d => d.type === 'as').map(d => [d.id, d.blocks.length]));
+  const lines = text.split('\n');
+  const start = inputs[0].line - 1, end = lines.findIndex(l => l.trimEnd() === 'OTHER SOLVED');
+  const blocks = inputs.map(({ parent, line }, i) => ({
+    size: count.get(parent) || 0,
+    text: lines.slice(line - 1, inputs[i + 1] ? inputs[i + 1].line - 1 : end)
+  }));
+  blocks.sort((a, b) => b.size - a.size);
+  return [...lines.slice(0, start), ...blocks.flatMap(b => b.text), ...lines.slice(end)].join('\n');
+}
+
+module.exports = { todoCounts, readTasks, theoremIndex, checkBranches, orderAssumptions };

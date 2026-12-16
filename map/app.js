@@ -1197,7 +1197,9 @@ ${find}
     return out;
   }
   const index = NODES.map(n => ({
-    tasks: catalogue.tasksFor(n.id).map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
+    tasks: catalogue.tasksFor(n.id).flatMap(t => t.other
+      ? [t, { ...t.other, section: 'Other Solved', parent: t.parent }] : [t])
+      .map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
     n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),

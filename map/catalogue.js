@@ -116,6 +116,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   }
 
   const github = 'https://github.com/kuprel/physics-lean/blob/main/';
+  function proofText(t) {
+    return t.parts ?
+      (t.intro ? `<p>${esc(t.intro)}</p>` : '') +
+      `<ol class="proof-parts">${t.parts.map(part =>
+        `<li><strong>${esc(part.title)}</strong>${part.text ? `<p>${esc(part.text)}</p>` : ''}</li>`).join('')}</ol>` :
+      `<p>${esc(t.text)}</p>`;
+  }
   function taskCard(t, focus) {
     const target = t.target ? `<a class="lean-target" href="${github}lean/UnsolvedTargets.lean#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
     const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
@@ -123,12 +130,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     if (!t.id) {
       const goals = (t.goals || []).map(id =>
         `<a class="question-link" href="#research/${id}">→ ${esc(byId[id].t)}</a>`).join('');
-      const content = t.parts ?
-        (t.intro ? `<p>${esc(t.intro)}</p>` : '') +
-        `<ol class="proof-parts">${t.parts.map(part =>
-          `<li><strong>${esc(part.title)}</strong>${part.text ? `<p>${esc(part.text)}</p>` : ''}</li>`).join('')}</ol>` :
-        `<p>${esc(t.text)}</p>`;
-      return `<article class="work-entry">${row}${content}${goals ? `<div class="task-links">${goals}</div>` : ''}</article>`;
+      const extra = t.other ? `<div class="extra-tasks"><strong>Other Solved</strong> · outside the critical path${proofText(t.other)}</div>` : '';
+      return `<article class="work-entry">${row}${proofText(t)}${goals ? `<div class="task-links">${goals}</div>` : ''}${extra}</article>`;
     }
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
@@ -172,7 +175,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     function draw() {
       const q = input.value.trim(), words = query(q);
       const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
-      const rows = items.filter(t => {
+      // In an individual section show just the work that belongs there.
+      const otherOnly = isProof && select.value === proofSections.other;
+      const rows = items.map(t => {
+        if (!isProof || !t.other || !select.value) return t;
+        const { other, ...main } = t;
+        return otherOnly ? { ...other, parent: t.parent, line: t.line, section: proofSections.other, attached: true } : main;
+      }).filter(t => {
         if (select?.value) {
           const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
           if (label !== select.value) return false;
@@ -185,7 +194,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
         return match(isIndex ? `${t[0]} FromAxioms.${t[0].replace(':', '.')} ${t[3].join(' ')}` :
-          [t.id, t.proofId, t.goals, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text].join(' '), words);
+          [t.id, t.proofId, t.goals, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text, t.other?.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';
@@ -195,7 +204,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         if (limit < rows.length) html += `<button class="load-more">Show ${Math.min(rows.length - limit, 100)} more</button>`;
       } else if (isProof) {
         for (const name of sections) {
-          const entries = rows.filter(t => t.section === name);
+          const entries = rows.filter(t => t.section === name && !t.attached);
           if (!entries.length) continue;
           const counts = name === proofSections.assumptions
             ? plural(entries.length, 'task') + ' · ' +
@@ -203,11 +212,17 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
             : entries.length;
           html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.assumptions)
-            html += '<p class="explain">Assumptions affecting more Critical Path results come first. Ties favor those required by more results across the map. Tasks sharing an assumption stay together.</p>';
+            html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
           if (name === proofSections.other)
             html += '<p class="explain">Most relevant first, with priority given to finite quantum systems and AdS/CFT. Ranks stay the same when you search.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
             `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
+        }
+        const attached = rows.filter(t => t.attached);
+        if (attached.length) {
+          html += `<h3 class="todo-heading">Other Solved under shared IDs <span>${attached.length}</span></h3>` +
+            '<p class="explain">These tasks share a map ID with a Critical Path entry. They are outside the critical path.</p>' +
+            attached.map(t => taskCard(t)).join('');
         }
       } else {
         html += `<div class="work-items">${rows.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;

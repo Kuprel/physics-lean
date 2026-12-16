@@ -75,6 +75,7 @@
 .ranked-tasks li {margin-bottom:.8rem;padding-inline-start:.35rem}
 .ranked-tasks li::marker {font:500 .88rem var(--font-mono);color:var(--ok)}
 .ranked-tasks .work-entry p {margin-bottom:0}
+.extra-tasks {margin-top:1.1rem;border-top:1px solid var(--rule);padding-top:1rem}
 .proof-parts {margin:1rem 0 0;padding-inline-start:1.55rem}
 .proof-parts strong {font-weight:600;line-height:1.4}
 .proof-parts li:last-child {margin-bottom:0}

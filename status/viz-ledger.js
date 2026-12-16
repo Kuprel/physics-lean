@@ -68,7 +68,7 @@
     const rank = new Map(ctx.status.assumptionIds.map((id, index) => [id, index]));
     const allGroups = m.DEBT_TYPES.map(({ key }) => ({
       type: key, label: typeLabel[key], cols: columns.filter(d => d.type === key && active.has(d))
-        .sort((a, b) => key === 'as' ? rank.get(a.id) - rank.get(b.id) : count(b) - count(a))
+        .sort((a, b) => count(b) - count(a) || (key === 'as' ? rank.get(a.id) - rank.get(b.id) : 0))
     })).filter(g => g.cols.length);
     const state = filters(el, ctx, allGroups);
     const name = id => m.byId[id].n || id;
@@ -412,7 +412,7 @@
         : 'All ' + m.edges.length + ' map links are checked. ';
       const count = m.ledger({ listedOnly: true }).columns.filter(d => d.type === 'as').length;
       return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
-        ' in <a href="../#proofs/assumptions">TODO priority order</a>. Select a row to see all its inputs on the map. ' +
+        ' from <a href="../#proofs/assumptions">TODO</a>. The assumptions required by the most results come first. Select a row to see all its inputs on the map. ' +
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },

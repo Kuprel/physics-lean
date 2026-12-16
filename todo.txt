@@ -25,6 +25,36 @@ einstein-equation-from-action
      invariance under admissible changes of asymptotic chart and recover
      the mass of the Schwarzschild end.
   → vacuum-energy-gravity, cosmological-horizon, black-hole-evaporation-unitarity
+  Other Solved
+    1. Vacuum stress and the cosmological term
+       Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
+       the cosmological term under a constant shift of matter energy. Compute
+       the one-loop contribution of a massive scalar in a fixed subtraction
+       scheme.
+    2. Friedmann equations
+       Derive the Friedmann equations for a homogeneous isotropic metric and
+       the conservation law for its matter.
+    3. Cosmological perturbations
+       Derive the linear gauge-invariant equations for scalar and tensor
+       perturbations of a flat expanding universe. Recover the matter-era
+       growing mode and the propagation law for gravitational waves.
+    4. Robertson–Walker geometry
+       Classify complete simply connected homogeneous and isotropic spatial
+       slices by constant sectional curvature. Derive the Robertson–Walker
+       metric under orthogonality of the comoving congruence.
+    5. Vacuum Cauchy problem
+       Prove local existence and geometric uniqueness for smooth vacuum
+       initial data satisfying the constraints. Construct the maximal globally
+       hyperbolic development and prove its uniqueness up to an isometry
+       fixing the initial slice.
+    6. Positive mass theorem
+       Prove the positive mass theorem for complete asymptotically flat
+       time-symmetric three-dimensional initial data with nonnegative scalar
+       curvature, including rigidity in the zero-mass case.
+    7. Halo rotation curves and lensing
+       Derive the rotation curve and weak lensing convergence of a spherical
+       halo with a stated density profile. Recover the enclosed mass from the
+       circular speed under the spherical Newtonian assumptions.
 
 schwarzschild-radius
   1. Birkhoff’s theorem (black hole evaporation)
@@ -35,12 +65,25 @@ schwarzschild-radius
      sphere, the innermost stable circular orbit and the leading perihelion
      advance, light deflection and radar delay.
   → black-hole-evaporation-unitarity, vacuum-energy-gravity
+  Other Solved
+    1. Reissner–Nordström horizons
+       Verify the charged static Einstein–Maxwell solution. Classify its
+       horizons and extremal limit and compute the surface gravity and
+       electrostatic potential on the outer horizon.
+    2. Kerr horizons
+       Verify the Kerr vacuum solution in regular coordinates. Identify the
+       outer horizon and ergosurface and derive the horizon generator, angular
+       velocity, area and surface gravity.
 
 light-sheet-entropy-bound
   Prove the quantum covariant entropy bound for free fields on weakly
   gravitating null slabs. Compare the vacuum-subtracted entropy and modular
   energy with the focusing area loss in the same approximation.
   → imperfect-decoding-entropy
+  Other Solved
+    Prove the quantum null energy condition for a free scalar on a null plane
+    in the regime of locally stationary cuts. State the subtraction and
+    transverse localization used in the second entropy variation.
 
 conditional-area-bound
   For a specified finite encoding, derive the area bound from a verified
@@ -51,11 +94,187 @@ conditional-area-bound
 ASSUMPTIONS
 ===========
 
+given-finite-state-geometry
+  Construct a full dimensional affine bit chart with compact state space
+  and nonempty interior. Relate it to the finite probability coordinates of
+  A7 and A8.
+
+given-pure-state-reachability
+  Identify the pure states and reversible paths of each affine model with
+  the physical sector and its controls. Verify transitivity in the model
+  used by each theorem.
+
+given-weighted-laboratories
+  Construct the weighted cones, normalized tests and bilinear joint
+  probabilities from the operational data. Check the joint tests,
+  conditioning and independent preparations in both orders.
+
+given-exact-bit-tests
+  Supply the calibration and closure argument for each reduced bit model
+  that uses every valid affine test exactly.
+
+given-single-level-face
+  Derive uniqueness of the certain state when a nonconstant available test
+  can also give probability zero.
+
+given-pair-face-calibration
+  Identify the selected two-level face of a pair with the given bit,
+  including its coordinates and its allowed changes.
+
+given-local-pair-actions
+  Construct the reversible action on pairs. Check that independent local
+  changes act as specified on their joint probability tables.
+
+given-pair-control-extension
+  Prove that the face action used by the two-bit argument extends to
+  physical pair controls and restricts correctly in the chosen coordinates.
+
+given-pair-paths
+  Prove continuous reachability for the pure pair states used by the
+  register proof, including its sector and path-lifting conditions.
+
+given-proper-level-faces
+  Show that each adjacent pair of weighted systems has a proper face of the
+  required dimension and supporting test.
+
+given-register-calibration
+  Identify the register preparations and available devices with the pair
+  coordinates at every size. Check readout and routing on the same systems.
+
+given-single-sector
+  Show that the chosen sector label is constant on all pure bit states, or
+  restrict the reconstruction to one sector.
+
+given-control-lifting
+  Show that every operator reachable from the identity has a reachable
+  representative in the laboratory control group.
+
+given-test-limit-closure
+  Prove that an admissible rule uniformly approximated by available tests
+  is itself available. A12 gives approximants at every accuracy.
+
+given-weight-calibration
+  Show that the first coordinate in the weighted bit chart equals one on
+  all normalized laboratory preparations.
+
+given-laboratory-dynamics
+  Construct the admissible reversible changes at each size, with the stated
+  action on normalized states and agreement with the observed tests.
+
+given-signal-access
+  Show that the cone used in the clock and relay arguments describes
+  realizable signals, with the required boundary and clock calibration.
+
+given-inertial-frame-action
+  Derive the transformations between inertial frames, including
+  invertibility and preservation of the full causal order in both
+  directions.
+
+given-scattering-process
+  Specify a hard scattering process with a massless emitted momentum. The
+  observed external lines must be on shell with nonzero momentum
+  denominators. The hard interaction is differentiable and the projected
+  linear equations have regular inverses. The observed amplitude solves
+  these equations at sufficiently small positive frequency. Comparing frames
+  also requires covariant data and a nonzero hard amplitude.
+
+given-static-response
+  Derive that decoupling this channel from every species would eliminate
+  the distant neutral-pair signal. Rule out alternative sources of the
+  tail.
+
+given-collision-tests
+  Establish the required nonzero momentum transfer and invariance of the
+  soft factor in both tested directions for each link in the collision
+  network.
+
+given-connected-collisions
+  Prove that a chain of physically available deflecting collisions connects
+  any two species in the proposed gravitational channel.
+
+given-regular-metric-response
+  Verify that the weak response is linear in the perturbation, four times
+  continuously differentiable at zero momentum, frame covariant, symmetric
+  and transverse. Lean separately verifies these properties for the response
+  obtained from the metric action.
+
+given-wave-spectrum
+  Verify covariance of the momentum spectrum for the general stability
+  argument. For each observable wave at least one sign of its momentum lies
+  in the closure of this spectrum. The helicity and curvature packet
+  construction supplies an example. A22 provides the energy lower bound.
+
+given-two-derivative-electromagnetism
+  Restrict the flat vector field equation to two derivatives and calibrate a
+  local first-order law on affine fields. For the specified two-vector model
+  the inputs are the local quadratic action, the energy trials and the
+  momentum range below the heavy mass. The energy floor restricts the
+  coefficients. A free light wave selects the massless branch.
+
+given-stationary-time-law
+  Derive the continuous stationary time-translation law for the same
+  physical system at every time.
+
+given-free-light-mode
+  Show that the two-vector model admits a free wave with null momentum and
+  nonzero field strength. With stability this fixes the mass term of the
+  light mode.
+
+given-fermion-family
+  Specify the particle types and weak and colour representations in one
+  family. The anomaly calculation constrains the charges for this choice. It
+  leaves the number of copies undetermined.
+
+given-polarization-intensities
+  Take the chiral mode and level-crossing model on a magnetic torus. Each of
+  two probes has normalized spatial profiles, a detector geometry and an
+  offset common to the three polarization settings. For each probe the
+  intensity differences between the shifted settings \(+1,-1\) and the
+  original setting \(0\) must tend to zero as the array grows.
+
+given-horizon-thermometry
+  Justify inferring a temperature from the least imaginary period of the
+  worldline correlator. The wedge proof derives the KMS condition
+  separately. The one-dimensional scalar model now derives the mode
+  normalization and occupation. Applying that model to a particular detector
+  requires the corresponding coupling and calibration.
+
+given-charged-species
+  Supply a species with nonzero electric charge for the calculation of
+  exchange between two like charges.
+
+given-ads-einstein-equation
+  Use the vacuum Einstein equation obtained by varying the gravitational
+  action. Specify the dimension and take \(\Lambda<0\) for the AdS model.
+
+given-null-generator
+  Supply a smooth symmetric metric and its inverse, a finite geodesic and
+  its velocity. In the initial orthonormal chart the velocity is null and
+  nonzero. Lean constructs the transported screen and controls the first
+  caustic.
+
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
   extended Schwarzschild solution. Prove the exterior KMS property in
   normalized Killing time and specify which near-horizon limit agrees with
   Rindler motion.
+
+given-modular-spectrum
+  Derive the left and right cylinder energies from the plane stress by the
+  exponential conformal map. Prove the Casimir shift and the exchange of the
+  thermal and spatial cycles for a modular-invariant torus partition
+  function.
+
+given-spacelike-commutation
+  Derive the required spacelike commutation or no-disturbance identities
+  for the field and laboratory operations from controlled propagation.
+
+given-entropy-flux-bounds
+  For general matter, verify that the entropy flux on each ray is
+  differentiable. Its initial value fits within the rate of area loss, and
+  its derivative is at most \(2\pi/\hbar\) times the null energy density.
+  For slowly varying radiation on a suitable cut, Lean derives both
+  inequalities separately. We use \(c=k_B=1\).
 
 given-capture-heat-bound
   For a quasistationary perturbation of a nonextremal Killing horizon derive
@@ -68,12 +287,6 @@ given-fixed-area-capture
   conditions on the initial mass, record entropy and final area for
   AreaCapacity.Capturable. Bound escaping flux and state the no-leakage
   hypotheses.
-
-given-modular-spectrum
-  Derive the left and right cylinder energies from the plane stress by the
-  exponential conformal map. Prove the Casimir shift and the exchange of the
-  thermal and spatial cycles for a modular-invariant torus partition
-  function.
 
 given-free-field-modes
   1. Free Maxwell field
@@ -101,6 +314,43 @@ given-free-field-modes
      time to a free field of fixed mass must itself be free. Explain the
      obstruction to a global interaction picture.
 
+given-action-symmetries
+  Use identical minimal fermion families and one Higgs doublet. Write the
+  local action in field products after integration by parts. Each derivative
+  acts on a field. Require the stated Lorentz index balance, field-strength
+  contractions and gauge invariance. For the finite quadratic model, specify
+  a finite set of sources with allowed vertices and linear readouts. Zero
+  coefficients contribute nothing and conjugate Yukawa terms give conjugate
+  values.
+
+given-convergent-local-expansion
+  Verify that the action density admits the specified expansion in local
+  field products and that the sum of the absolute values of the evaluated
+  terms is finite at the evaluation point. The two rescalings range from
+  zero to one. The general error estimate takes this as input. For a finite
+  stable quadratic model with allowed sources, a separate proof derives
+  convergence. The finite polynomial classification needs no infinite
+  series.
+
+given-stable-quadratic-energy
+  Use a finite-dimensional real inner product space and a symmetric linear
+  operator. Verify that the quadratic energy is nonnegative after
+  subtracting the vacuum energy. The massive-mode equation uses a standard
+  kinetic term. No positive lower bound on the nonzero eigenvalues is
+  supplied.
+
+given-localized-record
+  Assign each of the \(W\) messages probability \(1/W\). Supply integrable
+  position weights in a region covered by the causal past of the sheet. The
+  local entropy density on the initial slice is at least the record
+  contribution from those weights.
+
+given-closed-entropy-current
+  Construct a causal entropy current that obeys the local second law,
+  matches the area and normal flux of the light sheet and has integrable
+  totals. The net flux through each of the end and side boundaries is
+  nonpositive. The version with leakage keeps both terms in the bound.
+
 given-opposing-light-sheets
   1. Boosted slab
      For a finite boost of a uniform perfect-fluid slab compute the two null
@@ -124,113 +374,6 @@ given-btz-thermal-reference
 given-ryu-takayanagi
   Under the replica assumptions derive the static minimal-length entropy
   rule in three bulk dimensions.
-
-given-finite-state-geometry
-  Construct a full dimensional affine bit chart with compact state space
-  and nonempty interior. Relate it to the finite probability coordinates of
-  A7 and A8.
-
-given-weighted-laboratories
-  Construct the weighted cones, normalized tests and bilinear joint
-  probabilities from the operational data. Check the joint tests,
-  conditioning and independent preparations in both orders.
-
-given-single-sector
-  Show that the chosen sector label is constant on all pure bit states, or
-  restrict the reconstruction to one sector.
-
-given-control-lifting
-  Show that every operator reachable from the identity has a reachable
-  representative in the laboratory control group.
-
-given-pure-state-reachability
-  Identify the pure states and reversible paths of each affine model with
-  the physical sector and its controls. Verify transitivity in the model
-  used by each theorem.
-
-given-test-limit-closure
-  Prove that an admissible rule uniformly approximated by available tests
-  is itself available. A12 gives approximants at every accuracy.
-
-given-weight-calibration
-  Show that the first coordinate in the weighted bit chart equals one on
-  all normalized laboratory preparations.
-
-given-exact-bit-tests
-  Supply the calibration and closure argument for each reduced bit model
-  that uses every valid affine test exactly.
-
-given-single-level-face
-  Derive uniqueness of the certain state when a nonconstant available test
-  can also give probability zero.
-
-given-proper-level-faces
-  Show that each adjacent pair of weighted systems has a proper face of the
-  required dimension and supporting test.
-
-given-pair-face-calibration
-  Identify the selected two-level face of a pair with the given bit,
-  including its coordinates and its allowed changes.
-
-given-local-pair-actions
-  Construct the reversible action on pairs. Check that independent local
-  changes act as specified on their joint probability tables.
-
-given-pair-control-extension
-  Prove that the face action used by the two-bit argument extends to
-  physical pair controls and restricts correctly in the chosen coordinates.
-
-given-pair-paths
-  Prove continuous reachability for the pure pair states used by the
-  register proof, including its sector and path-lifting conditions.
-
-given-register-calibration
-  Identify the register preparations and available devices with the pair
-  coordinates at every size. Check readout and routing on the same systems.
-
-given-laboratory-dynamics
-  Construct the admissible reversible changes at each size, with the stated
-  action on normalized states and agreement with the observed tests.
-
-given-stationary-time-law
-  Derive the continuous stationary time-translation law for the same
-  physical system at every time.
-
-given-inertial-frame-action
-  Derive the transformations between inertial frames, including
-  invertibility and preservation of the full causal order in both
-  directions.
-
-given-signal-access
-  Show that the cone used in the clock and relay arguments describes
-  realizable signals, with the required boundary and clock calibration.
-
-given-spacelike-commutation
-  Derive the required spacelike commutation or no-disturbance identities
-  for the field and laboratory operations from controlled propagation.
-
-given-observer-energy-positivity
-  Derive nonnegativity of the observer energy on every compact spectral
-  window in every future timelike direction. Specify the common vacuum
-  normalization.
-
-given-static-response
-  Derive that decoupling this channel from every species would eliminate
-  the distant neutral-pair signal. Rule out alternative sources of the
-  tail.
-
-given-collision-tests
-  Establish the required nonzero momentum transfer and invariance of the
-  soft factor in both tested directions for each link in the collision
-  network.
-
-given-scattering-process
-  Specify a hard scattering process with a massless emitted momentum. The
-  observed external lines must be on shell with nonzero momentum
-  denominators. The hard interaction is differentiable and the projected
-  linear equations have regular inverses. The observed amplitude solves
-  these equations at sufficiently small positive frequency. Comparing frames
-  also requires covariant data and a nonzero hard amplitude.
 
 given-interacting-field-model
   Specify the vacuum spectrum and linear smeared fields of the interacting
@@ -270,90 +413,6 @@ given-history-translation-spectra
   operations and asymptotic agreement between translated and original
   averages.
 
-given-fermion-family
-  Specify the particle types and weak and colour representations in one
-  family. The anomaly calculation constrains the charges for this choice. It
-  leaves the number of copies undetermined.
-
-given-free-light-mode
-  Show that the two-vector model admits a free wave with null momentum and
-  nonzero field strength. With stability this fixes the mass term of the
-  light mode.
-
-given-charged-species
-  Supply a species with nonzero electric charge for the calculation of
-  exchange between two like charges.
-
-given-regular-metric-response
-  Verify that the weak response is linear in the perturbation, four times
-  continuously differentiable at zero momentum, frame covariant, symmetric
-  and transverse. Lean separately verifies these properties for the response
-  obtained from the metric action.
-
-given-wave-spectrum
-  Verify covariance of the momentum spectrum for the general stability
-  argument. For each observable wave at least one sign of its momentum lies
-  in the closure of this spectrum. The helicity and curvature packet
-  construction supplies an example. A22 provides the energy lower bound.
-
-given-connected-collisions
-  Prove that a chain of physically available deflecting collisions connects
-  any two species in the proposed gravitational channel.
-
-given-two-derivative-electromagnetism
-  Restrict the flat vector field equation to two derivatives and calibrate a
-  local first-order law on affine fields. For the specified two-vector model
-  the inputs are the local quadratic action, the energy trials and the
-  momentum range below the heavy mass. The energy floor restricts the
-  coefficients. A free light wave selects the massless branch.
-
-given-chiral-measure-invariance
-  For the general multiplet calculation, supply the allowed representations,
-  the regulated chiral mode counts and two backgrounds whose chiral indices
-  differ. Verify that the regulated chiral measure is invariant under the
-  specified gauge rotations in both backgrounds. The four charge sums are
-  then consequences.
-
-given-polarization-intensities
-  Take the chiral mode and level-crossing model on a magnetic torus. Each of
-  two probes has normalized spatial profiles, a detector geometry and an
-  offset common to the three polarization settings. For each probe the
-  intensity differences between the shifted settings \(+1,-1\) and the
-  original setting \(0\) must tend to zero as the array grows.
-
-given-chiral-flux-balance
-  For the two flat probes in the magnetic torus model, specify the chiral
-  mode equation, longitudinal levels and normalized crossing profiles. For
-  arbitrarily large compatible arrays, assume an electric flux whose
-  divergence at each cell equals the transferred charge. Require this for
-  both probe settings. The intensity argument can instead construct such
-  fluxes from the measured charges.
-
-given-frame-detector-sources
-  Realize both crossing-current probes for a two-level detector on
-  arbitrarily large compatible arrays. Each cell supplies an outgoing
-  straight current away from the pole, with a regular background. Identify
-  the same local detector protocol and click event in each local inertial
-  frame so that A19 applies.
-
-given-action-symmetries
-  Use identical minimal fermion families and one Higgs doublet. Write the
-  local action in field products after integration by parts. Each derivative
-  acts on a field. Require the stated Lorentz index balance, field-strength
-  contractions and gauge invariance. For the finite quadratic model, specify
-  a finite set of sources with allowed vertices and linear readouts. Zero
-  coefficients contribute nothing and conjugate Yukawa terms give conjugate
-  values.
-
-given-convergent-local-expansion
-  Verify that the action density admits the specified expansion in local
-  field products and that the sum of the absolute values of the evaluated
-  terms is finite at the evaluation point. The two rescalings range from
-  zero to one. The general error estimate takes this as input. For a finite
-  stable quadratic model with allowed sources, a separate proof derives
-  convergence. The finite polynomial classification needs no infinite
-  series.
-
 given-electroweak-parameters
   Use one Higgs doublet with neutral vacuum value \(v/\sqrt 2\), \(v>0\), a
   positive weak coupling and a hypercharge coupling. Each allowed Yukawa
@@ -368,24 +427,11 @@ given-collider-response-scale
   assumes the resulting operator norm bound directly. The numerical
   comparison uses energies up to 13.6 TeV.
 
-given-horizon-thermometry
-  Justify inferring a temperature from the least imaginary period of the
-  worldline correlator. The wedge proof derives the KMS condition
-  separately. The one-dimensional scalar model now derives the mode
-  normalization and occupation. Applying that model to a particular detector
-  requires the corresponding coupling and calibration.
-
 given-scalar-wedge-vacuum
   Verify the scalar Weyl relations and supply a cyclic Gaussian vacuum and a
   tempered spectral measure supported in the forward cone. The measure is
   invariant under the stated boosts and transverse rotation. These data
   determine the correlation function before any thermal relation is imposed.
-
-given-null-generator
-  Supply a smooth symmetric metric and its inverse, a finite geodesic and
-  its velocity. In the initial orthonormal chart the velocity is null and
-  nonzero. Lean constructs the transported screen and controls the first
-  caustic.
 
 given-stationary-horizon-geometry
   Apply the Wald definition of entropy for the Einstein action on a
@@ -393,13 +439,6 @@ given-stationary-horizon-geometry
   adapted frame, the field equations and covariance. The horizon generator
   vanishes there with a fixed nonzero surface gravity. The area coefficient
   is then derived from the charge.
-
-given-stable-quadratic-energy
-  Use a finite-dimensional real inner product space and a symmetric linear
-  operator. Verify that the quadratic energy is nonnegative after
-  subtracting the vacuum energy. The massive-mode equation uses a standard
-  kinetic term. No positive lower bound on the nonzero eigenvalues is
-  supplied.
 
 given-neutral-decay-model
   Use the massless Weyl spin densities, three polarizations for a Z at rest,
@@ -427,13 +466,6 @@ given-gas-sheet-controls
   twist-free beam with geodesic deviation and the null Einstein equation for
   this gas.
 
-given-entropy-flux-bounds
-  For general matter, verify that the entropy flux on each ray is
-  differentiable. Its initial value fits within the rate of area loss, and
-  its derivative is at most \(2\pi/\hbar\) times the null energy density.
-  For slowly varying radiation on a suitable cut, Lean derives both
-  inequalities separately. We use \(c=k_B=1\).
-
 given-radiation-profile
   Use perfect radiation with pressure \(aT^4\) for positive \(a,T\). Assume
   a differentiable temperature and future-directed unit fluid velocity.
@@ -446,27 +478,38 @@ given-radiation-cut
   half as large as at the cut. Allow at least a local thermal length for
   focusing.
 
-given-localized-record
-  Assign each of the \(W\) messages probability \(1/W\). Supply integrable
-  position weights in a region covered by the causal past of the sheet. The
-  local entropy density on the initial slice is at least the record
-  contribution from those weights.
-
-given-closed-entropy-current
-  Construct a causal entropy current that obeys the local second law,
-  matches the area and normal flux of the light sheet and has integrable
-  totals. The net flux through each of the end and side boundaries is
-  nonpositive. The version with leakage keeps both terms in the bound.
-
 given-isolated-rest-frame-slab
   Verify that the beams sample the stress of an isolated body in its rest
   frame. Energy and momentum are conserved with the stated boundary
   conditions and the total spatial momentum vanishes in the chosen frame.
   With these conditions the energy in the width bound is the rest mass.
 
-given-ads-einstein-equation
-  Use the vacuum Einstein equation obtained by varying the gravitational
-  action. Specify the dimension and take \(\Lambda<0\) for the AdS model.
+given-observer-energy-positivity
+  Derive nonnegativity of the observer energy on every compact spectral
+  window in every future timelike direction. Specify the common vacuum
+  normalization.
+
+given-chiral-measure-invariance
+  For the general multiplet calculation, supply the allowed representations,
+  the regulated chiral mode counts and two backgrounds whose chiral indices
+  differ. Verify that the regulated chiral measure is invariant under the
+  specified gauge rotations in both backgrounds. The four charge sums are
+  then consequences.
+
+given-chiral-flux-balance
+  For the two flat probes in the magnetic torus model, specify the chiral
+  mode equation, longitudinal levels and normalized crossing profiles. For
+  arbitrarily large compatible arrays, assume an electric flux whose
+  divergence at each cell equals the transferred charge. Require this for
+  both probe settings. The intensity argument can instead construct such
+  fluxes from the measured charges.
+
+given-frame-detector-sources
+  Realize both crossing-current probes for a two-level detector on
+  arbitrarily large compatible arrays. Each cell supplies an outgoing
+  straight current away from the pole, with a regular background. Identify
+  the same local detector protocol and click event in each local inertial
+  frame so that A19 applies.
 
 OTHER SOLVED
 ============
@@ -707,11 +750,6 @@ horizon-bound-equality
   quasistatic erasure protocol. Quantify the excess heat at finite step
   count and take the zero-error limit after the quasistatic limit.
 
-light-sheet-entropy-bound
-  Prove the quantum null energy condition for a free scalar on a null plane
-  in the regime of locally stationary cuts. State the subtraction and
-  transverse localization used in the second entropy variation.
-
 ads-killing-fields
   Integrate the two local sl₂ actions to the connected isometry action on
   global AdS₃. Determine its kernel on the hyperboloid and describe the
@@ -799,37 +837,6 @@ horizon-temperature
   3. Solve the flat Friedmann equations with a single perfect fluid of
      constant equation-of-state parameter. Derive the radiation and dust
      exponents and classify the particle and event horizons.
-
-einstein-equation-from-action
-  1. Vacuum stress and the cosmological term
-     Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
-     the cosmological term under a constant shift of matter energy. Compute
-     the one-loop contribution of a massive scalar in a fixed subtraction
-     scheme.
-  2. Friedmann equations
-     Derive the Friedmann equations for a homogeneous isotropic metric and
-     the conservation law for its matter.
-  3. Cosmological perturbations
-     Derive the linear gauge-invariant equations for scalar and tensor
-     perturbations of a flat expanding universe. Recover the matter-era
-     growing mode and the propagation law for gravitational waves.
-  4. Robertson–Walker geometry
-     Classify complete simply connected homogeneous and isotropic spatial
-     slices by constant sectional curvature. Derive the Robertson–Walker
-     metric under orthogonality of the comoving congruence.
-  5. Vacuum Cauchy problem
-     Prove local existence and geometric uniqueness for smooth vacuum
-     initial data satisfying the constraints. Construct the maximal globally
-     hyperbolic development and prove its uniqueness up to an isometry
-     fixing the initial slice.
-  6. Positive mass theorem
-     Prove the positive mass theorem for complete asymptotically flat
-     time-symmetric three-dimensional initial data with nonnegative scalar
-     curvature, including rigidity in the zero-mass case.
-  7. Halo rotation curves and lensing
-     Derive the rotation curve and weak lensing convergence of a spherical
-     halo with a stated density profile. Recover the enclosed mass from the
-     circular speed under the spherical Newtonian assumptions.
 
 charge-lie-algebra
   1. Derive the Euclidean Wilson plaquette action and its classical
@@ -1088,16 +1095,6 @@ schrodinger-wave-equation
   2. Derive the harmonic oscillator eigenbasis and propagator on L² of the
      line. Prove completeness of the Hermite functions and the motion and
      spreading of displaced Gaussian states.
-
-schwarzschild-radius
-  1. Reissner–Nordström horizons
-     Verify the charged static Einstein–Maxwell solution. Classify its
-     horizons and extremal limit and compute the surface gravity and
-     electrostatic potential on the outer horizon.
-  2. Kerr horizons
-     Verify the Kerr vacuum solution in regular coordinates. Identify the
-     outer horizon and ergosurface and derive the horizon generator, angular
-     velocity, area and surface gravity.
 
 einstein-tensor-conservation
   Construct normal coordinates from the exponential map and derive the

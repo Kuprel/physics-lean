@@ -58,6 +58,8 @@ test('Status shows each listed assumption once without changing proof status', (
   const model = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const all = model.ledger(), shown = model.ledger({ listedOnly: true });
   const ids = shown.columns.filter(d => d.type === 'as').map(d => d.id);
+  const totals = status.assumptionIds.map(id => shown.rows.filter(r => r.marks.some(d => d.id === id)).length);
+  assert.deepEqual([...totals], [...totals].sort((a, b) => b - a), 'TODO and Status put the most required inputs first');
   assert.equal(ids.length, expected.size);
   assert.deepEqual(new Set(ids), expected);
   const visible = new Set(shown.columns);

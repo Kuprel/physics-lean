@@ -5,13 +5,13 @@ const { todoCounts, readTasks, theoremIndex, checkBranches } = require('./catalo
 
 test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
   const nodes = [
-    { id: 'bell', k: 'pr' },
+    { id: 'bell', k: 'pr' }, { id: 'extension', k: 'pr' },
     { id: 'visibility', k: 'op', t: 'Visibility', target: 'visibility' },
     { id: 'multiple', k: 'op', t: 'Multiple copies', target: 'manyCopyNonlocality' }
   ];
   const parse = (entries, supplied = nodes) => readTasks([
     'CRITICAL PATH', 'bell', '  A proof task.',
-    'ASSUMPTIONS', 'OTHER SOLVED', 'bell', '  An extension.',
+    'ASSUMPTIONS', 'OTHER SOLVED', 'extension', '  An extension.',
     'UNSOLVED', ...entries
   ].join('\n'), supplied);
   const first = 'visibility\n  First question\n  continued.', second = 'multiple\n  A second question.';
@@ -28,6 +28,23 @@ test('an open problem keeps its stable ID and Lean target when TODO is reordered
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'visibility' }))), /repeated Lean target/);
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, target: 'noSuchTarget' }))), /Missing/);
   assert.throws(() => parse([first, second], nodes.map(n => ({ ...n, k: 'op' }))), /Proof task needs/);
+});
+
+test('one TODO heading groups work across sections without adding critical tasks', () => {
+  const nodes = [{id: 'bell', k: 'pr'}, {id: 'visibility', k: 'op', t: 'Visibility', target: 'visibility'}];
+  const text = [
+    'CRITICAL PATH', 'bell', '  1. Prerequisite', '  → visibility',
+    '  Other Solved', '    1. Extension', '    2. Example',
+    'ASSUMPTIONS', 'OTHER SOLVED', 'UNSOLVED', 'visibility', '  Question.'
+  ].join('\n');
+  const tasks = readTasks(text, nodes);
+  assert.equal(tasks.length, 2);
+  assert.equal(tasks[0].parts.length, 1);
+  assert.deepEqual(tasks[0].goals, ['visibility']);
+  assert.deepEqual(tasks[0].other.parts.map(t => t.title), ['Extension', 'Example']);
+  assert.equal(todoCounts(text, nodes).proofs, 1);
+  assert.throws(() => readTasks(text.replace('UNSOLVED', 'bell\n  Extra\nUNSOLVED'), nodes), /Group repeated TODO ID bell/);
+  assert.throws(() => readTasks(text.replace('  → visibility\n', ''), nodes), /Invalid Other Solved/);
 });
 
 test('history counts each TODO task even when its ID lands before its map node', () => {
@@ -161,4 +178,28 @@ test('each question opens its exact TODO text from its box and its related resul
       assert.ok(catalogue.tasksFor(id).includes(q));
     }
   }
+});
+
+test('a shared ID renders once and each filter shows its own tasks', () => {
+  const fields = {};
+  const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
+  const tasks = [{ section: 'Critical Path', parent: 'bell', text: 'Prerequisite', line: 1,
+    other: { text: 'Extension' } }];
+  const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
+    document: { getElementById: () => page }, history: { replaceState() {} } });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
+  const catalogue = ctx.window.createCatalogue({ byId: {bell: {t: 'Bell'}}, esc: String });
+  const results = () => fields['.entries'].innerHTML;
+  catalogue.catalogue('proofs', '');
+  assert.equal(results().match(/href="#bell"/g).length, 1);
+  assert.match(results(), /Prerequisite.*Extension/);
+  fields.input.value = 'Extension';
+  fields.input.input();
+  assert.match(results(), /Extension/);
+  catalogue.catalogue('proofs', 'critical');
+  assert.match(results(), /Prerequisite/);
+  assert.doesNotMatch(results(), /Extension/);
+  catalogue.catalogue('proofs', 'other');
+  assert.match(results(), /Extension/);
+  assert.doesNotMatch(results(), /Prerequisite/);
 });
