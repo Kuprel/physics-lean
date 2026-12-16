@@ -183,6 +183,7 @@ ORDER = [
     ('CodeRecovery', '5 · CodeRecovery', 'FromAxioms/CodeRecovery.lean'),
     ('FiveGraph', '5 · FiveGraph', 'FromAxioms/FiveGraph.lean'),
     ('ChoiRank', '5 · ChoiRank', 'FromAxioms/ChoiRank.lean'),
+    ('StateExtension', '5 · StateExtension', 'FromAxioms/StateExtension.lean'),
     ('Stinespring', '5 · Stinespring', 'FromAxioms/Stinespring.lean'),
     ('FlaggedErasure', '5 · FlaggedErasure', 'FromAxioms/FlaggedErasure.lean'),
     ('ErasureOverlap', '5 · ErasureOverlap', 'FromAxioms/ErasureOverlap.lean'),
