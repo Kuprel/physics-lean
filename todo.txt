@@ -7,15 +7,11 @@ charged-scalar-field
     four-point function.
 
 electron-shells
-  - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
-    electrostatic inequality imply a lower energy bound linear in particle count
-    for Coulomb matter with bounded nuclear charges.
   - Derive the spin-orbital spectrum and the complete Slater determinant basis
     for noninteracting electrons in a confining potential, linking the continuum
     Hamiltonian to the orbital filling and shell multiplicity formulas.
-  - The Slater determinant energy is the Hartree–Fock functional with direct and
-    exchange terms. Stationarity under orbital orthonormality gives the
-    Hartree–Fock equations.
+  - Extend the finite-basis Slater energy and Hartree–Fock equations to the
+    continuum Coulomb interaction, justifying the integrals and variations.
   - For weak BCS pairing with attraction g > 0, constant density of states N₀ per
     spin and cutoff energy E_c, the zero-temperature gap satisfies Δ₀ ∼ 2E_c
     exp(−1/(gN₀)) and Δ₀/(k_B T_c) → π exp(−γ) as gN₀ → 0, with Euler’s constant
