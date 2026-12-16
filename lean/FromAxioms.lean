@@ -798,6 +798,7 @@ import FromAxioms.PlaneReflection
 import FromAxioms.BulkPackets
 import FromAxioms.FieldProducts
 import FromAxioms.PacketMoments
+import FromAxioms.PacketCost
 import FromAxioms.SlabContraction
 import FromAxioms.SlabSpace
 import FromAxioms.SlabMoments
@@ -1539,6 +1540,7 @@ Each file follows one step of the page.
 | 9 | `BulkPackets` | Undamped vectors for forward Schwartz sources, their exact continuum Schwinger pairings and real-time boundary values |
 | 9 | `FieldProducts` | Analytic continuation and exponential clustering for two packets of arbitrary finite products of signed forward Schwartz fields |
 | 9 | `PacketMoments` | Growth of even scalar moments with an exponent linear in the number of signed fields |
+| 9 | `PacketCost` | Moment envelopes after raising the error order to absorb earlier scalar insertions |
 | 9 | `SlabContraction` | Bounded insertions in a Euclidean time slab contract the reflected norm by alternating with their time reverses |
 | 9 | `SlabSpace` | Realization of a bounded time slab between physical states evolving under the original scalar Hamiltonian |
 | 9 | `SlabMoments` | Convergence after removing the middle clipping cutoff for every reversible scalar slab across two independent complex time gaps |
