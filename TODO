@@ -1,13 +1,6 @@
 CRITICAL PATH
 =============
 
-particle-exchange-sign
-  Compute the fundamental group of the configuration space of
-  indistinguishable particles in three spatial dimensions and in the plane.
-  Derive the one-dimensional exchange phases from permutation and braid
-  representations respectively.
-  → spacetime-dimension
-
 massive-particle-representation
   Prove the Galilean contraction on specified smooth massive wave packets
   after removing the rest phase. Recover the mass central charge in the

@@ -16,6 +16,17 @@ import FromAxioms.NoisyBell
 import FromAxioms.Relativity
 import FromAxioms.Spin
 import FromAxioms.Exchange
+import FromAxioms.ExchangePhases
+import FromAxioms.ParticleConfigurations
+import FromAxioms.PolygonalLoops
+import FromAxioms.SpatialExchange
+import FromAxioms.GeometricBraids
+import FromAxioms.PositiveBraids
+import FromAxioms.CrossingTransport
+import FromAxioms.PlanarCharts
+import FromAxioms.PlanarMotions
+import FromAxioms.BraidPresentation
+import FromAxioms.PlanarExchange
 import FromAxioms.Forces
 import FromAxioms.HigherSpin
 import FromAxioms.Gauge
@@ -812,6 +823,10 @@ Each file follows one step of the page.
 | 7 | `CircleWeight`, `ShearRadius`, `LightModes`, `CyclicMatch`, `LightExhaustion`, `AllParticles` | complete Wigner classification with one unique massive spin, finite helicity or continuous spin label |
 | 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
+| 8 | `ExchangePhases`, `ParticleConfigurations`, `PolygonalLoops`, `SpatialExchange` | exchange phases of permutations and Artin braids, the configuration covering and the fundamental group in three dimensions |
+| 8 | `GeometricBraids` | the planar configuration group as geometric braids with the strand stacking law |
+| 8 | `PositiveBraids`, `CrossingTransport`, `PlanarCharts`, `PlanarMotions`, `BraidPresentation` | the Artin presentation of the planar configuration group by reading and realizing crossings |
+| 8 | `PlanarExchange` | positive exchanges fixing every other particle and the classification of planar phases at any base configuration |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
