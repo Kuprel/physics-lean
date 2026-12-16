@@ -26,8 +26,9 @@ does not impose time regularity. A20 and A21 refer to
 the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
 HilbertClocks.lean, ChannelReadings.lean, CollisionCell.lean,
-LocalGenerators.lean, MetricReadings.lean and VectorReadings.lean state the experiment-specific
-clauses below.
+LocalGenerators.lean, FrameReadings.lean, MassReadings.lean,
+MetricReadings.lean, VectorReadings.lean and WaveReadings.lean state the
+experiment-specific clauses below.
 ScatteringProbes.lean and ScatteringReadings.lean define the isolated
 scattering tests. LaboratoryNames.lean defines the optional presentations
 of controls and bit charts under A10 and A6.
@@ -175,6 +176,8 @@ A19. Local relativity
 FromAxioms.SourceNode.A19
 FromAxioms.SourceNode.A19.finiteClock
 FromAxioms.SourceNode.A19.records
+FromAxioms.SourceNode.A19.rod
+FromAxioms.SourceNode.A19.massClock
 FromAxioms.SourceNode.A19.hilbertClock
 FromAxioms.SourceNode.A19.collision
 FromAxioms.SourceNode.A19.closedCell
@@ -199,6 +202,17 @@ probability is positive. A local handoff is possible at coincident labels.
 Two possible transfers sharing an intermediate event can be relayed.
 Each possible event pair counts as a controlled influence for A20 and A21,
 using its measured time and distance in every frame.
+
+For a rod comparison in the record experiment, each observer reports
+a binary probability for the same pair of events. Whenever the events
+are simultaneous in that observer's frame, this probability is an
+injective function of their spatial distance. All frames use one scale.
+
+For a straight free flight of positive mass m, each future timelike
+segment has a rest frame in the experiment. In three spatial dimensions,
+a binary test of the accumulated action uses one injective scale in all
+frames. The action depends on the displacement. At rest its value after
+time t > 0 is −mc²t, where c is the speed limit of the record experiment.
 
 For an isolated Hilbert system, each reading t labels a reversible map
 D(t) from a common reference, preserving complex overlaps measured with a
@@ -325,6 +339,7 @@ The upper bound need not be sharp.
 A22. Energy lower bound
 FromAxioms.SourceNode.A22
 FromAxioms.SourceNode.A22.vectorTrials
+FromAxioms.SourceNode.A22.packetClock
 Every defined physical time-translation generator has a spectrum bounded
 below.
 
@@ -332,6 +347,12 @@ In a quadratic two-vector experiment with positive heavy mass, one
 physical generator with closed spectrum and one vacuum offset serve all
 trials. For each trial and every positive tolerance an attainable energy
 is at most the offset plus the trial energy plus the tolerance.
+
+For the weak metric experiment, one physical time generator serves
+both graviton helicities and the allowed scalar curvature packets of
+the measured response. For every packet, the clock's energy distribution
+is supported in that generator's spectrum. Its characteristic function
+agrees at every time with the packet's time-translation overlap.
 
 A23. Attraction
 FromAxioms.SourceNode.A23

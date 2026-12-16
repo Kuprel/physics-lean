@@ -14,6 +14,11 @@ import FromAxioms.ScatteringExample
 import FromAxioms.ScatteringSources
 import FromAxioms.FieldCalibration
 import FromAxioms.MetricReadings
+import FromAxioms.FrameReadings
+import FromAxioms.MassReadings
+import FromAxioms.ParticleReadings
+import FromAxioms.WaveReadings
+import FromAxioms.ChartSymmetries
 import FromAxioms.MatterCalibration
 import FromAxioms.ProbeIntensities
 import FromAxioms.HorizonCalibration
@@ -1381,6 +1386,8 @@ Each file follows one step of the page.
 | 6–11 | `PhysicalSources` | A19–A26 for local frames, propagation, spectra and neutral bodies |
 | Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
 | 6 | `RecordSignals` | Maximum attainable speed, the transfer cone, relay calibration and changes of chart from A19–A21 |
+| 6 | `MassReadings` | the measured free action and mass shell from a rest clock |
+| 6 | `FrameReadings` | intervals, reciprocal rates and boosts from a shared rod test |
 | 6 | `HilbertClocks` | Stationary Hilbert propagation and Stone's generator from measured comparisons |
 | 9 | `ScatteringProbes` | Small-perturbation tests for internal and external inverses |
 | 9 | `ScatteringReadings` | Phase measurements, soft scattering and frame comparisons |
@@ -1831,6 +1838,7 @@ Each file follows one step of the page.
 | 9 | `SpinTwoShear`, `SpinTwoDynamics` | identify the action selected by stability, remove the divergence and compute the shear energy and the sign of the static response |
 | 9 | `WeakFrames`, `WeakAlignment`, `WeakPlane`, `WeakClassification` | derive the two-parameter conserved quadratic symbol from Lorentz covariance and symmetry |
 | 9 | `MetricReadings` | the weak metric response as a derivative of calibrated finite readings |
+| 9 | `WaveReadings` | observable packets, the energy floor and the linearized Einstein operator |
 | 9 | `WeakTaylor`, `WeakLimit`, `WeakResponse` | derive the long-wavelength limit of a smooth response and bound the fourth-order error in every direction |
 | 9 | `WeakSpectrum`, `WeakShear` | a positive spectral representation of one shear measurement forces a nonzero quadratic term and fixes its coefficient |
 | 9 | `WeakProfile`, `WeakExamples` | a nonreciprocal model with a massive correction and a fourth-order counterexample to symmetry alone |
@@ -1875,6 +1883,8 @@ Each file follows one step of the page.
 | 3 | `BitRotations` | Weight planes, transitive rotations and pole stabilizers for operational bits. |
 | 7 | `MeasuredFrames` | The two lifts of a calibrated frame and their action on particle waves. |
 | 7 | `SectorLabels` | Classification of measured spin labels and independence of momentum frames. |
+| 7 | `ChartSymmetries` | symmetries of measured records and the particle labels they distinguish |
+| 7 | `ParticleReadings` | spin lifts and particle waves fitted to measured event labels |
 | 7 | `StationaryTranslations` | Joint spectral measure of stationary two-time translations. |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |

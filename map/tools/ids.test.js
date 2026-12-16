@@ -249,15 +249,55 @@ test('record transfers supply the signal cone, relay test and frame order', () =
     assert.equal(link.path[0], byId[to].mainProof);
     assert.equal(link.path.at(-1), source);
   }
-  for (const child of ['affine-lorentz-transformations', 'inertial-frame-transformations', 'invariant-speed']) {
-    const link = links[frames + '>' + child];
-    assert.equal(link.kind, 'premise');
-    assert.equal(link.suppliedBy, byId[frames].mainProof);
-    assert.equal(link.path.at(-1), 'CausalFrames:Causal');
-    assert.equal(graph.info[child].strict, false);
+});
+
+test('shared rods and rest clocks calibrate the measured frames and particle results', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const rows = graph.ledger({ listedOnly: true }).rows;
+  const a19 = 'a19-local-relativity', rod = 'rod-calibration', shell = 'mass-shell';
+  const sources = new Set([a19, 'a20-forward-causality', 'a21-finite-propagation-speed']);
+  for (const [id, proof] of [
+    ['rod-calibration', 'FrameReadings:rod_calibration'],
+    ['affine-lorentz-transformations', 'FrameReadings:affine_frames'],
+    ['frame-counterexamples', 'FrameReadings:excluded_dilation'],
+    ['inertial-frame-transformations', 'FrameReadings:aligned_boost'],
+    ['invariant-speed', 'FrameReadings:invariant_speed'],
+    ['mass-shell', 'MassReadings:mass_shell'],
+    ['lorentz-double-cover', 'ParticleReadings:double_cover'],
+    ['massive-particle-representation', 'ParticleReadings:massive_waves'],
+    ['spin-quantization', 'ParticleReadings:spin_labels'],
+    ['half-integer-helicity', 'ParticleReadings:helicity_labels'],
+    ['particle-hilbert-spaces', 'ParticleReadings:hilbert'],
+    ['momentum-frame-equivalence', 'ParticleReadings:momentum_frames'],
+    ['projective-poincare-lift', 'ParticleReadings:projective'],
+    ['particle-irreducibility', 'ChartSymmetries:irreducible'],
+    ['particle-representation-equivalence', 'ChartSymmetries:labels'],
+    ['continuous-spin', 'ChartSymmetries:continuous_spin'],
+    ['continuous-spin-labels', 'ChartSymmetries:continuous_labels'],
+    ['positive-energy-families', 'ChartSymmetries:positive_energy']
+  ]) {
+    assert.equal(byId[id].mainProof, proof, id);
+    assert.deepEqual(new Set(status.leanAxioms[id]), sources, id);
+    assert.ok(graph.info[id].strict && rows.find(row => row.n.id === id).done, id);
   }
-  // The separate corollary on finite rays does not derive the massive particle representation.
-  assert.equal(graph.info['massive-particle-representation'].strict, false);
+  assert.equal(links[a19 + '>' + rod].path.at(-1), 'FrameReadings:FromAxioms.SourceNode.A19.rod');
+  assert.equal(links[a19 + '>' + shell].path.at(-1), 'MassReadings:FromAxioms.SourceNode.A19.massClock');
+  for (const [from, to] of [
+    ['inertial-frame-action', rod],
+    [rod, 'affine-lorentz-transformations'],
+    ['affine-lorentz-transformations', 'inertial-frame-transformations'],
+    ['inertial-frame-transformations', 'invariant-speed'],
+    ['invariant-speed', shell],
+    [rod, 'lorentz-double-cover'],
+    ['lorentz-double-cover', 'massive-particle-representation'],
+    ['massive-particle-representation', 'spin-quantization'],
+    ['particle-hilbert-spaces', 'momentum-frame-equivalence']
+  ]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof', to);
+    assert.equal(link.path[0], byId[to].mainProof, to);
+    assert.equal(link.path.at(-1), byId[from].mainProof, from);
+  }
 });
 
 test('spacelike field commutation uses the field clause and the speed bound', () => {
@@ -376,7 +416,7 @@ test('closed-cell momentum and the same deflections give universal coupling', ()
   assert.ok(byId[cells].lean.includes('CollisionCell:separated_pairs'));
 });
 
-test('A19 gives the measured response and its error bound before the wave spectrum', () => {
+test('A19 gives wave coverage before A22 supplies the common packet energy floor', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const rows = graph.ledger({ listedOnly: true }).rows;
   const a19 = 'a19-local-relativity', response = 'regular-metric-response';
@@ -386,20 +426,39 @@ test('A19 gives the measured response and its error bound before the wave spectr
   assert.ok(!read('todo.txt').split('\n').includes('given-' + response));
   assert.deepEqual(Array.from(links[a19 + '>' + response].path),
     ['MetricReadings:regular_metric_response', 'MetricReadings:FromAxioms.SourceNode.A19.metric']);
-  for (const id of [response, order]) {
+  const wave = 'wave-spectrum', equation = 'linearized-einstein-equation', a22 = 'a22-energy-lower-bound';
+  assert.equal(canonical('given-wave-spectrum'), wave);
+  assert.ok(!status.assumptionIds.includes('given-wave-spectrum'));
+  assert.ok(!read('todo.txt').split('\n').includes('given-wave-spectrum'));
+  assert.equal(byId[wave].mainProof, 'WaveReadings:wave_spectrum');
+  assert.equal(byId[spin].mainProof, 'WaveReadings:reciprocity');
+  assert.equal(byId[equation].mainProof, 'WaveReadings:linearized_einstein');
+  const tensor = 'einstein-tensor-linearization';
+  assert.equal(byId[tensor].mainProof, 'WaveReadings:tensor_limit');
+  for (const id of [response, order, wave]) {
     assert.deepEqual(Array.from(status.leanAxioms[id]), [a19], id);
     assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
   }
-  for (const [from, to] of [[response, order], [order, spin]]) {
+  for (const [from, to] of [
+    [response, order], [response, wave], [wave, spin], [spin, equation], [order, equation], [equation, tensor]
+  ]) {
     const link = links[from + '>' + to];
     assert.equal(link.kind, 'proof');
     assert.equal(link.path[0], byId[to].mainProof);
     assert.equal(link.path.at(-1), byId[from].mainProof);
-    assert.ok(!link.breaks?.length);
+    // The geometric limit is independent of the separate matter coupling result.
+    assert.deepEqual(Array.from(link.breaks || []), to === tensor ? ['universal-gravitational-coupling'] : []);
   }
-  assert.deepEqual(new Set(status.leanAxioms[spin]), new Set([a19, 'a22-energy-lower-bound']));
-  assert.equal(graph.info[spin].strict, false);
-  assert.ok(rows.find(r => r.n.id === spin).marks.some(d => d.id === 'given-wave-spectrum'));
+  assert.deepEqual(Array.from(links['einstein-tensor-conservation>' + tensor].path), [
+    'WaveReadings:tensor_limit', 'Curvature:weak_field_conservation_from_bianchi',
+    'Curvature:einstein_tensor_conserved'
+  ]);
+  assert.equal(links[a22 + '>' + spin].path.at(-1), 'WaveReadings:FromAxioms.SourceNode.A22.packetClock');
+  for (const id of [spin, equation, tensor]) {
+    assert.deepEqual(new Set(status.leanAxioms[id]), new Set([a19, a22]), id);
+    assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
+  }
+  assert.ok(byId[spin].lean.includes('WaveReadings:nonlinear_excluded'));
   assert.ok(byId[response].lean.includes('MetricReadings:excludes_contact'));
   assert.ok(byId[response].lean.includes('MetricReadings:Example.finite_imbalance'));
 });

@@ -68,7 +68,12 @@ these results for the same species and collision links. Separate pairs
 can pass every local comparison without sharing a coupling.
 MetricReadings.regular_metric_response derives regularity of the measured
 first variation from A19 and A19.metric. Its low_energy bound holds before
-the wave spectrum and energy floor enter MetricReadings.gravity.
+any assumption on the packet clock. WaveReadings.wave_spectrum proves
+coverage and covariance for the joint spectrum of the measured packets.
+WaveReadings.reciprocity uses A22.packetClock and A22 to obtain a common
+lower bound and select the graviton spectrum. WaveReadings.linearized_einstein
+and WaveReadings.tensor_limit identify the leading response and its
+geometric meaning for a plane wave.
 LocalGenerators.null_generator uses A19.nullChart for a positive local
 interval. Continuing to a prescribed distant endpoint needs more geometry.
 VectorReadings.two_derivative_electromagnetism combines A19.flux, A22 and
@@ -79,8 +84,15 @@ derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.
 Its bit reports feasibility from the set of possible transfers.
 RecordSignals.inertial_frame_action supplies H045 in unit-speed coordinates
-and proves preservation and reflection of timelike order. Clock-rate
-reciprocity and the existence of a nonzero boost remain separate inputs.
+and proves preservation and reflection of timelike order. FrameReadings.rod_calibration
+derives reciprocal clock rates from A19.rod in at least two spatial
+dimensions. The boost law applies to each aligned frame change.
+The rod test alone does not provide a moving frame.
+MassReadings.proper_time and MassReadings.mass_shell use A19.massClock
+for the rest frame and the rest rate in three spatial dimensions.
+ParticleReadings fits the spin lifts to proper measured frame changes.
+ChartSymmetries derives irreducibility and the label tests for the
+constructed families under symmetries of the signal and rod measurements.
 
 FieldLocality.spacelike_commutation uses A20, including A20.field, and A21.
 A changed remote binary frequency would require a controlled influence.
@@ -4723,6 +4735,14 @@ S33h  FromAxioms.SourceNode.A19.metric D p
       joint smoothness near zero momentum and drive
       MetricReadings.regular_metric_response, MetricReadings.low_energy
 
+S33i  FromAxioms.SourceNode.A19.rod D r
+      A shared injective rod scale for simultaneous event pairs
+      FrameReadings.rod_calibration, FrameReadings.affine_frames
+
+S33j  FromAxioms.SourceNode.A19.massClock D m S p
+      Rest frames for timelike flights, action scale and rest rate
+      MassReadings.proper_time, MassReadings.charges_iff, MassReadings.mass_shell
+
 A20. Forward causality
 ----------------------
 
@@ -4756,6 +4776,10 @@ S36   FromAxioms.SourceNode.A22 s
 
 S36b  FromAxioms.SourceNode.A22.vectorTrials s gen vac M g b d u v
       VectorReadings.attainable, VectorReadings.two_derivative_electromagnetism
+
+S36c  FromAxioms.SourceNode.A22.packetClock s (MetricReadings.response D)
+      One physical generator for all helicity and curvature packet clocks
+      WaveReadings.reciprocity, WaveReadings.linearized_einstein, WaveReadings.tensor_limit
 
 A25. Inverse-power lower bound
 ------------------------------

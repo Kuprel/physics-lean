@@ -76,8 +76,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   example, while two isolated pairs can have different couplings.
 * [Weak metric measurements](FromAxioms/MetricReadings.lean) derive the
   unique linear response, its four momentum derivatives and the long-wave
-  error bound from A19. The stability argument still uses wave coverage
-  and the A22 energy floor.
+  error bound from A19. [Wave readings](FromAxioms/WaveReadings.lean)
+  construct a covariant spectrum covering the observable waves. A22
+  applies to one clock for all packets. Its common energy floor selects
+  the linearized Einstein operator up to scale. The long-wave limit
+  agrees with the geometric tensor for a single plane wave.
 * [Local generators](FromAxioms/LocalGenerators.lean) construct and transport
   a null ray from A19 chart data on a positive local interval.
 * [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and
@@ -88,8 +91,16 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   speeds have a positive maximum. The event labels in each frame are
   bijective. Two incomparable intermediate events distinguish a timelike
   interval from a light ray, giving a frame-independent relay test.
-  This construction leaves clock-rate reciprocity and boost availability
-  as separate questions.
+* [Rod comparisons](FromAxioms/FrameReadings.lean) remove the uniform
+  dilation and give reciprocal rates and affine Lorentz maps in finite
+  spatial dimension at least two. [Massive clocks](FromAxioms/MassReadings.lean)
+  turn a rest rate into the action and measured energy and momentum of
+  a free flight in three spatial dimensions.
+* [Particle readings](FromAxioms/ParticleReadings.lean) fit the two spin
+  lifts to proper frame changes. [Chart symmetries](FromAxioms/ChartSymmetries.lean)
+  give irreducibility and label equivalence under symmetries of the
+  measured signal and rod tests. The available laboratory changes can
+  form a smaller group.
 * [BitBall](FromAxioms/BitBall.lean#L130) puts the original preparations
   in bijection with the closed ball. The pure states fill the sphere.
   Two states can be distinguished with certainty if and only if they

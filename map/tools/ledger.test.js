@@ -401,8 +401,8 @@ test('all green map results have checked foundations and agree with Status', () 
   for (const id of [spin, equation]) {
     assert.equal(links[order + '>' + id].kind, 'proof');
     assert.ok(m.info[id].leanAxioms.includes('a22-energy-lower-bound'), id);
-    assert.ok(!m.info[id].strict && m.info[id].ancestors.has('regular-metric-response'), id);
-    assert.ok(m.info[id].ancestors.has('given-wave-spectrum'), id);
+    assert.ok(m.info[id].strict && m.info[id].ancestors.has('regular-metric-response'), id);
+    assert.ok(m.info[id].ancestors.has('wave-spectrum'), id);
   }
   assert.equal(links[spin + '>' + equation].kind, 'proof');
   assert.ok(m.byId[equation].lean.includes('MetricResponse:physical'));

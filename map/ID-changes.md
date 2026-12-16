@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (37)
+## Assumptions (38)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-wave-spectrum` | [`wave-spectrum`](https://kuprel.github.io/physics-lean/#wave-spectrum) |
 | `given-regular-metric-response` | [`regular-metric-response`](https://kuprel.github.io/physics-lean/#regular-metric-response) |
 | `given-connected-collisions` | [`connected-collisions`](https://kuprel.github.io/physics-lean/#connected-collisions) |
 | `given-scattering-process` | [`scattering-process`](https://kuprel.github.io/physics-lean/#scattering-process) |

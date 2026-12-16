@@ -15,10 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-wave-spectrum
-  The momentum spectrum is covariant. For every observable wave with momentum p,
-  its closure contains p or −p.
-
 given-free-light-mode
   For positive heavy mass and the calibrated trial energies, the source-free
   two-vector equations admit a homogeneous static solution with nonzero light
