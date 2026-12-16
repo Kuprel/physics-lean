@@ -14,9 +14,6 @@ charged-scalar-field
   - Forest subtraction makes each order of massive four-dimensional scalar
     perturbation theory finite at nonexceptional momenta, including overlapping
     ultraviolet subdivergences.
-  - For canonical single-field slow roll in the adiabatic vacuum, the leading
-    dimensionless spectra at k = aH are P_R = H²/(8π²εM²) and P_T = 2H²/(π²M²),
-    with reduced Planck mass M, ε = −Ḣ/H² and ℏ = c = 1.
 
 hawking-temperature
   - After collapse to a Schwarzschild black hole, a massless scalar has late-time

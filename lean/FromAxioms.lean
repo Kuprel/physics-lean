@@ -263,6 +263,8 @@ import FromAxioms.Thermal
 import FromAxioms.WorkStatistics
 import FromAxioms.LinearResponse
 import FromAxioms.PhotonFluid
+import FromAxioms.AdiabaticMode
+import FromAxioms.SlowRollSpectra
 import FromAxioms.ChargedHorizon
 import FromAxioms.CanonicalEnergy
 import FromAxioms.Passivity
@@ -1412,6 +1414,7 @@ Each file follows one step of the page.
 | The edge | `WorkStatistics` | Two energy measurements, Crooks reversal, Jarzynski equality and mean work |
 | The edge | `LinearResponse` | Kubo response from time evolution and fluctuation–dissipation from KMS |
 | The edge | `PhotonFluid` | FLRW photon and blackbody redshift, acoustic speed and comoving sound horizon |
+| The edge | `AdiabaticMode`, `SlowRollSpectra` | Adiabatic vacuum modes, leading frozen scalar and tensor spectra and the finite-time correction |
 | The edge | `ChargedHorizon` | charged horizon roots, surface gravity and Kerr–Newman first-law variations |
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |
 | The edge | `Passivity` | commutation and the ordering of populations forced by passivity |

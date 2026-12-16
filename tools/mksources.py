@@ -547,6 +547,8 @@ ORDER = [
     ('WorkStatistics', 'Edge · WorkStatistics', 'FromAxioms/WorkStatistics.lean'),
     ('LinearResponse', 'Edge · LinearResponse', 'FromAxioms/LinearResponse.lean'),
     ('PhotonFluid', 'Edge · PhotonFluid', 'FromAxioms/PhotonFluid.lean'),
+    ('AdiabaticMode', 'Edge · AdiabaticMode', 'FromAxioms/AdiabaticMode.lean'),
+    ('SlowRollSpectra', 'Edge · SlowRollSpectra', 'FromAxioms/SlowRollSpectra.lean'),
     ('ChargedHorizon', 'Edge · ChargedHorizon', 'FromAxioms/ChargedHorizon.lean'),
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Passivity', 'Edge · Passivity', 'FromAxioms/Passivity.lean'),
