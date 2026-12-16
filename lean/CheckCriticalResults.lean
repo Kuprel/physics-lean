@@ -42,6 +42,7 @@ import FromAxioms.LocalNullEntropy
 import FromAxioms.NullKernelSum
 import FromAxioms.ReplicaRemainder
 import FromAxioms.OperatorSmearing
+import FromAxioms.CutBalance
 
 /-!
 # Critical Path proof audit
@@ -86,6 +87,11 @@ be inspected independently of the other theorem groups.
   properties, adapted charts and the screen equations. It derives the
   closed causal relation, splitting, generation of the boundary and
   Penrose contradiction.
+* CutEntropy.Energy.add gives the energy identity for commuting
+  unitaries that still commute after a positive translation on one
+  side. Energy.spectral uses only an absolute first moment.
+  Motion.balance derives the entropy sum rule from affine covariance
+  and the two complementary cocycles, through weak scalar derivatives.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -380,3 +386,10 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.NullEntropy.mode_row
 #print axioms FromAxioms.NullEntropy.operator_sum
 #print axioms FromAxioms.NullEntropy.operator_bound
+#print axioms FromAxioms.CutEntropy.Energy.square
+#print axioms FromAxioms.CutEntropy.Energy.add
+#print axioms FromAxioms.CutEntropy.Energy.product
+#print axioms FromAxioms.CutEntropy.Energy.spectral
+#print axioms FromAxioms.CutEntropy.Motion.scale_energy
+#print axioms FromAxioms.CutEntropy.Motion.Cocycles.moment
+#print axioms FromAxioms.CutEntropy.Motion.balance

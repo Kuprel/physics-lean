@@ -7,10 +7,10 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - For a locally stationary null cut of a free scalar, derive the
-    entropy Hessian from the field and identify its replica kernel
-    with integrable operator smearings, or construct the modular
-    cuts and their entropy variation.
+  - For a locally stationary cut on a free scalar null plane, realize
+    complementary modular cocycles and the entropy variation for
+    shrinking patches, or identify the field amplitude Hessian
+    with the replica kernel for integrable operator smearings.
 
 ads-interval-entropy
   - For a finite-range spin chain with uniformly bounded interactions and
