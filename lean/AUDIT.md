@@ -42,17 +42,16 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 266 boxes.
 These include 179 Lean results, 41 assumptions, 36 open questions, nine
-axioms and the experimental setting. Of the 368 arrows, 259 follow
+axioms and the experimental setting. Of the 369 arrows, 260 follow
 compiled proof terms and 109 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
 [Status](https://kuprel.github.io/physics-lean/status/) shows the 11 distinct
-assumptions with tasks under [Critical Path](../TODO). The 12 tasks can
-include several tasks for one assumption or work on a proved node. The map
-includes all assumptions. Hiding a column has no effect on proof colors.
+assumptions with tasks under [Critical Path](../TODO). Each of the 11 tasks belongs
+to one of these assumptions. The full map shows all 41 assumptions. Hiding a column has no effect on proof colors.
 
 The map lists the source statement, Lean's elaborated type and the local
-definitions named in its input types for 2,461 declarations. The index includes
+definitions named in its input types for 2,477 declarations. The index includes
 section parameters that are absent from the individual source lines.
 [The build check](../map/tools/check.js) rejects a theorem whose input types
 reference a mapped assumption absent from its ancestry. It checks secondary
@@ -90,6 +89,12 @@ for finite stable quadratic fields with allowed sources and readouts. The
 general series estimate retains convergence as an explicit hypothesis.
 The finite gap alone gives no Planck-scale bound. [EulerDensity](FromAxioms/EulerDensity.lean)
 identifies the four-dimensional Euler polynomial and derives a boundary variation.
+[GravityBulk](FromAxioms/GravityBulk.lean) and [MetricDeterminant](FromAxioms/MetricDeterminant.lean)
+give an explicit surface current for the first-order variation after a
+field redefinition in four-dimensional vacuum gravity. This uses constant
+coefficients and zero cosmological constant. Dropping the integrated
+boundary contribution requires zero net flux. The collider estimate still
+takes the mass scale and mixing bounds as inputs.
 
 [AntiparticleMass](FromAxioms/AntiparticleMass.lean) derives equal masses for
 massive scalars and spinors from a spacelike vacuum test. A single phase

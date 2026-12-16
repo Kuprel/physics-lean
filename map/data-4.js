@@ -444,6 +444,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: 'collider-gravity-bound', name: 'four_derivative', say: 'In four-dimensional vacuum gravity at zero cosmological constant, the first-order variation after a field redefinition is a boundary flux.' },
   { id: 'free-spin-statistics', name: 'spinor', say: 'Spacelike vacuum tests of massive scalar and spinor fields force equal particle and antiparticle masses. A common phase law gives opposite charges.' },
   { id: 'heavy-mass-expansion', name: 'FromAxioms.FiniteGap.Gap.eliminate', say: 'A stable finite quadratic energy gives a gap off the zero modes and a convergent solution below that gap.' },
   { id: 'weak-doublet-charges', name: 'inclusive', say: 'The invisible Z width counts active neutrinos when all light channels are included, even with unitary mixing.' },
