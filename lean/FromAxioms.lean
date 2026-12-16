@@ -7,6 +7,9 @@ import FromAxioms.ChannelReadings
 import FromAxioms.LocalGenerators
 import FromAxioms.VectorReadings
 import FromAxioms.VectorApplications
+import FromAxioms.ScatteringProbes
+import FromAxioms.ScatteringReadings
+import FromAxioms.ScatteringExample
 import FromAxioms.ScatteringSources
 import FromAxioms.FieldCalibration
 import FromAxioms.MatterCalibration
@@ -88,6 +91,8 @@ import FromAxioms.BitBall
 import FromAxioms.FiniteQubit
 import FromAxioms.MeasuredSymmetries
 import FromAxioms.MeasuredCircuits
+import FromAxioms.LaboratoryNames
+import FromAxioms.LaboratoryApplications
 import FromAxioms.FiniteTests
 import FromAxioms.FiniteChannels
 import FromAxioms.IdentityControls
@@ -1344,6 +1349,9 @@ Each file follows one step of the page.
 | Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
 | 6 | `RecordSignals` | Maximum attainable speed, the transfer cone, relay calibration and changes of chart from A19–A21 |
 | 6 | `HilbertClocks` | Stationary Hilbert propagation and Stone's generator from measured comparisons |
+| 9 | `ScatteringProbes` | Small-perturbation tests for internal and external inverses |
+| 9 | `ScatteringReadings` | Phase measurements, soft scattering and frame comparisons |
+| 9 | `ScatteringExample` | A four-particle experiment with a nonzero soft pole |
 | 9 | `ChannelReadings` | Limits of screen readings and binary collision tests |
 | 11 | `LocalGenerators` | Positive-length null generators from smooth local chart data |
 | 9, 11 | `VectorReadings`, `VectorApplications` | Flux calibration, spectral energy trials and their applications |
@@ -1392,6 +1400,8 @@ Each file follows one step of the page.
 | 1–5 | `LaboratoryPairs`, `JointOutcomes` | Ordered joint preparations, conditioning, tomography and complete readouts |
 | 1–5 | `PairOperators`, `PairOmissions` | Observable pair paths and nested faces for the controlled changes |
 | 1–5 | `MeasuredCircuits` | Finite unitary circuits and their subsequent tests on the same laboratory |
+| 1 | `LaboratoryNames` | Control paths and calibration by a pair of complementary outcomes |
+| 5 | `LaboratoryApplications` | Information and dynamics in reconstructed laboratory coordinates |
 | 5 | `FiniteTests` | Limits of physical tests on a finite preparation basis and exact affine readout in the measured bit chart |
 | 5 | `FiniteChannels` | Channel representations, broadcasting and no-cloning for the original finite preparations |
 | 1–5 | `IdentityControls`, `ReconstructionObstruction` | A11 excludes the identity-only family allowed by the former sectorwise rule |

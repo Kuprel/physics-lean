@@ -132,12 +132,15 @@ H003  IsPreconnected (Set.extremePoints ℝ S)
       {V : Type u_1}  [NormedAddCommGroup V]  [NormedSpace ℝ V]  {S : Set V}
       ControlAssumptions.lean:42
 
-given-control-lifting  ·  133 checked results on the map
---------------------------------------------------------
+control-lifting  ·  derived for named controls
+----------------------------------------------
 
-Continuity and faithfulness of reversible controls
-The local path argument and the faithful action argument give separate sufficient conditions for
-lifting. Their topological assumptions differ.
+A10.named supplies H004, compactness and local path connectivity.
+LaboratoryNames.control_lifting gives a reachable endpoint even with
+redundant names. H005 and H006 describe the alternate faithful case.
+For a separate weighted bit chart A6.chart tests complementary readings
+on a spanning set. LaboratoryNames.weight_calibration derives agreement
+on every normalized preparation. The measured chart needs neither clause.
 
 H004  Continuous ⇑ρ
       {V : Type u_1}  {G : Type u_2}  [NormedAddCommGroup V]  [NormedSpace ℝ V]  [Group G]
@@ -471,10 +474,14 @@ H045  ∀ (i : F) (p q : E × ℝ), prob i (p, q) () = 1 ↔ FromAxioms.SignalAc
       (chart : F → E × ℝ ≃ E × ℝ)  (prob : F → (E × ℝ) × E × ℝ → Unit → ℝ)
       SignalCalibration.lean:69
 
-given-scattering-process  ·  44 checked results on the map
-----------------------------------------------------------
+scattering-process  ·  derived for isolated soft emission
+---------------------------------------------------------
 
-On-shell scattering data
+A19.scattering gives finite probe tests on the equations and a pair
+of phase measurements. ScatteringReadings.scattering_process constructs
+D02 for the measured states and identifies the observed derivative.
+A19.scatteringFrames and the general probability comparison imply the
+frame law. Internal.resonance illustrates why isolation is required.
 
 D02   FromAxioms.SoftShell.Process u j e
       {ι : Type u_1}  [Fintype ι]  {X : ι → Type u_2}  [(i : ι) → NormedAddCommGroup (X i)]

@@ -139,7 +139,7 @@ test('derived bit inputs keep their old bookmarks and distinguish theorem calls 
   assert.equal(canonical('given-single-sector'), 'pure-state-reachability');
   assert.ok(model.info['reachable-pure-bits'].strict);
   assert.ok(model.info['reachable-pure-bits'].ancestors.has('a11-continuous-reversibility'));
-  assert.ok(!model.info['reachable-pure-bits'].ancestors.has('given-control-lifting'));
+  assert.ok(!model.info['reachable-pure-bits'].ancestors.has('control-lifting'));
   assert.ok(!model.info['pure-state-reachability'].ancestors.has('given-single-sector'));
 });
 
@@ -216,7 +216,7 @@ test('five experimental laws use the approved sources in both Map and Status', (
     assert.match(link.path.at(-1), /^VectorReadings:/);
   }
   for (const id of ['universal-gravitational-coupling', 'flat-spacetime-maxwell',
-    'external-leg-factorization', 'radiation-entropy-flux-bounds'])
+    'radiation-entropy-flux-bounds'])
     assert.equal(graph.info[id].strict, false, id);
 });
 
@@ -307,7 +307,7 @@ test('measured test closure follows reconstruction and only the separate chart n
     new Set(['a1', 'a4', 'a5', 'a6']));
   for (const id of [closure, measured]) {
     assert.deepEqual(new Set(status.leanAxioms[id]), all);
-    assert.ok(!graph.info[id].ancestors.has('given-weight-calibration'));
+    assert.ok(!graph.info[id].ancestors.has('weight-calibration'));
   }
   assert.equal(links['finite-quantum-reconstruction>' + closure].path.at(-1),
     byId['finite-quantum-reconstruction'].mainProof);
@@ -316,8 +316,8 @@ test('measured test closure follows reconstruction and only the separate chart n
     assert.equal(link.kind, 'proof');
     assert.equal(link.path.at(-1), byId[closure].mainProof);
   }
-  assert.equal(graph.info[external].strict, false);
-  assert.equal(links['given-weight-calibration>' + external].kind, 'premise');
+  assert.ok(graph.info[external].strict);
+  assert.equal(links['weight-calibration>' + external].kind, 'proof');
   const finite = graph.info['finite-quantum-reconstruction'];
   assert.ok(finite.strict);
   for (const id of ['register-calibration', 'pair-control-extension', 'pair-paths', 'proper-level-faces',
@@ -326,11 +326,55 @@ test('measured test closure follows reconstruction and only the separate chart n
     assert.ok(finite.ancestors.has(id), id);
     assert.ok(!status.assumptionIds.includes('given-' + id), id);
   }
-  for (const id of ['given-control-lifting', 'given-weight-calibration', 'test-limit-closure', 'exact-bit-tests'])
+  for (const id of ['control-lifting', 'weight-calibration', 'test-limit-closure', 'exact-bit-tests'])
     assert.ok(!finite.ancestors.has(id), id);
-  assert.ok(graph.info['exact-laboratory-tests'].ancestors.has('given-weight-calibration'));
-  assert.ok(graph.info['paths-to-device-names'].ancestors.has('given-control-lifting'));
+  assert.ok(graph.info['exact-laboratory-tests'].ancestors.has('weight-calibration'));
+  assert.ok(graph.info['paths-to-device-names'].ancestors.has('control-lifting'));
   assert.equal(links['register-calibration>finite-quantum-reconstruction'].path.at(-1), 'FiniteRecords:ports');
+});
+
+test('isolated scattering is measured in A19 before extracting the pole', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const chain = ['scattering-process', 'external-leg-factorization', 'soft-emission-factor'];
+  const ledger = graph.ledger({ listedOnly: true }).rows;
+  for (const id of [...chain, 'tree-level-soft-poles']) {
+    assert.deepEqual(Array.from(status.leanAxioms[id]), ['a19-local-relativity'], id);
+    assert.ok(graph.info[id].strict && ledger.find(r => r.n.id === id).done, id);
+  }
+  for (const [from, to] of [[chain[0], chain[1]], [chain[1], chain[2]], [chain[1], 'tree-level-soft-poles']]) {
+    const edge = links[from + '>' + to];
+    assert.equal(edge.kind, 'proof');
+    assert.equal(edge.path[0], byId[to].mainProof);
+    assert.equal(edge.path.at(-1), byId[from].mainProof);
+  }
+  assert.ok(byId[chain[0]].lean.includes('ScatteringExample:example_frames'));
+  assert.equal(graph.info['universal-gravitational-coupling'].strict, false);
+});
+
+test('every quantum result has a checked foundation in both Map and Status', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const rows = graph.ledger({ listedOnly: true }).rows;
+  const quantum = graph.results.filter(n => graph.info[n.id].part === 'one');
+  assert.ok(quantum.length >= 81);
+  for (const { id } of quantum) {
+    assert.ok(status.leanAxioms[id].length && graph.info[id].strict, id);
+    const row = rows.find(r => r.n.id === id);
+    assert.ok(row.done && !row.marks.length && !row.some.length, id);
+  }
+  for (const [id, axiom] of [['control-lifting','a10-closed-reversible-controls'],
+    ['weight-calibration','a6-joint-readout'], ['scattering-process','a19-local-relativity']]) {
+    assert.deepEqual(Array.from(status.leanAxioms[id]), [axiom], id);
+    assert.equal(canonical('given-' + id), id);
+    assert.ok(!status.assumptionIds.includes('given-' + id));
+    assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  }
+  for (const id of ['qubit-model-witness', 'quantum-model-axioms', 'quantum-error-correction',
+    'quantum-erasure-capacity', 'schumacher-compression', 'lindblad-dynamics',
+    'dyson-expansion', 'adiabatic-evolution']) {
+    const path = links['finite-quantum-reconstruction>' + id].path;
+    assert.equal(path[0], byId[id].mainProof, id);
+    assert.equal(path.at(-1), byId['finite-quantum-reconstruction'].mainProof, id);
+  }
 });
 
 test('completed joint readout bookmarks lead to the cut theorem and its counterexample', () => {

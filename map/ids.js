@@ -4,6 +4,9 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-scattering-process': 'scattering-process',
+    'given-control-lifting': 'control-lifting',
+    'given-weight-calibration': 'weight-calibration',
     'given-stationary-time-law': 'stationary-time-law',
     'given-static-response': 'static-response',
     'given-collision-tests': 'collision-tests',

@@ -27,6 +27,9 @@ the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
 HilbertClocks.lean, ChannelReadings.lean, LocalGenerators.lean and
 VectorReadings.lean state the experiment-specific clauses below.
+ScatteringProbes.lean and ScatteringReadings.lean define the isolated
+scattering tests. LaboratoryNames.lean defines the optional presentations
+of controls and bit charts under A10 and A6.
 A23 to A26 refer to one realizable neutral pair, with signed inward
 acceleration measured beyond the sum of the radii. Subtract the screen's own field before comparing accelerations.
 
@@ -70,11 +73,17 @@ A6. Joint readout
 FromAxioms.SourceNode.A6
 FromAxioms.SourceNode.A6.frequencies
 FromAxioms.SourceNode.A6.complete
+FromAxioms.SourceNode.A6.chart
 The certain event and complements are available. Joint frequencies are
 nonnegative and the joint total equals the preparation weight. For a
 system joined to a bit, any grouping of the recorded binary outcomes is
 available. Any subset of a complete distinguishing readout can also be
 grouped.
+
+When using a separately supplied weighted bit chart, calibrate one
+binary test and its complement on a spanning set of normalized
+preparations. If the measured yes probability is p, the linear
+chart test reads p and the chart total minus that test reads 1 − p.
 
 A7. Finite bit tests
 FromAxioms.SourceNode.A7
@@ -98,10 +107,16 @@ A10. Closed reversible controls
 FromAxioms.SourceNode.A10
 FromAxioms.SourceNode.A10.centered
 FromAxioms.SourceNode.A10.actual
+FromAxioms.SourceNode.A10.named
 An operator-norm limit of available reversible controls is available. In
 the affine span of the measured bit probabilities there is a choice of
 origin about which all reversible bit devices act linearly. The closed
 action represents exactly the available changes.
+
+When reversible controls have separate device names, their settings
+form a compact locally path-connected topological group acting
+continuously in operator norm. Distinct settings may implement the
+same operator.
 
 A11. Continuous reversibility
 FromAxioms.SourceNode.A11
@@ -163,6 +178,8 @@ FromAxioms.SourceNode.A19.hilbertClock
 FromAxioms.SourceNode.A19.collision
 FromAxioms.SourceNode.A19.nullChart
 FromAxioms.SourceNode.A19.flux
+FromAxioms.SourceNode.A19.scattering
+FromAxioms.SourceNode.A19.scatteringFrames
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -209,6 +226,37 @@ same value there, the sum of signed face differences divided by the
 separation tends to the measured current as the separation shrinks.
 For component b the difference along axis a uses the component F_ab,
 with a minus sign for the time axis and a plus sign for spatial axes.
+
+In an isolated soft-emission experiment, finitely many on-shell
+particles couple to a null wave with nonzero momentum denominators.
+Each external equation D has continuous on-shell states and a projector
+P that kills the image of D at zero transfer. D is differentiable
+there and C² along the signed wave direction v. A longitudinal source
+acts by D on a continuous change of state whose value at zero is the
+coupling times the incident state, with the remaining polarization
+slots contracted with its momentum. The source is continuous at zero
+for real polarizations and differentiable there for the tested one.
+
+For each external line probe the response to x by combining
+P D(hv)x/h with (1−P) D(0)x. For the internal field vary equilibrium
+by hx at fixed inputs and divide the equation residual by h. For
+each test there is a common finite sensitivity bound K. For each x,
+its norm is at most K times the response norm for sufficiently small
+positive h. For each target a fixed probe direction cuts the error
+at least in half for sufficiently small positive h.
+
+The internal equation and detector are C² locally. A continuous
+equilibrium branch follows the equation near the hard point. At
+zero frequency and zero drive the readout there is multilinear in
+the external states. For each sufficiently small positive frequency,
+the driven states start at the incident states. Applying each external
+operator to the change and dividing by drive strength gives its source
+in the zero-drive limit. Two binary tests read the real and imaginary
+parts of the detector output as 2p−1 for the hard run and near zero
+drive. Frame comparisons use the same tests under the null rotations
+fixing the positive z wave, transforming the particle momenta with the
+frame. At least one hard probability in the reference frame differs
+from one half. Internal resonances can fail the probe tests.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

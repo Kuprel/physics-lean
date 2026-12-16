@@ -58,6 +58,14 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   [FiniteClock](FromAxioms/FiniteClock.lean#L47) adds the finite clock clause
   of A19. The earlier frame comparison retains its original scope.
   These are predicates. Their scope is the experiment supplied to a theorem.
+* [Separate controls and charts](FromAxioms/LaboratoryNames.lean) use
+  the A10 device topology and the A6 complementary chart measurements.
+  [Finite applications](FromAxioms/LaboratoryApplications.lean) apply
+  information bounds and matrix dynamics to the reconstructed experiments.
+* [Scattering probes](FromAxioms/ScatteringProbes.lean) give the regular
+  inverses. [Two phase readings](FromAxioms/ScatteringReadings.lean)
+  identify the measured response in A19. A [scalar example](FromAxioms/ScatteringExample.lean)
+  has a detectable pole in every tested frame.
 * [Hilbert clocks](FromAxioms/HilbertClocks.lean) derive unitary evolution
   and its generator from the phase-sensitive comparisons in A19.
 * [Channel readings](FromAxioms/ChannelReadings.lean) identify a nonzero source

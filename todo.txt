@@ -21,13 +21,6 @@ ads-interval-entropy
 ASSUMPTIONS
 ===========
 
-given-scattering-process
-  For massless emission with observed on-shell external lines and nonzero momentum
-  denominators, the hard process is differentiable and the projected equations
-  have regular inverses. The amplitude solves them at all sufficiently small
-  positive frequencies. Frame comparisons have covariant data and nonzero hard
-  amplitude.
-
 given-connected-collisions
   Every two species in the gravitational channel are connected by a chain of
   physically available deflecting collisions.
@@ -143,15 +136,6 @@ given-closed-entropy-current
   The causal entropy current obeys the local second law, matches the sheet area
   and normal flux, and has finite integrals. The integrated end flux vanishes on
   almost every ray, and the net outward side flux is nonpositive.
-
-given-control-lifting
-  For a separately named device group, every operator reachable from the
-  identity has a reachable representative in the original laboratory control
-  group, even when several controls implement the same operator.
-
-given-weight-calibration
-  A separately supplied bit chart and the laboratory assign the same weight to
-  every normalized preparation.
 
 given-opposing-light-sheets
   In a uniform perfect-fluid slab, a finite boost multiplies null entropy flux,
