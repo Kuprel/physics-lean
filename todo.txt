@@ -7,10 +7,10 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Derive the free-scalar entropy response for a locally stationary
-    null cut. Identify the second derivative at zero field amplitude
-    with the replica kernel and establish the Fourier-mode row bound,
-    or construct the modular cuts and their entropy variation.
+  - For a locally stationary null cut of a free scalar, derive the
+    entropy Hessian from the field and identify its replica kernel
+    with integrable operator smearings, or construct the modular
+    cuts and their entropy variation.
 
 ads-interval-entropy
   - For a finite-range spin chain with uniformly bounded interactions and

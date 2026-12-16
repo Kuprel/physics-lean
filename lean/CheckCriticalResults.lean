@@ -41,6 +41,7 @@ import FromAxioms.ModularCut
 import FromAxioms.LocalNullEntropy
 import FromAxioms.NullKernelSum
 import FromAxioms.ReplicaRemainder
+import FromAxioms.OperatorSmearing
 
 /-!
 # Critical Path proof audit
@@ -100,6 +101,10 @@ be inspected independently of the other theorem groups.
 * NullEntropy.summable_kernel proves absolute convergence for a
   trace-class auxiliary density with reflection and an integrable
   radial bound on the Fourier-mode row norms.
+* NullEntropy.operator_bound handles operator-valued smearings
+  integrable in norm over radius and angle. Adjoint reflection gives
+  the entry symmetry and Bessel's inequality controls every finite
+  row. The resulting bound allows an infinite auxiliary space.
 * NullEntropy.amplitude_bound derives the o(A) estimate from an
   even response in the one-particle amplitude with the specified
   Hessian at zero. Identifying that Hessian is a field-theory input.
@@ -370,3 +375,8 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.NullEntropy.even_zero
 #print axioms FromAxioms.NullEntropy.remainder
 #print axioms FromAxioms.NullEntropy.amplitude_bound
+#print axioms FromAxioms.NullEntropy.entry_reflect
+#print axioms FromAxioms.NullEntropy.mode_integrable
+#print axioms FromAxioms.NullEntropy.mode_row
+#print axioms FromAxioms.NullEntropy.operator_sum
+#print axioms FromAxioms.NullEntropy.operator_bound
