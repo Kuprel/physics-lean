@@ -804,6 +804,7 @@ import FromAxioms.SlabMoments
 import FromAxioms.ThreePackets
 import FromAxioms.ScalarTube
 import FromAxioms.ThreePacketBoundary
+import FromAxioms.ScalarRealTime
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1541,6 +1542,7 @@ Each file follows one step of the page.
 | 9 | `ThreePackets` | A joint continuation for three finite products of signed Schwartz fields separated by two independently variable time gaps |
 | 9 | `ScalarTube` | Two complex gaps with polynomial growth of degree at most the length of the middle scalar packet |
 | 9 | `ThreePacketBoundary` | Joint real-time distribution for three scalar packets from the same continuum Euclidean moments |
+| 9 | `ScalarRealTime` | Joint removal of the middle clipping and both time depths in scalar matrix elements for the gapped Hamiltonian |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
