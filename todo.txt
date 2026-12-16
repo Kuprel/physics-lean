@@ -1,1200 +1,1005 @@
 ASSUMPTIONS
 ===========
 
-given-finite-state-geometry
-  Construct a full dimensional affine bit chart with compact state space
-  and nonempty interior. Relate it to the finite probability coordinates of
-  A7 and A8.
-
-given-pure-state-reachability
-  Identify the pure states and reversible paths of each affine model with
-  the physical sector and its controls. Verify transitivity in the model
-  used by each theorem.
-
-given-weighted-laboratories
-  Construct the weighted cones, normalized tests and bilinear joint
-  probabilities from the operational data. Check the joint tests,
-  conditioning and independent preparations in both orders.
-
-given-exact-bit-tests
-  Supply the calibration and closure argument for each reduced bit model
-  that uses every valid affine test exactly.
-
-given-single-level-face
-  Derive uniqueness of the certain state when a nonconstant available test
-  can also give probability zero.
-
-given-pair-face-calibration
-  Identify the selected two-level face of a pair with the given bit,
-  including its coordinates and its allowed changes.
-
-given-local-pair-actions
-  Construct the reversible action on pairs. Check that independent local
-  changes act as specified on their joint probability tables.
-
-given-pair-control-extension
-  Prove that the face action used by the two-bit argument extends to
-  physical pair controls and restricts correctly in the chosen coordinates.
-
-given-pair-paths
-  Prove continuous reachability for the pure pair states used by the
-  register proof, including its sector and path-lifting conditions.
-
-given-proper-level-faces
-  Show that each adjacent pair of weighted systems has a proper face of the
-  required dimension and supporting test.
-
-given-register-calibration
-  Identify the register preparations and available devices with the pair
-  coordinates at every size. Check readout and routing on the same systems.
-
 given-single-sector
-  Show that the chosen sector label is constant on all pure bit states, or
-  restrict the reconstruction to one sector.
+  All pure bit states have the same prescribed A11 sector label.
 
 given-control-lifting
-  Show that every operator reachable from the identity has a reachable
-  representative in the laboratory control group.
+  Every operator reachable from the identity has a reachable representative in
+  the original laboratory control group, even when several controls implement
+  the same operator.
+
+given-register-calibration
+  At each size, the finite-dimensional laboratory model represents the recorded
+  preparations and tests in both orders. On product inputs, its weights, joint
+  readings and pair routing agree with the same calibrated pair coordinates.
 
 given-test-limit-closure
-  Prove that an admissible rule uniformly approximated by available tests
-  is itself available. A12 gives approximants at every accuracy.
+  If available bit tests converge uniformly to a valid affine probability rule,
+  that rule is available.
+
+given-single-level-face
+  Every available bit test attaining both 0 and 1 has a unique state with
+  probability 1, including tests outside the family of rotated A15 readouts.
+
+given-pair-face-calibration
+  In the calibrated pair coordinates, the omitted outcome in A15 is disagreement
+  of the two bit tests. The bit and pair weights agree on the embedding, and A17
+  and A18 act on that same face.
 
 given-weight-calibration
-  Show that the first coordinate in the weighted bit chart equals one on
-  all normalized laboratory preparations.
+  The weighted bit chart and the laboratory assign the same total weight to
+  every normalized preparation.
 
 given-laboratory-dynamics
-  Construct the admissible reversible changes at each size, with the stated
-  action on normalized states and agreement with the observed tests.
+  At each system size the laboratory can implement a generating set of the
+  reversible model transformations in the same faithful coordinates used for
+  states and tests.
+
+given-local-pair-actions
+  Each reversible one-bit control can act on either member of a pair while
+  leaving the other idle. Its action on the joint table agrees with the
+  corresponding change of local tests.
+
+given-pair-control-extension
+  The two selected bit faces lie inside the three-level face that excludes the
+  joint outcome 00. Their embeddings carry the A17 extensions and A18
+  restrictions, and the chart represents exactly the available pair controls.
+
+given-pair-paths
+  All pure states of the register’s two-bit model share an A11 sector. The
+  operators on the connecting paths act as available pair controls in the
+  register coordinates.
+
+given-proper-level-faces
+  For every N ≥ 1, A15 identifies the normalized N-level states with the zero
+  set of an available test on the (N+1)-level system. Some normalized
+  preparation gives that test positive probability.
 
 given-signal-access
-  Show that the cone used in the clock and relay arguments describes
-  realizable signals, with the required boundary and clock calibration.
+  The laboratory can send light signals at the limiting speed in every direction
+  for any positive duration, relay two such signals and realize zero
+  displacement.
 
 given-inertial-frame-action
-  Derive the transformations between inertial frames, including
-  invertibility and preservation of the full causal order in both
-  directions.
+  Each inertial chart labels the same events bijectively. In every chart the
+  same A19 relay test succeeds exactly for timelike ordered pairs of events.
 
 given-scattering-process
-  Specify a hard scattering process with a massless emitted momentum. The
-  observed external lines must be on shell with nonzero momentum
-  denominators. The hard interaction is differentiable and the projected
-  linear equations have regular inverses. The observed amplitude solves
-  these equations at sufficiently small positive frequency. Comparing frames
-  also requires covariant data and a nonzero hard amplitude.
+  For massless emission with observed on-shell external lines and nonzero momentum
+  denominators, the hard process is differentiable and the projected equations
+  have regular inverses. The amplitude solves them at all sufficiently small
+  positive frequencies. Frame comparisons have covariant data and nonzero hard
+  amplitude.
 
 given-static-response
-  Derive that decoupling this channel from every species would eliminate
-  the distant neutral-pair signal. Rule out alternative sources of the
-  tail.
+  If all species decouple from the proposed gravitational channel, the bare
+  acceleration of the neutral pair in A25 is zero at every sufficiently large
+  separation.
 
 given-collision-tests
-  Establish the required nonzero momentum transfer and invariance of the
-  soft factor in both tested directions for each link in the collision
-  network.
+  Each collision link transfers nonzero momentum and preserves the soft factor in
+  both tested directions.
 
 given-connected-collisions
-  Prove that a chain of physically available deflecting collisions connects
-  any two species in the proposed gravitational channel.
+  Every two species in the gravitational channel are connected by a chain of
+  physically available deflecting collisions.
 
 given-regular-metric-response
-  Verify that the weak response is linear in the perturbation, four times
-  continuously differentiable at zero momentum, frame covariant, symmetric
-  and transverse. Lean separately verifies these properties for the response
-  obtained from the metric action.
+  The weak metric response is linear, frame covariant, symmetric, transverse and
+  C⁴ at zero momentum.
 
 given-wave-spectrum
-  Verify covariance of the momentum spectrum for the general stability
-  argument. For each observable wave at least one sign of its momentum lies
-  in the closure of this spectrum. The helicity and curvature packet
-  construction supplies an example. A22 provides the energy lower bound.
+  The momentum spectrum is covariant. For every observable wave with momentum p,
+  its closure contains p or −p.
 
 given-two-derivative-electromagnetism
-  Restrict the flat vector field equation to two derivatives and calibrate a
-  local first-order law on affine fields. For the specified two-vector model
-  the inputs are the local quadratic action, the energy trials and the
-  momentum range below the heavy mass. The energy floor restricts the
-  coefficients. A free light wave selects the massless branch.
+  The flat vector equation has order at most two and agrees with the measured
+  first-order law on affine fields. Below the heavy mass, each trial energy of
+  the quadratic two-vector model bounds an attainable energy from above, with
+  one vacuum offset and one A22 generator for all trials.
 
 given-stationary-time-law
-  Derive the continuous stationary time-translation law for the same
-  physical system at every time.
+  The isolated system’s reversible propagators compose across successive time
+  intervals. Continuous probability readings determine their topology, and a
+  common shift of both clock readings represents the same A19 experiment.
 
 given-free-light-mode
-  Show that the two-vector model admits a free wave with null momentum and
-  nonzero field strength. With stability this fixes the mass term of the
-  light mode.
+  For positive heavy mass and the calibrated trial energies, the source-free
+  two-vector equations admit a homogeneous static solution with nonzero light
+  component.
 
 given-fermion-family
-  Specify the particle types and weak and colour representations in one
-  family. The anomaly calculation constrains the charges for this choice. It
-  leaves the number of copies undetermined.
+  Each minimal family consists of a colour-triplet quark doublet, a colour-singlet
+  lepton doublet and right-handed up, down and charged-lepton singlets of the weak
+  group, with quark colours preserved.
 
 given-polarization-intensities
-  Take the chiral mode and level-crossing model on a magnetic torus. Each of
-  two probes has normalized spatial profiles, a detector geometry and an
-  offset common to the three polarization settings. For each probe the
-  intensity differences between the shifted settings \(+1,-1\) and the
-  original setting \(0\) must tend to zero as the array grows.
-
-given-horizon-thermometry
-  Justify inferring a temperature from the least imaginary period of the
-  worldline correlator. The wedge proof derives the KMS condition
-  separately. The one-dimensional scalar model now derives the mode
-  normalization and occupation. Applying that model to a particular detector
-  requires the corresponding coupling and calibration.
+  For both magnetic-torus probes with normalized profiles, fixed geometry and a
+  common polarization offset, I(+1)−I(0) and I(−1)−I(0) tend to zero as the array
+  grows.
 
 given-charged-species
-  Supply a species with nonzero electric charge for the calculation of
-  exchange between two like charges.
+  A species of nonzero electric charge exists for the like-charge exchange
+  experiment.
+
+given-horizon-thermometry
+  At a positive detector gap ℏω the scalar field gives an excitation-to-decay
+  ratio exp(−ωτ), where τ is the least positive imaginary proper-time period.
+  The calibrated detector obeys detailed balance at temperature T.
 
 given-ads-einstein-equation
-  Use the vacuum Einstein equation obtained by varying the gravitational
-  action. Specify the dimension and take \(\Lambda<0\) for the AdS model.
-
-given-null-generator
-  Supply a smooth symmetric metric and its inverse, a finite geodesic and
-  its velocity. In the initial orthonormal chart the velocity is null and
-  nonzero. Lean constructs the transported screen and controls the first
-  caustic.
-
-given-stationary-horizon-correlator
-  Construct the regular Hartle–Hawking state for a free scalar on the
-  extended Schwarzschild solution. Prove the exterior KMS property in
-  normalized Killing time and specify which near-horizon limit agrees with
-  Rindler motion.
-
-given-modular-spectrum
-  Derive the left and right cylinder energies from the plane stress by the
-  exponential conformal map. Prove the Casimir shift and the exchange of the
-  thermal and spatial cycles for a modular-invariant torus partition
-  function.
+  The AdS metric in the chosen dimension satisfies the vacuum equation G + Λg = 0
+  for Λ < 0.
 
 given-spacelike-commutation
-  Derive the required spacelike commutation or no-disturbance identities
-  for the field and laboratory operations from controlled propagation.
+  In the A20 and A21 laboratory model, a local unitary that changes a remote
+  expectation would constitute a controlled influence between the regions. The
+  local controls generate the observables, and general unconditioned local
+  operations preserve the remote marginal.
 
-given-entropy-flux-bounds
-  For general matter, verify that the entropy flux on each ray is
-  differentiable. Its initial value fits within the rate of area loss, and
-  its derivative is at most \(2\pi/\hbar\) times the null energy density.
-  For slowly varying radiation on a suitable cut, Lean derives both
-  inequalities separately. We use \(c=k_B=1\).
-
-given-capture-heat-bound
-  For a quasistationary perturbation of a nonextremal Killing horizon derive
-  the physical-process first law from the integrated focusing equation.
-  Include the conditions that exclude caustics and bound the neglected shear
-  term.
-
-given-fixed-area-capture
-  For a specified quasistationary absorption model, give sufficient
-  conditions on the initial mass, record entropy and final area for
-  AreaCapacity.Capturable. Bound escaping flux and state the no-leakage
-  hypotheses.
+given-null-generator
+  The metric is smooth, symmetric and nondegenerate on the chart. The chosen
+  geodesic has a finite parameter interval and a nonzero null initial tangent.
 
 given-free-field-modes
-  1. Free Maxwell field
-     Construct the field on the two-helicity photon space. Prove covariance
-     and locality of its field strength, the Maxwell equations and gauge
-     independence of its coupling to a conserved test current.
-  2. Wightman reconstruction
-     Construct a vacuum Hilbert space, a common dense domain and local
-     scalar fields from tempered Wightman functions satisfying covariance,
-     positivity, locality, the spectrum condition and clustering. Prove
-     uniqueness up to unitary equivalence.
-  3. Källén–Lehmann spectral representation
-     Derive the spectral measure for the connected vacuum two-point function
-     of a Hermitian scalar field from positivity, translation and Lorentz
-     covariance and the spectrum condition. For an isolated stable mass with
-     nonzero field overlap, identify the positive point mass in the spectral
-     measure and the residue of the propagator pole.
-  4. Reeh–Schlieder theorem
-     Prove local cyclicity of the vacuum under the spectrum condition.
-     Derive separation for a bounded region from cyclicity of its spacelike
-     complement and locality.
-  5. Haag’s theorem
-     Under the required vacuum, covariance and equal-time unitary
-     equivalence assumptions, prove that a scalar field equivalent at one
-     time to a free field of fixed mass must itself be free. Explain the
-     obstruction to a global interaction picture.
+  - The two photon helicities define a local covariant Maxwell field strength
+    on a common domain for arbitrary spacetime smearings.
+  - The distributional spectrum condition on scalar Wightman functions
+    implies forward-cone support for the measure of each diagonal vacuum
+    word (ConnectedSpectrum.WordSupport).
+  - A Hermitian scalar field with positivity, Poincaré covariance and forward
+    spectrum has a positive Källén–Lehmann measure for its connected two-point
+    function. Identify it with the mass measure of the vacuum-subtracted field.
+  - Under the spectrum condition, weak additivity and global vacuum cyclicity, the
+    local operators in each nonempty open region satisfy the translation and
+    generation hypotheses for vacuum cyclicity.
+  - For covariant local scalar fields with positive energy and unique vacua,
+    suppose a unitary identifies the vacua, equal-time fields and momenta and
+    one field is free. Derive the Cauchy-data decomposition and the spacelike
+    two-point integral identities required by the rigidity proof.
+
+given-stationary-horizon-correlator
+  A free scalar on extended Schwarzschild admits a regular Hartle–Hawking state.
+  Its exterior restriction is KMS in normalized Killing time and its near-horizon
+  scaling limit agrees with Rindler motion.
+
+given-modular-spectrum
+  The exponential plane-to-cylinder map shifts each chiral conformal weight by
+  −c/24. The torus partition function satisfies Z(τ,τ̄) = Z(−1/τ,−1/τ̄),
+  exchanging thermal and spatial cycles.
+
+given-entropy-flux-bounds
+  On each light ray with affine parameter λ and tangent k, the entropy flux
+  density s is differentiable, s(0) ≤ −θ(0)/(4Gℏ) and ds/dλ ≤ 2πT(k,k)/ℏ, where θ
+  is the expansion and c = k_B = 1.
+
+given-capture-heat-bound
+  For a caustic-free quasistationary perturbation of a nonextremal Killing
+  horizon, the first-order Killing energy flux is κΔA/(8πG). The integrated
+  shear-squared term is of second order in the perturbation.
+
+given-fixed-area-capture
+  For a quasistationary capture model with no escaping flux, each readable
+  W-message record admits an available transfer of nonnegative final mass, final
+  area at most A and net entropy loss at least log W (AreaCapacity.Capturable).
 
 given-action-symmetries
-  Use identical minimal fermion families and one Higgs doublet. Write the
-  local action in field products after integration by parts. Each derivative
-  acts on a field. Require the stated Lorentz index balance, field-strength
-  contractions and gauge invariance. For the finite quadratic model, specify
-  a finite set of sources with allowed vertices and linear readouts. Zero
-  coefficients contribute nothing and conjugate Yukawa terms give conjugate
-  values.
+  For identical minimal fermion families and one Higgs doublet, the local action
+  after integration by parts has the specified Lorentz contractions, gauge
+  invariance and conjugate Yukawa pairs. In the finite quadratic model the sources
+  use allowed vertices and linear readouts.
 
 given-convergent-local-expansion
-  Verify that the action density admits the specified expansion in local
-  field products and that the sum of the absolute values of the evaluated
-  terms is finite at the evaluation point. The two rescalings range from
-  zero to one. The general error estimate takes this as input. For a finite
-  stable quadratic model with allowed sources, a separate proof derives
-  convergence. The finite polynomial classification needs no infinite
-  series.
+  The sum of absolute values of the local action terms converges at the
+  evaluation point with both rescaling factors equal to 1.
 
 given-stable-quadratic-energy
-  Use a finite-dimensional real inner product space and a symmetric linear
-  operator. Verify that the quadratic energy is nonnegative after
-  subtracting the vacuum energy. The massive-mode equation uses a standard
-  kinetic term. No positive lower bound on the nonzero eigenvalues is
-  supplied.
+  In the finite model the quadratic energy operator B is symmetric. For every
+  trial amplitude x the same A22 generator has a spectral value at most E_vac +
+  ⟨Bx,x⟩, with a common vacuum energy E_vac. Massive modes have the standard
+  kinetic term.
 
 given-localized-record
-  Assign each of the \(W\) messages probability \(1/W\). Supply integrable
-  position weights in a region covered by the causal past of the sheet. The
-  local entropy density on the initial slice is at least the record
-  contribution from those weights.
+  The record lies in the sheet’s causal past. The initial entropy density there
+  is measurable, nonnegative and integrable on each ray and across rays. Its
+  positive total is at least log W for W equiprobable messages.
 
 given-closed-entropy-current
-  Construct a causal entropy current that obeys the local second law,
-  matches the area and normal flux of the light sheet and has integrable
-  totals. The net flux through each of the end and side boundaries is
-  nonpositive. The version with leakage keeps both terms in the bound.
+  The causal entropy current obeys the local second law, matches the sheet area
+  and normal flux, and has finite integrals. The integrated end flux vanishes on
+  almost every ray, and the net outward side flux is nonpositive.
 
 given-opposing-light-sheets
-  1. Boosted slab
-     For a finite boost of a uniform perfect-fluid slab compute the two null
-     entropy fluxes, the stress contractions and affine widths. Check the
-     transformation of the integrated focusing estimate.
-  2. Matching opposite light sheets
-     For opposite light sheets of an isolated slab, prove equality of the
-     entropy fluxes and match the focusing budgets. State the weak-gravity
-     and shear assumptions.
+  In a uniform perfect-fluid slab, a finite boost multiplies null entropy flux,
+  null stress and affine width by a, a² and 1/a respectively, with a > 0 for
+  each direction. In an isolated weakly gravitating slab with controlled shear,
+  the two sheets have equal integrated entropy and matching focusing budgets.
 
 given-jacobson-heat-law
-  Prove the first variation of entanglement entropy about a faithful
-  reference state. For the vacuum in a Rindler wedge identify the modular
-  energy variation with the boost-weighted stress flux under explicit
-  finiteness conditions.
+  At a faithful reference state, the entropy and modular energy admit two-sided
+  first variations with nonnegative relative entropy nearby. In the Rindler
+  vacuum with finite flux, the modular energy variation equals the
+  boost-weighted stress variation.
 
 given-btz-thermal-reference
-  Derive the rotating BTZ temperature from regularity in the corotating
-  frame and fix its entropy, including the additive constant.
+  For rotating BTZ with L > 0 and r₊ > r₋ ≥ 0, corotating regularity fixes κ =
+  2πT. Along a common rescaling of the radii, the entropy obeys dM = T dS + Ω dJ
+  and tends continuously to zero at zero radius. Use ℏ = k_B = 1.
 
 given-ryu-takayanagi
-  Under the replica assumptions derive the static minimal-length entropy
-  rule in three bulk dimensions.
+  In three bulk dimensions, the derivative of the normalized replica action at n
+  = 1 gives the boundary entropy. The bulk term is stationary. The defect term
+  is (n−1)ℓ(n)/(4Gℏ), where ℓ is differentiable and ℓ(1) is the homologous
+  minimal length.
 
 given-interacting-field-model
-  Specify the vacuum spectrum and linear smeared fields of the interacting
-  model on a common domain with a cyclic vacuum and symmetric spacelike
-  separation. Taking the adjoint twice returns the same component and
-  preserves its two spin weights. Their sum has the parity of twice the
-  spin.
+  Interacting fields are linear smeared operators on a common domain with cyclic
+  vacuum and forward spectrum. Spacelike separation is symmetric. Taking adjoints
+  twice restores each component. Its two spin weights are preserved and their sum
+  has the parity of twice its spin.
 
 given-paired-field-access
-  For two copies of the field, supply local reversible pulses that preserve
-  inner products and a binary interference test at two phases. The first
-  variations of the pulses couple to the two real components of a field
-  product. Spatial translations preserve the vacuum and act isometrically.
-  Lean derives the required readout and control of field products.
+  Two field copies admit reversible local isometries and a two-phase interference
+  test. The first pulse variations couple to both real components of the field
+  product. Spatial translations are isometries fixing the vacuum.
 
 given-spacelike-field-tests
-  For a field component that acts nontrivially, construct a sequence of
-  pairs of real tests at spacelike separation. Their Fourier products have
-  the specified longitudinal form and a bounded continuous transverse
-  profile equal to one at zero. The width is finite at each step.
+  A nonzero field component admits a sequence of spacelike real test pairs of
+  finite width. Their Fourier products have the specified longitudinal form and a
+  bounded continuous transverse profile equal to 1 at zero.
 
 given-convergent-laboratory-data
-  Use an algebra of finite laboratory histories with composition,
-  superposition and reversal. At each resolution supply a finite matrix
-  realization and an allowed preparation. Verify convergence of each
-  history’s average as the resolution increases. A separate construction of
-  jointly approximable states uses the same finite experiments and does not
-  require this convergence.
+  The algebra of finite laboratory histories under composition, superposition and
+  reversal admits a matrix realization and an allowed preparation at each
+  resolution. Every history average converges.
 
 given-history-translation-spectra
-  Show that finite laboratory histories generate the algebra. Their
-  translations preserve spacelike separation and move sufficiently distant
-  tests apart. Translating an experiment preserves its limiting averages.
-  Matrix elements have integrable spectral representations in each of two
-  timelike directions. The energy in each compact window is nonnegative. The
-  version without convergence requires linear combinations of isometric
-  operations and asymptotic agreement between translated and original
-  averages.
+  Finite histories generate the algebra. Translations preserve spacelike
+  separation and limiting averages, and separate distant tests. Matrix elements
+  have integrable spectra in two timelike directions with nonnegative energy on
+  compact windows. The version without convergence requires linear combinations of
+  isometries and asymptotic translation invariance of averages.
 
 given-electroweak-parameters
-  Use one Higgs doublet with neutral vacuum value \(v/\sqrt 2\), \(v>0\), a
-  positive weak coupling and a hypercharge coupling. Each allowed Yukawa
-  term has its own complex matrix. The quark mixing calculation uses three
-  families. Distinct mass eigenvalues are needed to reduce the ambiguity in
-  a mass basis to phases.
+  One Higgs doublet has neutral vacuum value v/√2, v > 0. The weak coupling is
+  positive and the hypercharge coupling is fixed. Each Yukawa term has a complex
+  matrix. Quark mixing has three families with distinct masses in each sector.
 
 given-collider-response-scale
-  For the coupled stationary response, verify that the heavy operator
-  stretches every vector by at least the squared Planck energy and the
-  product of the mixing norms is at most one. The single-response version
-  assumes the resulting operator norm bound directly. The numerical
-  comparison uses energies up to 13.6 TeV.
+  In the coupled stationary response, the heavy equation HR = B holds, ‖Hx‖ ≥
+  E_P²‖x‖ for all x, and the two mixing maps satisfy ‖A‖‖B‖ ≤ 1.
 
 given-scalar-wedge-vacuum
-  Verify the scalar Weyl relations and supply a cyclic Gaussian vacuum and a
-  tempered spectral measure supported in the forward cone. The measure is
-  invariant under the stated boosts and transverse rotation. These data
-  determine the correlation function before any thermal relation is imposed.
+  The scalar Weyl relations admit a cyclic Gaussian vacuum with a tempered
+  forward-cone spectral measure invariant under the stated boosts and transverse
+  rotation.
 
 given-stationary-horizon-geometry
-  Apply the Wald definition of entropy for the Einstein action on a
-  stationary bifurcation surface. On almost every surface patch assume an
-  adapted frame, the field equations and covariance. The horizon generator
-  vanishes there with a fixed nonzero surface gravity. The area coefficient
-  is then derived from the charge.
+  For the Einstein action with Wald entropy, adapted frames, covariance and the
+  field equations hold almost everywhere on the stationary bifurcation surface.
+  The horizon generator vanishes there with constant nonzero surface gravity.
 
 given-neutral-decay-model
-  Use the massless Weyl spin densities, three polarizations for a Z at rest,
-  relativistic normalization and the tree-level two-body decay rule. Specify
-  which colourless neutral components are light enough to count. For the
-  inclusive rate, use a unitary mixing matrix and include every accessible
-  neutrino and antineutrino pair.
+  For a Z at rest with three polarizations, each accessible
+  neutrino–antineutrino pair has the tree-level rate from relativistically
+  normalized massless Weyl densities. All light colourless neutral modes share
+  the same detector resolution and mix unitarily.
 
 given-radiation-background
-  Take one massive species at rest and two opposite radiation beams, with
-  only pair annihilation and its inverse. Prescribe the thermal bath and
-  radiation-dominated expansion. The abundance obeys the number balance,
-  stays nonnegative and starts in equilibrium. The residual reaction rate
-  after the chosen starting point is bounded.
+  In a radiation-dominated thermal bath with positive reaction rates, the
+  abundance of the massive species at rest starts at equilibrium and obeys
+  number balance for reversible pair annihilation into two opposite radiation
+  beams. The residual reaction rate is bounded.
 
 given-boltzmann-equation
-  For a dilute relativistic gas, supply a positive particle distribution
-  satisfying the kinetic equation for reversible binary collisions. The
-  collision integral is finite and the entropy current can be differentiated
-  under the integral.
+  Away from equilibrium, the positive dilute-gas distribution solves the
+  relativistic Boltzmann equation for reversible binary collisions with finite
+  collision integral. The entropy current is differentiable under the integral.
 
 given-gas-sheet-controls
-  Take particles on a mass shell. Bound how quickly each occupation varies
-  and control the count and occupations at the first cut. Assume a regular
-  twist-free beam with geodesic deviation and the null Einstein equation for
-  this gas.
+  Along the regular twist-free beam, the number of occupied modes and their
+  occupations at the first cut are bounded, as are the rates of change of
+  occupation. The on-shell gas satisfies geodesic deviation and R(k,k) = 8πG
+  T(k,k) for the null tangent k.
 
 given-radiation-profile
-  Use perfect radiation with pressure \(aT^4\) for positive \(a,T\). Assume
-  a differentiable temperature and future-directed unit fluid velocity.
-  Bound changes in the temperature and the frequency \(\omega\) measured by
-  the fluid along the ray.
+  For perfect radiation with p = aT⁴ and a,T > 0, the temperature and
+  future-directed unit fluid velocity are differentiable along the ray. For
+  varying profiles, the temperature T and fluid-frame frequency ω satisfy ℏ|T′|
+  ≤ T²ω and ℏ|ω′| ≤ Tω².
 
 given-radiation-cut
-  Choose an interior cut at affine distance \(c\) on an initially
-  nonexpanding beam. Before the cut the null energy density stays at least
-  half as large as at the cut. Allow at least a local thermal length for
-  focusing.
+  An initially nonexpanding beam admits an interior cut after at least one local
+  thermal length. Before the cut the null energy density is at least half its
+  value at the cut.
 
 given-isolated-rest-frame-slab
-  Verify that the beams sample the stress of an isolated body in its rest
-  frame. Energy and momentum are conserved with the stated boundary
-  conditions and the total spatial momentum vanishes in the chosen frame.
-  With these conditions the energy in the width bound is the rest mass.
+  Both beams sample the same body with conserved energy and momentum. The net
+  end and side fluxes each vanish, and the total spatial momentum is zero in the
+  frame used to measure the slab width.
 
 given-observer-energy-positivity
-  Derive nonnegativity of the observer energy on every compact spectral
-  window in every future timelike direction. Specify the common vacuum
-  normalization.
+  With a common vacuum normalization, energy is nonnegative on every compact
+  spectral window in every future timelike direction.
 
 given-chiral-measure-invariance
-  For the general multiplet calculation, supply the allowed representations,
-  the regulated chiral mode counts and two backgrounds whose chiral indices
-  differ. Verify that the regulated chiral measure is invariant under the
-  specified gauge rotations in both backgrounds. The four charge sums are
-  then consequences.
+  For the allowed multiplets and regulated chiral mode counts, the chiral measure
+  is gauge invariant in two backgrounds of different chiral index.
 
 given-chiral-flux-balance
-  For the two flat probes in the magnetic torus model, specify the chiral
-  mode equation, longitudinal levels and normalized crossing profiles. For
-  arbitrarily large compatible arrays, assume an electric flux whose
-  divergence at each cell equals the transferred charge. Require this for
-  both probe settings. The intensity argument can instead construct such
-  fluxes from the measured charges.
+  Both magnetic-torus probes with the specified chiral levels and normalized
+  crossing profiles admit electric fluxes on arbitrarily large compatible arrays.
+  Flux divergence in each cell equals transferred charge.
 
 given-frame-detector-sources
-  Realize both crossing-current probes for a two-level detector on
-  arbitrarily large compatible arrays. Each cell supplies an outgoing
-  straight current away from the pole, with a regular background. Identify
-  the same local detector protocol and click event in each local inertial
-  frame so that A19 applies.
+  Both crossing-current probes for a two-level detector are realizable on
+  arbitrarily large compatible arrays. Each cell supplies a straight outgoing
+  current away from the pole with a regular background. The detector protocol and
+  click event coincide across A19 frames.
 
-OTHER SOLVED
-============
-
-light-sheet-entropy-bound
-  Prove the quantum null energy condition for a free scalar on a null plane
-  in the regime of locally stationary cuts. State the subtraction and
-  transverse localization used in the second entropy variation.
-
-schwarzschild-radius
-  1. Reissner–Nordström horizons
-     Verify the charged static Einstein–Maxwell solution. Classify its
-     horizons and extremal limit and compute the surface gravity and
-     electrostatic potential on the outer horizon.
-  2. Kerr horizons
-     Verify the Kerr vacuum solution in regular coordinates. Identify the
-     outer horizon and ergosurface and derive the horizon generator, angular
-     velocity, area and surface gravity.
-
-einstein-equation-from-action
-  1. Vacuum stress and the cosmological term
-     Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
-     the cosmological term under a constant shift of matter energy. Compute
-     the one-loop contribution of a massive scalar in a fixed subtraction
-     scheme.
-  2. Friedmann equations
-     Derive the Friedmann equations for a homogeneous isotropic metric and
-     the conservation law for its matter.
-  3. Cosmological perturbations
-     Derive the linear gauge-invariant equations for scalar and tensor
-     perturbations of a flat expanding universe. Recover the matter-era
-     growing mode and the propagation law for gravitational waves.
-  4. Robertson–Walker geometry
-     Classify complete simply connected homogeneous and isotropic spatial
-     slices by constant sectional curvature. Derive the Robertson–Walker
-     metric under orthogonality of the comoving congruence.
-  5. Vacuum Cauchy problem
-     Prove local existence and geometric uniqueness for smooth vacuum
-     initial data satisfying the constraints. Construct the maximal globally
-     hyperbolic development and prove its uniqueness up to an isometry
-     fixing the initial slice.
-  6. Positive mass theorem
-     Prove the positive mass theorem for complete asymptotically flat
-     time-symmetric three-dimensional initial data with nonnegative scalar
-     curvature, including rigidity in the zero-mass case.
-  7. Halo rotation curves and lensing
-     Derive the rotation curve and weak lensing convergence of a spherical
-     halo with a stated density profile. Recover the enclosed mass from the
-     circular speed under the spherical Newtonian assumptions.
-
-cp-violation-three-families
-  For N ≥ 1 take N copies of Charges.family (2/3) (−1), one Higgs doublet
-  and two nonsingular N × N quark Yukawa matrices with distinct singular
-  values in each sector. Prove that all four anomaly sums vanish for
-  every N and that a mixing matrix V with a nonzero imaginary quartet
-  Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) is possible exactly when N ≥ 3. For N = 3
-  realize the same CP-violating V with two different up-type mass ratios.
-
-single-measurement-outcome
-  Let Pᵢ be orthogonal pointer projectors summing to I and Kⱼ the Kraus
-  operators of the subsequent channel. Prove that stable measurement records
-  (every state in each slot remains there after any number of steps) are
-  equivalent to (I−Pᵢ) Kⱼ Pᵢ = 0 for every i,j. If two slots have positive
-  Born weights, prove that Measurement.record before conditioning has
-  support in no single slot.
-
-correlated-bath-heat-cost
-  Derive local heat costs for a transfer from mass m₀ > 0 to M > m₀.
-  At mass m couple the entire exterior unitarily to a bath with Gibbs
-  marginal at ℏ/(8πGm). Let the heat absorbed equal the mass increment.
-  Use finite entropies in nats. If the exterior–bath mutual information
-  evaluated just before each interaction sums to at most C, prove that as
-  the mesh tends to zero the limiting exterior entropy drop is at most
-  4πG(M² − m₀²)/ℏ + C. Keep the cost below m₀ separate.
-
-majorana-charge-quantization
-  In Charges.familyWithNeutrino with all four anomaly sums zero, require
-  a nonzero right-handed Majorana mass invariant under every electric phase.
-  Prove that this forces qν = 0, qᵤ = 2/3 and qₑ = −1. For a nonsingular
-  complex symmetric Majorana mass matrix with distinct singular values,
-  prove the mass eigenfields can be chosen as their own antiparticles.
-  With only a Dirac mass, exhibit a consistent assignment with qν ≠ 0.
-
-superposed-causal-orders
-  Model superposed causal orders by a control qubit selecting VU or UV on
-  a finite target. With control |+⟩ and U = X, V = Z, give a measurement
-  whose outcome probabilities differ for coherent control and the equal
-  incoherent mixture.
-  After dephasing the control, prove for arbitrary local instruments that
-  in each branch the earlier outcome probabilities are independent of
-  the later instrument. For spacelike separated tensor factors, prove that
-  neither lab’s choice of instrument changes the other lab’s marginal
-  outcome probabilities.
-
-singlet-projective-visibility
-  Let the critical visibility v* be the supremum of v in [0,1] for which
-  every finite set of local projective measurements on NoisyBell.state v
-  admits a convex mixture of deterministic local responses. Give a computable
-  sequence of certified rational bounds lₙ ≤ v* ≤ uₙ with uₙ − lₙ ≤ 2⁻ⁿ.
-  Prove v* = 1/K_G(3) for the real Grothendieck constant of order three
-  (https://arxiv.org/abs/quant-ph/0606138). Compare the bounds at
-  https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
-  https://arxiv.org/abs/2302.04721.
-
-perfect-readout-capacity
-  1. For a finite error-correcting code prove the equivalence between
-     correcting a known erasure and reconstructing logical observables on
-     its complement. Construct a small code with complementary boundary
-     regions and calculate its entropy formula.
-  2. For a finite classical-to-quantum memoryless channel prove the coding
-     theorem with collective decoding. Relate the asymptotic rate to the
-     optimized Holevo information and prove the converse.
-
-ads-interval-entropy
-  1. For static holographic surfaces with a common regulator prove strong
-     subadditivity and monogamy of mutual information by cutting and
-     recombining homologous surfaces. Derive the two-interval transition in
-     vacuum AdS₃.
-  2. Derive the single-interval vacuum and thermal entropies in a
-     two-dimensional conformal theory under the replica continuation
-     assumptions. Match the cutoff and normalization to regulated AdS₃ and
-     BTZ geodesic lengths.
-  3. In an AdS black-hole model coupled to a bath, derive the change of
-     quantum extremal surface and the rise and fall of radiation entropy.
-  4. For a one-dimensional finite-range spin chain with bounded local
-     dimension, a unique ground state and a uniform spectral gap, prove
-     exponential clustering and a cut-independent bound on the entropy of an
-     interval.
-
-ads-scalar-modes
-  1. Derive the scalar boundary source and operator dimension from the
-     holographic generating functional with specified boundary conditions.
-  2. Reconstruct a free bulk scalar from its boundary modes using the
-     explicit smearing kernel and its domain of validity.
-  3. Derive the normalizable scalar modes in global AdS with reflecting
-     boundary conditions. Establish the Breitenlohner–Freedman bound by an
-     energy estimate and identify the mass window for alternative boundary
-     conditions.
-
-purification
-  1. Prove the Schmidt decomposition and unitary freedom of purifications
-     after enlarging the smaller environment. Show how every finite ensemble
-     of the reduced state is realized by a measurement of a purifying
-     system.
-  2. Derive Uhlmann’s fidelity formula and quantitative bounds relating
-     fidelity and trace distance. Prove contraction of trace distance and
-     monotonicity of fidelity under physical channels.
-
-strong-subadditivity
-  Characterize equality in relative-entropy data processing using the Petz
-  recovery map on the appropriate supports. Apply it to tripartite states
-  with zero conditional mutual information.
-
-capture-record-bound
-  Prove the finite-bath Landauer equality including final mutual
-  information, the relative entropy of the bath and any initial
-  correlations. Characterize the equality case of the uncorrelated heat
-  bound.
-
-brown-henneaux-central-charge
-  Construct the integrable classical charges of asymptotically AdS₃
-  transformations on the boundary circle. Compute their Poisson brackets
-  with the Brown–Henneaux central term and recover the vacuum shift.
-
-measurement-disturbance
-  1. Characterize the repeatable instruments for a finite sharp measurement.
-     Derive the Lüders update when all commuting observables are undisturbed
-     and exhibit the freedom within a degenerate eigenspace without that
-     condition.
-  2. Prove the Helstrom bound for binary state discrimination with unequal
-     priors. Construct the optimal measurement and characterize when the
-     error vanishes.
-  3. Derive exponential decay of off-diagonal elements for a solvable
-     dephasing model. Relate the coherence factor to the overlap of
-     environment states and quantify the distinguishability of the two
-     possible records.
-
-projective-measurement
-  1. Derive the dilation of a finite quantum instrument to a unitary
-     coupling and a pointer measurement. Exhibit two instruments with the
-     same effects and different conditional output states.
-  2. Construct a Naimark dilation for an arbitrary finite positive operator
-     valued measurement. Recover the measurement probabilities by
-     compressing orthogonal projectors to the input space.
-
-equal-subsystem-entropies
-  1. Derive Page’s mean subsystem entropy for a Haar-random bipartite pure
-     state. Bound fluctuations and identify the regime of near-maximal
-     entropy as the subsystem dimensions cross.
-  2. Prove entanglement concentration and dilution for independent copies of
-     a bipartite pure state. Identify the limiting rate of singlet
-     conversion with the reduced entropy in bits.
-
-locc-entanglement
-  1. Prove the partial transpose test for separability and its converse for
-     two qubits. Compute the exact separability threshold of the noisy
-     singlet and compare it with the CHSH threshold.
-  2. Prove the majorization criterion for deterministic transformations
-     between bipartite pure states by local operations and classical
-     communication. Construct the protocol for a single two-level mixing
-     step.
-
-singlet-chsh-violation
-  Derive the optimal CHSH value for every two-qubit density matrix from the
-  two largest squared singular values of its correlation matrix. Determine
-  the full CHSH violation threshold for the noisy singlet.
-
-no-signalling
-  1. Derive the no-signalling constraints on the Choi matrix of a circuit
-     with a definite causal order. Prove the recursive normalization
-     conditions and realize an admissible finite comb by a sequence of
-     channels with memory.
-  2. Show that a unital operation with local Kraus operators fixes every
-     spacelike observable. Prove explicitly how conditioning on a selected
-     outcome can change the distant state without changing its unconditioned
-     statistics.
-  3. Prove spacelike commutation of local observables and no signalling for
-     operations supported in spacelike separated regions.
-  4. Prove a Lieb–Robinson bound for bounded finite-range spin interactions.
-     Construct the infinite-volume evolution of local observables and
-     estimate the commutator outside the effective propagation cone.
-  5. Derive the teleportation channel with its classical correction and the
-     uniform distribution of the sender’s outcomes. Prove that the
-     receiver’s state is input-independent before the classical record
-     arrives.
-
-ads3-boundary-reconstruction
-  Determine when the two chiral functions in the local reconstruction
-  descend to a periodic boundary cylinder. Compute the holonomies of the
-  constant-stress solutions and distinguish global AdS from the BTZ
-  quotients.
-
-bekenstein-bound
-  Derive the vacuum-subtracted Bekenstein bound in a wedge from positivity
-  of relative entropy. Evaluate the boost energy integral for localized
-  excitations and give the precise support assumptions for a size–energy
-  bound.
-
-anti-de-sitter-metric
-  1. Construct the universal cover of the global AdS hyperboloid. Relate its
-     embedding, global and Poincaré coordinates and identify the part of the
-     conformal boundary visible from the patch.
-  2. Specialize the Maxwell equation, current conservation and field stress
-     to the Poincaré metric in anti-de Sitter space.
-
-tsirelson-bound
-  Prove that maximal CHSH violation identifies a singlet and the effective
-  measurements up to local isometries and auxiliary systems. Bound the
-  extraction error for near-maximal violation.
-
-horizon-bound-equality
-  For a two-level memory coupled to a sequence of thermal qubits construct a
-  quasistatic erasure protocol. Quantify the excess heat at finite step
-  count and take the zero-error limit after the quasistatic limit.
-
-ads-killing-fields
-  Integrate the two local sl₂ actions to the connected isometry action on
-  global AdS₃. Determine its kernel on the hyperboloid and describe the
-  change on the universal cover.
-
-hawking-page-transition
-  Evaluate the regulated Euclidean actions of competing thermal AdS₃ and
-  nonrotating BTZ fillings with the same boundary torus. Take the cutoff
-  away and determine the transition temperature and latent heat.
-
-rotating-btz-black-hole
-  Construct the rotating BTZ quotient and its causally regular exterior.
-  Derive the inner and outer horizon radii, the extremal bound and the
-  angular chemical potential from the identified metric.
-
-fixed-bit-density-obstruction
-  Derive the optimal success bound for a quantum random access code from
-  conditional entropy and decoding error. Exhibit the two-bit protocol using
-  a single qubit.
-
-conditional-entropy
-  Derive the entropic uncertainty relation with quantum memory for two
-  orthonormal bases. Evaluate it for mutually unbiased bases with a
-  maximally entangled reference.
-
-kms-boundary-condition
-  1. Prove the KMS characterization of a faithful finite-dimensional
-     equilibrium state for a specified Hamiltonian. Extend the calculation
-     to thermodynamic limits of local correlation functions under a stated
-     uniform strip bound.
-  2. Compute the response of a uniformly accelerated two-level detector with
-     smooth switching. Take the long-time limit, prove detailed balance and
-     compare with the inertial vacuum response.
-
-null-geodesic-focusing
-  1. Prove the null area theorem for a regular future event horizon with
-     future-complete generators and null convergence. State how generator
-     endpoints affect comparisons between cuts.
-  2. Derive future null geodesic incompleteness from a trapped surface, null
-     convergence and a noncompact Cauchy hypersurface (Penrose).
-  3. Prove the timelike Raychaudhuri equation including shear and vorticity.
-     Derive a finite focusing time for an initially contracting
-     hypersurface-orthogonal congruence under timelike convergence.
-
-hawking-temperature
-  1. Derive the late-time outgoing spectrum after stellar collapse and
-     distinguish it from an equilibrium thermal state.
-  2. Derive the zeroth and first laws for a stationary Einstein–Maxwell
-     black hole. Identify the work terms for charge and angular momentum and
-     recover the area coefficient from the Hawking temperature.
-  3. Derive the greybody factor from the radial scattering problem, prove
-     the flux relation and express the luminosity at infinity in terms of
-     the transmitted occupation numbers.
-
-leading-gravity-matter-action
-  1. Construct the lowest-dimensional lepton-number-violating operator for
-     the specified Standard Model fields. Match its coefficient by
-     integrating out a heavy singlet neutrino and derive the light Majorana
-     mass matrix.
-  2. Show how degenerate fermion masses reduce the number of observable
-     mixing parameters.
-  3. Integrate out the W at tree level at energies small compared to its
-     mass. Derive the Fermi coupling and the leading muon decay rate with
-     massless final leptons, including the three-body phase-space factor.
-  4. Expand the Higgs potential about a symmetry-breaking vacuum. Count
-     physical scalar modes and derive the Higgs mass, cubic and quartic
-     couplings with a fixed field normalization.
-  5. Derive vacuum neutrino oscillation probabilities from coherent
-     propagation of different mass eigenstates. Prove probability
-     conservation and the two-flavor limit. Derive the constant-density
-     matter resonance condition.
-
-horizon-temperature
-  1. Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a flat
-     expanding slice and compute its observer horizon.
-  2. Characterize finite future observer horizons using ∫ dt/a(t). Show why
-     acceleration alone fails with a(t) = t log t for t > 1.
-  3. Solve the flat Friedmann equations with a single perfect fluid of
-     constant equation-of-state parameter. Derive the radiation and dust
-     exponents and classify the particle and event horizons.
-
-charged-scalar-field
-  1. Derive the Euclidean reconstruction theorem for scalar Schwinger
-     functions satisfying reflection positivity and the required regularity
-     and growth bounds. Recover positive time evolution and the
-     corresponding Minkowski vacuum correlators.
-  2. Construct a non-Gaussian massive scalar field with a stable quartic
-     interaction in two spacetime dimensions at weak coupling. Remove the
-     cutoffs, verify the field axioms and exhibit a nonzero connected
-     four-point function.
-  3. Derive the LSZ reduction formula for stable massive scalar particles.
-     Recover the scattering amplitude from time-ordered correlation
-     functions, including the mass-shell limits and one residue factor per
-     external leg.
-  4. Prove the forest subtraction formula for massive four-dimensional
-     scalar perturbation theory at nonexceptional momenta. Establish
-     convergence at each fixed order with overlapping ultraviolet
-     subdivergences.
-  5. Quantize the linear scalar perturbation of a single slowly rolling
-     field. Normalize the adiabatic vacuum and derive the leading scalar and
-     tensor spectra with the slow-roll approximation stated.
-
-lattice-dispersion
-  Prove convergence of wave packet evolution as the grid spacing tends to
-  zero at fixed periodic volume. Bound the error on a specified momentum
-  band and separate the sampling error from the dispersion error.
-
-continuous-spin-labels
-  Compute the Pauli–Lubanski invariant on the continuous-spin representation
-  and relate its magnitude to the radius in the light little group. Prove
-  that the rotation weights form an unbounded helicity tower.
-
-entropy-to-record-count
-  Prove the classical source coding theorem for independent finite-alphabet
-  messages. Give a typical-set code with vanishing error and a converse
-  below the Shannon entropy rate.
-
-gibbs-entropy-maximum
-  1. Derive the canonical partition function identities for mean energy,
-     heat capacity and energy variance. Prove the free energy minimum and
-     its equality case for a noncommuting trial state.
-  2. Characterize passive states for a finite Hamiltonian. Show that
-     complete passivity under tensor powers singles out a Gibbs state or a
-     state supported on the ground space.
-  3. Prove existence of the thermodynamic free energy density for a
-     finite-range quantum spin Hamiltonian on growing boxes. Bound boundary
-     effects and prove independence of free and periodic boundary
-     conditions.
-  4. Derive the one-dimensional Ising free energy and correlation length
-     from the transfer matrix. Prove absence of a finite-temperature
-     transition in zero field and establish low-temperature order in two
-     dimensions by a contour bound.
-  5. Derive photon redshifting and the temperature scaling of a decoupled
-     blackbody spectrum. Obtain the acoustic sound speed and the comoving
-     sound horizon of a tightly coupled baryon–photon fluid.
-  6. Derive the Kubo response formula for a weak time-dependent perturbation
-     of a thermal state. Prove the relation between the dissipative response
-     and equilibrium fluctuations from the KMS condition.
-  7. Prove the two-energy-measurement work relation for a driven finite
-     quantum system initially in thermal equilibrium. Derive the Jarzynski
-     equality, the mean work inequality and the reverse-process fluctuation
-     relation with explicit time reversal.
-
-universal-two-qubit-interactions
-  Give an explicit exact circuit decomposition of a finite qubit unitary
-  into one-qubit gates and controlled flips. Derive an approximation bound
-  for a specified finite universal gate set.
-
-gauge-anomaly-cancellation
-  1. Derive the axial anomaly for one Dirac fermion in an external
-     electromagnetic field with a regulator preserving the vector current.
-     Match its coefficient to the neutral pion two-photon amplitude under
-     the chiral-limit assumptions.
-  2. Check the global SU(2) anomaly for an odd number of left-handed
-     doublets and verify cancellation for the stated quark and lepton
-     family, counting colour multiplicity.
-
-colour-singlet-charges
-  For two light quark flavors derive the pion effective action at leading
-  chiral order. Use the axial Ward identity to obtain the leading relation
-  between the pion mass, decay constant, condensate and quark masses.
-
-higgs-potential
-  Prove Goldstone’s theorem for a spontaneously broken continuous global
-  symmetry in a relativistic theory with a conserved current and the
-  required spectral regularity. Identify why the proof does not apply
-  directly to a gauge redundancy.
-
-charge-quantization-from-anomalies
-  Derive the SU(2) and SU(3) generator normalizations and quadratic Casimirs
-  in fundamental and adjoint representations. Compute the singlet and octet
-  color factors in the one-gluon exchange potential.
-
-fine-structure-constant
-  1. Compute the one-loop beta coefficient for a nonabelian gauge theory
-     with fundamental Dirac fermions. Determine the range of flavor counts
-     giving asymptotic freedom and specialize to QCD.
-  2. Extract the QED beta function from the photon two-point function at one
-     loop. Derive the leading logarithmic running above a charged fermion
-     threshold and the low-energy decoupling limit in a physical subtraction
-     scheme.
-
-particle-hilbert-spaces
-  1. Construct Haag–Ruelle incoming and outgoing scattering states for an
-     isolated positive-mass shell in a local theory with a unique vacuum,
-     positive energy and local operators coupling to that shell. Prove the
-     limits for packets with disjoint velocity supports and extend them to
-     isometries from the asymptotic Fock space.
-  2. Derive the Poincaré Lie algebra on a dense invariant space of smooth
-     vectors and prove the transformation law for the four generators.
-     Identify the quadratic mass Casimir on each irreducible family.
-
-particle-representation-equivalence
-  Compute the Pauli–Lubanski invariant and its relation to spin on the
-  massive representations. On a helicity representation prove
-  proportionality of the Pauli–Lubanski vector to momentum.
-
-free-spin-statistics
-  Prove the CPT theorem for finite-component Wightman fields under the
-  analytic continuation and locality hypotheses. Derive equality of particle
-  and antiparticle masses and reversal of an additive internal charge.
+SOLVED
+======
 
 quantum-electrodynamics
-  1. Derive the unpolarized differential cross section for tree-level
-     electron–electron scattering.
+  - Derive the unpolarized differential cross section for tree-level
+    electron–electron scattering.
 
-one-photon-coulomb-law
-  For two separated smooth charge densities shrink each support to its
-  center at fixed charge. Subtract the two self-energies and prove that
-  the remaining field energy and force converge to QEDCoulomb.potential
-  and QEDCoulomb.coulomb_force independently of the profiles.
+gauge-anomaly-cancellation
+  - For one Dirac fermion in an external electromagnetic field, a
+    vector-current-preserving regulator gives the axial anomaly. In the chiral
+    limit its coefficient fixes the neutral pion two-photon amplitude.
+  - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
+    and lepton family with all colours cancels it.
 
-hydrogen-spectrum
-  1. Derive electric-dipole selection rules for bound hydrogen states from
-     rotations and parity. Calculate the leading spontaneous emission rate
-     for the 2p to 1s transition using transverse photon modes.
-  2. Construct the attractive Coulomb Hamiltonian on L²(ℝ³) from its energy
-     form. Prove its negative-energy eigenspaces are exactly the spans of
-     the regular modes in Hydrogen.span_regular, with multiplicity n² before
-     adding spin.
-  3. Prove that the essential spectrum of the attractive Coulomb Hamiltonian
-     is the nonnegative half-line. Construct the radial continuum spectral
-     measure and rule out positive bound states.
-  4. Separate center of mass and relative motion for a finite-mass nucleus
-     and one electron. Derive the reduced mass and predict the leading
-     isotope shift of the spectral lines.
-  5. In the subcritical Dirac–Coulomb problem specify the self-adjoint
-     realization, derive the discrete energies and obtain the fine-structure
-     splitting through order α⁴ with a remainder estimate.
-  6. Calculate the leading logarithmic Lamb shift in the nonrelativistic
-     effective theory. Show how the arbitrary separation scale cancels
-     between high and low photon energies.
+charge-quantization-from-anomalies
+  For SU(N) with tr(TᵃTᵇ) = δᵃᵇ/2, C_F = (N²−1)/(2N) and C_A = N. For an SU(3)
+  quark–antiquark pair, ∑ₐ Tᵃ ⊗ (−Tᵃᵀ) has eigenvalues −4/3 on the singlet and 1/6
+  on the octet.
 
-schrodinger-wave-equation
-  1. For a short-range potential with a stated decay rate, construct the
-     incoming and outgoing wave operators. Derive the first Born term and a
-     remainder bound for a specified small coupling and incident energy.
-  2. Derive the harmonic oscillator eigenbasis and propagator on L² of the
-     line. Prove completeness of the Hermite functions and the motion and
-     spreading of displaced Gaussian states.
+majorana-charge-quantization
+  A nonsingular complex symmetric Majorana mass matrix with distinct singular
+  values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
+  a nonzero neutrino charge.
 
-maxwell-geometric-optics
-  For Maxwell waves on a smooth metric, control the error of the
-  short-wavelength expansion before the first caustic. Relate the formal
-  phase and polarization transport to the limiting wave fronts.
+particle-hilbert-spaces
+  - For a local positive-energy theory with unique vacuum and local operators
+    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
+    velocity supports extend to incoming and outgoing isometries of asymptotic
+    Fock space.
+  - On a dense invariant domain of smooth vectors, the generators satisfy the
+    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
+    Casimir fixes mass on each irreducible family.
 
-gravitational-resolution-limit
-  For localized spherical Gaussian probes compute the relation between
-  energy spread and radial resolution. In a specified spherical collapse
-  model compare the trapped-surface threshold with the probe estimate and
-  identify all profile-dependent constants.
-
-geodesic-motion
-  Derive redshift, angular diameter distance and luminosity distance from
-  null propagation in a Robertson–Walker metric. Prove distance duality with
-  photon conservation and no absorption.
-
-thermal-boson-occupation
-  1. Derive Bose–Einstein and Fermi–Dirac occupation statistics in the grand
-     canonical ensemble from the two Fock constructions. Determine the
-     convergence domain of the boson partition function.
-  2. Derive Planck’s blackbody spectrum by counting the two photon
-     helicities in a periodic box. Take the thermodynamic limit and
-     calculate the Stefan–Boltzmann constant and radiation pressure.
-  3. Derive Bose condensation for a three-dimensional ideal gas at fixed
-     density in the thermodynamic limit. Identify the critical density and
-     the obstruction in one and two dimensions at positive temperature.
-
-static-source-interaction
-  Implement the static source displacement by a unitary on completed lattice
-  Fock space. Prove the shift of the Hamiltonian on its domain and identify
-  the displaced ground state, its overlap with the vacuum and its energy.
-
-uncertainty-relation
-  1. Prove Stone–von Neumann uniqueness for finitely many canonical pairs.
-     At fixed nonzero ℏ identify every regular irreducible representation of
-     the Weyl relations with the Schrödinger representation up to unitary
-     equivalence.
-  2. On L² of Euclidean space prove that position and momentum on Schwartz
-     functions are essentially self-adjoint. Determine their maximal domains
-     and show that their exponentials implement phase shifts and
-     translations.
-
-position-momentum-uncertainty
-  Characterize equality in the position–momentum uncertainty bound for
-  states of finite variance. Identify all normalized minimizers and derive
-  the covariance term for rotated and squeezed quadratures.
+perfect-readout-capacity
+  - A finite code corrects erasure of a known region iff all logical observables
+    are reconstructible on its complement. There exists a finite code with
+    complementary recovery and a state-independent area term in the boundary
+    entropy.
+  - The classical capacity of a finite memoryless classical-to-quantum channel
+    with collective decoding equals its optimized Holevo information.
 
 curved-spacetime-maxwell
-  Prove propagation of Maxwell’s constraints from admissible Cauchy data on
-  a globally hyperbolic spacetime. Establish uniqueness and finite
-  propagation of the gauge-invariant field strength.
+  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
+  constraints and determine a unique gauge-invariant field strength with finite
+  propagation speed.
 
-lorentz-force
-  Obtain the trajectory of a point charge from stress balance.
+null-geodesic-focusing
+  - For a regular future event horizon with future-complete generators and null
+    convergence, area cannot decrease between cuts, including contributions from
+    generators entering between them.
+  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
+    future null geodesic incompleteness.
+  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
+    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
+    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
+    geodesic.
+  - For a free scalar on a null plane with affine tangent k, a locally stationary
+    cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
+    derivative of vacuum-subtracted entropy for a deformation localized to
+    transverse area A.
+
+geodesic-motion
+  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
+  conservation and no absorption the luminosity and angular diameter distances
+  obey D_L = (1+z)² D_A.
+
+free-spin-statistics
+  Finite-component Wightman fields satisfying locality and analytic continuation
+  obey CPT. Particle and antiparticle masses agree and their additive internal
+  charges are opposite.
+
+continuous-spin-labels
+  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
+  equal to the squared little-group orbit radius. Rotation weights give an
+  unbounded helicity tower.
+
+particle-representation-equivalence
+  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
+  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
+  helicity-h representation W = hP.
+
+leading-gravity-matter-action
+  - With the minimal Standard Model fields, the lowest lepton-number-violating
+    operator has dimension five. For a heavy Majorana singlet of mass M with Dirac
+    mass column m_D = vY/√2, its tree-level coefficient is YYᵀ/M in the convention
+    m_ν = −v²YYᵀ/(2M).
+  - Degenerate fermion masses reduce the number of observable mixing parameters.
+  - At energies well below m_W, tree-level charged-current exchange gives G_F/√2 =
+    g²/(8m_W²). With massless final leptons and ℏ = c = 1 the muon decay rate is
+    G_F²m_μ⁵/(192π³).
+  - For V = λ(H†H−v²/2)² with λ,v > 0, one physical scalar h remains. In unitary
+    gauge H = (0,(v+h)/√2), its mass squared is 2λv² and its self-interaction
+    potential is λvh³ + λh⁴/4.
+  - In vacuum with ℏ = c = 1, P(α→β) = |∑ᵢ U_{βi} conj(U_{αi}) exp(−imᵢ²L/(2E))|²
+    and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
+    is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
+    occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
+
+cp-violation-three-families
+  For N ≥ 1 copies of Charges.family (2/3) (−1), one Higgs doublet and
+  nonsingular quark Yukawa matrices with distinct singular values in each
+  sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
+  At N = 3 two different up-type mass ratios can give the same CP-violating V.
+
+gibbs-entropy-maximum
+  - For a canonical partition function Z, mean energy is −∂β log Z, variance is
+    ∂β² log Z and heat capacity is k_Bβ² times the variance. The Gibbs state
+    uniquely minimizes free energy even among noncommuting trial states.
+  - For a finite Hamiltonian, passive states commute with it and populations never
+    increase across strictly increasing energies. Complete passivity holds exactly
+    for nonnegative-temperature Gibbs states and ground-space states.
+  - Finite-range translation-invariant quantum spin Hamiltonians on growing boxes
+    have a thermodynamic free energy density independent of free or periodic
+    boundaries, with boundary error of surface order.
+  - For the infinite zero-field nearest-neighbour Ising chain with coupling J > 0,
+    the free energy per site is −log(2 cosh(βJ))/β and the correlation length is
+    −1/log tanh(βJ) in lattice units. Both are analytic for 0 < β < ∞. On the
+    square lattice the spontaneous magnetization is positive for sufficiently
+    large β.
+  - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
+    coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
+    c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.
+  - The first response of a thermal state to a weak time-dependent perturbation is
+    the Kubo response. The KMS condition relates dissipation to equilibrium
+    fluctuations.
+  - For a finite system driven unitarily from a Gibbs state at β, two energy
+    measurements give ⟨exp(−βW)⟩ = exp(−βΔF) and ⟨W⟩ ≥ ΔF. For the time-reversed
+    protocol starting in the final Gibbs ensemble, P_F(W) = exp(β(W−ΔF)) P_R(−W).
+
+locc-entanglement
+  - Separable states have positive partial transpose. For two qubits the converse
+    holds. The noisy singlet is separable iff v ≤ 1/3.
+  - A bipartite pure state converts deterministically to another by local
+    operations and classical communication iff its squared Schmidt vector is
+    majorized by the target’s. Each two-level mixing step admits such a protocol.
+
+entropy-to-record-count
+  For an independent identically distributed finite-alphabet source, typical-set
+  codes achieve vanishing error above the Shannon entropy rate. No code does so
+  below it.
+
+horizon-temperature
+  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
+    observer horizon radius is √(3/Λ) in units c = 1.
+  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
+    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
+  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
+    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
+    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
+    −1/3. For w = −1 the exponential solution has only a future event horizon.
+
+hawking-temperature
+  - After collapse to a Schwarzschild black hole, a massless scalar has late-time
+    outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.
+    There is no compensating incoming thermal flux.
+  - Stationary Einstein–Maxwell black holes have constant surface gravity κ and
+    obey dM = κ dA/(8πG) + Ω dJ + Φ dQ. The Hawking temperature gives S = A/(4Gℏ)
+    up to an additive constant for c = k_B = 1.
+  - For Schwarzschild radial modes normalized to unit incident flux, the
+    transmitted fraction is Γ_ℓ = 1−|R_ℓ|² with reflection amplitude R_ℓ. The
+    scalar luminosity at infinity is ∑_ℓ (2ℓ+1)∫₀^∞ ℏω N_ℓ(ω) dω/(2π).
+  - In geometrized units, the static charged Reissner–Nordström solution has r± =
+    M ± √(M²−Q²). For M ≥ |Q|, M > 0, the outer horizon has κ = (r₊−r₋)/(2r₊²) and
+    potential Q/r₊ relative to infinity. The two roots coincide at extremality.
+  - In geometrized units Kerr is vacuum in regular horizon coordinates. For a =
+    J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
+    √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
+    ∂ₜ+(a/D)∂φ, area is 4πD and κ = (r₊−M)/D.
+
+rotating-btz-black-hole
+  The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
+  signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,
+  r₊r₋ = 4GJL and angular velocity r₋/(Lr₊) for r₊ > 0 in units c = 1.
+
+ads3-boundary-reconstruction
+  The local AdS₃ reconstruction descends to the boundary cylinder for periodic
+  chiral data. The holonomies of constant-stress solutions distinguish global AdS
+  from BTZ quotients.
+
+static-source-interaction
+  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
+  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
+  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
+  vacuum overlap exp(−‖α‖²/2).
+
+one-photon-coulomb-law
+  For two separated smooth charge densities shrinking to their centres at fixed
+  charges, the energy after self-energy subtraction and the force converge
+  independently of their profiles to QEDCoulomb.potential and
+  QEDCoulomb.coulomb_force.
+
+anti-de-sitter-metric
+  - The universal cover of the AdS hyperboloid unwraps global time. The
+    embedding-to-Poincaré coordinate transformation identifies the patch and its
+    visible conformal boundary.
+  - In the AdS Poincaré metric, the Maxwell field equations imply covariant
+    current conservation and the electromagnetic stress balance law.
+
+bekenstein-bound
+  For a localized wedge excitation with finite relative entropy, the
+  vacuum-subtracted entropy is at most the change in boost modular energy. A
+  size–energy bound follows for nonnegative energy density supported a bounded
+  distance from the wedge edge.
+
+brown-henneaux-central-charge
+  The integrable classical charges on the asymptotic AdS₃ boundary circle have two
+  commuting Virasoro Poisson algebras with central charge 3L/(2G) and cylinder
+  vacuum shift −c/24 per sector.
+
+singlet-chsh-violation
+  For a two-qubit state with correlation matrix T, maximal CHSH for projective
+  spin measurements is 2√(s₁²+s₂²), where s₁,s₂ are the largest singular values of
+  T. For the noisy singlet with v ≤ 1/√2, no choice of projective spin
+  measurements violates CHSH.
+
+ads-interval-entropy
+  - Static holographic entropies with a common cutoff and homology rule satisfy
+    strong subadditivity and monogamy of mutual information for general regions.
+  - For a two-dimensional conformal field theory on a line, the replica limit
+    gives interval entropy S = (c/3) log[(β/πε)sinh(πℓ/β)] at inverse temperature
+    β, with cutoff ε and interval length ℓ. The vacuum limit is (c/3) log(ℓ/ε).
+    Both match the corresponding regulated BTZ and AdS₃ geodesic lengths divided
+    by 4G, with ℏ = 1.
+  - In a specified evaporating AdS black-hole model coupled to a bath, a change of
+    minimizing quantum extremal surface turns radiation entropy growth into decay.
+  - A one-dimensional finite-range spin chain with bounded local dimension, unique
+    ground state and uniform spectral gap has exponential clustering and uniformly
+    bounded interval entropy.
+
+ads-scalar-modes
+  - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
+    standard quantization the coefficient of the z^(d−Δ) falloff sources the
+    boundary operator of dimension Δ in the generating functional.
+  - A free bulk scalar is reconstructible from its boundary modes by a smearing
+    kernel on the kernel’s domain of convergence.
+  - For a scalar in global AdS with reflecting boundary conditions, the energy is
+    stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
+    falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
+
+purification
+  - Every finite bipartite pure state admits Schmidt decomposition. Purifications
+    agree up to an environment unitary after enlargement. Every finite ensemble of
+    the reduced state arises by measuring its purifier.
+  - Root fidelity F equals the maximal purification overlap. Trace distance D
+    obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
+
+charged-scalar-field
+  - Reflection-positive scalar Schwinger functions with the required regularity
+    and growth bounds reconstruct positive-energy time evolution and Minkowski
+    vacuum correlators.
+  - In two spacetime dimensions a weak stable quartic interaction admits a massive
+    cutoff-free scalar field satisfying the field axioms with nonzero connected
+    four-point function.
+  - For stable massive scalars, the LSZ mass-shell limits of time-ordered
+    correlators give the scattering amplitude with one wavefunction residue factor
+    per external leg.
+  - Forest subtraction makes each order of massive four-dimensional scalar
+    perturbation theory finite at nonexceptional momenta, including overlapping
+    ultraviolet subdivergences.
+  - For canonical single-field slow roll in the adiabatic vacuum, the leading
+    dimensionless spectra at k = aH are P_R = H²/(8π²εM²) and P_T = 2H²/(π²M²),
+    with reduced Planck mass M, ε = −Ḣ/H² and ℏ = c = 1.
+
+lattice-dispersion
+  At fixed periodic volume, wave packet evolution converges as grid spacing
+  vanishes, with separate bounds on sampling and dispersion errors on each
+  specified momentum band.
+
+colour-singlet-charges
+  For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
+  minus the per-flavour quark condensate in the chiral limit.
+
+fine-structure-constant
+  - In SU(N) gauge theory with n_f fundamental Dirac flavours, μ dg/dμ =
+    −(11N−2n_f)g³/(48π²) + O(g⁵). One-loop asymptotic freedom holds iff n_f <
+    11N/2, hence for at most 16 flavours in QCD.
+  - The one-loop photon two-point function gives logarithmic charge running above
+    a charged fermion threshold and decoupling at low energy in a physical
+    subtraction scheme.
 
 light-and-gravity-wave-speed
-  Derive the gravitational strain measured by freely falling test masses
-  from the linearized Riemann tensor. Obtain the far-zone quadrupole
-  waveform and leading radiated power of a slow compact source.
+  In transverse traceless gauge, freely falling masses separated along n have
+  fractional strain nᵀh n/2 at long wavelength. For a slow compact source with
+  trace-free mass quadrupole Q, h = 2G Q̈ᵀᵀ(t−r/c)/(rc⁴) in the far zone and mean
+  radiated power is G⟨∑ᵢⱼ (d³Qᵢⱼ/dt³)²⟩/(5c⁵).
 
 collider-gravity-bound
-  Compute the quantum correction to Newton's potential and the two-loop
-  pure-gravity divergence that requires a new counterterm.
+  In the low-energy scattering convention, the leading relative quantum correction
+  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
+  counterterm cubic in the Riemann tensor.
+
+capture-record-bound
+  For a unitary system–bath interaction with initial Gibbs bath marginal τ at
+  inverse temperature β, βQ equals the system entropy drop plus the change in
+  mutual information plus D(ρ′bath ∥ τ). With initially independent systems, the
+  heat bound is sharp iff the final state is a product with unchanged bath
+  marginal.
+
+correlated-bath-heat-cost
+  Let M > m₀ > 0. At each mass m, the exterior and a bath with Gibbs marginal at
+  ℏ/(8πGm) interact unitarily. The bath absorbs heat equal to the mass increment.
+  If pre-step mutual informations sum to at most C, the limiting exterior entropy
+  drop from m₀ to M as the mesh vanishes is at most 4πG(M²−m₀²)/ℏ + C for finite
+  entropies in nats.
+
+schrodinger-wave-equation
+  - For smooth compactly supported V on ℝ³ the wave operators for −ℏ²Δ/(2m) + λV
+    exist. For fixed |k′| = |k| > 0 the scattering amplitude is
+    −λm∫exp(i(k−k′)·x)V(x)dx/(2πℏ²) + O(λ²) uniformly in angle as λ → 0.
+  - Hermite functions form a complete oscillator eigenbasis on L²(ℝ) with energies
+    ℏω(n+1/2). A Gaussian stays Gaussian with centre following the classical orbit
+    and position variance Var[x cos(ωt) + p sin(ωt)/(mω)] evaluated in the initial
+    state.
+
+hydrogen-spectrum
+  - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a
+    fixed 2p state the leading decay rate to 1s is ω³|⟨1s|e𝐫|2p⟩|²/(3πε₀ℏc³),
+    where ℏω is the energy difference.
+  - The attractive Coulomb energy form on L²(ℝ³) defines a Hamiltonian whose
+    negative eigenspaces are the spans in Hydrogen.span_regular, each of dimension
+    n² before spin.
+  - The Coulomb essential spectrum is [0,∞). The radial continuum spectral measure
+    has no positive bound-state atoms.
+  - Separating the centre of mass for an electron and a finite-mass nucleus gives
+    reduced mass μ = mM/(m+M). The leading isotope shift is the corresponding
+    change in transition energies.
+  - For the distinguished Dirac–Coulomb operator with 0 < Zα < 1 and a point
+    nucleus, Eₙⱼ/(mc²) = 1 − (Zα)²/(2n²) − (Zα)⁴[n/(j+1/2)−3/4]/(2n⁴) + O((Zα)⁶)
+    as Zα → 0 at fixed n,j.
+  - The leading logarithmic Lamb shift in nonrelativistic effective theory is
+    independent of the separation scale between high and low photon energies.
+
+conditional-entropy
+  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
+  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
+  entanglement attain zero on both sides.
+
+strong-subadditivity
+  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
+  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
+  B alone reconstructs ABC from AB.
+
+uncertainty-relation
+  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
+    Weyl representation is unitarily equivalent to the Schrödinger representation.
+  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
+    functions. Their closures have maximal multiplication and weak-derivative
+    domains and generate phase shifts and translations.
+
+projective-measurement
+  - Every finite quantum instrument admits a unitary coupling and pointer
+    measurement. Identical effects can give different conditional output states.
+  - Every finite positive operator valued measurement admits effects Eᵢ = V†PᵢV
+    for a single isometry V and an orthogonal resolution of the identity Pᵢ.
+
+single-measurement-outcome
+  For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
+  operators Kⱼ, each slot remains invariant under every iterate iff (I−Pᵢ)KⱼPᵢ = 0
+  for all i,j. With two positive Born weights the unconditioned record is
+  supported in no single slot.
+
+singlet-projective-visibility
+  Let v* be the supremum of v ∈ [0,1] for which all finite families of local
+  projective measurements on NoisyBell.state v admit mixtures of deterministic
+  local responses. Then v* = 1/K_G(3) for the real Grothendieck constant of order
+  three. Computable rational bounds satisfy lₙ ≤ v* ≤ uₙ and uₙ−lₙ ≤ 2⁻ⁿ.
+
+measurement-disturbance
+  - Repeatable sharp instruments preserve their outcome subspaces. Nondisturbance
+    of every commuting observable forces the Lüders update. Without it, evolution
+    within degenerate subspaces is possible.
+  - For binary states ρ,σ with positive priors p,q summing to 1, minimum error is
+    (1−‖pρ−qσ‖₁)/2. The spectral test of pρ−qσ attains it. Error vanishes iff the
+    supports are orthogonal.
+  - For a qubit dephasing model with pure environment records of overlap magnitude
+    e^(−γt), the off-diagonal magnitude is multiplied by e^(−γt) and record trace
+    distance is √(1−e^(−2γt)).
+
+equal-subsystem-entropies
+  - For a Haar-random pure state on m × n dimensions with m ≤ n, mean subsystem
+    entropy in nats is ∑_{k=n+1}^{mn} 1/k − (m−1)/(2n). Fluctuations vanish as
+    both dimensions grow.
+  - For independent copies of a bipartite pure state, asymptotic singlet
+    concentration and dilution rates both equal reduced entropy in bits.
+
+no-signalling
+  - A positive Choi matrix describes a finite circuit in a fixed causal order iff
+    it satisfies the recursive partial-trace normalization conditions. Every such
+    circuit admits a realization by channels with memory.
+  - A unital map with local Kraus operators fixes spacelike observables.
+    Conditioning on one outcome can change the distant state while leaving its
+    outcome-averaged marginal unchanged.
+  - Local field observables in spacelike separated regions commute, so operations
+    localized in those regions cannot signal to each other.
+  - Bounded finite-range spin interactions admit infinite-volume local dynamics
+    with a Lieb–Robinson bound on commutators outside the effective propagation
+    cone.
+  - In ideal qubit teleportation, sender outcomes are uniform and the receiver’s
+    state before the classical message is independent of the input. The
+    outcome-dependent correction restores the input.
+
+superposed-causal-orders
+  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
+  distinguish coherent |+⟩ control from the equal incoherent mixture. After
+  dephasing, each branch’s earlier statistics are independent of the later
+  instrument. Instruments on spacelike tensor factors preserve the other lab’s
+  marginal.
+
+tsirelson-bound
+  Maximal CHSH violation fixes the singlet and effective measurements up to local
+  isometries and auxiliary systems. The extraction error admits a bound tending to
+  zero with the CHSH deficit.
+
+horizon-bound-equality
+  A two-level memory admits erasure by a sequence of thermal qubits with a
+  finite-step excess heat bound tending to zero in the quasistatic limit taken
+  before the zero-error limit.
+
+ads-killing-fields
+  For the global AdS₃ hyperboloid identified with SL(2,ℝ), the two sl₂ actions
+  integrate to (g,h)·x = gxh⁻¹ with kernel {(I,I),(−I,−I)}. On the universal cover
+  the kernel is the diagonal copy of the covering group’s centre.
+
+hawking-page-transition
+  For thermal AdS₃ and nonrotating BTZ with the same boundary torus, the
+  regulated Euclidean action difference has a cutoff-independent limit that
+  yields the thermodynamic free energy difference. The latent heat is 1/(4G), in
+  units ℏ = k_B = 1.
+
+fixed-bit-density-obstruction
+  For n uniform independent bits encoded in m qubits with per-bit error at most ε
+  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
+  (1+1/√2)/2.
+
+kms-boundary-condition
+  - A faithful finite-dimensional state satisfies the KMS condition at inverse
+    temperature β for a fixed Hamiltonian iff it is Gibbs at β. The KMS identity
+    persists for convergent local correlators with a uniform strip bound.
+  - For a uniformly accelerated two-level detector of gap E > 0 in the Minkowski
+    vacuum with smooth switching, the long-time excitation to decay rate ratio is
+    exp(−2πcE/(ℏa)) at proper acceleration a > 0. The inertial excitation rate
+    vanishes.
+
+universal-two-qubit-interactions
+  Every finite qubit unitary has an exact decomposition into one-qubit gates and
+  controlled flips and a bounded-error approximation over a specified finite
+  universal gate set.
+
+higgs-potential
+  A spontaneously broken continuous global symmetry in a relativistic theory with
+  conserved current and the required spectral regularity implies a massless
+  Goldstone mode. A gauge redundancy alone does not satisfy the global symmetry
+  hypothesis.
+
+maxwell-geometric-optics
+  Before the first caustic, the leading short-wavelength Maxwell field has null
+  phase gradient k, transverse polarization parallel transported along k up to
+  gauge, and intensity I satisfying ∇·(Ik) = 0. For smooth matching data the first
+  omitted order bounds the local expansion error on compact ray segments.
+
+gravitational-resolution-limit
+  For localized spherical Gaussian probes in a specified spherical collapse model,
+  the trapped-surface threshold and the energy-spread versus radial-resolution
+  bound have explicit profile-dependent constants.
+
+thermal-boson-occupation
+  - Grand canonical boson and fermion occupations are 1/(exp(β(E−μ))∓1),
+    respectively. The boson partition function requires chemical potential below
+    the lowest mode energy.
+  - In the thermodynamic limit the two-helicity photon gas has energy density per
+    angular frequency u(ω) = ℏω³/[π²c³(exp(ℏω/(k_B T))−1)]. Its total density is u
+    = π²(k_B T)⁴/(15ℏ³c³), pressure u/3 and emitted flux cu/4.
+  - For a homogeneous ideal gas of spinless nonrelativistic bosons at T > 0, the
+    three-dimensional critical density is n_c = ζ(3/2)[mk_B T/(2πℏ²)]^(3/2). The
+    condensate density is max(0,n−n_c). In one and two dimensions the critical
+    density is infinite.
+
+position-momentum-uncertainty
+  A normalized pure state on the line with finite position and momentum variances
+  obeys Var(x)Var(p) − Cov(x,p)² ≥ ℏ²/4 for symmetrized covariance, with equality
+  exactly for Gaussian wavefunctions with at most quadratic phase. Equality in Δx
+  Δp ≥ ℏ/2 also requires zero covariance.
+
+lorentz-force
+  A point charge q subject only to the external field F obeys m∇ᵤu = qF(·,u)♯ by
+  local stress balance, where u is its four-velocity.
 
 electron-shells
-  1. Prove the fermionic kinetic energy bound in terms of the integral of
-     the density to power 5/3. Combine it with an electrostatic inequality
-     to obtain a lower bound linear in the number of particles for Coulomb
-     matter at bounded nuclear charge.
-  2. Prove that the lowest energy of noninteracting electrons in a confining
-     potential is the sum of the lowest available spin-orbital energies.
-     Identify the ground-state degeneracy of a partly filled shell.
-  3. Construct the Hartree–Fock energy of a Slater determinant. Derive the
-     direct and exchange terms and the variational equations with
-     orthonormal orbitals.
-  4. For identical fermions with a weak attractive pairing interaction
-     derive the BCS variational gap equation. Determine the excitation gap
-     and the critical temperature in the constant-density-of-states
-     approximation.
+  - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
+    electrostatic inequality imply a lower energy bound linear in particle count
+    for Coulomb matter with bounded nuclear charges.
+  - For N noninteracting electrons in a confining potential the ground energy is
+    the sum of the N lowest spin-orbital energies. Occupying k of g degenerate
+    orbitals in the last shell gives multiplicity C(g,k).
+  - The Slater determinant energy is the Hartree–Fock functional with direct and
+    exchange terms. Stationarity under orbital orthonormality gives the
+    Hartree–Fock equations.
+  - For weak BCS pairing with attraction g > 0, constant density of states N₀ per
+    spin and cutoff energy E_c, the zero-temperature gap satisfies Δ₀ ∼ 2E_c
+    exp(−1/(gN₀)) and Δ₀/(k_B T_c) → π exp(−γ) as gN₀ → 0, with Euler’s constant
+    γ.
 
 electron-g-factor
-  Calculate the one-loop correction (g − 2)/2 = α/(2π).
+  The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).
 
 UNSOLVED
 ========
 
-yang-mills-gap
-  For every compact simple gauge group construct a nontrivial pure quantum
-  Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms for gauge-invariant
-  fields. Normalize the vacuum energy to zero. Prove the Hamiltonian has
-  some positive spectrum and no spectrum in (0,Δ) for some Δ > 0. See
-  https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf.
-
-qcd-confinement
-  Construct continuum QCD as the infinite-volume, zero-spacing limit of
-  SU(3) lattice gauge theory with two dynamical quarks of fixed equal
-  positive renormalized mass. Prove that every finite-energy asymptotic
-  particle transforms trivially under global colour. For pion and nucleon
-  two-point functions C(t) at zero momentum prove −log |C(t)|/t tends to
-  a positive mass and give certified bounds on their mass ratio.
-
-qed-uv-completion
-  Test an ultraviolet completion of one-flavour QED. At fixed reference
-  distance r > 0 and charged mass threshold m > 0, take noncompact lattice
-  U(1) gauge fields and a Wilson fermion. Can bare parameters be chosen as
-  the spacing tends to zero and volume to infinity so gauge-invariant
-  correlators converge to a reflection-positive continuum theory and
-  4πr² times the magnitude of the static force tends to a nonzero limit?
-  Construct such a sequence or rule out all such sequences.
-
-critical-3d-ising-limit
-  Does the critical three-dimensional Ising model have a unique conformal
-  scaling limit? At zero field on the infinite cubic lattice with
-  nearest-neighbor ferromagnetic coupling, normalize the magnetization
-  field to unit variance against a fixed nonnegative smooth test function
-  of compact support. Prove convergence along every sequence of spacings
-  tending to zero to the same non-Gaussian field, or show where this
-  fails. Establish conformal covariance of all separated spin correlations
-  with a common scaling dimension and a nonzero connected four-point
-  function. Compare https://arxiv.org/abs/2611.35889.
-
-atomic-radiative-decay
-  Does every excitation of a bound atom below ionization escape as light?
-  Take the Pauli–Fierz Hamiltonian for one electron bound to a fixed
-  nucleus with weak coupling, a smooth ultraviolet cutoff and no infrared
-  cutoff. Assume the dressed ground space is the only point spectrum
-  below ionization. Prove or refute that outgoing photon states built
-  on this space span the entire subthreshold spectral subspace after
-  closure. Derive any bound needed on soft photons from the dynamics.
-  Compare https://arxiv.org/abs/2512.21307.
-
-many-copy-nonlocality
-  For every finite bipartite density matrix ρ with ¬Locc.Separable ρ,
-  prove that enough copies reveal nonlocality or exhibit a counterexample.
-  Find n ≥ 1 and finite families of local measurements on ρ⊗ⁿ whose joint
-  probability table lies outside the convex hull of deterministic local
-  responses. Allow joint measurements within each lab, no communication,
-  no discarded trials and no extra shared state. A counterexample must give
-  local models for every n and all such measurements. See
-  https://arxiv.org/abs/1207.5485 and https://openquantumproblems.com/p/N12.
-
-werner-distillation
-  For the Werner states ρ = (I − F/2)/(d² − d/2), with F the swap on two
-  d-level systems, decide distillability at this endpoint. Let P project
-  onto ∑ᵢ |ii⟩/√d. Prove ⟨x,(I − dP/2)⊗ⁿ x⟩ ≥ 0 for every d ≥ 3, n ≥ 1
-  and unit vector x of Schmidt rank at most two across the labs, or give
-  d, n and x with a negative value. Compare the cases and parameters in
-  https://arxiv.org/abs/2607.24479, https://hexagonmath.org/2611.00464v1,
-  https://arxiv.org/abs/2611.34921 and https://openquantumproblems.com/p/E2.
-
-depolarizing-capacity
-  Send a quantum message through independent qubit channels that apply
-  I, X, Y, Z with probabilities 1−q, q/3, q/3, q/3. Call q achievable if
-  for some r > 0 there are trace-preserving completely positive encoders
-  and decoders for at least rn qubits in n uses for all large n, with
-  entanglement fidelity tending to one. Allow no side channel or shared
-  entanglement. Prove or refute that the supremum of achievable q in
-  [0,3/4] is 1/4 (https://arxiv.org/abs/2612.22841,
-  https://openquantumproblems.com/p/C11).
-
-quantum-zhang-yeung
-  Prove the four-party Zhang-Yeung inequality for every finite density
-  matrix on ABCD or give a matrix with a certified strict violation.
-  Use the von Neumann entropies of the indicated reduced states to test
-  2 I(A,B|C) + I(A,C|B) + I(B,C|A) + I(A,B|D) + I(C,D) ≥ I(A,B).
-  No fifth conditioning register is allowed. Compare
-  https://qiqc-op.com/problem/op_42d3766b44e3a89b/ and
-  https://arxiv.org/abs/2612.06097.
-
-exact-ads-cft
-  State exact AdS/CFT for each finite N ≥ 2 at matched couplings. Construct
-  the physical Hilbert spaces of type IIB on AdS₅ × S⁵ with N flux units and
-  four-dimensional N = 4 SU(N) super Yang–Mills theory independently. Give
-  a unitary map carrying vacuum to vacuum, intertwining time evolution and
-  conjugating the specified bulk observables to their boundary partners.
-  Prove equality of the normalized generating functionals for every smooth
-  compactly supported source (https://arxiv.org/abs/hep-th/9711200).
-
-hrt-inequalities
-  For n ≥ 2 disjoint boundary regions take the vector of areas for all
-  nonempty unions with a common cutoff and homology rule. For every real
-  coefficient vector c, prove that c·A ≥ 0 for all static Ryu–Takayanagi
-  vectors implies c·A ≥ 0 for all time-dependent Hubeny–Rangamani–Takayanagi
-  vectors in asymptotically AdS spacetimes with null convergence. Otherwise
-  give n, c, a proof of the static inequality and a geometry violating it.
-  See https://arxiv.org/abs/2602.04888 and https://arxiv.org/abs/2508.21823.
-
-strong-cp
-  Construct a three-family model of strong CP suppression with nonsingular
-  quark mass matrices Mᵤ and M_d and a dynamical phase a. For every bare
-  angle θ, derive a vacuum potential whose global minima obey
-  θ + arg det(Mᵤ M_d) + a = 0 modulo 2π while the quark mixing matrix
-  has a nonzero CP-odd quartet. Bound the neutron electric dipole moment
-  at those minima by a fixed experimental upper limit supplied independently
-  of the fit (https://arxiv.org/abs/2609.00620).
-
-continuous-spin-scattering
-  Can a continuous-spin particle scatter from ordinary matter? In 3+1
-  dimensions fix a nonzero continuous-spin radius and a massive scalar.
-  Construct a theory with nonzero connected scattering between them,
-  or prove an obstruction for that spectrum. Require Poincaré covariance,
-  crossing, perturbative unitarity and factorization on physical poles at
-  every order. Specify the analyticity domain and treatment of soft quanta.
-  Compare https://arxiv.org/abs/2406.17017.
-
-black-hole-evaporation-unitarity
-  Model evaporation without an AdS boundary by successive isometries
-  emitting one packet at a time. For each input dimension d ≥ 2, show
-  how a finite packet code can end with a one-dimensional interior,
-  preserve the input isometrically in radiation and give zero final
-  radiation entropy for every pure input. For each fixed k require every
-  k-packet marginal to approach the product of its assigned Hawking Gibbs
-  states in trace norm, uniformly over inputs as the packet count grows.
-  Determine whether this remains possible with energy conservation,
-  temperatures fixed by the evolving mass and interior dimension bounded
-  at every step by exp(A/(4Gℏ)) for the remaining horizon area A.
-
-vacuum-energy-gravity
-  Fix a positive observational interval for the cosmological constant.
-  Construct a generally covariant matter and gravity model for which the
-  late-time expansion rate H has a cutoff-independent limit with 3H² in
-  that interval. Prove that shifting the matter Lagrangian by any constant
-  leaves this limit unchanged with all gravitational parameters fixed,
-  while a localized positive mass still produces a nonzero gravitational
-  response.
-
-cosmic-initial-conditions
-  For expanding cosmologies indexed by system size N, specify dynamics,
-  a finite partition of phase space and a probability law for initial
-  conditions derived from a boundary rule. Set S(t) to the log of the
-  phase volume of the occupied cell at time t. Without conditioning on
-  low initial entropy, derive c > 0 and times tₙ > 0 for which the
-  probability of S(tₙ) − S(0) ≥ cN tends to one as N tends to infinity.
+imperfect-decoding-entropy
+  For W ≥ 2 equiprobable messages sent through a nonexpanding light sheet using
+  free fields with weak gravitational backreaction, let ΔA be the area loss for
+  the average state and ε the decoding error. With h the binary entropy in nats,
+  log W − h(ε) − ε log(W−1) ≤ I(message, output) ≤ ΔA/(4Gℏ). Here I is classical
+  mutual information between the message and measurement outcome.
 
 scalar-dark-matter
-  Test a real scalar S as dark matter with symmetry S ↦ −S and interaction
-  λ S² |H|² with the Higgs field H. Fix the expansion history, initial
-  thermal state, allowed parameter ranges and observational bounds first.
-  Prove or refute existence of one mass and coupling in those ranges for
-  which the Boltzmann evolution gives a relic density in the allowed
-  interval, the linear matter power lies in the given bands at every
-  sampled scale and the nucleon scattering cross section obeys its limit.
+  For a real scalar S with symmetry S ↦ −S and Higgs coupling λS²|H|², there
+  exists one mass and coupling in independently fixed ranges that, for the fixed
+  expansion history and thermal initial state, yield a Boltzmann relic density in
+  the allowed interval, linear matter power in every sampled band and a nucleon
+  scattering cross section below its limit.
 
 heavy-neutrino-baryogenesis
-  For two heavy Majorana neutrinos with specified masses and complex
-  couplings, derive the decay and inverse-decay rates in an expanding
-  radiation bath. Start in thermal equilibrium with zero baryon asymmetry.
-  Include washout and conversion of lepton number to baryon number. Prove
-  or refute that a parameter choice in independently fixed ranges gives a
-  limiting net baryon number per photon in the supplied positive interval.
+  For two heavy Majorana neutrinos with masses and complex couplings in
+  independently fixed ranges, there exists a parameter choice for which decay,
+  inverse decay, washout and lepton-to-baryon conversion in an expanding radiation
+  bath yield a limiting baryon number per photon in the supplied positive
+  interval, starting in thermal equilibrium with zero baryon asymmetry.
 
-cosmological-horizon
-  Take a future-complete observer in a spacetime approaching de Sitter
-  expansion rate H > 0, with no AdS boundary. Assume the cosmological horizon
-  tends to area 4π/H² in units c = 1. For W ≥ 1 preparations confined to
-  the observer's patch on one slice and perfectly decoded by the observer,
-  prove log W ≤ π/(GℏH²) or give an explicit solution and code violating
-  it. Include the stress of the preparations in the metric evolution.
+cosmic-initial-conditions
+  There exists a family of expanding cosmologies indexed by size N with dynamics,
+  finite phase-space partitions and a boundary rule inducing the initial
+  probability law without conditioning on low entropy. For S(t) equal to the log
+  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
+  ≥ cN] → 1 as N → ∞.
+
+strong-cp
+  There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
+  nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare
+  angle θ, each global vacuum minimum satisfies θ + arg det(MᵤM_d) + a = 0 mod 2π.
+  At each minimum the neutron electric dipole moment obeys an independently fixed
+  experimental upper bound.
+
+quantum-zhang-yeung
+  For every finite density matrix on ABCD, the reduced von Neumann entropies
+  satisfy the four-party Zhang–Yeung inequality 2I(A,B|C) + I(A,C|B) + I(B,C|A) +
+  I(A,B|D) + I(C,D) ≥ I(A,B), with no fifth conditioning register.
 
 planck-scale-graviton-dispersion
-  Give a microscopic Hamiltonian with unitary dynamics at the Planck scale
-  and identify its low-energy graviton modes. In units c = 1 set q = Gℏ|k|².
-  Derive α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 from the dynamics and prove
-  |ω(k)²/|k|² − 1 − αq| ≤ Cq² for every 0 < q ≤ q₀ with the same
-  constants for all regulator values.
+  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
+  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
+  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
+  fixed by the dynamics uniformly over regulators.
+
+black-hole-evaporation-unitarity
+  For each input dimension d ≥ 2 there is a family of sequential isometries
+  emitting n packets without an AdS boundary. For all large n the final interior
+  is one-dimensional and radiation preserves the input isometrically, with zero
+  entropy for pure inputs. For every fixed k the trace distance of each k-packet
+  marginal from the product of its Hawking Gibbs states tends to zero uniformly
+  over inputs and packet subsets. The energy-conserving version requires
+  temperatures set by the evolving mass and interior dimension at most
+  exp(A/(4Gℏ)) at every remaining horizon area A.
 
 bulk-boundary-stress-matching
-  In AdS₃ take L, G > 0 with c = 3L/(2G) ≥ 1. Construct a positive-energy
-  unitary boundary representation of the bulk stress modes. On a common
-  invariant dense domain prove the two Virasoro algebras commute and each
-  has central charge c. Fix the boundary regulator, interval algebra and
-  family of bulk codes before optimizing. For an isometry V from a code
-  into the boundary space, require every wedge operator O to have an
-  interval representative B satisfying BV = VO. Determine the largest
-  attainable code dimension or prove there is no finite maximum.
+  In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
+  positive-energy unitary boundary representation with two commuting Virasoro
+  algebras of central charge c on a common invariant dense domain. For a fixed
+  regulator, interval algebra and family of bulk codes K, the optimal dimension is
+  D = sup{dim K ∣ ∃ isometry V from K to the boundary, ∀ wedge operators O, ∃
+  interval operator B with BV = VO}. A finite sharp bound requires an attaining
+  code and an upper bound for all such codes. D = ∞ means admissible dimensions
+  are unbounded.
 
-imperfect-decoding-entropy
-  Send W ≥ 2 equiprobable messages through a nonexpanding light sheet
-  using free fields with weak gravitational backreaction. Let ΔA be the
-  area loss for the average state. For a measurement on the sheet with
-  decoding errors of probability ε, prove or refute
-  log W − h(ε) − ε log(W−1) ≤ I(message, output) ≤ ΔA/(4Gℏ), where h is
-  binary entropy in nats. Derive the information bound without identifying
-  mutual information with vacuum-subtracted entropy. Compare
-  https://arxiv.org/abs/1404.5635 and https://arxiv.org/abs/1611.05821.
+werner-distillation
+  For d ≥ 3 let F swap two d-level systems, ρ = (I−F/2)/(d²−d/2) and P project
+  onto ∑ᵢ|ii⟩/√d. The Werner state ρ is undistillable for every such d.
+  Equivalently, ⟨x,(I−dP/2)⊗ⁿx⟩ ≥ 0 for all n ≥ 1 and unit vectors x of Schmidt
+  rank at most two across the laboratories.
+
+hrt-inequalities
+  For n ≥ 2 disjoint boundary regions, let A list the areas of all nonempty unions
+  with common cutoff and homology rule. For every real coefficient vector c, if
+  c·A ≥ 0 holds for all static Ryu–Takayanagi vectors, it holds for all
+  Hubeny–Rangamani–Takayanagi vectors in time-dependent asymptotically AdS
+  spacetimes satisfying null convergence.
+
+depolarizing-capacity
+  A qubit channel applies I, X, Y, Z independently with probabilities 1−q, q/3,
+  q/3, q/3. The supremum of q ∈ [0,3/4] allowing positive unassisted quantum
+  capacity is 1/4. Positive capacity means that for some r > 0, trace-preserving
+  completely positive codes transmit at least rn qubits in n uses for all large n
+  with entanglement fidelity tending to 1, without side channels or shared
+  entanglement.
+
+atomic-radiative-decay
+  For sufficiently weak coupling, the one-electron Pauli–Fierz Hamiltonian with
+  fixed nucleus, smooth compactly supported ultraviolet cutoff and no infrared
+  cutoff has the following property. If the dressed ground space is its only point
+  spectrum below ionization, outgoing photon states built on it span the entire
+  subthreshold spectral subspace after closure, without a separate soft-photon
+  bound.
+
+many-copy-nonlocality
+  For every finite entangled bipartite state ρ there exist n ≥ 1 and finite local
+  measurement families on ρ⊗ⁿ whose joint table lies outside the convex hull of
+  deterministic local responses. Each lab may measure its copies jointly, with no
+  communication, discarded trials or additional shared state.
+
+cosmological-horizon
+  Let a future-complete observer in a spacetime without an AdS boundary approach
+  de Sitter expansion rate H > 0 and horizon area 4π/H² in units c = 1. For W ≥ 1
+  preparations confined to the observer’s patch on one slice and perfectly decoded
+  by that observer, log W ≤ π/(GℏH²), including the preparations’ stress in the
+  metric evolution.
+
+vacuum-energy-gravity
+  For a fixed positive observational interval J, there exists a generally
+  covariant matter and gravity model with a cutoff-independent late-time expansion
+  rate H > 0 and 3H² ∈ J. Adding any constant to the matter Lagrangian at fixed
+  gravitational parameters leaves H unchanged while a localized positive mass
+  retains a nonzero gravitational response.
+
+critical-3d-ising-limit
+  For the zero-field critical nearest-neighbour Ising model on the infinite cubic
+  lattice, normalize the magnetization field to unit variance against a fixed
+  nonzero, nonnegative, smooth compactly supported test. Every sequence of
+  spacings tending to zero has the same non-Gaussian scaling limit. All separated
+  spin correlations are conformally covariant with one positive scaling dimension
+  and the connected four-point function is nonzero.
+
+continuous-spin-scattering
+  For fixed continuous-spin radius ρ > 0 and scalar mass m > 0 in 3+1 dimensions,
+  a theory exists with nonzero connected scattering between these species. At
+  every perturbative order it obeys Poincaré covariance, unitarity, crossing on a
+  specified connected analytic domain, factorization at physical poles and a
+  regulator-independent soft limit.
+
+qed-uv-completion
+  For noncompact lattice U(1) with one Wilson fermion, fixed charged mass
+  threshold m > 0 and reference distance r > 0, there exists a sequence of bare
+  parameters with spacing tending to zero and volume tending to infinity such that
+  all gauge-invariant correlators converge to a reflection-positive continuum
+  theory and 4πr²|F(r)| tends to a finite positive limit.
+
+yang-mills-gap
+  For every compact simple gauge group there exists a nontrivial pure quantum
+  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms for gauge-invariant
+  fields. With vacuum energy zero, its Hamiltonian has positive spectrum above the
+  vacuum and no spectrum in (0,Δ) for some Δ > 0.
+
+qcd-confinement
+  In the infinite-volume, zero-spacing limit of SU(3) lattice QCD with two
+  dynamical quarks of equal fixed positive renormalized mass, every finite-energy
+  asymptotic particle is a colour singlet. For the zero-momentum pion and nucleon
+  correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
+  bounds on the mass ratio.
+
+exact-ads-cft
+  For each finite N ≥ 2 at matched couplings, the independently constructed
+  physical Hilbert spaces of type IIB theory on AdS₅ × S⁵ with N flux units and
+  four-dimensional N = 4 SU(N) super Yang–Mills admit a unitary map matching
+  vacua, intertwining time evolution and conjugating the specified bulk
+  observables to their boundary partners. Normalized generating functionals agree
+  for every smooth compactly supported source.
