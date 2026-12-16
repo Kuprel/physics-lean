@@ -251,6 +251,8 @@ ORDER = [
     ('DensityVariation', '9 · DensityVariation', 'FromAxioms/DensityVariation.lean'),
     ('SpinTwoVariation', '9 · SpinTwoVariation', 'FromAxioms/SpinTwoVariation.lean'),
     ('Maxwell', '9 · Maxwell', 'FromAxioms/Maxwell.lean'),
+    ('MaxwellOverlap', '9 · MaxwellOverlap', 'FromAxioms/MaxwellOverlap.lean'),
+    ('MaxwellCovariance', '9 · MaxwellCovariance', 'FromAxioms/MaxwellCovariance.lean'),
     ('FirstVariation', '9 · FirstVariation', 'FromAxioms/FirstVariation.lean'),
     ('FieldEuler', '9 · FieldEuler', 'FromAxioms/FieldEuler.lean'),
     ('FieldNoether', '9 · FieldNoether', 'FromAxioms/FieldNoether.lean'),

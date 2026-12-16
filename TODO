@@ -67,12 +67,6 @@ given-two-derivative-electromagnetism
   energy interval where the bound applies.
 
 curved-spacetime-maxwell
-  Prove covariance of Maxwell's equations under changes of coordinates on
-  overlapping charts. For a flat metric in inertial coordinates identify
-  Maxwell.current on the field strength of any potential with
-  Links.potentialOperator at coefficients 1 and −1.
-
-curved-spacetime-maxwell
   Show how local inertial laws extend to curved spacetime. Specify the
   assumptions that exclude additional curvature couplings.
 

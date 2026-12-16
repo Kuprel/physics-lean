@@ -121,6 +121,8 @@ import FromAxioms.RiemannChange
 import FromAxioms.EinsteinChange
 import FromAxioms.SmoothCoordinates
 import FromAxioms.Maxwell
+import FromAxioms.MaxwellOverlap
+import FromAxioms.MaxwellCovariance
 import FromAxioms.QED
 import FromAxioms.QEDGauge
 import FromAxioms.QEDScattering
@@ -702,6 +704,7 @@ Each file follows one step of the page.
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
+| 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |
 | 9 | `MetricVertex` | first variation of the metric volume and the scalar coupling to a traceless wave |
