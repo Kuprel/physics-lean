@@ -538,6 +538,7 @@ ORDER = [
     ('LocalFieldState', '9 · LocalFieldState', 'FromAxioms/LocalFieldState.lean'),
     ('SmoothProbe', '9 · SmoothProbe', 'FromAxioms/SmoothProbe.lean'),
     ('LatticeGriffiths', '9 · LatticeGriffiths', 'FromAxioms/LatticeGriffiths.lean'),
+    ('ScalarClustering', '9 · ScalarClustering', 'FromAxioms/ScalarClustering.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
