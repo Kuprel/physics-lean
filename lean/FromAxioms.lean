@@ -238,6 +238,7 @@ import FromAxioms.MetricLightSheets
 import FromAxioms.FlatLightSheet
 import FromAxioms.Unruh
 import FromAxioms.Thermal
+import FromAxioms.LinearResponse
 import FromAxioms.PhotonFluid
 import FromAxioms.ChargedHorizon
 import FromAxioms.CanonicalEnergy
@@ -1368,6 +1369,7 @@ Each file follows one step of the page.
 | The edge | `FlatLightSheet` | verify unit area and continuation to any finite cut along a straight ray in Minkowski space |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
+| The edge | `LinearResponse` | Kubo response from time evolution and fluctuation–dissipation from KMS |
 | The edge | `PhotonFluid` | FLRW photon and blackbody redshift, acoustic speed and comoving sound horizon |
 | The edge | `ChargedHorizon` | charged horizon roots, surface gravity and Kerr–Newman first-law variations |
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |

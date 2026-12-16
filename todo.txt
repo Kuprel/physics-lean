@@ -2,9 +2,6 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - The first response of a thermal state to a weak time-dependent perturbation is
-    the Kubo response. The KMS condition relates dissipation to equilibrium
-    fluctuations.
   - For a finite system driven unitarily from a Gibbs state at β, two energy
     measurements give ⟨exp(−βW)⟩ = exp(−βΔF) and ⟨W⟩ ≥ ΔF. For the time-reversed
     protocol starting in the final Gibbs ensemble, P_F(W) = exp(β(W−ΔF)) P_R(−W).
