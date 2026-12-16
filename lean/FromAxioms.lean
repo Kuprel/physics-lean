@@ -244,6 +244,10 @@ import FromAxioms.FieldCharge
 import FromAxioms.ScalarNoether
 import FromAxioms.GravityLinks
 import FromAxioms.HeatEquation
+import FromAxioms.BoostFlux
+import FromAxioms.LocalBoost
+import FromAxioms.PencilEnergy
+import FromAxioms.BoostClausius
 import FromAxioms.FieldLinks
 import FromAxioms.PhysicalLinks
 import FromAxioms.PhysicalInputs
@@ -757,6 +761,7 @@ Each file follows one step of the page.
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
 | The edge | `HeatEquation` | local heat and focusing on every ray give one cosmological constant |
+| The edge | `BoostFlux`, `LocalBoost`, `PencilEnergy`, `BoostClausius` | approximate local boosts, measured stress flux with remainders and the Einstein equation from leading heat balance |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
 | Across steps | `PhysicalLinks` | derivatives of the Yukawa field, static exchange and normalized horizon time |
 | Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |

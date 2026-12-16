@@ -52,11 +52,6 @@ given-jacobson-heat-law
   energy variation with the boost-weighted stress flux under explicit
   finiteness conditions.
 
-jacobson-einstein-equation
-  Use the initial area limit for a locally stationary null pencil to control
-  the approximate boost energy on shrinking causal horizons. Prove the
-  needed stress-flux limit with its remainder and identify the heat input.
-
 boundary-stress-to-metric
   Vary the regulated gravitational action including the extrinsic-curvature
   term and local counterterm. Prove that the renormalized Brown–York stress
