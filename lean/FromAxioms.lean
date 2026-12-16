@@ -267,6 +267,14 @@ import FromAxioms.RingEigenstates
 import FromAxioms.PersistentCurrent
 import FromAxioms.HallAlgebra
 import FromAxioms.HallResponse
+import FromAxioms.HallDeterminant
+import FromAxioms.HallCell
+import FromAxioms.HallConnection
+import FromAxioms.HallTransition
+import FromAxioms.HallBoundary
+import FromAxioms.HallInteger
+import FromAxioms.HallStability
+import FromAxioms.HallDeformation
 import FromAxioms.QEDScattering
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
@@ -1142,6 +1150,7 @@ Each file follows one step of the page.
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
+| 9 | `HallDeterminant`, `HallCell`, `HallConnection`, `HallTransition`, `HallBoundary`, `HallInteger`, `HallStability`, `HallDeformation` | determinant winding on the Brillouin cell, integer Hall conductance and invariance under continuous gapped paths |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
 | 9, 10 | `YukawaIntegral`, `YukawaLayers`, `YukawaSource` | static massive Green function, distributional point source, exponential decay and Coulomb limit |

@@ -875,10 +875,6 @@ fine-structure-constant
      threshold and the low-energy decoupling limit in a physical subtraction
      scheme.
 
-local-phase-invariance
-  1. Prove integrality and invariance of the Hall Chern number under
-     gap-preserving perturbations of a periodic two-dimensional band system.
-
 particle-hilbert-spaces
   1. Construct Haag–Ruelle incoming and outgoing scattering states for an
      isolated positive-mass shell in a local theory with a unique vacuum,
