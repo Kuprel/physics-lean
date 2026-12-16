@@ -44,7 +44,7 @@ theorem missing_coordinate (ha : ∑ i, p i = 1) (hb : ∑ i, q i = 1) :
 
 variable [DecidableEq ι]
 
-private theorem entropy_erase (hp : ∀ i, 0 ≤ p i) (j : ι) {t : ℝ}
+theorem entropy_erase (hp : ∀ i, 0 ≤ p i) (j : ι) {t : ℝ}
     (ht : ∑ i ∈ univ.erase j, p i = t) :
     shannon 1 p ≤ negMulLog (p j) + negMulLog t +
       t * log ((Fintype.card ι - 1 : ℕ) : ℝ) := by

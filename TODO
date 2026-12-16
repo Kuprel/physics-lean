@@ -2,11 +2,6 @@ CRITICAL PATH
 =============
 
 entropy-to-record-count
-  For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
-  I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
-  → imperfect-decoding-entropy
-
-entropy-to-record-count
   Prove the Holevo bound for a finite ensemble and one measurement.
   Combine it with Fano's bound to show (1−ε) log W ≤ log N + h(ε) for
   W equiprobable messages in N levels with decoding error ε. For two

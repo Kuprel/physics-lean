@@ -99,6 +99,7 @@ import FromAxioms.ConditionalContinuity
 import FromAxioms.RelativeEntropy
 import FromAxioms.QuantumChannels
 import FromAxioms.ConditionalInformation
+import FromAxioms.Fano
 import FromAxioms.Measurement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
@@ -728,6 +729,7 @@ Each file follows one step of the page.
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
 | 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
+| 5 | `Fano` | Fano’s inequality for any finite output alphabet and exact information for error-free readout |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
