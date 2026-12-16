@@ -109,6 +109,7 @@ ORDER = [
     ('Locc', '5 · Locc', 'FromAxioms/Locc.lean'),
     ('NoisyBell', '5 · NoisyBell', 'FromAxioms/NoisyBell.lean'),
     ('Universal', '4, 5 · Universal', 'FromAxioms/Universal.lean'),
+    ('BellTransfer', '4, 5 · BellTransfer', 'FromAxioms/BellTransfer.lean'),
     ('QuantumCone', '3 · QuantumCone', 'FromAxioms/QuantumCone.lean'),
     ('Products', '3 · Products', 'FromAxioms/Products.lean'),
     ('TestCones', '3 · TestCones', 'FromAxioms/TestCones.lean'),

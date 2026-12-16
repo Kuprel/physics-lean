@@ -149,6 +149,7 @@ import FromAxioms.PairFromModel
 import FromAxioms.QuantumChanges
 import FromAxioms.CountedTurns
 import FromAxioms.Universal
+import FromAxioms.BellTransfer
 import FromAxioms.QuantumCone
 import FromAxioms.Products
 import FromAxioms.Apart
@@ -1068,6 +1069,7 @@ Each file follows one step of the page.
 | 4 | `MomentumReadout` | the two measured distributions in Heisenberg's inequality |
 | 4 | `Shannon` | Shannon and von Neumann entropy |
 | 5 | `Bell`, `Capacity`, `Composite`, `Locc`, `Universal` | entanglement, CHSH, no signalling |
+| 5 | `BellTransfer` | Bell measurement, uniform receiver state before communication and exact teleportation |
 | 5 | `NoisyBell` | white noise and the exact CHSH threshold for the singlet settings |
 | 5 | `PairPauli`, `PairLocal` | Pauli coordinates of a pair, local unitaries, pure states |
 | 5 | `PairLength`, `PairStates` | two bits are two qubits: density matrices, the trace rule |

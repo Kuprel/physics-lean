@@ -26,6 +26,7 @@ no-signalling
   - In ideal qubit teleportation, sender outcomes are uniform and the receiver’s
     state before the classical message is independent of the input. The
     outcome-dependent correction restores the input.
+    Proved in Lean by BellTransfer.basis and BellTransfer.teleport.
 
 gibbs-entropy-maximum
   - For a finite Hamiltonian, passive states commute with it and populations never
