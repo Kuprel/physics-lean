@@ -17,6 +17,7 @@ import FromAxioms.IslandTransition
 import FromAxioms.ConfinedFilling
 import FromAxioms.ContinuumSlater
 import FromAxioms.SchrodingerTrap
+import FromAxioms.PhotonModes
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -95,3 +96,9 @@ import FromAxioms.SchrodingerTrap
 #print axioms FromAxioms.LocalAverages.compact
 #print axioms FromAxioms.LocalAverages.SchrodingerForm.equation
 #print axioms FromAxioms.LocalAverages.SchrodingerForm.spin_spectrum
+#print axioms FromAxioms.ModeLattice.cell_volume
+#print axioms FromAxioms.ModeLattice.sum_eq
+#print axioms FromAxioms.ModeLattice.limit
+#print axioms FromAxioms.ModeLattice.Photon.continuum
+#print axioms FromAxioms.ModeLattice.Photon.spectrum
+#print axioms FromAxioms.ModeLattice.Photon.total

@@ -7,8 +7,6 @@ charged-scalar-field
     four-point function.
 
 thermal-boson-occupation
-  - Justify the thermodynamic limit from finite-volume two-helicity photon modes
-    to the isotropic continuum measure used in the Planck and flux integrals.
   - For spinless nonrelativistic bosons, derive the continuum excited-mode
     density and saturation of that density when the ground mode is macroscopic.
     Control the infrared limit in dimensions one through three.
