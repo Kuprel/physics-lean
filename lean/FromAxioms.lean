@@ -4,6 +4,10 @@ import FromAxioms.StateFromTests
 import FromAxioms.SourceNode
 import FromAxioms.BitGeometry
 import FromAxioms.PureReachability
+import FromAxioms.AffineControlCharts
+import FromAxioms.WeightedReachability
+import FromAxioms.PhysicalReachability
+import FromAxioms.ObservableControls
 import FromAxioms.WeightedTables
 import FromAxioms.BitTestLimits
 import FromAxioms.BitFaces
@@ -833,6 +837,8 @@ Each file follows one step of the page.
 | 1–5 | `StateFromTests` | State representation with a reference bit |
 | 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
 | 1–5 | `BitGeometry`, `PureReachability` | A1 and A7–A8 give finite geometry for a preparable bit, with pure states and A11 paths preserved in faithful coordinates |
+| 1–5 | `AffineControlCharts`, `WeightedReachability`, `PhysicalReachability` | given-pure-state-reachability within each A11 sector. Faithful reduced charts identify pure preparations and continuous paths of realized controls on the physical state span |
+| 1–5 | `ObservableControls` | the realized operator group supplies sectorwise paths. The all-pairs conclusions in AffineBit and BitCoords use the separate single-sector condition |
 | 1–5 | `WeightedTables` | weighted cones, normalized readouts, conditioning and a bilinear pairing on operational tests from A1, A4–A6 and A9 |
 | 1–5 | `BitTestLimits`, `BitFaces` | A12 and uniform closure give exact calibrated tests. The omitted face and a square example delimit the uniqueness consequence of A15 |
 | 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
