@@ -40,6 +40,7 @@ import FromAxioms.AnnulusInterval
 import FromAxioms.ModularCut
 import FromAxioms.LocalNullEntropy
 import FromAxioms.NullKernelSum
+import FromAxioms.ReplicaRemainder
 
 /-!
 # Critical Path proof audit
@@ -99,6 +100,9 @@ be inspected independently of the other theorem groups.
 * NullEntropy.summable_kernel proves absolute convergence for a
   trace-class auxiliary density with reflection and an integrable
   radial bound on the Fourier-mode row norms.
+* NullEntropy.amplitude_bound derives the o(A) estimate from an
+  even response in the one-particle amplitude with the specified
+  Hessian at zero. Identifying that Hessian is a field-theory input.
 * NullEntropy proves the replica kernel sign and null entropy inequality
   given the free scalar expansion with a subleading remainder.
 
@@ -363,3 +367,6 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.NullEntropy.row
 #print axioms FromAxioms.NullEntropy.bounded_term
 #print axioms FromAxioms.NullEntropy.summable_kernel
+#print axioms FromAxioms.NullEntropy.even_zero
+#print axioms FromAxioms.NullEntropy.remainder
+#print axioms FromAxioms.NullEntropy.amplitude_bound
