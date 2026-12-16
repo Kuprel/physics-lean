@@ -1020,6 +1020,7 @@ import FromAxioms.StoneCayley
 import FromAxioms.EuclideanDecay
 import FromAxioms.EuclideanGap
 import FromAxioms.HeatGenerator
+import FromAxioms.HeatBoundary
 import FromAxioms.ComplexOrbit
 import FromAxioms.StoneMultiplier
 import FromAxioms.StoneSpectral
@@ -1249,6 +1250,7 @@ Each file follows one step of the page.
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
 | 4 | `EuclideanDecay`, `EuclideanGap` | The spectral gap of an unbounded Hamiltonian from dense Euclidean decay |
 | 4 | `HeatGenerator` | Self-adjoint Hamiltonian of a strongly continuous symmetric heat semigroup and spectral exclusion from decay |
+| 4 | `HeatBoundary` | Bounded holomorphic matrix elements connecting Euclidean time to the unitary group with the same generator |
 | 4 | `ComplexOrbit` | Complexification of real excitations with an orthogonal vacuum and preservation of the heat bound |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
 | 4 | `MeasurableClock`, `FiniteClock` | Stationary time composition and continuous probabilities from finite A1, A9 and A19 |
