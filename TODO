@@ -1,13 +1,6 @@
 CRITICAL PATH
 =============
 
-einstein-tensor-linearization
-  Derive the first variations of the Ricci and Einstein tensors for
-  arbitrary smooth metric perturbations on a curved background. Show that a
-  pure coordinate perturbation gives the Lie derivative of the background
-  tensor.
-  → gravity-coupling-from-nine-axioms
-
 yukawa-range
   Construct the three-dimensional Yukawa Green function with its point
   source in the distributional equation. Derive exponential decay at
