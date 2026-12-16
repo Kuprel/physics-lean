@@ -325,6 +325,14 @@ import FromAxioms.UehlingSpectrum
 import FromAxioms.UehlingBounds
 import FromAxioms.UehlingPairing
 import FromAxioms.UehlingPotential
+import FromAxioms.RecoilSpin
+import FromAxioms.ComptonLines
+import FromAxioms.ComptonBasis
+import FromAxioms.ComptonTrace
+import FromAxioms.ComptonAverage
+import FromAxioms.ComptonEnergy
+import FromAxioms.ComptonPhase
+import FromAxioms.KleinNishina
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
@@ -1234,6 +1242,7 @@ Each file follows one step of the page.
 | 9 | `PVRadius`, `EuclideanGamma`, `QEDNumerator`, `QEDParameter`, `QEDAngular`, `QEDRadial`, `QEDCounterterms`, `PVRemoval`, `QEDSubtracted` | Euclidean one-loop electron and photon inverse propagators, Pauli–Villars radial integrals, transversality, zero-momentum counterterms and regulator removal |
 | 9 | `BeamFlux`, `BeamNormalization`, `ImpactParameter`, `FinalCoordinates`, `NarrowBeams` | relativistic state normalization, energy Jacobian, impact-plane Plancherel, identical-particle counting and narrow-packet cross sections |
 | 9 | `UehlingSpectrum`, `UehlingBounds`, `UehlingPairing`, `UehlingPotential` | Uehling correction from the subtracted spectral density tested against Schwartz functions, with an exponential decay bound |
+| 9 | `RecoilSpin`, `ComptonLines`, `ComptonBasis`, `ComptonTrace`, `ComptonAverage`, `ComptonEnergy`, `ComptonPhase`, `KleinNishina` | two-diagram Compton spin sum, laboratory energy window, Klein–Nishina differential cross section and Thomson limit |
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
