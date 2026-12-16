@@ -243,6 +243,8 @@ import FromAxioms.CanonicalEnergy
 import FromAxioms.Passivity
 import FromAxioms.SpinFreeEnergy
 import FromAxioms.IsingChain
+import FromAxioms.Peierls
+import FromAxioms.SquareIsing
 import FromAxioms.CompletePassivity
 import FromAxioms.Landauer
 import FromAxioms.CorrelatedBath
@@ -1370,6 +1372,7 @@ Each file follows one step of the page.
 | The edge | `Passivity` | commutation and the ordering of populations forced by passivity |
 | The edge | `SpinFreeEnergy` | a common free energy density for open and periodic boxes with bounded face couplings |
 | The edge | `IsingChain` | free energy, two-point correlations, decay length and analyticity of the Ising chain |
+| The edge | `Peierls`, `SquareIsing` | Peierls counting and positive spontaneous magnetization on growing squares |
 | The edge | `CompletePassivity` | complete passivity exactly for finite Gibbs states and ground-space states |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `CorrelatedBath` | finite-step and limiting heat bounds with initially correlated baths |

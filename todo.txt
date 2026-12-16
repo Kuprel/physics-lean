@@ -2,8 +2,6 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - For the zero-field nearest-neighbour Ising model on the square lattice with
-    J > 0, spontaneous magnetization is positive for sufficiently large β.
   - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
     coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
     c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.
