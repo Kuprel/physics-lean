@@ -313,6 +313,12 @@ import FromAxioms.ChargedExterior
 import FromAxioms.SpinorPackets
 import FromAxioms.SpinorOverlap
 import FromAxioms.MassiveSpinorField
+import FromAxioms.MaxwellModes
+import FromAxioms.PhotonMoments
+import FromAxioms.MaxwellPackets
+import FromAxioms.PhotonPolarization
+import FromAxioms.PhotonField
+import FromAxioms.PhotonVacuum
 import FromAxioms.SpacelikeModes
 import FromAxioms.FieldFrames
 import FromAxioms.ShellSeparation
@@ -635,6 +641,7 @@ import FromAxioms.PhotonEnergy
 import FromAxioms.PhotonStability
 import FromAxioms.PhotonFrames
 import FromAxioms.PhotonFromStability
+import FromAxioms.PhotonSource
 import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
 import FromAxioms.GravityGap
@@ -710,6 +717,14 @@ import FromAxioms.FiniteGap
 import FromAxioms.GapResponse
 import FromAxioms.SpectralUniqueness
 import FromAxioms.LocalVacuum
+import FromAxioms.WightmanDomain
+import FromAxioms.WightmanCovariance
+import FromAxioms.WightmanSchwartz
+import FromAxioms.SpectralPrimitive
+import FromAxioms.LocalVacuumCyclicity
+import FromAxioms.HaagRigidity
+import FromAxioms.IsolatedMass
+import FromAxioms.ConnectedSpectrum
 import FromAxioms.HistoryStatistics
 import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
@@ -928,6 +943,7 @@ Each file follows one step of the page.
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
 | 8 | `MassiveModes`, `MassiveScalar` | massive scalar shell measure, vacuum orderings and nonzero spacelike two-point function |
 | 8 | `MassiveSpinors`, `ChargedExterior`, `SpinorPackets`, `SpinorOverlap`, `MassiveSpinorField` | Dirac polarizations and spin sums, charged fields on the exterior algebra and the spacelike vacuum exchange test |
+| 8 | `MaxwellModes`, `PhotonMoments`, `MaxwellPackets`, `PhotonPolarization`, `PhotonField`, `PhotonVacuum` | two photon helicities, covariant Maxwell modes and conserved test currents, with spacelike exchange on the finite-particle domain and a nonzero vacuum component off the cone |
 | 8 | `SpacelikeModes`, `FieldFrames` | covariance of the regulated scalar and spinor fields in transported momentum coordinates |
 | 8 | `ShellSeparation`, `AntiparticleMass`, `AntiparticleCharge` | locality forces equal masses and coupling magnitudes, and a common field phase forces opposite charges |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
@@ -972,6 +988,7 @@ Each file follows one step of the page.
 | 9, 11 | `PhotonAction`, `PhotonElimination`, `PhotonExpansion` | gauge invariance and variation of the photon–Proca action, elimination of the massive field and the exact derivative series |
 | 9, 11 | `PhotonBounds`, `PhotonOperators`, `PhotonCalibration` | coefficient and truncation bounds below the mass threshold, the Maxwell limit and calibration of first-order field-strength laws |
 | 9, 11 | `PhotonEnergy`, `PhotonStability`, `PhotonFrames`, `PhotonFromStability` | the energy floor fixes the longitudinal terms and bounds the mixing, a free null mode fixes the mass, and causal frame changes preserve the error estimate |
+| 9, 11 | `PhotonSource` | A22 bounds trial coefficients under spectral comparison, while A19–A26 admit two-vector sectors both with and without a lightlike wave |
 | 11 | `GappedResponse`, `GravityGap` | derive the expansion scale, all higher coefficients and the truncation error from a gravity action with finitely many massive scalar fields |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
@@ -1051,6 +1068,9 @@ Each file follows one step of the page.
 | 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
 | 8 | `SpectralUniqueness` | uniqueness of positive-energy Fourier coefficients on an open interval |
 | 8 | `LocalVacuum` | spacelike cyclicity and translations of the vacuum |
+| 8 | `WightmanDomain`, `WightmanCovariance`, `WightmanSchwartz` | vacuum reconstruction, uniqueness and covariant local scalar fields on a common dense domain from positive moments on real Schwartz tests |
+| 8 | `SpectralPrimitive`, `LocalVacuumCyclicity`, `HaagRigidity` | positive-frequency continuation, local cyclicity with weak additivity, and free-field rigidity with explicit smearing and Cauchy hypotheses |
+| 8 | `IsolatedMass`, `ConnectedSpectrum` | connected momentum law for each smeared field, future support from A22 with a copy estimate, and the projected residue of an isolated mass |
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
