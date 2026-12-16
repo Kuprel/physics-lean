@@ -1,12 +1,3 @@
-CRITICAL PATH
-=============
-
-conditional-area-bound
-  For a specified finite encoding, derive the area bound from a verified
-  light-sheet entropy inequality, an explicit crossing map and a decoding
-  measurement. Propagate finite decoding error through the same argument.
-  → imperfect-decoding-entropy
-
 ASSUMPTIONS
 ===========
 
