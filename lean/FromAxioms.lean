@@ -789,6 +789,7 @@ import FromAxioms.BulkDistribution
 import FromAxioms.BulkTransport
 import FromAxioms.PlaneReflection
 import FromAxioms.BulkPackets
+import FromAxioms.SmoothExcitation
 import FromAxioms.AsymptoticGap
 import FromAxioms.BulkReconstruction
 import FromAxioms.TransferDecay
@@ -1492,6 +1493,7 @@ Each file follows one step of the page.
 | 9 | `BulkTransport` | Translation invariance of all continuum scalar Schwinger moments under arbitrary real displacements |
 | 9 | `PlaneReflection` | Reflection positivity for all polynomials in future-supported continuum Schwartz tests and quarter-turn symmetry |
 | 9 | `BulkPackets` | Undamped vectors for forward Schwartz sources, their exact continuum Schwinger pairings and real-time boundary values |
+| 9 | `SmoothExcitation` | A single smooth positive-time source with a nonzero excitation orthogonal to the vacuum and strictly negative fourth cumulant |
 | 9 | `AsymptoticGap`, `BulkReconstruction` | Dimension-independent spectral reconstruction from long-time decay, with a bulk scalar pairing criterion |
 | 9 | `TransferDecay` | Scalar translations and the sharp exponential transfer bound on centered positive-time words |
 | 9 | `ScalarTransfer` | Positive self-adjoint scalar transfer operators on the completed centered space, with norm strictly below one |
