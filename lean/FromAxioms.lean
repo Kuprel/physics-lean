@@ -822,6 +822,7 @@ import FromAxioms.ChainLaw
 import FromAxioms.ChainSpace
 import FromAxioms.ChainFields
 import FromAxioms.JointFields
+import FromAxioms.MovingChains
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1597,6 +1598,7 @@ Each file follows one step of the page.
 | 9 | `ChainSpace` | Spatial translation and parity invariance of the arbitrary finite real-time scalar distributions |
 | 9 | `ChainFields` | Continuous real-linear dependence of a tested scalar chain on any one spacetime smearing in a fixed slab |
 | 9 | `JointFields` | Joint continuity of all slab-supported scalar fields and the Schwartz test in all relative times |
+| 9 | `MovingChains` | Arbitrary joint Schwartz testing of relative times and independent spatial translations of fixed scalar profiles |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
