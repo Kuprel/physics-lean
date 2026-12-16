@@ -516,6 +516,7 @@ ORDER = [
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),
+    ('CorrelatedBath', 'Edge · CorrelatedBath', 'FromAxioms/CorrelatedBath.lean'),
     ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
     ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
     ('LightSheets', 'Edge · LightSheets', 'FromAxioms/LightSheets.lean'),

@@ -633,13 +633,6 @@ capture-record-bound
   heat bound is sharp iff the final state is a product with unchanged bath
   marginal.
 
-correlated-bath-heat-cost
-  Let M > m₀ > 0. At each mass m, the exterior and a bath with Gibbs marginal at
-  ℏ/(8πGm) interact unitarily. The bath absorbs heat equal to the mass increment.
-  If pre-step mutual informations sum to at most C, the limiting exterior entropy
-  drop from m₀ to M as the mesh vanishes is at most 4πG(M²−m₀²)/ℏ + C for finite
-  entropies in nats.
-
 schrodinger-wave-equation
   - For smooth compactly supported V on ℝ³ the wave operators for −ℏ²Δ/(2m) + λV
     exist. For fixed |k′| = |k| > 0 the scattering amplitude is
