@@ -731,9 +731,7 @@ leading-gravity-matter-action
      the specified Standard Model fields. Match its coefficient by
      integrating out a heavy singlet neutrino and derive the light Majorana
      mass matrix.
-  2. Derive charged and neutral fermion currents in the mass basis and prove
-     the absence of tree-level flavor-changing neutral currents for a
-     unitary mixing matrix. Show how degenerate masses reduce the observable
+  2. Show how degenerate fermion masses reduce the number of observable
      mixing parameters.
   3. Integrate out the W at tree level at energies small compared to its
      mass. Derive the Fermi coupling and the leading muon decay rate with
