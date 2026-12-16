@@ -405,6 +405,7 @@ ORDER = [
     ('MaxwellWave', '9 · MaxwellWave', 'FromAxioms/MaxwellWave.lean'),
     ('RetardedMaxwell', '9 · RetardedMaxwell', 'FromAxioms/RetardedMaxwell.lean'),
     ('Poynting', '9 · Poynting', 'FromAxioms/Poynting.lean'),
+    ('DipoleFields', '9 · DipoleFields', 'FromAxioms/DipoleFields.lean'),
     ('MaxwellOverlap', '9 · MaxwellOverlap', 'FromAxioms/MaxwellOverlap.lean'),
     ('MaxwellCovariance', '9 · MaxwellCovariance', 'FromAxioms/MaxwellCovariance.lean'),
     ('LocalInertial', '9 · LocalInertial', 'FromAxioms/LocalInertial.lean'),

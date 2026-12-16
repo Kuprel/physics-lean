@@ -1037,10 +1037,6 @@ position-momentum-uncertainty
   states of finite variance. Identify all normalized minimizers and derive
   the covariance term for rotated and squeezed quadratures.
 
-flat-spacetime-maxwell
-  1. Recover the radiated power of an oscillating electric dipole at leading
-     order with an explicit far-field limit.
-
 curved-spacetime-maxwell
   Prove propagation of Maxwell’s constraints from admissible Cauchy data on
   a globally hyperbolic spacetime. Establish uniqueness and finite

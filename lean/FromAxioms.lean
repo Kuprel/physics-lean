@@ -254,6 +254,7 @@ import FromAxioms.RetardedIntegral
 import FromAxioms.MaxwellWave
 import FromAxioms.RetardedMaxwell
 import FromAxioms.Poynting
+import FromAxioms.DipoleFields
 import FromAxioms.MaxwellOverlap
 import FromAxioms.MaxwellCovariance
 import FromAxioms.LocalInertial
@@ -1057,6 +1058,7 @@ Each file follows one step of the page.
 | 9 | `SmoothParameterIntegral`, `RadialPotential`, `DeRhamFlux`, `Monopole` | a smooth radial vector potential, the de Rham obstruction and a closed magnetic field of flux 4π |
 | 9 | `LightConeFrame`, `AngularWave`, `RetardedIntegral`, `MaxwellWave`, `RetardedMaxwell` | the retarded Minkowski solution for compact conserved currents, causal support and residual Lorenz gauge freedom |
 | 9 | `Poynting` | local energy balance and its volume integral with outward Poynting flux through all six faces of a box |
+| 9 | `DipoleFields` | radiation from retarded dipole potentials, the far-field limit and exact mean power at each positive radius |
 | 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |
 | 9 | `LocalInertial`, `CurvatureCoupling` | local inertial extension from affine field tests and a conserved curvature coupling beyond first order |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
