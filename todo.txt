@@ -16,9 +16,6 @@ hawking-temperature
   - After collapse to a Schwarzschild black hole, a massless scalar has late-time
     outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.
     There is no compensating incoming thermal flux.
-  - Stationary Einstein–Maxwell black holes have constant surface gravity κ and
-    obey dM = κ dA/(8πG) + Ω dJ + Φ dQ. The Hawking temperature gives S = A/(4Gℏ)
-    up to an additive constant for c = k_B = 1.
 
 ASSUMPTIONS
 ===========
