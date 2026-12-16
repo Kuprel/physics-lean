@@ -2,9 +2,6 @@ CRITICAL PATH
 =============
 
 fine-structure-constant
-  - In SU(N) gauge theory with n_f fundamental Dirac flavours, μ dg/dμ =
-    −(11N−2n_f)g³/(48π²) + O(g⁵). One-loop asymptotic freedom holds iff n_f <
-    11N/2, hence for at most 16 flavours in QCD.
   - The one-loop photon two-point function gives logarithmic charge running above
     a charged fermion threshold and decoupling at low energy in a physical
     subtraction scheme.

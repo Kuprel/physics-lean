@@ -355,6 +355,8 @@ import FromAxioms.QEDRadial
 import FromAxioms.QEDCounterterms
 import FromAxioms.PVRemoval
 import FromAxioms.QEDSubtracted
+import FromAxioms.MagneticTrace
+import FromAxioms.GaugeRunning
 import FromAxioms.BeamFlux
 import FromAxioms.BeamNormalization
 import FromAxioms.ImpactParameter
@@ -1350,6 +1352,7 @@ Each file follows one step of the page.
 | 9 | `SoftRecoil`, `SoftBand`, `SoftVacuum` | external-line soft radiation from a massive scalar charge, photon bands and first-order inclusive cancellation with a finite detector resolution |
 | 9 | `WardLine`, `WardRegulator`, `WardSeries`, `WardSubtraction` | charge-stripped Ward–Takahashi identity for regulated QED graph expansions, one-loop insertion and equality of compatible local vertex and electron field factors |
 | 9 | `PVRadius`, `EuclideanGamma`, `QEDNumerator`, `QEDParameter`, `QEDAngular`, `QEDRadial`, `QEDCounterterms`, `PVRemoval`, `QEDSubtracted` | Euclidean one-loop electron and photon inverse propagators, Pauli–Villars radial integrals, transversality, zero-momentum counterterms and regulator removal |
+| 9 | `MagneticTrace`, `GaugeRunning` | Landau-level background traces, perturbative SU(N) gauge running and the QCD flavour threshold |
 | 9 | `BeamFlux`, `BeamNormalization`, `ImpactParameter`, `FinalCoordinates`, `NarrowBeams` | relativistic state normalization, energy Jacobian, impact-plane Plancherel, identical-particle counting and narrow-packet cross sections |
 | 9 | `UehlingSpectrum`, `UehlingBounds`, `UehlingPairing`, `UehlingPotential` | Uehling correction from the subtracted spectral density tested against Schwartz functions, with an exponential decay bound |
 | 9 | `RecoilSpin`, `ComptonLines`, `ComptonBasis`, `ComptonTrace`, `ComptonAverage`, `ComptonEnergy`, `ComptonPhase`, `KleinNishina` | two-diagram Compton spin sum, laboratory energy window, Klein–Nishina differential cross section and Thomson limit |
