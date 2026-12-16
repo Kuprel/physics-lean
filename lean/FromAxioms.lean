@@ -628,6 +628,8 @@ import FromAxioms.SpinTwoVariation
 import FromAxioms.EinsteinForce
 import FromAxioms.EinsteinSheet
 import FromAxioms.SphericalVacuum
+import FromAxioms.BirkhoffNull
+import FromAxioms.BirkhoffChart
 import FromAxioms.AnomalyTraces
 import FromAxioms.MaxwellAction
 import FromAxioms.HiggsTerms
@@ -1025,6 +1027,7 @@ Each file follows one step of the page.
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
+| The edge | `BirkhoffNull`, `BirkhoffChart` | Birkhoff uniqueness in double-null coordinates, including regular horizons and the bifurcation sphere |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
 | The edge | `EntropyBalance`, `SheetCausality`, `SpacelikeProjection`, `TransverseBalance` | project the entropy bound onto a spacelike slice in an adapted null chart, including production and boundary flux |
 | The edge | `RecordCrossing`, `CrossingExamples` | derive the count bound for localized records and check a complete sheet and an escaping current |

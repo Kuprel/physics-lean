@@ -415,6 +415,8 @@ ORDER = [
     ('NullInfinity', 'Edge · NullInfinity', 'FromAxioms/NullInfinity.lean'),
     ('EventHorizon', 'Edge · EventHorizon', 'FromAxioms/EventHorizon.lean'),
     ('SphericalVacuum', 'Edge · SphericalVacuum', 'FromAxioms/SphericalVacuum.lean'),
+    ('BirkhoffNull', 'Edge · BirkhoffNull', 'FromAxioms/BirkhoffNull.lean'),
+    ('BirkhoffChart', 'Edge · BirkhoffChart', 'FromAxioms/BirkhoffChart.lean'),
     ('GravityActionLinks', 'Edge · GravityActionLinks', 'FromAxioms/GravityActionLinks.lean'),
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),

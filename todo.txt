@@ -2,10 +2,7 @@ CRITICAL PATH
 =============
 
 schwarzschild-radius
-  1. Birkhoff’s theorem (black hole evaporation)
-     Prove that every spherically symmetric vacuum solution with Λ = 0 is
-     locally Schwarzschild. Specify the chart domains.
-  2. Schwarzschild orbits and light propagation (vacuum energy)
+  1. Schwarzschild orbits and light propagation (vacuum energy)
      Derive the null and timelike effective potentials. Compute the photon
      sphere, the innermost stable circular orbit and the leading perihelion
      advance, light deflection and radar delay.
