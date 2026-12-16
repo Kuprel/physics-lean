@@ -430,6 +430,7 @@ import FromAxioms.VacuumWick
 import FromAxioms.VacuumLimit
 import FromAxioms.FieldConvergence
 import FromAxioms.ModeLimits
+import FromAxioms.PeriodicPackets
 import FromAxioms.SmearedLattice
 import FromAxioms.FieldPowers
 import FromAxioms.VacuumExponential
@@ -1313,6 +1314,7 @@ Each file follows one step of the page.
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `WickPairing`, `VacuumFields`, `VacuumWick`, `VacuumLimit`, `FieldConvergence`, `ModeLimits`, `SmearedLattice` | vacuum pairings and the massive periodic continuum limit on a common dense domain with strong commutator and all vacuum correlation limits |
+| 8 | `PeriodicPackets` | Periodic point sampling, Fourier aliasing and uniform convergence of lattice wave packets |
 | 8 | `FieldPowers`, `VacuumExponential`, `LatticeSquareRoot`, `SiteProfiles`, `SiteCovariance` | positive stiffness and the ground-state covariance matrices, Wick factorization and the Gaussian characteristic function from norm-convergent vacuum exponentials |
 | 8 | `MomentumCells`, `ShellVacuum`, `ShellSupport`, `PeriodicLimit`, `BoxPairing` | periodic oscillator correlations, arbitrary rectangular infinite-volume limits and exact positive-energy Fourier support on Schwartz tests |
 | 8 | `ZeroMode`, `MasslessModes`, `MasslessCriterion` | massless scalar limits at fixed volume and in expanding boxes of bounded aspect ratio with the exact periodic zero-mode criterion |

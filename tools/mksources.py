@@ -739,6 +739,7 @@ ORDER = [
     ('VacuumLimit', '8 · VacuumLimit', 'FromAxioms/VacuumLimit.lean'),
     ('FieldConvergence', '8 · FieldConvergence', 'FromAxioms/FieldConvergence.lean'),
     ('ModeLimits', '8 · ModeLimits', 'FromAxioms/ModeLimits.lean'),
+    ('PeriodicPackets', '8 · PeriodicPackets', 'FromAxioms/PeriodicPackets.lean'),
     ('SmearedLattice', '8 · SmearedLattice', 'FromAxioms/SmearedLattice.lean'),
     ('FieldPowers', '8 · FieldPowers', 'FromAxioms/FieldPowers.lean'),
     ('VacuumExponential', '8 · VacuumExponential', 'FromAxioms/VacuumExponential.lean'),

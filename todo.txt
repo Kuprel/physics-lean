@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-lattice-dispersion
-  At fixed periodic volume, wave packet evolution converges as grid spacing
-  vanishes, with separate bounds on sampling and dispersion errors on each
-  specified momentum band.
-
 charged-scalar-field
   - Reflection-positive scalar Schwinger functions with the required regularity
     and growth bounds reconstruct positive-energy time evolution and Minkowski
