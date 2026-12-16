@@ -28,6 +28,7 @@ import FromAxioms.GroundFilter
 import FromAxioms.SpinClustering
 import FromAxioms.AchronalRay
 import FromAxioms.PenroseFlow
+import FromAxioms.GeometricCuts
 
 /-!
 # Critical Path proof audit
@@ -54,6 +55,10 @@ be inspected independently of the other theorem groups.
 
 * HomologyCuts proves strong subadditivity and monogamy for arbitrary
   boundary regions in finite cells and with a two-point area regulator.
+  SurfaceCuts proves both for geometric interface area. It uses a common
+  surface measure, local volume fractions zero, one half or one almost
+  everywhere, and admissible homology regions closed under regrouping.
+  The sampling formula for area follows from those density conditions.
 * The interval result uses integer replica input, the Ward identity and
   endpoint covariance. It includes the continuation, the thermal and
   vacuum limits and the regulated geodesic comparison.
@@ -210,3 +215,9 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CauchyFront.LocalRays.generate
 #print axioms FromAxioms.CauchyFront.TimedFlow.slice_preconnected
 #print axioms FromAxioms.CauchyFront.TimedFlow.incomplete
+#print axioms FromAxioms.HomologyCuts.pair_probability
+#print axioms FromAxioms.HomologyCuts.surface_limit
+#print axioms FromAxioms.HomologyCuts.surface_interfaces
+#print axioms FromAxioms.HomologyCuts.SurfaceCuts.area_limit
+#print axioms FromAxioms.HomologyCuts.SurfaceCuts.strong_subadditivity
+#print axioms FromAxioms.HomologyCuts.SurfaceCuts.monogamy

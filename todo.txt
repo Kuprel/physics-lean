@@ -17,8 +17,6 @@ null-geodesic-focusing
     derivative of vacuum-subtracted entropy.
 
 ads-interval-entropy
-  - Identify regulated geometric area with the two-point perimeter limit
-    for admissible bulk regions.
   - Construct the integer replica data of a regulated two-dimensional CFT
     from its field theory, including the Ward identities, endpoint covariance
     and cutoff normalization.
