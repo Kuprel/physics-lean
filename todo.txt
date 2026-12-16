@@ -876,9 +876,8 @@ fine-structure-constant
      scheme.
 
 local-phase-invariance
-  1. For a gapped two-dimensional noninteracting periodic electron system,
-     derive the linear response Hall conductivity as a Chern number. Prove
-     its integrality and invariance under gap-preserving perturbations.
+  1. Prove integrality and invariance of the Hall Chern number under
+     gap-preserving perturbations of a periodic two-dimensional band system.
 
 particle-hilbert-spaces
   1. Construct Haag–Ruelle incoming and outgoing scattering states for an

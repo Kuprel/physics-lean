@@ -694,6 +694,8 @@ ORDER = [
     ('MonopoleCharge', '9 · MonopoleCharge', 'FromAxioms/MonopoleCharge.lean'),
     ('RingEigenstates', '9 · RingEigenstates', 'FromAxioms/RingEigenstates.lean'),
     ('PersistentCurrent', '9 · PersistentCurrent', 'FromAxioms/PersistentCurrent.lean'),
+    ('HallAlgebra', '9 · HallAlgebra', 'FromAxioms/HallAlgebra.lean'),
+    ('HallResponse', '9 · HallResponse', 'FromAxioms/HallResponse.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
     ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
     ('YukawaIntegral', '9 · YukawaIntegral', 'FromAxioms/YukawaIntegral.lean'),

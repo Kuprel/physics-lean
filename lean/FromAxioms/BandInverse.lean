@@ -87,9 +87,11 @@ noncomputable section
 open Filter Topology
 open scoped ContDiff
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
-variable {H P : ℝ → A}
+section Parameters
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H P : E → A}
 
-def constraint (H : ℝ → A) (Q : A) (z : ℝ × A) :=
+def constraint (H : E → A) (Q : A) (z : E × A) :=
   z.2 * z.2 - z.2 + off Q (ad (H z.1) z.2)
 
 theorem smooth_equation (h : ContDiff ℝ 2 H) (Q : A) : ContDiff ℝ 2 (constraint H Q) := by
@@ -97,8 +99,8 @@ theorem smooth_equation (h : ContDiff ℝ 2 H) (Q : A) : ContDiff ℝ 2 (constra
   simp only [ad_apply]
   fun_prop
 
-theorem jacobian (h : ContDiff ℝ 2 H) (Q : A) (s : ℝ) :
-    (fderiv ℝ (constraint H Q) (s,Q)).comp (ContinuousLinearMap.inr ℝ ℝ A) = T (H s) Q := by
+theorem jacobian (h : ContDiff ℝ 2 H) (Q : A) (s : E) :
+    (fderiv ℝ (constraint H Q) (s,Q)).comp (ContinuousLinearMap.inr ℝ E A) = T (H s) Q := by
   apply ContinuousLinearMap.ext
   intro X
   let v (t : ℝ) := Q + t • X
@@ -115,7 +117,7 @@ theorem jacobian (h : ContDiff ℝ 2 H) (Q : A) (s : ℝ) :
 
 variable [FiniteDimensional ℝ A] [CompleteSpace A]
 
-theorem smooth (h : ContDiff ℝ 2 H) (hp : Continuous P) (hb : ∀ s, Band (H s) (P s)) :
+theorem smooth [CompleteSpace E] (h : ContDiff ℝ 2 H) (hp : Continuous P) (hb : ∀ s, Band (H s) (P s)) :
     ContDiff ℝ 2 P := by
   rw [contDiff_iff_contDiffAt]
   intro s
@@ -124,13 +126,16 @@ theorem smooth (h : ContDiff ℝ 2 H) (hp : Continuous P) (hb : ∀ s, Band (H s
   rw [← jacobian h] at hi
   have ht : Tendsto (fun t => (t,P t)) (𝓝 s) (𝓝 (s,P s)) :=
     (continuous_id.prodMk hp).continuousAt
-  have he (t : ℝ) : constraint H (P s) (t,P t) = 0 := by
+  have he (t : E) : constraint H (P s) (t,P t) = 0 := by
     rw [constraint,ad_apply,(hb t).idem,(hb t).comm,sub_self,sub_self,map_zero,add_zero]
   apply (hf.contDiffAt_implicitFunction (by decide) hi).congr_of_eventuallyEq
   filter_upwards [ht.eventually (hf.eventually_apply_eq_iff_implicitFunction (by decide) hi)]
     with t hh
   exact (hh.mp ((he t).trans (he s).symm)).symm
 
+end Parameters
+
+variable {H P : ℝ → A} [FiniteDimensional ℝ A] [CompleteSpace A]
 
 def solution (H P : ℝ → A) (s : ℝ) :=
   (T (H s) (P s)).inverse (deriv P s)
