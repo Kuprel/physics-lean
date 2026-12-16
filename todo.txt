@@ -8,9 +8,6 @@ charged-scalar-field
   - In two spacetime dimensions a weak stable quartic interaction admits a massive
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
-  - For stable massive scalars, the LSZ mass-shell limits of time-ordered
-    correlators give the scattering amplitude with one wavefunction residue factor
-    per external leg.
   - Forest subtraction makes each order of massive four-dimensional scalar
     perturbation theory finite at nonexceptional momenta, including overlapping
     ultraviolet subdivergences.
