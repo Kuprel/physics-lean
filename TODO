@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-given-free-field-modes
-  Extend the explicit charged massless scalar construction to covariant
-  massive scalar and spinor fields. Derive particle and antiparticle masses,
-  charges, spin sums under momentum reversal and a nonzero spacelike
-  two-point function.
-
 given-horizon-thermometry
   Construct the positive-frequency splitting of a free scalar field in a
   Rindler wedge. Normalize the modes with the Klein–Gordon product and

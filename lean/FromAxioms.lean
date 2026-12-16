@@ -233,6 +233,18 @@ import FromAxioms.FieldPolynomials
 import FromAxioms.VacuumModes
 import FromAxioms.ScalarField
 import FromAxioms.VacuumNormalization
+import FromAxioms.MassiveModes
+import FromAxioms.MassiveScalar
+import FromAxioms.MassiveSpinors
+import FromAxioms.ChargedExterior
+import FromAxioms.SpinorPackets
+import FromAxioms.SpinorOverlap
+import FromAxioms.MassiveSpinorField
+import FromAxioms.SpacelikeModes
+import FromAxioms.FieldFrames
+import FromAxioms.ShellSeparation
+import FromAxioms.AntiparticleMass
+import FromAxioms.AntiparticleCharge
 import FromAxioms.TimeSmearing
 import FromAxioms.VacuumTest
 import FromAxioms.VacuumBoundary
@@ -762,6 +774,10 @@ Each file follows one step of the page.
 | 8 | `StoneCore`, `InvariantFlow`, `WordTensor`, `WordEvolution`, `ExchangeMotion`, `WordEnergy`, `FockGenerator` | second quantization on every particle sector, the invariant core, the sum of one-particle generators and zero vacuum energy |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
+| 8 | `MassiveModes`, `MassiveScalar` | massive scalar shell measure, vacuum orderings and nonzero spacelike two-point function |
+| 8 | `MassiveSpinors`, `ChargedExterior`, `SpinorPackets`, `SpinorOverlap`, `MassiveSpinorField` | Dirac polarizations and spin sums, charged fields on the exterior algebra and the spacelike vacuum exchange test |
+| 8 | `SpacelikeModes`, `FieldFrames` | covariance of the regulated scalar and spinor fields in transported momentum coordinates |
+| 8 | `ShellSeparation`, `AntiparticleMass`, `AntiparticleCharge` | locality forces equal masses and coupling magnitudes, and a common field phase forces opposite charges |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
 | 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
