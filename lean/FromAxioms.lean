@@ -595,6 +595,10 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.MassiveExpansion
+import FromAxioms.LaboratoryCluster
+import FromAxioms.FiniteGap
+import FromAxioms.GapResponse
 import FromAxioms.SpectralUniqueness
 import FromAxioms.LocalVacuum
 import FromAxioms.HistoryStatistics
@@ -903,6 +907,10 @@ Each file follows one step of the page.
 | 8 | `SpectralUniqueness` | uniqueness of positive-energy Fourier coefficients on an open interval |
 | 8 | `LocalVacuum` | spacelike cyclicity and translations of the vacuum |
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
+| 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
+| 11 | `GapResponse` | unique response and absolute convergence below the gap |
+| 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
+| 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
