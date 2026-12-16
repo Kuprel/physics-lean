@@ -777,10 +777,7 @@ charged-scalar-field
      tensor spectra with the slow-roll approximation stated.
 
 free-lattice-field
-  1. Treat the massless scalar limit in three spatial dimensions on test
-     functions. Isolate the periodic zero mode and determine which local
-     observables admit a limit when the mass regulator is removed.
-  2. For positive stiffness prove that the finite occupation vectors are a
+  1. For positive stiffness prove that the finite occupation vectors are a
      core for the lattice Hamiltonian. Prove compactness of its resolvent
      and completeness of its eigenvectors, with the exact level
      multiplicities.
