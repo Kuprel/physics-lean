@@ -152,6 +152,7 @@ ORDER = [
     ('HeatBoundary', '4 · HeatBoundary', 'FromAxioms/HeatBoundary.lean'),
     ('HeatInsertions', '4 · HeatInsertions', 'FromAxioms/HeatInsertions.lean'),
     ('TwoTimeLimit', '4 · TwoTimeLimit', 'FromAxioms/TwoTimeLimit.lean'),
+    ('TubeGrowth', '4 · TubeGrowth', 'FromAxioms/TubeGrowth.lean'),
     ('ComplexOrbit', '4 · ComplexOrbit', 'FromAxioms/ComplexOrbit.lean'),
     ('StoneMultiplier', '4 · StoneMultiplier', 'FromAxioms/StoneMultiplier.lean'),
     ('StoneSpectral', '4 · StoneSpectral', 'FromAxioms/StoneSpectral.lean'),
