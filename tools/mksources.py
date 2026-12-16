@@ -188,6 +188,8 @@ ORDER = [
     ('SchmidtConversion', '5 · SchmidtConversion', 'FromAxioms/SchmidtConversion.lean'),
     ('SingletBlocks', '5 · SingletBlocks', 'FromAxioms/SingletBlocks.lean'),
     ('SingletRates', '5 · SingletRates', 'FromAxioms/SingletRates.lean'),
+    ('MomentEntropy', '5 · MomentEntropy', 'FromAxioms/MomentEntropy.lean'),
+    ('PageMoments', '5 · PageMoments', 'FromAxioms/PageMoments.lean'),
     ('ConditionalContinuity', '5 · ConditionalContinuity', 'FromAxioms/ConditionalContinuity.lean'),
     ('RelativeEntropy', '5 · RelativeEntropy', 'FromAxioms/RelativeEntropy.lean'),
     ('QuantumChannels', '5 · QuantumChannels', 'FromAxioms/QuantumChannels.lean'),
