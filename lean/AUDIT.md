@@ -46,7 +46,7 @@ axioms and the experimental setting. Of the 388 arrows, 272 follow
 compiled proof terms and 116 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
-[Status](https://kuprel.github.io/physics-lean/status/) shows the 11 distinct
+[Status](https://kuprel.github.io/physics-lean/status/) shows the distinct
 inputs with tasks under [Assumptions](../TODO). Multiple tasks can share a
 single column. The full map shows all 41 assumptions. Hiding a column has no effect on proof colors.
 
