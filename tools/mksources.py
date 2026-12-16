@@ -520,6 +520,7 @@ ORDER = [
     ('OrbitRadial', 'Edge · OrbitRadial', 'FromAxioms/OrbitRadial.lean'),
     ('GravityActionLinks', 'Edge · GravityActionLinks', 'FromAxioms/GravityActionLinks.lean'),
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
+    ('PhotonFluid', 'Edge · PhotonFluid', 'FromAxioms/PhotonFluid.lean'),
     ('ChargedHorizon', 'Edge · ChargedHorizon', 'FromAxioms/ChargedHorizon.lean'),
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Passivity', 'Edge · Passivity', 'FromAxioms/Passivity.lean'),

@@ -2,9 +2,6 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
-    coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
-    c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.
   - The first response of a thermal state to a weak time-dependent perturbation is
     the Kubo response. The KMS condition relates dissipation to equilibrium
     fluctuations.
