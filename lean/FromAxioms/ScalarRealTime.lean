@@ -1,4 +1,5 @@
 import FromAxioms.ConnectedBoundary
+import FromAxioms.PacketUniqueness
 import FromAxioms.ThreePacketBoundary
 import FromAxioms.RealCutoff
 
@@ -95,6 +96,31 @@ theorem construction :
   exact ⟨ht,HeatGenerator.self_adjoint (ScalarHamiltonian.flow A),ScalarHamiltonian.generates A,
     ScalarHamiltonian.only_vacuum A,(ScalarHamiltonian.gap A).2.2,j,
     fun u m v _ b h => reconstruction A u m v b h⟩
+
+/-- Characterize the joint limit solely by the Euclidean data. In particular
+a different Hilbert completion of the same state gives the same distribution. -/
+theorem characterization (L : Test →L[ℂ] ℂ) :
+    Reconstructs A u m v b h L ↔
+      PacketUniqueness.Represents (PacketUniqueness.data ht u m v d) L := by
+  obtain ⟨R,c,j⟩ := PacketUniqueness.realize ht u m v A b h
+  have identify (S) (a : Reconstructs A u m v b h S) : S = R := by
+    apply ContinuousLinearMap.ext
+    intro p
+    have l := (a.2.2 p).2.2.1
+    have t : Tendsto (fun y : ℝ => (y,y)) (𝓝[>] 0) approach :=
+      tendsto_id.prodMk tendsto_id
+    apply tendsto_nhds_unique (l.comp t)
+    have k := j p
+    unfold SchwartzEdge.pairing TubeEdge.slice at k
+    simpa only [Function.comp_def,RealCutoff.diagonal,TubeEdge.coords] using k
+  constructor
+  · intro a
+    rw [identify L a]
+    exact c
+  · intro a
+    obtain ⟨S,s⟩ := reconstruction A u m v b h
+    rw [PacketUniqueness.unique a c (fun _ _ _ _ => rfl),← identify S s]
+    exact s
 
 end
 end FromAxioms.ScalarRealTime
