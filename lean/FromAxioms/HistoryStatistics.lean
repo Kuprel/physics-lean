@@ -18,15 +18,16 @@ noncomputable section
 
 /-- Spectral resolution of a translated matrix element. The weighted
 measure may be complex. The positive measure in a window describes
-the energy distribution of the filtered state. -/
+the energy distribution of the filtered state. No absolute first
+moment of the complex weight is required. -/
 def resolved (f : ℝ → ℂ) :=
   ∃ (μ : Measure ℝ) (w : ℝ → ℂ), IsFiniteMeasureOnCompacts μ ∧
-    Integrable w μ ∧ Integrable (fun p => ‖w p‖ * |p|) μ ∧
+    Integrable w μ ∧
     (∀ K : Set ℝ, IsCompact K → 0 ≤ ∫ p in K, p ∂μ) ∧
     ∀ t : ℝ, f t = ∫ p, w p * wave p t ∂μ
 
 theorem energy_floor {f : ℝ → ℂ} (h : resolved f) : positiveTime f := by
-  obtain ⟨μ,w,fin,hw,hp,lowest,he⟩ := h
+  obtain ⟨μ,w,fin,hw,lowest,he⟩ := h
   have support : ∀ᵐ p ∂μ, 0 ≤ p := by
     filter_upwards [Measure.support_mem_ae (μ := μ)] with p hx
     by_contra! hn
@@ -40,7 +41,7 @@ theorem energy_floor {f : ℝ → ℂ} (h : resolved f) : positiveTime f := by
       exact lt_of_lt_of_le hm (measure_mono fun x hx => ⟨(ht x hx).ne',hx⟩)
     rw [integral_neg] at hz
     exact (not_lt.mpr (lowest _ (isCompact_closedBall p r))) (neg_pos.mp hz)
-  exact ⟨⟨μ,support,w,hw,hp⟩,he⟩
+  exact ⟨⟨μ,support,w,hw⟩,he⟩
 
 variable {A ι F : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
     [AddCommGroup F] [Module ℂ F] {systems : ℕ → StateCount.System}
