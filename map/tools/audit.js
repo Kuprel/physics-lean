@@ -32,11 +32,12 @@ for (const n of boxes) {
     checked.add(r);
     const one = { k: 'pr', lean: [r] };
     for (const p of parents) {
-      const trace = p.k === 'pr' || p.k === 'ci' ? proofPath(p, one) : premiseCheck(p, one);
+      const input = w.MAP_LINKS[p.id + '>' + n.id].kind === 'premise';
+      const trace = input ? premiseCheck(p, one) : proofPath(p, one);
       if (!trace) continue;
       found.add(p.id);
       paths++;
-      console.log('    ' + p.id + (p.k === 'pr' || p.k === 'ci' ? ' via ' : ' input ') + trace.slice(1).join(' → '));
+      console.log('    ' + p.id + (input ? ' input ' : ' via ') + trace.slice(1).join(' → '));
     }
   }
   for (const p of parents) {

@@ -247,17 +247,17 @@ theorem paths (u v : range ρ) (p : Path (C.realize u) (C.realize v))
   exact Path.ext (funext fun t => C.injective span ((hq t).trans (eq t).symm))
 
 def SectorTransitive (label : V → I) : Prop :=
-  ∀ x ∈ K.extremePoints ℝ, ∀ y ∈ K.extremePoints ℝ, label (C.back x) = label (C.back y) →
+  ∀ x ∈ K.extremePoints ℝ, ∀ y ∈ K.extremePoints ℝ, label (C.back x) = label (C.back y) ∧
     ∃ f : Symmetry K, f.val x = y ∧ ∃ p : Path 1 f, ∀ t, p t ∈ range C.realize
 
-/-- The A11 path is transported for every pure pair with the same label. -/
+/-- Both the common label and the A11 path survive the change of coordinates. -/
 theorem transitive (label : V → I) (a11 : A11 ρ O.states label) :
     C.SectorTransitive label := by
-  intro x hx y hy same
+  intro x hx y hy
   obtain ⟨a,ha,rfl⟩ := C.pure_image.symm.subset hx
   obtain ⟨b,hb,rfl⟩ := C.pure_image.symm.subset hy
-  rw [C.inverse ha.1,C.inverse hb.1] at same
-  obtain ⟨u,⟨p⟩,hu⟩ := a11 a ha b hb same
+  obtain ⟨same,u,⟨p⟩,hu⟩ := a11 a ha b hb
+  refine ⟨by rwa [C.inverse ha.1,C.inverse hb.1],?_⟩
   refine ⟨C.realize u,(C.realizes u ha.1).trans (congrArg C.read hu),?_⟩
   rw [← C.identity]
   exact ⟨p.map C.continuous,fun t => ⟨p t,rfl⟩⟩
@@ -267,10 +267,10 @@ include span in
 theorem sector_iff (label : V → I) :
     C.SectorTransitive label ↔ A11 ρ O.states label := by
   refine ⟨?_,C.transitive label⟩
-  intro reach x hx y hy same
-  have labelEq : label (C.back (C.read x)) = label (C.back (C.read y)) := by
-    rwa [C.inverse hx.1,C.inverse hy.1]
-  obtain ⟨f,hf,p,hp⟩ := reach _ ((C.pure hx.1).mp hx) _ ((C.pure hy.1).mp hy) labelEq
+  intro reach x hx y hy
+  obtain ⟨same,f,hf,p,hp⟩ := reach _ ((C.pure hx.1).mp hx) _ ((C.pure hy.1).mp hy)
+  rw [C.inverse hx.1,C.inverse hy.1] at same
+  refine ⟨same,?_⟩
   have mem : f ∈ range C.realize := p.target ▸ hp 1
   obtain ⟨u,rfl⟩ := mem
   have e : u.val x = y := by

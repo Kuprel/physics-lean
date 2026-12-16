@@ -15,61 +15,6 @@ charged-scalar-field
 ASSUMPTIONS
 ===========
 
-given-single-sector
-  All pure bit states have the same prescribed A11 sector label.
-
-given-control-lifting
-  Every operator reachable from the identity has a reachable representative in
-  the original laboratory control group, even when several controls implement
-  the same operator.
-
-given-register-calibration
-  At each size, the finite-dimensional laboratory model represents the recorded
-  preparations and tests in both orders. On product inputs, its weights, joint
-  readings and pair routing agree with the same calibrated pair coordinates.
-
-given-test-limit-closure
-  If available bit tests converge uniformly to a valid affine probability rule,
-  that rule is available.
-
-given-single-level-face
-  Every available bit test attaining both 0 and 1 has a unique state with
-  probability 1, including tests outside the family of rotated A15 readouts.
-
-given-pair-face-calibration
-  In the calibrated pair coordinates, the omitted outcome in A15 is disagreement
-  of the two bit tests. The bit and pair weights agree on the embedding, and A17
-  and A18 act on that same face.
-
-given-weight-calibration
-  The weighted bit chart and the laboratory assign the same total weight to
-  every normalized preparation.
-
-given-laboratory-dynamics
-  At each system size the laboratory can implement a generating set of the
-  reversible model transformations in the same faithful coordinates used for
-  states and tests.
-
-given-local-pair-actions
-  Each reversible one-bit control can act on either member of a pair while
-  leaving the other idle. Its action on the joint table agrees with the
-  corresponding change of local tests.
-
-given-pair-control-extension
-  The two selected bit faces lie inside the three-level face that excludes the
-  joint outcome 00. Their embeddings carry the A17 extensions and A18
-  restrictions, and the chart represents exactly the available pair controls.
-
-given-pair-paths
-  All pure states of the register’s two-bit model share an A11 sector. The
-  operators on the connecting paths act as available pair controls in the
-  register coordinates.
-
-given-proper-level-faces
-  For every N ≥ 1, A15 identifies the normalized N-level states with the zero
-  set of an available test on the (N+1)-level system. Some normalized
-  preparation gives that test positive probability.
-
 given-signal-access
   The laboratory can send light signals at the limiting speed in every direction
   for any positive duration, relay two such signals and realize zero
@@ -188,6 +133,10 @@ given-entropy-flux-bounds
   density s is differentiable, s(0) ≤ −θ(0)/(4Gℏ) and ds/dλ ≤ 2πT(k,k)/ℏ, where θ
   is the expansion and c = k_B = 1.
 
+given-test-limit-closure
+  In the alternative closure argument, a uniform limit of available bit tests
+  is available whenever it defines a valid affine probability rule.
+
 given-capture-heat-bound
   For a caustic-free quasistationary perturbation of a nonextremal Killing
   horizon, the first-order Killing energy flux is κΔA/(8πG). The integrated
@@ -223,6 +172,15 @@ given-closed-entropy-current
   The causal entropy current obeys the local second law, matches the sheet area
   and normal flux, and has finite integrals. The integrated end flux vanishes on
   almost every ray, and the net outward side flux is nonpositive.
+
+given-control-lifting
+  For a separately named device group, every operator reachable from the
+  identity has a reachable representative in the original laboratory control
+  group, even when several controls implement the same operator.
+
+given-weight-calibration
+  A separately supplied bit chart and the laboratory assign the same weight to
+  every normalized preparation.
 
 given-opposing-light-sheets
   In a uniform perfect-fluid slab, a finite boost multiplies null entropy flux,
@@ -355,6 +313,15 @@ given-frame-detector-sources
 SOLVED
 ======
 
+particle-hilbert-spaces
+  - For a local positive-energy theory with unique vacuum and local operators
+    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
+    velocity supports extend to incoming and outgoing isometries of asymptotic
+    Fock space.
+  - On a dense invariant domain of smooth vectors, the generators satisfy the
+    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
+    Casimir fixes mass on each irreducible family.
+
 gauge-anomaly-cancellation
   - For one Dirac fermion in an external electromagnetic field, a
     vector-current-preserving regulator gives the axial anomaly. In the chiral
@@ -367,45 +334,6 @@ majorana-charge-quantization
   values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
   a nonzero neutrino charge.
 
-particle-hilbert-spaces
-  - For a local positive-energy theory with unique vacuum and local operators
-    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
-    velocity supports extend to incoming and outgoing isometries of asymptotic
-    Fock space.
-  - On a dense invariant domain of smooth vectors, the generators satisfy the
-    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
-    Casimir fixes mass on each irreducible family.
-
-curved-spacetime-maxwell
-  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
-  constraints and determine a unique gauge-invariant field strength with finite
-  propagation speed.
-
-null-geodesic-focusing
-  - For a regular future event horizon with future-complete generators and null
-    convergence, area cannot decrease between cuts, including contributions from
-    generators entering between them.
-  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
-    future null geodesic incompleteness.
-  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
-    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
-    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
-    geodesic.
-  - For a free scalar on a null plane with affine tangent k, a locally stationary
-    cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
-    derivative of vacuum-subtracted entropy for a deformation localized to
-    transverse area A.
-
-geodesic-motion
-  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
-  conservation and no absorption the luminosity and angular diameter distances
-  obey D_L = (1+z)² D_A.
-
-free-spin-statistics
-  Finite-component Wightman fields satisfying locality and analytic continuation
-  obey CPT. Particle and antiparticle masses agree and their additive internal
-  charges are opposite.
-
 continuous-spin-labels
   For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
   equal to the squared little-group orbit radius. Rotation weights give an
@@ -415,6 +343,22 @@ particle-representation-equivalence
   With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
   −m²s(s+1) on the massive spin-s irreducible representation. On a massless
   helicity-h representation W = hP.
+
+curved-spacetime-maxwell
+  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
+  constraints and determine a unique gauge-invariant field strength with finite
+  propagation speed.
+
+static-source-interaction
+  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
+  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
+  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
+  vacuum overlap exp(−‖α‖²/2).
+
+free-spin-statistics
+  Finite-component Wightman fields satisfying locality and analytic continuation
+  obey CPT. Particle and antiparticle masses agree and their additive internal
+  charges are opposite.
 
 leading-gravity-matter-action
   - With the minimal Standard Model fields, the lowest lepton-number-violating
@@ -439,17 +383,18 @@ cp-violation-three-families
   sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
   At N = 3 two different up-type mass ratios can give the same CP-violating V.
 
+one-photon-coulomb-law
+  For two separated smooth charge densities shrinking to their centres at fixed
+  charges, the energy after self-energy subtraction and the force converge
+  independently of their profiles to QEDCoulomb.potential and
+  QEDCoulomb.coulomb_force.
+
 locc-entanglement
   - Separable states have positive partial transpose. For two qubits the converse
     holds. The noisy singlet is separable iff v ≤ 1/3.
   - A bipartite pure state converts deterministically to another by local
     operations and classical communication iff its squared Schmidt vector is
     majorized by the target’s. Each two-level mixing step admits such a protocol.
-
-entropy-to-record-count
-  For an independent identically distributed finite-alphabet source, typical-set
-  codes achieve vanishing error above the Shannon entropy rate. No code does so
-  below it.
 
 horizon-temperature
   - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
@@ -471,17 +416,25 @@ ads3-boundary-reconstruction
   chiral data. The holonomies of constant-stress solutions distinguish global AdS
   from BTZ quotients.
 
-static-source-interaction
-  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
-  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
-  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
-  vacuum overlap exp(−‖α‖²/2).
+null-geodesic-focusing
+  - For a regular future event horizon with future-complete generators and null
+    convergence, area cannot decrease between cuts, including contributions from
+    generators entering between them.
+  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
+    future null geodesic incompleteness.
+  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
+    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
+    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
+    geodesic.
+  - For a free scalar on a null plane with affine tangent k, a locally stationary
+    cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
+    derivative of vacuum-subtracted entropy for a deformation localized to
+    transverse area A.
 
-one-photon-coulomb-law
-  For two separated smooth charge densities shrinking to their centres at fixed
-  charges, the energy after self-energy subtraction and the force converge
-  independently of their profiles to QEDCoulomb.potential and
-  QEDCoulomb.coulomb_force.
+geodesic-motion
+  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
+  conservation and no absorption the luminosity and angular diameter distances
+  obey D_L = (1+z)² D_A.
 
 anti-de-sitter-metric
   - The universal cover of the AdS hyperboloid unwraps global time. The
@@ -545,6 +498,11 @@ collider-gravity-bound
   In the low-energy scattering convention, the leading relative quantum correction
   to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
   counterterm cubic in the Riemann tensor.
+
+entropy-to-record-count
+  For an independent identically distributed finite-alphabet source, typical-set
+  codes achieve vanishing error above the Shannon entropy rate. No code does so
+  below it.
 
 capture-record-bound
   For a unitary system–bath interaction with initial Gibbs bath marginal τ at
@@ -864,10 +822,14 @@ qed-uv-completion
   theory and 4πr²|F(r)| tends to a finite positive limit.
 
 yang-mills-gap
-  For every compact simple gauge group there exists a nontrivial pure quantum
-  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms for gauge-invariant
-  fields. With vacuum energy zero, its Hamiltonian has positive spectrum above the
-  vacuum and no spectrum in (0,Δ) for some Δ > 0.
+  For every compact simple gauge group, construct a nontrivial pure quantum
+  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms. Its local fields
+  correspond to gauge-invariant polynomials in the curvature and its covariant
+  derivatives. Their short-distance correlations agree with the predictions of
+  asymptotic freedom and perturbative renormalization. The theory has a stress
+  tensor and an operator product expansion with the predicted short-distance
+  singularities. With vacuum energy zero, the Hamiltonian has nonnegative
+  spectrum, some positive spectral value and no spectrum in (0,Δ) for some Δ > 0.
 
 qcd-confinement
   In the infinite-volume, zero-spacing limit of SU(3) lattice QCD with two

@@ -42,7 +42,7 @@ theorem maximize [TopologicalSpace D] [CompactSpace D] [Nonempty D]
   refine ⟨d,?_⟩
   by_contra! lt
   have pos : b < 2 := max_lt (by norm_num) lt
-  obtain ⟨f,hf,close⟩ := h12 e valid ((2-b)/4) (by linarith)
+  obtain ⟨f,hf,close⟩ := h12.approx e valid ((2-b)/4) (by linarith)
   have h : f x + f y - f z ≤ b := bound hf
   have X := (abs_lt.mp (close x hx)).1
   have Y := (abs_lt.mp (close y hy)).1

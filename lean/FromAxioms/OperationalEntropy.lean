@@ -7,7 +7,7 @@ import FromAxioms.AreaCapacity
 /-!
 # Information bounds for the original laboratory preparations
 
-Bundle the hypotheses of Reconstruction.quantum_theory once. No coordinates
+Use the same measured experiments as Reconstruction.quantum_theory. No coordinates
 or density operators for the reconstructed systems are supplied. A choice of
 labels on a complete measurement specifies a tensor factorization for the
 entropy inequalities. The claims hold for every such choice.
@@ -19,47 +19,17 @@ open Matrix StateCount Laboratory Symmetries BitCoords PairTables Reconstruction
 open scoped ComplexOrder Kronecker
 noncomputable section
 
-structure Experiments (F : ℕ → System) (V G H : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [CompactSpace G] [Group H] where
-  T : Tomography F
-  L : Labs T
-  S : Set V
-  ρ : G →* (V →L[ℝ] V)
-  C : WeightedChart (F 2) S
-  finite : FiniteShape S
-  cont : ∀ v, Continuous fun g => ρ g v
-  stable : ∀ g, ρ g '' S ⊆ S
-  sector : V → V
-  reach : SourceNode.A11 ρ S sector
-  single : OneSector S sector
-  lift : LiftPaths ρ
-  D : Dynamics L
-  approx : SourceNode.A12 (observed D 2)
-  closed : TestLimits (observed D 2)
-  cal : Calibrated T L C
-  one : Single L C
-  faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1))
-  same : PairFaceIsBit C (pair L)
-  action : PairAction C (pair L) H
-  locality : LocalChanges C (pair L) finite.2 action ρ
-  rules : Rules (counted L C finite (Reconstruction.chart_mix C) cont stable
-    (paths_of_sector sector reach single lift) (exact_of_limits T L C D approx closed cal) one faces same action locality)
-    (observed D)
+/-- The public reconstruction and all physical corollaries share one experiment. -/
+abbrev Experiments := Reconstruction.Experiments
 
-variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
-  [IsTopologicalGroup G] [CompactSpace G] [Group H] (E : Experiments F V G H)
+variable {F : ℕ → System} {I G H : Type*} [Group G] [Group H] (E : Experiments F I G H)
   {N : ℕ} (hn : 1 ≤ N)
 local notation "M" => Matrix (Fin N) (Fin N) ℂ
-local notation "O" => observed E.D N
+local notation "O" => observed E.m.D N
 
 include hn in
-theorem coordinates : Reconstructed (observed E.D) N :=
-  (Reconstruction.quantum_theory E.T E.L E.C E.finite E.cont E.stable
-    E.sector E.reach E.single E.lift E.D E.approx E.closed E.cal
-    E.one E.faces E.same E.action E.locality E.rules.subspace
-    E.rules.extend E.rules.paths E.rules.wire E.rules.idle).2 N hn
+theorem coordinates : Reconstructed (observed E.m.D) N :=
+  (Reconstruction.quantum_theory E).2 N hn
 
 variable {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
     [DecidableEq A] [DecidableEq B] [DecidableEq C]
@@ -82,7 +52,7 @@ theorem prepare (e : A ≃ Fin N) {Y : Matrix A A ℂ} (hy : Y ∈ densities A) 
   obtain ⟨x,hx,hX⟩ := h.states.surjOn hm
   exact ⟨L,h,x,hx,by simp [label,hX,submatrix_submatrix]⟩
 
-variable (x : (F N).Space) (hx : x ∈ (observed E.D N).states)
+variable (x : (F N).Space) (hx : x ∈ (observed E.m.D N).states)
 include hn hx
 
 theorem purify :

@@ -173,9 +173,21 @@ use green only when a checked path reaches a mapped source and no branch
 depends on an additional premise or an unchecked step. A dotted arrow
 indicates that a local proof step does not continue the selected path.
 
-[SourceReconstruction](FromAxioms/SourceReconstruction.lean) separates
-the weak source statements from the data needed to recover exact tests
-and transitivity on pure states. The reconstruction is conditional.
+[SourceReconstruction](FromAxioms/SourceReconstruction.lean) uses A11
+for transitivity on all pure states of the bit and pair. The two clauses
+of A12 give a [perfect readout](FromAxioms/SharpReadout.lean#L18) from A7
+and A8 on a nontrivial measured bit. The
+[noisy matrix laboratory](FromAxioms/UnsharpObstruction.lean#L143) meets
+the former approximation requirement and fails the new discrimination
+requirement. A [separate example](FromAxioms/BitTestLimits.lean#L193)
+meets A12 while omitting the constant half test.
+[FiniteSources](FromAxioms/FiniteSources.lean#L72) constructs the measured
+experiment from the strengthened A1–A18. [Family equality](FromAxioms/FiniteLaboratories.lean#L139)
+prevents enlargement of the test or control catalogue. The proof constructs
+the [register readout](FromAxioms/FiniteRecords.lean#L128) by induction.
+It assumes a closed action in centered measured coordinates, access to pair
+devices in compatible coordinates and restriction on a twice-omitted face.
+An implication from these clauses does not by itself exhibit a model of them.
 [StateFromTests](FromAxioms/StateFromTests.lean) derives separation using
 A4, A5, A7, A8 and A9 with a nonempty reference bit. The measurement and
 face arguments use a calibrated family of experiments. The index retains

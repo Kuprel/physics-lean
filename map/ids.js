@@ -4,6 +4,15 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-single-sector': 'pure-state-reachability',
+    'given-laboratory-dynamics': 'observed-laboratories',
+    'given-single-level-face': 'single-level-face',
+    'given-proper-level-faces': 'proper-level-faces',
+    'given-pair-face-calibration': 'pair-face-calibration',
+    'given-local-pair-actions': 'local-pair-actions',
+    'given-pair-control-extension': 'pair-control-extension',
+    'given-pair-paths': 'pair-paths',
+    'given-register-calibration': 'register-calibration',
     'given-field': 'given-free-field-modes',
     'given-particle-content': 'pair-freeze-out',
     'given-cast': 'given-fermion-family',
@@ -48,6 +57,11 @@
     'A25': 'a25-inverse-power-lower-bound',
     'A26': 'a26-no-arbitrarily-strong-shielding',
     // Lean results
+    'given-pure-state-reachability': 'pure-state-reachability',
+    'given-weighted-laboratories': 'weighted-laboratories',
+    'given-exact-bit-tests': 'exact-bit-tests',
+    'joint-records': 'jointly-accessible-records',
+    'given-finite-state-geometry': 'finite-state-geometry',
     'given-crossing': 'light-sheet-record-crossing',
     'given-light-sheet-record-crossing': 'light-sheet-record-crossing',
     'given-rays': 'light-sheet-regularity',
@@ -203,7 +217,6 @@
     'correlated-bath-heat-cost': { parent: 'capture-record-bound', target: 'correlatedBaths', aliases: ['heat-cost'] },
     'majorana-charge-quantization': { parent: 'charge-quantization-from-anomalies', target: 'neutrinoCharges', aliases: ['neutrino-charges'] },
     'superposed-causal-orders': { parent: 'no-signalling', target: 'orderTest', aliases: ['superposed-orders', 'causal-order'] },
-    'jointly-accessible-records': { parent: 'signal-relay', target: 'jointRecords', aliases: ['joint-records'] },
     'singlet-projective-visibility': { parent: 'noisy-chsh', target: 'visibility', aliases: ['projective-visibility'] },
   });
   const proofIds = new Map();
@@ -219,7 +232,7 @@
     function node(key) {
       if (key.startsWith('rq-')) {
         const id = canonical(key.slice(3));
-        if (byId[id]?.k === 'op') return id;
+        if (byId[id]?.k === 'op' || id === 'jointly-accessible-records') return id;
       }
       return canonical(key);
     }

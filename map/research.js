@@ -13,7 +13,7 @@ window.MAP_RESEARCH = [
       related: ["strong-subadditivity"] },
     { id: "depolarizing-capacity", n: "Noisy channel", l: "Capacity of the|depolarizing channel",
       t: "Quantum capacity of the depolarizing channel", target: "depolarizing",
-      related: ["finite-quantum-reconstruction","perfect-readout-capacity"] },
+      related: ["quantum-erasure-capacity","quantum-error-correction","finite-quantum-reconstruction","perfect-readout-capacity"] },
   ] },
   { name: "Spacetime and motion", questions: [
     { id: "continuous-spin-scattering", n: "Spin collision", l: "Can continuous spin|scatter from matter?",
@@ -26,13 +26,14 @@ window.MAP_RESEARCH = [
   { name: "Fields and forces", questions: [
     { id: "yang-mills-gap", n: "Mass gap", l: "Yang-Mills mass gap",
       t: "The Yang-Mills mass gap", target: "massGap",
-      related: ["charge-lie-algebra","yukawa-range"], src: ["jaffe2006","glimm1987"] },
+      related: ["wilson-lattice","yang-mills-equations","charge-lie-algebra","yukawa-range",
+        "wightman-reconstruction","charged-scalar-field","fine-structure-constant"], src: ["jaffe2006","glimm1987"] },
     { id: "qcd-confinement", n: "Quark binding", l: "Colour confinement|and the mass ratio",
       t: "Colour confinement and the nucleon-to-pion mass ratio", target: "qcd",
-      related: ["colour-singlet-charges","charge-lie-algebra"] },
+      related: ["wilson-lattice","colour-singlet-charges","charge-lie-algebra"] },
     { id: "qed-uv-completion", n: "QED limit", l: "Can continuum QED|keep a nonzero charge?",
       t: "Can lattice QED retain a nonzero charge?", target: "qed",
-      related: ["quantum-electrodynamics","fine-structure-constant"], src: ["gockeler1998"] },
+      related: ["qed-renormalization","ward-takahashi","quantum-electrodynamics","fine-structure-constant"], src: ["gockeler1998"] },
     { id: "strong-cp", n: "Strong CP", l: "Why is strong CP|violation so small?",
       t: "Suppression of strong CP violation", target: "strongCP",
       related: ["leading-gravity-matter-action","charge-lie-algebra"] },
@@ -72,12 +73,12 @@ window.MAP_RESEARCH = [
       related: ["ads3-boundary-reconstruction","cardy-btz-entropy","ads-scalar-modes"], src: ["maldacena1998","aharony2000"] },
     { id: "cosmological-horizon", n: "Cosmic horizon", l: "Cosmic horizons|without AdS",
       t: "Cosmological horizons without an AdS boundary", target: "cosmologicalHorizon",
-      related: ["conditional-area-bound","black-hole-area-entropy"], src: ["gibbons1977","bousso2000","bousso2002"] },
+      related: ["jointly-accessible-records","conditional-area-bound","black-hole-area-entropy"], src: ["gibbons1977","bousso2000","bousso2002"] },
   ] },
 ];
 window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
   questions.forEach((q, i) => window.MAP_NODES.push({ ...q, researchGroup: name, k: 'op', s: 'Open',
-    c: 3 * column + i % 3, r: 29 + Math.floor(i / 3) }));
+    c: 3 * column + i % 3, r: 34 + Math.floor(i / 3) }));
 });
 
 // Existing bookmarks to former topic boxes.

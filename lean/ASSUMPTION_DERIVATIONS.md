@@ -1,41 +1,136 @@
 # Derivations in assumption order
 
-This table follows the 67 entries under ASSUMPTIONS in [todo.txt](../todo.txt).
-Each link goes to a Lean declaration. The last column gives its scope and names the remaining inputs.
+This table preserves the original 67 entries and their numbering for reference.
+[The current TODO](../todo.txt) lists the outstanding work. Each result links to its Lean declaration.
+The last column gives its scope and names the remaining inputs.
 The [source predicates](../axioms.txt) are separate propositions about experiments.
 A theorem can use only the sources it needs, and every additional model premise still has to be justified.
 
-**The first obstruction is the prescribed label.** On a bit with two distinct preparations, A1, A7 and A8 force at least two pure points.
-Taking the measured probability vector as the label makes A11 hold by the identity path, while those points have different labels.
-The other source predicates never inspect the label.
-One way to obtain the desired conclusion is to require that the label extend continuously to all mixtures with values in a discrete space.
+## Finite quantum reconstruction
 
-**Two results meet the stated goals in their specified settings.** Item 3 constructs weighted laboratories in the recorded probability tables.
-Item 4 proves exact bit tests with the calibration and limit closure in its statement. Item 12 asks for closure itself.
-Both the physical realization of a model and the generalization of an example to all models require separate arguments.
+[Finite quantum reconstruction](FromAxioms/FiniteSources.lean#L72) now follows from the **strengthened finite forms of A1 through A18**.
+For a family of finite real preparation spaces the weighted bit has dimension four.
+At every positive size the theorem gives a faithful matrix representation of the original states, effects and reversible changes.
+The extra clauses are explicit in [axioms.txt](../axioms.txt). They are new assumptions, not results about the old axioms.
 
-The targeted Lean audit covers 159 source theorems in 30 modules, including counterexamples and intermediate lemmas.
-It found only `propext`, `Classical.choice` and `Quot.sound` in the axiom dependencies.
-The count excludes earlier supporting modules linked in the table.
+1. A1 and A4 through A9 fix the weights, marginals, available tests and joint tables.
+   Lean [identifies the resulting operations](FromAxioms/FiniteLaboratories.lean#L139) with the input family.
+2. A10 requires a centered, closed action in the span of the measured probabilities.
+   The [span construction](FromAxioms/MeasuredBit.lean#L51) alone would permit an origin moved by the devices.
+   A2 supplies inverse devices. The [pair action](FromAxioms/FiniteControls.lean#L103) then realizes exactly the physical changes.
+3. A13 permits either idle port. A15 through A18 apply to the same embedding for every complete readout.
+   The strengthened A18 also covers a device preserving only the final face of two successive omissions.
+4. The [register induction](FromAxioms/FiniteRecords.lean#L128) appends measured bits and proves equality with the diagonal readings,
+   including on correlated inputs. [Grouping and routing](FromAxioms/FiniteRecords.lean#L156) use A6 and A14.
+   A14 specifies device access whenever the coordinates agree with the observed pair states. The reconstruction establishes such coordinates.
+
+The theorem proves an implication. A simultaneous model of all the strengthened clauses would be a separate existence result.
+
+[Revised A11](FromAxioms/SourceNode.lean#L127) requires a common sector for all pure states of a system and a continuous path of reversible controls between any two of them.
+Lean [separates those conclusions](FromAxioms/ControlAssumptions.lean#L22) and transports them through faithful changes of coordinates.
+The [former sectorwise rule](FromAxioms/SourceNode.lean#L120) allowed an [identity-only laboratory](FromAxioms/ReconstructionObstruction.lean#L150).
+The stronger rule [excludes that example for every labelling](FromAxioms/IdentityControls.lean#L138).
+The measured proof no longer needs countability of sector labels, a movable preparation whose label is conserved or a separate common-sector premise for pairs.
+
+**A12 now requires exact discrimination when both errors can be made arbitrarily small.**
+Its [approximation clause](FromAxioms/SourceNode.lean#L45) concerns a single test on every preparation at each tolerance.
+Its [attainment clause](FromAxioms/SourceNode.lean#L51) concerns a single pair of preparations.
+Together they [supply a perfect discriminator](FromAxioms/SourceNode.lean#L68) for any pair on which a valid rule takes the values zero and one.
+The [converse](FromAxioms/BitTestLimits.lean#L139) uses compactness of the readings of all valid rules on the span of the preparations.
+[Compactness of the two available readings](FromAxioms/BinaryDiscrimination.lean#L20) also suffices for attainment.
+
+Three examples distinguish the claims.
+
+* The [ordinary matrix bit](FromAxioms/MatrixControlPaths.lean#L71) satisfies A10, A11 and the revised A12 together.
+* The [noisy matrix laboratory](FromAxioms/UnsharpObstruction.lean#L147) has all density matrices and all unitary controls.
+  It satisfies the earlier source list with approximation-only A12, before the finite refinements.
+  Its tests [approximate every bit rule](FromAxioms/UnsharpLaboratory.lean#L129) but never distinguish two states perfectly.
+  The [new A12 excludes it](FromAxioms/UnsharpObstruction.lean#L143).
+* A [test set omitting only the constant half probability](FromAxioms/BitTestLimits.lean#L193) satisfies the revised A12
+  and fails uniform closure. This example concerns A12 alone. It makes no claim about the joint experiments.
+
+The proof now obtains a [sharp bit readout](FromAxioms/SharpReadout.lean#L18) directly from A7, A8 and A12 on a nontrivial measured bit.
+For [uniqueness of a probability-one state](FromAxioms/BinaryDiscrimination.lean#L62), distinguish the midpoint of two candidates
+from a preparation with probability zero. Linearity makes the test certain on both candidates and the omission rule forces them to coincide.
+Neither step requires full test closure. The [ranked hypotheses](#ranked-hypotheses-h001h044) record the scope of the earlier results.
+
+The conditional [reconstruction theorem](FromAxioms/SourceReconstruction.lean#L284)
+supplies the coordinates used by [operational entropy](FromAxioms/OperationalEntropy.lean#L31).
+It builds the [calibrated chart](FromAxioms/MeasuredBit.lean#L71) from the finite A7–A8 readings.
+For normalized laboratory tables, the [joint experiment](FromAxioms/LaboratoryPairs.lean#L51)
+satisfies A4, A5 in both orders and A9. With the recorded outcomes, it
+[extends a complete readout](FromAxioms/JointOutcomes.lean#L120).
+The proof derives [exact tests, mixtures and compact test readings](FromAxioms/SourceReconstruction.lean#L268)
+at every positive size. It works on the observed operators and needs no path lift to device names.
+
+The source proof constructs the following intermediate data.
+
+* [ReferenceBit](FromAxioms/MeasuredBit.lean#L18) identifies the laboratories and the finite linear readings of a nontrivial bit.
+* [Apparatus](FromAxioms/SourceReconstruction.lean#L173) includes A10–A12 on the measured bit,
+  normalized joint records, both one-bit idle extensions,
+  physical control identifications and [restriction after two omissions](FromAxioms/PairOmissions.lean#L22).
+* [Experiments](FromAxioms/SourceReconstruction.lean#L249) applies A11 to the pair group and requires
+  [register records and routing](FromAxioms/MeasuredRegisters.lean#L88) in the same coordinates.
+
+**Items 1 and 9 now follow from A11 in the measured model.** Item 1 is the common-label clause.
+For item 9 the actions of the actual pair group fix the center, so the A11 paths in linear operators give paths of those same pair actions.
+The proof of item 8 uses the actual device group.
+
+**Items 3, 4 and 5 were removed from the TODO.** Item 3 constructs weighted laboratories in the recorded probability tables.
+Item 4 proves exact bit tests with the calibration and limit closure in its statement.
+Item 5 uses A15 for the no outcome of each complete binary readout, as in the existing [family of subspaces](FromAxioms/TestExtension.lean#L111).
+A15 for a single unrelated test would be insufficient.
+Independent charts and arbitrary device labels can still require additional assumptions in alternative proofs.
+
+The reconstruction audit checked the combined Lean sources of 106 modules, including the counterexamples for the former axioms and downstream results.
+It covered 751 theorem declarations with source locations, excluding projections, and 1,335 with generated theorems included.
+Only `propext`, `Classical.choice` and `Quot.sound` appeared in their logical axiom dependencies.
+The main theorem names its source premises directly. The ledger below distinguishes earlier conditional versions.
 
 ## Bit states, controls and registers
 
 | Order | Assumption | Lean results | Scope and outstanding inputs |
 | --- | --- | --- | --- |
-| 1 | `given-single-sector` | [`distinct`](FromAxioms/BitSectors.lean#L40), [`forced_iff`](FromAxioms/ControlAssumptions.lean#L28), [`continuous_label`](FromAxioms/BitSectors.lean#L49) | A1, A7 and A8 give distinct pure points whenever two preparations differ. Labelling each point by itself satisfies A11 for any group. A continuous label on mixtures with totally disconnected values would be constant. |
-| 2 | `given-control-lifting` | [`reduced`](FromAxioms/ControlAssumptions.lean#L111), [`lift_of_local_paths`](FromAxioms/ControlAssumptions.lean#L59), [`disconnected`](FromAxioms/BitSectors.lean#L67) | Every reachable operator lifts in the observable presentation. Compact faithful devices or compact locally path-connected topological groups also suffice. A totally disconnected control space cannot lift a path moving a state. |
+| 1 | `given-single-sector` | [Common label](FromAxioms/SourceNode.lean#L133), [measured bit](FromAxioms/SourceReconstruction.lean#L209) | The revised A11 includes equality of the prescribed labels of any pure pair. It leaves mixed-state labels unrestricted. |
+| 2 | `given-control-lifting` | [`lift`](FromAxioms/ControlReadings.lean#L98), [`disconnected`](FromAxioms/BitSectors.lean#L67), [`quantum_theory`](FromAxioms/ObservableReconstruction.lean#L86) | A10 and a separating family of continuous readings suffice if the readings determine the original topology. A totally disconnected device group can fail to lift a nonconstant path. Reconstruction can use the image directly. |
 | 3 | `given-weighted-laboratories` | [`weighted_laboratories`](FromAxioms/OrderedLaboratories.lean#L94), [`local_test`](FromAxioms/OrderedLaboratories.lean#L32) | A1, A4, A5 in both orders and A6 construct the cones, normalized probabilities, conditioning and readout for nonempty labs in their recorded probability tables. Identifying a different laboratory space with these tables takes a calibration. |
 | 4 | `given-exact-bit-tests` | [`exact_bit_tests`](FromAxioms/OrderedLaboratories.lean#L132) | Proves the stated exact affine measurement property in a calibrated, limit-closed model using A12. The closure premise is item 12. |
-| 5 | `given-single-level-face` | [`unique`](FromAxioms/RotatedReadout.lean#L56), [`other_test`](FromAxioms/OrderedLaboratories.lean#L154) | A10, A12 and one A15 omission suffice if the tests are mixtures of constant outputs and reversible settings of that readout. An omission for an unrelated outcome permits a square with a nontrivial sure-yes edge. |
-| 6 | `given-pair-face-calibration` | [`calibrated`](FromAxioms/OperationalFaces.lean#L95), [`pair_face`](FromAxioms/WeightedOmission.lean#L138), [`controls`](FromAxioms/OperationalFaces.lean#L57) | A15 for the disagreement outcome identifies the face. A17 and A18 identify its controls. This requires the selected outcome, matching weights and the bit calibration. |
-| 7 | `given-local-pair-actions` | [`all_sizes`](FromAxioms/LocalTableActions.lean#L48), [`characterization`](FromAxioms/LocalTableActions.lean#L103) | Independent action is equivalent to the two idle extensions. A13 starts at index 1. The one-bit to two-bit step is index 0 and needs both orderings or a swap. |
-| 8 | `given-pair-control-extension` | [`extension`](FromAxioms/PairExtensions.lean#L43) | The extension follows from nested A17 extensions and an A18 restriction once the two chart faces represent the specified embeddings. |
-| 9 | `given-pair-paths` | [`pair_paths`](FromAxioms/SectorPaths.lean#L19), [`separated`](FromAxioms/SectorPaths.lean#L43) | A11 gives continuous pair actions for a common sector with the actions represented physically. Distinct labels allow trivial controls even with A10. |
-| 10 | `given-proper-level-faces` | [`dimension`](FromAxioms/WeightedOmission.lean#L94), [`proper`](FromAxioms/WeightedOmission.lean#L86), [`trivial_omission`](FromAxioms/WeightedOmission.lean#L106) | An A15 omission between normalized bases has the required dimension. Properness follows if its test can fire. A zero test and identity embedding illustrate why this matters. |
-| 11 | `given-register-calibration` | [`devices`](FromAxioms/RegisterCalibration.lean#L77), [`routing`](FromAxioms/RegisterCalibration.lean#L54) | Agreement on product inputs extends by linearity. The device proof uses A3, A6, A13, A14, calibrated bases and availability of test mixtures. |
-| 12 | `given-test-limit-closure` | [`controlled`](FromAxioms/LaboratoryCalibration.lean#L43), [`missing_half`](FromAxioms/BitTestLimits.lean#L108) | A10 gives closure for a finite collection of continuous probes controlled on a compact finite-dimensional shape with spanning states. A12 alone allows a missing probability. |
-| 13 | `given-weight-calibration` | [`calibration_iff`](FromAxioms/LaboratoryCalibration.lean#L67), [`units_differ`](FromAxioms/LaboratoryCalibration.lean#L80) | Unit first coordinate is equivalent to agreement of the chart and laboratory totals. Rescaling one total by two breaks agreement. |
-| 14 | `given-laboratory-dynamics` | [`dynamics`](FromAxioms/LaboratoryCalibration.lean#L101) | Composition and A3 give unique implementations and readouts for controls generated by available gates in a faithful chart. Generation remains a model input. |
+| 5 | `given-single-level-face` | [`unique_yes`](FromAxioms/OneLevel.lean#L136), [`omit_complement`](FromAxioms/BinarySubspaces.lean#L44), [`single_level_face`](FromAxioms/BinarySubspaces.lean#L96) | A1, A4 and A7 for the one-level system beside the bit give at most one one-level state. Apply A15 to the complementary outcome. If the test attains both endpoints, its probability-one state exists and is unique. |
+| 6 | `given-pair-face-calibration` | [Recorded cells](FromAxioms/JointOutcomes.lean#L130), [products](FromAxioms/PairRecords.lean#L70), [agreement face](FromAxioms/CalibratedPair.lean#L139), [restriction](FromAxioms/PairReadout.lean#L59) | A6 for the normalized joint table fixes the product probabilities. Omitting 01 and then 10 gives the weighted face, the measured bit test and the A17 extension. Restriction by adjacent applications of A18 works for controls that preserve both faces. |
+| 7 | `given-local-pair-actions` | [`all_sizes`](FromAxioms/LocalTableActions.lean#L48), [`characterization`](FromAxioms/LocalTableActions.lean#L103) | Independent action is equivalent to the two idle extensions. The strengthened A13 supplies both orderings starting at a single bit. |
+| 8 | `given-pair-control-extension` | [Nested omissions](FromAxioms/PairOmissions.lean#L39), [measured axes](FromAxioms/PairOmissions.lean#L113), [extension](FromAxioms/PairExtensions.lean#L43) | The proof builds the required faces from the measured readout. Actual controls are identified by the device construction. A18 now applies to the composite embedding when the intermediate face moves. |
+| 9 | `given-pair-paths` | [Operator paths](FromAxioms/SectorPaths.lean#L19), [pair actions](FromAxioms/PairOperators.lean#L48), [measured paths](FromAxioms/SourceReconstruction.lean#L262) | A11 on the pair control image gives a path through available actions for every ordered pair of pure states. The proof identifies the linear parts with the original centered actions. |
+| 10 | `given-proper-level-faces` | [Measured faces](FromAxioms/SourceReconstruction.lean#L162), [complete readouts](FromAxioms/CompleteReadouts.lean#L146), [weighted faces](FromAxioms/CompleteReadouts.lean#L158) | A7, A8 and A12 supply the first readout on a nontrivial measured bit. Normalized joint experiments with A6 extend it to registers. A15 and A16 give the smaller levels and an omitted outcome of probability one somewhere at every step. Matching the normalized records remains an input. |
+| 11 | `given-register-calibration` | [Faithfulness](FromAxioms/JointReadings.lean#L64), [prepared inputs](FromAxioms/MeasuredRegisters.lean#L72), [records](FromAxioms/MeasuredRegisters.lean#L94) | The product basis is physically preparable at unit weight if the complete readout agrees on a finite basis of laboratory preparations. Agreement of those readings, A6 and A14 in the same coordinates remain inputs. |
+| 12 | `given-test-limit-closure` | [A12 without closure](FromAxioms/BitTestLimits.lean#L193), [bit geometry](FromAxioms/BinaryDiscrimination.lean#L62), [conditional closure](FromAxioms/ReadoutReconstruction.lean#L67) | The revised A12 suffices for the discrimination step. The measured proof obtains closure at every positive level using the remaining register and control inputs. A12 alone permits omission of the constant half test. |
+| 13 | `given-weight-calibration` | [`measured`](FromAxioms/ProbabilityChart.lean#L111), [`unit_iff`](FromAxioms/ProbabilityChart.lean#L22), [`units_differ`](FromAxioms/LaboratoryCalibration.lean#L80) | The chart constructed from the laboratory total and the measured A7 coordinates is calibrated by construction. An independently chosen chart can use a different unit. |
+| 14 | `given-laboratory-dynamics` | [Composition](FromAxioms/LaboratoryCalibration.lean#L101), [circuits](FromAxioms/MeasuredCircuits.lean#L72) | After reconstruction, every finite circuit of unitary gates has a unique action on the laboratory span. This uniqueness concerns the action alone. The result depends on the earlier control inputs. |
+
+## Ranked hypotheses H001–H044
+
+These IDs refer to the [ranked snapshot](../hypotheses.txt) through `0757bf1`.
+Several entries describe alternative ways to prove the same result.
+The scope column identifies where each statement holds and what still has to be supplied.
+
+| IDs | Lean results | Scope |
+| --- | --- | --- |
+| H001 | [Continuity on mixtures](FromAxioms/SectorContinuity.lean#L31) | Under A1, continuity into a totally disconnected space is equivalent to constancy on every preparation. A11 specifies labels only on pure states. |
+| H002–H003 | [Pure-state continuity](FromAxioms/SectorContinuity.lean#L112), [connectedness](FromAxioms/SectorContinuity.lean#L120) | A11 makes the prescribed label continuous on pure states. Convexity, invariance and the A11 path give a connected subset of pure states through any two of them. No local resolution or dimension bound is needed. |
+| H004–H006 | [Observed controls](FromAxioms/ControlReadings.lean#L114), [continuity](FromAxioms/ControlReadings.lean#L88), [lifting](FromAxioms/ControlReadings.lean#L98), [faithfulness](FromAxioms/ControlReadings.lean#L104) | All three hold on the realized operator group. On the original devices, A10 and finite geometry turn continuous separating readings into H004–H005. When the readings determine the topology, paths lift even with duplicate implementations. H006 also needs distinguishable device names. |
+| H007 | [Constructed chart](FromAxioms/ProbabilityChart.lean#L111) | For a nonempty normalized laboratory with matching linear A7 and A8 readings, the chart has full-dimensional compact image and exactly the laboratory total. All the original coordinates can be recovered. |
+| H008 | [Joint table](FromAxioms/JointReadings.lean#L52), [faithfulness](FromAxioms/JointReadings.lean#L64) | With a test on each side and matching four-outcome records, A6 builds the linear table and A9 makes it faithful. H008 holds in this presentation. An arbitrary outside table must still be identified with the experiment. |
+| H009–H012, H023 | [Normalization and span](FromAxioms/RegisterProbes.lean#L20) | These hold for the actual observed family at every size with its own weights. They require no independent calibration of those weights. |
+| H013, H015 | [Weight criterion](FromAxioms/RegisterProbes.lean#L83), [normalized records](FromAxioms/RegisterReadout.lean#L43) | At each width the product weight identity is equivalent to unit weight on a finite product basis. Normalized recorded probabilities agreeing on product inputs also imply it. |
+| H014, H016 | [Pauli correlations](FromAxioms/RegisterProbes.lean#L95), [diagonal readout](FromAxioms/RegisterProbes.lean#L117) | Full matrix equality follows from Hermiticity and matching real Pauli correlations on that basis. The [register proof](FromAxioms/FiniteRecords.lean#L128) derives the diagonal probabilities on the whole span. |
+| H017–H019 | [Routing](FromAxioms/RegisterProbes.lean#L106), [linear comparisons](FromAxioms/RegisterProbes.lean#L71) | Agreement of all laboratory test readings on the outputs of the finite basis gives H017. H018 and H019 are equivalent to agreement on the same basis. Agreement of the recorded probabilities follows from the register proof. A14 supplies the pair routing law. |
+| H020–H022 | [All positive sizes](FromAxioms/ReadoutReconstruction.lean#L67), [compactness criterion](FromAxioms/EffectReadings.lean#L34) | The measured reconstruction derives exact mixtures, limit closure and compact test readings from the finite clauses. With A12, H021 implies H022 even if the preparations span only a subspace. The reverse implication uses H023. |
+| H024, H026 | [Settings](FromAxioms/EffectReadings.lean#L40) | H022 and H023 yield a compact parameter space of measured responses with continuous evaluation on every preparation. |
+| H025, H027 | [Finite menu obstruction](FromAxioms/EffectReadings.lean#L63), [continuous settings](FromAxioms/FaceMotion.lean#L18) | H027 follows for a fixed affine response after an operator. H025 remains open in general. A finite menu of fixed tests preceded only by onto controls cannot approximate every constant probability on a nonempty normalized system. |
+| H028 | [Transfer](FromAxioms/FaceMotion.lean#L54), [direct omission](FromAxioms/BinarySubspaces.lean#L63) | The transfer follows for a sharp reference test when A11 actions are implemented in the calibrated bit. Applying A15 separately to each binary readout bypasses this transfer for item 5. |
+| H029 | [Recorded disagreement](FromAxioms/JointReadings.lean#L132), [products](FromAxioms/PairRecords.lean#L70), [weighted agreement face](FromAxioms/CalibratedPair.lean#L139) | The grouped unequal outcomes define the disagreement test. The normalized laboratory table and A6 supply the product probabilities and identify the same test throughout the embedding. |
+| H030–H032 | [Generators](FromAxioms/MeasuredCircuits.lean#L54), [finite words](FromAxioms/MeasuredCircuits.lean#L60), [execution](FromAxioms/MeasuredCircuits.lean#L72) | The reconstructed coordinates are injective and implement every unitary circuit and subsequent test. This proves the three conditions for those circuits. Using the conclusion to supply the original control data would be circular. |
+| H033–H039, D01 | [Local actions](FromAxioms/PairOperators.lean#L68), [joint action](FromAxioms/LocalTableActions.lean#L81), [reverse order](FromAxioms/LocalTableActions.lean#L65), [swap](FromAxioms/LocalTableActions.lean#L74) | H033–H034 give idle extensions on both sides. Together with bit lifts and the identification of actual pair devices they give H038 for the composed action. A10 supplies the exact bit action. The [device construction](FromAxioms/FiniteControls.lean#L103) proves both directions for pairs. H035 and H039 are alternative ways of supplying the right idle action. |
+| H040–H044 | [Presentation](FromAxioms/PairOperators.lean#L75), [omissions](FromAxioms/PairOmissions.lean#L39), [axes](FromAxioms/PairOmissions.lean#L113), [stabilizer](FromAxioms/PairExtensions.lean#L43) | H040 follows from physical identification, normalization and the fixed center. A15 gives H041 and the recorded zeros give H042. For H043, A17 extends through each of the two inclusions. Restriction to the final face uses [nested A18](FromAxioms/FiniteControls.lean#L36). H044 follows from faithfulness for a change stabilizing the indicated chart face. |
 
 ## Signals, interactions and matter
 

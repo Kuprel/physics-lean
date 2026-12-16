@@ -114,3 +114,82 @@ test('the map shows every declaration type, named input and direct premise', () 
     }
   }
 });
+
+test('derived bit inputs keep their old bookmarks and distinguish theorem calls from supplied premises', () => {
+  const model = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  for (const [id, labels] of [['finite-state-geometry', ['a1', 'a7', 'a8']], ['pure-state-reachability', ['a1', 'a11']]]) {
+    assert.equal(canonical('given-' + id), id);
+    assert.equal(byId[id].k, 'pr');
+    assert.equal(model.info[id].strict, true);
+    assert.deepEqual(new Set(status.leanAxioms[id].map(s => s.split('-')[0])), new Set(labels));
+    assert.ok(!status.assumptionIds.includes('given-' + id));
+  }
+  for (const id of ['finite-state-geometry', 'reachable-pure-bits']) {
+    const n = byId[id];
+    assert.ok(model.down[id].some(e => links[e.key].suppliedBy));
+    for (const e of model.down[id]) {
+      const link = links[e.key];
+      if (!link.suppliedBy) continue;
+      assert.equal(link.kind, 'premise');
+      assert.ok(n.lean.includes(link.suppliedBy));
+      assert.equal(link.path.at(-1), n.provides);
+      assert.ok(ctx.window.MAP_DECLS[link.path[0]].hyps.includes(n.provides));
+    }
+  }
+  assert.equal(canonical('given-single-sector'), 'pure-state-reachability');
+  assert.ok(model.info['reachable-pure-bits'].strict);
+  assert.ok(model.info['reachable-pure-bits'].ancestors.has('a11-continuous-reversibility'));
+  assert.ok(!model.info['reachable-pure-bits'].ancestors.has('given-control-lifting'));
+  assert.ok(!model.info['pure-state-reachability'].ancestors.has('given-single-sector'));
+});
+
+test('recorded tables and exact bit tests have proofs and retain the remaining model conditions', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const expected = [
+    ['weighted-laboratories', 'weighted_laboratories', ['a1', 'a4', 'a5', 'a6']],
+    ['exact-bit-tests', 'exact_bit_tests', ['a12']]
+  ];
+  for (const [id, name, inputs] of expected) {
+    assert.equal(canonical('given-' + id), id);
+    assert.equal(byId[id].k, 'pr');
+    assert.equal(byId[id].mainProof, 'OrderedLaboratories:' + name);
+    assert.deepEqual(new Set(status.leanAxioms[id].map(a => a.split('-')[0])), new Set(inputs));
+    assert.ok(!status.assumptionIds.includes('given-' + id));
+  }
+  assert.ok(graph.info['weighted-laboratories'].strict);
+  assert.ok(!graph.info['exact-bit-tests'].strict);
+  assert.ok(graph.info['exact-bit-tests'].ancestors.has('given-test-limit-closure'));
+  const finite = graph.info['finite-quantum-reconstruction'];
+  assert.ok(finite.strict);
+  for (const id of ['register-calibration', 'pair-control-extension', 'pair-paths', 'proper-level-faces',
+    'local-pair-actions', 'single-level-face', 'pair-face-calibration']) {
+    assert.equal(canonical('given-' + id), id);
+    assert.ok(finite.ancestors.has(id), id);
+    assert.ok(!status.assumptionIds.includes('given-' + id), id);
+  }
+  for (const id of ['given-control-lifting', 'given-weight-calibration', 'given-test-limit-closure'])
+    assert.ok(!finite.ancestors.has(id), id);
+  assert.ok(graph.info['exact-laboratory-tests'].ancestors.has('given-weight-calibration'));
+  assert.ok(graph.info['paths-to-device-names'].ancestors.has('given-control-lifting'));
+  assert.equal(links['register-calibration>finite-quantum-reconstruction'].path.at(-1), 'FiniteRecords:ports');
+});
+
+test('completed joint readout bookmarks lead to the cut theorem and its counterexample', () => {
+  const id = 'jointly-accessible-records';
+  for (const hash of [id, 'joint-records', 'rq-joint-records', 'rq-' + id])
+    assert.equal(resolve(hash, byId, topics), id);
+  assert.ok(byId[id].lean.some(k => k.endsWith('.jointly_accessible_records')));
+  assert.ok(byId[id].lean.some(k => k.endsWith('.ball_counterexample')));
+  assert.ok(!tasks.some(t => t.proofId === id));
+});
+
+test('the latest Status snapshot counts the same proofs, dependencies and inputs as the map', () => {
+  const current = status.history.at(-1);
+  assert.equal(current.files, status.modules.length);
+  assert.equal(current.theorems, ctx.window.MAP_THEOREMS.length);
+  assert.equal(current.checked, nodes.filter(n => n.k === 'pr').length);
+  assert.equal(current.todoAssumptions, nodes.filter(n => n.k === 'as').length);
+  assert.equal(current.arrows, Object.keys(links).length);
+  assert.equal(current.proofArrows, Object.values(links).filter(e => e.kind === 'proof').length);
+  assert.equal(current.missingArrows, 0);
+});

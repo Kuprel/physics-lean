@@ -3,7 +3,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const atlas = document.getElementById('atlas'), page = document.getElementById('catalogue');
   const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS, theorems = window.MAP_THEOREMS;
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
-  const proofSections = { critical: 'Critical Path', assumptions: 'Assumptions', other: 'Other Solved' };
+  const proofSections = {
+    ...(proofs.some(t => t.section === 'Critical Path') ? { critical: 'Critical Path' } : {}),
+    assumptions: 'Assumptions', solved: 'Solved'
+  };
   const sections = Object.values(proofSections);
   const ranks = new Map();
   for (const name of sections) {
@@ -117,6 +120,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
 
   const github = 'https://github.com/kuprel/physics-lean/blob/main/';
   function proofText(t) {
+    if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
       (t.intro ? `<p>${esc(t.intro)}</p>` : '') +
       `<ol class="proof-parts">${t.parts.map(part =>
@@ -130,7 +134,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     if (!t.id) {
       const goals = (t.goals || []).map(id =>
         `<a class="question-link" href="#research/${id}">→ ${esc(byId[id].t)}</a>`).join('');
-      const extra = t.other ? `<div class="extra-tasks"><strong>Other Solved</strong> · outside the critical path${proofText(t.other)}</div>` : '';
+      const extra = t.other ? `<div class="extra-tasks"><strong>Solved</strong> · outside the critical path${proofText(t.other)}</div>` : '';
       return `<article class="work-entry">${row}${proofText(t)}${goals ? `<div class="task-links">${goals}</div>` : ''}${extra}</article>`;
     }
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
@@ -150,15 +154,15 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const single = view === 'research' && questions.find(t => t.id === target);
     const topic = view === 'research' && Object.hasOwn(window.MAP_TOPICS, target) ? window.MAP_TOPICS[target] : null;
     const parent = topic || Object.hasOwn(byId, target) ? target : '';
-    const part = isProof && /^(critical|assumptions|other)(?:-(\d+))?$/.exec(target || '');
-    const sectionName = part ? proofSections[part[1]] : '';
+    const part = isProof && /^(critical|assumptions|solved|other)(?:-(\d+))?$/.exec(target || '');
+    const sectionName = part ? proofSections[part[1]] || proofSections.solved : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? '<a href="#proofs/critical">Critical Path</a> orders established results by prerequisite and links each to the open questions it helps address. <a href="#proofs/assumptions">Assumptions</a> ranks work on the inputs to existing proofs. <a href="#proofs/other">Other Solved</a> lists further results awaiting formalization. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : isProof ? '<a href="#proofs/assumptions">Assumptions</a> lists inputs to existing proofs. <a href="#proofs/solved">Solved</a> lists established results awaiting formalization in Lean. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
@@ -176,11 +180,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       const q = input.value.trim(), words = query(q);
       const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
       // In an individual section show just the work that belongs there.
-      const otherOnly = isProof && select.value === proofSections.other;
+      const otherOnly = isProof && select.value === proofSections.solved;
       const rows = items.map(t => {
         if (!isProof || !t.other || !select.value) return t;
         const { other, ...main } = t;
-        return otherOnly ? { ...other, parent: t.parent, line: t.line, section: proofSections.other, attached: true } : main;
+        return otherOnly ? { ...other, parent: t.parent, line: t.line, section: proofSections.solved, attached: true } : main;
       }).filter(t => {
         if (select?.value) {
           const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
@@ -213,14 +217,14 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.assumptions)
             html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
-          if (name === proofSections.other)
-            html += '<p class="explain">Most relevant first, with priority given to finite quantum systems and AdS/CFT. Ranks stay the same when you search.</p>';
+          if (name === proofSections.solved)
+            html += '<p class="explain">Prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
             `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
         }
         const attached = rows.filter(t => t.attached);
         if (attached.length) {
-          html += `<h3 class="todo-heading">Other Solved under shared IDs <span>${attached.length}</span></h3>` +
+          html += `<h3 class="todo-heading">Solved under shared IDs <span>${attached.length}</span></h3>` +
             '<p class="explain">These tasks share a map ID with a Critical Path entry. They are outside the critical path.</p>' +
             attached.map(t => taskCard(t)).join('');
         }

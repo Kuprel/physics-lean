@@ -3,10 +3,9 @@ import FromAxioms.ObservableControls
 /-!
 # Prescribed labels and reachable representatives
 
-A11 quantifies over pairs with equal labels. Refining the labels
-preserves A11 while leaving every other source unchanged. Reachable
-representatives, in contrast, follow from properties of the control
-presentation even when several controls realize the same operator.
+Only the weaker sectorwise rule is preserved by arbitrary refinements.
+A11 requires one label on the pure states. Reachable representatives
+depend separately on the topology of the control presentation.
 -/
 namespace FromAxioms.ControlAssumptions
 noncomputable section
@@ -19,14 +18,20 @@ variable {V G I J : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 def Single (S : Set V) (label : V → I) : Prop :=
   ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, label x = label y
 
-theorem refine_labels (label : V → I) (more : V → J) (h : A11 ρ S label) :
-    A11 ρ S (fun x => (label x, more x)) :=
+/-- The precise strengthening of the former rule. -/
+theorem common_iff (label : V → I) :
+    A11 ρ S label ↔ Single S label ∧ Sectorwise ρ S label :=
+  ⟨fun h => ⟨h.common,h.sectorwise⟩, fun ⟨one,move⟩ x hx y hy =>
+    ⟨one x hx y hy,move x hx y hy (one x hx y hy)⟩⟩
+
+theorem refine_labels (label : V → I) (more : V → J) (h : Sectorwise ρ S label) :
+    Sectorwise ρ S (fun x => (label x, more x)) :=
   fun x hx y hy e => h x hx y hy (congrArg Prod.fst e)
 
 /-- This holds for *any* device group, including a transitive one.
 No preparation, test, register operation or face has to be changed. -/
 theorem forced_iff :
-    (∀ label : V → V, A11 ρ S label → Single S label) ↔
+    (∀ label : V → V, Sectorwise ρ S label → Single S label) ↔
       (S.extremePoints ℝ).Subsingleton := by
   constructor
   · intro h x hx y hy
@@ -35,7 +40,7 @@ theorem forced_iff :
     exact congrArg label (h hx hy)
 
 theorem separated (h : ¬ (S.extremePoints ℝ).Subsingleton) :
-    A11 ρ S id ∧ ¬ Single S id :=
+    Sectorwise ρ S id ∧ ¬ Single S id :=
   ⟨fun _ _ _ _ e => ⟨_,Joined.refl _,e⟩,fun one => h fun _ hx _ hy => one _ hx _ hy⟩
 
 /-- A sufficient criterion independent of the control dynamics. -/

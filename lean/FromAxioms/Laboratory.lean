@@ -1,12 +1,14 @@
 import FromAxioms.JointProducts
-import FromAxioms.QuantumLinks
+import FromAxioms.ManyTables
+import FromAxioms.PairTables
+import FromAxioms.QubitFromModel
 
 /-!
 # Building the counted model from laboratory readings
 
-Use the actual tests of the measured bit in both the subspace conditions and exact bit tests. The
-product tables are obtained from the separate controls. An affine
-test at weight one is extended by linearity to weighted preparations.
+Uniqueness concerns the states on which an available test is certain.
+For joint probabilities, it suffices to preserve the inequalities of
+the available tests. These are separate inputs to the counted model.
 -/
 namespace FromAxioms.Laboratory
 open StateCount TestCones Postselection Apart PairTables BitCoords
@@ -44,11 +46,11 @@ variable {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G] [Group H]
   {ρ : G →* (V →L[ℝ] V)} {S : Set V} (C : WeightedChart (F 2) S)
 
-/-- exact bit tests, expressed on the same tests used to take the pair readings. -/
+/-- Exact bit tests, expressed on the same tests used to take the pair readings. -/
 def ExactBitTests : Prop :=
   ∀ e : V →ᵃ[ℝ] ℝ, (∀ a ∈ S, 0 ≤ e a ∧ e a ≤ 1) → homog C e ∈ (L.tests 2).tests
 
-/-- the subspace conditions at one remaining level. -/
+/-- The subspace conditions at one remaining level. -/
 def Single : Prop :=
   ∀ e : V →ᵃ[ℝ] ℝ, homog C e ∈ (L.tests 2).tests → (∃ a ∈ S, e a = 0) →
     {a ∈ S | e a = 1}.Subsingleton
@@ -60,18 +62,29 @@ theorem unique (h3 : Single L C) (h5 : ExactBitTests L C) : BitAxioms.SureYesIsU
   exact h3 e (h5 e hr) hz ⟨hx,h1⟩ ⟨hy,h2⟩
 
 omit [FiniteDimensional ℝ V] in
-theorem positive (h5 : ExactBitTests L C) :
+/-- Read the table in either order. Each local rule only has to preserve
+the inequalities of the actual tests on a fixed vector. -/
+theorem positive
+    (preserve : ∀ e : V →ᵃ[ℝ] ℝ, (∀ a ∈ S, 0 ≤ e a ∧ e a ≤ 1) →
+      ∀ x, (∀ f ∈ (L.tests 2).tests, 0 ≤ f x) → 0 ≤ homog C e x) :
     LocalOddsNonneg C (tables L 2 2 (by decide) (by decide)) := by
   intro z hz e f he hf
-  rw [pairOdds_apply,ProductLimits.read]
-  exact L.odds 2 2 (by decide) (by decide) z hz _ (h5 _ he) _ (h5 _ hf)
+  rw [pairOdds_apply, ProductLimits.read]
+  apply preserve f hf
+  intro b hb
+  rw [JointProducts.read_swap]
+  apply preserve e he
+  intro a ha
+  rw [← JointProducts.read_swap]
+  exact L.odds 2 2 (by decide) (by decide) z hz a ha b hb
 
 abbrev pair := tables L 2 2 (by decide) (by decide)
 
 /-- The model constructor has no product or conditional-cone hypothesis. -/
 def counted (h1 : FiniteShape S) (mix : Convex ℝ S)
     (cont : ∀ v, Continuous fun g => ρ g v) (stable : ∀ g, ρ g '' S ⊆ S)
-    (h4 : PurePaths ρ S) (h5 : ExactBitTests L C) (one : Single L C)
+    (paths : PurePaths ρ S) (yes : BitAxioms.SureYesIsUnique S)
+    (odds : LocalOddsNonneg C (pair L))
     (faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1)))
     (same : PairFaceIsBit C (pair L)) (action : PairAction C (pair L) H)
     (locality : LocalChanges C (pair L) h1.2 action ρ) : Model ρ S F H where
@@ -80,12 +93,12 @@ def counted (h1 : FiniteShape S) (mix : Convex ℝ S)
   convex := mix
   inside := h1.2
   stable := stable
-  paths := h4
-  unique := unique L C one h5
+  paths := paths
+  unique := yes
   tables := tables L
   faces := faces
   chart := C
-  positive := positive L C h5
+  positive := odds
   shared := same
   action := action
   local_changes := locality

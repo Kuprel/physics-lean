@@ -48,6 +48,11 @@
     ['QED and atoms', 4.5, 22, 2.35, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
     ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
     ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
+    ["Quantum channels", 1.0, 28, 2.75, ["quantum-channel-representations", "quantum-error-correction", "dyson-expansion", "lindblad-dynamics", "quantum-broadcasting", "adiabatic-evolution", "quantum-erasure-capacity", "schumacher-compression"]],
+    ["QED and scattering", 4.75, 28, 3.75, ["scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors", "qed-renormalization", "soft-infrared", "uehling-potential"]],
+    ["Gauge fields", 8.5, 28, 2.75, ["phase-charge", "maxwell-potentials", "yang-mills-equations", "ring-current", "flux-quantization", "gauge-vertices", "hall-conductance", "retarded-maxwell", "brst-identity", "wilson-lattice"]],
+    ["Field theory and matter", 12.25, 28, 3.75, ["helicity-parity-pair", "free-dirac-evolution", "fermi-gas-limits", "lattice-ground-state", "quantized-maxwell-field", "dirac-cauchy-flux", "wightman-reconstruction", "massless-scalar-limit", "vacuum-cyclicity", "lattice-vacuum-limit"]],
+    ["Geometry and gravity", 16.0, 28, 2.75, ["normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data", "adm-mass", "spherical-vacuum", "null-slab-entropy", "schwarzschild-orbits"]],
     ['Matter and charge', 1.8, 26, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
   function headings(P) {
@@ -57,7 +62,7 @@
       if (!groups.has(b.group)) groups.set(b.group, []);
       groups.get(b.group).push(b.id);
     }
-    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 28, 2.85, ids]);
+    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 33, 2.85, ids]);
     return [...sections, ...research].map(([name, col, r, room, ids]) => {
       const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
       return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };

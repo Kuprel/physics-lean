@@ -13,15 +13,25 @@ function proofPath(a, b) {
   }
   return null;
 }
-/* Premises come from the selected theorem's hypotheses. A reference
-   in a conclusion alone is insufficient. */
+// A theorem can construct a witness satisfying an input of a more general
+// theorem. This is a premise match, never a call in the latter's proof body.
+function providesPremise(a) {
+  if (!a.provides) return false;
+  const ref = a.suppliedBy || a.mainProof, proof = decls[ref];
+  return a.k === 'pr' && a.lean.includes(ref) && isThm(ref) &&
+    a.lean.includes(a.provides) && !isThm(a.provides) &&
+    proof.results?.includes(a.provides) && !proof.hyps.includes(a.provides);
+}
+
 function premiseCheck(a, b) {
-  if (!['ax', 'as'].includes(a.k) || b.k !== 'pr') return null;
+  if (b.k !== 'pr') return null;
+  const inputs = providesPremise(a) ? [a.provides] : ['ax', 'as'].includes(a.k) ? a.lean : null;
+  if (!inputs) return null;
   const { premisePath } = require('./axioms');
   for (const ref of (b.lean || []).filter(isThm)) {
-    const path = premisePath(decls, ref, a.lean || []);
+    const path = premisePath(decls, ref, inputs);
     if (path) return [ref, ...path];
   }
   return null;
 }
-module.exports = { isThm, proofPath, premiseCheck };
+module.exports = { isThm, proofPath, premiseCheck, providesPremise };

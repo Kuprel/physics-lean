@@ -40,16 +40,6 @@ theorem assemble (M : Model ρ S F H) (h3 : OmitOutcome.FullSubspaces O)
     omega
   exact OmitOutcome.from_larger O h3 hN hm (number N) (hb N hN)
 
-variable (T : Laboratory.Tomography F) (L : Labs T) (C : WeightedChart (F 2) S)
-  (h1 : FiniteShape S) (mix : Convex ℝ S)
-  (cont : ∀ v, Continuous fun g => ρ g v) (stable : ∀ g, ρ g '' S ⊆ S)
-  (h4 : PurePaths ρ S) (h5 : Laboratory.ExactBitTests L C) (one : Single L C)
-  (faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1)))
-  (same : PairFaceIsBit C (Laboratory.pair L)) (action : PairAction C (Laboratory.pair L) H)
-  (locality : LocalChanges C (Laboratory.pair L) h1.2 action ρ)
-
-local notation "M₀" => counted L C h1 mix cont stable h4 h5 one faces same action locality
-
 /-- Physical devices act on the weight-one preparations of these laboratories.
 The effects are fixed by the tests already used in tomography. -/
 structure Dynamics {F : ℕ → StateCount.System} {T : Laboratory.Tomography F} (L : Labs T) where

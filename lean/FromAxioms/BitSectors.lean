@@ -35,11 +35,11 @@ theorem pure_iff (h1 : A1 (BitGeometry.tables E)) (h7 : SourceNode.A7 E tests)
     rw [h.elim b c]
 
 /-- Even if the actual device group is transitive, assigning each
-pure probability vector its own label meets A11. No other experiment
+pure probability vector its own label meets the weaker sectorwise rule. No other experiment
 or control, including the operator range in A10, changes. -/
 theorem distinct [Nontrivial B] (h1 : A1 (BitGeometry.tables E))
     (h7 : SourceNode.A7 E tests) (h8 : SourceNode.A8 E tests) :
-    A11 ρ (range (coords E tests)) id ∧ ¬Single (range (coords E tests)) id := by
+    Sectorwise ρ (range (coords E tests)) id ∧ ¬Single (range (coords E tests)) id := by
   apply separated
   rw [pure_iff E tests h1 h7 h8]
   exact not_subsingleton _
@@ -66,10 +66,10 @@ discrete topology preserves all the operator data, yet rules out
 lifting whenever an A11 path actually moves a state. -/
 theorem disconnected [TotallyDisconnectedSpace G] {K : Set V} {label : V → I}
     (h11 : A11 ρ K label) {x y : V} (hx : x ∈ K.extremePoints ℝ)
-    (hy : y ∈ K.extremePoints ℝ) (eq : label x = label y) (ne : x ≠ y) :
+    (hy : y ∈ K.extremePoints ℝ) (ne : x ≠ y) :
     ¬Lifts ρ := by
   intro lifts
-  obtain ⟨u,hu,move⟩ := h11 x hx y hy eq
+  obtain ⟨u,hu,move⟩ := h11.reach x hx y hy
   obtain ⟨g,⟨p⟩,rep⟩ := lifts u hu
   have id : 1 = g := (isPreconnected_range p.continuous).subsingleton
     ⟨0,p.source⟩ ⟨1,p.target⟩

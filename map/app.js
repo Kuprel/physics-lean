@@ -505,7 +505,10 @@
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
-    const note = e.style === 'checked-input' ?
+    const note = e.evidence.suppliedBy ?
+      'The source theorem <code>' + esc(leanName(e.evidence.suppliedBy)) +
+      '</code> constructs a witness satisfying this premise. The receiving theorem takes the premise as an input.' :
+      e.style === 'checked-input' ?
       'Checked premise. The theorem takes this input as a hypothesis.' :
       kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
     const explanation = note ? note + '<code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code>' : linkNotes[kind];
@@ -1198,7 +1201,7 @@ ${find}
   }
   const index = NODES.map(n => ({
     tasks: catalogue.tasksFor(n.id).flatMap(t => t.other
-      ? [t, { ...t.other, section: 'Other Solved', parent: t.parent }] : [t])
+      ? [t, { ...t.other, section: 'Solved', parent: t.parent }] : [t])
       .map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
     n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
@@ -1518,7 +1521,10 @@ ${find}
   /* ---------- start ---------- */
   function fromHash(animate) {
     const hash = location.hash.slice(1);
-    const route = window.MapIds.resolve(hash, byId, window.MAP_TOPICS);
+    let route = window.MapIds.resolve(hash, byId, window.MAP_TOPICS);
+    // A completed task may still have a bookmarked filter with no rows.
+    const [view, result] = route.split('/');
+    if (view === 'proofs' && byId[result]?.k === 'pr' && !catalogue.proofCount(result)) route = result;
     if (route !== hash) history.replaceState(history.state, '', '#' + route);
     const [id, target] = route.split('/');
     const boxId = Object.hasOwn(byId, id);

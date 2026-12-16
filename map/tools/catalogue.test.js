@@ -1,7 +1,7 @@
 // Run with node --test map/tools/catalogue.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-const { todoCounts, readTasks, theoremIndex, checkBranches } = require('./catalogue');
+const { todoCounts, readTasks, theoremIndex, checkBranches, orderSolved } = require('./catalogue');
 
 test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
   const nodes = [
@@ -68,7 +68,7 @@ test('theorem search keeps nearest ties across statements, definitions and proof
   ]);
 });
 
-test('the overview and all four TODO sections agree with the checked-in data', () => {
+test('the overview and TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'formal', 'status-data'])
@@ -86,13 +86,13 @@ test('the overview and all four TODO sections agree with the checked-in data', (
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
-  assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
+  assert.equal(proofs.filter(t => t.section === 'Solved').length, status.history.at(-1).todoOtherSolved);
   const assumptions = proofs.filter(t => t.section === 'Assumptions');
   assert.equal(assumptions.length, status.history.at(-1).todoAssumptions);
   assert.deepEqual([...new Set(assumptions.map(t => t.parent))], [...status.assumptionIds]);
   assert.ok(tasks.every(t => (t.section === 'Assumptions') === t.parent.startsWith('given-')));
-  for (const t of proofs.filter(t => t.section === 'Critical Path'))
-    assert.ok(t.goals?.length && t.goals.every(id => visible.includes(id)));
+  for (const t of proofs)
+    assert.ok(!t.goals && !t.other && !t.parts, t.parent);
   assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
   assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
@@ -103,7 +103,7 @@ test('the overview and all four TODO sections agree with the checked-in data', (
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
     const spec = proofTargets[t.proofId];
-    assert.ok(['Critical Path', 'Other Solved'].includes(t.section));
+    assert.ok(['Critical Path', 'Solved'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
     assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
@@ -126,30 +126,55 @@ test('the overview and all four TODO sections agree with the checked-in data', (
   }
 });
 
-test('Critical Path respects the order of dependencies on the map', () => {
+test('Solved and Critical Path respect transitive prerequisites and preserve task order on regeneration', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_TASKS: tasks, MAP_NODES: nodes, MAP_LINKS: links } = ctx.window;
-  const { info } = require('../model').build({ nodes, links, layout: require('../layout') });
-  const critical = tasks.filter(t => t.section === 'Critical Path');
-  for (const [i, t] of critical.entries()) {
-    for (const later of critical.slice(i + 1))
-      assert.ok(!info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);
+  const model = require('../model').build({ nodes, links, layout: require('../layout') });
+  const text = fs.readFileSync(path.join(__dirname, '../../todo.txt'), 'utf8');
+  assert.equal(orderSolved(text, tasks, model), text);
+  for (const name of ['Critical Path', 'Solved']) {
+    const rows = tasks.filter(t => t.section === name);
+    for (const [i, t] of rows.entries()) for (const later of rows.slice(i + 1)) {
+      assert.ok(!model.info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);
+      if (t.proofId && t.parent === later.parent) assert.ok(later.proofId, t.proofId);
+    }
   }
+});
+
+test('Solved prioritizes distinct research links without moving a result before its inputs', () => {
+  const nodes = ['extra', 'result', 'base'].map(id => ({id, k: 'pr'}));
+  const qs = [
+    {id: 'q', k: 'op', target: 'visibility', t: 'Q', related: ['base', 'result']},
+    {id: 'r', k: 'op', target: 'manyCopyNonlocality', t: 'R', related: ['result']}
+  ];
+  const info = {
+    base: {ancestors: new Set(), descendants: new Set(['middle', 'result'])},
+    result: {ancestors: new Set(['base', 'middle']), descendants: new Set()},
+    extra: {ancestors: new Set(), descendants: new Set()}
+  };
+  const model = {info, byId: Object.fromEntries(qs.map(q => [q.id, q]))};
+  const text = ['ASSUMPTIONS', 'SOLVED', 'extra', '  Extra.', 'result', '  Result.',
+    'base', '  - First', '    claim.', '  - Second.', 'UNSOLVED', 'q', '  Q?', 'r', '  R?'].join('\n');
+  const parse = t => readTasks(t, [...nodes, ...qs]);
+  const rows = parse(orderSolved(text, parse(text), model));
+  assert.deepEqual(rows.map(t => t.parent), ['base', 'result', 'extra', 'q', 'r']);
+  assert.deepEqual(rows[0].statements, ['First claim.', 'Second.']);
+  assert.equal(todoCounts(text, nodes).critical, 0);
 });
 
 test('each proof section has one ordered list and retains task ranks in searches', () => {
   const fields = {};
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
   const tasks = ['a', 'b', 'a'].map((parent, i) =>
-    ({ section: 'Other Solved', parent, text: 'Task ' + i, line: i + 1 }));
+    ({ section: 'Solved', parent, text: 'Task ' + i, line: i + 1 }));
   tasks.unshift({ section: 'Critical Path', parent: 'a', text: 'Prerequisite', line: 20 });
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
   const byId = { a: { t: 'First' }, b: { t: 'Second' } };
-  ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'other');
+  ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'solved');
   const results = () => fields['.entries'].innerHTML;
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);

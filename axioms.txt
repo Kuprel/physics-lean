@@ -5,10 +5,20 @@ Each source is a Lean predicate. A theorem takes only the predicates it
 uses. The declaration names below are fully qualified. The Lean files
 define their types, including the shared experimental data.
 
-A1 to A18 use lean/FromAxioms/SourceNode.lean. A4, A5, A7, A8 and A9 use
-the experiment in StateFromTests.lean. Apply the pair rules in both
-laboratory orders. A7 and A8 refer to the same bit tests. A11 uses a fixed
-sector label. A15 to A18 share one embedding of the smaller system.
+A1 to A18 have general predicates in lean/FromAxioms/SourceNode.lean.
+FiniteLaboratories.lean, FiniteControls.lean, FiniteRecords.lean and
+FiniteSources.lean state their strengthened finite forms below.
+Each extra clause is a source assumption. Earlier proofs using only a
+general predicate keep that weaker scope.
+
+FromAxioms.FiniteData.finite_quantum_reconstruction in FiniteSources.lean
+uses these clauses for a family of finite real state spans with spanning
+positive cones, allowed states, linear binary tests and reversible changes.
+The data include total readings, linear joint tables and a finite bit
+test list. The result identifies the original operations for every
+positive size. It does not assert that a family satisfying the sources
+exists. A15 to A18 share one embedding for each complete distinguishing
+readout and choice of omitted outcome (FromAxioms.TestExtension.Subspaces).
 
 A19 to A26 use lean/FromAxioms/PhysicalSources.lean. A20 and A21 refer to
 the same controlled influences. A23 to A26 refer to one realizable neutral
@@ -20,12 +30,17 @@ conditional theorem does not establish those hypotheses.
 
 A1. Preparation mixtures
 FromAxioms.SourceNode.A1
-An unrecorded random choice between two preparations gives another allowed
-preparation.
+FromAxioms.SourceNode.A1.weighted
+An unrecorded random choice between two preparations gives another
+allowed preparation. The weight is strictly positive on nonzero positive
+preparations. The states are exactly those positive preparations of
+weight one. Every positive size has a state.
 
 A2. Sequential transformations
 FromAxioms.SourceNode.A2
-Two compatible allowed transformations can be run in sequence.
+FromAxioms.SourceNode.A2.inverse
+Two compatible allowed transformations can be run in sequence. Each
+reversible two-bit device has an available two-sided inverse.
 
 A3. Sequential tests
 FromAxioms.SourceNode.A3
@@ -34,22 +49,33 @@ available experiment.
 
 A4. Independent preparation
 FromAxioms.SourceNode.A4
-Every pair of allowed local states can occur together as the two marginals
-of a joint preparation.
+FromAxioms.SourceNode.A4.marginals
+Every pair of allowed local states can occur together as the two
+marginals of a joint preparation. Read both marginals from one joint
+table using the certain test on the other port.
 
 A5. Conditional preparation
 FromAxioms.SourceNode.A5
-Keeping a recorded outcome of positive probability leaves valid conditional
-statistics for the other system.
+FromAxioms.SourceNode.A5.ports
+Keeping a recorded outcome of positive probability leaves valid
+conditional statistics for the other system. This holds at either port
+of the same weighted table for every available local test.
 
 A6. Joint readout
 FromAxioms.SourceNode.A6
-Any subset of the recorded joint outcomes can count as a binary yes.
+FromAxioms.SourceNode.A6.frequencies
+FromAxioms.SourceNode.A6.complete
+The certain event and complements are available. Joint frequencies are
+nonnegative and the joint total equals the preparation weight. For a
+system joined to a bit, any grouping of the recorded binary outcomes is
+available. Any subset of a complete distinguishing readout can also be
+grouped.
 
 A7. Finite bit tests
 FromAxioms.SourceNode.A7
+FromAxioms.SourceNode.A7.distinct
 A fixed finite set of binary tests distinguishes all states of an
-elementary bit.
+elementary bit. The bit has at least two distinct preparations.
 
 A8. State closure
 FromAxioms.SourceNode.A8
@@ -58,31 +84,48 @@ also an allowed state.
 
 A9. Local tomography
 FromAxioms.SourceNode.A9
+FromAxioms.SourceNode.A9.weighted
 The local marginals and joint local-test probabilities determine the
-composite state.
+composite state. The tests separate local positive preparations and each
+joint table determines the positive preparation at any weight.
 
 A10. Closed reversible controls
 FromAxioms.SourceNode.A10
-An operator-norm limit of available reversible controls is available.
+FromAxioms.SourceNode.A10.centered
+FromAxioms.SourceNode.A10.actual
+An operator-norm limit of available reversible controls is available. In
+the affine span of the measured bit probabilities there is a choice of
+origin about which all reversible bit devices act linearly. The closed
+action represents exactly the available changes.
 
 A11. Continuous reversibility
 FromAxioms.SourceNode.A11
-Any two pure states in the same prescribed sector are connected by a
-continuous path of allowed reversible controls from the identity.
+All pure states of a system share one prescribed sector. For any two
+pure states, a continuous path of allowed reversible controls starts at
+the identity and ends at a control that takes the first state to the
+second. Apply this rule to the actual bit action in measured coordinates
+and to the actual pair action in every compatible bit chart.
 
 A12. Bit measurement completeness
 FromAxioms.SourceNode.A12
 Every affine binary probability rule on the bit can be approximated
-uniformly by available tests, to arbitrary accuracy.
+uniformly by available tests, to arbitrary accuracy. If two bit
+preparations can be distinguished with arbitrarily small error on
+both, some available binary test distinguishes them perfectly.
 
 A13. Idle extension
 FromAxioms.SourceNode.A13
-A reversible register operation can act with one extra bit left unchanged.
+FromAxioms.SourceNode.A13.sites
+A reversible register operation can act with one extra bit left
+unchanged. This includes a single bit. Either bit of a pair can be the
+idle one.
 
 A14. Pair access
 FromAxioms.SourceNode.A14
 One designated bit can use each available pair device with any other bit
-while preserving the remaining product inputs.
+while preserving the remaining product inputs. Require this for each
+compatible choice of local axes and pair orientation that represents the
+measured pair states. The proof must construct such coordinates.
 
 A15. Omitted-outcome face
 FromAxioms.SourceNode.A15
@@ -101,8 +144,11 @@ change that agrees on the embedded states.
 
 A18. Transformation restriction
 FromAxioms.SourceNode.A18
-Every larger-system change mapping the face onto itself induces an allowed
-smaller-system change.
+FromAxioms.SourceNode.A18.nested
+Every larger-system change mapping the face onto itself induces an
+allowed smaller-system change. The rule also holds for a face reached by
+two successive embeddings satisfying A15 and A17. The device may move
+the intermediate face if it preserves the final one.
 
 A19. Local relativity
 FromAxioms.SourceNode.A19

@@ -270,17 +270,21 @@ test('all green map results have checked foundations and agree with Status', () 
     }
   }
   const registers = m.info['shared-qubit-registers'];
-  assert.equal(registers.strict, false);
-  assert.ok(registers.ancestors.has('given-register-calibration'));
-  assert.deepEqual(new Set(registers.leanAxioms),
-    new Set(['a6-joint-readout', 'a13-idle-extension', 'a14-pair-access']));
+  assert.ok(registers.strict);
+  assert.ok(registers.ancestors.has('register-calibration'));
+  for (const id of ['a6-joint-readout', 'a13-idle-extension', 'a14-pair-access'])
+    assert.ok(registers.leanAxioms.includes(id), id);
   const quantum = m.info['finite-quantum-reconstruction'];
-  assert.equal(quantum.strict, false);
-  for (const id of ['given-control-lifting', 'given-single-sector', 'given-test-limit-closure',
-    'given-weight-calibration', 'rotation-weight-planes']) assert.ok(quantum.ancestors.has(id), id);
+  assert.ok(quantum.strict);
+  assert.equal(m.byId['finite-quantum-reconstruction'].mainProof,
+    'FiniteSources:FromAxioms.FiniteData.finite_quantum_reconstruction');
+  assert.deepEqual(new Set(quantum.leanAxioms), new Set(m.axioms.slice(0, 18).map(n => n.id)));
+  assert.ok(quantum.ancestors.has('rotation-weight-planes'));
+  for (const id of quantum.ancestors) assert.notEqual(m.byId[id].k, 'as', id);
   for (const id of ['rotation-weight-planes', 'transitive-sphere-actions', 'pole-stabilizers']) {
     assert.equal(m.info[id].strict, false, id);
-    assert.ok(m.info[id].ancestors.has('given-pure-state-reachability'), id);
+    assert.ok(m.info[id].ancestors.has('pure-state-reachability'), id);
+    assert.ok(m.info[id].ancestors.has('a11-continuous-reversibility'), id);
   }
   const separation = m.info['state-separation'];
   assert.ok(separation.strict);
@@ -293,7 +297,7 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.ok(m.edges.some(e => e.dotted && e.breaks.length > 0));
   for (const e of m.edges) for (const id of e.breaks)
     assert.ok(m.up[e.from].some(prev => prev.from === id && prev.path), e.key);
-  for (const i of [11, 12, 13, 14, 15, 16, 17, 18]) {
+  for (let i = 1; i <= 18; i++) {
     const source = m.axioms.find(n => n.id.startsWith('a' + i + '-'));
     assert.ok(quantum.leanAxioms.includes(source.id), source.id);
     assert.equal(quantum.axiomPaths[source.id][0], m.byId['finite-quantum-reconstruction'].mainProof);

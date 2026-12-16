@@ -8,8 +8,8 @@ A15 fixes the zero face of the specified omitted outcome. This gives
 a unique sure-yes state for its complement if the embedded system has
 one state. A square with a distinguished corner illustrates why that
 conclusion does not extend to arbitrary tests just by using the same
-embedding. The sector labels in the example are fixed before applying
-A11. No register representation is specified by this example.
+embedding. This example satisfies the former sectorwise rule.
+It makes no claim about A11 or a register representation.
 -/
 namespace FromAxioms.BitFaces
 noncomputable section
@@ -136,10 +136,10 @@ theorem experiment : SourceNode.A4 observe ∧ SourceNode.A5 observe ∧
 def controls : Unit →* (W →L[ℝ] W) := 1
 
 theorem sources : A1 bit ∧ A2 (bit.changes : Set (Module.End ℝ W)) ∧ A3 bit ∧
-    A10 controls ∧ A11 controls bit.states id ∧ A12 bit ∧ BitTestLimits.ClosedTests bit := by
-  have h12 : A12 bit := fun e he _ h => ⟨e,he,fun _ _ => by simpa⟩
+    A10 controls ∧ Sectorwise controls bit.states id ∧ A12 bit ∧ BitTestLimits.ClosedTests bit := by
+  have h12 : A12 bit := BitTestLimits.a12_of_complete bit (fun _ h => h)
   refine ⟨(convex_singleton (1:ℝ)).prod (convex_Icc _ _),?_,?_,?_,?_,h12,
-    (BitTestLimits.exact_iff bit h12).mpr (fun _ h => h)⟩
+    (BitTestLimits.exact_iff bit h12.approx).mpr (fun _ h => h)⟩
   · exact fun _ hf _ hg => bit.changes.mul_mem hf hg
   · intro g hg f hf
     have eq : g = 1 := Submonoid.mem_bot.mp hg

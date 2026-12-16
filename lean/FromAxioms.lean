@@ -43,7 +43,45 @@ import FromAxioms.RegisterCalibration
 import FromAxioms.LaboratoryCalibration
 import FromAxioms.MeasurementMixtures
 import FromAxioms.TestExtension
+import FromAxioms.ReconstructionInputs
+import FromAxioms.OneLevel
+import FromAxioms.BinarySubspaces
+import FromAxioms.SectorReadings
+import FromAxioms.SectorContinuity
+import FromAxioms.ControlReadings
+import FromAxioms.ObservableReconstruction
+import FromAxioms.ProbabilityChart
+import FromAxioms.JointReadings
+import FromAxioms.RegisterReadout
+import FromAxioms.RegisterProbes
+import FromAxioms.EffectReadings
+import FromAxioms.BinaryDiscrimination
+import FromAxioms.CompleteReadouts
+import FromAxioms.SharpReadout
+import FromAxioms.PairReadout
+import FromAxioms.CalibratedPair
+import FromAxioms.FaceMotion
+import FromAxioms.ReadoutReconstruction
+import FromAxioms.CountableSectors
+import FromAxioms.MeasuredBit
+import FromAxioms.PairRecords
+import FromAxioms.MeasuredRegisters
+import FromAxioms.LaboratoryPairs
+import FromAxioms.JointOutcomes
+import FromAxioms.PairOperators
+import FromAxioms.PairOmissions
 import FromAxioms.SourceReconstruction
+import FromAxioms.FiniteLaboratories
+import FromAxioms.FiniteControls
+import FromAxioms.FiniteRecords
+import FromAxioms.FiniteSources
+import FromAxioms.MeasuredCircuits
+import FromAxioms.IdentityControls
+import FromAxioms.ReconstructionObstruction
+import FromAxioms.MatrixControlPaths
+import FromAxioms.UnsharpLaboratory
+import FromAxioms.UnsharpReadout
+import FromAxioms.UnsharpObstruction
 import FromAxioms.PreparationRules
 import FromAxioms.Symmetries
 import FromAxioms.Reversible
@@ -1179,19 +1217,38 @@ Each file follows one step of the page.
 | 1–5 | `StateFromTests` | State representation with a reference bit |
 | 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
 | 1–5 | `BitGeometry`, `PureReachability` | A1 and A7–A8 give finite geometry for a preparable bit, with pure states and A11 paths preserved in faithful coordinates |
-| 1–5 | `AffineControlCharts`, `WeightedReachability`, `PhysicalReachability` | given-pure-state-reachability within each A11 sector. Faithful reduced charts identify pure preparations and continuous paths of realized controls on the physical state span |
-| 1–5 | `ObservableControls` | the realized operator group supplies sectorwise paths. The all-pairs conclusions in AffineBit and BitCoords use the separate single-sector condition |
+| 1–5 | `AffineControlCharts`, `WeightedReachability`, `PhysicalReachability` | Faithful reduced charts preserve the common pure sector and continuous paths of realized controls on the physical state span |
+| 1–5 | `ObservableControls` | A11 gives all pure-state paths on the realized operator group |
 | 1–5 | `WeightedTables` | weighted cones, normalized readouts, conditioning and a bilinear pairing on operational tests from A1, A4–A6 and A9 |
-| 1–5 | `BitTestLimits`, `BitFaces` | A12 and uniform closure give exact calibrated tests. The omitted face and a square example delimit the uniqueness consequence of A15 |
-| 1–5 | `ControlAssumptions` | A11 respects label refinement. Compact locally path-connected device groups admit reachable representatives |
+| 1–5 | `BitTestLimits`, `BitFaces` | A12 gives exact discrimination on pairs. Full test closure is stronger. The omitted face and a square example delimit the uniqueness consequence of A15 |
+| 1–5 | `ControlAssumptions` | A11 combines a common pure sector and reachability within sectors. Compact locally path-connected device groups admit reachable representatives |
 | 1–5 | `OrderedLaboratories` | Weighted tables and readouts in both orders, exact calibrated measurements and the scope of one-level omissions |
 | 1–5 | `BitSectors`, `RotatedReadout` | Pure points in the finite test chart and one-level faces from a compact family of rotated readouts |
 | 1–5 | `OperationalFaces`, `WeightedOmission` | Extend A15 to a weighted face, compute its dimension and realize the selected disagreement face |
-| 1–5 | `LocalTableActions`, `PairExtensions`, `SectorPaths` | Local actions on tables, nested face controls and pair paths with explicit sector and idle-bit conditions |
+| 1–5 | `LocalTableActions`, `PairExtensions`, `SectorPaths` | Local actions from idle extensions, nested face controls and pair paths from A11 on the realized pair group |
 | 1–5 | `RegisterCalibration`, `LaboratoryCalibration` | Register calibration on product inputs, test limits, units and realization of generated controls |
 | 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
 | 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
-| 1–5 | `SourceReconstruction` | Finite reconstruction using the operational sources and named calibration conditions |
+| 1–5 | `ReconstructionInputs`, `SourceReconstruction` | Reconstruction for a measured laboratory |
+| 1–5 | `FiniteLaboratories`, `FiniteControls`, `FiniteRecords` | Actual devices, pair actions and calibrated register records from the finite source clauses |
+| 1–5 | `FiniteSources` | Finite quantum reconstruction on the original family from the strengthened A1–A18 |
+| 1–5 | `OneLevel`, `BinarySubspaces` | One-level uniqueness and the probability-one face of each sharp bit test |
+| 1–5 | `SectorReadings`, `SectorContinuity` | Discrete labels, local probability gaps and connected pure states |
+| 1–5 | `ControlReadings`, `ObservableReconstruction` | Paths of measured controls, lifting criteria and reconstruction on the operator image |
+| 1–5 | `ProbabilityChart`, `JointReadings` | Weighted coordinates from finite bit tests and the joint table from recorded outcomes |
+| 1–5 | `RegisterReadout`, `RegisterProbes` | Calibration of register probabilities and weights on finite sets of product inputs |
+| 1–5 | `EffectReadings`, `BinaryDiscrimination` | Compact families of test readings and exact discrimination of two preparations |
+| 1–5 | `CompleteReadouts`, `SharpReadout` | Sharp binary readouts and observable omitted outcomes at every positive size |
+| 1–5 | `PairReadout`, `CalibratedPair`, `FaceMotion` | The agreement face from two omissions, its weight and the action of controls |
+| 1–5 | `ReadoutReconstruction` | Conditional reconstruction of all finite systems and exact test mixtures from calibrated readouts |
+| 1–5 | `CountableSectors` | Transitivity on a connected pure boundary from A10, the weaker sectorwise rule and countably many labels |
+| 1–5 | `MeasuredBit`, `PairRecords`, `MeasuredRegisters` | One measured bit chart and finite comparisons on actual pair and register states |
+| 1–5 | `LaboratoryPairs`, `JointOutcomes` | Ordered joint preparations, conditioning, tomography and complete readouts |
+| 1–5 | `PairOperators`, `PairOmissions` | Observable pair paths and nested faces for the controlled changes |
+| 1–5 | `MeasuredCircuits` | Finite unitary circuits and their subsequent tests on the same laboratory |
+| 1–5 | `IdentityControls`, `ReconstructionObstruction` | A11 excludes the identity-only family allowed by the former sectorwise rule |
+| 1–5 | `MatrixControlPaths` | A10 and A11 for the full unitary control image on density matrices |
+| 1–5 | `UnsharpLaboratory`, `UnsharpReadout`, `UnsharpObstruction` | A noisy matrix laboratory meets the former approximation rule and violates the new discrimination clause of A12 |
 | 4, 5 | `Reconstruction` | quantum theory from the operational sources and explicit model hypotheses |
 | 4, 5 | `DeviceExample` | independent operations on the original tables of the complex matrix family |
 | 4, 5 | `PerfectReadout` | the subspace conditions for every complete measurement of the matrix family |

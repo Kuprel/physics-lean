@@ -5,7 +5,7 @@ The [physics list](../todo.txt) tracks outstanding physical results. The [audit 
 its claims and describes the physical hypotheses in ordinary language.
 
 [UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in todo.txt order.
-It also retains the statements of questions moved to Other Solved.
+It also retains the statements of questions moved to Solved.
 They are propositions to investigate. Where a model is an input, constructing it
 from the conditions in todo.txt is part of the problem. The file is separate from
 the proved library. Check it from this directory with `lake build FromAxioms`
@@ -56,12 +56,26 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   [SourceNode](FromAxioms/SourceNode.lean) defines the operational sources,
   and [PhysicalSources](FromAxioms/PhysicalSources.lean) defines the other eight.
   These are predicates. Their scope is the experiment supplied to a theorem.
-* [SourceReconstruction](FromAxioms/SourceReconstruction.lean) proves
-  `Reconstruction.quantum_theory` with explicit hypotheses for the sector,
-  control paths, test closure, calibration and laboratory model. The lower
-  reconstruction lemmas also apply to models that supply exact data.
-  [MeasurementMixtures](FromAxioms/MeasurementMixtures.lean) and
-  [TestExtension](FromAxioms/TestExtension.lean) derive the two test operations.
+* [FiniteSources](FromAxioms/FiniteSources.lean#L72) proves
+  `FiniteData.finite_quantum_reconstruction` under the strengthened A1–A18.
+  The bit has weighted dimension four. For every positive size the
+  **original** states, tests and reversible changes have a quantum
+  representation. The proof constructs the [laboratories](FromAxioms/FiniteLaboratories.lean#L139),
+  [pair controls](FromAxioms/FiniteControls.lean#L103) and
+  [register readouts](FromAxioms/FiniteRecords.lean#L128) for the
+  [measured theorem](FromAxioms/SourceReconstruction.lean#L284).
+  `reconstructed_readings` also gives exact tests and mixtures at every
+  positive level. No lift from observable controls to device names is needed.
+  A11 now supplies one pure sector and paths for every pure pair. The
+  [identity-only example](FromAxioms/IdentityControls.lean#L138) fails A11.
+  [A12](FromAxioms/SourceNode.lean#L58) retains uniform approximation and
+  requires perfect discrimination of any pair distinguishable with
+  arbitrarily small error. This excludes the
+  [noisy laboratory](FromAxioms/UnsharpObstruction.lean#L143). The
+  [ordinary matrix bit](FromAxioms/MatrixControlPaths.lean#L71) satisfies
+  A10–A12 together. [Full test closure](FromAxioms/BitTestLimits.lean#L193)
+  still requires more than A12 alone. See the
+  [derivation ledger](ASSUMPTION_DERIVATIONS.md) for the scope of each result.
 * Each map assumption has an entry in [todo.txt](../todo.txt). Status uses
   one column per distinct input, even if several tasks share it.
   [PhysicalConsequences](FromAxioms/PhysicalConsequences.lean) distinguishes
@@ -87,26 +101,24 @@ a mapped assumption missing from the result's ancestry. Inspect the Lean
 type and any bundled model fields when deciding whether a newly introduced
 physical input needs a separate box.
 
-[todo.txt](../todo.txt) has four sections.
+[todo.txt](../todo.txt) lists four sections.
 
-* **Critical Path** selects established results from Other Solved in
-  prerequisite order. End each task with an indented `→` followed by
-  comma-separated IDs from Unsolved. These links identify research
-  goals and carry no claim that solving the task resolves them.
-* **Assumptions** groups work under each `given-` ID. Rank inputs by the
-  number of distinct Critical Path results they affect, including alternate
-  routes. Break ties by the number of results requiring them on every
-  route across the map, then by reach on other routes. Keep prerequisites
-  first within each group.
-* **Other Solved** ranks established results by their expected usefulness
-  for the open questions. Prioritize direct connections, especially finite
-  quantum systems and AdS/CFT. For close calls, favor tasks with more of the
-  proof already in Lean.
+* **Critical Path** groups the priorities for the Yang–Mills mass gap and
+  black hole evaporation. Put prerequisites before their dependents within
+  this section. The status generator preserves this order.
+* **Assumptions** lists the extra inputs of existing proofs, ordered by how
+  many mapped results require each input.
+* **Solved** lists established results awaiting formalization. Every
+  prerequisite precedes its dependents, including through intermediate
+  results outside this section. Among eligible topics, rank by the number
+  of distinct open questions linked to the topic or a downstream result.
+  Break ties by direct links, then by the number of downstream Solved
+  topics. Preserve the existing order for equal scores.
 * **Unsolved** lists research questions. Each question has its own map box.
 
-Keep these four section headings, with no subject headings. Put the
+Keep these section headings, with no subject headings. Put the
 MapID on its own line and indent the description by two spaces. Proof tasks
-may share a MapID. When moving a question into Other Solved, preserve its ID
+may share a MapID. When moving a question into Solved, preserve its ID
 and register its related result, Lean target and bookmarks in `proofTargets`
 in [ids.js](../map/ids.js).
 For each research question use its permanent ID in todo.txt and define the same

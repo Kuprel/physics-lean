@@ -7,8 +7,7 @@ import FromAxioms.AffineBit
 
 Use the image of the devices in the affine symmetry group. A path
 in this group records exactly the observable control at each time.
-A11 is sectorwise. The versions in AffineBit and BitCoords quantify
-over *all* pure pairs and therefore require a common sector.
+A11 connects all pure pairs in this same group.
 -/
 namespace FromAxioms.ObservableControls
 noncomputable section
@@ -78,20 +77,18 @@ def identification : range ρ ≃ₜ realized ρ stable where
   continuous_invFun := (continuous_action ρ stable).subtype_mk _
 
 theorem sector_paths (label : V → I) (a11 : A11 ρ S label)
-    {x y : V} (hx : x ∈ S.extremePoints ℝ) (hy : y ∈ S.extremePoints ℝ)
-    (eq : label x = label y) :
+    {x y : V} (hx : x ∈ S.extremePoints ℝ) (hy : y ∈ S.extremePoints ℝ) :
     ∃ u : realized ρ stable, Joined 1 u ∧ action ρ stable u x = y := by
-  obtain ⟨v,hv,h⟩ := a11 x hx y hy eq
+  obtain ⟨v,hv,h⟩ := a11.reach x hx y hy
   refine ⟨embed ρ stable v,?_,by rw [apply_embed,h]⟩
   rw [← embed_one ρ stable]
   exact hv.map (identification ρ stable).continuous
 
-theorem reconstruction (label : V → I) (a11 : A11 ρ S label)
-    (single : ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, label x = label y) :
+theorem reconstruction (label : V → I) (a11 : A11 ρ S label) :
     AffineBit.SmoothlyTransitive S ∧ BitCoords.PurePaths (action ρ stable) S := by
   have h : BitCoords.PurePaths (action ρ stable) S :=
-    fun x hx y hy => sector_paths ρ stable label a11 hx hy (single x hx y hy)
-  exact ⟨transitive ρ stable label a11 single,h⟩
+    fun x hx y hy => sector_paths ρ stable label a11 hx hy
+  exact ⟨transitive ρ stable label a11,h⟩
 
 
 theorem compact (geometry : FiniteShape S) (a10 : A10 ρ) :
@@ -134,11 +131,10 @@ def devices (cont : ∀ x, Continuous fun g => ρ g x) (faith : Function.Injecti
     exact continuous_subtype_val
 
 theorem original_group (cont : ∀ x, Continuous fun g => ρ g x) (faith : Function.Injective ρ)
-    (label : V → I) (a11 : A11 ρ S label)
-    (single : ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, label x = label y) :
+    (label : V → I) (a11 : A11 ρ S label) :
     BitCoords.PurePaths ρ S := by
   intro x hx y hy
-  obtain ⟨u,hu,h⟩ := a11 x hx y hy (single _ hx _ hy)
+  obtain ⟨u,hu,h⟩ := a11.reach x hx y hy
   let e := devices ρ cont faith
   have atOne : e 1 = ⟨1,1,map_one ρ⟩ := Subtype.ext (map_one ρ)
   have start := hu.map e.symm.continuous
@@ -148,13 +144,12 @@ theorem original_group (cont : ∀ x, Continuous fun g => ρ g x) (faith : Funct
 
 end Faithful
 
-/-- The single-sector clause cannot simply be dropped from the
-all-pairs conclusion. This interval has distinct pure endpoints and
-a closed control image satisfying A11 with the prescribed labels. -/
+/-- The weaker sectorwise rule permits disconnected pure endpoints
+even with a closed control image. -/
 theorem sector_distinction :
     let σ : Unit →* (ℝ →L[ℝ] ℝ) := 1
     let K := Icc (0:ℝ) 1
-    A10 σ ∧ A11 σ K id ∧ ¬ BitCoords.PurePaths σ K := by
+    A10 σ ∧ Sectorwise σ K id ∧ ¬ BitCoords.PurePaths σ K := by
   refine ⟨(finite_range _).isClosed,fun _ _ _ _ he => ⟨_,Joined.refl _,he⟩,?_⟩
   intro h
   have eq := Set.extremePoints_Icc (show (0:ℝ) ≤ 1 by norm_num)

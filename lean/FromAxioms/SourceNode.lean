@@ -40,12 +40,40 @@ Use the readout calibrated by the register's local outcomes. -/
 def A6 {ι : Type*} [Fintype ι] (C : V →ₗ[ℝ] Matrix ι ι ℂ) : Prop :=
   Readout.Record O C
 
-/-- A12. Apply to the elementary bit. Normalized states have weight one.
-A single test must approximate the whole rule for the chosen tolerance.
-No closedness of the available tests is assumed. -/
-def A12 : Prop :=
+/-- The former A12. One test approximates the entire probability rule
+on normalized preparations at each chosen accuracy. -/
+def Approximation : Prop :=
   ∀ e : Module.Dual ℝ V, MapsTo e O.states (Icc 0 1) →
     ∀ ε : ℝ, 0 < ε → ∃ f ∈ O.effects, ∀ x ∈ O.states, |f x - e x| < ε
+
+/-- A single available test must realize both endpoints for a fixed
+pair that admits arbitrarily accurate discrimination. -/
+def Attainment : Prop :=
+  ∀ x ∈ O.states, ∀ y ∈ O.states,
+    (∀ ε : ℝ, 0 < ε → ∃ f ∈ O.effects, f x < ε ∧ 1 - ε < f y) →
+      ∃ g ∈ O.effects, g x = 0 ∧ g y = 1
+
+/-- A12. Bit measurement completeness. Exactness concerns only the
+two specified preparations. Other probabilities need not be attained. -/
+def A12 : Prop := Approximation O ∧ Attainment O
+
+variable {O}
+
+theorem A12.approx (h : A12 O) : Approximation O := h.1
+
+theorem A12.attain (h : A12 O) : Attainment O := h.2
+
+/-- A valid rule reaching both endpoints gives an actual discriminator
+on the same pair, without assuming closure of all available tests. -/
+theorem A12.distinguish (h : A12 O) {e : Module.Dual ℝ V}
+    (valid : MapsTo e O.states (Icc 0 1)) {x y : V}
+    (hx : x ∈ O.states) (hy : y ∈ O.states) (ex : e x = 0) (ey : e y = 1) :
+    ∃ g ∈ O.effects, g x = 0 ∧ g y = 1 := by
+  apply h.attain x hx y hy
+  intro ε hε
+  obtain ⟨f,hf,close⟩ := h.approx e valid ε hε
+  exact ⟨f,hf,by linarith [(abs_lt.mp (close x hx)).2],
+    by linarith [(abs_lt.mp (close y hy)).1]⟩
 
 end Apparatus
 
@@ -87,11 +115,32 @@ variable {V G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-- A10. Closure in the operator norm in centered coordinates. -/
 def A10 : Prop := IsClosed (range ρ)
 
-/-- A11. Use the operator norm topology of the actual control image.
-Sector labels are fixed independently of this reachability assertion. -/
-def A11 {I : Type*} (S : Set V) (sector : V → I) : Prop :=
+/-- The earlier, weaker condition. It requires motion only within
+individual sectors and is retained for comparison examples. -/
+def Sectorwise {I : Type*} (S : Set V) (sector : V → I) : Prop :=
   ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, sector x = sector y →
     ∃ g : range ρ, Joined (⟨1,⟨1,map_one ρ⟩⟩ : range ρ) g ∧ g.val x = y
+
+/-- A11. All pure states of the system have the same prescribed label.
+Every pair is connected from the identity in the operator norm topology
+of the actual control image. There is no restriction on mixed labels. -/
+def A11 {I : Type*} (S : Set V) (sector : V → I) : Prop :=
+  ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, sector x = sector y ∧
+    ∃ g : range ρ, Joined (⟨1,⟨1,map_one ρ⟩⟩ : range ρ) g ∧ g.val x = y
+
+variable {ρ} {I : Type*} {S : Set V} {sector : V → I}
+
+theorem A11.common (h : A11 ρ S sector) :
+    ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, sector x = sector y :=
+  fun x hx y hy => (h x hx y hy).1
+
+theorem A11.reach (h : A11 ρ S sector) :
+    ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ,
+      ∃ g : range ρ, Joined (⟨1,⟨1,map_one ρ⟩⟩ : range ρ) g ∧ g.val x = y :=
+  fun x hx y hy => (h x hx y hy).2
+
+theorem A11.sectorwise (h : A11 ρ S sector) : Sectorwise ρ S sector :=
+  fun x hx y hy _ => h.reach x hx y hy
 
 end Controls
 

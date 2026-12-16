@@ -6,10 +6,19 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
 
-## Assumptions (15)
+## Assumptions (24)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-single-sector` | [`pure-state-reachability`](https://kuprel.github.io/physics-lean/#pure-state-reachability) |
+| `given-laboratory-dynamics` | [`observed-laboratories`](https://kuprel.github.io/physics-lean/#observed-laboratories) |
+| `given-single-level-face` | [`single-level-face`](https://kuprel.github.io/physics-lean/#single-level-face) |
+| `given-proper-level-faces` | [`proper-level-faces`](https://kuprel.github.io/physics-lean/#proper-level-faces) |
+| `given-pair-face-calibration` | [`pair-face-calibration`](https://kuprel.github.io/physics-lean/#pair-face-calibration) |
+| `given-local-pair-actions` | [`local-pair-actions`](https://kuprel.github.io/physics-lean/#local-pair-actions) |
+| `given-pair-control-extension` | [`pair-control-extension`](https://kuprel.github.io/physics-lean/#pair-control-extension) |
+| `given-pair-paths` | [`pair-paths`](https://kuprel.github.io/physics-lean/#pair-paths) |
+| `given-register-calibration` | [`register-calibration`](https://kuprel.github.io/physics-lean/#register-calibration) |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
 | `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The independent inputs are `given-fermion-family`, `given-free-light-mode` and `given-charged-species`. |
 | `given-cast` | [`given-fermion-family`](https://kuprel.github.io/physics-lean/#given-fermion-family) |
@@ -58,10 +67,14 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `A25` | [`a25-inverse-power-lower-bound`](https://kuprel.github.io/physics-lean/#a25-inverse-power-lower-bound) |
 | `A26` | [`a26-no-arbitrarily-strong-shielding`](https://kuprel.github.io/physics-lean/#a26-no-arbitrarily-strong-shielding) |
 
-## Lean results (136)
+## Lean results (140)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-weighted-laboratories` | [`weighted-laboratories`](https://kuprel.github.io/physics-lean/#weighted-laboratories) |
+| `given-exact-bit-tests` | [`exact-bit-tests`](https://kuprel.github.io/physics-lean/#exact-bit-tests) |
+| `given-finite-state-geometry` | [`finite-state-geometry`](https://kuprel.github.io/physics-lean/#finite-state-geometry) |
+| `given-pure-state-reachability` | [`pure-state-reachability`](https://kuprel.github.io/physics-lean/#pure-state-reachability) |
 | `given-crossing` | [`light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#light-sheet-record-crossing) |
 | `given-light-sheet-record-crossing` | [`light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#light-sheet-record-crossing) |
 | `given-rays` | [`light-sheet-regularity`](https://kuprel.github.io/physics-lean/#light-sheet-regularity) |

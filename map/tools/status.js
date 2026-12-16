@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Orders the Assumptions section of todo.txt by required result count.
+/* Orders Assumptions by use and Solved by relevance subject to prerequisites.
    Writes map/status-data.js for the status page and the map's color modes.
    Run from the repository after python3 map/tools/leanindex.py and node map/tools/check.js:
      node map/tools/status.js
    It reads the git history of main, the map data and the Lean proof index (decls.json). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { canonical } = require('../ids');
-const { readTasks, theoremIndex, todoCounts, orderAssumptions } = require('./catalogue');
+const { readTasks, theoremIndex, todoCounts, orderAssumptions, orderSolved } = require('./catalogue');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28,
@@ -141,7 +141,8 @@ const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 
 const nodes = boxesFrom(readNow);
 const todo = readNow('todo.txt');
 const graph = require('../model').build({nodes, links: linksFrom(readNow('map/formal.js')), layout: require('../layout')});
-const ordered = orderAssumptions(todo, readTasks(todo, nodes), graph);
+const ranked = orderAssumptions(todo, readTasks(todo, nodes), graph);
+const ordered = orderSolved(ranked, readTasks(ranked, nodes), graph);
 const tasks = readTasks(ordered, nodes);
 const assumptionTasks = tasks.filter(t => t.section === 'Assumptions');
 const assumptionIds = [...new Set(assumptionTasks.map(t => t.parent))];
@@ -150,7 +151,7 @@ const latest = history.at(-1);
 if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
     latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
     latest.todoAssumptions !== assumptionTasks.length ||
-    latest.todoOtherSolved !== tasks.filter(t => t.section === 'Other Solved').length)
+    latest.todoOtherSolved !== tasks.filter(t => t.section === 'Solved').length)
   throw Error('TODO totals differ from the current map catalogue');
 // Library coverage also includes definitions and statements. The proof
 // classification below follows a theorem's proof and its actual premises.

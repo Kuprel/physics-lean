@@ -77,6 +77,8 @@ def index(rows, modules):
         row = rows_by_id[raw]
         out[key]['hyps'] = sorted({names[h] for h in row.get('hyps', ()) if h in names})
         out[key]['stmt'] = sorted({names[h] for h in row.get('stmt', ()) if h in names})
+        if row['theorem'] and row.get('results'):
+            out[key]['results'] = sorted({names[h] for h in row['results'] if h in names})
     # Some hypotheses quantify over a shared embedding or a shared set
     # of devices. Only unpack these reviewed bundles. A predicate in an
     # arbitrary definition or a theorem conclusion need not be an input.

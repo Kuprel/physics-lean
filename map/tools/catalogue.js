@@ -9,6 +9,15 @@ fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8')
 function proofText(body) {
   const task = {};
   task.text = body.join(' ');
+  if (body[0]?.startsWith('- ')) {
+    task.statements = [];
+    for (const line of body) {
+      if (line.startsWith('- ')) task.statements.push(line.slice(2));
+      else task.statements[task.statements.length - 1] += ' ' + line;
+    }
+    task.text = task.statements.join(' ');
+    return task;
+  }
   // Retain the numbered proof obligations under a single map ID.
   // Wrapped prose stays in the same paragraph.
   if (body.some(line => /^1\. /.test(line))) {
@@ -28,19 +37,20 @@ function proofText(body) {
 }
 
 // Each unsolved entry names its own map node. Proof tasks can share a result.
-const sections = ['Critical Path', 'Assumptions', 'Other Solved', 'Unsolved'];
+const sections = ['Critical Path', 'Assumptions', 'Solved', 'Unsolved'];
 const headings = sections.map(s => s.toUpperCase());
 // Question links share the same hash as the map, its views and older bookmarks.
 const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems']);
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
-  let section, next = 0;
+  let section, next = lines.find(Boolean) === 'ASSUMPTIONS' ? 1 : 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line) continue;
-    if (headings.includes(line)) {
-      if (line !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
+    const heading = line === 'OTHER SOLVED' ? 'SOLVED' : line;
+    if (headings.includes(heading)) {
+      if (heading !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
       section = sections[next++];
       if (lines[i + 1] === '='.repeat(line.length)) i++;
       continue;
@@ -147,7 +157,8 @@ function todoCounts(text, nodes) {
   const ids = new Set((nodes || []).map(n => n.id));
   // A TODO revision can introduce IDs before the corresponding map commit.
   // Count its indented entries independently. readTasks checks all live IDs.
-  const structured = lines.includes('CRITICAL PATH') && lines.includes('OTHER SOLVED');
+  const solved = lines.findIndex(l => l === 'SOLVED' || l === 'OTHER SOLVED');
+  const structured = solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH'));
   const isTask = (line, i) => structured
     ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(line) && /^  \S/.test(lines[i + 1])
     : labels
@@ -164,13 +175,12 @@ function todoCounts(text, nodes) {
   const unsolved = start < 0 ? null : lines.filter((l, i) =>
     i > start && (end < 0 || i < end) && isTask(l, i)).length;
   const proofs = unsolved == null ? null : open - unsolved;
-  const other = lines.indexOf('OTHER SOLVED');
   // Older versions combined assumptions and proof tasks in Critical Path.
   const split = structured ? lines.indexOf('ASSUMPTIONS') : -1;
-  const separate = split >= 0 && split < other;
-  const critical = other < 0 ? null : lines.slice(0, separate ? split : other).filter(isTask).length;
+  const separate = split >= 0 && split < solved;
+  const critical = solved < 0 ? null : lines.slice(0, separate ? split : solved).filter(isTask).length;
   const counts = { open, done, proofs, unsolved, critical };
-  if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < other && isTask(line, i)).length;
+  if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < solved && isTask(line, i)).length;
   return counts;
 }
 
@@ -181,7 +191,7 @@ function orderAssumptions(text, tasks, model) {
   if (inputs.length < 2) return text;
   const count = new Map(model.debts.filter(d => d.type === 'as').map(d => [d.id, d.blocks.length]));
   const lines = text.split('\n');
-  const start = inputs[0].line - 1, end = lines.findIndex(l => l.trimEnd() === 'OTHER SOLVED');
+  const start = inputs[0].line - 1, end = lines.findIndex(l => l.trimEnd() === 'SOLVED');
   const blocks = inputs.map(({ parent, line }, i) => ({
     size: count.get(parent) || 0,
     text: lines.slice(line - 1, inputs[i + 1] ? inputs[i + 1].line - 1 : end)
@@ -190,4 +200,36 @@ function orderAssumptions(text, tasks, model) {
   return [...lines.slice(0, start), ...blocks.flatMap(b => b.text), ...lines.slice(end)].join('\n');
 }
 
-module.exports = { todoCounts, readTasks, theoremIndex, checkBranches, orderAssumptions };
+// Research links measure relevance. Only the proof graph imposes precedence,
+// including prerequisites connected through results outside this section.
+function orderSolved(text, tasks, model) {
+  const solved = tasks.filter(t => t.section === 'Solved');
+  if (solved.length < 2) return text;
+  const questions = tasks.filter(t => t.section === 'Unsolved');
+  const parents = new Set(solved.map(t => t.parent));
+  const lines = text.split('\n'), end = lines.indexOf('UNSOLVED');
+  const blocks = solved.map((t, i) => {
+    const { ancestors, descendants } = model.info[t.parent];
+    const relevant = questions.filter(q => model.byId[q.id].related?.some(
+      id => id === t.parent || descendants.has(id)));
+    return {
+      task: t, ancestors, reach: relevant.length,
+      direct: relevant.filter(q => model.byId[q.id].related.includes(t.parent)).length,
+      dependents: [...descendants].filter(id => parents.has(id)).length,
+      lines: lines.slice(t.line - 1, solved[i + 1] ? solved[i + 1].line - 1 : end)
+    };
+  });
+  // Stable ties preserve the author's order. A named follow-up comes after
+  // its own parent task when both occur in this section.
+  blocks.sort((a, b) => b.reach - a.reach || b.direct - a.direct || b.dependents - a.dependents);
+  const ordered = lines.slice(0, solved[0].line - 1);
+  while (blocks.length) {
+    const i = blocks.findIndex(({task, ancestors}) => !blocks.some(({task: prev}) =>
+      ancestors.has(prev.parent) || (task.proofId && !prev.proofId && prev.parent === task.parent)));
+    if (i < 0) throw Error('Cyclic dependency in Solved');
+    ordered.push(...blocks.splice(i, 1)[0].lines);
+  }
+  return ordered.concat(lines.slice(end)).join('\n');
+}
+
+module.exports = { todoCounts, readTasks, theoremIndex, checkBranches, orderAssumptions, orderSolved };

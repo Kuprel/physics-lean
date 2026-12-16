@@ -17,10 +17,9 @@ open Matrix StateCount Reconstruction ModelOperations OperationalEntropy
 open scoped ComplexOrder
 noncomputable section
 
-variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
-  [IsTopologicalGroup G] [CompactSpace G] [Group H] (E : Experiments F V G H)
-local notation "O" => observed E.D
+variable {F : ℕ → System} {I G H : Type*} [Group G] [Group H]
+  (E : OperationalEntropy.Experiments F I G H)
+local notation "O" => observed E.m.D
 
 theorem disturbance :
     ∃ L : (F 2).Space →ₗ[ℝ] Matrix (Fin 2) (Fin 2) ℂ, Identifies (O 2) L ∧

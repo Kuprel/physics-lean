@@ -9,17 +9,18 @@ window.MAP_BRANCHES = [
       "qubit-model-witness": "The qubit model"
     },
     more: [
-      "given-finite-state-geometry",
-      "given-weighted-laboratories",
-      "given-single-sector",
+      "sector-label-obstruction",
+      "finite-state-geometry",
+      "weighted-laboratories",
+      "paths-to-device-names",
       "given-control-lifting",
-      "given-pure-state-reachability",
+      "pure-state-reachability",
       "given-test-limit-closure",
       "given-weight-calibration",
-      "given-exact-bit-tests",
-      "given-single-level-face",
-      "given-proper-level-faces",
-      "given-pair-face-calibration",
+      "exact-bit-tests",
+      "single-level-face",
+      "proper-level-faces",
+      "pair-face-calibration",
       "preparation-and-test",
       "state-separation",
       "reachable-pure-bits",
@@ -38,11 +39,12 @@ window.MAP_BRANCHES = [
       "stone-generator": "Stone’s theorem"
     },
     more: [
-      "given-local-pair-actions",
-      "given-pair-control-extension",
-      "given-pair-paths",
-      "given-register-calibration",
-      "given-laboratory-dynamics",
+      "lindblad-dynamics", "dyson-expansion", "adiabatic-evolution",
+      "local-pair-actions",
+      "pair-control-extension",
+      "pair-paths",
+      "register-calibration",
+      "observed-laboratories",
       "given-stationary-time-law",
       "measurement-mixtures",
       "test-extension",
@@ -58,6 +60,8 @@ window.MAP_BRANCHES = [
       "strong-subadditivity": "Strong subadditivity"
     },
     more: [
+      "quantum-channel-representations", "quantum-error-correction", "quantum-erasure-capacity", "quantum-broadcasting",
+      "schumacher-compression",
       "measurement-disturbance", "tsirelson-bound", "noisy-chsh", "locc-entanglement", "purification",
       "equal-subsystem-entropies", "subadditivity", "araki-lieb", "conditional-entropy", "gibbs-entropy-maximum"
     ] },
@@ -70,6 +74,7 @@ window.MAP_BRANCHES = [
       "spin-quantization": "Spin comes in half steps"
     },
     more: [
+      "jointly-accessible-records", "helicity-parity-pair",
       "given-inertial-frame-action",
       "given-signal-access",
       "given-spacelike-commutation",
@@ -88,6 +93,7 @@ window.MAP_BRANCHES = [
       "free-spin-statistics": "Spin and statistics"
     },
     more: [
+      "fermi-gas-limits",
       "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
       "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "given-free-field-modes",
       "given-convergent-laboratory-data", "given-history-translation-spectra", "laboratory-vacuum-reconstruction", "given-interacting-field-model", "given-paired-field-access", "given-spacelike-field-tests", "general-spin-statistics"
@@ -101,6 +107,8 @@ window.MAP_BRANCHES = [
       "scalar-vacuum-correlator": "Scalar vacuum normalization"
     },
     more: [
+      "free-dirac-evolution", "dirac-cauchy-flux", "lattice-ground-state", "lattice-vacuum-limit",
+      "massless-scalar-limit", "quantized-maxwell-field", "wightman-reconstruction", "vacuum-cyclicity",
       "lattice-dynamics", "lattice-dispersion", "klein-gordon-packets", "dirac-packets", "schrodinger-wave-equation",
       "static-source-interaction", "dirac-mass-shell", "yukawa-range", "free-propagator-limits", "fock-occupation-basis"
     ] },
@@ -113,6 +121,11 @@ window.MAP_BRANCHES = [
       "hydrogen-spectrum": "Hydrogen’s energy levels"
     },
     more: [
+      "scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi",
+      "soft-infrared", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors",
+      "qed-renormalization", "uehling-potential", "phase-charge", "maxwell-potentials",
+      "retarded-maxwell", "yang-mills-equations", "flux-quantization", "ring-current",
+      "hall-conductance", "wilson-lattice", "gauge-vertices", "brst-identity",
       "given-scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "given-two-derivative-electromagnetism",
       "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
       "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
@@ -139,6 +152,8 @@ window.MAP_BRANCHES = [
       "lorentz-force": "Lorentz force"
     },
     more: [
+      "normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data",
+      "adm-mass", "spherical-vacuum", "schwarzschild-orbits",
       "given-static-response",
       "given-collision-tests",
       "static-signal-tail",
@@ -171,6 +186,7 @@ window.MAP_BRANCHES = [
       "register-area-bound": "Area bound for a finite register"
     },
     more: [
+      "null-slab-entropy",
       "imperfect-decoding-entropy",
       "given-localized-record", "given-closed-entropy-current",
       "given-boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",

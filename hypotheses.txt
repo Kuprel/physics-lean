@@ -17,11 +17,50 @@ Each entry gives the condition, its variables and its uses under lean/FromAxioms
 one formula preserve separate Lean contexts. The theorem index includes all parameters. There, x↦y
 renames x to y. A line marked ×2 uses the condition twice. Structure fields stay bundled.
 
+PROGRESS SINCE THE SNAPSHOT
+===========================
+
+The numbered entries below preserve the original inventory. For current dependencies, see
+lean/ASSUMPTION_DERIVATIONS.md and FiniteData.finite_quantum_reconstruction
+in lean/FromAxioms/FiniteSources.lean.
+
+The revised A11 supplies a common label and continuous reversible paths for all pure
+states of each system, including a bit and a pair. SourceNode.Sectorwise preserves the
+earlier rule for comparison. IdentityControls.excluded rules out identity-only bit controls.
+
+The revised A12 retains uniform approximation and requires exact discrimination
+whenever two bit preparations can be distinguished with arbitrarily small error.
+UnsharpLaboratory.excluded shows why the old noisy example fails this clause.
+MatrixControlPaths.bit verifies A10, A11 and A12 together for the ordinary matrix bit.
+
+finite-quantum-reconstruction now follows from the strengthened A1–A18.
+FiniteData.same identifies the constructed family. FiniteControls.realized
+uses actual two-bit devices. FiniteRecords.register derives the diagonal
+readings for every register size. The new clauses in axioms.txt are premises,
+including the centered A10 action, pair routing and A18 on nested faces.
+
+H001–H006   A11 gives H002 on pure states. A11, convexity and preservation of states
+            give H003. Labels on mixtures remain unconstrained. The measured proof uses
+            the observable group and needs no lift to the original device names.
+H007–H019   The bit chart uses the measured total. Products of unit weight are derived
+            from a complete readout matched on a finite basis of actual preparations.
+            The proof derives the register probabilities and assumes A14 routing.
+H020–H029   A12 supplies discrimination directly. The main proof derives exact tests,
+            mixtures and compact readings at every positive size under the strengthened
+            finite clauses. H025 remains open for general devices.
+H030–H032   MeasuredCircuits.run derives unique actions and subsequent tests for finite
+            unitary circuits after reconstruction. It cannot supply its own control inputs.
+H033–H044   Local actions follow from idle extension on both sides and the physical control
+            identifications. Two successive omissions give the selected pair faces. The strengthened
+            A18 covers controls preserving only the final face.
+
 MODEL INPUTS
 ============
 
-given-single-sector  ·  133 checked results on the map
-------------------------------------------------------
+given-single-sector  ·  133 checked results in the original snapshot
+--------------------------------------------------------------------
+
+A11 now supplies this condition. The continuity arguments below are alternatives.
 
 Continuity of the sector label
 Continuity on the entire coordinate image restricts to its pure states. The pure-state proof also
@@ -175,7 +214,8 @@ given-test-limit-closure  ·  129 checked results on the map
 
 Closure of available bit tests
 In LaboratoryCalibration.closed_tests, compactness of the readings and spanning of the states
-suffice for closure.
+suffice for closure. BitTestLimits.missing_half shows why A12 alone does not give H021.
+The argument for bit geometry in BinaryDiscrimination.sure_yes no longer uses H021.
 
 H021  FromAxioms.BitTestLimits.ClosedTests R
       {W : Type u_8}  [AddCommGroup W]  [_root_.Module ℝ W]
@@ -4458,6 +4498,10 @@ S16   FromAxioms.SourceNode.A10 ρ
 A11. Continuous reversibility
 -----------------------------
 
+S17 and S18 below record the earlier statement. In current proofs A11.common gives
+the label equality and A11.reach gives the path. ControlAssumptions.common_iff
+relates the two formulations. Arbitrary label refinement preserves only Sectorwise.
+
 S17   FromAxioms.SourceNode.A11 ρ K label
       {V : Type u_1}  {G : Type u_2}  {I : Type u_3}  [NormedAddCommGroup V]  [NormedSpace ℝ V]
       [Group G]  (ρ : G →* V →L[ℝ] V)  {K : Set V}  {label : V → I}
@@ -4472,6 +4516,9 @@ S18   FromAxioms.SourceNode.A11 ρ P label
 
 A12. Bit measurement completeness
 ---------------------------------
+
+S19 originally required uniform approximation only. SourceNode.A12.approx preserves
+that clause. SourceNode.A12.attain gives the additional two-preparation condition.
 
 S19   FromAxioms.SourceNode.A12 R
       {W : Type u_8}  [AddCommGroup W]  [_root_.Module ℝ W]

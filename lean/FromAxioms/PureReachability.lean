@@ -106,11 +106,10 @@ theorem paths (u v : range ρ) (p : Path (realize ρ stable u) (realize ρ stabl
   exact (congrArg (realize ρ stable) eq).trans hw
 
 theorem sector (label : V → I) (a11 : A11 ρ S label)
-    {x y : V} (hx : x ∈ S.extremePoints ℝ) (hy : y ∈ S.extremePoints ℝ)
-    (same : label x = label y) :
+    {x y : V} (hx : x ∈ S.extremePoints ℝ) (hy : y ∈ S.extremePoints ℝ) :
     ∃ g : Symmetry S, g.val x = y ∧
       ∃ p : Path 1 g, ∀ t, p t ∈ range (realize ρ stable) := by
-  obtain ⟨u,⟨p⟩,hu⟩ := a11 x hx y hy same
+  obtain ⟨u,⟨p⟩,hu⟩ := a11.reach x hx y hy
   refine ⟨realize ρ stable u,hu,?_⟩
   rw [← realize_one ρ stable]
   exact ⟨p.map (continuous_realize ρ stable),fun t => ⟨p t,rfl⟩⟩
@@ -120,25 +119,22 @@ chart. This includes dimension reduction by redundant test removal. -/
 theorem chart_sector {W : Type*} [AddCommGroup W] [Module ℝ W]
     (a : W →ᵃ[ℝ] V) {K : Set W} (mix : Convex ℝ K) (faithful : InjOn a K)
     (agree : a '' K = S) (label : V → I) (a11 : A11 ρ S label)
-    {x y : W} (hx : x ∈ K.extremePoints ℝ) (hy : y ∈ K.extremePoints ℝ)
-    (same : label (a x) = label (a y)) :
+    {x y : W} (hx : x ∈ K.extremePoints ℝ) (hy : y ∈ K.extremePoints ℝ) :
     ∃ g : Symmetry S, g.val (a x) = a y ∧
       ∃ p : Path 1 g, ∀ t, p t ∈ range (realize ρ stable) := by
-  apply sector ρ stable label a11 _ _ same
+  apply sector ρ stable label a11
   · rw [← agree]
     exact (pure_iff a mix faithful hx.1).mp hx
   · rw [← agree]
     exact (pure_iff a mix faithful hy.1).mp hy
 
 include stable in
-/-- When the sector really is unique, the same argument supplies
-the transitivity statement used by the affine ball theorem. -/
-theorem transitive (label : V → I) (a11 : A11 ρ S label)
-    (single : ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ, label x = label y) :
+/-- A11 supplies a path for every pure pair in the affine ball proof. -/
+theorem transitive (label : V → I) (a11 : A11 ρ S label) :
     ∀ x ∈ S.extremePoints ℝ, ∀ y ∈ S.extremePoints ℝ,
       ∃ g : Symmetry S, Joined 1 g ∧ g.val x = y := by
   intro x hx y hy
-  obtain ⟨g,hg,p,_⟩ := sector ρ stable label a11 hx hy (single _ hx _ hy)
+  obtain ⟨g,hg,p,_⟩ := sector ρ stable label a11 hx hy
   exact ⟨g,⟨p⟩,hg⟩
 
 section Bit

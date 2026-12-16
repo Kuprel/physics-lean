@@ -193,7 +193,9 @@ for (const e of L.edges.filter(e => e.shortcut)) {
 /* 5. Audit every arrow. A checked dependency needs a concrete proof path.
    A reference shared by both boxes is insufficient. Ignore definitions as
    endpoints, but follow their bodies and private helpers between theorems. */
-const { isThm, proofPath, premiseCheck } = require('./evidence.js');
+const { isThm, proofPath, premiseCheck, providesPremise } = require('./evidence.js');
+for (const n of nodes) if (n.provides && !providesPremise(n))
+  bad(n.id + ' lacks a checked conclusion for ' + n.provides);
 function classify(a, b, e) {
   if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
   if (e.words) return {kind: 'context'};
@@ -201,7 +203,8 @@ function classify(a, b, e) {
   // touching it when both specific endpoints were selected and Lean connects them.
   const via = b.via?.[a.id];
   if ((a.k === 'ci' || b.k === 'ci') && !Array.isArray(via)) return {kind: 'cited'};
-  const premise = a.k !== 'pr' && a.k !== 'ci';
+  const supplied = a.provides && !via && !proofPath(a, b);
+  const premise = supplied || (a.k !== 'pr' && a.k !== 'ci');
   const [target, caller] = Array.isArray(via) ? via : [via, b.mainProof];
   // Pin a premise to a particular proof when a box has several routes.
   // The source of a premise must occur in the theorem's hypotheses.
@@ -221,7 +224,8 @@ function classify(a, b, e) {
   // An explicit choice of endpoints always wins.
   if (!premise && !target && a.mainProof && path.at(-1) !== a.mainProof)
     path = proofPath({lean: [a.mainProof]}, {lean: [path[0]]}) || path;
-  return { kind: premise ? 'premise' : 'proof', path, callers: paths.map(p => p[0]) };
+  return { kind: premise ? 'premise' : 'proof', path, callers: paths.map(p => p[0]),
+    ...(supplied ? { suppliedBy: a.suppliedBy || a.mainProof } : {}) };
 }
 const links = {}, byKind = {};
 for (const e of L.edges) {
