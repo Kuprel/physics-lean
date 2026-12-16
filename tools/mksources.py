@@ -82,6 +82,7 @@ ORDER = [
     ('UnsharpObstruction', 'Sources · UnsharpObstruction', 'FromAxioms/UnsharpObstruction.lean'),
     ('PhysicalConsequences', 'Sources · PhysicalConsequences', 'FromAxioms/PhysicalConsequences.lean'),
     ('SignalCalibration', 'Sources · SignalCalibration', 'FromAxioms/SignalCalibration.lean'),
+    ('RecordSignals', '6 · RecordSignals', 'FromAxioms/RecordSignals.lean'),
     ('ScatteringSources', 'Sources · ScatteringSources', 'FromAxioms/ScatteringSources.lean'),
     ('FieldCalibration', 'Sources · FieldCalibration', 'FromAxioms/FieldCalibration.lean'),
     ('MatterCalibration', 'Sources · MatterCalibration', 'FromAxioms/MatterCalibration.lean'),

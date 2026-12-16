@@ -30,15 +30,6 @@ ads-interval-entropy
 ASSUMPTIONS
 ===========
 
-given-signal-access
-  The laboratory can send light signals at the limiting speed in every direction
-  for any positive duration, relay two such signals and realize zero
-  displacement.
-
-given-inertial-frame-action
-  Each inertial chart labels the same events bijectively. In every chart the
-  same A19 relay test succeeds exactly for timelike ordered pairs of events.
-
 given-scattering-process
   For massless emission with observed on-shell external lines and nonzero momentum
   denominators, the hard process is differentiable and the projected equations

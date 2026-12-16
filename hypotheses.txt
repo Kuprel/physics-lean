@@ -59,6 +59,14 @@ FiniteData.finite_automorphisms uses A1–A18 at every positive size.
 Only the unitary form is available as a control. The forms coincide
 in dimension one.
 
+RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
+derive a greatest attainable speed, bijective event charts and the closed
+future cone. RecordSignals.signal_relay also uses the A19 probability rule.
+Its bit reports feasibility from the set of possible transfers.
+RecordSignals.inertial_frame_action supplies H045 in unit-speed coordinates
+and proves preservation and reflection of timelike order. Clock-rate
+reciprocity and the existence of a nonzero boost remain separate inputs.
+
 FieldLocality.spacelike_commutation uses A20, including A20.field, and A21.
 A changed remote binary frequency would require a controlled influence.
 The two phase tests determine both components of a unitary expectation.
@@ -439,10 +447,13 @@ H044  ⇑f '' ⇑(j ∘ₗ i) '' L.states = ⇑(j ∘ₗ i) '' L.states
       {f : Module.End ℝ W}
       PairExtensions.lean:20
 
-given-inertial-frame-action  ·  87 checked results on the map
--------------------------------------------------------------
+inertial-frame-action  ·  derived relay calibration
+--------------------------------------------------
 
-Relay tests in each frame
+RecordSignals.inertial_frame_action supplies H045 for the shared record
+experiment after expressing time in units of length. RecordSignals.signal_access
+derives the sharp speed and charts. Arbitrary unrelated probability tables
+and coordinate assignments still need their own calibration.
 
 H045  ∀ (i : F) (p q : E × ℝ), prob i (p, q) () = 1 ↔ FromAxioms.SignalAccess.Relay
       (FromAxioms.SignalAccess.Flash 1) ((chart i) p) ((chart i) q)
@@ -4662,6 +4673,11 @@ S33   FromAxioms.SourceNode.A19 prob
       {E : Type u_2}  {F : Type u_3}  (prob : F → (E × ℝ) × E × ℝ → Unit → ℝ)
       SignalCalibration.lean:69
 
+S33b  FromAxioms.SourceNode.A19.records D
+      Interpreting a positive probability as possible transfer, labels
+      separate events jointly and permit local handoff and relay.
+      RecordSignals.signal_access, RecordSignals.inertial_frame_action
+
 A20. Forward causality
 ----------------------
 
@@ -4679,6 +4695,11 @@ A21. Finite propagation speed
 S35   FromAxioms.SourceNode.A21 dt dist
       {F : Type u_1}  {L : Type u_2}  (dt : F → L → ℝ)  (dist : F → L → NNReal)
       HorizonCalibration.lean:129
+
+S35b  FromAxioms.SourceNode.A21.trials D
+      A moving record, closed attainable speeds and replay in every
+      frame, direction, origin and positive duration.
+      RecordSignals.maximum, RecordSignals.signal_access
 
 A22. Energy lower bound
 -----------------------

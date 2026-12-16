@@ -6,10 +6,12 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
 
-## Assumptions (25)
+## Assumptions (27)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-signal-access` | [`signal-access`](https://kuprel.github.io/physics-lean/#signal-access) |
+| `given-inertial-frame-action` | [`inertial-frame-action`](https://kuprel.github.io/physics-lean/#inertial-frame-action) |
 | `given-spacelike-commutation` | [`spacelike-commutation`](https://kuprel.github.io/physics-lean/#spacelike-commutation) |
 | `given-single-sector` | [`pure-state-reachability`](https://kuprel.github.io/physics-lean/#pure-state-reachability) |
 | `given-laboratory-dynamics` | [`observed-laboratories`](https://kuprel.github.io/physics-lean/#observed-laboratories) |

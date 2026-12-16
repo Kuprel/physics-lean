@@ -4,6 +4,8 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-signal-access': 'signal-access',
+    'given-inertial-frame-action': 'inertial-frame-action',
     'given-spacelike-commutation': 'spacelike-commutation',
     'given-single-sector': 'pure-state-reachability',
     'given-laboratory-dynamics': 'observed-laboratories',

@@ -589,6 +589,8 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: "inertial-frame-action", name: "inertial_frame_action", say: "Observers agree on which pairs of events need a relay of two fastest trips. Every change of chart preserves and reflects timelike order." },
+  { id: "signal-access", name: "signal_access", say: "Repeatable record transfers with a closed set of speeds attain a maximum. A single relay reaches the entire interior of the future cone." },
   { id: "state-automorphisms", name: "FromAxioms.FiniteData.pair_automorphisms", say: "Every change of the measured pair that preserves mixtures and reaches every state preserves overlaps. One unitary and one choice of orientation work for all preparations." },
   { id: "pole-stabilizers", name: "FromAxioms.FiniteData.pole_stabilizers", say: "For any pure state of the measured bit, the connected controls fixing it form exactly the predicted rotation group or SU(3)." },
   { id: "spacelike-commutation", name: "spacelike_commutation", say: "Two binary phase tests and the speed bound give commutation of spacelike local observables." },

@@ -167,6 +167,46 @@ test('finite locality, channels and copying have checked paths without assuming 
   }
 });
 
+test('record transfers supply the signal cone, relay test and frame order', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const ledger = graph.ledger({ listedOnly: true }).rows;
+  const access = 'signal-access', relay = 'signal-relay', frames = 'inertial-frame-action';
+  const a19 = 'a19-local-relativity', a20 = 'a20-forward-causality', a21 = 'a21-finite-propagation-speed';
+  for (const id of [access, frames]) {
+    const old = 'given-' + id;
+    assert.equal(canonical(old), id);
+    assert.ok(!status.assumptionIds.includes(old));
+    assert.ok(!read('todo.txt').split('\n').includes(old));
+  }
+  for (const id of [access, relay, frames]) {
+    assert.equal(byId[id].k, 'pr');
+    assert.deepEqual(new Set(status.leanAxioms[id]), new Set([a19, a20, a21]));
+    assert.ok(graph.info[id].strict, id);
+    assert.ok(ledger.find(row => row.n.id === id).done, id);
+  }
+  for (const [from, to, source] of [
+    [a19, access, 'RecordSignals:FromAxioms.SourceNode.A19.records'],
+    [a21, access, 'RecordSignals:FromAxioms.SourceNode.A21.trials'],
+    [a19, relay, 'PhysicalSources:FromAxioms.SourceNode.A19'],
+    [access, relay, byId[access].mainProof],
+    [relay, frames, byId[relay].mainProof]
+  ]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, byId[from].k === 'ax' ? 'premise' : 'proof');
+    assert.equal(link.path[0], byId[to].mainProof);
+    assert.equal(link.path.at(-1), source);
+  }
+  for (const child of ['affine-lorentz-transformations', 'inertial-frame-transformations', 'invariant-speed']) {
+    const link = links[frames + '>' + child];
+    assert.equal(link.kind, 'premise');
+    assert.equal(link.suppliedBy, byId[frames].mainProof);
+    assert.equal(link.path.at(-1), 'CausalFrames:Causal');
+    assert.equal(graph.info[child].strict, false);
+  }
+  // The separate corollary on finite rays does not derive the massive particle representation.
+  assert.equal(graph.info['massive-particle-representation'].strict, false);
+});
+
 test('spacelike field commutation uses the field clause and the speed bound', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const id = 'spacelike-commutation', old = 'given-' + id;

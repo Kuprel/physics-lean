@@ -73,12 +73,11 @@ window.MAP_BRANCHES = [
     },
     more: [
       "jointly-accessible-records", "helicity-parity-pair",
-      "given-inertial-frame-action",
-      "given-signal-access",
+      "signal-access", "signal-relay", "inertial-frame-action",
       "given-observer-energy-positivity",
       "forward-influence-cone", "spacelike-commutation",
       "generator-energy-floor",
-      "signal-relay", "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
+      "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
       "polarization-shift", "projective-poincare-lift", "joint-momentum-measure", "positive-energy-spectrum"
     ] },
   { title: "Particle families",

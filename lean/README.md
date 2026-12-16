@@ -58,6 +58,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   [FiniteClock](FromAxioms/FiniteClock.lean#L47) adds the finite clock clause
   of A19. The earlier frame comparison retains its original scope.
   These are predicates. Their scope is the experiment supplied to a theorem.
+* [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
+  clauses of A19 and A21 and the forward-time rule of A20. The attainable
+  speeds have a positive maximum. The event labels in each frame are
+  bijective. Two incomparable intermediate events distinguish a timelike
+  interval from a light ray, giving a frame-independent relay test.
+  This construction leaves clock-rate reciprocity and boost availability
+  as separate questions.
 * [BitBall](FromAxioms/BitBall.lean#L130) puts the original preparations
   in bijection with the closed ball. The pure states fill the sphere.
   Two states can be distinguished with certainty if and only if they

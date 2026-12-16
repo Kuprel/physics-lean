@@ -23,7 +23,9 @@ readout and choice of omitted outcome (FromAxioms.TestExtension.Subspaces).
 A19 to A26 use lean/FromAxioms/PhysicalSources.lean. FiniteClock.lean
 adds the finite clock clause of A19. The general frame comparison alone
 does not impose time regularity. A20 and A21 refer to
-the same controlled influences. A23 to A26 refer to one realizable neutral
+the same controlled influences. RecordSignals.lean adds the shared record
+clauses of A19 and A21. They apply to the same experiment and event pairs.
+A23 to A26 refer to one realizable neutral
 pair, with signed inward acceleration measured beyond the sum of the
 radii. Subtract the screen's own field before comparing accelerations.
 
@@ -155,6 +157,7 @@ the intermediate face if it preserves the final one.
 A19. Local relativity
 FromAxioms.SourceNode.A19
 FromAxioms.SourceNode.A19.finiteClock
+FromAxioms.SourceNode.A19.records
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -163,6 +166,14 @@ change D(t) from a common reference. The change from a to b carries D(a)
 to D(b). Shifting both readings by the same amount leaves every preparation
 and test probability unchanged. For each preparation and test, the
 probability from time zero to t is Borel measurable as a function of t.
+
+In the record experiment, observers label the same events by a position
+in a real inner product space and a time. Some observer distinguishes
+each pair of distinct events. A record transfer is possible if its success
+probability is positive. A local handoff is possible at coincident labels.
+Two possible transfers sharing an intermediate event can be relayed.
+Each possible event pair counts as a controlled influence for A20 and A21,
+using its measured time and distance in every frame.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20
@@ -180,8 +191,15 @@ For each nonzero input x their yes probabilities are
 
 A21. Finite propagation speed
 FromAxioms.SourceNode.A21
+FromAxioms.SourceNode.A21.trials
 One finite positive speed bounds distance divided by elapsed time in
 magnitude for all controlled influences.
+
+In the record experiment, some transfer covers a positive distance.
+The set of measured speeds of positive-duration trips is closed. A trip
+can be repeated at its measured speed in any frame, from any starting
+position and time, in any direction and for any positive duration.
+The upper bound need not be sharp.
 
 A22. Energy lower bound
 FromAxioms.SourceNode.A22
