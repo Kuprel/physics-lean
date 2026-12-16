@@ -518,6 +518,12 @@ import FromAxioms.SphericalVacuum
 import FromAxioms.AnomalyTraces
 import FromAxioms.MaxwellAction
 import FromAxioms.HiggsTerms
+import FromAxioms.GaugeMasses
+import FromAxioms.YukawaSpectrum
+import FromAxioms.MassRephasing
+import FromAxioms.QuarkConvention
+import FromAxioms.QuarkPhase
+import FromAxioms.BrokenFamily
 import FromAxioms.MassiveResponse
 import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
@@ -776,6 +782,7 @@ Each file follows one step of the page.
 | 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
 | 10 | `AnomalyTraces`, `HiggsTerms` | charge constraints from chiral traces, neutral Yukawa couplings and the scalar potential |
+| 10 | `GaugeMasses`, `YukawaSpectrum`, `MassRephasing`, `QuarkConvention`, `QuarkPhase`, `BrokenFamily` | vector and fermion masses, the photon null direction and a single physical phase for three-family quark mixing |
 | 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |

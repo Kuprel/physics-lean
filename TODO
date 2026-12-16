@@ -65,10 +65,6 @@ given-free-field-modes
   covariance and locality of its field strength, the Maxwell equations and
   gauge independence of its coupling to a conserved test current.
 
-leading-gravity-matter-action
-  Derive the W, Z and fermion masses, the massless photon and the
-  three-family quark mixing matrix with one physical CP phase.
-
 weak-doublet-charges
   Extend the one-family charge calculation to the specified set of chiral
   representations after symmetry breaking. Determine which multiplets change
