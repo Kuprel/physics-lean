@@ -62,6 +62,8 @@ import FromAxioms.NoisyBell
 import FromAxioms.Relativity
 import FromAxioms.Spin
 import FromAxioms.Exchange
+import FromAxioms.FermiSphere
+import FromAxioms.FermiPressure
 import FromAxioms.ExchangePhases
 import FromAxioms.ParticleConfigurations
 import FromAxioms.PolygonalLoops
@@ -1066,6 +1068,7 @@ Each file follows one step of the page.
 | 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
 | 7 | `GalileanKinematics`, `GalileanSpin`, `GalileanPackets`, `GalileanLimit`, `GalileanRotations`, `MassCentralCharge` | strong Galilean contraction of massive packets and the mass central charge |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
+| 8 | `FermiSphere`, `FermiPressure` | spin-half Fermi momentum, energy, cold pressure and the relativistic equation of state in both limits |
 | 8 | `ExchangePhases`, `ParticleConfigurations`, `PolygonalLoops`, `SpatialExchange` | exchange phases of permutations and Artin braids, the configuration covering and the fundamental group in three dimensions |
 | 8 | `GeometricBraids` | the planar configuration group as geometric braids with the strand stacking law |
 | 8 | `PositiveBraids`, `CrossingTransport`, `PlanarCharts`, `PlanarMotions`, `BraidPresentation` | the Artin presentation of the planar configuration group by reading and realizing crossings |

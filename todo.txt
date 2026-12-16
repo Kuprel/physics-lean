@@ -1050,9 +1050,8 @@ electron-shells
      approximation.
 
 pauli-exclusion
-  Compute the Fermi energy, ground-state pressure and leading
-  low-temperature heat capacity of a three-dimensional free spin-half gas.
-  Derive the crossover in the pressure law in the relativistic limit.
+  Compute the leading low-temperature heat capacity of a three-dimensional
+  nonrelativistic free spin-half gas at fixed density.
 
 electron-g-factor
   Calculate the one-loop correction (g − 2)/2 = α/(2π).

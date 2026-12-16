@@ -341,6 +341,8 @@ ORDER = [
     ('GalileanRotations', '7 · GalileanRotations', 'FromAxioms/GalileanRotations.lean'),
     ('MassCentralCharge', '7 · MassCentralCharge', 'FromAxioms/MassCentralCharge.lean'),
     ('Exchange', '8 · Exchange', 'FromAxioms/Exchange.lean'),
+    ('FermiSphere', '8 · FermiSphere', 'FromAxioms/FermiSphere.lean'),
+    ('FermiPressure', '8 · FermiPressure', 'FromAxioms/FermiPressure.lean'),
     ('ExchangePhases', '8 · ExchangePhases', 'FromAxioms/ExchangePhases.lean'),
     ('ParticleConfigurations', '8 · ParticleConfigurations', 'FromAxioms/ParticleConfigurations.lean'),
     ('PolygonalLoops', '8 · PolygonalLoops', 'FromAxioms/PolygonalLoops.lean'),
