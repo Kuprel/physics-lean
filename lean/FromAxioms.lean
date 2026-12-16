@@ -316,6 +316,11 @@ import FromAxioms.QEDRadial
 import FromAxioms.QEDCounterterms
 import FromAxioms.PVRemoval
 import FromAxioms.QEDSubtracted
+import FromAxioms.BeamFlux
+import FromAxioms.BeamNormalization
+import FromAxioms.ImpactParameter
+import FromAxioms.FinalCoordinates
+import FromAxioms.NarrowBeams
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
@@ -1223,6 +1228,7 @@ Each file follows one step of the page.
 | 9 | `SoftRecoil`, `SoftBand`, `SoftVacuum` | external-line soft radiation from a massive scalar charge, photon bands and first-order inclusive cancellation with a finite detector resolution |
 | 9 | `WardLine`, `WardRegulator`, `WardSeries`, `WardSubtraction` | charge-stripped Ward–Takahashi identity for regulated QED graph expansions, one-loop insertion and equality of compatible local vertex and electron field factors |
 | 9 | `PVRadius`, `EuclideanGamma`, `QEDNumerator`, `QEDParameter`, `QEDAngular`, `QEDRadial`, `QEDCounterterms`, `PVRemoval`, `QEDSubtracted` | Euclidean one-loop electron and photon inverse propagators, Pauli–Villars radial integrals, transversality, zero-momentum counterterms and regulator removal |
+| 9 | `BeamFlux`, `BeamNormalization`, `ImpactParameter`, `FinalCoordinates`, `NarrowBeams` | relativistic state normalization, energy Jacobian, impact-plane Plancherel, identical-particle counting and narrow-packet cross sections |
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
