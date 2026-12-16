@@ -421,6 +421,7 @@ ORDER = [
     ('SphericalVacuum', 'Edge · SphericalVacuum', 'FromAxioms/SphericalVacuum.lean'),
     ('BirkhoffNull', 'Edge · BirkhoffNull', 'FromAxioms/BirkhoffNull.lean'),
     ('BirkhoffChart', 'Edge · BirkhoffChart', 'FromAxioms/BirkhoffChart.lean'),
+    ('OrbitRadial', 'Edge · OrbitRadial', 'FromAxioms/OrbitRadial.lean'),
     ('GravityActionLinks', 'Edge · GravityActionLinks', 'FromAxioms/GravityActionLinks.lean'),
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),

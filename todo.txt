@@ -1,22 +1,6 @@
 CRITICAL PATH
 =============
 
-schwarzschild-radius
-  1. Schwarzschild orbits and light propagation (vacuum energy)
-     Derive the null and timelike effective potentials. Compute the photon
-     sphere, the innermost stable circular orbit and the leading perihelion
-     advance, light deflection and radar delay.
-  → black-hole-evaporation-unitarity, vacuum-energy-gravity
-  Other Solved
-    1. Reissner–Nordström horizons
-       Verify the charged static Einstein–Maxwell solution. Classify its
-       horizons and extremal limit and compute the surface gravity and
-       electrostatic potential on the outer horizon.
-    2. Kerr horizons
-       Verify the Kerr vacuum solution in regular coordinates. Identify the
-       outer horizon and ergosurface and derive the horizon generator, angular
-       velocity, area and surface gravity.
-
 light-sheet-entropy-bound
   Prove the quantum covariant entropy bound for free fields on weakly
   gravitating null slabs. Compare the vacuum-subtracted entropy and modular
@@ -455,6 +439,16 @@ given-frame-detector-sources
 
 OTHER SOLVED
 ============
+
+schwarzschild-radius
+  1. Reissner–Nordström horizons
+     Verify the charged static Einstein–Maxwell solution. Classify its
+     horizons and extremal limit and compute the surface gravity and
+     electrostatic potential on the outer horizon.
+  2. Kerr horizons
+     Verify the Kerr vacuum solution in regular coordinates. Identify the
+     outer horizon and ergosurface and derive the horizon generator, angular
+     velocity, area and surface gravity.
 
 einstein-equation-from-action
   1. Vacuum stress and the cosmological term
