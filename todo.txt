@@ -1,32 +1,10 @@
 CRITICAL PATH
 =============
 
-purification
-  - Root fidelity F equals the maximal purification overlap. Trace distance D
-    obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
-    Proved in Lean by RootFidelity.uhlmann, RootFidelity.lower,
-    RootFidelity.upper and RootFidelity.data_processing.
-
 no-signalling
-  - A positive Choi matrix describes a finite circuit in a fixed causal order iff
-    it satisfies the recursive partial-trace normalization conditions. Every such
-    circuit admits a realization by channels with memory.
-    Proved in Lean by CausalCircuit.iff_memory.
-  - A unital map with local Kraus operators fixes spacelike observables.
-    Conditioning on one outcome can change the distant state while leaving its
-    outcome-averaged marginal unchanged.
-    Proved in Lean by LocalReadout.kraus and LocalReadout.selected.
-  - Local field observables in spacelike separated regions commute, so operations
-    localized in those regions cannot signal to each other.
-    Proved for Wightman fields with local correlations by LocalReadout.commute
-    and LocalReadout.no_signal.
   - Bounded finite-range spin interactions admit infinite-volume local dynamics
     with a Lieb–Robinson bound on commutators outside the effective propagation
     cone.
-  - In ideal qubit teleportation, sender outcomes are uniform and the receiver’s
-    state before the classical message is independent of the input. The
-    outcome-dependent correction restores the input.
-    Proved in Lean by BellTransfer.basis and BellTransfer.teleport.
 
 gibbs-entropy-maximum
   - For a finite Hamiltonian, passive states commute with it and populations never
@@ -116,14 +94,6 @@ hawking-temperature
     J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
     √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
     ∂ₜ+(a/D)∂φ, area is 4πD and κ = (r₊−M)/D.
-
-correlated-bath-heat-cost
-  Let M > m₀ > 0. At each mass m, the exterior and a bath with Gibbs marginal at
-  ℏ/(8πGm) interact unitarily. The bath absorbs heat equal to the mass increment.
-  If pre-step mutual informations sum to at most C, the limiting exterior entropy
-  drop from m₀ to M as the mesh vanishes is at most 4πG(M²−m₀²)/ℏ + C for finite
-  entropies in nats.
-  Proved in Lean by CorrelatedBath.limiting.
 
 ASSUMPTIONS
 ===========
