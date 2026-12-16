@@ -534,6 +534,10 @@ import FromAxioms.GravityGap
 import FromAxioms.GravityActionLinks
 import FromAxioms.CoupledAction
 import FromAxioms.ActionScale
+import FromAxioms.CharacteristicForm
+import FromAxioms.EulerPair
+import FromAxioms.EulerContractions
+import FromAxioms.EulerDensity
 import FromAxioms.WardTraces
 import FromAxioms.ChiralRegulator
 import FromAxioms.SpectralBoost
@@ -864,6 +868,7 @@ Each file follows one step of the page.
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
 | 11 | `ActionBasis`, `SpinorContractions`, `InternalContractions`, `ActionBoundary`, `LeadingAction`, `ActionCovariance` | classification of the leading local action for minimal fermion families and a single scalar doublet |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
+| 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
