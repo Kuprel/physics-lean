@@ -555,11 +555,6 @@ ads-interval-entropy
      exponential clustering and a cut-independent bound on the entropy of an
      interval.
 
-finite-quantum-reconstruction
-  1. Prove the no-broadcasting theorem for a finite family of density
-     operators. Recover the exact cloning criterion for pure states and
-     construct a broadcasting operation for commuting states.
-
 ads-scalar-modes
   1. Derive the scalar boundary source and operator dimension from the
      holographic generating functional with specified boundary conditions.

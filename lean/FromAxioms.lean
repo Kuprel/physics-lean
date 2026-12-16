@@ -166,6 +166,9 @@ import FromAxioms.CodeRecovery
 import FromAxioms.FiveGraph
 import FromAxioms.ChoiRank
 import FromAxioms.StateExtension
+import FromAxioms.Broadcast
+import FromAxioms.BroadcastBasis
+import FromAxioms.Cloning
 import FromAxioms.Stinespring
 import FromAxioms.FlaggedErasure
 import FromAxioms.ErasureOverlap
@@ -919,6 +922,7 @@ Each file follows one step of the page.
 | 5 | `CodeRecovery`, `FiveGraph` | Knill–Laflamme criterion, construction of a recovery channel and exact correction of arbitrary one-qubit noise on the five-cycle |
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
 | 5 | `StateExtension` | unique linear extension of affine state maps, the idle reference test and the transpose counterexample |
+| 5 | `Broadcast`, `BroadcastBasis`, `Cloning` | exact broadcasting of commuting states and the pure-state cloning criterion |
 | 5 | `Stinespring` | minimum environment dimension, unitary equivalence of dilations and pure-input implementation |
 | 5 | `FlaggedErasure` | complementary flagged erasure channels and explicit antidegrading operation at and above one half |
 | 5 | `ErasureOverlap`, `ErasureWires`, `ErasureLaw`, `ErasureRate` | approximate two-pattern Singleton inequality, erasure capacity converse and exact zero-capacity regime |
