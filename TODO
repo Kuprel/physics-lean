@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-given-light-sheet-regularity
-  Extend the locally constructed null pencil along a specified light sheet
-  up to the final cut. Supply the transported screen, its regularity and the
-  area evolution used by the integrated bound. Handle endpoint limits at a
-  caustic.
-
 given-entropy-flux-bounds
   Derive the light-sheet gradient bound for a differentiable entropy flux
   from a specified matter model and explicit assumptions on its gradients.

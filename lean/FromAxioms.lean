@@ -105,6 +105,13 @@ import FromAxioms.RayTransport
 import FromAxioms.RayBundle
 import FromAxioms.ScreenProjection
 import FromAxioms.Rays
+import FromAxioms.LinearContinuation
+import FromAxioms.RayContinuation
+import FromAxioms.SheetGeometry
+import FromAxioms.AdaptedCurvature
+import FromAxioms.FirstCaustic
+import FromAxioms.MetricLightSheets
+import FromAxioms.FlatLightSheet
 import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
@@ -716,6 +723,9 @@ Each file follows one step of the page.
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
 | 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
 | The edge | `RayTransport`, `RayBundle`, `ScreenProjection`, `Rays` | construct a local null pencil from a metric and derive focusing and the geometric part of the heat argument |
+| The edge | `LinearContinuation`, `RayContinuation`, `SheetGeometry`, `AdaptedCurvature` | extend a local pencil along a specified geodesic and derive the transported screen equations in an orthonormal frame |
+| The edge | `FirstCaustic`, `MetricLightSheets` | derive area evolution and the integrated bound up to the requested cut or the first caustic |
+| The edge | `FlatLightSheet` | verify unit area and continuation to any finite cut along a straight ray in Minkowski space |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
@@ -723,7 +733,7 @@ Each file follows one step of the page.
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
-| The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
+| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity and entropy hypotheses on specified geodesics |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |

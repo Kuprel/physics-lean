@@ -1,12 +1,14 @@
 import FromAxioms.PalatiniVariation
 import FromAxioms.LightSheets
+import FromAxioms.MetricLightSheets
 
 /-!
 # From the metric variation to the integrated entropy bound
 
-The data along the beam contain only the frame, optical and entropy
-hypotheses. Riemann symmetries and the source relation used by the entropy
-proof follow from the chart and local action.
+The general result accepts optical and entropy hypotheses along beams.
+For specified smooth geodesics, `integrated_from_generators` constructs
+the optical data up to the first caustic or the final cut. In both cases
+the source relation follows from the chart and the local action.
 -/
 namespace FromAxioms.EinsteinSheet
 open Matrix Curvature FirstOrderAction PalatiniVariation LightSheets
@@ -78,6 +80,46 @@ theorem integrated {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (∫ y, (B y).entropy (L y) ∂μ) ≤
       ((∫ y, (B y).area 0 ∂μ) - ∫ y, (B y).area (L y) ∂μ) / (4 * (G * ℏ)) :=
   light_sheet_bound μ B L hg hh (H.mono fun _ h => conditions M h) hs ha hb
+
+/-! ## Specified generators -/
+
+open RayTransport MetricLightSheets Rays
+
+/-- A stationary local metric action and the independent matter conditions.
+The stress and its null contraction are measured in the generator's chart. -/
+structure StationaryFlux (a : Arc) (m : Matter) (G ℏ c : ℝ) : Prop where
+  source : ∃ M : Model (SmoothFn 4) G, M.δ = smoothD 4 ∧ M.g = a.g ∧ M.gi = a.q ∧
+    ∀ t ∈ Icc 0 c, m.stress t = atPoint M.T (a.x t)
+  flow : ContinuousOn m.flux (Icc 0 c)
+  rate : ∀ t ∈ Ioo 0 c, HasDerivAt m.flux (m.rate t) t
+  gradient : ∀ t ∈ Ioo 0 c, m.rate t ≤ 2 * π / ℏ * Horizon.quad (m.stress t) (a.v t)
+  initial : m.flux 0 ≤ 0
+
+theorem StationaryFlux.laws {a : Arc} {m : Matter} {G ℏ c : ℝ} (h : StationaryFlux a m G ℏ c) :
+    Laws a m G ℏ c := by
+  refine ⟨?_, h.flow, h.rate, h.gradient⟩
+  obtain ⟨M, hd, hg, hq, hT⟩ := h.source
+  have he := field M
+  rw [hd, hg, hq] at he
+  intro t ht
+  rw [hT t ht]
+  refine ⟨ev (a.x t) ((1 / 2 : ℝ) • scalar (smoothD 4) (LC a.g a.q) a.q) - M.Λ, ?_⟩
+  ext i j
+  have hentry := congrArg (ev (a.x t)) (congrFun (congrFun he i) j)
+  simp only [einstein, ric, LC, atPoint, Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply,
+    smul_eq_mul, Matrix.map_apply, map_add, map_sub, map_mul, map_smul] at hentry ⊢
+  linarith
+
+/-- The action-to-entropy theorem on specified smooth arcs, with every
+optical input constructed from the metric and the initial null direction. -/
+theorem integrated_from_generators {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [IsFiniteMeasure μ] (a : X → Arc) (m : X → Matter) {G ℏ : ℝ} (hg : 0 < G) (hh : 0 < ℏ)
+    (h : ∀ᵐ y ∂μ, StationaryFlux (a y) (m y) G ℏ (a y).solution.stop)
+    (hs : Integrable (fun y => ((a y).solution.beam (m y)).entropy (a y).solution.stop) μ)
+    (ha : Integrable (fun y => (a y).solution.area (a y).solution.stop) μ) :
+    (∫ y, ((a y).solution.beam (m y)).entropy (a y).solution.stop ∂μ) ≤
+      (μ.real univ - ∫ y, (a y).solution.area (a y).solution.stop ∂μ) / (4 * (G * ℏ)) :=
+  integrated_bound μ a m hg hh (h.mono fun _ hy => ⟨hy.laws, hy.initial⟩) hs ha
 
 end
 end FromAxioms.EinsteinSheet
