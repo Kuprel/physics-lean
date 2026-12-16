@@ -1,3 +1,120 @@
+CRITICAL PATH
+=============
+
+purification
+  - Root fidelity F equals the maximal purification overlap. Trace distance D
+    obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
+
+no-signalling
+  - A unital map with local Kraus operators fixes spacelike observables.
+    Conditioning on one outcome can change the distant state while leaving its
+    outcome-averaged marginal unchanged.
+  - Local field observables in spacelike separated regions commute, so operations
+    localized in those regions cannot signal to each other.
+  - Bounded finite-range spin interactions admit infinite-volume local dynamics
+    with a Lieb–Robinson bound on commutators outside the effective propagation
+    cone.
+  - In ideal qubit teleportation, sender outcomes are uniform and the receiver’s
+    state before the classical message is independent of the input. The
+    outcome-dependent correction restores the input.
+
+gibbs-entropy-maximum
+  - For a finite Hamiltonian, passive states commute with it and populations never
+    increase across strictly increasing energies. Complete passivity holds exactly
+    for nonnegative-temperature Gibbs states and ground-space states.
+  - Finite-range translation-invariant quantum spin Hamiltonians on growing boxes
+    have a thermodynamic free energy density independent of free or periodic
+    boundaries, with boundary error of surface order.
+  - For the infinite zero-field nearest-neighbour Ising chain with coupling J > 0,
+    the free energy per site is −log(2 cosh(βJ))/β and the correlation length is
+    −1/log tanh(βJ) in lattice units. Both are analytic for 0 < β < ∞. On the
+    square lattice the spontaneous magnetization is positive for sufficiently
+    large β.
+  - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
+    coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
+    c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.
+  - The first response of a thermal state to a weak time-dependent perturbation is
+    the Kubo response. The KMS condition relates dissipation to equilibrium
+    fluctuations.
+  - For a finite system driven unitarily from a Gibbs state at β, two energy
+    measurements give ⟨exp(−βW)⟩ = exp(−βΔF) and ⟨W⟩ ≥ ΔF. For the time-reversed
+    protocol starting in the final Gibbs ensemble, P_F(W) = exp(β(W−ΔF)) P_R(−W).
+
+equal-subsystem-entropies
+  - For a Haar-random pure state on m × n dimensions with m ≤ n, mean subsystem
+    entropy in nats is ∑_{k=n+1}^{mn} 1/k − (m−1)/(2n). Fluctuations vanish as
+    both dimensions grow.
+  - For independent copies of a bipartite pure state, asymptotic singlet
+    concentration and dilution rates both equal reduced entropy in bits.
+
+perfect-readout-capacity
+  - The classical capacity of a finite memoryless classical-to-quantum channel
+    with collective decoding equals its optimized Holevo information.
+
+charge-quantization-from-anomalies
+  For SU(N) with tr(TᵃTᵇ) = δᵃᵇ/2, C_F = (N²−1)/(2N) and C_A = N. For an SU(3)
+  quark–antiquark pair, ∑ₐ Tᵃ ⊗ (−Tᵃᵀ) has eigenvalues −4/3 on the singlet and 1/6
+  on the octet.
+
+fine-structure-constant
+  - In SU(N) gauge theory with n_f fundamental Dirac flavours, μ dg/dμ =
+    −(11N−2n_f)g³/(48π²) + O(g⁵). One-loop asymptotic freedom holds iff n_f <
+    11N/2, hence for at most 16 flavours in QCD.
+  - The one-loop photon two-point function gives logarithmic charge running above
+    a charged fermion threshold and decoupling at low energy in a physical
+    subtraction scheme.
+
+lattice-dispersion
+  At fixed periodic volume, wave packet evolution converges as grid spacing
+  vanishes, with separate bounds on sampling and dispersion errors on each
+  specified momentum band.
+
+charged-scalar-field
+  - Reflection-positive scalar Schwinger functions with the required regularity
+    and growth bounds reconstruct positive-energy time evolution and Minkowski
+    vacuum correlators.
+  - In two spacetime dimensions a weak stable quartic interaction admits a massive
+    cutoff-free scalar field satisfying the field axioms with nonzero connected
+    four-point function.
+  - For stable massive scalars, the LSZ mass-shell limits of time-ordered
+    correlators give the scattering amplitude with one wavefunction residue factor
+    per external leg.
+  - Forest subtraction makes each order of massive four-dimensional scalar
+    perturbation theory finite at nonexceptional momenta, including overlapping
+    ultraviolet subdivergences.
+  - For canonical single-field slow roll in the adiabatic vacuum, the leading
+    dimensionless spectra at k = aH are P_R = H²/(8π²εM²) and P_T = 2H²/(π²M²),
+    with reduced Planck mass M, ε = −Ḣ/H² and ℏ = c = 1.
+
+wightman-reconstruction
+  Exponential decay of Euclidean correlations implies a spectral gap. Let H ≥ 0
+  be self-adjoint with unit vacuum Ω and HΩ = 0. For a common Δ > 0, suppose
+  each ψ in a dense subset of Ω⊥ satisfies ⟨ψ, exp(−tH)ψ⟩ ≤ C_ψ exp(−Δt)
+  for all t ≥ 0 with C_ψ finite. Then H has no spectrum in (0,Δ).
+
+hawking-temperature
+  - After collapse to a Schwarzschild black hole, a massless scalar has late-time
+    outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.
+    There is no compensating incoming thermal flux.
+  - Stationary Einstein–Maxwell black holes have constant surface gravity κ and
+    obey dM = κ dA/(8πG) + Ω dJ + Φ dQ. The Hawking temperature gives S = A/(4Gℏ)
+    up to an additive constant for c = k_B = 1.
+  - For Schwarzschild radial modes normalized to unit incident flux, the
+    transmitted fraction is Γ_ℓ = 1−|R_ℓ|² with reflection amplitude R_ℓ. The
+    scalar luminosity at infinity is ∑_ℓ (2ℓ+1)∫₀^∞ ℏω N_ℓ(ω) dω/(2π).
+  - In geometrized units Kerr is vacuum in regular horizon coordinates. For a =
+    J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
+    √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
+    ∂ₜ+(a/D)∂φ, area is 4πD and κ = (r₊−M)/D.
+
+correlated-bath-heat-cost
+  Let M > m₀ > 0. At each mass m, the exterior and a bath with Gibbs marginal at
+  ℏ/(8πGm) interact unitarily. The bath absorbs heat equal to the mass increment.
+  If pre-step mutual informations sum to at most C, the limiting exterior entropy
+  drop from m₀ to M as the mesh vanishes is at most 4πG(M²−m₀²)/ℏ + C for finite
+  entropies in nats.
+  Proved in Lean by CorrelatedBath.limiting.
+
 ASSUMPTIONS
 ===========
 
@@ -348,11 +465,6 @@ gauge-anomaly-cancellation
   - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
     and lepton family with all colours cancels it.
 
-charge-quantization-from-anomalies
-  For SU(N) with tr(TᵃTᵇ) = δᵃᵇ/2, C_F = (N²−1)/(2N) and C_A = N. For an SU(3)
-  quark–antiquark pair, ∑ₐ Tᵃ ⊗ (−Tᵃᵀ) has eigenvalues −4/3 on the singlet and 1/6
-  on the octet.
-
 majorana-charge-quantization
   A nonsingular complex symmetric Majorana mass matrix with distinct singular
   values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
@@ -366,10 +478,6 @@ particle-hilbert-spaces
   - On a dense invariant domain of smooth vectors, the generators satisfy the
     Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
     Casimir fixes mass on each irreducible family.
-
-perfect-readout-capacity
-  - The classical capacity of a finite memoryless classical-to-quantum channel
-    with collective decoding equals its optimized Holevo information.
 
 curved-spacetime-maxwell
   On a globally hyperbolic spacetime, admissible Maxwell data propagate the
@@ -434,28 +542,6 @@ cp-violation-three-families
   sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
   At N = 3 two different up-type mass ratios can give the same CP-violating V.
 
-gibbs-entropy-maximum
-  - For a finite Hamiltonian, passive states commute with it and populations never
-    increase across strictly increasing energies. Complete passivity holds exactly
-    for nonnegative-temperature Gibbs states and ground-space states.
-  - Finite-range translation-invariant quantum spin Hamiltonians on growing boxes
-    have a thermodynamic free energy density independent of free or periodic
-    boundaries, with boundary error of surface order.
-  - For the infinite zero-field nearest-neighbour Ising chain with coupling J > 0,
-    the free energy per site is −log(2 cosh(βJ))/β and the correlation length is
-    −1/log tanh(βJ) in lattice units. Both are analytic for 0 < β < ∞. On the
-    square lattice the spontaneous magnetization is positive for sufficiently
-    large β.
-  - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
-    coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
-    c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.
-  - The first response of a thermal state to a weak time-dependent perturbation is
-    the Kubo response. The KMS condition relates dissipation to equilibrium
-    fluctuations.
-  - For a finite system driven unitarily from a Gibbs state at β, two energy
-    measurements give ⟨exp(−βW)⟩ = exp(−βΔF) and ⟨W⟩ ≥ ΔF. For the time-reversed
-    protocol starting in the final Gibbs ensemble, P_F(W) = exp(β(W−ΔF)) P_R(−W).
-
 locc-entanglement
   - Separable states have positive partial transpose. For two qubits the converse
     holds. The noisy singlet is separable iff v ≤ 1/3.
@@ -477,21 +563,6 @@ horizon-temperature
     t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
     2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
     −1/3. For w = −1 the exponential solution has only a future event horizon.
-
-hawking-temperature
-  - After collapse to a Schwarzschild black hole, a massless scalar has late-time
-    outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.
-    There is no compensating incoming thermal flux.
-  - Stationary Einstein–Maxwell black holes have constant surface gravity κ and
-    obey dM = κ dA/(8πG) + Ω dJ + Φ dQ. The Hawking temperature gives S = A/(4Gℏ)
-    up to an additive constant for c = k_B = 1.
-  - For Schwarzschild radial modes normalized to unit incident flux, the
-    transmitted fraction is Γ_ℓ = 1−|R_ℓ|² with reflection amplitude R_ℓ. The
-    scalar luminosity at infinity is ∑_ℓ (2ℓ+1)∫₀^∞ ℏω N_ℓ(ω) dω/(2π).
-  - In geometrized units Kerr is vacuum in regular horizon coordinates. For a =
-    J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
-    √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
-    ∂ₜ+(a/D)∂φ, area is 4πD and κ = (r₊−M)/D.
 
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
@@ -563,43 +634,9 @@ ads-scalar-modes
     stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
 
-purification
-  - Root fidelity F equals the maximal purification overlap. Trace distance D
-    obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
-
-charged-scalar-field
-  - Reflection-positive scalar Schwinger functions with the required regularity
-    and growth bounds reconstruct positive-energy time evolution and Minkowski
-    vacuum correlators.
-  - In two spacetime dimensions a weak stable quartic interaction admits a massive
-    cutoff-free scalar field satisfying the field axioms with nonzero connected
-    four-point function.
-  - For stable massive scalars, the LSZ mass-shell limits of time-ordered
-    correlators give the scattering amplitude with one wavefunction residue factor
-    per external leg.
-  - Forest subtraction makes each order of massive four-dimensional scalar
-    perturbation theory finite at nonexceptional momenta, including overlapping
-    ultraviolet subdivergences.
-  - For canonical single-field slow roll in the adiabatic vacuum, the leading
-    dimensionless spectra at k = aH are P_R = H²/(8π²εM²) and P_T = 2H²/(π²M²),
-    with reduced Planck mass M, ε = −Ḣ/H² and ℏ = c = 1.
-
-lattice-dispersion
-  At fixed periodic volume, wave packet evolution converges as grid spacing
-  vanishes, with separate bounds on sampling and dispersion errors on each
-  specified momentum band.
-
 colour-singlet-charges
   For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
   minus the per-flavour quark condensate in the chiral limit.
-
-fine-structure-constant
-  - In SU(N) gauge theory with n_f fundamental Dirac flavours, μ dg/dμ =
-    −(11N−2n_f)g³/(48π²) + O(g⁵). One-loop asymptotic freedom holds iff n_f <
-    11N/2, hence for at most 16 flavours in QCD.
-  - The one-loop photon two-point function gives logarithmic charge running above
-    a charged fermion threshold and decoupling at low energy in a physical
-    subtraction scheme.
 
 light-and-gravity-wave-speed
   In transverse traceless gauge, freely falling masses separated along n have
@@ -691,26 +728,6 @@ measurement-disturbance
   - For a qubit dephasing model with pure environment records of overlap magnitude
     e^(−γt), the off-diagonal magnitude is multiplied by e^(−γt) and record trace
     distance is √(1−e^(−2γt)).
-
-equal-subsystem-entropies
-  - For a Haar-random pure state on m × n dimensions with m ≤ n, mean subsystem
-    entropy in nats is ∑_{k=n+1}^{mn} 1/k − (m−1)/(2n). Fluctuations vanish as
-    both dimensions grow.
-  - For independent copies of a bipartite pure state, asymptotic singlet
-    concentration and dilution rates both equal reduced entropy in bits.
-
-no-signalling
-  - A unital map with local Kraus operators fixes spacelike observables.
-    Conditioning on one outcome can change the distant state while leaving its
-    outcome-averaged marginal unchanged.
-  - Local field observables in spacelike separated regions commute, so operations
-    localized in those regions cannot signal to each other.
-  - Bounded finite-range spin interactions admit infinite-volume local dynamics
-    with a Lieb–Robinson bound on commutators outside the effective propagation
-    cone.
-  - In ideal qubit teleportation, sender outcomes are uniform and the receiver’s
-    state before the classical message is independent of the input. The
-    outcome-dependent correction restores the input.
 
 superposed-causal-orders
   For a control qubit selecting VU or UV on a finite target, U = X and V = Z
