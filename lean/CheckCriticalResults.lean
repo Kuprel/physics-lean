@@ -47,6 +47,7 @@ import FromAxioms.MidpointNullCut
 import FromAxioms.NullCutApproximation
 import FromAxioms.NullAlgebraGraphs
 import FromAxioms.BoundedCutApproximation
+import FromAxioms.FiniteCutReduction
 
 /-!
 # Critical Path proof audit
@@ -118,6 +119,14 @@ be inspected independently of the other theorem groups.
   complementary algebra. A single graph test gives a C/(1+r)² bound.
   The proof includes integrability for all three cuts and the limit,
   using Lebesgue measure on positive spectral parameters.
+* RelativeGraph.finite_recovery removes the uniform bound for nested
+  von Neumann algebras. Starting from finite relative entropy at a
+  single cut, truncation in the algebra gives a sequence converging
+  in norm and in entropy at that cut and every later cut. A second
+  test at √r bounds all spectral integrands by an integrable function
+  of the original state. RelativeGraph.finite_reduction reduces the
+  midpoint argument to vectors prepared by individual bounded
+  operators. Regular cocycles for those vectors still need proof.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -457,3 +466,18 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.RelativeGraph.spectral_continuity
 #print axioms FromAxioms.RelativeGraph.recover
 #print axioms FromAxioms.RelativeGraph.bounded
+#print axioms FromAxioms.RelativeGraph.truncate_mem
+#print axioms FromAxioms.RelativeGraph.truncate_norm
+#print axioms FromAxioms.RelativeGraph.truncate_error
+#print axioms FromAxioms.RelativeGraph.minimal
+#print axioms FromAxioms.RelativeGraph.approx_loss
+#print axioms FromAxioms.RelativeGraph.bounded_prep
+#print axioms FromAxioms.RelativeGraph.res_identity
+#print axioms FromAxioms.RelativeGraph.res_vanish
+#print axioms FromAxioms.RelativeGraph.prepare_sequence
+#print axioms FromAxioms.RelativeGraph.two_scales
+#print axioms FromAxioms.RelativeGraph.domination
+#print axioms FromAxioms.RelativeGraph.envelope_integrable
+#print axioms FromAxioms.RelativeGraph.finite_recovery
+#print axioms FromAxioms.RelativeGraph.finite_reduction
+#print axioms FromAxioms.CutEntropy.Approximable.limit

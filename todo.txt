@@ -8,9 +8,9 @@ charged-scalar-field
 
 null-geodesic-focusing
   - For the free scalar on a locally stationary null cut, realize
-    nested algebras, vacuum boosts and complementary cocycles, extend
-    entropy recovery beyond uniformly bounded preparations and
-    identify the transverse variation of vacuum-subtracted entropy.
+    the nested algebras and vacuum boost, derive regular complementary
+    cocycles for bounded preparations, and identify the transverse
+    variation of vacuum-subtracted entropy to prove the local QNEC.
 
 ASSUMPTIONS
 ===========
