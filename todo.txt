@@ -368,10 +368,6 @@ particle-hilbert-spaces
     Casimir fixes mass on each irreducible family.
 
 perfect-readout-capacity
-  - A finite code corrects erasure of a known region iff all logical observables
-    are reconstructible on its complement. There exists a finite code with
-    complementary recovery and a state-independent area term in the boundary
-    entropy.
   - The classical capacity of a finite memoryless classical-to-quantum channel
     with collective decoding equals its optimized Holevo information.
 
