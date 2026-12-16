@@ -195,6 +195,7 @@ import FromAxioms.BroadcastBasis
 import FromAxioms.Cloning
 import FromAxioms.Stinespring
 import FromAxioms.CausalCircuit
+import FromAxioms.RootFidelity
 import FromAxioms.ComplementRecovery
 import FromAxioms.FlaggedErasure
 import FromAxioms.ErasureOverlap
@@ -1141,6 +1142,7 @@ Each file follows one step of the page.
 | 5 | `Broadcast`, `BroadcastBasis`, `Cloning` | exact broadcasting of commuting states and the pure-state cloning criterion |
 | 5 | `Stinespring` | minimum environment dimension, unitary equivalence of dilations and pure-input implementation |
 | 5 | `CausalCircuit` | recursive Choi normalization iff sequential isometries with finite memory |
+| 5 | `RootFidelity` | Uhlmann overlap, both trace-distance inequalities and data processing for channels |
 | 5 | `ComplementRecovery` | erasure versus operator reconstruction and a complementary code with a fixed entropy offset |
 | 5 | `FlaggedErasure` | complementary flagged erasure channels and explicit antidegrading operation at and above one half |
 | 5 | `ErasureOverlap`, `ErasureWires`, `ErasureLaw`, `ErasureRate` | approximate two-pattern Singleton inequality, erasure capacity converse and exact zero-capacity regime |

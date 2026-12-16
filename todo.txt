@@ -4,6 +4,8 @@ CRITICAL PATH
 purification
   - Root fidelity F equals the maximal purification overlap. Trace distance D
     obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
+    Proved in Lean by RootFidelity.uhlmann, RootFidelity.lower,
+    RootFidelity.upper and RootFidelity.data_processing.
 
 no-signalling
   - A unital map with local Kraus operators fixes spacelike observables.
