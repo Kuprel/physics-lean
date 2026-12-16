@@ -1017,6 +1017,7 @@ import FromAxioms.StoneCayley
 import FromAxioms.EuclideanDecay
 import FromAxioms.EuclideanGap
 import FromAxioms.HeatGenerator
+import FromAxioms.ComplexOrbit
 import FromAxioms.StoneMultiplier
 import FromAxioms.StoneSpectral
 import FromAxioms.StoneConverse
@@ -1245,6 +1246,7 @@ Each file follows one step of the page.
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
 | 4 | `EuclideanDecay`, `EuclideanGap` | The spectral gap of an unbounded Hamiltonian from dense Euclidean decay |
 | 4 | `HeatGenerator` | Self-adjoint Hamiltonian of a strongly continuous symmetric heat semigroup and spectral exclusion from decay |
+| 4 | `ComplexOrbit` | Complexification of real excitations with an orthogonal vacuum and preservation of the heat bound |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
 | 4 | `MeasurableClock`, `FiniteClock` | Stationary time composition and continuous probabilities from finite A1, A9 and A19 |
 | 4 | `SchrodingerEvolution` | One Hermitian generator for all intervals on the original finite laboratory, with the vector equation and phase choice |
