@@ -20,7 +20,9 @@ positive size. It does not assert that a family satisfying the sources
 exists. A15 to A18 share one embedding for each complete distinguishing
 readout and choice of omitted outcome (FromAxioms.TestExtension.Subspaces).
 
-A19 to A26 use lean/FromAxioms/PhysicalSources.lean. A20 and A21 refer to
+A19 to A26 use lean/FromAxioms/PhysicalSources.lean. FiniteClock.lean
+adds the finite clock clause of A19. The general frame comparison alone
+does not impose time regularity. A20 and A21 refer to
 the same controlled influences. A23 to A26 refer to one realizable neutral
 pair, with signed inward acceleration measured beyond the sum of the
 radii. Subtract the screen's own field before comparing accelerations.
@@ -152,8 +154,15 @@ the intermediate face if it preserves the final one.
 
 A19. Local relativity
 FromAxioms.SourceNode.A19
+FromAxioms.SourceNode.A19.finiteClock
 The same local protocol and event have the same probability in every local
 inertial frame.
+
+For an isolated finite system, each clock reading t labels a reversible
+change D(t) from a common reference. The change from a to b carries D(a)
+to D(b). Shifting both readings by the same amount leaves every preparation
+and test probability unchanged. For each preparation and test, the
+probability from time zero to t is Borel measurable as a function of t.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

@@ -52,11 +52,6 @@ given-two-derivative-electromagnetism
   the quadratic two-vector model bounds an attainable energy from above, with
   one vacuum offset and one A22 generator for all trials.
 
-given-stationary-time-law
-  The isolated system’s reversible propagators compose across successive time
-  intervals. Continuous probability readings determine their topology, and a
-  common shift of both clock readings represents the same A19 experiment.
-
 given-free-light-mode
   For positive heavy mass and the calibrated trial energies, the source-free
   two-vector equations admit a homogeneous static solution with nonzero light
@@ -71,6 +66,11 @@ given-polarization-intensities
   For both magnetic-torus probes with normalized profiles, fixed geometry and a
   common polarization offset, I(+1)−I(0) and I(−1)−I(0) tend to zero as the array
   grows.
+
+given-stationary-time-law
+  For general Hilbert spaces, derive unitary propagators that compose across
+  intervals, are invariant under a common shift of both times and act
+  continuously on each vector. The finite case follows from A1 to A19.
 
 given-charged-species
   A species of nonzero electric charge exists for the like-charge exchange

@@ -434,7 +434,7 @@
 
 <!-- ================= STEP 4 ================= -->
 <section id="step-4">
-  <p class="eyebrow">Step 4 <span class="uses">drawing on <a class="chip" href="#step-2">Step 2</a><a class="chip" href="#step-3">Step 3</a><a class="chip" href="#a2">A2</a><a class="chip" href="#a11">A11</a><span class="chip">stationary evolution</span></span></p>
+  <p class="eyebrow">Step 4 <span class="uses">drawing on <a class="chip" href="#step-2">Step 2</a><a class="chip" href="#step-3">Step 3</a><a class="chip" href="#a2">A2</a><a class="chip" href="#a11">A11</a><a class="chip" href="#a19">A19</a></span></p>
   <h2>The ball is a qubit</h2>
   <p>Keep the north pole we chose in Step 3 and call its direction \(z\). A point in the ball now has three coordinates, \(\mathbf r=(x,y,z)\). We can pack the same three numbers into a 2×2 matrix.</p>
   <div class="say">
@@ -473,7 +473,9 @@
 
   <h3>Why time evolution is the Schrödinger equation</h3>
   <p>A reversible change that starts at the identity and varies continuously is a rotation of the ball. A reflection would reverse the orientation of the axes, and that cannot happen along a continuous path of length-preserving maps.</p>
-  <p>Now leave the bit alone under constant conditions. Write \(R(t)\) for its rotation after time \(t\). A2 lets us compose two such rotations. We add a law for the clock. The rotation depends continuously on elapsed time alone, and \(R(t+s)=R(s)R(t)\). A11 lets us choose a path between pure states, but it leaves open which path a clock will trace. The extra time law gives steady rotation about a fixed axis, possibly at zero speed.</p>
+  <p>Leave the bit alone and read a clock. Compare two runs, one from 2 to 5 and another from 7 to 10. The <a href="#a19">finite clock clause of A19</a> gives the same odds in both runs. Since the tests distinguish preparations, the two runs make the same change. Comparing successive readings of one history gives \(R(s+t)=R(s)R(t)\).</p>
+  <p>A19 also requires the odds to be Borel measurable in time. A finite list of preparations spans the state space. On a set of times of positive measure, the coordinates of an evolving preparation are as close together as we wish. Differences between those times cover a short interval around zero. Every test gives a probability between zero and one on the basis preparations, so the coordinate bound controls every test after any common time shift. This gives <a href="../#finite-clock-law">continuity at every time</a>.</p>
+  <p>In the reconstructed coordinates, the changes can be represented by <a href="../#continuous-unitary-lift">one continuous family of unitary matrices</a>. Their phases can be chosen to make the time law exact. The group law and continuity then give a derivative and one fixed <a href="../#schrodinger-evolution">Hermitian generator</a>. For a bit this means steady rotation about a fixed axis, possibly at zero speed.</p>
   <div class="say">
     <span class="say-k">In words</span>
     <p>The state swings around a fixed axis at a constant rate. Written with matrices, that sentence is the Schrödinger equation.</p>
@@ -640,7 +642,7 @@
         <tr><td>States are vectors in a complex Hilbert space, or more generally density matrices</td><td>The ball and its dimension (Steps 1 to 3), matrix coordinates for one bit (Step 4), and the register and face arguments under the stated laboratory assumptions (Step 5)</td></tr>
         <tr><td>Superposition</td><td>A11 within one pure-state sector, the sphere of pure states and its complex vector description (Steps 1 to 4)</td></tr>
         <tr><td>The Born rule</td><td>Straight-line probabilities on the ball (Step 2), then the trace pairing and classical processing on a register (Step 5)</td></tr>
-        <tr><td>Unitary evolution and the Schrödinger equation</td><td>Rotations connected to the identity, plus the continuous, stationary law for elapsed time (Step 4)</td></tr>
+        <tr><td>Unitary evolution and the Schrödinger equation</td><td>Finite reconstruction and measurable clock probabilities under A19 (Step 4)</td></tr>
         <tr><td>Composite systems use the tensor product</td><td>Local tests and independent preparations (Step 3), together with the reconstruction in Step 5</td></tr>
         <tr><td>Entanglement</td><td>Pure states on the two-level face selected using A15, with the pair controls of Steps 3 and 5</td></tr>
       </tbody>
@@ -667,8 +669,8 @@
   <h3 class="wide">Local experiments and the limits on signals</h3>
   <ol class="axioms wide principles" start="19">
     <li id="a19"><a class="ax-id" href="../#a19-local-relativity" title="A19 on the proof map">A19</a>
-      <div class="ax-main"><h4>Local relativity</h4><p>The same local protocol and event have the same probability in every local inertial frame.</p></div>
-      <p class="ax-read">Observers who describe the same apparatus and outcome in different local frames agree on the odds.</p></li>
+      <div class="ax-main"><h4>Local relativity</h4><p>The same local protocol and event have the same probability in every local inertial frame. In an isolated finite system the clock labels reversible changes from a common reference. Shifting both endpoints preserves every probability. For each preparation and test the probability from time zero is Borel measurable in the end time.</p></div>
+      <p class="ax-read">Moving the zero of the clock leaves the odds unchanged. The extra measurability condition makes the times when the probability exceeds a chosen threshold a Borel set.</p></li>
     <li id="a20"><a class="ax-id" href="../#a20-forward-causality" title="A20 on the proof map">A20</a>
       <div class="ax-main"><h4>Forward causality</h4><p>Each controlled influence has nonnegative elapsed time in every local inertial frame.</p></div>
       <p class="ax-read">An observer can never date the arrival of a controlled message before it was sent.</p></li>
@@ -1230,7 +1232,7 @@
       <ul>
         <li>Three dimensions of space and one of time</li>
         <li>Finite weighted preparation spaces and the operations specified in A1 to A18</li>
-        <li>Stationary time evolution, frame and clock laws, and access to the signals used in Step 6</li>
+        <li>Measurable clock probabilities in A19, strongly continuous translations for general Hilbert spaces, and the frame and signal assumptions of Step 6</li>
         <li>A common energy reference, a future-cone spectrum and local fields with spacelike commutation</li>
         <li>A massless spin-2 channel that accounts for the neutral-pair tail, connected collision tests and a metric action</li>
         <li>The cast: which carriers exist, three families of matter, the lopsided weak force and one Higgs field</li>
@@ -1294,8 +1296,8 @@
   <p>A separate page draws all of this as one picture: the <a href="../">proof map</a>. Each result has its own box. Arrows track proof dependencies. The <a href="../#unsolved">open problems</a> link to related results and individual Lean targets.</p>
 
   <div class="lean-stats wide">
-    <div class="stat"><span class="v">12357</span><span class="k">theorems and lemmas accepted by Lean</span></div>
-    <div class="stat"><span class="v">1132 files</span><span class="k">197,942 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">12471</span><span class="k">theorems and lemmas accepted by Lean</span></div>
+    <div class="stat"><span class="v">1148 files</span><span class="k">200,351 lines of definitions, statements and proofs</span></div>
     <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
     <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
   </div>
@@ -1385,6 +1387,8 @@
         <li>Its eigenvalues are exactly \(\tfrac12(1\pm|\mathbf r|)\), and both occur. <span class="refs"><button type="button" class="ref" data-lean="Qubit:ρ_eigenvalues_iff">ρ_eigenvalues_iff</button></span></li>
         <li>The rule of Step 2 becomes the trace rule: \(\operatorname{tr}(\rho\rho')=\tfrac12(1+\mathbf r\cdot\mathbf r')\). <span class="refs"><button type="button" class="ref" data-lean="FiniteQubit:bloch_ball_qubit">bloch_ball_qubit</button><button type="button" class="ref" data-lean="Qubit:born_rule">born_rule</button></span></li>
         <li>The matrix \(U(\theta)=e^{-i\theta\sigma_z/2}\) is unitary and turns the ball about the \(z\) axis by the angle \(\theta\). A full turn gives \(U(2\pi)=-1\). <span class="refs"><button type="button" class="ref" data-lean="Qubit:U_unitary">U_unitary</button><button type="button" class="ref" data-lean="Qubit:U_rotates">U_rotates</button><button type="button" class="ref" data-lean="Qubit:U_two_pi">U_two_pi</button></span></li>
+        <li>A1 and A9 turn the clock comparison in A19 into equality of reversible changes. Intervals compose, and Borel measurability of probabilities gives continuity. <span class="refs"><button type="button" class="ref" data-lean="FiniteClock:A19.finiteClock">A19.finiteClock</button><button type="button" class="ref" data-lean="MeasurableClock:small_differences">small_differences</button><button type="button" class="ref" data-lean="MeasurableClock:continuous_readings">continuous_readings</button><button type="button" class="ref" data-lean="FiniteClock:finite_clock_law">finite_clock_law</button></span></li>
+        <li>In the original finite laboratory one Hamiltonian gives the change on every time interval. Schrödinger’s equation holds for every initial vector. Separate choices of matrices can be rephased to the same continuous group. <span class="refs"><button type="button" class="ref" data-lean="SchrodingerEvolution:schrodinger_evolution">schrodinger_evolution</button><button type="button" class="ref" data-lean="SchrodingerEvolution:Solution.history">Solution.history</button><button type="button" class="ref" data-lean="SchrodingerEvolution:Solution.state">Solution.state</button><button type="button" class="ref" data-lean="SchrodingerEvolution:continuous_unitary_lift">continuous_unitary_lift</button></span></li>
         <li>A self-adjoint generator determines a unique strongly continuous unitary group. On the generator domain the group obeys Schrödinger’s equation. <span class="refs"><button type="button" class="ref" data-lean="Stone:equation">equation</button> <button type="button" class="ref" data-lean="StoneConverse:stone_iff">stone_iff</button></span></li>
         <li>Continuity is enough for the Schr&ouml;dinger equation. Any family of unitary changes that composes in time and varies continuously has a rate of change at every moment, and obeys \(dU/dt=-iHU\) with one Hermitian \(H\). Continuity at time zero alone is enough. <span class="refs"><button type="button" class="ref" data-lean="Continuity:continuous_of_continuousAt_zero">continuous_of_continuousAt_zero</button><button type="button" class="ref" data-lean="Continuity:schrodinger_from_continuity_at_zero">schrodinger_from_continuity_at_zero</button><button type="button" class="ref" data-lean="Continuity:one_parameter_group_differentiable">one_parameter_group_differentiable</button><button type="button" class="ref" data-lean="Continuity:schrodinger_from_continuity">schrodinger_from_continuity</button><button type="button" class="ref" data-lean="Continuity:schrodinger_for_matrices">schrodinger_for_matrices</button><button type="button" class="ref" data-lean="Qubit:schrodinger_solution">schrodinger_solution</button></span></li>
         <li>For any number of levels \(N\): at most \(N\) states, pure or mixed, can be told apart with certainty, and \(N\) can. The trace rule always returns a number from 0 to 1, and the chances of one measurement add up to 1. Unitary changes keep states valid and keep pure states pure. <span class="refs"><button type="button" class="ref" data-lean="Capacity:capacity_le">capacity_le</button><button type="button" class="ref" data-lean="Capacity:capacity_le_mixed">capacity_le_mixed</button><button type="button" class="ref" data-lean="Capacity:capacity_attained">capacity_attained</button><button type="button" class="ref" data-lean="Capacity:born_probability_valid">born_probability_valid</button><button type="button" class="ref" data-lean="Capacity:probabilities_sum_to_one">probabilities_sum_to_one</button><button type="button" class="ref" data-lean="Capacity:unitary_keeps_states">unitary_keeps_states</button></span></li>
@@ -1393,7 +1397,7 @@
         <li>A permutation of the outcomes leaves that entropy fixed. Grouping the outcomes into blocks does not raise it: the entropy of the block sums is at most the entropy of the list. <span class="refs"><button type="button" class="ref" data-lean="Shannon:shannon_perm">shannon_perm</button><button type="button" class="ref" data-lean="Shannon:shannon_blockSum_le">shannon_blockSum_le</button></span></li>
         <li>For a positive semidefinite matrix the von Neumann entropy is \(-k\) times the trace of \(\rho\log\rho\). That equals the Shannon entropy of its eigenvalues. A unitary change leaves it fixed. Grouping those eigenvalues into blocks does not raise it: the entropy of the block sums is at most the von Neumann entropy. <span class="refs"><button type="button" class="ref" data-lean="Shannon:vonNeumann_eq_shannon">vonNeumann_eq_shannon</button><button type="button" class="ref" data-lean="Shannon:vonNeumann_unitary">vonNeumann_unitary</button><button type="button" class="ref" data-lean="Shannon:vonNeumann_blockSum_le">vonNeumann_blockSum_le</button></span></li>
       </ul>
-      <div class="rest"><b>Taken as given</b><p>The bit has the calibrated rotations of the preceding steps. A11 concerns paths between pure states. We separately assume continuous stationary time evolution. For an exact unitary group continuity at time zero suffices. For a projective family we assume a continuous matrix representative at every time.</p></div>
+      <div class="rest"><b>Source assumptions</b><p>The finite result uses A1 to A18 and the finite clock clause of A19. A11 concerns paths between pure states. The general Hilbert-space theorem still requires a strongly continuous unitary group.</p></div>
     </div>
 
     <div class="proof">
@@ -1624,7 +1628,7 @@
   <p>Several results originally taken from the literature now have Lean proofs under the hypotheses listed above.</p>
   <ul class="plain">
     <li><b>Step 2.</b> Lean checks the averaging argument and the passage from symmetry to the ball with the exact tests and face assumptions listed above.</li>
-    <li><b>Step 4.</b> For a finite-dimensional unitary group with the stationary time law, continuity suffices to derive the rate of change in the Schr&ouml;dinger equation.</li>
+    <li><b>Step 4.</b> The strengthened A19 and finite reconstruction give a continuous group with a single Hermitian generator. The observed clock evolution determines which Hamiltonian describes the system, up to an energy offset.</li>
     <li><b>Step 3.</b> Lean proves the classification of transitive rotation groups in odd ambient dimensions from five up and uses it to derive the three dimensions of the counted bit.</li>
     <li><b>Steps 3 to 5.</b> Finite complex quantum theory illustrates A9, A11 and the omitted-outcome construction in A15. Its local operations also satisfy a no-signalling identity. Relating that identity to controlled propagation in A20 and A21 requires a physical model. Real quantum theory fails A9 on a specific pair of states.</li>
     <li><b>Step 5.</b> For two bits, the states are the 4&times;4 density matrices up to a relabeling of one bit&rsquo;s coordinates. The odds follow the trace rule. Under the stated reachability, locality and subspace conditions, Lean also identifies the reversible changes with unitary conjugations and extends the result to every positive finite number of levels. Unentangled states stay within Bell's limit, and no exchange of separate operations and messages can lead from them to the singlet. One interaction between two bits generates every change of the pair.</li>

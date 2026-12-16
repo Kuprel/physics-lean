@@ -244,6 +244,37 @@ test('axiom evidence uses hypotheses in compiled proofs and respects the selecte
   assert.deepEqual(trace({lean: ['usesA', 'secondOnly'], mainProof: 'secondOnly'}), {});
 });
 
+test('the finite clock proof uses A19 and keeps general translations separate', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_STATUS: status } = ctx.window;
+  const m = build({ nodes, links, status, layout: require('../layout') });
+  const proof = 'SchrodingerEvolution:FromAxioms.FiniteData.schrodinger_evolution';
+  const clock = 'FiniteClock:FromAxioms.FiniteData.finite_clock_law';
+  const clause = 'FiniteClock:FromAxioms.SourceNode.A19.finiteClock';
+  const finite = 'schrodinger-evolution', general = 'given-stationary-time-law';
+  assert.equal(m.byId[finite].mainProof, proof);
+  assert.equal(m.byId['finite-clock-law'].mainProof, clock);
+  assert.deepEqual(new Set(m.info['finite-clock-law'].leanAxioms),
+    new Set(['a1-preparation-mixtures', 'a9-local-tomography', 'a19-local-relativity']));
+  for (const id of ['finite-clock-law', finite, 'continuous-unitary-lift']) {
+    assert.ok(m.info[id].strict, id);
+    assert.ok(m.ledger().rows.find(row => row.n.id === id).done, id);
+    assert.equal(m.info[id].axiomPaths['a19-local-relativity'].at(-1), clause);
+    assert.ok(!m.info[id].ancestors.has(general));
+  }
+  assert.deepEqual(new Set(m.info[finite].leanAxioms), new Set(m.axioms.slice(0, 19).map(n => n.id)));
+  assert.equal(links['finite-clock-law>' + finite].path.at(-1), clock);
+  assert.equal(links['finite-quantum-reconstruction>' + finite].path.at(-1),
+    m.byId['finite-quantum-reconstruction'].mainProof);
+  assert.equal(links[finite + '>continuous-unitary-lift'].path.at(-1), proof);
+  for (const id of ['stone-generator', 'joint-momentum-measure']) {
+    assert.ok(m.info[id].ancestors.has(general));
+    assert.equal(m.info[id].strict, false);
+  }
+});
+
 test('all green map results have checked foundations and agree with Status', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])

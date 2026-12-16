@@ -45,7 +45,7 @@ window.MAP_BRANCHES = [
       "pair-paths",
       "register-calibration",
       "observed-laboratories",
-      "given-stationary-time-law",
+      "given-stationary-time-law", "finite-clock-law",
       "measurement-mixtures",
       "test-extension",
       "pair-trace-rule", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
