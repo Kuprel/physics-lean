@@ -24,6 +24,7 @@ import FromAxioms.RegularHorizon
 import FromAxioms.NullEntropy
 import FromAxioms.IntervalReplica
 import FromAxioms.ContinuumCuts
+import FromAxioms.GroundFilter
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -145,3 +146,8 @@ import FromAxioms.ContinuumCuts
 #print axioms FromAxioms.HomologyCuts.Regulated.interfaces
 #print axioms FromAxioms.HomologyCuts.Regulated.strong_subadditivity
 #print axioms FromAxioms.HomologyCuts.Regulated.monogamy
+#print axioms FromAxioms.SchmidtArea.test_product
+#print axioms FromAxioms.SchmidtArea.test_rank
+#print axioms FromAxioms.SchmidtArea.ent_bound
+#print axioms FromAxioms.SchmidtArea.image
+#print axioms FromAxioms.SchmidtArea.area
