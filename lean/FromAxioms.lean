@@ -169,6 +169,9 @@ import FromAxioms.ClassicalContinuity
 import FromAxioms.TraceDistance
 import FromAxioms.EntropyContinuity
 import FromAxioms.EntropyMixing
+import FromAxioms.ColumnVariance
+import FromAxioms.ReducedColumn
+import FromAxioms.HaarEntropy
 import FromAxioms.ConditionalContinuity
 import FromAxioms.RelativeEntropy
 import FromAxioms.QuantumChannels
@@ -1157,6 +1160,7 @@ Each file follows one step of the page.
 | 5 | `Purifier` | Schmidt decomposition, unitary equivalence after padding and realization of ensembles |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
 | 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
+| 5 | `ColumnVariance`, `ReducedColumn`, `HaarEntropy` | Haar reduced entropy, a finite variance bound and vanishing fluctuations |
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
 | 5 | `CodeRecovery`, `FiveGraph` | Knill–Laflamme criterion, construction of a recovery channel and exact correction of arbitrary one-qubit noise on the five-cycle |
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
