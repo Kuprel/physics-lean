@@ -1,3 +1,4 @@
+import FromAxioms.SourceNode
 import FromAxioms.SoftDetector
 import FromAxioms.SpinTwoDetector
 
@@ -23,9 +24,7 @@ structure Bit (O : Operations W) where
   distinct : ∃ e : Module.Dual ℝ W, Set.MapsTo e O.states (Set.Icc 0 1) ∧
     e low < e high
 
-variable (B : Bit O) (a1 : Convex ℝ O.states)
-  (a12 : ∀ e : Module.Dual ℝ W, Set.MapsTo e O.states (Set.Icc 0 1) →
-    ∀ ε : ℝ, 0 < ε → ∃ f ∈ O.effects, ∀ x ∈ O.states, |f x - e x| < ε)
+variable (B : Bit O) (a1 : SourceNode.A1 O) (a12 : SourceNode.A12 O)
 
 include a12 in
 theorem contrast : ∃ f ∈ O.effects, f B.low < f B.high := by
@@ -49,7 +48,7 @@ theorem response (f : Module.Dual ℝ W) (z : ℂ) :
   ring
 
 variable {Frame Protocol Event : Type*} (prob : Frame → Protocol → Event → ℝ)
-  (a19 : ∀ i j t e, prob i t e = prob j t e)
+  (a19 : SourceNode.A19 prob)
 
 /-- The same protocol and event labels serve all three frame settings.
 An error vanishing at low frequency is allowed in each frame. -/
@@ -60,24 +59,32 @@ def realizes (signal : ℝ → ℝ → ℂ) : Prop :=
         (𝓝[>] 0) (𝓝 0)
 
 include a12 a19 in
-theorem cancel {signal : ℝ → ℝ → ℂ} {z d : ℂ}
+theorem equal_rates {signal : ℝ → ℝ → ℂ} {z : ℝ → ℂ}
     (model : realizes B a1 prob signal)
-    (limit : ∀ a : ℝ, Tendsto (signal a) (𝓝[>] 0) (𝓝 (z + (a:ℂ)*d))) : d = 0 := by
+    (limit : ∀ a, Tendsto (signal a) (𝓝[>] 0) (𝓝 (z a)))
+    (a : ℝ) (ha : a = 1 ∨ a = -1) : ‖z a‖^2 = ‖z 0‖^2 := by
   obtain ⟨f,hf,hlt⟩ := contrast B a12
   obtain ⟨frame,run,yes,h⟩ := model f hf
   have read (a : ℝ) (ha : a = 0 ∨ a = 1 ∨ a = -1) :
       Tendsto (fun ω => prob (frame 0) (run ω) (yes ω)) (𝓝[>] 0)
-        (𝓝 (output B f (z + (a:ℂ)*d))) := by
+        (𝓝 (output B f (z a))) := by
     have cont : Continuous (output B f) :=
       continuous_const.add (TransitionMeter.continuous.mul continuous_const)
     have H := (h a ha).add ((cont.tendsto _).comp (limit a))
     simp only [response,Function.comp_def,sub_add_cancel,zero_add] at H
     exact H.congr fun _ => a19 _ _ _ _
+  have e := tendsto_nhds_unique (read a (.inr ha)) (read 0 (.inl rfl))
+  simp only [output,add_right_inj] at e
+  exact (TransitionMeter.same _ _).mp (mul_right_cancel₀ (sub_pos.mpr hlt).ne' e)
+
+include a12 a19 in
+theorem cancel {signal : ℝ → ℝ → ℂ} {z d : ℂ}
+    (model : realizes B a1 prob signal)
+    (limit : ∀ a : ℝ, Tendsto (signal a) (𝓝[>] 0) (𝓝 (z + (a:ℂ)*d))) : d = 0 := by
   have eq (a : ℝ) (ha : a = 1 ∨ a = -1) :
       ‖z + (a:ℂ)*d‖^2 = ‖z‖^2 := by
-    have e := tendsto_nhds_unique (read a (.inr ha)) (read 0 (.inl rfl))
-    simp only [Complex.ofReal_zero,zero_mul,add_zero,output,add_right_inj] at e
-    exact (TransitionMeter.same _ _).mp (mul_right_cancel₀ (sub_pos.mpr hlt).ne' e)
+    simpa only [Complex.ofReal_zero,zero_mul,add_zero] using
+      equal_rates B a1 a12 prob a19 (z := fun b => z + (b:ℂ)*d) model limit a ha
   have hp := eq 1 (.inl rfl)
   have hm := eq (-1) (.inr rfl)
   simp only [Complex.ofReal_one,Complex.ofReal_neg,neg_one_mul,one_mul,← sub_eq_add_neg] at hp hm

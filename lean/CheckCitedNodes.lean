@@ -21,7 +21,7 @@ lake build FromAxioms.RoughSpectrum FromAxioms.ObserverAction FromAxioms.MixedVa
 lake env lean CheckCitedNodes.lean
 ```
 
-The common detector starts at the A1–A5 formulation in Reconstruction,
+The common detector starts at the revised reconstruction rules,
 including its subspace and laboratory composition hypotheses. Both tests
 use one effect. MatrixReconstruction supplies a concrete instance.
 The general results use Model and Rules for the finite laboratories.
@@ -35,7 +35,7 @@ The general results use Model and Rules for the finite laboratories.
   For linear combinations of isometries one jointly approximable state
   always exists. For composing translations with stationary limiting
   averages, real overlaps continuous at zero determine the time group.
-  Tests over shrinking intervals are equivalent to S3. They supply the
+  Tests over shrinking intervals characterize generator positivity. They supply the
   history spectra without assuming a first energy moment. RoughSpectrum
   gives an example that has no representation with such a moment.
   The finite tests use a common time resolution and allow errors
@@ -50,7 +50,7 @@ The general results use Model and Rules for the finite laboratories.
   For the massive modes derive convergence and the leading estimate from
   finitely many symmetric source vertices, the Hermitian readout and the
   two charge probes. Continuous gapped operators need no dimension bound.
-  For a normalized quadratic symbol, S1 on a continuous family of
+  For a normalized quadratic symbol, frame invariance on a continuous family of
   Lorentz boosts gives the field equation at every momentum in range.
   In the spin-two current model one long-range source and frame tests on
   connected collisions give universal coupling of the pole to energy.
@@ -183,7 +183,7 @@ run_cmd do
     ("gauge-anomaly-cancellation", ``FrameDetector.from_laboratories,
       #[``TransitionMeter.exists_meter, ``TransitionMeter.normalized, ``TransitionMeter.reading,
         ``TransitionMeter.same, ``QuantumConsequences.projection_reading,
-        ``QuantumConsequences.coordinates, ``Reconstruction.all_levels, ``FrameDetector.single,
+        ``QuantumConsequences.coordinates, ``TestExtension.reconstruct, ``FrameDetector.single,
         ``FrameDetector.parallel_iff, ``FrameDetector.conservation, ``FrameDetector.intensities,
         ``FrameDetector.family_test, ``FrameDetector.gauss, ``RayEmission.factor,
         ``RayEmission.residue, ``RayEmission.transform, ``RayEmission.allowed,
@@ -194,7 +194,7 @@ run_cmd do
         ``ObservedTests.same_effect, ``Laboratory.positive, ``Laboratory.unique,
         ``ChartDevices.extend, ``ChartDevices.paths, ``ChartDevices.wiring,
         ``MatrixReconstruction.subspace, ``MatrixLabs.all_bit_tests,
-        ``Reconstruction.all_levels, ``QuantumConsequences.projection_reading,
+        ``TestExtension.reconstruct, ``QuantumConsequences.projection_reading,
         ``TransitionMeter.reading, ``FrameDetector.family_test, ``FrameDetector.single,
         ``LabInterference.no_signal, ``LabInterference.density]),
     ("gauge-anomaly-cancellation", ``SoftDetector.gauge_anomaly_cancellation,
@@ -214,7 +214,7 @@ run_cmd do
         ``ObservedTests.same_effect, ``ObservedTests.calibration,
         ``SoftDetector.gauge_anomaly_cancellation, ``ProbeModels.construct,
         ``Laboratory.positive, ``Laboratory.unique,
-        ``QuantumConsequences.projection_reading, ``Reconstruction.all_levels]),
+        ``QuantumConsequences.projection_reading, ``TestExtension.reconstruct]),
     ("general-spin-statistics", ``SpectralFields.every_pair,
       #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
@@ -242,7 +242,7 @@ run_cmd do
         ``LabInterference.frequency, ``PulseStatistics.general_spin_statistics,
         ``PulseStatistics.causal_lab, ``PulseStatistics.recover, ``PulseStatistics.derivative,
         ``ObserverSpectrum.general_spin_statistics, ``SpacetimeFields.general_spin_statistics,
-        ``Reconstruction.all_levels]),
+        ``TestExtension.reconstruct]),
     ("general-spin-statistics", ``LaboratoryCluster.general_spin_statistics,
       #[``LaboratoryCluster.unit_bound, ``LaboratoryCluster.bounded,
         ``LaboratoryCluster.accumulation, ``LaboratoryCluster.cluster,
@@ -275,7 +275,7 @@ run_cmd do
         ``SpectralUniqueness.unique, ``SpectralUniqueness.smooth_moment,
         ``SpectralUniqueness.primitive_derivative, ``SpectralUniqueness.boundary_unique,
         ``HistoryStatistics.exchange, ``LabInterference.no_signal,
-        ``PulseStatistics.recover, ``Reconstruction.all_levels]),
+        ``PulseStatistics.recover, ``TestExtension.reconstruct]),
     ("general-spin-statistics", ``WindowTests.general_spin_statistics,
       #[``WindowTests.simultaneous, ``WindowTests.convergence, ``WindowTests.local_response,
         ``WindowTests.no_counts, ``WindowTests.tempered, ``WindowTests.moment,
@@ -301,7 +301,7 @@ run_cmd do
     ("general-spin-statistics", ``AxiomExperiments.from_axioms,
       #[``WindowTests.general_spin_statistics, ``FiniteHistoryTests.tests,
         ``HistoryStatistics.exchange, ``PulseStatistics.recover, ``LabInterference.no_signal,
-        ``Reconstruction.all_levels]),
+        ``TestExtension.reconstruct]),
     ("general-spin-statistics", ``AxiomExperiments.concrete,
       #[``ScalarControls.concrete, ``AxiomExperiments.with_port, ``ObservedTests.same_effect,
         ``MatrixReconstruction.subspace, ``ChartDevices.wiring]),
@@ -341,7 +341,7 @@ run_cmd do
         ``VacuumCurvature.static, ``VacuumCurvature.bounded, ``VacuumCurvature.coupling,
         ``VacuumCurvature.kernel, ``VacuumCurvature.remainder, ``VacuumCurvature.estimate,
         ``VacuumCurvature.range_iff, ``VacuumCurvature.response, ``FiniteGap.compact_gap,
-        ``FrameDetector.from_laboratories, ``Reconstruction.all_levels,
+        ``FrameDetector.from_laboratories, ``TestExtension.reconstruct,
         ``MassiveExpansion.leading_gravity_matter_action, ``ActionSeries.tailBound]),
     ("leading-gravity-matter-action", ``FiniteGap.Gap.solve,
       #[``FiniteGap.Gap.represents, ``FiniteGap.Gap.coercive]),
@@ -366,14 +366,14 @@ run_cmd do
     ("leading-gravity-matter-action", ``AxiomExperiments.from_axioms,
       #[``AxiomExperiments.with_port, ``AxiomExperiments.action, ``EnergyCoupling.coupling,
         ``VacuumCurvature.stable, ``VacuumCurvature.response, ``SoftDetector.compatible,
-        ``MassiveExpansion.leading_gravity_matter_action, ``Reconstruction.all_levels]),
+        ``MassiveExpansion.leading_gravity_matter_action, ``TestExtension.reconstruct]),
     ("leading-gravity-matter-action", ``ObserverAction.leading_gravity_matter_action,
       #[``ObserverAction.transfer, ``ObserverAction.identify, ``ObserverAction.momentum,
         ``ObserverAction.iff_normal, ``ObserverAction.recover, ``ObserverAction.frame,
         ``ObserverAction.reverse, ``ObserverAction.preserves, ``KineticFrame.forced,
         ``KineticFrame.split, ``AxiomExperiments.from_rules, ``AxiomExperiments.action,
         ``VacuumCurvature.stable, ``MassiveExpansion.exact_action, ``ActionSeries.tailBound,
-        ``Reconstruction.all_levels]),
+        ``TestExtension.reconstruct]),
     ("leading-gravity-matter-action", ``EinsteinFrame.parameters, #[``CurvedDoublet.classify]),
     ("leading-gravity-matter-action", ``EinsteinFrame.leading, #[``EinsteinFrame.transform])]
   let env ← getEnv

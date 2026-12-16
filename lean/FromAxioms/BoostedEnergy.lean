@@ -1,10 +1,11 @@
+import FromAxioms.PhysicalSources
 import FromAxioms.WindowTests
 import FromAxioms.VacuumCurvature
 
 /-!
 # Energy relative to one vacuum from a lower spectral bound
 
-A22 is used in its expanded form. One generator suffices. Boosting an
+A22 for one generator suffices. Boosting an
 excitation must give another energy in the same spectrum, measured from
 the same reference. Independent bounds for unrelated observers would
 give no uniform control. No spectral positivity or ground energy is
@@ -20,7 +21,7 @@ def orbit (S : Set ℝ) (ref : ℝ) (p : Four) : Prop :=
     ref + observed s v a b p ∈ S
 
 variable {Generator : Type*} (spectrum : Generator → Set ℝ)
-  (a22 : ∀ g, BddBelow (spectrum g)) (g : Generator) (ref : ℝ)
+  (a22 : SourceNode.A22 spectrum) (g : Generator) (ref : ℝ)
 
 include a22 in
 theorem positive {p : Four} (lift : orbit (spectrum g) ref p)
@@ -129,7 +130,7 @@ theorem stable_mass (V : E → ℝ) (realized : Set.range V ⊆ spectrum g)
 /-- Even a smooth potential taking values in a closed, lower-bounded
 spectrum need not have a minimizing configuration. -/
 theorem no_minimum :
-    (∀ _ : Unit, BddBelow (Set.Ici (0:ℝ))) ∧ Set.range Real.exp ⊆ Set.Ici (0:ℝ) ∧
+    SourceNode.A22 (fun _ : Unit => Set.Ici (0:ℝ)) ∧ Set.range Real.exp ⊆ Set.Ici (0:ℝ) ∧
       ¬ ∃ x₀, vacuum (fun x => Real.exp (x₀+x)) := by
   refine ⟨fun _ => bddBelow_Ici,?_,?_⟩
   · rintro _ ⟨x,rfl⟩

@@ -1,9 +1,10 @@
+import FromAxioms.PhysicalSources
 import FromAxioms.ObserverAction
 
 /-!
 # From restrictions on controlled influences to spacelike interference
 
-A20 and A21 are expanded over the same set of physical links. The
+A20 and A21 apply to the same set of physical links. The
 geometry and the identification of a controllable change of the remote
 binary statistics with a link between the apparatus supports are
 separate experimental inputs. The speed in A21 need not be known.
@@ -72,9 +73,8 @@ variable {Link : Type*} (src dst : Link → Event X)
 def elapsed (L : Frame X) (l : Link) := (L.val (dst l - src l)).1
 def distance (L : Frame X) (l : Link) : ℝ≥0 := ‖(L.val (dst l - src l)).2‖₊
 
-variable (a20 : ∀ i l, 0 ≤ elapsed src dst i l)
-  (a21 : ∃ c : ℝ, 0 < c ∧ ∀ i l,
-    (distance src dst i l : ℝ) ≤ c * |elapsed src dst i l|)
+variable (a20 : SourceNode.A20 (elapsed src dst))
+  (a21 : SourceNode.A21 (elapsed src dst) (distance src dst))
 
 include a20 a21 in
 /-- The invariant cone is a consequence of the two propagation rules

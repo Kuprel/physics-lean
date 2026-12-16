@@ -5,11 +5,11 @@ import FromAxioms.ProbeModels
 /-!
 # Three experiments with one original binary effect
 
-The operational inputs are the ones in Reconstruction.quantum_theory.
+This version takes the laboratory hypotheses with exact bit tests.
 Use the same effect for the two charge probes, spacelike interference,
-and the spin-two tests of the static response. S1 concerns the indicated
-frame comparisons, S2 the spacelike probabilities, S3 the energy tests
-and vacuum minimum, and S4 the existence of a long-range source.
+and the spin-two tests of the static response. The input comparisons,
+spacelike probabilities, energy tests, ground state and long-range
+source are treated separately in the proofs using A19 to A26.
 Additional source, field, collision and apparatus data remain visible.
 -/
 namespace FromAxioms.AxiomExperiments
@@ -32,7 +32,7 @@ theorem anomaly : chargeLaw d := by
   refine ⟨construct d,fun m hm q r => ?_⟩
   rw [passes,SoftDetector.gauge_anomaly_cancellation d hm,charges_forced,and_self]
 
-/-- S3 constructs the mass and gap. One S4 source and S1 collision
+/-- A smooth minimum gives the mass and gap. One pole and frame
 comparisons propagate the massless response across the connected
 species. The massive modes satisfy the five-sector error estimate. -/
 def actionLaw :=
@@ -113,25 +113,27 @@ open StateCount ThreeDimensions Turns TwoBits PairTables PairFromModel ManyTable
 variable {F : ℕ → StateCount.System} {V G H : Type*} [NormedAddCommGroup V]
   [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [Group H] {ρ : G →* (V →L[ℝ] V)} {S : Set V}
-  (T : Laboratory.A2 F) (L : Labs T) (C : WeightedChart (F 2) S)
+  (T : Laboratory.Tomography F) (L : Labs T) (C : WeightedChart (F 2) S)
   (h1 : FiniteShape S) (mix : Convex ℝ S)
   (cont : ∀ v, Continuous fun g => ρ g v) (stable : ∀ g, ρ g '' S ⊆ S)
-  (h4 : A4Paths ρ S) (h5 : Laboratory.A5 L C) (one : Single L C)
+  (h4 : PurePaths ρ S) (h5 : Laboratory.ExactBitTests L C) (one : Single L C)
   (faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1)))
   (same : PairFaceIsBit C (Laboratory.pair L)) (action : PairAction C (Laboratory.pair L) H)
   (locality : LocalChanges C (Laboratory.pair L) h1.2 action ρ)
 
 local notation "M₀" => counted L C h1 mix cont stable h4 h5 one faces same action locality
 
-/-- Original odds, tests and state spaces from the laboratory formulation
-of A1–A5, with the same composition assumptions as quantum_theory. -/
-theorem from_axioms (D : Dynamics L) (h3 : OmitOutcome.A3 (observed D))
+/-- Use the original odds and states with the reconstruction hypotheses,
+including the exact bit tests and idle extension. -/
+theorem from_axioms (D : Dynamics L) (h3 : TestExtension.Subspaces (observed D))
     (extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       SwapCnot.Extends ((M₀).states K) (linearMaps ((M₀).changes K)))
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
-    (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → Wiring M₀ (observed D) K) :
-    predictions (show Rules M₀ (observed D) from ⟨h3,extend,paths,wire⟩) :=
+    (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
+      MeasurementMixtures.Wiring M₀ (observed D) K)
+    (idle : SourceNode.A13 (M₀).tables (observed D)) :
+    predictions (show Rules M₀ (observed D) from ⟨h3,fun N _ => ⟨(L.tests N).weight,rfl⟩,idle,extend,paths,wire⟩) :=
   from_rules _
 
 end Operational

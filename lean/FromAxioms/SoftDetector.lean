@@ -25,7 +25,7 @@ theorem from_run (h : sameRun D B w) : agrees D B w := by
   intro a _
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ω hω
-  rw [read,read,shiftFrame_zero,h _ (allowed a 0) ω hω,sub_self]
+  rw [read,read,shiftFrame_zero,(sameRun_iff D B w).mp h _ (allowed a 0) ω hω,sub_self]
 
 def base := soft 1 w B.p qC pol
 
@@ -93,7 +93,7 @@ def exampleBeam : Beam Unit :=
 theorem strict :
     agrees D exampleBeam (fun _ => 0) ∧ ¬sameRun D exampleBeam (fun _ => 0) := by
   refine ⟨(iff_zero _ _ _).mpr (by simp),fun h => ?_⟩
-  have he := h _ (allowed 1 0) 1 one_pos
+  have he := (sameRun_iff D exampleBeam _).mp h _ (allowed 1 0) 1 one_pos
   simp only [odds,D.born,TransitionMeter.same] at he
   norm_num [signal,line,exampleBeam,shiftFrame,norm_mul] at he
 

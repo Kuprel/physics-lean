@@ -8,7 +8,7 @@ import FromAxioms.MatrixReconstruction
 Use the same two-level effect in both experiments. Every probability
 from zero to one is attained by an original preparation. The two probe
 comparisons use this effect, as do the two interference comparisons.
-The reconstruction starts at the operational A1–A5 hypotheses. The
+The reconstruction uses the laboratory and device hypotheses. The
 matrix laboratory supplies a concrete instance of the device rules.
 No availability of an external field source or local pulse is inferred
 from availability of the detector.
@@ -83,26 +83,28 @@ open ThreeDimensions Turns TwoBits PairTables PairFromModel ManyTables Operation
 variable {F : ℕ → StateCount.System} {V G H : Type*} [NormedAddCommGroup V]
   [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [Group H] {ρ : G →* (V →L[ℝ] V)} {S : Set V}
-  (T : Laboratory.A2 F) (L : Labs T) (C : WeightedChart (F 2) S)
+  (T : Laboratory.Tomography F) (L : Labs T) (C : WeightedChart (F 2) S)
   (h1 : FiniteShape S) (mix : Convex ℝ S)
   (cont : ∀ v, Continuous fun g => ρ g v) (stable : ∀ g, ρ g '' S ⊆ S)
-  (h4 : A4Paths ρ S) (h5 : Laboratory.A5 L C) (one : Single L C)
+  (h4 : PurePaths ρ S) (h5 : Laboratory.ExactBitTests L C) (one : Single L C)
   (faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1)))
   (same : PairFaceIsBit C (Laboratory.pair L)) (action : PairAction C (Laboratory.pair L) H)
   (locality : LocalChanges C (Laboratory.pair L) h1.2 action ρ)
 
 local notation "M₀" => counted L C h1 mix cont stable h4 h5 one faces same action locality
 
-/-- Original odds, tests and state spaces from the laboratory formulation
-of A1–A5, with the same composition assumptions as quantum_theory. -/
-theorem from_axioms (D : Dynamics L) (h3 : OmitOutcome.A3 (observed D))
+/-- Use the original odds and states with the reconstruction hypotheses,
+including the exact bit tests and idle extension. -/
+theorem from_axioms (D : Dynamics L) (h3 : TestExtension.Subspaces (observed D))
     (extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       SwapCnot.Extends ((M₀).states K) (linearMaps ((M₀).changes K)))
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
-    (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → Wiring M₀ (observed D) K) :
+    (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
+      MeasurementMixtures.Wiring M₀ (observed D) K)
+    (idle : SourceNode.A13 (M₀).tables (observed D)) :
     available (observed D 2) := by
-  have r : Rules M₀ (observed D) := ⟨h3,extend,paths,wire⟩
+  have r : Rules M₀ (observed D) := ⟨h3,fun N _ => ⟨(L.tests N).weight,rfl⟩,idle,extend,paths,wire⟩
   exact both (exists_port r)
 
 end Operational
@@ -115,11 +117,15 @@ theorem concrete : available (observed dynamics 2) := by
   refine from_axioms (ρ := rotate) tomography labs blochChart
     ⟨model.compact,model.inside⟩ model.convex rotate_cont rotate_stable rotate_paths
     all_bit_tests one_level (fun m _ => quantumFace m) shared action
-    (local_changes model.inside) dynamics MatrixReconstruction.subspace ?_ ?_ ?_
+    (local_changes model.inside) dynamics MatrixReconstruction.subspace ?_ ?_ ?_ ?_
   · exact fun _ hk => ChartDevices.extend hk
   · exact fun _ hk => ChartDevices.paths hk
   · rw [same_family]
-    exact fun _ hk => ChartDevices.wiring hk
+    intro _ hk J ho hj
+    have w := ChartDevices.wiring hk J ho hj
+    exact ⟨w.states,w.read,fun n hn => (w.circuits n hn).before,w.pair⟩
+  · rw [same_family]
+    exact fun n _ => DeviceExample.idle n
 
 end Instance
 end

@@ -130,10 +130,14 @@ theorem from_rules (r : Rules M ops) : Realized r := by
 open QuantumSystems MatrixLabs Reconstruction
 
 theorem matrixRules : Rules model (observed dynamics) := by
-  refine ⟨MatrixReconstruction.subspace,fun _ h => ChartDevices.extend h,
-    fun _ h => ChartDevices.paths h,?_⟩
-  rw [same_family]
-  exact fun _ h => ChartDevices.wiring h
+  refine ⟨MatrixReconstruction.subspace,fun n _ => ⟨(labs.tests n).weight,rfl⟩,?_,
+    fun _ h => ChartDevices.extend h,fun _ h => ChartDevices.paths h,?_⟩
+  · rw [same_family]
+    exact fun n _ => DeviceExample.idle n
+  · rw [same_family]
+    intro _ hk J ho hj
+    have w := ChartDevices.wiring hk J ho hj
+    exact ⟨w.states,w.read,fun n hn => (w.circuits n hn).before,w.pair⟩
 
 /-- MapID general-spin-statistics, concrete spin-zero instance. -/
 theorem concrete : Realized matrixRules := from_rules matrixRules
