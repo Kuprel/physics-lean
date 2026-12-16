@@ -57,13 +57,6 @@ given-cardy-state-count
   thermal and spatial cycles for a modular-invariant torus partition
   function.
 
-cardy-btz-entropy
-  For a two-dimensional conformal theory, derive Cardy's count in a
-  specified energy window from explicit spectral and modular assumptions.
-  When both chiral energies are large, bound the error in
-  PhysicalInputs.CardyEstimate and use BTZ.rotating_cardy to compare with
-  the horizon entropy.
-
 given-ryu-takayanagi
   Under the replica assumptions derive the static minimal-length entropy
   rule in three bulk dimensions.

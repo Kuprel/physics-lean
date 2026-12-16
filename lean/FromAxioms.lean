@@ -192,6 +192,12 @@ import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
 import FromAxioms.AdSScalar
 import FromAxioms.BTZ
+import FromAxioms.ModularSpectrum
+import FromAxioms.WindowCount
+import FromAxioms.CardyTails
+import FromAxioms.CardyWindow
+import FromAxioms.CardyCount
+import FromAxioms.BTZCount
 import FromAxioms.AdSVacuumEnergy
 import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
@@ -780,6 +786,7 @@ Each file follows one step of the page.
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
+| The edge | `ModularSpectrum`, `WindowCount`, `CardyTails`, `CardyWindow`, `CardyCount`, `BTZCount` | two-temperature modular bounds, shrinking chiral windows and a quantitative BTZ entropy estimate |
 | The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
