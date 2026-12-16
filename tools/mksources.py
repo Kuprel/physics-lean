@@ -20,6 +20,8 @@ ORDER = [
     ('BitFaces', 'Sources · BitFaces', 'FromAxioms/BitFaces.lean'),
     ('ControlAssumptions', 'Sources · ControlAssumptions', 'FromAxioms/ControlAssumptions.lean'),
     ('OrderedLaboratories', 'Sources · OrderedLaboratories', 'FromAxioms/OrderedLaboratories.lean'),
+    ('BitSectors', 'Sources · BitSectors', 'FromAxioms/BitSectors.lean'),
+    ('RotatedReadout', 'Sources · RotatedReadout', 'FromAxioms/RotatedReadout.lean'),
     ('OperationalFaces', 'Sources · OperationalFaces', 'FromAxioms/OperationalFaces.lean'),
     ('WeightedOmission', 'Sources · WeightedOmission', 'FromAxioms/WeightedOmission.lean'),
     ('LocalTableActions', 'Sources · LocalTableActions', 'FromAxioms/LocalTableActions.lean'),

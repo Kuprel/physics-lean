@@ -32,6 +32,8 @@ import FromAxioms.BitTestLimits
 import FromAxioms.BitFaces
 import FromAxioms.ControlAssumptions
 import FromAxioms.OrderedLaboratories
+import FromAxioms.BitSectors
+import FromAxioms.RotatedReadout
 import FromAxioms.OperationalFaces
 import FromAxioms.WeightedOmission
 import FromAxioms.LocalTableActions
@@ -895,6 +897,7 @@ Each file follows one step of the page.
 | 1–5 | `BitTestLimits`, `BitFaces` | A12 and uniform closure give exact calibrated tests. The omitted face and a square example delimit the uniqueness consequence of A15 |
 | 1–5 | `ControlAssumptions` | A11 respects label refinement. Compact locally path-connected device groups admit reachable representatives |
 | 1–5 | `OrderedLaboratories` | Weighted tables and readouts in both orders, exact calibrated measurements and the scope of one-level omissions |
+| 1–5 | `BitSectors`, `RotatedReadout` | Pure points in the finite test chart and one-level faces from a compact family of rotated readouts |
 | 1–5 | `OperationalFaces`, `WeightedOmission` | Extend A15 to a weighted face, compute its dimension and realize the selected disagreement face |
 | 1–5 | `LocalTableActions`, `PairExtensions`, `SectorPaths` | Local actions on tables, nested face controls and pair paths with explicit sector and idle-bit conditions |
 | 1–5 | `RegisterCalibration`, `LaboratoryCalibration` | Register calibration on product inputs, test limits, units and realization of generated controls |
