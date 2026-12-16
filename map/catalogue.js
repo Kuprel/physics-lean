@@ -185,7 +185,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         for (const name of sections) {
           const entries = rows.filter(t => t.section === name);
           if (!entries.length) continue;
-          html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
+          const counts = name === proofSections.critical
+            ? plural(entries.length, 'task') + ' · ' +
+              plural(new Set(entries.filter(t => byId[t.parent].k === 'as').map(t => t.parent)).size, 'distinct assumption')
+            : entries.length;
+          html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.other)
             html += '<p class="explain">Most relevant first, with priority given to finite quantum systems and AdS/CFT. Ranks stay the same when you search.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>

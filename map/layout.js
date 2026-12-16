@@ -44,7 +44,7 @@
     ['Anti-de Sitter space', 15.5, 8, 2.95, ['anti-de-sitter-metric', 'given-ryu-takayanagi', 'given-ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
     ['Forces', 1.25, 14, 1.4, ['soft-emission-factor', 'given-particle-content', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
     ['QED and atoms', 4.5, 18, 2.35, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
-    ['Black holes', 11.6, 17, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'given-light-sheet-record-crossing', 'conditional-area-bound']],
+    ['Black holes', 11.6, 17, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
     ['Actions and scales', 6, 22, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
     ['Matter and charge', 1.8, 22, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
@@ -55,7 +55,7 @@
       if (!groups.has(b.group)) groups.set(b.group, []);
       groups.get(b.group).push(b.id);
     }
-    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 23, 2.85, ids]);
+    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 24, 2.85, ids]);
     return [...sections, ...research].map(([name, col, r, room, ids]) => {
       const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
       return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };
@@ -66,11 +66,12 @@
   // the two independent proofs of a result with alternatives separate.
   function shortcuts(nodes, incoming) {
     const above = new Map();
+    const premises = new Set(nodes.filter(n => ['as', 'ax', 'setting'].includes(n.k)).map(n => n.id));
     for (const n of [...nodes].sort((a, b) => a.r - b.r)) {
       const via = new Set(), edges = incoming[n.id] || [];
       if (!n.alternatives) {
         for (const e of edges) for (const id of above.get(e.from) || []) via.add(id);
-        for (const e of edges) e.shortcut = via.has(e.from) && !e.words;
+        for (const e of edges) e.shortcut = via.has(e.from) && !premises.has(e.from) && !e.words;
         for (const e of edges) via.add(e.from);
       }
       above.set(n.id, via);

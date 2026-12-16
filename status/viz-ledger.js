@@ -55,7 +55,7 @@
     const font = '11px ' + K.css('--font-display');
     const fontBold = '600 11px ' + K.css('--font-display');
     const typeLabel = { as: 'Assumptions', ci: 'Cited results', op: 'Open inputs', arrow: 'Unproven links' };
-    const { columns, rows: entries } = m.ledger();
+    const { columns, rows: entries } = m.ledger({ criticalOnly: true });
     const total = new Map(), active = new Set();
     for (const row of entries) {
       for (const d of row.marks) {
@@ -239,8 +239,8 @@
     }
     parts.forEach(p => {
       const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
-      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'The Lean proof reaches the setting or axioms and all dependencies are checked.');
-      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Lean proofs without a verified path to the setting or axioms.');
+      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'Setting or axioms only');
+      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Conditional, no visible inputs');
     });
 
     /* Cells. */
@@ -288,7 +288,7 @@
             .map(id => m.byId[id].k === 'setting' ? 'Setting' : id.split('-')[0].toUpperCase()).join(', '))
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
           : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
-          : '<div>The indexed proof has no verified path to the setting or axioms.</div>');
+          : '<div>No required inputs in the visible columns. Select the row to see the full dependencies on the map.</div>');
     }
 
     /* The footer counts all rows, including the separate cited and open groups. */
@@ -409,13 +409,14 @@
       const summary = remaining
         ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
         : 'All ' + m.edges.length + ' map links are checked. ';
-      const problems = m.nodes.filter(n => n.k === 'op').length;
-      return summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
-        K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement. ' +
-        '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
+      const count = m.ledger({ criticalOnly: true }).columns.filter(d => d.type === 'as').length;
+      return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
+        ' on the <a href="../#proofs/critical">critical path</a>. Select a row to see all its inputs on the map. ' +
+        summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
+        K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
     how: 'Green means a Lean proof reaches the setting or axioms and every link is checked. Independently proved lemmas are allowed. ' +
-      'An assumed, cited or open input on any branch rules out green. A zero means there are no required inputs in the visible columns. ' +
+      'Proof colors include off-path inputs. A zero means there are no required inputs in the visible columns. ' +
       'Select a column heading to open it on the map. Solid cells are required on every route. ' +
       'Outlined cells apply to other theorems in the same box or to some routes only. Totals count solid cells in the visible columns. ' +
       'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +

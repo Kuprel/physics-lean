@@ -14,9 +14,12 @@ test('every unproven map link has one column and a cell at its destination', () 
   const ids = id => new Set(m.info[id].debts.map(d => d.id));
   const sheets = ids('light-sheet-record-bound'), capture = ids('capture-record-bound');
   assert.deepEqual(ids('conditional-area-bound'), new Set([...sheets].filter(id => capture.has(id))));
+  const alternatives = ['light-sheet-record-bound', 'capture-record-bound']
+    .flatMap(id => m.info[id].someRoutes.map(d => d.id));
   assert.deepEqual(new Set(m.info['conditional-area-bound'].someRoutes.map(d => d.id)),
-    new Set([...sheets, ...capture].filter(id => !ids('conditional-area-bound').has(id))));
-  assert.ok(sheets.has('given-light-sheet-record-crossing') && !capture.has('given-light-sheet-record-crossing'));
+    new Set([...sheets, ...capture, ...alternatives].filter(id => !ids('conditional-area-bound').has(id))));
+  for (const id of ['given-localized-record', 'given-closed-entropy-current'])
+    assert.ok(sheets.has(id) && !capture.has(id), id);
   assert.ok(['given-fixed-area-capture', 'given-capture-heat-bound'].every(id => capture.has(id) && !sheets.has(id)));
   assert.ok(m.unproven.every(e => m.byId[e.from].k !== 'op' && m.byId[e.to].k !== 'op'));
   assert.ok(rows.every(r => r.n.k !== 'op'));
@@ -78,9 +81,18 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const m = build({ nodes, links, status, layout: require('../layout') });
   const { rows, columns } = m.ledger();
   for (const [id, ref] of Object.entries({
-    'general-spin-statistics': 'SpacetimeFields:general_spin_statistics',
-    'gauge-anomaly-cancellation': 'ChiralMeasure:gauge_anomaly_cancellation',
-    'leading-gravity-matter-action': 'ActionCovariance:leading_gravity_matter_action',
+    'general-spin-statistics': 'PulseStatistics:general_spin_statistics',
+    'gauge-anomaly-cancellation': 'PolarizationRates:charges',
+    'leading-gravity-matter-action': 'IntensityAction:leading',
+    'light-sheet-record-crossing': 'RecordCrossing:FromAxioms.Spacelike.Sweep.Record.crosses',
+    'radiation-entropy-flux-bounds': 'RadiationSheet:FromAxioms.RadiationFluid.Cut.conditions',
+    'curved-spacetime-maxwell': 'LocalInertial:extension',
+    'free-propagator-limits': 'SpacetimePropagators:photon_source',
+    'electroweak-masses-and-mixing': 'BrokenFamily:ckm',
+    'weak-doublet-charges': 'InvisibleMixing:inclusive',
+    'laboratory-vacuum-reconstruction': 'LocalVacuum:cyclicity',
+    'cardy-btz-entropy': 'BTZCount:horizon',
+    'boundary-stress-to-metric': 'BrownYork:limit',
     'light-sheet-regularity': 'MetricLightSheets:Arc.exists_extension',
     'light-sheet-entropy-bound': 'EinsteinSheet:integrated_from_generators',
     'bekenstein-bound': 'BekensteinMass:isolated_body',
@@ -100,10 +112,24 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.equal(link.path.at(-1), m.byId[from].mainProof);
   }
   const bound = m.info['bekenstein-bound'];
+  for (const [id, required] of Object.entries({
+    'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
+    'gauge-anomaly-cancellation': ['given-particle-content', 'given-polarization-intensities'],
+    'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
+    'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
+    'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current'],
+    'cardy-btz-entropy': ['given-modular-spectrum']
+  })) {
+    assert.equal(m.info[id].strict, false, id);
+    for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
+  }
+  for (const input of ['given-chiral-measure-invariance', 'given-chiral-flux-balance', 'given-frame-detector-sources'])
+    assert.ok(m.info['gauge-anomaly-cancellation'].someRoutes.some(d => d.id === input), input);
+  assert.ok(m.info['light-sheet-entropy-bound'].someRoutes.some(d => d.id === 'given-radiation-profile'));
   assert.ok(!bound.strict && bound.ancestors.has('given-opposing-light-sheets'));
   assert.ok(bound.ancestors.has('light-sheet-regularity') && bound.ancestors.has('given-entropy-flux-bounds'));
   const wald = m.info['black-hole-area-entropy'];
-  assert.equal(wald.debts.length, 0);
+  assert.deepEqual(wald.debts.map(d => d.id), ['given-stationary-horizon-geometry']);
   assert.ok(wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
   assert.ok(wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
   assert.equal(wald.strict, false);
@@ -257,7 +283,9 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.ok(!m.ledger().columns.some(c => c.id === order));
   for (const id of [spin, equation]) {
     assert.equal(links[order + '>' + id].kind, 'proof');
-    assert.ok(m.info[id].strict && m.info[id].leanAxioms.includes('s3-stability'), id);
+    assert.ok(m.info[id].leanAxioms.includes('s3-stability'), id);
+    assert.ok(!m.info[id].strict && m.info[id].ancestors.has('given-regular-metric-response'), id);
+    assert.ok(m.info[id].ancestors.has('given-wave-spectrum'), id);
   }
   assert.equal(links[spin + '>' + equation].kind, 'proof');
   assert.ok(m.byId[equation].lean.includes('MetricResponse:physical'));
@@ -265,4 +293,5 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.equal(kms.mainProof, 'BisognanoWichmann:temperature');
   assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
   assert.ok(!m.info[kms.id].ancestors.has('given-horizon-thermometry'));
+  assert.ok(m.info[kms.id].ancestors.has('given-scalar-wedge-vacuum'));
 });

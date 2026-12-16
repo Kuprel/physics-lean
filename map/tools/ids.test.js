@@ -51,6 +51,29 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
   }
 });
 
+test('Status shows each critical assumption once without changing proof status', () => {
+  const expected = new Set(tasks.filter(t => t.section === 'Critical Path' &&
+    byId[t.parent].k === 'as').map(t => t.parent));
+  assert.deepEqual(Array.from(status.criticalAssumptions), [...expected]);
+  const model = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const all = model.ledger(), shown = model.ledger({ criticalOnly: true });
+  const ids = shown.columns.filter(d => d.type === 'as').map(d => d.id);
+  assert.equal(ids.length, expected.size);
+  assert.deepEqual(new Set(ids), expected);
+  const visible = new Set(shown.columns);
+  assert.equal(shown.rows.length, all.rows.length);
+  for (const [i, row] of shown.rows.entries()) {
+    const full = all.rows[i];
+    assert.equal(row.n, full.n);
+    assert.equal(row.done, full.done, row.n.id);
+    for (const field of ['marks', 'some'])
+      assert.deepEqual(row[field], full[field].filter(d => visible.has(d)), row.n.id);
+  }
+  for (const d of shown.columns)
+    assert.ok(shown.rows.some(r => r.marks.includes(d) || r.some.includes(d)), d.id);
+  assert.ok(read('status/viz-ledger.js').includes('m.ledger({ criticalOnly: true })'));
+});
+
 test('Status includes the exact MapID or link ID in hover text', () => {
   const env = vm.createContext({ window: { MAP_STATUS: status },
     document: { createElement: () => ({ getContext: () => null }) } });
@@ -59,5 +82,33 @@ test('Status includes the exact MapID or link ID in hover text', () => {
   for (const node of nodes) assert.ok(kit.mapTitle(node.t, node.id).includes('<code>' + node.id + '</code>'));
   for (const key of Object.keys(links)) {
     assert.ok(kit.mapTitle('Link', ...key.split('>')).includes(key.replace('>', '&gt;')));
+  }
+});
+
+test('the map shows every declaration type, named input and direct premise', () => {
+  const { MAP_DECLS: declarations, MAP_INPUTS: inputs } = ctx.window;
+  const layout = require('../layout');
+  const graph = require('../model').build({ nodes, links, status, layout });
+  const premises = nodes.filter(n => n.k === 'as');
+  const visible = new Set(layout.compute(nodes).edges.filter(e => !e.shortcut).map(e => e.from + '>' + e.to));
+  for (const n of nodes) for (const ref of n.lean || []) {
+    const d = declarations[ref];
+    assert.ok(d.signature && d.text && d.line > 0, ref);
+    for (const hyp of d.hyps) {
+      const src = declarations[hyp] || inputs[hyp];
+      assert.ok(src?.text && src.line > 0, hyp);
+      if (n.k !== 'pr' || !['theorem', 'lemma'].includes(d.kind)) continue;
+      for (const premise of premises.filter(p => p.lean.includes(hyp)))
+        assert.ok(graph.info[n.id].ancestors.has(premise.id), premise.id + ' in ' + ref);
+    }
+  }
+  for (const n of premises) {
+    assert.ok(graph.down[n.id]?.length, n.id);
+    for (const edge of graph.down[n.id]) {
+      assert.ok(visible.has(edge.key), edge.key);
+      assert.equal(edge.kind, 'premise', edge.key);
+      const [caller, ...path] = edge.path;
+      assert.ok(declarations[caller].hyps.includes(path.at(-1)), edge.key);
+    }
   }
 });

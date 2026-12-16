@@ -40,20 +40,73 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 ## Current map
 
-The [proof map](https://kuprel.github.io/physics-lean/) contains 236 boxes.
-These include 175 Lean results, 15 assumptions, 36 open questions, nine
-axioms and the experimental setting. Of the 325 arrows, 254
-follow compiled proof terms and 71 match inputs to Lean statements. Open
-questions have reading links separate from the proof graph.
+The [proof map](https://kuprel.github.io/physics-lean/) contains 266 boxes.
+These include 179 Lean results, 41 assumptions, 36 open questions, nine
+axioms and the experimental setting. Of the 368 arrows, 259 follow
+compiled proof terms and 109 match inputs to Lean statements.
+Open questions have reading links separate from the proof graph.
+
+[Status](https://kuprel.github.io/physics-lean/status/) shows the 11 distinct
+assumptions with tasks under [Critical Path](../TODO). The 12 tasks can
+include several tasks for one assumption or work on a proved node. The map
+includes all assumptions. Hiding a column has no effect on proof colors.
+
+The map lists the source statement, Lean's elaborated type and the local
+definitions named in its input types for 2,461 declarations. The index includes
+section parameters that are absent from the individual source lines.
+[The build check](../map/tools/check.js) rejects a theorem whose input types
+reference a mapped assumption absent from its ancestry. It checks secondary
+theorems as well as the selected one. A match records a use of the named
+declaration. Mathematical parameters, domains and regularity conditions
+remain part of the type. Deciding which conditions represent independent
+physical assumptions requires reading the statement.
 
 [CheckCitedLinks.lean](CheckCitedLinks.lean) follows the 13 original paths
 for the three former citations. [CheckCitedNodes.lean](CheckCitedNodes.lean)
-checks 39 dependencies and audits 333 theorems across 14 modules. The
-exchange sign follows from the hypotheses on interacting fields and spacelike
-tests. Invariance of the regulated chiral measure forces four charge sums
-to vanish. The proof of the leading action uses this result directly for
-the minimal family with one Higgs doublet, up to two derivatives and dimension
-four. The map shows the direct link as well as the path through the charges.
+checks 105 dependencies and audits 529 theorems across 21 modules.
+Later extensions include [PulseStatistics](FromAxioms/PulseStatistics.lean)
+and [HistoryStatistics](FromAxioms/HistoryStatistics.lean). These use local
+controls, binary no signalling and spectral data. The latter constructs
+a state and translations from converging laboratory averages.
+[LaboratoryCluster](FromAxioms/LaboratoryCluster.lean) constructs jointly
+approximable states without requiring convergence if isometries span the
+histories. The spin law still uses translation and spectral conditions.
+
+[PolarizationRates](FromAxioms/PolarizationRates.lean) obtains the family
+charges from two probes. [FrameDetector](FromAxioms/FrameDetector.lean)
+uses frame independence of detector readings on realizable sources.
+[IntensityAction](FromAxioms/IntensityAction.lean) combines the polarization
+tests with the symmetry and convergence hypotheses to bound the error in
+the leading action. [BrokenFamily](FromAxioms/BrokenFamily.lean) uses the
+allowed Yukawa terms, a neutral Higgs vacuum and the input matrices to
+derive charged fermion masses and the three-family mixing form. The model
+does not determine numerical masses or the size of the CP phase.
+[InvisibleMixing](FromAxioms/InvisibleMixing.lean) preserves the inclusive
+tree-level Z width under unitary mixing when all light channels are counted.
+The physical choice of which states are light remains an input.
+
+[MassiveExpansion](FromAxioms/MassiveExpansion.lean) derives convergence
+for finite stable quadratic fields with allowed sources and readouts. The
+general series estimate retains convergence as an explicit hypothesis.
+The finite gap alone gives no Planck-scale bound. [EulerDensity](FromAxioms/EulerDensity.lean)
+identifies the four-dimensional Euler polynomial and derives a boundary variation.
+
+[AntiparticleMass](FromAxioms/AntiparticleMass.lean) derives equal masses for
+massive scalars and spinors from a spacelike vacuum test. A single phase
+law with an invariant vacuum and dual gives opposite charges in
+[AntiparticleCharge](FromAxioms/AntiparticleCharge.lean).
+
+[SpacetimePropagators](FromAxioms/SpacetimePropagators.lean) gives the
+scalar, spinor and photon contact identities after the momentum integral.
+[MaxwellCovariance](FromAxioms/MaxwellCovariance.lean) handles changes of
+coordinates. [LocalInertial](FromAxioms/LocalInertial.lean) specifies the
+first-order response and flat calibration. [CurvatureCoupling](FromAxioms/CurvatureCoupling.lean)
+exhibits the ambiguity when additional curvature dependence is allowed.
+
+[BrownYork](FromAxioms/BrownYork.lean) computes the regulated stress limit
+in Bondi gauge. [BTZCount](FromAxioms/BTZCount.lean) bounds the error
+in the Cardy count when both energies are large. The shared ground state,
+summability and modular identity are premises of [ModularSpectrum](FromAxioms/ModularSpectrum.lean).
 
 [TorusIndex](FromAxioms/TorusIndex.lean) computes the signed chiral index
 from magnetic boundary conditions. [FluxPump](FromAxioms/FluxPump.lean)
@@ -70,7 +123,14 @@ to obtain the field equation.
 pencil along a specified null geodesic and controls the area and entropy
 limits at the first caustic. [EinsteinSheet](FromAxioms/EinsteinSheet.lean)
 applies the integrated bound using the resulting optical data. The matter
-flux conditions and integrability remain hypotheses.
+flux conditions and integrability remain hypotheses for general matter.
+[RadiationSheet](FromAxioms/RadiationSheet.lean) derives the two flux
+inequalities for slowly varying radiation with a suitable cut.
+[RecordCrossing](FromAxioms/RecordCrossing.lean) derives the crossing
+inequality for localized records in the causal past of the sheet from
+local entropy balance with no outward leakage. A separate estimate retains
+end and side fluxes. Existence of such a sheet at fixed area for every
+readable record remains an open question.
 
 [PalatiniDensity](FromAxioms/PalatiniDensity.lean) computes Wald entropy
 from the gravitational Noether charge on a stationary bifurcation surface
@@ -117,7 +177,7 @@ That lemma needs no incoming map arrow. For shared qubit registers,
 the experimental setting. This alone qualifies when every dependency
 is checked. Conditions in individual statements still apply. When a box
 selects a main proof, inputs used only by other theorems in that box
-appear as outlines in Status. They still count in the green check.
+appear as outlines for visible columns in Status. They still count in the green check.
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.
 

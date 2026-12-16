@@ -39,7 +39,7 @@ given-btz-thermal-reference
   Derive the rotating BTZ temperature from regularity in the corotating
   frame and fix its entropy, including the additive constant.
 
-given-cardy-state-count
+given-modular-spectrum
   Derive the left and right cylinder energies from the plane stress by the
   exponential conformal map. Prove the Casimir shift and the exchange of the
   thermal and spatial cycles for a modular-invariant torus partition
