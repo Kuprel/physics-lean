@@ -10,9 +10,9 @@ null-geodesic-focusing
   - Relate regular future horizon cuts to twist-free, caustic-free Jacobi bundles
     and their area measures, including the decomposition into surviving and
     newly entering generators used in the area comparison.
-  - Complete the Penrose theorem by deriving the closed, nonempty future front,
-    its generation without earlier focal points and openness of its projection
-    to the noncompact Cauchy slice from the spacetime hypotheses.
+  - Derive the Cauchy splitting, closed causality and maximizing normal geodesic
+    with nonnegative null index from the spacetime hypotheses of Penrose’s
+    theorem. The front topology and exclusion of earlier focal points are checked.
   - For a free scalar on a null plane with affine tangent k, a locally stationary
     cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
     derivative of vacuum-subtracted entropy for a deformation localized to

@@ -19,6 +19,7 @@ import FromAxioms.ContinuumSlater
 import FromAxioms.SchrodingerTrap
 import FromAxioms.PhotonModes
 import FromAxioms.BoseCondensate
+import FromAxioms.PenroseSplitting
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -110,3 +111,11 @@ import FromAxioms.BoseCondensate
 #print axioms FromAxioms.ModeLattice.Bose.infrared
 #print axioms FromAxioms.ModeLattice.Bose.condensate
 #print axioms FromAxioms.ModeLattice.Bose.no_condensate
+#print axioms FromAxioms.CauchyFront.Causality.closed_front
+#print axioms FromAxioms.CauchyFront.Causality.present
+#print axioms FromAxioms.CauchyFront.Causality.achronal
+#print axioms FromAxioms.CauchyFront.Causality.projection
+#print axioms FromAxioms.HorizonCuts.wronskian
+#print axioms FromAxioms.HorizonCuts.twist_free
+#print axioms FromAxioms.HorizonCuts.NormalRay.no_focal
+#print axioms FromAxioms.CauchyFront.penrose
