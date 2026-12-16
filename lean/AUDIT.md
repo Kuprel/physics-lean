@@ -42,8 +42,8 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 259 boxes.
 These include 179 Lean results, 41 assumptions, 29 open questions, nine
-axioms and the experimental setting. Of the 386 arrows, 271 follow
-compiled proof terms and 115 match inputs to Lean statements.
+axioms and the experimental setting. Of the 388 arrows, 272 follow
+compiled proof terms and 116 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
 [Status](https://kuprel.github.io/physics-lean/status/) shows the 11 distinct
@@ -51,7 +51,7 @@ inputs with tasks under [Assumptions](../TODO). Multiple tasks can share a
 single column. The full map shows all 41 assumptions. Hiding a column has no effect on proof colors.
 
 The map lists the source statement, Lean's elaborated type and the local
-definitions named in its input types for 2,572 declarations. The index includes
+definitions named in its input types for 2,582 declarations. The index includes
 section parameters that are absent from the individual source lines.
 [The build check](../map/tools/check.js) rejects a theorem whose input types
 reference a mapped assumption absent from its ancestry. It checks secondary
