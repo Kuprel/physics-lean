@@ -466,6 +466,22 @@ import FromAxioms.FermionStress
 import FromAxioms.FermionReadout
 import FromAxioms.SheetSignal
 import FromAxioms.SignalBudget
+import FromAxioms.ResetCAR
+import FromAxioms.ResetSwap
+import FromAxioms.ResetChart
+import FromAxioms.ResetMode
+import FromAxioms.ResetDetector
+import FromAxioms.ResetVacuum
+import FromAxioms.ResetDerivative
+import FromAxioms.ResetFlux
+import FromAxioms.ResetStress
+import FromAxioms.ResetCovariance
+import FromAxioms.ResetPrincipal
+import FromAxioms.ResetDamping
+import FromAxioms.ResetAffine
+import FromAxioms.ResetOptics
+import FromAxioms.ResetWeak
+import FromAxioms.ResetBound
 import FromAxioms.RadiationFluid
 import FromAxioms.BoltzmannCollision
 import FromAxioms.BoltzmannCurrent
@@ -1318,6 +1334,9 @@ Each file follows one step of the page.
 | The edge | `FermionTails`, `SheetMode`, `FermionOverlap`, `FermionEnergy` | finite-energy chiral particle and hole packets with a common local detector |
 | The edge | `FermionSea`, `LocalOccupation`, `SheetKernel`, `FermionStress` | occupied projections, local detection and vacuum-subtracted null stress by point splitting |
 | The edge | `FermionReadout`, `SheetSignal`, `SignalBudget` | noisy readout beyond the area bound for extended packets, the entropy correction and a bound for unital encoders |
+| The edge | `ResetCAR`, `ResetSwap`, `ResetChart`, `ResetMode`, `ResetDetector` | a unitary implementation of a local fermion reset and a noisy readout of its occupation |
+| The edge | `ResetVacuum`, `ResetDerivative`, `ResetFlux`, `ResetStress`, `ResetCovariance` | vacuum contractions and the stress of a reset for each message and the uniform mixture |
+| The edge | `ResetPrincipal`, `ResetDamping`, `ResetAffine`, `ResetOptics`, `ResetWeak`, `ResetBound` | agreement of the two stress limits and a local counterexample with uniformly weak backreaction |
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
 | The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |

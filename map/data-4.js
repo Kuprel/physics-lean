@@ -217,6 +217,14 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['Holevo:holevo', 'Holevo:chi_le_log', 'Holevo:noisy_record_count', 'QubitReadout:orthogonal_pair', 'Fano:fano', 'Fano:perfect_readout', 'Fano:chain_rule', 'OperationalEntropy:count', 'AreaCapacity:record_entropy', 'AreaCapacity:perfect_readout', 'AreaCapacity:perfect_readout_states', 'AreaCapacity:perfect_readout_levels', 'AreaCapacity:count_of_entropy_le', 'AreaCapacity:finite_capacity'],
       d: ['quantum-entropy', 'perfect-readout-capacity'] },
 
+    { id: 'imperfect-decoding-entropy', k: 'pr', c: 13, r: 28, l: 'Noisy readout|on a light sheet', n: 'Noisy readout', t: 'Can a noisy detector read more information than the area loss allows?', s: 'The edge',
+      x: 'Yes in a free chiral fermion model. A local gate empties or fills one mode in the interval. The detector reports the right bit three quarters of the time. The two choices have identical stress. Their area loss in entropy units can be arbitrarily small even with weak backreaction everywhere.',
+      g: 'The first-order focusing calculation counts the outgoing field. It omits the apparatus that supplies the auxiliary mode. The bound holds for channels that preserve the identity under the stated regulator limits.',
+      related: ['light-sheet-entropy-bound'],
+      mainProof: 'ResetBound:FromAxioms.LocalReset.counterexample',
+      lean: ['ResetBound:FromAxioms.LocalReset.counterexample', 'ResetSwap:FromAxioms.LocalReset.dilation', 'ResetCovariance:FromAxioms.LocalReset.kernel', 'ResetDamping:FromAxioms.LocalReset.affine_vacuum', 'SheetSignal:FromAxioms.NullFermion.counterexample', 'SignalBudget:FromAxioms.NullSlab.corrected_readout', 'SignalBudget:FromAxioms.NullSlab.unital_readout'],
+      d: ['entropy-to-record-count'] },
+
     { id: 'given-localized-record', k: 'as', c: 14.75, r: 17, l: 'A record inside|the causal past', n: 'Stored record', t: 'A localized uniform record in the causal past of the sheet', s: 'The edge',
       x: R`Each of the \(W\) messages has probability \(1/W\). Supply integrable position weights in a region covered by the causal past of the sheet. The local entropy density on the initial slice is at least the record contribution from those weights.`,
       lean: ['RecordCrossing:FromAxioms.Spacelike.Sweep.Record', 'SheetCausality:FromAxioms.Spacelike.Cones.Covers'], d: [] },

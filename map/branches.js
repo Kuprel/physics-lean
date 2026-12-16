@@ -171,6 +171,7 @@ window.MAP_BRANCHES = [
       "register-area-bound": "Area bound for a finite register"
     },
     more: [
+      "imperfect-decoding-entropy",
       "given-localized-record", "given-closed-entropy-current",
       "given-boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
       "given-radiation-profile", "given-radiation-cut", "radiation-entropy-flux-bounds",

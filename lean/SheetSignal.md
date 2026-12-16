@@ -1,15 +1,56 @@
 # Does area loss bound the information a detector reads?
 
-The answer depends on which operations must take place on the light sheet. Lean checks two results in the first-order optical model of [NullSlab](FromAxioms/NullSlab.lean).
+**No, if the sender can reset a local field mode and the area calculation counts the outgoing field alone.** The decoder can recover an equally likely bit with 75% accuracy while the area loss in entropy units is arbitrarily small. Lean checks the following statements in the first-order optical model of [NullSlab](FromAxioms/NullSlab.lean).
 
 | Allowed preparation | Result |
 | --- | --- |
+| Deterministic local channels on the vacuum, including a reset | [A local counterexample](FromAxioms/ResetBound.lean) |
 | Incoming finite-energy packets, detection confined to the slab | [A counterexample with two messages](FromAxioms/SheetSignal.lean) |
 | Each signal obtained by a unital channel on the slab vacuum at each regulator | [The bound, including the decoding error](FromAxioms/SignalBudget.lean) |
 
-The counterexample allows a global choice of incoming state. The tails outside the slab are essential to the construction. It leaves open the case of deterministic operations confined to the slab that can lower entropy.
+## Local preparation and detection
 
-## The counterexample
+The physical input is a free complex chiral fermion with the negative frequencies filled. A mode is local here when its smearing is supported on the closed slab. We use its occupation as the observable, the vacuum-subtracted point-split stress as the gravitational source, and a uniform transverse profile of unit area. For the vacuum two-point function see the [free Dirac field construction](https://ir.cwi.nl/pub/31292/31292.pdf) and [Resolving modular flow](https://arxiv.org/pdf/2008.07532).
+
+**The bit.** Fix a normalized real mode $f$. To send zero or one, exchange its occupation with an empty or filled auxiliary mode and discard the auxiliary output. The [unitary gate](FromAxioms/ResetSwap.lean) and its [two-point action](FromAxioms/ResetCAR.lean) follow from the canonical anticommutation relations. For $p=|f⟩⟨f|$ the output covariance is $(1-p)P(1-p)+b p$, where $P$ is the vacuum covariance and $b$ is the chosen occupation. The map on states need not preserve the identity. The [detector](FromAxioms/ResetDetector.lean) measures occupation half the time and reports a fair random bit otherwise. The two click probabilities are $1/4$ and $3/4$. Every run counts. Fano's inequality gives
+
+$$
+I(X;Y)\geq \log 2-h(1/4)\simeq 0.130812 \text{ nats}.
+$$
+
+**The mode.** Use the affine interval $0\le x\le1$. For $R>0$ set
+
+$$
+x(v)=\frac{1-e^{-Rv}}{1-e^{-R}},\quad J(v)=x'(v),\quad
+h(v)=[v(1-v)]^2,\quad m=\int_0^1 h(v)^2\,dv,\quad
+f(x(v))=\frac{h(v)}{\sqrt{mJ(v)}}.
+$$
+
+Extend the pulse and the mode by zero. Both ends of the pulse have zero value and slope. The [normalization and support proofs](FromAxioms/ResetDetector.lean) use the same interval as the optical calculation.
+
+**The stress.** The change in the [two-point kernel](FromAxioms/ResetCovariance.lean) comes from $-pP-Pp+pPp+bp$. The last two terms are real. Thus the part entering the stress is independent of the message, including for the equiprobable mixture. In the $v$ coordinate the imaginary vacuum kernel is $-K_R(v-w)$, with $K_R(t)=\frac{Rt/2}{\sinh(Rt/2)}\frac{1}{2\pi t}$ in the principal-value sense. Differentiating the subtracted kernel gives
+
+$$
+T(x(v))=\frac{\hbar F_R(v)}{J(v)^2},\qquad
+F_R(v)=\frac1m\int_0^1 K_R(v-w)
+\left[h(v)h'(w)-h'(v)h(w)\right]\,dw .
+$$
+
+The numerator contains a factor $v-w$. [After cancellation](FromAxioms/ResetFlux.lean) the integrand extends continuously and $0\le F_R(v)\le 1/(\pi m)$. Lean checks [differentiation with a regulator](FromAxioms/ResetStress.lean), [differentiation of the principal value](FromAxioms/ResetPrincipal.lean), the [common affine frequency cutoff](FromAxioms/ResetDamping.lean) for the vacuum contraction, and the [two Jacobian factors](FromAxioms/ResetAffine.lean). The common affine cutoff is removed before differentiating. The other order uses a translation-invariant cutoff in $v$.
+
+**The area.** Start with $A(0)=1$ and $\theta(0)=0$. Integrating $A'=\theta$ and $\theta'=-8\pi G T$ gives
+
+$$
+0<\frac{\Delta A}{4G\hbar}
+= 2\pi\int_0^1\frac{1-x(v)}{J(v)}F_R(v)\,dv
+\le \frac{2}{Rm}.
+$$
+
+The [optical solution](FromAxioms/ResetOptics.lean) is nonexpanding. The bound uses $(1-x(v))/J(v)\le 1/R$. Choose a finite $R$ first. The unweighted affine energy can be very large. For this fixed mode [choose sufficiently small positive $G$](FromAxioms/ResetWeak.lean) so $|8\pi GT|+|\theta|+|1-A|$ stays uniformly below any requested tolerance and $A$ stays positive. This order of choices is essential.
+
+**Scope.** [The exact target check](CheckSheetSignal.lean) uses the experiment in [ResetBound](FromAxioms/ResetBound.lean). The model allows a channel on the algebra of the whole interval. It assigns stress to the outgoing field. A requirement to include the preparation device, its supply of pure auxiliary states or the detector in the gravitational source would change the problem. This calculation does not implement those devices in spacetime, derive the chiral field from microscopic axioms, or solve nonlinear four-dimensional gravity.
+
+## Incoming packets with a local detector
 
 Use the covariance description of a free complex chiral fermion on a null line. Frequencies are in cycles per unit affine length. The vacuum fills negative frequencies. A pure gauge-invariant quasi-free state is specified by its occupied orthogonal projection, and a normalized detector mode reads out its occupation. See the [free Dirac field construction](https://ir.cwi.nl/pub/31292/31292.pdf) and the [quasi-free state convention](https://arxiv.org/abs/1509.00450).
 

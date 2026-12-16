@@ -53,7 +53,7 @@ def correlatedBaths (loss corr : ℕ → ℝ) (G h m₀ M C D : ℝ) : Prop :=
   0 < G → 0 < h → 0 < m₀ → m₀ < M → (∀ n, corr n ≤ C) →
   Tendsto loss atTop (𝓝 D) → D ≤ 4 * Real.pi * G * (M^2 - m₀^2) / h + C
 
--- 22. I is the classical mutual information of the actual decoder.
+-- Refuted for a local reset in LocalResetCheck.local_target_fails. I is the classical mutual information of the actual decoder.
 def imperfectDecoding (w : ℕ) (ε I ΔA G h : ℝ) : Prop :=
   let binary := -ε * Real.log ε - (1-ε) * Real.log (1-ε)
   2 ≤ w → ε ∈ Icc (0 : ℝ) 1 → 0 < G → 0 < h →

@@ -1,14 +1,14 @@
 import FromAxioms.SheetSignal
 import FromAxioms.SignalBudget
+import FromAxioms.ResetBound
 import UnsolvedTargets
 
 /-!
 # Scope of the noisy light-sheet claim
 
-This checks the numerical target on the channel and optical solution
-constructed in SheetSignal. It permits finite-energy incoming packets
-with tails outside the interval. Only the readout is confined to the
-slab. Requiring the encoder to act on the slab alone is stronger.
+Check the same target with two kinds of sender. SheetSignal uses
+incoming packets with tails. ResetBound uses a normalized mode
+confined to the sheet for both the sender and the detector.
 
 In the Lean directory, after building the imported FromAxioms modules,
 compile the targets with `lake env lean -o .lake/build/lib/lean/UnsolvedTargets.olean UnsolvedTargets.lean`
@@ -34,3 +34,23 @@ theorem target_fails {G ℏ : ℝ} (hg : 0 < G) (hh : 0 < ℏ) :
 #print axioms FromAxioms.NullSlab.unital_readout
 
 end SheetSignalCheck
+
+namespace LocalResetCheck
+open FromAxioms.LocalReset
+
+theorem local_target_fails {ℏ η : ℝ} (hh : 0 < ℏ) (he : 0 < η) :
+    ∃ R G, Experiment (MeasureTheory.Measure.dirac ()) G ℏ R η ∧
+      ¬ UnsolvedTargets.imperfectDecoding 2 errorRate info
+        (loss (MeasureTheory.Measure.dirac ()) G ℏ R) G ℏ := by
+  obtain ⟨R,G,h,_⟩ := counterexample (MeasureTheory.Measure.dirac ()) hh he
+  have herr : errorRate ∈ Set.Icc (0:ℝ) 1 := by rw [h.error]; norm_num
+  exact ⟨R,G,h,fun claim => h.violation.2.not_ge (claim le_rfl herr h.coupling hh).2⟩
+
+#print axioms local_target_fails
+#print axioms FromAxioms.LocalReset.kernel
+#print axioms FromAxioms.LocalReset.regulated
+#print axioms FromAxioms.LocalReset.affine_vacuum
+#print axioms FromAxioms.LocalReset.dilation
+#print axioms FromAxioms.LocalReset.counterexample
+
+end LocalResetCheck

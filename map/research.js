@@ -57,11 +57,6 @@ window.MAP_RESEARCH = [
       t: "Entropy growth from a cosmological boundary rule", target: "entropyArrow",
       related: ["gibbs-entropy-maximum","quantum-entropy"] },
   ] },
-  { name: "Area and information", questions: [
-    { id: "imperfect-decoding-entropy", n: "Noisy readout", l: "Light sheets with|decoding errors",
-      t: "Sheet entropy with imperfect decoding", target: "imperfectDecoding",
-      related: ["light-sheet-entropy-bound","entropy-to-record-count"] },
-  ] },
   { name: "Horizons and AdS", questions: [
     { id: "bulk-boundary-stress-matching", n: "Boundary code", l: "Which boundary theory|reproduces the bulk?",
       t: "A boundary theory for the bulk stress and symmetries", target: "boundaryCode",
