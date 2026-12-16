@@ -773,6 +773,7 @@ import FromAxioms.SmoothProbe
 import FromAxioms.LatticeGriffiths
 import FromAxioms.ScalarClustering
 import FromAxioms.SecondGriffiths
+import FromAxioms.SkeletonBound
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1443,6 +1444,7 @@ Each file follows one step of the page.
 | 9 | `LatticeGriffiths` | Translation to volume, ferromagnetic sign averaging and the first Griffiths inequality for the scalar lattice |
 | 9 | `ScalarClustering` | Exact two-point field equation and exponential clustering uniform in interacting area on a mesh-dependent coupling interval |
 | 9 | `SecondGriffiths` | Positivity of the covariance of quadratic observables by a Gaussian replica rotation |
+| 9 | `SkeletonBound` | Lebowitz and tree bounds from the linear and cubic field equations by comparison on the orthant |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
