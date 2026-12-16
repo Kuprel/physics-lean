@@ -555,6 +555,7 @@ ORDER = [
     ('PolynomialComparison', '9 · PolynomialComparison', 'FromAxioms/PolynomialComparison.lean'),
     ('BulkCorrelations', '9 · BulkCorrelations', 'FromAxioms/BulkCorrelations.lean'),
     ('BulkState', '9 · BulkState', 'FromAxioms/BulkState.lean'),
+    ('BulkDistribution', '9 · BulkDistribution', 'FromAxioms/BulkDistribution.lean'),
     ('AsymptoticGap', '9 · AsymptoticGap', 'FromAxioms/AsymptoticGap.lean'),
     ('BulkReconstruction', '9 · BulkReconstruction', 'FromAxioms/BulkReconstruction.lean'),
     ('TransferDecay', '9 · TransferDecay', 'FromAxioms/TransferDecay.lean'),

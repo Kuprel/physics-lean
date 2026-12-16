@@ -784,6 +784,7 @@ import FromAxioms.SmearFourth
 import FromAxioms.PolynomialComparison
 import FromAxioms.BulkCorrelations
 import FromAxioms.BulkState
+import FromAxioms.BulkDistribution
 import FromAxioms.AsymptoticGap
 import FromAxioms.BulkReconstruction
 import FromAxioms.TransferDecay
@@ -1479,6 +1480,7 @@ Each file follows one step of the page.
 | 9 | `PolynomialComparison` | Griffiths bounds and the field equation with arbitrary positive polynomial insertions |
 | 9 | `BulkCorrelations` | Gaussian moment domination and uniform exponential clustering for arbitrary powers of two nonnegative bulk smearings |
 | 9 | `BulkState` | A reflection-positive bulk moment limit with exponential clustering and a strict smooth fourth cumulant |
+| 9 | `BulkDistribution` | The signed Schwartz field on the plane, joint continuity of all Euclidean moments and a smooth non-Gaussian test |
 | 9 | `AsymptoticGap`, `BulkReconstruction` | Dimension-independent spectral reconstruction from long-time decay, with a bulk scalar pairing criterion |
 | 9 | `TransferDecay` | Scalar translations and the sharp exponential transfer bound on centered positive-time words |
 | 9 | `ScalarTransfer` | Positive self-adjoint scalar transfer operators on the completed centered space, with norm strictly below one |
