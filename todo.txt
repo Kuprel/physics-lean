@@ -2,9 +2,6 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - Finite-range translation-invariant quantum spin Hamiltonians on growing boxes
-    have a thermodynamic free energy density independent of free or periodic
-    boundaries, with boundary error of surface order.
   - For the infinite zero-field nearest-neighbour Ising chain with coupling J > 0,
     the free energy per site is −log(2 cosh(βJ))/β and the correlation length is
     −1/log tanh(βJ) in lattice units. Both are analytic for 0 < β < ∞. On the
