@@ -533,6 +533,9 @@ import FromAxioms.SignalFrames
 import FromAxioms.CausalCone
 import FromAxioms.CausalAffine
 import FromAxioms.CausalLorentz
+import FromAxioms.WorldlineOrder
+import FromAxioms.TimelikeSteps
+import FromAxioms.InertialWorldlines
 import FromAxioms.Causality
 import FromAxioms.CausalFrames
 import FromAxioms.SignalAccess
@@ -757,6 +760,7 @@ Each file follows one step of the page.
 | 6 | `SignalFrames` | clock signals give continuous frames and an invariant speed |
 | 6 | `CausalCone`, `CausalAffine` | light rays from the order of S2; a map keeping it is affine |
 | 6 | `CausalLorentz` | Zeeman's theorem: a Lorentz map times a stretch, plus a shift |
+| 6 | `WorldlineOrder`, `TimelikeSteps`, `InertialWorldlines` | timelike lines, time orientation from one tick, affine frame changes and reciprocal clock calibration in every positive finite spatial dimension |
 | 6 | `Causality` | S1, S2 and clock-rate reciprocity give the Poincaré group |
 | 6 | `CausalFrames` | boosts along one direction meet the frame laws without reciprocity |
 | 6 | `SignalAccess` | slow signals or a light relay determine the timelike order |

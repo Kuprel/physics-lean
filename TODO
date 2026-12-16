@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-affine-lorentz-transformations
-  Derive the affine action of inertial frames from preservation of timelike
-  straight worldlines and an explicit calibration rule. Identify where
-  continuity and the dimension enter.
-  → spacetime-dimension
-
 particle-exchange-sign
   Compute the fundamental group of the configuration space of
   indistinguishable particles in three spatial dimensions and in the plane.
