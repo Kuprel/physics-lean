@@ -9,7 +9,7 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from axioms in Lean', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
+  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from the setting or axioms', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
   const startingPoint = n => n.k === 'ax' || n.k === 'setting';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
@@ -372,12 +372,12 @@
     const matched = edges.filter(e => e.style === 'checked-input').length;
     const unmatched = edges.filter(e => e.style === 'premise').length;
     const info = MODEL?.info[n.id];
-    const ax = (info?.leanAxioms || []).filter(id => byId[id]?.k === 'ax')
-      .map(id => id.split('-')[0].toUpperCase());
-    let s = info?.strict ? 'Lean traces the proof to ' + new Intl.ListFormat('en').format(ax) + '. All map dependencies are checked. ' :
+    const inputs = (info?.leanAxioms || []).map(id =>
+      byId[id]?.k === 'setting' ? 'the experimental setting' : id.split('-')[0].toUpperCase());
+    let s = info?.strict ? 'Lean traces the proof to ' + new Intl.ListFormat('en').format(inputs) + '. All map dependencies are checked. ' :
       'Lean checked the stated result under its hypotheses. ';
-    if (info && !info.hasAxiom && !n.unproved.length && !n.unprovedSome.length)
-      s += 'The indexed proof has no mapped axiom among its premises. ';
+    if (info && !info.hasFoundation && !n.unproved.length && !n.unprovedSome.length)
+      s += 'The indexed proof does not trace back to the experimental setting or a mapped axiom. ';
     const some = n.unprovedSome.length;
     if (n.unproved.length) s += (some ? 'Every route above it includes ' : 'Its proof paths include ') +
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
@@ -513,7 +513,10 @@
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
     if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
     if (n.k === 'pr' && n.unprovedSome.length) h += `<p class="note">On some routes only:</p><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
-    if (ups.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${ups.map(e => link(byId[e.from], e.style)).join('')}</div>`;
+    const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
+    const mainInputs = ups.filter(e => !other.has(e.from));
+    if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], e.style)).join('')}</div>`;
+    if (other.size) h += `<h3>Used by other theorems in this box</h3><div class="chips">${ups.filter(e => other.has(e.from)).map(e => link(byId[e.from], e.style)).join('')}</div>`;
     if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
     const related = catalogue.related.get(id);
     for (const [open, label] of [[false, 'Related results'], [true, 'Open problems']]) {
@@ -530,7 +533,7 @@
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
   }
-  const count = { strict: 0, pr: 0 };
+  const count = { strict: 0, pr: 0, ci: 0 };
   NODES.forEach(n => { count[n.status] = (count[n.status] || 0) + 1; });
   const proofCount = L.edges.filter(e => e.style === 'proof').length;
   const premiseCount = L.edges.filter(e => e.style === 'checked-input').length;
@@ -554,10 +557,10 @@ ${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw strict"></span><span><b>Proved from axioms in Lean.</b> A listed proof uses a mapped axiom directly or through a theorem it calls. A proved lemma can stand on its own. Every link must be checked, and a cited, assumed or open input on any branch rules out green.</span></li>
-<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the statement under its hypotheses. Either the proof has no mapped axiom as a premise, or a dependency still needs proof. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
+<li><span class="sw strict"></span><span><b>Proved from the setting or axioms.</b> Lean traces the proof to the experimental setting, one or more axioms, or both. Every link must be checked. A cited, assumed or open input on any branch rules out green.</span></li>
+<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the statement under its hypotheses. The proof lacks a path to the setting or axioms, or a dependency still needs proof. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
-<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>
+${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
 <li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Red badges on results open the related questions.</span></li>
 </ul>
 <h3>The arrows</h3>
@@ -573,7 +576,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a Lean proof from mapped axioms with every dependency checked. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a Lean proof from the setting or axioms with every dependency checked. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -1041,6 +1044,7 @@ ${find}
   function keys() { chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.kind === kindFilter))); }
   chips.forEach(c => {
     c.querySelector('b').textContent = count[c.dataset.kind] || 0;
+    c.hidden = !count[c.dataset.kind];
     c.addEventListener('click', () => {
       if (c.dataset.kind === 'op') {
         location.hash = kindFilter === 'op' ? 'map' : 'unsolved';

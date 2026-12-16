@@ -121,7 +121,7 @@ window.MAP_BRANCHES = [
       "black-hole-area-entropy": "Black-hole entropy"
     },
     more: [
-      "null-screen-ricci-trace", "given-light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
+      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },

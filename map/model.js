@@ -1,12 +1,12 @@
 /* What each result of the proof map still rests on. Shared by the map and the status page.
 
    A result is a box checked by machine. Its debts are everything above it that is not yet a
-   machine-checked step from the nine axioms:
+   machine-checked step from the experimental setting or the nine axioms:
      - a box above it that is assumed, cited or open, and
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
    The ledger distinguishes required inputs from those used on only some routes.
-   Green requires a mapped axiom in the result's Lean proof. A proved helper
+   Green requires a Lean path to the setting or a mapped axiom. A proved helper
    needs no incoming map arrow. A citation, assumption, open problem or
    unchecked step on any branch still prevents green.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
@@ -64,7 +64,11 @@
       const hasPath = Array.isArray(ev.path) && ev.path.length >= 2;
       const kind = ev.kind === 'premise' && !hasPath ? 'unmatched' :
         ev.kind === 'proof' && !hasPath ? 'missing' : ev.kind;
-      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null };
+      // A link can support a different theorem on the same box. Keep its
+      // inputs visible without attributing them to the selected proof.
+      const main = byId[e.to]?.mainProof;
+      const otherProof = !!main && kind === 'proof' && ev.callers?.length > 0 && !ev.callers.includes(main);
+      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null, otherProof };
     });
     const up = {}, down = {};
     edges.forEach(e => { (up[e.to] = up[e.to] || []).push(e); (down[e.from] = down[e.from] || []).push(e); });
@@ -126,7 +130,7 @@
     function needed(id) {
       if (needMemo[id]) return needMemo[id];
       needMemo[id] = new Set();
-      const routes = (up[id] || []).map(e => {
+      const routes = (up[id] || []).filter(e => !e.otherProof).map(e => {
         const route = new Set([...needed(e.from), ...edgeDebts[e.key]]);
         if (extraLinks.has(e.key)) route.add(extraLinks.get(e.key).key);
         return route;
@@ -144,12 +148,13 @@
       u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
       u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
       const need = needed(n.id);
-      // The Lean proof can use an axiom even without an arrow from that axiom.
+      // The Lean proof can reach the setting or an axiom without a direct map arrow.
       // Standalone maps without an index can still show a matched direct premise.
       const leanAxioms = status.leanAxioms?.[n.id] ?? (up[n.id] || [])
         .filter(e => e.kind === 'premise' && (!n.mainProof || e.path[0] === n.mainProof))
         .map(e => e.from).filter(id => ['ax', 'setting'].includes(byId[id]?.k));
-      const hasAxiom = leanAxioms.some(id => byId[id]?.k === 'ax');
+      const hasFoundation = leanAxioms.length > 0 &&
+        leanAxioms.every(id => ['setting', 'ax'].includes(byId[id]?.k));
       const checked = [...u.arrows].every(e => e.kind === 'proof' || e.kind === 'premise');
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
       info[n.id] = {
@@ -158,8 +163,8 @@
         debts: above.filter(d => need.has(d.key)),
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
-        leanAxioms, axiomPaths: status.axiomPaths?.[n.id] || {}, hasAxiom, whole,
-        strict: whole && hasAxiom && checked,
+        leanAxioms, axiomPaths: status.axiomPaths?.[n.id] || {}, hasFoundation, whole,
+        strict: whole && hasFoundation && checked,
         _above: above
       };
     });
@@ -171,7 +176,7 @@
       i.debts.forEach(d => d.blocks.push(n.id));
       const inputs = i._above.filter(d => d.type !== 'arrow');
       if (inputs.length === 1) inputs[0].freesWhole.push(n.id);
-      if (i.hasAxiom && i._above.length === 1 &&
+      if (i.hasFoundation && i._above.length === 1 &&
           ![...i.arrowsAbove].some(e => extraLinks.has(e.key)))
         i._above[0].frees.push(n.id);
     });

@@ -41,16 +41,46 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 ## Current map
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 236 boxes.
-These include 171 Lean results, 16 assumptions, three cited results, 36 open
-questions, nine axioms and the experimental setting. Of the 322 arrows, 250
-follow compiled proof terms and 72 match inputs to Lean statements. Open
+These include 175 Lean results, 15 assumptions, 36 open questions, nine
+axioms and the experimental setting. Of the 325 arrows, 254
+follow compiled proof terms and 71 match inputs to Lean statements. Open
 questions have reading links separate from the proof graph.
 
-[CheckCitedLinks.lean](CheckCitedLinks.lean) follows all 13 paths involving
-the cited boxes. Their endpoints state conditional results about the exchange
-sign, regulated currents and specified action terms. The full spin-statistics
-theorem for interacting fields, general anomaly cancellation and the complete
-effective action still rely on the literature.
+[CheckCitedLinks.lean](CheckCitedLinks.lean) follows the 13 original paths
+for the three former citations. [CheckCitedNodes.lean](CheckCitedNodes.lean)
+checks 39 dependencies and audits 333 theorems across 14 modules. The
+exchange sign follows from the hypotheses on interacting fields and spacelike
+tests. Invariance of the regulated chiral measure forces four charge sums
+to vanish. The proof of the leading action uses this result directly for
+the minimal family with one Higgs doublet, up to two derivatives and dimension
+four. The map shows the direct link as well as the path through the charges.
+
+[TorusIndex](FromAxioms/TorusIndex.lean) computes the signed chiral index
+from magnetic boundary conditions. [FluxPump](FromAxioms/FluxPump.lean)
+derives the charge sums for identical minimal families from two flat probes
+and constructs compatible electric fluxes for the resulting charges.
+
+[PencilEnergy](FromAxioms/PencilEnergy.lean) gives the leading stress
+flux and its remainder for a shrinking null pencil.
+[BoostClausius](FromAxioms/BoostClausius.lean) uses the local balance of
+heat and area entropy through quadratic order and conservation of stress
+to obtain the field equation.
+
+[MetricLightSheets](FromAxioms/MetricLightSheets.lean) extends the local
+pencil along a specified null geodesic and controls the area and entropy
+limits at the first caustic. [EinsteinSheet](FromAxioms/EinsteinSheet.lean)
+applies the integrated bound using the resulting optical data. The matter
+flux conditions and integrability remain hypotheses.
+
+[PalatiniDensity](FromAxioms/PalatiniDensity.lean) computes Wald entropy
+from the gravitational Noether charge on a stationary bifurcation surface
+with nonzero surface gravity. The Einstein action gives the quarter-area
+formula. A scalar curvature squared term gives an additional integral.
+
+[BekensteinMass](FromAxioms/BekensteinMass.lean) identifies the energy in
+the width bound with the rest mass of an isolated body under the matched,
+shear-free light-sheet conditions. The corrected bound keeps the side and
+end fluxes and any excess focusing budget.
 
 [ExternalFactorization](FromAxioms/ExternalFactorization.lean) derives external
 poles in a finite scattering process. [MixedEmission](FromAxioms/MixedEmission.lean)
@@ -75,17 +105,19 @@ specified spectrum. The finite Gibbs trace and the thermal interpretation
 of a worldline correlator are separate calculations.
 
 The [map](../index.html) and [status page](https://kuprel.github.io/physics-lean/status/)
-use green when a listed Lean proof reaches a mapped axiom as a hypothesis,
+use green when a listed Lean proof reaches the setting or a mapped axiom,
 all links are checked, and no branch has a cited, assumed or open input.
 The index starts at the selected main theorem when one is specified.
 Otherwise it follows the listed theorems. It traces compiled proof bodies
 to the hypotheses of the theorems they use. For example, the proof of
 `Reconstruction.quantum_theory` has premises matching A1 through A5.
 It also uses the independent lemma `SphereRecovery.weight_reduction`.
-That lemma needs no incoming map arrow. The setting alone does not
-qualify a result for green. Conditions in individual statements still
-apply. Each cited box has a separate row
-and can be an input even when its incoming and outgoing links are checked.
+That lemma needs no incoming map arrow. For shared qubit registers,
+`LocalExperiments.first_gates` uses `LocalExperiments.LocalUse` from
+the experimental setting. This alone qualifies when every dependency
+is checked. Conditions in individual statements still apply. When a box
+selects a main proof, inputs used only by other theorems in that box
+appear as outlines in Status. They still count in the green check.
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.
 

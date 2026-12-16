@@ -1,6 +1,6 @@
 :root{
   /* Plan: a one-screen tool. A slim header, then the map on a cool paper ground with an inspector at the right.
-     Green marks a complete Lean route from the axioms, blue a conditional proof. */
+     Green marks a complete Lean route from the setting or axioms, blue a conditional proof. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --ok:#1f6fd0; --ok-wash:#e3eefb;

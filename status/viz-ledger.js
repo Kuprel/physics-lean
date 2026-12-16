@@ -229,7 +229,7 @@
       left.append(t);
     });
 
-    // A zero in the input columns alone does not establish an axiom derivation.
+    // A zero in the input columns alone does not establish a proof from the setting or axioms.
     function band(group, fill, label) {
       if (!group.length) return;
       const y0 = group[0].y, h = group.length * rowP;
@@ -239,8 +239,8 @@
     }
     parts.forEach(p => {
       const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
-      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'The Lean proof uses a mapped axiom and all dependencies are checked.');
-      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Lean proofs without a full derivation from the axioms.');
+      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'The Lean proof reaches the setting or axioms and all dependencies are checked.');
+      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Lean proofs without a verified path to the setting or axioms.');
     });
 
     /* Cells. */
@@ -284,11 +284,11 @@
       return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
-          : r.done ? K.tipRow('Axioms in the Lean proof', info[r.n.id].leanAxioms
-            .filter(id => m.byId[id]?.k === 'ax').map(id => id.split('-')[0].toUpperCase()).join(', '))
+          : r.done ? K.tipRow('Lean proof inputs', info[r.n.id].leanAxioms
+            .map(id => m.byId[id].k === 'setting' ? 'Setting' : id.split('-')[0].toUpperCase()).join(', '))
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
           : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
-          : '<div>The indexed proof has no mapped axiom among its premises.</div>');
+          : '<div>The indexed proof has no verified path to the setting or axioms.</div>');
     }
 
     /* The footer counts all rows, including the separate cited and open groups. */
@@ -392,7 +392,7 @@
       ],
       rows: rows.map(r => ({
         id: r.n.id, title: r.n.t, part: r.part.label, n: r.marks.length,
-        proof: r.done ? 'From axioms' : r.n.k === 'pr' ? 'Conditional' : r.part.label,
+        proof: r.done ? 'Setting or axioms' : r.n.k === 'pr' ? 'Conditional' : r.part.label,
         boxes: names(r.marks.filter(d => !d.edge)), links: names(r.marks.filter(d => d.edge)), some: names(r.some)
       }))
     };
@@ -401,7 +401,7 @@
   StatusPage.add({
     id: 'ledger', order: 10, short: 'What each result rests on',
     title({ model: m }) {
-      return m.counts.strict + ' of ' + m.results.length + ' Lean results follow from mapped axioms with all dependencies checked';
+      return m.counts.strict + ' of ' + m.results.length + ' Lean results follow from the setting or axioms with all dependencies checked';
     },
     lede({ model: m }) {
       const { proof = 0, premise = 0 } = m.counts.byKind;
@@ -414,10 +414,10 @@
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement. ' +
         '<a href="../#unsolved">' + problems + ' open research problems</a> appear separately on the map.';
     },
-    how: 'Green means a Lean proof uses a mapped axiom and every link is checked. Independently proved lemmas are allowed. ' +
+    how: 'Green means a Lean proof reaches the setting or axioms and every link is checked. Independently proved lemmas are allowed. ' +
       'An assumed, cited or open input on any branch rules out green. A zero means there are no required inputs in the visible columns. ' +
       'Select a column heading to open it on the map. Solid cells are required on every route. ' +
-      'Outlined cells apply to some routes only. Totals count solid cells in the visible columns. ' +
+      'Outlined cells apply to other theorems in the same box or to some routes only. Totals count solid cells in the visible columns. ' +
       'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +
       'and a matched premise can still be an assumption. Only Lean results count toward the proof total.',
     render

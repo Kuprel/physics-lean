@@ -69,7 +69,7 @@
 
       /* Legend for the two shapes, and a key to the column labels. */
       el.append(K.legend([
-        { label: 'The Lean proof reaches the axiom', cat: 'checked', shape: 'dot', count: dots },
+        { label: 'The Lean proof reaches this starting point', cat: 'checked', shape: 'dot', count: dots },
         { label: 'Above the result on the map only', color: K.css('--muted'), shape: 'ring', count: rings }
       ]));
       const key = K.el('div', { class: 'legend', 'aria-label': 'Column key' });
@@ -108,7 +108,7 @@
         style: 'position:sticky;left:0;z-index:1;background:var(--surface);flex-shrink:0' });
       const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'group',
         'aria-label': `Grid of ${m.results.length} results by ${cols.length} columns: ${dots} filled dots where a ` +
-          `Lean proof reaches an axiom and ${rings} rings where only the map does. The table view lists them.` });
+          `Lean proof reaches the setting or an axiom and ${rings} rings where only the map does. The table view lists them.` });
       wrapper.append(left, right);
       el.append(wrapper);
 

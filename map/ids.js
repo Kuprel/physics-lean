@@ -9,7 +9,6 @@
     'given-vector-equation': 'given-two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',
-    'given-rays': 'given-light-sheet-regularity',
     'given-horizon-state': 'given-stationary-horizon-correlator',
     'given-entropy-flow': 'given-entropy-flux-bounds',
     'given-crossing': 'given-light-sheet-record-crossing',
@@ -32,6 +31,8 @@
     'S3': 's3-stability',
     'S4': 's4-gravity',
     // Lean results
+    'given-rays': 'light-sheet-regularity',
+    'given-light-sheet-regularity': 'light-sheet-regularity',
     'given-two-derivatives': 'two-derivative-gravity',
     'given-two-derivative-gravity': 'two-derivative-gravity',
     'given-spin-two-reciprocity': 'spin-two-reciprocity',
@@ -161,7 +162,6 @@
     'propagators': 'free-propagator-limits',
     'occupation-basis': 'fock-occupation-basis',
     'dirac-soft': 'dirac-soft-photon-emission',
-    // Cited results
     'every-spin': 'general-spin-statistics',
     'anomalies': 'gauge-anomaly-cancellation',
     'formula': 'leading-gravity-matter-action',

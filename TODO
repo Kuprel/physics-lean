@@ -104,22 +104,6 @@ free-propagator-limits
   endpoint and prove the contact identities after integration over spatial
   momentum.
 
-general-spin-statistics
-  Extend the exchange sign in SmearedSpin.covariant_exchange to the
-  general interacting-field theorem. Derive the required two-point data
-  and spacelike boundary conditions from the field hypotheses.
-
-gauge-anomaly-cancellation
-  Derive the regulated current and polarization tests from consistency
-  of the chiral gauge theory. UniversalWard.four_iff relates the tests
-  to the four charge sums for the stated spectra.
-
-leading-gravity-matter-action
-  Complete the classification of independent terms at leading order for
-  the specified fields and symmetries. LeadingOperators constrains the
-  field counts. Account for contractions, boundary terms and equivalent
-  choices of fields.
-
 leading-gravity-matter-action
   Derive the W, Z and fermion masses, the massless photon and the
   three-family quark mixing matrix with one physical CP phase.
