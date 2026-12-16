@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-charge-quantization-from-anomalies
-  For SU(N) with tr(TᵃTᵇ) = δᵃᵇ/2, C_F = (N²−1)/(2N) and C_A = N. For an SU(3)
-  quark–antiquark pair, ∑ₐ Tᵃ ⊗ (−Tᵃᵀ) has eigenvalues −4/3 on the singlet and 1/6
-  on the octet.
-
 fine-structure-constant
   - In SU(N) gauge theory with n_f fundamental Dirac flavours, μ dg/dμ =
     −(11N−2n_f)g³/(48π²) + O(g⁵). One-loop asymptotic freedom holds iff n_f <

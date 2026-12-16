@@ -93,6 +93,7 @@ import FromAxioms.CarrierSelection
 import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
+import FromAxioms.ColorCasimir
 import FromAxioms.WeakDoublet
 import FromAxioms.NeutralDecay
 import FromAxioms.ChiralCharges
@@ -1376,6 +1377,7 @@ Each file follows one step of the page.
 | 8, 9 | `Hydrogen` | hydrogen energies and spatial multiplicities in regular channels |
 | 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
+| 10 | `ColorCasimir` | Fundamental and adjoint SU(N) Casimirs and the SU(3) quark pair spectrum |
 | 10 | `AnomalyTraces`, `HiggsTerms` | charge constraints from chiral traces, neutral Yukawa couplings and the scalar potential |
 | 10 | `GaugeMasses`, `YukawaSpectrum`, `MassRephasing`, `QuarkConvention`, `QuarkPhase`, `BrokenFamily` | vector and fermion masses, the photon null direction and a single physical phase for three-family quark mixing |
 | 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |

@@ -484,6 +484,7 @@ ORDER = [
     ('MaxwellAction', '9 · MaxwellAction', 'FromAxioms/MaxwellAction.lean'),
     ('EinsteinForce', '9 · EinsteinForce', 'FromAxioms/EinsteinForce.lean'),
     ('Charges', '10 · Charges', 'FromAxioms/Charges.lean'),
+    ('ColorCasimir', '10 · ColorCasimir', 'FromAxioms/ColorCasimir.lean'),
     ('AnomalyTraces', '10 · AnomalyTraces', 'FromAxioms/AnomalyTraces.lean'),
     ('HiggsTerms', '10 · HiggsTerms', 'FromAxioms/HiggsTerms.lean'),
     ('GaugeMasses', '10 · GaugeMasses', 'FromAxioms/GaugeMasses.lean'),
