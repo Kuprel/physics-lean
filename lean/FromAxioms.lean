@@ -193,6 +193,10 @@ import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
 import FromAxioms.AdSBoundary
 import FromAxioms.AdSStress
+import FromAxioms.GaussianSplit
+import FromAxioms.CutoffForm
+import FromAxioms.YorkMomentum
+import FromAxioms.RegulatedAction
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
@@ -771,6 +775,7 @@ Each file follows one step of the page.
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
+| The edge | `GaussianSplit`, `CutoffForm`, `YorkMomentum`, `RegulatedAction` | Gaussian decomposition, extrinsic curvature and the metric variation of the regulated action |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |
