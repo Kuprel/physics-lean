@@ -23,9 +23,10 @@ ads-interval-entropy
   - Derive the common interface decomposition for general regulated static
     holographic surfaces from the geometric homology and area rules. The cut
     inequalities and their finite weighted cell model are checked.
-  - Derive the twist-field two-point law and its replica continuation for a
-    two-dimensional CFT. The replica and vacuum limits and the regulated BTZ
-    and AdS₃ geodesic comparison are checked given that law.
+  - Construct the integer replica data of a regulated two-dimensional CFT
+    from its field theory, including the Ward identities, endpoint covariance
+    and cutoff normalization. The twist weights, two-point law and continuation
+    from integer moments of a probability measure are checked from those inputs.
   - A one-dimensional finite-range spin chain with bounded local dimension, unique
     ground state and uniform spectral gap has exponential clustering and uniformly
     bounded interval entropy.

@@ -22,6 +22,7 @@ import FromAxioms.BoseCondensate
 import FromAxioms.PenroseSplitting
 import FromAxioms.RegularHorizon
 import FromAxioms.NullEntropy
+import FromAxioms.IntervalReplica
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -130,3 +131,11 @@ import FromAxioms.NullEntropy
 #print axioms FromAxioms.NullEntropy.square
 #print axioms FromAxioms.NullEntropy.sign
 #print axioms FromAxioms.NullEntropy.small_area
+#print axioms FromAxioms.ReplicaAverages.mixture
+#print axioms FromAxioms.ReplicaAverages.continuation
+#print axioms FromAxioms.TwistWeights.uniformize
+#print axioms FromAxioms.TwistWeights.Ward.weight
+#print axioms FromAxioms.TwistWeights.Ward.plane
+#print axioms FromAxioms.TwistWeights.Ward.cylinder
+#print axioms FromAxioms.TwistWeights.spectral
+#print axioms FromAxioms.TwistWeights.entropy_limit
