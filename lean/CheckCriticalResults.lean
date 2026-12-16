@@ -32,6 +32,7 @@ import FromAxioms.GeometricCuts
 import FromAxioms.HorizonArea
 import FromAxioms.NormalizedReplica
 import FromAxioms.CauchyDiamonds
+import FromAxioms.FrontGenerators
 
 /-!
 # Critical Path proof audit
@@ -55,6 +56,11 @@ be inspected independently of the other theorem groups.
   the two crossing properties of an acausal Cauchy surface, continuous
   causal paths and compact local links. Section.closed proves that the
   full causal relation is closed, even for paths that leave a chart.
+* Steps.penrose uses the given Cauchy section directly. If the front
+  were compact, the causal future of the source and the causal past
+  of the front would cover spacetime. Their intersections with the
+  section are contained in compact sets. This route avoids any global
+  time function or timelike flow.
 * TimedFlow.incomplete starts with compact causal diamonds, a Cauchy
   time function, a complete timelike flow, local normal and corner
   properties, adapted charts and the screen equations. It derives the
@@ -263,3 +269,10 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CausalPatches.Section.through
 #print axioms FromAxioms.CausalPatches.Section.closed
 #print axioms FromAxioms.CausalPatches.Section.diamond
+#print axioms FromAxioms.CausalPatches.Section.cross_front
+#print axioms FromAxioms.CausalPatches.Section.identity
+#print axioms FromAxioms.CausalPatches.Section.compact_of_front
+#print axioms FromAxioms.CausalPatches.incomplete_of_bound
+#print axioms FromAxioms.CausalPatches.incomplete_of_rays
+#print axioms FromAxioms.CausalPatches.Steps.generate
+#print axioms FromAxioms.CausalPatches.Steps.penrose
