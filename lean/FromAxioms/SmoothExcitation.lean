@@ -104,13 +104,16 @@ theorem band_value (n : ℕ) : (band ht).val n = X (strip n) := by
   rw [Motion.sample]
   rfl
 
-theorem nonzero : 0 < pairing ht (band ht) (band ht) := by
+theorem band_floor : (1/10000:ℝ)^2/100 ≤ pairing ht (band ht) (band ht) := by
   have e : atom ht ThinBand.word = field ht ThinBand.sample := by
     change center ht (field ht ThinBand.sample ^ 1) = _
     rw [pow_one,center,BulkState.centered,zero_smul,sub_zero]
   unfold band
   rw [symmetry,← ForwardShift.plus,← e]
-  exact lt_of_lt_of_le (by norm_num : (0:ℝ) < (1/10000)^2/100) (ThinBand.surviving ht)
+  exact ThinBand.surviving ht
+
+theorem nonzero : 0 < pairing ht (band ht) (band ht) :=
+  lt_of_lt_of_le (by norm_num : (0:ℝ) < (1/10000)^2/100) (band_floor ht)
 
 def Cone (x : algebra ht) : Prop :=
   ∀ᶠ n in QuarticTori.sizes, ∃ f : Site n → ℝ, 0 ≤ f ∧ x.val n = X f
@@ -145,8 +148,10 @@ theorem source_pos : Cone ht (Φ ht source) := by
   rw [coeff,profile]
   exact mul_nonneg (sq_nonneg _) (mul_nonneg bump.nonneg bump.nonneg)
 
-theorem survives : 0 < pairing ht (Φ ht source) (Φ ht source) := by
+theorem uniform : ∃ ρ : ℝ, 0 < ρ ∧ ∀ {t : ℝ} (ht : Weak t),
+    ρ ≤ pairing ht (Φ ht source) (Φ ht source) := by
   obtain ⟨c,p,h⟩ := dominates
+  refine ⟨c * (c * ((1/10000)^2/100)),by positivity,fun {t} ht => ?_⟩
   have d : Cone ht (Φ ht source - c • band ht) := by
     filter_upwards [(eventually_ge_atTop 10000).filter_mono QuarticTori.large] with n hn
     refine ⟨fun j => coeff source j - c*strip n j,fun j => sub_nonneg.mpr (h n hn j),?_⟩
@@ -159,9 +164,12 @@ theorem survives : 0 < pairing ht (Φ ht source) (Φ ht source) := by
     have r := positive ht d b
     rw [pairing,sub_mul,smul_mul_assoc,map_sub,map_smul,smul_eq_mul] at r
     exact sub_nonneg.mp r
-  have q := (mul_pos p (nonzero ht)).trans_le (m _ (strip_pos ht))
+  have q := (mul_le_mul_of_nonneg_left (band_floor ht) p.le).trans (m _ (strip_pos ht))
   rw [PositiveTime.symm] at q
-  exact (mul_pos p q).trans_le (m _ (source_pos ht))
+  exact (mul_le_mul_of_nonneg_left q p.le).trans (m _ (source_pos ht))
+
+theorem survives : 0 < pairing ht (Φ ht source) (Φ ht source) :=
+  uniform.choose_spec.1.trans_le (uniform.choose_spec.2 ht)
 
 theorem witness (A : ScalarTransfer.Model ht) :
     BulkPackets.ket A slab ≠ 0 ∧
