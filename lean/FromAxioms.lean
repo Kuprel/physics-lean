@@ -11,6 +11,15 @@ import FromAxioms.ObservableControls
 import FromAxioms.WeightedTables
 import FromAxioms.BitTestLimits
 import FromAxioms.BitFaces
+import FromAxioms.ControlAssumptions
+import FromAxioms.OrderedLaboratories
+import FromAxioms.OperationalFaces
+import FromAxioms.WeightedOmission
+import FromAxioms.LocalTableActions
+import FromAxioms.PairExtensions
+import FromAxioms.SectorPaths
+import FromAxioms.RegisterCalibration
+import FromAxioms.LaboratoryCalibration
 import FromAxioms.MeasurementMixtures
 import FromAxioms.TestExtension
 import FromAxioms.SourceReconstruction
@@ -846,6 +855,11 @@ Each file follows one step of the page.
 | 1–5 | `ObservableControls` | the realized operator group supplies sectorwise paths. The all-pairs conclusions in AffineBit and BitCoords use the separate single-sector condition |
 | 1–5 | `WeightedTables` | weighted cones, normalized readouts, conditioning and a bilinear pairing on operational tests from A1, A4–A6 and A9 |
 | 1–5 | `BitTestLimits`, `BitFaces` | A12 and uniform closure give exact calibrated tests. The omitted face and a square example delimit the uniqueness consequence of A15 |
+| 1–5 | `ControlAssumptions` | A11 respects label refinement. Compact locally path-connected device groups admit reachable representatives |
+| 1–5 | `OrderedLaboratories` | Weighted tables and readouts in both orders, exact calibrated measurements and the scope of one-level omissions |
+| 1–5 | `OperationalFaces`, `WeightedOmission` | Extend A15 to a weighted face, compute its dimension and realize the selected disagreement face |
+| 1–5 | `LocalTableActions`, `PairExtensions`, `SectorPaths` | Local actions on tables, nested face controls and pair paths with explicit sector and idle-bit conditions |
+| 1–5 | `RegisterCalibration`, `LaboratoryCalibration` | Register calibration on product inputs, test limits, units and realization of generated controls |
 | 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
 | 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
 | 1–5 | `SourceReconstruction` | Finite reconstruction using the operational sources and named calibration conditions |
