@@ -164,6 +164,7 @@ ORDER = [
     ('CodeRecovery', '5 · CodeRecovery', 'FromAxioms/CodeRecovery.lean'),
     ('FiveGraph', '5 · FiveGraph', 'FromAxioms/FiveGraph.lean'),
     ('ChoiRank', '5 · ChoiRank', 'FromAxioms/ChoiRank.lean'),
+    ('Stinespring', '5 · Stinespring', 'FromAxioms/Stinespring.lean'),
     ('ConditionalInformation', '5 · ConditionalInformation', 'FromAxioms/ConditionalInformation.lean'),
     ('Fano', '5 · Fano', 'FromAxioms/Fano.lean'),
     ('Holevo', '5 · Holevo', 'FromAxioms/Holevo.lean'),

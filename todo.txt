@@ -556,18 +556,15 @@ ads-interval-entropy
      interval.
 
 finite-quantum-reconstruction
-  1. Construct a finite Stinespring dilation of every channel and prove
-     uniqueness of the minimal dilation up to a unitary on the environment.
-     Give a unitary implementation with a pure auxiliary input.
-  2. Prove the capacity of the flagged quantum erasure channel, including
+  1. Prove the capacity of the flagged quantum erasure channel, including
      the zero-capacity regime from antidegradability. Construct codes
      approaching the positive rate and prove the converse.
-  3. Starting from an affine deterministic transformation on density
+  2. Starting from an affine deterministic transformation on density
      matrices, derive its unique complex-linear trace-preserving extension.
      Show that consistency with an idle reference of input dimension forces
      complete positivity. Use transposition to exhibit the gap between
      positivity and complete positivity.
-  4. Prove the no-broadcasting theorem for a finite family of density
+  3. Prove the no-broadcasting theorem for a finite family of density
      operators. Recover the exact cloning criterion for pure states and
      construct a broadcasting operation for commuting states.
 
