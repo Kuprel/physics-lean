@@ -618,6 +618,7 @@ ORDER = [
     ('QuarticPressure', '9 · QuarticPressure', 'FromAxioms/QuarticPressure.lean'),
     ('WickProjection', '9 · WickProjection', 'FromAxioms/WickProjection.lean'),
     ('ShellResponse', '9 · ShellResponse', 'FromAxioms/ShellResponse.lean'),
+    ('RegionLimit', '9 · RegionLimit', 'FromAxioms/RegionLimit.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
