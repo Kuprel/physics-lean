@@ -64,6 +64,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   occupy opposite poles. [FiniteQubit](FromAxioms/FiniteQubit.lean)
   uses the pair experiment to fix dimension three and gives the trace
   rule for the original separating tests in the same coordinates.
+* [Measured turns](FromAxioms/ObservedTurns.lean) classifies the connected
+  group of actual one-bit actions before the two-bit dimension bound.
+  The choice of pure state at the pole is arbitrary. The proof gives
+  both directions of the stabilizer equality, including the exceptional
+  SU(3) case, and applies those turns to the shared face of a pair.
 * [Schrödinger evolution](FromAxioms/SchrodingerEvolution.lean#L125) uses
   A1–A18 and the strengthened A19. Each reading specifies a reversible
   change from one reference. A common clock shift preserves all observed

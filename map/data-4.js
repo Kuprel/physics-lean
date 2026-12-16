@@ -589,6 +589,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: "pole-stabilizers", name: "FromAxioms.FiniteData.pole_stabilizers", say: "For any pure state of the measured bit, the connected controls fixing it form exactly the predicted rotation group or SU(3)." },
   { id: "spacelike-commutation", name: "spacelike_commutation", say: "Two binary phase tests and the speed bound give commutation of spacelike local observables." },
   { id: "finite-locality", name: "finite_no_signalling", say: "A finite list of independent inputs and remote tests detects any change in the remote marginal." },
   { id: "quantum-channel-representations", name: "finite_channels", say: "One idle reference of the input size suffices to test a process on reconstructed preparations." },

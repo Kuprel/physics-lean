@@ -67,6 +67,7 @@ ORDER = [
     ('FiniteRecords', 'Sources · FiniteRecords', 'FromAxioms/FiniteRecords.lean'),
     ('FiniteSources', 'Sources · FiniteSources', 'FromAxioms/FiniteSources.lean'),
     ('MeasuredBall', '2 · MeasuredBall', 'FromAxioms/MeasuredBall.lean'),
+    ('ObservedTurns', '3 · ObservedTurns', 'FromAxioms/ObservedTurns.lean'),
     ('BitBall', '2 · BitBall', 'FromAxioms/BitBall.lean'),
     ('FiniteQubit', '3–5 · FiniteQubit', 'FromAxioms/FiniteQubit.lean'),
     ('MeasuredCircuits', 'Sources · MeasuredCircuits', 'FromAxioms/MeasuredCircuits.lean'),

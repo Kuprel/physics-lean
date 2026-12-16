@@ -96,6 +96,17 @@ observable control paths and the uniqueness of a maximizing state. A12 supplies
 an [available test for every pole](FromAxioms/BitBall.lean#L153). The catalogue
 need not contain every valid probability rule.
 
+[Measured pole turns](FromAxioms/ObservedTurns.lean) use the A10 image of
+the devices and A11 paths on that image. The measured count makes the
+dimension odd. In dimension three transitivity gives the full rotation
+group. In higher dimensions the weights give the full group or the
+seven-dimensional exceptional action. For any pure state, the proof
+identifies all the matrices in the connected group fixing it. The
+stabilizer is SO(d−1) or a copy of SU(3) in a frame fixing that pole.
+Every matrix in this group is available. The pair bound then uses
+independent pole turns, nonnegative probabilities and the dimension of
+the shared face. The stabilizer proof uses none of these pair conditions.
+
 [The dimension proof](FromAxioms/FiniteQubit.lean#L114) adds the joint outcomes,
 inverse controls, size, local actions and nested omissions needed for the pair
 model. Its count fixes the dimension of the original ball. In those coordinates

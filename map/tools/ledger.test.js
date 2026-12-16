@@ -312,10 +312,24 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.deepEqual(new Set(quantum.leanAxioms), new Set(m.axioms.slice(0, 18).map(n => n.id)));
   assert.ok(quantum.ancestors.has('rotation-weight-planes'));
   for (const id of quantum.ancestors) assert.notEqual(m.byId[id].k, 'as', id);
-  for (const id of ['rotation-weight-planes', 'transitive-sphere-actions', 'pole-stabilizers']) {
-    assert.equal(m.info[id].strict, false, id);
-    assert.ok(m.info[id].ancestors.has('pure-state-reachability'), id);
-    assert.ok(m.info[id].ancestors.has('a11-continuous-reversibility'), id);
+  const turns = ['rotation-weight-planes', 'transitive-sphere-actions', 'pole-stabilizers'];
+  const proofs = ['bit_weights', 'sphere_groups', 'pole_stabilizers', 'measured_pair_bound']
+    .map(name => 'ObservedTurns:FromAxioms.FiniteData.' + name);
+  const turnInputs = new Set([1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18]
+    .map(i => m.axioms[i - 1].id));
+  for (const [i, id] of turns.entries()) {
+    assert.ok(m.info[id].strict && green.some(row => row.n.id === id), id);
+    assert.deepEqual(new Set(m.info[id].leanAxioms), turnInputs, id);
+    assert.equal(m.byId[id].mainProof, proofs[i]);
+    for (const before of ['bit-dimension-count', 'pure-state-reachability', 'a11-continuous-reversibility'])
+      assert.ok(m.info[id].ancestors.has(before), id);
+    for (const after of ['interacting-bit-dimension-bound', 'three-dimensional-bit-ball',
+      'finite-quantum-reconstruction']) assert.ok(!m.info[id].ancestors.has(after), id);
+    const child = turns[i + 1] || 'interacting-bit-dimension-bound';
+    const link = links[id + '>' + child];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], proofs[i + 1]);
+    assert.equal(link.path.at(-1), proofs[i]);
   }
   const separation = m.info['state-separation'];
   assert.ok(separation.strict);

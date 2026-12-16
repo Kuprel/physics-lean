@@ -77,6 +77,7 @@ import FromAxioms.FiniteControls
 import FromAxioms.FiniteRecords
 import FromAxioms.FiniteSources
 import FromAxioms.MeasuredBall
+import FromAxioms.ObservedTurns
 import FromAxioms.BitBall
 import FromAxioms.FiniteQubit
 import FromAxioms.MeasuredCircuits
@@ -1299,6 +1300,7 @@ Each file follows one step of the page.
 | 3 | `FiniteLocality` | Product preparation bases, a finite test for signalling and commutation of opposite port operations |
 | 1–5 | `FiniteSources` | Finite quantum reconstruction on the original family from the strengthened A1–A18 |
 | 2 | `MeasuredBall` | Rotations, pure states, ball probabilities and the continuous pole flip in the measured span |
+| 3 | `ObservedTurns` | Odd dimension, weight planes, rotation groups and exact pole stabilizers of the measured controls |
 | 2 | `BitBall` | The original bit preparations fill the ball and available tests separate precisely opposite poles |
 | 3–5 | `FiniteQubit` | Dimension three and the trace rule for the same measured bit and pair |
 | 1–5 | `OneLevel`, `BinarySubspaces` | One-level uniqueness and the probability-one face of each sharp bit test |

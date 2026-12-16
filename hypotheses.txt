@@ -44,6 +44,14 @@ A4, A5, A6 and A9 directly on the joint tables. Independent inputs suffice
 to check the remote marginal of a linear operation and to establish that
 operations on opposite ports commute.
 
+FiniteData.bit_weights, sphere_groups and pole_stabilizers start with
+the measured one-bit controls. Counting determines parity. A10 closes
+the observed actions and A11 supplies paths. In the connected group
+the stabilizer of any chosen pure state is exactly SO(d−1) or a copy of
+SU(3) in dimension seven. FiniteData.measured_pair_bound applies these
+turns when the pair has the stated shared face and independent local
+actions. No dimension-three or quantum reconstruction input is used.
+
 FieldLocality.spacelike_commutation uses A20, including A20.field, and A21.
 A changed remote binary frequency would require a controlled influence.
 The two phase tests determine both components of a unitary expectation.
