@@ -146,6 +146,10 @@ import FromAxioms.FiveGraph
 import FromAxioms.ChoiRank
 import FromAxioms.Stinespring
 import FromAxioms.FlaggedErasure
+import FromAxioms.ErasureOverlap
+import FromAxioms.ErasureWires
+import FromAxioms.ErasureLaw
+import FromAxioms.ErasureRate
 import FromAxioms.ConditionalInformation
 import FromAxioms.Fano
 import FromAxioms.Holevo
@@ -882,6 +886,7 @@ Each file follows one step of the page.
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
 | 5 | `Stinespring` | minimum environment dimension, unitary equivalence of dilations and pure-input implementation |
 | 5 | `FlaggedErasure` | complementary flagged erasure channels and explicit antidegrading operation at and above one half |
+| 5 | `ErasureOverlap`, `ErasureWires`, `ErasureLaw`, `ErasureRate` | approximate two-pattern Singleton inequality, erasure capacity converse and exact zero-capacity regime |
 | 5 | `Fano` | Fano’s inequality for any finite output alphabet and exact information for error-free readout |
 | 5 | `Holevo`, `QubitReadout` | the Holevo bound, noisy message counts and one readable bit with a maximally mixed average |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
