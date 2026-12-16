@@ -12,11 +12,6 @@ charged-scalar-field
     perturbation theory finite at nonexceptional momenta, including overlapping
     ultraviolet subdivergences.
 
-hawking-temperature
-  - After collapse to a Schwarzschild black hole, a massless scalar has late-time
-    outgoing occupation N_ℓ(ω) = Γ_ℓ(ω)/[exp(8πGMω)−1] in units c = ℏ = k_B = 1.
-    There is no compensating incoming thermal flux.
-
 ASSUMPTIONS
 ===========
 

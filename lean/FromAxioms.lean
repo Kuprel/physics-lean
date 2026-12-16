@@ -266,6 +266,9 @@ import FromAxioms.PhotonFluid
 import FromAxioms.AdiabaticMode
 import FromAxioms.SlowRollSpectra
 import FromAxioms.ChargedHorizon
+import FromAxioms.CollapseRays
+import FromAxioms.CollapseQuanta
+import FromAxioms.HawkingFlux
 import FromAxioms.HorizonJet
 import FromAxioms.HorizonVariation
 import FromAxioms.StationaryCharge
@@ -1430,6 +1433,7 @@ Each file follows one step of the page.
 | The edge | `PhotonFluid` | FLRW photon and blackbody redshift, acoustic speed and comoving sound horizon |
 | The edge | `AdiabaticMode`, `SlowRollSpectra` | Adiabatic vacuum modes, leading frozen scalar and tensor spectra and the finite-time correction |
 | The edge | `ChargedHorizon` | charged horizon roots, surface gravity and Kerr–Newman first-law variations |
+| The edge | `CollapseRays`, `CollapseQuanta`, `HawkingFlux` | Late-time Hawking occupation from regular characteristic scattering data, affine vacuum projections and a decaying two-point remainder |
 | The edge | `HorizonJet`, `HorizonVariation`, `StationaryCharge`, `BlackHoleMechanics` | Zeroth and first laws for connected stationary Einstein–Maxwell Killing horizons and the equilibrium entropy |
 | The edge | `RadialFlux`, `ScalarLuminosity` | Schwarzschild flux conservation and the scalar luminosity of outgoing Fourier packets |
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |
