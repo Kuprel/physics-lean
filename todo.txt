@@ -443,9 +443,6 @@ cp-violation-three-families
   At N = 3 two different up-type mass ratios can give the same CP-violating V.
 
 gibbs-entropy-maximum
-  - For a canonical partition function Z, mean energy is −∂β log Z, variance is
-    ∂β² log Z and heat capacity is k_Bβ² times the variance. The Gibbs state
-    uniquely minimizes free energy even among noncommuting trial states.
   - For a finite Hamiltonian, passive states commute with it and populations never
     increase across strictly increasing energies. Complete passivity holds exactly
     for nonnegative-temperature Gibbs states and ground-space states.

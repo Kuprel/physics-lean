@@ -514,6 +514,7 @@ ORDER = [
     ('OrbitRadial', 'Edge · OrbitRadial', 'FromAxioms/OrbitRadial.lean'),
     ('GravityActionLinks', 'Edge · GravityActionLinks', 'FromAxioms/GravityActionLinks.lean'),
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
+    ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),
     ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
     ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
