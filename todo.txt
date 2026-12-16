@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-gibbs-entropy-maximum
-  - For a finite system driven unitarily from a Gibbs state at β, two energy
-    measurements give ⟨exp(−βW)⟩ = exp(−βΔF) and ⟨W⟩ ≥ ΔF. For the time-reversed
-    protocol starting in the final Gibbs ensemble, P_F(W) = exp(β(W−ΔF)) P_R(−W).
-
 equal-subsystem-entropies
   - For a Haar-random pure state on m × n dimensions with m ≤ n, mean subsystem
     entropy in nats is ∑_{k=n+1}^{mn} 1/k − (m−1)/(2n). Fluctuations vanish as
