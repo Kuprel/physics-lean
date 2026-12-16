@@ -152,6 +152,8 @@ ORDER = [
     ('ConditionalContinuity', '5 · ConditionalContinuity', 'FromAxioms/ConditionalContinuity.lean'),
     ('RelativeEntropy', '5 · RelativeEntropy', 'FromAxioms/RelativeEntropy.lean'),
     ('QuantumChannels', '5 · QuantumChannels', 'FromAxioms/QuantumChannels.lean'),
+    ('CodeRecovery', '5 · CodeRecovery', 'FromAxioms/CodeRecovery.lean'),
+    ('FiveGraph', '5 · FiveGraph', 'FromAxioms/FiveGraph.lean'),
     ('ConditionalInformation', '5 · ConditionalInformation', 'FromAxioms/ConditionalInformation.lean'),
     ('Fano', '5 · Fano', 'FromAxioms/Fano.lean'),
     ('Holevo', '5 · Holevo', 'FromAxioms/Holevo.lean'),

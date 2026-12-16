@@ -132,6 +132,8 @@ import FromAxioms.EntropyMixing
 import FromAxioms.ConditionalContinuity
 import FromAxioms.RelativeEntropy
 import FromAxioms.QuantumChannels
+import FromAxioms.CodeRecovery
+import FromAxioms.FiveGraph
 import FromAxioms.ConditionalInformation
 import FromAxioms.Fano
 import FromAxioms.Holevo
@@ -859,6 +861,7 @@ Each file follows one step of the page.
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
 | 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
+| 5 | `CodeRecovery`, `FiveGraph` | Knill–Laflamme criterion, construction of a recovery channel and exact correction of arbitrary one-qubit noise on the five-cycle |
 | 5 | `Fano` | Fano’s inequality for any finite output alphabet and exact information for error-free readout |
 | 5 | `Holevo`, `QubitReadout` | the Holevo bound, noisy message counts and one readable bit with a maximally mixed average |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |

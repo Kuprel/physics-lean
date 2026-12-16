@@ -556,24 +556,21 @@ ads-interval-entropy
      interval.
 
 finite-quantum-reconstruction
-  1. Derive the Knill–Laflamme criterion for exact error correction on a
-     subspace. Construct a recovery channel and apply it to a code
-     correcting one arbitrary qubit error.
-  2. Prove the equivalence between complete positivity, a positive Choi
+  1. Prove the equivalence between complete positivity, a positive Choi
      matrix and a Kraus representation in finite dimensions. Determine the
      minimum number of Kraus operators from the Choi rank.
-  3. Construct a finite Stinespring dilation of every channel and prove
+  2. Construct a finite Stinespring dilation of every channel and prove
      uniqueness of the minimal dilation up to a unitary on the environment.
      Give a unitary implementation with a pure auxiliary input.
-  4. Prove the capacity of the flagged quantum erasure channel, including
+  3. Prove the capacity of the flagged quantum erasure channel, including
      the zero-capacity regime from antidegradability. Construct codes
      approaching the positive rate and prove the converse.
-  5. Starting from an affine deterministic transformation on density
+  4. Starting from an affine deterministic transformation on density
      matrices, derive its unique complex-linear trace-preserving extension.
      Show that consistency with an idle reference of input dimension forces
      complete positivity. Use transposition to exhibit the gap between
      positivity and complete positivity.
-  6. Prove the no-broadcasting theorem for a finite family of density
+  5. Prove the no-broadcasting theorem for a finite family of density
      operators. Recover the exact cloning criterion for pure states and
      construct a broadcasting operation for commuting states.
 
