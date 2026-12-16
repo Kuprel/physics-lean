@@ -2,9 +2,6 @@ CRITICAL PATH
 =============
 
 charged-scalar-field
-  - Reflection-positive scalar Schwinger functions with the required regularity
-    and growth bounds reconstruct positive-energy time evolution and Minkowski
-    vacuum correlators.
   - In two spacetime dimensions a weak stable quartic interaction admits a massive
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.

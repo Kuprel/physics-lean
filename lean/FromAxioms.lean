@@ -1100,6 +1100,9 @@ import FromAxioms.GapResponse
 import FromAxioms.SpectralUniqueness
 import FromAxioms.LocalVacuum
 import FromAxioms.WightmanDomain
+import FromAxioms.SchwingerData
+import FromAxioms.SchwingerTime
+import FromAxioms.SchwingerSpectrum
 import FromAxioms.LocalReadout
 import FromAxioms.WightmanCovariance
 import FromAxioms.WightmanSchwartz
@@ -1586,6 +1589,7 @@ Each file follows one step of the page.
 | 8 | `SpectralUniqueness` | uniqueness of positive-energy Fourier coefficients on an open interval |
 | 8 | `LocalVacuum` | spacelike cyclicity and translations of the vacuum |
 | 8 | `WightmanDomain`, `WightmanCovariance`, `WightmanSchwartz` | vacuum reconstruction, uniqueness and covariant local scalar fields on a common dense domain from positive moments on real Schwartz tests |
+| 8 | `SchwingerData`, `SchwingerTime`, `SchwingerSpectrum` | Reflection positivity, Fourier–Laplace extension, vacuum time evolution and positivity on the full generator domain |
 | 8 | `LocalReadout` | local field algebras, nonselective operations and conditional states |
 | 8 | `SpectralPrimitive`, `LocalVacuumCyclicity`, `HaagRigidity` | positive-frequency continuation, local cyclicity with weak additivity, and free-field rigidity with explicit smearing and Cauchy hypotheses |
 | 8 | `IsolatedMass`, `ConnectedSpectrum` | connected momentum law for each smeared field, future support from A22 with a copy estimate, and the projected residue of an isolated mass |
