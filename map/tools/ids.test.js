@@ -143,6 +143,32 @@ test('derived bit inputs keep their old bookmarks and distinguish theorem calls 
   assert.ok(!model.info['pure-state-reachability'].ancestors.has('given-single-sector'));
 });
 
+test('finite locality, channels and copying have checked paths without assuming field locality', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const tables = new Set([1, 4, 5, 6, 9].map(i => graph.axioms[i - 1].id));
+  const finite = new Set(graph.axioms.slice(0, 18).map(n => n.id));
+  const field = 'given-spacelike-commutation';
+  const basis = 'product-preparation-basis', channels = 'quantum-channel-representations';
+  const ledger = graph.ledger().rows;
+  for (const [id, inputs, parent, target] of [
+    [basis, tables, 'product-state-preparation', 'Laboratory:independent'],
+    ['finite-locality', tables, basis, byId[basis].mainProof],
+    [channels, finite, 'finite-quantum-reconstruction', byId['finite-quantum-reconstruction'].mainProof],
+    ['quantum-broadcasting', finite, channels, 'FiniteChannels:analyze']
+  ]) {
+    const link = links[parent + '>' + id];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[id].mainProof);
+    assert.equal(link.path.at(-1), target);
+    assert.deepEqual(new Set(status.leanAxioms[id]), inputs);
+    assert.ok(!graph.info[id].ancestors.has(field));
+    assert.ok(graph.info[id].strict, id);
+    assert.ok(ledger.find(r => r.n.id === id).done, id);
+  }
+  assert.equal(byId[field].k, 'as');
+  assert.ok(status.assumptionIds.includes(field));
+});
+
 test('measured test closure follows reconstruction and only the separate chart needs calibration', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const all = new Set(graph.axioms.slice(0, 18).map(n => n.id));

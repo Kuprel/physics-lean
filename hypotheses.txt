@@ -39,6 +39,13 @@ uses actual two-bit devices. FiniteRecords.register derives the diagonal
 readings for every register size. The new clauses in axioms.txt are premises,
 including the centered A10 action, pair routing and A18 on nested faces.
 
+FiniteData.product_basis, finite_no_signalling and finite_commutation use A1,
+A4, A5, A6 and A9 directly on the joint tables. Independent inputs suffice
+to check the remote marginal of a linear operation and to establish that
+operations on opposite ports commute. The field case remains open.
+FiniteData.finite_channels and finite_broadcasting use A1 through A18.
+Their idle reference and copying output use an encoded pair of systems.
+
 H001–H006   A11 gives H002 on pure states. A11, convexity and preservation of states
             give H003. Labels on mixtures remain unconstrained. The measured proof uses
             the observable group and needs no lift to the original device names.

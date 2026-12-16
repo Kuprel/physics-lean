@@ -97,6 +97,17 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   realizes the exact affine rules. A separately supplied chart still needs
   [agreement on the weight](FromAxioms/FiniteTests.lean#L142). See the
   [derivation ledger](ASSUMPTION_DERIVATIONS.md) for the scope of each result.
+* [Locality on finite ports](FromAxioms/FiniteLocality.lean#L124) uses
+  A1, A4, A5, A6 and A9. A finite list of independent inputs and remote
+  tests detects every change of the remote marginal by a linear operation.
+  Two maps acting on opposite ports on this basis
+  [commute on the joint span](FromAxioms/FiniteLocality.lean#L150).
+* [Finite channels](FromAxioms/FiniteChannels.lean#L301) start with a
+  mixture-preserving state map. A1 through A18 give its matrix coordinates,
+  and positivity with an idle input-sized reference tests whether it is a
+  channel. [Broadcasting and cloning](FromAxioms/FiniteChannels.lean#L317)
+  use an encoded pair in those coordinates. Identifying that encoding with
+  a particular pair of physical ports would require a further argument.
 * Each map assumption has an entry in [todo.txt](../todo.txt). Status uses
   one column per distinct input, even if several tasks share it.
   [PhysicalConsequences](FromAxioms/PhysicalConsequences.lean) distinguishes

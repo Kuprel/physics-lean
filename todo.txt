@@ -167,10 +167,11 @@ given-ads-einstein-equation
   for Λ < 0.
 
 given-spacelike-commutation
-  In the A20 and A21 laboratory model, a local unitary that changes a remote
-  expectation would constitute a controlled influence between the regions. The
-  local controls generate the observables, and general unconditioned local
-  operations preserve the remote marginal.
+  For spacelike separated field regions, a local unitary changing a remote
+  expectation counts as a controlled influence under A20 and A21. Local
+  controls generate the observables, and unconditioned local operations
+  preserve the remote marginal. The finite laboratory result covers linear
+  operations calibrated on independent inputs.
 
 given-null-generator
   The metric is smooth, symmetric and nondegenerate on the chart. The chosen

@@ -589,6 +589,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
+  { id: "finite-locality", name: "finite_no_signalling", say: "A finite list of independent inputs and remote tests detects any change in the remote marginal." },
+  { id: "quantum-channel-representations", name: "finite_channels", say: "One idle reference of the input size suffices to test a process on reconstructed preparations." },
+  { id: "quantum-broadcasting", name: "finite_broadcasting", say: "One channel broadcasts a list of preparations exactly when their matrices commute pairwise." },
   { id: "weighted-laboratories", name: "weighted_laboratories", say: "The probability tables give weighted states, joint probabilities and conditioning in both laboratory orders." },
   { id: "exact-bit-tests", name: "exact_bit_tests", say: "The measured bit chart realizes every affine probability rule using an available laboratory test." },
   { id: "lepton-scattering", name: "FromAxioms.LeptonScattering.muon_pair", say: "The tree-level muon-pair cross section includes its mass threshold." },

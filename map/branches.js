@@ -21,7 +21,7 @@ window.MAP_BRANCHES = [
       "pair-face-calibration",
       "preparation-and-test",
       "state-separation",
-      "reachable-pure-bits",
+      "reachable-pure-bits", "product-preparation-basis", "finite-locality",
       "compact-reversible-symmetries", "conditional-states", "product-state-preparation", "complex-state-count", "bit-dimension-count",
       "classical-bit-flip", "pure-boundary-states", "rotational-symmetries", "rotation-weight-planes", "transitive-sphere-actions",
       "pole-stabilizers", "pure-state-sphere", "continuous-pole-flip", "interacting-bit-dimension-bound", "bit-ball-probabilities",

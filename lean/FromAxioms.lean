@@ -72,6 +72,7 @@ import FromAxioms.PairOperators
 import FromAxioms.PairOmissions
 import FromAxioms.SourceReconstruction
 import FromAxioms.FiniteLaboratories
+import FromAxioms.FiniteLocality
 import FromAxioms.FiniteControls
 import FromAxioms.FiniteRecords
 import FromAxioms.FiniteSources
@@ -80,6 +81,7 @@ import FromAxioms.BitBall
 import FromAxioms.FiniteQubit
 import FromAxioms.MeasuredCircuits
 import FromAxioms.FiniteTests
+import FromAxioms.FiniteChannels
 import FromAxioms.IdentityControls
 import FromAxioms.ReconstructionObstruction
 import FromAxioms.MatrixControlPaths
@@ -1281,6 +1283,7 @@ Each file follows one step of the page.
 | 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
 | 1–5 | `ReconstructionInputs`, `SourceReconstruction` | Reconstruction for a measured laboratory |
 | 1–5 | `FiniteLaboratories`, `FiniteControls`, `FiniteRecords` | Actual devices, pair actions and calibrated register records from the finite source clauses |
+| 3 | `FiniteLocality` | Product preparation bases, a finite test for signalling and commutation of opposite port operations |
 | 1–5 | `FiniteSources` | Finite quantum reconstruction on the original family from the strengthened A1–A18 |
 | 2 | `MeasuredBall` | Rotations, pure states, ball probabilities and the continuous pole flip in the measured span |
 | 2 | `BitBall` | The original bit preparations fill the ball and available tests separate precisely opposite poles |
@@ -1300,6 +1303,7 @@ Each file follows one step of the page.
 | 1–5 | `PairOperators`, `PairOmissions` | Observable pair paths and nested faces for the controlled changes |
 | 1–5 | `MeasuredCircuits` | Finite unitary circuits and their subsequent tests on the same laboratory |
 | 5 | `FiniteTests` | Limits of physical tests on a finite preparation basis and exact affine readout in the measured bit chart |
+| 5 | `FiniteChannels` | Channel representations, broadcasting and no-cloning for the original finite preparations |
 | 1–5 | `IdentityControls`, `ReconstructionObstruction` | A11 excludes the identity-only family allowed by the former sectorwise rule |
 | 1–5 | `MatrixControlPaths` | A10 and A11 for the full unitary control image on density matrices |
 | 1–5 | `UnsharpLaboratory`, `UnsharpReadout`, `UnsharpObstruction` | A noisy matrix laboratory meets the former approximation rule and violates the new discrimination clause of A12 |
