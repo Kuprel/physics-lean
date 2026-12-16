@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-universal-gravitational-coupling
-  Determine which assumptions on a universal long-range interaction imply a
-  massless spin-2 carrier. Distinguish them from the constraints on the
-  couplings of a carrier of given spin.
-  → gravity-coupling-from-nine-axioms
-
 linearized-einstein-equation
   Derive the sourced linearized Einstein equation in harmonic gauge. Prove
   propagation of the gauge condition and identify the two transverse
