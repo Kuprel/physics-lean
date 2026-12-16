@@ -1,5 +1,24 @@
 import FromAxioms.PhysicalSources
 import FromAxioms.PhysicalConsequences
+import FromAxioms.SignalCalibration
+import FromAxioms.ScatteringSources
+import FromAxioms.FieldCalibration
+import FromAxioms.MatterCalibration
+import FromAxioms.ProbeIntensities
+import FromAxioms.HorizonCalibration
+import FromAxioms.FluxCalibration
+import FromAxioms.EnergyTests
+import FromAxioms.SheetCalibration
+import FromAxioms.EntropyVariations
+import FromAxioms.FieldPulses
+import FromAxioms.LaboratorySpectra
+import FromAxioms.WeylConstruction
+import FromAxioms.StationaryGeometry
+import FromAxioms.InclusiveDecay
+import FromAxioms.GasCalibration
+import FromAxioms.RadiationCalibration
+import FromAxioms.WindowEnergy
+import FromAxioms.ChiralExperiments
 import FromAxioms.StateFromTests
 import FromAxioms.SourceNode
 import FromAxioms.BitGeometry
@@ -859,6 +878,13 @@ Each file follows one step of the page.
 | 4, 5 | `OperationalRegisters` | reconstruction of states, gates and tests from experiments on one shared site |
 | 6–11 | `PhysicalSources` | A19–A26 for local frames, propagation, spectra and neutral bodies |
 | Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
+| Across steps | `SignalCalibration`, `ScatteringSources` | Signal access, frame comparisons, scattering predictions and collision tests |
+| Across steps | `FieldCalibration`, `MatterCalibration`, `ProbeIntensities` | Weak response, stationary evolution, static light modes, thermometry and polarization shifts |
+| Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |
+| Across steps | `EnergyTests`, `SheetCalibration`, `EntropyVariations` | A22 energy comparisons, record weights, end flux, first variations and replica defects |
+| Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
+| Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
+| Across steps | `WindowEnergy`, `ChiralExperiments` | Observer windows and three chiral tests linked to the composition of the neutral pair |
 | 1–5 | `StateFromTests` | State representation with a reference bit |
 | 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
 | 1–5 | `BitGeometry`, `PureReachability` | A1 and A7–A8 give finite geometry for a preparable bit, with pure states and A11 paths preserved in faithful coordinates |
