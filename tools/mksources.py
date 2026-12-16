@@ -159,6 +159,7 @@ ORDER = [
     ('HeatWords', '4 · HeatWords', 'FromAxioms/HeatWords.lean'),
     ('FiniteTube', '4 · FiniteTube', 'FromAxioms/FiniteTube.lean'),
     ('FiniteEdge', '4 · FiniteEdge', 'FromAxioms/FiniteEdge.lean'),
+    ('FiniteCutoff', '4 · FiniteCutoff', 'FromAxioms/FiniteCutoff.lean'),
     ('TwoTimeLimit', '4 · TwoTimeLimit', 'FromAxioms/TwoTimeLimit.lean'),
     ('WeakEdge', '4 · WeakEdge', 'FromAxioms/WeakEdge.lean'),
     ('SchwartzEdge', '4 · SchwartzEdge', 'FromAxioms/SchwartzEdge.lean'),

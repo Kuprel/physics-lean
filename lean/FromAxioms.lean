@@ -1055,6 +1055,7 @@ import FromAxioms.HeatInsertions
 import FromAxioms.HeatWords
 import FromAxioms.FiniteTube
 import FromAxioms.FiniteEdge
+import FromAxioms.FiniteCutoff
 import FromAxioms.TwoTimeLimit
 import FromAxioms.WeakEdge
 import FromAxioms.SchwartzEdge
@@ -1296,6 +1297,7 @@ Each file follows one step of the page.
 | 4 | `HeatWords` | Joint holomorphic evolution through arbitrary finite words of bounded operators with independent times |
 | 4 | `FiniteTube` | Joint holomorphic limit for any finite number of independent times with a polynomial bound on the full cutoff error |
 | 4 | `FiniteEdge` | Tempered diagonal boundary and depth-independent testing estimates for finitely many time variables |
+| 4 | `FiniteCutoff` | Geometric real-time error for joint tests and simultaneous removal of clipping and all independent imaginary depths |
 | 4 | `TwoTimeLimit` | Convergence on the product of two complex time half-planes from uniform polynomial growth and rapid convergence on the Euclidean quadrant |
 | 4 | `WeakEdge` | Distributional boundary limits from a transport equation and a polynomial bound uniform in test functions |
 | 4 | `SchwartzEdge` | Tempered boundary distribution for polynomially controlled transport in any finite dimension |
