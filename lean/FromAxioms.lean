@@ -788,6 +788,7 @@ import FromAxioms.AsymptoticGap
 import FromAxioms.BulkReconstruction
 import FromAxioms.TransferDecay
 import FromAxioms.ScalarTransfer
+import FromAxioms.PhysicalTime
 import FromAxioms.ThinBand
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
@@ -1475,6 +1476,7 @@ Each file follows one step of the page.
 | 9 | `AsymptoticGap`, `BulkReconstruction` | Dimension-independent spectral reconstruction from long-time decay, with a bulk scalar pairing criterion |
 | 9 | `TransferDecay` | Scalar translations and the sharp exponential transfer bound on centered positive-time words |
 | 9 | `ScalarTransfer` | Positive self-adjoint scalar transfer operators on the completed centered space, with norm strictly below one |
+| 9 | `PhysicalTime` | Rounding independence for squared half-steps and the exact scalar Euclidean semigroup law at all positive real times |
 | 9 | `ThinBand` | A strictly positive scalar overlap at fixed positive time and a nonzero centered transfer operator |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |

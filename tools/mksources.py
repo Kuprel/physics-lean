@@ -557,6 +557,7 @@ ORDER = [
     ('BulkReconstruction', '9 · BulkReconstruction', 'FromAxioms/BulkReconstruction.lean'),
     ('TransferDecay', '9 · TransferDecay', 'FromAxioms/TransferDecay.lean'),
     ('ScalarTransfer', '9 · ScalarTransfer', 'FromAxioms/ScalarTransfer.lean'),
+    ('PhysicalTime', '9 · PhysicalTime', 'FromAxioms/PhysicalTime.lean'),
     ('ThinBand', '9 · ThinBand', 'FromAxioms/ThinBand.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
