@@ -8,8 +8,8 @@ Start with unrelated sources for the different species. Normalize each
 by the energy of its preparation. Use two static experiments per edge
 of a connected collision graph, with each endpoint acting in turn as
 the reference. Their measured low-momentum responses are the couplings
-of the spin-two current model. Three S1 frame readings per reference
-suffice. S4 need only supply a pole for one source. No assumption of a
+of the spin-two current model. Three frame readings per reference
+suffice. One source must have a pole. No assumption of a
 one-dimensional massless space or equality of source vectors is used.
 -/
 namespace FromAxioms.EnergyCoupling
@@ -62,7 +62,7 @@ theorem measured (x y : E) : exchange B h x y = inner ℝ (residue B x) (residue
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : Operations W} (D : Meter O)
 
-/-- S1 applies only to the tested observers in this collision. -/
+/-- Only compare the tested observers in this collision. -/
 def same (C : Collision) (x y : ℝ) :=
   ∀ a : ℝ, a = 1 ∨ a = -1 → RayEmission.observer (Gauge.shiftFrame a 0) →
     Tendsto (fun ω => probability C x y D a ω - probability C x y D 0 ω) (𝓝[>] 0) (𝓝 0)
@@ -76,12 +76,17 @@ def edge (x y : E) :=
     same D C (exchange B h x x) (exchange B h x y) ∧
     same D C (exchange B h y x) (exchange B h y y)
 
-theorem equality {x y : E} (test : edge B h D x y) : residue B x = residue B y := by
-  obtain ⟨C,hx,hy⟩ := test
-  rw [single,measured,measured] at hx hy
+theorem equality_of_exchange {x y : E}
+    (hx : exchange B h x x = exchange B h x y)
+    (hy : exchange B h y x = exchange B h y y) : residue B x = residue B y := by
+  rw [measured,measured] at hx hy
   apply sub_eq_zero.mp
   apply (inner_self_eq_zero (𝕜 := ℝ)).mp
   rw [inner_sub_left,inner_sub_right,inner_sub_right,hx,hy,sub_self,sub_self,sub_self]
+
+theorem equality {x y : E} (test : edge B h D x y) : residue B x = residue B y := by
+  obtain ⟨C,hx,hy⟩ := test
+  exact equality_of_exchange B h ((single D C _ _).mp hx) ((single D C _ _).mp hy)
 
 variable (energy : ι → ℝ) (source : ι → E) (meet : ι → ι → Prop)
 
@@ -114,15 +119,14 @@ def universalEnergy :=
         ‖responseAt B h (total source s w) k - k⁻¹ • ((∑ i ∈ s, w i * energy i) • r)‖ ≤
           ‖total source s w - (∑ i ∈ s, w i * energy i) • r‖ / (sector B h).d
 
-theorem coupling (positive : ∀ i, 0 < energy i)
-    (links : ∀ i j, Relation.EqvGen meet i j)
-    (s1 : comparisons B h D energy source meet)
+theorem from_residues (positive : ∀ i, 0 < energy i)
+    (same : ∀ i j, residue B (normalized energy source i) = residue B (normalized energy source j))
     (s4 : ∃ i, pole B (source i)) : universalEnergy B h energy source := by
   obtain ⟨j,hj⟩ := s4
   let r := residue B (normalized energy source j)
   have he (i : ι) : residue B (source i) = energy i • r := by
     have e : residue B (normalized energy source i) = r :=
-      connected B h D energy source meet links s1 i j
+      same i j
     rw [← e,normalized,scale,smul_inv_smul₀ (positive i).ne']
   have hr : r ≠ 0 := by
     intro hz
@@ -142,6 +146,12 @@ theorem coupling (positive : ∀ i, 0 < energy i)
     simp [hr]
   · rw [← sum]
     exact estimate B h hk (solves B h _ hk)
+
+theorem coupling (positive : ∀ i, 0 < energy i)
+    (links : ∀ i j, Relation.EqvGen meet i j)
+    (s1 : comparisons B h D energy source meet)
+    (s4 : ∃ i, pole B (source i)) : universalEnergy B h energy source :=
+  from_residues B h energy source positive (connected B h D energy source meet links s1) s4
 
 end
 end FromAxioms.EnergyCoupling

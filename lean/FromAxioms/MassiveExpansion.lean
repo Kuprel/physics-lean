@@ -225,12 +225,12 @@ def law :=
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : Operations W} (D : Meter O)
 
-theorem effective {m : ℕ} (hm : 0 < m)
-    (h₀ : probe D (copies m (family q r)) 0)
-    (h₁ : probe D (copies m (family q r)) 1)
+theorem effective_of_flux {m : ℕ} (hm : 0 < m)
+    (h₀ : FluxPump.admits (copies m (family q r)) 0 0)
+    (h₁ : FluxPump.admits (copies m (family q r)) 0 1)
     (h : ∀ i, allowed q r (R.vertex i)) : law G R := by
   have result := ActionSeries.leading_gravity_matter_action (action G R) hm
-    ((gauss D _ _).mp h₀) ((gauss D _ _).mp h₁) (invariant G R h)
+    h₀ h₁ (invariant G R h)
     (fun _ z => z) (fun _ => rfl) (fun w _ => conjugate G R w) (integrable_action G R)
   refine ⟨result.1,fun t ht s hs => ⟨?_,fun y hy => ?_⟩⟩
   · have hz := range ht hs
@@ -239,6 +239,12 @@ theorem effective {m : ℕ} (hm : 0 < m)
     exact ⟨y,hy,fun y' hy' => funext fun i => (ex i).unique (hy' i) (hy i)⟩
   · rw [← exact_action G R ht hs y hy]
     exact result.2 t ht s hs
+
+theorem effective {m : ℕ} (hm : 0 < m)
+    (h₀ : probe D (copies m (family q r)) 0)
+    (h₁ : probe D (copies m (family q r)) 1)
+    (h : ∀ i, allowed q r (R.vertex i)) : law G R :=
+  effective_of_flux G R hm ((gauss D _ _).mp h₀) ((gauss D _ _).mp h₁) h
 
 /-- MapID leading-gravity-matter-action. No masses, gap, inverse,
 series coefficients, analytic expansion, or infinite family of
