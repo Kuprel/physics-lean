@@ -808,6 +808,7 @@ import FromAxioms.ThreePacketBoundary
 import FromAxioms.ScalarRealTime
 import FromAxioms.PacketLift
 import FromAxioms.PacketJoin
+import FromAxioms.PacketInsertion
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1551,6 +1552,7 @@ Each file follows one step of the page.
 | 9 | `ScalarRealTime` | Joint removal of the middle clipping and both time depths in scalar matrix elements for the gapped Hamiltonian |
 | 9 | `PacketLift` | Isometric inclusion of the scalar Hamiltonian sector into the local reflection space with exact recovery by the adjoint |
 | 9 | `PacketJoin` | Joining finite packets at arbitrary Euclidean gaps with moment control independent of the gaps |
+| 9 | `PacketInsertion` | Vector error of arbitrary inverse order for one clipped scalar insertion acting on a full packet state |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
