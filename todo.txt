@@ -776,12 +776,6 @@ charged-scalar-field
      field. Normalize the adiabatic vacuum and derive the leading scalar and
      tensor spectra with the slow-roll approximation stated.
 
-free-lattice-field
-  1. For positive stiffness prove that the finite occupation vectors are a
-     core for the lattice Hamiltonian. Prove compactness of its resolvent
-     and completeness of its eigenvectors, with the exact level
-     multiplicities.
-
 lattice-dispersion
   Prove convergence of wave packet evolution as the grid spacing tends to
   zero at fixed periodic volume. Bound the error on a specified momentum
