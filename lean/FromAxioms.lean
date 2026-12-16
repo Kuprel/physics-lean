@@ -606,6 +606,7 @@ import FromAxioms.ParticleFrames
 import FromAxioms.PartOnePremises
 import FromAxioms.FirstOrderAction
 import FromAxioms.PalatiniVariation
+import FromAxioms.DirichletAction
 import FromAxioms.SpinTwoSource
 import FromAxioms.DensityVariation
 import FromAxioms.SpinTwoVariation
@@ -888,6 +889,7 @@ Each file follows one step of the page.
 | 9, the edge | `MetricJets`, `CurvedVariation`, `InfinitesimalChart`, `LieCurvature`, `MetricFamilies` | first variations of Ricci and Einstein on curved backgrounds, Lie derivatives for coordinate changes, and smooth families |
 | 9, the edge | `CoordinateChange`, `RiemannChange`, `EinsteinChange`, `SmoothCoordinates` | coordinate changes for the Levi-Civita connection, Riemann and Einstein tensors, with conservation on overlaps |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
+| 9 | `DirichletAction` | fixed induced metric, Gibbons–Hawking–York cancellation and the bulk Einstein equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |
