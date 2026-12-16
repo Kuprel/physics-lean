@@ -6,7 +6,9 @@ import Mathlib
 Shift the vacuum energy to zero. S3 bounds the quadratic form from
 below, but zero modes can remain. Retain the kernel. On its orthogonal
 complement derive strict positivity, a uniform positive gap and an
-inverse with a quantitative bound. No spectrum is supplied.
+inverse with a quantitative bound. No spectrum is supplied. The inverse
+construction also works for any continuous coercive operator on a Hilbert
+space, by the Lax–Milgram theorem.
 -/
 namespace FromAxioms.FiniteGap
 open Metric
@@ -57,9 +59,7 @@ theorem strict (x : Massive B) (hne : x ≠ 0) :
     x.val (LinearMap.mem_ker.mpr hz)
   exact hne (Subtype.ext (inner_self_eq_zero.mp e))
 
-variable [FiniteDimensional ℝ E]
-
-theorem compact_gap (D : E →ₗ[ℝ] E) (pos : ∀ x, x ≠ 0 → 0 < inner ℝ (D x) x) :
+theorem compact_gap [FiniteDimensional ℝ E] (D : E →ₗ[ℝ] E) (pos : ∀ x, x ≠ 0 → 0 < inner ℝ (D x) x) :
     ∃ d : ℝ, 0 < d ∧ ∀ x, d * ‖x‖^2 ≤ inner ℝ (D x) x := by
   by_cases ne : (sphere (0:E) 1).Nonempty
   · obtain ⟨u,hu,minimal⟩ := (isCompact_sphere (0:E) 1).exists_isMinOn ne
@@ -86,7 +86,7 @@ structure Gap (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] where
   positive : 0 < d
   bound : ∀ x, d * ‖x‖^2 ≤ inner ℝ (D x) x
 
-def sector : Gap (Massive B) where
+def sector [FiniteDimensional ℝ E] : Gap (Massive B) where
   D := heavy B h
   d := (compact_gap _ (strict B h)).choose
   positive := (compact_gap _ (strict B h)).choose_spec.1
@@ -95,7 +95,6 @@ def sector : Gap (Massive B) where
 namespace Gap
 variable (G : Gap E)
 
-omit [FiniteDimensional ℝ E] in
 theorem estimate (x : E) : G.d * ‖x‖ ≤ ‖G.D x‖ := by
   by_cases hx : x = 0
   · simp [hx]
@@ -105,7 +104,6 @@ theorem estimate (x : E) : G.d * ‖x‖ ≤ ‖G.D x‖ := by
   rw [Real.norm_eq_abs] at h
   exact (G.bound x).trans ((le_abs_self _).trans h)
 
-omit [FiniteDimensional ℝ E] in
 theorem injective : Function.Injective G.D := by
   apply (injective_iff_map_eq_zero _).mpr
   intro x hx
@@ -114,12 +112,37 @@ theorem injective : Function.Injective G.D := by
   rw [hx,norm_zero] at e
   exact (mul_pos G.positive (norm_pos_iff.mpr hn)).not_ge e
 
-def equiv : E ≃ₗ[ℝ] E := LinearEquiv.ofBijective G.D
-  ⟨G.injective,LinearMap.surjective_of_injective G.injective⟩
+/-- Finite sectors have both properties automatically. -/
+class Regular : Prop where
+  complete : CompleteSpace E
+  continuous : Continuous G.D
 
-def inverse := G.equiv.symm.toContinuousLinearEquiv.toContinuousLinearMap
+instance finite [FiniteDimensional ℝ E] : G.Regular :=
+  ⟨FiniteDimensional.complete ℝ E,G.D.continuous_of_finiteDimensional⟩
 
-theorem solve (x : E) : G.D (G.inverse x) = x := G.equiv.apply_symm_apply x
+variable [reg : G.Regular]
+
+def form : E →L[ℝ] E →L[ℝ] ℝ :=
+  (innerSL ℝ).comp (⟨G.D,reg.continuous⟩ : E →L[ℝ] E)
+
+theorem coercive : IsCoercive G.form := by
+  refine ⟨G.d,G.positive,fun x => ?_⟩
+  rw [mul_assoc,← sq]
+  exact G.bound x
+
+def equiv : E ≃L[ℝ] E :=
+  let _ := reg.complete
+  G.coercive.continuousLinearEquivOfBilin
+
+theorem represents (x : E) : G.D x = G.equiv x := by
+  let _ := reg.complete
+  exact G.coercive.unique_continuousLinearEquivOfBilin (fun _ => rfl)
+
+def inverse := G.equiv.symm.toContinuousLinearMap
+
+theorem solve (x : E) : G.D (G.inverse x) = x := by
+  rw [G.represents]
+  exact G.equiv.apply_symm_apply x
 
 /-- Measuring squared momentum in units of half the gap leaves a
 uniform contraction for every dimensionless parameter up to one. -/

@@ -3,14 +3,14 @@ import FromAxioms.FiniteGap
 /-!
 # Solving for the massive modes
 
-For a finite quadratic field with a standard kinetic term, solve the
+For a continuous, gapped quadratic field on a real Hilbert space with a standard kinetic term, solve the
 Fourier mode equation at squared momentum z times half the gap. The
 gap supplies absolute convergence on the entire closed unit interval.
 -/
 namespace FromAxioms.FiniteGap.Gap
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (G : Gap E) (x : E) {z : ℝ}
+    (G : Gap E) [reg : G.Regular] (x : E) {z : ℝ}
 
 def term : ℕ → E
   | 0 => G.inverse x
@@ -25,7 +25,7 @@ theorem decay (n : ℕ) : ‖G.term x n‖ ≤ (1/2 : ℝ)^n * ‖G.inverse x‖
 
 theorem converges (hz : z ∈ Set.Icc (0:ℝ) 1) :
     Summable fun n : ℕ => z^n • G.term x n := by
-  let := FiniteDimensional.complete ℝ E
+  let _ := reg.complete
   refine Summable.of_norm_bounded
     ((summable_geometric_of_lt_one (show (0:ℝ) ≤ 1/2 by norm_num)
       (by norm_num)).mul_right ‖G.inverse x‖) fun n => ?_
@@ -55,7 +55,7 @@ theorem equation (hz : z ∈ Set.Icc (0:ℝ) 1) :
   rw [map_add,map_smul,step,smul_apply,map_smul,G.solve,G.solve,smul_smul] at e
   exact e
 
-omit [FiniteDimensional ℝ E] in
+omit reg in
 theorem unique (hz : z ∈ Set.Icc (0:ℝ) 1) {y y' : E}
     (hy : G.solves x z y) (hy' : G.solves x z y') : y = y' := by
   have h := G.estimate (y - y')
