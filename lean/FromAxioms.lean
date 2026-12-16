@@ -1075,6 +1075,7 @@ import FromAxioms.SchwartzEdge
 import FromAxioms.SchwartzComplete
 import FromAxioms.SchwartzMoves
 import FromAxioms.SchwartzSlice
+import FromAxioms.MixedTesting
 import FromAxioms.TubeEdge
 import FromAxioms.UniformEdge
 import FromAxioms.RealCutoff
@@ -1322,6 +1323,7 @@ Each file follows one step of the page.
 | 4 | `SchwartzComplete` | Completeness of Schwartz maps with values in a Banach space for the topology of all weighted derivative seminorms |
 | 4 | `SchwartzMoves` | Joint continuity and polynomial seminorm bounds for translating a Schwartz test in any dimension |
 | 4 | `SchwartzSlice` | Spatial slices of a joint Schwartz test decay rapidly in every time-test seminorm |
+| 4 | `MixedTesting` | Joint spacetime testing of homogeneous continuous distribution families on translated profiles |
 | 4 | `TubeEdge` | Joint tempered boundary of a holomorphic function of two times with polynomial growth |
 | 4 | `UniformEdge` | Geometric cutoff tail with a polynomial weight and a tested bound uniform down to real time |
 | 4 | `RealCutoff` | The clipping height and both complex-time depths have a common joint limit on Schwartz tests |

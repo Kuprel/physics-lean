@@ -174,6 +174,7 @@ ORDER = [
     ('SchwartzComplete', '4 · SchwartzComplete', 'FromAxioms/SchwartzComplete.lean'),
     ('SchwartzMoves', '4 · SchwartzMoves', 'FromAxioms/SchwartzMoves.lean'),
     ('SchwartzSlice', '4 · SchwartzSlice', 'FromAxioms/SchwartzSlice.lean'),
+    ('MixedTesting', '4 · MixedTesting', 'FromAxioms/MixedTesting.lean'),
     ('TubeEdge', '4 · TubeEdge', 'FromAxioms/TubeEdge.lean'),
     ('UniformEdge', '4 · UniformEdge', 'FromAxioms/UniformEdge.lean'),
     ('RealCutoff', '4 · RealCutoff', 'FromAxioms/RealCutoff.lean'),
