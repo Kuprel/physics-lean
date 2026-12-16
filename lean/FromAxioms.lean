@@ -172,6 +172,8 @@ import FromAxioms.LindbladFlow
 import FromAxioms.HamiltonianFlow
 import FromAxioms.DysonTerms
 import FromAxioms.DysonFlow
+import FromAxioms.BandInverse
+import FromAxioms.Adiabatic
 import FromAxioms.StateExtension
 import FromAxioms.Broadcast
 import FromAxioms.BroadcastBasis
@@ -952,6 +954,7 @@ Each file follows one step of the page.
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
 | 5 | `SemigroupGenerator`, `ConditionalChoi`, `LindbladSplit`, `LindbladFlow`, `HamiltonianFlow` | finite-dimensional Lindblad theorem in both directions and unitary Hamiltonian dynamics |
 | 5 | `DysonTerms`, `DysonFlow` | unitary time-dependent propagator, composition and Dyson expansion with integrated norm tail bound |
+| 5 | `BandInverse`, `Adiabatic` | smooth spectral bands and uniform inverse-time bounds on adiabatic leakage |
 | 5 | `StateExtension` | unique linear extension of affine state maps, the idle reference test and the transpose counterexample |
 | 5 | `Broadcast`, `BroadcastBasis`, `Cloning` | exact broadcasting of commuting states and the pure-state cloning criterion |
 | 5 | `Stinespring` | minimum environment dimension, unitary equivalence of dilations and pure-input implementation |

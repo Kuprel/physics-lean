@@ -842,10 +842,7 @@ gibbs-entropy-maximum
      relation with explicit time reversal.
 
 schrodinger-evolution
-  1. Prove the quantum adiabatic theorem for a smooth finite-dimensional
-     Hamiltonian with a uniformly isolated spectral band. Bound leakage with
-     the run time and compute the geometric phase of a spin in a rotating
-     field.
+  1. Compute the geometric phase of a spin in a rotating field.
 
 universal-two-qubit-interactions
   Give an explicit exact circuit decomposition of a finite qubit unitary

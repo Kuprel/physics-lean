@@ -192,6 +192,8 @@ ORDER = [
     ('HamiltonianFlow', '5 · HamiltonianFlow', 'FromAxioms/HamiltonianFlow.lean'),
     ('DysonTerms', '5 · DysonTerms', 'FromAxioms/DysonTerms.lean'),
     ('DysonFlow', '5 · DysonFlow', 'FromAxioms/DysonFlow.lean'),
+    ('BandInverse', '5 · BandInverse', 'FromAxioms/BandInverse.lean'),
+    ('Adiabatic', '5 · Adiabatic', 'FromAxioms/Adiabatic.lean'),
     ('StateExtension', '5 · StateExtension', 'FromAxioms/StateExtension.lean'),
     ('Broadcast', '5 · Broadcast', 'FromAxioms/Broadcast.lean'),
     ('BroadcastBasis', '5 · BroadcastBasis', 'FromAxioms/BroadcastBasis.lean'),
