@@ -825,6 +825,7 @@ import FromAxioms.ChainFields
 import FromAxioms.JointFields
 import FromAxioms.MovingChains
 import FromAxioms.ConnectedSpace
+import FromAxioms.QuarticPressure
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1602,6 +1603,7 @@ Each file follows one step of the page.
 | 9 | `JointFields` | Joint continuity of all slab-supported scalar fields and the Schwartz test in all relative times |
 | 9 | `MovingChains` | Arbitrary joint Schwartz testing of relative times and independent spatial translations of fixed scalar profiles |
 | 9 | `ConnectedSpace` | A nonzero connected tempered four-point functional with four independent spatial displacements and one relative real time in the gapped scalar state |
+| 9 | `QuarticPressure` | Uniform control of the Wick vertex expectation and the partition ratio under arbitrary changes in the interaction region at weak coupling |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
