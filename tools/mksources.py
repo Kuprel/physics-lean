@@ -160,6 +160,7 @@ ORDER = [
     ('WeakEdge', '4 · WeakEdge', 'FromAxioms/WeakEdge.lean'),
     ('SchwartzEdge', '4 · SchwartzEdge', 'FromAxioms/SchwartzEdge.lean'),
     ('TubeEdge', '4 · TubeEdge', 'FromAxioms/TubeEdge.lean'),
+    ('UniformEdge', '4 · UniformEdge', 'FromAxioms/UniformEdge.lean'),
     ('TubeGrowth', '4 · TubeGrowth', 'FromAxioms/TubeGrowth.lean'),
     ('ComplexOrbit', '4 · ComplexOrbit', 'FromAxioms/ComplexOrbit.lean'),
     ('StoneMultiplier', '4 · StoneMultiplier', 'FromAxioms/StoneMultiplier.lean'),
