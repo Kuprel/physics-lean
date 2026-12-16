@@ -687,11 +687,6 @@ rotating-btz-black-hole
   Derive the inner and outer horizon radii, the extremal bound and the
   angular chemical potential from the identified metric.
 
-quantum-entropy
-  Prove Schumacher compression for a memoryless quantum source with the
-  entanglement fidelity criterion. Construct the typical projector and show
-  that rates below its entropy fail.
-
 fixed-bit-density-obstruction
   Derive the optimal success bound for a quantum random access code from
   conditional entropy and decoding error. Exhibit the two-bit protocol using
