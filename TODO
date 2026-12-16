@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-yukawa-range
-  Construct the three-dimensional Yukawa Green function with its point
-  source in the distributional equation. Derive exponential decay at
-  infinity and the Coulomb limit as the carrier mass tends to zero.
-  → gravity-coupling-from-nine-axioms
-
 electric-repulsion-gravitational-attraction
   Derive the Newtonian potential −GM/r and inverse-square acceleration in the
   weak-field, slow-motion limit. Derive equal and opposite forces for an
