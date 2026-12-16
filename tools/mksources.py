@@ -604,6 +604,7 @@ ORDER = [
     ('ScalarChain', '9 · ScalarChain', 'FromAxioms/ScalarChain.lean'),
     ('ChainTube', '9 · ChainTube', 'FromAxioms/ChainTube.lean'),
     ('ChainBoundary', '9 · ChainBoundary', 'FromAxioms/ChainBoundary.lean'),
+    ('ChainLaw', '9 · ChainLaw', 'FromAxioms/ChainLaw.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
