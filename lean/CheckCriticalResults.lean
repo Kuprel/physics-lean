@@ -29,6 +29,7 @@ import FromAxioms.SpinClustering
 import FromAxioms.AchronalRay
 import FromAxioms.PenroseFlow
 import FromAxioms.GeometricCuts
+import FromAxioms.HorizonArea
 
 /-!
 # Critical Path proof audit
@@ -40,6 +41,11 @@ be inspected independently of the other theorem groups.
 
 * NormalDeviation and TimelikeFocusing give the timelike Raychaudhuri
   equation and the focusing deadline in a parallel frame.
+* HorizonCuts.area_theorem constructs the transported cut maps and area
+  measures for a smooth complete generator flow. It uses local inverse
+  flows, a parallel orthonormal screen, the connection identities and
+  null convergence. It includes entering generators and infinite areas.
+  This argument does not need an index bound or a metric expansion.
 * Tube.index derives the nonnegative index from achronality and the
   adapted metric expansion. The Wronskian and index arguments exclude
   earlier focal points. horizon_area includes entering generators.
@@ -221,3 +227,13 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.HomologyCuts.SurfaceCuts.area_limit
 #print axioms FromAxioms.HomologyCuts.SurfaceCuts.strong_subadditivity
 #print axioms FromAxioms.HomologyCuts.SurfaceCuts.monogamy
+#print axioms FromAxioms.HorizonCuts.SmoothFlow.transport
+#print axioms FromAxioms.HorizonCuts.SmoothFlow.nonsingular
+#print axioms FromAxioms.HorizonCuts.SmoothFlow.chart_diff
+#print axioms FromAxioms.HorizonCuts.SmoothFlow.area_element
+#print axioms FromAxioms.HorizonCuts.OpticalData.normal
+#print axioms FromAxioms.HorizonCuts.OpticalData.deviation
+#print axioms FromAxioms.HorizonCuts.OpticalData.compare
+#print axioms FromAxioms.HorizonCuts.reference_area
+#print axioms FromAxioms.HorizonCuts.area_theorem
+#print axioms FromAxioms.HorizonCuts.nondecrease

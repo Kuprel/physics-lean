@@ -7,8 +7,6 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Construct the regular horizon generator charts, their induced area
-    measure and the adapted null metric expansion from spacetime geometry.
   - Derive compact causal diamonds, Cauchy time and a complete timelike
     flow from a Cauchy surface. Prove the local normal and corner properties
     and construct the adapted null charts for Penrose’s theorem.
