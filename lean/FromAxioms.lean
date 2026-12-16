@@ -302,6 +302,12 @@ import FromAxioms.ShellDecay
 import FromAxioms.WeakWaves
 import FromAxioms.WavePairing
 import FromAxioms.DiracProjection
+import FromAxioms.GraphCore
+import FromAxioms.SpinorDifferential
+import FromAxioms.SpinorCutoff
+import FromAxioms.SpinorGraph
+import FromAxioms.SpinorAdjoint
+import FromAxioms.FreeDirac
 import FromAxioms.Schrodinger3
 import FromAxioms.ForceVariance
 import FromAxioms.PacketOperators
@@ -1108,6 +1114,7 @@ Each file follows one step of the page.
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 9 | `PhaseCharge`, `ChargeModes` | canonical generator of phase rotations, tensor additivity and opposite conjugate mode charges |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
+| 8 | `GraphCore`, `SpinorDifferential`, `SpinorCutoff`, `SpinorGraph`, `SpinorAdjoint`, `FreeDirac` | essential self-adjointness of the free Dirac Hamiltonian on smooth compactly supported spinors and the maximal Fourier domain |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
 | 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |

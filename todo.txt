@@ -1014,10 +1014,8 @@ static-source-interaction
   the displaced ground state, its overlap with the vacuum and its energy.
 
 dirac-mass-shell
-  1. Build the free Dirac Hamiltonian on square-integrable spinors. Prove
-     essential self-adjointness on smooth compactly supported spinors,
-     compute its spectral projectors and identify the conserved positive
-     norm.
+  1. Compute the spectral projectors of the free Dirac Hamiltonian and
+     identify the separately conserved positive and negative energy norms.
   2. Derive the conserved spinor current and finite propagation speed for
      the Dirac Cauchy problem. Prove Lorentz invariance of the current flux
      between spacelike Cauchy surfaces for localized data.
