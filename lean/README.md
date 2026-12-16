@@ -56,6 +56,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   [SourceNode](FromAxioms/SourceNode.lean) defines the operational sources,
   and [PhysicalSources](FromAxioms/PhysicalSources.lean) defines the other eight.
   These are predicates. Their scope is the experiment supplied to a theorem.
+* [BitBall](FromAxioms/BitBall.lean#L130) puts the original preparations
+  in bijection with the closed ball. The pure states fill the sphere.
+  Two states can be distinguished with certainty if and only if they
+  occupy opposite poles. [FiniteQubit](FromAxioms/FiniteQubit.lean)
+  uses the pair experiment to fix dimension three and gives the trace
+  rule for the original separating tests in the same coordinates.
 * [FiniteSources](FromAxioms/FiniteSources.lean#L72) proves
   `FiniteData.finite_quantum_reconstruction` under the strengthened A1–A18.
   The bit has weighted dimension four. For every positive size the

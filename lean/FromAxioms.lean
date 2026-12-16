@@ -75,6 +75,9 @@ import FromAxioms.FiniteLaboratories
 import FromAxioms.FiniteControls
 import FromAxioms.FiniteRecords
 import FromAxioms.FiniteSources
+import FromAxioms.MeasuredBall
+import FromAxioms.BitBall
+import FromAxioms.FiniteQubit
 import FromAxioms.MeasuredCircuits
 import FromAxioms.IdentityControls
 import FromAxioms.ReconstructionObstruction
@@ -1244,6 +1247,9 @@ Each file follows one step of the page.
 | 1–5 | `ReconstructionInputs`, `SourceReconstruction` | Reconstruction for a measured laboratory |
 | 1–5 | `FiniteLaboratories`, `FiniteControls`, `FiniteRecords` | Actual devices, pair actions and calibrated register records from the finite source clauses |
 | 1–5 | `FiniteSources` | Finite quantum reconstruction on the original family from the strengthened A1–A18 |
+| 2 | `MeasuredBall` | Rotations, pure states, ball probabilities and the continuous pole flip in the measured span |
+| 2 | `BitBall` | The original bit preparations fill the ball and available tests separate precisely opposite poles |
+| 3–5 | `FiniteQubit` | Dimension three and the trace rule for the same measured bit and pair |
 | 1–5 | `OneLevel`, `BinarySubspaces` | One-level uniqueness and the probability-one face of each sharp bit test |
 | 1–5 | `SectorReadings`, `SectorContinuity` | Discrete labels, local probability gaps and connected pure states |
 | 1–5 | `ControlReadings`, `ObservableReconstruction` | Paths of measured controls, lifting criteria and reconstruction on the operator image |

@@ -89,6 +89,20 @@ The main theorem names its source premises directly. The ledger below distinguis
 
 ## Bit states, controls and registers
 
+[The ball theorem](FromAxioms/BitBall.lean#L130) uses A1, A4–A12 and the shared
+omissions of A15–A18. It is independent of the full register theorem.
+[The geometry](FromAxioms/MeasuredBall.lean) uses mixtures of observed probabilities,
+observable control paths and the uniqueness of a maximizing state. A12 supplies
+an [available test for every pole](FromAxioms/BitBall.lean#L153). The catalogue
+need not contain every valid probability rule.
+
+[The dimension proof](FromAxioms/FiniteQubit.lean#L114) adds the joint outcomes,
+inverse controls, size, local actions and nested omissions needed for the pair
+model. Its count fixes the dimension of the original ball. In those coordinates
+pure preparations give projectors and the probability of a separating test is
+the [trace against its pole projector](FromAxioms/FiniteQubit.lean#L131).
+Adding A11 for the pair gives a [single chart for all two-bit effects](FromAxioms/FiniteQubit.lean#L151).
+
 | Order | Assumption | Lean results | Scope and outstanding inputs |
 | --- | --- | --- | --- |
 | 1 | `given-single-sector` | [Common label](FromAxioms/SourceNode.lean#L133), [measured bit](FromAxioms/SourceReconstruction.lean#L209) | The revised A11 includes equality of the prescribed labels of any pure pair. It leaves mixed-state labels unrestricted. |

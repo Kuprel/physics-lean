@@ -290,10 +290,26 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.ok(separation.strict);
   assert.deepEqual(new Set(separation.leanAxioms.map(id => id.split('-')[0])),
     new Set(['a4','a5','a7','a8','a9']));
+  for (const id of ['classical-bit-flip', 'rotational-symmetries', 'pure-state-sphere',
+    'bit-state-ball', 'continuous-pole-flip', 'bit-ball-probabilities',
+    'three-dimensional-bit-ball', 'bloch-ball-qubit', 'pair-trace-rule']) {
+    assert.ok(m.info[id].strict, id);
+    assert.ok(green.some(row => row.n.id === id), id);
+    assert.ok(!m.info[id].ancestors.has('finite-quantum-reconstruction'), id);
+  }
+  const shape = m.info['bit-state-ball'];
+  assert.equal(m.byId['bit-state-ball'].mainProof, 'BitBall:FromAxioms.FiniteData.bit_state_ball');
+  assert.deepEqual(new Set(shape.leanAxioms.map(id => id.split('-')[0])),
+    new Set(['a1','a4','a5','a6','a7','a8','a9','a10','a11','a12','a15','a16','a17','a18']));
+  assert.ok(!shape.ancestors.has('three-dimensional-bit-ball'));
   const ball = m.up['bit-ball-probabilities'].find(e => e.from === 'bit-state-ball');
-  assert.equal(ball.path[0], 'OperationalOdds:probabilities');
-  assert.equal(ball.path.at(-1), 'PartOnePremises:ball_of_axioms');
+  assert.equal(ball.path[0], 'BitBall:FromAxioms.FiniteData.pole_tests');
+  assert.equal(ball.path.at(-1), m.byId['bit-state-ball'].mainProof);
   assert.equal(ball.dotted, false);
+  const pair = m.up['pair-trace-rule'].find(e => e.from === 'two-qubits');
+  assert.equal(pair.path[0], 'FiniteQubit:FromAxioms.FiniteData.pair_trace_rule');
+  assert.ok(pair.path.includes('OperationalOdds:pair_readings'));
+  assert.equal(pair.path.at(-1), 'PairFromModel:pair_of_coordinates');
   assert.ok(m.edges.some(e => e.dotted && e.breaks.length > 0));
   for (const e of m.edges) for (const id of e.breaks)
     assert.ok(m.up[e.from].some(prev => prev.from === id && prev.path), e.key);
