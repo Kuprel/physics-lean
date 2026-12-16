@@ -26,6 +26,7 @@ import FromAxioms.IntervalReplica
 import FromAxioms.ContinuumCuts
 import FromAxioms.GroundFilter
 import FromAxioms.SpinClustering
+import FromAxioms.AchronalRay
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -161,3 +162,9 @@ import FromAxioms.SpinClustering
 #print axioms FromAxioms.SpinSpectral.variation
 #print axioms FromAxioms.SpinSpectral.signal_odd
 #print axioms FromAxioms.SpinSpectral.clustering
+#print axioms FromAxioms.HorizonCuts.primitive
+#print axioms FromAxioms.HorizonCuts.negative_index
+#print axioms FromAxioms.HorizonCuts.Tube.perturb
+#print axioms FromAxioms.HorizonCuts.Tube.index
+#print axioms FromAxioms.HorizonCuts.horizon_area
+#print axioms FromAxioms.CauchyFront.penrose_of_charts

@@ -7,13 +7,13 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - From a regular event horizon construct the generator charts with the
-    induced area measure and nonnegative null index. In these coordinates
-    twist freedom, absence of focal points and area gain including new
-    generators are checked.
-  - Derive the Cauchy splitting, closed causality and maximizing normal geodesic
-    with nonnegative null index from the spacetime hypotheses of Penrose’s
-    theorem. The front topology and exclusion of earlier focal points are checked.
+  - Construct the generator charts of a regular event horizon with the
+    induced area measure and adapted null metric expansion. In those charts
+    achronality implies nonnegative index, no focal points and area gain
+    including new generators.
+  - Derive the Cauchy splitting, closed causal relation and normal rays to
+    the future boundary with adapted charts from the spacetime hypotheses
+    of Penrose’s theorem. The index inequality and contradiction are checked.
   - For a free scalar on a locally stationary null cut, derive the replica
     kernel, its summability and the o(A) remainder for the vacuum-subtracted
     entropy from the field theory. The kernel sign and the deduction of
