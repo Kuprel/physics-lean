@@ -7,9 +7,9 @@ charged-scalar-field
     four-point function.
 
 electron-shells
-  - Derive the spin-orbital spectrum and the complete Slater determinant basis
-    for noninteracting electrons in a confining potential, linking the continuum
-    Hamiltonian to the orbital filling and shell multiplicity formulas.
+  - Show that the continuum Schrödinger operator for a confining potential
+    has the compact self-adjoint resolvent used to derive the spin-orbital
+    and Slater bases, filling bound and shell multiplicity.
   - Extend the finite-basis Slater energy and Hartree–Fock equations to the
     continuum Coulomb interaction, justifying the integrals and variations.
 
