@@ -1109,11 +1109,6 @@ collider-gravity-bound
   Compute the quantum correction to Newton's potential and the two-loop
   pure-gravity divergence that requires a new counterterm.
 
-helicity-reflection
-  Extend the connected massless helicity representations by spatial parity.
-  Prove that a nonzero helicity requires the opposite helicity and construct
-  the parity operator on the paired space.
-
 electron-shells
   1. Prove the fermionic kinetic energy bound in terms of the integral of
      the density to power 5/3. Combine it with an electrostatic inequality

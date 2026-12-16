@@ -542,6 +542,9 @@ import FromAxioms.HaarOrbit
 import FromAxioms.SpinIrrep
 import FromAxioms.ShellPackets
 import FromAxioms.SpinLabels
+import FromAxioms.HelicityReflection
+import FromAxioms.HelicityParity
+import FromAxioms.ParityPair
 import FromAxioms.ContinuousSpin
 import FromAxioms.CircleSpectrum
 import FromAxioms.ContinuousLabels
@@ -963,6 +966,7 @@ Each file follows one step of the page.
 | 7 | `FrameChange`, `MomentumSpectrum`, `HaarOrbit` | unitary equivalence of frame choices, momentum distributions and Haar transport |
 | 7 | `SpinIrrep` | irreducibility on the massive spin and finite helicity Hilbert spaces |
 | 7 | `ShellPackets`, `SpinLabels` | nonzero wave packets and exact equivalence criteria for mass, spin and signed helicity |
+| 7 | `HelicityReflection`, `HelicityParity`, `ParityPair` | full spatial parity on light-cone wave packets and the unitary extension pairing opposite helicities |
 | 7 | `ContinuousSpin` | the two continuous-spin circle actions and their strongly continuous induction |
 | 7 | `CircleSpectrum`, `ContinuousLabels` | irreducibility and classification by radius and full-turn sign within continuous spin |
 | 7 | `ParticleSpectrum` | positive energy and nontrivial translations for the three constructed families |
