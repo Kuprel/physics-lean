@@ -69,6 +69,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   The choice of pure state at the pole is arbitrary. The proof gives
   both directions of the stabilizer equality, including the exceptional
   SU(3) case, and applies those turns to the shared face of a pair.
+* [State symmetries](FromAxioms/MeasuredSymmetries.lean) start with
+  functions on preparations that preserve mixtures and reach every state.
+  One chart for the measured pair gives the unitary or transposed form
+  before register reconstruction. At every finite size, a laboratory
+  control implements the function exactly when it has the unitary form.
+  Transposition supplies an explicit example of an unavailable symmetry
+  in dimension two or higher.
 * [Schrödinger evolution](FromAxioms/SchrodingerEvolution.lean#L125) uses
   A1–A18 and the strengthened A19. Each reading specifies a reversible
   change from one reference. A common clock shift preserves all observed

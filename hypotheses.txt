@@ -52,6 +52,13 @@ SU(3) in dimension seven. FiniteData.measured_pair_bound applies these
 turns when the pair has the stated shared face and independent local
 actions. No dimension-three or quantum reconstruction input is used.
 
+FiniteData.pair_automorphisms uses the measured pair chart before
+register reconstruction. An onto map preserving preparation mixtures
+preserves overlaps and has one unitary or transposed form throughout.
+FiniteData.finite_automorphisms uses A1–A18 at every positive size.
+Only the unitary form is available as a control. The forms coincide
+in dimension one.
+
 FieldLocality.spacelike_commutation uses A20, including A20.field, and A21.
 A changed remote binary frequency would require a controlled influence.
 The two phase tests determine both components of a unitary expectation.

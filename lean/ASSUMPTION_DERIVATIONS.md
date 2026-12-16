@@ -114,6 +114,18 @@ pure preparations give projectors and the probability of a separating test is
 the [trace against its pole projector](FromAxioms/FiniteQubit.lean#L131).
 Adding A11 for the pair gives a [single chart for all two-bit effects](FromAxioms/FiniteQubit.lean#L151).
 
+[State symmetries](FromAxioms/MeasuredSymmetries.lean) use this same
+orientation for every change of the original pair preparations. Joint
+readings separate the states. A1 and the mixture rule extend a proposed
+change to a linear map on matrices. Reaching every preparation suffices
+for injectivity, overlap preservation and a single choice of orientation.
+Conversely, pulling each form back through the chart gives a symmetry
+of the preparations. The pair theorem uses no A14 or register
+reconstruction. The later `finite_automorphisms` identifies the
+implementable branch at every positive size. From dimension two on,
+a transpose followed by a unitary conjugation cannot agree with a control
+on all preparations.
+
 | Order | Assumption | Lean results | Scope and outstanding inputs |
 | --- | --- | --- | --- |
 | 1 | `given-single-sector` | [Common label](FromAxioms/SourceNode.lean#L133), [measured bit](FromAxioms/SourceReconstruction.lean#L209) | The revised A11 includes equality of the prescribed labels of any pure pair. It leaves mixed-state labels unrestricted. |

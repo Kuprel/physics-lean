@@ -331,6 +331,25 @@ test('all green map results have checked foundations and agree with Status', () 
     assert.equal(link.path[0], proofs[i + 1]);
     assert.equal(link.path.at(-1), proofs[i]);
   }
+  const symmetry = 'state-automorphisms';
+  const pairProof = 'MeasuredSymmetries:FromAxioms.FiniteData.pair_automorphisms';
+  assert.equal(m.byId[symmetry].mainProof, pairProof);
+  assert.ok(m.info[symmetry].strict && green.some(row => row.n.id === symmetry));
+  assert.deepEqual(new Set(m.info[symmetry].leanAxioms),
+    new Set(m.info['pair-trace-rule'].leanAxioms));
+  assert.ok(!m.info[symmetry].ancestors.has('finite-quantum-reconstruction'));
+  assert.ok(!m.info[symmetry].leanAxioms.includes('a14-pair-access'));
+  for (const edge of m.up[symmetry]) assert.equal(edge.path[0], pairProof, edge.key);
+  const pairPath = links['swap-cnot>' + symmetry].path;
+  assert.ok(pairPath.includes(m.byId['pair-trace-rule'].mainProof));
+  assert.ok(pairPath.includes('PairFromModel:pair_of_coordinates'));
+  for (const after of ['two-qubit-reversible-group', 'qubit-register-reconstruction']) {
+    const edge = links[symmetry + '>' + after];
+    assert.equal(edge.kind, 'proof');
+    assert.notEqual(edge.path.at(-1), pairProof);
+  }
+  assert.ok(m.byId['finite-quantum-reconstruction'].lean.includes(
+    'MeasuredSymmetries:FromAxioms.FiniteData.finite_automorphisms'));
   const separation = m.info['state-separation'];
   assert.ok(separation.strict);
   assert.deepEqual(new Set(separation.leanAxioms.map(id => id.split('-')[0])),

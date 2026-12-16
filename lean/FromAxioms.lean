@@ -80,6 +80,7 @@ import FromAxioms.MeasuredBall
 import FromAxioms.ObservedTurns
 import FromAxioms.BitBall
 import FromAxioms.FiniteQubit
+import FromAxioms.MeasuredSymmetries
 import FromAxioms.MeasuredCircuits
 import FromAxioms.FiniteTests
 import FromAxioms.FiniteChannels
@@ -1318,6 +1319,7 @@ Each file follows one step of the page.
 | 3 | `ObservedTurns` | Odd dimension, weight planes, rotation groups and exact pole stabilizers of the measured controls |
 | 2 | `BitBall` | The original bit preparations fill the ball and available tests separate precisely opposite poles |
 | 3–5 | `FiniteQubit` | Dimension three and the trace rule for the same measured bit and pair |
+| 4, 5 | `MeasuredSymmetries` | Mixture-preserving surjections on measured preparations and which of them are controls |
 | 1–5 | `OneLevel`, `BinarySubspaces` | One-level uniqueness and the probability-one face of each sharp bit test |
 | 1–5 | `SectorReadings`, `SectorContinuity` | Discrete labels, local probability gaps and connected pure states |
 | 1–5 | `ControlReadings`, `ObservableReconstruction` | Paths of measured controls, lifting criteria and reconstruction on the operator image |
