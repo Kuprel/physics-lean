@@ -4,6 +4,7 @@ import FromAxioms.SignalCalibration
 import FromAxioms.RecordSignals
 import FromAxioms.HilbertClocks
 import FromAxioms.ChannelReadings
+import FromAxioms.CollisionCell
 import FromAxioms.LocalGenerators
 import FromAxioms.VectorReadings
 import FromAxioms.VectorApplications
@@ -1368,6 +1369,7 @@ Each file follows one step of the page.
 | 9 | `ScatteringReadings` | Phase measurements, soft scattering and frame comparisons |
 | 9 | `ScatteringExample` | A four-particle experiment with a nonzero soft pole |
 | 9 | `ChannelReadings` | Limits of screen readings and binary collision tests |
+| 9 | `CollisionCell` | Momentum exchange, connected species and a common nonzero spin-two coupling |
 | 11 | `LocalGenerators` | Positive-length null generators from smooth local chart data |
 | 9, 11 | `VectorReadings`, `VectorApplications` | Flux calibration, spectral energy trials and their applications |
 | Across steps | `SignalCalibration`, `ScatteringSources` | Signal access, frame comparisons, scattering predictions and collision tests |

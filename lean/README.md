@@ -69,8 +69,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Hilbert clocks](FromAxioms/HilbertClocks.lean) derive unitary evolution
   and its generator from the phase-sensitive comparisons in A19.
 * [Channel readings](FromAxioms/ChannelReadings.lean) identify a nonzero source
-  from A25 and A26 and test deflections using A19. The argument applies on
-  each link, leaving the connectivity of the collision network separate.
+  from A25 and A26 and test deflections using A19.
+  [Closed-cell readings](FromAxioms/CollisionCell.lean) use A19 to derive
+  connectivity from momentum exchange. On this same network the spin-two
+  tests imply one nonzero coupling. A three-species chain suffices in the
+  example, while two isolated pairs can have different couplings.
 * [Local generators](FromAxioms/LocalGenerators.lean) construct and transport
   a null ray from A19 chart data on a positive local interval.
 * [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and

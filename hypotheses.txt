@@ -62,8 +62,10 @@ in dimension one.
 HilbertClocks.stationary_time_law and generator use A19.hilbertClock.
 ChannelReadings.static_response uses A26 and A26.isolation. The nonzero
 source also uses A25. ChannelReadings.collision_tests uses A19 and its
-collision clause. The graph of physically realized collisions still has
-to be connected to infer a single coupling for every species.
+collision clause. CollisionCell.connected_collisions derives connectivity
+from the A19 closed-cell measurements. CollisionCell.universal combines
+these results for the same species and collision links. Separate pairs
+can pass every local comparison without sharing a coupling.
 LocalGenerators.null_generator uses A19.nullChart for a positive local
 interval. Continuing to a prescribed distant endpoint needs more geometry.
 VectorReadings.two_derivative_electromagnetism combines A19.flux, A22 and
@@ -4708,6 +4710,10 @@ S33e  FromAxioms.SourceNode.A19.nullChart g q p k
 
 S33f  FromAxioms.SourceNode.A19.flux J
       VectorReadings.first_order, VectorReadings.maxwell
+
+S33g  FromAxioms.SourceNode.A19.closedCell meet cell
+      Balanced transfers and a common limiting impulse profile
+      CollisionCell.connected_collisions, CollisionCell.universal
 
 A20. Forward causality
 ----------------------

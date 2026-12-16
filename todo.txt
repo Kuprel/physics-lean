@@ -21,10 +21,6 @@ ads-interval-entropy
 ASSUMPTIONS
 ===========
 
-given-connected-collisions
-  Every two species in the gravitational channel are connected by a chain of
-  physically available deflecting collisions.
-
 given-regular-metric-response
   The weak metric response is linear, frame covariant, symmetric, transverse and
   C⁴ at zero momentum.

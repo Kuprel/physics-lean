@@ -151,10 +151,10 @@ window.MAP_BRANCHES = [
       "normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data",
       "adm-mass", "spherical-vacuum", "schwarzschild-orbits",
       "static-response",
-      "collision-tests",
+      "collision-tests", "connected-collisions",
       "static-signal-tail",
       "nonzero-matter-coupling",
-      "given-stable-quadratic-energy", "given-collider-response-scale", "given-regular-metric-response", "given-wave-spectrum", "given-connected-collisions",
+      "given-stable-quadratic-energy", "given-collider-response-scale", "given-regular-metric-response", "given-wave-spectrum",
       "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
       "collider-gravity-bound"

@@ -25,8 +25,9 @@ adds the finite clock clause of A19. The general frame comparison alone
 does not impose time regularity. A20 and A21 refer to
 the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
-HilbertClocks.lean, ChannelReadings.lean, LocalGenerators.lean and
-VectorReadings.lean state the experiment-specific clauses below.
+HilbertClocks.lean, ChannelReadings.lean, CollisionCell.lean,
+LocalGenerators.lean and VectorReadings.lean state the experiment-specific
+clauses below.
 ScatteringProbes.lean and ScatteringReadings.lean define the isolated
 scattering tests. LaboratoryNames.lean defines the optional presentations
 of controls and bit charts under A10 and A6.
@@ -176,6 +177,7 @@ FromAxioms.SourceNode.A19.finiteClock
 FromAxioms.SourceNode.A19.records
 FromAxioms.SourceNode.A19.hilbertClock
 FromAxioms.SourceNode.A19.collision
+FromAxioms.SourceNode.A19.closedCell
 FromAxioms.SourceNode.A19.nullChart
 FromAxioms.SourceNode.A19.flux
 FromAxioms.SourceNode.A19.scattering
@@ -214,6 +216,21 @@ as t approaches zero from above tends to the spin-two soft factor for the
 measured momenta and couplings in that description. The comparison uses
 the same outcome and protocol. This clause does not require every pair
 of species to collide.
+
+For the species of the gravitational channel, a closed collision cell
+can receive a unit transverse impulse on any one species. Record the
+change of transverse momentum by species. After injection there is no
+external impulse. Each run records finitely many signed transfers.
+A transfer subtracts momentum from one species and adds the same amount
+to another. Every nonzero transfer uses a physically available deflection
+covered by the collision test above. The initial impulse and the recorded
+transfers account for the final readings.
+
+One common momentum profile can be approached from every choice of the
+initial species. For any positive tolerance a run is available whose
+final readings differ from the profile by less than that tolerance in
+total absolute error over every finite set of species. The same run
+works for all such sets. No common relaxation time is prescribed.
 
 A local null-ray experiment specifies a smooth symmetric metric and
 smooth inverse in the chart, with the Minkowski metric at the initial

@@ -87,6 +87,7 @@ ORDER = [
     ('RecordSignals', '6 · RecordSignals', 'FromAxioms/RecordSignals.lean'),
     ('HilbertClocks', '6 · HilbertClocks', 'FromAxioms/HilbertClocks.lean'),
     ('ChannelReadings', '9 · ChannelReadings', 'FromAxioms/ChannelReadings.lean'),
+    ('CollisionCell', '9 · CollisionCell', 'FromAxioms/CollisionCell.lean'),
     ('LocalGenerators', '11 · LocalGenerators', 'FromAxioms/LocalGenerators.lean'),
     ('VectorReadings', '9 · VectorReadings', 'FromAxioms/VectorReadings.lean'),
     ('VectorApplications', '9 · VectorApplications', 'FromAxioms/VectorApplications.lean'),

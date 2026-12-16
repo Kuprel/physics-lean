@@ -215,7 +215,7 @@ test('five experimental laws use the approved sources in both Map and Status', (
     assert.equal(link.path[0], 'VectorApplications:' + name);
     assert.match(link.path.at(-1), /^VectorReadings:/);
   }
-  for (const id of ['universal-gravitational-coupling', 'flat-spacetime-maxwell',
+  for (const id of ['flat-spacetime-maxwell',
     'radiation-entropy-flux-bounds'])
     assert.equal(graph.info[id].strict, false, id);
 });
@@ -348,7 +348,32 @@ test('isolated scattering is measured in A19 before extracting the pole', () => 
     assert.equal(edge.path.at(-1), byId[from].mainProof);
   }
   assert.ok(byId[chain[0]].lean.includes('ScatteringExample:example_frames'));
-  assert.equal(graph.info['universal-gravitational-coupling'].strict, false);
+});
+
+test('closed-cell momentum and the same deflections give universal coupling', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const rows = graph.ledger({ listedOnly: true }).rows;
+  const a19 = 'a19-local-relativity', cells = 'connected-collisions';
+  const universal = 'universal-gravitational-coupling';
+  assert.equal(canonical('given-' + cells), cells);
+  assert.ok(!status.assumptionIds.includes('given-' + cells));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + cells));
+  assert.deepEqual(Array.from(status.leanAxioms[cells]), [a19]);
+  assert.deepEqual(Array.from(links[a19 + '>' + cells].path),
+    ['CollisionCell:connected_collisions', 'CollisionCell:FromAxioms.SourceNode.A19.closedCell']);
+  assert.deepEqual(new Set(status.leanAxioms[universal]),
+    new Set([a19, 'a25-inverse-power-lower-bound', 'a26-no-arbitrarily-strong-shielding']));
+  for (const id of [cells, universal]) {
+    assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
+  }
+  for (const from of [cells, 'collision-tests', 'nonzero-matter-coupling']) {
+    const link = links[from + '>' + universal];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[universal].mainProof);
+    assert.equal(link.path.at(-1), byId[from].mainProof);
+  }
+  assert.ok(byId[cells].lean.includes('CollisionCell:three_species'));
+  assert.ok(byId[cells].lean.includes('CollisionCell:separated_pairs'));
 });
 
 test('every quantum result has a checked foundation in both Map and Status', () => {
