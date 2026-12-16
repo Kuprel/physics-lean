@@ -1038,11 +1038,7 @@ position-momentum-uncertainty
   the covariance term for rotated and squeezed quadratures.
 
 flat-spacetime-maxwell
-  1. Derive the retarded Maxwell solution for a smooth compactly supported
-     conserved current in Minkowski space. Prove the Lorenz condition,
-     causal support and uniqueness up to residual gauge for fixed incoming
-     data.
-  2. Derive Poynting’s theorem on a finite spatial region including boundary
+  1. Derive Poynting’s theorem on a finite spatial region including boundary
      flux. Recover the radiated power of an oscillating electric dipole at
      leading order with an explicit far-field limit.
 
