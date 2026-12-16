@@ -5,22 +5,16 @@ einstein-equation-from-action
   PalatiniVariation.equation already proves that local stationarity
   after subtracting the boundary term is equivalent to Einstein’s equation
   under the hypotheses in lean/FromAxioms/PalatiniVariation.lean.
-  1. Lovelock’s uniqueness theorem (vacuum energy)
-     Prove four-dimensional uniqueness for symmetric, divergence-free
-     natural metric tensors of order at most two (Lovelock 1971).
-     Use Lovelock.Law.affine to classify the constant and linear terms
-     under Lorentz changes of frame without assuming a Ricci-plus-metric
-     ansatz.
-  2. Fixed boundary metric (vacuum energy and cosmological horizons)
+  1. Fixed boundary metric (vacuum energy and cosmological horizons)
      Vary the Einstein–Hilbert action with a cosmological constant on a
      region with a smooth non-null boundary. Show that the boundary term
      cancels the remaining boundary variation when the induced metric is
      fixed. Derive the bulk equation.
-  3. Einstein constraints and their propagation (cosmological horizons)
+  2. Einstein constraints and their propagation (cosmological horizons)
      Derive the Gauss–Codazzi equations and the Hamiltonian and momentum
      constraints for a spacelike slice. Prove constraint propagation for
      the reduced Einstein system in wave coordinates.
-  4. ADM energy and momentum (black hole evaporation)
+  3. ADM energy and momentum (black hole evaporation)
      Define both quantities with explicit asymptotic falloff. Prove
      invariance under admissible changes of asymptotic chart and recover
      the mass of the Schwarzschild end.

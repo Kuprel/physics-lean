@@ -157,6 +157,8 @@ import FromAxioms.Thermal
 import FromAxioms.Landauer
 import FromAxioms.Curvature
 import FromAxioms.LovelockAffinity
+import FromAxioms.LovelockFrame
+import FromAxioms.Lovelock
 import FromAxioms.MetricJets
 import FromAxioms.CurvedVariation
 import FromAxioms.InfinitesimalChart
@@ -882,6 +884,7 @@ Each file follows one step of the page.
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
 | 9, the edge | `LovelockAffinity` | four-dimensional Lovelock theorem, affinity in the second derivatives of the metric |
+| 9, the edge | `LovelockFrame`, `Lovelock` | Lorentz classification and the unique metric and Einstein coefficients for a conserved natural tensor |
 | 9, the edge | `MetricJets`, `CurvedVariation`, `InfinitesimalChart`, `LieCurvature`, `MetricFamilies` | first variations of Ricci and Einstein on curved backgrounds, Lie derivatives for coordinate changes, and smooth families |
 | 9, the edge | `CoordinateChange`, `RiemannChange`, `EinsteinChange`, `SmoothCoordinates` | coordinate changes for the Levi-Civita connection, Riemann and Einstein tensors, with conservation on overlaps |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |

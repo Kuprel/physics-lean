@@ -295,6 +295,8 @@ ORDER = [
     ('Reciprocity', '9 · Reciprocity', 'FromAxioms/Reciprocity.lean'),
     ('Curvature', '9 · Curvature', 'FromAxioms/Curvature.lean'),
     ('LovelockAffinity', '9 · LovelockAffinity', 'FromAxioms/LovelockAffinity.lean'),
+    ('LovelockFrame', '9 · LovelockFrame', 'FromAxioms/LovelockFrame.lean'),
+    ('Lovelock', '9 · Lovelock', 'FromAxioms/Lovelock.lean'),
     ('MetricJets', '9 · MetricJets', 'FromAxioms/MetricJets.lean'),
     ('CurvedVariation', '9 · CurvedVariation', 'FromAxioms/CurvedVariation.lean'),
     ('InfinitesimalChart', '9 · InfinitesimalChart', 'FromAxioms/InfinitesimalChart.lean'),
