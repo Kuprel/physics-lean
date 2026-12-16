@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-no-signalling
-  - Bounded finite-range spin interactions admit infinite-volume local dynamics
-    with a Lieb–Robinson bound on commutators outside the effective propagation
-    cone.
-
 gibbs-entropy-maximum
   - For a finite Hamiltonian, passive states commute with it and populations never
     increase across strictly increasing energies. Complete passivity holds exactly

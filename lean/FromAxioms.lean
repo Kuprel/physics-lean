@@ -847,6 +847,7 @@ import FromAxioms.CanonicalPair
 import FromAxioms.MomentumReadout
 import FromAxioms.SmallestLength
 import FromAxioms.Evolution
+import FromAxioms.SpinPropagation
 import FromAxioms.Stone
 import FromAxioms.StoneCayley
 import FromAxioms.StoneMultiplier
@@ -1062,6 +1063,7 @@ Each file follows one step of the page.
 | 1 to 4 | `PartOnePremises` | geometry, tests, control paths and stationarity in the finite model |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
 | 4 | `Evolution` | composition and frame symmetry make evolution a group, up to a phase that can be removed |
+| 4 | `SpinPropagation` | infinite-volume spin dynamics and a weighted Lieb–Robinson bound |
 | 4 | `Stone` | the unique self-adjoint generator and Schrödinger equation on its full differentiability domain |
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |

@@ -96,6 +96,7 @@ ORDER = [
     ('Qubit', '4 · Qubit', 'FromAxioms/Qubit.lean'),
     ('Continuity', '4 · Continuity', 'FromAxioms/Continuity.lean'),
     ('Evolution', '4 · Evolution', 'FromAxioms/Evolution.lean'),
+    ('SpinPropagation', '4 · SpinPropagation', 'FromAxioms/SpinPropagation.lean'),
     ('Stone', '4 · Stone', 'FromAxioms/Stone.lean'),
     ('StoneCayley', '4 · StoneCayley', 'FromAxioms/StoneCayley.lean'),
     ('StoneMultiplier', '4 · StoneMultiplier', 'FromAxioms/StoneMultiplier.lean'),
