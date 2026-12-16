@@ -104,11 +104,6 @@ given-particle-content
   massive species in a radiation-dominated background. Bound the error of a
   sudden freeze-out estimate in a controlled regime.
 
-given-horizon-thermometry
-  Construct the positive-frequency splitting of a free scalar field in a
-  Rindler wedge. Normalize the modes with the Klein–Gordon product and
-  derive both Bogoliubov coefficients, including their phase convention.
-
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
   extended Schwarzschild solution. Prove the exterior KMS property in

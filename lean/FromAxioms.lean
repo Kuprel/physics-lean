@@ -175,6 +175,12 @@ import FromAxioms.SolidHarmonics
 import FromAxioms.Hydrogen
 import FromAxioms.ElectronShells
 import FromAxioms.ModeCount
+import FromAxioms.BoostLaplace
+import FromAxioms.BoostSpectrum
+import FromAxioms.RindlerProduct
+import FromAxioms.RindlerWaves
+import FromAxioms.RindlerMixing
+import FromAxioms.RindlerThermometer
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.RadiationFluid
@@ -816,6 +822,8 @@ Each file follows one step of the page.
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
+| 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
+| 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
