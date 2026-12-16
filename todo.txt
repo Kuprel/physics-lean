@@ -556,9 +556,9 @@ ads-interval-entropy
      interval.
 
 finite-quantum-reconstruction
-  1. Prove the capacity of the flagged quantum erasure channel, including
-     the zero-capacity regime from antidegradability. Construct codes
-     approaching the positive rate and prove the converse.
+  1. Prove the flagged quantum erasure capacity max(0,1−2p) log₂ d.
+     Construct codes approaching the positive rate and prove the converse,
+     including the zero-capacity regime.
   2. Starting from an affine deterministic transformation on density
      matrices, derive its unique complex-linear trace-preserving extension.
      Show that consistency with an idle reference of input dimension forces
