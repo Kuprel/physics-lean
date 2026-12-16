@@ -877,10 +877,10 @@ free-spin-statistics
   and antiparticle masses and reversal of an additive internal charge.
 
 quantum-electrodynamics
-  1. Compute the tree cross sections for electron–positron annihilation to a
-     muon pair and for electron–electron scattering. Check the mass
-     threshold and the interference sign from exchange of identical final
-     particles.
+  1. Compute the tree cross section for electron–positron annihilation to a
+     muon pair and check the mass threshold.
+  2. Derive the tree-level electron–electron differential cross section,
+     including the interference sign from exchange of identical final particles.
 
 one-photon-coulomb-law
   For two separated smooth charge densities shrink each support to its
