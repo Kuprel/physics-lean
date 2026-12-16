@@ -784,6 +784,8 @@ import FromAxioms.SmearFourth
 import FromAxioms.PolynomialComparison
 import FromAxioms.BulkCorrelations
 import FromAxioms.BulkState
+import FromAxioms.AsymptoticGap
+import FromAxioms.BulkReconstruction
 import FromAxioms.TransferDecay
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
@@ -1468,6 +1470,7 @@ Each file follows one step of the page.
 | 9 | `PolynomialComparison` | Griffiths bounds and the field equation with arbitrary positive polynomial insertions |
 | 9 | `BulkCorrelations` | Gaussian moment domination and uniform exponential clustering for arbitrary powers of two nonnegative bulk smearings |
 | 9 | `BulkState` | A reflection-positive bulk moment limit with exponential clustering and a strict smooth fourth cumulant |
+| 9 | `AsymptoticGap`, `BulkReconstruction` | Dimension-independent spectral reconstruction from long-time decay, with a bulk scalar pairing criterion |
 | 9 | `TransferDecay` | Scalar translations and the sharp exponential transfer bound on centered positive-time words |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
