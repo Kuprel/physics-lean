@@ -65,9 +65,8 @@ variable (spectrum g ref B rules P)
   (a20 : A20 (elapsed src dst)) (a21 : A21 (elapsed src dst) (distance src dst))
   (loc : F → Set (ObserverAction.Event X))
 
-def exchangeLaw :=
-    (∃ s : State A, approximable rules P s) ∧
-    ∃ D : Port (ops 2), ∀ (s : State A) (hs : approximable rules P s),
+def atPort (D : Port (ops 2)) :=
+    ∀ (s : State A) (hs : approximable rules P s),
       ∃ T : Translates s B, ∀ (n : ℕ) (Q : Scan spectrum g ref B rules P n),
         let φ := field (probes a22 Q) s hs T
         (∀ i, Q.adj (Q.adj i) = i) →
@@ -80,6 +79,10 @@ def exchangeLaw :=
               LocalVacuum.X s B j g * LocalVacuum.X s B i f) ∧
             (Odd n → LocalVacuum.X s B i f * LocalVacuum.X s B j g =
               -(LocalVacuum.X s B j g * LocalVacuum.X s B i f))
+
+def exchangeLaw :=
+  (∃ s : State A, approximable rules P s) ∧
+  ∃ D : Port (ops 2), atPort spectrum a22 g ref B rules P src dst loc D
 
 include a20 a21 in
 theorem general_spin_statistics
