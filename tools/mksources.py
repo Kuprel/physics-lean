@@ -729,6 +729,8 @@ ORDER = [
     ('WilsonTiles', '11 · WilsonTiles', 'FromAxioms/WilsonTiles.lean'),
     ('WilsonRectangle', '11 · WilsonRectangle', 'FromAxioms/WilsonRectangle.lean'),
     ('WilsonLinks', '11 · WilsonLinks', 'FromAxioms/WilsonLinks.lean'),
+    ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
+    ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('MetricGaugeTerm', '11 · MetricGaugeTerm', 'FromAxioms/MetricGaugeTerm.lean'),
     ('GravityDensity', '11 · GravityDensity', 'FromAxioms/GravityDensity.lean'),
     ('SmearedSpin', '8 · SmearedSpin', 'FromAxioms/SmearedSpin.lean'),
