@@ -593,6 +593,7 @@ ORDER = [
     ('PacketJoin', '9 · PacketJoin', 'FromAxioms/PacketJoin.lean'),
     ('PacketInsertion', '9 · PacketInsertion', 'FromAxioms/PacketInsertion.lean'),
     ('ScalarChain', '9 · ScalarChain', 'FromAxioms/ScalarChain.lean'),
+    ('ChainTube', '9 · ChainTube', 'FromAxioms/ChainTube.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
