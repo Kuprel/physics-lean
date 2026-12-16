@@ -307,6 +307,15 @@ import FromAxioms.WardLine
 import FromAxioms.WardRegulator
 import FromAxioms.WardSeries
 import FromAxioms.WardSubtraction
+import FromAxioms.PVRadius
+import FromAxioms.EuclideanGamma
+import FromAxioms.QEDNumerator
+import FromAxioms.QEDParameter
+import FromAxioms.QEDAngular
+import FromAxioms.QEDRadial
+import FromAxioms.QEDCounterterms
+import FromAxioms.PVRemoval
+import FromAxioms.QEDSubtracted
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
@@ -1213,6 +1222,7 @@ Each file follows one step of the page.
 | 9 | `GradedContraction`, `ContractionLists`, `MatchingEnumeration`, `GradedOrdering`, `TreeDiagrams`, `TreeSymmetry`, `ComponentSigns`, `GraphVacuum`, `DiagramComponents`, `ComponentSplit`, `VacuumCancellation` | graded Wick expansion, tree extraction, relabeling symmetry factors and all-order vacuum normalization in the connected-component expansion |
 | 9 | `SoftRecoil`, `SoftBand`, `SoftVacuum` | external-line soft radiation from a massive scalar charge, photon bands and first-order inclusive cancellation with a finite detector resolution |
 | 9 | `WardLine`, `WardRegulator`, `WardSeries`, `WardSubtraction` | charge-stripped Ward–Takahashi identity for regulated QED graph expansions, one-loop insertion and equality of compatible local vertex and electron field factors |
+| 9 | `PVRadius`, `EuclideanGamma`, `QEDNumerator`, `QEDParameter`, `QEDAngular`, `QEDRadial`, `QEDCounterterms`, `PVRemoval`, `QEDSubtracted` | Euclidean one-loop electron and photon inverse propagators, Pauli–Villars radial integrals, transversality, zero-momentum counterterms and regulator removal |
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
