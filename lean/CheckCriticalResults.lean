@@ -36,6 +36,7 @@ import FromAxioms.FrontGenerators
 import FromAxioms.NormalCoordinates
 import FromAxioms.PenroseVariation
 import FromAxioms.AnnulusDuality
+import FromAxioms.AnnulusInterval
 
 /-!
 # Critical Path proof audit
@@ -97,7 +98,13 @@ be inspected independently of the other theorem groups.
   stress transformation and convergent spectral sums. The excitation
   correction and its width-weighted derivative vanish, leaving the
   log of the vacuum boundary overlap.
-* The interval result uses integer replica input, the Ward identity and
+* Annulus.Channels.interval_replica uses the annulus spectrum for
+  the regulated interval. The two cutoff circles pass through the
+  points at physical distance ε from the ends. The plane and thermal
+  widths include the finite-cutoff displacement. The subtracted
+  entropies agree with the AdS and BTZ lengths divided by 4G up to
+  errors tending to zero.
+* The twist-field argument uses integer replica input, the Ward identity and
   endpoint covariance. It includes the continuation, the thermal and
   vacuum limits and the regulated geodesic comparison. IntegerData
   concerns the normalized universal factor. ReplicaCutoff.no_trace
@@ -314,3 +321,11 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.Annulus.Channels.powers
 #print axioms FromAxioms.Annulus.Channels.entropy
 #print axioms FromAxioms.Annulus.Channels.scaling
+#print axioms FromAxioms.Annulus.Endpoints.exact_width
+#print axioms FromAxioms.Annulus.Endpoints.error
+#print axioms FromAxioms.Annulus.Channels.interval_replica
+#print axioms FromAxioms.Annulus.Channels.interval_powers
+#print axioms FromAxioms.Annulus.Channels.thermal_entropy
+#print axioms FromAxioms.Annulus.Channels.vacuum_entropy
+#print axioms FromAxioms.Annulus.Channels.match_BTZ
+#print axioms FromAxioms.Annulus.Channels.match_AdS
