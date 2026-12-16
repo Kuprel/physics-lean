@@ -285,6 +285,10 @@ import FromAxioms.ComptonResponse
 import FromAxioms.CausalPole
 import FromAxioms.TimeOrdered
 import FromAxioms.FreePropagators
+import FromAxioms.MomentumEndpoint
+import FromAxioms.EnergySlice
+import FromAxioms.PoleMajorant
+import FromAxioms.ScalarDistribution
 import FromAxioms.MetricVertex
 import FromAxioms.RadiativeModes
 import FromAxioms.StaticResponse
@@ -716,6 +720,7 @@ Each file follows one step of the page.
 | 9 | `LocalInertial`, `CurvatureCoupling` | local inertial extension from affine field tests and a conserved curvature coupling beyond first order |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |
+| 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `MetricVertex` | first variation of the metric volume and the scalar coupling to a traceless wave |
 | 9 | `RadiativeModes`, `StaticResponse` | physical polarizations from the vacuum field equations and interaction energy for all solutions with Dirac rest currents |
 | 9 | `FourierDirac`, `CovariantTree` | recover the Compton amplitude from the covariant Dirac derivative on finite Fourier sums |
