@@ -1,16 +1,6 @@
 CRITICAL PATH
 =============
 
-light-sheet-entropy-bound
-  Prove the quantum covariant entropy bound for free fields on weakly
-  gravitating null slabs. Compare the vacuum-subtracted entropy and modular
-  energy with the focusing area loss in the same approximation.
-  → imperfect-decoding-entropy
-  Other Solved
-    Prove the quantum null energy condition for a free scalar on a null plane
-    in the regime of locally stationary cuts. State the subtraction and
-    transverse localization used in the second entropy variation.
-
 conditional-area-bound
   For a specified finite encoding, derive the area bound from a verified
   light-sheet entropy inequality, an explicit crossing map and a decoding
@@ -439,6 +429,11 @@ given-frame-detector-sources
 
 OTHER SOLVED
 ============
+
+light-sheet-entropy-bound
+  Prove the quantum null energy condition for a free scalar on a null plane
+  in the regime of locally stationary cuts. State the subtraction and
+  transverse localization used in the second entropy variation.
 
 schwarzschild-radius
   1. Reissner–Nordström horizons

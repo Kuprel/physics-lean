@@ -428,6 +428,7 @@ ORDER = [
     ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
     ('Holography', 'Edge · Holography', 'FromAxioms/Holography.lean'),
     ('LightSheets', 'Edge · LightSheets', 'FromAxioms/LightSheets.lean'),
+    ('NullSlab', 'Edge · NullSlab', 'FromAxioms/NullSlab.lean'),
     ('RadiationFluid', 'Edge · RadiationFluid', 'FromAxioms/RadiationFluid.lean'),
     ('ContractingCut', 'Edge · ContractingCut', 'FromAxioms/ContractingCut.lean'),
     ('RadiationSheet', 'Edge · RadiationSheet', 'FromAxioms/RadiationSheet.lean'),

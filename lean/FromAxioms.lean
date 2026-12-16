@@ -252,6 +252,7 @@ import FromAxioms.RindlerMixing
 import FromAxioms.RindlerThermometer
 import FromAxioms.Holography
 import FromAxioms.LightSheets
+import FromAxioms.NullSlab
 import FromAxioms.RadiationFluid
 import FromAxioms.BoltzmannCollision
 import FromAxioms.BoltzmannCurrent
@@ -1022,6 +1023,7 @@ Each file follows one step of the page.
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `NullSlab` | vacuum subtraction, conformal boost charge and the quantum entropy bound on a weakly gravitating null slab |
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
 | The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |
