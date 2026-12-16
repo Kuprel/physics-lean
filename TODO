@@ -46,11 +46,6 @@ given-opposing-light-sheets
   entropy fluxes and match the focusing budgets. State the weak-gravity and
   shear assumptions.
 
-black-hole-area-entropy
-  Derive the Noether-charge entropy of a stationary bifurcate horizon from a
-  generally covariant gravitational Lagrangian. Evaluate it for Einstein
-  gravity and for a curvature-squared correction.
-
 given-jacobson-heat-law
   Prove the first variation of entanglement entropy about a faithful
   reference state. For the vacuum in a Rindler wedge identify the modular

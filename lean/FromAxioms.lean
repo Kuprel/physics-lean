@@ -179,6 +179,10 @@ import FromAxioms.NoetherPotential
 import FromAxioms.CovariantDensity
 import FromAxioms.GravityCharge
 import FromAxioms.BifurcationCharge
+import FromAxioms.CurvatureDensity
+import FromAxioms.WaldEntropy
+import FromAxioms.PalatiniDensity
+import FromAxioms.RindlerCharge
 import FromAxioms.AreaCapacity
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
@@ -733,6 +737,7 @@ Each file follows one step of the page.
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
+| The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
 | The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity and entropy hypotheses on specified geodesics |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
