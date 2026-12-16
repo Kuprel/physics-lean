@@ -1,3 +1,6 @@
+import FromAxioms.ObservedTests
+import FromAxioms.LaboratoryCluster
+import FromAxioms.VacuumCurvature
 import FromAxioms.PolarizationRates
 import FromAxioms.ObserverSpectrum
 import FromAxioms.ActionSeries
@@ -8,25 +11,30 @@ import FromAxioms.ActionSeries
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.PolarizationRates FromAxioms.ObserverSpectrum FromAxioms.ActionSeries
+lake build FromAxioms.ObservedTests FromAxioms.VacuumCurvature
 lake env lean CheckCitedNodes.lean
 ```
 
-These are mathematical theorems with physical hypotheses. For the
-minimal family two flat probes suffice, using either local flux
-balance or intensity comparisons across polarization settings. The
-general multiplet case uses two different chiral indices. Its tests
-can use the invariant measure or the heat-regulated intensities.
+The common detector starts at the A1–A5 formulation in Reconstruction,
+including its subspace and laboratory composition hypotheses. Both tests
+use one effect. MatrixReconstruction supplies a concrete instance.
+The general results use Model and Rules for the finite laboratories.
 
-The spin proof can now take no signalling in a two-copy lab, translations
-and an energy floor for filtered states in every frame. It still needs
-the fields, local access to their paired products, cyclic vacuum, packet
-representation, component transformation laws and separated tests.
-
-The leading-action estimate covers absolutely convergent local expansions
-with the stated field content, symmetries and conjugation rules. The two
-gradings count engineering dimension and derivatives. The metric change
-and surface identities state the additional hypotheses they require.
+* Charge. Reconstruct one binary detector. Integrate straight currents
+  and compare probabilities under frame changes fixing a light ray.
+  The two crossing experiments and the particle family specify the
+  physical model. The general multiplet results use chiral indices.
+* Statistics. Reconstruct operators on the common domain of histories.
+  For linear combinations of isometries one jointly approximable state
+  always exists. The spin law uses translation comparisons, spectral
+  resolutions with energy-window tests, component laws, active
+  spacelike tests and local pulses with two no-signalling comparisons.
+* Action. Use the second variation of a smooth finite-dimensional energy
+  at its minimum with the standard kinetic term. Identify exactly which
+  sources have a static pole. Bound the response after removing the pole.
+  For the massive modes derive convergence and the leading estimate from
+  finitely many symmetric source vertices, the Hermitian readout and the
+  two charge probes. The general series theorem assumes convergence.
 
 Check the actual conclusions as well as the terms compiled by Lean.
 -/
@@ -148,6 +156,23 @@ run_cmd do
       #[``PolarizationRates.measured, ``PolarizationRates.family_iff, ``PolarizationRates.isolate,
         ``PolarizationRates.flat_iff, ``PolarizationRates.zero_iff, ``PolarizationRates.difference,
         ``PolarizationRates.limit, ``FluxPump.net, ``TorusIndex.index_eq, ``Charges.charges_forced]),
+    ("gauge-anomaly-cancellation", ``FrameDetector.from_laboratories,
+      #[``TransitionMeter.exists_meter, ``TransitionMeter.normalized, ``TransitionMeter.reading,
+        ``TransitionMeter.same, ``QuantumConsequences.projection_reading,
+        ``QuantumConsequences.coordinates, ``Reconstruction.all_levels, ``FrameDetector.single,
+        ``FrameDetector.parallel_iff, ``FrameDetector.conservation, ``FrameDetector.intensities,
+        ``FrameDetector.family_test, ``FrameDetector.gauss, ``RayEmission.factor,
+        ``RayEmission.residue, ``RayEmission.transform, ``RayEmission.allowed,
+        ``Gauge.shifted_frame_eq_shifted_pol, ``PolarizationRates.difference, ``FluxPump.route,
+        ``FluxPump.family_iff, ``TorusIndex.index_eq]),
+    ("gauge-anomaly-cancellation", ``ObservedTests.concrete,
+      #[``ObservedTests.from_axioms, ``ObservedTests.both, ``ObservedTests.calibration,
+        ``ObservedTests.same_effect, ``Laboratory.positive, ``Laboratory.unique,
+        ``ChartDevices.extend, ``ChartDevices.paths, ``ChartDevices.wiring,
+        ``MatrixReconstruction.subspace, ``MatrixLabs.all_bit_tests,
+        ``Reconstruction.all_levels, ``QuantumConsequences.projection_reading,
+        ``TransitionMeter.reading, ``FrameDetector.family_test, ``FrameDetector.single,
+        ``LabInterference.no_signal, ``LabInterference.density]),
     ("general-spin-statistics", ``SpectralFields.every_pair,
       #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
@@ -162,6 +187,29 @@ run_cmd do
         ``LocalPairs.move_pair, ``LocalPairs.exchange, ``LocalPairs.doubled,
         ``LocalPairs.remote, ``LocalPairs.extend, ``PremiseLinks.commute_of_noSignal,
         ``SpacetimeFields.general_spin_statistics, ``SpacelikeBoundary.positive]),
+    ("general-spin-statistics", ``HistoryStatistics.general_spin_statistics,
+      #[``LaboratoryLimit.physical, ``LaboratoryLimit.conjugate, ``LaboratoryLimit.nonnegative,
+        ``LaboratoryLimit.moments, ``LaboratoryLimit.State.well_defined,
+        ``LaboratoryLimit.State.adjoint, ``LaboratoryLimit.State.create,
+        ``HistoryStatistics.energy_floor, ``HistoryStatistics.translates,
+        ``HistoryStatistics.exchange, ``LocalVacuum.cyclicity, ``LocalVacuum.access,
+        ``LocalVacuum.rectangle, ``LocalVacuum.isometry, ``LocalVacuum.covariance,
+        ``SpectralUniqueness.unique, ``SpectralUniqueness.differentiable,
+        ``SpectralUniqueness.slope_bound, ``LabInterference.exists_port,
+        ``LabInterference.no_signal, ``LabInterference.coherence, ``LabInterference.density,
+        ``LabInterference.frequency, ``PulseStatistics.general_spin_statistics,
+        ``PulseStatistics.causal_lab, ``PulseStatistics.recover, ``PulseStatistics.derivative,
+        ``ObserverSpectrum.general_spin_statistics, ``SpacetimeFields.general_spin_statistics,
+        ``Reconstruction.all_levels]),
+    ("general-spin-statistics", ``LaboratoryCluster.general_spin_statistics,
+      #[``LaboratoryCluster.unit_bound, ``LaboratoryCluster.bounded,
+        ``LaboratoryCluster.accumulation, ``LaboratoryCluster.cluster,
+        ``LaboratoryCluster.finite_state, ``LaboratoryCluster.experiments,
+        ``LaboratoryCluster.stationary, ``LaboratoryLimit.State.unit_norm,
+        ``LaboratoryLimit.State.expectation, ``LaboratoryLimit.physical,
+        ``QuantumConsequences.coordinates, ``HistoryStatistics.energy_floor,
+        ``HistoryStatistics.exchange, ``LocalVacuum.cyclicity, ``SpectralUniqueness.unique,
+        ``LabInterference.no_signal, ``PulseStatistics.recover]),
     ("leading-gravity-matter-action", ``ActionSeries.in_every_gauge,
       #[``ConnectionJets.factor, ``ConnectionJets.invariant, ``ConnectionJets.normal,
         ``ConnectionJets.all_curvatures, ``ActionSeries.leading_gravity_matter_action,
@@ -180,6 +228,26 @@ run_cmd do
       #[``InternalContractions.fundamental, ``SpinorContractions.weak_iff]),
     ("leading-gravity-matter-action", ``LeadingAction.bosonic,
       #[``GravityDensity.reduce, ``MetricGaugeTerm.reduce, ``ActionBoundary.second_order]),
+    ("leading-gravity-matter-action", ``MassiveExpansion.leading_gravity_matter_action,
+      #[``FiniteGap.zero_cost, ``FiniteGap.strict, ``FiniteGap.compact_gap,
+        ``FiniteGap.Gap.estimate, ``FiniteGap.Gap.solve, ``FiniteGap.Gap.contraction,
+        ``FiniteGap.Gap.decay, ``FiniteGap.Gap.converges, ``FiniteGap.Gap.recursion,
+        ``FiniteGap.Gap.equation, ``FiniteGap.Gap.unique, ``FiniteGap.Gap.eliminate,
+        ``MassiveExpansion.effective, ``MassiveExpansion.grade, ``MassiveExpansion.regroup,
+        ``MassiveExpansion.grouped, ``MassiveExpansion.summable, ``MassiveExpansion.absolute,
+        ``MassiveExpansion.expanded, ``MassiveExpansion.allowed_descendant,
+        ``MassiveExpansion.allowed_bar, ``MassiveExpansion.invariant, ``MassiveExpansion.conjugate,
+        ``MassiveExpansion.integrable_action, ``MassiveExpansion.exact_action,
+        ``ActionSeries.leading_gravity_matter_action, ``ActionSeries.selection,
+        ``ActionSeries.tailBound, ``ActionSeries.decomposition, ``FrameDetector.gauss,
+        ``FrameDetector.conservation, ``FluxPump.gauge_anomaly_cancellation]),
+    ("leading-gravity-matter-action", ``VacuumCurvature.leading_gravity_matter_action,
+      #[``VacuumCurvature.curvature, ``VacuumCurvature.pair, ``VacuumCurvature.stable,
+        ``VacuumCurvature.static, ``VacuumCurvature.bounded, ``VacuumCurvature.coupling,
+        ``VacuumCurvature.kernel, ``VacuumCurvature.remainder, ``VacuumCurvature.estimate,
+        ``VacuumCurvature.range_iff, ``VacuumCurvature.response, ``FiniteGap.compact_gap,
+        ``FrameDetector.from_laboratories, ``Reconstruction.all_levels,
+        ``MassiveExpansion.leading_gravity_matter_action, ``ActionSeries.tailBound]),
     ("leading-gravity-matter-action", ``EinsteinFrame.parameters, #[``CurvedDoublet.classify]),
     ("leading-gravity-matter-action", ``EinsteinFrame.leading, #[``EinsteinFrame.transform])]
   let env ← getEnv
@@ -216,7 +284,13 @@ run_cmd do
     `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions,
     `FromAxioms.InternalContractions,
     `FromAxioms.ActionBoundary, `FromAxioms.LeadingAction, `FromAxioms.ActionCovariance,
-    `FromAxioms.ConnectionJets, `FromAxioms.ActionSeries]
+    `FromAxioms.ConnectionJets, `FromAxioms.ActionSeries,
+    `FromAxioms.TransitionMeter, `FromAxioms.RayEmission, `FromAxioms.FrameDetector,
+    `FromAxioms.LabInterference, `FromAxioms.PulseStatistics, `FromAxioms.LaboratoryLimit,
+    `FromAxioms.SpectralUniqueness, `FromAxioms.LocalVacuum,
+    `FromAxioms.HistoryStatistics, `FromAxioms.LaboratoryCluster,
+    `FromAxioms.FiniteGap, `FromAxioms.GapResponse, `FromAxioms.MassiveExpansion,
+    `FromAxioms.VacuumCurvature, `FromAxioms.ObservedTests]
   let mut count := 0
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "Module not loaded {mod}"
