@@ -25,7 +25,7 @@ noncomputable section
 
 private def denom (p q t : ℝ) := (1 - t) * p + t * q
 
-private def kernel (w p q t : ℝ) := w * (p - q) / denom p q t
+def kernel (w p q t : ℝ) := w * (p - q) / denom p q t
 
 private theorem denom_pos {p q t : ℝ} (hp : 0 < p) (hq : 0 < q) (ht : t ∈ Icc (0 : ℝ) 1) :
     0 < denom p q t := by
@@ -34,7 +34,7 @@ private theorem denom_pos {p q t : ℝ} (hp : 0 < p) (hq : 0 < q) (ht : t ∈ Ic
   · simp [← h, hp]
   exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht.2) hp.le) (mul_pos h hq)
 
-private theorem kernel_integral {w p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+theorem kernel_integral {w p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     (h : w ≠ 0 → p ≠ 0 ∧ q ≠ 0) :
     IntervalIntegrable (kernel w p q) volume 0 1 ∧
     (∫ t in (0 : ℝ)..1, kernel w p q t) = w * (log p - log q) := by
@@ -104,9 +104,9 @@ private theorem best_score {p q t : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ht : t �
 variable {N A B C : Type*} [Fintype N] [DecidableEq N] [Fintype A] [DecidableEq A]
   [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C]
 
-private def diagR (p : N → ℝ) : Matrix N N ℂ := diagonal (fun i => (p i : ℂ))
+def diagR (p : N → ℝ) : Matrix N N ℂ := diagonal (fun i => (p i : ℂ))
 
-private def rot (U V X : Matrix N N ℂ) := Uᴴ * X * V
+def rot (U V X : Matrix N N ℂ) := Uᴴ * X * V
 
 private theorem trace_pair (U V X Y : Matrix N N ℂ) (hv : V * Vᴴ = 1) (p : N → ℝ) :
     ((U * diagR p * Uᴴ * (X * Yᴴ)).trace).re =
@@ -147,10 +147,10 @@ private theorem test_eq (U V X : Matrix N N ℂ) (hu : U * Uᴴ = 1) (hv : V * V
     Complex.ofReal_re, Complex.normSq_conj]
   ring
 
-private def rate (p q : N → ℝ) (W : Matrix N N ℂ) (t : ℝ) :=
+def rate (p q : N → ℝ) (W : Matrix N N ℂ) (t : ℝ) :=
   ∑ i, ∑ j, kernel (p i * Complex.normSq (W i j)) (p i) (q j) t
 
-private theorem test_max (U V : Matrix N N ℂ) (hu : U * Uᴴ = 1) (hu' : Uᴴ * U = 1)
+theorem test_max (U V : Matrix N N ℂ) (hu : U * Uᴴ = 1) (hu' : Uᴴ * U = 1)
     (hv : V * Vᴴ = 1) (hv' : Vᴴ * V = 1) (p q : N → ℝ)
     (hp : ∀ i, 0 ≤ p i) (hq : ∀ j, 0 ≤ q j) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     IsGreatest (Set.range (quadraticTest (U * diagR p * Uᴴ) (V * diagR q * Vᴴ) t))
@@ -173,7 +173,7 @@ private theorem test_max (U V : Matrix N N ℂ) (hu : U * Uᴴ = 1) (hu' : Uᴴ 
     exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
       (best_score (hp i) (hq j) ht _ _).1
 
-private theorem trace_weights (U V : Matrix N N ℂ) (hv : V * Vᴴ = 1) (hv' : Vᴴ * V = 1)
+theorem trace_weights (U V : Matrix N N ℂ) (hv : V * Vᴴ = 1) (hv' : Vᴴ * V = 1)
     (p g : N → ℝ) :
     ((U * diagR p * Uᴴ * (V * diagR g * Vᴴ)).trace).re =
       ∑ i, ∑ j, p i * Complex.normSq (rot U V 1 i j) * g j := by
@@ -186,7 +186,7 @@ private theorem trace_weights (U V : Matrix N N ℂ) (hv : V * Vᴴ = 1) (hv' : 
   rw [diagR, Matrix.mul_diagonal, mul_right_comm, Complex.star_def, Complex.mul_conj,
     ← Complex.ofReal_mul, Complex.ofReal_re, mul_assoc]
 
-private theorem diag_trace (U : Matrix N N ℂ) (hu : Uᴴ * U = 1) (p g : N → ℝ) :
+theorem diag_trace (U : Matrix N N ℂ) (hu : Uᴴ * U = 1) (p g : N → ℝ) :
     (U * diagR p * Uᴴ * (U * diagR g * Uᴴ)).trace.re = ∑ i, p i * g i := by
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc _ Uᴴ U, hu, Matrix.mul_one,
     trace_mul_cycle, ← Matrix.mul_assoc Uᴴ U, hu, Matrix.one_mul]
@@ -220,7 +220,7 @@ private theorem column_weights (U : Matrix (A × B) (A × B) ℂ) (T : Matrix B 
   rw [← trace_weights U V hv hv' p (fun j => g j.2), lift_diag, reduced_state,
     h, diag_trace T ht']
 
-private theorem row_weights (U V : Matrix N N ℂ) (hu : Uᴴ * U = 1) (hv : V * Vᴴ = 1)
+theorem row_weights (U V : Matrix N N ℂ) (hu : Uᴴ * U = 1) (hv : V * Vᴴ = 1)
     (p : N → ℝ) :
     ∑ i, ∑ j, p i * Complex.normSq (rot U V 1 i j) * log (p i) = ∑ i, p i * log (p i) := by
   have e : rot U V 1 * (rot U V 1)ᴴ = 1 := by
@@ -250,7 +250,7 @@ private theorem weight_support (W : Matrix (A × B) (A × B) ℂ) (p : A × B �
   have hj := (Finset.sum_eq_zero_iff_of_nonneg (fun b _ => hn i b)).mp hi j (Finset.mem_univ j)
   exact h (by simpa [g, hz] using hj)
 
-private theorem sum_int {ι : Type*} [Fintype ι] (f : ι → ℝ → ℝ)
+theorem sum_int {ι : Type*} [Fintype ι] (f : ι → ℝ → ℝ)
     (h : ∀ i, IntervalIntegrable (f i) volume 0 1) :
     IntervalIntegrable (fun t => ∑ i, f i t) volume 0 1 := by
   simpa only [← Finset.sum_apply] using IntervalIntegrable.sum Finset.univ (fun i _ => h i)

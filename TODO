@@ -1,18 +1,6 @@
 CRITICAL PATH
 =============
 
-quantum-entropy
-  Prove positivity, the equality criterion and data processing for quantum
-  relative entropy under every finite-dimensional quantum channel. Treat
-  nonsupported states with infinite relative entropy.
-  → quantum-zhang-yeung, imperfect-decoding-entropy
-
-strong-subadditivity
-  Define quantum conditional mutual information by partial traces. Use
-  StrongSubadditivity.strong_subadditivity to prove its nonnegativity
-  and deduce that discarding a subsystem cannot increase mutual information.
-  → quantum-zhang-yeung
-
 entropy-to-record-count
   For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
   I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
