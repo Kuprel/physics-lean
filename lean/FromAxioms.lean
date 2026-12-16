@@ -2,6 +2,11 @@ import FromAxioms.PhysicalSources
 import FromAxioms.PhysicalConsequences
 import FromAxioms.StateFromTests
 import FromAxioms.SourceNode
+import FromAxioms.BitGeometry
+import FromAxioms.PureReachability
+import FromAxioms.WeightedTables
+import FromAxioms.BitTestLimits
+import FromAxioms.BitFaces
 import FromAxioms.MeasurementMixtures
 import FromAxioms.TestExtension
 import FromAxioms.SourceReconstruction
@@ -823,6 +828,9 @@ Each file follows one step of the page.
 | Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
 | 1–5 | `StateFromTests` | State representation with a reference bit |
 | 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
+| 1–5 | `BitGeometry`, `PureReachability` | A1 and A7–A8 give finite geometry for a preparable bit, with pure states and A11 paths preserved in faithful coordinates |
+| 1–5 | `WeightedTables` | weighted cones, normalized readouts, conditioning and a bilinear pairing on operational tests from A1, A4–A6 and A9 |
+| 1–5 | `BitTestLimits`, `BitFaces` | A12 and uniform closure give exact calibrated tests. The omitted face and a square example delimit the uniqueness consequence of A15 |
 | 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
 | 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
 | 1–5 | `SourceReconstruction` | Finite reconstruction using the operational sources and named calibration conditions |

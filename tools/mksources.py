@@ -9,6 +9,11 @@ OUT = os.path.join(os.environ.get('SITE', ROOT), 'info', 'lean-sources.json')
 # (file key, tab label, path relative to the Lean project)
 ORDER = [
     ('SourceNode', 'Sources · SourceNode', 'FromAxioms/SourceNode.lean'),
+    ('BitGeometry', 'Sources · BitGeometry', 'FromAxioms/BitGeometry.lean'),
+    ('PureReachability', 'Sources · PureReachability', 'FromAxioms/PureReachability.lean'),
+    ('WeightedTables', 'Sources · WeightedTables', 'FromAxioms/WeightedTables.lean'),
+    ('BitTestLimits', 'Sources · BitTestLimits', 'FromAxioms/BitTestLimits.lean'),
+    ('BitFaces', 'Sources · BitFaces', 'FromAxioms/BitFaces.lean'),
     ('PhysicalSources', 'Sources · PhysicalSources', 'FromAxioms/PhysicalSources.lean'),
     ('StateFromTests', 'Sources · StateFromTests', 'FromAxioms/StateFromTests.lean'),
     ('MeasurementMixtures', 'Sources · MeasurementMixtures', 'FromAxioms/MeasurementMixtures.lean'),
