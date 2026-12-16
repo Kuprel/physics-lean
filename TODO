@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-electric-repulsion-gravitational-attraction
-  Derive the Newtonian potential −GM/r and inverse-square acceleration in the
-  weak-field, slow-motion limit. Derive equal and opposite forces for an
-  isolated pair from translation invariance.
-  → gravity-coupling-from-nine-axioms
-
 schrodinger-wave-equation
   For a smooth potential with bounded first and second derivatives establish
   Ehrenfest’s equations on an invariant domain. Bound the difference between

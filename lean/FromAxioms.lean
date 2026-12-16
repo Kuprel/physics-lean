@@ -170,6 +170,9 @@ import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
 import FromAxioms.YukawaSource
+import FromAxioms.StaticEinstein
+import FromAxioms.PairForces
+import FromAxioms.NewtonianLimit
 import FromAxioms.QEDMagnetic
 import FromAxioms.DiracMoment
 import FromAxioms.QuantumField
@@ -913,6 +916,7 @@ Each file follows one step of the page.
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
 | 9, 10 | `YukawaIntegral`, `YukawaLayers`, `YukawaSource` | static massive Green function, distributional point source, exponential decay and Coulomb limit |
+| 9 | `StaticEinstein`, `PairForces`, `NewtonianLimit` | the static point mass, Newtonian potential and acceleration, and equal and opposite forces from translation invariance |
 | 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
 | 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
 | 8 | `RadialGrowth` | growth and termination for the radial equation |
