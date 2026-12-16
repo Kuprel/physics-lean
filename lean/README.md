@@ -1,7 +1,7 @@
 # Checking a proof and publishing its dependencies
 
 The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lean).
-The [physics list](../TODO) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
+The [physics list](../todo.txt) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
 [UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in TODO order.
@@ -80,7 +80,7 @@ a mapped assumption missing from the result's ancestry. Inspect the Lean
 type and any bundled model fields when deciding whether a newly introduced
 physical input needs a separate box.
 
-[TODO](../TODO) has four sections.
+[TODO](../todo.txt) has four sections.
 
 * **Critical Path** selects established results from Other Solved in
   prerequisite order. End each task with an indented `→` followed by

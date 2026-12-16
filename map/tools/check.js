@@ -10,7 +10,7 @@ const nodes = ctx.window.MAP_NODES;
 const { readTasks, checkBranches } = require('./catalogue');
 vm.runInContext(fs.readFileSync(path.join(dir, 'branches.js'), 'utf8'), ctx);
 checkBranches(ctx.window.MAP_BRANCHES, nodes);
-readTasks(fs.readFileSync(path.join(dir, '..', 'TODO'), 'utf8'), nodes);
+readTasks(fs.readFileSync(path.join(dir, '..', 'todo.txt'), 'utf8'), nodes);
 const {sources, declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const crypto = require('crypto');
 if (!sources || !decls || !Object.entries(sources).every(([file, sha]) => {

@@ -120,7 +120,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   function taskCard(t, focus) {
     const target = t.target ? `<a class="lean-target" href="${github}lean/UnsolvedTargets.lean#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
     const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
-    const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
+    const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${github}todo.txt#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) {
       const goals = (t.goals || []).map(id =>
         `<a class="question-link" href="#research/${id}">→ ${esc(byId[id].t)}</a>`).join('');

@@ -66,7 +66,7 @@ test('the overview and all four TODO sections agree with the checked-in data', (
   assert.ok(Object.values(ctx.window.MAP_TOPICS).flat().every(id => visible.includes(id)));
   assert.ok(problems.every(q => q.related.length && !q.d?.length));
   assert.ok(nodes.every(n => !n.d?.some(id => visible.includes(id))));
-  assert.deepEqual(readTasks(read('../TODO'), nodes), JSON.parse(JSON.stringify(tasks)));
+  assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
@@ -134,7 +134,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const byId = { a: { t: 'First' }, b: { t: 'Second' } };
   ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'other');
   const results = () => fields['.entries'].innerHTML;
-  const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?TODO#L(\d+)"/g)].map(m => m.slice(1));
+  const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);

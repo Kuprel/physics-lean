@@ -14,7 +14,7 @@ description silently drops a hypothesis or the hypotheses exclude the physical
 example. The review compared the disputed statements, witnesses and counterexamples
 with the [map](../index.html), [essay](../info/index.html) and earlier audit lists.
 The tables distinguish new proof work from corrections to the stated scope.
-The [physics queue](../TODO) retains stronger results that still need a proof.
+The [physics queue](../todo.txt) retains stronger results that still need a proof.
 
 ## Findings and resolutions
 
@@ -47,7 +47,7 @@ compiled proof terms and 120 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
 [Status](https://kuprel.github.io/physics-lean/status/) shows the distinct
-inputs with tasks under [Assumptions](../TODO). Multiple tasks can share a
+inputs with tasks under [Assumptions](../todo.txt). Multiple tasks can share a
 single column. The full map shows all 46 assumptions. Hiding a column has no effect on proof colors.
 
 The map lists the source statement, Lean's elaborated type and the local

@@ -95,7 +95,7 @@ function point(date, sha, read, list) {
   const links = linksFrom(read('map/formal.js'));
   const kinds = {};
   if (links) Object.values(links).forEach(l => { kinds[l.kind] = (kinds[l.kind] || 0) + 1; });
-  const todo = todoCounts(read('TODO') ?? read('TODO.md'), nodes);
+  const todo = todoCounts(read('todo.txt') ?? read('TODO') ?? read('TODO.md'), nodes);
   return {
     date, sha,
     files: leanFiles.length,
@@ -138,7 +138,7 @@ history.forEach(p => { delete p._nodes; });
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
-const tasks = readTasks(readNow('TODO'), nodes);
+const tasks = readTasks(readNow('todo.txt'), nodes);
 const assumptionTasks = tasks.filter(t => t.section === 'Assumptions');
 const assumptionIds = [...new Set(assumptionTasks.map(t => t.parent))];
 const questions = tasks.filter(t => t.id).length;
