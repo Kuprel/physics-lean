@@ -566,6 +566,8 @@ ORDER = [
     ('ResetBlocks', 'Edge · ResetBlocks', 'FromAxioms/ResetBlocks.lean'),
     ('ResetFinite', 'Edge · ResetFinite', 'FromAxioms/ResetFinite.lean'),
     ('ResetOutput', 'Edge · ResetOutput', 'FromAxioms/ResetOutput.lean'),
+    ('ResetBilinear', 'Edge · ResetBilinear', 'FromAxioms/ResetBilinear.lean'),
+    ('ResetExperiment', 'Edge · ResetExperiment', 'FromAxioms/ResetExperiment.lean'),
     ('RadiationFluid', 'Edge · RadiationFluid', 'FromAxioms/RadiationFluid.lean'),
     ('ContractingCut', 'Edge · ContractingCut', 'FromAxioms/ContractingCut.lean'),
     ('RadiationSheet', 'Edge · RadiationSheet', 'FromAxioms/RadiationSheet.lean'),

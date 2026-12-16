@@ -505,6 +505,8 @@ import FromAxioms.ResetContraction
 import FromAxioms.ResetBlocks
 import FromAxioms.ResetFinite
 import FromAxioms.ResetOutput
+import FromAxioms.ResetBilinear
+import FromAxioms.ResetExperiment
 import FromAxioms.RadiationFluid
 import FromAxioms.BoltzmannCollision
 import FromAxioms.BoltzmannCurrent
@@ -1377,6 +1379,7 @@ Each file follows one step of the page.
 | The edge | `ResetPrincipal`, `ResetDamping`, `ResetAffine`, `ResetOptics`, `ResetWeak`, `ResetBound` | agreement of the two stress limits and a local counterexample with uniformly weak backreaction |
 | The edge | `ResetPlancherel`, `ResetProbes`, `ResetSampling`, `ResetContraction` | position-space vacuum projection, normalized mode and its exact contractions with Poisson probes |
 | The edge | `ResetBlocks`, `ResetFinite`, `ResetOutput` | vacuum and positive local reset states for arbitrary finite sets of continuum modes |
+| The edge | `ResetBilinear`, `ResetExperiment` | point-split stress and classical detector statistics derived from the same two reset covariances |
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
 | The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |
