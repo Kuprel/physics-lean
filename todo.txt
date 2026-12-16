@@ -867,10 +867,7 @@ particle-hilbert-spaces
      Identify the quadratic mass Casimir on each irreducible family.
 
 tree-level-compton-scattering
-  1. For a scattering operator unitary on the specified channels, derive the
-     optical theorem with the correct phase-space measures. Verify its first
-     nontrivial order for massive scalar two-body scattering.
-  2. Derive the tree expansion of a time-ordered product by Wick
+  1. Derive the tree expansion of a time-ordered product by Wick
      contractions, including fermionic permutation signs, symmetry factors
      and cancellation of disconnected vacuum diagrams.
 

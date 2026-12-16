@@ -284,6 +284,11 @@ import FromAxioms.HallInteger
 import FromAxioms.HallStability
 import FromAxioms.HallDeformation
 import FromAxioms.QEDScattering
+import FromAxioms.InvariantChannels
+import FromAxioms.OpticalTheorem
+import FromAxioms.ScalarPhaseSpace
+import FromAxioms.BubbleBoundary
+import FromAxioms.ScalarCut
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
@@ -1186,6 +1191,7 @@ Each file follows one step of the page.
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
 | 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
+| 9 | `InvariantChannels`, `OpticalTheorem`, `ScalarPhaseSpace`, `BubbleBoundary`, `ScalarCut` | unitary channel optical theorem with invariant measures and the equal-mass scalar one-loop cut from the parameter logarithm and two-body phase space |
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
