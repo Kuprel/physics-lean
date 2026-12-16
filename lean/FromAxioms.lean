@@ -750,6 +750,7 @@ import FromAxioms.WilsonRectangle
 import FromAxioms.WilsonLinks
 import FromAxioms.YangMills
 import FromAxioms.YangAction
+import FromAxioms.YangVertices
 import FromAxioms.MetricGaugeTerm
 import FromAxioms.GravityDensity
 import FromAxioms.SmearedSpin
@@ -1207,6 +1208,7 @@ Each file follows one step of the page.
 | 11 | `WilsonPlaquette` | uniform continuum limit of the Euclidean Wilson action |
 | 11 | `WilsonExpansion`, `WilsonCharacter`, `WilsonTiles`, `WilsonRectangle`, `WilsonLinks` | Haar integrals and the strong-coupling area law for finite rectangular Wilson loops with a remainder bound |
 | 11 | `YangMills`, `YangAction` | curvature, Bianchi identity and Yang–Mills equations with matter, covariant source conservation and total stress balance |
+| 11 | `YangVertices` | polarized cubic and quartic gauge vertices and the Lorenz-gauge Faddeev–Popov operator |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |

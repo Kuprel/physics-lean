@@ -761,9 +761,8 @@ horizon-temperature
      exponents and classify the particle and event horizons.
 
 charge-lie-algebra
-  1. Derive the cubic and quartic Yang–Mills vertices from the curvature
-     action. Fix a covariant gauge and derive the ghost operator, nilpotent
-     BRST transformation and the tree Slavnov–Taylor identity.
+  1. Derive the nilpotent BRST transformation in covariant gauge and
+     prove the tree Slavnov–Taylor identity.
 
 charged-scalar-field
   1. Derive the Euclidean reconstruction theorem for scalar Schwinger
