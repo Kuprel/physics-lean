@@ -156,6 +156,7 @@ ORDER = [
     ('HeatGenerator', '4 · HeatGenerator', 'FromAxioms/HeatGenerator.lean'),
     ('HeatBoundary', '4 · HeatBoundary', 'FromAxioms/HeatBoundary.lean'),
     ('HeatInsertions', '4 · HeatInsertions', 'FromAxioms/HeatInsertions.lean'),
+    ('HeatWords', '4 · HeatWords', 'FromAxioms/HeatWords.lean'),
     ('TwoTimeLimit', '4 · TwoTimeLimit', 'FromAxioms/TwoTimeLimit.lean'),
     ('WeakEdge', '4 · WeakEdge', 'FromAxioms/WeakEdge.lean'),
     ('SchwartzEdge', '4 · SchwartzEdge', 'FromAxioms/SchwartzEdge.lean'),
