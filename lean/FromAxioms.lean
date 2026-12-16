@@ -850,6 +850,9 @@ import FromAxioms.GalileanLimit
 import FromAxioms.GalileanRotations
 import FromAxioms.MassCentralCharge
 import FromAxioms.Schwarzschild
+import FromAxioms.KerrChart
+import FromAxioms.KerrVacuum
+import FromAxioms.KerrHorizon
 import FromAxioms.KruskalRadius
 import FromAxioms.KruskalChart
 import FromAxioms.KruskalMetric
@@ -1450,6 +1453,7 @@ Each file follows one step of the page.
 | The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
 | The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity on specified geodesics, including radiation on contracting cuts |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
+| The edge | `KerrChart`, `KerrVacuum`, `KerrHorizon` | Vacuum Ricci tensor, outer horizon, stationary limit, area and surface gravity in ingoing Kerr coordinates |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |

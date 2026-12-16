@@ -22,10 +22,6 @@ hawking-temperature
   - Stationary Einstein–Maxwell black holes have constant surface gravity κ and
     obey dM = κ dA/(8πG) + Ω dJ + Φ dQ. The Hawking temperature gives S = A/(4Gℏ)
     up to an additive constant for c = k_B = 1.
-  - In geometrized units Kerr is vacuum in regular horizon coordinates. For a =
-    J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
-    √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
-    ∂ₜ+(a/D)∂φ, area is 4πD and κ = (r₊−M)/D.
 
 ASSUMPTIONS
 ===========
