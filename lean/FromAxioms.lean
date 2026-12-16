@@ -766,6 +766,7 @@ import FromAxioms.WickMoments
 import FromAxioms.NelsonStability
 import FromAxioms.BoundedInteraction
 import FromAxioms.LocalFieldState
+import FromAxioms.SmoothProbe
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1429,6 +1430,7 @@ Each file follows one step of the page.
 | 9 | `NelsonStability` | Local quartic stability from the coupled Gaussian mass split and a summable negative tail |
 | 9 | `BoundedInteraction` | Uniform interacting Wick moments and one weak-coupling interval on the unit square at every resolution |
 | 9 | `LocalFieldState` | A positive, reflection-positive non-Gaussian limit with a fixed local quartic interaction and bounded-energy test |
+| 9 | `SmoothProbe` | A fixed smooth compactly supported displacement with a strictly negative limiting fourth cumulant |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
