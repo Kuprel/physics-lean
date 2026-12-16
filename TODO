@@ -1,14 +1,6 @@
 CRITICAL PATH
 =============
 
-entropy-to-record-count
-  Prove the Holevo bound for a finite ensemble and one measurement.
-  Combine it with Fano's bound to show (1−ε) log W ≤ log N + h(ε) for
-  W equiprobable messages in N levels with decoding error ε. For two
-  equiprobable orthogonal qubit states, recover log 2 nats of readable
-  information even though the average state is the maximally mixed reference.
-  → imperfect-decoding-entropy, area-bound-from-nine-axioms
-
 affine-lorentz-transformations
   Derive the affine action of inertial frames from preservation of timelike
   straight worldlines and an explicit calibration rule. Identify where

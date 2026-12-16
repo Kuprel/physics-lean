@@ -138,6 +138,8 @@ ORDER = [
     ('QuantumChannels', '5 · QuantumChannels', 'FromAxioms/QuantumChannels.lean'),
     ('ConditionalInformation', '5 · ConditionalInformation', 'FromAxioms/ConditionalInformation.lean'),
     ('Fano', '5 · Fano', 'FromAxioms/Fano.lean'),
+    ('Holevo', '5 · Holevo', 'FromAxioms/Holevo.lean'),
+    ('QubitReadout', '5 · QubitReadout', 'FromAxioms/QubitReadout.lean'),
     ('Measurement', '5 · Measurement', 'FromAxioms/Measurement.lean'),
     ('PartOnePremises', '1 to 4 · PartOnePremises', 'FromAxioms/PartOnePremises.lean'),
     ('Relativity', '6 · Relativity', 'FromAxioms/Relativity.lean'),
