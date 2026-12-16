@@ -566,6 +566,7 @@ ORDER = [
     ('BulkPackets', '9 · BulkPackets', 'FromAxioms/BulkPackets.lean'),
     ('FieldProducts', '9 · FieldProducts', 'FromAxioms/FieldProducts.lean'),
     ('SlabContraction', '9 · SlabContraction', 'FromAxioms/SlabContraction.lean'),
+    ('SlabSpace', '9 · SlabSpace', 'FromAxioms/SlabSpace.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
     ('SmoothExcitation', '9 · SmoothExcitation', 'FromAxioms/SmoothExcitation.lean'),

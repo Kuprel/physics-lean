@@ -793,6 +793,7 @@ import FromAxioms.PlaneReflection
 import FromAxioms.BulkPackets
 import FromAxioms.FieldProducts
 import FromAxioms.SlabContraction
+import FromAxioms.SlabSpace
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
 import FromAxioms.SmoothExcitation
@@ -1505,6 +1506,7 @@ Each file follows one step of the page.
 | 9 | `BulkPackets` | Undamped vectors for forward Schwartz sources, their exact continuum Schwinger pairings and real-time boundary values |
 | 9 | `FieldProducts` | Analytic continuation and exponential clustering for two packets of arbitrary finite products of signed forward Schwartz fields |
 | 9 | `SlabContraction` | Bounded insertions in a Euclidean time slab contract the reflected norm by alternating with their time reverses |
+| 9 | `SlabSpace` | Realization of a bounded time slab between physical states evolving under the original scalar Hamiltonian |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
 | 9 | `SmoothExcitation` | A single smooth positive-time source with a nonzero excitation orthogonal to the vacuum and strictly negative fourth cumulant |
