@@ -732,6 +732,8 @@ ORDER = [
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
+    ('BRST', '11 · BRST', 'FromAxioms/BRST.lean'),
+    ('SlavnovTaylor', '11 · SlavnovTaylor', 'FromAxioms/SlavnovTaylor.lean'),
     ('MetricGaugeTerm', '11 · MetricGaugeTerm', 'FromAxioms/MetricGaugeTerm.lean'),
     ('GravityDensity', '11 · GravityDensity', 'FromAxioms/GravityDensity.lean'),
     ('SmearedSpin', '8 · SmearedSpin', 'FromAxioms/SmearedSpin.lean'),

@@ -760,10 +760,6 @@ horizon-temperature
      constant equation-of-state parameter. Derive the radiation and dust
      exponents and classify the particle and event horizons.
 
-charge-lie-algebra
-  1. Derive the nilpotent BRST transformation in covariant gauge and
-     prove the tree Slavnov–Taylor identity.
-
 charged-scalar-field
   1. Derive the Euclidean reconstruction theorem for scalar Schwinger
      functions satisfying reflection positivity and the required regularity
