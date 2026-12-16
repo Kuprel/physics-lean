@@ -547,6 +547,7 @@ ORDER = [
     ('TreeConvolution', '9 · TreeConvolution', 'FromAxioms/TreeConvolution.lean'),
     ('UniformClustering', '9 · UniformClustering', 'FromAxioms/UniformClustering.lean'),
     ('SkeletonRemainder', '9 · SkeletonRemainder', 'FromAxioms/SkeletonRemainder.lean'),
+    ('UniformFourth', '9 · UniformFourth', 'FromAxioms/UniformFourth.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
