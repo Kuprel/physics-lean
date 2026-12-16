@@ -616,6 +616,7 @@ ORDER = [
     ('MovingChains', '9 · MovingChains', 'FromAxioms/MovingChains.lean'),
     ('ConnectedSpace', '9 · ConnectedSpace', 'FromAxioms/ConnectedSpace.lean'),
     ('QuarticPressure', '9 · QuarticPressure', 'FromAxioms/QuarticPressure.lean'),
+    ('WickProjection', '9 · WickProjection', 'FromAxioms/WickProjection.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
