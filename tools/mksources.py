@@ -551,6 +551,7 @@ ORDER = [
     ('SmearFourth', '9 · SmearFourth', 'FromAxioms/SmearFourth.lean'),
     ('PolynomialComparison', '9 · PolynomialComparison', 'FromAxioms/PolynomialComparison.lean'),
     ('BulkCorrelations', '9 · BulkCorrelations', 'FromAxioms/BulkCorrelations.lean'),
+    ('BulkState', '9 · BulkState', 'FromAxioms/BulkState.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
