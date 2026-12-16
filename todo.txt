@@ -1013,10 +1013,6 @@ static-source-interaction
   Fock space. Prove the shift of the Hamiltonian on its domain and identify
   the displaced ground state, its overlap with the vacuum and its energy.
 
-dirac-mass-shell
-  1. Prove Lorentz invariance of the Dirac current flux between spacelike
-     Cauchy surfaces for localized data.
-
 uncertainty-relation
   1. Prove Stone–von Neumann uniqueness for finitely many canonical pairs.
      At fixed nonzero ℏ identify every regular irreducible representation of
