@@ -43,6 +43,7 @@ import FromAxioms.NullKernelSum
 import FromAxioms.ReplicaRemainder
 import FromAxioms.OperatorSmearing
 import FromAxioms.CutBalance
+import FromAxioms.MidpointNullCut
 
 /-!
 # Critical Path proof audit
@@ -92,6 +93,13 @@ be inspected independently of the other theorem groups.
   side. Energy.spectral uses only an absolute first moment.
   Motion.balance derives the entropy sum rule from affine covariance
   and the two complementary cocycles, through weak scalar derivatives.
+* Motion.Regular.midpoint uses locality, data processing and
+  complementary cocycles with finite first moments on each side.
+  CutEntropy.approximated_qnec passes this bound to the local density
+  without entropy derivatives on approximating states. It suffices to
+  approximate from above at the earliest cut and from below at the
+  middle cut and for the total entropy drop. The limiting state must
+  have the local vacuum boost and the regular second variation below.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -393,3 +401,10 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CutEntropy.Motion.scale_energy
 #print axioms FromAxioms.CutEntropy.Motion.Cocycles.moment
 #print axioms FromAxioms.CutEntropy.Motion.balance
+#print axioms FromAxioms.CutEntropy.Motion.Pair.total
+#print axioms FromAxioms.CutEntropy.Motion.Pair.compare
+#print axioms FromAxioms.CutEntropy.Motion.Regular.midpoint
+#print axioms FromAxioms.CutEntropy.midpoint_second
+#print axioms FromAxioms.CutEntropy.Approximable.midpoint
+#print axioms FromAxioms.CutEntropy.smooth_bound
+#print axioms FromAxioms.CutEntropy.approximated_qnec
