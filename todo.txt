@@ -7,37 +7,16 @@ charged-scalar-field
     four-point function.
 
 locc-entanglement
-  - Separable states have positive partial transpose. For two qubits the converse
-    holds. The noisy singlet is separable iff v ≤ 1/3.
-  - A bipartite pure state converts deterministically to another by local
-    operations and classical communication iff its squared Schmidt vector is
-    majorized by the target’s. Each two-level mixing step admits such a protocol.
-
-singlet-chsh-violation
-  For a two-qubit state with correlation matrix T, maximal CHSH for projective
-  spin measurements is 2√(s₁²+s₂²), where s₁,s₂ are the largest singular values of
-  T. For the noisy singlet with v ≤ 1/√2, no choice of projective spin
-  measurements violates CHSH.
-
-projective-measurement
-  - Every finite quantum instrument admits a unitary coupling and pointer
-    measurement.
-  - Every finite positive operator valued measurement admits effects Eᵢ = V†PᵢV
-    for a single isometry V and an orthogonal resolution of the identity Pᵢ.
-
-singlet-projective-visibility
-  Let v* be the supremum of v ∈ [0,1] for which all finite families of local
-  projective measurements on NoisyBell.state v admit mixtures of deterministic
-  local responses. Then v* = 1/K_G(3) for the real Grothendieck constant of order
-  three. Computable rational bounds satisfy lₙ ≤ v* ≤ uₙ and uₙ−lₙ ≤ 2⁻ⁿ.
+  For arbitrary two-qubit states, positivity of the partial transpose implies
+  separability.
 
 electron-shells
   - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
     electrostatic inequality imply a lower energy bound linear in particle count
     for Coulomb matter with bounded nuclear charges.
-  - For N noninteracting electrons in a confining potential the ground energy is
-    the sum of the N lowest spin-orbital energies. Occupying k of g degenerate
-    orbitals in the last shell gives multiplicity C(g,k).
+  - Derive the spin-orbital spectrum and the complete Slater determinant basis
+    for noninteracting electrons in a confining potential, linking the continuum
+    Hamiltonian to the orbital filling and shell multiplicity formulas.
   - The Slater determinant energy is the Hartree–Fock functional with direct and
     exchange terms. Stationarity under orbital orthonormality gives the
     Hartree–Fock equations.
@@ -47,9 +26,6 @@ electron-shells
     γ.
 
 thermal-boson-occupation
-  - Derive the boson and fermion occupations 1/(exp(β(E−μ))∓1) from the grand
-    canonical partition function. For bosons, show that convergence requires
-    the chemical potential to lie below the lowest mode energy.
   - In the thermodynamic limit the two-helicity photon gas has energy density per
     angular frequency u(ω) = ℏω³/[π²c³(exp(ℏω/(k_B T))−1)]. Its total density is u
     = π²(k_B T)⁴/(15ℏ³c³), pressure u/3 and emitted flux cu/4.
@@ -64,10 +40,9 @@ null-geodesic-focusing
     generators entering between them.
   - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
     future null geodesic incompleteness.
-  - For a unit timelike geodesic congruence in four dimensions, dθ/dτ = −θ²/3 −
-    σₐᵦσᵃᵇ + ωₐᵦωᵃᵇ − R(u,u), where σ is shear and ω vorticity. If ω = 0, R(u,u) ≥
-    0 and θ(0) < 0, focusing occurs by proper time 3/|θ(0)| on each continuing
-    geodesic.
+  - Derive the three-dimensional normal Jacobi equation and identify the
+    tidal trace with R(u,u) for a unit timelike geodesic congruence in four
+    dimensions, so the Raychaudhuri equation and focusing deadline apply.
   - For a free scalar on a null plane with affine tangent k, a locally stationary
     cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
     derivative of vacuum-subtracted entropy for a deformation localized to
