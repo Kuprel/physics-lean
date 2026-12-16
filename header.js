@@ -8,7 +8,7 @@
   nav.setAttribute('aria-label', 'Main navigation');
   const counts = window.MAP_STATUS?.history?.at(-1);
   const links = [
-    ['map', 'Full map', '#map'],
+    ['map', 'Map', '#map'],
     ['status', 'Status', 'status/'],
     ['overview', 'Overview', '#overview'],
     ['list', 'List', '#list'],
