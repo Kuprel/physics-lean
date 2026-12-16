@@ -2,8 +2,6 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - For a finite Hamiltonian, complete passivity holds exactly for Gibbs states
-    at nonnegative inverse temperature and states supported on the ground space.
   - Finite-range translation-invariant quantum spin Hamiltonians on growing boxes
     have a thermodynamic free energy density independent of free or periodic
     boundaries, with boundary error of surface order.
