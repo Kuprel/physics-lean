@@ -849,6 +849,7 @@ ORDER = [
     ('QEDCounterterms', '9 · QEDCounterterms', 'FromAxioms/QEDCounterterms.lean'),
     ('PVRemoval', '9 · PVRemoval', 'FromAxioms/PVRemoval.lean'),
     ('QEDSubtracted', '9 · QEDSubtracted', 'FromAxioms/QEDSubtracted.lean'),
+    ('PhotonRunning', '9 · PhotonRunning', 'FromAxioms/PhotonRunning.lean'),
     ('MagneticTrace', '9 · MagneticTrace', 'FromAxioms/MagneticTrace.lean'),
     ('GaugeRunning', '9 · GaugeRunning', 'FromAxioms/GaugeRunning.lean'),
     ('BeamFlux', '9 · BeamFlux', 'FromAxioms/BeamFlux.lean'),
