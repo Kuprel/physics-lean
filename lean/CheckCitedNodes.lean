@@ -1,3 +1,4 @@
+import FromAxioms.PolarizationRates
 import FromAxioms.ObserverSpectrum
 import FromAxioms.ActionSeries
 
@@ -7,13 +8,15 @@ import FromAxioms.ActionSeries
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.ObserverSpectrum FromAxioms.ActionSeries
+lake build FromAxioms.PolarizationRates FromAxioms.ObserverSpectrum FromAxioms.ActionSeries
 lake env lean CheckCitedNodes.lean
 ```
 
 These are mathematical theorems with physical hypotheses. For the
-minimal family two flat flux probes suffice. The more general list
-of multiplets uses an invariant chiral measure in two backgrounds.
+minimal family two flat probes suffice, using either local flux
+balance or intensity comparisons across polarization settings. The
+general multiplet case uses two different chiral indices. Its tests
+can use the invariant measure or the heat-regulated intensities.
 
 The spin proof can now take no signalling in a two-copy lab, translations
 and an energy floor for filtered states in every frame. It still needs
@@ -42,6 +45,13 @@ example {m : ℕ} (hm : 0 < m) (q r : ℝ) :
     (FluxPump.admits (ChargeTests.copies m (family q r)) 0 0 ∧
       FluxPump.admits (ChargeTests.copies m (family q r)) 0 1) ↔ q = 2/3 ∧ r = -1 :=
   FluxPump.family_iff hm q r
+
+example {m : ℕ} (hm : 0 < m) (q r : ℝ) (A B : PolarizationRates.ArrayProbe)
+    (h₀ : PolarizationRates.unchanged A (ChargeTests.copies m (family q r)) 0)
+    (h₁ : PolarizationRates.unchanged B (ChargeTests.copies m (family q r)) 1) :
+    (strongSum (family q r) = 0 ∧ weakSum (family q r) = 0 ∧
+      gravitySum (family q r) = 0 ∧ cubicSum (family q r) = 0) ∧ q = 2/3 ∧ r = -1 :=
+  PolarizationRates.charges A B hm h₀ h₁
 
 end Anomaly
 
@@ -95,16 +105,19 @@ example {M : Type*} [AddCommGroup M] [Module ℂ M] {A : Type*} [AddCommGroup A]
 open ActionSeries
 
 example {M : Type*} [AddCommGroup M] [Module ℂ M] {n : ℕ} {q r : ℝ} (P : Word → M)
-    (hn : 0 < n) (h₀ : FluxPump.admits (ChargeTests.copies n (family q r)) 0 0)
-    (h₁ : FluxPump.admits (ChargeTests.copies n (family q r)) 0 1)
+    (hn : 0 < n) (A B : PolarizationRates.ArrayProbe)
+    (h₀ : PolarizationRates.unchanged A (ChargeTests.copies n (family q r)) 0)
+    (h₁ : PolarizationRates.unchanged B (ChargeTests.copies n (family q r)) 1)
     (symm : ActionSeries.symmetric P q r) (eval : Word → M → ℂ)
     (zero : ∀ w, eval w 0 = 0)
     (real : ∀ w ∈ yukawa, eval (bar w) (P (bar w)) = star (eval w (P w)))
     (abs : Summable fun w => ‖eval w (P w)‖)
     {t s : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) (hs : s ∈ Set.Icc (0:ℝ) 1) :
     ‖(∑' w, scaled t s eval w (P w)) - five (retained P) (scaled t s eval)‖ ≤
-      (t^5 + s^3) * ∑' w, ‖eval w (P w)‖ :=
-  (ActionSeries.leading_gravity_matter_action P hn h₀ h₁ symm eval zero real abs).2 t ht s hs
+      (t^5 + s^3) * ∑' w, ‖eval w (P w)‖ := by
+  have h := PolarizationRates.charges A B hn h₀ h₁
+  obtain ⟨g₀,g₁⟩ := (FluxPump.family_iff hn q r).mpr h.2
+  exact (ActionSeries.leading_gravity_matter_action P hn g₀ g₁ symm eval zero real abs).2 t ht s hs
 
 end Action
 
@@ -127,6 +140,14 @@ run_cmd do
         ``FluxPump.route, ``Charges.charges_forced]),
     ("gauge-anomaly-cancellation", ``FluxPump.all_tests,
       #[``FluxPump.family_iff, ``RegulatedWard.test_iff, ``WardTraces.universal]),
+    ("gauge-anomaly-cancellation", ``PolarizationRates.gauge_anomaly_cancellation,
+      #[``PolarizationRates.test_iff, ``PolarizationRates.zero_iff, ``PolarizationRates.difference,
+        ``PolarizationRates.shifted, ``RegulatedWard.current_limit, ``RegulatedWard.conservation,
+        ``HigherSpin.spin_one_charge_conservation, ``UniversalWard.four_iff]),
+    ("gauge-anomaly-cancellation", ``PolarizationRates.charges,
+      #[``PolarizationRates.measured, ``PolarizationRates.family_iff, ``PolarizationRates.isolate,
+        ``PolarizationRates.flat_iff, ``PolarizationRates.zero_iff, ``PolarizationRates.difference,
+        ``PolarizationRates.limit, ``FluxPump.net, ``TorusIndex.index_eq, ``Charges.charges_forced]),
     ("general-spin-statistics", ``SpectralFields.every_pair,
       #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
@@ -188,7 +209,7 @@ run_cmd do
     IO.println s!"{id}  {target}  ({sources.size} checked dependencies)"
   let modules : Array Name := #[
     `FromAxioms.ChiralMeasure, `FromAxioms.MeasureWard,
-    `FromAxioms.TorusIndex, `FromAxioms.FluxPump,
+    `FromAxioms.TorusIndex, `FromAxioms.FluxPump, `FromAxioms.PolarizationRates,
     `FromAxioms.LorentzSpectrum, `FromAxioms.InteractingStatistics,
     `FromAxioms.SpacelikeSmearing, `FromAxioms.SpacelikeBoundary, `FromAxioms.SpectralFields,
     `FromAxioms.SpacetimeFields, `FromAxioms.LocalPairs, `FromAxioms.ObserverSpectrum,

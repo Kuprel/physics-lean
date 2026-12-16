@@ -585,6 +585,7 @@ ORDER = [
     ('ActionCovariance', '11 · ActionCovariance', 'FromAxioms/ActionCovariance.lean'),
     ('ConnectionJets', '11 · ConnectionJets', 'FromAxioms/ConnectionJets.lean'),
     ('ActionSeries', '11 · ActionSeries', 'FromAxioms/ActionSeries.lean'),
+    ('PolarizationRates', '10 · PolarizationRates', 'FromAxioms/PolarizationRates.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('CheckCitedLinks', 'CheckCitedLinks.lean', 'CheckCitedLinks.lean'),
     ('CheckCitedNodes', 'CheckCitedNodes.lean', 'CheckCitedNodes.lean'),

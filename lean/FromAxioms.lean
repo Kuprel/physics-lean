@@ -593,6 +593,7 @@ import FromAxioms.LeadingAction
 import FromAxioms.ActionCovariance
 import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
+import FromAxioms.PolarizationRates
 
 /-!
 # From axioms
@@ -882,6 +883,7 @@ Each file follows one step of the page.
 | 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
 | 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
 | 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
+| 10 | `PolarizationRates` | intensity comparisons for the four anomaly sums and the minimal family charges |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
