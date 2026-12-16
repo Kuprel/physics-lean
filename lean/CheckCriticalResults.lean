@@ -37,6 +37,7 @@ import FromAxioms.NormalCoordinates
 import FromAxioms.PenroseVariation
 import FromAxioms.AnnulusDuality
 import FromAxioms.AnnulusInterval
+import FromAxioms.ModularCut
 
 /-!
 # Critical Path proof audit
@@ -81,6 +82,12 @@ be inspected independently of the other theorem groups.
   properties, adapted charts and the screen equations. It derives the
   closed causal relation, splitting, generation of the boundary and
   Penrose contradiction.
+* CutEntropy.Cut.bound proves the finite-patch entropy bound from
+  regular modular data. These include the resolvent representation
+  and its two spectral identities, complementary modular logarithms,
+  affine covariance, data processing, cocycle purifications and the
+  local vacuum boost. The proof derives a supporting line for the
+  relative entropy at the cut.
 * NullEntropy proves the replica kernel sign and null entropy inequality
   given the free scalar expansion with a subleading remainder.
 
@@ -329,3 +336,10 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.Annulus.Channels.vacuum_entropy
 #print axioms FromAxioms.Annulus.Channels.match_BTZ
 #print axioms FromAxioms.Annulus.Channels.match_AdS
+#print axioms FromAxioms.CutEntropy.slope
+#print axioms FromAxioms.CutEntropy.Resolvent.estimate
+#print axioms FromAxioms.CutEntropy.Purification.balance
+#print axioms FromAxioms.CutEntropy.Purification.commutator
+#print axioms FromAxioms.CutEntropy.Purification.upper
+#print axioms FromAxioms.CutEntropy.support
+#print axioms FromAxioms.CutEntropy.Cut.bound

@@ -7,9 +7,10 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Derive the free scalar replica expansion for a locally stationary
-    null cut, including summability and an o(A) remainder in the second
-    derivative of vacuum-subtracted entropy.
+  - Construct the free scalar modular data on a null plane and control
+    the small-area limit of the second entropy variation. The alternative
+    replica proof needs the expansion with a summable kernel and an
+    o(A) remainder.
 
 ads-interval-entropy
   - For a finite-range spin chain with uniformly bounded interactions and
