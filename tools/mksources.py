@@ -527,6 +527,7 @@ ORDER = [
     ('GridVariation', '9 · GridVariation', 'FromAxioms/GridVariation.lean'),
     ('GreenPowers', '9 · GreenPowers', 'FromAxioms/GreenPowers.lean'),
     ('UniformGreen', '9 · UniformGreen', 'FromAxioms/UniformGreen.lean'),
+    ('GreenScales', '9 · GreenScales', 'FromAxioms/GreenScales.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),

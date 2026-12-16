@@ -758,6 +758,7 @@ import FromAxioms.MassiveGreen
 import FromAxioms.GridVariation
 import FromAxioms.GreenPowers
 import FromAxioms.UniformGreen
+import FromAxioms.GreenScales
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1416,6 +1417,7 @@ Each file follows one step of the page.
 | 9 | `QuarticTori` | Even tori, normalized reflection-positive Schwinger functionals and a joint limit criterion |
 | 9 | `GaussianDisplacement`, `GibbsShift`, `HermiteResponse`, `LocalQuartic` | Gaussian displacement, integration by parts and local control of the connected fourth moment |
 | 9 | `MassiveGreen`, `GridVariation`, `GreenPowers`, `UniformGreen` | Uniform lattice Green function power bounds from the weak equation and a two-dimensional variation estimate |
+| 9 | `GreenScales` | Positive mass split, logarithmic diagonal estimate and quantitative fourth contraction error |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
