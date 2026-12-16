@@ -12,12 +12,6 @@ null-geodesic-focusing
     recovery at the earliest cut. Identify the vacuum boost and the
     transverse variation of vacuum-subtracted entropy.
 
-ads-interval-entropy
-  - For a finite-range spin chain with uniformly bounded interactions and
-    local dimension, a unique ground state and a uniform gap, construct
-    ground-state filters with uniform rank growth D and contraction δ < 1/√D
-    or give an equivalent proof of bounded interval entropy.
-
 ASSUMPTIONS
 ===========
 

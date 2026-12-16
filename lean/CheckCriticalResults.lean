@@ -165,6 +165,12 @@ be inspected independently of the other theorem groups.
   interaction graph in an energy basis. Uniform decay across chain sizes
   uses a common bound on the interaction strengths and neighbor counts.
   SchmidtArea.area gives the interval bound given a suitable filter.
+* SpinInterval.area_law in the separate area-law/IntervalArea.lean
+  audit proves a uniform interval bound directly from a finite range,
+  a common upper bound on local dimensions, a uniform interaction
+  norm bound per support, uniqueness and a positive gap. The proof
+  uses QICLean's nested filter estimate. Its pinned Lean toolchain
+  and check command are in area-law/README.md.
 -/
 #print axioms FromAxioms.WernerPair.separable_ppt
 #print axioms FromAxioms.WernerPair.separable_iff
