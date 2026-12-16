@@ -169,6 +169,7 @@ ORDER = [
     ('TwoTimeLimit', '4 · TwoTimeLimit', 'FromAxioms/TwoTimeLimit.lean'),
     ('WeakEdge', '4 · WeakEdge', 'FromAxioms/WeakEdge.lean'),
     ('SchwartzEdge', '4 · SchwartzEdge', 'FromAxioms/SchwartzEdge.lean'),
+    ('SchwartzComplete', '4 · SchwartzComplete', 'FromAxioms/SchwartzComplete.lean'),
     ('TubeEdge', '4 · TubeEdge', 'FromAxioms/TubeEdge.lean'),
     ('UniformEdge', '4 · UniformEdge', 'FromAxioms/UniformEdge.lean'),
     ('RealCutoff', '4 · RealCutoff', 'FromAxioms/RealCutoff.lean'),
