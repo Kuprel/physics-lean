@@ -763,6 +763,7 @@ import FromAxioms.MomentComparison
 import FromAxioms.WickPolynomials
 import FromAxioms.WickEnergy
 import FromAxioms.WickMoments
+import FromAxioms.NelsonStability
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1423,6 +1424,7 @@ Each file follows one step of the page.
 | 9 | `MassiveGreen`, `GridVariation`, `GreenPowers`, `UniformGreen` | Uniform lattice Green function power bounds from the weak equation and a two-dimensional variation estimate |
 | 9 | `GreenScales` | Positive mass split, logarithmic diagonal estimate and quantitative fourth contraction error |
 | 9 | `MomentComparison`, `WickPolynomials`, `WickEnergy`, `WickMoments` | Wick contraction and dimension-independent even moment estimates by Gaussian integration by parts |
+| 9 | `NelsonStability` | Local quartic stability from the coupled Gaussian mass split and a summable negative tail |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
