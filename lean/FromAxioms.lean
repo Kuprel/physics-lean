@@ -620,6 +620,8 @@ import FromAxioms.PalatiniVariation
 import FromAxioms.DirichletAction
 import FromAxioms.EinsteinConstraints
 import FromAxioms.WaveReduction
+import FromAxioms.ADMFlux
+import FromAxioms.ADMChart
 import FromAxioms.SpinTwoSource
 import FromAxioms.DensityVariation
 import FromAxioms.SpinTwoVariation
@@ -916,6 +918,7 @@ Each file follows one step of the page.
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `DirichletAction` | fixed induced metric, Gibbons–Hawking–York cancellation and the bulk Einstein equation |
 | 9 | `EinsteinConstraints`, `WaveReduction` | Gauss–Codazzi identities, the slice constraints and their propagation by a wave energy estimate |
+| 9 | `ADMFlux`, `ADMChart` | ADM limits, frame-preserving coordinate changes and the Schwarzschild mass |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
 | 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |

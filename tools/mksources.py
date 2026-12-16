@@ -316,6 +316,8 @@ ORDER = [
     ('DirichletAction', '9 · DirichletAction', 'FromAxioms/DirichletAction.lean'),
     ('EinsteinConstraints', '9 · EinsteinConstraints', 'FromAxioms/EinsteinConstraints.lean'),
     ('WaveReduction', '9 · WaveReduction', 'FromAxioms/WaveReduction.lean'),
+    ('ADMFlux', '9 · ADMFlux', 'FromAxioms/ADMFlux.lean'),
+    ('ADMChart', '9 · ADMChart', 'FromAxioms/ADMChart.lean'),
     ('SpinTwoSource', '9 · SpinTwoSource', 'FromAxioms/SpinTwoSource.lean'),
     ('DensityVariation', '9 · DensityVariation', 'FromAxioms/DensityVariation.lean'),
     ('SpinTwoVariation', '9 · SpinTwoVariation', 'FromAxioms/SpinTwoVariation.lean'),

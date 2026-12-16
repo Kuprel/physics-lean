@@ -1,46 +1,6 @@
 CRITICAL PATH
 =============
 
-einstein-equation-from-action
-  PalatiniVariation.equation already proves that local stationarity
-  after subtracting the boundary term is equivalent to Einstein’s equation
-  under the hypotheses in lean/FromAxioms/PalatiniVariation.lean.
-  1. ADM energy and momentum (black hole evaporation)
-     Define both quantities with explicit asymptotic falloff. Prove
-     invariance under admissible changes of asymptotic chart and recover
-     the mass of the Schwarzschild end.
-  → vacuum-energy-gravity, cosmological-horizon, black-hole-evaporation-unitarity
-  Other Solved
-    1. Vacuum stress and the cosmological term
-       Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
-       the cosmological term under a constant shift of matter energy. Compute
-       the one-loop contribution of a massive scalar in a fixed subtraction
-       scheme.
-    2. Friedmann equations
-       Derive the Friedmann equations for a homogeneous isotropic metric and
-       the conservation law for its matter.
-    3. Cosmological perturbations
-       Derive the linear gauge-invariant equations for scalar and tensor
-       perturbations of a flat expanding universe. Recover the matter-era
-       growing mode and the propagation law for gravitational waves.
-    4. Robertson–Walker geometry
-       Classify complete simply connected homogeneous and isotropic spatial
-       slices by constant sectional curvature. Derive the Robertson–Walker
-       metric under orthogonality of the comoving congruence.
-    5. Vacuum Cauchy problem
-       Prove local existence and geometric uniqueness for smooth vacuum
-       initial data satisfying the constraints. Construct the maximal globally
-       hyperbolic development and prove its uniqueness up to an isometry
-       fixing the initial slice.
-    6. Positive mass theorem
-       Prove the positive mass theorem for complete asymptotically flat
-       time-symmetric three-dimensional initial data with nonnegative scalar
-       curvature, including rigidity in the zero-mass case.
-    7. Halo rotation curves and lensing
-       Derive the rotation curve and weak lensing convergence of a spherical
-       halo with a stated density profile. Recover the enclosed mass from the
-       circular speed under the spherical Newtonian assumptions.
-
 schwarzschild-radius
   1. Birkhoff’s theorem (black hole evaporation)
      Prove that every spherically symmetric vacuum solution with Λ = 0 is
@@ -498,6 +458,37 @@ given-frame-detector-sources
 
 OTHER SOLVED
 ============
+
+einstein-equation-from-action
+  1. Vacuum stress and the cosmological term
+     Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
+     the cosmological term under a constant shift of matter energy. Compute
+     the one-loop contribution of a massive scalar in a fixed subtraction
+     scheme.
+  2. Friedmann equations
+     Derive the Friedmann equations for a homogeneous isotropic metric and
+     the conservation law for its matter.
+  3. Cosmological perturbations
+     Derive the linear gauge-invariant equations for scalar and tensor
+     perturbations of a flat expanding universe. Recover the matter-era
+     growing mode and the propagation law for gravitational waves.
+  4. Robertson–Walker geometry
+     Classify complete simply connected homogeneous and isotropic spatial
+     slices by constant sectional curvature. Derive the Robertson–Walker
+     metric under orthogonality of the comoving congruence.
+  5. Vacuum Cauchy problem
+     Prove local existence and geometric uniqueness for smooth vacuum
+     initial data satisfying the constraints. Construct the maximal globally
+     hyperbolic development and prove its uniqueness up to an isometry
+     fixing the initial slice.
+  6. Positive mass theorem
+     Prove the positive mass theorem for complete asymptotically flat
+     time-symmetric three-dimensional initial data with nonnegative scalar
+     curvature, including rigidity in the zero-mass case.
+  7. Halo rotation curves and lensing
+     Derive the rotation curve and weak lensing convergence of a spherical
+     halo with a stated density profile. Recover the enclosed mass from the
+     circular speed under the spherical Newtonian assumptions.
 
 cp-violation-three-families
   For N ≥ 1 take N copies of Charges.family (2/3) (−1), one Higgs doublet
