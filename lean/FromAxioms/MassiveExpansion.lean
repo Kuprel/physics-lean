@@ -3,7 +3,7 @@ import FromAxioms.ActionSeries
 import FromAxioms.FrameDetector
 
 /-!
-# A local expansion from finite quadratic fields
+# A local expansion from gapped quadratic fields
 
 The field equation determines the response. The local vertices describe
 a finite set of sources and linear readouts. Each step of the inverse
@@ -73,7 +73,7 @@ theorem regroup (hf : Summable f) (ht : t ∈ Set.Icc (0:ℝ) 1)
 end Grouping
 
 variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] (G : Gap E)
+  (G : Gap E) [G.Regular]
 
 structure Sources (ι E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] where
   vertex : ι → Word
@@ -243,7 +243,7 @@ theorem effective {m : ℕ} (hm : 0 < m)
 /-- MapID leading-gravity-matter-action. No masses, gap, inverse,
 series coefficients, analytic expansion, or infinite family of
 symmetry checks are supplied. The low modes in the kernel remain. -/
-theorem leading_gravity_matter_action (B : E →ₗ[ℝ] E) (hv : Stable B)
+theorem leading_gravity_matter_action [FiniteDimensional ℝ E] (B : E →ₗ[ℝ] E) (hv : Stable B)
     (A : Sources ι (Massive B)) {m : ℕ} (hm : 0 < m)
     (h₀ : probe D (copies m (family q r)) 0)
     (h₁ : probe D (copies m (family q r)) 1)
