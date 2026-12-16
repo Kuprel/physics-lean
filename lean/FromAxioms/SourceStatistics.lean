@@ -1,4 +1,4 @@
-import FromAxioms.CausalPulses
+import FromAxioms.OrderSpeed
 import FromAxioms.HistoryOrbits
 
 /-!
@@ -65,12 +65,7 @@ variable (spectrum g ref B rules P)
   (a20 : A20 (elapsed src dst)) (a21 : A21 (elapsed src dst) (distance src dst))
   (loc : F → Set (ObserverAction.Event X))
 
-include a20 a21 in
-theorem general_spin_statistics
-    (generatedA : generated A) (motion : HistorySpectrum.compose B)
-    (stationary : uniform rules P B)
-    (left : measured (fun p => p.1.1) spectrum g ref B rules P (1,0))
-    (right : measured (fun p => p.1.2) spectrum g ref B rules P (0,1)) :
+def exchangeLaw :=
     (∃ s : State A, approximable rules P s) ∧
     ∃ D : Port (ops 2), ∀ (s : State A) (hs : approximable rules P s),
       ∃ T : Translates s B, ∀ (n : ℕ) (Q : Scan spectrum g ref B rules P n),
@@ -84,7 +79,15 @@ theorem general_spin_statistics
             (Even n → LocalVacuum.X s B i f * LocalVacuum.X s B j g =
               LocalVacuum.X s B j g * LocalVacuum.X s B i f) ∧
             (Odd n → LocalVacuum.X s B i f * LocalVacuum.X s B j g =
-              -(LocalVacuum.X s B j g * LocalVacuum.X s B i f)) := by
+              -(LocalVacuum.X s B j g * LocalVacuum.X s B i f))
+
+include a20 a21 in
+theorem general_spin_statistics
+    (generatedA : generated A) (motion : HistorySpectrum.compose B)
+    (stationary : uniform rules P B)
+    (left : measured (fun p => p.1.1) spectrum g ref B rules P (1,0))
+    (right : measured (fun p => p.1.2) spectrum g ref B rules P (0,1)) :
+    exchangeLaw spectrum a22 g ref B rules P src dst loc := by
   obtain ⟨ha,D,hd⟩ :=
     HistoryEnergy.general_spin_statistics B rules P ℝ generatedA motion stationary
   refine ⟨ha,D,fun s hs => ?_⟩
@@ -92,6 +95,17 @@ theorem general_spin_statistics
   refine ⟨T,fun n Q adj up down active sep U access => ?_⟩
   exact law n (components (probes a22 Q) s hs) adj up down active U
     (undisturbed src dst a20 a21 loc _ U D sep access)
+
+include a20 in
+/-- With all continuous Lorentz frames, A20 gives A21 on these links. -/
+theorem from_order
+    (generatedA : generated A) (motion : HistorySpectrum.compose B)
+    (stationary : uniform rules P B)
+    (left : measured (fun p => p.1.1) spectrum g ref B rules P (1,0))
+    (right : measured (fun p => p.1.2) spectrum g ref B rules P (0,1)) :
+    exchangeLaw spectrum a22 g ref B rules P src dst loc :=
+  general_spin_statistics spectrum a22 g ref B rules P src dst a20
+    (OrderSpeed.finite_speed src dst a20) loc generatedA motion stationary left right
 
 end
 end FromAxioms.SourceStatistics
