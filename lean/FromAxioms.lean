@@ -323,6 +323,11 @@ import FromAxioms.VacuumLimit
 import FromAxioms.FieldConvergence
 import FromAxioms.ModeLimits
 import FromAxioms.SmearedLattice
+import FromAxioms.FieldPowers
+import FromAxioms.VacuumExponential
+import FromAxioms.LatticeSquareRoot
+import FromAxioms.SiteProfiles
+import FromAxioms.SiteCovariance
 import FromAxioms.OneParticle
 import FromAxioms.ParticleWaves
 import FromAxioms.DiracPackets
@@ -1134,6 +1139,7 @@ Each file follows one step of the page.
 | 8 | `DiagonalEnergy` | self-adjoint energy operator on square-summable occupation amplitudes |
 | 8 | `FockMotion`, `CompletedFock`, `LatticeEvolution` | unitary motion on completed Fock space and real-time lattice dynamics on the invariant polynomial domain |
 | 8 | `WickPairing`, `VacuumFields`, `VacuumWick`, `VacuumLimit`, `FieldConvergence`, `ModeLimits`, `SmearedLattice` | vacuum pairings and the massive periodic continuum limit on a common dense domain with strong commutator and all vacuum correlation limits |
+| 8 | `FieldPowers`, `VacuumExponential`, `LatticeSquareRoot`, `SiteProfiles`, `SiteCovariance` | positive stiffness and the ground-state covariance matrices, Wick factorization and the Gaussian characteristic function from norm-convergent vacuum exponentials |
 | 8 | `ExchangeSpace`, `ParticleWords`, `FockLayers`, `FockOccupation` | symmetric and alternating word spaces, vacuum, one-particle sector and complete normalized occupation bases |
 | 8 | `FockSlices`, `FockInsertion`, `FockAdjoint`, `FockSteps`, `FiniteParticles`, `FockBounds`, `BoseGrowth` | creation and annihilation on finite-particle states, adjoint identities, number bounds and the difference between fermions and bosons |
 | 8 | `StoneCore`, `InvariantFlow`, `WordTensor`, `WordEvolution`, `ExchangeMotion`, `WordEnergy`, `FockGenerator` | second quantization on every particle sector, the invariant core, the sum of one-particle generators and zero vacuum energy |

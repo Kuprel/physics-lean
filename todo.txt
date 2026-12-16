@@ -777,18 +777,14 @@ charged-scalar-field
      tensor spectra with the slow-roll approximation stated.
 
 free-lattice-field
-  1. Derive the vacuum covariance matrices of lattice positions and momenta
-     from the stiffness matrix. Compute the characteristic function of a
-     real linear combination and prove Wick factorization of all vacuum
-     moments.
-  2. Take the infinite-volume limit of a massive periodic scalar field on
+  1. Take the infinite-volume limit of a massive periodic scalar field on
      Schwartz test functions. Prove independence of the chosen boxes and
      identify the limiting vacuum two-point distribution and its Fourier
      support.
-  3. Treat the massless scalar limit in three spatial dimensions on test
+  2. Treat the massless scalar limit in three spatial dimensions on test
      functions. Isolate the periodic zero mode and determine which local
      observables admit a limit when the mass regulator is removed.
-  4. For positive stiffness prove that the finite occupation vectors are a
+  3. For positive stiffness prove that the finite occupation vectors are a
      core for the lattice Hamiltonian. Prove compactness of its resolvent
      and completeness of its eigenvectors, with the exact level
      multiplicities.
