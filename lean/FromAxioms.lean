@@ -235,6 +235,7 @@ import FromAxioms.MetricLightSheets
 import FromAxioms.FlatLightSheet
 import FromAxioms.Unruh
 import FromAxioms.Thermal
+import FromAxioms.ChargedHorizon
 import FromAxioms.CanonicalEnergy
 import FromAxioms.Landauer
 import FromAxioms.CorrelatedBath
@@ -1338,6 +1339,7 @@ Each file follows one step of the page.
 | The edge | `FlatLightSheet` | verify unit area and continuation to any finite cut along a straight ray in Minkowski space |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
+| The edge | `ChargedHorizon` | charged horizon roots, surface gravity and Kerr–Newman first-law variations |
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `CorrelatedBath` | finite-step and limiting heat bounds with initially correlated baths |

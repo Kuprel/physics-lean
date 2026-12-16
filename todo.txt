@@ -488,9 +488,6 @@ hawking-temperature
   - For Schwarzschild radial modes normalized to unit incident flux, the
     transmitted fraction is Γ_ℓ = 1−|R_ℓ|² with reflection amplitude R_ℓ. The
     scalar luminosity at infinity is ∑_ℓ (2ℓ+1)∫₀^∞ ℏω N_ℓ(ω) dω/(2π).
-  - In geometrized units, the static charged Reissner–Nordström solution has r± =
-    M ± √(M²−Q²). For M ≥ |Q|, M > 0, the outer horizon has κ = (r₊−r₋)/(2r₊²) and
-    potential Q/r₊ relative to infinity. The two roots coincide at extremality.
   - In geometrized units Kerr is vacuum in regular horizon coordinates. For a =
     J/M and |a| ≤ M the outer horizon and stationary limit lie at r₊ = M +
     √(M²−a²) and r = M + √(M²−a²cos²θ). With D = r₊²+a², the horizon generator is
