@@ -877,32 +877,28 @@ free-spin-statistics
   and antiparticle masses and reversal of an additive internal charge.
 
 quantum-electrodynamics
-  1. At the first radiative order combine virtual corrections and unresolved
-     real soft photons in a specified massive scattering process. Prove
-     cancellation of the infrared regulator and retain the detector energy
-     resolution.
-  2. Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
+  1. Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
      the charge-stripped vertex and the inverse electron propagator. Prove
      it order by order in a gauge-preserving regularization of QED. Verify
      it at one loop and deduce Z₁ = Z₂ in a compatible renormalization
      scheme.
-  3. Renormalize the one-loop electron self-energy and vacuum polarization
+  2. Renormalize the one-loop electron self-energy and vacuum polarization
      with an explicit regulator. Prove transversality of the latter and
      derive the mass, field and charge counterterms in a fixed scheme.
-  4. Normalize relativistic states and derive invariant flux, phase space
+  3. Normalize relativistic states and derive invariant flux, phase space
      and the differential cross section from scattering probabilities for
      narrow incoming packets. Include the symmetry factor for identical
      final particles.
-  5. Derive the Uehling correction to the static potential from a subtracted
+  4. Derive the Uehling correction to the static potential from a subtracted
      dispersion relation. Control the large-distance decay for positive
      electron mass.
-  6. Compute the unpolarized Compton differential cross section from both
+  5. Compute the unpolarized Compton differential cross section from both
      tree diagrams. Prove the Klein–Nishina formula and its low-energy
      Thomson limit.
-  7. Derive the on-shell electromagnetic form factors of a spin-half
+  6. Derive the on-shell electromagnetic form factors of a spin-half
      particle. Relate F₁(0) to its charge and F₂(0) to its anomalous
      magnetic moment by taking the weak magnetic field limit.
-  8. Compute the tree cross sections for electron–positron annihilation to a
+  7. Compute the tree cross sections for electron–positron annihilation to a
      muon pair and for electron–electron scattering. Check the mass
      threshold and the interference sign from exchange of identical final
      particles.
