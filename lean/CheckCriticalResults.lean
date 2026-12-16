@@ -25,6 +25,7 @@ import FromAxioms.NullEntropy
 import FromAxioms.IntervalReplica
 import FromAxioms.ContinuumCuts
 import FromAxioms.GroundFilter
+import FromAxioms.SpinClustering
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -151,3 +152,12 @@ import FromAxioms.GroundFilter
 #print axioms FromAxioms.SchmidtArea.ent_bound
 #print axioms FromAxioms.SchmidtArea.image
 #print axioms FromAxioms.SchmidtArea.area
+#print axioms FromAxioms.LocalCommutator.Network.propagation
+#print axioms FromAxioms.LocalCommutator.Network.cone
+#print axioms FromAxioms.GaussianGap.derivative
+#print axioms FromAxioms.GaussianGap.tail
+#print axioms FromAxioms.GaussianGap.cluster
+#print axioms FromAxioms.SpinSpectral.evolution
+#print axioms FromAxioms.SpinSpectral.variation
+#print axioms FromAxioms.SpinSpectral.signal_odd
+#print axioms FromAxioms.SpinSpectral.clustering

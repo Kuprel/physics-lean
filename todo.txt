@@ -27,11 +27,12 @@ ads-interval-entropy
     from its field theory, including the Ward identities, endpoint covariance
     and cutoff normalization. The twist weights, two-point law and continuation
     from integer moments of a probability measure are checked from those inputs.
-  - For a one-dimensional finite-range chain of bounded local dimension with a
-    unique ground state and uniform gap, derive exponential clustering. Prove
-    the interval entropy bound by constructing suitable low-rank ground-state
-    filters or an equivalent approximation. The entropy bound for a fixed
-    filter with rank growth D and norm contraction δ < 1/√D is checked.
+  - For a finite-range spin chain with uniformly bounded interactions and
+    local dimension, a unique ground state and a uniform gap, prove the
+    interval entropy bound by constructing low-rank ground-state filters
+    or equivalent approximations. Exponential clustering is checked on
+    bounded-degree interaction graphs in the energy basis. The entropy
+    bound is checked for filters of rank growth D and contraction δ < 1/√D.
 
 ASSUMPTIONS
 ===========
