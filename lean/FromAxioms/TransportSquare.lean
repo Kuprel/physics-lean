@@ -56,10 +56,19 @@ open scoped ContDiff
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-variable {Γ : V → V →L[ℝ] V →L[ℝ] V} {g : V → V →L[ℝ] V →L[ℝ] ℝ}
+variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {Γ : V → V →L[ℝ] A}
 abbrev Endomorphism (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] := V →L[ℝ] V
 
-def side (Γ : V → V →L[ℝ] V →L[ℝ] V) (X Y : V) (z : Plane) :=
+/-- With a general coefficient algebra this also covers gauge fibres
+of a different dimension from the base and uniform families of loops. -/
+def strength (Γ : V → V →L[ℝ] A) (X Y : V) : A :=
+  fderiv ℝ Γ 0 X Y - fderiv ℝ Γ 0 Y X + (Γ 0 X * Γ 0 Y - Γ 0 Y * Γ 0 X)
+
+theorem tangent_strength (Γ : V → V →L[ℝ] Endomorphism V) (X Y : V) :
+    strength Γ X Y = curvature Γ X Y := rfl
+
+def side (Γ : V → V →L[ℝ] A) (X Y : V) (z : Plane) :=
   Γ (z.1 • X + z.2 • Y) Y
 
 theorem side_smooth (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
@@ -79,10 +88,10 @@ theorem side_deriv (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) (z : Plane) :
   filter_upwards with t
   simp [side,smul_add,smul_smul]
 
-def term (Γ : V → V →L[ℝ] V →L[ℝ] V) (X Y : V) :=
+def term (Γ : V → V →L[ℝ] A) (X Y : V) :=
   (1/2:ℝ) • (Γ 0 Y * Γ 0 Y - fderiv ℝ Γ 0 Y Y) - fderiv ℝ Γ 0 X Y
 
-theorem side_expansion (h : ContDiffAt ℝ 2 Γ 0) {X Y : V} {F : Plane → Endomorphism V}
+theorem side_expansion (h : ContDiffAt ℝ 2 Γ 0) {X Y : V} {F : Plane → A}
     (hf : Solves (side Γ X Y) F) :
     Expansion (fun t => F (t,t)) (-(Γ 0 Y)) (term Γ X Y) := by
   have he := hf.endpoint (side_smooth h X Y)
@@ -92,11 +101,11 @@ theorem side_expansion (h : ContDiffAt ℝ 2 Γ 0) {X Y : V} {F : Plane → Endo
 
 
 /-- A positive traversal is X, then Y, then -X, then -Y. -/
-structure Square (Γ : V → V →L[ℝ] V →L[ℝ] V) (X Y : V) where
-  a : Plane → Endomorphism V
-  b : Plane → Endomorphism V
-  c : Plane → Endomorphism V
-  d : Plane → Endomorphism V
+structure Square (Γ : V → V →L[ℝ] A) (X Y : V) where
+  a : Plane → A
+  b : Plane → A
+  c : Plane → A
+  d : Plane → A
   ha : Solves (side Γ 0 X) a
   hb : Solves (side Γ X Y) b
   hc : Solves (side Γ (X+Y) (-X)) c
@@ -107,7 +116,7 @@ variable {X Y : V}
 def Square.loop (s : Square Γ X Y) (ε : ℝ) :=
   (s.d (ε,ε) * s.c (ε,ε)) * (s.b (ε,ε) * s.a (ε,ε))
 
-theorem square_exists [CompleteSpace V] (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
+theorem square_exists [CompleteSpace A] (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
     Nonempty (Square Γ X Y) := by
   have he (x y : V) := exists_solution ((side_smooth h x y).of_le (by decide : (1:ℕ∞ω) ≤ 2))
   obtain ⟨a,ha⟩ := he 0 X
@@ -117,10 +126,10 @@ theorem square_exists [CompleteSpace V] (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
   exact ⟨⟨a,b,c,d,ha,hb,hc,hd⟩⟩
 
 theorem Square.coefficients (s : Square Γ X Y) (h : ContDiffAt ℝ 2 Γ 0) :
-    Expansion s.loop 0 (-curvature Γ X Y) := by
+    Expansion s.loop 0 (-strength Γ X Y) := by
   have he := ((side_expansion h s.hd).mul (side_expansion h s.hc)).mul
     ((side_expansion h s.hb).mul (side_expansion h s.ha))
-  have heq : curvature Γ X Y = fderiv ℝ Γ 0 X Y - fderiv ℝ Γ 0 Y X +
+  have heq : strength Γ X Y = fderiv ℝ Γ 0 X Y - fderiv ℝ Γ 0 Y X +
       (Γ 0 X * Γ 0 Y - Γ 0 Y * Γ 0 X) := rfl
   rw [heq]
   convert he using 1
@@ -134,12 +143,12 @@ theorem Square.coefficients (s : Square Γ X Y) (h : ContDiffAt ℝ 2 Γ 0) :
 /-- On every sufficiently small coordinate square, the holonomy
 is I - ε² R(X,Y) with a cubic remainder in operator norm. -/
 theorem holonomy (s : Square Γ X Y) (h : ContDiffAt ℝ 2 Γ 0) :
-    (fun ε : ℝ => s.loop ε - (1 - ε^2 • curvature Γ X Y)) =O[𝓝 0] (fun ε => ‖ε‖^3) := by
+    (fun ε : ℝ => s.loop ε - (1 - ε^2 • strength Γ X Y)) =O[𝓝 0] (fun ε => ‖ε‖^3) := by
   simpa only [Expansion,smul_zero,add_zero,smul_neg,← sub_eq_add_neg] using s.coefficients h
 
-theorem parallel_transport_square [CompleteSpace V] (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
+theorem parallel_transport_square [CompleteSpace A] (h : ContDiffAt ℝ 2 Γ 0) (X Y : V) :
     ∃ s : Square Γ X Y,
-      (fun ε : ℝ => s.loop ε - (1 - ε^2 • curvature Γ X Y)) =O[𝓝 0] (fun ε => ‖ε‖^3) := by
+      (fun ε : ℝ => s.loop ε - (1 - ε^2 • strength Γ X Y)) =O[𝓝 0] (fun ε => ‖ε‖^3) := by
   obtain ⟨s⟩ := square_exists h X Y
   exact ⟨s,holonomy s h⟩
 

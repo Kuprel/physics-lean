@@ -723,6 +723,7 @@ ORDER = [
     ('ChiralAlgebra', '10 · ChiralAlgebra', 'FromAxioms/ChiralAlgebra.lean'),
     ('RegulatedWard', '10 · RegulatedWard', 'FromAxioms/RegulatedWard.lean'),
     ('GaugeCurvature', '11 · GaugeCurvature', 'FromAxioms/GaugeCurvature.lean'),
+    ('WilsonPlaquette', '11 · WilsonPlaquette', 'FromAxioms/WilsonPlaquette.lean'),
     ('MetricGaugeTerm', '11 · MetricGaugeTerm', 'FromAxioms/MetricGaugeTerm.lean'),
     ('GravityDensity', '11 · GravityDensity', 'FromAxioms/GravityDensity.lean'),
     ('SmearedSpin', '8 · SmearedSpin', 'FromAxioms/SmearedSpin.lean'),

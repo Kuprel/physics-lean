@@ -761,10 +761,8 @@ horizon-temperature
      exponents and classify the particle and event horizons.
 
 charge-lie-algebra
-  1. Derive the Euclidean Wilson plaquette action and its classical
-     continuum expansion for smooth gauge fields. Prove the leading
-     strong-coupling area law for a rectangular Wilson loop at fixed lattice
-     spacing with a controlled remainder.
+  1. Prove the leading strong-coupling area law for a rectangular Wilson
+     loop at fixed lattice spacing with a controlled remainder.
   2. For a compact gauge group derive the curvature, its Bianchi identity
      and the Yang–Mills equation from the invariant kinetic action. Prove
      covariant conservation of the source and of the combined matter and
