@@ -556,6 +556,7 @@ ORDER = [
     ('SmearFourth', '9 · SmearFourth', 'FromAxioms/SmearFourth.lean'),
     ('PolynomialComparison', '9 · PolynomialComparison', 'FromAxioms/PolynomialComparison.lean'),
     ('BulkCorrelations', '9 · BulkCorrelations', 'FromAxioms/BulkCorrelations.lean'),
+    ('MixedTree', '9 · MixedTree', 'FromAxioms/MixedTree.lean'),
     ('BulkState', '9 · BulkState', 'FromAxioms/BulkState.lean'),
     ('BulkDistribution', '9 · BulkDistribution', 'FromAxioms/BulkDistribution.lean'),
     ('BulkTransport', '9 · BulkTransport', 'FromAxioms/BulkTransport.lean'),

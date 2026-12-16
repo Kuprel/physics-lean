@@ -784,6 +784,7 @@ import FromAxioms.UniformFourth
 import FromAxioms.SmearFourth
 import FromAxioms.PolynomialComparison
 import FromAxioms.BulkCorrelations
+import FromAxioms.MixedTree
 import FromAxioms.BulkState
 import FromAxioms.BulkDistribution
 import FromAxioms.BulkTransport
@@ -1489,6 +1490,7 @@ Each file follows one step of the page.
 | 9 | `SmearFourth` | A common negative fourth-cumulant margin for a fixed smooth source on fully interacting growing tori |
 | 9 | `PolynomialComparison` | Griffiths bounds and the field equation with arbitrary positive polynomial insertions |
 | 9 | `BulkCorrelations` | Gaussian moment domination and uniform exponential clustering for arbitrary powers of two nonnegative bulk smearings |
+| 9 | `MixedTree` | A quantitative lower bound for the mixed quartic tree from the covariance of two nonnegative smearings |
 | 9 | `BulkState` | A reflection-positive bulk moment limit with exponential clustering and a strict smooth fourth cumulant |
 | 9 | `BulkDistribution` | The signed Schwartz field on the plane, joint continuity of all Euclidean moments and a smooth non-Gaussian test |
 | 9 | `BulkTransport` | Translation invariance of all continuum scalar Schwinger moments under arbitrary real displacements |
