@@ -66,11 +66,6 @@ conditional-area-bound
 ASSUMPTIONS
 ===========
 
-given-two-derivative-electromagnetism
-  Justify the two-derivative electromagnetic operator in a specified
-  low-energy model. Bound the coefficients and remainder and state the
-  energy interval where the bound applies.
-
 given-entropy-flux-bounds
   Derive the divergence of the entropy current in a relativistic dilute gas
   from its collision operator and prove the H theorem. Identify the

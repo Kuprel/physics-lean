@@ -556,6 +556,12 @@ import FromAxioms.QuarkConvention
 import FromAxioms.QuarkPhase
 import FromAxioms.BrokenFamily
 import FromAxioms.MassiveResponse
+import FromAxioms.PhotonAction
+import FromAxioms.PhotonElimination
+import FromAxioms.PhotonExpansion
+import FromAxioms.PhotonBounds
+import FromAxioms.PhotonOperators
+import FromAxioms.PhotonCalibration
 import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
 import FromAxioms.GravityGap
@@ -857,6 +863,8 @@ Each file follows one step of the page.
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |
+| 9, 11 | `PhotonAction`, `PhotonElimination`, `PhotonExpansion` | gauge invariance and variation of the photon–Proca action, elimination of the massive field and the exact derivative series |
+| 9, 11 | `PhotonBounds`, `PhotonOperators`, `PhotonCalibration` | coefficient and truncation bounds below the mass threshold, the Maxwell limit and calibration of first-order field-strength laws |
 | 11 | `GappedResponse`, `GravityGap` | derive the expansion scale, all higher coefficients and the truncation error from a gravity action with finitely many massive scalar fields |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
