@@ -146,6 +146,7 @@ ORDER = [
     ('StoneCayley', '4 · StoneCayley', 'FromAxioms/StoneCayley.lean'),
     ('EuclideanDecay', '4 · EuclideanDecay', 'FromAxioms/EuclideanDecay.lean'),
     ('EuclideanGap', '4 · EuclideanGap', 'FromAxioms/EuclideanGap.lean'),
+    ('HeatGenerator', '4 · HeatGenerator', 'FromAxioms/HeatGenerator.lean'),
     ('StoneMultiplier', '4 · StoneMultiplier', 'FromAxioms/StoneMultiplier.lean'),
     ('StoneSpectral', '4 · StoneSpectral', 'FromAxioms/StoneSpectral.lean'),
     ('StoneConverse', '4 · StoneConverse', 'FromAxioms/StoneConverse.lean'),
