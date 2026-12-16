@@ -266,6 +266,8 @@ import FromAxioms.PhotonFluid
 import FromAxioms.AdiabaticMode
 import FromAxioms.SlowRollSpectra
 import FromAxioms.ChargedHorizon
+import FromAxioms.RadialFlux
+import FromAxioms.ScalarLuminosity
 import FromAxioms.CanonicalEnergy
 import FromAxioms.Passivity
 import FromAxioms.SpinFreeEnergy
@@ -1416,6 +1418,7 @@ Each file follows one step of the page.
 | The edge | `PhotonFluid` | FLRW photon and blackbody redshift, acoustic speed and comoving sound horizon |
 | The edge | `AdiabaticMode`, `SlowRollSpectra` | Adiabatic vacuum modes, leading frozen scalar and tensor spectra and the finite-time correction |
 | The edge | `ChargedHorizon` | charged horizon roots, surface gravity and Kerr–Newman first-law variations |
+| The edge | `RadialFlux`, `ScalarLuminosity` | Schwarzschild flux conservation and the scalar luminosity of outgoing Fourier packets |
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |
 | The edge | `Passivity` | commutation and the ordering of populations forced by passivity |
 | The edge | `SpinFreeEnergy` | a common free energy density for open and periodic boxes with bounded face couplings |

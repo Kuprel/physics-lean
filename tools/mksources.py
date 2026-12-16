@@ -550,6 +550,8 @@ ORDER = [
     ('AdiabaticMode', 'Edge · AdiabaticMode', 'FromAxioms/AdiabaticMode.lean'),
     ('SlowRollSpectra', 'Edge · SlowRollSpectra', 'FromAxioms/SlowRollSpectra.lean'),
     ('ChargedHorizon', 'Edge · ChargedHorizon', 'FromAxioms/ChargedHorizon.lean'),
+    ('RadialFlux', 'Edge · RadialFlux', 'FromAxioms/RadialFlux.lean'),
+    ('ScalarLuminosity', 'Edge · ScalarLuminosity', 'FromAxioms/ScalarLuminosity.lean'),
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Passivity', 'Edge · Passivity', 'FromAxioms/Passivity.lean'),
     ('SpinFreeEnergy', 'Edge · SpinFreeEnergy', 'FromAxioms/SpinFreeEnergy.lean'),
