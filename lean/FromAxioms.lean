@@ -311,6 +311,10 @@ import FromAxioms.FreeDirac
 import FromAxioms.DiracBranches
 import FromAxioms.DiracL2
 import FromAxioms.DiracEvolution
+import FromAxioms.DiracCurrent
+import FromAxioms.DiracSweep
+import FromAxioms.SpacelikeCap
+import FromAxioms.DiracCauchy
 import FromAxioms.Schrodinger3
 import FromAxioms.ForceVariance
 import FromAxioms.PacketOperators
@@ -1119,6 +1123,7 @@ Each file follows one step of the page.
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `GraphCore`, `SpinorDifferential`, `SpinorCutoff`, `SpinorGraph`, `SpinorAdjoint`, `FreeDirac` | essential self-adjointness of the free Dirac Hamiltonian on smooth compactly supported spinors and the maximal Fourier domain |
 | 8 | `DiracBranches`, `DiracL2`, `DiracEvolution` | free Dirac energy projections, separate norm conservation and strongly continuous unitary evolution with its full domain derivative |
+| 8 | `DiracCurrent`, `DiracSweep`, `SpacelikeCap`, `DiracCauchy` | conserved causal current, spacelike graph flux, domain of dependence and finite propagation of classical Dirac solutions |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
 | 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
