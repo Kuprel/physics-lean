@@ -35,6 +35,7 @@ import FromAxioms.CauchyDiamonds
 import FromAxioms.FrontGenerators
 import FromAxioms.NormalCoordinates
 import FromAxioms.PenroseVariation
+import FromAxioms.AnnulusDuality
 
 /-!
 # Critical Path proof audit
@@ -90,6 +91,12 @@ be inspected independently of the other theorem groups.
   surface measure, local volume fractions zero, one half or one almost
   everywhere, and admissible homology regions closed under regrouping.
   The sampling formula for area follows from those density conditions.
+* Annulus.Spectrum.replica identifies the limit of the trace powers
+  with the von Neumann entropy of the open-channel spectrum.
+  Channels.scaling uses open/closed annulus duality, the cylinder
+  stress transformation and convergent spectral sums. The excitation
+  correction and its width-weighted derivative vanish, leaving the
+  log of the vacuum boundary overlap.
 * The interval result uses integer replica input, the Ward identity and
   endpoint covariance. It includes the continuation, the thermal and
   vacuum limits and the regulated geodesic comparison. IntegerData
@@ -298,3 +305,12 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.NullVariation.Variation.shortcut
 #print axioms FromAxioms.NullVariation.deadline
 #print axioms FromAxioms.NullVariation.Atlas.penrose
+#print axioms FromAxioms.Annulus.Series.diff
+#print axioms FromAxioms.Annulus.Series.decay_rate
+#print axioms FromAxioms.Annulus.Spectrum.normalized
+#print axioms FromAxioms.Annulus.Spectrum.trace_powers
+#print axioms FromAxioms.Annulus.Spectrum.replica
+#print axioms FromAxioms.Annulus.Channels.anomaly
+#print axioms FromAxioms.Annulus.Channels.powers
+#print axioms FromAxioms.Annulus.Channels.entropy
+#print axioms FromAxioms.Annulus.Channels.scaling
