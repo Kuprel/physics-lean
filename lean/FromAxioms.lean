@@ -489,6 +489,12 @@ import FromAxioms.CyclicMatch
 import FromAxioms.LightExhaustion
 import FromAxioms.AllParticles
 import FromAxioms.ClassifiedFrames
+import FromAxioms.GalileanKinematics
+import FromAxioms.GalileanSpin
+import FromAxioms.GalileanPackets
+import FromAxioms.GalileanLimit
+import FromAxioms.GalileanRotations
+import FromAxioms.MassCentralCharge
 import FromAxioms.Schwarzschild
 import FromAxioms.KruskalRadius
 import FromAxioms.KruskalChart
@@ -822,6 +828,7 @@ Each file follows one step of the page.
 | 7 | `LightPlane`, `ComplexSchur`, `RadialAverage`, `ShearContinuity`, `PlaneCharacter` | a continuous plane character obtained from the shifts of any irreducible action at a light ray |
 | 7 | `CircleWeight`, `ShearRadius`, `LightModes`, `CyclicMatch`, `LightExhaustion`, `AllParticles` | complete Wigner classification with one unique massive spin, finite helicity or continuous spin label |
 | 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
+| 7 | `GalileanKinematics`, `GalileanSpin`, `GalileanPackets`, `GalileanLimit`, `GalileanRotations`, `MassCentralCharge` | strong Galilean contraction of massive packets and the mass central charge |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 8 | `ExchangePhases`, `ParticleConfigurations`, `PolygonalLoops`, `SpatialExchange` | exchange phases of permutations and Artin braids, the configuration covering and the fundamental group in three dimensions |
 | 8 | `GeometricBraids` | the planar configuration group as geometric braids with the strand stacking law |
