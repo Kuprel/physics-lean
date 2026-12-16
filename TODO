@@ -1,11 +1,6 @@
 CRITICAL PATH
 =============
 
-given-entropy-flux-bounds
-  Derive the light-sheet gradient bound for a differentiable entropy flux
-  from a specified matter model and explicit assumptions on its gradients.
-  Exhibit a positive flux at the initial cut and verify the expansion bound.
-
 given-light-sheet-record-crossing
   Prove the spacelike projection of the covariant entropy bound for a
   complete light sheet when the region lies in its causal past and the

@@ -170,6 +170,10 @@ import FromAxioms.ElectronShells
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
+import FromAxioms.RadiationFluid
+import FromAxioms.ContractingCut
+import FromAxioms.RadiationSheet
+import FromAxioms.RadiationExample
 import FromAxioms.Bekenstein
 import FromAxioms.NullSlabFlux
 import FromAxioms.NullStress
@@ -759,10 +763,11 @@ Each file follows one step of the page.
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
 | The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
-| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity and entropy hypotheses on specified geodesics |
+| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity on specified geodesics, including radiation on contracting cuts |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
