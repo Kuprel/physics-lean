@@ -60,6 +60,7 @@
     'given-pure-state-reachability': 'pure-state-reachability',
     'given-weighted-laboratories': 'weighted-laboratories',
     'given-exact-bit-tests': 'exact-bit-tests',
+    'given-test-limit-closure': 'test-limit-closure',
     'joint-records': 'jointly-accessible-records',
     'given-finite-state-geometry': 'finite-state-geometry',
     'given-crossing': 'light-sheet-record-crossing',

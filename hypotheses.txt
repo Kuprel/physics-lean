@@ -45,9 +45,11 @@ H001–H006   A11 gives H002 on pure states. A11, convexity and preservation of 
 H007–H019   The bit chart uses the measured total. Products of unit weight are derived
             from a complete readout matched on a finite basis of actual preparations.
             The proof derives the register probabilities and assumes A14 routing.
-H020–H029   A12 supplies discrimination directly. The main proof derives exact tests,
-            mixtures and compact readings at every positive size under the strengthened
-            finite clauses. H025 remains open for general devices.
+H020–H029   FiniteData.test_limit_closure derives H020–H022 for the original
+            operations at every positive finite size from A1–A18. Convergence
+            on one preparation basis gives a unique test. FiniteData.exact_bit_tests
+            realizes the affine rules in every measured bit chart. H025 remains
+            open for general devices.
 H030–H032   MeasuredCircuits.run derives unique actions and subsequent tests for finite
             unitary circuits after reconstruction. It cannot supply its own control inputs.
 H033–H044   Local actions follow from idle extension on both sides and the physical control
@@ -216,6 +218,8 @@ Closure of available bit tests
 In LaboratoryCalibration.closed_tests, compactness of the readings and spanning of the states
 suffice for closure. BitTestLimits.missing_half shows why A12 alone does not give H021.
 The argument for bit geometry in BinaryDiscrimination.sure_yes no longer uses H021.
+After reconstruction, FiniteTests.Limits.closed and FiniteTests.Limits.uniform give
+both forms of closure. The current MapID is test-limit-closure in FiniteTests.lean.
 
 H021  FromAxioms.BitTestLimits.ClosedTests R
       {W : Type u_8}  [AddCommGroup W]  [_root_.Module ℝ W]

@@ -73,6 +73,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | --- | --- |
 | `given-weighted-laboratories` | [`weighted-laboratories`](https://kuprel.github.io/physics-lean/#weighted-laboratories) |
 | `given-exact-bit-tests` | [`exact-bit-tests`](https://kuprel.github.io/physics-lean/#exact-bit-tests) |
+| `given-test-limit-closure` | [`test-limit-closure`](https://kuprel.github.io/physics-lean/#test-limit-closure) |
 | `given-finite-state-geometry` | [`finite-state-geometry`](https://kuprel.github.io/physics-lean/#finite-state-geometry) |
 | `given-pure-state-reachability` | [`pure-state-reachability`](https://kuprel.github.io/physics-lean/#pure-state-reachability) |
 | `given-crossing` | [`light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#light-sheet-record-crossing) |

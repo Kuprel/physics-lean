@@ -74,7 +74,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['QuantumField:sourced_hamiltonian', 'QuantumField:sourced_hamiltonian_eq_modes', 'QuantumField:sourced_site_levels', 'QuantumField:sourced_fock_levels', 'QuantumField:sourceEnergy_nonpos', 'QuantumField:two_source_energy', 'QuantumField:like_sources_attract', 'QuantumField:ringK_mul_ringG', 'QuantumField:ringG_pos', 'QuantumField:ringG_falls', 'QuantumField:ring_like_sources_attract'],
       d: ['free-lattice-field'] },
 
-    { id: 'dirac-mass-shell', k: 'pr', c: 3.5, r: 16, l: 'Dirac spinors|and the mass shell', n: 'Dirac spinors', t: 'Dirac spinors and the mass shell', s: 'Step 8',
+    { id: 'dirac-mass-shell', k: 'pr', c: 2.7, r: 16, l: 'Dirac spinors|and the mass shell', n: 'Dirac spinors', t: 'Dirac spinors and the mass shell', s: 'Step 8',
       src: ["dirac1928", "weinberg1995#Chapter 5", "peskin1995#Section 3.2"],
       x: R`For a symbol linear in momentum, squaring to the relativistic quadratic form is equivalent to the Clifford rule. Lean checks that Dirac's four matrices obey it. Complex matrix representations have dimension divisible by four. Lean checks the two two-dimensional eigenspaces on the massive shell and spin one half. A momentum of positive energy carries a solution of Dirac's equation exactly when a change of frame carries the particle at rest to it, so Dirac's momenta form one of the families of the box on particles. It also checks the change of sign under a full turn, and that the half angle behind it is forced, not chosen: only multiples of the identity commute with all four of Dirac's matrices, so a family of spin matrices of determinant one that starts at the identity, changes continuously and follows a rotation must turn by half the angle. At a full turn it is \(-1\), while every vector is back where it started.`,
       eq: R`\gamma^{\mu}\gamma^{\nu}+\gamma^{\nu}\gamma^{\mu}=2\,\eta^{\mu\nu}`,
@@ -590,7 +590,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 /* Latest proofs listed in the map guide. */
 window.MAP_RECENT = [
   { id: "weighted-laboratories", name: "weighted_laboratories", say: "The probability tables give weighted states, joint probabilities and conditioning in both laboratory orders." },
-  { id: "exact-bit-tests", name: "exact_bit_tests", say: "Calibration and closure turn A12 approximations into exact affine measurements." },
+  { id: "exact-bit-tests", name: "exact_bit_tests", say: "The measured bit chart realizes every affine probability rule using an available laboratory test." },
   { id: "lepton-scattering", name: "FromAxioms.LeptonScattering.muon_pair", say: "The tree-level muon-pair cross section includes its mass threshold." },
   { id: "electromagnetic-form-factors", name: "FromAxioms.FormFactor.anomaly", say: "Breit-frame measurements identify the anomalous magnetic moment." },
   { id: "klein-nishina", name: "FromAxioms.Compton.klein_nishina", say: "Both Compton orderings give the Klein-Nishina formula and its Thomson limit." },

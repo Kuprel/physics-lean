@@ -143,22 +143,38 @@ test('derived bit inputs keep their old bookmarks and distinguish theorem calls 
   assert.ok(!model.info['pure-state-reachability'].ancestors.has('given-single-sector'));
 });
 
-test('recorded tables and exact bit tests have proofs and retain the remaining model conditions', () => {
+test('measured test closure follows reconstruction and only the separate chart needs calibration', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const all = new Set(graph.axioms.slice(0, 18).map(n => n.id));
+  const closure = 'test-limit-closure', measured = 'exact-bit-tests', external = 'exact-laboratory-tests';
   const expected = [
-    ['weighted-laboratories', 'weighted_laboratories', ['a1', 'a4', 'a5', 'a6']],
-    ['exact-bit-tests', 'exact_bit_tests', ['a12']]
+    ['weighted-laboratories', 'OrderedLaboratories:weighted_laboratories'],
+    [closure, 'FiniteTests:FromAxioms.FiniteData.test_limit_closure'],
+    [measured, 'FiniteTests:FromAxioms.FiniteData.exact_bit_tests']
   ];
-  for (const [id, name, inputs] of expected) {
+  for (const [id, proof] of expected) {
     assert.equal(canonical('given-' + id), id);
     assert.equal(byId[id].k, 'pr');
-    assert.equal(byId[id].mainProof, 'OrderedLaboratories:' + name);
-    assert.deepEqual(new Set(status.leanAxioms[id].map(a => a.split('-')[0])), new Set(inputs));
+    assert.equal(byId[id].mainProof, proof);
     assert.ok(!status.assumptionIds.includes('given-' + id));
+    assert.ok(graph.info[id].strict, id);
+    assert.ok(graph.ledger().rows.find(row => row.n.id === id).done, id);
   }
-  assert.ok(graph.info['weighted-laboratories'].strict);
-  assert.ok(!graph.info['exact-bit-tests'].strict);
-  assert.ok(graph.info['exact-bit-tests'].ancestors.has('given-test-limit-closure'));
+  assert.deepEqual(new Set(status.leanAxioms['weighted-laboratories'].map(a => a.split('-')[0])),
+    new Set(['a1', 'a4', 'a5', 'a6']));
+  for (const id of [closure, measured]) {
+    assert.deepEqual(new Set(status.leanAxioms[id]), all);
+    assert.ok(!graph.info[id].ancestors.has('given-weight-calibration'));
+  }
+  assert.equal(links['finite-quantum-reconstruction>' + closure].path.at(-1),
+    byId['finite-quantum-reconstruction'].mainProof);
+  for (const id of [measured, external]) {
+    const link = links[closure + '>' + id];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path.at(-1), byId[closure].mainProof);
+  }
+  assert.equal(graph.info[external].strict, false);
+  assert.equal(links['given-weight-calibration>' + external].kind, 'premise');
   const finite = graph.info['finite-quantum-reconstruction'];
   assert.ok(finite.strict);
   for (const id of ['register-calibration', 'pair-control-extension', 'pair-paths', 'proper-level-faces',
@@ -167,7 +183,7 @@ test('recorded tables and exact bit tests have proofs and retain the remaining m
     assert.ok(finite.ancestors.has(id), id);
     assert.ok(!status.assumptionIds.includes('given-' + id), id);
   }
-  for (const id of ['given-control-lifting', 'given-weight-calibration', 'given-test-limit-closure'])
+  for (const id of ['given-control-lifting', 'given-weight-calibration', 'test-limit-closure', 'exact-bit-tests'])
     assert.ok(!finite.ancestors.has(id), id);
   assert.ok(graph.info['exact-laboratory-tests'].ancestors.has('given-weight-calibration'));
   assert.ok(graph.info['paths-to-device-names'].ancestors.has('given-control-lifting'));

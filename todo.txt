@@ -208,10 +208,6 @@ given-entropy-flux-bounds
   density s is differentiable, s(0) ≤ −θ(0)/(4Gℏ) and ds/dλ ≤ 2πT(k,k)/ℏ, where θ
   is the expansion and c = k_B = 1.
 
-given-test-limit-closure
-  In the alternative closure argument, a uniform limit of available bit tests
-  is available whenever it defines a valid affine probability rule.
-
 given-capture-heat-bound
   For a caustic-free quasistationary perturbation of a nonextremal Killing
   horizon, the first-order Killing energy flux is κΔA/(8πG). The integrated

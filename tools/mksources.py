@@ -69,6 +69,7 @@ ORDER = [
     ('BitBall', '2 · BitBall', 'FromAxioms/BitBall.lean'),
     ('FiniteQubit', '3–5 · FiniteQubit', 'FromAxioms/FiniteQubit.lean'),
     ('MeasuredCircuits', 'Sources · MeasuredCircuits', 'FromAxioms/MeasuredCircuits.lean'),
+    ('FiniteTests', '5 · FiniteTests', 'FromAxioms/FiniteTests.lean'),
     ('IdentityControls', 'Sources · IdentityControls', 'FromAxioms/IdentityControls.lean'),
     ('ReconstructionObstruction', 'Sources · ReconstructionObstruction', 'FromAxioms/ReconstructionObstruction.lean'),
     ('MatrixControlPaths', 'Sources · MatrixControlPaths', 'FromAxioms/MatrixControlPaths.lean'),

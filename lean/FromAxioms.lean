@@ -79,6 +79,7 @@ import FromAxioms.MeasuredBall
 import FromAxioms.BitBall
 import FromAxioms.FiniteQubit
 import FromAxioms.MeasuredCircuits
+import FromAxioms.FiniteTests
 import FromAxioms.IdentityControls
 import FromAxioms.ReconstructionObstruction
 import FromAxioms.MatrixControlPaths
@@ -1295,6 +1296,7 @@ Each file follows one step of the page.
 | 1–5 | `LaboratoryPairs`, `JointOutcomes` | Ordered joint preparations, conditioning, tomography and complete readouts |
 | 1–5 | `PairOperators`, `PairOmissions` | Observable pair paths and nested faces for the controlled changes |
 | 1–5 | `MeasuredCircuits` | Finite unitary circuits and their subsequent tests on the same laboratory |
+| 5 | `FiniteTests` | Limits of physical tests on a finite preparation basis and exact affine readout in the measured bit chart |
 | 1–5 | `IdentityControls`, `ReconstructionObstruction` | A11 excludes the identity-only family allowed by the former sectorwise rule |
 | 1–5 | `MatrixControlPaths` | A10 and A11 for the full unitary control image on density matrices |
 | 1–5 | `UnsharpLaboratory`, `UnsharpReadout`, `UnsharpObstruction` | A noisy matrix laboratory meets the former approximation rule and violates the new discrimination clause of A12 |

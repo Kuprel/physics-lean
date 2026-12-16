@@ -89,8 +89,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   arbitrarily small error. This excludes the
   [noisy laboratory](FromAxioms/UnsharpObstruction.lean#L143). The
   [ordinary matrix bit](FromAxioms/MatrixControlPaths.lean#L71) satisfies
-  A10–A12 together. [Full test closure](FromAxioms/BitTestLimits.lean#L193)
-  still requires more than A12 alone. See the
+  A10–A12 together. [A12 alone](FromAxioms/BitTestLimits.lean#L193)
+  permits a missing test.
+* [Test closure](FromAxioms/FiniteTests.lean#L129) follows from A1–A18.
+  At each positive finite size, convergence on a basis of actual preparations
+  gives a unique limiting test. [Every measured bit chart](FromAxioms/FiniteTests.lean#L151)
+  realizes the exact affine rules. A separately supplied chart still needs
+  [agreement on the weight](FromAxioms/FiniteTests.lean#L142). See the
   [derivation ledger](ASSUMPTION_DERIVATIONS.md) for the scope of each result.
 * Each map assumption has an entry in [todo.txt](../todo.txt). Status uses
   one column per distinct input, even if several tasks share it.
