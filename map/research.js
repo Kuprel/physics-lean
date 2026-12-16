@@ -2,9 +2,6 @@
    both ways and never enter the dependency ledger. */
 window.MAP_RESEARCH = [
   { name: "Quantum information", questions: [
-    { id: "singlet-projective-visibility", n: "Singlet limit", l: "Critical visibility|of a noisy singlet",
-      t: "Projective visibility of a noisy singlet", target: "visibility",
-      related: ["noisy-chsh","singlet-chsh-violation"] },
     { id: "many-copy-nonlocality", n: "Many copies", l: "Bell violations|with many copies",
       t: "Bell nonlocality with many copies", target: "manyCopyNonlocality",
       related: ["singlet-chsh-violation","locc-entanglement"] },
@@ -17,9 +14,6 @@ window.MAP_RESEARCH = [
     { id: "depolarizing-capacity", n: "Noisy channel", l: "Capacity of the|depolarizing channel",
       t: "Quantum capacity of the depolarizing channel", target: "depolarizing",
       related: ["finite-quantum-reconstruction","perfect-readout-capacity"] },
-    { id: "single-measurement-outcome", n: "One outcome", l: "Why one stable|measurement outcome?",
-      t: "Stable records and a single outcome", target: "stableRecords",
-      related: ["projective-measurement","measurement-disturbance"], src: ["vonneumann1932#Chapter VI","bell1990","schlosshauer2005"] },
   ] },
   { name: "Spacetime and motion", questions: [
     { id: "spacetime-dimension", n: "Why 3+1?", l: "Why three dimensions|of space and one|of time?",
@@ -31,9 +25,6 @@ window.MAP_RESEARCH = [
     { id: "continuous-spin-scattering", n: "Spin collision", l: "Can continuous spin|scatter from matter?",
       t: "Can continuous-spin particles scatter from ordinary matter?", target: "continuousSpinScattering",
       related: ["continuous-spin","soft-emission-factor"] },
-    { id: "superposed-causal-orders", n: "Event order", l: "Superpositions of|causal order",
-      t: "Superposed causal orders and classical locality", target: "orderTest",
-      related: ["no-signalling","s2-locality"], src: ["zych2019","hardy2005","oreshkov2012"] },
     { id: "planck-scale-graviton-dispersion", n: "Graviton speed", l: "Graviton dispersion|at the Planck scale",
       t: "Planck-scale corrections to graviton dispersion", target: "dispersion",
       related: ["light-and-gravity-wave-speed","collider-gravity-bound"] },
@@ -62,12 +53,6 @@ window.MAP_RESEARCH = [
       related: ["hydrogen-spectrum","quantum-electrodynamics"] },
   ] },
   { name: "Matter and cosmology", questions: [
-    { id: "cp-violation-three-families", n: "CP and families", l: "Does CP violation|force three families?",
-      t: "Does CP violation force three families?", target: "families",
-      related: ["given-particle-content","charge-quantization-from-anomalies","neutral-yukawa-couplings"], src: ["gaillard1999#Section VII","tegmark2006#Table 1"] },
-    { id: "majorana-charge-quantization", n: "Majorana", l: "Majorana neutrinos|and quantized charge",
-      t: "Majorana neutrinos and charge quantization", target: "neutrinoCharges",
-      related: ["charge-quantization-from-anomalies","anomaly-traces"] },
     { id: "scalar-dark-matter", n: "Dark matter", l: "Testing scalar|dark matter",
       t: "Testing a scalar dark matter model", target: "scalarMatter",
       related: ["leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
@@ -82,9 +67,6 @@ window.MAP_RESEARCH = [
       related: ["gibbs-entropy-maximum","quantum-entropy"] },
   ] },
   { name: "Area and information", questions: [
-    { id: "jointly-accessible-records", n: "Joint readout", l: "Which records can|one observer read?",
-      t: "Which records can reach one observer?", target: "jointRecords",
-      related: ["signal-relay","light-sheet-record-crossing"] },
     { id: "area-bound-from-nine-axioms", n: "H from axioms", l: "Does the area bound|follow from the|nine axioms?",
       t: "The area bound from the nine axioms", target: "diamondBound",
       related: ["conditional-area-bound","register-area-bound"] },
@@ -94,9 +76,6 @@ window.MAP_RESEARCH = [
     { id: "capture-with-backreaction", n: "Capture cost", l: "Capture with|backreaction",
       t: "Black-hole capture with backreaction", target: "capture",
       related: ["given-fixed-area-capture","schwarzschild-radius"] },
-    { id: "correlated-bath-heat-cost", n: "Shared baths", l: "Heat cost with|correlated baths",
-      t: "Heat costs with correlated baths", target: "correlatedBaths",
-      related: ["given-capture-heat-bound","capture-record-bound","gibbs-entropy-maximum"] },
     { id: "imperfect-decoding-entropy", n: "Noisy readout", l: "Light sheets with|decoding errors",
       t: "Sheet entropy with imperfect decoding", target: "imperfectDecoding",
       related: ["light-sheet-entropy-bound","entropy-to-record-count"] },
@@ -129,7 +108,6 @@ window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
 
 // Existing bookmarks to former topic boxes.
 window.MAP_TOPICS = {
-  "why-this-cast": ["cp-violation-three-families"],
   "planck-scale-physics": ["planck-scale-graviton-dispersion"],
   "theory-of-everything": ["energy-ratios-across-models"],
   "holographic-theory": ["exact-ads-cft"],
@@ -137,7 +115,5 @@ window.MAP_TOPICS = {
   "information-paradox": ["black-hole-evaporation-unitarity"],
   "our-universe": ["cosmological-horizon","spacetime-dimension","cosmic-initial-conditions"],
   "vacuum-energy": ["vacuum-energy-gravity"],
-  "dark-sector": ["scalar-dark-matter","heavy-neutrino-baryogenesis"],
-  "measurement": ["single-measurement-outcome"],
-  "causal-order": ["superposed-causal-orders"]
+  "dark-sector": ["scalar-dark-matter","heavy-neutrino-baryogenesis"]
 };

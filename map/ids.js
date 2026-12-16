@@ -168,28 +168,35 @@
     'anomalies': 'gauge-anomaly-cancellation',
     'formula': 'leading-gravity-matter-action',
     // Open problems
-    'projective-visibility': 'singlet-projective-visibility',
-    'measurement-outcomes': 'single-measurement-outcome',
     'distinct-models': 'energy-ratios-across-models',
-    'superposed-orders': 'superposed-causal-orders',
     'planck-dynamics': 'planck-scale-graviton-dispersion',
     'nine-axiom-model': 'gravity-coupling-from-nine-axioms',
     'critical-ising': 'critical-3d-ising-limit',
     'atomic-scattering': 'atomic-radiative-decay',
-    'particle-content': 'cp-violation-three-families',
-    'neutrino-charges': 'majorana-charge-quantization',
     'dark-matter': 'scalar-dark-matter',
     'baryon-asymmetry': 'heavy-neutrino-baryogenesis',
     'cosmological-constant': 'vacuum-energy-gravity',
-    'joint-records': 'jointly-accessible-records',
     'area-bound': 'area-bound-from-nine-axioms',
     'sheet-completeness': 'light-sheet-completeness',
     'black-hole-capture': 'capture-with-backreaction',
-    'heat-cost': 'correlated-bath-heat-cost',
     'imperfect-decoding': 'imperfect-decoding-entropy',
     'boundary-realization': 'bulk-boundary-stress-matching',
     'evaporation-unitarity': 'black-hole-evaporation-unitarity',
   });
+
+  // Reclassified questions retain a permanent TODO ID and their original Lean statement.
+  const proofTargets = Object.freeze({
+    'cp-violation-three-families': { parent: 'leading-gravity-matter-action', target: 'families', aliases: ['particle-content', 'why-this-cast'] },
+    'single-measurement-outcome': { parent: 'projective-measurement', target: 'stableRecords', aliases: ['measurement-outcomes', 'measurement'] },
+    'correlated-bath-heat-cost': { parent: 'capture-record-bound', target: 'correlatedBaths', aliases: ['heat-cost'] },
+    'majorana-charge-quantization': { parent: 'charge-quantization-from-anomalies', target: 'neutrinoCharges', aliases: ['neutrino-charges'] },
+    'superposed-causal-orders': { parent: 'no-signalling', target: 'orderTest', aliases: ['superposed-orders', 'causal-order'] },
+    'jointly-accessible-records': { parent: 'signal-relay', target: 'jointRecords', aliases: ['joint-records'] },
+    'singlet-projective-visibility': { parent: 'noisy-chsh', target: 'visibility', aliases: ['projective-visibility'] },
+  });
+  const proofIds = new Map();
+  for (const [id, item] of Object.entries(proofTargets))
+    for (const key of [id, ...item.aliases]) proofIds.set(key, id);
 
   const canonical = id => Object.hasOwn(former, id) ? former[id] : id;
   const searches = new Map(Object.entries(former).map(([key, id]) => [key.toLowerCase(), id]));
@@ -205,6 +212,8 @@
       return canonical(key);
     }
     const [view, target] = hash.split('/');
+    const task = proofIds.get((target || view).replace(/^rq-/, ''));
+    if (task) return view === 'theorems' ? 'theorems/' + proofTargets[task].parent : 'proofs/' + task;
     if (target && ['proofs', 'research', 'theorems'].includes(view)) return view + '/' + node(target);
     if (Object.hasOwn(topics, view)) {
       const group = topics[view];
@@ -213,7 +222,7 @@
     return node(view);
   }
 
-  const api = { canonical, searchId, searchLink, resolve, former };
+  const api = { canonical, searchId, searchLink, resolve, former, proofTargets };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MapIds = api;
 })(typeof window === 'undefined' ? globalThis : window);

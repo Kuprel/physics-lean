@@ -1,4 +1,5 @@
 const fs = require('node:fs'), path = require('node:path');
+const { proofTargets } = require('../ids');
 const targets = new Map();
 fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8').split(/\r?\n/).forEach((line, i) => {
   const match = /^def (\w+)\b/.exec(line);
@@ -24,8 +25,17 @@ function readTasks(text, nodes) {
       continue;
     }
     if (!section) throw Error('TODO must start with ' + headings[0]);
-    if (!known.has(line)) throw Error('TODO line ' + (i + 1) + ' needs a known MapID');
-    const task = { parent: line, section, line: i + 1 };
+    const proof = Object.hasOwn(proofTargets, line) ? proofTargets[line] : null;
+    const parent = proof?.parent || line;
+    if (!known.has(parent)) throw Error('TODO line ' + (i + 1) + ' needs a known MapID');
+    const task = { parent, section, line: i + 1 };
+    if (proof) {
+      const { target } = proof;
+      if (section !== 'Other Solved' || used.has(target) || !targets.has(target))
+        throw Error('Invalid or repeated proof target at TODO line ' + task.line);
+      Object.assign(task, { proofId: line, target, targetLine: targets.get(target) });
+      used.add(target);
+    }
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
     task.text = body.join(' ');
@@ -38,7 +48,7 @@ function readTasks(text, nodes) {
       Object.assign(task, { id, title, target, targetLine: targets.get(target) });
       ids.add(id);
       used.add(target);
-    } else if (known.get(line).k === 'op') {
+    } else if (known.get(parent).k === 'op') {
       throw Error('Proof task needs a result or input at TODO line ' + task.line);
     }
     tasks.push(task);

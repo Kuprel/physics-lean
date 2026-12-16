@@ -4,7 +4,8 @@ The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lea
 The [physics list](../TODO) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
-[UnsolvedTargets.lean](UnsolvedTargets.lean) collects the open research statements in TODO order.
+[UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in TODO order.
+It also retains the statements of questions moved to Other Solved.
 They are propositions to investigate. Where a model is an input, constructing it
 from the conditions in TODO is part of the problem. The file is separate from
 the proved library. Check it from this directory with `lake build FromAxioms`
@@ -92,7 +93,9 @@ The three sections of [TODO](../TODO) are in priority order.
 
 Keep just these three section headings, with no subject headings. Put the
 MapID on its own line and indent the description by two spaces. Proof tasks
-may share a MapID.
+may share a MapID. When moving a question into Other Solved, preserve its ID
+and register its related result, Lean target and bookmarks in `proofTargets`
+in [ids.js](../map/ids.js).
 For each research question use its permanent ID in TODO and define the same
 ID once in [research.js](../map/research.js). Specify the title, map labels,
 related results and the definition name in [UnsolvedTargets.lean](UnsolvedTargets.lean).

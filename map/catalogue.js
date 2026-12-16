@@ -117,7 +117,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const github = 'https://github.com/kuprel/physics-lean/blob/main/';
   function taskCard(t, focus) {
     const target = t.target ? `<a class="lean-target" href="${github}lean/UnsolvedTargets.lean#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
-    const row = `<div class="entry-meta">${mapLink(t.parent)}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
+    const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
+    const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${target}<a href="${github}TODO#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) return `<article class="work-entry">${row}<p>${esc(t.text)}</p></article>`;
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
@@ -155,7 +156,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <span role="status"></span></div><div class="entries"></div></div>`;
     const input = page.querySelector('input'), select = page.querySelector('select'), results = page.querySelector('.entries');
     if (select) select.value = sectionName;
-    input.value = single ? single.id : parent ? '@' + parent : '';
+    const proof = isProof && target && proofs.find(t => t.proofId === target);
+    input.value = single?.id || proof?.proofId || (parent ? '@' + parent : '');
     let limit = 100;
     function draw() {
       const q = input.value.trim(), words = query(q);
@@ -167,13 +169,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         }
         if (id) {
           if (topic && id === target) return topic.includes(t.id);
-          const near = isIndex ? t[3] : t.id ? [t.id, ...byId[t.id].related] : [t.parent];
+          const near = isIndex ? t[3] : t.id ? [t.id, ...byId[t.id].related] : [t.parent, t.proofId || ''];
           return near.some(p => p.toLowerCase() === id);
         }
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
         return match(isIndex ? `${t[0]} FromAxioms.${t[0].replace(':', '.')} ${t[3].join(' ')}` :
-          [t.id, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text].join(' '), words);
+          [t.id, t.proofId, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';

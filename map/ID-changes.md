@@ -182,7 +182,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `anomalies` | [`gauge-anomaly-cancellation`](https://kuprel.github.io/physics-lean/#gauge-anomaly-cancellation) |
 | `formula` | [`leading-gravity-matter-action`](https://kuprel.github.io/physics-lean/#leading-gravity-matter-action) |
 
-## Open problems (21)
+## Research and reclassified proof tasks (21)
 
 | Former ID | Current ID |
 | --- | --- |

@@ -62,6 +62,67 @@ given-free-field-modes
 OTHER SOLVED
 ============
 
+cp-violation-three-families
+  For N ≥ 1 take N copies of Charges.family (2/3) (−1), one Higgs doublet
+  and two nonsingular N × N quark Yukawa matrices with distinct singular
+  values in each sector. Prove that all four anomaly sums vanish for
+  every N and that a mixing matrix V with a nonzero imaginary quartet
+  Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) is possible exactly when N ≥ 3. For N = 3
+  realize the same CP-violating V with two different up-type mass ratios.
+
+single-measurement-outcome
+  Let Pᵢ be orthogonal pointer projectors summing to I and Kⱼ the Kraus
+  operators of the subsequent channel. Prove that stable measurement records
+  (every state in each slot remains there after any number of steps) are
+  equivalent to (I−Pᵢ) Kⱼ Pᵢ = 0 for every i,j. If two slots have positive
+  Born weights, prove that Measurement.record before conditioning has
+  support in no single slot.
+
+correlated-bath-heat-cost
+  Derive local heat costs for a transfer from mass m₀ > 0 to M > m₀.
+  At mass m couple the entire exterior unitarily to a bath with Gibbs
+  marginal at ℏ/(8πGm). Let the heat absorbed equal the mass increment.
+  Use finite entropies in nats. If the exterior–bath mutual information
+  evaluated just before each interaction sums to at most C, prove that as
+  the mesh tends to zero the limiting exterior entropy drop is at most
+  4πG(M² − m₀²)/ℏ + C. Keep the cost below m₀ separate.
+
+majorana-charge-quantization
+  In Charges.familyWithNeutrino with all four anomaly sums zero, require
+  a nonzero right-handed Majorana mass invariant under every electric phase.
+  Prove that this forces qν = 0, qᵤ = 2/3 and qₑ = −1. For a nonsingular
+  complex symmetric Majorana mass matrix with distinct singular values,
+  prove the mass eigenfields can be chosen as their own antiparticles.
+  With only a Dirac mass, exhibit a consistent assignment with qν ≠ 0.
+
+superposed-causal-orders
+  Model superposed causal orders by a control qubit selecting VU or UV on
+  a finite target. With control |+⟩ and U = X, V = Z, give a measurement
+  whose outcome probabilities differ for coherent control and the equal
+  incoherent mixture.
+  After dephasing the control, prove for arbitrary local instruments that
+  in each branch the earlier outcome probabilities are independent of
+  the later instrument. For spacelike separated tensor factors prove both
+  directions of S2 no signalling.
+
+jointly-accessible-records
+  Represent S2 signals by a finite directed acyclic graph. Each link has
+  its own integer bit capacity. Place independent bits at vertices and
+  fix an observer event o. Prove the bits can be read jointly at o exactly
+  when each vertex set excluding o starts with at most as many bits as
+  its outgoing links can carry. Give a spatial ball in a closed expanding
+  universe whose records fail this test (https://arxiv.org/abs/hep-th/0203101).
+
+singlet-projective-visibility
+  Let the critical visibility v* be the supremum of v in [0,1] for which
+  every finite set of local projective measurements on NoisyBell.state v
+  admits a convex mixture of deterministic local responses. Give a computable
+  sequence of certified rational bounds lₙ ≤ v* ≤ uₙ with uₙ − lₙ ≤ 2⁻ⁿ.
+  Prove v* = 1/K_G(3) for the real Grothendieck constant of order three
+  (https://arxiv.org/abs/quant-ph/0606138). Compare the bounds at
+  https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
+  https://arxiv.org/abs/2302.04721.
+
 perfect-readout-capacity
   For a finite error-correcting code prove the equivalence between
   correcting a known erasure and reconstructing logical observables on its
@@ -1051,14 +1112,6 @@ gravity-coupling-from-nine-axioms
   that r² a(r) tends to G E with one G > 0 for every source? Prove this or
   give a model with two positive source energies that violates it.
 
-jointly-accessible-records
-  Represent S2 signals by a finite directed acyclic graph. Each link has
-  its own integer bit capacity. Place independent bits at vertices and
-  fix an observer event o. Prove the bits can be read jointly at o exactly
-  when each vertex set excluding o starts with at most as many bits as
-  its outgoing links can carry. Give a spatial ball in a closed expanding
-  universe whose records fail this test (https://arxiv.org/abs/hep-th/0203101).
-
 area-bound-from-nine-axioms
   In a model of the nine with G, ℏ > 0 and c = 1, take a compact causal
   diamond whose two null boundaries meet on a smooth surface of area A.
@@ -1068,12 +1121,13 @@ area-bound-from-nine-axioms
   gravitational dynamics used. Do not assume AreaCapacity.Admissible.
 
 light-sheet-completeness
-  Let B be a spacelike ball with compact future domain of dependence in a
-  globally hyperbolic spacetime with nonnegative null Ricci curvature.
-  Follow the inward future nonexpanding sheet from its boundary, stopping
-  each ray at its first caustic or intersection with another ray. Must every
-  future-inextendible timelike path from the interior of B hit that sheet?
-  Prove this or exhibit a metric, a ball and an escaping path.
+  Let B be a smooth closed spacelike ball with compact future domain of
+  dependence in a globally hyperbolic spacetime with nonnegative null
+  Ricci curvature. Follow its initially nonexpanding future inward null
+  rays up to and including the first caustic or intersection on each ray.
+  Must every future-inextendible timelike path from the interior hit this
+  sheet? Prove the case where B lies in a Cauchy slice, then determine
+  whether that restriction is needed or give an escaping example.
 
 capture-with-backreaction
   For a spherical body of radius R and mass M with 0 < 2GM < R, define
@@ -1082,15 +1136,6 @@ capture-with-backreaction
   most 4πR². For each readable W ≥ 1 the drop in total exterior entropy
   must be at least log W, counting radiation and auxiliary systems. A
   counterexample must rule out every allowed transfer for one code size.
-
-correlated-bath-heat-cost
-  Derive local heat costs for a transfer from mass m₀ > 0 to M > m₀.
-  At mass m couple the entire exterior unitarily to a bath with Gibbs
-  marginal at ℏ/(8πGm). Let the heat absorbed by each bath equal the mass
-  increment. If the sum of initial exterior–bath mutual informations is
-  bounded by C, prove in the limit of vanishing step size that the exterior
-  entropy drop is at most 4πG(M² − m₀²)/ℏ + C. Keep the cost below m₀
-  separate.
 
 imperfect-decoding-entropy
   Send W ≥ 2 equiprobable messages through a nonexpanding light sheet
@@ -1108,16 +1153,6 @@ horizon-saturation
   For sₙ = Aₙ/(4Gℏ), prove log Wₙ ≤ sₙ and log Wₙ/sₙ → 1. Determine for
   which n equality holds. Bound log ⌊exp sₙ⌋ − log Wₙ separately from
   the integer rounding loss in AreaCapacity.rounding_deficit.
-
-singlet-projective-visibility
-  Let the critical visibility v* be the supremum of v in [0,1] for which
-  every finite set of local projective measurements on NoisyBell.state v
-  admits a convex mixture of deterministic local responses. Give a computable
-  sequence of certified rational bounds lₙ ≤ v* ≤ uₙ with uₙ − lₙ ≤ 2⁻ⁿ.
-  Prove v* = 1/K_G(3) for the real Grothendieck constant of order three
-  (https://arxiv.org/abs/quant-ph/0606138). Compare the bounds at
-  https://lemmata.iol.berlin/grothendieck-lower-bounds/ and
-  https://arxiv.org/abs/2302.04721.
 
 quantum-zhang-yeung
   Prove the four-party Zhang-Yeung inequality for every finite density
@@ -1157,21 +1192,15 @@ depolarizing-capacity
   [0,3/4] is 1/4 (https://arxiv.org/abs/2612.22841,
   https://openquantumproblems.com/p/C11).
 
-single-measurement-outcome
-  Let Pᵢ be orthogonal pointer projectors summing to I and Kⱼ the Kraus
-  operators of the subsequent channel. Prove that stable measurement records
-  (every state in each slot remains there after any number of steps) are
-  equivalent to (I−Pᵢ) Kⱼ Pᵢ = 0 for every i,j. If two slots have positive
-  Born weights, prove that Measurement.record before conditioning has
-  support in no single slot.
-
 bulk-boundary-stress-matching
-  For AdS₃ radius L > 0 and G > 0, construct a positive-energy unitary
-  boundary representation of the bulk stress modes. On a common invariant
-  dense domain prove the two Virasoro algebras commute and each has central
-  charge 3L/(2G). For a regulated boundary interval exhibit an isometry V
-  from a bulk code and prove every operator O in its wedge has an interval
-  representative B with BV = VO. Determine the largest such code dimension.
+  In AdS₃ take L, G > 0 with c = 3L/(2G) ≥ 1. Construct a positive-energy
+  unitary boundary representation of the bulk stress modes. On a common
+  invariant dense domain prove the two Virasoro algebras commute and each
+  has central charge c. Fix the boundary regulator, interval algebra and
+  family of bulk codes before optimizing. For an isometry V from a code
+  into the boundary space, require every wedge operator O to have an
+  interval representative B satisfying BV = VO. Determine the largest
+  attainable code dimension or prove there is no finite maximum.
 
 hrt-inequalities
   For n ≥ 2 disjoint boundary regions take the vector of areas for all
@@ -1213,22 +1242,6 @@ energy-ratios-across-models
   model order their energies E₀ < E₁ < E₂. Require distinct values of
   (E₂−E₀)/(E₁−E₀). Give one timed interference experiment whose
   two predicted probabilities differ after calibrating the first gap.
-
-cp-violation-three-families
-  Test whether the number of families is forced. For N ≥ 1 take N copies
-  of Charges.family (2/3) (−1), one Higgs doublet and two nonsingular N × N
-  quark Yukawa matrices with distinct singular values in each sector.
-  Classify the N for which the anomaly sums vanish and the unitary mixing
-  matrix V has Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 for some i,k,j,l. For N = 3
-  prove uniqueness of the up-type mass ratios or give two distinct spectra.
-
-majorana-charge-quantization
-  In Charges.familyWithNeutrino with all four anomaly sums zero, require
-  a nonzero right-handed Majorana mass invariant under every electric phase.
-  Prove that this forces qν = 0, qᵤ = 2/3 and qₑ = −1. For a nonsingular
-  neutrino mass matrix with distinct masses prove the mass eigenfields can
-  be chosen as their own antiparticles. With only a Dirac mass, exhibit a
-  consistent assignment with qν ≠ 0.
 
 strong-cp
   Construct a three-family model of strong CP suppression with nonsingular
@@ -1326,23 +1339,17 @@ planck-scale-graviton-dispersion
   |ω(k)²/|k|² − 1 − αq| ≤ Cq² for every 0 < q ≤ q₀ with the same
   constants for all regulator values.
 
-superposed-causal-orders
-  Model superposed causal orders by a control qubit selecting VU or UV on
-  a finite target. With control |+⟩ and U = X, V = Z, give a measurement
-  distinguishing coherent control from the equal incoherent mixture.
-  After dephasing the control, prove for arbitrary local instruments that
-  in each branch the earlier outcome probabilities are independent of
-  the later instrument. For spacelike separated tensor factors prove both
-  directions of S2 no signalling.
-
 black-hole-evaporation-unitarity
-  Model an evaporating black hole without an AdS boundary by successive
-  isometries emitting one packet at a time. For each input dimension d ≥ 2,
-  construct a sequence with a one-dimensional final interior and an
-  isometry from the input to the radiation. For every pure input prove
-  the final radiation entropy is zero while, for each fixed k, every
-  k-packet marginal approaches the product of the assigned Hawking Gibbs
+  Model evaporation without an AdS boundary by successive isometries
+  emitting one packet at a time. For each input dimension d ≥ 2, show
+  how a finite packet code can end with a one-dimensional interior,
+  preserve the input isometrically in radiation and give zero final
+  radiation entropy for every pure input. For each fixed k require every
+  k-packet marginal to approach the product of its assigned Hawking Gibbs
   states in trace norm, uniformly over inputs as the packet count grows.
+  Determine whether this remains possible with energy conservation,
+  temperatures fixed by the evolving mass and interior dimension bounded
+  at every step by exp(A/(4Gℏ)) for the remaining horizon area A.
 
 cosmic-initial-conditions
   For expanding cosmologies indexed by system size N, specify dynamics,

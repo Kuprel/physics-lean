@@ -40,8 +40,8 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 ## Current map
 
-The [proof map](https://kuprel.github.io/physics-lean/) contains 266 boxes.
-These include 179 Lean results, 41 assumptions, 36 open questions, nine
+The [proof map](https://kuprel.github.io/physics-lean/) contains 259 boxes.
+These include 179 Lean results, 41 assumptions, 29 open questions, nine
 axioms and the experimental setting. Of the 369 arrows, 260 follow
 compiled proof terms and 109 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.

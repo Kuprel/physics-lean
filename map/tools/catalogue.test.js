@@ -76,6 +76,18 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
   const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
+  const { proofTargets, resolve } = require('../ids');
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  for (const t of proofs.filter(t => t.proofId)) {
+    const spec = proofTargets[t.proofId];
+    assert.equal(t.section, 'Other Solved');
+    assert.equal(t.parent, spec.parent);
+    assert.equal(t.target, spec.target);
+    assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
+    for (const id of [t.proofId, ...spec.aliases])
+      for (const prefix of ['', 'research/', 'proofs/', 'rq-'])
+        assert.equal(resolve(prefix + id, byId, ctx.window.MAP_TOPICS), 'proofs/' + t.proofId);
+  }
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
