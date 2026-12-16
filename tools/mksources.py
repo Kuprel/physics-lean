@@ -581,6 +581,7 @@ ORDER = [
     ('SlabMoments', '9 · SlabMoments', 'FromAxioms/SlabMoments.lean'),
     ('ThreePackets', '9 · ThreePackets', 'FromAxioms/ThreePackets.lean'),
     ('ScalarTube', '9 · ScalarTube', 'FromAxioms/ScalarTube.lean'),
+    ('ThreePacketBoundary', '9 · ThreePacketBoundary', 'FromAxioms/ThreePacketBoundary.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
     ('SmoothExcitation', '9 · SmoothExcitation', 'FromAxioms/SmoothExcitation.lean'),
