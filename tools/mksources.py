@@ -543,6 +543,7 @@ ORDER = [
     ('ScalarClustering', '9 · ScalarClustering', 'FromAxioms/ScalarClustering.lean'),
     ('SecondGriffiths', '9 · SecondGriffiths', 'FromAxioms/SecondGriffiths.lean'),
     ('SkeletonBound', '9 · SkeletonBound', 'FromAxioms/SkeletonBound.lean'),
+    ('LatticeSkeleton', '9 · LatticeSkeleton', 'FromAxioms/LatticeSkeleton.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
