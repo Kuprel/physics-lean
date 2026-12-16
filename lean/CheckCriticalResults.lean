@@ -27,8 +27,43 @@ import FromAxioms.ContinuumCuts
 import FromAxioms.GroundFilter
 import FromAxioms.SpinClustering
 import FromAxioms.AchronalRay
+import FromAxioms.PenroseFlow
 
-/-! Inspect the axioms used by the Critical Path results. -/
+/-!
+# Critical Path proof audit
+
+The open derivations are listed in todo.txt. Each declaration below can
+be inspected independently of the other theorem groups.
+
+## null-geodesic-focusing
+
+* NormalDeviation and TimelikeFocusing give the timelike Raychaudhuri
+  equation and the focusing deadline in a parallel frame.
+* Tube.index derives the nonnegative index from achronality and the
+  adapted metric expansion. The Wronskian and index arguments exclude
+  earlier focal points. horizon_area includes entering generators.
+* TimedFlow.incomplete starts with compact causal diamonds, a Cauchy
+  time function, a complete timelike flow, local normal and corner
+  properties, adapted charts and the screen equations. It derives the
+  closed causal relation, splitting, generation of the boundary and
+  Penrose contradiction.
+* NullEntropy proves the replica kernel sign and null entropy inequality
+  given the free scalar expansion with a subleading remainder.
+
+## ads-interval-entropy
+
+* HomologyCuts proves strong subadditivity and monogamy for arbitrary
+  boundary regions in finite cells and with a two-point area regulator.
+* The interval result uses integer replica input, the Ward identity and
+  endpoint covariance. It includes the continuation, the thermal and
+  vacuum limits and the regulated geodesic comparison.
+* IslandTransition proves the turnover of entropy in the two-saddle
+  evaporating model defined there.
+* SpinSpectral.clustering proves exponential decay for a gapped finite
+  interaction graph in an energy basis. Uniform decay across chain sizes
+  uses a common bound on the interaction strengths and neighbor counts.
+  SchmidtArea.area gives the interval bound given a suitable filter.
+-/
 #print axioms FromAxioms.WernerPair.separable_ppt
 #print axioms FromAxioms.WernerPair.separable_iff
 #print axioms FromAxioms.WernerPair.ppt_iff_separable
@@ -168,3 +203,10 @@ import FromAxioms.AchronalRay
 #print axioms FromAxioms.HorizonCuts.Tube.index
 #print axioms FromAxioms.HorizonCuts.horizon_area
 #print axioms FromAxioms.CauchyFront.penrose_of_charts
+#print axioms FromAxioms.CauchyFront.Diamonds.closed
+#print axioms FromAxioms.CauchyFront.TimedFlow.parameter_cont
+#print axioms FromAxioms.CauchyFront.TimedFlow.twice
+#print axioms FromAxioms.CauchyFront.TimedFlow.split
+#print axioms FromAxioms.CauchyFront.LocalRays.generate
+#print axioms FromAxioms.CauchyFront.TimedFlow.slice_preconnected
+#print axioms FromAxioms.CauchyFront.TimedFlow.incomplete
