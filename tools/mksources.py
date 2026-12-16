@@ -368,6 +368,12 @@ ORDER = [
     ('WaldEntropy', 'Edge · WaldEntropy', 'FromAxioms/WaldEntropy.lean'),
     ('PalatiniDensity', 'Edge · PalatiniDensity', 'FromAxioms/PalatiniDensity.lean'),
     ('RindlerCharge', 'Edge · RindlerCharge', 'FromAxioms/RindlerCharge.lean'),
+    ('EntropyBalance', 'Edge · EntropyBalance', 'FromAxioms/EntropyBalance.lean'),
+    ('SheetCausality', 'Edge · SheetCausality', 'FromAxioms/SheetCausality.lean'),
+    ('SpacelikeProjection', 'Edge · SpacelikeProjection', 'FromAxioms/SpacelikeProjection.lean'),
+    ('TransverseBalance', 'Edge · TransverseBalance', 'FromAxioms/TransverseBalance.lean'),
+    ('RecordCrossing', 'Edge · RecordCrossing', 'FromAxioms/RecordCrossing.lean'),
+    ('CrossingExamples', 'Edge · CrossingExamples', 'FromAxioms/CrossingExamples.lean'),
     ('AreaCapacity', 'Edge · AreaCapacity', 'FromAxioms/AreaCapacity.lean'),
     ('RegisterRegion', 'Edge · RegisterRegion', 'FromAxioms/RegisterRegion.lean'),
     ('Connections', 'Across steps · Connections', 'FromAxioms/Connections.lean'),
@@ -592,6 +598,9 @@ ORDER = [
     ('RayEmission', '9 · RayEmission', 'FromAxioms/RayEmission.lean'),
     ('FrameDetector', '10 · FrameDetector', 'FromAxioms/FrameDetector.lean'),
     ('LaboratoryLimit', '8 · LaboratoryLimit', 'FromAxioms/LaboratoryLimit.lean'),
+    ('SpectralUniqueness', '8 · SpectralUniqueness', 'FromAxioms/SpectralUniqueness.lean'),
+    ('LocalVacuum', '8 · LocalVacuum', 'FromAxioms/LocalVacuum.lean'),
+    ('HistoryStatistics', '8 · HistoryStatistics', 'FromAxioms/HistoryStatistics.lean'),
     ('IntensityAction', '11 · IntensityAction', 'FromAxioms/IntensityAction.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('CheckCitedLinks', 'CheckCitedLinks.lean', 'CheckCitedLinks.lean'),
@@ -615,6 +624,13 @@ for key, label, rel in ORDER:
         n_lines += lines
         n_thm += len(DECL.findall(re.sub(r'/-.*?-/', '', text, flags=re.S)))   # comments do not count
     recs.append({'file': key, 'label': label, 'path': rel, 'lines': lines, 'text': text})
+
+root = next(r['text'] for r in recs if r['file'] == 'Root')
+imports = set(re.findall(r'^import FromAxioms\.(\w+)$', root, re.M))
+included = {r['file'] for r in recs if r['path'].startswith('FromAxioms/')}
+if imports != included or n_files != len(included):
+    sys.exit(f'Lean bundle differs from the library. Missing {sorted(imports - included)}, '
+             f'extra {sorted(included - imports)}, duplicate count {n_files - len(included)}')
 
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in recs) + '\n]\n')

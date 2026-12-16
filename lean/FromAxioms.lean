@@ -595,6 +595,9 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.SpectralUniqueness
+import FromAxioms.LocalVacuum
+import FromAxioms.HistoryStatistics
 import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
 import FromAxioms.LabInterference
@@ -897,6 +900,9 @@ Each file follows one step of the page.
 | 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
 | 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
 | 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
+| 8 | `SpectralUniqueness` | uniqueness of positive-energy Fourier coefficients on an open interval |
+| 8 | `LocalVacuum` | spacelike cyclicity and translations of the vacuum |
+| 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
