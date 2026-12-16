@@ -818,6 +818,7 @@ import FromAxioms.ScalarChain
 import FromAxioms.ChainTube
 import FromAxioms.ChainBoundary
 import FromAxioms.ChainLaw
+import FromAxioms.ChainFields
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1583,6 +1584,7 @@ Each file follows one step of the page.
 | 9 | `ChainTube` | Continue scalar chains in all relative times and recover the exact Euclidean correlations on the imaginary axes |
 | 9 | `ChainBoundary` | A single scalar Hamiltonian with a gap and a connected four-point witness realizes all finite relative-time chains as joint tempered distributions |
 | 9 | `ChainLaw` | The distribution of a finite scalar chain is uniquely fixed by its positive Euclidean moments |
+| 9 | `ChainFields` | Continuous real-linear dependence of a tested scalar chain on any one spacetime smearing in a fixed slab |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
