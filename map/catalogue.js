@@ -147,7 +147,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const sectionName = part ? proofSections[part[1]] : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
-    const heading = isIndex ? 'Theorem explorer' : isProof ? 'Proof tasks' : 'Unsolved';
+    const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`

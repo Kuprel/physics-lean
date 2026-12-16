@@ -12,7 +12,7 @@
     ['status', 'Status', 'status/'],
     ['overview', 'Overview', '#overview'],
     ['list', 'List', '#list'],
-    ['proofs', 'Proof tasks', '#proofs', counts?.todoProofs],
+    ['proofs', 'Tasks', '#proofs', counts?.todoProofs],
     ['research', 'Unsolved', '#research', counts?.todoUnsolved],
     ['theorems', 'Theorems', '#theorems'],
     ['about', 'About', 'info/']

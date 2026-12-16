@@ -1398,7 +1398,7 @@ ${find}
   const dayOf = (v, time) => new Date(v).toLocaleString('en-US', time
     ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' });
   const COLOR = {
-    tasks: { label: 'Proof tasks', none: 'no tasks',
+    tasks: { label: 'Tasks', none: 'no tasks',
       note: 'Select a blue number to read the proof tasks attached to that box. A task can extend an existing result. The outline still shows its proof status.',
       value: (i, n) => catalogue.proofCount(n.id) || null, end: String,
       say: (i, v) => v ? many(v, 'proof task', 'proof tasks') : 'no proof tasks' },
