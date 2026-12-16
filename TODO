@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-linearized-einstein-equation
-  Derive the sourced linearized Einstein equation in harmonic gauge. Prove
-  propagation of the gauge condition and identify the two transverse
-  traceless modes modulo residual gauge.
-  → gravity-coupling-from-nine-axioms
-
 einstein-tensor-linearization
   Derive the first variations of the Ricci and Einstein tensors for
   arbitrary smooth metric perturbations on a curved background. Show that a

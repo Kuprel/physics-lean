@@ -28,6 +28,10 @@ import FromAxioms.PlanarMotions
 import FromAxioms.BraidPresentation
 import FromAxioms.PlanarExchange
 import FromAxioms.Forces
+import FromAxioms.HarmonicGauge
+import FromAxioms.GaugePropagation
+import FromAxioms.ResidualGauge
+import FromAxioms.WavePolarizations
 import FromAxioms.HigherSpin
 import FromAxioms.CarrierRange
 import FromAxioms.SoftScaling
@@ -838,6 +842,7 @@ Each file follows one step of the page.
 | 8 | `PositiveBraids`, `CrossingTransport`, `PlanarCharts`, `PlanarMotions`, `BraidPresentation` | the Artin presentation of the planar configuration group by reading and realizing crossings |
 | 8 | `PlanarExchange` | positive exchanges fixing every other particle and the classification of planar phases at any base configuration |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
+| 9 | `HarmonicGauge`, `GaugePropagation`, `ResidualGauge`, `WavePolarizations` | sourced harmonic reduction, propagation from Cauchy data, and the two gravitational polarizations modulo residual gauge |
 | 9 | `CarrierRange`, `SoftScaling`, `CarrierSelection` | range and energy tests for the presence of a spin-two mode, and the separate condition for equal couplings |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
