@@ -38,6 +38,7 @@ import FromAxioms.PenroseVariation
 import FromAxioms.AnnulusDuality
 import FromAxioms.AnnulusInterval
 import FromAxioms.ModularCut
+import FromAxioms.LocalNullEntropy
 
 /-!
 # Critical Path proof audit
@@ -88,6 +89,12 @@ be inspected independently of the other theorem groups.
   affine covariance, data processing, cocycle purifications and the
   local vacuum boost. The proof derives a supporting line for the
   relative entropy at the cut.
+* CutEntropy.qnec passes to the area density for continuous local
+  stress and entropy densities. An integrable function of transverse
+  separation must dominate the off-diagonal kernel. The kernel can
+  be unbounded and the patches can have arbitrary shrinking shapes.
+  Constructing this modular and variation data for the free scalar
+  remains open.
 * NullEntropy proves the replica kernel sign and null entropy inequality
   given the free scalar expansion with a subleading remainder.
 
@@ -343,3 +350,8 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CutEntropy.Purification.upper
 #print axioms FromAxioms.CutEntropy.support
 #print axioms FromAxioms.CutEntropy.Cut.bound
+#print axioms FromAxioms.CutEntropy.Patches.mean
+#print axioms FromAxioms.CutEntropy.off_diagonal
+#print axioms FromAxioms.CutEntropy.kernel_integrable
+#print axioms FromAxioms.CutEntropy.variation_limit
+#print axioms FromAxioms.CutEntropy.qnec
