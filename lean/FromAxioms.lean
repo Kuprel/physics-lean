@@ -595,6 +595,11 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.TransitionMeter
+import FromAxioms.LabInterference
+import FromAxioms.PulseStatistics
+import FromAxioms.RayEmission
+import FromAxioms.FrameDetector
 
 /-!
 # From axioms
@@ -885,6 +890,11 @@ Each file follows one step of the page.
 | 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
 | 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
 | 10 | `PolarizationRates` | intensity comparisons for the four anomaly sums and the minimal family charges |
+| 5 | `TransitionMeter` | two-level transition probabilities from reconstructed laboratories |
+| 8 | `LabInterference` | two phase settings for a binary interference measurement |
+| 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |
+| 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
+| 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
