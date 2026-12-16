@@ -5,9 +5,6 @@ charged-scalar-field
   - In two spacetime dimensions a weak stable quartic interaction admits a massive
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
-  - Forest subtraction makes each order of massive four-dimensional scalar
-    perturbation theory finite at nonexceptional momenta, including overlapping
-    ultraviolet subdivergences.
 
 ASSUMPTIONS
 ===========

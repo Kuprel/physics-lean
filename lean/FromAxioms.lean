@@ -731,6 +731,12 @@ import FromAxioms.DiracModes
 import FromAxioms.ComptonResponse
 import FromAxioms.CausalPole
 import FromAxioms.TimeOrdered
+import FromAxioms.FaceTaylor
+import FromAxioms.HeppTrees
+import FromAxioms.HeppSector
+import FromAxioms.SectorScale
+import FromAxioms.SymanzikSector
+import FromAxioms.ForestSubtraction
 import FromAxioms.MassShellKernel
 import FromAxioms.ShellSmearing
 import FromAxioms.ScalarPackets
@@ -1372,6 +1378,7 @@ Each file follows one step of the page.
 | 9 | `LocalInertial`, `CurvatureCoupling` | local inertial extension from affine field tests and a conserved curvature coupling beyond first order |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |
+| 9 | `FaceTaylor`, `HeppTrees`, `HeppSector`, `SectorScale`, `SymanzikSector`, `ForestSubtraction` | Hepp sectors, Taylor forest subtraction, Symanzik factorization and absolute finiteness at every massive Euclidean scalar order |
 | 9 | `MassShellKernel`, `ShellSmearing`, `ScalarPackets`, `ScalarReduction` | Distributional mass-shell limits, weak asymptotic fields and the scalar LSZ formula for disjoint wave packets |
 | 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
 | 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
