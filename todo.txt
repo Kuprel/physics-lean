@@ -7,9 +7,9 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Derive compact causal diamonds, Cauchy time and a complete timelike
-    flow from a Cauchy surface. Prove the local normal and corner properties
-    and construct the adapted null charts for Penrose’s theorem.
+  - Derive or eliminate Cauchy time and a complete timelike flow in the
+    Penrose argument. Prove the local normal and corner properties and
+    construct the adapted null charts from the spacetime geometry.
   - Derive the free scalar replica expansion for a locally stationary
     null cut, including summability and an o(A) remainder in the second
     derivative of vacuum-subtracted entropy.

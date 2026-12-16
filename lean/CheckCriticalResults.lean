@@ -31,6 +31,7 @@ import FromAxioms.PenroseFlow
 import FromAxioms.GeometricCuts
 import FromAxioms.HorizonArea
 import FromAxioms.NormalizedReplica
+import FromAxioms.CauchyDiamonds
 
 /-!
 # Critical Path proof audit
@@ -50,6 +51,10 @@ be inspected independently of the other theorem groups.
 * Tube.index derives the nonnegative index from achronality and the
   adapted metric expansion. The Wronskian and index arguments exclude
   earlier focal points. horizon_area includes entering generators.
+* CausalPatches.Section.diamond derives compact causal diamonds from
+  the two crossing properties of an acausal Cauchy surface, continuous
+  causal paths and compact local links. Section.closed proves that the
+  full causal relation is closed, even for paths that leave a chart.
 * TimedFlow.incomplete starts with compact causal diamonds, a Cauchy
   time function, a complete timelike flow, local normal and corner
   properties, adapted charts and the screen equations. It derives the
@@ -250,3 +255,11 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.ReplicaCutoff.normalized
 #print axioms FromAxioms.ReplicaCutoff.differences
 #print axioms FromAxioms.ReplicaCutoff.scaling
+#print axioms FromAxioms.CausalPatches.Patch.escape
+#print axioms FromAxioms.CausalPatches.compact_past
+#print axioms FromAxioms.CausalPatches.LocalLink.last_entry
+#print axioms FromAxioms.CausalPatches.interpolate
+#print axioms FromAxioms.CausalPatches.Crossing.ends
+#print axioms FromAxioms.CausalPatches.Section.through
+#print axioms FromAxioms.CausalPatches.Section.closed
+#print axioms FromAxioms.CausalPatches.Section.diamond
