@@ -1,25 +1,29 @@
-import FromAxioms.MeasureWard
-import FromAxioms.SpacetimeFields
-import FromAxioms.ActionCovariance
+import FromAxioms.ObserverSpectrum
+import FromAxioms.ActionSeries
 
 /-!
-# Checks for the three cited nodes in Status order
+# Checks for the three former citations in Status order
 
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.MeasureWard FromAxioms.SpacetimeFields FromAxioms.ActionCovariance
+lake build FromAxioms.ObserverSpectrum FromAxioms.ActionSeries
 lake env lean CheckCitedNodes.lean
 ```
 
-The following are mathematical theorems with hypotheses. The first
-takes the mode spectrum and gauge invariance of the chiral measure as
-input. The second uses linear vacuum states, positive covariant spectra,
-local cyclicity, a common spacelike exchange law of unknown sign and a
-family of real spacelike tests for an active component. The third
-classifies local polynomials for the minimal family and one doublet
-at the stated derivative and dimension bounds. The metric change and
-surface identities state the additional hypotheses they require.
+These are mathematical theorems with physical hypotheses. For the
+minimal family two flat flux probes suffice. The more general list
+of multiplets uses an invariant chiral measure in two backgrounds.
+
+The spin proof can now take no signalling in a two-copy lab, translations
+and an energy floor for filtered states in every frame. It still needs
+the fields, local access to their paired products, cyclic vacuum, packet
+representation, component transformation laws and separated tests.
+
+The leading-action estimate covers absolutely convergent local expansions
+with the stated field content, symmetries and conjugation rules. The two
+gradings count engineering dimension and derivatives. The metric change
+and surface identities state the additional hypotheses they require.
 
 Check the actual conclusions as well as the terms compiled by Lean.
 -/
@@ -33,6 +37,11 @@ example (R : Regulator) (B C : Background) (l : List Kind) (hl : AnomalyTraces.A
     (hi : ChiralRegulator.index B ≠ ChiralRegulator.index C) (h : consistent R B C l) :
     strongSum l = 0 ∧ weakSum l = 0 ∧ gravitySum l = 0 ∧ cubicSum l = 0 :=
   gauge_anomaly_cancellation R B C l hl hi h
+
+example {m : ℕ} (hm : 0 < m) (q r : ℝ) :
+    (FluxPump.admits (ChargeTests.copies m (family q r)) 0 0 ∧
+      FluxPump.admits (ChargeTests.copies m (family q r)) 0 1) ↔ q = 2/3 ∧ r = -1 :=
+  FluxPump.family_iff hm q r
 
 end Anomaly
 
@@ -48,6 +57,20 @@ example {ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     (Even n → φ.X i f * φ.X j g = φ.X j g * φ.X i f) ∧
     (Odd n → φ.X i f * φ.X j g = -(φ.X j g * φ.X i f)) :=
   SpacetimeFields.general_spin_statistics φ L ha hu hd active locality i j f g sep
+
+open ObserverSpectrum
+
+example {ι F H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [AddCommGroup F] [Module ℂ F] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {n : ℕ} (M : Multiplet ι F H E n) (D : LocalPairs.Lab (field M))
+    (T : LocalPairs.Translations (field M)) (s2 : LocalPairs.causal (field M) D)
+    (ha : ∀ i, M.adj (M.adj i) = i)
+    (hu : ∀ i, M.up (M.adj i) = M.up i) (hd : ∀ i, M.down (M.adj i) = M.down i)
+    (active : ∃ i v, M.X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests (field M) i))
+    (i j : ι) (f g : F) (sep : M.sep f g) :
+    (Even n → M.X i f * M.X j g = M.X j g * M.X i f) ∧
+    (Odd n → M.X i f * M.X j g = -(M.X j g * M.X i f)) :=
+  ObserverSpectrum.general_spin_statistics M D T s2 ha hu hd active i j f g sep
 
 end Statistics
 
@@ -69,6 +92,20 @@ example {M : Type*} [AddCommGroup M] [Module ℂ M] {A : Type*} [AddCommGroup A]
   have result := ActionCovariance.leading_gravity_matter_action P hn hi h eval zero real
   exact ⟨result.1.mp allowed,result.2 allowed⟩
 
+open ActionSeries
+
+example {M : Type*} [AddCommGroup M] [Module ℂ M] {n : ℕ} {q r : ℝ} (P : Word → M)
+    (hn : 0 < n) (h₀ : FluxPump.admits (ChargeTests.copies n (family q r)) 0 0)
+    (h₁ : FluxPump.admits (ChargeTests.copies n (family q r)) 0 1)
+    (symm : ActionSeries.symmetric P q r) (eval : Word → M → ℂ)
+    (zero : ∀ w, eval w 0 = 0)
+    (real : ∀ w ∈ yukawa, eval (bar w) (P (bar w)) = star (eval w (P w)))
+    (abs : Summable fun w => ‖eval w (P w)‖)
+    {t s : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) (hs : s ∈ Set.Icc (0:ℝ) 1) :
+    ‖(∑' w, scaled t s eval w (P w)) - five (retained P) (scaled t s eval)‖ ≤
+      (t^5 + s^3) * ∑' w, ‖eval w (P w)‖ :=
+  (ActionSeries.leading_gravity_matter_action P hn h₀ h₁ symm eval zero real abs).2 t ht s hs
+
 end Action
 
 open Lean Elab Command
@@ -82,6 +119,14 @@ run_cmd do
       #[``ChiralMeasure.character, ``RegulatedWard.current_limit]),
     ("gauge-anomaly-cancellation", ``MeasureWard.polarization,
       #[``ChiralMeasure.criterion, ``RegulatedWard.test, ``WardTraces.universal]),
+    ("gauge-anomaly-cancellation", ``FluxPump.family_iff,
+      #[``FluxPump.gauge_anomaly_cancellation, ``FluxPump.necessary, ``FluxPump.closed,
+        ``FluxPump.net, ``FluxPump.total, ``FluxPump.count, ``FluxPump.difference,
+        ``TorusIndex.index_eq, ``TorusIndex.dimension, ``TorusIndex.kernel,
+        ``TorusIndex.differential, ``TorusIndex.opposite, ``FluxPump.realizable,
+        ``FluxPump.route, ``Charges.charges_forced]),
+    ("gauge-anomaly-cancellation", ``FluxPump.all_tests,
+      #[``FluxPump.family_iff, ``RegulatedWard.test_iff, ``WardTraces.universal]),
     ("general-spin-statistics", ``SpectralFields.every_pair,
       #[``SpectralFields.general_spin_statistics, ``SpectralFields.polarization,
         ``InteractingStatistics.separating, ``LorentzSpectrum.covariance,
@@ -90,6 +135,19 @@ run_cmd do
     ("general-spin-statistics", ``SpacetimeFields.general_spin_statistics,
       #[``SpacetimeFields.narrow, ``SpacetimeFields.limit, ``SpectralFields.polarization,
         ``InteractingStatistics.signal, ``SpacelikeBoundary.exchange]),
+    ("general-spin-statistics", ``ObserverSpectrum.general_spin_statistics,
+      #[``ObserverSpectrum.support, ``ObserverSpectrum.window, ``ObserverSpectrum.cone,
+        ``ObserverSpectrum.covariance, ``LocalPairs.general_spin_statistics,
+        ``LocalPairs.move_pair, ``LocalPairs.exchange, ``LocalPairs.doubled,
+        ``LocalPairs.remote, ``LocalPairs.extend, ``PremiseLinks.commute_of_noSignal,
+        ``SpacetimeFields.general_spin_statistics, ``SpacelikeBoundary.positive]),
+    ("leading-gravity-matter-action", ``ActionSeries.in_every_gauge,
+      #[``ConnectionJets.factor, ``ConnectionJets.invariant, ``ConnectionJets.normal,
+        ``ConnectionJets.all_curvatures, ``ActionSeries.leading_gravity_matter_action,
+        ``ActionSeries.decomposition, ``ActionSeries.tailBound, ``ActionSeries.small,
+        ``ActionSeries.selection, ``ActionSeries.first_order, ``ActionSeries.integer_dimension,
+        ``ActionCovariance.parity, ``ActionCovariance.alternating, ``ActionBasis.classification,
+        ``FluxPump.gauge_anomaly_cancellation, ``ActionBasis.decompose, ``LeadingAction.three]),
     ("leading-gravity-matter-action", ``ActionCovariance.leading_gravity_matter_action,
       #[``ActionCovariance.parity, ``ActionCovariance.alternating, ``ActionBasis.classification,
         ``ChiralMeasure.gauge_anomaly_cancellation, ``MatterVertices.pairs, ``ActionBasis.decompose]),
@@ -130,11 +188,14 @@ run_cmd do
     IO.println s!"{id}  {target}  ({sources.size} checked dependencies)"
   let modules : Array Name := #[
     `FromAxioms.ChiralMeasure, `FromAxioms.MeasureWard,
+    `FromAxioms.TorusIndex, `FromAxioms.FluxPump,
     `FromAxioms.LorentzSpectrum, `FromAxioms.InteractingStatistics,
     `FromAxioms.SpacelikeSmearing, `FromAxioms.SpacelikeBoundary, `FromAxioms.SpectralFields,
-    `FromAxioms.SpacetimeFields, `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions,
+    `FromAxioms.SpacetimeFields, `FromAxioms.LocalPairs, `FromAxioms.ObserverSpectrum,
+    `FromAxioms.ActionBasis, `FromAxioms.SpinorContractions,
     `FromAxioms.InternalContractions,
-    `FromAxioms.ActionBoundary, `FromAxioms.LeadingAction, `FromAxioms.ActionCovariance]
+    `FromAxioms.ActionBoundary, `FromAxioms.LeadingAction, `FromAxioms.ActionCovariance,
+    `FromAxioms.ConnectionJets, `FromAxioms.ActionSeries]
   let mut count := 0
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "Module not loaded {mod}"

@@ -579,6 +579,8 @@ import FromAxioms.SpacelikeSmearing
 import FromAxioms.SpacelikeBoundary
 import FromAxioms.SpectralFields
 import FromAxioms.SpacetimeFields
+import FromAxioms.LocalPairs
+import FromAxioms.ObserverSpectrum
 import FromAxioms.ChiralMeasure
 import FromAxioms.MeasureWard
 import FromAxioms.TorusIndex
@@ -589,6 +591,8 @@ import FromAxioms.InternalContractions
 import FromAxioms.ActionBoundary
 import FromAxioms.LeadingAction
 import FromAxioms.ActionCovariance
+import FromAxioms.ConnectionJets
+import FromAxioms.ActionSeries
 
 /-!
 # From axioms
@@ -872,6 +876,7 @@ Each file follows one step of the page.
 | 9 | `WeakFieldPackets`, `MetricResponse` | long-wavelength coverage and regularity for the metric response derived by varying the independent connection |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `LorentzSpectrum`, `InteractingStatistics`, `SpacelikeSmearing`, `SpacelikeBoundary`, `SpectralFields`, `SpacetimeFields` | the spin-statistics rule for interacting fields with spacelike tests of finite width |
+| 8 | `LocalPairs`, `ObserverSpectrum` | derive the exchange rule from two-copy no-signalling and observer energy tests under the field hypotheses |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
 | 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
@@ -883,6 +888,7 @@ Each file follows one step of the page.
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
 | 11 | `ActionBasis`, `SpinorContractions`, `InternalContractions`, `ActionBoundary`, `LeadingAction`, `ActionCovariance` | classification of the leading local action for minimal fermion families and a single scalar doublet |
+| 11 | `ConnectionJets`, `ActionSeries` | gauge-invariant first derivatives and the remainder in a convergent local expansion |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
