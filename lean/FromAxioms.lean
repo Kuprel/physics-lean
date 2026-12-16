@@ -1046,6 +1046,7 @@ import FromAxioms.HeatInsertions
 import FromAxioms.TwoTimeLimit
 import FromAxioms.WeakEdge
 import FromAxioms.SchwartzEdge
+import FromAxioms.TubeEdge
 import FromAxioms.TubeGrowth
 import FromAxioms.ComplexOrbit
 import FromAxioms.StoneMultiplier
@@ -1281,6 +1282,7 @@ Each file follows one step of the page.
 | 4 | `TwoTimeLimit` | Convergence on the product of two complex time half-planes from uniform polynomial growth and rapid convergence on the Euclidean quadrant |
 | 4 | `WeakEdge` | Distributional boundary limits from a transport equation and a polynomial bound uniform in test functions |
 | 4 | `SchwartzEdge` | Tempered boundary distribution for polynomially controlled transport in any finite dimension |
+| 4 | `TubeEdge` | Joint tempered boundary of a holomorphic function of two times with polynomial growth |
 | 4 | `TubeGrowth` | Polynomial growth at both real edges by choosing the moment order in the three-lines inequality |
 | 4 | `ComplexOrbit` | Complexification of real excitations with an orthogonal vacuum and preservation of the heat bound |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
