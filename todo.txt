@@ -571,9 +571,6 @@ ads-scalar-modes
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
 
 purification
-  - Every finite bipartite pure state admits Schmidt decomposition. Purifications
-    agree up to an environment unitary after enlargement. Every finite ensemble of
-    the reduced state arises by measuring its purifier.
   - Root fidelity F equals the maximal purification overlap. Trace distance D
     obeys 1−F ≤ D ≤ √(1−F²). Channels cannot increase D or decrease F.
 

@@ -161,6 +161,7 @@ import FromAxioms.ProductLimits
 import FromAxioms.JointProducts
 import FromAxioms.Laboratory
 import FromAxioms.Entanglement
+import FromAxioms.Purifier
 import FromAxioms.StrongSubadditivity
 import FromAxioms.EntropySplitting
 import FromAxioms.ClassicalContinuity
@@ -1122,6 +1123,7 @@ Each file follows one step of the page.
 | 4, 5 | `QuantumOperations`, `QuantumFaces`, `QuantumPairExample`, `QuantumExample` | the witness |
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
+| 5 | `Purifier` | Schmidt decomposition, unitary equivalence after padding and realization of ensembles |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
 | 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |

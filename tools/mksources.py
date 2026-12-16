@@ -173,6 +173,7 @@ ORDER = [
     ('QuantumExample', '4, 5 · QuantumExample', 'FromAxioms/QuantumExample.lean'),
     ('QuantumConsequences', '4, 5 · QuantumConsequences', 'FromAxioms/QuantumConsequences.lean'),
     ('Entanglement', '5 · Entanglement', 'FromAxioms/Entanglement.lean'),
+    ('Purifier', '5 · Purifier', 'FromAxioms/Purifier.lean'),
     ('StrongSubadditivity', '5 · Strong subadditivity', 'FromAxioms/StrongSubadditivity.lean'),
     ('EntropySplitting', '5 · EntropySplitting', 'FromAxioms/EntropySplitting.lean'),
     ('ClassicalContinuity', '5 · ClassicalContinuity', 'FromAxioms/ClassicalContinuity.lean'),
