@@ -1,4 +1,4 @@
-import FromAxioms.WernerPair
+import FromAxioms.TwoQubitPPT
 import FromAxioms.SchmidtProtocol
 import FromAxioms.SpinCHSH
 import FromAxioms.PointerDilation
@@ -10,6 +10,7 @@ import FromAxioms.TimelikeFocusing
 #print axioms FromAxioms.WernerPair.separable_ppt
 #print axioms FromAxioms.WernerPair.separable_iff
 #print axioms FromAxioms.WernerPair.ppt_iff_separable
+#print axioms FromAxioms.PPT.iff_separable
 #print axioms FromAxioms.SchmidtProtocol.nielsen
 #print axioms FromAxioms.SchmidtProtocol.two_level
 #print axioms FromAxioms.SpinCHSH.sharp

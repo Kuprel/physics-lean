@@ -6,10 +6,6 @@ charged-scalar-field
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
 
-locc-entanglement
-  For arbitrary two-qubit states, positivity of the partial transpose implies
-  separability.
-
 electron-shells
   - The fermionic kinetic energy bound by a positive multiple of ∫ρ^(5/3) and the
     electrostatic inequality imply a lower energy bound linear in particle count
