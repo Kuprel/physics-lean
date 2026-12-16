@@ -25,9 +25,10 @@ adds the finite clock clause of A19. The general frame comparison alone
 does not impose time regularity. A20 and A21 refer to
 the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
-A23 to A26 refer to one realizable neutral
-pair, with signed inward acceleration measured beyond the sum of the
-radii. Subtract the screen's own field before comparing accelerations.
+HilbertClocks.lean, ChannelReadings.lean, LocalGenerators.lean and
+VectorReadings.lean state the experiment-specific clauses below.
+A23 to A26 refer to one realizable neutral pair, with signed inward
+acceleration measured beyond the sum of the radii. Subtract the screen's own field before comparing accelerations.
 
 Extra model hypotheses are listed under ASSUMPTIONS in todo.txt. A
 conditional theorem does not establish those hypotheses.
@@ -158,6 +159,10 @@ A19. Local relativity
 FromAxioms.SourceNode.A19
 FromAxioms.SourceNode.A19.finiteClock
 FromAxioms.SourceNode.A19.records
+FromAxioms.SourceNode.A19.hilbertClock
+FromAxioms.SourceNode.A19.collision
+FromAxioms.SourceNode.A19.nullChart
+FromAxioms.SourceNode.A19.flux
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -174,6 +179,36 @@ probability is positive. A local handoff is possible at coincident labels.
 Two possible transfers sharing an intermediate event can be relayed.
 Each possible event pair counts as a controlled influence for A20 and A21,
 using its measured time and distance in every frame.
+
+For an isolated Hilbert system, each reading t labels a reversible map
+D(t) from a common reference, preserving complex overlaps measured with a
+phase reference. To go from a to b, undo D(a) and apply D(b). The distance
+of the output to any reference vector is unchanged by shifting both times.
+For each input and reference this distance from time zero is Borel
+measurable in the end time. For each input a countable set of sampling
+times approximates every output from time zero to arbitrary accuracy.
+
+For each available collision link, compare the same binary soft-emission
+experiment in two descriptions of its polarization. The two incoming
+energies are positive and the deflection transfers nonzero transverse
+momentum. Use the positive z direction and a single shift along the
+transverse y axis. In each description the signed reading (p(t)−1/2)/t
+as t approaches zero from above tends to the spin-two soft factor for the
+measured momenta and couplings in that description. The comparison uses
+the same outcome and protocol. This clause does not require every pair
+of species to collide.
+
+A local null-ray experiment specifies a smooth symmetric metric and
+smooth inverse in the chart, with the Minkowski metric at the initial
+event. Its initial tangent is a nonzero null vector. No interval of
+geodesic existence is prescribed.
+
+In a flat orthonormal chart, sample the skew field strength on the four
+coordinate lines through an event. For differentiable profiles with the
+same value there, the sum of signed face differences divided by the
+separation tends to the measured current as the separation shrinks.
+For component b the difference along axis a uses the component F_ab,
+with a minus sign for the time axis and a plus sign for spatial axes.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20
@@ -203,8 +238,14 @@ The upper bound need not be sharp.
 
 A22. Energy lower bound
 FromAxioms.SourceNode.A22
+FromAxioms.SourceNode.A22.vectorTrials
 Every defined physical time-translation generator has a spectrum bounded
 below.
+
+In a quadratic two-vector experiment with positive heavy mass, one
+physical generator with closed spectrum and one vacuum offset serve all
+trials. For each trial and every positive tolerance an attainable energy
+is at most the offset plus the trial energy plus the tolerance.
 
 A23. Attraction
 FromAxioms.SourceNode.A23
@@ -222,6 +263,13 @@ For some integer n ≥ 1 and constants c,R > 0, every r > R satisfies rⁿ
 
 A26. No arbitrarily strong shielding
 FromAxioms.SourceNode.A26
+FromAxioms.SourceNode.A26.isolation
 A single positive fraction of the bare signal survives every admissible
 screen at every allowed separation, after subtracting the screen’s own
 pull.
+
+At each sufficiently large fixed separation, admissible screens can
+isolate the proposed gravitational channel to arbitrary accuracy. The
+isolated response is a finite sum of species contributions, each weighted
+by that species’ coupling to the channel. The species and response
+coefficients can depend on the separation. No perfect screen is required.

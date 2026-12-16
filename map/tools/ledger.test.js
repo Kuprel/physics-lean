@@ -104,15 +104,24 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.equal(rows.filter(r => r.n.id === id).length, 1, id);
     assert.ok(!columns.some(c => c.id === id), id);
   }
-  for (const [from, to] of [['gauge-anomaly-cancellation', 'leading-gravity-matter-action'],
-    ['light-sheet-regularity', 'light-sheet-entropy-bound']]) {
+  // The local solution and the integral for an already specified family
+  // of arcs use the same extension theorem.
+  const extension = 'MetricLightSheets:Arc.exists_extension';
+  assert.equal(m.byId['light-sheet-regularity'].mainProof, 'LocalGenerators:light_sheet');
+  assert.ok(m.byId['light-sheet-regularity'].lean.includes(extension));
+  for (const [from, to, endpoint] of [
+    ['gauge-anomaly-cancellation', 'leading-gravity-matter-action'],
+    ['light-sheet-regularity', 'light-sheet-entropy-bound', extension]
+  ]) {
     const link = links[from + '>' + to];
     assert.equal(link.kind, 'proof');
     assert.equal(link.path[0], m.byId[to].mainProof);
-    assert.equal(link.path.at(-1), m.byId[from].mainProof);
+    assert.equal(link.path.at(-1), endpoint || m.byId[from].mainProof);
   }
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
+    'positive-energy-spectrum': ['given-observer-energy-positivity'],
+    'positive-energy-classification': ['given-observer-energy-positivity'],
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'gauge-anomaly-cancellation': ['given-fermion-family', 'given-polarization-intensities'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
@@ -253,7 +262,7 @@ test('the finite clock proof uses A19 and keeps general translations separate', 
   const proof = 'SchrodingerEvolution:FromAxioms.FiniteData.schrodinger_evolution';
   const clock = 'FiniteClock:FromAxioms.FiniteData.finite_clock_law';
   const clause = 'FiniteClock:FromAxioms.SourceNode.A19.finiteClock';
-  const finite = 'schrodinger-evolution', general = 'given-stationary-time-law';
+  const finite = 'schrodinger-evolution', general = 'stationary-time-law';
   assert.equal(m.byId[finite].mainProof, proof);
   assert.equal(m.byId['finite-clock-law'].mainProof, clock);
   assert.deepEqual(new Set(m.info['finite-clock-law'].leanAxioms),
@@ -269,10 +278,12 @@ test('the finite clock proof uses A19 and keeps general translations separate', 
   assert.equal(links['finite-quantum-reconstruction>' + finite].path.at(-1),
     m.byId['finite-quantum-reconstruction'].mainProof);
   assert.equal(links[finite + '>continuous-unitary-lift'].path.at(-1), proof);
-  for (const id of ['stone-generator', 'joint-momentum-measure']) {
+  for (const id of ['stone-generator', 'joint-momentum-measure'])
     assert.ok(m.info[id].ancestors.has(general));
-    assert.equal(m.info[id].strict, false);
-  }
+  assert.equal(m.info['stone-generator'].strict, true);
+  assert.equal(m.info['joint-momentum-measure'].strict, false);
+  assert.equal(links[general + '>stone-generator'].path.at(-1), m.byId[general].mainProof);
+  assert.equal(links[general + '>joint-momentum-measure'].suppliedBy, m.byId[general].mainProof);
 });
 
 test('all green map results have checked foundations and agree with Status', () => {

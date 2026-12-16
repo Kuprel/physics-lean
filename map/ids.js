@@ -4,6 +4,11 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-stationary-time-law': 'stationary-time-law',
+    'given-static-response': 'static-response',
+    'given-collision-tests': 'collision-tests',
+    'given-null-generator': 'null-generator',
+    'given-two-derivative-electromagnetism': 'two-derivative-electromagnetism',
     'given-signal-access': 'signal-access',
     'given-inertial-frame-action': 'inertial-frame-action',
     'given-spacelike-commutation': 'spacelike-commutation',
@@ -19,7 +24,7 @@
     'given-field': 'given-free-field-modes',
     'given-particle-content': 'pair-freeze-out',
     'given-cast': 'given-fermion-family',
-    'given-vector-equation': 'given-two-derivative-electromagnetism',
+    'given-vector-equation': 'two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',
     'given-horizon-state': 'given-stationary-horizon-correlator',

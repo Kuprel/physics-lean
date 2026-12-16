@@ -43,7 +43,7 @@ window.MAP_BRANCHES = [
       "register-calibration",
       "observed-laboratories",
       "test-limit-closure", "exact-bit-tests", "exact-laboratory-tests",
-      "given-stationary-time-law", "finite-clock-law",
+      "stationary-time-law", "finite-clock-law",
       "measurement-mixtures",
       "test-extension",
       "pair-trace-rule", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
@@ -122,7 +122,7 @@ window.MAP_BRANCHES = [
       "qed-renormalization", "uehling-potential", "phase-charge", "maxwell-potentials",
       "retarded-maxwell", "yang-mills-equations", "flux-quantization", "ring-current",
       "hall-conductance", "wilson-lattice", "gauge-vertices", "brst-identity",
-      "given-scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "given-two-derivative-electromagnetism",
+      "given-scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "two-derivative-electromagnetism",
       "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
       "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
     ] },
@@ -150,8 +150,8 @@ window.MAP_BRANCHES = [
     more: [
       "normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data",
       "adm-mass", "spherical-vacuum", "schwarzschild-orbits",
-      "given-static-response",
-      "given-collision-tests",
+      "static-response",
+      "collision-tests",
       "static-signal-tail",
       "nonzero-matter-coupling",
       "given-stable-quadratic-energy", "given-collider-response-scale", "given-regular-metric-response", "given-wave-spectrum", "given-connected-collisions",
@@ -168,7 +168,7 @@ window.MAP_BRANCHES = [
       "black-hole-area-entropy": "Black-hole entropy"
     },
     more: [
-      "given-null-generator", "given-scalar-wedge-vacuum", "given-stationary-horizon-geometry",
+      "null-generator", "given-scalar-wedge-vacuum", "given-stationary-horizon-geometry",
       "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"

@@ -167,6 +167,59 @@ test('finite locality, channels and copying have checked paths without assuming 
   }
 });
 
+test('five experimental laws use the approved sources in both Map and Status', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const ledger = graph.ledger({ listedOnly: true }).rows;
+  const todo = read('todo.txt').split('\n');
+  const a19 = 'a19-local-relativity', a22 = 'a22-energy-lower-bound';
+  const a25 = 'a25-inverse-power-lower-bound', a26 = 'a26-no-arbitrarily-strong-shielding';
+  const clock = 'stationary-time-law', screen = 'static-response', linksTest = 'collision-tests';
+  const ray = 'null-generator', vector = 'two-derivative-electromagnetism';
+  for (const [id, clauses] of [
+    [clock, [[a19, 'HilbertClocks:FromAxioms.SourceNode.A19.hilbertClock']]],
+    [screen, [[a26, 'ChannelReadings:FromAxioms.SourceNode.A26.isolation']]],
+    [linksTest, [[a19, 'ChannelReadings:FromAxioms.SourceNode.A19.collision']]],
+    [ray, [[a19, 'LocalGenerators:FromAxioms.SourceNode.A19.nullChart']]],
+    [vector, [[a19, 'VectorReadings:FromAxioms.SourceNode.A19.flux'],
+      [a22, 'VectorReadings:FromAxioms.SourceNode.A22.vectorTrials']]]
+  ]) {
+    const old = 'given-' + id;
+    assert.equal(canonical(old), id);
+    assert.equal(byId[id].k, 'pr');
+    assert.ok(!status.assumptionIds.includes(old));
+    assert.ok(!todo.includes(old));
+    assert.deepEqual(new Set(status.leanAxioms[id]), new Set(clauses.map(([source]) => source)));
+    assert.ok(graph.info[id].strict, id);
+    assert.ok(ledger.find(row => row.n.id === id).done, id);
+    for (const [source, target] of clauses) {
+      const link = links[source + '>' + id];
+      assert.equal(link.kind, 'premise');
+      assert.equal(link.path[0], byId[id].mainProof);
+      assert.equal(link.path.at(-1), target);
+    }
+  }
+  assert.equal(canonical('given-vector-equation'), vector);
+  assert.deepEqual(new Set(status.leanAxioms['nonzero-matter-coupling']), new Set([a25, a26]));
+  for (const [from, to] of [[clock, 'stone-generator'], [screen, 'nonzero-matter-coupling'],
+    [linksTest, 'universal-gravitational-coupling'], [ray, 'light-sheet-regularity']]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path.at(-1), byId[from].mainProof);
+  }
+  for (const [to, name] of [['physical-wave-polarizations', 'polarization'],
+    ['maxwell-static-exchange', 'exchange'], ['external-leg-factorization', 'mixed'],
+    ['tree-level-soft-poles', 'scalar'], ['dirac-soft-photon-emission', 'spinor'],
+    ['flat-spacetime-maxwell', 'flat'], ['curved-spacetime-maxwell', 'curved']]) {
+    const link = links[vector + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], 'VectorApplications:' + name);
+    assert.match(link.path.at(-1), /^VectorReadings:/);
+  }
+  for (const id of ['universal-gravitational-coupling', 'flat-spacetime-maxwell',
+    'external-leg-factorization', 'radiation-entropy-flux-bounds'])
+    assert.equal(graph.info[id].strict, false, id);
+});
+
 test('record transfers supply the signal cone, relay test and frame order', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const ledger = graph.ledger({ listedOnly: true }).rows;

@@ -58,6 +58,16 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   [FiniteClock](FromAxioms/FiniteClock.lean#L47) adds the finite clock clause
   of A19. The earlier frame comparison retains its original scope.
   These are predicates. Their scope is the experiment supplied to a theorem.
+* [Hilbert clocks](FromAxioms/HilbertClocks.lean) derive unitary evolution
+  and its generator from the phase-sensitive comparisons in A19.
+* [Channel readings](FromAxioms/ChannelReadings.lean) identify a nonzero source
+  from A25 and A26 and test deflections using A19. The argument applies on
+  each link, leaving the connectivity of the collision network separate.
+* [Local generators](FromAxioms/LocalGenerators.lean) construct and transport
+  a null ray from A19 chart data on a positive local interval.
+* [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and
+  A22 energy trials. [Applications](FromAxioms/VectorApplications.lean)
+  use the derived equation for electromagnetic waves and static currents.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are
@@ -90,7 +100,7 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   give a finite preparation basis and separating tests.
   [Steinhaus's theorem](FromAxioms/MeasurableClock.lean#L19) then gives
   continuity. One Hamiltonian describes the original evolution on
-  every interval. This result leaves the general Hilbert-space case open.
+  every interval. The separate Hilbert clock clause covers general spaces.
 * [FiniteSources](FromAxioms/FiniteSources.lean#L72) proves
   `FiniteData.finite_quantum_reconstruction` under the strengthened A1–A18.
   The bit has weighted dimension four. For every positive size the

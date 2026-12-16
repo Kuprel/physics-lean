@@ -4,12 +4,17 @@ Each row lists an earlier bookmark and its current destination. Links open the l
 
 Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies assumptions. The source predicates use the Lean namespace `FromAxioms.SourceNode`.
 
-The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
+The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (27)
+## Assumptions (32)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-stationary-time-law` | [`stationary-time-law`](https://kuprel.github.io/physics-lean/#stationary-time-law) |
+| `given-static-response` | [`static-response`](https://kuprel.github.io/physics-lean/#static-response) |
+| `given-collision-tests` | [`collision-tests`](https://kuprel.github.io/physics-lean/#collision-tests) |
+| `given-null-generator` | [`null-generator`](https://kuprel.github.io/physics-lean/#null-generator) |
+| `given-two-derivative-electromagnetism` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-signal-access` | [`signal-access`](https://kuprel.github.io/physics-lean/#signal-access) |
 | `given-inertial-frame-action` | [`inertial-frame-action`](https://kuprel.github.io/physics-lean/#inertial-frame-action) |
 | `given-spacelike-commutation` | [`spacelike-commutation`](https://kuprel.github.io/physics-lean/#spacelike-commutation) |
@@ -25,7 +30,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
 | `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The independent inputs are `given-fermion-family`, `given-free-light-mode` and `given-charged-species`. |
 | `given-cast` | [`given-fermion-family`](https://kuprel.github.io/physics-lean/#given-fermion-family) |
-| `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
+| `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |

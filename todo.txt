@@ -34,15 +34,6 @@ given-scattering-process
   positive frequencies. Frame comparisons have covariant data and nonzero hard
   amplitude.
 
-given-static-response
-  If all species decouple from the proposed gravitational channel, the bare
-  acceleration of the neutral pair in A25 is zero at every sufficiently large
-  separation.
-
-given-collision-tests
-  Each collision link transfers nonzero momentum and preserves the soft factor in
-  both tested directions.
-
 given-connected-collisions
   Every two species in the gravitational channel are connected by a chain of
   physically available deflecting collisions.
@@ -54,12 +45,6 @@ given-regular-metric-response
 given-wave-spectrum
   The momentum spectrum is covariant. For every observable wave with momentum p,
   its closure contains p or −p.
-
-given-two-derivative-electromagnetism
-  The flat vector equation has order at most two and agrees with the measured
-  first-order law on affine fields. Below the heavy mass, each trial energy of
-  the quadratic two-vector model bounds an attainable energy from above, with
-  one vacuum offset and one A22 generator for all trials.
 
 given-free-light-mode
   For positive heavy mass and the calibrated trial energies, the source-free
@@ -76,11 +61,6 @@ given-polarization-intensities
   common polarization offset, I(+1)−I(0) and I(−1)−I(0) tend to zero as the array
   grows.
 
-given-stationary-time-law
-  For general Hilbert spaces, derive unitary propagators that compose across
-  intervals, are invariant under a common shift of both times and act
-  continuously on each vector. The finite case follows from A1 to A19.
-
 given-charged-species
   A species of nonzero electric charge exists for the like-charge exchange
   experiment.
@@ -94,9 +74,9 @@ given-ads-einstein-equation
   The AdS metric in the chosen dimension satisfies the vacuum equation G + Λg = 0
   for Λ < 0.
 
-given-null-generator
-  The metric is smooth, symmetric and nondegenerate on the chart. The chosen
-  geodesic has a finite parameter interval and a nonzero null initial tangent.
+given-observer-energy-positivity
+  With a common vacuum normalization, energy is nonnegative on every compact
+  spectral window in every future timelike direction.
 
 given-free-field-modes
   - Realize each spacelike free-field vacuum contraction with local insertions
@@ -289,10 +269,6 @@ given-isolated-rest-frame-slab
   Both beams sample the same body with conserved energy and momentum. The net
   end and side fluxes each vanish, and the total spatial momentum is zero in the
   frame used to measure the slab width.
-
-given-observer-energy-positivity
-  With a common vacuum normalization, energy is nonnegative on every compact
-  spectral window in every future timelike direction.
 
 given-chiral-measure-invariance
   For the allowed multiplets and regulated chiral mode counts, the chiral measure

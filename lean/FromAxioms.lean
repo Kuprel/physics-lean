@@ -2,6 +2,11 @@ import FromAxioms.PhysicalSources
 import FromAxioms.PhysicalConsequences
 import FromAxioms.SignalCalibration
 import FromAxioms.RecordSignals
+import FromAxioms.HilbertClocks
+import FromAxioms.ChannelReadings
+import FromAxioms.LocalGenerators
+import FromAxioms.VectorReadings
+import FromAxioms.VectorApplications
 import FromAxioms.ScatteringSources
 import FromAxioms.FieldCalibration
 import FromAxioms.MatterCalibration
@@ -1315,6 +1320,10 @@ Each file follows one step of the page.
 | 6–11 | `PhysicalSources` | A19–A26 for local frames, propagation, spectra and neutral bodies |
 | Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
 | 6 | `RecordSignals` | Maximum attainable speed, the transfer cone, relay calibration and changes of chart from A19–A21 |
+| 6 | `HilbertClocks` | Stationary Hilbert propagation and Stone's generator from measured comparisons |
+| 9 | `ChannelReadings` | Limits of screen readings and binary collision tests |
+| 11 | `LocalGenerators` | Positive-length null generators from smooth local chart data |
+| 9, 11 | `VectorReadings`, `VectorApplications` | Flux calibration, spectral energy trials and their applications |
 | Across steps | `SignalCalibration`, `ScatteringSources` | Signal access, frame comparisons, scattering predictions and collision tests |
 | Across steps | `FieldCalibration`, `MatterCalibration`, `ProbeIntensities` | Weak response, stationary evolution, static light modes, thermometry and polarization shifts |
 | Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |
