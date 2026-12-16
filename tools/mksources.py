@@ -96,6 +96,7 @@ ORDER = [
     ('ScatteringExample', '9 · ScatteringExample', 'FromAxioms/ScatteringExample.lean'),
     ('ScatteringSources', 'Sources · ScatteringSources', 'FromAxioms/ScatteringSources.lean'),
     ('FieldCalibration', 'Sources · FieldCalibration', 'FromAxioms/FieldCalibration.lean'),
+    ('MetricReadings', '9 · MetricReadings', 'FromAxioms/MetricReadings.lean'),
     ('MatterCalibration', 'Sources · MatterCalibration', 'FromAxioms/MatterCalibration.lean'),
     ('ProbeIntensities', 'Sources · ProbeIntensities', 'FromAxioms/ProbeIntensities.lean'),
     ('HorizonCalibration', 'Sources · HorizonCalibration', 'FromAxioms/HorizonCalibration.lean'),

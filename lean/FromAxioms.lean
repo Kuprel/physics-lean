@@ -13,6 +13,7 @@ import FromAxioms.ScatteringReadings
 import FromAxioms.ScatteringExample
 import FromAxioms.ScatteringSources
 import FromAxioms.FieldCalibration
+import FromAxioms.MetricReadings
 import FromAxioms.MatterCalibration
 import FromAxioms.ProbeIntensities
 import FromAxioms.HorizonCalibration
@@ -1805,6 +1806,7 @@ Each file follows one step of the page.
 | 9 | `SpinTwoWaves`, `SpinTwoEquation`, `SpinTwoPeriod` | derive the weak Einstein equation and its source coefficient by varying a real wave over one period |
 | 9 | `SpinTwoShear`, `SpinTwoDynamics` | identify the action selected by stability, remove the divergence and compute the shear energy and the sign of the static response |
 | 9 | `WeakFrames`, `WeakAlignment`, `WeakPlane`, `WeakClassification` | derive the two-parameter conserved quadratic symbol from Lorentz covariance and symmetry |
+| 9 | `MetricReadings` | the weak metric response as a derivative of calibrated finite readings |
 | 9 | `WeakTaylor`, `WeakLimit`, `WeakResponse` | derive the long-wavelength limit of a smooth response and bound the fourth-order error in every direction |
 | 9 | `WeakSpectrum`, `WeakShear` | a positive spectral representation of one shear measurement forces a nonzero quadratic term and fixes its coefficient |
 | 9 | `WeakProfile`, `WeakExamples` | a nonreciprocal model with a massive correction and a fourth-order counterexample to symmetry alone |

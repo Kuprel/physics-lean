@@ -15,10 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-regular-metric-response
-  The weak metric response is linear, frame covariant, symmetric, transverse and
-  C⁴ at zero momentum.
-
 given-wave-spectrum
   The momentum spectrum is covariant. For every observable wave with momentum p,
   its closure contains p or −p.

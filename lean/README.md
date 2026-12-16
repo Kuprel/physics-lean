@@ -74,6 +74,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   connectivity from momentum exchange. On this same network the spin-two
   tests imply one nonzero coupling. A three-species chain suffices in the
   example, while two isolated pairs can have different couplings.
+* [Weak metric measurements](FromAxioms/MetricReadings.lean) derive the
+  unique linear response, its four momentum derivatives and the long-wave
+  error bound from A19. The stability argument still uses wave coverage
+  and the A22 energy floor.
 * [Local generators](FromAxioms/LocalGenerators.lean) construct and transport
   a null ray from A19 chart data on a positive local interval.
 * [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and

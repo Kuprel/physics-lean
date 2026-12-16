@@ -66,6 +66,9 @@ collision clause. CollisionCell.connected_collisions derives connectivity
 from the A19 closed-cell measurements. CollisionCell.universal combines
 these results for the same species and collision links. Separate pairs
 can pass every local comparison without sharing a coupling.
+MetricReadings.regular_metric_response derives regularity of the measured
+first variation from A19 and A19.metric. Its low_energy bound holds before
+the wave spectrum and energy floor enter MetricReadings.gravity.
 LocalGenerators.null_generator uses A19.nullChart for a positive local
 interval. Continuing to a prescribed distant endpoint needs more geometry.
 VectorReadings.two_derivative_electromagnetism combines A19.flux, A22 and
@@ -4714,6 +4717,11 @@ S33f  FromAxioms.SourceNode.A19.flux J
 S33g  FromAxioms.SourceNode.A19.closedCell meet cell
       Balanced transfers and a common limiting impulse profile
       CollisionCell.connected_collisions, CollisionCell.universal
+
+S33h  FromAxioms.SourceNode.A19.metric D p
+      Calibrated frame comparisons, finite drive balance tests and
+      joint smoothness near zero momentum and drive
+      MetricReadings.regular_metric_response, MetricReadings.low_energy
 
 A20. Forward causality
 ----------------------

@@ -376,6 +376,34 @@ test('closed-cell momentum and the same deflections give universal coupling', ()
   assert.ok(byId[cells].lean.includes('CollisionCell:separated_pairs'));
 });
 
+test('A19 gives the measured response and its error bound before the wave spectrum', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const rows = graph.ledger({ listedOnly: true }).rows;
+  const a19 = 'a19-local-relativity', response = 'regular-metric-response';
+  const order = 'two-derivative-gravity', spin = 'spin-two-reciprocity';
+  assert.equal(canonical('given-' + response), response);
+  assert.ok(!status.assumptionIds.includes('given-' + response));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + response));
+  assert.deepEqual(Array.from(links[a19 + '>' + response].path),
+    ['MetricReadings:regular_metric_response', 'MetricReadings:FromAxioms.SourceNode.A19.metric']);
+  for (const id of [response, order]) {
+    assert.deepEqual(Array.from(status.leanAxioms[id]), [a19], id);
+    assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
+  }
+  for (const [from, to] of [[response, order], [order, spin]]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[to].mainProof);
+    assert.equal(link.path.at(-1), byId[from].mainProof);
+    assert.ok(!link.breaks?.length);
+  }
+  assert.deepEqual(new Set(status.leanAxioms[spin]), new Set([a19, 'a22-energy-lower-bound']));
+  assert.equal(graph.info[spin].strict, false);
+  assert.ok(rows.find(r => r.n.id === spin).marks.some(d => d.id === 'given-wave-spectrum'));
+  assert.ok(byId[response].lean.includes('MetricReadings:excludes_contact'));
+  assert.ok(byId[response].lean.includes('MetricReadings:Example.finite_imbalance'));
+});
+
 test('every quantum result has a checked foundation in both Map and Status', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const rows = graph.ledger({ listedOnly: true }).rows;

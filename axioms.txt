@@ -26,7 +26,7 @@ does not impose time regularity. A20 and A21 refer to
 the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
 HilbertClocks.lean, ChannelReadings.lean, CollisionCell.lean,
-LocalGenerators.lean and VectorReadings.lean state the experiment-specific
+LocalGenerators.lean, MetricReadings.lean and VectorReadings.lean state the experiment-specific
 clauses below.
 ScatteringProbes.lean and ScatteringReadings.lean define the isolated
 scattering tests. LaboratoryNames.lean defines the optional presentations
@@ -178,6 +178,7 @@ FromAxioms.SourceNode.A19.records
 FromAxioms.SourceNode.A19.hilbertClock
 FromAxioms.SourceNode.A19.collision
 FromAxioms.SourceNode.A19.closedCell
+FromAxioms.SourceNode.A19.metric
 FromAxioms.SourceNode.A19.nullChart
 FromAxioms.SourceNode.A19.flux
 FromAxioms.SourceNode.A19.scattering
@@ -231,6 +232,26 @@ initial species. For any positive tolerance a run is available whose
 final readings differ from the profile by less than that tolerance in
 total absolute error over every finite set of species. The same run
 works for all such sets. No common relaxation time is prescribed.
+
+In a weak metric experiment the detector gives a table of signed
+readings D(k,h) for momentum k and a drive h with two ordered indices.
+At every k the detector is differentiable in h at zero drive. Near
+(k,h) = (0,0) the readings have five continuous joint derivatives.
+Subtract the undriven reading at the same momentum.
+
+For each Lorentz frame change L, compare two binary tests at sufficiently
+small positive drive strength t. One encodes the change in the reading
+for (k,t h) with L applied to both output indices. The other encodes the
+change measured at the transformed momentum and drive. Use the same
+one-to-one calibration from signed readings to probabilities for each
+component. This comparison includes the ordered calibration drives.
+
+For symmetric drives, reversing the two output indices changes the
+baseline-subtracted reading by at most C t² for small positive t.
+The same bound applies to the net momentum imbalance in each column.
+For column j, sum the entries in that column times the corresponding
+momentum components, with a minus sign on the time component. The
+bounds may depend on the drive, momentum and component.
 
 A local null-ray experiment specifies a smooth symmetric metric and
 smooth inverse in the chart, with the Minkowski metric at the initial
