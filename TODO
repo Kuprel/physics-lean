@@ -103,11 +103,6 @@ conditional-area-bound
 ASSUMPTIONS
 ===========
 
-given-entropy-flux-bounds
-  Derive the divergence of the entropy current in a relativistic dilute gas
-  from its collision operator and prove the H theorem. Identify the
-  additional bounds needed to control a derivative along one null generator.
-
 given-particle-content
   Derive the collision term and freeze-out equation for a specified stable
   massive species in a radiation-dominated background. Bound the error of a
