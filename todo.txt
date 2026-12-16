@@ -1049,10 +1049,6 @@ electron-shells
      and the critical temperature in the constant-density-of-states
      approximation.
 
-pauli-exclusion
-  Compute the leading low-temperature heat capacity of a three-dimensional
-  nonrelativistic free spin-half gas at fixed density.
-
 electron-g-factor
   Calculate the one-loop correction (g − 2)/2 = α/(2π).
 

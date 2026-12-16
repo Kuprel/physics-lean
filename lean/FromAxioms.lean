@@ -64,6 +64,12 @@ import FromAxioms.Spin
 import FromAxioms.Exchange
 import FromAxioms.FermiSphere
 import FromAxioms.FermiPressure
+import FromAxioms.FermiWindow
+import FromAxioms.FermiVariance
+import FromAxioms.FermiDOS
+import FromAxioms.FermiAverage
+import FromAxioms.FermiThermal
+import FromAxioms.FermiHeat
 import FromAxioms.ExchangePhases
 import FromAxioms.ParticleConfigurations
 import FromAxioms.PolygonalLoops
@@ -1069,6 +1075,7 @@ Each file follows one step of the page.
 | 7 | `GalileanKinematics`, `GalileanSpin`, `GalileanPackets`, `GalileanLimit`, `GalileanRotations`, `MassCentralCharge` | strong Galilean contraction of massive packets and the mass central charge |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
 | 8 | `FermiSphere`, `FermiPressure` | spin-half Fermi momentum, energy, cold pressure and the relativistic equation of state in both limits |
+| 8 | `FermiWindow`, `FermiVariance`, `FermiDOS`, `FermiAverage`, `FermiThermal`, `FermiHeat` | Fermi–Dirac thermal averages, the locally unique fixed-density branch and the linear low-temperature heat capacity |
 | 8 | `ExchangePhases`, `ParticleConfigurations`, `PolygonalLoops`, `SpatialExchange` | exchange phases of permutations and Artin braids, the configuration covering and the fundamental group in three dimensions |
 | 8 | `GeometricBraids` | the planar configuration group as geometric braids with the strand stacking law |
 | 8 | `PositiveBraids`, `CrossingTransport`, `PlanarCharts`, `PlanarMotions`, `BraidPresentation` | the Artin presentation of the planar configuration group by reading and realizing crossings |
