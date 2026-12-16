@@ -326,6 +326,8 @@ import FromAxioms.WaldEntropy
 import FromAxioms.PalatiniDensity
 import FromAxioms.RindlerCharge
 import FromAxioms.AreaCapacity
+import FromAxioms.RecordCuts
+import FromAxioms.EventRecords
 import FromAxioms.EntropyBalance
 import FromAxioms.SheetCausality
 import FromAxioms.SpacelikeProjection
@@ -1109,6 +1111,7 @@ Each file follows one step of the page.
 | The edge | `BirkhoffNull`, `BirkhoffChart` | Birkhoff uniqueness in double-null coordinates, including regular horizons and the bifurcation sphere |
 | The edge | `OrbitRadial` | Schwarzschild first integrals, circular orbits, weak-field precession, light bending and the one-way logarithmic delay |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
+| The edge | `RecordCuts`, `EventRecords` | joint readout, integer cut capacities and the causal obstruction on a closed expanding three-sphere |
 | The edge | `EntropyBalance`, `SheetCausality`, `SpacelikeProjection`, `TransverseBalance` | project the entropy bound onto a spacelike slice in an adapted null chart, including production and boundary flux |
 | The edge | `RecordCrossing`, `CrossingExamples` | derive the count bound for localized records and check a complete sheet and an escaping current |
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |

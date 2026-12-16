@@ -508,6 +508,8 @@ ORDER = [
     ('RecordCrossing', 'Edge · RecordCrossing', 'FromAxioms/RecordCrossing.lean'),
     ('CrossingExamples', 'Edge · CrossingExamples', 'FromAxioms/CrossingExamples.lean'),
     ('AreaCapacity', 'Edge · AreaCapacity', 'FromAxioms/AreaCapacity.lean'),
+    ('RecordCuts', 'Edge · RecordCuts', 'FromAxioms/RecordCuts.lean'),
+    ('EventRecords', 'Edge · EventRecords', 'FromAxioms/EventRecords.lean'),
     ('RegisterRegion', 'Edge · RegisterRegion', 'FromAxioms/RegisterRegion.lean'),
     ('Connections', 'Across steps · Connections', 'FromAxioms/Connections.lean'),
     ('Links', 'Across steps · Links', 'FromAxioms/Links.lean'),

@@ -511,15 +511,6 @@ superposed-causal-orders
   neither lab’s choice of instrument changes the other lab’s marginal
   outcome probabilities.
 
-jointly-accessible-records
-  Model signal paths by a finite directed acyclic graph of events. Each
-  link has an integer bit capacity and nonnegative travel time. All signals
-  obey a common finite speed limit. Place independent bits at vertices and
-  fix an observer event o. Prove the bits can be read jointly at o exactly
-  when each vertex set excluding o starts with at most as many bits as
-  its outgoing links can carry. Give a spatial ball in a closed expanding
-  universe whose records fail this test (https://arxiv.org/abs/hep-th/0203101).
-
 singlet-projective-visibility
   Let the critical visibility v* be the supremum of v in [0,1] for which
   every finite set of local projective measurements on NoisyBell.state v
