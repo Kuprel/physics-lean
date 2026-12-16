@@ -876,10 +876,7 @@ fine-structure-constant
      scheme.
 
 local-phase-invariance
-  1. For a charged particle on a ring with magnetic flux, derive the
-     flux-dependent energy levels and persistent current. Prove invariance
-     under shifts by an integer flux quantum.
-  2. For a gapped two-dimensional noninteracting periodic electron system,
+  1. For a gapped two-dimensional noninteracting periodic electron system,
      derive the linear response Hall conductivity as a Chern number. Prove
      its integrality and invariance under gap-preserving perturbations.
 

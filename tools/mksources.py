@@ -692,6 +692,8 @@ ORDER = [
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
     ('ChargeTransport', '9 · ChargeTransport', 'FromAxioms/ChargeTransport.lean'),
     ('MonopoleCharge', '9 · MonopoleCharge', 'FromAxioms/MonopoleCharge.lean'),
+    ('RingEigenstates', '9 · RingEigenstates', 'FromAxioms/RingEigenstates.lean'),
+    ('PersistentCurrent', '9 · PersistentCurrent', 'FromAxioms/PersistentCurrent.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
     ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
     ('YukawaIntegral', '9 · YukawaIntegral', 'FromAxioms/YukawaIntegral.lean'),
