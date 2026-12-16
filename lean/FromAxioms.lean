@@ -827,6 +827,7 @@ import FromAxioms.MovingChains
 import FromAxioms.ConnectedSpace
 import FromAxioms.QuarticPressure
 import FromAxioms.WickProjection
+import FromAxioms.ShellResponse
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1606,6 +1607,7 @@ Each file follows one step of the page.
 | 9 | `ConnectedSpace` | A nonzero connected tempered four-point functional with four independent spatial displacements and one relative real time in the gapped scalar state |
 | 9 | `QuarticPressure` | Uniform control of the Wick vertex expectation and the partition ratio under arbitrary changes in the interaction region at weak coupling |
 | 9 | `WickProjection` | Positive resolvent averages with mass-independent exponential decay and an explicit mean-square Wick error transferred to the interacting law |
+| 9 | `ShellResponse` | A mesh-independent bound for the change of local scalar moments under an arbitrary distant quartic perturbation of the interaction weights |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
