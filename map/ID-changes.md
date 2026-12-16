@@ -11,7 +11,8 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | Former ID | Current ID |
 | --- | --- |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
-| `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
+| `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The independent inputs are `given-fermion-family`, `given-free-light-mode` and `given-charged-species`. |
+| `given-cast` | [`given-fermion-family`](https://kuprel.github.io/physics-lean/#given-fermion-family) |
 | `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |

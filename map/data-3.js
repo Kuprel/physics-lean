@@ -30,7 +30,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`For identical copies of a minimal quark and lepton family, three intensity readings per probe force the four charge sums to vanish. Subtracting the readings cancels a common background. A second calculation starts from local electric flux balance.`,
       g: R`The main proof uses the family content and intensity comparisons on two flat probes. Another proof reconstructs a two-level detector. For realizable crossing currents it derives the same charge restrictions from frame-independent click probabilities. A separate proof for general allowed multiplets assumes invariance of the chiral measure on two backgrounds with different indices. Lean also relates four regulated intensity tests to the same sums.`,
       via: {
-        'given-particle-content': 'Charges:family',
+        'given-fermion-family': 'Charges:family',
         's1-relativity': ['FrameDetector:sameRun', 'FrameDetector:conservation'],
         'given-frame-detector-sources': ['FrameDetector:probe', 'FrameDetector:gauge_anomaly_cancellation'],
         'given-polarization-intensities': 'PolarizationRates:unchanged',
@@ -42,7 +42,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       },
       mainProof: 'PolarizationRates:charges',
       lean: ['FrameDetector:gauge_anomaly_cancellation', 'FrameDetector:from_laboratories', 'FrameDetector:family_test', 'FrameDetector:gauss', 'FrameDetector:conservation', 'FrameDetector:intensities', 'RayEmission:factor', 'TransitionMeter:exists_meter', 'PolarizationRates:charges', 'PolarizationRates:gauge_anomaly_cancellation', 'PolarizationRates:family_iff', 'PolarizationRates:measured', 'PolarizationRates:zero_iff', 'ChiralMeasure:gauge_anomaly_cancellation', 'ChiralMeasure:criterion', 'ChiralMeasure:family_iff', 'MeasureWard:current_from_measure', 'MeasureWard:polarization', 'TorusIndex:index_eq', 'FluxPump:gauge_anomaly_cancellation', 'FluxPump:all_tests', 'RegulatedWard:test_iff', 'NeutralSpectrum:full', 'UniversalWard:four_iff', 'WardTraces:selection', 'ChiralRegulator:sums', 'ChiralAlgebra:from_absorption'],
-      d: ['s1-relativity', 'given-frame-detector-sources', 'given-particle-content', 'given-polarization-intensities', 'given-chiral-measure-invariance', 'given-chiral-flux-balance', 'charge-conservation', 'charge-lie-algebra', 'universal-gravitational-coupling'] },
+      d: ['s1-relativity', 'given-frame-detector-sources', 'given-fermion-family', 'given-polarization-intensities', 'given-chiral-measure-invariance', 'given-chiral-flux-balance', 'charge-conservation', 'charge-lie-algebra', 'universal-gravitational-coupling'] },
     { id: 'light-and-gravity-wave-speed', k: 'pr', c: 4.5, r: 17, l: 'Light and gravity|waves move at|the top speed', n: 'Wave speed', t: 'Light and gravity waves move at the top speed', s: 'Step 9',
       src: ["maxwell1865#Part VI", "einstein1916b"],
       math: R`\omega=c|k|\quad\text{for plane waves of light and weak waves of curvature}`,
@@ -98,7 +98,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       via: {
         'gauge-anomaly-cancellation': ['UniversalWard:four_iff', 'ChargeTests:quantization']
       },
-      d: ['gauge-anomaly-cancellation', 'given-particle-content'] },
+      d: ['gauge-anomaly-cancellation', 'given-fermion-family'] },
     { id: 'schwarzschild-radius', k: 'pr', c: 9, r: 19, l: 'Schwarzschild|radius', n: 'Horizon radius', t: 'The Schwarzschild radius in the radial vacuum model', s: 'The edge',
       src: ["schwarzschild1916", "finkelstein1958", "wald1984#Chapter 6"],
       x: R`Einstein's full equation, with \(\Lambda\) set to zero (far too small to matter here), has a solution in which a mass \(M\) is wrapped in a horizon of the radius below. Nothing inside can signal out. This is Schwarzschild's solution (1916). Lean checks that it solves Einstein's equation with no matter and is curved everywhere outside the horizon. In coordinates that cross the horizon it is a solution there too, so the horizon is not a singularity. The horizon sits where \(f=1-2GM/r\) vanishes, its area is \(4\pi r_s^2\), and inside it every path of light or matter moves inward.`,
@@ -318,7 +318,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`For the specified representations the trace conditions reduce to four charge sums. Evaluating them is algebraic. The physical requirement that the anomalies cancel still enters as a citation.`,
       related: ['gauge-anomaly-cancellation'],
       lean: ['AnomalyTraces:cancel_iff', 'AnomalyTraces:family_cancel'],
-      d: ['given-particle-content', 'charge-quantization-from-anomalies'] },
+      d: ['given-fermion-family', 'charge-quantization-from-anomalies'] },
 
     { id: 'given-neutral-decay-model', k: 'as', c: 0.55, r: 15, l: 'Light decay|channels of the Z', n: 'Z decay inputs', t: 'Light neutral channels and the tree-level decay rule', s: 'Step 10',
       x: R`Use the massless Weyl spin densities, three polarizations for a Z at rest, relativistic normalization and the leading two-body decay rule. Specify which colourless neutral components are light enough to count. For the inclusive rate, use a unitary mixing matrix and include every accessible neutrino and antineutrino pair.`,

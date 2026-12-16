@@ -55,10 +55,10 @@ window.MAP_RESEARCH = [
   { name: "Matter and cosmology", questions: [
     { id: "scalar-dark-matter", n: "Dark matter", l: "Testing scalar|dark matter",
       t: "Testing a scalar dark matter model", target: "scalarMatter",
-      related: ["leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
+      related: ["pair-freeze-out","leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
     { id: "heavy-neutrino-baryogenesis", n: "Baryon excess", l: "Heavy neutrinos and|the baryon excess",
       t: "Baryon asymmetry from heavy neutrino decays", target: "baryonAsymmetry",
-      related: ["given-particle-content","charge-quantization-from-anomalies"], src: ["sakharov1967"] },
+      related: ["given-fermion-family","charge-quantization-from-anomalies"], src: ["sakharov1967"] },
     { id: "vacuum-energy-gravity", n: "Vacuum energy", l: "Does a vacuum shift|change expansion?",
       t: "Is cosmic expansion insensitive to a vacuum energy shift?", target: "vacuumEnergy",
       related: ["einstein-equation-from-action","free-lattice-field"], src: ["zeldovich1968","weinberg1989","riess1998"] },

@@ -114,7 +114,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
-    'gauge-anomaly-cancellation': ['given-particle-content', 'given-polarization-intensities'],
+    'gauge-anomaly-cancellation': ['given-fermion-family', 'given-polarization-intensities'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
     'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current'],

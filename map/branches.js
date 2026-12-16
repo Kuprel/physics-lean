@@ -90,13 +90,14 @@ window.MAP_BRANCHES = [
     ] },
   { title: "Matter and charge",
     landmarks: {
-      "given-particle-content": "Observed particles and charges",
+      "pair-freeze-out": "Pair annihilation and freeze-out",
       "anomaly-traces": "Anomaly traces",
       "charge-quantization-from-anomalies": "Charge quantization",
       "neutral-yukawa-couplings": "Allowed Yukawa couplings",
       "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
+      "given-fermion-family", "given-free-light-mode", "given-charged-species", "given-radiation-background",
       "given-chiral-measure-invariance", "given-polarization-intensities", "given-frame-detector-sources", "given-chiral-flux-balance",
       "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "given-action-symmetries", "given-convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },
@@ -138,6 +139,7 @@ window.MAP_BRANCHES = [
     },
     more: [
       "given-localized-record", "given-closed-entropy-current",
+      "given-boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
       "given-radiation-profile", "given-radiation-cut", "radiation-entropy-flux-bounds",
       "given-entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "given-fixed-area-capture", "given-capture-heat-bound",
       "fixed-bit-density-obstruction", "horizon-bound-equality", "given-isolated-rest-frame-slab", "given-opposing-light-sheets", "bekenstein-bound"

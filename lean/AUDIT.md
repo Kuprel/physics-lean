@@ -40,18 +40,18 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 ## Current map
 
-The [proof map](https://kuprel.github.io/physics-lean/) contains 259 boxes.
-These include 179 Lean results, 41 assumptions, 29 open questions, nine
-axioms and the experimental setting. Of the 388 arrows, 272 follow
-compiled proof terms and 116 match inputs to Lean statements.
+The [proof map](https://kuprel.github.io/physics-lean/) contains 267 boxes.
+These include 182 Lean results, 46 assumptions, 29 open questions, nine
+axioms and the experimental setting. Of the 392 arrows, 272 follow
+compiled proof terms and 120 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
 [Status](https://kuprel.github.io/physics-lean/status/) shows the distinct
 inputs with tasks under [Assumptions](../TODO). Multiple tasks can share a
-single column. The full map shows all 41 assumptions. Hiding a column has no effect on proof colors.
+single column. The full map shows all 46 assumptions. Hiding a column has no effect on proof colors.
 
 The map lists the source statement, Lean's elaborated type and the local
-definitions named in its input types for 2,582 declarations. The index includes
+definitions named in its input types for 2,614 declarations. The index includes
 section parameters that are absent from the individual source lines.
 [The build check](../map/tools/check.js) rejects a theorem whose input types
 reference a mapped assumption absent from its ancestry. It checks secondary
@@ -223,3 +223,16 @@ The map and audit share the same dependency checks. Two further opportunities
 are a common example beam for `AreaCapacity` and `Bekenstein` and a shared
 finite-mode setup for the lattice Fock calculations. These are maintenance
 opportunities and do not change the stated results.
+
+[InertialWorldlines](FromAxioms/InertialWorldlines.lean) uses straight timelike
+lines, a time orientation and reciprocal clocks, including in one spatial dimension.
+[BoltzmannCurrent](FromAxioms/BoltzmannCurrent.lean) derives local entropy production.
+[GasFreeFlight](FromAxioms/GasFreeFlight.lean) shows why this leaves the null derivative
+unbounded. [GasLightSheet](FromAxioms/GasLightSheet.lean) uses separate gradient
+and cut estimates. The general matter flux conditions remain open.
+
+[PairFreezeOut](FromAxioms/PairFreezeOut.lean) proves the freeze-out equation
+and a uniform error bound in a three-bin model with a prescribed thermal
+bath. This completes the former particle-content task. The free light mode,
+nonzero electric charge and chosen fermion representations enter different
+proofs and are listed individually.

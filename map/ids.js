@@ -5,7 +5,8 @@
   const former = Object.freeze({
     // Assumptions
     'given-field': 'given-free-field-modes',
-    'given-cast': 'given-particle-content',
+    'given-particle-content': 'pair-freeze-out',
+    'given-cast': 'given-fermion-family',
     'given-vector-equation': 'given-two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',
