@@ -124,7 +124,7 @@ window.MAP_RESEARCH = [
 ];
 window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
   questions.forEach((q, i) => window.MAP_NODES.push({ ...q, researchGroup: name, k: 'op', s: 'Open',
-    c: 3 * column + i % 3, r: 24 + Math.floor(i / 3) }));
+    c: 3 * column + i % 3, r: 25 + Math.floor(i / 3) }));
 });
 
 // Existing bookmarks to former topic boxes.

@@ -67,7 +67,9 @@
       // A link can support a different theorem on the same box. Keep its
       // inputs visible without attributing them to the selected proof.
       const main = byId[e.to]?.mainProof;
-      const otherProof = !!main && kind === 'proof' && ev.callers?.length > 0 && !ev.callers.includes(main);
+      const viaHelper = status.axiomPaths?.[e.to]?.[e.from]?.[0] === main;
+      const otherProof = !!main && (kind === 'proof' || kind === 'premise') &&
+        ev.callers?.length > 0 && !ev.callers.includes(main) && !viaHelper;
       return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null, otherProof };
     });
     const up = {}, down = {};

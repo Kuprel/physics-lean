@@ -193,13 +193,16 @@ function classify(a, b, e) {
   // touching it when both specific endpoints were selected and Lean connects them.
   const via = b.via?.[a.id];
   if ((a.k === 'ci' || b.k === 'ci') && !Array.isArray(via)) return {kind: 'cited'};
+  const premise = a.k !== 'pr' && a.k !== 'ci';
   const [target, caller] = Array.isArray(via) ? via : [via, b.mainProof];
-  if (Array.isArray(via) && (via.length !== 2 || !isThm(target) || !isThm(caller)))
-    bad('expected a pair of Lean theorems for ' + a.id + ' > ' + b.id);
+  // Pin a premise to a particular proof when a box has several routes.
+  // The source of a premise must occur in the theorem's hypotheses.
+  if (Array.isArray(via) && (via.length !== 2 || !decls[target] || !isThm(caller) ||
+      (premise ? isThm(target) : !isThm(target))))
+    bad('invalid Lean endpoints for ' + a.id + ' > ' + b.id);
   if (target && !a.lean?.includes(target)) bad('unknown source theorem for ' + a.id + ' > ' + b.id);
   if (caller && !b.lean?.includes(caller)) bad('unknown destination theorem for ' + a.id + ' > ' + b.id);
   const source = target ? { ...a, lean: [target] } : a;
-  const premise = a.k !== 'pr' && a.k !== 'ci';
   const match = premise ? premiseCheck : proofPath;
   const paths = (b.lean || []).filter(isThm).map(ref => match(source, { k: b.k, lean: [ref] })).filter(Boolean);
   const path = caller ? paths.find(p => p[0] === caller)
