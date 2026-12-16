@@ -2,11 +2,8 @@ CRITICAL PATH
 =============
 
 gibbs-entropy-maximum
-  - For the infinite zero-field nearest-neighbour Ising chain with coupling J > 0,
-    the free energy per site is −log(2 cosh(βJ))/β and the correlation length is
-    −1/log tanh(βJ) in lattice units. Both are analytic for 0 < β < ∞. On the
-    square lattice the spontaneous magnetization is positive for sufficiently
-    large β.
+  - For the zero-field nearest-neighbour Ising model on the square lattice with
+    J > 0, spontaneous magnetization is positive for sufficiently large β.
   - Free photon frequencies and blackbody temperature scale as 1/a. In a tightly
     coupled baryon–photon fluid with energy densities ρ_b and ρ_γ, cₛ² =
     c²/[3(1+3ρ_b/(4ρ_γ))] and the comoving sound horizon is ∫₀ᵗ cₛ(u)/a(u) du.

@@ -242,6 +242,7 @@ import FromAxioms.ChargedHorizon
 import FromAxioms.CanonicalEnergy
 import FromAxioms.Passivity
 import FromAxioms.SpinFreeEnergy
+import FromAxioms.IsingChain
 import FromAxioms.CompletePassivity
 import FromAxioms.Landauer
 import FromAxioms.CorrelatedBath
@@ -1364,6 +1365,7 @@ Each file follows one step of the page.
 | The edge | `CanonicalEnergy` | partition derivatives, heat capacity and uniqueness of the quantum Gibbs minimum |
 | The edge | `Passivity` | commutation and the ordering of populations forced by passivity |
 | The edge | `SpinFreeEnergy` | a common free energy density for open and periodic boxes with bounded face couplings |
+| The edge | `IsingChain` | free energy, two-point correlations, decay length and analyticity of the Ising chain |
 | The edge | `CompletePassivity` | complete passivity exactly for finite Gibbs states and ground-space states |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `CorrelatedBath` | finite-step and limiting heat bounds with initially correlated baths |

@@ -524,6 +524,7 @@ ORDER = [
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
     ('Passivity', 'Edge · Passivity', 'FromAxioms/Passivity.lean'),
     ('SpinFreeEnergy', 'Edge · SpinFreeEnergy', 'FromAxioms/SpinFreeEnergy.lean'),
+    ('IsingChain', 'Edge · IsingChain', 'FromAxioms/IsingChain.lean'),
     ('CompletePassivity', 'Edge · CompletePassivity', 'FromAxioms/CompletePassivity.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),
     ('CorrelatedBath', 'Edge · CorrelatedBath', 'FromAxioms/CorrelatedBath.lean'),
