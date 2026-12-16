@@ -37,15 +37,12 @@ null-geodesic-focusing
     transverse area A.
 
 ads-interval-entropy
-  - Static holographic entropies with a common cutoff and homology rule satisfy
-    strong subadditivity and monogamy of mutual information for general regions.
-  - For a two-dimensional conformal field theory on a line, the replica limit
-    gives interval entropy S = (c/3) log[(β/πε)sinh(πℓ/β)] at inverse temperature
-    β, with cutoff ε and interval length ℓ. The vacuum limit is (c/3) log(ℓ/ε).
-    Both match the corresponding regulated BTZ and AdS₃ geodesic lengths divided
-    by 4G, with ℏ = 1.
-  - In a specified evaporating AdS black-hole model coupled to a bath, a change of
-    minimizing quantum extremal surface turns radiation entropy growth into decay.
+  - Derive the common interface decomposition for general regulated static
+    holographic surfaces from the geometric homology and area rules. The cut
+    inequalities and their finite weighted cell model are checked.
+  - Derive the twist-field two-point law and its replica continuation for a
+    two-dimensional CFT. The replica and vacuum limits and the regulated BTZ
+    and AdS₃ geodesic comparison are checked given that law.
   - A one-dimensional finite-range spin chain with bounded local dimension, unique
     ground state and uniform spectral gap has exponential clustering and uniformly
     bounded interval entropy.

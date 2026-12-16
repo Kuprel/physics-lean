@@ -10,6 +10,9 @@ import FromAxioms.ContinuumGas
 import FromAxioms.TimelikeFocusing
 import FromAxioms.NormalDeviation
 import FromAxioms.TrappedFront
+import FromAxioms.HomologyCuts
+import FromAxioms.BTZInterval
+import FromAxioms.IslandTransition
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -47,3 +50,14 @@ import FromAxioms.TrappedFront
 #print axioms FromAxioms.HorizonCuts.focus
 #print axioms FromAxioms.HorizonCuts.cuts
 #print axioms FromAxioms.HorizonCuts.incomplete
+#print axioms FromAxioms.HomologyCuts.finiteModel
+#print axioms FromAxioms.HomologyCuts.strong_subadditivity
+#print axioms FromAxioms.HomologyCuts.monogamy
+#print axioms FromAxioms.ThermalInterval.replica
+#print axioms FromAxioms.ThermalInterval.vacuum
+#print axioms FromAxioms.ThermalInterval.metric
+#print axioms FromAxioms.ThermalInterval.shortest
+#print axioms FromAxioms.ThermalInterval.regulator
+#print axioms FromAxioms.ThermalInterval.btz
+#print axioms FromAxioms.IslandTransition.switch
+#print axioms FromAxioms.IslandTransition.page_curve
