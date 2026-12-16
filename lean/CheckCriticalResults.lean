@@ -5,6 +5,7 @@ import FromAxioms.PointerDilation
 import FromAxioms.OrbitalFilling
 import FromAxioms.CoulombStability
 import FromAxioms.HartreeFock
+import FromAxioms.BCSPairing
 import FromAxioms.GrandCanonical
 import FromAxioms.ContinuumGas
 import FromAxioms.TimelikeFocusing
@@ -33,6 +34,14 @@ import FromAxioms.IslandTransition
 #print axioms FromAxioms.SlaterEnergy.direct_exchange
 #print axioms FromAxioms.SlaterEnergy.hartree_fock
 #print axioms FromAxioms.SlaterEnergy.equations
+#print axioms FromAxioms.Pairing.zero_equation
+#print axioms FromAxioms.Pairing.correction_integral
+#print axioms FromAxioms.Pairing.euler
+#print axioms FromAxioms.Pairing.thermal_limit
+#print axioms FromAxioms.Pairing.solve
+#print axioms FromAxioms.Pairing.critical_equation
+#print axioms FromAxioms.Pairing.positive_solutions
+#print axioms FromAxioms.Pairing.weak_coupling
 #print axioms FromAxioms.GrandCanonical.ground_mode
 #print axioms FromAxioms.GrandCanonical.boson
 #print axioms FromAxioms.GrandCanonical.fermion

@@ -12,10 +12,6 @@ electron-shells
     Hamiltonian to the orbital filling and shell multiplicity formulas.
   - Extend the finite-basis Slater energy and Hartree–Fock equations to the
     continuum Coulomb interaction, justifying the integrals and variations.
-  - For weak BCS pairing with attraction g > 0, constant density of states N₀ per
-    spin and cutoff energy E_c, the zero-temperature gap satisfies Δ₀ ∼ 2E_c
-    exp(−1/(gN₀)) and Δ₀/(k_B T_c) → π exp(−γ) as gN₀ → 0, with Euler’s constant
-    γ.
 
 thermal-boson-occupation
   - Justify the thermodynamic limit from finite-volume two-helicity photon modes
