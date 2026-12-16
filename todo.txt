@@ -8,9 +8,9 @@ einstein-equation-from-action
   1. Lovelock’s uniqueness theorem (vacuum energy)
      Prove four-dimensional uniqueness for symmetric, divergence-free
      natural metric tensors of order at most two (Lovelock 1971).
-     Establish affinity in the second derivatives and classify the
-     Lorentz-equivariant linear curvature terms without assuming a
-     Ricci-plus-metric ansatz.
+     Use Lovelock.Law.affine to classify the constant and linear terms
+     under Lorentz changes of frame without assuming a Ricci-plus-metric
+     ansatz.
   2. Fixed boundary metric (vacuum energy and cosmological horizons)
      Vary the Einstein–Hilbert action with a cosmological constant on a
      region with a smooth non-null boundary. Show that the boundary term
