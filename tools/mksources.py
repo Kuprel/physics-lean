@@ -588,6 +588,7 @@ ORDER = [
     ('ThreePacketBoundary', '9 · ThreePacketBoundary', 'FromAxioms/ThreePacketBoundary.lean'),
     ('ScalarRealTime', '9 · ScalarRealTime', 'FromAxioms/ScalarRealTime.lean'),
     ('PacketLift', '9 · PacketLift', 'FromAxioms/PacketLift.lean'),
+    ('PacketJoin', '9 · PacketJoin', 'FromAxioms/PacketJoin.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
