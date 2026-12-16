@@ -1,10 +1,6 @@
 CRITICAL PATH
 =============
 
-perfect-readout-capacity
-  - The classical capacity of a finite memoryless classical-to-quantum channel
-    with collective decoding equals its optimized Holevo information.
-
 charge-quantization-from-anomalies
   For SU(N) with tr(TᵃTᵇ) = δᵃᵇ/2, C_F = (N²−1)/(2N) and C_A = N. For an SU(3)
   quark–antiquark pair, ∑ₐ Tᵃ ⊗ (−Tᵃᵀ) has eigenvalues −4/3 on the singlet and 1/6
