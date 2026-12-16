@@ -622,6 +622,7 @@ ORDER = [
     ('RegionProducts', '9 · RegionProducts', 'FromAxioms/RegionProducts.lean'),
     ('GreenWaves', '9 · GreenWaves', 'FromAxioms/GreenWaves.lean'),
     ('GreenLimit', '9 · GreenLimit', 'FromAxioms/GreenLimit.lean'),
+    ('PlaneMesh', '9 · PlaneMesh', 'FromAxioms/PlaneMesh.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
