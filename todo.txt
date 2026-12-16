@@ -1038,15 +1038,11 @@ position-momentum-uncertainty
   the covariance term for rotated and squeezed quadratures.
 
 flat-spacetime-maxwell
-  1. Prove the local existence of a vector potential for a closed field
-     strength on a star-shaped chart. Characterize the obstruction on a
-     general region by its de Rham class and exhibit a nonzero magnetic flux
-     through a sphere.
-  2. Derive the retarded Maxwell solution for a smooth compactly supported
+  1. Derive the retarded Maxwell solution for a smooth compactly supported
      conserved current in Minkowski space. Prove the Lorenz condition,
      causal support and uniqueness up to residual gauge for fixed incoming
      data.
-  3. Derive Poynting’s theorem on a finite spatial region including boundary
+  2. Derive Poynting’s theorem on a finite spatial region including boundary
      flux. Recover the radiated power of an oscillating electric dipole at
      leading order with an explicit far-field limit.
 

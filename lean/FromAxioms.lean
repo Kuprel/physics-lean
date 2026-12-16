@@ -244,6 +244,10 @@ import FromAxioms.RiemannChange
 import FromAxioms.EinsteinChange
 import FromAxioms.SmoothCoordinates
 import FromAxioms.Maxwell
+import FromAxioms.SmoothParameterIntegral
+import FromAxioms.RadialPotential
+import FromAxioms.DeRhamFlux
+import FromAxioms.Monopole
 import FromAxioms.MaxwellOverlap
 import FromAxioms.MaxwellCovariance
 import FromAxioms.LocalInertial
@@ -1044,6 +1048,7 @@ Each file follows one step of the page.
 | 9 | `ADMFlux`, `ADMChart` | ADM limits, frame-preserving coordinate changes and the Schwarzschild mass |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
+| 9 | `SmoothParameterIntegral`, `RadialPotential`, `DeRhamFlux`, `Monopole` | a smooth radial vector potential, the de Rham obstruction and a closed magnetic field of flux 4π |
 | 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |
 | 9 | `LocalInertial`, `CurvatureCoupling` | local inertial extension from affine field tests and a conserved curvature coupling beyond first order |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
