@@ -270,6 +270,8 @@ ORDER = [
     ('EnergySlice', '9 · EnergySlice', 'FromAxioms/EnergySlice.lean'),
     ('PoleMajorant', '9 · PoleMajorant', 'FromAxioms/PoleMajorant.lean'),
     ('ScalarDistribution', '9 · ScalarDistribution', 'FromAxioms/ScalarDistribution.lean'),
+    ('FourMomentum', '9 · FourMomentum', 'FromAxioms/FourMomentum.lean'),
+    ('SpacetimePropagators', '9 · SpacetimePropagators', 'FromAxioms/SpacetimePropagators.lean'),
     ('MetricVertex', '9 · MetricVertex', 'FromAxioms/MetricVertex.lean'),
     ('RadiativeModes', '9 · RadiativeModes', 'FromAxioms/RadiativeModes.lean'),
     ('StaticResponse', '9 · StaticResponse', 'FromAxioms/StaticResponse.lean'),
