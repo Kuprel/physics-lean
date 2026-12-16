@@ -620,6 +620,7 @@ ORDER = [
     ('ShellResponse', '9 · ShellResponse', 'FromAxioms/ShellResponse.lean'),
     ('RegionLimit', '9 · RegionLimit', 'FromAxioms/RegionLimit.lean'),
     ('RegionProducts', '9 · RegionProducts', 'FromAxioms/RegionProducts.lean'),
+    ('GreenWaves', '9 · GreenWaves', 'FromAxioms/GreenWaves.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
