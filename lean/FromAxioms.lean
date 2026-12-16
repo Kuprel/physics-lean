@@ -829,6 +829,7 @@ import FromAxioms.QuarticPressure
 import FromAxioms.WickProjection
 import FromAxioms.ShellResponse
 import FromAxioms.RegionLimit
+import FromAxioms.RegionProducts
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1610,6 +1611,7 @@ Each file follows one step of the page.
 | 9 | `WickProjection` | Positive resolvent averages with mass-independent exponential decay and an explicit mean-square Wick error transferred to the interacting law |
 | 9 | `ShellResponse` | A mesh-independent bound for the change of local scalar moments under an arbitrary distant quartic perturbation of the interaction weights |
 | 9 | `RegionLimit` | One finite interaction radius suffices for a prescribed local moment accuracy on every mesh, for arbitrary admissible exterior weights |
+| 9 | `RegionProducts` | The same interacting bulk state for all signed Schwartz correlations with arbitrary growing interaction regions at sufficiently weak coupling |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
