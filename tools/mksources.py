@@ -1089,6 +1089,8 @@ ORDER = [
     ('SchwingerData', '8 · SchwingerData', 'FromAxioms/SchwingerData.lean'),
     ('SchwingerTime', '8 · SchwingerTime', 'FromAxioms/SchwingerTime.lean'),
     ('SchwingerSpectrum', '8 · SchwingerSpectrum', 'FromAxioms/SchwingerSpectrum.lean'),
+    ('SchwingerLimit', '8 · SchwingerLimit', 'FromAxioms/SchwingerLimit.lean'),
+    ('SchwingerMass', '8 · SchwingerMass', 'FromAxioms/SchwingerMass.lean'),
     ('LocalReadout', '8 · LocalReadout', 'FromAxioms/LocalReadout.lean'),
     ('WightmanCovariance', '8 · WightmanCovariance', 'FromAxioms/WightmanCovariance.lean'),
     ('WightmanSchwartz', '8 · WightmanSchwartz', 'FromAxioms/WightmanSchwartz.lean'),
