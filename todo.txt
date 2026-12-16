@@ -7,10 +7,10 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - For a locally stationary free scalar cut, construct regular
-    approximations with complementary cocycles, the local vacuum
-    boost and the transverse entropy variation. Alternatively derive
-    the replica Hessian for integrable operator smearings.
+  - For the free scalar on a locally stationary null cut, realize
+    the modular graphs and complementary cocycles with finite-moment
+    recovery at the earliest cut. Identify the vacuum boost and the
+    transverse variation of vacuum-subtracted entropy.
 
 ads-interval-entropy
   - For a finite-range spin chain with uniformly bounded interactions and

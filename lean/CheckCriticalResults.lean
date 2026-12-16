@@ -44,6 +44,7 @@ import FromAxioms.ReplicaRemainder
 import FromAxioms.OperatorSmearing
 import FromAxioms.CutBalance
 import FromAxioms.MidpointNullCut
+import FromAxioms.NullCutApproximation
 
 /-!
 # Critical Path proof audit
@@ -100,6 +101,11 @@ be inspected independently of the other theorem groups.
   approximate from above at the earliest cut and from below at the
   middle cut and for the total entropy drop. The limiting state must
   have the local vacuum boost and the regular second variation below.
+* CutEntropy.Graphs.approximate derives the two lower estimates
+  from convergence in state, an integral representation and dense
+  continuous sections in both the scaled graph and its orthogonal
+  complement. Only the earliest entropy needs separate control from
+  above. The proof uses positivity of the integrand of the drop.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -408,3 +414,12 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CutEntropy.Approximable.midpoint
 #print axioms FromAxioms.CutEntropy.smooth_bound
 #print axioms FromAxioms.CutEntropy.approximated_qnec
+#print axioms FromAxioms.CutEntropy.Core.fixed
+#print axioms FromAxioms.CutEntropy.Core.projection
+#print axioms FromAxioms.CutEntropy.Core.evaluate
+#print axioms FromAxioms.CutEntropy.projected_max
+#print axioms FromAxioms.CutEntropy.Graphs.nonneg
+#print axioms FromAxioms.CutEntropy.Graphs.decreasing
+#print axioms FromAxioms.CutEntropy.Graphs.continuous
+#print axioms FromAxioms.CutEntropy.Graphs.lower_drop
+#print axioms FromAxioms.CutEntropy.Graphs.approximate
