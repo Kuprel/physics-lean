@@ -560,6 +560,7 @@ ORDER = [
     ('BulkDistribution', '9 · BulkDistribution', 'FromAxioms/BulkDistribution.lean'),
     ('BulkTransport', '9 · BulkTransport', 'FromAxioms/BulkTransport.lean'),
     ('PlaneReflection', '9 · PlaneReflection', 'FromAxioms/PlaneReflection.lean'),
+    ('BulkPackets', '9 · BulkPackets', 'FromAxioms/BulkPackets.lean'),
     ('AsymptoticGap', '9 · AsymptoticGap', 'FromAxioms/AsymptoticGap.lean'),
     ('BulkReconstruction', '9 · BulkReconstruction', 'FromAxioms/BulkReconstruction.lean'),
     ('TransferDecay', '9 · TransferDecay', 'FromAxioms/TransferDecay.lean'),
