@@ -207,6 +207,15 @@ import FromAxioms.WeakWaves
 import FromAxioms.WavePairing
 import FromAxioms.DiracProjection
 import FromAxioms.Schrodinger3
+import FromAxioms.ForceVariance
+import FromAxioms.PacketOperators
+import FromAxioms.PacketCommutators
+import FromAxioms.PacketDomain
+import FromAxioms.PotentialForm
+import FromAxioms.PacketHamiltonian
+import FromAxioms.Ehrenfest
+import FromAxioms.EhrenfestFlow
+import FromAxioms.EhrenfestWave
 import FromAxioms.WavePackets
 import FromAxioms.RadialGrowth
 import FromAxioms.HydrogenRadial
@@ -918,6 +927,8 @@ Each file follows one step of the page.
 | 9, 10 | `YukawaIntegral`, `YukawaLayers`, `YukawaSource` | static massive Green function, distributional point source, exponential decay and Coulomb limit |
 | 9 | `StaticEinstein`, `PairForces`, `NewtonianLimit` | the static point mass, Newtonian potential and acceleration, and equal and opposite forces from translation invariance |
 | 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
+| 4, 8 | `ForceVariance`, `PacketOperators`, `PacketCommutators`, `PacketDomain`, `PotentialForm`, `PacketHamiltonian` | position and momentum on a dense common domain, the force and kinetic commutators, and the Hessian bound |
+| 4, 8 | `Ehrenfest`, `EhrenfestFlow`, `EhrenfestWave` | mean motion for the three-dimensional Schrödinger equation, its invariant solution space, and the classical force error |
 | 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
 | 8 | `RadialGrowth` | growth and termination for the radial equation |
 | 8 | `HydrogenRadial` | regular Coulomb channels and their negative energies |

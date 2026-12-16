@@ -1,13 +1,6 @@
 CRITICAL PATH
 =============
 
-schrodinger-wave-equation
-  For a smooth potential with bounded first and second derivatives establish
-  Ehrenfest’s equations on an invariant domain. Bound the difference between
-  the mean quantum force and the classical force using the position
-  variance.
-  → vacuum-energy-gravity
-
 einstein-equation-from-action
   Prove four-dimensional uniqueness for symmetric, divergence-free natural
   metric tensors of order at most two (Lovelock 1971). Establish affinity in
