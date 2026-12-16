@@ -180,6 +180,11 @@ import FromAxioms.PageMoments
 import FromAxioms.HaarRotation
 import FromAxioms.HaarWick
 import FromAxioms.PagePairings
+import FromAxioms.CycleWeights
+import FromAxioms.PairBlocks
+import FromAxioms.RootedCycles
+import FromAxioms.TraceRecovery
+import FromAxioms.PageMean
 import FromAxioms.ConditionalContinuity
 import FromAxioms.RelativeEntropy
 import FromAxioms.QuantumChannels
@@ -1172,6 +1177,7 @@ Each file follows one step of the page.
 | 5 | `SchmidtConversion`, `SingletBlocks`, `SingletRates` | One-way pure-state conversion and strong converses for both singlet rates |
 | 5 | `MomentEntropy`, `PageMoments` | Entropy from integer powers and reduction of the Page mean to a trace moment identity |
 | 5 | `HaarRotation`, `HaarWick`, `PagePairings` | Haar amplitude contractions, cyclic trace counts and mean purity in all dimensions |
+| 5 | `CycleWeights`, `PairBlocks`, `RootedCycles`, `TraceRecovery`, `PageMean` | Exact finite-dimensional Page entropy from a signed count of Haar contractions |
 | 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
 | 5 | `CodeRecovery`, `FiveGraph` | Knill–Laflamme criterion, construction of a recovery channel and exact correction of arbitrary one-qubit noise on the five-cycle |
 | 5 | `ChoiRank` | complete positivity, the Choi test and exact minimum number of Kraus operators |
