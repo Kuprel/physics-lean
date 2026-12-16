@@ -8,11 +8,18 @@ purification
     RootFidelity.upper and RootFidelity.data_processing.
 
 no-signalling
+  - A positive Choi matrix describes a finite circuit in a fixed causal order iff
+    it satisfies the recursive partial-trace normalization conditions. Every such
+    circuit admits a realization by channels with memory.
+    Proved in Lean by CausalCircuit.iff_memory.
   - A unital map with local Kraus operators fixes spacelike observables.
     Conditioning on one outcome can change the distant state while leaving its
     outcome-averaged marginal unchanged.
+    Proved in Lean by LocalReadout.kraus and LocalReadout.selected.
   - Local field observables in spacelike separated regions commute, so operations
     localized in those regions cannot signal to each other.
+    Proved for Wightman fields with local correlations by LocalReadout.commute
+    and LocalReadout.no_signal.
   - Bounded finite-range spin interactions admit infinite-volume local dynamics
     with a Lieb–Robinson bound on commutators outside the effective propagation
     cone.

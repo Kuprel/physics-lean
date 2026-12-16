@@ -966,6 +966,7 @@ ORDER = [
     ('SpectralUniqueness', '8 · SpectralUniqueness', 'FromAxioms/SpectralUniqueness.lean'),
     ('LocalVacuum', '8 · LocalVacuum', 'FromAxioms/LocalVacuum.lean'),
     ('WightmanDomain', '8 · WightmanDomain', 'FromAxioms/WightmanDomain.lean'),
+    ('LocalReadout', '8 · LocalReadout', 'FromAxioms/LocalReadout.lean'),
     ('WightmanCovariance', '8 · WightmanCovariance', 'FromAxioms/WightmanCovariance.lean'),
     ('WightmanSchwartz', '8 · WightmanSchwartz', 'FromAxioms/WightmanSchwartz.lean'),
     ('SpectralPrimitive', '8 · SpectralPrimitive', 'FromAxioms/SpectralPrimitive.lean'),
