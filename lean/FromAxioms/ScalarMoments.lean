@@ -1,4 +1,4 @@
-import FromAxioms.TranslationEnergy
+import FromAxioms.WeakTranslationMoment
 
 /-!
 # The scalar first moment of a product of unitaries
