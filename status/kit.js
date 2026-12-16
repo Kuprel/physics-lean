@@ -17,7 +17,7 @@
     axiom: { label: 'Axiom', color: '--c-axiom', wash: '--c-axiom', outline: 'solid' }
   };
   /* The category of a box (by kind) and of a debt (by type). */
-  const boxCat = k => ({ pr: 'checked', as: 'assumed', ci: 'cited', op: 'open', ax: 'axiom', setting: 'axiom' })[k] || 'checked';
+  const boxCat = k => ({ pr: 'checked', as: 'assumed', ci: 'cited', op: 'open', ax: 'axiom' })[k] || 'checked';
   const debtCat = t => ({ as: 'assumed', ci: 'cited', op: 'open', arrow: 'arrow' })[t];
   const color = cat => css(CATS[cat].color);
   const wash = cat => css(CATS[cat].wash);

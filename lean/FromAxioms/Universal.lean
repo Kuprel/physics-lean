@@ -40,16 +40,16 @@ matrices is standard and is not checked here.
 A state is a matrix `ρ` that is positive semidefinite with trace 1. A pure state is a unit
 vector `ψ`, or the matrix `ketbra ψ ψ`.
 
-* A4, `continuous_reversible_path`: any unit vector can be turned into any other by a
+* pure-state reachability, `continuous_reversible_path`: any unit vector can be turned into any other by a
   continuous family of unitary matrices that starts at the identity. The family is a
   one-parameter group.
 * `state_iff_mixture`: the states are exactly the mixtures of pure states.
-* A3, `never_last_iff_pad`, `pad_probability`: the states of a system with one more level
+* the subspace conditions, `never_last_iff_pad`, `pad_probability`: the states of a system with one more level
   that never show that level are exactly the states of the smaller system with zeros added,
   and all the odds agree. `never_last_iff_padLast` and `padLast_probability` say the same
   with the levels numbered from `0` to `N`. `pad_probability_block` and `block_effect` carry
   every measurement of the larger system to one of the smaller system with the same odds.
-  `never_rotated_last_iff` and `never_outcome_iff` give A3 for the outcome of any unit vector
+  `never_rotated_last_iff` and `never_outcome_iff` give the subspace conditions for the outcome of any unit vector
   `w`, not only the last level: a unitary turns `w` into the last level.
   `rotated_padLast_odds` says every measurement keeps its odds on that face.
 
@@ -1278,7 +1278,7 @@ theorem exists_rotation (u w : n → ℂ) (r : ℝ) (hu : star u ⬝ᵥ u = 1) (
     push_cast
     module
 
-/-- **A4 holds for N levels.** Any pure state can be turned into any other by a continuous
+/-- **pure-state reachability holds for N levels.** Any pure state can be turned into any other by a continuous
 family of unitary matrices. The family starts at the identity, and it is a one-parameter
 group: running it for a time `s + t` is running it for `t` and then for `s`. -/
 theorem continuous_reversible_path (u v : n → ℂ) (hu : star u ⬝ᵥ u = 1)
@@ -1498,7 +1498,7 @@ theorem eq_pad_of_never_last (σ : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) (hσ : 
   · simp [pad, Matrix.mul_apply, hcol]
   · simp [pad, Matrix.mul_apply, hcol]
 
-/-- **A3 holds for N levels.** A state of the system with one extra level never shows that
+/-- **the subspace conditions holds for N levels.** A state of the system with one extra level never shows that
 level exactly when it is a state of the smaller system with zeros added. -/
 theorem never_last_iff_pad (σ : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ) :
     (σ.PosSemidef ∧ σ.trace = 1 ∧
@@ -1596,7 +1596,7 @@ theorem trace_mul_lastProjector {N : ℕ} (σ : Matrix (Fin (N + 1)) (Fin (N + 1
     (σ * lastProjector N).trace = σ (Fin.last N) (Fin.last N) := by
   simp [lastProjector, Matrix.trace_mul_single]
 
-/-- **A3 with the levels numbered.** A state of the levels `0` to `N` gives the level `N`
+/-- **the subspace conditions with the levels numbered.** A state of the levels `0` to `N` gives the level `N`
 probability zero exactly when it is a state of the levels `0` to `N - 1` with zeros added. -/
 theorem never_last_iff_padLast {N : ℕ} (σ : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) :
     (σ.PosSemidef ∧ σ.trace = 1 ∧ (σ * lastProjector N).trace = 0) ↔
@@ -1630,7 +1630,7 @@ theorem padLast_probability {N : ℕ} (ρ E : Matrix (Fin N) (Fin N) ℂ) :
     (padLast ρ * padLast E).trace = (ρ * E).trace := by
   rw [padLast, padLast, Matrix.submatrix_mul_equiv, trace_relabel, pad_probability]
 
-/-! ## A3 for the outcome of any unit vector -/
+/-! ## the subspace conditions for the outcome of any unit vector -/
 
 /-- Conjugating two matrices by the same unitary does not change the trace of their product. -/
 theorem trace_conj_mul_conj {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
@@ -1641,7 +1641,7 @@ theorem trace_conj_mul_conj {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) �
     rw [← Matrix.mul_assoc Uᴴ U, hU, Matrix.one_mul]
   rw [h, Matrix.trace_mul_cycle, hU, Matrix.one_mul]
 
-/-- **A3 in a turned basis.** Let `U` be unitary. A state never gives the outcome
+/-- **the subspace conditions in a turned basis.** Let `U` be unitary. A state never gives the outcome
 `U P_N U†`, the level `N` seen in the basis that `U` makes, exactly when it is `U ρ' U†` for a
 state `ρ'` of the levels `0` to `N - 1` with zeros added. -/
 theorem never_rotated_last_iff {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ)
@@ -1692,7 +1692,7 @@ theorem conj_lastProjector {N : ℕ} (U : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ
   rw [lastProjector, Matrix.single_eq_single_vecMulVec_single, Matrix.mul_vecMulVec,
     Matrix.vecMulVec_mul, ketbra, Matrix.star_mulVec, hs]
 
-/-- **A3 for the outcome of any unit vector.** Let `w` be a unit vector of `N + 1` levels.
+/-- **the subspace conditions for the outcome of any unit vector.** Let `w` be a unit vector of `N + 1` levels.
 There is a unitary `U` that turns level `N` into `w`. A state never gives the outcome `w`
 exactly when it is `U ρ' U†` for a state `ρ'` of the levels `0` to `N - 1` with zeros added.
 So a system that never shows `w` is a system with one level fewer, in the basis that `U`

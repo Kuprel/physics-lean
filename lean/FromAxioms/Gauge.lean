@@ -16,7 +16,7 @@ leave the momentum `q` of the carrier exactly as it was. They do not leave the p
 alone. They add a multiple of `q` to it, and every multiple can be reached.
 
 So two observers who agree on the momentum of the carrier can still disagree about its
-polarization, by any multiple of `q`. If both must predict the same chances, as S1 demands,
+polarization, by any multiple of `q`. If both must predict the same chances, as frame symmetry demands,
 no chance may depend on that multiple.
 
 ## Main results
@@ -286,7 +286,7 @@ Both sides quantify over every list of momenta, with no conservation and no mass
 `j ≠ 0` only zero couplings meet them: a list with one nonzero momentum already forces its
 coupling to vanish (`Connections.same_in_every_frame_forces_zero`). So this form is kept for
 compatibility and says nothing about nonzero couplings. The demand of Step 9 is the form for
-one collision, `soft_frame_invariance_at_iff`, which is S1 applied to the left-over
+one collision, `soft_frame_invariance_at_iff`, which is frame symmetry applied to the left-over
 symmetries of Step 7 for that collision. -/
 theorem soft_frame_invariance_iff {ι : Type*} [Fintype ι] (j : ℕ) (w : ι → ℂ) :
     (∀ (a b : ℝ) (p : ι → Fin 4 → ℂ),
@@ -352,7 +352,7 @@ for a carrier of spin `j` gives the same answer to every observer in a frame shi
 exactly when it is `Invariant` for these momenta. The frames act on the momenta of this one
 collision, so a collision that conserves momentum stays one that conserves momentum. With
 `HigherSpin.spin_one_charge_conservation`, `HigherSpin.spin_two_equivalence_principle` and
-`HigherSpin.no_force_of_spin_three_or_more` this gives the menu of forces from S1. -/
+`HigherSpin.no_force_of_spin_three_or_more` this gives the menu of forces from frame symmetry. -/
 theorem soft_frame_invariance_at_iff {ι : Type*} [Fintype ι] (j : ℕ) (w : ι → ℂ)
     (p : ι → Fin 4 → ℂ) :
     (∀ a b : ℝ,

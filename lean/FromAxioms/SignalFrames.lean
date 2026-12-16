@@ -6,7 +6,7 @@ import FromAxioms.Connections
 
 A clock can carry a record at rest for any positive time. Assume each observer sees
 the reception later than the transmission, with the distance bounded by a common
-speed times the elapsed time (`ClockSignals`). This is a use of S2 with a physical
+speed times the elapsed time (`ClockSignals`). This is a use of causal locality with a physical
 input: the resting record exists and all frames agree on its time order.
 
 In one space dimension, homogeneity and the frame laws of `MapRelativity` now give

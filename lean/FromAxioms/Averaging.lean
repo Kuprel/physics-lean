@@ -11,7 +11,7 @@ chosen in which every one of them is a rotation, possibly with a mirror flip. Se
 choice gives the state space a center that no symmetry moves. Both come from one idea. Take
 an average over the whole group of symmetries.
 
-## Setting
+## PreparationRules
 
 * `G` is a compact topological group. It is the group of reversible changes.
 * `V` is a real vector space with a dot product. The states live in it.
@@ -317,7 +317,7 @@ theorem orbit_on_sphere_about_center [Group G] [NormedAddCommGroup V] [InnerProd
 /-- **Pure states lie on a sphere.** Let no symmetry change `B` and let no symmetry move `c`.
 Suppose the symmetries can turn any state of a set `P` into any other state of `P`. Then all
 states of `P` are equally far from `c`. On the page `P` is the set of pure states, and the
-assumption is what A4 says about them. -/
+assumption is what pure-state reachability says about them. -/
 theorem states_on_one_sphere [Group G] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (ρ : G →* (V →L[ℝ] V)) (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (hB : ∀ g u v, B (ρ g u) (ρ g v) = B u v) {c : V} (hc : ∀ g, ρ g c = c)

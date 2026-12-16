@@ -1,4 +1,11 @@
-import FromAxioms.Setting
+import FromAxioms.PhysicalSources
+import FromAxioms.PhysicalConsequences
+import FromAxioms.StateFromTests
+import FromAxioms.SourceNode
+import FromAxioms.MeasurementMixtures
+import FromAxioms.TestExtension
+import FromAxioms.SourceReconstruction
+import FromAxioms.PreparationRules
 import FromAxioms.Symmetries
 import FromAxioms.Reversible
 import FromAxioms.Averaging
@@ -16,8 +23,26 @@ import FromAxioms.NoisyBell
 import FromAxioms.Relativity
 import FromAxioms.Spin
 import FromAxioms.Exchange
+import FromAxioms.ExchangePhases
+import FromAxioms.ParticleConfigurations
+import FromAxioms.PolygonalLoops
+import FromAxioms.SpatialExchange
+import FromAxioms.GeometricBraids
+import FromAxioms.PositiveBraids
+import FromAxioms.CrossingTransport
+import FromAxioms.PlanarCharts
+import FromAxioms.PlanarMotions
+import FromAxioms.BraidPresentation
+import FromAxioms.PlanarExchange
 import FromAxioms.Forces
+import FromAxioms.HarmonicGauge
+import FromAxioms.GaugePropagation
+import FromAxioms.ResidualGauge
+import FromAxioms.WavePolarizations
 import FromAxioms.HigherSpin
+import FromAxioms.CarrierRange
+import FromAxioms.SoftScaling
+import FromAxioms.CarrierSelection
 import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
@@ -90,6 +115,18 @@ import FromAxioms.JointProducts
 import FromAxioms.Laboratory
 import FromAxioms.Entanglement
 import FromAxioms.StrongSubadditivity
+import FromAxioms.EntropySplitting
+import FromAxioms.ClassicalContinuity
+import FromAxioms.TraceDistance
+import FromAxioms.EntropyContinuity
+import FromAxioms.EntropyMixing
+import FromAxioms.ConditionalContinuity
+import FromAxioms.RelativeEntropy
+import FromAxioms.QuantumChannels
+import FromAxioms.ConditionalInformation
+import FromAxioms.Fano
+import FromAxioms.Holevo
+import FromAxioms.QubitReadout
 import FromAxioms.Measurement
 import FromAxioms.Wigner
 import FromAxioms.SpinStatistics
@@ -119,6 +156,11 @@ import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
 import FromAxioms.Curvature
+import FromAxioms.MetricJets
+import FromAxioms.CurvedVariation
+import FromAxioms.InfinitesimalChart
+import FromAxioms.LieCurvature
+import FromAxioms.MetricFamilies
 import FromAxioms.CoordinateChange
 import FromAxioms.RiemannChange
 import FromAxioms.EinsteinChange
@@ -132,6 +174,12 @@ import FromAxioms.QED
 import FromAxioms.QEDGauge
 import FromAxioms.QEDScattering
 import FromAxioms.QEDCoulomb
+import FromAxioms.YukawaIntegral
+import FromAxioms.YukawaLayers
+import FromAxioms.YukawaSource
+import FromAxioms.StaticEinstein
+import FromAxioms.PairForces
+import FromAxioms.NewtonianLimit
 import FromAxioms.QEDMagnetic
 import FromAxioms.DiracMoment
 import FromAxioms.QuantumField
@@ -166,6 +214,15 @@ import FromAxioms.WeakWaves
 import FromAxioms.WavePairing
 import FromAxioms.DiracProjection
 import FromAxioms.Schrodinger3
+import FromAxioms.ForceVariance
+import FromAxioms.PacketOperators
+import FromAxioms.PacketCommutators
+import FromAxioms.PacketDomain
+import FromAxioms.PotentialForm
+import FromAxioms.PacketHamiltonian
+import FromAxioms.Ehrenfest
+import FromAxioms.EhrenfestFlow
+import FromAxioms.EhrenfestWave
 import FromAxioms.WavePackets
 import FromAxioms.RadialGrowth
 import FromAxioms.HydrogenRadial
@@ -175,9 +232,22 @@ import FromAxioms.SolidHarmonics
 import FromAxioms.Hydrogen
 import FromAxioms.ElectronShells
 import FromAxioms.ModeCount
+import FromAxioms.BoostLaplace
+import FromAxioms.BoostSpectrum
+import FromAxioms.RindlerProduct
+import FromAxioms.RindlerWaves
+import FromAxioms.RindlerMixing
+import FromAxioms.RindlerThermometer
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.RadiationFluid
+import FromAxioms.BoltzmannCollision
+import FromAxioms.BoltzmannCurrent
+import FromAxioms.GasFlux
+import FromAxioms.GasLightSheet
+import FromAxioms.GasFrames
+import FromAxioms.GasFreeFlight
+import FromAxioms.PairFreezeOut
 import FromAxioms.ContractingCut
 import FromAxioms.RadiationSheet
 import FromAxioms.RadiationExample
@@ -453,6 +523,12 @@ import FromAxioms.CyclicMatch
 import FromAxioms.LightExhaustion
 import FromAxioms.AllParticles
 import FromAxioms.ClassifiedFrames
+import FromAxioms.GalileanKinematics
+import FromAxioms.GalileanSpin
+import FromAxioms.GalileanPackets
+import FromAxioms.GalileanLimit
+import FromAxioms.GalileanRotations
+import FromAxioms.MassCentralCharge
 import FromAxioms.Schwarzschild
 import FromAxioms.KruskalRadius
 import FromAxioms.KruskalChart
@@ -515,6 +591,9 @@ import FromAxioms.SignalFrames
 import FromAxioms.CausalCone
 import FromAxioms.CausalAffine
 import FromAxioms.CausalLorentz
+import FromAxioms.WorldlineOrder
+import FromAxioms.TimelikeSteps
+import FromAxioms.InertialWorldlines
 import FromAxioms.Causality
 import FromAxioms.CausalFrames
 import FromAxioms.SignalAccess
@@ -540,6 +619,16 @@ import FromAxioms.QuarkConvention
 import FromAxioms.QuarkPhase
 import FromAxioms.BrokenFamily
 import FromAxioms.MassiveResponse
+import FromAxioms.PhotonAction
+import FromAxioms.PhotonElimination
+import FromAxioms.PhotonExpansion
+import FromAxioms.PhotonBounds
+import FromAxioms.PhotonOperators
+import FromAxioms.PhotonCalibration
+import FromAxioms.PhotonEnergy
+import FromAxioms.PhotonStability
+import FromAxioms.PhotonFrames
+import FromAxioms.PhotonFromStability
 import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
 import FromAxioms.GravityGap
@@ -550,6 +639,12 @@ import FromAxioms.CharacteristicForm
 import FromAxioms.EulerPair
 import FromAxioms.EulerContractions
 import FromAxioms.EulerDensity
+import FromAxioms.CurvatureOrders
+import FromAxioms.RiemannSquare
+import FromAxioms.RicciTraces
+import FromAxioms.OddContractions
+import FromAxioms.GravityBulk
+import FromAxioms.MetricDeterminant
 import FromAxioms.WardTraces
 import FromAxioms.ChiralRegulator
 import FromAxioms.SpectralBoost
@@ -595,6 +690,14 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.SectorLabels
+import FromAxioms.StationaryTranslations
+import FromAxioms.MeasuredFrames
+import FromAxioms.BitRotations
+import FromAxioms.ObserverParticles
+import FromAxioms.OperationalEntropy
+import FromAxioms.OperationalOdds
+import FromAxioms.LaboratoryDevices
 import FromAxioms.MassiveExpansion
 import FromAxioms.LaboratoryCluster
 import FromAxioms.FiniteGap
@@ -612,12 +715,12 @@ import FromAxioms.FrameDetector
 /-!
 # From axioms
 
-Machine-checked companions to the page "Quantum theory from five axioms".
+The 26 source predicates and their conditional consequences. See ../axioms.txt.
 Each file follows one step of the page.
 
 | Step | File | What it checks |
 |------|------|----------------|
-| The stage | `Setting`, `Symmetries` | mixtures, and a compact group of reversible maps |
+| The stage | `PreparationRules`, `Symmetries` | mixtures, and a compact group of reversible maps |
 | 1 | `Reversible` | a classical bit cannot flip smoothly, a ball can |
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
 | 2, 3 | `AffineBit` | a fixed point for affine symmetries, ball coordinates and a pole flip |
@@ -632,8 +735,8 @@ Each file follows one step of the page.
 | 3 | `JointProducts` | exact products from separate choices and conditioning in both labs |
 | 3 | `Laboratory` | building the counted model from actual local tests and separate controls |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
-| 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
-| 3 | `Turns` | three dimensions from A4, locality and the pole turns |
+| 3 | `TwoBits` | product measurements and the subspace conditions for the pair give the inputs of `ThreeDimensions` |
+| 3 | `Turns` | three dimensions from pure-state reachability, locality and the pole turns |
 | 3 | `SphereThree` | transitive rotations in three dimensions give all of SO(3) |
 | 3 | `G2Form` | special unitary pole turns from the exceptional three-form |
 | 3 | `SphereGroups` | one axial symmetry forces the full rotation group in odd dimension |
@@ -659,9 +762,9 @@ Each file follows one step of the page.
 | 3, 4 | `QuantumReadings` | Pauli readings of weighted tables give the trace rule |
 | 3, 4 | `QuantumSystems` | a single quantum model for the count, bit, agreement face and pair action |
 | 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
-| 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
+| 1 to 4 | `PartOnePremises` | geometry, tests, control paths and stationarity in the finite model |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
-| 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
+| 4 | `Evolution` | composition and frame symmetry make evolution a group, up to a phase that can be removed |
 | 4 | `Stone` | the unique self-adjoint generator and Schrödinger equation on its full differentiability domain |
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
@@ -685,7 +788,7 @@ Each file follows one step of the page.
 | 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
 | 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
-| 4, 5 | `QuantumLinks` | controlled gates from A4 and classification of reversible state maps |
+| 4, 5 | `QuantumLinks` | controlled gates from pure-state reachability and classification of reversible state maps |
 | 4, 5 | `RegisterLocality` | independence of extension, restriction and the role of pair locality |
 | 4, 5 | `ReversibleChoice` | a counterexample with all pure paths and subspaces but an extra transpose |
 | 4, 5 | `StarGates` | gates on pairs sharing one site generate all pair gates |
@@ -695,9 +798,16 @@ Each file follows one step of the page.
 | 4, 5 | `Readout` | random post-processing from deterministic events and coins |
 | 4, 5 | `OmitOutcome` | one-outcome subspaces give the descent to every finite level count |
 | 4, 5 | `OperationalRegisters` | reconstruction of states, gates and tests from experiments on one shared site |
-| 4, 5 | `Reconstruction` | quantum theory from A1 to A5 and the operational setting |
+| 6–11 | `PhysicalSources` | A19–A26 for local frames, propagation, spectra and neutral bodies |
+| Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
+| 1–5 | `StateFromTests` | State representation with a reference bit |
+| 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
+| 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
+| 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
+| 1–5 | `SourceReconstruction` | Finite reconstruction using the operational sources and named calibration conditions |
+| 4, 5 | `Reconstruction` | quantum theory from the operational sources and explicit model hypotheses |
 | 4, 5 | `DeviceExample` | independent operations on the original tables of the complex matrix family |
-| 4, 5 | `PerfectReadout` | A3 for every complete measurement of the matrix family |
+| 4, 5 | `PerfectReadout` | the subspace conditions for every complete measurement of the matrix family |
 | 4, 5 | `MatrixLabs` | the original cones, tests, separate controls and joint probabilities |
 | 4, 5 | `MatrixBasis` | register devices under arbitrary changes of basis and simultaneous transposition |
 | 4, 5 | `ChartDevices`, `MatrixReconstruction` | the full reconstruction applied to one matrix family in every permitted calibration |
@@ -705,13 +815,18 @@ Each file follows one step of the page.
 | 5 | `TwoQubitGroup` | every element of SU(4) has a traceless anti-Hermitian logarithm |
 | 5 | `Entanglement` | purification, reduced spectra and the entropy triangle inequality |
 | 5 | `StrongSubadditivity` | conditional entropy and strong subadditivity |
+| 5 | `EntropySplitting`, `ClassicalContinuity`, `TraceDistance`, `EntropyContinuity`, `EntropyMixing`, `ConditionalContinuity` | trace distance, sharp entropy continuity with equality examples, and a conditional entropy bound independent of the conditioning dimension |
+| 5 | `RelativeEntropy`, `QuantumChannels`, `ConditionalInformation` | relative entropy at arbitrary rank, channel data processing, and the information lost by discarding a subsystem |
+| 5 | `Fano` | Fano’s inequality for any finite output alphabet and exact information for error-free readout |
+| 5 | `Holevo`, `QubitReadout` | the Holevo bound, noisy message counts and one readable bit with a maximally mixed average |
 | 5 | `Measurement` | orthogonal records, projective updates and repeatability |
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
 | 6 | `SignalFrames` | clock signals give continuous frames and an invariant speed |
-| 6 | `CausalCone`, `CausalAffine` | light rays from the order of S2; a map keeping it is affine |
+| 6 | `CausalCone`, `CausalAffine` | light rays from the order of causal locality; a map keeping it is affine |
 | 6 | `CausalLorentz` | Zeeman's theorem: a Lorentz map times a stretch, plus a shift |
-| 6 | `Causality` | S1, S2 and clock-rate reciprocity give the Poincaré group |
+| 6 | `WorldlineOrder`, `TimelikeSteps`, `InertialWorldlines` | timelike lines, time orientation from one tick, affine frame changes and reciprocal clock calibration in every positive finite spatial dimension |
+| 6 | `Causality` | frame symmetry, causal locality and clock-rate reciprocity give the Poincaré group |
 | 6 | `CausalFrames` | boosts along one direction meet the frame laws without reciprocity |
 | 6 | `SignalAccess` | slow signals or a light relay determine the timelike order |
 | 6 | `RodCalibration` | a transverse length standard fixes the scale and gives reciprocal clock rates |
@@ -754,10 +869,18 @@ Each file follows one step of the page.
 | 7 | `LightPlane`, `ComplexSchur`, `RadialAverage`, `ShearContinuity`, `PlaneCharacter` | a continuous plane character obtained from the shifts of any irreducible action at a light ray |
 | 7 | `CircleWeight`, `ShearRadius`, `LightModes`, `CyclicMatch`, `LightExhaustion`, `AllParticles` | complete Wigner classification with one unique massive spin, finite helicity or continuous spin label |
 | 7 | `ClassifiedFrames` | the wavefunction law of each classified particle in arbitrary Borel frames |
+| 7 | `GalileanKinematics`, `GalileanSpin`, `GalileanPackets`, `GalileanLimit`, `GalileanRotations`, `MassCentralCharge` | strong Galilean contraction of massive packets and the mass central charge |
 | 8 | `Exchange`, `SpinStatistics` | the exchange sign, Pauli's exclusion, spin and statistics |
+| 8 | `ExchangePhases`, `ParticleConfigurations`, `PolygonalLoops`, `SpatialExchange` | exchange phases of permutations and Artin braids, the configuration covering and the fundamental group in three dimensions |
+| 8 | `GeometricBraids` | the planar configuration group as geometric braids with the strand stacking law |
+| 8 | `PositiveBraids`, `CrossingTransport`, `PlanarCharts`, `PlanarMotions`, `BraidPresentation` | the Artin presentation of the planar configuration group by reading and realizing crossings |
+| 8 | `PlanarExchange` | positive exchanges fixing every other particle and the classification of planar phases at any base configuration |
 | 9 | `Forces`, `HigherSpin`, `Gauge`, `Soft`, `Reciprocity` | the menu of forces |
+| 9 | `HarmonicGauge`, `GaugePropagation`, `ResidualGauge`, `WavePolarizations` | sourced harmonic reduction, propagation from Cauchy data, and the two gravitational polarizations modulo residual gauge |
+| 9 | `CarrierRange`, `SoftScaling`, `CarrierSelection` | range and energy tests for the presence of a spin-two mode, and the separate condition for equal couplings |
 | 9 | `TreePoles`, `DoubleSoft` | tree residues, bounded soft remainders, higher-spin constraints and charge closure from consecutive emissions |
 | 9, the edge | `Curvature` | curvature, the Bianchi identities, Einstein's tensor |
+| 9, the edge | `MetricJets`, `CurvedVariation`, `InfinitesimalChart`, `LieCurvature`, `MetricFamilies` | first variations of Ricci and Einstein on curved backgrounds, Lie derivatives for coordinate changes, and smooth families |
 | 9, the edge | `CoordinateChange`, `RiemannChange`, `EinsteinChange`, `SmoothCoordinates` | coordinate changes for the Levi-Civita connection, Riemann and Einstein tensors, with conservation on overlaps |
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
@@ -810,10 +933,16 @@ Each file follows one step of the page.
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
+| 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
+| 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
+| 9, 10 | `YukawaIntegral`, `YukawaLayers`, `YukawaSource` | static massive Green function, distributional point source, exponential decay and Coulomb limit |
+| 9 | `StaticEinstein`, `PairForces`, `NewtonianLimit` | the static point mass, Newtonian potential and acceleration, and equal and opposite forces from translation invariance |
 | 4, 8 | `Schrodinger3` | three spatial derivatives and the low-momentum Hamiltonian |
+| 4, 8 | `ForceVariance`, `PacketOperators`, `PacketCommutators`, `PacketDomain`, `PotentialForm`, `PacketHamiltonian` | position and momentum on a dense common domain, the force and kinetic commutators, and the Hessian bound |
+| 4, 8 | `Ehrenfest`, `EhrenfestFlow`, `EhrenfestWave` | mean motion for the three-dimensional Schrödinger equation, its invariant solution space, and the classical force error |
 | 4, 8 | `WavePackets` | continuous and finite momentum superpositions with a uniform error bound |
 | 8 | `RadialGrowth` | growth and termination for the radial equation |
 | 8 | `HydrogenRadial` | regular Coulomb channels and their negative energies |
@@ -830,6 +959,9 @@ Each file follows one step of the page.
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |
+| 9, 11 | `PhotonAction`, `PhotonElimination`, `PhotonExpansion` | gauge invariance and variation of the photon–Proca action, elimination of the massive field and the exact derivative series |
+| 9, 11 | `PhotonBounds`, `PhotonOperators`, `PhotonCalibration` | coefficient and truncation bounds below the mass threshold, the Maxwell limit and calibration of first-order field-strength laws |
+| 9, 11 | `PhotonEnergy`, `PhotonStability`, `PhotonFrames`, `PhotonFromStability` | the energy floor fixes the longitudinal terms and bounds the mixing, a free null mode fixes the mass, and causal frame changes preserve the error estimate |
 | 11 | `GappedResponse`, `GravityGap` | derive the expansion scale, all higher coefficients and the truncation error from a gravity action with finitely many massive scalar fields |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
@@ -844,6 +976,9 @@ Each file follows one step of the page.
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
+| The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
+| The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |
+| 10 | `PairFreezeOut` | pair annihilation of a stable massive species in a radiation bath, the comoving abundance equation and a uniform error bound for sudden freeze-out |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
 | The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
@@ -911,6 +1046,14 @@ Each file follows one step of the page.
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
 | 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
 | 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
+| 5 | `OperationalEntropy` | Entropy inequalities and bounds on distinguishable records for reconstructed preparations. |
+| 3 | `OperationalOdds` | The bit and pair probability rules in laboratory coordinates. |
+| 5 | `LaboratoryDevices` | Reconstructed instruments, noisy Bell preparations and continuous time evolution. |
+| 7 | `ObserverParticles` | Time shifts, observer energy readings, spectral projections and particle labels. |
+| 3 | `BitRotations` | Weight planes, transitive rotations and pole stabilizers for operational bits. |
+| 7 | `MeasuredFrames` | The two lifts of a calibrated frame and their action on particle waves. |
+| 7 | `SectorLabels` | Classification of measured spin labels and independence of momentum frames. |
+| 7 | `StationaryTranslations` | Joint spectral measure of stationary two-time translations. |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
@@ -921,7 +1064,8 @@ Each file follows one step of the page.
 | 11 | `ConnectionJets`, `ActionSeries` | gauge-invariant first derivatives and the remainder in a convergent local expansion |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
-| Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
+| 11 | `CurvatureOrders`, `RiemannSquare`, `RicciTraces`, `OddContractions`, `GravityBulk`, `MetricDeterminant` | all metric pairings and alternating contractions of two curvatures, vacuum field redefinition and the resulting surface flux |
+| Across steps | `PremiseLinks` | explicit field, energy and geometric hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

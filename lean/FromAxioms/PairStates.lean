@@ -16,7 +16,7 @@ written out in full: the length of `ω` is `|x|² + |y|² + Σ T_ij²`.
 * `extremePoints_of_sharedBit`: when product measurements never get negative odds, the shared
   bit is a face of the state set, so its extreme states are extreme states of the pair.
 * `length_of_extreme`: if the reversible changes keep length and carry the product "both read
-  0" to every extreme state (A4), every extreme state of the shared bit has length 3. This is
+  0" to every extreme state (pure-state reachability), every extreme state of the shared bit has length 3. This is
   the last hypothesis of `PairLength.shared_is_qubit`.
 * `pure_mem_extremePoints`: if the shared bit is the shared bit of two qubits and the local
   rotations keep the state set, every pure two-qubit state is an extreme state.
@@ -30,7 +30,7 @@ written out in full: the length of `ω` is `|x|² + |y|² + Σ T_ij²`.
   (which go to pure states, since `tr ρ²` is kept), this is the hypothesis of Wigner's theorem,
   the next step, not used here.
 * `pair_is_two_qubits`: the whole chain, from the axioms' readings plus the named inputs listed
-  in its docstring. A convex state set with nonnegative product odds, A3 for the pair, the
+  in its docstring. A convex state set with nonnegative product odds, the subspace conditions for the pair, the
   product "both read 0", and a set of reversible changes that are affine, fix the zero triple,
   keep a positive form, hold the local rotations, meet the cited swap and CNOT condition and
   reach every extreme state from "both read 0", is the set of two-qubit states, or its mirror
@@ -59,7 +59,7 @@ How the proof differs from the paper. Masanes and Mueller argue that each rank-o
 `|ψ⟩⟨ψ|` gives an allowed measurement and that these effects generate all effects. Here the
 upper inclusion uses one measurement only: the product measurement "both read 0", moved by the
 reversible change that carries "both read 0" to `|ψ⟩⟨ψ|`. Since that change keeps dot products,
-the odds it gives a state `ρ` are `⟨ψ|ρ|ψ⟩`, and A5 for each bit makes them nonnegative. The
+the odds it gives a state `ρ` are `⟨ψ|ρ|ψ⟩`, and exact bit tests for each bit makes them nonnegative. The
 trace rule for every measurement then follows by writing a straight-line rule as a dot product.
 The paper's partial transpose is the mirror of the second chart here.
 -/
@@ -158,11 +158,11 @@ private theorem localPair_mem_extremePoints {A B : Matrix (Coord 2) (Coord 2) �
     (hA : A ∈ rotationsThree) (hB : B ∈ rotationsThree) {𝒮 : Set (Pair 2)}
     (hloc : ∀ A ∈ rotationsThree, ∀ B ∈ rotationsThree, ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮)
     {ω : Pair 2} (hω : ω ∈ 𝒮.extremePoints ℝ) : localPair A B ω ∈ 𝒮.extremePoints ℝ := by
-  have hA1 := (mem_rotations_iff'.mp hA).1
+  have finiteShape := (mem_rotations_iff'.mp hA).1
   have hB1 := (mem_rotations_iff'.mp hB).1
-  have hA2 := rotation_transpose_mul hA
+  have hTables := rotation_transpose_mul hA
   have hB2 := rotation_transpose_mul hB
-  let e := localEquiv A B Aᵀ Bᵀ hA1 hA2 hB1 hB2
+  let e := localEquiv A B Aᵀ Bᵀ finiteShape hTables hB1 hB2
   have he : e '' 𝒮 = 𝒮 := by
     apply Set.Subset.antisymm
     · rintro _ ⟨ν, hν, rfl⟩
@@ -171,7 +171,7 @@ private theorem localPair_mem_extremePoints {A B : Matrix (Coord 2) (Coord 2) �
       refine ⟨localPair Aᵀ Bᵀ ν, hloc _ (transpose_mem_rotations' hA) _
         (transpose_mem_rotations' hB) ν hν, ?_⟩
       change localPair A B (localPair Aᵀ Bᵀ ν) = ν
-      rw [localPair_comp, hA1, hB1, localPair_one]
+      rw [localPair_comp, finiteShape, hB1, localPair_one]
   exact map_mem_extremePoints e he hω
 
 /-! ## Extreme points of the shared bit of two qubits -/
@@ -296,9 +296,9 @@ theorem extremePoints_of_sharedBit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) {ω 
   obtain ⟨e3, e4⟩ := zero_of _ _ p3 p4 k2
   exact hω.2 ⟨hx₁, e1, e3⟩ ⟨hx₂, e2, e4⟩ ⟨a, b, ha, hb, hab, hx⟩
 
-/-- **A4 gives the extreme states of the shared bit length 3.** Let `𝒢` be a set of changes of
+/-- **pure-state reachability gives the extreme states of the shared bit length 3.** Let `𝒢` be a set of changes of
 triples (any maps; linearity is not needed here) that keep length, and assume that every extreme
-state of `𝒮` is the image of the product "both read 0" under some change in `𝒢` (A4 read with
+state of `𝒮` is the image of the product "both read 0" under some change in `𝒢` (pure-state reachability read with
 the reversible changes: they carry each pure state to each other). With nonnegative product
 odds, every extreme state of the shared bit is an extreme state of `𝒮`
 (`extremePoints_of_sharedBit`), so it has the length of "both read 0", which is 3. This is the
@@ -412,13 +412,13 @@ private theorem states_eq_linear
 Theorem 6).
 
 Hypotheses on the state set `𝒮`: it is convex (mixtures), product measurements get
-nonnegative odds (A5 for each bit), its shared bit is the shared bit of two qubits (what
+nonnegative odds (exact bit tests for each bit), its shared bit is the shared bit of two qubits (what
 `PairLength.shared_is_qubit` gives, up to a relabeling), and local rotations keep it. On the
 set `𝒢` of reversible changes, taken as maps of triples: each one is affine (`haff`, Masanes
 and Mueller, Lemma 1) and fixes the zero triple, the maximally mixed state (`hfix`, their
 eq. (12)); each carries `𝒮` onto itself (`hG`), keeps length
 (`PairLength.reversible_keeps_length`), and every extreme state of `𝒮` is the image of the
-product "both read 0" under one of them (A4). The results of `PairPauli` and `PairLocal` that
+product "both read 0" under one of them (pure-state reachability). The results of `PairPauli` and `PairLocal` that
 the proof uses are proved there.
 
 Lower inclusion: `PairLocal.qubitPairs_subset` (Schmidt form and mixtures). Upper inclusion:
@@ -920,7 +920,7 @@ private theorem extremePoints_m (𝒮 : Set (Pair 2)) :
 
 /-- `pair_is_two_qubits` for a set of linear changes. -/
 private theorem chain_linear
-    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hA3 : SharedIsBit 𝒮)
+    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hSubspace : SharedIsBit 𝒮)
     (h00 : ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮)
     (𝒢 : Set (Pair 2 →ₗ[ℝ] Pair 2)) (hG : ∀ g ∈ 𝒢, g '' 𝒮 = 𝒮)
     (B : Pair 2 →ₗ[ℝ] Pair 2 →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v)
@@ -947,7 +947,7 @@ private theorem chain_linear
     (by rintro _ ⟨g, hg, rfl⟩; exact hlen g hg) fun ω hω => by
       obtain ⟨g, hg, hgω⟩ := htrans ω hω
       exact ⟨g, ⟨g, hg, rfl⟩, hgω⟩
-  rcases PairLength.shared_is_qubit hP hA3 hL h00 h11 hlen3 with hs | hs
+  rcases PairLength.shared_is_qubit hP hSubspace hL h00 h11 hlen3 with hs | hs
   · left
     exact states_eq_linear hconv hP hs hloc 𝒢 hG hlen htrans
   · right
@@ -1004,20 +1004,20 @@ readings plus the named inputs listed below, assembled from the four files of th
 (`PairPauli`, `PairLocal`, `PairLength` and this one), whose results it uses as proved theorems.
 
 Hypotheses on the state set `𝒮`: it is convex (`hconv`); product measurements get nonnegative
-odds (`hP`, A5 for each bit, `Turns.Nonneg`); the states that never read `01` or `10` form a bit
-(`hA3`, A3 for the pair, `TwoBits.SharedIsBit`); and the product "both read 0" is a state
+odds (`hP`, exact bit tests for each bit, `Turns.Nonneg`); the states that never read `01` or `10` form a bit
+(`hSubspace`, the subspace conditions for the pair, `TwoBits.SharedIsBit`); and the product "both read 0" is a state
 (`h00`). On the set `𝒢` of reversible changes, taken as maps of triples: each is affine (`haff`,
 Masanes and Mueller, Lemma 1: reversible changes act linearly on unnormalized states); each fixes
 the zero triple, the maximally mixed state of the pair (`hfix`, their eq. (12)); each carries `𝒮`
 onto itself (`hG`); each keeps a bilinear form `B` with `B v v > 0` for `v ≠ 0` (`hBpos`,
 `hBinv`; Masanes and Mueller, Lemma 2, for a compact group); `𝒢` holds every pair of local
-rotations (`hlocG`). This combines the qubit step (A4 for one bit: the reversible changes of a
+rotations (`hlocG`). This combines the qubit step (pure-state reachability for one bit: the reversible changes of a
 bit are all rotations of its three-dimensional ball; Masanes and Mueller, Section IV E, cited in
 `Turns` as `TurnsFromTransitivity`) with locality (a reversible change of one bit is allowed when
 the bit is half of a pair, and acts on triples as `localPair A A'`); neither link is proved here.
 The linear maps in `𝒢` hold a swap and a CNOT on the four pole products (`hsc`,
 `PairLength.SwapAndCnot`: Masanes and Mueller, Appendix A, Lemma 7, cited); and every extreme
-state of `𝒮` is the image of "both read 0" under some change in `𝒢` (`htrans`, A4). Of these
+state of `𝒮` is the image of "both read 0" under some change in `𝒢` (`htrans`, pure-state reachability). Of these
 inputs, only `hsc` is a published statement taken as is. `haff`, `hfix` and the form `B` are
 assumed in the form that the published results above would give; they are not proved here.
 `hG`, `hlocG` and `htrans` are readings of the axioms and of locality (see the module
@@ -1027,12 +1027,12 @@ docstring).
 Conclusion: `𝒮` is the set of two-qubit states, or its image under the mirror of the second
 chart is. The mirror reverses one axis across the pole of the second ball; it relabels that
 ball's chart and is not a physical change. Proof: by `haff` and `hfix` each change is linear;
-Lemma 8 (`PairLength.reversible_keeps_length`) makes it keep length; A4 gives the extreme states
+Lemma 8 (`PairLength.reversible_keeps_length`) makes it keep length; pure-state reachability gives the extreme states
 of the shared bit length 3 (`length_of_extreme`), so the shared bit is the round qubit or its
 mirror (`PairLength.shared_is_qubit`); in the second case every hypothesis is carried through
 the mirror, and `states_eq_qubitPairs` applies. -/
 theorem pair_is_two_qubits
-    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hA3 : SharedIsBit 𝒮)
+    {𝒮 : Set (Pair 2)} (hconv : Convex ℝ 𝒮) (hP : Nonneg 𝒮) (hSubspace : SharedIsBit 𝒮)
     (h00 : ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮)
     (𝒢 : Set (Pair 2 → Pair 2))
     (haff : ∀ g ∈ 𝒢, ∃ f : Pair 2 →ᵃ[ℝ] Pair 2, ⇑f = g) (hfix : ∀ g ∈ 𝒢, g 0 = 0)
@@ -1044,7 +1044,7 @@ theorem pair_is_two_qubits
     (htrans : ∀ ω ∈ 𝒮.extremePoints ℝ, ∃ g ∈ 𝒢,
       g ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) = ω) :
     𝒮 = qubitPairs ∨ localPair 1 (aboutPole !![1, 0; 0, -1]) '' 𝒮 = qubitPairs := by
-  refine chain_linear hconv hP hA3 h00 {L | ⇑L ∈ 𝒢} (fun L hL => hG _ hL) B hBpos
+  refine chain_linear hconv hP hSubspace h00 {L | ⇑L ∈ 𝒢} (fun L hL => hG _ hL) B hBpos
     (fun L hL => hBinv _ hL) hlocG hsc fun ω hω => ?_
   obtain ⟨g, hg, hgω⟩ := htrans ω hω
   obtain ⟨L, hL, rfl⟩ := linear_set haff hfix g hg
@@ -1129,7 +1129,7 @@ private theorem kronecker_unitary {U V : Matrix (Fin 2) (Fin 2) ℂ} (hU : Uᴴ 
 /-- **The hypotheses of `pair_is_two_qubits` hold for two qubits.** Take for `𝒮` the two-qubit
 states, for `𝒢` the changes of triples that act as conjugation by a unitary 4 by 4 matrix, and
 for `B` the dot product of triples. The state set is convex, gives nonnegative odds to product
-measurements, meets A3 for the pair (`TwoBits.qubitPairs_sharedIsBit`), and contains "both read
+measurements, meets the subspace conditions for the pair (`TwoBits.qubitPairs_sharedIsBit`), and contains "both read
 0". Each change in `𝒢` is linear, so affine, and fixes the zero triple; it carries the state set
 onto itself and keeps the dot product, since it keeps length (`PairPauli.blochPair_conj`). Every
 pair of local rotations is in `𝒢` (`PairLocal.exists_unitary_of_rotations`), the SWAP and CNOT

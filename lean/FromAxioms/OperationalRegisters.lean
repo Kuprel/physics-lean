@@ -1,3 +1,4 @@
+import FromAxioms.SourceNode
 import FromAxioms.StarGates
 import FromAxioms.LocalExperiments
 import FromAxioms.SiteAxes
@@ -34,26 +35,30 @@ structure Devices (T : Tables F) (b : Sites F) (D : Changes) (J : Chart) (O : Fa
   pair : ∀ n, 1 ≤ n → LocalUse T b n D J (O (size n))
   idle : ∀ n, 1 ≤ n → Spectator.Idle T n (O (size n)) (O (size (n+1)))
 
+/-- States and gates use only preparations, recorded outcomes and pair
+access. The test and idle-bit hypotheses enter later, in registers. -/
 theorem states_and_gates (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J)
     (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
-    (h : Devices T b D J O) (n : ℕ) (hn : 1 ≤ n) :
+    (states : ∀ n, 1 ≤ n → (O (size n)).states = preparations T b n)
+    (read : ∀ n, 1 ≤ n → SourceNode.A6 (O (size n)) (matrix T b n))
+    (pair : SourceNode.A14 T O b D J) (n : ℕ) (hn : 1 ≤ n) :
     ⇑(matrix T b n) '' (O (size n)).states = densities (Bits (n+1)) ∧
     AllGates (densities (Bits (n+1))) (changes (O (size n)) (matrix T b n)) := by
   let C := matrix T b n
   let R := O (size n)
   have hg := laws R C (matrix_injective T b n)
-  have hl := StarGates.all_pairs hg 0 (first_gates (h.pair n hn) hd)
-  have hcv : Convex ℝ R.states := (h.states n hn).symm ▸ convex_preparations T b n
+  have hl := StarGates.all_pairs hg 0 (first_gates (pair n hn) hd)
+  have hcv : Convex ℝ R.states := (states n hn).symm ▸ convex_preparations T b n
   have hh : ∀ A ∈ ⇑C '' R.states, A.IsHermitian ∧ A.trace = 1 := by
     rintro _ ⟨x,hx,rfl⟩
-    exact ⟨matrix_hermitian T b x,trace_one T b ((h.states n hn) ▸ hx)⟩
+    exact ⟨matrix_hermitian T b x,trace_one T b ((states n hn) ▸ hx)⟩
   have hp : ∀ A ∈ ⇑C '' R.states, 0 ≤ (A * basisP (0 : Bits (n+1))).trace.re := by
     rintro _ ⟨x,hx,rfl⟩
     rw [trace_mul_comm,basisP_eq,trace_single_mul,one_smul]
-    exact Readout.nonneg _ _ (h.read n hn) x hx _
+    exact Readout.nonneg _ _ (read n hn) x hx _
   have hz : basisP (0 : Bits (n+1)) ∈ ⇑C '' R.states := by
     change _ ∈ ⇑C '' (O (size n)).states
-    rw [h.states n hn]
+    rw [states n hn]
     exact zero_prepared T b n h0
   obtain ⟨hs,ha⟩ := manyBits_states_eq (by omega) hg hl (hcv.linear_image C) hh hz hp
   rw [hs] at ha
@@ -63,8 +68,8 @@ theorem registers (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J)
     (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
     (h : Devices T b D J O) (n : ℕ) (hn : 1 ≤ n) :
     Identifies (O (size n)) (matrix T b n) := by
-  obtain ⟨hs,hall⟩ := states_and_gates hd h0 h n hn
-  have he := (states_and_gates hd h0 h (n+1) (by omega)).1
+  obtain ⟨hs,hall⟩ := states_and_gates hd h0 h.states h.read h.pair n hn
+  have he := (states_and_gates hd h0 h.states h.read h.pair (n+1) (by omega)).1
   have hg := Spectator.exact_group hs he hall (h.idle n hn)
   have hi := matrix_injective T b n
   exact identifies _ _ hi hs hg (exact_effects _ _ hi hs hall

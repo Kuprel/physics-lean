@@ -6,7 +6,7 @@ import FromAxioms.BitCoords
 Use the weighted chart of a bit and the local table of its pair. The two systems
 `A` and `P` can be taken to be `F 2` and `F 4` with the very same table used for
 the count. The coordinates include the weight until we restrict to normalized
-states. The hypotheses on product odds, changes and the particular face of A3
+states. The hypotheses on product odds, changes and the particular face of the subspace conditions
 are separate from the linear identification.
 -/
 
@@ -122,7 +122,7 @@ theorem pairStates_products (hK : K '' S = unitBall n) (hp : LocalOddsNonneg C L
   rw [odds_pairTriple C L K ht]
   exact hp z hz _ _ ((isMeasurement_iff K hK e).mp he) ((isMeasurement_iff K hK f).mp hf)
 
-/-- A2 and independent preparations listed separately, for the premise audit. -/
+/-- local tomography and independent preparations listed separately, for the premise audit. -/
 theorem product_odds_of_parts (T : LocalTomography A A P) (h : ProductPreparations T)
     (hK : K '' S = unitBall n) (hp : LocalOddsNonneg C (T.withProducts h)) :
     ∀ ω ∈ pairStates C (T.withProducts h) K, ∀ e f,
@@ -192,9 +192,9 @@ def pairEquiv [FiniteDimensional ℝ V] (hi : (interior S).Nonempty) : P.Space �
 theorem pairEquiv_apply [FiniteDimensional ℝ V] (hi : (interior S).Nonempty) (z : P.Space) :
     pairEquiv C L K hi z = (total C L z, pairTriple C L K z) := rfl
 
-/-! ## The specified face of A3 -/
+/-! ## The specified face of the subspace conditions -/
 
-/-- The extra A3 datum selects the zero face of the mismatch test. Consecutive
+/-- The extra the subspace conditions datum selects the zero face of the mismatch test. Consecutive
 faces for the count alone need not select this one. Use the yes state as the
 chosen pole in `BitCoords.exists_coord_chart`. -/
 structure PairFaceIsBit where

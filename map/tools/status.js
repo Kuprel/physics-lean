@@ -95,7 +95,7 @@ function point(date, sha, read, list) {
   const links = linksFrom(read('map/formal.js'));
   const kinds = {};
   if (links) Object.values(links).forEach(l => { kinds[l.kind] = (kinds[l.kind] || 0) + 1; });
-  const todo = todoCounts(read('TODO') ?? read('TODO.md'), nodes);
+  const todo = todoCounts(read('todo.txt') ?? read('TODO') ?? read('TODO.md'), nodes);
   return {
     date, sha,
     files: leanFiles.length,
@@ -106,7 +106,9 @@ function point(date, sha, read, list) {
     proofArrows: links ? (kinds.proof || 0) : null,
     missingArrows: links ? (kinds.missing || 0) : null,
     todoOpen: todo.open, todoDone: todo.done, todoProofs: todo.proofs, todoUnsolved: todo.unsolved,
-    ...(todo.critical == null ? {} : { todoCritical: todo.critical, todoOtherSolved: todo.proofs - todo.critical }),
+    ...(todo.critical == null ? {} : { todoCritical: todo.critical,
+      todoOtherSolved: todo.proofs - todo.critical - (todo.assumptions ?? 0) }),
+    ...(todo.assumptions == null ? {} : { todoAssumptions: todo.assumptions }),
     _nodes: nodes
   };
 }
@@ -136,14 +138,14 @@ history.forEach(p => { delete p._nodes; });
 /* 3. which axioms each box reaches through compiled Lean proofs, and the Lean modules */
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
-const tasks = readTasks(readNow('TODO'), nodes);
-const assumed = new Set(nodes.filter(n => n.k === 'as').map(n => n.id));
-const criticalAssumptions = [...new Set(tasks
-  .filter(t => t.section === 'Critical Path' && assumed.has(t.parent)).map(t => t.parent))];
+const tasks = readTasks(readNow('todo.txt'), nodes);
+const assumptionTasks = tasks.filter(t => t.section === 'Assumptions');
+const assumptionIds = [...new Set(assumptionTasks.map(t => t.parent))];
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);
 if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
     latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
+    latest.todoAssumptions !== assumptionTasks.length ||
     latest.todoOtherSolved !== tasks.filter(t => t.section === 'Other Solved').length)
   throw Error('TODO totals differ from the current map catalogue');
 // Library coverage also includes definitions and statements. The proof
@@ -165,7 +167,7 @@ const used = new Set();
 for (const n of nodes) {
   const seen = reach(n.lean || []);
   seen.forEach(r => used.add(r));
-  if (n.k === 'ax' || n.k === 'setting') continue;
+  if (n.k === 'ax') continue;
   const paths = trace(n);
   leanAxioms[n.id] = Object.keys(paths).sort();
   if (leanAxioms[n.id].length) axiomPaths[n.id] = paths;
@@ -186,7 +188,7 @@ for (const m of Object.values(modules)) {
   m.lines = text ? text.split('\n').length : null;
 }
 
-const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths, criticalAssumptions,
+const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths, assumptionIds,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==

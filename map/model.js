@@ -1,12 +1,12 @@
 /* What each result of the proof map still rests on. Shared by the map and the status page.
 
    A result is a box checked by machine. Its debts are everything above it that is not yet a
-   machine-checked step from the experimental setting or the nine axioms:
+   machine-checked step from the 26 sources:
      - a box above it that is assumed, cited or open, and
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
    The ledger distinguishes required inputs from those used on only some routes.
-   Green requires a Lean path to the setting or a mapped axiom. A proved helper
+   Green requires a Lean path to a mapped axiom. A proved helper
    needs no incoming map arrow. A citation, assumption, open problem or
    unchecked step on any branch still prevents green.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
@@ -24,7 +24,7 @@
   ];
   function partOf(n) {
     const s = n.s || '';
-    if (n.k === 'ax' || n.k === 'setting') return 'axioms';
+    if (n.k === 'ax') return 'axioms';
     if (n.k === 'op' || s === 'Open') return 'open';
     if (/AdS/.test(s)) return 'ads';
     const m = s.match(/Steps? (\d+)/);
@@ -70,7 +70,9 @@
       const viaHelper = status.axiomPaths?.[e.to]?.[e.from]?.[0] === main;
       const otherProof = !!main && (kind === 'proof' || kind === 'premise') &&
         ev.callers?.length > 0 && !ev.callers.includes(main) && !viaHelper;
-      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null, otherProof };
+      const breaks = ev.breaks || [];
+      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind,
+        path: ev.path || null, otherProof, breaks, dotted: otherProof || breaks.length > 0 };
     });
     const up = {}, down = {};
     edges.forEach(e => { (up[e.to] = up[e.to] || []).push(e); (down[e.from] = down[e.from] || []).push(e); });
@@ -150,13 +152,13 @@
       u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
       u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
       const need = needed(n.id);
-      // The Lean proof can reach the setting or an axiom without a direct map arrow.
+      // The Lean proof can reach an axiom without a direct map arrow.
       // Standalone maps without an index can still show a matched direct premise.
       const leanAxioms = status.leanAxioms?.[n.id] ?? (up[n.id] || [])
         .filter(e => e.kind === 'premise' && (!n.mainProof || e.path[0] === n.mainProof))
-        .map(e => e.from).filter(id => ['ax', 'setting'].includes(byId[id]?.k));
+        .map(e => e.from).filter(id => byId[id]?.k === 'ax');
       const hasFoundation = leanAxioms.length > 0 &&
-        leanAxioms.every(id => ['setting', 'ax'].includes(byId[id]?.k));
+        leanAxioms.every(id => byId[id]?.k === 'ax');
       const checked = [...u.arrows].every(e => e.kind === 'proof' || e.kind === 'premise');
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
       info[n.id] = {
@@ -202,10 +204,10 @@
 
     /* Keep cited claims on their own rows even when their individual links
        have checked Lean paths. Only unverified links get separate columns. */
-    function ledger({ criticalOnly = false } = {}) {
+    function ledger({ listedOnly = false } = {}) {
       // Restrict the display only. Proof colors use the entire dependency graph.
-      const critical = criticalOnly ? new Set(status.criticalAssumptions) : null;
-      const visible = d => !critical || d.type !== 'as' || critical.has(d.id);
+      const listed = listedOnly ? new Set(status.assumptionIds) : null;
+      const visible = d => !listed || d.type !== 'as' || listed.has(d.id);
       const targets = new Set(unproven.map(e => e.to));
       const rows = nodes.filter(n => n.k === 'pr' || n.k === 'ci' || targets.has(n.id)).map(n => {
         const i = info[n.id], required = needed(n.id);

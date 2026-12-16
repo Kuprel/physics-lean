@@ -51,7 +51,7 @@ certain to say yes on at most one state. In symbols: a nonzero linear rule `f` t
 largest value on the state space at no more than one point. Then every state on the
 boundary of the state space is pure.
 
-On the page this hypothesis comes from A5 and A3. A5 says the measurement can be done. A3
+On the page this hypothesis comes from exact bit tests and the subspace conditions. exact bit tests says the measurement can be done. the subspace conditions
 says the states that are certain to answer yes form a one-level system, and a one-level
 system has a single state. -/
 theorem frontier_pure_of_faces_points (S : Set E) (hconv : Convex ℝ S) (hclosed : IsClosed S)
@@ -208,7 +208,7 @@ theorem bit_is_a_ball (S : Set E) (hcomp : IsCompact S) (hconv : Convex ℝ S)
   ball_of_frontier_on_sphere S hcomp hconv h0
     ((frontier_pure_of_faces_points S hconv hcomp.isClosed ⟨0, h0⟩ hface).trans hpure)
 
-/-- **Step 2 with A4 in place of the sphere.** Take a compact convex state space with the
+/-- **Step 2 with pure-state reachability in place of the sphere.** Take a compact convex state space with the
 center inside it. Suppose reversible changes act as rotations or reflections about the
 center and can take any pure state to any other. Suppose also that a yes or no measurement
 is certain to say yes on at most one state. Then the state space is a solid ball of some

@@ -2,11 +2,11 @@ import FromAxioms.TwoBits
 import FromAxioms.BitChart
 
 /-!
-# A3 for the pair, with the bit taken from the axioms
+# the subspace conditions for the pair, with the bit taken from the axioms
 
 `TwoBits.SharedIsBit 𝒮` says that the states of a pair that never read `01` or `10` are an
-injective straight-line image of the unit ball. That is A3 for the pair with the conclusion of
-Step 2 (a bit is a ball) already put in. A3 itself says less: those states form a bit, that is,
+injective straight-line image of the unit ball. That is the subspace conditions for the pair with the conclusion of
+Step 2 (a bit is a ball) already put in. the subspace conditions itself says less: those states form a bit, that is,
 a state set that meets the bit axioms. This file starts from that weaker reading.
 
 `sharedIsBit_of_axioms` assumes that the shared states are an injective straight-line copy of
@@ -18,7 +18,7 @@ coordinates that keeps the dot product lands in the coordinates of `TwoBits`. Th
 `SharedIsBit 𝒮`. That the shared bit has the same dimension `n + 1` as each of the two bits is
 assumed here, not derived: `X` lives in a space `V` with `finrank V = n + 1`.
 
-`link_needs_three_of_axioms` is `TwoBits.link_needs_three` with its assumption `hA3` replaced
+`link_needs_three_of_axioms` is `TwoBits.link_needs_three` with its assumption `hSubspace` replaced
 in this way. `qubitPairs_meets_shared_ball_hypotheses` checks that all states of two qubits,
 with the Bloch ball and the group of all length-keeping maps of `ℝ³`, meet every hypothesis.
 
@@ -64,7 +64,7 @@ theorem ballCoords_closedBall : ballCoords n '' closedBall 0 1 = unitBall n := b
     mem_ofPred_eq, ← (ballCoords n).apply_symm_apply y, LinearEquiv.symm_apply_apply,
     ballCoords_dotProduct, sq_le_one_iff₀ (norm_nonneg _)]
 
-/-! ## A3 for the pair, read with the bit axioms -/
+/-! ## the subspace conditions for the pair, read with the bit axioms -/
 
 /-- **The shared bit is a ball, from the bit axioms.** Let `V` be a real inner product space of
 dimension `n + 1` and `X` a set of states in it. That the shared bit has the same dimension
@@ -74,7 +74,7 @@ that depend continuously on the group element and carry `X` into itself; any ext
 `X` can be carried to any other; and every straight-line rule with values between 0 and 1 on
 `X` that says no for sure somewhere says yes for sure at one state at most. Suppose also that
 an injective straight-line map `φ` carries `X` onto the states of the pair that never read `01`
-or `10`. This is A3 for the pair: those states form a bit. Then they are an injective
+or `10`. This is the subspace conditions for the pair: those states form a bit. Then they are an injective
 straight-line image of the unit ball, which is `TwoBits.SharedIsBit 𝒮`. -/
 theorem sharedIsBit_of_axioms {G V : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
@@ -106,7 +106,7 @@ theorem sharedIsBit_of_axioms {G V : Type*}
     rw [h1, h2, hφX]
 
 /-- **Two bits that share a bit live in at most three dimensions, with the shared bit read
-from the bit axioms.** This is `TwoBits.link_needs_three` with its assumption `hA3` replaced
+from the bit axioms.** This is `TwoBits.link_needs_three` with its assumption `hSubspace` replaced
 by the hypotheses of `sharedIsBit_of_axioms`: the states of the pair that never read `01` or
 `10` are an injective straight-line copy `φ '' X` of a state set `X` that meets the hypotheses
 of Step 2. That the shared bit has the same dimension `n + 1` as each of the two bits is

@@ -21,7 +21,7 @@ careful modern form lets both measurements act on the Schwartz functions, as in 
 on the uncertainty principle of B. C. Hall, Quantum Theory for Mathematicians (Springer,
 2013).
 
-## Setting
+## PreparationRules
 
 * `Wave` is the space of wave functions on the line. They are Schwartz functions: smooth
   complex functions that fall off faster than any power of `1 / |x|`, and so do all their

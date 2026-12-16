@@ -23,7 +23,7 @@ A reversible change, an invertible straight-line map of the state set onto
 itself, is the subject of `Symmetries`.
 -/
 
-namespace FromAxioms.Setting
+namespace FromAxioms.PreparationRules
 
 open Set
 
@@ -117,4 +117,4 @@ theorem coin_convex : Convex ℝ (Icc (0 : ℝ) 1) := by
   rw [← one_question_segment]
   exact (preparations_convex Unit).affine_image (outcomeProb ())
 
-end FromAxioms.Setting
+end FromAxioms.PreparationRules

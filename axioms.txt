@@ -1,0 +1,145 @@
+A1 to A26
+=========
+
+Each source is a Lean predicate. A theorem takes only the predicates it
+uses. The declaration names below are fully qualified. The Lean files
+define their types, including the shared experimental data.
+
+A1 to A18 use lean/FromAxioms/SourceNode.lean. A4, A5, A7, A8 and A9 use
+the experiment in StateFromTests.lean. Apply the pair rules in both
+laboratory orders. A7 and A8 refer to the same bit tests. A11 uses a fixed
+sector label. A15 to A18 share one embedding of the smaller system.
+
+A19 to A26 use lean/FromAxioms/PhysicalSources.lean. A20 and A21 refer to
+the same controlled influences. A23 to A26 refer to one realizable neutral
+pair, with signed inward acceleration measured beyond the sum of the
+radii. Subtract the screen's own field before comparing accelerations.
+
+Extra model hypotheses are listed under ASSUMPTIONS in todo.txt. A
+conditional theorem does not establish those hypotheses.
+
+A1. Preparation mixtures
+FromAxioms.SourceNode.A1
+An unrecorded random choice between two preparations gives another allowed
+preparation.
+
+A2. Sequential transformations
+FromAxioms.SourceNode.A2
+Two compatible allowed transformations can be run in sequence.
+
+A3. Sequential tests
+FromAxioms.SourceNode.A3
+After any allowed transformation, an available binary test is still an
+available experiment.
+
+A4. Independent preparation
+FromAxioms.SourceNode.A4
+Every pair of allowed local states can occur together as the two marginals
+of a joint preparation.
+
+A5. Conditional preparation
+FromAxioms.SourceNode.A5
+Keeping a recorded outcome of positive probability leaves valid conditional
+statistics for the other system.
+
+A6. Joint readout
+FromAxioms.SourceNode.A6
+Any subset of the recorded joint outcomes can count as a binary yes.
+
+A7. Finite bit tests
+FromAxioms.SourceNode.A7
+A fixed finite set of binary tests distinguishes all states of an
+elementary bit.
+
+A8. State closure
+FromAxioms.SourceNode.A8
+If the probabilities in the chosen bit coordinates converge, their limit is
+also an allowed state.
+
+A9. Local tomography
+FromAxioms.SourceNode.A9
+The local marginals and joint local-test probabilities determine the
+composite state.
+
+A10. Closed reversible controls
+FromAxioms.SourceNode.A10
+An operator-norm limit of available reversible controls is available.
+
+A11. Continuous reversibility
+FromAxioms.SourceNode.A11
+Any two pure states in the same prescribed sector are connected by a
+continuous path of allowed reversible controls from the identity.
+
+A12. Bit measurement completeness
+FromAxioms.SourceNode.A12
+Every affine binary probability rule on the bit can be approximated
+uniformly by available tests, to arbitrary accuracy.
+
+A13. Idle extension
+FromAxioms.SourceNode.A13
+A reversible register operation can act with one extra bit left unchanged.
+
+A14. Pair access
+FromAxioms.SourceNode.A14
+One designated bit can use each available pair device with any other bit
+while preserving the remaining product inputs.
+
+A15. Omitted-outcome face
+FromAxioms.SourceNode.A15
+The smaller system maps one-to-one onto exactly the larger states assigning
+zero probability to the omitted outcome.
+
+A16. Test restriction
+FromAxioms.SourceNode.A16
+Each test on the larger system restricts to an allowed smaller-system test
+with the same probabilities.
+
+A17. Transformation extension
+FromAxioms.SourceNode.A17
+Every allowed smaller-system reversible change extends to a larger-system
+change that agrees on the embedded states.
+
+A18. Transformation restriction
+FromAxioms.SourceNode.A18
+Every larger-system change mapping the face onto itself induces an allowed
+smaller-system change.
+
+A19. Local relativity
+FromAxioms.SourceNode.A19
+The same local protocol and event have the same probability in every local
+inertial frame.
+
+A20. Forward causality
+FromAxioms.SourceNode.A20
+Each controlled influence has nonnegative elapsed time in every local
+inertial frame.
+
+A21. Finite propagation speed
+FromAxioms.SourceNode.A21
+One finite positive speed bounds distance divided by elapsed time in
+magnitude for all controlled influences.
+
+A22. Energy lower bound
+FromAxioms.SourceNode.A22
+Every defined physical time-translation generator has a spectrum bounded
+below.
+
+A23. Attraction
+FromAxioms.SourceNode.A23
+The fixed neutral pair has nonnegative signed inward acceleration beyond
+contact.
+
+A24. Decay
+FromAxioms.SourceNode.A24
+The pair’s bare acceleration tends to zero at infinite separation.
+
+A25. Inverse-power lower bound
+FromAxioms.SourceNode.A25
+For some integer n ≥ 1 and constants c,R > 0, every r > R satisfies rⁿ
+|a(r)| ≥ c.
+
+A26. No arbitrarily strong shielding
+FromAxioms.SourceNode.A26
+A single positive fraction of the bare signal survives every admissible
+screen at every allowed separation, after subtracting the screen’s own
+pull.

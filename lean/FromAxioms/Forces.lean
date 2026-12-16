@@ -1250,7 +1250,7 @@ theorem spin_one_and_two_opposite (e m : ℝ) (he : e ≠ 0) (hm : m ≠ 0) :
 
 /-- **Like charges repel and all masses attract.** Two bodies at rest with energies `m₁`
 and `m₂` above the vacuum and two charges `e₁` and `e₂` of the same sign.
-We assume positive rest energies for both bodies. S3 alone gives a lower bound.
+We assume positive rest energies for both bodies. the energy bound alone gives a lower bound.
 In the normalization shown, spin-2 exchange has a positive numerator and spin-1
 exchange between like charges has a negative one. For the sign of the spin-2
 response under a bound on the kinetic energy, see `GravitySign.static_response`. -/

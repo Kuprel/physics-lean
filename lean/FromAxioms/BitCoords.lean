@@ -8,7 +8,7 @@ import FromAxioms.Turns
 `exists_coord_chart` gets the number of coordinates from the weighted preparations.
 It places a chosen pure state at the pole. The matrices in `Turns.BitGroup` are the
 images of the original changes of the bit. The path assumption is the continuous
-reading of A4 used in `AffineBit.SmoothlyTransitive` (Hardy, Axiom 5).
+reading of pure-state reachability used in `AffineBit.SmoothlyTransitive` (Hardy, Axiom 5).
 
 `ruleOf` identifies all coordinate rules with affine functionals on the original
 space. This includes rules outside the measurement bounds, as needed for linear
@@ -160,10 +160,10 @@ theorem coordMatrix_orthogonal {c : V} (h0 : K c = 0) (hc : ∀ g, ρ g c = c)
 variable [TopologicalSpace G]
 
 /-- Any pair of pure states is related by a change joined to the identity. -/
-def A4Paths (S : Set V) : Prop :=
+def PurePaths (S : Set V) : Prop :=
   ∀ a ∈ S.extremePoints ℝ, ∀ b ∈ S.extremePoints ℝ, ∃ g : G, Joined 1 g ∧ ρ g a = b
 
-theorem A4Paths.transitive {S : Set V} (hp : A4Paths ρ S) :
+theorem PurePaths.transitive {S : Set V} (hp : PurePaths ρ S) :
     ∀ a ∈ S.extremePoints ℝ, ∀ b ∈ S.extremePoints ℝ, ∃ g : G, ρ g a = b := by
   intro a ha b hb
   obtain ⟨g, _, hg⟩ := hp a ha b hb
@@ -181,10 +181,10 @@ theorem continuous_coordMatrix (hcont : ∀ v, Continuous fun g => ρ g v) :
 
 variable [CompactSpace G]
 
-/-- The image of this very action supplies the closed group and the paths in A4. -/
+/-- The image of this very action supplies the closed group and the paths in pure-state reachability. -/
 theorem bitGroup_of_paths (hcont : ∀ v, Continuous fun g => ρ g v)
     {S : Set V} (hK : K '' S = unitBall n) {c : V} (h0 : K c = 0) (hc : ∀ g, ρ g c = c)
-    (hd : ∀ g u v, K (ρ g u) ⬝ᵥ K (ρ g v) = K u ⬝ᵥ K v) (hp : A4Paths ρ S) :
+    (hd : ∀ g u v, K (ρ g u) ⬝ᵥ K (ρ g v) = K u ⬝ᵥ K v) (hp : PurePaths ρ S) :
     Turns.BitGroup (range (coordMatrix ρ K)) := by
   have hM := continuous_coordMatrix ρ K hcont
   have hort := coordMatrix_orthogonal ρ K h0 hc hd
@@ -212,7 +212,7 @@ open StateCount
 all refer to the same preparations. The number of coordinates is an output. -/
 theorem exists_coord_chart [IsTopologicalGroup G] (hcont : ∀ v, Continuous fun g => ρ g v)
     (S : Set V) (hcomp : IsCompact S) (hconv : Convex ℝ S) (hint : (interior S).Nonempty)
-    (hS : ∀ g, ρ g '' S ⊆ S) (hp : A4Paths ρ S) (hA : BitAxioms.SureYesIsUnique S)
+    (hS : ∀ g, ρ g '' S ⊆ S) (hp : PurePaths ρ S) (hA : BitAxioms.SureYesIsUnique S)
     (F : ℕ → StateCount.System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → LocalTables (F a) (F b) (F (a * b)))
     (h3 : ∀ m, 1 ≤ m → ProperFace (F m) (F (m + 1)))
@@ -227,7 +227,7 @@ theorem exists_coord_chart [IsTopologicalGroup G] (hcont : ∀ v, Continuous fun
   have hn : Module.finrank ℝ V = n + 1 := by unfold n; omega
   obtain ⟨B, c, r, hr, hsymm, hpos, hinv, hc, he⟩ :=
     BitAxioms.bit_is_a_ball_from_axioms ρ hcont S hcomp hconv hint hS
-      (A4Paths.transitive ρ hp) hA
+      (PurePaths.transitive ρ hp) hA
   obtain ⟨T, h0, hB, hball⟩ := BitChart.exists_chart hn B hsymm hpos c hr
   rw [← he] at hball
   have hu := pure_image T ha
@@ -296,7 +296,7 @@ theorem qubit_coord_chart :
       Turns.BitGroup (range (coordMatrix (linearPart (closedBall 0 1)) T)) := by
   have hd : 2 ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; decide
   obtain ⟨htop, hcompact, hcont, hs, hconv, hi, hS, -, -, hu⟩ := ball_symmetry_hypotheses hd
-  have hp : A4Paths (linearPart (closedBall (0 : E3) 1)) (closedBall 0 1) := by
+  have hp : PurePaths (linearPart (closedBall (0 : E3) 1)) (closedBall 0 1) := by
     intro a ha b hb
     obtain ⟨g, hj, hg⟩ := ball_smoothlyTransitive hd a ha b hb
     exact ⟨g, hj, by rw [ball_linearPart]; exact hg⟩

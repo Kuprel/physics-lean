@@ -9,7 +9,7 @@ normalized state space as changes, including transposition at every size.
 The same selected-face embeddings still work in both directions.
 
 An identification by a different affine chart cannot hide the extra
-operation. This separates the path requirement in A4 from independent
+operation. This separates the path requirement in pure-state reachability from independent
 application of any allowed change to one part of an entangled system.
 -/
 namespace FromAxioms.ReversibleChoice

@@ -4,21 +4,21 @@ import FromAxioms.Universal
 import FromAxioms.Qubit
 
 /-!
-# Quantum theory meets the cone form of A2 and A3
+# Quantum theory meets the cone form of local tomography and the subspace conditions
 
 Step 3 of the page counts the numbers `K N` that fix a state of `N` levels. The count in
 `StateCount` works with cones of weighted preparations. It asks for two things.
 
-* `StateCount.LocalTables`: A2 (local tomography) together with product preparations.
+* `StateCount.LocalTables`: local tomography (local tomography) together with product preparations.
   A real linear map from the span of the states of the pair into the tensor product of the
   spans of the parts is one to one on the weighted states, and independent preparations of
   the parts are a state of the pair whose image is the product. `StateCount` also names
   the two parts apart, as `LocalTomography` and `ProductPreparations`.
-* `StateCount.ProperFace`: A3. The states of `N` levels sit inside the states of `N + 1`
+* `StateCount.ProperFace`: the subspace conditions. The states of `N` levels sit inside the states of `N + 1`
   levels as the zero face of one effect, and that effect is positive on some state.
 
-`Composite` checks A2 for quantum theory in matrix form (`local_tomography_complex`),
-and `Universal` checks A3 for normalized states (`never_last_iff_padLast`). This file builds
+`Composite` checks local tomography for quantum theory in matrix form (`local_tomography_complex`),
+and `Universal` checks the subspace conditions for normalized states (`never_last_iff_padLast`). This file builds
 the cone-form instances for `N`-level complex quantum theory itself.
 
 * `quantumSystem N`: the weighted preparations are the positive semidefinite `N × N` complex
@@ -119,7 +119,7 @@ theorem count_eq (N : ℕ) : (quantumSystem N).count = N ^ 2 := by
 /-- The count function of quantum theory, in the notation of `StateCount`. -/
 theorem K_eq (N : ℕ) : K quantumSystem N = N ^ 2 := count_eq N
 
-/-! ## A2 and product preparations: the Kronecker product -/
+/-! ## local tomography and product preparations: the Kronecker product -/
 
 /-- The Kronecker product of an `a`-level matrix and a `b`-level matrix, with the levels of
 the pair `(i, j)` numbered `0, ..., a b - 1` by `finProdFinEquiv`. -/
@@ -229,7 +229,7 @@ def kronEquiv (a b : ℕ) :
     (quantumSystem a).Space ⊗[ℝ] (quantumSystem b).Space ≃ₗ[ℝ] (quantumSystem (a * b)).Space :=
   LinearEquiv.ofBijective (kronT a b) ⟨kron_injective a b, kron_onto a b⟩
 
-/-- **Quantum theory meets A2 and product preparations, in cone form.** The table of a
+/-- **Quantum theory meets local tomography and product preparations, in cone form.** The table of a
 weighted state of `a b` levels is its expansion as a real combination of products of
 Hermitian matrices of `a` and of `b` levels; the expansion exists and is unique by
 `kron_onto` and `kron_injective`. The
@@ -244,7 +244,7 @@ def quantumTables (a b : ℕ) :
   prepare x hx y hy :=
     ⟨kronT a b (x ⊗ₜ y), kr_posSemidef hx hy, (kronEquiv a b).symm_apply_apply _⟩
 
-/-! ## A3: one more level -/
+/-! ## the subspace conditions: one more level -/
 
 /-- Padding with a zero row and column, as a real linear map. -/
 def padL (n : ℕ) : Matrix (Fin n) (Fin n) ℂ →ₗ[ℝ] Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ where
@@ -287,7 +287,7 @@ theorem exists_padLast {n : ℕ} {σ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ} (
   ext i j
   simp [e]
 
-/-- **Quantum theory meets A3, in cone form.** The weighted states of `n` levels sit inside
+/-- **Quantum theory meets the subspace conditions, in cone form.** The weighted states of `n` levels sit inside
 those of `n + 1` levels as the padded matrices. They are the zero face of the effect that
 reads the weight of the last level, and that effect is positive on the state that occupies
 the last level. -/
@@ -439,7 +439,7 @@ theorem quantum_meets_count_hypotheses :
     (∀ n, Nonempty (ProperFace (quantumSystem n) (quantumSystem (n + 1)))) :=
   ⟨fun a b => ⟨quantumTables a b⟩, fun n => ⟨quantumFace n⟩⟩
 
-/-- **A2 and product preparations, named apart.** For each pair of quantum systems the table
+/-- **local tomography and product preparations, named apart.** For each pair of quantum systems the table
 of `quantumTables` is local tomography (`StateCount.LocalTomography`), and product
 preparations (`StateCount.ProductPreparations`) hold for it. This is the quantum
 counterpart of `StateCount.classical_meets_parts`. -/

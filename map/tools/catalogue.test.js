@@ -11,14 +11,14 @@ test('an open problem keeps its stable ID and Lean target when TODO is reordered
   ];
   const parse = (entries, supplied = nodes) => readTasks([
     'CRITICAL PATH', 'bell', '  A proof task.',
-    'OTHER SOLVED', 'bell', '  An extension.',
+    'ASSUMPTIONS', 'OTHER SOLVED', 'bell', '  An extension.',
     'UNSOLVED', ...entries
   ].join('\n'), supplied);
   const first = 'visibility\n  First question\n  continued.', second = 'multiple\n  A second question.';
   const tasks = parse([first, second]);
   assert.equal(tasks[2].text, 'First question continued.');
   assert.equal(tasks[2].target, 'visibility');
-  assert.equal(tasks[2].line, 8);
+  assert.equal(tasks[2].line, 9);
   assert.throws(() => parse(['QUANTUM', first, second]), /known MapID/);
   assert.deepEqual(parse([second, first]).slice(2).map(t => t.id), ['multiple', 'visibility']);
   assert.throws(() => parse([first]), /missing from TODO/);
@@ -51,7 +51,7 @@ test('theorem search keeps nearest ties across statements, definitions and proof
   ]);
 });
 
-test('the overview and all three TODO sections agree with the checked-in data', () => {
+test('the overview and all four TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'formal', 'status-data'])
@@ -66,16 +66,34 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   assert.ok(Object.values(ctx.window.MAP_TOPICS).flat().every(id => visible.includes(id)));
   assert.ok(problems.every(q => q.related.length && !q.d?.length));
   assert.ok(nodes.every(n => !n.d?.some(id => visible.includes(id))));
-  assert.deepEqual(readTasks(read('../TODO'), nodes), JSON.parse(JSON.stringify(tasks)));
+  assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
+  const assumptions = proofs.filter(t => t.section === 'Assumptions');
+  assert.equal(assumptions.length, status.history.at(-1).todoAssumptions);
+  assert.deepEqual([...new Set(assumptions.map(t => t.parent))], [...status.assumptionIds]);
+  assert.ok(tasks.every(t => (t.section === 'Assumptions') === t.parent.startsWith('given-')));
+  for (const t of proofs.filter(t => t.section === 'Critical Path'))
+    assert.ok(t.goals?.length && t.goals.every(id => visible.includes(id)));
   assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
   assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
   const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
+  const { proofTargets, resolve } = require('../ids');
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  for (const t of proofs.filter(t => t.proofId)) {
+    const spec = proofTargets[t.proofId];
+    assert.ok(['Critical Path', 'Other Solved'].includes(t.section));
+    assert.equal(t.parent, spec.parent);
+    assert.equal(t.target, spec.target);
+    assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
+    for (const id of [t.proofId, ...spec.aliases])
+      for (const prefix of ['', 'research/', 'proofs/', 'rq-'])
+        assert.equal(resolve(prefix + id, byId, ctx.window.MAP_TOPICS), 'proofs/' + t.proofId);
+  }
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
@@ -116,7 +134,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const byId = { a: { t: 'First' }, b: { t: 'Second' } };
   ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'other');
   const results = () => fields['.entries'].innerHTML;
-  const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?TODO#L(\d+)"/g)].map(m => m.slice(1));
+  const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);

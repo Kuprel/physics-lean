@@ -34,7 +34,7 @@ theorem record_entropy {W : ℕ} (hW : 0 < W) : recordEntropy W = log W := by
 /-- Any perfect readout has exactly this entropy when the inputs are
 equiprobable, regardless of the dimension of the system carrying them. Here the
 readout is only a table of odds `P i j`, the chance of outcome `j` on input `i`.
-`perfect_readout_states` states it for states and one measurement of the setting. -/
+`perfect_readout_states` states it for states and one measurement in the model. -/
 theorem perfect_readout {W : ℕ} (hW : 0 < W) (P : Fin W → Fin W → ℝ)
     (hit : ∀ i, P i i = 1) (miss : ∀ i j, i ≠ j → P i j = 0) :
     Shannon.shannon 1 (fun j => ∑ i, 1 / (W : ℝ) * P i j) = recordEntropy W := by

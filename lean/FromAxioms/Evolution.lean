@@ -11,7 +11,7 @@ composes like time, `U (s + t) = U s * U t`, into the Schrödinger equation. Thi
 that family.
 
 Continuity in time is a regularity assumption of its own, as in `Continuity.lean`. It is not
-rule A4 of the page. A4 says that any pure state can be carried to any other along a continuous
+rule pure-state reachability of the page. pure-state reachability says that any pure state can be carried to any other along a continuous
 path of reversible changes; it says nothing about how the change brought by a wait of `t`
 depends on `t`.
 
@@ -19,7 +19,7 @@ depends on `t`.
 
 Let `E t₁ t₂` be the reversible change from time `t₁` to time `t₂`. Going from `t₁` to `t₂`
 and then from `t₂` to `t₃` is the same as going from `t₁` to `t₃`:
-`E t₂ t₃ * E t₁ t₂ = E t₁ t₃`. By S1 the laws are the same at every time, so moving both times
+`E t₂ t₃ * E t₁ t₂ = E t₁ t₃`. By frame symmetry the laws are the same at every time, so moving both times
 by the same amount gives the same change. Then `U t = E 0 t` obeys the group law.
 
 ## The choice of phase
@@ -60,8 +60,8 @@ can always be removed. In finite dimensions there is a short proof.
 ## What is not checked
 
 The matrices `U t` are assumed to be chosen so that their entries are continuous in `t`. This
-is assumed, not derived from A1 to A5 or S1 to S4. Two points are left open. First, continuity
-in time is a regularity input of its own. A4 gives a path between two pure states.
+is assumed, not derived from finite state geometry to exact bit tests or frame symmetry to the static interaction. Two points are left open. First, continuity
+in time is a regularity input of its own. pure-state reachability gives a path between two pure states.
 Continuity as a function of the waiting time requires a separate argument. Second, a physical change acts on
 rays, and that a family of rays that changes continuously has a continuous choice of matrices
 is not proved here.
@@ -95,7 +95,7 @@ variable {N : ℕ}
 change from time `t₁` to time `t₂`, an element of any monoid, for example the `N × N`
 matrices. Suppose changes compose: from `t₁` to `t₂` and then on to `t₃` is the same as from
 `t₁` to `t₃` (`E t₂ t₃ * E t₁ t₂ = E t₁ t₃`). Suppose too that the laws are the same at every
-time, as S1 says: moving both times by the same amount `a` gives the same change. Then the
+time, as frame symmetry says: moving both times by the same amount `a` gives the same change. Then the
 change `U t = E 0 t` over a stretch of time `t` composes like time:
 `U (s + t) = U s * U t`. -/
 theorem group_law {M : Type*} [Monoid M] (E : ℝ → ℝ → M)
@@ -269,7 +269,7 @@ theorem schrodinger_up_to_phase (U : ℝ → Matrix (Fin N) (Fin N) ℂ)
 
 /-- **From composition to the Schrödinger equation.** Let `E t₁ t₂` be the `N × N` matrix of
 the change from time `t₁` to time `t₂`. Suppose changes compose up to a phase, and the laws
-are the same at every time up to a phase (S1). Suppose the changes `E 0 t` from time zero
+are the same at every time up to a phase (frame symmetry). Suppose the changes `E 0 t` from time zero
 are unitary and continuous in `t`. Then after a continuous choice of phase `φ t` the changes
 from time zero obey the Schrödinger equation with a Hermitian Hamiltonian `H`. -/
 theorem schrodinger_from_composition (E : ℝ → ℝ → Matrix (Fin N) (Fin N) ℂ)

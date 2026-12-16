@@ -9,8 +9,8 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { setting: 'Setting', ax: 'Axiom', strict: 'Proved from the setting or axioms', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
-  const startingPoint = n => n.k === 'ax' || n.k === 'setting';
+  const KIND = { ax: 'Axiom', strict: 'Proved from the axioms', pr: 'Conditional Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
+  const startingPoint = n => n.k === 'ax';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,11 +25,14 @@
 
   /* ---------- the graph ---------- */
   const up = {}, down = {};
+  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
+    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
   /* An arrow between two results that Lean does not check (no proof path, or argued in words) is a gap,
      as on the status page. It is drawn as an other link in the gap color. */
   const KINDS = (window.MapModel && window.MapModel.LINK_KINDS) || {};
-  L.edges.forEach(e => {
+  L.edges.forEach((e, i) => {
     e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
+    e.checked = MODEL?.edges[i];
     const {kind, path} = e.evidence;
     e.style = kind === 'proof' ? 'proof' : kind !== 'premise' ? 'words' :
       path && path.length >= 2 ? 'checked-input' : 'premise';
@@ -37,8 +40,9 @@
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
-  const arrowKinds = new Set(L.edges.map(e => e.gap ? 'gap' : e.evidence.kind === 'cited' ? 'cited' : e.style));
-  for (const style of ['premise', 'cited', 'gap']) {
+  const arrowKinds = new Set(L.edges.map(e => e.checked?.dotted ? 'disjoint' :
+    e.gap ? 'gap' : e.evidence.kind === 'cited' ? 'cited' : e.style));
+  for (const style of ['disjoint', 'premise', 'cited', 'gap']) {
     for (const legend of document.querySelectorAll('.arrows .' + style + ', .akey-pop .' + style))
       legend.hidden = !arrowKinds.has(style);
   }
@@ -50,8 +54,6 @@
   const byPlace = (p, q) => p.r - q.r || p.c - q.c;
   /* The model checks all branches for green. unproved: the
      assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
-  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
-    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
@@ -61,10 +63,10 @@
     if (MODEL) {
       const i = MODEL.info[n.id];
       if (i.strict) n.status = 'strict';
-      n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes); n.whole = i.whole;
+      n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes);
     } else {
       n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
-      n.unprovedSome = []; n.whole = n.k === 'pr' && !n.unproved.length;
+      n.unprovedSome = [];
     }
   });
 
@@ -88,20 +90,17 @@
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
   const parts = [];
-  [['Five axioms about information', 'a1-finiteness', 'a5-all-measurements'],
-    ['Four axioms about space and time', 's1-relativity', 's4-gravity']].forEach(t => {
-    const a = L.byId[t[1]], b = L.byId[t[2]], y = G.BANNER_Y - 10;
-    const text = el('text', { x: a.x, y: y - 8 }, t[0]);
-    gGrp.appendChild(text);
-    gGrp.appendChild(el('line', { x1: a.x, y1: y, x2: b.x + b.w, y2: y }));
-    /* width per px of type, uppercase with .06em letter spacing */
-    /* part two may run past S4 into the empty band up to the banner's end, so both headings reach one size */
-    const end = t[2] === 's4-gravity' ? L.W - G.MX : b.x + b.w;
-    parts.push({ text: text, room: end - a.x, per: measure(t[0].toUpperCase(), '700 100px ' + DISPLAY) / 100 + t[0].length * 0.06 });
-  });
+  for (const [label, row] of [['Axioms · A1 to A26', 1], ['Additional assumptions', 3], ['First consequences', 5]]) {
+    const y = L.rows[row][0].y - 12;
+    const text = el('text', { x: G.MX, y: y - 10 }, label);
+    gGrp.appendChild(el('line', { x1: G.MX, y, x2: L.W - G.MX, y2: y }));
+    gReg.appendChild(text);
+    text.setAttribute('class', 'band-title');
+    parts.push({text, room: 3 * G.COLW, per: measure(label.toUpperCase(), '700 100px ' + DISPLAY) / 100 + label.length * 0.06});
+  }
 
   L.edges.forEach(e => {
-    e.path = el('path', { class: 'edge ' + e.style + (e.gap ? ' gap' : ''), d: e.d,
+    e.path = el('path', { class: 'edge ' + edgeStyle(e) + (e.gap ? ' gap' : ''), d: e.d,
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
     if (e.shortcut && !e.gap) [e.path, e.tip].forEach(x => x.classList.add('shortcut'));
@@ -128,7 +127,7 @@
       const c = Math.max(2, 11 - i * 0.6);
       return el('path', { class: cls, d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
     }
-    const rx = startingPoint(n) ? (n.span ? 11 : b.h / 2) : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
+    const rx = startingPoint(n) ? b.h / 2 : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 9;
     return el('rect', { class: cls, x: x, y: y, width: w, height: h, rx: Math.max(1, rx - i) });
   }
   const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
@@ -147,7 +146,7 @@
     const tasks = catalogue.proofCount(n.id);
     const taskLabel = many(tasks, 'proof task', 'proof tasks');
     const g = el('g', {
-      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
+      class: 'node ' + n.k + (n.status === 'strict' ? ' strict' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
       'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (tasks ? '. ' + taskLabel : '') + (research ? '. ' + research : '') + '.'
     });
@@ -359,11 +358,11 @@
   const pill = n => `<span class="pill ${n.status}">${KIND[n.status]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
-    if (n.k === 'setting') return 'The frame in which the axioms are stated. ' + rest;
+
     if (n.k === 'ax') return 'An axiom. ' + rest;
-    if (n.k === 'as') return (window.MAP_STATUS?.criticalAssumptions?.includes(n.id)
-      ? 'A critical-path assumption shown in Status. '
-      : 'An assumption outside the critical path. It still counts toward proof colors. ') + rest;
+    if (n.k === 'as') return (window.MAP_STATUS?.assumptionIds?.includes(n.id)
+      ? 'An assumption with a task in the Assumptions section of TODO. '
+      : 'This assumption has no current TODO entry. It still counts toward proof colors. ') + rest;
     if (n.k === 'ci') return n.lean?.length
       ? 'Lean checks the specific results and dependencies listed here. The full claim still draws on the cited literature.'
       : 'The full claim comes from the cited literature.';
@@ -375,11 +374,11 @@
     const unmatched = edges.filter(e => e.style === 'premise').length;
     const info = MODEL?.info[n.id];
     const inputs = (info?.leanAxioms || []).map(id =>
-      byId[id]?.k === 'setting' ? 'the experimental setting' : id.split('-')[0].toUpperCase());
+      id.split('-')[0].toUpperCase());
     let s = info?.strict ? 'Lean traces the proof to ' + new Intl.ListFormat('en').format(inputs) + '. All map dependencies are checked. ' :
       'Lean checked the stated result under its hypotheses. ';
     if (info && !info.hasFoundation && !n.unproved.length && !n.unprovedSome.length)
-      s += 'The indexed proof does not trace back to the experimental setting or a mapped axiom. ';
+      s += 'The indexed proof does not trace back to a mapped axiom. ';
     const some = n.unprovedSome.length;
     if (n.unproved.length) s += (n.mainProof ? 'The selected proof uses ' : 'Its proof paths include ') +
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
@@ -458,7 +457,7 @@
         const p = declParts(d.text);
         const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
         const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
-          inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
+          inputs.map(e => link(byId[e.from], edgeStyle(e))).join('') + '</div>' : '';
         const definitions = (d.hyps || []).map(ref => {
           const input = decls[ref] || window.MAP_INPUTS[ref];
           const url = `${GITHUB}${input.file}#L${input.line}`;
@@ -500,15 +499,21 @@
     cited: 'A citation supplies this link.',
     unknown: 'This arrow has no current proof index entry.'
   };
+  function edgeStyle(e) {
+    return e.checked?.dotted ? 'disjoint' : e.style;
+  }
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
     const note = e.style === 'checked-input' ?
-      (byId[e.from].k === 'setting' ? 'Checked premise. The Lean statement refers to this part of the setting.' :
-        'Checked premise. The theorem takes this input as a hypothesis.') :
+      'Checked premise. The theorem takes this input as a hypothesis.' :
       kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
     const explanation = note ? note + '<code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code>' : linkNotes[kind];
-    return '<li>' + label + explanation + '</li>';
+    const skipped = e.checked?.breaks.map(id => byId[id].t) || [];
+    const detail = (e.checked?.otherProof ? 'This link supports another theorem in the destination box. ' : '') +
+      (skipped.length ? 'The source theorem used here does not continue the proof from ' +
+        new Intl.ListFormat('en').format(skipped) + '.' : '');
+    return '<li>' + label + (detail ? '<b>Dotted.</b> ' + esc(detail) + ' ' : '') + explanation + '</li>';
   }
   let shownId = null, kept = null;
   function info(id) {
@@ -528,18 +533,22 @@
     if (n.k === 'pr' && n.unproved.length) h += `<h3>Required inputs</h3><div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
     if (n.k === 'pr' && n.unprovedSome.length) h += `<h3>Inputs on other proofs or routes</h3><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
     const foundations = MODEL?.info[id].leanAxioms || [];
-    if (n.k === 'pr' && foundations.length) h += `<h3>Setting and axioms used in Lean</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
+    if (n.k === 'pr' && foundations.length) h += `<h3>Axioms used in Lean</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
     const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
     const mainInputs = ups.filter(e => !other.has(e.from));
-    if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], e.style)).join('')}</div>`;
-    if (other.size) h += `<h3>Used by other theorems in this box</h3><div class="chips">${ups.filter(e => other.has(e.from)).map(e => link(byId[e.from], e.style)).join('')}</div>`;
-    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
+    if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], edgeStyle(e))).join('')}</div>`;
+    if (other.size) h += `<h3>Used by other theorems in this box</h3><div class="chips">${ups.filter(e => other.has(e.from)).map(e => link(byId[e.from], edgeStyle(e))).join('')}</div>`;
+    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], edgeStyle(e))).join('')}</div>`;
     const related = catalogue.related.get(id);
     for (const [open, label] of [[false, 'Related results'], [true, 'Open problems']]) {
       const ids = (related || []).filter(v => (byId[v].k === 'op') === open);
       if (ids.length) h += '<h3>' + label + '</h3><div class="chips">' + ids.map(v => link(byId[v])).join('') + '</div>';
     }
-    if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
+    if (ups.length) {
+      const dotted = ups.filter(e => e.checked?.dotted).length;
+      const notice = dotted ? ' · ' + many(dotted, 'dotted arrow', 'dotted arrows') : '';
+      h += '<details class="evidence"><summary>Check the incoming arrows' + notice + '</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
+    }
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
     const shut = n.k !== 'as' && (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
     if (n.k !== 'op') h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Each includes the full type and the definitions used in its inputs.</p>` : '') +
@@ -569,12 +578,12 @@ ${colorGuide()}
 <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
 ${use}
 ${zoom}
-<p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from the setting, axioms and assumptions stay visible.</p>
+<p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and assumptions stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
-<li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
-<li><span class="sw strict"></span><span><b>Proved from the setting or axioms.</b> Lean traces the proof to the experimental setting, one or more axioms, or both. Every link must be checked. A cited, assumed or open input on any branch rules out green.</span></li>
-<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the statement under its hypotheses. The proof lacks a path to the setting or axioms, or a dependency still needs proof. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
+<li><span class="sw ax"></span><span><b>Axiom.</b> The two top rows contain <a href="axioms.txt">26 source predicates</a>. Select one to see its Lean declaration.</span></li>
+<li><span class="sw strict"></span><span><b>Proved from the axioms.</b> Lean traces the proof to one or more axioms. Every link must be checked. A cited, assumed or open input on any branch rules out green.</span></li>
+<li><span class="sw pr"></span><span><b>Conditional Lean proof.</b> Lean checked the statement under its hypotheses. The proof lacks a path to the axioms, or a dependency still needs proof. A tag like +3 counts the assumed, cited or open boxes shared by every route.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
 <li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Red badges on results open the related questions.</span></li>
@@ -582,7 +591,8 @@ ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature 
 <h3>The arrows</h3>
 <ul class="keylist">
 <li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
-${arrowKinds.has('premise') ? `<li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
+${arrowKinds.has('disjoint') ? `<li>${line('1 3')}<span><b>Break in the chain.</b> Lean checks this step, but it uses a different theorem from at least one adjoining step. Select the destination and open <b>Check the incoming arrows</b> to see which.</span></li>` : ''}
+${arrowKinds.has('premise') ? `<li>${line('4 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
 ${arrowKinds.has('cited') ? `<li>${line('4 3')}<span><b>Cited.</b> A citation supplies this link.</span></li>` : ''}
 ${arrowKinds.has('gap') ? `<li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>` : ''}
 </ul>
@@ -592,7 +602,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, one setting, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a Lean proof from the setting or axioms with every dependency checked. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
+<p class="tally">The ${NODES.length} boxes include ${count.ax} axioms, ${count.strict + count.pr} Lean-checked results, ${count.as} assumptions, ${count.ci} citations and ${count.op} open problems. ${many(count.strict, 'result has', 'results have')} a Lean proof from the axioms with every dependency checked. Of ${L.edges.length} arrows, ${proofCount} trace a proof to an earlier theorem and ${premiseCount} match a premise in Lean.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -628,7 +638,7 @@ ${find}
      size. Past 100% the type keeps its screen size and a closer box holds more lines: the first sentence,
      the formula and the Lean names. Below READ px on screen a box shows its short name instead, all names
      at one size that fits every box but no more than NAME_MAX px on screen, and none once that falls
-     under NAME_MIN px. The axiom tags, the setting and the titles keep a readable screen size. */
+     under NAME_MIN px. The axiom tags, and the titles keep a readable screen size. */
   const LABEL = 14.5, READ = 7.5, TAG = 12.5, NAME_MAX = 11, NAME_MIN = 4.6;
   const isFar = k => LABEL * k < READ;
   function lineBudget(k, h) {
@@ -749,22 +759,19 @@ ${find}
     }
     return out;
   }
-  function boxWidth(n) { return n._box.w - (n.span ? 36 : 28); }
-  function tagOf(n) { return n.k === 'ax' && !n.span ? 'tag' : ''; }
+  function boxWidth(n) { return n._box.w - 28; }
+  function tagOf(n) { return n.k === 'ax' ? 'tag' : ''; }
   /* The rows of a box at zoom k. The designed lines always go together: if one is too wide, all of them
      shrink to the size that fits, so a label is never cut to its first words. */
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
-    if (n.span) {
-      const fs = Math.min(Math.max(k >= 1 ? 14 / k : 14, 10.5 / k), b.h * 0.74);
-      if (fs * k < 6) return [];
-      const one = claim.join(' '), w = widthOf(one, '', fs);
-      const rows = [{ t: one, k: '', fs: w > width ? fs * width / w : fs }];
-      const slots = Math.floor((b.h - 7) / (fs * 1.28)) - 1;
-      return slots > 0 ? rows.concat(extraLines(n, slots, width, Math.min(fs, LABEL / k))) : rows;
-    }
     if (isFar(k)) {
       if (n.k === 'ax') {
+        const title = claim.slice(1).join(' ');
+        const fsTitle = Math.min(20, (b.w - 22) / (widthOf(title, '', 100) / 100));
+        if (fsTitle * k >= 8) {
+          return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
+        }
         const fs = Math.min(TAG / k, b.h * 0.62);
         return fs * k >= 5 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
       }
@@ -823,11 +830,6 @@ ${find}
     parts.forEach(p => { p.text.style.fontSize = Math.max(13, Math.min(9.5 / k, p.room / p.per)).toFixed(1) + 'px'; });
     zoomLevel.textContent = Math.round(k * 100) + '%';
     paintDetail();
-    // Keep the setting's title on the visible part of its full-width banner.
-    const banner = L.byId['experimental-setting'];
-    const left = Math.max(banner.x, -view.x / k);
-    const right = Math.min(banner.x + banner.w, (box().width - view.x) / k);
-    byId['experimental-setting']._copy.querySelectorAll('text').forEach(t => t.setAttribute('x', (left + right) / 2));
     placeTip();
   }
   /* A small name tag above a box, for when the map is too small to read: at the pointer, or on the box
@@ -867,8 +869,8 @@ ${find}
   function initialView() {
     const r = box();
     if (fitK() * nameSize() >= NAME_MIN || !r.width) { fit(false); return; }
-    const k = clamp((r.width - 20) / (L.byId['a5-all-measurements'].x + G.NODEW - L.byId['a1-finiteness'].x), 0.17, 0.38);
-    go({ k, x: r.width / 2 - L.byId['a3-subspaces'].cx * k, y: 10 }, false);
+    const k = clamp((r.width - 20) / L.W, 0.26, 0.54);
+    go({ k, x: Math.max(0, (r.width - L.W * k) / 2), y: 10 }, false);
   }
   function zoomAt(px, py, f) {
     cancelAnimationFrame(frame);
@@ -876,7 +878,7 @@ ${find}
     view.k = k; view.x = px - wx * k; view.y = py - wy * k; hold(); apply(); used();
   }
   function zoomBy(f) { const r = box(); zoomAt(r.width / 2, r.height / 2, f); }
-  /* Center a box. Near an edge of the map, such as the setting banner at the top, the map's edge stays
+  /* Center a box. Near an edge of the map, such as the first row, the map's edge stays
      at the side of the stage instead of leaving an empty band. */
   function center(id, animate) {
     const r = box(), b = L.byId[id], k = clamp(Math.max(view.k, 0.95), 0.2, 1.25), m = 16;
@@ -1132,7 +1134,7 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open problems'], ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms'], ['setting', 'Setting']];
+    const groups = [['op', 'Open problems'], ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr], ['strict', KIND.strict], ['ax', 'Axioms']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
@@ -1398,12 +1400,12 @@ ${find}
   const dayOf = (v, time) => new Date(v).toLocaleString('en-US', time
     ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' });
   const COLOR = {
-    tasks: { label: 'Proof tasks', none: 'no tasks',
+    tasks: { label: 'Tasks', none: 'no tasks',
       note: 'Select a blue number to read the proof tasks attached to that box. A task can extend an existing result. The outline still shows its proof status.',
       value: (i, n) => catalogue.proofCount(n.id) || null, end: String,
       say: (i, v) => v ? many(v, 'proof task', 'proof tasks') : 'no proof tasks' },
     unproved: { label: 'Gaps above', none: '', value: i => i.debts.length, end: String,
-      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. Status limits assumption columns to the critical path. The +N tags, which count boxes only, are hidden in this mode.',
+      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. Status shows the assumptions listed in TODO. The +N tags, which count boxes only, are hidden in this mode.',
       say: (i, v) => {
         const c = {}; i.debts.forEach(d => { c[d.type] = (c[d.type] || 0) + 1; });
         const some = i.someRoutes.length ? ', and ' + i.someRoutes.length + ' more on some routes only' : '';

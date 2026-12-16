@@ -45,8 +45,10 @@ h2{font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.25;font-weight:700;letter-sp
 h3{font-size:1.25rem;line-height:1.3;font-weight:650;letter-spacing:0;text-wrap:balance}
 h4{font-size:1.05rem;line-height:1.35;font-weight:650}
 .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;max-width:100%}
-.uses{display:inline-flex;gap:.3rem;align-items:center;letter-spacing:.04em;text-transform:none;font-weight:500}
+.uses{display:inline-flex;flex-wrap:wrap;gap:.3rem;align-items:center;letter-spacing:.04em;text-transform:none;font-weight:500}
 .chip{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.02em;padding:.12rem .42rem;border:1px solid var(--axis);border-radius:5px;color:var(--ink);background:var(--surface);text-transform:none}
+a.chip{color:var(--q-ink);text-decoration:none}
+a.chip:hover,a.chip:focus-visible{border-color:var(--q);text-decoration:underline}
 .status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.14rem .5rem;border-radius:999px;border:1px solid var(--axis);color:var(--ink);white-space:nowrap;vertical-align:.12em}
 .status.shown{background:var(--q-wash);border-color:transparent}
 .status.cited{background:var(--surface)}
@@ -104,7 +106,12 @@ ol.axioms>li{display:grid;grid-template-columns:4.2rem minmax(0,1.25fr) minmax(0
 .ax-main p{font-size:1.15rem;line-height:1.45}
 .ax-read{font-size:1rem;line-height:1.5;color:var(--muted)}
 .ax-read::before{content:"Plainly: ";font-family:var(--font-display);font-weight:650;font-size:.8125rem;letter-spacing:.04em;color:var(--ink)}
-.axioms.now .ax-read::before{content:"Now: "}
+.principles .ax-read::before{content:none}
+.principles .ax-id{font-size:1.7rem;white-space:nowrap}
+.power-bound{white-space:nowrap}
+.principles>li{scroll-margin-top:1.5rem}
+.principles>li:target{background:var(--q-wash)}
+.principles>li:target .ax-id{color:var(--q-ink)}
 .axioms.nature .ax-read::before{content:"In nature: "}
 .axioms.why .ax-read::before{content:"Why it is there: "}
 ol.axioms.terms>li{grid-template-columns:12.5rem minmax(0,1.25fr) minmax(0,1fr)}
@@ -285,6 +292,7 @@ button.ref:hover{border-color:var(--ink)}
   .lean-src{font-size:.72rem}
   ol.axioms>li{grid-template-columns:3.4rem minmax(0,1fr)}
   ol.axioms>li>.ax-read{grid-column:2}
+  ol.principles>li{column-gap:.7rem}
   ol.axioms.terms>li{grid-template-columns:minmax(0,1fr)}
   ol.axioms.terms>li>.ax-read{grid-column:1}
 }

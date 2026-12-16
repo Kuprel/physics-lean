@@ -2,31 +2,31 @@ import FromAxioms.StateCount
 import FromAxioms.Capacity
 
 /-!
-# Two bits: product measurements and A3 for the pair
+# Two bits: product measurements and the subspace conditions for the pair
 
 `ThreeDimensions.interacting_bits_force_three_dimensions` makes three assumptions about a set
 `𝒮` of states of a pair of ball-shaped bits. This file restates two of them in the words of
 the axioms. The third stays a separate assumption.
 
 * **Product measurements.** `IsMeasurement` names the straight-line rules whose values on the
-  unit ball lie between 0 and 1, and A5 says that each of them is a measurement on one bit.
+  unit ball lie between 0 and 1, and exact bit tests says that each of them is a measurement on one bit.
   Each bit can be measured on its own, so a state of the pair gives odds that a rule `e` on the
   first bit and a rule `f` on the second both say yes. Odds follow mixtures of measurements, so
-  this table is bilinear in `e` and `f`. By A2 the table fixes the state. `odds_tripleOf` and
+  this table is bilinear in `e` and `f`. By local tomography the table fixes the state. `odds_tripleOf` and
   `tripleOf_odds` together show that every bilinear table that gives the two sure rules odds
   one is `odds ω` for exactly one triple `ω`: the two states and the table of correlations.
   `odds_yes` shows that `weight ω a b` is four times the odds of "yes along `a`" on the first
   bit and "yes along `b`" on the second. So nonnegative odds for every pair of measurements is
   the same as the first assumption, a `weight` that is never negative on unit vectors
   (`products_iff_weight_nonneg`).
-* **A3 for the pair.** By A3 the states that never read `01` or `10` form a bit. `SharedIsBit`
+* **the subspace conditions for the pair.** By the subspace conditions the states that never read `01` or `10` form a bit. `SharedIsBit`
   says this in ball coordinates, and `sharedBit_dimension` turns it into the third assumption,
   the dimension count `n + 1`.
 * **Turns about the poles.** The hypothesis `hL` allows every rotation about
-  each pole independently. A4 alone allows the seven-dimensional group G₂,
+  each pole independently. pure-state reachability alone allows the seven-dimensional group G₂,
   whose pole group is SU(3) (`Exceptional.stabilizer_at_pole`).
   `SphereRecovery.shared_bit_bound` proves the bound for odd dimensions
-  using A4 and locality, including that exceptional possibility.
+  using pure-state reachability and locality, including that exceptional possibility.
 
 `qubitPairs_satisfies_link_hypotheses` checks that the set of all states of two qubits meets
 the three hypotheses of `link_needs_three`. Its turns are conjugations by the unitary matrices
@@ -58,7 +58,7 @@ def eval (e : Rule n) (x : Coord n → ℝ) : ℝ := e.1 + e.2 ⬝ᵥ x
 def unitBall (n : ℕ) : Set (Coord n → ℝ) := {x | x ⬝ᵥ x ≤ 1}
 
 /-- A rule whose values on the unit ball all lie between 0 and 1. The definition states only
-this bound. A5 says that each such rule is a measurement, whose value at a state is the odds
+this bound. exact bit tests says that each such rule is a measurement, whose value at a state is the odds
 of yes. This is `Ball.IsMeasurement` in dot-product coordinates. -/
 def IsMeasurement (e : Rule n) : Prop := ∀ x ∈ unitBall n, 0 ≤ eval e x ∧ eval e x ≤ 1
 
@@ -214,7 +214,7 @@ theorem tripleOf_odds (ω : Pair n) : tripleOf (odds ω) = ω :=
     (Prod.ext (funext fun j => odds_sure_axis ω j)
       (Matrix.ext fun i j => odds_axis_axis ω i j))
 
-/-- **A state of the pair is a triple.** By A2 a state of the pair is fixed by its table: the
+/-- **A state of the pair is a triple.** By local tomography a state of the pair is fixed by its table: the
 odds of "yes and yes" for each rule on the first bit and each rule on the second. Every
 bilinear table that gives the two sure rules odds one is the table of a triple, namely the
 triple read from it. By `tripleOf_odds` no other triple has that table. -/
@@ -293,9 +293,9 @@ theorem products_iff_weight_nonneg (𝒮 : Set (Pair n)) :
       ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b :=
   ⟨weight_nonneg_of_products, products_of_weight_nonneg⟩
 
-/-! ## A3 for the pair -/
+/-! ## the subspace conditions for the pair -/
 
-/-- The shared bit in the words of A3: the outcomes `01` and `10` have odds zero. -/
+/-- The shared bit in the words of the subspace conditions: the outcomes `01` and `10` have odds zero. -/
 theorem mem_sharedBit_iff_odds {𝒮 : Set (Pair n)} {ω : Pair n} :
     ω ∈ sharedBit 𝒮 ↔ ω ∈ 𝒮 ∧ odds ω (yes (pole n)) (yes (-pole n)) = 0 ∧
       odds ω (yes (-pole n)) (yes (pole n)) = 0 := by
@@ -306,7 +306,7 @@ theorem mem_sharedBit_iff_odds {𝒮 : Set (Pair n)} {ω : Pair n} :
   · rintro ⟨h, h1, h2⟩
     exact ⟨h, by linarith, by linarith⟩
 
-/-- **A3 for the pair.** A pair of bits has four levels, `00`, `01`, `10` and `11`. By A3 the
+/-- **the subspace conditions for the pair.** A pair of bits has four levels, `00`, `01`, `10` and `11`. By the subspace conditions the
 states that never read `01` or `10` behave exactly like a system with two levels, a bit. In
 ball coordinates: an injective straight-line map carries the ball of a bit onto them. -/
 def SharedIsBit (𝒮 : Set (Pair n)) : Prop :=
@@ -337,7 +337,7 @@ private theorem finrank_coord : Module.finrank ℝ (Coord n → ℝ) = n + 1 := 
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_unit, Fintype.card_fin,
     add_comm]
 
-/-- **The dimension of the shared face, from A3.** If the states that never read `01` or `10`
+/-- **The dimension of the shared face, from the subspace conditions.** If the states that never read `01` or `10`
 form a bit, they span `n + 1` dimensions, as many as a bit. This is the third assumption of
 `ThreeDimensions.interacting_bits_force_three_dimensions`. -/
 theorem sharedBit_dimension {𝒮 : Set (Pair n)} (h : SharedIsBit 𝒮) :
@@ -345,51 +345,51 @@ theorem sharedBit_dimension {𝒮 : Set (Pair n)} (h : SharedIsBit 𝒮) :
   obtain ⟨f, hf, himg⟩ := h
   rw [← himg, finrank_vectorSpan_image unitBall_interior f hf, finrank_coord]
 
-/-! ## The theorem from product measurements and A3 -/
+/-! ## The theorem from product measurements and the subspace conditions -/
 
 /-- **Two bits that share a bit live in at most three dimensions.** This is
 `ThreeDimensions.interacting_bits_force_three_dimensions` with two of its three assumptions
 restated. `hprod`: every state of the pair gives nonnegative odds to "yes and yes" for every
-pair of measurements, one on each bit, where by A5 the measurements of one bit are the rules
-with values from 0 to 1 on the ball. `hA3`: by A3 the states that never read `01` or `10` form
-a bit. Here `hL` allows every rotation about either pole. For the bound from A4
+pair of measurements, one on each bit, where by exact bit tests the measurements of one bit are the rules
+with values from 0 to 1 on the ball. `hSubspace`: by the subspace conditions the states that never read `01` or `10` form
+a bit. Here `hL` allows every rotation about either pole. For the bound from pure-state reachability
 and locality in odd dimension, see `SphereRecovery.shared_bit_bound`. -/
 theorem link_needs_three (𝒮 : Set (Pair n))
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : Rule n, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : SharedIsBit 𝒮) : n + 1 ≤ 3 :=
+    (hSubspace : SharedIsBit 𝒮) : n + 1 ≤ 3 :=
   interacting_bits_force_three_dimensions 𝒮 (weight_nonneg_of_products hprod) hL
-    (sharedBit_dimension hA3)
+    (sharedBit_dimension hSubspace)
 
 /-- **The bit has three dimensions, from pairs.** `link_needs_three` gives `n + 1 ≤ 3`. A
-continuous path of rotations from the identity to a flip of the pole gives `2 ≤ n + 1`. A4
+continuous path of rotations from the identity to a flip of the pole gives `2 ≤ n + 1`. pure-state reachability
 supplies such a path (`AffineBit.Round.smooth_flip`), but here the path is a hypothesis. A
 count `K` that multiplies and grows, with `n + 2` numbers for a bit, allows only the dimensions
-`2 ^ r - 1`. Only three is left. The hypotheses `hprod` and `hA3` restate A5 and A3 as in
+`2 ^ r - 1`. Only three is left. The hypotheses `hprod` and `hSubspace` restate exact bit tests and the subspace conditions as in
 `link_needs_three`, and `hL` gives all pole rotations. The count `K`, its two laws and its
 value `K 2 = n + 2` are hypotheses here (`bit_has_three_dimensions_of_spans` takes the laws
-from A2 and A3). -/
+from local tomography and the subspace conditions). -/
 theorem bit_has_three_dimensions_of_pairs (𝒮 : Set (Pair n))
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : Rule n, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : SharedIsBit 𝒮)
+    (hSubspace : SharedIsBit 𝒮)
     (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
     (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1))
     (K : ℕ → ℕ) (hmul : Counting.CountMultiplies K) (hmono : Counting.CountIncreases K)
     (hK : K 2 = n + 1 + 1) : n + 1 = 3 :=
   bit_has_three_dimensions_of_count 𝒮 (weight_nonneg_of_products hprod) hL
-    (sharedBit_dimension hA3) R hR hcont h0 hflip K hmul hmono hK
+    (sharedBit_dimension hSubspace) R hR hcont h0 hflip K hmul hmono hK
 
 /-- **The same, with the count taken from spans of weighted preparations.** `StateCount`
-derives the counting laws from local tables (A2, `h2`) and proper faces (A3, `h3`). The chart
+derives the counting laws from local tables (local tomography, `h2`) and proper faces (the subspace conditions, `h3`). The chart
 `C` says that the weighted preparations of the system with two levels, `F 2`, form the cone
 over the unit ball used here, so a bit needs `n + 2` numbers. No theorem supplies `C` yet: it
 is a hypothesis. The set `𝒮` of states of the pair is any set of triples: it is not tied to
-`F 4`, the system with four levels. A3 enters in two separate forms, as `h3` (a new level is a
-proper face) and as `hA3` (the states of the pair that never read `01` or `10` form a bit). The
+`F 4`, the system with four levels. the subspace conditions enters in two separate forms, as `h3` (a new level is a
+proper face) and as `hSubspace` (the states of the pair that never read `01` or `10` form a bit). The
 assumption `hL` gives all pole rotations, as in `link_needs_three`. -/
 theorem bit_has_three_dimensions_of_spans (F : ℕ → StateCount.System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → StateCount.LocalTables (F a) (F b) (F (a * b)))
@@ -398,13 +398,13 @@ theorem bit_has_three_dimensions_of_spans (F : ℕ → StateCount.System)
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : Rule n, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : SharedIsBit 𝒮)
+    (hSubspace : SharedIsBit 𝒮)
     (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
     (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1)) : n + 1 = 3 := by
   have hK : StateCount.K F 2 = n + 1 + 1 := by
     rw [StateCount.count_bit F C unitBall_interior, finrank_coord]
-  exact bit_has_three_dimensions_of_pairs 𝒮 hprod hL hA3 R hR hcont h0 hflip (StateCount.K F)
+  exact bit_has_three_dimensions_of_pairs 𝒮 hprod hL hSubspace R hR hcont h0 hflip (StateCount.K F)
     (StateCount.count_multiplies F h2) (StateCount.count_increases F h3) hK
 
 /-! ## The odds of two qubits -/
@@ -784,12 +784,12 @@ theorem sharedBit_qubitPairs : sharedBit qubitPairs = qubitShared := by
       exact hω
     exact ⟨qubitShared_subset hω, h.2⟩
 
-/-- **Two qubits meet A3 for the pair.** The states of two qubits that never read `01` or `10`
+/-- **Two qubits meet the subspace conditions for the pair.** The states of two qubits that never read `01` or `10`
 form a bit: `sharedPlace` carries the unit ball of a qubit onto them, injectively. -/
 theorem qubitPairs_sharedIsBit : SharedIsBit qubitPairs :=
   ⟨sharedPlace, sharedPlace_injective, by rw [sharedBit_qubitPairs, sharedPlace_unitBall]⟩
 
-/-- The shared bit of two qubits, taken as a set of states on its own, also meets A3 for the
+/-- The shared bit of two qubits, taken as a set of states on its own, also meets the subspace conditions for the
 pair. -/
 theorem qubitShared_sharedIsBit : SharedIsBit qubitShared :=
   ⟨sharedPlace, sharedPlace_injective, by rw [sharedBit_qubitShared, sharedPlace_unitBall]⟩
@@ -799,7 +799,7 @@ theorem qubitShared_sharedIsBit : SharedIsBit qubitShared :=
 /-- **All states of two qubits meet the hypotheses of `link_needs_three`.** The set
 `qubitPairs` of all states of two qubits gives nonnegative odds to every pair of measurements
 (`qubitPairs_products`), is carried into itself by every pair of turns about the poles
-(`qubitPairs_turn`), and meets A3 for the pair (`qubitPairs_sharedIsBit`). Here `n = 2`, so the
+(`qubitPairs_turn`), and meets the subspace conditions for the pair (`qubitPairs_sharedIsBit`). Here `n = 2`, so the
 ball has three dimensions. -/
 theorem qubitPairs_satisfies_link_hypotheses :
     (∀ ω ∈ qubitPairs, ∀ e f : Rule 2, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f) ∧
@@ -818,7 +818,7 @@ theorem qubitPairs_link_needs_three : 2 + 1 ≤ 3 :=
 /-- The shared bit of two qubits, taken as a set of states on its own, meets the same three
 hypotheses. Its odds are not negative by `products_of_weight_nonneg`, since its weights are not
 negative (`ThreeDimensions.qubitShared_weight_nonneg`). Its turns are
-`ThreeDimensions.qubitShared_turn`, and A3 for the pair is `qubitShared_sharedIsBit`. -/
+`ThreeDimensions.qubitShared_turn`, and the subspace conditions for the pair is `qubitShared_sharedIsBit`. -/
 theorem qubitShared_satisfies_link_hypotheses :
     (∀ ω ∈ qubitShared, ∀ e f : Rule 2, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f) ∧
     (∀ R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ,

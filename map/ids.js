@@ -5,7 +5,8 @@
   const former = Object.freeze({
     // Assumptions
     'given-field': 'given-free-field-modes',
-    'given-cast': 'given-particle-content',
+    'given-particle-content': 'pair-freeze-out',
+    'given-cast': 'given-fermion-family',
     'given-vector-equation': 'given-two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',
@@ -19,17 +20,33 @@
     'given-ads-gravity': 'given-ads-einstein-equation',
     'given-heat': 'given-capture-heat-bound',
     'given-btz': 'given-btz-thermal-reference',
-    // Setting and axioms
-    'setting': 'experimental-setting',
-    'A1': 'a1-finiteness',
-    'A2': 'a2-local-tomography',
-    'A3': 'a3-subspaces',
-    'A4': 'a4-continuous-reversibility',
-    'A5': 'a5-all-measurements',
-    'S1': 's1-relativity',
-    'S2': 's2-locality',
-    'S3': 's3-stability',
-    'S4': 's4-gravity',
+    // Source numbers
+    'A1': 'a1-preparation-mixtures',
+    'A2': 'a2-sequential-transformations',
+    'A3': 'a3-sequential-tests',
+    'A4': 'a4-independent-preparation',
+    'A5': 'a5-conditional-preparation',
+    'A6': 'a6-joint-readout',
+    'A7': 'a7-finite-bit-tests',
+    'A8': 'a8-state-closure',
+    'A9': 'a9-local-tomography',
+    'A10': 'a10-closed-reversible-controls',
+    'A11': 'a11-continuous-reversibility',
+    'A12': 'a12-bit-measurement-completeness',
+    'A13': 'a13-idle-extension',
+    'A14': 'a14-pair-access',
+    'A15': 'a15-omitted-outcome-face',
+    'A16': 'a16-test-restriction',
+    'A17': 'a17-transformation-extension',
+    'A18': 'a18-transformation-restriction',
+    'A19': 'a19-local-relativity',
+    'A20': 'a20-forward-causality',
+    'A21': 'a21-finite-propagation-speed',
+    'A22': 'a22-energy-lower-bound',
+    'A23': 'a23-attraction',
+    'A24': 'a24-decay',
+    'A25': 'a25-inverse-power-lower-bound',
+    'A26': 'a26-no-arbitrarily-strong-shielding',
     // Lean results
     'given-crossing': 'light-sheet-record-crossing',
     'given-light-sheet-record-crossing': 'light-sheet-record-crossing',
@@ -168,28 +185,30 @@
     'anomalies': 'gauge-anomaly-cancellation',
     'formula': 'leading-gravity-matter-action',
     // Open problems
-    'projective-visibility': 'singlet-projective-visibility',
-    'measurement-outcomes': 'single-measurement-outcome',
-    'distinct-models': 'energy-ratios-across-models',
-    'superposed-orders': 'superposed-causal-orders',
     'planck-dynamics': 'planck-scale-graviton-dispersion',
-    'nine-axiom-model': 'gravity-coupling-from-nine-axioms',
     'critical-ising': 'critical-3d-ising-limit',
     'atomic-scattering': 'atomic-radiative-decay',
-    'particle-content': 'cp-violation-three-families',
-    'neutrino-charges': 'majorana-charge-quantization',
     'dark-matter': 'scalar-dark-matter',
     'baryon-asymmetry': 'heavy-neutrino-baryogenesis',
     'cosmological-constant': 'vacuum-energy-gravity',
-    'joint-records': 'jointly-accessible-records',
-    'area-bound': 'area-bound-from-nine-axioms',
-    'sheet-completeness': 'light-sheet-completeness',
-    'black-hole-capture': 'capture-with-backreaction',
-    'heat-cost': 'correlated-bath-heat-cost',
     'imperfect-decoding': 'imperfect-decoding-entropy',
     'boundary-realization': 'bulk-boundary-stress-matching',
     'evaporation-unitarity': 'black-hole-evaporation-unitarity',
   });
+
+  // Reclassified questions retain a permanent TODO ID and their original Lean statement.
+  const proofTargets = Object.freeze({
+    'cp-violation-three-families': { parent: 'leading-gravity-matter-action', target: 'families', aliases: ['particle-content', 'why-this-cast'] },
+    'single-measurement-outcome': { parent: 'projective-measurement', target: 'stableRecords', aliases: ['measurement-outcomes', 'measurement'] },
+    'correlated-bath-heat-cost': { parent: 'capture-record-bound', target: 'correlatedBaths', aliases: ['heat-cost'] },
+    'majorana-charge-quantization': { parent: 'charge-quantization-from-anomalies', target: 'neutrinoCharges', aliases: ['neutrino-charges'] },
+    'superposed-causal-orders': { parent: 'no-signalling', target: 'orderTest', aliases: ['superposed-orders', 'causal-order'] },
+    'jointly-accessible-records': { parent: 'signal-relay', target: 'jointRecords', aliases: ['joint-records'] },
+    'singlet-projective-visibility': { parent: 'noisy-chsh', target: 'visibility', aliases: ['projective-visibility'] },
+  });
+  const proofIds = new Map();
+  for (const [id, item] of Object.entries(proofTargets))
+    for (const key of [id, ...item.aliases]) proofIds.set(key, id);
 
   const canonical = id => Object.hasOwn(former, id) ? former[id] : id;
   const searches = new Map(Object.entries(former).map(([key, id]) => [key.toLowerCase(), id]));
@@ -205,6 +224,8 @@
       return canonical(key);
     }
     const [view, target] = hash.split('/');
+    const task = proofIds.get((target || view).replace(/^rq-/, ''));
+    if (task) return view === 'theorems' ? 'theorems/' + proofTargets[task].parent : 'proofs/' + task;
     if (target && ['proofs', 'research', 'theorems'].includes(view)) return view + '/' + node(target);
     if (Object.hasOwn(topics, view)) {
       const group = topics[view];
@@ -213,7 +234,7 @@
     return node(view);
   }
 
-  const api = { canonical, searchId, searchLink, resolve, former };
+  const api = { canonical, searchId, searchLink, resolve, former, proofTargets };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MapIds = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -6,35 +6,14 @@ import FromAxioms.Evolution
 import FromAxioms.Turns
 
 /-!
-# Part one: the axioms in their Lean form, fed to the theorems that use them
+# Finite geometry, tomography and exact laboratory hypotheses
 
-Each axiom of Part one has a Lean definition: `Symmetries.FiniteShape` (A1),
-`StateCount.LocalTomography` (A2), `SureYesIsOneLevel` (A3 for the bit),
-`AffineBit.SmoothlyTransitive` (A4), `AllMeasurements` (A5 for the bit), and `TimeShift` (the
-time part of S1). Many theorems of Part one take a weaker or reshaped hypothesis instead:
-compactness and an interior, convexity, a group acting by linear maps, the joined form
-`BitAxioms.SureYesIsUnique` of A3 and A5. This file derives those hypotheses from the
-definitions, so that each arrow from an axiom to a box is checked by Lean and not only argued
-in words.
-
-* `sureYesIsUnique_of_A3_A5`, `sureYesIsUnique_iff_split`: A5 and A3, stated apart, say the
-  same as `SureYesIsUnique`.
-* `pure_surface_of_axioms`, `rotations_of_setting`, `one_sphere_of_A4`, `ball_of_axioms`,
-  `two_le_of_axioms`: Step 2 from the definitions.
-* `dimension_choices_of_A1`: the count of Step 3 with A1 as Lean states it.
-* `classical_bit_fails_A4`: the segment does not meet A4 as Lean states it.
-* `coin_reversible`: the reversible changes of the coin, read in the setting.
-* `real_counts_break_A2`: no family with the real counts meets A2 (`LocalTomography`).
-* `quaternion_counts_break_products`: none with the quaternion counts meets A2 together with
-  product preparations.
-* `sharedIsBit_of_bit_axioms`: A3 for the pair, with the shared bit meeting the definitions
-  above, gives `TwoBits.SharedIsBit`.
-* `bitGroup_of_A4`, `link_needs_three_of_A4`: A4 for a bit with round coordinates gives the
-  group of turns `Turns.BitGroup` that the bound of three dimensions takes.
-* `group_law_of_TimeShift`, `schrodinger_of_TimeShift`: the time part of S1, which
-  `Relativity.Frames.Relativity` does not state, fed to `Evolution`.
-* `count_hypotheses_can_hold`, `counts_can_hold`, `timeShift_exp`, `timeShift_qubit`,
-  `link_hypotheses_can_hold`, `disk_meets_bit_axioms`: the hypotheses can hold.
+A finite probability chart, a compact convex state set with interior, exact
+availability of bit tests and paths connecting all pure states play distinct
+roles. The source predicates separate finite coordinates from closure,
+uniform approximation from exact tests, and paths within a chosen sector
+from the single-sector case. The extra hypotheses here are explicit.
+The time-translation law uses its own stationarity premise.
 -/
 
 namespace FromAxioms.PartOnePremises
@@ -48,26 +27,26 @@ section Bit
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {S : Set V}
 
-/-- **A5 for the bit.** Every straight-line rule `s ↦ g s + b` with values from 0 to 1 on the
+/-- **exact bit tests for the bit.** Every straight-line rule `s ↦ g s + b` with values from 0 to 1 on the
 states is in the set `M` of measurements. -/
 def AllMeasurements (S : Set V) (M : Set ((V →L[ℝ] ℝ) × ℝ)) : Prop :=
   ∀ g b, (∀ s ∈ S, 0 ≤ g s + b ∧ g s + b ≤ 1) → (g, b) ∈ M
 
-/-- **A3 for the bit.** Take a measurement in `M` that surely says no on some state. The
+/-- **The subspace conditions for the bit.** Take a measurement in `M` that surely says no on some state. The
 states on which it surely says yes form a system with one level, so there is at most one. -/
 def SureYesIsOneLevel (S : Set V) (M : Set ((V →L[ℝ] ℝ) × ℝ)) : Prop :=
   ∀ m ∈ M, (∃ s ∈ S, m.1 s + m.2 = 0) → {x ∈ S | m.1 x + m.2 = 1}.Subsingleton
 
 omit [FiniteDimensional ℝ V] in
-/-- **A5 and A3, stated apart, give the bundled form.** If `M` meets A5 and A3, then
+/-- **exact bit tests and the subspace conditions, stated apart, give the bundled form.** If `M` meets exact bit tests and the subspace conditions, then
 `BitAxioms.SureYesIsUnique` holds. -/
-theorem sureYesIsUnique_of_A3_A5 {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M)
+theorem unique_of_single_and_exact_tests {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M)
     (h3 : SureYesIsOneLevel S M) : BitAxioms.SureYesIsUnique S := by
   intro g b hr hz x hx y hy h1 h2
   exact h3 (g, b) (h5 g b hr) hz ⟨hx, h1⟩ ⟨hy, h2⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- **The bundled form says no more than A5 and A3 together.** `BitAxioms.SureYesIsUnique`
+/-- **The bundled form says no more than exact bit tests and the subspace conditions together.** `BitAxioms.SureYesIsUnique`
 holds exactly when some set `M` of measurements meets both. For the converse take for `M`
 all straight-line rules with values from 0 to 1 on the states. -/
 theorem sureYesIsUnique_iff_split : BitAxioms.SureYesIsUnique S ↔
@@ -75,53 +54,53 @@ theorem sureYesIsUnique_iff_split : BitAxioms.SureYesIsUnique S ↔
   refine ⟨fun hu => ⟨{m | ∀ s ∈ S, 0 ≤ m.1 s + m.2 ∧ m.1 s + m.2 ≤ 1}, fun _ _ h => h,
     fun m hm hz x hx y hy => hu m.1 m.2 hm hz x hx.1 y hy.1 hx.2 hy.2⟩, ?_⟩
   rintro ⟨M, h5, h3⟩
-  exact sureYesIsUnique_of_A3_A5 h5 h3
+  exact unique_of_single_and_exact_tests h5 h3
 
 omit [FiniteDimensional ℝ V] in
-/-- **Every surface point is pure, from the axioms.** The setting (odds read by a map `e`
-that tells states apart, closed under forgotten mixtures) gives convexity. A1 gives a closed
-set with an interior. A5 (`h5`) and A3 (`h3`) give one sure-yes state per measurement. -/
-theorem pure_surface_of_axioms {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q)
+/-- **Every surface point is pure, from the axioms.** The probability representation (odds read by a map `e`
+that tells states apart, closed under forgotten mixtures) gives convexity. finite state geometry gives a closed
+set with an interior. exact bit tests (`h5`) and the subspace conditions (`h3`) give one sure-yes state per measurement. -/
+theorem pure_surface_of_axioms {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
     (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
-    (hA1 : FiniteShape S) {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M)
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (finiteShape : FiniteShape S) {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M)
     (h3 : SureYesIsOneLevel S M) : frontier S ⊆ S.extremePoints ℝ :=
-  Ball.frontier_pure_of_faces_points S (AffineBit.convex_from_odds e he hmix) hA1.1.isClosed
-    hA1.2 (BitAxioms.no_two_best_states S hA1.1 hA1.2 (sureYesIsUnique_of_A3_A5 h5 h3))
+  Ball.frontier_pure_of_faces_points S (AffineBit.convex_from_odds e he hmix) finiteShape.1.isClosed
+    finiteShape.2 (BitAxioms.no_two_best_states S finiteShape.1 finiteShape.2 (unique_of_single_and_exact_tests h5 h3))
 
-/-- **The symmetries are rotations, from the setting and A1.** Some state `c` is fixed by
+/-- **The symmetries are rotations, from preparation mixtures and finite state geometry.** Some state `c` is fixed by
 every reversible change, each change acts on `x - c` by its linear part, and some dot product
 is kept by every linear part. -/
-theorem rotations_of_setting {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q)
+theorem rotations_of_preparations {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
     (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
-    (hA1 : FiniteShape S) :
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (finiteShape : FiniteShape S) :
     ∃ c ∈ S, (∀ g : Symmetry S, ∀ x, AffineBit.linearPart S g (x - c) = g.val x - c) ∧
       ∃ B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ, (∀ u v, B u v = B v u) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
         ∀ g : Symmetry S, ∀ u v,
           B (AffineBit.linearPart S g u) (AffineBit.linearPart S g v) = B u v := by
-  have := symmetry_topologicalGroup hA1.1 hA1.2
-  have := symmetry_compactSpace hA1.1 hA1.2
+  have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
+  have := symmetry_compactSpace finiteShape.1 finiteShape.2
   obtain ⟨c, hc, hfix⟩ :=
-    AffineBit.fixed_state hA1.1 hA1.2 (AffineBit.convex_from_odds e he hmix)
+    AffineBit.fixed_state finiteShape.1 finiteShape.2 (AffineBit.convex_from_odds e he hmix)
   obtain ⟨B, h1, h2, h3⟩ := FromAxioms.Averaging.exists_invariant_inner
     (AffineBit.linearPart S)
     (fun v => (AffineBit.linearPart_continuous S).clm_apply continuous_const)
   exact ⟨c, hc, fun g x => AffineBit.centered_action hfix g x, B, h1, h2, h3⟩
 
-/-- **Pure states on one sphere, from A4.** With A1 and convexity, there are a center `c` and
+/-- **Pure states on one sphere, from pure-state reachability.** With finite state geometry and convexity, there are a center `c` and
 a dot product `B` such that all pure states are at one `B`-distance from `c`. Only the part
-of A4 that carries any pure state to any other is used, not the path. -/
-theorem one_sphere_of_A4 (hA1 : FiniteShape S) (hconv : Convex ℝ S)
+of pure-state reachability that carries any pure state to any other is used, not the path. -/
+theorem one_sphere_of_pure_paths (finiteShape : FiniteShape S) (hconv : Convex ℝ S)
     (h4 : AffineBit.SmoothlyTransitive S) :
     ∃ (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (c : V), c ∈ S ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
       ∀ s ∈ S.extremePoints ℝ, ∀ t ∈ S.extremePoints ℝ,
         B (s - c) (s - c) = B (t - c) (t - c) := by
-  have := symmetry_topologicalGroup hA1.1 hA1.2
-  have := symmetry_compactSpace hA1.1 hA1.2
-  obtain ⟨c, hc, hfix⟩ := AffineBit.fixed_state hA1.1 hA1.2 hconv
+  have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
+  have := symmetry_compactSpace finiteShape.1 finiteShape.2
+  obtain ⟨c, hc, hfix⟩ := AffineBit.fixed_state finiteShape.1 finiteShape.2 hconv
   obtain ⟨B, -, hpos, hB⟩ := FromAxioms.Averaging.exists_invariant_inner
     (AffineBit.linearPart S)
     (fun v => (AffineBit.linearPart_continuous S).clm_apply continuous_const)
@@ -134,45 +113,45 @@ theorem one_sphere_of_A4 (hA1 : FiniteShape S) (hconv : Convex ℝ S)
     obtain ⟨g, -, hg⟩ := h4 x hx y hy
     exact ⟨g, by rw [AffineBit.centered_action hfix, hg]⟩
 
-/-- **The bit is a ball, from the axioms as Lean states them.** The setting, A1, A4, A5 and
-A3 give round coordinates. -/
-theorem ball_of_axioms {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q)
+/-- **The bit is a ball, from the axioms as Lean states them.** The probability representation, finite state geometry, pure-state reachability, exact bit tests and
+the subspace conditions give round coordinates. -/
+theorem ball_of_axioms {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
     (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
-    (hA1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (finiteShape : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
     {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M) (h3 : SureYesIsOneLevel S M) :
     ∃ c r T, AffineBit.Round S c r T :=
-  AffineBit.affine_ball e he hmix hA1.1 hA1.2 h4 (sureYesIsUnique_of_A3_A5 h5 h3)
+  AffineBit.affine_ball e he hmix finiteShape.1 finiteShape.2 h4 (unique_of_single_and_exact_tests h5 h3)
 
-/-- **The count of Step 3 with A1 as Lean states it.** As
+/-- **The count of Step 3 with finite state geometry as Lean states it.** As
 `StateCount.dimension_choices_of_parts`, with the interior of the normalized bit read from
 `FiniteShape`. -/
-theorem dimension_choices_of_A1 (F : ℕ → StateCount.System)
+theorem dimension_choices_of_finite_shape (F : ℕ → StateCount.System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → StateCount.LocalTomography (F a) (F b) (F (a * b)))
     (hprod : ∀ a b ha hb, StateCount.ProductPreparations (h2 a b ha hb))
     (h3 : ∀ n, 1 ≤ n → StateCount.ProperFace (F n) (F (n + 1)))
-    (C : StateCount.WeightedChart (F 2) S) (hA1 : FiniteShape S) :
+    (C : StateCount.WeightedChart (F 2) S) (finiteShape : FiniteShape S) :
     ∃ r : ℕ, 1 ≤ r ∧ Module.finrank ℝ V + 1 = 2 ^ r ∧ Module.finrank ℝ V = 2 ^ r - 1 :=
-  StateCount.dimension_choices_of_parts F h2 hprod h3 C hA1.2
+  StateCount.dimension_choices_of_parts F h2 hprod h3 C finiteShape.2
 
-/-- **A4 rules out a line, from the axioms as Lean states them.** -/
-theorem two_le_of_axioms [Nontrivial V] {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q)
+/-- **pure-state reachability rules out a line, from the axioms as Lean states them.** -/
+theorem two_le_of_axioms [Nontrivial V] {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
     (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
-    (hA1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (finiteShape : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
     {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M) (h3 : SureYesIsOneLevel S M) :
     2 ≤ Module.finrank ℝ V :=
-  AffineBit.two_le_of_affine_bit e he hmix hA1.1 hA1.2 h4 (sureYesIsUnique_of_A3_A5 h5 h3)
+  AffineBit.two_le_of_affine_bit e he hmix finiteShape.1 finiteShape.2 h4 (unique_of_single_and_exact_tests h5 h3)
 
 end Bit
 
 /-! ## The classical bit -/
 
-/-- **The classical bit fails A4 as Lean states it.** No reversible change joined to doing
+/-- **The classical bit fails pure-state reachability as Lean states it.** No reversible change joined to doing
 nothing by a path of reversible changes carries the state 0 of the segment to the state 1. -/
-theorem classical_bit_fails_A4 : ¬ AffineBit.SmoothlyTransitive (Icc (0 : ℝ) 1) := by
+theorem classical_bit_fails_pure_paths : ¬ AffineBit.SmoothlyTransitive (Icc (0 : ℝ) 1) := by
   intro h4
   have h0 : (0 : ℝ) ∈ (Icc (0 : ℝ) 1).extremePoints ℝ := by
     rw [Reversible.classical_bit_pure_states]; simp
@@ -188,14 +167,14 @@ theorem classical_bit_fails_A4 : ¬ AffineBit.SmoothlyTransitive (Icc (0 : ℝ) 
   rw [γ.extend_one, hg] at this
   norm_num at this
 
-/-- **The segment meets A1.** With `StateCount.classical_meets_count_hypotheses` this shows
-that the hypotheses of `dimension_choices_of_A1` can hold together. -/
+/-- **The segment meets finite state geometry.** With `StateCount.classical_meets_count_hypotheses` this shows
+that the hypotheses of `dimension_choices_of_finite_shape` can hold together. -/
 theorem segment_finiteShape : FiniteShape (Icc (0 : ℝ) 1) :=
   ⟨isCompact_Icc, by rw [interior_Icc]; exact ⟨1 / 2, by norm_num, by norm_num⟩⟩
 
-/-- **The hypotheses of `dimension_choices_of_A1` can hold together.** Classical probability,
-with the segment as its bit, meets A2 (`h2`) with product preparations for that same `h2`,
-the proper faces of A3, the weight chart, and A1, all at once. -/
+/-- **The hypotheses of `dimension_choices_of_finite_shape` can hold together.** Classical probability,
+with the segment as its bit, meets local tomography (`h2`) with product preparations for that same `h2`,
+the proper faces of the subspace conditions, the weight chart, and finite state geometry, all at once. -/
 theorem count_hypotheses_can_hold :
     ∃ h2 : ∀ a b, 1 ≤ a → 1 ≤ b → StateCount.LocalTomography (StateCount.classicalSystem a)
         (StateCount.classicalSystem b) (StateCount.classicalSystem (a * b)),
@@ -209,39 +188,39 @@ theorem count_hypotheses_can_hold :
     fun a b _ _ => (StateCount.classical_meets_parts a b).choose_spec, h3, hC,
     segment_finiteShape⟩
 
-/-- **The coin's reversible changes, read in the setting.** The coin's states are the odds of
-its one question (`Setting.one_question_segment`). A reversible change of that set, in the
+/-- **The coin's reversible changes, in probability coordinates.** The coin's states are the odds of
+its one question (`PreparationRules.one_question_segment`). A reversible change of that set, in the
 sense of `Symmetries.reversible`, leaves every state alone or flips it. -/
 theorem coin_reversible (T : ℝ ≃ᵃ[ℝ] ℝ)
-    (hT : T ∈ reversible (Setting.outcomeProb () '' Setting.preparations Unit)) :
+    (hT : T ∈ reversible (PreparationRules.outcomeProb () '' PreparationRules.preparations Unit)) :
     (∀ x, T x = x) ∨ (∀ x, T x = 1 - x) := by
-  rw [mem_reversible, Setting.one_question_segment] at hT
+  rw [mem_reversible, PreparationRules.one_question_segment] at hT
   exact Reversible.classical_bit_reversible T hT
 
-/-! ## A2 and the counts of real and quaternion quantum theory -/
+/-! ## local tomography and the counts of real and quaternion quantum theory -/
 
-/-- A2 alone bounds the count of a pair by the product of the counts of its parts: the table
+/-- local tomography alone bounds the count of a pair by the product of the counts of its parts: the table
 of local statistics tells weighted preparations apart, so it is one to one on their span. -/
-theorem count_le_of_A2 {A B P : StateCount.System} (T : StateCount.LocalTomography A B P) :
+theorem count_le_of_tomography {A B P : StateCount.System} (T : StateCount.LocalTomography A B P) :
     P.count ≤ A.count * B.count := by
   have h := LinearMap.finrank_le_finrank_of_injective
     (StateCount.System.injective T.table T.separates)
   rwa [Module.finrank_tensorProduct] at h
 
-/-- **Real counts break A2 itself.** No family of systems whose `N`-level member spans
+/-- **Real counts break local tomography itself.** No family of systems whose `N`-level member spans
 `N (N + 1) / 2` dimensions meets `StateCount.LocalTomography` for two bits: the pair would
 need 10 numbers, and local tables supply only `3 * 3 = 9`. -/
-theorem real_counts_break_A2 (F : ℕ → StateCount.System)
+theorem real_counts_break_tomography (F : ℕ → StateCount.System)
     (hF : ∀ N, 1 ≤ N → (F N).count = Counting.Kreal N)
     (h2 : StateCount.LocalTomography (F 2) (F 2) (F 4)) : False := by
-  have h := count_le_of_A2 h2
+  have h := count_le_of_tomography h2
   rw [hF 4 (by norm_num), hF 2 (by norm_num)] at h
   revert h
   decide
 
-/-- **Quaternion counts break A2 with product preparations.** Two quaternion bits have 28
-numbers, but A2 together with independent preparations of the parts asks for `6 * 6 = 36`.
-A2 alone does not exclude them: 28 is below 36. -/
+/-- **Quaternion counts break local tomography with product preparations.** Two quaternion bits have 28
+numbers, but local tomography together with independent preparations of the parts asks for `6 * 6 = 36`.
+local tomography alone does not exclude them: 28 is below 36. -/
 theorem quaternion_counts_break_products (F : ℕ → StateCount.System)
     (hF : ∀ N, 1 ≤ N → (F N).count = Counting.Kquaternion N)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → StateCount.LocalTomography (F a) (F b) (F (a * b)))
@@ -267,13 +246,13 @@ theorem freeSystem_count (k : ℕ) : (freeSystem k).count = k := by
   rw [Submodule.span_univ, finrank_top, Module.finrank_fin_fun]
 
 /-- **The count hypotheses alone can hold.** Families with the real and with the quaternion
-counts exist. So the two theorems above refute A2 for them, not an empty assumption. -/
+counts exist. So the two theorems above refute local tomography for them, not an empty assumption. -/
 theorem counts_can_hold :
     (∀ N, 1 ≤ N → (freeSystem (Counting.Kreal N)).count = Counting.Kreal N) ∧
     (∀ N, 1 ≤ N → (freeSystem (Counting.Kquaternion N)).count = Counting.Kquaternion N) :=
   ⟨fun _ _ => freeSystem_count _, fun _ _ => freeSystem_count _⟩
 
-/-! ## A3 for the pair, with the shared bit meeting the definitions -/
+/-! ## the subspace conditions for the pair, with the shared bit meeting the definitions -/
 
 section Shared
 
@@ -283,22 +262,22 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-- **The shared bit is a ball, from the definitions.** Suppose the states of the pair that
 never read `01` or `10` are an injective straight-line copy `φ '' X` of a state set `X` that
-meets A1 (`FiniteShape`), is convex (the setting), meets A4 (`SmoothlyTransitive`), and meets
-A5 and A3 for some set `M` of measurements. That `X` has dimension `n + 1`, as each of the
+meets finite state geometry (`FiniteShape`), is convex under preparation mixtures, meets pure-state reachability (`SmoothlyTransitive`), and meets
+exact bit tests and the subspace conditions for some set `M` of measurements. That `X` has dimension `n + 1`, as each of the
 two bits does, is assumed (`hdim`). Then `TwoBits.SharedIsBit 𝒮` holds. The proof moves `X`
 to a center that no symmetry moves and hands it to `SharedBall.sharedIsBit_of_axioms`. -/
 theorem sharedIsBit_of_bit_axioms {n : ℕ} (hdim : Module.finrank ℝ V = n + 1) (X : Set V)
-    (hA1 : FiniteShape X) (hconv : Convex ℝ X) (h4 : AffineBit.SmoothlyTransitive X)
+    (finiteShape : FiniteShape X) (hconv : Convex ℝ X) (h4 : AffineBit.SmoothlyTransitive X)
     {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements X M) (h3 : SureYesIsOneLevel X M)
     (𝒮 : Set (Pair n)) (φ : V →ᵃ[ℝ] Pair n)
     (hφ : Function.Injective φ) (hφX : φ '' X = sharedBit 𝒮) : SharedIsBit 𝒮 := by
-  have := symmetry_topologicalGroup hA1.1 hA1.2
-  have := symmetry_compactSpace hA1.1 hA1.2
-  obtain ⟨c, -, hfix⟩ := AffineBit.fixed_state hA1.1 hA1.2 hconv
+  have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
+  have := symmetry_compactSpace finiteShape.1 finiteShape.2
+  obtain ⟨c, -, hfix⟩ := AffineBit.fixed_state finiteShape.1 finiteShape.2 hconv
   let F := BallFromSymmetry.toCoordinates (LinearEquiv.refl ℝ V) c
   have hint : (interior (F '' X)).Nonempty := by
     rw [← F.image_interior]
-    exact hA1.2.image _
+    exact finiteShape.2.image _
   have trans : ∀ a ∈ (F '' X).extremePoints ℝ, ∀ b ∈ (F '' X).extremePoints ℝ,
       ∃ g : Symmetry X, AffineBit.linearPart X g a = b := by
     intro a ha b hb
@@ -312,9 +291,9 @@ theorem sharedIsBit_of_bit_axioms {n : ℕ} (hdim : Module.finrank ℝ V = n + 1
     simp [F, BallFromSymmetry.toCoordinates_apply]
   refine SharedBall.sharedIsBit_of_axioms hdim (AffineBit.linearPart X)
     (fun v => (AffineBit.linearPart_continuous X).clm_apply continuous_const) (F '' X)
-    (hA1.1.image F.continuous) (BallFromSymmetry.convex_toCoordinates _ c hconv) hint
+    (finiteShape.1.image F.continuous) (BallFromSymmetry.convex_toCoordinates _ c hconv) hint
     (AffineBit.centered_invariant hfix) trans
-    (AffineBit.unique_translated (sureYesIsUnique_of_A3_A5 h5 h3) c) 𝒮
+    (AffineBit.unique_translated (unique_of_single_and_exact_tests h5 h3) c) 𝒮
     (φ.comp (AffineEquiv.constVAdd ℝ V c).toAffineMap)
     (hφ.comp (AffineEquiv.constVAdd ℝ V c).injective) ?_
   have hb : ∀ x, (AffineEquiv.constVAdd ℝ V c) (F x) = x := fun x => congrFun hback x
@@ -324,35 +303,35 @@ theorem sharedIsBit_of_bit_axioms {n : ℕ} (hdim : Module.finrank ℝ V = n + 1
 
 end Shared
 
-/-! ## The time part of S1 -/
+/-! ## The time part of frame symmetry -/
 
 open scoped Matrix
 
-/-- **The time part of S1.** Let `E t₁ t₂` be the change of an isolated system from time `t₁`
+/-- **The time part of frame symmetry.** Let `E t₁ t₂` be the change of an isolated system from time `t₁`
 to time `t₂`. The laws are the same at every time: moving both ends by the same amount `a`
-gives the same change. `Relativity.Frames.Relativity` states S1 for changes of frame only, so
+gives the same change. `Relativity.Frames.Relativity` states frame symmetry for changes of frame only, so
 this part is named on its own. -/
 def TimeShift {M : Type*} (E : ℝ → ℝ → M) : Prop :=
   ∀ t₁ t₂ a, E (t₁ + a) (t₂ + a) = E t₁ t₂
 
-/-- **The group law from S1.** Changes that compose and meet `TimeShift` give
+/-- **The group law from frame symmetry.** Changes that compose and meet `TimeShift` give
 `U (s + t) = U s * U t` for `U t = E 0 t`. -/
 theorem group_law_of_TimeShift {M : Type*} [Monoid M] (E : ℝ → ℝ → M)
-    (hcomp : ∀ t₁ t₂ t₃, E t₂ t₃ * E t₁ t₂ = E t₁ t₃) (hS1 : TimeShift E) (s t : ℝ) :
+    (hcomp : ∀ t₁ t₂ t₃, E t₂ t₃ * E t₁ t₂ = E t₁ t₃) (hSymmetry : TimeShift E) (s t : ℝ) :
     E 0 (s + t) = E 0 s * E 0 t :=
-  Evolution.group_law E hcomp hS1 s t
+  Evolution.group_law E hcomp hSymmetry s t
 
-/-- **Schrödinger's equation with the time part of S1.** As
+/-- **Schrödinger's equation with the time part of frame symmetry.** As
 `Evolution.schrodinger_from_composition`, with its shift hypothesis read from `TimeShift`. -/
 theorem schrodinger_of_TimeShift {N : ℕ} (E : ℝ → ℝ → Matrix (Fin N) (Fin N) ℂ)
     (hcomp : ∀ t₁ t₂ t₃, Evolution.EqUpToPhase (E t₂ t₃ * E t₁ t₂) (E t₁ t₃))
-    (hS1 : TimeShift E)
+    (hSymmetry : TimeShift E)
     (hunit : ∀ t, (E 0 t)ᴴ * E 0 t = 1) (hcont : ∀ i j, Continuous fun t => E 0 t i j) :
     ∃ φ : ℝ → ℂ, Continuous φ ∧ (∀ t, ‖φ t‖ = 1) ∧ ∃ H : Matrix (Fin N) (Fin N) ℂ,
       H.IsHermitian ∧ ∀ t i j, HasDerivAt (fun s => (φ s • E 0 s) i j)
         ((-(Complex.I • H) * (φ t • E 0 t)) i j) t :=
   Evolution.schrodinger_from_composition E hcomp
-    (fun t₁ t₂ a => ⟨1, by simp, by rw [hS1, one_smul]⟩) hunit hcont
+    (fun t₁ t₂ a => ⟨1, by simp, by rw [hSymmetry, one_smul]⟩) hunit hcont
 
 /-- **`TimeShift` can hold, with changes that are not trivial.** Growth by `exp (t₂ - t₁)`
 composes and depends only on the length of the stretch of time. -/
@@ -385,7 +364,7 @@ theorem timeShift_qubit :
     ring
   · simpa [qubitChange] using Evolution.qubit_turn_continuous i j
 
-/-! ## A4 gives the turns of `Turns.BitGroup` -/
+/-! ## pure-state reachability gives the turns of `Turns.BitGroup` -/
 
 section BitTurns
 
@@ -427,7 +406,7 @@ theorem rotation_inv {c : V} {r : ℝ} {T : V ≃ₗ[ℝ] Ed} (hR : AffineBit.Ro
         rw [hR.orthogonal, Matrix.one_mul]
     _ = (AffineBit.rotation T g)ᵀ := by rw [Matrix.mul_assoc, h1, Matrix.mul_one]
 
-/-- **A4 in round coordinates.** Any unit vector is carried to any other by the linear part
+/-- **pure-state reachability in round coordinates.** Any unit vector is carried to any other by the linear part
 of a symmetry that is joined to doing nothing by a path of symmetries. -/
 theorem round_carries [Nontrivial V] {c : V} {r : ℝ} {T : V ≃ₗ[ℝ] Ed}
     (hR : AffineBit.Round S c r T) (h4 : AffineBit.SmoothlyTransitive S) (x y : Ed)
@@ -495,15 +474,15 @@ theorem joinedIn_coordTurn {n : ℕ} (hdim : Module.finrank ℝ V = n + 1) (T : 
   exact hpc.subset_pathComponent ⟨0, left_mem_Icc.2 zero_le_one, γ.extend_zero⟩
     ⟨t, t.2, γ.extend_extends' t⟩
 
-/-- **A4 as Lean states it gives `Turns.BitGroup`.** Let the bit meet A1 and A4 and have
+/-- **pure-state reachability as Lean states it gives `Turns.BitGroup`.** Let the bit meet finite state geometry and pure-state reachability and have
 round coordinates `T` (the ball box), in `n + 1` dimensions. Then its turns `bitTurns` are a
 closed group of orthogonal matrices, and any unit vector is carried to any other by one of
-them that is joined to `1` by a path of turns. This is the form of A4 that
+them that is joined to `1` by a path of turns. This is the form of pure-state reachability that
 `Turns.link_needs_three_of_transitive` takes. -/
-theorem bitGroup_of_A4 {n : ℕ} (hdim : Module.finrank ℝ V = n + 1) (hA1 : FiniteShape S)
+theorem bitGroup_of_pure_paths {n : ℕ} (hdim : Module.finrank ℝ V = n + 1) (finiteShape : FiniteShape S)
     (h4 : AffineBit.SmoothlyTransitive S) {c : V} {r : ℝ} {T : V ≃ₗ[ℝ] Ed}
     (hR : AffineBit.Round S c r T) : Turns.BitGroup (bitTurns S hdim T) := by
-  have := symmetry_topologicalGroup hA1.1 hA1.2
+  have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
   have : Nontrivial V :=
     Module.nontrivial_of_finrank_pos (R := ℝ) (M := V) (by rw [hdim]; exact Nat.succ_pos n)
   have hT : ∀ g : Symmetry S, (coordTurn hdim T g)ᵀ = coordTurn hdim T g⁻¹ := by
@@ -546,37 +525,37 @@ theorem bitGroup_of_A4 {n : ℕ} (hdim : Module.finrank ℝ V = n + 1) (hA1 : Fi
 /-- In any round coordinates the turns of the bit are rotations: orthogonal, of determinant
 one. -/
 theorem bitTurns_subset_rotations {n : ℕ} (hdim : Module.finrank ℝ V = n + 1)
-    (hA1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S) {c : V} {r : ℝ}
+    (finiteShape : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S) {c : V} {r : ℝ}
     {T : V ≃ₗ[ℝ] Ed} (hR : AffineBit.Round S c r T) :
     bitTurns S hdim T ⊆ Matrix.specialOrthogonalGroup (Coord n) ℝ := by
-  obtain ⟨hcore, -⟩ := (bitGroup_of_A4 hdim hA1 h4 hR).core
+  obtain ⟨hcore, -⟩ := (bitGroup_of_pure_paths hdim finiteShape h4 hR).core
   refine Subset.trans (closure_mono ?_) hcore.rotations
   rintro _ ⟨g, hg, rfl⟩
   exact (joinedIn_coordTurn hdim T hg).mono subset_closure
 
-/-- **Two bits link in at most three dimensions, with A4 as Lean states it.** As
-`Turns.link_needs_three_of_transitive`, with its group of turns `hG` derived from A1 and A4
-of the bit and its round coordinates (`bitGroup_of_A4`). Locality (`hloc`) is stated for the
+/-- **Two bits link in at most three dimensions, with pure-state reachability as Lean states it.** As
+`Turns.link_needs_three_of_transitive`, with its group of turns `hG` derived from finite state geometry and pure-state reachability
+of the bit and its round coordinates (`bitGroup_of_pure_paths`). Locality (`hloc`) is stated for the
 turns of the bit in those coordinates. That the pair's coordinates `Pair n` are those same
 coordinates is part of `hloc`, not derived. `SphereRecovery.turns_from_transitivity`
 supplies `hTT`. -/
-theorem link_needs_three_of_A4 (hTT : Turns.TurnsFromTransitivity) {n : ℕ}
-    (hdim : Module.finrank ℝ V = n + 1) (hA1 : FiniteShape S)
+theorem link_needs_three_of_pure_paths (hTT : Turns.TurnsFromTransitivity) {n : ℕ}
+    (hdim : Module.finrank ℝ V = n + 1) (finiteShape : FiniteShape S)
     (h4 : AffineBit.SmoothlyTransitive S) {c : V} {r : ℝ} {T : V ≃ₗ[ℝ] Ed}
     (hR : AffineBit.Round S c r T) (𝒮 : Set (Pair n))
     (hloc : ∀ A ∈ bitTurns S hdim T, ∀ B ∈ bitTurns S hdim T, A *ᵥ pole n = pole n →
       B *ᵥ pole n = pole n → ∀ ω ∈ 𝒮, Turns.localPair A B ω ∈ 𝒮)
-    (hP : Turns.Nonneg 𝒮) (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hP : Turns.Nonneg 𝒮) (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (hn : Even n) : n + 1 ≤ 3 :=
-  Turns.link_needs_three_of_transitive hTT 𝒮 _ (bitGroup_of_A4 hdim hA1 h4 hR) hloc hP hA3 hn
+  Turns.link_needs_three_of_transitive hTT 𝒮 _ (bitGroup_of_pure_paths hdim finiteShape h4 hR) hloc hP hSubspace hn
 
 end BitTurns
 
 local notation "R3" => EuclideanSpace ℝ (Fin 3)
 
-/-- **The system hypotheses of `link_needs_three_of_A4` can hold together.**
+/-- **The system hypotheses of `link_needs_three_of_pure_paths` can hold together.**
 The bit is the unit ball of three dimensions and the pair is two qubits. The ball
-meets A1 and A4 and has round coordinates `T`. In any such coordinates the turns of the bit
+meets finite state geometry and pure-state reachability and has round coordinates `T`. In any such coordinates the turns of the bit
 are rotations (`bitTurns_subset_rotations`), and two qubits allow every rotation that keeps
 the pole on either half (`Turns.qubitShared_local`). -/
 theorem link_hypotheses_can_hold :
@@ -596,11 +575,11 @@ theorem link_hypotheses_can_hold :
   obtain ⟨he, hmix, hS, hi, h4, hu⟩ :=
     AffineBit.ball_meets_affine_hypotheses (V := R3) (by simp)
   obtain ⟨c, r, T, hR⟩ := AffineBit.affine_ball AffineBit.innerOdds he hmix hS hi h4 hu
-  have hA1 : FiniteShape (closedBall (0 : R3) 1) := ⟨hS, hi⟩
-  obtain ⟨-, hloc, hP, hA3, -⟩ := Turns.qubit_meets_transitive_hypotheses
-  refine ⟨hdim, hA1, h4, c, r, T, hR, fun A hA B hB => hloc A ?_ B ?_, hP, hA3, even_two⟩
-  · exact bitTurns_subset_rotations hdim hA1 h4 hR hA
-  · exact bitTurns_subset_rotations hdim hA1 h4 hR hB
+  have finiteShape : FiniteShape (closedBall (0 : R3) 1) := ⟨hS, hi⟩
+  obtain ⟨-, hloc, hP, hSubspace, -⟩ := Turns.qubit_meets_transitive_hypotheses
+  refine ⟨hdim, finiteShape, h4, c, r, T, hR, fun A hA B hB => hloc A ?_ B ?_, hP, hSubspace, even_two⟩
+  · exact bitTurns_subset_rotations hdim finiteShape h4 hR hA
+  · exact bitTurns_subset_rotations hdim finiteShape h4 hR hB
 
 /-! ## The definitions can hold together: the unit disk -/
 
@@ -642,16 +621,16 @@ theorem diskPair_shared : sharedBit (diskPair '' disk) = diskPair '' disk := by
     simp [pole, dotProduct, Fintype.sum_sum_type]
 
 /-- **The definitions can hold together.** The unit disk of the complex plane, read by the
-questions `AffineBit.innerOdds`, meets the setting, A1, A4, and A3 with A5, each as Lean
-states it (`AffineBit.ball_meets_affine_hypotheses`), and A3 and A5 also in the split form
+questions `AffineBit.innerOdds`, satisfies the preparation rules, finite state geometry, pure-state reachability, and the subspace conditions with exact bit tests, each as Lean
+states it (`AffineBit.ball_meets_affine_hypotheses`), and the subspace conditions and exact bit tests also in the split form
 above. With `diskPair` it is the shared bit of a set of states of a pair, of dimension `1 + 1`.
 So the hypotheses of every theorem in this file can hold at once, apart from the counts of
-`real_counts_break_A2` and `quaternion_counts_break_products`, which `counts_can_hold`
+`real_counts_break_tomography` and `quaternion_counts_break_products`, which `counts_can_hold`
 witnesses. -/
 theorem disk_meets_bit_axioms :
-    Function.Injective (AffineBit.innerOdds : ℂ →ᵃ[ℝ] Setting.State ℂ) ∧
+    Function.Injective (AffineBit.innerOdds : ℂ →ᵃ[ℝ] PreparationRules.State ℂ) ∧
     (∀ a ∈ AffineBit.innerOdds '' disk, ∀ b ∈ AffineBit.innerOdds '' disk, ∀ t : ℝ,
-      0 ≤ t → t ≤ 1 → Setting.forgotten t a b ∈ AffineBit.innerOdds '' disk) ∧
+      0 ≤ t → t ≤ 1 → PreparationRules.forgotten t a b ∈ AffineBit.innerOdds '' disk) ∧
     FiniteShape disk ∧ Convex ℝ disk ∧ AffineBit.SmoothlyTransitive disk ∧
     BitAxioms.SureYesIsUnique disk ∧
     (∃ M, AllMeasurements disk M ∧ SureYesIsOneLevel disk M) ∧

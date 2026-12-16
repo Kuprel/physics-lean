@@ -13,15 +13,15 @@ function proofPath(a, b) {
   }
   return null;
 }
-/* A premise is checked when a theorem named on the destination box takes one of the source's
-   Lean names as a hypothesis (an axiom or an assumption), or uses it in its statement (the
-   setting, which defines the objects). 'hyps' and 'stmt' come from MapIndex.lean; a
-   conclusion of the form not P counts P as a hypothesis. The path is [theorem, name]. */
+/* Premises come from the selected theorem's hypotheses. A reference
+   in a conclusion alone is insufficient. */
 function premiseCheck(a, b) {
-  if (!['setting', 'ax', 'as'].includes(a.k) || b.k !== 'pr') return null;
-  const field = a.k === 'setting' ? 'stmt' : 'hyps';
-  for (const ref of (b.lean || []).filter(isThm))
-    for (const name of a.lean || []) if (decls[ref][field]?.includes(name)) return [ref, name];
+  if (!['ax', 'as'].includes(a.k) || b.k !== 'pr') return null;
+  const { premisePath } = require('./axioms');
+  for (const ref of (b.lean || []).filter(isThm)) {
+    const path = premisePath(decls, ref, a.lean || []);
+    if (path) return [ref, ...path];
+  }
   return null;
 }
 module.exports = { isThm, proofPath, premiseCheck };

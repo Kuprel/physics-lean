@@ -3,10 +3,10 @@ import FromAxioms.StateCount
 /-!
 # Product preparations from one pair and local changes
 
-A2 gives separation. A single joint preparation with one pure marginal
+local tomography gives separation. A single joint preparation with one pure marginal
 must factor if local tests yield valid conditional preparations. When
 each marginal generates its cone by local changes and mixtures, all
-products follow. The final example separates this argument from A2 alone.
+products follow. The final example separates this argument from local tomography alone.
 -/
 
 namespace FromAxioms.Products
@@ -134,7 +134,7 @@ theorem products_of_pure_marginal (T : LocalTomography A B P) {a : A.Space} {b :
   products_of_orbits T U W ha hb hloc hz
     (pure_marginal_product u v tests hs hnorm hpure hcond hleft hright)
 
-/-! ## A2 alone does not imply product preparations -/
+/-! ## local tomography alone does not imply product preparations -/
 
 local notation "Bit" => classicalSystem 2
 

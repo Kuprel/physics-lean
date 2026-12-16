@@ -1,12 +1,13 @@
 # Checking a proof and publishing its dependencies
 
 The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lean).
-The [physics list](../TODO) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
+The [physics list](../todo.txt) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
-[UnsolvedTargets.lean](UnsolvedTargets.lean) collects the open research statements in TODO order.
+[UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in todo.txt order.
+It also retains the statements of questions moved to Other Solved.
 They are propositions to investigate. Where a model is an input, constructing it
-from the conditions in TODO is part of the problem. The file is separate from
+from the conditions in todo.txt is part of the problem. The file is separate from
 the proved library. Check it from this directory with `lake build FromAxioms`
 followed by `lake env lean UnsolvedTargets.lean`.
 
@@ -50,21 +51,28 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * The map displays every direct input by default. Each listed Lean declaration
   gives its source, elaborated type including section parameters, and the
   project definitions named in its inputs. Green requires a checked path to
-  the setting or axioms with no extra inputs on any mapped branch.
-* The Status grid shows one assumption column per distinct assumption in
-  Critical Path. Off-path assumptions remain visible on the map and still
-  affect the colors. For the finite reconstruction,
-  start with [Reconstruction.quantum_theory](FromAxioms/Reconstruction.lean).
-  The laboratory rules are explicit in [Laboratory](FromAxioms/Laboratory.lean)
-  and [OperationalRegisters](FromAxioms/OperationalRegisters.lean). The subspace
-  axiom is in [OmitOutcome](FromAxioms/OmitOutcome.lean).
+  the named sources with no extra inputs on any mapped branch.
+* [axioms.txt](../axioms.txt) gives the numbered predicates, A1 through A26.
+  [SourceNode](FromAxioms/SourceNode.lean) defines the operational sources,
+  and [PhysicalSources](FromAxioms/PhysicalSources.lean) defines the other eight.
+  These are predicates. Their scope is the experiment supplied to a theorem.
+* [SourceReconstruction](FromAxioms/SourceReconstruction.lean) proves
+  `Reconstruction.quantum_theory` with explicit hypotheses for the sector,
+  control paths, test closure, calibration and laboratory model. The lower
+  reconstruction lemmas also apply to models that supply exact data.
+  [MeasurementMixtures](FromAxioms/MeasurementMixtures.lean) and
+  [TestExtension](FromAxioms/TestExtension.lean) derive the two test operations.
+* Each map assumption has an entry in [todo.txt](../todo.txt). Status uses
+  one column per distinct input, even if several tasks share it.
+  [PhysicalConsequences](FromAxioms/PhysicalConsequences.lean) distinguishes
+  the static signal from the assumptions used to infer universal coupling.
 
 ## Updating the map and research list
 
 Give each new physical claim a stable MapID in the relevant map data file.
 Use a descriptive ID with hyphens. The `given-` prefix identifies an assumption.
 The [ID changes](../map/ID-changes.md) list the former and current IDs.
-Use the current ID in TODO, dependencies, and links. [ids.js](../map/ids.js)
+Use the current ID in todo.txt, dependencies, and links. [ids.js](../map/ids.js)
 keeps supported bookmarks working. The status generator reads prior ID changes
 from Git to preserve the dates of first proofs when a redirect is retired.
 Place each result, assumption or citation once in [branches.js](../map/branches.js).
@@ -79,26 +87,34 @@ a mapped assumption missing from the result's ancestry. Inspect the Lean
 type and any bundled model fields when deciding whether a newly introduced
 physical input needs a separate box.
 
-The three sections of [TODO](../TODO) are in priority order.
+[todo.txt](../todo.txt) has four sections.
 
-* **Critical Path** places prerequisites before the tasks that use them,
-  across all subjects. Prioritize inputs shared by both routes to the
-  conditional area bound H. Either light sheets or capture suffice for H.
+* **Critical Path** selects established results from Other Solved in
+  prerequisite order. End each task with an indented `→` followed by
+  comma-separated IDs from Unsolved. These links identify research
+  goals and carry no claim that solving the task resolves them.
+* **Assumptions** groups work under each `given-` ID. Rank inputs by the
+  number of distinct Critical Path results they affect, including alternate
+  routes. Break ties by the number of results requiring them on every
+  route across the map, then by reach on other routes. Keep prerequisites
+  first within each group.
 * **Other Solved** ranks established results by their expected usefulness
   for the open questions. Prioritize direct connections, especially finite
   quantum systems and AdS/CFT. For close calls, favor tasks with more of the
   proof already in Lean.
 * **Unsolved** lists research questions. Each question has its own map box.
 
-Keep just these three section headings, with no subject headings. Put the
+Keep these four section headings, with no subject headings. Put the
 MapID on its own line and indent the description by two spaces. Proof tasks
-may share a MapID.
-For each research question use its permanent ID in TODO and define the same
+may share a MapID. When moving a question into Other Solved, preserve its ID
+and register its related result, Lean target and bookmarks in `proofTargets`
+in [ids.js](../map/ids.js).
+For each research question use its permanent ID in todo.txt and define the same
 ID once in [research.js](../map/research.js). Specify the title, map labels,
 related results and the definition name in [UnsolvedTargets.lean](UnsolvedTargets.lean).
-The map reads the full problem from TODO. Keep older topic bookmarks in
+The map reads the full problem from todo.txt. Keep older topic bookmarks in
 `MAP_TOPICS`. Research links never supply a premise to a proof.
 
-After editing TODO, regenerate both `map/status-data.js` and
+After editing todo.txt, regenerate both `map/status-data.js` and
 `map/catalogue-data.js` with `node map/tools/status.js`. Run the catalogue
 and ledger tests to compare the generated entries with the source.

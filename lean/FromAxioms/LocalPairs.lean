@@ -9,7 +9,7 @@ independent copies. The individual fields need not be observables.
 The local operations and tests must generate these pairs in matrix
 elements. No boundedness of the resulting fields is required.
 
-There are two setting assumptions here beyond no signalling. The lab
+Two laboratory assumptions enter in addition to no signalling. The lab
 must have access to those even pairs, including the required components,
 and a separated pair of compact smearings can be translated far away.
 We do not assume a commutation law for the fields or an exchange phase.
@@ -48,7 +48,7 @@ theorem extend {S : Set (Module.End ℂ E)} {A B C : Module.End ℂ E}
   dsimp only
   rw [← hb,← Module.End.mul_apply,← span _ (mem k),Module.End.mul_apply]
 
-/-- Extend S2 first through the tests, then through the operations.
+/-- Extend causal locality first through the tests, then through the operations.
 Only the remote limiting operator needs a domain adjoint. -/
 theorem remote (ops : Set (E ≃ₗ[ℂ] E)) (tests : Set (Module.End ℂ E))
     (unitary : ∀ U ∈ ops, ∀ u v, inner ℂ (U u) (U v) = inner ℂ u v)

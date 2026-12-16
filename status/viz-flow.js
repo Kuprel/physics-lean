@@ -8,7 +8,7 @@
 
   /* Left column: the kind of box an arrow leaves. */
   const FROM = [
-    { key: 'ax', label: 'Axiom or setting', kinds: ['ax', 'setting'], tip: 'the setting or one of the nine axioms' },
+    { key: 'ax', label: 'Axiom', kinds: ['ax'], tip: 'one of the 26 axioms' },
     { key: 'pr', label: 'Checked result', kinds: ['pr'], tip: 'a result checked by machine' },
     { key: 'as', label: 'Assumed box', kinds: ['as'], tip: 'a box taken as given' },
     { key: 'ci', label: 'Cited box', kinds: ['ci'], tip: 'a result taken from the literature' },
@@ -253,8 +253,7 @@
         `The wider the band, the more arrows it represents. The index matches ${matched} of the ${premises.length} ` +
         'premises to Lean statements. The other premises still need review.';
     },
-    how: 'Every arrow on the map is counted once. The left column is the kind of box it leaves (the setting and the ' +
-      'nine axioms count together). The middle column is the kind recorded for it by the map\'s checker from the ' +
+    how: 'Every arrow on the map is counted once. The left column is the kind of box it leaves. The middle column is the kind recorded for it by the map\'s checker from the ' +
       'compiled Lean proofs: a <b>Lean proof</b> is a proof path between the two boxes\' theorems; a <b>stated ' +
       'premise</b> is an input recorded on the map; <b>cited</b> and <b>open</b> arrows leave or ' +
       'enter a cited or open box; <b>no Lean proof yet</b> joins two checked boxes with no proof path between them; ' +

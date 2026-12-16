@@ -4,9 +4,9 @@ import FromAxioms.QuantumTheory
 /-!
 # Which premises supply the two-bit changes?
 
-A4 supplies connected motions on the bit. The rotation theorem in
+pure-state reachability supplies connected motions on the bit. The rotation theorem in
 dimension three converts them into the rotations used by the controlled
-flip argument. The face extension step is the operational part of A3.
+flip argument. The face extension step is the operational part of the subspace conditions.
 -/
 namespace FromAxioms.QuantumLinks
 open Matrix ThreeDimensions TwoBits Turns PairCenter PartOnePremises Symmetries
@@ -17,20 +17,20 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {S : Set V} {c : V} {r : ℝ}
     {T : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V))}
 
-/-- A4 and independent local action supply the rotations required to
+/-- pure-state reachability and independent local action supply the rotations required to
 exchange the two bits and to flip one of them conditionally. -/
-theorem control_from_A4 (hd : Module.finrank ℝ V = 2 + 1)
+theorem control_from_pure_paths (hd : Module.finrank ℝ V = 2 + 1)
     (h1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
     (hr : AffineBit.Round S c r T)
     {P : Set (Pair 2)} {G : Set (Pair 2 →ₗ[ℝ] Pair 2)}
     (hn : Nonneg P) (hp : Products P) (hg : ∀ g ∈ G, g '' P = P)
     (hl : ∀ A ∈ bitTurns S hd T, ∀ B ∈ bitTurns S hd T, localPair A B ∈ G)
     (he : SwapCnot.Extends P G) : PairLength.SwapAndCnot G := by
-  have hs := SphereThree.rotationsThree_subset (bitGroup_of_A4 hd h1 h4 hr)
+  have hs := SphereThree.rotationsThree_subset (bitGroup_of_pure_paths hd h1 h4 hr)
   exact SwapCnot.swapAndCnot_of_extension hn hp hg (fun A ha B hb =>
     hl A (hs ha) B (hs hb)) he
 
-/-- A4 for the pair implies the orbit condition used in the pair theorem. -/
+/-- pure-state reachability for the pair implies the orbit condition used in the pair theorem. -/
 def PairPaths (P : Set (Pair 2)) (D : Changes) : Prop :=
   ∀ x ∈ P.extremePoints ℝ, ∀ y ∈ P.extremePoints ℝ,
     ∃ f : unitInterval → Pair 2 ≃ᵃ[ℝ] Pair 2, f 0 = 1 ∧ (∀ t, f t ∈ D) ∧
@@ -70,7 +70,7 @@ theorem reaches_of_paths {P : Set (Pair 2)} {D : Changes} (h4 : PairPaths P D)
   exact ⟨f 1,hf 1,he⟩
 
 open scoped Matrix.Norms.Elementwise in
-/-- Apply the setting's definition of reversible to the density matrices. -/
+/-- Apply the affine definition of reversibility to the density matrices. -/
 theorem reversible_wigner {ι : Type*} [Fintype ι] [DecidableEq ι]
     (f : Matrix ι ι ℂ ≃ᵃ[ℝ] Matrix ι ι ℂ) (h : f ∈ reversible (densities ι)) :
     ∃ U : Matrix ι ι ℂ, Uᴴ * U = 1 ∧

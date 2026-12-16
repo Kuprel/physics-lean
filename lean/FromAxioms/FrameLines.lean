@@ -12,7 +12,7 @@ This file derives that form in one dimension of space and one of time. An event 
 the coordinates of an event in one frame into its coordinates in the other. It is not assumed to
 be straight. Three conditions are put on it.
 
-* **Homogeneity.** S1 says that the laws are the same at every place and time. So the change of
+* **Homogeneity.** frame symmetry says that the laws are the same at every place and time. So the change of
   frame treats every place and time alike: shifting two events by the same displacement `a` does
   not change the displacement between their images, `φ (p + a) - φ (q + a) = φ p - φ q`.
 * **Continuity.** Nearby events have nearby images.
@@ -61,7 +61,7 @@ abbrev Event := Fin 2 → ℝ
 
 /-! ## Homogeneity and continuity give a straight-line map -/
 
-/-- **Homogeneity of space and time.** By S1 every place and every time are alike. So a change
+/-- **Homogeneity of space and time.** By frame symmetry every place and every time are alike. So a change
 of frame `φ` cannot care where two events are, only how far apart they are: shifting both by the
 same displacement `a` does not change the displacement between their images. -/
 def Homogeneous (φ : Event → Event) : Prop :=
@@ -190,7 +190,7 @@ def framesOf (Vel : Set ℝ) (φ : ℝ → Event → Event) : Frames where
 theorem framesOf_mat (Vel : Set ℝ) (φ : ℝ → Event → Event) (v : ℝ) :
     (framesOf Vel φ).mat v = matOf (φ v) v := rfl
 
-/-- **Straightness from S1.** Take a family of changes of frame `φ v`, one for
+/-- **Straightness from frame symmetry.** Take a family of changes of frame `φ v`, one for
 each velocity `v` in `Vel`. Let each be homogeneous and continuous, with the origin of the new
 frame moving at `v`. Then the family is a `Frames` family in the sense of `Relativity.lean`:
 each `φ v` is the matrix `F.mat v`, after a shift `φ v 0` that only resets the new clock. -/

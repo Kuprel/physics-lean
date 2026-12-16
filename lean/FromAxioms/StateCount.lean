@@ -68,9 +68,9 @@ end System
 weighted preparations. Independent preparations realize every product table.
 The joint table need not itself be a product.
 
-This structure bundles two assumptions. `table` and `separates` are A2, local
+This structure bundles two assumptions. `table` and `separates` are local tomography, local
 tomography. `prepare`, that independent preparations of the parts are states of
-the pair, is a separate assumption that A2 does not state. It is kept for
+the pair, is a separate assumption that local tomography does not state. It is kept for
 compatibility; `LocalTomography` and `ProductPreparations` below name the two
 parts apart, and `count_multiplies_of_parts` uses them. -/
 structure LocalTables (A B P : System) where
@@ -100,23 +100,23 @@ theorem LocalTables.count_product {A B P : System} (L : LocalTables A B P) :
   let e := LinearEquiv.ofBijective L.table ⟨System.injective L.table L.separates, L.onto⟩
   exact e.finrank_eq.trans Module.finrank_tensorProduct
 
-/-- **A2 alone.** Separate measurements on the two parts, with their correlations,
+/-- **local tomography alone.** Separate measurements on the two parts, with their correlations,
 give a table that tells weighted preparations of the pair apart. -/
 structure LocalTomography (A B P : System) where
   table : P.Space →ₗ[ℝ] A.Space ⊗[ℝ] B.Space
   separates : InjOn table P.cone
 
-/-- **Product preparations**, an assumption beside A2. Independent preparations of
+/-- **Product preparations**, an assumption beside local tomography. Independent preparations of
 the parts give a preparation of the pair whose table is the product. -/
 def ProductPreparations {A B P : System} (T : LocalTomography A B P) : Prop :=
   ∀ a ∈ A.cone, ∀ b ∈ B.cone, ∃ z ∈ P.cone, T.table z = a ⊗ₜ[ℝ] b
 
-/-- A2 and product preparations together are the bundle `LocalTables`. -/
+/-- local tomography and product preparations together are the bundle `LocalTables`. -/
 def LocalTomography.withProducts {A B P : System} (T : LocalTomography A B P)
     (h : ProductPreparations T) : LocalTables A B P :=
   ⟨T.table, T.separates, h⟩
 
-/-- A3 for one extra outcome. The old states are identified with the zero
+/-- the subspace conditions for one extra outcome. The old states are identified with the zero
 face of an effect which is positive on at least one new preparation. -/
 structure ProperFace (A B : System) where
   embed : A.Space →ₗ[ℝ] B.Space
@@ -148,7 +148,7 @@ theorem count_multiplies (F : ℕ → System)
     Counting.CountMultiplies (K F) :=
   fun a b ha hb => (h2 a b ha hb).count_product
 
-/-- `count_multiplies` with A2 and product preparations as two named hypotheses. -/
+/-- `count_multiplies` with local tomography and product preparations as two named hypotheses. -/
 theorem count_multiplies_of_parts (F : ℕ → System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → LocalTomography (F a) (F b) (F (a * b)))
     (hprod : ∀ a b ha hb, ProductPreparations (h2 a b ha hb)) :
@@ -214,7 +214,7 @@ theorem dimension_choices (F : ℕ → System)
   Counting.bit_dimension (K F) (count_multiplies F h2) (count_increases F h3) _
     (count_bit F C hi)
 
-/-- `dimension_choices` with A2 and product preparations as two named hypotheses. -/
+/-- `dimension_choices` with local tomography and product preparations as two named hypotheses. -/
 theorem dimension_choices_of_parts (F : ℕ → System)
     (h2 : ∀ a b, 1 ≤ a → 1 ≤ b → LocalTomography (F a) (F b) (F (a * b)))
     (hprod : ∀ a b ha hb, ProductPreparations (h2 a b ha hb))
@@ -296,7 +296,7 @@ theorem productList_bijective (a b : ℕ) : Function.Bijective (productList a b)
 def productEquiv (a b : ℕ) : (Fin a → ℝ) ⊗[ℝ] (Fin b → ℝ) ≃ₗ[ℝ] (Fin (a * b) → ℝ) :=
   LinearEquiv.ofBijective (productList a b) (productList_bijective a b)
 
-/-- **Classical systems meet A2 and product preparations.** The list of a pair is its table
+/-- **Classical systems meet local tomography and product preparations.** The list of a pair is its table
 of joint weights, which separate measurements read off entry by entry. -/
 def classicalTables (a b : ℕ) :
     LocalTables (classicalSystem a) (classicalSystem b) (classicalSystem (a * b)) where
@@ -334,7 +334,7 @@ theorem padZero_castSucc {n : ℕ} (x : Fin n → ℝ) (i : Fin n) : padZero n x
 theorem padZero_last {n : ℕ} (x : Fin n → ℝ) : padZero n x (Fin.last n) = 0 := by
   rw [padZero_apply, dif_neg (by simp)]
 
-/-- **Classical systems meet A3.** The lists of `n` weights sit inside the lists of `n + 1`
+/-- **Classical systems meet the subspace conditions.** The lists of `n` weights sit inside the lists of `n + 1`
 as the ones whose last weight is zero, the zero face of the effect that reads the last
 weight. -/
 def classicalFace (n : ℕ) : ProperFace (classicalSystem n) (classicalSystem (n + 1)) where
@@ -446,7 +446,7 @@ def classicalChart : WeightedChart (classicalSystem 2) (Icc (0 : ℝ) 1) where
 
 /-- **The hypotheses of the count can hold together.** Classical probability, with `N`
 nonnegative weights for `N` levels, meets local tomography, product preparations, the
-zero-face form of A3 and the weight chart, with the segment from 0 to 1 as its bit. -/
+zero-face form of the subspace conditions and the weight chart, with the segment from 0 to 1 as its bit. -/
 theorem classical_meets_count_hypotheses :
     (∀ a b, 1 ≤ a → 1 ≤ b → Nonempty (LocalTables (classicalSystem a) (classicalSystem b)
       (classicalSystem (a * b)))) ∧
@@ -456,7 +456,7 @@ theorem classical_meets_count_hypotheses :
   ⟨fun a b _ _ => ⟨classicalTables a b⟩, fun n _ => ⟨classicalFace n⟩, ⟨classicalChart⟩,
     by rw [interior_Icc]; exact ⟨1 / 2, by norm_num, by norm_num⟩⟩
 
-/-- **A2 and product preparations can hold together.** For each pair of classical systems
+/-- **local tomography and product preparations can hold together.** For each pair of classical systems
 the table of `classicalTables` is local tomography, and product preparations hold for it. -/
 theorem classical_meets_parts (a b : ℕ) :
     ∃ T : LocalTomography (classicalSystem a) (classicalSystem b) (classicalSystem (a * b)),

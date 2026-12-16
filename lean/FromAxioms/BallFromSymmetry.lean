@@ -17,7 +17,7 @@ This file joins the two halves into one theorem, `bit_is_a_ball_from_symmetry`. 
 from the symmetries as they are given. It ends with a dot product `B`, a center `c` and a
 radius `r` such that the state space is exactly the set of points within distance `r` of `c`.
 
-## Setting
+## PreparationRules
 
 * `G` is a compact topological group. It is the group of reversible changes.
 * `V` is a real vector space of finite dimension. The states live in it. It comes with some
@@ -28,16 +28,16 @@ radius `r` such that the state space is exactly the set of points within distanc
 
 ## What is assumed
 
-The theorem does not start from the axioms of the page. It starts from the setting above and
+The theorem uses the model above and
 from these hypotheses.
 
 * `hcont`: `ρ g v` depends continuously on `g`.
 * `hS`: every symmetry sends the state space into itself.
-* `htrans`: the symmetries can turn any pure state into any other. This is what A4 says
+* `htrans`: the symmetries can turn any pure state into any other. This is what pure-state reachability says
   about pure states.
 * `hface`: a yes or no measurement is certain to say yes on at most one state. This is a
   hypothesis on the shape: the surface of `S` has no flat parts. On the page this comes
-  from A5 and A3, as `Ball.lean` and `BitAxioms.lean` explain.
+  from exact bit tests and the subspace conditions, as `Ball.lean` and `BitAxioms.lean` explain.
 
 ## What is not shown
 
@@ -392,7 +392,7 @@ space is exactly the solid ball of radius `r` around `c`, with distance measured
 
 One hypothesis is about the shape. `hface`, that no measurement has two best states, says
 the surface of `S` has no flat parts: `S` is strictly convex. On the page it is the joint
-input of A5 and A3, written in their words as `BitAxioms.SureYesIsUnique`. The rest is
+input of exact bit tests and the subspace conditions, written in their words as `BitAxioms.SureYesIsUnique`. The rest is
 derived. The dot product comes from averaging over the group, the center comes from
 averaging a state over the group, `fixed_state_in_interior` puts the center inside, and the
 roundness comes from `htrans` and `hface` together. -/

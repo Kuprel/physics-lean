@@ -7,7 +7,7 @@ import FromAxioms.PremiseLinks
 Split a control bit into two paths, apply V in the second path, insert
 a phase and recombine. The Gram matrix of the two output components
 gives a density matrix on the control bit. Use the reconstructed yes/no
-test at phases 1 and i. S2 applies to those two real probabilities.
+test at phases 1 and i. causal locality applies to those two real probabilities.
 Both coherent control of V and preparation of the input field states
 are physical hypotheses.
 -/

@@ -12,6 +12,7 @@
     if (latest?.todoCritical != null) {
       document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
         K.el('a', { href: '../#proofs/critical', text: 'Critical Path (' + latest.todoCritical + ')' }), ' · ',
+        K.el('a', { href: '../#proofs/assumptions', text: 'Assumptions (' + latest.todoAssumptions + ')' }), ' · ',
         K.el('a', { href: '../#proofs/other', text: 'Other Solved (' + latest.todoOtherSolved + ')' }), ' · ',
         K.el('a', { href: '../#research', text: 'Unsolved (' + latest.todoUnsolved + ')' }), ' · ',
         K.el('a', { href: '../#theorems', text: 'Lean theorem index' }));

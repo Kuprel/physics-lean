@@ -5,10 +5,10 @@ import FromAxioms.Relativity
 # The boosts along one direction meet the one-dimensional relativity principle
 
 `Relativity.lean` works in one space dimension. Its relativity principle `Frames.Relativity`
-reads two properties off S1 and adds three assumptions: isotropy (`A_neg`, `C_neg`, `D_neg`),
+reads two properties off frame symmetry and adds three assumptions: isotropy (`A_neg`, `C_neg`, `D_neg`),
 reciprocity (`inv`) and closure under composition (`comp`). This module derives all of them,
 and the constant `K = 1 / c ^ 2` of `Relativity.one_parameter_family`, for the boosts along one
-direction inside a group of changes of frame that meets `Causal c` (S1 and S2, read as in
+direction inside a group of changes of frame that meets `Causal c` (frame symmetry and causal locality, read as in
 `Relativity c` but without clock-rate reciprocity) when space has at least two dimensions.
 
 A boost along the unit vector `e` (`IsBoostAlong`) fixes the event where the two origins meet,
@@ -64,17 +64,17 @@ open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-! ## S1 and S2 without clock-rate reciprocity -/
+/-! ## frame symmetry and causal locality without clock-rate reciprocity -/
 
-/-- **S1 and S2 for a group of changes of frame.** The fields `speed` and `influence` of
+/-- **frame symmetry and causal locality for a group of changes of frame.** The fields `speed` and `influence` of
 `Relativity c`, without clock-rate reciprocity: the changes of frame form a group `G` of
-one-to-one maps of all events onto all events (S1), and each of them keeps the order for top
-speed `c` (S2, read as in `Relativity c`, which also assumes that every speed below `c` is
+one-to-one maps of all events onto all events (frame symmetry), and each of them keeps the order for top
+speed `c` (causal locality, read as in `Relativity c`, which also assumes that every speed below `c` is
 possible in every direction). -/
 structure Causal (c : ℝ) (G : Subgroup (Equiv.Perm (E × ℝ))) : Prop where
   /-- The top speed is positive. -/
   speed : 0 < c
-  /-- S2, the same top speed in every frame. -/
+  /-- causal locality, the same top speed in every frame. -/
   influence : ∀ g ∈ G, ∀ p q, BeforeC c p q → BeforeC c (g p) (g q)
 
 omit [InnerProductSpace ℝ E] in
@@ -167,7 +167,7 @@ variable {c : ℝ} {G : Subgroup (Equiv.Perm (E × ℝ))}
 
 /-- **A map of the form of a boost along one direction in the group is Einstein's, up to the
 sign of `A`.** When space has at least two (finitely many) dimensions and the group `G` meets
-`Causal c` (S1 and S2), a member of `G` of the form of a boost along the unit vector `e` at
+`Causal c` (frame symmetry and causal locality), a member of `G` of the form of a boost along the unit vector `e` at
 velocity `v` (`IsBoostForm`) has `|v| < c`, `D = gam c v`, `C = -(v / c ^ 2) D` and
 `A ^ 2 = D ^ 2`. The proof applies `poincare_of_fixed`, with a nonzero place orthogonal to `e`
 as the fixed place, to the images of the unit vectors `(e, 0)` and `(0, 1)`: keeping
@@ -236,7 +236,7 @@ theorem boost_form_eq (hE : 2 ≤ finrank ℝ E) (h : Causal c G) {e : E} (he : 
   rw [Relativity.gam, e, Real.sqrt_sq (by positivity), one_div_one_div]
 
 /-- **Every boost along one direction in the group is Einstein's.** When space has at least two
-(finitely many) dimensions and the group `G` meets `Causal c` (S1 and S2), a member of `G` that
+(finitely many) dimensions and the group `G` meets `Causal c` (frame symmetry and causal locality), a member of `G` that
 is a boost along the unit vector `e` at velocity `v` has `|v| < c` and the coefficients of
 `Relativity.lorentz c`: `A = gam c v`, `C = -(v / c ^ 2) A`, `D = A`. This is `boost_form_eq`
 with `0 < A`. Clock-rate reciprocity is not used: the condition that a boost keeps every place
@@ -305,7 +305,7 @@ theorem boost_along_mul (hE : 2 ≤ finrank ℝ E) (h : Causal c G) {e : E} (he 
 
 /-- **The boosts along one direction meet the relativity principle of `Relativity.lean`.**
 Let space have at least two (finitely many) dimensions, let the group `G` meet `Causal c`
-(S1 and S2), and let `e` be a unit vector. Let `F` be a family of changes of frame in the sense
+(frame symmetry and causal locality), and let `e` be a unit vector. Let `F` be a family of changes of frame in the sense
 of `Relativity.Frames` such that
 * every frame of `F` is a member of `G` that is a boost along `e` with the coefficients of `F`
   (`hreal`),
@@ -313,7 +313,7 @@ of `Relativity.Frames` such that
 * some frame of `F` moves (`hmove`).
 Then `F` meets `Frames.Relativity`, including isotropy, reciprocity and closure, which
 `Relativity.lean` assumes, and `C v = -(v / c ^ 2) A v`, that is `K = 1 / c ^ 2`. Moreover
-every velocity of `F` is below `c`, `A v = gam c v` and `D v = A v`. Besides S1, S2 and the
+every velocity of `F` is below `c`, `A v = gam c v` and `D v = A v`. Besides frame symmetry, causal locality and the
 dimension, what is assumed is the form of a boost (`IsBoostAlong`: it keeps the places
 orthogonal to `e` and the direction of `e`), `hall` and `hmove`; clock-rate reciprocity is not
 assumed. -/
@@ -360,7 +360,7 @@ noncomputable def boostFrames (c : ℝ) (e : E) (G : Subgroup (Equiv.Perm (E × 
     Relativity.Frames :=
   { Relativity.lorentz c with Vel := {v | ∃ g ∈ G, ∃ A C D : ℝ, IsBoostAlong e g v A C D} }
 
-/-- **The boosts along one direction of a group that meets S1 and S2 form a family that meets
+/-- **The boosts along one direction of a group that meets frame symmetry and causal locality form a family that meets
 the relativity principle of `Relativity.lean`.** Let space have at least two (finitely many)
 dimensions, let the group `G` meet `Causal c`, let `e` be a unit vector, and let `G` have a
 boost along `e` at some velocity other than 0. Then the family `boostFrames c e G` of all the

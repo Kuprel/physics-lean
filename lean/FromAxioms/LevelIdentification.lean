@@ -15,7 +15,7 @@ noncomputable section
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
   {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
 
-/-- A3 for a designated set of outcomes. Membership is tested by the
+/-- the subspace conditions for a designated set of outcomes. Membership is tested by the
 probability of all omitted outcomes together. -/
 structure LevelIdentification (O : Operations V) (R : Operations W)
     (C : W →ₗ[ℝ] Matrix β β ℂ) (e : α ↪ β) (j : V →ₗ[ℝ] W) : Prop where

@@ -1,4 +1,4 @@
-import FromAxioms.Setting
+import FromAxioms.PreparationRules
 import FromAxioms.Symmetries
 import FromAxioms.BitAxioms
 import FromAxioms.ThreeDimensions
@@ -12,7 +12,7 @@ into convexity. Probability Haar measure gives a common fixed point for the
 full affine symmetry group. Translation there makes its action linear.
 
 The ball theorem uses transitivity on pure states and the unique sure-yes
-condition. The path part of A4 then gives a continuous orthogonal flip,
+condition. The path part of pure-state reachability then gives a continuous orthogonal flip,
 excluding dimension one for a nontrivial state space.
 
 The last section shows that the hypotheses can hold. In every dimension from
@@ -20,7 +20,7 @@ two up, the closed unit ball meets every hypothesis of `affine_ball`
 (`ball_meets_affine_hypotheses`, `ball_affine_example`) and, with its compact
 group of reversible changes, every hypothesis of
 `BallFromSymmetry.bit_is_a_ball_from_symmetry` (`ball_symmetry_hypotheses`,
-`ball_is_a_ball_from_symmetry`). A4 holds there by `ball_smoothlyTransitive`.
+`ball_is_a_ball_from_symmetry`). pure-state reachability holds there by `ball_smoothlyTransitive`.
 -/
 
 namespace FromAxioms.AffineBit
@@ -118,10 +118,10 @@ theorem unique_translated (hu : BitAxioms.SureYesIsUnique S) (c : V) :
 omit [FiniteDimensional ℝ V] in
 /-- The questions distinguish states and their odds are affine. Closure of
 the lists of odds under forgotten mixtures therefore makes S convex. -/
-theorem convex_from_odds {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q) (he : Function.Injective e)
+theorem convex_from_odds {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S) : Convex ℝ S := by
-  have h := (Setting.convex_of_forgetting hmix).affine_preimage e
+      PreparationRules.forgotten t a b ∈ e '' S) : Convex ℝ S := by
+  have h := (PreparationRules.convex_of_forgetting hmix).affine_preimage e
   rwa [Set.preimage_image_eq _ he] at h
 
 end
@@ -131,7 +131,7 @@ open BallFromSymmetry Metric
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {S : Set V}
 
-/-- A4 includes a continuous path from the identity. -/
+/-- pure-state reachability includes a continuous path from the identity. -/
 def SmoothlyTransitive (S : Set V) : Prop :=
   ∀ a ∈ S.extremePoints ℝ, ∀ b ∈ S.extremePoints ℝ,
     ∃ g : Symmetry S, Joined 1 g ∧ g.val a = b
@@ -148,9 +148,9 @@ structure Round (S : Set V) (c : V) (r : ℝ)
 
 /-- From a compact affine state space to a Euclidean ball. The linear ball
 theorem may choose its own center, so we transport that point back as well. -/
-theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q) (he : Function.Injective e)
+theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
+      PreparationRules.forgotten t a b ∈ e '' S)
     (hS : IsCompact S) (hi : (interior S).Nonempty)
     (h4 : SmoothlyTransitive S) (hu : BitAxioms.SureYesIsUnique S) :
     ∃ c r T, Round S c r T := by
@@ -256,7 +256,7 @@ theorem rotation_one (T : V ≃ₗ[ℝ] E) : rotation T (1 : Symmetry S) = 1 := 
   ext i j
   simp [rotation, Matrix.one_apply]
 
-/-- Express the A4 path in the coordinates of the ball. The last column
+/-- Express the pure-state reachability path in the coordinates of the ball. The last column
 at time one gives the image of the pole used by ThreeDimensions. -/
 theorem Round.smooth_flip [Nontrivial V] {T : V ≃ₗ[ℝ] E}
     (h : Round S c r T) (h4 : SmoothlyTransitive S) :
@@ -283,11 +283,11 @@ theorem Round.smooth_flip [Nontrivial V] {T : V ≃ₗ[ℝ] E}
     rw [hg]
     rfl
 
-/-- A nontrivial bit with the affine A4 paths cannot be a line segment. -/
+/-- A nontrivial bit with the affine pure-state reachability paths cannot be a line segment. -/
 theorem two_le_of_affine_bit [Nontrivial V] {Q : Type*}
-    (e : V →ᵃ[ℝ] Setting.State Q) (he : Function.Injective e)
+    (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
+      PreparationRules.forgotten t a b ∈ e '' S)
     (hS : IsCompact S) (hi : (interior S).Nonempty)
     (h4 : SmoothlyTransitive S) (hu : BitAxioms.SureYesIsUnique S) :
     2 ≤ Module.finrank ℝ V := by
@@ -302,7 +302,7 @@ end
 
 In every dimension from two up the closed unit ball, with the group of all its reversible
 changes, meets every hypothesis of `affine_ball` and of
-`BallFromSymmetry.bit_is_a_ball_from_symmetry`. The paths of A4 are built from pairs of
+`BallFromSymmetry.bit_is_a_ball_from_symmetry`. The paths of pure-state reachability are built from pairs of
 mirrors. -/
 
 noncomputable section Witness
@@ -416,7 +416,7 @@ omit [FiniteDimensional ℝ V] in
 theorem ballMirror_self (v : V) : ballMirror v v = -v :=
   Submodule.reflection_orthogonalComplement_singleton_eq_neg v
 
-/-- **A4 holds for the unit ball.** In two or more dimensions, any point of the unit sphere
+/-- **pure-state reachability holds for the unit ball.** In two or more dimensions, any point of the unit sphere
 is carried to any other by a turn joined to doing nothing. For `b ≠ -a` the turn is
 `ballTurn b (a + b)`. For `b = -a` it is `ballTurn c a`, with `c` a unit vector at right
 angles to `a`, which exists because there are at least two dimensions. -/
@@ -469,7 +469,7 @@ theorem ball_interior : (interior (closedBall (0 : V) 1)).Nonempty := by
 
 /-- The odds of the questions `q`, read as `⟪q, x⟫`. They are straight-line in the state and
 tell states apart. -/
-def innerOdds : V →ᵃ[ℝ] Setting.State V :=
+def innerOdds : V →ᵃ[ℝ] PreparationRules.State V :=
   (LinearMap.pi fun q : V => ((innerSL ℝ q : V →L[ℝ] ℝ) : V →ₗ[ℝ] ℝ)).toAffineMap
 
 omit [FiniteDimensional ℝ V] in
@@ -477,11 +477,11 @@ theorem innerOdds_apply (x q : V) : innerOdds x q = ⟪q, x⟫ := rfl
 
 /-- **The unit ball meets every hypothesis of `affine_ball`**, in every dimension from two
 up: odds that tell states apart and follow mixtures, a closed bounded state set with an
-interior, A4 with its continuous paths, and the joint A3 and A5 input. -/
+interior, pure-state reachability with its continuous paths, and the joint the subspace conditions and exact bit tests input. -/
 theorem ball_meets_affine_hypotheses (hV : 2 ≤ Module.finrank ℝ V) :
-    Function.Injective (innerOdds : V →ᵃ[ℝ] Setting.State V) ∧
+    Function.Injective (innerOdds : V →ᵃ[ℝ] PreparationRules.State V) ∧
     (∀ a ∈ innerOdds '' closedBall (0 : V) 1, ∀ b ∈ innerOdds '' closedBall (0 : V) 1,
-      ∀ t : ℝ, 0 ≤ t → t ≤ 1 → Setting.forgotten t a b ∈ innerOdds '' closedBall (0 : V) 1) ∧
+      ∀ t : ℝ, 0 ≤ t → t ≤ 1 → PreparationRules.forgotten t a b ∈ innerOdds '' closedBall (0 : V) 1) ∧
     IsCompact (closedBall (0 : V) 1) ∧ (interior (closedBall (0 : V) 1)).Nonempty ∧
     SmoothlyTransitive (closedBall (0 : V) 1) ∧
     BitAxioms.SureYesIsUnique (closedBall (0 : V) 1) := by
@@ -492,7 +492,7 @@ theorem ball_meets_affine_hypotheses (hV : 2 ≤ Module.finrank ℝ V) :
   · exact congrFun h q
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ t h0 h1
     refine ⟨t • x + (1 - t) • y, convex_closedBall 0 1 hx hy h0 (by linarith) (by ring), ?_⟩
-    rw [Setting.forgotten_eq_combo]
+    rw [PreparationRules.forgotten_eq_combo]
     funext q
     simp only [innerOdds_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, inner_add_right,
       inner_smul_right]

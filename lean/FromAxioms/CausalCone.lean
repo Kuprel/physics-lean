@@ -8,9 +8,9 @@ space) and the second coordinate is time, in units with the speed of light equal
 It prepares a proof of Zeeman's theorem (E. C. Zeeman, Causality implies the Lorentz group,
 J. Math. Phys. 5, 490 (1964), doi:10.1063/1.1704140); no step of that paper is assumed here.
 
-The postulate S2 is read as Zeeman's order on events: `Before p q` says that `q` can be
+The postulate causal locality is read as Zeeman's order on events: `Before p q` says that `q` can be
 reached from `p` by a signal slower than the top speed, which in coordinates means that `q`
-lies strictly inside the future light cone of `p`. S2 alone (a finite top speed) gives only
+lies strictly inside the future light cone of `p`. causal locality alone (a finite top speed) gives only
 that influence stays inside the closed cone; reading it as this order also assumes that every
 speed below the top speed is possible in every direction, and that all frames agree on the
 relation. Light signals give the light-like relation `LightBefore` instead. By Zeeman's
@@ -50,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The Minkowski product of two spacetime vectors (space, time): `⟪x, y⟫ - s t`. -/
 def mink (v w : E × ℝ) : ℝ := ⟪v.1, w.1⟫_ℝ - v.2 * w.2
-/-- S2 read as Zeeman's order: q can be reached from p by a signal slower than the top speed,
+/-- causal locality read as Zeeman's order: q can be reached from p by a signal slower than the top speed,
 that is, q lies strictly inside the future light cone of p. Units with c = 1. -/
 def Before (p q : E × ℝ) : Prop := ‖(q - p).1‖ < (q - p).2
 /-- q lies on the future light cone of p and differs from p. -/
@@ -63,13 +63,13 @@ def line (p k : E × ℝ) : Set (E × ℝ) := {q | ∃ t : ℝ, q = p + t • k}
 def Unrelated (p q : E × ℝ) : Prop := ¬ Before p q ∧ ¬ Before q p
 /-- The events unrelated to every event of S. -/
 def shadow (S : Set (E × ℝ)) : Set (E × ℝ) := {z | ∀ p ∈ S, Unrelated p z}
-/-- S1 and S2 read together for one change of frame. -/
+/-- frame symmetry and causal locality read together for one change of frame. -/
 def CausalAuto (f : E × ℝ ≃ E × ℝ) : Prop := ∀ p q, Before p q ↔ Before (f p) (f q)
 /-- Time the new frame assigns to one tick of a clock at rest at the old origin. -/
 def rate (f : E × ℝ → E × ℝ) : ℝ := (f (0, 1) - f 0).2
-/-- Clock-rate reciprocity, an extra input motivated by S1: the clock at rest at the origin of
+/-- Clock-rate reciprocity, an extra input motivated by frame symmetry: the clock at rest at the origin of
 either frame is found by the other frame to take the same time for one tick. The group reading
-of S1 alone does not give it: the dilations `p ↦ r • p + a` form a group that treats every
+of frame symmetry alone does not give it: the dilations `p ↦ r • p + a` form a group that treats every
 frame alike, and they break it (`dilation_not_reciprocal` in CausalLorentz). It fixes the
 dilation that Zeeman's theorem leaves open. It differs from the velocity reciprocity of Berzi
 and Gorini (1969), doi:10.1063/1.1665000, which they derive rather than assume. -/
@@ -158,7 +158,7 @@ theorem lt_iff_mink (v : E × ℝ) : ‖v.1‖ < v.2 ↔ mink v v < 0 ∧ 0 < v.
     push Not at h
     nlinarith
 
-/-- The order of S2 in terms of the Minkowski product. -/
+/-- The order of causal locality in terms of the Minkowski product. -/
 theorem before_iff (p q : E × ℝ) :
     Before p q ↔ mink (q - p) (q - p) < 0 ∧ 0 < (q - p).2 :=
   lt_iff_mink (q - p)
