@@ -613,6 +613,7 @@ ORDER = [
     ('ChainFields', '9 · ChainFields', 'FromAxioms/ChainFields.lean'),
     ('JointFields', '9 · JointFields', 'FromAxioms/JointFields.lean'),
     ('MovingChains', '9 · MovingChains', 'FromAxioms/MovingChains.lean'),
+    ('ConnectedSpace', '9 · ConnectedSpace', 'FromAxioms/ConnectedSpace.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),
