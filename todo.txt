@@ -341,10 +341,6 @@ given-frame-detector-sources
 SOLVED
 ======
 
-quantum-electrodynamics
-  - Derive the unpolarized differential cross section for tree-level
-    electron–electron scattering.
-
 gauge-anomaly-cancellation
   - For one Dirac fermion in an external electromagnetic field, a
     vector-current-preserving regulator gives the axial anomaly. In the chiral

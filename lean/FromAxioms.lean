@@ -347,6 +347,11 @@ import FromAxioms.LeptonCM
 import FromAxioms.PairThreshold
 import FromAxioms.MuonPair
 import FromAxioms.ElectronExchange
+import FromAxioms.ElectronTensor
+import FromAxioms.ElectronInterference
+import FromAxioms.ElectronCM
+import FromAxioms.MollerTraces
+import FromAxioms.Moller
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
 import FromAxioms.YukawaLayers
@@ -1287,6 +1292,7 @@ Each file follows one step of the page.
 | 9 | `GordonCurrent`, `VectorCovariants`, `DiracPauli`, `BreitSpin`, `MagneticResponse` | parity-even on-shell current reduction, Gordon identity, Breit-frame matrix elements and weak-field charge and anomalous moment |
 | 9 | `LeptonClifford`, `LeptonTrace`, `LeptonContraction`, `LeptonCM`, `PairThreshold`, `MuonPair` | lepton traces, muon-pair angular distribution and total tree cross section including the threshold |
 | 9 | `ElectronExchange` | antisymmetry of the two-electron tree amplitude and the crossed spin trace |
+| 9 | `ElectronTensor`, `ElectronInterference`, `ElectronCM`, `MollerTraces`, `Moller` | massive direct and crossed traces, elastic flux and the unpolarized tree-level Møller differential cross section |
 | 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `RingEigenstates`, `PersistentCurrent` | exhaustive periodic ring eigenvalues, persistent current, flux-quantum relabeling and the ground-state cusp |
 | 9 | `HallAlgebra`, `HallResponse` | transverse linear response of separated periodic bands and the TKNN integral of the occupied projector |
