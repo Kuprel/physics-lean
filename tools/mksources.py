@@ -190,6 +190,8 @@ ORDER = [
     ('LindbladSplit', '5 · LindbladSplit', 'FromAxioms/LindbladSplit.lean'),
     ('LindbladFlow', '5 · LindbladFlow', 'FromAxioms/LindbladFlow.lean'),
     ('HamiltonianFlow', '5 · HamiltonianFlow', 'FromAxioms/HamiltonianFlow.lean'),
+    ('DysonTerms', '5 · DysonTerms', 'FromAxioms/DysonTerms.lean'),
+    ('DysonFlow', '5 · DysonFlow', 'FromAxioms/DysonFlow.lean'),
     ('StateExtension', '5 · StateExtension', 'FromAxioms/StateExtension.lean'),
     ('Broadcast', '5 · Broadcast', 'FromAxioms/Broadcast.lean'),
     ('BroadcastBasis', '5 · BroadcastBasis', 'FromAxioms/BroadcastBasis.lean'),
