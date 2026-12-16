@@ -1120,6 +1120,8 @@ ORDER = [
     ('TransitionMeter', '5 · TransitionMeter', 'FromAxioms/TransitionMeter.lean'),
     ('LabInterference', '8 · LabInterference', 'FromAxioms/LabInterference.lean'),
     ('PulseStatistics', '8 · PulseStatistics', 'FromAxioms/PulseStatistics.lean'),
+    ('FieldLocality', '8 · FieldLocality', 'FromAxioms/FieldLocality.lean'),
+    ('PulseCausality', '8 · PulseCausality', 'FromAxioms/PulseCausality.lean'),
     ('RayEmission', '9 · RayEmission', 'FromAxioms/RayEmission.lean'),
     ('FrameDetector', '10 · FrameDetector', 'FromAxioms/FrameDetector.lean'),
     ('LaboratoryLimit', '8 · LaboratoryLimit', 'FromAxioms/LaboratoryLimit.lean'),

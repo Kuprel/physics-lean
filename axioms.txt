@@ -166,8 +166,17 @@ probability from time zero to t is Borel measurable as a function of t.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20
+FromAxioms.SourceNode.A20.field
 Each controlled influence has nonnegative elapsed time in every local
 inertial frame.
+
+In a field experiment, if switching a local control changes the probability
+of a remote binary outcome without selecting local outcomes, this counts as
+a controlled influence from the control region to the test region. The same
+influence must connect the regions in every frame. This includes the two
+interference tests of a remote local unitary V at phases z = 1 and z = i.
+For each nonzero input x their yes probabilities are
+‖x + z Vx‖² / (4 ‖x‖²), compared before and after a local unitary U.
 
 A21. Finite propagation speed
 FromAxioms.SourceNode.A21

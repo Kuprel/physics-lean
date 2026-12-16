@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-spacelike-commutation': 'spacelike-commutation',
     'given-single-sector': 'pure-state-reachability',
     'given-laboratory-dynamics': 'observed-laboratories',
     'given-single-level-face': 'single-level-face',

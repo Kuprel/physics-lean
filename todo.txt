@@ -133,18 +133,15 @@ given-ads-einstein-equation
   The AdS metric in the chosen dimension satisfies the vacuum equation G + Λg = 0
   for Λ < 0.
 
-given-spacelike-commutation
-  For spacelike separated field regions, a local unitary changing a remote
-  expectation counts as a controlled influence under A20 and A21. Local
-  controls generate the observables, and unconditioned local operations
-  preserve the remote marginal. The finite laboratory result covers linear
-  operations calibrated on independent inputs.
-
 given-null-generator
   The metric is smooth, symmetric and nondegenerate on the chart. The chosen
   geodesic has a finite parameter interval and a nonzero null initial tangent.
 
 given-free-field-modes
+  - Realize each spacelike free-field vacuum contraction with local insertions
+    on two tagged copies. One changes the tag and the other acts with relative
+    factor −ζ between copies, for the mode exchange sign ζ
+    (PulseCausality.Realizes).
   - The two photon helicities define a local covariant Maxwell field strength
     on a common domain for arbitrary spacetime smearings.
   - The distributional spectrum condition on scalar Wightman functions
@@ -253,7 +250,9 @@ given-interacting-field-model
 given-paired-field-access
   Two field copies admit reversible local isometries and a two-phase interference
   test. The first pulse variations couple to both real components of the field
-  product. Spatial translations are isometries fixing the vacuum.
+  product. Spatial translations are isometries fixing the vacuum. For separated
+  supports, the paired pulse regions lie outside the propagation cone at the
+  common speed (PulseCausality.Separated).
 
 given-spacelike-field-tests
   A nonzero field component admits a sequence of spacelike real test pairs of

@@ -147,7 +147,7 @@ test('finite locality, channels and copying have checked paths without assuming 
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const tables = new Set([1, 4, 5, 6, 9].map(i => graph.axioms[i - 1].id));
   const finite = new Set(graph.axioms.slice(0, 18).map(n => n.id));
-  const field = 'given-spacelike-commutation';
+  const field = 'spacelike-commutation';
   const basis = 'product-preparation-basis', channels = 'quantum-channel-representations';
   const ledger = graph.ledger().rows;
   for (const [id, inputs, parent, target] of [
@@ -165,8 +165,32 @@ test('finite locality, channels and copying have checked paths without assuming 
     assert.ok(graph.info[id].strict, id);
     assert.ok(ledger.find(r => r.n.id === id).done, id);
   }
-  assert.equal(byId[field].k, 'as');
-  assert.ok(status.assumptionIds.includes(field));
+});
+
+test('spacelike field commutation uses the field clause and the speed bound', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const id = 'spacelike-commutation', old = 'given-' + id;
+  const forward = 'a20-forward-causality', speed = 'a21-finite-propagation-speed';
+  assert.equal(canonical(old), id);
+  assert.equal(byId[id].k, 'pr');
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.deepEqual(new Set(status.leanAxioms[id]), new Set([forward, speed]));
+  assert.ok(graph.info[id].strict);
+  assert.ok(graph.ledger().rows.find(r => r.n.id === id).done);
+  const clause = links[forward + '>' + id];
+  assert.equal(clause.path.at(-1), 'FieldLocality:FromAxioms.SourceNode.A20.field');
+  const cone = links['forward-influence-cone>' + id];
+  assert.equal(cone.kind, 'proof');
+  assert.equal(cone.path.at(-1), 'PhysicalConsequences:forward_cone');
+  for (const [child, source] of [['free-spin-statistics', 'free_statistics'],
+    ['general-spin-statistics', 'general_spin_statistics']]) {
+    const link = links[id + '>' + child];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], 'PulseCausality:' + source);
+    assert.equal(link.path.at(-1), byId[id].mainProof);
+    assert.equal(graph.info[child].strict, false);
+  }
 });
 
 test('measured test closure follows reconstruction and only the separate chart needs calibration', () => {

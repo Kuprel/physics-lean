@@ -42,7 +42,16 @@ including the centered A10 action, pair routing and A18 on nested faces.
 FiniteData.product_basis, finite_no_signalling and finite_commutation use A1,
 A4, A5, A6 and A9 directly on the joint tables. Independent inputs suffice
 to check the remote marginal of a linear operation and to establish that
-operations on opposite ports commute. The field case remains open.
+operations on opposite ports commute.
+
+FieldLocality.spacelike_commutation uses A20, including A20.field, and A21.
+A changed remote binary frequency would require a controlled influence.
+The two phase tests determine both components of a unitary expectation.
+FieldLocality.field_algebras derives generation by unitaries, commutation
+and preservation of remote statistics for complete local operations.
+PulseCausality.general_spin_statistics uses the resulting no-disturbance
+law. Identifying separated supports with laboratory regions and realizing
+the tagged free-field insertions remain model inputs.
 FiniteData.finite_channels and finite_broadcasting use A1 through A18.
 Their idle reference and copying output use an encoded pair of systems.
 
@@ -4644,6 +4653,10 @@ A20. Forward causality
 S34   FromAxioms.SourceNode.A20 dt
       {F : Type u_1}  {L : Type u_2}  (dt : F → L → ℝ)
       HorizonCalibration.lean:129
+
+S34b  FromAxioms.SourceNode.A20.field T K
+      Binary field experiments with controls K and link data T
+      FieldLocality.spacelike_commutation, FieldLocality.field_algebras
 
 A21. Finite propagation speed
 -----------------------------
