@@ -45,6 +45,8 @@ import FromAxioms.OperatorSmearing
 import FromAxioms.CutBalance
 import FromAxioms.MidpointNullCut
 import FromAxioms.NullCutApproximation
+import FromAxioms.NullAlgebraGraphs
+import FromAxioms.BoundedCutApproximation
 
 /-!
 # Critical Path proof audit
@@ -106,6 +108,16 @@ be inspected independently of the other theorem groups.
   continuous sections in both the scaled graph and its orthogonal
   complement. Only the earliest entropy needs separate control from
   above. The proof uses positivity of the integrand of the drop.
+* RelativeGraph.system constructs these graph data from nested
+  complementary star algebras and a vacuum cyclic on both sides.
+  Orthogonality of the two operator families follows from commutation.
+  A projection on the two-vector orbit shows that their spans together
+  are dense. Cyclicity of the varying state is unnecessary.
+* RelativeGraph.bounded proves entropy recovery from convergence of
+  vectors prepared by uniformly bounded operators in the earliest
+  complementary algebra. A single graph test gives a C/(1+r)² bound.
+  The proof includes integrability for all three cuts and the limit,
+  using Lebesgue measure on positive spectral parameters.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -429,3 +441,19 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CutEntropy.Graphs.continuous
 #print axioms FromAxioms.CutEntropy.Graphs.lower_drop
 #print axioms FromAxioms.CutEntropy.Graphs.approximate
+#print axioms FromAxioms.CutEntropy.generated_core
+#print axioms FromAxioms.CutEntropy.complementary
+#print axioms FromAxioms.RelativeGraph.block_commutes
+#print axioms FromAxioms.RelativeGraph.block_sign
+#print axioms FromAxioms.RelativeGraph.separate
+#print axioms FromAxioms.RelativeGraph.total
+#print axioms FromAxioms.RelativeGraph.cores
+#print axioms FromAxioms.RelativeGraph.Cyclic.scaled
+#print axioms FromAxioms.RelativeGraph.graph_mono
+#print axioms FromAxioms.RelativeGraph.system
+#print axioms FromAxioms.RelativeGraph.test_floor
+#print axioms FromAxioms.RelativeGraph.deficit_le
+#print axioms FromAxioms.RelativeGraph.integral_bound
+#print axioms FromAxioms.RelativeGraph.spectral_continuity
+#print axioms FromAxioms.RelativeGraph.recover
+#print axioms FromAxioms.RelativeGraph.bounded
