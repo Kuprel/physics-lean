@@ -388,6 +388,8 @@ ORDER = [
     ('FieldEuler', '9 · FieldEuler', 'FromAxioms/FieldEuler.lean'),
     ('FieldNoether', '9 · FieldNoether', 'FromAxioms/FieldNoether.lean'),
     ('FieldCharge', '9 · FieldCharge', 'FromAxioms/FieldCharge.lean'),
+    ('PhaseCharge', '9 · PhaseCharge', 'FromAxioms/PhaseCharge.lean'),
+    ('ChargeModes', '9 · ChargeModes', 'FromAxioms/ChargeModes.lean'),
     ('ScalarNoether', '9 · ScalarNoether', 'FromAxioms/ScalarNoether.lean'),
     ('TreeResponse', '9 · TreeResponse', 'FromAxioms/TreeResponse.lean'),
     ('DiracModes', '9 · DiracModes', 'FromAxioms/DiracModes.lean'),

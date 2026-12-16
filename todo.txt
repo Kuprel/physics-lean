@@ -907,11 +907,6 @@ fine-structure-constant
      threshold and the low-energy decoupling limit in a physical subtraction
      scheme.
 
-charge-conservation
-  Relate the global phase generator of a charged complex field to the
-  integral of its conserved current. Prove additivity on tensor products and
-  opposite eigenvalues for its particle and antiparticle modes.
-
 local-phase-invariance
   1. Derive the transformation rule for a connection by comparing
      neighboring charged fields. Compute the holonomy of a closed loop and

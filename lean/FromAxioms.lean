@@ -427,6 +427,8 @@ import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
 import FromAxioms.FieldCharge
+import FromAxioms.PhaseCharge
+import FromAxioms.ChargeModes
 import FromAxioms.ScalarNoether
 import FromAxioms.GravityLinks
 import FromAxioms.HeatEquation
@@ -1058,6 +1060,7 @@ Each file follows one step of the page.
 | 8 | `CyclicFlow`, `WeylVacuum`, `WedgeGroup`, `WedgeDynamics`, `BisognanoWichmann` | prove Bisognano–Wichmann for the scalar Weyl vacuum and derive the Unruh temperature for every bounded wedge observable |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
+| 9 | `PhaseCharge`, `ChargeModes` | canonical generator of phase rotations, tensor additivity and opposite conjugate mode charges |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
