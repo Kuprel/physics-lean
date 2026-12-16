@@ -1,3 +1,5 @@
+import FromAxioms.RoughSpectrum
+import FromAxioms.FiniteHistoryTests
 import FromAxioms.ObservedTests
 import FromAxioms.LaboratoryCluster
 import FromAxioms.VacuumCurvature
@@ -11,7 +13,7 @@ import FromAxioms.ActionSeries
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.ObservedTests FromAxioms.VacuumCurvature
+lake build FromAxioms.RoughSpectrum FromAxioms.FiniteHistoryTests FromAxioms.ObservedTests FromAxioms.VacuumCurvature
 lake env lean CheckCitedNodes.lean
 ```
 
@@ -26,9 +28,15 @@ The general results use Model and Rules for the finite laboratories.
   physical model. The general multiplet results use chiral indices.
 * Statistics. Reconstruct operators on the common domain of histories.
   For linear combinations of isometries one jointly approximable state
-  always exists. The spin law uses translation comparisons, spectral
-  resolutions with energy-window tests, component laws, active
-  spacelike tests and local pulses with two no-signalling comparisons.
+  always exists. For composing translations with stationary limiting
+  averages, real overlaps continuous at zero determine the time group.
+  Tests over shrinking intervals are equivalent to S3. They supply the
+  history spectra without assuming a first energy moment. RoughSpectrum
+  gives an example that has no representation with such a moment.
+  The finite tests use a common time resolution and allow errors
+  tending to zero.
+  The spin law still uses component and packet laws, active spacelike
+  tests and local pulses with two no-signalling comparisons.
 * Action. Use the second variation of a smooth finite-dimensional energy
   at its minimum with the standard kinetic term. Identify exactly which
   sources have a static pole. Bound the response after removing the pole.
@@ -210,6 +218,30 @@ run_cmd do
         ``QuantumConsequences.coordinates, ``HistoryStatistics.energy_floor,
         ``HistoryStatistics.exchange, ``LocalVacuum.cyclicity, ``SpectralUniqueness.unique,
         ``LabInterference.no_signal, ``PulseStatistics.recover]),
+    ("general-spin-statistics", ``RoughSpectrum.strict_extension,
+      #[``RoughSpectrum.no_finite_moment, ``RoughSpectrum.rough, ``RoughSpectrum.slope,
+        ``RoughSpectrum.difference, ``RoughSpectrum.initial, ``SpectralUniqueness.unique,
+        ``SpectralUniqueness.smooth_moment, ``SpectralUniqueness.boundary_unique]),
+    ("general-spin-statistics", ``FiniteHistoryTests.general_spin_statistics,
+      #[``FiniteHistoryTests.joint_samples, ``FiniteHistoryTests.on_compact,
+        ``FiniteHistoryTests.continuous, ``FiniteHistoryTests.transfer, ``FiniteHistoryTests.tests,
+        ``HistoryEnergy.general_spin_statistics, ``HistoryEnergy.diagonal,
+        ``HistoryEnergy.spectra, ``HistoryEnergy.stability, ``HistoryEnergy.measured,
+        ``HistoryEnergy.support, ``HistoryEnergy.fourier, ``HistoryEnergy.positive,
+        ``IntervalEnergy.iff_floor, ``IntervalEnergy.recover, ``IntervalEnergy.identity,
+        ``IntervalEnergy.estimate, ``IntervalEnergy.small, ``Stone.at_zero,
+        ``Stone.self_adjoint, ``SpectralEnergy.halfspace, ``SpectralEnergy.test_nonneg,
+        ``JointMomentum.characteristic, ``HistoryMotion.reconstruction,
+        ``HistoryMotion.motion, ``HistoryMotion.strong, ``GramCompletion.extend,
+        ``HistorySpectrum.general_spin_statistics, ``HistorySpectrum.windows,
+        ``HistorySpectrum.mixed, ``HistorySpectrum.orbit, ``HistorySpectrum.difference,
+        ``CyclicIsometry.extension, ``SpectralCharacters.total,
+        ``LaboratoryCluster.general_spin_statistics, ``LaboratoryCluster.stationary,
+        ``LaboratoryCluster.experiments, ``LocalVacuum.cyclicity,
+        ``SpectralUniqueness.unique, ``SpectralUniqueness.smooth_moment,
+        ``SpectralUniqueness.primitive_derivative, ``SpectralUniqueness.boundary_unique,
+        ``HistoryStatistics.exchange, ``LabInterference.no_signal,
+        ``PulseStatistics.recover, ``Reconstruction.all_levels]),
     ("leading-gravity-matter-action", ``ActionSeries.in_every_gauge,
       #[``ConnectionJets.factor, ``ConnectionJets.invariant, ``ConnectionJets.normal,
         ``ConnectionJets.all_curvatures, ``ActionSeries.leading_gravity_matter_action,
@@ -287,8 +319,10 @@ run_cmd do
     `FromAxioms.ConnectionJets, `FromAxioms.ActionSeries,
     `FromAxioms.TransitionMeter, `FromAxioms.RayEmission, `FromAxioms.FrameDetector,
     `FromAxioms.LabInterference, `FromAxioms.PulseStatistics, `FromAxioms.LaboratoryLimit,
-    `FromAxioms.SpectralUniqueness, `FromAxioms.LocalVacuum,
+    `FromAxioms.SpectralUniqueness, `FromAxioms.RoughSpectrum, `FromAxioms.LocalVacuum,
     `FromAxioms.HistoryStatistics, `FromAxioms.LaboratoryCluster,
+    `FromAxioms.HistorySpectrum, `FromAxioms.HistoryMotion, `FromAxioms.IntervalEnergy,
+    `FromAxioms.HistoryEnergy, `FromAxioms.FiniteHistoryTests,
     `FromAxioms.FiniteGap, `FromAxioms.GapResponse, `FromAxioms.MassiveExpansion,
     `FromAxioms.VacuumCurvature, `FromAxioms.ObservedTests]
   let mut count := 0
