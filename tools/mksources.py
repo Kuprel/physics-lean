@@ -591,6 +591,7 @@ ORDER = [
     ('PulseStatistics', '8 · PulseStatistics', 'FromAxioms/PulseStatistics.lean'),
     ('RayEmission', '9 · RayEmission', 'FromAxioms/RayEmission.lean'),
     ('FrameDetector', '10 · FrameDetector', 'FromAxioms/FrameDetector.lean'),
+    ('LaboratoryLimit', '8 · LaboratoryLimit', 'FromAxioms/LaboratoryLimit.lean'),
     ('IntensityAction', '11 · IntensityAction', 'FromAxioms/IntensityAction.lean'),
     ('Root', 'FromAxioms.lean', 'FromAxioms.lean'),
     ('CheckCitedLinks', 'CheckCitedLinks.lean', 'CheckCitedLinks.lean'),

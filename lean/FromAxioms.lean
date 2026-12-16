@@ -595,6 +595,7 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
 import FromAxioms.LabInterference
 import FromAxioms.PulseStatistics
@@ -895,6 +896,7 @@ Each file follows one step of the page.
 | 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |
 | 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
 | 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
+| 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
