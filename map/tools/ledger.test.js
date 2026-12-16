@@ -274,7 +274,18 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.deepEqual([...registers.leanAxioms], ['experimental-setting']);
   const quantum = m.info['finite-quantum-reconstruction'];
   assert.ok(quantum.strict && quantum.ancestors.has('rotation-weight-planes'));
-  assert.equal(m.info['rotation-weight-planes'].strict, false);
+  for (const id of ['rotation-weight-planes', 'transitive-sphere-actions', 'pole-stabilizers']) {
+    assert.equal(m.info[id].strict, true, id);
+    assert.ok(m.info[id].leanAxioms.includes('a1-finiteness'), id);
+    assert.ok(m.info[id].leanAxioms.includes('a4-continuous-reversibility'), id);
+  }
+  const ball = m.up['bit-ball-probabilities'].find(e => e.from === 'bit-state-ball');
+  assert.equal(ball.path[0], 'OperationalOdds:probabilities');
+  assert.equal(ball.path.at(-1), 'PartOnePremises:ball_of_axioms');
+  assert.equal(ball.dotted, false);
+  assert.ok(m.edges.some(e => e.dotted && e.breaks.length > 0));
+  for (const e of m.edges) for (const id of e.breaks)
+    assert.ok(m.up[e.from].some(prev => prev.from === id && prev.path), e.key);
   assert.equal(quantum.leanAxioms.filter(id => m.byId[id].k === 'ax').length, 5);
   for (const id of quantum.leanAxioms)
     assert.deepEqual(quantum.axiomPaths[id], links[id + '>finite-quantum-reconstruction'].path);

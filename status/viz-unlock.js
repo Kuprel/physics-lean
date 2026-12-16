@@ -42,7 +42,7 @@
     const d = r.d, cat = K.debtCat(d.type);
     return `<b>${K.esc(d.label)}</b><div class="k" style="margin:.15rem 0 .35rem">${K.esc(typeLabel(d))}</div>` +
       K.tipRow('Results resting on it', r.blocks + ' of ' + n, cat) +
-      K.tipRow('Results whose box would fill if only this were settled', r.whole == null ? 'not a box' : r.whole, 'checked') +
+      K.tipRow('Results with this as their only extra input', r.whole == null ? 'not a box' : r.whole, 'checked') +
       K.tipRow('Results it frees alone', r.frees, 'axiom') +
       (d.type === 'arrow' ? '<div class="k" style="margin-top:.35rem">The link opens the box the arrow points to.</div>' : '');
   }
@@ -61,7 +61,7 @@
 
     const types = model.DEBT_TYPES.filter(t => rows.some(r => r.d.type === t.key));
     el.append(K2.legend(types.map(t => ({ label: t.label, cat: K2.debtCat(t.key) })).concat([
-      { label: 'Results whose box would fill if only this gap were settled', cat: 'checked', shape: 'box' },
+      { label: 'Results with only this extra input', cat: 'checked', shape: 'box' },
       { label: 'Results that would then rest on the axioms through Lean alone', cat: 'axiom', shape: 'dot' }])));
 
     const font = '12px ' + K2.css('--font-display');
@@ -108,7 +108,7 @@
       g.append(a);
 
       const xb = x(r.blocks) - x0, xw = r.whole ? x(r.whole) - x0 : 0;
-      /* the part that settling this gap alone would fill, from the baseline. Below a box with
+      /* results with just one extra input, from the baseline. Below a box with
          alternatives a gap can free a result that does not rest on it (another route had only
          this gap), so the blue part and the dot may reach past the bar. */
       const full = r.whole && r.whole >= r.blocks;
@@ -197,7 +197,7 @@
           { key: 'label', label: 'Gap', link: r => K.mapLink(r.target) },
           { key: 'type', label: 'Type' },
           { key: 'blocks', label: 'Results resting on it', num: true },
-          { key: 'whole', label: 'Boxes it fills alone', num: true, fmt: v => v == null ? 'not a box' : v },
+          { key: 'whole', label: 'Only extra input', num: true, fmt: v => v == null ? 'not a box' : v },
           { key: 'frees', label: 'Results it frees alone', num: true }
         ],
         rows: all.map(r => ({ label: r.d.label, type: typeLabel(r.d), blocks: r.blocks, whole: r.whole, frees: r.frees,

@@ -29,7 +29,8 @@
   <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Show every open problem, grouped by subject."><span class="sw op"></span><span class="nm">Unsolved</span> <b></b></button>
   <span class="arrows">
     <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span class="aw">Lean </span>link</span>
-    <span class="premise"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>unmatched<span class="aw"> premise</span></span>
+    <span class="disjoint"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>break<span class="aw"> in chain</span></span>
+    <span class="premise"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>unmatched<span class="aw"> premise</span></span>
     <span class="cited"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>cited</span>
     <span class="gap"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 2.5 1.2 2.5"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>no proof<span class="aw"> yet</span></span>
   </span>
@@ -39,7 +40,8 @@
     <p class="akey-h" id="akey-h">The arrows</p>
     <ul>
       <li><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Lean link.</b> A theorem uses an earlier result or its statement names a premise.</span></li>
-      <li class="premise"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Unmatched premise.</b> This input still needs a match in Lean.</span></li>
+      <li class="disjoint"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Break in the chain.</b> The step is checked, but at least one adjoining step uses a different theorem. Select the destination to see the details.</span></li>
+      <li class="premise"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Unmatched premise.</b> This input still needs a match in Lean.</span></li>
       <li class="cited"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>Cited.</b> A citation supplies this link. Research questions have separate reading links in the panel.</span></li>
       <li class="gap"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 2.5 1.2 2.5"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span><b>No proof yet.</b> Two checked results with no Lean proof between them, or a link argued in words.</span></li>
     </ul>

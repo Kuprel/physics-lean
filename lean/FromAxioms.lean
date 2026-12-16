@@ -629,6 +629,14 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.IntensityAction
+import FromAxioms.SectorLabels
+import FromAxioms.StationaryTranslations
+import FromAxioms.MeasuredFrames
+import FromAxioms.BitRotations
+import FromAxioms.ObserverParticles
+import FromAxioms.OperationalEntropy
+import FromAxioms.OperationalOdds
+import FromAxioms.LaboratoryDevices
 import FromAxioms.MassiveExpansion
 import FromAxioms.LaboratoryCluster
 import FromAxioms.FiniteGap
@@ -954,6 +962,14 @@ Each file follows one step of the page.
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
 | 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
 | 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
+| 5 | `OperationalEntropy` | Entropy inequalities and bounds on distinguishable records for reconstructed preparations. |
+| 3 | `OperationalOdds` | The bit and pair probability rules in laboratory coordinates. |
+| 5 | `LaboratoryDevices` | Reconstructed instruments, noisy Bell preparations and continuous time evolution. |
+| 7 | `ObserverParticles` | Time shifts, observer energy readings, spectral projections and particle labels. |
+| 3 | `BitRotations` | Weight planes, transitive rotations and pole stabilizers for operational bits. |
+| 7 | `MeasuredFrames` | The two lifts of a calibrated frame and their action on particle waves. |
+| 7 | `SectorLabels` | Classification of measured spin labels and independence of momentum frames. |
+| 7 | `StationaryTranslations` | Joint spectral measure of stationary two-time translations. |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |

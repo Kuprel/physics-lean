@@ -205,9 +205,14 @@ function classify(a, b, e) {
   const source = target ? { ...a, lean: [target] } : a;
   const match = premise ? premiseCheck : proofPath;
   const paths = (b.lean || []).filter(isThm).map(ref => match(source, { k: b.k, lean: [ref] })).filter(Boolean);
-  const path = caller ? paths.find(p => p[0] === caller)
+  let path = caller ? paths.find(p => p[0] === caller)
     : paths.sort((p, q) => p.length - q.length)[0];
   if (!path) return { kind: premise ? 'premise' : 'missing' };
+  // A short path to a helper may hide a continuous proof through the
+  // source's main theorem. Prefer that theorem when this caller uses it.
+  // An explicit choice of endpoints always wins.
+  if (!premise && !target && a.mainProof && path.at(-1) !== a.mainProof)
+    path = proofPath({lean: [a.mainProof]}, {lean: [path[0]]}) || path;
   return { kind: premise ? 'premise' : 'proof', path, callers: paths.map(p => p[0]) };
 }
 const links = {}, byKind = {};
@@ -219,6 +224,7 @@ for (const e of L.edges) {
   (byKind[link.kind] ||= []).push(key);
 }
 if (Object.keys(links).length !== L.edges.length) bad('incomplete edge audit');
+require('./axioms').markBreaks(links, decls, byId);
 // A single box may quote several different theorems. Check every one,
 // including alternatives and the hypotheses introduced by Lean sections.
 const owners = new Map();

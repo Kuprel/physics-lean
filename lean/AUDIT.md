@@ -42,16 +42,16 @@ The [physics queue](../TODO) retains stronger results that still need a proof.
 
 The [proof map](https://kuprel.github.io/physics-lean/) contains 259 boxes.
 These include 179 Lean results, 41 assumptions, 29 open questions, nine
-axioms and the experimental setting. Of the 369 arrows, 260 follow
-compiled proof terms and 109 match inputs to Lean statements.
+axioms and the experimental setting. Of the 386 arrows, 271 follow
+compiled proof terms and 115 match inputs to Lean statements.
 Open questions have reading links separate from the proof graph.
 
-[Status](https://kuprel.github.io/physics-lean/status/) shows the 13 distinct
+[Status](https://kuprel.github.io/physics-lean/status/) shows the 11 distinct
 inputs with tasks under [Assumptions](../TODO). Multiple tasks can share a
 single column. The full map shows all 41 assumptions. Hiding a column has no effect on proof colors.
 
 The map lists the source statement, Lean's elaborated type and the local
-definitions named in its input types for 2,477 declarations. The index includes
+definitions named in its input types for 2,572 declarations. The index includes
 section parameters that are absent from the individual source lines.
 [The build check](../map/tools/check.js) rejects a theorem whose input types
 reference a mapped assumption absent from its ancestry. It checks secondary
@@ -177,12 +177,36 @@ Otherwise it follows the listed theorems. It traces compiled proof bodies
 to the hypotheses of the theorems they use. For example, the proof of
 `Reconstruction.quantum_theory` has premises matching A1 through A5.
 It also uses the independent lemma `SphereRecovery.weight_reduction`.
-That lemma needs no incoming map arrow. For shared qubit registers,
+The operational application in [BitRotations](FromAxioms/BitRotations.lean)
+derives the rotation group from A1 and A4 in round coordinates. For shared qubit registers,
 `LocalExperiments.first_gates` uses `LocalExperiments.LocalUse` from
 the experimental setting. This alone qualifies when every dependency
 is checked. Conditions in individual statements still apply. When a box
 selects a main proof, inputs used only by other theorems in that box
 appear as outlines for visible columns in Status. They still count in the green check.
+
+There is a single blue style for conditional proofs. A dotted arrow
+marks a break between adjacent steps. The index checks which theorem
+the later proof actually uses and follows its proof body through helpers.
+It names any earlier steps that this theorem does not continue. An arrow
+supporting only a different theorem in the destination box is also dotted.
+The individual step remains checked. A separate proof of the result can
+still reach the setting or axioms.
+
+The earlier map at `ade334d` had 43 results with a drawn path to a
+foundation, no extra input on the graph and no matching Lean route.
+Of these, 21 now have a checked route. Seven more results gained a
+route from outside that group. This brings the green count from 41 to 69.
+For example, [OperationalOdds](FromAxioms/OperationalOdds.lean) uses the
+ball obtained from the axioms in the separating measurement itself.
+[OperationalEntropy](FromAxioms/OperationalEntropy.lean) applies the
+reconstruction to the original preparations with explicit choices of
+product labels. [ObserverParticles](FromAxioms/ObserverParticles.lean)
+relates S3 to the energy measured by each timelike observer.
+The particle classification still specifies an irreducible sector with
+nontrivial translations. Its hypotheses and the experimental protocols
+are visible in the corresponding theorem statements.
+
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.
 

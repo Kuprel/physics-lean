@@ -181,8 +181,10 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       src: ["shannon1948#Sec. 6", "bousso2002#Sec. III.A and III.D"],
       x: R`Choose equally often among \(W\) preparations that one measurement tells apart with certainty. The record has entropy \(\log W\) in units of \(k_B\). A common bound on the entropy of every such record gives a largest possible number of distinguishable messages, even if we started without a finite capacity.`,
       eq: R`S_{\rm record}=\log W\le b\ \Longrightarrow\ W\le e^b`,
-      lean: ['AreaCapacity:record_entropy', 'AreaCapacity:perfect_readout', 'AreaCapacity:perfect_readout_states', 'AreaCapacity:perfect_readout_levels', 'AreaCapacity:count_of_entropy_le', 'AreaCapacity:finite_capacity'],
-      d: ['quantum-entropy'] },
+      g: R`For a finite measurement with error probability \(\varepsilon\), Fano and Holevo give \((1-\varepsilon)\log W\leq \log N+h(\varepsilon)\) for at least two equiprobable messages in \(N\) levels. An orthogonal qubit pair carries one readable bit even when the mean state is maximally mixed.`,
+      mainProof: 'OperationalEntropy:count',
+      lean: ['Holevo:holevo', 'Holevo:chi_le_log', 'Holevo:noisy_record_count', 'QubitReadout:orthogonal_pair', 'Fano:fano', 'Fano:perfect_readout', 'Fano:chain_rule', 'OperationalEntropy:count', 'AreaCapacity:record_entropy', 'AreaCapacity:perfect_readout', 'AreaCapacity:perfect_readout_states', 'AreaCapacity:perfect_readout_levels', 'AreaCapacity:count_of_entropy_le', 'AreaCapacity:finite_capacity'],
+      d: ['quantum-entropy', 'perfect-readout-capacity'] },
 
     { id: 'given-localized-record', k: 'as', c: 14.75, r: 13, l: 'A record inside|the causal past', n: 'Stored record', t: 'A localized uniform record in the causal past of the sheet', s: 'The edge',
       x: R`Each of the \(W\) messages has probability \(1/W\). Supply integrable position weights in a region covered by the causal past of the sheet. The local entropy density on the initial slice is at least the record contribution from those weights.`,

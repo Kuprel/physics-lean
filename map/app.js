@@ -25,11 +25,14 @@
 
   /* ---------- the graph ---------- */
   const up = {}, down = {};
+  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
+    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
   /* An arrow between two results that Lean does not check (no proof path, or argued in words) is a gap,
      as on the status page. It is drawn as an other link in the gap color. */
   const KINDS = (window.MapModel && window.MapModel.LINK_KINDS) || {};
-  L.edges.forEach(e => {
+  L.edges.forEach((e, i) => {
     e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
+    e.checked = MODEL?.edges[i];
     const {kind, path} = e.evidence;
     e.style = kind === 'proof' ? 'proof' : kind !== 'premise' ? 'words' :
       path && path.length >= 2 ? 'checked-input' : 'premise';
@@ -37,8 +40,9 @@
     (up[e.to] = up[e.to] || []).push(e);
     (down[e.from] = down[e.from] || []).push(e);
   });
-  const arrowKinds = new Set(L.edges.map(e => e.gap ? 'gap' : e.evidence.kind === 'cited' ? 'cited' : e.style));
-  for (const style of ['premise', 'cited', 'gap']) {
+  const arrowKinds = new Set(L.edges.map(e => e.checked?.dotted ? 'disjoint' :
+    e.gap ? 'gap' : e.evidence.kind === 'cited' ? 'cited' : e.style));
+  for (const style of ['disjoint', 'premise', 'cited', 'gap']) {
     for (const legend of document.querySelectorAll('.arrows .' + style + ', .akey-pop .' + style))
       legend.hidden = !arrowKinds.has(style);
   }
@@ -50,8 +54,6 @@
   const byPlace = (p, q) => p.r - q.r || p.c - q.c;
   /* The model checks all branches for green. unproved: the
      assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
-  const MODEL = window.MapModel ? window.MapModel.build({ nodes: NODES, links: LINKS, layout: { compute: () => L },
-    sources: SOURCES, status: window.MAP_STATUS || {} }) : null;
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
     n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
@@ -61,10 +63,10 @@
     if (MODEL) {
       const i = MODEL.info[n.id];
       if (i.strict) n.status = 'strict';
-      n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes); n.whole = i.whole;
+      n.unproved = boxesOf(i.debts); n.unprovedSome = boxesOf(i.someRoutes);
     } else {
       n.unproved = [...n.anc].map(i => byId[i]).filter(m => !startingPoint(m) && m.k !== 'pr').sort(byPlace);
-      n.unprovedSome = []; n.whole = n.k === 'pr' && !n.unproved.length;
+      n.unprovedSome = [];
     }
   });
 
@@ -101,7 +103,7 @@
   });
 
   L.edges.forEach(e => {
-    e.path = el('path', { class: 'edge ' + e.style + (e.gap ? ' gap' : ''), d: e.d,
+    e.path = el('path', { class: 'edge ' + edgeStyle(e) + (e.gap ? ' gap' : ''), d: e.d,
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
     if (e.shortcut && !e.gap) [e.path, e.tip].forEach(x => x.classList.add('shortcut'));
@@ -147,7 +149,7 @@
     const tasks = catalogue.proofCount(n.id);
     const taskLabel = many(tasks, 'proof task', 'proof tasks');
     const g = el('g', {
-      class: 'node ' + n.k + (n.whole ? ' whole' : '') + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
+      class: 'node ' + n.k + (n.status === 'strict' ? ' strict' : '') + (n.span ? ' wide' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
       'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (tasks ? '. ' + taskLabel : '') + (research ? '. ' + research : '') + '.'
     });
@@ -458,7 +460,7 @@
         const p = declParts(d.text);
         const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
         const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
-          inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
+          inputs.map(e => link(byId[e.from], edgeStyle(e))).join('') + '</div>' : '';
         const definitions = (d.hyps || []).map(ref => {
           const input = decls[ref] || window.MAP_INPUTS[ref];
           const url = `${GITHUB}${input.file}#L${input.line}`;
@@ -500,6 +502,9 @@
     cited: 'A citation supplies this link.',
     unknown: 'This arrow has no current proof index entry.'
   };
+  function edgeStyle(e) {
+    return e.checked?.dotted ? 'disjoint' : e.style;
+  }
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
@@ -508,7 +513,11 @@
         'Checked premise. The theorem takes this input as a hypothesis.') :
       kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
     const explanation = note ? note + '<code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code>' : linkNotes[kind];
-    return '<li>' + label + explanation + '</li>';
+    const skipped = e.checked?.breaks.map(id => byId[id].t) || [];
+    const detail = (e.checked?.otherProof ? 'This link supports another theorem in the destination box. ' : '') +
+      (skipped.length ? 'The source theorem used here does not continue the proof from ' +
+        new Intl.ListFormat('en').format(skipped) + '.' : '');
+    return '<li>' + label + (detail ? '<b>Dotted.</b> ' + esc(detail) + ' ' : '') + explanation + '</li>';
   }
   let shownId = null, kept = null;
   function info(id) {
@@ -531,15 +540,19 @@
     if (n.k === 'pr' && foundations.length) h += `<h3>Setting and axioms used in Lean</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
     const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
     const mainInputs = ups.filter(e => !other.has(e.from));
-    if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], e.style)).join('')}</div>`;
-    if (other.size) h += `<h3>Used by other theorems in this box</h3><div class="chips">${ups.filter(e => other.has(e.from)).map(e => link(byId[e.from], e.style)).join('')}</div>`;
-    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], e.style)).join('')}</div>`;
+    if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], edgeStyle(e))).join('')}</div>`;
+    if (other.size) h += `<h3>Used by other theorems in this box</h3><div class="chips">${ups.filter(e => other.has(e.from)).map(e => link(byId[e.from], edgeStyle(e))).join('')}</div>`;
+    if (downs.length) h += `<h3>Leads to</h3><div class="chips">${downs.map(e => link(byId[e.to], edgeStyle(e))).join('')}</div>`;
     const related = catalogue.related.get(id);
     for (const [open, label] of [[false, 'Related results'], [true, 'Open problems']]) {
       const ids = (related || []).filter(v => (byId[v].k === 'op') === open);
       if (ids.length) h += '<h3>' + label + '</h3><div class="chips">' + ids.map(v => link(byId[v])).join('') + '</div>';
     }
-    if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
+    if (ups.length) {
+      const dotted = ups.filter(e => e.checked?.dotted).length;
+      const notice = dotted ? ' · ' + many(dotted, 'dotted arrow', 'dotted arrows') : '';
+      h += '<details class="evidence"><summary>Check the incoming arrows' + notice + '</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
+    }
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
     const shut = n.k !== 'as' && (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
     if (n.k !== 'op') h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Each includes the full type and the definitions used in its inputs.</p>` : '') +
@@ -582,7 +595,8 @@ ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature 
 <h3>The arrows</h3>
 <ul class="keylist">
 <li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
-${arrowKinds.has('premise') ? `<li>${line('1 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
+${arrowKinds.has('disjoint') ? `<li>${line('1 3')}<span><b>Break in the chain.</b> Lean checks this step, but it uses a different theorem from at least one adjoining step. Select the destination and open <b>Check the incoming arrows</b> to see which.</span></li>` : ''}
+${arrowKinds.has('premise') ? `<li>${line('4 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
 ${arrowKinds.has('cited') ? `<li>${line('4 3')}<span><b>Cited.</b> A citation supplies this link.</span></li>` : ''}
 ${arrowKinds.has('gap') ? `<li>${line('5 2.5 1.2 2.5', '--gap')}<span><b>No Lean proof yet.</b> Two checked results without a proof linking them, or a link argued in words. The status page counts these arrows as gaps.</span></li>` : ''}
 </ul>

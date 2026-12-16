@@ -70,7 +70,9 @@
       const viaHelper = status.axiomPaths?.[e.to]?.[e.from]?.[0] === main;
       const otherProof = !!main && (kind === 'proof' || kind === 'premise') &&
         ev.callers?.length > 0 && !ev.callers.includes(main) && !viaHelper;
-      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null, otherProof };
+      const breaks = ev.breaks || [];
+      return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind,
+        path: ev.path || null, otherProof, breaks, dotted: otherProof || breaks.length > 0 };
     });
     const up = {}, down = {};
     edges.forEach(e => { (up[e.to] = up[e.to] || []).push(e); (down[e.from] = down[e.from] || []).push(e); });
