@@ -253,6 +253,8 @@ ORDER = [
     ('Maxwell', '9 · Maxwell', 'FromAxioms/Maxwell.lean'),
     ('MaxwellOverlap', '9 · MaxwellOverlap', 'FromAxioms/MaxwellOverlap.lean'),
     ('MaxwellCovariance', '9 · MaxwellCovariance', 'FromAxioms/MaxwellCovariance.lean'),
+    ('LocalInertial', '9 · LocalInertial', 'FromAxioms/LocalInertial.lean'),
+    ('CurvatureCoupling', '9 · CurvatureCoupling', 'FromAxioms/CurvatureCoupling.lean'),
     ('FirstVariation', '9 · FirstVariation', 'FromAxioms/FirstVariation.lean'),
     ('FieldEuler', '9 · FieldEuler', 'FromAxioms/FieldEuler.lean'),
     ('FieldNoether', '9 · FieldNoether', 'FromAxioms/FieldNoether.lean'),

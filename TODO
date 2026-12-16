@@ -66,10 +66,6 @@ given-two-derivative-electromagnetism
   low-energy model. Bound the coefficients and remainder and state the
   energy interval where the bound applies.
 
-curved-spacetime-maxwell
-  Show how local inertial laws extend to curved spacetime. Specify the
-  assumptions that exclude additional curvature couplings.
-
 given-free-field-modes
   Construct the free Maxwell field on the two-helicity photon space. Prove
   covariance and locality of its field strength, the Maxwell equations and
