@@ -197,16 +197,16 @@ test('missing evidence, context and unmatched premises each retain a distinct co
 
 test('green follows the Lean proof even when a helper or the result has no incoming arrows', () => {
   const nodes = [
-    ['a', 'ax'], ['s', 'setting'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['settingOnly', 'pr'],
+    ['a', 'ax'], ['s', 'ax'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['secondOnly', 'pr'],
     ['good', 'pr'], ['citation', 'ci'], ['given', 'as'], ['open', 'op'], ['optional', 'pr'],
     ['withHelper', 'pr'], ['later', 'pr'], ['assumed', 'pr'], ['incomplete', 'pr'], ['unrelated', 'pr'],
     ['noArrow', 'pr'], ['missingLink', 'pr'], ['badRoot', 'pr'], ['withCitation', 'pr']
   ].map(([id, k]) => ({id, k, t: id, alternatives: id === 'optional'}));
   const links = {};
-  for (const [from, to] of [['a', 'axiomatic'], ['s', 'settingOnly'], ['s', 'good'], ['given', 'assumed'],
+  for (const [from, to] of [['a', 'axiomatic'], ['s', 'secondOnly'], ['s', 'good'], ['given', 'assumed'],
     ['axiomatic', 'good'], ['good', 'optional'], ['citation', 'optional'], ['optional', 'later'],
     ['good', 'withHelper'], ['leaf', 'withHelper'], ['good', 'assumed'], ['good', 'incomplete'], ['open', 'incomplete'],
-    ['good', 'unrelated'], ['leaf', 'missingLink'], ['settingOnly', 'withCitation'], ['citation', 'withCitation']]) {
+    ['good', 'unrelated'], ['leaf', 'missingLink'], ['secondOnly', 'withCitation'], ['citation', 'withCitation']]) {
     const kind = ['a', 's', 'given'].includes(from) ? 'premise' : 'proof';
     links[from + '>' + to] = { kind, path: [to, from] };
   }
@@ -217,12 +217,12 @@ test('green follows the Lean proof even when a helper or the result has no incom
   });
   const leanAxioms = Object.fromEntries(nodes.filter(n => n.k === 'pr').map(n => [n.id, ['a']]));
   leanAxioms.leaf = [];
-  leanAxioms.settingOnly = ['s'];
+  leanAxioms.secondOnly = ['s'];
   leanAxioms.badRoot = ['s', 'given'];
   leanAxioms.withCitation = ['s'];
   leanAxioms.unrelated = [];
   const m = build({ nodes, links, status: { leanAxioms }, layout: { compute: () => ({ edges }) } });
-  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'settingOnly', 'good', 'withHelper', 'noArrow']);
+  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'secondOnly', 'good', 'withHelper', 'noArrow']);
   assert.deepEqual(m.debts.find(d => d.id === 'given').frees, ['assumed']);
   assert.equal(m.info.optional.someRoutes[0].id, 'citation');
   assert.equal(m.info.later.strict, false);
@@ -234,14 +234,14 @@ test('axiom evidence uses hypotheses in compiled proofs and respects the selecte
     A: {kind: 'def', uses: []}, S: {kind: 'structure', uses: []},
     example: theorem(), usesA: theorem([], ['A']), helper: theorem(['usesA']),
     derived: theorem(['helper']), mentionsA: theorem(['A'], [], ['A', 'usesA']),
-    usesExample: theorem(['example']), settingOnly: theorem([], [], ['S'])
+    usesExample: theorem(['example']), secondOnly: theorem([], [], ['S'])
   };
   const trace = require('./axioms').proofInputs([
-    {id: 'a', k: 'ax', lean: ['A', 'example']}, {id: 's', k: 'setting', lean: ['S']}
+    {id: 'a', k: 'ax', lean: ['A', 'example']}, {id: 's', k: 'ax', lean: ['S']}
   ], decls);
   assert.deepEqual(trace({lean: ['derived']}), {a: ['derived', 'helper', 'usesA', 'A']});
   assert.deepEqual(trace({lean: ['mentionsA', 'usesExample', 'A']}), {});
-  assert.deepEqual(trace({lean: ['usesA', 'settingOnly'], mainProof: 'settingOnly'}), {s: ['settingOnly', 'S']});
+  assert.deepEqual(trace({lean: ['usesA', 'secondOnly'], mainProof: 'secondOnly'}), {});
 });
 
 test('all green map results have checked foundations and agree with Status', () => {
@@ -256,7 +256,7 @@ test('all green map results have checked foundations and agree with Status', () 
     const i = m.info[n.id];
     assert.equal(n.k, 'pr');
     assert.ok(i.strict && !marks.length && !some.length, n.id);
-    assert.ok(i.leanAxioms.length && i.leanAxioms.every(id => ['ax', 'setting'].includes(m.byId[id].k)), n.id);
+    assert.ok(i.leanAxioms.length && i.leanAxioms.every(id => m.byId[id].k === 'ax'), n.id);
     for (const ax of i.leanAxioms) {
       const path = i.axiomPaths[ax];
       assert.ok(path.length >= 2 && n.lean.includes(path[0]), n.id);
@@ -264,21 +264,28 @@ test('all green map results have checked foundations and agree with Status', () 
       assert.ok(m.byId[ax].lean.includes(path.at(-1)), ax);
     }
     for (const id of [n.id, ...i.ancestors]) {
-      if (['ax', 'setting'].includes(m.byId[id].k)) continue;
+      if (m.byId[id].k === 'ax') continue;
       assert.equal(m.byId[id].k, 'pr', id);
       for (const e of m.up[id] || []) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
     }
   }
   const registers = m.info['shared-qubit-registers'];
-  assert.ok(registers.strict);
-  assert.deepEqual([...registers.leanAxioms], ['experimental-setting']);
+  assert.equal(registers.strict, false);
+  assert.ok(registers.ancestors.has('given-register-calibration'));
+  assert.deepEqual(new Set(registers.leanAxioms),
+    new Set(['a6-joint-readout', 'a13-idle-extension', 'a14-pair-access']));
   const quantum = m.info['finite-quantum-reconstruction'];
-  assert.ok(quantum.strict && quantum.ancestors.has('rotation-weight-planes'));
+  assert.equal(quantum.strict, false);
+  for (const id of ['given-control-lifting', 'given-single-sector', 'given-test-limit-closure',
+    'given-weight-calibration', 'rotation-weight-planes']) assert.ok(quantum.ancestors.has(id), id);
   for (const id of ['rotation-weight-planes', 'transitive-sphere-actions', 'pole-stabilizers']) {
-    assert.equal(m.info[id].strict, true, id);
-    assert.ok(m.info[id].leanAxioms.includes('a1-finiteness'), id);
-    assert.ok(m.info[id].leanAxioms.includes('a4-continuous-reversibility'), id);
+    assert.equal(m.info[id].strict, false, id);
+    assert.ok(m.info[id].ancestors.has('given-pure-state-reachability'), id);
   }
+  const separation = m.info['state-separation'];
+  assert.ok(separation.strict);
+  assert.deepEqual(new Set(separation.leanAxioms.map(id => id.split('-')[0])),
+    new Set(['a4','a5','a7','a8','a9']));
   const ball = m.up['bit-ball-probabilities'].find(e => e.from === 'bit-state-ball');
   assert.equal(ball.path[0], 'OperationalOdds:probabilities');
   assert.equal(ball.path.at(-1), 'PartOnePremises:ball_of_axioms');
@@ -286,15 +293,19 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.ok(m.edges.some(e => e.dotted && e.breaks.length > 0));
   for (const e of m.edges) for (const id of e.breaks)
     assert.ok(m.up[e.from].some(prev => prev.from === id && prev.path), e.key);
-  assert.equal(quantum.leanAxioms.filter(id => m.byId[id].k === 'ax').length, 5);
-  for (const id of quantum.leanAxioms)
-    assert.deepEqual(quantum.axiomPaths[id], links[id + '>finite-quantum-reconstruction'].path);
+  for (const i of [11, 12, 13, 14, 15, 16, 17, 18]) {
+    const source = m.axioms.find(n => n.id.startsWith('a' + i + '-'));
+    assert.ok(quantum.leanAxioms.includes(source.id), source.id);
+    assert.equal(quantum.axiomPaths[source.id][0], m.byId['finite-quantum-reconstruction'].mainProof);
+  }
+  const inputs = new Set(nodes.filter(n => n.k === 'as').map(n => n.id));
+  assert.deepEqual(new Set(m.ledger().columns.filter(c => inputs.has(c.id)).map(c => c.id)), inputs);
   const order = 'two-derivative-gravity', spin = 'spin-two-reciprocity', equation = 'linearized-einstein-equation';
   assert.equal(m.byId[order].k, 'pr');
   assert.ok(!m.ledger().columns.some(c => c.id === order));
   for (const id of [spin, equation]) {
     assert.equal(links[order + '>' + id].kind, 'proof');
-    assert.ok(m.info[id].leanAxioms.includes('s3-stability'), id);
+    assert.ok(m.info[id].leanAxioms.includes('a22-energy-lower-bound'), id);
     assert.ok(!m.info[id].strict && m.info[id].ancestors.has('given-regular-metric-response'), id);
     assert.ok(m.info[id].ancestors.has('given-wave-spectrum'), id);
   }
@@ -305,4 +316,18 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
   assert.ok(!m.info[kms.id].ancestors.has('given-horizon-thermometry'));
   assert.ok(m.info[kms.id].ancestors.has('given-scalar-wedge-vacuum'));
+});
+
+test('each source occupies its numbered place in two aligned rows', () => {
+  const ctx = vm.createContext({window: {}});
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const nodes = ctx.window.MAP_NODES.filter(n => n.k === 'ax');
+  assert.equal(nodes.length, 26);
+  for (let i = 0; i < nodes.length; i++) {
+    assert.equal(nodes[i].r, 1 + Math.floor(i / 13));
+    assert.equal(nodes[i].c, nodes[i % 13].c);
+    assert.ok(nodes[i].id.startsWith('a' + (i+1) + '-'));
+    assert.ok(nodes[i].lean[0].endsWith('A' + (i+1)));
+  }
 });

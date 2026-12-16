@@ -92,7 +92,7 @@ def lab : Lab φ where
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : Operations W} (D : Port O)
 
-/-- S2 for ordinary binary probabilities with spacelike separated
+/-- causal locality for ordinary binary probabilities with spacelike separated
 supports. The test in the second lab is phase controlled. -/
 def no_disturbance :=
   ∀ f a g b, φ.sep f g → φ.sep a b → φ.sep f b → φ.sep a g →

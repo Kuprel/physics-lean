@@ -245,8 +245,8 @@ flips the second bit exactly when the first reads 1, which in signs sends `δ` t
 
 Source: Masanes and Mueller, New J. Phys. 13 (2011) 063001, arXiv:1004.1483, Appendix A,
 Lemma 7. They state it for every pair of distinguishable states; only the pair of poles is
-asked for here, which is weaker. They derive it from their Requirements 3 and 4 (here A3 read
-with reversible changes, and A4), their Lemma 5, and the invariance of the maximally mixed
+asked for here, which is weaker. They derive it from their Requirements 3 and 4 (here the subspace conditions read
+with reversible changes, and pure-state reachability), their Lemma 5, and the invariance of the maximally mixed
 state (their Lemma 1 and eq. (12)), used twice. It is not proved here from the axioms; it
 enters only as a hypothesis, never as an axiom. `swapAndCnot_of_gates` shows that it holds
 for two qubits. -/
@@ -896,13 +896,13 @@ private theorem mirror_shape (s : ℝ) (N : Matrix (Fin 2) (Fin 2) ℝ) :
 /-- **The shared bit is the round qubit** (the last part of Masanes and Mueller's Theorem 5,
 d = 3, with the radius).
 
-Assume nonnegative odds for product measurements (`hP`), A3 for the pair (`hA3`: the shared
+Assume nonnegative odds for product measurements (`hP`), the subspace conditions for the pair (`hSubspace`: the shared
 bit is a straight-line image of the unit ball of a bit), and that each ball can be turned
 about its pole by every rotation (`hL`). Assume that the two products "both read 0" and "both
 read 1" are states (`h00`, `h11`). Finally assume that every extreme state of the shared bit
 has length 3. This file does not prove this last assumption; `PairStates.length_of_extreme`
 does, and `PairStates.pair_is_two_qubits` uses it. It follows from three facts: the
-reversible changes keep length (`reversible_keeps_length`); by A4 they carry the product "both
+reversible changes keep length (`reversible_keeps_length`); by pure-state reachability they carry the product "both
 read 0", which has length 3, to every extreme state of `𝒮`; and every extreme state of the
 shared bit is an extreme state of `𝒮`, because the shared bit is a face of `𝒮` (the states
 on which the measurement "01 or 10" never fires). Then the shared bit is exactly
@@ -910,12 +910,12 @@ the shared bit of two qubits, `qubitShared`, or its mirror image under the refle
 `diag(1, -1)` of the plane across the pole of the second ball, which is a relabeling of that
 ball's chart.
 
-The proof differs from the paper. Write the chart of A3 as `u ↦ c + L u`. Length 3 at `u` and
+The proof differs from the paper. Write the chart of the subspace conditions as `u ↦ c + L u`. Length 3 at `u` and
 at `-u` makes `c` orthogonal to every `L u`. The products "both 0" and "both 1" lie in the
 shared bit, which puts `c` at the middle point `shape 0 0` and so `|L u|² = 2 |u|²`. The tables
 of the shared bit form a plane kept by rotations on both sides, and `invariant_plane_cases`
 names the two possible planes. -/
-theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hA3 : SharedIsBit 𝒮)
+theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hSubspace : SharedIsBit 𝒮)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
     (h00 : ((pole 2, pole 2, Matrix.vecMulVec (pole 2) (pole 2)) : Pair 2) ∈ 𝒮)
@@ -924,12 +924,12 @@ theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hA3 : SharedIs
       ω.1 ⬝ᵥ ω.1 + ω.2.1 ⬝ᵥ ω.2.1 + ∑ i, ∑ j, ω.2.2 i j * ω.2.2 i j = 3) :
     sharedBit 𝒮 = qubitShared ∨
       sharedBit 𝒮 = localPair 1 (aboutPole !![1, 0; 0, -1]) '' qubitShared := by
-  have hdim := sharedBit_dimension hA3
+  have hdim := sharedBit_dimension hSubspace
   have hb := tables_bounds hP hdim
   have hinv : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∀ M ∈ tables 𝒮, R * M * Sᵀ ∈ tables 𝒮 :=
     fun R hR S hS M hM => tables_mul_mem hP hL hR hS hM
-  obtain ⟨f, hf, hfK⟩ := hA3
+  obtain ⟨f, hf, hfK⟩ := hSubspace
   have hfu : ∀ u, f u = f.linear u + f 0 := by
     intro u
     have h := f.linearMap_vsub u 0
@@ -1093,7 +1093,7 @@ theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hA3 : SharedIs
         nlinarith
 
 /-- **The hypotheses of `shared_is_qubit` hold for two qubits.** The states of two qubits,
-`qubitPairs`, give nonnegative odds to product measurements, meet A3 for the pair, can be
+`qubitPairs`, give nonnegative odds to product measurements, meet the subspace conditions for the pair, can be
 turned about the poles, contain the products "both 0" and "both 1", and every extreme state of
 their shared bit has length 3. -/
 theorem qubitPairs_meets_shared_hypotheses :

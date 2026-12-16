@@ -180,7 +180,7 @@ def rotate : G →* (E →L[ℝ] E) where
 theorem rotate_apply (A : G) (x : E) : labels (rotate A x) = A.val *ᵥ labels x :=
   labels.apply_symm_apply _
 
-theorem rotate_paths : A4Paths rotate S := by
+theorem rotate_paths : PurePaths rotate S := by
   intro a ha b hb
   rw [StrictConvexSpace.extremePoints_closedBall_eq_sphere, mem_sphere_zero_iff_norm] at ha hb
   obtain ⟨A, hA, hj, he⟩ := rotations_bitGroup.transitive (labels a) (labels b)

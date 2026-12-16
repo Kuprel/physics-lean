@@ -9,7 +9,7 @@ Schrödinger equation. The file `Qubit.lean` proves that step under the assumpti
 family of changes `U t` has a rate of change at time zero. This file replaces that assumption
 by a weaker one: `U t` varies continuously with `t`. Continuity then gives the rate of change.
 
-Continuity in time is a regularity assumption of its own. It is not rule A4 of the page. A4
+Continuity in time is a regularity assumption of its own. It is not rule pure-state reachability of the page. pure-state reachability
 says that any pure state can be carried to any other along a continuous path of reversible
 changes; it says nothing about how the change brought by a wait of `t` depends on `t`. A family
 that composes like time can fail to be continuous: if `f` is an additive function of `ℝ` that is
@@ -18,11 +18,11 @@ and have no rate of change. So this
 file takes continuity as a hypothesis, and `continuous_of_continuousAt_zero` shows that
 continuity at time zero is enough: a very short wait changes almost nothing.
 
-## Setting
+## PreparationRules
 
 * `A` is a complete normed algebra, for example the complex `n × n` matrices.
 * `U t` is the change that time `t` brings. It composes like time: `U (s + t) = U s * U t`.
-* `U` is continuous in `t`. This is assumed, not derived from A1 to A5.
+* `U` is continuous in `t`. This is assumed, not derived from finite state geometry to exact bit tests.
 
 ## Main results
 
@@ -140,7 +140,7 @@ one for each time, that composes like time (`U (s + t) = U s * U t`), keeps prob
 where `ħ = 1`.
 
 Compare `Qubit.schrodinger_forced`, which assumes a rate of change at time zero. Here only
-continuity in time is assumed. That is a regularity hypothesis of its own: rule A4 of the page
+continuity in time is assumed. That is a regularity hypothesis of its own: rule pure-state reachability of the page
 gives a continuous path between any two pure states, which is a different statement.
 
 The setting is any complete complex normed star algebra with continuous star, for example
@@ -214,7 +214,7 @@ open scoped Matrix Matrix.Norms.L2Operator
 /-- **The Schrödinger equation for `N` levels, from continuity.** Let `U t` be an `N × N`
 complex matrix for each time `t`. Suppose the family composes like time, every `U t` is
 unitary, and every entry of `U t` is a continuous function of `t` (an assumption of its own,
-not rule A4). Then there is a Hermitian
+not rule pure-state reachability). Then there is a Hermitian
 matrix `H`, the Hamiltonian, such that every entry of `U` has a derivative at every time and
 `dU/dt = -(i H) U`.
 

@@ -140,7 +140,7 @@ open HigherSpin
 
 Kept for compatibility. This demand asks for the same answer at every list of momenta at
 once, with no conservation and no mass shell. For spin `j ≠ 0` only zero couplings meet it
-(`same_in_every_frame_forces_zero`). The demand of S1 for one collision is
+(`same_in_every_frame_forces_zero`). The demand of frame symmetry for one collision is
 `SameInEveryFrameAt`. -/
 def SameInEveryFrame (j : ℕ) (w : ι → ℂ) : Prop :=
   ∀ (a b : ℝ) (p : ι → Fin 4 → ℂ),
@@ -188,7 +188,7 @@ theorem same_in_every_frame_forces_zero [DecidableEq ι] (j : ℕ) (hj : j ≠ 0
 
 /-! ### The frame demand for one collision
 
-S1 asks that observers in different frames who look at the same collision predict the same
+frame symmetry asks that observers in different frames who look at the same collision predict the same
 chances. `SameInEveryFrameAt` says this for one fixed collision with momenta `p`. The frames
 act on the momenta of that collision, so a collision that conserves momentum is seen by every
 observer as one that conserves momentum (`shifted_collision_conserves_momentum`), and each

@@ -22,24 +22,29 @@ noncomputable section
 structure Experiments (F : ℕ → System) (V G H : Type*) [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [Group H] where
-  T : A2 F
+  T : Tomography F
   L : Labs T
   S : Set V
   ρ : G →* (V →L[ℝ] V)
   C : WeightedChart (F 2) S
   finite : FiniteShape S
-  mix : Convex ℝ S
   cont : ∀ v, Continuous fun g => ρ g v
   stable : ∀ g, ρ g '' S ⊆ S
-  paths : A4Paths ρ S
-  tests : A5 L C
+  sector : V → V
+  reach : SourceNode.A11 ρ S sector
+  single : OneSector S sector
+  lift : LiftPaths ρ
+  D : Dynamics L
+  approx : SourceNode.A12 (observed D 2)
+  closed : TestLimits (observed D 2)
+  cal : Calibrated T L C
   one : Single L C
   faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m+1))
   same : PairFaceIsBit C (pair L)
   action : PairAction C (pair L) H
   locality : LocalChanges C (pair L) finite.2 action ρ
-  D : Dynamics L
-  rules : Rules (counted L C finite mix cont stable paths tests one faces same action locality)
+  rules : Rules (counted L C finite (Reconstruction.chart_mix C) cont stable
+    (paths_of_sector sector reach single lift) (exact_of_limits T L C D approx closed cal) one faces same action locality)
     (observed D)
 
 variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V]
@@ -51,9 +56,10 @@ local notation "O" => observed E.D N
 
 include hn in
 theorem coordinates : Reconstructed (observed E.D) N :=
-  (Reconstruction.quantum_theory E.T E.L E.C E.finite E.mix E.cont E.stable
-    E.paths E.tests E.one E.faces E.same E.action E.locality E.D E.rules.subspace
-    E.rules.extend E.rules.paths E.rules.wire).2 N hn
+  (Reconstruction.quantum_theory E.T E.L E.C E.finite E.cont E.stable
+    E.sector E.reach E.single E.lift E.D E.approx E.closed E.cal
+    E.one E.faces E.same E.action E.locality E.rules.subspace
+    E.rules.extend E.rules.paths E.rules.wire E.rules.idle).2 N hn
 
 variable {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
     [DecidableEq A] [DecidableEq B] [DecidableEq C]

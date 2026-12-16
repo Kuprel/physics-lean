@@ -51,7 +51,7 @@ variable {S : Set (Pair 2)} {G : Set (Pair 2 →ₗ[ℝ] Pair 2)}
 def never00 (S : Set (Pair 2)) := {w ∈ S | weight w p p = 0}
 def twoFace (S : Set (Pair 2)) (a : V) := {w ∈ never00 S | weight w a (-p) = 0}
 
-/-- The extension part of A3 only for the two faces used below.
+/-- The extension part of the subspace conditions only for the two faces used below.
 The change must agree on the entire smaller face, including its mixtures. -/
 def Extends (S : Set (Pair 2)) (G : Set (Pair 2 →ₗ[ℝ] Pair 2)) : Prop :=
   ∀ a, (a = p ∨ a = -p) → ∀ h ∈ G, h '' twoFace S a = twoFace S a →

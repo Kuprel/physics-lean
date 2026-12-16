@@ -71,12 +71,44 @@ def index(rows, modules):
             else:
                 pending.extend(deps.get(dep, ()))
         out[key]['uses'] = sorted(uses)
-    # Hypotheses and statement, for translations from the setting, axioms and assumptions.
+    # Hypotheses and statement, for translations from axioms and assumptions.
     rows_by_id = {r['id']: r for r in rows}
     for raw, key in names.items():
         row = rows_by_id[raw]
         out[key]['hyps'] = sorted({names[h] for h in row.get('hyps', ()) if h in names})
         out[key]['stmt'] = sorted({names[h] for h in row.get('stmt', ()) if h in names})
+    # Some hypotheses quantify over a shared embedding or a shared set
+    # of devices. Only unpack these reviewed bundles. A predicate in an
+    # arbitrary definition or a theorem conclusion need not be an input.
+    # Keep the intermediate definitions in the evidence shown on hover.
+    bundles = {
+        "TestExtension:Subspaces": range(15, 19),
+        "MeasurementMixtures:Before": [3],
+        "MeasurementMixtures:Faces": [15, 16],
+        "MeasurementMixtures:Wiring": [3, 6, 14],
+    }
+    constructors = {
+        "MeasurementMixtures:Faces": "MeasurementMixtures:Omission",
+        "MeasurementMixtures:Wiring": "MeasurementMixtures:Equipment",
+    }
+    ids = {key: raw for raw, key in names.items()}
+    for bundle, numbers in bundles.items():
+        if bundle not in out:
+            continue
+        route = [bundle]
+        fields = out[bundle]['uses']
+        if bundle in constructors:
+            record = constructors[bundle]
+            if record not in fields:
+                raise ValueError(f'{bundle} no longer supplies {record}')
+            fields = [names.get(h) for h in rows_by_id[ids[record] + '.mk']['hyps']]
+            route.append(record)
+        for number in numbers:
+            key = f'SourceNode:A{number}'
+            if key not in fields:
+                raise ValueError(f'{key} missing in {bundle}')
+            out[bundle].setdefault('components', {})[key] = route + [key]
+
     found = {k.split(':')[0] for k in out}
     if found != set(modules):
         raise ValueError(f'missing modules: {set(modules) - found}')

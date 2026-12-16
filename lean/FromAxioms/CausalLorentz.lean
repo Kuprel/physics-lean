@@ -6,9 +6,9 @@ import FromAxioms.CausalAffine
 This module finishes the proof of Zeeman's theorem (E. C. Zeeman, Causality implies the Lorentz
 group, J. Math. Phys. 5, 490 (1964), doi:10.1063/1.1704140). Zeeman proved it for 3+1
 dimensions; here it is proved whenever space has finite dimension at least 2: a bijection of
-spacetime that keeps the order of S2 both ways is a translation times a dilation times a
+spacetime that keeps the order of causal locality both ways is a translation times a dilation times a
 Lorentz map that keeps the direction of time. One more input, clock-rate reciprocity (motivated
-by S1 but not implied by its group reading), removes the dilation.
+by frame symmetry but not implied by its group reading), removes the dilation.
 
 * `conformal_of_null`: a linear map that sends light-like vectors to light-like vectors
   multiplies the Minkowski product by a constant. Zeeman states this step in one sentence;
@@ -103,7 +103,7 @@ variable {f : E × ℝ ≃ E × ℝ}
 
 /-- **Zeeman's theorem.** Zeeman (1964) proved this for 3+1 dimensions; here it is proved
 whenever space has finite dimension at least 2. A bijection of spacetime that keeps the order
-of S2 both ways is `p ↦ f 0 + √lam • Λ p` with `lam > 0` and `Λ` a linear map that keeps the
+of causal locality both ways is `p ↦ f 0 + √lam • Λ p` with `lam > 0` and `Λ` a linear map that keeps the
 Minkowski product and the direction of time: a translation times a dilation times an
 orthochronous Lorentz map. Linearity comes from `affine_of_causal`; the linear part keeps
 light-like vectors (`lightBefore_map`), so it is conformal (`conformal_of_null`), and since it
@@ -172,7 +172,7 @@ theorem future_iff_mink_neg {v w : E × ℝ} (hv : mink v v < 0) (hw : mink w w 
 
 /-- **Clock-rate reciprocity fixes the unit: every change of frame is a Poincaré map.** When
 space has at least two (finitely many) dimensions, a bijection of spacetime that keeps the
-order of S2 both ways and satisfies clock-rate reciprocity is `p ↦ f 0 + Λ p` with `Λ` a
+order of causal locality both ways and satisfies clock-rate reciprocity is `p ↦ f 0 + Λ p` with `Λ` a
 linear map that keeps the Minkowski product and the direction of time. By `zeeman`,
 `f p = f 0 + √lam • Λ p`; then the new frame finds the old clock ticking at `√lam γ` and the
 old frame finds the new clock ticking at `γ / √lam`, with `γ = (Λ (0, 1)).2 > 0`, so
@@ -212,7 +212,7 @@ end Zeeman
 /-! ## Witnesses -/
 
 /-- **Witness: Poincaré maps satisfy both hypotheses.** Every bijection `p ↦ Λ p + a` whose
-linear part `Λ` keeps the Minkowski product and the direction of time keeps the order of S2
+linear part `Λ` keeps the Minkowski product and the direction of time keeps the order of causal locality
 both ways and satisfies clock-rate reciprocity. When space is finite-dimensional, where every
 such `Λ` is invertible, `poincare_of_causal` therefore describes exactly the changes of frame
 that meet its hypotheses. -/
@@ -283,7 +283,7 @@ theorem mink_boost {e : E} (he : ‖e‖ = 1) (v w : E × ℝ) :
   ring
 
 /-- **Witness: a boost.** For a unit vector `e`, the boost at speed 3/5 along `e` keeps the
-order of S2 both ways and satisfies clock-rate reciprocity, and it sends the clock at rest at
+order of causal locality both ways and satisfies clock-rate reciprocity, and it sends the clock at rest at
 the origin, one tick later, to `((3/4) e, 5/4)`: the new frame sees it move at speed 3/5 and
 tick slower by the factor 5/4. -/
 theorem boost_witness {e : E} (he : ‖e‖ = 1) :
@@ -318,7 +318,7 @@ theorem minkowski_lorentz_witness :
   simp
 
 /-- **Witness: reflections and rotations of space.** For any linear isometry `R` of space, the
-map `(x, t) ↦ (R x, t)` keeps the order of S2 both ways and satisfies clock-rate reciprocity.
+map `(x, t) ↦ (R x, t)` keeps the order of causal locality both ways and satisfies clock-rate reciprocity.
 With `R` a reflection this shows that the hypotheses do not fix the orientation of space. -/
 theorem reflection_witness (R : E ≃ₗᵢ[ℝ] E) :
     ∃ f : E × ℝ ≃ E × ℝ, CausalAuto f ∧ ClockReciprocity f ∧ ∀ p, f p = (R p.1, p.2) := by
@@ -330,7 +330,7 @@ theorem reflection_witness (R : E ≃ₗᵢ[ℝ] E) :
   exact ⟨f, h1, h2, fun p => rfl⟩
 
 /-- **Witness in 3+1: a reflection.** In three-dimensional Euclidean space the point reflection
-`(x, t) ↦ (-x, t)`, which reverses the orientation of space, keeps the order of S2 both ways
+`(x, t) ↦ (-x, t)`, which reverses the orientation of space, keeps the order of causal locality both ways
 and satisfies clock-rate reciprocity. -/
 theorem minkowski_reflection_witness :
     ∃ f : EuclideanSpace ℝ (Fin 3) × ℝ ≃ EuclideanSpace ℝ (Fin 3) × ℝ,
@@ -342,7 +342,7 @@ theorem minkowski_reflection_witness :
 /-! ## Counterexamples -/
 
 /-- **Counterexample: the unit condition is needed.** Doubling every coordinate keeps the
-order of S2 both ways, but the new frame finds a resting clock ticking at rate 2 while the old
+order of causal locality both ways, but the new frame finds a resting clock ticking at rate 2 while the old
 frame finds the new resting clock ticking at rate 1/2. It is not a Poincaré map: no linear
 map that keeps the Minkowski product gives it, since it doubles the time vector. This holds
 for every space, including those of dimension at least 2, so clock-rate reciprocity cannot be

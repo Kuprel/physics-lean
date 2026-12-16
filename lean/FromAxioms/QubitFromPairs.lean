@@ -7,7 +7,7 @@ import FromAxioms.Turns
 `BitChart.bit_is_the_bloch_ball` describes a bit in the coordinates of the Bloch ball, but it
 assumes that the space `V` where the bit lives has dimension 3. `Turns.bit_has_three_dimensions`
 proves a count of three for a bit drawn as a ball in the coordinates `Coord n`, which are
-`n + 1` numbers, from A4 for the bit, locality, A5 for product measurements, A3 for the pair,
+`n + 1` numbers, from pure-state reachability for the bit, locality, exact bit tests for product measurements, the subspace conditions for the pair,
 the count `K` of numbers that fix a state, and the pole theorem proved in
 `SphereRecovery.turns_from_transitivity`. This file joins the two.
 
@@ -48,10 +48,10 @@ dimension 3.
 Here that assumption is replaced by the following.
 
 * For some `n`, a pair state set `𝒮` and a group `𝒢` of `(n + 1) × (n + 1)` matrices, all the
-  hypotheses of `Turns.bit_has_three_dimensions` hold: the pole theorem `hTT`; A4 for
+  hypotheses of `Turns.bit_has_three_dimensions` hold: the pole theorem `hTT`; pure-state reachability for
   the bit drawn as the unit ball in `n + 1` coordinates (`hG`); locality for changes that keep
-  the pole (`hloc`); A5 for product measurements on the pair (`hprod`); A3 for the pair
-  (`hA3`); and a count `K` that multiplies over pairs, grows, and gives `n + 2` numbers for a
+  the pole (`hloc`); exact bit tests for product measurements on the pair (`hprod`); the subspace conditions for the pair
+  (`hSubspace`); and a count `K` that multiplies over pairs, grows, and gives `n + 2` numbers for a
   bit.
 * `hn`: the space `V` has dimension `n + 1`, the same as that ball.
 
@@ -79,7 +79,7 @@ theorem bit_is_the_bloch_ball_of_pairs {G V : Type*}
       ∀ ω ∈ 𝒮, Turns.localPair A B ω ∈ 𝒮)
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : TwoBits.Rule n, TwoBits.IsMeasurement e →
       TwoBits.IsMeasurement f → 0 ≤ TwoBits.odds ω e f)
-    (hA3 : TwoBits.SharedIsBit 𝒮) (K : ℕ → ℕ)
+    (hSubspace : TwoBits.SharedIsBit 𝒮) (K : ℕ → ℕ)
     (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) (hK : K 2 = n + 1 + 1)
     (hn : Module.finrank ℝ V = n + 1) :
@@ -101,7 +101,7 @@ theorem bit_is_the_bloch_ball_of_pairs {G V : Type*}
           (Qubit.ρ (T p 0) (T p 1) (T p 2) * Qubit.ρ (T t 0) (T t 1) (T t 2)).trace =
             (f t : ℂ) := by
   have h3 : n + 1 = 3 :=
-    Turns.bit_has_three_dimensions hTT 𝒮 𝒢 hG hloc hprod hA3 K hmul hmono hK
+    Turns.bit_has_three_dimensions hTT 𝒮 𝒢 hG hloc hprod hSubspace K hmul hmono hK
   exact BitChart.bit_is_the_bloch_ball ρ hcont S hcomp hconv hint hS htrans hA (hn.trans h3)
 
 /-! ## The hypotheses can hold together -/

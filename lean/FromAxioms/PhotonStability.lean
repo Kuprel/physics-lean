@@ -1,7 +1,7 @@
 import FromAxioms.PhotonEnergy
 
 /-!
-# What S3 determines in the two-vector model
+# What the energy bound determines in the two-vector model
 
 The same longitudinal quadratic form occurs with opposite signs for
 temporal velocities and for spatial gradients. A common lower bound
@@ -62,7 +62,7 @@ theorem restrictions (floor : EnergyFloor (Set.range (energy M g b d u v)) L) :
     linarith
 
 
-/-- The bound is sharp. Equality in the mixing bound is allowed by S3. -/
+/-- The bound is sharp. Equality in the mixing bound is allowed by the energy bound. -/
 theorem suffices_for_floor (M : ℝ) (hu : 0 ≤ u) (hg : g^2 ≤ 1) :
     EnergyFloor (Set.range (energy M g (-1) (-g) u 0)) 0 := by
   rintro _ ⟨trial, rfl⟩
@@ -86,7 +86,7 @@ theorem iff_floor :
     exact ⟨0, suffices_for_floor M hu hg⟩
 
 /-- Having a floor alone cannot force a zero mass term. This is a
-statement about these trials, not about the full set of nine axioms. -/
+statement about these trials, not about the full set of 26 sources. -/
 theorem mass_not_fixed (M g : ℝ) (hg : g^2 ≤ 1) :
     (∀ u : ℝ, EnergyFloor (Set.range (energy M g (-1) (-g) u 0)) 0 ↔ 0 ≤ u) := by
   intro u

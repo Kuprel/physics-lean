@@ -28,7 +28,7 @@ structure Subsystem (O : Operations V) (R : Operations W)
 
 variable {F : ℕ → StateCount.System} (O : Family F)
 
-def A3 : Prop :=
+def FullSubspaces : Prop :=
   ∀ k : ℕ, 1 ≤ k →
     ∀ (x : Fin (k+1) → (F (k+1)).Space) (p : Fin (k+1) → Module.Dual ℝ (F (k+1)).Space),
     (∀ i, x i ∈ (O (k+1)).states) → (∀ i, p i ∈ (O (k+1)).effects) →
@@ -57,7 +57,7 @@ theorem lost (d : ι ≃ Fin (k+1)) (X : Matrix ι ι ℂ) :
   change (X * (1 - padN e 1)).trace = _
   rw [mul_sub,mul_one,trace_sub,he,hb,ht,Fin.sum_univ_succ,add_sub_cancel_right]
 
-theorem step (h : A3 O) (hk : 1 ≤ k) (d : ι ≃ Fin (k+1))
+theorem step (h : FullSubspaces O) (hk : 1 ≤ k) (d : ι ≃ Fin (k+1))
     {C : (F (k+1)).Space →ₗ[ℝ] Matrix ι ι ℂ} (hc : Identifies (O (k+1)) C) :
     Reconstructed O k := by
   have hb (i : Fin (k+1)) : basisP (d.symm i) ∈ densities ι := ketbra_mem (by simp)
@@ -88,7 +88,7 @@ theorem step (h : A3 O) (hk : 1 ≤ k) (d : ι ≃ Fin (k+1))
     (i := d.symm 0))).2
   exact ⟨fun h' => Complex.ext h' h0.symm,fun h' => congrArg Complex.re h'⟩
 
-theorem descend (h : A3 O) {N m : ℕ} (hn : 1 ≤ N) (hm : N ≤ m)
+theorem descend (h : FullSubspaces O) {N m : ℕ} (hn : 1 ≤ N) (hm : N ≤ m)
     (hr : Reconstructed O m) : Reconstructed O N := by
   induction m, hm using Nat.le_induction with
   | base => exact hr
@@ -96,7 +96,7 @@ theorem descend (h : A3 O) {N m : ℕ} (hn : 1 ≤ N) (hm : N ≤ m)
     obtain ⟨C,hC⟩ := hr
     exact ih (step O h (hn.trans hm) (Equiv.refl _) hC)
 
-theorem from_larger (h : A3 O) {N m : ℕ} (hn : 1 ≤ N) (hm : N < m)
+theorem from_larger (h : FullSubspaces O) {N m : ℕ} (hn : 1 ≤ N) (hm : N < m)
     (d : ι ≃ Fin m) {C : (F m).Space →ₗ[ℝ] Matrix ι ι ℂ} (hc : Identifies (O m) C) :
     Reconstructed O N := by
   cases m with

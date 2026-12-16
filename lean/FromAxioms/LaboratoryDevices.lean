@@ -46,7 +46,7 @@ theorem noisy (v : ℝ) (hv : 0 ≤ v) (hv' : v ≤ 1) :
 variable {N : ℕ}
 local notation "Mat" => Matrix (Fin N) (Fin N) ℂ
 
-/-- The group law is deduced from composition and S1. Only the laboratory
+/-- The group law is deduced from composition and frame symmetry. Only the laboratory
 readings have to vary continuously. -/
 theorem lift (hn : 1 ≤ N) (g : ℝ → ℝ → Module.End ℝ (F N).Space)
     (legal : ∀ t, g 0 t ∈ (O N).changes)

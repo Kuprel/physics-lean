@@ -7,7 +7,7 @@ import FromAxioms.PartOnePremises
 # Observer energy readings and particle labels
 
 Measure energy relative to zero, for every future timelike observer.
-S3 is imposed on normalized expectation values. Irreducibility and
+the energy bound is imposed on normalized expectation values. Irreducibility and
 nontrivial translations specify the sector to be classified.
 -/
 namespace FromAxioms.ObserverParticles

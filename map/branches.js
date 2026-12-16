@@ -9,6 +9,21 @@ window.MAP_BRANCHES = [
       "qubit-model-witness": "The qubit model"
     },
     more: [
+      "given-finite-state-geometry",
+      "given-weighted-laboratories",
+      "given-single-sector",
+      "given-control-lifting",
+      "given-pure-state-reachability",
+      "given-test-limit-closure",
+      "given-weight-calibration",
+      "given-exact-bit-tests",
+      "given-single-level-face",
+      "given-proper-level-faces",
+      "given-pair-face-calibration",
+      "preparation-and-test",
+      "state-separation",
+      "reachable-pure-bits",
+      "exact-laboratory-tests",
       "compact-reversible-symmetries", "conditional-states", "product-state-preparation", "complex-state-count", "bit-dimension-count",
       "classical-bit-flip", "pure-boundary-states", "rotational-symmetries", "rotation-weight-planes", "transitive-sphere-actions",
       "pole-stabilizers", "pure-state-sphere", "continuous-pole-flip", "interacting-bit-dimension-bound", "bit-ball-probabilities",
@@ -23,6 +38,14 @@ window.MAP_BRANCHES = [
       "stone-generator": "Stone’s theorem"
     },
     more: [
+      "given-local-pair-actions",
+      "given-pair-control-extension",
+      "given-pair-paths",
+      "given-register-calibration",
+      "given-laboratory-dynamics",
+      "given-stationary-time-law",
+      "measurement-mixtures",
+      "test-extension",
       "pair-trace-rule", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
       "quantum-model-axioms", "continuous-unitary-lift", "universal-two-qubit-interactions", "uncertainty-relation", "position-momentum-uncertainty"
     ] },
@@ -47,6 +70,12 @@ window.MAP_BRANCHES = [
       "spin-quantization": "Spin comes in half steps"
     },
     more: [
+      "given-inertial-frame-action",
+      "given-signal-access",
+      "given-spacelike-commutation",
+      "given-observer-energy-positivity",
+      "forward-influence-cone",
+      "generator-energy-floor",
       "signal-relay", "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
       "polarization-shift", "projective-poincare-lift", "joint-momentum-measure", "positive-energy-spectrum"
     ] },
@@ -110,6 +139,10 @@ window.MAP_BRANCHES = [
       "lorentz-force": "Lorentz force"
     },
     more: [
+      "given-static-response",
+      "given-collision-tests",
+      "static-signal-tail",
+      "nonzero-matter-coupling",
       "given-stable-quadratic-energy", "given-collider-response-scale", "given-regular-metric-response", "given-wave-spectrum", "given-connected-collisions",
       "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",

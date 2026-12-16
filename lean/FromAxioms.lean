@@ -1,4 +1,11 @@
-import FromAxioms.Setting
+import FromAxioms.PhysicalSources
+import FromAxioms.PhysicalConsequences
+import FromAxioms.StateFromTests
+import FromAxioms.SourceNode
+import FromAxioms.MeasurementMixtures
+import FromAxioms.TestExtension
+import FromAxioms.SourceReconstruction
+import FromAxioms.PreparationRules
 import FromAxioms.Symmetries
 import FromAxioms.Reversible
 import FromAxioms.Averaging
@@ -708,12 +715,12 @@ import FromAxioms.FrameDetector
 /-!
 # From axioms
 
-Machine-checked companions to the page "Quantum theory from five axioms".
+The 26 source predicates and their conditional consequences. See ../axioms.txt.
 Each file follows one step of the page.
 
 | Step | File | What it checks |
 |------|------|----------------|
-| The stage | `Setting`, `Symmetries` | mixtures, and a compact group of reversible maps |
+| The stage | `PreparationRules`, `Symmetries` | mixtures, and a compact group of reversible maps |
 | 1 | `Reversible` | a classical bit cannot flip smoothly, a ball can |
 | 2 | `Averaging`, `Ball`, `BallFromSymmetry`, `BitAxioms` | the bit is a ball |
 | 2, 3 | `AffineBit` | a fixed point for affine symmetries, ball coordinates and a pole flip |
@@ -728,8 +735,8 @@ Each file follows one step of the page.
 | 3 | `JointProducts` | exact products from separate choices and conditioning in both labs |
 | 3 | `Laboratory` | building the counted model from actual local tests and separate controls |
 | 3 | `Apart` | product preparations from separate controls and valid conditioning |
-| 3 | `TwoBits` | product measurements and A3 for the pair give the inputs of `ThreeDimensions` |
-| 3 | `Turns` | three dimensions from A4, locality and the pole turns |
+| 3 | `TwoBits` | product measurements and the subspace conditions for the pair give the inputs of `ThreeDimensions` |
+| 3 | `Turns` | three dimensions from pure-state reachability, locality and the pole turns |
 | 3 | `SphereThree` | transitive rotations in three dimensions give all of SO(3) |
 | 3 | `G2Form` | special unitary pole turns from the exceptional three-form |
 | 3 | `SphereGroups` | one axial symmetry forces the full rotation group in odd dimension |
@@ -755,9 +762,9 @@ Each file follows one step of the page.
 | 3, 4 | `QuantumReadings` | Pauli readings of weighted tables give the trace rule |
 | 3, 4 | `QuantumSystems` | a single quantum model for the count, bit, agreement face and pair action |
 | 3, 4 | `QubitFromPairs` | the chart onto the Bloch ball, with the dimension from Step 3 |
-| 1 to 4 | `PartOnePremises` | the axioms in their Lean form, fed to the theorems of Part one |
+| 1 to 4 | `PartOnePremises` | geometry, tests, control paths and stationarity in the finite model |
 | 4 | `Qubit`, `Continuity`, `Capacity` | the ball is a qubit, and the Schrödinger equation |
-| 4 | `Evolution` | composition and S1 make evolution a group, up to a phase that can be removed |
+| 4 | `Evolution` | composition and frame symmetry make evolution a group, up to a phase that can be removed |
 | 4 | `Stone` | the unique self-adjoint generator and Schrödinger equation on its full differentiability domain |
 | 4 | `StoneCayley`, `StoneMultiplier`, `StoneSpectral`, `StoneConverse` | spectral construction and uniqueness of the unitary flow of every self-adjoint Hamiltonian |
 | 4 | `TimeReadout`, `ContinuousLift` | continuous unitary lifts and a Hamiltonian from observed probabilities |
@@ -781,7 +788,7 @@ Each file follows one step of the page.
 | 5 | `ManyTables`, `TableLocality` | iterated tomography and locality |
 | 4, 5 | `ModelOperations`, `LevelIdentification`, `RegisterModel` | common coordinates |
 | 4, 5 | `QuantumTheory`, `QuantumConsequences` | reconstruction for every positive finite capacity |
-| 4, 5 | `QuantumLinks` | controlled gates from A4 and classification of reversible state maps |
+| 4, 5 | `QuantumLinks` | controlled gates from pure-state reachability and classification of reversible state maps |
 | 4, 5 | `RegisterLocality` | independence of extension, restriction and the role of pair locality |
 | 4, 5 | `ReversibleChoice` | a counterexample with all pure paths and subspaces but an extra transpose |
 | 4, 5 | `StarGates` | gates on pairs sharing one site generate all pair gates |
@@ -791,9 +798,16 @@ Each file follows one step of the page.
 | 4, 5 | `Readout` | random post-processing from deterministic events and coins |
 | 4, 5 | `OmitOutcome` | one-outcome subspaces give the descent to every finite level count |
 | 4, 5 | `OperationalRegisters` | reconstruction of states, gates and tests from experiments on one shared site |
-| 4, 5 | `Reconstruction` | quantum theory from A1 to A5 and the operational setting |
+| 6–11 | `PhysicalSources` | A19–A26 for local frames, propagation, spectra and neutral bodies |
+| Across steps | `PhysicalConsequences` | speed cone, energy bounds, static tail and conditional coupling |
+| 1–5 | `StateFromTests` | State representation with a reference bit |
+| 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
+| 1–5 | `MeasurementMixtures` | Exact mixtures from deterministic tests and larger registers |
+| 1–5 | `TestExtension` | Extend tests on the same omitted-outcome face |
+| 1–5 | `SourceReconstruction` | Finite reconstruction using the operational sources and named calibration conditions |
+| 4, 5 | `Reconstruction` | quantum theory from the operational sources and explicit model hypotheses |
 | 4, 5 | `DeviceExample` | independent operations on the original tables of the complex matrix family |
-| 4, 5 | `PerfectReadout` | A3 for every complete measurement of the matrix family |
+| 4, 5 | `PerfectReadout` | the subspace conditions for every complete measurement of the matrix family |
 | 4, 5 | `MatrixLabs` | the original cones, tests, separate controls and joint probabilities |
 | 4, 5 | `MatrixBasis` | register devices under arbitrary changes of basis and simultaneous transposition |
 | 4, 5 | `ChartDevices`, `MatrixReconstruction` | the full reconstruction applied to one matrix family in every permitted calibration |
@@ -809,10 +823,10 @@ Each file follows one step of the page.
 | 6 | `Relativity` | one free constant, and a top speed |
 | 6 | `FrameLines` | a continuous frame change treating all events alike is a straight-line map |
 | 6 | `SignalFrames` | clock signals give continuous frames and an invariant speed |
-| 6 | `CausalCone`, `CausalAffine` | light rays from the order of S2; a map keeping it is affine |
+| 6 | `CausalCone`, `CausalAffine` | light rays from the order of causal locality; a map keeping it is affine |
 | 6 | `CausalLorentz` | Zeeman's theorem: a Lorentz map times a stretch, plus a shift |
 | 6 | `WorldlineOrder`, `TimelikeSteps`, `InertialWorldlines` | timelike lines, time orientation from one tick, affine frame changes and reciprocal clock calibration in every positive finite spatial dimension |
-| 6 | `Causality` | S1, S2 and clock-rate reciprocity give the Poincaré group |
+| 6 | `Causality` | frame symmetry, causal locality and clock-rate reciprocity give the Poincaré group |
 | 6 | `CausalFrames` | boosts along one direction meet the frame laws without reciprocity |
 | 6 | `SignalAccess` | slow signals or a light relay determine the timelike order |
 | 6 | `RodCalibration` | a transverse length standard fixes the scale and gives reciprocal clock rates |
@@ -1051,7 +1065,7 @@ Each file follows one step of the page.
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
 | 11 | `CurvatureOrders`, `RiemannSquare`, `RicciTraces`, `OddContractions`, `GravityBulk`, `MetricDeterminant` | all metric pairings and alternating contractions of two curvatures, vacuum field redefinition and the resulting surface flux |
-| Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
+| Across steps | `PremiseLinks` | explicit field, energy and geometric hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
 The file `Audit.lean` lists the logical axioms the proofs rest on.

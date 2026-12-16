@@ -1,6 +1,6 @@
 :root{
   /* Plan: a one-screen tool. A slim header, then the map on a cool paper ground with an inspector at the right.
-     Green marks a complete Lean route from the setting or axioms, blue a conditional proof. */
+     Green marks a complete Lean route from the axioms, blue a conditional proof. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --ok:#1f6fd0; --ok-wash:#e3eefb;
@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sw{flex:none;width:19px;height:13px;border:1.6px solid var(--ink);border-radius:4px;background:var(--surface)}
-.sw.ax,.sw.setting{background:var(--axiom);border-color:var(--axiom);border-radius:7px}
+.sw.ax{background:var(--axiom);border-color:var(--axiom);border-radius:7px}
 .sw.strict,.pill.strict{border-color:var(--proved);background:var(--proved-wash)}
 .sw.pr{border-color:var(--ok);background:var(--ok-wash)}
 .sw.as{border-color:var(--given);background:var(--given-wash);border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
@@ -196,7 +196,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 /* Region titles sit in empty places beside their boxes, above the arrows, with a halo of the ground. */
 .region{font:700 48px/1 var(--font-display);letter-spacing:0;fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
 #world.dim .region{opacity:.3}
-.group text{font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+.band-title{paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;pointer-events:none;font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 .group line{stroke:var(--rule);stroke-width:1.5}
 /* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
 #world:not(.all-links) .shortcut:not(.direct){display:none}
@@ -217,13 +217,12 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node .line.name{font-weight:650}
 .node .line.eq{font-style:italic}
 .node .line.code{font-family:var(--font-mono);font-weight:450}
-.node:not(.ax,.setting) .line.more,.node:not(.ax,.setting) .line.eq,.node:not(.ax,.setting) .line.code{fill:var(--muted)}
+.node:not(.ax) .line.more,.node:not(.ax) .line.eq,.node:not(.ax) .line.code{fill:var(--muted)}
 .node .ring{fill:none;stroke:var(--ok);stroke-width:2.5;opacity:0;pointer-events:none}
 .node:focus-visible .ring{opacity:1}
-.node.ax .shape,.node.setting .shape{fill:var(--axiom);stroke:var(--axiom)}
-.node.ax text,.node.setting text{fill:var(--axiom-ink)}
+.node.ax .shape{fill:var(--axiom);stroke:var(--axiom)}
+.node.ax text{fill:var(--axiom-ink)}
 .node.ax text.tag{font-weight:800;font-size:13.5px}
-.node.setting text{font-size:14px;font-weight:700}
 .node.pr .shape{stroke:var(--ok);fill:var(--ok-wash);stroke-width:2.4}
 .node.pr.strict .shape{stroke:var(--proved);fill:var(--proved-wash)}
 .node .line.code.fresh{font-weight:650}
@@ -239,7 +238,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .plus rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
 .plus text{font:700 10px/1 var(--font-display);fill:var(--ink)}
 .node.sel .shape{stroke-width:3.6}
-.node.ax.sel .shape,.node.setting.sel .shape{stroke:var(--ok)}
+.node.ax.sel .shape{stroke:var(--ok)}
 #world.dim .node:not(.on){opacity:.17}
 #world.dim .edge:not(.on){opacity:.05}
 #world.dim .head:not(.on){opacity:.05}
@@ -253,7 +252,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 #world[data-color] .node.val .cfill{display:inline;fill:var(--cfill)}
 #world[data-color] .node.val .copy text{fill:var(--cink)}
 #world[data-color] .node.empty .copy text{fill:var(--ink)}
-#world[data-color] .node.empty:not(.ax,.setting) .copy text:is(.more,.eq,.code){fill:var(--muted)}
+#world[data-color] .node.empty:not(.ax) .copy text:is(.more,.eq,.code){fill:var(--muted)}
 /* Gaps above counts boxes and arrows; the +N tags count boxes only, so they step aside. */
 #world[data-color="unproved"] .plus{display:none}
 
@@ -279,7 +278,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .panel p{max-width:36rem}
 .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--font-display)}
 .pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
-.pill.ax,.pill.setting{background:var(--axiom);color:var(--axiom-ink);border-color:var(--axiom)}
+.pill.ax{background:var(--axiom);color:var(--axiom-ink);border-color:var(--axiom)}
 .pill.pr{border-color:var(--ok);background:var(--ok-wash)}
 .pill.as{border-color:var(--given);background:var(--given-wash);border-style:dashed}
 .pill.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted}
@@ -315,7 +314,7 @@ div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;backgr
 .evidence li>b{display:block;font-family:var(--font-display);font-size:.86rem}
 .evidence code{display:block;font:500 .77rem/1.5 var(--font-mono);overflow-wrap:anywhere;margin-top:.25rem}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink)}
-.dot.strict{background:var(--proved)} .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax,.dot.setting{background:var(--axiom)}
+.dot.strict{background:var(--proved)} .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax{background:var(--axiom)}
 .lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
 .lean .matches{margin:.7rem 0 .35rem;color:var(--muted);font:600 .78rem/1.35 var(--font-display)}
 .lean .file{margin-top:.35rem}

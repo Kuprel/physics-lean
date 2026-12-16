@@ -4,7 +4,7 @@ import FromAxioms.PhotonCalibration
 /-!
 # Frame changes of the effective photon equation
 
-Use the project's causal-order version of S1 and S2 with its explicit
+Use the project's causal-order version of frame symmetry and causal locality with its explicit
 clock reciprocity condition. The momentum and potential are represented
 as four-vectors after raising indices. Their invariant virtuality, and
 hence the scalar relative error bound, survive changes of frame. A bound

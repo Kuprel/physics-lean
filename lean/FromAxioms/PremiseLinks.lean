@@ -16,7 +16,7 @@ of hypotheses comes with an example where it holds.
 
 Nothing new is assumed. Every step that is cited and not proved stays a hypothesis.
 
-The time part of S1, fed to the Schrodinger equation, belongs to Part one. S2 read as a bound
+The time part of frame symmetry, fed to the Schrodinger equation, belongs to Part one. causal locality read as a bound
 on clock signals is `SignalFrames.ClockSignals`, which `SignalFrames.top_speed` takes.
 -/
 
@@ -38,7 +38,7 @@ on the positive side of the image of the origin event. `SignalFrames` derives bo
 def ContinuousKeepsAxis (Vel : Set ℝ) (φ : ℝ → Event → Event) : Prop :=
   (∀ v ∈ Vel, Continuous (φ v)) ∧ ∀ v ∈ Vel, 0 < φ v ![1, 0] 0 - φ v 0 0
 
-/-- **Galileo or Einstein from S1 and `ContinuousKeepsAxis`.** S1 supplies homogeneity and
+/-- **Galileo or Einstein from frame symmetry and `ContinuousKeepsAxis`.** frame symmetry supplies homogeneity and
 the relativity principle for the maps. `ContinuousKeepsAxis` supplies continuity and the
 kept axis. -/
 theorem galileo_or_einstein_of_given_linear (Vel : Set ℝ) (φ : ℝ → Event → Event)
@@ -69,8 +69,8 @@ theorem given_linear_can_hold (c : ℝ) (hc : 0 < c) :
   rw [e, sub_zero]
   exact hax v hv
 
-/-- **The top speed from S2 read as clock signals.** As `SignalFrames.top_speed`, with the
-clock signals (`sig`), S2's reading, taken as a hypothesis of its own. -/
+/-- **The top speed from causal locality read as clock signals.** As `SignalFrames.top_speed`, with the
+clock signals (`sig`), causal locality's reading, taken as a hypothesis of its own. -/
 theorem top_speed_of_clock_signals {Vel : Set ℝ} {φ : ℝ → Event → Event} {s : ℝ} (hs : 0 < s)
     (h : MapRelativity Vel φ) (hom : ∀ v ∈ Vel, Homogeneous (φ v))
     (origin : ∀ v ∈ Vel, OriginMoves (φ v) v)
@@ -82,13 +82,13 @@ theorem top_speed_of_clock_signals {Vel : Set ℝ} {φ : ℝ → Event → Event
 
 end Frames
 
-/-! ## S2 for operations: what is done here does not change the odds there -/
+/-! ## causal locality for operations: what is done here does not change the odds there -/
 
 section NoSignal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- **S2 for one operation and one test.** A reversible operation `U` done at one place does
+/-- **causal locality for one operation and one test.** A reversible operation `U` done at one place does
 not change the odds `⟪ψ, P ψ⟫` of a test `P` made where no signal from it can arrive, in any
 state `ψ`. -/
 def NoSignal (U : E ≃ₗ[ℂ] E) (P : E →ₗ[ℂ] E) : Prop :=
@@ -96,7 +96,7 @@ def NoSignal (U : E ≃ₗ[ℂ] E) (P : E →ₗ[ℂ] E) : Prop :=
 
 /-- **No signal means the operation and the test commute.** If the reversible operation `U`
 keeps inner products and cannot change the odds of `P` in any state, then doing `U` and then
-`P` is the same as doing `P` and then `U`. This is the step from S2 to the rule that
+`P` is the same as doing `P` and then `U`. This is the step from causal locality to the rule that
 observables at places no signal can join commute. -/
 theorem commute_of_noSignal (U : E ≃ₗ[ℂ] E) (P : E →ₗ[ℂ] E)
     (hU : ∀ x y : E, inner ℂ (U x) (U y) = inner ℂ x y) (h : NoSignal U P) :
@@ -123,14 +123,14 @@ theorem noSignal_can_hold (P : E →ₗ[ℂ] E) :
 
 end NoSignal
 
-/-! ## Spin and statistics: S2, S3 and the assumed free field -/
+/-! ## Spin and statistics: causal locality, the energy bound and the assumed free field -/
 
 section SpinStatistics
 
 open SpinStatistics
 open scoped ComplexOrder
 
-/-- **S2 read for a free field.** The vacuum value `C x` of the commutator or anticommutator
+/-- **causal locality read for a free field.** The vacuum value `C x` of the commutator or anticommutator
 of the field at two events a displacement `x` apart vanishes whenever no signal can join
 them, that is, whenever `x` is spacelike. Pauli's postulate (II) and Weinberg's Section 5.1
 pass from observables to the field. That step is cited, not proved here. -/
@@ -146,19 +146,19 @@ structure GivenField (C D : (Fin 4 → ℝ) → ℂ) (κ lam : ℂ) (ε ζ : ℝ
   form : ∀ x, C x = ((‖κ‖ ^ 2 : ℝ) : ℂ) * D x + ((ζ * ε * ‖lam‖ ^ 2 : ℝ) : ℂ) * D (-x)
   nonzero : ∃ x, 0 < interval x ∧ D x ≠ 0
 
-/-- **Spin fixes the sign, from S2 and the free field.** If the field obeys S2 in the form
+/-- **Spin fixes the sign, from causal locality and the free field.** If the field obeys causal locality in the form
 `Microcausal`, has the assumed form, and its `D` is the same in every proper frame that keeps
 the direction of time, then `ζ ε = -1` and the antiparticle has the same weight as the
 particle. -/
-theorem statistics_from_S2 (C D : (Fin 4 → ℝ) → ℂ) (κ lam : ℂ) (ε ζ : ℝ)
-    (hS2 : Microcausal C) (hF : GivenField C D κ lam ε ζ)
+theorem statistics_from_microcausality (C D : (Fin 4 → ℝ) → ℂ) (κ lam : ℂ) (ε ζ : ℝ)
+    (hCausal : Microcausal C) (hF : GivenField C D κ lam ε ζ)
     (hD : ∀ Λ : Matrix (Fin 4) (Fin 4) ℝ, IsFrameChange Λ → IsProper Λ → KeepsTime Λ →
       ∀ x, D (Λ *ᵥ x) = D x)
     (hε : ε = 1 ∨ ε = -1) (hζ : ζ = 1 ∨ ζ = -1) :
     ζ * ε = -1 ∧ ‖κ‖ = ‖lam‖ := by
   obtain ⟨x, hx, hDx⟩ := hF.nonzero
   exact statistics_from_frame_invariance D hD x hx hDx κ lam hF.weights ε ζ hε hζ
-    ((hF.form x).symm.trans (hS2 x hx))
+    ((hF.form x).symm.trans (hCausal x hx))
 
 /-- The hypotheses can hold: a constant `D`, equal weights, an even spin sum and the
 commutator. The combination is then zero everywhere. -/
@@ -171,12 +171,12 @@ theorem free_field_can_hold :
   · refine ⟨![0, 1, 0, 0], ?_, one_ne_zero⟩
     simp [interval]
 
-/-- **S3, the floor of energy.** No energy in the set `energies` lies below `e₀`. S3 says there
-is a state of lowest energy, so such a floor exists and is itself an energy. -/
+/-- No energy in the set lies below the selected lower bound.
+The bound need not belong to the spectrum. -/
 def EnergyFloor (energies : Set ℝ) (e₀ : ℝ) : Prop :=
   ∀ e ∈ energies, e₀ ≤ e
 
-/-- **The boson rule for spin 1/2 breaks S3.** Let the antiparticle operators obey the rule of
+/-- **The boson rule for spin 1/2 breaks the energy bound.** Let the antiparticle operators obey the rule of
 bosons, `b b† - b† b = 1`, and let some state be empty of antiparticles. In a state with no
 particles the energy, in units of `ω` and up to a constant, is `-b b†`. Its values then have
 no floor at all. -/
@@ -192,8 +192,8 @@ theorem boson_rule_has_no_floor {V : Type*} [AddCommGroup V] [Module ℂ V]
   have := hfloor _ hmem
   linarith
 
-/-- **The fermion rule meets S3.** With `b b† + b† b = 1` every value of the energy
-`a† a - b b† + 1` is at least `0`, so its values have the floor that S3 asks for. -/
+/-- **The fermion rule meets the energy bound.** With `b b† + b† b = 1` every value of the energy
+`a† a - b b† + 1` is at least `0`, so its values have the floor that the energy bound asks for. -/
 theorem fermion_rule_meets_floor {n : Type*} [Fintype n] [DecidableEq n]
     (a b : Matrix n n ℂ) (hb : b * bᴴ + bᴴ * b = 1) :
     EnergyFloor {μ : ℝ | ∃ w : n → ℂ, w ≠ 0 ∧ (aᴴ * a - b * bᴴ + 1) *ᵥ w = (μ : ℂ) • w} 0 := by
@@ -218,23 +218,23 @@ theorem statistics_rules_can_hold :
 
 end SpinStatistics
 
-/-! ## S3 makes masses attract -/
+/-! ## the energy bound makes masses attract -/
 
 section PushPull
 
-/-- **Masses attract, from S3.** Measure the energy of each body at rest from the floor `e₀`,
-so its mass is `e - e₀`. If S3 puts no energy below `e₀` and each body has energy other than
+/-- **Masses attract, from the energy bound.** Measure the energy of each body at rest from the floor `e₀`,
+so its mass is `e - e₀`. If the energy bound puts no energy below `e₀` and each body has energy other than
 `e₀`, both masses are positive, and the exchange of a spin-2 carrier gives a negative
 potential energy: the bodies pull together. The carrier is the copy of the two-site lattice
 field of `Links.like_charges_repel_and_masses_attract`, with mass parameter `mass`. -/
 theorem masses_attract_of_floor (mass : ℝ) (hmass : mass ≠ 0) (energies : Set ℝ) (e₀ : ℝ)
-    (hS3 : EnergyFloor energies e₀) (e₁ e₂ : ℝ) (h₁ : e₁ ∈ energies) (h₂ : e₂ ∈ energies)
+    (hFloor : EnergyFloor energies e₀) (e₁ e₂ : ℝ) (h₁ : e₁ ∈ energies) (h₂ : e₂ ∈ energies)
     (hne₁ : e₁ ≠ e₀) (hne₂ : e₂ ≠ e₀) :
     Links.pairPotential (QuantumField.twoSiteG mass) Links.spinTwoCopyWeight 0 1
         (Links.spinTwoCopySource (Forces.staticStress (e₁ - e₀)))
         (Links.spinTwoCopySource (Forces.staticStress (e₂ - e₀))) < 0 := by
-  have p₁ : 0 < e₁ - e₀ := sub_pos.mpr (lt_of_le_of_ne (hS3 e₁ h₁) (Ne.symm hne₁))
-  have p₂ : 0 < e₂ - e₀ := sub_pos.mpr (lt_of_le_of_ne (hS3 e₂ h₂) (Ne.symm hne₂))
+  have p₁ : 0 < e₁ - e₀ := sub_pos.mpr (lt_of_le_of_ne (hFloor e₁ h₁) (Ne.symm hne₁))
+  have p₂ : 0 < e₂ - e₀ := sub_pos.mpr (lt_of_le_of_ne (hFloor e₂ h₂) (Ne.symm hne₂))
   exact (Links.like_charges_repel_and_masses_attract mass hmass (e₁ := 1) (e₂ := 1)
     (by norm_num) (mul_pos p₁ p₂)).2
 

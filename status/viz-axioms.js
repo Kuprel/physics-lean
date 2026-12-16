@@ -1,4 +1,4 @@
-/* The axiom usage grid: for each result, which of the setting and the nine axioms its compiled Lean
+/* The axiom usage grid: for each result, which of the 26 axioms its compiled Lean
    proof reaches (filled dot), and which sit above it only on the map (ring). */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
     /* A checkable title, from the counts now. */
     title(ctx) {
       const m = ctx.model, n = m.results.length;
-      const ax = new Set(m.nodes.filter(b => b.k === 'ax' || b.k === 'setting').map(b => b.id));
+      const ax = new Set(m.nodes.filter(b => b.k === 'ax').map(b => b.id));
       const lean = m.results.filter(r => m.info[r.id].leanAxioms.length).length;
       const map = m.results.filter(r => !m.info[r.id].leanAxioms.length && [...m.info[r.id].ancestors].some(a => ax.has(a))).length;
       if (!n) return 'Which axioms each result uses, in Lean and on the map';
@@ -24,17 +24,16 @@
     },
     lede: 'A filled dot marks a premise in Lean. A ring marks a connection shown only on the map. Hover over a dot to see the proof path.',
     how: 'The chart starts at the main theorem when one is specified, otherwise at the listed theorems. ' +
-      'It follows compiled proofs to hypotheses that match an axiom. The setting can also appear in a theorem’s statement. ' +
-      'For finite quantum theory, the main theorem is quantum_theory in Reconstruction.lean.',
+      'It follows compiled proofs to hypotheses that match an axiom. ' +
+      'For finite quantum theory, the main theorem is quantum_theory in SourceReconstruction.lean.',
     render(el, ctx) {
       const m = ctx.model, info = m.info;
-      const cols = m.nodes.filter(n => n.k === 'setting').concat(m.axioms).map(n => {
-        const isSetting = n.k === 'setting';
-        const label = isSetting ? 'Setting' : (n.t.match(/^([A-Z]\d+)/) || [, n.id])[1];
-        const name = isSetting ? (n.s || 'Before the axioms') : n.t.replace(/^[A-Z]\d+\.\s*/, '');
+      const cols = m.axioms.map(n => {
+        const label = (n.t.match(/^([A-Z]\d+)/) || [, n.id])[1];
+        const name = n.t.replace(/^[A-Z]\d+\.\s*/, '');
         /* Only an axiom with a Lean statement can be reached by a Lean proof (see map/tools/status.js). */
         const traced = (n.lean || []).length > 0;
-        return { id: n.id, node: n, label, name, isSetting, traced, lean: 0, map: 0 };
+        return { id: n.id, node: n, label, name, traced, lean: 0, map: 0 };
       });
       if (!m.results.length || !cols.length) {
         el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));
@@ -74,7 +73,7 @@
       ]));
       const key = K.el('div', { class: 'legend', 'aria-label': 'Column key' });
       cols.forEach(c => key.append(K.el('span', { class: 'item' }, [K.el('a', { href: K.mapLink(c.id),
-        html: `<b>${K.esc(c.label)}</b> ${K.esc(c.isSetting ? 'what comes ' + c.name.toLowerCase() : c.name)}` +
+        html: `<b>${K.esc(c.label)}</b> ${K.esc(c.name)}` +
           (!c.traced ? ' <span>(rings only)</span>' : '') })])));
       el.append(key);
 
@@ -82,16 +81,10 @@
       const W = ctx.width, narrow = W < 720;
       const fontRow = (narrow ? '11px ' : '12px ') + K.css('--font-display'), fontHead = '600 11px ' + K.css('--font-display');
       const longest = Math.max(...m.results.map(n => K.measure(n.t, fontRow)));
-      const colW = narrow ? Math.min(34, Math.max(18, Math.floor((W - 184) / 9))) : 44, gapG = narrow ? 4 : 10;
-      const widths = cols.map(c => c.isSetting ? Math.max(colW, Math.ceil(K.measure(c.label, fontHead)) + 10) : colW);
-      const gridW = widths.reduce((a, b) => a + b, 0) + 2 * gapG + 4;
-      const labelW = narrow ? Math.max(104, Math.min(220, W - gridW - 2)) : Math.max(220, Math.min(Math.ceil(longest) + 20, W - gridW - 4, 520));
-      const xs = [];
-      let x = 2;
-      cols.forEach((c, j) => {
-        if (j > 0 && (c.isSetting !== cols[j - 1].isSetting || c.label[0] !== cols[j - 1].label[0])) x += gapG;
-        xs.push(x); x += widths[j];
-      });
+      const labelW = Math.min(Math.ceil(longest) + 20, Math.max(132, Math.floor(W * 0.32)), 420);
+      const colW = Math.max(23, Math.min(44, (W - labelW - 6) / cols.length));
+      const widths = cols.map(() => colW), xs = cols.map((_, i) => 2 + i * colW);
+      const x = 2 + colW * cols.length;
       const headH = 30, totH = 20, groupH = 30, rowH = 18, footH = 28;
       const layout = [];
       let y = headH + 2 * totH + 6;
@@ -102,13 +95,17 @@
       const gridTop = headH + 2 * totH + 6, gridBottom = y;
       const H = y + footH;
 
-      const wrapper = K.el('div', { style: 'display:flex;width:max-content;min-width:100%' });
+      const wrapper = K.el('div', { style: 'display:flex;width:100%;align-items:flex-start' });
       const left = K.svg('svg', { width: labelW, height: H, viewBox: `0 0 ${labelW} ${H}`, role: 'group',
         'aria-label': 'Results checked by machine, grouped by part, each a link to its box on the map',
         style: 'position:sticky;left:0;z-index:1;background:var(--surface);flex-shrink:0' });
       const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'group',
         'aria-label': `Grid of ${m.results.length} results by ${cols.length} columns: ${dots} filled dots where a ` +
-          `Lean proof reaches the setting or an axiom and ${rings} rings where only the map does. The table view lists them.` });
+          `Lean proof reaches an axiom and ${rings} rings where only the map does. The table view lists them.` });
+      const fullW = labelW + x + 4;
+      for (const [panel, width] of [[left, labelW], [right, x + 4]]) {
+        panel.style.cssText = 'height:auto;min-width:0;flex:0 0 ' + (100 * width / fullW) + '%';
+      }
       wrapper.append(left, right);
       el.append(wrapper);
 

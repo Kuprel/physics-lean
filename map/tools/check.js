@@ -10,7 +10,7 @@ const nodes = ctx.window.MAP_NODES;
 const { readTasks, checkBranches } = require('./catalogue');
 vm.runInContext(fs.readFileSync(path.join(dir, 'branches.js'), 'utf8'), ctx);
 checkBranches(ctx.window.MAP_BRANCHES, nodes);
-readTasks(fs.readFileSync(path.join(dir, '..', 'todo.txt'), 'utf8'), nodes);
+const tasks = readTasks(fs.readFileSync(path.join(dir, '..', 'todo.txt'), 'utf8'), nodes);
 const {sources, declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const crypto = require('crypto');
 if (!sources || !decls || !Object.entries(sources).every(([file, sha]) => {
@@ -28,13 +28,22 @@ const byId = {};
 for (const n of nodes) {
   if (byId[n.id]) bad('duplicate id ' + n.id);
   if (!/^[A-Za-z0-9-]+$/.test(n.id)) bad('id not hash safe: ' + n.id);
-  if (!['setting', 'ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
+  if (!['ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
   byId[n.id] = n;
 }
-const axioms = nodes.filter(n => n.k === 'ax').map(n => n.id).sort();
-if (axioms.join(' ') !== 'a1-finiteness a2-local-tomography a3-subspaces a4-continuous-reversibility a5-all-measurements s1-relativity s2-locality s3-stability s4-gravity') bad('unexpected axioms: ' + axioms.join(' '));
-if (byId['experimental-setting']?.k !== 'setting' || nodes.filter(n => n.k === 'setting').length !== 1)
-  bad('expected one setting separate from the nine axioms');
+const axioms = nodes.filter(n => n.k === 'ax');
+if (axioms.length !== 26) bad('expected 26 source nodes');
+axioms.forEach((n, i) => {
+  const label = 'A' + (i + 1);
+  const key = (i < 18 ? 'SourceNode:' : 'PhysicalSources:FromAxioms.SourceNode.') + label;
+  if (n.lean?.[0] !== key || !n.id.startsWith(label.toLowerCase() + '-') || !n.t.startsWith(label + '. '))
+    bad('incorrect Lean source for ' + n.id);
+  if (n.r !== 1 + Math.floor(i / 13) || (i >= 13 && n.c !== axioms[i - 13].c))
+    bad('source rows must align in 13 columns');
+});
+for (const n of nodes.filter(n => n.k === 'as')) {
+  if (!tasks.some(t => t.section === 'Assumptions' && t.parent === n.id)) bad('missing task for ' + n.id);
+}
 for (const n of nodes) for (const dep of n.d || []) {
   if (!byId[dep.replace(/~$/, '')]) bad('unknown dependency ' + dep + ' of ' + n.id);
 }
@@ -46,11 +55,10 @@ const L = Layout.compute(nodes);
 for (const e of L.edges) {
   if (!byId[e.from]) { bad('unknown dependency ' + e.from + ' of ' + e.to); continue; }
   if (byId[e.from].r >= byId[e.to].r) bad('edge does not go down: ' + e.from + ' > ' + e.to);
-  if (e.words && !['setting', 'ax', 'as'].includes(byId[e.from].k)) bad('~ on a box other than the setting, an axiom or an assumption: ' + e.from + ' > ' + e.to);
+  if (e.words && !['ax', 'as'].includes(byId[e.from].k)) bad('~ on a box other than an axiom or an assumption: ' + e.from + ' > ' + e.to);
 }
 
-/* 2. every Lean name exists. Checked boxes must name one. Axioms, assumptions
-   and the setting may name the declaration that states them. */
+/* 2. every Lean name exists. Checked boxes must name one. Axioms and assumptions may name the declaration that states them. */
 for (const n of nodes) {
   if (n.k === 'pr' && !(n.lean && n.lean.length)) bad(n.id + ' is a checked box without Lean names');
   if (n.k === 'pr' && !n.lean?.some(r => ['theorem', 'lemma'].includes(decls[r]?.kind)))
@@ -65,7 +73,7 @@ for (const n of nodes) {
 }
 
 for (const item of ctx.window.MAP_RECENT || []) {
-  if (!byId[item.id]?.lean?.some(r => r.endsWith(':' + item.name))) bad('stale recent proof ' + item.name);
+  if (!byId[item.id]?.lean?.some(r => r.endsWith(':' + item.name) || r.endsWith('.' + item.name))) bad('stale recent proof ' + item.name);
 }
 
 /* 3. text rules. No long dash (U+2013 or U+2014) in any text or formula, and no '--' inside
@@ -95,7 +103,7 @@ for (const n of nodes) for (const key of ['l', 'n', 't', 's', 'x', 'g', 'math', 
   if (key === 'l' && v.split('|').length > 3) bad('more than three label lines in ' + n.id);
 }
 
-/* 3a. short names. Every box but the axioms and the setting has a short name n, shown when the map is
+/* 3a. short names. Every box but the axioms has a short name n, shown when the map is
    too far out for its label: one to three words that tell the boxes apart. A soft hyphen (U+00AD) may
    mark where a long word breaks. The map draws all names at one size, so each must fit its box (an open
    box is narrower) in one or two lines at NAME.MIN or more, or every name on a small screen goes blank.
@@ -107,7 +115,7 @@ const NAMEW = t => [...t].reduce((w, ch) => w + (/[ijlI.,:;'! ]/.test(ch) ? 0.5 
   : /[mM]/.test(ch) ? 1.65 : ch === 'w' ? 1.5 : ch === 'W' ? 1.85 : /\p{Lu}/u.test(ch) ? 1.4 : /[0-9=+]/.test(ch) ? 1.25 : 1.1), 0) * 6.5 / 12.5;
 const names = {};
 for (const n of nodes) {
-  if (n.k === 'ax' || n.k === 'setting') continue;
+  if (n.k === 'ax') continue;
   if (typeof n.n !== 'string' || !n.n.trim()) { bad(n.id + ' has no short name n'); continue; }
   const flat = n.n.split('\u00AD').join('');
   if (n.n !== n.n.trim() || /\s{2}|\||\u00AD\u00AD|\u00AD[\s-]|[\s-]\u00AD|^\u00AD|\u00AD$/.test(n.n)) bad('stray space, soft hyphen or | in the short name of ' + n.id);

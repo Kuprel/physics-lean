@@ -17,9 +17,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {S : Set V}
 
 /-- A single chart gives the odds of every affine test separating two states. -/
-theorem probabilities {Q : Type*} (e : V →ᵃ[ℝ] Setting.State Q) (he : Function.Injective e)
+theorem probabilities {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
     (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      Setting.forgotten t a b ∈ e '' S)
+      PreparationRules.forgotten t a b ∈ e '' S)
     (h1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
     {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M) (h3 : SureYesIsOneLevel S M) :
     ∃ K : V ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V)),

@@ -5,7 +5,7 @@ import FromAxioms.PairGroup
 # Preparations and changes of a finite register
 
 Only one product outcome is needed for the positivity argument. Rotating
-it tests every direction. A3 is used on a four-outcome face to determine
+it tests every direction. the subspace conditions is used on a four-outcome face to determine
 the orientation of a change.
 -/
 namespace FromAxioms.ManyBits

@@ -2,22 +2,22 @@ import FromAxioms.CausalLorentz
 import FromAxioms.Wigner
 
 /-!
-# S1, S2 and clock-rate reciprocity for a group of changes of frame, for any top speed
+# frame symmetry, causal locality and clock-rate reciprocity for a group of changes of frame, for any top speed
 
 This module states the result for a whole group of changes of frame, for any top speed `c`, and
 in 3+1 dimensions in the matrix language of `Wigner`.
 
-S2 with top speed `c` is read as the order `BeforeC c p q`: `q` can be reached from `p` by a
+causal locality with top speed `c` is read as the order `BeforeC c p q`: `q` can be reached from `p` by a
 signal slower than `c`. Measuring time in units of length, `(x, t) ↦ (x, c t)`, carries it to
-the order `Before` for speed 1 (`beforeC_iff`), so the results for speed 1 apply. Reading S2
+the order `Before` for speed 1 (`beforeC_iff`), so the results for speed 1 apply. Reading causal locality
 as this order also assumes that every speed below `c` is possible in every direction (see the
 docstring of `FromAxioms.CausalCone`).
 
-`Relativity c G` reads S1 and S2 for a group `G` of one-to-one maps of all events onto all
+`Relativity c G` reads frame symmetry and causal locality for a group `G` of one-to-one maps of all events onto all
 events. Each member keeps the order one way: an event that one frame finds reachable by a
-signal slower than `c`, the other frame finds so too (S2, the same top speed in every frame).
-Each member also meets clock-rate reciprocity, an extra input that is not part of S1 or S2.
-That `G` is a group (S1, no
+signal slower than `c`, the other frame finds so too (causal locality, the same top speed in every frame).
+Each member also meets clock-rate reciprocity, an extra input that is not part of frame symmetry or causal locality.
+That `G` is a group (frame symmetry, no
 frame is preferred) makes the inverse of a member a member, and so gives the order both ways.
 
 * `poincare_of_speed`, `poincare_of_relativity`: when space has at least two (finitely many)
@@ -33,7 +33,7 @@ frame is preferred) makes the inverse of a member a member, and so gives the ord
 * Witness `poincare_relativity`: this group meets every hypothesis and contains a boost at
   speed `3c/5`.
 * Counterexamples: `galilean_not_relativity` (a Galilean boost keeps clock rates but breaks
-  S2), `one_way_example` (a map that keeps the order one way and keeps clock rates, while its
+  causal locality), `one_way_example` (a map that keeps the order one way and keeps clock rates, while its
   inverse breaks the order and the map is not a Poincaré map: closure under inverses is
   needed), `dilation_not_relativity` (the dilations form a group that keeps the order but not
   clock rates: reciprocity is needed) and `plane_relativity` (in one space dimension a group
@@ -55,7 +55,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ## Any top speed -/
 
-/-- S2 with top speed `c`: `q` can be reached from `p` by a signal slower than `c`, that is,
+/-- causal locality with top speed `c`: `q` can be reached from `p` by a signal slower than `c`, that is,
 `q` lies strictly inside the future light cone of `p` for the speed `c`. -/
 def BeforeC (c : ℝ) (p q : E × ℝ) : Prop := ‖(q - p).1‖ < c * (q - p).2
 
@@ -104,22 +104,22 @@ theorem minkC_self (c : ℝ) (v : E × ℝ) : minkC c v v = ‖v.1‖ ^ 2 - c ^ 
 theorem minkC_one (v w : E × ℝ) : minkC 1 v w = mink v w := by
   simp only [minkC, mink, one_pow, one_mul]
 
-/-! ## S1, S2 and clock-rate reciprocity for a group of changes of frame -/
+/-! ## frame symmetry, causal locality and clock-rate reciprocity for a group of changes of frame -/
 
-/-- **S1 and S2 for a group of changes of frame, with clock-rate reciprocity.** The changes
+/-- **frame symmetry and causal locality for a group of changes of frame, with clock-rate reciprocity.** The changes
 of frame are the members of a group `G` of one-to-one maps of all events onto all events.
-That they form a group reads S1: the inverse of a change of frame, and two changes in a row,
-are changes of frame, so no frame is preferred. The fields read S2 with top speed `c`, and
-add clock-rate reciprocity, which is not part of S1 or S2 (`dilation_not_relativity`). -/
+That they form a group reads frame symmetry: the inverse of a change of frame, and two changes in a row,
+are changes of frame, so no frame is preferred. The fields read causal locality with top speed `c`, and
+add clock-rate reciprocity, which is not part of frame symmetry or causal locality (`dilation_not_relativity`). -/
 structure Relativity (c : ℝ) (G : Subgroup (Equiv.Perm (E × ℝ))) : Prop where
   /-- The top speed is positive. -/
   speed : 0 < c
-  /-- S2, the same top speed in every frame: if one frame finds that `q` can be reached from
-  `p` by a signal slower than `c`, the other frame finds so too. Reading S2 as this order also
+  /-- causal locality, the same top speed in every frame: if one frame finds that `q` can be reached from
+  `p` by a signal slower than `c`, the other frame finds so too. Reading causal locality as this order also
   assumes that every speed below `c` is possible in every direction (see the
   docstring of `FromAxioms.CausalCone`). -/
   influence : ∀ g ∈ G, ∀ p q, BeforeC c p q → BeforeC c (g p) (g q)
-  /-- Clock-rate reciprocity, an extra input motivated by S1 (see `ClockReciprocity`): the
+  /-- Clock-rate reciprocity, an extra input motivated by frame symmetry (see `ClockReciprocity`): the
   clock at rest at the origin of either frame is found by the other frame to take the same time
   for one tick. -/
   reciprocity : ∀ g ∈ G, rate g = rate ⇑g⁻¹
@@ -228,7 +228,7 @@ theorem Relativity.causalAuto (h : Relativity c G) {g : Equiv.Perm (E × ℝ)} (
     CausalAuto (rescale h.speed.ne' g) :=
   causalAuto_rescale h.speed.ne' (h.influence g hg) (h.influence g⁻¹ (G.inv_mem hg))
 
-/-- **S1, S2 and clock-rate reciprocity for a group: every change of frame is a Poincaré map,
+/-- **frame symmetry, causal locality and clock-rate reciprocity for a group: every change of frame is a Poincaré map,
 for any top speed.** When
 space has at least two (finitely many) dimensions and the group `G` meets `Relativity c`,
 every member `g` is `p ↦ g 0 + Λ p` with `Λ` linear, keeping `‖x‖² - c² t²` (as the product
@@ -450,7 +450,7 @@ theorem relativity_poincareGroup {c : ℝ} (hc : 0 < c) : Relativity c (poincare
     rw [poincareMap_inv, rate_poincareMap, rate_poincareMap, Wigner.toMatrix_inv,
       (Wigner.isFrame_toMatrix M).inv_eq, Wigner.frameInv_zero_zero]
 
-/-- **In 3+1 dimensions every group that meets S1, S2 and clock-rate reciprocity
+/-- **In 3+1 dimensions every group that meets frame symmetry, causal locality and clock-rate reciprocity
 (`Relativity c`) lies in the Poincaré group.** This is `poincare_3d` with the translation `g 0`. -/
 theorem le_poincareGroup {c : ℝ} {G : Subgroup (Equiv.Perm (E3 × ℝ))} (h : Relativity c G) :
     G ≤ poincareGroup h.speed.ne' := by
@@ -462,10 +462,10 @@ theorem le_poincareGroup {c : ℝ} {G : Subgroup (Equiv.Perm (E3 × ℝ))} (h : 
   rw [poincareMap_apply, lorentzPart_apply, e, ofCoords_toCoords, inv_stretch h.speed.ne',
     sub_add_cancel]
 
-/-- **S1, S2 and clock-rate reciprocity in 3+1 dimensions, both ways.** For a top speed
+/-- **frame symmetry, causal locality and clock-rate reciprocity in 3+1 dimensions, both ways.** For a top speed
 `c > 0`, a group of bijections of spacetime meets `Relativity c` exactly when it is a subgroup
 of the Poincaré group for `c`. So the Poincaré group is the largest group of changes of frame
-that the readings of S1 and S2 used here, with clock-rate reciprocity, allow. -/
+that the readings of frame symmetry and causal locality used here, with clock-rate reciprocity, allow. -/
 theorem relativity_iff {c : ℝ} (hc : 0 < c) (G : Subgroup (Equiv.Perm (E3 × ℝ))) :
     Relativity c G ↔ G ≤ poincareGroup hc.ne' :=
   ⟨le_poincareGroup, fun hG => ⟨hc, fun g hg => (relativity_poincareGroup hc).influence g (hG hg),
@@ -522,7 +522,7 @@ theorem det_reflectMatrix : reflectMatrix.det = -1 := by
 /-- **The orientation of space is not fixed.** For every top speed `c > 0`, the Poincaré group
 for `c`, which meets `Relativity c` (`relativity_poincareGroup`), contains the reflection
 `(x, t) ↦ (-x, t)`, whose matrix in the coordinates `(c t, x, y, z)` has determinant `-1`. So
-S1, S2 and clock-rate reciprocity, read as here, do not single out an orientation of space. -/
+frame symmetry, causal locality and clock-rate reciprocity, read as here, do not single out an orientation of space. -/
 theorem reflection_mem_poincareGroup {c : ℝ} (hc : 0 < c) :
     ∃ g ∈ poincareGroup hc.ne', (∀ p : E3 × ℝ, g p = (-p.1, p.2)) ∧
       ∃ M : Wigner.timeKeeping, (Wigner.toMatrix M).det = -1 ∧ g = poincareMap hc.ne' M 0 := by
@@ -543,11 +543,11 @@ noncomputable def galilean (u : ℝ) (e : E) : Equiv.Perm (E × ℝ) where
   left_inv p := by simp
   right_inv p := by simp
 
-/-- **Counterexample: a Galilean boost breaks S2.** For a top speed `c > 0`, a unit vector `e`
+/-- **Counterexample: a Galilean boost breaks causal locality.** For a top speed `c > 0`, a unit vector `e`
 and a velocity `u ≠ 0`, the Galilean boost `(x, t) ↦ (x + u t e, t)` and its inverse keep clock
 rates (both are 1), but the boost moves some event inside the light cone of the origin to an
 event outside it. So no group that contains it meets `Relativity c`: the Galilean branch that
-linear derivations of the Lorentz transformation leave open is excluded by S2 directly. -/
+linear derivations of the Lorentz transformation leave open is excluded by causal locality directly. -/
 theorem galilean_not_relativity {c : ℝ} (hc : 0 < c) {e : E} (he : ‖e‖ = 1) {u : ℝ}
     (hu : u ≠ 0) :
     rate (galilean u e) = 1 ∧ rate ⇑(galilean u e)⁻¹ = 1 ∧
@@ -599,7 +599,7 @@ noncomputable def halfSpace : Equiv.Perm (E × ℝ) where
 /-- **Counterexample: closure under inverses is needed.** Shrinking space by half keeps the
 order for speed `c` one way and keeps clock rates (both are 1), but it is not a Poincaré map,
 and its inverse, which doubles space, breaks the order. So a set of maps that each keep the
-order one way need not consist of Poincaré maps; the group reading of S1, which puts the
+order one way need not consist of Poincaré maps; the group reading of frame symmetry, which puts the
 inverse in the set, is what rules this out. -/
 theorem one_way_example {c : ℝ} (hc : 0 < c) {e : E} (he : ‖e‖ = 1) :
     (∀ p q : E × ℝ, BeforeC c p q → BeforeC c (halfSpace p) (halfSpace q)) ∧
@@ -711,7 +711,7 @@ theorem dilation_not_relativity {c : ℝ} :
     apply hc2
     nlinarith
 
-/-- The changes of frame that keep the order of S2 both ways and fix the origin and the event
+/-- The changes of frame that keep the order of causal locality both ways and fix the origin and the event
 one time unit later at the origin. -/
 def fixingGroup : Subgroup (Equiv.Perm (E × ℝ)) where
   carrier := {g | CausalAuto g ∧ g 0 = 0 ∧ g ((0 : E), (1 : ℝ)) = ((0 : E), (1 : ℝ))}

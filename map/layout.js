@@ -1,20 +1,22 @@
 /* Proof map layout: grid positions to pixels, edge ports, and edge routes that go around boxes.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, BANNER_Y: 54, BANNER_H: 48, ROW1_Y: 132, PAD: 10 };
+  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, ROW1_Y: 58, PAD: 10 };
 
-  function rowTop(r) { return r === 0 ? G.BANNER_Y : G.ROW1_Y + (r - 1) * G.ROWH; }
+  // Leave a separate caption band above each group of inputs.
+  const bands = [3, 5];
+  function rowTop(r) {
+    return G.ROW1_Y + (r - 1) * G.ROWH + 52 * bands.filter(start => r >= start).length;
+  }
 
   function place(nodes) {
     let maxC = 0, maxR = 0;
-    nodes.forEach(n => { if (!n.span) maxC = Math.max(maxC, n.c); maxR = Math.max(maxR, n.r); });
+    nodes.forEach(n => { maxC = Math.max(maxC, n.c); maxR = Math.max(maxR, n.r); });
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
     const H = rowTop(maxR) + G.NODEH + 30;
     const byId = {}, rows = {};
     nodes.forEach(n => {
-      const b = n.span
-        ? { x: G.MX, y: rowTop(0), w: W - 2 * G.MX, h: G.BANNER_H }
-        : { x: Math.round(G.MX + n.c * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
+      const b = { x: Math.round(G.MX + n.c * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.group = n.researchGroup;
       byId[n.id] = b;
       (rows[n.r] = rows[n.r] || []).push(b);
@@ -34,19 +36,19 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Quantum theory', 1.5, 5, 2.45, ['a1-finiteness', 'a5-all-measurements', 'shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
-    ['Space and time', 14.5, 3, 2.55, ['s1-relativity', 's4-gravity', 'mass-shell']],
-    ['Gravity and horizons', 13, 5, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
-    ['Particles', 5.5, 8, 1.65, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
-    ['Measurement', 0.20, 9, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
-    ['Quantum fields', 8.1, 9, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'given-free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
-    ['Entropy and heat', 10.65, 9, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
-    ['Anti-de Sitter space', 15.5, 8, 2.95, ['anti-de-sitter-metric', 'given-ryu-takayanagi', 'given-ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
-    ['Forces', 1.25, 14, 1.4, ['soft-emission-factor', 'given-free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
-    ['QED and atoms', 4.5, 18, 2.35, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
-    ['Black holes', 11.6, 17, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
-    ['Actions and scales', 6, 22, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
-    ['Matter and charge', 1.8, 22, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
+    ['Quantum theory', 1.5, 9, 2.45, ['a1-preparation-mixtures', 'a18-transformation-restriction', 'shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
+    ['Space and time', 14.5, 7, 2.55, ['a19-local-relativity', 'a26-no-arbitrarily-strong-shielding', 'mass-shell']],
+    ['Gravity and horizons', 13, 9, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
+    ['Particles', 5.5, 12, 1.65, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
+    ['Measurement', 0.20, 13, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
+    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'given-free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
+    ['Entropy and heat', 10.65, 13, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
+    ['Anti-de Sitter space', 15.5, 12, 2.95, ['anti-de-sitter-metric', 'given-ryu-takayanagi', 'given-ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
+    ['Forces', 1.25, 18, 1.4, ['soft-emission-factor', 'given-free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
+    ['QED and atoms', 4.5, 22, 2.35, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
+    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
+    ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
+    ['Matter and charge', 1.8, 26, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
   function headings(P) {
     const groups = new Map();
@@ -55,7 +57,7 @@
       if (!groups.has(b.group)) groups.set(b.group, []);
       groups.get(b.group).push(b.id);
     }
-    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 24, 2.85, ids]);
+    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 28, 2.85, ids]);
     return [...sections, ...research].map(([name, col, r, room, ids]) => {
       const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
       return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };
@@ -66,7 +68,7 @@
   // the two independent proofs of a result with alternatives separate.
   function shortcuts(nodes, incoming) {
     const above = new Map();
-    const premises = new Set(nodes.filter(n => ['as', 'ax', 'setting'].includes(n.k)).map(n => n.id));
+    const premises = new Set(nodes.filter(n => ['as', 'ax'].includes(n.k)).map(n => n.id));
     for (const n of [...nodes].sort((a, b) => a.r - b.r)) {
       const via = new Set(), edges = incoming[n.id] || [];
       if (!n.alternatives) {
@@ -141,8 +143,7 @@
       // Sample across the 16px left between adjacent padded boxes.
       for (let x = 12; x <= P.W - 12; x += 4) consider(x);
       for (let r = a.r + 1; r < b.r; r++) (occupied[r] ||= []).push(e.lane);
-      // The setting spans the canvas. Its arrows leave directly above their lane.
-      if (a.r === 0) e.sx = e.lane;
+
       run(a.r, e.sx, e.lane);
       run(b.r - 1, e.lane, e.tx);
     }
@@ -163,8 +164,8 @@
       if (e.lane != null) add(e, b.r - 1, e.lane, e.tx, 'entry');
     }
     for (const [r, spans] of Object.entries(gaps)) {
-      const y0 = rowTop(+r) + (+r ? G.NODEH : G.BANNER_H) + 10;
-      const y1 = rowTop(+r + 1) - 13;
+      const y0 = rowTop(+r) + G.NODEH + 10;
+      const y1 = rowTop(+r + 1) - 13 - (bands.includes(+r + 1) ? 52 : 0);
       const rows = [];
       const overlap = (p, q) => p.lo < q.hi + 9 && q.lo < p.hi + 9;
       const inside = (x, s) => x > s.lo && x < s.hi;
@@ -223,7 +224,6 @@
     shortcuts(nodes, inc);
     ports(inc, P, 'from', 'tx');
     ports(out, P, 'to', 'sx');
-    for (const e of out['experimental-setting'] || []) e.sx = e.tx;
     lanes(edges, P);
     // Sort again by the actual lanes to avoid crossings just outside a box.
     ports(inc, P, 'from', 'tx');

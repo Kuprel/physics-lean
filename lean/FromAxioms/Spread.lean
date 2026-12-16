@@ -250,7 +250,7 @@ theorem bit_has_three_dimensions_of_spread
   have h3 := link_needs_three_of_spread heven (hS heven) 𝒮 𝒢 hG hloc hP hA3
   exact (three_of_counting h3 (two_le_of_bitGroup hG) hr).1
 
-/-- The same, with nonnegative weights and A3 in the form used by `TwoBits`. -/
+/-- The same, with nonnegative weights and the subspace conditions in the form used by `TwoBits`. -/
 theorem bit_has_three_dimensions_of_spread_pairs
     (hS : ∀ (hn : Even n), 4 ≤ n → PoleTurnsSpreadAt n hn) (𝒮 : Set (Pair n))
     (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) (hG : BitGroup 𝒢)

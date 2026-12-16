@@ -2,7 +2,7 @@
 
 Each row lists an earlier bookmark and its current destination. Links open the live map.
 
-Use the new IDs on their own lines in TODO. The prefix `given-` identifies assumptions. Lean namespaces, declaration names and research targets are unchanged.
+Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies assumptions. The source predicates use the Lean namespace `FromAxioms.SourceNode`.
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
 
@@ -27,20 +27,36 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-heat` | [`given-capture-heat-bound`](https://kuprel.github.io/physics-lean/#given-capture-heat-bound) |
 | `given-btz` | [`given-btz-thermal-reference`](https://kuprel.github.io/physics-lean/#given-btz-thermal-reference) |
 
-## Setting and axioms (10)
+## Source numbers (26)
 
 | Former ID | Current ID |
 | --- | --- |
-| `setting` | [`experimental-setting`](https://kuprel.github.io/physics-lean/#experimental-setting) |
-| `A1` | [`a1-finiteness`](https://kuprel.github.io/physics-lean/#a1-finiteness) |
-| `A2` | [`a2-local-tomography`](https://kuprel.github.io/physics-lean/#a2-local-tomography) |
-| `A3` | [`a3-subspaces`](https://kuprel.github.io/physics-lean/#a3-subspaces) |
-| `A4` | [`a4-continuous-reversibility`](https://kuprel.github.io/physics-lean/#a4-continuous-reversibility) |
-| `A5` | [`a5-all-measurements`](https://kuprel.github.io/physics-lean/#a5-all-measurements) |
-| `S1` | [`s1-relativity`](https://kuprel.github.io/physics-lean/#s1-relativity) |
-| `S2` | [`s2-locality`](https://kuprel.github.io/physics-lean/#s2-locality) |
-| `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
-| `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
+| `A1` | [`a1-preparation-mixtures`](https://kuprel.github.io/physics-lean/#a1-preparation-mixtures) |
+| `A2` | [`a2-sequential-transformations`](https://kuprel.github.io/physics-lean/#a2-sequential-transformations) |
+| `A3` | [`a3-sequential-tests`](https://kuprel.github.io/physics-lean/#a3-sequential-tests) |
+| `A4` | [`a4-independent-preparation`](https://kuprel.github.io/physics-lean/#a4-independent-preparation) |
+| `A5` | [`a5-conditional-preparation`](https://kuprel.github.io/physics-lean/#a5-conditional-preparation) |
+| `A6` | [`a6-joint-readout`](https://kuprel.github.io/physics-lean/#a6-joint-readout) |
+| `A7` | [`a7-finite-bit-tests`](https://kuprel.github.io/physics-lean/#a7-finite-bit-tests) |
+| `A8` | [`a8-state-closure`](https://kuprel.github.io/physics-lean/#a8-state-closure) |
+| `A9` | [`a9-local-tomography`](https://kuprel.github.io/physics-lean/#a9-local-tomography) |
+| `A10` | [`a10-closed-reversible-controls`](https://kuprel.github.io/physics-lean/#a10-closed-reversible-controls) |
+| `A11` | [`a11-continuous-reversibility`](https://kuprel.github.io/physics-lean/#a11-continuous-reversibility) |
+| `A12` | [`a12-bit-measurement-completeness`](https://kuprel.github.io/physics-lean/#a12-bit-measurement-completeness) |
+| `A13` | [`a13-idle-extension`](https://kuprel.github.io/physics-lean/#a13-idle-extension) |
+| `A14` | [`a14-pair-access`](https://kuprel.github.io/physics-lean/#a14-pair-access) |
+| `A15` | [`a15-omitted-outcome-face`](https://kuprel.github.io/physics-lean/#a15-omitted-outcome-face) |
+| `A16` | [`a16-test-restriction`](https://kuprel.github.io/physics-lean/#a16-test-restriction) |
+| `A17` | [`a17-transformation-extension`](https://kuprel.github.io/physics-lean/#a17-transformation-extension) |
+| `A18` | [`a18-transformation-restriction`](https://kuprel.github.io/physics-lean/#a18-transformation-restriction) |
+| `A19` | [`a19-local-relativity`](https://kuprel.github.io/physics-lean/#a19-local-relativity) |
+| `A20` | [`a20-forward-causality`](https://kuprel.github.io/physics-lean/#a20-forward-causality) |
+| `A21` | [`a21-finite-propagation-speed`](https://kuprel.github.io/physics-lean/#a21-finite-propagation-speed) |
+| `A22` | [`a22-energy-lower-bound`](https://kuprel.github.io/physics-lean/#a22-energy-lower-bound) |
+| `A23` | [`a23-attraction`](https://kuprel.github.io/physics-lean/#a23-attraction) |
+| `A24` | [`a24-decay`](https://kuprel.github.io/physics-lean/#a24-decay) |
+| `A25` | [`a25-inverse-power-lower-bound`](https://kuprel.github.io/physics-lean/#a25-inverse-power-lower-bound) |
+| `A26` | [`a26-no-arbitrarily-strong-shielding`](https://kuprel.github.io/physics-lean/#a26-no-arbitrarily-strong-shielding) |
 
 ## Lean results (136)
 
@@ -183,16 +199,14 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `anomalies` | [`gauge-anomaly-cancellation`](https://kuprel.github.io/physics-lean/#gauge-anomaly-cancellation) |
 | `formula` | [`leading-gravity-matter-action`](https://kuprel.github.io/physics-lean/#leading-gravity-matter-action) |
 
-## Research and reclassified proof tasks (21)
+## Research and reclassified proof tasks
 
 | Former ID | Current ID |
 | --- | --- |
 | `projective-visibility` | [`singlet-projective-visibility`](https://kuprel.github.io/physics-lean/#singlet-projective-visibility) |
 | `measurement-outcomes` | [`single-measurement-outcome`](https://kuprel.github.io/physics-lean/#single-measurement-outcome) |
-| `distinct-models` | [`energy-ratios-across-models`](https://kuprel.github.io/physics-lean/#energy-ratios-across-models) |
 | `superposed-orders` | [`superposed-causal-orders`](https://kuprel.github.io/physics-lean/#superposed-causal-orders) |
 | `planck-dynamics` | [`planck-scale-graviton-dispersion`](https://kuprel.github.io/physics-lean/#planck-scale-graviton-dispersion) |
-| `nine-axiom-model` | [`gravity-coupling-from-nine-axioms`](https://kuprel.github.io/physics-lean/#gravity-coupling-from-nine-axioms) |
 | `critical-ising` | [`critical-3d-ising-limit`](https://kuprel.github.io/physics-lean/#critical-3d-ising-limit) |
 | `atomic-scattering` | [`atomic-radiative-decay`](https://kuprel.github.io/physics-lean/#atomic-radiative-decay) |
 | `particle-content` | [`cp-violation-three-families`](https://kuprel.github.io/physics-lean/#cp-violation-three-families) |
@@ -201,9 +215,6 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `baryon-asymmetry` | [`heavy-neutrino-baryogenesis`](https://kuprel.github.io/physics-lean/#heavy-neutrino-baryogenesis) |
 | `cosmological-constant` | [`vacuum-energy-gravity`](https://kuprel.github.io/physics-lean/#vacuum-energy-gravity) |
 | `joint-records` | [`jointly-accessible-records`](https://kuprel.github.io/physics-lean/#jointly-accessible-records) |
-| `area-bound` | [`area-bound-from-nine-axioms`](https://kuprel.github.io/physics-lean/#area-bound-from-nine-axioms) |
-| `sheet-completeness` | [`light-sheet-completeness`](https://kuprel.github.io/physics-lean/#light-sheet-completeness) |
-| `black-hole-capture` | [`capture-with-backreaction`](https://kuprel.github.io/physics-lean/#capture-with-backreaction) |
 | `heat-cost` | [`correlated-bath-heat-cost`](https://kuprel.github.io/physics-lean/#correlated-bath-heat-cost) |
 | `imperfect-decoding` | [`imperfect-decoding-entropy`](https://kuprel.github.io/physics-lean/#imperfect-decoding-entropy) |
 | `boundary-realization` | [`bulk-boundary-stress-matching`](https://kuprel.github.io/physics-lean/#bulk-boundary-stress-matching) |

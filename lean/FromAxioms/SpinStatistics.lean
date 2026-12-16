@@ -13,7 +13,7 @@ of the standard proof of both.
 ## The argument in words
 
 A free field is a sum of two parts. One part removes a particle. The other part creates an
-antiparticle. S2 says that two measurements at spacelike separation cannot disturb each
+antiparticle. causal locality says that two measurements at spacelike separation cannot disturb each
 other. For the field this means that one combination of numbers must vanish whenever `x` is
 spacelike:
 
@@ -46,7 +46,7 @@ Three inputs come from quantum field theory. They are cited. They are not proved
 * That the spin sum of the antiparticle part is `ε` times the spin sum of the particle part
   at the opposite momentum, where `ε` is the parity of the spin sum.
 * That the two-point function `D` is not zero at spacelike separation.
-* For Pauli's argument from S3: that one mode of a spin 1/2 field with frequency `ω` has the
+* For Pauli's argument from the energy bound: that one mode of a spin 1/2 field with frequency `ω` has the
   energy `ω (a† a - b b†)`, with the minus sign on the antiparticle term. This is
   `modeEnergy` and `modeEnergyMap` below (Pauli 1940; Weinberg, sections 5.2 and 7.5).
 
@@ -66,7 +66,7 @@ Three inputs come from quantum field theory. They are cited. They are not proved
   `even_spin_sum_forces_commutator`, `odd_spin_sum_forces_anticommutator` and
   `antiparticle_cannot_be_dropped` read off its three consequences.
 * `spin_zero_needs_commutator`, `spin_half_needs_anticommutator`: the two cases of Step 8.
-* `fermion_energy_has_a_floor`, `commutator_energy_has_no_floor`: Pauli's argument from S3
+* `fermion_energy_has_a_floor`, `commutator_energy_has_no_floor`: Pauli's argument from the energy bound
   for spin 1/2. `fermion_mode_exists` and `boson_mode_exists` show that both rules can be
   met. `modeEnergy_has_a_floor` and `modeEnergyMap_no_floor` state the same two facts for the
   named mode energy `ω (a† a - b b†)`, and `modeEnergyMap_no_floor_assumptions_hold` shows
@@ -659,7 +659,7 @@ theorem spin_half_needs_anticommutator
 
 /-! ## Pauli's argument from the energy
 
-For spin 1/2 there is a second road to the same answer, and it uses S3. One mode of the field
+For spin 1/2 there is a second road to the same answer, and it uses the energy bound. One mode of the field
 has the energy `ω (a† a - b b†)`. Here `a` removes a particle and `b` removes an
 antiparticle. The second term comes with a minus sign. This form of the energy is taken from
 quantum field theory and is not derived here. It is named `modeEnergy` below. What happens
@@ -675,7 +675,7 @@ theorem anticommutation_turns_the_sign {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **With the rule of fermions the energy has a floor.** The energy of one mode, divided by
 `ω` and raised by one, is `a† a - b b† + 1`. With `b b† + b† b = 1` this is `a† a + b† b`,
-which is never negative. So the energy is never below `-ω`, and S3 holds. -/
+which is never negative. So the energy is never below `-ω`, and the energy bound holds. -/
 theorem fermion_energy_has_a_floor {n : Type*} [Fintype n] [DecidableEq n]
     (a b : Matrix n n ℂ) (hb : b * bᴴ + bᴴ * b = 1) : (aᴴ * a - b * bᴴ + 1).PosSemidef := by
   have h : aᴴ * a - b * bᴴ + 1 = aᴴ * a + bᴴ * b := by
@@ -694,7 +694,7 @@ theorem fermion_mode_exists : ∃ b : Matrix (Fin 2) (Fin 2) ℂ, b * bᴴ + b�
 /-- **With the rule of bosons the same energy has no floor.** Suppose instead that
 `b b† - b† b = 1`, and that some state is empty of antiparticles. Then for every whole number
 `n` the term `-b b†` takes the value `-(n + 1)` on some state. The energy can be made as low
-as one likes. This breaks S3, so a field of spin 1/2 cannot obey the rule of bosons.
+as one likes. This breaks the energy bound, so a field of spin 1/2 cannot obey the rule of bosons.
 
 Here `bd` stands for `b†`. The proof uses only the rule itself, so nothing else about `bd`
 is assumed. Such a pair needs infinitely many levels, since
@@ -752,7 +752,7 @@ free field of spin 1/2 with frequency `ω` has the energy `ω (a† a - b b†)`
 counts quanta with a plus sign, and the antiparticle part comes with `- b b†`, in the order
 in which the field's expansion produces it. This form is taken from quantum field theory
 (W. Pauli, Phys. Rev. 58 (1940) 716; S. Weinberg, The Quantum Theory of Fields, Volume I,
-sections 5.2 and 7.5). It is an input of the argument, not a consequence of S3. The
+sections 5.2 and 7.5). It is an input of the argument, not a consequence of the energy bound. The
 definitions below name it, so that both halves of the argument use the same energy. -/
 
 /-- **The energy of one mode of a spin 1/2 field**, `ω (a† a - b b†)`, on finitely many
@@ -830,7 +830,7 @@ theorem modeEnergyMap_eigen_of_commutator {E : Type*} [AddCommGroup E] [Module �
   module
 
 /-- **No floor, said directly.** With the rule of bosons and `ω > 0`, the mode energy has
-eigenvalues below every bound. This breaks S3. -/
+eigenvalues below every bound. This breaks the energy bound. -/
 theorem modeEnergyMap_no_floor {E : Type*} [AddCommGroup E] [Module ℂ E]
     (ω : ℝ) (hω : 0 < ω) (a ad b bd : E →ₗ[ℂ] E) (hcomm : ∀ v, b (bd v) - bd (b v) = v)
     (hab : ∀ v, a (bd v) = bd (a v))

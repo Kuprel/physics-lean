@@ -6,7 +6,7 @@ import FromAxioms.PhotonFrames
 
 The model inputs are the two-vector field content, its local quadratic
 action family, the specified trial energies, and a free null wave with
-nonzero field strength. S3 fixes the derivative coefficients even for
+nonzero field strength. the energy bound fixes the derivative coefficients even for
 a massive light species. The null wave selects the massless branch.
 The frame statement uses the project's causal order and clock calibration.
 -/
@@ -114,8 +114,8 @@ theorem from_floor (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
 
 /-- In any inertial frame in the causal-order model, the solved
 two-field current has the Maxwell limit and the same relative bound.
-The frame orbit comes from S1 and S2 with clock reciprocity. The energy
-inequality is S3 on the specified trials, with an arbitrary lower bound. -/
+The frame orbit comes from frame symmetry and causal locality with clock reciprocity. The energy
+inequality is the energy bound on the specified trials, with an arbitrary lower bound. -/
 theorem electromagnetic_limit {c : ℝ} {G : Subgroup (Equiv.Perm Events)}
     (frames : Causality.Relativity c G) {f : Equiv.Perm Events} (hf : f ∈ G)
     (floor : EnergyFloor (Set.range (energy M g b d u v)) L)

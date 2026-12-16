@@ -1,4 +1,4 @@
-/* One node per open target. TODO supplies its exact wording. Reading links run
+/* One node per open target. todo.txt supplies its exact wording. Reading links run
    both ways and never enter the dependency ledger. */
 window.MAP_RESEARCH = [
   { name: "Quantum information", questions: [
@@ -16,21 +16,12 @@ window.MAP_RESEARCH = [
       related: ["finite-quantum-reconstruction","perfect-readout-capacity"] },
   ] },
   { name: "Spacetime and motion", questions: [
-    { id: "spacetime-dimension", n: "Why 3+1?", l: "Why three dimensions|of space and one|of time?",
-      t: "Why three spatial dimensions and one time dimension?", target: "dimension",
-      related: ["inertial-frame-transformations","frame-counterexamples","s1-relativity"] },
-    { id: "energy-ratios-across-models", n: "Energy ratios", l: "Can the same axioms|give different|energy ratios?",
-      t: "Can the same axioms give different energy ratios?", target: "distinctModels",
-      related: ["schrodinger-evolution","finite-quantum-reconstruction"], src: ["hilbert1902#Problem 6","wightman1976"] },
     { id: "continuous-spin-scattering", n: "Spin collision", l: "Can continuous spin|scatter from matter?",
       t: "Can continuous-spin particles scatter from ordinary matter?", target: "continuousSpinScattering",
       related: ["continuous-spin","soft-emission-factor"] },
     { id: "planck-scale-graviton-dispersion", n: "Graviton speed", l: "Graviton dispersion|at the Planck scale",
       t: "Planck-scale corrections to graviton dispersion", target: "dispersion",
       related: ["light-and-gravity-wave-speed","collider-gravity-bound"] },
-    { id: "gravity-coupling-from-nine-axioms", n: "Universal G", l: "Does all energy|source gravity|with the same G?",
-      t: "Do the nine axioms fix how energy sources gravity?", target: "gravitationalCoupling",
-      related: ["universal-gravitational-coupling","linearized-einstein-equation","s4-gravity"] },
   ] },
   { name: "Fields and forces", questions: [
     { id: "yang-mills-gap", n: "Mass gap", l: "Yang-Mills mass gap",
@@ -67,23 +58,11 @@ window.MAP_RESEARCH = [
       related: ["gibbs-entropy-maximum","quantum-entropy"] },
   ] },
   { name: "Area and information", questions: [
-    { id: "area-bound-from-nine-axioms", n: "H from axioms", l: "Does the area bound|follow from the|nine axioms?",
-      t: "The area bound from the nine axioms", target: "diamondBound",
-      related: ["conditional-area-bound","register-area-bound"] },
-    { id: "light-sheet-completeness", n: "Full crossing", l: "Can a light sheet|carry every record?",
-      t: "Can a light sheet capture every record?", target: "sheetCoverage",
-      related: ["light-sheet-record-crossing","light-sheet-record-bound"] },
-    { id: "capture-with-backreaction", n: "Capture cost", l: "Capture with|backreaction",
-      t: "Black-hole capture with backreaction", target: "capture",
-      related: ["given-fixed-area-capture","schwarzschild-radius"] },
     { id: "imperfect-decoding-entropy", n: "Noisy readout", l: "Light sheets with|decoding errors",
       t: "Sheet entropy with imperfect decoding", target: "imperfectDecoding",
       related: ["light-sheet-entropy-bound","entropy-to-record-count"] },
   ] },
   { name: "Horizons and AdS", questions: [
-    { id: "horizon-saturation", n: "Horizon states", l: "Can real horizons|reach the bound?",
-      t: "Physical saturation of the horizon bound", target: "saturation",
-      related: ["horizon-bound-equality","black-hole-area-entropy"], src: ["carlip2014","strominger1996","ashtekar1998"] },
     { id: "bulk-boundary-stress-matching", n: "Boundary code", l: "Which boundary theory|reproduces the bulk?",
       t: "A boundary theory for the bulk stress and symmetries", target: "boundaryCode",
       related: ["ads3-boundary-reconstruction","boundary-stress-to-metric","brown-henneaux-central-charge"] },
@@ -103,17 +82,16 @@ window.MAP_RESEARCH = [
 ];
 window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
   questions.forEach((q, i) => window.MAP_NODES.push({ ...q, researchGroup: name, k: 'op', s: 'Open',
-    c: 3 * column + i % 3, r: 25 + Math.floor(i / 3) }));
+    c: 3 * column + i % 3, r: 29 + Math.floor(i / 3) }));
 });
 
 // Existing bookmarks to former topic boxes.
 window.MAP_TOPICS = {
   "planck-scale-physics": ["planck-scale-graviton-dispersion"],
-  "theory-of-everything": ["energy-ratios-across-models"],
   "holographic-theory": ["exact-ads-cft"],
   "interacting-fields": ["yang-mills-gap","qcd-confinement"],
   "information-paradox": ["black-hole-evaporation-unitarity"],
-  "our-universe": ["cosmological-horizon","spacetime-dimension","cosmic-initial-conditions"],
+  "our-universe": ["cosmological-horizon","cosmic-initial-conditions"],
   "vacuum-energy": ["vacuum-energy-gravity"],
   "dark-sector": ["scalar-dark-matter","heavy-neutrino-baryogenesis"]
 };

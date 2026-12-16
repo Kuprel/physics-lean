@@ -13,7 +13,7 @@ open Matrix Forces QEDScattering
 noncomputable section
 
 /-- In the spin-two model, at least one kind actually sources the field.
-This uses only the nonzero-source part of S4. -/
+PhysicalConsequences.has_source supplies this under a separate response hypothesis. -/
 def HasSource {ι : Type*} (g : ι → ℝ) : Prop := ∃ i, g i ≠ 0
 
 /-- One physical collision tests the soft factor in two directions. -/

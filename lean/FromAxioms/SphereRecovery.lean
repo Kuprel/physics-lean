@@ -222,9 +222,9 @@ theorem shared_bit_bound {n : ℕ} (𝒮 : Set (Pair n))
     (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) (hG : BitGroup 𝒢)
     (hloc : ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, A *ᵥ pole n = pole n → B *ᵥ pole n = pole n →
       ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮)
-    (hP : Nonneg 𝒮) (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hP : Nonneg 𝒮) (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (hn : Even n) : n + 1 ≤ 3 :=
-  link_needs_three_of_transitive turns_from_transitivity 𝒮 𝒢 hG hloc hP hA3 hn
+  link_needs_three_of_transitive turns_from_transitivity 𝒮 𝒢 hG hloc hP hSubspace hn
 
 variable {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

@@ -32,7 +32,7 @@ structure Model (ρ : G →* (V →L[ℝ] V)) (S : Set V) (F : ℕ → StateCoun
   convex : Convex ℝ S
   inside : (interior S).Nonempty
   stable : ∀ g, ρ g '' S ⊆ S
-  paths : A4Paths ρ S
+  paths : PurePaths ρ S
   unique : BitAxioms.SureYesIsUnique S
   tables : ∀ a b, 1 ≤ a → 1 ≤ b → LocalTables (F a) (F b) (F (a * b))
   faces : ∀ m, 1 ≤ m → ProperFace (F m) (F (m + 1))
@@ -126,7 +126,7 @@ theorem bit_is_the_bloch_ball_of_model (hTT : TurnsFromTransitivity) :
   obtain ⟨n, K, h⟩ := model_meets_pair_hypotheses M
   exact ⟨h.dim.trans (h.three hTT),
     QubitFromPairs.bit_is_the_bloch_ball_of_pairs ρ M.cont S M.compact M.convex M.inside
-      M.stable (A4Paths.transitive ρ M.paths) M.unique hTT _ _ h.group
+      M.stable (PurePaths.transitive ρ M.paths) M.unique hTT _ _ h.group
       (fun A ha B hb _ _ => h.local_closed A ha B hb) h.products h.shared (StateCount.K F)
       (count_multiplies F M.tables) (count_increases F M.faces) h.count h.dim⟩
 

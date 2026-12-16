@@ -11,7 +11,7 @@ This file proves the general relation, which is due to Robertson. Take two measu
 and `B` and any state `ψ`. The product of their spreads in that state is at least half the
 size of the average of `A B - B A`.
 
-## Setting
+## PreparationRules
 
 * `E` is a space of state vectors with an inner product. It may have infinitely many levels.
 * A measurement is a symmetric linear map `A` on `E`, one with `⟪A x, y⟫ = ⟪x, A y⟫`.

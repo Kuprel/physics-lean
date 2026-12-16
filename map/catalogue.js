@@ -63,7 +63,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   }
   function overview() {
     if (atlas.childElementCount) return;
-    const axioms = prefix => Object.values(byId).filter(n => n.k === 'ax' && n.l.startsWith(prefix)).sort(byPlace)
+    const axioms = row => Object.values(byId).filter(n => n.k === 'ax' && n.r === row).sort(byPlace)
       .map(n => `<a href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${esc(n.l.split('|')[0])}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('');
     const lanes = branches.map((branch, i) => {
       return `<section class="branch"><h3><span>${String(i + 1).padStart(2, '0')}</span>${esc(branch.title)}</h3>
@@ -72,14 +72,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           <span>Show ${branch.more.length} more</span><span>Show less</span>
         </button></section>`;
     }).join('');
-    const legend = [['strict', 'Setting or axioms'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
+    const legend = [['strict', 'From axioms'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
     atlas.innerHTML = `<div class="atlas-inner">
-      <div class="atlas-head"><h2>From nine axioms to physics</h2>
+      <div class="atlas-head"><h2>From 26 axioms to physics</h2>
         <div class="atlas-key">${legend.filter(([k]) => Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
-        <a class="setting-link" href="#experimental-setting">The experimental setting</a>
-        <div class="axiom-row"><div>${axioms('A')}</div><div>${axioms('S')}</div></div>
+        <div class="axiom-row"><div>${axioms(1)}</div><div>${axioms(2)}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
       <nav class="frontier" aria-label="TODO sections">
@@ -124,7 +123,12 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     if (!t.id) {
       const goals = (t.goals || []).map(id =>
         `<a class="question-link" href="#research/${id}">→ ${esc(byId[id].t)}</a>`).join('');
-      return `<article class="work-entry">${row}<p>${esc(t.text)}</p>${goals ? `<div class="task-links">${goals}</div>` : ''}</article>`;
+      const content = t.parts ?
+        (t.intro ? `<p>${esc(t.intro)}</p>` : '') +
+        `<ol class="proof-parts">${t.parts.map(part =>
+          `<li><strong>${esc(part.title)}</strong>${part.text ? `<p>${esc(part.text)}</p>` : ''}</li>`).join('')}</ol>` :
+        `<p>${esc(t.text)}</p>`;
+      return `<article class="work-entry">${row}${content}${goals ? `<div class="task-links">${goals}</div>` : ''}</article>`;
     }
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;

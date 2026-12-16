@@ -1,4 +1,4 @@
-import FromAxioms.Reconstruction
+import FromAxioms.SourceReconstruction
 
 /-!
 # Using the reconstructed coordinates
@@ -21,19 +21,21 @@ variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V] [InnerProdu
 
 /-- The operational pair and laboratory rules suffice for each corollary. -/
 structure Rules (M : Model ρ S F H) (O : Family F) : Prop where
-  subspace : OmitOutcome.A3 O
+  subspace : TestExtension.Subspaces O
+  base : ∀ n, 1 ≤ n → ∃ w : Apart.Weight (F n), (O n).states = Apart.base w
+  idle : SourceNode.A13 M.tables O
   extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
     SwapCnot.Extends (M.states K) (linearMaps (M.changes K))
   paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
     QuantumLinks.PairPaths (M.states K) (M.changes K)
-  wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K
+  wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → MeasurementMixtures.Wiring M O K
 
 variable (h : Rules M O) (hn : 1 ≤ N)
 local notation "A" => Matrix (Fin N) (Fin N) ℂ
 include h hn
 
 theorem coordinates : Reconstructed O N :=
-  (Reconstruction.all_levels O M h.subspace h.extend h.paths h.wire).2 N hn
+  (TestExtension.reconstruct O M h.subspace h.base h.extend h.paths h.wire h.idle).2 N hn
 
 /-- All matrix preparations can be used, with the predicted statistics
 of every effect in one common chart. -/

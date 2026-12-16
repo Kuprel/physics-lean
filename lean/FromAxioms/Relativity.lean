@@ -34,7 +34,7 @@ Main results:
   hypotheses, so the hypotheses are not empty.
 
 The relativity principle is the structure `Frames.Relativity`. Besides the two fields read off
-S1, it assumes isotropy, reciprocity and closure under composition (see its docstring).
+frame symmetry, it assumes isotropy, reciprocity and closure under composition (see its docstring).
 -/
 
 namespace FromAxioms.Relativity
@@ -64,9 +64,9 @@ def Frames.mat (F : Frames) (v : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 /-- The relativity principle for a family of changes of frame. No frame is special, no
 direction is special, and changes of frame can be undone and chained.
 
-Only `neg_mem` and `exists_ne` are read off S1 directly. The other fields are three further
+Only `neg_mem` and `exists_ne` are read off frame symmetry directly. The other fields are three further
 assumptions, standard in the derivations of Ignatowski, Berzi and Gorini, and Levy-Leblond,
-but not written in S1:
+but not written in frame symmetry:
 * isotropy (`A_neg`, `C_neg`, `D_neg`): seen in a mirror, the boost `v` is the boost `-v`;
 * reciprocity (`inv`): undoing the boost `v` is the boost `-v`;
 * closure (`comp`): two changes of frame in a row are again a change of frame. -/

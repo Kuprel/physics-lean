@@ -4,7 +4,7 @@ import FromAxioms.SignalFrames
 /-!
 # A causal automorphism is affine
 
-This module proves that a change of frame which keeps the order of S2 both ways (a
+This module proves that a change of frame which keeps the order of causal locality both ways (a
 `CausalAuto`) is an affine map, when space has at least two dimensions. It is the first half of
 Zeeman's theorem (E. C. Zeeman, Causality implies the Lorentz group, J. Math. Phys. 5, 490
 (1964), doi:10.1063/1.1704140). No linearity, continuity, homogeneity or isotropy is assumed.
@@ -258,7 +258,7 @@ theorem span_future_cone :
   exact T.add_mem sp (T.smul_mem _ time)
 
 /-- **Zeeman's first half: a causal automorphism is affine.** When space has at least two
-(finitely many) dimensions, a bijection of spacetime that keeps the order of S2 both ways is
+(finitely many) dimensions, a bijection of spacetime that keeps the order of causal locality both ways is
 `p ↦ f 0 + L p` for a linear map `L`. No linearity, continuity or homogeneity is assumed.
 After additivity (`additive_of_causal`), real scaling comes from
 `SignalFrames.affine_of_spanning_signals`, with the open future cone as the set of signal

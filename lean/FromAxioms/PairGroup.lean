@@ -49,7 +49,7 @@ theorem asymmetric_pair : ∃ X ∈ densities Index, ∃ Y ∈ densities Index, 
   exact ⟨P ⊗ₖ P,product_mem pole_mem pole_mem, X ⊗ₖ P,product_mem hx pole_mem,
     Y ⊗ₖ P,product_mem hy pole_mem, by rwa [left_trace, left_trace]⟩
 
-/-- A3 on the face with first bit fixed, followed by independent application
+/-- the subspace conditions on the face with first bit fixed, followed by independent application
 of the induced bit operation. This hypothesis names no group of matrices. -/
 def Restricts (D : Changes) (J : Chart) : Prop :=
   ∀ T ∈ D, ∀ f : Q → Q, f '' B = B →

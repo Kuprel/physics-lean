@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # From a finite stable quadratic sector to its elimination scale
 
-Shift the vacuum energy to zero. S3 bounds the quadratic form from
+Shift the vacuum energy to zero. the energy bound bounds the quadratic form from
 below, but zero modes can remain. Retain the kernel. On its orthogonal
 complement derive strict positivity, a uniform positive gap and an
 inverse with a quantitative bound. No spectrum is supplied.

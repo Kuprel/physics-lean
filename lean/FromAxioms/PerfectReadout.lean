@@ -170,7 +170,7 @@ theorem subsystem {k : ℕ} {U : Matrix (Fin (k+1)) (Fin (k+1)) ℂ} (hu : Uᴴ 
   · intro f hf
     exact hj.restrictTest (f.comp A) (fun _ hy => R.valid _ hf (moves R a hy))
 
-theorem all_measurements : OmitOutcome.A3 family := by
+theorem all_measurements : OmitOutcome.FullSubspaces family := by
   intro k _ x p hx hp read _
   obtain ⟨U,hu,h⟩ := measurement x p hx hp read
   exact subsystem hu (p 0) (h 0)

@@ -8,7 +8,14 @@ OUT = os.path.join(os.environ.get('SITE', ROOT), 'info', 'lean-sources.json')
 
 # (file key, tab label, path relative to the Lean project)
 ORDER = [
-    ('Setting', 'Stage · Setting', 'FromAxioms/Setting.lean'),
+    ('SourceNode', 'Sources · SourceNode', 'FromAxioms/SourceNode.lean'),
+    ('PhysicalSources', 'Sources · PhysicalSources', 'FromAxioms/PhysicalSources.lean'),
+    ('StateFromTests', 'Sources · StateFromTests', 'FromAxioms/StateFromTests.lean'),
+    ('MeasurementMixtures', 'Sources · MeasurementMixtures', 'FromAxioms/MeasurementMixtures.lean'),
+    ('TestExtension', 'Sources · TestExtension', 'FromAxioms/TestExtension.lean'),
+    ('SourceReconstruction', 'Sources · SourceReconstruction', 'FromAxioms/SourceReconstruction.lean'),
+    ('PhysicalConsequences', 'Sources · PhysicalConsequences', 'FromAxioms/PhysicalConsequences.lean'),
+    ('PreparationRules', 'Preparations · PreparationRules', 'FromAxioms/PreparationRules.lean'),
     ('Symmetries', 'Stage · Symmetries', 'FromAxioms/Symmetries.lean'),
     ('Reversible', '1 · Reversible', 'FromAxioms/Reversible.lean'),
     ('Averaging', '2 · Averaging', 'FromAxioms/Averaging.lean'),

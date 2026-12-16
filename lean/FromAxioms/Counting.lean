@@ -7,9 +7,9 @@ import FromAxioms.Composite
 `K N` is the count of numbers needed to fix the state of a system with `N` levels.
 The count includes one extra number for the overall normalization.
 
-* A2 (local tomography) says the count multiplies when two systems are joined:
+* local tomography (local tomography) says the count multiplies when two systems are joined:
   `K (a * b) = K a * K b`.
-* A3 (subspaces) says a system with more levels needs more numbers: `K` is strictly increasing.
+* the subspace conditions (subspaces) says a system with more levels needs more numbers: `K` is strictly increasing.
 
 The main theorem `counting_power_law` shows that then `K N = N ^ r` for a whole number `r ≥ 1`.
 So the ball of a bit has `d = 2 ^ r - 1` dimensions: 1, 3, 7, 15, and so on.
@@ -23,7 +23,7 @@ them with the complex count `Composite.hermitian_count`.
 Nothing here says which exponent nature picks, and the count alone does not pick complex
 numbers: classical probability (`r = 1`) passes it too (`four_theories`). Among the three
 quantum theories of the figure it keeps only the complex one; classical probability is ruled
-out by A4 (a continuous flip of the poles), not by the count.
+out by pure-state reachability (a continuous flip of the poles), not by the count.
 
 That `r = 2` is the one that survives is checked in other files:
 `ThreeDimensions.three_of_counting` reads `d = 3, r = 2` off the count once `2 ≤ d ≤ 3`, and
@@ -265,8 +265,8 @@ theorem exponent_is_natural (α : ℝ)
 /-! ## The main theorem -/
 
 /-- **Counting fixes the dimension.** Let `K N` be the count of numbers that fix the state of
-a system with `N` levels. Suppose the count multiplies when systems are joined (A2) and grows
-with the number of levels (A3). Then `K N = N ^ r` for one whole number `r ≥ 1`. -/
+a system with `N` levels. Suppose the count multiplies when systems are joined (local tomography) and grows
+with the number of levels (the subspace conditions). Then `K N = N ^ r` for one whole number `r ≥ 1`. -/
 theorem counting_power_law (K : ℕ → ℕ)
     (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) :
@@ -336,10 +336,10 @@ theorem bit_dimension_cases : 2 ^ 1 - 1 = 1 ∧ 2 ^ 2 - 1 = 3 ∧ 2 ^ 3 - 1 = 7 
 
 /-! ## The four theories of the figure -/
 
-/-- A2 as a statement about counts: joining two systems multiplies the count. -/
+/-- local tomography as a statement about counts: joining two systems multiplies the count. -/
 def CountMultiplies (K : ℕ → ℕ) : Prop := ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b
 
-/-- A3 as a statement about counts: more levels need more numbers. -/
+/-- the subspace conditions as a statement about counts: more levels need more numbers. -/
 def CountIncreases (K : ℕ → ℕ) : Prop := ∀ a b, 1 ≤ a → a < b → K a < K b
 
 /-- Classical probability: a state of `N` levels is `N` numbers. -/
@@ -376,7 +376,7 @@ theorem real_increases : CountIncreases Kreal := by
   show a * (a + 1) / 2 < b * (b + 1) / 2
   omega
 
-/-- **Real quantum theory fails A2.** Two real bits need 10 numbers, and 3 times 3 is 9. -/
+/-- **Real quantum theory fails local tomography.** Two real bits need 10 numbers, and 3 times 3 is 9. -/
 theorem real_not_multiplies : ¬ CountMultiplies Kreal := by
   intro h
   have h22 := h 2 2 (by norm_num) (by norm_num)
@@ -392,7 +392,7 @@ theorem quaternion_increases : CountIncreases Kquaternion := by
   have h : 2 * a - 1 < 2 * b - 1 := by omega
   exact Nat.mul_lt_mul'' hab h
 
-/-- **Quaternionic quantum theory fails A2.** Two quaternionic bits need 28 numbers, and
+/-- **Quaternionic quantum theory fails local tomography.** Two quaternionic bits need 28 numbers, and
 6 times 6 is 36. -/
 theorem quaternion_not_multiplies : ¬ CountMultiplies Kquaternion := by
   intro h

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum axioms proof map</title>
-<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from nine axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, by the name of a Lean theorem, or by an author it cites. Each box lists the papers and books behind it. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
+<meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from 26 axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, by the name of a Lean theorem, or by an author it cites. Each box lists the papers and books behind it. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="map/map.css">
@@ -22,8 +22,8 @@
 <div class="bar" id="bar" hidden>
   <div class="keys">
   <button class="chip" type="button" id="key-ax" data-kind="ax" aria-pressed="false" title="Light up the axioms"><span class="sw ax"></span><span class="nm">Axiom</span> <b></b></button>
-  <button class="chip" type="button" id="key-strict" data-kind="strict" aria-pressed="false" title="Highlight Lean proofs from the setting or axioms with all dependencies checked"><span class="sw strict"></span><span class="nm">Setting or axioms<span class="long"> in Lean</span></span> <b></b></button>
-  <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Highlight conditional Lean proofs with extra inputs or no verified path to the setting or axioms"><span class="sw pr"></span><span class="nm">Conditional</span> <b></b></button>
+  <button class="chip" type="button" id="key-strict" data-kind="strict" aria-pressed="false" title="Highlight Lean proofs from the axioms with all dependencies checked"><span class="sw strict"></span><span class="nm">From axioms<span class="long"> in Lean</span></span> <b></b></button>
+  <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Highlight conditional Lean proofs with extra inputs or no verified path to the axioms"><span class="sw pr"></span><span class="nm">Conditional</span> <b></b></button>
   <button class="chip" type="button" id="key-as" data-kind="as" aria-pressed="false" title="Light up the assumed boxes"><span class="sw as"></span><span class="nm">Assumed</span> <b></b></button>
   <button class="chip" type="button" id="key-ci" data-kind="ci" aria-pressed="false" title="Highlight claims whose full scope still relies on the literature"><span class="sw ci"></span><span class="nm">Cited</span> <b></b></button>
   <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Show every open problem, grouped by subject."><span class="sw op"></span><span class="nm">Unsolved</span> <b></b></button>
@@ -85,7 +85,7 @@
     </div>
     <div class="tip" id="tip" aria-hidden="true" hidden></div>
     <p class="hint">Scroll to zoom. Drag to move.</p>
-    <figcaption>A map of the proof, from the nine axioms at the top to the open problems at the bottom. The same content is in the list view.</figcaption>
+    <figcaption>A map of the proof, from the 26 axioms at the top to the open problems at the bottom. The same content is in the list view.</figcaption>
   </figure>
   <aside class="panel" id="panel" aria-label="Details of the selected box">
     <div class="panel-tools">

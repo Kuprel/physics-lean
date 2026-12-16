@@ -48,6 +48,21 @@ function readTasks(text, nodes) {
       task.goals = goals;
     }
     task.text = body.join(' ');
+    // Retain the numbered proof obligations under a single map ID.
+    // Wrapped prose stays in the same paragraph.
+    if (section !== 'Unsolved' && body.some(line => /^1\. /.test(line))) {
+      const parts = [], intro = [];
+      for (const line of body) {
+        const heading = line.match(/^(\d+)\. (.+)$/);
+        if (heading && Number(heading[1]) === parts.length + 1) {
+          parts.push({ title: heading[2], lines: [] });
+        } else {
+          (parts.length ? parts.at(-1).lines : intro).push(line);
+        }
+      }
+      task.intro = intro.join(' ');
+      task.parts = parts.map(({title, lines}) => ({title, text: lines.join(' ')}));
+    }
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
     if (section === 'Unsolved') {
       const { k, id, t: title, target } = known.get(line);
@@ -94,7 +109,7 @@ function theoremIndex(nodes, decls) {
 }
 
 function checkBranches(branches, nodes) {
-  const left = new Set(nodes.filter(n => !['ax', 'setting', 'op'].includes(n.k)).map(n => n.id));
+  const left = new Set(nodes.filter(n => !['ax', 'op'].includes(n.k)).map(n => n.id));
   for (const b of branches) {
     for (const id of [...Object.keys(b.landmarks), ...b.more]) {
       if (!left.delete(id)) throw Error('Unknown or repeated branch member ' + id);

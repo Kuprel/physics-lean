@@ -2,40 +2,39 @@ CRITICAL PATH
 =============
 
 einstein-equation-from-action
-  Prove four-dimensional uniqueness for symmetric, divergence-free natural
-  metric tensors of order at most two (Lovelock 1971). Establish affinity in
-  the second derivatives and classify the Lorentz-equivariant linear
-  curvature terms without assuming a Ricci-plus-metric ansatz.
-  → vacuum-energy-gravity
-
-einstein-equation-from-action
-  Derive the metric field equation from the Einstein–Hilbert action with
-  cosmological constant and the boundary term for a fixed induced metric on
-  a smooth non-null boundary.
-  → vacuum-energy-gravity, cosmological-horizon
-
-einstein-equation-from-action
-  Derive the Gauss–Codazzi equations, Hamiltonian constraint and momentum
-  constraints for a spacelike slice. Prove constraint propagation for the
-  reduced Einstein system in wave coordinates.
-  → cosmological-horizon
-
-einstein-equation-from-action
-  Define the ADM energy and momentum with explicit asymptotic falloff. Prove
-  invariance under admissible changes of asymptotic chart and recover the
-  mass of the Schwarzschild end.
-  → black-hole-evaporation-unitarity
-
-schwarzschild-radius
-  Prove Birkhoff's theorem in spherical vacuum with Λ = 0, including the domains
-  of the Schwarzschild charts.
-  → black-hole-evaporation-unitarity
+  PalatiniVariation.equation already proves that local stationarity
+  after subtracting the boundary term is equivalent to Einstein’s equation
+  under the hypotheses in lean/FromAxioms/PalatiniVariation.lean.
+  1. Lovelock’s uniqueness theorem (vacuum energy)
+     Prove four-dimensional uniqueness for symmetric, divergence-free
+     natural metric tensors of order at most two (Lovelock 1971).
+     Establish affinity in the second derivatives and classify the
+     Lorentz-equivariant linear curvature terms without assuming a
+     Ricci-plus-metric ansatz.
+  2. Fixed boundary metric (vacuum energy and cosmological horizons)
+     Vary the Einstein–Hilbert action with a cosmological constant on a
+     region with a smooth non-null boundary. Show that the boundary term
+     cancels the remaining boundary variation when the induced metric is
+     fixed. Derive the bulk equation.
+  3. Einstein constraints and their propagation (cosmological horizons)
+     Derive the Gauss–Codazzi equations and the Hamiltonian and momentum
+     constraints for a spacelike slice. Prove constraint propagation for
+     the reduced Einstein system in wave coordinates.
+  4. ADM energy and momentum (black hole evaporation)
+     Define both quantities with explicit asymptotic falloff. Prove
+     invariance under admissible changes of asymptotic chart and recover
+     the mass of the Schwarzschild end.
+  → vacuum-energy-gravity, cosmological-horizon, black-hole-evaporation-unitarity
 
 schwarzschild-radius
-  Derive the Schwarzschild null and timelike effective potentials. Compute
-  the photon sphere, the innermost stable circular orbit and the leading
-  perihelion advance, light deflection and radar delay.
-  → vacuum-energy-gravity
+  1. Birkhoff’s theorem (black hole evaporation)
+     Prove that every spherically symmetric vacuum solution with Λ = 0 is
+     locally Schwarzschild. Specify the chart domains.
+  2. Schwarzschild orbits and light propagation (vacuum energy)
+     Derive the null and timelike effective potentials. Compute the photon
+     sphere, the innermost stable circular orbit and the leading perihelion
+     advance, light deflection and radar delay.
+  → black-hole-evaporation-unitarity, vacuum-energy-gravity
 
 light-sheet-entropy-bound
   Prove the quantum covariant entropy bound for free fields on weakly
@@ -77,43 +76,40 @@ given-modular-spectrum
   function.
 
 given-free-field-modes
-  Construct the free Maxwell field on the two-helicity photon space. Prove
-  covariance and locality of its field strength, the Maxwell equations and
-  gauge independence of its coupling to a conserved test current.
-
-given-free-field-modes
-  Reconstruct a vacuum Hilbert space, a common dense domain and local scalar
-  fields from tempered Wightman functions satisfying covariance, positivity,
-  locality, the spectrum condition and clustering. Prove uniqueness up to
-  unitary equivalence.
-
-given-free-field-modes
-  Derive the Källén–Lehmann representation of the connected vacuum two-point
-  function of a Hermitian scalar field from positivity, translation and
-  Lorentz covariance and the spectrum condition. For an isolated stable mass
-  with nonzero field overlap, identify the positive point mass in the
-  spectral measure and the residue of the propagator pole.
-
-given-free-field-modes
-  Prove the Reeh–Schlieder theorem for a vacuum representation with the
-  spectrum condition. Derive separation for a bounded region from cyclicity
-  of its spacelike complement and locality.
-
-given-free-field-modes
-  Prove Haag’s theorem for scalar fields with the required vacuum,
-  covariance and equal-time unitary equivalence assumptions. Show what goes
-  wrong with a global interaction picture relative to a free field of fixed
-  mass.
+  1. Free Maxwell field
+     Construct the field on the two-helicity photon space. Prove covariance
+     and locality of its field strength, the Maxwell equations and gauge
+     independence of its coupling to a conserved test current.
+  2. Wightman reconstruction
+     Construct a vacuum Hilbert space, a common dense domain and local
+     scalar fields from tempered Wightman functions satisfying covariance,
+     positivity, locality, the spectrum condition and clustering. Prove
+     uniqueness up to unitary equivalence.
+  3. Källén–Lehmann spectral representation
+     Derive the spectral measure for the connected vacuum two-point function
+     of a Hermitian scalar field from positivity, translation and Lorentz
+     covariance and the spectrum condition. For an isolated stable mass with
+     nonzero field overlap, identify the positive point mass in the spectral
+     measure and the residue of the propagator pole.
+  4. Reeh–Schlieder theorem
+     Prove local cyclicity of the vacuum under the spectrum condition.
+     Derive separation for a bounded region from cyclicity of its spacelike
+     complement and locality.
+  5. Haag’s theorem
+     Under the required vacuum, covariance and equal-time unitary
+     equivalence assumptions, prove that a scalar field equivalent at one
+     time to a free field of fixed mass must itself be free. Explain the
+     obstruction to a global interaction picture.
 
 given-opposing-light-sheets
-  For a finite boost of a uniform perfect-fluid slab compute the two null
-  entropy fluxes, the stress contractions and affine widths. Check the
-  transformation of the integrated focusing estimate.
-
-given-opposing-light-sheets
-  For opposite light sheets of an isolated slab, prove equality of the
-  entropy fluxes and match the focusing budgets. State the weak-gravity and
-  shear assumptions.
+  1. Boosted slab
+     For a finite boost of a uniform perfect-fluid slab compute the two null
+     entropy fluxes, the stress contractions and affine widths. Check the
+     transformation of the integrated focusing estimate.
+  2. Matching opposite light sheets
+     For opposite light sheets of an isolated slab, prove equality of the
+     entropy fluxes and match the focusing budgets. State the weak-gravity
+     and shear assumptions.
 
 given-jacobson-heat-law
   Prove the first variation of entanglement entropy about a faithful
@@ -229,291 +225,248 @@ given-collision-tests
   network.
 
 given-scattering-process
-  Establish the hypotheses for a regular hard process and observed external
-  lines. Use on-shell external lines with nonzero momentum denominators and
-  a massless emitted momentum. The hard interaction is differentiable and
-  the projected linear equations have regular inverses. The observed
-  amplitude solves these equations at sufficiently small positive
-  frequency. Comparing frames also requires covariant data and a nonzero
-  hard amplitude.
+  Specify a hard scattering process with a massless emitted momentum. The
+  observed external lines must be on shell with nonzero momentum
+  denominators. The hard interaction is differentiable and the projected
+  linear equations have regular inverses. The observed amplitude solves
+  these equations at sufficiently small positive frequency. Comparing frames
+  also requires covariant data and a nonzero hard amplitude.
 
 given-interacting-field-model
-  Establish the hypotheses for interacting fields and their vacuum spectra.
-  Assume linear smeared fields on a common domain with a cyclic vacuum and
-  symmetric spacelike separation. Taking the adjoint twice returns the same
-  component and preserves its two spin weights. Their sum has the parity of
-  twice the spin.
+  Specify the vacuum spectrum and linear smeared fields of the interacting
+  model on a common domain with a cyclic vacuum and symmetric spacelike
+  separation. Taking the adjoint twice returns the same component and
+  preserves its two spin weights. Their sum has the parity of twice the
+  spin.
 
 given-paired-field-access
-  Establish the hypotheses for control, readout and translations of paired
-  fields. Assume two copies of the field, local reversible pulses
-  preserving inner products, and access to a binary interference test at
-  two phases. The first variations of the pulses couple to the two real
-  components of a field product. Spatial translations preserve the vacuum
-  and act isometrically. Lean derives the required readout and control of
-  field products.
+  For two copies of the field, supply local reversible pulses that preserve
+  inner products and a binary interference test at two phases. The first
+  variations of the pulses couple to the two real components of a field
+  product. Spatial translations preserve the vacuum and act isometrically.
+  Lean derives the required readout and control of field products.
 
 given-spacelike-field-tests
-  Establish the hypotheses for spacelike tests for an active field
-  component. At least one field component acts nontrivially. For it, assume
-  a sequence of pairs of real tests at spacelike separation. Their Fourier
-  products have the specified longitudinal form and a bounded continuous
-  transverse profile equal to one at zero. The width is finite at each
-  step.
+  For a field component that acts nontrivially, construct a sequence of
+  pairs of real tests at spacelike separation. Their Fourier products have
+  the specified longitudinal form and a bounded continuous transverse
+  profile equal to one at zero. The width is finite at each step.
 
 given-convergent-laboratory-data
-  Establish the hypotheses for convergent averages of finite laboratory
-  histories. Use an algebra of histories with composition, superposition
-  and reversal. At each resolution supply a finite matrix realization and
-  an allowed preparation. For each history its average converges as the
-  resolution increases. A separate construction of jointly approximable
-  states uses the same finite experiments and does not require this
-  convergence.
+  Use an algebra of finite laboratory histories with composition,
+  superposition and reversal. At each resolution supply a finite matrix
+  realization and an allowed preparation. Verify convergence of each
+  history’s average as the resolution increases. A separate construction of
+  jointly approximable states uses the same finite experiments and does not
+  require this convergence.
 
 given-history-translation-spectra
-  Establish the hypotheses for laboratory histories and spectra along two
-  time directions. Finite histories generate the algebra. Their
+  Show that finite laboratory histories generate the algebra. Their
   translations preserve spacelike separation and move sufficiently distant
   tests apart. Translating an experiment preserves its limiting averages.
   Matrix elements have integrable spectral representations in each of two
-  timelike directions. The energy in each compact window is nonnegative.
-  The version without convergence requires linear combinations of isometric
+  timelike directions. The energy in each compact window is nonnegative. The
+  version without convergence requires linear combinations of isometric
   operations and asymptotic agreement between translated and original
   averages.
 
 given-fermion-family
-  Establish the hypotheses for the fermion family used in the charge
-  calculation. Specify the particle types and weak and colour
-  representations in one family. The anomaly calculation constrains the
-  charges for this choice. It leaves the number of copies undetermined.
+  Specify the particle types and weak and colour representations in one
+  family. The anomaly calculation constrains the charges for this choice. It
+  leaves the number of copies undetermined.
 
 given-free-light-mode
-  Establish the hypotheses for a free lightlike mode with nonzero field
-  strength. The two-vector model admits a free wave with null momentum and
+  Show that the two-vector model admits a free wave with null momentum and
   nonzero field strength. With stability this fixes the mass term of the
   light mode.
 
 given-charged-species
-  Establish the hypotheses for the exchange calculation uses a nonzero
-  electric charge. For two like charges the exchange proof uses a charge
-  different from zero. It does not determine which particles carry that
-  charge.
+  Supply a species with nonzero electric charge for the calculation of
+  exchange between two like charges.
 
 given-regular-metric-response
-  Establish the hypotheses for regularity and symmetry of the weak
-  response. The general estimate assumes a linear response on perturbations
-  that is four times continuously differentiable at zero momentum, frame
-  covariant, symmetric and transverse. Lean separately verifies these
-  properties for the response obtained from the metric action.
+  Verify that the weak response is linear in the perturbation, four times
+  continuously differentiable at zero momentum, frame covariant, symmetric
+  and transverse. Lean separately verifies these properties for the response
+  obtained from the metric action.
 
 given-wave-spectrum
-  Establish the hypotheses for the momentum spectrum covers the observable
-  waves. For the general stability argument, the momentum spectrum
-  transforms covariantly. For each observable wave at least one sign of its
-  momentum lies in the closure of this spectrum. The helicity and curvature
-  packet construction supplies an example. The energy floor comes from S3.
+  Verify covariance of the momentum spectrum for the general stability
+  argument. For each observable wave at least one sign of its momentum lies
+  in the closure of this spectrum. The helicity and curvature packet
+  construction supplies an example. A22 provides the energy lower bound.
 
 given-connected-collisions
   Prove that a chain of physically available deflecting collisions connects
   any two species in the proposed gravitational channel.
 
 given-two-derivative-electromagnetism
-  Establish the hypotheses for two derivatives in the vector field
-  equation. The general argument restricts the flat equation to two
-  derivatives and calibrates a local first-order law on affine fields. For
-  the specified two-vector model the inputs are the local quadratic action,
-  the energy trials and the momentum range below the heavy mass. The energy
-  floor restricts the coefficients. A free light wave selects the massless
-  branch.
+  Restrict the flat vector field equation to two derivatives and calibrate a
+  local first-order law on affine fields. For the specified two-vector model
+  the inputs are the local quadratic action, the energy trials and the
+  momentum range below the heavy mass. The energy floor restricts the
+  coefficients. A free light wave selects the massless branch.
 
 given-chiral-measure-invariance
-  Establish the hypotheses for gauge invariance of a regulated chiral
-  measure. For the general multiplet calculation, supply the allowed
-  representations, the regulated chiral mode counts and two backgrounds
-  whose chiral indices differ. Assume the measure is invariant under the
+  For the general multiplet calculation, supply the allowed representations,
+  the regulated chiral mode counts and two backgrounds whose chiral indices
+  differ. Verify that the regulated chiral measure is invariant under the
   specified gauge rotations in both backgrounds. The four charge sums are
   then consequences.
 
 given-polarization-intensities
-  Establish the hypotheses for polarization intensity comparisons in two
-  probes. Take the chiral mode and level-crossing model on a magnetic
-  torus. Each of two probes has normalized spatial profiles, a detector
-  geometry and an offset common to the three polarization settings. For
-  each probe the intensity differences between the shifted settings
-  \(+1,-1\) and the original setting \(0\) must tend to zero as the array
-  grows.
+  Take the chiral mode and level-crossing model on a magnetic torus. Each of
+  two probes has normalized spatial profiles, a detector geometry and an
+  offset common to the three polarization settings. For each probe the
+  intensity differences between the shifted settings \(+1,-1\) and the
+  original setting \(0\) must tend to zero as the array grows.
 
 given-chiral-flux-balance
-  Establish the hypotheses for local electric flux balance in the two flat
-  probes. In the magnetic torus model take the chiral mode equation,
-  longitudinal levels and normalized crossing profiles. For arbitrarily
-  large compatible arrays, assume an electric flux whose divergence at each
-  cell equals the transferred charge. Require this for both probe settings.
-  The intensity argument can instead construct such fluxes from the
-  measured charges.
+  For the two flat probes in the magnetic torus model, specify the chiral
+  mode equation, longitudinal levels and normalized crossing profiles. For
+  arbitrarily large compatible arrays, assume an electric flux whose
+  divergence at each cell equals the transferred charge. Require this for
+  both probe settings. The intensity argument can instead construct such
+  fluxes from the measured charges.
 
 given-frame-detector-sources
-  Establish the hypotheses for realizable crossing currents for a two-level
-  detector. Assume both crossing-current probes can be realized on
+  Realize both crossing-current probes for a two-level detector on
   arbitrarily large compatible arrays. Each cell supplies an outgoing
-  straight current away from the pole, with a regular background. The same
-  detector observes the same run in every allowed frame. S1 fixes the click
-  probability in that comparison.
+  straight current away from the pole, with a regular background. Identify
+  the same local detector protocol and click event in each local inertial
+  frame so that A19 applies.
 
 given-action-symmetries
-  Establish the hypotheses for field content, symmetries and conjugation of
-  the local action. Use identical minimal fermion families and one Higgs
-  doublet. Write local field products after integration by parts. Each
-  derivative acts on a field. Require the stated Lorentz index balance,
-  field-strength contractions and gauge invariance. For the finite
-  quadratic model, specify a finite set of sources with allowed vertices
-  and linear readouts. Zero coefficients contribute nothing and conjugate
-  Yukawa terms give conjugate values.
+  Use identical minimal fermion families and one Higgs doublet. Write the
+  local action in field products after integration by parts. Each derivative
+  acts on a field. Require the stated Lorentz index balance, field-strength
+  contractions and gauge invariance. For the finite quadratic model, specify
+  a finite set of sources with allowed vertices and linear readouts. Zero
+  coefficients contribute nothing and conjugate Yukawa terms give conjugate
+  values.
 
 given-convergent-local-expansion
-  Establish the hypotheses for existence and absolute convergence of the
-  local expansion. Assume that the action density admits the specified
-  expansion in local field products and that the sum of the absolute values
-  of the evaluated terms is finite at the evaluation point. The two
-  rescalings range from zero to one. The general error estimate takes this
-  as input. For a finite stable quadratic model with allowed sources, a
-  separate proof derives convergence. The finite polynomial classification
-  needs no infinite series.
+  Verify that the action density admits the specified expansion in local
+  field products and that the sum of the absolute values of the evaluated
+  terms is finite at the evaluation point. The two rescalings range from
+  zero to one. The general error estimate takes this as input. For a finite
+  stable quadratic model with allowed sources, a separate proof derives
+  convergence. The finite polynomial classification needs no infinite
+  series.
 
 given-electroweak-parameters
-  Establish the hypotheses for the neutral Higgs vacuum, couplings and
-  family matrices. Use one Higgs doublet with neutral vacuum value
-  \(v/\sqrt 2\), \(v>0\), a positive weak coupling and a hypercharge
-  coupling. Each allowed Yukawa term has its own complex matrix. The quark
-  mixing calculation uses three families. Distinct mass eigenvalues are
-  needed to reduce the ambiguity in a mass basis to phases.
+  Use one Higgs doublet with neutral vacuum value \(v/\sqrt 2\), \(v>0\), a
+  positive weak coupling and a hypercharge coupling. Each allowed Yukawa
+  term has its own complex matrix. The quark mixing calculation uses three
+  families. Distinct mass eigenvalues are needed to reduce the ambiguity in
+  a mass basis to phases.
 
 given-collider-response-scale
-  Establish the hypotheses for a Planck-scale lower bound and controlled
-  mixing. For the coupled stationary response, assume the heavy operator
+  For the coupled stationary response, verify that the heavy operator
   stretches every vector by at least the squared Planck energy and the
   product of the mixing norms is at most one. The single-response version
   assumes the resulting operator norm bound directly. The numerical
   comparison uses energies up to 13.6 TeV.
 
 given-horizon-thermometry
-  Establish the hypotheses for reading the field correlator as a
-  temperature. The worldline calculation reads the least imaginary period
-  of the correlator as a temperature. The wedge proof derives the KMS
-  condition separately. The one-dimensional scalar model now derives the
-  mode normalization and occupation. Applying that model to a particular
-  detector requires the corresponding coupling and calibration.
+  Justify inferring a temperature from the least imaginary period of the
+  worldline correlator. The wedge proof derives the KMS condition
+  separately. The one-dimensional scalar model now derives the mode
+  normalization and occupation. Applying that model to a particular detector
+  requires the corresponding coupling and calibration.
 
 given-scalar-wedge-vacuum
-  Establish the hypotheses for a cyclic Gaussian vacuum and its scalar
-  spectrum. Assume the scalar Weyl relations, a cyclic Gaussian vacuum, and
-  a tempered spectral measure supported in the forward cone. The measure is
+  Verify the scalar Weyl relations and supply a cyclic Gaussian vacuum and a
+  tempered spectral measure supported in the forward cone. The measure is
   invariant under the stated boosts and transverse rotation. These data
-  determine the correlation function before any thermal relation is
-  imposed.
+  determine the correlation function before any thermal relation is imposed.
 
 given-null-generator
-  Establish the hypotheses for a finite null geodesic in a smooth metric.
   Supply a smooth symmetric metric and its inverse, a finite geodesic and
   its velocity. In the initial orthonormal chart the velocity is null and
   nonzero. Lean constructs the transported screen and controls the first
   caustic.
 
 given-stationary-horizon-geometry
-  Establish the hypotheses for stationary bifurcation surface and the Wald
-  prescription. Use the Wald definition of entropy for the Einstein action.
-  On almost every surface patch assume an adapted frame, the field
-  equations and covariance. The horizon generator vanishes there with a
-  fixed nonzero surface gravity. The area coefficient is then derived from
-  the charge.
+  Apply the Wald definition of entropy for the Einstein action on a
+  stationary bifurcation surface. On almost every surface patch assume an
+  adapted frame, the field equations and covariance. The horizon generator
+  vanishes there with a fixed nonzero surface gravity. The area coefficient
+  is then derived from the charge.
 
 given-stable-quadratic-energy
-  Establish the hypotheses for a finite quadratic model with nonnegative
-  energy. Use a finite-dimensional real inner product space and a symmetric
-  linear operator. The quadratic energy is nonnegative after subtracting
-  the vacuum energy. The massive-mode equation uses a standard kinetic
-  term. No positive lower bound on the nonzero eigenvalues is supplied.
+  Use a finite-dimensional real inner product space and a symmetric linear
+  operator. Verify that the quadratic energy is nonnegative after
+  subtracting the vacuum energy. The massive-mode equation uses a standard
+  kinetic term. No positive lower bound on the nonzero eigenvalues is
+  supplied.
 
 given-neutral-decay-model
-  Establish the hypotheses for light neutral channels and the tree-level
-  decay rule. Use the massless Weyl spin densities, three polarizations for
-  a Z at rest, relativistic normalization and the leading two-body decay
-  rule. Specify which colourless neutral components are light enough to
-  count. For the inclusive rate, use a unitary mixing matrix and include
-  every accessible neutrino and antineutrino pair.
+  Use the massless Weyl spin densities, three polarizations for a Z at rest,
+  relativistic normalization and the tree-level two-body decay rule. Specify
+  which colourless neutral components are light enough to count. For the
+  inclusive rate, use a unitary mixing matrix and include every accessible
+  neutrino and antineutrino pair.
 
 given-radiation-background
-  Establish the hypotheses for radiation-dominated expansion and a thermal
-  bath. Take one massive species at rest and two opposite radiation beams,
-  with only pair annihilation and its inverse. Prescribe the thermal bath
-  and radiation-dominated expansion. The abundance obeys the number
-  balance, stays nonnegative and starts in equilibrium. The residual
-  reaction rate after the chosen starting point is bounded.
+  Take one massive species at rest and two opposite radiation beams, with
+  only pair annihilation and its inverse. Prescribe the thermal bath and
+  radiation-dominated expansion. The abundance obeys the number balance,
+  stays nonnegative and starts in equilibrium. The residual reaction rate
+  after the chosen starting point is bounded.
 
 given-boltzmann-equation
-  Establish the hypotheses for relativistic transport in a dilute gas. Use
-  a positive distribution of particles satisfying the kinetic equation for
-  reversible binary collisions. The collision integral is finite and the
-  entropy current can be differentiated under the integral.
+  For a dilute relativistic gas, supply a positive particle distribution
+  satisfying the kinetic equation for reversible binary collisions. The
+  collision integral is finite and the entropy current can be differentiated
+  under the integral.
 
 given-gas-sheet-controls
-  Establish the hypotheses for gas and geometry along a light ray. Take
-  particles on a mass shell. Bound how quickly each occupation varies and
-  control the count and occupations at the first cut. Assume a regular
-  twist-free beam with geodesic deviation and the null Einstein equation
-  for this gas.
+  Take particles on a mass shell. Bound how quickly each occupation varies
+  and control the count and occupations at the first cut. Assume a regular
+  twist-free beam with geodesic deviation and the null Einstein equation for
+  this gas.
 
 given-entropy-flux-bounds
-  Establish the hypotheses for entropy flux conditions for general matter.
-  For general matter, assume a differentiable entropy flux on each ray. Its
-  initial value fits within the rate of area loss, and its derivative is at
-  most \(2\pi/\hbar\) times the null energy density. For slowly varying
-  radiation on a suitable cut, Lean derives both inequalities separately.
-  We use \(c=k_B=1\).
+  For general matter, verify that the entropy flux on each ray is
+  differentiable. Its initial value fits within the rate of area loss, and
+  its derivative is at most \(2\pi/\hbar\) times the null energy density.
+  For slowly varying radiation on a suitable cut, Lean derives both
+  inequalities separately. We use \(c=k_B=1\).
 
 given-radiation-profile
-  Establish the hypotheses for slow changes in temperature and velocity.
   Use perfect radiation with pressure \(aT^4\) for positive \(a,T\). Assume
   a differentiable temperature and future-directed unit fluid velocity.
   Bound changes in the temperature and the frequency \(\omega\) measured by
   the fluid along the ray.
 
 given-radiation-cut
-  Establish the hypotheses for an interior cut after enough focusing.
   Choose an interior cut at affine distance \(c\) on an initially
   nonexpanding beam. Before the cut the null energy density stays at least
   half as large as at the cut. Allow at least a local thermal length for
   focusing.
 
 given-localized-record
-  Establish the hypotheses for a localized uniform record in the causal
-  past of the sheet. Each of the \(W\) messages has probability \(1/W\).
-  Supply integrable position weights in a region covered by the causal past
-  of the sheet. The local entropy density on the initial slice is at least
-  the record contribution from those weights.
+  Assign each of the \(W\) messages probability \(1/W\). Supply integrable
+  position weights in a region covered by the causal past of the sheet. The
+  local entropy density on the initial slice is at least the record
+  contribution from those weights.
 
 given-closed-entropy-current
-  Establish the hypotheses for a causal entropy current with no net outward
-  leakage. The current obeys the local second law, matches the area and
-  normal flux of the light sheet and has integrable totals. The net flux
-  through each of the end and side boundaries is nonpositive. The version
-  with leakage keeps both terms in the bound.
+  Construct a causal entropy current that obeys the local second law,
+  matches the area and normal flux of the light sheet and has integrable
+  totals. The net flux through each of the end and side boundaries is
+  nonpositive. The version with leakage keeps both terms in the bound.
 
 given-isolated-rest-frame-slab
-  Establish the hypotheses for an isolated body in its rest frame. The
-  stress sampled by the beams comes from an isolated body. Energy and
-  momentum are conserved with the stated boundary conditions and the total
-  spatial momentum vanishes in the chosen frame. With these conditions the
-  energy in the width bound is the rest mass.
+  Verify that the beams sample the stress of an isolated body in its rest
+  frame. Energy and momentum are conserved with the stated boundary
+  conditions and the total spatial momentum vanishes in the chosen frame.
+  With these conditions the energy in the width bound is the rest mass.
 
 given-ads-einstein-equation
-  Establish the hypotheses for einstein gravity with a negative
-  cosmological constant. Take as the law of motion Einstein’s vacuum
-  equation with a negative cosmological constant. It is the vacuum case of
-  the field equation obtained by varying the gravitational action. The
-  number of dimensions and the sign of \(\Lambda\) are a choice of model:
-  S1 to S4 describe four dimensions, and the measured \(\Lambda\) is
-  positive.
+  Use the vacuum Einstein equation obtained by varying the gravitational
+  action. Specify the dimension and take \(\Lambda<0\) for the AdS model.
 
 OTHER SOLVED
 ============
@@ -582,55 +535,70 @@ singlet-projective-visibility
   https://arxiv.org/abs/2302.04721.
 
 perfect-readout-capacity
-  For a finite error-correcting code prove the equivalence between
-  correcting a known erasure and reconstructing logical observables on its
-  complement. Construct a small code with complementary boundary regions and
-  calculate its entropy formula.
+  1. For a finite error-correcting code prove the equivalence between
+     correcting a known erasure and reconstructing logical observables on
+     its complement. Construct a small code with complementary boundary
+     regions and calculate its entropy formula.
+  2. For a finite classical-to-quantum memoryless channel prove the coding
+     theorem with collective decoding. Relate the asymptotic rate to the
+     optimized Holevo information and prove the converse.
 
 ads-interval-entropy
-  For static holographic surfaces with a common regulator prove strong
-  subadditivity and monogamy of mutual information by cutting and
-  recombining homologous surfaces. Derive the two-interval transition in
-  vacuum AdS₃.
+  1. For static holographic surfaces with a common regulator prove strong
+     subadditivity and monogamy of mutual information by cutting and
+     recombining homologous surfaces. Derive the two-interval transition in
+     vacuum AdS₃.
+  2. Derive the single-interval vacuum and thermal entropies in a
+     two-dimensional conformal theory under the replica continuation
+     assumptions. Match the cutoff and normalization to regulated AdS₃ and
+     BTZ geodesic lengths.
+  3. In an AdS black-hole model coupled to a bath, derive the change of
+     quantum extremal surface and the rise and fall of radiation entropy.
+  4. For a one-dimensional finite-range spin chain with bounded local
+     dimension, a unique ground state and a uniform spectral gap, prove
+     exponential clustering and a cut-independent bound on the entropy of an
+     interval.
 
 finite-quantum-reconstruction
-  Derive the Knill–Laflamme criterion for exact error correction on a
-  subspace. Construct a recovery channel and apply it to a code correcting
-  one arbitrary qubit error.
-
-ads-interval-entropy
-  Derive the single-interval vacuum and thermal entropies in a
-  two-dimensional conformal theory under the replica continuation
-  assumptions. Match the cutoff and normalization to regulated AdS₃ and BTZ
-  geodesic lengths.
+  1. Derive the Knill–Laflamme criterion for exact error correction on a
+     subspace. Construct a recovery channel and apply it to a code
+     correcting one arbitrary qubit error.
+  2. Prove the equivalence between complete positivity, a positive Choi
+     matrix and a Kraus representation in finite dimensions. Determine the
+     minimum number of Kraus operators from the Choi rank.
+  3. Construct a finite Stinespring dilation of every channel and prove
+     uniqueness of the minimal dilation up to a unitary on the environment.
+     Give a unitary implementation with a pure auxiliary input.
+  4. Prove the capacity of the flagged quantum erasure channel, including
+     the zero-capacity regime from antidegradability. Construct codes
+     approaching the positive rate and prove the converse.
+  5. Starting from an affine deterministic transformation on density
+     matrices, derive its unique complex-linear trace-preserving extension.
+     Show that consistency with an idle reference of input dimension forces
+     complete positivity. Use transposition to exhibit the gap between
+     positivity and complete positivity.
+  6. Prove the no-broadcasting theorem for a finite family of density
+     operators. Recover the exact cloning criterion for pure states and
+     construct a broadcasting operation for commuting states.
 
 ads-scalar-modes
-  Derive the scalar boundary source and operator dimension from the holographic
-  generating functional with specified boundary conditions.
-
-ads-scalar-modes
-  Reconstruct a free bulk scalar from its boundary modes using the explicit
-  smearing kernel and its domain of validity.
-
-finite-quantum-reconstruction
-  Prove the equivalence between complete positivity, a positive Choi matrix
-  and a Kraus representation in finite dimensions. Determine the minimum
-  number of Kraus operators from the Choi rank.
+  1. Derive the scalar boundary source and operator dimension from the
+     holographic generating functional with specified boundary conditions.
+  2. Reconstruct a free bulk scalar from its boundary modes using the
+     explicit smearing kernel and its domain of validity.
+  3. Derive the normalizable scalar modes in global AdS with reflecting
+     boundary conditions. Establish the Breitenlohner–Freedman bound by an
+     energy estimate and identify the mass window for alternative boundary
+     conditions.
 
 purification
-  Prove the Schmidt decomposition and unitary freedom of purifications after
-  enlarging the smaller environment. Show how every finite ensemble of the
-  reduced state is realized by a measurement of a purifying system.
-
-finite-quantum-reconstruction
-  Construct a finite Stinespring dilation of every channel and prove
-  uniqueness of the minimal dilation up to a unitary on the environment.
-  Give a unitary implementation with a pure auxiliary input.
-
-purification
-  Derive Uhlmann’s fidelity formula and quantitative bounds relating
-  fidelity and trace distance. Prove contraction of trace distance and
-  monotonicity of fidelity under physical channels.
+  1. Prove the Schmidt decomposition and unitary freedom of purifications
+     after enlarging the smaller environment. Show how every finite ensemble
+     of the reduced state is realized by a measurement of a purifying
+     system.
+  2. Derive Uhlmann’s fidelity formula and quantitative bounds relating
+     fidelity and trace distance. Prove contraction of trace distance and
+     monotonicity of fidelity under physical channels.
 
 strong-subadditivity
   Characterize equality in relative-entropy data processing using the Petz
@@ -649,50 +617,66 @@ brown-henneaux-central-charge
   with the Brown–Henneaux central term and recover the vacuum shift.
 
 measurement-disturbance
-  Characterize the repeatable instruments for a finite sharp measurement.
-  Derive the Lüders update when all commuting observables are undisturbed
-  and exhibit the freedom within a degenerate eigenspace without that
-  condition.
+  1. Characterize the repeatable instruments for a finite sharp measurement.
+     Derive the Lüders update when all commuting observables are undisturbed
+     and exhibit the freedom within a degenerate eigenspace without that
+     condition.
+  2. Prove the Helstrom bound for binary state discrimination with unequal
+     priors. Construct the optimal measurement and characterize when the
+     error vanishes.
+  3. Derive exponential decay of off-diagonal elements for a solvable
+     dephasing model. Relate the coherence factor to the overlap of
+     environment states and quantify the distinguishability of the two
+     possible records.
 
 projective-measurement
-  Derive the dilation of a finite quantum instrument to a unitary coupling
-  and a pointer measurement. Exhibit two instruments with the same effects
-  and different conditional output states.
+  1. Derive the dilation of a finite quantum instrument to a unitary
+     coupling and a pointer measurement. Exhibit two instruments with the
+     same effects and different conditional output states.
+  2. Construct a Naimark dilation for an arbitrary finite positive operator
+     valued measurement. Recover the measurement probabilities by
+     compressing orthogonal projectors to the input space.
 
 equal-subsystem-entropies
-  Derive Page’s mean subsystem entropy for a Haar-random bipartite pure
-  state. Bound fluctuations and identify the regime of near-maximal entropy
-  as the subsystem dimensions cross.
-
-ads-scalar-modes
-  Derive the normalizable scalar modes in global AdS with reflecting
-  boundary conditions. Establish the Breitenlohner–Freedman bound by an
-  energy estimate and identify the mass window for alternative boundary
-  conditions.
+  1. Derive Page’s mean subsystem entropy for a Haar-random bipartite pure
+     state. Bound fluctuations and identify the regime of near-maximal
+     entropy as the subsystem dimensions cross.
+  2. Prove entanglement concentration and dilution for independent copies of
+     a bipartite pure state. Identify the limiting rate of singlet
+     conversion with the reduced entropy in bits.
 
 locc-entanglement
-  Prove the partial transpose test for separability and its converse for two
-  qubits. Compute the exact separability threshold of the noisy singlet and
-  compare it with the CHSH threshold.
+  1. Prove the partial transpose test for separability and its converse for
+     two qubits. Compute the exact separability threshold of the noisy
+     singlet and compare it with the CHSH threshold.
+  2. Prove the majorization criterion for deterministic transformations
+     between bipartite pure states by local operations and classical
+     communication. Construct the protocol for a single two-level mixing
+     step.
 
 singlet-chsh-violation
   Derive the optimal CHSH value for every two-qubit density matrix from the
   two largest squared singular values of its correlation matrix. Determine
   the full CHSH violation threshold for the noisy singlet.
 
-finite-quantum-reconstruction
-  Prove the capacity of the flagged quantum erasure channel, including the
-  zero-capacity regime from antidegradability. Construct codes approaching
-  the positive rate and prove the converse.
-
 no-signalling
-  Derive the no-signalling constraints on the Choi matrix of a circuit with
-  a definite causal order. Prove the recursive normalization conditions and
-  realize an admissible finite comb by a sequence of channels with memory.
-
-ads-interval-entropy
-  In an AdS black-hole model coupled to a bath, derive the change of quantum
-  extremal surface and the rise and fall of radiation entropy.
+  1. Derive the no-signalling constraints on the Choi matrix of a circuit
+     with a definite causal order. Prove the recursive normalization
+     conditions and realize an admissible finite comb by a sequence of
+     channels with memory.
+  2. Show that a unital operation with local Kraus operators fixes every
+     spacelike observable. Prove explicitly how conditioning on a selected
+     outcome can change the distant state without changing its unconditioned
+     statistics.
+  3. Prove spacelike commutation of local observables and no signalling for
+     operations supported in spacelike separated regions.
+  4. Prove a Lieb–Robinson bound for bounded finite-range spin interactions.
+     Construct the infinite-volume evolution of local observables and
+     estimate the commutator outside the effective propagation cone.
+  5. Derive the teleportation channel with its classical correction and the
+     uniform distribution of the sender’s outcomes. Prove that the
+     receiver’s state is input-independent before the classical record
+     arrives.
 
 ads3-boundary-reconstruction
   Determine when the two chiral functions in the local reconstruction
@@ -707,36 +691,16 @@ bekenstein-bound
   bound.
 
 anti-de-sitter-metric
-  Construct the universal cover of the global AdS hyperboloid. Relate its
-  embedding, global and Poincaré coordinates and identify the part of the
-  conformal boundary visible from the patch.
+  1. Construct the universal cover of the global AdS hyperboloid. Relate its
+     embedding, global and Poincaré coordinates and identify the part of the
+     conformal boundary visible from the patch.
+  2. Specialize the Maxwell equation, current conservation and field stress
+     to the Poincaré metric in anti-de Sitter space.
 
 tsirelson-bound
   Prove that maximal CHSH violation identifies a singlet and the effective
   measurements up to local isometries and auxiliary systems. Bound the
   extraction error for near-maximal violation.
-
-measurement-disturbance
-  Prove the Helstrom bound for binary state discrimination with unequal
-  priors. Construct the optimal measurement and characterize when the error
-  vanishes.
-
-locc-entanglement
-  Prove the majorization criterion for deterministic transformations between
-  bipartite pure states by local operations and classical communication.
-  Construct the protocol for a single two-level mixing step.
-
-finite-quantum-reconstruction
-  Starting from an affine deterministic transformation on density matrices,
-  derive its unique complex-linear trace-preserving extension. Show that
-  consistency with an idle reference of input dimension forces complete
-  positivity. Use transposition to exhibit the gap between positivity and
-  complete positivity.
-
-projective-measurement
-  Construct a Naimark dilation for an arbitrary finite positive operator
-  valued measurement. Recover the measurement probabilities by compressing
-  orthogonal projectors to the input space.
 
 horizon-bound-equality
   For a two-level memory coupled to a sequence of thermal qubits construct a
@@ -748,11 +712,6 @@ light-sheet-entropy-bound
   in the regime of locally stationary cuts. State the subtraction and
   transverse localization used in the second entropy variation.
 
-finite-quantum-reconstruction
-  Prove the no-broadcasting theorem for a finite family of density
-  operators. Recover the exact cloning criterion for pure states and
-  construct a broadcasting operation for commuting states.
-
 ads-killing-fields
   Integrate the two local sl₂ actions to the connected isometry action on
   global AdS₃. Determine its kernel on the hyperboloid and describe the
@@ -763,26 +722,10 @@ hawking-page-transition
   nonrotating BTZ fillings with the same boundary torus. Take the cutoff
   away and determine the transition temperature and latent heat.
 
-equal-subsystem-entropies
-  Prove entanglement concentration and dilution for independent copies of a
-  bipartite pure state. Identify the limiting rate of singlet conversion
-  with the reduced entropy in bits.
-
-measurement-disturbance
-  Derive exponential decay of off-diagonal elements for a solvable dephasing
-  model. Relate the coherence factor to the overlap of environment states
-  and quantify the distinguishability of the two possible records.
-
 rotating-btz-black-hole
   Construct the rotating BTZ quotient and its causally regular exterior.
   Derive the inner and outer horizon radii, the extremal bound and the
   angular chemical potential from the identified metric.
-
-no-signalling
-  Show that a unital operation with local Kraus operators fixes every
-  spacelike observable. Prove explicitly how conditioning on a selected
-  outcome can change the distant state without changing its unconditioned
-  statistics.
 
 quantum-entropy
   Prove Schumacher compression for a memoryless quantum source with the
@@ -794,103 +737,152 @@ fixed-bit-density-obstruction
   conditional entropy and decoding error. Exhibit the two-bit protocol using
   a single qubit.
 
-perfect-readout-capacity
-  For a finite classical-to-quantum memoryless channel prove the coding
-  theorem with collective decoding. Relate the asymptotic rate to the
-  optimized Holevo information and prove the converse.
-
 conditional-entropy
   Derive the entropic uncertainty relation with quantum memory for two
   orthonormal bases. Evaluate it for mutually unbiased bases with a
   maximally entangled reference.
 
-no-signalling
-  Prove spacelike commutation of local observables and no signalling for
-  operations supported in spacelike separated regions.
-
-anti-de-sitter-metric
-  Specialize the Maxwell equation, current conservation and field stress to the
-  Poincaré metric in anti-de Sitter space.
-
 kms-boundary-condition
-  Prove the KMS characterization of a faithful finite-dimensional
-  equilibrium state for a specified Hamiltonian. Extend the calculation to
-  thermodynamic limits of local correlation functions under a stated uniform
-  strip bound.
+  1. Prove the KMS characterization of a faithful finite-dimensional
+     equilibrium state for a specified Hamiltonian. Extend the calculation
+     to thermodynamic limits of local correlation functions under a stated
+     uniform strip bound.
+  2. Compute the response of a uniformly accelerated two-level detector with
+     smooth switching. Take the long-time limit, prove detailed balance and
+     compare with the inertial vacuum response.
 
 null-geodesic-focusing
-  Prove the null area theorem for a regular future event horizon with
-  future-complete generators and null convergence. State how generator
-  endpoints affect comparisons between cuts.
-
-no-signalling
-  Prove a Lieb–Robinson bound for bounded finite-range spin interactions.
-  Construct the infinite-volume evolution of local observables and estimate
-  the commutator outside the effective propagation cone.
-
-ads-interval-entropy
-  For a one-dimensional finite-range spin chain with bounded local
-  dimension, a unique ground state and a uniform spectral gap, prove
-  exponential clustering and a cut-independent bound on the entropy of an
-  interval.
+  1. Prove the null area theorem for a regular future event horizon with
+     future-complete generators and null convergence. State how generator
+     endpoints affect comparisons between cuts.
+  2. Derive future null geodesic incompleteness from a trapped surface, null
+     convergence and a noncompact Cauchy hypersurface (Penrose).
+  3. Prove the timelike Raychaudhuri equation including shear and vorticity.
+     Derive a finite focusing time for an initially contracting
+     hypersurface-orthogonal congruence under timelike convergence.
 
 hawking-temperature
-  Derive the late-time outgoing spectrum after stellar collapse and distinguish
-  it from an equilibrium thermal state.
+  1. Derive the late-time outgoing spectrum after stellar collapse and
+     distinguish it from an equilibrium thermal state.
+  2. Derive the zeroth and first laws for a stationary Einstein–Maxwell
+     black hole. Identify the work terms for charge and angular momentum and
+     recover the area coefficient from the Hawking temperature.
+  3. Derive the greybody factor from the radial scattering problem, prove
+     the flux relation and express the luminosity at infinity in terms of
+     the transmitted occupation numbers.
 
 leading-gravity-matter-action
-  Construct the lowest-dimensional lepton-number-violating operator for the
-  specified Standard Model fields. Match its coefficient by integrating out
-  a heavy singlet neutrino and derive the light Majorana mass matrix.
-
-leading-gravity-matter-action
-  Derive charged and neutral fermion currents in the mass basis and prove
-  the absence of tree-level flavor-changing neutral currents for a unitary
-  mixing matrix. Show how degenerate masses reduce the observable mixing
-  parameters.
+  1. Construct the lowest-dimensional lepton-number-violating operator for
+     the specified Standard Model fields. Match its coefficient by
+     integrating out a heavy singlet neutrino and derive the light Majorana
+     mass matrix.
+  2. Derive charged and neutral fermion currents in the mass basis and prove
+     the absence of tree-level flavor-changing neutral currents for a
+     unitary mixing matrix. Show how degenerate masses reduce the observable
+     mixing parameters.
+  3. Integrate out the W at tree level at energies small compared to its
+     mass. Derive the Fermi coupling and the leading muon decay rate with
+     massless final leptons, including the three-body phase-space factor.
+  4. Expand the Higgs potential about a symmetry-breaking vacuum. Count
+     physical scalar modes and derive the Higgs mass, cubic and quartic
+     couplings with a fixed field normalization.
+  5. Derive vacuum neutrino oscillation probabilities from coherent
+     propagation of different mass eigenstates. Prove probability
+     conservation and the two-flavor limit. Derive the constant-density
+     matter resonance condition.
 
 horizon-temperature
-  Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a flat expanding
-  slice and compute its observer horizon.
-
-horizon-temperature
-  Characterize finite future observer horizons using ∫ dt/a(t). Show why
-  acceleration alone fails with a(t) = t log t for t > 1.
-
-einstein-equation-from-action
-  Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
-  the cosmological term under a constant shift of matter energy. Compute the
-  one-loop contribution of a massive scalar in a fixed subtraction scheme.
+  1. Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a flat
+     expanding slice and compute its observer horizon.
+  2. Characterize finite future observer horizons using ∫ dt/a(t). Show why
+     acceleration alone fails with a(t) = t log t for t > 1.
+  3. Solve the flat Friedmann equations with a single perfect fluid of
+     constant equation-of-state parameter. Derive the radiation and dust
+     exponents and classify the particle and event horizons.
 
 einstein-equation-from-action
-  Derive the Friedmann equations for a homogeneous isotropic metric and the
-  conservation law for its matter.
+  1. Vacuum stress and the cosmological term
+     Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
+     the cosmological term under a constant shift of matter energy. Compute
+     the one-loop contribution of a massive scalar in a fixed subtraction
+     scheme.
+  2. Friedmann equations
+     Derive the Friedmann equations for a homogeneous isotropic metric and
+     the conservation law for its matter.
+  3. Cosmological perturbations
+     Derive the linear gauge-invariant equations for scalar and tensor
+     perturbations of a flat expanding universe. Recover the matter-era
+     growing mode and the propagation law for gravitational waves.
+  4. Robertson–Walker geometry
+     Classify complete simply connected homogeneous and isotropic spatial
+     slices by constant sectional curvature. Derive the Robertson–Walker
+     metric under orthogonality of the comoving congruence.
+  5. Vacuum Cauchy problem
+     Prove local existence and geometric uniqueness for smooth vacuum
+     initial data satisfying the constraints. Construct the maximal globally
+     hyperbolic development and prove its uniqueness up to an isometry
+     fixing the initial slice.
+  6. Positive mass theorem
+     Prove the positive mass theorem for complete asymptotically flat
+     time-symmetric three-dimensional initial data with nonnegative scalar
+     curvature, including rigidity in the zero-mass case.
+  7. Halo rotation curves and lensing
+     Derive the rotation curve and weak lensing convergence of a spherical
+     halo with a stated density profile. Recover the enclosed mass from the
+     circular speed under the spherical Newtonian assumptions.
 
 charge-lie-algebra
-  Derive the Euclidean Wilson plaquette action and its classical continuum
-  expansion for smooth gauge fields. Prove the leading strong-coupling area
-  law for a rectangular Wilson loop at fixed lattice spacing with a
-  controlled remainder.
-
-charge-lie-algebra
-  For a compact gauge group derive the curvature, its Bianchi identity and
-  the Yang–Mills equation from the invariant kinetic action. Prove covariant
-  conservation of the source and of the combined matter and field stress.
+  1. Derive the Euclidean Wilson plaquette action and its classical
+     continuum expansion for smooth gauge fields. Prove the leading
+     strong-coupling area law for a rectangular Wilson loop at fixed lattice
+     spacing with a controlled remainder.
+  2. For a compact gauge group derive the curvature, its Bianchi identity
+     and the Yang–Mills equation from the invariant kinetic action. Prove
+     covariant conservation of the source and of the combined matter and
+     field stress.
+  3. Derive the cubic and quartic Yang–Mills vertices from the curvature
+     action. Fix a covariant gauge and derive the ghost operator, nilpotent
+     BRST transformation and the tree Slavnov–Taylor identity.
 
 charged-scalar-field
-  Derive the Euclidean reconstruction theorem for scalar Schwinger functions
-  satisfying reflection positivity and the required regularity and growth
-  bounds. Recover positive time evolution and the corresponding Minkowski
-  vacuum correlators.
+  1. Derive the Euclidean reconstruction theorem for scalar Schwinger
+     functions satisfying reflection positivity and the required regularity
+     and growth bounds. Recover positive time evolution and the
+     corresponding Minkowski vacuum correlators.
+  2. Construct a non-Gaussian massive scalar field with a stable quartic
+     interaction in two spacetime dimensions at weak coupling. Remove the
+     cutoffs, verify the field axioms and exhibit a nonzero connected
+     four-point function.
+  3. Derive the LSZ reduction formula for stable massive scalar particles.
+     Recover the scattering amplitude from time-ordered correlation
+     functions, including the mass-shell limits and one residue factor per
+     external leg.
+  4. Prove the forest subtraction formula for massive four-dimensional
+     scalar perturbation theory at nonexceptional momenta. Establish
+     convergence at each fixed order with overlapping ultraviolet
+     subdivergences.
+  5. Quantize the linear scalar perturbation of a single slowly rolling
+     field. Normalize the adiabatic vacuum and derive the leading scalar and
+     tensor spectra with the slow-roll approximation stated.
 
 free-lattice-field
-  Construct the continuum limit of the lattice field as a smeared operator.
-  Control the commutator and the vacuum correlations.
-
-free-lattice-field
-  Derive the vacuum covariance matrices of lattice positions and momenta
-  from the stiffness matrix. Compute the characteristic function of a real
-  linear combination and prove Wick factorization of all vacuum moments.
+  1. Construct the continuum limit of the lattice field as a smeared
+     operator. Control the commutator and the vacuum correlations.
+  2. Derive the vacuum covariance matrices of lattice positions and momenta
+     from the stiffness matrix. Compute the characteristic function of a
+     real linear combination and prove Wick factorization of all vacuum
+     moments.
+  3. Take the infinite-volume limit of a massive periodic scalar field on
+     Schwartz test functions. Prove independence of the chosen boxes and
+     identify the limiting vacuum two-point distribution and its Fourier
+     support.
+  4. Treat the massless scalar limit in three spatial dimensions on test
+     functions. Isolate the periodic zero mode and determine which local
+     observables admit a limit when the mass regulator is removed.
+  5. For positive stiffness prove that the finite occupation vectors are a
+     core for the lattice Hamiltonian. Prove compactness of its resolvent
+     and completeness of its eigenvectors, with the exact level
+     multiplicities.
 
 lattice-dispersion
   Prove convergence of wave packet evolution as the grid spacing tends to
@@ -908,99 +900,58 @@ entropy-to-record-count
   below the Shannon entropy rate.
 
 gibbs-entropy-maximum
-  Derive the canonical partition function identities for mean energy, heat
-  capacity and energy variance. Prove the free energy minimum and its
-  equality case for a noncommuting trial state.
-
-gibbs-entropy-maximum
-  Characterize passive states for a finite Hamiltonian. Show that complete
-  passivity under tensor powers singles out a Gibbs state or a state
-  supported on the ground space.
-
-no-signalling
-  Derive the teleportation channel with its classical correction and the
-  uniform distribution of the sender’s outcomes. Prove that the receiver’s
-  state is input-independent before the classical record arrives.
+  1. Derive the canonical partition function identities for mean energy,
+     heat capacity and energy variance. Prove the free energy minimum and
+     its equality case for a noncommuting trial state.
+  2. Characterize passive states for a finite Hamiltonian. Show that
+     complete passivity under tensor powers singles out a Gibbs state or a
+     state supported on the ground space.
+  3. Prove existence of the thermodynamic free energy density for a
+     finite-range quantum spin Hamiltonian on growing boxes. Bound boundary
+     effects and prove independence of free and periodic boundary
+     conditions.
+  4. Derive the one-dimensional Ising free energy and correlation length
+     from the transfer matrix. Prove absence of a finite-temperature
+     transition in zero field and establish low-temperature order in two
+     dimensions by a contour bound.
+  5. Derive photon redshifting and the temperature scaling of a decoupled
+     blackbody spectrum. Obtain the acoustic sound speed and the comoving
+     sound horizon of a tightly coupled baryon–photon fluid.
+  6. Derive the Kubo response formula for a weak time-dependent perturbation
+     of a thermal state. Prove the relation between the dissipative response
+     and equilibrium fluctuations from the KMS condition.
+  7. Prove the two-energy-measurement work relation for a driven finite
+     quantum system initially in thermal equilibrium. Derive the Jarzynski
+     equality, the mean work inequality and the reverse-process fluctuation
+     relation with explicit time reversal.
 
 schrodinger-evolution
-  Characterize the generators of norm-continuous finite-dimensional quantum
-  dynamical semigroups in Lindblad form. Prove complete positivity of the
-  generated evolution and identify the purely Hamiltonian case.
-
-schrodinger-evolution
-  Prove the unitary propagator, composition law and convergent time-ordered
-  expansion for a norm-continuous time-dependent bounded Hamiltonian. Bound
-  the truncation error in terms of its integrated norm.
+  1. Characterize the generators of norm-continuous finite-dimensional
+     quantum dynamical semigroups in Lindblad form. Prove complete
+     positivity of the generated evolution and identify the purely
+     Hamiltonian case.
+  2. Prove the unitary propagator, composition law and convergent
+     time-ordered expansion for a norm-continuous time-dependent bounded
+     Hamiltonian. Bound the truncation error in terms of its integrated
+     norm.
+  3. Prove the quantum adiabatic theorem for a smooth finite-dimensional
+     Hamiltonian with a uniformly isolated spectral band. Bound leakage with
+     the run time and compute the geometric phase of a spin in a rotating
+     field.
 
 universal-two-qubit-interactions
   Give an explicit exact circuit decomposition of a finite qubit unitary
   into one-qubit gates and controlled flips. Derive an approximation bound
   for a specified finite universal gate set.
 
-kms-boundary-condition
-  Compute the response of a uniformly accelerated two-level detector with
-  smooth switching. Take the long-time limit, prove detailed balance and
-  compare with the inertial vacuum response.
-
-hawking-temperature
-  Derive the zeroth and first laws for a stationary Einstein–Maxwell black
-  hole. Identify the work terms for charge and angular momentum and recover
-  the area coefficient from the Hawking temperature.
-
-null-geodesic-focusing
-  Derive future null geodesic incompleteness from a trapped surface, null
-  convergence and a noncompact Cauchy hypersurface (Penrose).
-
-null-geodesic-focusing
-  Prove the timelike Raychaudhuri equation including shear and vorticity.
-  Derive a finite focusing time for an initially contracting
-  hypersurface-orthogonal congruence under timelike convergence.
-
-hawking-temperature
-  Derive the greybody factor from the radial scattering problem, prove the
-  flux relation and express the luminosity at infinity in terms of the
-  transmitted occupation numbers.
-
-horizon-temperature
-  Solve the flat Friedmann equations with a single perfect fluid of constant
-  equation-of-state parameter. Derive the radiation and dust exponents and
-  classify the particle and event horizons.
-
-einstein-equation-from-action
-  Derive the linear gauge-invariant equations for scalar and tensor
-  perturbations of a flat expanding universe. Recover the matter-era growing
-  mode and the propagation law for gravitational waves.
-
-einstein-equation-from-action
-  Classify complete simply connected homogeneous and isotropic spatial
-  slices by constant sectional curvature. Derive the Robertson–Walker metric
-  under orthogonality of the comoving congruence.
-
-leading-gravity-matter-action
-  Integrate out the W at tree level at energies small compared to its mass.
-  Derive the Fermi coupling and the leading muon decay rate with massless
-  final leptons, including the three-body phase-space factor.
-
-leading-gravity-matter-action
-  Expand the Higgs potential about a symmetry-breaking vacuum. Count
-  physical scalar modes and derive the Higgs mass, cubic and quartic
-  couplings with a fixed field normalization.
-
-leading-gravity-matter-action
-  Derive vacuum neutrino oscillation probabilities from coherent propagation
-  of different mass eigenstates. Prove probability conservation and the
-  two-flavor limit. Derive the constant-density matter resonance condition.
-
 gauge-anomaly-cancellation
-  Derive the axial anomaly for one Dirac fermion in an external
-  electromagnetic field with a regulator preserving the vector current.
-  Match its coefficient to the neutral pion two-photon amplitude under the
-  chiral-limit assumptions.
-
-gauge-anomaly-cancellation
-  Check the global SU(2) anomaly for an odd number of left-handed doublets
-  and verify cancellation for the stated quark and lepton family, counting
-  colour multiplicity.
+  1. Derive the axial anomaly for one Dirac fermion in an external
+     electromagnetic field with a regulator preserving the vector current.
+     Match its coefficient to the neutral pion two-photon amplitude under
+     the chiral-limit assumptions.
+  2. Check the global SU(2) anomaly for an odd number of left-handed
+     doublets and verify cancellation for the stated quark and lepton
+     family, counting colour multiplicity.
 
 colour-singlet-charges
   For two light quark flavors derive the pion effective action at leading
@@ -1019,14 +970,13 @@ charge-quantization-from-anomalies
   color factors in the one-gluon exchange potential.
 
 fine-structure-constant
-  Compute the one-loop beta coefficient for a nonabelian gauge theory with
-  fundamental Dirac fermions. Determine the range of flavor counts giving
-  asymptotic freedom and specialize to QCD.
-
-charge-lie-algebra
-  Derive the cubic and quartic Yang–Mills vertices from the curvature
-  action. Fix a covariant gauge and derive the ghost operator, nilpotent
-  BRST transformation and the tree Slavnov–Taylor identity.
+  1. Compute the one-loop beta coefficient for a nonabelian gauge theory
+     with fundamental Dirac fermions. Determine the range of flavor counts
+     giving asymptotic freedom and specialize to QCD.
+  2. Extract the QED beta function from the photon two-point function at one
+     loop. Derive the leading logarithmic running above a charged fermion
+     threshold and the low-energy decoupling limit in a physical subtraction
+     scheme.
 
 charge-conservation
   Relate the global phase generator of a charged complex field to the
@@ -1034,59 +984,34 @@ charge-conservation
   opposite eigenvalues for its particle and antiparticle modes.
 
 local-phase-invariance
-  Derive the transformation rule for a connection by comparing neighboring
-  charged fields. Compute the holonomy of a closed loop and prove charge
-  quantization for a Dirac monopole by matching the two gauge patches.
-
-free-lattice-field
-  Take the infinite-volume limit of a massive periodic scalar field on
-  Schwartz test functions. Prove independence of the chosen boxes and
-  identify the limiting vacuum two-point distribution and its Fourier
-  support.
-
-free-lattice-field
-  Treat the massless scalar limit in three spatial dimensions on test
-  functions. Isolate the periodic zero mode and determine which local
-  observables admit a limit when the mass regulator is removed.
-
-gibbs-entropy-maximum
-  Prove existence of the thermodynamic free energy density for a
-  finite-range quantum spin Hamiltonian on growing boxes. Bound boundary
-  effects and prove independence of free and periodic boundary conditions.
-
-gibbs-entropy-maximum
-  Derive the one-dimensional Ising free energy and correlation length from
-  the transfer matrix. Prove absence of a finite-temperature transition in
-  zero field and establish low-temperature order in two dimensions by a
-  contour bound.
-
-charged-scalar-field
-  Construct a non-Gaussian massive scalar field with a stable quartic
-  interaction in two spacetime dimensions at weak coupling. Remove the
-  cutoffs, verify the field axioms and exhibit a nonzero connected
-  four-point function.
+  1. Derive the transformation rule for a connection by comparing
+     neighboring charged fields. Compute the holonomy of a closed loop and
+     prove charge quantization for a Dirac monopole by matching the two
+     gauge patches.
+  2. For a charged particle on a ring with magnetic flux, derive the
+     flux-dependent energy levels and persistent current. Prove invariance
+     under shifts by an integer flux quantum.
+  3. For a gapped two-dimensional noninteracting periodic electron system,
+     derive the linear response Hall conductivity as a Chern number. Prove
+     its integrality and invariance under gap-preserving perturbations.
 
 particle-hilbert-spaces
-  Construct Haag–Ruelle incoming and outgoing scattering states for an
-  isolated positive-mass shell in a local theory with a unique vacuum,
-  positive energy and local operators coupling to that shell. Prove the
-  limits for packets with disjoint velocity supports and extend them to
-  isometries from the asymptotic Fock space.
-
-charged-scalar-field
-  Derive the LSZ reduction formula for stable massive scalar particles.
-  Recover the scattering amplitude from time-ordered correlation functions,
-  including the mass-shell limits and one residue factor per external leg.
+  1. Construct Haag–Ruelle incoming and outgoing scattering states for an
+     isolated positive-mass shell in a local theory with a unique vacuum,
+     positive energy and local operators coupling to that shell. Prove the
+     limits for packets with disjoint velocity supports and extend them to
+     isometries from the asymptotic Fock space.
+  2. Derive the Poincaré Lie algebra on a dense invariant space of smooth
+     vectors and prove the transformation law for the four generators.
+     Identify the quadratic mass Casimir on each irreducible family.
 
 tree-level-compton-scattering
-  For a scattering operator unitary on the specified channels, derive the
-  optical theorem with the correct phase-space measures. Verify its first
-  nontrivial order for massive scalar two-body scattering.
-
-particle-hilbert-spaces
-  Derive the Poincaré Lie algebra on a dense invariant space of smooth
-  vectors and prove the transformation law for the four generators. Identify
-  the quadratic mass Casimir on each irreducible family.
+  1. For a scattering operator unitary on the specified channels, derive the
+     optical theorem with the correct phase-space measures. Verify its first
+     nontrivial order for massive scalar two-body scattering.
+  2. Derive the tree expansion of a time-ordered product by Wick
+     contractions, including fermionic permutation signs, symmetry factors
+     and cancellation of disconnected vacuum diagrams.
 
 particle-representation-equivalence
   Compute the Pauli–Lubanski invariant and its relation to spin on the
@@ -1099,16 +1024,35 @@ free-spin-statistics
   and antiparticle masses and reversal of an additive internal charge.
 
 quantum-electrodynamics
-  At the first radiative order combine virtual corrections and unresolved
-  real soft photons in a specified massive scattering process. Prove
-  cancellation of the infrared regulator and retain the detector energy
-  resolution.
-
-fine-structure-constant
-  Extract the QED beta function from the photon two-point function at one
-  loop. Derive the leading logarithmic running above a charged fermion
-  threshold and the low-energy decoupling limit in a physical subtraction
-  scheme.
+  1. At the first radiative order combine virtual corrections and unresolved
+     real soft photons in a specified massive scattering process. Prove
+     cancellation of the infrared regulator and retain the detector energy
+     resolution.
+  2. Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
+     the charge-stripped vertex and the inverse electron propagator. Prove
+     it order by order in a gauge-preserving regularization of QED. Verify
+     it at one loop and deduce Z₁ = Z₂ in a compatible renormalization
+     scheme.
+  3. Renormalize the one-loop electron self-energy and vacuum polarization
+     with an explicit regulator. Prove transversality of the latter and
+     derive the mass, field and charge counterterms in a fixed scheme.
+  4. Normalize relativistic states and derive invariant flux, phase space
+     and the differential cross section from scattering probabilities for
+     narrow incoming packets. Include the symmetry factor for identical
+     final particles.
+  5. Derive the Uehling correction to the static potential from a subtracted
+     dispersion relation. Control the large-distance decay for positive
+     electron mass.
+  6. Compute the unpolarized Compton differential cross section from both
+     tree diagrams. Prove the Klein–Nishina formula and its low-energy
+     Thomson limit.
+  7. Derive the on-shell electromagnetic form factors of a spin-half
+     particle. Relate F₁(0) to its charge and F₂(0) to its anomalous
+     magnetic moment by taking the weak magnetic field limit.
+  8. Compute the tree cross sections for electron–positron annihilation to a
+     muon pair and for electron–electron scattering. Check the mass
+     threshold and the interference sign from exchange of identical final
+     particles.
 
 one-photon-coulomb-law
   For two separated smooth charge densities shrink each support to its
@@ -1116,68 +1060,44 @@ one-photon-coulomb-law
   the remaining field energy and force converge to QEDCoulomb.potential
   and QEDCoulomb.coulomb_force independently of the profiles.
 
-quantum-electrodynamics
-  Extend QEDScattering.vertex_identity to the Ward–Takahashi identity for
-  the charge-stripped vertex and the inverse electron propagator. Prove it
-  order by order in a gauge-preserving regularization of QED. Verify it at
-  one loop and deduce Z₁ = Z₂ in a compatible renormalization scheme.
-
-quantum-electrodynamics
-  Renormalize the one-loop electron self-energy and vacuum polarization with
-  an explicit regulator. Prove transversality of the latter and derive the
-  mass, field and charge counterterms in a fixed scheme.
-
-charged-scalar-field
-  Prove the forest subtraction formula for massive four-dimensional scalar
-  perturbation theory at nonexceptional momenta. Establish convergence at
-  each fixed order with overlapping ultraviolet subdivergences.
-
-tree-level-compton-scattering
-  Derive the tree expansion of a time-ordered product by Wick contractions,
-  including fermionic permutation signs, symmetry factors and cancellation
-  of disconnected vacuum diagrams.
-
 hydrogen-spectrum
-  Derive electric-dipole selection rules for bound hydrogen states from
-  rotations and parity. Calculate the leading spontaneous emission rate for
-  the 2p to 1s transition using transverse photon modes.
-
-hydrogen-spectrum
-  Construct the attractive Coulomb Hamiltonian on L²(ℝ³) from its energy
-  form. Prove its negative-energy eigenspaces are exactly the spans of
-  the regular modes in Hydrogen.span_regular, with multiplicity n² before
-  adding spin.
-
-hydrogen-spectrum
-  Prove that the essential spectrum of the attractive Coulomb Hamiltonian is
-  the nonnegative half-line. Construct the radial continuum spectral measure
-  and rule out positive bound states.
+  1. Derive electric-dipole selection rules for bound hydrogen states from
+     rotations and parity. Calculate the leading spontaneous emission rate
+     for the 2p to 1s transition using transverse photon modes.
+  2. Construct the attractive Coulomb Hamiltonian on L²(ℝ³) from its energy
+     form. Prove its negative-energy eigenspaces are exactly the spans of
+     the regular modes in Hydrogen.span_regular, with multiplicity n² before
+     adding spin.
+  3. Prove that the essential spectrum of the attractive Coulomb Hamiltonian
+     is the nonnegative half-line. Construct the radial continuum spectral
+     measure and rule out positive bound states.
+  4. Separate center of mass and relative motion for a finite-mass nucleus
+     and one electron. Derive the reduced mass and predict the leading
+     isotope shift of the spectral lines.
+  5. In the subcritical Dirac–Coulomb problem specify the self-adjoint
+     realization, derive the discrete energies and obtain the fine-structure
+     splitting through order α⁴ with a remainder estimate.
+  6. Calculate the leading logarithmic Lamb shift in the nonrelativistic
+     effective theory. Show how the arbitrary separation scale cancels
+     between high and low photon energies.
 
 schrodinger-wave-equation
-  For a short-range potential with a stated decay rate, construct the
-  incoming and outgoing wave operators. Derive the first Born term and a
-  remainder bound for a specified small coupling and incident energy.
-
-einstein-equation-from-action
-  Prove local existence and geometric uniqueness for smooth vacuum initial
-  data satisfying the constraints. Construct the maximal globally hyperbolic
-  development and prove its uniqueness up to an isometry fixing the initial
-  slice.
-
-einstein-equation-from-action
-  Prove the positive mass theorem for complete asymptotically flat
-  time-symmetric three-dimensional initial data with nonnegative scalar
-  curvature, including rigidity in the zero-mass case.
+  1. For a short-range potential with a stated decay rate, construct the
+     incoming and outgoing wave operators. Derive the first Born term and a
+     remainder bound for a specified small coupling and incident energy.
+  2. Derive the harmonic oscillator eigenbasis and propagator on L² of the
+     line. Prove completeness of the Hermite functions and the motion and
+     spreading of displaced Gaussian states.
 
 schwarzschild-radius
-  Verify the charged static Einstein–Maxwell solution. Classify its horizons
-  and extremal limit and compute the surface gravity and electrostatic
-  potential on the outer horizon.
-
-schwarzschild-radius
-  Verify the Kerr vacuum solution in regular coordinates. Identify the outer
-  horizon and ergosurface and derive the horizon generator, angular
-  velocity, area and surface gravity.
+  1. Reissner–Nordström horizons
+     Verify the charged static Einstein–Maxwell solution. Classify its
+     horizons and extremal limit and compute the surface gravity and
+     electrostatic potential on the outer horizon.
+  2. Kerr horizons
+     Verify the Kerr vacuum solution in regular coordinates. Identify the
+     outer horizon and ergosurface and derive the horizon generator, angular
+     velocity, area and surface gravity.
 
 einstein-tensor-conservation
   Construct normal coordinates from the exponential map and derive the
@@ -1195,57 +1115,21 @@ gravitational-resolution-limit
   model compare the trapped-surface threshold with the probe estimate and
   identify all profile-dependent constants.
 
-charged-scalar-field
-  Quantize the linear scalar perturbation of a single slowly rolling field.
-  Normalize the adiabatic vacuum and derive the leading scalar and tensor
-  spectra with the slow-roll approximation stated.
-
-gibbs-entropy-maximum
-  Derive photon redshifting and the temperature scaling of a decoupled
-  blackbody spectrum. Obtain the acoustic sound speed and the comoving sound
-  horizon of a tightly coupled baryon–photon fluid.
-
-einstein-equation-from-action
-  Derive the rotation curve and weak lensing convergence of a spherical halo
-  with a stated density profile. Recover the enclosed mass from the circular
-  speed under the spherical Newtonian assumptions.
-
 geodesic-motion
   Derive redshift, angular diameter distance and luminosity distance from
   null propagation in a Robertson–Walker metric. Prove distance duality with
   photon conservation and no absorption.
 
 thermal-boson-occupation
-  Derive Bose–Einstein and Fermi–Dirac occupation statistics in the grand
-  canonical ensemble from the two Fock constructions. Determine the
-  convergence domain of the boson partition function.
-
-thermal-boson-occupation
-  Derive Planck’s blackbody spectrum by counting the two photon helicities
-  in a periodic box. Take the thermodynamic limit and calculate the
-  Stefan–Boltzmann constant and radiation pressure.
-
-gibbs-entropy-maximum
-  Derive the Kubo response formula for a weak time-dependent perturbation of
-  a thermal state. Prove the relation between the dissipative response and
-  equilibrium fluctuations from the KMS condition.
-
-gibbs-entropy-maximum
-  Prove the two-energy-measurement work relation for a driven finite quantum
-  system initially in thermal equilibrium. Derive the Jarzynski equality,
-  the mean work inequality and the reverse-process fluctuation relation with
-  explicit time reversal.
-
-schrodinger-evolution
-  Prove the quantum adiabatic theorem for a smooth finite-dimensional
-  Hamiltonian with a uniformly isolated spectral band. Bound leakage with
-  the run time and compute the geometric phase of a spin in a rotating
-  field.
-
-free-lattice-field
-  For positive stiffness prove that the finite occupation vectors are a core
-  for the lattice Hamiltonian. Prove compactness of its resolvent and
-  completeness of its eigenvectors, with the exact level multiplicities.
+  1. Derive Bose–Einstein and Fermi–Dirac occupation statistics in the grand
+     canonical ensemble from the two Fock constructions. Determine the
+     convergence domain of the boson partition function.
+  2. Derive Planck’s blackbody spectrum by counting the two photon
+     helicities in a periodic box. Take the thermodynamic limit and
+     calculate the Stefan–Boltzmann constant and radiation pressure.
+  3. Derive Bose condensation for a three-dimensional ideal gas at fixed
+     density in the thermodynamic limit. Identify the critical density and
+     the obstruction in one and two dimensions at positive temperature.
 
 static-source-interaction
   Implement the static source displacement by a unitary on completed lattice
@@ -1253,62 +1137,46 @@ static-source-interaction
   the displaced ground state, its overlap with the vacuum and its energy.
 
 dirac-mass-shell
-  Build the free Dirac Hamiltonian on square-integrable spinors. Prove
-  essential self-adjointness on smooth compactly supported spinors, compute
-  its spectral projectors and identify the conserved positive norm.
-
-dirac-mass-shell
-  Derive the conserved spinor current and finite propagation speed for the
-  Dirac Cauchy problem. Prove Lorentz invariance of the current flux between
-  spacelike Cauchy surfaces for localized data.
-
-uncertainty-relation
-  Prove Stone–von Neumann uniqueness for finitely many canonical pairs. At
-  fixed nonzero ℏ identify every regular irreducible representation of the
-  Weyl relations with the Schrödinger representation up to unitary
-  equivalence.
+  1. Build the free Dirac Hamiltonian on square-integrable spinors. Prove
+     essential self-adjointness on smooth compactly supported spinors,
+     compute its spectral projectors and identify the conserved positive
+     norm.
+  2. Derive the conserved spinor current and finite propagation speed for
+     the Dirac Cauchy problem. Prove Lorentz invariance of the current flux
+     between spacelike Cauchy surfaces for localized data.
 
 uncertainty-relation
-  On L² of Euclidean space prove that position and momentum on Schwartz
-  functions are essentially self-adjoint. Determine their maximal domains
-  and show that their exponentials implement phase shifts and translations.
-
-schrodinger-wave-equation
-  Derive the harmonic oscillator eigenbasis and propagator on L² of the
-  line. Prove completeness of the Hermite functions and the motion and
-  spreading of displaced Gaussian states.
+  1. Prove Stone–von Neumann uniqueness for finitely many canonical pairs.
+     At fixed nonzero ℏ identify every regular irreducible representation of
+     the Weyl relations with the Schrödinger representation up to unitary
+     equivalence.
+  2. On L² of Euclidean space prove that position and momentum on Schwartz
+     functions are essentially self-adjoint. Determine their maximal domains
+     and show that their exponentials implement phase shifts and
+     translations.
 
 position-momentum-uncertainty
   Characterize equality in the position–momentum uncertainty bound for
   states of finite variance. Identify all normalized minimizers and derive
   the covariance term for rotated and squeezed quadratures.
 
-quantum-electrodynamics
-  Normalize relativistic states and derive invariant flux, phase space and
-  the differential cross section from scattering probabilities for narrow
-  incoming packets. Include the symmetry factor for identical final
-  particles.
-
 flat-spacetime-maxwell
-  Prove the local existence of a vector potential for a closed field
-  strength on a star-shaped chart. Characterize the obstruction on a general
-  region by its de Rham class and exhibit a nonzero magnetic flux through a
-  sphere.
-
-flat-spacetime-maxwell
-  Derive the retarded Maxwell solution for a smooth compactly supported
-  conserved current in Minkowski space. Prove the Lorenz condition, causal
-  support and uniqueness up to residual gauge for fixed incoming data.
+  1. Prove the local existence of a vector potential for a closed field
+     strength on a star-shaped chart. Characterize the obstruction on a
+     general region by its de Rham class and exhibit a nonzero magnetic flux
+     through a sphere.
+  2. Derive the retarded Maxwell solution for a smooth compactly supported
+     conserved current in Minkowski space. Prove the Lorenz condition,
+     causal support and uniqueness up to residual gauge for fixed incoming
+     data.
+  3. Derive Poynting’s theorem on a finite spatial region including boundary
+     flux. Recover the radiated power of an oscillating electric dipole at
+     leading order with an explicit far-field limit.
 
 curved-spacetime-maxwell
   Prove propagation of Maxwell’s constraints from admissible Cauchy data on
   a globally hyperbolic spacetime. Establish uniqueness and finite
   propagation of the gauge-invariant field strength.
-
-flat-spacetime-maxwell
-  Derive Poynting’s theorem on a finite spatial region including boundary
-  flux. Recover the radiated power of an oscillating electric dipole at
-  leading order with an explicit far-field limit.
 
 lorentz-force
   Obtain the trajectory of a point charge from stress balance.
@@ -1327,71 +1195,21 @@ helicity-reflection
   Prove that a nonzero helicity requires the opposite helicity and construct
   the parity operator on the paired space.
 
-hydrogen-spectrum
-  Separate center of mass and relative motion for a finite-mass nucleus and
-  one electron. Derive the reduced mass and predict the leading isotope
-  shift of the spectral lines.
-
-hydrogen-spectrum
-  In the subcritical Dirac–Coulomb problem specify the self-adjoint
-  realization, derive the discrete energies and obtain the fine-structure
-  splitting through order α⁴ with a remainder estimate.
-
-hydrogen-spectrum
-  Calculate the leading logarithmic Lamb shift in the nonrelativistic
-  effective theory. Show how the arbitrary separation scale cancels between
-  high and low photon energies.
-
-quantum-electrodynamics
-  Derive the Uehling correction to the static potential from a subtracted
-  dispersion relation. Control the large-distance decay for positive
-  electron mass.
-
-local-phase-invariance
-  For a charged particle on a ring with magnetic flux, derive the
-  flux-dependent energy levels and persistent current. Prove invariance
-  under shifts by an integer flux quantum.
-
-local-phase-invariance
-  For a gapped two-dimensional noninteracting periodic electron system,
-  derive the linear response Hall conductivity as a Chern number. Prove its
-  integrality and invariance under gap-preserving perturbations.
-
-quantum-electrodynamics
-  Compute the unpolarized Compton differential cross section from both tree
-  diagrams. Prove the Klein–Nishina formula and its low-energy Thomson
-  limit.
-
-quantum-electrodynamics
-  Derive the on-shell electromagnetic form factors of a spin-half particle.
-  Relate F₁(0) to its charge and F₂(0) to its anomalous magnetic moment by
-  taking the weak magnetic field limit.
-
-quantum-electrodynamics
-  Compute the tree cross sections for electron–positron annihilation to a
-  muon pair and for electron–electron scattering. Check the mass threshold
-  and the interference sign from exchange of identical final particles.
-
 electron-shells
-  Prove the fermionic kinetic energy bound in terms of the integral of the
-  density to power 5/3. Combine it with an electrostatic inequality to
-  obtain a lower bound linear in the number of particles for Coulomb matter
-  at bounded nuclear charge.
-
-electron-shells
-  Prove that the lowest energy of noninteracting electrons in a confining
-  potential is the sum of the lowest available spin-orbital energies.
-  Identify the ground-state degeneracy of a partly filled shell.
-
-electron-shells
-  Construct the Hartree–Fock energy of a Slater determinant. Derive the
-  direct and exchange terms and the variational equations with orthonormal
-  orbitals.
-
-thermal-boson-occupation
-  Derive Bose condensation for a three-dimensional ideal gas at fixed
-  density in the thermodynamic limit. Identify the critical density and the
-  obstruction in one and two dimensions at positive temperature.
+  1. Prove the fermionic kinetic energy bound in terms of the integral of
+     the density to power 5/3. Combine it with an electrostatic inequality
+     to obtain a lower bound linear in the number of particles for Coulomb
+     matter at bounded nuclear charge.
+  2. Prove that the lowest energy of noninteracting electrons in a confining
+     potential is the sum of the lowest available spin-orbital energies.
+     Identify the ground-state degeneracy of a partly filled shell.
+  3. Construct the Hartree–Fock energy of a Slater determinant. Derive the
+     direct and exchange terms and the variational equations with
+     orthonormal orbitals.
+  4. For identical fermions with a weak attractive pairing interaction
+     derive the BCS variational gap equation. Determine the excitation gap
+     and the critical temperature in the constant-density-of-states
+     approximation.
 
 pauli-exclusion
   Compute the Fermi energy, ground-state pressure and leading
@@ -1400,11 +1218,6 @@ pauli-exclusion
 
 electron-g-factor
   Calculate the one-loop correction (g − 2)/2 = α/(2π).
-
-electron-shells
-  For identical fermions with a weak attractive pairing interaction derive
-  the BCS variational gap equation. Determine the excitation gap and the
-  critical temperature in the constant-density-of-states approximation.
 
 UNSOLVED
 ========

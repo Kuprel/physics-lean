@@ -21,9 +21,9 @@ The [physics queue](../todo.txt) retains stronger results that still need a proo
 | Area | Finding | Resolution and limits |
 | --- | --- | --- |
 | Finite reconstruction | The final family could refer to different tests or normalized states from the original labs. | [Reconstruction](FromAxioms/Reconstruction.lean) defines the observed family from the original cone, total and tests. `same_experiments` checks the identification. `quantum_theory` gives states, reversible gates and effects together at every positive finite size. [QuantumConsequences](FromAxioms/QuantumConsequences.lean) uses the operational reconstruction. |
-| Laboratory assumptions | Independent inputs, conditional preparations and a condition on all candidate states could be conflated. | [Postselection](FromAxioms/Postselection.lean) distinguishes keeping an actual outcome from testing arbitrary candidates. [JointProducts](FromAxioms/JointProducts.lean) derives exact product preparations. The setting includes independent controls, retaining outcomes on either side and running devices beside an idle system. The register argument needs these operational rules. |
-| A1–A5 and spheres | Counting alone does not give the full subspace rule. A number between zero and one need not correspond to an available test. Older comments still called the sphere result open. | The map identifies the finite shape, tomography, operational face rules, pure-state paths and availability of tests separately. [Laboratory.positive](FromAxioms/Laboratory.lean) applies A5 to the joint readings. [SphereRecovery](FromAxioms/SphereRecovery.lean) supplies the pole rotations in the required odd dimensions. [MatrixReconstruction](FromAxioms/MatrixReconstruction.lean) runs the full reconstruction on a single family, including the register and face hypotheses. |
-| Dynamics and gates | A4 does not imply regularity in elapsed time. A generating Lie algebra and an exact gate sequence are different results. | The time law and continuity are separated. [Evolution](FromAxioms/Evolution.lean) states the matrix representative needed for projective evolution. [ContinuousLift](FromAxioms/ContinuousLift.lean) supplies it from continuous readings and the time-composition law. The map distinguishes general generator results, exact gate constructions, and the specific z-axis calculation in [Qubit](FromAxioms/Qubit.lean). |
+| Laboratory assumptions | Independent inputs, conditional preparations and a condition on all candidate states could be conflated. | [Postselection](FromAxioms/Postselection.lean) distinguishes keeping an actual outcome from testing arbitrary candidates. [JointProducts](FromAxioms/JointProducts.lean) derives exact product preparations. A4 and A5 specify independent preparations and conditional states. A13 supplies idle extension separately. |
+| Bit geometry and spheres | Counting alone does not give the full subspace rule. A number between zero and one need not correspond to an available test. Older comments still called the sphere result open. | The map identifies the finite shape, tomography, operational face rules, pure-state paths and availability of tests separately. [Laboratory.positive](FromAxioms/Laboratory.lean) applies A5 to the joint readings. [SphereRecovery](FromAxioms/SphereRecovery.lean) supplies the pole rotations in the required odd dimensions. [MatrixReconstruction](FromAxioms/MatrixReconstruction.lean) runs the full reconstruction on a single family, including the register and face hypotheses. |
+| Dynamics and gates | A11 does not imply regularity in elapsed time. A generating Lie algebra and an exact gate sequence are different results. | The time law and continuity are separated. [Evolution](FromAxioms/Evolution.lean) states the matrix representative needed for projective evolution. [ContinuousLift](FromAxioms/ContinuousLift.lean) supplies it from continuous readings and the time-composition law. The map distinguishes general generator results, exact gate constructions, and the specific z-axis calculation in [Qubit](FromAxioms/Qubit.lean). |
 | Measurement and entanglement | State update, a chosen basis and locality were easy to infer from probability statements alone. | The record model, projective faces, singlet bounds, local channels and unconditioned marginal probabilities are stated with their domains. Commutation on separate factors does not prove relativistic microcausality for fields. |
 | Frames and particles | The order, clock calibration and possible boosts require precise hypotheses. The old one-axis calculation inserted energy and momentum by definition. | [SignalAccess](FromAxioms/SignalAccess.lean) derives the timelike order from either of two protocols. [RodCalibration](FromAxioms/RodCalibration.lean) derives reciprocal clock rates with a common transverse length standard. [FreeAction](FromAxioms/FreeAction.lean) obtains the charges by endpoint variation of the free proper-time action. [ParticleFrames](FromAxioms/ParticleFrames.lean) proves covariance and reaches the whole positive massive shell from rest using the full group. Signal availability, the standard and the action are physical inputs. |
 | Massless polarizations | The old group argument assumed differentiability, a helicity state and trivial action of the shifts. | [FiniteHelicity](FromAxioms/FiniteHelicity.lean) derives all three for finite norm-preserving actions with continuous turns. Irreducibility gives a single integer helicity without mirrors, and either one parity state or a pair of opposite helicities with mirrors. [HelicityCover](FromAxioms/HelicityCover.lean) classifies finite irreducible polarizations on the double cover of the proper little group. [SpinLittle](FromAxioms/SpinLittle.lean) identifies that group with the actual spinor stabilizer. [SpinParticle.light_classification](FromAxioms/SpinParticle.lean) transfers the classification. |
@@ -40,18 +40,17 @@ The [physics queue](../todo.txt) retains stronger results that still need a proo
 
 ## Current map
 
-The [proof map](https://kuprel.github.io/physics-lean/) contains 267 boxes.
-These include 182 Lean results, 46 assumptions, 29 open questions, nine
-axioms and the experimental setting. Of the 392 arrows, 272 follow
-compiled proof terms and 120 match inputs to Lean statements.
-Open questions have reading links separate from the proof graph.
+The [proof map](https://kuprel.github.io/physics-lean/) has 26 explicit
+[sources](../axioms.txt), 69 extra model assumptions, 192 checked results
+and 22 open problems. Of 463 arrows, 277 follow compiled proof terms and
+186 match a named premise. Open questions use separate reading links.
 
-[Status](https://kuprel.github.io/physics-lean/status/) shows the distinct
-inputs with tasks under [Assumptions](../todo.txt). Multiple tasks can share a
-single column. The full map shows all 46 assumptions. Hiding a column has no effect on proof colors.
+[Status](https://kuprel.github.io/physics-lean/status/) shows the individual
+assumptions listed in [todo.txt](../todo.txt). Several tasks may share one
+column. All mapped assumptions must have a corresponding task.
 
 The map lists the source statement, Lean's elaborated type and the local
-definitions named in its input types for 2,614 declarations. The index includes
+definitions named in its input types for the listed declarations. The index includes
 section parameters that are absent from the individual source lines.
 [The build check](../map/tools/check.js) rejects a theorem whose input types
 reference a mapped assumption absent from its ancestry. It checks secondary
@@ -170,42 +169,24 @@ specified spectrum. The finite Gibbs trace and the thermal interpretation
 of a worldline correlator are separate calculations.
 
 The [map](../index.html) and [status page](https://kuprel.github.io/physics-lean/status/)
-use green when a listed Lean proof reaches the setting or a mapped axiom,
-all links are checked, and no branch has a cited, assumed or open input.
-The index starts at the selected main theorem when one is specified.
-Otherwise it follows the listed theorems. It traces compiled proof bodies
-to the hypotheses of the theorems they use. For example, the proof of
-`Reconstruction.quantum_theory` has premises matching A1 through A5.
-It also uses the independent lemma `SphereRecovery.weight_reduction`.
-The operational application in [BitRotations](FromAxioms/BitRotations.lean)
-derives the rotation group from A1 and A4 in round coordinates. For shared qubit registers,
-`LocalExperiments.first_gates` uses `LocalExperiments.LocalUse` from
-the experimental setting. This alone qualifies when every dependency
-is checked. Conditions in individual statements still apply. When a box
-selects a main proof, inputs used only by other theorems in that box
-appear as outlines for visible columns in Status. They still count in the green check.
+use green only when a checked path reaches a mapped source and no branch
+depends on an additional premise or an unchecked step. A dotted arrow
+indicates that a local proof step does not continue the selected path.
 
-There is a single blue style for conditional proofs. A dotted arrow
-marks a break between adjacent steps. The index checks which theorem
-the later proof actually uses and follows its proof body through helpers.
-It names any earlier steps that this theorem does not continue. An arrow
-supporting only a different theorem in the destination box is also dotted.
-The individual step remains checked. A separate proof of the result can
-still reach the setting or axioms.
+[SourceReconstruction](FromAxioms/SourceReconstruction.lean) separates
+the weak source statements from the data needed to recover exact tests
+and transitivity on pure states. The reconstruction is conditional.
+[StateFromTests](FromAxioms/StateFromTests.lean) derives separation using
+A4, A5, A7, A8 and A9 with a nonempty reference bit. The measurement and
+face arguments use a calibrated family of experiments. The index retains
+the shared face embedding and the fields of the device records when
+reporting these dependencies.
 
-The earlier map at `ade334d` had 43 results with a drawn path to a
-foundation, no extra input on the graph and no matching Lean route.
-Of these, 21 now have a checked route. Seven more results gained a
-route from outside that group. This brings the green count from 41 to 69.
-For example, [OperationalOdds](FromAxioms/OperationalOdds.lean) uses the
-ball obtained from the axioms in the separating measurement itself.
-[OperationalEntropy](FromAxioms/OperationalEntropy.lean) applies the
-reconstruction to the original preparations with explicit choices of
-product labels. [ObserverParticles](FromAxioms/ObserverParticles.lean)
-relates S3 to the energy measured by each timelike observer.
-The particle classification still specifies an irreducible sector with
-nontrivial translations. Its hypotheses and the experimental protocols
-are visible in the corresponding theorem statements.
+[PhysicalConsequences](FromAxioms/PhysicalConsequences.lean) derives the
+forward cone, existence of an energy floor and a distant screened signal.
+It states the static-response condition, connectedness and collision
+tests separately. An energy floor need not be attained. The observer
+positivity test adds a choice of normalization.
 
 The [theorem explorer](https://kuprel.github.io/physics-lean/#theorems) lists
 the full index, including theorems outside the proof paths.

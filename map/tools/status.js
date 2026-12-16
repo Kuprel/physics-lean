@@ -167,7 +167,7 @@ const used = new Set();
 for (const n of nodes) {
   const seen = reach(n.lean || []);
   seen.forEach(r => used.add(r));
-  if (n.k === 'ax' || n.k === 'setting') continue;
+  if (n.k === 'ax') continue;
   const paths = trace(n);
   leanAxioms[n.id] = Object.keys(paths).sort();
   if (leanAxioms[n.id].length) axiomPaths[n.id] = paths;

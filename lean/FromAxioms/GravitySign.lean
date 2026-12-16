@@ -6,7 +6,7 @@ import FromAxioms.Reciprocity
 
 Use the convention in which the kinetic quadratic form is minus half
 the time symbol of the field equation, contracted with the velocity.
-This identifies the energy to which S3 applies. A lower bound on
+This identifies the energy to which the energy bound applies. A lower bound on
 unrelated particle energies alone would say nothing about this sign.
 -/
 namespace FromAxioms.GravitySign

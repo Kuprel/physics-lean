@@ -248,7 +248,7 @@ frames shifted sideways agree.** Two kinds of particle collide head on and are d
 moving up the z axis with circular polarization `ε₊`. Ask that the soft spin-2 factor
 `HigherSpin.soft 2` be the same for an observer in any frame shifted sideways
 (`Gauge.shiftFrame a b`), who sees the momenta shifted, for every admissible set of momenta of
-the two kinds (energy and momentum conserved, none along the carrier). This is S1 for the
+the two kinds (energy and momentum conserved, none along the carrier). This is frame symmetry for the
 sideways shifts, the changes of frame of the polarization shift box.
 
 The polarization shift box (`Gauge.frame_invariance_iff_shift_invariance`) turns this demand

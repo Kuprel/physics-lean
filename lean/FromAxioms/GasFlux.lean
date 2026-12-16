@@ -7,7 +7,7 @@ import FromAxioms.Wigner
 # Entropy along one affinely parametrized generator
 
 Use a parallel orthonormal frame with k=(1,1,0,0). The labels are held
-fixed in this frame. S3 is applied to states with any finite number of
+fixed in this frame. the energy bound is applied to states with any finite number of
 copies of a free particle. Combining the energy floor with the mass
 shell makes the flux weight -p·k nonnegative. A separate bound on how
 rapidly each occupation changes will control the flux derivative.

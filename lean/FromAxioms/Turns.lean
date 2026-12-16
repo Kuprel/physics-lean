@@ -2,12 +2,12 @@ import FromAxioms.ThreeDimensions
 import FromAxioms.TwoBits
 
 /-!
-# Turns about the pole from A4: the bit that is half of a pair
+# Turns about the pole from pure-state reachability: the bit that is half of a pair
 
 `ThreeDimensions.interacting_bits_force_three_dimensions` proves that a bit which can share a
 bit with a partner lives in a ball of at most three dimensions. One of its assumptions, `hL`,
 says that each ball of the pair can be turned about its pole by every rotation. This file
-uses A4, locality and the theorem `SphereRecovery.turns_from_transitivity` instead.
+uses pure-state reachability, locality and the theorem `SphereRecovery.turns_from_transitivity` instead.
 
 ## The setting
 
@@ -15,7 +15,7 @@ As in `ThreeDimensions`, a bit is a ball of dimension `d = n + 1`. Its coordinat
 `Coord n`: the first runs along the pole and the other `n` run across it. So `d` is odd
 exactly when `n` is even, and the counting of Step 3 (`d = 2 ^ r - 1`) makes `d` odd.
 
-* **A4 for one bit** (`BitGroup`). The reversible changes of the bit form a closed group `𝒢` of
+* **pure-state reachability for one bit** (`BitGroup`). The reversible changes of the bit form a closed group `𝒢` of
   orthogonal matrices. Any pure state, a unit vector, can be carried to any other by a change
   in `𝒢` that is joined to doing nothing by a continuous path inside `𝒢`.
 * **Locality.** A reversible change of one bit is still allowed when the bit is half of a
@@ -41,7 +41,7 @@ SU(3) fixing the pole. The exceptional group G₂ realizes the second case.
 * With every turn about the pole the old theorem applies.
 * For `G₂` the turns about the pole include `1 ⊗ U` on `ℝ² ⊗ ℝ³`, for every rotation `U` of
   `ℝ³`, in a suitable frame. `block_heart` shows that a nonzero set of tables closed under these
-  turns from both sides has at least `3 * 3 = 9` dimensions. A3 for the pair allows at most
+  turns from both sides has at least `3 * 3 = 9` dimensions. the subspace conditions for the pair allows at most
   `n + 1 = 7`. So `G₂` is excluded.
 
 ## Main results
@@ -49,7 +49,7 @@ SU(3) fixing the pole. The exceptional group G₂ realizes the second case.
 * `block_heart`, `blocks_bound`: the algebra for block turns.
 * `TransitiveRotations`, `TurnsFromTransitivity`, `BitGroup`, `BitGroup.core`.
 * `link_needs_three_of_transitive`, `link_needs_three_of_local`: `n + 1 ≤ 3` for odd `d`.
-* `two_le_of_bitGroup`: A4 alone gives `d ≥ 2`.
+* `two_le_of_bitGroup`: pure-state reachability alone gives `d ≥ 2`.
 * `bit_has_three_dimensions_of_transitive`: with the counting of Step 3, `n + 1 = 3`.
 * `rotations_bitGroup`, `qubit_meets_transitive_hypotheses`: the hypotheses can all hold, with
   the qubit and the group of all rotations of a ball of three dimensions.
@@ -127,9 +127,9 @@ theorem tables_mul_mem (hP : Nonneg 𝒮) (hL : ∀ R ∈ 𝒦, ∀ S ∈ 𝒦, 
   rw [turn_across] at h
   exact Submodule.mem_comap.mpr h
 
-/-- From A3 for the pair: the tables have at least `n` and at most `n + 1` dimensions. -/
+/-- From the subspace conditions for the pair: the tables have at least `n` and at most `n + 1` dimensions. -/
 theorem tables_bounds (hP : Nonneg 𝒮)
-    (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) :
+    (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) :
     n ≤ Module.finrank ℝ (tables 𝒮) ∧ Module.finrank ℝ (tables 𝒮) ≤ n + 1 := by
   have hlow := finrank_vectorSpan_le hP
   have hup := finrank_tables_le 𝒮
@@ -342,9 +342,9 @@ theorem blockTurn_transpose (U : Matrix (Fin m) (Fin m) ℝ) :
 across the pole into blocks of size `m` (the renaming `e`) inside an orthonormal frame `P`,
 and suppose that turning both balls about their poles by the same rotation `U` of `ℝ^m` in
 every block, any `U` on the first ball and any `V` on the second, carries states to states.
-With `n ≥ 1`, nonnegative weights and A3 for the pair, `m * m ≤ n + 1`. -/
+With `n ≥ 1`, nonnegative weights and the subspace conditions for the pair, `m * m ≤ n + 1`. -/
 theorem blocks_bound (hn : 1 ≤ n) (hP : Nonneg 𝒮)
-    (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) (hm : 3 ≤ m)
+    (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) (hm : 3 ≤ m)
     (e : Fin n ≃ ι × Fin m) {P : Matrix (Fin n) (Fin n) ℝ} (hPP : Pᵀ * P = 1)
     (hL : ∀ U ∈ Matrix.specialOrthogonalGroup (Fin m) ℝ,
       ∀ V ∈ Matrix.specialOrthogonalGroup (Fin m) ℝ, ∀ ω ∈ 𝒮,
@@ -376,10 +376,10 @@ theorem blocks_bound (hn : 1 ≤ n) (hP : Nonneg 𝒮)
   have hne : 𝒯 ≠ ⊥ := by
     intro h
     have h0 : Module.finrank ℝ 𝒯 = 0 := by rw [h, finrank_bot]
-    have := (tables_bounds hP hA3).1
+    have := (tables_bounds hP hSubspace).1
     omega
   have := block_heart hm 𝒯 hleft hright hne
-  have := (tables_bounds hP hA3).2
+  have := (tables_bounds hP hSubspace).2
   omega
 
 end Frame
@@ -451,9 +451,9 @@ def TurnsFromTransitivity : Prop :=
       ∀ U ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ,
         aboutPole (P * (realify U).submatrix e e * Pᵀ) ∈ 𝒢
 
-/-! ## A4 for one bit, and the closed connected group it contains -/
+/-! ## pure-state reachability for one bit, and the closed connected group it contains -/
 
-/-- **A4 for one bit, in ball coordinates.** The reversible changes of the bit form a set `𝒢`
+/-- **pure-state reachability for one bit, in ball coordinates.** The reversible changes of the bit form a set `𝒢`
 of orthogonal matrices that holds the identity, is closed under products and transposes, and
 is a closed set. Any pure state reaches any other by a change in `𝒢` that is joined to the
 identity by a continuous path inside `𝒢`. -/
@@ -466,7 +466,7 @@ structure BitGroup (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) : Prop where
   transitive : ∀ u v : Coord n → ℝ, u ⬝ᵥ u = 1 → v ⬝ᵥ v = 1 →
     ∃ A ∈ 𝒢, JoinedIn 𝒢 1 A ∧ A *ᵥ u = v
 
-/-- **A4 gives a closed connected transitive group of rotations.** The closure of the part of
+/-- **pure-state reachability gives a closed connected transitive group of rotations.** The closure of the part of
 `𝒢` that is joined to the identity by a path in `𝒢` meets `TransitiveRotations`, and it lies
 inside `𝒢`. Its matrices have determinant one because the determinant is `1` or `-1` on `𝒢`
 and cannot jump on a connected set. -/
@@ -533,20 +533,20 @@ theorem aboutPole_mem_rotations {R : Matrix (Fin n) (Fin n) ℝ}
 
 /-! ## The dimension bound for a bit that is half of a pair -/
 
-/-- **Two bits that share a bit live in at most three dimensions, from A4.** Let the ball have
-odd dimension `d = n + 1`. Use `TurnsFromTransitivity` (`hTT`); A4 for one bit,
+/-- **Two bits that share a bit live in at most three dimensions, from pure-state reachability.** Let the ball have
+odd dimension `d = n + 1`. Use `TurnsFromTransitivity` (`hTT`); pure-state reachability for one bit,
 with reversible changes `𝒢` (`hG`); that changes in `𝒢` that keep the pole, made on either
-bit or both, carry states of the pair to states (`hloc`); nonnegative weights (`hP`); and A3
-for the pair (`hA3`). Then `n + 1 ≤ 3`. The turns about the poles are no longer assumed. -/
+bit or both, carry states of the pair to states (`hloc`); nonnegative weights (`hP`); and the subspace conditions
+for the pair (`hSubspace`). Then `n + 1 ≤ 3`. The turns about the poles are no longer assumed. -/
 theorem link_needs_three_of_transitive (hTT : TurnsFromTransitivity) (𝒮 : Set (Pair n))
     (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) (hG : BitGroup 𝒢)
     (hloc : ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, A *ᵥ pole n = pole n → B *ᵥ pole n = pole n →
       ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮)
-    (hP : Nonneg 𝒮) (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hP : Nonneg 𝒮) (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (hn : Even n) : n + 1 ≤ 3 := by
   obtain ⟨hcore, hsub⟩ := hG.core
   rcases hTT n _ hn hcore with hSO | ⟨e, P, hPP, hU⟩
-  · refine interacting_bits_force_three_dimensions 𝒮 hP ?_ hA3
+  · refine interacting_bits_force_three_dimensions 𝒮 hP ?_ hSubspace
     intro R hR S hS ω hω
     rw [turn_eq_localPair]
     exact hloc _ (hsub (hSO R hR)) _ (hsub (hSO S hS)) (aboutPole_mulVec_pole R)
@@ -573,7 +573,7 @@ theorem link_needs_three_of_transitive (hTT : TurnsFromTransitivity) (𝒮 : Set
       intro V hV
       have h := hsub (hU _ (hreal V hV).1)
       rwa [(hreal V hV).2] at h
-    have := blocks_bound (by norm_num) hP hA3 (by norm_num) e hPP fun U hU V hV ω hω => by
+    have := blocks_bound (by norm_num) hP hSubspace (by norm_num) e hPP fun U hU V hV ω hω => by
       rw [turn_eq_localPair]
       exact hloc _ (hturn U hU) _ (hturn V hV) (aboutPole_mulVec_pole _)
         (aboutPole_mulVec_pole _) ω hω
@@ -587,15 +587,15 @@ theorem link_needs_three_of_local (hTT : TurnsFromTransitivity) (𝒮 : Set (Pai
     (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) (hG : BitGroup 𝒢)
     (hleft : ∀ A ∈ 𝒢, ∀ ω ∈ 𝒮, localPair A 1 ω ∈ 𝒮)
     (hright : ∀ B ∈ 𝒢, ∀ ω ∈ 𝒮, localPair 1 B ω ∈ 𝒮)
-    (hP : Nonneg 𝒮) (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hP : Nonneg 𝒮) (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (hn : Even n) : n + 1 ≤ 3 :=
   link_needs_three_of_transitive hTT 𝒮 𝒢 hG
     (fun A hA B hB _ _ ω hω => by
       rw [localPair_eq_comp]
       exact hleft A hA _ (hright B hB ω hω))
-    hP hA3 hn
+    hP hSubspace hn
 
-/-- A rotation of a ball of one dimension cannot carry the pole to its opposite. So A4 forces
+/-- A rotation of a ball of one dimension cannot carry the pole to its opposite. So pure-state reachability forces
 at least two dimensions. -/
 theorem two_le_of_bitGroup {𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)} (hG : BitGroup 𝒢) :
     2 ≤ n + 1 := by
@@ -619,18 +619,18 @@ theorem two_le_of_bitGroup {𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)} (hG : B
   rw [hd, hentry] at hdet
   norm_num at hdet
 
-/-- **The bit has three dimensions, from A4, locality and the pole theorem.** Take the
+/-- **The bit has three dimensions, from pure-state reachability, locality and the pole theorem.** Take the
 assumptions of `link_needs_three_of_transitive` without the parity of `n`, and add the
 counting of Step 3 as in `ThreeDimensions.bit_has_three_dimensions_of_count`: `K N` numbers fix
 a state of `N` levels, `K` multiplies when systems are joined (`hmul`), grows with `N`
 (`hmono`), and a bit needs `n + 2` numbers (`hK`). Then the ball has three dimensions. The
-counting makes `d = n + 1` odd, and A4 makes `d ≥ 2`, so no separate flip of the pole is
+counting makes `d = n + 1` odd, and pure-state reachability makes `d ≥ 2`, so no separate flip of the pole is
 needed. -/
 theorem bit_has_three_dimensions_of_transitive (hTT : TurnsFromTransitivity)
     (𝒮 : Set (Pair n)) (𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)) (hG : BitGroup 𝒢)
     (hloc : ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, A *ᵥ pole n = pole n → B *ᵥ pole n = pole n →
       ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮)
-    (hP : Nonneg 𝒮) (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hP : Nonneg 𝒮) (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (K : ℕ → ℕ) (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) (hK : K 2 = n + 1 + 1) : n + 1 = 3 := by
   obtain ⟨r, hr1, hr, -⟩ := FromAxioms.Counting.bit_dimension K hmul hmono (n + 1) hK
@@ -639,13 +639,13 @@ theorem bit_has_three_dimensions_of_transitive (hTT : TurnsFromTransitivity)
     rw [← hr] at h2r
     have : Even (n + 2) := by simpa [add_assoc] using h2r
     exact (Nat.even_add.mp this).mpr even_two
-  have h3 := link_needs_three_of_transitive hTT 𝒮 𝒢 hG hloc hP hA3 heven
+  have h3 := link_needs_three_of_transitive hTT 𝒮 𝒢 hG hloc hP hSubspace heven
   exact (three_of_counting h3 (two_le_of_bitGroup hG) hr).1
 
 /-! ## The qubit meets every hypothesis
 
 Take `n = 2`, a ball of three dimensions, and let `𝒢` be the group of all its rotations. This
-section checks that `𝒢` meets A4 (`rotations_bitGroup`), that it meets the hypotheses of the
+section checks that `𝒢` meets pure-state reachability (`rotations_bitGroup`), that it meets the hypotheses of the
 pole theorem and its first case (`rotations_transitiveRotations`, `rotations_first_case`),
 and that with `qubitShared` and the complex count every hypothesis of
 `bit_has_three_dimensions_of_transitive` other than `hTT` holds. -/
@@ -856,7 +856,7 @@ theorem exists_reach (u : Coord 2 → ℝ) (hu : u ⬝ᵥ u = 1) :
         Matrix.mul_apply, aboutPole, tilt, coordThree, tiltThree, planeTurn, pole]
       linear_combination Real.sin φ * hs + hy
 
-/-- **The rotations of a ball of three dimensions meet A4.** -/
+/-- **The rotations of a ball of three dimensions meet pure-state reachability.** -/
 theorem rotations_bitGroup : BitGroup rotationsThree where
   one_mem := Submonoid.one_mem _
   mul_mem := rotationsThree_mul
@@ -956,8 +956,8 @@ theorem qubitShared_local : ∀ A ∈ rotationsThree, ∀ B ∈ rotationsThree,
 
 /-- **The hypotheses of `bit_has_three_dimensions_of_transitive` can hold together.** Take
 `n = 2`, the rotations of a ball of three dimensions as the reversible changes, the shared bit
-of two qubits `qubitShared` as the set of states, and the complex count `K N = N ^ 2`. Then A4,
-locality for changes that keep the pole, nonnegative weights, A3 for the pair and the three
+of two qubits `qubitShared` as the set of states, and the complex count `K N = N ^ 2`. Then pure-state reachability,
+locality for changes that keep the pole, nonnegative weights, the subspace conditions for the pair and the three
 counting laws all hold. -/
 theorem qubit_meets_transitive_hypotheses :
     BitGroup rotationsThree ∧
@@ -984,8 +984,8 @@ end Qubit
 /-! ## From product measurements to three dimensions
 
 The two halves of the argument meet here. `TwoBits` reads the pair's states as tables of
-odds and turns A5 for product measurements into nonnegative weights, and A3 for the pair
-into the dimension of the shared bit. This file turns A4 and locality, with the sphere
+odds and turns exact bit tests for product measurements into nonnegative weights, and the subspace conditions for the pair
+into the dimension of the shared bit. This file turns pure-state reachability and locality, with the sphere
 classification, into the turns about the pole that `ThreeDimensions` needs. -/
 
 section Pairs
@@ -995,12 +995,12 @@ open TwoBits
 /-- **The bit has three dimensions.** Take a bit whose states form a ball of dimension
 `n + 1`, and a pair of such bits. The hypotheses are:
 * `hTT` is the pole theorem proved by `SphereRecovery.turns_from_transitivity`.
-* `hG`: A4 for the bit, a closed group of rotations that carries every pure state to every
+* `hG`: pure-state reachability for the bit, a closed group of rotations that carries every pure state to every
   other along a path inside the group;
 * `hloc`: a change of one bit that keeps its pole, made on each half of the pair, is an
   allowed change of the pair;
-* `hprod`: A5 for product measurements, so the odds of two yes answers are not negative;
-* `hA3`: A3 for the pair, so the states the pair shares with one bit form a bit;
+* `hprod`: exact bit tests for product measurements, so the odds of two yes answers are not negative;
+* `hSubspace`: the subspace conditions for the pair, so the states the pair shares with one bit form a bit;
 * `K`: the count of numbers that fix a state multiplies over pairs and grows, with `K 2`
   numbers for a bit.
 
@@ -1010,10 +1010,10 @@ theorem bit_has_three_dimensions (hTT : TurnsFromTransitivity) (𝒮 : Set (Pair
     (hloc : ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, A *ᵥ pole n = pole n → B *ᵥ pole n = pole n →
       ∀ ω ∈ 𝒮, localPair A B ω ∈ 𝒮)
     (hprod : ∀ ω ∈ 𝒮, ∀ e f : Rule n, IsMeasurement e → IsMeasurement f → 0 ≤ odds ω e f)
-    (hA3 : SharedIsBit 𝒮) (K : ℕ → ℕ) (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
+    (hSubspace : SharedIsBit 𝒮) (K : ℕ → ℕ) (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) (hK : K 2 = n + 1 + 1) : n + 1 = 3 :=
   bit_has_three_dimensions_of_transitive hTT 𝒮 𝒢 hG hloc (weight_nonneg_of_products hprod)
-    (sharedBit_dimension hA3) K hmul hmono hK
+    (sharedBit_dimension hSubspace) K hmul hmono hK
 
 end Pairs
 

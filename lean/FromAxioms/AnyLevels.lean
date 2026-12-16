@@ -53,7 +53,7 @@ theorem preserves_face {g : B → B} {u : A → A}
   have he : Set.EqOn (g ∘ padN e) (padN e ∘ u) (densities α) := fun X hx => hg X hx
   rw [levelsFace_eq, ← Set.image_comp, he.image_eq, Set.image_comp,hu]
 
-/-- Both clauses of A3 for changes, in the selected coordinates. -/
+/-- Both clauses of the subspace conditions for changes, in the selected coordinates. -/
 structure SubspaceChangesN (S : Set A) (H : Set (A → A)) (G : Set (B → B)) : Prop where
   extend : ∀ f ∈ H, Set.MapsTo f S S ∧ ∃ g ∈ G, ∀ X ∈ S, g (padN e X) = padN e (f X)
   restrict : ∀ g ∈ G, g '' (⇑(padN e) '' S) = ⇑(padN e) '' S →

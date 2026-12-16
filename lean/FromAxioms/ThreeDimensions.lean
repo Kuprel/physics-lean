@@ -10,13 +10,13 @@ Step 2 of the page shows that the states of a bit form a ball. Step 3 shows that
 has `2 ^ r - 1` dimensions for some whole number `r`. This file gives a reason for `r = 2`.
 The reason is that two bits must be able to share a bit.
 
-The setting is this. A bit is a ball of dimension `d = n + 1` with a pole `z`. A state of
+A bit is a ball of dimension `d = n + 1` with a pole `z`. A state of
 two bits is a triple `(x, y, T)`: the state of the first bit, the state of the second bit,
 and a table of correlations. Three assumptions are made about the set of such states.
 
 * Probabilities of pairs of measurements are never negative.
 * A rotation of either ball about its pole is an allowed change.
-* The states that surely read "both 0 or both 1" form a bit themselves. This is A3 of the
+* The states that surely read "both 0 or both 1" form a bit themselves. This is the subspace conditions of the
   page applied to the pair.
 
 The conclusion is `d ≤ 3`. With the counting of Step 3 it becomes `d = 3`.
@@ -286,7 +286,7 @@ def pole (n : ℕ) : Coord n → ℝ := Sum.elim (fun _ => 1) (fun _ => 0)
 
 /-- Four times the probability that the pair says yes to two measurements, one along `a`
 on the first bit and one along `b` on the second. This is the rule of Step 2 for each bit.
-A2 lets it describe the pair. -/
+local tomography lets it describe the pair. -/
 def weight (ω : Pair n) (a b : Coord n → ℝ) : ℝ :=
   1 + a ⬝ᵥ ω.1 + b ⬝ᵥ ω.2.1 + a ⬝ᵥ (ω.2.2 *ᵥ b)
 
@@ -704,15 +704,15 @@ bits. Assume three things.
 * `hP`: for every state and every pair of measurements, one on each bit, the probability
   of two yes answers is not negative.
 * `hL`: turning either ball about its pole, by any rotation, carries states to states.
-* `hA3`: the states that surely read "both 0 or both 1" span exactly as many dimensions as
-  a bit has, namely `n + 1`. This is A3 for the pair.
+* `hSubspace`: the states that surely read "both 0 or both 1" span exactly as many dimensions as
+  a bit has, namely `n + 1`. This is the subspace conditions for the pair.
 
 Then `n + 1 ≤ 3`. -/
 theorem interacting_bits_force_three_dimensions (𝒮 : Set (Pair n))
     (hP : ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) :
+    (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1) :
     n + 1 ≤ 3 := by
   by_contra hcon
   have hn : 3 ≤ n := by omega
@@ -775,18 +775,18 @@ The path `R` is a free hypothesis here, not tied to the symmetries of any state 
 more a turn in the plane of the last two coordinates meets them, as
 `Reversible.ball_can_flip_smoothly` does in three after rescaling time so the flip comes at
 `t = 1`, and in dimension one nothing does. The
-A4 content, that the symmetries of the bit supply such a path, is
+pure-state reachability content, that the symmetries of the bit supply such a path, is
 `AffineBit.two_le_of_affine_bit` and `Turns.two_le_of_bitGroup`. -/
 theorem bit_has_three_dimensions (𝒮 : Set (Pair n))
     (hP : ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
     (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1))
     {r : ℕ} (hr : n + 1 + 1 = 2 ^ r) : n + 1 = 3 ∧ r = 2 := by
-  exact three_of_counting (interacting_bits_force_three_dimensions 𝒮 hP hL hA3)
+  exact three_of_counting (interacting_bits_force_three_dimensions 𝒮 hP hL hSubspace)
     (two_le_of_smooth_flip (Nat.succ_pos n) R hR hcont h0 hflip) hr
 
 /-- The same, with the counting of Step 3 spelled out. Let `K N` be the number of
@@ -797,7 +797,7 @@ theorem bit_has_three_dimensions_of_count (𝒮 : Set (Pair n))
     (hP : ∀ ω ∈ 𝒮, ∀ a b : Coord n → ℝ, a ⬝ᵥ a = 1 → b ⬝ᵥ b = 1 → 0 ≤ weight ω a b)
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
       ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ ω ∈ 𝒮, turn R S ω ∈ 𝒮)
-    (hA3 : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
+    (hSubspace : Module.finrank ℝ (vectorSpan ℝ (sharedBit 𝒮)) = n + 1)
     (R : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ)
     (hR : ∀ t, (R t)ᵀ * R t = 1) (hcont : ∀ i j, Continuous fun t => R t i j)
     (h0 : R 0 = 1) (hflip : (R 1).mulVec (axis (n + 1)) = -axis (n + 1))
@@ -805,7 +805,7 @@ theorem bit_has_three_dimensions_of_count (𝒮 : Set (Pair n))
     (hmul : ∀ a b, 1 ≤ a → 1 ≤ b → K (a * b) = K a * K b)
     (hmono : ∀ a b, 1 ≤ a → a < b → K a < K b) (hK : K 2 = n + 1 + 1) : n + 1 = 3 := by
   obtain ⟨r, -, hr, -⟩ := FromAxioms.Counting.bit_dimension K hmul hmono (n + 1) hK
-  exact (bit_has_three_dimensions 𝒮 hP hL hA3 R hR hcont h0 hflip hr).1
+  exact (bit_has_three_dimensions 𝒮 hP hL hSubspace R hR hcont h0 hflip hr).1
 
 /-! ## Two dimensions across the pole: the exception
 

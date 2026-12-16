@@ -91,7 +91,7 @@ theorem realized {e : Module.Dual ℝ (Space n)} (he : e ∈ (family n).effects)
   obtain ⟨y,hy,z,hz,rfl⟩ := (quantumSystem n).difference x
   rw [map_sub,map_sub,eq y hy,eq z hz]
 
-def tomography : Laboratory.A2 quantumSystem :=
+def tomography : Laboratory.Tomography quantumSystem :=
   fun a b _ _ => ⟨(quantumTables a b).table,(quantumTables a b).separates⟩
 
 theorem tensor_read {E : Matrix (Fin a) (Fin a) ℂ} {F : Matrix (Fin b) (Fin b) ℂ}
@@ -175,7 +175,7 @@ theorem bit_states (x : Space 2) : x ∈ (family 2).states ↔
   rw [← normalized,first]
   rfl
 
-theorem all_bit_tests : Laboratory.A5 labs blochChart := by
+theorem all_bit_tests : Laboratory.ExactBitTests labs blochChart := by
   intro e he x hx
   obtain ⟨hpos,h1⟩ := (bit_states _).mp hx
   obtain ⟨t,_,a,ha,eq⟩ := blochChart.image.subset ⟨x,hpos,rfl⟩

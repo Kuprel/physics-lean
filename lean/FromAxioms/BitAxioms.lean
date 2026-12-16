@@ -8,9 +8,9 @@ import FromAxioms.BallFromSymmetry
 only argues for in words: no measurement has two different best states. This file states
 that assumption the way the axioms state it, and proves the two forms equal.
 
-* **A5** says that every rule giving each state a probability between 0 and 1 in a
+* **exact bit tests** says that every rule giving each state a probability between 0 and 1 in a
   straight-line way is a measurement. Such a rule is `s ↦ g s + b` with `g` linear.
-* **A3**, for the bit, says that the states on which a yes or no measurement surely says
+* **the subspace conditions**, for the bit, says that the states on which a yes or no measurement surely says
   yes behave like a system with one level. A system with one level has one state.
 
 Together: for every such rule that can say no for sure, at most one state says yes for
@@ -26,14 +26,14 @@ section
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **A5 and A3 for the bit.** Take any rule `s ↦ g s + b` that gives every state a number
-between 0 and 1 and gives some state 0. By A5 it is a measurement. By A3 the states it
+/-- **exact bit tests and the subspace conditions for the bit.** Take any rule `s ↦ g s + b` that gives every state a number
+between 0 and 1 and gives some state 0. By exact bit tests it is a measurement. By the subspace conditions the states it
 gives 1 form a system with one level, so there is at most one of them.
 
 For a compact state set with an inside this is the same as "no measurement has two best
 states" (`sureYesIsUnique_iff`), that is, the surface has no flat parts. It is one of three
-separate forms of A3 in this library. `StateCount.ProperFace` is A3 for the count and
-`TwoBits.SharedIsBit` is A3 for a pair. No theorem derives one form from another. -/
+separate forms of the subspace conditions in this library. `StateCount.ProperFace` is the subspace conditions for the count and
+`TwoBits.SharedIsBit` is the subspace conditions for a pair. No theorem derives one form from another. -/
 def SureYesIsUnique (S : Set V) : Prop :=
   ∀ (g : V →L[ℝ] ℝ) (b : ℝ), (∀ s ∈ S, 0 ≤ g s + b ∧ g s + b ≤ 1) → (∃ s ∈ S, g s + b = 0) →
     ∀ x ∈ S, ∀ y ∈ S, g x + b = 1 → g y + b = 1 → x = y
@@ -125,8 +125,8 @@ end
 
 /-- **Step 2 from the axioms as stated.** A compact group of symmetries acts on a compact
 convex state space with an inside. The symmetries can turn any pure state into any other
-(A4). Every straight-line rule with values from 0 to 1 is a measurement, and the states
-on which a measurement surely says yes form a system with one state (A5 and A3). Then the
+(pure-state reachability). Every straight-line rule with values from 0 to 1 is a measurement, and the states
+on which a measurement surely says yes form a system with one state (exact bit tests and the subspace conditions). Then the
 state space is a round ball about a center that no symmetry moves. -/
 theorem bit_is_a_ball_from_axioms {G V : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]

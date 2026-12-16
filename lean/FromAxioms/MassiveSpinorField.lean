@@ -116,7 +116,7 @@ theorem locality_iff (hm : 0 < m) (κ lam : ℂ) (hw : κ ≠ 0 ∨ lam ≠ 0) (
   have hf := given_field hm κ lam hw ζ i
   constructor
   · intro h
-    simpa using statistics_from_S2 _ _ _ _ _ _ h hf
+    simpa using statistics_from_microcausality _ _ _ _ _ _ h hf
       (fun Λ hΛ _ _ => invariant m Λ hΛ) (Or.inr rfl) hs
   · rintro ⟨rfl, he⟩ x _
     rw [hf.form, he, D, D, MassiveScalar.even]

@@ -152,7 +152,7 @@ stands for the change `exp(-i X)`, so the shift `Gauge.shiftFrame a b` turns the
 into `exp(-i (a A + b B)) ψ`.
 
 Three named assumptions.
-* `hM`, the same odds in every frame (S1): the amplitude `M p ψ` for giving off the carrier
+* `hM`, the same odds in every frame (frame symmetry): the amplitude `M p ψ` for giving off the carrier
   in the state `ψ`, while the other particles have momenta `p`, is the same for an observer
   in a frame shifted sideways, who sees the shifted momenta and the shifted state.
 * `hcov`: the formula `amp` that field theory gives for the amplitude, in terms of momenta
@@ -2239,7 +2239,7 @@ theorem horizon_in_every_frame (F : Relativity.Frames) (h : F.Relativity)
     ring
   have hI := Relativity.interval_invariant_of_relativity F h (1 / c ^ 2) hK hv x t x' t' hxt
   have hA := hpos v hv
-  have hA2 := Relativity.A_sq F h (1 / c ^ 2) hK hv
+  have hTables := Relativity.A_sq F h (1 / c ^ 2) hK hv
   have hvc := (hF v hv).1
   have hm : F.mat v = !![F.A v, -v * F.A v; -(1 / c ^ 2) * v * F.A v, F.A v] := by
     rw [Relativity.Frames.mat, hK v hv, Relativity.D_eq_A F h v hv]
@@ -2249,7 +2249,7 @@ theorem horizon_in_every_frame (F : Relativity.Frames) (h : F.Relativity)
   simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h0 h1
   -- the old time is a positive multiple of `t' + v x' / c²`
   have key : t = F.A v * (t' + v * x' / c ^ 2) := by
-    linear_combination (F.A v * v / c ^ 2) * h0 + F.A v * h1 + (-t) * hA2
+    linear_combination (F.A v * v / c ^ 2) * h0 + F.A v * h1 + (-t) * hTables
   have hvx : |v * x'| ≤ c * (c * t') := by
     rw [abs_mul]
     exact mul_le_mul hvc.le hsig (abs_nonneg _) hc.le
