@@ -841,9 +841,6 @@ gibbs-entropy-maximum
      equality, the mean work inequality and the reverse-process fluctuation
      relation with explicit time reversal.
 
-schrodinger-evolution
-  1. Compute the geometric phase of a spin in a rotating field.
-
 universal-two-qubit-interactions
   Give an explicit exact circuit decomposition of a finite qubit unitary
   into one-qubit gates and controlled flips. Derive an approximation bound
