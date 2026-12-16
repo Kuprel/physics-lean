@@ -18,6 +18,7 @@ import FromAxioms.ConfinedFilling
 import FromAxioms.ContinuumSlater
 import FromAxioms.SchrodingerTrap
 import FromAxioms.PhotonModes
+import FromAxioms.BoseCondensate
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -102,3 +103,10 @@ import FromAxioms.PhotonModes
 #print axioms FromAxioms.ModeLattice.Photon.continuum
 #print axioms FromAxioms.ModeLattice.Photon.spectrum
 #print axioms FromAxioms.ModeLattice.Photon.total
+#print axioms FromAxioms.ModeLattice.Bose.dimension
+#print axioms FromAxioms.ModeLattice.Bose.capacity
+#print axioms FromAxioms.ModeLattice.Bose.saturation
+#print axioms FromAxioms.ModeLattice.Bose.box_integral
+#print axioms FromAxioms.ModeLattice.Bose.infrared
+#print axioms FromAxioms.ModeLattice.Bose.condensate
+#print axioms FromAxioms.ModeLattice.Bose.no_condensate

@@ -6,11 +6,6 @@ charged-scalar-field
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
 
-thermal-boson-occupation
-  - For spinless nonrelativistic bosons, derive the continuum excited-mode
-    density and saturation of that density when the ground mode is macroscopic.
-    Control the infrared limit in dimensions one through three.
-
 null-geodesic-focusing
   - Relate regular future horizon cuts to twist-free, caustic-free Jacobi bundles
     and their area measures, including the decomposition into surviving and
