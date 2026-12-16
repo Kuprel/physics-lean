@@ -108,7 +108,7 @@ window.MAP_BRANCHES = [
       "lorentz-force": "Lorentz force"
     },
     more: [
-      "given-two-derivative-gravity", "given-spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
+      "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
       "collider-gravity-bound"
     ] },
@@ -121,7 +121,7 @@ window.MAP_BRANCHES = [
       "black-hole-area-entropy": "Black-hole entropy"
     },
     more: [
-      "null-screen-ricci-trace", "given-light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
+      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },

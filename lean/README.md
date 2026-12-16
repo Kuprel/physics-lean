@@ -16,7 +16,7 @@ and [proof list](../tools/checked.html). Run these commands from the repository 
 
 ```sh
 python3 map/tools/leanindex.py
-(cd lean && lake env lean Audit.lean && lake env lean CheckCitedLinks.lean)
+(cd lean && lake env lean Audit.lean && lake env lean CheckCitedLinks.lean && lake env lean CheckCitedNodes.lean)
 node map/tools/check.js --strict
 node map/tools/audit.js --all
 node map/tools/status.js
@@ -37,10 +37,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   Expect no project axioms and only propext, Classical.choice and Quot.sound.
   Physical premises appear in theorem arguments and structures.
 * [CheckCitedLinks.lean](CheckCitedLinks.lean) follows the proof terms for the
-  links involving cited claims. In the map data, each such link names a pair
+  original 13 links involving the three former citations. Each link names a pair
   of theorems in `via`, with the source first and the destination second.
-  The map checks the pair against the Lean index and keeps the full scope
-  of the literature claim separate.
+  The map checks the pair against the Lean index.
+* [CheckCitedNodes.lean](CheckCitedNodes.lean) checks the conclusions and
+  proof dependencies for spin and statistics, anomaly cancellation and the
+  leading action. Each theorem states the hypotheses of its model.
 * A checked arrow identifies a particular path between declarations. Open the
   theorem to check its hypotheses, direction and scope. Different statements in
   the same box can have different inputs. The per-theorem matches appear under

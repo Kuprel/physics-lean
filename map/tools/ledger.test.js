@@ -43,7 +43,7 @@ test('every unproven map link has one column and a cell at its destination', () 
   assert.equal(rows.filter(r => r.done).length, m.counts.strict);
 });
 
-test('verified links to and from cited claims match the selected theorem pairs', () => {
+test('the original citation links retain their checked theorem pairs after promotion', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
@@ -56,7 +56,7 @@ test('verified links to and from cited claims match the selected theorem pairs',
   assert.ok(pairs.size);
   for (const [key, evidence] of Object.entries(links)) {
     const [from, to] = key.split('>').map(id => byId.get(id));
-    if (from.k !== 'ci' && to.k !== 'ci') continue;
+    if (!pairs.has(key) && from.k !== 'ci' && to.k !== 'ci') continue;
     const [source, target] = to.via[from.id];
     assert.deepEqual(pairs.get(key), [source, target].map(ref => ref.replace(':', '.')), key);
     pairs.delete(key);
@@ -68,6 +68,45 @@ test('verified links to and from cited claims match the selected theorem pairs',
     for (const name of [source, target]) assert.ok(['theorem', 'lemma'].includes(decls[name].kind), name);
   }
   assert.deepEqual([...pairs.keys()], [], 'Lean dependency checks missing from the map');
+});
+
+test('the new Lean results have proof rows and retain the physical inputs they still use', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_DECLS: decls, MAP_STATUS: status } = ctx.window;
+  const m = build({ nodes, links, status, layout: require('../layout') });
+  const { rows, columns } = m.ledger();
+  for (const [id, ref] of Object.entries({
+    'general-spin-statistics': 'SpacetimeFields:general_spin_statistics',
+    'gauge-anomaly-cancellation': 'ChiralMeasure:gauge_anomaly_cancellation',
+    'leading-gravity-matter-action': 'ActionCovariance:leading_gravity_matter_action',
+    'light-sheet-regularity': 'MetricLightSheets:Arc.exists_extension',
+    'light-sheet-entropy-bound': 'EinsteinSheet:integrated_from_generators',
+    'bekenstein-bound': 'BekensteinMass:isolated_body',
+    'black-hole-area-entropy': 'PalatiniDensity:black_hole_area_entropy'
+  })) {
+    const n = m.byId[id];
+    assert.equal(n.k, 'pr', id);
+    assert.ok(n.lean.includes(ref) && decls[ref].kind === 'theorem', ref);
+    assert.equal(rows.filter(r => r.n.id === id).length, 1, id);
+    assert.ok(!columns.some(c => c.id === id), id);
+  }
+  for (const [from, to] of [['gauge-anomaly-cancellation', 'leading-gravity-matter-action'],
+    ['light-sheet-regularity', 'light-sheet-entropy-bound']]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], m.byId[to].mainProof);
+    assert.equal(link.path.at(-1), m.byId[from].mainProof);
+  }
+  const bound = m.info['bekenstein-bound'];
+  assert.ok(!bound.strict && bound.ancestors.has('given-opposing-light-sheets'));
+  assert.ok(bound.ancestors.has('light-sheet-regularity') && bound.ancestors.has('given-entropy-flux-bounds'));
+  const wald = m.info['black-hole-area-entropy'];
+  assert.equal(wald.debts.length, 0);
+  assert.ok(wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
+  assert.ok(wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
+  assert.equal(wald.strict, false);
 });
 
 function fixture(kinds, links) {
@@ -92,7 +131,7 @@ test('a checked use of a cited claim keeps its input column without an arrow gap
   assert.equal(rows[2].done, false);
 });
 
-test('an optional link stays optional downstream and does not double-count the citation', () => {
+test('even an optional citation rules out green on this box and its descendants', () => {
   const m = fixture({ ax: 'ax', x: 'pr', source: 'ci', y: 'pr', either: 'pr', z: 'pr', q: 'op' }, {
     'ax>x': { kind: 'premise', path: ['X', 'A'] },
     'source>y': { kind: 'cited' },
@@ -106,7 +145,7 @@ test('an optional link stays optional downstream and does not double-count the c
   assert.deepEqual(rows.get('y').marks.map(d => d.key), ['box:source', 'arrow:source>y']);
   for (const id of ['either', 'z']) {
     const row = rows.get(id);
-    assert.equal(row.done, true);
+    assert.equal(row.done, false);
     assert.deepEqual(row.marks, []);
     assert.deepEqual(row.some.map(d => d.key), ['box:source', 'arrow:source>y']);
   }
@@ -128,4 +167,102 @@ test('missing evidence, context and unmatched premises each retain a distinct co
   assert.deepEqual(r.marks.filter(d => !d.edge).map(d => d.id), ['b']);
   assert.deepEqual(Object.fromEntries(r.marks.filter(d => d.edge).map(d => [d.edge.from, d.sub])),
     { a: 'unmatched', c: 'missing', d: 'context', e: 'missing', f: 'unknown' });
+});
+
+test('green follows the Lean proof even when a helper or the result has no incoming arrows', () => {
+  const nodes = [
+    ['a', 'ax'], ['s', 'setting'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['settingOnly', 'pr'],
+    ['good', 'pr'], ['citation', 'ci'], ['given', 'as'], ['open', 'op'], ['optional', 'pr'],
+    ['withHelper', 'pr'], ['later', 'pr'], ['assumed', 'pr'], ['incomplete', 'pr'], ['unrelated', 'pr'],
+    ['noArrow', 'pr'], ['missingLink', 'pr'], ['badRoot', 'pr'], ['withCitation', 'pr']
+  ].map(([id, k]) => ({id, k, t: id, alternatives: id === 'optional'}));
+  const links = {};
+  for (const [from, to] of [['a', 'axiomatic'], ['s', 'settingOnly'], ['s', 'good'], ['given', 'assumed'],
+    ['axiomatic', 'good'], ['good', 'optional'], ['citation', 'optional'], ['optional', 'later'],
+    ['good', 'withHelper'], ['leaf', 'withHelper'], ['good', 'assumed'], ['good', 'incomplete'], ['open', 'incomplete'],
+    ['good', 'unrelated'], ['leaf', 'missingLink'], ['settingOnly', 'withCitation'], ['citation', 'withCitation']]) {
+    const kind = ['a', 's', 'given'].includes(from) ? 'premise' : 'proof';
+    links[from + '>' + to] = { kind, path: [to, from] };
+  }
+  links['leaf>missingLink'].path = [];
+  const edges = Object.keys(links).map(key => {
+    const [from, to] = key.split('>');
+    return { from, to };
+  });
+  const leanAxioms = Object.fromEntries(nodes.filter(n => n.k === 'pr').map(n => [n.id, ['a']]));
+  leanAxioms.leaf = [];
+  leanAxioms.settingOnly = ['s'];
+  leanAxioms.badRoot = ['s', 'given'];
+  leanAxioms.withCitation = ['s'];
+  leanAxioms.unrelated = [];
+  const m = build({ nodes, links, status: { leanAxioms }, layout: { compute: () => ({ edges }) } });
+  assert.deepEqual(m.ledger().rows.filter(r => r.done).map(r => r.n.id), ['axiomatic', 'settingOnly', 'good', 'withHelper', 'noArrow']);
+  assert.deepEqual(m.debts.find(d => d.id === 'given').frees, ['assumed']);
+  assert.equal(m.info.optional.someRoutes[0].id, 'citation');
+  assert.equal(m.info.later.strict, false);
+});
+
+test('axiom evidence uses hypotheses in compiled proofs and respects the selected theorem', () => {
+  const theorem = (uses = [], hyps = [], stmt = hyps) => ({kind: 'theorem', uses, hyps, stmt});
+  const decls = {
+    A: {kind: 'def', uses: []}, S: {kind: 'structure', uses: []},
+    example: theorem(), usesA: theorem([], ['A']), helper: theorem(['usesA']),
+    derived: theorem(['helper']), mentionsA: theorem(['A'], [], ['A', 'usesA']),
+    usesExample: theorem(['example']), settingOnly: theorem([], [], ['S'])
+  };
+  const trace = require('./axioms').proofInputs([
+    {id: 'a', k: 'ax', lean: ['A', 'example']}, {id: 's', k: 'setting', lean: ['S']}
+  ], decls);
+  assert.deepEqual(trace({lean: ['derived']}), {a: ['derived', 'helper', 'usesA', 'A']});
+  assert.deepEqual(trace({lean: ['mentionsA', 'usesExample', 'A']}), {});
+  assert.deepEqual(trace({lean: ['usesA', 'settingOnly'], mainProof: 'settingOnly'}), {s: ['settingOnly', 'S']});
+});
+
+test('all green map results have checked foundations and agree with Status', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_STATUS: status } = ctx.window;
+  const m = build({ nodes, links, status, layout: require('../layout') });
+  const green = m.ledger().rows.filter(r => r.done);
+  assert.ok(green.length && green.length < m.results.length);
+  for (const { n, marks, some } of green) {
+    const i = m.info[n.id];
+    assert.equal(n.k, 'pr');
+    assert.ok(i.strict && !marks.length && !some.length, n.id);
+    assert.ok(i.leanAxioms.length && i.leanAxioms.every(id => ['ax', 'setting'].includes(m.byId[id].k)), n.id);
+    for (const ax of i.leanAxioms) {
+      const path = i.axiomPaths[ax];
+      assert.ok(path.length >= 2 && n.lean.includes(path[0]), n.id);
+      if (n.mainProof) assert.equal(path[0], n.mainProof);
+      assert.ok(m.byId[ax].lean.includes(path.at(-1)), ax);
+    }
+    for (const id of [n.id, ...i.ancestors]) {
+      if (['ax', 'setting'].includes(m.byId[id].k)) continue;
+      assert.equal(m.byId[id].k, 'pr', id);
+      for (const e of m.up[id] || []) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
+    }
+  }
+  const registers = m.info['shared-qubit-registers'];
+  assert.ok(registers.strict);
+  assert.deepEqual([...registers.leanAxioms], ['experimental-setting']);
+  const quantum = m.info['finite-quantum-reconstruction'];
+  assert.ok(quantum.strict && quantum.ancestors.has('rotation-weight-planes'));
+  assert.equal(m.info['rotation-weight-planes'].strict, false);
+  assert.equal(quantum.leanAxioms.filter(id => m.byId[id].k === 'ax').length, 5);
+  for (const id of quantum.leanAxioms)
+    assert.deepEqual(quantum.axiomPaths[id], links[id + '>finite-quantum-reconstruction'].path);
+  const order = 'two-derivative-gravity', spin = 'spin-two-reciprocity', equation = 'linearized-einstein-equation';
+  assert.equal(m.byId[order].k, 'pr');
+  assert.ok(!m.ledger().columns.some(c => c.id === order));
+  for (const id of [spin, equation]) {
+    assert.equal(links[order + '>' + id].kind, 'proof');
+    assert.ok(m.info[id].strict && m.info[id].leanAxioms.includes('s3-stability'), id);
+  }
+  assert.equal(links[spin + '>' + equation].kind, 'proof');
+  assert.ok(m.byId[equation].lean.includes('MetricResponse:physical'));
+  const kms = m.byId['kms-boundary-condition'];
+  assert.equal(kms.mainProof, 'BisognanoWichmann:temperature');
+  assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
+  assert.ok(!m.info[kms.id].ancestors.has('given-horizon-thermometry'));
 });

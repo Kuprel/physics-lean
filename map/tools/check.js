@@ -55,6 +55,8 @@ for (const n of nodes) {
   if (n.k === 'pr' && !(n.lean && n.lean.length)) bad(n.id + ' is a checked box without Lean names');
   if (n.k === 'pr' && !n.lean?.some(r => ['theorem', 'lemma'].includes(decls[r]?.kind)))
     bad(n.id + ' lists no theorem');
+  if (n.mainProof && (!n.lean?.includes(n.mainProof) || !['theorem', 'lemma'].includes(decls[n.mainProof]?.kind)))
+    bad(n.id + ' needs a listed theorem as its main proof');
   if (new Set(n.lean || []).size !== (n.lean || []).length) bad('duplicate Lean reference in ' + n.id);
   for (const ref of n.lean || []) {
     const d = decls[ref];

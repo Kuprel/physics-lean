@@ -37,7 +37,9 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
   for (const [id, axioms] of Object.entries(status.leanAxioms)) {
     current(id);
     axioms.forEach(current);
+    assert.deepEqual(Object.keys(status.axiomPaths[id] || {}).sort(), Array.from(axioms), id);
   }
+  for (const id of Object.keys(status.axiomPaths)) current(id);
   for (const mod of status.modules) mod.boxes.forEach(current);
   for (const key of Object.keys(links)) {
     key.split('>').forEach(current);

@@ -1,23 +1,6 @@
 CRITICAL PATH
 =============
 
-given-spin-two-reciprocity
-  Justify the action hypothesis for the spin-2 response used in the
-  weak-field uniqueness argument. VariationalResponse.action_iff proves
-  the equivalence to reciprocity. FierzPauli.energy fixes the shear
-  energy for the specified action.
-
-given-two-derivative-gravity
-  Justify the two-derivative ansatz in the weak-field uniqueness argument
-  without presupposing the Einstein operator. GravityGap.low_energy
-  bounds the higher terms in a gapped model that starts with that operator.
-
-given-light-sheet-regularity
-  Extend the locally constructed null pencil along a specified light sheet
-  up to the final cut. Supply the transported screen, its regularity and the
-  area evolution used by the integrated bound. Handle endpoint limits at a
-  caustic.
-
 given-entropy-flux-bounds
   Derive the light-sheet gradient bound for a differentiable entropy flux
   from a specified matter model and explicit assumptions on its gradients.
@@ -39,11 +22,6 @@ given-horizon-thermometry
   Construct the positive-frequency splitting of a free scalar field in a
   Rindler wedge. Normalize the modes with the Klein–Gordon product and
   derive both Bogoliubov coefficients, including their phase convention.
-
-kms-boundary-condition
-  Prove the Bisognano–Wichmann relation for the free scalar wedge algebra.
-  Identify vacuum modular flow with Lorentz boosts and derive the
-  accelerated temperature for all wedge observables.
 
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
@@ -68,25 +46,11 @@ given-opposing-light-sheets
   entropy fluxes and match the focusing budgets. State the weak-gravity and
   shear assumptions.
 
-bekenstein-bound
-  Identify the integrated focusing budget with the isolated body's mass,
-  including stresses, flux through the sides and frame choice.
-
-black-hole-area-entropy
-  Derive the Noether-charge entropy of a stationary bifurcate horizon from a
-  generally covariant gravitational Lagrangian. Evaluate it for Einstein
-  gravity and for a curvature-squared correction.
-
 given-jacobson-heat-law
   Prove the first variation of entanglement entropy about a faithful
   reference state. For the vacuum in a Rindler wedge identify the modular
   energy variation with the boost-weighted stress flux under explicit
   finiteness conditions.
-
-jacobson-einstein-equation
-  Use the initial area limit for a locally stationary null pencil to control
-  the approximate boost energy on shrinking causal horizons. Prove the
-  needed stress-flux limit with its remainder and identify the heat input.
 
 boundary-stress-to-metric
   Vary the regulated gravitational action including the extrinsic-curvature
@@ -139,22 +103,6 @@ free-propagator-limits
   propagators into spacetime distributions. Control the low-momentum
   endpoint and prove the contact identities after integration over spatial
   momentum.
-
-general-spin-statistics
-  Extend the exchange sign in SmearedSpin.covariant_exchange to the
-  general interacting-field theorem. Derive the required two-point data
-  and spacelike boundary conditions from the field hypotheses.
-
-gauge-anomaly-cancellation
-  Derive the regulated current and polarization tests from consistency
-  of the chiral gauge theory. UniversalWard.four_iff relates the tests
-  to the four charge sums for the stated spectra.
-
-leading-gravity-matter-action
-  Complete the classification of independent terms at leading order for
-  the specified fields and symmetries. LeadingOperators constrains the
-  field counts. Account for contractions, boundary terms and equivalent
-  choices of fields.
 
 leading-gravity-matter-action
   Derive the W, Z and fermion masses, the massless photon and the

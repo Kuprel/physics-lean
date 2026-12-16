@@ -105,6 +105,13 @@ import FromAxioms.RayTransport
 import FromAxioms.RayBundle
 import FromAxioms.ScreenProjection
 import FromAxioms.Rays
+import FromAxioms.LinearContinuation
+import FromAxioms.RayContinuation
+import FromAxioms.SheetGeometry
+import FromAxioms.AdaptedCurvature
+import FromAxioms.FirstCaustic
+import FromAxioms.MetricLightSheets
+import FromAxioms.FlatLightSheet
 import FromAxioms.Unruh
 import FromAxioms.Thermal
 import FromAxioms.Landauer
@@ -164,6 +171,18 @@ import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.Bekenstein
+import FromAxioms.NullSlabFlux
+import FromAxioms.NullStress
+import FromAxioms.IsolatedSlab
+import FromAxioms.BekensteinMass
+import FromAxioms.NoetherPotential
+import FromAxioms.CovariantDensity
+import FromAxioms.GravityCharge
+import FromAxioms.BifurcationCharge
+import FromAxioms.CurvatureDensity
+import FromAxioms.WaldEntropy
+import FromAxioms.PalatiniDensity
+import FromAxioms.RindlerCharge
 import FromAxioms.AreaCapacity
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
@@ -174,6 +193,10 @@ import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
 import FromAxioms.AdSBoundary
 import FromAxioms.AdSStress
+import FromAxioms.GaussianSplit
+import FromAxioms.CutoffForm
+import FromAxioms.YorkMomentum
+import FromAxioms.RegulatedAction
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
@@ -199,6 +222,25 @@ import FromAxioms.KMSBoundary
 import FromAxioms.ThermalPacket
 import FromAxioms.PacketLadder
 import FromAxioms.KMSCount
+import FromAxioms.ModularStrip
+import FromAxioms.ModularGraph
+import FromAxioms.TomitaGraph
+import FromAxioms.StripTransforms
+import FromAxioms.ImaginaryTime
+import FromAxioms.ModularFlow
+import FromAxioms.StripIntegral
+import FromAxioms.WedgeWave
+import FromAxioms.WedgeTest
+import FromAxioms.WedgeDecay
+import FromAxioms.WedgeBoost
+import FromAxioms.WedgeCorrelation
+import FromAxioms.DoubleCommutant
+import FromAxioms.VacuumAlgebra
+import FromAxioms.CyclicFlow
+import FromAxioms.WeylVacuum
+import FromAxioms.WedgeGroup
+import FromAxioms.WedgeDynamics
+import FromAxioms.BisognanoWichmann
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -206,6 +248,10 @@ import FromAxioms.FieldCharge
 import FromAxioms.ScalarNoether
 import FromAxioms.GravityLinks
 import FromAxioms.HeatEquation
+import FromAxioms.BoostFlux
+import FromAxioms.LocalBoost
+import FromAxioms.PencilEnergy
+import FromAxioms.BoostClausius
 import FromAxioms.FieldLinks
 import FromAxioms.PhysicalLinks
 import FromAxioms.PhysicalInputs
@@ -248,6 +294,33 @@ import FromAxioms.MixedEmission
 import FromAxioms.GravitySign
 import FromAxioms.VariationalResponse
 import FromAxioms.FierzPauli
+import FromAxioms.SpinTwoSpectrum
+import FromAxioms.SpinTwoConnection
+import FromAxioms.SpinTwoReduction
+import FromAxioms.SpinTwoWaves
+import FromAxioms.SpinTwoEquation
+import FromAxioms.SpinTwoPeriod
+import FromAxioms.SpinTwoShear
+import FromAxioms.SpinTwoDynamics
+import FromAxioms.WeakFrames
+import FromAxioms.WeakAlignment
+import FromAxioms.WeakPlane
+import FromAxioms.WeakClassification
+import FromAxioms.WeakTaylor
+import FromAxioms.WeakLimit
+import FromAxioms.WeakResponse
+import FromAxioms.WeakSpectrum
+import FromAxioms.WeakShear
+import FromAxioms.WeakProfile
+import FromAxioms.WeakExamples
+import FromAxioms.WeakGravity
+import FromAxioms.CurvatureBranch
+import FromAxioms.GravitonMomentum
+import FromAxioms.CurvatureTranslations
+import FromAxioms.CurvaturePackets
+import FromAxioms.PhysicalSpinTwo
+import FromAxioms.WeakFieldPackets
+import FromAxioms.MetricResponse
 import FromAxioms.Helicity
 import FromAxioms.FiniteHelicity
 import FromAxioms.HelicityCover
@@ -445,6 +518,22 @@ import FromAxioms.HeavySector
 import FromAxioms.NeutralSpectrum
 import FromAxioms.CurvedDoublet
 import FromAxioms.EinsteinFrame
+import FromAxioms.LorentzSpectrum
+import FromAxioms.InteractingStatistics
+import FromAxioms.SpacelikeSmearing
+import FromAxioms.SpacelikeBoundary
+import FromAxioms.SpectralFields
+import FromAxioms.SpacetimeFields
+import FromAxioms.ChiralMeasure
+import FromAxioms.MeasureWard
+import FromAxioms.TorusIndex
+import FromAxioms.FluxPump
+import FromAxioms.ActionBasis
+import FromAxioms.SpinorContractions
+import FromAxioms.InternalContractions
+import FromAxioms.ActionBoundary
+import FromAxioms.LeadingAction
+import FromAxioms.ActionCovariance
 
 /-!
 # From axioms
@@ -630,6 +719,11 @@ Each file follows one step of the page.
 | 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
 | 8 | `ThermalPacket`, `PacketLadder`, `KMSCount` | normalized continuum packets, adjoints on the polynomial domain and the accelerated vacuum count |
+| 8 | `ModularStrip`, `ModularGraph`, `TomitaGraph` | analytic strip estimates, KMS limits on the closed adjoint graph and the positive modular operator |
+| 8 | `StripTransforms`, `ImaginaryTime`, `ModularFlow` | identify the full graph of the vacuum modular operator with the analytic generator via midpoint reflection and the resolvent |
+| 8 | `StripIntegral`, `WedgeWave`, `WedgeTest`, `WedgeDecay` | complex boosts of wedge-localized scalar waves and uniform spectral estimates from null derivatives |
+| 8 | `WedgeBoost`, `WedgeCorrelation`, `DoubleCommutant`, `VacuumAlgebra` | two orderings of the wedge covariance and equality of vacuum graphs on the Weyl generators and their double commutant |
+| 8 | `CyclicFlow`, `WeylVacuum`, `WedgeGroup`, `WedgeDynamics`, `BisognanoWichmann` | prove Bisognano–Wichmann for the scalar Weyl vacuum and derive the Unruh temperature for every bounded wedge observable |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 8 | `ContinuumWave`, `ShellDecay`, `WeakWaves`, `WavePairing`, `DiracProjection` | pointwise and distributional Klein–Gordon and Dirac equations on the massive and massless shells, with the bounded positive-energy spinor projection |
@@ -657,12 +751,18 @@ Each file follows one step of the page.
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
 | 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
 | The edge | `RayTransport`, `RayBundle`, `ScreenProjection`, `Rays` | construct a local null pencil from a metric and derive focusing and the geometric part of the heat argument |
+| The edge | `LinearContinuation`, `RayContinuation`, `SheetGeometry`, `AdaptedCurvature` | extend a local pencil along a specified geodesic and derive the transported screen equations in an orthonormal frame |
+| The edge | `FirstCaustic`, `MetricLightSheets` | derive area evolution and the integrated bound up to the requested cut or the first caustic |
+| The edge | `FlatLightSheet` | verify unit area and continuation to any finite cut along a straight ray in Minkowski space |
 | The edge | `SmallestLength` | uncertainty and a horizon joined into the Planck length |
 | The edge | `Thermal` | first law, Gibbs states, boson occupation and the KMS relation |
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
-| The edge | `EinsteinSheet` | the integrated entropy bound from local metric stationarity and the optical and entropy hypotheses |
+| The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
+| The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
+| The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
+| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity and entropy hypotheses on specified geodesics |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
@@ -675,26 +775,44 @@ Each file follows one step of the page.
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
+| The edge | `GaussianSplit`, `CutoffForm`, `YorkMomentum`, `RegulatedAction` | Gaussian decomposition, extrinsic curvature and the metric variation of the regulated action |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |
 | Across steps | `Links` | a theorem for each arrow of the proof map that joins two checked boxes |
 | Across steps | `GravityLinks` | arrows from light rays and the Schwarzschild horizon |
 | The edge | `HeatEquation` | local heat and focusing on every ray give one cosmological constant |
+| The edge | `BoostFlux`, `LocalBoost`, `PencilEnergy`, `BoostClausius` | approximate local boosts, measured stress flux with remainders and the Einstein equation from leading heat balance |
 | Across steps | `FieldLinks` | the arrow from free fields to the range of a force |
 | Across steps | `PhysicalLinks` | derivatives of the Yukawa field, static exchange and normalized horizon time |
 | Across steps | `PhysicalInputs` | connected collisions, field content, diagram rules and entropy prescriptions |
 | 9 | `GravitySign` | an energy floor for the shear mode fixes the sign of the static response |
 | 9 | `VariationalResponse`, `FierzPauli` | derive reciprocity by variation and fix the shear energy by matching the metric source to the weak Einstein equation |
+| 9 | `SpinTwoSpectrum` | an energy floor for all vacuum modes with observable curvature in all frames forces a conserved response to come from an action |
+| 9 | `SpinTwoConnection`, `SpinTwoReduction` | eliminate the independent connection and derive reciprocity of the metric response |
+| 9 | `SpinTwoWaves`, `SpinTwoEquation`, `SpinTwoPeriod` | derive the weak Einstein equation and its source coefficient by varying a real wave over one period |
+| 9 | `SpinTwoShear`, `SpinTwoDynamics` | identify the action selected by stability, remove the divergence and compute the shear energy and the sign of the static response |
+| 9 | `WeakFrames`, `WeakAlignment`, `WeakPlane`, `WeakClassification` | derive the two-parameter conserved quadratic symbol from Lorentz covariance and symmetry |
+| 9 | `WeakTaylor`, `WeakLimit`, `WeakResponse` | derive the long-wavelength limit of a smooth response and bound the fourth-order error in every direction |
+| 9 | `WeakSpectrum`, `WeakShear` | a positive spectral representation of one shear measurement forces a nonzero quadratic term and fixes its coefficient |
+| 9 | `WeakProfile`, `WeakExamples` | a nonreciprocal model with a massive correction and a fourth-order counterexample to symmetry alone |
+| 9 | `WeakGravity` | relate the full response to observable free waves and derive the Einstein approximation under spectrum coverage and stability |
+| 9 | `CurvatureBranch`, `GravitonMomentum` | scalar curvature polarizations and momentum support of the helicity ±2 translation representations |
+| 9 | `CurvatureTranslations`, `CurvaturePackets`, `PhysicalSpinTwo` | weak-field spectrum coverage from translation coefficients and elimination of the scalar channel by the energy bound |
+| 9 | `WeakFieldPackets`, `MetricResponse` | long-wavelength coverage and regularity for the metric response derived by varying the independent connection |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
+| 8 | `LorentzSpectrum`, `InteractingStatistics`, `SpacelikeSmearing`, `SpacelikeBoundary`, `SpectralFields`, `SpacetimeFields` | the spin-statistics rule for interacting fields with spacelike tests of finite width |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
 | 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
+| 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
+| 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
+| 11 | `ActionBasis`, `SpinorContractions`, `InternalContractions`, `ActionBoundary`, `LeadingAction`, `ActionCovariance` | classification of the leading local action for minimal fermion families and a single scalar doublet |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 

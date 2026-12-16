@@ -22,11 +22,10 @@
       if (!n) return 'Which axioms each result uses, in Lean and on the map';
       return `${lean} of the ${n} results reach a starting point in Lean. ${map} more have one above them only on the map`;
     },
-    lede: 'Each column represents the setting or one of the nine axioms. A filled dot means the Lean declarations ' +
-      'listed for the result reach a declaration for that starting point. A ring means only the map shows the connection.',
-    how: 'The chart follows proof bodies and statements to the named definitions of the premises. A dot can come from any theorem in the row, ' +
-      'including a hypothesis in its statement. To see what a particular theorem assumes, open the result on the map. ' +
-      'For finite quantum theory, look for quantum_theory in Reconstruction.lean.',
+    lede: 'A filled dot marks a premise in Lean. A ring marks a connection shown only on the map. Hover over a dot to see the proof path.',
+    how: 'The chart starts at the main theorem when one is specified, otherwise at the listed theorems. ' +
+      'It follows compiled proofs to hypotheses that match an axiom. The setting can also appear in a theorem’s statement. ' +
+      'For finite quantum theory, the main theorem is quantum_theory in Reconstruction.lean.',
     render(el, ctx) {
       const m = ctx.model, info = m.info;
       const cols = m.nodes.filter(n => n.k === 'setting').concat(m.axioms).map(n => {
@@ -70,7 +69,7 @@
 
       /* Legend for the two shapes, and a key to the column labels. */
       el.append(K.legend([
-        { label: 'The Lean proof reaches the axiom', cat: 'checked', shape: 'dot', count: dots },
+        { label: 'The Lean proof reaches this starting point', cat: 'checked', shape: 'dot', count: dots },
         { label: 'Above the result on the map only', color: K.css('--muted'), shape: 'ring', count: rings }
       ]));
       const key = K.el('div', { class: 'legend', 'aria-label': 'Column key' });
@@ -109,7 +108,7 @@
         style: 'position:sticky;left:0;z-index:1;background:var(--surface);flex-shrink:0' });
       const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'group',
         'aria-label': `Grid of ${m.results.length} results by ${cols.length} columns: ${dots} filled dots where a ` +
-          `Lean proof reaches an axiom and ${rings} rings where only the map does. The table view lists them.` });
+          `Lean proof reaches the setting or an axiom and ${rings} rings where only the map does. The table view lists them.` });
       wrapper.append(left, right);
       el.append(wrapper);
 
@@ -198,11 +197,10 @@
           g.append(K.svg('rect', { x: xs[j], y: it.y, width: widths[j], height: rowH, fill: 'transparent' }));
           if (s.state === 'lean') g.append(K.svg('circle', { cx, cy, r: 4.5, style: 'fill:var(--c-checked)' }));
           else if (s.state === 'map') g.append(K.svg('circle', { cx, cy, r: 4, style: 'fill:none;stroke:var(--muted);stroke-width:1.5' }));
-          const say = s.state === 'lean' ? (s.map ? 'The Lean proof reaches this axiom’s Lean statement.'
-              : 'The Lean proof reaches this axiom, though the map draws no path from it.')
-            : s.state === 'map' ? (c.traced ? 'Above the result on the map; no Lean proof reaches it yet.'
-              : 'Above the result on the map; it has no Lean statement for a proof to reach.')
-            : 'Not above this result.';
+          const path = info[n.id].axiomPaths[c.id];
+          const say = s.lean ? (path ? path.join(' → ') : 'Lean matches this premise.')
+            : s.map ? 'The map shows a connection. The indexed proof has no matching premise.'
+            : 'No connection to this result.';
           K.hover(g, () => K.mapTitle(c.node.t, c.id) + ' for ' + K.mapTitle(n.t, n.id) + `<div class="k">${K.esc(say)}</div>`,
             () => { showRow(it.y); showCol(j); }, hide);
           right.append(g);

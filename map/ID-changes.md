@@ -4,20 +4,17 @@ Each row lists an earlier bookmark and its current destination. Links open the l
 
 Use the new IDs on their own lines in TODO. The prefix `given-` identifies assumptions. Lean namespaces, declaration names and research targets are unchanged.
 
-The former `given-two-derivatives` ID referred to the gravity task after the split. The electromagnetic task has its own ID. Lean now derives external-leg factorization for the specified finite scattering model.
+The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic two-derivative assumption has its own ID.
 
-## Assumptions (18)
+## Assumptions (15)
 
 | Former ID | Current ID |
 | --- | --- |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
 | `given-cast` | [`given-particle-content`](https://kuprel.github.io/physics-lean/#given-particle-content) |
-| `given-two-derivatives` | [`given-two-derivative-gravity`](https://kuprel.github.io/physics-lean/#given-two-derivative-gravity) |
-| `given-action` | [`given-spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#given-spin-two-reciprocity) |
 | `given-vector-equation` | [`given-two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#given-two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
-| `given-rays` | [`given-light-sheet-regularity`](https://kuprel.github.io/physics-lean/#given-light-sheet-regularity) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
 | `given-entropy-flow` | [`given-entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#given-entropy-flux-bounds) |
 | `given-crossing` | [`given-light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#given-light-sheet-record-crossing) |
@@ -44,10 +41,15 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
 | `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
 
-## Lean results (126)
+## Lean results (134)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-rays` | [`light-sheet-regularity`](https://kuprel.github.io/physics-lean/#light-sheet-regularity) |
+| `given-light-sheet-regularity` | [`light-sheet-regularity`](https://kuprel.github.io/physics-lean/#light-sheet-regularity) |
+| `given-two-derivatives` | [`two-derivative-gravity`](https://kuprel.github.io/physics-lean/#two-derivative-gravity) |
+| `given-two-derivative-gravity` | [`two-derivative-gravity`](https://kuprel.github.io/physics-lean/#two-derivative-gravity) |
+| `given-spin-two-reciprocity` | [`spin-two-reciprocity`](https://kuprel.github.io/physics-lean/#spin-two-reciprocity) |
 | `given-external-leg-factorization` | [`external-leg-factorization`](https://kuprel.github.io/physics-lean/#external-leg-factorization) |
 | `complex-only` | [`complex-state-count`](https://kuprel.github.io/physics-lean/#complex-state-count) |
 | `count` | [`bit-dimension-count`](https://kuprel.github.io/physics-lean/#bit-dimension-count) |
@@ -174,11 +176,6 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `propagators` | [`free-propagator-limits`](https://kuprel.github.io/physics-lean/#free-propagator-limits) |
 | `occupation-basis` | [`fock-occupation-basis`](https://kuprel.github.io/physics-lean/#fock-occupation-basis) |
 | `dirac-soft` | [`dirac-soft-photon-emission`](https://kuprel.github.io/physics-lean/#dirac-soft-photon-emission) |
-
-## Cited results (3)
-
-| Former ID | Current ID |
-| --- | --- |
 | `every-spin` | [`general-spin-statistics`](https://kuprel.github.io/physics-lean/#general-spin-statistics) |
 | `anomalies` | [`gauge-anomaly-cancellation`](https://kuprel.github.io/physics-lean/#gauge-anomaly-cancellation) |
 | `formula` | [`leading-gravity-matter-action`](https://kuprel.github.io/physics-lean/#leading-gravity-matter-action) |
@@ -209,9 +206,9 @@ The former `given-two-derivatives` ID referred to the gravity task after the spl
 | `boundary-realization` | [`bulk-boundary-stress-matching`](https://kuprel.github.io/physics-lean/#bulk-boundary-stress-matching) |
 | `evaporation-unitarity` | [`black-hole-evaporation-unitarity`](https://kuprel.github.io/physics-lean/#black-hole-evaporation-unitarity) |
 
-## Checked links involving cited results (13)
+## Checked links for the three former citations (13)
 
-Link IDs use the source and destination separated by `>`. Each link below now has a verified path between named Lean theorems. The full claims still have citations.
+Link IDs use the source and destination separated by `>`. Each link below now has a verified path between named Lean theorems. The three nodes retain their IDs and now link to Lean proofs with explicit hypotheses.
 
 | Former link ID | Current link ID |
 | --- | --- |

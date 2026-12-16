@@ -70,10 +70,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           <span>Show ${branch.more.length} more</span><span>Show less</span>
         </button></section>`;
     }).join('');
-    const legend = [['strict', 'From axioms in Lean'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
+    const legend = [['strict', 'Setting or axioms'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>From nine axioms to physics</h2>
-        <div class="atlas-key">${legend.map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
+        <div class="atlas-key">${legend.filter(([k]) => Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
         <a class="setting-link" href="#experimental-setting">The experimental setting</a>
