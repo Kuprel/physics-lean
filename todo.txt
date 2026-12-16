@@ -866,11 +866,6 @@ particle-hilbert-spaces
      vectors and prove the transformation law for the four generators.
      Identify the quadratic mass Casimir on each irreducible family.
 
-tree-level-compton-scattering
-  1. Derive the tree expansion of a time-ordered product by Wick
-     contractions, including fermionic permutation signs, symmetry factors
-     and cancellation of disconnected vacuum diagrams.
-
 particle-representation-equivalence
   Compute the Pauli–Lubanski invariant and its relation to spin on the
   massive representations. On a helicity representation prove
