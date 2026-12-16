@@ -522,6 +522,7 @@ ORDER = [
     ('Thermal', 'Edge · Thermal', 'FromAxioms/Thermal.lean'),
     ('ChargedHorizon', 'Edge · ChargedHorizon', 'FromAxioms/ChargedHorizon.lean'),
     ('CanonicalEnergy', 'Edge · CanonicalEnergy', 'FromAxioms/CanonicalEnergy.lean'),
+    ('Passivity', 'Edge · Passivity', 'FromAxioms/Passivity.lean'),
     ('Landauer', 'Edge · Landauer', 'FromAxioms/Landauer.lean'),
     ('CorrelatedBath', 'Edge · CorrelatedBath', 'FromAxioms/CorrelatedBath.lean'),
     ('QED', '8, 9 · QED', 'FromAxioms/QED.lean'),
