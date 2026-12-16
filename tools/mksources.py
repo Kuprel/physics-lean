@@ -534,6 +534,7 @@ ORDER = [
     ('WickMoments', '9 · WickMoments', 'FromAxioms/WickMoments.lean'),
     ('NelsonStability', '9 · NelsonStability', 'FromAxioms/NelsonStability.lean'),
     ('BoundedInteraction', '9 · BoundedInteraction', 'FromAxioms/BoundedInteraction.lean'),
+    ('LocalFieldState', '9 · LocalFieldState', 'FromAxioms/LocalFieldState.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
