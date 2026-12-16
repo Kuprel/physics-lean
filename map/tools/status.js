@@ -106,7 +106,9 @@ function point(date, sha, read, list) {
     proofArrows: links ? (kinds.proof || 0) : null,
     missingArrows: links ? (kinds.missing || 0) : null,
     todoOpen: todo.open, todoDone: todo.done, todoProofs: todo.proofs, todoUnsolved: todo.unsolved,
-    ...(todo.critical == null ? {} : { todoCritical: todo.critical, todoOtherSolved: todo.proofs - todo.critical }),
+    ...(todo.critical == null ? {} : { todoCritical: todo.critical,
+      todoOtherSolved: todo.proofs - todo.critical - (todo.assumptions ?? 0) }),
+    ...(todo.assumptions == null ? {} : { todoAssumptions: todo.assumptions }),
     _nodes: nodes
   };
 }
@@ -137,13 +139,13 @@ history.forEach(p => { delete p._nodes; });
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
 const tasks = readTasks(readNow('TODO'), nodes);
-const assumed = new Set(nodes.filter(n => n.k === 'as').map(n => n.id));
-const criticalAssumptions = [...new Set(tasks
-  .filter(t => t.section === 'Critical Path' && assumed.has(t.parent)).map(t => t.parent))];
+const assumptionTasks = tasks.filter(t => t.section === 'Assumptions');
+const assumptionIds = [...new Set(assumptionTasks.map(t => t.parent))];
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);
 if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
     latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
+    latest.todoAssumptions !== assumptionTasks.length ||
     latest.todoOtherSolved !== tasks.filter(t => t.section === 'Other Solved').length)
   throw Error('TODO totals differ from the current map catalogue');
 // Library coverage also includes definitions and statements. The proof
@@ -186,7 +188,7 @@ for (const m of Object.values(modules)) {
   m.lines = text ? text.split('\n').length : null;
 }
 
-const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths, criticalAssumptions,
+const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths, assumptionIds,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==

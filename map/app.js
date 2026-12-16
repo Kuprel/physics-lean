@@ -361,9 +361,9 @@
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
     if (n.k === 'setting') return 'The frame in which the axioms are stated. ' + rest;
     if (n.k === 'ax') return 'An axiom. ' + rest;
-    if (n.k === 'as') return (window.MAP_STATUS?.criticalAssumptions?.includes(n.id)
-      ? 'A critical-path assumption shown in Status. '
-      : 'An assumption outside the critical path. It still counts toward proof colors. ') + rest;
+    if (n.k === 'as') return (window.MAP_STATUS?.assumptionIds?.includes(n.id)
+      ? 'An assumption with a task in the Assumptions section of TODO. '
+      : 'This assumption has no current TODO entry. It still counts toward proof colors. ') + rest;
     if (n.k === 'ci') return n.lean?.length
       ? 'Lean checks the specific results and dependencies listed here. The full claim still draws on the cited literature.'
       : 'The full claim comes from the cited literature.';
@@ -1403,7 +1403,7 @@ ${find}
       value: (i, n) => catalogue.proofCount(n.id) || null, end: String,
       say: (i, v) => v ? many(v, 'proof task', 'proof tasks') : 'no proof tasks' },
     unproved: { label: 'Gaps above', none: '', value: i => i.debts.length, end: String,
-      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. Status limits assumption columns to the critical path. The +N tags, which count boxes only, are hidden in this mode.',
+      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. Status shows the assumptions listed in TODO. The +N tags, which count boxes only, are hidden in this mode.',
       say: (i, v) => {
         const c = {}; i.debts.forEach(d => { c[d.type] = (c[d.type] || 0) + 1; });
         const some = i.someRoutes.length ? ', and ' + i.someRoutes.length + ' more on some routes only' : '';

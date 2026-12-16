@@ -1,6 +1,109 @@
 CRITICAL PATH
 =============
 
+quantum-entropy
+  Prove the sharp continuity bound for entropy in trace distance and a
+  conditional entropy bound independent of the dimension of the conditioning
+  system.
+  → quantum-zhang-yeung
+
+quantum-entropy
+  Prove positivity, the equality criterion and data processing for quantum
+  relative entropy under every finite-dimensional quantum channel. Treat
+  nonsupported states with infinite relative entropy.
+  → quantum-zhang-yeung, imperfect-decoding-entropy
+
+strong-subadditivity
+  Define quantum conditional mutual information by partial traces. Use
+  StrongSubadditivity.strong_subadditivity to prove its nonnegativity
+  and deduce that discarding a subsystem cannot increase mutual information.
+  → quantum-zhang-yeung
+
+entropy-to-record-count
+  For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
+  I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
+  → imperfect-decoding-entropy
+
+entropy-to-record-count
+  Prove the Holevo bound for a finite ensemble and one measurement.
+  Combine it with Fano's bound to show (1−ε) log W ≤ log N + h(ε) for
+  W equiprobable messages in N levels with decoding error ε. For two
+  equiprobable orthogonal qubit states, recover log 2 nats of readable
+  information even though the average state is the maximally mixed reference.
+  → imperfect-decoding-entropy, area-bound-from-nine-axioms
+
+affine-lorentz-transformations
+  Derive the affine action of inertial frames from preservation of timelike
+  straight worldlines and an explicit calibration rule. Identify where
+  continuity and the dimension enter.
+  → spacetime-dimension
+
+particle-exchange-sign
+  Compute the fundamental group of the configuration space of
+  indistinguishable particles in three spatial dimensions and in the plane.
+  Derive the one-dimensional exchange phases from permutation and braid
+  representations respectively.
+  → spacetime-dimension
+
+universal-gravitational-coupling
+  Determine which assumptions on a universal long-range interaction imply a
+  massless spin-2 carrier. Distinguish them from the constraints on the
+  couplings of a carrier of given spin.
+  → gravity-coupling-from-nine-axioms
+
+linearized-einstein-equation
+  Derive the sourced linearized Einstein equation in harmonic gauge. Prove
+  propagation of the gauge condition and identify the two transverse
+  traceless modes modulo residual gauge.
+  → gravity-coupling-from-nine-axioms
+
+electric-repulsion-gravitational-attraction
+  Derive the Newtonian potential −GM/r and inverse-square acceleration in the
+  weak-field, slow-motion limit. Derive equal and opposite forces for an
+  isolated pair from translation invariance.
+  → gravity-coupling-from-nine-axioms
+
+einstein-equation-from-action
+  Define the ADM energy and momentum with explicit asymptotic falloff. Prove
+  invariance under admissible changes of asymptotic chart and recover the
+  mass of the Schwarzschild end.
+  → gravity-coupling-from-nine-axioms
+
+schwarzschild-radius
+  Prove Birkhoff's theorem in spherical vacuum with Λ = 0, including the domains
+  of the Schwarzschild charts.
+  → gravity-coupling-from-nine-axioms
+
+light-sheet-entropy-bound
+  Prove the quantum covariant entropy bound for free fields on weakly
+  gravitating null slabs. Compare the vacuum-subtracted entropy and modular
+  energy with the focusing area loss in the same approximation.
+  → imperfect-decoding-entropy, area-bound-from-nine-axioms
+
+conditional-area-bound
+  For a specified finite encoding, derive the area bound from a verified
+  light-sheet entropy inequality, an explicit crossing map and a decoding
+  measurement. Propagate finite decoding error through the same argument.
+  → imperfect-decoding-entropy, area-bound-from-nine-axioms
+
+ASSUMPTIONS
+===========
+
+given-two-derivative-electromagnetism
+  Justify the two-derivative electromagnetic operator in a specified
+  low-energy model. Bound the coefficients and remainder and state the
+  energy interval where the bound applies.
+
+given-entropy-flux-bounds
+  Derive the divergence of the entropy current in a relativistic dilute gas
+  from its collision operator and prove the H theorem. Identify the
+  additional bounds needed to control a derivative along one null generator.
+
+given-particle-content
+  Derive the collision term and freeze-out equation for a specified stable
+  massive species in a radiation-dominated background. Bound the error of a
+  sudden freeze-out estimate in a controlled regime.
+
 given-horizon-thermometry
   Construct the positive-frequency splitting of a free scalar field in a
   Rindler wedge. Normalize the modes with the Klein–Gordon product and
@@ -24,6 +127,46 @@ given-fixed-area-capture
   AreaCapacity.Capturable. Bound escaping flux and state the no-leakage
   hypotheses. Keep the general backreaction question separate.
 
+given-modular-spectrum
+  Derive the left and right cylinder energies from the plane stress by the
+  exponential conformal map. Prove the Casimir shift and the exchange of the
+  thermal and spatial cycles for a modular-invariant torus partition
+  function.
+
+given-free-field-modes
+  Construct the free Maxwell field on the two-helicity photon space. Prove
+  covariance and locality of its field strength, the Maxwell equations and
+  gauge independence of its coupling to a conserved test current.
+
+given-free-field-modes
+  Reconstruct a vacuum Hilbert space, a common dense domain and local scalar
+  fields from tempered Wightman functions satisfying covariance, positivity,
+  locality, the spectrum condition and clustering. Prove uniqueness up to
+  unitary equivalence.
+
+given-free-field-modes
+  Derive the Källén–Lehmann representation of the connected vacuum two-point
+  function of a Hermitian scalar field from positivity, translation and
+  Lorentz covariance and the spectrum condition. For an isolated stable mass
+  with nonzero field overlap, identify the positive point mass in the
+  spectral measure and the residue of the propagator pole.
+
+given-free-field-modes
+  Prove the Reeh–Schlieder theorem for a vacuum representation with the
+  spectrum condition. Derive separation for a bounded region from cyclicity
+  of its spacelike complement and locality.
+
+given-free-field-modes
+  Prove Haag’s theorem for scalar fields with the required vacuum,
+  covariance and equal-time unitary equivalence assumptions. Show what goes
+  wrong with a global interaction picture relative to a free field of fixed
+  mass.
+
+given-opposing-light-sheets
+  For a finite boost of a uniform perfect-fluid slab compute the two null
+  entropy fluxes, the stress contractions and affine widths. Check the
+  transformation of the integrated focusing estimate.
+
 given-opposing-light-sheets
   For opposite light sheets of an isolated slab, prove equality of the
   entropy fluxes and match the focusing budgets. State the weak-gravity and
@@ -39,25 +182,9 @@ given-btz-thermal-reference
   Derive the rotating BTZ temperature from regularity in the corotating
   frame and fix its entropy, including the additive constant.
 
-given-modular-spectrum
-  Derive the left and right cylinder energies from the plane stress by the
-  exponential conformal map. Prove the Casimir shift and the exchange of the
-  thermal and spatial cycles for a modular-invariant torus partition
-  function.
-
 given-ryu-takayanagi
   Under the replica assumptions derive the static minimal-length entropy
   rule in three bulk dimensions.
-
-given-two-derivative-electromagnetism
-  Justify the two-derivative electromagnetic operator in a specified
-  low-energy model. Bound the coefficients and remainder and state the
-  energy interval where the bound applies.
-
-given-free-field-modes
-  Construct the free Maxwell field on the two-helicity photon space. Prove
-  covariance and locality of its field strength, the Maxwell equations and
-  gauge independence of its coupling to a conserved test current.
 
 OTHER SOLVED
 ============
@@ -129,11 +256,6 @@ perfect-readout-capacity
   complement. Construct a small code with complementary boundary regions and
   calculate its entropy formula.
 
-strong-subadditivity
-  Define quantum conditional mutual information by partial traces. Use
-  StrongSubadditivity.strong_subadditivity to prove its nonnegativity
-  and deduce that discarding a subsystem cannot increase mutual information.
-
 ads-interval-entropy
   For static holographic surfaces with a common regulator prove strong
   subadditivity and monogamy of mutual information by cutting and
@@ -144,11 +266,6 @@ finite-quantum-reconstruction
   Derive the Knill–Laflamme criterion for exact error correction on a
   subspace. Construct a recovery channel and apply it to a code correcting
   one arbitrary qubit error.
-
-quantum-entropy
-  Prove positivity, the equality criterion and data processing for quantum
-  relative entropy under every finite-dimensional quantum channel. Treat
-  nonsupported states with infinite relative entropy.
 
 ads-interval-entropy
   Derive the single-interval vacuum and thermal entropies in a
@@ -189,27 +306,11 @@ strong-subadditivity
   recovery map on the appropriate supports. Apply it to tripartite states
   with zero conditional mutual information.
 
-entropy-to-record-count
-  For W ≥ 2 equiprobable messages and decoding error ε, prove Fano's bound
-  I(X,Y) ≥ log W − h(ε) − ε log(W−1) and recover perfect readout.
-
-entropy-to-record-count
-  Prove the Holevo bound for a finite ensemble and one measurement.
-  Combine it with Fano's bound to show (1−ε) log W ≤ log N + h(ε) for
-  W equiprobable messages in N levels with decoding error ε. For two
-  equiprobable orthogonal qubit states, recover log 2 nats of readable
-  information even though the average state is the maximally mixed reference.
-
 capture-record-bound
   Prove the finite-bath Landauer equality including final mutual
   information, the relative entropy of the bath and any initial
   correlations. Characterize the equality case of the uncorrelated heat
   bound.
-
-conditional-area-bound
-  For a specified finite encoding, derive the area bound from a verified
-  light-sheet entropy inequality, an explicit crossing map and a decoding
-  measurement. Propagate finite decoding error through the same argument.
 
 brown-henneaux-central-charge
   Construct the integrable classical charges of asymptotically AdS₃
@@ -231,11 +332,6 @@ equal-subsystem-entropies
   Derive Page’s mean subsystem entropy for a Haar-random bipartite pure
   state. Bound fluctuations and identify the regime of near-maximal entropy
   as the subsystem dimensions cross.
-
-quantum-entropy
-  Prove the sharp continuity bound for entropy in trace distance and a
-  conditional entropy bound independent of the dimension of the conditioning
-  system.
 
 ads-scalar-modes
   Derive the normalizable scalar modes in global AdS with reflecting
@@ -278,11 +374,6 @@ bekenstein-bound
   of relative entropy. Evaluate the boost energy integral for localized
   excitations and give the precise support assumptions for a size–energy
   bound.
-
-light-sheet-entropy-bound
-  Prove the quantum covariant entropy bound for free fields on weakly
-  gravitating null slabs. Compare the vacuum-subtracted entropy and modular
-  energy with the focusing area loss in the same approximation.
 
 anti-de-sitter-metric
   Construct the universal cover of the global AdS hyperboloid. Relate its
@@ -432,11 +523,6 @@ leading-gravity-matter-action
   mixing matrix. Show how degenerate masses reduce the observable mixing
   parameters.
 
-universal-gravitational-coupling
-  Determine which assumptions on a universal long-range interaction imply a
-  massless spin-2 carrier. Distinguish them from the constraints on the
-  couplings of a carrier of given spin.
-
 horizon-temperature
   Derive the vacuum solution a(t) = exp(t √(Λ/3)) for Λ > 0 on a flat expanding
   slice and compute its observer horizon.
@@ -449,16 +535,6 @@ einstein-equation-from-action
   Derive the stress tensor of a Lorentz-invariant vacuum and the shift in
   the cosmological term under a constant shift of matter energy. Compute the
   one-loop contribution of a massive scalar in a fixed subtraction scheme.
-
-electric-repulsion-gravitational-attraction
-  Derive the Newtonian potential −GM/r and inverse-square acceleration in the
-  weak-field, slow-motion limit. Derive equal and opposite forces for an
-  isolated pair from translation invariance.
-
-given-particle-content
-  Derive the collision term and freeze-out equation for a specified stable
-  massive species in a radiation-dominated background. Bound the error of a
-  sudden freeze-out estimate in a controlled regime.
 
 einstein-equation-from-action
   Derive the Friedmann equations for a homogeneous isotropic metric and the
@@ -475,29 +551,11 @@ charge-lie-algebra
   the Yang–Mills equation from the invariant kinetic action. Prove covariant
   conservation of the source and of the combined matter and field stress.
 
-given-free-field-modes
-  Derive the Källén–Lehmann representation of the connected vacuum two-point
-  function of a Hermitian scalar field from positivity, translation and
-  Lorentz covariance and the spectrum condition. For an isolated stable mass
-  with nonzero field overlap, identify the positive point mass in the
-  spectral measure and the residue of the propagator pole.
-
-given-free-field-modes
-  Reconstruct a vacuum Hilbert space, a common dense domain and local scalar
-  fields from tempered Wightman functions satisfying covariance, positivity,
-  locality, the spectrum condition and clustering. Prove uniqueness up to
-  unitary equivalence.
-
 charged-scalar-field
   Derive the Euclidean reconstruction theorem for scalar Schwinger functions
   satisfying reflection positivity and the required regularity and growth
   bounds. Recover positive time evolution and the corresponding Minkowski
   vacuum correlators.
-
-given-free-field-modes
-  Prove the Reeh–Schlieder theorem for a vacuum representation with the
-  spectrum condition. Derive separation for a bounded region from cyclicity
-  of its spacelike complement and locality.
 
 free-lattice-field
   Construct the continuum limit of the lattice field as a smeared operator.
@@ -569,11 +627,6 @@ hawking-temperature
   hole. Identify the work terms for charge and angular momentum and recover
   the area coefficient from the Hawking temperature.
 
-given-opposing-light-sheets
-  For a finite boost of a uniform perfect-fluid slab compute the two null
-  entropy fluxes, the stress contractions and affine widths. Check the
-  transformation of the integrated focusing estimate.
-
 einstein-equation-from-action
   Derive the Gauss–Codazzi equations, Hamiltonian constraint and momentum
   constraints for a spacelike slice. Prove constraint propagation for the
@@ -585,18 +638,9 @@ einstein-tensor-linearization
   pure coordinate perturbation gives the Lie derivative of the background
   tensor.
 
-linearized-einstein-equation
-  Derive the sourced linearized Einstein equation in harmonic gauge. Prove
-  propagation of the gauge condition and identify the two transverse
-  traceless modes modulo residual gauge.
-
 null-geodesic-focusing
   Derive future null geodesic incompleteness from a trapped surface, null
   convergence and a noncompact Cauchy hypersurface (Penrose).
-
-schwarzschild-radius
-  Prove Birkhoff's theorem in spherical vacuum with Λ = 0, including the domains
-  of the Schwarzschild charts.
 
 null-geodesic-focusing
   Prove the timelike Raychaudhuri equation including shear and vorticity.
@@ -607,11 +651,6 @@ hawking-temperature
   Derive the greybody factor from the radial scattering problem, prove the
   flux relation and express the luminosity at infinity in terms of the
   transmitted occupation numbers.
-
-given-entropy-flux-bounds
-  Derive the divergence of the entropy current in a relativistic dilute gas
-  from its collision operator and prove the H theorem. Identify the
-  additional bounds needed to control a derivative along one null generator.
 
 horizon-temperature
   Solve the flat Friedmann equations with a single perfect fluid of constant
@@ -817,11 +856,6 @@ einstein-equation-from-action
   slice.
 
 einstein-equation-from-action
-  Define the ADM energy and momentum with explicit asymptotic falloff. Prove
-  invariance under admissible changes of asymptotic chart and recover the
-  mass of the Schwarzschild end.
-
-einstein-equation-from-action
   Prove the positive mass theorem for complete asymptotically flat
   time-symmetric three-dimensional initial data with nonnegative scalar
   curvature, including rigidity in the zero-mass case.
@@ -871,11 +905,6 @@ geodesic-motion
   Derive redshift, angular diameter distance and luminosity distance from
   null propagation in a Robertson–Walker metric. Prove distance duality with
   photon conservation and no absorption.
-
-affine-lorentz-transformations
-  Derive the affine action of inertial frames from preservation of timelike
-  straight worldlines and an explicit calibration rule. Identify where
-  continuity and the dimension enter.
 
 thermal-boson-occupation
   Derive Bose–Einstein and Fermi–Dirac occupation statistics in the grand
@@ -951,12 +980,6 @@ schrodinger-wave-equation
   the mean quantum force and the classical force using the position
   variance.
 
-given-free-field-modes
-  Prove Haag’s theorem for scalar fields with the required vacuum,
-  covariance and equal-time unitary equivalence assumptions. Show what goes
-  wrong with a global interaction picture relative to a free field of fixed
-  mass.
-
 quantum-electrodynamics
   Normalize relativistic states and derive invariant flux, phase space and
   the differential cross section from scattering probabilities for narrow
@@ -1010,12 +1033,6 @@ helicity-reflection
   Extend the connected massless helicity representations by spatial parity.
   Prove that a nonzero helicity requires the opposite helicity and construct
   the parity operator on the paired space.
-
-particle-exchange-sign
-  Compute the fundamental group of the configuration space of
-  indistinguishable particles in three spatial dimensions and in the plane.
-  Derive the one-dimensional exchange phases from permutation and braid
-  representations respectively.
 
 hydrogen-spectrum
   Separate center of mass and relative motion for a finite-mass nucleus and

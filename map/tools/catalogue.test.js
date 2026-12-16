@@ -11,14 +11,14 @@ test('an open problem keeps its stable ID and Lean target when TODO is reordered
   ];
   const parse = (entries, supplied = nodes) => readTasks([
     'CRITICAL PATH', 'bell', '  A proof task.',
-    'OTHER SOLVED', 'bell', '  An extension.',
+    'ASSUMPTIONS', 'OTHER SOLVED', 'bell', '  An extension.',
     'UNSOLVED', ...entries
   ].join('\n'), supplied);
   const first = 'visibility\n  First question\n  continued.', second = 'multiple\n  A second question.';
   const tasks = parse([first, second]);
   assert.equal(tasks[2].text, 'First question continued.');
   assert.equal(tasks[2].target, 'visibility');
-  assert.equal(tasks[2].line, 8);
+  assert.equal(tasks[2].line, 9);
   assert.throws(() => parse(['QUANTUM', first, second]), /known MapID/);
   assert.deepEqual(parse([second, first]).slice(2).map(t => t.id), ['multiple', 'visibility']);
   assert.throws(() => parse([first]), /missing from TODO/);
@@ -51,7 +51,7 @@ test('theorem search keeps nearest ties across statements, definitions and proof
   ]);
 });
 
-test('the overview and all three TODO sections agree with the checked-in data', () => {
+test('the overview and all four TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'formal', 'status-data'])
@@ -70,6 +70,12 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   assert.equal(proofs.filter(t => t.section === 'Other Solved').length, status.history.at(-1).todoOtherSolved);
+  const assumptions = proofs.filter(t => t.section === 'Assumptions');
+  assert.equal(assumptions.length, status.history.at(-1).todoAssumptions);
+  assert.deepEqual([...new Set(assumptions.map(t => t.parent))], [...status.assumptionIds]);
+  assert.ok(tasks.every(t => (t.section === 'Assumptions') === t.parent.startsWith('given-')));
+  for (const t of proofs.filter(t => t.section === 'Critical Path'))
+    assert.ok(t.goals?.length && t.goals.every(id => visible.includes(id)));
   assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
   assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
@@ -80,7 +86,7 @@ test('the overview and all three TODO sections agree with the checked-in data', 
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
     const spec = proofTargets[t.proofId];
-    assert.equal(t.section, 'Other Solved');
+    assert.ok(['Critical Path', 'Other Solved'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
     assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);

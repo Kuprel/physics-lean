@@ -202,10 +202,10 @@
 
     /* Keep cited claims on their own rows even when their individual links
        have checked Lean paths. Only unverified links get separate columns. */
-    function ledger({ criticalOnly = false } = {}) {
+    function ledger({ listedOnly = false } = {}) {
       // Restrict the display only. Proof colors use the entire dependency graph.
-      const critical = criticalOnly ? new Set(status.criticalAssumptions) : null;
-      const visible = d => !critical || d.type !== 'as' || critical.has(d.id);
+      const listed = listedOnly ? new Set(status.assumptionIds) : null;
+      const visible = d => !listed || d.type !== 'as' || listed.has(d.id);
       const targets = new Set(unproven.map(e => e.to));
       const rows = nodes.filter(n => n.k === 'pr' || n.k === 'ci' || targets.has(n.id)).map(n => {
         const i = info[n.id], required = needed(n.id);

@@ -51,12 +51,12 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
   }
 });
 
-test('Status shows each critical assumption once without changing proof status', () => {
-  const expected = new Set(tasks.filter(t => t.section === 'Critical Path' &&
+test('Status shows each listed assumption once without changing proof status', () => {
+  const expected = new Set(tasks.filter(t => t.section === 'Assumptions' &&
     byId[t.parent].k === 'as').map(t => t.parent));
-  assert.deepEqual(Array.from(status.criticalAssumptions), [...expected]);
+  assert.deepEqual(Array.from(status.assumptionIds), [...expected]);
   const model = require('../model').build({ nodes, links, status, layout: require('../layout') });
-  const all = model.ledger(), shown = model.ledger({ criticalOnly: true });
+  const all = model.ledger(), shown = model.ledger({ listedOnly: true });
   const ids = shown.columns.filter(d => d.type === 'as').map(d => d.id);
   assert.equal(ids.length, expected.size);
   assert.deepEqual(new Set(ids), expected);
@@ -71,7 +71,7 @@ test('Status shows each critical assumption once without changing proof status',
   }
   for (const d of shown.columns)
     assert.ok(shown.rows.some(r => r.marks.includes(d) || r.some.includes(d)), d.id);
-  assert.ok(read('status/viz-ledger.js').includes('m.ledger({ criticalOnly: true })'));
+  assert.ok(read('status/viz-ledger.js').includes('m.ledger({ listedOnly: true })'));
 });
 
 test('Status includes the exact MapID or link ID in hover text', () => {

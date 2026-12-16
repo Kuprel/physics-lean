@@ -55,7 +55,7 @@
     const font = '11px ' + K.css('--font-display');
     const fontBold = '600 11px ' + K.css('--font-display');
     const typeLabel = { as: 'Assumptions', ci: 'Cited results', op: 'Open inputs', arrow: 'Unproven links' };
-    const { columns, rows: entries } = m.ledger({ criticalOnly: true });
+    const { columns, rows: entries } = m.ledger({ listedOnly: true });
     const total = new Map(), active = new Set();
     for (const row of entries) {
       for (const d of row.marks) {
@@ -65,9 +65,10 @@
       for (const d of row.some) active.add(d);
     }
     const count = d => total.get(d) || 0;
+    const rank = new Map(ctx.status.assumptionIds.map((id, index) => [id, index]));
     const allGroups = m.DEBT_TYPES.map(({ key }) => ({
       type: key, label: typeLabel[key], cols: columns.filter(d => d.type === key && active.has(d))
-        .sort((a, b) => count(b) - count(a))
+        .sort((a, b) => key === 'as' ? rank.get(a.id) - rank.get(b.id) : count(b) - count(a))
     })).filter(g => g.cols.length);
     const state = filters(el, ctx, allGroups);
     const name = id => m.byId[id].n || id;
@@ -409,14 +410,14 @@
       const summary = remaining
         ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
         : 'All ' + m.edges.length + ' map links are checked. ';
-      const count = m.ledger({ criticalOnly: true }).columns.filter(d => d.type === 'as').length;
+      const count = m.ledger({ listedOnly: true }).columns.filter(d => d.type === 'as').length;
       return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
-        ' on the <a href="../#proofs/critical">critical path</a>. Select a row to see all its inputs on the map. ' +
+        ' in <a href="../#proofs/assumptions">TODO priority order</a>. Select a row to see all its inputs on the map. ' +
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
     how: 'Green means a Lean proof reaches the setting or axioms and every link is checked. Independently proved lemmas are allowed. ' +
-      'Proof colors include off-path inputs. A zero means there are no required inputs in the visible columns. ' +
+      'Proof colors include inputs outside the Assumptions list. A zero means there are no required inputs in the visible columns. ' +
       'Select a column heading to open it on the map. Solid cells are required on every route. ' +
       'Outlined cells apply to other theorems in the same box or to some routes only. Totals count solid cells in the visible columns. ' +
       'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +

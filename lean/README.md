@@ -53,7 +53,7 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   project definitions named in its inputs. Green requires a checked path to
   the setting or axioms with no extra inputs on any mapped branch.
 * The Status grid shows one assumption column per distinct assumption in
-  Critical Path. Off-path assumptions remain visible on the map and still
+  the Assumptions section of TODO. Other assumptions appear on the map and still
   affect the colors. For the finite reconstruction,
   start with [Reconstruction.quantum_theory](FromAxioms/Reconstruction.lean).
   The laboratory rules are explicit in [Laboratory](FromAxioms/Laboratory.lean)
@@ -80,18 +80,24 @@ a mapped assumption missing from the result's ancestry. Inspect the Lean
 type and any bundled model fields when deciding whether a newly introduced
 physical input needs a separate box.
 
-The three sections of [TODO](../TODO) are in priority order.
+[TODO](../TODO) has four sections.
 
-* **Critical Path** places prerequisites before the tasks that use them,
-  across all subjects. Prioritize inputs shared by both routes to the
-  conditional area bound H. Either light sheets or capture suffice for H.
+* **Critical Path** selects established results from Other Solved in
+  prerequisite order. End each task with an indented `→` followed by
+  comma-separated IDs from Unsolved. These links identify research
+  goals and carry no claim that solving the task resolves them.
+* **Assumptions** groups work under each `given-` ID. Rank inputs by the
+  number of distinct Critical Path results they affect, including alternate
+  routes. Break ties by the number of results requiring them on every
+  route across the map, then by reach on other routes. Keep prerequisites
+  first within each group.
 * **Other Solved** ranks established results by their expected usefulness
   for the open questions. Prioritize direct connections, especially finite
   quantum systems and AdS/CFT. For close calls, favor tasks with more of the
   proof already in Lean.
 * **Unsolved** lists research questions. Each question has its own map box.
 
-Keep just these three section headings, with no subject headings. Put the
+Keep these four section headings, with no subject headings. Put the
 MapID on its own line and indent the description by two spaces. Proof tasks
 may share a MapID. When moving a question into Other Solved, preserve its ID
 and register its related result, Lean target and bookmarks in `proofTargets`

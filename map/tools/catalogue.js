@@ -7,7 +7,7 @@ fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8')
 });
 
 // Each unsolved entry names its own map node. Proof tasks can share a result.
-const sections = ['Critical Path', 'Other Solved', 'Unsolved'];
+const sections = ['Critical Path', 'Assumptions', 'Other Solved', 'Unsolved'];
 const headings = sections.map(s => s.toUpperCase());
 // Question links share the same hash as the map, its views and older bookmarks.
 const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems']);
@@ -28,16 +28,25 @@ function readTasks(text, nodes) {
     const proof = Object.hasOwn(proofTargets, line) ? proofTargets[line] : null;
     const parent = proof?.parent || line;
     if (!known.has(parent)) throw Error('TODO line ' + (i + 1) + ' needs a known MapID');
+    if ((known.get(parent).k === 'as') !== (section === 'Assumptions'))
+      throw Error('Assumption in the wrong section or unexpected input at TODO line ' + (i + 1));
     const task = { parent, section, line: i + 1 };
     if (proof) {
       const { target } = proof;
-      if (section !== 'Other Solved' || used.has(target) || !targets.has(target))
+      if (section === 'Unsolved' || used.has(target) || !targets.has(target))
         throw Error('Invalid or repeated proof target at TODO line ' + task.line);
       Object.assign(task, { proofId: line, target, targetLine: targets.get(target) });
       used.add(target);
     }
     const body = [];
     while (/^  /.test(lines[i + 1])) body.push(lines[++i].trim());
+    if (body.at(-1)?.startsWith('→')) {
+      const goals = body.pop().slice(1).split(',').map(s => s.trim());
+      if (section !== 'Critical Path' || new Set(goals).size !== goals.length ||
+          goals.some(id => known.get(id)?.k !== 'op'))
+        throw Error('Invalid research destination at TODO line ' + i);
+      task.goals = goals;
+    }
     task.text = body.join(' ');
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
     if (section === 'Unsolved') {
@@ -120,9 +129,14 @@ function todoCounts(text, nodes) {
   const unsolved = start < 0 ? null : lines.filter((l, i) =>
     i > start && (end < 0 || i < end) && isTask(l, i)).length;
   const proofs = unsolved == null ? null : open - unsolved;
-  const split = lines.indexOf('OTHER SOLVED');
-  const critical = split < 0 ? null : lines.slice(0, split).filter(isTask).length;
-  return { open, done, proofs, unsolved, critical };
+  const other = lines.indexOf('OTHER SOLVED');
+  // Older versions combined assumptions and proof tasks in Critical Path.
+  const split = structured ? lines.indexOf('ASSUMPTIONS') : -1;
+  const separate = split >= 0 && split < other;
+  const critical = other < 0 ? null : lines.slice(0, separate ? split : other).filter(isTask).length;
+  const counts = { open, done, proofs, unsolved, critical };
+  if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < other && isTask(line, i)).length;
+  return counts;
 }
 
 module.exports = { todoCounts, readTasks, theoremIndex, checkBranches };
