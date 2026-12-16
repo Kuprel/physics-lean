@@ -39,6 +39,7 @@ import FromAxioms.AnnulusDuality
 import FromAxioms.AnnulusInterval
 import FromAxioms.ModularCut
 import FromAxioms.LocalNullEntropy
+import FromAxioms.NullKernelSum
 
 /-!
 # Critical Path proof audit
@@ -95,6 +96,9 @@ be inspected independently of the other theorem groups.
   be unbounded and the patches can have arbitrary shrinking shapes.
   Constructing this modular and variation data for the free scalar
   remains open.
+* NullEntropy.summable_kernel proves absolute convergence for a
+  trace-class auxiliary density with reflection and an integrable
+  radial bound on the Fourier-mode row norms.
 * NullEntropy proves the replica kernel sign and null entropy inequality
   given the free scalar expansion with a subleading remainder.
 
@@ -355,3 +359,7 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.CutEntropy.kernel_integrable
 #print axioms FromAxioms.CutEntropy.variation_limit
 #print axioms FromAxioms.CutEntropy.qnec
+#print axioms FromAxioms.NullEntropy.kernel_bound
+#print axioms FromAxioms.NullEntropy.row
+#print axioms FromAxioms.NullEntropy.bounded_term
+#print axioms FromAxioms.NullEntropy.summable_kernel

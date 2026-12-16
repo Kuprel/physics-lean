@@ -7,9 +7,9 @@ charged-scalar-field
     four-point function.
 
 null-geodesic-focusing
-  - Realize the regular modular cut data for the free scalar field on a
-    null plane and derive the local and off-diagonal parts of its entropy
-    variation, or derive the summable replica expansion with o(A) error.
+  - Realize regular modular cuts and the second entropy variation of
+    the free scalar field, or derive the replica coefficients with
+    the Fourier-mode row bound and control the higher-order terms.
 
 ads-interval-entropy
   - For a finite-range spin chain with uniformly bounded interactions and
