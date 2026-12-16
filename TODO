@@ -103,11 +103,6 @@ conditional-area-bound
 ASSUMPTIONS
 ===========
 
-given-particle-content
-  Derive the collision term and freeze-out equation for a specified stable
-  massive species in a radiation-dominated background. Bound the error of a
-  sudden freeze-out estimate in a controlled regime.
-
 given-stationary-horizon-correlator
   Construct the regular Hartle–Hawking state for a free scalar on the
   extended Schwarzschild solution. Prove the exterior KMS property in

@@ -202,6 +202,7 @@ import FromAxioms.GasFlux
 import FromAxioms.GasLightSheet
 import FromAxioms.GasFrames
 import FromAxioms.GasFreeFlight
+import FromAxioms.PairFreezeOut
 import FromAxioms.ContractingCut
 import FromAxioms.RadiationSheet
 import FromAxioms.RadiationExample
@@ -907,6 +908,7 @@ Each file follows one step of the page.
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
 | The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |
+| 10 | `PairFreezeOut` | pair annihilation of a stable massive species in a radiation bath, the comoving abundance equation and a uniform error bound for sudden freeze-out |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
 | The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
