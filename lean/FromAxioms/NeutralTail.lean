@@ -64,11 +64,11 @@ def observes (offset : ℝ) :=
   ∃ error : ℝ → ℝ, rapid error ∧ ∀ᶠ r in atTop,
     bare r = offset + inner ℝ y (F.U r - r • F.J r) / r^2 + error r
 
-include h in
-theorem asymptotic {offset : ℝ} (model : observes B F y bare offset)
-    (a24 : Tendsto bare atTop (𝓝 0)) :
-    offset = 0 ∧ rapid (fun r => r^2 * bare r - exchange B h y (F.U 0)) := by
-  obtain ⟨err,fastErr,law⟩ := model
+theorem no_growth {offset : ℝ} {err : ℝ → ℝ} (fastErr : rapid err)
+    (law : ∀ᶠ r in atTop,
+      bare r = offset + inner ℝ y (F.U r - r • F.J r) / r^2 + err r)
+    (a24 : Tendsto bare atTop (𝓝 0)) : offset = 0 ∧
+    ∀ r, ∑ i, growth B h F y i * shape (-mass B h i) r = 0 := by
   have e₀ : Tendsto err atTop (𝓝 0) := by simpa using fastErr 0
   have o₀ : Tendsto (outgoing B h F y) atTop (𝓝 (exchange B h y (F.U 0))) := by
     rw [← tendsto_sub_nhds_zero_iff]
@@ -89,6 +89,14 @@ theorem asymptotic {offset : ℝ} (model : observes B F y bare offset)
   have bias : offset = 0 := by
     simp only [vanish,zero_div] at lim
     exact neg_eq_zero.mp (tendsto_nhds_unique lim tendsto_const_nhds)
+  exact ⟨bias,vanish⟩
+
+include h in
+theorem asymptotic {offset : ℝ} (model : observes B F y bare offset)
+    (a24 : Tendsto bare atTop (𝓝 0)) :
+    offset = 0 ∧ rapid (fun r => r^2 * bare r - exchange B h y (F.U 0)) := by
+  obtain ⟨err,fastErr,law⟩ := model
+  obtain ⟨bias,vanish⟩ := no_growth B h F y bare fastErr law a24
   refine ⟨bias,fun n => ?_⟩
   have H := (remainder_fast B h F y n).add (fastErr (n+2))
   rw [zero_add] at H
