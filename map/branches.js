@@ -61,7 +61,7 @@ window.MAP_BRANCHES = [
     more: [
       "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
       "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "given-free-field-modes",
-      "general-spin-statistics"
+      "given-convergent-laboratory-data", "given-history-translation-spectra", "laboratory-vacuum-reconstruction", "given-interacting-field-model", "given-paired-field-access", "given-spacelike-field-tests", "general-spin-statistics"
     ] },
   { title: "Free fields",
     landmarks: {
@@ -84,7 +84,7 @@ window.MAP_BRANCHES = [
       "hydrogen-spectrum": "Hydrogen’s energy levels"
     },
     more: [
-      "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "given-two-derivative-electromagnetism",
+      "given-scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "given-two-derivative-electromagnetism",
       "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
       "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
     ] },
@@ -97,7 +97,8 @@ window.MAP_BRANCHES = [
       "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
-      "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
+      "given-chiral-measure-invariance", "given-polarization-intensities", "given-frame-detector-sources", "given-chiral-flux-balance",
+      "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "given-action-symmetries", "given-convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },
   { title: "Gravity and actions",
     landmarks: {
@@ -108,6 +109,7 @@ window.MAP_BRANCHES = [
       "lorentz-force": "Lorentz force"
     },
     more: [
+      "given-stable-quadratic-energy", "given-collider-response-scale", "given-regular-metric-response", "given-wave-spectrum", "given-connected-collisions",
       "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
       "collider-gravity-bound"
@@ -121,6 +123,7 @@ window.MAP_BRANCHES = [
       "black-hole-area-entropy": "Black-hole entropy"
     },
     more: [
+      "given-null-generator", "given-scalar-wedge-vacuum", "given-stationary-horizon-geometry",
       "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"
@@ -134,8 +137,10 @@ window.MAP_BRANCHES = [
       "register-area-bound": "Area bound for a finite register"
     },
     more: [
-      "given-entropy-flux-bounds", "entropy-to-record-count", "given-light-sheet-record-crossing", "given-fixed-area-capture", "given-capture-heat-bound",
-      "fixed-bit-density-obstruction", "horizon-bound-equality", "given-opposing-light-sheets", "bekenstein-bound"
+      "given-localized-record", "given-closed-entropy-current",
+      "given-radiation-profile", "given-radiation-cut", "radiation-entropy-flux-bounds",
+      "given-entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "given-fixed-area-capture", "given-capture-heat-bound",
+      "fixed-bit-density-obstruction", "horizon-bound-equality", "given-isolated-rest-frame-slab", "given-opposing-light-sheets", "bekenstein-bound"
     ] },
   { title: "AdS and holography",
     landmarks: {
@@ -146,7 +151,7 @@ window.MAP_BRANCHES = [
       "ads-interval-entropy": "Entanglement and area"
     },
     more: [
-      "ads-scalar-modes", "given-ryu-takayanagi", "given-btz-thermal-reference", "given-cardy-state-count", "hawking-page-transition",
+      "ads-scalar-modes", "given-ryu-takayanagi", "given-btz-thermal-reference", "given-modular-spectrum", "hawking-page-transition",
       "given-ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
       "ads3-vacuum-rigidity"
     ] },

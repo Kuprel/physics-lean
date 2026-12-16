@@ -1,23 +1,6 @@
 CRITICAL PATH
 =============
 
-given-entropy-flux-bounds
-  Derive the light-sheet gradient bound for a differentiable entropy flux
-  from a specified matter model and explicit assumptions on its gradients.
-  Exhibit a positive flux at the initial cut and verify the expansion bound.
-
-given-light-sheet-record-crossing
-  Prove the spacelike projection of the covariant entropy bound for a
-  complete light sheet when the region lies in its causal past and the
-  entropy current has no outward leakage. Account for any remaining boundary
-  flux.
-
-given-free-field-modes
-  Extend the explicit charged massless scalar construction to covariant
-  massive scalar and spinor fields. Derive particle and antiparticle masses,
-  charges, spin sums under momentum reversal and a nonzero spacelike
-  two-point function.
-
 given-horizon-thermometry
   Construct the positive-frequency splitting of a free scalar field in a
   Rindler wedge. Normalize the modes with the Klein–Gordon product and
@@ -52,27 +35,15 @@ given-jacobson-heat-law
   energy variation with the boost-weighted stress flux under explicit
   finiteness conditions.
 
-boundary-stress-to-metric
-  Vary the regulated gravitational action including the extrinsic-curvature
-  term and local counterterm. Prove that the renormalized Brown–York stress
-  on a flat boundary agrees with AdSStress in physical units.
-
 given-btz-thermal-reference
   Derive the rotating BTZ temperature from regularity in the corotating
   frame and fix its entropy, including the additive constant.
 
-given-cardy-state-count
+given-modular-spectrum
   Derive the left and right cylinder energies from the plane stress by the
   exponential conformal map. Prove the Casimir shift and the exchange of the
   thermal and spatial cycles for a modular-invariant torus partition
   function.
-
-cardy-btz-entropy
-  For a two-dimensional conformal theory, derive Cardy's count in a
-  specified energy window from explicit spectral and modular assumptions.
-  When both chiral energies are large, bound the error in
-  PhysicalInputs.CardyEstimate and use BTZ.rotating_cardy to compare with
-  the horizon entropy.
 
 given-ryu-takayanagi
   Under the replica assumptions derive the static minimal-length entropy
@@ -83,35 +54,10 @@ given-two-derivative-electromagnetism
   low-energy model. Bound the coefficients and remainder and state the
   energy interval where the bound applies.
 
-curved-spacetime-maxwell
-  Prove covariance of Maxwell's equations under changes of coordinates on
-  overlapping charts. For a flat metric in inertial coordinates identify
-  Maxwell.current on the field strength of any potential with
-  Links.potentialOperator at coefficients 1 and −1.
-
-curved-spacetime-maxwell
-  Show how local inertial laws extend to curved spacetime. Specify the
-  assumptions that exclude additional curvature couplings.
-
 given-free-field-modes
   Construct the free Maxwell field on the two-helicity photon space. Prove
   covariance and locality of its field strength, the Maxwell equations and
   gauge independence of its coupling to a conserved test current.
-
-free-propagator-limits
-  Combine the fixed-momentum boundary values for scalar, spinor and photon
-  propagators into spacetime distributions. Control the low-momentum
-  endpoint and prove the contact identities after integration over spatial
-  momentum.
-
-leading-gravity-matter-action
-  Derive the W, Z and fermion masses, the massless photon and the
-  three-family quark mixing matrix with one physical CP phase.
-
-weak-doublet-charges
-  Extend the one-family charge calculation to the specified set of chiral
-  representations after symmetry breaking. Determine which multiplets change
-  the invisible Z width and compute the leading width per light neutrino.
 
 collider-gravity-bound
   Complete the on-shell classification of four-derivative terms in pure

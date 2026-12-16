@@ -193,13 +193,16 @@ function classify(a, b, e) {
   // touching it when both specific endpoints were selected and Lean connects them.
   const via = b.via?.[a.id];
   if ((a.k === 'ci' || b.k === 'ci') && !Array.isArray(via)) return {kind: 'cited'};
+  const premise = a.k !== 'pr' && a.k !== 'ci';
   const [target, caller] = Array.isArray(via) ? via : [via, b.mainProof];
-  if (Array.isArray(via) && (via.length !== 2 || !isThm(target) || !isThm(caller)))
-    bad('expected a pair of Lean theorems for ' + a.id + ' > ' + b.id);
+  // Pin a premise to a particular proof when a box has several routes.
+  // The source of a premise must occur in the theorem's hypotheses.
+  if (Array.isArray(via) && (via.length !== 2 || !decls[target] || !isThm(caller) ||
+      (premise ? isThm(target) : !isThm(target))))
+    bad('invalid Lean endpoints for ' + a.id + ' > ' + b.id);
   if (target && !a.lean?.includes(target)) bad('unknown source theorem for ' + a.id + ' > ' + b.id);
   if (caller && !b.lean?.includes(caller)) bad('unknown destination theorem for ' + a.id + ' > ' + b.id);
   const source = target ? { ...a, lean: [target] } : a;
-  const premise = a.k !== 'pr' && a.k !== 'ci';
   const match = premise ? premiseCheck : proofPath;
   const paths = (b.lean || []).filter(isThm).map(ref => match(source, { k: b.k, lean: [ref] })).filter(Boolean);
   const path = caller ? paths.find(p => p[0] === caller)
@@ -216,6 +219,29 @@ for (const e of L.edges) {
   (byKind[link.kind] ||= []).push(key);
 }
 if (Object.keys(links).length !== L.edges.length) bad('incomplete edge audit');
+// A single box may quote several different theorems. Check every one,
+// including alternatives and the hypotheses introduced by Lean sections.
+const owners = new Map();
+for (const n of nodes.filter(n => n.k === 'as')) {
+  const premises = (n.lean || []).filter(r => decls[r] && !isThm(r));
+  if (!premises.length) bad('no named premise for ' + n.id);
+  for (const r of premises) {
+    if (!owners.has(r)) owners.set(r, new Set());
+    owners.get(r).add(n.id);
+  }
+  if (!L.edges.some(e => e.from === n.id && links[e.from + '>' + e.to]?.path))
+    bad('assumption with no checked use ' + n.id);
+}
+const parents = new Map(nodes.map(n => [n.id, []]));
+for (const edge of L.edges) parents.get(edge.to).push(edge.from);
+for (const n of nodes.filter(n => n.k === 'pr')) {
+  const above = new Set(parents.get(n.id));
+  for (const id of above) for (const parent of parents.get(id)) above.add(parent);
+  for (const ref of (n.lean || []).filter(isThm)) for (const hyp of decls[ref].hyps) {
+    for (const input of owners.get(hyp) || []) if (!above.has(input))
+      bad(n.id + ' omits ' + input + ' used by ' + ref + ' through ' + hyp);
+  }
+}
 const allMods = new Set(Object.keys(decls).map(k => k.split(':')[0]));
 const totals = {files: allMods.size, theorems: Object.keys(decls).filter(isThm).length};
 const refs = new Set(nodes.flatMap(n => n.lean || []));
@@ -269,7 +295,17 @@ const shown = {};
 for (const ref of refs) {
   const d = decls[ref];
   if (!d) continue;
-  shown[ref] = { file: 'FromAxioms/' + ref.split(':')[0] + '.lean', line: d.line, kind: d.kind, text: declText(ref, d) };
+  if (!d.signature) bad('missing elaborated type for ' + ref);
+  shown[ref] = { file: 'FromAxioms/' + ref.split(':')[0] + '.lean', line: d.line, kind: d.kind,
+    text: declText(ref, d), signature: d.signature, hyps: d.hyps };
+}
+// Include the definitions named by each input type even if they have no
+// separate box. These can be data types as well as physical hypotheses.
+const inputs = {};
+for (const ref of refs) for (const r of decls[ref]?.hyps || []) {
+  if (shown[r] || inputs[r]) continue;
+  const d = decls[r];
+  inputs[r] = { file: 'FromAxioms/' + r.split(':')[0] + '.lean', line: d.line, kind: d.kind, text: declText(r, d) };
 }
 if (process.argv.includes('--strict')) {
   for (const [key, link] of Object.entries(links)) {
@@ -282,7 +318,8 @@ if (!problems) fs.writeFileSync(path.join(dir, 'formal.js'),
   'window.MAP_LEAN = ' + JSON.stringify(totals) + ';\n' +
   'window.MAP_LINKS = {\n' + Object.entries(links).map(([k, v]) =>
     '  ' + JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n') + '\n};\n' +
-  'window.MAP_DECLS = ' + JSON.stringify(shown) + ';\n');
+  'window.MAP_DECLS = ' + JSON.stringify(shown) + ';\n' +
+  'window.MAP_INPUTS = ' + JSON.stringify(inputs) + ';\n');
 
 /* 6. Report coverage separately from errors in the data. */
 const count = {}; nodes.forEach(n => { count[n.k] = (count[n.k] || 0) + 1; });

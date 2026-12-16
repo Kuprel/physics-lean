@@ -54,7 +54,8 @@ def index(rows, modules):
             if key in out:
                 raise ValueError(f'duplicate declaration {key}')
             names[row['id']] = key
-            out[key] = dict(kind=kind, line=line, lastLine=row['lastLine'])
+            out[key] = dict(kind=kind, line=line, lastLine=row['lastLine'],
+                            signature=row.get('signature', ''))
 
     # Project through generated helpers until the next named declaration.
     # check.js can then follow arbitrarily long paths between named theorems.

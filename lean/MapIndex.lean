@@ -31,11 +31,16 @@ run_cmd do
     let hyps := (hyps.filter ours).map toString
     let stmt := (info.type.getUsedConstants.filter ours).map toString
     let ranges ← findDeclarationRanges? name
+    -- Source excerpts omit section variables. Keep the type Lean elaborated,
+    -- including implicit parameters, instances and local hypotheses.
+    let signature ← liftTermElabM do
+      if ranges.isNone then return ""
+      return (← ppExpr info.type).pretty 100
     let line := ranges.map (·.selectionRange.pos.line)
     let lastLine := ranges.map (·.range.endPos.line)
     let row := Json.mkObj [
       ("id", toJson (toString name)), ("name", toJson (toString (privateToUserName name))),
       ("module", toJson (toString mod)), ("line", toJson line), ("lastLine", toJson lastLine),
       ("theorem", toJson info.isTheorem), ("uses", toJson deps), ("hyps", toJson hyps),
-      ("stmt", toJson stmt)]
+      ("stmt", toJson stmt), ("signature", toJson signature)]
     IO.println ("MAP " ++ row.compress)

@@ -67,7 +67,9 @@
       // A link can support a different theorem on the same box. Keep its
       // inputs visible without attributing them to the selected proof.
       const main = byId[e.to]?.mainProof;
-      const otherProof = !!main && kind === 'proof' && ev.callers?.length > 0 && !ev.callers.includes(main);
+      const viaHelper = status.axiomPaths?.[e.to]?.[e.from]?.[0] === main;
+      const otherProof = !!main && (kind === 'proof' || kind === 'premise') &&
+        ev.callers?.length > 0 && !ev.callers.includes(main) && !viaHelper;
       return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind, path: ev.path || null, otherProof };
     });
     const up = {}, down = {};
@@ -200,18 +202,21 @@
 
     /* Keep cited claims on their own rows even when their individual links
        have checked Lean paths. Only unverified links get separate columns. */
-    function ledger() {
+    function ledger({ criticalOnly = false } = {}) {
+      // Restrict the display only. Proof colors use the entire dependency graph.
+      const critical = criticalOnly ? new Set(status.criticalAssumptions) : null;
+      const visible = d => !critical || d.type !== 'as' || critical.has(d.id);
       const targets = new Set(unproven.map(e => e.to));
       const rows = nodes.filter(n => n.k === 'pr' || n.k === 'ci' || targets.has(n.id)).map(n => {
         const i = info[n.id], required = needed(n.id);
-        const marks = i.debts.slice(), some = i.someRoutes.slice();
+        const marks = i.debts.filter(visible), some = i.someRoutes.filter(visible);
         for (const e of i.arrowsAbove) {
           const column = extraLinks.get(e.key);
           if (column) (required.has(column.key) ? marks : some).push(column);
         }
         return { n, marks, some, done: i.strict };
       });
-      return { columns: [...debts, ...extraLinks.values()], rows };
+      return { columns: [...debts.filter(visible), ...extraLinks.values()], rows };
     }
 
     return {

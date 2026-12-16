@@ -47,8 +47,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   theorem to check its hypotheses, direction and scope. Different statements in
   the same box can have different inputs. The per-theorem matches appear under
   each Lean statement and in the output of audit.js.
-* The status grid combines the declarations listed on each box. Its ledger
-  counts dependencies beyond the setting and axioms. For the finite reconstruction,
+* The map displays every direct input by default. Each listed Lean declaration
+  gives its source, elaborated type including section parameters, and the
+  project definitions named in its inputs. Green requires a checked path to
+  the setting or axioms with no extra inputs on any mapped branch.
+* The Status grid shows one assumption column per distinct assumption in
+  Critical Path. Off-path assumptions remain visible on the map and still
+  affect the colors. For the finite reconstruction,
   start with [Reconstruction.quantum_theory](FromAxioms/Reconstruction.lean).
   The laboratory rules are explicit in [Laboratory](FromAxioms/Laboratory.lean)
   and [OperationalRegisters](FromAxioms/OperationalRegisters.lean). The subspace
@@ -66,6 +71,13 @@ Place each result, assumption or citation once in [branches.js](../map/branches.
 Each subject has five landmarks and a list of further results. Use `d` for
 proof dependencies and `related` for useful reading links. The theorem explorer
 includes every indexed theorem and lemma, even those outside the map.
+
+List the physical premises of each proof, including alternative proofs.
+For a matched premise, `via` can pin both the input definition and the
+theorem that takes it as a hypothesis. The dependency check rejects uses of
+a mapped assumption missing from the result's ancestry. Inspect the Lean
+type and any bundled model fields when deciding whether a newly introduced
+physical input needs a separate box.
 
 The three sections of [TODO](../TODO) are in priority order.
 

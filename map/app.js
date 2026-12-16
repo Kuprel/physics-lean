@@ -74,7 +74,7 @@
   /* ?theme=dark or ?theme=light overrides the system setting, as on the status page. */
   const themeParam = new URLSearchParams(location.search).get('theme');
   if (/^(dark|light)$/.test(themeParam || '')) document.documentElement.dataset.theme = themeParam;
-  const svg = $('map'), world = el('g', { id: 'world' });
+  const svg = $('map'), world = el('g', { id: 'world', class: 'all-links' });
   const gReg = el('g', { class: 'regions', 'aria-hidden': 'true' }), gGrp = el('g', { class: 'group', 'aria-hidden': 'true' });
   const gEdge = el('g', { 'aria-hidden': 'true' }), gNode = el('g');
   [gGrp, gEdge, gReg, gNode].forEach(g => world.appendChild(g));
@@ -361,7 +361,9 @@
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
     if (n.k === 'setting') return 'The frame in which the axioms are stated. ' + rest;
     if (n.k === 'ax') return 'An axiom. ' + rest;
-    if (n.k === 'as') return 'An extra hypothesis used by the proofs below. ' + rest;
+    if (n.k === 'as') return (window.MAP_STATUS?.criticalAssumptions?.includes(n.id)
+      ? 'A critical-path assumption shown in Status. '
+      : 'An assumption outside the critical path. It still counts toward proof colors. ') + rest;
     if (n.k === 'ci') return n.lean?.length
       ? 'Lean checks the specific results and dependencies listed here. The full claim still draws on the cited literature.'
       : 'The full claim comes from the cited literature.';
@@ -379,7 +381,7 @@
     if (info && !info.hasFoundation && !n.unproved.length && !n.unprovedSome.length)
       s += 'The indexed proof does not trace back to the experimental setting or a mapped axiom. ';
     const some = n.unprovedSome.length;
-    if (n.unproved.length) s += (some ? 'Every route above it includes ' : 'Its proof paths include ') +
+    if (n.unproved.length) s += (n.mainProof ? 'The selected proof uses ' : 'Its proof paths include ') +
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
     if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
       ' on some routes only. These dependencies still count when assigning green. ';
@@ -435,7 +437,8 @@
     const decls = window.MAP_DECLS || {};
     const files = {};
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
-    (n.lean || []).forEach(ref => {
+    const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(ref => ref !== n.mainProof)] : n.lean || [];
+    refs.forEach(ref => {
       const i = ref.indexOf(':');
       (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push({ name: ref.slice(i + 1), ref: ref });
     });
@@ -456,8 +459,19 @@
         const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
         const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
           inputs.map(e => link(byId[e.from], e.style)).join('') + '</div>' : '';
-        return `<details class="decl"${open ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
-          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') +
+        const definitions = (d.hyps || []).map(ref => {
+          const input = decls[ref] || window.MAP_INPUTS[ref];
+          const url = `${GITHUB}${input.file}#L${input.line}`;
+          return `<details class="input-def"><summary>${esc(leanName(ref))}</summary>` +
+            `<pre class="sig">${esc(input.text)}</pre><a class="src" href="${url}" target="_blank" rel="noopener noreferrer">Source on GitHub</a></details>`;
+        }).join('');
+        const expanded = open || item.ref === (n.mainProof || refs[0]) || n.k === 'as';
+        const full = d.signature ? '<p class="matches">Lean type including section parameters</p>' +
+          `<pre class="sig">${esc(d.signature)}</pre>` +
+          (d.signature.includes('⋯') ? '<p class="note">Lean abbreviates proof terms already supplied with ⋯. The source shows the arguments.</p>' : '') : '';
+        return `<details class="decl"${expanded ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
+          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') + full +
+          (definitions ? '<p class="matches">Project definitions in the input types</p>' + definitions : '') +
           matched + `<a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a></div></details>`;
       }).join('')).join('');
   }
@@ -508,11 +522,13 @@
     if (n.k !== 'op') h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
-    if (n.g) h += `<h3>${n.k === 'ci' ? 'What Lean checks' : 'Taken as given'}</h3><p class="given">${esc(n.g)}</p>`;
+    if (n.g) h += `<h3>${n.k === 'ci' ? 'What Lean checks' : 'Inputs and scope'}</h3><p class="given">${esc(n.g)}</p>`;
     /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;
-    if (n.k === 'pr' && n.unproved.length) h += `<div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
-    if (n.k === 'pr' && n.unprovedSome.length) h += `<p class="note">On some routes only:</p><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
+    if (n.k === 'pr' && n.unproved.length) h += `<h3>Required inputs</h3><div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
+    if (n.k === 'pr' && n.unprovedSome.length) h += `<h3>Inputs on other proofs or routes</h3><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
+    const foundations = MODEL?.info[id].leanAxioms || [];
+    if (n.k === 'pr' && foundations.length) h += `<h3>Setting and axioms used in Lean</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
     const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
     const mainInputs = ups.filter(e => !other.has(e.from));
     if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], e.style)).join('')}</div>`;
@@ -525,8 +541,8 @@
     }
     if (ups.length) h += '<details class="evidence"><summary>Check the incoming arrows</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
-    const shut = (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
-    if (n.k !== 'op') h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'name', 'names')}. Open one to read its docstring and statement.</p>` : '') +
+    const shut = n.k !== 'as' && (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
+    if (n.k !== 'op') h += `<h3>In Lean</h3>` + (names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Each includes the full type and the definitions used in its inputs.</p>` : '') +
       `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>');
     if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     if (n.src?.length || n.srcNote) h += `<h3>In the literature</h3>${sourceList(n)}`;
@@ -553,7 +569,7 @@ ${colorGuide()}
 <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
 ${use}
 ${zoom}
-<p>The map hides some direct arrows where another path connects the same boxes. <b>All links</b> shows all ${L.edges.length} arrows.</p>
+<p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from the setting, axioms and assumptions stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Axiom.</b> Five axioms about information and four about space and time. The banner above them describes the setting.</span></li>
@@ -1387,7 +1403,7 @@ ${find}
       value: (i, n) => catalogue.proofCount(n.id) || null, end: String,
       say: (i, v) => v ? many(v, 'proof task', 'proof tasks') : 'no proof tasks' },
     unproved: { label: 'Gaps above', none: '', value: i => i.debts.length, end: String,
-      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. The status page counts the same gaps. The +N tags, which count boxes only, are hidden in this mode.',
+      note: 'A gap is an assumed, cited or open box, or an arrow without a Lean proof, on every route above a box. Status limits assumption columns to the critical path. The +N tags, which count boxes only, are hidden in this mode.',
       say: (i, v) => {
         const c = {}; i.debts.forEach(d => { c[d.type] = (c[d.type] || 0) + 1; });
         const some = i.someRoutes.length ? ', and ' + i.someRoutes.length + ' more on some routes only' : '';

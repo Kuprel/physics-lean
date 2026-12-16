@@ -17,11 +17,11 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
 | `given-entropy-flow` | [`given-entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#given-entropy-flux-bounds) |
-| `given-crossing` | [`given-light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#given-light-sheet-record-crossing) |
 | `given-capture` | [`given-fixed-area-capture`](https://kuprel.github.io/physics-lean/#given-fixed-area-capture) |
 | `given-slab` | [`given-opposing-light-sheets`](https://kuprel.github.io/physics-lean/#given-opposing-light-sheets) |
 | `given-rt` | [`given-ryu-takayanagi`](https://kuprel.github.io/physics-lean/#given-ryu-takayanagi) |
-| `given-cardy` | [`given-cardy-state-count`](https://kuprel.github.io/physics-lean/#given-cardy-state-count) |
+| `given-cardy-state-count` | [`given-modular-spectrum`](https://kuprel.github.io/physics-lean/#given-modular-spectrum) |
+| `given-cardy` | [`given-modular-spectrum`](https://kuprel.github.io/physics-lean/#given-modular-spectrum) |
 | `given-ads-gravity` | [`given-ads-einstein-equation`](https://kuprel.github.io/physics-lean/#given-ads-einstein-equation) |
 | `given-heat` | [`given-capture-heat-bound`](https://kuprel.github.io/physics-lean/#given-capture-heat-bound) |
 | `given-btz` | [`given-btz-thermal-reference`](https://kuprel.github.io/physics-lean/#given-btz-thermal-reference) |
@@ -41,10 +41,12 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `S3` | [`s3-stability`](https://kuprel.github.io/physics-lean/#s3-stability) |
 | `S4` | [`s4-gravity`](https://kuprel.github.io/physics-lean/#s4-gravity) |
 
-## Lean results (134)
+## Lean results (136)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-crossing` | [`light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#light-sheet-record-crossing) |
+| `given-light-sheet-record-crossing` | [`light-sheet-record-crossing`](https://kuprel.github.io/physics-lean/#light-sheet-record-crossing) |
 | `given-rays` | [`light-sheet-regularity`](https://kuprel.github.io/physics-lean/#light-sheet-regularity) |
 | `given-light-sheet-regularity` | [`light-sheet-regularity`](https://kuprel.github.io/physics-lean/#light-sheet-regularity) |
 | `given-two-derivatives` | [`two-derivative-gravity`](https://kuprel.github.io/physics-lean/#two-derivative-gravity) |

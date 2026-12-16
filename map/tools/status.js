@@ -137,6 +137,9 @@ history.forEach(p => { delete p._nodes; });
 const { declarations: decls } = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
 const nodes = boxesFrom(readNow);
 const tasks = readTasks(readNow('TODO'), nodes);
+const assumed = new Set(nodes.filter(n => n.k === 'as').map(n => n.id));
+const criticalAssumptions = [...new Set(tasks
+  .filter(t => t.section === 'Critical Path' && assumed.has(t.parent)).map(t => t.parent))];
 const questions = tasks.filter(t => t.id).length;
 const latest = history.at(-1);
 if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
@@ -183,7 +186,7 @@ for (const m of Object.values(modules)) {
   m.lines = text ? text.split('\n').length : null;
 }
 
-const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths,
+const out = { generated: localIso(new Date()), history, firstChecked, leanAxioms, axiomPaths, criticalAssumptions,
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems) };
 const index = theoremIndex(nodes, decls);
 if (index.length !== latest.theorems || index.filter(row => row[2] >= 0).length !==

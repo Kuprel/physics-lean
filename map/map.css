@@ -337,6 +337,9 @@ div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;backgr
 .lean a.thm:hover{color:var(--ink)}
 .lean .thm.new{font-weight:600}
 .lean pre.sig{margin:0;white-space:pre-wrap;font:inherit}
+.lean .input-def{margin-top:.35rem;overflow-wrap:anywhere}
+.lean .input-def[open]{border-inline-start:2px solid var(--muted);padding-left:.65rem}
+.lean .input-def[open] summary{margin-bottom:.4rem}
 .lean .fresh{margin-left:.45rem;font:700 .68rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .sources{display:flex;flex-direction:column;gap:.45rem;padding-left:1.05rem;font-size:.9rem;line-height:1.4}
 .sources a{color:inherit;font-style:italic;text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}

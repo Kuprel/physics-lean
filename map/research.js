@@ -84,13 +84,13 @@ window.MAP_RESEARCH = [
   { name: "Area and information", questions: [
     { id: "jointly-accessible-records", n: "Joint readout", l: "Which records can|one observer read?",
       t: "Which records can reach one observer?", target: "jointRecords",
-      related: ["signal-relay","given-light-sheet-record-crossing"] },
+      related: ["signal-relay","light-sheet-record-crossing"] },
     { id: "area-bound-from-nine-axioms", n: "H from axioms", l: "Does the area bound|follow from the|nine axioms?",
       t: "The area bound from the nine axioms", target: "diamondBound",
       related: ["conditional-area-bound","register-area-bound"] },
     { id: "light-sheet-completeness", n: "Full crossing", l: "Can a light sheet|carry every record?",
       t: "Can a light sheet capture every record?", target: "sheetCoverage",
-      related: ["given-light-sheet-record-crossing","light-sheet-record-bound"] },
+      related: ["light-sheet-record-crossing","light-sheet-record-bound"] },
     { id: "capture-with-backreaction", n: "Capture cost", l: "Capture with|backreaction",
       t: "Black-hole capture with backreaction", target: "capture",
       related: ["given-fixed-area-capture","schwarzschild-radius"] },
@@ -124,7 +124,7 @@ window.MAP_RESEARCH = [
 ];
 window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
   questions.forEach((q, i) => window.MAP_NODES.push({ ...q, researchGroup: name, k: 'op', s: 'Open',
-    c: 3 * column + i % 3, r: 24 + Math.floor(i / 3) }));
+    c: 3 * column + i % 3, r: 25 + Math.floor(i / 3) }));
 });
 
 // Existing bookmarks to former topic boxes.

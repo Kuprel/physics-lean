@@ -22,6 +22,9 @@ import FromAxioms.Gauge
 import FromAxioms.Reciprocity
 import FromAxioms.Charges
 import FromAxioms.WeakDoublet
+import FromAxioms.NeutralDecay
+import FromAxioms.ChiralCharges
+import FromAxioms.InvisibleMixing
 import FromAxioms.ColourSinglets
 import FromAxioms.Scales
 import FromAxioms.DerivativeExpansion
@@ -121,6 +124,10 @@ import FromAxioms.RiemannChange
 import FromAxioms.EinsteinChange
 import FromAxioms.SmoothCoordinates
 import FromAxioms.Maxwell
+import FromAxioms.MaxwellOverlap
+import FromAxioms.MaxwellCovariance
+import FromAxioms.LocalInertial
+import FromAxioms.CurvatureCoupling
 import FromAxioms.QED
 import FromAxioms.QEDGauge
 import FromAxioms.QEDScattering
@@ -170,6 +177,10 @@ import FromAxioms.ElectronShells
 import FromAxioms.ModeCount
 import FromAxioms.Holography
 import FromAxioms.LightSheets
+import FromAxioms.RadiationFluid
+import FromAxioms.ContractingCut
+import FromAxioms.RadiationSheet
+import FromAxioms.RadiationExample
 import FromAxioms.Bekenstein
 import FromAxioms.NullSlabFlux
 import FromAxioms.NullStress
@@ -184,10 +195,22 @@ import FromAxioms.WaldEntropy
 import FromAxioms.PalatiniDensity
 import FromAxioms.RindlerCharge
 import FromAxioms.AreaCapacity
+import FromAxioms.EntropyBalance
+import FromAxioms.SheetCausality
+import FromAxioms.SpacelikeProjection
+import FromAxioms.TransverseBalance
+import FromAxioms.RecordCrossing
+import FromAxioms.CrossingExamples
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
 import FromAxioms.AdSScalar
 import FromAxioms.BTZ
+import FromAxioms.ModularSpectrum
+import FromAxioms.WindowCount
+import FromAxioms.CardyTails
+import FromAxioms.CardyWindow
+import FromAxioms.CardyCount
+import FromAxioms.BTZCount
 import FromAxioms.AdSVacuumEnergy
 import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
@@ -197,6 +220,10 @@ import FromAxioms.GaussianSplit
 import FromAxioms.CutoffForm
 import FromAxioms.YorkMomentum
 import FromAxioms.RegulatedAction
+import FromAxioms.BondiCutoff
+import FromAxioms.BondiLimit
+import FromAxioms.AdSCutoff
+import FromAxioms.BrownYork
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
@@ -206,6 +233,18 @@ import FromAxioms.FieldPolynomials
 import FromAxioms.VacuumModes
 import FromAxioms.ScalarField
 import FromAxioms.VacuumNormalization
+import FromAxioms.MassiveModes
+import FromAxioms.MassiveScalar
+import FromAxioms.MassiveSpinors
+import FromAxioms.ChargedExterior
+import FromAxioms.SpinorPackets
+import FromAxioms.SpinorOverlap
+import FromAxioms.MassiveSpinorField
+import FromAxioms.SpacelikeModes
+import FromAxioms.FieldFrames
+import FromAxioms.ShellSeparation
+import FromAxioms.AntiparticleMass
+import FromAxioms.AntiparticleCharge
 import FromAxioms.TimeSmearing
 import FromAxioms.VacuumTest
 import FromAxioms.VacuumBoundary
@@ -261,6 +300,12 @@ import FromAxioms.ComptonResponse
 import FromAxioms.CausalPole
 import FromAxioms.TimeOrdered
 import FromAxioms.FreePropagators
+import FromAxioms.MomentumEndpoint
+import FromAxioms.EnergySlice
+import FromAxioms.PoleMajorant
+import FromAxioms.ScalarDistribution
+import FromAxioms.FourMomentum
+import FromAxioms.SpacetimePropagators
 import FromAxioms.MetricVertex
 import FromAxioms.RadiativeModes
 import FromAxioms.StaticResponse
@@ -488,6 +533,12 @@ import FromAxioms.SphericalVacuum
 import FromAxioms.AnomalyTraces
 import FromAxioms.MaxwellAction
 import FromAxioms.HiggsTerms
+import FromAxioms.GaugeMasses
+import FromAxioms.YukawaSpectrum
+import FromAxioms.MassRephasing
+import FromAxioms.QuarkConvention
+import FromAxioms.QuarkPhase
+import FromAxioms.BrokenFamily
 import FromAxioms.MassiveResponse
 import FromAxioms.PlanckResponse
 import FromAxioms.GappedResponse
@@ -495,6 +546,10 @@ import FromAxioms.GravityGap
 import FromAxioms.GravityActionLinks
 import FromAxioms.CoupledAction
 import FromAxioms.ActionScale
+import FromAxioms.CharacteristicForm
+import FromAxioms.EulerPair
+import FromAxioms.EulerContractions
+import FromAxioms.EulerDensity
 import FromAxioms.WardTraces
 import FromAxioms.ChiralRegulator
 import FromAxioms.SpectralBoost
@@ -524,6 +579,8 @@ import FromAxioms.SpacelikeSmearing
 import FromAxioms.SpacelikeBoundary
 import FromAxioms.SpectralFields
 import FromAxioms.SpacetimeFields
+import FromAxioms.LocalPairs
+import FromAxioms.ObserverSpectrum
 import FromAxioms.ChiralMeasure
 import FromAxioms.MeasureWard
 import FromAxioms.TorusIndex
@@ -534,6 +591,23 @@ import FromAxioms.InternalContractions
 import FromAxioms.ActionBoundary
 import FromAxioms.LeadingAction
 import FromAxioms.ActionCovariance
+import FromAxioms.ConnectionJets
+import FromAxioms.ActionSeries
+import FromAxioms.PolarizationRates
+import FromAxioms.IntensityAction
+import FromAxioms.MassiveExpansion
+import FromAxioms.LaboratoryCluster
+import FromAxioms.FiniteGap
+import FromAxioms.GapResponse
+import FromAxioms.SpectralUniqueness
+import FromAxioms.LocalVacuum
+import FromAxioms.HistoryStatistics
+import FromAxioms.LaboratoryLimit
+import FromAxioms.TransitionMeter
+import FromAxioms.LabInterference
+import FromAxioms.PulseStatistics
+import FromAxioms.RayEmission
+import FromAxioms.FrameDetector
 
 /-!
 # From axioms
@@ -688,8 +762,12 @@ Each file follows one step of the page.
 | 9 | `FirstOrderAction`, `PalatiniVariation` | completion of the spin-two action, the divergence term and the local metric equation |
 | 9 | `SpinTwoSource`, `DensityVariation`, `SpinTwoVariation` | normalized background source, unique split-independent self-coupling and the metric variation with Maxwell stress |
 | 9 | `Maxwell` | Maxwell's equations in curved spacetime, with no approximation |
+| 9 | `MaxwellOverlap`, `MaxwellCovariance` | covariance of both Maxwell equations on overlaps and the inertial operator on arbitrary potentials |
+| 9 | `LocalInertial`, `CurvatureCoupling` | local inertial extension from affine field tests and a conserved curvature coupling beyond first order |
 | 9 | `TreeResponse`, `DiracModes`, `ComptonResponse` | obtain the two Compton orderings from a linear Dirac perturbation and derive the static exchange sign from Gauss’s law |
 | 9 | `CausalPole`, `TimeOrdered`, `FreePropagators` | time-ordered boundary values, contact terms and off-shell inverses at fixed spatial momentum |
+| 9 | `MomentumEndpoint`, `EnergySlice`, `PoleMajorant`, `ScalarDistribution` | integrable control at the massless cone vertex and the joint scalar Feynman distribution |
+| 9 | `FourMomentum`, `SpacetimePropagators` | spinor and photon limits on joint Schwartz tests and the three spacetime point sources |
 | 9 | `MetricVertex` | first variation of the metric volume and the scalar coupling to a traceless wave |
 | 9 | `RadiativeModes`, `StaticResponse` | physical polarizations from the vacuum field equations and interaction energy for all solutions with Dirac rest currents |
 | 9 | `FourierDirac`, `CovariantTree` | recover the Compton amplitude from the covariant Dirac derivative on finite Fourier sums |
@@ -715,6 +793,10 @@ Each file follows one step of the page.
 | 8 | `StoneCore`, `InvariantFlow`, `WordTensor`, `WordEvolution`, `ExchangeMotion`, `WordEnergy`, `FockGenerator` | second quantization on every particle sector, the invariant core, the sum of one-particle generators and zero vacuum energy |
 | 8 | `OneParticle`, `ParticleWaves`, `DiracPackets` | one-particle sectors of the boson and fermion models and the Klein–Gordon and Dirac equations for finite wave packets |
 | 8 | `FieldPolynomials`, `VacuumModes`, `ScalarField`, `VacuumNormalization` | charged massless scalar field, two-point function and equal-time normalization |
+| 8 | `MassiveModes`, `MassiveScalar` | massive scalar shell measure, vacuum orderings and nonzero spacelike two-point function |
+| 8 | `MassiveSpinors`, `ChargedExterior`, `SpinorPackets`, `SpinorOverlap`, `MassiveSpinorField` | Dirac polarizations and spin sums, charged fields on the exterior algebra and the spacelike vacuum exchange test |
+| 8 | `SpacelikeModes`, `FieldFrames` | covariance of the regulated scalar and spinor fields in transported momentum coordinates |
+| 8 | `ShellSeparation`, `AntiparticleMass`, `AntiparticleCharge` | locality forces equal masses and coupling magnitudes, and a common field phase forces opposite charges |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
 | 8 | `GreenImpulse`, `GreenResponse`, `PauliJordan`, `CausalCommutator`, `CauchyOperators` | Pauli–Jordan distribution from causal Green functions, the impulse normalization and equal-time commutators on polynomials |
 | 8 | `ThermalImages`, `ThermalDensity`, `ThermalSpectrum`, `ThermalBoundary`, `KMSBoundary` | accelerated scalar image sum, Bose spectral weights and both distributional KMS boundary values |
@@ -742,7 +824,9 @@ Each file follows one step of the page.
 | 7, 8, 9 | `ElectronShells` | spin projection, exclusion and an attainable shell capacity |
 | 10 | `Charges` | the electric charges |
 | 10 | `AnomalyTraces`, `HiggsTerms` | charge constraints from chiral traces, neutral Yukawa couplings and the scalar potential |
+| 10 | `GaugeMasses`, `YukawaSpectrum`, `MassRephasing`, `QuarkConvention`, `QuarkPhase`, `BrokenFamily` | vector and fermion masses, the photon null direction and a single physical phase for three-family quark mixing |
 | 10 | `WeakDoublet`, `ColourSinglets` | the electromagnetic generator on weak doublets and total charge on colour singlets |
+| 10 | `NeutralDecay`, `ChiralCharges`, `InvisibleMixing` | chiral charges, the invisible Z width per light neutrino and the inclusive sum with sterile mixing |
 | 11 | `Scales` | Planck units and black hole entropy |
 | 11 | `DerivativeExpansion` | error bound for higher derivative terms |
 | 11 | `MassiveResponse`, `PlanckResponse` | massive-mode expansion and the collider error bound under an operator norm assumption |
@@ -759,23 +843,28 @@ Each file follows one step of the page.
 | The edge | `Landauer` | erasure with a finite bath and the local heat law |
 | The edge | `Holography` | arcs, interval entropy and monogamy |
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
+| The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `NullSlabFlux`, `NullStress`, `IsolatedSlab`, `BekensteinMass` | rest-frame mass and the width bound from conserved stress, including end and side fluxes |
 | The edge | `NoetherPotential`, `CovariantDensity`, `GravityCharge`, `BifurcationCharge` | local diffeomorphism currents, Noether charge and its restriction to a stationary bifurcation surface |
 | The edge | `CurvatureDensity`, `WaldEntropy`, `PalatiniDensity`, `RindlerCharge` | Noether-charge entropy in physical units, Einstein gravity, scalar curvature squared and a Rindler example |
-| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity and entropy hypotheses on specified geodesics |
+| The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity on specified geodesics, including radiation on contracting cuts |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
+| The edge | `EntropyBalance`, `SheetCausality`, `SpacelikeProjection`, `TransverseBalance` | project the entropy bound onto a spacelike slice in an adapted null chart, including production and boundary flux |
+| The edge | `RecordCrossing`, `CrossingExamples` | derive the count bound for localized records and check a complete sheet and an escaping current |
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
+| The edge | `ModularSpectrum`, `WindowCount`, `CardyTails`, `CardyWindow`, `CardyCount`, `BTZCount` | two-temperature modular bounds, shrinking chiral windows and a quantitative BTZ entropy estimate |
 | The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `GaussianSplit`, `CutoffForm`, `YorkMomentum`, `RegulatedAction` | Gaussian decomposition, extrinsic curvature and the metric variation of the regulated action |
+| The edge | `BondiCutoff`, `BondiLimit`, `AdSCutoff`, `BrownYork` | renormalized Brown–York tensor, stress reconstruction and the two BTZ charges |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |
@@ -802,18 +891,36 @@ Each file follows one step of the page.
 | 9 | `WeakFieldPackets`, `MetricResponse` | long-wavelength coverage and regularity for the metric response derived by varying the independent connection |
 | 8 | `SpectralBoost`, `LocalSpin`, `SmearedSpin` | boost continuation and exchange from positive spectral data and spacelike locality |
 | 8 | `LorentzSpectrum`, `InteractingStatistics`, `SpacelikeSmearing`, `SpacelikeBoundary`, `SpectralFields`, `SpacetimeFields` | the spin-statistics rule for interacting fields with spacelike tests of finite width |
+| 8 | `LocalPairs`, `ObserverSpectrum` | derive the exchange rule from two-copy no-signalling and observer energy tests under the field hypotheses |
 | 8 | `SpinContinuation`, `ParticleExchange`, `ExchangeVertices` | the exchange sign and even fermion parity for tested vertices |
 | 10 | `WardTraces`, `ChiralRegulator`, `RegulatedWard` | chiral charge tests for regulated spectra |
 | 10 | `ChiralAlgebra`, `NeutralSpectrum`, `UniversalWard` | trace identities and four cancellation sums from polarization probes |
 | 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
 | 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
+| 10 | `PolarizationRates` | intensity comparisons for the four anomaly sums and the minimal family charges |
+| 5 | `TransitionMeter` | two-level transition probabilities from reconstructed laboratories |
+| 8 | `LabInterference` | two phase settings for a binary interference measurement |
+| 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |
+| 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
+| 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
+| 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
+| 8 | `SpectralUniqueness` | uniqueness of positive-energy Fourier coefficients on an open interval |
+| 8 | `LocalVacuum` | spacelike cyclicity and translations of the vacuum |
+| 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
+| 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
+| 11 | `GapResponse` | unique response and absolute convergence below the gap |
+| 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
+| 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
+| 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |
 | 11 | `ActionBasis`, `SpinorContractions`, `InternalContractions`, `ActionBoundary`, `LeadingAction`, `ActionCovariance` | classification of the leading local action for minimal fermion families and a single scalar doublet |
+| 11 | `ConnectionJets`, `ActionSeries` | gauge-invariant first derivatives and the remainder in a convergent local expansion |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
+| 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
