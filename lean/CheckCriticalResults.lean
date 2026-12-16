@@ -6,7 +6,10 @@ import FromAxioms.OrbitalFilling
 import FromAxioms.CoulombStability
 import FromAxioms.HartreeFock
 import FromAxioms.GrandCanonical
+import FromAxioms.ContinuumGas
 import FromAxioms.TimelikeFocusing
+import FromAxioms.NormalDeviation
+import FromAxioms.TrappedFront
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -30,4 +33,17 @@ import FromAxioms.TimelikeFocusing
 #print axioms FromAxioms.GrandCanonical.ground_mode
 #print axioms FromAxioms.GrandCanonical.boson
 #print axioms FromAxioms.GrandCanonical.fermion
+#print axioms FromAxioms.BoseIntegral.integral
+#print axioms FromAxioms.BoseIntegral.integrable_iff
+#print axioms FromAxioms.ContinuumGas.planck
+#print axioms FromAxioms.ContinuumGas.density
+#print axioms FromAxioms.ContinuumGas.angular
+#print axioms FromAxioms.ContinuumGas.critical
+#print axioms FromAxioms.ContinuumGas.dimension
+#print axioms FromAxioms.ContinuumGas.condensate
 #print axioms FromAxioms.TimelikeFocusing.focal_point
+#print axioms FromAxioms.NormalDeviation.trace_ricci
+#print axioms FromAxioms.NormalDeviation.deviation
+#print axioms FromAxioms.HorizonCuts.focus
+#print axioms FromAxioms.HorizonCuts.cuts
+#print axioms FromAxioms.HorizonCuts.incomplete

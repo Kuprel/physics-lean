@@ -18,23 +18,19 @@ electron-shells
     γ.
 
 thermal-boson-occupation
-  - In the thermodynamic limit the two-helicity photon gas has energy density per
-    angular frequency u(ω) = ℏω³/[π²c³(exp(ℏω/(k_B T))−1)]. Its total density is u
-    = π²(k_B T)⁴/(15ℏ³c³), pressure u/3 and emitted flux cu/4.
-  - For a homogeneous ideal gas of spinless nonrelativistic bosons at T > 0, the
-    three-dimensional critical density is n_c = ζ(3/2)[mk_B T/(2πℏ²)]^(3/2). The
-    condensate density is max(0,n−n_c). In one and two dimensions the critical
-    density is infinite.
+  - Justify the thermodynamic limit from finite-volume two-helicity photon modes
+    to the isotropic continuum measure used in the Planck and flux integrals.
+  - For spinless nonrelativistic bosons, derive the continuum excited-mode
+    density and saturation of that density when the ground mode is macroscopic.
+    Control the infrared limit in dimensions one through three.
 
 null-geodesic-focusing
-  - For a regular future event horizon with future-complete generators and null
-    convergence, area cannot decrease between cuts, including contributions from
-    generators entering between them.
-  - A trapped surface, null convergence and a noncompact Cauchy hypersurface imply
-    future null geodesic incompleteness.
-  - Derive the three-dimensional normal Jacobi equation and identify the
-    tidal trace with R(u,u) for a unit timelike geodesic congruence in four
-    dimensions, so the Raychaudhuri equation and focusing deadline apply.
+  - Relate regular future horizon cuts to twist-free, caustic-free Jacobi bundles
+    and their area measures, including the decomposition into surviving and
+    newly entering generators used in the area comparison.
+  - Complete the Penrose theorem by deriving the closed, nonempty future front,
+    its generation without earlier focal points and openness of its projection
+    to the noncompact Cauchy slice from the spacetime hypotheses.
   - For a free scalar on a null plane with affine tangent k, a locally stationary
     cut obeys lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ. Here S″ is the second affine
     derivative of vacuum-subtracted entropy for a deformation localized to
