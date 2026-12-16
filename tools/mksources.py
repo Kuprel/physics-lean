@@ -690,6 +690,8 @@ ORDER = [
     ('ElectronShells', '7, 8, 9 · ElectronShells', 'FromAxioms/ElectronShells.lean'),
     ('ModeCount', '8 · ModeCount', 'FromAxioms/ModeCount.lean'),
     ('QEDGauge', '9 · QEDGauge', 'FromAxioms/QEDGauge.lean'),
+    ('ChargeTransport', '9 · ChargeTransport', 'FromAxioms/ChargeTransport.lean'),
+    ('MonopoleCharge', '9 · MonopoleCharge', 'FromAxioms/MonopoleCharge.lean'),
     ('QEDScattering', '9 · QEDScattering', 'FromAxioms/QEDScattering.lean'),
     ('QEDCoulomb', '9 · QEDCoulomb', 'FromAxioms/QEDCoulomb.lean'),
     ('YukawaIntegral', '9 · YukawaIntegral', 'FromAxioms/YukawaIntegral.lean'),

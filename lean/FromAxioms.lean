@@ -261,6 +261,8 @@ import FromAxioms.LocalInertial
 import FromAxioms.CurvatureCoupling
 import FromAxioms.QED
 import FromAxioms.QEDGauge
+import FromAxioms.ChargeTransport
+import FromAxioms.MonopoleCharge
 import FromAxioms.QEDScattering
 import FromAxioms.QEDCoulomb
 import FromAxioms.YukawaIntegral
@@ -1133,6 +1135,7 @@ Each file follows one step of the page.
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
 | 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
+| 9 | `ChargeTransport`, `MonopoleCharge` | parallel transport, the connection transformation law and Dirac quantization from matching the regular monopole patches |
 | 9 | `DiracMoment` | Dirac magnetic moment in a uniform field with the full quadratic term |
 | 9, 10 | `QEDCoulomb` | Coulomb's law from photon exchange, the fine-structure constant |
 | 9, 10 | `YukawaIntegral`, `YukawaLayers`, `YukawaSource` | static massive Green function, distributional point source, exponential decay and Coulomb limit |
