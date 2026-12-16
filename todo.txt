@@ -700,9 +700,6 @@ equal-subsystem-entropies
     concentration and dilution rates both equal reduced entropy in bits.
 
 no-signalling
-  - A positive Choi matrix describes a finite circuit in a fixed causal order iff
-    it satisfies the recursive partial-trace normalization conditions. Every such
-    circuit admits a realization by channels with memory.
   - A unital map with local Kraus operators fixes spacelike observables.
     Conditioning on one outcome can change the distant state while leaving its
     outcome-averaged marginal unchanged.

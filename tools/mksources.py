@@ -206,6 +206,7 @@ ORDER = [
     ('BroadcastBasis', '5 · BroadcastBasis', 'FromAxioms/BroadcastBasis.lean'),
     ('Cloning', '5 · Cloning', 'FromAxioms/Cloning.lean'),
     ('Stinespring', '5 · Stinespring', 'FromAxioms/Stinespring.lean'),
+    ('CausalCircuit', '5 · CausalCircuit', 'FromAxioms/CausalCircuit.lean'),
     ('ComplementRecovery', '5 · ComplementRecovery', 'FromAxioms/ComplementRecovery.lean'),
     ('FlaggedErasure', '5 · FlaggedErasure', 'FromAxioms/FlaggedErasure.lean'),
     ('ErasureOverlap', '5 · ErasureOverlap', 'FromAxioms/ErasureOverlap.lean'),
