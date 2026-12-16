@@ -47,11 +47,6 @@ given-jacobson-heat-law
   energy variation with the boost-weighted stress flux under explicit
   finiteness conditions.
 
-boundary-stress-to-metric
-  Vary the regulated gravitational action including the extrinsic-curvature
-  term and local counterterm. Prove that the renormalized Brown–York stress
-  on a flat boundary agrees with AdSStress in physical units.
-
 given-btz-thermal-reference
   Derive the rotating BTZ temperature from regularity in the corotating
   frame and fix its entropy, including the additive constant.

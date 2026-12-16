@@ -201,6 +201,10 @@ import FromAxioms.GaussianSplit
 import FromAxioms.CutoffForm
 import FromAxioms.YorkMomentum
 import FromAxioms.RegulatedAction
+import FromAxioms.BondiCutoff
+import FromAxioms.BondiLimit
+import FromAxioms.AdSCutoff
+import FromAxioms.BrownYork
 import FromAxioms.AdSSymmetry
 import FromAxioms.AdSKilling
 import FromAxioms.Connections
@@ -781,6 +785,7 @@ Each file follows one step of the page.
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `GaussianSplit`, `CutoffForm`, `YorkMomentum`, `RegulatedAction` | Gaussian decomposition, extrinsic curvature and the metric variation of the regulated action |
+| The edge | `BondiCutoff`, `BondiLimit`, `AdSCutoff`, `BrownYork` | renormalized Brown–York tensor, stress reconstruction and the two BTZ charges |
 | The edge | `AdSSymmetry` | Lie derivatives and the boundary central term |
 | The edge | `AdSKilling` | Killing fields as a pair of sl(2) copies |
 | Across steps | `Connections` | proof links between the results above |

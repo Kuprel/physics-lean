@@ -8,10 +8,11 @@ An arbitrary symmetric, traceless and conserved stress tensor gives a unique
 gauge-fixed Einstein metric in the class studied in `AdSBoundary`. Its stress
 is read off from the subleading metric at the conformal boundary.
 
-Here the stress is defined as those subleading coefficients: T_tt = T_xx = P and
-T_tx = Q. That the Brown-York stress of the cutoff surface, with the counterterm of
-Balasubramanian and Kraus (hep-th/9902121), is a fixed constant multiple of this tensor
-in the limit is cited, not proved. `AdSSymmetry.btz_scale` fixes the factor from the BTZ energies.
+Here the geometric stress has entries T_tt = T_xx = P and T_tx = Q.
+With the counterterm of Balasubramanian and Kraus (hep-th/9902121),
+`BrownYork.limit` derives the physical stress per unit angle as L/(4πG)
+times this tensor. `BrownYork.btz` checks the integrated chiral energies
+against `AdSSymmetry.btz_scale`.
 -/
 
 namespace FromAxioms.AdSStress
