@@ -23,6 +23,7 @@ import FromAxioms.PenroseSplitting
 import FromAxioms.RegularHorizon
 import FromAxioms.NullEntropy
 import FromAxioms.IntervalReplica
+import FromAxioms.ContinuumCuts
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -139,3 +140,8 @@ import FromAxioms.IntervalReplica
 #print axioms FromAxioms.TwistWeights.Ward.cylinder
 #print axioms FromAxioms.TwistWeights.spectral
 #print axioms FromAxioms.TwistWeights.entropy_limit
+#print axioms FromAxioms.HomologyCuts.aggregate
+#print axioms FromAxioms.HomologyCuts.interfaces_of_limit
+#print axioms FromAxioms.HomologyCuts.Regulated.interfaces
+#print axioms FromAxioms.HomologyCuts.Regulated.strong_subadditivity
+#print axioms FromAxioms.HomologyCuts.Regulated.monogamy

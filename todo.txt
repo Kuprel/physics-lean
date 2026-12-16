@@ -20,9 +20,9 @@ null-geodesic-focusing
     lim_{A→0} S″/A ≤ 2π⟨T(k,k)⟩/ℏ from that expansion are checked.
 
 ads-interval-entropy
-  - Derive the common interface decomposition for general regulated static
-    holographic surfaces from the geometric homology and area rules. The cut
-    inequalities and their finite weighted cell model are checked.
+  - Identify regulated geometric area with the two-point perimeter limit for
+    admissible bulk regions. Common interface areas, strong subadditivity and
+    monogamy for arbitrary regions with this regulator are checked.
   - Construct the integer replica data of a regulated two-dimensional CFT
     from its field theory, including the Ward identities, endpoint covariance
     and cutoff normalization. The twist weights, two-point law and continuation
