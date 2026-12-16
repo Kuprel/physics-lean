@@ -1062,6 +1062,7 @@ import FromAxioms.HeatWords
 import FromAxioms.FiniteTube
 import FromAxioms.FiniteEdge
 import FromAxioms.FiniteIdentity
+import FromAxioms.ParameterTube
 import FromAxioms.FiniteCutoff
 import FromAxioms.TwoTimeLimit
 import FromAxioms.WeakEdge
@@ -1306,6 +1307,7 @@ Each file follows one step of the page.
 | 4 | `FiniteTube` | Joint holomorphic limit for any finite number of independent times with a polynomial bound on the full cutoff error |
 | 4 | `FiniteEdge` | Tempered diagonal boundary and depth-independent testing estimates for finitely many time variables |
 | 4 | `FiniteIdentity` | Unique real-time distribution determined by the Euclidean moments and preservation of all finite linear relations |
+| 4 | `ParameterTube` | Continuous real-linear dependence on field parameters survives finite-dimensional analytic continuation and the real-time boundary |
 | 4 | `FiniteCutoff` | Geometric real-time error for joint tests and simultaneous removal of clipping and all independent imaginary depths |
 | 4 | `TwoTimeLimit` | Convergence on the product of two complex time half-planes from uniform polynomial growth and rapid convergence on the Euclidean quadrant |
 | 4 | `WeakEdge` | Distributional boundary limits from a transport equation and a polynomial bound uniform in test functions |
