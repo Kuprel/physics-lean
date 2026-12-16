@@ -515,6 +515,7 @@ ORDER = [
     ('GaussianInteriors', '9 · GaussianInteriors', 'FromAxioms/GaussianInteriors.lean'),
     ('TorusReflection', '9 · TorusReflection', 'FromAxioms/TorusReflection.lean'),
     ('QuarticReflection', '9 · QuarticReflection', 'FromAxioms/QuarticReflection.lean'),
+    ('QuarticTori', '9 · QuarticTori', 'FromAxioms/QuarticTori.lean'),
     ('MassShellKernel', '9 · MassShellKernel', 'FromAxioms/MassShellKernel.lean'),
     ('ShellSmearing', '9 · ShellSmearing', 'FromAxioms/ShellSmearing.lean'),
     ('ScalarPackets', '9 · ScalarPackets', 'FromAxioms/ScalarPackets.lean'),
