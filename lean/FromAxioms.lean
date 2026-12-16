@@ -192,6 +192,12 @@ import FromAxioms.WaldEntropy
 import FromAxioms.PalatiniDensity
 import FromAxioms.RindlerCharge
 import FromAxioms.AreaCapacity
+import FromAxioms.EntropyBalance
+import FromAxioms.SheetCausality
+import FromAxioms.SpacelikeProjection
+import FromAxioms.TransverseBalance
+import FromAxioms.RecordCrossing
+import FromAxioms.CrossingExamples
 import FromAxioms.RegisterRegion
 import FromAxioms.AntiDeSitter
 import FromAxioms.AdSScalar
@@ -789,6 +795,8 @@ Each file follows one step of the page.
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `AreaCapacity` | level counts from light sheets or heat transfer, saturation |
+| The edge | `EntropyBalance`, `SheetCausality`, `SpacelikeProjection`, `TransverseBalance` | project the entropy bound onto a spacelike slice in an adapted null chart, including production and boundary flux |
+| The edge | `RecordCrossing`, `CrossingExamples` | derive the count bound for localized records and check a complete sheet and an escaping current |
 | The edge | `RegisterRegion` | operational codes in a reconstructed register, exact capacity, uniform entropy and the conditional area bound |
 | The edge | `AntiDeSitter`, `AdSScalar` | curvature in any dimension, scalar modes |
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |

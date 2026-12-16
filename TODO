@@ -1,12 +1,6 @@
 CRITICAL PATH
 =============
 
-given-light-sheet-record-crossing
-  Prove the spacelike projection of the covariant entropy bound for a
-  complete light sheet when the region lies in its causal past and the
-  entropy current has no outward leakage. Account for any remaining boundary
-  flux.
-
 given-free-field-modes
   Extend the explicit charged massless scalar construction to covariant
   massive scalar and spinor fields. Derive particle and antiparticle masses,
