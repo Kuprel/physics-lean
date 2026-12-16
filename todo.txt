@@ -15,9 +15,10 @@ null-geodesic-focusing
     derivative of vacuum-subtracted entropy.
 
 ads-interval-entropy
-  - Construct the integer replica data of a regulated two-dimensional CFT
-    from its field theory, including the Ward identities, endpoint covariance
-    and cutoff normalization.
+  - Derive the universal interval replica law from a two-dimensional CFT
+    using the Ward identities and endpoint covariance. Track the cutoff
+    normalization and prove that the remaining error in the entropy vanishes
+    in the scaling limit.
   - For a finite-range spin chain with uniformly bounded interactions and
     local dimension, a unique ground state and a uniform gap, construct
     ground-state filters with uniform rank growth D and contraction δ < 1/√D

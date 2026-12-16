@@ -30,6 +30,7 @@ import FromAxioms.AchronalRay
 import FromAxioms.PenroseFlow
 import FromAxioms.GeometricCuts
 import FromAxioms.HorizonArea
+import FromAxioms.NormalizedReplica
 
 /-!
 # Critical Path proof audit
@@ -67,7 +68,12 @@ be inspected independently of the other theorem groups.
   The sampling formula for area follows from those density conditions.
 * The interval result uses integer replica input, the Ward identity and
   endpoint covariance. It includes the continuation, the thermal and
-  vacuum limits and the regulated geodesic comparison.
+  vacuum limits and the regulated geodesic comparison. IntegerData
+  concerns the normalized universal factor. ReplicaCutoff.no_trace
+  rules out its exact realization by trace powers at fixed cutoff for
+  positive central charge and span greater than the cutoff. The slope
+  of a log normalization shifts entropy and cancels in differences
+  when it is common to both intervals.
 * IslandTransition proves the turnover of entropy in the two-saddle
   evaporating model defined there.
 * SpinSpectral.clustering proves exponential decay for a gapped finite
@@ -237,3 +243,10 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.HorizonCuts.reference_area
 #print axioms FromAxioms.HorizonCuts.area_theorem
 #print axioms FromAxioms.HorizonCuts.nondecrease
+#print axioms FromAxioms.ReplicaCutoff.gap
+#print axioms FromAxioms.ReplicaCutoff.spacing
+#print axioms FromAxioms.ReplicaCutoff.obstruction
+#print axioms FromAxioms.ReplicaCutoff.no_trace
+#print axioms FromAxioms.ReplicaCutoff.normalized
+#print axioms FromAxioms.ReplicaCutoff.differences
+#print axioms FromAxioms.ReplicaCutoff.scaling
