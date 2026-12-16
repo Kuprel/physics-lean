@@ -743,6 +743,11 @@ import FromAxioms.ChiralAlgebra
 import FromAxioms.RegulatedWard
 import FromAxioms.GaugeCurvature
 import FromAxioms.WilsonPlaquette
+import FromAxioms.WilsonExpansion
+import FromAxioms.WilsonCharacter
+import FromAxioms.WilsonTiles
+import FromAxioms.WilsonRectangle
+import FromAxioms.WilsonLinks
 import FromAxioms.MetricGaugeTerm
 import FromAxioms.GravityDensity
 import FromAxioms.SmearedSpin
@@ -1198,6 +1203,7 @@ Each file follows one step of the page.
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |
 | 11 | `GaugeCurvature`, `MetricGaugeTerm` | gauge covariance, quartic terms and metric contractions |
 | 11 | `WilsonPlaquette` | uniform continuum limit of the Euclidean Wilson action |
+| 11 | `WilsonExpansion`, `WilsonCharacter`, `WilsonTiles`, `WilsonRectangle`, `WilsonLinks` | Haar integrals and the strong-coupling area law for finite rectangular Wilson loops with a remainder bound |
 | 11 | `CoupledAction`, `GravityDensity`, `DiracVariation` | coupled metric and field equations and local gauge symmetry |
 | 11 | `VertexRules`, `LeadingOperators` | field counts and interaction terms at the stated derivative order |
 | 11 | `CurvedDoublet`, `EinsteinFrame` | the mixed Higgs and curvature term under an exact change of metric |

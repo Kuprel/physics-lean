@@ -761,13 +761,11 @@ horizon-temperature
      exponents and classify the particle and event horizons.
 
 charge-lie-algebra
-  1. Prove the leading strong-coupling area law for a rectangular Wilson
-     loop at fixed lattice spacing with a controlled remainder.
-  2. For a compact gauge group derive the curvature, its Bianchi identity
+  1. For a compact gauge group derive the curvature, its Bianchi identity
      and the Yang–Mills equation from the invariant kinetic action. Prove
      covariant conservation of the source and of the combined matter and
      field stress.
-  3. Derive the cubic and quartic Yang–Mills vertices from the curvature
+  2. Derive the cubic and quartic Yang–Mills vertices from the curvature
      action. Fix a covariant gauge and derive the ghost operator, nilpotent
      BRST transformation and the tree Slavnov–Taylor identity.
 
