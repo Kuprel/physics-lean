@@ -59,12 +59,6 @@ given-free-field-modes
   covariance and locality of its field strength, the Maxwell equations and
   gauge independence of its coupling to a conserved test current.
 
-collider-gravity-bound
-  Complete the on-shell classification of four-derivative terms in pure
-  four-dimensional gravity at zero cosmological constant. ActionScale
-  proves loop power counting and removes Ricci-squared and scalar-curvature
-  squared terms by a field redefinition. Account for the Euler density.
-
 OTHER SOLVED
 ============
 

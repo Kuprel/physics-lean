@@ -550,6 +550,12 @@ import FromAxioms.CharacteristicForm
 import FromAxioms.EulerPair
 import FromAxioms.EulerContractions
 import FromAxioms.EulerDensity
+import FromAxioms.CurvatureOrders
+import FromAxioms.RiemannSquare
+import FromAxioms.RicciTraces
+import FromAxioms.OddContractions
+import FromAxioms.GravityBulk
+import FromAxioms.MetricDeterminant
 import FromAxioms.WardTraces
 import FromAxioms.ChiralRegulator
 import FromAxioms.SpectralBoost
@@ -921,6 +927,7 @@ Each file follows one step of the page.
 | 11 | `ConnectionJets`, `ActionSeries` | gauge-invariant first derivatives and the remainder in a convergent local expansion |
 | 11 | `ActionScale`, `HeavySector` | power counting, elimination of heavy fields and bounds on the response |
 | 11 | `CharacteristicForm`, `EulerPair`, `EulerContractions`, `EulerDensity` | Euler and Pontryagin boundary variations and the four-dimensional Euler polynomial in curvature components |
+| 11 | `CurvatureOrders`, `RiemannSquare`, `RicciTraces`, `OddContractions`, `GravityBulk`, `MetricDeterminant` | all metric pairings and alternating contractions of two curvatures, vacuum field redefinition and the resulting surface flux |
 | Across steps | `PremiseLinks` | the axioms and assumed boxes of Part two onward, as hypotheses |
 
 Every theorem here is an if-then statement. The assumptions are written in the theorem.
