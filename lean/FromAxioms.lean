@@ -455,6 +455,17 @@ import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.NullSlab
 import FromAxioms.SheetReadout
+import FromAxioms.FermionTails
+import FromAxioms.SheetMode
+import FromAxioms.FermionOverlap
+import FromAxioms.FermionEnergy
+import FromAxioms.FermionSea
+import FromAxioms.LocalOccupation
+import FromAxioms.SheetKernel
+import FromAxioms.FermionStress
+import FromAxioms.FermionReadout
+import FromAxioms.SheetSignal
+import FromAxioms.SignalBudget
 import FromAxioms.RadiationFluid
 import FromAxioms.BoltzmannCollision
 import FromAxioms.BoltzmannCurrent
@@ -1304,6 +1315,9 @@ Each file follows one step of the page.
 | The edge | `LightSheets`, `Bekenstein` | the generalized area bound and the width bound |
 | The edge | `NullSlab` | vacuum subtraction, conformal boost charge and the quantum entropy bound on a weakly gravitating null slab |
 | The edge | `SheetReadout` | finite decoding error and exact record counts from area, with a channel and measurement on each regulator |
+| The edge | `FermionTails`, `SheetMode`, `FermionOverlap`, `FermionEnergy` | finite-energy chiral particle and hole packets with a common local detector |
+| The edge | `FermionSea`, `LocalOccupation`, `SheetKernel`, `FermionStress` | occupied projections, local detection and vacuum-subtracted null stress by point splitting |
+| The edge | `FermionReadout`, `SheetSignal`, `SignalBudget` | noisy readout beyond the area bound for extended packets, the entropy correction and a bound for unital encoders |
 | The edge | `RadiationFluid`, `ContractingCut`, `RadiationSheet`, `RadiationExample` | derive the local entropy bounds for slowly varying radiation and verify a positive incoming flux on a contracting cut |
 | The edge | `BoltzmannCollision`, `BoltzmannCurrent`, `GasFrames` | reversible binary collisions, the entropy-current divergence and the relativistic H theorem under causal changes of frame |
 | The edge | `GasFlux`, `GasLightSheet`, `GasFreeFlight` | the energy floor and mass shell fix the flux sign, occupation bounds yield the area bound, and free streaming shows why a separate gradient estimate is needed |

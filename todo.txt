@@ -847,11 +847,11 @@ UNSOLVED
 ========
 
 imperfect-decoding-entropy
-  For W ≥ 2 equiprobable messages sent through a nonexpanding light sheet using
-  free fields with weak gravitational backreaction, let ΔA be the area loss for
-  the average state and ε the decoding error. With h the binary entropy in nats,
-  log W − h(ε) − ε log(W−1) ≤ I(message, output) ≤ ΔA/(4Gℏ). Here I is classical
-  mutual information between the message and measurement outcome.
+  Does I(message, output) ≤ ΔA/(4Gℏ) hold if both encoding and detection are
+  confined to a nonexpanding light sheet? Start from the free-field vacuum and
+  allow deterministic local channels that need not preserve the identity.
+  Use equiprobable messages, keep all outcomes and compute the area loss ΔA
+  from the average state at first order in gravitational backreaction.
 
 scalar-dark-matter
   For a real scalar S with symmetry S ↦ −S and Higgs coupling λS²|H|², there
