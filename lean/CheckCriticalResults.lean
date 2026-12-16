@@ -16,6 +16,7 @@ import FromAxioms.BTZInterval
 import FromAxioms.IslandTransition
 import FromAxioms.ConfinedFilling
 import FromAxioms.ContinuumSlater
+import FromAxioms.SchrodingerTrap
 
 /-! Inspect the axioms used by the Critical Path results. -/
 #print axioms FromAxioms.WernerPair.separable_ppt
@@ -88,3 +89,9 @@ import FromAxioms.ContinuumSlater
 #print axioms FromAxioms.OrbitalVariation.equations
 #print axioms FromAxioms.CoulombKernel.Orbitals.energy_eq
 #print axioms FromAxioms.CoulombKernel.Orbitals.stationary_equations
+#print axioms FromAxioms.LocalAverages.compare
+#print axioms FromAxioms.LocalAverages.translation
+#print axioms FromAxioms.LocalAverages.translate_average
+#print axioms FromAxioms.LocalAverages.compact
+#print axioms FromAxioms.LocalAverages.SchrodingerForm.equation
+#print axioms FromAxioms.LocalAverages.SchrodingerForm.spin_spectrum

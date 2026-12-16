@@ -6,11 +6,6 @@ charged-scalar-field
     cutoff-free scalar field satisfying the field axioms with nonzero connected
     four-point function.
 
-electron-shells
-  - Show that the continuum Schrödinger operator for a confining potential
-    has the compact self-adjoint resolvent used to derive the spin-orbital
-    and Slater bases, filling bound and shell multiplicity.
-
 thermal-boson-occupation
   - Justify the thermodynamic limit from finite-volume two-helicity photon modes
     to the isotropic continuum measure used in the Planck and flux integrals.
