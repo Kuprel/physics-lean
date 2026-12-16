@@ -1,3 +1,4 @@
+import FromAxioms.SourceLaboratory
 import FromAxioms.ObserverAction
 import FromAxioms.AxiomExperiments
 import FromAxioms.MixedVacuum
@@ -17,9 +18,14 @@ import FromAxioms.ActionSeries
 Run in the Lean directory.
 
 ```sh
-lake build FromAxioms.RoughSpectrum FromAxioms.ObserverAction FromAxioms.MixedVacuum FromAxioms.ExperimentLimits
+lake build FromAxioms.SourceLaboratory FromAxioms.RoughSpectrum FromAxioms.ObserverAction FromAxioms.MixedVacuum FromAxioms.ExperimentLimits
 lake env lean CheckCitedNodes.lean
 ```
+
+SourceLaboratory.from_sources derives the needed compact control group
+and level faces, reconstructs the laboratories and uses the same bit
+in all three predictions. Its statement retains the readout, closure,
+calibration, sector, pair, register, history and field hypotheses.
 
 The common detector starts at the revised reconstruction rules,
 including its subspace and laboratory composition hypotheses. Both tests
@@ -157,6 +163,23 @@ open Lean Elab Command
 
 run_cmd do
   let rows : Array (String × Name × Array Name) := #[
+    ("gauge-anomaly-cancellation", ``SourceLaboratory.from_sources,
+      #[``ControlImage.compact, ``ControlImage.paths, ``ControlImage.pair,
+        ``Reconstruction.preparations, ``Reconstruction.exact_of_limits,
+        ``SingleLevel.certain, ``SingleLevel.normalized, ``WeightedFaces.adjacent,
+        ``WeightedFaces.transfer, ``TestExtension.reconstruct, ``SharedSources.predictions,
+        ``SharedSources.calibrated, ``BitProtocols.contrast, ``BitProtocols.equal_rates,
+        ``BitProtocols.gauge_anomaly_cancellation, ``FluxPump.family_iff]),
+    ("general-spin-statistics", ``SourceLaboratory.from_sources,
+      #[``SourceStatistics.from_order, ``OrderSpeed.finite_speed, ``OrderSpeed.reversed,
+        ``CausalPulses.undisturbed, ``HistoryOrbits.directions, ``HistoryOrbits.time_integral,
+        ``BoostedEnergy.positive, ``BoostedEnergy.dark_windows, ``HistoryEnergy.general_spin_statistics]),
+    ("leading-gravity-matter-action", ``SourceLaboratory.from_sources,
+      #[``SourceAction.leading_gravity_matter_action, ``BoostedEnergy.ground,
+        ``SourceAction.total_energy, ``BitProtocols.equal_couplings, ``NeutralTail.observed_pair,
+        ``NeutralTail.no_growth, ``RadialDecay.isolate, ``RadialModes.solution,
+        ``SourceAction.symbol_invariant, ``SourceAction.expansion, ``ObserverAction.transfer,
+        ``MassiveExpansion.effective_of_flux]),
     ("gauge-anomaly-cancellation", ``ChiralMeasure.gauge_anomaly_cancellation,
       #[``ChiralMeasure.volume, ``ChiralMeasure.degeneracy, ``ChiralMeasure.invariant_iff,
         ``AnomalyTraces.cancel_iff]),
@@ -424,7 +447,12 @@ run_cmd do
     `FromAxioms.ScalarLaboratory, `FromAxioms.ScalarControls, `FromAxioms.KineticFrame,
     `FromAxioms.FieldRealization, `FromAxioms.MixedVacuum, `FromAxioms.ExperimentLimits,
     `FromAxioms.SpinTwoDetector, `FromAxioms.EnergyCoupling, `FromAxioms.AxiomExperiments,
-    `FromAxioms.ObserverAction]
+    `FromAxioms.ObserverAction, `FromAxioms.ControlImage, `FromAxioms.SingleLevel,
+    `FromAxioms.WeightedFaces, `FromAxioms.BitProtocols, `FromAxioms.BoostedEnergy,
+    `FromAxioms.CausalPulses, `FromAxioms.OrderSpeed, `FromAxioms.HistoryOrbits,
+    `FromAxioms.SourceStatistics, `FromAxioms.RadialModes, `FromAxioms.RadialDecay,
+    `FromAxioms.NeutralTail, `FromAxioms.SourceAction, `FromAxioms.SharedSources,
+    `FromAxioms.SourceLaboratory]
   let mut count := 0
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "Module not loaded {mod}"
