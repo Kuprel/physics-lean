@@ -309,6 +309,8 @@ ORDER = [
     ('FirstOrderAction', '9 · FirstOrderAction', 'FromAxioms/FirstOrderAction.lean'),
     ('PalatiniVariation', '9 · PalatiniVariation', 'FromAxioms/PalatiniVariation.lean'),
     ('DirichletAction', '9 · DirichletAction', 'FromAxioms/DirichletAction.lean'),
+    ('EinsteinConstraints', '9 · EinsteinConstraints', 'FromAxioms/EinsteinConstraints.lean'),
+    ('WaveReduction', '9 · WaveReduction', 'FromAxioms/WaveReduction.lean'),
     ('SpinTwoSource', '9 · SpinTwoSource', 'FromAxioms/SpinTwoSource.lean'),
     ('DensityVariation', '9 · DensityVariation', 'FromAxioms/DensityVariation.lean'),
     ('SpinTwoVariation', '9 · SpinTwoVariation', 'FromAxioms/SpinTwoVariation.lean'),

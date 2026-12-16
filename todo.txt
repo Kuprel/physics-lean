@@ -5,11 +5,7 @@ einstein-equation-from-action
   PalatiniVariation.equation already proves that local stationarity
   after subtracting the boundary term is equivalent to Einstein’s equation
   under the hypotheses in lean/FromAxioms/PalatiniVariation.lean.
-  1. Einstein constraints and their propagation (cosmological horizons)
-     Derive the Gauss–Codazzi equations and the Hamiltonian and momentum
-     constraints for a spacelike slice. Prove constraint propagation for
-     the reduced Einstein system in wave coordinates.
-  2. ADM energy and momentum (black hole evaporation)
+  1. ADM energy and momentum (black hole evaporation)
      Define both quantities with explicit asymptotic falloff. Prove
      invariance under admissible changes of asymptotic chart and recover
      the mass of the Schwarzschild end.
