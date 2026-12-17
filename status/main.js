@@ -148,6 +148,7 @@
       lastW = innerWidth; clearTimeout(timer); timer = setTimeout(draw, 150);
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
     addEventListener('scroll', current, { passive: true });
     current();
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }

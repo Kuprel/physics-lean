@@ -27,6 +27,21 @@
   border-radius:5px; color:light-dark(#d01212,#ff5a5a); background:light-dark(#fde8e8,#3a1414);
 }
 .site-header .views span {display:contents}
+.site-header .theme-switch {
+  display:inline-flex; margin-left:auto; padding:3px; gap:2px; border:1px solid var(--rule);
+  border-radius:10px; background:var(--bg); color:var(--muted);
+}
+.theme-switch label {position:relative; cursor:pointer}
+.theme-switch input {position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0}
+.theme-switch span {display:grid; place-items:center; width:32px; height:28px; border-radius:6px}
+.theme-switch svg {width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.theme-switch label:hover span {color:var(--ink)}
+.theme-switch input:checked + span {background:var(--surface); color:var(--ink); box-shadow:0 0 0 1px var(--rule),0 1px 3px #0002}
+.theme-switch input:focus-visible + span {outline:2px solid light-dark(#1f6fd0,#87bfff); outline-offset:1px}
+@media (max-width:1000px) {
+  .site-header .theme-switch {order:-1}
+  .site-header > :first-child {order:-2}
+}
 .site-header #view-proofs b {color:light-dark(#1757ac,#84b9f3); background:light-dark(#e3eefb,#152a47)}
 @media (max-width:940px) {
   .site-header {gap:0 1.2rem; font-size:.82rem}
