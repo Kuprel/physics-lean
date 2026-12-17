@@ -1289,6 +1289,7 @@ import FromAxioms.LabInterference
 import FromAxioms.PulseStatistics
 import FromAxioms.FieldLocality
 import FromAxioms.PulseCausality
+import FromAxioms.TaggedReadings
 import FromAxioms.RayEmission
 import FromAxioms.FrameDetector
 
@@ -1893,6 +1894,7 @@ Each file follows one step of the page.
 | 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |
 | 8 | `FieldLocality` | binary field tests, spacelike commutation and preservation of remote marginals from A20 and A21 |
 | 8 | `PulseCausality` | applying field locality to paired pulses and calibrated free-field contractions |
+| 8 | `TaggedReadings` | Separate pulse calibrations on two tag sectors give the local operators and the free exchange law. |
 | 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
 | 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
 | 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |

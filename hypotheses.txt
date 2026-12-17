@@ -118,6 +118,11 @@ their propagation in the signal coordinates of A19, A20 and A21.
 This fixes neither the spacetime dimension nor a choice of geometry
 for an arbitrary physical system.
 
+TaggedReadings.realizes uses A19.taggedPulses to build both tagged
+operators and an adjoint. TaggedReadings.exchange then applies field
+locality from A20 and A21. The mode expansion, its frame law and the
+nonzero spacelike test still specify the class of free fields.
+
 WordReadings.word_support derives ConnectedSpectrum.WordSupport directly
 from the distributional spectrum condition on translated diagonal words.
 WordReadings.iff_words proves the converse for reconstructed moments.
@@ -4857,6 +4862,11 @@ S33m  FromAxioms.SourceNode.A19.polarization A B l
       TorusReadings.trials_iff, TorusReadings.polarization_intensities,
       TorusReadings.cancellation, TorusReadings.measured_charges,
       ChargeReadings.electron_charge, ChargeReadings.electron_exchange
+
+S33n  FromAxioms.SourceNode.A19.taggedPulses R K Ω D κ lam ε ζ
+      The two orderings read the separate mode contributions. Local pulse
+      sequences calibrate the matrix elements on each tag sector.
+      TaggedReadings.realizes, TaggedReadings.exchange
 
 A20. Forward causality
 ----------------------

@@ -190,6 +190,7 @@ FromAxioms.SourceNode.A19.familyTest
 FromAxioms.SourceNode.A19.polarization
 FromAxioms.SourceNode.A19.scattering
 FromAxioms.SourceNode.A19.scatteringFrames
+FromAxioms.SourceNode.A19.taggedPulses
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -354,6 +355,19 @@ drive. Frame comparisons use the same tests under the null rotations
 fixing the positive z wave, transforming the particle momenta with the
 frame. At least one hard probability in the reference frame differs
 from one half. Internal resonances can fail the probe tests.
+
+In a free-mode experiment, prepare two orthogonal tagged copies of the
+state space. For each spacelike separation use two distinct sites that
+are simultaneous in one frame. The two orders of the bare insertions
+read the particle and antiparticle terms of the mode expansion separately,
+including the spin parity in the second term. The second insertion has
+an adjoint on the common domain.
+
+At each site a sequence of linear combinations of local reversible pulses
+reproduces the matrix elements of that insertion on each input tag to
+arbitrary accuracy as the sequence advances. The first site flips the tag.
+The second site preserves the tag and uses relative factor −ζ on the
+second copy for the tested exchange convention ζ.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

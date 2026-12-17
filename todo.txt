@@ -16,10 +16,6 @@ ASSUMPTIONS
 ===========
 
 given-free-field-modes
-  - Realize each spacelike free-field vacuum contraction with local insertions
-    on two tagged copies. One changes the tag and the other acts with relative
-    factor −ζ between copies, for the mode exchange sign ζ
-    (PulseCausality.Realizes).
   - The two photon helicities define a local covariant Maxwell field strength
     on a common domain for arbitrary spacetime smearings.
   - A Hermitian scalar field with positivity, Poincaré covariance and forward

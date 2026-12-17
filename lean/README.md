@@ -123,6 +123,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Tagged insertions](FromAxioms/TaggedReadings.lean) combine two
+  single-site pulse tests on orthogonal tag sectors. A19 supplies
+  calibration. A20 and A21 give the spacelike exchange law.
 * [Diagonal vacuum words](FromAxioms/WordReadings.lean) use Fourier
   inversion and smooth momentum tests to prove the spectral support
   condition. Repeated window trials give it on the reconstructed space.

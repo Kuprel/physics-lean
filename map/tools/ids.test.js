@@ -467,7 +467,9 @@ test('spacelike field commutation uses the field clause and the speed bound', ()
     ['general-spin-statistics', 'general_spin_statistics']]) {
     const link = links[id + '>' + child];
     assert.equal(link.kind, 'proof');
-    assert.equal(link.path[0], 'PulseCausality:' + source);
+    const start = child === 'free-spin-statistics' ? 'TaggedReadings:exchange' : 'PulseCausality:' + source;
+    assert.equal(link.path[0], start);
+    assert.ok(link.path.includes('PulseCausality:' + source));
     assert.equal(link.path.at(-1), byId[id].mainProof);
     assert.equal(graph.info[child].strict, false);
   }
@@ -729,4 +731,21 @@ test('smooth diagonal tests give word support and leave the full field problem o
   assert.ok(status.assumptionIds.includes('given-free-field-modes'));
   assert.ok(!read('todo.txt').includes('The distributional spectrum condition on scalar Wightman functions'));
   assert.ok(read('todo.txt').includes('positive Källén–Lehmann measure'));
+});
+
+test('free exchange builds the tagged realization from separate pulse readings', () => {
+  const id = 'free-spin-statistics';
+  const clause = 'TaggedReadings:FromAxioms.SourceNode.A19.taggedPulses';
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  assert.equal(links['a19-local-relativity>' + id].path.at(-1), clause);
+  const path = links['spacelike-commutation>' + id].path;
+  assert.equal(path[0], 'TaggedReadings:exchange');
+  assert.equal(path.at(-1), 'FieldLocality:spacelike_commutation');
+  const proof = ctx.window.MAP_DECLS[path[0]];
+  assert.ok(proof.hyps.includes(clause));
+  assert.ok(!proof.hyps.includes('PulseCausality:Realizes'));
+  assert.ok(!proof.hyps.includes('PremiseLinks:Microcausal'));
+  assert.ok(proof.hyps.includes('PremiseLinks:GivenField'));
+  assert.equal(links['given-free-field-modes>' + id].path[0], path[0]);
+  assert.ok(!read('todo.txt').includes('Realize each spacelike free-field vacuum contraction'));
 });
