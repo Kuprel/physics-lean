@@ -1,21 +1,11 @@
 SOLVED PURE
 ===========
 
-continuous-spin-labels
-  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
-  equal to the squared little-group orbit radius. Rotation weights give an
-  unbounded helicity tower.
-
-particle-representation-equivalence
-  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
-  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
-  helicity-h representation W = hP.
-
-static-source-interaction
-  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
-  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
-  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
-  vacuum overlap exp(−‖α‖²/2).
+single-measurement-outcome
+  For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
+  operators Kⱼ, each slot remains invariant under every iterate iff (I−Pᵢ)KⱼPᵢ = 0
+  for all i,j. With two positive Born weights the unconditioned record is
+  supported in no single slot.
 
 entropy-to-record-count
   For an independent identically distributed finite-alphabet source, typical-set
@@ -29,37 +19,22 @@ capture-record-bound
   heat bound is sharp iff the final state is a product with unchanged bath
   marginal.
 
-conditional-entropy
-  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
-  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
-  entanglement attain zero on both sides.
+superposed-causal-orders
+  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
+  distinguish coherent |+⟩ control from the equal incoherent mixture. After
+  dephasing, each branch’s earlier statistics are independent of the later
+  instrument. Instruments on spacelike tensor factors preserve the other lab’s
+  marginal.
 
-strong-subadditivity
-  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
-  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
-  B alone reconstructs ABC from AB.
+horizon-bound-equality
+  A two-level memory admits erasure by a sequence of thermal qubits with a
+  finite-step excess heat bound tending to zero in the quasistatic limit taken
+  before the zero-error limit.
 
-schrodinger-wave-equation
-  - For smooth compactly supported V on ℝ³ the wave operators for −ℏ²Δ/(2m) + λV
-    exist. For fixed |k′| = |k| > 0 the scattering amplitude is
-    −λm∫exp(i(k−k′)·x)V(x)dx/(2πℏ²) + O(λ²) uniformly in angle as λ → 0.
-  - Hermite functions form a complete oscillator eigenbasis on L²(ℝ) with energies
-    ℏω(n+1/2). A Gaussian stays Gaussian with centre following the classical orbit
-    and position variance Var[x cos(ωt) + p sin(ωt)/(mω)] evaluated in the initial
-    state.
-
-uncertainty-relation
-  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
-    Weyl representation is unitarily equivalent to the Schrödinger representation.
-  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
-    functions. Their closures have maximal multiplication and weak-derivative
-    domains and generate phase shifts and translations.
-
-single-measurement-outcome
-  For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
-  operators Kⱼ, each slot remains invariant under every iterate iff (I−Pᵢ)KⱼPᵢ = 0
-  for all i,j. With two positive Born weights the unconditioned record is
-  supported in no single slot.
+fixed-bit-density-obstruction
+  For n uniform independent bits encoded in m qubits with per-bit error at most ε
+  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
+  (1+1/√2)/2.
 
 measurement-disturbance
   - Repeatable sharp instruments preserve their outcome subspaces. Nondisturbance
@@ -72,43 +47,68 @@ measurement-disturbance
     e^(−γt), the off-diagonal magnitude is multiplied by e^(−γt) and record trace
     distance is √(1−e^(−2γt)).
 
-superposed-causal-orders
-  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
-  distinguish coherent |+⟩ control from the equal incoherent mixture. After
-  dephasing, each branch’s earlier statistics are independent of the later
-  instrument. Instruments on spacelike tensor factors preserve the other lab’s
-  marginal.
+conditional-entropy
+  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
+  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
+  entanglement attain zero on both sides.
+
+strong-subadditivity
+  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
+  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
+  B alone reconstructs ABC from AB.
 
 tsirelson-bound
   Maximal CHSH violation fixes the singlet and effective measurements up to local
   isometries and auxiliary systems. The extraction error admits a bound tending to
   zero with the CHSH deficit.
 
-horizon-bound-equality
-  A two-level memory admits erasure by a sequence of thermal qubits with a
-  finite-step excess heat bound tending to zero in the quasistatic limit taken
-  before the zero-error limit.
+universal-two-qubit-interactions
+  Every finite qubit unitary has an exact decomposition into one-qubit gates and
+  controlled flips and a bounded-error approximation over a specified finite
+  universal gate set.
 
 ads-killing-fields
   For the global AdS₃ hyperboloid identified with SL(2,ℝ), the two sl₂ actions
   integrate to (g,h)·x = gxh⁻¹ with kernel {(I,I),(−I,−I)}. On the universal cover
   the kernel is the diagonal copy of the covering group’s centre.
 
-fixed-bit-density-obstruction
-  For n uniform independent bits encoded in m qubits with per-bit error at most ε
-  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
-  (1+1/√2)/2.
+particle-representation-equivalence
+  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
+  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
+  helicity-h representation W = hP.
 
-universal-two-qubit-interactions
-  Every finite qubit unitary has an exact decomposition into one-qubit gates and
-  controlled flips and a bounded-error approximation over a specified finite
-  universal gate set.
+continuous-spin-labels
+  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
+  equal to the squared little-group orbit radius. Rotation weights give an
+  unbounded helicity tower.
+
+static-source-interaction
+  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
+  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
+  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
+  vacuum overlap exp(−‖α‖²/2).
+
+uncertainty-relation
+  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
+    Weyl representation is unitarily equivalent to the Schrödinger representation.
+  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
+    functions. Their closures have maximal multiplication and weak-derivative
+    domains and generate phase shifts and translations.
 
 position-momentum-uncertainty
   A normalized pure state on the line with finite position and momentum variances
   obeys Var(x)Var(p) − Cov(x,p)² ≥ ℏ²/4 for symmetrized covariance, with equality
   exactly for Gaussian wavefunctions with at most quadratic phase. Equality in Δx
   Δp ≥ ℏ/2 also requires zero covariance.
+
+schrodinger-wave-equation
+  - For smooth compactly supported V on ℝ³ the wave operators for −ℏ²Δ/(2m) + λV
+    exist. For fixed |k′| = |k| > 0 the scattering amplitude is
+    −λm∫exp(i(k−k′)·x)V(x)dx/(2πℏ²) + O(λ²) uniformly in angle as λ → 0.
+  - Hermite functions form a complete oscillator eigenbasis on L²(ℝ) with energies
+    ℏω(n+1/2). A Gaussian stays Gaussian with centre following the classical orbit
+    and position variance Var[x cos(ωt) + p sin(ωt)/(mω)] evaluated in the initial
+    state.
 
 UNSOLVED PURE
 =============

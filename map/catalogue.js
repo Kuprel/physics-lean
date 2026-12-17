@@ -83,12 +83,14 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           <span>Show ${branch.more.length} more</span><span>Show less</span>
         </button></section>`;
     }).join('');
-    const legend = [['strict', 'From axioms'], ['pr', 'Conditional'], ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
+    const legend = [['ax', 'Sources'], ['standard', 'Lean only'], ['strict', 'Lean + A1–A26'], ['pr', 'Other proofs'],
+      ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
     atlas.innerHTML = `<div class="atlas-inner">
-      <div class="atlas-head"><h2>From 26 axioms to physics</h2>
-        <div class="atlas-key">${legend.filter(([k]) => Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
+      <div class="atlas-head"><h2>Mathematics and physical laws</h2>
+        <div class="atlas-key">${legend.filter(([k]) => k === 'standard' || Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
+        <a class="logic-source" href="#lean-axioms">Standard Lean axioms<code>${window.MapModel.STANDARD.join(' · ')}</code></a>
         <div class="axiom-row"><div>${axioms(1)}</div><div>${axioms(2)}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
@@ -170,7 +172,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
-      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
+      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
       : isProof ? '<a href="#proofs/solved-pure">Solved Pure</a> and <a href="#proofs/solved">Solved</a> list established results awaiting formalization in Lean. Pure tasks require only mathematics. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : '<a href="#research/unsolved-pure">Unsolved Pure</a> groups questions that can be stated with mathematical definitions alone. They remain open and could be false. <a href="#unsolved">See all open problems on the map</a>.';
     page.innerHTML = `<div class="directory">
@@ -228,7 +230,9 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.assumptions)
             html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
-          if (name === proofSections.solved || name === proofSections['solved-pure'])
+          if (name === proofSections['solved-pure'])
+            html += '<p class="explain">Prerequisites come first. Among tasks ready to begin, the easiest to formalize in Lean come first.</p>';
+          if (name === proofSections.solved)
             html += '<p class="explain">Within this section, prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
             `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';

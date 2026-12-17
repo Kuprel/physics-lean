@@ -143,7 +143,7 @@ function theoremIndex(nodes, decls) {
 }
 
 function checkBranches(branches, nodes) {
-  const left = new Set(nodes.filter(n => !['ax', 'op'].includes(n.k)).map(n => n.id));
+  const left = new Set(nodes.filter(n => !['ax', 'logic', 'op'].includes(n.k)).map(n => n.id));
   for (const b of branches) {
     for (const id of [...Object.keys(b.landmarks), ...b.more]) {
       if (!left.delete(id)) throw Error('Unknown or repeated branch member ' + id);
@@ -220,8 +220,9 @@ function orderAssumptions(text, tasks, model) {
   return [...lines.slice(0, start), ...blocks.flatMap(b => b.text), ...lines.slice(end)].join('\n');
 }
 
-// Research links measure relevance. Only the proof graph imposes precedence,
-// including prerequisites connected through results outside this section.
+// The proof graph imposes precedence, including prerequisites connected
+// through results outside this section. The file gives the estimated order
+// of difficulty for Solved Pure. Only Solved ranks by research links.
 function orderSolved(text, tasks, model) {
   // Reordering within a section preserves the line offsets of later sections.
   for (const section of ['Solved Pure', 'Solved'])
@@ -232,7 +233,8 @@ function orderSolved(text, tasks, model) {
 function orderSection(text, tasks, model, section) {
   const solved = tasks.filter(t => t.section === section);
   if (solved.length < 2) return text;
-  const questions = tasks.filter(t => t.id);
+  const byReach = section === 'Solved';
+  const questions = byReach ? tasks.filter(t => t.id) : [];
   const parents = new Set(solved.map(t => t.parent));
   const lines = text.split('\n');
   const end = lines.findIndex((line, i) => i >= solved.at(-1).line && /^(UN)?SOLVED( PURE)?\r?$/.test(line));
@@ -250,7 +252,8 @@ function orderSection(text, tasks, model, section) {
   });
   // Stable ties preserve the author's order. A named follow-up comes after
   // its own parent task when both occur in this section.
-  blocks.sort((a, b) => b.reach - a.reach || b.direct - a.direct || b.dependents - a.dependents);
+  if (byReach)
+    blocks.sort((a, b) => b.reach - a.reach || b.direct - a.direct || b.dependents - a.dependents);
   const ordered = lines.slice(0, solved[0].line - 1);
   while (blocks.length) {
     const i = blocks.findIndex(({task, ancestors}) => !blocks.some(({task: prev}) =>

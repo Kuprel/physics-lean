@@ -20,6 +20,16 @@ const { sources, declarations } = JSON.parse(fs.readFileSync(path.join(__dirname
 // Require the audited module sources and indexing tools to match byte for byte.
 const imports = new Set([...read('lean/FromAxioms.lean').matchAll(/^import FromAxioms\.(\w+)$/gm)].map(m => m[1]));
 const ds = Object.fromEntries(Object.entries(declarations).filter(([ref]) => imports.has(ref.split(':')[0])));
+// Reproduce the four bundles recognized by leanindex.py at f03cadf.
+// Later reviews can shorten paths. Keep them for the current comparison.
+const originalBundles = new Set(['TestExtension:Subspaces', 'MeasurementMixtures:Before',
+  'MeasurementMixtures:Faces', 'MeasurementMixtures:Wiring']);
+for (const [name, d] of Object.entries(ds)) {
+  if (d.components && !originalBundles.has(name)) {
+    const { components, ...original } = d;
+    ds[name] = original;
+  }
+}
 const blobs = new Map(git('ls-tree', '-r', ref, 'lean').toString().trim().split('\n').map(line => {
   const [mode, file] = line.split('\t');
   return [file, mode.split(' ')[2]];
@@ -132,9 +142,10 @@ function compare() {
     assert.deepEqual(paths, JSON.parse(JSON.stringify(graph.info[n.id].axiomPaths)), n.id);
     const old = info[n.id];
     if (!old || old.strict === graph.info[n.id].strict) continue;
-    changed.push({ id: n.id, green: graph.info[n.id].strict, mainProof: n.mainProof, paths });
+    const color = { standard: 'green', strict: 'blue', pr: 'gray' }[graph.info[n.id].proofStatus];
+    changed.push({ id: n.id, color, mainProof: n.mainProof, paths });
   }
-  return { green: graph.counts.strict, blue: graph.counts.results - graph.counts.strict, changed };
+  return { green: graph.counts.standard, blue: graph.counts.numbered, gray: graph.counts.other, changed };
 }
 if (require.main === module) {
   summary.review = checkReview();
@@ -142,9 +153,9 @@ if (require.main === module) {
     const current = compare();
     if (process.argv.includes('--json')) console.log(JSON.stringify({ summary, current }, null, 2));
     else {
-      console.log('Current map', current.green, 'green,', current.blue, 'blue');
+      console.log('Current results', current.green, 'green,', current.blue, 'blue,', current.gray, 'gray');
       for (const row of current.changed) {
-        console.log(row.id, row.green ? 'green' : 'blue');
+        console.log(row.id, row.color);
         for (const path of Object.values(row.paths)) console.log('  ' + path.join(' → '));
       }
     }

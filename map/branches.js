@@ -1,5 +1,59 @@
 /* Subject navigation only. Open problems have their own visible groups in research.js. */
 window.MAP_BRANCHES = [
+  { title: "Algebra and symmetry",
+    landmarks: {
+      "invariant-inner-product": "Invariant inner products",
+      "multiplicative-power-law": "Integer power laws",
+      "haar-invariance": "Haar measure",
+      "forward-differences": "Finite differences",
+      "permutation-characters": "Permutation characters"
+    },
+    more: ["ratio-squeeze", "multiplicative-logarithm", "integer-exponent", "haar-positivity", "linear-functional-rigidity", "upper-triangle", "self-adjoint-real-form", "transposition-sign", "character-uniqueness", "word-permutation-invariance", "skew-sum", "su-two-radial"] },
+  { title: "Matrices and operators",
+    landmarks: {
+      "hermitian-spectral-theorem": "Spectral theorem",
+      "hermitian-dimensions": "Hermitian dimensions",
+      "unitary-logarithm": "Unitary logarithms",
+      "robertson-inequality": "Robertson inequality",
+      "positive-kernel-exponential": "Positive kernels"
+    },
+    more: ["hermitian-exponential", "hermitian-decomposition", "special-unitary-log", "commutator-bound", "positive-trace-pairing", "orthogonal-mixture", "positive-rank-one", "positive-kernel-powers", "positive-kernel-limit", "trace-overlaps", "partial-trace-test"] },
+  { title: "Analysis",
+    landmarks: {
+      "stone-unitary-group": "Stone’s theorem",
+      "differentiate-integrals": "Parameter integrals",
+      "even-taylor-bound": "Taylor bounds for even maps",
+      "complex-sinh-zeros": "Zeros of hyperbolic sine",
+      "dense-generator": "Dense generator domains"
+    },
+    more: ["orbit-integral", "translate-derivative", "adjoint-orbit", "orbit-domain", "unitary-self-adjoint", "quadratic-lower-bound", "complex-sinh", "exchange-subspace", "banach-group-generator", "integral-log-ratio", "odd-even-derivatives", "line-derivatives", "quadratic-remainder", "cubic-remainder", "compact-integrable", "integral-derivative"] },
+  { title: "Geometry and variation",
+    landmarks: {
+      "matrix-differentiation": "Matrix derivatives",
+      "levi-civita": "Levi-Civita connection",
+      "contracted-bianchi": "Contracted Bianchi identity",
+      "first-variation": "First variation",
+      "cone-affine": "Affine maps on cones"
+    },
+    more: ["cone-null-shifts", "cone-additivity", "cone-span", "matrix-derivation", "curvature-bianchi", "curvature-skew", "bianchi-identities", "ricci-symmetry", "matrix-riccati", "skew-double-divergence", "variational-parts", "box-divergence", "stationary-integrals", "closed-surface-flux"] },
+  { title: "Probability and information",
+    landmarks: {
+      "shannon-maximum": "Maximum entropy",
+      "fano-inequality": "Fano’s inequality",
+      "network-cut-theorem": "Network cuts",
+      "relative-entropy-positive": "Relative entropy",
+      "matrix-strong-subadditivity": "Strong subadditivity"
+    },
+    more: ["network-matching", "uniform-entropy", "entropy-tangent", "partial-trace-spectra", "spectral-entropy", "convex-x-log-x", "matrix-purification", "equal-trace-entropies", "diagonal-entropy", "classical-subadditivity", "entropy-chain-rule", "matrix-subadditivity", "decoding-information", "matrix-entropy-triangle", "variational-entropy", "klein-inequality"] },
+  { title: "Physical laws",
+    landmarks: {
+      "no-link-no-signalling": "Causality and signalling",
+      "energy-per-copy": "Energy per copy",
+      "photon-gauge-symmetry": "Photon gauge symmetry",
+      "gas-four-momentum-balance": "Four-momentum conservation",
+      "photon-field-covariance": "Covariance of the photon field"
+    },
+    more: ["massless-mode-criterion", "stationary-packet-covariance", "spectral-mass-mixture"] },
   { title: "Geometry of a bit",
     landmarks: {
       "bit-state-ball": "The bit is a ball",
@@ -33,7 +87,7 @@ window.MAP_BRANCHES = [
       "finite-quantum-reconstruction": "Finite quantum theory",
       "perfect-readout-capacity": "Perfect readout",
       "schrodinger-evolution": "Schrödinger’s equation",
-      "stone-generator": "Stone’s theorem"
+      "pair-trace-rule": "The two-qubit Born rule"
     },
     more: [
       "lindblad-dynamics", "dyson-expansion", "adiabatic-evolution",
@@ -46,7 +100,7 @@ window.MAP_BRANCHES = [
       "stationary-time-law", "finite-clock-law",
       "measurement-mixtures",
       "test-extension",
-      "pair-trace-rule", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
+      "stone-generator", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
       "quantum-model-axioms", "continuous-unitary-lift", "universal-two-qubit-interactions", "uncertainty-relation", "position-momentum-uncertainty"
     ] },
   { title: "Quantum information",

@@ -6,9 +6,10 @@
      - an arrow above it that Lean does not check: an arrow between two checked boxes with no
        proof path in the compiled Lean proofs, or a dependency argued only in words.
    The ledger distinguishes required inputs from those used on only some routes.
-   Green requires a Lean path to a mapped axiom. A proved helper
-   needs no incoming map arrow. A citation, assumption, open problem or
-   unchecked step on any branch still prevents green.
+   Blue requires a Lean path to a numbered premise. Green requires a
+   separate review of the statement for physical or model assumptions.
+   Both follow checked dependencies. A versioned source snapshot can
+   precede the full per-theorem logical audit.
    Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
 (function (root) {
   'use strict';
@@ -16,6 +17,7 @@
   /* The parts of the derivation, in reading order. */
   const PARTS = [
     { key: 'axioms', label: 'Axioms' },
+    { key: 'math', label: 'Mathematical foundations' },
     { key: 'one', label: 'Part one: quantum theory (Steps 1 to 5)' },
     { key: 'two', label: 'Part two: particles, forces and gravity (Steps 6 to 11)' },
     { key: 'edge', label: 'The edge: horizons and the area bound' },
@@ -24,7 +26,8 @@
   ];
   function partOf(n) {
     const s = n.s || '';
-    if (n.k === 'ax') return 'axioms';
+    if (n.k === 'ax' || n.k === 'logic') return 'axioms';
+    if (s === 'Mathematics') return 'math';
     if (n.k === 'op' || s === 'Open') return 'open';
     if (/AdS/.test(s)) return 'ads';
     const m = s.match(/Steps? (\d+)/);
@@ -43,6 +46,7 @@
   ];
   /* Arrow kinds from formal.js, and the status category each one is drawn in. */
   const LINK_KINDS = {
+    logical: { label: 'Standard Lean foundation', cat: 'checked' },
     proof: { label: 'Lean proof', cat: 'checked' },
     premise: { label: 'Stated premise', cat: 'premise' },
     cited: { label: 'Cited', cat: 'cited' },
@@ -53,6 +57,24 @@
     unknown: { label: 'Not indexed', cat: 'arrow' }
   };
 
+  // Lean's logical audit checks an implication as a whole. It cannot by
+  // itself tell us whether an input is a physical or model assumption.
+  const STANDARD = ['propext', 'Classical.choice', 'Quot.sound'];
+  const snapshot = sha => typeof sha === 'string' && /^[a-f0-9]{40}$/.test(sha);
+  const verified = e => ['proof', 'premise', 'logical'].includes(e.kind);
+  function proofStatus(n, audit, inputs, complete) {
+    if (n.k !== 'pr') return n.k;
+    const result = audit?.results?.[n.id];
+    if (!complete || !Array.isArray(inputs) || !result || !Number.isInteger(result.count) || result.count < 1 ||
+        (!(snapshot(audit.snapshot) && result.logical === null) &&
+          (!Number.isInteger(result.logical) || result.logical < 0 || result.logical > 7)) ||
+        !Array.isArray(audit.standard) || audit.standard.length !== STANDARD.length ||
+        !STANDARD.every((a, i) => audit.standard[i] === a)) return 'pr';
+    if (inputs.length) return inputs.every(id => /^a(?:[1-9]|1\d|2[0-6])-/.test(id)) ? 'strict' : 'pr';
+    return typeof result.review === 'string' && result.review.trim() &&
+      n.mathReview?.note === result.review ? 'standard' : 'pr';
+  }
+
   function build(opts) {
     const nodes = opts.nodes || [], links = opts.links || {}, sources = opts.sources || {};
     const status = opts.status || {};
@@ -62,7 +84,10 @@
     const edges = L.edges.map(e => {
       const ev = links[e.from + '>' + e.to] || { kind: 'unknown' };
       const hasPath = Array.isArray(ev.path) && ev.path.length >= 2;
-      const kind = ev.kind === 'premise' && !hasPath ? 'unmatched' :
+      const sourceLink = snapshot(ev.snapshot) && (!status.proofAudit || ev.snapshot === status.proofAudit.snapshot) &&
+        ev.axioms === undefined && byId[e.from]?.k === 'logic' && !!byId[e.to]?.mathReview?.note;
+      const kind = ev.kind === 'logical' && !sourceLink && (!Array.isArray(ev.axioms) || ev.axioms.some(a => !STANDARD.includes(a))) ? 'unknown' :
+        ev.kind === 'premise' && !hasPath ? 'unmatched' :
         ev.kind === 'proof' && !hasPath ? 'missing' : ev.kind;
       // A link can support a different theorem on the same box. Keep its
       // inputs visible without attributing them to the selected proof.
@@ -119,7 +144,7 @@
     });
     // Open and cited links get columns too. Keep them separate from the
     // debts above so the map still counts the underlying input only once.
-    const unproven = edges.filter(e => e.kind !== 'proof' && e.kind !== 'premise');
+    const unproven = edges.filter(e => !verified(e));
     const extraLinks = new Map();
     for (const e of unproven) {
       const key = 'arrow:' + e.key;
@@ -159,8 +184,10 @@
         .map(e => e.from).filter(id => byId[id]?.k === 'ax');
       const hasFoundation = leanAxioms.length > 0 &&
         leanAxioms.every(id => byId[id]?.k === 'ax');
-      const checked = [...u.arrows].every(e => e.kind === 'proof' || e.kind === 'premise');
+      const checked = [...u.arrows].every(verified);
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
+      const kind = proofStatus(n, status.proofAudit, status.leanAxioms?.[n.id],
+        whole && checked && (!leanAxioms.length || hasFoundation));
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
         /* the debts that hold it back: those on every route above it */
@@ -168,13 +195,27 @@
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
         leanAxioms, axiomPaths: status.axiomPaths?.[n.id] || {}, hasFoundation, whole,
-        strict: whole && hasFoundation && checked,
+        strict: whole && hasFoundation && checked, proofStatus: kind,
         _above: above
       };
     });
     const results = nodes.filter(n => n.k === 'pr');
-    // Required marks count only shared inputs. To turn a result green, settling
-    // a single input must clear every route, including the optional ones.
+    // Color is a property of the entire box. Every displayed branch counts,
+    // including an alternative proof and a link to a different listed theorem.
+    // Take the initial gray set first so the result is independent of data order.
+    const gray = new Set();
+    for (const n of results) {
+      const i = info[n.id];
+      if (i.proofStatus === 'standard' && [...i.ancestors].some(id => byId[id]?.k === 'ax' || info[id]?.hasFoundation))
+        i.proofStatus = 'pr';
+      if (i.proofStatus === 'pr') gray.add(n.id);
+    }
+    for (const n of results) {
+      const i = info[n.id];
+      i.grayInputs = [...i.ancestors].filter(id => gray.has(id));
+      if (i.grayInputs.length) i.proofStatus = 'pr';
+    }
+    // The ledger counts checked paths separately from the color of the box.
     results.forEach(n => {
       const i = info[n.id];
       i.debts.forEach(d => d.blocks.push(n.id));
@@ -229,13 +270,16 @@
         results: results.length,
         whole: results.filter(n => info[n.id].whole).length,
         strict: results.filter(n => info[n.id].strict).length,
+        standard: results.filter(n => info[n.id].proofStatus === 'standard').length,
+        numbered: results.filter(n => info[n.id].proofStatus === 'strict').length,
+        other: results.filter(n => info[n.id].proofStatus === 'pr').length,
         arrows: edges.length,
         byKind: edges.reduce((c, e) => { c[e.kind] = (c[e.kind] || 0) + 1; return c; }, {})
       }
     };
   }
 
-  const api = { build, PARTS, DEBT_TYPES, LINK_KINDS, partOf };
+  const api = { build, PARTS, DEBT_TYPES, LINK_KINDS, partOf, STANDARD };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MapModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,14 +1,16 @@
 :root{
   /* Plan: a one-screen tool. A slim header, then the map on a cool paper ground with an inspector at the right.
-     Green marks a complete Lean route from the axioms, blue a conditional proof. */
+     Sources are white. Green marks reviewed Lean-only results and blue adds numbered premises.
+     Unsolved questions are red. Other nodes are gray. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --ok:#1f6fd0; --ok-wash:#e3eefb;
   --proved:#087843; --proved-wash:#c9f3d9;
+  --other:#636b76; --other-wash:#eceef1;
   --given:#a86400; --given-wash:#fdf0cf;
   --cited:#5b6578; --cited-wash:#e7eaf0;
   --open:#d01212; --open-wash:#fde8e8;
-  --axiom:#141b27; --axiom-ink:#ffffff;
+  --axiom:#fff; --axiom-ink:#101d2b; --axiom-line:#48586b;
   --gap:#6a4ce2;
   --font-display:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:"STIX Two Text","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -20,10 +22,11 @@
     --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
     --ok:#5aa5f5; --ok-wash:#152a47;
     --proved:#55d990; --proved-wash:#103627;
+    --other:#aeb6c1; --other-wash:#292f38;
     --given:#e0a030; --given-wash:#3a2c10;
     --cited:#9aa6bb; --cited-wash:#232a37;
     --open:#ff5a5a; --open-wash:#3a1414;
-    --axiom:#e9edf3; --axiom-ink:#0f131b;
+    --axiom-line:#bbc7d5;
     --gap:#9887ef;
   }
 }
@@ -33,10 +36,11 @@
   --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
   --ok:#5aa5f5; --ok-wash:#152a47;
   --proved:#55d990; --proved-wash:#103627;
+  --other:#aeb6c1; --other-wash:#292f38;
   --given:#e0a030; --given-wash:#3a2c10;
   --cited:#9aa6bb; --cited-wash:#232a37;
   --open:#ff5a5a; --open-wash:#3a1414;
-  --axiom:#e9edf3; --axiom-ink:#0f131b;
+  --axiom-line:#bbc7d5;
   --gap:#9887ef;
 }
 
@@ -88,15 +92,18 @@ button{font:inherit;color:inherit}
 .keys.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent)}
 .chip{flex:none;display:inline-flex;align-items:center;gap:.42rem;padding:.26rem .62rem .26rem .46rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip b{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
-.chip:hover{border-color:var(--muted)}
+.chip:hover:not(:disabled){border-color:var(--muted)}
+.chip:disabled{cursor:default;color:var(--muted)}
 .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sw{flex:none;width:19px;height:13px;border:1.6px solid var(--ink);border-radius:4px;background:var(--surface)}
-.sw.ax{background:var(--axiom);border-color:var(--axiom);border-radius:7px}
-.sw.strict,.pill.strict{border-color:var(--proved);background:var(--proved-wash)}
-.sw.pr{border-color:var(--ok);background:var(--ok-wash)}
-.sw.as{border-color:var(--given);background:var(--given-wash);border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
-.sw.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted;border-radius:1px}
-.sw.op{border-color:var(--open);background:var(--open-wash);border-style:dashed;border-radius:7px}
+.sw.ax,.sw.logic{background:var(--axiom);border-color:var(--axiom-line);border-radius:7px}
+.sw.standard,.pill.standard{border-color:var(--proved);background:var(--proved-wash)}
+.sw.strict,.pill.strict{border-color:var(--ok);background:var(--ok-wash)}
+.sw:is(.pr,.as,.ci),.pill:is(.pr,.as,.ci){border-color:var(--other);background:var(--other-wash)}
+.sw.op,.pill.op{border-color:var(--open);background:var(--open-wash)}
+.sw.as{border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.sw.ci{border-style:dotted;border-radius:1px}
+.sw.op{border-style:dashed;border-radius:7px}
 .arrows{flex:none;display:inline-flex;align-items:center;gap:.8rem;margin-left:.4rem;font-size:.82rem;color:var(--muted);font-weight:500}
 .arrows span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 .arrows span[hidden]{display:none}
@@ -183,7 +190,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .zoom button,.zoom select{min-width:34px;height:34px;padding:0 .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
 .zoom select{width:7rem;color:var(--ink);font:650 .84rem/1 var(--font-display);margin-left:4px}
 #all-links{white-space:nowrap;font-size:.83rem}
-#all-links[aria-pressed=true]{color:var(--axiom-ink);background:var(--axiom);border-color:var(--axiom)}
+#all-links[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .zoom button:hover,.zoom select:hover{border-color:var(--muted)}
 .zoom output{min-width:3.2rem;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 .35rem;border-radius:8px;background:var(--surface);font-size:.8rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .hint{position:absolute;right:12px;bottom:14px;font:500 .8rem/1.2 var(--font-display);color:var(--muted);background:var(--surface);border:1px solid var(--rule);padding:.3rem .6rem;border-radius:8px;pointer-events:none;transition:opacity .4s}
@@ -196,18 +203,33 @@ main{flex:1 1 auto;min-height:0;display:flex}
 /* Region titles sit in empty places beside their boxes, above the arrows, with a halo of the ground. */
 .region{font:700 48px/1 var(--font-display);letter-spacing:0;fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
 #world.dim .region{opacity:.3}
+#world.dim.show-open .region.research{opacity:1}
 .band-title{paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;pointer-events:none;font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
-.group line{stroke:var(--rule);stroke-width:1.5}
 /* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
 #world:not(.all-links) .shortcut:not(.direct){display:none}
-.edge{--z:max(1, .62 / var(--k, 1));fill:none;stroke:var(--ink);stroke-width:calc(1.25px * var(--z));opacity:.5}
+.edge{--z:max(1, .72 / var(--k, 1));fill:none;stroke:var(--muted);stroke-width:calc(1.55px * var(--z));opacity:.65}
+.edge.standard{stroke:var(--proved)}
+.edge.strict{stroke:var(--ok)}
 .edge.words{stroke-dasharray:calc(5px * var(--z)) calc(4px * var(--z))}
 .edge.premise{stroke-dasharray:calc(4px * var(--z)) calc(3px * var(--z))}
 .edge.disjoint{stroke-dasharray:calc(.5px * var(--z)) calc(3.5px * var(--z));stroke-linecap:round}
 .edge.gap{stroke:var(--gap);opacity:.8;stroke-dasharray:calc(6px * var(--z)) calc(3px * var(--z)) calc(1.5px * var(--z)) calc(3px * var(--z))}
-#world[data-lod="0"]:not(.dim) .edge:not(.gap){opacity:.34}
-#world[data-lod="0"]:not(.dim) .edge.words{opacity:.27}
-.head{fill:var(--ink);opacity:.6}
+#world[data-lod="0"]:not(.dim) .edge:not(.gap){opacity:.62}
+#world[data-lod="0"]:not(.dim) .edge.words{opacity:.43}
+.head{fill:var(--muted);opacity:.86;transform-box:fill-box;transform-origin:50% 100%;transform:scale(clamp(1, .45 / var(--k, 1), 1.65))}
+.head.crowded{transform:none}
+.head.standard{fill:var(--proved)}
+.head.strict{fill:var(--ok)}
+#world:not(.dim) .edge.long:not(.gap){opacity:.42}
+#world[data-lod="0"]:not(.dim) .edge.long:not(.gap){opacity:.33}
+#world:not(.dim) .edge.shortcut:not(.gap){opacity:.26}
+/* At overview scale the numbered inputs cross many rows. Dim their
+   shared routes until a selection or hover isolates a particular link. */
+#world[data-lod="0"]:not(.dim) .edge.from-axiom:not(.gap){opacity:.21;stroke-width:calc(1px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge.standard:not(.shortcut){opacity:.8;stroke-width:calc(1.9px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge.standard.long:not(.shortcut){opacity:.57}
+#world[data-lod="0"]:not(.dim) .edge.logical.long:not(.gap){opacity:.39;stroke-width:calc(1.2px * var(--z))}
+#world:not(.dim) .head.shortcut:not(.gap){opacity:.50}
 .head.gap{fill:var(--gap);opacity:.85}
 .node{cursor:pointer;outline:none}
 .node .shape{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
@@ -220,33 +242,61 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node:not(.ax) .line.more,.node:not(.ax) .line.eq,.node:not(.ax) .line.code{fill:var(--muted)}
 .node .ring{fill:none;stroke:var(--ok);stroke-width:2.5;opacity:0;pointer-events:none}
 .node:focus-visible .ring{opacity:1}
-.node.ax .shape{fill:var(--axiom);stroke:var(--axiom)}
-.node.ax text{fill:var(--axiom-ink)}
+.node:is(.ax,.logic) text{fill:var(--axiom-ink)}
 .node.ax text.tag{font-weight:800;font-size:13.5px}
-.node.pr .shape{stroke:var(--ok);fill:var(--ok-wash);stroke-width:2.4}
-.node.pr.strict .shape{stroke:var(--proved);fill:var(--proved-wash)}
+.node:not(.ax,.logic) .shape{stroke:var(--other);fill:var(--other-wash)}
+.node:is(.ax,.logic) .shape{fill:var(--axiom);stroke:var(--axiom-line);stroke-width:3}
+.node.pr .shape{stroke-width:2.4}
+.node.pr.strict .shape{stroke:var(--ok);fill:var(--ok-wash)}
+.node.pr.standard .shape{stroke:var(--proved);fill:var(--proved-wash)}
+.node.logic .shape{stroke-width:4}
+.node.logic .logic-title{font-weight:750}
+.node.logic .copy .line.code{fill:var(--axiom-ink);font-weight:500}
 .node .line.code.fresh{font-weight:650}
-.node.as .shape{stroke:var(--given);fill:var(--given-wash);stroke-dasharray:6 4}
-.node.ci .shape{stroke:var(--cited);fill:var(--cited-wash);stroke-dasharray:2 3.4}
-.node.op .shape{stroke:var(--open);fill:var(--open-wash);stroke-width:2;stroke-dasharray:8 4}
-.badge circle{stroke:var(--surface);stroke-width:1.5}
+.node.as .shape{stroke-dasharray:6 4}
+.node.ci .shape{stroke-dasharray:2 3.4}
+.node.op .shape{stroke:var(--open);fill:var(--open-wash);stroke-width:2.4;stroke-dasharray:8 4}
+/* At full-map scale color carries the information that no longer fits
+   inside the boxes. Retain distinct outlines and a light label background
+   as the short names come into view. */
+#world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:color-mix(in srgb,var(--proved) 19%,var(--proved-wash))}
+#world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:color-mix(in srgb,var(--ok) 21%,var(--ok-wash))}
+#world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--proved)}
+#world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok)}
+#world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}
+#world.overview:not([data-color]) .node.op .shape{fill:var(--open)}
+.badge circle{fill:var(--other);stroke:var(--surface);stroke-width:1.5}
 .badge path{fill:none;stroke:var(--surface);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .badge text{font:800 11.5px/1 var(--font-display);fill:var(--surface)}
-.node.pr .badge circle{fill:var(--ok)} .node.as .badge circle{fill:var(--given)}
-.node.strict .badge circle{fill:var(--proved)}
-.node.ci .badge circle{fill:var(--cited)} .node.op .badge circle{fill:var(--open)}
+.node.strict .badge circle{fill:var(--ok)}
+.node.standard .badge circle{fill:var(--proved)}
+.node.op .badge circle{fill:var(--open)}
 .plus rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
 .plus text{font:700 10px/1 var(--font-display);fill:var(--ink)}
 .node.sel .shape{stroke-width:3.6}
-.node.ax.sel .shape{stroke:var(--ok)}
-#world.dim .node:not(.on){opacity:.17}
-#world.dim .edge:not(.on){opacity:.05}
-#world.dim .head:not(.on){opacity:.05}
-.edge.on{opacity:.5;stroke-width:calc(1.6px * var(--z))}
+.node:is(.ax,.logic).sel .shape{stroke:var(--ok)}
+#world.dim .node:not(.on,.input){opacity:.17}
+#world.dim .node.input{opacity:.65}
+#world.dim .edge:not(.on,.input),#world.dim .head:not(.on,.input){opacity:.05}
+#world.dim .edge.input.long{opacity:.35}
+#world.dim .edge.input.from-axiom{opacity:.27}
+.edge.on:not(.gap){stroke:var(--ink)}
+.head.on:not(.gap){fill:var(--ink)}
+.edge.on{opacity:.66;stroke-width:calc(1.7px * var(--z))}
 .edge.on.direct{opacity:1;stroke-width:calc(2.6px * var(--z))}
 .head.on{opacity:1}
-.edge.on.down{stroke:var(--ok)}
-.head.on.down{fill:var(--ok)}
+.edge.on.down:not(.gap){stroke:var(--ok)}
+.head.on.down:not(.gap){fill:var(--ok)}
+/* Keep the hit area fixed on screen and clear a narrow halo through crossings. */
+.edge{pointer-events:stroke}
+.edge-hit{fill:none;stroke:transparent;stroke-width:6px;vector-effect:non-scaling-stroke;pointer-events:stroke}
+#world.dim :is(.edge,.edge-hit,.head):not(.on,.input){pointer-events:none}
+.trace>path:first-child{fill:none;stroke:var(--bg);stroke-width:6px;vector-effect:non-scaling-stroke;pointer-events:none}
+#map #world .trace .edge{stroke-width:calc(3px * var(--z));opacity:1}
+#map #world .trace .head{opacity:1}
+#map #world .trace .edge:not(.gap){stroke:var(--ok)}
+#map #world .trace .head:not(.gap){fill:var(--ok)}
+.node.traced .ring{opacity:1;stroke-width:2px;vector-effect:non-scaling-stroke}
 /* A color mode: the ramp fills the box inside a mat of the surface, and the status outline stays. */
 #world[data-color] .node .shape{fill:var(--surface)}
 #world[data-color] .node.val .cfill{display:inline;fill:var(--cfill)}
@@ -278,11 +328,9 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .panel p{max-width:36rem}
 .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--font-display)}
 .pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
-.pill.ax{background:var(--axiom);color:var(--axiom-ink);border-color:var(--axiom)}
-.pill.pr{border-color:var(--ok);background:var(--ok-wash)}
-.pill.as{border-color:var(--given);background:var(--given-wash);border-style:dashed}
-.pill.ci{border-color:var(--cited);background:var(--cited-wash);border-style:dotted}
-.pill.op{border-color:var(--open);background:var(--open-wash);border-style:dashed}
+.pill.ax,.pill.logic{background:var(--axiom);color:var(--axiom-ink);border-color:var(--axiom-line)}
+.pill.as,.pill.op{border-style:dashed}
+.pill.ci{border-style:dotted}
 .node-names{display:grid;gap:.28rem;margin:.55rem 0 .9rem;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
 .node-names code{font:500 .78rem/1.45 var(--font-mono);color:var(--ink);user-select:text}
 .node-names a{color:inherit;text-underline-offset:.15em}
@@ -313,8 +361,9 @@ div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;backgr
 .evidence li{margin:.6rem 0}
 .evidence li>b{display:block;font-family:var(--font-display);font-size:.86rem}
 .evidence code{display:block;font:500 .77rem/1.5 var(--font-mono);overflow-wrap:anywhere;margin-top:.25rem}
-.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ink)}
-.dot.strict{background:var(--proved)} .dot.pr{background:var(--ok)} .dot.as{background:var(--given)} .dot.ci{background:var(--cited)} .dot.op{background:var(--open)} .dot.ax{background:var(--axiom)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--other)}
+.dot.standard{background:var(--proved)} .dot.strict{background:var(--ok)} .dot.ax,.dot.logic{background:var(--axiom);border:1px solid var(--axiom-line)}
+.dot.op{background:var(--open)}
 .lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
 .lean .matches{margin:.7rem 0 .35rem;color:var(--muted);font:600 .78rem/1.35 var(--font-display)}
 .lean .file{margin-top:.35rem}
@@ -425,7 +474,7 @@ body.listing .cmode,body.listing .ckey{display:none}
 @media (max-width:600px){
   .bar:has(.ckey:not([hidden])) .cmode>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
-/* Give all six status filters the first row on narrow phones. */
+/* Give the status filters the first row on narrow phones. */
 @media (max-width:440px) and (orientation:portrait){
   .bar:has(.ckey:not([hidden])) .ckey{order:3;flex-basis:100%}
 }

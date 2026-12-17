@@ -21,9 +21,10 @@
 
 <div class="bar" id="bar" hidden>
   <div class="keys">
-  <button class="chip" type="button" id="key-ax" data-kind="ax" aria-pressed="false" title="Light up the axioms"><span class="sw ax"></span><span class="nm">Axiom</span> <b></b></button>
-  <button class="chip" type="button" id="key-strict" data-kind="strict" aria-pressed="false" title="Highlight Lean proofs from the axioms with all dependencies checked"><span class="sw strict"></span><span class="nm">From axioms<span class="long"> in Lean</span></span> <b></b></button>
-  <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Highlight conditional Lean proofs with extra inputs or no verified path to the axioms"><span class="sw pr"></span><span class="nm">Conditional</span> <b></b></button>
+  <button class="chip" type="button" id="key-ax" data-kind="ax" aria-pressed="false" title="Show the single Lean foundation and the 26 numbered axioms"><span class="sw ax"></span><span class="nm">Sources</span> <b></b></button>
+  <button class="chip" type="button" id="key-standard" data-kind="standard" aria-pressed="false" title="Only standard Lean axioms, with no physical or model assumptions"><span class="sw standard"></span><span class="nm">Lean only</span> <b></b></button>
+  <button class="chip" type="button" id="key-strict" data-kind="strict" aria-pressed="false" title="Standard Lean axioms plus one or more of A1 to A26, with every map dependency checked"><span class="sw strict"></span><span class="nm">Lean + A1–A26</span> <b></b></button>
+  <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Other Lean proofs, including conditional results and those awaiting review"><span class="sw pr"></span><span class="nm">Other proofs</span> <b></b></button>
   <button class="chip" type="button" id="key-as" data-kind="as" aria-pressed="false" title="Light up the assumed boxes"><span class="sw as"></span><span class="nm">Assumed</span> <b></b></button>
   <button class="chip" type="button" id="key-ci" data-kind="ci" aria-pressed="false" title="Highlight claims whose full scope still relies on the literature"><span class="sw ci"></span><span class="nm">Cited</span> <b></b></button>
   <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Show every open problem, grouped by subject."><span class="sw op"></span><span class="nm">Unsolved</span> <b></b></button>
@@ -85,7 +86,7 @@
     </div>
     <div class="tip" id="tip" aria-hidden="true" hidden></div>
     <p class="hint">Scroll to zoom. Drag to move.</p>
-    <figcaption>A map of the proof, from the 26 axioms at the top to the open problems at the bottom. The same content is in the list view.</figcaption>
+    <figcaption>The three standard Lean axioms share one source at the top. A1–A13 run down the left, A14–A26 down the right, and the open problems sit along the bottom. A list view is also available.</figcaption>
   </figure>
   <aside class="panel" id="panel" aria-label="Details of the selected box">
     <div class="panel-tools">

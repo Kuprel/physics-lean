@@ -33,8 +33,8 @@
     const list = P.sections.slice().sort((a, b) => a.order - b.order)
       .filter(s => only ? s.id === only : s.id !== 'unlock' || model.debts.length);
     const toc = document.getElementById('toc'), main = document.getElementById('main');
-    const jump = K.el('select', { 'aria-label': 'Jump to chart' });
-    jump.add(new Option('Jump to a chart…', ''));
+    const jump = K.el('select', { 'aria-label': 'Jump to section' });
+    jump.add(new Option('Jump to a section…', ''));
     toc.append(jump);
     /* title and lede may be strings or functions of ctx; they are recomputed on every draw. */
     const val = (v, c) => typeof v === 'function' ? v(c) : v;
@@ -46,7 +46,7 @@
       jump.add(new Option(link.textContent, s.id));
       const chart = K.el('div', { class: 'chart' });
       const tableWrap = K.el('div', { class: 'tablewrap', hidden: '' });
-      const toggle = K.el('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: 'Table', hidden: '' });
+      const toggle = K.el('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: s.tableLabel || 'Table', hidden: '' });
       const sec = K.el('section', { class: 'viz', id: s.id, 'aria-labelledby': s.id + '-h' }, [
         K.el('header', {}, [K.el('div', {}, [K.el('div', { class: 'chapter', text: link.textContent }),
           K.el('h2', { id: s.id + '-h' })]),
@@ -81,7 +81,8 @@
       jump.selectedIndex = index + 1;
     }
     function checkWidth(v) {
-      const wide = v.s.id === 'axioms' && !v.chart.hidden && v.chart.scrollWidth > v.chart.clientWidth + 1;
+      const grid = v.chart.querySelector('.matrix-scroll');
+      const wide = grid && !v.chart.hidden && grid.scrollWidth > grid.clientWidth + 1;
       v.sec.querySelector('.scroll-note').hidden = !wide;
     }
     /* The table view is built when it is first shown, and again after the chart is redrawn. */

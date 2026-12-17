@@ -67,8 +67,8 @@ test('history counts each TODO task even when its ID lands before its map node',
   assert.deepEqual(todoCounts(todo, [{ id: 'new-input' }]), expected);
 });
 
-test('Pure sections keep distinct headings, totals, proof order and research links', () => {
-  const nodes = ['base', 'result', 'other', 'extra'].map(id => ({ id, k: 'pr' }));
+test('Solved Pure keeps difficulty order among ready tasks while Solved ranks by research links', () => {
+  const nodes = ['easy', 'base', 'result', 'other', 'extra'].map(id => ({ id, k: 'pr' }));
   nodes.push({ id: 'q', k: 'op', t: 'Q', target: 'visibility', related: ['other'] },
     { id: 'r', k: 'op', t: 'R', target: 'manyCopyNonlocality', related: ['result'] });
   const model = { byId: Object.fromEntries(nodes.map(n => [n.id, n])), info: {} };
@@ -76,19 +76,21 @@ test('Pure sections keep distinct headings, totals, proof order and research lin
     ancestors: new Set(id === 'result' ? ['base'] : []),
     descendants: new Set(id === 'base' ? ['result'] : [])
   };
-  const text = ['SOLVED PURE', '===========', 'result', '  Result.', 'base', '  Base.', '',
+  // Only the harder chain supports an open question. The easy task stays
+  // first, but the result still has to move behind its prerequisite.
+  const text = ['SOLVED PURE', '===========', 'easy', '  Easy.', 'result', '  Result.', 'base', '  Base.', '',
     'UNSOLVED PURE', '=============', 'r', '  Another question.', '',
     'SOLVED', '======', 'extra', '  Extra.', 'other', '  Other.', '',
     'UNSOLVED', '========', 'q', '  Question.'].join('\n');
   const parse = t => readTasks(t, nodes);
   const ordered = orderSolved(text, parse(text), model);
   assert.deepEqual(parse(ordered).map(t => [t.parent, t.section]), [
-    ['base', 'Solved Pure'], ['result', 'Solved Pure'], ['r', 'Unsolved Pure'],
+    ['easy', 'Solved Pure'], ['base', 'Solved Pure'], ['result', 'Solved Pure'], ['r', 'Unsolved Pure'],
     ['other', 'Solved'], ['extra', 'Solved'], ['q', 'Unsolved']
   ]);
   assert.equal(orderSolved(ordered, parse(ordered), model), ordered);
   assert.deepEqual(todoCounts(ordered, nodes), {
-    open: 6, done: 0, proofs: 4, unsolved: 2, critical: 0, assumptions: 0, solvedPure: 2, unsolvedPure: 1
+    open: 7, done: 0, proofs: 5, unsolved: 2, critical: 0, assumptions: 0, solvedPure: 3, unsolvedPure: 1
   });
   assert.throws(() => parse(text.replace('result\n', 'other\n')), /repeated TODO/);
   assert.throws(() => parse(text.replace('\nr\n', '\nq\n')), /Duplicate research/);

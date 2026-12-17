@@ -32,7 +32,9 @@ test('every unproven map link has one column and a cell at its destination', () 
   assert.equal(byId.size, rows.length);
   for (const e of m.edges) {
     const key = 'arrow:' + e.key, ev = links[e.key];
-    const checked = ['proof', 'premise'].includes(ev?.kind) && ev.path?.length >= 2;
+    const checked = ev?.kind === 'logical' ? m.byId[e.from].k === 'logic' &&
+      (Array.isArray(ev.axioms) || /^[a-f0-9]{40}$/.test(ev.snapshot)) :
+      ['proof', 'premise'].includes(ev?.kind) && ev.path?.length >= 2;
     assert.equal(keys.has(key), !checked, e.key);
     if (checked) continue;
     const row = byId.get(e.to);
@@ -221,7 +223,7 @@ test('a checked use of a cited claim keeps its input column without an arrow gap
   assert.equal(rows[2].done, false);
 });
 
-test('even an optional citation rules out green on this box and its descendants', () => {
+test('an optional citation blocks the numbered-premise classification downstream', () => {
   const m = fixture({ ax: 'ax', x: 'pr', source: 'ci', y: 'pr', either: 'pr', z: 'pr', q: 'op' }, {
     'ax>x': { kind: 'premise', path: ['X', 'A'] },
     'source>y': { kind: 'cited' },
@@ -259,7 +261,7 @@ test('missing evidence, context and unmatched premises each retain a distinct co
     { a: 'unmatched', c: 'missing', d: 'context', e: 'missing', f: 'unknown' });
 });
 
-test('green follows the Lean proof even when a helper or the result has no incoming arrows', () => {
+test('a numbered premise can be reached through a helper without incoming map arrows', () => {
   const nodes = [
     ['a', 'ax'], ['s', 'ax'], ['axiomatic', 'pr'], ['leaf', 'pr'], ['secondOnly', 'pr'],
     ['good', 'pr'], ['citation', 'ci'], ['given', 'as'], ['open', 'op'], ['optional', 'pr'],
@@ -341,15 +343,15 @@ test('the finite clock proof uses A19 and keeps general translations separate', 
   assert.equal(links[general + '>joint-momentum-measure'].suppliedBy, m.byId[general].mainProof);
 });
 
-test('all green map results have checked foundations and agree with Status', () => {
+test('all results traced to numbered premises agree with Status', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_NODES: nodes, MAP_LINKS: links, MAP_STATUS: status } = ctx.window;
   const m = build({ nodes, links, status, layout: require('../layout') });
-  const green = m.ledger().rows.filter(r => r.done);
-  assert.ok(green.length && green.length < m.results.length);
-  for (const { n, marks, some } of green) {
+  const numbered = m.ledger().rows.filter(r => r.done);
+  assert.ok(numbered.length && numbered.length < m.results.length);
+  for (const { n, marks, some } of numbered) {
     const i = m.info[n.id];
     assert.equal(n.k, 'pr');
     assert.ok(i.strict && !marks.length && !some.length, n.id);
@@ -361,9 +363,12 @@ test('all green map results have checked foundations and agree with Status', () 
       assert.ok(m.byId[ax].lean.includes(path.at(-1)), ax);
     }
     for (const id of [n.id, ...i.ancestors]) {
-      if (m.byId[id].k === 'ax') continue;
+      if (['ax', 'logic'].includes(m.byId[id].k)) continue;
       assert.equal(m.byId[id].k, 'pr', id);
-      for (const e of m.up[id] || []) assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
+      for (const e of m.up[id] || []) {
+        if (e.kind === 'logical') assert.equal(m.byId[e.from].k, 'logic', e.key);
+        else assert.ok(['proof', 'premise'].includes(e.kind) && e.path?.length >= 2, e.key);
+      }
     }
   }
   const registers = m.info['shared-qubit-registers'];
@@ -384,7 +389,7 @@ test('all green map results have checked foundations and agree with Status', () 
   const turnInputs = new Set([1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18]
     .map(i => m.axioms[i - 1].id));
   for (const [i, id] of turns.entries()) {
-    assert.ok(m.info[id].strict && green.some(row => row.n.id === id), id);
+    assert.ok(m.info[id].strict && numbered.some(row => row.n.id === id), id);
     assert.deepEqual(new Set(m.info[id].leanAxioms), turnInputs, id);
     assert.equal(m.byId[id].mainProof, proofs[i]);
     for (const before of ['bit-dimension-count', 'pure-state-reachability', 'a11-continuous-reversibility'])
@@ -400,7 +405,7 @@ test('all green map results have checked foundations and agree with Status', () 
   const symmetry = 'state-automorphisms';
   const pairProof = 'MeasuredSymmetries:FromAxioms.FiniteData.pair_automorphisms';
   assert.equal(m.byId[symmetry].mainProof, pairProof);
-  assert.ok(m.info[symmetry].strict && green.some(row => row.n.id === symmetry));
+  assert.ok(m.info[symmetry].strict && numbered.some(row => row.n.id === symmetry));
   assert.deepEqual(new Set(m.info[symmetry].leanAxioms),
     new Set(m.info['pair-trace-rule'].leanAxioms));
   assert.ok(!m.info[symmetry].ancestors.has('finite-quantum-reconstruction'));
@@ -424,7 +429,7 @@ test('all green map results have checked foundations and agree with Status', () 
     'bit-state-ball', 'continuous-pole-flip', 'bit-ball-probabilities',
     'three-dimensional-bit-ball', 'bloch-ball-qubit', 'pair-trace-rule']) {
     assert.ok(m.info[id].strict, id);
-    assert.ok(green.some(row => row.n.id === id), id);
+    assert.ok(numbered.some(row => row.n.id === id), id);
     assert.ok(!m.info[id].ancestors.has('finite-quantum-reconstruction'), id);
   }
   const shape = m.info['bit-state-ball'];

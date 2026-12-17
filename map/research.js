@@ -21,18 +21,10 @@ window.MAP_RESEARCH = [
       t: "Decoding the toric code at a 10.8% phase error rate", target: "toricCodeThreshold",
       related: ["quantum-error-correction","quantum-erasure-capacity"], src: ["dennis2002","lessing2026"] },
   ] },
-  { name: "Spacetime and motion", questions: [
+  { name: "Particles and fields", questions: [
     { id: "continuous-spin-scattering", n: "Spin collision", l: "Can continuous spin|scatter from matter?",
       t: "Can continuous-spin particles scatter from ordinary matter?", target: "continuousSpinScattering",
       related: ["continuous-spin","soft-emission-factor"] },
-    { id: "planck-scale-graviton-dispersion", n: "Graviton speed", l: "Graviton dispersion|at the Planck scale",
-      t: "Planck-scale corrections to graviton dispersion", target: "dispersion",
-      related: ["light-and-gravity-wave-speed","collider-gravity-bound"] },
-    { id: "ikkt-three-extended-directions", n: "IKKT geometry", l: "Do three directions|grow larger in IKKT?",
-      t: "Three extended directions in the Euclidean IKKT matrix model", target: "ikktDirections",
-      related: ["yang-mills-equations","charge-lie-algebra","gauge-vertices"], src: ["anagnostopoulos2020"] },
-  ] },
-  { name: "Fields and forces", questions: [
     { id: "yang-mills-gap", n: "Mass gap", l: "Yang-Mills mass gap",
       t: "The Yang-Mills mass gap", target: "massGap",
       related: ["wilson-lattice","yang-mills-equations","charge-lie-algebra","yukawa-range",
@@ -46,17 +38,37 @@ window.MAP_RESEARCH = [
     { id: "strong-cp", n: "Strong CP", l: "Why is strong CP|violation so small?",
       t: "Suppression of strong CP violation", target: "strongCP",
       related: ["leading-gravity-matter-action","charge-lie-algebra"] },
-    { id: "critical-3d-ising-limit", n: "Ising limit", l: "Scaling limit of the|critical 3D Ising model",
-      t: "The conformal scaling limit of the critical 3D Ising model", target: "criticalIsing",
-      related: ["gibbs-entropy-maximum","lattice-dispersion"] },
-    { id: "atomic-radiative-decay", n: "Atomic decay", l: "Must excited atoms|emit light?",
-      t: "Does every bound atomic excitation escape as light?", target: "atomicScattering",
-      related: ["hydrogen-spectrum","quantum-electrodynamics"] },
     { id: "proton-decay-form-factor", n: "Proton decay", l: "Proton-to-pion|decay form factor",
       t: "The proton-to-pion form factor for a baryon-number violating interaction", target: "protonDecayFormFactor",
       related: ["wilson-lattice","colour-singlet-charges","fermion-family"], src: ["yoo2022"] },
   ] },
-  { name: "Matter and cosmology", questions: [
+  { name: "Matter and matrices", questions: [
+    { id: "atomic-radiative-decay", n: "Atomic decay", l: "Must excited atoms|emit light?",
+      t: "Does every bound atomic excitation escape as light?", target: "atomicScattering",
+      related: ["hydrogen-spectrum","quantum-electrodynamics"] },
+    { id: "critical-3d-ising-limit", n: "Ising limit", l: "Scaling limit of the|critical 3D Ising model",
+      t: "The conformal scaling limit of the critical 3D Ising model", target: "criticalIsing",
+      related: ["gibbs-entropy-maximum","lattice-dispersion"] },
+    { id: "moore-read-gap", n: "Hall gap", l: "Energy gap above|the Moore-Read state",
+      t: "A uniform energy gap above the Moore-Read state on the sphere", target: "mooreReadGap",
+      related: ["spin-quantization","pauli-exclusion","fock-occupation-basis"], src: ["wojs2005"] },
+    { id: "hubbard-d-wave-order", n: "Pair order", l: "Long-range d-wave|pairing in the|Hubbard model",
+      t: "Long-range d-wave pairing in the repulsive Hubbard model", target: "hubbardDWaveOrder",
+      related: ["pauli-exclusion","fock-occupation-basis","fermi-gas-limits"], src: ["chen2026"] },
+    { id: "kitaev-supersymmetry-restoration", n: "Kitaev chain", l: "When does the chain|recover supersymmetry?",
+      t: "Supersymmetry restoration in an interacting Kitaev chain", target: "kitaevSupersymmetry",
+      related: ["fock-occupation-basis","pauli-exclusion","lattice-ground-state"], src: ["miura2024","miura2025"] },
+    { id: "ikkt-three-extended-directions", n: "IKKT geometry", l: "Do three directions|grow larger in IKKT?",
+      t: "Three extended directions in the Euclidean IKKT matrix model", target: "ikktDirections",
+      related: ["yang-mills-equations","charge-lie-algebra","gauge-vertices"], src: ["anagnostopoulos2020"] },
+  ] },
+  { name: "Cosmology", questions: [
+    { id: "planck-scale-graviton-dispersion", n: "Graviton speed", l: "Graviton dispersion|at the Planck scale",
+      t: "Planck-scale corrections to graviton dispersion", target: "dispersion",
+      related: ["light-and-gravity-wave-speed","collider-gravity-bound"] },
+    { id: "cosmic-initial-conditions", n: "Time arrow", l: "Cosmic initial data|and entropy growth",
+      t: "Entropy growth from a cosmological boundary rule", target: "entropyArrow",
+      related: ["gibbs-entropy-maximum","quantum-entropy"] },
     { id: "scalar-dark-matter", n: "Dark matter", l: "Testing scalar|dark matter",
       t: "Testing a scalar dark matter model", target: "scalarMatter",
       related: ["pair-freeze-out","leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
@@ -71,18 +83,6 @@ window.MAP_RESEARCH = [
       t: "The cosmological constant problem", target: "cosmologicalConstant",
       related: ["null-dust-vacuum-shift","einstein-equation-from-action","free-lattice-field"],
       src: ["zeldovich1968","weinberg1989","riess1998","padilla2015"] },
-    { id: "cosmic-initial-conditions", n: "Time arrow", l: "Cosmic initial data|and entropy growth",
-      t: "Entropy growth from a cosmological boundary rule", target: "entropyArrow",
-      related: ["gibbs-entropy-maximum","quantum-entropy"] },
-    { id: "moore-read-gap", n: "Hall gap", l: "Energy gap above|the Moore-Read state",
-      t: "A uniform energy gap above the Moore-Read state on the sphere", target: "mooreReadGap",
-      related: ["spin-quantization","pauli-exclusion","fock-occupation-basis"], src: ["wojs2005"] },
-    { id: "hubbard-d-wave-order", n: "Pair order", l: "Long-range d-wave|pairing in the|Hubbard model",
-      t: "Long-range d-wave pairing in the repulsive Hubbard model", target: "hubbardDWaveOrder",
-      related: ["pauli-exclusion","fock-occupation-basis","fermi-gas-limits"], src: ["chen2026"] },
-    { id: "kitaev-supersymmetry-restoration", n: "Kitaev chain", l: "When does the chain|recover supersymmetry?",
-      t: "Supersymmetry restoration in an interacting Kitaev chain", target: "kitaevSupersymmetry",
-      related: ["fock-occupation-basis","pauli-exclusion","lattice-ground-state"], src: ["miura2024","miura2025"] },
   ] },
   { name: "Horizons and AdS", questions: [
     { id: "bulk-boundary-stress-matching", n: "Boundary code", l: "Which boundary theory|reproduces the bulk?",
@@ -107,7 +107,7 @@ window.MAP_RESEARCH = [
 ];
 window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
   questions.forEach((q, i) => window.MAP_NODES.push({ ...q, researchGroup: name, k: 'op', s: 'Open',
-    c: 3 * column + i % 3, r: 34 + Math.floor(i / 3) }));
+    c: 2 * column + i % 2, r: 34 + Math.floor(i / 2) }));
 });
 
 // Existing bookmarks to former topic boxes.

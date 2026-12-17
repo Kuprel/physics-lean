@@ -1,226 +1,142 @@
-/* The axiom usage grid: for each result, which of the 26 axioms its compiled Lean
-   proof reaches (filled dot), and which sit above it only on the map (ring). */
+/* Each row starts at a proof on the map. A map ancestor alone never
+   earns a filled dot. Each column is one of the 26 physical premises. */
 (function () {
   'use strict';
   const K = window.StatusKit;
+  const step = n => +(n.s?.match(/\d+/)?.[0] || 99);
+  const list = labels => labels.join(', ') || 'None';
+  const charts = new WeakMap();
+  const kinds = { '': 'All results', standard: 'Lean only', strict: 'Lean + A1–A26', pr: 'Other proofs' };
 
-  /* Short part names for narrow label columns: the words before a colon or a bracket. */
-  const shortPart = label => label.split(/[:(]/)[0].trim();
-  const stepNum = s => { const m = String(s || '').match(/(\d+)/); return m ? +m[1] : 99; };
-  const list = ids => ids.length ? ids.join(', ') : 'none';
-
-  StatusPage.add({
-    id: 'axioms',
-    order: 30,
-    short: 'Axioms used',
-    /* A checkable title, from the counts now. */
-    title(ctx) {
-      const m = ctx.model, n = m.results.length;
-      const ax = new Set(m.nodes.filter(b => b.k === 'ax').map(b => b.id));
-      const lean = m.results.filter(r => m.info[r.id].leanAxioms.length).length;
-      const map = m.results.filter(r => !m.info[r.id].leanAxioms.length && [...m.info[r.id].ancestors].some(a => ax.has(a))).length;
-      if (!n) return 'Which axioms each result uses, in Lean and on the map';
-      return `${lean} of the ${n} results reach a starting point in Lean. ${map} more have one above them only on the map`;
-    },
-    lede: 'A filled dot marks a premise in Lean. A ring marks a connection shown only on the map. Hover over a dot to see the proof path.',
-    how: 'The chart starts at the main theorem when one is specified, otherwise at the listed theorems. ' +
-      'It follows compiled proofs to hypotheses that match an axiom. ' +
-      'For finite quantum theory, the main theorem is quantum_theory in SourceReconstruction.lean.',
-    render(el, ctx) {
-      const m = ctx.model, info = m.info;
-      const cols = m.axioms.map(n => {
-        const label = (n.t.match(/^([A-Z]\d+)/) || [, n.id])[1];
-        const name = n.t.replace(/^[A-Z]\d+\.\s*/, '');
-        /* Only an axiom with a Lean statement can be reached by a Lean proof (see map/tools/status.js). */
-        const traced = (n.lean || []).length > 0;
-        return { id: n.id, node: n, label, name, traced, lean: 0, map: 0 };
-      });
-      if (!m.results.length || !cols.length) {
-        el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));
-        return null;
-      }
-
-      /* Rows: results grouped by part in reading order, by step inside a part. */
-      const groups = [];
-      m.PARTS.forEach(p => {
-        const rows = m.results.map((n, i) => ({ n, i })).filter(r => info[r.n.id].part === p.key)
-          .sort((a, b) => stepNum(a.n.s) - stepNum(b.n.s) || a.i - b.i).map(r => r.n);
-        if (rows.length) groups.push({ part: p, rows });
-      });
-      const cell = (n, c) => {
-        const i = info[n.id], lean = i.leanAxioms.includes(c.id), map = i.ancestors.has(c.id);
-        return { lean, map, state: lean ? 'lean' : map ? 'map' : 'none' };
-      };
-      const rowInfo = {};
-      let rings = 0;
-      m.results.forEach(n => {
-        const inLean = [], mapOnly = [];
-        cols.forEach(c => {
-          const s = cell(n, c);
-          if (s.lean) { inLean.push(c.label); c.lean++; }
-          else if (s.map) mapOnly.push(c.label);
-          if (s.map) c.map++;
-          if (s.state === 'map') rings++;
-        });
-        rowInfo[n.id] = { inLean, mapOnly };
-      });
-      const dots = cols.reduce((s, c) => s + c.lean, 0);
-
-      /* Legend for the two shapes, and a key to the column labels. */
-      el.append(K.legend([
-        { label: 'The Lean proof reaches this starting point', cat: 'checked', shape: 'dot', count: dots },
-        { label: 'Above the result on the map only', color: K.css('--muted'), shape: 'ring', count: rings }
-      ]));
-      const key = K.el('div', { class: 'legend', 'aria-label': 'Column key' });
-      cols.forEach(c => key.append(K.el('span', { class: 'item' }, [K.el('a', { href: K.mapLink(c.id),
-        html: `<b>${K.esc(c.label)}</b> ${K.esc(c.name)}` +
-          (!c.traced ? ' <span>(rings only)</span>' : '') })])));
-      el.append(key);
-
-      /* Geometry. */
-      const W = ctx.width, narrow = W < 720;
-      const fontRow = (narrow ? '11px ' : '12px ') + K.css('--font-display'), fontHead = '600 11px ' + K.css('--font-display');
-      const longest = Math.max(...m.results.map(n => K.measure(n.t, fontRow)));
-      const labelW = Math.min(Math.ceil(longest) + 20, Math.max(132, Math.floor(W * 0.32)), 420);
-      const colW = Math.max(23, Math.min(44, (W - labelW - 6) / cols.length));
-      const widths = cols.map(() => colW), xs = cols.map((_, i) => 2 + i * colW);
-      const x = 2 + colW * cols.length;
-      const headH = 30, totH = 20, groupH = 30, rowH = 18, footH = 28;
-      const layout = [];
-      let y = headH + 2 * totH + 6;
-      groups.forEach(g => {
-        layout.push({ type: 'group', g, y }); y += groupH;
-        g.rows.forEach(n => { layout.push({ type: 'row', n, g, y }); y += rowH; });
-      });
-      const gridTop = headH + 2 * totH + 6, gridBottom = y;
-      const H = y + footH;
-
-      const wrapper = K.el('div', { style: 'display:flex;width:100%;align-items:flex-start' });
-      const left = K.svg('svg', { width: labelW, height: H, viewBox: `0 0 ${labelW} ${H}`, role: 'group',
-        'aria-label': 'Results checked by machine, grouped by part, each a link to its box on the map',
-        style: 'position:sticky;left:0;z-index:1;background:var(--surface);flex-shrink:0' });
-      const right = K.svg('svg', { width: x + 4, height: H, viewBox: `0 0 ${x + 4} ${H}`, role: 'group',
-        'aria-label': `Grid of ${m.results.length} results by ${cols.length} columns: ${dots} filled dots where a ` +
-          `Lean proof reaches an axiom and ${rings} rings where only the map does. The table view lists them.` });
-      const fullW = labelW + x + 4;
-      for (const [panel, width] of [[left, labelW], [right, x + 4]]) {
-        panel.style.cssText = 'height:auto;min-width:0;flex:0 0 ' + (100 * width / fullW) + '%';
-      }
-      wrapper.append(left, right);
-      el.append(wrapper);
-
-      /* Hover bands: one row band in each svg and one column band. */
-      const bandL = K.svg('rect', { x: 0, width: labelW, height: rowH, style: 'fill:var(--hover)', visibility: 'hidden' });
-      const bandR = K.svg('rect', { x: 0, width: x + 4, height: rowH, style: 'fill:var(--hover)', visibility: 'hidden' });
-      const bandC = K.svg('rect', { y: 0, height: H, style: 'fill:var(--hover)', visibility: 'hidden' });
-      left.append(bandL); right.append(bandC, bandR);
-      const showRow = yy => { [bandL, bandR].forEach(b => { b.setAttribute('y', yy); b.setAttribute('height', rowH); b.setAttribute('visibility', 'visible'); }); };
-      const showCol = j => { bandC.setAttribute('x', xs[j]); bandC.setAttribute('width', widths[j]); bandC.setAttribute('visibility', 'visible'); };
-      const hide = () => [bandL, bandR, bandC].forEach(b => b.setAttribute('visibility', 'hidden'));
-
-      const colTip = c => {
-        const statement = c.traced ? 'Lean statement: ' + c.node.lean.join(', ')
-          : 'No Lean statement yet, so no Lean proof can reach it: this column shows rings only.';
-        return K.mapTitle(c.node.t, c.id) + `<div class="k">${K.esc(statement)}</div>` +
-          K.tipRow('Results reaching it in Lean', c.lean, 'checked') +
-          K.tipRow('Results with it above on the map', c.map);
-      };
-      const rowTip = n => {
-        const r = rowInfo[n.id];
-        return K.mapTitle(n.t, n.id) + `<div class="k">${K.esc(n.s || '')}</div>` +
-          K.tipRow('Reached in Lean', list(r.inLean), 'checked') + K.tipRow('Only on the map', list(r.mapOnly));
-      };
-
-      /* Column headers, top and bottom. */
-      [[headH - 10, 'top'], [gridBottom + 18, 'bottom']].forEach(([ty]) => {
-        cols.forEach((c, j) => {
-          const a = K.svg('a', { href: K.mapLink(c.id), 'aria-label': c.node.t });
-          a.append(K.svg('rect', { class: 'hit', x: xs[j], y: ty - 14, width: widths[j], height: 20, rx: 4 }),
-            K.svg('text', { x: xs[j] + widths[j] / 2, y: ty, 'text-anchor': 'middle', class: c.traced ? 'strong' : null,
-              style: c.traced ? null : 'font-weight:600', text: c.label }));
-          K.hover(a, () => colTip(c), () => showCol(j), hide);
-          right.append(a);
-        });
-      });
-      left.append(K.svg('text', { x: 0, y: headH - 10, class: 'strong', text: 'Result' }));
-
-      /* Totals: how many results reach each column in Lean, and on the map. */
-      [['lean', 'Reached in Lean'], ['map', 'Above on the map']].forEach(([kind, label], t) => {
-        const ty = headH + t * totH;
-        const mark = kind === 'lean'
-          ? K.svg('circle', { cx: 6, cy: ty + 10, r: 4.5, style: 'fill:var(--c-checked)' })
-          : K.svg('circle', { cx: 6, cy: ty + 10, r: 4, style: 'fill:none;stroke:var(--muted);stroke-width:1.5' });
-        left.append(mark, K.svg('text', { x: 18, y: ty + 14, class: kind === 'lean' ? 'ink' : null,
-          text: narrow ? (kind === 'lean' ? 'In Lean' : 'On map') : label + ' (results)' }));
-        cols.forEach((c, j) => {
-          const g = K.svg('g', {});
-          g.append(K.svg('rect', { class: 'hit', x: xs[j], y: ty, width: widths[j], height: totH, rx: 3 }),
-            K.svg('text', { x: xs[j] + widths[j] / 2, y: ty + 14, 'text-anchor': 'middle',
-              class: kind === 'lean' ? 'strong' : null, style: 'font-variant-numeric:tabular-nums', text: c[kind] }));
-          K.hover(g, () => colTip(c), () => showCol(j), hide);
-          right.append(g);
-        });
-      });
-      right.append(K.svg('line', { class: 'axis', x1: 0, x2: x + 4, y1: gridTop - 3, y2: gridTop - 3 }));
-      left.append(K.svg('line', { class: 'axis', x1: 0, x2: labelW, y1: gridTop - 3, y2: gridTop - 3 }));
-
-      /* Groups and rows. */
-      layout.forEach(it => {
-        if (it.type === 'group') {
-          const lab = it.g.part.label;
-          const fit = K.measure(lab, '600 12px ' + K.css('--font-display')) <= labelW - 4 ? lab
-            : K.clip(shortPart(lab), labelW - 4, '600 12px ' + K.css('--font-display'));
-          if (it !== layout[0]) {
-            left.append(K.svg('line', { class: 'grid', x1: 0, x2: labelW, y1: it.y + 4, y2: it.y + 4 }));
-            right.append(K.svg('line', { class: 'grid', x1: 0, x2: x + 4, y1: it.y + 4, y2: it.y + 4 }));
+  function matrix(el, { model: m, redraw }) {
+    const columns = m.axioms.map(n => ({ id: n.id, title: n.t, label: n.id.split('-')[0].toUpperCase() }))
+      .sort((a, b) => +a.label.slice(1) - +b.label.slice(1));
+    const rows = [], groups = [];
+    const table = K.el('table', { class: 'axiom-matrix', 'aria-label': 'Numbered axioms by proved map result' });
+    const head = K.el('tr', {}, [K.el('th', { scope: 'col' }, ['Map result',
+      K.el('span', { text: 'Results using each axiom' })])]);
+    for (const col of columns) {
+      col.count = K.el('span');
+      col.link = K.el('a', { href: K.mapLink(col.id) }, [col.label, col.count]);
+      K.hover(col.link, () => K.mapTitle(col.title, col.id) +
+        '<div class="k">' + K.plural(+col.count.textContent, 'visible result', 'visible results') + '</div>');
+      col.th = K.el('th', { scope: 'col' }, [col.link]);
+      head.append(col.th);
+    }
+    table.append(K.el('thead', {}, [head]));
+    for (const part of m.PARTS) {
+      const members = m.results.filter(n => m.info[n.id].part === part.key).sort((a, b) => step(a) - step(b));
+      if (!members.length) continue;
+      const body = K.el('tbody', {}, [K.el('tr', { class: 'matrix-group' }, [
+        K.el('th', { scope: 'rowgroup', colspan: columns.length + 1 }, [K.el('span', { text: part.label })])
+      ])]);
+      const group = { body, members: [] };
+      for (const n of members) {
+        const info = m.info[n.id], lean = [], map = [];
+        const kind = info.proofStatus;
+        const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
+        const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
+        for (const col of columns) {
+          const inProof = info.leanAxioms.includes(col.id);
+          const td = K.el('td');
+          if (inProof || info.ancestors.has(col.id)) {
+            (inProof ? lean : map).push(col.label);
+            td.className = inProof ? 'lean' : 'map';
+            const text = inProof ? 'In proof' : 'Map only';
+            td.append(K.el('span', { class: 'matrix-mark', 'aria-label': text, role: 'img' }));
+            const detail = inProof ? (info.axiomPaths[col.id]?.join(' → ') || 'Lean matches this premise.') :
+              'The map shows a connection. The indexed proof has no matching premise.';
+            K.hover(td, () => K.mapTitle(col.title, col.id) + K.mapTitle(n.t, n.id) +
+              '<div class="k">' + K.esc(detail) + '</div>',
+              () => col.th.classList.add('active'), () => col.th.classList.remove('active'));
           }
-          const t = K.svg('text', { x: 0, y: it.y + 22, class: 'title', text: fit });
-          const n = it.g.rows.length;
-          t.append(K.svg('title', { text: `${lab}: ${K.plural(n, 'result', 'results')}` }));
-          left.append(t);
-          if (it.g.rows.every(r => cols.every(c => cell(r, c).state === 'none')))
-            right.append(K.svg('text', { x: 4, y: it.y + 22, text: narrow ? 'No axiom above these' : 'No axiom is above these results on the map' }));
-          return;
+          tr.append(td);
         }
-        const n = it.n;
-        const a = K.svg('a', { href: K.mapLink(n.id), 'aria-label': n.t });
-        a.append(K.svg('rect', { x: 0, y: it.y, width: labelW, height: rowH, fill: 'transparent' }),
-          K.svg('text', { x: 4, y: it.y + 13, class: 'ink', style: narrow ? null : 'font-size:12px', text: K.clip(n.t, labelW - 10, fontRow) }));
-        K.hover(a, () => rowTip(n), () => showRow(it.y), hide);
-        left.append(a);
-        cols.forEach((c, j) => {
-          const s = cell(n, c), cx = xs[j] + widths[j] / 2, cy = it.y + rowH / 2;
-          const g = K.svg('g', {});
-          g.append(K.svg('rect', { x: xs[j], y: it.y, width: widths[j], height: rowH, fill: 'transparent' }));
-          if (s.state === 'lean') g.append(K.svg('circle', { cx, cy, r: 4.5, style: 'fill:var(--c-checked)' }));
-          else if (s.state === 'map') g.append(K.svg('circle', { cx, cy, r: 4, style: 'fill:none;stroke:var(--muted);stroke-width:1.5' }));
-          const path = info[n.id].axiomPaths[c.id];
-          const say = s.lean ? (path ? path.join(' → ') : 'Lean matches this premise.')
-            : s.map ? 'The map shows a connection. The indexed proof has no matching premise.'
-            : 'No connection to this result.';
-          K.hover(g, () => K.mapTitle(c.node.t, c.id) + ' for ' + K.mapTitle(n.t, n.id) + `<div class="k">${K.esc(say)}</div>`,
-            () => { showRow(it.y); showCol(j); }, hide);
-          right.append(g);
-        });
-      });
+        const row = { id: n.id, title: n.t, part: part.label, kind, status: kinds[kind],
+          lean: list(lean), map: list(map), search: (n.t + ' ' + n.id).toLowerCase(), tr };
+        rows.push(row);
+        group.members.push(row);
+        body.append(tr);
+      }
+      groups.push(group);
+      table.append(body);
+    }
 
-      /* Table view: per result, the axioms reached in Lean and those only on the map. */
-      const rows = [];
-      groups.forEach(g => g.rows.forEach(n => rows.push({ id: n.id, title: n.t, step: n.s || '',
-        part: shortPart(g.part.label), lean: list(rowInfo[n.id].inLean), map: list(rowInfo[n.id].mapOnly),
-        nLean: rowInfo[n.id].inLean.length, nMap: rowInfo[n.id].mapOnly.length })));
+    const grid = K.el('div', { class: 'matrix-scroll', role: 'region', tabindex: 0,
+      'aria-label': 'Scroll through results and numbered axioms' }, [table]);
+    grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
+    const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of A1–A26' })]);
+    key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));
+    const input = K.el('input', { type: 'search', placeholder: 'Find a result or MapID',
+      'aria-label': 'Filter results by title or MapID' });
+    const tabs = K.el('div', { class: 'proof-filters', role: 'group', 'aria-label': 'Proof status' });
+    const count = K.el('span', { class: 'proof-count', role: 'status' });
+    const empty = K.el('p', { class: 'empty', text: 'No matching results. Clear the search or select All results.' });
+    const query = new URLSearchParams(location.search);
+    let selected = '';
+    for (const [kind, label] of Object.entries(kinds)) {
+      const total = rows.filter(r => !kind || r.kind === kind).length;
+      if (total && query.get('results') === kind) selected = kind;
+      const button = K.el('button', { type: 'button', class: 'btn', 'data-proof': kind,
+        disabled: !total ? '' : null }, [label, K.el('b', { text: total })]);
+      button.addEventListener('click', () => {
+        selected = kind;
+        const url = new URL(location.href);
+        if (kind) url.searchParams.set('results', kind); else url.searchParams.delete('results');
+        if (url.protocol !== 'file:') history.replaceState(history.state, '', url);
+        redraw();
+      });
+      tabs.append(button);
+    }
+    input.addEventListener('input', redraw);
+    el.before(K.el('div', { class: 'proof-tools' }, [tabs, input]), count);
+
+    // Keep the grid and its links across keystrokes. Recompute only visible
+    // rows and the 26 counts, including when viewing the compact list.
+    return () => {
+      K.tip.hide();
+      for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.proof === selected));
+      const q = input.value.trim().toLowerCase();
+      const visible = rows.filter(r => {
+        r.tr.hidden = (!!selected && selected !== r.kind) || !r.search.includes(q);
+        return !r.tr.hidden;
+      });
+      for (const g of groups) g.body.hidden = !g.members.some(r => !r.tr.hidden);
+      for (const col of columns) {
+        const n = visible.filter(r => m.info[r.id].leanAxioms.includes(col.id)).length;
+        col.count.textContent = n;
+        col.link.setAttribute('aria-label', col.title + ', ' + K.plural(n, 'result', 'results'));
+      }
+      count.textContent = visible.length + ' of ' + rows.length + ' results';
+      el.append(visible.length ? grid : empty, key);
       return {
         columns: [
           { key: 'title', label: 'Result', link: r => K.mapLink(r.id) },
-          { key: 'step', label: 'Step' },
           { key: 'part', label: 'Part' },
+          { key: 'status', label: 'Proof status' },
           { key: 'lean', label: 'Reached in Lean' },
-          { key: 'map', label: 'Only on the map' },
-          { key: 'nLean', label: 'In Lean', num: true },
-          { key: 'nMap', label: 'Map only', num: true }
+          { key: 'map', label: 'Only on the map' }
         ],
-        rows
+        rows: visible
       };
+    };
+  }
+
+  StatusPage.add({
+    id: 'axioms', order: 5, short: 'A1–A26 by result', tableLabel: 'Compact list',
+    title: 'Which numbered axioms does each proof use?',
+    lede: 'A filled dot marks a premise reached in the Lean proof. A ring marks a connection found only on the map. ' +
+      'Select a result or a column heading to open it on the map.',
+    how: 'Each row follows the main theorem when the map names one. Otherwise it follows all the listed theorems. ' +
+      'The index traces proof terms to named hypotheses, including the reviewed groups of hypotheses. ' +
+      'A blank row alone does not establish that a proof is free of physical assumptions.',
+    render(el, ctx) {
+      if (!ctx.model.results.length || !ctx.model.axioms.length) {
+        el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));
+        return;
+      }
+      if (!charts.has(el)) charts.set(el, matrix(el, ctx));
+      return charts.get(el)();
     }
   });
 })();

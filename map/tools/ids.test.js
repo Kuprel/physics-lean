@@ -37,7 +37,8 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
   for (const [id, axioms] of Object.entries(status.leanAxioms)) {
     current(id);
     axioms.forEach(current);
-    assert.deepEqual(Object.keys(status.axiomPaths[id] || {}).sort(), Array.from(axioms), id);
+    const ordered = Object.keys(status.axiomPaths[id] || {}).sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10));
+    assert.deepEqual(ordered, Array.from(axioms), id);
   }
   for (const id of Object.keys(status.axiomPaths)) current(id);
   for (const mod of status.modules) mod.boxes.forEach(current);
@@ -95,7 +96,11 @@ test('the map shows every declaration type, named input and direct premise', () 
   const visible = new Set(layout.compute(nodes).edges.filter(e => !e.shortcut).map(e => e.from + '>' + e.to));
   for (const n of nodes) for (const ref of n.lean || []) {
     const d = declarations[ref];
-    assert.ok(d.signature && d.text && d.line > 0, ref);
+    assert.ok(d.text && d.line > 0, ref);
+    if (!d.signature) {
+      assert.match(status.proofAudit.snapshot, /^[a-f0-9]{40}$/);
+      assert.ok(d.text.includes(ref.split('.').pop().split(':').pop()), ref);
+    }
     for (const hyp of d.hyps) {
       const src = declarations[hyp] || inputs[hyp];
       assert.ok(src?.text && src.line > 0, hyp);
@@ -1148,13 +1153,16 @@ test('Status keeps all results and their actual Lean paths when there are no inp
   const table = chart.render(parent, { model: noColumns, status });
   assert.equal(table.rows.length, model.ledger().rows.length);
   assert.equal(new Set(table.rows.map(r => r.id)).size, table.rows.length);
-  assert.equal(table.rows.filter(r => r.proof === 'From axioms').length, model.counts.strict);
-  assert.match(parent.children[0].children[0].children[0], /quantum theory/);
+  assert.equal(table.rows.filter(r => r.proof === 'From axioms').length, model.counts.numbered);
+  assert.equal(table.rows.filter(r => r.proof === 'Standard Lean only').length, model.counts.standard);
+  assert.match(parent.children[0].children[0].children[0], /Mathematical foundations/);
   assert.doesNotMatch(chart.lede({ model: noColumns }), /0 distinct assumptions/);
   for (const r of table.rows) {
     const m = model.info[r.id];
     assert.deepEqual(Array.from(r.inputs, a => a.href), Array.from(m.leanAxioms, kit.mapLink));
-    if (!m.hasFoundation && byId[r.id].k === 'pr') assert.equal(r.proof, 'No indexed axiom path');
+    if (m.grayInputs?.length) assert.equal(r.proof, 'Gray result upstream', r.id);
+    else if (m.proofStatus === 'standard') assert.equal(r.proof, 'Standard Lean only', r.id);
+    else if (!m.hasFoundation && byId[r.id].k === 'pr') assert.equal(r.proof, 'No indexed axiom path', r.id);
   }
 });
 

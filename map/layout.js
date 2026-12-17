@@ -1,28 +1,49 @@
-/* Proof map layout: grid positions to pixels, edge ports, and edge routes that go around boxes.
+/* Proof map layout: layered placement and curved links around results and headings.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  const G = { COLW: 200, NODEW: 164, ROWH: 108, NODEH: 68, MX: 42, ROW1_Y: 58, PAD: 10 };
+  const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420, ROW1_Y: 352, PAD: 19,
+    SIDE: 334, AXW: 196, AXH: 104, MARGIN: 22, ROOTW: 1490, ROOTH: 186 };
 
-  // Leave a separate caption band above each group of inputs.
-  const bands = [3, 5];
+  // More room for links that fan out from the axioms and the main results.
+  // The open problems have no incoming arrows and can sit closer together.
   function rowTop(r) {
-    return G.ROW1_Y + (r - 1) * G.ROWH + 52 * bands.filter(start => r >= start).length;
+    if (r === 0) return 36;
+    return G.ROW1_Y + (r - 1) * G.ROWH + 85 * Math.min(3, Math.max(0, r - 2)) + (r > 13 ? 55 : 0)
+      - 56 * Math.max(0, r - 32);
   }
 
   function place(nodes) {
     let maxC = 0, maxR = 0;
     nodes.forEach(n => { maxC = Math.max(maxC, n.c); maxR = Math.max(maxR, n.r); });
+    // Allow space for both the mathematical results and the physical
+    // applications on either side of them. Keep the lower rows centered.
+    const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (21.5 - maxC) / 2) : 0;
+    maxC += 2 * insetPr;
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
     const H = rowTop(maxR) + G.NODEH + 30;
-    const byId = {}, rows = {};
+    const byId = {}, rows = {}, sides = [[], []];
+    const last = Math.max(0, ...nodes.filter(n => n.k === 'op').map(n => n.c));
+    const inset = { op: (maxC - last) / 2, pr: insetPr };
+    const lastProof = Math.max(3, ...nodes.filter(n => n.k === 'pr').map(n => n.r));
     nodes.forEach(n => {
-      const b = { x: Math.round(G.MX + n.c * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
-      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.group = n.researchGroup;
+      const b = { x: Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
+      if (n.k === 'logic') {
+        b.w = G.ROOTW; b.h = G.ROOTH; b.x = (W - b.w) / 2;
+      } else if (n.k === 'ax') {
+        const i = parseInt(n.id.slice(1), 10) - 1;
+        b.side = i < 13 ? 0 : 1;
+        b.w = G.AXW; b.h = G.AXH;
+        b.x = b.side ? W - G.MARGIN - b.w : G.MARGIN;
+        b.y = Math.round(rowTop(3) + (rowTop(lastProof) - rowTop(3)) * (i % 13) / 12 + (G.NODEH - b.h) / 2);
+        sides[b.side][i % 13] = b;
+      }
+      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.k = n.k; b.group = n.researchGroup;
+      b.math = !!n.mathReview;
       byId[n.id] = b;
-      (rows[n.r] = rows[n.r] || []).push(b);
+      if (n.k !== 'ax') (rows[n.r] = rows[n.r] || []).push(b);
     });
     Object.keys(rows).forEach(r => rows[r].sort((a, b) => a.x - b.x));
-    return { byId, rows, W, H };
+    return { byId, rows, W, H, inset, sides };
   }
 
   function parseEdges(nodes) {
@@ -36,8 +57,8 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Quantum theory', 1.5, 9, 2.45, ['a1-preparation-mixtures', 'a18-transformation-restriction', 'shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
-    ['Space and time', 14.5, 7, 2.55, ['a19-local-relativity', 'a26-no-arbitrarily-strong-shielding', 'mass-shell']],
+    ['Quantum theory', 1.5, 9, 2.45, ['shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
+    ['Space and time', 14.5, 7, 2.55, ['invariant-speed', 'mass-shell']],
     ['Gravity and horizons', 13, 9, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
     ['Particles', 5.65, 12, 1.2, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
     ['Measurement', 0.20, 13, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
@@ -62,11 +83,16 @@
       if (!groups.has(b.group)) groups.set(b.group, []);
       groups.get(b.group).push(b.id);
     }
-    const research = [...groups].map(([name, ids], i) => ['Open · ' + name, 3 * i + 1, 33, 2.85, ids]);
-    return [...sections, ...research].map(([name, col, r, room, ids]) => {
-      const cx = G.MX + col * G.COLW + G.NODEW / 2, w = room * G.COLW;
-      return { id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH };
-    });
+    const heading = (name, ids, r, cx, w) =>
+      ({ id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH });
+    const subjects = sections.map(([name, col, r, room, ids]) =>
+      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, room * 212));
+    for (const [name, ids] of groups) {
+      const xs = ids.map(id => P.byId[id].cx);
+      const left = Math.min(...xs), right = Math.max(...xs);
+      subjects.push(heading('Open · ' + name, ids, 33, (left + right) / 2, right - left + G.NODEW));
+    }
+    return subjects;
   }
 
   // An overview may omit a direct link only if a longer path remains. Keep
@@ -85,156 +111,333 @@
     }
   }
 
-  // Reserve the middle for a straight continuation and put the branches in
-  // destination order on either side. Keep arrowheads clear of corner badges.
-  function ports(groups, P, other, key) {
-    // Stagger incoming and outgoing branches so two links exchanging
-    // columns don't trace the same vertical segment between rows.
-    const spacing = key === 'tx' ? 28 : 20;
+  // The first deductions span the whole width, before the subject columns
+  // begin. Move them into the slots nearest their inputs and uses.
+  function orderInputs(P, inc, out) {
+    // Penalize a long horizontal jump most when the rows are close.
+    function cost(b, x) {
+      const span = n => (n.cx - x) ** 2 / Math.max(G.ROWH, Math.abs(n.cy - b.cy));
+      let sum = 0;
+      for (const e of inc[b.id] || []) sum += span(P.byId[e.from]);
+      for (const e of out[b.id] || []) sum += span(P.byId[e.to]);
+      return sum;
+    }
+    for (const r of [3, 4, 5, 4, 3]) {
+      const row = P.rows[r];
+      if (!row || row.some(b => b.k === 'ax' || b.k === 'op')) continue;
+      for (let i = 0; i < row.length; i++) {
+        for (let j = i + 1; j < row.length; j++) {
+          const a = row[i], b = row[j];
+          if (a.math || b.math) continue;
+          if (cost(a, b.cx) + cost(b, a.cx) + 8 >= cost(a, a.cx) + cost(b, b.cx)) continue;
+          [a.x, b.x] = [b.x, a.x];
+          [a.cx, b.cx] = [b.cx, a.cx];
+          [row[i], row[j]] = [b, a];
+        }
+      }
+    }
+  }
+
+  // Reserve a central span for the mathematics in each layer. Split the
+  // remaining results and headings where they fit with the least sideways
+  // movement. Preserve subject order and space for arrows between boxes.
+  function centerMath(P, boxes) {
+    const core = boxes.filter(b => b.math);
+    if (!core.length) return;
+    const rest = boxes.filter(b => !b.math);
+    const gap = 58, margin = G.SIDE + 48, middle = P.W / 2;
+    const r = core[0].r, pitch = G.COLW + 31 * Math.sin(r * 1.7);
+    const half = ((core.length - 1) * pitch + G.NODEW) / 2;
+    const desired = middle + 146 * Math.sin(r * 1.16);
+    const width = list => list.reduce((s, b) => s + b.w + gap, 0);
+    let split, center, score = Infinity;
+    for (let i = 0; i <= rest.length; i++) {
+      const left = margin + width(rest.slice(0, i)) + half;
+      const right = P.W - margin - width(rest.slice(i)) - half;
+      if (left > right) continue;
+      const x = Math.max(left, Math.min(right, desired));
+      const cost = 3 * Math.abs(x - desired) + rest.reduce((sum, b, j) =>
+        sum + Math.max(0, j < i ? b.cx - middle : middle - b.cx), 0);
+      if (cost < score) { score = cost; split = i; center = x; }
+    }
+    if (split == null) throw Error('No space for the mathematical results in row ' + r);
+    const put = (b, x) => { b.x = Math.round(x); b.cx = b.x + b.w / 2; };
+    core.forEach((b, i) => put(b, center - half + i * pitch));
+    function spread(list, start, end, home) {
+      const spare = end - start - width(list) + gap;
+      let x = start;
+      list.forEach((b, i) => {
+        const position = Math.max(0, Math.min(1, (b.cx - home) / (middle - margin)));
+        const weight = 0.6 * position + 0.4 * (i + 0.5) / list.length;
+        put(b, x + spare * weight);
+        x += b.w + gap;
+      });
+    }
+    spread(rest.slice(0, split), margin, center - half - gap, margin);
+    spread(rest.slice(split), center + half + gap, P.W - margin, middle);
+  }
+
+  // The hand-placed rows define the reading order. Pull each result a little
+  // toward its neighbours, keeping the foundations and research tables rigid.
+  function arrange(P, edges) {
+    const layers = {};
+    for (const b of [...Object.values(P.byId), ...P.headings])
+      if (b.k !== 'ax') (layers[b.r] ||= []).push(b);
+    const pull = {};
+    function attract(a, b) {
+      const p = pull[a.id] ||= { x: 0, y: 0, weight: 0 };
+      const dr = b.r - a.r, dx = (b.cx - a.cx) / G.COLW;
+      const w = 1 / (Math.abs(dr) + 0.3 * Math.abs(dx));
+      p.x += w * Math.tanh(dx);
+      p.y += w * Math.sign(dr);
+      p.weight += w;
+    }
+    for (const e of edges) {
+      const a = P.byId[e.from], b = P.byId[e.to];
+      attract(a, b); attract(b, a);
+    }
+    for (const boxes of Object.values(layers)) {
+      boxes.sort((a, b) => a.x - b.x);
+      centerMath(P, boxes);
+      boxes.sort((a, b) => a.x - b.x);
+      const centers = boxes.map(b => b.cx);
+      boxes.forEach((b, i) => {
+        if (b.ids || !b.r || b.k === 'op') return;
+        const p = pull[b.id];
+        // Each neighbour can use half of the spare gap, never the routing space.
+        const extra = j => Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - 58) / 2);
+        const left = i ? extra(i - 1) : b.x - G.SIDE - 48;
+        const right = i + 1 < boxes.length ? extra(i + 1) : P.W - b.x - b.w - G.SIDE - 48;
+        const dx = p ? 120 * p.x / (0.7 + p.weight) : 0;
+        b.x += Math.round(Math.max(-left, Math.min(right, dx)));
+        b.cx = b.x + b.w / 2;
+        const dy = p ? 25 * p.y / (0.5 + p.weight) : 0;
+        // A shallow wave breaks ties between nodes with the same pull. Bound
+        // the offset to keep even the closest adjacent rows clear of arrows.
+        const wave = Math.sin(b.cx / 157 + b.r * 1.4) + 0.6 * Math.cos(b.cx / 97 + 4.1 * b.r);
+        const offset = Math.tanh((dy + 27 * wave) / 25);
+        const open = Math.abs(rowTop(b.r + Math.sign(offset)) - rowTop(b.r));
+        b.y += Math.round(offset * Math.min(70, (open - G.NODEH - 44) / 2));
+        b.cy = b.y + b.h / 2;
+      });
+    }
+    for (const row of Object.values(P.rows)) row.sort((a, b) => a.x - b.x);
+    return layers;
+  }
+
+  // Spread a fan in the order in which the paths leave the row. The ends of
+  // the fan stay inside the node, clear of the status and task badges.
+  function ports(groups, P, outgoing) {
+    const next = e => e.points.at(outgoing ? 1 : -2).x;
     for (const [id, edges] of Object.entries(groups)) {
-      const b = P.byId[id];
-      if (!b.r) continue;
-      const target = e => e.lane ?? P.byId[e[other]].cx;
-      edges.sort((p, q) => target(p) - target(q) || P.byId[p[other]].r - P.byId[q[other]].r);
-      const n = edges.length;
-      const mid = edges.findIndex(e => target(e) === b.cx && !e.shortcut);
-      const pivot = mid < 0 ? (n - 1) / 2 : mid;
+      const b = P.byId[id], mid = (edges.length - 1) / 2;
+      if (b.k === 'ax') continue;
+      const step = Math.min(b.k === 'logic' ? 110 : outgoing ? 22 : 26, (b.w - 54) / Math.max(1, 2 * mid));
+      edges.sort((a, b) => next(a) - next(b));
       edges.forEach((e, i) => {
-        const count = i < pivot ? pivot : n - 1 - pivot;
-        e[key] = Math.round(b.cx + (i - pivot) * Math.min(spacing, (b.w / 2 - 26) / Math.max(count, 1)));
+        const x = b.cx + Math.round((i - mid) * step);
+        e.points.at(outgoing ? 0 : -1).x = x;
+        if (outgoing) e.sx = x;
+        else {
+          e.tx = x;
+          e.headWidth = Math.min(10, step * 0.88);
+        }
       });
     }
   }
 
-  // A long connection uses one vertical lane through all intermediate rows.
-  // Prefer a straight continuation or a lane in the nearest free gutter. Short
-  // connections choose first so their local routes stay close to the boxes.
-  function lanes(edges, P) {
-    const occupied = {}, runs = {}, obstacles = Object.values(P.byId).concat(P.headings);
-    function run(r, x, end) {
-      if (x !== end) (runs[r] ||= []).push([Math.min(x, end), Math.max(x, end)]);
+  // Each long link gets its own passage through each intervening row.
+  // Ordered minimum-cost matching spreads parallel links without changing
+  // their left-to-right order or sending them around the outside of the map.
+  function passages(blocks, width, count) {
+    const gaps = [];
+    let left = G.SIDE + G.PAD;
+    for (const o of [...blocks, { x: width - G.SIDE, w: 0 }]) {
+      const right = o.x - G.PAD;
+      if (right > left) gaps.push([left, right]);
+      left = Math.max(left, o.x + o.w + G.PAD);
     }
-    const span = e => P.byId[e.to].r - P.byId[e.from].r;
-    for (const e of [...edges].sort((a, b) => !!a.shortcut - !!b.shortcut || span(a) - span(b))) {
-      const a = P.byId[e.from], b = P.byId[e.to];
-      if (span(e) === 1) { run(a.r, e.sx, e.tx); continue; }
-      const blocked = obstacles.filter(o => o.r > a.r && o.r < b.r);
-      const used = [], cuts = [];
-      for (let r = a.r + 1; r < b.r; r++) used.push(...(occupied[r] || []));
-      // Only the gaps strictly inside this span must be crossed. The
-      // first and last gaps have their own track ordering below.
-      for (let r = a.r + 1; r < b.r - 1; r++) cuts.push(...(runs[r] || []));
-      let best = Infinity;
-      function consider(x) {
-        if (!a.r && (x < a.x || x > a.x + a.w)) return;
-        if (blocked.some(o => x > o.x - G.PAD && x < o.x + o.w + G.PAD)) return;
-        const dx = Math.abs(x - e.sx), dy = Math.abs(x - e.tx);
-        let cost = dx + dy + 0.1 * Math.min(dx, dy) + (dx && dy ? 40 : 0);
-        if (cost >= best) return;
-        for (const v of used) {
-          const gap = Math.abs(v - x);
-          if (gap < 6) cost += P.W;
-          cost += Math.max(0, 9 - gap) * 25;
-        }
-        if (cost >= best) return;
-        // Count crossings on the vertical run and on both horizontal arms.
-        // A detour of up to one box height is worth avoiding a crossing.
-        for (const [lo, hi] of cuts) if (x > lo && x < hi) cost += G.NODEH;
-        for (const v of occupied[a.r] || []) if ((e.sx - v) * (x - v) < 0) cost += G.NODEH;
-        for (const v of occupied[b.r] || []) if ((e.tx - v) * (x - v) < 0) cost += G.NODEH;
-        if (cost < best) { best = cost; e.lane = x; }
-      }
-      consider(e.sx); consider(e.tx);
-      // Sample across the 16px left between adjacent padded boxes.
-      for (let x = 12; x <= P.W - 12; x += 4) consider(x);
-      for (let r = a.r + 1; r < b.r; r++) (occupied[r] ||= []).push(e.lane);
+    const room = gaps.reduce((sum, [a, b]) => sum + b - a, 0);
+    if (!room) throw new Error('No room for links through this row');
+    const step = Math.min(12, room / count);
+    const slots = [];
+    for (const [a, b] of gaps) {
+      const n = Math.floor((b - a) / step);
+      for (let i = 0; i <= n; i++) slots.push((a + b) / 2 + (i - n / 2) * step);
+    }
+    return slots;
+  }
 
-      run(a.r, e.sx, e.lane);
-      run(b.r - 1, e.lane, e.tx);
+  function match(points, slots) {
+    const n = points.length, m = slots.length;
+    for (const p of points) p.aim = (p.before.x + p.after.x) / 2;
+    points.sort((a, b) => a.aim - b.aim);
+    // cost[j] is the cheapest assignment using the first j slots. Keep the
+    // decisions so we can recover all the chosen slots in reverse order.
+    const cost = new Float64Array(m + 1), take = new Uint8Array(n * m);
+    for (let i = 0; i < n; i++) {
+      let prev = cost[i];
+      cost[i] = Infinity;
+      for (let j = i; j <= m - n + i; j++) {
+        const assign = prev + (slots[j] - points[i].aim) ** 2;
+        prev = cost[j + 1];
+        if (assign < cost[j]) {
+          cost[j + 1] = assign;
+          take[i * m + j] = 1;
+        } else cost[j + 1] = cost[j];
+      }
+    }
+    for (let i = n - 1, j = m - 1; i >= 0; j--) {
+      if (j < i) throw new Error('Cannot place all links in row ' + points[i].r);
+      if (take[i * m + j]) points[i--].x = slots[j];
     }
   }
 
-  // Allocate horizontal tracks between each pair of rows. Two non-overlapping
-  // runs can reuse a track. For a fan, keep the longest run closest to its hub.
-  function tracks(edges, P) {
-    const gaps = {};
-    function add(e, r, x, end, key) {
-      if (x === end) return;
-      const lo = Math.min(x, end), hi = Math.max(x, end);
-      (gaps[r] ||= []).push({ e, key, x, end, lo, hi });
-    }
+  function routeRows(P, layers, edges, inc, out) {
+    const rows = [];
     for (const e of edges) {
       const a = P.byId[e.from], b = P.byId[e.to];
-      add(e, a.r, e.sx, e.lane ?? e.tx, 'exit');
-      if (e.lane != null) add(e, b.r - 1, e.lane, e.tx, 'entry');
-    }
-    for (const [r, spans] of Object.entries(gaps)) {
-      const y0 = rowTop(+r) + G.NODEH + 10;
-      const y1 = rowTop(+r + 1) - 13 - (bands.includes(+r + 1) ? 52 : 0);
-      const rows = [];
-      const overlap = (p, q) => p.lo < q.hi + 9 && q.lo < p.hi + 9;
-      const inside = (x, s) => x > s.lo && x < s.hi;
-      // Crossings when a is above b occur at the start of b or the end of a.
-      // A shared vertical segment is harder to follow than a crossing.
-      const crosses = (a, b) => Math.abs(a.end - b.x) < 5 ? 10 : Number(inside(b.x, a)) + Number(inside(a.end, b));
-      spans.sort((a, b) => (a.hi - a.lo) - (b.hi - b.lo));
-      for (const s of spans) {
-        let best = Infinity, at = 0, insert = true;
-        for (let i = 0; i <= rows.length; i++) {
-          const reuse = rows[i] && !rows[i].some(t => overlap(t, s));
-          let cost = reuse ? 0 : 1.5;
-          rows.forEach((row, j) => row.forEach(t => {
-            cost += j < i ? crosses(t, s) : crosses(s, t);
-          }));
-          if (cost < best) { best = cost; at = i; insert = !reuse; }
-        }
-        if (insert) rows.splice(at, 0, [s]); else rows[at].push(s);
+      e.points = [{ x: a.cx, y: a.y + a.h, r: a.r, id: a.id }];
+      for (let r = a.r + 1; r < b.r; r++) {
+        const p = { r, x: a.cx + (b.cx - a.cx) * (r - a.r) / (b.r - a.r), y: rowTop(r) + G.NODEH / 2 };
+        (rows[r] ||= []).push(p);
+        e.points.push(p);
       }
-      const step = Math.min(9, (y1 - y0) / Math.max(1, rows.length - 1));
-      rows.forEach((row, i) => row.forEach(s => {
-        s.e[s.key] = Math.round((y0 + y1 + step * (2 * i - rows.length + 1)) * 50) / 100;
-      }));
+      e.points.push({ x: b.cx, y: b.y - 16, r: b.r, id: b.id });
+      for (let i = 1; i < e.points.length - 1; i++) {
+        e.points[i].before = e.points[i - 1];
+        e.points[i].after = e.points[i + 1];
+      }
+    }
+    const slots = rows.map((ps, r) => passages(layers[r] || [], P.W, ps.length));
+    // Sweep from both ends so the position of a bend reflects both endpoints.
+    for (let pass = 0; pass < 6; pass++) {
+      for (let i = 0; i < rows.length; i++) {
+        const r = pass % 2 ? rows.length - i - 1 : i;
+        if (rows[r]) match(rows[r], slots[r]);
+      }
+      ports(inc, P, false);
+      ports(out, P, true);
     }
   }
 
-  // Rounded elbows stay within the reserved clearance on both incident runs.
-  function route(e, P) {
-    const a = P.byId[e.from], b = P.byId[e.to];
-    const pts = [[e.sx, a.y + a.h]];
-    if (e.exit != null) pts.push([e.sx, e.exit], [e.lane ?? e.tx, e.exit]);
-    if (e.entry != null) pts.push([e.lane, e.entry], [e.tx, e.entry]);
-    pts.push([e.tx, b.y]);
-    e.pts = pts;
-    const tip = b.y, path = pts.slice(0, -1).concat([[e.tx, tip - 5]]);
-    let d = 'M' + path[0];
-    const dist = (p, q) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]);
-    for (let i = 1; i < path.length - 1; i++) {
-      const p = path[i], a = path[i - 1], b = path[i + 1];
-      const radius = Math.min(8, dist(p, a) / 2, dist(p, b) / 2);
-      const toward = q => p.map((v, j) => +(v + Math.sign(q[j] - v) * radius).toFixed(2));
-      d += 'L' + toward(a) + 'Q' + p + ' ' + toward(b);
+  // Before moving sideways past a neighbouring box, clear its bottom
+  // (or top, working back from the arrow). Otherwise draw a free curve.
+  function shoulder(a, b, row, sign) {
+    const dx = b.x - a.x, dir = Math.sign(dx);
+    let y = a.y, run = Math.abs(dx);
+    for (const o of row || []) {
+      if (o.id === a.id || o.x - G.PAD >= Math.max(a.x, b.x) ||
+          o.x + o.w + G.PAD <= Math.min(a.x, b.x)) continue;
+      const end = sign > 0 ? o.y + o.h + 14 : o.y - 14;
+      if (sign * (end - a.y) <= 0) continue;
+      y = sign > 0 ? Math.max(y, end) : Math.min(y, end);
+      run = Math.min(run, (dir > 0 ? o.x - a.x : a.x - o.x - o.w) - G.PAD);
     }
-    e.d = d + 'L' + path[path.length - 1];
-    e.head = [[e.tx, tip], [e.tx - 3.5, tip - 7], [e.tx + 3.5, tip - 7]].join(' ');
+    if (y === a.y) return null;
+    const move = Math.abs(dx) * (y - a.y) / (b.y - a.y);
+    return [a.x + dir * Math.max(0, Math.min(run * 0.81, move)), y];
+  }
+
+  // Monotone cubic interpolation. Each segment and both of its control
+  // points stay in the empty rectangle between consecutive waypoints.
+  function route(e, layers) {
+    const round = v => Math.round(v * 100) / 100;
+    const pts = [[e.sx, e.points[0].y]];
+    for (let i = 1; i < e.points.length; i++) {
+      const a = e.points[i - 1], b = e.points[i];
+      const exit = shoulder(a, b, layers[a.r], 1);
+      const entry = shoulder(b, a, layers[b.r], -1);
+      if (exit) pts.push(exit.map(round));
+      if (entry) pts.push(entry.map(round));
+      pts.push([round(b.x), b.y]);
+    }
+    // End in a short vertical stem so wide curves enter the arrow cleanly.
+    const tip = pts.at(-1)[1] + 16;
+    pts.push([e.tx, tip - 6]);
+    delete e.points;
+    const slopes = pts.slice(1).map(([x, y], i) => (x - pts[i][0]) / (y - pts[i][1]));
+    function tangent(i) {
+      const a = slopes[i - 1], b = slopes[i];
+      return a * b > 0 ? 2 * a * b / (a + b) : 0;
+    }
+    let d = 'M' + pts[0];
+    for (let i = 1; i < pts.length; i++) {
+      const [x, y] = pts[i - 1], [u, v] = pts[i];
+      const h = (v - y) / (Math.abs(u - x) > 2 * (v - y) ? 2 : 3);
+      d += 'C' + [x + h * tangent(i - 1), y + h, u - h * tangent(i), v - h, u, v].map(round);
+    }
+    finish(e, d, pts, tip);
+  }
+
+  function finish(e, d, pts, tip) {
+    e.pts = [...pts, [e.tx, tip]];
+    e.d = d;
+    const half = e.headWidth / 2;
+    e.head = [[e.tx, tip], [e.tx - half, tip - 10], [e.tx + half, tip - 10]].join(' ');
+  }
+
+  // A source on either side can be below its destination. Turn in the
+  // clear strip beside the proofs, cross in the gap above the target row,
+  // then enter from above using the same ports as proof-to-proof arrows.
+  function routeSides(P, layers, out, sides) {
+    const rows = {};
+    for (const b of P.sides.flat()) {
+      const fan = out[b.id] || [];
+      fan.sort((p, q) => P.byId[p.to].cy - P.byId[q.to].cy);
+      fan.forEach((e, i) => {
+        const mid = (fan.length - 1) / 2;
+        e.sx = b.side ? b.x : b.x + b.w;
+        e.sy = b.cy + Math.round((i - mid) * Math.min(14, (b.h - 40) / Math.max(1, 2 * mid)));
+      });
+    }
+    for (const e of sides) (rows[P.byId[e.to].r] ||= []).push(e);
+    for (const [r, edges] of Object.entries(rows)) {
+      const top = Math.max(rowTop(r - 1) + G.NODEH, ...(layers[r - 1] || []).map(b => b.y + b.h)) + 14;
+      const bottom = Math.min(...layers[r].map(b => b.y)) - 24;
+      if (bottom <= top) throw Error('No space above row ' + r);
+      const dist = e => Math.abs(e.sx - e.tx);
+      edges.sort((a, b) => dist(b) - dist(a));
+      edges.forEach((e, i) => {
+        const dir = Math.sign(e.tx - e.sx);
+        const y = Math.round((top + (bottom - top) * (i + 1) / (edges.length + 1)) * 100) / 100;
+        const bend = Math.min(102, 42 + Math.sqrt(Math.abs(y - e.sy)) + (i % 5) * 3);
+        const lane = e.sx + dir * bend;
+        const turn = e.tx - dir * Math.min(62, Math.round(Math.abs(e.tx - lane) / 2));
+        const tip = P.byId[e.to].y;
+        const start = e.sx + dir * 14;
+        const pts = [[e.sx, e.sy], [start, e.sy], [lane, y], [turn, y], [e.tx, tip - 8]];
+        const d = 'M' + pts[0] +
+          'C' + [e.sx, e.sy, start, e.sy, start, e.sy] +
+          'C' + [start + dir * 18, e.sy, lane - dir * 18, y, lane, y] +
+          'C' + [lane, y, turn, y, turn, y] +
+          'C' + [e.tx - dir * 22, y, e.tx, y, e.tx, tip - 8];
+        delete e.points;
+        finish(e, d, pts, tip);
+      });
+    }
   }
 
   function compute(nodes) {
     const P = place(nodes), edges = parseEdges(nodes);
     P.headings = headings(P);
-    const inc = {}, out = {};
+    const inc = {}, out = {}, vertical = [], sides = [];
     for (const e of edges) {
       (inc[e.to] ||= []).push(e);
       (out[e.from] ||= []).push(e);
+      const a = P.byId[e.from];
+      if (a.k === 'ax') {
+        // Reserve a top port on the receiving box along with vertical links.
+        e.points = [{ x: a.cx }, {}];
+        sides.push(e);
+      } else vertical.push(e);
     }
     shortcuts(nodes, inc);
-    ports(inc, P, 'from', 'tx');
-    ports(out, P, 'to', 'sx');
-    lanes(edges, P);
-    // Sort again by the actual lanes to avoid crossings just outside a box.
-    ports(inc, P, 'from', 'tx');
-    ports(out, P, 'to', 'sx');
-    tracks(edges, P);
-    edges.forEach(e => route(e, P));
+    orderInputs(P, inc, out);
+    const layers = arrange(P, vertical);
+    routeRows(P, layers, vertical, inc, out);
+    vertical.forEach(e => route(e, layers));
+    routeSides(P, layers, out, sides);
     return { ...P, edges, G, rowTop };
   }
 
@@ -244,7 +447,7 @@
      apart, and fill the height of the box. One line may run nearly the width of the box, but less in an
      open box, whose round ends and '?' badge come in further (W1OP); two lines keep clear of the corner
      badge and +N tag. The map draws every name at one shared size, so each name must fit at MIN map px
-     or more: about 6 screen px at the fit zoom of a 1536x730 window, a 1920x1080 laptop at 125% scaling. */
+     or more for the labels to be readable in the initial view. */
   const NAME = { W1: G.NODEW - 10, W1OP: G.NODEW - 34, W2: G.NODEW - 28, ONE: 34, TWO: (G.NODEH - 7) / 1.86, LH: 0.92, MIN: 25.6 };
   const SHY = '­';
   /* The largest size of each form: one line, and the best break into two. fs is the larger of the two. */

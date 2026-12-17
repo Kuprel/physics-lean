@@ -10,23 +10,24 @@
 .foundation {display:flex;align-items:center;flex-direction:column;margin-top:clamp(12px,2.4vh,34px)}
 .foundation a {font-size:.84rem;text-decoration:none;text-align:center;line-height:1.25}
 .foundation a:hover {box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ok)}
+.foundation .logic-source {padding:.55rem 1rem;margin-bottom:1rem;border-radius:9px;border:1.5px solid var(--axiom-line);background:var(--axiom);color:var(--axiom-ink);font-weight:700}
+.foundation .logic-source code {display:block;font-weight:500;margin-top:.25rem}
 .axiom-row {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%}
 .axiom-row>div {display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative;gap:5px;background:color-mix(in srgb,var(--rule) 55%,var(--bg));border:1px solid var(--rule);padding:5px;border-radius:12px}
-.axiom-row {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%}
-.axiom-row {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%}
+.axiom-row a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.35rem .15rem;border:1px solid var(--axiom-line);border-radius:7px;background:var(--axiom);color:var(--axiom-ink);font-size:clamp(.7rem,.82vw,.81rem);hyphens:auto;overflow-wrap:anywhere;min-width:0}
+.axiom-row b {font-size:.88rem;color:var(--axiom-ink)}
 .branches {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.45vw,24px);margin-top:clamp(20px,3.25vh,42px)}
 .branch h3 {display:flex;align-items:center;gap:10px;font:650 clamp(.95rem,1.22vw,1.2rem)/1.14 var(--font-display);letter-spacing:-.025em;min-height:2.4em;margin-bottom:14px}
 .branch h3 span {font:500 .77rem var(--font-mono);color:var(--muted);border-right:1px solid var(--rule);padding-right:9px}
-.landmark {--accent:var(--ok);--wash:var(--ok-wash);position:relative;margin-top:clamp(9px,1.3vh,14px);border-radius:9px}
-.landmark.strict {--accent:var(--proved);--wash:var(--proved-wash)}
-.landmark.ci {--accent:var(--cited);--wash:var(--cited-wash)}
-.landmark.as {--accent:var(--given);--wash:var(--given-wash)}
-.landmark.op {--accent:var(--open);--wash:var(--open-wash)}
+.landmark {--accent:var(--other);--wash:var(--other-wash);position:relative;margin-top:clamp(9px,1.3vh,14px);border-radius:9px}
+.landmark.standard {--accent:var(--proved);--wash:var(--proved-wash)}
+.landmark.strict {--accent:var(--ok);--wash:var(--ok-wash)}
 .claim {display:flex;align-items:center;justify-content:center;text-align:center;min-height:clamp(49px,6.25vh,70px);padding:7px 10px;
   background:color-mix(in srgb,var(--wash) 62%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 62%,var(--surface));
   border-radius:inherit;box-shadow:0 2px 2px #13263908;font:570 clamp(.81rem,1vw,.96rem)/1.25 var(--font-display);letter-spacing:-.01em;text-decoration:none;text-wrap:balance}
 .landmark.ci .claim {border-style:dashed;border-color:var(--accent)}
 .landmark.as .claim,.landmark.op .claim {border-style:dashed}
+.landmark.op {--accent:var(--open);--wash:var(--open-wash)}
 .claim:hover,.claim:focus-visible {box-shadow:0 0 0 1.5px var(--accent);color:var(--accent);background:var(--surface)}
 .question-count {position:absolute;right:-5px;top:-6px;display:flex;align-items:center;justify-content:center;font:700 .72rem/1 var(--font-display);min-width:1.28rem;height:1.28rem;padding:0 5px;border-radius:1rem;background:var(--open-wash);color:var(--open);border:1px solid var(--open);text-decoration:none}
 .question-count:hover {outline:2px solid var(--open);outline-offset:1px}
@@ -105,7 +106,6 @@
   .branch h3 {min-height:2.4em;margin-bottom:10px}
   .claim {min-height:46px;font-size:.88rem}
   .axiom-row a {font-size:0;min-height:42px;padding:2px}
-  .axiom-row b {color:var(--ink)}
 }
 @media (max-width:850px) {
   .work-items {grid-template-columns:1fr}
@@ -125,7 +125,7 @@
   .foundation a {font-size:.76rem}
   .axiom-row>div {gap:2px;padding:2px}
   .axiom-row a {min-height:46px;font-size:0}
-  .axiom-row b {font-size:clamp(.56rem,2.25vw,.82rem);color:var(--ink)}
+  .axiom-row b {font-size:clamp(.56rem,2.25vw,.82rem)}
   .frontier {gap:.65rem 1.2rem}
   .directory-tools select {max-width:70%}
   .work-entry {padding:.85rem}

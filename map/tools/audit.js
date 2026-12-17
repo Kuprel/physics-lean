@@ -3,6 +3,8 @@
 // Usage: node map/tools/audit.js [--all | data-1.js] [maxChars]
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const { isThm, proofPath, premiseCheck } = require('./evidence.js');
+const { STANDARD } = require('../model');
+const { declarations, snapshot } = require('./decls.json');
 const which = process.argv[2] || '--all', limit = Number(process.argv[3] || Infinity);
 const w = {}, ctx = vm.createContext({ window: w }), selected = [];
 for (const file of ['data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'research.js', 'formal.js']) {
@@ -32,7 +34,24 @@ for (const n of boxes) {
     checked.add(r);
     const one = { k: 'pr', lean: [r] };
     for (const p of parents) {
-      const input = w.MAP_LINKS[p.id + '>' + n.id].kind === 'premise';
+      const link = w.MAP_LINKS[p.id + '>' + n.id];
+      if (p.k === 'logic') {
+        const used = declarations[r].logicalAxioms;
+        if (snapshot && link.kind === 'logical' && link.snapshot === snapshot && link.callers.includes(r)) {
+          found.add(p.id);
+          paths++;
+          console.log('    ' + p.id + ' source review at ' + snapshot);
+          continue;
+        }
+        if (link.kind !== 'logical' || !link.callers.includes(r) || !Array.isArray(used) ||
+            used.some(name => !STANDARD.includes(name) || !link.axioms.includes(name)))
+          throw Error('Missing or invalid logical evidence for ' + r);
+        found.add(p.id);
+        paths++;
+        console.log('    ' + p.id + ' uses ' + (used.join(', ') || 'none'));
+        continue;
+      }
+      const input = link.kind === 'premise';
       const trace = input ? premiseCheck(p, one) : proofPath(p, one);
       if (!trace) continue;
       found.add(p.id);

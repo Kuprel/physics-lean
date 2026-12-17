@@ -50,6 +50,14 @@
     return state;
   }
 
+  function proofLabel(n, info) {
+    if (info.proofStatus === 'standard') return 'Standard Lean only';
+    if (info.proofStatus === 'strict') return 'From axioms';
+    if (info.grayInputs?.length) return 'Gray result upstream';
+    if (!info.hasFoundation && n.k === 'pr') return 'No indexed axiom path';
+    return 'Conditional';
+  }
+
   // With no outstanding input columns the ledger still has a row for
   // each result. Read the named sources from its compiled proof paths.
   function proofList(el, m, entries) {
@@ -57,17 +65,19 @@
     for (const part of m.PARTS) {
       const members = entries.filter(r => m.info[r.n.id].part === part.key);
       if (!members.length) continue;
-      const count = members.filter(r => r.done).length;
+      const count = kind => members.filter(r => m.info[r.n.id].proofStatus === kind).length;
+      const breakdown = [ ['standard', 'Lean only'], ['strict', 'with A1–A26'], ['pr', 'gray'] ]
+        .filter(([kind]) => count(kind)).map(([kind, label]) => count(kind) + ' ' + label).join(' · ');
       const section = K.el('details', { class: 'proof-group', open: rows.length ? null : '' }, [
-        K.el('summary', {}, [part.label, K.el('span', { text: count + ' of ' + members.length + ' from axioms' })])
+        K.el('summary', {}, [part.label, K.el('span', { text: breakdown })])
       ]);
-      for (const { n, done } of members) {
+      for (const { n } of members) {
         const info = m.info[n.id];
         const inputs = info.leanAxioms.map(id => ({ href: K.mapLink(id), text: id.split('-')[0].toUpperCase() }));
-        const proof = done ? 'From axioms' : !info.hasFoundation && n.k === 'pr' ? 'No indexed axiom path' : 'Conditional';
+        const proof = proofLabel(n, info);
         const label = inputs.map(a => a.text).join(', ');
-        section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proved': String(done) }, [
-          K.el('span', { text: n.t }), K.el('span', { text: done ? label : proof })
+        section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proof': info.proofStatus }, [
+          K.el('span', { text: n.t }), K.el('span', { text: info.proofStatus === 'strict' ? label : proof })
         ]));
         rows.push({ id: n.id, title: n.t, part: part.label, inputs, proof });
       }
@@ -137,7 +147,9 @@
       { label: 'Other inputs', rows: selected.filter(r => !['pr', 'ci', 'op'].includes(r.n.k)) }
     ].filter(p => p.rows.length);
     const empty = r => !r.marks.length && !r.some.length;
-    for (const p of parts) p.rows.sort((a, b) => b.done - a.done || empty(b) - empty(a) ||
+    const status = r => info[r.n.id].proofStatus;
+    const priority = r => status(r) === 'standard' ? 2 : status(r) === 'strict' ? 1 : 0;
+    for (const p of parts) p.rows.sort((a, b) => priority(b) - priority(a) || empty(b) - empty(a) ||
       a.marks.filter(visible).length - b.marks.filter(visible).length);
     /* Fit the whole matrix to the card and let the page handle vertical scrolling. */
     const W = ctx.width || 900, narrow = W < 640;
@@ -192,6 +204,7 @@
     const kinds = m.counts.byKind;
     const unknown = m.unproven.filter(e => !['cited', 'open'].includes(e.kind)).length;
     const counts = [
+      ...(kinds.logical ? [['Lean foundation links', kinds.logical]] : []),
       ['Proof paths', kinds.proof || 0],
       ['Matched premises', kinds.premise || 0],
       ...(kinds.cited ? [['Cited links', kinds.cited]] : []),
@@ -275,8 +288,9 @@
     }
     parts.forEach(p => {
       const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
-      band(proofs.filter(r => r.done), 'var(--proved-wash)', 'From axioms only');
-      band(proofs.filter(r => !r.done && empty(r)), 'var(--c-checked-wash)', 'Conditional, no visible inputs');
+      band(proofs.filter(r => status(r) === 'standard'), 'var(--proved-wash)', 'Standard Lean only');
+      band(proofs.filter(r => status(r) === 'strict'), 'var(--c-checked-wash)', 'Uses numbered axioms');
+      band(proofs.filter(r => status(r) === 'pr' && empty(r)), 'var(--other-wash)', 'No visible inputs');
     });
 
     /* Cells. */
@@ -320,8 +334,10 @@
       return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
-          : r.done ? K.tipRow('Lean proof inputs', info[r.n.id].leanAxioms
+          : status(r) === 'standard' ? '<div>Standard Lean only. No physical or model assumptions.</div>'
+          : status(r) === 'strict' ? K.tipRow('Lean proof inputs', info[r.n.id].leanAxioms
             .map(id => id.split('-')[0].toUpperCase()).join(', '))
+          : info[r.n.id].grayInputs?.length ? K.tipRow('Gray results upstream', info[r.n.id].grayInputs.length)
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
           : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
           : '<div>No required inputs in the visible columns. Select the row to see the full dependencies on the map.</div>');
@@ -428,7 +444,7 @@
       ],
       rows: rows.map(r => ({
         id: r.n.id, title: r.n.t, part: r.part.label, n: r.marks.length,
-        proof: r.done ? 'From axioms' : r.n.k === 'pr' ? 'Conditional' : r.part.label,
+        proof: r.n.k === 'pr' ? proofLabel(r.n, info[r.n.id]) : r.part.label,
         boxes: names(r.marks.filter(d => !d.edge)), links: names(r.marks.filter(d => d.edge)), some: names(r.some)
       }))
     };
@@ -437,26 +453,26 @@
   StatusPage.add({
     id: 'ledger', order: 10, short: 'What each result rests on',
     title({ model: m }) {
-      return m.counts.strict + ' of ' + m.results.length + ' Lean results follow from the axioms with all dependencies checked';
+      return m.counts.standard + ' results use only standard Lean axioms and ' + m.counts.numbered + ' also use numbered axioms';
     },
     lede({ model: m }) {
-      const { proof = 0, premise = 0 } = m.counts.byKind;
+      const { proof = 0, premise = 0, logical = 0 } = m.counts.byKind;
       const remaining = m.unproven.length;
       const summary = remaining
         ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
         : 'All ' + m.edges.length + ' map links are checked. ';
       if (!m.ledger({ listedOnly: true }).columns.length)
-        return summary + K.plural(proof, 'proof path connects', 'proof paths connect') +
-          ' Lean theorems and ' + K.plural(premise, 'link matches', 'links match') + ' a named premise. ' +
-          'Open a group to see which axioms each proof reaches. Select a result to inspect its hypotheses on the map.';
+        return summary + K.plural(logical, 'link starts', 'links start') + ' at the Lean foundation, ' +
+          proof + ' connect Lean theorems and ' + premise + ' match named premises. ' +
+          'Open a group to see each result’s status. Select a result to inspect its hypotheses on the map.';
       const count = m.ledger({ listedOnly: true }).columns.filter(d => d.type === 'as').length;
       return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
         ' from <a href="../#proofs/assumptions">TODO</a>. The assumptions required by the most results come first. Select a row to see all its inputs on the map. ' +
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
-    how: 'Green means a Lean proof reaches a numbered axiom and every map link above it is checked. ' +
-      'Other results can be checked theorems without a verified path to those axioms. ' +
+    how: 'Green requires only standard Lean axioms and a review excluding physical and model assumptions. ' +
+      'Blue uses one or more of A1–A26 with every map dependency checked. A gray result on any branch makes every result that depends on it gray. ' +
       'The <a href="../axioms.txt">axioms</a> include physical measurement rules. ' +
       'When there are columns, solid cells mark required inputs. Outlines mark inputs used on some routes or by other theorems in the same box. ' +
       'Totals count solid cells in the visible columns.',

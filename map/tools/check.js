@@ -11,15 +11,8 @@ const { readTasks, checkBranches } = require('./catalogue');
 vm.runInContext(fs.readFileSync(path.join(dir, 'branches.js'), 'utf8'), ctx);
 checkBranches(ctx.window.MAP_BRANCHES, nodes);
 const tasks = readTasks(fs.readFileSync(path.join(dir, '..', 'todo.txt'), 'utf8'), nodes);
-const {sources, declarations: decls} = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
-const crypto = require('crypto');
-if (!sources || !decls || !Object.entries(sources).every(([file, sha]) => {
-  const src = path.join(dir, '..', 'lean', file);
-  return fs.existsSync(src) && crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex') === sha;
-})) {
-  console.error('The Lean proof index is stale. Run python3 map/tools/leanindex.py first.');
-  process.exit(1);
-}
+const { declarations: decls, snapshot } = require('./theorem-audit').readLeanIndex();
+const { STANDARD } = require('../model');
 let problems = 0;
 const bad = m => { problems++; console.log('PROBLEM  ' + m); };
 
@@ -28,18 +21,19 @@ const byId = {};
 for (const n of nodes) {
   if (byId[n.id]) bad('duplicate id ' + n.id);
   if (!/^[A-Za-z0-9-]+$/.test(n.id)) bad('id not hash safe: ' + n.id);
-  if (!['ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
+  if (!['logic', 'ax', 'pr', 'as', 'ci', 'op'].includes(n.k)) bad('kind of ' + n.id);
   byId[n.id] = n;
 }
 const axioms = nodes.filter(n => n.k === 'ax');
+if (nodes.filter(n => n.k === 'logic').length !== 1 || byId['lean-axioms']?.k !== 'logic' ||
+    byId['lean-axioms'].d?.length) bad('expected one root for the standard Lean axioms');
 if (axioms.length !== 26) bad('expected 26 source nodes');
 axioms.forEach((n, i) => {
   const label = 'A' + (i + 1);
   const key = (i < 18 ? 'SourceNode:' : 'PhysicalSources:FromAxioms.SourceNode.') + label;
   if (n.lean?.[0] !== key || !n.id.startsWith(label.toLowerCase() + '-') || !n.t.startsWith(label + '. '))
     bad('incorrect Lean source for ' + n.id);
-  if (n.r !== 1 + Math.floor(i / 13) || (i >= 13 && n.c !== axioms[i - 13].c))
-    bad('source rows must align in 13 columns');
+  if (n.r !== 1 + Math.floor(i / 13)) bad('incorrect source group for ' + label);
 });
 for (const n of nodes.filter(n => n.k === 'as')) {
   if (!tasks.some(t => t.section === 'Assumptions' && t.parent === n.id)) bad('missing task for ' + n.id);
@@ -52,6 +46,14 @@ for (const n of nodes) for (const id of n.related || []) {
   if (!byId[id] || n.id === id) bad('invalid related result ' + id + ' on ' + n.id);
 }
 const L = Layout.compute(nodes);
+const root = L.byId['lean-axioms'];
+if (root.cx !== L.W / 2 || nodes.some(n => n.k !== 'logic' && L.byId[n.id].y <= root.y + root.h))
+  bad('the logical axioms must stand alone at the top');
+for (const [i, n] of axioms.entries()) {
+  const b = L.byId[n.id], first = L.byId[axioms[i < 13 ? 0 : 13].id];
+  if (b.x !== first.x || (i % 13 && b.y <= L.byId[axioms[i - 1].id].y + b.h) ||
+      (i >= 13 && b.y !== L.byId[axioms[i - 13].id].y)) bad('misaligned axiom ' + n.id);
+}
 for (const e of L.edges) {
   if (!byId[e.from]) { bad('unknown dependency ' + e.from + ' of ' + e.to); continue; }
   if (byId[e.from].r >= byId[e.to].r) bad('edge does not go down: ' + e.from + ' > ' + e.to);
@@ -160,7 +162,8 @@ for (const r in L.rows) {
 const obstacles = Object.values(L.byId).concat(L.headings);
 for (const h of L.headings) {
   for (const id of h.ids) if (!byId[id]) bad('unknown zoom target ' + id);
-  if (obstacles.some(b => b !== h && b.r === h.r && h.x < b.x + b.w + 8 && b.x < h.x + h.w + 8))
+  if (obstacles.some(b => b !== h && h.y < b.y + b.h + 8 && b.y < h.y + h.h + 8 &&
+      h.x < b.x + b.w + 8 && b.x < h.x + h.w + 8))
     bad('overlapping heading ' + h.name);
 }
 let bends = 0;
@@ -169,17 +172,34 @@ for (const e of L.edges) {
   if (!e.shortcut) (visible[e.to] ||= []).push(e.from);
   const key = e.from + ' > ' + e.to;
   const a = L.byId[e.from], b = L.byId[e.to];
-  if (e.pts[0][1] !== a.y + a.h || e.pts.at(-1)[1] !== b.y || e.sx < a.x || e.sx > a.x + a.w ||
+  const side = a.k === 'ax';
+  const leavesBox = side
+    ? e.sx === (a.side ? a.x : a.x + a.w) && e.sy >= a.y + 16 && e.sy <= a.y + a.h - 16
+    : e.sx >= a.x && e.sx <= a.x + a.w;
+  if (e.pts[0][0] !== e.sx || e.pts.at(-1)[0] !== e.tx ||
+      e.pts[0][1] !== (side ? e.sy : a.y + a.h) || e.pts.at(-1)[1] !== b.y || !leavesBox ||
       e.tx < b.x + 24 || e.tx > b.x + b.w - 24) bad('arrow misses endpoint ' + key);
+  const path = e.d.split('C');
+  if (path[0] !== 'M' + e.pts[0] || path.length !== e.pts.length - 1) bad('invalid path ' + key);
   for (let i = 1; i < e.pts.length; i++) {
     const [x, y] = e.pts[i - 1], [u, v] = e.pts[i];
-    if (![x, y, u, v].every(Number.isFinite) || x < 0 || x > L.W || y > v || (x !== u && y !== v))
+    if (![x, y, u, v].every(Number.isFinite) || x < 0 || x > L.W || y < 0 || y > L.H ||
+        (side ? (x === u && y === v) : y >= v))
       bad('invalid segment ' + key);
-    // The exact rectangle of each straight run, with clearance for the rounded elbows.
+    // A cubic lies inside the convex hull of its control points. Checking
+    // the whole rectangle then proves clearance, even between sample points.
+    if (i < e.pts.length - 1) {
+      const curve = (path[i] || '').split(',').map(Number);
+      const [x1, y1, x2, y2, endX, endY] = curve;
+      if (curve.length !== 6 || !curve.every(Number.isFinite) || endX !== u || endY !== v ||
+          Math.min(x1, x2) < Math.min(x, u) || Math.max(x1, x2) > Math.max(x, u) ||
+          Math.min(y1, y2) < Math.min(y, v) || Math.max(y1, y2) > Math.max(y, v) ||
+          (!side && y2 < y1)) bad('invalid curve ' + key);
+    } else if (x !== u) bad('tilted arrowhead ' + key);
     for (const o of obstacles) {
       if (o.id === e.from || o.id === e.to) continue;
       if (Math.min(x, u) < o.x + o.w + 9 && Math.max(x, u) > o.x - 9 &&
-          y < o.y + o.h + 9 && v > o.y - 9) bad('route crosses ' + o.id + ' on ' + key);
+          Math.min(y, v) < o.y + o.h + 9 && Math.max(y, v) > o.y - 9) bad('route crosses ' + o.id + ' on ' + key);
     }
   }
   bends += e.pts.length - 2;
@@ -198,6 +218,25 @@ for (const n of nodes) if (n.provides && !providesPremise(n))
   bad(n.id + ' lacks a checked conclusion for ' + n.provides);
 function classify(a, b, e) {
   if (a.k === 'op' || b.k === 'op') return {kind: 'open'};
+  // The root stands for Lean's logical axioms, not a declaration called
+  // by the proof. Check each listed theorem, including constructive proofs.
+  if (a.k === 'logic') {
+    const callers = (b.lean || []).filter(isThm);
+    if (b.k !== 'pr' || !callers.length) bad('expected a proved result below ' + a.id);
+    const used = new Set();
+    let pending = false;
+    for (const ref of callers) {
+      const axioms = decls[ref].logicalAxioms;
+      if (snapshot && axioms === undefined) { pending = true; continue; }
+      if (!Array.isArray(axioms) || axioms.some(name => !STANDARD.includes(name))) {
+        bad('missing or nonstandard logical axiom audit for ' + ref);
+        continue;
+      }
+      axioms.forEach(name => used.add(name));
+    }
+    if (pending) return { kind: 'logical', snapshot, callers };
+    return { kind: 'logical', axioms: STANDARD.filter(name => used.has(name)), callers };
+  }
   if (e.words) return {kind: 'context'};
   // A cited claim may have narrower Lean theorems. Only certify an arrow
   // touching it when both specific endpoints were selected and Lean connects them.
@@ -313,7 +352,7 @@ const shown = {};
 for (const ref of refs) {
   const d = decls[ref];
   if (!d) continue;
-  if (!d.signature) bad('missing elaborated type for ' + ref);
+  if (!d.signature && !snapshot) bad('missing elaborated type for ' + ref);
   shown[ref] = { file: 'FromAxioms/' + ref.split(':')[0] + '.lean', line: d.line, kind: d.kind,
     text: declText(ref, d), signature: d.signature, hyps: d.hyps };
 }
