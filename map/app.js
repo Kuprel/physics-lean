@@ -97,10 +97,12 @@
   const axiomTitles = L.sides.map((column, i) => {
     const x = i ? L.W - G.MARGIN / 2 : G.MARGIN / 2;
     const y = (column[0].cy + column.at(-1).cy) / 2;
-    const text = el('text', { class: 'region axiom-title', dy: '0.35em',
-      transform: `translate(${x} ${y}) rotate(${i ? 90 : -90})` }, 'Physics Axioms');
+    const text = el('text', { class: 'region axiom-title', transform: `translate(${x} ${y})` });
+    text.append(el('tspan', { x: 0, y: '-0.2em' }, 'Physics'),
+      el('tspan', { x: 0, y: '0.9em' }, 'Axioms'));
     gReg.appendChild(text);
-    return { text, maxSize: Infinity };
+    const width = Math.max(...['Physics', 'Axioms'].map(word => measure(word, '700 100px ' + DISPLAY)));
+    return { text, maxSize: (G.MARGIN - 40) * 100 / width };
   });
 
   // Wide fallback targets sit behind every visible stroke. A nearby link

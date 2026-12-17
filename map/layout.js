@@ -1,8 +1,8 @@
 /* Proof map layout: layered placement and curved links around results and headings.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  // Reserve space outside both axiom columns for the vertical headings.
-  const labelSpace = 144;
+  // Reserve space outside both columns for the upright two-line headings.
+  const labelSpace = 410;
   const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
     SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace, ROOTW: 1490, ROOTH: 244 };
 
@@ -56,7 +56,8 @@
         b.side = i < 13 ? 0 : 1;
         b.w = G.AXW; b.h = G.AXH;
         b.x = b.side ? W - G.MARGIN - b.w : G.MARGIN;
-        b.y = rowTop(1) + (i % 13) * (b.h + 2 * G.PAD);
+        // Center A7 and A20 on the map, keeping six boxes above and below.
+        b.y = (H - b.h) / 2 + (i % 13 - 6) * (b.h + 2 * G.PAD);
         sides[b.side][i % 13] = b;
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
