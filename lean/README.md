@@ -25,6 +25,21 @@ from the conditions in todo.txt is part of the problem. The file is separate fro
 the proved library. Check it from this directory with `lake build FromAxioms`
 followed by `lake env lean UnsolvedTargets.lean`.
 
+The [free scalar QNEC](FromAxioms/NullGeodesicFocusing.lean) bounds entropy
+curvature on a Minkowski null plane under the [state hypotheses](FromAxioms/NullEnergyDomain.lean).
+The [stationary focusing theorem](FromAxioms/NullAreaEntropy.lean) adds the
+area of an initially parallel light bundle. If its tidal trace is at least
+`8πG Tᵤᵤ`, the combined upper second variation per unit area is nonpositive.
+This comparison assumes the curvature bound and uses the flat-space field.
+Run `lake lean CheckNullGeodesicFocusing.lean` here to [audit the proof](CheckNullGeodesicFocusing.lean)
+and its [equality cases](FromAxioms/NullVacuumCheck.lean).
+
+The [massive quartic field](FromAxioms/ChargedScalarField.lean) in one space
+and one time dimension has a [written proof](ChargedScalarReconstruction.md)
+and a [focused audit](CheckChargedScalar.lean). Run
+`lake lean CheckChargedScalar.lean` from this directory to check the
+construction, the mass gap, locality and the nonzero connected four-point function.
+
 For a new result, add its import and table row to FromAxioms.lean and its module
 to [mksources.py](../tools/mksources.py). Update the relevant map data, essay
 and [proof list](../tools/checked.html). Run these commands from the repository root.

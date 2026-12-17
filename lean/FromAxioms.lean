@@ -317,6 +317,185 @@ import FromAxioms.Soft
 import FromAxioms.TreePoles
 import FromAxioms.DoubleSoft
 import FromAxioms.Raychaudhuri
+import FromAxioms.LightFrontTensor
+import FromAxioms.LightFrontLift
+import FromAxioms.LightFrontPhase
+import FromAxioms.LightFrontShell
+import FromAxioms.WeakTranslationMoment
+import FromAxioms.ScalarMoments
+import FromAxioms.CutBalance
+import FromAxioms.PatchProduct
+import FromAxioms.PatchTensor
+import FromAxioms.ScalarCoherent
+import FromAxioms.ScalarWedge
+import FromAxioms.NullWedgePackets
+import FromAxioms.LightFrontPacket
+import FromAxioms.LightFrontBoundary
+import FromAxioms.LightFrontBoost
+import FromAxioms.LightFrontConjugation
+import FromAxioms.LightFrontScale
+import FromAxioms.LightFrontFourier
+import FromAxioms.LightFrontTotal
+import FromAxioms.LightFrontRigidity
+import FromAxioms.LightFrontStandard
+import FromAxioms.LightFrontPosition
+import FromAxioms.LightFrontSupport
+import FromAxioms.LightFrontModes
+import FromAxioms.LightFrontChannel
+import FromAxioms.LightFrontBase
+import FromAxioms.ScalarSplit
+import FromAxioms.NullWedgeTranslation
+import FromAxioms.NullWedgeMotion
+import FromAxioms.RelativeGraphBlock
+import FromAxioms.MovingGraph
+import FromAxioms.GraphSections
+import FromAxioms.RelativeGraphCores
+import FromAxioms.CyclicComplement
+import FromAxioms.EntropySlope
+import FromAxioms.EntropyResolvent
+import FromAxioms.NullResolventGraph
+import FromAxioms.ModularMidpoint
+import FromAxioms.ShrinkingPatch
+import FromAxioms.CutPurification
+import FromAxioms.ModularCut
+import FromAxioms.LocalNullEntropy
+import FromAxioms.MidpointNullCut
+import FromAxioms.NullCutApproximation
+import FromAxioms.NullAlgebraGraphs
+import FromAxioms.GraphTruncation
+import FromAxioms.RelativeEntropyTail
+import FromAxioms.VacuumRecovery
+import FromAxioms.GraphTrialError
+import FromAxioms.GraphResidual
+import FromAxioms.ScaledPreparation
+import FromAxioms.GraphDomination
+import FromAxioms.GraphEnvelope
+import FromAxioms.BoundedCutApproximation
+import FromAxioms.FiniteEntropyRecovery
+import FromAxioms.FiniteCutReduction
+import FromAxioms.NullWedgeCuts
+import FromAxioms.PatchWeyl
+import FromAxioms.PatchModular
+import FromAxioms.BackwardNullAverage
+import FromAxioms.PastPreparation
+import FromAxioms.TranslatedPreparation
+import FromAxioms.CutStateInvariance
+import FromAxioms.SmoothCutReduction
+import FromAxioms.NullWedgeReduction
+import FromAxioms.PatchCuts
+import FromAxioms.ScalarPlaneCut
+import FromAxioms.LightFrontCut
+import FromAxioms.LightFrontMotion
+import FromAxioms.LightFrontEntire
+import FromAxioms.LightFrontFock
+import FromAxioms.LightFrontAction
+import FromAxioms.LightFrontWeyl
+import FromAxioms.LightFrontAlgebra
+import FromAxioms.LightFrontDisks
+import FromAxioms.NullRapidity
+import FromAxioms.NullScalarProbe
+import FromAxioms.NullProbeBoost
+import FromAxioms.NullPointSplit
+import FromAxioms.NullModularProbe
+import FromAxioms.SpectralPhases
+import FromAxioms.StripKernel
+import FromAxioms.SpectralBand
+import FromAxioms.GraphCompression
+import FromAxioms.GraphSpectrum
+import FromAxioms.GraphEndpoints
+import FromAxioms.ResolventLog
+import FromAxioms.ResolventMoment
+import FromAxioms.FourierMoment
+import FromAxioms.CocycleLocality
+import FromAxioms.ModularSpectralPair
+import FromAxioms.RelativeModularLaw
+import FromAxioms.GraphLogarithm
+import FromAxioms.GraphPowers
+import FromAxioms.ResolventClip
+import FromAxioms.ResolventLoss
+import FromAxioms.GraphReciprocity
+import FromAxioms.ResolventOrbit
+import FromAxioms.ResolventLinks
+import FromAxioms.ResolventTrial
+import FromAxioms.ResolventExchange
+import FromAxioms.ResolventTwice
+import FromAxioms.ModularPackets
+import FromAxioms.StripAverage
+import FromAxioms.StripSeparation
+import FromAxioms.StripTwice
+import FromAxioms.PacketPowers
+import FromAxioms.ModularSupport
+import FromAxioms.StripMatrix
+import FromAxioms.ModularLocality
+import FromAxioms.ImaginaryAverages
+import FromAxioms.ImaginaryUnique
+import FromAxioms.ModularAnalytic
+import FromAxioms.VacuumPowers
+import FromAxioms.NegativeBand
+import FromAxioms.PatchBoundary
+import FromAxioms.TranslationWindow
+import FromAxioms.PairedTranslation
+import FromAxioms.TranslationMeasure
+import FromAxioms.TransportEntropy
+import FromAxioms.CocycleEnergy
+import FromAxioms.CocycleStrip
+import FromAxioms.CutPropagation
+import FromAxioms.ConeReflection
+import FromAxioms.RegularCocycles
+import FromAxioms.BoostPreparation
+import FromAxioms.BoostReduction
+import FromAxioms.RegularFromPowers
+import FromAxioms.PatchInclusion
+import FromAxioms.LocalModularActions
+import FromAxioms.FaithfulActions
+import FromAxioms.OrbitComplement
+import FromAxioms.ModularVector
+import FromAxioms.ModularExtension
+import FromAxioms.GraphCovariance
+import FromAxioms.PatchCovariance
+import FromAxioms.ReferenceLocality
+import FromAxioms.UpperNullEntropy
+import FromAxioms.PatchFlux
+import FromAxioms.PatchQNEC
+import FromAxioms.NullCanonicalEnergy
+import FromAxioms.ArakiEntropy
+import FromAxioms.TransverseMeasure
+import FromAxioms.DiagonalQNEC
+import FromAxioms.ScalarPlaneQNEC
+import FromAxioms.NullEnergyDomain
+import FromAxioms.NullCoherentSymbol
+import FromAxioms.NullScalarMode
+import FromAxioms.NullCurrentTransform
+import FromAxioms.NullSymplectic
+import FromAxioms.NullProbeLimit
+import FromAxioms.NullModeDensity
+import FromAxioms.NullScalarCore
+import FromAxioms.NullSharpSymbol
+import FromAxioms.NullModeBounds
+import FromAxioms.NullWaveBounds
+import FromAxioms.NullCoreBounds
+import FromAxioms.NullCoherentDomain
+import FromAxioms.NullBoostDensity
+import FromAxioms.NullLineGenerator
+import FromAxioms.NullModeDerivative
+import FromAxioms.NullGeneratorIdentity
+import FromAxioms.NullPhysicalGenerator
+import FromAxioms.NullIntegratedVariation
+import FromAxioms.NullChargeIdentity
+import FromAxioms.NullSectionBounds
+import FromAxioms.NullStressProfile
+import FromAxioms.NullPolarization
+import FromAxioms.NullMixedCharge
+import FromAxioms.NullWeylVariation
+import FromAxioms.NullFiniteSums
+import FromAxioms.NullRaySpace
+import FromAxioms.NullRightAlgebra
+import FromAxioms.NullRightEntropy
+import FromAxioms.NullGeodesicFocusing
+import FromAxioms.NullLinearDomain
+import FromAxioms.NullOppositeState
+import FromAxioms.NullVacuumCheck
+import FromAxioms.NullAreaEntropy
 import FromAxioms.GeodesicVariation
 import FromAxioms.RayScreens
 import FromAxioms.MetricMotion
@@ -868,6 +1047,150 @@ import FromAxioms.WickPatches
 import FromAxioms.PatchLimit
 import FromAxioms.BulkRotation
 import FromAxioms.ScalarFrames
+import FromAxioms.SchwingerGrowth
+import FromAxioms.SchwingerApprox
+import FromAxioms.SchwingerFunctions
+import FromAxioms.SchwingerBlocks
+import FromAxioms.SchwingerCluster
+import FromAxioms.SchwingerPositive
+import FromAxioms.JointMesh
+import FromAxioms.SchwingerDefect
+import FromAxioms.SchwingerSeparation
+import FromAxioms.SchwingerAxioms
+import FromAxioms.SchwingerBoxes
+import FromAxioms.SchwingerVectors
+import FromAxioms.SchwingerShift
+import FromAxioms.SchwingerSpace
+import FromAxioms.SchwingerEnergy
+import FromAxioms.SchwingerClock
+import FromAxioms.SchwingerSpatial
+import FromAxioms.SchwingerMixing
+import FromAxioms.SchwingerSignal
+import FromAxioms.SchwingerEdge
+import FromAxioms.SchwingerReconstruction
+import FromAxioms.SchwingerTrace
+import FromAxioms.SchwingerPatch
+import FromAxioms.SchwingerSmears
+import FromAxioms.SchwingerUniqueness
+import FromAxioms.SchwingerTube
+import FromAxioms.SchwingerProfiles
+import FromAxioms.SchwingerWindows
+import FromAxioms.SchwingerDepth
+import FromAxioms.SchwingerParameters
+import FromAxioms.SchwingerMoving
+import FromAxioms.SchwingerDetection
+import FromAxioms.SchwingerMultitime
+import FromAxioms.SchwingerRefine
+import FromAxioms.SchwingerLocus
+import FromAxioms.SchwingerLocal
+import FromAxioms.SliceEnergy
+import FromAxioms.SliceEquation
+import FromAxioms.SliceMoments
+import FromAxioms.SliceField
+import FromAxioms.SliceMotion
+import FromAxioms.SliceSections
+import FromAxioms.SliceMesh
+import FromAxioms.SliceIntegral
+import FromAxioms.SliceApprox
+import FromAxioms.SliceSources
+import FromAxioms.SliceLift
+import FromAxioms.SliceInsertion
+import FromAxioms.SliceChain
+import FromAxioms.VectorTube
+import FromAxioms.SliceTube
+import FromAxioms.SliceOrdinary
+import FromAxioms.ComplexClock
+import FromAxioms.SliceSplit
+import FromAxioms.SliceLinear
+import FromAxioms.SliceMaps
+import FromAxioms.SliceSmooth
+import FromAxioms.VectorEdge
+import FromAxioms.SectionDecay
+import FromAxioms.VectorIntegral
+import FromAxioms.SectionTransport
+import FromAxioms.TimeKernel
+import FromAxioms.TimeTransport
+import FromAxioms.TimeBoundary
+import FromAxioms.SliceRun
+import FromAxioms.SlicePath
+import FromAxioms.TimeBlocks
+import FromAxioms.TimeGaps
+import FromAxioms.TimeVectors
+import FromAxioms.SchwartzSlope
+import FromAxioms.SchwartzAction
+import FromAxioms.SchwartzVariation
+import FromAxioms.TimeGram
+import FromAxioms.TimeWords
+import FromAxioms.PlaneAction
+import FromAxioms.PlaneWard
+import FromAxioms.CrossDerivative
+import FromAxioms.SharpAnalytic
+import FromAxioms.SharpDerivative
+import FromAxioms.SharpEuclidean
+import FromAxioms.SharpSmears
+import FromAxioms.SharpBump
+import FromAxioms.SharpIntegration
+import FromAxioms.SharpRotation
+import FromAxioms.SharpWard
+import FromAxioms.SharpLine
+import FromAxioms.SharpBoost
+import FromAxioms.TimeDecay
+import FromAxioms.TimeFlux
+import FromAxioms.TimeOrder
+import FromAxioms.TimePlane
+import FromAxioms.TimeSample
+import FromAxioms.TimeVariation
+import FromAxioms.TimeBoost
+import FromAxioms.OrderCut
+import FromAxioms.OrderDepth
+import FromAxioms.OrderHalf
+import FromAxioms.OrderFactor
+import FromAxioms.OrderBounds
+import FromAxioms.OrderKernel
+import FromAxioms.OrderWindow
+import FromAxioms.OrderFlux
+import FromAxioms.OrderBoost
+import FromAxioms.OrderSeparated
+import FromAxioms.PlaneSeparation
+import FromAxioms.PlaneFocus
+import FromAxioms.TimeLocality
+import FromAxioms.TimeShift
+import FromAxioms.PlanePoincare
+import FromAxioms.TimeCovariance
+import FromAxioms.TimeRealization
+import FromAxioms.TimeGenerators
+import FromAxioms.TimeSpectrum
+import FromAxioms.SignalLaw
+import FromAxioms.SignalEdge
+import FromAxioms.SignalPairs
+import FromAxioms.SignalLimit
+import FromAxioms.SignalTube
+import FromAxioms.SignalOrdinary
+import FromAxioms.SignalWitness
+import FromAxioms.AxisSpectrum
+import FromAxioms.PlaneMass
+import FromAxioms.PlaneMomentum
+import FromAxioms.TimeSeparable
+import FromAxioms.ScalarAxioms
+import FromAxioms.ScalarComplex
+import FromAxioms.TimeExcitation
+import FromAxioms.TimeDisintegration
+import FromAxioms.TimeFullBound
+import FromAxioms.TimeEuclidean
+import FromAxioms.TimeDensity
+import FromAxioms.TimeLayers
+import FromAxioms.TimePackets
+import FromAxioms.TimeOrdering
+import FromAxioms.TimeAllEuclidean
+import FromAxioms.TimeResolved
+import FromAxioms.TimeIdentification
+import FromAxioms.TimeSpatial
+import FromAxioms.TimeClustering
+import FromAxioms.SignalIntegration
+import FromAxioms.SignalWindow
+import FromAxioms.SignalCompatibility
+import FromAxioms.SignalBoundary
+import FromAxioms.ChargedScalarField
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1724,6 +2047,150 @@ Each file follows one step of the page.
 | 9 | `PatchLimit` | Whole-sequence rotation symmetry for normalized local quartic laws with fixed smooth interaction profiles and arbitrary bounded continuous probes |
 | 9 | `BulkRotation` | Full-sequence Euclidean covariance and exhaustion independence of all signed interacting Schwinger moments in the same state as the gap and nonzero connected packet distribution |
 | 9 | `ScalarFrames` | Polynomial reflection positivity for every Euclidean frame and a common analytic continuation with uniform exponential clustering across oriented planes |
+| 9 | `SchwingerGrowth` | Uniform bounds for joint lattice tests at every order from positivity of the moment tensor and the Gaussian recursion |
+| 9 | `SchwingerApprox` | Approximation of arbitrary joint Schwartz tests by finite sums of smooth compact products with polynomially weighted uniform error |
+| 9 | `SchwingerFunctions` | Joint tempered Schwinger distributions with factorial growth, permutation symmetry and Euclidean covariance along the full sequence |
+| 9 | `SchwingerBlocks` | Uniform control of the approximation error in the limiting two-group correlations for arbitrary relative translations |
+| 9 | `SchwingerCluster` | Clustering of arbitrary joint Schwartz tests along every Euclidean direction |
+| 9 | `SchwingerPositive` | Reflection positivity on finite families of real and complex joint Schwartz tests in the open future |
+| 9 | `JointMesh` | Joint quadrature on the expanding lattice for arbitrary compact continuous kernels |
+| 9 | `SchwingerDefect` | The connected fourth distribution on joint Schwartz tests, with an integral bound uniform in both cutoffs |
+| 9 | `SchwingerSeparation` | A compact smooth witness of non-Gaussianity supported entirely at distinct Euclidean times |
+| 9 | `SchwingerAxioms` | One weak interval for the Euclidean axioms, the massive transfer semigroup and the nonzero connected four-point distribution |
+| 9 | `SchwingerBoxes` | A strictly negative fourth cumulant on a product of four nonnegative smooth probes in strictly separated time intervals |
+| 9 | `SchwingerVectors` | Norm convergence and uniqueness of transfer vectors for arbitrary joint tests supported at positive times |
+| 9 | `SchwingerShift` | Continuous linear maps from ordered joint Schwartz tests to transfer vectors intertwine forward time translations |
+| 9 | `SchwingerSpace` | The completed space of ordered tests has a unique vacuum, a nonzero excitation and a self-adjoint Hamiltonian with energy gap at least 1/16 |
+| 9 | `SchwingerEnergy` | The full complex Hamiltonian spectrum contains zero and lies in the real set consisting of zero and energies at least 1/16 |
+| 9 | `SchwingerClock` | Real-time evolution intertwines the transfer model and analytically continues the matrix elements of all ordered joint tests |
+| 9 | `SchwingerSpatial` | Strongly continuous commuting time and space translations, with joint-test matrix elements obtained by continuation at each spatial shift |
+| 9 | `SchwingerMixing` | Spatial clustering of every matrix element at fixed real time on both rays and uniqueness of the spatially invariant vacuum |
+| 9 | `SchwingerSignal` | The connected correlation of four time-separated probes continues to a matrix element nonzero in every open real-time interval after a fixed positive Euclidean shift |
+| 9 | `SchwingerEdge` | Tempered boundary distributions in the relative time and space of two ordered blocks and compact detection of the separated connected signal |
+| 9 | `SchwingerReconstruction` | One weak interval for the joint Euclidean axioms, the generated positive-energy dynamics and the separated connected signal |
+| 9 | `SchwingerTrace` | Uniform estimates for tested analytic functions approaching a distributional boundary |
+| 9 | `SchwingerPatch` | Continuation across a real interval with quadratic vanishing and uniqueness on open real slices |
+| 9 | `SchwingerSmears` | Holomorphic averages against compact tests translated in the common time direction |
+| 9 | `SchwingerUniqueness` | Full support of any nonzero polynomially bounded finite-tube boundary |
+| 9 | `SchwingerTube` | Products and differences of analytic continuations and uniqueness of their distributional boundaries |
+| 9 | `SchwingerProfiles` | Holomorphic continuation of the connected four-point function in three independent time gaps |
+| 9 | `SchwingerWindows` | Ordered compact probes with full support in both gap and displacement variables |
+| 9 | `SchwingerDepth` | Joint continuity in the Schwartz test and depth up to the real edge |
+| 9 | `SchwingerParameters` | Continuous dependence of the regularized connected boundary on all four slab profiles |
+| 9 | `SchwingerMoving` | Joint Schwartz boundary limit in three relative times and four spatial translations |
+| 9 | `SchwingerDetection` | Compact tests detecting the connected boundary throughout an open spatial neighborhood at every real time triple |
+| 9 | `SchwingerMultitime` | One weak interval for Euclidean axioms, massive dynamics and a unique nonzero connected spacetime boundary for separated probes |
+| 9 | `SchwingerRefine` | Localization preserving a uniform lower bound on the Euclidean deficit relative to the four probe masses |
+| 9 | `SchwingerLocus` | Fixed distinct spacetime points at which every nonnegative product positive there detects the interaction |
+| 9 | `SchwingerLocal` | Unit-mass probes converging to point evaluation with uniform Euclidean signal and nonzero joint boundary at each small radius |
+| 9 | `SliceEnergy` | The lattice energy controls the restriction to any spatial row and the difference between two rows. |
+| 9 | `SliceEquation` | The two-point equation bounds the interacting variance of signed sources in the dual energy norm. |
+| 9 | `SliceMoments` | Single-row sources of either sign obey uniform Gaussian moment bounds. |
+| 9 | `SliceField` | The interacting state has time slices for weighted continuous spatial profiles, independent of rounding. |
+| 9 | `SliceMotion` | Reflection fixes the time-zero field. Positive-time slices are local in the reflected space. |
+| 9 | `SliceSections` | Spacetime tests have continuous, decaying weighted sections and convergent lattice pairings. |
+| 9 | `SliceMesh` | A maximum discrepancy estimate controls moving Riemann sums along the common ultrafilter. |
+| 9 | `SliceIntegral` | Integrating a sharp field in time recovers the spacetime field against every element of the state algebra. |
+| 9 | `SliceApprox` | One-sided smooth time averages approximate sharp insertions after multiplication by any fixed observable. |
+| 9 | `SliceSources` | Sources approximable by regular packets are closed under products and positive clock shifts. |
+| 9 | `SliceLift` | Sharp products lie in the scalar Hilbert space and intertwine Euclidean clock shifts with heat evolution. |
+| 9 | `SliceInsertion` | A bounded time-zero insertion has a rapid cutoff error uniform on bounded sets of spatial profiles. |
+| 9 | `SliceChain` | A chain with any finite number of sharp insertions has a rapid norm approximation on all imaginary time axes. |
+| 9 | `VectorTube` | Interpolation in finitely many time gaps gives uniform growth and convergence for Banach-valued holomorphic vectors. |
+| 9 | `SliceTube` | Sharp-field products have holomorphic Hilbert vectors with uniform bounds at each order. |
+| 9 | `SliceOrdinary` | The sharp-field Gram entries are moments of the ordinary Euclidean state on both sides of the reflection plane. |
+| 9 | `ComplexClock` | The closed complex time semigroup composes by addition and the adjoint reverses real time. |
+| 9 | `SliceSplit` | A correlation split at a chosen time gap extends to real values of that gap, and adjacent equal-time fields commute in the continuation. |
+| 9 | `SliceLinear` | Sharp vectors are multilinear in the spatial profiles, with growth bounds proportional to the product of their norms. |
+| 9 | `SliceMaps` | Holomorphic vectors act by continuous multilinear maps on spatial profiles. |
+| 9 | `SliceSmooth` | The derivative of a spatial section in the weighted supremum norm is the section of the time derivative. |
+| 9 | `VectorEdge` | A finite system of transport equations with polynomial growth has norm boundary values and a uniform error estimate. |
+| 9 | `SectionDecay` | Polynomial weights on any number of real times are controlled by continuous seminorms of the spacetime tests. |
+| 9 | `VectorIntegral` | A local integrable bound suffices for holomorphic dependence under vector integration. |
+| 9 | `SectionTransport` | Differentiation along a translated family of profiles is a sum of insertions of time derivatives. |
+| 9 | `TimeKernel` | Polynomially bounded spatial kernels give continuous vector integrals on spacetime tests. |
+| 9 | `TimeTransport` | The vertical derivative of a time integral only requires time derivatives of the spacetime tests. |
+| 9 | `TimeBoundary` | The real-time norm limit is continuous multilinear on arbitrary spacetime tests and uniform under parameter variation. |
+| 9 | `SliceRun` | Explicit complex gaps admit a common labeling for a bra and a ket, including coincident times. |
+| 9 | `SlicePath` | At absolute complex times the moment of a reflected concatenation is a Gram entry for every split. |
+| 9 | `TimeBlocks` | The Lebesgue integral of a Gram entry splits into the inner product of two time integrals, also for empty blocks. |
+| 9 | `TimeGaps` | The absolute-time path with half depth in its first gap gives the ordered vector tube. |
+| 9 | `TimeVectors` | Every product of spacetime tests gives a continuous multilinear Hilbert vector at the real boundary. |
+| 9 | `SchwartzSlope` | Pointwise differentiation and a continuous candidate derivative imply convergence in the Schwartz topology. |
+| 9 | `SchwartzAction` | Pullback by moving plane linear equivalences is continuous in the Schwartz topology. |
+| 9 | `SchwartzVariation` | The product rule differentiates a multilinear distribution on a curve of Schwartz tests. |
+| 9 | `TimeGram` | A common complex translation and Fubini prove positivity of the boundary moments of arbitrary field words. |
+| 9 | `TimeWords` | The continuum real-time moments form a normalized positive multilinear functional on field words. |
+| 9 | `PlaneAction` | Rotations and boosts act continuously by pullback on real plane tests. |
+| 9 | `PlaneWard` | Infinitesimal covariance is equivalent to finite covariance, and the interacting state satisfies the Euclidean rotation identity. |
+| 9 | `CrossDerivative` | A holomorphic slice has derivatives continuous in auxiliary parameters and holomorphic in complex directions. |
+| 9 | `SharpAnalytic` | Scalar sharp moments have continuous profile-dependent derivatives which are holomorphic along complex lines. |
+| 9 | `SharpDerivative` | The derivative of a moving spatial test in a sharp matrix coefficient separates time motion from profile variation. |
+| 9 | `SharpEuclidean` | At ordered imaginary times the analytic scalar moments are exactly the ordinary sharp Euclidean correlations. |
+| 9 | `SharpSmears` | Positive normalized time averages in any subset of a word preserve uniform bounds around complex numbers. |
+| 9 | `SharpBump` | Rotation of a time-localized probe separates the derivative of its normalizing bump. |
+| 9 | `SharpIntegration` | Integration by parts removes an exact derivative from a shrinking average. |
+| 9 | `SharpRotation` | The rotational variation in one slot is controlled by the analytic time derivative of a sharp correlation. |
+| 9 | `SharpWard` | The rotation identity passes to arbitrary strictly ordered sharp Euclidean times. |
+| 9 | `SharpLine` | The ordered Euclidean axis and each horizontal level determine a function holomorphic on complex lines. |
+| 9 | `SharpBoost` | Analytic continuation of the rotation identity gives the infinitesimal Lorentz identity at complex times. |
+| 9 | `TimeDecay` | Uniform decay bounds give integrability in single time coordinates and on the equal-time surface. |
+| 9 | `TimeFlux` | Integrating a divergence in the real time variables gives zero when its components and derivatives decay. |
+| 9 | `TimeOrder` | The restricted time integral of a divergence vanishes in the limit when the diagonal flux cancels. |
+| 9 | `TimePlane` | Each horizontal section of the ordered tube has a common radius for moving a complex time. |
+| 9 | `TimeSample` | The scalar correlations and each partial time derivative have integrable bounds at fixed positive depths. |
+| 9 | `TimeVariation` | Analytic rotation covariance writes a regularized boost variation as a divergence with a depth correction. |
+| 9 | `TimeBoost` | The infinitesimal boost identity passes to the boundary and gives covariance at every rapidity. |
+| 9 | `OrderCut` | A cut in a field word gives two blocks and a transposition of their adjoining entries. |
+| 9 | `OrderDepth` | The imaginary time velocity with a single gap fixed preserves the selected real time order. |
+| 9 | `OrderHalf` | Each side of a cut starts with one sharp field at zero incoming gap. |
+| 9 | `OrderFactor` | Splitting at a cut writes the moment through one contraction and proves commutation at the coincident boundary. |
+| 9 | `OrderBounds` | The two half vectors bound the moment uniformly as the selected gap closes. |
+| 9 | `OrderKernel` | Multilinearity and holomorphy in the parallel time direction persist at a closed central gap. |
+| 9 | `OrderWindow` | The two time-order restrictions have tempered boundaries both in parallel and with all gaps closing together. |
+| 9 | `OrderFlux` | Antisymmetrization cancels the flux at equal times for arbitrary spectator fields. |
+| 9 | `OrderBoost` | The retarded commutator satisfies the boost identity and is Lorentz covariant. |
+| 9 | `OrderSeparated` | If two tests can be put in either time order by boosts, their adjacent exchange leaves the word invariant. |
+| 9 | `PlaneSeparation` | Compact spacelike separated supports have a uniform localization radius for reversing time order. |
+| 9 | `PlaneFocus` | Real compact truncations preserve support, and nonzero additive functionals survive on arbitrarily small pieces. |
+| 9 | `TimeLocality` | Adjacent spacelike separated real Schwartz tests commute inside arbitrary vacuum words. |
+| 9 | `TimeShift` | Common complex shifts preserve the tube moment, and real time translations act by the reconstructed dynamics. |
+| 9 | `PlanePoincare` | Translations and boosts generate the proper orthochronous Poincaré group in the plane. |
+| 9 | `TimeCovariance` | Spacetime translation invariance and boost covariance yield continuous Poincaré matrix elements. |
+| 9 | `TimeRealization` | The cyclic Hilbert space carries local covariant fields on a dense invariant domain and embeds into the Euclidean space. |
+| 9 | `TimeGenerators` | In every timelike frame the Stone generator has a unique vacuum and a uniform positive energy gap. |
+| 9 | `TimeSpectrum` | The full complex spectrum of each timelike generator is contained in zero and the positive gapped half line. |
+| 9 | `SignalLaw` | A locally uniform square root error gives analytic uniqueness for products at the real edge. |
+| 9 | `SignalEdge` | The translated scalar distributions are boundary values of the integrated sharp moments. |
+| 9 | `SignalPairs` | Each disconnected pair factor continues with the difference of the velocities of its two slots. |
+| 9 | `SignalLimit` | Product time averages recover the sharp moments at every positive imaginary depth. |
+| 9 | `SignalTube` | Wick factorization on spacetime tests propagates throughout the ordered complex time tube. |
+| 9 | `SignalOrdinary` | Time disintegration in each slot transfers vanishing of sharp cumulants to ordinary Euclidean tests. |
+| 9 | `SignalWitness` | The centered local field has a nonzero real time fourth cumulant by the ordered Euclidean witness. |
+| 9 | `AxisSpectrum` | The complex resolvent of each directional generator excludes an open strip from joint spectral support. |
+| 9 | `PlaneMass` | A common gap in every Lorentz frame rules out lightlike momenta and bounds invariant mass below. |
+| 9 | `PlaneMomentum` | Finite joint energy and momentum measures represent translations and have support in the massive future cone and the origin. |
+| 9 | `TimeSeparable` | Spatial truncation and the analytic word vectors give a separable cyclic Hilbert space. |
+| 9 | `ScalarAxioms` | Operator axioms for a real scalar field include covariance, locality, joint spectrum, cyclicity and a nonzero fourth cumulant. |
+| 9 | `ScalarComplex` | The complex Schwartz extension is covariant, local and closable with adjoint given on the field domain by conjugating the test. |
+| 9 | `TimeExcitation` | Compact real tests detect the connected operator moment and a nonzero excitation perpendicular to the vacuum. |
+| 9 | `TimeDisintegration` | Simultaneous time integration recovers ordinary Euclidean products with an arbitrary fixed observable. |
+| 9 | `TimeFullBound` | Products of unit profiles have uniform moment bounds at all Euclidean times, including coincidences. |
+| 9 | `TimeEuclidean` | A single analytic family gives the ordered Euclidean lattice limits and unrestricted real time vacuum moments. |
+| 9 | `TimeDensity` | The closed span of the real time field words is generated by the sharp ordered Euclidean vectors. |
+| 9 | `TimeLayers` | Products of nonnegative time slices give continuous vectors even at coincident times. |
+| 9 | `TimePackets` | Vector integration recovers packet kets from sharp time layers. |
+| 9 | `TimeOrdering` | Sorting time coordinates places the ordered Euclidean test vectors in the analytic sector. |
+| 9 | `TimeAllEuclidean` | Time ordering and rapid decay recover the lattice limits of all real Schwartz products from the same analytic functions. |
+| 9 | `TimeResolved` | Approximation by ordered Euclidean tests recovers the sharp time vectors. |
+| 9 | `TimeIdentification` | A unitary identifies the field vacuum, time translations and Hamiltonian with those of the ordered Euclidean space. |
+| 9 | `TimeSpatial` | Analytic uniqueness extends simultaneous spatial translation of ordered Euclidean tests to sharp complex time vectors. |
+| 9 | `TimeClustering` | Spatial translations agree on both completions and all local matrix coefficients cluster at spatial infinity. |
+| 9 | `SignalIntegration` | Integrating one sharp slot at a time recovers the Euclidean fourth cumulant. |
+| 9 | `SignalWindow` | Three complex displacements preserve the ordered tube over the original Euclidean time windows. |
+| 9 | `SignalCompatibility` | The smeared analytic cumulant gives the displaced Euclidean correlations at imaginary times. |
+| 9 | `SignalBoundary` | The smeared analytic cumulant has the same joint spacetime boundary as the slab continuation. |
+| 9 | `ChargedScalarField` | For all sufficiently small positive couplings the cutoff limits reconstruct a local massive non-Gaussian scalar field on the Minkowski plane. |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
@@ -1850,6 +2317,47 @@ Each file follows one step of the page.
 | 9, 11 | `PhotonSource` | A22 bounds trial coefficients under spectral comparison, while A19–A26 admit two-vector sectors both with and without a lightlike wave |
 | 11 | `GappedResponse`, `GravityGap` | derive the expansion scale, all higher coefficients and the truncation error from a gravity action with finitely many massive scalar fields |
 | The edge | `Uncertainty`, `Edge`, `Horizon`, `Raychaudhuri`, `Unruh` | horizons, Jacobson |
+| The edge | `LightFrontTensor`, `LightFrontLift`, `LightFrontPhase`, `LightFrontShell` | The mass shell, phase rotations and tensor products of square-integrable waves |
+| The edge | `ScalarCoherent`, `ScalarWedge`, `PatchProduct`, `PatchTensor`, `ScalarSplit` | Gaussian Weyl vacua and the two scalar factors |
+| The edge | `NullWedgePackets`, `NullWedgeTranslation`, `NullWedgeMotion`, `NullWedgeCuts` | Positive null translations and their boost law |
+| The edge | `LightFrontPacket`, `LightFrontBoundary`, `LightFrontBoost`, `LightFrontConjugation` | Wedge packets, the opposite boundary value and geometric boosts |
+| The edge | `LightFrontScale`, `LightFrontFourier`, `LightFrontTotal`, `LightFrontRigidity`, `LightFrontStandard` | Completeness on the mass shell and characterization of the real wedge subspace |
+| The edge | `LightFrontPosition`, `LightFrontSupport`, `LightFrontModes`, `LightFrontChannel`, `LightFrontBase` | Transverse position, real channels and the orthogonal support decomposition |
+| The edge | `PatchWeyl`, `PatchModular`, `PatchCuts`, `ScalarPlaneCut` | Vacuum and modular observables of a tensor product cut |
+| The edge | `LightFrontCut`, `LightFrontMotion`, `LightFrontEntire`, `LightFrontFock`, `LightFrontAction` | Realize a measurable cut and move one transverse region |
+| The edge | `LightFrontWeyl`, `LightFrontAlgebra`, `LightFrontDisks` | Identify the algebra of the displaced cut and realize disks of prescribed area |
+| The edge | `RelativeGraphBlock`, `MovingGraph`, `GraphSections`, `RelativeGraphCores`, `CyclicComplement` | Relative Tomita graphs, commutant orbits and cyclicity |
+| The edge | `EntropySlope`, `EntropyResolvent`, `NullResolventGraph` | The spectral resolvent form of relative entropy |
+| The edge | `CutBalance`, `ModularMidpoint`, `ShrinkingPatch`, `CutPurification`, `ModularCut` | Entropy balance, purification and the local midpoint inequality |
+| The edge | `LocalNullEntropy`, `MidpointNullCut`, `NullCutApproximation`, `NullAlgebraGraphs` | Upper second differences, transverse limits and approximation of the state |
+| The edge | `GraphTruncation`, `RelativeEntropyTail`, `VacuumRecovery`, `GraphTrialError`, `GraphResidual` | Truncate the relative graph and control the large spectral tail |
+| The edge | `ScaledPreparation`, `GraphDomination`, `GraphEnvelope`, `BoundedCutApproximation`, `FiniteEntropyRecovery`, `FiniteCutReduction` | Bounded recovery of finite relative entropy on nested algebras |
+| The edge | `BackwardNullAverage`, `PastPreparation`, `TranslatedPreparation`, `CutStateInvariance`, `SmoothCutReduction`, `NullWedgeReduction` | Average in the past and pass the entropy inequality to the limit |
+| The edge | `GraphCompression`, `GraphReciprocity`, `GraphSpectrum`, `GraphEndpoints` | Compression of the graph, opposite algebra and spectral endpoints |
+| The edge | `ResolventLog`, `ResolventMoment`, `ModularSpectralPair`, `RelativeModularLaw`, `GraphLogarithm`, `ArakiEntropy` | Negative relative modular log moment and its integral representation |
+| The edge | `SpectralPhases`, `SpectralBand`, `GraphPowers`, `ModularPackets`, `PacketPowers` | Unitary groups from measurable spectral phases and compact windows |
+| The edge | `ResolventClip`, `ResolventLoss`, `ResolventOrbit`, `ResolventLinks`, `ResolventTrial` | Bounded optimization in the algebra for a source in the commutant |
+| The edge | `ResolventExchange`, `ResolventTwice` | Exchange of relative graphs and the double resolvent equation |
+| The edge | `StripKernel`, `StripAverage`, `StripSeparation`, `StripTwice`, `StripMatrix` | Holomorphic strip averages and Fourier uniqueness in both variables |
+| The edge | `ModularSupport`, `ModularLocality`, `ModularVector` | The relative powers on a support and their action on the state |
+| The edge | `ImaginaryAverages`, `ImaginaryUnique`, `ModularAnalytic`, `VacuumPowers` | Imaginary time identifies the vacuum powers with the boost |
+| The edge | `FaithfulActions`, `OrbitComplement`, `ModularExtension` | The two local unitaries, including states with nontrivial support projections |
+| The edge | `GraphCovariance`, `PatchCovariance`, `ReferenceLocality` | Transport the actions from the reference product to each cut |
+| The edge | `NegativeBand`, `PatchBoundary`, `TranslationWindow`, `PairedTranslation`, `TranslationMeasure` | The positive translation spectrum and paired energy estimates |
+| The edge | `WeakTranslationMoment`, `ScalarMoments`, `FourierMoment`, `TransportEntropy` | Control of scalar and operator moments in the entropy inequality |
+| The edge | `CocycleLocality`, `CocycleEnergy`, `CocycleStrip`, `CutPropagation`, `ConeReflection`, `RegularCocycles` | Combined local actions and entropy transport between nested cuts |
+| The edge | `BoostPreparation`, `BoostReduction`, `RegularFromPowers`, `PatchInclusion`, `LocalModularActions` | Boost smoothing and midpoint convexity for finite earlier entropy |
+| The edge | `NullRapidity`, `NullScalarProbe`, `NullProbeBoost`, `NullPointSplit`, `NullCoherentSymbol` | Weyl probes, point splitting and the vacuum subtraction |
+| The edge | `NullScalarMode`, `NullCurrentTransform`, `NullSymplectic`, `NullProbeLimit`, `NullModeDensity` | Positive null modes, their Fourier transforms and the canonical pairing |
+| The edge | `NullScalarCore`, `NullSharpSymbol` | Canonical scalar stress on a total family of coherent vectors |
+| The edge | `NullModularProbe`, `NullLineGenerator`, `NullModeDerivative`, `NullGeneratorIdentity`, `NullPhysicalGenerator` | Modular variation of a field and the generator on smooth excitations |
+| The edge | `NullRaySpace`, `NullRightAlgebra`, `NullRightEntropy`, `NullOppositeState` | Locality of the regulated Weyl operators and independence from the purifying vector |
+| The edge | `NullCanonicalEnergy`, `NullEnergyDomain` | The one-sided modular charge, its stress flux and finiteness |
+| The edge | `UpperNullEntropy`, `PatchFlux`, `PatchQNEC`, `TransverseMeasure`, `DiagonalQNEC` | Shrink a transverse patch and differentiate a signed measure on pairs of points |
+| The edge | `ScalarPlaneQNEC`, `NullGeodesicFocusing`, `NullVacuumCheck` | Local quantum null energy condition for the free scalar and vacuum saturation |
+| The edge | `NullAreaEntropy` | Bound the combined curvature of screen area and scalar entropy at a stationary cut |
+| The edge | `NullModeBounds`, `NullWaveBounds`, `NullCoreBounds`, `NullBoostDensity`, `NullIntegratedVariation`, `NullChargeIdentity`, `NullCoherentDomain` | Uniform current estimates, differentiation under the integrals and the signed charge identity |
+| The edge | `NullSectionBounds`, `NullStressProfile`, `NullPolarization`, `NullMixedCharge`, `NullWeylVariation`, `NullFiniteSums`, `NullLinearDomain` | Polarization, the signed modular generator on the dense linear span and QNEC for superpositions |
 | The edge | `GeodesicVariation`, `RayScreens`, `MetricMotion`, `NullScreens` | free metric motion and geodesic deviation for a smooth family |
 | 9 | `OpticalPhase`, `MaxwellOptics`, `OpticalScreen` | short-wavelength Maxwell propagation, transverse amplitudes and the ray equation |
 | The edge | `RayTransport`, `RayBundle`, `ScreenProjection`, `Rays` | construct a local null pencil from a metric and derive focusing and the geometric part of the heat argument |

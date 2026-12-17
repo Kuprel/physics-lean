@@ -48,6 +48,8 @@ import FromAxioms.NullCutApproximation
 import FromAxioms.NullAlgebraGraphs
 import FromAxioms.BoundedCutApproximation
 import FromAxioms.FiniteCutReduction
+import FromAxioms.NullVacuumCheck
+import FromAxioms.NullAreaEntropy
 
 /-!
 # Critical Path proof audit
@@ -126,7 +128,62 @@ be inspected independently of the other theorem groups.
   test at √r bounds all spectral integrands by an integrable function
   of the original state. RelativeGraph.finite_reduction reduces the
   midpoint argument to vectors prepared by individual bounded
-  operators. Regular cocycles for those vectors still need proof.
+  operators.
+* RelativeGraph.smooth_reduction averages those preparations toward
+  the past, then permits a different representative of the earliest
+  right state. The averaged vector has finite translation energy.
+* NullWedge and NullPatch implement null translations of a Gaussian
+  Weyl vacuum. On a tensor product the translation acts on just the
+  moving patch. Both factors boost. NullPatch.modular identifies the
+  modular graph at every cut, and NullPatch.inclusion gives the
+  nesting and vacuum invariance used for entropy transport.
+* LightFrontShell and ScalarWedge construct the four-dimensional
+  Gaussian vacuum on the positive scalar mass shell. ScalarPlane.Split
+  constructs product embeddings from one-particle covariances and a
+  common closed real subspace. The initial algebra is independent of
+  the split.
+* RelativeGraph.ModularSpectrum.powers constructs the relative powers
+  from the graph projection. Araki.logarithm identifies the graph
+  entropy with the negative relative log moment on the other algebra.
+  NullPatch.all_cuts transports local actions on a single product at
+  zero to every cut. Translation positivity follows from continuation
+  on the Weyl vectors and spectral localization.
+* RelativeGraph.boost_reduction smooths bounded preparations under
+  translations and then boosts. CutEntropy.paired_energy proves the
+  first translation moments for both complementary vectors. The main
+  argument no longer uses the separate strip and reflection criterion
+  of RelativeGraph.Spatial.regular.
+* NullPatch.qnec gives the local upper second difference of the
+  flux moment minus graph entropy. NullPatch.diagonal_qnec obtains
+  the diagonal density almost everywhere for a finite signed Hessian
+  measure. ScalarPlane.qnec and ScalarPlane.diagonal_qnec give the
+  corresponding bounds for the mass shell using Araki entropy. The
+  scalar result is specialized below to actual disks and states.
+* RelativeGraph.Resolvent.extend_change constructs a local unitary
+  on a support and its orthogonal complement. ScalarPlane.locality
+  proves the reference-cut statement for every mass and unit vector.
+* LightFront.Region.geometric identifies the translated algebra with
+  the Weyl algebra of the displaced cut. LightFront.Disk.patches
+  realizes the Euclidean disks with their prescribed areas.
+* NullStress.flux_formula identifies the right modular charge from
+  two field measurements with the weighted canonical stress flux.
+  NullStress.entropy_restrict proves independence from the choice
+  of purifying vector on the left. LinearDomain.charge_identity checks
+  the signed difference of the two charges against the modular generator
+  on the dense linear span of smooth coherent states.
+* NullStress.upper_limsup and NullStress.qnec bound the entropy
+  curvature per area on a measurable cut of a Minkowski null plane.
+  They require point splitting, integrability, continuity and finite
+  right relative entropy on one earlier cut of each small patch.
+  NullStress.diagonal gives the density for a signed Hessian measure.
+  The vacuum meets the hypotheses and gives equality at every scale.
+  NullEnergyDomain.lean defines the hypotheses and proves finiteness.
+* NullStress.earlier_of_prepared supplies the entropy hypothesis for all
+  disks from one bounded preparation in the earlier commutant.
+  NullStress.focusing combines the scalar bound with the true area of
+  an initially parallel bundle. It assumes a lower bound on the tidal
+  trace in terms of the same null stress. The field is still on a flat
+  null plane. NullStress.flat_vacuum gives equality at every scale.
 * CutEntropy.Cut.bound proves the finite-patch entropy bound from
   regular modular data. These include the resolvent representation
   and its two spectral identities, complementary modular logarithms,
@@ -137,8 +194,6 @@ be inspected independently of the other theorem groups.
   stress and entropy densities. An integrable function of transverse
   separation must dominate the off-diagonal kernel. The kernel can
   be unbounded and the patches can have arbitrary shrinking shapes.
-  Constructing this modular and variation data for the free scalar
-  remains open.
 * NullEntropy.summable_kernel proves absolute convergence for a
   trace-class auxiliary density with reflection and an integrable
   radial bound on the Fourier-mode row norms.
@@ -481,3 +536,178 @@ be inspected independently of the other theorem groups.
 #print axioms FromAxioms.RelativeGraph.finite_recovery
 #print axioms FromAxioms.RelativeGraph.finite_reduction
 #print axioms FromAxioms.CutEntropy.Approximable.limit
+#print axioms FromAxioms.NullWedge.regular_translation
+#print axioms FromAxioms.NullWedge.translated_total
+#print axioms FromAxioms.NullWedge.group
+#print axioms FromAxioms.NullWedge.strong
+#print axioms FromAxioms.NullWedge.affine
+#print axioms FromAxioms.NullWedge.shrinking
+#print axioms FromAxioms.NullWedge.modular
+#print axioms FromAxioms.NullWedge.reduction
+#print axioms FromAxioms.RelativeGraph.commutant_total
+#print axioms FromAxioms.CutEntropy.Motion.past_limit
+#print axioms FromAxioms.CutEntropy.Motion.smooth_past
+#print axioms FromAxioms.CutEntropy.Motion.energy_of_smooth
+#print axioms FromAxioms.RelativeGraph.past_operator
+#print axioms FromAxioms.CutEntropy.Motion.past_prepared
+#print axioms FromAxioms.RelativeGraph.Same.density_eq
+#print axioms FromAxioms.RelativeGraph.entropy_congr
+#print axioms FromAxioms.RelativeGraph.smooth_sequence
+#print axioms FromAxioms.RelativeGraph.smooth_reduction
+#print axioms FromAxioms.RelativeGraph.gap_log
+#print axioms FromAxioms.RelativeGraph.gap_expectation
+#print axioms FromAxioms.RelativeGraph.gap_moment
+#print axioms FromAxioms.CutEntropy.moment_of_fourier
+#print axioms FromAxioms.RelativeGraph.LogLaw.energy
+#print axioms FromAxioms.RelativeGraph.Factors.complete_left
+#print axioms FromAxioms.RelativeGraph.Factors.complete_right
+#print axioms FromAxioms.RelativeGraph.FiniteAt.move
+#print axioms FromAxioms.RelativeGraph.FiniteAt.prepared
+#print axioms FromAxioms.RelativeGraph.Reflection.transfer
+#print axioms FromAxioms.CutEntropy.propagate_bound
+#print axioms FromAxioms.CutEntropy.orbit_moment
+#print axioms FromAxioms.CutEntropy.Orbit.energy
+#print axioms FromAxioms.RelativeGraph.transport_boost
+#print axioms FromAxioms.RelativeGraph.Factors.energies
+#print axioms FromAxioms.RelativeGraph.Spatial.regular
+#print axioms FromAxioms.NullPatch.Product.extend
+#print axioms FromAxioms.NullPatch.generators
+#print axioms FromAxioms.NullPatch.identity
+#print axioms FromAxioms.NullPatch.cyclic_both
+#print axioms FromAxioms.NullPatch.growing
+#print axioms FromAxioms.NullPatch.modular
+#print axioms FromAxioms.NullPatch.inclusion
+#print axioms FromAxioms.NullPatch.midpoint
+#print axioms FromAxioms.CutEntropy.subtracted_boost
+#print axioms FromAxioms.CutEntropy.curvature_limit
+#print axioms FromAxioms.CutEntropy.upper_qnec
+#print axioms FromAxioms.CutEntropy.off_square
+#print axioms FromAxioms.CutEntropy.square_density
+#print axioms FromAxioms.NullPatch.qnec
+#print axioms FromAxioms.NullPatch.diagonal_qnec
+#print axioms FromAxioms.LightFrontShell.mass_shell
+#print axioms FromAxioms.ScalarCoherent.gaussian
+#print axioms FromAxioms.ScalarWedge.exists_vacuum
+#print axioms FromAxioms.NullPatch.of_split_kernel
+#print axioms FromAxioms.ScalarPlane.Split.product_pair
+#print axioms FromAxioms.ScalarPlane.Split.vacuum_eq
+#print axioms FromAxioms.ScalarPlane.Split.same_cut
+#print axioms FromAxioms.RelativeGraph.resolvent_eq
+#print axioms FromAxioms.RelativeGraph.ModularSpectrum.form_integrable
+#print axioms FromAxioms.RelativeGraph.ModularSpectrum.logarithm
+#print axioms FromAxioms.RelativeGraph.reciprocal
+#print axioms FromAxioms.RelativeGraph.Araki.opposite_law
+#print axioms FromAxioms.RelativeGraph.Araki.logarithm
+#print axioms FromAxioms.RelativeGraph.ModularSpectrum.characteristic
+#print axioms FromAxioms.RelativeGraph.ModularSpectrum.intertwine
+#print axioms FromAxioms.PositiveTranslation.no_band
+#print axioms FromAxioms.NullPatch.translationLaw
+#print axioms FromAxioms.CutEntropy.paired_bound
+#print axioms FromAxioms.CutEntropy.paired_energy
+#print axioms FromAxioms.RelativeGraph.boost_reduction
+#print axioms FromAxioms.RelativeGraph.regular_of_energies
+#print axioms FromAxioms.RelativeGraph.midpoint_of_powers
+#print axioms FromAxioms.NullPatch.midpoint_of_local
+#print axioms FromAxioms.NullPatch.all_cuts
+#print axioms FromAxioms.ScalarPlane.Split.midpoint
+#print axioms FromAxioms.ScalarPlane.same_variation
+#print axioms FromAxioms.ScalarPlane.qnec
+#print axioms FromAxioms.ScalarPlane.diagonal_qnec
+#print axioms FromAxioms.RelativeGraph.Resolvent.exists_clip
+#print axioms FromAxioms.RelativeGraph.Resolvent.twice
+#print axioms FromAxioms.StripIntegral.midpoint
+#print axioms FromAxioms.StripIntegral.two
+#print axioms FromAxioms.StripIntegral.two_separate
+#print axioms FromAxioms.RelativeGraph.Resolvent.packets
+#print axioms FromAxioms.RelativeGraph.Resolvent.local_change
+#print axioms FromAxioms.RelativeGraph.Resolvent.same_column
+#print axioms FromAxioms.ImaginaryTime.unique
+#print axioms FromAxioms.RelativeGraph.Resolvent.implements
+#print axioms FromAxioms.RelativeGraph.Resolvent.identify
+#print axioms FromAxioms.NullPatch.vacuum_powers
+#print axioms FromAxioms.NullPatch.faithful_actions
+#print axioms FromAxioms.RelativeGraph.regular_of_factors
+#print axioms FromAxioms.RelativeGraph.Resolvent.packets_on
+#print axioms FromAxioms.RelativeGraph.Resolvent.local_on
+#print axioms FromAxioms.RelativeGraph.Resolvent.on_vector
+#print axioms FromAxioms.RelativeGraph.Resolvent.complement_vector
+#print axioms FromAxioms.RelativeGraph.Resolvent.extend_change
+#print axioms FromAxioms.RelativeGraph.Resolvent.all_actions
+#print axioms FromAxioms.NullPatch.at_origin
+#print axioms FromAxioms.NullPatch.local_powers
+#print axioms FromAxioms.ScalarPlane.locality
+#print axioms FromAxioms.NullPatch.graph_midpoint
+#print axioms FromAxioms.LightFront.tensor_total
+#print axioms FromAxioms.LightFront.total
+#print axioms FromAxioms.LightFront.mem_iff
+#print axioms FromAxioms.LightFront.independent
+#print axioms FromAxioms.LightFront.FT_real
+#print axioms FromAxioms.LightFront.Channel.cover
+#print axioms FromAxioms.LightFront.base_mem
+#print axioms FromAxioms.LightFront.Region.split
+#print axioms FromAxioms.LightFront.Region.same_cut
+#print axioms FromAxioms.LightFront.Region.vacuum_boost
+#print axioms FromAxioms.LightFront.Region.vacuum_action
+#print axioms FromAxioms.LightFront.Region.geometric
+#print axioms FromAxioms.LightFront.Region.intrinsic
+#print axioms FromAxioms.LightFront.Disk.area
+#print axioms FromAxioms.LightFront.Disk.patches
+#print axioms FromAxioms.LightFront.Disk.vitali
+#print axioms FromAxioms.NullStress.gaussian_tendsto
+#print axioms FromAxioms.NullStress.ray_mem
+#print axioms FromAxioms.NullStress.field_mem
+#print axioms FromAxioms.NullStress.same_generator
+#print axioms FromAxioms.NullStress.right_restrict
+#print axioms FromAxioms.NullStress.relative_restrict
+#print axioms FromAxioms.NullStress.entropy_restrict
+#print axioms FromAxioms.NullStress.probe_motion
+#print axioms FromAxioms.NullStress.generator_eq
+#print axioms FromAxioms.NullStress.flux_formula
+#print axioms FromAxioms.NullStress.Mode.same_sign
+#print axioms FromAxioms.NullStress.Mode.opposite_sign
+#print axioms FromAxioms.NullStress.Mode.total
+#print axioms FromAxioms.NullStress.Mode.matrix_diff
+#print axioms FromAxioms.NullStress.Core.coherent_total
+#print axioms FromAxioms.NullStress.Core.canonical
+#print axioms FromAxioms.NullStress.Core.smooth
+#print axioms FromAxioms.NullStress.Core.full_pairing
+#print axioms FromAxioms.NullStress.Core.finite_time
+#print axioms FromAxioms.NullStress.Core.generator_identity
+#print axioms FromAxioms.NullStress.Core.physical_generator
+#print axioms FromAxioms.NullStress.Core.bounds
+#print axioms FromAxioms.NullStress.Core.integrated
+#print axioms FromAxioms.NullStress.signed_charge
+#print axioms FromAxioms.NullStress.Core.charge_identity
+#print axioms FromAxioms.NullStress.Core.section_bounds
+#print axioms FromAxioms.NullStress.Core.local_iff
+#print axioms FromAxioms.NullStress.Core.upper_limsup
+#print axioms FromAxioms.NullStress.evaluated
+#print axioms FromAxioms.NullStress.identify
+#print axioms FromAxioms.NullStress.upper
+#print axioms FromAxioms.NullStress.upper_limsup
+#print axioms FromAxioms.NullStress.qnec
+#print axioms FromAxioms.NullStress.diagonal
+#print axioms FromAxioms.NullStress.ground_regular
+#print axioms FromAxioms.NullStress.ground_local
+#print axioms FromAxioms.NullStress.ground_entropy
+#print axioms FromAxioms.NullStress.ground_equality
+#print axioms FromAxioms.NullStress.same_stress
+#print axioms FromAxioms.NullStress.opposite_same
+#print axioms FromAxioms.NullStress.opposite_overlap
+#print axioms FromAxioms.NullStress.nonvacuum_equality
+#print axioms FromAxioms.NullStress.LinearDomain.on_disk
+#print axioms FromAxioms.NullStress.LinearDomain.kernel_mix
+#print axioms FromAxioms.NullStress.LinearDomain.energy_mix
+#print axioms FromAxioms.NullStress.LinearDomain.mixed_profile
+#print axioms FromAxioms.NullStress.LinearDomain.pair_coherent
+#print axioms FromAxioms.NullStress.LinearDomain.dense
+#print axioms FromAxioms.NullStress.LinearDomain.measured
+#print axioms FromAxioms.NullStress.LinearDomain.charge_identity
+#print axioms FromAxioms.NullStress.LinearDomain.local_iff
+#print axioms FromAxioms.NullStress.LinearDomain.upper_limsup
+#print axioms FromAxioms.NullStress.earlier_of_prepared
+#print axioms FromAxioms.NullStress.LinearDomain.local_of_prepared
+#print axioms FromAxioms.NullStress.stationary_area
+#print axioms FromAxioms.NullStress.area_entropy_upper
+#print axioms FromAxioms.NullStress.focusing
+#print axioms FromAxioms.NullStress.flat_vacuum

@@ -47,6 +47,15 @@ test('one TODO heading groups work across sections without adding critical tasks
   assert.throws(() => readTasks(text.replace('  → visibility\n', ''), nodes), /Invalid Other Solved/);
 });
 
+test('a completed critical path can omit both empty opening sections', () => {
+  const nodes = [{ id: 'bell', k: 'pr' }, { id: 'visibility', k: 'op', t: 'Visibility', target: 'visibility' }];
+  const text = ['SOLVED', '======', '', 'bell', '  A proof.', '',
+    'UNSOLVED', '========', 'visibility', '  A question.'].join('\n');
+  assert.deepEqual(readTasks(text, nodes).map(t => [t.section, t.line]), [['Solved', 4], ['Unsolved', 9]]);
+  assert.deepEqual(todoCounts(text, []),
+    { open: 2, done: 0, proofs: 1, unsolved: 1, critical: 0, assumptions: 0 });
+});
+
 test('history counts each TODO task even when its ID lands before its map node', () => {
   const todo = [
     'CRITICAL PATH', 'SHARED INPUTS', 'new-input', '  First task.', '  Its continuation.',

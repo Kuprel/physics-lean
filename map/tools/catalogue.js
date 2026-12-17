@@ -44,7 +44,8 @@ const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'pr
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
-  let section, next = lines.find(Boolean) === 'ASSUMPTIONS' ? 1 : 0;
+  const first = lines.find(Boolean);
+  let section, next = first === 'SOLVED' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line) continue;
@@ -158,7 +159,8 @@ function todoCounts(text, nodes) {
   // A TODO revision can introduce IDs before the corresponding map commit.
   // Count its indented entries independently. readTasks checks all live IDs.
   const solved = lines.findIndex(l => l === 'SOLVED' || l === 'OTHER SOLVED');
-  const structured = solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH'));
+  const startsSolved = lines.find(Boolean) === 'SOLVED';
+  const structured = startsSolved || (solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH')));
   const isTask = (line, i) => structured
     ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(line) && /^  \S/.test(lines[i + 1])
     : labels
@@ -181,6 +183,7 @@ function todoCounts(text, nodes) {
   const critical = solved < 0 ? null : lines.slice(0, separate ? split : solved).filter(isTask).length;
   const counts = { open, done, proofs, unsolved, critical };
   if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < solved && isTask(line, i)).length;
+  if (startsSolved) counts.assumptions = 0;
   return counts;
 }
 

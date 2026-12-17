@@ -94,16 +94,16 @@ window.MAP_BRANCHES = [
       "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "free-field-modes",
       "convergent-laboratory-data", "history-translation-spectra", "laboratory-vacuum-reconstruction", "interacting-field-model", "paired-field-access", "spacelike-field-tests", "general-spin-statistics"
     ] },
-  { title: "Free fields",
+  { title: "Quantum fields",
     landmarks: {
       "fock-creation-annihilation": "Fock space",
       "free-lattice-field": "Free lattice field",
       "one-particle-sector": "One quantum above the vacuum",
-      "charged-scalar-field": "Charged scalar field",
+      "charged-scalar-field": "Free charged scalar field",
       "scalar-vacuum-correlator": "Scalar vacuum normalization"
     },
     more: [
-      "free-dirac-evolution", "dirac-cauchy-flux", "lattice-ground-state", "lattice-vacuum-limit",
+      "free-dirac-evolution", "dirac-cauchy-flux", "lattice-ground-state", "lattice-vacuum-limit", "quartic-scalar-field",
       "massless-scalar-limit", "quantized-maxwell-field", "wightman-reconstruction", "vacuum-cyclicity",
       "lattice-dynamics", "lattice-dispersion", "klein-gordon-packets", "dirac-packets", "schrodinger-wave-equation",
       "static-source-interaction", "dirac-mass-shell", "yukawa-range", "free-propagator-limits", "fock-occupation-basis"
@@ -169,7 +169,7 @@ window.MAP_BRANCHES = [
     },
     more: [
       "null-generator", "scalar-wedge-vacuum", "stationary-horizon-geometry",
-      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "horizon-thermometry",
+      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "scalar-null-entropy", "stationary-null-focusing", "horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "jacobson-heat-law", "jacobson-einstein-equation",
       "stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },

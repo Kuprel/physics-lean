@@ -1,20 +1,3 @@
-CRITICAL PATH
-=============
-
-charged-scalar-field
-  - In two spacetime dimensions a weak stable quartic interaction admits a massive
-    cutoff-free scalar field satisfying the field axioms with nonzero connected
-    four-point function.
-
-null-geodesic-focusing
-  - For the free scalar on a locally stationary null cut, realize
-    the nested algebras and vacuum boost, derive regular complementary
-    cocycles for bounded preparations, and identify the transverse
-    variation of vacuum-subtracted entropy to prove the local QNEC.
-
-ASSUMPTIONS
-===========
-
 SOLVED
 ======
 
