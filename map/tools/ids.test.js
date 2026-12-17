@@ -969,3 +969,23 @@ test('resolved components and finite selections supply both inputs to the leadin
   for (const name of ['gaugeTest', 'sourceTest'])
     assert.ok(read('axioms.txt').includes('FromAxioms.SourceNode.A19.' + name));
 });
+
+test('flat fluxes for rational charges leave the general colour test separate', () => {
+  const decls = ctx.window.MAP_DECLS;
+  for (const [id, name] of [
+    ['given-chiral-measure-invariance', 'ChiralArrays:colour_obstruction'],
+    ['given-chiral-flux-balance', 'ChiralArrays:both'],
+    ['given-frame-detector-sources', 'FrameDetector:gauss']
+  ]) {
+    assert.ok(status.assumptionIds.includes(id));
+    assert.ok(byId[id].lean.includes(name));
+    assert.equal(decls[name].kind, 'theorem');
+  }
+  assert.ok(decls['ChiralArrays:both'].hyps.includes('PolarizationRates:unchanged'));
+  assert.ok(decls['ChiralArrays:chiral_flux_balance'].hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
+  assert.ok(byId['given-chiral-flux-balance'].lean.includes('ChiralArrays:irrational_test'));
+  assert.ok(byId['given-chiral-measure-invariance'].lean.includes('ChiralArrays:colour_test'));
+  assert.ok(byId['given-frame-detector-sources'].lean.includes('ChiralArrays:detector_obstruction'));
+  assert.ok(decls['ChiralArrays:detector_sources'].hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
+  assert.ok(!decls['ChiralArrays:both'].hyps.includes('FluxPump:admits'));
+});

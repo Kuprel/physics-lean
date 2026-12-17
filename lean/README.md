@@ -164,6 +164,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   contraction, gauge and reversal rules from two calibrated readings.
   The same tests on a finite list of sources construct linear maps.
   The leading estimate consumes these results and the finite-selection bound.
+* [Chiral arrays](FromAxioms/ChiralArrays.lean) construct exact
+  cell fluxes from A19 for charges with finite phase periods.
+  Irrational charges can pass both pickup tests without exact fluxes.
+  A second example with unit charges fails the colour test.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

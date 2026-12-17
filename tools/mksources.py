@@ -1244,6 +1244,7 @@ ORDER = [
     ('ConnectionJets', '11 · ConnectionJets', 'FromAxioms/ConnectionJets.lean'),
     ('ActionSeries', '11 · ActionSeries', 'FromAxioms/ActionSeries.lean'),
     ('PolarizationRates', '10 · PolarizationRates', 'FromAxioms/PolarizationRates.lean'),
+    ('ChiralArrays', '10 · ChiralArrays', 'FromAxioms/ChiralArrays.lean'),
     ('TransitionMeter', '5 · TransitionMeter', 'FromAxioms/TransitionMeter.lean'),
     ('LabInterference', '8 · LabInterference', 'FromAxioms/LabInterference.lean'),
     ('PulseStatistics', '8 · PulseStatistics', 'FromAxioms/PulseStatistics.lean'),

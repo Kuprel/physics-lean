@@ -1263,6 +1263,7 @@ import FromAxioms.ActionCovariance
 import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
+import FromAxioms.ChiralArrays
 import FromAxioms.IntensityAction
 import FromAxioms.SectorLabels
 import FromAxioms.StationaryTranslations
@@ -1914,6 +1915,7 @@ Each file follows one step of the page.
 | 10 | `ChiralMeasure`, `MeasureWard` | the four charge sums and current tests from gauge invariance of the chiral measure |
 | 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
 | 10 | `PolarizationRates` | intensity comparisons for the four anomaly sums and the minimal family charges |
+| 10 | `ChiralArrays` | Periodic charge readings and the two A19 polarization probes give exact fluxes. Irrational charges can pass the probes without exact fluxes. Even integer charges may fail the colour test. |
 | 5 | `TransitionMeter` | two-level transition probabilities from reconstructed laboratories |
 | 8 | `LabInterference` | two phase settings for a binary interference measurement |
 | 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |

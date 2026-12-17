@@ -126,6 +126,14 @@ combines them with the fixed-gain measurements. A19.gaugeTest permits
 reduction to covariant data. A19.sourceTest supplies linear readouts
 and allowed vertices for the finite model.
 
+ChiralArrays.flux_of_periods derives the exact electric fluxes from
+A19.polarization when every charge phase returns after some whole
+number of turns. The periods may differ. A19.polarization alone
+permits irrational charges with no exact flux. FrameDetector.gauss
+transfers both results to the two detector probes. Even with integer
+charges, ChiralArrays.colour_test shows why the general chiral
+measure still needs a colour-sensitive test.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both
