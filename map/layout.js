@@ -41,7 +41,7 @@
     ['Gravity and horizons', 13, 9, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
     ['Particles', 5.65, 12, 1.2, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
     ['Measurement', 0.20, 13, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
-    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'given-free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
+    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
     ['Entropy and heat', 10.65, 13, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
     ['Anti-de Sitter space', 15.5, 12, 2.95, ['anti-de-sitter-metric', 'ryu-takayanagi', 'ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
     ['Forces', 1.25, 18, 1.4, ['soft-emission-factor', 'free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],

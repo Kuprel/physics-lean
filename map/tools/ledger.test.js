@@ -136,6 +136,11 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
   assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['free-field-modes'].strict, 'free-field-modes');
+  assert.ok(m.info['convergent-laboratory-data'].strict, 'convergent-laboratory-data');
+  assert.ok(m.info['history-translation-spectra'].strict, 'history-translation-spectra');
+  assert.ok(m.info['laboratory-vacuum-reconstruction'].strict);
+  assert.ok(m.info['free-spin-statistics'].strict);
   assert.ok(m.info['stationary-horizon-geometry'].strict, 'stationary-horizon-geometry');
   assert.ok(m.info['gas-sheet-controls'].strict, 'gas-sheet-controls');
   assert.ok(m.info['electroweak-parameters'].strict, 'electroweak-parameters');

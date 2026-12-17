@@ -6,10 +6,13 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (72)
+## Assumptions (75)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-history-translation-spectra` | [`history-translation-spectra`](https://kuprel.github.io/physics-lean/#history-translation-spectra) |
+| `given-convergent-laboratory-data` | [`convergent-laboratory-data`](https://kuprel.github.io/physics-lean/#convergent-laboratory-data) |
+| `given-free-field-modes` | [`free-field-modes`](https://kuprel.github.io/physics-lean/#free-field-modes) |
 | `given-stationary-horizon-geometry` | [`stationary-horizon-geometry`](https://kuprel.github.io/physics-lean/#stationary-horizon-geometry) |
 | `given-gas-sheet-controls` | [`gas-sheet-controls`](https://kuprel.github.io/physics-lean/#gas-sheet-controls) |
 | `given-frame-detector-sources` | [`frame-detector-sources`](https://kuprel.github.io/physics-lean/#frame-detector-sources) |
@@ -63,7 +66,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-pair-control-extension` | [`pair-control-extension`](https://kuprel.github.io/physics-lean/#pair-control-extension) |
 | `given-pair-paths` | [`pair-paths`](https://kuprel.github.io/physics-lean/#pair-paths) |
 | `given-register-calibration` | [`register-calibration`](https://kuprel.github.io/physics-lean/#register-calibration) |
-| `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
+| `given-field` | [`free-field-modes`](https://kuprel.github.io/physics-lean/#free-field-modes) |
 | `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The family scan gives `fermion-family` and the current experiment gives `free-light-mode`. The family scan also gives `charged-species` for the exchange experiment. |
 | `given-charged-species` | [`charged-species`](https://kuprel.github.io/physics-lean/#charged-species) |
 | `given-cast` | [`fermion-family`](https://kuprel.github.io/physics-lean/#fermion-family) |

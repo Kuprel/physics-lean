@@ -91,8 +91,8 @@ window.MAP_BRANCHES = [
     more: [
       "fermi-gas-limits",
       "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
-      "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "given-free-field-modes",
-      "given-convergent-laboratory-data", "given-history-translation-spectra", "laboratory-vacuum-reconstruction", "given-interacting-field-model", "given-paired-field-access", "given-spacelike-field-tests", "general-spin-statistics"
+      "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "free-field-modes",
+      "convergent-laboratory-data", "history-translation-spectra", "laboratory-vacuum-reconstruction", "given-interacting-field-model", "given-paired-field-access", "given-spacelike-field-tests", "general-spin-statistics"
     ] },
   { title: "Free fields",
     landmarks: {

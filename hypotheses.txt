@@ -172,6 +172,22 @@ StationaryGeometry.zeroth_law along the connecting paths.
 SurfaceReadings.area_law integrates the Wald charge on a surface of finite
 area.
 
+ModeReadings.free_field_modes calculates the four tagged contractions. The
+larger field questions use separate tests. MaxwellReadings.maxwell
+constructs the local field strength. MassBins.measure and
+LehmannReadings.kallen_lehmann give the positive shell measure.
+LehmannReadings.recover_masses removes the known response of a smeared
+vector on its visible masses. InteriorReadings.reeh_schlieder uses interior
+operations and their global translates. SliceReadings.rigidity reduces
+time-slice pulses and uses the two common spacelike sampling limits.
+
+HistoryReadings.convergent_laboratory_data turns the matrix rules and
+refinement bounds of A19 into convergent physical samples.
+HistoryReadings.history_translation_spectra uses compact energy windows
+with A22. HistoryReadings.vacuum gives the limiting state and cyclicity.
+HistoryReadings.cluster works for bounded algebras with no summability
+requirement.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

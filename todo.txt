@@ -15,20 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-free-field-modes
-  - The two photon helicities define a local covariant Maxwell field strength
-    on a common domain for arbitrary spacetime smearings.
-  - A Hermitian scalar field with positivity, Poincaré covariance and forward
-    spectrum has a positive Källén–Lehmann measure for its connected two-point
-    function. Identify it with the mass measure of the vacuum-subtracted field.
-  - Under the spectrum condition, weak additivity and global vacuum cyclicity, the
-    local operators in each nonempty open region satisfy the translation and
-    generation hypotheses for vacuum cyclicity.
-  - For covariant local scalar fields with positive energy and unique vacua,
-    suppose a unitary identifies the vacua, equal-time fields and momenta and
-    one field is free. Derive the Cauchy-data decomposition and the spacelike
-    two-point integral identities required by the rigidity proof.
-
 given-stationary-horizon-correlator
   A free scalar on extended Schwarzschild admits a regular Hartle–Hawking state.
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
@@ -51,18 +37,6 @@ given-spacelike-field-tests
   A nonzero field component admits a sequence of spacelike real test pairs of
   finite width. Their Fourier products have the specified longitudinal form and a
   bounded continuous transverse profile equal to 1 at zero.
-
-given-convergent-laboratory-data
-  The algebra of finite laboratory histories under composition, superposition and
-  reversal admits a matrix realization and an allowed preparation at each
-  resolution. Every history average converges.
-
-given-history-translation-spectra
-  Finite histories generate the algebra. Translations preserve spacelike
-  separation and limiting averages, and separate distant tests. Matrix elements
-  have integrable spectra in two timelike directions with nonnegative energy on
-  compact windows. The version without convergence requires linear combinations of
-  isometries and asymptotic translation invariance of averages.
 
 given-scalar-wedge-vacuum
   The scalar Weyl relations admit a cyclic Gaussian vacuum with a tempered

@@ -199,6 +199,18 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.resolutions
+FromAxioms.SourceNode.A19.historyWords
+FromAxioms.SourceNode.A19.refinement
+FromAxioms.SourceNode.A19.shiftComparison
+FromAxioms.SourceNode.A19.clockScan
+FromAxioms.SourceNode.A19.sliceSources
+FromAxioms.SourceNode.A19.distantReading
+FromAxioms.SourceNode.A19.interiorSources
+FromAxioms.SourceNode.A19.translatedSources
+FromAxioms.SourceNode.A19.shellMeter
+FromAxioms.SourceNode.A19.massCounter
+FromAxioms.SourceNode.A19.photonPulses
 FromAxioms.SourceNode.A19.surface
 FromAxioms.SourceNode.A19.gasBeam
 FromAxioms.SourceNode.A19.phaseReturn
@@ -614,6 +626,66 @@ generator fixes the event and its derivative acts as a normal boost.
 Choose a common nonnegative orientation with positive rate at one event.
 Join that event to each other patch by a path on which the squared rate is
 continuous and has zero interior derivative.
+
+Test the two photon helicities with arbitrary spacetime Schwartz functions
+in the two chiral components. The one-particle emission and absorption
+readings are linear and use the Fourier transforms contracted with the two
+spinor strengths on the null cone. Both helicities can be excited
+separately and detected. Changes of frame and origin act on the tests by
+the field-strength law and on the two-helicity packets by linear changes
+of coordinates. They carry emissions and preserve absorption readings. The
+difference of the two ordered one-particle readings is the limit of
+integrated wave responses supported on causally connected pairs of points
+in the test regions.
+
+For a scalar field, calibrate a counter of squared mass on measurable
+bins. Counts are nonnegative, finite on compact bins and zero on the empty
+and negative bins. For disjoint bins finite refinements add. Counts along
+the successive finite unions tend to the count on the union.
+
+For each scalar smearing, compare the spectral counts of the excitation
+with the vacuum component subtracted. Filter first by any measurable
+momentum region and then by a squared-mass bin. For each squared mass the
+known gain is the integral over that region on the positive shell of the
+squared modulus of the measurable test amplitude with weight d³p/(2E).
+Whenever this gain is bounded above or below by a constant throughout the
+bin, the filtered count obeys the same comparison with the constant times
+the common mass count.
+
+In each nonempty open laboratory region the idle switch and the chosen
+bounded interior sources have positive travel margins. Composing
+operations preserves at least the smaller margin. Translating by less than
+the margin along one clock axis gives an available operation intertwining
+that translation and loses at most the distance travelled. Include the
+identity among the interior sources. On any input vector every global
+operation is approximable by finite linear combinations of products of
+independently translated interior sources.
+
+At a common time slice every scalar source is a finite real linear
+combination of linear initial-value, initial-velocity and wave-equation
+pulses. In the comparison of two scalar theories, use the same finite
+weighted spacelike samples in each at a sequence of finer resolutions. The
+measured distant two-point reading is the limit of the weighted sample
+sums. The corresponding interpolated profiles converge almost everywhere
+to the weighted kernel and are bounded by an integrable envelope.
+
+At each resolution of a laboratory history, use an allowed preparation and
+finite complex matrices. The idle history reads as the identity.
+Succession multiplies the matrices, superposition takes the same linear
+combination and reversal takes the adjoint. Finite words of the linear
+source insertions span the history algebra. Each insertion has bounded
+support. Two timelike clocks shift the time and longitudinal coordinates
+by 2(t+u) and t−u. Their action on the algebra relabels the sources and is
+the identity at the origin. In a converging experiment the differences of
+successive averages have summable error bounds for each history. For
+translations the difference of the two averages at the same resolution
+tends to zero. In either clock direction, with the other reading fixed,
+the overlaps of translated histories are limits over expanding frequency
+bands. Use a locally finite positive measure with an integrable complex
+weight and finite absolute first moment of that weight. Each compact
+window supplies its unweighted energy integral to the repeatable A22 test.
+The clock test applies to the limiting state or, for a bounded algebra,
+each state approximable on finite sets of histories.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

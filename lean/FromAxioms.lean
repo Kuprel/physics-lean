@@ -712,6 +712,7 @@ import FromAxioms.MaxwellPackets
 import FromAxioms.PhotonPolarization
 import FromAxioms.PhotonField
 import FromAxioms.PhotonVacuum
+import FromAxioms.MaxwellReadings
 import FromAxioms.SpacelikeModes
 import FromAxioms.FieldFrames
 import FromAxioms.ShellSeparation
@@ -1311,10 +1312,15 @@ import FromAxioms.WightmanSchwartz
 import FromAxioms.SpectralPrimitive
 import FromAxioms.LocalVacuumCyclicity
 import FromAxioms.HaagRigidity
+import FromAxioms.InteriorReadings
+import FromAxioms.SliceReadings
 import FromAxioms.IsolatedMass
 import FromAxioms.ConnectedSpectrum
+import FromAxioms.MassBins
+import FromAxioms.LehmannReadings
 import FromAxioms.WordReadings
 import FromAxioms.HistoryStatistics
+import FromAxioms.HistoryReadings
 import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
 import FromAxioms.LabInterference
@@ -1322,6 +1328,7 @@ import FromAxioms.PulseStatistics
 import FromAxioms.FieldLocality
 import FromAxioms.PulseCausality
 import FromAxioms.TaggedReadings
+import FromAxioms.ModeReadings
 import FromAxioms.RayEmission
 import FromAxioms.FrameDetector
 
@@ -1753,6 +1760,7 @@ Each file follows one step of the page.
 | 8 | `MassiveModes`, `MassiveScalar` | massive scalar shell measure, vacuum orderings and nonzero spacelike two-point function |
 | 8 | `MassiveSpinors`, `ChargedExterior`, `SpinorPackets`, `SpinorOverlap`, `MassiveSpinorField` | Dirac polarizations and spin sums, charged fields on the exterior algebra and the spacelike vacuum exchange test |
 | 8 | `MaxwellModes`, `PhotonMoments`, `MaxwellPackets`, `PhotonPolarization`, `PhotonField`, `PhotonVacuum` | two photon helicities, covariant Maxwell modes and conserved test currents, with spacelike exchange on the finite-particle domain and a nonzero vacuum component off the cone |
+| 8 | `MaxwellReadings` | The two helicities act on one polynomial domain for arbitrary spacetime Schwartz tests. The field is covariant, source free and local. |
 | 8 | `SpacelikeModes`, `FieldFrames` | covariance of the regulated scalar and spinor fields in transported momentum coordinates |
 | 8 | `ShellSeparation`, `AntiparticleMass`, `AntiparticleCharge` | locality forces equal masses and coupling magnitudes, and a common field phase forces opposite charges |
 | 8 | `TimeSmearing`, `VacuumTest`, `VacuumBoundary` | tempered massless two-point distribution on spacetime and its canonical normalization |
@@ -1947,6 +1955,7 @@ Each file follows one step of the page.
 | 8 | `FieldLocality` | binary field tests, spacelike commutation and preservation of remote marginals from A20 and A21 |
 | 8 | `PulseCausality` | applying field locality to paired pulses and calibrated free-field contractions |
 | 8 | `TaggedReadings` | Separate pulse calibrations on two tag sectors give the local operators and the free exchange law. |
+| 8 | `ModeReadings` | Compute the contractions in each of four free channels, realize them with the tag controls and derive exchange from the causal speed test. |
 | 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
 | 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
 | 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
@@ -1957,9 +1966,14 @@ Each file follows one step of the page.
 | 8 | `SchwingerLimit`, `SchwingerMass` | Simultaneous compactness on ordered tests and a spectral gap from Euclidean clustering |
 | 8 | `LocalReadout` | local field algebras, nonselective operations and conditional states |
 | 8 | `SpectralPrimitive`, `LocalVacuumCyclicity`, `HaagRigidity` | positive-frequency continuation, local cyclicity with weak additivity, and free-field rigidity with explicit smearing and Cauchy hypotheses |
+| 8 | `InteriorReadings` | Follow translated products of sources with a positive clearance and use weak additivity to derive local vacuum cyclicity. |
+| 8 | `SliceReadings` | The span of time-slice pulses gives a Cauchy decomposition. A common spacelike sampling grid supplies the integral identities in the rigidity theorem. |
 | 8 | `IsolatedMass`, `ConnectedSpectrum` | connected momentum law for each smeared field, future support from A22 with a copy estimate, and the projected residue of an isolated mass |
+| 8 | `MassBins` | Refinements of positive counts determine a mass measure. Constant comparisons on bins identify a measurable density. |
+| 8 | `LehmannReadings` | Recover the positive Källén–Lehmann measure, the connected two-point integral and the response of each vacuum-subtracted mass projection. |
 | 8 | `WordReadings` | Fourier inversion and the spectrum of diagonal vacuum words from smooth tests or repeated energy measurements. |
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
+| 8 | `HistoryReadings` | Use finite matrix readings and two clocks to reconstruct a vacuum from histories. A bounded algebra also admits the cluster construction. |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
 | 11 | `ExpansionReadings` | A19.fixedGain bounds both quadratures of every finite selection. Splitting by sign gives absolute convergence and the bound persists across both unit rescalings. |

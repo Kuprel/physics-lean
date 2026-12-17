@@ -4,6 +4,9 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-history-translation-spectra': 'history-translation-spectra',
+    'given-convergent-laboratory-data': 'convergent-laboratory-data',
+    'given-free-field-modes': 'free-field-modes',
     'given-stationary-horizon-geometry': 'stationary-horizon-geometry',
     'given-gas-sheet-controls': 'gas-sheet-controls',
     'given-frame-detector-sources': 'frame-detector-sources',
@@ -57,7 +60,7 @@
     'given-pair-control-extension': 'pair-control-extension',
     'given-pair-paths': 'pair-paths',
     'given-register-calibration': 'register-calibration',
-    'given-field': 'given-free-field-modes',
+    'given-field': 'free-field-modes',
     'given-particle-content': 'pair-freeze-out',
     'given-cast': 'fermion-family',
     'given-fermion-family': 'fermion-family',

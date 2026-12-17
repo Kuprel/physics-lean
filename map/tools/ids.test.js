@@ -468,11 +468,12 @@ test('spacelike field commutation uses the field clause and the speed bound', ()
     ['general-spin-statistics', 'general_spin_statistics']]) {
     const link = links[id + '>' + child];
     assert.equal(link.kind, 'proof');
-    const start = child === 'free-spin-statistics' ? 'TaggedReadings:exchange' : 'PulseCausality:' + source;
+    const start = child === 'free-spin-statistics' ? 'ModeReadings:exchange' : 'PulseCausality:' + source;
     assert.equal(link.path[0], start);
     assert.ok(link.path.includes('PulseCausality:' + source));
     assert.equal(link.path.at(-1), byId[id].mainProof);
-    assert.equal(graph.info[child].strict, false);
+    assert.equal(graph.info[child].strict,
+      child === 'free-spin-statistics' || byId['paired-field-access']?.k === 'pr');
   }
 });
 
@@ -718,7 +719,7 @@ test('fixed-generator repeatability supplies the observer and particle bounds', 
   assert.ok(byId[id].lean.includes('WindowEnergy:negative'));
 });
 
-test('smooth diagonal tests give word support and leave the full field problem open', () => {
+test('smooth diagonal tests give word support and the shell meter gives the mass law', () => {
   const path = links['observer-energy-positivity>wightman-reconstruction'].path;
   assert.equal(path[0], 'WordReadings:measured');
   assert.ok(path.includes('WordReadings:support_of_trials'));
@@ -729,9 +730,22 @@ test('smooth diagonal tests give word support and leave the full field problem o
   assert.match(check.signature, /distributional w → FromAxioms.ConnectedSpectrum.WordSupport w$/);
   for (const name of ['detect', 'inversion', 'iff_words', 'connected'])
     assert.equal(ctx.window.MAP_DECLS['WordReadings:' + name].kind, 'theorem');
-  assert.ok(status.assumptionIds.includes('given-free-field-modes'));
+  assert.ok(!status.assumptionIds.includes('given-free-field-modes'));
   assert.ok(!read('todo.txt').includes('The distributional spectrum condition on scalar Wightman functions'));
-  assert.ok(read('todo.txt').includes('positive Källén–Lehmann measure'));
+  assert.ok(!read('todo.txt').includes('positive Källén–Lehmann measure'));
+  for (const [node, proof, clause] of [
+    ['wightman-reconstruction', 'LehmannReadings:kallen_lehmann', 'shellMeter'],
+    ['quantized-maxwell-field', 'MaxwellReadings:maxwell', 'photonPulses'],
+    ['vacuum-cyclicity', 'InteriorReadings:reeh_schlieder', 'interiorSources']
+  ]) {
+    assert.equal(byId[node].mainProof, proof);
+    const readings = links['a19-local-relativity>' + node].path;
+    assert.equal(readings[0], proof);
+    assert.ok(readings.at(-1).endsWith('.A19.' + clause));
+  }
+  assert.ok(byId['wightman-reconstruction'].lean.includes('LehmannReadings:recover_masses'));
+  for (const name of ['reduce', 'far_pairing', 'rigidity'])
+    assert.ok(byId['vacuum-cyclicity'].lean.includes('SliceReadings:' + name));
 });
 
 test('free exchange builds the tagged realization from separate pulse readings', () => {
@@ -740,14 +754,16 @@ test('free exchange builds the tagged realization from separate pulse readings',
   assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
   assert.equal(links['a19-local-relativity>' + id].path.at(-1), clause);
   const path = links['spacelike-commutation>' + id].path;
-  assert.equal(path[0], 'TaggedReadings:exchange');
+  assert.equal(path[0], 'ModeReadings:exchange');
+  assert.ok(path.includes('TaggedReadings:exchange'));
   assert.equal(path.at(-1), 'FieldLocality:spacelike_commutation');
   const proof = ctx.window.MAP_DECLS[path[0]];
   assert.ok(proof.hyps.includes(clause));
   assert.ok(!proof.hyps.includes('PulseCausality:Realizes'));
   assert.ok(!proof.hyps.includes('PremiseLinks:Microcausal'));
-  assert.ok(proof.hyps.includes('PremiseLinks:GivenField'));
-  assert.equal(links['given-free-field-modes>' + id].path[0], path[0]);
+  assert.ok(!proof.hyps.includes('PremiseLinks:GivenField'));
+  assert.ok(ctx.window.MAP_DECLS['TaggedReadings:exchange'].hyps.includes('PremiseLinks:GivenField'));
+  assert.equal(links['free-field-modes>' + id].path[0], path[0]);
   assert.ok(!read('todo.txt').includes('Realize each spacelike free-field vacuum contraction'));
 });
 
@@ -1039,4 +1055,10 @@ test('GasReadings use the measured inputs and feed the checked consequences', ()
 
 test('SurfaceReadings use the measured inputs and feed the checked consequences', () => {
   checkMeasurements(['stationary-horizon-geometry', 'SurfaceReadings:stationary_horizon_geometry', {'a19-local-relativity': 'SurfaceReadings:FromAxioms.SourceNode.A19.surface'}, {'black-hole-area-entropy': 'SurfaceReadings:area_law'}]);
+});
+
+test('MaxwellReadings, MassBins, LehmannReadings, InteriorReadings, SliceReadings, ModeReadings, HistoryReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['free-field-modes', 'ModeReadings:free_field_modes', {'a19-local-relativity': 'TaggedReadings:FromAxioms.SourceNode.A19.taggedPulses'}, {'free-spin-statistics': 'ModeReadings:exchange'}]);
+  checkMeasurements(['convergent-laboratory-data', 'HistoryReadings:convergent_laboratory_data', {'a19-local-relativity': 'HistoryReadings:FromAxioms.SourceNode.A19.refinement', 'finite-quantum-reconstruction': 'TestExtension:reconstruct'}, {'laboratory-vacuum-reconstruction': 'HistoryReadings:vacuum'}]);
+  checkMeasurements(['history-translation-spectra', 'HistoryReadings:history_translation_spectra', {'a19-local-relativity': 'HistoryReadings:FromAxioms.SourceNode.A19.shiftComparison', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'laboratory-vacuum-reconstruction': 'HistoryReadings:vacuum'}]);
 });

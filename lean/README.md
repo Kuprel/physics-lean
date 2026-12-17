@@ -202,6 +202,32 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [SurfaceReadings](FromAxioms/SurfaceReadings.lean) derives the field equations, chart covariance and constant nonzero
   surface gravity from local tests and transport. The Wald charge then
   gives the Einstein area law.
+* [ModeReadings](FromAxioms/ModeReadings.lean) For a massless scalar, a massive scalar, a massive spinor and the
+  photon, insert the calculated contraction in the two tag sectors.
+  Causal locality then fixes the exchange sign and equal particle and
+  antiparticle weights.
+* [MaxwellReadings](FromAxioms/MaxwellReadings.lean) Both helicities of the photon act on the same finite-particle domain.
+  The strength field is linear on spacetime tests, transforms
+  covariantly, annihilates divergence tests and commutes for spacelike-
+  separated supports.
+* [MassBins](FromAxioms/MassBins.lean) Finite refinement and exhaustion of counts give a positive measure.
+  Comparing constant bounds on measurable bins recovers the response of
+  the detector as a density.
+* [LehmannReadings](FromAxioms/LehmannReadings.lean) One positive measure gives the connected two-point integral for every
+  smearing. A vacuum-subtracted vector sees that measure weighted by the
+  gain of its detector. Dividing by the gain recovers exactly the masses
+  the detector sees.
+* [InteriorReadings](FromAxioms/InteriorReadings.lean) Any finite word in interior sources keeps a common positive translation
+  margin. Weak additivity and global cyclicity yield the generation
+  condition. Positive energy then gives local cyclicity.
+* [SliceReadings](FromAxioms/SliceReadings.lean) Linear combinations of the three types of pulse reduce to one of each.
+  Integrating the common sample grid and taking a dominated limit gives
+  the spacelike identities used to transfer the free equation.
+* [HistoryReadings](FromAxioms/HistoryReadings.lean) The matrix readings determine a representation at each resolution.
+  Summable differences give the limiting state. Translation of bounded
+  supports and positive energy in both clock directions then give the
+  cyclic vacuum. For bounded algebras there is also a construction using
+  finite sets of averages.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

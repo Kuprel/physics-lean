@@ -3,8 +3,15 @@ import FromAxioms.BathReadings
 import FromAxioms.FlightReadings
 import FromAxioms.GasReadings
 import FromAxioms.HeatReadings
+import FromAxioms.HistoryReadings
+import FromAxioms.InteriorReadings
+import FromAxioms.LehmannReadings
+import FromAxioms.MassBins
+import FromAxioms.MaxwellReadings
+import FromAxioms.ModeReadings
 import FromAxioms.ReplicaReadings
 import FromAxioms.ScaleReadings
+import FromAxioms.SliceReadings
 import FromAxioms.SurfaceReadings
 import FromAxioms.WeakReadings
 
@@ -13,8 +20,8 @@ import FromAxioms.WeakReadings
 
 Run `lake lean CheckAssumptionReadings.lean` in this directory.
 Each row names the main results for a TODO item and, where available,
-the result that uses them. Lean checks all imported proofs and follows
-the logical axioms used by each listed declaration. The physical
+the result that uses them. The audit also checks every theorem in the
+experiment modules, including private and generated helpers. The physical
 conditions of an experiment are explicit arguments of the theorems.
 A clean audit does not establish those conditions in nature.
 -/
@@ -24,12 +31,30 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let groups : Array (String × Array Name) := #[
+    ("free-field-modes", #[
+      ``FromAxioms.ModeReadings.free_field_modes,
+      ``FromAxioms.ModeReadings.exchange,
+      ``FromAxioms.MaxwellReadings.maxwell,
+      ``FromAxioms.MassBins.recover,
+      ``FromAxioms.LehmannReadings.kallen_lehmann,
+      ``FromAxioms.LehmannReadings.projection,
+      ``FromAxioms.LehmannReadings.recover_masses,
+      ``FromAxioms.LehmannReadings.identify,
+      ``FromAxioms.InteriorReadings.reeh_schlieder,
+      ``FromAxioms.SliceReadings.rigidity]),
     ("jacobson-heat-law", #[
       ``FromAxioms.HeatReadings.jacobson_heat_law,
       ``FromAxioms.HeatReadings.einstein]),
     ("ryu-takayanagi", #[
       ``FromAxioms.ReplicaReadings.ryu_takayanagi,
       ``FromAxioms.ReplicaReadings.interval]),
+    ("convergent-laboratory-data", #[
+      ``FromAxioms.HistoryReadings.convergent_laboratory_data,
+      ``FromAxioms.HistoryReadings.reconstruct,
+      ``FromAxioms.HistoryReadings.vacuum]),
+    ("history-translation-spectra", #[
+      ``FromAxioms.HistoryReadings.history_translation_spectra,
+      ``FromAxioms.HistoryReadings.cluster]),
     ("electroweak-parameters", #[
       ``FromAxioms.WeakReadings.electroweak_parameters,
       ``FromAxioms.WeakReadings.gauge_masses]),
@@ -67,12 +92,14 @@ run_cmd do
       ``FromAxioms.ArrayReadings.detector_family])]
   let env ← getEnv
   let mut seen : NameSet := {}
+  let mut modules : NameSet := {}
   let mut count : Nat := 0
   for (key, names) in groups do
     if names.isEmpty then throwError "Missing proofs for {key}"
     for n in names do
       if seen.contains n then throwError "Duplicate proof {n}"
       seen := seen.insert n
+      modules := modules.insert n.getPrefix
       unless (env.find? n).any (fun info => info.isTheorem) do
         throwError "{key} has no theorem named {n}"
       for a in ← collectAxioms n do
@@ -81,3 +108,28 @@ run_cmd do
       count := count + 1
     logInfo m!"{key} passed ({names.size} theorems)"
   logInfo m!"Checked {count} theorems across {groups.size} groups"
+  let mut extra : Array Name := #[]
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless modules.contains mod.module do continue
+    for name in data.constNames, ci in data.constants do
+      if seen.contains name then continue
+      seen := seen.insert name
+      match ci with
+      | .thmInfo _ => extra := extra.push name
+      | .axiomInfo _ => throwError "Unexpected axiom declaration {name}"
+      | _ => pure ()
+  -- Also cover declarations elaborated together in this file.
+  for (name, ci) in env.constants.map₂.toList do
+    if seen.contains name then continue
+    let mut ns := (privateToUserName name).getPrefix
+    while !ns.isAnonymous && !modules.contains ns do ns := ns.getPrefix
+    if ns.isAnonymous then continue
+    match ci with
+    | .thmInfo _ => extra := extra.push name
+    | .axiomInfo _ => throwError "Unexpected axiom declaration {name}"
+    | _ => pure ()
+  for n in extra do
+    for a in ← collectAxioms n do
+      unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+        throwError "Unexpected axiom {a} via {n}"
+  logInfo m!"Checked {extra.size} additional theorem declarations"
