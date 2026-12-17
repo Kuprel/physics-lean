@@ -1032,3 +1032,7 @@ test('WeakReadings, ReplicaReadings, ArrayReadings use the measured inputs and f
   checkMeasurements(['chiral-flux-balance', 'ArrayReadings:chiral_flux_balance', {'a19-local-relativity': 'ArrayReadings:FromAxioms.SourceNode.A19.phaseReturn'}, {'regulated-anomaly-tests': 'ArrayReadings:flux_family'}]);
   checkMeasurements(['frame-detector-sources', 'ArrayReadings:frame_detector_sources', {'a19-local-relativity': 'ArrayReadings:FromAxioms.SourceNode.A19.phaseReturn'}, {'regulated-anomaly-tests': 'ArrayReadings:detector_family'}]);
 });
+
+test('GasReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['gas-sheet-controls', 'GasReadings:gas_sheet_controls', {'a19-local-relativity': 'GasReadings:FromAxioms.SourceNode.A19.gasBeam'}, {'gas-light-sheet-bound': 'GasReadings:bound'}]);
+});

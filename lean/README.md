@@ -4,6 +4,17 @@ The library consists of the modules imported by [FromAxioms.lean](FromAxioms.lea
 The [physics list](../todo.txt) tracks outstanding physical results. The [audit report](AUDIT.md) records the scope of the checks. Each map entry names the declarations supporting
 its claims and describes the physical hypotheses in ordinary language.
 
+To verify the [experiment-based derivations](CheckAssumptionReadings.lean)
+together, run the following from the repository root.
+
+```sh
+(cd lean && lake lean CheckAssumptionReadings.lean)
+```
+
+Lake builds the required imports. The audit checks the named results and
+their logical dependencies, including the downstream results listed for
+each experiment. Each theorem still states its physical inputs.
+
 [UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in todo.txt order.
 It also retains the statements of questions moved to Solved.
 They are propositions to investigate. Where a model is an input, constructing it
@@ -186,6 +197,8 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [ArrayReadings](FromAxioms/ArrayReadings.lean) derives the regulated measure identity from five settings. The
   independent whole-turn calibration gives compatible electric fluxes
   and crossing currents.
+* [GasReadings](FromAxioms/GasReadings.lean) derives the gas controls and focusing geometry at an interior cut. A22
+  fixes the sign of each particle energy in the area estimate.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

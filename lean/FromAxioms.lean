@@ -41,6 +41,7 @@ import FromAxioms.InclusiveDecay
 import FromAxioms.WeakReadings
 import FromAxioms.GasCalibration
 import FromAxioms.FlightReadings
+import FromAxioms.GasReadings
 import FromAxioms.BathReadings
 import FromAxioms.RadiationCalibration
 import FromAxioms.WindowEnergy
@@ -1464,6 +1465,7 @@ Each file follows one step of the page.
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
 | 10, 11 | `WeakReadings` | Recover the Yukawa matrices, separate the quark masses and evaluate inclusive decay counts from calibrated weak vertices. |
 | The edge | `FlightReadings` | Derive the weak Boltzmann equation and entropy production from reversible counts and dominated limits of short flights. |
+| The edge | `GasReadings` | Convert finite occupation increments to a gradient bound and transport the measured metric and stress to a cut before the first caustic. |
 | 10 | `BathReadings` | Use short flights, an expansion clock and reversible counts to prove number balance, positivity and the freeze-out error bound. |
 | Across steps | `WindowEnergy`, `ChiralExperiments` | Observer windows and three chiral tests linked to the composition of the neutral pair |
 | 1–5 | `StateFromTests` | State representation with a reference bit |

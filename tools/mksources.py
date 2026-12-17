@@ -124,6 +124,7 @@ ORDER = [
     ('WeakReadings', '10, 11 · WeakReadings', 'FromAxioms/WeakReadings.lean'),
     ('GasCalibration', 'Sources · GasCalibration', 'FromAxioms/GasCalibration.lean'),
     ('FlightReadings', 'The edge · FlightReadings', 'FromAxioms/FlightReadings.lean'),
+    ('GasReadings', 'The edge · GasReadings', 'FromAxioms/GasReadings.lean'),
     ('BathReadings', '10 · BathReadings', 'FromAxioms/BathReadings.lean'),
     ('RadiationCalibration', 'Sources · RadiationCalibration', 'FromAxioms/RadiationCalibration.lean'),
     ('WindowEnergy', 'Sources · WindowEnergy', 'FromAxioms/WindowEnergy.lean'),

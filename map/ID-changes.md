@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (70)
+## Assumptions (71)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-gas-sheet-controls` | [`gas-sheet-controls`](https://kuprel.github.io/physics-lean/#gas-sheet-controls) |
 | `given-frame-detector-sources` | [`frame-detector-sources`](https://kuprel.github.io/physics-lean/#frame-detector-sources) |
 | `given-chiral-flux-balance` | [`chiral-flux-balance`](https://kuprel.github.io/physics-lean/#chiral-flux-balance) |
 | `given-chiral-measure-invariance` | [`chiral-measure-invariance`](https://kuprel.github.io/physics-lean/#chiral-measure-invariance) |

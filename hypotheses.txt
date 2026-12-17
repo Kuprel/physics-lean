@@ -160,6 +160,11 @@ require phase return for each component. The irrational-charge and colour
 counterexamples in ChiralArrays remain valid under the older measurements
 alone.
 
+GasReadings.gas_sheet_controls constructs both geometric and occupation
+controls from A19.gasBeam. Finite increments give the gradient estimate.
+The transported stress is measured in the stationary metric model. A22 is
+used separately for the gas area bound.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

@@ -185,7 +185,7 @@ window.MAP_BRANCHES = [
       "null-slab-entropy",
       "imperfect-decoding-entropy",
       "localized-record", "closed-entropy-current",
-      "boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
+      "boltzmann-equation", "boltzmann-entropy-production", "gas-sheet-controls", "gas-light-sheet-bound",
       "radiation-profile", "radiation-cut", "radiation-entropy-flux-bounds",
       "entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "fixed-area-capture", "capture-heat-bound",
       "fixed-bit-density-obstruction", "horizon-bound-equality", "isolated-rest-frame-slab", "opposing-light-sheets", "bekenstein-bound"

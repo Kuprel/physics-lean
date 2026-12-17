@@ -74,12 +74,6 @@ given-stationary-horizon-geometry
   field equations hold almost everywhere on the stationary bifurcation surface.
   The horizon generator vanishes there with constant nonzero surface gravity.
 
-given-gas-sheet-controls
-  Along the regular twist-free beam, the number of occupied modes and their
-  occupations at the first cut are bounded, as are the rates of change of
-  occupation. The on-shell gas satisfies geodesic deviation and R(k,k) = 8πG
-  T(k,k) for the null tangent k.
-
 SOLVED
 ======
 

@@ -199,6 +199,7 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.gasBeam
 FromAxioms.SourceNode.A19.phaseReturn
 FromAxioms.SourceNode.A19.chiralTest
 FromAxioms.SourceNode.A19.replica
@@ -590,6 +591,17 @@ direction (1,0,−1) with unit hypercharge drive, and pure hypercharge in
 one background of nonzero chiral index. The first two backgrounds are
 flat. Use a common regulator and divide the rotation angle per mode by the
 squared area.
+
+For a gas measured along a regular light sheet, use a cut strictly between
+the start and the end of the generator. In the transported frame the
+measured stress of the stationary metric action is the second moment of
+the on-shell particles. The local integrable envelope applies with
+detector weight −p·k and the stress moments are finite. On sufficiently
+short steps, the absolute change of an occupation times one plus its
+absolute log at the start is at most the step length times 2π/ℏ times the
+weighted occupation. At the cut the occupation is at least exp(−b) for
+some nonnegative b, and the integrated weighted occupation is at most N.
+The measured contraction divided by 4Gℏ covers (1+b) N.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20
