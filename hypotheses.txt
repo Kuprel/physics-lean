@@ -188,6 +188,11 @@ with A22. HistoryReadings.vacuum gives the limiting state and cyclicity.
 HistoryReadings.cluster works for bounded algebras with no summability
 requirement.
 
+GaussianReadings.reconstruct builds the Gaussian Hilbert space and Weyl
+operators from the two-point form. WedgeReadings.scalar_wedge_vacuum
+supplies this form using A19.scalarPackets and the A22 window test.
+WedgeReadings.temperature applies the thermal theorem to that vacuum.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

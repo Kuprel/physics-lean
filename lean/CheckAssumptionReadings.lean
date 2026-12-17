@@ -2,6 +2,7 @@ import FromAxioms.ArrayReadings
 import FromAxioms.BathReadings
 import FromAxioms.FlightReadings
 import FromAxioms.GasReadings
+import FromAxioms.GaussianReadings
 import FromAxioms.HeatReadings
 import FromAxioms.HistoryReadings
 import FromAxioms.InteriorReadings
@@ -14,6 +15,7 @@ import FromAxioms.ScaleReadings
 import FromAxioms.SliceReadings
 import FromAxioms.SurfaceReadings
 import FromAxioms.WeakReadings
+import FromAxioms.WedgeReadings
 
 /-!
 # Audit the experiment-based derivations together
@@ -61,6 +63,10 @@ run_cmd do
     ("collider-response-scale", #[
       ``FromAxioms.ScaleReadings.collider_response_scale,
       ``FromAxioms.ScaleReadings.collider_bound]),
+    ("scalar-wedge-vacuum", #[
+      ``FromAxioms.GaussianReadings.reconstruct,
+      ``FromAxioms.WedgeReadings.scalar_wedge_vacuum,
+      ``FromAxioms.WedgeReadings.temperature]),
     ("stationary-horizon-geometry", #[
       ``FromAxioms.SurfaceReadings.stationary_horizon_geometry,
       ``FromAxioms.SurfaceReadings.area_law]),
@@ -90,11 +96,15 @@ run_cmd do
     ("frame-detector-sources", #[
       ``FromAxioms.ArrayReadings.frame_detector_sources,
       ``FromAxioms.ArrayReadings.detector_family])]
+  unless groups.size == 18 do throwError "Expected 18 experiment groups"
   let env ← getEnv
+  let mut keys : Array String := #[]
   let mut seen : NameSet := {}
   let mut modules : NameSet := {}
   let mut count : Nat := 0
   for (key, names) in groups do
+    if keys.contains key then throwError "Repeated experiment {key}"
+    keys := keys.push key
     if names.isEmpty then throwError "Missing proofs for {key}"
     for n in names do
       if seen.contains n then throwError "Duplicate proof {n}"

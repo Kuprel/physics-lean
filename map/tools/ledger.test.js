@@ -136,6 +136,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
   assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['scalar-wedge-vacuum'].strict, 'scalar-wedge-vacuum');
   assert.ok(m.info['free-field-modes'].strict, 'free-field-modes');
   assert.ok(m.info['convergent-laboratory-data'].strict, 'convergent-laboratory-data');
   assert.ok(m.info['history-translation-spectra'].strict, 'history-translation-spectra');
@@ -457,10 +458,13 @@ test('all green map results have checked foundations and agree with Status', () 
   assert.equal(links[spin + '>' + equation].kind, 'proof');
   assert.ok(m.byId[equation].lean.includes('MetricResponse:physical'));
   const kms = m.byId['kms-boundary-condition'];
-  assert.equal(kms.mainProof, 'BisognanoWichmann:temperature');
+  assert.equal(kms.mainProof, 'WedgeReadings:temperature');
+  assert.ok(kms.lean.includes('BisognanoWichmann:temperature'));
   assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
   assert.ok(!m.info[kms.id].ancestors.has('horizon-thermometry'));
-  assert.ok(m.info[kms.id].ancestors.has('given-scalar-wedge-vacuum'));
+  assert.ok(m.info[kms.id].ancestors.has('scalar-wedge-vacuum'));
+  assert.ok(m.info[kms.id].strict);
+  assert.deepEqual(m.info[kms.id].debts, []);
 });
 
 test('each source occupies its numbered place in two aligned rows', () => {

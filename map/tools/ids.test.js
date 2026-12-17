@@ -1062,3 +1062,7 @@ test('MaxwellReadings, MassBins, LehmannReadings, InteriorReadings, SliceReading
   checkMeasurements(['convergent-laboratory-data', 'HistoryReadings:convergent_laboratory_data', {'a19-local-relativity': 'HistoryReadings:FromAxioms.SourceNode.A19.refinement', 'finite-quantum-reconstruction': 'TestExtension:reconstruct'}, {'laboratory-vacuum-reconstruction': 'HistoryReadings:vacuum'}]);
   checkMeasurements(['history-translation-spectra', 'HistoryReadings:history_translation_spectra', {'a19-local-relativity': 'HistoryReadings:FromAxioms.SourceNode.A19.shiftComparison', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'laboratory-vacuum-reconstruction': 'HistoryReadings:vacuum'}]);
 });
+
+test('GaussianReadings, WedgeReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['scalar-wedge-vacuum', 'WedgeReadings:scalar_wedge_vacuum', {'a19-local-relativity': 'WedgeReadings:FromAxioms.SourceNode.A19.scalarPackets', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'kms-boundary-condition': 'WedgeReadings:temperature'}]);
+});

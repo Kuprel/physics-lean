@@ -199,6 +199,7 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.scalarPackets
 FromAxioms.SourceNode.A19.resolutions
 FromAxioms.SourceNode.A19.historyWords
 FromAxioms.SourceNode.A19.refinement
@@ -686,6 +687,13 @@ weight and finite absolute first moment of that weight. Each compact
 window supplies its unweighted energy integral to the repeatable A22 test.
 The clock test applies to the limiting state or, for a bounded algebra,
 each state approximable on finite sets of histories.
+
+For translated scalar pulses in a wedge, the intensity of every real
+continuous compact frequency packet is the integral of its square against
+one locally finite positive measure. Its total is finite after suppression
+by some inverse power of one plus the momentum norm. A longitudinal boost
+or a transverse half-turn leaves each reading unchanged. Use the
+repeatable A22 calibration for the energy windows of this detector.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

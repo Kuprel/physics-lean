@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-scalar-wedge-vacuum': 'scalar-wedge-vacuum',
     'given-history-translation-spectra': 'history-translation-spectra',
     'given-convergent-laboratory-data': 'convergent-laboratory-data',
     'given-free-field-modes': 'free-field-modes',

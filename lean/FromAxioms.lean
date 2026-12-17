@@ -36,6 +36,7 @@ import FromAxioms.FieldPulses
 import FromAxioms.LaboratorySpectra
 import FromAxioms.ScaleReadings
 import FromAxioms.WeylConstruction
+import FromAxioms.GaussianReadings
 import FromAxioms.StationaryGeometry
 import FromAxioms.SurfaceReadings
 import FromAxioms.InclusiveDecay
@@ -753,6 +754,7 @@ import FromAxioms.WeylVacuum
 import FromAxioms.WedgeGroup
 import FromAxioms.WedgeDynamics
 import FromAxioms.BisognanoWichmann
+import FromAxioms.WedgeReadings
 import FromAxioms.FirstVariation
 import FromAxioms.FieldEuler
 import FromAxioms.FieldNoether
@@ -1469,6 +1471,7 @@ Each file follows one step of the page.
 | Across steps | `EnergyTests`, `SheetCalibration`, `EntropyVariations` | A22 energy comparisons, record weights, end flux, first variations and replica defects |
 | The edge | `ReplicaReadings` | Compute the replica derivative and derive the minimal length formula at a finite boundary resolution in three bulk dimensions. |
 | Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
+| 8 | `GaussianReadings` | Positive two-point readings give a positive Gaussian kernel by finite products and limits. Hilbert completion gives the Weyl representation and cyclic vector. |
 | 11 | `ScaleReadings` | Calibrated work, mixing gains and finite precision residuals imply the response bound at collider energies. |
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
 | The edge | `SurfaceReadings` | Free variations of local metric and connection components imply the field equations. Combining chart comparisons with transport fixes the rate of the stationary boost and gives the Wald area law. |
@@ -1772,6 +1775,7 @@ Each file follows one step of the page.
 | 8 | `StripIntegral`, `WedgeWave`, `WedgeTest`, `WedgeDecay` | complex boosts of wedge-localized scalar waves and uniform spectral estimates from null derivatives |
 | 8 | `WedgeBoost`, `WedgeCorrelation`, `DoubleCommutant`, `VacuumAlgebra` | two orderings of the wedge covariance and equality of vacuum graphs on the Weyl generators and their double commutant |
 | 8 | `CyclicFlow`, `WeylVacuum`, `WedgeGroup`, `WedgeDynamics`, `BisognanoWichmann` | prove Bisognano–Wichmann for the scalar Weyl vacuum and derive the Unruh temperature for every bounded wedge observable |
+| 8 | `WedgeReadings` | Recover the forward scalar spectrum from compact packet tests and build the cyclic vacuum used by the wedge temperature theorem. |
 | 9 | `FirstVariation` | differentiate the action under a smooth compactly supported field variation |
 | 9 | `FieldEuler`, `FieldNoether`, `FieldCharge`, `ScalarNoether` | Euler–Lagrange equations, translation and internal Noether currents, finite-region flux and scalar phase charge |
 | 9 | `PhaseCharge`, `ChargeModes` | canonical generator of phase rotations, tensor additivity and opposite conjugate mode charges |

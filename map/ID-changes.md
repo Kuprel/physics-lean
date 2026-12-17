@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (75)
+## Assumptions (76)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-scalar-wedge-vacuum` | [`scalar-wedge-vacuum`](https://kuprel.github.io/physics-lean/#scalar-wedge-vacuum) |
 | `given-history-translation-spectra` | [`history-translation-spectra`](https://kuprel.github.io/physics-lean/#history-translation-spectra) |
 | `given-convergent-laboratory-data` | [`convergent-laboratory-data`](https://kuprel.github.io/physics-lean/#convergent-laboratory-data) |
 | `given-free-field-modes` | [`free-field-modes`](https://kuprel.github.io/physics-lean/#free-field-modes) |

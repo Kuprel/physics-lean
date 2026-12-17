@@ -38,11 +38,6 @@ given-spacelike-field-tests
   finite width. Their Fourier products have the specified longitudinal form and a
   bounded continuous transverse profile equal to 1 at zero.
 
-given-scalar-wedge-vacuum
-  The scalar Weyl relations admit a cyclic Gaussian vacuum with a tempered
-  forward-cone spectral measure invariant under the stated boosts and transverse
-  rotation.
-
 SOLVED
 ======
 

@@ -228,6 +228,14 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   supports and positive energy in both clock directions then give the
   cyclic vacuum. For bounded algebras there is also a construction using
   finite sets of averages.
+* [GaussianReadings](FromAxioms/GaussianReadings.lean) Positive two-point readings give a positive exponential kernel by taking
+  its finite powers entry by entry and then summing their series.
+  Complete the span of packets after removing the null vectors to obtain
+  a cyclic Gaussian vacuum.
+* [WedgeReadings](FromAxioms/WedgeReadings.lean) Agreement of intensities for compact packets identifies the boosted and
+  rotated measures. The repeated energy test fixes the forward cone. A
+  positive packet covariance then gives a cyclic Weyl vacuum and the
+  thermal law on the wedge algebra.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius
