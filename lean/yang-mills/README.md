@@ -61,6 +61,28 @@ $$
 
 In a gapless theory such a $v$ exists for each $0<u\leq 1$. The inequality constrains any successful approximation. It allows large adjoint norms and growing regions, so it cannot rule out these vectors.
 
+## Real-time test
+
+Write $U(t)$ for time translation. Say a nonzero vector $y$ changes by time $T$ if
+
+$$
+\|U(t)y-y\|>\tfrac12\|y\|\qquad\text{for some }0<t\leq T.
+$$
+
+For a self-adjoint observable supported in the region of radius $R$, subtract its vacuum expectation and apply it to the vacuum. If the resulting vector is nonzero, `local_change` proves it changes by time $360R$. The numerical constants are sufficient bounds.
+
+[WilsonTime](../FromAxioms/WilsonTime.lean) proves that the real part of a correlation determines its spectral measure on the forward cone. [CheckTime](CheckTime.lean) uses this to approximate a spectral projection of a vector by finite real linear combinations of its spacetime translates.
+
+Theorem `change_criterion` tests the centered Hermitian parts of individual field products, allowing finite real linear combinations of translates of each part. A common time $T$ for all nonzero test vectors implies a gap through $1/(4T)$. A gap through $u$ gives the common time $2/u$.
+
+For a centered vector $y$ which has not changed by $T$, `long_lived` gives a further constraint. Suppose a sum of translated self-adjoint excitations $x_i$ approximates $y$ to error at most $\|y\|/4$, and each $x_i$ has localization radius $R_i$ before translation. Then
+
+$$
+\sum_i R_i\|x_i\| > T\|y\|/600.
+$$
+
+The translations can be arbitrarily far apart.
+
 ## Verification
 
 From the `lean` directory, with the upstream checkout at the revision linked above, run

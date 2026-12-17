@@ -9,7 +9,8 @@ for name in PublicTheory PublicWilson ChallengeSpec; do
 done
 
 if [ -z "${LEAN_PATH:-}" ]; then
-    lake build FromAxioms.WilsonClustering FromAxioms.WilsonSpectrum FromAxioms.WilsonLocalization
+    lake build FromAxioms.WilsonClustering FromAxioms.WilsonSpectrum \
+      FromAxioms.WilsonLocalization FromAxioms.WilsonTime
     export LEAN_PATH
     LEAN_PATH=$(lake env printenv LEAN_PATH)
 fi
@@ -19,4 +20,5 @@ export LEAN_PATH="$build_dir:$LEAN_PATH"
 for name in PublicTheory PublicWilson ChallengeSpec; do
     lean -j2 -R "$source_dir" -o "$build_dir/$name.olean" "$source_dir/$name.lean"
 done
-lean -j2 yang-mills/CheckWilson.lean
+lean -j2 -R yang-mills -o "$build_dir/CheckWilson.olean" yang-mills/CheckWilson.lean
+lean -j2 yang-mills/CheckTime.lean
