@@ -105,6 +105,14 @@ The continuum arguments above use the Wightman axioms of the public reconstructi
 
 The trace test excludes every finite Wick profile, including the empty sum. Given linearity of a grade-four insertion, this implies that the centered trace label is nonzero. Faithfulness then rules out a one-dimensional Hilbert space. Theorem `positive_level` produces a strictly positive energy without assuming that the trace acting on the vacuum is nonzero. The October interface requires `TraceLinear` separately. The [November trace test](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/CorrelationHierarchy.lean#L177-L198) includes it as `linearInsertion`.
 
+## Hamiltonian and ground state
+
+[CheckHamiltonian](CheckHamiltonian.lean) constructs the self-adjoint generator $H$ of the reconstructed time evolution. The public spectral representation uses $e^{itE}$. The inverse translation therefore matches the convention $U(t)=e^{-itH}$ in [Stone](../FromAxioms/Stone.lean).
+
+Theorem `generator_spectrum` identifies the closed energy set with the real numbers $r$ for which $H-r$ has no bounded inverse from the Hilbert space into the operator graph. This includes continuous spectrum. [StoneSupport](../FromAxioms/StoneSupport.lean) proves the identification by estimating the motion relative to $e^{-itr}$. Spectral mass near $r$ supplies arbitrarily slow relative motion. An empty neighborhood gives a lower bound on $\|(H-r)x\|$ on the full domain, hence a bounded inverse by self-adjointness.
+
+Theorems `vacuum_ground` and `unique_ground` prove $\ker H=\mathbb C\Omega$. A one-dimensional kernel still allows positive spectral values accumulating at zero.
+
 ## Verification
 
 From the `lean` directory, with the upstream checkout at the revision linked above, run
