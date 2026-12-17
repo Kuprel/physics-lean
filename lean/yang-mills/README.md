@@ -113,6 +113,10 @@ Theorem `generator_spectrum` identifies the closed energy set with the real numb
 
 Theorems `vacuum_ground` and `unique_ground` prove $\ker H=\mathbb C\Omega$. A one-dimensional kernel still allows positive spectral values accumulating at zero.
 
+## Project target
+
+[CheckOctober](CheckOctober.lean) instantiates `UnsolvedTargets.massGap` with the spectrum of this Hamiltonian on a Wilson hierarchy. Each witness carries its actual lattice family, volume sequence, refinement and continuum properties. Theorem `october_iff` reduces the target to a nonzero excitation and a common time for the selected phase of one such witness per compact simple group. The October existence theorem supplies the hierarchies. The two further conditions are explicit premises of `october_from_construction`.
+
 ## Verification
 
 From the `lean` directory, with the upstream checkout at the revision linked above, run
