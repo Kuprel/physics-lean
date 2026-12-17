@@ -98,7 +98,7 @@
     const x = i ? L.W - G.MARGIN / 2 : G.MARGIN / 2;
     const y = (column[0].cy + column.at(-1).cy) / 2;
     const text = el('text', { class: 'region axiom-title', dy: '0.35em',
-      transform: `translate(${x} ${y}) rotate(${i ? 90 : -90})` }, 'Axioms');
+      transform: `translate(${x} ${y}) rotate(${i ? 90 : -90})` }, 'Physics Axioms');
     gReg.appendChild(text);
     return { text, maxSize: Infinity };
   });
