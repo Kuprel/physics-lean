@@ -784,3 +784,18 @@ test('finite relative entropy supplies the cut and slope used on both light shee
   for (const name of ['relative', 'bound', 'rate', 'smooth', 'conditions'])
     assert.equal(ctx.window.MAP_DECLS['EntropyReadings:' + name].kind, 'theorem');
 });
+
+test('the capture heat proof separates optical errors from the entropy trial', () => {
+  const id = 'capture-heat-bound', clause = 'CaptureReadings:FromAxioms.SourceNode.A19.captureTest';
+  assert.equal(canonical('given-' + id), id);
+  assert.equal(canonical('given-heat'), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.equal(links['a19-local-relativity>' + id].path.at(-1), clause);
+  assert.equal(links['entropy-flux-bounds>' + id].path.at(-1), 'EntropyReadings:rate');
+  assert.equal(links[id + '>capture-record-bound'].path.at(-1), 'CaptureReadings:heat');
+  assert.ok(!ctx.window.MAP_DECLS['CaptureReadings:first_law'].hyps.includes(clause));
+  assert.ok(ctx.window.MAP_DECLS['CaptureReadings:heat'].hyps.includes(clause));
+  for (const name of ['identity', 'error_bound', 'first_law'])
+    assert.equal(ctx.window.MAP_DECLS['CaptureReadings:' + name].kind, 'theorem');
+});

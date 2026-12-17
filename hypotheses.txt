@@ -118,6 +118,12 @@ their propagation in the signal coordinates of A19, A20 and A21.
 This fixes neither the spacetime dimension nor a choice of geometry
 for an arbitrary physical system.
 
+CaptureReadings.heat obtains the local exterior heat inequality from A19
+and the finite relative entropy estimate. The geometric law is separate.
+On a twist-free horizon segment ending at a stationary cut, the exact
+area balance gives the first-order Killing flux law and a quadratic
+bound on integrated squared shear under uniform first-order controls.
+
 EntropyReadings.entropy_flux_bounds derives the initial and differential
 flux inequalities from A19.fluxTest. The finite relative entropy proof
 precedes both limiting arguments. EntropyReadings.integrated uses the
@@ -4891,6 +4897,11 @@ S33p  FromAxioms.SourceNode.A19.fluxTest s ds e θ G ℏ L
       on the initial cut and thin steps along a ray.
       EntropyReadings.entropy_flux_bounds, EntropyReadings.integrated,
       EntropyReadings.projection
+
+S33q  FromAxioms.SourceNode.A19.captureTest R G ℏ
+      A finite entropy probe measures exterior entropy loss and a
+      reference response per unit mass in Hawking temperature units.
+      CaptureReadings.heat, CaptureReadings.capacity
 
 A20. Forward causality
 ----------------------

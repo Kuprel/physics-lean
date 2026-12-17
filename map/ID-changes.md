@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (48)
+## Assumptions (49)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-capture-heat-bound` | [`capture-heat-bound`](https://kuprel.github.io/physics-lean/#capture-heat-bound) |
 | `given-entropy-flux-bounds` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |
 | `given-modular-spectrum` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
 | `given-observer-energy-positivity` | [`observer-energy-positivity`](https://kuprel.github.io/physics-lean/#observer-energy-positivity) |
@@ -56,7 +57,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-cardy-state-count` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
 | `given-cardy` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
 | `given-ads-gravity` | [`ads-einstein-equation`](https://kuprel.github.io/physics-lean/#ads-einstein-equation) |
-| `given-heat` | [`given-capture-heat-bound`](https://kuprel.github.io/physics-lean/#given-capture-heat-bound) |
+| `given-heat` | [`capture-heat-bound`](https://kuprel.github.io/physics-lean/#capture-heat-bound) |
 | `given-btz` | [`given-btz-thermal-reference`](https://kuprel.github.io/physics-lean/#given-btz-thermal-reference) |
 
 ## Source numbers (26)

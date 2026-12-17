@@ -193,6 +193,7 @@ FromAxioms.SourceNode.A19.scatteringFrames
 FromAxioms.SourceNode.A19.taggedPulses
 FromAxioms.SourceNode.A19.boundaryTest
 FromAxioms.SourceNode.A19.fluxTest
+FromAxioms.SourceNode.A19.captureTest
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -403,6 +404,13 @@ the expansion. For each interior affine parameter λ and sufficiently
 small h > 0, probes measure the increment s(λ+h) − s(λ) and a reference
 response whose ratio to h tends to 2πT(k,k)/ℏ as h tends to zero. The
 null stress is evaluated at λ with tangent k.
+
+In a quasistationary capture experiment apply the same pair of finite
+readings to each available transfer at every intermediate positive mass
+m. For sufficiently small positive mass increments h, the first reading
+measures the entropy lost outside. The reference response divided by h
+tends to the inverse Hawking temperature at m. The measurement uses
+the resolution limit at each fixed h before taking the small-step limit.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

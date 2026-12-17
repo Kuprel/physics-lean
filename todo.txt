@@ -34,11 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-capture-heat-bound
-  For a caustic-free quasistationary perturbation of a nonextremal Killing
-  horizon, the first-order Killing energy flux is κΔA/(8πG). The integrated
-  shear-squared term is of second order in the perturbation.
-
 given-fixed-area-capture
   For a quasistationary capture model with no escaping flux, each readable
   W-message record admits an available transfer of nonnegative final mass, final

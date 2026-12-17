@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-capture-heat-bound': 'capture-heat-bound',
     'given-entropy-flux-bounds': 'entropy-flux-bounds',
     'given-modular-spectrum': 'modular-spectrum',
     'given-observer-energy-positivity': 'observer-energy-positivity',
@@ -50,7 +51,7 @@
     'given-cardy': 'modular-spectrum',
     'given-cardy-state-count': 'modular-spectrum',
     'given-ads-gravity': 'ads-einstein-equation',
-    'given-heat': 'given-capture-heat-bound',
+    'given-heat': 'capture-heat-bound',
     'given-btz': 'given-btz-thermal-reference',
     // Source numbers
     'A1': 'a1-preparation-mixtures',

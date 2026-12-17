@@ -123,6 +123,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Horizon heat](FromAxioms/CaptureReadings.lean) uses the A19 experiment.
+  CaptureReadings.heat obtains the local exterior heat inequality from A19
+  and the finite relative entropy estimate. The geometric law is separate.
+  On a twist-free horizon segment ending at a stationary cut, the exact
+  area balance gives the first-order Killing flux law and a quadratic
+  bound on integrated squared shear under uniform first-order controls.
 * [Entropy flux](FromAxioms/EntropyReadings.lean) compares two finite
   probability distributions. The same estimate gives the initial cut
   and the rate bound after taking the limits of calibrated readings.
