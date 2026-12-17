@@ -1201,6 +1201,7 @@ ORDER = [
     ('WilsonLocalization', '11 · WilsonLocalization', 'FromAxioms/WilsonLocalization.lean'),
     ('WilsonTime', '11 · WilsonTime', 'FromAxioms/WilsonTime.lean'),
     ('StoneSupport', '11 · StoneSupport', 'FromAxioms/StoneSupport.lean'),
+    ('WilsonMoments', '11 · WilsonMoments', 'FromAxioms/WilsonMoments.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
