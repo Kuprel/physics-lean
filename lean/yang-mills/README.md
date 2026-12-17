@@ -49,7 +49,7 @@ $$
 \leq 15552 (Ru)^2 (\|x\|^2+\|y\|^2).
 $$
 
-The estimate holds in every reconstruction satisfying the public axioms. It extends to simultaneous norm limits of $(x,y)$ by `closed_bound`. For self-adjoint fields the two terms on each side agree.
+The estimate holds in every reconstruction satisfying the public axioms. It extends to simultaneous norm limits of $(x,y)$ by `closed_bound`. For Hermitian polynomials the two terms on each side agree. Here all adjoint identities hold on the common invariant field domain. A Hermitian polynomial satisfies $\langle Av,w\rangle=\langle v,Aw\rangle$ there. Essential self-adjointness is unnecessary.
 
 [WilsonLocalization](../FromAxioms/WilsonLocalization.lean) averages the imaginary part of the vacuum commutator over time and over pairs of points on a finite spatial grid. The time average is nonnegative at every positive energy. Locality cancels the terms for distinct grid points. At low energy the grid phases are close, so their sum grows faster than the surviving diagonal terms. [CheckWilson](CheckWilson.lean) derives this cancellation from field locality, adjoints and translation covariance.
 
@@ -69,19 +69,35 @@ $$
 \|U(t)y-y\|>\tfrac12\|y\|\qquad\text{for some }0<t\leq T.
 $$
 
-For a self-adjoint observable supported in the region of radius $R$, subtract its vacuum expectation and apply it to the vacuum. If the resulting vector is nonzero, `local_change` proves it changes by time $360R$. The numerical constants are sufficient bounds.
+For a Hermitian observable supported in the region of radius $R$, subtract its vacuum expectation and apply it to the vacuum. If the resulting vector is nonzero, `local_change` proves it changes by time $360R$. The numerical constants are sufficient bounds.
 
 [WilsonTime](../FromAxioms/WilsonTime.lean) proves that the real part of a correlation determines its spectral measure on the forward cone. [CheckTime](CheckTime.lean) uses this to approximate a spectral projection of a vector by finite real linear combinations of its spacetime translates.
 
 Theorem `change_criterion` tests the centered Hermitian parts of individual field products, allowing finite real linear combinations of translates of each part. A common time $T$ for all nonzero test vectors implies a gap through $1/(4T)$. A gap through $u$ gives the common time $2/u$.
 
-For a centered vector $y$ which has not changed by $T$, `long_lived` gives a further constraint. Suppose a sum of translated self-adjoint excitations $x_i$ approximates $y$ to error at most $\|y\|/4$, and each $x_i$ has localization radius $R_i$ before translation. Then
+For a nonzero centered vector $y$ which has not changed by $T$, `long_lived` gives a further constraint. Suppose a sum of translated Hermitian excitations $x_i$ approximates $y$ to error at most $\|y\|/4$, and each $x_i$ has localization radius $R_i$ before translation. Then
 
 $$
 \sum_i R_i\|x_i\| > T\|y\|/600.
 $$
 
 The translations can be arbitrarily far apart.
+
+## Bounded regions suffice
+
+[SchwartzApprox](../FromAxioms/SchwartzApprox.lean) constructs compactly supported cutoffs converging in the Schwartz topology. [CheckCompact](CheckCompact.lean) proves norm continuity in each slot of a field product using the adjoint identities. Theorem `compact_cyclic` then shows that products smeared with compact tests have dense complex span on the vacuum.
+
+For a Hermitian field polynomial $A$ supported in some bounded region, set
+
+$$
+y_A=A\Omega-\langle\Omega,A\Omega\rangle\Omega.
+$$
+
+Theorem `local_criterion` proves that the selected phase has a mass gap **if and only if one finite time $T>0$ works for every nonzero $y_A$**. Each polynomial may have its own support radius. The bound $360R$ proves this only when the radii are bounded together.
+
+In particular, `gapless_local` proves that without a gap, every $T>0$ admits a nonzero $y_A$ with $\|U(t)y_A-y_A\|\leq\|y_A\|/2$ for every $0<t\leq T$. Such a vector requires radius greater than $T/360$, even for simultaneous norm limits in `localPairs`.
+
+The continuum arguments above use the Wightman axioms of the public reconstruction. The missing estimate is a common time bound for the Wilson dynamics at all radii.
 
 ## Verification
 
