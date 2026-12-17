@@ -1036,3 +1036,7 @@ test('WeakReadings, ReplicaReadings, ArrayReadings use the measured inputs and f
 test('GasReadings use the measured inputs and feed the checked consequences', () => {
   checkMeasurements(['gas-sheet-controls', 'GasReadings:gas_sheet_controls', {'a19-local-relativity': 'GasReadings:FromAxioms.SourceNode.A19.gasBeam'}, {'gas-light-sheet-bound': 'GasReadings:bound'}]);
 });
+
+test('SurfaceReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['stationary-horizon-geometry', 'SurfaceReadings:stationary_horizon_geometry', {'a19-local-relativity': 'SurfaceReadings:FromAxioms.SourceNode.A19.surface'}, {'black-hole-area-entropy': 'SurfaceReadings:area_law'}]);
+});

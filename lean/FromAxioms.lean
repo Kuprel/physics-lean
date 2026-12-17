@@ -37,6 +37,7 @@ import FromAxioms.LaboratorySpectra
 import FromAxioms.ScaleReadings
 import FromAxioms.WeylConstruction
 import FromAxioms.StationaryGeometry
+import FromAxioms.SurfaceReadings
 import FromAxioms.InclusiveDecay
 import FromAxioms.WeakReadings
 import FromAxioms.GasCalibration
@@ -1463,6 +1464,7 @@ Each file follows one step of the page.
 | Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
 | 11 | `ScaleReadings` | Calibrated work, mixing gains and finite precision residuals imply the response bound at collider energies. |
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
+| The edge | `SurfaceReadings` | Free variations of local metric and connection components imply the field equations. Combining chart comparisons with transport fixes the rate of the stationary boost and gives the Wald area law. |
 | 10, 11 | `WeakReadings` | Recover the Yukawa matrices, separate the quark masses and evaluate inclusive decay counts from calibrated weak vertices. |
 | The edge | `FlightReadings` | Derive the weak Boltzmann equation and entropy production from reversible counts and dominated limits of short flights. |
 | The edge | `GasReadings` | Convert finite occupation increments to a gradient bound and transport the measured metric and stress to a cut before the first caustic. |

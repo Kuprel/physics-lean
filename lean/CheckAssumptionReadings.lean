@@ -5,6 +5,7 @@ import FromAxioms.GasReadings
 import FromAxioms.HeatReadings
 import FromAxioms.ReplicaReadings
 import FromAxioms.ScaleReadings
+import FromAxioms.SurfaceReadings
 import FromAxioms.WeakReadings
 
 /-!
@@ -35,6 +36,9 @@ run_cmd do
     ("collider-response-scale", #[
       ``FromAxioms.ScaleReadings.collider_response_scale,
       ``FromAxioms.ScaleReadings.collider_bound]),
+    ("stationary-horizon-geometry", #[
+      ``FromAxioms.SurfaceReadings.stationary_horizon_geometry,
+      ``FromAxioms.SurfaceReadings.area_law]),
     ("neutral-decay-model", #[
       ``FromAxioms.WeakReadings.neutral_decay_model,
       ``FromAxioms.WeakReadings.total_width]),

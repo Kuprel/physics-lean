@@ -199,6 +199,7 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.surface
 FromAxioms.SourceNode.A19.gasBeam
 FromAxioms.SourceNode.A19.phaseReturn
 FromAxioms.SourceNode.A19.chiralTest
@@ -602,6 +603,17 @@ absolute log at the start is at most the step length times 2π/ℏ times the
 weighted occupation. At the cut the occupation is at least exp(−b) for
 some nonnegative b, and the integrated weighted occupation is at most N.
 The measured contraction divided by 4Gℏ covers (1+b) N.
+
+Along a stationary bifurcation surface use local patches almost everywhere
+with symmetric metric and inverse, adapted rods reading the Minkowski
+metric and unit volume at the event. A common injective work readout
+compares every freely varied metric and connection component of the first-
+order Einstein density with its boundary work. An infinitesimal change of
+chart reads just the divergence of the transported density. The stationary
+generator fixes the event and its derivative acts as a normal boost.
+Choose a common nonnegative orientation with positive rate at one event.
+Join that event to each other patch by a path on which the squared rate is
+continuous and has zero interior derivative.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-stationary-horizon-geometry': 'stationary-horizon-geometry',
     'given-gas-sheet-controls': 'gas-sheet-controls',
     'given-frame-detector-sources': 'frame-detector-sources',
     'given-chiral-flux-balance': 'chiral-flux-balance',

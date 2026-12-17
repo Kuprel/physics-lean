@@ -165,6 +165,13 @@ controls from A19.gasBeam. Finite increments give the gradient estimate.
 The transported stress is measured in the stationary metric model. A22 is
 used separately for the gas area bound.
 
+SurfaceReadings.stationary_horizon_geometry supplies the stationary
+Einstein solution on almost every measured patch from A19.surface. The
+proof tests free variations before integration by parts and uses
+StationaryGeometry.zeroth_law along the connecting paths.
+SurfaceReadings.area_law integrates the Wald charge on a surface of finite
+area.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

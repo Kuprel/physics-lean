@@ -199,6 +199,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   and crossing currents.
 * [GasReadings](FromAxioms/GasReadings.lean) derives the gas controls and focusing geometry at an interior cut. A22
   fixes the sign of each particle energy in the area estimate.
+* [SurfaceReadings](FromAxioms/SurfaceReadings.lean) derives the field equations, chart covariance and constant nonzero
+  surface gravity from local tests and transport. The Wald charge then
+  gives the Einstein area law.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

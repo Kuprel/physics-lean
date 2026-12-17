@@ -69,11 +69,6 @@ given-scalar-wedge-vacuum
   forward-cone spectral measure invariant under the stated boosts and transverse
   rotation.
 
-given-stationary-horizon-geometry
-  For the Einstein action with Wald entropy, adapted frames, covariance and the
-  field equations hold almost everywhere on the stationary bifurcation surface.
-  The horizon generator vanishes there with constant nonzero surface gravity.
-
 SOLVED
 ======
 

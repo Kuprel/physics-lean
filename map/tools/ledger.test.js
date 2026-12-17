@@ -136,6 +136,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
   assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['stationary-horizon-geometry'].strict, 'stationary-horizon-geometry');
   assert.ok(m.info['gas-sheet-controls'].strict, 'gas-sheet-controls');
   assert.ok(m.info['electroweak-parameters'].strict, 'electroweak-parameters');
   assert.ok(m.info['neutral-decay-model'].strict, 'neutral-decay-model');
@@ -178,12 +179,14 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['entropy-flux-bounds'].strict);
   assert.ok(m.info['entropy-flux-bounds'].ancestors.has('a19-local-relativity'));
   const wald = m.info['black-hole-area-entropy'];
-  assert.deepEqual(wald.debts.map(d => d.id), ['given-stationary-horizon-geometry']);
+  assert.deepEqual(wald.debts, []);
+  assert.ok(wald.ancestors.has('stationary-horizon-geometry'));
+  assert.ok(wald.hasFoundation);
   assert.ok(!wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
   assert.ok(!wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
   assert.ok(m.info['horizon-thermometry'].strict);
   assert.ok(m.info['horizon-temperature'].strict);
-  assert.equal(wald.strict, false);
+  assert.equal(wald.strict, wald.someRoutes.length === 0);
 });
 
 function fixture(kinds, links) {

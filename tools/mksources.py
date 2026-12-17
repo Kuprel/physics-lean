@@ -120,6 +120,7 @@ ORDER = [
     ('ScaleReadings', '11 · ScaleReadings', 'FromAxioms/ScaleReadings.lean'),
     ('WeylConstruction', 'Sources · WeylConstruction', 'FromAxioms/WeylConstruction.lean'),
     ('StationaryGeometry', 'Sources · StationaryGeometry', 'FromAxioms/StationaryGeometry.lean'),
+    ('SurfaceReadings', 'The edge · SurfaceReadings', 'FromAxioms/SurfaceReadings.lean'),
     ('InclusiveDecay', 'Sources · InclusiveDecay', 'FromAxioms/InclusiveDecay.lean'),
     ('WeakReadings', '10, 11 · WeakReadings', 'FromAxioms/WeakReadings.lean'),
     ('GasCalibration', 'Sources · GasCalibration', 'FromAxioms/GasCalibration.lean'),
