@@ -836,3 +836,22 @@ test('the regular circle and boundary log count supply the rotating first law an
   for (const root of [main, page[0]])
     assert.ok(ctx.window.MAP_DECLS[root].hyps.includes('BoundaryReadings:FromAxioms.SourceNode.A19.boundaryTest'));
 });
+
+test('the work and trial experiments supply stability to the measured heavy response', () => {
+  const id = 'stable-quadratic-energy', root = 'WorkReadings:stable_quadratic_energy';
+  const clause = 'WorkReadings:FromAxioms.SourceNode.A19.work';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  const trials = 'WorkReadings:FromAxioms.SourceNode.A22.finiteTrials';
+  assert.equal(links['a22-energy-lower-bound>' + id].path.at(-1), trials);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(trials));
+  const heavy = links[id + '>heavy-mass-expansion'].path;
+  assert.equal(heavy[0], 'WorkReadings:heavy_mass_expansion');
+  assert.equal(heavy.at(-1), root);
+});

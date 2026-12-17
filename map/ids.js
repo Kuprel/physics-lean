@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-stable-quadratic-energy': 'stable-quadratic-energy',
     'given-btz-thermal-reference': 'btz-thermal-reference',
     'given-fixed-area-capture': 'fixed-area-capture',
     'given-capture-heat-bound': 'capture-heat-bound',

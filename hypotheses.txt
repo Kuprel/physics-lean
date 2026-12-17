@@ -84,6 +84,11 @@ on the same probe and the same two-vector model. It gives the homogeneous
 static solution and a propagating null wave with nonzero field strength.
 LightReadings.flat derives the massless coefficients and action symmetry.
 
+WorkReadings.stable_quadratic_energy applies A19.work and the closed
+trial comparison A22.finiteTrials to the same work readings. Path
+independence gives symmetry. The energy floor gives positivity and
+WorkReadings.heavy_mass_expansion solves the measured force equation.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both

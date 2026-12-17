@@ -1266,6 +1266,7 @@ ORDER = [
     ('HistoryStatistics', '8 · HistoryStatistics', 'FromAxioms/HistoryStatistics.lean'),
     ('FiniteGap', '11 · FiniteGap', 'FromAxioms/FiniteGap.lean'),
     ('GapResponse', '11 · GapResponse', 'FromAxioms/GapResponse.lean'),
+    ('WorkReadings', '11 · WorkReadings', 'FromAxioms/WorkReadings.lean'),
     ('MassiveExpansion', '11 · MassiveExpansion', 'FromAxioms/MassiveExpansion.lean'),
     ('LaboratoryCluster', '10 · LaboratoryCluster', 'FromAxioms/LaboratoryCluster.lean'),
     ('AntiparticleCharge', '8 · AntiparticleCharge', 'FromAxioms/AntiparticleCharge.lean'),

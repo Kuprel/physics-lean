@@ -195,6 +195,7 @@ FromAxioms.SourceNode.A19.boundaryTest
 FromAxioms.SourceNode.A19.fluxTest
 FromAxioms.SourceNode.A19.captureTest
 FromAxioms.SourceNode.A19.closedCapture
+FromAxioms.SourceNode.A19.work
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -420,6 +421,14 @@ entropy and exterior record entropy is conserved. The enclosing shell
 has radius r with 4πr² at most the area budget. Its mass m is nonnegative
 and 2Gm ≤ r. The available absorption transfers this mass without loss.
 
+In a finite quadratic model the zero-frequency restoring force Bx is
+linear. Use energy units in which the change of a work reading along
+a straight displacement is the displacement paired with the sum of
+the two endpoint forces. Both endpoints have single work readings
+independent of the path. In every test direction the zero-frequency
+force at x reads as Bx. Raising the squared frequency from zero to
+u ≥ 0 reduces this reading by the projection of u x in that direction.
+
 A20. Forward causality
 FromAxioms.SourceNode.A20
 FromAxioms.SourceNode.A20.field
@@ -451,6 +460,7 @@ FromAxioms.SourceNode.A22
 FromAxioms.SourceNode.A22.vectorTrials
 FromAxioms.SourceNode.A22.packetClock
 FromAxioms.SourceNode.A22.repeatable
+FromAxioms.SourceNode.A22.finiteTrials
 Every defined physical time-translation generator has a spectrum bounded
 below.
 
@@ -467,6 +477,11 @@ In a quadratic two-vector experiment with positive heavy mass, one
 physical generator with closed spectrum and one vacuum offset serve all
 trials. For each trial and every positive tolerance an attainable energy
 is at most the offset plus the trial energy plus the tolerance.
+
+In each finite quadratic model, use one generator with closed
+spectrum and one vacuum offset for all amplitudes. At each amplitude
+and every positive tolerance, some attainable energy is at most that
+offset plus the measured work from zero plus the tolerance.
 
 For the weak metric experiment, one physical time generator serves
 both graviton helicities and the allowed scalar curvature packets of

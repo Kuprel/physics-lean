@@ -44,12 +44,6 @@ given-convergent-local-expansion
   The sum of absolute values of the local action terms converges at the
   evaluation point with both rescaling factors equal to 1.
 
-given-stable-quadratic-energy
-  In the finite model the quadratic energy operator B is symmetric. For every
-  trial amplitude x the same A22 generator has a spectral value at most E_vac +
-  ⟨Bx,x⟩, with a common vacuum energy E_vac. Massive modes have the standard
-  kinetic term.
-
 given-localized-record
   The record lies in the sheet’s causal past. The initial entropy density there
   is measurable, nonnegative and integrable on each ray and across rays. Its

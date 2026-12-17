@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (51)
+## Assumptions (52)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-stable-quadratic-energy` | [`stable-quadratic-energy`](https://kuprel.github.io/physics-lean/#stable-quadratic-energy) |
 | `given-btz-thermal-reference` | [`btz-thermal-reference`](https://kuprel.github.io/physics-lean/#btz-thermal-reference) |
 | `given-fixed-area-capture` | [`fixed-area-capture`](https://kuprel.github.io/physics-lean/#fixed-area-capture) |
 | `given-capture-heat-bound` | [`capture-heat-bound`](https://kuprel.github.io/physics-lean/#capture-heat-bound) |

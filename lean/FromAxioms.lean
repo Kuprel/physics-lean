@@ -1270,6 +1270,7 @@ import FromAxioms.MassiveExpansion
 import FromAxioms.LaboratoryCluster
 import FromAxioms.FiniteGap
 import FromAxioms.GapResponse
+import FromAxioms.WorkReadings
 import FromAxioms.SpectralUniqueness
 import FromAxioms.LocalVacuum
 import FromAxioms.WightmanDomain
@@ -1920,6 +1921,7 @@ Each file follows one step of the page.
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
+| 11 | `WorkReadings` | A19.work compares paths and calibrates inertia. A22.finiteTrials approximates the measured work with a fixed closed spectrum. Its floor gives stability. On the massive subspace the convergent response solves the measured equation uniquely. |
 | 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
 | 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
 | 5 | `OperationalEntropy` | Entropy inequalities and bounds on distinguishable records for reconstructed preparations. |

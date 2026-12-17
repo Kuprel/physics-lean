@@ -137,6 +137,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Entropy flux](FromAxioms/EntropyReadings.lean) compares two finite
   probability distributions. The same estimate gives the initial cut
   and the rate bound after taking the limits of calibrated readings.
+* [Finite quadratic energy](FromAxioms/WorkReadings.lean) derives
+  symmetry from work around a rectangle, positivity from a single
+  closed trial spectrum and the massive response from the frequency test.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius
