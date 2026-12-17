@@ -1205,6 +1205,7 @@ import FromAxioms.WilsonFiniteGap
 import FromAxioms.WilsonClustering
 import FromAxioms.WilsonSpectrum
 import FromAxioms.WilsonLocalization
+import FromAxioms.WilsonTime
 import FromAxioms.YangMills
 import FromAxioms.YangAction
 import FromAxioms.YangVertices
@@ -1915,6 +1916,7 @@ Each file follows one step of the page.
 | 11 | `WilsonClustering` | Uniform strong-coupling clustering on four-dimensional Wilson tori and comparison with the running bare coefficient |
 | 11 | `WilsonSpectrum` | Sharp criteria for a spectral gap from quadratic low-energy weight bounds on Hilbert space and on dense field domains |
 | 11 | `WilsonLocalization` | Quadratic low-energy bound from local commutativity and forward spectral support in four spacetime dimensions |
+| 11 | `WilsonTime` | Control of real-time correlation loss by spectral mass and uniqueness of forward spectral measures from cosine data |
 | 11 | `YangMills`, `YangAction` | curvature, Bianchi identity and Yang–Mills equations with matter, covariant source conservation and total stress balance |
 | 11 | `YangVertices` | polarized cubic and quartic gauge vertices and the Lorenz-gauge Faddeev–Popov operator |
 | 11 | `BRST`, `SlavnovTaylor` | graded variations, off-shell BRST nilpotence and the source-dependent tree Slavnov–Taylor identity |

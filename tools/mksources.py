@@ -1186,6 +1186,7 @@ ORDER = [
     ('WilsonClustering', '11 · WilsonClustering', 'FromAxioms/WilsonClustering.lean'),
     ('WilsonSpectrum', '11 · WilsonSpectrum', 'FromAxioms/WilsonSpectrum.lean'),
     ('WilsonLocalization', '11 · WilsonLocalization', 'FromAxioms/WilsonLocalization.lean'),
+    ('WilsonTime', '11 · WilsonTime', 'FromAxioms/WilsonTime.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
