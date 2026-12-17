@@ -94,6 +94,7 @@ ORDER = [
     ('FamilyReadings', '10 · FamilyReadings', 'FromAxioms/FamilyReadings.lean'),
     ('PolarizationReadings', '10 · PolarizationReadings', 'FromAxioms/PolarizationReadings.lean'),
     ('TorusReadings', '10 · TorusReadings', 'FromAxioms/TorusReadings.lean'),
+    ('ChargeReadings', '10 · ChargeReadings', 'FromAxioms/ChargeReadings.lean'),
     ('VectorApplications', '9 · VectorApplications', 'FromAxioms/VectorApplications.lean'),
     ('ScatteringProbes', '9 · ScatteringProbes', 'FromAxioms/ScatteringProbes.lean'),
     ('ScatteringReadings', '9 · ScatteringReadings', 'FromAxioms/ScatteringReadings.lean'),

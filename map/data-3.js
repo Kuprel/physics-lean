@@ -140,7 +140,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: "The sum of absolute values of the local action terms converges at the evaluation point with both rescaling factors equal to 1.",
       g: "Uniformly allowing both rescalings in the unit interval is equivalent to absolute summability at the unscaled endpoint for nonnegative integral powers. Convergence there is still required.",
       lean: ["IntensityAction:Converges", "EnergyTests:expansion"], d: [] },
-    { id: 'given-electroweak-parameters', k: 'as', c: 3.5, r: 20, l: 'Higgs vacuum and|Yukawa matrices', n: 'Mass inputs', t: 'The neutral Higgs vacuum, couplings and family matrices', s: 'Step 11',
+    { id: 'given-electroweak-parameters', k: 'as', c: 0.5, r: 26, l: 'Higgs vacuum and|Yukawa matrices', n: 'Mass inputs', t: 'The neutral Higgs vacuum, couplings and family matrices', s: 'Step 11',
       x: "One Higgs doublet has neutral vacuum value v/√2, v > 0. The weak coupling is positive and the hypercharge coupling is fixed. Each Yukawa term has a complex matrix. Quark mixing has three families with distinct masses in each sector.",
       g: "For positive vacuum scale, distinct masses are equivalent to distinct Yukawa singular values. The field content, couplings, vacuum and matrices still require input.",
       lean: ["YukawaSpectrum:Mat", "QuarkConvention:CKM", "LaboratorySpectra:distinct_iff"], d: [] },

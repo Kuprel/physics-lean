@@ -110,6 +110,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   with A19.familyTest they yield the measured family's anomaly sums,
   charges, neutral Yukawa terms, compatible cell fluxes and detector sources.
   Regulated tests for general multiplets have separate hypotheses.
+* The [charge proof](FromAxioms/ChargeReadings.lean) derives a matched
+  triplet with charge magnitude at least half a weak step from the A19
+  family scan. For every positive charge unit its static Dirac current
+  gives positive like-charge exchange. The pickup tests identify the
+  charged lepton. The scan alone allows a neutral colourless pair.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

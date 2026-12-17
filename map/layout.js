@@ -53,7 +53,7 @@
     ["Gauge fields", 8.5, 28, 2.75, ["phase-charge", "maxwell-potentials", "yang-mills-equations", "ring-current", "flux-quantization", "gauge-vertices", "hall-conductance", "retarded-maxwell", "brst-identity", "wilson-lattice"]],
     ["Field theory and matter", 12.25, 28, 3.75, ["helicity-parity-pair", "free-dirac-evolution", "fermi-gas-limits", "lattice-ground-state", "quantized-maxwell-field", "dirac-cauchy-flux", "wightman-reconstruction", "massless-scalar-limit", "vacuum-cyclicity", "lattice-vacuum-limit"]],
     ["Geometry and gravity", 16.0, 28, 2.75, ["normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data", "adm-mass", "spherical-vacuum", "null-slab-entropy", "schwarzschild-orbits"]],
-    ['Matter and charge', 1.8, 26, 3.1, ['anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
+    ['Matter and charge', 2.3, 26, 2.45, ['charged-species', 'anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
   function headings(P) {
     const groups = new Map();

@@ -93,6 +93,15 @@ TorusReadings.measured_charges then give the four vanishing sums and
 the charge list for that sample. H048 and H049 concern the alternative
 argument from static matter.
 
+ChargeReadings.charged_species uses only A19.familyTest to find a
+matched species in the original sample. Its charge magnitude is at
+least 1/2 in weak-transition units. The bound is sharp. For any
+positive charge unit, ChargeReadings.like_charge_exchange supplies
+PhysicalInputs.Charged for this witness and proves the exchange sign.
+ChargeReadings.maxwell_energy and ChargeReadings.coulomb give the field
+energy and force in the static model. ChargeReadings.electron_charge
+also uses A19.polarization to identify the paired colourless charge.
+
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.
@@ -4806,13 +4815,16 @@ S33l  FromAxioms.SourceNode.A19.familyTest l
       A complete 15-state scan of one minimal chiral family in the weight
       model, with weak response, colourless transition and flip tests
       FamilyReadings.fermion_family, FamilyReadings.traces,
-      FamilyReadings.quantization, FamilyReadings.measured_cancellation
+      FamilyReadings.quantization, FamilyReadings.measured_cancellation,
+      ChargeReadings.charged_species, ChargeReadings.like_charge_exchange,
+      ChargeReadings.maxwell_dirac, ChargeReadings.coulomb
 
 S33m  FromAxioms.SourceNode.A19.polarization A B l
       Finite runs of the two magnetic-torus pickups in two frames with
       bounded background and ordinary detector readings below saturation
       TorusReadings.trials_iff, TorusReadings.polarization_intensities,
-      TorusReadings.cancellation, TorusReadings.measured_charges
+      TorusReadings.cancellation, TorusReadings.measured_charges,
+      ChargeReadings.electron_charge, ChargeReadings.electron_exchange
 
 A20. Forward causality
 ----------------------

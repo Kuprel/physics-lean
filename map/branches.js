@@ -135,7 +135,7 @@ window.MAP_BRANCHES = [
       "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
-      "fermion-family", "given-charged-species", "given-radiation-background",
+      "fermion-family", "charged-species", "given-radiation-background",
       "given-chiral-measure-invariance", "polarization-intensities", "regulated-anomaly-tests", "given-frame-detector-sources", "given-chiral-flux-balance",
       "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "given-action-symmetries", "given-convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },

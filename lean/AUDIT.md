@@ -245,5 +245,15 @@ of A19 now imply both ordinary polarization limits and the four vanishing
 charge sums for the measured family. The proof uses a positive number of
 copies. It also supplies compatible fluxes, cell currents for a given meter
 and measure invariance in every regulator background for copies of this
-family. The general regulated tests and the nonzero charge for the separate
-exchange experiment retain their own inputs.
+family. General regulated tests retain their own inputs.
+
+The [charged species proof](FromAxioms/ChargeReadings.lean) uses the A19
+scan alone to find a triplet whose two handedness readings agree for
+each colour. At least one of the two triplets has charge magnitude at
+least half a weak step. The proof keeps the charge unit arbitrary and
+positive. The normalized rest spinor supplies the current. The static
+Maxwell energy cross term is positive and the continuum one-photon
+force points outward at nonzero separation for positive permittivity.
+The polynomial Maxwell–Dirac example with nonzero field is massless.
+The extra pickup tests identify the electron charge as minus one unit.
+The scan alone allows a neutral paired colourless state.

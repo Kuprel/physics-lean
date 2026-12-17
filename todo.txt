@@ -15,10 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-charged-species
-  A species of nonzero electric charge exists for the like-charge exchange
-  experiment.
-
 given-horizon-thermometry
   At a positive detector gap ℏω the scalar field gives an excitation-to-decay
   ratio exp(−ωτ), where τ is the least positive imaginary proper-time period.

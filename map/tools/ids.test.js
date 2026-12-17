@@ -254,7 +254,50 @@ test('the family scan and pickup tests supply the measured charges', () => {
     assert.ok(!proof.hyps.includes('PolarizationRates:unchanged'));
     assert.ok(!proof.hyps.includes('Charges:Consistent'));
   }
-  assert.ok(status.assumptionIds.includes('given-charged-species'));
+});
+
+test('the scan supplies an actual charge for the Dirac and Maxwell calculations', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const { rows, columns } = graph.ledger({ listedOnly: true });
+  const charged = 'charged-species', old = 'given-' + charged, family = 'fermion-family';
+  const qed = 'quantum-electrodynamics', coulomb = 'one-photon-coulomb-law';
+  const scan = 'FamilyReadings:FromAxioms.SourceNode.A19.familyTest';
+  const pickups = 'TorusReadings:FromAxioms.SourceNode.A19.polarization';
+  assert.equal(canonical(old), charged);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.ok(!columns.some(c => c.id === old));
+  for (const [id, name] of [[charged, 'charged_species'], [qed, 'maxwell_dirac'], [coulomb, 'coulomb']]) {
+    const key = 'ChargeReadings:' + name;
+    assert.equal(byId[id].mainProof, key);
+    const proof = ctx.window.MAP_DECLS[key];
+    assert.ok(proof.hyps.includes(scan), id);
+    assert.ok(!proof.hyps.includes(pickups), id);
+    assert.ok(!proof.hyps.includes('PhysicalInputs:Charged'), id);
+    assert.deepEqual([...status.leanAxioms[id]], ['a19-local-relativity'], id);
+    assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
+  }
+  for (const [from, to, target] of [[family, charged, byId[family].mainProof],
+    [charged, qed, byId[charged].mainProof], [qed, coulomb, 'ChargeReadings:like_charge_exchange']]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[to].mainProof);
+    assert.equal(link.path.at(-1), target);
+  }
+  const lepton = links['charge-quantization-from-anomalies>' + qed];
+  assert.equal(lepton.path[0], 'ChargeReadings:electron_exchange');
+  assert.equal(lepton.path.at(-1), 'TorusReadings:measured_charges');
+  assert.ok(ctx.window.MAP_DECLS[lepton.path[0]].hyps.includes(pickups));
+  assert.ok(byId[charged].lean.includes('ChargeReadings:sharp'));
+  assert.ok(byId[charged].lean.includes('ChargeReadings:scan_alone'));
+  const conditional = ctx.window.MAP_DECLS['ChargeReadings:positive_exchange'];
+  const measured = ctx.window.MAP_DECLS['ChargeReadings:like_charge_exchange'];
+  assert.ok(conditional.hyps.includes('PhysicalInputs:Charged'));
+  assert.ok(measured.hyps.includes(scan));
+  assert.ok(!measured.hyps.includes('PhysicalInputs:Charged'));
+  assert.ok(!measured.hyps.includes(pickups));
+  assert.deepEqual([...links[qed + '>' + coulomb].path], ['ChargeReadings:coulomb',
+    'ChargeReadings:maxwell_energy', 'ChargeReadings:like_charge_exchange']);
 });
 
 test('the A19 pickups give both shifts while general regulated tests retain their premises', () => {
@@ -322,7 +365,6 @@ test('the transverse current test selects the free light mode before applying Ma
   for (const name of ['vacuum_iff', 'null_wave', 'driven_error'])
     assert.ok(byId[flat].lean.includes('LightReadings:' + name));
   assert.ok(!rows.some(row => row.marks.some(d => d.id === old || d.id === wave)));
-  assert.ok(status.assumptionIds.includes('given-charged-species'));
 });
 
 test('record transfers supply the signal cone, relay test and frame order', () => {
