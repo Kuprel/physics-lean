@@ -7,7 +7,7 @@ import FromAxioms.ManyBitPauli
 /-!
 # Unsolved research targets
 
-Numbered statements follow the Unsolved section of todo.txt. Entries marked
+Numbers follow Unsolved Pure then Unsolved in todo.txt. Entries marked
 Solved retain their definitions so later proofs can check the original claims.
 There are no proofs of the targets here. A target may be false.
 
@@ -82,13 +82,13 @@ def visibility (localForProjectors : NoisyBell.Pair → Prop) (K : ℝ) (lo hi :
   let v := sSup {x : ℝ | x ∈ Icc (0 : ℝ) 1 ∧ localForProjectors (NoisyBell.state x)}
   v = 1 / K ∧ ∀ n, (lo n : ℝ) ≤ v ∧ v ≤ (hi n : ℝ) ∧ hi n - lo n ≤ (1/2 : ℚ)^n
 
--- 05. S is the von Neumann entropy of each reduced density matrix.
+-- 01. S is the von Neumann entropy of each reduced density matrix.
 def zhangYeung (S : Finset (Fin 4) → ℝ) : Prop :=
   let I := fun (a b : Fin 4) => S {a} + S {b} - S {a,b}
   let J := fun (a b c : Fin 4) => S {a,c} + S {b,c} - S {c} - S {a,b,c}
   I 0 1 ≤ 2 * J 0 1 2 + J 0 2 1 + J 1 2 0 + J 0 1 3 + I 2 3
 
--- 13. Build the copy state by regrouping the tensor factors by laboratory.
+-- 06. Build the copy state by regrouping the tensor factors by laboratory.
 abbrev Copies (m n k : ℕ) := (Fin k → Fin m) × (Fin k → Fin n)
 def copies {m n : ℕ} (ρ : Mat (Fin m × Fin n)) (k : ℕ) : Mat (Copies m n k) :=
   Matrix.of fun i j => ∏ r, ρ (i.1 r, i.2 r) (j.1 r, j.2 r)
@@ -105,7 +105,7 @@ def manyCopyNonlocality : Prop :=
         (∀ x, povm (E x)) ∧ (∀ y, povm (F y)) ∧
         ¬localTable (fun x y a b => ((copies ρ k * (E x a ⊗ₖ F y b)).trace).re)
 
--- 09. The d times projector has entry one exactly on pairs of diagonal indices.
+-- 02. The d times projector has entry one exactly on pairs of diagonal indices.
 def wernerTest (d : ℕ) : Mat (Fin d × Fin d) :=
   1 - Matrix.of fun i j => if i.1 = i.2 ∧ j.1 = j.2 then (1/2 : ℂ) else 0
 
@@ -115,7 +115,7 @@ def wernerEndpoint : Prop :=
     (∃ u v u' v' : (Fin n → Fin d) → ℂ, ∀ i j, x (i,j) = u i * v j + u' i * v' j) →
     0 ≤ (∑ i, ∑ j, star (x i) * copies (wernerTest d) n i j * x j).re
 
--- 11. fidelity q n k consists of attainable entanglement fidelities for unassisted codes.
+-- 04. fidelity q n k consists of attainable entanglement fidelities for unassisted codes.
 def depolarizing (fidelity : ℝ → ℕ → ℕ → Set ℝ) : Prop :=
   let good := fun q : ℝ => ∃ r : ℝ, 0 < r ∧ ∃ k : ℕ → ℕ, ∃ f : ℕ → ℝ,
     (∀ᶠ n in atTop, r * n ≤ k n ∧ f n ∈ fidelity q n (k n)) ∧ Tendsto f atTop (𝓝 1)
@@ -135,7 +135,7 @@ def noSingleSlot {d m : ℕ} (ρ : Mat (Fin d)) (K : Fin m → Mat (Fin d)) : Pr
   let w := fun i => (Measurement.branch K ρ i).trace.re
   (∃ i j, i ≠ j ∧ 0 < w i ∧ 0 < w j) → ¬∃ i, ∀ j, j ≠ i → w j = 0
 
--- 08. Take 3L/(2G) ≥ 1. Modes are restricted to the common invariant domain. B and O act on boundary and bulk.
+-- 25. Take 3L/(2G) ≥ 1. Modes are restricted to the common invariant domain. B and O act on boundary and bulk.
 def virasoro {D : Type} [AddCommGroup D] [Module ℝ D] (modes : ℤ → D → D) (c : ℝ) : Prop :=
   ∀ m n : ℤ, ∀ v, modes m (modes n v) - modes n (modes m v) =
     ((m : ℝ) - n) • modes (m+n) v +
@@ -149,12 +149,12 @@ def boundaryCode {D H K : Type} [AddCommGroup D] [Module ℝ D]
   virasoro right centralCharge ∧ (∀ i j v, left i (right j v) = right j (left i v)) ∧
   ∃ V ∈ isometries, ∀ O ∈ wedge, ∃ B ∈ interval, ∀ x, B (V x) = V (O x)
 
--- 10. Coordinates enumerate the nonempty unions with a common cutoff.
+-- 03. Coordinates enumerate the nonempty unions with a common cutoff.
 def areaInequalities {n : ℕ} (rt hrt : Set (Fin (2^n - 1) → ℝ)) : Prop :=
   ∀ c : Fin (2^n - 1) → ℝ, (∀ a ∈ rt, 0 ≤ ∑ i, c i * a i) →
     ∀ a ∈ hrt, 0 ≤ ∑ i, c i * a i
 
--- 20. Use the two independently defined physical spaces at fixed N and matched couplings.
+-- 30. Use the two independently defined physical spaces at fixed N and matched couplings.
 def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
     [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
     (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)
@@ -162,7 +162,7 @@ def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
   ∃ T : H ≃ₗᵢ[ℂ] K, T Ω = ω ∧ (∀ t x, T (U t x) = V t (T x)) ∧
     (∀ i x, T (A i x) = B i (T x)) ∧ ∀ j, Z j = W j
 
--- 14. The readable code sizes are computed in the same expanding geometry.
+-- 26. The readable code sizes are computed in the same expanding geometry.
 def cosmologicalHorizon (reads : ℕ → Prop) (G h H : ℝ) : Prop :=
   0 < G → 0 < h → 0 < H → ∀ n, 0 < n → reads n → Real.log n ≤ Real.pi / (G * h * H^2)
 
@@ -194,13 +194,13 @@ def neutrinoCharges : Prop :=
     Charges.neutrino e = 0 ∧ u = 2/3 ∧ e = -1) ∧
   ∃ u e, Charges.Consistent (Charges.familyWithNeutrino u e) ∧ Charges.neutrino e ≠ 0
 
--- 04. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
+-- 22. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
 def strongCP (V : Mat (Fin 3)) (φ limit : ℝ) (potential dipole : ℝ → ℝ → ℝ) : Prop :=
   cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
     ∀ a, IsMinOn (potential θ) univ a →
       (∃ k : ℤ, θ + φ + a = 2 * Real.pi * k) ∧ |dipole θ a| ≤ limit
 
--- 16. Use the 3+1 dimensional spectrum with continuous-spin radius ρ and scalar
+-- 29. Use the 3+1 dimensional spectrum with continuous-spin radius ρ and scalar
 -- mass m. Supply the physical channels and residues, the Wigner action, and
 -- the common analytic sheets of each candidate before testing the amplitudes.
 -- The soft prescription gives the regulated amplitude as the cutoff ε falls.
@@ -245,7 +245,7 @@ def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
            Tendsto (fun z => (z-z₀) * F c z) (𝓝[T.sheet c] z₀)
              (𝓝 (∑ j ∈ Finset.range (n+1), T.split j (n-j) p))
 
--- 18. G indexes all compact simple gauge groups. Construct YM g as the nontrivial
+-- 09. G indexes all compact simple gauge groups. Construct YM g as the nontrivial
 -- pure Yang–Mills theories on ℝ⁴ satisfying the Wightman axioms. Local fields
 -- correspond to gauge-invariant polynomials in the curvature and its covariant
 -- derivatives. Require the short-distance predictions of asymptotic freedom and
@@ -256,7 +256,7 @@ def massGap {G : Type} (YM : G → Type*) (spec : (g : G) → YM g → Set ℝ) 
   ∀ g, ∃ T : YM g, 0 ∈ spec g T ∧ spec g T ⊆ Ici 0 ∧ (∃ e ∈ spec g T, 0 < e) ∧
     ∃ Δ : ℝ, 0 < Δ ∧ Disjoint (spec g T) (Ioo 0 Δ)
 
--- 19. Colour acts on finite-energy asymptotic particles of the continuum theory.
+-- 10. Colour acts on finite-energy asymptotic particles of the continuum theory.
 def qcd {Group Particle : Type} (act : Group → Particle → Particle)
     (pion nucleon : ℝ → ℂ) (lo hi : ℚ) : Prop :=
   let mass := fun (C : ℝ → ℂ) (m : ℝ) =>
@@ -264,7 +264,7 @@ def qcd {Group Particle : Type} (act : Group → Particle → Particle)
   (∀ g x, act g x = x) ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ mass pion a ∧ mass nucleon b ∧
     b / a ∈ Icc (lo : ℝ) (hi : ℝ)
 
--- 17. L indexes regularized theories, T reflection-positive continuum theories.
+-- 08. L indexes regularized theories, T reflection-positive continuum theories.
 -- Test indexes all gauge-invariant smeared observables at the chosen charged mass.
 def qed {L T Test : Type} (a volume force : L → ℝ) (r : ℝ)
     (lattice : L → Test → ℂ) (continuum : T → Test → ℂ) : Prop :=
@@ -273,7 +273,7 @@ def qed {L T Test : Type} (a volume force : L → ℝ) (r : ℝ)
     (∀ i, Tendsto (fun n => lattice (seq n) i) atTop (𝓝 (continuum t i))) ∧
     Tendsto (fun n => 4 * Real.pi * r^2 * |force (seq n)|) atTop (𝓝 g)
 
--- 12. Use the one-electron Pauli-Fierz dynamics at the fixed nucleus, with
+-- 05. Use the one-electron Pauli-Fierz dynamics at the fixed nucleus, with
 -- smooth UV form factor χ. The allowed packets are smooth transverse photons.
 -- create h t is creation with the freely propagated packet h at time t, on its
 -- natural domain. below g is the spectral subspace strictly below ionization.
@@ -295,7 +295,7 @@ def atomicScattering {H Packet : Type} [NormedAddCommGroup H] [InnerProductSpace
     (Submodule.span ℂ {w | w ∈ below g ∧ ∃ hs v, eigen g (groundEnergy g) v ∧
       Tendsto (outgoing g hs v) atTop (𝓝 w)}).topologicalClosure = below g
 
--- 15. μ is the infinite-volume spin-flip symmetric critical Gibbs law of the
+-- 07. μ is the infinite-volume spin-flip symmetric critical Gibbs law of the
 -- zero-field nearest-neighbor ferromagnet on ℤ³. Test the law of the entire
 -- rescaled field on smooth compactly supported functions, using a single
 -- normalizer. The limit at 0 from above includes every sequence of spacings.
@@ -341,24 +341,45 @@ def criticalIsing (μ : Measure Spins) [IsProbabilityMeasure μ] (f₀ : Test3) 
       let pair := fun i j => C 2 ![x i, x j]
       C 4 x ≠ pair 0 1 * pair 2 3 + pair 0 2 * pair 1 3 + pair 0 3 * pair 1 2
 
--- 01. One pair (scalar mass, portal coupling) must fit all independently fixed data.
+-- 19. One pair (scalar mass, portal coupling) must fit all independently fixed data.
 def scalarMatter {n : ℕ} (allowed : Set (ℝ × ℝ)) (relic cross : ℝ × ℝ → ℝ)
     (power : ℝ × ℝ → Fin n → ℝ) (abundance : Set ℝ) (bands : Fin n → Set ℝ)
     (limit : ℝ → ℝ) : Prop :=
   ∃ p ∈ allowed, relic p ∈ abundance ∧ (∀ i, power p i ∈ bands i) ∧ cross p ≤ limit p.1
 
--- 02. η is the ratio predicted by evolving the coupled kinetic equations.
+-- 20. η is the ratio predicted by evolving the coupled kinetic equations.
 def baryonAsymmetry {P : Type} (allowed : Set P) (η : P → ℝ → ℝ) (lo hi : ℝ) : Prop :=
   ∃ p ∈ allowed, η p 0 = 0 ∧ ∃ x ∈ Icc lo hi, 0 < x ∧ Tendsto (η p) atTop (𝓝 x)
 
--- Solved in CheckVacuumEnergy.lean. H takes shift and cutoff after the late-time limit.
+-- Classical null dust benchmark retained for CheckVacuumEnergy.lean.
 def vacuumEnergy (H : ℝ → ℝ → ℝ) (response : ℝ → ℝ) (lo hi : ℝ) : Prop :=
   ∃ h : ℝ, 0 < h ∧ 3 * h^2 ∈ Icc lo hi ∧
     ∀ shift, Tendsto (H shift) atTop (𝓝 h) ∧ response shift ≠ 0
 
+-- 27. Derive the signed value Λeff, its estimate and the error bound at the
+-- stated order independently of late-time acceleration data. The interval
+-- [lo, hi] enters only in the comparison. See todo.txt for the physical inputs.
+def cosmologicalConstantPrediction (Λeff estimate error lo hi : ℝ) : Prop :=
+  0 < lo ∧ 0 ≤ error ∧ |Λeff - estimate| ≤ error ∧
+    Icc (estimate - error) (estimate + error) ⊆ Icc lo hi
+
+-- 28. Observable tests for the cosmological constant problem in todo.txt.
+-- Scheme ranges over equivalent regulator and threshold matching prescriptions.
+-- After a constant shift, H gives the late-time rate and newton the weak-field
+-- coupling of each ordinary massive body, both as functions of the cutoff.
+-- Derive the estimate of Λ_eff and its error independently of the interval.
+-- The quantum bounds, absence of retuning, conservation and cosmic history
+-- must be established from the same theory as required in todo.txt.
+def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
+    (H : Scheme → ℝ → ℝ → ℝ) (newton : Scheme → ℝ → Body → ℝ → ℝ)
+    (estimate error G lo hi : ℝ) : Prop :=
+  0 < G ∧ ∃ h : ℝ, 0 < h ∧ cosmologicalConstantPrediction (3 * h^2) estimate error lo hi ∧
+    ∀ scheme shift, Tendsto (H scheme shift) atTop (𝓝 h) ∧
+      ∀ body, Tendsto (newton scheme shift body) atTop (𝓝 G)
+
 /-! ## Quantum gravity -/
 
--- 06. p is the wave number magnitude. The constants must work at every regulator.
+-- 23. p is the wave number magnitude. The constants must work at every regulator.
 def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
   ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
     let q := G * h * p^2
@@ -381,7 +402,7 @@ def evaporation (finalDim : ℕ → ℕ → ℕ) (maxEntropy : ℕ → ℕ → �
   ∀ d, 2 ≤ d → (∀ᶠ n in atTop, finalDim d n = 1 ∧ maxEntropy d n = 0) ∧
     ∀ k, Tendsto (fun n => err d n k) atTop (𝓝 0)
 
--- 07. H is the full collapse sector. K includes soft modes in the original
+-- 24. H is the full collapse sector. K includes soft modes in the original
 -- asymptotic region. Derive Φ, the remnant probability and time translations
 -- from the same dynamics in the regulator-free late-time limit.
 -- Φ ψ χ x y = ⟨x|Φ(|ψ⟩⟨χ|)|y⟩. See CheckEvaporationEndpoint.lean for the
@@ -395,7 +416,7 @@ def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace
   ∃ V : H →ₗᵢ[ℂ] K, (∀ t ψ, V (U t ψ) = W t (V ψ)) ∧
     ∀ ψ χ x y, Φ ψ χ x y = inner ℂ x (V ψ) * inner ℂ (V χ) y
 
--- 03. μ is supplied by the boundary rule. volume is evaluated on the evolved cell.
+-- 21. μ is supplied by the boundary rule. volume is evaluated on the evolved cell.
 def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
@@ -405,7 +426,7 @@ def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ
 
 open scoped Matrix Fin.CommRing
 
--- 21. The Bravyi-Kitaev threshold has the same Bloch coordinate 1/√7
+-- 11. The Bravyi-Kitaev threshold has the same Bloch coordinate 1/√7
 -- on each axis. The output trace is the probability of postselection.
 namespace Magic
 open ManyBitPauli
@@ -432,7 +453,7 @@ def magicStateThreshold : Prop :=
     let A := Qubit.σx + Qubit.σy + Qubit.σz
     0 < σ.trace.re ∧ 3 * σ.trace.re < Real.sqrt 7 * (A * σ).trace.re
 
--- 22. Work over the binary field. For independent phase errors at 27/250
+-- 12. Work over the binary field. For independent phase errors at 27/250
 -- the integer weights have common denominator 250^(2L²).
 namespace Toric
 
@@ -474,7 +495,7 @@ def eigenProjector {ι : Type} [Fintype ι] [DecidableEq ι]
   let E := LinearMap.ker (Matrix.toEuclideanLin (A - a • (1 : Mat ι)))
   Matrix.toEuclideanLin.symm E.starProjection.toLinearMap
 
--- 23. Each electron in the active Landau level has orbital spin S = flux/2.
+-- 13. Each electron in the active Landau level has orbital spin S = flux/2.
 -- Construct the Hamiltonian on all words and test only alternating vectors.
 namespace MooreRead
 
@@ -516,7 +537,7 @@ def mooreReadGap : Prop :=
       ψ ≠ 0 → MooreRead.alternating ψ →
       MooreRead.hamiltonian n *ᵥ ψ = (E : ℂ) • ψ → Δ ≤ E
 
--- 24. Index the tori by L = 8(n+1), so 7L²/8 = 56(n+1)². Include all spin
+-- 14. Index the tori by L = 8(n+1), so 7L²/8 = 56(n+1)². Include all spin
 -- sectors of that particle number. The two spin labels are 0 and 1.
 namespace Hubbard
 
@@ -575,7 +596,7 @@ def hubbardDWaveOrder : Prop :=
 
 /-! ## Proton decay and supersymmetric models -/
 
--- 25. The input table comes from Wilson gauge theory with u,d,s overlap
+-- 15. The input table comes from Wilson gauge theory with u,d,s overlap
 -- quarks, θ = 0 and no electromagnetism. One light mass is shared by u,d.
 namespace ProtonDecay
 
@@ -645,7 +666,7 @@ def protonDecayFormFactor (data : ProtonDecay.Bare → ℕ → ℕ → ProtonDec
       0 < ‖W₀‖ / ‖A‖ ∧
       Tendsto (fun n => ‖(s n).transition 0 0‖ / ‖(s n).vacuum 0 0‖) atTop (𝓝 (‖W₀‖ / ‖A‖))
 
--- 26. Use a Jordan-Wigner representation of the 2L Majorana operators.
+-- 16. Use a Jordan-Wigner representation of the 2L Majorana operators.
 namespace Kitaev
 open ManyBitPauli
 
@@ -684,7 +705,7 @@ def observableLimit {α β : Type} [TopologicalSpace β]
     (l : Filter α) (value : α → β → Prop) (y : β) : Prop :=
   ∃ f : α → β, (∀ᶠ x in l, value x (f x)) ∧ Tendsto f l (𝓝 y)
 
--- 27. Ten traceless Hermitian matrices with the Euclidean chiral Pfaffian.
+-- 17. Ten traceless Hermitian matrices with the Euclidean chiral Pfaffian.
 namespace IKKT
 open ManyBitPauli
 
@@ -761,7 +782,7 @@ def ikktDirections : Prop :=
       (fun ε => observableLimit atTop (fun n : ℕ => IKKT.profile (n+2) ε))
       (fun i => (R i : ℂ))
 
--- 28. For each N and μ > 0, levels N μ must enumerate the full U(N)
+-- 18. For each N and μ > 0, levels N μ must enumerate the full U(N)
 -- gauge-singlet spectrum of the supersymmetric BMN Hamiltonian, repeated
 -- with multiplicity, in the normalization λ = 1 of arXiv:2210.04881,
 -- (3.1)-(3.4). Deriving this spectrum from the model is part of the target.

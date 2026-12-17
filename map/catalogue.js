@@ -5,15 +5,23 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const proofSections = {
     ...(proofs.some(t => t.section === 'Critical Path') ? { critical: 'Critical Path' } : {}),
-    assumptions: 'Assumptions', solved: 'Solved'
+    assumptions: 'Assumptions', 'solved-pure': 'Solved Pure', solved: 'Solved'
   };
+  const questionSections = { 'unsolved-pure': 'Unsolved Pure', unsolved: 'Unsolved' };
   const sections = Object.values(proofSections);
+  const taskSections = new Map();
   const ranks = new Map();
   for (const name of sections) {
     proofs.filter(t => t.section === name).forEach((t, i) => ranks.set(t, i + 1));
   }
   const totals = new Map(), related = new Map();
   for (const task of tasks) {
+    if (!taskSections.has(task.section)) {
+      const choices = task.id ? questionSections : proofSections;
+      const key = Object.keys(choices).find(k => choices[k] === task.section);
+      taskSections.set(task.section, { url: '#' + (task.id ? 'research/' : 'proofs/') + key, count: 0 });
+    }
+    taskSections.get(task.section).count++;
     // The node owns the question text. Nearby claims keep their research shortcuts.
     if (task.id) {
       const question = byId[task.id];
@@ -85,9 +93,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
       <nav class="frontier" aria-label="TODO sections">
-        ${Object.entries(proofSections).map(([key, name]) =>
-          `<a href="#proofs/${key}">${name} <b>${proofs.filter(t => t.section === name).length}</b></a>`).join('')}
-        <a href="#research">Unsolved <b>${questions.length}</b></a>
+        ${[...taskSections].map(([name, { url, count }]) =>
+          `<a href="${url}">${esc(name)} <b>${count}</b></a>`).join('')}
       </nav>
       <div class="branches research-grid">${window.MAP_RESEARCH.map(g =>
         `<section class="branch"><h3>${esc(g.name)}</h3>${g.questions.map(q => tile(q.id)).join('')}</section>`).join('')}</div>
@@ -150,26 +157,28 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   function catalogue(view, target) {
     const isIndex = view === 'theorems', isProof = view === 'proofs';
     const items = isIndex ? theorems : isProof ? proofs : questions;
-    const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] : sections;
+    const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] :
+      isProof ? sections : Object.values(questionSections);
     const single = view === 'research' && questions.find(t => t.id === target);
     const topic = view === 'research' && Object.hasOwn(window.MAP_TOPICS, target) ? window.MAP_TOPICS[target] : null;
     const parent = topic || Object.hasOwn(byId, target) ? target : '';
-    const part = isProof && /^(critical|assumptions|solved|other)(?:-(\d+))?$/.exec(target || '');
-    const sectionName = part ? proofSections[part[1]] || proofSections.solved : '';
+    const part = isProof && /^(critical|assumptions|solved|solved-pure|other)(?:-(\d+))?$/.exec(target || '');
+    const sectionName = part ? proofSections[part[1]] || proofSections.solved :
+      view === 'research' && Object.hasOwn(questionSections, target) ? questionSections[target] : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references.`
-      : isProof ? '<a href="#proofs/assumptions">Assumptions</a> lists inputs to existing proofs. <a href="#proofs/solved">Solved</a> lists established results awaiting formalization in Lean. <a href="?color=tasks#map">View task counts on the graph</a>.'
-      : '<a href="#unsolved">See all open problems on the map</a>. Each title opens the full question. Its Lean statement specifies the target and the model inputs.';
+      : isProof ? '<a href="#proofs/solved-pure">Solved Pure</a> and <a href="#proofs/solved">Solved</a> list established results awaiting formalization in Lean. Pure tasks require only mathematics. <a href="?color=tasks#map">View task counts on the graph</a>.'
+      : '<a href="#research/unsolved-pure">Unsolved Pure</a> groups questions that can be stated with mathematical definitions alone. They remain open and could be false. <a href="#unsolved">See all open problems on the map</a>.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
       <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by theorem, module' : 'by text, ID'} or @MapID">
-      ${isProof || isIndex ? `<select class="${isProof ? 'todo-section' : 'category'}" aria-label="${isProof ? 'TODO section' : 'Theorem connection'}">
-        <option value="">${isProof ? 'All sections' : 'All connections'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>` : ''}
+      <select class="${isIndex ? 'category' : 'todo-section'}" aria-label="${isIndex ? 'Theorem connection' : 'TODO section'}">
+        <option value="">${isIndex ? 'All connections' : 'All sections'}</option>${labels.map(l => `<option>${esc(l)}</option>`).join('')}</select>
       <span role="status"></span></div><div class="entries"></div></div>`;
     const input = page.querySelector('input'), select = page.querySelector('select'), results = page.querySelector('.entries');
     if (select) select.value = sectionName;
@@ -219,8 +228,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.assumptions)
             html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
-          if (name === proofSections.solved)
-            html += '<p class="explain">Prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
+          if (name === proofSections.solved || name === proofSections['solved-pure'])
+            html += '<p class="explain">Within this section, prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
             `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
         }
@@ -231,7 +240,12 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
             attached.map(t => taskCard(t)).join('');
         }
       } else {
-        html += `<div class="work-items">${rows.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;
+        for (const name of labels) {
+          const entries = rows.filter(t => t.section === name);
+          if (!entries.length) continue;
+          html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>` +
+            `<div class="work-items">${entries.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;
+        }
       }
       results.innerHTML = html;
     }

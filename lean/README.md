@@ -19,7 +19,7 @@ premises. The [derivation table](ASSUMPTION_DERIVATIONS.md) describes
 the scope of each result.
 
 [UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in todo.txt order.
-It also retains the statements of questions moved to Solved.
+It also retains the statements of questions moved to either solved section.
 They are propositions to investigate. Where a model is an input, constructing it
 from the conditions in todo.txt is part of the problem. The file is separate from
 the proved library. Check it from this directory with `lake build FromAxioms`
@@ -45,7 +45,9 @@ covariant model of a spherical radiation pulse. Gravity couples to the
 trace-free stress. A constant vacuum shift leaves the metric unchanged,
 and the pulse has a nonzero exterior tidal field. The cosmological constant
 is selected in the supplied interval. The [focused check](CheckVacuumEnergy.lean)
-applies the model to the original target. See the
+verifies this classical benchmark. Both [predicting the sign and size of
+the constant](../todo.txt#L538) and [establishing its stability under
+quantum corrections](../todo.txt#L550) remain open. See the
 [verification commands](VacuumEnergy.md#scope-and-verification).
 
 The [dependency audit](BLUE_NODES.md) traces 18 applications to numbered premises.
@@ -442,21 +444,30 @@ a mapped assumption missing from the result's ancestry. Inspect the Lean
 type and any bundled model fields when deciding whether a newly introduced
 physical input needs a separate box.
 
-[todo.txt](../todo.txt) lists four sections.
+[todo.txt](../todo.txt) separates established results awaiting formalization
+from open questions. Each group has a section for pure mathematics.
 
-* **Critical Path** groups priorities for the Yang–Mills mass gap, black hole
-  evaporation and [open sharp quantum problems](https://openquantumproblems.com/sharp).
-  Put prerequisites before their dependents within this section. The status
-  generator preserves this order.
-* **Assumptions** lists the extra inputs of existing proofs, ordered by how
-  many mapped results require each input.
-* **Solved** lists established results awaiting formalization. Every
-  prerequisite precedes its dependents, including through intermediate
-  results outside this section. Among eligible topics, rank by the number
-  of distinct open questions linked to the topic or a downstream result.
-  Break ties by direct links, then by the number of downstream Solved
-  topics. Preserve the existing order for equal scores.
-* **Unsolved** lists research questions. Each question has its own map box.
+* **Solved Pure** and **Solved** list established results. Within each section,
+  put prerequisites first, even when the dependency runs through another
+  section. Rank ready topics by how many distinct open questions link to
+  the topic or a downstream result. Break ties by direct links, then by
+  downstream topics in the section. Keep the existing order for equal scores.
+* **Unsolved Pure** and **Unsolved** list open questions. Each has one red
+  map box. The numbered comments in the target file follow these two sections
+  in order.
+
+Use **Pure** when the full task calls for only the three standard Lean
+axioms as sources. Ordinary mathematical hypotheses and definitions are
+allowed. For example, the Moore–Read Hamiltonian defines a sequence of
+matrices. The Yang–Mills task asks us to construct a theory and prove its
+properties. Both tasks can be posed without assuming a physical law.
+When a target takes data such as a spectrum or correlation functions as
+arguments, the proof must derive those data from the specified definitions.
+A supplied physical law, model assumption or experimental measurement
+keeps the entry in the general section. Keep mixed entries together.
+
+This classification describes the task. An open claim might be false. A
+related map result may prove a narrower statement from different sources.
 
 Keep these section headings, with no subject headings. Put the
 MapID on its own line and indent the description by two spaces. Proof tasks

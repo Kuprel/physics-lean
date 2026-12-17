@@ -67,6 +67,33 @@ test('history counts each TODO task even when its ID lands before its map node',
   assert.deepEqual(todoCounts(todo, [{ id: 'new-input' }]), expected);
 });
 
+test('Pure sections keep distinct headings, totals, proof order and research links', () => {
+  const nodes = ['base', 'result', 'other', 'extra'].map(id => ({ id, k: 'pr' }));
+  nodes.push({ id: 'q', k: 'op', t: 'Q', target: 'visibility', related: ['other'] },
+    { id: 'r', k: 'op', t: 'R', target: 'manyCopyNonlocality', related: ['result'] });
+  const model = { byId: Object.fromEntries(nodes.map(n => [n.id, n])), info: {} };
+  for (const {id} of nodes) model.info[id] = {
+    ancestors: new Set(id === 'result' ? ['base'] : []),
+    descendants: new Set(id === 'base' ? ['result'] : [])
+  };
+  const text = ['SOLVED PURE', '===========', 'result', '  Result.', 'base', '  Base.', '',
+    'UNSOLVED PURE', '=============', 'r', '  Another question.', '',
+    'SOLVED', '======', 'extra', '  Extra.', 'other', '  Other.', '',
+    'UNSOLVED', '========', 'q', '  Question.'].join('\n');
+  const parse = t => readTasks(t, nodes);
+  const ordered = orderSolved(text, parse(text), model);
+  assert.deepEqual(parse(ordered).map(t => [t.parent, t.section]), [
+    ['base', 'Solved Pure'], ['result', 'Solved Pure'], ['r', 'Unsolved Pure'],
+    ['other', 'Solved'], ['extra', 'Solved'], ['q', 'Unsolved']
+  ]);
+  assert.equal(orderSolved(ordered, parse(ordered), model), ordered);
+  assert.deepEqual(todoCounts(ordered, nodes), {
+    open: 6, done: 0, proofs: 4, unsolved: 2, critical: 0, assumptions: 0, solvedPure: 2, unsolvedPure: 1
+  });
+  assert.throws(() => parse(text.replace('result\n', 'other\n')), /repeated TODO/);
+  assert.throws(() => parse(text.replace('\nr\n', '\nq\n')), /Duplicate research/);
+});
+
 test('theorem search keeps nearest ties across statements, definitions and proofs', () => {
   const d = (uses = [], stmt = [], kind = 'theorem') => ({ uses, stmt, kind, line: 1 });
   const rows = theoremIndex([{ id: 'a', lean: ['A'] }, { id: 'b', lean: ['B'] }], {
@@ -95,7 +122,9 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
-  assert.equal(proofs.filter(t => t.section === 'Solved').length, status.history.at(-1).todoOtherSolved);
+  const latest = status.history.at(-1);
+  assert.equal(proofs.filter(t => t.section === 'Solved').length, latest.todoOtherSolved - latest.todoSolvedPure);
+  assert.equal(proofs.filter(t => t.section === 'Solved Pure').length, latest.todoSolvedPure);
   const assumptions = proofs.filter(t => t.section === 'Assumptions');
   assert.equal(assumptions.length, status.history.at(-1).todoAssumptions);
   assert.deepEqual([...new Set(assumptions.map(t => t.parent))], [...status.assumptionIds]);
@@ -103,7 +132,8 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   for (const t of proofs)
     assert.ok(!t.goals && !t.other && !t.parts, t.parent);
   assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
-  assert.ok(research.every(t => t.section === 'Unsolved'));
+  assert.equal(research.filter(t => t.section === 'Unsolved').length, latest.todoUnsolved - latest.todoUnsolvedPure);
+  assert.equal(research.filter(t => t.section === 'Unsolved Pure').length, latest.todoUnsolvedPure);
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
@@ -112,7 +142,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
     const spec = proofTargets[t.proofId];
-    assert.ok(['Critical Path', 'Solved'].includes(t.section));
+    assert.ok(['Critical Path', 'Solved', 'Solved Pure'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
     assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
@@ -123,8 +153,11 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
-  for (const { target, targetLine } of linked)
+  for (const [i, { target, targetLine }] of linked.entries()) {
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
+    const heading = lines.slice(0, targetLine - 1).findLast(l => /^-- \d+\. /.test(l));
+    assert.equal(Number(heading.match(/^-- (\d+)/)[1]), i + 1, target);
+  }
   assert.equal(rows.length, lean.theorems);
   assert.equal(new Set(rows.map(row => row[0])).size, lean.theorems);
   const ids = new Set(nodes.map(n => n.id));
@@ -143,7 +176,7 @@ test('Solved and Critical Path respect transitive prerequisites and preserve tas
   const model = require('../model').build({ nodes, links, layout: require('../layout') });
   const text = fs.readFileSync(path.join(__dirname, '../../todo.txt'), 'utf8');
   assert.equal(orderSolved(text, tasks, model), text);
-  for (const name of ['Critical Path', 'Solved']) {
+  for (const name of ['Critical Path', 'Solved', 'Solved Pure']) {
     const rows = tasks.filter(t => t.section === name);
     for (const [i, t] of rows.entries()) for (const later of rows.slice(i + 1)) {
       assert.ok(!model.info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);

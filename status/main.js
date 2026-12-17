@@ -10,11 +10,18 @@
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
     const latest = status.history?.at(-1);
     if (latest?.todoCritical != null) {
+      const pure = latest.todoSolvedPure || 0, openPure = latest.todoUnsolvedPure || 0;
+      const sections = [
+        ['proofs/critical', 'Critical Path', latest.todoCritical],
+        ['proofs/assumptions', 'Assumptions', latest.todoAssumptions],
+        ['proofs/solved-pure', 'Solved Pure', pure],
+        ['research/unsolved-pure', 'Unsolved Pure', openPure],
+        ['proofs/solved', 'Solved', latest.todoOtherSolved - pure],
+        ['research/unsolved', 'Unsolved', latest.todoUnsolved - openPure]
+      ];
       document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
-        ...(latest.todoCritical ? [K.el('a', { href: '../#proofs/critical', text: 'Critical Path (' + latest.todoCritical + ')' }), ' · '] : []),
-        K.el('a', { href: '../#proofs/assumptions', text: 'Assumptions (' + latest.todoAssumptions + ')' }), ' · ',
-        K.el('a', { href: '../#proofs/solved', text: 'Solved (' + latest.todoOtherSolved + ')' }), ' · ',
-        K.el('a', { href: '../#research', text: 'Unsolved (' + latest.todoUnsolved + ')' }), ' · ',
+        ...sections.flatMap(([path, title, count]) => count
+          ? [K.el('a', { href: '../#' + path, text: title + ' (' + count + ')' }), ' · '] : []),
         K.el('a', { href: '../#theorems', text: 'Lean theorem index' }));
     }
     const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},

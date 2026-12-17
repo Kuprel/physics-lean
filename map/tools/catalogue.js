@@ -37,22 +37,24 @@ function proofText(body) {
 }
 
 // Each unsolved entry names its own map node. Proof tasks can share a result.
-const sections = ['Critical Path', 'Assumptions', 'Solved', 'Unsolved'];
-const headings = sections.map(s => s.toUpperCase());
+const sections = ['Critical Path', 'Assumptions', 'Solved Pure', 'Unsolved Pure', 'Solved', 'Unsolved'];
 // Question links share the same hash as the map, its views and older bookmarks.
-const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'proofs', 'theorems']);
+const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'unsolved-pure', 'proofs', 'theorems']);
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
+  // Earlier versions had one section for each kind of task.
+  const present = sections.filter(s => !s.endsWith(' Pure') || lines.includes(s.toUpperCase()));
+  const headings = present.map(s => s.toUpperCase());
   const first = lines.find(Boolean);
-  let section, next = first === 'SOLVED' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
+  let section, next = first === 'SOLVED' || first === 'SOLVED PURE' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line) continue;
     const heading = line === 'OTHER SOLVED' ? 'SOLVED' : line;
     if (headings.includes(heading)) {
       if (heading !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
-      section = sections[next++];
+      section = present[next++];
       if (lines[i + 1] === '='.repeat(line.length)) i++;
       continue;
     }
@@ -63,13 +65,14 @@ function readTasks(text, nodes) {
     if ((known.get(parent).k === 'as') !== (section === 'Assumptions'))
       throw Error('Assumption in the wrong section or unexpected input at TODO line ' + (i + 1));
     const task = { parent, section, line: i + 1 };
-    if (section !== 'Unsolved') {
+    const question = section === 'Unsolved' || section === 'Unsolved Pure';
+    if (!question) {
       if (proofIds.has(line)) throw Error('Group repeated TODO ID ' + line + ' under its first heading');
       proofIds.add(line);
     }
     if (proof) {
       const { target } = proof;
-      if (section === 'Unsolved' || used.has(target) || !targets.has(target))
+      if (question || used.has(target) || !targets.has(target))
         throw Error('Invalid or repeated proof target at TODO line ' + task.line);
       Object.assign(task, { proofId: line, target, targetLine: targets.get(target) });
       used.add(target);
@@ -92,10 +95,10 @@ function readTasks(text, nodes) {
         throw Error('Invalid research destination at TODO line ' + i);
       task.goals = goals;
     }
-    if (section === 'Unsolved') task.text = body.join(' ');
+    if (question) task.text = body.join(' ');
     else Object.assign(task, proofText(body));
     if (!task.text) throw Error('Empty task at TODO line ' + task.line);
-    if (section === 'Unsolved') {
+    if (question) {
       const { k, id, t: title, target } = known.get(line);
       if (k !== 'op' || !title || reserved.has(id)) throw Error('Expected an open problem at TODO line ' + task.line);
       if (ids.has(id)) throw Error('Duplicate research ID ' + id);
@@ -158,8 +161,8 @@ function todoCounts(text, nodes) {
   const ids = new Set((nodes || []).map(n => n.id));
   // A TODO revision can introduce IDs before the corresponding map commit.
   // Count its indented entries independently. readTasks checks all live IDs.
-  const solved = lines.findIndex(l => l === 'SOLVED' || l === 'OTHER SOLVED');
-  const startsSolved = lines.find(Boolean) === 'SOLVED';
+  const solved = lines.findIndex(l => l === 'SOLVED' || l === 'SOLVED PURE' || l === 'OTHER SOLVED');
+  const startsSolved = ['SOLVED', 'SOLVED PURE'].includes(lines.find(Boolean));
   const structured = startsSolved || (solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH')));
   const isTask = (line, i) => structured
     ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(line) && /^  \S/.test(lines[i + 1])
@@ -174,8 +177,20 @@ function todoCounts(text, nodes) {
   const end = lines.findIndex((l, i) => i > start && /^(?:## |\d+ +[A-Z])/.test(l));
   const open = lines.filter(isTask).length;
   const done = lines.filter(l => l.startsWith('DONE  ') || l.startsWith('- [x]')).length;
-  const unsolved = start < 0 ? null : lines.filter((l, i) =>
-    i > start && (end < 0 || i < end) && isTask(l, i)).length;
+  // Count each section separately. Solved entries can follow open questions.
+  const splitCounts = {};
+  if (lines.includes('SOLVED PURE') || lines.includes('UNSOLVED PURE')) {
+    let section;
+    for (const [i, line] of lines.entries()) {
+      if (/^(UN)?SOLVED( PURE)?$/.test(line)) {
+        section = line;
+        splitCounts[section] = 0;
+      } else if (section && isTask(line, i)) splitCounts[section]++;
+    }
+  }
+  const unsolved = start < 0 ? null : 'UNSOLVED PURE' in splitCounts
+    ? splitCounts['UNSOLVED PURE'] + splitCounts.UNSOLVED
+    : lines.filter((l, i) => i > start && (end < 0 || i < end) && isTask(l, i)).length;
   const proofs = unsolved == null ? null : open - unsolved;
   // Older versions combined assumptions and proof tasks in Critical Path.
   const split = structured ? lines.indexOf('ASSUMPTIONS') : -1;
@@ -184,6 +199,8 @@ function todoCounts(text, nodes) {
   const counts = { open, done, proofs, unsolved, critical };
   if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < solved && isTask(line, i)).length;
   if (startsSolved) counts.assumptions = 0;
+  if ('SOLVED PURE' in splitCounts) counts.solvedPure = splitCounts['SOLVED PURE'];
+  if ('UNSOLVED PURE' in splitCounts) counts.unsolvedPure = splitCounts['UNSOLVED PURE'];
   return counts;
 }
 
@@ -194,7 +211,7 @@ function orderAssumptions(text, tasks, model) {
   if (inputs.length < 2) return text;
   const count = new Map(model.debts.filter(d => d.type === 'as').map(d => [d.id, d.blocks.length]));
   const lines = text.split('\n');
-  const start = inputs[0].line - 1, end = lines.findIndex(l => l.trimEnd() === 'SOLVED');
+  const start = inputs[0].line - 1, end = lines.findIndex(l => /^SOLVED( PURE)?$/.test(l.trimEnd()));
   const blocks = inputs.map(({ parent, line }, i) => ({
     size: count.get(parent) || 0,
     text: lines.slice(line - 1, inputs[i + 1] ? inputs[i + 1].line - 1 : end)
@@ -206,11 +223,20 @@ function orderAssumptions(text, tasks, model) {
 // Research links measure relevance. Only the proof graph imposes precedence,
 // including prerequisites connected through results outside this section.
 function orderSolved(text, tasks, model) {
-  const solved = tasks.filter(t => t.section === 'Solved');
+  // Reordering within a section preserves the line offsets of later sections.
+  for (const section of ['Solved Pure', 'Solved'])
+    text = orderSection(text, tasks, model, section);
+  return text;
+}
+
+function orderSection(text, tasks, model, section) {
+  const solved = tasks.filter(t => t.section === section);
   if (solved.length < 2) return text;
-  const questions = tasks.filter(t => t.section === 'Unsolved');
+  const questions = tasks.filter(t => t.id);
   const parents = new Set(solved.map(t => t.parent));
-  const lines = text.split('\n'), end = lines.indexOf('UNSOLVED');
+  const lines = text.split('\n');
+  const end = lines.findIndex((line, i) => i >= solved.at(-1).line && /^(UN)?SOLVED( PURE)?\r?$/.test(line));
+  if (end < 0) throw Error('Missing heading after ' + section);
   const blocks = solved.map((t, i) => {
     const { ancestors, descendants } = model.info[t.parent];
     const relevant = questions.filter(q => model.byId[q.id].related?.some(
@@ -229,7 +255,7 @@ function orderSolved(text, tasks, model) {
   while (blocks.length) {
     const i = blocks.findIndex(({task, ancestors}) => !blocks.some(({task: prev}) =>
       ancestors.has(prev.parent) || (task.proofId && !prev.proofId && prev.parent === task.parent)));
-    if (i < 0) throw Error('Cyclic dependency in Solved');
+    if (i < 0) throw Error('Cyclic dependency in ' + section);
     ordered.push(...blocks.splice(i, 1)[0].lines);
   }
   return ordered.concat(lines.slice(end)).join('\n');

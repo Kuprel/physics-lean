@@ -199,6 +199,7 @@ window.MAP_SOURCES = {
   bousso2000: {"a": "Raphael Bousso", "t": "Positive vacuum energy and the N-bound", "v": "Journal of High Energy Physics 2000 (11), 038", "y": 2000, "u": "https://doi.org/10.1088/1126-6708/2000/11/038"},
   zeldovich1968: {"a": "Yakov Zel'dovich", "t": "The cosmological constant and the theory of elementary particles", "v": "Soviet Physics Uspekhi 11, 381", "y": 1968, "u": "https://doi.org/10.1070/PU1968v011n03ABEH003927"},
   weinberg1989: {"a": "Steven Weinberg", "t": "The cosmological constant problem", "v": "Reviews of Modern Physics 61, 1", "y": 1989, "u": "https://doi.org/10.1103/RevModPhys.61.1"},
+  padilla2015: {"a": "Antonio Padilla", "t": "Lectures on the Cosmological Constant Problem", "v": "arXiv:1502.05296", "y": 2015, "u": "https://arxiv.org/abs/1502.05296"},
   wagh1999: {"a": "S. M. Wagh and S. D. Maharaj", "t": "Naked Singularity of the Vaidya-deSitter Spacetime and Cosmic Censorship Hypothesis", "v": "General Relativity and Gravitation 31, 975-982", "y": 1999, "u": "https://arxiv.org/abs/gr-qc/9903083"},
   vaz2002: {"a": "Cenalo Vaz, Louis Witten and T. P. Singh", "t": "Toward a Quantization of Null Dust Collapse", "v": "Physical Review D 65, 104016", "y": 2002, "u": "https://arxiv.org/abs/gr-qc/0112024"},
   riess1998: {"a": "Adam Riess and others", "t": "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant", "v": "The Astronomical Journal 116, 1009", "y": 1998, "u": "https://doi.org/10.1086/300499"},

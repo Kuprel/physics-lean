@@ -110,6 +110,8 @@ function point(date, sha, read, list) {
     ...(todo.critical == null ? {} : { todoCritical: todo.critical,
       todoOtherSolved: todo.proofs - todo.critical - (todo.assumptions ?? 0) }),
     ...(todo.assumptions == null ? {} : { todoAssumptions: todo.assumptions }),
+    ...(todo.solvedPure == null ? {} : { todoSolvedPure: todo.solvedPure }),
+    ...(todo.unsolvedPure == null ? {} : { todoUnsolvedPure: todo.unsolvedPure }),
     _nodes: nodes
   };
 }
@@ -130,9 +132,19 @@ history.push(point(localIso(new Date()), 'working tree', readNow, nowList));
 
 /* 2. when each box was first checked by machine */
 const firstChecked = {};
+const currentNodes = history.at(-1)._nodes;
+const openIds = new Set(currentNodes.filter(n => n.k === 'op').map(n => n.id));
 for (const p of history) for (const n of p._nodes || []) {
+  if (n.k !== 'pr') continue;
   // A change of URL keeps the date the result was first checked.
-  if (n.k === 'pr') firstChecked[canonical(historicalNames.get(n.id) || n.id)] ??= p.date;
+  let id = canonical(historicalNames.get(n.id) || n.id);
+  // A reopened question may now have a separate box for the narrower proof.
+  if (openIds.has(id)) {
+    if (!n.mainProof) continue;
+    id = currentNodes.find(box => box.k === 'pr' && box.mainProof === n.mainProof)?.id;
+    if (!id) continue;
+  }
+  firstChecked[id] ??= p.date;
 }
 history.forEach(p => { delete p._nodes; });
 
@@ -151,7 +163,9 @@ const latest = history.at(-1);
 if (latest.todoProofs !== tasks.length - questions || latest.todoUnsolved !== questions ||
     latest.todoCritical !== tasks.filter(t => t.section === 'Critical Path').length ||
     latest.todoAssumptions !== assumptionTasks.length ||
-    latest.todoOtherSolved !== tasks.filter(t => t.section === 'Solved').length)
+    latest.todoOtherSolved !== tasks.filter(t => t.section === 'Solved' || t.section === 'Solved Pure').length ||
+    (latest.todoSolvedPure ?? 0) !== tasks.filter(t => t.section === 'Solved Pure').length ||
+    (latest.todoUnsolvedPure ?? 0) !== tasks.filter(t => t.section === 'Unsolved Pure').length)
   throw Error('TODO totals differ from the current map catalogue');
 // Library coverage also includes definitions and statements. The proof
 // classification below follows a theorem's proof and its actual premises.

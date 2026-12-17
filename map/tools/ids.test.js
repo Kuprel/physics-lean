@@ -652,17 +652,32 @@ test('completed joint readout bookmarks lead to the cut theorem and its countere
   assert.ok(!tasks.some(t => t.proofId === id));
 });
 
-test('vacuum energy bookmarks lead to the checked model and its covariance proof', () => {
-  const id = 'vacuum-energy-gravity';
+test('predicting the cosmological constant has its own open question and Lean target', () => {
+  const id = 'cosmological-constant-prediction';
+  assert.equal(byId[id].k, 'op');
+  const task = tasks.find(t => t.id === id);
+  assert.equal(task.section, 'Unsolved');
+  assert.equal(task.target, 'cosmologicalConstantPrediction');
+  assert.equal(status.firstChecked[id], undefined);
+});
+
+test('vacuum energy bookmarks lead to the open problem, with a separate checked null dust model', () => {
+  const id = 'vacuum-energy-gravity', model = 'null-dust-vacuum-shift';
   for (const name of [id, 'vacuum-energy', 'cosmological-constant'])
     for (const prefix of ['', 'rq-']) assert.equal(resolve(prefix + name, byId, topics), id);
-  assert.equal(byId[id].k, 'pr');
-  assert.equal(byId[id].mainProof, 'VacuumEnergy:model');
-  assert.equal(tasks.find(t => t.parent === id).section, 'Solved');
-  assert.equal(links['einstein-tensor-conservation>' + id].path[0], 'VacuumSource:covariance');
+  assert.equal(byId[id].k, 'op');
+  const task = tasks.find(t => t.parent === id);
+  assert.equal(task.section, 'Unsolved');
+  assert.equal(task.target, 'cosmologicalConstant');
+  assert.ok(byId[id].related.includes(model));
+  assert.equal(status.firstChecked[id], undefined);
+  assert.ok(status.firstChecked[model]);
+  assert.equal(byId[model].k, 'pr');
+  assert.equal(byId[model].mainProof, 'VacuumEnergy:model');
+  assert.equal(links['einstein-tensor-conservation>' + model].path[0], 'VacuumSource:covariance');
   for (const key of ['VacuumSource:shift_iff', 'VacuumPulse:total_mass',
     'VacuumExpansion:expansion_limit', 'VacuumEnergy:exterior'])
-    assert.ok(byId[id].lean.includes(key));
+    assert.ok(byId[model].lean.includes(key));
 });
 
 test('the latest Status snapshot counts the same proofs, dependencies and inputs as the map', () => {

@@ -1,6 +1,16 @@
-# Why a vacuum shift can leave expansion unchanged
+# Vacuum shifts in a classical null dust model
 
-[The target](UnsolvedTargets.lean#L355) asks for one generally covariant model.
+Two questions remain open. [Predicting the cosmological constant](../todo.txt#L538)
+requires deriving its sign and magnitude independently of the acceleration
+data used for the [observational comparison](UnsolvedTargets.lean#L362).
+The [full problem](../todo.txt#L550) also requires that the prediction
+survive quantum corrections without retuning. Its [observable tests](UnsolvedTargets.lean#L373)
+include the gravitational response of ordinary massive bodies. See
+[Padilla's lectures](https://arxiv.org/abs/1502.05296) for the role of
+radiative stability.
+
+The [earlier benchmark](UnsolvedTargets.lean#L355) asks for one generally
+covariant model.
 [The proof](CheckVacuumEnergy.lean) works for every nonempty closed interval
 $[a,b]$ with $a>0$, every $G>0$ and every mass $M>0$. It uses a
 classical four-dimensional metric and a smooth spherical pulse of radiation.
@@ -142,6 +152,6 @@ lake build FromAxioms.VacuumEnergy FromAxioms.AreaCapacity FromAxioms.NoisyBell 
 )
 ```
 
-The final two declarations check the original target with an arbitrary
+The final two declarations check the classical benchmark with an arbitrary
 cutoff function and with the explicit divergent example. All printed
 dependencies should be among `propext`, `Classical.choice` and `Quot.sound`.

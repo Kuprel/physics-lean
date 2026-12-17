@@ -2,12 +2,12 @@ import FromAxioms.VacuumEnergy
 import UnsolvedTargets
 
 /-!
-# The vacuum-energy-gravity target
+# Classical null dust benchmark
 
-The input interval is fixed first. Use its lower endpoint for Λ. The
-time and cutoff limits below are the two instruments of the exact solution
-in VacuumEnergy.model. The separate covariance check covers both matter
-equations and the metric equation. See VacuumEnergy.md for the scope.
+These theorems check the original vacuumEnergy benchmark. They choose
+Λ at the lower endpoint of the input interval and measure the response
+of a radiation shell. The cosmologicalConstant research target remains
+open. See VacuumEnergy.md for the scope.
 -/
 open FromAxioms VacuumEnergy Set
 

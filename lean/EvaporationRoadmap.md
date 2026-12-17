@@ -2,7 +2,7 @@
 
 **Paused on 17 December 2026. The physics problem remains open.**
 
-The [question in todo.txt](../todo.txt#L347) asks whether a single microscopic
+The [question in todo.txt](../todo.txt#L490) asks whether a single microscopic
 theory recovers the full quantum state in the original asymptotic region.
 [EvaporationProblem.md](EvaporationProblem.md) spells out the proposed
 specialization to a massless scalar and gravitational radiation. Parts of

@@ -289,7 +289,7 @@
     function node(key) {
       if (key.startsWith('rq-')) {
         const id = canonical(key.slice(3));
-        if (byId[id]?.k === 'op' || id === 'jointly-accessible-records' || id === 'vacuum-energy-gravity') return id;
+        if (byId[id]?.k === 'op' || id === 'jointly-accessible-records') return id;
       }
       return canonical(key);
     }
