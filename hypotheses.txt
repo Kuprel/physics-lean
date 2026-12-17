@@ -109,6 +109,15 @@ and the equilibrium Gibbs populations imply both inputs of
 MatterCalibration.thermometer. The continuum result takes a limit of
 normalized packets. Unequal contacts can change the ratio.
 
+AdSReadings.equation_iff computes the unique cosmological constant
+for the smooth AdS metric of radius L, with L nonzero. In dimension
+d + 1 the sign is negative exactly when d ≥ 2. In the three-dimensional
+Bondi family, AdSReadings.unique_metric constructs a subleading vacuum
+solution from any two smooth profiles. AdSReadings.boundary measures
+their propagation in the signal coordinates of A19, A20 and A21.
+This fixes neither the spacetime dimension nor a choice of geometry
+for an arbitrary physical system.
+
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.

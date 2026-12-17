@@ -877,6 +877,7 @@ ORDER = [
     ('AdSGravity', 'Edge · AdSGravity', 'FromAxioms/AdSGravity.lean'),
     ('VacuumRigidity', 'Edge · VacuumRigidity', 'FromAxioms/VacuumRigidity.lean'),
     ('AdSBoundary', 'Edge · AdSBoundary', 'FromAxioms/AdSBoundary.lean'),
+    ('AdSReadings', 'The edge · AdSReadings', 'FromAxioms/AdSReadings.lean'),
     ('AdSStress', 'Edge · AdSStress', 'FromAxioms/AdSStress.lean'),
     ('GaussianSplit', 'Edge · GaussianSplit', 'FromAxioms/GaussianSplit.lean'),
     ('CutoffForm', 'Edge · CutoffForm', 'FromAxioms/CutoffForm.lean'),

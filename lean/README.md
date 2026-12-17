@@ -119,6 +119,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   both rate orderings for one scalar mode. Narrow continuum packets
   converge to their ratio. A Gibbs detector with a common nonzero
   contact balances at the same temperature at every positive gap.
+* [AdS vacuum](FromAxioms/AdSReadings.lean) computes the unique Λ for the
+  smooth metric and its dimension-dependent sign. Two boundary profiles
+  determine a unique subleading Bondi solution in three dimensions. Their
+  values propagate along the two ends of the attainable signal interval.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

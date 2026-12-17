@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-ads-einstein-equation': 'ads-einstein-equation',
     'given-horizon-thermometry': 'horizon-thermometry',
     'given-free-light-mode': 'free-light-mode',
     'given-wave-spectrum': 'wave-spectrum',
@@ -45,7 +46,7 @@
     'given-rt': 'given-ryu-takayanagi',
     'given-cardy': 'given-modular-spectrum',
     'given-cardy-state-count': 'given-modular-spectrum',
-    'given-ads-gravity': 'given-ads-einstein-equation',
+    'given-ads-gravity': 'ads-einstein-equation',
     'given-heat': 'given-capture-heat-bound',
     'given-btz': 'given-btz-thermal-reference',
     // Source numbers

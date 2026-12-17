@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (44)
+## Assumptions (45)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-ads-einstein-equation` | [`ads-einstein-equation`](https://kuprel.github.io/physics-lean/#ads-einstein-equation) |
 | `given-horizon-thermometry` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
 | `given-free-light-mode` | [`free-light-mode`](https://kuprel.github.io/physics-lean/#free-light-mode) |
 | `given-wave-spectrum` | [`wave-spectrum`](https://kuprel.github.io/physics-lean/#wave-spectrum) |
@@ -51,7 +52,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-rt` | [`given-ryu-takayanagi`](https://kuprel.github.io/physics-lean/#given-ryu-takayanagi) |
 | `given-cardy-state-count` | [`given-modular-spectrum`](https://kuprel.github.io/physics-lean/#given-modular-spectrum) |
 | `given-cardy` | [`given-modular-spectrum`](https://kuprel.github.io/physics-lean/#given-modular-spectrum) |
-| `given-ads-gravity` | [`given-ads-einstein-equation`](https://kuprel.github.io/physics-lean/#given-ads-einstein-equation) |
+| `given-ads-gravity` | [`ads-einstein-equation`](https://kuprel.github.io/physics-lean/#ads-einstein-equation) |
 | `given-heat` | [`given-capture-heat-bound`](https://kuprel.github.io/physics-lean/#given-capture-heat-bound) |
 | `given-btz` | [`given-btz-thermal-reference`](https://kuprel.github.io/physics-lean/#given-btz-thermal-reference) |
 

@@ -193,7 +193,7 @@ The scope column identifies where each statement holds and what still has to be 
 
 | Order | Assumption | Lean results | Scope and outstanding inputs |
 | --- | --- | --- | --- |
-| 30 | `given-ads-einstein-equation` | [`chiral_vacuum`](FromAxioms/HorizonCalibration.lean#L24) | Two opposite chiral profiles solve the vacuum equation with negative cosmological constant in the three-dimensional Bondi chart. Other dimensions need their own geometry. |
+| 30 | `ads-einstein-equation` | [`equation_iff`, `negative_iff`, `ads_einstein_equation`, `bondi_vacuum`, `unique_metric`, `boundary`](FromAxioms/AdSReadings.lean) | The smooth AdS metric fixes Λ uniquely. It is negative exactly in spacetime dimension at least three. In the three-dimensional Bondi family the two profiles determine a unique subleading vacuum solution. A19 to A21 fix the signal units for its propagation. |
 | 31 | `null-generator` | [`null_generator`](FromAxioms/LocalGenerators.lean) | A19.nullChart supplies initial data. Local metric evolution gives an arc of positive length and its transported screen. An arbitrary prescribed length would need continuation. |
 | 32 | `given-stationary-horizon-correlator` | [`period`](FromAxioms/HorizonCalibration.lean#L73) | The Rindler scaling identity determines the least positive Killing-time period. Existence and regularity of the full Hartle–Hawking state remain open here. |
 | 33 | `given-modular-spectrum` | [`infinite`](FromAxioms/HorizonCalibration.lean#L96) | The positive-central-charge modular spectrum requires infinitely many states. The weight shift and cycle exchange remain hypotheses. |

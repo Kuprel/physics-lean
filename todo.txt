@@ -15,10 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-ads-einstein-equation
-  The AdS metric in the chosen dimension satisfies the vacuum equation G + Λg = 0
-  for Λ < 0.
-
 given-observer-energy-positivity
   With a common vacuum normalization, energy is nonnegative on every compact
   spectral window in every future timelike direction.
@@ -260,6 +256,13 @@ curved-spacetime-maxwell
   constraints and determine a unique gauge-invariant field strength with finite
   propagation speed.
 
+anti-de-sitter-metric
+  - The universal cover of the AdS hyperboloid unwraps global time. The
+    embedding-to-Poincaré coordinate transformation identifies the patch and its
+    visible conformal boundary.
+  - In the AdS Poincaré metric, the Maxwell field equations imply covariant
+    current conservation and the electromagnetic stress balance law.
+
 static-source-interaction
   For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
   conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
@@ -324,13 +327,6 @@ geodesic-motion
   For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
   conservation and no absorption the luminosity and angular diameter distances
   obey D_L = (1+z)² D_A.
-
-anti-de-sitter-metric
-  - The universal cover of the AdS hyperboloid unwraps global time. The
-    embedding-to-Poincaré coordinate transformation identifies the patch and its
-    visible conformal boundary.
-  - In the AdS Poincaré metric, the Maxwell field equations imply covariant
-    current conservation and the electromagnetic stress balance law.
 
 bekenstein-bound
   For a localized wedge excitation with finite relative entropy, the

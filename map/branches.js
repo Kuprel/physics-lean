@@ -200,7 +200,7 @@ window.MAP_BRANCHES = [
     },
     more: [
       "ads-scalar-modes", "given-ryu-takayanagi", "given-btz-thermal-reference", "given-modular-spectrum", "hawking-page-transition",
-      "given-ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
+      "ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
       "ads3-vacuum-rigidity"
     ] },
 ];

@@ -674,3 +674,20 @@ test('the two rate orderings supply the detector reading at the attainable speed
     assert.ok(byId[id].lean.includes('HorizonReadings:' + n));
   assert.ok(status.assumptionIds.includes('given-stationary-horizon-correlator'));
 });
+
+test('AdS fixes the sign and constructs the vacuum from two smooth profiles', () => {
+  const id = 'ads-einstein-equation', old = 'given-' + id;
+  assert.equal(canonical(old), id);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.equal(links['anti-de-sitter-metric>' + id].path.at(-1), 'AntiDeSitter:smooth_ads_einstein');
+  const target = 'ads3-boundary-reconstruction';
+  assert.equal(links['signal-access>' + target].path.at(-1), 'RecordSignals:signal_access');
+  const path = links[id + '>' + target].path;
+  assert.equal(path[0], 'AdSReadings:boundary');
+  assert.equal(path.at(-1), 'AdSReadings:ads_einstein_equation');
+  assert.ok(path.includes('AdSReadings:bondi_vacuum'));
+  assert.ok(!ctx.window.MAP_DECLS[path[0]].hyps.includes('AdSGravity:Vacuum'));
+  assert.ok(byId[id].lean.includes('AdSReadings:negative_iff'));
+  assert.ok(byId[target].lean.includes('AdSReadings:unique_metric'));
+});
