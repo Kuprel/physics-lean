@@ -151,7 +151,7 @@
   /* Frame the heading together with the boxes at the edges of its section. */
   const topic = $('zoom-topic');
   const sources = [
-    { name: 'Lean axioms', boxes: [L.byId['lean-axioms']] },
+    { name: 'Math Axioms (Standard 3 Lean)', boxes: [L.byId['lean-axioms']] },
     { name: 'Mathematics', boxes: NODES.filter(n => n.mathReview).map(n => L.byId[n.id]) },
     ...L.sides.map((boxes, i) => ({ name: sideLabels[i], boxes }))
   ].filter(r => r.boxes.length);
@@ -873,7 +873,7 @@ ${find}
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
     if (n.k === 'logic') {
-      const title = 'Standard Lean Axioms', names = window.MapModel.STANDARD.join('  ·  ');
+      const title = 'Math Axioms (Standard 3 Lean)', names = window.MapModel.STANDARD.join('  ·  ');
       const fs = Math.min(76, 25 / k, width * 100 / measure(title, '750 100px ' + DISPLAY));
       const small = Math.min(48, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
       return small * k < 5.5 ? [{ t: title, k: 'logic-title', fs: Math.min(110, 1.5 * fs) }] :
