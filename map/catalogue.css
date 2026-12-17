@@ -26,8 +26,9 @@
   background:color-mix(in srgb,var(--wash) 62%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 62%,var(--surface));
   border-radius:inherit;box-shadow:0 2px 2px #13263908;font:570 clamp(.81rem,1vw,.96rem)/1.25 var(--font-display);letter-spacing:-.01em;text-decoration:none;text-wrap:balance}
 .landmark.ci .claim {border-style:dashed;border-color:var(--accent)}
-.landmark.as .claim,.landmark:is(.open-math,.open-physics) .claim {border-style:dashed}
-.landmark:is(.open-math,.open-physics) {--accent:var(--open);--wash:var(--open-wash)}
+.landmark.as .claim {border-style:dashed}
+.landmark:is(.open-math,.open-physics) {--accent:var(--open)}
+.landmark:is(.open-math,.open-physics) .claim {background:transparent;border:2px solid var(--accent);color:var(--open-ink)}
 .claim:hover,.claim:focus-visible {box-shadow:0 0 0 1.5px var(--accent);color:var(--accent);background:var(--surface)}
 .question-count {position:absolute;right:-5px;top:-6px;display:flex;align-items:center;justify-content:center;font:700 .72rem/1 var(--font-display);min-width:1.28rem;height:1.28rem;padding:0 5px;border-radius:1rem;background:var(--open-wash);color:var(--open);border:1px solid var(--open);text-decoration:none}
 .question-count:hover {outline:2px solid var(--open);outline-offset:1px}

@@ -702,8 +702,8 @@ ${zoom}
 <li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
-<li><span class="sw open-math"></span><span><b><a href="#open-math">Open Math</a>.</b> The red group on the left contains open questions about mathematical constructions and limits.</span></li>
-<li><span class="sw open-physics"></span><span><b><a href="#open-physics">Open Physics</a>.</b> The purple group on the right contains the remaining open physics questions. <a href="#unsolved">Show both groups</a>.</span></li>
+<li><span class="sw open-math"></span><span><b><a href="#open-math">Open Math</a>.</b> Green outlines on the left mark open questions about mathematical constructions and limits.</span></li>
+<li><span class="sw open-physics"></span><span><b><a href="#open-physics">Open Physics</a>.</b> Blue outlines on the right mark open physics questions. <a href="#unsolved">Show both groups</a>.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
