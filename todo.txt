@@ -40,10 +40,6 @@ given-action-symmetries
   invariance and conjugate Yukawa pairs. In the finite quadratic model the sources
   use allowed vertices and linear readouts.
 
-given-convergent-local-expansion
-  The sum of absolute values of the local action terms converges at the
-  evaluation point with both rescaling factors equal to 1.
-
 given-jacobson-heat-law
   At a faithful reference state, the entropy and modular energy admit two-sided
   first variations with nonnegative relative entropy nearby. In the Rindler

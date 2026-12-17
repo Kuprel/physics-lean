@@ -133,6 +133,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.deepEqual(m.info[id].debts, []);
   }
   assert.ok(m.info['modular-spectrum'].strict);
+  assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['localized-record'].strict);
   assert.ok(m.info['closed-entropy-current'].strict);
   assert.ok(m.info['light-sheet-record-crossing'].strict);
@@ -140,7 +141,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
-    'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
+    'leading-gravity-matter-action': ['given-action-symmetries'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
   })) {
     assert.equal(m.info[id].strict, false, id);

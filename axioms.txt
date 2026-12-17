@@ -195,6 +195,7 @@ FromAxioms.SourceNode.A19.boundaryTest
 FromAxioms.SourceNode.A19.fluxTest
 FromAxioms.SourceNode.A19.captureTest
 FromAxioms.SourceNode.A19.closedCapture
+FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.storage
 FromAxioms.SourceNode.A19.sealedArray
 FromAxioms.SourceNode.A19.scans
@@ -468,6 +469,12 @@ cells. Both scans sample the same stress at corresponding positions
 in the common coordinates. For a future timelike total momentum,
 the frame for the width measurement minimizes the energy over
 time-oriented inertial frames.
+
+At the unscaled evaluation point of a local action, any finite
+selection of its terms can be read with the same positive gain.
+For their sum z, two binary tests have probabilities 1/2 plus the
+gain times the real and imaginary parts of z, respectively. This
+includes nonconsecutive selections and uses no infinite sum.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

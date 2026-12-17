@@ -1277,6 +1277,7 @@ import FromAxioms.MassiveExpansion
 import FromAxioms.LaboratoryCluster
 import FromAxioms.FiniteGap
 import FromAxioms.GapResponse
+import FromAxioms.ExpansionReadings
 import FromAxioms.WorkReadings
 import FromAxioms.SpectralUniqueness
 import FromAxioms.LocalVacuum
@@ -1933,6 +1934,7 @@ Each file follows one step of the page.
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
+| 11 | `ExpansionReadings` | A19.fixedGain bounds both quadratures of every finite selection. Splitting by sign gives absolute convergence and the bound persists across both unit rescalings. |
 | 11 | `WorkReadings` | A19.work compares paths and calibrates inertia. A22.finiteTrials approximates the measured work with a fixed closed spectrum. Its floor gives stability. On the massive subspace the convergent response solves the measured equation uniquely. |
 | 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
 | 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |

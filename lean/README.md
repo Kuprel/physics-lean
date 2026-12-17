@@ -157,6 +157,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Radiation scans](FromAxioms/RadiationReadings.lean) uses a thermal
   clock to bound both gradients and gives an explicit cut. The scan
   and window controls are physical inputs.
+* [Local action convergence](FromAxioms/ExpansionReadings.lean) bounds
+  positive and negative parts of both measured quadratures separately.
+  A19.fixedGain applies at unit scale. Smaller rescalings preserve the bound.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

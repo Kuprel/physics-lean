@@ -931,3 +931,21 @@ test('heat and radiation calculations retain the required physical inputs', () =
   for (const name of ['scan', 'window'])
     assert.ok(decls['RadiationReadings:flux'].hyps.includes('RadiationReadings:' + name));
 });
+
+test('a common gain bounds arbitrary finite selections at the unscaled point', () => {
+  const id = 'convergent-local-expansion', root = 'ExpansionReadings:convergent_local_expansion';
+  const clause = 'ExpansionReadings:FromAxioms.SourceNode.A19.fixedGain';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  const estimate = links[id + '>leading-gravity-matter-action'].path;
+  assert.equal(estimate.at(-1), root);
+  assert.ok(estimate.includes('ExpansionReadings:leading'));
+  for (const name of ['range_bound', 'absolute_real', 'absolute_complex', 'rescaled'])
+    assert.equal(ctx.window.MAP_DECLS['ExpansionReadings:' + name].kind, 'theorem');
+});

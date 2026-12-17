@@ -115,6 +115,11 @@ thermal clock into gradient bounds. RadiationReadings.radiation_cut
 uses the duration, frequency floor and stress comparisons of the
 window. The scan and window remain physical inputs.
 
+ExpansionReadings.convergent_local_expansion derives the absolute
+convergence used by IntensityAction.Converges from the two A19.fixedGain
+probabilities for every finite set of terms. The detector gain must
+remain fixed as the set changes.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both
