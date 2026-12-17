@@ -40,7 +40,7 @@
       const step = Math.min(G.NODEW + 76, (W / 2 - 420 - G.NODEW) / Math.max(1, group.length - 1));
       group.forEach((n, i) => slots.set(n.id, {
         x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
-        group: side ? 'Open Physics' : 'Open Math', openKind: side ? 'open-physics' : 'open-math',
+        group: side ? 'Unsolved Physics' : 'Unsolved Math', openKind: side ? 'open-physics' : 'open-math',
         openCode: n.code
       }));
     });

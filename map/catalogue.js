@@ -88,7 +88,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         </button></section>`;
     }).join('');
     const legend = [['ax', 'Sources'], ['standard', 'Math'], ['strict', 'Physics'], ['pr', 'Other proofs'],
-      ['ci', 'Cited'], ['as', 'Assumed'], ['open-math', 'Open Math'], ['open-physics', 'Open Physics']];
+      ['ci', 'Cited'], ['as', 'Assumed'], ['open-math', 'Unsolved Math'], ['open-physics', 'Unsolved Physics']];
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>Mathematics and physical laws</h2>
         <div class="atlas-key">${legend.filter(([k]) => k === 'standard' || Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
