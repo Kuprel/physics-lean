@@ -989,3 +989,28 @@ test('flat fluxes for rational charges leave the general colour test separate', 
   assert.ok(decls['ChiralArrays:detector_sources'].hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
   assert.ok(!decls['ChiralArrays:both'].hyps.includes('FluxPump:admits'));
 });
+
+function checkMeasurements([id, root, inputs, uses]) {
+  assert.equal(canonical('given-' + id), id);
+  assert.equal(byId[id].k, 'pr');
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.equal(byId[id].mainProof, root);
+  for (const [source, ref] of Object.entries(inputs)) {
+    const [clause, call] = Array.isArray(ref) ? ref : [ref, root];
+    const path = links[source + '>' + id].path;
+    assert.equal(path[0], call);
+    assert.equal(path.at(-1), clause);
+    if (clause.includes('FromAxioms.SourceNode.A19.'))
+      assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  }
+  for (const [target, call] of Object.entries(uses)) {
+    const path = links[id + '>' + target].path;
+    assert.equal(path[0], call);
+    assert.equal(path.at(-1), root);
+  }
+}
+
+test('ScaleReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['collider-response-scale', 'ScaleReadings:collider_response_scale', {'a19-local-relativity': 'ScaleReadings:FromAxioms.SourceNode.A19.heavyTest'}, {'collider-gravity-bound': 'ScaleReadings:collider_bound'}]);
+});

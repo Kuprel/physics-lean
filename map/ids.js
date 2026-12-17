@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-collider-response-scale': 'collider-response-scale',
     'given-action-symmetries': 'action-symmetries',
     'given-convergent-local-expansion': 'convergent-local-expansion',
     'given-isolated-rest-frame-slab': 'isolated-rest-frame-slab',

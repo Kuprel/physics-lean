@@ -116,6 +116,7 @@ ORDER = [
     ('EntropyVariations', 'Sources · EntropyVariations', 'FromAxioms/EntropyVariations.lean'),
     ('FieldPulses', 'Sources · FieldPulses', 'FromAxioms/FieldPulses.lean'),
     ('LaboratorySpectra', 'Sources · LaboratorySpectra', 'FromAxioms/LaboratorySpectra.lean'),
+    ('ScaleReadings', '11 · ScaleReadings', 'FromAxioms/ScaleReadings.lean'),
     ('WeylConstruction', 'Sources · WeylConstruction', 'FromAxioms/WeylConstruction.lean'),
     ('StationaryGeometry', 'Sources · StationaryGeometry', 'FromAxioms/StationaryGeometry.lean'),
     ('InclusiveDecay', 'Sources · InclusiveDecay', 'FromAxioms/InclusiveDecay.lean'),

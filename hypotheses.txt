@@ -120,6 +120,11 @@ convergence used by IntensityAction.Converges from the two A19.fixedGain
 probabilities for every finite set of terms. The detector gain must
 remain fixed as the set changes.
 
+ScaleReadings.collider_response_scale supplies H061, equilibrium and the
+mixing bound from A19.heavyTest. The calibration fixes a physical scale for
+the work per squared displacement. ScaleReadings.collider_bound applies it
+to the stationary response through 13.6 TeV.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

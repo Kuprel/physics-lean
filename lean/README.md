@@ -168,6 +168,8 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   cell fluxes from A19 for charges with finite phase periods.
   Irrational charges can pass both pickup tests without exact fluxes.
   A second example with unit charges fails the colour test.
+* [ScaleReadings](FromAxioms/ScaleReadings.lean) derives the stationary heavy equation and operator bounds from the A19
+  work test. The Planck energy enters the calibration.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

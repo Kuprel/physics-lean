@@ -154,7 +154,7 @@ window.MAP_BRANCHES = [
       "collision-tests", "connected-collisions",
       "static-signal-tail",
       "nonzero-matter-coupling",
-      "stable-quadratic-energy", "given-collider-response-scale", "wave-spectrum",
+      "stable-quadratic-energy", "collider-response-scale", "wave-spectrum",
       "regular-metric-response", "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
       "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
       "collider-gravity-bound"

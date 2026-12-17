@@ -81,10 +81,6 @@ given-electroweak-parameters
   positive and the hypercharge coupling is fixed. Each Yukawa term has a complex
   matrix. Quark mixing has three families with distinct masses in each sector.
 
-given-collider-response-scale
-  In the coupled stationary response, the heavy equation HR = B holds, ‖Hx‖ ≥
-  E_P²‖x‖ for all x, and the two mixing maps satisfy ‖A‖‖B‖ ≤ 1.
-
 given-scalar-wedge-vacuum
   The scalar Weyl relations admit a cyclic Gaussian vacuum with a tempered
   forward-cone spectral measure invariant under the stated boosts and transverse

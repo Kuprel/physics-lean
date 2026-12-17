@@ -33,6 +33,7 @@ import FromAxioms.SheetCalibration
 import FromAxioms.EntropyVariations
 import FromAxioms.FieldPulses
 import FromAxioms.LaboratorySpectra
+import FromAxioms.ScaleReadings
 import FromAxioms.WeylConstruction
 import FromAxioms.StationaryGeometry
 import FromAxioms.InclusiveDecay
@@ -1452,6 +1453,7 @@ Each file follows one step of the page.
 | Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |
 | Across steps | `EnergyTests`, `SheetCalibration`, `EntropyVariations` | A22 energy comparisons, record weights, end flux, first variations and replica defects |
 | Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
+| 11 | `ScaleReadings` | Calibrated work, mixing gains and finite precision residuals imply the response bound at collider energies. |
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
 | Across steps | `WindowEnergy`, `ChiralExperiments` | Observer windows and three chiral tests linked to the composition of the neutral pair |
 | 1–5 | `StateFromTests` | State representation with a reference bit |

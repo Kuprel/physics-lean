@@ -199,6 +199,7 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.heavyTest
 FromAxioms.SourceNode.A19.storage
 FromAxioms.SourceNode.A19.sealedArray
 FromAxioms.SourceNode.A19.scans
@@ -497,6 +498,13 @@ the real quadrature and reverses the imaginary one. In the finite
 quadratic experiment each original source excites a detectable field
 vertex. Comparing added and real-scaled drives gives the corresponding
 sums and real multiples of the output quadratures.
+
+In the stationary linear response of a heavy sector, the residual force at
+equilibrium falls below every positive tolerance. For each nonzero
+displacement z, a linear work detector of gain at most ‖z‖ measures work
+at least E_P² ‖z‖² on the restoring force. The two mixing stages have
+nonnegative calibrated gains whose product is at most one. The Planck
+energy E_P in these units sets the work calibration.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20
