@@ -64,7 +64,7 @@
         b.w = G.AXW; b.h = G.AXH;
         b.x = (W - b.w) / 2 + (i - (logic.length - 1) / 2) * (b.w + 2 * G.PAD);
         b.y = 148;
-      } else if (n.k === 'ax' || n.k === 'constant' || n.k === 'derived') {
+      } else if (n.k === 'ax' || n.k === 'constant') {
         b.side = n.k === 'ax' ? 1 : 0;
         b.w = G.AXW; b.h = G.AXH;
         b.x = b.side ? W - G.MARGIN - b.w : G.MARGIN;
@@ -142,7 +142,7 @@
   // the two independent proofs of a result with alternatives separate.
   function shortcuts(nodes, incoming) {
     const above = new Map();
-    const premises = new Set(nodes.filter(n => ['as', 'ax', 'constant', 'derived'].includes(n.k)).map(n => n.id));
+    const premises = new Set(nodes.filter(n => ['as', 'ax', 'constant'].includes(n.k)).map(n => n.id));
     for (const n of [...nodes].sort((a, b) => a.r - b.r)) {
       const via = new Set(), edges = incoming[n.id] || [];
       if (!n.alternatives) {
@@ -423,7 +423,7 @@
   // A source on either side can be below its destination. Turn in the
   // clear strip beside the proofs, cross in the gap above the target row,
   // then enter from above using the same ports as proof-to-proof arrows.
-  function routeSides(P, layers, inc, out, sides) {
+  function routeSides(P, layers, out, sides) {
     const rows = {};
     for (const b of P.sides.flat()) {
       const fan = out[b.id] || [];
@@ -434,24 +434,7 @@
         e.sy = b.cy + Math.round((i - mid) * Math.min(14, (b.h - 40) / Math.max(1, 2 * mid)));
       });
     }
-    for (const e of sides) {
-      const target = P.byId[e.to];
-      if (target.side == null) {
-        (rows[target.r] ||= []).push(e);
-        continue;
-      }
-      // A derived constant takes its inputs from the same column. Return
-      // along the inner margin and enter through separate horizontal ports.
-      const inputs = inc[e.to];
-      const ty = target.cy + 20 * (inputs.indexOf(e) - (inputs.length - 1) / 2);
-      const tx = target.x + target.w, bend = 24 + Math.abs(ty - e.sy) / 19;
-      const x = tx + bend, y = (ty + e.sy) / 2;
-      e.tx = tx;
-      e.pts = [[e.sx, e.sy], [x, y], [tx + 8, ty], [tx, ty]];
-      e.d = 'M' + [e.sx, e.sy] + 'C' + [x, e.sy, x, y - 80, x, y] +
-        'C' + [x, y + 80, x, ty, tx + 8, ty];
-      e.head = [[tx, ty], [tx + 10, ty - 5], [tx + 10, ty + 5]].join(' ');
-    }
+    for (const e of sides) (rows[P.byId[e.to].r] ||= []).push(e);
     for (const [r, edges] of Object.entries(rows)) {
       const top = Math.max(rowTop(r - 1) + G.NODEH, ...(layers[r - 1] || []).map(b => b.y + b.h)) + 14;
       const bottom = Math.min(...layers[r].map(b => b.y)) - 24;
@@ -497,7 +480,7 @@
     const layers = arrange(P, vertical);
     routeRows(P, layers, vertical, inc, out);
     vertical.forEach(e => route(e, layers));
-    routeSides(P, layers, inc, out, sides);
+    routeSides(P, layers, out, sides);
     return { ...P, edges, G, rowTop };
   }
 

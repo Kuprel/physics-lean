@@ -10,12 +10,12 @@
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
   const KIND = { logic: 'Lean axiom', ax: 'Physics axiom', standard: 'Math', strict: 'Physics',
-    constant: 'Numerical input', derived: 'Derived constant',
+    constant: 'Numerical input',
     pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem',
     'open-math': 'Open Math', 'open-physics': 'Open Physics' };
   const openKind = kind => kind === 'open-math' || kind === 'open-physics';
   const startingPoint = n => n.k === 'ax' || n.k === 'logic' || n.k === 'constant';
-  const numbered = n => startingPoint(n) || n.k === 'derived' || n.k === 'op';
+  const numbered = n => startingPoint(n) || n.k === 'op';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -219,7 +219,7 @@
     const copy = el('g', { class: 'copy', 'clip-path': 'url(#nclip-' + n.id + ')' });
     g.appendChild(copy);
     n._copy = copy; n._box = b;
-    if (!startingPoint(n) && n.k !== 'derived') {
+    if (!startingPoint(n)) {
       const o = CORNER[n.k] || 5;
       const badge = el('g', { class: 'badge', transform: `translate(${b.x + o} ${b.y + o})` });
       badge.appendChild(el('circle', { r: 8.6 }));
@@ -443,7 +443,6 @@
 
     if (n.k === 'logic') return 'The arrows show where the saved audit reports this axiom. Proofs awaiting their individual axiom sets have no arrow here.';
     if (n.k === 'constant') return 'This value is a numerical input. ' + rest;
-    if (n.k === 'derived') return 'The formula uses the constants listed below. ' + rest;
     if (n.k === 'ax' && n.declaration) return 'This physical premise is newer than the saved proof index. Its links are pending.';
     if (n.k === 'ax') return 'A physical premise. ' + rest;
     if (n.k === 'as') return (window.MAP_STATUS?.assumptionIds?.includes(n.id)
@@ -599,8 +598,7 @@
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
-    if (kind === 'numerical') return '<li>' + label +
-      (byId[e.to].k === 'derived' ? 'This constant occurs in the defining formula.' : 'This value enters the numerical example.') + '</li>';
+    if (kind === 'numerical') return '<li>' + label + 'This value enters the numerical example.</li>';
     if (kind === 'logical') return '<li>' + label + 'Lean reports ' +
       (e.evidence.axioms.map(name => '<code>' + esc(name) + '</code>').join(', ') || 'no logical axioms') +
       ' across the listed proofs.</li>';
@@ -698,7 +696,7 @@ ${zoom}
 <p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and assumptions stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
-<li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the three Lean axioms L1–L3, the physics axioms and numerical inputs C1–C9. The gray constants C10–C13 follow from formulas.</span></li>
+<li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the three Lean axioms L1–L3, the physics axioms and numerical inputs C1–C9.</span></li>
 <li><span class="sw standard"></span><span><b>Math.</b> The proof uses at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A separate review confirms that the statement needs no physical or model assumptions.</span></li>
 <li><span class="sw strict"></span><span><b>Physics.</b> The proof uses at least one of A1–A26, directly or through earlier proofs. Every result it depends on is green or blue.</span></li>
 <li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
@@ -1279,7 +1277,7 @@ ${find}
   function buildList() {
     const groups = [['open-math', KIND['open-math']], ['open-physics', KIND['open-physics']],
       ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
-      ['strict', KIND.strict], ['standard', KIND.standard], ['derived', 'Derived constants'], ['constant', 'Numerical inputs'], ['ax', 'Physics axioms'], ['logic', 'Math axioms']];
+      ['strict', KIND.strict], ['standard', KIND.standard], ['constant', 'Numerical inputs'], ['ax', 'Physics axioms'], ['logic', 'Math axioms']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>

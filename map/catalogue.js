@@ -96,7 +96,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <div class="foundation">
         <div class="axiom-row">
           ${group('Math Axioms', numbered('logic'))}
-          ${group('Constants', numbered('constant', 'derived'))}
+          ${group('Constants', numbered('constant'))}
           ${group('Physics Axioms', physical, Math.ceil(physical.length / 2))}
         </div>
       </div>

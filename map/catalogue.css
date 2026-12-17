@@ -12,8 +12,6 @@
 .foundation a:hover {box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ok)}
 .axiom-row h3 {font-size:.9rem;text-align:center;margin:.3rem 0 0}
 .axiom-row>div:first-of-type {width:min(100%,32rem);justify-self:center}
-.axiom-row a.derived {background:#5c6571;color:#fff}
-.axiom-row a.derived b {color:#fff}
 .axiom-row {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%}
 .axiom-row>div {display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));position:relative;gap:5px;background:color-mix(in srgb,var(--rule) 55%,var(--bg));border:1px solid var(--rule);padding:5px;border-radius:12px}
 .axiom-row a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.35rem .15rem;border:1px solid var(--axiom-line);border-radius:7px;background:var(--axiom);color:var(--axiom-ink);font-size:clamp(.7rem,.82vw,.81rem);hyphens:auto;overflow-wrap:anywhere;min-width:0}
