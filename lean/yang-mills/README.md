@@ -99,6 +99,12 @@ In particular, `gapless_local` proves that without a gap, every $T>0$ admits a n
 
 The continuum arguments above use the Wightman axioms of the public reconstruction. The missing estimate is a common time bound for the Wilson dynamics at all radii.
 
+## Spectral clauses
+
+[CheckEnergy](CheckEnergy.lean) defines the closed energy set using the supports of the time marginals of all vector measures. In each reconstruction, the vacuum contributes zero and the spectrum is nonnegative. Theorem `energies_gap` proves that an empty open interval above zero is equivalent to the projection criterion. No condition on the upper endpoint is needed.
+
+The trace test excludes every finite Wick profile, including the empty sum. Given linearity of a grade-four insertion, this implies that the centered trace label is nonzero. Faithfulness then rules out a one-dimensional Hilbert space. Theorem `positive_level` produces a strictly positive energy without assuming that the trace acting on the vacuum is nonzero. The October interface requires `TraceLinear` separately. The [November trace test](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/CorrelationHierarchy.lean#L177-L198) includes it as `linearInsertion`.
+
 ## Verification
 
 From the `lean` directory, with the upstream checkout at the revision linked above, run

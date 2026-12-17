@@ -20,6 +20,6 @@ export LEAN_PATH="$build_dir:$LEAN_PATH"
 for name in PublicTheory PublicWilson ChallengeSpec; do
     lean -j2 -R "$source_dir" -o "$build_dir/$name.olean" "$source_dir/$name.lean"
 done
-for name in CheckWilson CheckTime CheckCompact; do
+for name in CheckWilson CheckTime CheckCompact CheckEnergy; do
     lean -j2 -R yang-mills -o "$build_dir/$name.olean" "yang-mills/$name.lean"
 done
