@@ -1,7 +1,7 @@
 :root{
   /* Plan: a one-screen tool. A slim header, then the map on a cool paper ground with an inspector at the right.
      Sources are white. Green marks reviewed Lean-only results and blue adds numbered premises.
-     Unsolved questions are red. Other nodes are gray. */
+     Open math questions are red and open physics questions are purple. Other nodes are gray. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
   --ok:#1f6fd0; --ok-wash:#e3eefb;
@@ -10,6 +10,7 @@
   --given:#a86400; --given-wash:#fdf0cf;
   --cited:#5b6578; --cited-wash:#e7eaf0;
   --open:#d01212; --open-wash:#fde8e8;
+  --open-physics:#842dcc; --open-physics-wash:#f0e4ff;
   --axiom:#fff; --axiom-ink:#101d2b; --axiom-line:#48586b;
   --gap:#6a4ce2;
   --font-display:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -26,6 +27,7 @@
     --given:#e0a030; --given-wash:#3a2c10;
     --cited:#9aa6bb; --cited-wash:#232a37;
     --open:#ff5a5a; --open-wash:#3a1414;
+    --open-physics:#c68aff; --open-physics-wash:#301b47;
     --axiom-line:#bbc7d5;
     --gap:#9887ef;
   }
@@ -40,6 +42,7 @@
   --given:#e0a030; --given-wash:#3a2c10;
   --cited:#9aa6bb; --cited-wash:#232a37;
   --open:#ff5a5a; --open-wash:#3a1414;
+  --open-physics:#c68aff; --open-physics-wash:#301b47;
   --axiom-line:#bbc7d5;
   --gap:#9887ef;
 }
@@ -100,10 +103,11 @@ button{font:inherit;color:inherit}
 .sw.standard,.pill.standard{border-color:var(--proved);background:var(--proved-wash)}
 .sw.strict,.pill.strict{border-color:var(--ok);background:var(--ok-wash)}
 .sw:is(.pr,.as,.ci),.pill:is(.pr,.as,.ci){border-color:var(--other);background:var(--other-wash)}
-.sw.op,.pill.op{border-color:var(--open);background:var(--open-wash)}
+.open-physics{--open:var(--open-physics);--open-wash:var(--open-physics-wash)}
+:is(.sw,.pill):is(.open-math,.open-physics){border-color:var(--open);background:var(--open-wash)}
 .sw.as{border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
 .sw.ci{border-style:dotted;border-radius:1px}
-.sw.op{border-style:dashed;border-radius:7px}
+.sw:is(.open-math,.open-physics){border-style:dashed;border-radius:7px}
 .arrows{flex:none;display:inline-flex;align-items:center;gap:.8rem;margin-left:.4rem;font-size:.82rem;color:var(--muted);font-weight:500}
 .arrows span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 .arrows span[hidden]{display:none}
@@ -204,6 +208,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .region{font:700 48px/1 var(--font-display);letter-spacing:0;fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
 #world.dim .region{opacity:.3}
 #world.dim.show-open .region.research{opacity:1}
+.region.research{fill:var(--open)}
 .band-title{paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;pointer-events:none;font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 /* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
 #world:not(.all-links) .shortcut:not(.direct){display:none}
@@ -329,7 +334,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--font-display)}
 .pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
 .pill.ax,.pill.logic{background:var(--axiom);color:var(--axiom-ink);border-color:var(--axiom-line)}
-.pill.as,.pill.op{border-style:dashed}
+.pill.as,.pill.open-math,.pill.open-physics{border-style:dashed}
 .pill.ci{border-style:dotted}
 .node-names{display:grid;gap:.28rem;margin:.55rem 0 .9rem;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
 .node-names code{font:500 .78rem/1.45 var(--font-mono);color:var(--ink);user-select:text}
@@ -363,7 +368,7 @@ div.eq{overflow-x:auto;overscroll-behavior-x:contain;padding:.55rem .7rem;backgr
 .evidence code{display:block;font:500 .77rem/1.5 var(--font-mono);overflow-wrap:anywhere;margin-top:.25rem}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--other)}
 .dot.standard{background:var(--proved)} .dot.strict{background:var(--ok)} .dot.ax,.dot.logic{background:var(--axiom);border:1px solid var(--axiom-line)}
-.dot.op{background:var(--open)}
+.dot.open-math,.dot.open-physics{background:var(--open)}
 .lean{display:flex;flex-direction:column;gap:.15rem;font:400 .78rem/1.45 var(--font-mono);overflow-wrap:anywhere}
 .lean .matches{margin:.7rem 0 .35rem;color:var(--muted);font:600 .78rem/1.35 var(--font-display)}
 .lean .file{margin-top:.35rem}

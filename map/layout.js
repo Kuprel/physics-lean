@@ -12,7 +12,19 @@
       - 56 * Math.max(0, r - 32);
   }
 
-  function place(nodes) {
+  function place(nodes, tasks) {
+    // The published TODO is the source of the two open rows. Keep subject
+    // order within each row and center both on the proof graph.
+    const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
+    const questions = nodes.filter(n => n.k === 'op');
+    const rowsOpen = [questions.filter(n => pure.has(n.id)), questions.filter(n => !pure.has(n.id))];
+    const widest = Math.max(...rowsOpen.map(row => row.length));
+    const slots = new Map();
+    rowsOpen.forEach((row, i) => row.forEach((n, j) => slots.set(n.id, {
+      ...n, r: 34 + 2 * i, c: (j + (widest - row.length) / 2) * (G.NODEW + 44) / G.COLW,
+      researchGroup: i ? 'Open Physics' : 'Open Math', openKind: i ? 'open-physics' : 'open-math'
+    })));
+    nodes = nodes.map(n => slots.get(n.id) || n);
     let maxC = 0, maxR = 0;
     nodes.forEach(n => { maxC = Math.max(maxC, n.c); maxR = Math.max(maxR, n.r); });
     // Allow space for both the mathematical results and the physical
@@ -39,6 +51,7 @@
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.k = n.k; b.group = n.researchGroup;
       b.math = !!n.mathReview;
+      if (n.openKind) b.openKind = n.openKind;
       byId[n.id] = b;
       if (n.k !== 'ax') (rows[n.r] = rows[n.r] || []).push(b);
     });
@@ -90,7 +103,9 @@
     for (const [name, ids] of groups) {
       const xs = ids.map(id => P.byId[id].cx);
       const left = Math.min(...xs), right = Math.max(...xs);
-      subjects.push(heading('Open · ' + name, ids, 33, (left + right) / 2, right - left + G.NODEW));
+      const first = P.byId[ids[0]];
+      subjects.push({ ...heading(name, ids, first.r - 1, (left + right) / 2, right - left + G.NODEW),
+        openKind: first.openKind });
     }
     return subjects;
   }
@@ -418,8 +433,8 @@
     }
   }
 
-  function compute(nodes) {
-    const P = place(nodes), edges = parseEdges(nodes);
+  function compute(nodes, tasks = root.MAP_TASKS || []) {
+    const P = place(nodes, tasks), edges = parseEdges(nodes);
     P.headings = headings(P);
     const inc = {}, out = {}, vertical = [], sides = [];
     for (const e of edges) {

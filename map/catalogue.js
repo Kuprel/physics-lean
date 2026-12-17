@@ -83,8 +83,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           <span>Show ${branch.more.length} more</span><span>Show less</span>
         </button></section>`;
     }).join('');
-    const legend = [['ax', 'Sources'], ['standard', 'Lean only'], ['strict', 'Lean + A1–A26'], ['pr', 'Other proofs'],
-      ['ci', 'Cited'], ['as', 'Assumed'], ['op', 'Research']];
+    const legend = [['ax', 'Sources'], ['standard', 'Math'], ['strict', 'Physics'], ['pr', 'Other proofs'],
+      ['ci', 'Cited'], ['as', 'Assumed'], ['open-math', 'Open Math'], ['open-physics', 'Open Physics']];
     atlas.innerHTML = `<div class="atlas-inner">
       <div class="atlas-head"><h2>Mathematics and physical laws</h2>
         <div class="atlas-key">${legend.filter(([k]) => k === 'standard' || Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
@@ -146,7 +146,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       const extra = t.other ? `<div class="extra-tasks"><strong>Solved</strong> · outside the critical path${proofText(t.other)}</div>` : '';
       return `<article class="work-entry">${row}${proofText(t)}${goals ? `<div class="task-links">${goals}</div>` : ''}${extra}</article>`;
     }
-    return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
+    return `<article class="work-entry question ${t.section === 'Unsolved Pure' ? 'open-math' : 'open-physics'}"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
   }
   function theoremRow([ref, line, steps, ids]) {

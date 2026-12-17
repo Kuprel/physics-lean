@@ -45,7 +45,7 @@ if (problems) process.exit(1);
 for (const n of nodes) for (const id of n.related || []) {
   if (!byId[id] || n.id === id) bad('invalid related result ' + id + ' on ' + n.id);
 }
-const L = Layout.compute(nodes);
+const L = Layout.compute(nodes, tasks);
 const root = L.byId['lean-axioms'];
 if (root.cx !== L.W / 2 || nodes.some(n => n.k !== 'logic' && L.byId[n.id].y <= root.y + root.h))
   bad('the logical axioms must stand alone at the top');

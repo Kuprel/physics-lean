@@ -9,8 +9,10 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { logic: 'Lean axioms', ax: 'Numbered axiom', standard: 'Standard Lean only', strict: 'Lean + numbered axioms',
-    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem' };
+  const KIND = { logic: 'Lean axioms', ax: 'Numbered axiom', standard: 'Math', strict: 'Physics',
+    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem',
+    'open-math': 'Open Math', 'open-physics': 'Open Physics' };
+  const openKind = kind => kind === 'open-math' || kind === 'open-physics';
   const startingPoint = n => n.k === 'ax' || n.k === 'logic';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
@@ -52,7 +54,7 @@
     while (stack.length) (map[stack.pop()] || []).forEach(e => { if (!seen.has(e[key])) { seen.add(e[key]); stack.push(e[key]); } });
     return seen;
   }
-  const byPlace = (p, q) => p.r - q.r || L.byId[p.id].cx - L.byId[q.id].cx;
+  const byPlace = (p, q) => L.byId[p.id].r - L.byId[q.id].r || L.byId[p.id].cx - L.byId[q.id].cx;
   /* The model checks all branches for proof status. unproved: the
      assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
@@ -71,6 +73,7 @@
     }
   });
 
+  for (const n of NODES) if (n.k === 'op') n.status = L.byId[n.id].openKind;
   const catalogue = window.createCatalogue({ byId, kinds: KIND, esc, byPlace });
 
   /* ---------- drawing ---------- */
@@ -153,13 +156,12 @@
   const regions = L.headings.map(heading => {
     const { name, cx: x, y: top, w, ids } = heading;
     const y = top + G.NODEH / 2;
-    const open = name.startsWith('Open · ');
-    const title = open ? name.slice('Open · '.length) : name;
-    const text = el('text', { class: open ? 'region research' : 'region', x, y, dy: '0.35em' }, title);
+    const title = name;
+    const text = el('text', { class: heading.openKind ? 'region research ' + heading.openKind : 'region', x, y, dy: '0.35em' }, title);
     gReg.appendChild(text);
     topic.add(new Option(name, name));
     const maxSize = (w - 20) * 100 / measure(title, '700 100px ' + DISPLAY);
-    return { name, text, maxSize, boxes: [heading, ...ids.map(id => L.byId[id])] };
+    return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
@@ -249,11 +251,11 @@
       }
     } else if (kindFilter) {
       for (const n of NODES) {
-        if (kindFilter === 'ax' ? startingPoint(n) : n.status === kindFilter) on.add(n.id);
+        if (kindFilter === 'ax' ? startingPoint(n) : kindFilter === 'op' ? n.k === 'op' : n.status === kindFilter) on.add(n.id);
       }
     } else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
-    world.classList.toggle('show-open', !id && kindFilter === 'op');
+    world.classList.toggle('show-open', !id && (kindFilter === 'op' || openKind(kindFilter)));
     // A proof filter keeps its inputs legible, including the shared Lean
     // source. Keep the selected category distinct from those prerequisites.
     const inputs = new Set();
@@ -681,12 +683,13 @@ ${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Sources.</b> One white box combines the <a href="#lean-axioms">three Lean axioms</a>. The <a href="axioms.txt">26 physical axioms</a> are white too, with A1–A13 on the left and A14–A26 on the right.</span></li>
-<li><span class="sw standard"></span><span><b>Standard Lean only.</b> The proof uses at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A separate review confirms that the statement needs no physical or model assumptions.</span></li>
-<li><span class="sw strict"></span><span><b>Lean + numbered axioms.</b> The proof uses at least one of A1–A26, directly or through earlier proofs. Every result it depends on is green or blue.</span></li>
+<li><span class="sw standard"></span><span><b>Math.</b> The proof uses at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A separate review confirms that the statement needs no physical or model assumptions.</span></li>
+<li><span class="sw strict"></span><span><b>Physics.</b> The proof uses at least one of A1–A26, directly or through earlier proofs. Every result it depends on is green or blue.</span></li>
 <li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
-<li><span class="sw op"></span><span><b>Open problem.</b> Each of the <a href="#unsolved">${catalogue.questions.length} open problems</a> has its own box. Question marks on results open the related questions.</span></li>
+<li><span class="sw open-math"></span><span><b><a href="#open-math">Open Math</a>.</b> The red row contains open questions about mathematical constructions and limits.</span></li>
+<li><span class="sw open-physics"></span><span><b><a href="#open-physics">Open Physics</a>.</b> The purple row contains the remaining open physics questions. <a href="#unsolved">Show both rows</a>.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
@@ -1194,8 +1197,8 @@ ${find}
     c.hidden = !size && c.dataset.kind !== 'standard';
     c.disabled = !size;
     c.addEventListener('click', () => {
-      if (c.dataset.kind === 'op') {
-        location.hash = kindFilter === 'op' ? 'map' : 'unsolved';
+      if (openKind(c.dataset.kind)) {
+        location.hash = kindFilter === c.dataset.kind ? 'map' : c.dataset.kind;
         return;
       }
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
@@ -1249,7 +1252,8 @@ ${find}
     const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
     const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
     // Keep names visible even when the widest sections need panning on a phone.
-    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), (NAME_MIN + 1) / nameSize(), 1);
+    const minZoom = boxes.some(b => b.openKind) ? 0 : (NAME_MIN + 1) / nameSize();
+    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), minZoom, 1);
     go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, animate);
   }
   const allLinks = $('all-links');
@@ -1265,7 +1269,8 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', 'Open problems'], ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
+    const groups = [['open-math', KIND['open-math']], ['open-physics', KIND['open-physics']],
+      ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
       ['strict', KIND.strict], ['standard', KIND.standard], ['ax', 'Numbered axioms'], ['logic', KIND.logic]];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
@@ -1662,11 +1667,12 @@ ${find}
     setView(viewName, target);
     if (viewName !== 'map') return;
     kindFilter = null;
-    if (id === 'unsolved') {
+    if (id === 'unsolved' || openKind(id)) {
       dropSearch(); used();
-      pinned = null; hovered = null; kept = null; kindFilter = 'op';
+      pinned = null; hovered = null; kept = null; kindFilter = id === 'unsolved' ? 'op' : id;
       keys(); paint(); show();
-      frameBoxes(regions.filter(r => r.name.startsWith('Open · ')).flatMap(r => r.boxes), animate && !wasHidden);
+      frameBoxes(regions.filter(r => r.openKind && (kindFilter === 'op' || r.openKind === kindFilter))
+        .flatMap(r => r.boxes), animate && !wasHidden);
       return;
     }
     keys();
