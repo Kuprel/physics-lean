@@ -1207,6 +1207,7 @@ ORDER = [
     ('WilsonFrequency', '11 · WilsonFrequency', 'FromAxioms/WilsonFrequency.lean'),
     ('WilsonTube', '11 · WilsonTube', 'FromAxioms/WilsonTube.lean'),
     ('WilsonBoundary', '11 · WilsonBoundary', 'FromAxioms/WilsonBoundary.lean'),
+    ('WilsonDyadic', '11 · WilsonDyadic', 'FromAxioms/WilsonDyadic.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
