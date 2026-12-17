@@ -105,6 +105,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   geometry and common bounded offset keep the unshifted detector below
   saturation. Both individual polarization differences then tend to zero.
   A growing offset can violate this conclusion even at the usual charges.
+* [Torus readings](FromAxioms/TorusReadings.lean) use the finite requests
+  of A19.polarization to prove both intensity limits on both arrays. Together
+  with A19.familyTest they yield the measured family's anomaly sums,
+  charges, neutral Yukawa terms, compatible cell fluxes and detector sources.
+  Regulated tests for general multiplets have separate hypotheses.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

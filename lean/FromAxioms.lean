@@ -10,6 +10,7 @@ import FromAxioms.VectorReadings
 import FromAxioms.LightReadings
 import FromAxioms.FamilyReadings
 import FromAxioms.PolarizationReadings
+import FromAxioms.TorusReadings
 import FromAxioms.VectorApplications
 import FromAxioms.ScatteringProbes
 import FromAxioms.ScatteringReadings
@@ -1412,6 +1413,7 @@ Each file follows one step of the page.
 | 9 | `LightReadings` | Static current measurements, free light modes and the low-energy Maxwell equation |
 | 10 | `FamilyReadings` | Chiral multiplets from a minimal family scan and charge tests for the measured list |
 | 10 | `PolarizationReadings` | Polarization shifts from a two-frame detector, the fixed-geometry bound and a saturation counterexample |
+| 10 | `TorusReadings` | Finite A19 pickup tests, the measured family charges and compatible cell currents |
 | Across steps | `SignalCalibration`, `ScatteringSources` | Signal access, frame comparisons, scattering predictions and collision tests |
 | Across steps | `FieldCalibration`, `MatterCalibration`, `ProbeIntensities` | Weak response, stationary evolution, static light modes, thermometry and polarization shifts |
 | Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |

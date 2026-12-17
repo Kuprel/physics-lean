@@ -218,17 +218,17 @@ test('five experimental laws use the approved sources in both Map and Status', (
   assert.equal(graph.info['radiation-entropy-flux-bounds'].strict, false);
 });
 
-test('the family scan fixes representations while the measured charges still need probes', () => {
+test('the family scan and pickup tests supply the measured charges', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const { rows, columns } = graph.ledger({ listedOnly: true });
   const family = 'fermion-family', old = 'given-' + family, a19 = 'a19-local-relativity';
   const traces = 'anomaly-traces', sums = 'gauge-anomaly-cancellation';
-  const charges = 'charge-quantization-from-anomalies', intensity = 'given-polarization-intensities';
+  const charges = 'charge-quantization-from-anomalies', intensity = 'polarization-intensities';
   assert.equal(canonical(old), family);
   assert.equal(canonical('given-cast'), family);
   assert.ok(!read('todo.txt').split('\n').includes(old));
   assert.ok(!status.assumptionIds.includes(old) && !columns.some(c => c.id === old));
-  for (const id of [family, traces]) {
+  for (const id of [family, traces, intensity, sums, charges, 'neutral-yukawa-couplings']) {
     assert.equal(byId[id].k, 'pr');
     assert.deepEqual([...status.leanAxioms[id]], [a19]);
     assert.ok(graph.info[id].strict && rows.find(row => row.n.id === id).done, id);
@@ -237,7 +237,8 @@ test('the family scan fixes representations while the measured charges still nee
   assert.equal(source.kind, 'premise');
   assert.equal(source.path[0], 'FamilyReadings:fermion_family');
   assert.equal(source.path.at(-1), 'FamilyReadings:FromAxioms.SourceNode.A19.familyTest');
-  for (const [from, to] of [[family, traces], [family, sums], [family, charges], [sums, charges]]) {
+  for (const [from, to] of [[family, traces], [family, sums], [family, charges], [intensity, sums], [sums, charges],
+    [charges, 'neutral-yukawa-couplings']]) {
     const link = links[from + '>' + to];
     assert.equal(link.kind, 'proof');
     assert.equal(link.path[0], byId[to].mainProof);
@@ -245,24 +246,40 @@ test('the family scan fixes representations while the measured charges still nee
   }
   for (const name of ['minimal_needed', 'family_test', 'excludes_neutrino'])
     assert.ok(byId[family].lean.includes('FamilyReadings:' + name));
+  assert.ok(!columns.some(c => c.id === 'given-' + intensity));
   for (const id of [sums, charges, 'neutral-yukawa-couplings']) {
-    assert.ok(!graph.info[id].strict, id);
-    assert.ok(graph.info[id].debts.some(d => d.id === intensity), id);
+    const proof = ctx.window.MAP_DECLS[byId[id].mainProof];
+    assert.ok(proof.hyps.includes('FamilyReadings:FromAxioms.SourceNode.A19.familyTest'));
+    assert.ok(proof.hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
+    assert.ok(!proof.hyps.includes('PolarizationRates:unchanged'));
+    assert.ok(!proof.hyps.includes('Charges:Consistent'));
   }
   assert.ok(status.assumptionIds.includes('given-charged-species'));
 });
 
-test('the two probe limits use real measurements and survive changes in the cell profiles', () => {
-  const test = 'given-polarization-intensities', flux = 'given-chiral-flux-balance';
-  const sums = 'gauge-anomaly-cancellation';
-  assert.equal(byId[test].k, 'as');
-  assert.ok(status.assumptionIds.includes(test));
-  for (const name of ['polarization_intensities', 'both_of_closed_flux', 'both_of_detectors',
-    'fixed_geometry', 'calibrated', 'of_samples', 'scan_insufficient', 'saturation_counterexample'])
-    assert.ok(byId[test].lean.includes('PolarizationReadings:' + name), name);
-  const physical = links[test + '>' + sums];
-  assert.equal(physical.path.at(-1), 'PolarizationRates:unchanged');
-  const alternative = links[flux + '>' + sums];
+test('the A19 pickups give both shifts while general regulated tests retain their premises', () => {
+  const id = 'polarization-intensities', old = 'given-' + id;
+  const general = 'regulated-anomaly-tests', flux = 'given-chiral-flux-balance';
+  assert.equal(canonical(old), id);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.equal(byId[id].mainProof, 'TorusReadings:polarization_intensities');
+  const source = links['a19-local-relativity>' + id];
+  assert.equal(source.kind, 'premise');
+  assert.equal(source.path[0], byId[id].mainProof);
+  assert.equal(source.path.at(-1), 'TorusReadings:FromAxioms.SourceNode.A19.polarization');
+  for (const name of ['trials_iff', 'calibrated_test', 'examples', 'reference_needed'])
+    assert.ok(byId[id].lean.includes('TorusReadings:' + name));
+  for (const name of ['polarization_intensities', 'fixed_geometry', 'calibrated', 'of_samples',
+    'scan_insufficient', 'saturation_counterexample'])
+    assert.ok(byId[id].lean.includes('PolarizationReadings:' + name), name);
+  for (const name of ['both_of_closed_flux', 'both_of_detectors'])
+    assert.ok(byId[general].lean.includes('PolarizationReadings:' + name), name);
+  for (const name of ['measure', 'compatible_sizes', 'flux_balance', 'detector_sources'])
+    assert.ok(byId[general].lean.includes('TorusReadings:' + name));
+  for (const input of ['given-chiral-measure-invariance', flux, 'given-frame-detector-sources'])
+    assert.ok(status.assumptionIds.includes(input));
+  const alternative = links[flux + '>' + general];
   assert.equal(alternative.kind, 'premise');
   assert.equal(alternative.path[0], 'PolarizationReadings:cancellation_of_flux');
   assert.equal(alternative.path.at(-1), 'FluxPump:admits');

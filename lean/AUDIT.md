@@ -240,6 +240,10 @@ bath. This completes the former particle-content task. The [driven current test]
 now gives a free light mode in the two-vector model. The [minimal family scan](FromAxioms/FamilyReadings.lean)
 of A19 determines the five multiplets up to permutation in the Weyl weight model.
 Minimality excludes an inert pair of equal colour and charge. The two-colour
-counterexample shows why that restriction matters. The numerical charges still
-require the anomaly sums or additional measurements. Nonzero charge for the
-separate exchange experiment remains an input.
+counterexample shows why that restriction matters. The [two-frame pickup tests](FromAxioms/TorusReadings.lean)
+of A19 now imply both ordinary polarization limits and the four vanishing
+charge sums for the measured family. The proof uses a positive number of
+copies. It also supplies compatible fluxes, cell currents for a given meter
+and measure invariance in every regulator background for copies of this
+family. The general regulated tests and the nonzero charge for the separate
+exchange experiment retain their own inputs.

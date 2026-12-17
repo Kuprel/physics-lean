@@ -86,9 +86,12 @@ LightReadings.flat derives the massless coefficients and action symmetry.
 
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
-to permutation. FamilyReadings.measured_cancellation also requires the
-two intensity comparisons. The independent sample hypotheses H048 and
-H049 belong to the alternative argument from static matter.
+to permutation. TorusReadings.polarization_intensities supplies both
+ordinary intensity comparisons from A19.polarization. On a positive
+number of identical copies, TorusReadings.cancellation and
+TorusReadings.measured_charges then give the four vanishing sums and
+the charge list for that sample. H048 and H049 concern the alternative
+argument from static matter.
 
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
@@ -571,10 +574,15 @@ H049  Z * N' ≠ Z' * N
 D03   List FromAxioms.Charges.Kind
       ChiralExperiments.lean:51  ProbeIntensities.lean:21,28
 
-given-polarization-intensities  ·  Two tests on magnetic arrays
----------------------------------------------------------------
+polarization-intensities  ·  Derived from the A19 pickup tests
+--------------------------------------------------------------
 
-Bounds for the two polarization probes
+TorusReadings.trials_iff builds a sequence from finite requests, with
+no required relation between size and frequency. The measured current
+already has a full limit by normalization. One sequence of matching
+clicks identifies it as zero. H050–H055 below record the hypotheses of
+the older conditional proofs. For the two tested arrays they follow
+from the reference margins and pickup comparisons of A19.polarization.
 
 PolarizationReadings.headroom_iff rewrites H050–H054 as a fixed gap
 below saturation for the unshifted detector. For bounded geometric gain
@@ -4799,6 +4807,12 @@ S33l  FromAxioms.SourceNode.A19.familyTest l
       model, with weak response, colourless transition and flip tests
       FamilyReadings.fermion_family, FamilyReadings.traces,
       FamilyReadings.quantization, FamilyReadings.measured_cancellation
+
+S33m  FromAxioms.SourceNode.A19.polarization A B l
+      Finite runs of the two magnetic-torus pickups in two frames with
+      bounded background and ordinary detector readings below saturation
+      TorusReadings.trials_iff, TorusReadings.polarization_intensities,
+      TorusReadings.cancellation, TorusReadings.measured_charges
 
 A20. Forward causality
 ----------------------

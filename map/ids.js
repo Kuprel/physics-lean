@@ -32,6 +32,7 @@
     'given-particle-content': 'pair-freeze-out',
     'given-cast': 'fermion-family',
     'given-fermion-family': 'fermion-family',
+    'given-polarization-intensities': 'polarization-intensities',
     'given-vector-equation': 'two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
     'given-horizon-fields': 'given-horizon-thermometry',

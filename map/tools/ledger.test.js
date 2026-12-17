@@ -82,7 +82,8 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const { rows, columns } = m.ledger();
   for (const [id, ref] of Object.entries({
     'general-spin-statistics': 'PulseStatistics:general_spin_statistics',
-    'gauge-anomaly-cancellation': 'FamilyReadings:measured_cancellation',
+    'gauge-anomaly-cancellation': 'TorusReadings:cancellation',
+    'regulated-anomaly-tests': 'ChiralMeasure:gauge_anomaly_cancellation',
     'leading-gravity-matter-action': 'IntensityAction:leading',
     'light-sheet-record-crossing': 'RecordCrossing:FromAxioms.Spacelike.Sweep.Record.crosses',
     'radiation-entropy-flux-bounds': 'RadiationSheet:FromAxioms.RadiationFluid.Cut.conditions',
@@ -123,7 +124,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     'positive-energy-spectrum': ['given-observer-energy-positivity'],
     'positive-energy-classification': ['given-observer-energy-positivity'],
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
-    'gauge-anomaly-cancellation': ['given-polarization-intensities'],
+    'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
     'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current'],
@@ -132,8 +133,9 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.equal(m.info[id].strict, false, id);
     for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
   }
-  for (const input of ['given-chiral-measure-invariance', 'given-chiral-flux-balance', 'given-frame-detector-sources'])
-    assert.ok(m.info['gauge-anomaly-cancellation'].someRoutes.some(d => d.id === input), input);
+  assert.ok(m.info['gauge-anomaly-cancellation'].strict);
+  for (const input of ['given-chiral-flux-balance', 'given-frame-detector-sources'])
+    assert.ok(m.info['regulated-anomaly-tests'].someRoutes.some(d => d.id === input), input);
   assert.ok(m.info['light-sheet-entropy-bound'].someRoutes.some(d => d.id === 'given-radiation-profile'));
   assert.ok(!bound.strict && bound.ancestors.has('given-opposing-light-sheets'));
   assert.ok(bound.ancestors.has('light-sheet-regularity') && bound.ancestors.has('given-entropy-flux-bounds'));

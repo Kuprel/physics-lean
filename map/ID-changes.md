@@ -6,7 +6,7 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (41)
+## Assumptions (42)
 
 | Former ID | Current ID |
 | --- | --- |
@@ -38,6 +38,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The family scan gives `fermion-family` and the current experiment gives `free-light-mode`. The exchange experiment still needs `given-charged-species`. |
 | `given-cast` | [`fermion-family`](https://kuprel.github.io/physics-lean/#fermion-family) |
 | `given-fermion-family` | [`fermion-family`](https://kuprel.github.io/physics-lean/#fermion-family) |
+| `given-polarization-intensities` | [`polarization-intensities`](https://kuprel.github.io/physics-lean/#polarization-intensities) |
 | `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
 | `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
@@ -252,14 +253,16 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 
 ## Checked links for the three former citations (13)
 
+[`gauge-anomaly-cancellation`](https://kuprel.github.io/physics-lean/#gauge-anomaly-cancellation) covers the measured family. The tests for more general matter have a separate [`regulated-anomaly-tests`](https://kuprel.github.io/physics-lean/#regulated-anomaly-tests) node.
+
 Link IDs use the source and destination separated by `>`. Each link below now has a verified path between named Lean theorems. The three nodes retain their IDs and now link to Lean proofs with explicit hypotheses.
 
 | Former link ID | Current link ID |
 | --- | --- |
 | `spin-statistics>every-spin` | `free-spin-statistics>general-spin-statistics` |
-| `charge>anomalies` | `charge-conservation>gauge-anomaly-cancellation` |
-| `symmetry-group>anomalies` | `charge-lie-algebra>gauge-anomaly-cancellation` |
-| `equivalence>anomalies` | `universal-gravitational-coupling>gauge-anomaly-cancellation` |
+| `charge>anomalies` | `charge-conservation>regulated-anomaly-tests` |
+| `symmetry-group>anomalies` | `charge-lie-algebra>regulated-anomaly-tests` |
+| `equivalence>anomalies` | `universal-gravitational-coupling>regulated-anomaly-tests` |
 | `anomalies>charges` | `gauge-anomaly-cancellation>charge-quantization-from-anomalies` |
 | `charges>formula` | `charge-quantization-from-anomalies>leading-gravity-matter-action` |
 | `symmetry-group>formula` | `charge-lie-algebra>leading-gravity-matter-action` |

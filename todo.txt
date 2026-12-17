@@ -15,11 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-polarization-intensities
-  On the two physical magnetic-torus arrays, I(+1)−I(0) and I(−1)−I(0) tend
-  to zero as the arrays grow. For fixed geometry and a bounded common offset,
-  the closed-flux tests suffice. A growing offset can violate the limits.
-
 given-charged-species
   A species of nonzero electric charge exists for the like-charge exchange
   experiment.

@@ -1,4 +1,4 @@
-import FromAxioms.FamilyReadings
+import FromAxioms.TorusReadings
 import FromAxioms.NeutralSpectrum
 import FromAxioms.GaugeCurvature
 import FromAxioms.EinsteinFrame
@@ -12,7 +12,7 @@ import FromAxioms.HeavySector
 Run from the Lean directory.
 
 ```sh
-lake build FromAxioms.FamilyReadings FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.EinsteinFrame \
+lake build FromAxioms.TorusReadings FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.EinsteinFrame \
   FromAxioms.LeadingOperators FromAxioms.DiracVariation FromAxioms.HeavySector
 lake env lean CheckCitedLinks.lean
 ```
@@ -26,7 +26,7 @@ Einstein-frame calculation of the scalar-curvature coupling.
 
 The checks apply to the statements in the imported modules. In particular
 the family calculation uses the A19 scan and two polarization probes.
-The earlier regulated Ward argument is also checked. The exchange argument
+The earlier intensity and regulated Ward arguments are also checked. The exchange argument
 uses positive two-point spectral data and the action analysis specifies
 the field content, derivative order and allowed contractions.
 -/
@@ -34,14 +34,14 @@ open Lean Elab Command FromAxioms
 
 run_cmd do
   let checks : Array (String × Name × Name) := #[
-    ("charge-conservation>gauge-anomaly-cancellation",
+    ("charge-conservation>regulated-anomaly-tests",
       ``HigherSpin.spin_one_charge_conservation, ``RegulatedWard.test_iff),
-    ("charge-lie-algebra>gauge-anomaly-cancellation",
+    ("charge-lie-algebra>regulated-anomaly-tests",
       ``Links.definite_charge_commutator, ``NeutralSpectrum.full),
-    ("universal-gravitational-coupling>gauge-anomaly-cancellation",
+    ("universal-gravitational-coupling>regulated-anomaly-tests",
       ``HigherSpin.spin_two_equivalence_principle, ``UniversalWard.four_iff),
     ("gauge-anomaly-cancellation>charge-quantization-from-anomalies",
-      ``FamilyReadings.measured_cancellation, ``FamilyReadings.measured_charges),
+      ``TorusReadings.cancellation, ``TorusReadings.measured_charges),
     ("free-spin-statistics>general-spin-statistics",
       ``SpinStatistics.spacelike_can_be_reversed, ``SmearedSpin.covariant_exchange),
     ("charge-quantization-from-anomalies>leading-gravity-matter-action",
@@ -72,7 +72,9 @@ run_cmd do
     audit t
   -- Keep checking the original alternative after changing the map's main proof.
   let ward := ("regulated Ward argument", ``UniversalWard.four_iff, ``ChargeTests.quantization)
-  for (label, source, target) in checks.push ward do
+  let intensities := ("given intensity comparisons", ``FamilyReadings.measured_cancellation,
+    ``FamilyReadings.measured_charges)
+  for (label, source, target) in (checks.push ward).push intensities do
     subjects := subjects.insert target.getPrefix
     audit source
     audit target
@@ -96,7 +98,7 @@ run_cmd do
           break
         unless seen.contains dep do todo := todo.push (dep,dep :: path)
     unless found do throwError "No compiled dependency from {target} to {source} for {label}"
-  IO.println s!"Verified {checks.size} map dependencies and the regulated Ward argument"
+  IO.println s!"Verified {checks.size} map dependencies and both earlier charge arguments"
   let mut count := 0
   for (n, info) in env.constants do
     if info.isTheorem && subjects.contains (privateToUserName n).getPrefix then

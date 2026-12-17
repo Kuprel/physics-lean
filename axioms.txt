@@ -28,7 +28,8 @@ clauses of A19 and A21. They apply to the same experiment and event pairs.
 HilbertClocks.lean, ChannelReadings.lean, CollisionCell.lean,
 LocalGenerators.lean, FrameReadings.lean, MassReadings.lean,
 MetricReadings.lean, VectorReadings.lean, LightReadings.lean,
-FamilyReadings.lean and WaveReadings.lean state the experiment-specific clauses below.
+FamilyReadings.lean, TorusReadings.lean and WaveReadings.lean state the
+experiment-specific clauses below.
 ScatteringProbes.lean and ScatteringReadings.lean define the isolated
 scattering tests. LaboratoryNames.lean defines the optional presentations
 of controls and bit charts under A10 and A6.
@@ -186,6 +187,7 @@ FromAxioms.SourceNode.A19.nullChart
 FromAxioms.SourceNode.A19.flux
 FromAxioms.SourceNode.A19.currentTest
 FromAxioms.SourceNode.A19.familyTest
+FromAxioms.SourceNode.A19.polarization
 FromAxioms.SourceNode.A19.scattering
 FromAxioms.SourceNode.A19.scatteringFrames
 The same local protocol and event have the same probability in every local
@@ -303,6 +305,24 @@ give a nonzero weak reading. Exactly one colourless multiplet exhibits
 a weak transition. Handedness flips pair the two sides at equal electric
 charge, colour multiplicity and colour label. The only allowed exception
 is one unpaired upper state of a responding colourless left multiplet.
+
+Use two magnetic-torus arrays with the same matter list, at weak
+settings 0 and 1 respectively. Each crossing has a normalized profile.
+At the reference polarization of each ordinary detector the click
+probability stays below 1 by a fixed positive margin at every size.
+For a signal z the click probability is |z|² / (1 + |z|²).
+
+For each array and every requested minimum size N and frequency bound
+ε > 0, a run is available at some size n ≥ N and some 0 < ω < ε.
+A separate pickup carries the sum of the signed crossing charges
+divided by the square of the array area on one time-directed line at
+rest. Compare the same binary click in the reference frame and the
+frame obtained by the unit transverse null rotation fixing the ray.
+In each frame the signal is iω times the sum of the Fourier response
+of that line and a background. The background may vary with the frame
+and run. Its magnitude has one finite bound for the array. The two
+frame descriptions give the same click probability. The comparison is
+on the pickup alone.
 
 In an isolated soft-emission experiment, finitely many on-shell
 particles couple to a null wave with nonzero momentum denominators.
