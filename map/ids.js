@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-fixed-area-capture': 'fixed-area-capture',
     'given-capture-heat-bound': 'capture-heat-bound',
     'given-entropy-flux-bounds': 'entropy-flux-bounds',
     'given-modular-spectrum': 'modular-spectrum',
@@ -45,7 +46,7 @@
     'given-horizon-fields': 'horizon-thermometry',
     'given-horizon-state': 'given-stationary-horizon-correlator',
     'given-entropy-flow': 'entropy-flux-bounds',
-    'given-capture': 'given-fixed-area-capture',
+    'given-capture': 'fixed-area-capture',
     'given-slab': 'given-opposing-light-sheets',
     'given-rt': 'given-ryu-takayanagi',
     'given-cardy': 'modular-spectrum',

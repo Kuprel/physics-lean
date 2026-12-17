@@ -129,6 +129,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   On a twist-free horizon segment ending at a stationary cut, the exact
   area balance gives the first-order Killing flux law and a quadratic
   bound on integrated squared shear under uniform first-order controls.
+* [Closed capture](FromAxioms/ShellReadings.lean) uses the A19 experiment.
+  ShellReadings.fixed_area_capture derives the entropy transferred by
+  a uniform code and bounds the horizon by the area of the enclosing
+  shell. ShellReadings.capacity uses both A19.closedCapture and the
+  independent A19.captureTest to bound the largest readable count.
 * [Entropy flux](FromAxioms/EntropyReadings.lean) compares two finite
   probability distributions. The same estimate gives the initial cut
   and the rate bound after taking the limits of calibrated readings.

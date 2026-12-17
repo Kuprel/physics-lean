@@ -799,3 +799,22 @@ test('the capture heat proof separates optical errors from the entropy trial', (
   for (const name of ['identity', 'error_bound', 'first_law'])
     assert.equal(ctx.window.MAP_DECLS['CaptureReadings:' + name].kind, 'theorem');
 });
+
+test('the closed shell and capture entropy readings give the largest readable count', () => {
+  const id = 'fixed-area-capture', target = 'capture-record-bound';
+  assert.equal(canonical('given-' + id), id);
+  assert.equal(canonical('given-capture'), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  const shell = 'ShellReadings:FromAxioms.SourceNode.A19.closedCapture';
+  assert.equal(links['a19-local-relativity>' + id].path.at(-1), shell);
+  const path = links[id + '>' + target].path;
+  assert.equal(path[0], 'ShellReadings:capacity');
+  assert.equal(path.at(-1), 'ShellReadings:fixed_area_capture');
+  const inputs = ctx.window.MAP_DECLS[path[0]].hyps;
+  assert.ok(inputs.includes(shell));
+  assert.ok(inputs.includes('CaptureReadings:FromAxioms.SourceNode.A19.captureTest'));
+  assert.ok(!inputs.includes('AreaCapacity:Capturable'));
+  assert.ok(!inputs.includes('AreaCapacity:HeatLaw'));
+  assert.equal(links['capture-heat-bound>' + target].path[0], path[0]);
+});

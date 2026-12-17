@@ -124,6 +124,11 @@ On a twist-free horizon segment ending at a stationary cut, the exact
 area balance gives the first-order Killing flux law and a quadratic
 bound on integrated squared shear under uniform first-order controls.
 
+ShellReadings.fixed_area_capture derives the entropy transferred by
+a uniform code and bounds the horizon by the area of the enclosing
+shell. ShellReadings.capacity uses both A19.closedCapture and the
+independent A19.captureTest to bound the largest readable count.
+
 EntropyReadings.entropy_flux_bounds derives the initial and differential
 flux inequalities from A19.fluxTest. The finite relative entropy proof
 precedes both limiting arguments. EntropyReadings.integrated uses the
@@ -4902,6 +4907,11 @@ S33q  FromAxioms.SourceNode.A19.captureTest R G ℏ
       A finite entropy probe measures exterior entropy loss and a
       reference response per unit mass in Hawking temperature units.
       CaptureReadings.heat, CaptureReadings.capacity
+
+S33r  FromAxioms.SourceNode.A19.closedCapture R G A
+      One closed loading protocol per readable code, with perfect
+      input readout, a common final record and conserved mass.
+      ShellReadings.fixed_area_capture, ShellReadings.capacity
 
 A20. Forward causality
 ----------------------

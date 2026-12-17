@@ -34,11 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-fixed-area-capture
-  For a quasistationary capture model with no escaping flux, each readable
-  W-message record admits an available transfer of nonnegative final mass, final
-  area at most A and net entropy loss at least log W (AreaCapacity.Capturable).
-
 given-action-symmetries
   For identical minimal fermion families and one Higgs doublet, the local action
   after integration by parts has the specified Lorentz contractions, gauge

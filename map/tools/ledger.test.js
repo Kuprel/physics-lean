@@ -20,7 +20,8 @@ test('every unproven map link has one column and a cell at its destination', () 
     new Set([...sheets, ...capture, ...alternatives].filter(id => !ids('conditional-area-bound').has(id))));
   for (const id of ['given-localized-record', 'given-closed-entropy-current'])
     assert.ok(sheets.has(id) && !capture.has(id), id);
-  assert.ok(capture.has('given-fixed-area-capture') && !sheets.has('given-fixed-area-capture'));
+  assert.ok(!capture.has('given-fixed-area-capture'));
+  assert.ok(m.info['capture-record-bound'].ancestors.has('fixed-area-capture'));
   assert.ok(!capture.has('given-capture-heat-bound') && m.info['capture-heat-bound'].strict);
   assert.ok(m.unproven.every(e => m.byId[e.from].k !== 'op' && m.byId[e.to].k !== 'op'));
   assert.ok(rows.every(r => r.n.k !== 'op'));

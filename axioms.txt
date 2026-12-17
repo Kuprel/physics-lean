@@ -194,6 +194,7 @@ FromAxioms.SourceNode.A19.taggedPulses
 FromAxioms.SourceNode.A19.boundaryTest
 FromAxioms.SourceNode.A19.fluxTest
 FromAxioms.SourceNode.A19.captureTest
+FromAxioms.SourceNode.A19.closedCapture
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -411,6 +412,13 @@ m. For sufficiently small positive mass increments h, the first reading
 measures the entropy lost outside. The reference response divided by h
 tends to the inverse Hawking temperature at m. The measurement uses
 the resolution limit at each fixed h before taking the small-step limit.
+
+For each readable finite code, a closed loading protocol is available.
+The equally likely inputs have a perfect initial readout. After capture
+every input gives the same fixed exterior record. The sum of transferred
+entropy and exterior record entropy is conserved. The enclosing shell
+has radius r with 4πr² at most the area budget. Its mass m is nonnegative
+and 2Gm ≤ r. The available absorption transfers this mass without loss.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

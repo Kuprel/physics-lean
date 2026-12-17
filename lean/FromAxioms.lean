@@ -1151,6 +1151,7 @@ import FromAxioms.EinsteinForce
 import FromAxioms.EinsteinSheet
 import FromAxioms.EntropyReadings
 import FromAxioms.CaptureReadings
+import FromAxioms.ShellReadings
 import FromAxioms.SphericalVacuum
 import FromAxioms.BirkhoffNull
 import FromAxioms.BirkhoffChart
@@ -1837,6 +1838,7 @@ Each file follows one step of the page.
 | The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity on specified geodesics, including radiation on contracting cuts |
 | The edge | `EntropyReadings` | Finite relative entropy on measured cuts supplies the initial flux and derivative bounds. |
 | The edge | `CaptureReadings` | Quadratic optical error, Killing flux and calibrated heat cost. |
+| The edge | `ShellReadings` | An enclosing shell and exterior readout balance give fixed-area capture. |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KerrChart`, `KerrVacuum`, `KerrHorizon` | Vacuum Ricci tensor, outer horizon, stationary limit, area and surface gravity in ingoing Kerr coordinates |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |

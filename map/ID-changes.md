@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (49)
+## Assumptions (50)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-fixed-area-capture` | [`fixed-area-capture`](https://kuprel.github.io/physics-lean/#fixed-area-capture) |
 | `given-capture-heat-bound` | [`capture-heat-bound`](https://kuprel.github.io/physics-lean/#capture-heat-bound) |
 | `given-entropy-flux-bounds` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |
 | `given-modular-spectrum` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
@@ -51,7 +52,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-horizon-fields` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
 | `given-entropy-flow` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |
-| `given-capture` | [`given-fixed-area-capture`](https://kuprel.github.io/physics-lean/#given-fixed-area-capture) |
+| `given-capture` | [`fixed-area-capture`](https://kuprel.github.io/physics-lean/#fixed-area-capture) |
 | `given-slab` | [`given-opposing-light-sheets`](https://kuprel.github.io/physics-lean/#given-opposing-light-sheets) |
 | `given-rt` | [`given-ryu-takayanagi`](https://kuprel.github.io/physics-lean/#given-ryu-takayanagi) |
 | `given-cardy-state-count` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
