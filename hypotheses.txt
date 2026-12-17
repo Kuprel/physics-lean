@@ -102,6 +102,13 @@ ChargeReadings.maxwell_energy and ChargeReadings.coulomb give the field
 energy and force in the static model. ChargeReadings.electron_charge
 also uses A19.polarization to identify the paired colourless charge.
 
+HorizonReadings.thermometry uses the maximum attainable speed from
+A20, A21 and A21.trials. In the resonant scalar detector the two
+orderings give different rates at equal contact strength. Their ratio
+and the equilibrium Gibbs populations imply both inputs of
+MatterCalibration.thermometer. The continuum result takes a limit of
+normalized packets. Unequal contacts can change the ratio.
+
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.

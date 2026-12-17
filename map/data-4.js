@@ -441,7 +441,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'scalar-vacuum-correlator', k: 'pr', c: 8, r: 11, l: 'Scalar vacuum|normalization', n: 'Vacuum modes', t: 'Scalar vacuum normalization and accelerated correlator', s: 'The edge',
       x: R`The equal-time contact limit fixes the scalar normalization. Lean constructs the spacetime distribution on test functions, including the light cone. Along a uniformly accelerated trajectory the regulated correlator is analytic in the strip. The boundary values have opposite operator order.`,
-      related: ['given-horizon-thermometry', 'kms-boundary-condition'],
+      related: ['horizon-thermometry', 'kms-boundary-condition'],
       lean: ['VacuumModes:two_point', 'VacuumNormalization:canonical_iff', 'VacuumNormalization:canonical_modes', 'VacuumModes:accelerated_eq', 'VacuumModes:analytic', 'VacuumModes:reverse_order', 'TimeSmearing:decay', 'VacuumTest:finite', 'VacuumBoundary:distribution', 'VacuumBoundary:spacetime_limit', 'VacuumBoundary:canonical'],
       d: [] },
 

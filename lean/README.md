@@ -115,6 +115,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   family scan. For every positive charge unit its static Dirac current
   gives positive like-charge exchange. The pickup tests identify the
   charged lepton. The scan alone allows a neutral colourless pair.
+* [Horizon thermometry](FromAxioms/HorizonReadings.lean) computes
+  both rate orderings for one scalar mode. Narrow continuum packets
+  converge to their ratio. A Gibbs detector with a common nonzero
+  contact balances at the same temperature at every positive gap.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

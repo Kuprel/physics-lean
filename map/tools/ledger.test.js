@@ -142,7 +142,9 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const wald = m.info['black-hole-area-entropy'];
   assert.deepEqual(wald.debts.map(d => d.id), ['given-stationary-horizon-geometry']);
   assert.ok(wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
-  assert.ok(wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
+  assert.ok(!wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
+  assert.ok(m.info['horizon-thermometry'].strict);
+  assert.ok(m.info['horizon-temperature'].strict);
   assert.equal(wald.strict, false);
 });
 
@@ -411,7 +413,7 @@ test('all green map results have checked foundations and agree with Status', () 
   const kms = m.byId['kms-boundary-condition'];
   assert.equal(kms.mainProof, 'BisognanoWichmann:temperature');
   assert.ok(kms.lean.includes('BisognanoWichmann:all_observables'));
-  assert.ok(!m.info[kms.id].ancestors.has('given-horizon-thermometry'));
+  assert.ok(!m.info[kms.id].ancestors.has('horizon-thermometry'));
   assert.ok(m.info[kms.id].ancestors.has('given-scalar-wedge-vacuum'));
 });
 

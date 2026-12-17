@@ -579,6 +579,7 @@ import FromAxioms.RindlerProduct
 import FromAxioms.RindlerWaves
 import FromAxioms.RindlerMixing
 import FromAxioms.RindlerThermometer
+import FromAxioms.HorizonReadings
 import FromAxioms.Holography
 import FromAxioms.LightSheets
 import FromAxioms.NullSlab
@@ -1730,6 +1731,7 @@ Each file follows one step of the page.
 | 8 | `ModeCount` | vacuum occupation after a change of modes |
 | 8 | `BoostLaplace`, `BoostSpectrum` | positive inertial frequency of logarithmic waves as distributions on the null line |
 | 8 | `RindlerProduct`, `RindlerWaves`, `RindlerMixing`, `RindlerThermometer` | Klein–Gordon normalization, wedge splitting, both Bogoliubov coefficients and a Bose thermometer for a massless scalar in 1+1 dimensions |
+| 8 | `HorizonReadings` | Excitation and decay, narrow scalar packets and a unique equilibrium temperature |
 | 9 | `QEDGauge`, `QEDScattering` | the gauge principle, the Dirac current, tree amplitudes |
 | 9 | `InvariantChannels`, `OpticalTheorem`, `ScalarPhaseSpace`, `BubbleBoundary`, `ScalarCut` | unitary channel optical theorem with invariant measures and the equal-mass scalar one-loop cut from the parameter logarithm and two-body phase space |
 | 9 | `GradedContraction`, `ContractionLists`, `MatchingEnumeration`, `GradedOrdering`, `TreeDiagrams`, `TreeSymmetry`, `ComponentSigns`, `GraphVacuum`, `DiagramComponents`, `ComponentSplit`, `VacuumCancellation` | graded Wick expansion, tree extraction, relabeling symmetry factors and all-order vacuum normalization in the connected-component expansion |

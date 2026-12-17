@@ -656,3 +656,21 @@ test('the latest Status snapshot counts the same proofs, dependencies and inputs
   assert.equal(current.proofArrows, Object.values(links).filter(e => e.kind === 'proof').length);
   assert.equal(current.missingArrows, 0);
 });
+
+test('the two rate orderings supply the detector reading at the attainable speed', () => {
+  const id = 'horizon-thermometry', old = 'given-' + id;
+  assert.equal(canonical(old), id);
+  assert.equal(canonical('given-horizon-fields'), id);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.deepEqual([...status.leanAxioms[id]], ['a20-forward-causality', 'a21-finite-propagation-speed']);
+  const path = links[id + '>horizon-temperature'].path;
+  assert.equal(path[0], 'HorizonReadings:horizon_temperature');
+  assert.equal(path.at(-1), 'HorizonReadings:thermometry');
+  assert.equal(links['signal-access>' + id].path.at(-1), 'RecordSignals:maximum');
+  for (const thm of path)
+    assert.ok(!ctx.window.MAP_DECLS[thm].hyps.includes('PhysicalInputs:ThermalReading'));
+  for (const n of ['rates', 'calibration', 'unequal_contacts', 'narrow', 'packet_limit', 'continuum'])
+    assert.ok(byId[id].lean.includes('HorizonReadings:' + n));
+  assert.ok(status.assumptionIds.includes('given-stationary-horizon-correlator'));
+});

@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-horizon-thermometry': 'horizon-thermometry',
     'given-free-light-mode': 'free-light-mode',
     'given-wave-spectrum': 'wave-spectrum',
     'given-regular-metric-response': 'regular-metric-response',
@@ -36,7 +37,7 @@
     'given-charged-species': 'charged-species',
     'given-vector-equation': 'two-derivative-electromagnetism',
     'given-local-heat': 'given-jacobson-heat-law',
-    'given-horizon-fields': 'given-horizon-thermometry',
+    'given-horizon-fields': 'horizon-thermometry',
     'given-horizon-state': 'given-stationary-horizon-correlator',
     'given-entropy-flow': 'given-entropy-flux-bounds',
     'given-capture': 'given-fixed-area-capture',

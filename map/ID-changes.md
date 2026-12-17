@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (43)
+## Assumptions (44)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-horizon-thermometry` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
 | `given-free-light-mode` | [`free-light-mode`](https://kuprel.github.io/physics-lean/#free-light-mode) |
 | `given-wave-spectrum` | [`wave-spectrum`](https://kuprel.github.io/physics-lean/#wave-spectrum) |
 | `given-regular-metric-response` | [`regular-metric-response`](https://kuprel.github.io/physics-lean/#regular-metric-response) |
@@ -42,7 +43,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-polarization-intensities` | [`polarization-intensities`](https://kuprel.github.io/physics-lean/#polarization-intensities) |
 | `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
-| `given-horizon-fields` | [`given-horizon-thermometry`](https://kuprel.github.io/physics-lean/#given-horizon-thermometry) |
+| `given-horizon-fields` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
 | `given-entropy-flow` | [`given-entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#given-entropy-flux-bounds) |
 | `given-capture` | [`given-fixed-area-capture`](https://kuprel.github.io/physics-lean/#given-fixed-area-capture) |

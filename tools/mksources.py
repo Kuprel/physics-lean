@@ -839,6 +839,7 @@ ORDER = [
     ('RindlerWaves', '8 · RindlerWaves', 'FromAxioms/RindlerWaves.lean'),
     ('RindlerMixing', '8 · RindlerMixing', 'FromAxioms/RindlerMixing.lean'),
     ('RindlerThermometer', '8 · RindlerThermometer', 'FromAxioms/RindlerThermometer.lean'),
+    ('HorizonReadings', '8 · HorizonReadings', 'FromAxioms/HorizonReadings.lean'),
     ('RindlerCharge', 'Edge · RindlerCharge', 'FromAxioms/RindlerCharge.lean'),
     ('EntropyBalance', 'Edge · EntropyBalance', 'FromAxioms/EntropyBalance.lean'),
     ('SheetCausality', 'Edge · SheetCausality', 'FromAxioms/SheetCausality.lean'),

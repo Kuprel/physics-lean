@@ -169,7 +169,7 @@ window.MAP_BRANCHES = [
     },
     more: [
       "null-generator", "given-scalar-wedge-vacuum", "given-stationary-horizon-geometry",
-      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "given-horizon-thermometry",
+      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },

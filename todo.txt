@@ -15,11 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-horizon-thermometry
-  At a positive detector gap ℏω the scalar field gives an excitation-to-decay
-  ratio exp(−ωτ), where τ is the least positive imaginary proper-time period.
-  The calibrated detector obeys detailed balance at temperature T.
-
 given-ads-einstein-equation
   The AdS metric in the chosen dimension satisfies the vacuum equation G + Λg = 0
   for Λ < 0.
@@ -229,15 +224,6 @@ given-frame-detector-sources
 SOLVED
 ======
 
-particle-hilbert-spaces
-  - For a local positive-energy theory with unique vacuum and local operators
-    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
-    velocity supports extend to incoming and outgoing isometries of asymptotic
-    Fock space.
-  - On a dense invariant domain of smooth vectors, the generators satisfy the
-    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
-    Casimir fixes mass on each irreducible family.
-
 gauge-anomaly-cancellation
   - For one Dirac fermion in an external electromagnetic field, a
     vector-current-preserving regulator gives the axial anomaly. In the chiral
@@ -249,6 +235,15 @@ majorana-charge-quantization
   A nonsingular complex symmetric Majorana mass matrix with distinct singular
   values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
   a nonzero neutrino charge.
+
+particle-hilbert-spaces
+  - For a local positive-energy theory with unique vacuum and local operators
+    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
+    velocity supports extend to incoming and outgoing isometries of asymptotic
+    Fock space.
+  - On a dense invariant domain of smooth vectors, the generators satisfy the
+    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
+    Casimir fixes mass on each irreducible family.
 
 continuous-spin-labels
   For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
