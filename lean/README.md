@@ -123,6 +123,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Boundary spectrum](FromAxioms/BoundaryReadings.lean) evaluates the
+  stress anomaly and rotates local weights on finite periodic grids.
+  Their trace limits give modular symmetry and the two-temperature
+  identity used in the large-energy BTZ count.
 * [Tagged insertions](FromAxioms/TaggedReadings.lean) combine two
   single-site pulse tests on orthogonal tag sectors. A19 supplies
   calibration. A20 and A21 give the spacelike exchange law.

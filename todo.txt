@@ -34,11 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-modular-spectrum
-  The exponential plane-to-cylinder map shifts each chiral conformal weight by
-  −c/24. The torus partition function satisfies Z(τ,τ̄) = Z(−1/τ,−1/τ̄),
-  exchanging thermal and spatial cycles.
-
 given-entropy-flux-bounds
   On each light ray with affine parameter λ and tangent k, the entropy flux
   density s is differentiable, s(0) ≤ −θ(0)/(4Gℏ) and ds/dλ ≤ 2πT(k,k)/ℏ, where θ

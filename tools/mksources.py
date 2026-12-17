@@ -873,6 +873,7 @@ ORDER = [
     ('CardyWindow', 'Edge · CardyWindow', 'FromAxioms/CardyWindow.lean'),
     ('CardyCount', 'Edge · CardyCount', 'FromAxioms/CardyCount.lean'),
     ('BTZCount', 'Edge · BTZCount', 'FromAxioms/BTZCount.lean'),
+    ('BoundaryReadings', 'The edge · BoundaryReadings', 'FromAxioms/BoundaryReadings.lean'),
     ('AdSVacuumEnergy', 'Edge · AdSVacuumEnergy', 'FromAxioms/AdSVacuumEnergy.lean'),
     ('AdSGravity', 'Edge · AdSGravity', 'FromAxioms/AdSGravity.lean'),
     ('VacuumRigidity', 'Edge · VacuumRigidity', 'FromAxioms/VacuumRigidity.lean'),

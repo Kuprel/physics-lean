@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-modular-spectrum': 'modular-spectrum',
     'given-observer-energy-positivity': 'observer-energy-positivity',
     'given-ads-einstein-equation': 'ads-einstein-equation',
     'given-horizon-thermometry': 'horizon-thermometry',
@@ -45,8 +46,8 @@
     'given-capture': 'given-fixed-area-capture',
     'given-slab': 'given-opposing-light-sheets',
     'given-rt': 'given-ryu-takayanagi',
-    'given-cardy': 'given-modular-spectrum',
-    'given-cardy-state-count': 'given-modular-spectrum',
+    'given-cardy': 'modular-spectrum',
+    'given-cardy-state-count': 'modular-spectrum',
     'given-ads-gravity': 'ads-einstein-equation',
     'given-heat': 'given-capture-heat-bound',
     'given-btz': 'given-btz-thermal-reference',

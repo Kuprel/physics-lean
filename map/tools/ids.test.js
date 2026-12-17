@@ -749,3 +749,20 @@ test('free exchange builds the tagged realization from separate pulse readings',
   assert.equal(links['given-free-field-modes>' + id].path[0], path[0]);
   assert.ok(!read('todo.txt').includes('Realize each spacelike free-field vacuum contraction'));
 });
+
+test('the boundary experiment provides the cylinder weights and the BTZ trace identity', () => {
+  const id = 'modular-spectrum', clause = 'BoundaryReadings:FromAxioms.SourceNode.A19.boundaryTest';
+  for (const former of ['given-' + id, 'given-cardy-state-count', 'given-cardy'])
+    assert.equal(canonical(former), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  assert.equal(links['a19-local-relativity>' + id].path.at(-1), clause);
+  const path = links[id + '>cardy-btz-entropy'].path;
+  assert.equal(path[0], 'BoundaryReadings:horizon');
+  assert.equal(path.at(-1), 'BoundaryReadings:thermal');
+  const proof = ctx.window.MAP_DECLS[path[0]];
+  assert.ok(proof.hyps.includes(clause));
+  for (const name of ['exponential', 'rotate_cell', 'finite_sum', 'cycle', 'modular', 'thermal'])
+    assert.equal(ctx.window.MAP_DECLS['BoundaryReadings:' + name].kind, 'theorem');
+});

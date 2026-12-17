@@ -691,8 +691,14 @@ H056  FromAxioms.PremiseLinks.EmptyToFallers c a κ W
       {c a κ : ℝ}  {W : ℂ → ℂ}
       HorizonCalibration.lean:73
 
-given-modular-spectrum  ·  3 checked results on the map
--------------------------------------------------------
+Derived modular spectrum
+-------------------------
+
+BoundaryReadings.spectrum builds D05 from A19.boundaryTest. The shift
+comes from the Schwarzian of the exponential map. The thermal identity
+follows by reindexing both the configurations and the faces at every
+resolution, then taking the common limit. BoundaryReadings.horizon uses
+this spectrum in BTZCount.horizon.
 
 Modular spectrum data
 
@@ -4867,6 +4873,12 @@ S33n  FromAxioms.SourceNode.A19.taggedPulses R K Ω D κ lam ε ζ
       The two orderings read the separate mode contributions. Local pulse
       sequences calibrate the matrix elements on each tag sector.
       TaggedReadings.realizes, TaggedReadings.exchange
+
+S33o  FromAxioms.SourceNode.A19.boundaryTest c T
+      Plane vacuum and anomalous stress calibration, summability, local
+      rotation of each plaquette and convergence to the thermal trace.
+      BoundaryReadings.shift, BoundaryReadings.modular,
+      BoundaryReadings.modular_spectrum, BoundaryReadings.horizon
 
 A20. Forward causality
 ----------------------

@@ -191,6 +191,7 @@ FromAxioms.SourceNode.A19.polarization
 FromAxioms.SourceNode.A19.scattering
 FromAxioms.SourceNode.A19.scatteringFrames
 FromAxioms.SourceNode.A19.taggedPulses
+FromAxioms.SourceNode.A19.boundaryTest
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -368,6 +369,23 @@ reproduces the matrix elements of that insertion on each input tag to
 arbitrary accuracy as the sequence advances. The first site flips the tag.
 The second site preserves the tag and uses relative factor −ζ on the
 second copy for the tested exchange convention ζ.
+
+For the conformal boundary experiment, take positive central charge c
+and two nonnegative plane weights for each state, with a common vacuum
+of weight zero. For each chirality with weight h, the stress on the
+plane is h/z². In the exponential coordinate z = f(x) = exp(x) the
+cylinder energy reads the transformed stress
+  f′² h/f² + (c/12) [f‴/f′ − (3/2)(f″/f′)²].
+
+The thermal sum converges at every pair of positive inverse temperatures.
+For complex inverse temperatures b,d with positive real parts, its trace
+is the limit on successively finer periodic square grids of the sum over
+finite vertex labels of the product of local square weights. For a single
+square, turning the two cycles through a quarter turn preserves its weight
+when the four corner labels are rotated with it. In units with spatial
+period 2π, exchanging the period with b and restoring the spatial period
+uses 4π²/b, and likewise for d. The same grid and label set serve both
+orientations at each resolution.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

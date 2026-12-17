@@ -124,14 +124,18 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.ok(m.info[id].ancestors.has('a22-energy-lower-bound'));
     assert.deepEqual(m.info[id].debts, []);
   }
+  for (const id of ['modular-spectrum', 'cardy-btz-entropy']) {
+    assert.ok(m.info[id].ancestors.has('a19-local-relativity'));
+    assert.deepEqual(m.info[id].debts, []);
+  }
+  assert.ok(m.info['modular-spectrum'].strict);
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
-    'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current'],
-    'cardy-btz-entropy': ['given-modular-spectrum']
+    'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current']
   })) {
     assert.equal(m.info[id].strict, false, id);
     for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
