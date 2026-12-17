@@ -873,11 +873,15 @@ ${find}
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
     if (n.k === 'logic') {
-      const title = 'Math Axioms (Standard 3 Lean)', names = window.MapModel.STANDARD.join('  ·  ');
-      const fs = Math.min(76, 25 / k, width * 100 / measure(title, '750 100px ' + DISPLAY));
-      const small = Math.min(48, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
-      return small * k < 5.5 ? [{ t: title, k: 'logic-title', fs: Math.min(110, 1.5 * fs) }] :
-        [{ t: title, k: 'logic-title', fs }, { t: names, k: 'code', fs: small }];
+      const names = window.MapModel.STANDARD.join('  ·  ');
+      const small = Math.min(44, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
+      const showNames = small * k >= 5.5;
+      const room = b.h - 22 - (showNames ? small * 1.28 : 0);
+      const widest = Math.max(...claim.map(t => measure(t, '750 100px ' + DISPLAY)));
+      const fs = Math.min(25 / k, width * 100 / widest, room / (claim.length * 1.15));
+      const lines = claim.map(t => ({ t, k: 'logic-title', fs, lh: 1.15 * fs }));
+      if (showNames) lines.push({ t: names, k: 'code', fs: small });
+      return lines;
     }
     if (isFar(k)) {
       if (n.k === 'ax') {

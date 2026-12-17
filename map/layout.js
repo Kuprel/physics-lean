@@ -4,7 +4,7 @@
   // Reserve space outside both axiom columns for the vertical headings.
   const labelSpace = 144;
   const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
-    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace, ROOTW: 1490, ROOTH: 186 };
+    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace, ROOTW: 1490, ROOTH: 244 };
 
   // More room for links that fan out from the axioms and the main results.
   // The open problems have no incoming arrows and can sit closer together.
