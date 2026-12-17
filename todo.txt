@@ -44,6 +44,21 @@ anti-de-sitter-metric
   - In the AdS Poincaré metric, the Maxwell field equations imply covariant
     current conservation and the electromagnetic stress balance law.
 
+horizon-temperature
+  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
+    observer horizon radius is √(3/Λ) in units c = 1.
+  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
+    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
+  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
+    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
+    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
+    −1/3. For w = −1 the exponential solution has only a future event horizon.
+
+geodesic-motion
+  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
+  conservation and no absorption the luminosity and angular diameter distances
+  obey D_L = (1+z)² D_A.
+
 static-source-interaction
   For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
   conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
@@ -84,6 +99,16 @@ one-photon-coulomb-law
   independently of their profiles to QEDCoulomb.potential and
   QEDCoulomb.coulomb_force.
 
+bekenstein-bound
+  For a localized wedge excitation with finite relative entropy, the
+  vacuum-subtracted entropy is at most the change in boost modular energy. A
+  size–energy bound follows for nonnegative energy density supported a bounded
+  distance from the wedge edge.
+
+colour-singlet-charges
+  For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
+  minus the per-flavour quark condensate in the chiral limit.
+
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
   signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,
@@ -93,27 +118,6 @@ ads3-boundary-reconstruction
   The local AdS₃ reconstruction descends to the boundary cylinder for periodic
   chiral data. The holonomies of constant-stress solutions distinguish global AdS
   from BTZ quotients.
-
-horizon-temperature
-  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
-    observer horizon radius is √(3/Λ) in units c = 1.
-  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
-    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
-  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
-    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
-    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
-    −1/3. For w = −1 the exponential solution has only a future event horizon.
-
-geodesic-motion
-  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
-  conservation and no absorption the luminosity and angular diameter distances
-  obey D_L = (1+z)² D_A.
-
-bekenstein-bound
-  For a localized wedge excitation with finite relative entropy, the
-  vacuum-subtracted entropy is at most the change in boost modular energy. A
-  size–energy bound follows for nonnegative energy density supported a bounded
-  distance from the wedge edge.
 
 brown-henneaux-central-charge
   The integrable classical charges on the asymptotic AdS₃ boundary circle have two
@@ -129,10 +133,6 @@ ads-scalar-modes
   - For a scalar in global AdS with reflecting boundary conditions, the energy is
     stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
-
-colour-singlet-charges
-  For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
-  minus the per-flavour quark condensate in the chiral limit.
 
 light-and-gravity-wave-speed
   In transverse traceless gauge, freely falling masses separated along n have
@@ -170,11 +170,11 @@ hydrogen-spectrum
   - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a
     fixed 2p state the leading decay rate to 1s is ω³|⟨1s|e𝐫|2p⟩|²/(3πε₀ℏc³),
     where ℏω is the energy difference.
-  - The attractive Coulomb energy form on L²(ℝ³) defines a Hamiltonian whose
-    negative eigenspaces are the spans in Hydrogen.span_regular, each of dimension
-    n² before spin.
-  - The Coulomb essential spectrum is [0,∞). The radial continuum spectral measure
-    has no positive bound-state atoms.
+  - CoulombMoments.dimension_L2 verifies n² independent hydrogen states in L².
+    To exhaust the negative eigenspaces, derive the moment recurrence,
+    uniqueness and domain inclusions in Lean from the Coulomb form.
+  - Formalize the essential spectrum [0,∞) and absence of positive radial
+    atoms using the resolvent and dilation arguments in lean/HydrogenMoments.md.
   - Separating the centre of mass for an electron and a finite-mass nucleus gives
     reduced mass μ = mM/(m+M). The leading isotope shift is the corresponding
     change in transition energies.
@@ -295,6 +295,13 @@ lorentz-force
 electron-g-factor
   The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).
 
+vacuum-energy-gravity
+  For a fixed positive observational interval J, there exists a generally
+  covariant matter and gravity model with a cutoff-independent late-time expansion
+  rate H > 0 and 3H² ∈ J. Adding any constant to the matter Lagrangian at fixed
+  gravitational parameters leaves H unchanged while a localized positive mass
+  retains a nonzero gravitational response.
+
 UNSOLVED
 ========
 
@@ -338,14 +345,35 @@ planck-scale-graviton-dispersion
   fixed by the dynamics uniformly over regulators.
 
 black-hole-evaporation-unitarity
-  For each input dimension d ≥ 2 there is a family of sequential isometries
-  emitting n packets without an AdS boundary. For all large n the final interior
-  is one-dimensional and radiation preserves the input isometrically, with zero
-  entropy for pure inputs. For every fixed k the trace distance of each k-packet
-  marginal from the product of its Hawking Gibbs states tends to zero uniformly
-  over inputs and packet subsets. The energy-conserving version requires
-  temperatures set by the evolving mass and interior dimension at most
-  exp(A/(4Gℏ)) at every remaining horizon area A.
+  Does black-hole evaporation return the entire quantum state of the collapsing
+  matter to the original asymptotic region? Consider isolated collapse to a
+  large, neutral, nonrotating black hole in four-dimensional asymptotically
+  flat spacetime. Specify a microscopic theory independently of the proposed
+  radiation map. Calibrate the incident fields against an independent free
+  source in the distant past. Show that the incident measurements distinguish
+  any two distinct pure states in the collapse sector.
+  Recover Einstein gravity coupled to quantum fields at low energies. During
+  slow evaporation at M ≫ √(ℏ/G), derive the leading Hawking flux at
+  T_H(M) = ℏ/(8πGM), including greybody factors, and the resulting mass loss
+  (c = k_B = 1).
+  Follow the same dynamics through the endpoint. Derive the map Φ from the
+  full collapse sector to all outgoing matter and gravitational radiation in
+  the original region, including soft modes. Account for correlations with
+  any inaccessible degrees of freedom. Justify the order of the late-time and
+  regulator limits. Track total probability and energy through both. Show
+  that no finite amount of energy escapes the limit in events of vanishing
+  probability at arbitrarily high energy. Give a local measurement of a
+  surviving object that is quiet before the incoming pulse arrives. Include
+  any localized degrees of freedom with zero energy in this test.
+  Prove or disprove that no remnant survives and a single isometry V satisfies
+  V U_in(t) = U_out(t) V for the physical time translations at every t and
+  (Φ ⊗ id_R)(ρ) = (V ⊗ I_R)ρ(V† ⊗ I_R)
+  for every joint state ρ of the collapse sector and an arbitrary external
+  reference system R of finite dimension. This includes relative phases
+  between states with identical asymptotic charges. A thermal spectrum or
+  one Page curve is insufficient. A counterexample must meet the same
+  collapse, radiation and limit requirements. See lean/EvaporationProblem.md
+  for a precise scalar and gravity formulation and the remaining obligations.
 
 bulk-boundary-stress-matching
   In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
@@ -399,13 +427,6 @@ cosmological-horizon
   by that observer, log W ≤ π/(GℏH²), including the preparations’ stress in the
   metric evolution.
 
-vacuum-energy-gravity
-  For a fixed positive observational interval J, there exists a generally
-  covariant matter and gravity model with a cutoff-independent late-time expansion
-  rate H > 0 and 3H² ∈ J. Adding any constant to the matter Lagrangian at fixed
-  gravitational parameters leaves H unchanged while a localized positive mass
-  retains a nonzero gravitational response.
-
 critical-3d-ising-limit
   For the zero-field critical nearest-neighbour Ising model on the infinite cubic
   lattice, normalize the magnetization field to unit variance against a fixed
@@ -452,3 +473,80 @@ exact-ads-cft
   vacua, intertwining time evolution and conjugating the specified bulk
   observables to their boundary partners. Normalized generating functionals agree
   for every smooth compactly supported source.
+
+magic-state-threshold
+  Can a Clifford circuit distil a cleaner magic state at the noise threshold
+  of the five-qubit protocol? Let A = X + Y + Z for the Pauli matrices and
+  ρ = (I + A/√7)/2. There exist n ≥ 1 and an n-qubit Clifford unitary U such
+  that applying U to ρ⊗ⁿ and projecting the last n−1 qubits onto the all-zero
+  word leaves an unnormalized first qubit σ with tr σ > 0 and
+  √7 tr(Aσ) > 3 tr σ.
+
+toric-code-threshold
+  Can the toric code suppress logical errors at a 10.8% phase error rate?
+  On the L × L square torus let each edge independently suffer a Z error
+  with probability 27/250. Let E be the resulting edge chain over 𝔽₂.
+  There are decoders D_L using only the exact vertex syndrome ∂₁E such that
+  Pr[E + D_L(∂₁E) ∉ im ∂₂] → 0 as L → ∞, where ∂₂ maps each face to its
+  boundary edges.
+
+moore-read-gap
+  Does the energy needed to excite the Moore-Read state stay bounded away
+  from zero as the system grows? For even N ≥ 4 set 2S = 2N−3. On the
+  antisymmetric N-electron subspace of the spin-S orbital shell on the
+  sphere, let H_N be the sum over unordered triples of their orthogonal
+  projectors onto total angular momentum 3S−3, each with coefficient one.
+  Some Δ > 0 independent of N satisfies spec(H_N) ∩ (0,Δ) = ∅ for all such N.
+
+hubbard-d-wave-order
+  Does the repulsive Hubbard model sustain long-range d-wave pairing at
+  zero temperature? Take an L × L square torus with 8 dividing L, only
+  nearest-neighbour hopping t = 1, on-site repulsion U = 8 and exactly
+  7L²/8 electrons. Let P_L project onto the entire ground space in this
+  sector. For the two unit lattice steps e₁,e₂ and annihilation operators c,
+  set B(x,y) = cₓ↑cᵧ↓ − cₓ↓cᵧ↑ and D = ∑ₓ [B(x,x+e₁) − B(x,x+e₂)].
+  Some δ > 0 satisfies tr(P_L D†D) ≥ δ L⁴ tr(P_L) for every sufficiently
+  large such L.
+
+proton-decay-form-factor
+  If a new interaction can turn a proton into a positron and a neutral pion,
+  is the required strong-interaction amplitude nonzero? Take SU(3) lattice
+  QCD with the Wilson gauge action, overlap quarks, θ = 0, no electromagnetism
+  and positive u,d,s masses with m_u = m_d. Tune the light and strange masses
+  so that m_π/m_p → 135/938 and m_K/m_p → 495/938. For the colour singlet
+  O = ε_{abc}(u_aᵀ C P_R d_b) P_L u_c, use the same chiral normalization in
+  ⟨0|O|p⟩ = A P_L u_p and
+  ⟨π⁰(k)|O|p(p)⟩ = P_L [W₀(q²) + (γ·q/m_p) W₁(q²)] u_p, q = p − k.
+  Derive the on-shell form factors from the lattice correlation functions,
+  taking infinite volume before zero lattice spacing. Prove that this tuning
+  exists with A ≠ 0 and that m_p |W₀(0)| / |A| has a finite positive limit.
+
+kitaev-supersymmetry-restoration
+  At what interaction strength does a chain of Majorana fermions recover
+  supersymmetry? On a ring of L ≥ 3 sites let bⱼ,cⱼ be Hermitian Majorana
+  operators on L fermion modes. Each squares to I and distinct operators
+  anticommute. With indices modulo L and 0 ≤ α ≤ 1/2, set
+  Q_L(α) = ∑ⱼ [(1−α)bⱼ + iα bⱼ bⱼ₊₁ cⱼ] and H_L(α) = Q_L(α)²/2.
+  Prove that e(α) = lim_{L→∞} λ_min(H_L(α))/L exists throughout this interval
+  and there is an α_c strictly between 0.46 and 0.47 such that e(α) > 0 for
+  α < α_c and e(α) = 0 for α ≥ α_c.
+
+ikkt-three-extended-directions
+  Can ten equivalent directions spontaneously separate into three large
+  directions and seven smaller ones? In the Euclidean SU(N) IKKT matrix
+  integral use ten traceless Hermitian matrices X₁,…,X₁₀, the full complex
+  fermion Pfaffian and bosonic action −(N/4) ∑_{i,j} tr([Xᵢ,Xⱼ]²).
+  Add (Nε/2) ∑ᵢ mᵢ tr(Xᵢ²) to the action for ε > 0 and m = (1,2,…,10).
+  Form rᵢ = ⟨tr(Xᵢ²)⟩ / ∑ⱼ ⟨tr(Xⱼ²)⟩. Prove that taking N → ∞ first and
+  then ε ↓ 0 gives well-defined real limits Rᵢ with
+  R₁ = R₂ = R₃ > max{R₄,…,R₁₀} and all Rᵢ > 0.
+
+bfss-thermal-energy
+  Can a matrix model reproduce the low-temperature energy of a black
+  zero-brane directly from quantum mechanics? In the U(N) BFSS model set
+  the 't Hooft coupling λ = 1. Use its supersymmetric BMN mass deformation
+  H_{N,μ} with μ > 0, in the conventions of arXiv:2210.04881, Eqs. (3.1–3.4).
+  With traces over gauge singlets, set E(N,μ,T) = tr(H exp(−H/T))/tr(exp(−H/T))
+  for H = H_{N,μ} and T > 0. Prove that the successive limits exist and
+  lim_{T↓0} lim_{μ↓0} lim_{N→∞} E(N,μ,T)/(N² T^(14/5))
+  = (9/14) [4¹³ · 15² · (π/7)¹⁴]^(1/5).

@@ -283,6 +283,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `dark-matter` | [`scalar-dark-matter`](https://kuprel.github.io/physics-lean/#scalar-dark-matter) |
 | `baryon-asymmetry` | [`heavy-neutrino-baryogenesis`](https://kuprel.github.io/physics-lean/#heavy-neutrino-baryogenesis) |
 | `cosmological-constant` | [`vacuum-energy-gravity`](https://kuprel.github.io/physics-lean/#vacuum-energy-gravity) |
+| `vacuum-energy` | [`vacuum-energy-gravity`](https://kuprel.github.io/physics-lean/#vacuum-energy-gravity) |
 | `joint-records` | [`jointly-accessible-records`](https://kuprel.github.io/physics-lean/#jointly-accessible-records) |
 | `heat-cost` | [`correlated-bath-heat-cost`](https://kuprel.github.io/physics-lean/#correlated-bath-heat-cost) |
 | `imperfect-decoding` | [`imperfect-decoding-entropy`](https://kuprel.github.io/physics-lean/#imperfect-decoding-entropy) |

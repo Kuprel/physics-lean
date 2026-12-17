@@ -149,7 +149,7 @@ window.MAP_BRANCHES = [
     },
     more: [
       "normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data",
-      "adm-mass", "spherical-vacuum", "schwarzschild-orbits",
+      "adm-mass", "spherical-vacuum", "schwarzschild-orbits", "vacuum-energy-gravity",
       "static-response",
       "collision-tests", "connected-collisions",
       "static-signal-tail",

@@ -6,15 +6,18 @@ import FromAxioms.HilbertClocks
 import FromAxioms.ChannelReadings
 import FromAxioms.CollisionCell
 import FromAxioms.LocalGenerators
+import FromAxioms.PencilReadout
 import FromAxioms.VectorReadings
 import FromAxioms.LightReadings
 import FromAxioms.FamilyReadings
 import FromAxioms.PolarizationReadings
 import FromAxioms.TorusReadings
 import FromAxioms.ChargeReadings
+import FromAxioms.ChargeApplications
 import FromAxioms.VectorApplications
 import FromAxioms.ScatteringProbes
 import FromAxioms.ScatteringReadings
+import FromAxioms.CollisionReadout
 import FromAxioms.ScatteringExample
 import FromAxioms.ScatteringSources
 import FromAxioms.FieldCalibration
@@ -22,7 +25,9 @@ import FromAxioms.MetricReadings
 import FromAxioms.FrameReadings
 import FromAxioms.MassReadings
 import FromAxioms.ParticleReadings
+import FromAxioms.MirrorReadout
 import FromAxioms.WaveReadings
+import FromAxioms.WaveApplications
 import FromAxioms.ChartSymmetries
 import FromAxioms.MatterCalibration
 import FromAxioms.ProbeIntensities
@@ -861,6 +866,7 @@ import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
 import FromAxioms.AdSBoundary
 import FromAxioms.AdSReadings
+import FromAxioms.BoundaryTransport
 import FromAxioms.AdSStress
 import FromAxioms.GaussianSplit
 import FromAxioms.CutoffForm
@@ -1496,11 +1502,17 @@ import FromAxioms.RindlerReadings
 import FromAxioms.HeatReadings
 import FromAxioms.CaptureReadings
 import FromAxioms.ShellReadings
+import FromAxioms.TestedCapacity
 import FromAxioms.StorageReadings
 import FromAxioms.SealedReadings
 import FromAxioms.SlabReadings
 import FromAxioms.RadiationReadings
 import FromAxioms.SphericalVacuum
+import FromAxioms.VacuumSource
+import FromAxioms.Vaidya
+import FromAxioms.VacuumPulse
+import FromAxioms.VacuumExpansion
+import FromAxioms.VacuumEnergy
 import FromAxioms.BirkhoffNull
 import FromAxioms.BirkhoffChart
 import FromAxioms.OrbitRadial
@@ -1622,6 +1634,7 @@ import FromAxioms.BitRotations
 import FromAxioms.ObserverParticles
 import FromAxioms.ObserverReadings
 import FromAxioms.OperationalEntropy
+import FromAxioms.ThermalReadout
 import FromAxioms.OperationalOdds
 import FromAxioms.LaboratoryDevices
 import FromAxioms.MassiveExpansion
@@ -1664,6 +1677,7 @@ import FromAxioms.FieldLocality
 import FromAxioms.PulseCausality
 import FromAxioms.TaggedReadings
 import FromAxioms.ModeReadings
+import FromAxioms.ModeApplications
 import FromAxioms.RayEmission
 import FromAxioms.FrameDetector
 
@@ -1788,16 +1802,19 @@ Each file follows one step of the page.
 | 6 | `HilbertClocks` | Stationary Hilbert propagation and Stone's generator from measured comparisons |
 | 9 | `ScatteringProbes` | Small-perturbation tests for internal and external inverses |
 | 9 | `ScatteringReadings` | Phase measurements, soft scattering and frame comparisons |
+| 9 | `CollisionReadout` | Polarization shifts and signed coupling constraints in a calibrated collision |
 | 9 | `ScatteringExample` | A four-particle experiment with a nonzero soft pole |
 | 9 | `ChannelReadings` | Limits of screen readings and binary collision tests |
 | 9 | `CollisionCell` | Momentum exchange, connected species and a common nonzero spin-two coupling |
 | 11 | `LocalGenerators` | Positive-length null generators from smooth local chart data |
+| 11 | `PencilReadout` | Screen trace, deviation and area loss in the same null chart |
 | 9, 11 | `VectorReadings`, `VectorApplications` | Flux calibration, spectral energy trials and their applications |
 | 9 | `LightReadings` | Static current measurements, free light modes and the low-energy Maxwell equation |
 | 10 | `FamilyReadings` | Chiral multiplets from a minimal family scan and charge tests for the measured list |
 | 10 | `PolarizationReadings` | Polarization shifts from a two-frame detector, the fixed-geometry bound and a saturation counterexample |
 | 10 | `TorusReadings` | Finite A19 pickup tests, the measured family charges and compatible cell currents |
 | 10 | `ChargeReadings` | A paired charged species from the scan, its Dirac current and the static exchange sign |
+| 10 | `ChargeApplications` | Singlet charges and local phase covariance for the scanned family |
 | Across steps | `SignalCalibration`, `ScatteringSources` | Signal access, frame comparisons, scattering predictions and collision tests |
 | Across steps | `FieldCalibration`, `MatterCalibration`, `ProbeIntensities` | Weak response, stationary evolution, static light modes, thermometry and polarization shifts |
 | Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |
@@ -2409,6 +2426,7 @@ Each file follows one step of the page.
 | The edge | `HeatReadings` | A common thermal clock and intensity comparisons yield both radiation bounds. Reversible probe counts and the two calibration limits give local heat balance. |
 | The edge | `CaptureReadings` | Quadratic optical error, Killing flux and calibrated heat cost. |
 | The edge | `ShellReadings` | An enclosing shell and exterior readout balance give fixed-area capture. |
+| The edge | `TestedCapacity` | Readable counts under the finite sweep and closed capture tests |
 | The edge | `StorageReadings` | For a finite array the A19.storage test reads joint entropy in cells within the ray lengths. The uniform message marginal bounds individual probabilities. This supplies the record used in the crossing theorem. |
 | The edge | `SealedReadings` | On an A19.sealedArray, finite entropy probes give the local second law. End flow vanishes and transverse exchanges cancel in pairs. The resulting closed current transports the stored message and supports the area estimate with the separate optical tests. |
 | The edge | `SlabReadings` | The two A19 scans agree on initial entropy and production. Sealed balance gives equal totals. The maximum of the two reflected focusing profiles gives their least common allowance. A finite boost rescales the two fluxes and width. |
@@ -2422,6 +2440,7 @@ Each file follows one step of the page.
 | The edge | `KruskalReadings` | Normalize Killing time with the advanced chart. The scaling limit on separated probes is the Rindler correlation. |
 | The edge | `BlackHoleReadings` | Construct the regular scalar state for the A19 packet experiment on extended Schwarzschild. Its exterior and its scaling limit give the same thermal time. |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
+| The edge | `VacuumSource`, `Vaidya`, `VacuumPulse`, `VacuumExpansion`, `VacuumEnergy` | A covariant null dust model with a trace-free source, a fixed positive expansion rate and a nonzero tidal response to localized mass |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `BirkhoffNull`, `BirkhoffChart` | Birkhoff uniqueness in double-null coordinates, including regular horizons and the bifurcation sphere |
 | The edge | `OrbitRadial` | Schwarzschild first integrals, circular orbits, weak-field precession, light bending and the one-way logarithmic delay |
@@ -2438,6 +2457,7 @@ Each file follows one step of the page.
 | The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `AdSReadings` | unique cosmological constant and propagation of the two boundary profiles |
+| The edge | `BoundaryTransport` | Transported boundary profiles, uniqueness of the metric and the classical central term |
 | The edge | `VacuumRigidity` | the AdS radius in all dimensions and constant curvature of every three-dimensional vacuum |
 | The edge | `AdSStress` | boundary stress tensors and uniqueness of the metric |
 | The edge | `GaussianSplit`, `CutoffForm`, `YorkMomentum`, `RegulatedAction` | Gaussian decomposition, extrinsic curvature and the metric variation of the regulated action |
@@ -2461,6 +2481,7 @@ Each file follows one step of the page.
 | 9 | `WeakFrames`, `WeakAlignment`, `WeakPlane`, `WeakClassification` | derive the two-parameter conserved quadratic symbol from Lorentz covariance and symmetry |
 | 9 | `MetricReadings` | the weak metric response as a derivative of calibrated finite readings |
 | 9 | `WaveReadings` | observable packets, the energy floor and the linearized Einstein operator |
+| 9 | `WaveApplications` | Scalar electric vertex and null propagation in the measured responses |
 | 9 | `WeakTaylor`, `WeakLimit`, `WeakResponse` | derive the long-wavelength limit of a smooth response and bound the fourth-order error in every direction |
 | 9 | `WeakSpectrum`, `WeakShear` | a positive spectral representation of one shear measurement forces a nonzero quadratic term and fixes its coefficient |
 | 9 | `WeakProfile`, `WeakExamples` | a nonreciprocal model with a massive correction and a fourth-order counterexample to symmetry alone |
@@ -2486,6 +2507,7 @@ Each file follows one step of the page.
 | 8 | `PulseCausality` | applying field locality to paired pulses and calibrated free-field contractions |
 | 8 | `TaggedReadings` | Separate pulse calibrations on two tag sectors give the local operators and the free exchange law. |
 | 8 | `ModeReadings` | Compute the contractions in each of four free channels, realize them with the tag controls and derive exchange from the causal speed test. |
+| 8 | `ModeApplications` | Tagged scalar locality and repeated labels in the spinor channel |
 | 9 | `RayEmission` | soft radiation of straight currents under changes of observer |
 | 10 | `FrameDetector` | frame independence of detector probabilities and the family charges |
 | 8 | `LaboratoryLimit` | dense field domain and operator algebra from convergent finite experiments |
@@ -2514,6 +2536,7 @@ Each file follows one step of the page.
 | 11 | `MassiveExpansion` | a convergent local expansion from finite quadratic fields and source tests |
 | 10 | `LaboratoryCluster` | simultaneous approximation of finite lists of history averages |
 | 5 | `OperationalEntropy` | Entropy inequalities and bounds on distinguishable records for reconstructed preparations. |
+| 5 | `ThermalReadout` | Finite Gibbs preparations and the limit of the measured occupation mean |
 | 3 | `OperationalOdds` | The bit and pair probability rules in laboratory coordinates. |
 | 5 | `LaboratoryDevices` | Reconstructed instruments, noisy Bell preparations and continuous time evolution. |
 | 7 | `ObserverParticles` | Time shifts, observer energy readings, spectral projections and particle labels. |
@@ -2523,6 +2546,7 @@ Each file follows one step of the page.
 | 7 | `SectorLabels` | Classification of measured spin labels and independence of momentum frames. |
 | 7 | `ChartSymmetries` | symmetries of measured records and the particle labels they distinguish |
 | 7 | `ParticleReadings` | spin lifts and particle waves fitted to measured event labels |
+| 7 | `MirrorReadout` | Ordinary reflected helicities matched to waves in measured frames |
 | 7 | `StationaryTranslations` | Joint spectral measure of stationary two-time translations. |
 | 11 | `IntensityAction` | leading action and error bound from polarization intensities, symmetries and absolute convergence |
 | 10 | `ChargeTests`, `MatterVertices` | charge quantization and the allowed matter couplings |

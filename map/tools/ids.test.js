@@ -652,6 +652,19 @@ test('completed joint readout bookmarks lead to the cut theorem and its countere
   assert.ok(!tasks.some(t => t.proofId === id));
 });
 
+test('vacuum energy bookmarks lead to the checked model and its covariance proof', () => {
+  const id = 'vacuum-energy-gravity';
+  for (const name of [id, 'vacuum-energy', 'cosmological-constant'])
+    for (const prefix of ['', 'rq-']) assert.equal(resolve(prefix + name, byId, topics), id);
+  assert.equal(byId[id].k, 'pr');
+  assert.equal(byId[id].mainProof, 'VacuumEnergy:model');
+  assert.equal(tasks.find(t => t.parent === id).section, 'Solved');
+  assert.equal(links['einstein-tensor-conservation>' + id].path[0], 'VacuumSource:covariance');
+  for (const key of ['VacuumSource:shift_iff', 'VacuumPulse:total_mass',
+    'VacuumExpansion:expansion_limit', 'VacuumEnergy:exterior'])
+    assert.ok(byId[id].lean.includes(key));
+});
+
 test('the latest Status snapshot counts the same proofs, dependencies and inputs as the map', () => {
   const current = status.history.at(-1);
   assert.equal(current.files, status.modules.length);
@@ -1135,4 +1148,40 @@ test('ComponentReadings, PairReadings, HorizonModes, SchwarzschildPackets, Scala
   checkMeasurements(['spacelike-field-tests', 'ComponentReadings:spacelike_field_tests', {'a19-local-relativity': 'ComponentReadings:FromAxioms.SourceNode.A19.spacelikeScan'}, {'general-spin-statistics': 'PairReadings:exchange_from_readings'}]);
   checkMeasurements(['paired-field-access', 'PairReadings:paired_field_access', {'a19-local-relativity': 'PairReadings:FromAxioms.SourceNode.A19.pairedPulses', 'a20-forward-causality': 'FieldLocality:FromAxioms.SourceNode.A20.field', 'a21-finite-propagation-speed': 'PhysicalSources:FromAxioms.SourceNode.A21', 'finite-quantum-reconstruction': 'TestExtension:reconstruct', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'general-spin-statistics': 'PairReadings:exchange_from_readings'}]);
   checkMeasurements(['stationary-horizon-correlator', 'BlackHoleReadings:hartle_hawking', {'a19-local-relativity': 'BlackHoleReadings:FromAxioms.SourceNode.A19.kruskalProbes', 'schwarzschild-radius': 'KruskalMetric:isometry'}, {'hawking-temperature': 'BlackHoleReadings:hawking'}]);
+});
+
+
+test('measured applications trace from their designated Lean proof to a numbered premise', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const applications = {
+    'helicity-reflection': 'MirrorReadout:reflection',
+    'pauli-exclusion': 'ModeApplications:pauli',
+    'polarization-shift': 'CollisionReadout:moments',
+    'charge-conservation': 'CollisionReadout:charge',
+    'higher-spin-soft-decoupling': 'CollisionReadout:decoupling',
+    'scalar-emission-vertex': 'WaveApplications:scalar',
+    'light-and-gravity-wave-speed': 'WaveApplications:null_wave',
+    'thermal-boson-occupation': 'ThermalReadout:occupation',
+    'colour-singlet-charges': 'ChargeApplications:nucleons',
+    'null-geodesic-deviation': 'PencilReadout:focusing',
+    'local-phase-invariance': 'ChargeApplications:phase',
+    'null-screen-ricci-trace': 'PencilReadout:trace',
+    'light-sheet-record-bound': 'TestedCapacity:sheet',
+    'conditional-area-bound': 'TestedCapacity:capacity',
+    'boundary-stress-to-metric': 'BoundaryTransport:metric',
+    'brown-henneaux-central-charge': 'BoundaryTransport:unique_charge',
+    'charged-scalar-field': 'ModeApplications:scalar',
+    'register-area-bound': 'TestedCapacity:area',
+  };
+  for (const [id, ref] of Object.entries(applications)) {
+    const box = byId[id], info = graph.info[id];
+    assert.equal(box.mainProof, ref, id);
+    assert.ok(box.lean.includes(ref), id);
+    assert.ok(info.strict && info.leanAxioms.length, id);
+    for (const source of info.leanAxioms) {
+      const trace = info.axiomPaths[source];
+      assert.equal(trace[0], ref, id);
+      assert.ok(byId[source].lean.includes(trace.at(-1)), id);
+    }
+  }
 });

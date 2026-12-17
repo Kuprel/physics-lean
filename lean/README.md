@@ -40,6 +40,26 @@ and a [focused audit](CheckChargedScalar.lean). Run
 `lake lean CheckChargedScalar.lean` from this directory to check the
 construction, the mass gap, locality and the nonzero connected four-point function.
 
+[Vacuum energy and expansion](VacuumEnergy.md) constructs a generally
+covariant model of a spherical radiation pulse. Gravity couples to the
+trace-free stress. A constant vacuum shift leaves the metric unchanged,
+and the pulse has a nonzero exterior tidal field. The cosmological constant
+is selected in the supplied interval. The [focused check](CheckVacuumEnergy.lean)
+applies the model to the original target. See the
+[verification commands](VacuumEnergy.md#scope-and-verification).
+
+The [dependency audit](BLUE_NODES.md) traces 18 applications to numbered premises.
+The [hydrogen notes](HydrogenMoments.md) separate the independent states
+from the remaining spectral questions.
+
+[The evaporation problem](EvaporationProblem.md) proposes two goals for
+a fixed microscopic theory and describes the low-energy and radiation tests.
+The [roadmap](EvaporationRoadmap.md) lists the missing parts of the full Lean audit.
+The [endpoint tests](EvaporationEndpoint.md) explain why energy accounting
+and radiation purity alone can miss lost phases. The [finite packet
+construction](ShellEvaporation.md) solves the earlier encoding benchmark.
+Realizing the collapse hypotheses and deciding recovery remain open.
+
 For a new result, add its import and table row to FromAxioms.lean and its module
 to [mksources.py](../tools/mksources.py). Update the relevant map data, essay
 and [proof list](../tools/checked.html). Run these commands from the repository root.

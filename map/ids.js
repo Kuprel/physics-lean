@@ -261,6 +261,7 @@
     'dark-matter': 'scalar-dark-matter',
     'baryon-asymmetry': 'heavy-neutrino-baryogenesis',
     'cosmological-constant': 'vacuum-energy-gravity',
+    'vacuum-energy': 'vacuum-energy-gravity',
     'imperfect-decoding': 'imperfect-decoding-entropy',
     'boundary-realization': 'bulk-boundary-stress-matching',
     'evaporation-unitarity': 'black-hole-evaporation-unitarity',
@@ -288,7 +289,7 @@
     function node(key) {
       if (key.startsWith('rq-')) {
         const id = canonical(key.slice(3));
-        if (byId[id]?.k === 'op' || id === 'jointly-accessible-records') return id;
+        if (byId[id]?.k === 'op' || id === 'jointly-accessible-records' || id === 'vacuum-energy-gravity') return id;
       }
       return canonical(key);
     }
