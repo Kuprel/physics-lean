@@ -13,32 +13,41 @@
   }
 
   function place(nodes, tasks) {
-    // The published TODO is the source of the two open rows. Keep subject
-    // order within each row and center both on the proof graph.
-    const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
-    const questions = nodes.filter(n => n.k === 'op');
-    const rowsOpen = [questions.filter(n => pure.has(n.id)), questions.filter(n => !pure.has(n.id))];
-    const widest = Math.max(...rowsOpen.map(row => row.length));
-    const slots = new Map();
-    rowsOpen.forEach((row, i) => row.forEach((n, j) => slots.set(n.id, {
-      ...n, r: 34 + 2 * i, c: (j + (widest - row.length) / 2) * (G.NODEW + 44) / G.COLW,
-      researchGroup: i ? 'Open Physics' : 'Open Math', openKind: i ? 'open-physics' : 'open-math'
-    })));
-    nodes = nodes.map(n => slots.get(n.id) || n);
     let maxC = 0, maxR = 0;
-    nodes.forEach(n => { maxC = Math.max(maxC, n.c); maxR = Math.max(maxR, n.r); });
+    nodes.forEach(n => {
+      if (n.k === 'op') return;
+      maxC = Math.max(maxC, n.c);
+      maxR = Math.max(maxR, n.r);
+    });
     // Allow space for both the mathematical results and the physical
     // applications on either side of them. Keep the lower rows centered.
     const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (21.5 - maxC) / 2) : 0;
     maxC += 2 * insetPr;
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
-    const H = rowTop(maxR) + G.NODEH + 30;
+    // Center the two TODO groups on opposite halves of the bottom row.
+    // Reserve the following row for their headings.
+    const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
+    const questions = nodes.filter(n => n.k === 'op');
+    const groups = [questions.filter(n => pure.has(n.id)), questions.filter(n => !pure.has(n.id))];
+    const slots = new Map();
+    const openRow = maxR + 2;
+    groups.forEach((group, side) => {
+      const center = W * (side ? 0.75 : 0.25);
+      const step = Math.min(G.NODEW + 76, (W / 2 - 420 - G.NODEW) / Math.max(1, group.length - 1));
+      group.forEach((n, i) => slots.set(n.id, {
+        x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
+        group: side ? 'Open Physics' : 'Open Math', openKind: side ? 'open-physics' : 'open-math'
+      }));
+    });
+    const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
     const byId = {}, rows = {}, sides = [[], []];
-    const last = Math.max(0, ...nodes.filter(n => n.k === 'op').map(n => n.c));
-    const inset = { op: (maxC - last) / 2, pr: insetPr };
+    const inset = { pr: insetPr };
     const lastProof = Math.max(3, ...nodes.filter(n => n.k === 'pr').map(n => n.r));
     nodes.forEach(n => {
-      const b = { x: Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW), y: rowTop(n.r), w: G.NODEW, h: G.NODEH };
+      const slot = slots.get(n.id);
+      const r = slot ? openRow : n.r;
+      const x = slot ? slot.x : Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW);
+      const b = { x, y: rowTop(r), w: G.NODEW, h: G.NODEH };
       if (n.k === 'logic') {
         b.w = G.ROOTW; b.h = G.ROOTH; b.x = (W - b.w) / 2;
       } else if (n.k === 'ax') {
@@ -49,11 +58,11 @@
         b.y = Math.round(rowTop(3) + (rowTop(lastProof) - rowTop(3)) * (i % 13) / 12 + (G.NODEH - b.h) / 2);
         sides[b.side][i % 13] = b;
       }
-      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = n.r; b.k = n.k; b.group = n.researchGroup;
+      b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
       b.math = !!n.mathReview;
-      if (n.openKind) b.openKind = n.openKind;
+      if (slot) { b.openKind = slot.openKind; b.group = slot.group; }
       byId[n.id] = b;
-      if (n.k !== 'ax') (rows[n.r] = rows[n.r] || []).push(b);
+      if (n.k !== 'ax') (rows[r] = rows[r] || []).push(b);
     });
     Object.keys(rows).forEach(r => rows[r].sort((a, b) => a.x - b.x));
     return { byId, rows, W, H, inset, sides };
@@ -104,7 +113,7 @@
       const xs = ids.map(id => P.byId[id].cx);
       const left = Math.min(...xs), right = Math.max(...xs);
       const first = P.byId[ids[0]];
-      subjects.push({ ...heading(name, ids, first.r - 1, (left + right) / 2, right - left + G.NODEW),
+      subjects.push({ ...heading(name, ids, first.r + 1, (left + right) / 2, right - left + G.NODEW),
         openKind: first.openKind });
     }
     return subjects;
