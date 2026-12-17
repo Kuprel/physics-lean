@@ -459,6 +459,7 @@ test('A19 gives wave coverage before A22 supplies the common packet energy floor
     assert.ok(graph.info[id].strict && rows.find(r => r.n.id === id).done, id);
   }
   assert.ok(byId[spin].lean.includes('WaveReadings:nonlinear_excluded'));
+  assert.ok(byId[spin].lean.includes('WaveReadings:realized_iff'));
   assert.ok(byId[response].lean.includes('MetricReadings:excludes_contact'));
   assert.ok(byId[response].lean.includes('MetricReadings:Example.finite_imbalance'));
 });

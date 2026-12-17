@@ -80,7 +80,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   construct a covariant spectrum covering the observable waves. A22
   applies to one clock for all packets. Its common energy floor selects
   the linearized Einstein operator up to scale. The long-wave limit
-  agrees with the geometric tensor for a single plane wave.
+  agrees with the geometric tensor for a single plane wave. The theorem
+  `realized_iff` constructs both experiments for every allowed coefficient
+  pair and rules out all other pairs in the quadratic family.
 * [Local generators](FromAxioms/LocalGenerators.lean) construct and transport
   a null ray from A19 chart data on a positive local interval.
 * [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and

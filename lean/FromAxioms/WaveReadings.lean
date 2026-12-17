@@ -234,7 +234,7 @@ theorem family_joint (a c : ℝ) :
     PhysicalSpinTwo.Reads,WeakFieldPackets.Packet,CurvaturePackets.Packet,unforced_family]
 
 /-- A sharp consistency check. In the full two-coefficient family there is
-a bounded clock precisely for the nonzero Einstein line. -/
+a clock with an energy floor precisely for the nonzero Einstein line. -/
 theorem clock_iff (a c : ℝ) :
     (∃ s : Unit → Set ℝ, A22 s ∧ A22.packetClock s (family a c)) ↔ a ≠ 0 ∧ c = a := by
   have con : SpinTwoSpectrum.Conserves a (-a) c (-c) a :=
@@ -258,8 +258,6 @@ theorem nonlinear_excluded (a22 : A22 s) :
   exact zero_ne_one ((clock_iff 1 0).mp
     ⟨fun _ => s g,fun _ => a22 g,(),h⟩).2
 
-
-open Filter Topology
 
 /-- Scale down the momentum of a symmetric plane wave and divide the
 response by the square of the scale. Its limit is the first variation
@@ -294,6 +292,63 @@ theorem tensor_limit (same : A19 p) (test : A19.metric D p)
         simp only [divergence,Pi.smul_apply,smul_eq_mul,Finset.mul_sum]
         exact Finset.sum_congr rfl fun _ _ => by ring
       _ = 0 := by rw [hz,mul_zero]
+
+open Matrix
+
+set_option maxHeartbeats 600000 in
+/-- All the detector and clock comparisons can hold together. In the
+two-coefficient family they admit exactly the nonzero Einstein line,
+with either sign. The test probabilities below come from an explicit
+linear detector. -/
+theorem realized_iff (a c : ℝ) :
+    (∃ (D : Device) (p : Tests) (s : Unit → Set ℝ),
+      A19 p ∧ A19.metric D p ∧ response D = family a c ∧ A22 s ∧
+      A22.packetClock s (response D)) ↔ a ≠ 0 ∧ c = a := by
+  constructor
+  · rintro ⟨D,p,s,_,_,eq,lower,clock⟩
+    rw [eq] at clock
+    exact (clock_iff a c).mp ⟨s,lower,clock⟩
+  intro good
+  obtain ⟨s,lower,clock⟩ := (clock_iff a c).mpr good
+  let d : Device := fun k h => family a c k h
+  let obs : Tests := fun _ z ij =>
+    MetricReadings.Example.meter (push z.1 (change d z.2.1 z.2.2.1 z.2.2.2) ij.1 ij.2)
+  have eq : response d = family a c := by
+    funext k
+    exact (family a c k).hasFDerivAt.fderiv
+  have scale (k h t) : change d k h t = t • family a c k h := by
+    simp [change,d]
+  have small (k h) (q : Field →L[ℝ] ℝ) (hq : q (family a c k h) = 0) :
+      QuadraticError (fun t => q (change d k h t)) := by
+    refine ⟨0,?_⟩
+    filter_upwards with t
+    simp [scale,hq]
+  refine ⟨d,obs,s,fun _ _ _ _ => rfl,?_,eq,lower,eq.symm ▸ clock⟩
+  refine ⟨fun k => (family a c k).differentiableAt,?_,
+    fun _ _ _ => MetricReadings.Example.binary _,?_,?_,?_⟩
+  · suffices ContDiff ℝ 5 (Function.uncurry d) from this.contDiffAt
+    apply contDiff_pi.mpr
+    intro i
+    apply contDiff_pi.mpr
+    intro j
+    change ContDiff ℝ 5 (fun z : Vec × Field => candidate a (-a) c (-c) a z.1 z.2 i j)
+    unfold candidate ksq contract contract2 tr
+    fun_prop
+  · refine ⟨MetricReadings.Example.meter,?_,?_⟩
+    · intro x y e
+      unfold MetricReadings.Example.meter at e
+      exact Real.arctan_injective ((div_left_inj' Real.pi_pos.ne').mp (add_right_cancel e))
+    · intro L hl k h
+      filter_upwards with t i j
+      refine ⟨rfl,?_⟩
+      have move : change d (L *ᵥ k) (push L h) t = push L (change d k h t) := by
+        rw [scale,scale,family_frames a c L hl,map_smul]
+      rw [move]
+  · intro k h hh i j
+    apply small
+    exact sub_eq_zero.mpr (Reciprocity.candidate_symm a (-a) c (-c) a k hh i j)
+  · intro k h hh j
+    exact small k h _ ((conserved_iff a (-a) c (-c) a).mpr ⟨rfl,rfl,rfl⟩ k h hh j)
 
 
 end WaveReadings

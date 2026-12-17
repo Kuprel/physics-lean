@@ -73,7 +73,9 @@ coverage and covariance for the joint spectrum of the measured packets.
 WaveReadings.reciprocity uses A22.packetClock and A22 to obtain a common
 lower bound and select the graviton spectrum. WaveReadings.linearized_einstein
 and WaveReadings.tensor_limit identify the leading response and its
-geometric meaning for a plane wave.
+geometric meaning for a plane wave. WaveReadings.realized_iff constructs
+a detector and a clock with an energy floor together for every nonzero
+multiple of the Einstein response in the two-coefficient family.
 LocalGenerators.null_generator uses A19.nullChart for a positive local
 interval. Continuing to a prescribed distant endpoint needs more geometry.
 VectorReadings.two_derivative_electromagnetism combines A19.flux, A22 and
