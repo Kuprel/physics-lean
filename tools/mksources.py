@@ -1183,6 +1183,7 @@ ORDER = [
     ('WilsonReflection', '11 · WilsonReflection', 'FromAxioms/WilsonReflection.lean'),
     ('WilsonFiniteGap', '11 · WilsonFiniteGap', 'FromAxioms/WilsonFiniteGap.lean'),
     ('WilsonClustering', '11 · WilsonClustering', 'FromAxioms/WilsonClustering.lean'),
+    ('WilsonSpectrum', '11 · WilsonSpectrum', 'FromAxioms/WilsonSpectrum.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
