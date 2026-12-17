@@ -18,8 +18,10 @@ test('every unproven map link has one column and a cell at its destination', () 
     .flatMap(id => m.info[id].someRoutes.map(d => d.id));
   assert.deepEqual(new Set(m.info['conditional-area-bound'].someRoutes.map(d => d.id)),
     new Set([...sheets, ...capture, ...alternatives].filter(id => !ids('conditional-area-bound').has(id))));
-  for (const id of ['given-localized-record', 'given-closed-entropy-current'])
-    assert.ok(sheets.has(id) && !capture.has(id), id);
+  for (const id of ['localized-record', 'closed-entropy-current']) {
+    assert.ok(!sheets.has('given-' + id) && !capture.has('given-' + id), id);
+    assert.ok(m.info['light-sheet-record-crossing'].ancestors.has(id), id);
+  }
   assert.ok(!capture.has('given-fixed-area-capture'));
   assert.ok(m.info['capture-record-bound'].ancestors.has('fixed-area-capture'));
   assert.ok(!capture.has('given-capture-heat-bound') && m.info['capture-heat-bound'].strict);
@@ -131,13 +133,15 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.deepEqual(m.info[id].debts, []);
   }
   assert.ok(m.info['modular-spectrum'].strict);
+  assert.ok(m.info['localized-record'].strict);
+  assert.ok(m.info['closed-entropy-current'].strict);
+  assert.ok(m.info['light-sheet-record-crossing'].strict);
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
-    'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current']
   })) {
     assert.equal(m.info[id].strict, false, id);
     for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);

@@ -4,6 +4,8 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-closed-entropy-current': 'closed-entropy-current',
+    'given-localized-record': 'localized-record',
     'given-stable-quadratic-energy': 'stable-quadratic-energy',
     'given-btz-thermal-reference': 'btz-thermal-reference',
     'given-fixed-area-capture': 'fixed-area-capture',

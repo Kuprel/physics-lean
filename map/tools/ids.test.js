@@ -855,3 +855,36 @@ test('the work and trial experiments supply stability to the measured heavy resp
   assert.equal(heavy[0], 'WorkReadings:heavy_mass_expansion');
   assert.equal(heavy.at(-1), root);
 });
+
+test('the measured joint entropy gives localized record weights in the causal past', () => {
+  const id = 'localized-record', root = 'StorageReadings:localized_record';
+  const clause = 'StorageReadings:FromAxioms.SourceNode.A19.storage';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  const crossing = links[id + '>light-sheet-record-crossing'].path;
+  assert.equal(crossing.at(-1), root);
+  assert.ok(crossing.includes('StorageReadings:crosses'));
+});
+
+test('a sealed finite array provides the closed current to the storage theorem', () => {
+  const id = 'closed-entropy-current', root = 'SealedReadings:closed_entropy_current';
+  const clause = 'SealedReadings:FromAxioms.SourceNode.A19.sealedArray';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  const crossing = links[id + '>light-sheet-record-crossing'].path;
+  assert.equal(crossing[0], 'SealedReadings:crosses');
+  assert.equal(crossing.at(-1), root);
+  assert.ok(ctx.window.MAP_DECLS[crossing[0]].hyps.includes('StorageReadings:FromAxioms.SourceNode.A19.storage'));
+});

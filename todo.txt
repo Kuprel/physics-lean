@@ -44,16 +44,6 @@ given-convergent-local-expansion
   The sum of absolute values of the local action terms converges at the
   evaluation point with both rescaling factors equal to 1.
 
-given-localized-record
-  The record lies in the sheet’s causal past. The initial entropy density there
-  is measurable, nonnegative and integrable on each ray and across rays. Its
-  positive total is at least log W for W equiprobable messages.
-
-given-closed-entropy-current
-  The causal entropy current obeys the local second law, matches the sheet area
-  and normal flux, and has finite integrals. The integrated end flux vanishes on
-  almost every ray, and the net outward side flux is nonpositive.
-
 given-opposing-light-sheets
   In a uniform perfect-fluid slab, a finite boost multiplies null entropy flux,
   null stress and affine width by a, a² and 1/a respectively, with a > 0 for

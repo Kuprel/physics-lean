@@ -1153,6 +1153,8 @@ import FromAxioms.EinsteinSheet
 import FromAxioms.EntropyReadings
 import FromAxioms.CaptureReadings
 import FromAxioms.ShellReadings
+import FromAxioms.StorageReadings
+import FromAxioms.SealedReadings
 import FromAxioms.SphericalVacuum
 import FromAxioms.BirkhoffNull
 import FromAxioms.BirkhoffChart
@@ -1841,6 +1843,8 @@ Each file follows one step of the page.
 | The edge | `EntropyReadings` | Finite relative entropy on measured cuts supplies the initial flux and derivative bounds. |
 | The edge | `CaptureReadings` | Quadratic optical error, Killing flux and calibrated heat cost. |
 | The edge | `ShellReadings` | An enclosing shell and exterior readout balance give fixed-area capture. |
+| The edge | `StorageReadings` | For a finite array the A19.storage test reads joint entropy in cells within the ray lengths. The uniform message marginal bounds individual probabilities. This supplies the record used in the crossing theorem. |
+| The edge | `SealedReadings` | On an A19.sealedArray, finite entropy probes give the local second law. End flow vanishes and transverse exchanges cancel in pairs. The resulting closed current transports the stored message and supports the area estimate with the separate optical tests. |
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KerrChart`, `KerrVacuum`, `KerrHorizon` | Vacuum Ricci tensor, outer horizon, stationary limit, area and surface gravity in ingoing Kerr coordinates |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |

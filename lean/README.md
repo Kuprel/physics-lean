@@ -140,6 +140,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Finite quadratic energy](FromAxioms/WorkReadings.lean) derives
   symmetry from work around a rectangle, positivity from a single
   closed trial spectrum and the massive response from the frequency test.
+* [Localized memory](FromAxioms/StorageReadings.lean) recovers the
+  uniform message bound from the joint entropy in finitely many cells
+  and places those cells in the causal past of the light sheet.
+* [Sealed array](FromAxioms/SealedReadings.lean) derives the local
+  second law from finite readouts and cancels transverse transfers.
+  It proves crossing for the cell memory and an area estimate when
+  the beam geometry and flux tests apply.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

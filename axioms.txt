@@ -195,6 +195,8 @@ FromAxioms.SourceNode.A19.boundaryTest
 FromAxioms.SourceNode.A19.fluxTest
 FromAxioms.SourceNode.A19.captureTest
 FromAxioms.SourceNode.A19.closedCapture
+FromAxioms.SourceNode.A19.storage
+FromAxioms.SourceNode.A19.sealedArray
 FromAxioms.SourceNode.A19.work
 The same local protocol and event have the same probability in every local
 inertial frame.
@@ -428,6 +430,26 @@ the two endpoint forces. Both endpoints have single work readings
 independent of the path. In every test direction the zero-frequency
 force at x reads as Bx. Raising the squared frequency from zero to
 u ≥ 0 reduces this reading by the projection of u x in that direction.
+
+In a finite array of rays the memory occupies finitely many closed
+cells on each initial slice, between zero and the ray length. One
+readout resolves the message and its internal state. The message is
+uniform on W ≥ 1 labels. The joint readout has finite support with
+at least two possible outcomes, including for a blank message. The
+integrated initial entropy density in the cells reads the Shannon
+entropy of those joint outcomes. Count each ray once.
+
+On a sealed finite array, every ray has positive length. The two
+area-weighted current components are continuous with continuous time
+derivative of the density and space derivative of the flow. The side
+divergence is continuous. The directed stream has nonnegative density
+and velocity between zero and one. The sheet and array read the same
+area and normal density on an injective binary scale. Local production
+is the limit of the reference cost minus the Shannon change of the
+finite readout experiment, with the same positive conversion for both.
+At the end of each ray either the open area or the flow vanishes.
+The integrated transverse reading of a ray counts transfers to each
+other ray as outgoing there and incoming at the other ray.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

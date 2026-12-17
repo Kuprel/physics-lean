@@ -89,6 +89,17 @@ trial comparison A22.finiteTrials to the same work readings. Path
 independence gives symmetry. The energy floor gives positivity and
 WorkReadings.heavy_mass_expansion solves the measured force equation.
 
+StorageReadings.localized_record uses A19.storage to construct the
+record weights on the finite array. Positive joint outcome probabilities
+and a uniform message marginal give the lower bound by log W. The cell
+locations give causal coverage. Crossing also requires a closed current.
+
+SealedReadings.closed_entropy_current proves closure on the A19 sealed
+array. The local relative-entropy limit supplies the second law. Each
+transverse transfer appears with both signs. SealedReadings.crosses uses
+the cell storage experiment, while SealedReadings.area additionally
+requires the beam and optical tests.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both
