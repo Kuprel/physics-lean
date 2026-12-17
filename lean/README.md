@@ -99,6 +99,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   weights give one coloured doublet with three colours and a colourless
   doublet. Flips give the three right-handed weak singlets. The anomaly
   sums or two further intensity tests fix the remaining charges.
+* [Polarization readings](FromAxioms/PolarizationReadings.lean) compare a
+  single binary event in two frames on a pickup carrying the array's net
+  crossing charge. One sequence of runs fixes the limiting net. A fixed
+  geometry and common bounded offset keep the unshifted detector below
+  saturation. Both individual polarization differences then tend to zero.
+  A growing offset can violate this conclusion even at the usual charges.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

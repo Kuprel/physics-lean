@@ -252,6 +252,27 @@ test('the family scan fixes representations while the measured charges still nee
   assert.ok(status.assumptionIds.includes('given-charged-species'));
 });
 
+test('the two probe limits use real measurements and survive changes in the cell profiles', () => {
+  const test = 'given-polarization-intensities', flux = 'given-chiral-flux-balance';
+  const sums = 'gauge-anomaly-cancellation';
+  assert.equal(byId[test].k, 'as');
+  assert.ok(status.assumptionIds.includes(test));
+  for (const name of ['polarization_intensities', 'both_of_closed_flux', 'both_of_detectors',
+    'fixed_geometry', 'calibrated', 'of_samples', 'scan_insufficient', 'saturation_counterexample'])
+    assert.ok(byId[test].lean.includes('PolarizationReadings:' + name), name);
+  const physical = links[test + '>' + sums];
+  assert.equal(physical.path.at(-1), 'PolarizationRates:unchanged');
+  const alternative = links[flux + '>' + sums];
+  assert.equal(alternative.kind, 'premise');
+  assert.equal(alternative.path[0], 'PolarizationReadings:cancellation_of_flux');
+  assert.equal(alternative.path.at(-1), 'FluxPump:admits');
+  const proof = ctx.window.MAP_DECLS['PolarizationReadings:cancellation_of_flux'];
+  assert.ok(proof.hyps.includes('FluxPump:admits'));
+  assert.ok(proof.hyps.includes('PolarizationReadings:Calibrated'));
+  assert.ok(proof.hyps.includes('FamilyReadings:FromAxioms.SourceNode.A19.familyTest'));
+  assert.ok(!proof.hyps.includes('PolarizationRates:unchanged'));
+});
+
 test('the transverse current test selects the free light mode before applying Maxwell', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const rows = graph.ledger({ listedOnly: true }).rows;

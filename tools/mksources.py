@@ -92,6 +92,7 @@ ORDER = [
     ('VectorReadings', '9 · VectorReadings', 'FromAxioms/VectorReadings.lean'),
     ('LightReadings', '9 · LightReadings', 'FromAxioms/LightReadings.lean'),
     ('FamilyReadings', '10 · FamilyReadings', 'FromAxioms/FamilyReadings.lean'),
+    ('PolarizationReadings', '10 · PolarizationReadings', 'FromAxioms/PolarizationReadings.lean'),
     ('VectorApplications', '9 · VectorApplications', 'FromAxioms/VectorApplications.lean'),
     ('ScatteringProbes', '9 · ScatteringProbes', 'FromAxioms/ScatteringProbes.lean'),
     ('ScatteringReadings', '9 · ScatteringReadings', 'FromAxioms/ScatteringReadings.lean'),

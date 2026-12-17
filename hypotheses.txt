@@ -571,12 +571,31 @@ H049  Z * N' ≠ Z' * N
 D03   List FromAxioms.Charges.Kind
       ChiralExperiments.lean:51  ProbeIntensities.lean:21,28
 
-given-polarization-intensities  ·  9 checked results on the map
+given-polarization-intensities  ·  Two tests on magnetic arrays
 ---------------------------------------------------------------
 
 Bounds for the two polarization probes
-A uniform bound covering the same probe, species lists and both settings can be specialized to each
-experiment.
+
+PolarizationReadings.headroom_iff rewrites H050–H054 as a fixed gap
+below saturation for the unshifted detector. For bounded geometric gain
+and bounded offset, PolarizationReadings.calibrated proves this bound
+from the normalized profiles. PolarizationReadings.fixed_geometry
+covers a fixed finite set of trajectories and a constant offset while
+allowing the number of cells to grow. In this scope of_samples uses
+H048 and H049 without any independent intensity bounds.
+
+PolarizationReadings.flat_of_pickup supplies H055 when the normalized
+total crossing current drives a pickup at rest and a single binary
+test has the same probability in two frames. Only a sequence of sizes
+and positive frequencies is needed, with bounded pickup background.
+The zero contrast extends to the full array sequence. On calibrated
+arrays both_of_closed_flux instead uses the two closed-flux tests.
+
+The family scan alone allows charges 1 and −2. They fail the joint
+intensity test. Even with charges 2/3 and −1, a common offset growing
+as three times the area gives a counterexample to the individual limit
+on a fixed one-cell detector. See scan_insufficient and
+saturation_counterexample in PolarizationReadings.lean.
 
 H050  FromAxioms.ProbeIntensities.Bounded A l u
       (A : FromAxioms.PolarizationRates.ArrayProbe)  (l : List FromAxioms.Charges.Kind)  (u : ℝ)

@@ -73,6 +73,16 @@ histories. The spin law still uses translation and spectral conditions.
 [PolarizationRates](FromAxioms/PolarizationRates.lean) obtains the family
 charges from two probes. [FrameDetector](FromAxioms/FrameDetector.lean)
 uses frame independence of detector readings on realizable sources.
+[PolarizationReadings](FromAxioms/PolarizationReadings.lean) compares the
+total crossing current in two frames. The Fourier residue, a bound on the
+pickup background and equality of one binary probability imply zero net
+charge in the limit. A separate bound on the ordinary detector controls
+interference. This follows for fixed geometry and a bounded common offset
+from the signs and magnitudes of the individual cell transfers. At areas
+6k+3 the usual family still has a finite residual in the first probe. An
+offset of three times the area gives a counterexample to the unrestricted
+claim. The proof uses neither a guessed convergence rate nor an exchange
+of limits.
 [IntensityAction](FromAxioms/IntensityAction.lean) combines the polarization
 tests with the symmetry and convergence hypotheses to bound the error in
 the leading action. [BrokenFamily](FromAxioms/BrokenFamily.lean) uses the
