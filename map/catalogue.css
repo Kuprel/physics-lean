@@ -11,6 +11,7 @@
 .foundation a {font-size:.84rem;text-decoration:none;text-align:center;line-height:1.25}
 .foundation a:hover {box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ok)}
 .foundation .logic-source {padding:.55rem 1rem;margin-bottom:1rem;border-radius:9px;border:1.5px solid var(--axiom-line);background:var(--axiom);color:var(--axiom-ink);font-weight:700}
+.foundation .logic-source .logic-subtitle {display:block;font-size:.84em;font-weight:550;color:var(--axiom-subtitle)}
 .foundation .logic-source code {display:block;font-weight:500;margin-top:.25rem}
 .axiom-row {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%}
 .axiom-row>div {display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative;gap:5px;background:color-mix(in srgb,var(--rule) 55%,var(--bg));border:1px solid var(--rule);padding:5px;border-radius:12px}

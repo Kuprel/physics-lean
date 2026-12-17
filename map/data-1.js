@@ -4,7 +4,7 @@
 window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
   const R = String.raw;
   return [
-    { id: "lean-axioms", k: "logic", c: 8.5, r: 0, n: "Lean", l: "Math Axioms|(Standard 3 Lean)", t: "Math Axioms (Standard 3 Lean)", s: "Logical foundation",
+    { id: "lean-axioms", k: "logic", c: 8.5, r: 0, n: "Lean", l: "Math Axioms|Standard 3 Lean", t: "Math Axioms", s: "Logical foundation",
       x: "Lean checks every theorem against the same three logical axioms. A theorem may use any subset of them, including none. A1 to A26 state additional physical premises as hypotheses in Lean.",
       lean: [], d: [] },
 

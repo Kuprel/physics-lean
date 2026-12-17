@@ -151,7 +151,7 @@
   /* Frame the heading together with the boxes at the edges of its section. */
   const topic = $('zoom-topic');
   const sources = [
-    { name: 'Math Axioms (Standard 3 Lean)', boxes: [L.byId['lean-axioms']] },
+    { name: 'Math Axioms', boxes: [L.byId['lean-axioms']] },
     { name: 'Mathematics', boxes: NODES.filter(n => n.mathReview).map(n => L.byId[n.id]) },
     ...L.sides.map((boxes, i) => ({ name: sideLabels[i], boxes }))
   ].filter(r => r.boxes.length);
@@ -877,9 +877,13 @@ ${find}
       const small = Math.min(44, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
       const showNames = small * k >= 5.5;
       const room = b.h - 22 - (showNames ? small * 1.28 : 0);
-      const widest = Math.max(...claim.map(t => measure(t, '750 100px ' + DISPLAY)));
-      const fs = Math.min(25 / k, width * 100 / widest, room / (claim.length * 1.15));
-      const lines = claim.map(t => ({ t, k: 'logic-title', fs, lh: 1.15 * fs }));
+      const [title, subtitle] = claim;
+      const widest = Math.max(measure(title, '750 100px ' + DISPLAY), measure(subtitle, '550 78px ' + DISPLAY));
+      const fs = Math.min(25 / k, width * 100 / widest, room / 2);
+      const lines = [
+        { t: title, k: 'logic-title', fs, lh: 1.1 * fs },
+        { t: subtitle, k: 'logic-subtitle', fs: 0.78 * fs, lh: 0.9 * fs }
+      ];
       if (showNames) lines.push({ t: names, k: 'code', fs: small });
       return lines;
     }

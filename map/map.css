@@ -11,7 +11,7 @@
   --cited:#5b6578; --cited-wash:#e7eaf0;
   --open:#d01212; --open-wash:#fde8e8;
   --open-physics:#842dcc; --open-physics-wash:#f0e4ff;
-  --axiom:#fff; --axiom-ink:#101d2b; --axiom-line:#48586b;
+  --axiom:#fff; --axiom-ink:#101d2b; --axiom-subtitle:#5b6470; --axiom-line:#48586b;
   --gap:#6a4ce2;
   --font-display:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:"STIX Two Text","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -260,6 +260,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node.pr.standard .shape{stroke:var(--proved);fill:var(--proved-wash)}
 .node.logic .shape{stroke-width:4}
 .node.logic .logic-title{font-weight:750}
+.node.logic .logic-subtitle{fill:var(--axiom-subtitle);font-weight:550}
 .node.logic .copy .line.code{fill:var(--axiom-ink);font-weight:500}
 .node .line.code.fresh{font-weight:650}
 .node.as .shape{stroke-dasharray:6 4}
