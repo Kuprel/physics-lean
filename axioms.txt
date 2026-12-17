@@ -27,8 +27,8 @@ the same controlled influences. RecordSignals.lean adds the shared record
 clauses of A19 and A21. They apply to the same experiment and event pairs.
 HilbertClocks.lean, ChannelReadings.lean, CollisionCell.lean,
 LocalGenerators.lean, FrameReadings.lean, MassReadings.lean,
-MetricReadings.lean, VectorReadings.lean, LightReadings.lean and
-WaveReadings.lean state the experiment-specific clauses below.
+MetricReadings.lean, VectorReadings.lean, LightReadings.lean,
+FamilyReadings.lean and WaveReadings.lean state the experiment-specific clauses below.
 ScatteringProbes.lean and ScatteringReadings.lean define the isolated
 scattering tests. LaboratoryNames.lean defines the optional presentations
 of controls and bit charts under A10 and A6.
@@ -185,6 +185,7 @@ FromAxioms.SourceNode.A19.metric
 FromAxioms.SourceNode.A19.nullChart
 FromAxioms.SourceNode.A19.flux
 FromAxioms.SourceNode.A19.currentTest
+FromAxioms.SourceNode.A19.familyTest
 FromAxioms.SourceNode.A19.scattering
 FromAxioms.SourceNode.A19.scatteringFrames
 The same local protocol and event have the same probability in every local
@@ -287,6 +288,21 @@ such that for every δ > 0, some wave number q with 0 < q < δ admits a
 driven equilibrium where the magnitude of the probe reading along the
 current reaches that threshold. The reading uses the light field strength.
 The heavy field is free to adjust.
+
+In the Weyl multiplet model, scan one complete minimal chiral family.
+Each multiplet has a positive number of colours and weak weights and
+a definite handedness. For d weights the weak readings are (d−1)/2−i
+for i = 0,…,d−1. Electric charge is the weak reading plus a common
+hypercharge for that multiplet. Minimal means the sample contains no
+opposite-handed pair of weak singlets with the same colour multiplicity
+and electric charge.
+
+Count each weak weight once for each colour. The scan counts 15 states.
+Every weak reading has magnitude at most ½. Only left-handed multiplets
+give a nonzero weak reading. Exactly one colourless multiplet exhibits
+a weak transition. Handedness flips pair the two sides at equal electric
+charge, colour multiplicity and colour label. The only allowed exception
+is one unpaired upper state of a responding colourless left multiplet.
 
 In an isolated soft-emission experiment, finitely many on-shell
 particles couple to a null wave with nonzero momentum denominators.

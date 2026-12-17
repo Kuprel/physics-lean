@@ -84,6 +84,12 @@ on the same probe and the same two-vector model. It gives the homogeneous
 static solution and a propagating null wave with nonzero field strength.
 LightReadings.flat derives the massless coefficients and action symmetry.
 
+FamilyReadings.fermion_family uses the minimal family scan in A19. It
+recovers both weak doublets and all three right-handed weak singlets up
+to permutation. FamilyReadings.measured_cancellation also requires the
+two intensity comparisons. The independent sample hypotheses H048 and
+H049 belong to the alternative argument from static matter.
+
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.
@@ -539,8 +545,17 @@ H047  ∀ (x : FromAxioms.PhotonEnergy.Trial), ∃ e ∈ s gen, e ≤ vac + From
       {M g b d u v : ℝ}  {G : Type u_1}  {s : G → Set ℝ}  (gen : G)  (vac : ℝ)
       FieldCalibration.lean:117
 
-given-fermion-family  ·  9 checked results on the map
------------------------------------------------------
+fermion-family  ·  Derived from the A19 family scan
+---------------------------------------------------
+
+An odd census leaves the upper colourless state unmatched. Removing it
+leaves seven matched states on each side. An inert left singlet would
+have an inert right partner, excluded by minimality. The eight left
+states therefore form weak pairs. After the colourless pair, six states
+remain. Two coloured pairs would need at least eight. The one remaining
+pair has three colours. Flips then recover the singlets. The scan works
+for any two charge parameters. FamilyReadings.minimal_needed exhibits
+a two-colour counterexample when an inert pair is allowed.
 
 Composition and independence of the two samples
 
@@ -4759,6 +4774,12 @@ S33k  FromAxioms.SourceNode.A19.currentTest J M g b d u v
       A fixed positive flux threshold for a transverse unit current at
       arbitrarily small positive wave numbers in the two-vector experiment
       LightReadings.test_iff, LightReadings.free_light_mode, LightReadings.flat
+
+S33l  FromAxioms.SourceNode.A19.familyTest l
+      A complete 15-state scan of one minimal chiral family in the weight
+      model, with weak response, colourless transition and flip tests
+      FamilyReadings.fermion_family, FamilyReadings.traces,
+      FamilyReadings.quantization, FamilyReadings.measured_cancellation
 
 A20. Forward causality
 ----------------------

@@ -91,6 +91,7 @@ ORDER = [
     ('LocalGenerators', '11 · LocalGenerators', 'FromAxioms/LocalGenerators.lean'),
     ('VectorReadings', '9 · VectorReadings', 'FromAxioms/VectorReadings.lean'),
     ('LightReadings', '9 · LightReadings', 'FromAxioms/LightReadings.lean'),
+    ('FamilyReadings', '10 · FamilyReadings', 'FromAxioms/FamilyReadings.lean'),
     ('VectorApplications', '9 · VectorApplications', 'FromAxioms/VectorApplications.lean'),
     ('ScatteringProbes', '9 · ScatteringProbes', 'FromAxioms/ScatteringProbes.lean'),
     ('ScatteringReadings', '9 · ScatteringReadings', 'FromAxioms/ScatteringReadings.lean'),

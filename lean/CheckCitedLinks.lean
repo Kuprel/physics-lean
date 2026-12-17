@@ -1,3 +1,4 @@
+import FromAxioms.FamilyReadings
 import FromAxioms.NeutralSpectrum
 import FromAxioms.GaugeCurvature
 import FromAxioms.EinsteinFrame
@@ -11,7 +12,7 @@ import FromAxioms.HeavySector
 Run from the Lean directory.
 
 ```sh
-lake build FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.EinsteinFrame \
+lake build FromAxioms.FamilyReadings FromAxioms.NeutralSpectrum FromAxioms.GaugeCurvature FromAxioms.EinsteinFrame \
   FromAxioms.LeadingOperators FromAxioms.DiracVariation FromAxioms.HeavySector
 lake env lean CheckCitedLinks.lean
 ```
@@ -24,7 +25,8 @@ theorems in the modules proving these links. This includes the
 Einstein-frame calculation of the scalar-curvature coupling.
 
 The checks apply to the statements in the imported modules. In particular
-the anomaly calculation uses a regulated spectrum, the exchange argument
+the family calculation uses the A19 scan and two polarization probes.
+The earlier regulated Ward argument is also checked. The exchange argument
 uses positive two-point spectral data and the action analysis specifies
 the field content, derivative order and allowed contractions.
 -/
@@ -39,7 +41,7 @@ run_cmd do
     ("universal-gravitational-coupling>gauge-anomaly-cancellation",
       ``HigherSpin.spin_two_equivalence_principle, ``UniversalWard.four_iff),
     ("gauge-anomaly-cancellation>charge-quantization-from-anomalies",
-      ``UniversalWard.four_iff, ``ChargeTests.quantization),
+      ``FamilyReadings.measured_cancellation, ``FamilyReadings.measured_charges),
     ("free-spin-statistics>general-spin-statistics",
       ``SpinStatistics.spacelike_can_be_reversed, ``SmearedSpin.covariant_exchange),
     ("charge-quantization-from-anomalies>leading-gravity-matter-action",
@@ -68,7 +70,9 @@ run_cmd do
   for t in [``ChiralAlgebra.from_absorption, ``EinsteinFrame.leading] do
     subjects := subjects.insert t.getPrefix
     audit t
-  for (label, source, target) in checks do
+  -- Keep checking the original alternative after changing the map's main proof.
+  let ward := ("regulated Ward argument", ``UniversalWard.four_iff, ``ChargeTests.quantization)
+  for (label, source, target) in checks.push ward do
     subjects := subjects.insert target.getPrefix
     audit source
     audit target
@@ -92,7 +96,7 @@ run_cmd do
           break
         unless seen.contains dep do todo := todo.push (dep,dep :: path)
     unless found do throwError "No compiled dependency from {target} to {source} for {label}"
-  IO.println s!"Verified {checks.size} theorem dependencies"
+  IO.println s!"Verified {checks.size} map dependencies and the regulated Ward argument"
   let mut count := 0
   for (n, info) in env.constants do
     if info.isTheorem && subjects.contains (privateToUserName n).getPrefix then

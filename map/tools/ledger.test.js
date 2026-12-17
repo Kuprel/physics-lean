@@ -82,7 +82,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const { rows, columns } = m.ledger();
   for (const [id, ref] of Object.entries({
     'general-spin-statistics': 'PulseStatistics:general_spin_statistics',
-    'gauge-anomaly-cancellation': 'PolarizationRates:charges',
+    'gauge-anomaly-cancellation': 'FamilyReadings:measured_cancellation',
     'leading-gravity-matter-action': 'IntensityAction:leading',
     'light-sheet-record-crossing': 'RecordCrossing:FromAxioms.Spacelike.Sweep.Record.crosses',
     'radiation-entropy-flux-bounds': 'RadiationSheet:FromAxioms.RadiationFluid.Cut.conditions',
@@ -110,7 +110,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.equal(m.byId['light-sheet-regularity'].mainProof, 'LocalGenerators:light_sheet');
   assert.ok(m.byId['light-sheet-regularity'].lean.includes(extension));
   for (const [from, to, endpoint] of [
-    ['gauge-anomaly-cancellation', 'leading-gravity-matter-action'],
+    ['gauge-anomaly-cancellation', 'leading-gravity-matter-action', 'PolarizationRates:charges'],
     ['light-sheet-regularity', 'light-sheet-entropy-bound', extension]
   ]) {
     const link = links[from + '>' + to];
@@ -123,7 +123,7 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     'positive-energy-spectrum': ['given-observer-energy-positivity'],
     'positive-energy-classification': ['given-observer-energy-positivity'],
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
-    'gauge-anomaly-cancellation': ['given-fermion-family', 'given-polarization-intensities'],
+    'gauge-anomaly-cancellation': ['given-polarization-intensities'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],
     'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
     'light-sheet-record-crossing': ['given-localized-record', 'given-closed-entropy-current'],

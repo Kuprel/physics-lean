@@ -218,6 +218,40 @@ test('five experimental laws use the approved sources in both Map and Status', (
   assert.equal(graph.info['radiation-entropy-flux-bounds'].strict, false);
 });
 
+test('the family scan fixes representations while the measured charges still need probes', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const { rows, columns } = graph.ledger({ listedOnly: true });
+  const family = 'fermion-family', old = 'given-' + family, a19 = 'a19-local-relativity';
+  const traces = 'anomaly-traces', sums = 'gauge-anomaly-cancellation';
+  const charges = 'charge-quantization-from-anomalies', intensity = 'given-polarization-intensities';
+  assert.equal(canonical(old), family);
+  assert.equal(canonical('given-cast'), family);
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.ok(!status.assumptionIds.includes(old) && !columns.some(c => c.id === old));
+  for (const id of [family, traces]) {
+    assert.equal(byId[id].k, 'pr');
+    assert.deepEqual([...status.leanAxioms[id]], [a19]);
+    assert.ok(graph.info[id].strict && rows.find(row => row.n.id === id).done, id);
+  }
+  const source = links[a19 + '>' + family];
+  assert.equal(source.kind, 'premise');
+  assert.equal(source.path[0], 'FamilyReadings:fermion_family');
+  assert.equal(source.path.at(-1), 'FamilyReadings:FromAxioms.SourceNode.A19.familyTest');
+  for (const [from, to] of [[family, traces], [family, sums], [family, charges], [sums, charges]]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[to].mainProof);
+    assert.equal(link.path.at(-1), byId[from].mainProof);
+  }
+  for (const name of ['minimal_needed', 'family_test', 'excludes_neutrino'])
+    assert.ok(byId[family].lean.includes('FamilyReadings:' + name));
+  for (const id of [sums, charges, 'neutral-yukawa-couplings']) {
+    assert.ok(!graph.info[id].strict, id);
+    assert.ok(graph.info[id].debts.some(d => d.id === intensity), id);
+  }
+  assert.ok(status.assumptionIds.includes('given-charged-species'));
+});
+
 test('the transverse current test selects the free light mode before applying Maxwell', () => {
   const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
   const rows = graph.ledger({ listedOnly: true }).rows;

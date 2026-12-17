@@ -227,5 +227,9 @@ and cut estimates. The general matter flux conditions remain open.
 [PairFreezeOut](FromAxioms/PairFreezeOut.lean) proves the freeze-out equation
 and a uniform error bound in a three-bin model with a prescribed thermal
 bath. This completes the former particle-content task. The [driven current test](FromAxioms/LightReadings.lean)
-now gives a free light mode in the two-vector model. Nonzero electric charge
-and the chosen fermion representations remain separate inputs.
+now gives a free light mode in the two-vector model. The [minimal family scan](FromAxioms/FamilyReadings.lean)
+of A19 determines the five multiplets up to permutation in the Weyl weight model.
+Minimality excludes an inert pair of equal colour and charge. The two-colour
+counterexample shows why that restriction matters. The numerical charges still
+require the anomaly sums or additional measurements. Nonzero charge for the
+separate exchange experiment remains an input.

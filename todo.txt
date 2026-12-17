@@ -15,11 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-fermion-family
-  Each minimal family consists of a colour-triplet quark doublet, a colour-singlet
-  lepton doublet and right-handed up, down and charged-lepton singlets of the weak
-  group, with quark colours preserved.
-
 given-polarization-intensities
   For both magnetic-torus probes with normalized profiles, fixed geometry and a
   common polarization offset, I(+1)−I(0) and I(−1)−I(0) tend to zero as the array

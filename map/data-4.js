@@ -145,7 +145,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       x: R`In a three-bin gas, the reaction conserves momentum and removes massive particles only in pairs. Lean derives the collision term and abundance equation. Starting in equilibrium at \(s=m/T\ge3\), a residual rate at most \(\varepsilon\) limits the error of freezing the abundance at its initial value.`,
       math: R`|Y(x)-Y_{\rm eq}(s)|\le\varepsilon(1+\varepsilon)^2 Y_{\rm eq}(s)\qquad (x\ge s)`,
       g: R`The species and radiation bath are specified by the model. Identifying the actual dark matter particle remains open.`,
-      related: ['scalar-dark-matter', 'boltzmann-entropy-production', 'given-fermion-family', 'free-light-mode', 'given-charged-species'],
+      related: ['scalar-dark-matter', 'boltzmann-entropy-production', 'fermion-family', 'free-light-mode', 'given-charged-species'],
       mainProof: 'PairFreezeOut:from_reaction',
       lean: ['PairFreezeOut:from_reaction', 'PairFreezeOut:controlled', 'PairFreezeOut:freeze_out', 'PairFreezeOut:sudden', 'PairFreezeOut:collision_term', 'PairFreezeOut:spectrum', 'PairFreezeOut:stable', 'PairFreezeOut:conserved', 'PairFreezeOut:radiation_clock'],
       d: ['given-radiation-background'] },

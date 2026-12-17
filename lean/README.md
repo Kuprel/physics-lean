@@ -94,6 +94,11 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   massless branch and yields a free null wave. Below the heavy pole the
   free equation agrees with Maxwell's. Driven solutions retain a bounded
   correction.
+* [Family readings](FromAxioms/FamilyReadings.lean) reconstruct the five
+  multiplets of a minimal family from A19.familyTest. The count and weak
+  weights give one coloured doublet with three colours and a colourless
+  doublet. Flips give the three right-handed weak singlets. The anomaly
+  sums or two further intensity tests fix the remaining charges.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are
