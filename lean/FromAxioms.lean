@@ -742,6 +742,9 @@ import FromAxioms.StripTransforms
 import FromAxioms.ImaginaryTime
 import FromAxioms.ModularFlow
 import FromAxioms.StripIntegral
+import FromAxioms.HorizonModes
+import FromAxioms.KillingReadings
+import FromAxioms.PacketContinuity
 import FromAxioms.WedgeWave
 import FromAxioms.WedgeTest
 import FromAxioms.WedgeDecay
@@ -1052,6 +1055,11 @@ import FromAxioms.KerrHorizon
 import FromAxioms.KruskalRadius
 import FromAxioms.KruskalChart
 import FromAxioms.KruskalMetric
+import FromAxioms.SchwarzschildPackets
+import FromAxioms.ScalarPatches
+import FromAxioms.ScalarScaling
+import FromAxioms.KruskalReadings
+import FromAxioms.BlackHoleReadings
 import FromAxioms.KruskalCurvature
 import FromAxioms.KruskalCausal
 import FromAxioms.NullInfinity
@@ -1323,6 +1331,8 @@ import FromAxioms.LehmannReadings
 import FromAxioms.WordReadings
 import FromAxioms.HistoryStatistics
 import FromAxioms.HistoryReadings
+import FromAxioms.ComponentReadings
+import FromAxioms.PairReadings
 import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
 import FromAxioms.LabInterference
@@ -1773,6 +1783,9 @@ Each file follows one step of the page.
 | 8 | `ModularStrip`, `ModularGraph`, `TomitaGraph` | analytic strip estimates, KMS limits on the closed adjoint graph and the positive modular operator |
 | 8 | `StripTransforms`, `ImaginaryTime`, `ModularFlow` | identify the full graph of the vacuum modular operator with the analytic generator via midpoint reflection and the resolvent |
 | 8 | `StripIntegral`, `WedgeWave`, `WedgeTest`, `WedgeDecay` | complex boosts of wedge-localized scalar waves and uniform spectral estimates from null derivatives |
+| The edge | `HorizonModes` | Use the half-turn comparison of exterior amplitudes to construct the bounded analytic strip of the two-point function. |
+| The edge | `KillingReadings` | Recover the Gaussian state from positive packet data. Derive the exterior KMS condition on the full von Neumann algebra. |
+| The edge | `PacketContinuity` | The Weyl operators on each real line of packets form a strongly continuous unitary group on the entire Hilbert space. |
 | 8 | `WedgeBoost`, `WedgeCorrelation`, `DoubleCommutant`, `VacuumAlgebra` | two orderings of the wedge covariance and equality of vacuum graphs on the Weyl generators and their double commutant |
 | 8 | `CyclicFlow`, `WeylVacuum`, `WedgeGroup`, `WedgeDynamics`, `BisognanoWichmann` | prove Bisognano–Wichmann for the scalar Weyl vacuum and derive the Unruh temperature for every bounded wedge observable |
 | 8 | `WedgeReadings` | Recover the forward scalar spectrum from compact packet tests and build the cyclic vacuum used by the wedge temperature theorem. |
@@ -1895,6 +1908,11 @@ Each file follows one step of the page.
 | The edge | `Schwarzschild` | Schwarzschild's vacuum, its horizon and area, no escape |
 | The edge | `KerrChart`, `KerrVacuum`, `KerrHorizon` | Vacuum Ricci tensor, outer horizon, stationary limit, area and surface gravity in ingoing Kerr coordinates |
 | The edge | `KruskalRadius`, `KruskalChart`, `KruskalMetric`, `KruskalCurvature`, `KruskalCausal` | smooth Kruskal extension, angular curvature singularity and causal order of the four regions |
+| The edge | `SchwarzschildPackets` | Construct compact smooth scalar packets, the Klein-Gordon operator, exterior sources and the time action across the two horizons. |
+| The edge | `ScalarPatches` | Subtract the regulated singular kernel on a regular patch and recover the smooth remainder from finite readings. |
+| The edge | `ScalarScaling` | For separated timelike directions, show that scaling a radial pair produces the metric pole plus a logarithmic term and a smooth remainder. |
+| The edge | `KruskalReadings` | Normalize Killing time with the advanced chart. The scaling limit on separated probes is the Rindler correlation. |
+| The edge | `BlackHoleReadings` | Construct the regular scalar state for the A19 packet experiment on extended Schwarzschild. Its exterior and its scaling limit give the same thermal time. |
 | The edge | `NullInfinity`, `EventHorizon` | future null infinity and the event horizon in the one-ended and two-ended Schwarzschild geometries |
 | The edge | `SphericalVacuum`, `GravityActionLinks` | the radial vacuum solution, its horizon and the weak-field test of the same action |
 | The edge | `BirkhoffNull`, `BirkhoffChart` | Birkhoff uniqueness in double-null coordinates, including regular horizons and the bifurcation sphere |
@@ -1978,6 +1996,8 @@ Each file follows one step of the page.
 | 8 | `WordReadings` | Fourier inversion and the spectrum of diagonal vacuum words from smooth tests or repeated energy measurements. |
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 8 | `HistoryReadings` | Use finite matrix readings and two clocks to reconstruct a vacuum from histories. A bounded algebra also admits the cluster construction. |
+| 8 | `ComponentReadings` | Construct the component fields on the history domain. The two spectral scans fix the spin parity, vacuum norms and spacelike test pairs. |
+| 8 | `PairReadings` | Derive paired pulse variations and causal separation. Apply both to the fields on the reconstructed vacuum to prove the exchange law. |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |
 | 11 | `ExpansionReadings` | A19.fixedGain bounds both quadratures of every finite selection. Splitting by sign gives absolute convergence and the bound persists across both unit rescalings. |

@@ -50,6 +50,40 @@
     return state;
   }
 
+  // With no outstanding input columns the ledger still has a row for
+  // each result. Read the named sources from its compiled proof paths.
+  function proofList(el, m, entries) {
+    const rows = [];
+    for (const part of m.PARTS) {
+      const members = entries.filter(r => m.info[r.n.id].part === part.key);
+      if (!members.length) continue;
+      const count = members.filter(r => r.done).length;
+      const section = K.el('details', { class: 'proof-group', open: rows.length ? null : '' }, [
+        K.el('summary', {}, [part.label, K.el('span', { text: count + ' of ' + members.length + ' from axioms' })])
+      ]);
+      for (const { n, done } of members) {
+        const info = m.info[n.id];
+        const inputs = info.leanAxioms.map(id => ({ href: K.mapLink(id), text: id.split('-')[0].toUpperCase() }));
+        const proof = done ? 'From axioms' : !info.hasFoundation && n.k === 'pr' ? 'No indexed axiom path' : 'Conditional';
+        const label = inputs.map(a => a.text).join(', ');
+        section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proved': String(done) }, [
+          K.el('span', { text: n.t }), K.el('span', { text: done ? label : proof })
+        ]));
+        rows.push({ id: n.id, title: n.t, part: part.label, inputs, proof });
+      }
+      el.append(section);
+    }
+    return {
+      columns: [
+        { key: 'title', label: 'Map box', link: r => K.mapLink(r.id) },
+        { key: 'part', label: 'Group' },
+        { key: 'proof', label: 'Proof status' },
+        { key: 'inputs', label: 'Axioms reached in Lean', links: r => r.inputs }
+      ],
+      rows
+    };
+  }
+
   function render(el, ctx) {
     const m = ctx.model, info = m.info;
     const font = '11px ' + K.css('--font-display');
@@ -70,6 +104,7 @@
       type: key, label: typeLabel[key], cols: columns.filter(d => d.type === key && active.has(d))
         .sort((a, b) => count(b) - count(a) || (key === 'as' ? rank.get(a.id) - rank.get(b.id) : 0))
     })).filter(g => g.cols.length);
+    if (!allGroups.length) return proofList(el, m, entries);
     const state = filters(el, ctx, allGroups);
     const name = id => m.byId[id].n || id;
     const shortName = d => d.edge ? name(d.edge.from) + ' → ' + name(d.edge.to) : name(d.id);
@@ -410,18 +445,21 @@
       const summary = remaining
         ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
         : 'All ' + m.edges.length + ' map links are checked. ';
+      if (!m.ledger({ listedOnly: true }).columns.length)
+        return summary + K.plural(proof, 'proof path connects', 'proof paths connect') +
+          ' Lean theorems and ' + K.plural(premise, 'link matches', 'links match') + ' a named premise. ' +
+          'Open a group to see which axioms each proof reaches. Select a result to inspect its hypotheses on the map.';
       const count = m.ledger({ listedOnly: true }).columns.filter(d => d.type === 'as').length;
       return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
         ' from <a href="../#proofs/assumptions">TODO</a>. The assumptions required by the most results come first. Select a row to see all its inputs on the map. ' +
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
-    how: 'Green means a Lean proof reaches the axioms and every link is checked. Independently proved lemmas are allowed. ' +
-      'Proof colors include inputs outside the Assumptions list. A zero means there are no required inputs in the visible columns. ' +
-      'Select a column heading to open it on the map. Solid cells are required on every route. ' +
-      'Outlined cells apply to other theorems in the same box or to some routes only. Totals count solid cells in the visible columns. ' +
-      'A checked link establishes a specific dependency. The broader claim can still require a citation, ' +
-      'and a matched premise can still be an assumption. Only Lean results count toward the proof total.',
+    how: 'Green means a Lean proof reaches a numbered axiom and every map link above it is checked. ' +
+      'Other results can be checked theorems without a verified path to those axioms. ' +
+      'The <a href="../axioms.txt">axioms</a> include physical measurement rules. ' +
+      'When there are columns, solid cells mark required inputs. Outlines mark inputs used on some routes or by other theorems in the same box. ' +
+      'Totals count solid cells in the visible columns.',
     render
   });
 })();

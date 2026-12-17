@@ -136,6 +136,11 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
   assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['interacting-field-model'].strict, 'interacting-field-model');
+  assert.ok(m.info['spacelike-field-tests'].strict, 'spacelike-field-tests');
+  assert.ok(m.info['paired-field-access'].strict, 'paired-field-access');
+  assert.ok(m.info['stationary-horizon-correlator'].strict, 'stationary-horizon-correlator');
+  assert.ok(m.info['hawking-temperature'].strict);
   assert.ok(m.info['scalar-wedge-vacuum'].strict, 'scalar-wedge-vacuum');
   assert.ok(m.info['free-field-modes'].strict, 'free-field-modes');
   assert.ok(m.info['convergent-laboratory-data'].strict, 'convergent-laboratory-data');
@@ -162,12 +167,11 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['closed-entropy-current'].strict);
   assert.ok(m.info['light-sheet-record-crossing'].strict);
   const bound = m.info['bekenstein-bound'];
-  for (const [id, required] of Object.entries({
-    'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
-  })) {
-    assert.equal(m.info[id].strict, false, id);
-    for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
-  }
+  const exchange = m.info['general-spin-statistics'];
+  for (const id of ['laboratory-vacuum-reconstruction', 'interacting-field-model',
+    'paired-field-access', 'spacelike-field-tests']) assert.ok(exchange.ancestors.has(id), id);
+  assert.deepEqual(exchange.debts, m.info['free-spin-statistics'].debts);
+  assert.equal(exchange.strict, m.info['free-spin-statistics'].strict);
   assert.ok(m.info['gauge-anomaly-cancellation'].strict);
   for (const input of ['chiral-measure-invariance', 'chiral-flux-balance', 'frame-detector-sources'])
     assert.ok(m.info['regulated-anomaly-tests'].ancestors.has(input), input);

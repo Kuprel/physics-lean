@@ -24,6 +24,12 @@ The numbered entries below preserve the original inventory. For current dependen
 lean/ASSUMPTION_DERIVATIONS.md and FiniteData.finite_quantum_reconstruction
 in lean/FromAxioms/FiniteSources.lean.
 
+The 22 experiment groups from the last assumption list are checked
+together in lean/CheckAssumptionReadings.lean. The older labels below
+identify the original hypotheses. The new derivations use explicit
+measurements in axioms.txt. The batch tests what follows from those
+measurements, leaving their physical validity as a separate question.
+
 The revised A11 supplies a common label and continuous reversible paths for all pure
 states of each system, including a bit and a pair. SourceNode.Sectorwise preserves the
 earlier rule for comparison. IdentityControls.excluded rules out identity-only bit controls.
@@ -192,6 +198,29 @@ GaussianReadings.reconstruct builds the Gaussian Hilbert space and Weyl
 operators from the two-point form. WedgeReadings.scalar_wedge_vacuum
 supplies this form using A19.scalarPackets and the A22 window test.
 WedgeReadings.temperature applies the thermal theorem to that vacuum.
+
+ComponentReadings.interacting_field_model uses the common domain
+reconstructed from histories. A19.componentScan fixes spinor counts,
+adjoints, boost factors and the measured norms on increasing balls. A22
+supplies the forward support. ComponentReadings.spacelike_field_tests
+multiplies the two calibrated amplitudes from A19.spacelikeScan and proves
+the separation and nonzero response tests.
+
+PairReadings.paired_field_access derives the two first variations and
+causal isolation of paired pulses. PairReadings.exchange_from_readings
+applies all the component, support and two-phase tests to the same state
+reconstructed from finite laboratory histories. The apparatus uses A19, A20
+and A21. A22 enters through the two clocks and packet energy tests.
+
+BlackHoleReadings.hartle_hawking constructs a state from A19.kruskalProbes.
+Positivity, the free equation, regular short-distance measurements and
+exterior half-turn amplitudes are physical inputs. Every positive
+comparison acceleration gives the corresponding Rindler limit for the same
+state. The scaling test rules out a zero field on the right exterior. The
+least positive period of the resulting Rindler profile agrees with the
+exterior clock. BlackHoleReadings.hawking applies the temperature law to
+that state. The theorem treats the measured scalar model. It does not
+derive existence of the measurements from geometry alone.
 
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate

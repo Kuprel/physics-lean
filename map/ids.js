@@ -4,6 +4,10 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-stationary-horizon-correlator': 'stationary-horizon-correlator',
+    'given-paired-field-access': 'paired-field-access',
+    'given-spacelike-field-tests': 'spacelike-field-tests',
+    'given-interacting-field-model': 'interacting-field-model',
     'given-scalar-wedge-vacuum': 'scalar-wedge-vacuum',
     'given-history-translation-spectra': 'history-translation-spectra',
     'given-convergent-laboratory-data': 'convergent-laboratory-data',
@@ -70,7 +74,7 @@
     'given-vector-equation': 'two-derivative-electromagnetism',
     'given-local-heat': 'jacobson-heat-law',
     'given-horizon-fields': 'horizon-thermometry',
-    'given-horizon-state': 'given-stationary-horizon-correlator',
+    'given-horizon-state': 'stationary-horizon-correlator',
     'given-entropy-flow': 'entropy-flux-bounds',
     'given-capture': 'fixed-area-capture',
     'given-slab': 'opposing-light-sheets',

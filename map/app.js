@@ -90,7 +90,7 @@
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
   const parts = [];
-  for (const [label, row] of [['Axioms · A1 to A26', 1], ['Additional assumptions', 3], ['First consequences', 5]]) {
+  for (const [label, row] of [['Axioms · A1 to A26', 1], ['Experimental foundations', 3], ['First consequences', 5]]) {
     const y = L.rows[row][0].y - 12;
     const text = el('text', { x: G.MX, y: y - 10 }, label);
     gGrp.appendChild(el('line', { x1: G.MX, y, x2: L.W - G.MX, y2: y }));

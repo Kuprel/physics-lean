@@ -40,14 +40,30 @@ The [physics queue](../todo.txt) retains stronger results that still need a proo
 
 ## Current map
 
-The [proof map](https://kuprel.github.io/physics-lean/) has 26 explicit
-[sources](../axioms.txt), 69 extra model assumptions, 192 checked results
-and 22 open problems. Of 463 arrows, 277 follow compiled proof terms and
-186 match a named premise. Open questions use separate reading links.
+The [proof map](https://kuprel.github.io/physics-lean/) starts from
+[26 numbered sources](../axioms.txt). The [Status page](https://kuprel.github.io/physics-lean/status/)
+and [task list](../todo.txt) track remaining work. A proof arrow follows a
+path in the proof term. A premise arrow matches a named input in a Lean
+statement. Open problems have separate reading links.
 
-[Status](https://kuprel.github.io/physics-lean/status/) shows the individual
-assumptions listed in [todo.txt](../todo.txt). Several tasks may share one
-column. All mapped assumptions must have a corresponding task.
+The [combined check](CheckAssumptionReadings.lean) covers the last 22
+experiment groups from the assumption list. Run it from the repository root.
+
+```sh
+(cd lean && lake lean CheckAssumptionReadings.lean)
+```
+
+The check requires the named results for every group and examines the logical
+axioms used by their proofs and the other theorems in those modules. It permits
+only `propext`, `Classical.choice` and `Quot.sound`. The [derivation table](ASSUMPTION_DERIVATIONS.md)
+records the experimental inputs for each result. Emptying the assumption list
+does not establish that all the experiments can be realized together.
+
+For example, [the Schwarzschild construction](FromAxioms/BlackHoleReadings.lean)
+uses the positive scalar packet readings, the local singularity measurement
+and the half-turn comparison in A19. It constructs one state with the exterior
+thermal law and the scaling limit at distinct real times. Existence of such
+readings from the geometry alone is outside the result.
 
 The map lists the source statement, Lean's elaborated type and the local
 definitions named in its input types for the listed declarations. The index includes
@@ -68,7 +84,9 @@ controls, binary no signalling and spectral data. The latter constructs
 a state and translations from converging laboratory averages.
 [LaboratoryCluster](FromAxioms/LaboratoryCluster.lean) constructs jointly
 approximable states without requiring convergence if isometries span the
-histories. The spin law still uses translation and spectral conditions.
+histories. [The paired-field experiment](FromAxioms/PairReadings.lean)
+combines these results with the component scans, compact frequency windows
+and two pulse calibrations to obtain the exchange law on that state.
 
 [PolarizationRates](FromAxioms/PolarizationRates.lean) obtains the family
 charges from two probes. [FrameDetector](FromAxioms/FrameDetector.lean)

@@ -52,7 +52,7 @@
     const all = rank(model);
     el.textContent = '';
     if (!all.length) {
-      el.append(K2.el('p', { class: 'empty', text: 'Every result rests on the axioms through Lean-checked steps: there is no gap left to rank.' }));
+      el.append(K2.el('p', { class: 'empty', text: 'There are no separate inputs or unverified links to rank. The ledger shows which proofs reach a numbered axiom.' }));
       return all;
     }
     const rows = state.all ? all : all.slice(0, TOP);
@@ -156,7 +156,7 @@
     short: 'Which gap holds back the most',
     title(ctx) {
       const v = summary(ctx.model);
-      if (!v) return 'Which gap holds back the most results';
+      if (!v) return 'No outstanding map inputs to rank';
       const most = Math.max(v.maxFrees, v.maxWhole);
       /* Below alternatives one gap can free more results than rest on any single gap. */
       return `${v.top.blocks} of ${v.n} results rest on the same gap` + (most < v.top.blocks
@@ -164,7 +164,7 @@
     },
     lede(ctx) {
       const v = summary(ctx.model);
-      if (!v) return 'Each bar counts the results that rest on its gap. Long bars with little blue show that most results rest on several gaps at once.';
+      if (!v) return 'The measurement rules in the axioms remain physical inputs.';
       return `Each bar counts the results that rest on its gap; the blue part and the dot count what settling that gap alone would free. ` +
         `The longest bar is ${nameHtml(v.top, ctx.model)}: ` +
         `${v.top.blocks} of the ${v.n} results rest on it. Yet ${v.none} of the ${v.rows.length} gaps would bring no result down to the axioms by themselves, ` +

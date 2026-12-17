@@ -6,10 +6,14 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (76)
+## Assumptions (80)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-stationary-horizon-correlator` | [`stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#stationary-horizon-correlator) |
+| `given-paired-field-access` | [`paired-field-access`](https://kuprel.github.io/physics-lean/#paired-field-access) |
+| `given-spacelike-field-tests` | [`spacelike-field-tests`](https://kuprel.github.io/physics-lean/#spacelike-field-tests) |
+| `given-interacting-field-model` | [`interacting-field-model`](https://kuprel.github.io/physics-lean/#interacting-field-model) |
 | `given-scalar-wedge-vacuum` | [`scalar-wedge-vacuum`](https://kuprel.github.io/physics-lean/#scalar-wedge-vacuum) |
 | `given-history-translation-spectra` | [`history-translation-spectra`](https://kuprel.github.io/physics-lean/#history-translation-spectra) |
 | `given-convergent-laboratory-data` | [`convergent-laboratory-data`](https://kuprel.github.io/physics-lean/#convergent-laboratory-data) |
@@ -76,7 +80,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-local-heat` | [`jacobson-heat-law`](https://kuprel.github.io/physics-lean/#jacobson-heat-law) |
 | `given-horizon-fields` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
-| `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
+| `given-horizon-state` | [`stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#stationary-horizon-correlator) |
 | `given-entropy-flow` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |
 | `given-capture` | [`fixed-area-capture`](https://kuprel.github.io/physics-lean/#fixed-area-capture) |
 | `given-slab` | [`opposing-light-sheets`](https://kuprel.github.io/physics-lean/#opposing-light-sheets) |

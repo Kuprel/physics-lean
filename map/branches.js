@@ -92,7 +92,7 @@ window.MAP_BRANCHES = [
       "fermi-gas-limits",
       "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
       "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "free-field-modes",
-      "convergent-laboratory-data", "history-translation-spectra", "laboratory-vacuum-reconstruction", "given-interacting-field-model", "given-paired-field-access", "given-spacelike-field-tests", "general-spin-statistics"
+      "convergent-laboratory-data", "history-translation-spectra", "laboratory-vacuum-reconstruction", "interacting-field-model", "paired-field-access", "spacelike-field-tests", "general-spin-statistics"
     ] },
   { title: "Free fields",
     landmarks: {
@@ -171,7 +171,7 @@ window.MAP_BRANCHES = [
       "null-generator", "scalar-wedge-vacuum", "stationary-horizon-geometry",
       "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "horizon-thermometry",
       "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "jacobson-heat-law", "jacobson-einstein-equation",
-      "given-stationary-horizon-correlator", "gravitational-resolution-limit"
+      "stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },
   { title: "Area bounds",
     landmarks: {

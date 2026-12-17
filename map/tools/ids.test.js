@@ -464,16 +464,18 @@ test('spacelike field commutation uses the field clause and the speed bound', ()
   const cone = links['forward-influence-cone>' + id];
   assert.equal(cone.kind, 'proof');
   assert.equal(cone.path.at(-1), 'PhysicalConsequences:forward_cone');
-  for (const [child, source] of [['free-spin-statistics', 'free_statistics'],
-    ['general-spin-statistics', 'general_spin_statistics']]) {
+  for (const [child, source] of [['free-spin-statistics', 'PulseCausality:free_statistics'],
+    ['general-spin-statistics', 'PairReadings:clock']]) {
     const link = links[id + '>' + child];
     assert.equal(link.kind, 'proof');
-    const start = child === 'free-spin-statistics' ? 'ModeReadings:exchange' : 'PulseCausality:' + source;
-    assert.equal(link.path[0], start);
-    assert.ok(link.path.includes('PulseCausality:' + source));
+    assert.equal(link.path[0], child === 'free-spin-statistics' ?
+      'ModeReadings:exchange' : 'PairReadings:exchange_from_readings');
+    assert.ok(link.path.includes(source), child);
+    if (child === 'general-spin-statistics') {
+      assert.ok(links['paired-field-access>' + child].path.includes('PairReadings:paired_field_access'));
+    }
     assert.equal(link.path.at(-1), byId[id].mainProof);
-    assert.equal(graph.info[child].strict,
-      child === 'free-spin-statistics' || byId['paired-field-access']?.k === 'pr');
+    assert.ok(graph.info[child].strict, child);
   }
 });
 
@@ -676,7 +678,11 @@ test('the two rate orderings supply the detector reading at the attainable speed
     assert.ok(!ctx.window.MAP_DECLS[thm].hyps.includes('PhysicalInputs:ThermalReading'));
   for (const n of ['rates', 'calibration', 'unequal_contacts', 'narrow', 'packet_limit', 'continuum'])
     assert.ok(byId[id].lean.includes('HorizonReadings:' + n));
-  assert.ok(status.assumptionIds.includes('given-stationary-horizon-correlator'));
+  assert.ok(!status.assumptionIds.includes('given-stationary-horizon-correlator'));
+  assert.equal(byId['hawking-temperature'].mainProof, 'BlackHoleReadings:hawking');
+  const proof = links['stationary-horizon-correlator>hawking-temperature'];
+  assert.equal(proof.kind, 'proof');
+  assert.ok(proof.path.includes('BlackHoleReadings:hartle_hawking'));
 });
 
 test('AdS fixes the sign and constructs the vacuum from two smooth profiles', () => {
@@ -1065,4 +1071,68 @@ test('MaxwellReadings, MassBins, LehmannReadings, InteriorReadings, SliceReading
 
 test('GaussianReadings, WedgeReadings use the measured inputs and feed the checked consequences', () => {
   checkMeasurements(['scalar-wedge-vacuum', 'WedgeReadings:scalar_wedge_vacuum', {'a19-local-relativity': 'WedgeReadings:FromAxioms.SourceNode.A19.scalarPackets', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'kms-boundary-condition': 'WedgeReadings:temperature'}]);
+});
+
+test('the combined Lean check covers all 22 experimental derivations and their map proofs', () => {
+  const audit = read('lean/CheckAssumptionReadings.lean');
+  const rows = [...audit.matchAll(/\("([\w-]+)", #\[([\s\S]*?)\]\)/g)];
+  const imports = new Set([...audit.matchAll(/^import FromAxioms\.(\w+)$/gm)].map(m => m[1]));
+  const catalogue = new Set(ctx.window.MAP_THEOREMS.map(row => row[0]));
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const readings = [...audit.matchAll(/FromAxioms\.SourceNode\.A19\.(\w+)/g)].map(m => m[1]);
+  const declared = [...imports].flatMap(file => [...read('lean/FromAxioms/' + file + '.lean')
+    .matchAll(/^(?:def|structure|abbrev) SourceNode\.A19\.(\w+)/gm)].map(m => m[1]));
+  const book = new Set(read('axioms.txt').split('\n'));
+  assert.equal(readings.length, 35);
+  assert.deepEqual(readings.slice().sort(), declared.sort());
+  for (const name of readings) assert.ok(book.has('FromAxioms.SourceNode.A19.' + name), name);
+  assert.equal(rows.length, 22);
+  assert.equal(new Set(rows.map(row => row[1])).size, rows.length);
+  for (const [, id, names] of rows) {
+    const results = [...names.matchAll(/FromAxioms\.(\w+)\.(\w+)/g)].map(([, file, name]) => {
+      assert.ok(imports.has(file), file);
+      const result = file + ':' + name;
+      assert.ok(catalogue.has(result), result);
+      return result;
+    });
+    assert.ok(results.includes(byId[id].mainProof), id);
+    assert.ok(graph.info[id].strict, id);
+    assert.equal(canonical('given-' + id), id);
+    const path = links['a19-local-relativity>' + id].path;
+    assert.equal(path[0], byId[id].mainProof);
+    assert.match(path.at(-1), /:FromAxioms\.SourceNode\.A19\./);
+  }
+});
+
+test('Status keeps all results and their actual Lean paths when there are no input columns', () => {
+  const model = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const noColumns = { ...model, ledger: () => ({ rows: model.ledger().rows, columns: [] }) };
+  let chart;
+  const kit = {
+    css: () => 'system-ui', mapLink: id => '../#' + id,
+    plural: (n, one, many) => n + ' ' + (n === 1 ? one : many),
+    el: (tag, attrs, children = []) => ({ tag, attrs, children, append: e => children.push(e) })
+  };
+  vm.runInNewContext(read('status/viz-ledger.js'), {
+    window: { StatusKit: kit }, StatusPage: { add: s => { chart = s; } }
+  });
+  const parent = kit.el('div', {});
+  const table = chart.render(parent, { model: noColumns, status });
+  assert.equal(table.rows.length, model.ledger().rows.length);
+  assert.equal(new Set(table.rows.map(r => r.id)).size, table.rows.length);
+  assert.equal(table.rows.filter(r => r.proof === 'From axioms').length, model.counts.strict);
+  assert.match(parent.children[0].children[0].children[0], /quantum theory/);
+  assert.doesNotMatch(chart.lede({ model: noColumns }), /0 distinct assumptions/);
+  for (const r of table.rows) {
+    const m = model.info[r.id];
+    assert.deepEqual(Array.from(r.inputs, a => a.href), Array.from(m.leanAxioms, kit.mapLink));
+    if (!m.hasFoundation && byId[r.id].k === 'pr') assert.equal(r.proof, 'No indexed axiom path');
+  }
+});
+
+test('ComponentReadings, PairReadings, HorizonModes, SchwarzschildPackets, ScalarPatches, ScalarScaling, KillingReadings, PacketContinuity, KruskalReadings, BlackHoleReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['interacting-field-model', 'ComponentReadings:interacting_field_model', {'a19-local-relativity': 'ComponentReadings:FromAxioms.SourceNode.A19.componentScan', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'general-spin-statistics': 'PairReadings:exchange_from_readings'}]);
+  checkMeasurements(['spacelike-field-tests', 'ComponentReadings:spacelike_field_tests', {'a19-local-relativity': 'ComponentReadings:FromAxioms.SourceNode.A19.spacelikeScan'}, {'general-spin-statistics': 'PairReadings:exchange_from_readings'}]);
+  checkMeasurements(['paired-field-access', 'PairReadings:paired_field_access', {'a19-local-relativity': 'PairReadings:FromAxioms.SourceNode.A19.pairedPulses', 'a20-forward-causality': 'FieldLocality:FromAxioms.SourceNode.A20.field', 'a21-finite-propagation-speed': 'PhysicalSources:FromAxioms.SourceNode.A21', 'finite-quantum-reconstruction': 'TestExtension:reconstruct', 'observer-energy-positivity': 'ObserverReadings:nonnegative'}, {'general-spin-statistics': 'PairReadings:exchange_from_readings'}]);
+  checkMeasurements(['stationary-horizon-correlator', 'BlackHoleReadings:hartle_hawking', {'a19-local-relativity': 'BlackHoleReadings:FromAxioms.SourceNode.A19.kruskalProbes', 'schwarzschild-radius': 'KruskalMetric:isometry'}, {'hawking-temperature': 'BlackHoleReadings:hawking'}]);
 });

@@ -36,8 +36,10 @@ of controls and bit charts under A10 and A6.
 A23 to A26 refer to one realizable neutral pair, with signed inward
 acceleration measured beyond the sum of the radii. Subtract the screen's own field before comparing accelerations.
 
-Extra model hypotheses are listed under ASSUMPTIONS in todo.txt. A
-conditional theorem does not establish those hypotheses.
+The ASSUMPTIONS section in todo.txt tracks open derivations. The
+measurement rules listed here remain physical inputs even when that
+section is empty. See lean/ASSUMPTION_DERIVATIONS.md for their scope
+and lean/CheckAssumptionReadings.lean for the combined proof check.
 
 A1. Preparation mixtures
 FromAxioms.SourceNode.A1
@@ -199,6 +201,15 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.kruskalProbes
+FromAxioms.SourceNode.A19.horizonChart
+FromAxioms.SourceNode.A19.scalarPatches
+FromAxioms.SourceNode.A19.horizonPackets
+FromAxioms.SourceNode.A19.horizonModes
+FromAxioms.SourceNode.A19.pairedPulses
+FromAxioms.SourceNode.A19.pairedSites
+FromAxioms.SourceNode.A19.componentScan
+FromAxioms.SourceNode.A19.spacelikeScan
 FromAxioms.SourceNode.A19.scalarPackets
 FromAxioms.SourceNode.A19.resolutions
 FromAxioms.SourceNode.A19.historyWords
@@ -694,6 +705,77 @@ one locally finite positive measure. Its total is finite after suppression
 by some inverse power of one plus the momentum norm. A longitudinal boost
 or a transverse half-turn leaves each reading unchanged. Use the
 repeatable A22 calibration for the energy windows of this detector.
+
+For a multiplet of spin n/2 use distinct source labels. Reversal takes the
+adjoint, reverses the test twice to the original and permutes the list of
+index types. The list contains n free spinor indices and any number of
+further pairs. For each component, compact real packets measure the
+integral of their squared amplitude against locally finite counts with a
+finite polynomially weighted budget. Under a boost by x > 0 the norm-
+preserving packet map has amplitude factor √(xᵘ/xᵈ), where u and d count
+the two kinds of indices. Integrate the squared Fourier response of each
+test over increasing finite balls to read its vacuum norm squared. Compact
+energy windows enter A22. For a detected component a history has positive
+vacuum norm. Use real probe pairs at every reciprocal positive integer
+width. Their two longitudinal light-coordinate differences lie in the
+positive box. The longitudinal cross signal is the measured transform of
+the box profile. Each transverse amplitude is a Gaussian with half the
+exponent of the intensity profile.
+
+The two-copy apparatus admits reversible, overlap-preserving local pulses
+starting at the identity. For each pair of insertions, read the change in
+overlap between arbitrary input and reference states in two phases. With A
+the field product on the two copies and B the product of its reversed
+components, the two controls read the matrix elements of A−B and i(A+B)
+times pulse strength. Each quadrature error is bounded by a constant times
+the squared strength near zero. For two joint controls, some frame has an
+empty forward time window or locates the controls within the respective
+unions of measured supports. With time expressed in length units at the
+speed supplied by A21, the time window is at most the separation in time
+of the two points and the measured gap is at least their longitudinal
+distance.
+
+For each pair of exterior packets the clock uses turns of the regular
+Euclidean angle. Resolve the real-time readings in increasing finite
+frequency and amplitude windows. At nonnegative dimensionless frequency w
+the two components oscillate with opposite signs. The two amplitudes of
+each packet are related by complex conjugation and the half-turn
+attenuation exp(−w/2). The sum of the squared forward amplitudes is
+integrable over the samples.
+
+The stationary packet test uses two-point readings that are bilinear over
+the real numbers, with positive semidefinite complex Gram matrices at
+every resolution. Their entries form Cauchy sequences. Equation pulses
+have zero pairing with any other pulse. The reversible clock preserves the
+readings and the exterior sources. Translated readings are continuous with
+locally uniform convergence in clock time. Use the exterior half-turn
+comparison on the limiting readings.
+
+At each event use a regular neighborhood with a smooth squared interval σ
+and smooth coefficients U, V and H. On the diagonal σ is zero and U is
+one. The quadratic term of σ along radial chords is the Kruskal metric,
+with a smooth cubic correction. Subtract U/(4π²σ) + V log σ using the
+positive imaginary regulator in regular time. For compact sources in the
+patch, integrals use the metric volume. As the resolution increases and
+the regulator falls as 1/(n+1), the measured difference converges to the
+integral against H. For a timelike pair, normalized positive packets
+within radius 1/(n+1) can measure the same difference to within 1/(n+1)
+with the timelike boundary value of the logarithm. Exterior centers admit
+exterior packets.
+
+The chart test compares localized packet readings on radial orbits
+shrinking toward the bifurcation sphere. It uses a boost of rapidity −2π
+per unit of the regular clock. The local interval fixes the leading pole.
+For extended Schwarzschild this test follows from the regular patch
+measurements.
+
+For a free scalar of the specified mass on extended Schwarzschild, assume
+the packet and local patch readings above are available in the same
+experiment. Take all smooth compactly supported real spacetime probes in
+the region UV < 1 with angles on the unit sphere. The readings vanish on
+Klein-Gordon pulses and on pulses vanishing on the sphere. The exterior
+consists of probes supported in U < 0 < V. The clock pulls the sources
+back by the regular coordinate boosts.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

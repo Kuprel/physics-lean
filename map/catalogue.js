@@ -202,7 +202,9 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';
-      if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
+      if (!rows.length && isProof && !q && select.value === proofSections.assumptions)
+        html += '<p class="explain">No open assumptions are listed. The <a href="axioms.txt">axioms</a> include physical measurement rules. See the <a href="status/#ledger">proof status</a> and the <a href="lean/CheckAssumptionReadings.lean">combined Lean check</a>.</p>';
+      else if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
         html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;
         if (limit < rows.length) html += `<button class="load-more">Show ${Math.min(rows.length - limit, 100)} more</button>`;

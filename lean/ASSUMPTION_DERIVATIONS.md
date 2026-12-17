@@ -6,6 +6,21 @@ The last column gives its scope and names the remaining inputs.
 The [source predicates](../axioms.txt) are separate propositions about experiments.
 A theorem can use only the sources it needs, and every additional model premise still has to be justified.
 
+## Checking the 22 experiment groups together
+
+From the repository root, run `(cd lean && lake lean CheckAssumptionReadings.lean)`.
+The [batch check](CheckAssumptionReadings.lean) groups results by map ID.
+It checks the main proofs and the other theorems in their modules and fails if a
+proof relies on a logical axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+The same command checks that the 35 [measurement rules](../axioms.txt) are
+defined as predicates. They are physical premises. In particular,
+the scalar horizon construction assumes compatible positive packet readings,
+the local form of the singularity with a smooth remainder and the half-turn mode
+comparison. The proof builds a state for those data. It leaves existence of the
+measurements from Schwarzschild geometry alone open.
+
+
 ## Finite quantum reconstruction
 
 [Finite quantum reconstruction](FromAxioms/FiniteSources.lean#L72) now follows from the **strengthened finite forms of A1 through A18**.
@@ -195,7 +210,7 @@ The scope column identifies where each statement holds and what still has to be 
 | --- | --- | --- | --- |
 | 30 | `ads-einstein-equation` | [`equation_iff`, `negative_iff`, `ads_einstein_equation`, `bondi_vacuum`, `unique_metric`, `boundary`](FromAxioms/AdSReadings.lean) | The smooth AdS metric fixes Λ uniquely. It is negative exactly in spacetime dimension at least three. In the three-dimensional Bondi family the two profiles determine a unique subleading vacuum solution. A19 to A21 fix the signal units for its propagation. |
 | 31 | `null-generator` | [`null_generator`](FromAxioms/LocalGenerators.lean) | A19.nullChart supplies initial data. Local metric evolution gives an arc of positive length and its transported screen. An arbitrary prescribed length would need continuation. |
-| 32 | `given-stationary-horizon-correlator` | [`period`](FromAxioms/HorizonCalibration.lean#L73) | The Rindler scaling identity determines the least positive Killing-time period. Existence and regularity of the full Hartle–Hawking state remain open here. |
+| 32 | `stationary-horizon-correlator` | [`hartle_hawking`, `common_state`, `detected`, `packetTest`, `on_sphere`, `local_form`, `chart`, `measured_metric`, `HartleHawking`](FromAxioms/BlackHoleReadings.lean) | A19 supplies positive packet readings, the free field equation, a smooth local remainder after subtraction and the half-turn relation of the exterior modes. Lean constructs the vector state and derives its thermal and scaling properties for these data. Existence of the data from the metric alone and uniqueness of the state are separate questions. |
 | 33 | `modular-spectrum` | [`exponential`, `rotate_cell`, `finite_sum`, `cycle`, `modular`, `thermal`, `modular_spectrum`, `horizon`](FromAxioms/BoundaryReadings.lean) | A19.boundaryTest gives the conformal stress rule, a common plane vacuum, convergent thermal traces and rotating local weights on finite grids. The Schwarzian gives the shift. A bijection of sites and faces gives cycle exchange in the limit, for complex moduli and independent real temperatures. The BTZ estimate uses the resulting spectrum at large chiral energies. |
 | 34 | `spacelike-commutation` | [Field locality](FromAxioms/FieldLocality.lean#L167), [represented algebras](FromAxioms/FieldLocality.lean#L217), [timing alone](FromAxioms/FieldLocality.lean#L237) | A20 now counts changes in binary field experiments as controlled influences. A21 excludes them outside one common cone. Two phases recover the complex expectation. The unitary span gives commutation, and summing all local outcomes preserves remote matrix elements. The previous timing clauses alone allow an empty link list and a changed bit. |
 | 35 | `entropy-flux-bounds` | [`relative`, `bound`, `smooth`, `rate`, `entropy_flux_bounds`, `stationary`, `integrated`, `conditions`, `projection`](FromAxioms/EntropyReadings.lean) | A19.fluxTest calibrates the entropy and reference readings on cuts and small steps. Finite relative entropy and passage to the limit give the two inequalities. Metric stationarity, regular geometry and integrability remain explicit in the applications. |
@@ -216,9 +231,9 @@ The scope column identifies where each statement holds and what still has to be 
 
 | Order | Assumption | Lean results | Scope and outstanding inputs |
 | --- | --- | --- | --- |
-| 48 | `given-interacting-field-model` | [`involution`](FromAxioms/FieldPulses.lean#L18) | For injectively labelled bounded operators, adjoint closure makes the component map involutive. The interacting domain, cyclicity, spin data and spectrum still need construction. |
-| 49 | `given-paired-field-access` | [`two_phases`](FromAxioms/FieldPulses.lean#L42) | Two unitary pulse derivatives recover a bounded operator. Local implementation, spatial translations and the experimental interference readout remain inputs. [Paired no-disturbance](FromAxioms/PulseCausality.lean#L31) follows from A20 and A21 when separated supports lie outside the resulting cone. |
-| 50 | `given-spacelike-field-tests` | [`profile`](FromAxioms/FieldPulses.lean#L59) | A Gaussian supplies a bounded continuous normalized transverse profile and the required pointwise limit. The longitudinal Fourier condition and real spacelike test pairs remain. |
+| 48 | `interacting-field-model` | [`interacting_field_model`, `involution`, `rank`, `components`, `finite`, `second`, `vacuum_motion`](FromAxioms/ComponentReadings.lean) | The component experiment measures distinct labels, linear source insertions and the packet boost law. The field acts on the domain of the reconstructed state. |
+| 49 | `paired-field-access` | [`paired_field_access`, `causal_port`, `controls`, `first_variation`, `separated`](FromAxioms/PairReadings.lean) | The two-copy experiment supplies reversible controls with a quadratic calibration error and measured locations. The history representation supplies spatial translations that preserve overlaps and fix the vacuum. The component scan uses the A22 energy test. |
+| 50 | `spacelike-field-tests` | [`spacelike_field_tests`, `transverse`, `product`](FromAxioms/ComponentReadings.lean) | A19 specifies a detected component with real probe pairs, a longitudinal transfer measurement and two finite-width transverse amplitude readings. |
 | 51 | `convergent-laboratory-data` | [`convergent_laboratory_data`, `samples`](FromAxioms/HistoryReadings.lean) | A19 supplies finite preparations and the rules for reading the matrices, with a summable refinement budget for each history. |
 | 52 | `history-translation-spectra` | [`history_translation_spectra`, `generation`, `distant`, `uniform`, `resolution`, `generated`, `cluster`](FromAxioms/HistoryReadings.lean) | A19 supplies finite words, bounded supports, vanishing translation errors and two clock scans. Each spectrum has an integrable weight with finite first moment. A22 applies to the energy in each compact window. |
 | 53 | `electroweak-parameters` | [`electroweak_parameters`, `matrix`, `distinct`](FromAxioms/WeakReadings.lean) | A19 supplies the neutral vacuum, calibrated couplings, three families and separated quark responses. Their numerical values are measured. |

@@ -15,29 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-stationary-horizon-correlator
-  A free scalar on extended Schwarzschild admits a regular Hartle–Hawking state.
-  Its exterior restriction is KMS in normalized Killing time and its near-horizon
-  scaling limit agrees with Rindler motion.
-
-given-interacting-field-model
-  Interacting fields are linear smeared operators on a common domain with cyclic
-  vacuum and forward spectrum. Spacelike separation is symmetric. Taking adjoints
-  twice restores each component. Its two spin weights are preserved and their sum
-  has the parity of twice its spin.
-
-given-paired-field-access
-  Two field copies admit reversible local isometries and a two-phase interference
-  test. The first pulse variations couple to both real components of the field
-  product. Spatial translations are isometries fixing the vacuum. For separated
-  supports, the paired pulse regions lie outside the propagation cone at the
-  common speed (PulseCausality.Separated).
-
-given-spacelike-field-tests
-  A nonzero field component admits a sequence of spacelike real test pairs of
-  finite width. Their Fourier products have the specified longitudinal form and a
-  bounded continuous transverse profile equal to 1 at zero.
-
 SOLVED
 ======
 

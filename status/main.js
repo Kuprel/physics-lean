@@ -23,7 +23,8 @@
     window.STATUS_CTX = ctx;
 
     const only = params.get('only');
-    const list = P.sections.slice().sort((a, b) => a.order - b.order).filter(s => !only || s.id === only);
+    const list = P.sections.slice().sort((a, b) => a.order - b.order)
+      .filter(s => only ? s.id === only : s.id !== 'unlock' || model.debts.length);
     const toc = document.getElementById('toc'), main = document.getElementById('main');
     const jump = K.el('select', { 'aria-label': 'Jump to chart' });
     jump.add(new Option('Jump to a chart…', ''));

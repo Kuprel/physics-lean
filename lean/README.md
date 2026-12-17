@@ -11,9 +11,12 @@ together, run the following from the repository root.
 (cd lean && lake lean CheckAssumptionReadings.lean)
 ```
 
-Lake builds the required imports. The audit checks the named results and
-their logical dependencies, including the downstream results listed for
-each experiment. Each theorem still states its physical inputs.
+Lake builds the required imports. The audit checks all 22 groups in
+one run, including downstream results and generated and private helper
+theorems. It checks the 35 measurement predicates and fails on missing
+results, repeated groups or unexpected logical axioms. The [measurements](../axioms.txt) are still physical
+premises. The [derivation table](ASSUMPTION_DERIVATIONS.md) describes
+the scope of each result.
 
 [UnsolvedTargets.lean](UnsolvedTargets.lean) numbers the open research statements in todo.txt order.
 It also retains the statements of questions moved to Solved.
@@ -236,6 +239,43 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   rotated measures. The repeated energy test fixes the forward cone. A
   positive packet covariance then gives a cyclic Weyl vacuum and the
   thermal law on the wedge algebra.
+* [ComponentReadings](FromAxioms/ComponentReadings.lean) Reversing a history twice identifies the original component. Counting
+  the spinor indices fixes the spin parity. Expanding frequency windows
+  recover the vacuum norms. Real probe pairs supply the spacelike tests
+  at every measured width.
+* [PairReadings](FromAxioms/PairReadings.lean) Subtract the idle fringe and divide by pulse strength. Quadratic error
+  vanishes in both phase readings. Support separation and the speed
+  bound prohibit a remote change. Applying these tests to the fields
+  built from finite histories gives the exchange law for every spin.
+* [SchwarzschildPackets](FromAxioms/SchwarzschildPackets.lean) The packet space covers both exteriors and the horizons. The
+  Klein-Gordon operator uses radial derivatives in divergence form and
+  rotations tangent to the angular sphere. The clock preserves the line
+  element.
+* [HorizonModes](FromAxioms/HorizonModes.lean) The two half-turn factors multiply to give the weight for exchanging the
+  order of the packets. The intensity budget bounds the analytic
+  continuation across the strip.
+* [KillingReadings](FromAxioms/KillingReadings.lean) Positive finite readings give a Gaussian vector state. The derivative of
+  its normalized overlap is the measured two-point function. The thermal
+  identity extends from the exterior packet generators to all bounded
+  observables in the algebra they generate.
+* [PacketContinuity](FromAxioms/PacketContinuity.lean) On every real line of packet strengths the Weyl operators form a
+  strongly continuous unitary group. The proof uses the cyclic family to
+  extend continuity to every vector.
+* [ScalarPatches](FromAxioms/ScalarPatches.lean) Smear the regulated local singularity against smooth spacetime probes in
+  the measured volume. The limiting two-point function differs from it
+  by the same smooth remainder that is measured with shrinking packets.
+* [ScalarScaling](FromAxioms/ScalarScaling.lean) The quadratic term of the squared interval controls the pole. On a
+  timelike radial pair the sign of the time ordering is fixed under
+  positive rescaling.
+* [KruskalReadings](FromAxioms/KruskalReadings.lean) The advanced chart fixes the normalized time. Multiplying the
+  correlation by the square of the spatial scale removes the logarithmic
+  and smooth terms and leaves the Rindler correlation at distinct real
+  times.
+* [BlackHoleReadings](FromAxioms/BlackHoleReadings.lean) One regular Gaussian state on the extended Schwarzschild packet space
+  supplies the exterior thermal law and the near-horizon scaling limit.
+  Its thermal period gives the Hawking temperature. The result uses the
+  A19 measurements of a free scalar, including the smooth remainder and
+  the half-turn comparison.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius
