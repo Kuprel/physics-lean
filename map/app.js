@@ -9,11 +9,13 @@
   const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
-  const KIND = { logic: 'Lean axioms', ax: 'Numbered axiom', standard: 'Math', strict: 'Physics',
+  const KIND = { logic: 'Lean axiom', ax: 'Physics axiom', standard: 'Math', strict: 'Physics',
+    constant: 'Numerical input', derived: 'Derived constant',
     pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem',
     'open-math': 'Open Math', 'open-physics': 'Open Physics' };
   const openKind = kind => kind === 'open-math' || kind === 'open-physics';
-  const startingPoint = n => n.k === 'ax' || n.k === 'logic';
+  const startingPoint = n => n.k === 'ax' || n.k === 'logic' || n.k === 'constant';
+  const numbered = n => startingPoint(n) || n.k === 'derived' || n.k === 'op';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,7 +39,7 @@
     e.evidence = LINKS[e.from + '>' + e.to] || {kind: 'unknown'};
     e.checked = MODEL?.edges[i];
     const {kind, path} = e.evidence;
-    e.style = kind === 'logical' ? 'logical' : kind === 'proof' ? 'proof' : kind !== 'premise' ? 'words' :
+    e.style = kind === 'logical' || kind === 'numerical' || kind === 'proof' ? kind : kind !== 'premise' ? 'words' :
       path && path.length >= 2 ? 'checked-input' : 'premise';
     e.gap = e.style === 'words' && (KINDS[e.evidence.kind] || { cat: 'arrow' }).cat === 'arrow';
     (up[e.to] = up[e.to] || []).push(e);
@@ -97,15 +99,18 @@
   const pen = document.createElement('canvas').getContext('2d');
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
-  const sideLabels = ['A1–A13', 'A14–A26'];
+  const sideLabels = ['Constants', 'Physics Axioms'];
+  const mathBoxes = NODES.filter(n => n.k === 'logic').map(n => L.byId[n.id]);
+  const mathTitle = el('text', { class: 'region axiom-title', x: L.W / 2, y: 67, dy: '0.35em' }, 'Math Axioms');
+  gReg.appendChild(mathTitle);
   const axiomTitles = L.sides.map((column, i) => {
     const x = i ? L.W - G.MARGIN / 2 : G.MARGIN / 2;
     const y = (column[0].cy + column.at(-1).cy) / 2;
     const text = el('text', { class: 'region axiom-title', transform: `translate(${x} ${y})` });
-    text.append(el('tspan', { x: 0, y: '-0.2em' }, 'Physics'),
-      el('tspan', { x: 0, y: '0.9em' }, 'Axioms'));
+    const lines = sideLabels[i].split(' ');
+    lines.forEach((word, j) => text.append(el('tspan', { x: 0, y: (lines.length === 1 ? 0.35 : j * 1.1 - 0.2) + 'em' }, word)));
     gReg.appendChild(text);
-    const width = Math.max(...['Physics', 'Axioms'].map(word => measure(word, '700 100px ' + DISPLAY)));
+    const width = Math.max(...lines.map(word => measure(word, '700 100px ' + DISPLAY)));
     return { text, maxSize: (G.MARGIN - 40) * 100 / width };
   });
 
@@ -119,7 +124,7 @@
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
     const a = L.byId[e.from], b = L.byId[e.to];
-    if (a.k === 'ax') e.path.classList.add('from-axiom');
+    if (a.side != null && b.side == null) e.path.classList.add('from-axiom');
     const proof = byId[e.to].status;
     if (!e.gap && (proof === 'standard' || proof === 'strict')) {
       e.path.classList.add(proof);
@@ -157,7 +162,7 @@
   /* Frame the heading together with the boxes at the edges of its section. */
   const topic = $('zoom-topic');
   const sources = [
-    { name: 'Math Axioms', boxes: [L.byId['lean-axioms']] },
+    { name: 'Math Axioms', boxes: [...mathBoxes, { x: L.W / 2, y: 0, w: 0, h: 120 }] },
     { name: 'Mathematics', boxes: NODES.filter(n => n.mathReview).map(n => L.byId[n.id]) },
     ...L.sides.map((boxes, i) => ({ name: sideLabels[i], boxes }))
   ].filter(r => r.boxes.length);
@@ -172,7 +177,7 @@
     const maxSize = (w - 20) * 100 / measure(title, '700 100px ' + DISPLAY);
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
-  const headings = [...regions, ...axiomTitles];
+  const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 100 }];
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
      of the surface color, so the status outline keeps its contrast against any step of the ramp. */
@@ -182,7 +187,7 @@
       const c = Math.max(2, 11 - i * 0.6);
       return el('path', { class: cls, d: `M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z` });
     }
-    const rx = n.k === 'logic' ? 46 : n.k === 'ax' ? 20 : n.k === 'op' ? 24 : n.k === 'ci' ? 1.5 : 18;
+    const rx = n.k === 'op' ? 24 : numbered(n) ? 20 : n.k === 'ci' ? 1.5 : 18;
     return el('rect', { class: cls, x: x, y: y, width: w, height: h, rx: Math.max(1, rx - i) });
   }
   const GLYPH = { pr: 'M-4 .5l2.7 2.8 5.3-6.2', as: 'M-4.2 0H4.2M0-4.2V4.2', ci: 'M-2.3-3.6v3.3M2.3-3.6v3.3' };
@@ -214,7 +219,7 @@
     const copy = el('g', { class: 'copy', 'clip-path': 'url(#nclip-' + n.id + ')' });
     g.appendChild(copy);
     n._copy = copy; n._box = b;
-    if (!startingPoint(n)) {
+    if (!startingPoint(n) && n.k !== 'derived') {
       const o = CORNER[n.k] || 5;
       const badge = el('g', { class: 'badge', transform: `translate(${b.x + o} ${b.y + o})` });
       badge.appendChild(el('circle', { r: 8.6 }));
@@ -266,8 +271,7 @@
     } else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
     world.classList.toggle('show-open', !id && (kindFilter === 'op' || openKind(kindFilter)));
-    // A proof filter keeps its inputs legible, including the shared Lean
-    // source. Keep the selected category distinct from those prerequisites.
+    // A proof filter keeps its inputs legible, including the Lean axioms.
     const inputs = new Set();
     if (!id && (kindFilter === 'standard' || kindFilter === 'strict')) {
       for (const key of on) for (const parent of byId[key].anc) inputs.add(parent);
@@ -437,7 +441,10 @@
   function chain(n) {
     const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
 
-    if (n.k === 'logic') return 'The green links show the reviewed mathematical foundations. Open the theorem audit for individual axiom sets.';
+    if (n.k === 'logic') return 'The arrows show where the saved audit reports this axiom. Proofs awaiting their individual axiom sets have no arrow here.';
+    if (n.k === 'constant') return 'This value is a numerical input. ' + rest;
+    if (n.k === 'derived') return 'The formula uses the constants listed below. ' + rest;
+    if (n.k === 'ax' && n.declaration) return 'This physical premise is newer than the saved proof index. Its links are pending.';
     if (n.k === 'ax') return 'A physical premise. ' + rest;
     if (n.k === 'as') return (window.MAP_STATUS?.assumptionIds?.includes(n.id)
       ? 'An assumption with a task in the Assumptions section of TODO. '
@@ -460,13 +467,14 @@
       'Lean checked the stated result under its hypotheses. ';
     if (n.status === 'pr' && info && !info.hasFoundation && !n.unproved.length && !n.unprovedSome.length)
       s += 'The index finds no path to A1–A26. Physical or model assumptions may still be present. ';
+    if (edges.some(e => e.style === 'numerical')) s += 'The calculation uses numerical inputs beyond the axioms. ';
     if (info?.grayInputs?.length) s += 'A gray result earlier in the chain makes this result gray too. ';
     const some = n.unprovedSome.length;
     if (n.unproved.length) s += (n.mainProof ? 'The selected proof uses ' : 'Its proof paths include ') +
       many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
     if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
       ' on some routes only. These dependencies still count toward proof status. ';
-    const counts = [[proofs, 'Lean proof link'], [matched, 'checked premise'], [unmatched, 'unmatched premise'],
+    const counts = [[edges.filter(e => e.style === 'numerical').length, 'numerical input link'], [proofs, 'Lean proof link'], [matched, 'checked premise'], [unmatched, 'unmatched premise'],
       [edges.filter(e => e.evidence.kind === 'cited').length, 'citation link'],
       [edges.filter(e => e.evidence.kind === 'open').length, 'open question link'],
       [edges.filter(e => e.gap).length, 'link without a proof', 'links without a proof']];
@@ -502,6 +510,7 @@
     return name.startsWith('FromAxioms.') ? name : `FromAxioms.${file}.${name}`;
   }
   function nodeNames(n) {
+    if (n.declaration) return `<div class="node-names"><span>Lean · <code>${esc(n.declaration)}</code></span></div>`;
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
@@ -590,7 +599,8 @@
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
-    if (kind === 'logical' && e.evidence.snapshot) return '<li>' + label + 'The reviewed source path starts at the Lean foundation. The exact logical axiom set is pending.</li>';
+    if (kind === 'numerical') return '<li>' + label +
+      (byId[e.to].k === 'derived' ? 'This constant occurs in the defining formula.' : 'This value enters the numerical example.') + '</li>';
     if (kind === 'logical') return '<li>' + label + 'Lean reports ' +
       (e.evidence.axioms.map(name => '<code>' + esc(name) + '</code>').join(', ') || 'no logical axioms') +
       ' across the listed proofs.</li>';
@@ -616,12 +626,8 @@
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
-    if (n.k === 'logic') h += '<h3>What they say</h3>' +
-      '<p><code>propext</code> identifies logically equivalent propositions.</p>' +
-      '<p><code>Classical.choice</code> chooses an element of any nonempty type.</p>' +
-      '<p><code>Quot.sound</code> identifies related representatives in a quotient.</p>' +
-      '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';
-    else if (n.k !== 'op') h += formula
+    if (n.k === 'logic') h += '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';
+    else if (n.k !== 'op' && (formula || !n.declaration)) h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
     if (n.g) h += `<h3>${n.k === 'ci' ? 'What Lean checks' : 'Inputs and scope'}</h3><p class="given">${esc(n.g)}</p>`;
@@ -652,8 +658,8 @@
     const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
     const shut = n.k !== 'as' && (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
     const audit = window.MAP_STATUS?.proofAudit?.results?.[id];
-    if (n.k !== 'op' && n.k !== 'logic') h += '<h3>In Lean</h3>';
-    if (audit?.logical === null) {
+    if (n.k !== 'op' && !n.declaration) h += '<h3>In Lean</h3>';
+    if (n.pendingLogic || audit?.logical === null) {
       h += '<p class="note">The color follows the saved proof dependencies. The exact logical axiom set is pending.</p>';
     } else if (audit && MODEL) {
       const logical = window.MapModel.STANDARD.filter((_, i) => audit.logical & (1 << i));
@@ -661,7 +667,7 @@
       const subject = audit.count === 1 ? 'This proof uses' : `Together, the ${audit.count} listed proofs use`;
       h += `<p class="note">${subject} ${deps}.</p>`;
     }
-    if (n.k !== 'op' && n.k !== 'logic') h += names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Open a declaration for its statement and input definitions.</p>` : '') +
+    if (n.k !== 'op' && !n.declaration) h += names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Open a declaration for its statement and input definitions.</p>` : '') +
       `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>';
     if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     if (n.src?.length || n.srcNote) h += `<h3>In the literature</h3>${sourceList(n)}`;
@@ -684,7 +690,7 @@
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
 ${window.MAP_STATUS?.proofAudit?.snapshot ? '<p class="note">Colors follow the saved proof index. The <a href="status/#theorems">theorem audit</a> marks pending logical axiom sets.</p>' : ''}
-<p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. The numbered physical inputs run down the two sides. Select a result to trace its inputs and consequences.</p>
+<p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. Constants are on the left and physics axioms on the right. Select a result to trace its inputs and consequences.</p>
 <p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="#research">${catalogue.questions.length} research questions</a><br>
 <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
 ${use}
@@ -692,7 +698,7 @@ ${zoom}
 <p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and assumptions stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
-<li><span class="sw ax"></span><span><b>Sources.</b> One white box combines the <a href="#lean-axioms">three Lean axioms</a>. The <a href="axioms.txt">26 physical axioms</a> are white too, with A1–A13 on the left and A14–A26 on the right.</span></li>
+<li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the three Lean axioms L1–L3, the physics axioms and numerical inputs C1–C9. The gray constants C10–C13 follow from formulas.</span></li>
 <li><span class="sw standard"></span><span><b>Math.</b> The proof uses at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A separate review confirms that the statement needs no physical or model assumptions.</span></li>
 <li><span class="sw strict"></span><span><b>Physics.</b> The proof uses at least one of A1–A26, directly or through earlier proofs. Every result it depends on is green or blue.</span></li>
 <li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
@@ -703,7 +709,7 @@ ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature 
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
-<li>${line()}<span><b>Lean link.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Open <b>Check the incoming arrows</b> to see which. A checked premise is still an input.</span></li>
+<li>${line()}<span><b>Links.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Arrows from constants show inputs to a formula or numerical example. Open <b>Check the incoming arrows</b> for details.</span></li>
 ${arrowKinds.has('disjoint') ? `<li>${line('1 3')}<span><b>Break in the chain.</b> Lean checks this step, but it uses a different theorem from at least one adjoining step. Select the destination and open <b>Check the incoming arrows</b> to see which.</span></li>` : ''}
 ${arrowKinds.has('premise') ? `<li>${line('4 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
 ${arrowKinds.has('cited') ? `<li>${line('4 3')}<span><b>Cited.</b> A citation supplies this link.</span></li>` : ''}
@@ -873,42 +879,26 @@ ${find}
     return out;
   }
   function boxWidth(n) { return n._box.w - 28; }
-  function tagOf(n) { return n.k === 'ax' || n.k === 'op' ? 'tag' : ''; }
   /* The rows of a box at zoom k. The designed lines always go together: if one is too wide, all of them
      shrink to the size that fits, so a label is never cut to its first words. */
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
     if (b.openCode) claim.unshift(b.openCode);
-    if (n.k === 'logic') {
-      const names = window.MapModel.STANDARD.join('  ·  ');
-      const small = Math.min(44, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
-      const showNames = small * k >= 5.5;
-      const room = b.h - 22 - (showNames ? small * 1.28 : 0);
-      const [title, subtitle] = claim;
-      const widest = Math.max(measure(title, '750 100px ' + DISPLAY), measure(subtitle, '550 78px ' + DISPLAY));
-      const fs = Math.min(25 / k, width * 100 / widest, room / 2);
-      const lines = [
-        { t: title, k: 'logic-title', fs, lh: 1.1 * fs },
-        { t: subtitle, k: 'logic-subtitle', fs: 0.78 * fs, lh: 0.9 * fs }
-      ];
-      if (showNames) lines.push({ t: names, k: 'code', fs: small });
-      return lines;
-    }
     if (isFar(k)) {
-      if (n.k === 'ax' || b.openCode) {
+      if (numbered(n)) {
         const title = b.openCode ? n.n : claim.slice(1).join(' ');
         const fsTitle = Math.min(20, (b.w - 22) / (widthOf(title, '', 100) / 100));
         if (fsTitle * k >= 8) {
           return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
         }
         const fs = Math.min(TAG / k, b.h * 0.68, (b.w - 10) * 100 / widthOf(claim[0], 'tag', 100));
-        return b.openCode || fs * k >= 5 ? [{ t: claim[0], k: 'tag', fs }] : [];
+        return [{ t: claim[0], k: 'tag', fs }];
       }
       const fs = Math.min(nameSize(), NAME_MAX / k);
       if (!n.n || fs * k < NAME_MIN) return [];
       return window.MapLayout.nameLines(nameFitOf(n), fs).map(t => ({ t: t, k: 'name', fs: fs, lh: fs * window.MapLayout.NAME.LH }));
     }
-    const budget = lineBudget(k, b.h), tag = tagOf(n);
+    const budget = lineBudget(k, b.h), tag = numbered(n) ? 'tag' : '';
     const widest = Math.max(...claim.map((t, j) => widthOf(t, j ? '' : tag, budget.fs)));
     const fs = widest > width ? budget.fs * width / widest : budget.fs;
     const rows = claim.map((t, j) => ({ t: t, k: j ? '' : tag, fs: fs }));
@@ -1270,7 +1260,7 @@ ${find}
     const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
     const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
     // Keep names visible even when the widest sections need panning on a phone.
-    const minZoom = boxes.some(b => b.openKind) ? 0 : (NAME_MIN + 1) / nameSize();
+    const minZoom = boxes.some(b => b.openKind || b.side != null) ? 0 : (NAME_MIN + 1) / nameSize();
     const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), minZoom, 1);
     go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, animate);
   }
@@ -1289,7 +1279,7 @@ ${find}
   function buildList() {
     const groups = [['open-math', KIND['open-math']], ['open-physics', KIND['open-physics']],
       ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
-      ['strict', KIND.strict], ['standard', KIND.standard], ['ax', 'Numbered axioms'], ['logic', KIND.logic]];
+      ['strict', KIND.strict], ['standard', KIND.standard], ['derived', 'Derived constants'], ['constant', 'Numerical inputs'], ['ax', 'Physics axioms'], ['logic', 'Math axioms']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
       const items = order.filter(n => n.status === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
@@ -1355,7 +1345,7 @@ ${find}
     tasks: catalogue.tasksFor(n.id).flatMap(t => t.other
       ? [t, { ...t.other, section: 'Solved', parent: t.parent }] : [t])
       .map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
-    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.declaration || '') + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
     src: (n.src || []).map(sourceOf).filter(r => r.s).map(r => ({
@@ -1673,7 +1663,8 @@ ${find}
   /* ---------- start ---------- */
   function fromHash(animate) {
     const hash = location.hash.slice(1);
-    let route = window.MapIds.resolve(hash, byId, window.MAP_TOPICS);
+    const registered = NODES.find(n => n.code && n.code === hash.toUpperCase());
+    let route = registered?.id || window.MapIds.resolve(hash, byId, window.MAP_TOPICS);
     // A completed task may still have a bookmarked filter with no rows.
     const [view, result] = route.split('/');
     if (view === 'proofs' && byId[result]?.k === 'pr' && !catalogue.proofCount(result)) route = result;
@@ -1685,6 +1676,12 @@ ${find}
     setView(viewName, target);
     if (viewName !== 'map') return;
     kindFilter = null;
+    if (id === 'lean-axioms') {
+      dropSearch(); used();
+      pinned = null; hovered = null; kept = null;
+      keys(); paint(); show(); frameBoxes(sources[0].boxes, animate && !wasHidden);
+      return;
+    }
     if (id === 'unsolved' || openKind(id)) {
       dropSearch(); used();
       pinned = null; hovered = null; kept = null; kindFilter = id === 'unsolved' ? 'op' : id;

@@ -47,6 +47,7 @@
   /* Arrow kinds from formal.js, and the status category each one is drawn in. */
   const LINK_KINDS = {
     logical: { label: 'Standard Lean foundation', cat: 'checked' },
+    numerical: { label: 'Numerical input', cat: 'numerical' },
     proof: { label: 'Lean proof', cat: 'checked' },
     premise: { label: 'Stated premise', cat: 'premise' },
     cited: { label: 'Cited', cat: 'cited' },

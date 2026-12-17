@@ -1,10 +1,10 @@
 /* Proof map layout: layered placement and curved links around results and headings.
    Pure functions, shared by the page and by tools/check.js. */
 (function (root) {
-  // Reserve space outside both columns for the upright two-line headings.
-  const labelSpace = 410;
+  // Leave room for the upright Constants and Physics Axioms headings.
+  const labelSpace = 480;
   const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
-    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace, ROOTW: 1490, ROOTH: 244 };
+    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
   // The open problems have no incoming arrows and can sit closer together.
@@ -29,7 +29,9 @@
     // Center the two TODO groups on opposite halves of the bottom row.
     // Reserve the following row for their headings.
     const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
-    const questions = nodes.filter(n => n.k === 'op');
+    const numbered = (a, b) => +(a.code || '').slice(1) - +(b.code || '').slice(1);
+    const logic = nodes.filter(n => n.k === 'logic').sort(numbered);
+    const questions = nodes.filter(n => n.k === 'op').sort(numbered);
     const groups = [questions.filter(n => pure.has(n.id)), questions.filter(n => !pure.has(n.id))];
     const slots = new Map();
     const openRow = maxR + 2;
@@ -39,7 +41,7 @@
       group.forEach((n, i) => slots.set(n.id, {
         x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
         group: side ? 'Open Physics' : 'Open Math', openKind: side ? 'open-physics' : 'open-math',
-        openCode: (side ? 'P' : 'M') + (i + 1)
+        openCode: n.code
       }));
     });
     const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
@@ -58,21 +60,29 @@
         b.openKind = slot.openKind;
         b.group = slot.group;
       } else if (n.k === 'logic') {
-        b.w = G.ROOTW; b.h = G.ROOTH; b.x = (W - b.w) / 2;
-      } else if (n.k === 'ax') {
-        const i = parseInt(n.id.slice(1), 10) - 1;
-        b.side = i < 13 ? 0 : 1;
+        const i = logic.indexOf(n);
+        b.w = G.AXW; b.h = G.AXH;
+        b.x = (W - b.w) / 2 + (i - (logic.length - 1) / 2) * (b.w + 2 * G.PAD);
+        b.y = 148;
+      } else if (n.k === 'ax' || n.k === 'constant' || n.k === 'derived') {
+        b.side = n.k === 'ax' ? 1 : 0;
         b.w = G.AXW; b.h = G.AXH;
         b.x = b.side ? W - G.MARGIN - b.w : G.MARGIN;
-        // Center A7 and A20 on the map, keeping six boxes above and below.
-        b.y = (H - b.h) / 2 + (i % 13 - 6) * (b.h + 2 * G.PAD);
-        sides[b.side][i % 13] = b;
+        sides[b.side].push(b);
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
       b.math = !!n.mathReview;
       byId[n.id] = b;
-      if (n.k !== 'ax') (rows[r] = rows[r] || []).push(b);
+      if (b.side == null) (rows[r] = rows[r] || []).push(b);
     });
+    for (const column of sides) {
+      const number = b => parseInt(b.id.slice(1), 10);
+      column.sort((a, b) => number(a) - number(b));
+      column.forEach((b, i) => {
+        b.cy = H / 2 + (i - (column.length - 1) / 2) * (b.h + 2 * G.PAD);
+        b.y = b.cy - b.h / 2;
+      });
+    }
     Object.keys(rows).forEach(r => rows[r].sort((a, b) => a.x - b.x));
     return { byId, rows, W, H, inset, sides };
   }
@@ -132,7 +142,7 @@
   // the two independent proofs of a result with alternatives separate.
   function shortcuts(nodes, incoming) {
     const above = new Map();
-    const premises = new Set(nodes.filter(n => ['as', 'ax'].includes(n.k)).map(n => n.id));
+    const premises = new Set(nodes.filter(n => ['as', 'ax', 'constant', 'derived'].includes(n.k)).map(n => n.id));
     for (const n of [...nodes].sort((a, b) => a.r - b.r)) {
       const via = new Set(), edges = incoming[n.id] || [];
       if (!n.alternatives) {
@@ -215,7 +225,7 @@
   function arrange(P, edges) {
     const layers = {};
     for (const b of [...Object.values(P.byId), ...P.headings])
-      if (b.k !== 'ax') (layers[b.r] ||= []).push(b);
+      if (b.side == null) (layers[b.r] ||= []).push(b);
     const pull = {};
     function attract(a, b) {
       const p = pull[a.id] ||= { x: 0, y: 0, weight: 0 };
@@ -264,7 +274,7 @@
     const next = e => e.points.at(outgoing ? 1 : -2).x;
     for (const [id, edges] of Object.entries(groups)) {
       const b = P.byId[id], mid = (edges.length - 1) / 2;
-      if (b.k === 'ax') continue;
+      if (b.side != null) continue;
       const step = Math.min(b.k === 'logic' ? 110 : outgoing ? 22 : 26, (b.w - 54) / Math.max(1, 2 * mid));
       edges.sort((a, b) => next(a) - next(b));
       edges.forEach((e, i) => {
@@ -413,7 +423,7 @@
   // A source on either side can be below its destination. Turn in the
   // clear strip beside the proofs, cross in the gap above the target row,
   // then enter from above using the same ports as proof-to-proof arrows.
-  function routeSides(P, layers, out, sides) {
+  function routeSides(P, layers, inc, out, sides) {
     const rows = {};
     for (const b of P.sides.flat()) {
       const fan = out[b.id] || [];
@@ -424,7 +434,24 @@
         e.sy = b.cy + Math.round((i - mid) * Math.min(14, (b.h - 40) / Math.max(1, 2 * mid)));
       });
     }
-    for (const e of sides) (rows[P.byId[e.to].r] ||= []).push(e);
+    for (const e of sides) {
+      const target = P.byId[e.to];
+      if (target.side == null) {
+        (rows[target.r] ||= []).push(e);
+        continue;
+      }
+      // A derived constant takes its inputs from the same column. Return
+      // along the inner margin and enter through separate horizontal ports.
+      const inputs = inc[e.to];
+      const ty = target.cy + 20 * (inputs.indexOf(e) - (inputs.length - 1) / 2);
+      const tx = target.x + target.w, bend = 24 + Math.abs(ty - e.sy) / 19;
+      const x = tx + bend, y = (ty + e.sy) / 2;
+      e.tx = tx;
+      e.pts = [[e.sx, e.sy], [x, y], [tx + 8, ty], [tx, ty]];
+      e.d = 'M' + [e.sx, e.sy] + 'C' + [x, e.sy, x, y - 80, x, y] +
+        'C' + [x, y + 80, x, ty, tx + 8, ty];
+      e.head = [[tx, ty], [tx + 10, ty - 5], [tx + 10, ty + 5]].join(' ');
+    }
     for (const [r, edges] of Object.entries(rows)) {
       const top = Math.max(rowTop(r - 1) + G.NODEH, ...(layers[r - 1] || []).map(b => b.y + b.h)) + 14;
       const bottom = Math.min(...layers[r].map(b => b.y)) - 24;
@@ -459,7 +486,7 @@
       (inc[e.to] ||= []).push(e);
       (out[e.from] ||= []).push(e);
       const a = P.byId[e.from];
-      if (a.k === 'ax') {
+      if (a.side != null) {
         // Reserve a top port on the receiving box along with vertical links.
         e.points = [{ x: a.cx }, {}];
         sides.push(e);
@@ -470,7 +497,7 @@
     const layers = arrange(P, vertical);
     routeRows(P, layers, vertical, inc, out);
     vertical.forEach(e => route(e, layers));
-    routeSides(P, layers, out, sides);
+    routeSides(P, layers, inc, out, sides);
     return { ...P, edges, G, rowTop };
   }
 

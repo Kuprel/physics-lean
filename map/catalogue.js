@@ -67,15 +67,19 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   // The overview is a subject index. Only the full graph draws proof arrows.
   function tile(id, label) {
     const n = byId[id], count = questionCount(id);
-    const name = esc(label || n.l.replaceAll('|', ' '));
+    const name = esc((n.k === 'op' ? n.code + ' · ' : '') + (label || n.l.replaceAll('|', ' ')));
     const title = esc(`${n.t} · ${kinds[n.status]}`);
     return `<div class="landmark ${n.status}"><a class="claim" href="#${id}" title="${title}" aria-label="${title}">${name}</a>` +
       (count ? `<a class="question-count" href="#research/${id}" aria-label="${plural(count, 'research question')} for ${name}" title="${plural(count, 'research question')}">?${count > 1 ? ' ' + count : ''}</a>` : '') + '</div>';
   }
   function overview() {
     if (atlas.childElementCount) return;
-    const axioms = row => Object.values(byId).filter(n => n.k === 'ax' && n.r === row).sort(byPlace)
-      .map(n => `<a href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${esc(n.l.split('|')[0])}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('');
+    const numbered = (...kinds) => Object.values(byId).filter(n => kinds.includes(n.k))
+      .sort((a, b) => parseInt(a.l.slice(1), 10) - parseInt(b.l.slice(1), 10));
+    const group = (title, nodes, cols = nodes.length) =>
+      `<h3>${title}</h3><div style="--columns:${cols}">${nodes.map(n =>
+        `<a class="${n.k}" href="#${n.id}" title="${esc(n.t)}" aria-label="${esc(n.t)}"><b>${esc(n.l.split('|')[0])}</b>${esc(n.l.split('|').slice(1).join(' '))}</a>`).join('')}</div>`;
+    const physical = numbered('ax');
     const lanes = branches.map((branch, i) => {
       return `<section class="branch"><h3><span>${String(i + 1).padStart(2, '0')}</span>${esc(branch.title)}</h3>
         ${Object.entries(branch.landmarks).map(([id, label]) => tile(id, label)).join('')}
@@ -90,8 +94,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         <div class="atlas-key">${legend.filter(([k]) => k === 'standard' || Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
-        <a class="logic-source" href="#lean-axioms">Math Axioms<span class="logic-subtitle">Standard 3 Lean</span><code>${window.MapModel.STANDARD.join(' · ')}</code></a>
-        <div class="axiom-row"><div>${axioms(1)}</div><div>${axioms(2)}</div></div>
+        <div class="axiom-row">
+          ${group('Math Axioms', numbered('logic'))}
+          ${group('Constants', numbered('constant', 'derived'))}
+          ${group('Physics Axioms', physical, Math.ceil(physical.length / 2))}
+        </div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>
       <nav class="frontier" aria-label="TODO sections">
