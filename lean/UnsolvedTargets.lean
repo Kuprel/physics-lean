@@ -251,7 +251,7 @@ def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
 -- perturbative renormalization, including a stress tensor and an operator product
 -- expansion with the predicted singularities. Use the Hamiltonian spectrum of
 -- that same theory, with vacuum energy zero (Jaffe–Witten, §4).
-def massGap {G : Type} (YM : G → Type) (spec : (g : G) → YM g → Set ℝ) : Prop :=
+def massGap {G : Type} (YM : G → Type*) (spec : (g : G) → YM g → Set ℝ) : Prop :=
   ∀ g, ∃ T : YM g, 0 ∈ spec g T ∧ spec g T ⊆ Ici 0 ∧ (∃ e ∈ spec g T, 0 < e) ∧
     ∃ Δ : ℝ, 0 < Δ ∧ Disjoint (spec g T) (Ioo 0 Δ)
 
