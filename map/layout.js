@@ -46,7 +46,7 @@
     ['Anti-de Sitter space', 15.5, 12, 2.95, ['anti-de-sitter-metric', 'given-ryu-takayanagi', 'ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
     ['Forces', 1.25, 18, 1.4, ['soft-emission-factor', 'free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
     ['QED and atoms', 5, 22, 1.9, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
-    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'given-entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
+    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
     ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
     ["Quantum channels", 1.0, 28, 2.75, ["quantum-channel-representations", "quantum-error-correction", "dyson-expansion", "lindblad-dynamics", "quantum-broadcasting", "adiabatic-evolution", "quantum-erasure-capacity", "schumacher-compression"]],
     ["QED and scattering", 4.75, 28, 3.75, ["scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors", "qed-renormalization", "soft-infrared", "uehling-potential"]],

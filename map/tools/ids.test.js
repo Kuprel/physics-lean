@@ -766,3 +766,21 @@ test('the boundary experiment provides the cylinder weights and the BTZ trace id
   for (const name of ['exponential', 'rotate_cell', 'finite_sum', 'cycle', 'modular', 'thermal'])
     assert.equal(ctx.window.MAP_DECLS['BoundaryReadings:' + name].kind, 'theorem');
 });
+
+test('finite relative entropy supplies the cut and slope used on both light sheet routes', () => {
+  const id = 'entropy-flux-bounds', clause = 'EntropyReadings:FromAxioms.SourceNode.A19.fluxTest';
+  assert.equal(canonical('given-' + id), id);
+  assert.equal(canonical('given-entropy-flow'), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  assert.equal(links['a19-local-relativity>' + id].path.at(-1), clause);
+  const path = links[id + '>light-sheet-entropy-bound'].path;
+  assert.equal(path[0], 'EntropyReadings:integrated');
+  assert.equal(path.at(-1), 'EntropyReadings:entropy_flux_bounds');
+  assert.ok(path.includes('EntropyReadings:stationary'));
+  assert.equal(links[id + '>light-sheet-record-crossing'].path[0], 'EntropyReadings:projection');
+  assert.ok(!ctx.window.MAP_DECLS[path[0]].hyps.includes('EinsteinSheet:StationaryFlux'));
+  for (const name of ['relative', 'bound', 'rate', 'smooth', 'conditions'])
+    assert.equal(ctx.window.MAP_DECLS['EntropyReadings:' + name].kind, 'theorem');
+});

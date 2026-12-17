@@ -192,6 +192,7 @@ FromAxioms.SourceNode.A19.scattering
 FromAxioms.SourceNode.A19.scatteringFrames
 FromAxioms.SourceNode.A19.taggedPulses
 FromAxioms.SourceNode.A19.boundaryTest
+FromAxioms.SourceNode.A19.fluxTest
 The same local protocol and event have the same probability in every local
 inertial frame.
 
@@ -386,6 +387,22 @@ when the four corner labels are rotated with it. In units with spatial
 period 2π, exchanging the period with b and restoring the spatial period
 uses 4π²/b, and likewise for d. The same grid and label set serve both
 orientations at each resolution.
+
+In a light-ray experiment the entropy flux s is the Shannon entropy of
+finitely many positive, continuously differentiable channel probabilities
+in fixed units with a fixed offset. The rate channel reads its derivative.
+
+A finite probe compares two positive probability distributions p and q.
+It reports both the change in Shannon entropy from q to p and the change
+in the mean of −log q, with the same positive unit conversion for both.
+A measurement of a pair of quantities is the limit of these two readings
+as the resolution increases.
+
+At the initial cut the probe measures s(0) and −θ(0)/(4Gℏ), where θ is
+the expansion. For each interior affine parameter λ and sufficiently
+small h > 0, probes measure the increment s(λ+h) − s(λ) and a reference
+response whose ratio to h tends to 2πT(k,k)/ℏ as h tends to zero. The
+null stress is evaluated at λ with tangent k.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

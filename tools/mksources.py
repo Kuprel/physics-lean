@@ -821,6 +821,7 @@ ORDER = [
     ('RadiationSheet', 'Edge · RadiationSheet', 'FromAxioms/RadiationSheet.lean'),
     ('RadiationExample', 'Edge · RadiationExample', 'FromAxioms/RadiationExample.lean'),
     ('EinsteinSheet', 'Edge · EinsteinSheet', 'FromAxioms/EinsteinSheet.lean'),
+    ('EntropyReadings', 'The edge · EntropyReadings', 'FromAxioms/EntropyReadings.lean'),
     ('Bekenstein', 'Edge · Bekenstein', 'FromAxioms/Bekenstein.lean'),
     ('NullSlabFlux', 'Edge · NullSlabFlux', 'FromAxioms/NullSlabFlux.lean'),
     ('NullStress', 'Edge · NullStress', 'FromAxioms/NullStress.lean'),

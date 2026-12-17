@@ -123,6 +123,9 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Entropy flux](FromAxioms/EntropyReadings.lean) compares two finite
+  probability distributions. The same estimate gives the initial cut
+  and the rate bound after taking the limits of calibrated readings.
 * [Boundary spectrum](FromAxioms/BoundaryReadings.lean) evaluates the
   stress anomaly and rotates local weights on finite periodic grids.
   Their trace limits give modular symmetry and the two-temperature

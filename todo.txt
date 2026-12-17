@@ -34,11 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-entropy-flux-bounds
-  On each light ray with affine parameter λ and tangent k, the entropy flux
-  density s is differentiable, s(0) ≤ −θ(0)/(4Gℏ) and ds/dλ ≤ 2πT(k,k)/ℏ, where θ
-  is the expansion and c = k_B = 1.
-
 given-capture-heat-bound
   For a caustic-free quasistationary perturbation of a nonextremal Killing
   horizon, the first-order Killing energy flux is κΔA/(8πG). The integrated

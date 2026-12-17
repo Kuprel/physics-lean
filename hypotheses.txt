@@ -118,6 +118,12 @@ their propagation in the signal coordinates of A19, A20 and A21.
 This fixes neither the spacetime dimension nor a choice of geometry
 for an arbitrary physical system.
 
+EntropyReadings.entropy_flux_bounds derives the initial and differential
+flux inequalities from A19.fluxTest. The finite relative entropy proof
+precedes both limiting arguments. EntropyReadings.integrated uses the
+metric source equation separately. EntropyReadings.projection keeps the
+optical equations, coverage of the slice and closure of the current.
+
 TaggedReadings.realizes uses A19.taggedPulses to build both tagged
 operators and an adjoint. TaggedReadings.exchange then applies field
 locality from A20 and A21. The mode expansion, its frame law and the
@@ -4879,6 +4885,12 @@ S33o  FromAxioms.SourceNode.A19.boundaryTest c T
       rotation of each plaquette and convergence to the thermal trace.
       BoundaryReadings.shift, BoundaryReadings.modular,
       BoundaryReadings.modular_spectrum, BoundaryReadings.horizon
+
+S33p  FromAxioms.SourceNode.A19.fluxTest s ds e θ G ℏ L
+      Positive channel probabilities and two calibrated probe readings
+      on the initial cut and thin steps along a ray.
+      EntropyReadings.entropy_flux_bounds, EntropyReadings.integrated,
+      EntropyReadings.projection
 
 A20. Forward causality
 ----------------------
