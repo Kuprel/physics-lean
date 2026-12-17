@@ -34,12 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-action-symmetries
-  For identical minimal fermion families and one Higgs doublet, the local action
-  after integration by parts has the specified Lorentz contractions, gauge
-  invariance and conjugate Yukawa pairs. In the finite quadratic model the sources
-  use allowed vertices and linear readouts.
-
 given-jacobson-heat-law
   At a faithful reference state, the entropy and modular energy admit two-sided
   first variations with nonnegative relative entropy nearby. In the Rindler

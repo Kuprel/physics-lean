@@ -949,3 +949,23 @@ test('a common gain bounds arbitrary finite selections at the unscaled point', (
   for (const name of ['range_bound', 'absolute_real', 'absolute_complex', 'rescaled'])
     assert.equal(ctx.window.MAP_DECLS['ExpansionReadings:' + name].kind, 'theorem');
 });
+
+test('resolved components and finite selections supply both inputs to the leading bound', () => {
+  const id = 'action-symmetries', root = 'ActionReadings:action_symmetries';
+  const clause = 'ActionReadings:FromAxioms.SourceNode.A19.actionTest';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  const target = 'leading-gravity-matter-action';
+  const estimate = links[id + '>' + target].path;
+  assert.equal(estimate[0], 'ActionReadings:leading');
+  assert.equal(estimate.at(-1), root);
+  assert.equal(links['convergent-local-expansion>' + target].path[0], estimate[0]);
+  for (const name of ['gaugeTest', 'sourceTest'])
+    assert.ok(read('axioms.txt').includes('FromAxioms.SourceNode.A19.' + name));
+});

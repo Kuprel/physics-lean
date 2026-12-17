@@ -120,6 +120,12 @@ convergence used by IntensityAction.Converges from the two A19.fixedGain
 probabilities for every finite set of terms. The detector gain must
 remain fixed as the set changes.
 
+ActionReadings.action_symmetries supplies ActionSeries.symmetric and
+IntensityAction.Evaluation from A19.actionTest. The leading estimate
+combines them with the fixed-gain measurements. A19.gaugeTest permits
+reduction to covariant data. A19.sourceTest supplies linear readouts
+and allowed vertices for the finite model.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both

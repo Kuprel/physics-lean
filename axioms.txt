@@ -196,6 +196,9 @@ FromAxioms.SourceNode.A19.fluxTest
 FromAxioms.SourceNode.A19.captureTest
 FromAxioms.SourceNode.A19.closedCapture
 FromAxioms.SourceNode.A19.fixedGain
+FromAxioms.SourceNode.A19.actionTest
+FromAxioms.SourceNode.A19.gaugeTest
+FromAxioms.SourceNode.A19.sourceTest
 FromAxioms.SourceNode.A19.storage
 FromAxioms.SourceNode.A19.sealedArray
 FromAxioms.SourceNode.A19.scans
@@ -475,6 +478,25 @@ selection of its terms can be read with the same positive gain.
 For their sum z, two binary tests have probabilities 1/2 plus the
 gain times the real and imaginary parts of z, respectively. This
 includes nonconsecutive selections and uses no infinite sum.
+
+For identical minimal fermion families and one Higgs doublet, resolve
+the components of the local action after integration by parts. Each
+derivative acts on a field. For every supported word a detectable
+component has the same two calibrated binary readings in either
+description of a spin basis or gauge change. Split its dotted and
+undotted slots between the two basis directions. A diagonal spin
+change multiplies each by the corresponding weight or its inverse.
+A gauge rotation uses the total charge. For an isolated field strength,
+the four-spinor measurement respects changes of spin basis and
+reversing the antisymmetric pair reverses its sign. Equivalent local
+gauge descriptions of the density give the same readings.
+
+The two quadratures use a shared injective scale in each comparison.
+A blank coefficient reads zero. Reversing a Yukawa process preserves
+the real quadrature and reverses the imaginary one. In the finite
+quadratic experiment each original source excites a detectable field
+vertex. Comparing added and real-scaled drives gives the corresponding
+sums and real multiples of the output quadratures.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

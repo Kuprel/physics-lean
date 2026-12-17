@@ -160,6 +160,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Local action convergence](FromAxioms/ExpansionReadings.lean) bounds
   positive and negative parts of both measured quadratures separately.
   A19.fixedGain applies at unit scale. Smaller rescalings preserve the bound.
+* [Local action tests](FromAxioms/ActionReadings.lean) recover the
+  contraction, gauge and reversal rules from two calibrated readings.
+  The same tests on a finite list of sources construct linear maps.
+  The leading estimate consumes these results and the finite-selection bound.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

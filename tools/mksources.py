@@ -1274,6 +1274,7 @@ ORDER = [
     ('FiniteGap', '11 · FiniteGap', 'FromAxioms/FiniteGap.lean'),
     ('GapResponse', '11 · GapResponse', 'FromAxioms/GapResponse.lean'),
     ('ExpansionReadings', '11 · ExpansionReadings', 'FromAxioms/ExpansionReadings.lean'),
+    ('ActionReadings', '11 · ActionReadings', 'FromAxioms/ActionReadings.lean'),
     ('WorkReadings', '11 · WorkReadings', 'FromAxioms/WorkReadings.lean'),
     ('MassiveExpansion', '11 · MassiveExpansion', 'FromAxioms/MassiveExpansion.lean'),
     ('LaboratoryCluster', '10 · LaboratoryCluster', 'FromAxioms/LaboratoryCluster.lean'),
