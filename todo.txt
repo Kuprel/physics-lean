@@ -15,10 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-observer-energy-positivity
-  With a common vacuum normalization, energy is nonnegative on every compact
-  spectral window in every future timelike direction.
-
 given-free-field-modes
   - Realize each spacelike free-field vacuum contraction with local insertions
     on two tagged copies. One changes the tag and the other acts with relative

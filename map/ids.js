@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-observer-energy-positivity': 'observer-energy-positivity',
     'given-ads-einstein-equation': 'ads-einstein-equation',
     'given-horizon-thermometry': 'horizon-thermometry',
     'given-free-light-mode': 'free-light-mode',

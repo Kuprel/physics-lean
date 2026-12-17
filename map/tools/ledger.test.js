@@ -119,10 +119,13 @@ test('the new Lean results have proof rows and retain the physical inputs they s
     assert.equal(link.path[0], m.byId[to].mainProof);
     assert.equal(link.path.at(-1), endpoint || m.byId[from].mainProof);
   }
+  for (const id of ['observer-energy-positivity', 'positive-energy-spectrum', 'positive-energy-classification']) {
+    assert.equal(m.info[id].strict, true, id);
+    assert.ok(m.info[id].ancestors.has('a22-energy-lower-bound'));
+    assert.deepEqual(m.info[id].debts, []);
+  }
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
-    'positive-energy-spectrum': ['given-observer-energy-positivity'],
-    'positive-energy-classification': ['given-observer-energy-positivity'],
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
     'leading-gravity-matter-action': ['given-action-symmetries', 'given-convergent-local-expansion'],

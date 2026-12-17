@@ -1283,6 +1283,7 @@ ORDER = [
     ('OperationalOdds', '3 · OperationalOdds', 'FromAxioms/OperationalOdds.lean'),
     ('LaboratoryDevices', '5 · LaboratoryDevices', 'FromAxioms/LaboratoryDevices.lean'),
     ('ObserverParticles', '7 · ObserverParticles', 'FromAxioms/ObserverParticles.lean'),
+    ('ObserverReadings', '7 · ObserverReadings', 'FromAxioms/ObserverReadings.lean'),
     ('BitRotations', '3 · BitRotations', 'FromAxioms/BitRotations.lean'),
     ('MeasuredFrames', '7 · MeasuredFrames', 'FromAxioms/MeasuredFrames.lean'),
     ('SectorLabels', '7 · SectorLabels', 'FromAxioms/SectorLabels.lean'),

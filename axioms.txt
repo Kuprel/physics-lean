@@ -385,8 +385,18 @@ A22. Energy lower bound
 FromAxioms.SourceNode.A22
 FromAxioms.SourceNode.A22.vectorTrials
 FromAxioms.SourceNode.A22.packetClock
+FromAxioms.SourceNode.A22.repeatable
 Every defined physical time-translation generator has a spectrum bounded
 below.
+
+Use one vacuum reference for all future timelike observers. For every
+energy reading x of a compact spectral window or normalized particle
+state, one fixed physical generator admits preparations of arbitrarily
+many independent copies. For any positive tolerance ε and any minimum
+number of copies, some preparation with n copies above that minimum has
+an attainable total energy at most the reference plus n times (x + ε).
+The generator may depend on the experiment, but stays fixed as the
+number of copies and the tolerance vary.
 
 In a quadratic two-vector experiment with positive heavy mass, one
 physical generator with closed spectrum and one vacuum offset serve all

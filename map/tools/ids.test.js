@@ -691,3 +691,26 @@ test('AdS fixes the sign and constructs the vacuum from two smooth profiles', ()
   assert.ok(byId[id].lean.includes('AdSReadings:negative_iff'));
   assert.ok(byId[target].lean.includes('AdSReadings:unique_metric'));
 });
+
+test('fixed-generator repeatability supplies the observer and particle bounds', () => {
+  const id = 'observer-energy-positivity', old = 'given-' + id;
+  assert.equal(canonical(old), id);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.deepEqual([...status.leanAxioms[id]], ['a22-energy-lower-bound']);
+  const clause = 'ObserverReadings:FromAxioms.SourceNode.A22.repeatable';
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  assert.equal(links['a22-energy-lower-bound>' + id].path.at(-1), clause);
+  for (const [target, proof] of [['positive-energy-spectrum', 'spectrum'],
+    ['positive-energy-classification', 'classification']]) {
+    const path = links[id + '>' + target].path;
+    assert.equal(path[0], 'ObserverReadings:' + proof);
+    assert.equal(path.at(-1), 'ObserverReadings:particle_floor');
+    const hyps = ctx.window.MAP_DECLS[path[0]].hyps;
+    assert.ok(hyps.includes(clause));
+    assert.ok(!hyps.includes('PremiseLinks:EnergyFloor'));
+  }
+  assert.equal(links[id + '>general-spin-statistics'].path[0], 'ObserverReadings:support');
+  assert.ok(byId[id].lean.includes('ObserverReadings:single_insufficient'));
+  assert.ok(byId[id].lean.includes('WindowEnergy:negative'));
+});

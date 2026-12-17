@@ -1257,6 +1257,7 @@ import FromAxioms.StationaryTranslations
 import FromAxioms.MeasuredFrames
 import FromAxioms.BitRotations
 import FromAxioms.ObserverParticles
+import FromAxioms.ObserverReadings
 import FromAxioms.OperationalEntropy
 import FromAxioms.OperationalOdds
 import FromAxioms.LaboratoryDevices
@@ -1911,6 +1912,7 @@ Each file follows one step of the page.
 | 3 | `OperationalOdds` | The bit and pair probability rules in laboratory coordinates. |
 | 5 | `LaboratoryDevices` | Reconstructed instruments, noisy Bell preparations and continuous time evolution. |
 | 7 | `ObserverParticles` | Time shifts, observer energy readings, spectral projections and particle labels. |
+| 7 | `ObserverReadings` | Energy in every observer frame from repeatable preparations in A22. |
 | 3 | `BitRotations` | Weight planes, transitive rotations and pole stabilizers for operational bits. |
 | 7 | `MeasuredFrames` | The two lifts of a calibrated frame and their action on particle waves. |
 | 7 | `SectorLabels` | Classification of measured spin labels and independence of momentum frames. |

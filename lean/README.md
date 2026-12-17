@@ -123,6 +123,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Observer energy](FromAxioms/ObserverReadings.lean) derives both the
+  compact-window and normalized particle bounds from A22 and its
+  repeatability clause. It applies them to future momentum support,
+  excluded projections and uniqueness of particle labels.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

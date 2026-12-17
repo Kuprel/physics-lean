@@ -74,7 +74,7 @@ window.MAP_BRANCHES = [
     more: [
       "jointly-accessible-records", "helicity-parity-pair",
       "signal-access", "signal-relay", "inertial-frame-action",
-      "given-observer-energy-positivity",
+      "observer-energy-positivity",
       "forward-influence-cone", "spacelike-commutation",
       "generator-energy-floor",
       "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",

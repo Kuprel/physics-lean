@@ -118,6 +118,14 @@ their propagation in the signal coordinates of A19, A20 and A21.
 This fixes neither the spacetime dimension nor a choice of geometry
 for an arbitrary physical system.
 
+ObserverReadings.nonnegative uses A22 and A22.repeatable. A negative
+energy relative to the common vacuum would put a sufficiently large
+preparation below the fixed lower bound. ObserverReadings.positivity
+gives the compact spectral window test. ObserverReadings.particle_floor
+gives the normalized particle bound used for support and classification.
+ObserverReadings.single_insufficient rules out the same inference for
+only one copy, even when the vacuum belongs to every spectrum.
+
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
 future cone. RecordSignals.signal_relay also uses the A19 probability rule.
@@ -4879,6 +4887,15 @@ S36b  FromAxioms.SourceNode.A22.vectorTrials s gen vac M g b d u v
 S36c  FromAxioms.SourceNode.A22.packetClock s (MetricReadings.response D)
       One physical generator for all helicity and curvature packet clocks
       WaveReadings.reciprocity, WaveReadings.linearized_einstein, WaveReadings.tensor_limit
+
+S36d  FromAxioms.SourceNode.A22.repeatable s vac samples prepared
+      Arbitrarily many copies with arbitrarily small excess energy per
+      copy in one fixed generator for each experiment, relative to the
+      common vacuum. Applied to ObserverReadings.windows and
+      ObserverParticles.readings.
+      ObserverReadings.nonnegative, ObserverReadings.positivity,
+      ObserverReadings.particle_floor, ObserverReadings.spectrum,
+      ObserverReadings.classification
 
 A25. Inverse-power lower bound
 ------------------------------
