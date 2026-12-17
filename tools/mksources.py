@@ -632,6 +632,7 @@ ORDER = [
     ('GaussianVectors', '9 · GaussianVectors', 'FromAxioms/GaussianVectors.lean'),
     ('SmearedQuartic', '9 · SmearedQuartic', 'FromAxioms/SmearedQuartic.lean'),
     ('GreenContinuity', '9 · GreenContinuity', 'FromAxioms/GreenContinuity.lean'),
+    ('WickPatches', '9 · WickPatches', 'FromAxioms/WickPatches.lean'),
     ('PacketUniqueness', '9 · PacketUniqueness', 'FromAxioms/PacketUniqueness.lean'),
     ('SlabCutoff', '9 · SlabCutoff', 'FromAxioms/SlabCutoff.lean'),
     ('ConnectedBoundary', '9 · ConnectedBoundary', 'FromAxioms/ConnectedBoundary.lean'),

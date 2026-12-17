@@ -842,6 +842,7 @@ import FromAxioms.FreeKernel
 import FromAxioms.GaussianVectors
 import FromAxioms.SmearedQuartic
 import FromAxioms.GreenContinuity
+import FromAxioms.WickPatches
 import FromAxioms.PacketUniqueness
 import FromAxioms.SlabCutoff
 import FromAxioms.ConnectedBoundary
@@ -1633,6 +1634,7 @@ Each file follows one step of the page.
 | 9 | `GaussianVectors` | Joint weak convergence of every finite list of smeared free fields to the same law under all orthogonal transformations |
 | 9 | `SmearedQuartic` | Simultaneous rotations of probes and finitely many smeared Wick vertices give the same normalized limit with the actual cutoff variances |
 | 9 | `GreenContinuity` | Uniform translation continuity in square integral and in mixed fourth contractions for every lattice mesh and all masses at least one |
+| 9 | `WickPatches` | Uniform mean-square approximation of local Wick actions by overlapping patches and mean absolute error control of the associated Gibbs weights at bounded area |
 | 9 | `PacketUniqueness` | Positive Euclidean gaps fix one tempered real-time distribution and determine all finite linear identities |
 | 9 | `SlabCutoff` | Clipped slab observables with an error of every inverse power of the clipping height uniformly in the outer translations |
 | 9 | `ConnectedBoundary` | A nonzero connected fourth cumulant across the reflection plane and its continuation in one relative time for the same scalar Hamiltonian |
