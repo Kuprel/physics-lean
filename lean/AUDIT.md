@@ -226,6 +226,6 @@ and cut estimates. The general matter flux conditions remain open.
 
 [PairFreezeOut](FromAxioms/PairFreezeOut.lean) proves the freeze-out equation
 and a uniform error bound in a three-bin model with a prescribed thermal
-bath. This completes the former particle-content task. The free light mode,
-nonzero electric charge and chosen fermion representations enter different
-proofs and are listed individually.
+bath. This completes the former particle-content task. The [driven current test](FromAxioms/LightReadings.lean)
+now gives a free light mode in the two-vector model. Nonzero electric charge
+and the chosen fermion representations remain separate inputs.

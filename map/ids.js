@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-free-light-mode': 'free-light-mode',
     'given-wave-spectrum': 'wave-spectrum',
     'given-regular-metric-response': 'regular-metric-response',
     'given-connected-collisions': 'connected-collisions',

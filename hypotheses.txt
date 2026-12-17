@@ -79,7 +79,10 @@ multiple of the Einstein response in the two-coefficient family.
 LocalGenerators.null_generator uses A19.nullChart for a positive local
 interval. Continuing to a prescribed distant endpoint needs more geometry.
 VectorReadings.two_derivative_electromagnetism combines A19.flux, A22 and
-A22.vectorTrials. Existence of a free light mode remains separate.
+A22.vectorTrials. LightReadings.free_light_mode also uses A19.currentTest
+on the same probe and the same two-vector model. It gives the homogeneous
+static solution and a propagating null wave with nonzero field strength.
+LightReadings.flat derives the massless coefficients and action symmetry.
 
 RecordSignals.signal_access uses A19.records, A20, A21 and A21.trials to
 derive a greatest attainable speed, bijective event charts and the closed
@@ -523,6 +526,13 @@ two-derivative-electromagnetism  ·  derived trial comparison
 
 A22.vectorTrials and closedness give H047 by VectorReadings.attainable.
 The independent flux calibration gives the flat vector equation.
+For the unit transverse drive, LightReadings.transfer derives the
+measured flux at each wave number below the heavy mass. If the light
+mass squared u is positive, the reading is at most q²/u in magnitude.
+If u vanishes, the reading is at least one. LightReadings.test_iff
+therefore identifies the A19 current test with u = 0 under the other
+experimental hypotheses. LightReadings.examples realizes both branches
+with a single detector and spectrum before imposing this test.
 
 H047  ∀ (x : FromAxioms.PhotonEnergy.Trial), ∃ e ∈ s gen, e ≤ vac + FromAxioms.PhotonEnergy.energy
       M g b d u v x
@@ -4744,6 +4754,11 @@ S33i  FromAxioms.SourceNode.A19.rod D r
 S33j  FromAxioms.SourceNode.A19.massClock D m S p
       Rest frames for timelike flights, action scale and rest rate
       MassReadings.proper_time, MassReadings.charges_iff, MassReadings.mass_shell
+
+S33k  FromAxioms.SourceNode.A19.currentTest J M g b d u v
+      A fixed positive flux threshold for a transverse unit current at
+      arbitrarily small positive wave numbers in the two-vector experiment
+      LightReadings.test_iff, LightReadings.free_light_mode, LightReadings.flat
 
 A20. Forward causality
 ----------------------

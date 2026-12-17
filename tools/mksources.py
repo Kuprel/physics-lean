@@ -90,6 +90,7 @@ ORDER = [
     ('CollisionCell', '9 · CollisionCell', 'FromAxioms/CollisionCell.lean'),
     ('LocalGenerators', '11 · LocalGenerators', 'FromAxioms/LocalGenerators.lean'),
     ('VectorReadings', '9 · VectorReadings', 'FromAxioms/VectorReadings.lean'),
+    ('LightReadings', '9 · LightReadings', 'FromAxioms/LightReadings.lean'),
     ('VectorApplications', '9 · VectorApplications', 'FromAxioms/VectorApplications.lean'),
     ('ScatteringProbes', '9 · ScatteringProbes', 'FromAxioms/ScatteringProbes.lean'),
     ('ScatteringReadings', '9 · ScatteringReadings', 'FromAxioms/ScatteringReadings.lean'),

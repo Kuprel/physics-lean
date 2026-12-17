@@ -6,10 +6,11 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (38)
+## Assumptions (39)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-free-light-mode` | [`free-light-mode`](https://kuprel.github.io/physics-lean/#free-light-mode) |
 | `given-wave-spectrum` | [`wave-spectrum`](https://kuprel.github.io/physics-lean/#wave-spectrum) |
 | `given-regular-metric-response` | [`regular-metric-response`](https://kuprel.github.io/physics-lean/#regular-metric-response) |
 | `given-connected-collisions` | [`connected-collisions`](https://kuprel.github.io/physics-lean/#connected-collisions) |
@@ -34,7 +35,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-pair-paths` | [`pair-paths`](https://kuprel.github.io/physics-lean/#pair-paths) |
 | `given-register-calibration` | [`register-calibration`](https://kuprel.github.io/physics-lean/#register-calibration) |
 | `given-field` | [`given-free-field-modes`](https://kuprel.github.io/physics-lean/#given-free-field-modes) |
-| `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The independent inputs are `given-fermion-family`, `given-free-light-mode` and `given-charged-species`. |
+| `given-particle-content` | [`pair-freeze-out`](https://kuprel.github.io/physics-lean/#pair-freeze-out) for the completed task. The independent inputs are `given-fermion-family` and `given-charged-species`. The current experiment gives `free-light-mode`. |
 | `given-cast` | [`given-fermion-family`](https://kuprel.github.io/physics-lean/#given-fermion-family) |
 | `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
 | `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |

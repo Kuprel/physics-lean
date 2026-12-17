@@ -122,7 +122,7 @@ window.MAP_BRANCHES = [
       "qed-renormalization", "uehling-potential", "phase-charge", "maxwell-potentials",
       "retarded-maxwell", "yang-mills-equations", "flux-quantization", "ring-current",
       "hall-conductance", "wilson-lattice", "gauge-vertices", "brst-identity",
-      "scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "two-derivative-electromagnetism",
+      "scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "two-derivative-electromagnetism", "free-light-mode",
       "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
       "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
     ] },
@@ -135,7 +135,7 @@ window.MAP_BRANCHES = [
       "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
-      "given-fermion-family", "given-free-light-mode", "given-charged-species", "given-radiation-background",
+      "given-fermion-family", "given-charged-species", "given-radiation-background",
       "given-chiral-measure-invariance", "given-polarization-intensities", "given-frame-detector-sources", "given-chiral-flux-balance",
       "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "given-action-symmetries", "given-convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },

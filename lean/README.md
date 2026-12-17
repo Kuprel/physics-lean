@@ -88,6 +88,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
 * [Vector readings](FromAxioms/VectorReadings.lean) use the A19 flux rule and
   A22 energy trials. [Applications](FromAxioms/VectorApplications.lean)
   use the derived equation for electromagnetic waves and static currents.
+* [Light readings](FromAxioms/LightReadings.lean) use the same probe and
+  energy trials with a unit transverse current. A19.currentTest gives
+  detectable flux at arbitrarily long finite wavelengths. This selects the
+  massless branch and yields a free null wave. Below the heavy pole the
+  free equation agrees with Maxwell's. Driven solutions retain a bounded
+  correction.
 * [Record transfers](FromAxioms/RecordSignals.lean) use the shared experiment
   clauses of A19 and A21 and the forward-time rule of A20. The attainable
   speeds have a positive maximum. The event labels in each frame are

@@ -209,15 +209,48 @@ test('five experimental laws use the approved sources in both Map and Status', (
   for (const [to, name] of [['physical-wave-polarizations', 'polarization'],
     ['maxwell-static-exchange', 'exchange'], ['external-leg-factorization', 'mixed'],
     ['tree-level-soft-poles', 'scalar'], ['dirac-soft-photon-emission', 'spinor'],
-    ['flat-spacetime-maxwell', 'flat'], ['curved-spacetime-maxwell', 'curved']]) {
+    ['curved-spacetime-maxwell', 'curved']]) {
     const link = links[vector + '>' + to];
     assert.equal(link.kind, 'proof');
     assert.equal(link.path[0], 'VectorApplications:' + name);
     assert.match(link.path.at(-1), /^VectorReadings:/);
   }
-  for (const id of ['flat-spacetime-maxwell',
-    'radiation-entropy-flux-bounds'])
-    assert.equal(graph.info[id].strict, false, id);
+  assert.equal(graph.info['radiation-entropy-flux-bounds'].strict, false);
+});
+
+test('the transverse current test selects the free light mode before applying Maxwell', () => {
+  const graph = require('../model').build({ nodes, links, status, layout: require('../layout') });
+  const rows = graph.ledger({ listedOnly: true }).rows;
+  const a19 = 'a19-local-relativity', a22 = 'a22-energy-lower-bound';
+  const vector = 'two-derivative-electromagnetism', wave = 'free-light-mode', flat = 'flat-spacetime-maxwell';
+  const old = 'given-' + wave;
+  assert.equal(canonical(old), wave);
+  assert.ok(!status.assumptionIds.includes(old));
+  assert.ok(!read('todo.txt').split('\n').includes(old));
+  assert.equal(byId[wave].mainProof, 'LightReadings:free_light_mode');
+  assert.equal(byId[flat].mainProof, 'LightReadings:flat');
+  assert.equal(byId[vector].mainProof, 'VectorReadings:two_derivative_electromagnetism');
+  for (const id of [wave, flat]) {
+    assert.equal(byId[id].k, 'pr');
+    assert.deepEqual(new Set(status.leanAxioms[id]), new Set([a19, a22]), id);
+    assert.ok(graph.info[id].strict && rows.find(row => row.n.id === id).done, id);
+  }
+  const source = links[a19 + '>' + wave];
+  assert.equal(source.kind, 'premise');
+  assert.equal(source.path[0], byId[wave].mainProof);
+  assert.equal(source.path.at(-1), 'LightReadings:FromAxioms.SourceNode.A19.currentTest');
+  for (const [from, to] of [[vector, wave], [wave, flat], [vector, flat]]) {
+    const link = links[from + '>' + to];
+    assert.equal(link.kind, 'proof');
+    assert.equal(link.path[0], byId[to].mainProof);
+    assert.equal(link.path.at(-1), byId[from].mainProof);
+  }
+  for (const name of ['transfer', 'test_iff', 'screened', 'unscreened', 'examples'])
+    assert.ok(byId[wave].lean.includes('LightReadings:' + name));
+  for (const name of ['vacuum_iff', 'null_wave', 'driven_error'])
+    assert.ok(byId[flat].lean.includes('LightReadings:' + name));
+  assert.ok(!rows.some(row => row.marks.some(d => d.id === old || d.id === wave)));
+  assert.ok(status.assumptionIds.includes('given-charged-species'));
 });
 
 test('record transfers supply the signal cone, relay test and frame order', () => {

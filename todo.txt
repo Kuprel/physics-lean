@@ -15,11 +15,6 @@ null-geodesic-focusing
 ASSUMPTIONS
 ===========
 
-given-free-light-mode
-  For positive heavy mass and the calibrated trial energies, the source-free
-  two-vector equations admit a homogeneous static solution with nonzero light
-  component.
-
 given-fermion-family
   Each minimal family consists of a colour-triplet quark doublet, a colour-singlet
   lepton doublet and right-handed up, down and charged-lepton singlets of the weak
