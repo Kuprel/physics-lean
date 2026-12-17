@@ -1224,6 +1224,7 @@ import FromAxioms.WilsonTime
 import FromAxioms.StoneSupport
 import FromAxioms.WilsonMoments
 import FromAxioms.WilsonFrequency
+import FromAxioms.WilsonTube
 import FromAxioms.YangMills
 import FromAxioms.YangAction
 import FromAxioms.YangVertices
@@ -1967,6 +1968,7 @@ Each file follows one step of the page.
 | 11 | `StoneSupport` | Identification of real spectral support with the spectrum of the unbounded Stone generator |
 | 11 | `WilsonMoments` | Three consecutive correlation values test a spectral interval with the stationary contribution canceled |
 | 11 | `WilsonFrequency` | Imaginary-time decay annihilates a smooth detector for the open spectral interval |
+| 11 | `WilsonTube` | Carry the spectral test from Euclidean points to the full tube of ordered complex times |
 | 11 | `YangMills`, `YangAction` | curvature, Bianchi identity and Yang–Mills equations with matter, covariant source conservation and total stress balance |
 | 11 | `YangVertices` | polarized cubic and quartic gauge vertices and the Lorenz-gauge Faddeev–Popov operator |
 | 11 | `BRST`, `SlavnovTaylor` | graded variations, off-shell BRST nilpotence and the source-dependent tree Slavnov–Taylor identity |
