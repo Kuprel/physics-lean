@@ -1,6 +1,6 @@
 # Wilson mass gap
 
-The continuum gap remains open. The results here use the public definitions of the [Wilson construction](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464) and distinguish three estimates.
+The continuum gap remains open. These results use the public definitions of the [Wilson construction](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464).
 
 ## Finite spatial slice
 
@@ -39,6 +39,27 @@ $$
 * `overlap_gap` gives a sufficient condition. For fixed $M$ and $c>0$, each unit vector in the range of $P_1$ must have squared overlap at least $c$ with some field vector in $D_M$.
 
 The upstream [low-energy theorem](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/EveryPhase/Light.lean#L221-L232) allows a different constant for each finite sum of compactly supported field words. The uniform overlap condition is unproved.
+
+## Local fields in the continuum
+
+Let $A$ be a finite polynomial of fields smeared inside $|t|+\max_i|x_i|<R$. Write $x=A\Omega$ and $y=A^*\Omega$ for its action and its adjoint's action on the vacuum. For every $R,u>0$, `local_bound` proves
+
+$$
+\|P_u x\|^2+\|P_u y\|^2
+\leq 15552 (Ru)^2 (\|x\|^2+\|y\|^2).
+$$
+
+The estimate holds in every reconstruction satisfying the public axioms. It extends to simultaneous norm limits of $(x,y)$ by `closed_bound`. For self-adjoint fields the two terms on each side agree.
+
+[WilsonLocalization](../FromAxioms/WilsonLocalization.lean) averages the imaginary part of the vacuum commutator over time and over pairs of points on a finite spatial grid. The time average is nonnegative at every positive energy. Locality cancels the terms for distinct grid points. At low energy the grid phases are close, so their sum grows faster than the surviving diagonal terms. [CheckWilson](CheckWilson.lean) derives this cancellation from field locality, adjoints and translation covariance.
+
+If $v$ is a unit vector with $P_u v=v$ and $\|v-x\|\leq 1/2$, `adjoint_cost` gives
+
+$$
+\|y\|^2\geq \frac{1}{62208(Ru)^2}-\frac94.
+$$
+
+In a gapless theory such a $v$ exists for each $0<u\leq 1$. The inequality constrains any successful approximation. It allows large adjoint norms and growing regions, so it cannot rule out these vectors.
 
 ## Verification
 

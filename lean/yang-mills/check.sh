@@ -9,7 +9,7 @@ for name in PublicTheory PublicWilson ChallengeSpec; do
 done
 
 if [ -z "${LEAN_PATH:-}" ]; then
-    lake build FromAxioms.WilsonClustering FromAxioms.WilsonSpectrum
+    lake build FromAxioms.WilsonClustering FromAxioms.WilsonSpectrum FromAxioms.WilsonLocalization
     export LEAN_PATH
     LEAN_PATH=$(lake env printenv LEAN_PATH)
 fi
