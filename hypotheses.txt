@@ -105,6 +105,16 @@ balancing the two sealed scans. SlabReadings.budgets uses their larger
 reflected focusing profile. SlabReadings.width_bound keeps the excess
 over measured stress. The correction drops out in shear_free_width.
 
+RindlerReadings.Probe.variations derives equality of entropy and
+modular variations at a faithful finite reference. Thermal transition
+ratios identify the boost response. RindlerReadings.pencils still
+requires these probes to measure the area and stress of the horizon.
+
+RadiationReadings.radiation_profile turns measured changes on a
+thermal clock into gradient bounds. RadiationReadings.radiation_cut
+uses the duration, frequency floor and stress comparisons of the
+window. The scan and window remain physical inputs.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both

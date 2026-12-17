@@ -915,3 +915,19 @@ test('the sealed scans and measured stress supply the rest-frame width estimate'
   for (const name of ['boost', 'budgets', 'least', 'minimizing', 'width_bound'])
     assert.equal(ctx.window.MAP_DECLS['SlabReadings:' + name].kind, 'theorem');
 });
+
+test('heat and radiation calculations retain the required physical inputs', () => {
+  const decls = ctx.window.MAP_DECLS;
+  for (const [id, name] of [
+    ['given-jacobson-heat-law', 'RindlerReadings:jacobson_heat_law'],
+    ['given-radiation-profile', 'RadiationReadings:radiation_profile'],
+    ['given-radiation-cut', 'RadiationReadings:radiation_cut'],
+  ]) {
+    assert.ok(status.assumptionIds.includes(id));
+    assert.ok(byId[id].lean.includes(name));
+    assert.equal(decls[name].kind, 'theorem');
+  }
+  assert.ok(decls['RindlerReadings:einstein'].hyps.includes('RindlerReadings:pencils'));
+  for (const name of ['scan', 'window'])
+    assert.ok(decls['RadiationReadings:flux'].hyps.includes('RadiationReadings:' + name));
+});

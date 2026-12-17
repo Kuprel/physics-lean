@@ -151,6 +151,12 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   totals and construct the least common focusing allowance. Minimizing
   the energy fixes the rest frame. The width bound retains the excess
   over measured stress and reduces to the rest-mass formula without shear.
+* [Local heat](FromAxioms/RindlerReadings.lean) proves the entropy
+  and energy variation identities for finite thermal probes, then takes
+  limits of the measured derivatives. The horizon calibration remains open.
+* [Radiation scans](FromAxioms/RadiationReadings.lean) uses a thermal
+  clock to bound both gradients and gives an explicit cut. The scan
+  and window controls are physical inputs.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius
