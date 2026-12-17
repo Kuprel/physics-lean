@@ -34,12 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-jacobson-heat-law
-  At a faithful reference state, the entropy and modular energy admit two-sided
-  first variations with nonnegative relative entropy nearby. In the Rindler
-  vacuum with finite flux, the modular energy variation equals the
-  boost-weighted stress variation.
-
 given-ryu-takayanagi
   In three bulk dimensions, the derivative of the normalized replica action at n
   = 1 gives the boundary entropy. The bulk term is stationary. The defect term
@@ -97,33 +91,11 @@ given-neutral-decay-model
   normalized massless Weyl densities. All light colourless neutral modes share
   the same detector resolution and mix unitarily.
 
-given-radiation-background
-  In a radiation-dominated thermal bath with positive reaction rates, the
-  abundance of the massive species at rest starts at equilibrium and obeys
-  number balance for reversible pair annihilation into two opposite radiation
-  beams. The residual reaction rate is bounded.
-
-given-boltzmann-equation
-  Away from equilibrium, the positive dilute-gas distribution solves the
-  relativistic Boltzmann equation for reversible binary collisions with finite
-  collision integral. The entropy current is differentiable under the integral.
-
 given-gas-sheet-controls
   Along the regular twist-free beam, the number of occupied modes and their
   occupations at the first cut are bounded, as are the rates of change of
   occupation. The on-shell gas satisfies geodesic deviation and R(k,k) = 8πG
   T(k,k) for the null tangent k.
-
-given-radiation-profile
-  For perfect radiation with p = aT⁴ and a,T > 0, the temperature and
-  future-directed unit fluid velocity are differentiable along the ray. For
-  varying profiles, the temperature T and fluid-frame frequency ω satisfy ℏ|T′|
-  ≤ T²ω and ℏ|ω′| ≤ Tω².
-
-given-radiation-cut
-  An initially nonexpanding beam admits an interior cut after at least one local
-  thermal length. Before the cut the null energy density is at least half its
-  value at the cut.
 
 given-chiral-measure-invariance
   For the allowed multiplets and regulated chiral mode counts, the chiral measure

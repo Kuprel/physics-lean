@@ -4,6 +4,11 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-boltzmann-equation': 'boltzmann-equation',
+    'given-radiation-cut': 'radiation-cut',
+    'given-radiation-profile': 'radiation-profile',
+    'given-jacobson-heat-law': 'jacobson-heat-law',
+    'given-radiation-background': 'radiation-background',
     'given-collider-response-scale': 'collider-response-scale',
     'given-action-symmetries': 'action-symmetries',
     'given-convergent-local-expansion': 'convergent-local-expansion',
@@ -51,7 +56,7 @@
     'given-polarization-intensities': 'polarization-intensities',
     'given-charged-species': 'charged-species',
     'given-vector-equation': 'two-derivative-electromagnetism',
-    'given-local-heat': 'given-jacobson-heat-law',
+    'given-local-heat': 'jacobson-heat-law',
     'given-horizon-fields': 'horizon-thermometry',
     'given-horizon-state': 'given-stationary-horizon-correlator',
     'given-entropy-flow': 'entropy-flux-bounds',

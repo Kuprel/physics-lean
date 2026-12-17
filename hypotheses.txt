@@ -125,6 +125,22 @@ mixing bound from A19.heavyTest. The calibration fixes a physical scale for
 the work per squared displacement. ScaleReadings.collider_bound applies it
 to the stationary response through 13.6 TeV.
 
+BathReadings.radiation_background proves initial equilibrium,
+nonnegativity, pair balance and the residual reaction bound from A19.bath.
+The measured clock and the late reaction budget set the regime of
+BathReadings.freeze_bound.
+
+HeatReadings.jacobson_heat_law uses A19.localHorizon for detailed balance
+and independent calibrations of the area and boost flux. The finite-probe
+first law follows from relative entropy. HeatReadings.radiation_profile and
+radiation_cut use A19.radiationScan and radiationWindow. These are measured
+constraints on the clock and the brightness history of the scan.
+
+FlightReadings.boltzmann_equation proves the weak kinetic equation with the
+shared rate measure of A19.flights. The envelope in each cell permits
+differentiation under the integral. Integrable directed log counts supply
+the finite entropy production term.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

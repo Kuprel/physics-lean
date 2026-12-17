@@ -170,6 +170,13 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   A second example with unit charges fails the colour test.
 * [ScaleReadings](FromAxioms/ScaleReadings.lean) derives the stationary heavy equation and operator bounds from the A19
   work test. The Planck energy enters the calibration.
+* [BathReadings](FromAxioms/BathReadings.lean) derives the expanding abundance and freeze-out bound from the measured
+  radiation clock and a late reaction budget.
+* [HeatReadings](FromAxioms/HeatReadings.lean) derives the local horizon heat law from finite transition tests and
+  separate limits of two readouts. The same file derives both radiation
+  controls from a measured thermal clock and intensity scan.
+* [FlightReadings](FromAxioms/FlightReadings.lean) uses dominated convergence on short flights to derive the weak kinetic
+  equation and the Boltzmann entropy production law.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

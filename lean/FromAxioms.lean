@@ -38,6 +38,8 @@ import FromAxioms.WeylConstruction
 import FromAxioms.StationaryGeometry
 import FromAxioms.InclusiveDecay
 import FromAxioms.GasCalibration
+import FromAxioms.FlightReadings
+import FromAxioms.BathReadings
 import FromAxioms.RadiationCalibration
 import FromAxioms.WindowEnergy
 import FromAxioms.ChiralExperiments
@@ -1153,6 +1155,7 @@ import FromAxioms.EinsteinForce
 import FromAxioms.EinsteinSheet
 import FromAxioms.EntropyReadings
 import FromAxioms.RindlerReadings
+import FromAxioms.HeatReadings
 import FromAxioms.CaptureReadings
 import FromAxioms.ShellReadings
 import FromAxioms.StorageReadings
@@ -1455,6 +1458,8 @@ Each file follows one step of the page.
 | Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
 | 11 | `ScaleReadings` | Calibrated work, mixing gains and finite precision residuals imply the response bound at collider energies. |
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
+| The edge | `FlightReadings` | Derive the weak Boltzmann equation and entropy production from reversible counts and dominated limits of short flights. |
+| 10 | `BathReadings` | Use short flights, an expansion clock and reversible counts to prove number balance, positivity and the freeze-out error bound. |
 | Across steps | `WindowEnergy`, `ChiralExperiments` | Observer windows and three chiral tests linked to the composition of the neutral pair |
 | 1–5 | `StateFromTests` | State representation with a reference bit |
 | 1–5 | `SourceNode` | A1–A18 for operations, bits, registers and restricted systems |
@@ -1859,6 +1864,7 @@ Each file follows one step of the page.
 | The edge | `EinsteinSheet` | derive the integrated entropy bound from local metric stationarity on specified geodesics, including radiation on contracting cuts |
 | The edge | `EntropyReadings` | Finite relative entropy on measured cuts supplies the initial flux and derivative bounds. |
 | The edge | `RindlerReadings` | Positive channels give both derivatives and the relative entropy inequality. Thermal ratios identify the modular response. A calibration of the two limits supplies the local heat law. |
+| The edge | `HeatReadings` | A common thermal clock and intensity comparisons yield both radiation bounds. Reversible probe counts and the two calibration limits give local heat balance. |
 | The edge | `CaptureReadings` | Quadratic optical error, Killing flux and calibrated heat cost. |
 | The edge | `ShellReadings` | An enclosing shell and exterior readout balance give fixed-area capture. |
 | The edge | `StorageReadings` | For a finite array the A19.storage test reads joint entropy in cells within the ray lengths. The uniform message marginal bounds individual probabilities. This supplies the record used in the crossing theorem. |

@@ -135,6 +135,12 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['modular-spectrum'].strict);
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
+  assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['radiation-background'].strict, 'radiation-background');
+  assert.ok(m.info['jacobson-heat-law'].strict, 'jacobson-heat-law');
+  assert.ok(m.info['radiation-profile'].strict, 'radiation-profile');
+  assert.ok(m.info['radiation-cut'].strict, 'radiation-cut');
+  assert.ok(m.info['boltzmann-equation'].strict, 'boltzmann-equation');
   assert.ok(m.info['leading-gravity-matter-action'].ancestors.has('action-symmetries'));
   assert.deepEqual(m.info['leading-gravity-matter-action'].debts, []);
   assert.ok(m.info['leading-gravity-matter-action'].hasFoundation);
@@ -145,7 +151,6 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
     'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
-    'radiation-entropy-flux-bounds': ['given-radiation-profile', 'given-radiation-cut'],
   })) {
     assert.equal(m.info[id].strict, false, id);
     for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
@@ -153,7 +158,8 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['gauge-anomaly-cancellation'].strict);
   for (const input of ['given-chiral-flux-balance', 'given-frame-detector-sources'])
     assert.ok(m.info['regulated-anomaly-tests'].someRoutes.some(d => d.id === input), input);
-  assert.ok(m.info['light-sheet-entropy-bound'].someRoutes.some(d => d.id === 'given-radiation-profile'));
+  assert.ok(m.info['light-sheet-entropy-bound'].ancestors.has('radiation-profile'));
+  assert.deepEqual(m.info['radiation-entropy-flux-bounds'].debts, []);
   assert.ok(bound.hasFoundation);
   assert.deepEqual(bound.debts, []);
   assert.equal(bound.strict, bound.someRoutes.length === 0);

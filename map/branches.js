@@ -135,7 +135,7 @@ window.MAP_BRANCHES = [
       "leading-gravity-matter-action": "Low-energy action"
     },
     more: [
-      "fermion-family", "charged-species", "given-radiation-background",
+      "fermion-family", "charged-species", "radiation-background",
       "given-chiral-measure-invariance", "polarization-intensities", "regulated-anomaly-tests", "given-frame-detector-sources", "given-chiral-flux-balance",
       "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "action-symmetries", "convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },
@@ -170,7 +170,7 @@ window.MAP_BRANCHES = [
     more: [
       "null-generator", "given-scalar-wedge-vacuum", "given-stationary-horizon-geometry",
       "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "horizon-thermometry",
-      "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "given-jacobson-heat-law", "jacobson-einstein-equation",
+      "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "jacobson-heat-law", "jacobson-einstein-equation",
       "given-stationary-horizon-correlator", "gravitational-resolution-limit"
     ] },
   { title: "Area bounds",
@@ -185,8 +185,8 @@ window.MAP_BRANCHES = [
       "null-slab-entropy",
       "imperfect-decoding-entropy",
       "localized-record", "closed-entropy-current",
-      "given-boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
-      "given-radiation-profile", "given-radiation-cut", "radiation-entropy-flux-bounds",
+      "boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
+      "radiation-profile", "radiation-cut", "radiation-entropy-flux-bounds",
       "entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "fixed-area-capture", "capture-heat-bound",
       "fixed-bit-density-obstruction", "horizon-bound-equality", "isolated-rest-frame-slab", "opposing-light-sheets", "bekenstein-bound"
     ] },

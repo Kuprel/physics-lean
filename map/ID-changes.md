@@ -6,10 +6,15 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (59)
+## Assumptions (64)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-boltzmann-equation` | [`boltzmann-equation`](https://kuprel.github.io/physics-lean/#boltzmann-equation) |
+| `given-radiation-cut` | [`radiation-cut`](https://kuprel.github.io/physics-lean/#radiation-cut) |
+| `given-radiation-profile` | [`radiation-profile`](https://kuprel.github.io/physics-lean/#radiation-profile) |
+| `given-jacobson-heat-law` | [`jacobson-heat-law`](https://kuprel.github.io/physics-lean/#jacobson-heat-law) |
+| `given-radiation-background` | [`radiation-background`](https://kuprel.github.io/physics-lean/#radiation-background) |
 | `given-collider-response-scale` | [`collider-response-scale`](https://kuprel.github.io/physics-lean/#collider-response-scale) |
 | `given-action-symmetries` | [`action-symmetries`](https://kuprel.github.io/physics-lean/#action-symmetries) |
 | `given-convergent-local-expansion` | [`convergent-local-expansion`](https://kuprel.github.io/physics-lean/#convergent-local-expansion) |
@@ -57,7 +62,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-fermion-family` | [`fermion-family`](https://kuprel.github.io/physics-lean/#fermion-family) |
 | `given-polarization-intensities` | [`polarization-intensities`](https://kuprel.github.io/physics-lean/#polarization-intensities) |
 | `given-vector-equation` | [`two-derivative-electromagnetism`](https://kuprel.github.io/physics-lean/#two-derivative-electromagnetism) |
-| `given-local-heat` | [`given-jacobson-heat-law`](https://kuprel.github.io/physics-lean/#given-jacobson-heat-law) |
+| `given-local-heat` | [`jacobson-heat-law`](https://kuprel.github.io/physics-lean/#jacobson-heat-law) |
 | `given-horizon-fields` | [`horizon-thermometry`](https://kuprel.github.io/physics-lean/#horizon-thermometry) |
 | `given-horizon-state` | [`given-stationary-horizon-correlator`](https://kuprel.github.io/physics-lean/#given-stationary-horizon-correlator) |
 | `given-entropy-flow` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |

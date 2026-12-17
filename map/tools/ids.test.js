@@ -215,7 +215,8 @@ test('five experimental laws use the approved sources in both Map and Status', (
     assert.equal(link.path[0], 'VectorApplications:' + name);
     assert.match(link.path.at(-1), /^VectorReadings:/);
   }
-  assert.equal(graph.info['radiation-entropy-flux-bounds'].strict, false);
+  assert.ok(graph.info['radiation-entropy-flux-bounds'].strict);
+  assert.ok(ledger.find(row => row.n.id === 'radiation-entropy-flux-bounds').done);
 });
 
 test('the family scan and pickup tests supply the measured charges', () => {
@@ -916,14 +917,14 @@ test('the sealed scans and measured stress supply the rest-frame width estimate'
     assert.equal(ctx.window.MAP_DECLS['SlabReadings:' + name].kind, 'theorem');
 });
 
-test('heat and radiation calculations retain the required physical inputs', () => {
+test('heat and radiation proofs retain the finite tests and calibrated readouts', () => {
   const decls = ctx.window.MAP_DECLS;
   for (const [id, name] of [
-    ['given-jacobson-heat-law', 'RindlerReadings:jacobson_heat_law'],
-    ['given-radiation-profile', 'RadiationReadings:radiation_profile'],
-    ['given-radiation-cut', 'RadiationReadings:radiation_cut'],
+    ['jacobson-heat-law', 'RindlerReadings:jacobson_heat_law'],
+    ['radiation-profile', 'RadiationReadings:radiation_profile'],
+    ['radiation-cut', 'RadiationReadings:radiation_cut'],
   ]) {
-    assert.ok(status.assumptionIds.includes(id));
+    assert.ok(!status.assumptionIds.includes(id));
     assert.ok(byId[id].lean.includes(name));
     assert.equal(decls[name].kind, 'theorem');
   }
@@ -1013,4 +1014,12 @@ function checkMeasurements([id, root, inputs, uses]) {
 
 test('ScaleReadings use the measured inputs and feed the checked consequences', () => {
   checkMeasurements(['collider-response-scale', 'ScaleReadings:collider_response_scale', {'a19-local-relativity': 'ScaleReadings:FromAxioms.SourceNode.A19.heavyTest'}, {'collider-gravity-bound': 'ScaleReadings:collider_bound'}]);
+});
+
+test('BathReadings, HeatReadings, FlightReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['radiation-background', 'BathReadings:radiation_background', {'a19-local-relativity': 'BathReadings:FromAxioms.SourceNode.A19.bath'}, {'pair-freeze-out': 'BathReadings:freeze_bound'}]);
+  checkMeasurements(['jacobson-heat-law', 'HeatReadings:jacobson_heat_law', {'a19-local-relativity': 'HeatReadings:FromAxioms.SourceNode.A19.localHorizon'}, {'jacobson-einstein-equation': 'HeatReadings:einstein'}]);
+  checkMeasurements(['radiation-profile', 'HeatReadings:radiation_profile', {'a19-local-relativity': 'HeatReadings:FromAxioms.SourceNode.A19.radiationScan'}, {'radiation-entropy-flux-bounds': 'HeatReadings:entropy_bounds'}]);
+  checkMeasurements(['radiation-cut', 'HeatReadings:radiation_cut', {'a19-local-relativity': 'HeatReadings:FromAxioms.SourceNode.A19.radiationWindow'}, {'radiation-entropy-flux-bounds': 'HeatReadings:entropy_bounds'}]);
+  checkMeasurements(['boltzmann-equation', 'FlightReadings:boltzmann_equation', {'a19-local-relativity': 'FlightReadings:FromAxioms.SourceNode.A19.flights'}, {'boltzmann-entropy-production': 'FlightReadings:entropy_production'}]);
 });
