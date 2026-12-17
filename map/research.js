@@ -64,7 +64,7 @@ window.MAP_RESEARCH = [
       related: ["ads3-boundary-reconstruction","boundary-stress-to-metric","brown-henneaux-central-charge"] },
     { id: "hrt-inequalities", n: "Evolving area", l: "Entropy inequalities|in evolving geometry",
       t: "Static entropy inequalities in time-dependent spacetimes", target: "areaInequalities",
-      related: ["ads-interval-entropy","given-ryu-takayanagi"] },
+      related: ["ads-interval-entropy","ryu-takayanagi"] },
     { id: "black-hole-evaporation-unitarity", n: "Info escape?", l: "Is black-hole|evaporation unitary?",
       t: "Unitary black-hole evaporation", target: "evaporation",
       related: ["hawking-temperature","black-hole-area-entropy","schrodinger-evolution"], src: ["hawking1976","almheiri2019","almheiri2021"] },

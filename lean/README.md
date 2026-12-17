@@ -177,6 +177,15 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   controls from a measured thermal clock and intensity scan.
 * [FlightReadings](FromAxioms/FlightReadings.lean) uses dominated convergence on short flights to derive the weak kinetic
   equation and the Boltzmann entropy production law.
+* [WeakReadings](FromAxioms/WeakReadings.lean) derives the Yukawa matrices and mass separation from resolved weak
+  vertices. Equal sampling of three polarizations and a common energy
+  window give the inclusive neutral width.
+* [ReplicaReadings](FromAxioms/ReplicaReadings.lean) computes the entropy derivative from positive probabilities and proves
+  the minimal length rule using the measured action and homologous
+  length comparisons.
+* [ArrayReadings](FromAxioms/ArrayReadings.lean) derives the regulated measure identity from five settings. The
+  independent whole-turn calibration gives compatible electric fluxes
+  and crossing currents.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

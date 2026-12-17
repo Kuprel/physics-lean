@@ -6,10 +6,16 @@ Use the new IDs on their own lines in todo.txt. The prefix `given-` identifies a
 
 The two former gravity bookmarks now lead to the proved weak-field approximation. The electromagnetic result has its own ID.
 
-## Assumptions (64)
+## Assumptions (70)
 
 | Former ID | Current ID |
 | --- | --- |
+| `given-frame-detector-sources` | [`frame-detector-sources`](https://kuprel.github.io/physics-lean/#frame-detector-sources) |
+| `given-chiral-flux-balance` | [`chiral-flux-balance`](https://kuprel.github.io/physics-lean/#chiral-flux-balance) |
+| `given-chiral-measure-invariance` | [`chiral-measure-invariance`](https://kuprel.github.io/physics-lean/#chiral-measure-invariance) |
+| `given-ryu-takayanagi` | [`ryu-takayanagi`](https://kuprel.github.io/physics-lean/#ryu-takayanagi) |
+| `given-neutral-decay-model` | [`neutral-decay-model`](https://kuprel.github.io/physics-lean/#neutral-decay-model) |
+| `given-electroweak-parameters` | [`electroweak-parameters`](https://kuprel.github.io/physics-lean/#electroweak-parameters) |
 | `given-boltzmann-equation` | [`boltzmann-equation`](https://kuprel.github.io/physics-lean/#boltzmann-equation) |
 | `given-radiation-cut` | [`radiation-cut`](https://kuprel.github.io/physics-lean/#radiation-cut) |
 | `given-radiation-profile` | [`radiation-profile`](https://kuprel.github.io/physics-lean/#radiation-profile) |
@@ -68,7 +74,7 @@ The two former gravity bookmarks now lead to the proved weak-field approximation
 | `given-entropy-flow` | [`entropy-flux-bounds`](https://kuprel.github.io/physics-lean/#entropy-flux-bounds) |
 | `given-capture` | [`fixed-area-capture`](https://kuprel.github.io/physics-lean/#fixed-area-capture) |
 | `given-slab` | [`opposing-light-sheets`](https://kuprel.github.io/physics-lean/#opposing-light-sheets) |
-| `given-rt` | [`given-ryu-takayanagi`](https://kuprel.github.io/physics-lean/#given-ryu-takayanagi) |
+| `given-rt` | [`ryu-takayanagi`](https://kuprel.github.io/physics-lean/#ryu-takayanagi) |
 | `given-cardy-state-count` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
 | `given-cardy` | [`modular-spectrum`](https://kuprel.github.io/physics-lean/#modular-spectrum) |
 | `given-ads-gravity` | [`ads-einstein-equation`](https://kuprel.github.io/physics-lean/#ads-einstein-equation) |

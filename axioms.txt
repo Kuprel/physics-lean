@@ -199,6 +199,11 @@ FromAxioms.SourceNode.A19.fixedGain
 FromAxioms.SourceNode.A19.actionTest
 FromAxioms.SourceNode.A19.gaugeTest
 FromAxioms.SourceNode.A19.sourceTest
+FromAxioms.SourceNode.A19.phaseReturn
+FromAxioms.SourceNode.A19.chiralTest
+FromAxioms.SourceNode.A19.replica
+FromAxioms.SourceNode.A19.doublet
+FromAxioms.SourceNode.A19.neutralPairs
 FromAxioms.SourceNode.A19.flights
 FromAxioms.SourceNode.A19.radiationScan
 FromAxioms.SourceNode.A19.radiationWindow
@@ -547,6 +552,44 @@ occupation nearby and a measurable readout. Its occupation and absolute
 derivative times one plus the absolute log occupation have an integrable
 envelope including the absolute detector weight. The two directed log
 counts are integrable.
+
+In a three-family experiment, one scalar doublet has zero charged
+component and a nonzero neutral component. Choose the phase to give a
+positive neutral reading. Weak and hypercharge responses scale with the
+drive. The weak orientation gives a positive unit response. The two
+quadratures at each charged lepton, up and down vertex give a complex
+reading linear in each of two independent family coordinates, one in the
+dual space. Each pair of squared quark gains in a sector is separated by a
+threshold. For a positive-mass neutral boson at rest, sample three
+polarizations equally. In the light neutral channels integrate the
+massless Weyl spin readings of opposite momenta with the relativistic
+phase space weights over one common energy window. A complex linear change
+of basis preserves norms. The two legs measure the matrix elements of the
+active-channel projection in this basis, with counts weighted by their
+squared magnitudes.
+
+In a three-dimensional bulk experiment the finite boundary outcomes have
+positive probabilities summing to one. For real replica number n near one,
+the normalized action reads the negative logarithm of the sum of their nth
+powers. In the bulk the same reading consists of differentiable bulk work,
+for which the difference between opposite readings divided by the
+variation tends to zero, and seam work. The latter is the signed angle
+2π(n−1) times the differentiable curve length divided by 8πGℏ. In the
+original geometry this curve is homologous to the interval. Its length
+exceeds no homologous competitor by any detectable positive amount.
+
+For the two magnetic arrays, compare each component phase to an unrotated
+reference after a whole number of hypercharge turns. Each component gives
+a dark port for some positive number of turns. For the general chiral
+measure test use the same matter list as the two weak polarization
+pickups. Compare the rotated measure with unit reference amplitude using
+the squared difference divided by one plus that square. For each
+sufficiently small rotation the dark-port probability tends to zero with
+increasing area. Use the pure colour direction (1,1,−2), the colour
+direction (1,0,−1) with unit hypercharge drive, and pure hypercharge in
+one background of nonzero chiral index. The first two backgrounds are
+flat. Use a common regulator and divide the rotation angle per mode by the
+squared area.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

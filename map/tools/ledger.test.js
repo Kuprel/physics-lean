@@ -136,6 +136,12 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   assert.ok(m.info['convergent-local-expansion'].strict);
   assert.ok(m.info['action-symmetries'].strict);
   assert.ok(m.info['collider-response-scale'].strict);
+  assert.ok(m.info['electroweak-parameters'].strict, 'electroweak-parameters');
+  assert.ok(m.info['neutral-decay-model'].strict, 'neutral-decay-model');
+  assert.ok(m.info['ryu-takayanagi'].strict, 'ryu-takayanagi');
+  assert.ok(m.info['chiral-measure-invariance'].strict, 'chiral-measure-invariance');
+  assert.ok(m.info['chiral-flux-balance'].strict, 'chiral-flux-balance');
+  assert.ok(m.info['frame-detector-sources'].strict, 'frame-detector-sources');
   assert.ok(m.info['radiation-background'].strict, 'radiation-background');
   assert.ok(m.info['jacobson-heat-law'].strict, 'jacobson-heat-law');
   assert.ok(m.info['radiation-profile'].strict, 'radiation-profile');
@@ -150,14 +156,14 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   const bound = m.info['bekenstein-bound'];
   for (const [id, required] of Object.entries({
     'general-spin-statistics': ['given-interacting-field-model', 'given-paired-field-access', 'given-spacelike-field-tests'],
-    'regulated-anomaly-tests': ['given-chiral-measure-invariance'],
   })) {
     assert.equal(m.info[id].strict, false, id);
     for (const input of required) assert.ok(m.info[id].debts.some(d => d.id === input), input);
   }
   assert.ok(m.info['gauge-anomaly-cancellation'].strict);
-  for (const input of ['given-chiral-flux-balance', 'given-frame-detector-sources'])
-    assert.ok(m.info['regulated-anomaly-tests'].someRoutes.some(d => d.id === input), input);
+  for (const input of ['chiral-measure-invariance', 'chiral-flux-balance', 'frame-detector-sources'])
+    assert.ok(m.info['regulated-anomaly-tests'].ancestors.has(input), input);
+  assert.deepEqual(m.info['regulated-anomaly-tests'].debts, []);
   assert.ok(m.info['light-sheet-entropy-bound'].ancestors.has('radiation-profile'));
   assert.deepEqual(m.info['radiation-entropy-flux-bounds'].debts, []);
   assert.ok(bound.hasFoundation);

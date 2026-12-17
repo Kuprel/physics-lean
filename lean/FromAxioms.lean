@@ -31,12 +31,14 @@ import FromAxioms.FluxCalibration
 import FromAxioms.EnergyTests
 import FromAxioms.SheetCalibration
 import FromAxioms.EntropyVariations
+import FromAxioms.ReplicaReadings
 import FromAxioms.FieldPulses
 import FromAxioms.LaboratorySpectra
 import FromAxioms.ScaleReadings
 import FromAxioms.WeylConstruction
 import FromAxioms.StationaryGeometry
 import FromAxioms.InclusiveDecay
+import FromAxioms.WeakReadings
 import FromAxioms.GasCalibration
 import FromAxioms.FlightReadings
 import FromAxioms.BathReadings
@@ -1275,6 +1277,7 @@ import FromAxioms.ConnectionJets
 import FromAxioms.ActionSeries
 import FromAxioms.PolarizationRates
 import FromAxioms.ChiralArrays
+import FromAxioms.ArrayReadings
 import FromAxioms.IntensityAction
 import FromAxioms.SectorLabels
 import FromAxioms.StationaryTranslations
@@ -1455,9 +1458,11 @@ Each file follows one step of the page.
 | Across steps | `FieldCalibration`, `MatterCalibration`, `ProbeIntensities` | Weak response, stationary evolution, static light modes, thermometry and polarization shifts |
 | Across steps | `HorizonCalibration`, `FluxCalibration` | Chiral AdS profiles, null rays, modular spectra, spacelike operations and entropy flux |
 | Across steps | `EnergyTests`, `SheetCalibration`, `EntropyVariations` | A22 energy comparisons, record weights, end flux, first variations and replica defects |
+| The edge | `ReplicaReadings` | Compute the replica derivative and derive the minimal length formula at a finite boundary resolution in three bulk dimensions. |
 | Across steps | `FieldPulses`, `LaboratorySpectra`, `WeylConstruction` | Bounded pulses, history limits, response scales and Weyl operators from a Gaussian kernel |
 | 11 | `ScaleReadings` | Calibrated work, mixing gains and finite precision residuals imply the response bound at collider energies. |
 | Across steps | `StationaryGeometry`, `InclusiveDecay`, `GasCalibration`, `RadiationCalibration` | Surface gravity, decay rates, kinetic equilibrium, thermal cuts and rest-frame isolation |
+| 10, 11 | `WeakReadings` | Recover the Yukawa matrices, separate the quark masses and evaluate inclusive decay counts from calibrated weak vertices. |
 | The edge | `FlightReadings` | Derive the weak Boltzmann equation and entropy production from reversible counts and dominated limits of short flights. |
 | 10 | `BathReadings` | Use short flights, an expansion clock and reversible counts to prove number balance, positivity and the freeze-out error bound. |
 | Across steps | `WindowEnergy`, `ChiralExperiments` | Observer windows and three chiral tests linked to the composition of the neutral pair |
@@ -1931,6 +1936,7 @@ Each file follows one step of the page.
 | 10 | `TorusIndex`, `FluxPump` | the signed index on a magnetic torus and charge quantization from two flux probes |
 | 10 | `PolarizationRates` | intensity comparisons for the four anomaly sums and the minimal family charges |
 | 10 | `ChiralArrays` | Periodic charge readings and the two A19 polarization probes give exact fluxes. Irrational charges can pass the probes without exact fluxes. Even integer charges may fail the colour test. |
+| 10 | `ArrayReadings` | Phase return makes exact flux arrays possible. Three additional small-angle readings separate the remaining anomaly coefficients. |
 | 5 | `TransitionMeter` | two-level transition probabilities from reconstructed laboratories |
 | 8 | `LabInterference` | two phase settings for a binary interference measurement |
 | 8 | `PulseStatistics` | exchange sign from reversible local pulses and no signalling |

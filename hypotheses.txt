@@ -141,6 +141,25 @@ shared rate measure of A19.flights. The envelope in each cell permits
 differentiation under the integral. Integrable directed log counts supply
 the finite entropy production term.
 
+WeakReadings.electroweak_parameters constructs D08 and distinct quark
+masses from A19.doublet. WeakReadings.neutral_decay_model supplies D09,
+H062 and the finite energy window counts from A19.neutralPairs. The charged
+and neutral couplings, vacuum reading, number of families and active light
+channels are experimental inputs.
+
+ReplicaReadings.ryu_takayanagi obtains the entropy formula at finite
+boundary resolution from A19.replica. The derivative follows from the
+normalized probability powers. The experiment supplies reversible work
+measurements, the angular work normalization and comparisons with all
+homologous curves.
+
+ArrayReadings.chiral_measure_invariance uses the A19 polarization pickups
+and three small-rotation tests on the same list.
+ArrayReadings.chiral_flux_balance and frame_detector_sources instead
+require phase return for each component. The irrational-charge and colour
+counterexamples in ChiralArrays remain valid under the older measurements
+alone.
+
 ActionReadings.action_symmetries supplies ActionSeries.symmetric and
 IntensityAction.Evaluation from A19.actionTest. The leading estimate
 combines them with the fixed-gain measurements. A19.gaugeTest permits

@@ -136,8 +136,8 @@ window.MAP_BRANCHES = [
     },
     more: [
       "fermion-family", "charged-species", "radiation-background",
-      "given-chiral-measure-invariance", "polarization-intensities", "regulated-anomaly-tests", "given-frame-detector-sources", "given-chiral-flux-balance",
-      "given-neutral-decay-model", "given-electroweak-parameters", "electroweak-masses-and-mixing", "action-symmetries", "convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
+      "chiral-measure-invariance", "polarization-intensities", "regulated-anomaly-tests", "frame-detector-sources", "chiral-flux-balance",
+      "neutral-decay-model", "electroweak-parameters", "electroweak-masses-and-mixing", "action-symmetries", "convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
     ] },
   { title: "Gravity and actions",
     landmarks: {
@@ -199,7 +199,7 @@ window.MAP_BRANCHES = [
       "ads-interval-entropy": "Entanglement and area"
     },
     more: [
-      "ads-scalar-modes", "given-ryu-takayanagi", "btz-thermal-reference", "modular-spectrum", "hawking-page-transition",
+      "ads-scalar-modes", "ryu-takayanagi", "btz-thermal-reference", "modular-spectrum", "hawking-page-transition",
       "ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
       "ads3-vacuum-rigidity"
     ] },

@@ -303,7 +303,7 @@ test('the scan supplies an actual charge for the Dirac and Maxwell calculations'
 
 test('the A19 pickups give both shifts while general regulated tests retain their premises', () => {
   const id = 'polarization-intensities', old = 'given-' + id;
-  const general = 'regulated-anomaly-tests', flux = 'given-chiral-flux-balance';
+  const general = 'regulated-anomaly-tests', flux = 'chiral-flux-balance';
   assert.equal(canonical(old), id);
   assert.ok(!status.assumptionIds.includes(old));
   assert.ok(!read('todo.txt').split('\n').includes(old));
@@ -321,12 +321,12 @@ test('the A19 pickups give both shifts while general regulated tests retain thei
     assert.ok(byId[general].lean.includes('PolarizationReadings:' + name), name);
   for (const name of ['measure', 'compatible_sizes', 'flux_balance', 'detector_sources'])
     assert.ok(byId[general].lean.includes('TorusReadings:' + name));
-  for (const input of ['given-chiral-measure-invariance', flux, 'given-frame-detector-sources'])
-    assert.ok(status.assumptionIds.includes(input));
+  for (const input of ['chiral-measure-invariance', flux, 'frame-detector-sources'])
+    assert.ok(!status.assumptionIds.includes(input));
   const alternative = links[flux + '>' + general];
-  assert.equal(alternative.kind, 'premise');
-  assert.equal(alternative.path[0], 'PolarizationReadings:cancellation_of_flux');
-  assert.equal(alternative.path.at(-1), 'FluxPump:admits');
+  assert.equal(alternative.kind, 'proof');
+  assert.equal(alternative.path[0], 'ArrayReadings:flux_family');
+  assert.equal(alternative.path.at(-1), 'ArrayReadings:chiral_flux_balance');
   const proof = ctx.window.MAP_DECLS['PolarizationReadings:cancellation_of_flux'];
   assert.ok(proof.hyps.includes('FluxPump:admits'));
   assert.ok(proof.hyps.includes('PolarizationReadings:Calibrated'));
@@ -974,19 +974,19 @@ test('resolved components and finite selections supply both inputs to the leadin
 test('flat fluxes for rational charges leave the general colour test separate', () => {
   const decls = ctx.window.MAP_DECLS;
   for (const [id, name] of [
-    ['given-chiral-measure-invariance', 'ChiralArrays:colour_obstruction'],
-    ['given-chiral-flux-balance', 'ChiralArrays:both'],
-    ['given-frame-detector-sources', 'FrameDetector:gauss']
+    ['chiral-measure-invariance', 'ChiralArrays:colour_obstruction'],
+    ['chiral-flux-balance', 'ChiralArrays:both'],
+    ['frame-detector-sources', 'FrameDetector:gauss']
   ]) {
-    assert.ok(status.assumptionIds.includes(id));
+    assert.ok(!status.assumptionIds.includes(id));
     assert.ok(byId[id].lean.includes(name));
     assert.equal(decls[name].kind, 'theorem');
   }
   assert.ok(decls['ChiralArrays:both'].hyps.includes('PolarizationRates:unchanged'));
   assert.ok(decls['ChiralArrays:chiral_flux_balance'].hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
-  assert.ok(byId['given-chiral-flux-balance'].lean.includes('ChiralArrays:irrational_test'));
-  assert.ok(byId['given-chiral-measure-invariance'].lean.includes('ChiralArrays:colour_test'));
-  assert.ok(byId['given-frame-detector-sources'].lean.includes('ChiralArrays:detector_obstruction'));
+  assert.ok(byId['chiral-flux-balance'].lean.includes('ChiralArrays:irrational_test'));
+  assert.ok(byId['chiral-measure-invariance'].lean.includes('ChiralArrays:colour_test'));
+  assert.ok(byId['frame-detector-sources'].lean.includes('ChiralArrays:detector_obstruction'));
   assert.ok(decls['ChiralArrays:detector_sources'].hyps.includes('TorusReadings:FromAxioms.SourceNode.A19.polarization'));
   assert.ok(!decls['ChiralArrays:both'].hyps.includes('FluxPump:admits'));
 });
@@ -1022,4 +1022,13 @@ test('BathReadings, HeatReadings, FlightReadings use the measured inputs and fee
   checkMeasurements(['radiation-profile', 'HeatReadings:radiation_profile', {'a19-local-relativity': 'HeatReadings:FromAxioms.SourceNode.A19.radiationScan'}, {'radiation-entropy-flux-bounds': 'HeatReadings:entropy_bounds'}]);
   checkMeasurements(['radiation-cut', 'HeatReadings:radiation_cut', {'a19-local-relativity': 'HeatReadings:FromAxioms.SourceNode.A19.radiationWindow'}, {'radiation-entropy-flux-bounds': 'HeatReadings:entropy_bounds'}]);
   checkMeasurements(['boltzmann-equation', 'FlightReadings:boltzmann_equation', {'a19-local-relativity': 'FlightReadings:FromAxioms.SourceNode.A19.flights'}, {'boltzmann-entropy-production': 'FlightReadings:entropy_production'}]);
+});
+
+test('WeakReadings, ReplicaReadings, ArrayReadings use the measured inputs and feed the checked consequences', () => {
+  checkMeasurements(['electroweak-parameters', 'WeakReadings:electroweak_parameters', {'a19-local-relativity': 'WeakReadings:FromAxioms.SourceNode.A19.doublet'}, {'electroweak-masses-and-mixing': 'WeakReadings:gauge_masses'}]);
+  checkMeasurements(['neutral-decay-model', 'WeakReadings:neutral_decay_model', {'a19-local-relativity': 'WeakReadings:FromAxioms.SourceNode.A19.neutralPairs'}, {'weak-doublet-charges': 'WeakReadings:total_width'}]);
+  checkMeasurements(['ryu-takayanagi', 'ReplicaReadings:ryu_takayanagi', {'a19-local-relativity': 'ReplicaReadings:FromAxioms.SourceNode.A19.replica'}, {'ads-interval-entropy': 'ReplicaReadings:interval'}]);
+  checkMeasurements(['chiral-measure-invariance', 'ArrayReadings:chiral_measure_invariance', {'a19-local-relativity': 'ArrayReadings:FromAxioms.SourceNode.A19.chiralTest'}, {'regulated-anomaly-tests': 'ArrayReadings:sums'}]);
+  checkMeasurements(['chiral-flux-balance', 'ArrayReadings:chiral_flux_balance', {'a19-local-relativity': 'ArrayReadings:FromAxioms.SourceNode.A19.phaseReturn'}, {'regulated-anomaly-tests': 'ArrayReadings:flux_family'}]);
+  checkMeasurements(['frame-detector-sources', 'ArrayReadings:frame_detector_sources', {'a19-local-relativity': 'ArrayReadings:FromAxioms.SourceNode.A19.phaseReturn'}, {'regulated-anomaly-tests': 'ArrayReadings:detector_family'}]);
 });

@@ -4,6 +4,12 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-frame-detector-sources': 'frame-detector-sources',
+    'given-chiral-flux-balance': 'chiral-flux-balance',
+    'given-chiral-measure-invariance': 'chiral-measure-invariance',
+    'given-ryu-takayanagi': 'ryu-takayanagi',
+    'given-neutral-decay-model': 'neutral-decay-model',
+    'given-electroweak-parameters': 'electroweak-parameters',
     'given-boltzmann-equation': 'boltzmann-equation',
     'given-radiation-cut': 'radiation-cut',
     'given-radiation-profile': 'radiation-profile',
@@ -62,7 +68,7 @@
     'given-entropy-flow': 'entropy-flux-bounds',
     'given-capture': 'fixed-area-capture',
     'given-slab': 'opposing-light-sheets',
-    'given-rt': 'given-ryu-takayanagi',
+    'given-rt': 'ryu-takayanagi',
     'given-cardy': 'modular-spectrum',
     'given-cardy-state-count': 'modular-spectrum',
     'given-ads-gravity': 'ads-einstein-equation',

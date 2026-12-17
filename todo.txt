@@ -34,12 +34,6 @@ given-stationary-horizon-correlator
   Its exterior restriction is KMS in normalized Killing time and its near-horizon
   scaling limit agrees with Rindler motion.
 
-given-ryu-takayanagi
-  In three bulk dimensions, the derivative of the normalized replica action at n
-  = 1 gives the boundary entropy. The bulk term is stationary. The defect term
-  is (n−1)ℓ(n)/(4Gℏ), where ℓ is differentiable and ℓ(1) is the homologous
-  minimal length.
-
 given-interacting-field-model
   Interacting fields are linear smeared operators on a common domain with cyclic
   vacuum and forward spectrum. Spacelike separation is symmetric. Taking adjoints
@@ -70,11 +64,6 @@ given-history-translation-spectra
   compact windows. The version without convergence requires linear combinations of
   isometries and asymptotic translation invariance of averages.
 
-given-electroweak-parameters
-  One Higgs doublet has neutral vacuum value v/√2, v > 0. The weak coupling is
-  positive and the hypercharge coupling is fixed. Each Yukawa term has a complex
-  matrix. Quark mixing has three families with distinct masses in each sector.
-
 given-scalar-wedge-vacuum
   The scalar Weyl relations admit a cyclic Gaussian vacuum with a tempered
   forward-cone spectral measure invariant under the stated boosts and transverse
@@ -85,32 +74,11 @@ given-stationary-horizon-geometry
   field equations hold almost everywhere on the stationary bifurcation surface.
   The horizon generator vanishes there with constant nonzero surface gravity.
 
-given-neutral-decay-model
-  For a Z at rest with three polarizations, each accessible
-  neutrino–antineutrino pair has the tree-level rate from relativistically
-  normalized massless Weyl densities. All light colourless neutral modes share
-  the same detector resolution and mix unitarily.
-
 given-gas-sheet-controls
   Along the regular twist-free beam, the number of occupied modes and their
   occupations at the first cut are bounded, as are the rates of change of
   occupation. The on-shell gas satisfies geodesic deviation and R(k,k) = 8πG
   T(k,k) for the null tangent k.
-
-given-chiral-measure-invariance
-  For the allowed multiplets and regulated chiral mode counts, the chiral measure
-  is gauge invariant in two backgrounds of different chiral index.
-
-given-chiral-flux-balance
-  Both magnetic-torus probes with the specified chiral levels and normalized
-  crossing profiles admit electric fluxes on arbitrarily large compatible arrays.
-  Flux divergence in each cell equals transferred charge.
-
-given-frame-detector-sources
-  Both crossing-current probes for a two-level detector are realizable on
-  arbitrarily large compatible arrays. Each cell supplies a straight outgoing
-  current away from the pole with a regular background. The detector protocol and
-  click event coincide across A19 frames.
 
 SOLVED
 ======
