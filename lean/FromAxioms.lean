@@ -1227,6 +1227,7 @@ import FromAxioms.WilsonFrequency
 import FromAxioms.WilsonTube
 import FromAxioms.WilsonBoundary
 import FromAxioms.WilsonDyadic
+import FromAxioms.WilsonReplica
 import FromAxioms.YangMills
 import FromAxioms.YangAction
 import FromAxioms.YangVertices
@@ -1973,6 +1974,7 @@ Each file follows one step of the page.
 | 11 | `WilsonTube` | Carry the spectral test from Euclidean points to the full tube of ordered complex times |
 | 11 | `WilsonBoundary` | Pass a spectral cancellation from bounded slices to the tempered boundary without interchanging pointwise limits |
 | 11 | `WilsonDyadic` | Derive exponential decay in almost every phase from countably many mean square increments |
+| 11 | `WilsonReplica` | Pass Euclidean mean square bounds to a common set of phases for all real and imaginary times |
 | 11 | `YangMills`, `YangAction` | curvature, Bianchi identity and Yang–Mills equations with matter, covariant source conservation and total stress balance |
 | 11 | `YangVertices` | polarized cubic and quartic gauge vertices and the Lorenz-gauge Faddeev–Popov operator |
 | 11 | `BRST`, `SlavnovTaylor` | graded variations, off-shell BRST nilpotence and the source-dependent tree Slavnov–Taylor identity |
