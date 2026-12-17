@@ -17,42 +17,44 @@
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.site-header');
     if (!header) return;
-    const group = document.createElement('div');
-    group.className = 'theme-switch';
-    group.setAttribute('role', 'radiogroup');
-    group.setAttribute('aria-label', 'Color theme');
-    const controls = new Map();
-    for (const [value, name, icon] of [
-      ['system', 'System', '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>'],
-      ['light', 'Light', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],
-      ['dark', 'Dark', '<path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>']
-    ]) {
-      const label = document.createElement('label');
-      label.title = value === 'system' ? 'Use system theme' : name + ' mode';
-      label.innerHTML = '<input type="radio" name="theme" value="' + value + '" aria-label="' + name + '">' +
-        '<span><svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg></span>';
-      controls.set(value, label.firstElementChild);
-      group.append(label);
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
+    const moon = '<path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-switch';
+
+    function isDark() {
+      return root.dataset.theme ? root.dataset.theme === 'dark' : scheme.matches;
+    }
+    function render() {
+      const dark = isDark();
+      const action = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', action);
+      button.title = action + ' · Shift-click to follow system settings';
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (dark ? sun : moon) + '</svg>';
     }
     function sync() {
       apply(preference());
-      controls.get(root.dataset.theme || 'system').checked = true;
+      render();
     }
-    group.addEventListener('change', event => {
-      const value = event.target.value;
+    button.addEventListener('click', event => {
+      const value = event.shiftKey ? 'system' : isDark() ? 'light' : 'dark';
       const url = new URL(location.href);
       if (url.searchParams.has('theme')) {
         url.searchParams.delete('theme');
         history.replaceState(history.state, '', url);
       }
       apply(value);
+      render();
       try {
         if (value === 'system') localStorage.removeItem(key);
         else localStorage.setItem(key, value);
       } catch { /* The toggle still works without persistent storage. */ }
     });
-    header.append(group);
+    header.append(button);
     sync();
+    scheme.addEventListener('change', render);
     addEventListener('storage', event => { if (event.key === key || event.key === null) sync(); });
     addEventListener('pageshow', event => { if (event.persisted) sync(); });
   });
