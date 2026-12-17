@@ -4,6 +4,7 @@
   'use strict';
   const former = Object.freeze({
     // Assumptions
+    'given-btz-thermal-reference': 'btz-thermal-reference',
     'given-fixed-area-capture': 'fixed-area-capture',
     'given-capture-heat-bound': 'capture-heat-bound',
     'given-entropy-flux-bounds': 'entropy-flux-bounds',
@@ -53,7 +54,7 @@
     'given-cardy-state-count': 'modular-spectrum',
     'given-ads-gravity': 'ads-einstein-equation',
     'given-heat': 'capture-heat-bound',
-    'given-btz': 'given-btz-thermal-reference',
+    'given-btz': 'btz-thermal-reference',
     // Source numbers
     'A1': 'a1-preparation-mixtures',
     'A2': 'a2-sequential-transformations',

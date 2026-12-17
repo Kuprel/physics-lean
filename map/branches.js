@@ -199,7 +199,7 @@ window.MAP_BRANCHES = [
       "ads-interval-entropy": "Entanglement and area"
     },
     more: [
-      "ads-scalar-modes", "given-ryu-takayanagi", "given-btz-thermal-reference", "modular-spectrum", "hawking-page-transition",
+      "ads-scalar-modes", "given-ryu-takayanagi", "btz-thermal-reference", "modular-spectrum", "hawking-page-transition",
       "ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
       "ads3-vacuum-rigidity"
     ] },

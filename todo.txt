@@ -72,11 +72,6 @@ given-jacobson-heat-law
   vacuum with finite flux, the modular energy variation equals the
   boost-weighted stress variation.
 
-given-btz-thermal-reference
-  For rotating BTZ with L > 0 and r₊ > r₋ ≥ 0, corotating regularity fixes κ =
-  2πT. Along a common rescaling of the radii, the entropy obeys dM = T dS + Ω dJ
-  and tends continuously to zero at zero radius. Use ℏ = k_B = 1.
-
 given-ryu-takayanagi
   In three bulk dimensions, the derivative of the normalized replica action at n
   = 1 gives the boundary entropy. The bulk term is stationary. The defect term

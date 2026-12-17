@@ -818,3 +818,21 @@ test('the closed shell and capture entropy readings give the largest readable co
   assert.ok(!inputs.includes('AreaCapacity:HeatLaw'));
   assert.equal(links['capture-heat-bound>' + target].path[0], path[0]);
 });
+
+test('the regular circle and boundary log count supply the rotating first law and crossing', () => {
+  const id = 'btz-thermal-reference', main = 'BTZReadings:btz_thermal_reference';
+  for (const old of ['given-' + id, 'given-btz']) assert.equal(canonical(old), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  for (const [parent, end] of [['rotating-btz-black-hole', 'BTZ:lapse_factors'],
+                              ['cardy-btz-entropy', 'BTZCount:asymptotic']]) {
+    const path = links[parent + '>' + id].path;
+    assert.equal(path[0], main);
+    assert.equal(path.at(-1), end);
+  }
+  const page = links[id + '>hawking-page-transition'].path;
+  assert.equal(page[0], 'BTZReadings:page');
+  assert.equal(page.at(-1), 'BTZReadings:scaled');
+  for (const root of [main, page[0]])
+    assert.ok(ctx.window.MAP_DECLS[root].hyps.includes('BoundaryReadings:FromAxioms.SourceNode.A19.boundaryTest'));
+});

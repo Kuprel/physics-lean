@@ -374,7 +374,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       src: ["banados1992", "banados1993", "carlip1995"],
       x: R`In ingoing coordinates, the metric remains invertible at both horizons. Lean checks the vacuum equation, the transformation to stationary coordinates and the horizon radii. It derives the surface gravity from the acceleration of the outer null generator. This calculation is local on the angular cover.`,
       eq: R`\kappa=\frac{r_+^2-r_-^2}{L^2 r_+}`,
-      lean: ['BTZ:smooth_chart', 'BTZ:smooth_inverse', 'BTZ:local_ads', 'BTZ:btz_curvature', 'BTZ:btz_einstein', 'BTZ:stationary_form', 'BTZ:horizons', 'BTZ:horizon_null', 'BTZ:generator_acceleration'],
+      lean: ['BTZ:smooth_chart', 'BTZ:smooth_inverse', 'BTZ:local_ads', 'BTZ:btz_curvature', 'BTZ:btz_einstein', 'BTZ:stationary_form', 'BTZ:lapse_factors', 'BTZ:horizons', 'BTZ:horizon_null', 'BTZ:generator_acceleration'],
       d: ['einstein-tensor-conservation'] },
 
     { id: 'modular-spectrum', k: 'pr', c: 16.5, r: 16, l: 'Modular boundary|spectrum', n: 'Modular spectrum', t: 'Why exchanging the two cycles preserves the thermal trace', s: 'AdS and its boundary',
@@ -386,7 +386,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       via: { 'a19-local-relativity': 'BoundaryReadings:FromAxioms.SourceNode.A19.boundaryTest' },
       lean: ['BoundaryReadings:modular_spectrum', 'BoundaryReadings:exponential', 'BoundaryReadings:shift', 'BoundaryReadings:rotate_cell', 'BoundaryReadings:finite_sum', 'BoundaryReadings:summable_trace', 'BoundaryReadings:cycle', 'BoundaryReadings:modular', 'BoundaryReadings:thermal', 'BoundaryReadings:spectrum', 'ModularSpectrum:Spectrum', 'ModularSpectrum:partition', 'HorizonCalibration:infinite'], d: ['a19-local-relativity'] },
 
-    { id: 'cardy-btz-entropy', k: 'pr', c: 15.5, r: 19, l: 'Cardy and the|BTZ horizon', n: 'Cardy', t: 'Cardy’s expression matches the BTZ entropy', s: 'AdS and its boundary',
+    { id: 'cardy-btz-entropy', k: 'pr', c: 16.75, r: 17, l: 'Cardy and the|BTZ horizon', n: 'Cardy', t: 'Cardy’s expression matches the BTZ entropy', s: 'AdS and its boundary',
       src: ["strominger1998", "cardy1986", "kraus2008#eq. 2.52"],
       x: R`Lean bounds the number of states in an energy window from the modular symmetry and the vacuum energy. For sufficiently large left and right energies \((ML\pm J)/2\), it bounds the error between the logarithm of the count and the outer circumference divided by \(4G\). The relative error tends to zero as both energies grow. The algebraic formula extends to extremality, where the counting estimate no longer applies. The rotating first law follows along differentiable changes of the two radii.`,
       eq: R`S=\frac{2\pi r_+}{4G},\qquad dM=T\,dS+\Omega\,dJ`,
@@ -395,12 +395,23 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['BoundaryReadings:horizon', 'BTZCount:horizon', 'BTZCount:estimate', 'BTZCount:nonextremal', 'BTZCount:asymptotic', 'CardyCount:cardy', 'CardyCount:asymptotic', 'CardyTails:outside', 'CardyWindow:estimate', 'WindowCount:bounds', 'ModularSpectrum:Spectrum.hot', 'PhysicalInputs:entropy_of_count', 'BTZ:chiral_energies', 'BTZ:rotating_cardy', 'BTZ:first_law', 'BTZ:extremal', 'Holography:btz_entropy_eq_cardy', 'Connections:cardy_at_outer_root'],
       d: ['rotating-btz-black-hole', 'modular-spectrum'] },
 
+    { id: 'btz-thermal-reference', k: 'pr', c: 16.5, r: 18, l: 'BTZ temperature|and first law', n: 'BTZ thermal', t: 'Temperature and entropy of a rotating BTZ black hole', s: 'AdS and its boundary',
+      src: ['hawking1975', 'strominger1998'],
+      x: "The corotating circle has a unique temperature at which the circumference divided by the proper radius tends to 2π. Measure entropy by the limiting log of the boundary state count per unit scale. It obeys the rotating first law as both radii vary together. At zero radius the counting window stays fixed, so the normalized log count tends to zero.",
+      g: "This uses the A19 boundary experiment at the Brown-Henneaux central charge. Both chiral energies must grow, which excludes extremal holes.",
+      mainProof: 'BTZReadings:btz_thermal_reference',
+      via: { 'rotating-btz-black-hole': 'BTZ:lapse_factors', 'cardy-btz-entropy': 'BTZCount:asymptotic' },
+      lean: ['BTZReadings:btz_thermal_reference', 'BTZReadings:regular', 'BTZReadings:chart', 'BTZReadings:radial_limit', 'BTZReadings:time_norm', 'BTZReadings:regular_iff', 'BTZReadings:density', 'BTZReadings:count_limit', 'BTZReadings:counted', 'BTZReadings:scaled', 'BTZReadings:variation', 'BTZ:temperature', 'BTZ:entropy', 'BTZ:equilibrium', 'BTZ:thermalAdS', 'Scales:quarter_is_forced_three', 'EntropyVariations:regular_temperature', 'EntropyVariations:rotating_entropy'],
+      d: ['rotating-btz-black-hole', 'cardy-btz-entropy'] },
+
     { id: 'hawking-page-transition', k: 'pr', c: 16.5, r: 19, l: 'The Hawking-Page|transition', n: 'Hawking-Page', t: 'Thermal AdS or a black hole?', s: 'AdS and its boundary',
       src: ["hawking1983", "witten1998"],
       x: R`At fixed temperature and zero rotation, the equilibrium radius minimizes the black hole free energy. Comparing that minimum with thermal AdS gives one crossing. Below it thermal AdS has lower free energy. Above it the black hole does. This compares two classical candidates.`,
       eq: R`T_c=\frac{1}{2\pi L},\quad r_+(T_c)=L`,
-      lean: ['BTZ:thermal_lapse', 'BTZ:equilibrium_temperature', 'BTZ:free_energy_minimum', 'BTZ:hawking_page', 'BTZ:crossing_radius', 'Connections:transition_horizon'],
-      d: ['rotating-btz-black-hole', 'given-btz-thermal-reference'] },
+      mainProof: 'BTZReadings:page',
+      via: { 'rotating-btz-black-hole': 'BTZ:lapse_factors', 'btz-thermal-reference': 'BTZReadings:scaled' },
+      lean: ['BTZReadings:page', 'BTZ:thermal_lapse', 'BTZ:equilibrium_temperature', 'BTZ:free_energy_minimum', 'BTZ:hawking_page', 'BTZ:crossing_radius', 'Connections:transition_horizon'],
+      d: ['rotating-btz-black-hole', 'btz-thermal-reference'] },
 
 
     { id: 'ads-einstein-equation', k: 'pr', c: 14.5, r: 16, l: 'Gravity with|negative Λ', n: 'Negative Λ', t: 'The AdS metric fixes the cosmological constant', s: 'AdS and its boundary',
@@ -487,14 +498,6 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
       lean: ['RegisterRegion:capacity', 'RegisterRegion:record', 'RegisterRegion:area_bound'],
       d: ['perfect-readout-capacity', 'conditional-area-bound'] },
 
-    { id: 'given-btz-thermal-reference', k: 'as', c: 16.5, r: 18, l: 'BTZ thermal|reference data', n: 'BTZ thermal', t: 'Thermodynamic normalization of the BTZ comparison', s: 'Assumed for AdS',
-      src: ['hawking1975'],
-      x: "For rotating BTZ with L > 0 and r₊ > r₋ ≥ 0, corotating regularity fixes κ = 2πT. Along a common rescaling of the radii, the entropy obeys dM = T dS + Ω dJ and tends continuously to zero at zero radius. Use ℏ = k_B = 1.",
-      related: ['modular-spectrum'],
-      g: "Corotating regularity fixes the temperature. The first law along a radial scaling path and zero entropy at the origin fix the entropy. Both physical laws must be supplied.",
-      lean: ["BTZ:temperature", "BTZ:entropy", "BTZ:equilibrium", "BTZ:thermalAdS", "Scales:quarter_is_forced_three", "EntropyVariations:regular_temperature", "EntropyVariations:rotating_entropy"],
-      d: [] },
-
     { id: 'ads3-vacuum-rigidity', k: 'pr', c: 16.5, r: 20, l: 'Vacuum curvature|in three dimensions', n: 'AdS rigidity', t: 'Negative vacuum curvature in three dimensions', s: 'AdS and its boundary',
       x: R`In three spacetime dimensions the Einstein vacuum equation with a negative cosmological constant determines the full curvature tensor. This fixes local curvature while leaving global identifications open.`,
       related: ['anti-de-sitter-metric'],
@@ -503,7 +506,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat((function () {
 
     { id: 'ads-vacuum-energy', k: 'pr', c: 16.5, r: 23, l: 'Mass and spin of|the AdS vacuum', n: 'Vacuum mass', t: 'Global AdS in BTZ coordinates', s: 'AdS and its boundary',
       x: R`Compare the norms of time and angular displacements in the global AdS metric and the BTZ family at fixed radius. Agreement fixes the mass to minus one over eight times G and the angular momentum to zero.`,
-      related: ['rotating-btz-black-hole', 'given-btz-thermal-reference', 'hawking-page-transition'],
+      related: ['rotating-btz-black-hole', 'btz-thermal-reference', 'hawking-page-transition'],
       lean: ['AdSVacuumEnergy:induced', 'AdSVacuumEnergy:charges'],
       d: [] },
 

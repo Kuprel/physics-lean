@@ -668,6 +668,7 @@ import FromAxioms.CardyWindow
 import FromAxioms.CardyCount
 import FromAxioms.BTZCount
 import FromAxioms.BoundaryReadings
+import FromAxioms.BTZReadings
 import FromAxioms.AdSVacuumEnergy
 import FromAxioms.AdSGravity
 import FromAxioms.VacuumRigidity
@@ -1855,6 +1856,7 @@ Each file follows one step of the page.
 | The edge | `BTZ` | rotating horizons, the Cardy and Hawking-Page comparisons |
 | The edge | `ModularSpectrum`, `WindowCount`, `CardyTails`, `CardyWindow`, `CardyCount`, `BTZCount` | two-temperature modular bounds, shrinking chiral windows and a quantitative BTZ entropy estimate |
 | The edge | `BoundaryReadings` | Cylinder vacuum shift and cycle exchange from stress and finite plaquette measurements in A19. |
+| The edge | `BTZReadings` | The corotating circle fixes the BTZ temperature. Boundary window counts give the first law and the entropy at zero radius. |
 | The edge | `AdSVacuumEnergy` | the hyperboloid metric and its vacuum mass in the BTZ normalization |
 | The edge | `AdSGravity`, `AdSBoundary` | the vacuum equation and reconstruction in Bondi gauge |
 | The edge | `AdSReadings` | unique cosmological constant and propagation of the two boundary profiles |

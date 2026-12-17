@@ -742,8 +742,14 @@ D06   FromAxioms.Spacelike.Sweep μ
       {X : Type}  [MeasurableSpace X]  {μ : MeasureTheory.Measure X}
       SheetCalibration.lean:46,59,70
 
-given-btz-thermal-reference  ·  1 checked result on the map
------------------------------------------------------------
+Derived BTZ thermal reference
+-----------------------------
+
+BTZReadings.btz_thermal_reference proves H058 for the limiting
+logarithm of the boundary window count per unit scale. The corotating
+circle fixes the temperature. The zero-radius window is fixed as the
+scale grows, so its normalized logarithm tends to zero. The older
+uniqueness lemma below accepts an arbitrary entropy function.
 
 Thermal variation of BTZ mass
 
