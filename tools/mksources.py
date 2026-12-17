@@ -1256,6 +1256,7 @@ ORDER = [
     ('HaagRigidity', '8 · HaagRigidity', 'FromAxioms/HaagRigidity.lean'),
     ('IsolatedMass', '8 · IsolatedMass', 'FromAxioms/IsolatedMass.lean'),
     ('ConnectedSpectrum', '8 · ConnectedSpectrum', 'FromAxioms/ConnectedSpectrum.lean'),
+    ('WordReadings', '8 · WordReadings', 'FromAxioms/WordReadings.lean'),
     ('HistoryStatistics', '8 · HistoryStatistics', 'FromAxioms/HistoryStatistics.lean'),
     ('FiniteGap', '11 · FiniteGap', 'FromAxioms/FiniteGap.lean'),
     ('GapResponse', '11 · GapResponse', 'FromAxioms/GapResponse.lean'),

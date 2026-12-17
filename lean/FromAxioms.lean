@@ -1281,6 +1281,7 @@ import FromAxioms.LocalVacuumCyclicity
 import FromAxioms.HaagRigidity
 import FromAxioms.IsolatedMass
 import FromAxioms.ConnectedSpectrum
+import FromAxioms.WordReadings
 import FromAxioms.HistoryStatistics
 import FromAxioms.LaboratoryLimit
 import FromAxioms.TransitionMeter
@@ -1903,6 +1904,7 @@ Each file follows one step of the page.
 | 8 | `LocalReadout` | local field algebras, nonselective operations and conditional states |
 | 8 | `SpectralPrimitive`, `LocalVacuumCyclicity`, `HaagRigidity` | positive-frequency continuation, local cyclicity with weak additivity, and free-field rigidity with explicit smearing and Cauchy hypotheses |
 | 8 | `IsolatedMass`, `ConnectedSpectrum` | connected momentum law for each smeared field, future support from A22 with a copy estimate, and the projected residue of an isolated mass |
+| 8 | `WordReadings` | Fourier inversion and the spectrum of diagonal vacuum words from smooth tests or repeated energy measurements. |
 | 8 | `HistoryStatistics` | spin and statistics from the limits of finite experiments |
 | 11 | `FiniteGap` | split off the zero-cost modes of a stable finite quadratic energy |
 | 11 | `GapResponse` | unique response and absolute convergence below the gap |

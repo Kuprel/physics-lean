@@ -22,9 +22,6 @@ given-free-field-modes
     (PulseCausality.Realizes).
   - The two photon helicities define a local covariant Maxwell field strength
     on a common domain for arbitrary spacetime smearings.
-  - The distributional spectrum condition on scalar Wightman functions
-    implies forward-cone support for the measure of each diagonal vacuum
-    word (ConnectedSpectrum.WordSupport).
   - A Hermitian scalar field with positivity, Poincaré covariance and forward
     spectrum has a positive Källén–Lehmann measure for its connected two-point
     function. Identify it with the mass measure of the vacuum-subtracted field.

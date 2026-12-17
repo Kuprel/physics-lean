@@ -118,6 +118,14 @@ their propagation in the signal coordinates of A19, A20 and A21.
 This fixes neither the spacetime dimension nor a choice of geometry
 for an arbitrary physical system.
 
+WordReadings.word_support derives ConnectedSpectrum.WordSupport directly
+from the distributional spectrum condition on translated diagonal words.
+WordReadings.iff_words proves the converse for reconstructed moments.
+WordReadings.measured gives both properties from A22 and A22.repeatable
+on the spectral windows of each word. WordReadings.connected identifies
+the positive mass-squared measure for each smeared excitation. A common
+measure before smearing requires a further argument.
+
 ObserverReadings.nonnegative uses A22 and A22.repeatable. A negative
 energy relative to the common vacuum would put a sufficiently large
 preparation below the fixed lower bound. ObserverReadings.positivity

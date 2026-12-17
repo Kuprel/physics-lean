@@ -714,3 +714,19 @@ test('fixed-generator repeatability supplies the observer and particle bounds', 
   assert.ok(byId[id].lean.includes('ObserverReadings:single_insufficient'));
   assert.ok(byId[id].lean.includes('WindowEnergy:negative'));
 });
+
+test('smooth diagonal tests give word support and leave the full field problem open', () => {
+  const path = links['observer-energy-positivity>wightman-reconstruction'].path;
+  assert.equal(path[0], 'WordReadings:measured');
+  assert.ok(path.includes('WordReadings:support_of_trials'));
+  assert.equal(path.at(-1), 'ObserverReadings:nonnegative');
+  const check = ctx.window.MAP_DECLS['WordReadings:word_support'];
+  assert.ok(check.hyps.includes('WordReadings:distributional'));
+  assert.ok(!check.hyps.includes('ConnectedSpectrum:WordSupport'));
+  assert.match(check.signature, /distributional w → FromAxioms.ConnectedSpectrum.WordSupport w$/);
+  for (const name of ['detect', 'inversion', 'iff_words', 'connected'])
+    assert.equal(ctx.window.MAP_DECLS['WordReadings:' + name].kind, 'theorem');
+  assert.ok(status.assumptionIds.includes('given-free-field-modes'));
+  assert.ok(!read('todo.txt').includes('The distributional spectrum condition on scalar Wightman functions'));
+  assert.ok(read('todo.txt').includes('positive Källén–Lehmann measure'));
+});

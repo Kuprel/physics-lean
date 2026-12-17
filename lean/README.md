@@ -123,6 +123,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   smooth metric and its dimension-dependent sign. Two boundary profiles
   determine a unique subleading Bondi solution in three dimensions. Their
   values propagate along the two ends of the attainable signal interval.
+* [Diagonal vacuum words](FromAxioms/WordReadings.lean) use Fourier
+  inversion and smooth momentum tests to prove the spectral support
+  condition. Repeated window trials give it on the reconstructed space.
+  Each smeared connected field vector has a unique mass distribution.
 * [Observer energy](FromAxioms/ObserverReadings.lean) derives both the
   compact-window and normalized particle bounds from A22 and its
   repeatability clause. It applies them to future momentum support,
