@@ -44,7 +44,6 @@
     const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
     const byId = {}, rows = {}, sides = [[], []];
     const inset = { pr: insetPr };
-    const lastProof = Math.max(3, ...nodes.filter(n => n.k === 'pr').map(n => n.r));
     nodes.forEach(n => {
       const slot = slots.get(n.id);
       const r = slot ? openRow : n.r;
@@ -57,7 +56,7 @@
         b.side = i < 13 ? 0 : 1;
         b.w = G.AXW; b.h = G.AXH;
         b.x = b.side ? W - G.MARGIN - b.w : G.MARGIN;
-        b.y = Math.round(rowTop(3) + (rowTop(lastProof) - rowTop(3)) * (i % 13) / 12 + (G.NODEH - b.h) / 2);
+        b.y = rowTop(1) + (i % 13) * (b.h + 2 * G.PAD);
         sides[b.side][i % 13] = b;
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
