@@ -252,7 +252,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node .ring{fill:none;stroke:var(--ok);stroke-width:2.5;opacity:0;pointer-events:none}
 .node:focus-visible .ring{opacity:1}
 .node:is(.ax,.logic) text{fill:var(--axiom-ink)}
-.node.ax text.tag{font-weight:800;font-size:13.5px}
+.node:is(.ax,.op) text.tag{font-weight:800;font-size:13.5px}
 .node:not(.ax,.logic) .shape{stroke:var(--other);fill:var(--other-wash)}
 .node:is(.ax,.logic) .shape{fill:var(--axiom);stroke:var(--axiom-line);stroke-width:3}
 .node.pr .shape{stroke-width:2.4}
@@ -275,6 +275,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 #world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok)}
 #world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}
 #world.overview:not([data-color]) .node.op .shape{fill:var(--open)}
+#world.overview:not([data-color]) .node.op text.tag{fill:var(--surface)}
 .badge circle{fill:var(--other);stroke:var(--surface);stroke-width:1.5}
 .badge path{fill:none;stroke:var(--surface);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .badge text{font:800 11.5px/1 var(--font-display);fill:var(--surface)}

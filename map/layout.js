@@ -38,7 +38,8 @@
       const step = Math.min(G.NODEW + 76, (W / 2 - 420 - G.NODEW) / Math.max(1, group.length - 1));
       group.forEach((n, i) => slots.set(n.id, {
         x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
-        group: side ? 'Open Physics' : 'Open Math', openKind: side ? 'open-physics' : 'open-math'
+        group: side ? 'Open Physics' : 'Open Math', openKind: side ? 'open-physics' : 'open-math',
+        openCode: (side ? 'P' : 'M') + (i + 1)
       }));
     });
     const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
@@ -49,7 +50,14 @@
       const r = slot ? openRow : n.r;
       const x = slot ? slot.x : Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW);
       const b = { x, y: rowTop(r), w: G.NODEW, h: G.NODEH };
-      if (n.k === 'logic') {
+      if (slot) {
+        // Match the axiom tag height at Fit scale without moving the row.
+        b.h = G.AXH;
+        b.y -= (b.h - G.NODEH) / 2;
+        b.openCode = slot.openCode;
+        b.openKind = slot.openKind;
+        b.group = slot.group;
+      } else if (n.k === 'logic') {
         b.w = G.ROOTW; b.h = G.ROOTH; b.x = (W - b.w) / 2;
       } else if (n.k === 'ax') {
         const i = parseInt(n.id.slice(1), 10) - 1;
@@ -62,7 +70,6 @@
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
       b.math = !!n.mathReview;
-      if (slot) { b.openKind = slot.openKind; b.group = slot.group; }
       byId[n.id] = b;
       if (n.k !== 'ax') (rows[r] = rows[r] || []).push(b);
     });

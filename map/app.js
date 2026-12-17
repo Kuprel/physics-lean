@@ -73,7 +73,11 @@
     }
   });
 
-  for (const n of NODES) if (n.k === 'op') n.status = L.byId[n.id].openKind;
+  for (const n of NODES) if (n.k === 'op') {
+    const { openKind, openCode } = L.byId[n.id];
+    n.status = openKind;
+    n.t = openCode + ' · ' + n.t;
+  }
   const catalogue = window.createCatalogue({ byId, kinds: KIND, esc, byPlace });
 
   /* ---------- drawing ---------- */
@@ -869,11 +873,12 @@ ${find}
     return out;
   }
   function boxWidth(n) { return n._box.w - 28; }
-  function tagOf(n) { return n.k === 'ax' ? 'tag' : ''; }
+  function tagOf(n) { return n.k === 'ax' || n.k === 'op' ? 'tag' : ''; }
   /* The rows of a box at zoom k. The designed lines always go together: if one is too wide, all of them
      shrink to the size that fits, so a label is never cut to its first words. */
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
+    if (b.openCode) claim.unshift(b.openCode);
     if (n.k === 'logic') {
       const names = window.MapModel.STANDARD.join('  ·  ');
       const small = Math.min(44, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
@@ -890,14 +895,14 @@ ${find}
       return lines;
     }
     if (isFar(k)) {
-      if (n.k === 'ax') {
-        const title = claim.slice(1).join(' ');
+      if (n.k === 'ax' || b.openCode) {
+        const title = b.openCode ? n.n : claim.slice(1).join(' ');
         const fsTitle = Math.min(20, (b.w - 22) / (widthOf(title, '', 100) / 100));
         if (fsTitle * k >= 8) {
           return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
         }
-        const fs = Math.min(TAG / k, b.h * 0.68);
-        return fs * k >= 5 ? [{ t: claim[0], k: 'tag', fs: fs }] : [];
+        const fs = Math.min(TAG / k, b.h * 0.68, (b.w - 10) * 100 / widthOf(claim[0], 'tag', 100));
+        return b.openCode || fs * k >= 5 ? [{ t: claim[0], k: 'tag', fs }] : [];
       }
       const fs = Math.min(nameSize(), NAME_MAX / k);
       if (!n.n || fs * k < NAME_MIN) return [];
@@ -1372,7 +1377,7 @@ ${find}
       for (const t of ts) {
         let v, w;
         const i = e.t.indexOf(t);
-        if (e.id === window.MapIds.searchId(t)) { v = 100; w = 'id'; }
+        if (e.n._box.openCode?.toLowerCase() === t || e.id === window.MapIds.searchId(t)) { v = 100; w = 'id'; }
         else if (i >= 0) {
           let j = i;
           while (j > 0 && /[a-z0-9]/.test(e.t[j - 1])) j = e.t.indexOf(t, j + 1);
