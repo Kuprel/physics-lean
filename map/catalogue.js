@@ -90,7 +90,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         <div class="atlas-key">${legend.filter(([k]) => k === 'standard' || Object.values(byId).some(n => n.status === k)).map(([k, text]) => `<span title="${kinds[k]}"><i class="sw ${k}"></i>${text}</span>`).join('')}</div>
       </div>
       <div class="foundation">
-        <a class="logic-source" href="#lean-axioms">Standard Lean axioms<code>${window.MapModel.STANDARD.join(' · ')}</code></a>
+        <a class="logic-source" href="#lean-axioms">Standard Lean Axioms<code>${window.MapModel.STANDARD.join(' · ')}</code></a>
         <div class="axiom-row"><div>${axioms(1)}</div><div>${axioms(2)}</div></div>
       </div>
       <div class="branches">${lanes}<section class="branch-results" id="branch-results" hidden></section></div>

@@ -94,10 +94,13 @@
   function measure(text, font) { pen.font = font; return pen.measureText(text).width; }
 
   const sideLabels = ['A1–A13', 'A14–A26'];
-  const axiomTitles = L.sides.map(([first], i) => {
-    const t = el('text', { class: 'band-title', x: first.cx, y: first.y - 36, 'text-anchor': 'middle' }, sideLabels[i]);
-    gReg.appendChild(t);
-    return t;
+  const axiomTitles = L.sides.map((column, i) => {
+    const x = i ? L.W - G.MARGIN / 2 : G.MARGIN / 2;
+    const y = (column[0].cy + column.at(-1).cy) / 2;
+    const text = el('text', { class: 'region axiom-title', dy: '0.35em',
+      transform: `translate(${x} ${y}) rotate(${i ? 90 : -90})` }, 'Axioms');
+    gReg.appendChild(text);
+    return { text, maxSize: Infinity };
   });
 
   // Wide fallback targets sit behind every visible stroke. A nearby link
@@ -163,6 +166,7 @@
     const maxSize = (w - 20) * 100 / measure(title, '700 100px ' + DISPLAY);
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
+  const headings = [...regions, ...axiomTitles];
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
      of the surface color, so the status outline keeps its contrast against any step of the ramp. */
@@ -869,7 +873,7 @@ ${find}
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
     if (n.k === 'logic') {
-      const title = 'Standard Lean axioms', names = window.MapModel.STANDARD.join('  ·  ');
+      const title = 'Standard Lean Axioms', names = window.MapModel.STANDARD.join('  ·  ');
       const fs = Math.min(76, 25 / k, width * 100 / measure(title, '750 100px ' + DISPLAY));
       const small = Math.min(48, 17 / k, width * 96 / measure(names, '500 100px ' + MONO));
       return small * k < 5.5 ? [{ t: title, k: 'logic-title', fs: Math.min(110, 1.5 * fs) }] :
@@ -936,12 +940,11 @@ ${find}
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
     world.style.setProperty('--k', k.toFixed(3));
     /* titles keep a readable size far away and do not grow past about 19px on screen */
-    regions.forEach(r => {
+    headings.forEach(r => {
       const fs = Math.min(r.maxSize, clamp(48 * k, 8, 19) / k);
       r.text.style.fontSize = fs.toFixed(1) + 'px';
       r.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
     });
-    axiomTitles.forEach(t => { t.style.fontSize = clamp(10 / k, 15, 48).toFixed(1) + 'px'; });
     zoomLevel.textContent = Math.round(k * 100) + '%';
     paintDetail();
     placeTip();

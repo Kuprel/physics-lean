@@ -209,11 +209,11 @@ main{flex:1 1 auto;min-height:0;display:flex}
 #world.dim .region{opacity:.3}
 #world.dim.show-open .region.research{opacity:1}
 .region.research{fill:var(--open)}
-:root[data-theme="dark"] .region.research{fill:#fff}
+.region.axiom-title{fill:var(--ink)}
+:root[data-theme="dark"] .region:is(.research,.axiom-title){fill:#fff}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .region.research{fill:#fff}
+  :root:not([data-theme="light"]) .region:is(.research,.axiom-title){fill:#fff}
 }
-.band-title{paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round;pointer-events:none;font:700 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 /* Lines and dashes keep a fixed size on screen when the map is small, so the three kinds stay apart. */
 #world:not(.all-links) .shortcut:not(.direct){display:none}
 .edge{--z:max(1, .72 / var(--k, 1));fill:none;stroke:var(--muted);stroke-width:calc(1.55px * var(--z));opacity:.65}
