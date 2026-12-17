@@ -1101,6 +1101,7 @@ import FromAxioms.TwoTimeLimit
 import FromAxioms.WeakEdge
 import FromAxioms.SchwartzEdge
 import FromAxioms.SchwartzComplete
+import FromAxioms.SchwartzApprox
 import FromAxioms.SchwartzMoves
 import FromAxioms.SchwartzSlice
 import FromAxioms.MixedTesting
@@ -1355,6 +1356,7 @@ Each file follows one step of the page.
 | 4 | `WeakEdge` | Distributional boundary limits from a transport equation and a polynomial bound uniform in test functions |
 | 4 | `SchwartzEdge` | Tempered boundary distribution for polynomially controlled transport in any finite dimension |
 | 4 | `SchwartzComplete` | Completeness of Schwartz maps with values in a Banach space for the topology of all weighted derivative seminorms |
+| 4 | `SchwartzApprox` | Compact truncation in every Schwartz seminorm and continuity of vector insertions from their matrix elements |
 | 4 | `SchwartzMoves` | Joint continuity and polynomial seminorm bounds for translating a Schwartz test in any dimension |
 | 4 | `SchwartzSlice` | Spatial slices of a joint Schwartz test decay rapidly in every time-test seminorm |
 | 4 | `MixedTesting` | Joint spacetime testing of homogeneous continuous distribution families on translated profiles |
