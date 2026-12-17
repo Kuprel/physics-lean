@@ -1180,6 +1180,7 @@ ORDER = [
     ('WilsonRectangle', '11 · WilsonRectangle', 'FromAxioms/WilsonRectangle.lean'),
     ('WilsonLinks', '11 · WilsonLinks', 'FromAxioms/WilsonLinks.lean'),
     ('WilsonReflection', '11 · WilsonReflection', 'FromAxioms/WilsonReflection.lean'),
+    ('WilsonFiniteGap', '11 · WilsonFiniteGap', 'FromAxioms/WilsonFiniteGap.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
     ('YangVertices', '11 · YangVertices', 'FromAxioms/YangVertices.lean'),
