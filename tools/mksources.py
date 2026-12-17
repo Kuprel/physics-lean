@@ -1210,6 +1210,7 @@ ORDER = [
     ('WilsonDyadic', '11 · WilsonDyadic', 'FromAxioms/WilsonDyadic.lean'),
     ('WilsonReplica', '11 · WilsonReplica', 'FromAxioms/WilsonReplica.lean'),
     ('WilsonChebyshev', '11 · WilsonChebyshev', 'FromAxioms/WilsonChebyshev.lean'),
+    ('WilsonPurity', '11 · WilsonPurity', 'FromAxioms/WilsonPurity.lean'),
     ('WilsonResampling', '11 · WilsonResampling', 'FromAxioms/WilsonResampling.lean'),
     ('YangMills', '11 · YangMills', 'FromAxioms/YangMills.lean'),
     ('YangAction', '11 · YangAction', 'FromAxioms/YangAction.lean'),
