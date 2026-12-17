@@ -100,6 +100,11 @@ transverse transfer appears with both signs. SealedReadings.crosses uses
 the cell storage experiment, while SealedReadings.area additionally
 requires the beam and optical tests.
 
+SlabReadings.opposing_light_sheets obtains equal entropy totals by
+balancing the two sealed scans. SlabReadings.budgets uses their larger
+reflected focusing profile. SlabReadings.width_bound keeps the excess
+over measured stress. The correction drops out in shear_free_width.
+
 FamilyReadings.fermion_family uses the minimal family scan in A19. It
 recovers both weak doublets and all three right-handed weak singlets up
 to permutation. TorusReadings.polarization_intensities supplies both
@@ -878,8 +883,12 @@ H069  FromAxioms.GasLightSheet.Controls μ p F J V G ℏ c
       {J V : ℝ → FromAxioms.LightSheets.Screen}  {G ℏ c : ℝ}
       FluxCalibration.lean:44
 
-given-isolated-rest-frame-slab  ·  1 checked result on the map
---------------------------------------------------------------
+Derived isolated rest-frame slab
+--------------------------------
+
+SlabReadings.isolated_rest_frame_slab supplies H070 and H071 for
+the finite A19 slab experiment. The body is built from the cell stress
+and paired exchanges. Its energy is minimal in the width frame.
 
 Rest frame and sampling of the body
 

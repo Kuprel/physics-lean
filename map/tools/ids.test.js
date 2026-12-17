@@ -888,3 +888,30 @@ test('a sealed finite array provides the closed current to the storage theorem',
   assert.equal(crossing.at(-1), root);
   assert.ok(ctx.window.MAP_DECLS[crossing[0]].hyps.includes('StorageReadings:FromAxioms.SourceNode.A19.storage'));
 });
+
+test('the sealed scans and measured stress supply the rest-frame width estimate', () => {
+  const id = 'opposing-light-sheets', root = 'SlabReadings:opposing_light_sheets';
+  const clause = 'SlabReadings:FromAxioms.SourceNode.A19.scans';
+  assert.equal(canonical('given-' + id), id);
+  assert.ok(!status.assumptionIds.includes('given-' + id));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + id));
+  assert.ok(read('axioms.txt').includes(clause.split(':')[1]));
+  const path = links['a19-local-relativity>' + id].path;
+  assert.equal(path[0], root);
+  assert.equal(path.at(-1), clause);
+  assert.ok(ctx.window.MAP_DECLS[root].hyps.includes(clause));
+  assert.equal(canonical('given-slab'), id);
+  const rest = 'isolated-rest-frame-slab';
+  assert.equal(canonical('given-' + rest), rest);
+  assert.ok(!status.assumptionIds.includes('given-' + rest));
+  assert.ok(!read('todo.txt').split('\n').includes('given-' + rest));
+  assert.equal(links['closed-entropy-current>' + id].path.at(-1), 'SealedReadings:closed_entropy_current');
+  assert.equal(links['a19-local-relativity>' + rest].path.at(-1), 'SlabReadings:FromAxioms.SourceNode.A19.slabStress');
+  for (const [parent, end] of [[id, root], [rest, 'SlabReadings:isolated_rest_frame_slab']]) {
+    const path = links[parent + '>bekenstein-bound'].path;
+    assert.equal(path[0], 'SlabReadings:shear_free_width');
+    assert.equal(path.at(-1), end);
+  }
+  for (const name of ['boost', 'budgets', 'least', 'minimizing', 'width_bound'])
+    assert.equal(ctx.window.MAP_DECLS['SlabReadings:' + name].kind, 'theorem');
+});

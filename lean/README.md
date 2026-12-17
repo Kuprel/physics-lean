@@ -147,6 +147,10 @@ GitHub Pages serves the [map](https://kuprel.github.io/physics-lean/),
   second law from finite readouts and cancels transverse transfers.
   It proves crossing for the cell memory and an area estimate when
   the beam geometry and flux tests apply.
+* [Two slab scans](FromAxioms/SlabReadings.lean) derive equal entropy
+  totals and construct the least common focusing allowance. Minimizing
+  the energy fixes the rest frame. The width bound retains the excess
+  over measured stress and reduces to the rest-mass formula without shear.
 * [BTZ thermal reference](FromAxioms/BTZReadings.lean) computes the
   temperature from the regular corotating circle. The A19 boundary
   count yields the first law under common rescaling, the zero-radius

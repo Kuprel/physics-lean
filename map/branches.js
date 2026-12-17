@@ -188,7 +188,7 @@ window.MAP_BRANCHES = [
       "given-boltzmann-equation", "boltzmann-entropy-production", "given-gas-sheet-controls", "gas-light-sheet-bound",
       "given-radiation-profile", "given-radiation-cut", "radiation-entropy-flux-bounds",
       "entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "fixed-area-capture", "capture-heat-bound",
-      "fixed-bit-density-obstruction", "horizon-bound-equality", "given-isolated-rest-frame-slab", "given-opposing-light-sheets", "bekenstein-bound"
+      "fixed-bit-density-obstruction", "horizon-bound-equality", "isolated-rest-frame-slab", "opposing-light-sheets", "bekenstein-bound"
     ] },
   { title: "AdS and holography",
     landmarks: {

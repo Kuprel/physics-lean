@@ -150,13 +150,19 @@ test('the new Lean results have proof rows and retain the physical inputs they s
   for (const input of ['given-chiral-flux-balance', 'given-frame-detector-sources'])
     assert.ok(m.info['regulated-anomaly-tests'].someRoutes.some(d => d.id === input), input);
   assert.ok(m.info['light-sheet-entropy-bound'].someRoutes.some(d => d.id === 'given-radiation-profile'));
-  assert.ok(!bound.strict && bound.ancestors.has('given-opposing-light-sheets'));
+  assert.ok(bound.hasFoundation);
+  assert.deepEqual(bound.debts, []);
+  assert.equal(bound.strict, bound.someRoutes.length === 0);
+  for (const id of ['opposing-light-sheets', 'isolated-rest-frame-slab']) {
+    assert.ok(m.info[id].strict);
+    assert.ok(bound.ancestors.has(id));
+  }
   assert.ok(bound.ancestors.has('light-sheet-regularity') && bound.ancestors.has('entropy-flux-bounds'));
   assert.ok(m.info['entropy-flux-bounds'].strict);
   assert.ok(m.info['entropy-flux-bounds'].ancestors.has('a19-local-relativity'));
   const wald = m.info['black-hole-area-entropy'];
   assert.deepEqual(wald.debts.map(d => d.id), ['given-stationary-horizon-geometry']);
-  assert.ok(wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
+  assert.ok(!wald.someRoutes.some(d => d.id === 'given-opposing-light-sheets'));
   assert.ok(!wald.someRoutes.some(d => d.id === 'given-horizon-thermometry'));
   assert.ok(m.info['horizon-thermometry'].strict);
   assert.ok(m.info['horizon-temperature'].strict);

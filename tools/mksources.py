@@ -826,6 +826,7 @@ ORDER = [
     ('ShellReadings', 'The edge · ShellReadings', 'FromAxioms/ShellReadings.lean'),
     ('StorageReadings', 'The edge · StorageReadings', 'FromAxioms/StorageReadings.lean'),
     ('SealedReadings', 'The edge · SealedReadings', 'FromAxioms/SealedReadings.lean'),
+    ('SlabReadings', 'The edge · SlabReadings', 'FromAxioms/SlabReadings.lean'),
     ('Bekenstein', 'Edge · Bekenstein', 'FromAxioms/Bekenstein.lean'),
     ('NullSlabFlux', 'Edge · NullSlabFlux', 'FromAxioms/NullSlabFlux.lean'),
     ('NullStress', 'Edge · NullStress', 'FromAxioms/NullStress.lean'),

@@ -197,6 +197,8 @@ FromAxioms.SourceNode.A19.captureTest
 FromAxioms.SourceNode.A19.closedCapture
 FromAxioms.SourceNode.A19.storage
 FromAxioms.SourceNode.A19.sealedArray
+FromAxioms.SourceNode.A19.scans
+FromAxioms.SourceNode.A19.slabStress
 FromAxioms.SourceNode.A19.work
 The same local protocol and event have the same probability in every local
 inertial frame.
@@ -450,6 +452,22 @@ finite readout experiment, with the same positive conversion for both.
 At the end of each ray either the open area or the flow vanishes.
 The integrated transverse reading of a ray counts transfers to each
 other ray as outgoing there and incoming at the other ray.
+
+For a stationary slab, two sealed arrays scan the same cells from
+opposite ends. The initial entropy and the integrated production in
+each cell agree on an injective binary scale. The beams start with
+unit area and zero expansion. The null stress and the trace of the
+squared shear are continuous and nonnegative in the slab.
+
+The same slab permits smooth local stress measurements. Interchanging
+energy flow and momentum density does not change the calibrated
+reading. The change in each cell balances the longitudinal and
+transverse transfers of energy and momentum. End transfers vanish.
+Internal transfers are registered with opposite signs on the two
+cells. Both scans sample the same stress at corresponding positions
+in the common coordinates. For a future timelike total momentum,
+the frame for the width measurement minimizes the energy over
+time-oriented inertial frames.
 
 A20. Forward causality
 FromAxioms.SourceNode.A20

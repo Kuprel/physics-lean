@@ -44,12 +44,6 @@ given-convergent-local-expansion
   The sum of absolute values of the local action terms converges at the
   evaluation point with both rescaling factors equal to 1.
 
-given-opposing-light-sheets
-  In a uniform perfect-fluid slab, a finite boost multiplies null entropy flux,
-  null stress and affine width by a, a² and 1/a respectively, with a > 0 for
-  each direction. In an isolated weakly gravitating slab with controlled shear,
-  the two sheets have equal integrated entropy and matching focusing budgets.
-
 given-jacobson-heat-law
   At a faithful reference state, the entropy and modular energy admit two-sided
   first variations with nonnegative relative entropy nearby. In the Rindler
@@ -144,11 +138,6 @@ given-radiation-cut
   An initially nonexpanding beam admits an interior cut after at least one local
   thermal length. Before the cut the null energy density is at least half its
   value at the cut.
-
-given-isolated-rest-frame-slab
-  Both beams sample the same body with conserved energy and momentum. The net
-  end and side fluxes each vanish, and the total spatial momentum is zero in the
-  frame used to measure the slab width.
 
 given-chiral-measure-invariance
   For the allowed multiplets and regulated chiral mode counts, the chiral measure
