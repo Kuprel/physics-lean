@@ -29,13 +29,6 @@ anti-de-sitter-metric
   - In the AdS Poincaré metric, the Maxwell field equations imply covariant
     current conservation and the electromagnetic stress balance law.
 
-cosmic-initial-conditions
-  There exists a family of expanding cosmologies indexed by size N with dynamics,
-  finite phase-space partitions and a boundary rule inducing the initial
-  probability law without conditioning on low entropy. For S(t) equal to the log
-  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
-  ≥ cN] → 1 as N → ∞.
-
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
   signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,

@@ -656,7 +656,7 @@ def bfssThermalEnergy (levels : ℕ → ℝ → ℕ → ℝ) : Prop :=
 
 -- Solved. EntropyArrow.md constructs an expanding test gas and a fixed
 -- partition. μ is the initial law and volume is the volume of the cell
--- reached by the dynamics. The written proof awaits formalization.
+-- reached by the dynamics. See TestGas.arrow and checks/CheckSolvedTargets.lean.
 def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -

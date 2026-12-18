@@ -21,11 +21,12 @@ import math.AdSIntegration
 import math.AdSCenter
 import math.RandomAccessDecoders
 import math.ErasureScale
+import math.GasArrow
 
 /-!
-# Verified statements removed from the original MATH SOLVED queue
+# Verified statements removed from the MATH SOLVED queue
 
-The order in this file follows the original prerequisite order.
+The order follows the proof index in problems/math/solved.
 Run `lake env lean checks/CheckSolvedMath.lean` after building its imports.
 -/
 
@@ -260,3 +261,40 @@ open Theory
 #print axioms Quasistatic.quasistatic_cost
 #print axioms Quasistatic.erasure_cost
 #print axioms Quasistatic.rescaled_limit
+
+-- 19. cosmic-initial-conditions
+#print axioms TestGas.expanding
+#print axioms TestGas.mass_shell
+#print axioms TestGas.unit_speed
+#print axioms TestGas.energy_derivative
+#print axioms TestGas.hamilton
+#print axioms TestGas.flow_add
+#print axioms TestGas.shell_invariant
+#print axioms TestGas.cap_volume
+#print axioms TestGas.shell_volume
+#print axioms TestGas.cosine_cdf
+#print axioms TestGas.period_uniform
+#print axioms TestGas.profile_pos
+#print axioms TestGas.boundary_window
+#print axioms TestGas.initial_density
+#print axioms TestGas.invariant
+#print axioms TestGas.initial_hit
+#print axioms TestGas.mixed_hit
+#print axioms TestGas.microscopic_invariance
+#print axioms TestGas.allowed
+#print axioms TestGas.finite_sample
+#print axioms TestGas.unique_cell
+#print axioms TestGas.transport
+#print axioms TestGas.fixed_volume
+#print axioms TestGas.positive_cell
+#print axioms TestGas.volume_eq
+#print axioms TestGas.gain_pos
+#print axioms TestGas.growth_rate
+#print axioms TestGas.growth
+#print axioms TestGas.arrow
+#print axioms CountCells.partition
+#print axioms CountCells.cell_mass
+#print axioms CountCells.frequency
+#print axioms CountCells.log_card
+#print axioms CountCells.mass_rate
+#print axioms CountCells.almost_sure_rate

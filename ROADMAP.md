@@ -39,9 +39,10 @@ need calibrated observations or operational rules for what can be prepared
 and measured. A target records a question. Its presence in Lean gives no
 proof of the answer.
 
-The written solutions for [entropy growth in an expanding test gas](lean/problems/math/EntropyArrow.md)
-and [dispersion in a free spin-two model](lean/problems/math/GravitonDispersion.md)
-establish the two existence statements in MATH SOLVED. Both await Lean formalization.
+The [proof index](lean/problems/math/solved/) includes
+[entropy growth in an expanding test gas](lean/problems/math/EntropyArrow.md).
+The [free spin-two model](lean/problems/math/GravitonDispersion.md) has a
+written solution awaiting Lean formalization.
 
 ## Links inside the mathematical foundation
 

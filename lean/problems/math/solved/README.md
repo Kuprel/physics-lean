@@ -1,7 +1,7 @@
 # Proofs of established mathematical results
 
-The numbering follows the original prerequisite order in the mathematical
-proof queue. Each entry links the argument to the corresponding Lean
+The numbering records the order of completion in the mathematical proof
+queue, including problems moved here as the queue changed. Each entry links the argument to the corresponding Lean
 statements. The live [queue](../../../../todo.txt) contains outstanding work.
 
 | Order | Problem | Lean results |
@@ -25,6 +25,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 16 | [Global AdS₃](16-ads.md) | [Global kernel](../../../math/AdSAction.lean), [Killing flows](../../../math/AdSIntegration.lean), [universal cover](../../../math/AdSUniversal.lean), [centre](../../../math/AdSCenter.lean) |
 | 17 | [Random access codes](17-random-access.md) | [Entropy bound and square code](../../../math/PureRandomAccess.lean), [arbitrary finite decoders](../../../math/RandomAccessDecoders.lean) |
 | 18 | [Thermal erasure](18-erasure.md) | [Finite swap trajectory](../../../math/ErasureChain.lean), [ordered limits](../../../math/ErasureLimits.lean), [arbitrary scale](../../../math/ErasureScale.lean) |
+| 19 | [Entropy growth in an expanding test gas](../EntropyArrow.md) | [Dynamics](../../../math/GasDynamics.lean), [boundary law](../../../math/GasLaw.lean), [cell probabilities](../../../math/CountCells.lean), [entropy growth](../../../math/GasArrow.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
@@ -33,6 +34,14 @@ To reproduce that check from the `lean` directory, run
 ```sh
 lake build $(awk '/^import math\./ {print $2}' checks/CheckSolvedMath.lean)
 lake env lean checks/CheckSolvedMath.lean
+```
+
+The [target check](../../../checks/CheckSolvedTargets.lean) applies the
+constructions to the original problem predicates. To check it, run
+
+```sh
+lake build $(awk '/^import / {print $2}' checks/CheckSolvedTargets.lean)
+lake env lean checks/CheckSolvedTargets.lean
 ```
 
 The [SI examples](../../../physics/SchrodingerUnits.lean) are checked
