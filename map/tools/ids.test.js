@@ -1,7 +1,7 @@
 // Run with node --test map/tools/ids.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { canonical, searchId, searchLink, resolve, former } = require('../ids');
+const { canonical, searchId, searchLink, resultCode, resolve, former } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
 const ctx = vm.createContext({ window: {} });
 for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'catalogue-data', 'registry', 'inputs'])
@@ -51,6 +51,26 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
     for (const [, id] of read(file).matchAll(/href="\.\.\/#([\w-]+)"/g))
       if (!['map', 'research', 'proofs', 'theorems', 'unsolved', 'overview', 'list'].includes(id)) current(id);
   }
+});
+
+test('the essay uses the registered physics axiom numbers and separate experimental conditions', () => {
+  const essay = read('info/index.html');
+  const entries = [...essay.matchAll(/<li id="([ae]\d+)"><a class="ax-id" href="([^"]+)"[^>]*>([AE]\d+)<\/a>/g)];
+  const axioms = Array.from(nodes.filter(n => n.k === 'ax'), n => n.code);
+  assert.deepEqual(entries.map(m => m[3]), [...axioms, 'E1', 'E2', 'E3', 'E4']);
+  const conditions = read('lean/physics/ExperimentalConditions.lean').split(/\r?\n/);
+  for (const [, id, href, code] of entries) {
+    assert.equal(id, code.toLowerCase());
+    if (code.startsWith('A')) {
+      assert.equal(href, '../#' + id);
+      assert.equal(byId[id].code, code);
+    } else {
+      const [, line] = href.match(/\/physics\/ExperimentalConditions\.lean#L(\d+)$/) || [];
+      assert.ok(conditions[line - 1]?.startsWith('def ' + code + ' '), code);
+    }
+  }
+  for (const [, target, label] of essay.matchAll(/href="#([ae]\d+)">([AE]\d+)<\/a>/g))
+    assert.equal(target, label.toLowerCase());
 });
 
 test('Status shows each listed assumption once without changing proof status', () => {
@@ -155,6 +175,10 @@ test('every public code opens its single registered item in the map and filters'
     for (const key of [code, code.toLowerCase()]) {
       assert.equal(resolve(key, byId, topics), n.id, key);
       assert.equal(resolve('theorems/' + key, byId, topics), 'theorems/' + n.id);
+      if (/^[MPU]/.test(code)) {
+        assert.equal(resultCode(key), code);
+        assert.equal(resultCode('@' + key), code);
+      }
     }
     if (code.startsWith('U')) {
       assert.equal(n.id, slug);
@@ -171,6 +195,11 @@ test('every public code opens its single registered item in the map and filters'
       } else assert.equal(n.declaration, name);
     }
   }
+});
+
+test('only a complete math, physics or unsolved code triggers an exact result lookup', () => {
+  for (const term of ['M', 'P0', 'U04', 'A1', 'C1', 'L3', 'M11 energy', 'maxwell', 'u1-test'])
+    assert.equal(resultCode(term), '');
 });
 
 test('reading links exist and are distinct from proof evidence', () => {

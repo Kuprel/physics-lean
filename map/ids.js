@@ -209,6 +209,13 @@
   const searches = new Map(Object.entries(former).map(([key, id]) => [key.toLowerCase(), id]));
   const searchId = term => searches.get(term.toLowerCase()) || term;
   const searchLink = term => term.split(/\s*(?:>|→)\s*/).map(searchId).join('>');
+  // A complete result code selects one entry even when it prefixes other codes.
+  const resultCode = term => /^@?[mpu][1-9]\d*$/i.test(term) ? term.replace(/^@/, '').toUpperCase() : '';
+  // Registry codes start at 1 and are consecutive within each group.
+  function codeRange(nodes, prefix) {
+    const count = nodes.filter(n => n.code?.startsWith(prefix)).length;
+    return count > 1 ? prefix + '1–' + prefix + count : count ? prefix + '1' : '';
+  }
 
   // Old group and retired question links open the current list, without
   // assigning a retired question to an unrelated result or reusing its U number.
@@ -241,7 +248,7 @@
     return node(view);
   }
 
-  const api = { canonical, searchId, searchLink, resolve, former, proofTargets };
+  const api = { canonical, searchId, searchLink, resultCode, codeRange, resolve, former, proofTargets };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MapIds = api;
 })(typeof window === 'undefined' ? globalThis : window);

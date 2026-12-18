@@ -58,7 +58,7 @@
     ];
     const root = K.el('div', { class: 'theorem-directory' });
     const search = K.el('input', { type: 'search', value: params.get('theorem') || '',
-      placeholder: 'Find a theorem or module', 'aria-label': 'Search theorems and modules', spellcheck: 'false' });
+      placeholder: 'Find a theorem, module, M or P code', 'aria-label': 'Search by theorem, module, M or P code', spellcheck: 'false' });
     const route = K.el('select', { 'aria-label': 'Physical inputs' });
     for (const [value, label, count] of filters) route.add(new Option(label + ' (' + fmt(count) + ')', value));
     const single = K.el('optgroup', { label: 'Physics axioms and constants' });
@@ -148,13 +148,18 @@
         ]));
       }
     }
-    function filter(start = 1) {
+    function filter(start = 1, followCode = false) {
       const term = search.value.toLowerCase().trim();
       const words = term.split(/\s+/);
+      const code = window.MapIds.resultCode(term);
+      if (followCode && code && (route.value === 'reviewed' || route.value === 'physics')) {
+        if (code[0] === 'M') route.value = 'reviewed';
+        if (code[0] === 'P') route.value = 'physics';
+      }
       const category = route.value;
       matches = rows.filter(r => {
         if (logic.value && String(r.mask) !== logic.value) return false;
-        if (!words.every(word => r.search.includes(word))) return false;
+        if (code ? r.node?.code !== code : !words.every(word => r.search.includes(word))) return false;
         if (category === 'reviewed') return !!r.node?.mathReview;
         if (category === 'physics') return r.node?.code.startsWith('P');
         if (category === 'math') return r.module.startsWith('math/');
@@ -171,14 +176,15 @@
       if (exact > 0) matches.unshift(...matches.splice(exact, 1));
       show(start);
     }
-    search.oninput = route.onchange = logic.onchange = () => filter();
+    search.oninput = () => filter(1, true);
+    route.onchange = logic.onchange = () => filter();
     reset.onclick = () => { search.value = logic.value = ''; route.value = 'reviewed'; filter(); search.focus(); };
     widen.onclick = () => { route.value = 'all'; logic.value = ''; filter(); search.focus(); };
     prev.onclick = () => show(page - 1);
     next.onclick = () => show(page + 1);
     pageNumber.onchange = () => show(pageNumber.valueAsNumber);
     download.onclick = () => exportRows(matches, names);
-    filter(+params.get('page'));
+    filter(+params.get('page'), !params.has('premise'));
     return root;
   }
 

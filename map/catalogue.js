@@ -106,7 +106,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       </nav>
       <div class="branches research-grid">${window.MAP_RESEARCH.map(g =>
         `<section class="branch"><h3>${esc(g.name)}</h3>${g.questions.map(q => tile(q.id)).join('')}</section>`).join('')}</div>
-      <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research. <a href="?color=tasks#map">Show proof task counts on the graph</a>.</p>
+      <p class="atlas-foot">Select a result to trace its dependencies. A red question mark opens related research.${proofs.length ? ' <a href="?color=tasks#map">Show proof task counts on the graph</a>.' : ''}</p>
     </div>`;
     const expansion = atlas.querySelector('.branch-results');
     const toggles = [...atlas.querySelectorAll('.branch button')];
@@ -133,7 +133,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       expand(button.getAttribute('aria-expanded') === 'true' ? -1 : i)));
   }
 
-  const github = 'https://github.com/Kuprel/physics-lean/blob/' + (window.MAP_LEAN?.snapshot || 'main') + '/';
+  const repo = 'https://github.com/Kuprel/physics-lean/blob/';
+  const github = repo + (window.MAP_LEAN?.snapshot || 'main') + '/';
+  // TODO and open targets can move independently of the checked proofs.
+  const todo = repo + 'main/todo.txt';
+  const targetURL = t => repo + 'main/' + t.targetFile + '#L' + t.targetLine;
   function proofText(t) {
     if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
@@ -143,9 +147,9 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       `<p>${esc(t.text)}</p>`;
   }
   function taskCard(t, focus) {
-    const target = t.target ? `<a class="lean-target" href="${github}${esc(t.targetFile)}#L${t.targetLine}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
+    const target = t.target ? `<a class="lean-target" href="${esc(targetURL(t))}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
     const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
-    const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${github}todo.txt#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
+    const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${todo}#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) {
       const goals = (t.goals || []).map(id =>
         `<a class="question-link" href="#research/${id}">→ ${esc(byId[id].t)}</a>`).join('');
@@ -174,6 +178,12 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const sectionName = part ? proofSections[part[1]] || proofSections.solved : '';
     if (prior === view + '/' + target && !single) return;
     prior = view + '/' + target;
+    if (isProof && !proofs.length) {
+      page.innerHTML = `<div class="directory">
+        <div class="directory-head"><h2>Tasks <span>0</span></h2></div>
+        <p class="explain">No proof tasks remain in TODO. <a href="#research">Browse the ${questions.length} unsolved problems</a>.</p></div>`;
+      return;
+    }
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
@@ -194,8 +204,9 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     let limit = 100;
     function draw() {
       const q = input.value.trim(), words = query(q);
-      const id = q.startsWith('@') ? window.MapIds.searchId(q.slice(1)).toLowerCase() : '';
-      const code = view === 'research' && /^@?U[1-9]\d*$/i.test(q) ? q.replace(/^@/, '').toUpperCase() : '';
+      const code = window.MapIds.resultCode(q);
+      const id = q.startsWith('@') ? (code ? window.MapIds.resolve(code, byId, {}) :
+        window.MapIds.searchId(q.slice(1))).toLowerCase() : '';
       // In an individual section show just the work that belongs there.
       const otherOnly = isProof && select.value === proofSections.solved;
       const rows = items.map(t => {
@@ -207,7 +218,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
           if (label !== select.value) return false;
         }
-        if (code) return byId[t.id].code === code;
+        if (code && !id) {
+          if (isIndex) return t[2] === 0 && t[3].some(key => byId[key].code === code);
+          return byId[t.parent].code === code;
+        }
         if (id) {
           if (topic && id === target) return topic.includes(t.id);
           const near = isIndex ? t[3] : t.id ? [t.id, ...byId[t.id].related] : [t.parent, t.proofId || '', ...(t.goals || [])];
@@ -275,5 +289,5 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     page.scrollTop = 0;
     draw();
   }
-  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, related, questions, proofs };
+  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, targetURL, related, questions, proofs };
 };

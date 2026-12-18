@@ -25,6 +25,7 @@ const headingAliases = new Map([
   ['OTHER SOLVED', 'SOLVED']
 ]);
 const headingKey = line => headingAliases.get(line) ?? line;
+const numberedQuestion = /^(U[1-9]\d*): ([a-z][a-z0-9-]*)$/;
 
 function proofText(body) {
   const task = {};
@@ -66,8 +67,8 @@ function readTasks(text, nodes) {
   // Earlier versions had one section for each kind of task.
   const keys = lines.map(headingKey);
   const present = sections.filter(s => !s.endsWith(' Pure') || keys.includes(s.toUpperCase()));
-  // The live queue groups the two solved sections. Older snapshots
-  // group math and physics separately. Keep strict ordering within each.
+  // Older snapshots grouped math and physics separately or put both
+  // solved sections first. Keep strict ordering within each format.
   const mathOpen = keys.indexOf('UNSOLVED PURE'), physicsSolved = keys.indexOf('SOLVED');
   if (physicsSolved >= 0 && physicsSolved < mathOpen) {
     present.splice(present.indexOf('Solved'), 1);
@@ -75,9 +76,11 @@ function readTasks(text, nodes) {
   }
   const headings = present.map(s => s.toUpperCase());
   const first = keys.find(Boolean);
-  let section, next = first === 'SOLVED' || first === 'SOLVED PURE' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
+  // Once the proof queue is empty the file starts at the unsolved questions.
+  let section, next = first === 'UNSOLVED' ? headings.indexOf(first) :
+    first === 'SOLVED' || first === 'SOLVED PURE' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
+    let line = lines[i];
     if (!line) continue;
     const heading = keys[i];
     if (headings.includes(heading)) {
@@ -87,6 +90,13 @@ function readTasks(text, nodes) {
       continue;
     }
     if (!section) throw Error('TODO must start with ' + headings[0]);
+    const numbered = numberedQuestion.exec(line);
+    if (numbered) {
+      const [, code, id] = numbered;
+      if (known.get(id)?.code !== code || code !== 'U' + (ids.size + 1))
+        throw Error('Incorrect unsolved code at TODO line ' + (i + 1) + ': ' + line);
+      line = id;
+    }
     const proof = Object.hasOwn(proofTargets, line) ? proofTargets[line] : null;
     const parent = proof?.parent || line;
     if (!known.has(parent)) throw Error('TODO line ' + (i + 1) + ' needs a known MapID');
@@ -182,7 +192,7 @@ function checkBranches(branches, nodes) {
 
 function todoCounts(text, nodes) {
   if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
-  const lines = text.split(/\r?\n/).map(headingKey);
+  const lines = text.split(/\r?\n/).map(line => headingKey(line).replace(numberedQuestion, '$2'));
   // Each task starts with a map ID on its own line. Older revisions used
   // inline IDs, plain-text labels or Markdown checkboxes.
   const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
@@ -190,8 +200,11 @@ function todoCounts(text, nodes) {
   // A TODO revision can introduce IDs before the corresponding map commit.
   // Count its indented entries independently. readTasks checks all live IDs.
   const solved = lines.findIndex(l => l === 'SOLVED' || l === 'SOLVED PURE');
-  const startsSolved = ['SOLVED', 'SOLVED PURE'].includes(lines.find(Boolean));
-  const structured = startsSolved || (solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH')));
+  const first = lines.find(Boolean);
+  const startsSolved = ['SOLVED', 'SOLVED PURE'].includes(first);
+  const onlyQuestions = first === 'UNSOLVED' && !labels && solved < 0;
+  const structured = onlyQuestions || startsSolved ||
+    (solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH')));
   const isTask = (line, i) => structured
     ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(line) && /^  \S/.test(lines[i + 1])
     : labels
@@ -223,10 +236,10 @@ function todoCounts(text, nodes) {
   // Older versions combined assumptions and proof tasks in Critical Path.
   const split = structured ? lines.indexOf('ASSUMPTIONS') : -1;
   const separate = split >= 0 && split < solved;
-  const critical = solved < 0 ? null : lines.slice(0, separate ? split : solved).filter(isTask).length;
+  const critical = onlyQuestions ? 0 : solved < 0 ? null : lines.slice(0, separate ? split : solved).filter(isTask).length;
   const counts = { open, done, proofs, unsolved, critical };
   if (separate) counts.assumptions = lines.filter((line, i) => i > split && i < solved && isTask(line, i)).length;
-  if (startsSolved) counts.assumptions = 0;
+  if (startsSolved || onlyQuestions) counts.assumptions = 0;
   if ('SOLVED PURE' in splitCounts) counts.solvedPure = splitCounts['SOLVED PURE'];
   if ('UNSOLVED PURE' in splitCounts) counts.unsolvedPure = splitCounts['UNSOLVED PURE'];
   return counts;

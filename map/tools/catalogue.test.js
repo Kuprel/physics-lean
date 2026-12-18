@@ -56,6 +56,26 @@ test('a completed critical path can omit both empty opening sections', () => {
     { open: 2, done: 0, proofs: 1, unsolved: 1, critical: 0, assumptions: 0 });
 });
 
+test('an unsolved-only TODO keeps exact question positions and has no proof backlog', () => {
+  const nodes = [
+    { id: 'multiple', code: 'U2', k: 'op', t: 'U2 · Multiple copies', target: 'manyCopyNonlocality' },
+    { id: 'visibility', code: 'U1', k: 'op', t: 'U1 · Visibility', target: 'visibility' }
+  ];
+  const text = ['UNSOLVED', '========', '', 'visibility', '  A question.', '',
+    'multiple', '  Another question.'].join('\n');
+  assert.deepEqual(readTasks(text, nodes).map(t => [t.id, t.target, t.line]),
+    [['visibility', 'visibility', 4], ['multiple', 'manyCopyNonlocality', 7]]);
+  assert.deepEqual(todoCounts(text, []),
+    { open: 2, done: 0, proofs: 0, unsolved: 2, critical: 0, assumptions: 0 });
+  const numbered = text.replace('visibility', 'U1: visibility').replace('multiple', 'U2: multiple');
+  assert.deepEqual(readTasks(numbered, nodes), readTasks(text, nodes));
+  assert.deepEqual(todoCounts(numbered, []), todoCounts(text, []));
+  assert.throws(() => readTasks(numbered.replace('U2:', 'U1:'), nodes), /Incorrect unsolved code/);
+  assert.throws(() => readTasks(numbered.replace('U1: visibility', 'U2: multiple'), nodes), /Incorrect unsolved code/);
+  assert.throws(() => readTasks(text.split('multiple')[0], nodes), /missing from TODO/);
+  assert.throws(() => readTasks(text + '\nSOLVED', nodes), /Unexpected TODO section/);
+});
+
 test('history counts each TODO task even when its ID lands before its map node', () => {
   const todo = [
     'CRITICAL PATH', 'SHARED INPUTS', 'new-input', '  First task.', '  Its continuation.',
@@ -156,6 +176,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.equal(open.length, research.length);
   for (const [i, task] of research.entries()) {
     const code = 'U' + (i + 1);
+    assert.equal(read('../todo.txt').split(/\r?\n/)[task.line - 1], code + ': ' + task.id);
     assert.equal(ctx.window.MAP_REGISTRY[task.id], code, task.id);
     assert.deepEqual(open[i], [code, 'UnsolvedTargets.' + task.target,
       task.targetFile.slice('lean/'.length), task.id]);

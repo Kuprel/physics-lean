@@ -234,9 +234,9 @@ main{flex:1 1 auto;min-height:0;display:flex}
 /* At overview scale the numbered inputs cross many rows. Dim their
    shared routes until a selection or hover isolates a particular link. */
 #world[data-lod="0"]:not(.dim) .edge.from-axiom:not(.gap){opacity:.21;stroke-width:calc(1px * var(--z))}
-#world[data-lod="0"]:not(.dim) .edge.standard:not(.shortcut){opacity:.8;stroke-width:calc(1.9px * var(--z))}
-#world[data-lod="0"]:not(.dim) .edge.standard.long:not(.shortcut){opacity:.57}
-#world[data-lod="0"]:not(.dim) .edge.logical.long:not(.gap){opacity:.39;stroke-width:calc(1.2px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge.standard:not(.shortcut){opacity:.68;stroke-width:calc(1.45px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge.standard.long:not(.shortcut){opacity:.29;stroke-width:calc(1.15px * var(--z))}
+#world[data-lod="0"]:not(.dim) .edge.logical.long:not(.gap){opacity:.12;stroke-width:calc(.87px * var(--z))}
 #world:not(.dim) .head.shortcut:not(.gap){opacity:.50}
 .head.gap{fill:var(--gap);opacity:.85}
 .node{cursor:pointer;outline:none}
@@ -263,7 +263,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node.op .shape{fill:var(--open-fill);stroke:var(--open-fill)}
 .node.op.sel .shape{stroke:var(--ink)}
 #world .node.op .copy text{fill:#fff}
-#world[data-lod="0"] .node.op .badge{display:none}
+#world[data-lod="0"] .node:is(.op,.pr) .badge{display:none}
 /* At full-map scale color carries the information that no longer fits
    inside the boxes. Retain distinct outlines and a light label background
    as the short names come into view. */

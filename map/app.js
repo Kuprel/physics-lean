@@ -483,7 +483,7 @@
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
-    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${SOURCE}${esc(n.question.targetFile)}#L${n.question.targetLine}" target="_blank" rel="noopener noreferrer"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
+    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${esc(catalogue.targetURL(n.question))}" target="_blank" rel="noopener noreferrer"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
       return d ? `<a href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;
@@ -587,6 +587,7 @@
     h += colorLine(n);
     const formula = n.math || n.eq || '';
     if (n.k === 'logic') h += '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';
+    else if (n.k === 'ax') h += `<p><a href="info/#${n.id}">Read ${n.code} and its example in the essay</a></p>`;
     else if (n.k !== 'op' && (formula || !n.declaration)) h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
@@ -636,6 +637,7 @@
   const proofCount = L.edges.filter(e => e.style === 'proof').length;
   const premiseCount = L.edges.filter(e => e.style === 'checked-input').length;
   const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
+  const codeRange = prefix => window.MapIds.codeRange(NODES, prefix);
   function intro() {
     const touch = coarse.matches;
     const use = touch
@@ -643,19 +645,19 @@
       : '<p>Hover over an arrow to follow it, or over a box to read it. Click a box to keep it open and press <kbd>Esc</kbd> to release it.</p>';
     const zoom = '<p>Choose <b>Jump to…</b> to explore a section and <b>Fit</b> to see the whole map. Drag to move. Zoom in to read the statement, formula and Lean theorems.</p>';
     const find = (touch ? '<p>To find a box, use the search at the top. ' : '<p>To find a box, type in the search field, or press <kbd>/</kbd> first. ') +
-      'Search covers the names, explanations, Lean theorems, TODO entries and cited authors. Open a Lean name to see its statement and source on GitHub.</p>';
+      'Enter an M, P or U code to find one box. You can also search by name, explanation, Lean theorem, TODO text or cited author.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
 <p>The <a href="status/#theorems">theorem audit</a> lists the exact logical axioms and physical inputs of each named proof. Results that depend on experimental conditions stay off the graph.</p>
 <p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. Constants are on the left and physics axioms on the right. Select a result to trace its inputs and consequences.</p>
-<p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="#research">${catalogue.questions.length} research questions</a><br>
-<a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
+<p class="work-guide"><a href="status/?results=standard#axioms">Math ${codeRange('M')}</a> · <a href="status/?results=strict#axioms">Physics ${codeRange('P')}</a> · <a href="#research">Unsolved ${codeRange('U')}</a></p>
+${catalogue.proofs.length ? `<p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>` : ''}
 ${use}
 ${zoom}
 <p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and constants stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
-<li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the three Lean axioms L1–L3, the physics axioms and numerical inputs C1–C9.</span></li>
+<li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the Lean axioms ${codeRange('L')}, physics axioms ${codeRange('A')} and numerical inputs ${codeRange('C')}.</span></li>
 <li><span class="sw standard"></span><span><b>Math (M).</b> Each proof uses a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The statement and proof are independent of the physics library.</span></li>
 <li><span class="sw strict"></span><span><b>Physics (P).</b> The statement takes a physics axiom as a premise or the result depends on a physical constant. All displayed dependencies are checked.</span></li>
 ${count.pr ? '<li><span class="sw pr"></span><span><b>Incomplete audit.</b> A result or one of its dependencies is missing checked evidence.</span></li>' : ''}
@@ -847,7 +849,9 @@ ${find}
         if (fsTitle * k >= 8) {
           return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
         }
-        const fs = Math.min(TAG / k, b.h * 0.68, (b.w - 10) * 100 / widthOf(claim[0], 'tag', 100));
+        // The shorter proof boxes need room for up to four characters at Fit.
+        const fs = Math.min(TAG / k, b.h * (n.k === 'pr' ? 0.8 : 0.68),
+          (b.w - 10) * 100 / widthOf(claim[0], 'tag', 100));
         return [{ t: claim[0], k: 'tag', fs }];
       }
       const fs = Math.min(nameSize(), NAME_MAX / k);
@@ -1315,10 +1319,12 @@ ${find}
   let hits = [], terms = [], searchSet = null, active = -1, blurTimer = 0;
   /* Every word of the query must occur somewhere in a box. A match in the name counts most. */
   function find(q) {
-    const ts = fold(q).split(/\s+/).filter(Boolean).slice(0, 8);
+    const code = window.MapIds.resultCode(q.trim());
+    const ts = fold(code || q).split(/\s+/).filter(Boolean).slice(0, 8);
     if (!ts.length) return null;
     const out = [];
     index.forEach(e => {
+      if (code && e.n.code !== code) return;
       let score = 0, loose = null;
       for (const t of ts) {
         let v, w;

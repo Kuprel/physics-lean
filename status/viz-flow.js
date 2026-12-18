@@ -8,7 +8,7 @@
 
   /* Left column: the kind of box an arrow leaves. */
   const FROM = [
-    { key: 'ax', label: 'Axiom', kinds: ['ax'], tip: 'one of the 26 axioms' },
+    { key: 'ax', label: 'Axiom', kinds: ['ax'], tip: 'a numbered physics axiom' },
     { key: 'pr', label: 'Checked result', kinds: ['pr'], tip: 'a result checked by machine' },
     { key: 'as', label: 'Assumed box', kinds: ['as'], tip: 'a box taken as given' },
     { key: 'ci', label: 'Cited box', kinds: ['ci'], tip: 'a result taken from the literature' },

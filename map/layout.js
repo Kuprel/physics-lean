@@ -74,7 +74,7 @@
       });
     }
     Object.keys(rows).forEach(r => rows[r].sort((a, b) => a.x - b.x));
-    return { byId, rows, W, H, inset, sides };
+    return { byId, rows, W, H, inset, sides, maxR };
   }
 
   function parseEdges(nodes) {
@@ -180,7 +180,11 @@
     if (!core.length) return;
     const rest = boxes.filter(b => !b.math);
     const gap = 58, margin = G.SIDE + 48, middle = P.W / 2;
-    const r = core[0].r, pitch = G.COLW + 31 * Math.sin(r * 1.7);
+    // Draw the first rows in toward L1–L3 and taper the last few rows
+    // above the questions. Keep the middle open for the subject headings.
+    const r = core[0].r;
+    const taper = Math.max(0, (5 - r) / 4, (6 - (P.maxR - r)) / 10);
+    const pitch = Math.max(G.NODEW + gap, G.COLW + 31 * Math.sin(r * 1.7) - 104 * taper);
     const half = ((core.length - 1) * pitch + G.NODEW) / 2;
     const desired = middle + 146 * Math.sin(r * 1.16);
     const width = list => list.reduce((s, b) => s + b.w + gap, 0);
@@ -202,7 +206,8 @@
       let x = start;
       list.forEach((b, i) => {
         const position = Math.max(0, Math.min(1, (b.cx - home) / (middle - margin)));
-        const weight = 0.6 * position + 0.4 * (i + 0.5) / list.length;
+        const base = 0.6 * position + 0.4 * (i + 0.5) / list.length;
+        const weight = base + 0.88 * taper * ((home === margin ? 1 : 0) - base);
         put(b, x + spare * weight);
         x += b.w + gap;
       });
@@ -293,7 +298,9 @@
     }
     const room = gaps.reduce((sum, [a, b]) => sum + b - a, 0);
     if (!room) throw new Error('No room for links through this row');
-    const step = Math.min(12, room / count);
+    // Give the matcher several choices per link. Filling every slot sent
+    // the dense fan from L1–L3 out to both margins on its way down.
+    const step = Math.min(12, room / (3 * count));
     const slots = [];
     for (const [a, b] of gaps) {
       const n = Math.floor((b - a) / step);

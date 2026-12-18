@@ -100,7 +100,7 @@ function initDim() {
       msg = `A three-level system would need ${Math.pow(3, r).toFixed(2)} numbers, and a count cannot be a fraction.`;
       if (d === 2) msg += ' This disk is the bit of quantum theory written with real numbers only.';
       if (d === 5) msg += ' This is the bit of quantum theory written with quaternions.';
-    } else if (d === 1) msg = 'K = N. The classical segment fails A11 if both ends belong to the same sector.';
+    } else if (d === 1) msg = 'K = N. The classical segment fails A13 if both ends belong to the same sector.';
     else if (d === 3) msg = 'K = N². The qubit fits both the count and the pair model below.';
     else msg = `K = N${SUP[ri] || '^' + ri}. The count allows it. The pair model below rules it out.`;
     const v = $('dim-verdict');

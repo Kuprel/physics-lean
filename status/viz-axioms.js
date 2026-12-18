@@ -6,7 +6,7 @@
   const step = n => +(n.s?.match(/\d+/)?.[0] || 99);
   const list = labels => labels.join(', ') || 'None';
   const charts = new WeakMap();
-  const kinds = { '': 'All results', standard: 'Lean only', strict: 'Physics', pr: 'Other proofs' };
+  const kinds = { '': 'All results', standard: 'Math', strict: 'Physics', pr: 'Other proofs' };
 
   function matrix(el, { model: m, redraw }) {
     const columns = [...m.axioms, ...m.constants].map(n => ({ id: n.id, title: n.t, label: n.code }));
@@ -32,11 +32,12 @@
       const group = { body, members: [] };
       for (const n of members) {
         const info = m.info[n.id], lean = [], map = [];
+        const inputs = new Set([...info.leanAxioms, ...info.constants]);
         const kind = info.proofStatus;
         const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
         const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
         for (const col of columns) {
-          const inProof = info.leanAxioms.includes(col.id) || info.constants.includes(col.id);
+          const inProof = inputs.has(col.id);
           const td = K.el('td');
           if (inProof || info.ancestors.has(col.id)) {
             (inProof ? lean : map).push(col.label);
@@ -51,7 +52,7 @@
           }
           tr.append(td);
         }
-        const row = { id: n.id, title: n.t, part: part.label, kind, status: kinds[kind],
+        const row = { id: n.id, code: n.code, inputs, title: n.t, part: part.label, kind, status: kinds[kind],
           lean: list(lean), map: list(map), search: (n.t + ' ' + n.id).toLowerCase(), tr };
         rows.push(row);
         group.members.push(row);
@@ -66,8 +67,8 @@
     grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
     const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of physical inputs' })]);
     key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));
-    const input = K.el('input', { type: 'search', placeholder: 'Find a result or MapID',
-      'aria-label': 'Filter results by title or MapID' });
+    const input = K.el('input', { type: 'search', placeholder: 'Find a result, M or P code',
+      'aria-label': 'Filter results by title, M or P code, or MapID' });
     const tabs = K.el('div', { class: 'proof-filters', role: 'group', 'aria-label': 'Proof status' });
     const count = K.el('span', { class: 'proof-count', role: 'status' });
     const empty = K.el('p', { class: 'empty', text: 'No matching results. Clear the search or select All results.' });
@@ -96,13 +97,14 @@
       K.tip.hide();
       for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.proof === selected));
       const q = input.value.trim().toLowerCase();
+      const code = window.MapIds.resultCode(q);
       const visible = rows.filter(r => {
-        r.tr.hidden = (!!selected && selected !== r.kind) || !r.search.includes(q);
+        r.tr.hidden = (!!selected && selected !== r.kind) || (code ? r.code !== code : !r.search.includes(q));
         return !r.tr.hidden;
       });
       for (const g of groups) g.body.hidden = !g.members.some(r => !r.tr.hidden);
       for (const col of columns) {
-        const n = visible.filter(r => m.info[r.id].leanAxioms.includes(col.id)).length;
+        const n = visible.filter(r => r.inputs.has(col.id)).length;
         col.count.textContent = n;
         col.link.setAttribute('aria-label', col.title + ', ' + K.plural(n, 'result', 'results'));
       }
@@ -124,8 +126,13 @@
   StatusPage.add({
     id: 'axioms', order: 5, short: 'Physical inputs by result', tableLabel: 'Compact list',
     title: 'Which physical inputs does each proof use?',
-    lede: 'A filled dot marks a premise reached in the Lean proof. A ring marks a connection found only on the map. ' +
-      'Select a result or a column heading to open it on the map.',
+    lede({ model }) {
+      const range = prefix => window.MapIds.codeRange(model.nodes, prefix);
+      return 'The columns show the <a href="../info/#axioms">' + model.axioms.length +
+        ' physics axioms (' + range('A') + ')</a> and ' + model.constants.length + ' constants (' + range('C') + '). ' +
+        'A filled dot marks a physical input used by the Lean proof. A ring marks a connection found only on the map. ' +
+        'Select a result or column heading to open it on the map.';
+    },
     how: 'The index follows each result’s theorem through arguments, definitions and earlier proofs. ' +
       'A marks a physics axiom and C marks a constant. The map excludes proofs that refer to experimental conditions.',
     render(el, ctx) {

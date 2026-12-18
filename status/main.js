@@ -9,22 +9,31 @@
   function boot() {
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
     const latest = status.history?.at(-1);
-    if (latest?.todoCritical != null) {
+    const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
+      layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });
+    const deck = document.querySelector('.top .deck');
+    const groups = [
+      ['M', 'Math', '?results=standard#axioms'],
+      ['P', 'Physics', '?results=strict#axioms'],
+      ['U', 'Unsolved', '../#research/unsolved']
+    ];
+    const codes = groups.flatMap(([prefix, title, href]) => {
+      const range = window.MapIds.codeRange(model.nodes, prefix);
+      if (!range) return [];
+      return [K.el('a', { href, text: title + ' ' + range }), ' · '];
+    });
+    deck.append(K.el('br'), ...codes, K.el('a', { href: '../#theorems', text: 'Lean theorem index' }));
+    if (latest?.todoProofs && latest.todoCritical != null) {
       const pure = latest.todoSolvedPure || 0;
       const sections = [
         ['proofs/critical', 'Critical Path', latest.todoCritical],
         ['proofs/assumptions', 'Assumptions', latest.todoAssumptions],
         ['proofs/solved-pure', 'Math Solved', pure],
-        ['proofs/solved', 'Physics Solved', latest.todoOtherSolved - pure],
-        ['research/unsolved', 'Unsolved', latest.todoUnsolved]
+        ['proofs/solved', 'Physics Solved', latest.todoOtherSolved - pure]
       ];
-      document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
-        ...sections.flatMap(([path, title, count]) => count
-          ? [K.el('a', { href: '../#' + path, text: title + ' (' + count + ')' }), ' · '] : []),
-        K.el('a', { href: '../#theorems', text: 'Lean theorem index' }));
+      for (const [path, title, count] of sections) if (count)
+        deck.append(' · ', K.el('a', { href: '../#' + path, text: title + ' (' + count + ')' }));
     }
-    const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
-      layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });
     const ctx = { model, status, sources: window.MAP_SOURCES || {}, kit: K };
     window.STATUS_CTX = ctx;
 

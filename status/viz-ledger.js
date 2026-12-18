@@ -51,7 +51,7 @@
   }
 
   function proofLabel(n, info) {
-    if (info.proofStatus === 'standard') return 'Standard Lean only';
+    if (info.proofStatus === 'standard') return 'Math';
     if (info.proofStatus === 'strict') return 'Physics';
     if (info.grayInputs?.length) return 'Gray result upstream';
     if (!info.hasFoundation && n.k === 'pr') return 'No indexed axiom path';
@@ -66,14 +66,14 @@
       const members = entries.filter(r => m.info[r.n.id].part === part.key);
       if (!members.length) continue;
       const count = kind => members.filter(r => m.info[r.n.id].proofStatus === kind).length;
-      const breakdown = [ ['standard', 'Lean only'], ['strict', 'physics'], ['pr', 'gray'] ]
+      const breakdown = [ ['standard', 'math'], ['strict', 'physics'], ['pr', 'gray'] ]
         .filter(([kind]) => count(kind)).map(([kind, label]) => count(kind) + ' ' + label).join(' · ');
       const section = K.el('details', { class: 'proof-group', open: rows.length ? null : '' }, [
         K.el('summary', {}, [part.label, K.el('span', { text: breakdown })])
       ]);
       for (const { n } of members) {
         const info = m.info[n.id];
-        const inputs = [...info.leanAxioms, ...info.constants].map(id => ({ href: K.mapLink(id), text: id.split('-')[0].toUpperCase() }));
+        const inputs = [...info.leanAxioms, ...info.constants].map(id => ({ href: K.mapLink(id), text: m.byId[id].code }));
         const proof = proofLabel(n, info);
         const label = inputs.map(a => a.text).join(', ');
         section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proof': info.proofStatus }, [

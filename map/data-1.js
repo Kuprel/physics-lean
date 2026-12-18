@@ -85,7 +85,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       x: "The spectrum of each time-translation generator is bounded below. Different generators may have different lower bounds.",
       lean: ["physics/Axioms:Theory.Axioms.A26"] },
     { id: "a27", k: "ax", r: 0, c: 0, l: "A27|Repeatable|preparations", t: "A27 · Repeatable preparations", s: "Physics axioms", declaration: "Theory.Axioms.A27",
-      x: "For each measured sample one fixed generator allows arbitrarily many copies with arbitrarily small excess energy per copy above the vacuum baseline.",
+      x: "For each measured energy x, one fixed generator allows preparations of arbitrarily many copies. Given any ε > 0 and minimum count N, we can prepare n ≥ N copies with total energy in its spectrum no greater than the vacuum energy plus n(x + ε).",
       lean: ["physics/Axioms:Theory.Axioms.A27"] },
     { id: "c1", k: "constant", r: 0, c: 0, l: "C1|Speed of light|in vacuum", t: "C1 · Speed of light in vacuum", s: "Constants", declaration: "Theory.Scales.c_SI",
       x: "The SI fixes the speed of light in vacuum exactly.",
