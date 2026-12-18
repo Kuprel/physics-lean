@@ -4,7 +4,7 @@
   // Leave room for the upright Constants and Physics Axioms headings.
   const labelSpace = 480;
   const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
-    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 22 + labelSpace };
+    SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 138 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
   // The open problems have no incoming arrows and can sit closer together.
@@ -117,8 +117,9 @@
     }
     const heading = (name, ids, r, cx, w) =>
       ({ id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH });
+    // Reserve enough space for readable subject headings at overview scale.
     const subjects = sections.map(([name, col, r, room, ids]) =>
-      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, room * 212));
+      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, Math.max(680, room * 212)));
     for (const [name, ids] of groups) {
       const xs = ids.map(id => P.byId[id].cx);
       const left = Math.min(...xs), right = Math.max(...xs);

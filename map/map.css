@@ -4,7 +4,7 @@
      Unsolved questions are red. Other nodes are gray. */
   color-scheme:light;
   --bg:#f1f3f6; --surface:#ffffff; --ink:#141b27; --muted:#586273; --rule:#d6dbe3;
-  --ok:#1f6fd0; --ok-wash:#e3eefb;
+  --ok:#1f6fd0; --ok-wash:#e3eefb; --ok-fill:var(--ok);
   --proved:#087843; --proved-wash:#c9f3d9; --proved-fill:var(--proved);
   --other:#636b76; --other-wash:#eceef1;
   --given:#a86400; --given-wash:#fdf0cf;
@@ -21,13 +21,13 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
-    --ok:#5aa5f5; --ok-wash:#152a47;
+    --ok:#5aa5f5; --ok-wash:#152a47; --ok-fill:#14579f;
     --proved:#55d990; --proved-wash:#103627; --proved-fill:#06653b;
     --other:#aeb6c1; --other-wash:#292f38;
     --given:#e0a030; --given-wash:#3a2c10;
     --cited:#9aa6bb; --cited-wash:#232a37;
     --open:#ff5a5a; --open-wash:#3a1414;
-    --open-ink:#fff;
+    --open-fill:#aa1720; --open-ink:#fff;
     --axiom-line:#bbc7d5;
     --gap:#9887ef;
   }
@@ -36,13 +36,13 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0f131b; --surface:#171c26; --ink:#e9edf3; --muted:#9aa4b3; --rule:#2b3342;
-  --ok:#5aa5f5; --ok-wash:#152a47;
+  --ok:#5aa5f5; --ok-wash:#152a47; --ok-fill:#14579f;
   --proved:#55d990; --proved-wash:#103627; --proved-fill:#06653b;
   --other:#aeb6c1; --other-wash:#292f38;
   --given:#e0a030; --given-wash:#3a2c10;
   --cited:#9aa6bb; --cited-wash:#232a37;
   --open:#ff5a5a; --open-wash:#3a1414;
-  --open-ink:#fff;
+  --open-fill:#aa1720; --open-ink:#fff;
   --axiom-line:#bbc7d5;
   --gap:#9887ef;
 }
@@ -271,7 +271,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 #world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:color-mix(in srgb,var(--ok) 21%,var(--ok-wash))}
 #world.overview:not([data-color]) .node.pr .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
 #world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--proved-fill)}
-#world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok)}
+#world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok-fill)}
 #world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}
 .badge circle{fill:var(--other);stroke:var(--surface);stroke-width:1.5}
 .badge path{fill:none;stroke:var(--surface);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

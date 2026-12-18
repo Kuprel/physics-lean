@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const K = window.StatusKit;
-  const step = n => +(n.s?.match(/\d+/)?.[0] || 99);
+  const number = n => Number(n.code.slice(1));
   const list = labels => labels.join(', ') || 'None';
   const charts = new WeakMap();
   const kinds = { '': 'All results', standard: 'Math', strict: 'Physics', pr: 'Other proofs' };
@@ -23,11 +23,12 @@
       head.append(col.th);
     }
     table.append(K.el('thead', {}, [head]));
-    for (const part of m.PARTS) {
-      const members = m.results.filter(n => m.info[n.id].part === part.key).sort((a, b) => step(a) - step(b));
+    const parts = new Map(m.PARTS.map(p => [p.key, p.label]));
+    for (const [prefix, name] of [['M', 'Math'], ['P', 'Physics']]) {
+      const members = m.results.filter(n => n.code.startsWith(prefix)).sort((a, b) => number(a) - number(b));
       if (!members.length) continue;
       const body = K.el('tbody', {}, [K.el('tr', { class: 'matrix-group' }, [
-        K.el('th', { scope: 'rowgroup', colspan: columns.length + 1 }, [K.el('span', { text: part.label })])
+        K.el('th', { scope: 'rowgroup', colspan: columns.length + 1 }, [K.el('span', { text: name })])
       ])]);
       const group = { body, members: [] };
       for (const n of members) {
@@ -52,7 +53,7 @@
           }
           tr.append(td);
         }
-        const row = { id: n.id, code: n.code, inputs, title: n.t, part: part.label, kind, status: kinds[kind],
+        const row = { id: n.id, code: n.code, inputs, title: n.t, part: parts.get(info.part), kind, status: kinds[kind],
           lean: list(lean), map: list(map), search: (n.t + ' ' + n.id).toLowerCase(), tr };
         rows.push(row);
         group.members.push(row);
@@ -62,8 +63,8 @@
       table.append(body);
     }
 
-    const grid = K.el('div', { class: 'matrix-scroll', role: 'region', tabindex: 0,
-      'aria-label': 'Scroll through results and physical inputs' }, [table]);
+    const grid = K.el('div', { class: 'matrix-scroll', role: 'region',
+      'aria-label': 'Results by physical input' }, [table]);
     grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
     const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of physical inputs' })]);
     key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));

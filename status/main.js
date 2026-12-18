@@ -80,6 +80,11 @@
       const v = views.find(v => v.s.id === jump.value);
       if (v) { v.link.click(); v.sec.scrollIntoView(); }
     });
+    function sizeNavigation() {
+      main.style.setProperty('--toc-height', toc.offsetHeight + 'px');
+    }
+    sizeNavigation();
+    if ('ResizeObserver' in window) new ResizeObserver(sizeNavigation).observe(toc);
     function current() {
       const index = views.reduce((i, v) => v.sec.getBoundingClientRect().top <= toc.offsetHeight + 24 ? v.k : i, -1);
       views.forEach(v => {
@@ -91,6 +96,7 @@
     function checkWidth(v) {
       const grid = v.chart.querySelector('.matrix-scroll');
       const wide = grid && !v.chart.hidden && grid.scrollWidth > grid.clientWidth + 1;
+      if (grid) grid.tabIndex = wide ? 0 : -1;
       v.sec.querySelector('.scroll-note').hidden = !wide;
     }
     /* The table view is built when it is first shown, and again after the chart is redrawn. */
@@ -157,7 +163,7 @@
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
     new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
-    addEventListener('scroll', current, { passive: true });
+    addEventListener('scroll', () => { K.tip.hide(); current(); }, { passive: true });
     current();
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }

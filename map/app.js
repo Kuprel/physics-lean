@@ -164,17 +164,29 @@
     ...L.sides.map((boxes, i) => ({ name: sideLabels[i], boxes }))
   ].filter(r => r.boxes.length);
   sources.forEach(s => topic.add(new Option(s.name, s.name)));
+  // Balance longer subject titles across two lines inside their reserved space.
+  const headingWidth = s => measure(s, '700 100px ' + DISPLAY);
   const regions = L.headings.map(heading => {
     const { name, cx: x, y: top, w, ids } = heading;
     const y = top + G.NODEH / 2;
-    const title = name;
-    const text = el('text', { class: heading.openKind ? 'region research ' + heading.openKind : 'region', x, y, dy: '0.35em' }, title);
+    const text = el('text', { class: heading.openKind ? 'region research ' + heading.openKind : 'region',
+      transform: `translate(${x} ${y})`, 'aria-label': name });
+    let lines = [name], width = headingWidth(name);
+    if (width > w - 20) {
+      for (const match of name.matchAll(/ /g)) {
+        const parts = [name.slice(0, match.index), name.slice(match.index + 1)];
+        const widest = Math.max(...parts.map(headingWidth));
+        if (widest < width) { lines = parts; width = widest; }
+      }
+    }
+    lines.forEach((line, i) => text.append(el('tspan', { x: 0,
+      y: (0.35 + (i - (lines.length - 1) / 2) * 1.04) + 'em' }, line)));
     gReg.appendChild(text);
     topic.add(new Option(name, name));
-    const maxSize = (w - 20) * 100 / measure(title, '700 100px ' + DISPLAY);
+    const maxSize = Math.min((w - 20) * 100 / width, lines.length > 1 ? 100 : 132);
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
-  const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 100 }];
+  const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 132 }];
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
      of the surface color, so the status outline keeps its contrast against any step of the ramp. */
@@ -904,9 +916,9 @@ ${find}
     const k = view.k;
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
     world.style.setProperty('--k', k.toFixed(3));
-    /* titles keep a readable size far away and do not grow past about 19px on screen */
+    /* Size the section titles independently of the codes inside the nodes. */
     headings.forEach(r => {
-      const fs = Math.min(r.maxSize, clamp(48 * k, 8, 19) / k);
+      const fs = Math.min(r.maxSize, clamp(64 * k, 13, 23) / k);
       r.text.style.fontSize = fs.toFixed(1) + 'px';
       r.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
     });

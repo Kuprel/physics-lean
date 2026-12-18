@@ -84,11 +84,11 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .btn:focus-visible,.toc a:focus-visible{outline:2px solid var(--c-checked);outline-offset:2px}
 .viz .scroll-note{font:500 .8rem/1.4 var(--font-display);color:var(--muted);margin:0 0 .6rem}
 .viz .chart{position:relative;width:100%}
-.viz:not(#ledger) .chart{overflow-x:auto}
+.viz:not(#ledger,#axioms) .chart{overflow-x:auto}
 .viz .controls:has(>button:only-child[hidden]){display:none}
 .viz .chart svg{display:block;font-family:var(--font-display)}
 .viz .tablewrap{border:1px solid var(--rule);border-radius:8px}
-.viz:not(#ledger) .tablewrap{max-height:34rem;overflow:auto}
+.viz:not(#ledger,#axioms) .tablewrap{max-height:34rem;overflow:auto}
 .viz .tablewrap:empty{display:none}
 .viz .how{font:400 .86rem/1.5 var(--font-display);color:var(--muted);margin:.8rem 0 0;max-width:60rem}
 .viz .empty{font:500 .95rem/1.5 var(--font-display);color:var(--muted);padding:2rem 0}
@@ -108,14 +108,18 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .proof-filters [data-proof]:not([data-proof=""])::before{content:"";width:.72rem;height:.72rem;
   background:var(--wash);border:1.5px solid var(--proof);border-radius:3px}
 .proof-count{display:block;margin:.55rem 0;color:var(--muted);font:500 .82rem/1.4 var(--font-display);font-variant-numeric:tabular-nums}
-.matrix-scroll{max-height:clamp(19rem,62vh,47rem);overflow:auto;border:1px solid var(--rule);border-radius:8px;
-  --label:clamp(9.25rem,27vw,25rem);scroll-padding:4rem 0 0 var(--label)}
+/* The page scrolls through all results. Keep input names below the sticky navigation. */
+.matrix-scroll{border:1px solid var(--rule);border-radius:8px;--label:26%}
 .matrix-scroll:focus-visible{outline:2px solid var(--c-checked);outline-offset:-2px}
-.axiom-matrix{border-spacing:0;width:100%;font:500 .8rem/1.25 var(--font-display);font-variant-numeric:tabular-nums}
+.axiom-matrix{table-layout:fixed;border-spacing:0;width:100%;font:500 .8rem/1.25 var(--font-display);font-variant-numeric:tabular-nums}
 .axiom-matrix th,.axiom-matrix td{padding:0;text-align:center;border-bottom:1px solid var(--grid)}
-.axiom-matrix td,.axiom-matrix thead th:not(:first-child){min-width:1.85rem;border-left:1px solid var(--grid)}
-.axiom-matrix thead{position:sticky;top:0;z-index:2}
-.axiom-matrix thead th{background:var(--bg);border-color:var(--rule);font-size:.76rem}
+.axiom-matrix td,.axiom-matrix thead th:not(:first-child){border-left:1px solid var(--grid)}
+.axiom-matrix thead,#axioms table.data th{position:sticky;top:var(--toc-height,3rem);z-index:2}
+.axiom-matrix thead th{background:var(--bg);border-color:var(--rule);font-size:clamp(.625rem,.86vw,.76rem)}
+.axiom-matrix thead th a{padding-inline:0}
+#axioms tbody a{scroll-margin-top:calc(var(--toc-height,3rem) + 4rem)}
+#axioms table.data{overflow-wrap:anywhere}
+#axioms table.data th{white-space:normal}
 .axiom-matrix thead span{display:block;color:var(--muted);margin-top:.28rem;font-weight:500}
 .axiom-matrix thead th:first-child,.axiom-matrix tbody th[scope=row]{position:sticky;left:0;z-index:1;
   width:var(--label);min-width:var(--label);max-width:var(--label);text-align:left;padding-left:.6rem}
@@ -134,13 +138,17 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .matrix-key summary{cursor:pointer;width:max-content}
 .matrix-key div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.3rem 1rem;margin:.65rem 0}
 .tip{overflow-wrap:anywhere}
+@media screen and (max-width:68rem){
+  .matrix-scroll{overflow-x:auto;--label:clamp(9.25rem,25vw,17rem);scroll-padding-left:var(--label)}
+  .axiom-matrix{min-width:calc(var(--label) + 49rem)}
+}
 @media(max-width:640px){
   .proof-tools input,.proof-tools select{font-size:1rem;width:100%}
   .proof-filters{gap:.35rem}
   .proof-filters .btn{font-size:.76rem;gap:.34rem;padding:.45rem .55rem}
 }
 @media print{
-  .matrix-scroll{overflow:visible;max-height:none}
+  .axiom-matrix thead,#axioms table.data th{position:static}
   .axiom-matrix{font-size:7pt}
   .axiom-matrix td,.axiom-matrix thead th:not(:first-child){min-width:0}
 }
