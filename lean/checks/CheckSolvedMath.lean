@@ -27,6 +27,7 @@ import math.MajoranaCharge
 import math.VacuumHorizon
 import math.AdSVisible
 import math.AdSInducedMetric
+import math.AdSMaxwell
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -379,3 +380,11 @@ open Theory
 #print axioms PoincareAdS.embed_diff
 #print axioms PoincareAdS.induced
 #print axioms PoincareAdS.logarithmic
+
+-- 23b. anti-de-sitter-metric, conservation and stress balance
+#print axioms PoincareAdS.pullback
+#print axioms PoincareAdS.balance
+#print axioms PoincareAdS.balance_of_potential
+#print axioms PoincareAdS.ads_symmetric
+#print axioms PoincareAdS.maxwell
+#print axioms PoincareAdS.potential_balance

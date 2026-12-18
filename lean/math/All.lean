@@ -21,6 +21,7 @@ import math.AdSInducedMetric
 import math.AdSIntegration
 import math.AdSKilling
 import math.AdSLocalFields
+import math.AdSMaxwell
 import math.AdSNullSection
 import math.AdSPatch
 import math.AdSProjection
