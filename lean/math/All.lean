@@ -2600,6 +2600,7 @@ import math.WilsonClustering
 import math.WilsonComparison
 import math.WilsonCurvature
 import math.WilsonDyadic
+import math.WilsonEnvelope
 import math.WilsonExpansion
 import math.WilsonExtrapolation
 import math.WilsonFiniteGap
