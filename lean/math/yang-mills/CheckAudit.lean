@@ -1,7 +1,6 @@
 import CheckSlide
 import CheckCutoff
-import CheckMassRate
-import CheckWick
+import CheckUV
 import CheckCuts
 import CheckPanels
 
