@@ -3,6 +3,7 @@ import math.AdSCharges
 import math.AdSLog
 import math.AdSRobin
 import math.AdSStability
+import math.AxialChecks
 import math.BTZAction
 import math.CPTAction
 import math.CPTBoundary
@@ -10,27 +11,37 @@ import math.CPTCharge
 import math.CPTJost
 import math.CPTMass
 import math.CoulombCancellation
+import math.CoulombReversal
 import math.CoulombWork
 import math.CylinderModes
+import math.DetectorKMS
 import math.DetectorModes
 import math.DistanceDuality
+import math.DoubletAnomaly
 import math.FilteredScattering
 import math.GaussianCollapse
 import math.Goldstone
 import math.GoldstoneCurrent
 import math.GravityMatching
+import math.HiggsScalar
 import math.KMSFinite
 import math.KMSPersistence
 import math.MixedSpectrum
+import math.MuonWidth
+import math.NeutrinoResonance
 import math.PionMass
+import math.PionPhotons
 import math.PionWard
 import math.PoincareGenerators
 import math.PointStress
+import math.PointStressTests
 import math.QuadrupoleAverage
 import math.QuadrupolePower
 import math.QuadrupoleRadiation
 import math.QuadrupoleSource
+import math.QuarkDegeneracy
 import math.RiemannCounterterm
+import math.RuelleKernels
 import math.SchwingerMoment
 import math.UnruhDetector
 import math.VertexContraction
@@ -38,6 +49,7 @@ import math.VertexParameters
 import math.VertexPauli
 import math.Virasoro
 import math.WedgeEntropy
+import math.WeinbergVariation
 
 /-!
 # Principal results of the physics queue
@@ -62,12 +74,18 @@ open Theory
 #print axioms CoulombProfiles.one_sign
 #check CoulombProfiles.Cancellation.counterexample
 #print axioms CoulombProfiles.Cancellation.counterexample
+#check CoulombProfiles.Cancellation.joint_counterexample
+#print axioms CoulombProfiles.Cancellation.joint_counterexample
 
 -- lorentz-force
 #check PointStress.lorentz
 #print axioms PointStress.lorentz
 #check PointStress.orthogonal
 #print axioms PointStress.orthogonal
+#check PointStress.equivalent
+#print axioms PointStress.equivalent
+#check PointStress.smooth_lorentz
+#print axioms PointStress.smooth_lorentz
 
 -- gravitational-resolution-limit
 #check GaussianRadii.transform
@@ -154,6 +172,16 @@ open Theory
 #print axioms SwitchedDetector.accelerated
 #check SwitchedDetector.inertial_limit
 #print axioms SwitchedDetector.inertial_limit
+#check DetectorKMS.balance_iff
+#print axioms DetectorKMS.balance_iff
+#check DetectorKMS.limit
+#print axioms DetectorKMS.limit
+#check DetectorKMS.thermal_filter
+#print axioms DetectorKMS.thermal_filter
+#check DetectorKMS.accelerated
+#print axioms DetectorKMS.accelerated
+#check DetectorKMS.inertial
+#print axioms DetectorKMS.inertial
 
 -- higgs-potential
 #check MixedSpectrum.translation
@@ -280,6 +308,12 @@ open Theory
 #print axioms Ruelle.Bands.bose_total
 #check Ruelle.scattering
 #print axioms Ruelle.scattering
+#check Ruelle.Smearing.localized
+#print axioms Ruelle.Smearing.localized
+#check Ruelle.Smearing.differentiate
+#print axioms Ruelle.Smearing.differentiate
+#check Ruelle.Smearing.Kernels.scattering
+#print axioms Ruelle.Smearing.Kernels.scattering
 #check PoincareDomain.smooth_orbit
 #print axioms PoincareDomain.smooth_orbit
 #check PoincareDomain.dense
@@ -336,3 +370,149 @@ open Theory
 #print axioms AdSNormal.reconstruct_bulk
 #check AdSSmearing.kernel
 #print axioms AdSSmearing.kernel
+
+-- gauge-anomaly-cancellation
+#check Axial.square
+#print axioms Axial.square
+#check Axial.covariance
+#print axioms Axial.covariance
+#check Axial.grade_square
+#print axioms Axial.grade_square
+#check Axial.normalize
+#print axioms Axial.normalize
+#check Axial.Heat.local_index
+#print axioms Axial.Heat.local_index
+#check Axial.action_variation
+#print axioms Axial.action_variation
+#check Axial.vector_exact
+#print axioms Axial.vector_exact
+#check Axial.abj
+#print axioms Axial.abj
+#check Axial.landau
+#print axioms Axial.landau
+#check Axial.ward_tensor
+#print axioms Axial.ward_tensor
+#check Axial.neutral_pion
+#print axioms Axial.neutral_pion
+#check Axial.pion_amplitude
+#print axioms Axial.pion_amplitude
+#check Doublet.ZeroMode.square
+#print axioms Doublet.ZeroMode.square
+#check Doublet.ZeroMode.unique
+#print axioms Doublet.ZeroMode.unique
+#check Doublet.in_kernel
+#print axioms Doublet.in_kernel
+#check Doublet.dimension
+#print axioms Doublet.dimension
+#check Doublet.involution
+#print axioms Doublet.involution
+#check Doublet.sign
+#print axioms Doublet.sign
+#check Doublet.odd_obstruction
+#print axioms Doublet.odd_obstruction
+#check Doublet.invariant_iff
+#print axioms Doublet.invariant_iff
+#check Doublet.family_cancels
+#print axioms Doublet.family_cancels
+
+-- leading-gravity-matter-action
+#check Weinberg.Content.classify
+#print axioms Weinberg.Content.classify
+#check Weinberg.Content.lower_bound
+#print axioms Weinberg.Content.lower_bound
+#check Weinberg.Content.sharp
+#print axioms Weinberg.Content.sharp
+#check Weinberg.invariant
+#print axioms Weinberg.invariant
+#check Weinberg.nonzero
+#print axioms Weinberg.nonzero
+#check Weinberg.equation
+#print axioms Weinberg.equation
+#check Weinberg.matching
+#print axioms Weinberg.matching
+#check Weinberg.mass
+#print axioms Weinberg.mass
+#check Weinberg.vacuum
+#print axioms Weinberg.vacuum
+#check MassBlocks.orbit
+#print axioms MassBlocks.orbit
+#check MassBlocks.sweep
+#print axioms MassBlocks.sweep
+#check MassBlocks.one_block
+#print axioms MassBlocks.one_block
+#check MassBlocks.two_blocks
+#print axioms MassBlocks.two_blocks
+#check MassBlocks.all_equal
+#print axioms MassBlocks.all_equal
+#check MassBlocks.realize
+#print axioms MassBlocks.realize
+#check QuarkChart.covers
+#print axioms QuarkChart.covers
+#check QuarkChart.four_parameters
+#print axioms QuarkChart.four_parameters
+#check QuarkChart.two_parameters
+#print axioms QuarkChart.two_parameters
+#check QuarkChart.one_parameter
+#print axioms QuarkChart.one_parameter
+#check MuonDecay.charged
+#print axioms MuonDecay.charged
+#check MuonDecay.inverse
+#print axioms MuonDecay.inverse
+#check MuonDecay.matching
+#print axioms MuonDecay.matching
+#check MuonDecay.from_vev
+#print axioms MuonDecay.from_vev
+#check MuonDecay.low_energy
+#print axioms MuonDecay.low_energy
+#check MuonDecay.fierz
+#print axioms MuonDecay.fierz
+#check MuonDecay.spin_sum
+#print axioms MuonDecay.spin_sum
+#check MuonDecay.invariant
+#print axioms MuonDecay.invariant
+#check MuonDecay.transform
+#print axioms MuonDecay.transform
+#check MuonDecay.phase_space
+#print axioms MuonDecay.phase_space
+#check MuonDecay.rate
+#print axioms MuonDecay.rate
+#check HiggsOrbit.unitary_gauge
+#print axioms HiggsOrbit.unitary_gauge
+#check WeakDoublet.stabilizer
+#print axioms WeakDoublet.stabilizer
+#check HiggsOrbit.vacuum_minimum
+#print axioms HiggsOrbit.vacuum_minimum
+#check HiggsOrbit.tangent
+#print axioms HiggsOrbit.tangent
+#check HiggsOrbit.physical
+#print axioms HiggsOrbit.physical
+#check HiggsOrbit.mass_sq
+#print axioms HiggsOrbit.mass_sq
+#check HiggsOrbit.expansion
+#print axioms HiggsOrbit.expansion
+#check Neutrino.solution
+#print axioms Neutrino.solution
+#check Neutrino.unique
+#print axioms Neutrino.unique
+#check Neutrino.oscillation
+#print axioms Neutrino.oscillation
+#check Neutrino.error
+#print axioms Neutrino.error
+#check Neutrino.relativistic
+#print axioms Neutrino.relativistic
+#check Neutrino.rephased
+#print axioms Neutrino.rephased
+#check Neutrino.conversion
+#print axioms Neutrino.conversion
+#check Neutrino.from_exchange
+#print axioms Neutrino.from_exchange
+#check Neutrino.density_probability
+#print axioms Neutrino.density_probability
+#check Neutrino.maximum
+#print axioms Neutrino.maximum
+#check Neutrino.uncoupled
+#print axioms Neutrino.uncoupled
+#check Neutrino.resonance
+#print axioms Neutrino.resonance
+#check Neutrino.msw
+#print axioms Neutrino.msw
