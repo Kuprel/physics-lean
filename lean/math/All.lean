@@ -2357,6 +2357,7 @@ import math.VacuumPowers
 import math.VacuumPulse
 import math.VacuumRecovery
 import math.VacuumRigidity
+import math.VacuumShifts
 import math.VacuumSource
 import math.VacuumTest
 import math.VacuumWick

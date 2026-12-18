@@ -46,6 +46,7 @@ import math.HyperbolicResponse
 import math.OpticalEnergy
 import math.OpticalComparison
 import math.MaxwellGeometricOptics
+import math.VacuumShifts
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -665,3 +666,10 @@ open Theory
 #print axioms WKB.Chart.before_caustic
 #print axioms WKB.Chart.maxwell_geometric_optics
 #print axioms WKB.Chart.cauchy_approximation
+
+-- 29a. null-dust-vacuum-shift, solution sets at all counterterm orders
+#print axioms VacuumShifts.constant_offset
+#print axioms VacuumShifts.finite_shift
+#print axioms VacuumShifts.solution_sets
+#print axioms VacuumShifts.arbitrary_levels
+#print axioms VacuumShifts.observable_range

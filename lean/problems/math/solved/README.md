@@ -48,6 +48,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 28c | [Pointwise stability](28c-optical-stability.md) | [Proof](../../../math/HyperbolicResponse.lean) |
 | 28d | [Local Maxwell comparison](28d-optical-comparison.md) | [Proof](../../../math/OpticalComparison.lean) |
 | 28e | [Geometric optics before the first caustic](28e-optical-remainder.md) | [Proof](../../../math/MaxwellGeometricOptics.lean) |
+| 29a | [Invariance of the solution set](29a-vacuum-shifts.md) | [Proof](../../../math/VacuumShifts.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
