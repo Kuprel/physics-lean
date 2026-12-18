@@ -1,7 +1,5 @@
 import CheckSlide
-import CheckCutoff
-import CheckBands
-import CheckBareDecay
+import CheckWalkLimit
 import CheckCuts
 import CheckPanels
 

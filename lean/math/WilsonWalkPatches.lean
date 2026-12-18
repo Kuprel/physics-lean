@@ -67,6 +67,5 @@ def patchLayers [μ.IsMulRightInvariant] {D : C(I → G,ℝ)} (p : ∀ x, 0 < D 
     (fun x => onPatch_local (i x) F) (fun _ _ => (b _).1) (fun _ _ => (b _).2)
     (fun x => patch_integral μ ν (i x) F)
 
-
 end
 end Theory.WilsonResampling
