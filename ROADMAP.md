@@ -13,15 +13,15 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,075 modules and 252,645 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,381 named math proofs passed this check. |
+| Physics → math | The math library reached 2,093 modules and 254,654 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,550 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
-| Problems → math | The first pass extracted 197 proofs from four OQM projects. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
+| Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Extract integrated flux arguments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,293 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,265 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,311 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,611 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -45,12 +45,39 @@ The [clock construction](lean/math/ClockHamiltonian.lean) and
 These results concern the specified mathematical models. Construction
 of interacting continuum electrodynamics is a separate problem.
 
+The same graph supports [thermal dissipation](lean/math/GraphThermodynamics.lean),
+[classical mode frequencies](lean/math/NetworkModes.lean) and the
+[free scalar excitation gap](lean/math/GraphQuanta.lean). A
+[closed region](lean/math/IsolatedRegion.lean) has zero net flux and
+zero charge rate. A circuit on that graph starting in the all-zero state
+has zero min-entropy across the closed cut after postselection. The
+[moving-cut estimate](lean/math/MovingCut.lean) applies to measured
+separators and [Born averages](lean/math/BornEnsemble.lean).
+
+In smooth spacetime, a [single action](lean/math/ElectromagneticVariation.lean)
+gives the Maxwell equation, the stress contribution to Einstein's equation
+and the force on matter. [Exact waves](lean/math/EinsteinMaxwell.lean)
+satisfy [both variations](lean/math/RadiationAction.lean). Their
+[transverse curvature](lean/math/WaveTides.lean) determines both
+gravitational polarizations and the coupling times the electromagnetic
+intensity.
+
+## Next mathematical work
+
+| Order | Area | Question to resolve before choosing physical inputs |
+|---:|---|---|
+| 1 | Electromagnetism | Which conserved sources admit a unique causal field? Derive the four space and time equations, charge transport and energy flow from that field. |
+| 2 | Relativity and optics | Compute propagation and focusing from the curvature of the coupled solution. |
+| 3 | Quantum fields and electrodynamics | Derive propagation, symmetries and conservation directly from operators. Specify the domain and the role of any cutoff. |
+| 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |
+| 5 | Measurement and reconstruction | Prove implications between physical predicates. Separate model identities from claims about actual observations. |
+
 ## Full roadmap
 
 | Step | Work | Completion criterion |
 |---:|---|---|
 | 1 | Organize the foundation | Keep `math/`, `physics/`, `problems/` and `checks/` under `lean/`. Use Lake configuration for the roots. Remove the deprecated directory and temporary reports. |
-| 2 | Organize problems | Split mathematical and physical targets. Use `lean/problems/math/oqm/{solved,unsolved}/` with OQM codes. Keep both A60 developments together. |
+| 2 | Organize problems | Split mathematical and physical targets. Keep each OQM problem in a standalone repository under `~/oqm/solved/` or `~/oqm/unsolved/` using its OQM code. Keep both A60 developments together. |
 | 3 | Extract reusable mathematics from problems | A general theorem can be imported without importing an OQM project, a specific conjecture or a physics module. |
 | 4 | Extract reusable physics from problems | General physical deductions have explicit premises in the physics foundation. The final problem statement and its particular application remain together. |
 | 5 | Split physics proofs | Factor out generic algebra, geometry, probability and analysis. Keep the proof that the physical data satisfy the mathematical hypotheses in physics. |
