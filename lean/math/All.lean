@@ -251,6 +251,7 @@ import math.CollisionCell
 import math.ColorCasimir
 import math.ColourSinglets
 import math.ColumnVariance
+import math.CompactDerivative
 import math.CompactDevices
 import math.CompactDiagonal
 import math.CompactMoments
@@ -650,10 +651,14 @@ import math.GasFreeFlight
 import math.GasLightSheet
 import math.GasReadings
 import math.Gauge
+import math.GaugeChoice
+import math.GaugeConservation
 import math.GaugeCurvature
+import math.GaugeEquivalence
 import math.GaugeMasses
 import math.GaugePropagation
 import math.GaugeRunning
+import math.GaussData
 import math.GaussianDispersion
 import math.GaussianDisplacement
 import math.GaussianGap
@@ -932,6 +937,7 @@ import math.LocalizedEntropy
 import math.Locc
 import math.LorentzDual
 import math.LorentzSpectrum
+import math.LorenzCauchy
 import math.Lovelock
 import math.LovelockAffinity
 import math.LovelockFrame
@@ -970,11 +976,14 @@ import math.MaxwellAction
 import math.MaxwellBalance
 import math.MaxwellCalculus
 import math.MaxwellCauchy
+import math.MaxwellClosure
 import math.MaxwellComponents
 import math.MaxwellConstraints
 import math.MaxwellCovariance
+import math.MaxwellDensity
 import math.MaxwellDomain
 import math.MaxwellEvolution
+import math.MaxwellFrame
 import math.MaxwellLight
 import math.MaxwellModes
 import math.MaxwellMomentum
@@ -984,7 +993,9 @@ import math.MaxwellPackets
 import math.MaxwellRainich
 import math.MaxwellReadings
 import math.MaxwellSlab
+import math.MaxwellStationary
 import math.MaxwellTensor
+import math.MaxwellVariation
 import math.MaxwellWave
 import math.MeasurableClock
 import math.MeasurableGain
@@ -1907,6 +1918,7 @@ import math.StaticExperiments
 import math.StaticResponse
 import math.StationaryCharge
 import math.StationaryGeometry
+import math.StationaryMaxwell
 import math.StationaryTranslations
 import math.StationaryVacuum
 import math.Stinespring

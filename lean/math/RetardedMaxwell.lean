@@ -1,4 +1,4 @@
-import math.MaxwellWave
+import math.GaugeEquivalence
 
 /-!
 # Uniqueness modulo a residual gauge transformation
@@ -48,23 +48,12 @@ theorem residual (ha : ContDiff ℝ ∞ A) (hb : ContDiff ℝ ∞ B)
     (la : Lorenz A) (lb : Lorenz B) (ea : Maxwell A J) (eb : Maxwell B J)
     (hi : SameIncoming A B) :
     ∃ χ : Scalar, ContDiff ℝ ∞ χ ∧ wave χ = 0 ∧ B - A = fderiv ℝ χ := by
-  have h : ContDiff ℝ ∞ (B-A) := hb.sub ha
-  have sym (x : Event) (_ : x ∈ univ) (u v : Event) :
-      fderiv ℝ (B-A) x u v = fderiv ℝ (B-A) x v u := by
-    have he := congrFun (field_unique ha hb la lb ea eb hi u v) x
-    rw [strength_eq_curl ha,strength_eq_curl hb,curl,curl] at he
-    rw [fderiv_sub (hb.differentiable (by simp) x) (ha.differentiable (by simp) x)]
-    simp only [sub_apply]
-    linarith
-  obtain ⟨χ,hχ⟩ := (convex_univ (𝕜 := ℝ)).exists_forall_hasFDerivAt_of_fderiv_symmetric
-    isOpen_univ (h.differentiable (by simp)).differentiableOn sym
-  have he : fderiv ℝ χ = B - A := funext fun x => (hχ x (mem_univ x)).fderiv
-  have hc : ContDiff ℝ ∞ χ := contDiff_infty_iff_fderiv.mpr
-    ⟨fun x => (hχ x (mem_univ x)).differentiableAt,by rw [he]; exact h⟩
-  refine ⟨χ,hc,?_,he.symm⟩
-  change divergence (fderiv ℝ χ) = 0
-  rw [he,div_sub ha hb,show divergence B = 0 from lb,show divergence A = 0 from la,sub_self]
-
+  have eq : strength B = strength A :=
+    funext fun u => funext fun v => field_unique ha hb la lb ea eb hi u v
+  obtain ⟨χ,hχ,he⟩ := (gauge_iff ha hb).mp eq
+  refine ⟨χ,hχ,?_,he⟩
+  rw [← gradient_div,← he,div_sub ha hb,show divergence B = 0 from lb,
+    show divergence A = 0 from la,sub_self]
 
 end
 end Theory.Retarded
@@ -157,7 +146,6 @@ theorem support_strength (ha : ContDiff ℝ ∞ A) (u v : Event) :
     exact hn (subset_tsupport _ (show x ∈ Function.support (fderiv ℝ A) from he))
   exact hx (by simp [strength_eq_curl ha,curl,hz])
 
-
 /-- Existence, both Maxwell equations, Lorenz gauge, causal support and
 uniqueness modulo a free gauge wave at fixed incoming field. -/
 theorem retarded_maxwell (hj : ContDiff ℝ ∞ J) (hc : HasCompactSupport J)
@@ -186,7 +174,6 @@ theorem retarded_maxwell (hj : ContDiff ℝ ∞ J) (hc : HasCompactSupport J)
   have hn := support_potential hc hj ht
   exact ⟨A,ha,hm,hl,homogeneous ha,hn,fun u v => (support_strength ha u v).trans hn,he,
     fun _ hb eb lb hi => residual ha hb hl lb hm eb hi⟩
-
 
 end
 end Theory.Retarded

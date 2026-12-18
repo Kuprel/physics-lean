@@ -1,3 +1,4 @@
+import math.CompactDerivative
 import math.DiracCurrent
 
 /-!
@@ -17,22 +18,8 @@ open scoped LineDeriv
 
 theorem compact_derivative {K : Set X} (hk : IsCompact K) {f : X → ℝ}
     (hf : ContDiff ℝ 1 f) (hz : ∀ x ∉ K, f x = 0) (u : X) :
-    (∫ x in K, fderiv ℝ f x u) = 0 := by
-  have hc := HasCompactSupport.intro hk hz
-  have ho : ∀ x ∉ K, fderiv ℝ f x u = 0 := by
-    intro x hx
-    have he : f =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) :=
-      (hk.isClosed.isOpen_compl.eventually_mem hx).mono hz
-    simp [he.fderiv_eq]
-  have hi : Integrable (fun x => fderiv ℝ f x u) :=
-    ((hf.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
-      (HasCompactSupport.intro hk ho)
-  rw [setIntegral_eq_integral_of_forall_compl_eq_zero ho]
-  have ht := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
-    (f := fun _ => (1:ℝ)) (g := f) (v := u) (by simp)
-    (by simpa using hi) (by simpa using hf.continuous.integrable_of_hasCompactSupport hc)
-    (fun _ _ => differentiableAt_const _) (fun x _ => hf.differentiable one_ne_zero x)
-  simpa using ht
+    (∫ x in K, fderiv ℝ f x u) = 0 :=
+  compact_boundary_on volume hf hk hz u
 
 theorem sweep_integral {K : Set X} (hk : IsCompact K)
     {F G : ℝ → X → ℝ} (hf : ∀ s, Continuous (F s))
@@ -55,7 +42,6 @@ theorem sweep_integral {K : Set X} (hk : IsCompact K)
     (fun t _ => (he t).differentiableAt.differentiableWithinAt)
   rw [(he s).deriv,hz s hs,sub_zero,div_one] at heq
   exact sub_eq_zero.mp heq.symm
-
 
 def stepTo (g : X → ℝ) (s : ℝ) (x : X) : Event := (s * g x,x)
 
@@ -110,7 +96,6 @@ theorem swept_reg (s : ℝ) (i : Fin 3) : ContDiff ℝ 1 (swept ψ g s i) :=
   hg.mul ((h.j_reg i).comp ((contDiff_const.mul hg).prodMk contDiff_id))
 end Solution
 
-
 namespace Solution
 variable {m : ℝ} {ψ : Field} {g : X → ℝ} (h : Solution m ψ) (hg : ContDiff ℝ 1 g)
 include h hg
@@ -159,7 +144,6 @@ theorem graph_flux {K : Set X} (hk : IsCompact K)
   have eq := sweep_integral hk (h.surface_cont hg) (h.rate_cont hg) (h.rate_deriv g) hz'
   simpa [surface,stepTo] using eq
 end Solution
-
 
 end
 end Theory.DiracHamiltonian

@@ -1,3 +1,4 @@
+import math.CompactDerivative
 import math.FirstVariation
 
 /-!
@@ -86,16 +87,8 @@ theorem local_identity (x : X n) :
   abel
 
 theorem compact_deriv {g : X n → ℝ} (hg : ContDiff ℝ ∞ g) (hk : HasCompactSupport g)
-    (v : X n) : Integrable (fun x => fderiv ℝ g x v) ∧ (∫ x, fderiv ℝ g x v) = 0 := by
-  have h : Integrable (fun x => fderiv ℝ g x v) := by
-    apply ((hg.continuous_fderiv (by simp)).clm_apply continuous_const).integrable_of_hasCompactSupport
-    exact HasCompactSupport.intro hk fun x hx => by rw [fderiv_of_notMem_tsupport ℝ hx]; rfl
-  refine ⟨h,?_⟩
-  have t := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
-    (μ := volume) (f := fun _ => (1 : ℝ)) (g := g) (v := v) (by simp)
-    (by simpa using h) (by simpa using hg.continuous.integrable_of_hasCompactSupport hk)
-    (fun _ _ => differentiableAt_const _) (fun x _ => hg.differentiable (by simp) x)
-  simpa using t
+    (v : X n) : Integrable (fun x => fderiv ℝ g x v) ∧ (∫ x, fderiv ℝ g x v) = 0 :=
+  compact_boundary volume (hg.of_le (by simp)) hk v
 
 include hL hu hw in
 theorem by_parts (hk : HasCompactSupport w) :

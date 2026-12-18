@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,113 modules and 256,366 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,759 named math proofs passed this check. |
+| Physics → math | The math library reached 2,224 modules and 265,304 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 20,646 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -21,7 +21,7 @@ for the identifiers currently in the source tree.
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,331 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,916 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,445 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 45,612 proofs including generated declarations. All 22 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -98,12 +98,22 @@ the ten [slab conditions](lean/math/MaxwellSlab.lean) follow from Maxwell
 evolution. The [sharp flux bound](lean/math/MaxwellLight.lean) gives the
 exact equality criterion on the light ray.
 
+For a smooth current on all of flat spacetime, [conservation](lean/math/GaugeConservation.lean)
+is equivalent both to invariance of the action under compact gauge changes
+and to existence of a stationary potential. The [variation](lean/math/MaxwellStationary.lean)
+uses differences of actions, so the total action need not be finite.
+The [component and spacetime equations](lean/math/MaxwellClosure.lean)
+are equivalent. [Compatible initial fields](lean/math/StationaryMaxwell.lean)
+determine one gauge class. In [Lorenz gauge](lean/math/LorenzCauchy.lean)
+the ambiguity consists of gradients of free waves. Fixing the entire
+potential on the initial slice [removes this ambiguity](lean/math/GaugeChoice.lean).
+
 ## Next mathematical work
 
 | Order | Area | Question to resolve before choosing physical inputs |
 |---:|---|---|
-| 1 | Electromagnetism | Recover potentials and fix the gauge for arbitrary smooth data. Connect the resulting field to the action and to light transport. |
-| 2 | Relativity and optics | Compute propagation and focusing from the curvature of the coupled solution. |
+| 1 | Electromagnetism | The smooth action, gauge freedom and light transport agree. Extend the results to weaker field regularity where useful. |
+| 2 | Relativity and optics | Calculate ray focusing in the coupled solution. Relate scalar quantum propagation to the same curvature. |
 | 3 | Quantum fields and electrodynamics | Derive propagation, symmetries and conservation directly from operators. Specify the domain and the role of any cutoff. |
 | 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |
 | 5 | Measurement and reconstruction | Prove implications between physical predicates. Separate model identities from claims about actual observations. |
