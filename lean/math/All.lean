@@ -2747,6 +2747,7 @@ import math.WilsonTurning
 import math.WilsonUltraviolet
 import math.WilsonWalk
 import math.WilsonWalkPatches
+import math.WilsonWalkScale
 import math.WilsonWalls
 import math.WilsonWave
 import math.WilsonWidth
