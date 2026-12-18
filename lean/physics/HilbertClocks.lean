@@ -43,7 +43,7 @@ theorem generator_of_readings [CompleteSpace E] (overlaps : A22 (overlapReadout 
       (∀ x : H.domain, ∀ t, HasDerivAt (fun s => move D 0 s x.val)
         (-Complex.I • move D 0 t (H x)) t) ∧
       ∀ x t, x ∈ H.domain ↔ DifferentiableAt ℝ (fun s => move D 0 s x) t :=
-  generator_of_kernel (stationary overlaps) clock
+  (generator_iff (stationary overlaps)).mp clock
 
 end
 end Theory.HilbertClocks

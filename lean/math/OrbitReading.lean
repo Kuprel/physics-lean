@@ -150,25 +150,34 @@ theorem small_time (iso : ∀ t, Isometry (U t))
   exact (dist_triangle_right _ _ (U (r n) (p i))).trans_lt
     ((add_lt_add (near u hu) (near v hv)).trans_eq (add_halves ε))
 
-theorem measurable_iff (iso : ∀ t, Isometry (U t))
+omit [SecondCountableTopology E] in
+/-- Small displacements at the identity on a dense set give uniform
+continuity of every orbit. No countability is required here. -/
+theorem uniform_of_dense {ι : Type*} (iso : ∀ t, Isometry (U t))
     (add : ∀ s t x, U (s+t) x = U s (U t x))
-    {p : ℕ → E} (dense : DenseRange p) :
-    Measurable (reading U p) ↔ ∀ x, Continuous (fun t => U t x) := by
-  refine ⟨fun m x => ?_,fun h => (continuous_reading h p).measurable⟩
-  apply continuous_iff_continuousAt.mpr
-  intro s
-  rw [ContinuousAt,Metric.tendsto_nhds]
+    {p : ι → E} (dense : DenseRange p)
+    (near : ∀ i, ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝 (0:ℝ), dist (U t (p i)) (p i) < ε)
+    (x : E) : UniformContinuous (fun t => U t x) := by
+  apply Metric.uniformContinuous_iff.mpr
   intro ε he
   obtain ⟨i,hi⟩ := dense.exists_dist_lt x (show 0 < ε/3 by positivity)
-  have lim : Tendsto (fun t => t - s) (𝓝 s) (𝓝 0) := by
-    simpa only [id_eq, sub_self] using (tendsto_id : Tendsto (fun t => t) (𝓝 s) (𝓝 s)).sub_const s
-  filter_upwards [lim.eventually (small_time iso add m i (show 0 < ε/3 by positivity))] with t ht
+  obtain ⟨δ,hδ,bound⟩ := Metric.mem_nhds_iff.mp (near i (ε/3) (by positivity))
+  refine ⟨δ,hδ,fun t s hts => ?_⟩
+  have ht : dist (U (t-s) (p i)) (p i) < ε / 3 := bound (show t-s ∈ Metric.ball (0:ℝ) δ by
+    simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hts)
   rw [relative iso add] at ht
   have a := dist_triangle (U t x) (U t (p i)) (U s x)
   have b := dist_triangle (U t (p i)) (U s (p i)) (U s x)
   rw [(iso t).dist_eq] at a
   rw [(iso s).dist_eq,dist_comm (p i)] at b
   linarith
+
+theorem measurable_iff (iso : ∀ t, Isometry (U t))
+    (add : ∀ s t x, U (s+t) x = U s (U t x))
+    {p : ℕ → E} (dense : DenseRange p) :
+    Measurable (reading U p) ↔ ∀ x, Continuous (fun t => U t x) := by
+  refine ⟨fun m x => ?_,fun h => (continuous_reading h p).measurable⟩
+  exact (uniform_of_dense iso add dense (fun i _ he => small_time iso add m i he) x).continuous
 
 end
 end Theory.OrbitReading

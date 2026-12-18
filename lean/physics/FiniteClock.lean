@@ -1,51 +1,40 @@
-import math.FiniteClock
+import math.FiniteRankClock
 import physics.ClockConditions
-import physics.FiniteLaboratories
 
-namespace Theory
+namespace Theory.FiniteData
 noncomputable section
-open Set StateCount ModelOperations QuantumTheory PartOnePremises
+open ModelOperations PartOnePremises Clock Axioms
 
-open Clock
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] {O : Operations V}
+  (D : ℝ → O.changesˣ)
 
-namespace FiniteData
-open Axioms
-variable {F : ℕ → System.{0}} (O : Family F) (d : FiniteData F) {N : ℕ}
-  (a1 : WeightedPreparations O d) (a9 : WeightedTomography O d) (D : ℝ → (O N).changesˣ)
+theorem clock_shift (span : Submodule.span ℝ O.states = ⊤)
+    (sep : ∀ x ∈ O.states, ∀ y ∈ O.states, (∀ e ∈ O.effects, e x = e y) → x = y)
+    (same : A22 (readings D)) : TimeShift (interval D) :=
+  shift_of_span D span sep same
 
-include a1 a9 in
-/-- Clock independence of all probabilities is equality of changes
-on the entire span, including on unnormalized preparations. -/
-theorem clock_shift (a18 : A22 (readings D)) : TimeShift (interval D) := by
-  intro a b h
-  apply Units.ext
-  apply Subtype.ext
-  have base : (O N).states = Apart.base (weight O d a1 N) := (a1 N).2.1
-  apply LinearMap.ext_on (show Submodule.span ℝ (O N).states = ⊤ by
-    rw [base, WeightedReachability.base_spans])
-  intro x hx
-  have onCone (g : (O N).changesˣ) : operator (O N) g x ∈ (F N).cone := by
-    have h := moves (O N) (allowed _ g) hx
-    rw [base] at h
-    exact h.1
-  refine a9.1 N _ (onCone (interval D (a + h) (b + h))) _ (onCone (interval D a b)) ?_
-  intro e he
-  simpa only [readings, add_zero] using! a18 h 0 (a,b) (⟨x,hx⟩,⟨e,he⟩)
+variable [FiniteDimensional ℝ V]
 
-/-- One continuous probability law in elapsed time, derived without
-a matrix representation or the full quantum reconstruction. -/
-theorem finite_clock_law (a1 : WeightedPreparations O d) (a9 : WeightedTomography O d)
-    (D : ℝ → (O N).changesˣ) (a18 : A22 (readings D))
-    (a21 : A25.readings (O N) (fun t => operator (O N) (interval D 0 t))) :
+/-- A single reading requires no tomography. -/
+theorem single_reading (x : V) (hx : x ∈ O.states) (e : Module.Dual ℝ V)
+    (he : e ∈ O.effects) (same : A22 (readings D))
+    (clock : A25 (fun t => e (operator O (interval D 0 t) x))) :
+    UniformContinuous fun t => e (operator O (interval D 0 t) x) := by
+  refine uniform_probability D x hx e he ?_ clock
+  intro a b s
+  simpa only [readings, add_zero] using! same s 0 (a,b) (⟨x,hx⟩,⟨e,he⟩)
+
+/-- To identify transformations also on unnormalized vectors, use
+spanning preparations and separation on the actual state set. -/
+theorem finite_clock_law (span : Submodule.span ℝ O.states = ⊤)
+    (sep : ∀ x ∈ O.states, ∀ y ∈ O.states, (∀ e ∈ O.effects, e x = e y) → x = y)
+    (same : A22 (readings D))
+    (clock : A25.readings O (fun t => operator O (interval D 0 t))) :
     TimeShift (interval D) ∧ interval D 0 0 = 1 ∧
-    (∀ s t, interval D 0 (s + t) = interval D 0 s * interval D 0 t) ∧
-    ∀ x ∈ (O N).states, ∀ e ∈ (O N).effects,
-      Continuous fun t => e (operator (O N) (interval D 0 t) x) := by
-  have shift := clock_shift O d a1 a9 D a18
-  have law := group_law_of_TimeShift _ (compose D) shift
-  refine ⟨shift,by simp [interval],law,?_⟩
-  have finite := A25.finite_of_readings (a1.spans N) (Apart.span_tests _ (a9.1 N)) a21
-  exact ((Clock.FiniteReadings.stationary_iff _ law).mp finite).2.2
-end FiniteData
+    (∀ s t, interval D 0 (s+t) = interval D 0 s * interval D 0 t) ∧
+    ∀ x ∈ O.states, ∀ e ∈ O.effects,
+      UniformContinuous fun t => e (operator O (interval D 0 t) x) :=
+  finite_law D span sep same clock
+
 end
-end Theory
+end Theory.FiniteData

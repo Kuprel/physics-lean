@@ -1,4 +1,4 @@
-import math.SchrodingerEvolution
+import math.ClockRealization
 import math.ClockBases
 
 namespace Theory
@@ -14,19 +14,24 @@ theorem hamiltonian_of_readings (hn : 1 ≤ N) (D : ℝ → (O N).changesˣ)
     (panel : FiniteReadings (O N) (fun t => operator (O N) (interval D 0 t)))
     (C : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ) (hc : Identifies (O N) C) :
     ∃ W H, Solution (O N) D C W H := by
-  have law := group_law_of_TimeShift _ (compose D) shift
-  have zero : interval D 0 0 = 1 := by simp [interval]
-  have prob := ((FiniteReadings.stationary_iff _ law).mp panel).2.2
-  obtain ⟨W,H,herm,cont,unit,group,acts,der⟩ := ContinuousLift.hamiltonian hc hn
-    (fun t => operator (O N) (interval D 0 t)) (fun _ => allowed _ _)
-    (by intro x _; rw [zero, map_one]; rfl)
-    (by intro s t x _; rw [law, map_mul]; rfl) prob
-  refine ⟨W,H,hc,herm,cont,unit,group,?_,der⟩
-  intro a b x hx
-  have move : interval D a b = interval D 0 (b - a) := by
-    simpa only [add_neg_cancel, sub_eq_add_neg] using (shift a b (-a)).symm
-  rw [move]
-  exact acts _ _ hx
+  refine realize D hn hc ?_ (fun x _ e _ => panel.all x e)
+  intro i j t e
+  simp only [readings, shift _ _ i, shift _ _ j]
+
+/-- Given a chart at one size, the scalar tests alone give the vector
+equation for every initial state. No span hypothesis on the labels is
+needed once the chart is available. -/
+theorem equation_of_chart (hn : 1 ≤ N) (model : Reconstructed O N)
+    (D : ℝ → (O N).changesˣ)
+    (same : ∀ i j t e, readings D i t e = readings D j t e)
+    (m : ∀ x ∈ (O N).states, ∀ e ∈ (O N).effects,
+      Measurable fun t => e (operator (O N) (interval D 0 t) x)) :
+    ∃ C W H, Solution (N := N) (O N) D C W H ∧
+      ∀ ψ : Fin N → ℂ, ∀ t : ℝ,
+        HasDerivAt (fun s => W s *ᵥ ψ) (-(Complex.I • (H *ᵥ (W t *ᵥ ψ)))) t := by
+  obtain ⟨C, hc⟩ := model
+  obtain ⟨W, H, sol⟩ := realize D hn hc same m
+  exact ⟨C, W, H, sol, sol.state⟩
 
 variable (hn : 1 ≤ N) (model : Reconstructed O N) (D : ℝ → (O N).changesˣ)
   (shift : TimeShift (interval D))

@@ -8,29 +8,27 @@ open Matrix ModelOperations KadisonWigner StateCount QuantumTheory Axioms
 open Clock
 
 namespace FiniteData
-variable {F : ℕ → System.{0}} (O : Family F) (d : FiniteData F)
+variable {F : ℕ → System.{0}} (O : Family F)
 
-/-- Apply the lift in the given coordinates. The probability law is
-derived from A1, A11 and the separate clock inputs A22 and A25. -/
-theorem solve_clock {N : ℕ} (hn : 1 ≤ N) (base : WeightedPreparations O d) (tomography : WeightedTomography O d)
+/-- The finite chart is given. Its tests identify states, and it supplies
+the finite-rank factorization needed for continuity. -/
+theorem solve_clock {N : ℕ} (hn : 1 ≤ N)
     (D : ℝ → (O N).changesˣ) (stationary : A22 (readings D))
     (measurable : A25.readings (O N) (fun t => operator (O N) (interval D 0 t)))
     (C : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ) (hc : Identifies (O N) C) :
-    ∃ W H, Solution (O N) D C W H := by
-  exact hamiltonian_of_readings O hn D (clock_shift O d base tomography D stationary)
-    (A25.finite_of_readings (base.spans N) (Apart.span_tests _ (tomography.1 N)) measurable) C hc
+    ∃ W H, Solution (O N) D C W H :=
+  (solution_iff D hn hc).mpr ⟨stationary, measurable⟩
 
-variable (base : WeightedPreparations O d) (tomography : WeightedTomography O d)
-    {N : ℕ} (hn : 1 ≤ N) (model : Reconstructed O N) (D : ℝ → (O N).changesˣ)
+variable {N : ℕ} (hn : 1 ≤ N) (model : Reconstructed O N) (D : ℝ → (O N).changesˣ)
     (stationary : A22 (readings D))
     (measurable : A25.readings (O N) (fun t => operator (O N) (interval D 0 t)))
-include base tomography hn model stationary measurable
+include hn model stationary measurable
 
 /-- Apply the derived finite model to a single isolated clock. -/
 theorem schrodinger_evolution :
     ∃ C W H, Solution (N := N) (O N) D C W H := by
   obtain ⟨C,hc⟩ := model
-  exact ⟨C,solve_clock O d hn base tomography D stationary measurable C hc⟩
+  exact ⟨C,solve_clock O hn D stationary measurable C hc⟩
 
 /-- Even discontinuously chosen representatives admit one phase
 correction at each time giving the exact continuous evolution. -/
@@ -39,7 +37,7 @@ theorem continuous_unitary_lift :
     ∀ U : ℝ → Matrix (Fin N) (Fin N) ℂ, (∀ t, (U t)ᴴ * U t = 1) →
       (∀ t, ∀ x ∈ (O N).states, C (operator (O N) (interval D 0 t) x) = conjN (U t) (C x)) →
       ∃ z : ℝ → ℂ, (∀ t, ‖z t‖ = 1) ∧ ∀ t, W t = z t • U t := by
-  obtain ⟨C,W,H,s⟩ := schrodinger_evolution O d base tomography hn model D stationary measurable
+  obtain ⟨C,W,H,s⟩ := schrodinger_evolution O hn model D stationary measurable
   exact ⟨C,W,H,s,s.rephase hn⟩
 end FiniteData
 
@@ -76,9 +74,7 @@ theorem schrodinger_equation
         HasDerivAt (fun s => W s *ᵥ ψ) (-(Complex.I • (H *ᵥ (W t *ᵥ ψ)))) t := by
   have model := (finite_quantum_reconstruction D pairClosed sequence cells grouping
     bitClosed bitMotion pairMotion complete idle spectators omissions nested).2 N hn
-  obtain ⟨C,W,H,law⟩ := schrodinger_evolution O d D.weighted D.determined hn
-    model paths stationary measurable
-  exact ⟨C,W,H,law,law.state⟩
+  exact equation_of_chart O hn model paths stationary measurable
 
 end FiniteData.Normalized
 end

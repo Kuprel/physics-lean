@@ -10,7 +10,7 @@ law in elapsed time. At this stage no regularity in time is assumed.
 -/
 namespace Theory.HilbertClocks
 noncomputable section
-open InterferenceReadout
+open InterferenceReadout Filter Topology
 open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -138,6 +138,27 @@ theorem generator_of_kernel [CompleteSpace E] (h : Stationary D)
         (-Complex.I • move D 0 t (H x)) t) ∧
       ∀ x t, x ∈ H.domain ↔ DifferentiableAt ℝ (fun s => move D 0 s x) t := by
   simpa only [move_reset] using generator (clock_iff.mp ⟨h,m⟩)
+
+/-- For stationary overlaps the scalar measurability test is exactly
+equivalent to existence of the self-adjoint generator. For necessity,
+differentiability is used only at zero on the dense domain. -/
+theorem generator_iff [CompleteSpace E] (h : Stationary D) :
+    Measurable (clockReadout D) ↔
+    ∃! H : E →ₗ.[ℂ] E, IsSelfAdjoint H ∧
+      (∀ x : H.domain, ∀ t, HasDerivAt (fun s => move D 0 s x.val)
+        (-Complex.I • move D 0 t (H x)) t) ∧
+      ∀ x t, x ∈ H.domain ↔ DifferentiableAt ℝ (fun s => move D 0 s x) t := by
+  refine ⟨generator_of_kernel h, ?_⟩
+  rintro ⟨H, ⟨self, eq, _⟩, _⟩
+  apply (h.measurable_iff (TopologicalSpace.denseRange_denseSeq E)).mpr
+  intro x
+  refine (OrbitReading.uniform_of_dense h.isometry h.add
+    self.dense_domain.denseRange_val ?_ x).continuous
+  intro y ε hε
+  have near := Metric.tendsto_nhds.mp (eq y 0).continuousAt ε hε
+  change ∀ᶠ t in 𝓝 (0:ℝ), dist (reset D t y.val) (reset D 0 y.val) < ε at near
+  rw [reset_zero] at near
+  exact near
 
 end
 end Theory.HilbertClocks
