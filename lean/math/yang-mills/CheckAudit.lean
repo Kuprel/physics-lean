@@ -1,7 +1,7 @@
 import CheckSlide
 import CheckWalkLimit
 import CheckVolumeCost
-import CheckSeam
+import CheckPlaneSteps
 import CheckCuts
 import CheckPanels
 
