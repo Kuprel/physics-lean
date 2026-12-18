@@ -1,12 +1,6 @@
 MATH SOLVED
 ===========
 
-planck-scale-graviton-dispersion
-  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
-  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
-  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
-  fixed by the dynamics uniformly over regulators.
-
 PHYSICS SOLVED
 ==============
 

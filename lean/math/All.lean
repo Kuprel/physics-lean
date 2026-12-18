@@ -812,6 +812,7 @@ import math.GraphTruncation
 import math.GraphVacuum
 import math.GravitationalCoupling
 import math.GravitonBox
+import math.GravitonDispersion
 import math.GravitonHelicities
 import math.GravitonMomentum
 import math.GravitonPhase

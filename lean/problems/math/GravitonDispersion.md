@@ -1,10 +1,10 @@
 # Dispersion in a free spin-two model
 
-The [Planck-scale dispersion question](../../../todo.txt) asks for one
-Hamiltonian with a uniform bound. This example treats gravitons as quanta
-of the two transverse, traceless tensor modes. The full construction
-awaits Lean formalization. The scalar estimate is the predicate
-[dispersion](UnsolvedTargets.lean).
+The [Lean theorem](../../math/GravitonDispersion.lean) constructs a free
+Hamiltonian with a regulator-independent bound. It treats gravitons as
+quanta of the [two transverse, traceless tensor modes](../../math/TensorHelicity.lean).
+The [target check](../../checks/CheckSolvedTargets.lean) specializes the
+theorem to the [dispersion predicate](UnsolvedTargets.lean).
 
 ## Hamiltonian
 
@@ -18,7 +18,9 @@ $h_{11}=-h_{22}$ and $h_{12}=h_{21}$. Their complex combinations
 $h_{11}\pm i h_{12}$ transform under axial rotations by the phases
 $e^{\pm 2i\theta}$.
 
-Choose the positive quadratic Hamiltonian
+The model is defined in Fourier variables in
+[DispersiveOscillator.lean](../../math/DispersiveOscillator.lean).
+Its position-space expression for sufficiently regular fields is
 
 $$
 H_\Lambda=\frac12\int_{\mathbb R^3}
@@ -43,7 +45,9 @@ Quantize the oscillators on symmetric Fock space over square-integrable
 momentum wavefunctions with two polarizations in the allowed momentum range.
 The normal-ordered Hamiltonian on each $n$-particle sector multiplies by
 $E_n=\hbar\sum_{j=1}^n\omega_\Lambda(|k_j|)$, with $E_0=0$.
-The direct sum is self-adjoint on the maximal domain
+The [symmetric configuration space](../../math/SymmetricPackets.lean)
+includes all particle numbers. The [direct sum](../../math/SymmetricEnergy.lean)
+is self-adjoint on the maximal domain
 $\sum_n\|E_n\psi_n\|^2<\infty$ since the multipliers are real. Multiplication
 by $e^{-itE_n/\hbar}$ gives unitary evolution, strongly continuous by
 dominated convergence. This also applies without the cutoff.
@@ -53,6 +57,9 @@ $0\leq r\leq1$, the exact residual is
 
 $$\left|\frac{\omega_\Lambda(p)^2}{p^2}-1-q\right|=r q^2\leq q^2.$$
 
-Thus $\alpha=1$, $C=1$ and $q_0=1/2$ work uniformly. The coefficient
+Thus $\alpha=1$, $C=1$ and $q_0=1/2$ work
+[uniformly](../../math/DispersiveCutoffs.lean). Both helicities admit
+[normalizable wave packets](../../math/TensorPackets.lean) with arbitrarily
+small momentum spread and energy error around every such mode. The coefficient
 comes from the chosen gradient energy. This free model uses a preferred
 frame and makes no prediction for interacting quantum gravity.

@@ -52,6 +52,7 @@ import math.TensorHelicity
 import math.DispersiveCutoffs
 import math.SymmetricEnergy
 import math.TensorPackets
+import math.GravitonDispersion
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -739,3 +740,10 @@ open Theory
 #print axioms TensorWaves.interior
 #print axioms TensorWaves.window_measure
 #print axioms TensorWaves.resolve
+
+-- 30e. planck-scale-graviton-dispersion, the free tensor Hamiltonian and common low-energy interval
+#print axioms TensorWaves.energy_formula
+#print axioms TensorWaves.full_domain
+#print axioms TensorWaves.phase_formula
+#print axioms TensorWaves.dynamics
+#print axioms TensorWaves.planck_scale_graviton_dispersion

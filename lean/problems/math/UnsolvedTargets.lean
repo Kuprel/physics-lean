@@ -669,9 +669,9 @@ def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
       Real.log (volume n 0 x)}) atTop (𝓝 1)
 
--- Solved. GravitonDispersion.md derives ω from a free spin-two Hamiltonian
--- and bounds the error uniformly over the cutoffs. The written proof
--- awaits formalization.
+-- Solved. TensorWaves.planck_scale_graviton_dispersion constructs the free
+-- spin-two Hamiltonian and proves this bound for all regulators.
+-- See checks/CheckSolvedTargets.lean and GravitonDispersion.md.
 def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
   ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
     let q := G * h * p^2

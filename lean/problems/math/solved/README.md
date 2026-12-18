@@ -54,6 +54,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 30b | [The dispersion law and uniform bound](30b-dispersion-law.md) | [Proof](../../../math/DispersiveCutoffs.lean) |
 | 30c | [All symmetric sectors and their energy operator](30c-symmetric-energy.md) | [Proof](../../../math/SymmetricEnergy.lean) |
 | 30d | [Resolving each mode by packets](30d-tensor-packets.md) | [Proof](../../../math/TensorPackets.lean) |
+| 30e | [A unitary spin-two model with uniform dispersion](30e-graviton-dispersion.md) | [Proof](../../../math/GravitonDispersion.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
