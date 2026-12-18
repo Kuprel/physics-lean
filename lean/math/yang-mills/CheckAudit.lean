@@ -1,7 +1,7 @@
 import CheckSlide
 import CheckCutoff
 import CheckBands
-import CheckSmallTurns
+import CheckLinkCost
 import CheckCuts
 import CheckPanels
 
