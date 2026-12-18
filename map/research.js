@@ -15,7 +15,7 @@ window.MAP_RESEARCH = [
       t: "Quantum capacity of the depolarizing channel", target: "depolarizing",
       related: ["quantum-erasure-capacity","quantum-error-correction","finite-quantum-reconstruction","perfect-readout-capacity"] },
     { id: "magic-state-threshold", n: "Magic states", l: "Can distillation beat|the five-qubit limit?",
-      t: "Beating the five-qubit magic state distillation threshold", target: "magicStateThreshold",
+      t: "Beating the five-qubit threshold for T-type magic state distillation", target: "magicStateThreshold",
       related: ["bloch-ball-qubit","qubit-register-reconstruction","quantum-error-correction"], src: ["bravyi2005"] },
     { id: "toric-code-threshold", n: "Toric code", l: "Toric code at 10.8%|phase error rate",
       t: "Decoding the toric code at a 10.8% phase error rate", target: "toricCodeThreshold",
@@ -63,12 +63,6 @@ window.MAP_RESEARCH = [
       related: ["yang-mills-equations","charge-lie-algebra","gauge-vertices"], src: ["anagnostopoulos2020"] },
   ] },
   { name: "Cosmology", questions: [
-    { id: "planck-scale-graviton-dispersion", n: "Graviton speed", l: "Graviton dispersion|at the Planck scale",
-      t: "Planck-scale corrections to graviton dispersion", target: "dispersion",
-      related: ["light-and-gravity-wave-speed","collider-gravity-bound"] },
-    { id: "cosmic-initial-conditions", n: "Time arrow", l: "Cosmic initial data|and entropy growth",
-      t: "Entropy growth from a cosmological boundary rule", target: "entropyArrow",
-      related: ["gibbs-entropy-maximum","quantum-entropy"] },
     { id: "scalar-dark-matter", n: "Dark matter", l: "Testing scalar|dark matter",
       t: "Testing a scalar dark matter model", target: "scalarMatter",
       related: ["pair-freeze-out","leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
@@ -112,10 +106,9 @@ window.MAP_RESEARCH.forEach(({ name, questions }, column) => {
 
 // Existing bookmarks to former topic boxes.
 window.MAP_TOPICS = {
-  "planck-scale-physics": ["planck-scale-graviton-dispersion"],
   "holographic-theory": ["exact-ads-cft"],
   "interacting-fields": ["yang-mills-gap","qcd-confinement"],
   "information-paradox": ["black-hole-evaporation-unitarity"],
-  "our-universe": ["cosmological-horizon","cosmic-initial-conditions"],
+  "our-universe": ["cosmological-horizon"],
   "dark-sector": ["scalar-dark-matter","heavy-neutrino-baryogenesis"]
 };

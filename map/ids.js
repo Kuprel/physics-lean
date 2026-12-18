@@ -255,7 +255,6 @@
     'anomalies': 'gauge-anomaly-cancellation',
     'formula': 'leading-gravity-matter-action',
     // Open problems
-    'planck-dynamics': 'planck-scale-graviton-dispersion',
     'critical-ising': 'critical-3d-ising-limit',
     'atomic-scattering': 'atomic-radiative-decay',
     'dark-matter': 'scalar-dark-matter',
@@ -269,6 +268,8 @@
 
   // Reclassified questions retain a permanent TODO ID and their original Lean statement.
   const proofTargets = Object.freeze({
+    'cosmic-initial-conditions': { parent: 'gibbs-entropy-maximum', target: 'entropyArrow', aliases: [] },
+    'planck-scale-graviton-dispersion': { parent: 'light-and-gravity-wave-speed', target: 'dispersion', aliases: ['planck-dynamics', 'planck-scale-physics'] },
     'cp-violation-three-families': { parent: 'leading-gravity-matter-action', target: 'families', aliases: ['particle-content', 'why-this-cast'] },
     'single-measurement-outcome': { parent: 'projective-measurement', target: 'stableRecords', aliases: ['measurement-outcomes', 'measurement'] },
     'correlated-bath-heat-cost': { parent: 'capture-record-bound', target: 'correlatedBaths', aliases: ['heat-cost'] },
