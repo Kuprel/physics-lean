@@ -2693,6 +2693,7 @@ import math.WilsonLaplace
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMass
+import math.WilsonMixture
 import math.WilsonMoments
 import math.WilsonNoise
 import math.WilsonPatchLoss
