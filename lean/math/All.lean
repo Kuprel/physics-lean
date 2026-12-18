@@ -2686,6 +2686,7 @@ import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMass
 import math.WilsonMoments
+import math.WilsonPatchLoss
 import math.WilsonPatches
 import math.WilsonPath
 import math.WilsonPlaquette
