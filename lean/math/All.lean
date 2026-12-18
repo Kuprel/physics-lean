@@ -2741,6 +2741,7 @@ import math.WilsonReflection
 import math.WilsonRegions
 import math.WilsonReplica
 import math.WilsonResampling
+import math.WilsonRestoration
 import math.WilsonRigidity
 import math.WilsonSelection
 import math.WilsonSeparation
