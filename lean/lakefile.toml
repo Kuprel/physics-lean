@@ -9,3 +9,7 @@ rev = "v4.33.0"
 
 [[lean_lib]]
 name = "FromAxioms"
+
+[[lean_lib]]
+name = "math"
+globs = ["math.+"]

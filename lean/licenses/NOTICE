@@ -1,0 +1,39 @@
+Uniform average mixing on paths with 4p − 1 vertices
+Brett Kuprel, 2026
+
+This project includes material adapted from The Omega Institute's
+trureturing project, distributed under the Apache License, Version 2.0.
+The license text is in Apache-2.0.txt. The upstream snapshot is
+https://github.com/the-omega-institute/trureturing/tree/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S3
+
+The following paths are relative to that snapshot.
+
+math/PathWalk.lean
+  Quantum/Dynamics/PathUniformMixing/Projectors.lean
+  Quantum/Dynamics/PathUniformMixing/ProjectorMixing.lean
+  Quantum/Dynamics/EnergyEigenstateStationarity.lean
+  QuantumBounds/ReferenceFrame/TopEigenspace.lean
+  Extracted and combined the sine-mode and matrix-exponential proofs with
+  the full ordered-pair sufficiency argument. Adjusted imports, namespaces,
+  decidability and tactics for Mathlib 4.33.
+
+math/PhaseOrbits.lean
+  Fourier/TorusOrbitClosure.lean
+  Fourier/WeightedPhaseRelationLattice.lean
+  Quantum/Dynamics/PathUniformMixing/PositiveTimeConvexity.lean
+  Quantum/Dynamics/PathUniformMixing/PositiveOrbitTransfer.lean
+  Extracted the torus character theorem, the real-flow criterion, convex
+  transfer, and the relative-interior result for a full-support mean.
+  Changed namespaces and imports and adapted the relative-interior proof
+  and isometry arguments to Mathlib 4.33.
+
+A60/Transfer.lean
+  Quantum/Dynamics/PathUniformMixing/PositiveOrbitTransfer.lean
+  Adapted the orbit subgroup and Haar averaging proof to the 4p frequencies
+  and moment coordinates. Instantiated the transfer with the new phase law.
+
+The Apache-2.0 terms apply to these three files. The other original source
+code is provided under the MIT license in LICENSE. The article and its
+typesetting source are separate from the software licenses.
+
+The path projector and phase-orbit modules now use shared mathematical namespaces.
