@@ -6,11 +6,11 @@ import math.EvaporationStatement
 /-!
 # Physical problem statements
 
-IDs U19–U30 follow the physical problems in `todo.txt`. These targets
-refer to a particular theory, calibration, operational protocol, or
-comparison with measured data. A solution has to construct the inputs
-from the same physical model and justify the stated regime. Freely
-choosing functions with the desired values does not establish the claim.
+These targets require observations, calibrated instruments or rules for
+which preparations and measurements an observer can physically realize.
+The registry links the open problems in `todo.txt` to their predicates.
+A solution must derive the predictions from the model and justify the
+regime where they apply.
 -/
 
 open Theory Filter Set
@@ -43,30 +43,6 @@ def imperfectDecoding (w : ℕ) (ε I ΔA G h : ℝ) : Prop :=
 def saturation (s : ℕ → ℝ) (W : ℕ → ℕ) : Prop :=
   Tendsto s atTop atTop ∧ (∀ n, 0 < W n ∧ Real.log (W n) ≤ s n) ∧
   Tendsto (fun n => Real.log (W n) / s n) atTop (𝓝 1)
-
--- U25. Take 3L/(2G) ≥ 1. Modes are restricted to the common invariant domain. B and O act on boundary and bulk.
-def virasoro {D : Type} [AddCommGroup D] [Module ℝ D] (modes : ℤ → D → D) (c : ℝ) : Prop :=
-  ∀ m n : ℤ, ∀ v, modes m (modes n v) - modes n (modes m v) =
-    ((m : ℝ) - n) • modes (m+n) v +
-    (if m+n = 0 then (c / 12 * ((m : ℝ)^3 - m)) • v else 0)
-
--- U25 bulk-boundary-stress-matching
-def boundaryCode {D H K : Type} [AddCommGroup D] [Module ℝ D]
-    (L G : ℝ) (left right : ℤ → D → D)
-    (wedge : Set (K → K)) (interval : Set (H → H)) (isometries : Set (K → H))
-    (centralCharge : ℝ) : Prop :=
-  centralCharge = 3 * L / (2 * G) ∧ virasoro left centralCharge ∧
-  virasoro right centralCharge ∧ (∀ i j v, left i (right j v) = right j (left i v)) ∧
-  ∃ V ∈ isometries, ∀ O ∈ wedge, ∃ B ∈ interval, ∀ x, B (V x) = V (O x)
-
--- U30. Use the two independently defined physical spaces at fixed N and matched couplings.
--- U30 exact-ads-cft
-def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
-    [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
-    (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)
-    (B : Obs → K → K) (Z W : Src → ℂ) : Prop :=
-  ∃ T : H ≃ₗᵢ[ℂ] K, T Ω = ω ∧ (∀ t x, T (U t x) = V t (T x)) ∧
-    (∀ i x, T (A i x) = B i (T x)) ∧ ∀ j, Z j = W j
 
 -- U26. The readable code sizes are computed in the same expanding geometry.
 -- U26 cosmological-horizon
@@ -105,52 +81,6 @@ def strongCP (V : Mat (Fin 3)) (φ limit : ℝ) (potential dipole : ℝ → ℝ 
   cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
     ∀ a, IsMinOn (potential θ) univ a →
       (∃ k : ℤ, θ + φ + a = 2 * Real.pi * k) ∧ |dipole θ a| ≤ limit
-
--- U29. Use the 3+1 dimensional spectrum with continuous-spin radius ρ and scalar
--- mass m. Supply the physical channels and residues, the Wigner action, and
--- the common analytic sheets of each candidate before testing the amplitudes.
--- The soft prescription gives the regulated amplitude as the cutoff ε falls.
--- For S = 1 + iT, cut j k is the phase-space contraction of Tⱼ† with Tₖ.
--- split j k contracts the two lower-point amplitudes over the pole states.
-structure ScatteringData (Channel Motion Pole : Type) where
-  mixed : Set Channel
-  act : Motion → Channel → Channel
-  phase : Motion → Channel → ℂ
-  reverse : Channel → Channel
-  crossed : Channel → Channel
-  crossingPhase : Channel → ℂ
-  sheet : Channel → Set ℂ
-  physicalPoint : Channel → ℂ
-  crossedPoint : Channel → ℂ
-  poleChannel : Pole → Channel
-  polePoint : Pole → ℂ
-  connected : ℕ → Channel → ℂ
-  regulated : ℝ → ℕ → Channel → ℂ
-  full : ℕ → Channel → ℂ
-  cut : ℕ → ℕ → Channel → ℂ
-  split : ℕ → ℕ → Pole → ℂ
-
--- U29 continuous-spin-scattering
-def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
-    (models : ℝ → ℝ → Set (ScatteringData Channel Motion Pole)) : Prop :=
-  0 < ρ ∧ 0 < m ∧ ∃ T ∈ models ρ m,
-    (∃ n, ∃ c ∈ T.mixed, T.connected n c ≠ 0) ∧
-    ∀ n : ℕ, ∃ F : Channel → ℂ → ℂ,
-      (∀ c, IsOpen (T.sheet c) ∧ IsConnected (T.sheet c) ∧
-        AnalyticOnNhd ℂ (F c) (T.sheet c) ∧
-        T.physicalPoint c ∈ closure (T.sheet c) ∧ T.crossedPoint c ∈ closure (T.sheet c) ∧
-        Tendsto (F c) (𝓝[T.sheet c] (T.physicalPoint c)) (𝓝 (T.connected n c)) ∧
-        Tendsto (F c) (𝓝[T.sheet c] (T.crossedPoint c))
-          (𝓝 (T.crossingPhase c * T.connected n (T.crossed c))) ∧
-        Tendsto (fun ε => T.regulated ε n c) (𝓝[>] 0) (𝓝 (T.connected n c)) ∧
-        (∀ g, T.connected n (T.act g c) = T.phase g c * T.connected n c) ∧
-        -Complex.I * (T.full n c - star (T.full n (T.reverse c))) =
-          ∑ j ∈ Finset.range (n+1), T.cut j (n-j) c) ∧
-      ∀ p, let c := T.poleChannel p
-           let z₀ := T.polePoint p
-           z₀ ∈ closure (T.sheet c) ∧ z₀ ∉ T.sheet c ∧
-           Tendsto (fun z => (z-z₀) * F c z) (𝓝[T.sheet c] z₀)
-             (𝓝 (∑ j ∈ Finset.range (n+1), T.split j (n-j) p))
 
 -- U19. One pair (scalar mass, portal coupling) must fit all independently fixed data.
 -- U19 scalar-dark-matter
@@ -193,13 +123,6 @@ def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
       ∀ body, Tendsto (newton scheme shift body) atTop (𝓝 G)
 
 /-! ## Quantum gravity -/
-
--- U23. p is the wave number magnitude. The constants must work at every regulator.
--- U23 planck-scale-graviton-dispersion
-def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
-  ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
-    let q := G * h * p^2
-    0 < q → q ≤ q₀ → |ω r p ^ 2 / p^2 - 1 - α * q| ≤ C * q^2
 
 -- Finite packet benchmark retained for CheckShellEvaporation.lean.
 -- The final isometry and entropy come from the sequential emission maps.
@@ -247,13 +170,6 @@ def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
 
 -- Existence must be established independently of either verdict.
 def evaporationRealizable : Prop := EvaporationStatement.Realizable
-
--- U21. μ is supplied by the boundary rule. volume is evaluated on the evolved cell.
--- U21 cosmic-initial-conditions
-def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧
-    Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
-      Real.log (volume n 0 x)}) atTop (𝓝 1)
 
 end UnsolvedTargets
 end

@@ -262,6 +262,44 @@ qcd-confinement
   correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
   bounds on the mass ratio.
 
+cosmic-initial-conditions
+  There exists a family of expanding cosmologies indexed by size N with dynamics,
+  finite phase-space partitions and a boundary rule inducing the initial
+  probability law without conditioning on low entropy. For S(t) equal to the log
+  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
+  ≥ cN] → 1 as N → ∞.
+
+planck-scale-graviton-dispersion
+  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
+  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
+  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
+  fixed by the dynamics uniformly over regulators.
+
+bulk-boundary-stress-matching
+  In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
+  positive-energy unitary boundary representation with two commuting Virasoro
+  algebras of central charge c on a common invariant dense domain. For a fixed
+  regulator, interval algebra and family of bulk codes K, the optimal dimension is
+  D = sup{dim K ∣ ∃ isometry V from K to the boundary, ∀ wedge operators O, ∃
+  interval operator B with BV = VO}. A finite sharp bound requires an attaining
+  code and an upper bound for all such codes. D = ∞ means admissible dimensions
+  are unbounded.
+
+continuous-spin-scattering
+  For fixed continuous-spin radius ρ > 0 and scalar mass m > 0 in 3+1 dimensions,
+  a theory exists with nonzero connected scattering between these species. At
+  every perturbative order it obeys Poincaré covariance, unitarity, crossing on a
+  specified connected analytic domain, factorization at physical poles and a
+  regulator-independent soft limit.
+
+exact-ads-cft
+  For each finite N ≥ 2 at matched couplings, the independently constructed
+  physical Hilbert spaces of type IIB theory on AdS₅ × S⁵ with N flux units and
+  four-dimensional N = 4 SU(N) super Yang–Mills admit a unitary map matching
+  vacua, intertwining time evolution and conjugating the specified bulk
+  observables to their boundary partners. Normalized generating functionals agree
+  for every smooth compactly supported source.
+
 PHYSICS SOLVED
 ==============
 
@@ -467,25 +505,12 @@ heavy-neutrino-baryogenesis
   bath yield a limiting baryon number per photon in the supplied positive
   interval, starting in thermal equilibrium with zero baryon asymmetry.
 
-cosmic-initial-conditions
-  There exists a family of expanding cosmologies indexed by size N with dynamics,
-  finite phase-space partitions and a boundary rule inducing the initial
-  probability law without conditioning on low entropy. For S(t) equal to the log
-  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
-  ≥ cN] → 1 as N → ∞.
-
 strong-cp
   There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
   nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare
   angle θ, each global vacuum minimum satisfies θ + arg det(MᵤM_d) + a = 0 mod 2π.
   At each minimum the neutron electric dipole moment obeys an independently fixed
   experimental upper bound.
-
-planck-scale-graviton-dispersion
-  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
-  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
-  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
-  fixed by the dynamics uniformly over regulators.
 
 black-hole-evaporation-unitarity
   Does black-hole evaporation return the entire quantum state of the collapsing
@@ -515,18 +540,9 @@ black-hole-evaporation-unitarity
   reference system R of finite dimension. This includes relative phases
   between states with identical asymptotic charges. A thermal spectrum or
   one Page curve is insufficient. A counterexample must meet the same
-  collapse, radiation and limit requirements. See lean/EvaporationProblem.md
-  for a precise scalar and gravity formulation and the remaining obligations.
-
-bulk-boundary-stress-matching
-  In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
-  positive-energy unitary boundary representation with two commuting Virasoro
-  algebras of central charge c on a common invariant dense domain. For a fixed
-  regulator, interval algebra and family of bulk codes K, the optimal dimension is
-  D = sup{dim K ∣ ∃ isometry V from K to the boundary, ∀ wedge operators O, ∃
-  interval operator B with BV = VO}. A finite sharp bound requires an attaining
-  code and an upper bound for all such codes. D = ∞ means admissible dimensions
-  are unbounded.
+  collapse, radiation and limit requirements. See lean/math/EvaporationStatement.lean
+  for the calibrated tests and lean/math/EvaporationProblem.lean for the
+  conditions on the dynamics.
 
 cosmological-horizon
   Let a future-complete observer in a spacetime without an AdS boundary approach
@@ -565,18 +581,3 @@ vacuum-energy-gravity
   the observed weak-field response to ordinary massive bodies with spatially
   varying stress trace. Recover the measured Newton constant and the
   radiation- and matter-dominated eras of cosmic expansion.
-
-continuous-spin-scattering
-  For fixed continuous-spin radius ρ > 0 and scalar mass m > 0 in 3+1 dimensions,
-  a theory exists with nonzero connected scattering between these species. At
-  every perturbative order it obeys Poincaré covariance, unitarity, crossing on a
-  specified connected analytic domain, factorization at physical poles and a
-  regulator-independent soft limit.
-
-exact-ads-cft
-  For each finite N ≥ 2 at matched couplings, the independently constructed
-  physical Hilbert spaces of type IIB theory on AdS₅ × S⁵ with N flux units and
-  four-dimensional N = 4 SU(N) super Yang–Mills admit a unitary map matching
-  vacua, intertwining time evolution and conjugating the specified bulk
-  observables to their boundary partners. Normalized generating functionals agree
-  for every smooth compactly supported source.

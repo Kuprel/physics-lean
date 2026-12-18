@@ -5,10 +5,11 @@ import math.ManyBitPauli
 /-!
 # Mathematical problem statements
 
-IDs U1–U18 follow the mathematical problems in `todo.txt`. The tests
-are propositions about the specified mathematical objects. A statement
-may be open or false. The definitions also include earlier benchmarks and
-shared notation used in the physical problems.
+These targets ask for constructions, bounds or equivalences in specified
+mathematical models. Their parameters need no calibration against observed
+data. The registry links the open problems in `todo.txt` to their predicates.
+The definitions also include earlier benchmarks and notation shared
+with the physical problems.
 -/
 
 open Theory Filter Set
@@ -613,6 +614,103 @@ def bfssThermalEnergy (levels : ℕ → ℝ → ℕ → ℝ) : Prop :=
       observableLimit atTop (fun (N : ℕ) (r : ℝ) =>
         0 < N ∧ ∃ E : ℝ, BFSS.thermalEnergy (levels N μ) T E ∧
           r = E / ((N : ℝ)^2 * T ^ (14 / 5 : ℝ))))) BFSS.coefficient
+
+/-! ## Cosmology, gravity and scattering -/
+
+-- U21. Construct the expanding models, partitions and boundary rule
+-- independently of the desired entropy increase. μ is the induced law
+-- and volume is evaluated on the cell reached by the dynamics.
+-- U21 cosmic-initial-conditions
+def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧
+    Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
+      Real.log (volume n 0 x)}) atTop (𝓝 1)
+
+-- U23. Derive ω from the microscopic Hamiltonian for wave number p.
+-- The expansion coefficients and error bound must work at every regulator.
+-- U23 planck-scale-graviton-dispersion
+def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
+  ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
+    let q := G * h * p^2
+    0 < q → q ≤ q₀ → |ω r p ^ 2 / p^2 - 1 - α * q| ≤ C * q^2
+
+-- U25. For 3L/(2G) ≥ 1 restrict the modes to the common invariant domain.
+-- This tests one proposed code. Positivity of energy, the representation
+-- and optimality among all admissible codes remain separate obligations.
+def virasoro {D : Type} [AddCommGroup D] [Module ℝ D] (modes : ℤ → D → D) (c : ℝ) : Prop :=
+  ∀ m n : ℤ, ∀ v, modes m (modes n v) - modes n (modes m v) =
+    ((m : ℝ) - n) • modes (m+n) v +
+    (if m+n = 0 then (c / 12 * ((m : ℝ)^3 - m)) • v else 0)
+
+-- U25 bulk-boundary-stress-matching
+def boundaryCode {D H K : Type} [AddCommGroup D] [Module ℝ D]
+    (L G : ℝ) (left right : ℤ → D → D)
+    (wedge : Set (K → K)) (interval : Set (H → H)) (isometries : Set (K → H))
+    (centralCharge : ℝ) : Prop :=
+  centralCharge = 3 * L / (2 * G) ∧ virasoro left centralCharge ∧
+  virasoro right centralCharge ∧ (∀ i j v, left i (right j v) = right j (left i v)) ∧
+  ∃ V ∈ isometries, ∀ O ∈ wedge, ∃ B ∈ interval, ∀ x, B (V x) = V (O x)
+
+-- U29. Use the 3+1 dimensional spectrum with continuous-spin radius ρ and scalar
+-- mass m. Supply the physical channels and residues, the Wigner action, and
+-- the common analytic sheets of each candidate before testing the amplitudes.
+-- The soft prescription gives the regulated amplitude as the cutoff ε falls.
+-- For S = 1 + iT, cut j k is the phase-space contraction of Tⱼ† with Tₖ.
+-- split j k contracts the two lower-point amplitudes over the pole states.
+structure ScatteringData (Channel Motion Pole : Type) where
+  mixed : Set Channel
+  act : Motion → Channel → Channel
+  phase : Motion → Channel → ℂ
+  reverse : Channel → Channel
+  crossed : Channel → Channel
+  crossingPhase : Channel → ℂ
+  sheet : Channel → Set ℂ
+  physicalPoint : Channel → ℂ
+  crossedPoint : Channel → ℂ
+  poleChannel : Pole → Channel
+  polePoint : Pole → ℂ
+  connected : ℕ → Channel → ℂ
+  regulated : ℝ → ℕ → Channel → ℂ
+  full : ℕ → Channel → ℂ
+  cut : ℕ → ℕ → Channel → ℂ
+  split : ℕ → ℕ → Pole → ℂ
+
+-- U29 continuous-spin-scattering
+def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
+    (models : ℝ → ℝ → Set (ScatteringData Channel Motion Pole)) : Prop :=
+  0 < ρ ∧ 0 < m ∧ ∃ T ∈ models ρ m,
+    (∃ n, ∃ c ∈ T.mixed, T.connected n c ≠ 0) ∧
+    ∀ n : ℕ, ∃ F : Channel → ℂ → ℂ,
+      (∀ c, IsOpen (T.sheet c) ∧ IsConnected (T.sheet c) ∧
+        AnalyticOnNhd ℂ (F c) (T.sheet c) ∧
+        T.physicalPoint c ∈ closure (T.sheet c) ∧ T.crossedPoint c ∈ closure (T.sheet c) ∧
+        Tendsto (F c) (𝓝[T.sheet c] (T.physicalPoint c)) (𝓝 (T.connected n c)) ∧
+        Tendsto (F c) (𝓝[T.sheet c] (T.crossedPoint c))
+          (𝓝 (T.crossingPhase c * T.connected n (T.crossed c))) ∧
+        Tendsto (fun ε => T.regulated ε n c) (𝓝[>] 0) (𝓝 (T.connected n c)) ∧
+        (∀ g, T.connected n (T.act g c) = T.phase g c * T.connected n c) ∧
+        -Complex.I * (T.full n c - star (T.full n (T.reverse c))) =
+          ∑ j ∈ Finset.range (n+1), T.cut j (n-j) c) ∧
+      ∀ p, let c := T.poleChannel p
+           let z₀ := T.polePoint p
+           z₀ ∈ closure (T.sheet c) ∧ z₀ ∉ T.sheet c ∧
+           Tendsto (fun z => (z-z₀) * F c z) (𝓝[T.sheet c] z₀)
+             (𝓝 (∑ j ∈ Finset.range (n+1), T.split j (n-j) p))
+
+/-! ## Exact bulk–boundary equivalence
+
+For each finite rank and matched couplings, both theories, their vacua,
+observables and source functionals must be constructed independently.
+The predicate records the required equivalence once those data are given.
+Choosing one model as a copy of the other does not settle the problem. -/
+
+-- U30 exact-ads-cft
+def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
+    (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)
+    (B : Obs → K → K) (Z W : Src → ℂ) : Prop :=
+  ∃ T : H ≃ₗᵢ[ℂ] K, T Ω = ω ∧ (∀ t x, T (U t x) = V t (T x)) ∧
+    (∀ i x, T (A i x) = B i (T x)) ∧ ∀ j, Z j = W j
 
 end UnsolvedTargets
 end
