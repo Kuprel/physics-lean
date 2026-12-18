@@ -241,6 +241,14 @@ stress test with half the exponent. Thus $Q(r)-Q(\infty)=O(e^{-\alpha r})$
 with $\alpha>0$ would exclude $(0,\alpha/8000000)$ in the selected
 spectrum. The observable is local and evaluated at a single spatial point.
 
+[CheckDensity](CheckDensity.lean) identifies the reflected energy
+density with the ordinary time-time two-point function in the Wilson
+mixture. The Wick factors cancel for this component. The common
+physical adjoint and multilinearity remove any dependence on the
+choice of microscopic representative. Reflection positivity now holds
+for finite combinations of insertions at arbitrary positive times
+and spatial positions.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
