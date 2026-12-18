@@ -163,6 +163,36 @@ def histories (w : Presentation L) : Histories A ι F where
   origin := w.origin
   translate := w.relabel
 
+section WordLimits
+variable [StarModule ℂ A] (S : ℕ → State A)
+
+include w in
+/-- A finite word is a single product of source symbols. It suffices
+to measure errors and translation drift on these words. Every linear
+combination then has a limit, with a locally cyclic vacuum whenever
+both frequency scans pass the energy test. -/
+theorem word_limit (error : List (ι × F) → ℕ → ℝ)
+    (total : ∀ x, Summable (error x))
+    (step : ∀ x n, dist ((S n).mean (word L x)) ((S (n+1)).mean (word L x)) ≤ error x n)
+    (drift : ∀ t u x, Tendsto (fun n =>
+      (S n).mean (L.move t u (word L x)) - (S n).mean (word L x)) atTop (𝓝 0)) :
+    ∃ z : State A, (∀ a, Tendsto (fun n => (S n).mean a) atTop (𝓝 (z.mean a))) ∧
+      (∀ x n, dist ((S n).mean (word L x)) (z.mean (word L x)) ≤ ∑' m, error x (n+m)) ∧
+      (EnergyWindows (histories w) z →
+        Translates z (histories w) ∧
+        InteractingStatistics.cyclic (fun i => X z (histories w) i) (apart L) z.vacuum) := by
+  have full : ∀ a, a ∈ Submodule.span ℂ (Set.range (word L)) := by rw [w.span]; simp
+  obtain ⟨h,bound⟩ := State.summable_limit S (word L) full error total step
+  refine ⟨State.pointwiseLimit S atTop h, State.tendsto_mean S atTop h, bound, fun K => ?_⟩
+  have T : Translates (State.pointwiseLimit S atTop h) (histories w) := by
+    apply K.translates
+    intro t u
+    apply (State.invariant_iff S atTop full h (L.move t u).toLinearMap).mpr
+    rintro _ ⟨x, rfl⟩
+    exact drift t u x
+  exact ⟨T, cyclicity _ _ T⟩
+end WordLimits
+
 /-- It suffices to bound changes by a summable envelope. Conversely the
 actual distances give the smallest nonnegative envelope. -/
 theorem summable_steps_iff {α X : Type*} [PseudoMetricSpace X] (f : α → ℕ → X) :

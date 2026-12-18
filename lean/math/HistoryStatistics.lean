@@ -1,6 +1,7 @@
 import math.WindowSupport
 import math.PulseStatistics
 import math.LocalVacuum
+import math.StateLimit
 
 /-!
 # From laboratory limits to the exchange law
@@ -41,8 +42,48 @@ theorem energy_floor {f : ℝ → ℂ} (h : resolved f) : positiveTime f := by
   · rw [Set.indicator_of_mem m]
   · rw [Set.indicator_of_notMem m,not_not.mp (mt h m),zero_mul]
 
+/-- The finite-window test characterizes positive time spectra. The
+reverse implication uses the supported measure itself. -/
+theorem resolved_iff {f : ℝ → ℂ} : resolved f ↔ positiveTime f := by
+  refine ⟨energy_floor, ?_⟩
+  rintro ⟨S, hS⟩
+  exact ⟨S.μ, S.w, S.finite, S.moment, fun _ _ _ =>
+    integral_nonneg_of_ae (ae_restrict_of_ae S.support), hS⟩
+
 variable {A ι F : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
     [AddCommGroup F] [Module ℂ F] (B : Histories A ι F)
+
+structure EnergyWindows (s : State A) : Prop where
+  along₁ : ∀ (v : s.model.F) a u,
+    resolved (fun t => inner ℂ v (s.model.j (B.move t u a)))
+  along₂ : ∀ (v : s.model.F) a t,
+    resolved (fun u => inner ℂ v (s.model.j (B.move t u a)))
+
+theorem EnergyWindows.translates {s : State A} (K : EnergyWindows B s)
+    (same : ∀ t u a, s.mean (B.move t u a) = s.mean a) : Translates s B :=
+  ⟨same, fun v a u => energy_floor (K.along₁ v a u),
+    fun v a t => energy_floor (K.along₂ v a t)⟩
+
+section Net
+variable {J : Type*} (S : J → State A) (l : Filter J) [l.NeBot]
+  (h : State.ConvergesAlong S l)
+
+structure FramesAlong : Prop where
+  uniform : ∀ t u a, Tendsto
+    (fun k => (S k).mean (B.move t u a) - (S k).mean a) l (𝓝 0)
+  windows : EnergyWindows B (State.pointwiseLimit S l h)
+
+/-- Vanishing drift and two window tests are necessary and sufficient
+for the two positive-energy translations of the limiting state. -/
+theorem frames_iff :
+    FramesAlong B S l h ↔ Translates (State.pointwiseLimit S l h) B := by
+  constructor
+  · exact fun K => K.windows.translates B fun t u a =>
+      (State.equal_iff S l h _ _).mpr (K.uniform t u a)
+  · exact fun T => ⟨fun t u a => (State.equal_iff S l h _ _).mp (T.stationary t u a),
+      fun v a u => resolved_iff.mpr (T.future₁ v a u),
+      fun v a t => resolved_iff.mpr (T.future₂ v a t)⟩
+end Net
 
 section Law
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : ModelOperations.Operations W}
@@ -72,6 +113,14 @@ theorem exchange : Law B s T D E := by
   intro hz
   rw [← s.pair,← s.create,hz,LinearMap.zero_apply,inner_zero_left,Complex.zero_re] at hv
   exact lt_irrefl 0 hv
+/-- A single limit and translation law work for every port. Choosing
+an actual implementation of a port is a separate question. -/
+theorem limit_exchange {J : Type*} (S : J → State A) (l : Filter J) [l.NeBot]
+    (h : State.ConvergesAlong S l) (K : FramesAlong B S l h) :
+    ∃ z : State A, (∀ a, Tendsto (fun i => (S i).mean a) l (𝓝 (z.mean a))) ∧
+      ∃ T : Translates z B, ∀ D : Port O, Law B z T D E :=
+  ⟨State.pointwiseLimit S l h, State.tendsto_mean S l h, (frames_iff B S l h).mp K,
+    fun D => exchange B _ _ D E⟩
 end Law
 end
 end Theory.HistoryStatistics

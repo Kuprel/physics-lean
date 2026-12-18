@@ -581,6 +581,7 @@ import math.EntropicUncertainty
 import math.EntropyArrays
 import math.EntropyBalance
 import math.EntropyContinuity
+import math.EntropyExtension
 import math.EntropyMixing
 import math.EntropyObstruction
 import math.EntropyReadings
@@ -2361,6 +2362,7 @@ import math.StateCount
 import math.StateEffects
 import math.StateExtension
 import math.StateFromTests
+import math.StateLimit
 import math.StaticBounds
 import math.StaticEinstein
 import math.StaticExperiments

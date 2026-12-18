@@ -39,11 +39,9 @@ variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
 
 theorem convergent (error : A → ℕ → ℝ) (total : ∀ a, Summable (error a))
     (step : ∀ a n, dist (average rules P a n) (average rules P a (n+1)) ≤ error a n) :
-    converges rules P := by
-  intro a
-  apply cauchySeq_tendsto_of_complete
-  apply cauchySeq_of_summable_dist
-  exact Summable.of_nonneg_of_le (fun _ => dist_nonneg) (step a) (total a)
+    converges rules P :=
+  (State.summable_limit (finiteState rules P) id
+    (fun a => Submodule.subset_span (Set.mem_range_self a)) error total step).choose
 
 /-- Agreement up to a vanishing calibration error suffices for
 invariance of the reconstructed state under every shift. -/
@@ -51,10 +49,8 @@ theorem stationary (conv : converges rules P) (shift : ℝ → ℝ → A → A)
     (same : ∀ t u a, Tendsto (fun n => average rules P (shift t u a) n -
       average rules P a n) atTop (𝓝 0)) :
     ∀ t u a, (LaboratoryLimit.limit rules P conv).mean (shift t u a) =
-      (LaboratoryLimit.limit rules P conv).mean a := by
-  intro t u a
-  exact sub_eq_zero.mp (tendsto_nhds_unique
-    ((moments rules P conv _).sub (moments rules P conv a)) (same t u a))
+      (LaboratoryLimit.limit rules P conv).mean a :=
+  fun t u a => (State.equal_iff (finiteState rules P) atTop conv _ _).mpr (same t u a)
 end Histories
 end
 end Theory.LaboratorySpectra

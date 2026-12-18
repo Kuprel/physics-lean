@@ -139,9 +139,10 @@ theorem cluster {Q : Panel systems D} {B : Lab D ι F}
       Translates z (histories b) := by
   obtain ⟨z,hz⟩ := LaboratoryCluster.experiments generated rules (samples q)
   have h := clocks z hz
-  exact ⟨z,hz,comparison_iff.mp (shifts z hz), fun v a u =>
-    energy_floor (resolution stable copies (h.first v a u)),fun v a t =>
-    energy_floor (resolution stable copies (h.second v a t))⟩
+  have windows : EnergyWindows (histories b) z :=
+    ⟨fun v a u => resolution stable copies (h.first v a u),
+      fun v a t => resolution stable copies (h.second v a t)⟩
+  exact ⟨z,hz,windows.translates _ (comparison_iff.mp (shifts z hz))⟩
 end Bounded
 end HistoryReadings
 end
