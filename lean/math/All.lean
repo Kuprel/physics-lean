@@ -2700,6 +2700,7 @@ import math.WilsonFiniteGap
 import math.WilsonFlux
 import math.WilsonForms
 import math.WilsonFrequency
+import math.WilsonGasExchange
 import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonHankel
