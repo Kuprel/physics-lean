@@ -51,9 +51,16 @@ do
   printf '%s\t%s\n' "$src" ".lake/build/lib/lean/${src%.lean}.olean"
 done > .lake/audit/manifest.tsv
 lake env lean --run checks/ProofIndex.lean .lake/audit/manifest.tsv .lake/audit/graph.tsv
-python3 checks/results.py --graph .lake/audit/graph.tsv \
+python3 checks/results.py --foundation-only --graph .lake/audit/graph.tsv \
   --sources .lake/audit/sources.tsv --conditions .lake/audit/conditions.tsv
 ```
+
+The foundation export omits separately built projects. `--foundation-only`
+reports each such open target and checks its registry entry against its
+source. It still requires compiled proofs for every selected result and
+compiled definitions for the foundation inputs and problem roots. Omit
+the flag to require compiled entries for all targets, including the
+[Wilson target](problems/math/yang-mills/UnsolvedTargets.lean).
 
 `--sources` traces types, constructor fields, definitions and proofs through
 private helpers. It includes conditions proved in a conclusion.

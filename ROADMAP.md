@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,546 modules and 290,358 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 22,986 named math proofs passed this check. |
+| Physics → math | The math library reached 2,565 modules and 291,840 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,120 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -22,7 +22,7 @@ for the identifiers currently in the source tree.
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 256 numbered predicates. A single frame comparison for a photon interference experiment supplies the two mode identities. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,751 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,421 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,770 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,609 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -166,6 +166,39 @@ gives decoupling from an arbitrary reference. A [sweep](lean/math/HorizonChannel
 gives sufficient conditions for the budget. With outward flux one must
 account for the lost entropy separately. These theorems neither extend
 the spacetime through the singularity nor establish a physical area law.
+
+## Holography in finite quantum systems
+
+An [isometric code](lean/math/HolographicCode.lean) recovers the logical
+state on one boundary region exactly when its complement reveals no
+information about the input. One [maximally entangled test](lean/math/HolographicReference.lean)
+or [d + 1 relative entropy tests](lean/math/BoundaryRelativeEntropy.lean)
+suffice for a d-dimensional input. [Wiring in a reference](lean/math/EntanglementWedge.lean)
+extends these tests to operators on one logical subsystem.
+
+For two complementary logical factors the following conditions are
+equivalent, with all states allowed, including mixed and entangled ones.
+
+* Both operator algebras can be [reconstructed](lean/math/BoundaryAlgebra.lean)
+  on their respective boundary regions.
+* Both [boundary entropies](lean/math/HolographicConverse.lean) equal
+  the respective logical entropies plus the same affine correction.
+* Both pairs of corresponding [relative entropies](lean/math/HolographicBalance.lean)
+  agree for every pair of input states.
+
+The [correction](lean/math/HolographicArea.lean) is forced to be constant
+on this factor code. It is the entanglement entropy of any encoded product
+basis vector. An error of at most ε nats for all states gives a
+[trace distance bound](lean/math/ChannelRigidity.lean) of 2√ε between
+outputs above the same logical marginal.
+
+[Explicit codes](lean/math/HolographicEncoding.lean) realize any correction
+s ≥ 0 with [exactly ⌈exp s⌉ extra levels per side](lean/math/BoundaryDimension.lean)
+at minimum. Matching the correction to the geodesic length divided by
+4G on a [regulated AdS interval](lean/math/BoundaryScaling.lean) gives the
+power law (ℓ/ε)^(c/3) with a ratio tending to one. Each cutoff can have
+its own code. This leaves the independent continuum theories and the
+exact duality in U23 open.
 
 ## Next mathematical work
 

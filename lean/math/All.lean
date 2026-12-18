@@ -174,9 +174,13 @@ import math.BosonLadder
 import math.BosonSeries
 import math.BosonSource
 import math.BosonTotal
+import math.BoundaryAlgebra
 import math.BoundaryCutoffs
 import math.BoundaryDensity
+import math.BoundaryDimension
 import math.BoundaryReadings
+import math.BoundaryRelativeEntropy
+import math.BoundaryScaling
 import math.BoundaryTransport
 import math.BoundedCutApproximation
 import math.BoundedInteraction
@@ -270,7 +274,9 @@ import math.ChainLaw
 import math.ChainSpace
 import math.ChainTube
 import math.ChannelDistance
+import math.ChannelExtension
 import math.ChannelReadings
+import math.ChannelRigidity
 import math.ChannelWords
 import math.CharacteristicForm
 import math.ChargeModes
@@ -537,6 +543,7 @@ import math.EnergySlice
 import math.EnergyTests
 import math.Entanglement
 import math.EntanglementCut
+import math.EntanglementWedge
 import math.EntropicUncertainty
 import math.EntropyArrays
 import math.EntropyBalance
@@ -544,6 +551,7 @@ import math.EntropyContinuity
 import math.EntropyMixing
 import math.EntropyReadings
 import math.EntropyResolvent
+import math.EntropyRigidity
 import math.EntropySignals
 import math.EntropySlope
 import math.EntropySplitting
@@ -895,6 +903,13 @@ import math.HilbertClocks
 import math.HistoryReadings
 import math.HistoryStatistics
 import math.Holevo
+import math.HolographicArea
+import math.HolographicBalance
+import math.HolographicCode
+import math.HolographicConverse
+import math.HolographicEncoding
+import math.HolographicEntropy
+import math.HolographicReference
 import math.Holography
 import math.HomologyCuts
 import math.Horizon

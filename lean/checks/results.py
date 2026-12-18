@@ -285,12 +285,16 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("query", nargs="?", help="Find an ID, Lean name, or subject")
     cli.add_argument("--graph", type=Path, help="Check proof IDs against a ProofIndex export")
+    cli.add_argument("--foundation-only", action="store_true",
+                     help="In --graph, report separately built open targets absent from the foundation export")
     cli.add_argument("--rank", type=Path, help="Write candidate scores from --graph to a separate TSV")
     cli.add_argument("--sources", type=Path, help="Export transitive A, E and C references for each named proof")
     cli.add_argument("--conditions", type=Path,
                      help="List public proofs whose argument types contain experimental conditions")
     args = cli.parse_args()
     results = list(records())
+    if args.foundation_only and not args.graph:
+        cli.error("--foundation-only requires --graph")
     if args.rank or args.sources or args.conditions:
         if not args.graph:
             cli.error("--rank, --sources and --conditions require --graph")
@@ -300,7 +304,15 @@ def main():
     if args.graph:
         domains = {} if args.conditions else None
         public, refs, local = read_graph(args.graph, domains)
+        exported = set(local.values())
         for tag, name, source, _, _ in results:
+            # Only nested problem projects have independent builds. Treat a
+            # missing name in an included module as an error in both modes.
+            if (args.foundation_only and tag.startswith("U") and name not in local
+                    and source not in exported and source.startswith("problems/")
+                    and len(Path(source).parts) > 3):
+                print(f"{tag} checked in source only, separate build for {source}", file=sys.stderr)
+                continue
             if tag[0] in "AECU" and local.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled definition in {source}")
             if tag[0] in "MP" and public.get(name) != source:

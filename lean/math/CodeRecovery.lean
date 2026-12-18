@@ -75,7 +75,6 @@ theorem gram {A B : Matrix n m ℂ} (h : Aᴴ * A = Bᴴ * B) :
   rw [comp,LinearEquiv.apply_symm_apply]
   exact hu x
 
-
 /-- Append a fixed register. -/
 def append (q : k) : Matrix (n × k) n ℂ :=
   Matrix.of fun i j => if (j,q) = i then 1 else 0
@@ -138,7 +137,7 @@ open scoped ComplexOrder Kronecker
 variable {n m k ι : Type*} [Fintype n] [Fintype m] [Fintype k] [Fintype ι]
   [DecidableEq n] [DecidableEq m] [DecidableEq k]
 
-private theorem sum_sq {f : ι → ℂ} (h : ∑ i, f i * star (f i) = 0) (i : ι) :
+theorem sum_sq {f : ι → ℂ} (h : ∑ i, f i * star (f i) = 0) (i : ι) :
     f i = 0 := by
   have he : ∑ i, Complex.normSq (f i) = 0 := by
     apply Complex.ofReal_injective
@@ -174,7 +173,6 @@ theorem scalar_evolve {W : ι → Matrix k k ℂ} (h : ∀ i, ∃ z : ℂ, W i =
   refine ⟨∑ i, star (z i) * z i, fun ρ => ?_⟩
   simp only [evolve,hz,conjTranspose_smul,conjTranspose_one,Matrix.smul_mul,Matrix.mul_smul,
     Matrix.one_mul,Matrix.mul_one,Finset.sum_smul,mul_smul]
-
 
 /-- The linear map of a finite operator sum. -/
 def operation (K : ι → Matrix m n ℂ) : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ where
@@ -216,7 +214,6 @@ theorem composition (K : ι → Matrix m n ℂ) (A : Matrix n k ℂ) (ρ : Matri
     operation K (A * ρ * Aᴴ) = evolve (fun i => K i * A) ρ := by
   change evolve K _ = _
   simp only [evolve,conjTranspose_mul,Matrix.mul_assoc]
-
 
 end
 end Theory.QuantumCode
@@ -304,7 +301,6 @@ theorem knill_laflamme [Nonempty k] {V : Matrix n k ℂ} (hv : Vᴴ * V = 1)
     simpa only [conjTranspose_mul,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_assoc,
       ← Matrix.mul_assoc Vᴴ V,hv,Matrix.one_mul,Matrix.mul_one] using he
 
-
 theorem restores_sum [Nonempty k] {R : Decoder n k} (hR : IsChannel R)
     (A : ι → Matrix n k ℂ) (h : ∀ i, Restores R (A i)) (v : ι → ℂ) :
     Restores R (∑ i, v i • A i) := by
@@ -332,7 +328,6 @@ theorem recovery [Nonempty k] {R : Decoder n k} (hR : IsChannel R)
   rw [hR.tp,show evolve A _ = operation A _ from rfl,(channel ht).tp,trace_smul,
     trace_single_eq_same,smul_eq_mul,mul_one] at hh
   rw [he,← hh,one_smul]
-
 
 end
 end Theory.QuantumCode
