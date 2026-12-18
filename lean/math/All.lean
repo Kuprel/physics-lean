@@ -2230,6 +2230,7 @@ import math.SliceSources
 import math.SliceSplit
 import math.SliceTube
 import math.SlowRollSpectra
+import math.SmallScaleResponse
 import math.SmallestLength
 import math.SmearFourth
 import math.SmearedLattice
