@@ -1,7 +1,7 @@
 import ChallengeSpec
-import FromAxioms.WilsonClustering
-import FromAxioms.WilsonLocalization
-import FromAxioms.WilsonSpectrum
+import math.WilsonClustering
+import math.WilsonLocalization
+import math.WilsonSpectrum
 
 /-!
 # Checks against the public Wilson challenge
@@ -18,7 +18,7 @@ separation along axis zero. The spectral test uses the public time coordinate.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 

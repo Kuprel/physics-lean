@@ -1,0 +1,94 @@
+# Yang–Mills mass gap
+
+**The continuum mass gap remains open.**
+The strongest checked result is a sufficient condition on two ordinary
+Wilson partition integrals. No proof that the required integrals satisfy
+that condition along a continuum trajectory has been obtained.
+
+## Main proof obligation
+
+For each compact matrix group with simple nonabelian Lie algebra, find
+one realizing Wilson construction with the following property. Write
+$d_N$ for the inverse lattice spacing and $P(q)$ for the Haar probability
+integral of the Wilson Boltzmann weight on a periodic four-dimensional
+cube of side $q$ lattice units. Use the **same** bare coupling
+$\beta(N,m)$ for both cubes.
+
+There must be a positive integer $S$ such that for arbitrarily large
+period indices $m$, and for arbitrarily large cutoff indices $N$ at
+each such $m$, some positive integer $n\le S d_N$ satisfies
+
+$$
+74 P(2n)^{16}\le 75 P(4n).
+$$
+
+The successful $n$ may depend on both indices. The bound $S$ must be
+independent of both. A fixed-cutoff computation or a bound limited to
+strong coupling leaves this obligation open.
+
+In [CheckScale](CheckScale.lean), `Reflected.BoundedCubeTest` states
+these quantifiers and `Reflected.november_of_one_test` gives the desired
+implication. Proving the test for every realizing construction would
+also work via `Reflected.november_of_test` and the public existence input.
+The one-construction formulation is sufficient.
+
+## Checked proof path
+
+| Step | Lean result |
+| --- | --- |
+| Recover the public Wilson action and its transfer identities in all four directions | [CheckRectangle](CheckRectangle.lean), `Rectangle.square` and `Rectangle.transfer` |
+| Propagate a deficit of at most $1/75$ to exponential decay on larger even cubes | [WilsonBootstrap](../../../math/WilsonBootstrap.lean), `Transfer.exponential`, and [WilsonChain](../../../math/WilsonChain.lean) |
+| Identify the doubled-time integral with the rectangular torus | [CheckTorus](CheckTorus.lean), `Rectangle.doubled_time` and `Rectangle.shortfall_axial` |
+| Derive exponential decay in the physical period with rate $\log(300/299)/(4S)$ | [CheckScale](CheckScale.lean), `Reflected.test_exponential` |
+| Pass the estimate through the volume refinement and exclude an open interval above zero in the reconstructed Hamiltonian spectrum | [CheckPartition](CheckPartition.lean), `Reflected.partition_select`, and [CheckNovember](CheckNovember.lean) |
+
+The displayed rate bounds a partition error. The spectral argument
+chooses a separate positive gap. The conditional proofs were checked in
+a Lean session using the public definitions. The axiom audits allowed
+only `propext`, `Classical.choice` and `Quot.sound`. File-by-file builds
+and the upstream proof replay are separate verification tasks.
+
+## Alternative for multiple sectors
+
+The public simplicity condition on the Lie algebra allows disconnected
+groups. A partition ratio sensitive to vacuum multiplicity could be too
+restrictive. Investigate a time difference that cancels equal energies.
+Keep all three spatial sides at $4L$ and write $Z(t)$ for the partition
+integral of time length $t$. For $0<s<L$ consider
+
+$$
+\frac{Z(2L-2s)Z(2L+2s)-Z(2L)^2}{Z(4L)}.
+$$
+
+1. [WilsonCurvature](../../../math/WilsonCurvature.lean) proves the
+   abstract kernel estimate `shifted_estimate` for even shifts and
+   `bend_mono` for comparing shifts. [WilsonPath](../../../math/WilsonPath.lean)
+   proves composition of adjacent intervals and the empty-interval identity.
+2. Finish the specialization to local Wilson insertions. The local draft
+   is in `lean/.lake/yang-mills-resume/CheckWindow.lean` outside the build.
+   The prefix and suffix identities passed. In `piece_add` qualify
+   `WilsonChain.product` to avoid the unrelated `YangMills.product`.
+   In `periodicAt_moment` resolve the compact-space instance and prove
+   the updated time length explicitly with `Function.update_self`.
+   Recheck all dependent lemmas, including `slide_piece` and `curvature_eq`.
+3. Use the shifted estimate in the argument of `Reflected.control_box`.
+   Carry the resulting bound through the same ordered limits. A suitable
+   uniform decay estimate for this determinant would still need proof.
+
+## Verification checkpoint
+
+The public interfaces are pinned to the
+[October release](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464)
+and [November release](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317).
+`NovemberExistence` is an explicit input with the release theorem's type.
+The upstream comparator proof has not been replayed locally. Keep the
+challenge placeholder out of the imports.
+
+The December 18 verification compiled all ten October modules and all
+25 November modules against the corresponding public interfaces. An axiom
+check across the two runs covered 246 and 1,150 proof declarations,
+respectively, including generated proofs. Only the three standard Lean
+axioms occurred. The nine shared modules are counted in both runs.
+See [the instructions](README.md#verification) for the build commands.
+The [open target](../UnsolvedTargets.lean) still requires the outstanding
+estimate and the stated construction.

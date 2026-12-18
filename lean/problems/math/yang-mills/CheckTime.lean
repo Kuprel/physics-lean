@@ -1,5 +1,5 @@
 import CheckWilson
-import FromAxioms.WilsonTime
+import math.WilsonTime
 
 /-!
 # A real-time test for the mass gap of a Wilson reconstruction
@@ -13,7 +13,7 @@ temporal separation.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 

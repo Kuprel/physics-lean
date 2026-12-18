@@ -13,7 +13,7 @@ the reconstruction and the nonfree trace test with linear insertions.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 

@@ -1,5 +1,5 @@
 import CheckEnergy
-import FromAxioms.StoneSupport
+import math.StoneSupport
 
 /-!
 # The physical time generator of a Wilson reconstruction
@@ -13,7 +13,7 @@ eigenspace is identified without assuming a mass gap.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 

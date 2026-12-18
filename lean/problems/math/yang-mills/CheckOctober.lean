@@ -1,5 +1,5 @@
 import CheckHamiltonian
-import UnsolvedTargets
+import problems.math.UnsolvedTargets
 
 /-!
 # The project mass gap target for the October Wilson specification
@@ -12,7 +12,7 @@ The dynamical premise of the last theorem remains open.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 

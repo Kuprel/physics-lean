@@ -1,5 +1,5 @@
 import CheckTime
-import FromAxioms.SchwartzApprox
+import math.SchwartzApprox
 
 /-!
 # A bounded-region test for the continuum mass gap
@@ -16,7 +16,7 @@ This file does not establish that uniform bound.
 set_option autoImplicit false
 
 namespace WilsonPublicCheck
-open FromAxioms MeasureTheory Set Filter Topology
+open Theory MeasureTheory Set Filter Topology
 open scoped InnerProductSpace
 noncomputable section
 
