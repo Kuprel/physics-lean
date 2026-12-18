@@ -2694,6 +2694,7 @@ import math.WilsonDyadic
 import math.WilsonEnvelope
 import math.WilsonExchange
 import math.WilsonExchangeSum
+import math.WilsonExclusions
 import math.WilsonExpansion
 import math.WilsonExtrapolation
 import math.WilsonFiniteGap
