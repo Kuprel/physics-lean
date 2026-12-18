@@ -241,9 +241,9 @@ function orderAssumptions(text, tasks, model) {
   return [...lines.slice(0, start), ...blocks.flatMap(b => b.text), ...lines.slice(end)].join('\n');
 }
 
-// The proof graph imposes precedence, including prerequisites connected
-// through results outside this section. Solved Pure keeps the order in
-// todo.txt among ready tasks. Only Solved ranks by research links.
+// Both lists follow the difficulty order in todo.txt. Math also respects
+// transitive prerequisites. Physics tasks extend existing results, so the
+// dependencies of those results need not be dependencies of the new proofs.
 function orderSolved(text, tasks, model) {
   // Reordering within a section preserves the line offsets of later sections.
   for (const section of ['Solved Pure', 'Solved'])
@@ -254,31 +254,19 @@ function orderSolved(text, tasks, model) {
 function orderSection(text, tasks, model, section) {
   const solved = tasks.filter(t => t.section === section);
   if (solved.length < 2) return text;
-  const byReach = section === 'Solved';
-  const questions = byReach ? tasks.filter(t => t.id) : [];
-  const parents = new Set(solved.map(t => t.parent));
   const lines = text.split('\n');
   const end = lines.findIndex((line, i) => i >= solved.at(-1).line && /^(UN)?SOLVED( PURE)?$/.test(headingKey(line.trimEnd())));
   if (end < 0) throw Error('Missing heading after ' + section);
-  const blocks = solved.map((t, i) => {
-    const { ancestors, descendants } = model.info[t.parent];
-    const relevant = questions.filter(q => model.byId[q.id].related?.some(
-      id => id === t.parent || descendants.has(id)));
-    return {
-      task: t, ancestors, reach: relevant.length,
-      direct: relevant.filter(q => model.byId[q.id].related.includes(t.parent)).length,
-      dependents: [...descendants].filter(id => parents.has(id)).length,
-      lines: lines.slice(t.line - 1, solved[i + 1] ? solved[i + 1].line - 1 : end)
-    };
-  });
-  // Stable ties preserve the author's order. A named follow-up comes after
-  // its own parent task when both occur in this section.
-  if (byReach)
-    blocks.sort((a, b) => b.reach - a.reach || b.direct - a.direct || b.dependents - a.dependents);
+  const blocks = solved.map((t, i) => ({
+    task: t,
+    lines: lines.slice(t.line - 1, solved[i + 1] ? solved[i + 1].line - 1 : end)
+  }));
+  // Keep a named follow-up after its own parent task in either section.
   const ordered = lines.slice(0, solved[0].line - 1);
   while (blocks.length) {
-    const i = blocks.findIndex(({task, ancestors}) => !blocks.some(({task: prev}) =>
-      ancestors.has(prev.parent) || (task.proofId && !prev.proofId && prev.parent === task.parent)));
+    const i = blocks.findIndex(({task}) => !blocks.some(({task: prev}) =>
+      (section === 'Solved Pure' && model.info[task.parent].ancestors.has(prev.parent)) ||
+      (task.proofId && !prev.proofId && prev.parent === task.parent)));
     if (i < 0) throw Error('Cyclic dependency in ' + section);
     ordered.push(...blocks.splice(i, 1)[0].lines);
   }

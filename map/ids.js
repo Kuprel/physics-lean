@@ -270,7 +270,7 @@
   const proofTargets = Object.freeze({
     'cosmic-initial-conditions': { parent: 'gibbs-entropy-maximum', target: 'entropyArrow', aliases: [] },
     'planck-scale-graviton-dispersion': { parent: 'light-and-gravity-wave-speed', target: 'dispersion', aliases: ['planck-dynamics', 'planck-scale-physics'] },
-    'cp-violation-three-families': { parent: 'leading-gravity-matter-action', target: 'families', aliases: ['particle-content', 'why-this-cast'] },
+    'cp-violation-three-families': { parent: 'electroweak-masses-and-mixing', target: 'families', aliases: ['particle-content', 'why-this-cast'] },
     'single-measurement-outcome': { parent: 'projective-measurement', target: 'stableRecords', aliases: ['measurement-outcomes', 'measurement'] },
     'correlated-bath-heat-cost': { parent: 'capture-record-bound', target: 'correlatedBaths', aliases: ['heat-cost'] },
     'majorana-charge-quantization': { parent: 'charge-quantization-from-anomalies', target: 'neutrinoCharges', aliases: ['neutrino-charges'] },

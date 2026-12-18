@@ -86,7 +86,7 @@ window.MAP_RESEARCH = [
       t: "Static entropy inequalities in time-dependent spacetimes", target: "areaInequalities",
       related: ["ads-interval-entropy","ryu-takayanagi"] },
     { id: "black-hole-evaporation-unitarity", n: "Info escape?", l: "Is black-hole|evaporation unitary?",
-      t: "Unitary black-hole evaporation", target: "evaporationScattering",
+      t: "Do the collapse and radiation conditions force unitary evaporation?", target: "evaporationForced",
       related: ["hawking-temperature","black-hole-area-entropy","schrodinger-evolution"], src: ["hawking1975","page1976","hawking1976","almheiri2019","almheiri2021","mann2026"] },
     { id: "exact-ads-cft", n: "Exact AdS/CFT", l: "Exact AdS/CFT beyond|the semiclassical|limit",
       t: "Exact AdS/CFT beyond the semiclassical limit", target: "duality",

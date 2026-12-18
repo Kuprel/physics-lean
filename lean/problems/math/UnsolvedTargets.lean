@@ -1,3 +1,5 @@
+import math.Charges
+import math.EvaporationStatement
 import math.NoisyBell
 import math.Measurement
 import math.ManyBitPauli
@@ -5,7 +7,7 @@ import math.ManyBitPauli
 /-!
 # Mathematical problem statements
 
-U1–U21 ask for constructions, bounds or equivalences in specified
+U1–U22 ask for constructions, bounds or equivalences in specified
 mathematical models. Their parameters need no calibration against observed
 data. The registry links the open problems in `todo.txt` to their predicates.
 The definitions also include earlier benchmarks and notation shared
@@ -108,6 +110,19 @@ def areaInequalities {n : ℕ} (rt hrt : Set (Fin (2^n - 1) → ℝ)) : Prop :=
 
 def cpQuartet {n : ℕ} (V : Mat (Fin n)) : Prop :=
   ∃ i k j l, (V i j * V k l * star (V i l * V k j)).im ≠ 0
+
+-- Solved. A nonzero Majorana term acquires twice the field's phase.
+def neutrinoCharges : Prop :=
+  (∀ u e, Charges.Consistent (Charges.familyWithNeutrino u e) →
+    (∀ t : ℝ, Complex.exp ((2 * Charges.neutrino e * t : ℝ) * Complex.I) = 1) →
+    Charges.neutrino e = 0 ∧ u = 2/3 ∧ e = -1) ∧
+  ∃ u e, Charges.Consistent (Charges.familyWithNeutrino u e) ∧ Charges.neutrino e ≠ 0
+
+-- Solved. Use the mixing matrices arising from the allowed nondegenerate Yukawa pairs.
+def families (mixing : (n : ℕ) → Set (Mat (Fin n))) : Prop :=
+  ∀ n : ℕ, 0 < n →
+    let castList := (List.replicate n (Charges.family (2/3) (-1))).flatten
+    (Charges.Consistent castList ∧ ∃ V ∈ mixing n, cpQuartet V) ↔ 3 ≤ n
 
 -- Solved. Earlier outcome probabilities take both instrument settings as arguments.
 def noInfluence {X Y A : Type} (p : X → Y → A → ℝ) :=
@@ -246,6 +261,28 @@ def accepted {m : ℕ} (U : Register (m+1)) : BitMat :=
 
 end Magic
 
+/- A40 (https://openquantumproblems.com/p/A40). For the T-axis state with
+error ε, the expectation of X + Y + Z is √3 (1 - 2ε). At ε₅ = (7 - √21)/14
+it is 3/√7. Twirling by cyclic permutations of the axes preserves it.
+
+Why a strict gain suffices even for a fixed iterated protocol. With small
+fixed probability λ, test two extra independent pairs for the singlet by
+Bell measurements and run the winning branch only if both tests pass.
+Otherwise (probability 1 - λ) run the five-qubit protocol. Reject failed
+tests or failed branches and twirl each accepted qubit. Each singlet test
+passes with probability ε(1 - ε). Thus at ε₅ the new branch contributes a
+strict gain, and near zero it can contribute at most O(ε²) loss. The
+five-qubit branch succeeds with positive probability at zero and its output
+error is O(ε²). On the remaining compact subinterval of (0, ε₅) its gain
+has a positive minimum, so sufficiently small λ preserves strict improvement.
+Continuity extends improvement past ε₅. The only possible limit of the
+decreasing error sequence there or below is zero.
+
+Conversely, at ε₅ some finite stage of any convergent protocol improves
+one output's T fidelity. This beats every stabilizer state (axis sum ≤ 1).
+Campbell and Browne, arXiv:0908.0838, Theorem 1, give a stabilizer code
+reduction at least as good. Its Clifford decoder sends the accepted code
+space to one logical qubit and zero syndrome bits, as below. -/
 -- U1 magic-state-threshold
 def magicStateThreshold : Prop :=
   ∃ m : ℕ, ∃ U : ManyBitPauli.Register (m+1), Magic.clifford U ∧
@@ -617,16 +654,17 @@ def bfssThermalEnergy (levels : ℕ → ℝ → ℕ → ℝ) : Prop :=
 
 /-! ## Cosmology, gravity and scattering -/
 
--- Construct the expanding models, partitions and boundary rule
--- independently of the desired entropy increase. μ is the induced law
--- and volume is evaluated on the cell reached by the dynamics.
+-- Solved. EntropyArrow.md constructs an expanding test gas and a fixed
+-- partition. μ is the initial law and volume is the volume of the cell
+-- reached by the dynamics. The written proof awaits formalization.
 def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
       Real.log (volume n 0 x)}) atTop (𝓝 1)
 
--- Derive ω from the microscopic Hamiltonian for wave number p.
--- The expansion coefficients and error bound must work at every regulator.
+-- Solved. GravitonDispersion.md derives ω from a free spin-two Hamiltonian
+-- and bounds the error uniformly over the cutoffs. The written proof
+-- awaits formalization.
 def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
   ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
     let q := G * h * p^2
@@ -695,6 +733,55 @@ def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
            Tendsto (fun z => (z-z₀) * F c z) (𝓝[T.sheet c] z₀)
              (𝓝 (∑ j ∈ Finset.range (n+1), T.split j (n-j) p))
 
+/-! ## Black-hole evaporation -/
+
+-- Finite packet benchmark retained for CheckShellEvaporation.lean.
+-- The final isometry and entropy come from the sequential emission maps.
+-- err n k is the supremum of trace distances over inputs and all k-packet subsets.
+def evaporation (finalDim : ℕ → ℕ → ℕ) (maxEntropy : ℕ → ℕ → ℝ)
+    (err : ℕ → ℕ → ℕ → ℝ) : Prop :=
+  ∀ d, 2 ≤ d → (∀ᶠ n in atTop, finalDim d n = 1 ∧ maxEntropy d n = 0) ∧
+    ∀ k, Tendsto (fun n => err d n k) atTop (𝓝 0)
+
+-- U21. H is the full collapse sector. K includes soft modes in the original
+-- asymptotic region. Derive Φ, the remnant probability and time translations
+-- from the same dynamics in the regulator-free late-time limit.
+-- Φ ψ χ x y = ⟨x|Φ(|ψ⟩⟨χ|)|y⟩. See CheckEvaporationEndpoint.lean for the
+-- equivalent tests using external references and regulated matrix elements.
+-- The low-energy limit, Hawking flux and mass loss remain required in todo.txt.
+def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (U : ℝ → H ≃ₗᵢ[ℂ] H) (W : ℝ → K ≃ₗᵢ[ℂ] K)
+    (remnant : H → ℝ) (Φ : H → H → K → K → ℂ) : Prop :=
+  (∀ ψ, ‖ψ‖ = 1 → remnant ψ = 0) ∧
+  ∃ V : H →ₗᵢ[ℂ] K, (∀ t ψ, V (U t ψ) = W t (V ψ)) ∧
+    ∀ ψ χ x y, Φ ψ χ x y = inner ℂ x (V ψ) * inner ℂ (V χ) y
+
+-- U21. Fix the microscopic Hamiltonians, collapse sector and instruments
+-- before testing recovery. The incident source and the local detector
+-- must pass independent calibrations. Both answers require the same
+-- collapse, Hawking emission, probability and energy tests.
+def evaporationFromCollapse {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
+  EvaporationStatement.Positive S
+
+-- A defect in the setup alone does not constitute a counterexample.
+def evaporationCounterexample {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
+  EvaporationStatement.Negative S
+
+-- Exhibit a qualifying model and decide whether every qualifying model
+-- recovers the entire state. A negative answer requires a qualifying countermodel.
+-- U21 black-hole-evaporation-unitarity
+def evaporationForced : Prop := EvaporationStatement.Forced
+
+def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
+
+-- Existence must be established independently of either verdict.
+def evaporationRealizable : Prop := EvaporationStatement.Realizable
+
 /-! ## Exact bulk–boundary equivalence
 
 For each finite rank and matched couplings, both theories, their vacua,
@@ -702,7 +789,7 @@ observables and source functionals must be constructed independently.
 The predicate records the required equivalence once those data are given.
 Choosing one model as a copy of the other does not settle the problem. -/
 
--- U21 exact-ads-cft
+-- U22 exact-ads-cft
 def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
     [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
     (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)

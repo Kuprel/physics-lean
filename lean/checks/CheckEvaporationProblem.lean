@@ -6,7 +6,7 @@ import math.EvaporationSource
 import math.EvaporationVerdict
 import math.EvaporationChannel
 import math.EvaporationReference
-import problems.physics.UnsolvedTargets
+import problems.math.UnsolvedTargets
 
 /-!
 # Audit of the evaporation question

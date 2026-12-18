@@ -1,5 +1,5 @@
 import math.ShellEvaporation
-import problems.physics.UnsolvedTargets
+import problems.math.UnsolvedTargets
 
 /-!
 These checks concern the

@@ -241,10 +241,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           html += `<h3 class="todo-heading">${esc(name)} <span>${counts}</span></h3>`;
           if (name === proofSections.assumptions)
             html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
-          if (name === proofSections['solved-pure'])
-            html += '<p class="explain">The list starts with shared prerequisites and moves from general results to specialized applications.</p>';
-          if (name === proofSections.solved)
-            html += '<p class="explain">Within this section, prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
+          if (name === proofSections['solved-pure'] || name === proofSections.solved)
+            html += '<p class="explain">Tasks are ordered by estimated effort to formalize in Lean, easiest first.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
             `<li value="${ranks.get(t)}">${taskCard(t)}</li>`).join('') + '</ol>';
         }

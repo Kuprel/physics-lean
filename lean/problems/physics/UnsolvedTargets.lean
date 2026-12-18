@@ -1,12 +1,10 @@
 import problems.math.UnsolvedTargets
 import math.AreaCapacity
-import math.Charges
-import math.EvaporationStatement
 
 /-!
 # Physical problem statements
 
-U22–U28 require observations, calibrated instruments or rules for
+U23–U28 require observations, calibrated instruments or rules for
 which preparations and measurements an observer can physically realize.
 The registry links the open problems in `todo.txt` to their predicates.
 A solution must derive the predictions from the model and justify the
@@ -61,36 +59,22 @@ def distinctModels {M : Type} (E : M → Fin 3 → ℝ) (prob : M → ℝ → �
   ∃ a b, StrictMono (E a) ∧ StrictMono (E b) ∧ ratio a ≠ ratio b ∧
     ∃ t : ℝ, 0 < t ∧ prob a t ≠ prob b t
 
--- Solved. Use the mixing matrices arising from the allowed nondegenerate Yukawa pairs.
-
-def families (mixing : (n : ℕ) → Set (Mat (Fin n))) : Prop :=
-  ∀ n : ℕ, 0 < n →
-    let castList := (List.replicate n (Charges.family (2/3) (-1))).flatten
-    (Charges.Consistent castList ∧ ∃ V ∈ mixing n, cpQuartet V) ↔ 3 ≤ n
-
--- Solved. A nonzero Majorana term acquires twice the field's phase.
-def neutrinoCharges : Prop :=
-  (∀ u e, Charges.Consistent (Charges.familyWithNeutrino u e) →
-    (∀ t : ℝ, Complex.exp ((2 * Charges.neutrino e * t : ℝ) * Complex.I) = 1) →
-    Charges.neutrino e = 0 ∧ u = 2/3 ∧ e = -1) ∧
-  ∃ u e, Charges.Consistent (Charges.familyWithNeutrino u e) ∧ Charges.neutrino e ≠ 0
-
--- U24. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
--- U24 strong-cp
+-- U25. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
+-- U25 strong-cp
 def strongCP (V : Mat (Fin 3)) (φ limit : ℝ) (potential dipole : ℝ → ℝ → ℝ) : Prop :=
   cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
     ∀ a, IsMinOn (potential θ) univ a →
       (∃ k : ℤ, θ + φ + a = 2 * Real.pi * k) ∧ |dipole θ a| ≤ limit
 
--- U22. One pair (scalar mass, portal coupling) must fit all independently fixed data.
--- U22 scalar-dark-matter
+-- U23. One pair (scalar mass, portal coupling) must fit all independently fixed data.
+-- U23 scalar-dark-matter
 def scalarMatter {n : ℕ} (allowed : Set (ℝ × ℝ)) (relic cross : ℝ × ℝ → ℝ)
     (power : ℝ × ℝ → Fin n → ℝ) (abundance : Set ℝ) (bands : Fin n → Set ℝ)
     (limit : ℝ → ℝ) : Prop :=
   ∃ p ∈ allowed, relic p ∈ abundance ∧ (∀ i, power p i ∈ bands i) ∧ cross p ≤ limit p.1
 
--- U23. η is the ratio predicted by evolving the coupled kinetic equations.
--- U23 heavy-neutrino-baryogenesis
+-- U24. η is the ratio predicted by evolving the coupled kinetic equations.
+-- U24 heavy-neutrino-baryogenesis
 def baryonAsymmetry {P : Type} (allowed : Set P) (η : P → ℝ → ℝ) (lo hi : ℝ) : Prop :=
   ∃ p ∈ allowed, η p 0 = 0 ∧ ∃ x ∈ Icc lo hi, 0 < x ∧ Tendsto (η p) atTop (𝓝 x)
 
@@ -121,55 +105,6 @@ def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
   0 < G ∧ ∃ h : ℝ, 0 < h ∧ cosmologicalConstantPrediction (3 * h^2) estimate error lo hi ∧
     ∀ scheme shift, Tendsto (H scheme shift) atTop (𝓝 h) ∧
       ∀ body, Tendsto (newton scheme shift body) atTop (𝓝 G)
-
-/-! ## Quantum gravity -/
-
--- Finite packet benchmark retained for CheckShellEvaporation.lean.
--- The final isometry and entropy come from the sequential emission maps.
--- err n k is the supremum of trace distances over inputs and all k-packet subsets.
-def evaporation (finalDim : ℕ → ℕ → ℕ) (maxEntropy : ℕ → ℕ → ℝ)
-    (err : ℕ → ℕ → ℕ → ℝ) : Prop :=
-  ∀ d, 2 ≤ d → (∀ᶠ n in atTop, finalDim d n = 1 ∧ maxEntropy d n = 0) ∧
-    ∀ k, Tendsto (fun n => err d n k) atTop (𝓝 0)
-
--- U25. H is the full collapse sector. K includes soft modes in the original
--- asymptotic region. Derive Φ, the remnant probability and time translations
--- from the same dynamics in the regulator-free late-time limit.
--- Φ ψ χ x y = ⟨x|Φ(|ψ⟩⟨χ|)|y⟩. See CheckEvaporationEndpoint.lean for the
--- equivalent tests using external references and regulated matrix elements.
--- The low-energy limit, Hawking flux and mass loss remain required in todo.txt.
--- U25 black-hole-evaporation-unitarity
-def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    (U : ℝ → H ≃ₗᵢ[ℂ] H) (W : ℝ → K ≃ₗᵢ[ℂ] K)
-    (remnant : H → ℝ) (Φ : H → H → K → K → ℂ) : Prop :=
-  (∀ ψ, ‖ψ‖ = 1 → remnant ψ = 0) ∧
-  ∃ V : H →ₗᵢ[ℂ] K, (∀ t ψ, V (U t ψ) = W t (V ψ)) ∧
-    ∀ ψ χ x y, Φ ψ χ x y = inner ℂ x (V ψ) * inner ℂ (V χ) y
-
--- U25. Fix the microscopic Hamiltonians, collapse sector and instruments
--- before testing recovery. The incident source and the local detector
--- must pass independent calibrations. Both answers require the same
--- collapse, Hawking emission, probability and energy tests.
-def evaporationFromCollapse {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
-  EvaporationStatement.Positive S
-
--- A defect in the setup alone does not constitute a counterexample.
-def evaporationCounterexample {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
-  EvaporationStatement.Negative S
-
--- Stronger, closed question about what the stated tests force across
--- models. The positive assertion includes existence of a qualified model.
-def evaporationForced : Prop := EvaporationStatement.Forced
-
-def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
-
--- Existence must be established independently of either verdict.
-def evaporationRealizable : Prop := EvaporationStatement.Realizable
 
 end UnsolvedTargets
 end

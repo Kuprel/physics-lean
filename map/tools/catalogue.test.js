@@ -67,7 +67,7 @@ test('history counts each TODO task even when its ID lands before its map node',
   assert.deepEqual(todoCounts(todo, [{ id: 'new-input' }]), expected);
 });
 
-test('Solved Pure keeps TODO order among ready tasks while Solved ranks by research links', () => {
+test('both solved lists retain difficulty order regardless of research links', () => {
   const nodes = ['easy', 'base', 'result', 'other', 'extra'].map(id => ({ id, k: 'pr' }));
   nodes.push({ id: 'q', k: 'op', t: 'Q', target: 'visibility', related: ['other'] },
     { id: 'r', k: 'op', t: 'R', target: 'manyCopyNonlocality', related: ['result'] });
@@ -76,8 +76,8 @@ test('Solved Pure keeps TODO order among ready tasks while Solved ranks by resea
     ancestors: new Set(id === 'result' ? ['base'] : []),
     descendants: new Set(id === 'base' ? ['result'] : [])
   };
-  // Only the chain supports an open question. The first task stays first,
-  // but the result still has to move behind its prerequisite.
+  // The math result still has to move behind its prerequisite. The physics
+  // entry with a research link stays after the easier entry without one.
   const text = ['SOLVED PURE', '===========', 'easy', '  Easy.', 'result', '  Result.', 'base', '  Base.', '',
     'UNSOLVED PURE', '=============', 'r', '  Another question.', '',
     'SOLVED', '======', 'extra', '  Extra.', 'other', '  Other.', '',
@@ -86,7 +86,7 @@ test('Solved Pure keeps TODO order among ready tasks while Solved ranks by resea
   const ordered = orderSolved(text, parse(text), model);
   assert.deepEqual(parse(ordered).map(t => [t.parent, t.section]), [
     ['easy', 'Solved Pure'], ['base', 'Solved Pure'], ['result', 'Solved Pure'], ['r', 'Unsolved Pure'],
-    ['other', 'Solved'], ['extra', 'Solved'], ['q', 'Unsolved']
+    ['extra', 'Solved'], ['other', 'Solved'], ['q', 'Unsolved']
   ]);
   assert.equal(orderSolved(ordered, parse(ordered), model), ordered);
   assert.deepEqual(todoCounts(ordered, nodes), {
@@ -210,7 +210,7 @@ test('the open row follows the registry across the two question sections', () =>
   }
 });
 
-test('Solved and Critical Path respect transitive prerequisites and preserve task order on regeneration', () => {
+test('regeneration preserves both lists, math prerequisites and named follow-ups', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
@@ -221,13 +221,14 @@ test('Solved and Critical Path respect transitive prerequisites and preserve tas
   for (const name of ['Critical Path', 'Solved', 'Solved Pure']) {
     const rows = tasks.filter(t => t.section === name);
     for (const [i, t] of rows.entries()) for (const later of rows.slice(i + 1)) {
-      assert.ok(!model.info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);
+      if (name !== 'Solved')
+        assert.ok(!model.info[t.parent].ancestors.has(later.parent), later.parent + ' should precede ' + t.parent);
       if (t.proofId && t.parent === later.parent) assert.ok(later.proofId, t.proofId);
     }
   }
 });
 
-test('Solved prioritizes distinct research links without moving a result before its inputs', () => {
+test('physics tasks keep their own order independently of the original map results', () => {
   const nodes = ['extra', 'result', 'base'].map(id => ({id, k: 'pr'}));
   const qs = [
     {id: 'q', k: 'op', target: 'visibility', t: 'Q', related: ['base', 'result']},
@@ -242,10 +243,26 @@ test('Solved prioritizes distinct research links without moving a result before 
   const text = ['ASSUMPTIONS', 'SOLVED', 'extra', '  Extra.', 'result', '  Result.',
     'base', '  - First', '    claim.', '  - Second.', 'UNSOLVED', 'q', '  Q?', 'r', '  R?'].join('\n');
   const parse = t => readTasks(t, [...nodes, ...qs]);
-  const rows = parse(orderSolved(text, parse(text), model));
-  assert.deepEqual(rows.map(t => t.parent), ['base', 'result', 'extra', 'q', 'r']);
-  assert.deepEqual(rows[0].statements, ['First claim.', 'Second.']);
+  const ordered = orderSolved(text, parse(text), model);
+  assert.equal(ordered, text);
+  const rows = parse(ordered);
+  assert.deepEqual(rows.map(t => t.parent), ['extra', 'result', 'base', 'q', 'r']);
+  assert.deepEqual(rows[2].statements, ['First claim.', 'Second.']);
   assert.equal(todoCounts(text, nodes).critical, 0);
+});
+
+test('a named task still follows the task on the same result in either solved section', () => {
+  const parent = 'charge-quantization-from-anomalies';
+  const nodes = [{ id: parent, k: 'pr' }];
+  const model = { info: { [parent]: { ancestors: new Set() } } };
+  const extra = 'majorana-charge-quantization\n  Follow-up.';
+  const base = parent + '\n  Original task.';
+  for (const subject of ['MATH', 'PHYSICS']) {
+    const text = [subject + ' SOLVED', extra, base, subject + ' UNSOLVED',
+      ...(subject === 'MATH' ? ['PHYSICS SOLVED', 'PHYSICS UNSOLVED'] : [])].join('\n');
+    const ordered = orderSolved(text, readTasks(text, nodes), model);
+    assert.equal(ordered, text.replace(extra + '\n' + base, base + '\n' + extra));
+  }
 });
 
 test('each proof section has one ordered list and retains task ranks in searches', () => {

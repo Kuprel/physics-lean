@@ -32,12 +32,16 @@ laboratory satisfies its hypotheses.
 
 The [28 open questions](todo.txt) are numbered in order of estimated
 remaining work within each section, given the available Lean proofs.
-U1–U21 are [mathematical targets](lean/problems/math/UnsolvedTargets.lean) including
-model construction, scattering and bulk–boundary equivalence.
-The [physical targets U22–U28](lean/problems/physics/UnsolvedTargets.lean)
+U1–U22 are [mathematical targets](lean/problems/math/UnsolvedTargets.lean) including
+model construction, scattering, black-hole evaporation and bulk–boundary equivalence.
+The [physical targets U23–U28](lean/problems/physics/UnsolvedTargets.lean)
 need calibrated observations or operational rules for what can be prepared
 and measured. A target records a question. Its presence in Lean gives no
 proof of the answer.
+
+The written solutions for [entropy growth in an expanding test gas](lean/problems/math/EntropyArrow.md)
+and [dispersion in a free spin-two model](lean/problems/math/GravitonDispersion.md)
+establish the two existence statements in MATH SOLVED. Both await Lean formalization.
 
 ## Links inside the mathematical foundation
 
