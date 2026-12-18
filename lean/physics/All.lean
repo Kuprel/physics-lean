@@ -185,7 +185,6 @@ import physics.TrialBounds
 import physics.UnsharpLaboratory
 import physics.UnsharpObstruction
 import physics.UnsharpReadout
-import physics.UnsolvedTargets
 import physics.VectorApplications
 import physics.VectorReadings
 import physics.WaveApplications

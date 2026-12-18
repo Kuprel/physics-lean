@@ -25,7 +25,7 @@ while IFS= read -r name; do
   modules+=("$name")
 done < <(awk '$1 == "import" && $2 ~ /^(math|physics)\./ {print $2}' \
   "${checks[@]}" | sort -u)
-lake build math.UnsolvedTargets physics.UnsolvedTargets "${modules[@]}"
+lake build "${modules[@]}"
 
 scratch=$(mktemp -d "$PWD/.lake/evaporation-check.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT

@@ -47,11 +47,11 @@ laboratory satisfies its hypotheses.
 
 The [23 unsolved questions](todo.txt) are numbered U1–U23 in order of
 estimated remaining work given the available Lean proofs. The
-[mathematical targets](lean/math/UnsolvedTargets.lean) include
+[main file](lean/math/UnsolvedTargets.lean) defines 22 questions, including
 the de Sitter horizon bound, black-hole evaporation and bulk–boundary
-equivalence. A target records a question. Its presence in Lean gives no
-proof of the answer. The [physical benchmarks](lean/physics/UnsolvedTargets.lean)
-remain available without U numbers.
+equivalence. [U18, the Yang–Mills mass gap](lean/math/yang-mills/UnsolvedTargets.lean),
+uses a separate mathematical project. A target records a question. Its
+presence in Lean gives no proof of the answer.
 
 The mathematical library includes [entropy growth in an expanding test
 gas](lean/math/GasArrow.lean) and [dispersion in the free spin-two

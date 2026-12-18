@@ -83,9 +83,10 @@ with explicit hypotheses on the models.
 
 ## Questions and separate builds
 
-[Mathematical questions](math/UnsolvedTargets.lean) and
-[physical benchmarks](physics/UnsolvedTargets.lean) belong to their
-respective libraries. A target declaration alone proves nothing.
+All [23 open questions](../todo.txt) have mathematical statements.
+The [main file](math/UnsolvedTargets.lean) contains 22 of them.
+[U18, the Yang–Mills mass gap](math/yang-mills/UnsolvedTargets.lean),
+uses the separate Wilson build. A target declaration alone proves nothing.
 
 Two mathematical projects have separate dependencies. The interval area
 law uses the QICLean revision pinned in its own [manifest](math/area-law/lake-manifest.json).
