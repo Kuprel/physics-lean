@@ -1329,8 +1329,14 @@ import math.OperationalFaces
 import math.OperationalOdds
 import math.OperationalProperties
 import math.OperatorSmearing
+import math.OpticalCorrection
+import math.OpticalIntensity
+import math.OpticalNormalization
 import math.OpticalPhase
+import math.OpticalPolarization
 import math.OpticalScreen
+import math.OpticalStress
+import math.OpticalSymbol
 import math.OpticalTheorem
 import math.OptimalCHSH
 import math.OrbitComplement

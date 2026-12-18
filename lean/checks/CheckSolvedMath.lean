@@ -40,6 +40,7 @@ import math.MaxwellCovariant
 import math.MaxwellNaturality
 import math.CurvedSpacetimeMaxwell
 import math.ThetaRotor
+import math.OpticalNormalization
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -603,3 +604,18 @@ open Theory
 #print axioms ThetaRotor.periodic
 #print axioms ThetaRotor.moving
 #print axioms ThetaRotor.fixed
+
+-- 28a. maxwell-geometric-optics, gauge-independent propagation and intensity
+#print axioms FieldOptics.factor
+#print axioms FieldOptics.gauge_iff
+#print axioms FieldOptics.characteristic
+#print axioms FieldOptics.transverse
+#print axioms FieldOptics.correction
+#print axioms FieldOptics.transport_mod
+#print axioms FieldOptics.gauge_intensity
+#print axioms FieldOptics.continuity
+#print axioms FieldOptics.parallel_scale
+#print axioms FieldOptics.parallel_gauge
+#print axioms FieldOptics.null_stress
+#print axioms FieldOptics.geometric_optics
+#print axioms FieldOptics.smooth_optics
