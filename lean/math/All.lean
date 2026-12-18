@@ -2639,6 +2639,7 @@ import math.WilsonTiles
 import math.WilsonTime
 import math.WilsonTube
 import math.WilsonWalls
+import math.WilsonWave
 import math.WindowCount
 import math.WindowEnergy
 import math.WindowSupport
