@@ -659,8 +659,11 @@ import math.FiberForm
 import math.FieldCalibration
 import math.FieldCharge
 import math.FieldConvergence
+import math.FieldDictionary
+import math.FieldDuality
 import math.FieldEuler
 import math.FieldFrames
+import math.FieldGraph
 import math.FieldLinks
 import math.FieldLocality
 import math.FieldMoments
@@ -822,6 +825,7 @@ import math.GrandCanonical
 import math.GraphCompression
 import math.GraphCore
 import math.GraphCovariance
+import math.GraphDictionary
 import math.GraphDomination
 import math.GraphEndpoints
 import math.GraphEnvelope
@@ -884,6 +888,7 @@ import math.HallInteger
 import math.HallResponse
 import math.HallStability
 import math.HallTransition
+import math.HamiltonianDictionary
 import math.HamiltonianFlow
 import math.HardResponse
 import math.HarmonicGauge
@@ -2575,6 +2580,7 @@ import math.WickSpectrum
 import math.WickTensors
 import math.WickWords
 import math.WightmanCovariance
+import math.WightmanDictionary
 import math.WightmanDomain
 import math.WightmanMixing
 import math.WightmanSchwartz

@@ -27,11 +27,11 @@ structure Distributions (w : Moments Test) extends Multilinear w where
 variable {w : Moments Test} (h : Distributions w) (M : Model w.core)
 
 include h in
-theorem families (l : List C(Test,Test)) :
-    Continuous (fun f : Test => w.W (l.map (fun a => a f))) := by
-  have hc : Continuous (fun f : Test => fun i : Fin l.length => l.get i f) :=
+theorem families {X : Type*} [TopologicalSpace X] (l : List C(X,Test)) :
+    Continuous (fun f : X => w.W (l.map (fun a => a f))) := by
+  have hc : Continuous (fun f : X => fun i : Fin l.length => l.get i f) :=
     continuous_pi fun i => (l.get i).continuous
-  have he (f : Test) : l.map (fun a => a f) = List.ofFn (fun i => l.get i f) := by
+  have he (f : X) : l.map (fun a => a f) = List.ofFn (fun i => l.get i f) := by
     simpa only [List.ofFn_get,Function.comp_def] using
       (List.map_ofFn (f := l.get) (g := fun a => a f))
   simp_rw [he]
