@@ -34,6 +34,7 @@ import math.FluidHorizons
 import math.AdSHolonomyCharges
 import math.HyperbolicExistence
 import math.HyperbolicChart
+import math.CauchyAtlas
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -523,3 +524,17 @@ open Theory
 #print axioms Hyperbolic.NormalCone.cut
 #print axioms Hyperbolic.Cut.compareOn
 #print axioms Hyperbolic.solveOn
+
+-- 26c. curved-spacetime-maxwell, global Cauchy evolution from local charts
+#print axioms CauchyEvolution.Slicing.compact
+#print axioms CauchyEvolution.Slicing.open_domain
+#print axioms CauchyEvolution.Slicing.narrow
+#print axioms CauchyEvolution.LocalComparison.global
+#print axioms CauchyEvolution.Development.maximal
+#print axioms CauchyEvolution.restart
+#print axioms CauchyEvolution.maximal_global
+#print axioms CauchyEvolution.cauchy
+#print axioms CauchyEvolution.Chart.compare
+#print axioms CauchyEvolution.Chart.start
+#print axioms CauchyEvolution.Atlas.System.solve
+#print axioms CauchyEvolution.Atlas.System.finite_speed
