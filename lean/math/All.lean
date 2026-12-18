@@ -2528,6 +2528,7 @@ import math.WilsonDyadic
 import math.WilsonExpansion
 import math.WilsonExtrapolation
 import math.WilsonFiniteGap
+import math.WilsonForms
 import math.WilsonFrequency
 import math.WilsonGluing
 import math.WilsonHankel
