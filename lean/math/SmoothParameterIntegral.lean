@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-variable {T B : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
+variable {T B : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
   [NormedAddCommGroup B] [NormedSpace ℝ B]
 
 def dx (H : E × T → B) (p : E × T) : E →L[ℝ] B :=

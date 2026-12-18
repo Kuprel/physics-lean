@@ -27,16 +27,6 @@ planck-scale-graviton-dispersion
 PHYSICS SOLVED
 ==============
 
-ads-scalar-modes
-  - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
-    standard quantization the coefficient of the z^(d−Δ) falloff sources the
-    boundary operator of dimension Δ in the generating functional.
-  - A free bulk scalar is reconstructible from its boundary modes by a smearing
-    kernel on the kernel’s domain of convergence.
-  - For a scalar in global AdS with reflecting boundary conditions, the energy is
-    stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
-    falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
-
 gauge-anomaly-cancellation
   - For one Dirac fermion in an external electromagnetic field, a
     vector-current-preserving regulator gives the axial anomaly. In the chiral
@@ -60,24 +50,6 @@ leading-gravity-matter-action
     and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
     is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
     occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
-
-hydrogen-spectrum
-  - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a
-    fixed 2p state the leading decay rate to 1s is ω³|⟨1s|e𝐫|2p⟩|²/(3πε₀ℏc³),
-    where ℏω is the energy difference.
-  - CoulombMoments.dimension_L2 verifies n² independent hydrogen states in L².
-    To exhaust the negative eigenspaces, derive the moment recurrence,
-    uniqueness and domain inclusions in Lean from the Coulomb form.
-  - Formalize the essential spectrum [0,∞) and absence of positive radial
-    atoms using the resolvent and dilation arguments in lean/HydrogenMoments.md.
-  - Separating the centre of mass for an electron and a finite-mass nucleus gives
-    reduced mass μ = mM/(m+M). The leading isotope shift is the corresponding
-    change in transition energies.
-  - For the distinguished Dirac–Coulomb operator with 0 < Zα < 1 and a point
-    nucleus, Eₙⱼ/(mc²) = 1 − (Zα)²/(2n²) − (Zα)⁴[n/(j+1/2)−3/4]/(2n⁴) + O((Zα)⁶)
-    as Zα → 0 at fixed n,j.
-  - The leading logarithmic Lamb shift in nonrelativistic effective theory is
-    independent of the separation scale between high and low photon energies.
 
 UNSOLVED
 ========

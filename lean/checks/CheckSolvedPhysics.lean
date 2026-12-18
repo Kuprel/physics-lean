@@ -1,4 +1,8 @@
+import math.AdSBoundaryModes
 import math.AdSCharges
+import math.AdSLog
+import math.AdSRobin
+import math.AdSStability
 import math.BTZAction
 import math.CPTAction
 import math.CPTBoundary
@@ -10,19 +14,23 @@ import math.CoulombWork
 import math.CylinderModes
 import math.DetectorModes
 import math.DistanceDuality
+import math.FilteredScattering
 import math.GaussianCollapse
 import math.Goldstone
 import math.GoldstoneCurrent
+import math.GravityMatching
 import math.KMSFinite
 import math.KMSPersistence
 import math.MixedSpectrum
 import math.PionMass
 import math.PionWard
+import math.PoincareGenerators
 import math.PointStress
 import math.QuadrupoleAverage
 import math.QuadrupolePower
 import math.QuadrupoleRadiation
 import math.QuadrupoleSource
+import math.RiemannCounterterm
 import math.SchwingerMoment
 import math.UnruhDetector
 import math.VertexContraction
@@ -234,3 +242,97 @@ open Theory
 #print axioms Pion.ratio
 #check Pion.gmor
 #print axioms Pion.gmor
+
+-- collider-gravity-bound
+#check GravityCut.helicities
+#print axioms GravityCut.helicities
+#check GravityCut.finite_part
+#print axioms GravityCut.finite_part
+#check LogarithmicPole.rescale
+#print axioms LogarithmicPole.rescale
+#check GravityCut.quantum_newton
+#print axioms GravityCut.quantum_newton
+#check GravitonBox.finite
+#print axioms GravitonBox.finite
+#check GravitonTrace.numerator
+#print axioms GravitonTrace.numerator
+#check GravityPhase.phase_eval
+#print axioms GravityPhase.phase_eval
+#check GravityPhase.three_channels
+#print axioms GravityPhase.three_channels
+#check GravityPhase.pole
+#print axioms GravityPhase.pole
+#check GravityPhase.required
+#print axioms GravityPhase.required
+#check GravityPhase.no_lower_orders
+#print axioms GravityPhase.no_lower_orders
+
+-- particle-hilbert-spaces
+#check Ruelle.Regular.probes
+#print axioms Ruelle.Regular.probes
+#check Ruelle.Isolated.energy_gap
+#print axioms Ruelle.Isolated.energy_gap
+#check Ruelle.Packets.scattering_limit
+#print axioms Ruelle.Packets.scattering_limit
+#check Ruelle.Packets.gram
+#print axioms Ruelle.Packets.gram
+#check Ruelle.Bands.bose_total
+#print axioms Ruelle.Bands.bose_total
+#check Ruelle.scattering
+#print axioms Ruelle.scattering
+#check PoincareDomain.smooth_orbit
+#print axioms PoincareDomain.smooth_orbit
+#check PoincareDomain.dense
+#print axioms PoincareDomain.dense
+#check PoincareDomain.commutators
+#print axioms PoincareDomain.commutators
+#check PoincareDomain.vector
+#print axioms PoincareDomain.vector
+#check PoincareDomain.sharp
+#print axioms PoincareDomain.sharp
+#check PoincareDomain.poincare
+#print axioms PoincareDomain.poincare
+
+-- ads-scalar-modes
+#check AdSScalar.mass_dimension
+#print axioms AdSScalar.mass_dimension
+#check AdSScalar.boundary_dimension
+#print axioms AdSScalar.boundary_dimension
+#check AdSScalar.threshold_log
+#print axioms AdSScalar.threshold_log
+#check AdSFlux.standard_source
+#print axioms AdSFlux.standard_source
+#check AdSFlux.scale_bulk
+#print axioms AdSFlux.scale_bulk
+#check AdSFlux.scale_pair
+#print axioms AdSFlux.scale_pair
+#check AdSFlux.log_source
+#print axioms AdSFlux.log_source
+#check AdSNormal.mode_optical
+#print axioms AdSNormal.mode_optical
+#check AdSNormal.mode_boundary
+#print axioms AdSNormal.mode_boundary
+#check AdSNormal.two_falloffs
+#print axioms AdSNormal.two_falloffs
+#check AdSNormal.basis_eq
+#print axioms AdSNormal.basis_eq
+#check AdSNormal.extends_radial
+#print axioms AdSNormal.extends_radial
+#check AdSNormal.stable
+#print axioms AdSNormal.stable
+#check AdSNormal.standard
+#print axioms AdSNormal.standard
+#check AdSNormal.conserved
+#print axioms AdSNormal.conserved
+#check AdSNormal.Robin.reflecting
+#print axioms AdSNormal.Robin.reflecting
+#check AdSNormal.Robin.finite_norm
+#print axioms AdSNormal.Robin.finite_norm
+#check AdSNormal.Robin.unstable
+#print axioms AdSNormal.Robin.unstable
+#check AdSNormal.trace_orthonormal
+#print axioms AdSNormal.trace_orthonormal
+#check AdSNormal.reconstruct_bulk
+#print axioms AdSNormal.reconstruct_bulk
+#check AdSSmearing.kernel
+#print axioms AdSSmearing.kernel
