@@ -1,4 +1,5 @@
 import CheckMatched
+import CheckWindow
 import CheckCuts
 import CheckPanels
 

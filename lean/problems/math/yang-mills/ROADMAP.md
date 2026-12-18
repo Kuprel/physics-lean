@@ -59,7 +59,7 @@ and the upstream proof replay are separate verification tasks.
 
 The public simplicity condition on the Lie algebra allows disconnected
 groups. A partition ratio sensitive to vacuum multiplicity could be too
-restrictive. Investigate a time difference that cancels equal energies.
+restrictive. Taking a time difference cancels contributions of equal energies.
 Keep all three spatial sides at $4L$ and write $Z(t)$ for the partition
 integral of time length $t$. For $0<s<L$ consider
 
@@ -71,13 +71,12 @@ $$
    abstract kernel estimate `shifted_estimate` for even shifts and
    `bend_mono` for comparing shifts. [WilsonPath](../../../math/WilsonPath.lean)
    proves composition of adjacent intervals and the empty-interval identity.
-2. Finish the specialization to local Wilson insertions. The local draft
-   is in `lean/.lake/yang-mills-resume/CheckWindow.lean` outside the build.
-   The prefix and suffix identities passed. In `piece_add` qualify
-   `WilsonChain.product` to avoid the unrelated `YangMills.product`.
-   In `periodicAt_moment` resolve the compact-space instance and prove
-   the updated time length explicitly with `Function.update_self`.
-   Recheck all dependent lemmas, including `slide_piece` and `curvature_eq`.
+2. [CheckWindow](CheckWindow.lean) identifies the determinant with
+   the kernel expression and bounds the fourth power of an opposed
+   Wilson correlation of a time difference by 16 times two four-copy
+   integrals times the **square** of this determinant. The shift $s$
+   is even. See `Rectangle.shifted_bound` and `Rectangle.shifted_fourth`.
+   The determinant is nonnegative and nondecreasing in $s$.
 3. Use the shifted estimate in the argument of `Reflected.control_box`.
    Carry the resulting bound through the same ordered limits. A suitable
    uniform decay estimate for this determinant would still need proof.
