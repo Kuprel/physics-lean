@@ -300,9 +300,13 @@ window.MAP_BRANCHES = [
       "lattice-dynamics",
       "schrodinger-conservation",
       "dirac-packets",
+      "ordered-wick-series",
+      "operator-graph-blocks",
+      "generator-graphs",
       "lattice-ground-state",
       "dirac-cauchy-flux",
       "massless-scalar-limit",
+      "closed-field-reconstruction",
       "vacuum-cyclicity",
       "lattice-vacuum-limit"
     ]
@@ -573,14 +577,20 @@ window.MAP_BRANCHES = [
   {
     "title": "Tests for exact duality",
     "landmarks": {
-      "vacuum-dictionary": "Matching vacuum responses",
       "finite-dictionary": "Two time steps and short words",
-      "analytic-dictionary": "When all orders are enough",
-      "finite-rank-obstruction": "A missing exact dictionary"
+      "sharp-word-length": "Sharp word length",
+      "scalar-operator-gap": "Scalar and operator error",
+      "dense-field-dictionary": "Dense field tests",
+      "gaussian-field-dictionary": "Two Gaussian tests"
     },
     "more": [
       "cyclic-dictionary",
-      "flat-responses"
+      "vacuum-dictionary",
+      "ladder-readings",
+      "energy-limited-error",
+      "flat-responses",
+      "finite-rank-obstruction",
+      "analytic-dictionary"
     ]
   }
 ];

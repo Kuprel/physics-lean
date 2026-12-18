@@ -9,11 +9,15 @@ particular problem in [lean/problems](lean/problems/).
 
 The table records the 18 December 2026 verification pass. Counts exclude
 the two `All.lean` files unless indicated. Use [the registry](lean/results.tsv)
-for the identifiers currently in the source tree.
+for the identifiers currently in the source tree. Math accounts for 95.6%
+of the foundation's nonblank, noncomment lines. The remaining 198 physics
+modules contain 13,828 such lines. Each of their 916 public proofs refers
+to a law, condition or constant, including indirect references. Some may
+still contain arguments worth proving separately.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,637 modules and 297,576 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,604 public math proofs passed this check. The Lean audit covered 71,369 math declarations, including generated ones. |
+| Physics → math | The math library reached 2,662 modules and 300,609 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,908 public math proofs passed this check. The Lean audit covered 72,177 math declarations, including 50,539 proofs. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The standalone OQM repositories, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -22,7 +26,7 @@ for the identifiers currently in the source tree.
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,842 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,541 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,867 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 52,131 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -285,9 +289,32 @@ with the index, but admits no dictionary at any index.
 inverse index through zero removes this obstruction. Constructing the
 two independent theories and proving the comparison remain open.
 
+For [positive tridiagonal ladders](lean/math/JacobiDynamics.lean) of
+dimension \(d\), the first \(2d\) moments starting at zero and two sets
+of \(d\) time readings suffice. The general [word length bound is
+sharp](lean/math/JacobiResponses.lean). In another [pair of
+ladders](lean/math/JacobiSeparation.lean), every scalar response differs
+by at most \(4^{-n}\) but every isometry incurs error at least \(1/6\)
+on one of two operators. With a [mean energy budget](lean/math/JacobiEnergy.lean)
+the worst squared error for the identity identification is exactly
+\((r-s)^2\min(1,B/n)\), even with a finite reference.
+
+For unbounded fields, [the graph projection](lean/math/GraphDictionary.lean)
+retains domain information. Agreement of vacuum correlations determines
+[a unique unitary for the field closures](lean/math/FieldDictionary.lean).
+The [generator graph](lean/math/HamiltonianDictionary.lean) determines
+the time evolution. With compatible time translations and a common
+convergent source prescription, one can compare [all correlation orders
+on a dense test set](lean/math/WightmanDictionary.lean).
+For Gaussian data the [ordered pairing series](lean/math/WickSeries.lean)
+sums to an exponential. [Two pulse strengths](lean/math/GaussianDuality.lean)
+per ordered pair of dense labels then suffice. These reductions do not
+establish that the finite-rank interacting theories of U23 exist or have
+identical correlations.
+
 ## Proof map
 
-The [registry](lean/results.tsv) selects 338 math results and 91 physics
+The [registry](lean/results.tsv) selects 348 math results and 91 physics
 results across 22 topics. The 23 open questions have only U identifiers.
 The graph traces compiled proofs through intermediate results to the
 standard logical axioms, physical laws and independent constants. It

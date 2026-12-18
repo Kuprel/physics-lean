@@ -630,6 +630,16 @@ M335	Theory.CyclicDictionary.criterion	math/CyclicDictionary.lean	Matching order
 M336	Theory.CyclicDictionary.finite_duality_iff	math/BoundaryDuality.lean	Finite-dimensional dictionaries can be checked with bounded words
 M337	Theory.CyclicDictionary.duality_iff	math/VacuumDictionary.lean	Scalar vacuum responses decide equivalence of two given cyclic theories
 M338	Theory.CyclicDictionary.analytic_duality	math/AsymptoticDictionary.lean	Analytic interpolation can promote all-orders agreement to exact duality
+M339	Theory.JacobiMoments.ladder_duality	math/JacobiDynamics.lean	Four readings per level determine the dictionary on a finite ladder
+M340	Theory.JacobiMoments.sampled_sharp	math/JacobiResponses.lean	The worst case really needs a word of length 2d − 1
+M341	Theory.JacobiMoments.scalar_operator_gap	math/JacobiSeparation.lean	Accuracy of all vacuum readings can hide a fixed operator error
+M342	Theory.JacobiMoments.budget	math/JacobiEnergy.lean	An energy budget gives the exact worst error for a change at the top level
+M343	Theory.GraphDictionary.equivalence	math/GraphDictionary.lean	Four bounded operators record a closed graph including its domain
+M344	Theory.FieldGraph.reconstruction	math/FieldDictionary.lean	All vacuum words determine a unique unitary for the closed fields
+M345	Theory.HamiltonianDictionary.iff_generator	math/HamiltonianDictionary.lean	Matching the generator graphs is equivalent to matching the full time evolution
+M346	Theory.WightmanDictionary.duality	math/WightmanDictionary.lean	Vacuum correlations on dense test data decide the field dictionary
+M347	Theory.OrderedPairings.ordered_series	math/WickSeries.lean	The ordered Gaussian source series sums to an exponential
+M348	Theory.OrderedPairings.dense_two_strengths	math/GaussianDuality.lean	Two source strengths per ordered pair decide a Gaussian field dictionary
 P1	Theory.Axioms.A27.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
 P2	Theory.EnergyTests.rate	physics/EnergyTests.lean	A spectral floor rules out negative energy per copy
 P3	Theory.Axioms.A27.trial_comparison	physics/TrialBounds.lean	A repeatable sample bounds a trial energy
