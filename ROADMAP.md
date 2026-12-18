@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,093 modules and 254,654 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,550 named math proofs passed this check. |
+| Physics → math | The math library reached 2,101 modules and 255,358 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,644 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Extract integrated flux arguments. |
@@ -21,7 +21,7 @@ for the identifiers currently in the source tree.
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,311 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,611 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,319 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,753 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -29,6 +29,14 @@ Recovering the pair inverse uses closure of the **pair** controls, spanning
 states and separating tests. The alternative proof takes pair reversibility
 directly. A mathematical reconstruction alone makes no claim that any given
 laboratory satisfies its hypotheses.
+
+The [30 open questions](todo.txt) retain their U numbers. The 23
+[mathematical targets](lean/problems/math/UnsolvedTargets.lean) include
+model construction, scattering, entropy growth and bulk–boundary equivalence.
+The seven [physical targets](lean/problems/physics/UnsolvedTargets.lean)
+need calibrated observations or operational rules for what can be prepared
+and measured. A target records a question. Its presence in Lean gives no
+proof of the answer.
 
 ## Links inside the mathematical foundation
 
@@ -62,11 +70,21 @@ satisfy [both variations](lean/math/RadiationAction.lean). Their
 gravitational polarizations and the coupling times the electromagnetic
 intensity.
 
+For smooth compactly supported currents on flat spacetime, conservation
+is necessary and sufficient for a [unique causal Maxwell field](lean/math/CausalMaxwell.lean).
+The field gives the [four component laws](lean/math/MaxwellComponents.lean),
+[charge and energy balance](lean/math/MaxwellBalance.lean) and
+[momentum transfer](lean/math/MaxwellMomentum.lean). The
+[Gauss constraints propagate](lean/math/MaxwellConstraints.lean)
+from one time slice. The same [evolution operator](lean/math/DysonEvolution.lean)
+used for time-dependent linear systems constructs the
+[Jacobi fields](lean/math/JacobiEvolution.lean) for a continuous tidal matrix.
+
 ## Next mathematical work
 
 | Order | Area | Question to resolve before choosing physical inputs |
 |---:|---|---|
-| 1 | Electromagnetism | Which conserved sources admit a unique causal field? Derive the four space and time equations, charge transport and energy flow from that field. |
+| 1 | Electromagnetism | Allow incoming radiation by solving the smooth initial value problem. Relate electromagnetic stress to flux along light rays. |
 | 2 | Relativity and optics | Compute propagation and focusing from the curvature of the coupled solution. |
 | 3 | Quantum fields and electrodynamics | Derive propagation, symmetries and conservation directly from operators. Specify the domain and the role of any cutoff. |
 | 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |

@@ -156,6 +156,7 @@ import math.CausalEscape
 import math.CausalFrames
 import math.CausalLinks
 import math.CausalLorentz
+import math.CausalMaxwell
 import math.CausalPatches
 import math.CausalPole
 import math.Causality
@@ -338,6 +339,7 @@ import math.DistanceRegularGraphs
 import math.DoubleCommutant
 import math.DoubleSoft
 import math.DressedParticle
+import math.DysonEvolution
 import math.DysonFlow
 import math.DysonTerms
 import math.EchoReadouts
@@ -740,6 +742,7 @@ import math.IslandTransition
 import math.IsolatedMass
 import math.IsolatedRegion
 import math.IsolatedSlab
+import math.JacobiEvolution
 import math.JointFields
 import math.JointMesh
 import math.JointMomentum
@@ -893,8 +896,13 @@ import math.MatterCalibration
 import math.MatterVertices
 import math.Maxwell
 import math.MaxwellAction
+import math.MaxwellBalance
+import math.MaxwellCalculus
+import math.MaxwellComponents
+import math.MaxwellConstraints
 import math.MaxwellCovariance
 import math.MaxwellModes
+import math.MaxwellMomentum
 import math.MaxwellOptics
 import math.MaxwellOverlap
 import math.MaxwellPackets
