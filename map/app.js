@@ -718,7 +718,7 @@ ${find}
   /* ---------- zoom and pan ---------- */
   const view = { k: 1, x: 0, y: 0 }, zoomLevel = $('zoom-level');
   const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  let touched = false, frame = 0;
+  let touched = false, frame = 0, finishTimer = 0;
   /* The hint at the foot of the stage goes once the map is used: zoomed, dragged, or a box opened. */
   function hideHint() { $('stage').classList.add('used'); }
   function used() { touched = true; hideHint(); }
@@ -995,10 +995,18 @@ ${find}
   // Accumulate the full transform in view and commit it once per frame.
   let pending = 0, measured = null, motionTimer = 0;
   function inputRect() { return measured || (measured = box()); }
+  function flushView() {
+    const r = measured;
+    pending = 0; measured = null;
+    if (r) apply(r);
+  }
   function endMotion() {
     clearTimeout(motionTimer);
     motionTimer = 0;
     svg.classList.remove('moving');
+    // A browser can suspend animation frames while still delivering input.
+    // Commit the final position even if it skipped the scheduled paint.
+    if (pending) { cancelAnimationFrame(pending); flushView(); }
   }
   function scheduleView() {
     if (pending) return;
@@ -1009,28 +1017,36 @@ ${find}
     clearTimeout(motionTimer);
     motionTimer = setTimeout(endMotion, 100);
     used();
-    pending = requestAnimationFrame(() => {
-      const r = measured;
-      pending = 0; measured = null;
-      apply(r);
-    });
+    pending = requestAnimationFrame(flushView);
   }
   function cancelInput() {
     if (pending) cancelAnimationFrame(pending);
     pending = 0; measured = null;
     if (motionTimer) endMotion();
   }
+  function stopAnimation() {
+    cancelAnimationFrame(frame);
+    clearTimeout(finishTimer);
+    frame = finishTimer = 0;
+  }
   function go(t, animate) {
     cancelInput();
-    cancelAnimationFrame(frame);
+    stopAnimation();
     const r = box();
-    if (!animate || reduce.matches) { view.k = t.k; view.x = t.x; view.y = t.y; hold(r); apply(r); return; }
+    if (!animate || reduce.matches || document.hidden) {
+      Object.assign(view, t); hold(r); apply(r); return;
+    }
     const s = { k: view.k, x: view.x, y: view.y }, t0 = performance.now();
+    finishTimer = setTimeout(() => {
+      stopAnimation();
+      Object.assign(view, t); apply(r);
+    }, 350);
     (function step(now) {
       const u = clamp((now - t0) / 300, 0, 1), q = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       view.k = s.k + (t.k - s.k) * q; view.x = s.x + (t.x - s.x) * q; view.y = s.y + (t.y - s.y) * q;
       apply(r);
       if (u < 1) frame = requestAnimationFrame(step);
+      else stopAnimation();
     })(t0);
   }
   function fit(animate) { const r = box(), k = fitK(r), m = reserve();
@@ -1043,12 +1059,14 @@ ${find}
     const k = Math.min(0.26, (r.width - 20) / (3 * G.AXW + 4 * G.PAD));
     go({ k, x: (r.width - L.W * k) / 2, y: 10 }, false);
   }
-  function zoomAt(px, py, f) {
-    cancelAnimationFrame(frame);
+  function zoomAt(px, py, f, continuous = false) {
+    stopAnimation();
     const r = inputRect(), k = clamp(view.k * f, fitK(r) * 0.7, 3);
     const wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
     view.k = k; view.x = px - wx * k; view.y = py - wy * k;
-    hold(r); scheduleView();
+    hold(r);
+    if (continuous) scheduleView();
+    else { cancelInput(); used(); apply(r); }
   }
   function zoomBy(f) { const r = inputRect(); zoomAt(r.width / 2, r.height / 2, f); }
   /* Center a box. Near an edge of the map, such as the first row, the map's edge stays
@@ -1070,7 +1088,7 @@ ${find}
   svg.addEventListener('wheel', e => {
     e.preventDefault();
     const r = inputRect(), f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : e.deltaMode ? 0.05 : 0.0017));
-    zoomAt(e.clientX - r.left, e.clientY - r.top, f);
+    zoomAt(e.clientX - r.left, e.clientY - r.top, f, true);
   }, { passive: false });
   svg.addEventListener('dblclick', e => { const r = inputRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, 1.6); });
 
@@ -1093,7 +1111,7 @@ ${find}
     traceEdge(null);
     pointerKind = e.pointerType || 'mouse';
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-    cancelAnimationFrame(frame);
+    stopAnimation();
     if (ptrs.size === 1) { drag = { px: e.clientX, py: e.clientY, x: view.x, y: view.y }; moved = false; }
     pinch = null;
   });
@@ -1104,7 +1122,7 @@ ${find}
       const pq = [...ptrs.values()], r = measured || box();
       const d = Math.hypot(pq[0][0] - pq[1][0], pq[0][1] - pq[1][1]) || 1;
       const mx = (pq[0][0] + pq[1][0]) / 2 - r.left, my = (pq[0][1] + pq[1][1]) / 2 - r.top;
-      if (pinch) { view.x += mx - pinch.mx; view.y += my - pinch.my; zoomAt(mx, my, d / pinch.d); }
+      if (pinch) { view.x += mx - pinch.mx; view.y += my - pinch.my; zoomAt(mx, my, d / pinch.d, true); }
       pinch = { d: d, mx: mx, my: my }; moved = true;
     } else if (drag) {
       const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
@@ -1352,7 +1370,7 @@ ${find}
   function setView(v, target = '', fromRoute = false) {
     const isList = v === 'list', isMap = v === 'map';
     if (isList && !listBuilt) buildList();
-    if (!isMap) { closeHits(); cancelInput(); cancelAnimationFrame(frame); }
+    if (!isMap) { closeHits(); cancelInput(); stopAnimation(); }
     main.hidden = !isMap;
     list.hidden = !isList;
     atlas.hidden = v !== 'overview';
