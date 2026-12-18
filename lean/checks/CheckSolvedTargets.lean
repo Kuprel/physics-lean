@@ -1,5 +1,6 @@
 import problems.math.UnsolvedTargets
 import math.GasArrow
+import math.FamilyRatios
 
 /-!
 # Instances of the archived problem predicates
@@ -14,5 +15,14 @@ theorem gas : UnsolvedTargets.entropyArrow (fun _ => TestGas.law.real)
     TestGas.occupiedVolume := TestGas.arrow
 
 #print axioms gas
+
+theorem families : UnsolvedTargets.families FamilyMixing.attainable :=
+  FamilyMixing.families
+
+theorem quartet : UnsolvedTargets.cpQuartet QuarkPhase.exampleMatrix :=
+  FamilyMixing.example_violates
+
+#print axioms families
+#print axioms quartet
 
 end Theory.SolvedTargets

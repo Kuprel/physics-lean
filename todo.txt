@@ -6,12 +6,6 @@ majorana-charge-quantization
   values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
   a nonzero neutrino charge.
 
-cp-violation-three-families
-  For N ≥ 1 copies of Charges.family (2/3) (−1), one Higgs doublet and
-  nonsingular quark Yukawa matrices with distinct singular values in each
-  sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
-  At N = 3 two different up-type mass ratios can give the same CP-violating V.
-
 horizon-temperature
   - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
     observer horizon radius is √(3/Λ) in units c = 1.

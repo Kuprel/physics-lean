@@ -22,6 +22,7 @@ import math.AdSCenter
 import math.RandomAccessDecoders
 import math.ErasureScale
 import math.GasArrow
+import math.FamilyRatios
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -298,3 +299,23 @@ open Theory
 #print axioms CountCells.log_card
 #print axioms CountCells.mass_rate
 #print axioms CountCells.almost_sure_rate
+
+-- 20. cp-violation-three-families
+#print axioms FamilyMixing.diag_singular
+#print axioms FamilyMixing.prescribe_left
+#print axioms FamilyMixing.realize
+#print axioms FamilyMixing.common_scale
+#print axioms FamilyMixing.one_higgs
+#print axioms FamilyMixing.attainable_iff
+#print axioms FamilyMixing.no_quartet
+#print axioms FamilyMixing.three_needed
+#print axioms FamilyMixing.example_value
+#print axioms FamilyMixing.extra_unitary
+#print axioms FamilyMixing.extra_violates
+#print axioms FamilyMixing.rephasing
+#print axioms FamilyMixing.basis_independent
+#print axioms FamilyMixing.conjugation_obstruction
+#print axioms FamilyMixing.threshold
+#print axioms FamilyMixing.families
+#print axioms FamilyMixing.ratios
+#print axioms FamilyMixing.nonunique
