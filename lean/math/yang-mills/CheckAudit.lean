@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckCutoff
-import CheckOffsets
+import CheckRegions
 import CheckCuts
 import CheckPanels
 
