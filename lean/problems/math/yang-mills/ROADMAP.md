@@ -77,7 +77,13 @@ $$
    integrals times the **square** of this determinant. The shift $s$
    is even. See `Rectangle.shifted_bound` and `Rectangle.shifted_fourth`.
    The determinant is nonnegative and nondecreasing in $s$.
-3. Use the shifted estimate in the argument of `Reflected.control_box`.
+3. [WilsonSlide](../../../math/WilsonSlide.lean) proves log-convexity
+   of the translated fourth moments. [CheckSlide](CheckSlide.lean)
+   bounds all intermediate translates by their endpoint moments.
+   `Rectangle.steps_fourth` controls a shift of $ns$ using the
+   determinant at $s$ with a factor of $n^4$ in the fourth-power bound.
+   In particular $s=2$ is independent of lattice spacing.
+4. Use the shifted estimate in the argument of `Reflected.control_box`.
    Carry the resulting bound through the same ordered limits. A suitable
    uniform decay estimate for this determinant would still need proof.
 
