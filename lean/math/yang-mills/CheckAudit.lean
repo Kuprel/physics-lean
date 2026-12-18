@@ -1,7 +1,7 @@
 import CheckSlide
 import CheckCutoff
 import CheckLoss
-import CheckAverage
+import CheckMarker
 import CheckCuts
 import CheckPanels
 
