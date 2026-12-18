@@ -141,6 +141,11 @@ to control the other insertions independently of their separation.
 [CheckGrade](CheckGrade.lean) identifies every grade-zero field with a
 multiple of the unit in the physical table. It uses the Maxwell polynomial
 weights and the ultraviolet coordinate map.
+[CheckUniform](CheckUniform.lean) then applies the operator product
+expansion to a single insertion at its own centre. The remainder bound
+is uniform over separated spectators. Removing the scalar term gives
+by induction a bound on each fixed Wilson mixture correlation throughout
+the set of configurations with a fixed positive minimum separation.
 
 ## Verification checkpoint
 
