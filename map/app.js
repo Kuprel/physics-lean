@@ -124,7 +124,11 @@
       'data-from': e.from, 'data-to': e.to, 'data-kind': e.evidence.kind });
     e.tip = el('polygon', { class: 'head' + (e.gap ? ' gap' : ''), points: e.head });
     const a = L.byId[e.from], b = L.byId[e.to];
-    if (a.side != null && b.side == null) e.path.classList.add('from-axiom');
+    if (a.side != null && b.side == null) {
+      e.path.classList.add('from-axiom');
+      // Scale a horizontal arrowhead around its tip, as for vertical links.
+      e.tip.style.transformOrigin = a.side ? '0% 50%' : '100% 50%';
+    }
     const proof = byId[e.to].status;
     if (!e.gap && (proof === 'standard' || proof === 'strict')) {
       e.path.classList.add(proof);

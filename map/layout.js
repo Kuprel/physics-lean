@@ -382,6 +382,11 @@
     return [a.x + dir * Math.max(0, Math.min(run * 0.81, move)), y];
   }
 
+  // The harmonic mean follows both adjacent slopes without overshooting.
+  function tangent(a, b) {
+    return a * b > 0 ? 2 * a * b / (a + b) : 0;
+  }
+
   // Monotone cubic interpolation. Each segment and both of its control
   // points stay in the empty rectangle between consecutive waypoints.
   function route(e, layers) {
@@ -400,15 +405,12 @@
     pts.push([e.tx, tip - 6]);
     delete e.points;
     const slopes = pts.slice(1).map(([x, y], i) => (x - pts[i][0]) / (y - pts[i][1]));
-    function tangent(i) {
-      const a = slopes[i - 1], b = slopes[i];
-      return a * b > 0 ? 2 * a * b / (a + b) : 0;
-    }
+    const slope = i => tangent(slopes[i - 1], slopes[i]);
     let d = 'M' + pts[0];
     for (let i = 1; i < pts.length; i++) {
       const [x, y] = pts[i - 1], [u, v] = pts[i];
       const h = (v - y) / (Math.abs(u - x) > 2 * (v - y) ? 2 : 3);
-      d += 'C' + [x + h * tangent(i - 1), y + h, u - h * tangent(i), v - h, u, v].map(round);
+      d += 'C' + [x + h * slope(i - 1), y + h, u - h * slope(i), v - h, u, v].map(round);
     }
     finish(e, d, pts, tip);
   }
@@ -420,67 +422,137 @@
     e.head = [[e.tx, tip], [e.tx - half, tip - 10], [e.tx + half, tip - 10]].join(' ');
   }
 
-  // A source on either side can be below its destination. Turn in the
-  // clear strip beside the proofs, cross in the gap above the target row,
-  // then enter from above using the same ports as proof-to-proof arrows.
-  function routeSides(P, layers, out, sides) {
-    const rows = {};
-    for (const b of P.sides.flat()) {
-      const fan = out[b.id] || [];
-      fan.sort((p, q) => P.byId[p.to].cy - P.byId[q.to].cy);
-      fan.forEach((e, i) => {
-        const mid = (fan.length - 1) / 2;
-        e.sx = b.side ? b.x : b.x + b.w;
-        e.sy = b.cy + Math.round((i - mid) * Math.min(14, (b.h - 40) / Math.max(1, 2 * mid)));
-      });
+  const ease = t => t * t * (3 - 2 * t);
+
+  // Measure x from the source column toward the result on either side.
+  // Aim between a straight line and a gentle S when choosing a passage.
+  function sidePassages(e, blocks, dir, end) {
+    const guide = x => e.sy + (e.ty - e.sy) * (x / end + ease(x / end)) / 2;
+    const obstacles = [];
+    for (const b of blocks) {
+      const x = dir * (b.cx - e.sx), half = b.w / 2 + 16;
+      if (x + half <= 0 || x - half >= end || b.id === e.to) continue;
+      // Offset nearby paths around a common corner in their natural order.
+      const bias = 4 * Math.tanh((guide(x) - b.y - b.h / 2) / b.h);
+      obstacles.push({ l: Math.max(0, x - half), r: Math.min(end, x + half),
+        top: b.y - 18 + bias, bottom: b.y + b.h + 18 + bias });
     }
-    for (const e of sides) (rows[P.byId[e.to].r] ||= []).push(e);
-    for (const [r, edges] of Object.entries(rows)) {
-      const top = Math.max(rowTop(r - 1) + G.NODEH, ...(layers[r - 1] || []).map(b => b.y + b.h)) + 14;
-      const bottom = Math.min(...layers[r].map(b => b.y)) - 24;
-      if (bottom <= top) throw Error('No space above row ' + r);
-      const dist = e => Math.abs(e.sx - e.tx);
-      edges.sort((a, b) => dist(b) - dist(a));
-      edges.forEach((e, i) => {
-        const dir = Math.sign(e.tx - e.sx);
-        const y = Math.round((top + (bottom - top) * (i + 1) / (edges.length + 1)) * 100) / 100;
-        const bend = Math.min(102, 42 + Math.sqrt(Math.abs(y - e.sy)) + (i % 5) * 3);
-        const lane = e.sx + dir * bend;
-        const turn = e.tx - dir * Math.min(62, Math.round(Math.abs(e.tx - lane) / 2));
-        const tip = P.byId[e.to].y;
-        const start = e.sx + dir * 14;
-        const pts = [[e.sx, e.sy], [start, e.sy], [lane, y], [turn, y], [e.tx, tip - 8]];
-        const d = 'M' + pts[0] +
-          'C' + [e.sx, e.sy, start, e.sy, start, e.sy] +
-          'C' + [start + dir * 18, e.sy, lane - dir * 18, y, lane, y] +
-          'C' + [lane, y, turn, y, turn, y] +
-          'C' + [e.tx - dir * 22, y, e.tx, y, e.tx, tip - 8];
-        delete e.points;
-        finish(e, d, pts, tip);
-      });
+    obstacles.sort((a, b) => b.r - a.r || a.l - b.l);
+    // At either edge of each box, record the free interval nearest the
+    // desired curve. Keep the same side of a box across its entire width.
+    const xs = [...new Set([0, end, ...obstacles.flatMap(b => [b.l, b.r])])].sort((a, b) => a - b);
+    const limits = xs.map(x => ({ x, lo: -Infinity, hi: Infinity }));
+    // Sweep back from the destination. The far end of each obstacle
+    // contains all constraints imposed by those already processed.
+    let i = xs.length - 1;
+    for (const b of obstacles) {
+      while (xs[i] > b.r) i--;
+      const { lo, hi } = limits[i];
+      const y = b.r === end ? e.ty : guide((b.l + b.r) / 2);
+      const above = Math.max(lo, Math.min(hi, y)) < (b.top + b.bottom) / 2;
+      for (let j = i; j >= 0 && xs[j] >= b.l; j--) {
+        const p = limits[j];
+        if (above) p.hi = Math.min(p.hi, b.top);
+        else p.lo = Math.max(p.lo, b.bottom);
+      }
     }
+
+    limits[0].y = e.sy;
+    limits.at(-1).y = e.ty;
+    return limits;
+  }
+
+  // Start with one smooth Bézier. Split it at the most obstructed point
+  // until it clears each box. Monotonicity keeps the interior clear too.
+  function sideCurve(e, blocks) {
+    const dir = Math.sign(e.tx - e.sx), end = Math.abs(e.tx - e.sx) - 14;
+    const limits = sidePassages(e, blocks, dir, end);
+    const knots = [0, limits.length - 1];
+    const slope = (p, q) => (q.y - p.y) / (q.x - p.x);
+    for (;;) {
+      let worst = 0, insert, index, height;
+      for (let j = 0; j < knots.length; j++) {
+        const p = limits[knots[j]];
+        const l = j ? slope(limits[knots[j - 1]], p) : 0;
+        const r = j + 1 < knots.length ? slope(p, limits[knots[j + 1]]) : 0;
+        p.m = tangent(l, r);
+      }
+      for (let j = 1; j < knots.length; j++) {
+        const p = limits[knots[j - 1]], q = limits[knots[j]], w = q.x - p.x;
+        for (let k = knots[j - 1] + 1; k < knots[j]; k++) {
+          const c = limits[k], t = (c.x - p.x) / w;
+          const y = p.y + (q.y - p.y) * ease(t) + w * t * (1 - t) * (p.m * (1 - t) - q.m * t);
+          const h = Math.max(c.lo, Math.min(c.hi, y));
+          if (Math.abs(y - h) > worst) {
+            worst = Math.abs(y - h); insert = j; index = k; height = h;
+          }
+        }
+      }
+      if (!worst) break;
+      limits[index].y = height;
+      knots.splice(insert, 0, index);
+    }
+    const mapX = x => e.sx + dir * x;
+    const pts = knots.map(k => [mapX(limits[k].x), limits[k].y]);
+    let d = 'M' + pts[0];
+    for (let j = 1; j < knots.length; j++) {
+      const p = limits[knots[j - 1]], q = limits[knots[j]], h = (q.x - p.x) / 3;
+      d += 'C' + [mapX(p.x + h), p.y + h * p.m, mapX(q.x - h), q.y - h * q.m,
+        mapX(q.x), q.y].map(v => Math.round(v * 100) / 100);
+    }
+    const neck = e.tx - dir * 10, half = e.headWidth / 2;
+    e.d = d + 'L' + [e.tx - dir * 6, e.ty];
+    e.pts = [...pts, [e.tx, e.ty]];
+    e.head = [[e.tx, e.ty], [neck, e.ty - half], [neck, e.ty + half]].join(' ');
+  }
+
+  function routeSides(P, layers, sides) {
+    // Order both fans by approach angle so that close neighbours don't
+    // cross just as they leave a source or enter a result.
+    for (const outgoing of [true, false]) {
+      const fans = {};
+      for (const e of sides) {
+        const a = P.byId[e.from], b = P.byId[e.to];
+        const box = outgoing ? a : b;
+        const angle = (outgoing ? 1 : -1) * (b.cy - a.cy) / Math.abs(b.cx - a.cx);
+        const side = outgoing ? a.side : 1 - a.side;
+        (fans[box.id + ':' + side] ||= []).push({ e, box, side, angle });
+      }
+      for (const fan of Object.values(fans)) {
+        const { box, side } = fan[0], mid = (fan.length - 1) / 2;
+        const x = side ? box.x : box.x + box.w;
+        const step = Math.min(14, (box.h - 34) / Math.max(1, 2 * mid));
+        fan.sort((a, b) => a.angle - b.angle);
+        fan.forEach(({ e }, i) => {
+          const y = box.cy + (i - mid) * step;
+          if (outgoing) { e.sx = x; e.sy = y; }
+          else { e.tx = x; e.ty = y; e.headWidth = Math.min(10, step * 0.88); }
+        });
+      }
+    }
+    const blocks = Object.values(layers).flat();
+    for (const e of sides) sideCurve(e, blocks);
   }
 
   function compute(nodes, tasks = root.MAP_TASKS || []) {
     const P = place(nodes, tasks), edges = parseEdges(nodes);
     P.headings = headings(P);
-    const inc = {}, out = {}, vertical = [], sides = [];
+    const inc = {}, out = {}, vertical = [], sides = [], top = {};
     for (const e of edges) {
       (inc[e.to] ||= []).push(e);
       (out[e.from] ||= []).push(e);
-      const a = P.byId[e.from];
-      if (a.side != null) {
-        // Reserve a top port on the receiving box along with vertical links.
-        e.points = [{ x: a.cx }, {}];
-        sides.push(e);
-      } else vertical.push(e);
+      if (P.byId[e.from].side != null) sides.push(e);
+      else {
+        vertical.push(e);
+        (top[e.to] ||= []).push(e);
+      }
     }
     shortcuts(nodes, inc);
     orderInputs(P, inc, out);
     const layers = arrange(P, vertical);
-    routeRows(P, layers, vertical, inc, out);
+    routeRows(P, layers, vertical, top, out);
     vertical.forEach(e => route(e, layers));
-    routeSides(P, layers, out, sides);
+    routeSides(P, layers, sides);
     return { ...P, edges, G, rowTop };
   }
 
