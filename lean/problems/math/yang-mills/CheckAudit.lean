@@ -1,7 +1,7 @@
 import CheckMatched
 import CheckSlide
 import CheckCutoff
-import CheckDirection
+import CheckStress
 import CheckCuts
 import CheckPanels
 

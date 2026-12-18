@@ -175,6 +175,16 @@ comparison at infinity. Consequently the exponential rate is needed
 only along the original axis. The same argument in a rotated frame
 applies to an arbitrary fixed separating plane.
 
+[CheckStress](CheckStress.lean) defines a scalar $S(r)$ by summing the
+16 reflected diagonal two-point functions of the Ward tensor at time
+separation $r$. It is nonnegative and decreasing with a finite limit
+$b$. The estimate `StressTail` is equivalent to
+$S(2t)-b\le A^2\exp(-2\alpha t)$ for $t\ge 1$.
+Every component decrease is bounded by the total decrease. Rotation
+covariance and linearity give oscillation bounds for every component
+across each fixed separating plane. Establishing the rate for this
+scalar remains open.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
