@@ -37,7 +37,7 @@ theorem comparison_laws : BitCoordinates E₀ p ∧ A6 E₀ p := by
   refine ⟨⟨?_,?_⟩,?_⟩
   · intro x y h
     exact e.injective (D.bit.1 ((eq x).symm.trans (h.trans (eq y))))
-  · letI : Nontrivial (O 2).states := D.bit.2
+  · let _ : Nontrivial (O 2).states := D.bit.2
     exact e.symm.injective.nontrivial
   · have ran : range (StateFromTests.coords E₀ p) = range (StateFromTests.coords r.E p) := by
       ext v
@@ -56,11 +56,9 @@ set_option maxHeartbeats 800000 in
 single-step restriction from the nested rule. All five weighted conditions
 are supplied by the normalized data. -/
 theorem finite_quantum_reconstruction
-    (pairClosed : ClosedControls.devices (O 4)) (a2 : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (pairClosed : ClosedControls.devices (O 4)) (a2 : FiniteRecords.LargeBefore O)
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
-    (grouping : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O k) k,
-      Axioms.A3 (O k) Q.readings)
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
@@ -71,7 +69,7 @@ theorem finite_quantum_reconstruction
   exact FiniteData.finite_quantum_reconstruction O d D.weighted D.marginals D.ports
     D.frequencies D.determined p (And.left (comparison_laws D)) (And.right (comparison_laws D))
     pairClosed a2 cells
-    grouping a10 bitMotion pairMotion a6 a12 a13 omissions nested
+    a10 bitMotion pairMotion a6 a12 a13 omissions nested
 
 end FiniteData.Normalized
 end

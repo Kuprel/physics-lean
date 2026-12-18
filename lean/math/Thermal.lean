@@ -1,5 +1,5 @@
 import math.Unruh
-import math.PureSpectral
+import math.QuantumPinsker
 
 /-!
 # Temperature and thermal states
@@ -98,38 +98,40 @@ theorem gibbs_from_bath (E w : I → ℝ) (k T b : ℝ) (hw : ∀ i, 0 < w i)
   intro i
   simp only [eq, ← Finset.mul_sum, gibbs, partition, mul_div_mul_left _ _ (exp_pos b).ne']
 
-private theorem strict_log {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (hne : x ≠ y) :
-    x * log y < x * log x + y - x := by
-  rcases hx.eq_or_lt with h|h
-  · simpa [← h] using hy
-  have h1 : y / x ≠ 1 := by
-    rw [ne_eq, div_eq_iff h.ne', one_mul]
-    exact Ne.symm hne
-  have h2 := mul_lt_mul_of_pos_left (log_lt_sub_one_of_pos (div_pos hy h) h1) h
-  rw [log_div hy.ne' h.ne', mul_sub, mul_sub, mul_div_cancel₀ _ h.ne'] at h2
-  linarith
-
-omit [Nonempty I] in
-private theorem strict_sum {p q : I → ℝ} (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 < q i)
-    (sp : ∑ i, p i = 1) (sq : ∑ i, q i = 1) (hne : p ≠ q) :
-    ∑ i, p i * log (q i) < ∑ i, p i * log (p i) := by
-  have h : ∑ i, p i * log (q i) < ∑ i, (p i * log (p i) + q i - p i) := by
-    apply Finset.sum_lt_sum
-    · intro i _
-      by_cases he : p i = q i
-      · rw [he]
-        exact le_of_eq (by ring)
-      exact (strict_log (hp i) (hq i) he).le
-    · obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
-      exact ⟨i, Finset.mem_univ i, strict_log (hp i) (hq i) hi⟩
-  simpa only [Finset.sum_sub_distrib, Finset.sum_add_distrib, sp, sq, add_sub_cancel_right] using h
-
 private theorem cross_sum (E p : I → ℝ) (k T : ℝ) (sp : ∑ i, p i = 1) :
     ∑ i, p i * log (gibbs E k T i) =
       -meanEnergy E p / (k * T) - log (partition E k T) := by
   simp only [gibbs, log_div (exp_pos _).ne' (partition_pos E k T).ne', log_exp,
     mul_sub, ← mul_div_assoc, mul_neg, Finset.sum_sub_distrib, ← Finset.sum_div,
     Finset.sum_neg_distrib, ← Finset.sum_mul, sp, one_mul, meanEnergy]
+
+/-- The loss from using the wrong weights is exactly the relative entropy
+in energy units. This identity does not require all the weights to be positive. -/
+theorem classical_gap (E p : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
+    (sp : ∑ i, p i = 1) :
+    let q := gibbs E k T
+    meanEnergy E p - meanEnergy E q - T * (shannon k p - shannon k q) =
+      k*T * ∑ i, p i * (log (p i) - log (q i)) := by
+  intro q
+  have eqn (r : I → ℝ) (sr : ∑ i, r i = 1) :
+      k * T * (∑ i, r i * log (q i)) =
+        -meanEnergy E r - k * T * log (partition E k T) := by
+    rw [cross_sum E r k T sr,mul_sub,mul_div_cancel₀ _ (mul_pos hk ht).ne']
+  simp only [mul_sub,Finset.sum_sub_distrib,shannon]
+  linarith only [eqn p sp,eqn q (gibbs_sum E k T)]
+
+/-- Excess free energy bounds the discrepancy in the probability of
+every event, even with degenerate levels. -/
+theorem gibbs_stability (E p : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
+    (hp : ∀ i, 0 ≤ p i) (sp : ∑ i, p i = 1) :
+    let q := gibbs E k T
+    2*k*T * ClassicalContinuity.variation p q ^ 2 ≤
+      meanEnergy E p - meanEnergy E q - T * (shannon k p - shannon k q) := by
+  dsimp only
+  rw [classical_gap E p hk ht sp]
+  have h := FinitePinsker.pinsker hp (fun i => (gibbs_pos E k T i).le)
+    sp (gibbs_sum E k T) (fun i _ => gibbs_pos E k T i)
+  linarith only [mul_le_mul_of_nonneg_left h (mul_pos hk ht).le]
 
 /-- For a finite bath initially at Gibbs weights, the entropy gain at fixed
 levels costs at least T times that gain in mean energy. Equality is possible
@@ -140,20 +142,16 @@ theorem gibbs_energy_bound (E p : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < 
     T * (shannon k p - shannon k g) ≤ meanEnergy E p - meanEnergy E g ∧
     (T * (shannon k p - shannon k g) = meanEnergy E p - meanEnergy E g ↔ p = g) := by
   intro g
-  by_cases eq : p = g
-  · simp [eq]
-  have hkt := mul_pos hk ht
-  have hs := gibbs_sum E k T
-  have eqn (r : I → ℝ) (sr : ∑ i, r i = 1) :
-      k * T * (∑ i, r i * log (g i)) =
-        -meanEnergy E r - k * T * log (partition E k T) := by
-    rw [cross_sum E r k T sr, mul_sub, mul_div_cancel₀ _ hkt.ne']
-  have hl := mul_lt_mul_of_pos_left (strict_sum hp (gibbs_pos E k T) sp hs eq) hkt
-  rw [eqn p sp] at hl
-  have lt : T * (shannon k p - shannon k g) < meanEnergy E p - meanEnergy E g := by
-    unfold shannon
-    linarith only [hl, eqn g hs]
-  exact ⟨lt.le, iff_of_false lt.ne eq⟩
+  have h := gibbs_stability E p hk ht hp sp
+  change 2*k*T * ClassicalContinuity.variation p g ^ 2 ≤ _ at h
+  have pos : 0 < 2*k*T := by positivity
+  refine ⟨sub_nonneg.mp ((mul_nonneg pos.le (sq_nonneg _)).trans h),?_,?_⟩
+  · intro eq
+    apply (ClassicalContinuity.variation_zero_iff sp (gibbs_sum E k T)).mp
+    by_contra ne
+    exact (mul_pos pos (sq_pos_of_ne_zero ne)).not_ge (h.trans (sub_nonpos.mpr eq.ge))
+  · intro eq
+    simp [eq]
 
 /-- At their mean energy, Gibbs weights uniquely maximize Shannon entropy. -/
 theorem gibbs_max_entropy (E p : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
@@ -305,6 +303,17 @@ theorem free_energy_gap (E : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
   unfold vonNeumann
   field_simp
   ring
+
+/-- The same estimate controls a full quantum state in trace distance.
+It detects off-diagonal coherences invisible in an energy measurement. -/
+theorem quantum_stability (E : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
+    {M : Matrix I I ℂ} (hm : M.PosSemidef) (htr : M.trace = 1) :
+    2*k*T * TraceDistance.distance hm (density_state E k T).1 ^ 2 ≤
+      meanEnergy E (fun i => (M i i).re) - meanEnergy E (gibbs E k T) -
+        T * (vonNeumann k M - vonNeumann k (density E k T)) := by
+  have h := QuantumPinsker.pinsker hm (density_state E k T).1 htr (density_state E k T).2
+  rw [free_energy_gap E hk ht hm htr,EReal.coe_le_coe_iff,le_div_iff₀ (mul_pos hk ht)] at h
+  linarith only [h]
 
 /-- Equality in the energy bound determines the entire density matrix,
 including its coherences within any degenerate energy subspace. -/

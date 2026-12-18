@@ -16,7 +16,7 @@ variable {F : ℕ → System} {V G H : Type*} [NormedAddCommGroup V] [InnerProdu
 structure Rules (M : Model ρ S F H) (O : Family F) : Prop where
   subspace : TestExtension.Subspaces O
   base : ∀ n, 1 ≤ n → ∃ w : Apart.Weight (F n), (O n).states = Apart.base w
-  idle : Axioms.IdleExtensions M.tables O
+  idle : Axioms.A14 M.tables O
   extend : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
     SwapCnot.Extends (M.states K) (linearMaps (M.changes K))
   paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →

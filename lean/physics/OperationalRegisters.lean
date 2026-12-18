@@ -1,9 +1,6 @@
-import math.StarGates
-import math.SiteAxes
-import math.QuantumLinks
-import math.RegisterModel
+import math.OperationalRegisters
+import math.FiniteRecords
 import physics.OperationalConsequences
-import math.FiniteCounts
 
 namespace Theory.OperationalRegisters
 open Matrix StateCount ThreeDimensions Turns TwoBits PairTables PairFromModel
@@ -22,9 +19,9 @@ structure Devices (T : Tables F) (b : Sites F) (D : Changes) (J : Chart) (O : Fa
     Prop where
   states : ∀ n, 1 ≤ n → (O (size n)).states = preparations T b n
   read : ∀ n, 1 ≤ n → Axioms.A3 (O (size n)) (matrix T b n)
-  circuits : ∀ n, 1 ≤ n → Readout.Circuits (O (size n))
+  circuits : ∀ n, 1 ≤ n → Convex ℝ (O (size n)).effects ∧ Axioms.A2 (O (size n))
   pair : Axioms.A16 T O b D J
-  idle : Axioms.IdleExtensions T O
+  idle : Axioms.A14 T O
 
 /-- States and gates use only preparations, recorded outcomes and pair
 access. The test and idle-bit hypotheses enter later, in registers. -/
@@ -35,25 +32,28 @@ theorem states_and_gates (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J
     (pair : Axioms.A16 T O b D J) (n : ℕ) (hn : 1 ≤ n) :
     ⇑(matrix T b n) '' (O (size n)).states = densities (Bits (n+1)) ∧
     AllGates (densities (Bits (n+1))) (changes (O (size n)) (matrix T b n)) := by
-  let C := matrix T b n
-  let R := O (size n)
-  have hg := laws R C (matrix_injective T b n)
-  have hl := StarGates.all_pairs hg 0 (first_gates (pair n hn) hd)
-  have hcv : Convex ℝ R.states := (states n hn).symm ▸ convex_preparations T b n
-  have hh : ∀ A ∈ ⇑C '' R.states, A.IsHermitian ∧ A.trace = 1 := by
-    rintro _ ⟨x,hx,rfl⟩
-    exact ⟨matrix_hermitian T b x,trace_one T b ((states n hn) ▸ hx)⟩
-  have hp : ∀ A ∈ ⇑C '' R.states, 0 ≤ (A * basisP (0 : Bits (n+1))).trace.re := by
-    rintro _ ⟨x,hx,rfl⟩
-    rw [trace_mul_comm,basisP_eq,trace_single_mul,one_smul]
-    exact Readout.nonneg _ _ (read n hn) x hx _
-  have hz : basisP (0 : Bits (n+1)) ∈ ⇑C '' R.states := by
-    change _ ∈ ⇑C '' (O (size n)).states
-    rw [states n hn]
-    exact zero_prepared T b n h0
-  obtain ⟨hs,ha⟩ := manyBits_states_eq (by omega) hg hl (hcv.linear_image C) hh hz hp
-  rw [hs] at ha
-  exact ⟨hs,ha⟩
+  exact universal (O := O) hd h0 hn (states n hn)
+    (fun x hx => Readout.nonneg _ _ (read n hn) x hx _) (pair n hn)
+
+section Calibrated
+open Laboratory Reconstruction CompleteReadouts
+
+/-- In a calibrated tensor system one-bit tests already give positivity
+for the zero word. No collective register test is needed to determine the
+state space or to implement all unitary gates. -/
+theorem gates_of_readings {T : Tomography F} {L : Labs T} (A : Dynamics L)
+    (X : Complete (observed A 2) 2)
+    (read : ∀ k i x, X.p i x = ((b k x).val i i).re)
+    (unit : ∀ n, LaboratoryPairs.Units L (show 1 ≤ size n from Nat.one_le_pow _ _ (by decide))
+      (show 1 ≤ 2 by decide))
+    (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J)
+    (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
+    (pair : Axioms.A16 (tables L) (observed A) b D J) (n : ℕ) (hn : 1 ≤ n) :
+    ⇑(matrix (tables L) b n) '' (observed A (size n)).states = densities (Bits (n+1)) ∧
+    AllGates (densities (Bits (n+1))) (changes (observed A (size n)) (matrix (tables L) b n)) :=
+  universal (O := observed A) hd h0 hn (FiniteRecords.states A X b read unit n)
+    (fun x hx => FiniteRecords.diagonal_nonneg A X b read n x hx _) (pair n hn)
+end Calibrated
 
 theorem registers (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J)
     (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
@@ -61,10 +61,10 @@ theorem registers (hd : ∀ U : Mat, Uᴴ * U = 1 → U ∈ available D J)
     Identifies (O (size n)) (matrix T b n) := by
   obtain ⟨hs,hall⟩ := states_and_gates hd h0 h.states h.read h.pair n hn
   have he := (states_and_gates hd h0 h.states h.read h.pair (n+1) (by omega)).1
-  have hg := Spectator.exact_group hs he hall (h.idle.1 n)
+  have hg := Spectator.exact_group hs he hall (h.idle n)
   have hi := matrix_injective T b n
   exact identifies _ _ hi hs hg (exact_effects _ _ hi hs hall
-    (Readout.processing _ _ (h.read n hn) (h.circuits n hn)))
+    (Readout.processing _ _ (h.read n hn) ⟨(h.circuits n hn).1,(h.circuits n hn).2⟩))
 
 variable {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
@@ -82,23 +82,7 @@ theorem from_pair {K : V ≃ᵃ[ℝ] (Coord 2 → ℝ)} (hk : Coordinates M K)
     (hp : QuantumLinks.PairPaths (M.states K) (M.changes K))
     (hw : Wiring M O K) :
     ∃ b : Sites F, ∀ n, 1 ≤ n → Identifies (O (size n)) (matrix M.tables b n) := by
-  have hn := weight_nonneg_of_products hk.products
-  have hr := QuantumLinks.reaches_of_paths hp hn hk.prepared
-  obtain ⟨J,ho,hj⟩ := choose_chart (pair_of_coordinates M hk he hr)
-  have hs := SphereThree.rotationsThree_subset hk.group
-  have hl : LocalRotations (M.changes K) :=
-    fun A hA B hB => hk.local_mem A (hs hA) B (hs hB)
-  have hg : ∀ T ∈ M.changes K, T '' M.states K = M.states K :=
-    fun _ hT => pairGroup_preserves _ _ K M.inside M.action hT
-  have hsc : PairLength.SwapAndCnot (linearMaps (M.changes K)) := by
-    refine SwapCnot.swapAndCnot_of_extension hn hk.prepared ?_ ?_ he
-    · rintro g ⟨T,hT,ht⟩
-      rw [← ht]
-      exact hg T hT
-    · intro A hA B hB
-      obtain ⟨T,hT,ht⟩ := hl A hA B hB
-      exact ⟨T,hT,funext ht⟩
-  have hd := fun (U : Mat) (hu : Uᴴ * U = 1) => unitary_mem ho hj hl hg hsc hu
+  obtain ⟨J,ho,hj,hd⟩ := universal_chart M hk he hp
   exact ⟨_,registers hd (zero_site hk.ball (SiteAxes.aligned M.chart M.inside K J))
     (hw J ho hj)⟩
 end

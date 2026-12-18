@@ -20,20 +20,11 @@ local notation "B" => Matrix β β ℂ
 
 theorem unitary_of_preserves {U : A} (h : Set.MapsTo (conjN U) (densities α) (densities α)) :
     Uᴴ * U = 1 := by
-  have he (v : α → ℂ) (hv : star v ⬝ᵥ v = 1) :
-      (Uᴴ * U * Universal.ketbra v v).trace = 1 := by
-    rw [← trace_mul_cycle U _ Uᴴ]
-    exact (h (ketbra_mem hv)).2
-  have hh := (posSemidef_conjTranspose_mul_self U).isHermitian
-  apply le_antisymm
-  · apply Matrix.le_iff.mpr
-    apply positive_of_pure (PosSemidef.one.isHermitian.sub hh)
-    intro v hv
-    rw [sub_mul,one_mul,trace_sub,he v hv,(ketbra_mem hv).2,sub_self,Complex.zero_re]
-  · apply Matrix.le_iff.mpr
-    apply positive_of_pure (hh.sub PosSemidef.one.isHermitian)
-    intro v hv
-    rw [sub_mul,one_mul,trace_sub,he v hv,(ketbra_mem hv).2,sub_self,Complex.zero_re]
+  apply (eq_iff_pure (posSemidef_conjTranspose_mul_self U).isHermitian
+    PosSemidef.one.isHermitian).mpr
+  intro v hv
+  rw [← trace_mul_cycle U _ Uᴴ, one_mul, (ketbra_mem hv).2]
+  exact congrArg Complex.re (h (ketbra_mem hv)).2
 
 variable (e : α ↪ β)
 

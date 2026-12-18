@@ -78,7 +78,7 @@ theorem realized (invertible : ModelOperations.Reversible (O 4)) :
 /-- Assemble the measured bit and pair apparatus directly from the
 numbered clauses for the same family. -/
 def apparatus (ρ : G →* (m.Space →L[ℝ] m.Space))
-    (invertible : ModelOperations.Reversible (O 4)) (a2 : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (invertible : ModelOperations.Reversible (O 4))
     (a10 : ClosedControls.actual m ρ) (a11 : PureTransport ρ m.reduction.states)
     (a12 : IdleExtensions (tables m.L) O) (rem : TestExtension.Subspaces O)
     (a17 : A21.finite O) : Apparatus F G H where
@@ -94,7 +94,6 @@ def apparatus (ρ : G →* (m.Space →L[ℝ] m.Space))
   bitControl g := (a10.2 _).mpr ⟨g,rfl⟩
   physical := realized m a6 records invertible
   restrict := A21.two_steps a17 2 (by decide)
-  a2 := a2
   idle := a12
 end FiniteControls
 end

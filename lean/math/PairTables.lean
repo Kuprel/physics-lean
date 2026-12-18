@@ -269,12 +269,14 @@ end Face
 
 /-! ## Reversible changes at weight one -/
 
-theorem pairStates_convex : Convex ℝ (pairStates C L K) := by
-  apply Convex.linear_image
+theorem normalized_convex : Convex ℝ (normalized C L) := by
   intro x hx y hy a b ha hb hab
   refine ⟨P.plus (P.scale hx.1 a ha) (P.scale hy.1 b hb), ?_⟩
   rw [map_add, map_smul, map_smul, hx.2, hy.2, smul_eq_mul, smul_eq_mul, mul_one, mul_one]
   exact hab
+
+theorem pairStates_convex : Convex ℝ (pairStates C L K) :=
+  (normalized_convex C L).linear_image _
 
 /-- The topological inputs for averaging can be stated on the weight-one
 hyperplane in its full coordinates. Convexity already follows from the cone. -/

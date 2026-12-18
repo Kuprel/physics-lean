@@ -140,7 +140,7 @@ theorem reconstruct (rem : Subspaces O)
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
       QuantumLinks.PairPaths (M.states K) (M.changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K)
-    (idle : Axioms.IdleExtensions M.tables O) :
+    (idle : Axioms.A14 M.tables O) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   refine MeasurementMixtures.reconstruct M O ?_ base ext paths wire idle
   intro n hn x p hx hp hread hsum

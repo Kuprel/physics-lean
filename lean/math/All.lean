@@ -131,11 +131,13 @@ import math.Bell
 import math.BellBasis
 import math.BellEnumeration
 import math.BellGrid
+import math.BellInformation
 import math.BellMomentBounds
 import math.BellMoments
 import math.BellTransfer
 import math.BifurcationCharge
 import math.BinCounts
+import math.BinaryCHSH
 import math.BinaryDiscrimination
 import math.BinaryExperiments
 import math.BinaryKrawtchouk
@@ -222,6 +224,7 @@ import math.CHSHDeficit
 import math.CHSHExtract
 import math.CHSHLocal
 import math.CHSHMixed
+import math.CHSHMoments
 import math.CHSHOperators
 import math.CHSHOutcomes
 import math.CHSHQubit
@@ -468,6 +471,7 @@ import math.DeRhamFlux
 import math.DenseDictionary
 import math.DensityControl
 import math.DensityVariation
+import math.Dephasing
 import math.DerivativeExpansion
 import math.DetectorKMS
 import math.DetectorModes
@@ -591,6 +595,7 @@ import math.EntropyRigidity
 import math.EntropySignals
 import math.EntropySlope
 import math.EntropySplitting
+import math.EntropyTriangle
 import math.EntropyVariations
 import math.ErasureCapacity
 import math.ErasureChain
@@ -976,6 +981,7 @@ import math.HorizonCalibration
 import math.HorizonChannel
 import math.HorizonConnection
 import math.HorizonCriterion
+import math.HorizonCutoff
 import math.HorizonCuts
 import math.HorizonFlow
 import math.HorizonJet
@@ -1294,7 +1300,9 @@ import math.MeasuredSymmetries
 import math.Measurement
 import math.MeasurementDisturbance
 import math.MeasurementMixtures
+import math.MemoryRate
 import math.MessageIndependence
+import math.MessagePacking
 import math.MetricDeterminant
 import math.MetricFamilies
 import math.MetricGaugeTerm
@@ -1341,6 +1349,7 @@ import math.MixingTrees
 import math.ModeApplications
 import math.ModeCount
 import math.ModeCurrents
+import math.ModeCutoff
 import math.ModeEvolution
 import math.ModeLattice
 import math.ModeLimit
@@ -1487,6 +1496,7 @@ import math.OperationalEntropy
 import math.OperationalFaces
 import math.OperationalOdds
 import math.OperationalProperties
+import math.OperationalRegisters
 import math.OperatorDynamics
 import math.OperatorResolvent
 import math.OperatorSmearing
@@ -1541,6 +1551,7 @@ import math.OscillatorCore
 import math.OscillatorPackets
 import math.OscillatorRotation
 import math.OverlapEstimate
+import math.OverlapSymmetries
 import math.PPTFaces
 import math.PPTPerturbation
 import math.PPTProduct
@@ -1583,6 +1594,7 @@ import math.PairLocal
 import math.PairObservations
 import math.PairOmissions
 import math.PairOperators
+import math.PairPaths
 import math.PairPauli
 import math.PairProbes
 import math.PairReadings
@@ -1874,6 +1886,7 @@ import math.RadiationState
 import math.RadiativeModes
 import math.RaisedHarmonics
 import math.RandomAccessDecoders
+import math.RankOneUpdates
 import math.RayBundle
 import math.RayContinuation
 import math.RayEmission
@@ -1979,6 +1992,7 @@ import math.RetardedMaxwell
 import math.Reversible
 import math.ReversibleChoice
 import math.ReversibleModels
+import math.ReversiblePairs
 import math.RicciTraces
 import math.RiemannChange
 import math.RiemannCounterterm
@@ -2157,6 +2171,7 @@ import math.SharpEuclidean
 import math.SharpIntegration
 import math.SharpLine
 import math.SharpMass
+import math.SharpReadout
 import math.SharpRotation
 import math.SharpSmears
 import math.SharpWard
@@ -2430,6 +2445,7 @@ import math.ThermalImages
 import math.ThermalInterval
 import math.ThermalLimit
 import math.ThermalPacket
+import math.ThermalReadout
 import math.ThermalSpectrum
 import math.Thermofield
 import math.ThetaRotor

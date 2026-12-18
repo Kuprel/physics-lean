@@ -37,7 +37,7 @@ theorem devices (family : Family F) (D : Changes) (J : Chart)
     (mix : ∀ n, 1 ≤ n → measurement_mixtures (family (size n)))
     (a2 : ∀ n, 1 ≤ n → A2 (family (size n)))
     (a3 : ∀ n, 1 ≤ n → A3 (family (size n)) (C n))
-    (a12 : IdleExtensions T family) (a13 : A16 T family b D J) :
+    (a12 : A14 T family) (a13 : A16 T family b D J) :
     OperationalRegisters.Devices T b D J family where
   states n hn := preparations_eq T b _ (w n) (hs n hn) (hw n hn)
   read n hn := readout T b _ (C n) (a3 n hn) (agree n hn)

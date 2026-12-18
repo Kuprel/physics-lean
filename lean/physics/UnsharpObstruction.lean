@@ -56,7 +56,7 @@ theorem experiments : former_operational := by
   · intro n hn ι _ _ e t ht lt
     exact readout hn e t ht lt
   · exact fun _ _ => reference devices _ (TestCones.closed_of_complete (MatrixLabs.complete _)) endpoints.1
-  · exact DeviceExample.devices.idle
+  · exact DeviceExample.idle_either
   · exact DeviceExample.devices.pair
 
 /-- Frame comparisons use these same preparations and tests. The

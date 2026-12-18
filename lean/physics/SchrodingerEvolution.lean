@@ -55,11 +55,9 @@ local notation "E₀" => comparison O d D.weighted D.marginals D.ports D.frequen
 single Hermitian Hamiltonian for every initial vector at the selected size.
 The laboratory chart, propagator and Hamiltonian are all conclusions. -/
 theorem schrodinger_equation
-    (pairClosed : ClosedControls.devices (O 4)) (sequence : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (pairClosed : ClosedControls.devices (O 4)) (sequence : FiniteRecords.LargeBefore O)
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
-    (grouping : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O k) k,
-      Axioms.A3 (O k) Q.readings)
     (bitClosed : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
@@ -72,7 +70,7 @@ theorem schrodinger_equation
     ∃ C W H, Solution (N := N) (O N) paths C W H ∧
       ∀ ψ : Fin N → ℂ, ∀ t : ℝ,
         HasDerivAt (fun s => W s *ᵥ ψ) (-(Complex.I • (H *ᵥ (W t *ᵥ ψ)))) t := by
-  have model := (finite_quantum_reconstruction D pairClosed sequence cells grouping
+  have model := (finite_quantum_reconstruction D pairClosed sequence cells
     bitClosed bitMotion pairMotion complete idle spectators omissions nested).2 N hn
   exact equation_of_chart O hn model paths stationary measurable
 

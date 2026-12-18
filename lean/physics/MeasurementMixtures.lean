@@ -41,6 +41,24 @@ theorem block_read (hr : Axioms.A3 R C) (e : α ↪ β) :
   intro i _
   simp [block_apply,inclusion,Matrix.mul_apply]
 
+/-- A register needs just one fixed detector for the final readout.
+Each effect chooses its own preceding unitary. -/
+theorem realize_with (s : Slice L R C D e j) (hb : Before R)
+    (hg : AllGates (densities β) (changes R C)) (r : Matrix β β ℂ → ℝ)
+    (test : ∃ f ∈ R.effects, ∀ x ∈ R.states, f x = r (C x))
+    {E : Matrix α α ℂ}
+    (implements : ∃ U : Matrix β β ℂ, Uᴴ * U = 1 ∧ ∀ X, r (conjN U (padN e X)) = odds E X) :
+    ∃ f ∈ L.effects, ∀ x ∈ L.states, f x = odds E (D x) := by
+  obtain ⟨U,hu,heq⟩ := implements
+  obtain ⟨_,⟨g,hg',act⟩,agree⟩ := hg _ hu
+  obtain ⟨f,hf,read⟩ := test
+  obtain ⟨a,ha,ra⟩ := s.restrictTest _ (hb g hg' f hf)
+  refine ⟨a,ha,fun x hx => ?_⟩
+  have hj := s.inside hx
+  have hy : C (j x) ∈ densities β := by rw [s.chart x hx]; exact pad_mem _ (s.states.mapsTo hx)
+  rw [← ra x hx,LinearMap.comp_apply,read _ (moves R hg' hj),← act _ hj,agree hy,
+    s.chart x hx,heq]
+
 /-- The smaller apparatus can implement any matrix effect with a single
 unitary, an ordinary readout and restriction to the smaller system. -/
 theorem realize (s : Slice L R C D e j)
@@ -49,15 +67,8 @@ theorem realize (s : Slice L R C D e j)
     (hg : AllGates (densities β) (changes R C))
     {E : Matrix α α ℂ} (he : Effect E) :
     ∃ f ∈ L.effects, ∀ x ∈ L.states, f x = odds E (D x) := by
-  obtain ⟨U,hu,heq⟩ := dilate e hsize he
-  obtain ⟨_,⟨g,hg',act⟩,agree⟩ := hg _ hu
-  obtain ⟨f,hf,read⟩ := block_read hr e
-  obtain ⟨a,ha,ra⟩ := s.restrictTest _ (hb g hg' f hf)
-  refine ⟨a,ha,fun x hx => ?_⟩
-  have hj := s.inside hx
-  have hy : C (j x) ∈ densities β := by rw [s.chart x hx]; exact pad_mem _ (s.states.mapsTo hx)
-  rw [← ra x hx,LinearMap.comp_apply,read _ (moves R hg' hj),← act _ hj,agree hy,
-    s.chart x hx,heq]
+  exact realize_with s hb hg (fun Y => (block e Y).trace.re)
+    (block_read hr e) (dilate e hsize he)
 end Embeddings
 
 /-- Only OmissionFace and A19, at each one-outcome omission. The same embedding
@@ -79,10 +90,21 @@ def Faces : Prop :=
 
 open Theory.OmitOutcome
 
-/-- One step down the ladder. Only ordinary coordinate questions are
-required on the original register. -/
+/-- Individual diagonal entries suffice during the descent. -/
+def Singles (m : ℕ) (C : (F m).Space →ₗ[ℝ] Matrix β β ℂ) : Prop :=
+  ∀ i, ∃ f ∈ (O m).effects, ∀ x ∈ (O m).states, f x = (C x i i).re
+
+omit [DecidableEq β] in
+theorem singles {m : ℕ} {C : (F m).Space →ₗ[ℝ] Matrix β β ℂ}
+    (h : Axioms.A3 (O m) C) : Singles O m C := by
+  classical
+  intro i
+  obtain ⟨f,hf,e⟩ := h (fun j => if j = i then 1 else 0) (by intro; split <;> simp)
+  exact ⟨f,hf,fun x hx => by simp [e x hx]⟩
+
+omit [Fintype β] in
 theorem step (h : Faces O) {k m : ℕ} (hk : 1 ≤ k) (d : α ≃ Fin (k+1))
-    {C : (F m).Space →ₗ[ℝ] Matrix β β ℂ} (hr : Axioms.A3 (O m) C)
+    {C : (F m).Space →ₗ[ℝ] Matrix β β ℂ} (hr : Singles O m C)
     {D : (F (k+1)).Space →ₗ[ℝ] Matrix α α ℂ}
     {e : α ↪ β} {j : (F (k+1)).Space →ₗ[ℝ] (F m).Space}
     (s : Slice (O (k+1)) (O m) C D e j) :
@@ -92,8 +114,7 @@ theorem step (h : Faces O) {k m : ℕ} (hk : 1 ≤ k) (d : α ≃ Fin (k+1))
   choose x hx ex using fun i => s.states.surjOn (hb i)
   have single (i : Fin (k+1)) : ∃ p ∈ (O (k+1)).effects,
       ∀ y ∈ (O (k+1)).states, p y = (D y (d.symm i) (d.symm i)).re := by
-    obtain ⟨f,hf,hf'⟩ := hr (fun a => if a = e (d.symm i) then 1 else 0)
-      (by intro; split <;> simp)
+    obtain ⟨f,hf,hf'⟩ := hr (e (d.symm i))
     obtain ⟨g,hg,eq⟩ := s.restrictTest _ hf
     refine ⟨g,hg,fun y hy => ?_⟩
     rw [← eq y hy,hf' _ (s.inside hy),s.chart y hy]
@@ -148,7 +169,7 @@ theorem step (h : Faces O) {k m : ℕ} (hk : 1 ≤ k) (d : α ≃ Fin (k+1))
 
 theorem descend (h : Faces O) {N m : ℕ} (hn : 1 ≤ N) (hm : N < m)
     (d : β ≃ Fin m) {C : (F m).Space →ₗ[ℝ] Matrix β β ℂ}
-    (hr : Axioms.A3 (O m) C) (hs : Set.BijOn C (O m).states (densities β)) :
+    (hr : Singles O m C) (hs : Set.BijOn C (O m).states (densities β)) :
     ∃ (D : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ) (e : Fin N ↪ β)
       (j : (F N).Space →ₗ[ℝ] (F m).Space), Slice (O N) (O m) C D e j := by
   have start : Slice (O m) (O m) C C (Function.Embedding.refl β) LinearMap.id := by
@@ -179,38 +200,27 @@ theorem charted (hf : Faces O) {N m : ℕ} (hn : 1 ≤ N)
     (hs : Set.BijOn C (O m).states (densities β))
     (hg : AllGates (densities β) (changes (O m) C)) :
     Charted O N := by
-  obtain ⟨D,e,j,s⟩ := descend O hf hn (show N < m by omega) d hr hs
-  have hi := faithful w (D := D) (hw ▸ s.states)
-  have inv (x) : D.leftInverse (D x) = x :=
-    LinearMap.leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr hi) _
+  obtain ⟨D,e,j,s⟩ := descend O hf hn (show N < m by omega) d (singles O hr) hs
   have size : 2 * Fintype.card (Fin N) ≤ Fintype.card β := by
     rw [Fintype.card_congr d,Fintype.card_fin,Fintype.card_fin]
     exact hm
-  refine ⟨D,s.states,?_⟩
-  intro g hgvalid
-  let L := (g ∘ₗ D.leftInverse).toAffineMap
-  have eval (x) : L (D x) = g x := by change g (D.leftInverse (D x)) = _; rw [inv]
-  have valid : Set.MapsTo L (densities (Fin N)) (Set.Icc (0:ℝ) 1) := by
-    intro X hX
-    obtain ⟨x,hx,rfl⟩ := s.states.surjOn hX
-    rw [eval]
-    exact hgvalid hx
-  obtain ⟨E,hE,he⟩ := affine_effect L valid
-  obtain ⟨f,hf',ef⟩ := realize s size hr hb hg hE
-  have agree (x) (hx : x ∈ Apart.base w) : f x = g x := by
-    rw [← hw] at hx
-    rw [ef _ hx,← he (s.states.mapsTo hx),eval]
-  have scaled (x) (hx : x ∈ (F N).cone) : f x = g x := by
-    by_cases h : x = 0
-    · simp [h]
-    obtain ⟨y,hy,ey⟩ := Apart.normalize w hx h
-    rw [ey,map_smul,map_smul,agree y hy]
-  have eq : f = g := by
-    apply LinearMap.ext
-    intro x
-    obtain ⟨u,hu,v,hv,rfl⟩ := (F N).difference x
-    rw [map_sub,map_sub,scaled _ hu,scaled _ hv]
-  rwa [← eq]
+  exact chart_of_effects O w hw s.states fun _ => realize s size hr hb hg
+
+/-- A fixed two-block test and the individual outcomes replace arbitrary
+event grouping on the register. The smaller system may have any size
+fitting into each of the two blocks. -/
+theorem charted_by_detector {γ : Type} [Fintype γ] [DecidableEq γ] (hf : Faces O)
+    {N m : ℕ} (hn : 1 ≤ N) (hm : N < m)
+    (w : Apart.Weight (F N)) (hw : (O N).states = Apart.base w) (d : β ≃ Fin m)
+    {C : (F m).Space →ₗ[ℝ] Matrix β β ℂ} (hr : Singles O m C) (hb : Before (O m))
+    (hs : Set.BijOn C (O m).states (densities β)) (hg : AllGates (densities β) (changes (O m) C))
+    (a b : γ ↪ β) (disjoint : (inclusion a)ᴴ * inclusion b = 0)
+    (copy : Fin N ↪ γ)
+    (test : ∃ f ∈ (O m).effects, ∀ x ∈ (O m).states, f x = (block a (C x)).trace.re) :
+    Charted O N := by
+  obtain ⟨D,e,j,s⟩ := descend O hf hn hm d hr hs
+  exact chart_of_effects O w hw s.states fun _ h =>
+    realize_with s hb hg (fun Y => (block a Y).trace.re) test (dilate_into e a b disjoint copy h)
 
 section RegisterProof
 open Theory.ThreeDimensions Theory.Turns Theory.TwoBits
@@ -246,24 +256,7 @@ theorem from_pair {K : V ≃ᵃ[ℝ] (Coord 2 → ℝ)} (hk : Coordinates M K)
     (hw : Wiring M O K)
     (hf : Faces O) (N : ℕ) (hN : 1 ≤ N) (w : Apart.Weight (F N))
     (hw' : (O N).states = Apart.base w) : Charted O N := by
-  have hn := weight_nonneg_of_products hk.products
-  have hr := QuantumLinks.reaches_of_paths hp hn hk.prepared
-  obtain ⟨J,ho,hj⟩ := choose_chart (pair_of_coordinates M hk he hr)
-  have hs := SphereThree.rotationsThree_subset hk.group
-  have hl : LocalRotations (M.changes K) :=
-    fun A hA B hB => hk.local_mem A (hs hA) B (hs hB)
-  have hg : ∀ T ∈ M.changes K, T '' M.states K = M.states K :=
-    fun _ hT => pairGroup_preserves _ _ K M.inside M.action hT
-  have hsc : PairLength.SwapAndCnot (linearMaps (M.changes K)) := by
-    refine SwapCnot.swapAndCnot_of_extension hn hk.prepared ?_ ?_ he
-    · rintro g ⟨T,hT,ht⟩
-      rw [← ht]
-      exact hg T hT
-    · intro A hA B hB
-      obtain ⟨T,hT,ht⟩ := hl A hA B hB
-      exact ⟨T,hT,funext ht⟩
-  have hd := fun (U : Mat) (hu : Uᴴ * U = 1) => unitary_mem ho hj hl hg hsc hu
-
+  obtain ⟨J,ho,hj,hd⟩ := OperationalRegisters.universal_chart M hk he hp
   let b := SiteAxes.sites M.chart M.inside K J
   have dev := hw J ho hj
   obtain ⟨hst,hgate⟩ := OperationalRegisters.states_and_gates hd
@@ -326,7 +319,7 @@ theorem reconstruct
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
       QuantumLinks.PairPaths (M.states K) (M.changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K)
-    (idle : Axioms.IdleExtensions M.tables O) :
+    (idle : Axioms.A14 M.tables O) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   have mix := measurement_mixtures M O (faces_of_subspaces O sub) base ext paths wire
   apply Reconstruction.assemble O M sub ext paths

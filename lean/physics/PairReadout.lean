@@ -15,23 +15,8 @@ theorem combine {p q : Module.Dual ℝ Z} {e : Module.Dual ℝ W}
     (hp : p ∈ R.effects) (hq : q ∈ R.effects)
     (outer : OmissionFace B R p j) (inner : OmissionFace A B e i)
     (eq : ∀ y ∈ B.states, e y = q (j y)) :
-    OmissionFace A R (p + q) (j ∘ₗ i) := by
-  have into : MapsTo i A.states B.states :=
-    fun _ hx => (inner.2.subset (mem_image_of_mem _ hx)).1
-  refine ⟨outer.1.comp inner.1 into,?_⟩
-  change (⇑j ∘ ⇑i) '' A.states = _
-  rw [image_comp,inner.2]
-  ext z
-  constructor
-  · rintro ⟨y,⟨hy,ey⟩,rfl⟩
-    obtain ⟨hz,p0⟩ := outer.2.subset (mem_image_of_mem _ hy)
-    exact ⟨hz,by rw [LinearMap.add_apply,p0,← eq _ hy,ey,add_zero]⟩
-  · rintro ⟨hz,zero⟩
-    rw [LinearMap.add_apply] at zero
-    have pp := (R.valid _ hp hz).1
-    have pq := (R.valid _ hq hz).1
-    obtain ⟨y,hy,rfl⟩ := outer.2.symm.subset ⟨hz,by linarith⟩
-    exact ⟨y,⟨hy,by rw [eq _ hy]; linarith⟩,rfl⟩
+    OmissionFace A R (p + q) (j ∘ₗ i) :=
+  compose_faces hp hq outer inner eq
 
 theorem restrict_test (into : MapsTo i A.states B.states)
     (outer : A19 B R j) (inner : A19 A B i) : A19 A R (j ∘ₗ i) := by
@@ -80,15 +65,18 @@ theorem two_omissions (rem : TestExtension.Subspaces O) (Q : Complete (O 4) 4) :
   exact ⟨_,combine (Q.test 0) (Q.test 1) h15 k15 (read 0),
     restrict_test into h16 k16,extend into h17 k17⟩
 
-theorem disagreement (rem : TestExtension.Subspaces O)
+/-- Only the tests on the intermediate three-level face have to
+restrict. No transformation is extended or restricted. -/
+theorem disagreement (rem : MeasurementMixtures.Faces O)
     (X Y : Complete (O 2) 2) (J : Joint X Y (O 4)) :
     ∃ Q : Complete (O 4) 4, ∃ j, OmissionFace (O 2) (O 4) (Q.p 0 + Q.p 1) j ∧
-      A19 (O 2) (O 4) j ∧ A20 (O 2) (O 4) j ∧
       ∀ z : (O 4).states, (Q.p 0 + Q.p 1) z.val =
         J.E.both z 0 1 + J.E.both z 1 0 := by
   obtain ⟨Q,hq⟩ := product X Y J order
-  obtain ⟨j,h15,h16,h17⟩ := two_omissions O rem Q
-  refine ⟨Q,j,h15,h16,h17,fun z => ?_⟩
+  obtain ⟨j,hj⟩ := rem 3 (by decide) Q.x Q.p Q.state Q.test Q.exact_on Q.total
+  obtain ⟨U,read⟩ := restrict O Q j hj.identify.2 hj.restrictTest
+  obtain ⟨i,hi⟩ := rem 2 (by decide) U.x U.p U.state U.test U.exact_on U.total
+  refine ⟨Q,j ∘ₗ i,combine (Q.test 0) (Q.test 1) hj.identify hi.identify (read 0),fun z => ?_⟩
   rw [LinearMap.add_apply,hq,hq,show order 0 = (0,1) by decide,show order 1 = (1,0) by decide]
 end
 end Theory.PairReadout

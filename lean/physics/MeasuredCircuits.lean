@@ -1,5 +1,5 @@
 import math.MeasuredCircuits
-import physics.SourceReconstruction
+import physics.FiniteRecords
 
 namespace Theory.MeasuredCircuits
 noncomputable section

@@ -114,34 +114,57 @@ theorem factor {E : Matrix α α ℂ} (he : E.PosSemidef) :
     (Matrix.nonneg_iff_posSemidef.mpr he)
   exact ⟨A,hA.symm⟩
 
+/-- Any fixed two-block detector suffices. Its two blocks need only be
+large enough to house a copy of the input. The input embedding may
+overlap either block and need not be selected by the detector. -/
+theorem dilate_into {γ : Type} [Fintype γ] [DecidableEq γ]
+    (e : α ↪ β) (a b : γ ↪ β) (disjoint : (inclusion a)ᴴ * inclusion b = 0)
+    (d : α ↪ γ) {E : Matrix α α ℂ} (he : Effect E) :
+    ∃ U : Matrix β β ℂ, Uᴴ * U = 1 ∧ ∀ X : Matrix α α ℂ,
+      (block a (conjN U (padN e X))).trace.re = odds E X := by
+  obtain ⟨A,hA⟩ := factor he.1
+  obtain ⟨B,hB⟩ := factor he.2
+  have rev : (inclusion b)ᴴ * inclusion a = 0 := by
+    simpa using congrArg Matrix.conjTranspose disjoint
+  let R := inclusion d * A
+  let S := inclusion d * B
+  have hR : Rᴴ * R = E := by
+    unfold R
+    rw [conjTranspose_mul,Matrix.mul_assoc,← Matrix.mul_assoc _ (inclusion d),
+      isometry,Matrix.one_mul,hA]
+  have hS : Sᴴ * S = 1 - E := by
+    unfold S
+    rw [conjTranspose_mul,Matrix.mul_assoc,← Matrix.mul_assoc _ (inclusion d),
+      isometry,Matrix.one_mul,hB]
+  let V := inclusion a * R + inclusion b * S
+  have ea : (inclusion a)ᴴ * V = R := by
+    dsimp only [V]
+    rw [Matrix.mul_add,← Matrix.mul_assoc,isometry,← Matrix.mul_assoc _ (inclusion b) S,disjoint,
+      Matrix.one_mul,Matrix.zero_mul,add_zero]
+  have fb : (inclusion b)ᴴ * V = S := by
+    dsimp only [V]
+    rw [Matrix.mul_add,← Matrix.mul_assoc,rev,← Matrix.mul_assoc _ (inclusion b) S,isometry,
+      Matrix.zero_mul,Matrix.one_mul,zero_add]
+  have hv : Vᴴ * V = 1 := by
+    conv => lhs; lhs; unfold V
+    rw [conjTranspose_add,Matrix.add_mul,conjTranspose_mul (inclusion a) R,
+      conjTranspose_mul (inclusion b) S,Matrix.mul_assoc _ _ V,ea,Matrix.mul_assoc _ _ V,fb,hR,hS,add_sub_cancel]
+  obtain ⟨U,hu,heq⟩ := complete e hv
+  refine ⟨U,hu,fun X => ?_⟩
+  have step : block a (conjN U (padN e X)) = R * X * Rᴴ := by
+    rw [← ea,← heq]
+    simp only [conjN_apply,block_apply,pad_apply,conjTranspose_mul,
+      conjTranspose_conjTranspose,Matrix.mul_assoc]
+  rw [step,trace_mul_comm,← Matrix.mul_assoc,hR]
+  rfl
+
 /-- A binary effect can be read as a sharp block after one unitary. -/
 theorem dilate (e : α ↪ β) (h : 2 * Fintype.card α ≤ Fintype.card β)
     {E : Matrix α α ℂ} (he : Effect E) :
     ∃ U : Matrix β β ℂ, Uᴴ * U = 1 ∧ ∀ X : Matrix α α ℂ,
     (block e (conjN U (padN e X))).trace.re = odds E X := by
   obtain ⟨f,hf⟩ := disjoint_copy e h
-  obtain ⟨A,hA⟩ := factor he.1
-  obtain ⟨B,hB⟩ := factor he.2
-  have hfe : (inclusion f)ᴴ * inclusion e = 0 := by
-    simpa using congrArg Matrix.conjTranspose hf
-  let V := inclusion e * A + inclusion f * B
-  have ea : (inclusion e)ᴴ * V = A := by
-    dsimp only [V]
-    rw [Matrix.mul_add,← Matrix.mul_assoc,isometry,← Matrix.mul_assoc,hf,
-      Matrix.one_mul,Matrix.zero_mul,add_zero]
-  have fb : (inclusion f)ᴴ * V = B := by
-    dsimp only [V]
-    rw [Matrix.mul_add,← Matrix.mul_assoc,hfe,← Matrix.mul_assoc,isometry,Matrix.one_mul,
-      Matrix.zero_mul,zero_add]
-  have hv : Vᴴ * V = 1 := by
-    conv => lhs; lhs; unfold V
-    rw [conjTranspose_add,Matrix.add_mul,conjTranspose_mul,conjTranspose_mul,
-      Matrix.mul_assoc,ea,Matrix.mul_assoc,fb,hA,hB,add_sub_cancel]
-  obtain ⟨U,hu,heq⟩ := complete e hv
-  refine ⟨U,hu,fun X => ?_⟩
-  rw [block_conj,block_apply,Matrix.mul_assoc,heq,ea]
-  change (A * X * Aᴴ).trace.re = (E * X).trace.re
-  rw [trace_mul_comm,← Matrix.mul_assoc,hA]
+  exact dilate_into e e f hf (Function.Embedding.refl _) he
 
 section Embeddings
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
@@ -213,5 +236,42 @@ def Charted (N : ℕ) : Prop :=
     Set.BijOn D (O N).states (densities (Fin N)) ∧
     ∀ g : Module.Dual ℝ (F N).Space, Set.MapsTo g (O N).states (Set.Icc 0 1) →
       g ∈ (O N).effects
+
+/-- A test for each matrix effect on the chart already gives all
+bounded linear functionals on the weighted system. -/
+theorem chart_of_effects {N : ℕ} (w : Apart.Weight (F N))
+    (hw : (O N).states = Apart.base w)
+    {D : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ}
+    (states : Set.BijOn D (O N).states (densities (Fin N)))
+    (tests : ∀ E, Effect E → ∃ f ∈ (O N).effects,
+      ∀ x ∈ (O N).states, f x = odds E (D x)) : Charted O N := by
+  have hi := faithful w (D := D) (hw ▸ states)
+  have inv (x) : D.leftInverse (D x) = x :=
+    LinearMap.leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr hi) _
+  refine ⟨D,states,?_⟩
+  intro g hgvalid
+  let L := (g ∘ₗ D.leftInverse).toAffineMap
+  have eval (x) : L (D x) = g x := by change g (D.leftInverse (D x)) = _; rw [inv]
+  have valid : Set.MapsTo L (densities (Fin N)) (Set.Icc (0:ℝ) 1) := by
+    intro X hX
+    obtain ⟨x,hx,rfl⟩ := states.surjOn hX
+    rw [eval]
+    exact hgvalid hx
+  obtain ⟨E,hE,he⟩ := affine_effect L valid
+  obtain ⟨f,hf',ef⟩ := tests E hE
+  have agree (x) (hx : x ∈ Apart.base w) : f x = g x := by
+    rw [← hw] at hx
+    rw [ef _ hx,← he (states.mapsTo hx),eval]
+  have scaled (x) (hx : x ∈ (F N).cone) : f x = g x := by
+    by_cases h : x = 0
+    · simp [h]
+    obtain ⟨y,hy,ey⟩ := Apart.normalize w hx h
+    rw [ey,map_smul,map_smul,agree y hy]
+  have eq : f = g := by
+    apply LinearMap.ext
+    intro x
+    obtain ⟨u,hu,v,hv,rfl⟩ := (F N).difference x
+    rw [map_sub,map_sub,scaled _ hu,scaled _ hv]
+  rwa [← eq]
 end
 end Theory.MeasurementMixtures

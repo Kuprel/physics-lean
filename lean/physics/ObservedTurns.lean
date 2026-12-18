@@ -158,13 +158,8 @@ private theorem with_devices {P : ∀ {k : ℕ}, Set (Mat k) → Prop}
   obtain ⟨c,ρ,closed⟩ := ReferenceBit.centered refBit (same O d a1 a7 a8 a3 a9) a10
   let m : Measurements F := ⟨refBit,c⟩
   have orig : observed m.D = O := same O d a1 a7 a8 a3 a9
-  have records : JointOutcomes.Available m.D := by
-    intro k hk
-    refine ⟨units O d a1 a7 a8 a3 a9 hk (by decide),?_⟩
-    intro e he f hf
-    change A3 (observed m.D (k*2)) (JointOutcomes.table (labs O d a1 a7 a8 a3 a9) hk (by decide) e f)
-    rw [orig]
-    exact cells k hk e he f hf
+  have records : JointOutcomes.Available m.D :=
+    recorded_outcomes O d a1 a7 a8 a3 a9 cells
   refine ⟨m,ρ,orig,closed,?_⟩
   exact f m ρ closed (bitMotion m ρ orig closed)
     (by rw [orig]; exact a6) records (by rw [orig]; exact omissions)

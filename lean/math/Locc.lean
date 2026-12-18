@@ -1,5 +1,5 @@
 import Mathlib
-import math.Capacity
+import math.CHSHMoments
 
 /-!
 # Classical signals cannot create entanglement
@@ -31,7 +31,7 @@ procedure is called LOCC, for local operations and classical communication.
 * `singlet_not_separable` and `singlet_not_reachable`: so the singlet is entangled, and no
   such procedure makes it from an unentangled state.
 * `tsirelson_state`: in every state of the pair the CHSH average is a real number of size at
-  most `2√2`. This is Mathlib's `tsirelson_inequality` applied twice and averaged in the state.
+  most `2√2`. The second-moment estimate also covers unsharp measurements.
 
 `Reachable` keeps the sizes of Alice's and Bob's systems fixed. So it has no added systems
 (ancillas) and no discarding. The last section lifts that restriction:
@@ -669,41 +669,18 @@ theorem lift_mul_lift (X : Matrix m m ℂ) (Y : Matrix n n ℂ) :
 /-- **Tsirelson's bound for every state.** Let `ρ` be a state of the pair: a positive matrix of
 trace 1. Alice and Bob each pick one of two yes-or-no measurements with readings `+1` and `-1`.
 Then the average of the CHSH combination in `ρ` is a real number of size at most `2√2`. The
-proof applies Mathlib's `tsirelson_inequality` to the four measurements and again with Bob's
-two signs flipped, and then takes the average in `ρ`. -/
+proof specializes the second-moment inequality for general contractions. -/
 theorem tsirelson_state {ρ : Matrix (m × n) (m × n) ℂ} (hρ : ρ.PosSemidef) (htr : ρ.trace = 1)
     (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ)
     (hA₀ : A₀.IsHermitian) (hA₁ : A₁.IsHermitian) (hB₀ : B₀.IsHermitian) (hB₁ : B₁.IsHermitian)
     (hA₀sq : A₀ * A₀ = 1) (hA₁sq : A₁ * A₁ = 1) (hB₀sq : B₀ * B₀ = 1) (hB₁sq : B₁ * B₁ = 1) :
     |((ρ * (A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁)).trace).re| ≤ 2 * √2 ∧
       ((ρ * (A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁)).trace).im = 0 := by
-  have hup := tsirelson_inequality _ _ _ _
-    (isCHSHTuple_kronecker A₀ A₁ B₀ B₁ hA₀ hA₁ hB₀ hB₁ hA₀sq hA₁sq hB₀sq hB₁sq)
-  have hdown := tsirelson_inequality _ _ _ _
-    (isCHSHTuple_kronecker A₀ A₁ (-B₀) (-B₁) hA₀ hA₁ hB₀.neg hB₁.neg hA₀sq hA₁sq
-      (by rw [neg_mul_neg, hB₀sq]) (by rw [neg_mul_neg, hB₁sq]))
-  simp only [lift_mul_lift] at hup hdown
-  have e : A₀ ⊗ₖ (-B₀) + A₀ ⊗ₖ (-B₁) + A₁ ⊗ₖ (-B₀) - A₁ ⊗ₖ (-B₁)
-      = -(A₀ ⊗ₖ B₀ + A₀ ⊗ₖ B₁ + A₁ ⊗ₖ B₀ - A₁ ⊗ₖ B₁) := by
-    ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.kroneckerMap_apply]
-    ring
-  rw [e] at hdown
-  have hc : (√2 : ℝ) ^ 3 = 2 * √2 := by
-    rw [pow_succ, Real.sq_sqrt (by norm_num)]
-  have tr : ∀ M : Matrix (m × n) (m × n) ℂ,
-      (ρ * ((√2 ^ 3 : ℝ) • (1 : Matrix (m × n) (m × n) ℂ) - M)).trace
-        = ((√2 ^ 3 : ℝ) : ℂ) - (ρ * M).trace := by
-    intro M
-    rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one, Matrix.trace_sub, Matrix.trace_smul,
-      htr, Complex.real_smul, mul_one]
-  obtain ⟨h1, i1⟩ := Capacity.trace_mul_posSemidef_nonneg ρ _ hρ (Matrix.le_iff.mp hup)
-  obtain ⟨h2, _⟩ := Capacity.trace_mul_posSemidef_nonneg ρ _ hρ (Matrix.le_iff.mp hdown)
-  rw [tr, Complex.sub_re, Complex.ofReal_re, hc] at h1
-  rw [tr, Complex.sub_im, Complex.ofReal_im] at i1
-  rw [tr, Matrix.mul_neg, Matrix.trace_neg, Complex.sub_re, Complex.neg_re, Complex.ofReal_re,
-    hc] at h2
-  exact ⟨abs_le.mpr ⟨by linarith, by linarith⟩, by linarith⟩
+  exact CHSHMoments.tensor_bound hρ htr A₀ A₁ B₀ B₁ hA₀ hA₁ hB₀ hB₁
+    (by rw [hA₀sq,sub_self]; exact PosSemidef.zero)
+    (by rw [hA₁sq,sub_self]; exact PosSemidef.zero)
+    (by rw [hB₀sq,sub_self]; exact PosSemidef.zero)
+    (by rw [hB₁sq,sub_self]; exact PosSemidef.zero)
 
 end Tsirelson
 

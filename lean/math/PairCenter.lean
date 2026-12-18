@@ -19,6 +19,26 @@ abbrev Products (S : Set (Pair 2)) : Prop :=
 
 variable {S : Set (Pair 2)}
 
+def unitAxis (i : Coord 2) : Coord 2 → ℝ := Pi.single i 1
+
+/-- The six marginal directions and nine correlation directions span. -/
+theorem axes_span (W : Submodule ℝ (Pair 2))
+    (h1 : ∀ i, (unitAxis i, 0, 0) ∈ W)
+    (h2 : ∀ j, (0, unitAxis j, 0) ∈ W)
+    (h3 : ∀ i j, (0, 0, vecMulVec (unitAxis i) (unitAxis j)) ∈ W) :
+    W = ⊤ := by
+  apply Submodule.eq_top_iff'.mpr
+  rintro ⟨x,y,T⟩
+  have hd : (x,y,T) = (∑ i, x i • ((unitAxis i, 0, 0) : Pair 2)) +
+      (∑ j, y j • ((0, unitAxis j, 0) : Pair 2)) +
+      ∑ i, ∑ j, T i j • ((0, 0, vecMulVec (unitAxis i) (unitAxis j)) : Pair 2) := by
+    ext <;> simp [unitAxis, -Fintype.sum_sum_type, Prod.fst_sum, Prod.snd_sum,
+      Matrix.sum_apply, vecMulVec_apply, Pi.single_apply]
+  rw [hd]
+  exact W.add_mem (W.add_mem (W.sum_mem fun i _ => W.smul_mem _ (h1 i))
+    (W.sum_mem fun j _ => W.smul_mem _ (h2 j)))
+    (W.sum_mem fun i _ => W.sum_mem fun j _ => W.smul_mem _ (h3 i j))
+
 theorem interior_products (hc : Convex ℝ S) (hp : Products S) : (interior S).Nonempty := by
   have hz : (0 : Coord 2 → ℝ) ∈ unitBall 2 := by simp [unitBall]
   have h0 : (0 : Pair 2) ∈ S := by
@@ -35,17 +55,7 @@ theorem interior_products (hc : Convex ℝ S) (hp : Products S) : (interior S).N
   have h2 (j) : (0, e j, 0) ∈ W := by simpa using mem _ (hp 0 hz _ (he j))
   have h3 (i j) : (0, 0, vecMulVec (e i) (e j)) ∈ W := by
     simpa using W.sub_mem (W.sub_mem (mem _ (hp _ (he i) _ (he j))) (h1 i)) (h2 j)
-  apply Submodule.eq_top_iff'.mpr
-  rintro ⟨x,y,T⟩
-  have hd : (x,y,T) = (∑ i, x i • ((e i, 0, 0) : Pair 2)) +
-      (∑ j, y j • ((0, e j, 0) : Pair 2)) +
-      ∑ i, ∑ j, T i j • ((0, 0, vecMulVec (e i) (e j)) : Pair 2) := by
-    ext <;> simp [e, -Fintype.sum_sum_type, Prod.fst_sum, Prod.snd_sum,
-      Matrix.sum_apply, vecMulVec_apply, Pi.single_apply]
-  rw [hd]
-  exact W.add_mem (W.add_mem (W.sum_mem fun i _ => W.smul_mem _ (h1 i))
-    (W.sum_mem fun j _ => W.smul_mem _ (h2 j)))
-    (W.sum_mem fun i _ => W.sum_mem fun j _ => W.smul_mem _ (h3 i j))
+  exact axes_span W h1 h2 h3
 
 theorem compact_closure (hp : Nonneg S) : IsCompact (closure S) := by
   have hb : IsCompact {x : Coord 2 → ℝ | ∀ i, x i ∈ Icc (-1 : ℝ) 1} :=

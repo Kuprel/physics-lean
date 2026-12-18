@@ -1,4 +1,5 @@
 import math.SourceReconstruction
+import math.ReversiblePairs
 import physics.MeasuredBit
 import physics.OperationConditions
 import physics.MeasuredRegisters
@@ -68,7 +69,7 @@ theorem from_exact_data (D : Dynamics L) (rem : TestExtension.Subspaces (observe
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → MeasurementMixtures.Wiring M₀ (observed D) K)
-    (idle : Axioms.IdleExtensions (M₀).tables (observed D)) :
+    (idle : Axioms.A14 (M₀).tables (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed D) N :=
   TestExtension.reconstruct (observed D) M₀ rem (fun N _ => ⟨(L.tests N).weight,rfl⟩)
     extend paths wire idle
@@ -114,7 +115,7 @@ theorem quantum_theory_of_lift
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → MeasurementMixtures.Wiring M₀ (observed D) K)
-    (idle : Axioms.IdleExtensions (M₀).tables (observed D)) :
+    (idle : Axioms.A14 (M₀).tables (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed D) N :=
   TestExtension.reconstruct (observed D) M₀ rem (fun N _ => ⟨(L.tests N).weight,rfl⟩)
     extend paths wire idle
@@ -158,6 +159,21 @@ theorem Measurements.comparePair {F : ℕ → System} (m : Measurements F)
       (bit.p i) (bit.p j)).symm
   exact ⟨agree,PairRecords.everywhere _ _ _ agree⟩
 
+/-- Idle extensions force a single coherent representation of the
+product group. Each table determines both observable local actions.
+Reversibility of other pair devices is unnecessary. -/
+theorem local_representation {F : ℕ → System} (O : Family F) (T : Tables F)
+    {V G : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Group G]
+    {S : Set V} (C : WeightedChart (F 2) S) (hi : (interior S).Nonempty)
+    (ρ : G →* (V →L[ℝ] V)) (bit : ∀ g, liftChange C hi ρ g ∈ (O 2).changes)
+    (idle : IdleExtensions T O) :
+    ∃! π : G × G →* (O 4).changesˣ,
+      (∀ g h z, (lastTable T 0).table ((π (g,h)).val.val z) =
+        TensorProduct.map (liftChange C hi ρ g) (liftChange C hi ρ h) ((lastTable T 0).table z)) ∧
+      ∀ a b c d, π (a,b) = π (c,d) ↔ ρ a = ρ c ∧ ρ b = ρ d := by
+  obtain ⟨π,eq,uniq⟩ := LocalTableActions.reversible_pair T O C hi ρ (idle.1 0) idle.2 bit
+  exact ⟨π,⟨eq,LocalTableActions.recover T O C hi ρ π eq⟩,fun σ h => uniq σ h.1⟩
+
 /-- With an implemented action in a given chart, idle extensions on the
 two sides realize independent local changes. -/
 theorem locality_of_idle {F : ℕ → System} {T : Tomography F} {L : Labs T} (D : Dynamics L)
@@ -167,8 +183,33 @@ theorem locality_of_idle {F : ℕ → System} {T : Tomography F} {L : Labs T} (D
     (bit : ∀ g, liftChange C hi ρ g ∈ (observed D 2).changes)
     (physical : PairOperators.Realizes D C action)
     (idle : IdleExtensions (tables L) (observed D)) :
-    LocalChanges C (Laboratory.pair L) hi action ρ :=
-  PairOperators.locality D C hi action (idle.1 0) idle.2 bit physical
+    LocalChanges C (Laboratory.pair L) hi action ρ := by
+  obtain ⟨π,⟨joint,_⟩,_⟩ := local_representation (observed D) (tables L) C hi ρ bit idle
+  intro g h
+  obtain ⟨k,hk⟩ := (physical _).mp (π (g,h)).val.property
+  exact ⟨k,fun z => by rw [hk]; exact joint g h z⟩
+
+/-- Geometry for the pair uses only the observed outcomes and zero
+faces. No extension of a control into a larger system is used here. -/
+def Measurements.pair_model {F : ℕ → System} (m : Measurements F)
+    {G H : Type*} [Group G] [Group H] (ρ : G →* (m.Space →L[ℝ] m.Space))
+    (stable : ∀ g, ρ g '' m.reduction.states ⊆ m.reduction.states)
+    (action : PairAction m.reduction.chart (Laboratory.pair m.L) H)
+    (motion : PureTransport ρ m.reduction.states)
+    (complete : BitCompleteness (observed m.D 2)) (records : JointOutcomes.Available m.D)
+    (rem : MeasurementMixtures.Faces (observed m.D))
+    (locality : LocalChanges m.reduction.chart (Laboratory.pair m.L)
+      m.reduction.shape.2 action ρ) :=
+  let bit := m.bit complete
+  let joint := JointOutcomes.pair m.D records bit
+  ObservableReconstruction.model ρ m.reduction.chart m.reduction.shape stable action
+    motion m.D complete m.calibrated
+    (CompleteReadouts.faces m.D rem bit (JointOutcomes.append m.D records bit))
+    (Classical.choose (CalibratedPair.pair_face m.D bit joint m.reduction.chart
+      m.calibrated rem (PairRecords.products m.D bit joint.toCoupling
+        (JointOutcomes.pair_matches m.D records bit))))
+    locality (BinaryDiscrimination.sure_yes m.D m.reduction.chart complete m.calibrated
+      (BinarySubspaces.of_faces _ rem))
 
 /-- Laboratory data before any dimension count. The bit, its chart and
 its complete readout are built from the same finite experiment. -/
@@ -185,7 +226,6 @@ structure Apparatus (F : ℕ → System) (G H : Type*) [Group G] [Group H] where
   bitControl : ∀ g, liftChange m.reduction.chart m.reduction.shape.2 ρ g ∈ (observed m.D 2).changes
   physical : PairOperators.Realizes m.D m.reduction.chart action
   restrict : PairOmissions.RestrictsTwice (observed m.D)
-  a2 : ∀ n, 1 ≤ n → A2 (observed m.D (size n))
   idle : IdleExtensions (tables m.L) (observed m.D)
 
 variable {F : ℕ → System} {G H : Type*} [Group G] [Group H]
@@ -220,19 +260,15 @@ theorem normalized_pair : (observed s.m.D 4).states =
   rw [h]
   rfl
 
-def model :=
-  ObservableReconstruction.model s.ρ s.m.reduction.chart s.m.reduction.shape s.stable
-    s.action s.a11 s.m.D s.a6 s.m.calibrated
-    (CompleteReadouts.faces s.m.D (TestExtension.faces _ s.rem) (s.m.bit s.a6) s.append)
-    (Classical.choose (CalibratedPair.pair_face s.m.D _ s.joint s.m.reduction.chart
-      s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair)))
-    s.locality s.yes
+def model := s.m.pair_model s.ρ s.stable s.action s.a11 s.a6 s.outcomes
+  (TestExtension.faces _ s.rem) s.locality
 
 /-- The pole is the first measured outcome in the very same readout. -/
 theorem measured : homog s.m.reduction.chart s.model.shared.test =
     (s.m.bit s.a6).p 0 :=
   (Classical.choose_spec (CalibratedPair.pair_face s.m.D _ s.joint s.m.reduction.chart
-    s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair))).2.2
+    s.m.calibrated (TestExtension.faces _ s.rem)
+    (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair)))
 
 theorem extend (K : s.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates s.model K) :
     SwapCnot.Extends (s.model.states K) (linearMaps (s.model.changes K)) :=
@@ -242,45 +278,5 @@ theorem extend (K : s.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates s
       (fun g => funext (PairOperators.evaluation s.model hk g)))
 end Apparatus
 
-/-- The pair controls and recorded register experiments use the model
-just constructed, including the actual measured axes. -/
-structure Experiments (F : ℕ → System) (G H : Type*) [Group G] [Group H]
-    extends Apparatus.{u} F G H where
-  pairA11 : ∀ K, Coordinates toApparatus.model K →
-    PureTransport (PairOperators.linear (toApparatus.model.changes K))
-      (toApparatus.model.states K)
-  ports : ∀ K : m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates toApparatus.model K →
-    ∀ J, PairGates.Orientation J → ⇑J '' toApparatus.model.states K = TwoBits.qubitPairs →
-      MeasuredRegisters.Ports m.D (SiteAxes.sites m.reduction.chart m.reduction.shape.2 K J)
-        (toApparatus.model.changes K) J
-
-variable (E : Experiments F G H)
-
-theorem Experiments.paths (K : E.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates E.model K) :
-    QuantumLinks.PairPaths (E.model.states K) (E.model.changes K) :=
-  PairOperators.paths E.model hk (E.pairA11 K hk)
-
-/-- Exact tests and their compact set of readings are conclusions at
-every positive level, including the bit itself. -/
-theorem reconstructed_readings :
-    Module.finrank ℝ E.m.Space = 3 ∧ ∀ N, 1 ≤ N →
-      Reconstructed (observed E.m.D) N ∧ TestLimits (observed E.m.D N) ∧
-      BitTestLimits.ClosedTests (observed E.m.D N) ∧ measurement_mixtures (observed E.m.D N) ∧
-      IsCompact (LaboratoryCalibration.readings (observed E.m.D N) '' (observed E.m.D N).effects) := by
-  refine ReadoutReconstruction.all_levels E.m.D E.ρ E.m.reduction.chart E.m.reduction.shape
-    E.stable E.action E.a11 E.a6 E.m.calibrated E.rem
-    (E.m.bit E.a6) E.append E.joint
-    (PairRecords.products E.m.D _ E.joint.toCoupling E.comparePair)
-    E.locality E.a10 E.a2 E.extend E.paths ?_ E.idle
-  intro K hk J ho hj
-  exact MeasuredRegisters.records E.m.D _ hk.ball
-    (SiteAxes.aligned E.m.reduction.chart E.m.reduction.shape.2 K J) (E.ports K hk J ho hj)
-
-/-- Public reconstruction from the finite measurements and remaining
-laboratory conditions. There is no topology on the original device names. -/
-theorem quantum_theory :
-    Module.finrank ℝ E.m.Space = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed E.m.D) N := by
-  obtain ⟨dim,levels⟩ := reconstructed_readings E
-  exact ⟨dim,fun N hn => (levels N hn).1⟩
 end
 end Theory.Reconstruction

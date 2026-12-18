@@ -41,7 +41,7 @@ theorem idle_either : Axioms.IdleExtensions model.tables family := by
   exact congrArg (turn V) (K.apply_symm_apply z).symm
 
 theorem devices : Devices model.tables sites pairChanges standard family := by
-  refine ⟨fun n _ => normalized n,?_,fun n _ => circuits _,?_,idle_either⟩
+  refine ⟨fun n _ => normalized n,?_,fun n _ => ⟨(circuits _).mix,(circuits _).before⟩,?_,idle⟩
   · intro n hn p hp
     have h (i) : p i ∈ Set.Icc (0 : ℝ) 1 := by
       rcases hp i with e|e <;> simp [e]

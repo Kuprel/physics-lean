@@ -1,4 +1,5 @@
 import math.PairOmissions
+import math.PairProbes
 import math.PairCalibration
 import math.BinaryObservations
 
@@ -37,6 +38,34 @@ theorem axes (i : Fin 2) : homog C (ruleOf K (yes (axis i))) = X.p i := by
     rw [Fin.sum_univ_two] at h
     change 1 - X.p 0 x = _
     linarith
+
+include cal measured ball pole_eq in
+/-- Every cell of the calibrated four-outcome readout has exactly the
+joint spin weight divided by four, including for correlated inputs. -/
+theorem cells (J : Coupling X X (observed D 4)) (agree : PairRecords.Matches D X J)
+    (Q : Complete (observed D 4) 4)
+    (hq : ∀ i (z : (observed D 4).states), Q.p i z.val =
+      J.E.both z ((@finProdFinEquiv 2 2).symm i).1 ((@finProdFinEquiv 2 2).symm i).2) :
+    (observed D 4).states = normalized C (Laboratory.pair L) ∧
+    ∀ (i : Fin 4) (j k : Fin 2), (@finProdFinEquiv 2 2).symm i = (j,k) →
+      ∀ z ∈ (observed D 4).states,
+        Q.p i z = weight (pairTriple C (Laboratory.pair L) K z) (axis j) (axis k) / 4 := by
+  have total := CalibratedPair.total D X J C cal (PairRecords.products D X J agree)
+  have unit (x) (hx : x ∈ (observed D 4).states) :
+      PairTables.total C (Laboratory.pair L) x = 1 := by rw [← total]; exact hx.2
+  have base : (observed D 4).states = normalized C (Laboratory.pair L) := by
+    change {x ∈ (F 4).cone | (L.tests 4).total x = 1} = _
+    rw [total]
+    rfl
+  refine ⟨base,?_⟩
+  intro i j k h z hz
+  have eq := hq i ⟨z,hz⟩
+  rw [h,PairRecords.everywhere D X J agree] at eq
+  have odds_eq := odds_pairTriple C (Laboratory.pair L) K (unit z hz)
+    (yes (axis j)) (yes (axis k))
+  rw [odds_yes,pairOdds_apply,axes D X C cal M measured K ball pole_eq,
+    axes D X C cal M measured K ball pole_eq] at odds_eq
+  exact eq.trans odds_eq.symm
 
 end Axes
 end

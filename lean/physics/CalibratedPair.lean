@@ -22,11 +22,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 local notation "one" => AffineMap.const ℝ V (1:ℝ)
 
 include cal in
-/-- Construct the agreement face with its actual test, weight and
-extension property, using the same embedding for all three. -/
-theorem pair_face (rem : TestExtension.Subspaces (observed D)) (prod : Products D X J.toCoupling) :
-    ∃ M : PairFaceIsBit C (Laboratory.pair L), A19 (observed D 2) (observed D 4) M.face.embed ∧
-      A20 (observed D 2) (observed D 4) M.face.embed ∧ homog C M.test = X.p 0 := by
+/-- Construct the agreement face with its actual test and
+weight. Only the two successive zero sets and restricted tests enter. -/
+theorem pair_face (rem : MeasurementMixtures.Faces (observed D)) (prod : Products D X J.toCoupling) :
+    ∃ M : PairFaceIsBit C (Laboratory.pair L),
+      homog C M.test = X.p 0 := by
   obtain ⟨e,he⟩ := rule D X C
   let a := (C.coords (X.x 0)).2
   have ha := coords_mem D C cal (X.state 0)
@@ -41,9 +41,9 @@ theorem pair_face (rem : TestExtension.Subspaces (observed D)) (prod : Products 
     obtain ⟨x,hx,eq⟩ := BinarySubspaces.preparation D C cal hv
     rw [← homog_unit C e eq,he]
     exact (observed D 2).valid _ (X.test 0) hx
-  have single := BinarySubspaces.single_level_face D C (BinarySubspaces.of_subspaces _ rem) cal e (by rw [he]; exact X.test 0) no
+  have single := BinarySubspaces.single_level_face D C (BinarySubspaces.of_faces _ rem) cal e (by rw [he]; exact X.test 0) no
   have pure := pure_of_unique e valid ha yes single
-  obtain ⟨Q,j,h15,h16,h17,read⟩ := PairReadout.disagreement (observed D) rem X X J
+  obtain ⟨Q,j,h15,read⟩ := PairReadout.disagreement (observed D) rem X X J
   have bit : (observed D 2).states = Apart.base (weight C) :=
     ProbabilityChart.base_eq (L.tests 2).weight C cal
   have pair : (observed D 4).states = Apart.base (L.tests 4).weight := rfl
@@ -58,6 +58,6 @@ theorem pair_face (rem : TestExtension.Subspaces (observed D)) (prod : Products 
   have wt (x : B) : PairTables.total C (Laboratory.pair L) (j x) = (C.coords x).1 := by
     rw [← total D X J.toCoupling C cal prod]
     exact LinearMap.congr_fun (WeightedOmission.preserves bit pair h15) x
-  exact ⟨⟨face,e,valid,a,pure,yes,no,wt,mismatch D X J.toCoupling C cal prod e he _ read⟩,h16,h17,he⟩
+  exact ⟨⟨face,e,valid,a,pure,yes,no,wt,mismatch D X J.toCoupling C cal prod e he _ read⟩,he⟩
 end
 end Theory.CalibratedPair

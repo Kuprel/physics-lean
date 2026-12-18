@@ -60,7 +60,7 @@ theorem one_sector (read : SectorReadings.Resolved S label)
 
 local notation "M₀" => ObservableReconstruction.model ρ C shape stable A a11 D
   a6 cal (CompleteReadouts.faces D (TestExtension.faces _ rem) bit append)
-  (Classical.choose (CalibratedPair.pair_face D bit joint C cal rem product))
+  (Classical.choose (CalibratedPair.pair_face D bit joint C cal (TestExtension.faces _ rem) product))
   locality (BinaryDiscrimination.sure_yes D C a6 cal (BinarySubspaces.of_subspaces _ rem))
 
 /-- The test-limit conclusion holds at every positive size, including
@@ -74,7 +74,7 @@ theorem all_levels (a10 : ClosedControls ρ)
     (records : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       ∀ J, PairGates.Orientation J → ⇑J '' (M₀).states K = TwoBits.qubitPairs →
         Records D (SiteAxes.sites C shape.2 K J) ((M₀).changes K) J)
-    (idle : IdleExtensions (tables L) (observed D)) :
+    (idle : A14 (tables L) (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N →
       Reconstructed (observed D) N ∧ UniformClosure (observed D N).states (observed D N).effects ∧
       BitTestLimits.ClosedTests (observed D N) ∧ measurement_mixtures (observed D N) ∧

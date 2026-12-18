@@ -58,7 +58,7 @@ theorem quantum_theory (a10 : Axioms.ClosedControls ρ)
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       MeasurementMixtures.Wiring M₀ (observed D) K)
-    (idle : Axioms.IdleExtensions (tables L) (observed D)) :
+    (idle : Axioms.A14 (tables L) (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed D) N := by
   let _ := ObservableControls.compact ρ (invariant ρ stable) shape a10
   let _ := topological_group ρ (invariant ρ stable) shape

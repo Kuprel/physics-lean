@@ -18,10 +18,7 @@ theorem mixtures_of_readout {V : Type*} [AddCommGroup V] [Module ℝ V]
   exact Convex.linear_image h1 r
 
 theorem compact (h8 : Axioms.A6 E tests) : IsCompact (range (coords E tests)) := by
-  have sub : range (coords E tests) ⊆ Icc (0 : Fin n → ℝ) 1 := by
-    rintro _ ⟨b,rfl⟩
-    exact ⟨fun i => (E.probBit b (tests i)).1,fun i => (E.probBit b (tests i)).2⟩
-  exact isCompact_Icc.of_isClosed_subset (isSeqClosed_iff_isClosed.mp h8) sub
+  exact (compact_iff E tests).mpr h8
 
 theorem convex (h1 : A1 (tables E)) : Convex ℝ (range (coords E tests)) := by
   rw [← projection]
@@ -43,18 +40,15 @@ theorem interior_iff (h1 : A1 (tables E)) :
   rw [intrinsicInterior_nonempty (convex E tests h1)]
   exact ⟨fun ⟨_,b,_⟩ => ⟨b⟩, fun ⟨b⟩ => ⟨_,mem_range_self b⟩⟩
 
-theorem chart (h1 : A1 (tables E)) (h7 : Axioms.BitCoordinates E tests)
+/-- A chart also exists in dimension zero. Nontriviality is only
+needed later, when choosing two distinct preparations. -/
+theorem chart [Nonempty B] (h1 : A1 (tables E)) (h7 : Axioms.A4 E tests)
     (h8 : Axioms.A6 E tests) :
     Function.Injective (points E tests) ∧
     ∃ (D : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (a : D →ᵃ[ℝ] EuclideanSpace ℝ (Fin n)),
       Function.Injective a ∧ range a = (affineSpan ℝ (range (points E tests)) : Set _) ∧
       a '' (a ⁻¹' range (points E tests)) = range (points E tests) ∧
-      Convex ℝ (a ⁻¹' range (points E tests)) ∧ FiniteShape (a ⁻¹' range (points E tests)) := by
-  letI := h7.2
-  refine ⟨(euclidean n).injective.comp h7.1,reduce (range_nonempty _) ?_ ?_⟩
-  · rw [points,Set.range_comp]
-    exact (compact E tests h8).image (euclidean n).continuous_of_finiteDimensional
-  · rw [points,Set.range_comp]
-    exact (convex E tests h1).linear_image (euclidean n).toLinearMap
+      Convex ℝ (a ⁻¹' range (points E tests)) ∧ FiniteShape (a ⁻¹' range (points E tests)) :=
+  (chart_iff E tests).mp ⟨‹Nonempty B›,h7,h8,convex E tests h1⟩
 end
 end Theory.BitGeometry

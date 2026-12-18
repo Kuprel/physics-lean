@@ -8,7 +8,7 @@ open CompleteReadouts Axioms
 open scoped TensorProduct
 
 namespace FiniteRecords
-open Set Matrix PairTables ThreeDimensions TwoBits BitCoords QuantumReadings QuantumCone
+open Set PairTables ThreeDimensions TwoBits BitCoords QuantumReadings QuantumCone
 open QubitFromModel PairFromModel Products
 open scoped Matrix.Norms.Elementwise
 
@@ -26,91 +26,217 @@ theorem grouped (a3 : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete ((obs
   simp only [Function.comp_apply,Equiv.symm_apply_apply,MeasuredRegisters.outcome,
     CompleteReadouts.Complete.diagonal_re]
 
+local notation "T₀" => Laboratory.tables L
+local notation "O₀" => observed D
+
+variable (X : Complete (observed D 2) 2) (b : Sites F)
+    (read : ∀ k i x, X.p i x = ((b k x).val i i).re)
+    (available : JointOutcomes.Available D)
+
+include read available in
+/-- Only single cells of A3 are needed to realize each word. -/
+theorem test (n : ℕ) (i : Fin (size n)) : diagonal L b n i ∈ (O₀ (size n)).effects := by
+  induction n with
+  | zero =>
+    have eq : diagonal L b 0 i = X.p i := LinearMap.ext (first D X b read i)
+    exact eq.symm ▸ X.test i
+  | succ n ih =>
+    obtain ⟨⟨a,c⟩,rfl⟩ := (@finProdFinEquiv (size n) 2).surjective i
+    obtain ⟨_,record⟩ := available (size n) (Nat.one_le_pow _ _ (by decide))
+    obtain ⟨p,hp,value⟩ := record _ (ih a) _ (X.test c)
+      (fun k => if k = (true,true) then 1 else 0) (by intro; split <;> simp)
+    have eq : diagonal L b (n+1) (finProdFinEquiv (a,c)) = p := by
+      apply LinearMap.ext_on (WeightedReachability.base_spans (L.tests (size n * 2)).weight)
+      intro z hz
+      refine (step D X b read n a c z).trans ?_
+      rw [value z hz]
+      simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      exact (JointOutcomes.diagonal L _ _ _ _ z (true,true)).symm
+    rw [eq]
+    exact hp
+
+open Matrix PairGates KadisonWigner
+open scoped ComplexOrder
+
+include read available in
+/-- The coordinate questions are individual strings, without arbitrary
+grouping of a complete measurement. -/
+theorem singles (n : ℕ) : MeasurementMixtures.Singles (observed D) (size n) (matrix T₀ b n) := by
+  intro i
+  refine ⟨_,test D X b read available n (number n i),fun z _ => ?_⟩
+  unfold FiniteRecords.diagonal
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+include read available in
+/-- A single binary-table cell reads the last bit without retaining
+the earlier outcomes. -/
+theorem last_test (n : ℕ) :
+    ∃ f ∈ (observed D (size (n+1))).effects, ∀ z ∈ (observed D (size (n+1))).states,
+      f z = (LevelFace.block (port n 0) (matrix T₀ b (n+1) z)).trace.re := by
+  have hn : 1 ≤ size n := Nat.one_le_pow _ _ (by decide)
+  obtain ⟨u,record⟩ := available (size n) hn
+  obtain ⟨p,hp,value⟩ := record _ u.left _ (X.test 0)
+    (fun k => if k = (true,true) then 1 else 0) (by intro; split <;> simp)
+  refine ⟨p,hp,fun z hz => ?_⟩
+  refine (value _ hz).trans ?_
+  simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  exact (JointOutcomes.diagonal L _ _ _ _ z (true,true)).trans
+    (block_trace D X b read (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1)
+      n 0 z).symm
+
+include read available in
+/-- Reconstruct all bounded tests by programming one final binary
+detector. Neither mixing nor grouping arbitrary complete readouts is an
+input to the construction. -/
+theorem by_detector (G : PairFromModel.Changes) (J : PairWigner.Chart)
+    (hd : ∀ U : PairWigner.Mat, Uᴴ * U = 1 → U ∈ PairGates.available G J)
+    (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
+    (faces : MeasurementMixtures.Faces (observed D))
+    (n : ℕ) (a2 : A2 (observed D (size (n+1))))
+    (action : A16 T₀ O₀ b G J) (N : ℕ) (hN : 1 ≤ N) (capacity : N ≤ size n) :
+    MeasurementMixtures.Charted (observed D) N := by
+  let copy := Fin.castLEEmb capacity
+  obtain ⟨states,gates⟩ := OperationalRegisters.gates_of_readings D X read
+    (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1) hd h0 action
+    (n+1) (by omega)
+  have bound : N < size (n+1) := by
+    change N < size n * 2
+    omega
+  exact MeasurementMixtures.charted_by_detector (observed D) faces hN bound
+    (L.tests N).weight rfl (number (n+1)) (singles D X b read available _)
+    a2 ⟨fun _ hx => states.subset ⟨_,hx,rfl⟩,
+      (matrix_injective T₀ b _).injOn,states.symm.subset⟩ gates
+    (port n 0) (port n 1) (separate n) copy (last_test D X b read available n)
+
+include read available in
+/-- With calibrated axes, only outcome grouping and the register action
+remain. This construction works for every orientation and pair group. -/
+theorem ports_of_readings (G : PairFromModel.Changes) (J : PairWigner.Chart)
+    (a3 : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O₀ k) k, Axioms.A3 (O₀ k) Q.readings)
+    (action : A16 T₀ O₀ b G J) : MeasuredRegisters.Ports D b G J := by
+  have all (n : ℕ) := (register_iff D X b read
+    (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1) n).mpr
+      (test D X b read available n)
+  choose Q hQ using all
+  exact ⟨action,Q,fun n _ => ⟨grouped D a3 n (Q n),fun _ j => hQ n j _⟩⟩
+
 variable {G H : Type*} [Group G] [Group H] (s : Apparatus F G H)
   (K : s.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates s.model K)
   (J : PairWigner.Chart)
 
-local notation "C" => s.m.reduction.chart
-local notation "B" => SiteAxes.sites C (And.right s.m.reduction.shape) K J
-local notation "X" => s.m.bit s.a6
+local notation "B" => SiteAxes.sites s.m.reduction.chart (And.right s.m.reduction.shape) K J
+
+/-- A2 need only hold on registers of unbounded capacity. -/
+def LargeBefore (O : Family F) : Prop :=
+  ∀ N, ∃ n, N ≤ size n ∧ A2 (O (size (n+1)))
+
+theorem large_before {O : Family F} (a2 : ∀ n, 1 ≤ n → A2 (O (size n))) : LargeBefore O :=
+  fun N => ⟨N,N.lt_two_pow_self.le.trans (Nat.pow_le_pow_right (by decide) (Nat.le_succ N)),
+    a2 _ (by omega)⟩
+
+/-- Once the pair chart is fixed, all bounded linear tests follow by
+using a large enough register and reading its last bit. -/
+theorem all_tests
+    (motion : ∀ K, Coordinates s.model K → PairOperators.FromPole (s.model.states K)
+      (s.model.changes K))
+    (action : ∀ K, Coordinates s.model K → ∀ J, Orientation J →
+      ⇑J '' s.model.states K = qubitPairs →
+        A16 (tables s.m.L) (observed s.m.D)
+          (SiteAxes.sites s.m.reduction.chart s.m.reduction.shape.2 K J) (s.model.changes K) J)
+    (before : LargeBefore (observed s.m.D)) :
+    ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed s.m.D) N := by
+  let inv := ObservableReconstruction.invariant s.ρ s.stable
+  let _ := ObservableControls.compact s.ρ inv s.m.reduction.shape s.a10
+  let _ := ObservableControls.topological_group s.ρ inv s.m.reduction.shape
+  obtain ⟨k,K,hk⟩ := model_meets_pair_hypotheses s.model
+  have dim : k = 2 := Nat.succ.inj (hk.three SphereRecovery.turns_from_transitivity)
+  subst k
+  obtain ⟨J,ho,hj,hd⟩ := OperationalRegisters.universal_chart s.model hk (s.extend K hk)
+    (PairOperators.paths s.model hk (motion K hk))
+  have local_eq := local_read s.m.D _ s.m.reduction.chart s.m.calibrated s.model.shared s.measured K
+    hk.ball hk.pole_eq s.m.reduction.shape.2 J
+  have hz := RegisterModel.zero_site hk.ball
+    (SiteAxes.aligned s.m.reduction.chart s.m.reduction.shape.2 K J)
+  intro N hn
+  obtain ⟨n,cap,a2⟩ := before N
+  exact by_detector s.m.D _ _ local_eq s.outcomes _ J hd hz
+    (TestExtension.faces _ s.rem) n a2 (action K hk J ho hj) N hn cap
 
 include hk in
-/-- The two pole readings are the two diagonal entries in either port. -/
-theorem local_read (k : ℕ) (i : Fin 2) (x : (F 2).Space) :
-    (X).p i x = ((B k x).val i i).re := by
-  let e := Complex.reCLM.toLinearMap.comp ((Matrix.entryLinearMap ℝ ℂ i i).comp
-    ((Submodule.subtype _).comp (B k).toLinearMap))
-  suffices (X).p i = e from LinearMap.congr_fun this x
-  apply LinearMap.ext_on (WeightedReachability.base_spans (s.m.L.tests 2).weight)
-  intro z hz
-  let v := ((C).coords z).2
-  have eq : (C).coords z = (1,v) := CalibratedPair.unit s.m.D C s.m.calibrated hz
-  have axes : blochChart.coords (B k z) = (1,labels.symm (SiteAxes.axis J k (K v))) := by
-    let h : (interior (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)).Nonempty :=
-      ⟨0,mem_interior_iff_mem_nhds.mpr (Metric.closedBall_mem_nhds _ zero_lt_one)⟩
-    let b := bitEquiv blochChart h
-    let a := (LinearEquiv.refl ℝ ℝ).prodCongr ((SiteAxes.axis J k).trans labels.symm)
-    change b (b.symm (a (SiteAxes.lift K ((C).coords z)))) = _
-    rw [b.apply_symm_apply,eq]
-    have lifted : SiteAxes.lift K (1,v) = (1,K v) := by
-      change ((1 : ℝ),K.linear v + (1 : ℝ) • K 0) = _
-      rw [one_smul]
-      exact congrArg (fun w => ((1 : ℝ),w)) (congrFun K.toAffineMap.decomp v).symm
-    rw [lifted]
-    rfl
-  let A := (B k z).val
-  have total : (A 0 0).re + (A 1 1).re = 1 := congrArg Prod.fst axes
-  have diff : (A 0 0).re - (A 1 1).re = K v (Sum.inl ()) := by
-    have h := congrArg (fun t => labels t.2 (Sum.inl ())) axes
-    simp only [LinearEquiv.apply_symm_apply,pole_fixed] at h
-    exact h
-  change (X).p i z = (A i i).re
-  rw [← PairOmissions.axes s.m.D X C s.m.calibrated s.model.shared s.measured K
-    hk.ball hk.pole_eq i,homog_unit C _ eq,ruleOf_apply]
-  fin_cases i <;>
-    simp [PairOmissions.axis,TwoBits.eval,yes,smul_dotProduct,neg_dotProduct,pole_dotProduct] <;>
-    linarith
-
-local notation "T₀" => Laboratory.tables s.m.L
-local notation "O₀" => observed s.m.D
-
-include hk in
-/-- Iterate the measured binary readout, including its physical tests
-and deterministic input states. -/
-theorem register (n : ℕ) :
-    ∃ Q : Complete (O₀ (size n)) (size n),
-      ∀ i x, Q.p (number n i) x = (matrix T₀ B n x i i).re := by
-  induction n with
-  | zero => exact ⟨X,fun i x => local_read s K hk J 0 (i 0) x⟩
-  | succ n ih =>
-    obtain ⟨Q,hQ⟩ := ih
-    obtain ⟨u,h⟩ := s.outcomes (size n) (Nat.one_le_pow _ _ (by decide))
-    let Y := JointOutcomes.joint s.m.D u Q X h
-    obtain ⟨P,hP⟩ := CompleteReadouts.product Q X Y finProdFinEquiv.symm
-    refine ⟨P,fun i x => ?_⟩
-    let e := Q.p (number n (Fin.init i))
-    let f := (X).p (i (Fin.last _))
-    have op : P.p (number (n+1) i) =
-        TensorProduct.dualDistrib ℝ _ _ (e ⊗ₜ[ℝ] f) ∘ₗ (lastTable T₀ n).table := by
-      apply LinearMap.ext_on (WeightedReachability.base_spans (s.m.L.tests (size (n+1))).weight)
-      intro z hz
-      have eq := hP (number (n+1) i) ⟨z,hz⟩
-      have index : (@finProdFinEquiv (size n) 2).symm (number (n+1) i) =
-          (number n (Fin.init i),i (Fin.last _)) := by
-        exact (@finProdFinEquiv (size n) 2).symm_apply_apply _
-      rw [index] at eq
-      exact eq.trans (ProductLimits.read _ e f).symm
-    rw [op]
-    refine (ProductLimits.read ((lastTable T₀ n).table x) e f).trans ?_
-    exact split_read T₀ B n i e f (hQ _) (local_read s K hk J _ _) x
-
-include hk in
-theorem ports (a3 : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O₀ k) k,
-      Axioms.A3 (O₀ k) Q.readings)
-    (a13 : A16 T₀ O₀ B (s.model.changes K) J) :
+/-- Every grouping used by these ports is derived from the chart. -/
+theorem ports (all : ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed s.m.D) N)
+    (action : A16 (tables s.m.L) (observed s.m.D) B (s.model.changes K) J) :
     MeasuredRegisters.Ports s.m.D B (s.model.changes K) J := by
-  choose Q hQ using register s K hk J
-  exact ⟨a13,Q,fun n _ => ⟨grouped s.m.D a3 n (Q n),fun _ j => hQ n j _⟩⟩
+  have local_eq := local_read s.m.D _ s.m.reduction.chart s.m.calibrated s.model.shared s.measured K
+    hk.ball hk.pole_eq s.m.reduction.shape.2 J
+  refine ports_of_readings s.m.D _ B local_eq s.outcomes _ J ?_ action
+  intro N hn Q
+  obtain ⟨_,_,full⟩ := all N hn
+  exact A3.complete_of_full full Q
 end FiniteRecords
 end
 end Theory
+
+namespace Theory.Reconstruction
+noncomputable section
+open StateCount Laboratory PairTables QubitFromModel ThreeDimensions OperationalProperties
+open PairFromModel QuantumTheory ManyTables Axioms
+open scoped Matrix.Norms.Elementwise
+
+universe u
+variable {F : ℕ → System} {G H : Type*} [Group G] [Group H]
+
+/-- Pair actions and access to a sequence of large registers.
+All bounded tests and the complete recorded ports are consequences. -/
+structure Experiments (F : ℕ → System) (G H : Type*) [Group G] [Group H]
+    extends Apparatus.{u} F G H where
+  before : FiniteRecords.LargeBefore (observed m.D)
+  pairMotion : ∀ K, Coordinates toApparatus.model K →
+    PairOperators.FromPole (toApparatus.model.states K) (toApparatus.model.changes K)
+  on_register : ∀ K : m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates toApparatus.model K →
+    ∀ J, PairGates.Orientation J → ⇑J '' toApparatus.model.states K = TwoBits.qubitPairs →
+      A16 (tables m.L) (observed m.D) (SiteAxes.sites m.reduction.chart m.reduction.shape.2 K J)
+        (toApparatus.model.changes K) J
+
+variable (E : Experiments F G H)
+
+theorem Experiments.charted :
+    ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed E.m.D) N :=
+  FiniteRecords.all_tests E.toApparatus E.pairMotion E.on_register E.before
+
+/-- A2 then holds at every positive size, including one bit. -/
+theorem Experiments.before_test (N : ℕ) (hn : 1 ≤ N) : A2 (observed E.m.D N) := by
+  obtain ⟨_,_,full⟩ := E.charted N hn
+  exact A2.of_full full
+
+theorem Experiments.paths (K : E.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates E.model K) :
+    QuantumLinks.PairPaths (E.model.states K) (E.model.changes K) :=
+  PairOperators.paths E.model hk (E.pairMotion K hk)
+
+/-- Exact tests and their compact set of readings are conclusions at
+every positive level, including the bit itself. -/
+theorem reconstructed_readings :
+    Module.finrank ℝ E.m.Space = 3 ∧ ∀ N, 1 ≤ N →
+      Reconstructed (observed E.m.D) N ∧ TestLimits (observed E.m.D N) ∧
+      BitTestLimits.ClosedTests (observed E.m.D N) ∧ measurement_mixtures (observed E.m.D N) ∧
+      IsCompact (LaboratoryCalibration.readings (observed E.m.D N) '' (observed E.m.D N).effects) := by
+  refine ReadoutReconstruction.all_levels E.m.D E.ρ E.m.reduction.chart E.m.reduction.shape
+    E.stable E.action E.a11 E.a6 E.m.calibrated E.rem
+    (E.m.bit E.a6) E.append E.joint
+    (PairRecords.products E.m.D _ E.joint.toCoupling E.comparePair)
+    E.locality E.a10 (fun _ _ => E.before_test _ (Nat.one_le_pow _ _ (by decide)))
+    E.extend E.paths ?_ E.idle.1
+  intro K hk J ho hj
+  exact MeasuredRegisters.records E.m.D _ hk.ball
+    (SiteAxes.aligned E.m.reduction.chart E.m.reduction.shape.2 K J)
+    (FiniteRecords.ports E.toApparatus K hk J E.charted (E.on_register K hk J ho hj))
+
+/-- Public reconstruction from the finite measurements and remaining
+laboratory conditions. There is no topology on the original device names. -/
+theorem quantum_theory :
+    Module.finrank ℝ E.m.Space = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed E.m.D) N := by
+  obtain ⟨dim,levels⟩ := reconstructed_readings E
+  exact ⟨dim,fun N hn => (levels N hn).1⟩
+end
+end Theory.Reconstruction

@@ -100,17 +100,7 @@ theorem pinsker (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x)
     (g := fun x => 2 * loss (p x) (q x))
     (fun i _ => by have := hp i; have := hq i; positivity)
     (fun i _ => mul_nonneg (by norm_num) (each i).1) (fun i _ => (each i).2)
-  have tv : ∑ i, |p i - q i| = 2 * variation p q := by
-    rw [two_mul,← variation_swap tp tq]
-    conv_rhs => rhs; rw [variation_swap tp tq]
-    rw [variation,variation,← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rcases le_total (q i) (p i) with h|h
-    · rw [abs_of_nonneg (sub_nonneg.mpr h),max_eq_right (sub_nonpos.mpr h),
-        max_eq_left (sub_nonneg.mpr h),zero_add]
-    · rw [abs_of_nonpos (sub_nonpos.mpr h),max_eq_left (sub_nonneg.mpr h),
-        max_eq_right (sub_nonpos.mpr h),add_zero,neg_sub]
-  rw [tv,← Finset.sum_div,Finset.sum_add_distrib,← Finset.mul_sum,tp,tq,
+  rw [sum_abs_delta tp tq,← Finset.sum_div,Finset.sum_add_distrib,← Finset.mul_sum,tp,tq,
     ← Finset.mul_sum] at cs
   simp only [loss,Finset.sum_sub_distrib,Finset.sum_add_distrib,tp,tq] at cs
   linarith

@@ -203,6 +203,30 @@ theorem positive_of_pure {A : M} (hA : A.IsHermitian)
     Complex.real_smul, mul_one, Complex.ofReal_re] at hi
 
 
+/-- The order of two observables is exactly the order of their readings
+on normalized pure states. -/
+theorem le_iff_pure {A B : M} (ha : A.IsHermitian) (hb : B.IsHermitian) :
+    A ≤ B ↔ ∀ v : ι → ℂ, star v ⬝ᵥ v = 1 →
+      (A * ketbra v v).trace.re ≤ (B * ketbra v v).trace.re := by
+  rw [Matrix.le_iff]
+  constructor
+  · intro h v _
+    have h' := (Capacity.trace_mul_posSemidef_nonneg _ _ h (ketbra_posSemidef v)).1
+    rwa [Matrix.sub_mul, trace_sub, Complex.sub_re, sub_nonneg] at h'
+  · intro h
+    apply positive_of_pure (hb.sub ha)
+    intro v hv
+    rw [Matrix.sub_mul, trace_sub, Complex.sub_re, sub_nonneg]
+    exact h v hv
+
+/-- Pure-state expectations determine a Hermitian matrix uniquely. -/
+theorem eq_iff_pure {A B : M} (ha : A.IsHermitian) (hb : B.IsHermitian) :
+    A = B ↔ ∀ v : ι → ℂ, star v ⬝ᵥ v = 1 →
+      (A * ketbra v v).trace.re = (B * ketbra v v).trace.re := by
+  refine ⟨fun h _ _ => by rw [h], fun h => le_antisymm ?_ ?_⟩
+  · exact (le_iff_pure ha hb).mpr fun v hv => (h v hv).le
+  · exact (le_iff_pure hb ha).mpr fun v hv => (h v hv).ge
+
 omit [DecidableEq ι] in
 theorem auto_positive (hΦ : ⇑Φ '' densities ι = densities ι) {A : M} (hA : A.PosSemidef) :
     (Φ A).PosSemidef ∧ (Φ A).trace = A.trace := by

@@ -31,28 +31,11 @@ theorem extension (chart : Presentation R C G)
       ∃ k : V →ₗ[ℝ] U, MapsTo k L.states M.states ∧ A20 L M k ∧ A21 L R (j ∘ₗ k) ∧
         C '' (⇑(j ∘ₗ k) '' L.states) = twoFace S a) :
     Extends S G := by
-  intro a ha h hh fix
+  apply transfer chart into.image_subset big
+  intro a ha
   obtain ⟨i,hi,inner,restrict,e⟩ := small a ha
-  obtain ⟨f,hf,hf'⟩ := chart.decode h hh
-  let K := ⇑(j ∘ₗ i) '' L.states
-  have sub : K ⊆ R.states := (into.comp hi).image_subset
-  have preserve : ⇑f '' K = K := by
-    apply chart.faithful.image (show ⇑f '' K ⊆ R.states from
-      image_subset_iff.mpr (fun _ hx => moves R hf (sub hx))) sub
-    calc
-      _ = ⇑h '' (C '' K) := by
-        rw [← image_comp C f K,← image_comp h C K]
-        exact image_congr fun x hx => (hf' x (sub hx)).symm
-      _ = _ := by rw [show C '' K = twoFace S a from e,fix]
-  obtain ⟨g,hg,pres,agree⟩ := nested hi inner outer restrict hf preserve
-  obtain ⟨d,hd,hd'⟩ := chart.encode g hg
-  refine ⟨d,hd,?_,?_⟩
-  · rw [← big]
-    rintro _ ⟨x,hx,rfl⟩
-    rw [hd' _ (into.image_subset hx)]
-    exact mem_image_of_mem C (pres.subset (mem_image_of_mem _ hx))
-  · rw [← e]
-    rintro _ ⟨x,hx,rfl⟩
-    rw [hd' _ (sub hx),hf' _ (sub hx),agree hx]
+  refine ⟨_,?_,e,fun _ hf => nested hi inner outer restrict hf⟩
+  rintro _ ⟨x,hx,rfl⟩
+  exact ⟨_,hi hx,rfl⟩
 end
 end Theory.PairExtensions

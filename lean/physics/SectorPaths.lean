@@ -1,4 +1,4 @@
-import math.QuantumLinks
+import math.PairPaths
 import math.FiniteCounts
 import physics.PureReachability
 
@@ -24,21 +24,18 @@ theorem pair_paths (a11 : PureTransport ρ P)
     PairPaths P D := by
   intro x hx y hy
   obtain ⟨u,⟨p⟩,eq⟩ := a11 x hx y hy
-  let f := fun t => (PureReachability.equiv ρ (p t)).toAffineEquiv
-  refine ⟨f,?_,?_,?_,?_⟩
-  · unfold f
-    rw [p.source]
-    exact AffineEquiv.ext (fun _ => rfl)
-  · intro t
-    have h (v : range ρ) : (PureReachability.equiv ρ v).toAffineEquiv ∈ D := by
-      obtain ⟨_,g,rfl⟩ := v
-      exact available g
-    exact h _
-  · intro z _
-    exact (continuous_subtype_val.comp p.continuous).clm_apply (continuous_const (y := z))
-  · unfold f
-    rw [p.target]
-    exact eq
+  obtain ⟨f,src,mem,c,tgt⟩ := PairOperators.realize ρ available u p eq
+  exact ⟨f,src,mem,fun z _ => c z,tgt⟩
+
+/-- A13 need only be imposed from any one pure preparation. -/
+theorem reference_iff {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Group H]
+    (σ : H →* (V →L[ℝ] V)) {S : Set V} {z : V} (hz : z ∈ S.extremePoints ℝ) :
+    PureTransport σ S ↔ ∀ x ∈ S.extremePoints ℝ, A13 σ z x := by
+  refine ⟨fun h => h z hz,?_⟩
+  intro h x hx y hy
+  obtain ⟨u,p,e⟩ := h x hx
+  obtain ⟨v,q,f⟩ := h y hy
+  exact PairOperators.via_reference σ p e q f
 
 /-- Equality of labels is essential. This example works for every
 pair state set containing at least two extreme preparations. -/

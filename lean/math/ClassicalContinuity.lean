@@ -29,6 +29,55 @@ theorem variation_swap (ha : ∑ i, p i = 1) (hb : ∑ i, q i = 1) :
     _ = ∑ i, (q i - p i) := sum_congr rfl fun i _ => by grind
     _ = 0 := by rw [sum_sub_distrib, ha, hb, sub_self]
 
+/-- The excess also equals the maximal bias of a [0,1]-valued
+readout. A deterministic yes/no test attains it. -/
+theorem variation_sharp (tp : ∑ i, p i = 1) (tq : ∑ i, q i = 1) :
+    IsGreatest {r : ℝ | ∃ f : ι → ℝ, (∀ i, f i ∈ Set.Icc 0 1) ∧
+      r = |(∑ i, p i * f i) - ∑ i, q i * f i|} (variation p q) := by
+  have upper (a b f : ι → ℝ) (hf : ∀ i, f i ∈ Set.Icc 0 1) :
+      (∑ i, a i * f i) - ∑ i, b i * f i ≤ variation a b := by
+    rw [← sum_sub_distrib]
+    refine sum_le_sum fun i _ => ?_
+    rw [← sub_mul]
+    exact (mul_le_mul_of_nonneg_right (le_max_left _ 0) (hf i).1).trans
+      (mul_le_of_le_one_right (le_max_right _ _) (hf i).2)
+  constructor
+  · let f := fun i => if q i ≤ p i then (1:ℝ) else 0
+    refine ⟨f,fun i => by unfold f; split <;> simp,?_⟩
+    have eq : (∑ i, p i * f i) - ∑ i, q i * f i = variation p q := by
+      rw [← sum_sub_distrib]
+      refine sum_congr rfl fun i _ => ?_
+      by_cases h : q i ≤ p i
+      · simp [f,h]
+      · simp [f,h,max_eq_right (sub_nonpos.mpr (not_le.mp h).le)]
+    rw [eq,abs_of_nonneg (variation_nonneg _ _)]
+  · rintro _ ⟨f,hf,rfl⟩
+    exact abs_sub_le_iff.mpr ⟨upper p q f hf,(upper q p f hf).trans_eq (variation_swap tp tq)⟩
+
+theorem sum_abs_delta (tp : ∑ i, p i = 1) (tq : ∑ i, q i = 1) :
+    ∑ i, |p i - q i| = 2 * variation p q := by
+  rw [two_mul,← variation_swap tp tq]
+  conv_rhs => rhs; rw [variation_swap tp tq]
+  rw [variation,variation,← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rcases le_total (q i) (p i) with h|h
+  · rw [abs_of_nonneg (sub_nonneg.mpr h),max_eq_right (sub_nonpos.mpr h),
+      max_eq_left (sub_nonneg.mpr h),zero_add]
+  · rw [abs_of_nonpos (sub_nonpos.mpr h),max_eq_left (sub_nonneg.mpr h),
+      max_eq_right (sub_nonpos.mpr h),add_zero,neg_sub]
+
+theorem variation_zero_iff (tp : ∑ i, p i = 1) (tq : ∑ i, q i = 1) :
+    variation p q = 0 ↔ p = q := by
+  constructor
+  · intro h
+    have e := sum_abs_delta tp tq
+    rw [h,mul_zero] at e
+    funext i
+    exact sub_eq_zero.mp (abs_eq_zero.mp
+      ((sum_eq_zero_iff_of_nonneg (fun j _ => abs_nonneg (p j - q j))).mp e i (mem_univ i)))
+  · rintro rfl
+    simp [variation]
+
 theorem qary_eq (d : ℕ) (hd : 1 ≤ d) (t : ℝ) :
     qaryEntropy d t = negMulLog t + negMulLog (1 - t) + t * log ((d - 1 : ℕ) : ℝ) := by
   simp [qaryEntropy, binEntropy, negMulLog, Nat.cast_sub hd]

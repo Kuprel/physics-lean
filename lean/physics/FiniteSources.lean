@@ -18,12 +18,11 @@ def BitTransport : Prop :=
   ∀ (m : Measurements.{0} F) (ρ : (O 2).changesˣ →* (m.Space →L[ℝ] m.Space)),
   observed m.D = O → ClosedControls.actual m ρ → PureTransport ρ m.reduction.states
 
-/-- Pure-state paths for the measured pair in compatible coordinates. -/
+/-- It is enough to start every path at the same double-pole preparation. -/
 def PairTransport : Prop :=
   ∀ s : Apparatus.{0} F (O 2).changesˣ (O 4).changesˣ,
   observed s.m.D = O → (∀ a b ha hb, (s.m.T a b ha hb).table = d.table a b) →
-  ∀ K, Coordinates s.model K → PureTransport (PairOperators.linear (s.model.changes K))
-    (s.model.states K)
+  ∀ K, Coordinates s.model K → PairOperators.FromPole (s.model.states K) (s.model.changes K)
 
 /-- The same two-port operation at each compatible register orientation. -/
 def RegisterAction : Prop :=
@@ -39,6 +38,19 @@ variable (a1 : WeightedPreparations O d) (a7 : JointPreparations O d)
   (a8 : PortConditioning O d) (a3 : JointFrequencies O d) (a9 : WeightedTomography O d)
 local notation "D₀" => devices O d a1 a7 a8 a3 a9
 local notation "L₀" => labs O d a1 a7 a8 a3 a9
+
+/-- The same registered outcomes supply each use of the one-bit
+coordinate construction, regardless of which origin is chosen. -/
+theorem recorded_outcomes
+    (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
+      A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f)) :
+    JointOutcomes.Available D₀ := by
+  intro k hk
+  refine ⟨units O d a1 a7 a8 a3 a9 hk (by decide),?_⟩
+  intro e he f hf
+  change A3 (observed D₀ (k*2)) (JointOutcomes.table L₀ hk (by decide) e f)
+  rw [same O d a1 a7 a8 a3 a9]
+  exact cells k hk e he f hf
 
 /-- Use the reference bit of the actual pair experiment in BitCoordinates and A6. -/
 def comparison := LaboratoryPairs.experiment D₀
@@ -71,7 +83,7 @@ include p a4 a5
 set_option maxHeartbeats 800000 in
 /-- Construct a single apparatus for all the bit, pair and register conclusions. -/
 theorem apparatus_of_reversible_pair
-    (invertible : ModelOperations.Reversible (O 4)) (a2 : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (invertible : ModelOperations.Reversible (O 4))
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
     (a10 : ClosedControls.devices (O 2))
@@ -83,15 +95,10 @@ theorem apparatus_of_reversible_pair
   obtain ⟨c,ρ,closed⟩ := ReferenceBit.centered R₀ (same O d a1 a7 a8 a3 a9) a10
   let m : Measurements F := ⟨R₀,c⟩
   have original : observed m.D = O := same O d a1 a7 a8 a3 a9
-  have records : JointOutcomes.Available m.D := by
-    intro k hk
-    refine ⟨units O d a1 a7 a8 a3 a9 hk (by decide),?_⟩
-    intro e he f hf
-    change A3 (observed m.D (k*2)) (JointOutcomes.table L₀ hk (by decide) e f)
-    rw [original]
-    exact cells k hk e he f hf
+  have records : JointOutcomes.Available m.D :=
+    recorded_outcomes O d a1 a7 a8 a3 a9 cells
   let s := FiniteControls.apparatus m (by rw [original]; exact a6) records ρ
-    (by rw [original]; exact invertible) (by rw [original]; exact a2)
+    (by rw [original]; exact invertible)
     closed (bitMotion m ρ original closed) (by rw [original]; exact a12)
     (by rw [original]; exact omissions) (by rw [original]; exact nested)
   exact ⟨s,original,fun _ _ _ _ => rfl⟩
@@ -100,11 +107,9 @@ set_option maxHeartbeats 800000 in
 /-- The algebraic version suffices whenever the pair changes are known
 to be reversible by any argument. It does not use closedness of the pair. -/
 theorem reconstruction_of_reversible_pair
-    (invertible : ModelOperations.Reversible (O 4)) (a2 : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (invertible : ModelOperations.Reversible (O 4)) (a2 : FiniteRecords.LargeBefore O)
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
-    (grouping : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O k) k,
-      Axioms.A3 (O k) Q.readings)
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
@@ -113,12 +118,12 @@ theorem reconstruction_of_reversible_pair
     (omissions : TestExtension.Subspaces O) (nested : A21.finite O) :
     (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   obtain ⟨s,eq,matched⟩ := apparatus_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
-    invertible a2 cells a10 bitMotion a6 a12 omissions nested
+    invertible cells a10 bitMotion a6 a12 omissions nested
   let E : Experiments F (O 2).changesˣ (O 4).changesˣ := {
     toApparatus := s
-    pairA11 := fun K h => (pairMotion s eq matched K h)
-    ports := fun K hk J ho hj => FiniteRecords.ports s K hk J
-      (by rw [eq]; exact grouping) (a13 s eq matched K hk J ho hj) }
+    before := by rw [eq]; exact a2
+    pairMotion := pairMotion s eq matched
+    on_register := a13 s eq matched }
   obtain ⟨dim,levels⟩ := Reconstruction.quantum_theory E
   constructor
   · change Module.finrank ℝ E.m.Space = 3 at dim
@@ -131,13 +136,12 @@ set_option maxHeartbeats 800000 in
 /-- Closure of the raw bit and pair devices
 suffice. Inverse availability is a consequence for both systems.
 The one-step subspace restriction follows from the finite one.
-A2 is only used on registers of two or more bits. -/
+A2 need only be supplied at unbounded register sizes. The arbitrary
+groupings used later are derived from binary tables and one detector. -/
 theorem finite_quantum_reconstruction
-    (pairClosed : ClosedControls.devices (O 4)) (a2 : ∀ n, 1 ≤ n → A2 (O (ManyTables.size n)))
+    (pairClosed : ClosedControls.devices (O 4)) (a2 : FiniteRecords.LargeBefore O)
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
-    (grouping : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O k) k,
-      Axioms.A3 (O k) Q.readings)
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
@@ -146,7 +150,7 @@ theorem finite_quantum_reconstruction
     (omissions : TestExtension.Embeddings O) (nested : A21.finite O) :
     (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   exact reconstruction_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
-    (ClosedControls.devices.inverse pairClosed a1 a9) a2 cells grouping a10 bitMotion pairMotion
+    (ClosedControls.devices.inverse pairClosed a1 a9) a2 cells a10 bitMotion pairMotion
     a6 a12 a13 ((TestExtension.embeddings_iff O nested).mp omissions) nested
 end FiniteData
 end

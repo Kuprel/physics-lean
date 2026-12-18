@@ -76,5 +76,53 @@ def euclidean (n : ℕ) : (Fin n → ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n)
   (WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).symm
 
 def points := euclidean n ∘ coords E tests
+
+/-- A finite probability image is compact exactly when it contains
+its sequential limits. Boundedness follows from the coordinate ranges. -/
+theorem compact_iff :
+    IsCompact (range (coords E tests)) ↔ IsSeqClosed (range (coords E tests)) := by
+  refine ⟨fun k => isSeqClosed_iff_isClosed.mpr k.isClosed,fun h8 => ?_⟩
+  have sub : range (coords E tests) ⊆ Icc (0 : Fin n → ℝ) 1 := by
+    rintro _ ⟨b,rfl⟩
+    exact ⟨fun i => (E.probBit b (tests i)).1,fun i => (E.probBit b (tests i)).2⟩
+  exact isCompact_Icc.of_isClosed_subset (isSeqClosed_iff_isClosed.mp h8) sub
+
+/-- Characterize when a finite table admits a faithful compact convex
+chart with interior in its actual affine span. No dimension or
+minimality assumption on the list of tests is necessary. -/
+theorem chart_iff :
+    (Nonempty B ∧ Function.Injective (coords E tests) ∧ IsSeqClosed (range (coords E tests)) ∧
+      Convex ℝ (range (coords E tests))) ↔
+    Function.Injective (points E tests) ∧
+    ∃ (D : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (a : D →ᵃ[ℝ] EuclideanSpace ℝ (Fin n)),
+      Function.Injective a ∧ range a = (affineSpan ℝ (range (points E tests)) : Set _) ∧
+      a '' (a ⁻¹' range (points E tests)) = range (points E tests) ∧
+      Convex ℝ (a ⁻¹' range (points E tests)) ∧ FiniteShape (a ⁻¹' range (points E tests)) := by
+  constructor
+  · rintro ⟨ne,sep,closed,mix⟩
+    refine ⟨(euclidean n).injective.comp sep,reduce (range_nonempty _) ?_ ?_⟩
+    · rw [points,Set.range_comp]
+      exact ((compact_iff E tests).mpr closed).image
+        (euclidean n).continuous_of_finiteDimensional
+    · rw [points,Set.range_comp]
+      exact mix.linear_image (euclidean n).toLinearMap
+  · rintro ⟨inj,D,a,_,_,onto,mix,compact,interior⟩
+    have e : (euclidean n).symm '' range (points E tests) = range (coords E tests) := by
+      rw [points,range_comp,image_image]
+      simp only [LinearEquiv.symm_apply_apply,image_id']
+    have ne : (range (points E tests)).Nonempty := by
+      rw [← onto]
+      exact (interior.mono interior_subset).image a
+    have h := compact.image a.continuous_of_finiteDimensional
+    rw [onto] at h
+    have v := mix.affine_image a
+    rw [onto] at v
+    obtain ⟨_,b,_⟩ := ne
+    refine ⟨⟨b⟩,fun x y eq => inj (congrArg (euclidean n) eq),(compact_iff E tests).mp ?_,?_⟩
+    · rw [← e]
+      exact h.image (euclidean n).symm.continuous_of_finiteDimensional
+    · rw [← e]
+      exact v.linear_image (euclidean n).symm.toLinearMap
+
 end
 end Theory.BitGeometry

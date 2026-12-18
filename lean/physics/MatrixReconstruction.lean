@@ -32,7 +32,7 @@ theorem reconstructed :
   · rw [same_family]
     intro _ hk J ho hj
     have w := ChartDevices.wiring hk J ho hj
-    exact ⟨w.states,w.read,fun n hn => (w.circuits n hn).before,w.pair⟩
+    exact ⟨w.states,w.read,fun n hn => (w.circuits n hn).2,w.pair⟩
   · rw [same_family]
     exact DeviceExample.devices.idle
 

@@ -83,26 +83,12 @@ theorem extension {G : Set (Module.End ℝ (Pair 2))}
     (agree : PairRecords.Matches D X J.toCoupling)
     (chart : PairExtensions.Presentation (observed D 4) (pairTriple C (Laboratory.pair L) K) G) :
     Extends (pairStates C (Laboratory.pair L) K) G := by
-  let Z := pairTriple C (Laboratory.pair L) K
-  have total := CalibratedPair.total D X J.toCoupling C cal (PairRecords.products D X J.toCoupling agree)
-  have unit (x) (hx : x ∈ (observed D 4).states) :
-      PairTables.total C (Laboratory.pair L) x = 1 := by rw [← total]; exact hx.2
-  have base : (observed D 4).states = normalized C (Laboratory.pair L) := by
-    change {x ∈ (F 4).cone | (L.tests 4).total x = 1} = _
-    rw [total]
-    rfl
   obtain ⟨Q,hq⟩ := CompleteReadouts.product X X J (@finProdFinEquiv 2 2).symm
+  obtain ⟨base,exact_cell⟩ := cells D X C cal M measured K ball pole_eq J.toCoupling agree Q hq
   have cell (i : Fin 4) (j k : Fin 2) (h : (@finProdFinEquiv 2 2).symm i = (j,k))
       (z) (hz : z ∈ (observed D 4).states) :
-      Q.p i z = 0 ↔ weight (Z z) (axis j) (axis k) = 0 := by
-    have eq := hq i ⟨z,hz⟩
-    rw [h,PairRecords.everywhere D X J.toCoupling agree] at eq
-    have odds_eq := odds_pairTriple C (Laboratory.pair L) K (unit z hz)
-      (yes (axis j)) (yes (axis k))
-    rw [odds_yes,pairOdds_apply,axes D X C cal M measured K ball pole_eq,
-      axes D X C cal M measured K ball pole_eq] at odds_eq
-    have e : Q.p i z = weight (Z z) (axis j) (axis k) / 4 := eq.trans odds_eq.symm
-    rw [e,div_eq_zero_iff]
+      Q.p i z = 0 ↔ weight (pairTriple C (Laboratory.pair L) K z) (axis j) (axis k) = 0 := by
+    rw [exact_cell i j k h z hz,div_eq_zero_iff]
     norm_num
   refine extends_of_cells (observed D) rem restrict chart (by rw [base]; rfl) Q
     (cell 0 0 0 (by decide)) ?_

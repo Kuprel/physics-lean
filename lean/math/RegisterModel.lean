@@ -66,6 +66,33 @@ structure ConsistentTables (T : Tables F) (b : Sites F) (n : ℕ)
   restriction : ∃ e, Restriction O (matrix T b n) e D J
   processing : Processing O (matrix T b n)
 
+/-- Local two-bit universality and positivity of the single zero word
+determine both the state set and all unitary gates at this size. No
+restriction to a face or processing of effects enters this step. -/
+theorem states_of_pairs {O : Operations (F (size n)).Space} (hn : 1 ≤ n)
+    (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
+    (normalized : O.states = preparations T b n)
+    (nonnegative : ∀ x ∈ O.states, 0 ≤ (matrix T b n x 0 0).re)
+    (hl : PairLocality (⇑(matrix T b n) '' O.states) (changes O (matrix T b n))) :
+    ⇑(matrix T b n) '' O.states = densities (Bits (n+1)) ∧
+      AllGates (densities (Bits (n+1))) (changes O (matrix T b n)) := by
+  let C := matrix T b n
+  have hg := laws O C (matrix_injective T b n)
+  have hc : Convex ℝ O.states := normalized.symm ▸ convex_preparations T b n
+  have hh : ∀ A ∈ ⇑C '' O.states, A.IsHermitian ∧ A.trace = 1 := by
+    rintro _ ⟨x,hx,rfl⟩
+    rw [normalized] at hx
+    exact ⟨matrix_hermitian T b x,trace_one T b hx⟩
+  have hp : ∀ A ∈ ⇑C '' O.states, 0 ≤ (A * basisP (0 : Bits (n+1))).trace.re := by
+    rintro _ ⟨x,hx,rfl⟩
+    rw [trace_mul_comm,basisP_eq,trace_single_mul,one_smul]
+    exact nonnegative x hx
+  have hz : basisP (0 : Bits (n+1)) ∈ ⇑C '' O.states := by
+    rw [normalized]; exact zero_prepared T b n h0
+  obtain ⟨hs,hall⟩ := manyBits_states_eq (by omega) hg hl (hc.linear_image C) hh hz hp
+  rw [hs] at hall
+  exact ⟨hs,hall⟩
+
 theorem register {O : Operations (F (size n)).Space} (hn : 1 ≤ n)
     (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
     (hd : PairGroup.Exact D J) (h : ConsistentTables T b n D J O) :
@@ -81,19 +108,8 @@ theorem register {O : Operations (F (size n)).Space} (hn : 1 ≤ n)
     refine ⟨f,hf,?_⟩
     rintro _ ⟨x,_,rfl⟩
     exact (hf' x).trans (he x)
-  have hc : Convex ℝ O.states := h.normalized.symm ▸ convex_preparations T b n
-  have hh : ∀ A ∈ ⇑C '' O.states, A.IsHermitian ∧ A.trace = 1 := by
-    rintro _ ⟨x,hx,rfl⟩
-    rw [h.normalized] at hx
-    exact ⟨matrix_hermitian T b x,trace_one T b hx⟩
-  have hp : ∀ A ∈ ⇑C '' O.states, 0 ≤ (A * basisP (0 : Bits (n+1))).trace.re := by
-    rintro _ ⟨x,hx,rfl⟩
-    rw [trace_mul_comm,basisP_eq,trace_single_mul,one_smul]
-    exact h.nonneg x hx
-  have hz : basisP (0 : Bits (n+1)) ∈ ⇑C '' O.states := by
-    rw [h.normalized]; exact zero_prepared T b n h0
-  obtain ⟨hs,hall⟩ := manyBits_states_eq (by omega) hg hl (hc.linear_image C) hh hz hp
-  rw [hs] at hg hall
+  obtain ⟨hs,hall⟩ := states_of_pairs hn h0 h.normalized h.nonneg hl
+  rw [hs] at hg
   obtain ⟨e,he⟩ := h.restriction
   have hr : RestrictsPair G (padN e) D J := by
     rintro f ⟨g,hg',hf⟩ q hq hq'

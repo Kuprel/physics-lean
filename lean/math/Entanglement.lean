@@ -1,4 +1,4 @@
-import math.Shannon
+import math.ConditionalInformation
 import math.Universal
 
 /-!
@@ -6,8 +6,9 @@ import math.Universal
 
 A vector on a product is also a rectangular matrix of amplitudes. Its two
 reduced states have the same characteristic roots after zeros are removed.
-We apply this to a purification of a mixed state, then use subadditivity
-on two different pairs of the resulting three systems.
+For any purification of a mixed pair we compute the exact deficit in the
+entropy triangle inequality. It is the smaller of the mutual informations
+between each subsystem and the purifying system.
 -/
 
 namespace Theory.Entanglement
@@ -90,57 +91,128 @@ theorem pure_reduced_entropy (k : ℝ) (ψ : A × B → ℂ) :
   rw [entropy_from_spectrum k (ptraceB_posSemidef hp),
     entropy_from_spectrum k (ptraceA_posSemidef hp), pure_nonzero_spectrum]
 
-/-- For pure ABC, S(A) = S(BC) ≤ S(B) + S(C). The input is grouped
-as (AB)C so that it can be supplied by purification of AB. -/
-theorem pure_triangle (k : ℝ) (hk : 0 < k) (ψ : (A × B) × C → ℂ)
-    (norm : star ψ ⬝ᵥ ψ = 1) :
-    vonNeumann k (ptraceB (ptraceB (ketbra ψ ψ))) ≤
-      vonNeumann k (ptraceA (ptraceB (ketbra ψ ψ))) + vonNeumann k (ptraceA (ketbra ψ ψ)) := by
+open ConditionalInformation
+open scoped Kronecker
+
+/-- Keep B and the purifying system C, tracing out A. -/
+noncomputable def withEnvironment (ψ : (A × B) × C → ℂ) : Matrix (B × C) (B × C) ℂ :=
+  let φ : A × (B × C) → ℂ := fun x => ψ ((x.1, x.2.1), x.2.2)
+  ptraceA (ketbra φ φ)
+
+def swapInput (ψ : (A × B) × C → ℂ) (x : (B × A) × C) := ψ (x.1.swap, x.2)
+
+variable (ψ : (A × B) × C → ℂ)
+
+omit [DecidableEq B] [DecidableEq C] in
+theorem withEnvironment_pos : (withEnvironment ψ).PosSemidef :=
+  ptraceA_posSemidef (ketbra_posSemidef _)
+
+omit [DecidableEq A] [DecidableEq B] [DecidableEq C] [Fintype C] in
+theorem environment_reduce :
+    ptraceA (withEnvironment ψ) = ptraceA (ketbra ψ ψ) := by
+  ext i j
+  simp only [withEnvironment, ptraceA_apply, Fintype.sum_prod_type, ketbra_apply]
+  rw [Finset.sum_comm]
+
+omit [DecidableEq A] [DecidableEq B] [DecidableEq C] in
+theorem withEnvironment_trace (norm : star ψ ⬝ᵥ ψ = 1) : (withEnvironment ψ).trace = 1 := by
+  rw [← ptraceA_trace, environment_reduce, ptraceA_trace, ketbra_trace, norm]
+
+omit [DecidableEq A] [DecidableEq B] [DecidableEq C] [Fintype C] in
+theorem swap_environment :
+    ptraceA (ketbra (swapInput ψ) (swapInput ψ)) = ptraceA (ketbra ψ ψ) := by
+  ext i j
+  simp only [ptraceA_apply, Fintype.sum_prod_type, ketbra_apply, swapInput, Prod.swap_prod_mk]
+  rw [Finset.sum_comm]
+
+omit [DecidableEq A] [DecidableEq B] [DecidableEq C] in
+theorem swap_norm (norm : star ψ ⬝ᵥ ψ = 1) : star (swapInput ψ) ⬝ᵥ swapInput ψ = 1 := by
+  rw [← ketbra_trace, ← ptraceA_trace, swap_environment, ptraceA_trace, ketbra_trace, norm]
+
+/-- For pure ABC the oriented triangle deficit is I(B : C).
+No normalization or sign restriction on k is needed for the identity. -/
+theorem complement_info (k : ℝ) :
+    mutualInformation k (withEnvironment ψ) =
+      vonNeumann k (ptraceA (ptraceB (ketbra ψ ψ))) + vonNeumann k (ptraceA (ketbra ψ ψ)) -
+        vonNeumann k (ptraceB (ptraceB (ketbra ψ ψ))) := by
   let φ : A × (B × C) → ℂ := fun x => ψ ((x.1, x.2.1), x.2.2)
   have redA : ptraceB (ptraceB (ketbra ψ ψ)) = ptraceB (ketbra φ φ) := by
     ext i j
     simp only [ptraceB_apply, Fintype.sum_prod_type, ketbra_apply, φ]
-  have redB : ptraceA (ptraceB (ketbra ψ ψ)) = ptraceB (ptraceA (ketbra φ φ)) := by
+  have redB : ptraceA (ptraceB (ketbra ψ ψ)) = ptraceB (withEnvironment ψ) := by
     ext i j
-    simp only [ptraceA_apply, ptraceB_apply, ketbra_apply, φ]
+    simp only [ptraceA_apply, ptraceB_apply, ketbra_apply, withEnvironment]
     rw [Finset.sum_comm]
-  have redC : ptraceA (ketbra ψ ψ) = ptraceA (ptraceA (ketbra φ φ)) := by
-    ext i j
-    simp only [ptraceA_apply, Fintype.sum_prod_type, ketbra_apply, φ]
-    rw [Finset.sum_comm]
-  have ht : (ptraceA (ketbra φ φ)).trace = 1 := by
-    rw [← ptraceA_trace (ptraceA (ketbra φ φ)), ← redC, ptraceA_trace, ketbra_trace, norm]
-  rw [redA, redB, redC, pure_reduced_entropy]
-  exact vonNeumann_subadd k hk (ptraceA_posSemidef (ketbra_posSemidef φ)) ht
+  rw [mutualInformation, environment_reduce, redA, redB, pure_reduced_entropy]
+  rfl
+
+/-- For pure ABC, S(A) = S(BC) ≤ S(B) + S(C). -/
+theorem pure_triangle (k : ℝ) (hk : 0 < k) (ψ : (A × B) × C → ℂ)
+    (norm : star ψ ⬝ᵥ ψ = 1) :
+    vonNeumann k (ptraceB (ptraceB (ketbra ψ ψ))) ≤
+      vonNeumann k (ptraceA (ptraceB (ketbra ψ ψ))) + vonNeumann k (ptraceA (ketbra ψ ψ)) := by
+  rw [← sub_nonneg, ← complement_info]
+  exact mutual_nonneg k hk (withEnvironment_pos ψ) (withEnvironment_trace ψ norm)
+
+variable {ρ : Matrix (A × B) (A × B) ℂ}
+
+/-- The minimum automatically chooses the side with smaller entropy.
+The value is independent of the choice and dimension of the purification. -/
+theorem triangle_gap (k : ℝ) (red : ptraceB (ketbra ψ ψ) = ρ) :
+    vonNeumann k ρ - |vonNeumann k (ptraceB ρ) - vonNeumann k (ptraceA ρ)| =
+      min (mutualInformation k (withEnvironment ψ))
+        (mutualInformation k (withEnvironment (swapInput ψ))) := by
+  have redA : ptraceA (ptraceB (ketbra (swapInput ψ) (swapInput ψ))) = ptraceB ρ := by
+    rw [← red]
+    rfl
+  have redB : ptraceB (ptraceB (ketbra (swapInput ψ) (swapInput ψ))) = ptraceA ρ := by
+    rw [← red]
+    rfl
+  rw [complement_info, complement_info, redA, redB, swap_environment,
+    ← pure_reduced_entropy k ψ, red]
+  rcases le_total (vonNeumann k (ptraceB ρ)) (vonNeumann k (ptraceA ρ)) with h|h
+  · rw [abs_of_nonpos (sub_nonpos.mpr h), min_eq_right (by linarith)]
+    ring
+  · rw [abs_of_nonneg (sub_nonneg.mpr h), min_eq_left (by linarith)]
+    ring
 
 /-- **Araki-Lieb inequality.** The difference between the entropies of
 the two parts is at most the entropy of the whole. -/
-theorem araki_lieb (k : ℝ) (hk : 0 < k) {ρ : Matrix (A × B) (A × B) ℂ}
-    (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) :
+theorem araki_lieb (k : ℝ) (hk : 0 < k) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) :
     |vonNeumann k (ptraceB ρ) - vonNeumann k (ptraceA ρ)| ≤ vonNeumann k ρ := by
-  obtain ⟨ψ, norm, red⟩ := purification hρ ht
-  have env : vonNeumann k (ptraceA (ketbra ψ ψ)) = vonNeumann k ρ :=
-    (pure_reduced_entropy k ψ).symm.trans (congrArg (vonNeumann k) red)
-  have left := pure_triangle k hk ψ norm
-  rw [red, env] at left
-  let φ : (B × A) × (A × B) → ℂ := fun x => ψ (x.1.swap, x.2)
-  have same : ptraceA (ketbra φ φ) = ptraceA (ketbra ψ ψ) := by
-    ext i j
-    simp only [ptraceA_apply, Fintype.sum_prod_type, ketbra_apply, φ, Prod.swap_prod_mk]
-    rw [Finset.sum_comm]
-  have norm' : star φ ⬝ᵥ φ = 1 := by
-    rw [← ketbra_trace, ← ptraceA_trace, same, ptraceA_trace, ketbra_trace, norm]
-  have swapped : ∀ i j, ptraceB (ketbra φ φ) i j = ρ i.swap j.swap := by
-    rw [← red]
-    exact fun _ _ => rfl
-  have redA : ptraceA (ptraceB (ketbra φ φ)) = ptraceB ρ := by
-    ext i j
-    simp only [ptraceA_apply, ptraceB_apply ρ, swapped, Prod.swap_prod_mk]
-  have redB : ptraceB (ptraceB (ketbra φ φ)) = ptraceA ρ := by
-    ext i j
-    simp only [ptraceB_apply (ptraceB _), ptraceA_apply, swapped, Prod.swap_prod_mk]
-  have right := pure_triangle k hk φ norm'
-  rw [redA, redB, same, env] at right
-  exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
+  obtain ⟨φ, norm, red⟩ := purification hρ ht
+  rw [← sub_nonneg, triangle_gap φ k red]
+  exact le_min (mutual_nonneg k hk (withEnvironment_pos φ) (withEnvironment_trace φ norm))
+    (mutual_nonneg k hk (withEnvironment_pos _) (withEnvironment_trace _ (swap_norm φ norm)))
+
+/-- A product state across the indicated cut. -/
+def IndependentPair (σ : Matrix (A × B) (A × B) ℂ) : Prop :=
+  σ = ptraceB σ ⊗ₖ ptraceA σ
+
+theorem mutual_zero_iff (k : ℝ) (hk : 0 < k) (hρ : ρ.PosSemidef) (ht : ρ.trace = 1) :
+    mutualInformation k ρ = 0 ↔ IndependentPair ρ := by
+  rw [mutualInformation, sub_eq_zero, eq_comm]
+  exact vonNeumann_subadd_eq_iff k hk hρ ht
+
+/-- Equality holds exactly when the purifying system is independent
+of at least one side, for any given purification. -/
+theorem araki_lieb_eq_iff (k : ℝ) (hk : 0 < k) (norm : star ψ ⬝ᵥ ψ = 1)
+    (red : ptraceB (ketbra ψ ψ) = ρ) :
+    |vonNeumann k (ptraceB ρ) - vonNeumann k (ptraceA ρ)| = vonNeumann k ρ ↔
+      IndependentPair (withEnvironment ψ) ∨ IndependentPair (withEnvironment (swapInput ψ)) := by
+  rw [eq_comm, ← sub_eq_zero, triangle_gap ψ k red,
+    ← mutual_zero_iff k hk (withEnvironment_pos ψ) (withEnvironment_trace ψ norm),
+    ← mutual_zero_iff k hk (withEnvironment_pos _) (withEnvironment_trace _ (swap_norm ψ norm))]
+  have a := mutual_nonneg k hk (withEnvironment_pos ψ) (withEnvironment_trace ψ norm)
+  have b := mutual_nonneg k hk (withEnvironment_pos _) (withEnvironment_trace _ (swap_norm ψ norm))
+  constructor
+  · intro h
+    rcases min_choice (mutualInformation k (withEnvironment ψ))
+        (mutualInformation k (withEnvironment (swapInput ψ))) with h'|h'
+    · exact Or.inl (h'.symm.trans h)
+    · exact Or.inr (h'.symm.trans h)
+  · rintro (h|h)
+    · rw [h, min_eq_left b]
+    · rw [h, min_eq_right a]
 
 end Theory.Entanglement
