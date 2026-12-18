@@ -2520,6 +2520,7 @@ import math.WilsonReplica
 import math.WilsonResampling
 import math.WilsonSlide
 import math.WilsonSpectrum
+import math.WilsonSubdivision
 import math.WilsonTiles
 import math.WilsonTime
 import math.WilsonTube
