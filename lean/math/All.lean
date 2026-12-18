@@ -2609,6 +2609,7 @@ import math.WilsonFrequency
 import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonHankel
+import math.WilsonInvariant
 import math.WilsonJet
 import math.WilsonLaplace
 import math.WilsonLinks
