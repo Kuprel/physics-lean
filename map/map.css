@@ -31,6 +31,10 @@
     --axiom-line:#bbc7d5;
     --gap:#9887ef;
   }
+  :root:not([data-theme="light"]) .compact-map{
+    --mobile-math:#06472d; --mobile-math-line:#168252;
+    --mobile-physics:#0d396b; --mobile-physics-line:#3276ba;
+  }
 }
 /* ?theme=dark: the same tokens as the block above; keep the two identical */
 :root[data-theme="dark"]{
@@ -45,6 +49,10 @@
   --open-fill:#aa1720; --open-ink:#fff;
   --axiom-line:#bbc7d5;
   --gap:#9887ef;
+}
+:root[data-theme="dark"] .compact-map{
+  --mobile-math:#06472d; --mobile-math-line:#168252;
+  --mobile-physics:#0d396b; --mobile-physics-line:#3276ba;
 }
 
 /* Color modes: the documented blue ramp (steps 100..700), --ramp-0 near zero.
@@ -269,12 +277,16 @@ main{flex:1 1 auto;min-height:0;display:flex}
 /* At full-map scale color carries the information that no longer fits
    inside the boxes. Retain distinct outlines and a light label background
    as the short names come into view. */
-#world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:color-mix(in srgb,var(--proved) 19%,var(--proved-wash))}
-#world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:color-mix(in srgb,var(--ok) 21%,var(--ok-wash))}
+#world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:var(--mobile-math,color-mix(in srgb,var(--proved) 19%,var(--proved-wash)))}
+#world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:var(--mobile-physics,color-mix(in srgb,var(--ok) 21%,var(--ok-wash)))}
 #world.overview:not([data-color]) .node.pr .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
-#world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--proved-fill)}
-#world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok-fill)}
+#world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--mobile-math,var(--proved-fill))}
+#world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--mobile-physics,var(--ok-fill))}
 #world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}
+/* On small screens a bright edge can dominate a dark box at Fit. Keep
+   the brighter accents on the links and the selected node's outline. */
+.compact-map #world:not([data-color]) .node.pr.standard:not(.sel) .shape{stroke:var(--mobile-math-line,var(--proved))}
+.compact-map #world:not([data-color]) .node.pr.strict:not(.sel) .shape{stroke:var(--mobile-physics-line,var(--ok))}
 .badge circle{fill:var(--other);stroke:var(--surface);stroke-width:1.5}
 .badge path{fill:none;stroke:var(--surface);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .badge text{font:800 11.5px/1 var(--font-display);fill:var(--surface)}
