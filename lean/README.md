@@ -57,16 +57,16 @@ do
   printf '%s\t%s\n' "$src" ".lake/build/lib/lean/${src%.lean}.olean"
 done > .lake/audit/manifest.tsv
 lake env lean --run checks/ProofIndex.lean .lake/audit/manifest.tsv .lake/audit/graph.tsv
-python3 checks/results.py --foundation-only --graph .lake/audit/graph.tsv \
+python3 checks/results.py --graph .lake/audit/graph.tsv \
   --sources .lake/audit/sources.tsv --conditions .lake/audit/conditions.tsv
 ```
 
-The foundation export omits separately built projects. `--foundation-only`
-reports each such open target and checks its registry entry against its
-source. It still requires compiled proofs for every selected result and
-compiled definitions for the foundation inputs and target modules. Omit
-the flag to require compiled entries for all targets, including the
-[Wilson target](math/yang-mills/UnsolvedTargets.lean).
+The graph check requires a compiled declaration for every U entry in
+[the mathematical targets](math/UnsolvedTargets.lean). U18 specifies a
+matched construction and a single refinement. The separate
+[Wilson check](math/yang-mills/CheckMatched.lean) instantiates it with
+the public definitions and proves the equivalence with the criterion
+on the bundled model.
 
 `--sources` traces types, constructor fields, definitions and proofs through
 private helpers. It includes conditions proved in a conclusion.
@@ -83,22 +83,22 @@ with explicit hypotheses on the models.
 
 ## Questions and separate builds
 
-All [23 open questions](../todo.txt) have mathematical statements.
-The [main file](math/UnsolvedTargets.lean) contains 22 of them.
-[U18, the Yang–Mills mass gap](math/yang-mills/UnsolvedTargets.lean),
-uses the separate Wilson build. A target declaration alone proves nothing.
+All [23 open questions](../todo.txt) are stated in
+[math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). A target
+declaration alone proves nothing.
 
 Two mathematical projects have separate dependencies. The interval area
 law uses the QICLean revision pinned in its own [manifest](math/area-law/lake-manifest.json).
 The Wilson checks compile the public definitions from the
 [October](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464)
 or [November](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317)
-checkout. November includes the matched U18 target. Its mass gap remains open.
+checkout. The November check connects U18 to the matched Wilson model.
+Its mass gap remains open.
 
 ```sh
 (cd math/area-law && lake exe cache get && lake build IntervalArea)
 bash math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
-bash math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
+bash math/yang-mills/check.sh ~/yang-mills-existence
 ```
 
 Run standalone OQM projects in their own repositories under `~/oqm/solved/`

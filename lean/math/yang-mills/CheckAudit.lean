@@ -22,7 +22,7 @@ run_cmd do
     if (`physics).isPrefixOf m || (`problems).isPrefixOf m || (`checks).isPrefixOf m ||
         (`Comparators).isPrefixOf m then
       throwError "Unexpected import {m}"
-    unless m.toString.startsWith "Check" || m == `UnsolvedTargets ||
+    unless m.toString.startsWith "Check" ||
         m == `YangMills.PerturbativeMatching do continue
     modules := modules + 1
     for n in data.constNames, ci in data.constants do

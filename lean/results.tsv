@@ -748,7 +748,7 @@ U14	UnsolvedTargets.continuousSpinScattering	math/UnsolvedTargets.lean	continuou
 U15	UnsolvedTargets.ikktDirections	math/UnsolvedTargets.lean	ikkt-three-extended-directions
 U16	UnsolvedTargets.bfssThermalEnergy	math/UnsolvedTargets.lean	bfss-thermal-energy
 U17	UnsolvedTargets.qed	math/UnsolvedTargets.lean	qed-uv-completion
-U18	UnsolvedTargets.yangMillsGap	math/yang-mills/UnsolvedTargets.lean	yang-mills-gap
+U18	UnsolvedTargets.yangMillsGap	math/UnsolvedTargets.lean	yang-mills-gap
 U19	UnsolvedTargets.protonDecayFormFactor	math/UnsolvedTargets.lean	proton-decay-form-factor
 U20	UnsolvedTargets.qcd	math/UnsolvedTargets.lean	qcd-confinement
 U21	UnsolvedTargets.cosmologicalHorizon	math/UnsolvedTargets.lean	cosmological-horizon

@@ -78,7 +78,7 @@ theorem matched_of_laplacian
     (h : ∀ G, ∃ M : MatchedModel G, ∃ α : ℝ, 0 < α ∧
       ∃ᶠ r in atTop, α^2 * M.excess r ≤
         WilsonLaplace.value timeAxis (box M.data.density) r) :
-    UnsolvedTargets.yangMillsGap := by
+    MatchedGap := by
   apply matched_of_energy
   intro G
   obtain ⟨M,α,p,h⟩ := h G

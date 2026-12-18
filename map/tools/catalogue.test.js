@@ -196,10 +196,8 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
-  const targets = Object.fromEntries(['math', 'math/yang-mills'].map(layer => {
-    const file = 'lean/' + layer + '/UnsolvedTargets.lean';
-    return [file, read('../' + file).split(/\r?\n/)];
-  }));
+  const targetPath = 'lean/math/UnsolvedTargets.lean';
+  const lines = read('../' + targetPath).split(/\r?\n/);
   const { proofTargets, resolve } = require('../ids');
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
@@ -207,23 +205,18 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     assert.ok(['Critical Path', 'Solved', 'Solved Pure'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
-    assert.equal(targets[t.targetFile][t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
+    assert.equal(t.targetFile, targetPath);
+    assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
     for (const id of [t.proofId, ...spec.aliases])
       for (const prefix of ['', 'research/', 'proofs/', 'rq-'])
         assert.equal(resolve(prefix + id, byId, ctx.window.MAP_TOPICS), 'proofs/' + t.proofId);
   }
   const linked = research.filter(t => t.target);
-  assert.equal(linked.length, Object.values(targets).flat().filter(line => /^-- U\d+ /.test(line)).length);
+  assert.equal(linked.length, lines.filter(line => /^-- U\d+ /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
   for (const [i, { id, target, targetFile, targetLine }] of linked.entries()) {
-    if (id === 'yang-mills-gap') {
-      assert.equal(target, 'yangMillsGap');
-      assert.equal(targetFile, 'lean/math/yang-mills/UnsolvedTargets.lean');
-      assert.equal(targets[targetFile][targetLine - 1], 'def yangMillsGap : Prop :=');
-    } else {
-      assert.equal(targetFile, 'lean/math/UnsolvedTargets.lean');
-    }
-    const lines = targets[targetFile];
+    assert.equal(targetFile, targetPath);
+    if (id === 'yang-mills-gap') assert.equal(target, 'yangMillsGap');
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
     assert.equal(lines[targetLine - 2], '-- U' + (i + 1) + ' ' + id, target);
   }

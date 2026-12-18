@@ -133,7 +133,7 @@ end Reflected
 
 theorem matched_of_energy
     (w : ∀ G, ∃ M : MatchedModel G, ∃ α : ℝ, 0 < α ∧ M.data.Fast α M.data.energy) :
-    UnsolvedTargets.yangMillsGap := by
+    MatchedGap := by
   apply matched_gap_iff.mpr
   intro G
   obtain ⟨M,α,p,h⟩ := w G

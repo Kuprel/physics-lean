@@ -4,7 +4,6 @@ import math.NoisyBell
 import math.VacuumDictionary
 import math.Measurement
 import math.ManyBitPauli
-import math.SpectralMass
 
 /-!
 # Mathematical problem statements
@@ -143,17 +142,21 @@ def orderTest {X Y A B : Type} (plusCoherent plusMixed : ℝ)
 
 /-! ## Fields and statistical mechanics -/
 
--- The general spectral test lives in math/SpectralMass.lean.
--- The U18 target specializes it in math/yang-mills/UnsolvedTargets.lean to a
--- perturbatively matched Wilson run. Its volume refinement determines
--- the Hamiltonian used throughout the statement. CheckMass.lean proves
--- that the supremum of the admissible widths is finite and positive.
--- A positive spectral value is required to exclude a trivial model.
--- Both the October and November constructions use the same criterion.
--- Keep this name for statements parameterized by a different family
--- of models or spectral sets.
-abbrev massGap {G : Type} (YM : G → Type*) (spec : (g : G) → YM g → Set ℝ) : Prop :=
-  SpectralMass.massGap YM spec
+-- U18. Use the November Wilson construction for each compact matrix
+-- gauge group with simple Lie algebra. A match supplies the short-distance
+-- expansions for this run. Use one strictly increasing choice of periods
+-- for the hierarchy and the Hamiltonian. The spectrum must have a vacuum,
+-- a positive energy and an open interval separating the two.
+-- math/yang-mills/CheckMatched.lean fixes the four parameters to the
+-- public definitions and proves the equivalent bundled formulation.
+-- U18 yang-mills-gap
+def yangMillsGap {G : Type} (simple : G → Prop) (Run : G → Type*)
+    (Match : ∀ g, Run g → Type*)
+    (energies : ∀ g, Run g → (periods : ℕ → ℕ) → StrictMono periods → Set ℝ) : Prop :=
+  ∀ g, simple g → ∃ run : Run g, Nonempty (Match g run) ∧
+    ∃ periods : ℕ → ℕ, ∃ inc : StrictMono periods,
+      let S := energies g run periods inc
+      0 ∈ S ∧ S ⊆ Ici 0 ∧ (∃ e ∈ S, 0 < e) ∧ ∃ Δ : ℝ, 0 < Δ ∧ Disjoint S (Ioo 0 Δ)
 
 -- U20. Colour acts on finite-energy asymptotic particles of the continuum theory.
 -- U20 qcd-confinement

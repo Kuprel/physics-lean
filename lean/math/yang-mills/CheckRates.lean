@@ -20,7 +20,6 @@ noncomputable section
 open YangMills
 
 open PerturbativeMatching
-open UnsolvedTargets (yangMillsGap)
 namespace Reflected
 open Wilson Wilson.ObservablePhases Mirror WilsonHankel WilsonDyadic
 open scoped Classical
@@ -233,7 +232,7 @@ theorem matched_of_rate
     (source : ∀ g : GaugeGroup, g.IsSimple → ∃ run : Construction g, Nonempty (MatchedRun run) ∧
       ∃ R K : ℝ, 0 < R ∧ ∃ᶠ m in atTop, ∃ᶠ N in atTop,
         boxCost run.family N m ≤ K * Real.exp (-(2*R) * (run.family.period m).val)) :
-    yangMillsGap := by
+    MatchedGap := by
   apply matched_gap_iff.mpr
   intro G
   obtain ⟨run,⟨w⟩,R,K,h,d⟩ := source _ G.property

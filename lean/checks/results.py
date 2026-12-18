@@ -324,16 +324,12 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("query", nargs="?", help="Find an ID, Lean name, or subject")
     cli.add_argument("--graph", type=Path, help="Check proof IDs against a ProofIndex export")
-    cli.add_argument("--foundation-only", action="store_true",
-                     help="In --graph, report separately built open targets absent from the foundation export")
     cli.add_argument("--rank", type=Path, help="Write candidate scores from --graph to a separate TSV")
     cli.add_argument("--sources", type=Path, help="Export transitive A, E and C references for each named proof")
     cli.add_argument("--conditions", type=Path,
                      help="List public proofs whose argument types contain experimental conditions")
     args = cli.parse_args()
     results = list(records())
-    if args.foundation_only and not args.graph:
-        cli.error("--foundation-only requires --graph")
     if args.rank or args.sources or args.conditions:
         if not args.graph:
             cli.error("--rank, --sources and --conditions require --graph")
@@ -343,15 +339,7 @@ def main():
     if args.graph:
         domains = {}
         public, refs, local = read_graph(args.graph, domains)
-        exported = set(local.values())
         for tag, name, source, _, _ in results:
-            # A separate project supplies the Wilson definitions. A missing
-            # declaration in an exported module is an error in either mode.
-            if (args.foundation_only and tag.startswith("U") and name not in local
-                    and source not in exported
-                    and source == "math/yang-mills/UnsolvedTargets.lean"):
-                print(f"{tag} checked in source only, separate build for {source}", file=sys.stderr)
-                continue
             if tag[0] in "AECU" and local.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled definition in {source}")
             if tag[0] in "MP" and public.get(name) != source:

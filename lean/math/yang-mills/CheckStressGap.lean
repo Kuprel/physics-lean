@@ -92,7 +92,7 @@ theorem MatchedModel.stress_gap (M : MatchedModel G) {α : ℝ} (p : 0 < α)
 /-- A sufficient one-scalar target per group. The limit may mix phases. -/
 theorem matched_of_stress
     (w : ∀ G, ∃ M : MatchedModel G, ∃ α : ℝ, 0 < α ∧ M.data.StressTail α) :
-    UnsolvedTargets.yangMillsGap := by
+    MatchedGap := by
   apply matched_gap_iff.mpr
   intro G
   obtain ⟨M,α,p,h⟩ := w G
@@ -100,7 +100,7 @@ theorem matched_of_stress
 
 theorem matched_stress_test (construction : MatchingExistence)
     (estimate : ∀ G, ∀ M : MatchedModel G, ∃ α : ℝ, 0 < α ∧ M.data.StressTail α) :
-    UnsolvedTargets.yangMillsGap := by
+    MatchedGap := by
   apply matched_of_stress
   intro G
   obtain ⟨M,_⟩ := matched_models construction G id strictMono_id

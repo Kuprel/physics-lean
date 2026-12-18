@@ -153,7 +153,7 @@ end MatchedModel
 refinement for each gauge group. -/
 theorem matched_of_probe
     (h : ∀ G, ∃ M : MatchedModel G, ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ M.ProbeTest ρ) :
-    UnsolvedTargets.yangMillsGap := by
+    MatchedGap := by
   apply matched_gap_iff.mpr
   intro G
   obtain ⟨M,ρ,p,b,a⟩ := h G

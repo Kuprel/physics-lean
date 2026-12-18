@@ -19,7 +19,6 @@ noncomputable section
 open YangMills
 
 open PerturbativeMatching
-open UnsolvedTargets (yangMillsGap)
 namespace Reflected
 open Wilson Wilson.ObservablePhases Mirror WilsonHankel WilsonDyadic
 open scoped Classical
@@ -178,7 +177,7 @@ theorem bend_test_of_exponential (u : ExponentialBend C) :
 No restriction on the dimension of its zero-energy subspace is used. -/
 theorem matched_of_one_bend
     (source : ∀ g : GaugeGroup, g.IsSimple → ∃ run : Construction g,
-      Nonempty (MatchedRun run) ∧ ExponentialBend run.family) : yangMillsGap := by
+      Nonempty (MatchedRun run) ∧ ExponentialBend run.family) : MatchedGap := by
   apply matched_gap_iff.mpr
   intro G
   obtain ⟨run,⟨w⟩,t⟩ := source G.val G.property
@@ -188,7 +187,7 @@ theorem matched_of_one_bend
 
 theorem matched_of_bend (construction : MatchingExistence)
     (estimate : ∀ g : GaugeGroup, g.IsSimple → ∀ {run : Construction g},
-      MatchedRun run → ExponentialBend run.family) : yangMillsGap := by
+      MatchedRun run → ExponentialBend run.family) : MatchedGap := by
   apply matched_of_one_bend
   intro g hg
   obtain ⟨run,⟨w⟩⟩ := construction g hg
