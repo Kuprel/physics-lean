@@ -1,4 +1,5 @@
 import math.HolographicReference
+import math.CyclicChannel
 
 /-!
 # A finite test for the bulk–boundary relative entropy identity
@@ -8,6 +9,10 @@ coherent superposition with the same maximally mixed reference.
 Saturation of data processing on those d+1 pairs forces a *single*
 channel to reverse the encoding on every matrix, including coherences.
 Consequently all relative entropies agree, even at support failures.
+
+For a faithful reference with a cyclic pure state, a single pair
+suffices. This includes a nondegenerate Gibbs state and an equal
+superposition of all the energy levels.
 -/
 namespace Theory.HolographicCode
 noncomputable section
@@ -93,26 +98,86 @@ def Calibrated (V : Matrix (A × B) K ℂ) : Prop :=
   ∀ j, relativeEntropy (kept V (probe K j)) (kept V (flat K)) =
        relativeEntropy (probe K j) (flat K)
 
+section Pair
+variable {γ σ : Matrix K K ℂ} {v : K → ℂ}
+
+private def roundTrip (V : Matrix (A × B) K ℂ) (γ : Matrix K K ℂ) (a : K)
+    (i : A × (A ⊕ B)) := Petz.completed (block V) γ a i.2 * block V i.1
+
+omit [Nonempty K] [DecidableEq A] in
+private theorem roundTrip_eq (V : Matrix (A × B) K ℂ) (γ : Matrix K K ℂ) (a : K)
+    (ρ : Matrix K K ℂ) :
+    evolve (roundTrip V γ a) ρ = evolve (Petz.completed (block V) γ a) (kept V ρ) := by
+  rw [kept,Stinespring.reduce]
+  change _ = operation (Petz.completed (block V) γ a) (∑ i, block V i * ρ * (block V i)ᴴ)
+  simp only [map_sum,composition,evolve,Fintype.sum_prod_type,roundTrip]
+
+omit [Nonempty K] [DecidableEq A] in
+private theorem roundTrip_complete (hv : Vᴴ * V = 1) (hg : γ.PosSemidef) (a : K) :
+    (∑ i, (roundTrip V γ a i)ᴴ * roundTrip V γ a i) = 1 := by
+  let L := Petz.completed (block V) γ a
+  have entry (i : A) (j : A ⊕ B) : (roundTrip V γ a (i,j))ᴴ * roundTrip V γ a (i,j) =
+      (block V i)ᴴ * ((L j)ᴴ * L j) * block V i := by
+    simp only [roundTrip,L,conjTranspose_mul,Matrix.mul_assoc]
+  have comp : (∑ j, (L j)ᴴ * L j) = 1 := Petz.completed_sum _ hg a
+  rw [Fintype.sum_prod_type]
+  simp only [entry,← Matrix.sum_mul,← Matrix.mul_sum,comp,Matrix.mul_one,complete hv]
+
+omit [Nonempty K] [DecidableEq A] in
+private theorem roundTrip_fixed (hv : Vᴴ * V = 1) (hg : γ.PosSemidef) (hp : σ.PosSemidef)
+    (hs : Supported σ γ) (a : K)
+    (e : relativeEntropy (kept V σ) (kept V γ) = relativeEntropy σ γ) :
+    evolve (roundTrip V γ a) σ = σ := by
+  rw [roundTrip_eq,kept,Stinespring.reduce]
+  unfold kept at e
+  rw [Stinespring.reduce,Stinespring.reduce V γ] at e
+  exact (Petz.completed_eq (block V) hg a (evolve_pos _ hp) (support_evolve _ hs)).trans
+    (((Petz.kraus_iff (complete hv) hp hg hs).mp e).1)
+
+omit [Nonempty K] [DecidableEq A] in
+/-- If the two input states are a faithful reference and a cyclic ray,
+one relative-entropy equality makes the completed Petz decoder work on
+every matrix, including off-diagonal matrix units. -/
+theorem cyclic_decoder (hv : Vᴴ * V = 1) (hg : γ.PosSemidef) (hf : Supported 1 γ)
+    (hn : star v ⬝ᵥ v = 1) (cyc : CyclicChannel.Cyclic γ (ketbra v v))
+    (e : relativeEntropy (kept V (ketbra v v)) (kept V γ) = relativeEntropy (ketbra v v) γ)
+    (a : K) (ρ : Matrix K K ℂ) :
+    evolve (Petz.completed (block V) γ a) (kept V ρ) = ρ := by
+  have hs : Supported (ketbra v v) γ := by
+    rw [supported_iff_kernel (ketbra_posSemidef _) hg]
+    intro x hx
+    have z := (supported_iff_kernel PosSemidef.one hg).mp hf x hx
+    rw [Matrix.one_mulVec] at z
+    rw [z,mulVec_zero]
+  rw [← roundTrip_eq]
+  exact CyclicChannel.identity (roundTrip_complete hv hg a) hg hf
+    (roundTrip_fixed hv hg hg (fun _ _ h => h) a (by rw [RelativeEntropy.self,RelativeEntropy.self]))
+    hn cyc (roundTrip_fixed hv hg (ketbra_posSemidef _) hs a e) ρ
+
+/-- One scalar comparison characterizes recovery. The cyclicity test
+uses powers of the reference state on the selected vector. -/
+theorem cyclic_iff (hv : Vᴴ * V = 1) (hg : γ.PosSemidef) (hf : Supported 1 γ)
+    (hn : star v ⬝ᵥ v = 1) (cyc : CyclicChannel.Cyclic γ (ketbra v v)) :
+    relativeEntropy (kept V (ketbra v v)) (kept V γ) = relativeEntropy (ketbra v v) γ ↔
+      Reconstructs V := by
+  rw [← criterion hv]
+  constructor
+  · intro e
+    obtain ⟨a⟩ := ‹Nonempty K›
+    exact ⟨operation (Petz.completed (block V) γ a),channel (Petz.completed_sum _ hg a),
+      cyclic_decoder hv hg hf hn cyc e a⟩
+  intro h
+  exact relative hv h (ketbra_posSemidef _) hg
+
+end Pair
+
 omit [DecidableEq A] in
 theorem decoder (hv : Vᴴ * V = 1) (h : Calibrated V) (a : K) (ρ : Matrix K K ℂ) :
     evolve (Petz.completed (block V) (flat K) a) (kept V ρ) = ρ := by
-  let L := Petz.completed (block V) (flat K) a
-  let W := fun i : A × (A ⊕ B) => L i.2 * block V i.1
-  have comp (T : Matrix K K ℂ) : evolve W T = evolve L (kept V T) := by
-    rw [kept,Stinespring.reduce]
-    change _ = operation L (∑ i, block V i * T * (block V i)ᴴ)
-    simp only [map_sum,composition,evolve,Fintype.sum_prod_type,W]
-  rw [← comp]
-  apply tests_complete W _ ρ
-  intro j
-  have e := h j
-  unfold kept at *
-  rw [Stinespring.reduce,Stinespring.reduce V (flat K)] at e
-  have hs := flat_support (K := K) (probe_pos j)
-  rw [comp,Stinespring.reduce]
-  exact (Petz.completed_eq (block V) (flat_pos K) a (evolve_pos _ (probe_pos j))
-    (support_evolve _ hs)).trans (((Petz.kraus_iff (complete hv) (probe_pos j)
-      (flat_pos K) hs).mp e).1)
+  rw [← roundTrip_eq]
+  exact tests_complete _ (fun j =>
+    roundTrip_fixed hv (flat_pos K) (probe_pos j) (flat_support (probe_pos j)) a (h j)) ρ
+
 
 theorem calibration_iff (hv : Vᴴ * V = 1) :
     Calibrated V ↔ Reconstructs V := by

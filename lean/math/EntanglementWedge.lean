@@ -5,7 +5,7 @@ import math.BoundaryRelativeEntropy
 
 Let an arbitrary isometry encode X × Y into A × B. Ask for representatives
 of every Y observable on B, including the adjoint action on the code. Feed
-X one half of a maximally entangled pair, keeping its reference with A.
+X one half of a pair with full Schmidt rank, keeping its reference with A.
 The full subsystem question becomes ordinary erasure correction. The
 representative on B is the same for all X, even in superpositions.
 -/
@@ -68,39 +68,36 @@ theorem Represents.at_slice (h : Represents V) (x : X) : Reconstructs (slice V x
   obtain ⟨P,hP,hP'⟩ := h L
   exact ⟨P,fun a => ⟨lift_iff.mp hP x a,lift_iff.mp hP' x a⟩⟩
 
-def wire (V : Matrix (A × B) (X × Y) ℂ) : Matrix ((X × A) × B) Y ℂ :=
-  of fun i y => amp X * V (i.1.2,i.2) (i.1.1,y)
+def attach (V : Matrix (A × B) (X × Y) ℂ) (c : X → ℂ) : Matrix ((X × A) × B) Y ℂ :=
+  of fun i y => c i.1.1 * V (i.1.2,i.2) (i.1.1,y)
 
-variable [Nonempty X]
-
-omit [DecidableEq X] in
-theorem amp_ne_zero : amp X ≠ 0 :=
-  left_ne_zero_of_mul (by rw [amp_sq]; exact inv_ne_zero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero))
+variable {c : X → ℂ}
 
 omit [DecidableEq A] [DecidableEq B] [Fintype Y] in
-theorem wire_iso (hv : Vᴴ * V = 1) : (wire V)ᴴ * wire V = 1 := by
+theorem attach_iso (hv : Vᴴ * V = 1) (hc : (∑ x, c x * star (c x)) = 1) :
+    (attach V c)ᴴ * attach V c = 1 := by
   ext i j
   have t (x : X) :
       ∑ a, ∑ b, star (V (a,b) (x,i)) * V (a,b) (x,j) = (1 : Matrix Y Y ℂ) i j := by
     have h := congrArg (fun T => T (x,i) (x,j)) hv
     simpa [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply] using h
   have h (x : X) (a : A) (b : B) :
-      star (wire V ((x,a),b) i) * wire V ((x,a),b) j =
-      (Fintype.card X : ℂ)⁻¹ * (star (V (a,b) (x,i)) * V (a,b) (x,j)) := by
-    rw [← amp_sq,wire,of_apply,of_apply,star_mul]
+      star (attach V c ((x,a),b) i) * attach V c ((x,a),b) j =
+      (c x * star (c x)) * (star (V (a,b) (x,i)) * V (a,b) (x,j)) := by
+    rw [attach,of_apply,of_apply,star_mul]
     ring
   rw [Matrix.mul_apply,Fintype.sum_prod_type]
   simp only [Fintype.sum_prod_type,conjTranspose_apply,h,← Finset.mul_sum,t]
-  simp [Fintype.card_ne_zero]
+  rw [← Finset.sum_mul,hc,one_mul]
 
 omit [DecidableEq B] [DecidableEq Y] in
-theorem wire_iff : Reconstructs (wire V) ↔ Represents V := by
+theorem attach_iff (hc : ∀ x, c x ≠ 0) : Reconstructs (attach V c) ↔ Represents V := by
   have eq (P : Matrix B B ℂ) (L : Matrix Y Y ℂ) (x : X) (a : A) :
-      P * block (wire V) (x,a) = block (wire V) (x,a) * L ↔
+      P * block (attach V c) (x,a) = block (attach V c) (x,a) * L ↔
       P * block (slice V x) a = block (slice V x) a * L := by
-    have e : block (wire V) (x,a) = amp X • block (slice V x) a := rfl
+    have e : block (attach V c) (x,a) = c x • block (slice V x) a := rfl
     rw [e,Matrix.mul_smul,Matrix.smul_mul]
-    exact smul_right_injective _ (amp_ne_zero (X := X)) |>.eq_iff
+    exact smul_right_injective _ (hc x) |>.eq_iff
   constructor
   · intro h L
     obtain ⟨P,hP⟩ := h L
@@ -110,6 +107,39 @@ theorem wire_iff : Reconstructs (wire V) ↔ Represents V := by
   obtain ⟨P,hP,hP'⟩ := h L
   exact ⟨P,fun ⟨x,a⟩ => ⟨(eq _ _ x a).mpr (lift_iff.mp hP x a),
     (eq _ _ x a).mpr (lift_iff.mp hP' x a)⟩⟩
+
+omit [DecidableEq B] [DecidableEq Y] [DecidableEq A] [Fintype B] in
+/-- The retained observer sees only the diagonal distribution of the
+spectator, so the extra reference can be omitted from the experiment. -/
+theorem attach_output (V : Matrix (A × B) (X × Y) ℂ) (c : X → ℂ) (ρ : Matrix Y Y ℂ) :
+    kept (attach V c) ρ = kept V (diagonal (fun x => c x * star (c x)) ⊗ₖ ρ) := by
+  ext b d
+  simp only [kept,ptraceA_apply,Fintype.sum_prod_type,Matrix.mul_apply,attach,of_apply,
+    conjTranspose_apply,star_mul,kronecker_apply,diagonal_apply,ite_mul,mul_ite,zero_mul,mul_zero,
+    ← Finset.ite_sum_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun x _ =>
+    Finset.sum_congr rfl fun j _ => ?_
+  simp only [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+def wire (V : Matrix (A × B) (X × Y) ℂ) := attach V (fun _ => amp X)
+
+variable [Nonempty X]
+
+omit [DecidableEq X] in
+theorem amp_ne_zero : amp X ≠ 0 :=
+  left_ne_zero_of_mul (by rw [amp_sq]; exact inv_ne_zero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero))
+
+omit [DecidableEq A] [DecidableEq B] [Fintype Y] in
+theorem wire_iso (hv : Vᴴ * V = 1) : (wire V)ᴴ * wire V = 1 := by
+  apply attach_iso hv
+  simp only [amp_sq]
+  simp [Fintype.card_ne_zero]
+
+omit [DecidableEq B] [DecidableEq Y] in
+theorem wire_iff : Reconstructs (wire V) ↔ Represents V :=
+  attach_iff (fun _ => amp_ne_zero)
 
 variable [Nonempty Y]
 

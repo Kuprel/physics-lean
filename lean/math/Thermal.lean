@@ -1,5 +1,5 @@
 import math.Unruh
-import math.Shannon
+import math.PureSpectral
 
 /-!
 # Temperature and thermal states
@@ -223,24 +223,112 @@ theorem density_state (E : I → ℝ) (k T : ℝ) :
     exact Complex.nonneg_iff.mpr ⟨(gibbs_pos E k T i).le, rfl⟩
   · rw [density, trace_diagonal, ← Complex.ofReal_sum, gibbs_sum, Complex.ofReal_one]
 
-/-- At fixed energy levels, starting from the Gibbs state, an arbitrary
-quantum state obeys the same energy bound, even with off-diagonal entries. -/
+/-- The smallest Gibbs probability governs estimates uniform in the input. -/
+def minWeight (E : I → ℝ) (k T : ℝ) :=
+  Finset.univ.inf' Finset.univ_nonempty (gibbs E k T)
+
+omit [DecidableEq I] in
+theorem minWeight_pos (E : I → ℝ) (k T : ℝ) : 0 < minWeight E k T :=
+  (Finset.lt_inf'_iff _).mpr fun i _ => gibbs_pos E k T i
+
+theorem density_floor (E : I → ℝ) (k T : ℝ) :
+    (density E k T - minWeight E k T • (1 : Matrix I I ℂ)).PosSemidef := by
+  have eq : density E k T - minWeight E k T • (1 : Matrix I I ℂ) =
+      diagonal (fun i => ((gibbs E k T i - minWeight E k T : ℝ) : ℂ)) := by
+    ext i j
+    by_cases e : i = j <;>
+      simp [density,e,Complex.real_smul]
+  rw [eq]
+  exact PosSemidef.diagonal fun i =>
+    Complex.nonneg_iff.mpr ⟨sub_nonneg.mpr (Finset.inf'_le _ (Finset.mem_univ i)),rfl⟩
+
+omit [DecidableEq I] in
+theorem weights_injective {E : I → ℝ} (he : Function.Injective E)
+    {k T : ℝ} (hk : 0 < k) (ht : 0 < T) :
+    Function.Injective (fun i => (gibbs E k T i : ℂ)) := by
+  intro i j e
+  have h := Complex.ofReal_injective e
+  rw [gibbs,gibbs,div_left_inj' (partition_pos E k T).ne',Real.exp_injective.eq_iff,
+    div_left_inj' (mul_pos hk ht).ne',neg_inj] at h
+  exact he h
+
+open RelativeEntropy
+
+theorem density_support (E : I → ℝ) (k T : ℝ) {M : Matrix I I ℂ} (hm : M.PosSemidef) :
+    Supported M (density E k T) := by
+  rw [supported_iff_kernel hm (density_state E k T).1]
+  intro v hv
+  have eq : v = 0 := by
+    funext i
+    have e := congrFun hv i
+    rw [density,mulVec_diagonal,Pi.zero_apply] at e
+    exact (mul_eq_zero.mp e).resolve_left (by exact_mod_cast (gibbs_pos E k T i).ne')
+  rw [eq,mulVec_zero]
+
+/-- The exact entropy deficit relative to a finite Gibbs state, in nats.
+The tested state need not commute with the Hamiltonian. -/
+theorem gibbs_divergence (E : I → ℝ) (k T : ℝ) {M : Matrix I I ℂ}
+    (hm : M.PosSemidef) (htr : M.trace = 1) :
+    relativeEntropy M (density E k T) =
+      ↑(meanEnergy E (fun i => (M i i).re) / (k*T) +
+        log (partition E k T) - vonNeumann 1 M) := by
+  have sp : ∑ i, (M i i).re = 1 := by
+    rw [← Complex.re_sum,show ∑ i, M i i = 1 from htr,Complex.one_re]
+  have eq : cfc log (density E k T) = diagonal (fun i => (log (gibbs E k T i) : ℂ)) :=
+    PureSpectral.on_diagonal (gibbs E k T) log
+  have e : (M * cfc log (density E k T)).trace.re =
+      -meanEnergy E (fun i => (M i i).re) / (k*T) - log (partition E k T) := by
+    rw [eq,← cross_sum _ _ _ _ sp,trace,Complex.re_sum]
+    simp only [diag_apply,mul_diagonal,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
+      mul_zero,sub_zero]
+  rw [of_support (density_support E k T hm),EReal.coe_eq_coe_iff,Matrix.mul_sub,
+    trace_sub,Complex.sub_re,e,vonNeumann]
+  ring
+
+/-- The free-energy gap is exactly kT times the relative entropy.
+Temperature and the entropy scale use the same conventions as Shannon's bound. -/
+theorem free_energy_gap (E : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
+    {M : Matrix I I ℂ} (hm : M.PosSemidef) (htr : M.trace = 1) :
+    relativeEntropy M (density E k T) =
+      ↑((meanEnergy E (fun i => (M i i).re) - meanEnergy E (gibbs E k T) -
+        T * (vonNeumann k M - vonNeumann k (density E k T))) / (k*T)) := by
+  have t := density_state E k T
+  have eq := gibbs_divergence E k T t.1 t.2
+  rw [RelativeEntropy.self,← EReal.coe_zero,EReal.coe_eq_coe_iff] at eq
+  have mean : meanEnergy E (fun i => (density E k T i i).re) = meanEnergy E (gibbs E k T) := by
+    simp [density]
+  rw [mean] at eq
+  rw [gibbs_divergence E k T hm htr,EReal.coe_eq_coe_iff]
+  have z : log (partition E k T) = vonNeumann 1 (density E k T) -
+      meanEnergy E (gibbs E k T) / (k*T) := by linarith only [eq]
+  rw [z]
+  unfold vonNeumann
+  field_simp
+  ring
+
+/-- Equality in the energy bound determines the entire density matrix,
+including its coherences within any degenerate energy subspace. -/
+theorem quantum_gibbs (E : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
+    {M : Matrix I I ℂ} (hm : M.PosSemidef) (htr : M.trace = 1) :
+    let gain := T * (vonNeumann k M - vonNeumann k (density E k T))
+    let cost := meanEnergy E (fun i => (M i i).re) - meanEnergy E (gibbs E k T)
+    gain ≤ cost ∧ (gain = cost ↔ M = density E k T) := by
+  intro gain cost
+  have t := density_state E k T
+  have h := RelativeEntropy.nonneg hm t.1 htr t.2
+  have e := RelativeEntropy.eq_zero_iff hm t.1 htr t.2
+  rw [free_energy_gap E hk ht hm htr,← EReal.coe_zero,EReal.coe_le_coe_iff,
+    le_div_iff₀ (mul_pos hk ht),zero_mul,sub_nonneg] at h
+  rw [free_energy_gap E hk ht hm htr,← EReal.coe_zero,EReal.coe_eq_coe_iff,
+    div_eq_iff (mul_pos hk ht).ne',zero_mul,sub_eq_zero] at e
+  exact ⟨h,eq_comm.trans e⟩
+
 theorem quantum_gibbs_bound (E : I → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
     {M : Matrix I I ℂ} (hm : M.PosSemidef) (htr : M.trace = 1) :
     T * (vonNeumann k M - vonNeumann k (density E k T)) ≤
-      meanEnergy E (fun i => (M i i).re) - meanEnergy E (gibbs E k T) := by
-  let p := fun i => (M i i).re
-  have hp : ∀ i, 0 ≤ p i := fun i => (RCLike.nonneg_iff.mp (hm.diag_nonneg (i := i))).1
-  have sp : ∑ i, p i = 1 := by
-    change ∑ i, (M i i).re = 1
-    rw [← Complex.re_sum, show ∑ i, M i i = 1 from htr, Complex.one_re]
-  have h := (vonNeumann_eq_diag_iff k hk (density_state E k T).1).mpr
-    (by simp only [density, diagonal_apply_eq])
-  simp only [density, diagonal_apply_eq, Complex.ofReal_re] at h
-  rw [show vonNeumann k (density E k T) = shannon k (gibbs E k T) from h]
-  exact le_trans (mul_le_mul_of_nonneg_left
-    (sub_le_sub (vonNeumann_le_diag k hk hm) le_rfl) ht.le)
-    (gibbs_energy_bound E p hk ht hp sp).1
+      meanEnergy E (fun i => (M i i).re) - meanEnergy E (gibbs E k T) :=
+  (quantum_gibbs E hk ht hm htr).1
+
 
 /-- Heisenberg evolution in an energy basis, continued to complex time. -/
 def evolve (E : I → ℝ) (ℏ : ℝ) (z : ℂ) (X : Matrix I I ℂ) : Matrix I I ℂ :=

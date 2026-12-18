@@ -93,37 +93,97 @@ theorem right_project (hp : ρ.PosSemidef) :
     ρ * ((1 : Matrix A A ℂ) ⊗ₖ projection (ptraceA ρ)) = ρ := by
   simpa only [projection_tensor (ptraceA_posSemidef hp)] using marginal_project hp
 
-theorem product_support (hp : ρ.PosSemidef) : Supported ρ (ptraceB ρ ⊗ₖ ptraceA ρ) := by
-  have hx := ptraceB_posSemidef hp
-  have hy := ptraceA_posSemidef hp
+/-- A smaller support projection is absorbed by a larger one. -/
+private theorem nested (hp : X.PosSemidef) {T : Matrix A A ℂ} (ht : T.PosSemidef)
+    (hs : Supported X T) : projection X * projection T = projection X := by
+  rw [← inv_root X,Matrix.mul_assoc,support_root hp ht hs]
+
+private theorem left_of_support (hp : ρ.PosSemidef) (hx : X.PosSemidef)
+    (hs : Supported (ptraceB ρ) X) :
+    ρ * (projection X ⊗ₖ (1 : Matrix B B ℂ)) = ρ := by
+  have h := congrArg (· * (projection X ⊗ₖ (1 : Matrix B B ℂ))) (left_project hp)
+  rw [Matrix.mul_assoc,← mul_kronecker_mul,nested (ptraceB_posSemidef hp) hx hs,
+    Matrix.one_mul,left_project hp] at h
+  exact h.symm
+
+private theorem right_of_support (hp : ρ.PosSemidef) (hy : Y.PosSemidef)
+    (hs : Supported (ptraceA ρ) Y) :
+    ρ * ((1 : Matrix A A ℂ) ⊗ₖ projection Y) = ρ := by
+  have h := congrArg (· * ((1 : Matrix A A ℂ) ⊗ₖ projection Y)) (right_project hp)
+  rw [Matrix.mul_assoc,← mul_kronecker_mul,nested (ptraceA_posSemidef hp) hy hs,
+    Matrix.one_mul,right_project hp] at h
+  exact h.symm
+
+/-- Support can be tested separately on the two subsystems, even when
+the reference factors are singular. -/
+theorem product_support_iff (hp : ρ.PosSemidef) (hx : X.PosSemidef) (hy : Y.PosSemidef) :
+    Supported ρ (X ⊗ₖ Y) ↔ Supported (ptraceB ρ) X ∧ Supported (ptraceA ρ) Y := by
+  constructor
+  · intro h
+    constructor
+    · intro E he heq
+      have zero : (X * E).trace = 0 :=
+        Complex.ext heq (Capacity.trace_mul_posSemidef_nonneg _ _ hx he).2
+      rw [← reduced_state_alice]
+      apply h _ (he.kronecker PosSemidef.one)
+      rw [← mul_kronecker_mul,trace_kronecker,zero,zero_mul,Complex.zero_re]
+    intro E he heq
+    have zero : (Y * E).trace = 0 :=
+      Complex.ext heq (Capacity.trace_mul_posSemidef_nonneg _ _ hy he).2
+    rw [← reduced_state]
+    apply h _ (PosSemidef.one.kronecker he)
+    rw [← mul_kronecker_mul,trace_kronecker,zero,mul_zero,Complex.zero_re]
+  rintro ⟨hs,ht⟩
   rw [supported_iff_kernel hp (hx.kronecker hy)]
   intro v hv
-  have e : (projection (ptraceB ρ) ⊗ₖ projection (ptraceA ρ)) *ᵥ v = 0 := by
+  have e : (projection X ⊗ₖ projection Y) *ᵥ v = 0 := by
     rw [← inv_root,← inv_root,← inv_mul hx,← inv_mul hy,mul_kronecker_mul,
       mul_kronecker_mul,← mulVec_mulVec,← mulVec_mulVec,hv,mulVec_zero,mulVec_zero]
-  have j : ρ * (projection (ptraceB ρ) ⊗ₖ projection (ptraceA ρ)) = ρ := by
+  have j : ρ * (projection X ⊗ₖ projection Y) = ρ := by
     simpa only [Matrix.mul_assoc,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one] using
-      (congrArg (· * ((1 : Matrix A A ℂ) ⊗ₖ projection (ptraceA ρ))) (left_project hp)).trans
-        (right_project hp)
+      (congrArg (· * ((1 : Matrix A A ℂ) ⊗ₖ projection Y)) (left_of_support hp hx hs)).trans
+        (right_of_support hp hy ht)
   calc
-    _ = (ρ * (projection (ptraceB ρ) ⊗ₖ projection (ptraceA ρ))) *ᵥ v := by rw [j]
+    _ = (ρ * (projection X ⊗ₖ projection Y)) *ᵥ v := by rw [j]
     _ = 0 := by rw [← mulVec_mulVec,e,mulVec_zero]
+
+theorem product_support (hp : ρ.PosSemidef) : Supported ρ (ptraceB ρ ⊗ₖ ptraceA ρ) :=
+  (product_support_iff hp (ptraceB_posSemidef hp) (ptraceA_posSemidef hp)).mpr
+    ⟨fun _ _ h => h,fun _ _ h => h⟩
+
+/-- Relative entropy to an arbitrary product equals the mutual information
+plus the two marginal divergences. All three matrices may have kernels.
+If either marginal support fails, both sides are infinite. -/
+theorem product_chain (hp : ρ.PosSemidef) (hx : X.PosSemidef) (hy : Y.PosSemidef) :
+    relativeEntropy ρ (X ⊗ₖ Y) = ↑(mutualInformation 1 ρ) +
+      (relativeEntropy (ptraceB ρ) X + relativeEntropy (ptraceA ρ) Y) := by
+  have crit := product_support_iff hp hx hy
+  by_cases hs : Supported (ptraceB ρ) X
+  · by_cases ht : Supported (ptraceA ρ) Y
+    · have a (T : Matrix A A ℂ) :
+          ρ * (T ⊗ₖ projection Y) = ρ * (T ⊗ₖ (1 : Matrix B B ℂ)) := by
+        simpa only [Matrix.mul_assoc,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one] using
+          congrArg (· * (T ⊗ₖ (1 : Matrix B B ℂ))) (right_of_support hp hy ht)
+      have b (T : Matrix B B ℂ) :
+          ρ * (projection X ⊗ₖ T) = ρ * ((1 : Matrix A A ℂ) ⊗ₖ T) := by
+        simpa only [Matrix.mul_assoc,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one] using
+          congrArg (· * ((1 : Matrix A A ℂ) ⊗ₖ T)) (left_of_support hp hx hs)
+      rw [of_support (crit.mpr ⟨hs,ht⟩),of_support hs,of_support ht,product_log hx hy,
+        Matrix.mul_sub,Matrix.mul_add,a,b,trace_sub,trace_add,reduced_state_alice,reduced_state,
+        Complex.sub_re,Complex.add_re,← EReal.coe_add,← EReal.coe_add,EReal.coe_eq_coe_iff]
+      simp only [mutualInformation,vonNeumann,Matrix.mul_sub,trace_sub,Complex.sub_re]
+      ring
+    rw [top_iff.mpr (fun h => ht (crit.mp h).2),of_support hs,top_iff.mpr ht,
+      EReal.coe_add_top,EReal.coe_add_top]
+  rw [top_iff.mpr (fun h => hs (crit.mp h).1),top_iff.mpr hs]
+  by_cases ht : Supported (ptraceA ρ) Y
+  · rw [of_support ht,EReal.top_add_coe,EReal.coe_add_top]
+  rw [top_iff.mpr ht,EReal.top_add_top,EReal.coe_add_top]
 
 theorem identity (hp : ρ.PosSemidef) :
     relativeEntropy ρ (ptraceB ρ ⊗ₖ ptraceA ρ) = ↑(mutualInformation 1 ρ) := by
-  have a (T : Matrix A A ℂ) :
-      ρ * (T ⊗ₖ projection (ptraceA ρ)) = ρ * (T ⊗ₖ (1 : Matrix B B ℂ)) := by
-    simpa only [Matrix.mul_assoc,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one] using
-      congrArg (· * (T ⊗ₖ (1 : Matrix B B ℂ))) (right_project hp)
-  have b (T : Matrix B B ℂ) :
-      ρ * (projection (ptraceB ρ) ⊗ₖ T) = ρ * ((1 : Matrix A A ℂ) ⊗ₖ T) := by
-    simpa only [Matrix.mul_assoc,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one] using
-      congrArg (· * ((1 : Matrix A A ℂ) ⊗ₖ T)) (left_project hp)
-  rw [of_support (product_support hp),product_log (ptraceB_posSemidef hp) (ptraceA_posSemidef hp),
-    Matrix.mul_sub,Matrix.mul_add,a,b,trace_sub,trace_add,reduced_state_alice,reduced_state,
-    Complex.sub_re,Complex.add_re,EReal.coe_eq_coe_iff]
-  unfold mutualInformation vonNeumann
-  ring
+  rw [product_chain hp (ptraceB_posSemidef hp) (ptraceA_posSemidef hp),
+    RelativeEntropy.self, RelativeEntropy.self,add_zero,add_zero]
 
 end
 end Theory.MutualDivergence

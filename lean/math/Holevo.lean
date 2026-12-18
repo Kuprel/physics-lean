@@ -61,6 +61,16 @@ private theorem chi_formula (p : X → ℝ) (ρ : X → Matrix n n ℂ) :
     neg_mul, one_mul, mul_neg, Finset.sum_neg_distrib]
   ring
 
+/-- Positive-weight terms have finite relative entropy. The value of
+`toReal` in a zero-weight term is immaterial. -/
+theorem chi_relative (hp : ∀ i, 0 ≤ p i) (hρ : ∀ i, (ρ i).PosSemidef) :
+    chi p ρ = ∑ i, p i * (relativeEntropy (ρ i) (average p ρ)).toReal := by
+  rw [chi_formula]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  by_cases h : p i = 0
+  · simp [h]
+  rw [of_support (support_average hp hρ h),EReal.toReal_coe]
+
 omit [DecidableEq n] [DecidableEq m] [Fintype m] in
 theorem evolve_average (K : ι → Matrix m n ℂ) (p : X → ℝ) (ρ : X → Matrix n n ℂ) :
     average p (fun i => evolve K (ρ i)) = evolve K (average p ρ) := by

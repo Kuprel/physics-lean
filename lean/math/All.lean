@@ -180,6 +180,7 @@ import math.BoundaryCutoffs
 import math.BoundaryDensity
 import math.BoundaryDimension
 import math.BoundaryDuality
+import math.BoundaryProbe
 import math.BoundaryReadings
 import math.BoundaryRelativeEntropy
 import math.BoundaryScaling
@@ -438,6 +439,7 @@ import math.CutPurification
 import math.CutStateInvariance
 import math.CutoffForm
 import math.CycleWeights
+import math.CyclicChannel
 import math.CyclicComplement
 import math.CyclicDictionary
 import math.CyclicFlow
@@ -924,6 +926,8 @@ import math.HolographicConverse
 import math.HolographicEncoding
 import math.HolographicEntropy
 import math.HolographicReference
+import math.HolographicStability
+import math.HolographicThermal
 import math.Holography
 import math.HomologyCuts
 import math.Horizon
@@ -2331,6 +2335,7 @@ import math.ThermalImages
 import math.ThermalInterval
 import math.ThermalPacket
 import math.ThermalSpectrum
+import math.Thermofield
 import math.ThetaRotor
 import math.ThinBand
 import math.ThreeDimensions
