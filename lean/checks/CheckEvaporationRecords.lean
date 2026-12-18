@@ -84,9 +84,10 @@ theorem full_trace : CompleteTrace basis output := by
   intro ψ χ
   convert! hasSum_fintype (fun i => output ψ χ (basis i) (basis i)) using 1
   rw [← joint_isometry ψ χ]
-  simp [basis, EuclideanSpace.basisFun_apply, output, Fin.sum_univ_two,
-    project_apply, ket, EuclideanSpace.inner_single_right,
-    inner_smul_left, PiLp.single_apply, mul_comm]
+  simp only [output, project_apply, inner_smul_left, inner_smul_right]
+  simp [basis, EuclideanSpace.basisFun_apply, Fin.sum_univ_two,
+    ket, EuclideanSpace.inner_single_right,
+    PiLp.single_apply, mul_comm]
 
 theorem probability_stays : TraceWindows basis atTop (fun n => (record n).radiation) :=
   (trace_windows basis record_limit).mp full_trace
