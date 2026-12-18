@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWalkLimit
-import CheckAnchored
+import CheckOmissions
 import CheckCuts
 import CheckPanels
 
