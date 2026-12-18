@@ -27,15 +27,17 @@ run_cmd do
     | some path => some <$> IO.FS.Handle.mk path .write
   -- Membership follows the import graph. Namespaces are independent of
   -- modules, and a private helper may belong to any namespace.
-  let mut project : NameSet := {}
+  -- Generated congruence rules can occur in more than one compiled module.
+  -- Keep a project occurrence, as Audit does. A global module lookup
+  -- can return a Mathlib occurrence of the same name instead.
+  let mut project : NameMap (Name × ConstantInfo) := {}
   for mod in env.header.modules, data in env.header.moduleData do
     unless (`math).isPrefixOf mod.module || (`physics).isPrefixOf mod.module do continue
-    for n in data.constNames do project := project.insert n
+    for n in data.constNames, ci in data.constants do
+      unless project.contains n do project := project.insert n (mod.module, ci)
   let ours := fun n => project.contains n
-  for name in project do
-    let some info := env.find? name | throwError "Missing declaration {name}"
+  for (name, mod, info) in project do
     if info.isAxiom then throwError "Unexpected project axiom {name}"
-    let some mod ← findModuleOf? name | throwError "Unknown module for {name}"
     let body := (info.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
     if body.contains ``sorryAx || info.type.getUsedConstants.contains ``sorryAx then
       throwError "Incomplete declaration {name} in {mod}"

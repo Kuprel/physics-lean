@@ -17,26 +17,26 @@ question list in [todo.txt](todo.txt).
 
 ## Refactoring progress
 
-The table records the 18 December 2026 verification pass before consolidation. Counts exclude
-the two `All.lean` files unless indicated. Use [the registry](lean/results.tsv)
-for the identifiers currently in the source tree. Math accounts for 95.6%
-of the foundation's nonblank, noncomment lines. The remaining 198 physics
-modules contain 13,828 such lines. Each of their 916 public proofs refers
-to a law, condition or constant, including indirect references. Some may
-still contain arguments worth proving separately.
+The counts refer to the [18 December 2026 proof revision](https://github.com/kuprel/physics-lean/commit/49b916fa2d07d2a4b301d9d72714afa85d1845af)
+and exclude the two `All.lean` files unless indicated. The math library
+contains 95.9% of the nonblank, noncomment lines. The 198 physics modules
+contain 13,448 such lines. Each of their 945 public proofs refers to a
+law, condition or constant, including indirect references. Some may still
+contain arguments worth proving separately. See the [registry](lean/results.tsv)
+for current identifiers.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,662 modules and 300,609 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,908 public math proofs passed this check. The Lean audit covered 72,177 math declarations, including 50,539 proofs. |
+| Physics → math | The math library reached 2,808 modules and 316,402 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 25,100 public math proofs passed this check. The Lean audit covered 75,662 math declarations, including 52,932 proofs. |
 | Physical applications | Calibration, static response and the [gravitational coupling application](lean/physics/GravitationalCoupling.lean) belong in physics. | Check for further arguments shared by distinct physical questions. |
 | Mathematical applications | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize arguments from A43. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [ten proposed weight distributions](lean/math/MagicStateSpectra.lean) for U1. | Reuse general lemmas across targets. Keep the OQM repositories independent. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
-| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
+| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. Including references through definitions and proofs gives 357. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,867 build targets in this pass compiled, including the import lists and five target modules. The combined audit checked 52,131 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 3,008 foundation modules compiled, including the two import lists. The combined audit checked 54,519 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -44,6 +44,51 @@ Recovering the pair inverse uses closure of the **pair** controls, spanning
 states and separating tests. The alternative proof takes pair reversibility
 directly. A mathematical reconstruction alone makes no claim that any given
 laboratory satisfies its hypotheses.
+
+The [finite reconstruction](lean/physics/NormalizedReconstruction.lean)
+starts with normalized observations. It derives the five weighted laws.
+The [register argument](lean/physics/FiniteRecords.lean) needs A2 on
+an unbounded sequence of register sizes. With the other laws, a
+[binary detector](lean/math/MeasurementMixtures.lean) and a preceding
+unitary give every bounded effect at every positive size. In particular,
+A2 then follows for each smaller system. Its validity on large registers
+remains a physical input.
+
+## Selected proofs after the refactor
+
+The counts below include references through definitions and proofs. They
+measure the named physical inputs in the indicated statement. A chart or
+a calibrated family supplied as mathematical data can take additional
+laws to construct.
+
+| Result | Numbered inputs | What the proof starts with |
+|---|---:|---|
+| [P1 Register control](lean/physics/OperationalRegisters.lean) | 1 | A16 on a calibrated tensor system with the pair gates and zero state available. |
+| [P2 Bit ball](lean/physics/BitBall.lean) | 7 | A weighted chart, its implemented controls, transport between pure preparations and the tests on the one-level faces. |
+| [P4 Pair controls](lean/physics/PairOmissions.lean) | 6 | A joint record and compatible coordinates. The proof compares the zero sets of three outcomes. |
+| [P5 Finite quantum theory](lean/physics/NormalizedReconstruction.lean) | 21 | Normalized experiments. This also accounts for the preparation, conditioning and tomography laws. |
+| [P6 Three dimensions](lean/physics/FiniteQubit.lean) | 13 | The weighted model. Independent local changes constrain the bit without a global inverse law for all pair changes. |
+| [P11 Schrödinger evolution](lean/physics/SchrodingerEvolution.lean) | 23 | The normalized reconstruction and A22 and A25 for the chosen clock. |
+| [P12 Hilbert clock](lean/physics/HilbertClocks.lean) | 2 | A22 and A25 on a specified separable Hilbert space. [Qubit examples](lean/physics/ClockConditions.lean) separate these two clock laws. |
+
+In the [two-bit proof](lean/physics/SourceReconstruction.lean),
+`Measurements.comparePair` extends the calibration from product probes
+to every correlated input. For specified bit coordinates and implemented
+controls, `local_representation` uses just A14 and A15 to recover the
+unique reversible product action. A [connectedness argument](lean/physics/MeasuredBall.lean)
+rules out dimension one before constructing the ball.
+
+The [single chart per dimension](lean/physics/OperationalEntropy.lean)
+is fixed before choosing an input or measurement. The mathematical
+results include [optimal finite message decoding](lean/math/MessagePacking.lean),
+[its asymptotic threshold](lean/math/MemoryRate.lean),
+[the equality conditions for entropy inequalities](lean/math/EntropyTriangle.lean)
+and the [least free energy at fixed populations](lean/math/Dephasing.lean).
+The [binary CHSH optimum](lean/math/BinaryCHSH.lean) concerns one pair
+with no postselection. [Bell violations](lean/math/BellInformation.lean)
+give lower bounds on correlations, coherence and the free energy excess
+in a product energy basis. The [thermal cutoff estimates](lean/math/ModeCutoff.lean)
+also give a [finite test of horizon regularity](lean/math/HorizonCutoff.lean).
 
 The [23 unsolved questions](todo.txt) are numbered U1–U23 in order of
 estimated remaining work given the available Lean proofs. The
@@ -335,6 +380,11 @@ the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems).
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
 The 23 open questions keep their U identifiers.
+The selected proofs at this revision have 65 math-to-math links, 50
+math-to-physics links and 27 physics-to-physics links. For example, M34
+gives the exact noisy singlet threshold and M26 controls trace distance
+by relative entropy. Both enter P14, which relates an observed CHSH
+violation to lower bounds on mutual information and coherence.
 The graph traces compiled proofs through intermediate results to the
 standard logical axioms, physical laws and independent constants. It
 excludes any result with a direct or indirect experimental condition.
@@ -411,7 +461,7 @@ hypotheses in the specified models.
 | 17 | Check identifiers | Register L1–L3, the final A, E and C sets and a single U series for open targets. Match open OQM targets to existing U entries before adding any. |
 | 18 | Update navigation and documentation | Keep [the organization note](lean/ORGANIZATION.md), [Lean instructions](lean/README.md), [the registry](lean/results.tsv) and [the problem list](todo.txt) consistent with the sources. |
 | 19 | Publish the verified work | Review the scoped diff, record checks and remaining limitations, then commit and push. Keep unrelated changes separate. |
-| 20 | Review the proof map | Review new M candidates after each substantial batch. Preserve the existing P selection, exclude all experimental conditions and reserve U for open targets. Run the compiled dependency checks. Keep the overview below 1,000 selected results. |
+| 20 | Review the proof map | Review M and P together after substantial changes. Prefer shared mathematical results and applications with explicit inputs. Exclude all experimental conditions and reserve U for open targets. Run the compiled dependency checks. Keep the overview below 1,000 selected results. |
 
 ## Using the roadmap
 

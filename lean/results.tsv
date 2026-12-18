@@ -309,13 +309,13 @@ M14	Theory.Entanglement.purification	math/Entanglement.lean	Every positive matri
 M15	Theory.FiniteData.finite_channels	math/IdentifiedChannels.lean	Operational processes have matrix channel representations
 M16	Theory.StrongSubadditivity.conditional_entropy_variational	math/StrongSubadditivity.lean	An entropy difference is an integral of optimal quadratic tests
 M17	Theory.FiniteData.laboratory_lindblad	math/LaboratoryApplications.lean	Continuous quantum dynamical semigroups
-M18	Theory.HilbertClocks.stationary_iff	math/ClockInterference.lean	Distance comparisons characterize a stationary clock
+M18	Theory.HilbertClocks.generator_iff	math/ClockInterference.lean	Measurability of one clock reading is equivalent to a Hamiltonian
 M19	Theory.StrongSubadditivity.strong_subadditivity	math/StrongSubadditivity.lean	Strong subadditivity as a matrix inequality
 M20	Theory.Shannon.shannon_le_log	math/Shannon.lean	The size of a finite alphabet bounds its Shannon entropy
 M21	Theory.Thermal.free_energy_gap	math/Thermal.lean	Relative entropy measures the exact excess free energy
 M22	Theory.Apart.quaternion_excluded	math/SeparateLabs.lean	Quaternionic state counts conflict with local tomography
 M23	Theory.SphereRecovery.pair_states	math/SphereRecovery.lean	The states of two bits are the 4×4 density matrices
-M24	Theory.Measurement.Projective.luders_rule	math/Measurement.lean	The Lüders update for a projective measurement
+M24	Theory.SharpInstrument.rank_one_repeatable	math/RankOneUpdates.lean	Repeatability singles out the Lüders update for rank-one projectors
 M25	Theory.QuantumDecoding.information	math/QuantumDecoding.lean	All finite readouts obey an accessible information bound
 M26	Theory.QuantumPinsker.pinsker	math/QuantumPinsker.lean	Relative entropy controls trace distance
 M27	Theory.FiniteData.coding_threshold	math/LaboratoryApplications.lean	The entropy threshold for quantum compression
@@ -325,7 +325,7 @@ M30	Theory.Composite.no_signalling	math/Composite.lean	Entanglement carries no s
 M31	Theory.FiniteData.correct_one_site	math/LaboratoryApplications.lean	Exact correction of arbitrary noise on one of five qubits
 M32	Theory.Entanglement.pure_reduced_entropy	math/Entanglement.lean	Matching nonzero spectra give equal entropies
 M33	Theory.Bell.chsh_local_hidden_variables	math/Bell.lean	The local hidden-variable CHSH bound
-M34	Theory.Locc.singlet_chsh_sqrt_two	math/Locc.lean	The singlet attains a CHSH score of magnitude 2√2
+M34	Theory.BinaryCHSH.noisy	math/BinaryCHSH.lean	The exact CHSH threshold for a singlet mixed with white noise
 M35	Theory.Spin.little_group_massive	math/Spin.lean	A Lorentz frame fixing rest momentum acts orthogonally on space
 M36	Theory.SchrodingerMath.Potential.schrodinger	math/SchrodingerPDE.lean	Each square-integrable initial state has a unique weak Schrödinger evolution
 M37	Theory.Causality.isFrame_of_interval	math/Causality.lean	Preserving the quadratic interval preserves the Minkowski form
@@ -344,7 +344,7 @@ M49	Theory.SectorLabels.massive_spin	math/SectorLabels.lean	A spin multiplet has
 M50	Theory.Hydrogen.spectrum	math/Hydrogen.lean	The radial Coulomb problem has the hydrogen energy levels
 M51	Theory.QEDCoulomb.coulomb_from_exchange	math/QEDCoulomb.lean	Fourier transformation of static exchange gives the Coulomb potential
 M52	Theory.MaxwellReadings.free_maxwell	math/PhotonLocality.lean	An explicit free quantum field satisfies Maxwell’s equations and locality
-M53	Theory.PhotonFromStability.massless_iff	math/PhotonFromStability.lean	When does the stable two-vector model admit a massless mode?
+M53	Theory.FieldCalibration.static_iff_light_of_bound	math/FieldCalibration.lean	A static extremum detects a massless wave in a stable two-vector model
 M54	Theory.Exchange.pauli_exclusion_many	math/Exchange.lean	An antisymmetric wave function vanishes at repeated coordinates
 M55	Theory.FreeAction.mass_shell	math/FreeAction.lean	The free action gives the relativistic energy relation
 M56	Theory.MaxwellReadings.hilbert_commutation	math/PhotonEquations.lean	Free electromagnetic fields commute at spacelike separation
@@ -372,7 +372,7 @@ M77	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The optic
 M78	Theory.HiggsTerms.yukawa	math/HiggsTerms.lean	Charge neutrality selects three Yukawa couplings
 M79	Theory.Unruh.planck_at_unruh_from_modes	math/Unruh.lean	Accelerated modes give the Planck factor at the Unruh temperature
 M80	Theory.Schwarzschild.trapped	math/Schwarzschild.lean	Every future causal direction points to smaller radius inside 2M
-M81	Theory.Unruh.hawking_temperature_of_no_cone	math/Unruh.lean	Smoothness of the Euclidean tip fixes the thermal period
+M81	Theory.HorizonCutoff.schwarzschild	math/HorizonCutoff.lean	A two-level thermometer and a smooth Euclidean horizon give the same temperature
 M82	Theory.PalatiniVariation.equation	math/PalatiniVariation.lean	Stationarity is equivalent to Einstein’s equation
 M83	Theory.Curvature.einstein_tensor_conserved	math/Curvature.lean	The Einstein tensor has zero covariant divergence
 M84	Theory.Birkhoff.Patch.birkhoff	math/BirkhoffChart.lean	Spherical vacuum patches have a constant mass parameter
@@ -392,22 +392,22 @@ M97	Theory.HolographicCode.two_tests	math/HolographicThermal.lean	Two relative e
 M98	Theory.CyclicDictionary.duality_iff	math/VacuumDictionary.lean	Scalar vacuum responses decide equivalence of two given cyclic theories
 M99	Theory.WightmanDictionary.duality	math/WightmanDictionary.lean	Vacuum correlations on dense test data decide the field dictionary
 M100	Theory.QuantumIsolation.shrinking	math/InteriorCollapse.lean	An entropy-limited interior decouples from every finite reference
-P1	Theory.OperationalRegisters.states_and_gates	physics/OperationalRegisters.lean	Pair operations give complete register control
-P2	Theory.FiniteData.bit_state_ball	physics/BitBall.lean	An affine chart sends bit states onto a Euclidean ball
+P1	Theory.OperationalRegisters.gates_of_readings	physics/OperationalRegisters.lean	Pair operations give complete register control
+P2	Theory.Reconstruction.Measurements.bit_state_ball	physics/BitBall.lean	An affine chart sends bit states onto a Euclidean ball
 P3	Theory.OperationalRegisters.registers	physics/OperationalRegisters.lean	Local coordinates identify an entire register
-P4	Theory.Reconstruction.Apparatus.extend	physics/SourceReconstruction.lean	Pair controls extend through the selected faces
-P5	Theory.FiniteData.finite_quantum_reconstruction	physics/FiniteSources.lean	Quantum theory for every positive finite number of levels
+P4	Theory.PairOmissions.extension	physics/PairOmissions.lean	Pair controls extend through the selected faces
+P5	Theory.FiniteData.Normalized.finite_quantum_reconstruction	physics/NormalizedReconstruction.lean	Quantum theory for every positive finite number of levels
 P6	Theory.FiniteData.three_dimensional_bit_ball	physics/FiniteQubit.lean	Pair and control constraints force a three-dimensional ball
-P7	Theory.OperationalEntropy.capacity	physics/OperationalEntropy.lean	Exactly N messages can be read perfectly from N levels
+P7	Theory.OperationalEntropy.capacity	physics/OperationalEntropy.lean	An N-level system decodes at most N messages perfectly
 P8	Theory.FiniteData.bloch_ball_qubit	physics/FiniteQubit.lean	The three-dimensional ball is a qubit
 P9	Theory.FiniteData.pair_trace_rule	physics/FiniteQubit.lean	The Born rule for affine tests on two qubits
-P10	Theory.OperationalEntropy.strong	physics/OperationalEntropy.lean	Strong subadditivity of entropy for three quantum systems
+P10	Theory.OperationalEntropy.strong	physics/OperationalEntropy.lean	Equality in strong subadditivity is equivalent to recovery from B
 P11	Theory.FiniteData.Normalized.schrodinger_equation	physics/SchrodingerEvolution.lean	Finite reconstruction and clock readings give Schrödinger evolution
 P12	Theory.HilbertClocks.generator_of_readings	physics/HilbertClocks.lean	Interference and measurable clocks give a self-adjoint Hamiltonian
-P13	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	Gibbs probabilities maximize readout entropy at fixed mean energy
-P14	Theory.OperationalEntropy.chsh	physics/OperationalEntropy.lean	The quantum CHSH score is at most 2√2 in magnitude
+P13	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	The Gibbs distribution uniquely maximizes entropy at fixed mean energy
+P14	Theory.LaboratoryDevices.chsh_optimum	physics/LaboratoryDevices.lean	A reconstructed singlet attains the quantum CHSH bound
 P15	Theory.Axioms.A27.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
-P16	Theory.OperationalEntropy.count	physics/OperationalEntropy.lean	A readout entropy budget bounds the number of error-free messages
+P16	Theory.OperationalEntropy.decoding	physics/OperationalEntropy.lean	Dimension and output entropy bound noisy message decoding
 P17	Theory.PhysicalConsequences.forward_cone	physics/PhysicalConsequences.lean	Forward cone of controlled influences
 P18	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
 P19	Theory.ObserverReadings.spectrum	physics/ObserverReadings.lean	The joint spectrum lies in the forward cone
