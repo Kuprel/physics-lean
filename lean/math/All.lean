@@ -2704,6 +2704,7 @@ import math.WilsonInfluence
 import math.WilsonInvariant
 import math.WilsonJet
 import math.WilsonLaplace
+import math.WilsonLayerLoss
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMass
