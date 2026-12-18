@@ -7,7 +7,7 @@ The excitation budget falls as 1/m when a total weight of two is
 spread equally among m nested regions. Choose m once using the
 interaction cost V per shell, the gap Δ and the allowed radius r.
 -/
-namespace FromAxioms.SpinInterval
+namespace Theory.SpinInterval
 noncomputable section
 
 theorem weights {V Δ r : ℝ} (hΔ : 0 < Δ) (hr : 0 < r) :
@@ -28,4 +28,4 @@ theorem weights {V Δ r : ℝ} (hΔ : 0 < Δ) (hr : 0 < r) :
   exact ((div_le_iff₀ h).mpr (show 2 ≤ r/2*m by linarith)).trans
     (by nlinarith only [mul_le_mul_of_nonneg_left he hr.le])
 end
-end FromAxioms.SpinInterval
+end Theory.SpinInterval

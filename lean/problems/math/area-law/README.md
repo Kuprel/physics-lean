@@ -37,7 +37,7 @@ own toolchain and manifest because the pinned QICLean revision uses
 Lean 4.37.0-rc2. The parent Lean project keeps its existing toolchain.
 
 ```sh
-cd lean/area-law
+cd lean/problems/math/area-law
 lake exe cache get
 lake build IntervalArea
 ```

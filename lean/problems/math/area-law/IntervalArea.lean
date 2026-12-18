@@ -14,7 +14,7 @@ constant-width shells for chains follows the strategy of
 TNLean.MPS.AreaLaw.Entropy.BufferDiscount. Here we bound all terms
 and all buffer Hilbert spaces using a common cap on the site dimensions.
 -/
-namespace FromAxioms.SpinInterval
+namespace Theory.SpinInterval
 open ManyBody Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
@@ -119,6 +119,6 @@ theorem area_law (R : ℕ) (hq : 1 ≤ q) (hJ : 0 ≤ J) (hΔ : 0 < Δ) :
   exact (interval_bound hq hJ hΔ hw half mass energy radius hp hd h loc herm norm unit
     gap unique a b).trans (le_max_right _ _)
 end
-end FromAxioms.SpinInterval
+end Theory.SpinInterval
 
-#print axioms FromAxioms.SpinInterval.area_law
+#print axioms Theory.SpinInterval.area_law

@@ -12,7 +12,7 @@ supports crossing one of the interval ends contribute to its budget.
 We use QICLean's counting lemmas for subsets of a chain and its
 conditional entropy estimate for nested regions.
 -/
-namespace FromAxioms.SpinInterval
+namespace Theory.SpinInterval
 open ManyBody Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
@@ -89,4 +89,4 @@ theorem unique_shell (a b : ℕ) (X : ChainSupport L R) {j k : ℕ}
   exact le_antisymm (le_of_not_gt fun h => not_splits_two_shells X.property h hk hj)
     (le_of_not_gt fun h => not_splits_two_shells X.property h hj hk)
 end
-end FromAxioms.SpinInterval
+end Theory.SpinInterval
