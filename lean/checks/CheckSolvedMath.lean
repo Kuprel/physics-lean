@@ -38,6 +38,7 @@ import math.CauchyAtlas
 import math.CurvedGauss
 import math.MaxwellCovariant
 import math.MaxwellNaturality
+import math.CurvedSpacetimeMaxwell
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -579,3 +580,16 @@ open Theory
 #print axioms CurvedMaxwell.field_change
 #print axioms CurvedMaxwell.orientation_local
 #print axioms CurvedMaxwell.naturality
+
+-- 26g. curved-spacetime-maxwell, global well-posedness, constraints, gauge and finite speed
+#print axioms CurvedMaxwell.Geometry.tensor_change
+#print axioms CurvedMaxwell.Geometry.represents
+#print axioms CurvedMaxwell.Geometry.solves
+#print axioms CurvedMaxwell.Geometry.propagate
+#print axioms CurvedMaxwell.Geometry.unique_solution
+#print axioms CurvedMaxwell.Geometry.field_iff
+#print axioms CurvedMaxwell.Geometry.unique_tensor
+#print axioms CurvedMaxwell.Geometry.tensor_speed
+#print axioms CurvedMaxwell.Geometry.constraints
+#print axioms CurvedMaxwell.gauge_at
+#print axioms CurvedMaxwell.Geometry.curved_spacetime_maxwell

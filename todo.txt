@@ -1,11 +1,6 @@
 MATH SOLVED
 ===========
 
-curved-spacetime-maxwell
-  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
-  constraints and determine a unique gauge-invariant field strength with finite
-  propagation speed.
-
 strong-cp
   There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
   nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare

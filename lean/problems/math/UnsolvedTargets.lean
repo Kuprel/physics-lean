@@ -111,6 +111,13 @@ def areaInequalities {n : ℕ} (rt hrt : Set (Fin (2^n - 1) → ℝ)) : Prop :=
 def cpQuartet {n : ℕ} (V : Mat (Fin n)) : Prop :=
   ∃ i k j l, (V i j * V k l * star (V i l * V k j)).im ≠ 0
 
+-- Solved. See checks/CheckStrongCP.lean for nonsingular three-family matrices,
+-- their mixing matrix V, φ = arg det(Mu Md) and a periodic potential.
+def strongCP (V : Mat (Fin 3)) (φ : ℝ) (potential : ℝ → ℝ → ℝ) : Prop :=
+  cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
+    ∀ a, IsMinOn (potential θ) univ a →
+      ∃ k : ℤ, θ + φ + a = 2 * Real.pi * k
+
 -- Solved. A nonzero Majorana term acquires twice the field's phase.
 def neutrinoCharges : Prop :=
   (∀ u e, Charges.Consistent (Charges.familyWithNeutrino u e) →

@@ -4,7 +4,7 @@ import math.AreaCapacity
 /-!
 # Physical problem statements
 
-U23–U28 require observations, calibrated instruments or rules for
+U23–U27 require observations, calibrated instruments or rules for
 which preparations and measurements an observer can physically realize.
 The registry links the open problems in `todo.txt` to their predicates.
 A solution must derive the predictions from the model and justify the
@@ -42,8 +42,8 @@ def saturation (s : ℕ → ℝ) (W : ℕ → ℕ) : Prop :=
   Tendsto s atTop atTop ∧ (∀ n, 0 < W n ∧ Real.log (W n) ≤ s n) ∧
   Tendsto (fun n => Real.log (W n) / s n) atTop (𝓝 1)
 
--- U26. The readable code sizes are computed in the same expanding geometry.
--- U26 cosmological-horizon
+-- U25. The readable code sizes are computed in the same expanding geometry.
+-- U25 cosmological-horizon
 def cosmologicalHorizon (reads : ℕ → Prop) (G h H : ℝ) : Prop :=
   0 < G → 0 < h → 0 < H → ∀ n, 0 < n → reads n → Real.log n ≤ Real.pi / (G * h * H^2)
 
@@ -58,13 +58,6 @@ def distinctModels {M : Type} (E : M → Fin 3 → ℝ) (prob : M → ℝ → �
   let ratio := fun m => (E m 2 - E m 0) / (E m 1 - E m 0)
   ∃ a b, StrictMono (E a) ∧ StrictMono (E b) ∧ ratio a ≠ ratio b ∧
     ∃ t : ℝ, 0 < t ∧ prob a t ≠ prob b t
-
--- U25. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
--- U25 strong-cp
-def strongCP (V : Mat (Fin 3)) (φ limit : ℝ) (potential dipole : ℝ → ℝ → ℝ) : Prop :=
-  cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
-    ∀ a, IsMinOn (potential θ) univ a →
-      (∃ k : ℤ, θ + φ + a = 2 * Real.pi * k) ∧ |dipole θ a| ≤ limit
 
 -- U23. One pair (scalar mass, portal coupling) must fit all independently fixed data.
 -- U23 scalar-dark-matter
@@ -83,22 +76,22 @@ def vacuumEnergy (H : ℝ → ℝ → ℝ) (response : ℝ → ℝ) (lo hi : ℝ
   ∃ h : ℝ, 0 < h ∧ 3 * h^2 ∈ Icc lo hi ∧
     ∀ shift, Tendsto (H shift) atTop (𝓝 h) ∧ response shift ≠ 0
 
--- U27. Derive the signed value Λeff, its estimate and the error bound at the
+-- U26. Derive the signed value Λeff, its estimate and the error bound at the
 -- stated order independently of late-time acceleration data. The interval
 -- [lo, hi] enters only in the comparison. See todo.txt for the physical inputs.
--- U27 cosmological-constant-prediction
+-- U26 cosmological-constant-prediction
 def cosmologicalConstantPrediction (Λeff estimate error lo hi : ℝ) : Prop :=
   0 < lo ∧ 0 ≤ error ∧ |Λeff - estimate| ≤ error ∧
     Icc (estimate - error) (estimate + error) ⊆ Icc lo hi
 
--- U28. Observable tests for the cosmological constant problem in todo.txt.
+-- U27. Observable tests for the cosmological constant problem in todo.txt.
 -- Scheme ranges over equivalent regulator and threshold matching prescriptions.
 -- After a constant shift, H gives the late-time rate and newton the weak-field
 -- coupling of each ordinary massive body, both as functions of the cutoff.
 -- Derive the estimate of Λ_eff and its error independently of the interval.
 -- The quantum bounds, absence of retuning, conservation and cosmic history
 -- must be established from the same theory as required in todo.txt.
--- U28 vacuum-energy-gravity
+-- U27 vacuum-energy-gravity
 def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
     (H : Scheme → ℝ → ℝ → ℝ) (newton : Scheme → ℝ → Body → ℝ → ℝ)
     (estimate error G lo hi : ℝ) : Prop :=

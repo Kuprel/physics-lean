@@ -36,8 +36,7 @@ window.MAP_REGISTRY = {
   "exact-ads-cft": "U22",
   "scalar-dark-matter": "U23",
   "heavy-neutrino-baryogenesis": "U24",
-  "strong-cp": "U25",
-  "cosmological-horizon": "U26",
-  "cosmological-constant-prediction": "U27",
-  "vacuum-energy-gravity": "U28"
+  "cosmological-horizon": "U25",
+  "cosmological-constant-prediction": "U26",
+  "vacuum-energy-gravity": "U27"
 };

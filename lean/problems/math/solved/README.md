@@ -41,6 +41,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 26d | [Maxwell fluxes and Gauss laws](26d-maxwell-flux.md) | [Metric](../../../math/MaxwellOpticalMetric.lean), [symmetric reduction](../../../math/MaxwellSymmetricSystem.lean), [constraints](../../../math/CurvedGauss.lean) |
 | 26e | [Maxwell tensors and gauge freedom](26e-tensor-fields.md) | [Proof](../../../math/MaxwellTensorLaws.lean) |
 | 26f | [Coordinate changes for Maxwell fields](26f-coordinate-changes.md) | [Proof](../../../math/MaxwellNaturality.lean) |
+| 26g | [Curved-spacetime Maxwell theorem](26g-curved-maxwell.md) | [Field strength](../../../math/MaxwellFieldStrength.lean), [global theorem](../../../math/CurvedSpacetimeMaxwell.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
