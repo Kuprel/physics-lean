@@ -2693,6 +2693,7 @@ import math.WilsonDoubling
 import math.WilsonDyadic
 import math.WilsonEnvelope
 import math.WilsonExchange
+import math.WilsonExchangeSum
 import math.WilsonExpansion
 import math.WilsonExtrapolation
 import math.WilsonFiniteGap
