@@ -262,6 +262,7 @@ import math.ClosedChanges
 import math.CocycleEnergy
 import math.CocycleLocality
 import math.CocycleStrip
+import math.CodeContraction
 import math.CodeRecovery
 import math.CollapseQuanta
 import math.CollapseRays
@@ -468,6 +469,7 @@ import math.EinsteinWaveFrame
 import math.EinsteinWaveProfile
 import math.EinsteinWaveVacuum
 import math.EinsteinWeyl
+import math.EisensteinArithmetic
 import math.ElectricStrings
 import math.ElectromagneticVariation
 import math.ElectronCM
@@ -639,6 +641,7 @@ import math.FockSteps
 import math.ForceVariance
 import math.Forces
 import math.ForestSubtraction
+import math.FourLetters
 import math.FourMomentum
 import math.FourierDirac
 import math.FourierMoment
@@ -810,6 +813,7 @@ import math.HermiteMoments
 import math.HermiteResponse
 import math.HermiteRodrigues
 import math.HermiteShift
+import math.HermitianDimension
 import math.HiggsTerms
 import math.HigherSpin
 import math.HilbertClocks
@@ -1303,6 +1307,7 @@ import math.PairFreezeOut
 import math.PairFromModel
 import math.PairGates
 import math.PairGroup
+import math.PairKernel
 import math.PairLength
 import math.PairLocal
 import math.PairObservations
@@ -1317,8 +1322,10 @@ import math.PairStates
 import math.PairTables
 import math.PairThreshold
 import math.PairWigner
+import math.PairedCoordinates
 import math.PairedTranslation
 import math.PairingGap
+import math.PairingNorm
 import math.PairingThermal
 import math.PairingWallis
 import math.PalatiniDensity
@@ -1827,6 +1834,7 @@ import math.SignalTube
 import math.SignalWindow
 import math.SignalWitness
 import math.SignedCone
+import math.SignedSpectrum
 import math.SingletBlocks
 import math.SingletRates
 import math.SiteAxes
@@ -1909,6 +1917,8 @@ import math.SpectralMixing
 import math.SpectralPhases
 import math.SpectralPrimitive
 import math.SpectralUniqueness
+import math.SpectrumNorm
+import math.SpectrumObstruction
 import math.SpeedBounds
 import math.SphereCartan
 import math.SphereCases

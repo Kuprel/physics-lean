@@ -17,4 +17,4 @@ globs = ["physics.+"]
 
 [[lean_lib]]
 name = "problems"
-roots = ["problems.math.UnsolvedTargets", "problems.math.EvaporationCountermodel", "problems.physics.UnsolvedTargets", "problems.physics.GravitationalCoupling"]
+roots = ["problems.math.UnsolvedTargets", "problems.math.EvaporationCountermodel", "problems.math.MagicStateSpectra", "problems.physics.UnsolvedTargets", "problems.physics.GravitationalCoupling"]
