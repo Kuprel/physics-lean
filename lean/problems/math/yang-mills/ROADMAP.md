@@ -5,10 +5,17 @@ The strongest checked result is a sufficient condition on two ordinary
 Wilson partition integrals. No proof that the required integrals satisfy
 that condition along a continuum trajectory has been obtained.
 
-## Main proof obligation
+The [registered statement](UnsolvedTargets.lean) uses the matching interface.
+OpenAI's [matching theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Matching/Solution.lean)
+supplies a matched construction for each group. Our local checks express
+this external result as `MatchingExistence`. The open issue is a gap for
+a matching construction. Neither the existence theorem nor matching
+by itself gives a long-distance bound.
+
+## A sufficient estimate
 
 For each compact matrix group with simple nonabelian Lie algebra, find
-one realizing Wilson construction with the following property. Write
+one perturbatively matched Wilson construction with the following property. Write
 $d_N$ for the inverse lattice spacing and $P(q)$ for the Haar probability
 integral of the Wilson Boltzmann weight on a periodic four-dimensional
 cube of side $q$ lattice units. Use the **same** bare coupling
@@ -27,10 +34,10 @@ independent of both. A fixed-cutoff computation or a bound limited to
 strong coupling leaves this obligation open.
 
 In [CheckScale](CheckScale.lean), `Reflected.BoundedCubeTest` states
-these quantifiers and `Reflected.november_of_one_test` gives the desired
-implication. Proving the test for every realizing construction would
-also work via `Reflected.november_of_test` and the public existence input.
-The one-construction formulation is sufficient.
+these quantifiers. In [CheckMatched](CheckMatched.lean),
+`Reflected.matched_of_one_test` proves the implication for one matched
+construction per group. A proof for all matched runs would also suffice
+by `Reflected.matched_of_test` and the public matching theorem.
 
 ## Checked proof path
 
@@ -84,11 +91,9 @@ and [November release](https://github.com/yang-mills-group/OpenAI-YM-20261104/tr
 The upstream comparator proof has not been replayed locally. Keep the
 challenge placeholder out of the imports.
 
-The December 18 verification compiled all ten October modules and all
-25 November modules against the corresponding public interfaces. An axiom
-check across the two runs covered 246 and 1,150 proof declarations,
-respectively, including generated proofs. Only the three standard Lean
-axioms occurred. The nine shared modules are counted in both runs.
-See [the instructions](README.md#verification) for the build commands.
-The [open target](../UnsolvedTargets.lean) still requires the outstanding
-estimate and the stated construction.
+The matching verification imports 330 pinned modules from the release.
+The local audit checks the Wilson modules, the closed problem statement
+and the public matching module, including private and generated proofs.
+It allows only `propext`, `Classical.choice` and `Quot.sound`.
+See the [verification instructions](README.md#verification) for the build
+commands and the compatibility changes for Lean 4.33.

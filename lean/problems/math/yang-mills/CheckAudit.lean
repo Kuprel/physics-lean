@@ -1,0 +1,30 @@
+import CheckMatched
+import CheckCuts
+import CheckPanels
+
+/-! Audit every declaration in the local Wilson checks, including private
+proofs. The public interface must contain no proof of the desired gap. -/
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let mut modules : Nat := 0
+  let mut decls : Nat := 0
+  let mut proofs : Nat := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    let m := mod.module
+    if (`physics).isPrefixOf m || (`problems.physics).isPrefixOf m ||
+        (`Comparators).isPrefixOf m then
+      throwError "Unexpected import {m}"
+    unless m.toString.startsWith "Check" || m == `UnsolvedTargets ||
+        m == `YangMills.PerturbativeMatching do continue
+    modules := modules + 1
+    for n in data.constNames, ci in data.constants do
+      if ci.isAxiom then throwError "New axiom {n} in {m}"
+      for a in ← collectAxioms n do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
+          throwError "Unexpected axiom {a} in {n} from {m}"
+      decls := decls + 1
+      if ci.isTheorem then proofs := proofs + 1
+  if proofs == 0 then throwError "Missing Wilson proofs"
+  logInfo m!"Audited {modules} modules, {decls} declarations, {proofs} proofs."

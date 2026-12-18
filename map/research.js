@@ -26,7 +26,7 @@ window.MAP_RESEARCH = [
       t: "Can continuous-spin particles scatter from ordinary matter?", target: "continuousSpinScattering",
       related: ["continuous-spin","soft-emission-factor"] },
     { id: "yang-mills-gap", n: "Mass gap", l: "Yang-Mills mass gap",
-      t: "The Yang-Mills mass gap", target: "massGap",
+      t: "The Yang-Mills mass gap", target: "yangMillsGap",
       related: ["wilson-lattice","yang-mills-equations","charge-lie-algebra","yukawa-range",
         "wightman-reconstruction","charged-scalar-field","fine-structure-constant"], src: ["jaffe2006","glimm1987"] },
     { id: "qcd-confinement", n: "Quark binding", l: "Colour confinement|and the mass ratio",

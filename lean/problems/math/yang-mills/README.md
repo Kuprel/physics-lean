@@ -2,6 +2,41 @@
 
 The continuum gap remains open. These results use the public definitions of the [Wilson construction](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464).
 
+## The matched theory used by U18
+
+[The registered target](UnsolvedTargets.lean) is
+`UnsolvedTargets.yangMillsGap`. It has no parameters. It asks for one
+matched Wilson construction and one refinement per compact matrix group
+with simple nonabelian Lie algebra. The open interval must be empty in
+the spectrum of the Hamiltonian of that refinement's selected phase.
+
+This gives a sufficient construction for the
+[Jaffe–Witten problem, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6).
+The prize problem allows other rigorous constructions. It requires no
+uniqueness of the infinite-volume limit or isolated one-particle pole.
+The October and November existence checks below still use the general
+[spectral predicate](../UnsolvedTargets.lean) on their respective models.
+
+The November release supplies two separate theorems. The
+[existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean)
+constructs a continuum theory satisfying the Wightman axioms from the
+Wilson lattice. The
+[matching theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Matching/Solution.lean)
+supplies a [MatchedRun](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/PerturbativeMatching.lean).
+For every requested volume sequence its chosen refinement carries the
+continuum limit, the stress tensor and the perturbative expansions of
+correlations and operator products. Its field labels use gauge-invariant
+curvature polynomials and derivatives in ultraviolet coordinates.
+
+[CheckMatched](CheckMatched.lean) retains the whole matching witness.
+`MatchedModel.properties` recovers those two expansions and the three
+established spectral clauses on a single hierarchy. `matched_gap_iff`
+leaves precisely the isolation of zero on some such refinement for each
+group. `matched_partition_select` shows that choosing periods from
+finite partition bounds preserves the given run. This is needed because
+an existence proof for one theory and a gap for a different theory would
+leave the problem open.
+
 ## Finite spatial slice
 
 [WilsonReflection](../../../math/WilsonReflection.lean) proves positivity of the reflection form from real and imaginary matrix entries. [WilsonFiniteGap](../../../math/WilsonFiniteGap.lean) integrates the temporal Haar links. No nontrivial central phase is required.
@@ -145,7 +180,16 @@ bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
 bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
 ```
 
-The October run checks eleven local modules. The November run checks 26,
-including the ten common modules. Only the interface from
-`YangMills/Existence.lean` is used for the November construction. The
-comparator challenge and the upstream existence proof are outside these checks.
+The October run checks eleven local modules. The November run checks 29,
+including ten common modules, the new U18 statement and an axiom audit.
+Use the [pinned November release](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317).
+[matching.py](matching.py) verifies a digest of the 330 original interface
+modules and their dependencies outside Mathlib and prepares temporary
+copies. Lean 4.33 needs five small proof-script changes to the Lean 4.32
+release. Four remove redundant tactics and one identifies the nonzero
+summand explicitly. They leave definitions and theorem statements intact.
+
+The checks import the public definitions. They do not import the challenge
+placeholders or replay the full upstream proofs. Theorems using
+`MatchingExistence` take the exact type of the released matching theorem
+as a hypothesis. The target itself contains no such hypothesis.

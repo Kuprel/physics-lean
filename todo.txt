@@ -171,14 +171,14 @@ qed-uv-completion
   theory and 4πr²|F(r)| tends to a finite positive limit.
 
 yang-mills-gap
-  For every compact simple gauge group, construct a nontrivial pure quantum
-  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms. Its local fields
-  correspond to gauge-invariant polynomials in the curvature and its covariant
-  derivatives. Their short-distance correlations agree with the predictions of
-  asymptotic freedom and perturbative renormalization. The theory has a stress
-  tensor and an operator product expansion with the predicted short-distance
-  singularities. With vacuum energy zero, the Hamiltonian has nonnegative
-  spectrum, some positive spectral value and no spectrum in (0,Δ) for some Δ > 0.
+  For every compact simple gauge group, prove a mass gap in a nontrivial pure
+  Yang–Mills theory on ℝ⁴. Use one matched Wilson limit for the Wightman
+  theory, the stress tensor and the gap. Local fields correspond to gauge-invariant
+  polynomials in the curvature and its covariant derivatives. Their correlations
+  and operator product coefficients must have the short-distance singularities
+  predicted by asymptotic freedom and perturbative renormalization. With vacuum
+  energy zero, the Hamiltonian spectrum must be nonnegative, contain a positive
+  value and be disjoint from (0,Δ) for some Δ > 0.
 
 proton-decay-form-factor
   If a new interaction can turn a proton into a positron and a neutral pion,

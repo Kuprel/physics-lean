@@ -142,14 +142,14 @@ def orderTest {X Y A B : Type} (plusCoherent plusMixed : ℝ)
 
 /-! ## Fields and statistical mechanics -/
 
--- U18. G indexes all compact simple gauge groups. Construct YM g as the nontrivial
--- pure Yang–Mills theories on ℝ⁴ satisfying the Wightman axioms. Local fields
--- correspond to gauge-invariant polynomials in the curvature and its covariant
--- derivatives. Require the short-distance predictions of asymptotic freedom and
--- perturbative renormalization, including a stress tensor and an operator product
--- expansion with the predicted singularities. Use the Hamiltonian spectrum of
--- that same theory, with vacuum energy zero (Jaffe–Witten, §4).
--- U18 yang-mills-gap
+-- Spectral test used by the October and November Wilson constructions.
+-- The closed proposition for U18 is UnsolvedTargets.yangMillsGap in
+-- yang-mills/UnsolvedTargets.lean. It fixes the group family, the
+-- perturbatively matched run, the volume refinement and its Hamiltonian.
+-- A positive spectral value bounds the supremum of the possible widths.
+-- See yang-mills/CheckMass.lean for the finite-mass equivalence in §4
+-- of Jaffe and Witten. This parameterized test alone leaves YM and spec
+-- open so that earlier constructions can still use the same criterion.
 def massGap {G : Type} (YM : G → Type*) (spec : (g : G) → YM g → Set ℝ) : Prop :=
   ∀ g, ∃ T : YM g, 0 ∈ spec g T ∧ spec g T ⊆ Ici 0 ∧ (∃ e ∈ spec g T, 0 < e) ∧
     ∃ Δ : ℝ, 0 < Δ ∧ Disjoint (spec g T) (Ioo 0 Δ)

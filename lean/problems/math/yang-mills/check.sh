@@ -12,18 +12,11 @@ common=(CheckWilson CheckTime CheckCompact CheckEnergy CheckHamiltonian CheckMas
         CheckMoments CheckPhases CheckSites CheckEuclidean)
 if [[ -f "$source_dir/YangMills/Existence.lean" ]]; then
     version=november
-    interfaces=(
-        YangMills/Geometry YangMills/FreeFields YangMills/Wightman YangMills/WilsonLattice
-        YangMills/CorrelationHierarchy YangMills/OPECoefficientLaws
-        YangMills/PhysicalOPE/Tree YangMills/PhysicalOPE/PowerTrees
-        YangMills/LatticeFields YangMills/CutoffTrajectory YangMills/StressTensor
-        YangMills/VolumeLimit YangMills/FiniteVolume YangMills/Phases
-        YangMills/FieldMeasurements YangMills/ShortDistance YangMills/VacuumReconstruction
-        YangMills/Existence
-    )
+    interfaces=(YangMills/PerturbativeMatching)
     specific=(CheckCopies CheckReplicas CheckNovember CheckMirror CheckSlabs
               CheckQuarter CheckRectangle CheckTorus CheckPositive CheckDrops
-              CheckSweeps CheckDecay CheckCuts CheckPanels CheckPartition CheckScale)
+              CheckSweeps CheckDecay CheckCuts CheckPanels CheckPartition CheckScale
+              UnsolvedTargets CheckMatched CheckAudit)
 else
     version=october
     interfaces=(PublicTheory PublicWilson ChallengeSpec)
@@ -53,15 +46,24 @@ mkdir -p "$build_dir/YangMills/PhysicalOPE"
 compile() {
     local root=$1 module=$2
     echo "Checking $module"
-    lean -j1 -R "$root" -o "$build_dir/$module.olean" "$root/$module.lean"
+    shift 2
+    lean -j1 "$@" -R "$root" -o "$build_dir/$module.olean" "$root/$module.lean"
 }
-for name in "${interfaces[@]}"; do
-    compile "$source_dir" "$name"
-done
 if [[ "$version" == november ]]; then
-    # Use only the public interface. The comparator challenge has a placeholder.
+    public="$build_dir/public"
+    python3 "$project/matching.py" "$source_dir" "$public" > "$build_dir/modules"
+    while read -r name; do
+        mkdir -p "$build_dir/$(dirname "$name")"
+        compile "$public" "$name" -Dbackward.isDefEq.respectTransparency=false \
+            -DmaxHeartbeats=0 -DmaxRecDepth=4096
+    done < "$build_dir/modules"
+    # Import the public definitions only. The comparator challenge has a placeholder.
     echo 'import YangMills.Existence' > "$build_dir/ChallengeSpec.lean"
     compile "$build_dir" ChallengeSpec
+else
+    for name in "${interfaces[@]}"; do
+        compile "$source_dir" "$name"
+    done
 fi
 for name in "${common[@]}" "${specific[@]}"; do
     compile "$project" "$name"
