@@ -40,6 +40,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 26c | [Global Cauchy theorem](26c-cauchy-atlas.md) | [Shadows](../../../math/CauchySlab.lean), [comparison](../../../math/CauchyComparison.lean), [continuation](../../../math/CauchyGlobal.lean), [atlas](../../../math/CauchyAtlas.lean) |
 | 26d | [Maxwell fluxes and Gauss laws](26d-maxwell-flux.md) | [Metric](../../../math/MaxwellOpticalMetric.lean), [symmetric reduction](../../../math/MaxwellSymmetricSystem.lean), [constraints](../../../math/CurvedGauss.lean) |
 | 26e | [Maxwell tensors and gauge freedom](26e-tensor-fields.md) | [Proof](../../../math/MaxwellTensorLaws.lean) |
+| 26f | [Coordinate changes for Maxwell fields](26f-coordinate-changes.md) | [Proof](../../../math/MaxwellNaturality.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

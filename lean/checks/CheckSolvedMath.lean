@@ -37,6 +37,7 @@ import math.HyperbolicChart
 import math.CauchyAtlas
 import math.CurvedGauss
 import math.MaxwellCovariant
+import math.MaxwellNaturality
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -567,3 +568,14 @@ open Theory
 #print axioms CurvedMaxwell.covariant_exterior
 #print axioms CurvedMaxwell.covariant_divergence
 #print axioms CurvedMaxwell.covariant_laws
+
+-- 26f. curved-spacetime-maxwell, covariance on spatial coordinate overlaps
+#print axioms CurvedMaxwell.Frame.evolution_at
+#print axioms CurvedMaxwell.curl_jac
+#print axioms CurvedMaxwell.curl_pull
+#print axioms CurvedMaxwell.time_pull
+#print axioms CurvedMaxwell.metric_nonsingular
+#print axioms CurvedMaxwell.gram_change
+#print axioms CurvedMaxwell.field_change
+#print axioms CurvedMaxwell.orientation_local
+#print axioms CurvedMaxwell.naturality
