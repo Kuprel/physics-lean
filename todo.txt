@@ -21,49 +21,10 @@ maxwell-geometric-optics
 PHYSICS SOLVED
 ==============
 
-free-spin-statistics
-  Finite-component Wightman fields satisfying locality and analytic continuation
-  obey CPT. Particle and antiparticle masses agree and their additive internal
-  charges are opposite.
-
-electron-g-factor
-  The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).
-
-brown-henneaux-central-charge
-  The integrable classical charges on the asymptotic AdS₃ boundary circle have two
-  commuting Virasoro Poisson algebras with central charge 3L/(2G) and cylinder
-  vacuum shift −c/24 per sector.
-
-colour-singlet-charges
-  For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
-  minus the per-flavour quark condensate in the chiral limit.
-
-leading-gravity-matter-action
-  - With the minimal Standard Model fields, the lowest lepton-number-violating
-    operator has dimension five. For a heavy Majorana singlet of mass M with Dirac
-    mass column m_D = vY/√2, its tree-level coefficient is YYᵀ/M in the convention
-    m_ν = −v²YYᵀ/(2M).
-  - Degenerate fermion masses reduce the number of observable mixing parameters.
-  - At energies well below m_W, tree-level charged-current exchange gives G_F/√2 =
-    g²/(8m_W²). With massless final leptons and ℏ = c = 1 the muon decay rate is
-    G_F²m_μ⁵/(192π³).
-  - For V = λ(H†H−v²/2)² with λ,v > 0, one physical scalar h remains. In unitary
-    gauge H = (0,(v+h)/√2), its mass squared is 2λv² and its self-interaction
-    potential is λvh³ + λh⁴/4.
-  - In vacuum with ℏ = c = 1, P(α→β) = |∑ᵢ U_{βi} conj(U_{αi}) exp(−imᵢ²L/(2E))|²
-    and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
-    is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
-    occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
-
-ads-scalar-modes
-  - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
-    standard quantization the coefficient of the z^(d−Δ) falloff sources the
-    boundary operator of dimension Δ in the generating functional.
-  - A free bulk scalar is reconstructible from its boundary modes by a smearing
-    kernel on the kernel’s domain of convergence.
-  - For a scalar in global AdS with reflecting boundary conditions, the energy is
-    stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
-    falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
+collider-gravity-bound
+  In the low-energy scattering convention, the leading relative quantum correction
+  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
+  counterterm cubic in the Riemann tensor.
 
 particle-hilbert-spaces
   - For a local positive-energy theory with unique vacuum and local operators
@@ -81,10 +42,32 @@ gauge-anomaly-cancellation
   - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
     and lepton family with all colours cancels it.
 
-collider-gravity-bound
-  In the low-energy scattering convention, the leading relative quantum correction
-  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
-  counterterm cubic in the Riemann tensor.
+ads-scalar-modes
+  - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
+    standard quantization the coefficient of the z^(d−Δ) falloff sources the
+    boundary operator of dimension Δ in the generating functional.
+  - A free bulk scalar is reconstructible from its boundary modes by a smearing
+    kernel on the kernel’s domain of convergence.
+  - For a scalar in global AdS with reflecting boundary conditions, the energy is
+    stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
+    falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
+
+leading-gravity-matter-action
+  - With the minimal Standard Model fields, the lowest lepton-number-violating
+    operator has dimension five. For a heavy Majorana singlet of mass M with Dirac
+    mass column m_D = vY/√2, its tree-level coefficient is YYᵀ/M in the convention
+    m_ν = −v²YYᵀ/(2M).
+  - Degenerate fermion masses reduce the number of observable mixing parameters.
+  - At energies well below m_W, tree-level charged-current exchange gives G_F/√2 =
+    g²/(8m_W²). With massless final leptons and ℏ = c = 1 the muon decay rate is
+    G_F²m_μ⁵/(192π³).
+  - For V = λ(H†H−v²/2)² with λ,v > 0, one physical scalar h remains. In unitary
+    gauge H = (0,(v+h)/√2), its mass squared is 2λv² and its self-interaction
+    potential is λvh³ + λh⁴/4.
+  - In vacuum with ℏ = c = 1, P(α→β) = |∑ᵢ U_{βi} conj(U_{αi}) exp(−imᵢ²L/(2E))|²
+    and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
+    is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
+    occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
 
 hydrogen-spectrum
   - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a

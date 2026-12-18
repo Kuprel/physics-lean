@@ -1,6 +1,13 @@
+import math.AdSCharges
 import math.BTZAction
+import math.CPTAction
+import math.CPTBoundary
+import math.CPTCharge
+import math.CPTJost
+import math.CPTMass
 import math.CoulombCancellation
 import math.CoulombWork
+import math.CylinderModes
 import math.DetectorModes
 import math.DistanceDuality
 import math.GaussianCollapse
@@ -9,12 +16,19 @@ import math.GoldstoneCurrent
 import math.KMSFinite
 import math.KMSPersistence
 import math.MixedSpectrum
+import math.PionMass
+import math.PionWard
 import math.PointStress
 import math.QuadrupoleAverage
 import math.QuadrupolePower
 import math.QuadrupoleRadiation
 import math.QuadrupoleSource
+import math.SchwingerMoment
 import math.UnruhDetector
+import math.VertexContraction
+import math.VertexParameters
+import math.VertexPauli
+import math.Virasoro
 import math.WedgeEntropy
 
 /-!
@@ -148,3 +162,75 @@ open Theory
 #print axioms Goldstone.goldstone
 #check Goldstone.gauge
 #print axioms Goldstone.gauge
+
+-- free-spin-statistics
+#check CPT.Continuation.analytic_cpt
+#print axioms CPT.Continuation.analytic_cpt
+#check CPT.Boundary.cpt
+#print axioms CPT.Boundary.cpt
+#check CPT.Wightman.cpt
+#print axioms CPT.Wightman.cpt
+#check CPT.Wightman.fixes_vacuum
+#print axioms CPT.Wightman.fixes_vacuum
+#check CPT.Wightman.dense_domain
+#print axioms CPT.Wightman.dense_domain
+#check CPT.Wightman.functional
+#print axioms CPT.Wightman.functional
+#check CPT.Wightman.field
+#print axioms CPT.Wightman.field
+#check CPT.Wightman.momentum
+#print axioms CPT.Wightman.momentum
+#check CPT.Wightman.mass
+#print axioms CPT.Wightman.mass
+#check CPT.Wightman.charge
+#print axioms CPT.Wightman.charge
+#check CPT.Wightman.opposite
+#print axioms CPT.Wightman.opposite
+
+-- electron-g-factor
+#check FormFactor.Loop.contraction
+#print axioms FormFactor.Loop.contraction
+#check FormFactor.Loop.pauli_coefficient
+#print axioms FormFactor.Loop.pauli_coefficient
+#check FormFactor.Loop.triangle
+#print axioms FormFactor.Loop.triangle
+#check FormFactor.Loop.complete_square
+#print axioms FormFactor.Loop.complete_square
+#check FormFactor.Loop.wick
+#print axioms FormFactor.Loop.wick
+#check FormFactor.Loop.remove_regulator
+#print axioms FormFactor.Loop.remove_regulator
+#check FormFactor.Loop.g_minus_two
+#print axioms FormFactor.Loop.g_minus_two
+
+-- brown-henneaux-central-charge
+#check CylinderModes.integrable
+#print axioms CylinderModes.integrable
+#check CylinderModes.virasoro
+#print axioms CylinderModes.virasoro
+#check CylinderModes.jacobi
+#print axioms CylinderModes.jacobi
+#check CylinderModes.standard
+#print axioms CylinderModes.standard
+#check CylinderModes.commuting
+#print axioms CylinderModes.commuting
+#check CylinderModes.brown_henneaux
+#print axioms CylinderModes.brown_henneaux
+#check CylinderModes.vacuum_modes
+#print axioms CylinderModes.vacuum_modes
+
+-- colour-singlet-charges
+#check Pion.divergence
+#print axioms Pion.divergence
+#check Pion.contact
+#print axioms Pion.contact
+#check Pion.Data.pcac
+#print axioms Pion.Data.pcac
+#check Pion.Data.exact_identity
+#print axioms Pion.Data.exact_identity
+#check Pion.suppressed
+#print axioms Pion.suppressed
+#check Pion.ratio
+#print axioms Pion.ratio
+#check Pion.gmor
+#print axioms Pion.gmor

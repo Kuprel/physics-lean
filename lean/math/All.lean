@@ -11,6 +11,7 @@ import math.ActionSeries
 import math.AdSAction
 import math.AdSBoundary
 import math.AdSCenter
+import math.AdSCharges
 import math.AdSColumns
 import math.AdSConstantStress
 import math.AdSCoverGroup
@@ -58,6 +59,7 @@ import math.AnnulusSpectrum
 import math.AnnulusWidth
 import math.AnomalyTraces
 import math.AntiDeSitter
+import math.AntiExtension
 import math.AntiparticleCharge
 import math.AntiparticleMass
 import math.AnyLevels
@@ -191,6 +193,15 @@ import math.CHSHRotation
 import math.CHSHSinglet
 import math.CHSHStability
 import math.CHSHTensor
+import math.CPTAction
+import math.CPTAnalytic
+import math.CPTBoundary
+import math.CPTCharge
+import math.CPTJost
+import math.CPTLocality
+import math.CPTMass
+import math.CPTSpin
+import math.CPTWords
 import math.CalibratedPair
 import math.CalibratedTables
 import math.CalibrationTests
@@ -386,6 +397,7 @@ import math.CyclicFlow
 import math.CyclicIsometry
 import math.CyclicMatch
 import math.CyclotomicGrid
+import math.CylinderModes
 import math.DeRhamFlux
 import math.DensityControl
 import math.DensityVariation
@@ -1423,6 +1435,8 @@ import math.PhysicalReachability
 import math.PhysicalSpinTwo
 import math.PhysicalTime
 import math.PinchingEntropy
+import math.PionMass
+import math.PionWard
 import math.PlanarCharts
 import math.PlanarExchange
 import math.PlanarMotions
@@ -1751,6 +1765,7 @@ import math.SchwingerLocal
 import math.SchwingerLocus
 import math.SchwingerMass
 import math.SchwingerMixing
+import math.SchwingerMoment
 import math.SchwingerMoving
 import math.SchwingerMultitime
 import math.SchwingerParameters
@@ -2191,7 +2206,11 @@ import math.VectorIntegral
 import math.VectorMeasure
 import math.VectorReadings
 import math.VectorTube
+import math.VertexContraction
+import math.VertexParameters
+import math.VertexPauli
 import math.VertexRules
+import math.Virasoro
 import math.VisibilitySeries
 import math.WaldEntropy
 import math.WardLine
