@@ -2677,6 +2677,7 @@ import math.WightmanSchwartz
 import math.Wigner
 import math.WilsonAttenuation
 import math.WilsonAxes
+import math.WilsonBarriers
 import math.WilsonBootstrap
 import math.WilsonBoundary
 import math.WilsonChain
