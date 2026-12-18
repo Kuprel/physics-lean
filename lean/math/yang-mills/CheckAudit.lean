@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWalkLimit
-import CheckTrigger
+import CheckCrowding
 import CheckCuts
 import CheckPanels
 
