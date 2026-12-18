@@ -2728,6 +2728,7 @@ import math.WilsonRegions
 import math.WilsonReplica
 import math.WilsonResampling
 import math.WilsonRigidity
+import math.WilsonSelection
 import math.WilsonShell
 import math.WilsonSlide
 import math.WilsonSlope
