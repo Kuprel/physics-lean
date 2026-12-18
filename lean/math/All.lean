@@ -111,6 +111,7 @@ import math.BifurcationCharge
 import math.BinCounts
 import math.BinaryDiscrimination
 import math.BinaryExperiments
+import math.BinaryKrawtchouk
 import math.BinaryObservations
 import math.BinaryRecords
 import math.BinarySampling
@@ -280,6 +281,9 @@ import math.CocycleEnergy
 import math.CocycleLocality
 import math.CocycleStrip
 import math.CodeContraction
+import math.CodeDiagonals
+import math.CodeOverlaps
+import math.CodeProjector
 import math.CodeRecovery
 import math.CollapseQuanta
 import math.CollapseRays
@@ -488,6 +492,7 @@ import math.EinsteinWaveProfile
 import math.EinsteinWaveVacuum
 import math.EinsteinWeyl
 import math.EisensteinArithmetic
+import math.EisensteinSums
 import math.ElectricStrings
 import math.ElectromagneticVariation
 import math.ElectronCM
@@ -1289,6 +1294,7 @@ import math.OrderedLaboratories
 import math.OscillatorCore
 import math.OscillatorPackets
 import math.OscillatorRotation
+import math.OverlapEstimate
 import math.PPTFaces
 import math.PPTPerturbation
 import math.PPTProduct
@@ -1405,6 +1411,7 @@ import math.PetzRatios
 import math.PetzRecovery
 import math.PetzRoots
 import math.PhaseCharge
+import math.PhaseCollisions
 import math.PhaseOrbits
 import math.PhaseTransport
 import math.PhotonAction
@@ -1532,6 +1539,8 @@ import math.QuarticPressure
 import math.QuarticReflection
 import math.QuarticResponse
 import math.QuarticTori
+import math.QuaternaryTable
+import math.QuaternaryTensor
 import math.Qubit
 import math.QubitFromModel
 import math.QubitFromPairs
@@ -1668,6 +1677,7 @@ import math.RootFidelity
 import math.RootedCycles
 import math.RotatedReadout
 import math.RotatingSpin
+import math.RotationCount
 import math.ScalarAxioms
 import math.ScalarBoundary
 import math.ScalarChain
@@ -1835,7 +1845,9 @@ import math.ShellSeparation
 import math.ShellSmearing
 import math.ShellSupport
 import math.ShellVacuum
+import math.ShortCollisions
 import math.ShortRangeScattering
+import math.ShortWords
 import math.ShrinkingPatch
 import math.SignAveraging
 import math.SignalAccess
@@ -2147,6 +2159,10 @@ import math.TreePoles
 import math.TreeResponse
 import math.TreeSymmetry
 import math.TrialBounds
+import math.TripleComponent
+import math.TripleInequality
+import math.TriplePairing
+import math.TripleRestrictions
 import math.TubeEdge
 import math.TubeGrowth
 import math.Turns

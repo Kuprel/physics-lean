@@ -3,7 +3,12 @@ import problems.math.MagicStateSpectra
 /-! The weight-distribution exclusions use only the mathematical foundation. -/
 
 #print axioms Theory.HermitianCode.spectrum_law
-#print axioms Theory.HermitianCode.Candidates.five_exclusions
+#print axioms Theory.HermitianCode.Isotropic.entry_bound
+#print axioms Theory.HermitianCode.Isotropic.triples_six
+#print axioms Theory.HermitianCode.Isotropic.six_difference
+#print axioms Theory.HermitianCode.Isotropic.overlap_estimate
+#print axioms Theory.HermitianCode.triple_inequality
+#print axioms Theory.HermitianCode.Candidates.appendix_exclusions
 
 open Lean Elab Command in
 run_cmd do

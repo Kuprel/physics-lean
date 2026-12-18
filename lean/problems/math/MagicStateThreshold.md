@@ -1,11 +1,11 @@
-# A necessary norm condition for magic-state codes
+# Two necessary conditions for magic-state codes
 
 The [threshold question](https://openquantumproblems.com/p/A40) asks whether
 a stabilizer protocol can distill T-type states past the five-qubit threshold.
 An integer weight distribution can predict a better threshold even if no
-code has those weights. We can rule out five concrete proposals that way.
+code has those weights. Two tests rule out all ten lists in Appendix B of Kalra and Prakash.
 
-## The condition
+## The norm condition
 
 Let $C$ be a linear code of dimension $m$ over $\mathbb F_4$, of length
 $n=2m+1$, with $\sum_i x_i^2 y_i=0$ for all $x,y\in C$. Taking $x=y$
@@ -25,7 +25,7 @@ The [norm theorem](../../math/SpectrumNorm.lean) proves the following alternativ
 | 1 | $0$ |
 | 2 | $2Q(a,b)$ |
 
-## Five exclusions
+## Seven exclusions by the norm condition
 
 For the proposed distributions in [Kalra and Prakash, Appendix B](https://arxiv.org/pdf/2501.10163v3#page=44),
 the [checked coefficient lists and exclusions](MagicStateSpectra.lean) give the following tests.
@@ -35,8 +35,10 @@ $4Q(a,b)=Q(2a,2b)$.
 
 | Equation | Length | $S$ | Norm required | Obstruction |
 |---|---:|---:|---|---|
+| B.1 | 19 | 294,912 | $S$ | $v_2=15$ |
 | B.2 | 23 | 15,925,248 | $2S$ | $v_2=17$ |
 | B.3 | 29 | 1,358,954,496 | $2S$ | $v_2=25$ |
+| B.5 | 35 | 125,023,813,632 | $2S$ | $v_2=27$ |
 | B.6 | 25 | 106,168,320 | $S$ | $v_5=1$ |
 | B.8 | 31 | 2,038,431,744 | $S$ | $v_2=23$ |
 | B.10 | 31 | 60,133,736,448 | $S$ | $v_{59}=1$ |
@@ -45,11 +47,113 @@ For $p=2,5,59$, the polynomial $z^2-z+1$ has no root modulo $p$.
 If $p$ divides $Q(a,b)$, then $p$ divides both $a$ and $b$, since
 otherwise $a/b$ would be a root or $b=0$ modulo $p$ would force $a=0$
 there too. Dividing both coordinates by $p$ removes a factor of $p^2$.
-Thus none of the five odd exponents is possible.
+Thus none of the seven odd exponents is possible.
 
-This excludes these weight distributions, including the highlighted
-23- and 29-input examples. It leaves other distributions at the same
-lengths and the unrestricted stabilizer question open.
+## The triple inequality
+
+Let $B=A_4$, $L=A_6$ and assume $A_2=0$. Define the signed diagonal sums
+
+$$
+Q_r=\sum_{j=0}^m A_{2j}(-3)^j3^{n-2j}
+\sum_{k=0}^r(-1)^k\binom{2j}{k}\binom{n-2j}{r-k}.
+$$
+
+In particular $Q_0=3^{m+1}S$. If $Q_0>0$, the
+[triple inequality](../../math/TripleInequality.lean) gives
+
+$$
+2(5L+4B)^2 Q_0 \le (180L+12LB+144B)Q_3.
+$$
+
+The remaining three lists violate this inequality. Lean checks the
+cross-multiplied integers, including the close case B.7.
+
+| Equation | Length | $B$ | $L$ | Listed $Q_3/Q_0$ | Required minimum |
+|---|---:|---:|---:|---:|---:|
+| B.4 | 35 | 0 | 2,988 | 1 | 830 |
+| B.7 | 25 | 21 | 759 | 90 | $557283/6128$ |
+| B.9 | 31 | 0 | 369 | 48 | $205/2$ |
+
+Together, the two tests exclude all ten displayed distributions B.1–B.10
+in the cited version of the paper. The paper already discusses the
+nonexistence of B.1, and B.5 has a reported threshold below the five-qubit
+value. The result leaves other distributions at these lengths and the
+unrestricted stabilizer question open.
+
+## Proof of the triple inequality
+
+Use the same $f,g,\chi$ as in the norm proof below. For a letter $a$ put
+
+$$
+M_a=\begin{pmatrix} f(a)&2g(a)\\-\overline{g(a)}&\overline{f(a)}\end{pmatrix},
+\qquad P=\sum_{x\in C}\bigotimes_i M_{x_i}.
+$$
+
+Index the rows and columns by subsets of the coordinates and give the
+basis vector at $T$ squared length $2^{|T|}$. The
+[local multiplication and adjoint identities](../../math/QuaternaryTable.lean)
+give $P^2=3^n |C|P$ and self-adjointness in this inner product.
+Thus $P$ is a positive multiple of a projection.
+The [weight-$r$ diagonal sum](../../math/CodeDiagonals.lean) of $P$ is $Q_r$.
+With $p_T=P_{T,\varnothing}$ we have $p_\varnothing=Q_0$ and
+
+$$
+8\sum_{|T|=3}|p_T|^2\le Q_0 Q_3.
+$$
+
+Multiplying every codeword by $\alpha$ fixes the sum defining $P$.
+The resulting phase shows $p_T=0$ unless $3$ divides $|T|$.
+Write $\chi_T(x)=\prod_{i\in T}\chi(x_i)$ and
+$R_x=\sum_{|T|=3}\chi_T(x)p_T$. For $x\in C$ the tensor for $x$ acts by
+$3^n$ on $p$. Reading its empty and support rows gives
+[the short-word identities](../../math/ShortWords.lean). In weight four the
+first row gives $Q_0+8R_x=9Q_0$. In weight six let
+$X=\chi_{\operatorname{supp}x}(x)p_{\operatorname{supp}x}$. Then
+
+$$
+Q_0+8R_x+64X=-27Q_0,\qquad Q_0-R_x+X=-27X.
+$$
+
+Consequently $R_x=Q_0$ in weight four and $2R_x=-5Q_0$ in weight six.
+For $V_w(T)=\sum_{x\in C,\ \mathrm{wt}(x)=w}\chi_T(x)$ this gives
+
+$$
+2\sum_{|T|=3}(V_6(T)-2V_4(T))p_T=-(5L+4B)Q_0.
+$$
+
+To bound $\sum_T |V_w(T)|^2$, group the nonzero restrictions on each
+triple by their character. Different phases have negative real cross
+terms and each phase occurs on nine patterns. Cauchy–Schwarz bounds
+this sum by [nine times the collision count](../../math/TripleRestrictions.lean),
+where a collision is an ordered pair of words agreeing on a triple
+of nonzero letters.
+
+* In weight four distinct words cannot collide. Their difference would
+  have weight at most two. This gives $\sum_T|V_4(T)|^2\le 36B$.
+* In weight six the diagonal pairs give $20L$ collisions. For a distinct
+  pair $x,y$ the difference $b=x+y$ has weight at most six. Equality
+  would mean exactly three common sites with identical letters, violating
+  orthogonality. Thus $b$ has weight four.
+* For fixed $x$ and $b$ write $k$ for the size of the support intersection.
+  A translate of weight six requires $k\ge 2$. When $k=2$ both common
+  letters must cancel, so [at most one rotation](../../math/RotationCount.lean)
+  of $b$ works and gives four collisions. When $k=3$ each rotation gives
+  at most one. When $k=4$ there are none.
+
+Let $J$ count ordered pairs $(x,b)$ of weights six and four with $k=4$.
+Averaging over the three rotations gives
+$\sum_T |V_6(T)|^2\le 180L+12(LB-J)$.
+In the [cross term](../../math/TriplePairing.lean) a pair with $k=3$ contributes
+positively, since the three nonzero ratios sum to zero and multiply to
+one. For $k=4$ there are four triples, each contributing at least $-1$
+to twice the real part. This proves the [combined estimate](../../math/OverlapEstimate.lean)
+
+$$
+\sum_T |V_6(T)-2V_4(T)|^2
+\le 180L+12LB+144B-4J\le 180L+12LB+144B.
+$$
+
+Cauchy–Schwarz applied to the sum against $p_T$ now gives the claim.
 
 ## Proof of the norm theorem
 
