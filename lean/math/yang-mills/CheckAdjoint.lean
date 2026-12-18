@@ -33,11 +33,13 @@ theorem rotate_cont (G : Gauge) :
   have b := G.colorMat.continuous_of_finiteDimensional.comp (continuous_snd (X := G.El))
   exact G.projectColor.continuous_of_finiteDimensional.comp ((a.mul b).mul a.star)
 
-theorem adjoint_fixed (s : G.Simple) (v : G.Color) (h : ∀ u : G.El, G.adjoint u v = v) :
-    v = 0 := by
-  have comm (u : G.El) : G.colorMat v * G.mat u = G.mat u * G.colorMat v := by
+theorem curve_fixed (s : G.Simple) (v : G.Color)
+    (h : ∀ x : G.Color, G.adjoint (G.lieExp x) v = v) : v = 0 := by
+  have comm (y : G.Color) :
+      G.colorMat v * G.mat (G.lieExp y) = G.mat (G.lieExp y) * G.colorMat v := by
+    let u := G.lieExp y
     calc
-      _ = G.colorMat (G.adjoint u v) * G.mat u := by rw [h]
+      _ = G.colorMat (G.adjoint u v) * G.mat u := by rw [show G.adjoint u v = v from h y]
       _ = _ := by rw [G.mat_adjoint,Gauge.conjugate,mul_assoc,G.mat_star_mul,mul_one]
   have central : G.ad v = 0 := by
     apply LinearMap.ext
@@ -48,7 +50,7 @@ theorem adjoint_fixed (s : G.Simple) (v : G.Color) (h : ∀ u : G.El, G.adjoint 
       simp_rw [G.mat_lieExp,map_smul]
       simpa using! hasDerivAt_exp_smul_const (G.colorMat x) (0 : ℝ)
     have eq : (fun t => G.colorMat v * f t) = fun t => f t * G.colorMat v :=
-      funext fun t => comm _
+      funext fun t => comm (t • x)
     have q := d.const_mul (G.colorMat v)
     rw [eq] at q
     apply G.colorMat_injective
@@ -58,6 +60,9 @@ theorem adjoint_fixed (s : G.Simple) (v : G.Color) (h : ∀ u : G.El, G.adjoint 
   rw [central,zero_mul,map_zero,neg_zero,real_inner_self_eq_norm_sq] at j
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp
     ((mul_eq_zero.mp j.symm).resolve_left (Gauge.casimir_pos s).ne'))
+
+theorem adjoint_fixed (s : G.Simple) (v : G.Color) (h : ∀ u : G.El, G.adjoint u v = v) :
+    v = 0 := curve_fixed s v (fun x => h (G.lieExp x))
 
 theorem adjoint_turns (s : G.Simple) :
     ∃ k : ℕ, 0 < k ∧ ∃ H : Fin k → G.El, ∃ δ : C(Fin k → G.El,ℝ),
@@ -71,5 +76,6 @@ end
 end WilsonPublicCheck
 
 #print axioms WilsonPublicCheck.Blocking.rotate_cont
+#print axioms WilsonPublicCheck.Blocking.curve_fixed
 #print axioms WilsonPublicCheck.Blocking.adjoint_fixed
 #print axioms WilsonPublicCheck.Blocking.adjoint_turns
