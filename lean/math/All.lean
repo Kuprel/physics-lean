@@ -339,6 +339,7 @@ import math.DistanceRegularGraphs
 import math.DoubleCommutant
 import math.DoubleSoft
 import math.DressedParticle
+import math.DrivenWave
 import math.DysonEvolution
 import math.DysonFlow
 import math.DysonTerms
@@ -898,15 +899,22 @@ import math.Maxwell
 import math.MaxwellAction
 import math.MaxwellBalance
 import math.MaxwellCalculus
+import math.MaxwellCauchy
 import math.MaxwellComponents
 import math.MaxwellConstraints
 import math.MaxwellCovariance
+import math.MaxwellDomain
+import math.MaxwellEvolution
+import math.MaxwellLight
 import math.MaxwellModes
 import math.MaxwellMomentum
 import math.MaxwellOptics
 import math.MaxwellOverlap
 import math.MaxwellPackets
+import math.MaxwellRainich
 import math.MaxwellReadings
+import math.MaxwellSlab
+import math.MaxwellTensor
 import math.MaxwellWave
 import math.MeasurableClock
 import math.MeasurableGain
@@ -1644,6 +1652,7 @@ import math.SignalPairs
 import math.SignalTube
 import math.SignalWindow
 import math.SignalWitness
+import math.SignedCone
 import math.SingletBlocks
 import math.SingletRates
 import math.SiteAxes
@@ -1740,6 +1749,7 @@ import math.SphereThree
 import math.SphereVariation
 import math.SphereWeights
 import math.SphericalGradient
+import math.SphericalImpulse
 import math.SphericalVacuum
 import math.Spin
 import math.SpinAccess
@@ -1988,7 +1998,9 @@ import math.WardResidue
 import math.WardSeries
 import math.WardSubtraction
 import math.WardTraces
+import math.WaveCauchy
 import math.WaveHilbert
+import math.WaveImpulse
 import math.WavePackets
 import math.WavePairing
 import math.WavePolarizations

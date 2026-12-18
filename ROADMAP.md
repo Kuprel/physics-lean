@@ -13,15 +13,15 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,101 modules and 255,358 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,644 named math proofs passed this check. |
+| Physics → math | The math library reached 2,113 modules and 256,366 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,759 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
-| Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Extract integrated flux arguments. |
+| Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,319 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,753 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,331 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,916 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -81,11 +81,24 @@ from one time slice. The same [evolution operator](lean/math/DysonEvolution.lean
 used for time-dependent linear systems constructs the
 [Jacobi fields](lean/math/JacobiEvolution.lean) for a continuous tidal matrix.
 
+The [signed cone integral](lean/math/SignedCone.lean) solves the
+[driven scalar wave equation](lean/math/DrivenWave.lean) for any smooth source.
+Using it for three potentials gives a [global Maxwell solution](lean/math/MaxwellCauchy.lean)
+for arbitrary smooth data in flat spacetime exactly when charge is conserved
+and both Gauss constraints hold on the initial slice. Its [domain of
+dependence](lean/math/MaxwellDomain.lean) is the intervening light cone.
+
+The [stress tensor](lean/math/MaxwellTensor.lean) obeys the
+[dominant energy condition](lean/math/MaxwellRainich.lean). For this field
+the ten [slab conditions](lean/math/MaxwellSlab.lean) follow from Maxwell
+evolution. The [sharp flux bound](lean/math/MaxwellLight.lean) gives the
+exact equality criterion on the light ray.
+
 ## Next mathematical work
 
 | Order | Area | Question to resolve before choosing physical inputs |
 |---:|---|---|
-| 1 | Electromagnetism | Allow incoming radiation by solving the smooth initial value problem. Relate electromagnetic stress to flux along light rays. |
+| 1 | Electromagnetism | Recover potentials and fix the gauge for arbitrary smooth data. Connect the resulting field to the action and to light transport. |
 | 2 | Relativity and optics | Compute propagation and focusing from the curvature of the coupled solution. |
 | 3 | Quantum fields and electrodynamics | Derive propagation, symmetries and conservation directly from operators. Specify the domain and the role of any cutoff. |
 | 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |
