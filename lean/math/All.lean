@@ -2605,6 +2605,7 @@ import math.WilsonPath
 import math.WilsonPlaquette
 import math.WilsonPolarization
 import math.WilsonPurity
+import math.WilsonRadial
 import math.WilsonRates
 import math.WilsonRectangle
 import math.WilsonReflection
