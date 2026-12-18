@@ -2567,6 +2567,7 @@ import math.WilsonReplica
 import math.WilsonResampling
 import math.WilsonShell
 import math.WilsonSlide
+import math.WilsonSlope
 import math.WilsonSlots
 import math.WilsonSpectrum
 import math.WilsonSubdivision
