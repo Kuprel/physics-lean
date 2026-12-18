@@ -17,7 +17,13 @@ private def inspectModule (out : IO.FS.Handle) (source path : String) : IO Unit 
   let (data, _) ← readModuleData path
   for ci in data.constants do
     let role := if ci.isTheorem then "T" else if ci.isAxiom then "A" else "D"
-    let names := ci.getUsedConstantsAsSet.toList.map Name.toString
+    -- The type of a structure omits its fields. Its constructor includes them.
+    -- Include every constructor so the same check works for inductive types.
+    let used := ci.getUsedConstantsAsSet
+    let ctors := match ci with
+      | .inductInfo i => i.ctors.filter fun n => !used.contains n
+      | _ => []
+    let names := (ctors ++ used.toList).map Name.toString
     let parts := [source, ci.name.toString, (privateToUserName ci.name).toString, role]
     out.putStrLn (String.intercalate "\t" (parts ++ names))
 

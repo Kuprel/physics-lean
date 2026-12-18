@@ -189,6 +189,7 @@ import math.ClassicalContinuity
 import math.ClassifiedFrames
 import math.CliffordLeg
 import math.ClockBases
+import math.ClockHamiltonian
 import math.ClockProbes
 import math.Cloning
 import math.ClosedChanges
