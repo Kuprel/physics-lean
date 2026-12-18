@@ -12,11 +12,13 @@ noncomputable section
 open MeasureTheory Filter Set Matrix SpinFrame MaxwellModes PhotonField
 open scoped SchwartzMap ComplexConjugate InnerProductSpace
 
-private def phase (s : ℝ) (p : Point) (x : Four) :=
+namespace DiagonalPulse
+
+def phase (s : ℝ) (p : Point) (x : Four) :=
   let k := MassiveModes.momentum 0 (SpinorPackets.angle p) p.1
   Complex.exp (((s * (k ⬝ᵥ (Gauge.metric *ᵥ x)) : ℝ) : ℂ) * Complex.I)
 
-private def response (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :=
+def response (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :=
   ∫ x, f x * phase s p x
 
 private theorem phase_space (s : ℝ) (p : Point) : Continuous (phase s p) := by
@@ -58,17 +60,17 @@ private theorem real_test (p : Point) :
   obtain ⟨x,hx⟩ := h.exists
   exact Complex.exp_ne_zero _ (hx (mem_univ x))
 
-private def pulse (b : Bool) (f : 𝓢(Four, ℂ)) : Test :=
+def pulse (b : Bool) (f : 𝓢(Four, ℂ)) : Test :=
   fun c i j => if c = b ∧ i = 0 ∧ j = 0 then f else 0
 
-private def gain (p : Point) : ℂ := ((Real.sqrt 2 : ℂ) * Real.sqrt p.1.1)^2
+def gain (p : Point) : ℂ := ((Real.sqrt 2 : ℂ) * Real.sqrt p.1.1)^2
 
-private theorem pulse_on (b : Bool) (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :
+theorem pulse_on (b : Bool) (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :
     amplitude (pulse b f) b s p = response f s p * gain p := by
   cases b <;> simp [amplitude,pulse,trace,Matrix.mul_apply,Fin.sum_univ_two,fourier,
     strength,vecMulVec_apply,Pi.star_apply,sheet,PhotonPolarization.spinor,response,phase,gain,pow_two]
 
-private theorem pulse_off (b : Bool) (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :
+theorem pulse_off (b : Bool) (f : 𝓢(Four, ℂ)) (s : ℝ) (p : Point) :
     amplitude (pulse b f) (!b) s p = 0 := by
   cases b <;> simp [amplitude,pulse,trace,Matrix.mul_apply,Fin.sum_univ_two,fourier]
 
@@ -101,6 +103,10 @@ private theorem visible (f : 𝓢(Four, ℂ)) (h : response f 1 ((1,1),1/2) ≠ 
     simp only [gain,ne_eq,pow_eq_zero_iff (by decide : (2 : ℕ) ≠ 0)]
     exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (by positivity))
       (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr u).ne')) (bad hp.1)
+
+end DiagonalPulse
+
+open DiagonalPulse
 
 /-- Emission and absorption already imply a nonzero two-point signal
 in either chosen helicity and zero emission in the other. -/

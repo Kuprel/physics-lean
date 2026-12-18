@@ -1,4 +1,5 @@
 import math.RuelleTranslation
+import math.L2Orbit
 
 /-!
 # A finite character approximation to a translation orbit
@@ -50,19 +51,13 @@ theorem sample_norm (g : SimpleFunc Event Event) (L : StrongDual ℝ Event) :
     filter_upwards [sample_ae (μ := μ) g L, vec_ae (μ := μ) L] with x hx hy
     simp [hx,hy,SpectralCharacters.unit]
 
-omit [IsFiniteMeasure μ] in
-theorem norm_square (f : Lp ℂ 2 μ) : ‖f‖^2 = ∫ p, ‖f p‖^2 ∂μ := by
-  rw [norm_sq_eq_re_inner (𝕜 := ℂ), L2.inner_def, ← integral_re]
-  · exact integral_congr_ae (ae_of_all _ (fun _ => inner_self_eq_norm_sq _))
-  · exact L2.integrable_inner f f
-
 theorem approx (g : ℕ → SimpleFunc Event Event) (h : ∀ᵐ p ∂μ,
     Tendsto (fun n => g n p) atTop (𝓝 p)) (L : StrongDual ℝ Event) :
     Tendsto (fun n => sample μ (g n) L) atTop (𝓝 (vec μ L)) := by
   have ht : Tendsto (fun n => ‖sample μ (g n) L - vec μ L‖^2) atTop (𝓝 0) := by
     let f := fun n p => ‖e L (g n p) - e L p‖^2
     have eq (n) : ‖sample μ (g n) L - vec μ L‖^2 = ∫ p, f n p ∂μ := by
-      rw [norm_square]
+      rw [L2Orbit.norm_square]
       apply integral_congr_ae
       filter_upwards [Lp.coeFn_sub (sample μ (g n) L) (vec μ L), sample_ae (μ := μ) (g n) L,
         vec_ae (μ := μ) L] with p hp hx hy

@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,595 modules and 294,307 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,369 named math proofs passed this check. |
+| Physics → math | The math library reached 2,632 modules and 296,426 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,560 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -22,7 +22,7 @@ for the identifiers currently in the source tree.
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,800 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,074 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,837 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,395 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -140,6 +140,30 @@ taking the limit. [Quadratic vanishing](lean/math/PhotonDecay.lean) controls
 tests approaching the light cone and permits [removal of the cutoff](lean/math/PhotonScalar.lean).
 Transferring two factors of momentum to derivatives of the tests exchanges
 the chiral terms. No wave support or wave convergence measurement enters.
+
+The [translation spectrum](lean/math/PhotonSpectrum.lean) starts with
+lightlike, positive-energy photon amplitudes. [Ordered Wick contractions](lean/math/WickSpectrum.lean)
+extend the bound to every word and the Hilbert completion. The
+[Poincaré action](lean/math/PhotonContinuity.lean) is strongly continuous.
+[Momentum projections](lean/math/PhotonPoincare.lean) transform with
+the frame and the distribution of invariant mass is unchanged.
+
+[Clustering](lean/math/PhotonCluster.lean) along any nonzero direction,
+including a null ray, singles out the [vacuum line](lean/math/PhotonVacuumLine.lean).
+For each timelike observer the [Hamiltonian spectrum](lean/math/PhotonHamiltonian.lean)
+is exactly the nonnegative real axis. Only zero is an eigenvalue.
+[Common resolvent estimates](lean/math/OperatorResolvent.lean) apply
+both here and to the scalar theory with a gap.
+
+[One field insertion and two](lean/math/PhotonPair.lean) have different
+momentum support. Given any finite energy ceiling, one real test
+covers the null boundary with a single insertion and the entire
+future cone below the ceiling with two, after vacuum subtraction.
+The single-photon squared mass is zero. The [two-photon law](lean/math/PhotonMasses.lean)
+has no mass atoms. A [superposition](lean/math/PhotonPole.lean) retains
+the weight at zero alongside a continuum reaching zero. Its
+[vertical resolvent limit](lean/math/MassResponse.lean) detects the atom
+without presupposing an isolated pole.
 
 The [detector application](lean/physics/MaxwellReadings.lean) uses E104
 and E105 to identify the emission and absorption maps. E106 also

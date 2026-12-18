@@ -207,32 +207,6 @@ theorem map_graph (F : HeatGenerator.Flow E) (G : HeatGenerator.Flow D)
   refine (HeatGenerator.H G).mem_graph_iff.mpr ⟨⟨_,q.differentiableWithinAt⟩,rfl,?_⟩
   exact (congrArg Neg.neg (q.derivWithin HeatGenerator.unique)).trans (neg_neg _)
 
-variable [CompleteSpace E]
-
-theorem real_spectrum {B : E →ₗ.[ℂ] E} (a : IsSelfAdjoint B)
-    (n : ∀ {x y}, (x,y) ∈ B.graph → 0 ≤ (⟪x,y⟫_ℂ).re)
-    (g : ∀ r ∈ Set.Ioo (0:ℝ) (1/16), (r:ℂ) ∉ EuclideanGap.spectrum B)
-    {r : ℝ} (h : (r:ℂ) ∈ EuclideanGap.spectrum B) : r = 0 ∨ 1/16 ≤ r := by
-  by_cases p : 0 ≤ r
-  · rcases p.eq_or_lt with e|e
-    · exact Or.inl e.symm
-    exact Or.inr (le_of_not_gt fun b => g r ⟨e,b⟩ h)
-  have d : 0 < -r := neg_pos.mpr (not_le.mp p)
-  exfalso
-  apply h
-  apply EuclideanGap.invert a (k := (-r)⁻¹) (by positivity)
-  intro x y e
-  rw [le_inv_mul_iff₀ d]
-  by_cases a : x = 0
-  · rw [a,norm_zero,mul_zero]; exact norm_nonneg _
-  apply le_of_mul_le_mul_left _ (norm_pos_iff.mpr a)
-  apply le_trans _ ((Complex.re_le_norm _).trans
-    (norm_inner_le_norm (𝕜 := ℂ) x (y - (r:ℂ) • x)))
-  rw [inner_sub_right,inner_smul_right,inner_self_eq_norm_sq_to_K]
-  change ‖x‖ * (-r * ‖x‖) ≤ (⟪x,y⟫_ℂ - (r:ℂ)*(‖x‖:ℂ)^2).re
-  simp only [← Complex.ofReal_pow,← Complex.ofReal_mul,Complex.sub_re,Complex.ofReal_re]
-  linarith only [n e]
-
 end Operators
 
 /-- Intertwining holds on the entire domain of the generator. -/
@@ -260,10 +234,10 @@ theorem unique (x : space ht hs) (h : (x,0) ∈ (H ht hs).graph) :
 
 theorem spectrum {r : ℝ} (h : (r:ℂ) ∈ spec ht hs) :
     r = 0 ∨ 1/16 ≤ r :=
-  @real_spectrum (space ht hs) (space ht hs).normedAddCommGroup
+  @EuclideanGap.real_spectrum (space ht hs) (space ht hs).normedAddCommGroup
     (space ht hs).innerProductSpace (complete ht hs) (H ht hs)
     (HeatGenerator.self_adjoint (flow ht hs))
-    (nonnegative ht hs) (gap ht hs).2.2 r h
+    (nonnegative ht hs) _ (gap ht hs).2.2 r h
 
 open SmoothExcitation (slab)
 open BulkDistribution (Φ)

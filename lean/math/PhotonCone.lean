@@ -124,7 +124,7 @@ theorem onto {v : Momentum} (hy : v 1 ≠ 0) : v ∈ into '' patch := by
   · exact e1
   · exact e2
 
-theorem cover : into '' patch =ᵐ[volume] LightMeasure.domain := by
+theorem off_meridian : ∀ᵐ v : Momentum ∂volume, v 1 ≠ 0 := by
   let F : Momentum →ₗ[ℝ] ℝ := LinearMap.proj 1
   have h : volume (LinearMap.ker F : Set Momentum) = 0 := by
     apply Measure.addHaar_submodule
@@ -135,6 +135,10 @@ theorem cover : into '' patch =ᵐ[volume] LightMeasure.domain := by
   have nz : ∀ᵐ v : Momentum ∂volume, v 1 ≠ 0 := by
     simp only [ae_iff,ne_eq,not_not]
     exact h
+  exact nz
+
+theorem cover : into '' patch =ᵐ[volume] LightMeasure.domain := by
+  have nz := off_meridian
   filter_upwards [nz] with v hv
   apply propext
   exact ⟨by rintro ⟨x,hx,rfl⟩;exact maps hx,fun _ => onto hv⟩

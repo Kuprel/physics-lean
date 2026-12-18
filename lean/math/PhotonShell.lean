@@ -79,13 +79,15 @@ theorem restriction_estimate (f : 𝓢(Four, ℂ)) {p : Point} (hp : p ∈ chart
 
 def weight (p : Point) : ℝ := ((1 + ‖p‖)^3)⁻¹
 
+theorem point_haar : (volume : Measure Point).IsAddHaarMeasure := by
+  let _ : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure :=
+    Measure.prod.instIsAddHaarMeasure (volume : Measure ℝ) volume
+  exact Measure.prod.instIsAddHaarMeasure (volume : Measure (ℝ × ℝ)) volume
+
 theorem weight_mem : MemLp weight 2 MaxwellPackets.μ := by
   rw [chart_measure,memLp_two_iff_integrable_sq_norm
     (show Continuous weight by unfold weight; fun_prop (disch := intro x; positivity)).aestronglyMeasurable]
-  let _ : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure :=
-    Measure.prod.instIsAddHaarMeasure (volume : Measure ℝ) volume
-  let _ : (volume : Measure Point).IsAddHaarMeasure :=
-    Measure.prod.instIsAddHaarMeasure (volume : Measure (ℝ × ℝ)) volume
+  let _ := point_haar
   have h : Integrable (fun p : Point => (1 + ‖p‖) ^ (-(6 : ℝ))) volume :=
     integrable_one_add_norm (μ := volume (α := Point))
       (by norm_num [Point,MaxwellPackets.Point])
@@ -95,11 +97,14 @@ theorem weight_mem : MemLp weight 2 MaxwellPackets.μ := by
   norm_cast
   rw [inv_pow,← pow_mul]
 
-theorem component_mem (f : 𝓢(Four, ℂ)) (b : Bool) (i j : Fin 2) :
-    MemLp (fun p => symbol f (cone p) * strength (sheet b p) i j) 2 MaxwellPackets.μ := by
-  have m : Continuous (fun p => symbol f (cone p) * strength (sheet b p) i j) :=
+theorem component_continuous (f : 𝓢(Four, ℂ)) (b : Bool) (i j : Fin 2) :
+    Continuous (fun p => symbol f (cone p) * strength (sheet b p) i j) :=
     ((spectrum f).continuous.comp (frequency_continuous.comp cone_continuous)).mul
       ((sheet_continuous b i).mul (sheet_continuous b j))
+
+theorem component_mem (f : 𝓢(Four, ℂ)) (b : Bool) (i j : Fin 2) :
+    MemLp (fun p => symbol f (cone p) * strength (sheet b p) i j) 2 MaxwellPackets.μ := by
+  have m := component_continuous f b i j
   refine weight_mem.of_le_mul (c := 4 * ((2*π)^4 * size f)) m.aestronglyMeasurable ?_
   filter_upwards [chart_ae] with p hp
   rw [norm_mul,weight,Real.norm_of_nonneg (by positivity),← div_eq_mul_inv,
@@ -109,13 +114,20 @@ theorem component_mem (f : 𝓢(Four, ℂ)) (b : Bool) (i j : Fin 2) :
     (by positivity : 0 ≤ (1 + ‖p‖)^3)).trans ?_
   linarith only [restriction_estimate f hp]
 
+theorem amplitude_terms (f : Test) (b : Bool) :
+    amplitude f b 1 = fun p => ∑ i, ∑ j,
+      symbol (f b i j) (cone p) * strength (sheet b p) j i := by
+  funext p
+  simp [amplitude,shell_matrix,testMatrix,trace,Matrix.mul_apply]
+
+theorem amplitude_continuous (f : Test) (b : Bool) : Continuous (amplitude f b 1) := by
+  rw [amplitude_terms]
+  exact continuous_finsetSum _ fun i _ =>
+    continuous_finsetSum _ fun j _ => component_continuous (f b i j) b j i
+
 theorem amplitude_mem (f : Test) (b : Bool) :
     MemLp (amplitude f b 1) 2 MaxwellPackets.μ := by
-  have e : amplitude f b 1 = fun p => ∑ i, ∑ j,
-      symbol (f b i j) (cone p) * strength (sheet b p) j i := by
-    funext p
-    simp [amplitude,shell_matrix,testMatrix,trace,Matrix.mul_apply]
-  rw [e]
+  rw [amplitude_terms]
   exact memLp_finsetSum _ fun i _ => memLp_finsetSum _ fun j _ => component_mem (f b i j) b j i
 
 end

@@ -1,5 +1,5 @@
 import math.EuclideanDecay
-import math.StoneCayley
+import math.OperatorResolvent
 
 /-!
 # A spectral gap from Euclidean decay on a dense family
@@ -15,69 +15,6 @@ open scoped InnerProductSpace
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {H : E →ₗ.[ℂ] E} {Ω : E} {Δ r : ℝ} {D : Set E}
-
-/-- A spectral parameter in the resolvent has a bounded, everywhere
-defined inverse into the graph domain. -/
-def Resolvent (H : E →ₗ.[ℂ] E) (z : ℂ) : Prop :=
-  ∃ R : E →L[ℂ] H.graph,
-    (∀ y, shift H (-z) (R y) = y) ∧ (∀ x, R (shift H (-z) x) = x)
-
-def spectrum (H : E →ₗ.[ℂ] E) := {z | ¬ Resolvent H z}
-
-private theorem onto (h : IsSelfAdjoint H)
-    {K : NNReal} (lo : AntilipschitzWith K (shift H (-(r:ℂ)))) :
-    Function.Surjective (shift H (-(r:ℂ))) := by
-  have : IsClosed (H.graph : Set (E × E)) := h.isClosed
-  have : CompleteSpace H.graph := IsClosed.completeSpace_coe
-  let S := LinearMap.range (shift H (-(r:ℂ))).toLinearMap
-  have : IsClosed (S : Set E) := lo.isClosed_range (shift H (-(r:ℂ))).uniformContinuous
-  have : CompleteSpace S := IsClosed.completeSpace_coe
-  have hs : Sᗮ = ⊥ := by
-    apply eq_bot_iff.mpr
-    intro x hx
-    have e := LinearPMap.adjoint_graph_eq_graph_adjoint h.dense_domain
-    rw [LinearPMap.isSelfAdjoint_def.mp h] at e
-    have p : (x,(r:ℂ) • x) ∈ H.graph := by
-      rw [e, Submodule.mem_adjoint_iff]
-      intro a b hab
-      have k := (Submodule.mem_orthogonal S x).mp hx _ ⟨⟨(a,b),hab⟩,rfl⟩
-      change ⟪b + (-(r:ℂ)) • a,x⟫_ℂ = 0 at k
-      rw [inner_smul_right]
-      rw [inner_add_left,inner_smul_left,map_neg,Complex.conj_ofReal,neg_mul,
-        ← sub_eq_add_neg] at k
-      exact k
-    have z : (⟨(x,(r:ℂ) • x),p⟩ : H.graph) = 0 := by
-      apply lo.injective
-      rw [map_zero]
-      change (r:ℂ) • x + (-(r:ℂ)) • x = 0
-      rw [neg_smul,add_neg_cancel]
-    exact congrArg (fun p : H.graph => p.val.1) z
-  exact LinearMap.range_eq_top.mp (Submodule.orthogonal_eq_bot_iff.mp hs)
-
-theorem invert (h : IsSelfAdjoint H) {k : ℝ} (hk : 0 ≤ k)
-    (lower : ∀ x y : E, (x,y) ∈ H.graph → ‖x‖ ≤ k * ‖y - (r:ℂ) • x‖) :
-    Resolvent H r := by
-  let c := max k (1 + |r| * k)
-  have lo : AntilipschitzWith ⟨c,hk.trans (le_max_left _ _)⟩ (shift H (-(r:ℂ))) := by
-    apply ContinuousLinearMap.antilipschitz_of_bound
-    intro p
-    obtain ⟨⟨x,y⟩,hp⟩ := p
-    rw [← Submodule.norm_coe,Prod.norm_def]
-    change max ‖x‖ ‖y‖ ≤ c * ‖y + (-(r:ℂ)) • x‖
-    rw [neg_smul,← sub_eq_add_neg]
-    have b := lower x y hp
-    apply max_le (b.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)))
-    calc
-      _ ≤ ‖y - (r:ℂ) • x‖ + ‖(r:ℂ) • x‖ := norm_le_norm_sub_add _ _
-      _ ≤ (1 + |r| * k) * ‖y - (r:ℂ) • x‖ := by
-        rw [norm_smul,Complex.norm_real,Real.norm_eq_abs]
-        linarith [mul_le_mul_of_nonneg_left b (abs_nonneg r)]
-      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)
-  have : IsClosed (H.graph : Set (E × E)) := h.isClosed
-  have : CompleteSpace H.graph := IsClosed.completeSpace_coe
-  let e := ContinuousLinearEquiv.ofBijective (shift H (-(r:ℂ))) (LinearMap.ker_eq_bot.mpr lo.injective)
-    (LinearMap.range_eq_top.mpr (onto h lo))
-  exact ⟨e.symm.toContinuousLinearMap,e.apply_symm_apply,e.symm_apply_apply⟩
 
 theorem gap (S : Heat H) (h : IsSelfAdjoint H) (unit : ‖Ω‖ = 1)
     (vac : (Ω,0) ∈ H.graph) (hd : denseAway Ω D) (hb : decays S D Δ)

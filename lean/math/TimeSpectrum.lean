@@ -1,5 +1,5 @@
 import math.TimeGenerators
-import math.SchwingerEnergy
+import math.OperatorResolvent
 
 /-!
 # Spectrum of each timelike generator
@@ -23,15 +23,15 @@ theorem positive (a : ℝ) {x y : M.F} (h : (x,y) ∈ (H A M D a).graph) :
 
 theorem massive (a : ℝ) : 0 ∈ spectrum (H A M D a) ∧
     ∀ z ∈ spectrum (H A M D a), z = 0 ∨ ∃ r : ℝ, 1/16 ≤ r ∧ z = (r:ℂ) := by
-  refine ⟨SchwingerEnergy.eigenvalue (B := H A M D a)
+  refine ⟨EuclideanGap.eigenvalue (B := H A M D a)
     (TimeRealization.vacuum_norm A M) (fixed A M D a),fun z h => ?_⟩
   have adj : IsSelfAdjoint (H A M D a) := Stone.self_adjoint _
   have p : z.im = 0 := by
     by_contra q
-    exact h (SchwingerEnergy.nonreal adj q)
+    exact h (EuclideanGap.nonreal adj q)
   have e : z = (z.re:ℂ) := Complex.ext rfl p
   rw [e] at h
-  rcases SchwingerSpace.real_spectrum adj (positive A M D a) (gap A M D a) h with u|u
+  rcases EuclideanGap.real_spectrum adj (positive A M D a) (gap A M D a) h with u|u
   · exact Or.inl (e.trans (by rw [u,Complex.ofReal_zero]))
   exact Or.inr ⟨z.re,u,e⟩
 
