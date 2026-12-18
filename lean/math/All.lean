@@ -2682,6 +2682,7 @@ import math.WilsonClustering
 import math.WilsonComparison
 import math.WilsonContrast
 import math.WilsonCurvature
+import math.WilsonDoubling
 import math.WilsonDyadic
 import math.WilsonEnvelope
 import math.WilsonExpansion
