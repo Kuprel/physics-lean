@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWalkLimit
-import CheckMarkerTail
+import CheckGas
 import CheckCuts
 import CheckPanels
 
