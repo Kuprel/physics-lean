@@ -1,16 +1,15 @@
 MATH SOLVED
 ===========
 
-planck-scale-graviton-dispersion
-  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
-  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
-  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
-  fixed by the dynamics uniformly over regulators.
-
 curved-spacetime-maxwell
   On a globally hyperbolic spacetime, admissible Maxwell data propagate the
   constraints and determine a unique gauge-invariant field strength with finite
   propagation speed.
+
+strong-cp
+  There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
+  nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare
+  angle θ, each global vacuum minimum satisfies θ + arg det(MᵤM_d) + a = 0 mod 2π.
 
 maxwell-geometric-optics
   Before the first caustic, the leading short-wavelength Maxwell field has null
@@ -18,13 +17,25 @@ maxwell-geometric-optics
   gauge, and intensity I satisfying ∇·(Ik) = 0. For smooth matching data the first
   omitted order bounds the local expansion error on compact ray segments.
 
+null-dust-vacuum-shift
+  Fix G, M, Λ > 0. In four dimensions, the equation
+  Gₐᵦ + Λgₐᵦ = 8πG(Tₐᵦ − ¼gₐᵦ tr_g(T)) admits a smooth spherical pulse of
+  null dust of mass M. The spacetime has late-time expansion rate H = √(Λ/3).
+  Outside the pulse, the angular sectional curvature exceeds the empty
+  background value by 2GM/r³ at radius r > 0.
+  For arbitrary functions bⱼ of the cutoff K, adding the spacetime constant
+  b₀(K) + ⋯ + bₙ(K) to the matter Lagrangian leaves the entire solution set
+  unchanged. Both observables retain these values as K and n tend to infinity
+  along any sequence, even if the sum diverges.
+
+planck-scale-graviton-dispersion
+  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
+  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
+  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
+  fixed by the dynamics uniformly over regulators.
+
 PHYSICS SOLVED
 ==============
-
-collider-gravity-bound
-  In the low-energy scattering convention, the leading relative quantum correction
-  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
-  counterterm cubic in the Riemann tensor.
 
 particle-hilbert-spaces
   - For a local positive-energy theory with unique vacuum and local operators
@@ -35,13 +46,6 @@ particle-hilbert-spaces
     Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
     Casimir fixes mass on each irreducible family.
 
-gauge-anomaly-cancellation
-  - For one Dirac fermion in an external electromagnetic field, a
-    vector-current-preserving regulator gives the axial anomaly. In the chiral
-    limit its coefficient fixes the neutral pion two-photon amplitude.
-  - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
-    and lepton family with all colours cancels it.
-
 ads-scalar-modes
   - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
     standard quantization the coefficient of the z^(d−Δ) falloff sources the
@@ -51,6 +55,13 @@ ads-scalar-modes
   - For a scalar in global AdS with reflecting boundary conditions, the energy is
     stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
+
+gauge-anomaly-cancellation
+  - For one Dirac fermion in an external electromagnetic field, a
+    vector-current-preserving regulator gives the axial anomaly. In the chiral
+    limit its coefficient fixes the neutral pion two-photon amplitude.
+  - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
+    and lepton family with all colours cancels it.
 
 leading-gravity-matter-action
   - With the minimal Standard Model fields, the lowest lepton-number-violating
@@ -260,38 +271,20 @@ qcd-confinement
   bounds on the mass ratio.
 
 black-hole-evaporation-unitarity
-  Do the conditions below force black-hole evaporation to return the entire
-  quantum state of the collapsing matter to the original asymptotic region?
-  Construct at least one model satisfying these conditions. Consider isolated
-  collapse to a large, neutral, nonrotating black hole in four-dimensional
-  asymptotically flat spacetime. Specify a microscopic theory independently of
-  the proposed radiation map. Calibrate the incident fields against an
-  independent free source in the distant past. Show that the incident
-  measurements distinguish any two distinct pure states in the collapse sector.
-  Recover Einstein gravity coupled to quantum fields at low energies. During
-  slow evaporation at M ≫ √(ℏ/G), derive the leading Hawking flux at
-  T_H(M) = ℏ/(8πGM), including greybody factors, and the resulting mass loss
-  (c = k_B = 1).
-  Follow the same dynamics through the endpoint. Derive the map Φ from the
-  full collapse sector to all outgoing matter and gravitational radiation in
-  the original region, including soft modes. Account for correlations with
-  any inaccessible degrees of freedom. Justify the order of the late-time and
-  regulator limits. Track total probability and energy through both. Show
-  that no finite amount of energy escapes the limit in events of vanishing
-  probability at arbitrarily high energy. Give a local measurement of a
-  surviving object that is quiet before the incoming pulse arrives. Include
-  any localized degrees of freedom with zero energy in this test.
-  Prove or disprove that in every such model no remnant survives and there
-  is a single isometry V satisfying both
-  V U_in(t) = U_out(t) V for the model's time translations at every t and
-  (Φ ⊗ id_R)(ρ) = (V ⊗ I_R)ρ(V† ⊗ I_R)
-  for every joint state ρ of the collapse sector and an arbitrary external
-  reference system R of finite dimension. This includes relative phases
-  between states with identical asymptotic charges. A thermal spectrum or
-  one Page curve is insufficient. A counterexample must meet the same
-  collapse, radiation and limit requirements. See EvaporationStatement.Forced
-  in lean/math/EvaporationStatement.lean for the model quantifiers and
-  lean/math/EvaporationProblem.lean for the conditions on the dynamics.
+  Does black-hole radiation preserve the full quantum state of infalling matter?
+  Let 𝓔 consist of the models E satisfying EvaporationStatement.Ready E.setup
+  in lean/math/EvaporationStatement.lean. This requires independent source and
+  detector calibration, the low-energy Einstein limit, Hawking flux with greybody
+  factors, mass loss and controlled limits for probability and energy.
+  Prove 𝓔 ≠ ∅. For E ∈ 𝓔, remove the cutoff before taking the late-time limit.
+  Let Φ be the resulting channel from states on the collapse space H to states
+  on the radiation space K of the original asymptotic region, including soft
+  modes. Let p(ψ) be the limiting remnant probability for input ψ.
+  Prove or disprove that every E ∈ 𝓔 satisfies p(ψ) = 0 for all unit ψ ∈ H
+  and admits a single linear isometry V : H → K such that
+    V U_in(t) = U_out(t) V  for all time translations t ∈ ℝ,
+    (Φ ⊗ id_R)(ρ) = (V ⊗ I_R)ρ(V† ⊗ I_R)
+  for every finite-dimensional reference R and every density operator ρ on H ⊗ R.
 
 exact-ads-cft
   For each finite N ≥ 2 at matched couplings, the independently constructed
@@ -317,13 +310,6 @@ heavy-neutrino-baryogenesis
   inverse decay, washout and lepton-to-baryon conversion in an expanding radiation
   bath yield a limiting baryon number per photon in the supplied positive
   interval, starting in thermal equilibrium with zero baryon asymmetry.
-
-strong-cp
-  There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
-  nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare
-  angle θ, each global vacuum minimum satisfies θ + arg det(MᵤM_d) + a = 0 mod 2π.
-  At each minimum the neutron electric dipole moment obeys an independently fixed
-  experimental upper bound.
 
 cosmological-horizon
   Let a future-complete observer in a spacetime without an AdS boundary approach
