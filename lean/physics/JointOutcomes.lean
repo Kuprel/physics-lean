@@ -61,31 +61,7 @@ variable {n m : ℕ} (X : Complete (observed D a) n) (Y : Complete (observed D b
   (record : Recorded D ha hb)
 
 def joint : Joint X Y (observed D (a*b)) where
-  E := {
-    left := (experiment D u).left
-    right := (experiment D u).right
-    read := fun x i => X.p i x.val
-    bit := fun y j => Y.p j y.val
-    both := fun z i j => (experiment D u).both z ⟨_,X.test i⟩ ⟨_,Y.test j⟩
-    probLeft := fun x i => (observed D a).valid _ (X.test i) x.property
-    probBit := fun y j => (observed D b).valid _ (Y.test j) y.property
-    yes := fun z i j => (experiment D u).yes z ⟨_,X.test i⟩ ⟨_,Y.test j⟩
-    no := fun z i j => (experiment D u).no z ⟨_,X.test i⟩ ⟨_,Y.test j⟩ }
-  left := fun _ _ => rfl
-  right := fun _ _ => rfl
-  table := fun i j => table L ha hb (X.p i) (Y.p j)
-  both := fun z i j => diagonal L ha hb _ _ z.val (true,true)
-  prepare := independent D u
-  retain := by
-    intro z i
-    have cases := condition D u z ⟨_,X.test i⟩
-    constructor
-    · intro pos
-      obtain ⟨y,h⟩ := cases.1 pos
-      exact ⟨y,fun j => h ⟨_,Y.test j⟩⟩
-    · intro lt
-      obtain ⟨y,h⟩ := cases.2 lt
-      exact ⟨y,fun j => h ⟨_,Y.test j⟩⟩
+  toCoupling := coupling D u X Y
   record := fun i j => record _ (X.test i) _ (Y.test j)
 
 def Available : Prop :=
@@ -102,7 +78,7 @@ def pair (avail : Available D) (bit : Complete (observed D 2) 2) :
   joint D (avail 2 (by decide)).1 bit bit (avail 2 (by decide)).2
 
 theorem pair_matches (avail : Available D) (bit : Complete (observed D 2) 2) :
-    PairRecords.Matches D bit (pair D avail bit) :=
+    PairRecords.Matches D bit (pair D avail bit).toCoupling :=
   fun k i j => (ProductLimits.read ((Laboratory.pair L).table (PairRecords.probes L k))
     (bit.p i) (bit.p j)).symm
 end

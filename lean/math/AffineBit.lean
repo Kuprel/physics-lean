@@ -131,10 +131,17 @@ open BallFromSymmetry Metric
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] {S : Set V}
 
+/-- Transitivity on extreme points, without any topology on the motions. -/
+def PureTransitive (S : Set V) : Prop :=
+  ∀ a ∈ S.extremePoints ℝ, ∀ b ∈ S.extremePoints ℝ, ∃ g : Symmetry S, g.val a = b
+
 /-- pure-state reachability includes a continuous path from the identity. -/
 def SmoothlyTransitive (S : Set V) : Prop :=
   ∀ a ∈ S.extremePoints ℝ, ∀ b ∈ S.extremePoints ℝ,
     ∃ g : Symmetry S, Joined 1 g ∧ g.val a = b
+
+theorem SmoothlyTransitive.endpoints (paths : SmoothlyTransitive S) : PureTransitive S :=
+  fun a ha b hb => (paths a ha b hb).imp fun _ h => h.2
 
 /-- The coordinates are centered at a fixed point and turn every symmetry
 into an orthogonal map. -/
@@ -148,15 +155,11 @@ structure Round (S : Set V) (c : V) (r : ℝ)
 
 /-- From a compact affine state space to a Euclidean ball. The linear ball
 theorem may choose its own center, so we transport that point back as well. -/
-theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
-    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      PreparationRules.forgotten t a b ∈ e '' S)
-    (hS : IsCompact S) (hi : (interior S).Nonempty)
-    (h4 : SmoothlyTransitive S) (hu : BitAxioms.SureYesIsUnique S) :
+theorem round_of_transitive (hS : IsCompact S) (hi : (interior S).Nonempty)
+    (hc : Convex ℝ S) (h4 : PureTransitive S) (hu : BitAxioms.SureYesIsUnique S) :
     ∃ c r T, Round S c r T := by
   have := symmetry_topologicalGroup hS hi
   have := symmetry_compactSpace hS hi
-  have hc := convex_from_odds e he hmix
   obtain ⟨p, _, hp⟩ := fixed_state hS hi hc
   let F := toCoordinates (LinearEquiv.refl ℝ V) p
   have hint : (interior (F '' S)).Nonempty := by
@@ -168,7 +171,7 @@ theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he
     have h := extremePoints_toCoordinates_subset (LinearEquiv.refl ℝ V) p S
     obtain ⟨x, hx, rfl⟩ := h ha
     obtain ⟨y, hy, rfl⟩ := h hb
-    obtain ⟨g, _, hg⟩ := h4 x hx y hy
+    obtain ⟨g, hg⟩ := h4 x hx y hy
     exact ⟨g, (centered_action hp g x).trans (by rw [hg]; rfl)⟩
   obtain ⟨B, d, r, hr, hsym, hpos, hinv, hd, hb⟩ :=
     BitAxioms.bit_is_a_ball_from_axioms (linearPart S)
@@ -192,6 +195,15 @@ theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he
       sq_norm_toCoordinates B T hT]
     change B (x - p - d) (x - p - d) ≤ _ ↔ _
     rw [show x - p - d = x - (d + p) by abel]
+
+/-- Affine readings and paths give the hypotheses of the geometric result. -/
+theorem affine_ball {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
+    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (hS : IsCompact S) (hi : (interior S).Nonempty)
+    (h4 : SmoothlyTransitive S) (hu : BitAxioms.SureYesIsUnique S) :
+    ∃ c r T, Round S c r T :=
+  round_of_transitive hS hi (convex_from_odds e he hmix) h4.endpoints hu
 
 open ThreeDimensions Matrix
 open scoped Matrix

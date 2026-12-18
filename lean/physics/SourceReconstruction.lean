@@ -39,10 +39,10 @@ open Theory.Laboratory
 
 omit [FiniteDimensional ℝ V] in
 theorem exact_of_limits (T : Laboratory.Tomography F) (L : Labs T) (C : WeightedChart (F 2) S)
-    (D : Dynamics L) (a6 : Axioms.BitCompleteness (observed D 2))
+    (D : Dynamics L) (a7 : Axioms.A7 (observed D 2))
     (closed : TestLimits (observed D 2)) (cal : Calibrated T L C) :
     Laboratory.ExactBitTests L C :=
-  exact_of_available T L C D (available_of_limits (observed D 2) a6.approx closed) cal
+  exact_of_available T L C D (available_of_limits (observed D 2) a7 closed) cal
 
 section Project
 open Theory.Laboratory Theory.Symmetries Theory.BitCoords
@@ -103,7 +103,7 @@ variable (T : Laboratory.Tomography F) (L : Labs T) (C : WeightedChart (F 2) S)
 
 local notation "M₀" => counted L C h1 (chart_mix C) cont stable
   (paths_of_sector reach lift)
-  (BinaryDiscrimination.sure_yes D C a6 cal rem)
+  (BinaryDiscrimination.sure_yes D C a6 cal (BinarySubspaces.of_subspaces _ rem))
   (positive_of_approximation T L C D a6.approx cal) faces same action locality
 
 /-- Alternative for an independently chosen chart and a control group
@@ -130,17 +130,45 @@ open scoped Matrix.Norms.Elementwise
 
 universe u
 
-/-- In a nontrivial measured bit family the new BitCompleteness starts the readout.
-Only the normalized A3 records and the omission axioms are needed beyond
-the measurements here. No geometry or reversible controls are used. -/
+/-- Start from one sharp bit readout, form products and restrict tests to
+successive faces. Neither extending nor restricting controls is needed. -/
 theorem Measurements.proper_level_faces {F : ℕ → System} (m : Measurements F)
     (a6 : BitCompleteness (observed m.D 2)) (outcomes : JointOutcomes.Available m.D)
-    (rem : TestExtension.Subspaces (observed m.D)) (k : ℕ) (hk : 1 ≤ k) :
+    (rem : MeasurementMixtures.Faces (observed m.D)) (k : ℕ) (hk : 1 ≤ k) :
     ∃ p ∈ (observed m.D (k+1)).effects, ∃ j,
       OmissionFace (observed m.D k) (observed m.D (k+1)) p j ∧
       ∃ x ∈ (observed m.D (k+1)).states, p x = 1 :=
   CompleteReadouts.witnessed _ rem (m.bit a6)
     (JointOutcomes.append m.D outcomes _) k hk
+
+/-- Agreement on the preparation basis extends to every correlated input.
+Only the two-bit recording is needed for this comparison. -/
+theorem Measurements.comparePair {F : ℕ → System} (m : Measurements F)
+    (complete : BitCompleteness (observed m.D 2))
+    (units : LaboratoryPairs.Units m.L (a := 2) (b := 2) (by decide) (by decide))
+    (record : JointOutcomes.Recorded m.D (a := 2) (b := 2) (by decide) (by decide)) :
+    let bit := m.bit complete
+    let pair := JointOutcomes.joint m.D units bit bit record
+    PairRecords.Matches m.D bit pair.toCoupling ∧
+    ∀ (z : (observed m.D 4).states) i j,
+      pair.E.both z i j = PairRecords.cell m.D bit i j z.val := by
+  intro bit pair
+  have agree : PairRecords.Matches m.D bit pair.toCoupling :=
+    fun k i j => (ProductLimits.read ((Laboratory.pair m.L).table (PairRecords.probes m.L k))
+      (bit.p i) (bit.p j)).symm
+  exact ⟨agree,PairRecords.everywhere _ _ _ agree⟩
+
+/-- With an implemented action in a given chart, idle extensions on the
+two sides realize independent local changes. -/
+theorem locality_of_idle {F : ℕ → System} {T : Tomography F} {L : Labs T} (D : Dynamics L)
+    {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Group G] [Group H]
+    {S : Set V} (C : WeightedChart (F 2) S) (hi : (interior S).Nonempty)
+    (ρ : G →* (V →L[ℝ] V)) (action : PairAction C (Laboratory.pair L) H)
+    (bit : ∀ g, liftChange C hi ρ g ∈ (observed D 2).changes)
+    (physical : PairOperators.Realizes D C action)
+    (idle : IdleExtensions (tables L) (observed D)) :
+    LocalChanges C (Laboratory.pair L) hi action ρ :=
+  PairOperators.locality D C hi action (idle.1 0) idle.2 bit physical
 
 /-- Laboratory data before any dimension count. The bit, its chart and
 its complete readout are built from the same finite experiment. -/
@@ -170,11 +198,11 @@ theorem append : CompleteReadouts.Append (observed s.m.D) (s.m.bit s.a6) :=
 
 def joint := JointOutcomes.pair s.m.D s.outcomes (s.m.bit s.a6)
 
-theorem comparePair : PairRecords.Matches s.m.D (s.m.bit s.a6) s.joint :=
-  JointOutcomes.pair_matches s.m.D s.outcomes _
+theorem comparePair : PairRecords.Matches s.m.D (s.m.bit s.a6) s.joint.toCoupling :=
+  (s.m.comparePair s.a6 (s.outcomes 2 (by decide)).1 (s.outcomes 2 (by decide)).2).1
 
 theorem yes : BitAxioms.SureYesIsUnique s.m.reduction.states :=
-  BinaryDiscrimination.sure_yes s.m.D s.m.reduction.chart s.a6 s.m.calibrated s.rem
+  BinaryDiscrimination.sure_yes s.m.D s.m.reduction.chart s.a6 s.m.calibrated (BinarySubspaces.of_subspaces _ s.rem)
 
 /-- The orbit of the measured pure bit states is determined by the controls. -/
 theorem single : OneSector s.m.reduction.states (ControlAssumptions.controlOrbit s.ρ) :=
@@ -182,12 +210,12 @@ theorem single : OneSector s.m.reduction.states (ControlAssumptions.controlOrbit
 
 theorem locality : LocalChanges s.m.reduction.chart (Laboratory.pair s.m.L)
     s.m.reduction.shape.2 s.action s.ρ :=
-  PairOperators.locality s.m.D _ _ s.action (s.idle.1 0) s.idle.2 s.bitControl s.physical
+  locality_of_idle s.m.D _ _ s.ρ s.action s.bitControl s.physical s.idle
 
 theorem normalized_pair : (observed s.m.D 4).states =
     PairTables.normalized s.m.reduction.chart (Laboratory.pair s.m.L) := by
-  have h := CalibratedPair.total s.m.D _ s.joint s.m.reduction.chart s.m.calibrated
-    (PairRecords.products s.m.D _ s.joint s.comparePair)
+  have h := CalibratedPair.total s.m.D _ s.joint.toCoupling s.m.reduction.chart s.m.calibrated
+    (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair)
   change {x ∈ (F 4).cone | (s.m.L.tests 4).total x = 1} = _
   rw [h]
   rfl
@@ -195,16 +223,16 @@ theorem normalized_pair : (observed s.m.D 4).states =
 def model :=
   ObservableReconstruction.model s.ρ s.m.reduction.chart s.m.reduction.shape s.stable
     s.action s.a11 s.m.D s.a6 s.m.calibrated
-    (CompleteReadouts.faces s.m.D s.rem (s.m.bit s.a6) s.append)
+    (CompleteReadouts.faces s.m.D (TestExtension.faces _ s.rem) (s.m.bit s.a6) s.append)
     (Classical.choose (CalibratedPair.pair_face s.m.D _ s.joint s.m.reduction.chart
-      s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint s.comparePair)))
+      s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair)))
     s.locality s.yes
 
 /-- The pole is the first measured outcome in the very same readout. -/
 theorem measured : homog s.m.reduction.chart s.model.shared.test =
     (s.m.bit s.a6).p 0 :=
   (Classical.choose_spec (CalibratedPair.pair_face s.m.D _ s.joint s.m.reduction.chart
-    s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint s.comparePair))).2.2
+    s.m.calibrated s.rem (PairRecords.products s.m.D _ s.joint.toCoupling s.comparePair))).2.2
 
 theorem extend (K : s.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ)) (hk : Coordinates s.model K) :
     SwapCnot.Extends (s.model.states K) (linearMaps (s.model.changes K)) :=
@@ -242,7 +270,7 @@ theorem reconstructed_readings :
   refine ReadoutReconstruction.all_levels E.m.D E.ρ E.m.reduction.chart E.m.reduction.shape
     E.stable E.action E.a11 E.a6 E.m.calibrated E.rem
     (E.m.bit E.a6) E.append E.joint
-    (PairRecords.products E.m.D _ E.joint E.comparePair)
+    (PairRecords.products E.m.D _ E.joint.toCoupling E.comparePair)
     E.locality E.a10 E.a2 E.extend E.paths ?_ E.idle
   intro K hk J ho hj
   exact MeasuredRegisters.records E.m.D _ hk.ball

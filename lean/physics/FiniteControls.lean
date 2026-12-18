@@ -28,19 +28,8 @@ local notation "H" => (ModelOperations.Operations.changes (O 4))ˣ
 they act on actual preparations. -/
 theorem stable (ρ : G →* (m.Space →L[ℝ] m.Space)) (a10 : ClosedControls.actual m ρ) (g : G) :
     ρ g '' m.reduction.states ⊆ m.reduction.states := by
-  rintro _ ⟨v,hv,rfl⟩
-  obtain ⟨x,hx,eq⟩ := m.reduction.image.symm.subset (mem_image_of_mem _ hv)
-  let B := bitEquiv C m.reduction.shape.2
-  let f := liftChange C m.reduction.shape.2 ρ g
-  have allowed : f ∈ (O 2).changes := (a10.2 _).mpr ⟨g,rfl⟩
-  have read : (C).coords (f x) = (1,ρ g v) := by
-    change B (B.symm (LinearMap.prodMap LinearMap.id (ρ g).toLinearMap ((C).coords x))) = _
-    rw [B.apply_symm_apply,eq]
-    rfl
-  obtain ⟨w,hw,ew⟩ := m.reduction.image.subset ⟨_,moves _ allowed hx,read⟩
-  have same : w = ρ g v := congrArg Prod.snd ew
-  rw [← same]
-  exact hw
+  exact stable_of_lifts (O 2) C m.reduction.shape.2 m.reduction.image ρ
+    (fun u => (a10.2 _).mpr ⟨u,rfl⟩) g
 
 def action : H →* (V ≃ₗ[ℝ] V) where
   toFun g := LinearEquiv.ofLinearMap g.val.val g.inv.val
@@ -69,7 +58,7 @@ def pair : PairAction C (Laboratory.pair m.L) H where
   act := action m
   cone := cone m
   weight := by
-    have h := CalibratedPair.total m.D _ (JointOutcomes.pair m.D records (m.bit a6))
+    have h := CalibratedPair.total m.D _ (JointOutcomes.pair m.D records (m.bit a6)).toCoupling
       C m.calibrated (PairRecords.products m.D _ _
         (JointOutcomes.pair_matches m.D records (m.bit a6)))
     rw [← h]

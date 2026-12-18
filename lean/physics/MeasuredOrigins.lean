@@ -21,7 +21,6 @@ def recenter (c : r.Reduction) (p : c.plane) : r.Reduction where
   states := (fun x => x - p) '' c.states
   chart := shifted c.chart p
   shape := shift_shape p c.shape
-  weight := c.weight
   image := (ProbabilityChart.unit_iff (r.L.tests 2).weight (shifted c.chart p)).mpr
     ((ProbabilityChart.unit_iff (r.L.tests 2).weight c.chart).mp c.image)
   decode := c.decode.comp (AffineEquiv.constVAdd ℝ c.plane p).toAffineMap

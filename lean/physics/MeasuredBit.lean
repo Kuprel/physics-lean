@@ -32,7 +32,6 @@ structure Reduction where
   states : Set plane
   chart : WeightedChart (F 2) states
   shape : FiniteShape states
-  weight : (WeightedReachability.weight chart).total = (m.L.tests 2).total
   image : chart.coords '' (observed m.D 2).states = (fun v => ((1 : ℝ),v)) '' states
   decode : plane →ᵃ[ℝ] EuclideanSpace ℝ (Fin m.n)
   faithful : Function.Injective decode
@@ -40,9 +39,9 @@ structure Reduction where
     decode (chart.coords x.val).2 = BitGeometry.points m.E m.tests x
 
 theorem exists_reduction : Nonempty m.Reduction := by
-  obtain ⟨plane,states,chart,shape,weight,image,a,inj,eq⟩ :=
+  obtain ⟨plane,states,chart,shape,_,image,a,inj,eq⟩ :=
     ProbabilityChart.measured (m.L.tests 2).weight m.E m.tests m.p m.reads m.a4 m.a5
-  exact ⟨⟨plane,states,chart,shape,weight,image,a,inj,eq⟩⟩
+  exact ⟨⟨plane,states,chart,shape,image,a,inj,eq⟩⟩
 end ReferenceBit
 
 /-- Choose the origin together with the controls. An arbitrary reduction

@@ -80,11 +80,11 @@ include cal measured ball pole_eq in
 readout. The reduced bit chart carries the reference for both ports. -/
 theorem extension {G : Set (Module.End ℝ (Pair 2))}
     (rem : TestExtension.Subspaces (observed D)) (restrict : RestrictsTwice (observed D))
-    (agree : PairRecords.Matches D X J)
+    (agree : PairRecords.Matches D X J.toCoupling)
     (chart : PairExtensions.Presentation (observed D 4) (pairTriple C (Laboratory.pair L) K) G) :
     Extends (pairStates C (Laboratory.pair L) K) G := by
   let Z := pairTriple C (Laboratory.pair L) K
-  have total := CalibratedPair.total D X J C cal (PairRecords.products D X J agree)
+  have total := CalibratedPair.total D X J.toCoupling C cal (PairRecords.products D X J.toCoupling agree)
   have unit (x) (hx : x ∈ (observed D 4).states) :
       PairTables.total C (Laboratory.pair L) x = 1 := by rw [← total]; exact hx.2
   have base : (observed D 4).states = normalized C (Laboratory.pair L) := by
@@ -96,7 +96,7 @@ theorem extension {G : Set (Module.End ℝ (Pair 2))}
       (z) (hz : z ∈ (observed D 4).states) :
       Q.p i z = 0 ↔ weight (Z z) (axis j) (axis k) = 0 := by
     have eq := hq i ⟨z,hz⟩
-    rw [h,PairRecords.everywhere D X J agree] at eq
+    rw [h,PairRecords.everywhere D X J.toCoupling agree] at eq
     have odds_eq := odds_pairTriple C (Laboratory.pair L) K (unit z hz)
       (yes (axis j)) (yes (axis k))
     rw [odds_yes,pairOdds_apply,axes D X C cal M measured K ball pole_eq,

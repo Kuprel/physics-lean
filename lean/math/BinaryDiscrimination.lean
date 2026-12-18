@@ -36,5 +36,26 @@ theorem of_compact {W : Type*} [AddCommGroup W] [Module ℝ W] (O : Operations W
   have gx := (O.valid _ hg hx).1
   have gy := (O.valid _ hg hy).2
   exact ⟨g,hg,by linarith,by linarith⟩
+
+/-- In a convex set, sharp discrimination on available tests is equivalent
+to the same property for every bounded linear rule. Separate the midpoint
+of a putative face from a zero and use the upper bound at both ends. -/
+theorem singleton_iff {W : Type*} [AddCommGroup W] [Module ℝ W] (O : Operations W)
+    (mix : Convex ℝ O.states) (approx : OperationalProperties.Approximation O)
+    (attain : Attains O) :
+    (∀ g ∈ O.effects, (∃ z ∈ O.states, g z = 0) → {x ∈ O.states | g x = 1}.Subsingleton) ↔
+    ∀ e : Module.Dual ℝ W, MapsTo e O.states (Icc 0 1) →
+      (∃ z ∈ O.states, e z = 0) → {x ∈ O.states | e x = 1}.Subsingleton := by
+  constructor
+  · rintro single e valid ⟨z,hz,ez⟩ x ⟨hx,ex⟩ y ⟨hy,ey⟩
+    let m := (1/2:ℝ) • x + (1/2:ℝ) • y
+    have hm : m ∈ O.states := mix hx hy (by norm_num) (by norm_num) (by norm_num)
+    have em : e m = 1 := by norm_num [m,ex,ey]
+    obtain ⟨g,hg,gz,gm⟩ := approx.distinguish attain valid hz hm ez em
+    have gx := (O.valid g hg hx).2
+    have gy := (O.valid g hg hy).2
+    simp only [m,map_add,map_smul,smul_eq_mul] at gm
+    exact single g hg ⟨z,hz,gz⟩ ⟨hx,by linarith⟩ ⟨hy,by linarith⟩
+  · exact fun single g hg => single g (O.valid g hg)
 end
 end Theory.BinaryDiscrimination

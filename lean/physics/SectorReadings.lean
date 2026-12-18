@@ -17,7 +17,7 @@ theorem laboratory [FiniteDimensional ℝ V] {F : ℕ → StateCount.System}
     {T : Tomography F} {L : Labs T} (C : WeightedChart (F 2) S) (D : Dynamics L)
     (shape : FiniteShape S) (a6 : Axioms.BitCompleteness (observed D 2))
     (cal : UnitOnBase (L.tests 2).weight C)
-    (rem : TestExtension.Subspaces (observed D)) (read : Resolved S label)
+    (rem : BinarySubspaces.ZeroFaces (observed D)) (read : Resolved S label)
     (move : ∃ a ∈ S.extremePoints ℝ, ∃ b ∈ S.extremePoints ℝ, a ≠ b ∧ label a = label b) :
     ConstantLabel (S.extremePoints ℝ) label := by
   obtain ⟨a,ha,b,hb,ne,eq⟩ := move

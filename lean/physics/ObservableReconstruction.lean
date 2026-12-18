@@ -48,7 +48,7 @@ def model (yes : BitAxioms.SureYesIsUnique S) : Model σ S F H where
 variable (rem : TestExtension.Subspaces (observed D))
 
 local notation "M₀" => model ρ C shape stable A a11 D a6 cal faces same locality
-  (BinaryDiscrimination.sure_yes D C a6 cal rem)
+  (BinaryDiscrimination.sure_yes D C a6 cal (BinarySubspaces.of_subspaces _ rem))
 
 /-- All levels are reconstructed for the original laboratory family. -/
 theorem quantum_theory (a10 : Axioms.ClosedControls ρ)

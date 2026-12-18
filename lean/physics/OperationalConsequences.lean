@@ -28,12 +28,8 @@ on the same pair, without assuming closure of all available tests. -/
 theorem BitCompleteness.distinguish (h : BitCompleteness O) {e : Module.Dual ℝ V}
     (valid : MapsTo e O.states (Icc 0 1)) {x y : V}
     (hx : x ∈ O.states) (hy : y ∈ O.states) (ex : e x = 0) (ey : e y = 1) :
-    ∃ g ∈ O.effects, g x = 0 ∧ g y = 1 := by
-  apply h.attain x hx y hy
-  intro ε hε
-  obtain ⟨f,hf,close⟩ := h.approx e valid ε hε
-  exact ⟨f,hf,by linarith [(abs_lt.mp (close x hx)).2],
-    by linarith [(abs_lt.mp (close y hy)).1]⟩
+    ∃ g ∈ O.effects, g x = 0 ∧ g y = 1 :=
+  h.approx.distinguish h.attain valid hx hy ex ey
 end Apparatus
 
 section Composite
@@ -43,7 +39,7 @@ variable {S B J T U : Type*} (E : StateFromTests.Experiment S B J T U)
 /-- The finite list contains an actual test with two different readings. -/
 theorem BitCoordinates.distinguishes (h : BitCoordinates E tests) :
     ∃ x y i, E.bit x (tests i) ≠ E.bit y (tests i) := by
-  letI := h.2
+  let _ := h.2
   obtain ⟨x,y,ne⟩ := exists_pair_ne B
   obtain ⟨i,diff⟩ := Function.ne_iff.mp (h.1.ne ne)
   exact ⟨x,y,i,diff⟩

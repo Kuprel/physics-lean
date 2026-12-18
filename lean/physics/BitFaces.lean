@@ -10,18 +10,11 @@ open Set Axioms ModelOperations StateFromTests
 
 theorem unique_of_omission {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W] (L : Operations V) (R : Operations W)
-    (p e : Module.Dual ℝ W) (j : V →ₗ[ℝ] W) (face : OmissionFace L R p j)
+    (p e : Module.Dual ℝ W) (j : V →ₗ[ℝ] W) (face : A18 L R p j)
     (single : L.states.Subsingleton) (complement : ∀ x ∈ R.states, p x = 1 - e x)
     {y : W} (hy : y ∈ R.states) (yes : e y = 1) :
-    {x ∈ R.states | e x = 1} = {y} := by
-  have eq : {x ∈ R.states | e x = 1} = ⇑j '' L.states := by
-    rw [face.2]
-    ext x
-    refine and_congr_right fun hx => ?_
-    rw [complement x hx,sub_eq_zero,eq_comm]
-  refine Set.Subsingleton.eq_singleton_of_mem ?_ (show y ∈ {x ∈ R.states | e x = 1} from ⟨hy,yes⟩)
-  rw [eq]
-  exact single.image _
+    {x ∈ R.states | e x = 1} = {y} :=
+  unique_of_image L R p e j face single complement hy yes
 
 theorem omission : OmissionFace one bit omitTest corner := by
   refine ⟨subsingleton_singleton.injOn _,?_⟩

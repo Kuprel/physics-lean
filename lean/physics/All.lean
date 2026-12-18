@@ -126,7 +126,6 @@ import physics.PairOmissions
 import physics.PairOperators
 import physics.PairReadings
 import physics.PairReadout
-import physics.PairRecords
 import physics.PartialReadings
 import physics.ParticleReadings
 import physics.PhotonSource

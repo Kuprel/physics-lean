@@ -46,7 +46,7 @@ variable {V G H I : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (bit : CompleteReadouts.Complete (observed D 2) 2)
   (append : CompleteReadouts.Append (observed D) bit)
   (joint : CompleteReadouts.Joint bit bit (observed D 4))
-  (product : CalibratedPair.Products D bit joint)
+  (product : CalibratedPair.Products D bit joint.toCoupling)
   (locality : LocalChanges C (Laboratory.pair L) shape.2 A ρ)
 
 include shape a6 cal rem in
@@ -56,12 +56,12 @@ theorem one_sector (read : SectorReadings.Resolved S label)
     {a b : V} (ha : a ∈ S.extremePoints ℝ) (hb : b ∈ S.extremePoints ℝ)
     (ne : a ≠ b) (eq : label a = label b) : ConstantLabel (S.extremePoints ℝ) label :=
   SectorReadings.from_pair label shape (convex_of_image (A := F 2) C.coords C.image)
-    (BinaryDiscrimination.sure_yes D C a6 cal rem) read ha hb ne eq
+    (BinaryDiscrimination.sure_yes D C a6 cal (BinarySubspaces.of_subspaces _ rem)) read ha hb ne eq
 
 local notation "M₀" => ObservableReconstruction.model ρ C shape stable A a11 D
-  a6 cal (CompleteReadouts.faces D rem bit append)
+  a6 cal (CompleteReadouts.faces D (TestExtension.faces _ rem) bit append)
   (Classical.choose (CalibratedPair.pair_face D bit joint C cal rem product))
-  locality (BinaryDiscrimination.sure_yes D C a6 cal rem)
+  locality (BinaryDiscrimination.sure_yes D C a6 cal (BinarySubspaces.of_subspaces _ rem))
 
 /-- The test-limit conclusion holds at every positive size, including
 the bit. All operational hypotheses refer to the original observations. -/

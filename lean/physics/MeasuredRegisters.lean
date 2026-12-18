@@ -1,7 +1,7 @@
 import math.RegisterObservations
 import math.MeasuredRegisters
 import physics.ReadoutReconstruction
-import physics.PairRecords
+import math.PairProbes
 
 namespace Theory.MeasuredRegisters
 noncomputable section

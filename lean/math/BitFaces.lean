@@ -15,6 +15,23 @@ namespace Theory.BitFaces
 noncomputable section
 open Set ModelOperations StateFromTests
 
+/-- A singleton zero face is enough. No injectivity assumption on its parametrization is needed. -/
+theorem unique_of_image {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup W] [Module ℝ W] (L : Operations V) (R : Operations W)
+    (p e : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
+    (image : ⇑j '' L.states = {x ∈ R.states | p x = 0})
+    (single : L.states.Subsingleton) (complement : ∀ x ∈ R.states, p x = 1 - e x)
+    {y : W} (hy : y ∈ R.states) (yes : e y = 1) :
+    {x ∈ R.states | e x = 1} = {y} := by
+  have eq : {x ∈ R.states | e x = 1} = ⇑j '' L.states := by
+    rw [image]
+    ext x
+    refine and_congr_right fun hx => ?_
+    rw [complement x hx,sub_eq_zero,eq_comm]
+  refine Set.Subsingleton.eq_singleton_of_mem ?_ (show y ∈ {x ∈ R.states | e x = 1} from ⟨hy,yes⟩)
+  rw [eq]
+  exact single.image _
+
 abbrev Plane := Fin 2 → ℝ
 abbrev W := ℝ × Plane
 def square := Icc (0 : Plane) 1

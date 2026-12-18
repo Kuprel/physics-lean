@@ -18,44 +18,48 @@ open Set StateCount Laboratory Reconstruction PairTables
 variable {F : ℕ → StateCount.System} {T : Tomography F}
     {L : Labs T} (D : Dynamics L)
 
-/-- Apply just the OmissionFace clause of the family subspace rule to this
-particular readout. No assumption about the other available tests. -/
-theorem omit_complement (rem : TestExtension.Subspaces (observed D))
-    (e : Module.Dual ℝ (F 2).Space) (he : e ∈ (observed D 2).effects)
-    {x y : (F 2).Space} (hx : x ∈ (observed D 2).states) (no : e x = 0)
-    (hy : y ∈ (observed D 2).states) (yes : e y = 1) :
-    ∃ j, Axioms.OmissionFace (observed D 1) (observed D 2) ((L.tests 2).total - e) j := by
-  let p := (L.tests 2).total - e
-  have hp : p ∈ (observed D 2).effects := (L.tests 2).complement e he
-  have read (a) (ha : a ∈ (observed D 2).states) : p a = 1 - e a := by
-    change (L.tests 2).total a - e a = _
-    rw [show (L.tests 2).total a = 1 from ha.2]
-  obtain ⟨j,h15,_⟩ := rem 1 le_rfl ![x,y] ![p,e]
+/-- Only the zero face of a complement in a sharp two-outcome readout
+is needed. Its parametrization need not be injective. -/
+def ZeroFaces (O : QuantumTheory.Family F) : Prop :=
+  ∀ e ∈ (O 2).effects, ∀ p ∈ (O 2).effects, (∀ x ∈ (O 2).states, p x = 1 - e x) →
+    ∀ x ∈ (O 2).states, e x = 0 → ∀ y ∈ (O 2).states, e y = 1 →
+    ∃ j, Axioms.A18 (O 1) (O 2) p j
+
+theorem of_faces (O : QuantumTheory.Family F) (rem : MeasurementMixtures.Faces O) :
+    ZeroFaces O := by
+  intro e he p hp read x hx no y hy yes
+  obtain ⟨j,face⟩ := rem 1 le_rfl ![x,y] ![p,e]
     (by intro i; fin_cases i; exact hx; exact hy)
     (by intro i; fin_cases i; exact hp; exact he)
     (by intro i j; fin_cases i <;> fin_cases j <;> simp [read x hx,read y hy,no,yes])
     (by intro a ha; simp [Fin.sum_univ_two,read a ha])
-  exact ⟨j,h15⟩
+  exact ⟨j,face.identify.2⟩
+
+theorem of_subspaces (O : QuantumTheory.Family F) (rem : TestExtension.Subspaces O) :
+    ZeroFaces O :=
+  of_faces O (TestExtension.faces O rem)
 
 /-- Uniqueness for the original lab tests, before introducing the chart,
 test limit closure or pure-state reachability. -/
-theorem unique_yes (rem : TestExtension.Subspaces (observed D))
+theorem unique_yes (rem : ZeroFaces (observed D))
     (e : Module.Dual ℝ (F 2).Space) (he : e ∈ (observed D 2).effects)
     (no : ∃ x ∈ (observed D 2).states, e x = 0) :
     {y ∈ (observed D 2).states | e y = 1}.Subsingleton := by
   obtain ⟨x,hx,h0⟩ := no
   intro y hy z hz
-  obtain ⟨j,h15⟩ := omit_complement D rem e he hx h0 hy.1 hy.2
-  refine OrderedLaboratories.single_level_face (observed D 2) (observed D 1)
-    (one_state D) e _ j h15 ?_ hy hz
-  intro a ha
-  exact congrArg (· - e a) (show (L.tests 2).total a = 1 from ha.2)
+  let p := (L.tests 2).total - e
+  have hp : p ∈ (observed D 2).effects := (L.tests 2).complement e he
+  have read (a) (ha : a ∈ (observed D 2).states) : p a = 1 - e a :=
+    congrArg (· - e a) (show (L.tests 2).total a = 1 from ha.2)
+  obtain ⟨j,image⟩ := rem e he p hp read x hx h0 y hy.1 hy.2
+  exact OrderedLaboratories.single_level_face (observed D 2) (observed D 1)
+    (one_state D) e p j image read hy hz
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {S : Set V} (C : WeightedChart (F 2) S)
 
 /-- The same uniqueness in the coordinates used by the counted model. -/
-theorem single_level_face (rem : TestExtension.Subspaces (observed D))
+theorem single_level_face (rem : ZeroFaces (observed D))
     (cal : UnitOnBase (L.tests 2).weight C) : Single L C := by
   rintro e he ⟨a,ha,h0⟩ b ⟨hb,hb1⟩ c ⟨hc,hc1⟩
   obtain ⟨x,hx,ex⟩ := preparation D C cal ha

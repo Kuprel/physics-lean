@@ -52,6 +52,31 @@ theorem positive {K : Set V} (w : Module.Dual ℝ V) (hw : ∀ y ∈ K, w y = 1)
   obtain ⟨t,ht,y,hy,rfl⟩ := hx
   rw [map_smul,smul_eq_mul,hw _ hy,mul_one]
   exact ht.lt_of_ne' (by rintro rfl; exact hn (zero_smul _ _))
+/-- Convex mixtures in a normalized slice are exactly addition in its cone.
+No closure in a topology, finite dimension or selection of joint marginals
+enters the equivalence. -/
+theorem cone_iff {K : Set V} (w : Module.Dual ℝ V) (hw : ∀ y ∈ K, w y = 1) :
+    K.Nonempty ∧ Convex ℝ K ↔
+    (0 : V) ∈ cone K ∧ (∀ x ∈ cone K, ∀ y ∈ cone K, x + y ∈ cone K) ∧
+    (∀ x ∈ cone K, ∀ t : ℝ, 0 ≤ t → t • x ∈ cone K) ∧
+    ∀ x ∈ cone K, x ≠ 0 → 0 < w x := by
+  constructor
+  · rintro ⟨ne,cv⟩
+    exact ⟨zero ne,fun _ hx _ hy => plus cv hx hy,fun _ hx _ ht => scale hx ht,
+      fun _ hx hn => positive w hw hx hn⟩
+  · rintro ⟨⟨_,_,x,hx,_⟩,add,_,_⟩
+    refine ⟨⟨x,hx⟩,?_⟩
+    intro a ha b hb r t hr ht h
+    refine (normalized w hw).mp ⟨add _ ⟨r,hr,a,ha,rfl⟩ _ ⟨t,ht,b,hb,rfl⟩,?_⟩
+    simpa [hw a ha,hw b hb] using h
+
+/-- A linear weight strictly separates the nonzero rays from their negatives. -/
+theorem pointed {K : Set V} (w : Module.Dual ℝ V) (hw : ∀ y ∈ K, w y = 1)
+    {x : V} (hx : x ∈ cone K) (hn : -x ∈ cone K) : x = 0 := by
+  by_contra h
+  have hneg := positive w hw hn (neg_ne_zero.mpr h)
+  rw [map_neg] at hneg
+  exact (not_lt_of_ge (positive w hw hx h).le) (neg_pos.mp hneg)
 end Cone
 
 variable {S B J T U : Type*} (E : Experiment S B J T U)
@@ -101,6 +126,32 @@ theorem data_swap (z : J) (i : Option T) (j : Option U) :
 
 def left (p : Joint T U) : Local T := fun i => p i none
 def right (p : Joint T U) : Local U := p none
+
+/-- Projecting the normalized joint tables gives exactly the realizable
+local rows. Surjectivity of the corresponding marginal suffices. -/
+theorem right_image (onto : Function.Surjective E.right) :
+    right '' cone (range (data E)) = cone (range (row ∘ E.bit)) := by
+  ext p
+  constructor
+  · rintro ⟨_,⟨r,hr,_,⟨z,rfl⟩,rfl⟩,rfl⟩
+    exact ⟨r,hr,_,mem_range_self (E.right z),rfl⟩
+  · rintro ⟨r,hr,_,⟨b,rfl⟩,rfl⟩
+    obtain ⟨z,rfl⟩ := onto b
+    exact ⟨_,⟨r,hr,_,mem_range_self z,rfl⟩,rfl⟩
+
+theorem left_image (onto : Function.Surjective E.left) :
+    left '' cone (range (data E)) = cone (range (row ∘ E.read)) := by
+  ext p
+  constructor
+  · rintro ⟨_,⟨r,hr,_,⟨z,rfl⟩,rfl⟩,rfl⟩
+    refine ⟨r,hr,_,mem_range_self (E.left z),?_⟩
+    funext i
+    cases i <;> rfl
+  · rintro ⟨r,hr,_,⟨s,rfl⟩,rfl⟩
+    obtain ⟨z,rfl⟩ := onto s
+    refine ⟨_,⟨r,hr,_,mem_range_self z,rfl⟩,?_⟩
+    funext i
+    cases i <;> rfl
 
 theorem units (p : Joint T U) :
     p ∈ cone (range (data E)) ∧ total p = 1 ↔ p ∈ range (data E) :=

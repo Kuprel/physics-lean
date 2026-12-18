@@ -35,8 +35,8 @@ structure Chart (a : m.Space) (K : m.Space ≃ᵃ[ℝ] (Coord n → ℝ)) : Prop
 /-- Only the image of the devices needs a compact topology. Returning
 from that image to device names preserves every coordinate matrix. -/
 theorem chart (closed : ClosedControls.actual m ρ) (motion : PureTransport ρ m.reduction.states)
-    (mix : A1 (observed m.D 2)) (complete : BitCompleteness (observed m.D 2))
-    (records : JointOutcomes.Available m.D) (rem : TestExtension.Subspaces (observed m.D))
+    (complete : BitCompleteness (observed m.D 2))
+    (records : JointOutcomes.Available m.D) (rem : MeasurementMixtures.Faces (observed m.D))
     {a : m.Space} (ha : a ∈ m.reduction.states.extremePoints ℝ) :
     ∃ (k : ℕ) (K : m.Space ≃ᵃ[ℝ] (Coord k → ℝ)), Chart m ρ a K := by
   have stable := FiniteControls.stable m ρ closed
@@ -53,9 +53,10 @@ theorem chart (closed : ClosedControls.actual m ρ) (motion : PureTransport ρ m
     (JointOutcomes.append m.D records _)
   obtain ⟨k,K,c,dim,count,h₀,fixed,ball,hp,group⟩ :=
     exists_coord_chart σ (fun v => (continuous_action ρ inv).clm_apply continuous_const)
-      _ m.compact_span (m.convex_span mix) m.finite_shape.2 hs
+      _ m.compact_span m.convex_span m.finite_shape.2 hs
       (ObservableControls.reconstruction ρ inv motion).2
-      (BinaryDiscrimination.sure_yes m.D m.reduction.chart complete m.calibrated rem)
+      (BinaryDiscrimination.sure_yes m.D m.reduction.chart complete m.calibrated
+        (BinarySubspaces.of_faces _ rem))
       F (tables m.L) faces m.reduction.chart ha
   let matrixOf := fun f : m.Space →L[ℝ] m.Space =>
     LinearMap.toMatrix' (K.linear.toLinearMap ∘ₗ f.toLinearMap ∘ₗ K.linear.symm.toLinearMap)
@@ -73,27 +74,61 @@ theorem chart (closed : ClosedControls.actual m ρ) (motion : PureTransport ρ m
   refine ⟨k,K,dim,count,even,?_,ball,hp,coordMatrix_mulVec ρ K h₀ center,group⟩
   obtain ⟨r,hr⟩ := even
   omega
+
+/-- Every pure preparation can serve as the pole, and one exists. -/
+def AtEveryPole (property : ∀ {k : ℕ}, Set (Mat k) → Prop) : Prop :=
+  (m.reduction.states.extremePoints ℝ).Nonempty ∧
+    ∀ a ∈ m.reduction.states.extremePoints ℝ,
+      ∃ (k : ℕ) (K : m.Space ≃ᵃ[ℝ] (Coord k → ℝ)), Chart m ρ a K ∧
+        let B := range (coordMatrix ρ K)
+        core B ⊆ B ∧ property (core B)
+
+theorem AtEveryPole.next {P Q : ∀ {k : ℕ}, Set (Mat k) → Prop}
+    (h : AtEveryPole m ρ P)
+    (step : ∀ {k} (A : Set (Mat k)), TransitiveRotations A → Even k → P A → Q A) :
+    AtEveryPole m ρ Q := by
+  refine ⟨h.1,fun a ha => ?_⟩
+  obtain ⟨k,K,hk,sub,hp⟩ := h.2 a ha
+  exact ⟨k,K,hk,sub,step _ hk.group.core.1 hk.even hp⟩
+
+variable (closed : ClosedControls.actual m ρ) (motion : PureTransport ρ m.reduction.states)
+    (complete : BitCompleteness (observed m.D 2))
+    (records : JointOutcomes.Available m.D) (faces : MeasurementMixtures.Faces (observed m.D))
+
+include closed motion complete records faces
+
+/-- The tests on faces suffice. Extending and restricting transformations
+enter later, for the pair. -/
+theorem rotation_weights : AtEveryPole m ρ Weights := by
+  refine ⟨m.compact_span.extremePoints_nonempty (m.finite_shape.2.mono interior_subset),
+    fun a ha => ?_⟩
+  obtain ⟨k,K,hk⟩ := chart m ρ closed motion complete records faces ha
+  exact ⟨k,K,hk,hk.group.core.2,reduce _ hk.group hk.even⟩
+
+/-- The classification applies to the connected part of the device image. -/
+theorem rotation_groups : AtEveryPole m ρ Groups :=
+  AtEveryPole.next m ρ (rotation_weights m ρ closed motion complete records faces)
+    fun A h even weights => classify A h even weights
+
+/-- Stabilizers are computed in the very same group. -/
+theorem stabilizers : AtEveryPole m ρ Poles :=
+  AtEveryPole.next m ρ (rotation_groups m ρ closed motion complete records faces)
+    fun A h _ groups => poles A h groups
+
+/-- Every joint model with the stated face dimension and independent
+pole turns must obey the dimension bound. -/
+theorem pair_bound : AtEveryPole m ρ PairBound :=
+  AtEveryPole.next m ρ (stabilizers m ρ closed motion complete records faces)
+    fun A _ _ h => bound A h
 end Device
 
 variable {F : ℕ → System.{0}} (O : Family F)
 
-/-- We can choose any measured pure preparation as the pole. Each
-matrix in the connected group is realized by an available device. -/
+/-- A realization in terms of the given family and its own devices. -/
 def Measured (property : ∀ {k : ℕ}, Set (Mat k) → Prop) : Prop :=
   ∃ (m : Measurements.{0} F) (ρ : (O 2).changesˣ →* (m.Space →L[ℝ] m.Space)),
-    observed m.D = O ∧ ClosedControls.actual m ρ ∧ (m.reduction.states.extremePoints ℝ).Nonempty ∧
-    ∀ a ∈ m.reduction.states.extremePoints ℝ,
-      ∃ (k : ℕ) (K : m.Space ≃ᵃ[ℝ] (Coord k → ℝ)), Chart m ρ a K ∧
-        let B := range (BitCoords.coordMatrix ρ K)
-        core B ⊆ B ∧ property (core B)
+    observed m.D = O ∧ ClosedControls.actual m ρ ∧ AtEveryPole m ρ property
 
-theorem Measured.next {P Q : ∀ {k : ℕ}, Set (Mat k) → Prop} (h : Measured O P)
-    (step : ∀ {k} (A : Set (Mat k)), TransitiveRotations A → Even k → P A → Q A) :
-    Measured O Q := by
-  obtain ⟨m,ρ,ho,actual,ne,charts⟩ := h
-  refine ⟨m,ρ,ho,actual,ne,fun a ha => ?_⟩
-  obtain ⟨k,K,hk,sub,hp⟩ := charts a ha
-  exact ⟨k,K,hk,sub,step _ hk.group.core.1 hk.even hp⟩
 end ObservedTurns
 
 namespace FiniteData
@@ -108,13 +143,17 @@ variable {F : ℕ → System.{0}} (O : Family F) (d : FiniteData F)
       A3 (O (k*2)) (JointOutcomes.table (labs O d a1 a7 a8 a3 a9) hk (by decide) e f))
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
-    (a6 : BitCompleteness (O 2)) (omissions : TestExtension.Subspaces O)
+    (a6 : BitCompleteness (O 2)) (omissions : MeasurementMixtures.Faces O)
 
 include p a4 a5 cells a10 bitMotion a6 omissions
 
-/-- The one-bit laboratory supplies the odd dimension, the transitive
-rotation group and, in the higher-dimensional case, its weight system. -/
-theorem bit_weights : Measured O Weights := by
+/-- Recover the weighted chart and all the controls from the full laboratory. -/
+private theorem with_devices {P : ∀ {k : ℕ}, Set (Mat k) → Prop}
+    (f : ∀ (m : Measurements.{0} F) (ρ : (O 2).changesˣ →* (m.Space →L[ℝ] m.Space)),
+      ClosedControls.actual m ρ → PureTransport ρ m.reduction.states →
+      BitCompleteness (observed m.D 2) → JointOutcomes.Available m.D →
+      MeasurementMixtures.Faces (observed m.D) → AtEveryPole m ρ P) :
+    Measured O P := by
   let refBit := reference O d a1 a7 a8 a3 a9 p a4 a5
   obtain ⟨c,ρ,closed⟩ := ReferenceBit.centered refBit (same O d a1 a7 a8 a3 a9) a10
   let m : Measurements F := ⟨refBit,c⟩
@@ -126,29 +165,25 @@ theorem bit_weights : Measured O Weights := by
     change A3 (observed m.D (k*2)) (JointOutcomes.table (labs O d a1 a7 a8 a3 a9) hk (by decide) e f)
     rw [orig]
     exact cells k hk e he f hf
-  have ne := m.finite_shape.2.mono interior_subset
-  refine ⟨m,ρ,orig,closed,m.compact_span.extremePoints_nonempty ne,fun a ha => ?_⟩
-  obtain ⟨k,K,hk⟩ := chart m ρ closed (bitMotion m ρ orig closed)
-    (by rw [orig]; exact mixture O d 2 a1) (by rw [orig]; exact a6)
-    records (by rw [orig]; exact omissions) ha
-  exact ⟨k,K,hk,hk.group.core.2,reduce _ hk.group hk.even⟩
+  refine ⟨m,ρ,orig,closed,?_⟩
+  exact f m ρ closed (bitMotion m ρ orig closed)
+    (by rw [orig]; exact a6) records (by rw [orig]; exact omissions)
 
-/-- The classification applies to the actual image of the devices. -/
+theorem bit_weights : Measured O Weights :=
+  with_devices O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions
+    (fun m ρ => rotation_weights m ρ)
+
 theorem sphere_groups : Measured O Groups :=
-  Measured.next O (bit_weights O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions)
-    fun A h even weights => classify A h even weights
+  with_devices O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions
+    (fun m ρ => rotation_groups m ρ)
 
-/-- The exact pole stabilizer in the connected rotation group. No
-three-dimensional conclusion or reconstruction theorem is an input. -/
 theorem pole_stabilizers : Measured O Poles :=
-  Measured.next O (sphere_groups O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions)
-    fun A h _ groups => poles A h groups
+  with_devices O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions
+    (fun m ρ => stabilizers m ρ)
 
-/-- Apply the pair constraint to the pole turns of this laboratory.
-No pair experiment is used to obtain the stabilizer itself. -/
 theorem measured_pair_bound : Measured O PairBound :=
-  Measured.next O (pole_stabilizers O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions)
-    fun A _ _ h => bound A h
+  with_devices O d a1 a7 a8 a3 a9 p a4 a5 cells a10 bitMotion a6 omissions
+    (fun m ρ => pair_bound m ρ)
 end FiniteData
 end
 end Theory

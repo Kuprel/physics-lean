@@ -35,6 +35,19 @@ def Attainment : Prop :=
   ∀ x ∈ O.states, ∀ y ∈ O.states,
     (∀ ε : ℝ, 0 < ε → ∃ f ∈ O.effects, f x < ε ∧ 1 - ε < f y) →
       ∃ g ∈ O.effects, g x = 0 ∧ g y = 1
+
+/-- A valid rule reaching both endpoints gives an actual discriminator
+on the same pair, without assuming closure of all available tests. -/
+theorem Approximation.distinguish {O : Operations V} (approx : Approximation O)
+    (attain : Attainment O) {e : Module.Dual ℝ V}
+    (valid : MapsTo e O.states (Icc 0 1)) {x y : V}
+    (hx : x ∈ O.states) (hy : y ∈ O.states) (ex : e x = 0) (ey : e y = 1) :
+    ∃ g ∈ O.effects, g x = 0 ∧ g y = 1 := by
+  apply attain x hx y hy
+  intro ε hε
+  obtain ⟨f,hf,close⟩ := approx e valid ε hε
+  exact ⟨f,hf,by linarith [(abs_lt.mp (close x hx)).2],
+    by linarith [(abs_lt.mp (close y hy)).1]⟩
 end Apparatus
 
 section Composite

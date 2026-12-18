@@ -133,6 +133,45 @@ theorem line [FiniteDimensional ℝ V] (shape : FiniteShape S) (mix : Convex ℝ
   exact (signs x hx).imp id fun eq =>
     h.injective (eq.trans ((signs b hb).resolve_left ne.symm).symm)
 
+/-- A continuous real reading on a connected set cannot take exactly
+two different values. The intermediate value can be taken at their midpoint. -/
+theorem no_two_values {X : Type*} [TopologicalSpace X] {K : Set X}
+    (conn : IsPreconnected K) (f : X → ℝ) (cont : ContinuousOn f K)
+    {a b : ℝ} (lt : a < b) : f '' K ≠ {a,b} := by
+  intro he
+  have h := conn.image f cont
+  rw [he] at h
+  have mid := h.Icc_subset (a := a) (b := b) (by simp) (by simp)
+    (show (a+b)/2 ∈ Icc a b from ⟨by linarith,by linarith⟩)
+  simp only [mem_insert_iff,mem_singleton_iff] at mid
+  rcases mid with h|h <;> linarith
+
+/-- Connected extreme points rule out a segment before any condition
+on effects, exposed faces or reversible dynamics is used. -/
+theorem two_le_of_connected [FiniteDimensional ℝ V] [Nontrivial V]
+    (shape : FiniteShape S) (mix : Convex ℝ S)
+    (conn : IsPreconnected (S.extremePoints ℝ)) : 2 ≤ Module.finrank ℝ V := by
+  by_contra! small
+  obtain ⟨a,ha⟩ := shape.1.extremePoints_nonempty (shape.2.mono interior_subset)
+  obtain ⟨b,hb,ne⟩ := BallFromSymmetry.extreme_away shape.1 mix shape.2 a
+  have ends := line shape mix (by omega) ha hb ne.symm
+  apply no_two_values conn (fun x => dist x a)
+    (continuous_id.dist continuous_const).continuousOn (dist_pos.mpr ne)
+  ext t
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    rcases ends x hx with rfl|rfl <;> simp
+  · simp only [mem_insert_iff,mem_singleton_iff]
+    rintro (rfl|rfl)
+    · exact ⟨a,ha,dist_self a⟩
+    · exact ⟨b,hb,rfl⟩
+
+/-- With singleton sure-yes faces the dimension criterion is also sufficient. -/
+theorem connected_iff [FiniteDimensional ℝ V] [Nontrivial V]
+    (shape : FiniteShape S) (mix : Convex ℝ S) (yes : BitAxioms.SureYesIsUnique S) :
+    IsPreconnected (S.extremePoints ℝ) ↔ 2 ≤ Module.finrank ℝ V :=
+  ⟨two_le_of_connected shape mix,connected shape mix yes⟩
+
 /-- A test gap and one pair of different pure states in the same sector
 suffice in every dimension. In dimension ≥ 2 the pair premise drops out. -/
 theorem from_pair [FiniteDimensional ℝ V] (shape : FiniteShape S) (mix : Convex ℝ S)

@@ -48,6 +48,23 @@ theorem evaluate (C : W →ₗ[ℝ] ℝ × V) (e : V →ᵃ[ℝ] ℝ)
   rw [hx,show (1,v).1 = (1:ℝ) by rfl,one_smul]
   exact (congrFun e.decomp v).symm
 
+/-- An affine rule on the reduced coordinates is realized by a single
+available test in the original laboratory, including its constant term. -/
+theorem affine_of_approximation (approx : Approximation O) (closed : ClosedTests O) (C : W →ₗ[ℝ] ℝ × V)
+    (S : Set V) (cal : C '' O.states = (fun v => ((1:ℝ),v)) '' S)
+    (e : V →ᵃ[ℝ] ℝ) (valid : MapsTo e S (Icc 0 1)) :
+    homogenize C e ∈ O.effects ∧ ∀ v ∈ S,
+      ∃ x ∈ O.states, C x = (1,v) ∧ homogenize C e x = e v := by
+  constructor
+  · apply (exact_iff O approx).mp closed
+    intro x hx
+    obtain ⟨v,hv,he⟩ := cal.subset (mem_image_of_mem C hx)
+    rw [evaluate C e he.symm]
+    exact valid hv
+  · intro v hv
+    obtain ⟨x,hx,he⟩ := cal.symm.subset (mem_image_of_mem _ hv)
+    exact ⟨x,hx,he,evaluate C e he⟩
+
 /-- All *valid* rules have compact readings. Choose a basis in the
 span of the preparations, then extend the functional off that span. -/
 theorem valid_readings (K : Set W) :
@@ -119,6 +136,17 @@ theorem attainment (sharp : ∀ e : Module.Dual ℝ W, MapsTo e O.states (Icc 0 
   have one : g y = 1 := by linarith [(hg hy).2]
   exact sharp g hg x hx y hy zero one
 
+theorem attainment_iff (approx : Approximation O) : Attainment O ↔
+    ∀ e : Module.Dual ℝ W, MapsTo e O.states (Icc 0 1) →
+      ∀ x ∈ O.states, ∀ y ∈ O.states, e x = 0 → e y = 1 →
+        ∃ g ∈ O.effects, g x = 0 ∧ g y = 1 :=
+  ⟨fun h _ he _ hx _ hy => approx.distinguish h he hx hy,attainment O⟩
+
+theorem complete_of_all_effects (full : ∀ e : Module.Dual ℝ W,
+    MapsTo e O.states (Icc 0 1) → e ∈ O.effects) : Approximation O ∧ Attainment O :=
+  ⟨fun e he _ h => ⟨e,full e he,fun _ _ => by simpa⟩,
+    attainment O (fun e he _ _ _ _ h0 h1 => ⟨e,full e he,h0,h1⟩)⟩
+
 section Missing
 variable (K : Set W) (x : W)
 
@@ -134,6 +162,42 @@ def punctured : Operations W where
     subst f
     exact image_id _
   valid := fun _ h => h.1
+
+theorem punctured_complete (hx : x ∈ K) : Approximation (punctured K) ∧ Attainment (punctured K) := by
+  refine ⟨?_,attainment _ (fun e he y hy _ _ h0 h1 =>
+    ⟨e,⟨he,y,hy,by rw [h0]; norm_num⟩,h0,h1⟩)⟩
+  intro e valid ε hε
+  by_cases h : e x = 1/2
+  · let d := min (ε/2) (1/2)
+    have hd : 0 < d := lt_min (by linarith) (by norm_num)
+    have small : d < ε := (min_le_left _ _).trans_lt (by linarith)
+    have bd : d ≤ 1/2 := min_le_right _ _
+    have pos : 0 ≤ 1-d := by linarith
+    refine ⟨(1-d) • e,⟨?_,x,hx,?_⟩,?_⟩
+    · intro y hy
+      obtain ⟨lo,hi⟩ := valid hy
+      change (1-d) * e y ∈ Icc (0:ℝ) 1
+      exact ⟨mul_nonneg pos lo,(mul_le_of_le_one_right pos hi).trans (by linarith)⟩
+    · change (1-d) * e x ≠ 1/2
+      rw [h]
+      linarith
+    · intro y hy
+      obtain ⟨lo,hi⟩ := valid hy
+      change |(1-d) * e y - e y| < ε
+      rw [show (1-d) * e y - e y = -(d * e y) by ring,abs_neg,
+        abs_of_nonneg (mul_nonneg hd.le lo)]
+      exact (mul_le_of_le_one_right hd.le hi).trans_lt small
+  · exact ⟨e,⟨valid,x,hx,h⟩,fun _ _ => by simpa⟩
+
+theorem punctured_not_closed (hx : x ∈ K) (unit : Module.Dual ℝ W) (hu : ∀ y ∈ K, unit y = 1) :
+    ¬ ClosedTests (punctured K) := by
+  intro hc
+  have hv : MapsTo (⇑((1/2:ℝ) • unit)) K (Icc 0 1) := by
+    intro y hy
+    simp only [LinearMap.smul_apply,smul_eq_mul,hu y hy,mem_Icc]
+    norm_num
+  obtain ⟨y,hy,bad⟩ := ((exact_iff _ (punctured_complete K x hx).1).mp hc _ hv).2
+  exact bad (by simp [hu y hy])
 end Missing
 end
 end Theory.BitTestLimits

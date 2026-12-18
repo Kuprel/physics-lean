@@ -78,6 +78,21 @@ variable {G V E : Type*}
 
 /-! ## The center lies inside -/
 
+/-- A convex body with interior in a nontrivial space has an extreme
+point away from any specified point. No group action is needed. -/
+theorem extreme_away [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Nontrivial V]
+    {S : Set V} (compact : IsCompact S) (mix : Convex ℝ S) (inside : (interior S).Nonempty)
+    (c : V) : ∃ b ∈ S.extremePoints ℝ, b ≠ c := by
+  by_contra! h
+  have one : S.extremePoints ℝ ⊆ {c} := fun b hb => mem_singleton_iff.mpr (h b hb)
+  have sub : S ⊆ {c} := by
+    rw [← closure_convexHull_extremePoints compact mix]
+    exact closure_minimal (convexHull_min one (convex_singleton c)) isClosed_singleton
+  obtain ⟨x,hx⟩ := inside
+  have bad := interior_mono sub hx
+  rw [interior_singleton] at bad
+  exact bad
+
 /-- **The center is not on the boundary.** Take a state `c` that no symmetry moves. Suppose
 the symmetries can turn any pure state into any other. Suppose also that a yes or no
 measurement is certain to say yes on at most one state. Then `c` lies strictly inside the
@@ -103,27 +118,13 @@ theorem fixed_state_in_interior [Group G] [NormedAddCommGroup V] [InnerProductSp
   -- a boundary state is pure
   have hcext : c ∈ S.extremePoints ℝ :=
     Theory.Ball.frontier_pure_of_faces_points S hconv hcomp.isClosed hint hface hcfr
-  -- every pure state is a symmetry applied to `c`, which is `c`
-  have hext : S.extremePoints ℝ ⊆ {c} := by
-    intro b hb
-    obtain ⟨g, rfl⟩ := htrans c hcext b hb
-    exact mem_singleton_iff.2 (hc g)
-  -- the pure states fill in the state space, so it is the single point `c`
-  have hSc : S ⊆ {c} := by
-    intro x hx
-    have hx' : x ∈ closure (convexHull ℝ (S.extremePoints ℝ)) := by
-      rw [closure_convexHull_extremePoints hcomp hconv]
-      exact hx
-    exact closure_minimal (convexHull_min hext (convex_singleton c)) isClosed_singleton hx'
   rcases subsingleton_or_nontrivial V with hV | hV
   · -- the whole space is one point, and then nothing is on the boundary
     rw [Subsingleton.eq_univ_of_nonempty (s := S) ⟨c, hcS⟩, frontier_univ] at hcfr
     exact (mem_empty_iff_false c).1 hcfr
-  · -- otherwise a single point has no inside
-    obtain ⟨x, hx⟩ := hint
-    have hx' : x ∈ interior ({c} : Set V) := interior_mono hSc hx
-    rw [interior_singleton] at hx'
-    exact (mem_empty_iff_false x).1 hx'
+  · obtain ⟨b,hb,diff⟩ := extreme_away hcomp hconv hint c
+    obtain ⟨g,eq⟩ := htrans c hcext b hb
+    exact diff (eq.symm.trans (hc g))
 
 /-! ## New coordinates -/
 

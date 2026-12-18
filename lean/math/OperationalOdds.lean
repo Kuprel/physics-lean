@@ -19,15 +19,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {S : Set V}
 
 /-- A single chart gives the odds of every affine test separating two states. -/
-theorem probabilities {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
-    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      PreparationRules.forgotten t a b ∈ e '' S)
-    (h1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
-    {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M) (h3 : SureYesIsOneLevel S M) :
+theorem probabilities_of_round {c : V} {r : ℝ}
+    {T : V ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V))} (h : AffineBit.Round S c r T) :
     ∃ K : V ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V)),
       K '' S = closedBall 0 1 ∧ ∀ f : V →ᵃ[ℝ] ℝ, (∀ x ∈ S, 0 ≤ f x ∧ f x ≤ 1) →
       ∀ n ∈ S, ∀ s ∈ S, f n = 1 → f s = 0 → ∀ x, f x = (1 + ⟪K n, K x⟫) / 2 := by
-  obtain ⟨c,r,T,h⟩ := ball_of_axioms e he hmix h1 h4 h5 h3
   have hr := h.positive
   let K := (AffineEquiv.vaddConst ℝ c).symm.trans
     (T.trans (LinearEquiv.smulOfNeZero ℝ _ r⁻¹ (inv_ne_zero hr.ne'))).toAffineEquiv
@@ -42,6 +38,18 @@ theorem probabilities {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (
   obtain ⟨α,w,range,hf'⟩ := measurement_in_chart K S image f hf
   rw [hf'] at a b ⊢
   exact Connections.separating_measurement _ _ _ _ ((mem n).mp hn) ((mem s).mp hs) range a b _
+
+/-- The measurement and path criteria give the same chart. -/
+theorem probabilities {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q) (he : Function.Injective e)
+    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (h1 : FiniteShape S) (h4 : AffineBit.SmoothlyTransitive S)
+    {M : Set ((V →L[ℝ] ℝ) × ℝ)} (h5 : AllMeasurements S M) (h3 : SureYesIsOneLevel S M) :
+    ∃ K : V ≃ᵃ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V)),
+      K '' S = closedBall 0 1 ∧ ∀ f : V →ᵃ[ℝ] ℝ, (∀ x ∈ S, 0 ≤ f x ∧ f x ≤ 1) →
+      ∀ n ∈ S, ∀ s ∈ S, f n = 1 → f s = 0 → ∀ x, f x = (1 + ⟪K n, K x⟫) / 2 := by
+  obtain ⟨c,r,T,h⟩ := ball_of_axioms e he hmix h1 h4 h5 h3
+  exact probabilities_of_round h
 
 variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [Group H] {ρ : G →* (V →L[ℝ] V)}

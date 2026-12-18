@@ -26,6 +26,30 @@ theorem chart_mix {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {R : Set W} {A : StateCount.System} (C : WeightedChart A R) : Convex ℝ R :=
   convex_of_image (A := A) C.coords C.image
 
+section Actions
+open Set PairTables
+
+/-- Implementing each lifted map suffices for invariance of the normalized
+coordinates. No closedness or surjectivity of the control presentation is used. -/
+theorem stable_of_lifts {A : StateCount.System} {X I : Type*} [NormedAddCommGroup X]
+    [InnerProductSpace ℝ X] [Group I] {K : Set X}
+    (O : Operations A.Space) (C : WeightedChart A K) (inside : (interior K).Nonempty)
+    (image : C.coords '' O.states = (fun v => ((1:ℝ),v)) '' K)
+    (σ : I →* (X →L[ℝ] X)) (bit : ∀ g, liftChange C inside σ g ∈ O.changes)
+    (g : I) : σ g '' K ⊆ K := by
+  rintro _ ⟨v,hv,rfl⟩
+  obtain ⟨x,hx,eq⟩ := image.symm.subset (mem_image_of_mem _ hv)
+  let B := bitEquiv C inside
+  let f := liftChange C inside σ g
+  have read : C.coords (f x) = (1,σ g v) := by
+    change B (B.symm (LinearMap.prodMap LinearMap.id (σ g).toLinearMap (C.coords x))) = _
+    rw [B.apply_symm_apply,eq]
+    rfl
+  obtain ⟨w,hw,ew⟩ := image.subset ⟨_,moves _ (bit g) hx,read⟩
+  have same : w = σ g v := congrArg Prod.snd ew
+  rwa [← same]
+end Actions
+
 section Project
 /-- A path in the image needs a reachable representative in the chosen
 group presentation. This is automatic for the image presentation. -/

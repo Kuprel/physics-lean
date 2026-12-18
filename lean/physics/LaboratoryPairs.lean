@@ -1,5 +1,6 @@
 import math.LaboratoryPairs
-import physics.PairRecords
+import math.PairProbes
+import physics.CalibratedPair
 
 namespace Theory.LaboratoryPairs
 noncomputable section

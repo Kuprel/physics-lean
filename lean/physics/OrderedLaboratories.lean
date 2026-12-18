@@ -12,26 +12,19 @@ variable {S B J T U : Type*} (E : Experiment S B J T U)
   (O : Operations (Joint T U)) (same : O.states = range (data E))
 
 include same in
-theorem weights [Nonempty S] [Nonempty B] (a1 : Axioms.A1 O) (a7 : Axioms.A9 E)
-    (a8 : Axioms.ConditionalStates E) :
+theorem weights [Nonempty S] [Nonempty B] (a1 : Axioms.A1 O) (a7 : Axioms.A9 E) :
     Weighted (range (data E)) total ∧
     Weighted (range (row ∘ E.read)) (LinearMap.proj none) ∧
     Weighted (range (row ∘ E.bit)) (LinearMap.proj none) := by
-  obtain ⟨z,add,smul,pos⟩ := preparations E O same a1 a7
-  obtain ⟨b,ba,bs,bp⟩ := local_cone E O same a1 a7 a8
+  let _ := joint_nonempty E a7
+  obtain ⟨z,add,smul,pos⟩ := preparations E O same a1
+  obtain ⟨b,ba,bs,bp⟩ := local_cone E O same a1 a7
   refine ⟨⟨z,add,smul,pos,units E⟩,⟨zero (range_nonempty _),?_,
     fun _ hx _ ha => scale hx ha,?_,local_weight E.read⟩,⟨b,ba,bs,bp,local_weight E.bit⟩⟩
   · have image : left '' cone (range (data E)) = cone (range (row ∘ E.read)) := by
-      ext x
-      constructor
-      · rintro ⟨_,⟨r,hr,_,⟨z,rfl⟩,rfl⟩,rfl⟩
-        refine ⟨r,hr,_,mem_range_self (E.left z),?_⟩
-        funext i
-        cases i <;> rfl
-      · rintro ⟨r,hr,_,⟨s,rfl⟩,rfl⟩
-        obtain ⟨b⟩ := ‹Nonempty B›
-        obtain ⟨p,hp,e,_⟩ := marginals E a7 s b hr
-        exact ⟨p,hp,e⟩
+      apply left_image E
+      obtain ⟨b⟩ := ‹Nonempty B›
+      exact fun s => (a7 s b).imp fun _ h => h.1
     rw [← image]
     rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
     exact ⟨x+y,add _ hx _ hy,rfl⟩
@@ -88,7 +81,7 @@ theorem weighted_laboratories [Nonempty S] [Nonempty B]
         g p = ∑ i, b i * pair p (answer e i.1) (answer f i.2) ∧
         g p = ∑ i : Outcome, b i.swap * pair (WeightedTables.flip p)
           (answer f i.1) (answer e i.2)) := by
-  obtain ⟨j,l,r⟩ := weights E O same a1 a7 a8
+  obtain ⟨j,l,r⟩ := weights E O same a1 a7
   exact ⟨j,l,r,fun s b _ hr => marginals E a7 s b hr,
     fun _ hp => condition E a8 hp,fun _ hp => other_condition E rev hp,
     fun _ hp => probabilities E a8 rev hp,fun e f => readout E O same e f (a3 e f)⟩
@@ -99,12 +92,12 @@ variable {X W : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [AddCommGroup W] [Module ℝ W]
   (R : Operations W) (C : W →ₗ[ℝ] ℝ × X) (K : Set X)
 
-theorem exact_bit_tests (a6 : Axioms.BitCompleteness R) (closed : ClosedTests R)
+theorem exact_bit_tests (a7 : Axioms.A7 R) (closed : ClosedTests R)
     (cal : C '' R.states = (fun v => ((1:ℝ),v)) '' K) :
     PartOnePremises.AllMeasurements K (measured R C) := by
   intro g b valid
   let e : X →ᵃ[ℝ] ℝ := g.toLinearMap.toAffineMap + AffineMap.const ℝ X b
-  refine ⟨homogenize C e,(affine R a6 closed C K cal e valid).1,?_⟩
+  refine ⟨homogenize C e,(affine R a7 closed C K cal e valid).1,?_⟩
   intro x hx
   obtain ⟨v,_,eq⟩ := cal.subset (mem_image_of_mem C hx)
   rw [evaluate C e eq.symm,← eq]
@@ -114,7 +107,7 @@ theorem exact_bit_tests (a6 : Axioms.BitCompleteness R) (closed : ClosedTests R)
 The single OmissionFace instance for another test cannot be substituted. -/
 theorem single_level_face (L : Operations V) (single : L.states.Subsingleton)
     (e : Module.Dual ℝ W) (p : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
-    (face : Axioms.OmissionFace L R p j) (compl : ∀ x ∈ R.states, p x = 1 - e x) :
+    (face : Axioms.A18 L R p j) (compl : ∀ x ∈ R.states, p x = 1 - e x) :
     {x ∈ R.states | e x = 1}.Subsingleton := by
   intro y hy z hz
   have eq := BitFaces.unique_of_omission L R p e j face single compl hy.1 hy.2

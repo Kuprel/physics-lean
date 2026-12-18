@@ -10,7 +10,7 @@ variable {V G : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Group G
 
 variable {F : ℕ → StateCount.System} {T : Tomography F} {L : Labs T}
     (D : Dynamics L) {S : Set V} (C : WeightedChart (F 2) S)
-    (rem : TestExtension.Subspaces (observed D)) (cal : UnitOnBase (L.tests 2).weight C)
+    (rem : BinarySubspaces.ZeroFaces (observed D)) (cal : UnitOnBase (L.tests 2).weight C)
 
 include rem cal in
 theorem pure (e : Module.Dual ℝ (F 2).Space) (he : e ∈ (observed D 2).effects)
@@ -33,7 +33,7 @@ theorem pure (e : Module.Dual ℝ (F 2).Space) (he : e ∈ (observed D 2).effect
     exact (observed D 2).valid _ he hy
 
 include rem cal in
-/-- H028 for any chosen omitted test that attains both binary outcomes. -/
+/-- Transfer between faces for any chosen omitted test that attains both binary outcomes. -/
 theorem transfer (a11 : Axioms.PureTransport ρ S)
     (implemented : ∀ g, ∃ u ∈ (observed D 2).changes, ∀ x ∈ (observed D 2).states,
       (C.coords (u x)).2 = ρ g (C.coords x).2)

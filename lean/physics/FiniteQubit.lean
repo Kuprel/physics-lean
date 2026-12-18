@@ -41,7 +41,7 @@ experiment. The argument uses no register controls or pair motion. -/
 theorem three_dimensional_bit_ball :
     ∃ K : (F 2).Space →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3), BitBall.Represents (O 2) K := by
   obtain ⟨k,K,count,ball⟩ := bit_state_ball O d a1 a7 a8 a3 a9 p a4 a5
-    a10 bitMotion a6 ((TestExtension.embeddings_iff O nested).mp omissions)
+    a10 bitMotion a6 (BinarySubspaces.of_subspaces O ((TestExtension.embeddings_iff O nested).mp omissions))
   obtain ⟨s,-,-⟩ := apparatusExists
   let inv := ObservableReconstruction.invariant s.ρ s.stable
   let _ := ObservableControls.compact s.ρ inv s.m.reduction.shape s.a10

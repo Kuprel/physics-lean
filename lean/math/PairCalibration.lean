@@ -37,6 +37,8 @@ theorem product_ext (f g : Module.Dual ℝ P)
   obtain ⟨t,rfl⟩ := H.symm.surjective z
   exact LinearMap.congr_fun eq t
 
+variable (J : Coupling X X (observed D 4))
+
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {S : Set V} (C : WeightedChart (F 2) S) (cal : UnitOnBase (L.tests 2).weight C)
 
@@ -64,6 +66,50 @@ theorem coords_mem {x : B} (hx : x ∈ (observed D 2).states) : (C.coords x).2 �
   rw [h,one_smul] at eq
   rw [eq]
   exact hu
+
+/-- On product preparations the recorded outcomes are independent
+and the tomography map gives the product table. -/
+def Products : Prop :=
+  ∀ x ∈ (observed D 2).states, ∀ y ∈ (observed D 2).states,
+    ∃ z : (observed D 4).states, (Laboratory.pair L).table z.val = x ⊗ₜ[ℝ] y ∧
+      ∀ i j, J.E.both z i j = X.p i x * X.p j y
+
+include cal in
+theorem total (prod : Products D X J) :
+    (L.tests 4).total = PairTables.total C (Laboratory.pair L) := by
+  apply product_ext D
+  intro x hx y hy
+  obtain ⟨z,hz,_⟩ := prod x hx y hy
+  refine ⟨z.val,hz,?_⟩
+  have eq := pairOdds_product C (Laboratory.pair L)
+    (unit D C cal hx) (unit D C cal hy) hz one one
+  exact (show (L.tests 4).total z.val = 1 from z.property.2).trans
+    ((mul_one (1:ℝ)).symm.trans eq.symm)
+
+include cal in
+theorem mismatch (prod : Products D X J) (e : V →ᵃ[ℝ] ℝ) (he : homog C e = X.p 0)
+    (p : Module.Dual ℝ P)
+    (read : ∀ z : (observed D 4).states, p z.val = J.E.both z 0 1 + J.E.both z 1 0) :
+    ∀ z : P, p z = pairOdds C (Laboratory.pair L) z e (one - e) +
+      pairOdds C (Laboratory.pair L) z (one - e) e := by
+  suffices eq : p = joint_rule (L := L) C e (one - e) + joint_rule (L := L) C (one - e) e from
+    fun z => LinearMap.congr_fun eq z
+  apply product_ext D
+  intro x hx y hy
+  obtain ⟨z,hz,pair⟩ := prod x hx y hy
+  refine ⟨z.val,hz,?_⟩
+  have yes (a) (ha : a ∈ (observed D 2).states) : X.p 0 a = e (C.coords a).2 := by
+    rw [← he,homog_unit C e (unit D C cal ha)]
+  have no (a) (ha : a ∈ (observed D 2).states) :
+      X.p 1 a = (one - e) (C.coords a).2 := by
+    have h := X.total a ha
+    rw [Fin.sum_univ_two,yes _ ha] at h
+    change _ = 1 - e (C.coords a).2
+    linarith
+  change p z.val = pairOdds C (Laboratory.pair L) z.val e (one - e) +
+    pairOdds C (Laboratory.pair L) z.val (one - e) e
+  rw [read,pair,pair,pairOdds_product C _ (unit D C cal hx) (unit D C cal hy) hz,
+    pairOdds_product C _ (unit D C cal hx) (unit D C cal hy) hz,yes x hx,no y hy,no x hx,yes y hy]
 
 end
 end Theory.CalibratedPair

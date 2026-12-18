@@ -69,10 +69,7 @@ theorem pure_surface_of_axioms {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.S
 /-- **The symmetries are rotations, from preparation mixtures and finite state geometry.** Some state `c` is fixed by
 every reversible change, each change acts on `x - c` by its linear part, and some dot product
 is kept by every linear part. -/
-theorem rotations_of_preparations {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
-    (he : Function.Injective e)
-    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
-      PreparationRules.forgotten t a b ∈ e '' S)
+theorem invariant_geometry (hconv : Convex ℝ S)
     (finiteShape : FiniteShape S) :
     ∃ c ∈ S, (∀ g : Symmetry S, ∀ x, AffineBit.linearPart S g (x - c) = g.val x - c) ∧
       ∃ B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ, (∀ u v, B u v = B v u) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
@@ -81,34 +78,47 @@ theorem rotations_of_preparations {Q : Type*} (e : V →ᵃ[ℝ] PreparationRule
   have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
   have := symmetry_compactSpace finiteShape.1 finiteShape.2
   obtain ⟨c, hc, hfix⟩ :=
-    AffineBit.fixed_state finiteShape.1 finiteShape.2 (AffineBit.convex_from_odds e he hmix)
+    AffineBit.fixed_state finiteShape.1 finiteShape.2 hconv
   obtain ⟨B, h1, h2, h3⟩ := Theory.Averaging.exists_invariant_inner
     (AffineBit.linearPart S)
     (fun v => (AffineBit.linearPart_continuous S).clm_apply continuous_const)
   exact ⟨c, hc, fun g x => AffineBit.centered_action hfix g x, B, h1, h2, h3⟩
 
-/-- **Pure states on one sphere, from pure-state reachability.** With finite state geometry and convexity, there are a center `c` and
-a dot product `B` such that all pure states are at one `B`-distance from `c`. Only the part
-of pure-state reachability that carries any pure state to any other is used, not the path. -/
-theorem one_sphere_of_pure_paths (finiteShape : FiniteShape S) (hconv : Convex ℝ S)
-    (h4 : AffineBit.SmoothlyTransitive S) :
+/-- A faithful affine list of readings transfers convexity to the state space. -/
+theorem rotations_of_preparations {Q : Type*} (e : V →ᵃ[ℝ] PreparationRules.State Q)
+    (he : Function.Injective e)
+    (hmix : ∀ a ∈ e '' S, ∀ b ∈ e '' S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
+      PreparationRules.forgotten t a b ∈ e '' S)
+    (finiteShape : FiniteShape S) :
+    ∃ c ∈ S, (∀ g : Symmetry S, ∀ x, AffineBit.linearPart S g (x - c) = g.val x - c) ∧
+      ∃ B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ, (∀ u v, B u v = B v u) ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
+        ∀ g : Symmetry S, ∀ u v,
+          B (AffineBit.linearPart S g u) (AffineBit.linearPart S g v) = B u v :=
+  invariant_geometry (AffineBit.convex_from_odds e he hmix) finiteShape
+
+/-- An affine action transitive on extreme points puts them all on one sphere. -/
+theorem one_sphere_of_transitive (finiteShape : FiniteShape S) (hconv : Convex ℝ S)
+    (h4 : AffineBit.PureTransitive S) :
     ∃ (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (c : V), c ∈ S ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
       ∀ s ∈ S.extremePoints ℝ, ∀ t ∈ S.extremePoints ℝ,
         B (s - c) (s - c) = B (t - c) (t - c) := by
-  have := symmetry_topologicalGroup finiteShape.1 finiteShape.2
-  have := symmetry_compactSpace finiteShape.1 finiteShape.2
-  obtain ⟨c, hc, hfix⟩ := AffineBit.fixed_state finiteShape.1 finiteShape.2 hconv
-  obtain ⟨B, -, hpos, hB⟩ := Theory.Averaging.exists_invariant_inner
-    (AffineBit.linearPart S)
-    (fun v => (AffineBit.linearPart_continuous S).clm_apply continuous_const)
+  obtain ⟨c,hc,center,B,_,hpos,hB⟩ := invariant_geometry hconv finiteShape
   refine ⟨B, c, hc, hpos, fun s hs t ht => ?_⟩
   have key := Theory.Averaging.states_on_one_sphere (AffineBit.linearPart S) B hB
     (c := 0) (fun g => map_zero _) (P := (fun x => x - c) '' S.extremePoints ℝ) ?_
     (s - c) ⟨s, hs, rfl⟩ (t - c) ⟨t, ht, rfl⟩
   · simpa using key
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-    obtain ⟨g, -, hg⟩ := h4 x hx y hy
-    exact ⟨g, by rw [AffineBit.centered_action hfix, hg]⟩
+    obtain ⟨g, hg⟩ := h4 x hx y hy
+    exact ⟨g, by rw [center, hg]⟩
+
+/-- A continuous path supplies the required endpoint. -/
+theorem one_sphere_of_pure_paths (finiteShape : FiniteShape S) (hconv : Convex ℝ S)
+    (h4 : AffineBit.SmoothlyTransitive S) :
+    ∃ (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (c : V), c ∈ S ∧ (∀ v, v ≠ 0 → 0 < B v v) ∧
+      ∀ s ∈ S.extremePoints ℝ, ∀ t ∈ S.extremePoints ℝ,
+        B (s - c) (s - c) = B (t - c) (t - c) :=
+  one_sphere_of_transitive finiteShape hconv h4.endpoints
 
 /-- **The bit is a ball, from the axioms as Lean states them.** The probability representation, finite state geometry, pure-state reachability, exact bit tests and
 the subspace conditions give round coordinates. -/

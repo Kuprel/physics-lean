@@ -23,20 +23,21 @@ theorem marginals (h4 : Axioms.A9 E) (s : S) (b : B) {r : ℝ} (hr : 0 ≤ r) :
     cases i <;> rfl
   · exact mul_one r
 
-/-- A1 on the same normalized joint tables yields the cone operations.
-A9 suffices to witness zero whenever both laboratories are populated. -/
-theorem preparations [Nonempty S] [Nonempty B] (O : Operations (Joint T U))
-    (same : O.states = range (data E)) (h1 : Axioms.A1 O) (h4 : Axioms.A9 E) :
+theorem joint_nonempty [Nonempty S] [Nonempty B] (a9 : Axioms.A9 E) : Nonempty J := by
+  obtain ⟨s⟩ := ‹Nonempty S›
+  obtain ⟨b⟩ := ‹Nonempty B›
+  obtain ⟨z,_⟩ := a9 s b
+  exact ⟨z⟩
+
+/-- Once one joint preparation exists, arbitrary mixing suffices for the cone laws. -/
+theorem preparations [Nonempty J] (O : Operations (Joint T U))
+    (same : O.states = range (data E)) (h1 : Axioms.A1 O) :
     let K := cone (range (data E))
     (0 : Joint T U) ∈ K ∧ (∀ x ∈ K, ∀ y ∈ K, x+y ∈ K) ∧
     (∀ x ∈ K, ∀ a : ℝ, 0 ≤ a → a • x ∈ K) ∧
     ∀ x ∈ K, x ≠ 0 → 0 < total x := by
-  obtain ⟨s⟩ := ‹Nonempty S›
-  obtain ⟨b⟩ := ‹Nonempty B›
-  obtain ⟨z,_⟩ := h4 s b
-  have cv : Convex ℝ (range (data E)) := same ▸ (show Convex ℝ O.states from h1)
-  exact ⟨zero ⟨_,mem_range_self z⟩,fun _ hx _ hy => plus cv hx hy,fun _ hx _ ha => scale hx ha,
-    fun _ hx hn => positive total (by rintro _ ⟨i,rfl⟩; rfl) hx hn⟩
+  exact (cone_iff total (by rintro _ ⟨z,rfl⟩; rfl)).mp
+    ⟨range_nonempty _,same ▸ (show Convex ℝ O.states from h1)⟩
 
 /-- Both conditional slices are weighted preparations, including the
 null events to which ConditionalStates imposes no conditional-state assignment. -/
@@ -111,16 +112,11 @@ theorem slice (h5 : Axioms.ConditionalStates E) {p : Joint T U} (hp : p ∈ cone
     exact ⟨r,hr,_,mem_range_self (E.right z),rfl⟩
 
 /-- The local cones are exactly the projections of the joint cone. -/
-theorem local_image [Nonempty S] (h4 : Axioms.A9 E) (h5 : Axioms.ConditionalStates E) :
+theorem local_image [Nonempty S] (h4 : Axioms.A9 E) :
     right '' cone (range (data E)) = cone (range (row ∘ E.bit)) := by
-  ext y
-  constructor
-  · rintro ⟨p,hp,rfl⟩
-    exact slice E h5 hp none
-  · rintro ⟨r,hr,_,⟨b,rfl⟩,rfl⟩
-    obtain ⟨s⟩ := ‹Nonempty S›
-    obtain ⟨p,hp,_,h,_⟩ := marginals E h4 s b hr
-    exact ⟨p,hp,h⟩
+  apply right_image E
+  obtain ⟨s⟩ := ‹Nonempty S›
+  exact fun b => (h4 s b).imp fun _ h => h.2
 
 theorem right_congr (h5 : Axioms.ConditionalStates E) {p : Joint T U} (hp : p ∈ cone (range (data E)))
     (a : Option T →₀ ℝ) {b c : Option U →₀ ℝ} (eq : SameTest E.bit b c) :
@@ -154,18 +150,18 @@ theorem independent_swap (h4 : Axioms.A9 E) : Axioms.A9 (swap E) := by
 /-- The local cones are additive as well, since the same marginal map
 takes an unrecorded mixture to the mixture of its marginals. -/
 theorem local_cone [Nonempty S] [Nonempty B] (O : Operations (Joint T U))
-    (same : O.states = range (data E)) (h1 : Axioms.A1 O) (h4 : Axioms.A9 E)
-    (h5 : Axioms.ConditionalStates E) :
+    (same : O.states = range (data E)) (h1 : Axioms.A1 O) (h4 : Axioms.A9 E) :
     let K := cone (range (row ∘ E.bit))
     (0 : Local U) ∈ K ∧ (∀ x ∈ K, ∀ y ∈ K, x+y ∈ K) ∧
     (∀ x ∈ K, ∀ a : ℝ, 0 ≤ a → a • x ∈ K) ∧
     ∀ x ∈ K, x ≠ 0 → 0 < x none := by
+  let _ := joint_nonempty E h4
   refine ⟨zero (range_nonempty _),?_,fun _ hx _ ha => scale hx ha,?_⟩
   · intro x hx y hy
-    rw [← local_image E h4 h5] at hx hy ⊢
+    rw [← local_image E h4] at hx hy ⊢
     obtain ⟨a,ha,rfl⟩ := hx
     obtain ⟨b,hb,rfl⟩ := hy
-    exact ⟨a+b,(preparations E O same h1 h4).2.1 _ ha _ hb,rfl⟩
+    exact ⟨a+b,(preparations E O same h1).2.1 _ ha _ hb,rfl⟩
   · intro x hx hn
     exact positive (LinearMap.proj none : Module.Dual ℝ (Local U))
       (by rintro _ ⟨b,rfl⟩; rfl) hx hn
