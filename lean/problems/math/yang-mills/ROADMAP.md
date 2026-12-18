@@ -100,6 +100,31 @@ $$
    `Reflected.gapless_bend` gives a necessary divergence along each
    refinement with positive energies below a specified rate.
 
+## How small can a successful box be?
+
+[CheckRates](CheckRates.lean) proves two bounds without assuming a gap.
+For a realizing construction let $E$ be the smaller of the shortfall
+from [CheckPartition](CheckPartition.lean) and the square of the
+scaled determinant above.
+
+* On any refinement containing a positive energy $x$, for every $R>x$
+  and fixed $K$, eventually $E>K\exp(-2RP_m)$ in the ordered limit.
+  The converse bound on a cofinal set excludes the full open interval
+  $(0,R)$. The proof uses [WilsonSubdivision](../../../math/WilsonSubdivision.lean)
+  to test a dense set of rates at integer lattice displacements.
+* Some finite $R>0$ works for the lower bound with $K=1$ across all
+  sufficiently large periods and all sufficiently fine cutoffs at
+  each such period. Otherwise a diagonal sequence of periods would
+  select a refinement with no positive energy, contradicting the
+  nontriviality theorem.
+
+It follows that there is a constant $a>0$ depending on the run such that
+every successful two-cube test at these periods and cutoffs has $n>a d_N$.
+See `Reflected.cube_floor` and [WilsonRates](../../../math/WilsonRates.lean).
+The unresolved direction is to **find** a successful test with
+$n\le S d_N$ along the required sequences. The lower bound does not
+assert that the test ever succeeds.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
