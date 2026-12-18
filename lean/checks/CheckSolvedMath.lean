@@ -1,0 +1,262 @@
+import math.SourceCodingRate
+import math.WeylScale
+import math.CanonicalDomains
+import math.PointerRecords
+import math.EntropicUncertainty
+import math.GibbsBalance
+import math.PetzMarkov
+import math.MeasurementDisturbance
+import math.RegisterSynthesis
+import math.LineGaussians
+import math.BornScattering
+import math.HermiteRodrigues
+import math.OscillatorPackets
+import math.PauliShell
+import math.BosonGround
+import math.CHSHMixed
+import math.CHSHOutcomes
+import math.SwitchInstruments
+import math.ContinuousCasimir
+import math.AdSIntegration
+import math.AdSCenter
+import math.RandomAccessDecoders
+import math.ErasureScale
+
+/-!
+# Verified statements removed from the original MATH SOLVED queue
+
+The order in this file follows the original prerequisite order.
+Run `lake env lean checks/CheckSolvedMath.lean` after building its imports.
+-/
+
+open Theory
+
+-- 1. entropy-to-record-count
+#print axioms SourceCoding.rate_achievable
+#print axioms SourceCoding.strong_converse
+#print axioms SourceCoding.stochastic_converse
+
+-- 2. uncertainty-relation
+#print axioms Weyl.Model.scaled_weyl
+#print axioms Weyl.Model.irreducible
+#print axioms CanonicalDomains.position_closure
+#print axioms CanonicalDomains.position_domain
+#print axioms CanonicalDomains.position_maximal
+#print axioms CanonicalDomains.phase_shifts
+#print axioms CanonicalDomains.momentum_closure
+#print axioms CanonicalDomains.derivative_graph
+#print axioms CanonicalDomains.momentum_domain
+#print axioms CanonicalDomains.translations
+
+-- 3. single-measurement-outcome
+#print axioms Pointer.pointer_slots
+#print axioms Pointer.support_iff
+#print axioms Pointer.two_branches
+#print axioms Pointer.record_weights
+#print axioms Pointer.persistent_record
+
+-- 4. conditional-entropy
+#print axioms BasisPinching.uncertainty
+#print axioms BasisPinching.perfect_prediction
+#print axioms BasisPinching.sharp
+
+-- 5. capture-record-bound
+#print axioms GibbsBalance.spectrum
+#print axioms GibbsBalance.relative
+#print axioms GibbsBalance.balance
+#print axioms GibbsBalance.sharp
+
+-- 6. strong-subadditivity
+#print axioms ResolventSpan.separate
+#print axioms Petz.intertwine
+#print axioms Petz.completed_sum
+#print axioms Petz.equality_iff
+#print axioms Petz.markov_recover
+#print axioms Petz.markov_iff
+
+-- 7. measurement-disturbance
+#print axioms SharpInstrument.repeatable_iff
+#print axioms SharpInstrument.output_support
+#print axioms SharpInstrument.conditional_state
+#print axioms SharpInstrument.luders
+#print axioms SharpInstrument.degenerate_example
+#print axioms Helstrom.minimum_error
+#print axioms Helstrom.perfect_iff_orthogonal
+#print axioms Dephasing.isometry
+#print axioms Dephasing.tradeoff
+
+-- 8. universal-two-qubit-interactions
+#print axioms RegisterCircuit.cnot_z
+#print axioms RegisterCircuit.exact_synthesis
+#print axioms RegisterCircuit.finite_alphabet
+#print axioms RegisterCircuit.alphabet_elementary
+#print axioms RegisterCircuit.approximate
+#print axioms RegisterCircuit.uniform_bound
+#print axioms RegisterCircuit.state_error
+#print axioms RegisterCircuit.zero_wires
+
+-- 9. position-momentum-uncertainty
+#print axioms Line.FiniteMoments.commutator
+#print axioms Line.constant_of_weak_zero
+#print axioms Line.FiniteMoments.uncertainty
+#print axioms Line.FiniteMoments.spread_uncertainty
+
+-- 10a. schrodinger-wave-equation, wave operators and uniform scattering amplitude
+#print axioms SchrodingerMath.Scattering.laplacian
+#print axioms SchrodingerMath.Scattering.three_dimensional
+#print axioms SchrodingerMath.Born.helmholtz
+#print axioms SchrodingerMath.Born.far_field
+#print axioms SchrodingerMath.Born.scattering
+
+-- 10b. schrodinger-wave-equation, Hermite basis and packet motion
+#print axioms Oscillator.rodrigues
+#print axioms Oscillator.normalization
+#print axioms Oscillator.total
+#print axioms Oscillator.eigenfunction
+#print axioms Oscillator.test_formula
+#print axioms Oscillator.closure_eq
+#print axioms Oscillator.eigenbasis
+#print axioms Oscillator.evolution_graph
+#print axioms Oscillator.schrodinger
+#print axioms Oscillator.rotation
+#print axioms Oscillator.moments
+#print axioms Oscillator.packet_motion
+#print axioms Oscillator.gaussian
+#print axioms Oscillator.gaussian_solution
+
+-- 11. particle-representation-equivalence
+#print axioms PauliLubanski.SpinSpace.square
+#print axioms PauliLubanski.SpinSpace.quantized
+#print axioms PauliLubanski.volume_identity
+#print axioms PauliLubanski.orbital_cancellation
+#print axioms PauliLubanski.intrinsic
+#print axioms PauliLubanski.invariant
+#print axioms PauliLubanski.no_translation
+#print axioms PauliLubanski.massive
+#print axioms PauliLubanski.null_square
+#print axioms PauliLubanski.helicity
+#print axioms PauliLubanski.has_massive_section
+#print axioms PauliLubanski.has_null_section
+#print axioms PauliLubanski.massive_orbit
+#print axioms PauliLubanski.helicity_orbit
+
+-- 12. static-source-interaction
+#print axioms FiniteBosons.gram
+#print axioms FiniteBosons.total
+#print axioms FiniteBosons.adjoint
+#print axioms FiniteBosons.weyl
+#print axioms FiniteBosons.Raises.displace
+#print axioms FiniteBosons.Lowers.displace
+#print axioms FiniteBosons.domain_iff
+#print axioms FiniteBosons.preserves
+#print axioms FiniteBosons.H_apply
+#print axioms FiniteBosons.conjugation
+#print axioms FiniteBosons.H_graph
+#print axioms FiniteBosons.self_adjoint
+#print axioms FiniteBosons.coherent_norm
+#print axioms FiniteBosons.coherent_eigen
+#print axioms FiniteBosons.ground
+#print axioms FiniteBosons.lower_bound
+#print axioms FiniteBosons.ground_unique
+#print axioms FiniteBosons.overlap
+
+-- 13. tsirelson-bound
+#print axioms Rigidity.squares
+#print axioms Rigidity.upper
+#print axioms Rigidity.anticommutator
+#print axioms Rigidity.interchange
+#print axioms Rigidity.factors
+#print axioms Rigidity.right_z
+#print axioms Rigidity.right_x
+#print axioms Rigidity.stabilizers
+#print axioms Rigidity.gap
+#print axioms Rigidity.robust
+#print axioms Rigidity.vanishing
+#print axioms Rigidity.maximal
+#print axioms Rigidity.sharp
+#print axioms Rigidity.robust_absolute
+#print axioms Rigidity.Certified.outcomes
+#print axioms Rigidity.certify
+#print axioms Rigidity.mixed_pair
+
+-- 14. superposed-causal-orders
+#print axioms OrderSwitch.unitary
+#print axioms OrderSwitch.pauli_switch
+#print axioms OrderSwitch.interference
+#print axioms OrderSwitch.dephased
+#print axioms OrderSwitch.complete
+#print axioms OrderSwitch.earlier
+#print axioms OrderSwitch.branch_output
+#print axioms OrderSwitch.coarse
+#print axioms OrderSwitch.branch_weights
+#print axioms OrderSwitch.independent
+#print axioms OrderSwitch.separate_labs
+
+-- 15. continuous-spin-labels
+#print axioms ContinuousGenerators.projected_rate
+#print axioms ContinuousGenerators.decompose
+#print axioms ContinuousGenerators.dense
+#print axioms ContinuousGenerators.weights
+#print axioms ContinuousGenerators.tower
+#print axioms ContinuousGenerators.translation_rate
+#print axioms ContinuousGenerators.orbit_radius
+#print axioms ContinuousGenerators.actual
+#print axioms ContinuousGenerators.represents
+#print axioms ContinuousGenerators.rotation_eigenvalue
+#print axioms ContinuousGenerators.quadratic
+#print axioms ContinuousGenerators.casimir
+#print axioms ContinuousGenerators.shell
+#print axioms ContinuousGenerators.magnitude
+#print axioms ContinuousGenerators.extension
+#print axioms ContinuousGenerators.packets
+
+-- 16. ads-killing-fields
+#print axioms AdSGlobal.det_coords
+#print axioms AdSGlobal.identify
+#print axioms AdSGlobal.isometry
+#print axioms AdSGlobal.identify_action
+#print axioms AdSGlobal.action
+#print axioms AdSGlobal.joint
+#print axioms AdSGlobal.global_kernel
+#print axioms AdSGlobal.det_exp
+#print axioms AdSGlobal.flow_add
+#print axioms AdSGlobal.integrated
+#print axioms AdSGlobal.patch_derivative
+#print axioms AdSGlobal.chart_metric
+#print axioms AdSGlobal.patch_velocity
+#print axioms AdSGlobal.integrates
+#print axioms AdSGlobal.all_fields
+#print axioms AdSGlobal.productChart
+#print axioms AdSGlobal.Universal.covering
+#print axioms AdSGlobal.Universal.lifted
+#print axioms AdSGlobal.Universal.projects
+#print axioms AdSGlobal.covering_hyperboloid
+#print axioms AdSGlobal.center_iff
+#print axioms AdSGlobal.lifted_kernel
+#print axioms AdSGlobal.universal_kernel
+#print axioms AdSGlobal.centerIso
+#print axioms AdSGlobal.kernel_upstairs
+
+-- 17. fixed-bit-density-obstruction
+#print axioms RandomAccess.fair
+#print axioms RandomAccess.binary_gain
+#print axioms RandomAccess.preserved
+#print axioms RandomAccess.counting
+#print axioms RandomAccess.nayak
+#print axioms RandomAccess.decoded_miss
+#print axioms RandomAccess.finite_decoders
+#print axioms RandomAccess.square_code
+#print axioms RandomAccess.one_qubit
+
+-- 18. horizon-bound-equality
+#print axioms Quasistatic.swap_unitary
+#print axioms Quasistatic.step
+#print axioms Quasistatic.after_swap
+#print axioms Quasistatic.reset
+#print axioms Quasistatic.zero_error
+#print axioms Quasistatic.cost_eq
+#print axioms Quasistatic.excess
+#print axioms Quasistatic.uniform_error
+#print axioms Quasistatic.quasistatic_cost
+#print axioms Quasistatic.erasure_cost
+#print axioms Quasistatic.rescaled_limit

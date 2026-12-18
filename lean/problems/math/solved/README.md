@@ -1,0 +1,40 @@
+# Proofs of established mathematical results
+
+The numbering follows the original prerequisite order in the mathematical
+proof queue. Each entry links the argument to the corresponding Lean
+statements. The live [queue](../../../../todo.txt) contains outstanding work.
+
+| Order | Problem | Lean results |
+|---:|---|---|
+| 1 | [Source coding](01-source-coding.md) | [Achievability and stochastic converse](../../../math/SourceCodingRate.lean), [strong converse](../../../math/PureSourceCoding.lean) |
+| 2 | [The canonical representation and its generators](02-weyl-and-generators.md) | [Stone–von Neumann](../../../math/WeylScale.lean), [position and momentum](../../../math/CanonicalDomains.lean) |
+| 3 | [Invariant pointer slots](03-pointer-slots.md) | [Invariance](../../../math/PurePointer.lean), [record support and weights](../../../math/PointerRecords.lean) |
+| 4 | [Entropic uncertainty with memory](04-quantum-memory.md) | [Uncertainty and sharpness](../../../math/EntropicUncertainty.lean) |
+| 5 | [Heat balance with correlations](05-heat-balance.md) | [Gibbs reference, identity and sharpness](../../../math/GibbsBalance.lean) |
+| 6 | [Equality and recovery](06-petz.md) | [Petz criterion](../../../math/PetzChannel.lean), [recovery on B](../../../math/PetzMarkov.lean) |
+| 7 | [Measurement and disturbance](07-measurement.md) | [Conditional states and orthogonality](../../../math/MeasurementDisturbance.lean), [Helstrom test](../../../math/PureHelstrom.lean), [dephasing](../../../math/PureDephasing.lean) |
+| 8 | [Quantum gate synthesis](08-gate-synthesis.md) | [Controlled flips and rotations](../../../math/RegisterInteractions.lean), [exact and approximate synthesis](../../../math/RegisterSynthesis.lean) |
+| 9 | [Sharp uncertainty on the line](09-uncertainty.md) | [Finite variances and equality](../../../math/LineGaussians.lean), [SI instance](../../../physics/LineUncertainty.lean) |
+| 10a | [Scattering](10a-scattering.md) | [Wave operators](../../../math/ShortRangeScattering.lean), [stationary equation and uniform amplitude](../../../math/BornScattering.lean) |
+| 10b | [Harmonic oscillator](10b-oscillator.md) | [Hermite basis](../../../math/HermiteBasis.lean), [self-adjoint closure](../../../math/OscillatorCore.lean), [Gaussian motion](../../../math/OscillatorPackets.lean), [SI instances](../../../physics/SchrodingerUnits.lean) |
+| 11 | [Particle representations](11-spin.md) | [Casimir](../../../math/SpinCasimir.lean), [little-group action](../../../math/LittleGenerators.lean), [massive and massless orbits](../../../math/PauliShell.lean) |
+| 12 | [Finite-mode displacement](12-displacement.md) | [Domain invariance](../../../math/BosonDomain.lean), [diagonalization](../../../math/BosonSource.lean), [coherent ground state](../../../math/BosonGround.lean) |
+| 13 | [CHSH rigidity](13-chsh.md) | [Local factorization](../../../math/CHSHTensor.lean), [robust certification](../../../math/CHSHCertification.lean), [mixed states](../../../math/CHSHMixed.lean) |
+| 14 | [Coherently controlled orders](14-orders.md) | [Interference and separate factors](../../../math/PureSwitch.lean), [branch statistics](../../../math/SwitchInstruments.lean) |
+| 15 | [Continuous spin](15-continuous-spin.md) | [Rotation weights](../../../math/ContinuousTower.lean), [differential](../../../math/ContinuousDifferential.lean), [invariant on the light cone](../../../math/ContinuousCasimir.lean) |
+| 16 | [Global AdS₃](16-ads.md) | [Global kernel](../../../math/AdSAction.lean), [Killing flows](../../../math/AdSIntegration.lean), [universal cover](../../../math/AdSUniversal.lean), [centre](../../../math/AdSCenter.lean) |
+| 17 | [Random access codes](17-random-access.md) | [Entropy bound and square code](../../../math/PureRandomAccess.lean), [arbitrary finite decoders](../../../math/RandomAccessDecoders.lean) |
+| 18 | [Thermal erasure](18-erasure.md) | [Finite swap trajectory](../../../math/ErasureChain.lean), [ordered limits](../../../math/ErasureLimits.lean), [arbitrary scale](../../../math/ErasureScale.lean) |
+
+The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
+declarations in this order and prints their logical dependencies.
+To reproduce that check from the `lean` directory, run
+
+```sh
+lake build $(awk '/^import math\./ {print $2}' checks/CheckSolvedMath.lean)
+lake env lean checks/CheckSolvedMath.lean
+```
+
+The [SI examples](../../../physics/SchrodingerUnits.lean) are checked
+separately with `lake build physics.SchrodingerUnits`. The mathematical
+theorems use a variable positive scale throughout.

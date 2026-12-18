@@ -30,11 +30,11 @@ states and separating tests. The alternative proof takes pair reversibility
 directly. A mathematical reconstruction alone makes no claim that any given
 laboratory satisfies its hypotheses.
 
-The [30 open questions](todo.txt) are numbered in order of estimated
+The [28 open questions](todo.txt) are numbered in order of estimated
 remaining work within each section, given the available Lean proofs.
-U1–U23 are [mathematical targets](lean/problems/math/UnsolvedTargets.lean) including
-model construction, scattering, entropy growth and bulk–boundary equivalence.
-The [physical targets U24–U30](lean/problems/physics/UnsolvedTargets.lean)
+U1–U21 are [mathematical targets](lean/problems/math/UnsolvedTargets.lean) including
+model construction, scattering and bulk–boundary equivalence.
+The [physical targets U22–U28](lean/problems/physics/UnsolvedTargets.lean)
 need calibrated observations or operational rules for what can be prepared
 and measured. A target records a question. Its presence in Lean gives no
 proof of the answer.

@@ -1,9 +1,9 @@
 import math.StoneVonNeumann
 
 /-!
-# Canonical pairs at an arbitrary nonzero value of Planck's constant
+# Canonical pairs at an arbitrary nonzero scale
 
-The input is the symmetric physical Weyl law. Regularity is needed only
+The input is the symmetric Weyl law. Regularity is needed only
 on single-parameter subgroups, and irreducibility concerns closed subspaces.
 -/
 namespace Theory.Weyl
@@ -57,20 +57,20 @@ variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
   [CompleteSpace H] [Nontrivial H]
 
-/-- Stone–von Neumann with physical displacement variables. The intertwiner
+/-- Stone–von Neumann with arbitrarily scaled displacement variables. The intertwiner
 is onto and the conclusion gives its action on actual L² representatives. -/
-theorem physical_weyl {ℏ : ℝ} (hℏ : ℏ ≠ 0) (W : X → X → H ≃ₗᵢ[ℂ] H)
+theorem scaled_weyl {scale : ℝ} (hnz : scale ≠ 0) (W : X → X → H ≃ₗᵢ[ℂ] H)
     (zero : ∀ v, W 0 0 v = v)
     (law : ∀ q p r s v, W q p (W r s v) =
-      exp (↑((⟪p,r⟫_ℝ - ⟪q,s⟫_ℝ) / (2*ℏ)) * I) • W (q+r) (p+s) v)
+      exp (↑((⟪p,r⟫_ℝ - ⟪q,s⟫_ℝ) / (2*scale)) * I) • W (q+r) (p+s) v)
     (reg : ∀ q p v, Continuous (fun t : ℝ => W (t • q) (t • p) v))
     (irr : ∀ L : Submodule ℂ H, IsClosed (L : Set H) →
       (∀ q p, ∀ v ∈ L, W q p v ∈ L) → L = ⊥ ∨ L = ⊤) :
     ∃ U : H ≃ₗᵢ[ℂ] Space X, ∀ q p v,
       ⇑(U (W q p v)) =ᵐ[volume] fun x =>
-        exp (↑(⟪p,x - (1/2 : ℝ) • q⟫_ℝ / ℏ) * I) * U v (x-q) := by
-  let d := 2*π*ℏ
-  have nd : d ≠ 0 := mul_ne_zero (by positivity) hℏ
+        exp (↑(⟪p,x - (1/2 : ℝ) • q⟫_ℝ / scale) * I) * U v (x-q) := by
+  let d := 2*π*scale
+  have nd : d ≠ 0 := mul_ne_zero (by positivity) hnz
   let S : System (canonical X) H := {
     W z := W z.fst (d • z.snd)
     zero v := by simp [zero]

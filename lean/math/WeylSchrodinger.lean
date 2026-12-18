@@ -4,7 +4,7 @@ import math.WeylEquivalence
 # The Schrödinger Weyl system
 
 A phase point has coordinates (position displacement, frequency).
-The physical momentum displacement is 2πℏ times the second coordinate.
+The second coordinate uses the Fourier convention with kernel exp(-2πi⟪x,ξ⟫).
 -/
 namespace Theory.Weyl.Model
 open MeasureTheory Complex Filter WithLp

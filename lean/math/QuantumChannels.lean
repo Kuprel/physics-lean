@@ -146,7 +146,8 @@ open StrongSubadditivity
 variable {ρ σ : Matrix n n ℂ} {K : ι → Matrix m n ℂ}
 
 omit [DecidableEq m] in
-private theorem test_le (hk : ∑ i, (K i)ᴴ * K i = 1) (hρ : ρ.PosSemidef)
+/-- Pulling back an output test can only improve its quadratic score. -/
+theorem pull_test_le (hk : ∑ i, (K i)ᴴ * K i = 1) (hρ : ρ.PosSemidef)
     (hσ : σ.PosSemidef) {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) (X : Matrix m m ℂ) :
     quadraticTest (evolve K ρ) (evolve K σ) t X ≤ quadraticTest ρ σ t (pull K X) := by
   have hs := schwarz hk Xᴴ
@@ -177,7 +178,7 @@ theorem kraus_data_processing (hk : ∑ i, (K i)ᴴ * K i = 1)
     obtain ⟨X, hx⟩ := (mg t ht).1
     apply le_of_mul_le_mul_left _ ht.1
     rw [← hx]
-    exact (test_le hk hρ hσ ht X).trans ((mf t ht).2 (Set.mem_range_self (pull K X)))
+    exact (pull_test_le hk hρ hσ ht X).trans ((mf t ht).2 (Set.mem_range_self (pull K X)))
   · rw [top_iff.mpr hs]
     exact le_top
 

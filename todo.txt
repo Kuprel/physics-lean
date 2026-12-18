@@ -1,118 +1,6 @@
 MATH SOLVED
 ===========
 
-entropy-to-record-count
-  For an independent identically distributed finite-alphabet source, typical-set
-  codes achieve vanishing error above the Shannon entropy rate. No code does so
-  below it.
-
-uncertainty-relation
-  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
-    Weyl representation is unitarily equivalent to the Schrödinger representation.
-  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
-    functions. Their closures have maximal multiplication and weak-derivative
-    domains and generate phase shifts and translations.
-
-single-measurement-outcome
-  For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
-  operators Kⱼ, each slot remains invariant under every iterate iff (I−Pᵢ)KⱼPᵢ = 0
-  for all i,j. With two positive Born weights the unconditioned record is
-  supported in no single slot.
-
-conditional-entropy
-  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
-  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
-  entanglement attain zero on both sides.
-
-capture-record-bound
-  For a unitary system–bath interaction with initial Gibbs bath marginal τ at
-  inverse temperature β, βQ equals the system entropy drop plus the change in
-  mutual information plus D(ρ′bath ∥ τ). With initially independent systems, the
-  heat bound is sharp iff the final state is a product with unchanged bath
-  marginal.
-
-strong-subadditivity
-  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
-  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
-  B alone reconstructs ABC from AB.
-
-measurement-disturbance
-  - Repeatable sharp instruments preserve their outcome subspaces. Nondisturbance
-    of every commuting observable forces the Lüders update. Without it, evolution
-    within degenerate subspaces is possible.
-  - For binary states ρ,σ with positive priors p,q summing to 1, minimum error is
-    (1−‖pρ−qσ‖₁)/2. The spectral test of pρ−qσ attains it. Error vanishes iff the
-    supports are orthogonal.
-  - For a qubit dephasing model with pure environment records of overlap magnitude
-    e^(−γt), the off-diagonal magnitude is multiplied by e^(−γt) and record trace
-    distance is √(1−e^(−2γt)).
-
-universal-two-qubit-interactions
-  Every finite qubit unitary has an exact decomposition into one-qubit gates and
-  controlled flips and a bounded-error approximation over a specified finite
-  universal gate set.
-
-position-momentum-uncertainty
-  A normalized pure state on the line with finite position and momentum variances
-  obeys Var(x)Var(p) − Cov(x,p)² ≥ ℏ²/4 for symmetrized covariance, with equality
-  exactly for Gaussian wavefunctions with at most quadratic phase. Equality in Δx
-  Δp ≥ ℏ/2 also requires zero covariance.
-
-schrodinger-wave-equation
-  - For smooth compactly supported V on ℝ³ the wave operators for −ℏ²Δ/(2m) + λV
-    exist. For fixed |k′| = |k| > 0 the scattering amplitude is
-    −λm∫exp(i(k−k′)·x)V(x)dx/(2πℏ²) + O(λ²) uniformly in angle as λ → 0.
-  - Hermite functions form a complete oscillator eigenbasis on L²(ℝ) with energies
-    ℏω(n+1/2). A Gaussian stays Gaussian with centre following the classical orbit
-    and position variance Var[x cos(ωt) + p sin(ωt)/(mω)] evaluated in the initial
-    state.
-
-particle-representation-equivalence
-  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
-  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
-  helicity-h representation W = hP.
-
-static-source-interaction
-  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
-  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
-  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
-  vacuum overlap exp(−‖α‖²/2).
-
-tsirelson-bound
-  Maximal CHSH violation fixes the singlet and effective measurements up to local
-  isometries and auxiliary systems. The extraction error admits a bound tending to
-  zero with the CHSH deficit.
-
-superposed-causal-orders
-  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
-  distinguish coherent |+⟩ control from the equal incoherent mixture. After
-  dephasing, each branch’s earlier statistics are independent of the later
-  instrument. Instruments on spacelike tensor factors preserve the other lab’s
-  marginal.
-
-continuous-spin-labels
-  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
-  equal to the squared little-group orbit radius. Rotation weights give an
-  unbounded helicity tower.
-
-ads-killing-fields
-  For the global AdS₃ hyperboloid identified with SL(2,ℝ), the two sl₂ actions
-  integrate to (g,h)·x = gxh⁻¹ with kernel {(I,I),(−I,−I)}. On the universal cover
-  the kernel is the diagonal copy of the covering group’s centre.
-
-fixed-bit-density-obstruction
-  For n uniform independent bits encoded in m qubits with per-bit error at most ε
-  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
-  (1+1/√2)/2.
-
-horizon-bound-equality
-  A two-level memory admits erasure by a sequence of thermal qubits with a
-  finite-step excess heat bound tending to zero in the quasistatic limit taken
-  before the zero-error limit.
-
-MATH UNSOLVED
-=============
-
 cosmic-initial-conditions
   There exists a family of expanding cosmologies indexed by size N with dynamics,
   finite phase-space partitions and a boundary rule inducing the initial
@@ -126,13 +14,19 @@ planck-scale-graviton-dispersion
   αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
   fixed by the dynamics uniformly over regulators.
 
+MATH UNSOLVED
+=============
+
 magic-state-threshold
-  Can a Clifford circuit distil a cleaner magic state at the noise threshold
-  of the five-qubit protocol? Let A = X + Y + Z for the Pauli matrices and
-  ρ = (I + A/√7)/2. There exist n ≥ 1 and an n-qubit Clifford unitary U such
-  that applying U to ρ⊗ⁿ and projecting the last n−1 qubits onto the all-zero
-  word leaves an unnormalized first qubit σ with tr σ > 0 and
-  √7 tr(Aσ) > 3 tr σ.
+  Can a stabilizer protocol beat the five-qubit threshold ε₅ = (7−√21)/14
+  for T-type magic state distillation? Let A = X + Y + Z for the Pauli
+  matrices and ρ_T(ε) = (I + (1−2ε)A/√3)/2. Find a protocol whose iteration
+  converges to ρ_T(0) for every 0 ≤ ε < ε* with some ε* > ε₅, or prove
+  that no such protocol exists.
+  Equivalently, at ρ = ρ_T(ε₅) = (I + A/√7)/2, do there exist n ≥ 1 and
+  an n-qubit Clifford unitary U such that applying U to ρ⊗ⁿ and projecting
+  the last n−1 qubits onto the all-zero word leaves an unnormalized first
+  qubit σ with tr σ > 0 and √7 tr(Aσ) > 3 tr σ?
 
 quantum-zhang-yeung
   For every finite density matrix on ABCD, the reduced von Neumann entropies
@@ -324,45 +218,12 @@ particle-hilbert-spaces
     Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
     Casimir fixes mass on each irreducible family.
 
-curved-spacetime-maxwell
-  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
-  constraints and determine a unique gauge-invariant field strength with finite
-  propagation speed.
-
 anti-de-sitter-metric
   - The universal cover of the AdS hyperboloid unwraps global time. The
     embedding-to-Poincaré coordinate transformation identifies the patch and its
     visible conformal boundary.
   - In the AdS Poincaré metric, the Maxwell field equations imply covariant
     current conservation and the electromagnetic stress balance law.
-
-free-spin-statistics
-  Finite-component Wightman fields satisfying locality and analytic continuation
-  obey CPT. Particle and antiparticle masses agree and their additive internal
-  charges are opposite.
-
-leading-gravity-matter-action
-  - With the minimal Standard Model fields, the lowest lepton-number-violating
-    operator has dimension five. For a heavy Majorana singlet of mass M with Dirac
-    mass column m_D = vY/√2, its tree-level coefficient is YYᵀ/M in the convention
-    m_ν = −v²YYᵀ/(2M).
-  - Degenerate fermion masses reduce the number of observable mixing parameters.
-  - At energies well below m_W, tree-level charged-current exchange gives G_F/√2 =
-    g²/(8m_W²). With massless final leptons and ℏ = c = 1 the muon decay rate is
-    G_F²m_μ⁵/(192π³).
-  - For V = λ(H†H−v²/2)² with λ,v > 0, one physical scalar h remains. In unitary
-    gauge H = (0,(v+h)/√2), its mass squared is 2λv² and its self-interaction
-    potential is λvh³ + λh⁴/4.
-  - In vacuum with ℏ = c = 1, P(α→β) = |∑ᵢ U_{βi} conj(U_{αi}) exp(−imᵢ²L/(2E))|²
-    and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
-    is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
-    occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
-
-cp-violation-three-families
-  For N ≥ 1 copies of Charges.family (2/3) (−1), one Higgs doublet and
-  nonsingular quark Yukawa matrices with distinct singular values in each
-  sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
-  At N = 3 two different up-type mass ratios can give the same CP-violating V.
 
 geodesic-motion
   For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
@@ -395,6 +256,11 @@ colour-singlet-charges
   For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
   minus the per-flavour quark condensate in the chiral limit.
 
+curved-spacetime-maxwell
+  On a globally hyperbolic spacetime, admissible Maxwell data propagate the
+  constraints and determine a unique gauge-invariant field strength with finite
+  propagation speed.
+
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
   signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,
@@ -404,6 +270,34 @@ ads3-boundary-reconstruction
   The local AdS₃ reconstruction descends to the boundary cylinder for periodic
   chiral data. The holonomies of constant-stress solutions distinguish global AdS
   from BTZ quotients.
+
+free-spin-statistics
+  Finite-component Wightman fields satisfying locality and analytic continuation
+  obey CPT. Particle and antiparticle masses agree and their additive internal
+  charges are opposite.
+
+leading-gravity-matter-action
+  - With the minimal Standard Model fields, the lowest lepton-number-violating
+    operator has dimension five. For a heavy Majorana singlet of mass M with Dirac
+    mass column m_D = vY/√2, its tree-level coefficient is YYᵀ/M in the convention
+    m_ν = −v²YYᵀ/(2M).
+  - Degenerate fermion masses reduce the number of observable mixing parameters.
+  - At energies well below m_W, tree-level charged-current exchange gives G_F/√2 =
+    g²/(8m_W²). With massless final leptons and ℏ = c = 1 the muon decay rate is
+    G_F²m_μ⁵/(192π³).
+  - For V = λ(H†H−v²/2)² with λ,v > 0, one physical scalar h remains. In unitary
+    gauge H = (0,(v+h)/√2), its mass squared is 2λv² and its self-interaction
+    potential is λvh³ + λh⁴/4.
+  - In vacuum with ℏ = c = 1, P(α→β) = |∑ᵢ U_{βi} conj(U_{αi}) exp(−imᵢ²L/(2E))|²
+    and ∑_β P(α→β) = 1 for unitary U. For two flavours the conversion probability
+    is sin²(2θ)sin²(Δm²L/(4E)). The constant-density electron-neutrino resonance
+    occurs at 2√2 G_F nₑ E = Δm² cos(2θ).
+
+cp-violation-three-families
+  For N ≥ 1 copies of Charges.family (2/3) (−1), one Higgs doublet and
+  nonsingular quark Yukawa matrices with distinct singular values in each
+  sector, a mixing matrix V with Im(Vᵢⱼ Vₖₗ conj(Vᵢₗ Vₖⱼ)) ≠ 0 exists iff N ≥ 3.
+  At N = 3 two different up-type mass ratios can give the same CP-violating V.
 
 brown-henneaux-central-charge
   The integrable classical charges on the asymptotic AdS₃ boundary circle have two
@@ -419,17 +313,6 @@ ads-scalar-modes
   - For a scalar in global AdS with reflecting boundary conditions, the energy is
     stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
-
-light-and-gravity-wave-speed
-  In transverse traceless gauge, freely falling masses separated along n have
-  fractional strain nᵀh n/2 at long wavelength. For a slow compact source with
-  trace-free mass quadrupole Q, h = 2G Q̈ᵀᵀ(t−r/c)/(rc⁴) in the far zone and mean
-  radiated power is G⟨∑ᵢⱼ (d³Qᵢⱼ/dt³)²⟩/(5c⁵).
-
-collider-gravity-bound
-  In the low-energy scattering convention, the leading relative quantum correction
-  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
-  counterterm cubic in the Riemann tensor.
 
 hydrogen-spectrum
   - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a
@@ -448,6 +331,17 @@ hydrogen-spectrum
     as Zα → 0 at fixed n,j.
   - The leading logarithmic Lamb shift in nonrelativistic effective theory is
     independent of the separation scale between high and low photon energies.
+
+light-and-gravity-wave-speed
+  In transverse traceless gauge, freely falling masses separated along n have
+  fractional strain nᵀh n/2 at long wavelength. For a slow compact source with
+  trace-free mass quadrupole Q, h = 2G Q̈ᵀᵀ(t−r/c)/(rc⁴) in the far zone and mean
+  radiated power is G⟨∑ᵢⱼ (d³Qᵢⱼ/dt³)²⟩/(5c⁵).
+
+collider-gravity-bound
+  In the low-energy scattering convention, the leading relative quantum correction
+  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
+  counterterm cubic in the Riemann tensor.
 
 hawking-page-transition
   For thermal AdS₃ and nonrotating BTZ with the same boundary torus, the

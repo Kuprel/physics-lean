@@ -19,6 +19,7 @@ import physics.BoundaryAxioms
 import physics.BoundaryReadings
 import physics.BoundaryTransport
 import physics.CalibratedPair
+import physics.CanonicalUnits
 import physics.CaptureReadings
 import physics.ChannelAxioms
 import physics.ChannelReadings
@@ -94,6 +95,7 @@ import physics.LaboratoryPairs
 import physics.LaboratorySpectra
 import physics.LehmannReadings
 import physics.LightReadings
+import physics.LineUncertainty
 import physics.LocalTableActions
 import physics.LocalVacuumCyclicity
 import physics.MassBins
@@ -169,6 +171,7 @@ import physics.ScatteringExample
 import physics.ScatteringReadings
 import physics.ScatteringSources
 import physics.SchrodingerEvolution
+import physics.SchrodingerUnits
 import physics.SealedReadings
 import physics.SectorContinuity
 import physics.SectorPaths

@@ -6,7 +6,7 @@ import math.EvaporationStatement
 /-!
 # Physical problem statements
 
-U24–U30 require observations, calibrated instruments or rules for
+U22–U28 require observations, calibrated instruments or rules for
 which preparations and measurements an observer can physically realize.
 The registry links the open problems in `todo.txt` to their predicates.
 A solution must derive the predictions from the model and justify the
@@ -44,8 +44,8 @@ def saturation (s : ℕ → ℝ) (W : ℕ → ℕ) : Prop :=
   Tendsto s atTop atTop ∧ (∀ n, 0 < W n ∧ Real.log (W n) ≤ s n) ∧
   Tendsto (fun n => Real.log (W n) / s n) atTop (𝓝 1)
 
--- U28. The readable code sizes are computed in the same expanding geometry.
--- U28 cosmological-horizon
+-- U26. The readable code sizes are computed in the same expanding geometry.
+-- U26 cosmological-horizon
 def cosmologicalHorizon (reads : ℕ → Prop) (G h H : ℝ) : Prop :=
   0 < G → 0 < h → 0 < H → ∀ n, 0 < n → reads n → Real.log n ≤ Real.pi / (G * h * H^2)
 
@@ -75,22 +75,22 @@ def neutrinoCharges : Prop :=
     Charges.neutrino e = 0 ∧ u = 2/3 ∧ e = -1) ∧
   ∃ u e, Charges.Consistent (Charges.familyWithNeutrino u e) ∧ Charges.neutrino e ≠ 0
 
--- U26. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
--- U26 strong-cp
+-- U24. φ is arg det(Mu Md). The potential and dipole must come from the same theory.
+-- U24 strong-cp
 def strongCP (V : Mat (Fin 3)) (φ limit : ℝ) (potential dipole : ℝ → ℝ → ℝ) : Prop :=
   cpQuartet V ∧ ∀ θ, (∃ a, IsMinOn (potential θ) univ a) ∧
     ∀ a, IsMinOn (potential θ) univ a →
       (∃ k : ℤ, θ + φ + a = 2 * Real.pi * k) ∧ |dipole θ a| ≤ limit
 
--- U24. One pair (scalar mass, portal coupling) must fit all independently fixed data.
--- U24 scalar-dark-matter
+-- U22. One pair (scalar mass, portal coupling) must fit all independently fixed data.
+-- U22 scalar-dark-matter
 def scalarMatter {n : ℕ} (allowed : Set (ℝ × ℝ)) (relic cross : ℝ × ℝ → ℝ)
     (power : ℝ × ℝ → Fin n → ℝ) (abundance : Set ℝ) (bands : Fin n → Set ℝ)
     (limit : ℝ → ℝ) : Prop :=
   ∃ p ∈ allowed, relic p ∈ abundance ∧ (∀ i, power p i ∈ bands i) ∧ cross p ≤ limit p.1
 
--- U25. η is the ratio predicted by evolving the coupled kinetic equations.
--- U25 heavy-neutrino-baryogenesis
+-- U23. η is the ratio predicted by evolving the coupled kinetic equations.
+-- U23 heavy-neutrino-baryogenesis
 def baryonAsymmetry {P : Type} (allowed : Set P) (η : P → ℝ → ℝ) (lo hi : ℝ) : Prop :=
   ∃ p ∈ allowed, η p 0 = 0 ∧ ∃ x ∈ Icc lo hi, 0 < x ∧ Tendsto (η p) atTop (𝓝 x)
 
@@ -99,22 +99,22 @@ def vacuumEnergy (H : ℝ → ℝ → ℝ) (response : ℝ → ℝ) (lo hi : ℝ
   ∃ h : ℝ, 0 < h ∧ 3 * h^2 ∈ Icc lo hi ∧
     ∀ shift, Tendsto (H shift) atTop (𝓝 h) ∧ response shift ≠ 0
 
--- U29. Derive the signed value Λeff, its estimate and the error bound at the
+-- U27. Derive the signed value Λeff, its estimate and the error bound at the
 -- stated order independently of late-time acceleration data. The interval
 -- [lo, hi] enters only in the comparison. See todo.txt for the physical inputs.
--- U29 cosmological-constant-prediction
+-- U27 cosmological-constant-prediction
 def cosmologicalConstantPrediction (Λeff estimate error lo hi : ℝ) : Prop :=
   0 < lo ∧ 0 ≤ error ∧ |Λeff - estimate| ≤ error ∧
     Icc (estimate - error) (estimate + error) ⊆ Icc lo hi
 
--- U30. Observable tests for the cosmological constant problem in todo.txt.
+-- U28. Observable tests for the cosmological constant problem in todo.txt.
 -- Scheme ranges over equivalent regulator and threshold matching prescriptions.
 -- After a constant shift, H gives the late-time rate and newton the weak-field
 -- coupling of each ordinary massive body, both as functions of the cutoff.
 -- Derive the estimate of Λ_eff and its error independently of the interval.
 -- The quantum bounds, absence of retuning, conservation and cosmic history
 -- must be established from the same theory as required in todo.txt.
--- U30 vacuum-energy-gravity
+-- U28 vacuum-energy-gravity
 def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
     (H : Scheme → ℝ → ℝ → ℝ) (newton : Scheme → ℝ → Body → ℝ → ℝ)
     (estimate error G lo hi : ℝ) : Prop :=
@@ -132,13 +132,13 @@ def evaporation (finalDim : ℕ → ℕ → ℕ) (maxEntropy : ℕ → ℕ → �
   ∀ d, 2 ≤ d → (∀ᶠ n in atTop, finalDim d n = 1 ∧ maxEntropy d n = 0) ∧
     ∀ k, Tendsto (fun n => err d n k) atTop (𝓝 0)
 
--- U27. H is the full collapse sector. K includes soft modes in the original
+-- U25. H is the full collapse sector. K includes soft modes in the original
 -- asymptotic region. Derive Φ, the remnant probability and time translations
 -- from the same dynamics in the regulator-free late-time limit.
 -- Φ ψ χ x y = ⟨x|Φ(|ψ⟩⟨χ|)|y⟩. See CheckEvaporationEndpoint.lean for the
 -- equivalent tests using external references and regulated matrix elements.
 -- The low-energy limit, Hawking flux and mass loss remain required in todo.txt.
--- U27 black-hole-evaporation-unitarity
+-- U25 black-hole-evaporation-unitarity
 def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
     (U : ℝ → H ≃ₗᵢ[ℂ] H) (W : ℝ → K ≃ₗᵢ[ℂ] K)
@@ -147,7 +147,7 @@ def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace
   ∃ V : H →ₗᵢ[ℂ] K, (∀ t ψ, V (U t ψ) = W t (V ψ)) ∧
     ∀ ψ χ x y, Φ ψ χ x y = inner ℂ x (V ψ) * inner ℂ (V χ) y
 
--- U27. Fix the microscopic Hamiltonians, collapse sector and instruments
+-- U25. Fix the microscopic Hamiltonians, collapse sector and instruments
 -- before testing recovery. The incident source and the local detector
 -- must pass independent calibrations. Both answers require the same
 -- collapse, Hawking emission, probability and energy tests.
