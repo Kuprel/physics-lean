@@ -2526,6 +2526,7 @@ import math.WilsonComparison
 import math.WilsonCurvature
 import math.WilsonDyadic
 import math.WilsonExpansion
+import math.WilsonExtrapolation
 import math.WilsonFiniteGap
 import math.WilsonFrequency
 import math.WilsonGluing
