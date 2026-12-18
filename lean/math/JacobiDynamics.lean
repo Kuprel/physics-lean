@@ -1,5 +1,6 @@
 import math.JacobiMoments
 import math.PhaseCharge
+import math.ExponentialSamples
 import math.BoundaryDuality
 
 /-!
@@ -31,23 +32,8 @@ theorem phase_continuous (q : ℝ) : Continuous (phase q) := by unfold phase; fu
 
 theorem phase_unique {q r : ℝ} (irr : Irrational (s/t))
     (u : phase q s = phase r s) (v : phase q t = phase r t) : q = r := by
-  have dense : DenseRange (fun x : times s t => x.val) := by
-    rw [DenseRange,Subtype.range_coe_subtype]
-    exact dense_addSubgroupClosure_pair_iff.mpr irr
-  have eq : phase q = phase r := by
-    refine dense.equalizer (phase_continuous q) (phase_continuous r) (funext fun x => ?_)
-    rcases x with ⟨x,hx⟩
-    change phase q x = phase r x
-    induction hx using AddSubgroup.closure_induction with
-    | mem z hz =>
-      simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hz
-      rcases hz with rfl|rfl <;> assumption
-    | zero => simp [phase]
-    | add a b _ _ ha hb => rw [phase_add,phase_add,ha,hb]
-    | neg a _ ha => rw [← conjugate,← conjugate,ha]
-  have e := phase_rate q
-  rw [eq] at e
-  exact Complex.ofReal_injective (mul_left_cancel₀ Complex.I_ne_zero (e.unique (phase_rate r)))
+  have h : Complex.I * q = Complex.I * r := ExponentialSamples.identify irr u v
+  exact Complex.ofReal_injective (mul_left_cancel₀ Complex.I_ne_zero h)
 
 theorem flow (E : ℕ → ℝ) (n : ℕ) : Flow (evolve (n := n) E) where
   zero := by intro x; ext i; simp [evolve_apply,phase]

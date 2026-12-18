@@ -631,6 +631,7 @@ import math.ExchangeSpace
 import math.ExchangeVertices
 import math.ExpansionBounds
 import math.ExpansionReadings
+import math.ExponentialSamples
 import math.ExternalFactorization
 import math.FaceMotion
 import math.FaceTaylor
@@ -799,12 +800,14 @@ import math.GaussianCollapse
 import math.GaussianCompactness
 import math.GaussianDispersion
 import math.GaussianDisplacement
+import math.GaussianDuality
 import math.GaussianGap
 import math.GaussianInteriors
 import math.GaussianParticles
 import math.GaussianRadii
 import math.GaussianReadings
 import math.GaussianSchwartz
+import math.GaussianSource
 import math.GaussianSplit
 import math.GaussianVectors
 import math.GaussianVertex
@@ -1475,6 +1478,7 @@ import math.OrderKernel
 import math.OrderSeparated
 import math.OrderWindow
 import math.OrderedLaboratories
+import math.OrderedPairings
 import math.OscillatorCore
 import math.OscillatorPackets
 import math.OscillatorRotation
@@ -2576,6 +2580,7 @@ import math.WickPairing
 import math.WickPatches
 import math.WickPolynomials
 import math.WickProjection
+import math.WickSeries
 import math.WickSpectrum
 import math.WickTensors
 import math.WickWords
