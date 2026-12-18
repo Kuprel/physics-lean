@@ -354,7 +354,7 @@ theorem no_source (h : S.Admissible) : ¬ EvaporationApparatus.Sourced (modified
     intro f i j
     apply (hm f i j).congr'
     filter_upwards with z
-    simp only [EvaporationSource.Laboratory.exposed,LinearIsometry.comp_apply]
+    simp only [EvaporationSource.Laboratory.exposed]
     cases B.lab.probe f z.2 <;> rfl
   exact invisible h (ht.visible (admissible h))
 
@@ -375,7 +375,7 @@ theorem nonsymmetric (h : S.Admissible) :
   change Q (flip Q 1 (select Q true x)) false = Q 0 false at he'
   simp [flip,block_apply,select_apply,put_eq,put_ne] at he'
   have hx : ‖x‖ = 1 := by simp [x,h.radiation.normalized]
-  simpa only [he',norm_zero,zero_ne_one] using hx
+  simp only [he',norm_zero,zero_ne_one] at hx
 
 end
 end Theory.EvaporationReadability

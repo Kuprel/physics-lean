@@ -28,47 +28,9 @@ theorem add {d : ℝ} {f g : ℝ → ℝ} (a : Tail d f) (b : Tail d g) :
 theorem sharpen {f : ℝ → ℝ} {d : ℝ} (p : 0 ≤ f 0)
     (h : ∀ t, 0 ≤ t → f t^2 ≤ f 0 * f (t+t))
     (b : Tail d f) (t : ℝ) (ht : 0 ≤ t) : f t ≤ f 0 * exp (-d*t) := by
-  rcases ht.eq_or_lt with w|w
-  · simp [← w]
-  obtain ⟨C,u⟩ := b
-  obtain ⟨T,a⟩ := eventually_atTop.mp u
-  let g (s : ℝ) := f s * exp (d*s)
-  have k (s : ℝ) (hs : 0 ≤ s) : g s^2 ≤ f 0 * g (s+s) := by
-    simp only [g,mul_pow,mul_add,exp_add,sq (exp _),← mul_assoc]
-    exact mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (h s hs) (exp_pos _).le) (exp_pos _).le
-  have v (s) (hs : T ≤ s) : g s ≤ C := by
-    have z := (le_abs_self _).trans (a s hs)
-    simpa [g,neg_mul,exp_neg,mul_assoc,(exp_pos _).ne'] using
-      mul_le_mul_of_nonneg_right z (exp_pos (d*s)).le
-  rw [neg_mul,exp_neg,← div_eq_mul_inv,le_div_iff₀ (exp_pos _)]
-  change g t ≤ f 0
-  by_contra! bad
-  have grow (n : ℕ) : ∃ s, (n:ℝ)*t ≤ s ∧ t ≤ s ∧
-      g t + n*(g t-f 0) ≤ g s := by
-    induction n with
-    | zero => exact ⟨t,by simpa using ht,le_rfl,by simp⟩
-    | succ n ih =>
-      obtain ⟨s,hs,r,e⟩ := ih
-      have a := k s (ht.trans r)
-      have l : g t ≤ g s := (le_add_of_nonneg_right
-        (mul_nonneg (Nat.cast_nonneg n) (sub_nonneg.mpr bad.le))).trans e
-      have q : 0 < f 0 := by
-        rcases p.eq_or_lt with eq|lt
-        · have y := pow_pos ((eq.trans_lt bad).trans_le l) 2
-          rw [← eq,zero_mul] at a
-          exact False.elim (y.not_ge a)
-        exact lt
-      have z : 2*g s-f 0 ≤ g (s+s) := by
-        apply le_of_mul_le_mul_left _ q
-        linarith only [a,sq_nonneg (g s-f 0)]
-      refine ⟨s+s,?_,by linarith,?_⟩
-      · rw [Nat.cast_succ]; linarith only [hs,r]
-      rw [Nat.cast_succ]; linarith only [e,l,z]
-  obtain ⟨n,hn⟩ := exists_nat_gt (max (T/t) ((C-g t)/(g t-f 0)))
-  obtain ⟨s,hs,_,e⟩ := grow n
-  have l := ((div_lt_iff₀ w).mp (max_lt_iff.mp hn).1).le.trans hs
-  linarith only [(div_lt_iff₀ (sub_pos.mpr bad)).mp (max_lt_iff.mp hn).2,e,v s l]
+  obtain ⟨C,hC⟩ := b
+  exact EuclideanDecay.sharpen_tail _ p f h C d
+    (hC.mono fun _ hs => (le_abs_self _).trans hs) t ht
 
 variable {V B P Q : Type} [AddCommGroup V] [Module ℂ V] [TopologicalSpace V]
   [AddCommGroup B] [Module ℂ B] [UniformSpace B]

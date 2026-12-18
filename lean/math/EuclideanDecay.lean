@@ -13,44 +13,64 @@ open Filter Topology Real
 open scoped InnerProductSpace
 noncomputable section
 
+theorem doubling_tail (a : ℝ) (ha : 0 ≤ a) (f : ℝ → ℝ)
+    (h : ∀ t, 0 ≤ t → f t ^ 2 ≤ a * f (t+t))
+    (b : ℝ) (hb : ∀ᶠ t in atTop, f t ≤ b) (t : ℝ) (ht : 0 ≤ t) : f t ≤ a := by
+  rcases ha.eq_or_lt with z|p
+  · have v := h t ht
+    rw [← z] at v ⊢
+    nlinarith
+  have step (u : ℝ) (hu : 0 ≤ u) : 2*f u - a ≤ f (u+u) := by
+    apply le_of_mul_le_mul_left _ p
+    linarith only [sq_nonneg (f u-a),h u hu]
+  rcases ht.eq_or_lt with eq|pos
+  · have k := step t ht
+    simp only [← eq,zero_add] at k ⊢
+    linarith
+  by_contra! bad
+  have grow (n : ℕ) : ∃ u, (n:ℝ)*t ≤ u ∧ t ≤ u ∧ f t + n*(f t-a) ≤ f u := by
+    induction n with
+    | zero => exact ⟨t,by simpa using ht,le_rfl,by simp⟩
+    | succ n ih =>
+      obtain ⟨u,hu,tu,le⟩ := ih
+      have gap := (le_add_of_nonneg_right
+        (mul_nonneg (Nat.cast_nonneg n) (sub_nonneg.mpr bad.le))).trans le
+      have d := step u (ht.trans tu)
+      refine ⟨u+u,?_,by linarith,?_⟩
+      · rw [Nat.cast_succ]; linarith
+      rw [Nat.cast_succ]; linarith
+  obtain ⟨T,hT⟩ := eventually_atTop.mp hb
+  obtain ⟨n,hn⟩ := exists_nat_gt (max (T/t) ((b-f t)/(f t-a)))
+  obtain ⟨u,hu,_,le⟩ := grow n
+  have v := ((div_lt_iff₀ pos).mp (max_lt_iff.mp hn).1).le.trans hu
+  linarith only [(div_lt_iff₀ (sub_pos.mpr bad)).mp (max_lt_iff.mp hn).2,le,hT u v]
+
 theorem doubling (a : ℝ) (ha : 0 ≤ a) (f : ℝ → ℝ)
     (h : ∀ t, 0 ≤ t → f t ^ 2 ≤ a * f (t+t))
-    (b : ℝ) (hb : ∀ t, 0 ≤ t → f t ≤ b) (t : ℝ) (ht : 0 ≤ t) : f t ≤ a := by
-  rcases ha.eq_or_lt with ha|ha
-  · have := h t ht
-    rw [← ha] at this ⊢
-    nlinarith
-  by_contra! bad
-  have grows (n : ℕ) : ∃ u, 0 ≤ u ∧ f t + n*(f t-a) ≤ f u := by
-    induction n with
-    | zero => exact ⟨t,ht,by simp⟩
-    | succ n ih =>
-      obtain ⟨u,hu,le⟩ := ih
-      have gap : f t ≤ f u := by
-        have : 0 ≤ (n:ℝ)*(f t-a) := mul_nonneg (by positivity) (by linarith)
-        linarith
-      have d : 2*f u - a ≤ f (u+u) := by
-        apply le_of_mul_le_mul_left _ ha
-        nlinarith [sq_nonneg (f u-a),h u hu]
-      exact ⟨u+u,by linarith,by rw [Nat.cast_succ]; linarith⟩
-  obtain ⟨n,hn⟩ := exists_nat_gt ((b-f t)/(f t-a))
-  obtain ⟨u,hu,le⟩ := grows n
-  linarith [(div_lt_iff₀ (sub_pos.mpr bad)).mp hn,hb u hu]
+    (b : ℝ) (hb : ∀ t, 0 ≤ t → f t ≤ b) (t : ℝ) (ht : 0 ≤ t) : f t ≤ a :=
+  doubling_tail a ha f h b ((eventually_ge_atTop 0).mono hb) t ht
 
-theorem sharpen (a : ℝ) (ha : 0 ≤ a) (f : ℝ → ℝ)
+theorem sharpen_tail (a : ℝ) (ha : 0 ≤ a) (f : ℝ → ℝ)
     (h : ∀ t, 0 ≤ t → f t ^ 2 ≤ a * f (t+t))
-    (b d : ℝ) (hb : ∀ t, 0 ≤ t → f t ≤ b * exp (-d*t)) (t : ℝ) (ht : 0 ≤ t) :
+    (b d : ℝ) (hb : ∀ᶠ t in atTop, f t ≤ b * exp (-d*t)) (t : ℝ) (ht : 0 ≤ t) :
     f t ≤ a * exp (-d*t) := by
   let g := fun s => f s * exp (d*s)
   have hg (s) (hs : 0 ≤ s) : g s ^ 2 ≤ a * g (s+s) := by
     simp only [g,mul_pow,mul_add,exp_add,sq (exp _),← mul_assoc]
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (h s hs) (exp_pos _).le) (exp_pos _).le
-  have bg (s) (hs : 0 ≤ s) : g s ≤ b := by
+  have bg : ∀ᶠ s in atTop, g s ≤ b := by
+    filter_upwards [hb] with s hs
     simpa [g,neg_mul,exp_neg,mul_assoc,(exp_pos _).ne'] using
-      mul_le_mul_of_nonneg_right (hb s hs) (exp_pos (d*s)).le
+      mul_le_mul_of_nonneg_right hs (exp_pos (d*s)).le
   rw [neg_mul,exp_neg,← div_eq_mul_inv,le_div_iff₀ (exp_pos _)]
-  exact doubling a ha g hg b bg t ht
+  exact doubling_tail a ha g hg b bg t ht
+
+theorem sharpen (a : ℝ) (ha : 0 ≤ a) (f : ℝ → ℝ)
+    (h : ∀ t, 0 ≤ t → f t ^ 2 ≤ a * f (t+t))
+    (b d : ℝ) (hb : ∀ t, 0 ≤ t → f t ≤ b * exp (-d*t)) (t : ℝ) (ht : 0 ≤ t) :
+    f t ≤ a * exp (-d*t) :=
+  sharpen_tail a ha f h b d ((eventually_ge_atTop 0).mono hb) t ht
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 

@@ -97,6 +97,7 @@ import math.AxialSpin
 import math.AxialTransport
 import math.AxisSpectrum
 import math.BCSPairing
+import math.BFSSPressure
 import math.BRST
 import math.BTZ
 import math.BTZAction
@@ -374,6 +375,7 @@ import math.ConeReflection
 import math.ConeSpectrum
 import math.ConfinedFilling
 import math.ConfinedOrbitals
+import math.ConfinementCriterion
 import math.ConicReadings
 import math.ConicalSum
 import math.ConnectedBoundary
@@ -445,6 +447,7 @@ import math.CurvedGauss
 import math.CurvedSpacetimeMaxwell
 import math.CurvedVariation
 import math.CutBalance
+import math.CutFlux
 import math.CutPropagation
 import math.CutPurification
 import math.CutStateInvariance
@@ -598,6 +601,7 @@ import math.ErasureWires
 import math.EuclideanDecay
 import math.EuclideanGamma
 import math.EuclideanGap
+import math.EuclideanSignal
 import math.EuclideanSquare
 import math.EulerContractions
 import math.EulerDensity
@@ -1081,6 +1085,8 @@ import math.LaboratoryLimit
 import math.LaboratoryPairs
 import math.LaboratorySpectra
 import math.Landauer
+import math.LaplaceEdge
+import math.LaplacePressure
 import math.LatticeBalance
 import math.LatticeEvolution
 import math.LatticeGauge
@@ -1761,6 +1767,9 @@ import math.PowerTails
 import math.Poynting
 import math.PremiseLinks
 import math.PreparationRules
+import math.PressureMass
+import math.PressureScaling
+import math.PressureSlope
 import math.ProbabilityChart
 import math.ProbeIntensities
 import math.ProductLimits
@@ -2250,6 +2259,8 @@ import math.SpacelikeProjection
 import math.SpacelikeSmearing
 import math.SpacetimeFields
 import math.SpacetimePropagators
+import math.SparseDamping
+import math.SparseHamiltonian
 import math.SpatialExchange
 import math.Spectator
 import math.SpectralBand
@@ -2400,6 +2411,7 @@ import math.ThermalClock
 import math.ThermalDensity
 import math.ThermalImages
 import math.ThermalInterval
+import math.ThermalLimit
 import math.ThermalPacket
 import math.ThermalSpectrum
 import math.Thermofield
