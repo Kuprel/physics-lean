@@ -27,15 +27,6 @@ planck-scale-graviton-dispersion
 PHYSICS SOLVED
 ==============
 
-particle-hilbert-spaces
-  - For a local positive-energy theory with unique vacuum and local operators
-    coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
-    velocity supports extend to incoming and outgoing isometries of asymptotic
-    Fock space.
-  - On a dense invariant domain of smooth vectors, the generators satisfy the
-    Poincaré Lie algebra, four-momentum transforms as a vector and its quadratic
-    Casimir fixes mass on each irreducible family.
-
 ads-scalar-modes
   - For a free scalar in AdS of dimension d+1 and radius L, m²L² = Δ(Δ−d). In
     standard quantization the coefficient of the z^(d−Δ) falloff sources the
@@ -88,8 +79,8 @@ hydrogen-spectrum
   - The leading logarithmic Lamb shift in nonrelativistic effective theory is
     independent of the separation scale between high and low photon energies.
 
-MATH UNSOLVED
-=============
+UNSOLVED
+========
 
 magic-state-threshold
   Can a stabilizer protocol beat the five-qubit threshold ε₅ = (7−√21)/14
@@ -260,6 +251,23 @@ qcd-confinement
   correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
   bounds on the mass ratio.
 
+cosmological-horizon
+  Does a de Sitter horizon bound the number of distinguishable messages?
+  Let G, ℏ, H > 0 and c = 1. Consider models of quantum fields coupled to
+  gravity in 3+1 dimensions without an AdS boundary. Fix a future-complete
+  observer. For each preparation, require the observer’s causal patch to
+  approach de Sitter space with expansion rate H and horizon area 4π/H².
+  Include the stress of the preparations and detector in the metric evolution.
+  Derive the algebra 𝒜 of observables available to the observer from the
+  coupled dynamics, without assuming an entropy bound or finite capacity.
+  Let ω₁,…,ω_W be the states on 𝒜 induced by W ≥ 1 preparations localized
+  in the patch on a common initial slice. They are perfectly distinguishable
+  if one measurement has effects Eⱼ ∈ 𝒜 with Eⱼ ≥ 0, ∑ⱼ Eⱼ = I and
+  ωᵢ(Eⱼ) = δᵢⱼ for all i,j.
+  Exhibit a model with two distinguishable messages for some G, ℏ, H.
+  Prove or disprove that every perfectly distinguishable family in every
+  such model satisfies log W ≤ π/(GℏH²).
+
 black-hole-evaporation-unitarity
   Does black-hole radiation preserve the full quantum state of infalling matter?
   Let 𝓔 consist of the models E satisfying EvaporationStatement.Ready E.setup
@@ -283,58 +291,3 @@ exact-ads-cft
   vacua, intertwining time evolution and conjugating the specified bulk
   observables to their boundary partners. Normalized generating functionals agree
   for every smooth compactly supported source.
-
-PHYSICS UNSOLVED
-================
-
-scalar-dark-matter
-  For a real scalar S with symmetry S ↦ −S and Higgs coupling λS²|H|², there
-  exists one mass and coupling in independently fixed ranges that, for the fixed
-  expansion history and thermal initial state, yield a Boltzmann relic density in
-  the allowed interval, linear matter power in every sampled band and a nucleon
-  scattering cross section below its limit.
-
-heavy-neutrino-baryogenesis
-  For two heavy Majorana neutrinos with masses and complex couplings in
-  independently fixed ranges, there exists a parameter choice for which decay,
-  inverse decay, washout and lepton-to-baryon conversion in an expanding radiation
-  bath yield a limiting baryon number per photon in the supplied positive
-  interval, starting in thermal equilibrium with zero baryon asymmetry.
-
-cosmological-horizon
-  Let a future-complete observer in a spacetime without an AdS boundary approach
-  de Sitter expansion rate H > 0 and horizon area 4π/H² in units c = 1. For W ≥ 1
-  preparations confined to the observer’s patch on one slice and perfectly decoded
-  by that observer, log W ≤ π/(GℏH²), including the preparations’ stress in the
-  metric evolution.
-
-cosmological-constant-prediction
-  Can we predict the sign and magnitude of the effective cosmological
-  constant Λ_eff from independently established physics?
-  Derive Λ_eff without using the observed late-time acceleration, directly
-  or through a fitted parameter, integration constant or boundary condition.
-  Explain why the result is positive and so small in Planck units. Specify
-  the approximation and bound the uncertainty from the inputs and the
-  calculation at that order. Only then compare with an independently fixed
-  observational interval J. Show that the entire predicted range lies in J.
-  A leading-order prediction qualifies here. Radiative stability is a
-  separate requirement of vacuum-energy-gravity.
-
-vacuum-energy-gravity
-  Can the same theory predict the cosmological constant and keep it small
-  under quantum corrections while reproducing observed gravity?
-  Construct a generally covariant theory that recovers the Standard Model
-  and gravity at low energies. Meet the cosmological-constant-prediction
-  target and derive a regulator-independent late-time expansion rate H > 0
-  with Λ_eff = 3H² in the same observational interval J (c = 1).
-  Derive how vacuum energy gravitates. At fixed gravitational parameters,
-  show that adding any spacetime constant to the matter Lagrangian leaves
-  H unchanged. Establish radiative stability without order-by-order
-  retuning. Control matter and graviton corrections, matching across heavy
-  particle thresholds and the changes in vacuum energy through electroweak
-  symmetry breaking and the QCD transition. Bound the remaining uncertainty
-  tightly enough to test the prediction against J.
-  From the same dynamics derive covariant stress-energy conservation and
-  the observed weak-field response to ordinary massive bodies with spatially
-  varying stress trace. Recover the measured Newton constant and the
-  radiation- and matter-dominated eras of cosmic expansion.
