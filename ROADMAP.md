@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,565 modules and 291,840 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,120 named math proofs passed this check. |
+| Physics → math | The math library reached 2,572 modules and 292,385 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,160 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -22,7 +22,7 @@ for the identifiers currently in the source tree.
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 256 numbered predicates. A single frame comparison for a photon interference experiment supplies the two mode identities. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,770 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,609 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,777 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,676 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -199,6 +199,29 @@ at minimum. Matching the correction to the geodesic length divided by
 power law (ℓ/ε)^(c/3) with a ratio tending to one. Each cutoff can have
 its own code. This leaves the independent continuum theories and the
 exact duality in U23 open.
+
+## Exact dictionaries
+
+The [U23 predicate](lean/problems/math/UnsolvedTargets.lean) now uses
+the [same exact matching condition](lean/math/VacuumDictionary.lean)
+as the general theorem. For cyclic vacua, paired adjoints and strongly
+continuous time evolution, scalar responses of ordered words at rational
+times determine a unique intertwining unitary. Equality of source
+functionals follows if each is a limit of the same prescribed linear
+combinations of responses. Both limits must be proved.
+
+With the time group law, [two time steps](lean/math/BoundaryDuality.lean)
+of irrational ratio and their inverses suffice. In finite dimensions
+it is enough to compare words shorter than the sum of the two dimensions.
+This is a finite test for a finite alphabet. A finite rank parameter in
+U23 does not by itself give finite-dimensional state spaces.
+
+An [explicit pair of models](lean/math/FlatResponses.lean) on the complex
+line agrees to every inverse power of the index, even for words varying
+with the index, but admits no dictionary at any index.
+[Analytic interpolation](lean/math/AsymptoticDictionary.lean) in the
+inverse index through zero removes this obstruction. Constructing the
+two independent theories and proving the comparison remain open.
 
 ## Next mathematical work
 

@@ -82,6 +82,7 @@ import math.ApproximateDiscrimination
 import math.ArakiEntropy
 import math.AreaCapacity
 import math.ArrayReadings
+import math.AsymptoticDictionary
 import math.AsymptoticGap
 import math.AutonomousFlow
 import math.Averaging
@@ -178,6 +179,7 @@ import math.BoundaryAlgebra
 import math.BoundaryCutoffs
 import math.BoundaryDensity
 import math.BoundaryDimension
+import math.BoundaryDuality
 import math.BoundaryReadings
 import math.BoundaryRelativeEntropy
 import math.BoundaryScaling
@@ -433,12 +435,14 @@ import math.CutStateInvariance
 import math.CutoffForm
 import math.CycleWeights
 import math.CyclicComplement
+import math.CyclicDictionary
 import math.CyclicFlow
 import math.CyclicIsometry
 import math.CyclicMatch
 import math.CyclotomicGrid
 import math.CylinderModes
 import math.DeRhamFlux
+import math.DenseDictionary
 import math.DensityControl
 import math.DensityVariation
 import math.DerivativeExpansion
@@ -682,6 +686,7 @@ import math.FiniteParticles
 import math.FinitePinsker
 import math.FiniteQubit
 import math.FiniteRecords
+import math.FiniteResponses
 import math.FiniteSlab
 import math.FiniteTests
 import math.FiniteTube
@@ -694,6 +699,7 @@ import math.FlatConnection
 import math.FlatCurvature
 import math.FlatEvolution
 import math.FlatLightSheet
+import math.FlatResponses
 import math.FlightReadings
 import math.FluidExpansion
 import math.FluidHorizons
@@ -2396,6 +2402,7 @@ import math.UpperNullEntropy
 import math.VacuumAlgebra
 import math.VacuumBoundary
 import math.VacuumCancellation
+import math.VacuumDictionary
 import math.VacuumEnergy
 import math.VacuumExpansion
 import math.VacuumExponential

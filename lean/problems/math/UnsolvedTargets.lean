@@ -1,6 +1,7 @@
 import math.Charges
 import math.EvaporationStatement
 import math.NoisyBell
+import math.VacuumDictionary
 import math.Measurement
 import math.ManyBitPauli
 
@@ -804,15 +805,17 @@ def evaporationRealizable : Prop := EvaporationStatement.Realizable
 For each finite rank and matched couplings, both theories, their vacua,
 observables and source functionals must be constructed independently.
 The predicate records the required equivalence once those data are given.
-Choosing one model as a copy of the other does not settle the problem. -/
+Choosing one model as a copy of the other does not settle the problem.
+For regular cyclic models with a common converging source prescription,
+`Theory.CyclicDictionary.duality_iff` reduces this predicate to equality of
+ordered vacuum responses with rational time arguments. -/
 
 -- U23 exact-ads-cft
 def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
     [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
     (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)
     (B : Obs → K → K) (Z W : Src → ℂ) : Prop :=
-  ∃ T : H ≃ₗᵢ[ℂ] K, T Ω = ω ∧ (∀ t x, T (U t x) = V t (T x)) ∧
-    (∀ i x, T (A i x) = B i (T x)) ∧ ∀ j, Z j = W j
+  Theory.CyclicDictionary.Duality Ω ω U V A B Z W
 
 end UnsolvedTargets
 end
