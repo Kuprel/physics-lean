@@ -133,6 +133,15 @@ the measured slope and the slope in the renormalization group history
 coincide. It gives no bound between the two leading exponential scales
 that could control a subleading factor growing with $N$.
 
+## Local stress correlations
+
+The translation Ward identity represents derivatives of a correlation
+by integrals with one additional stress tensor insertion. A first step is
+to control the other insertions independently of their separation.
+[CheckGrade](CheckGrade.lean) identifies every grade-zero field with a
+multiple of the unit in the physical table. It uses the Maxwell polynomial
+weights and the ultraviolet coordinate map.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
