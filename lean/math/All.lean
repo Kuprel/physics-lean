@@ -1005,9 +1005,15 @@ import math.IsolatedMass
 import math.IsolatedRegion
 import math.IsolatedSlab
 import math.JacobiBlocks
+import math.JacobiCutoff
+import math.JacobiDynamics
+import math.JacobiEnergy
 import math.JacobiEvolution
+import math.JacobiMoments
 import math.JacobiPhase
+import math.JacobiResponses
 import math.JacobiRigidity
+import math.JacobiSeparation
 import math.JointFields
 import math.JointMesh
 import math.JointMomentum
@@ -1992,6 +1998,7 @@ import math.SchrodingerWeak
 import math.Schumacher
 import math.SchumacherCode
 import math.SchumacherFidelity
+import math.SchurBound
 import math.SchwartzAction
 import math.SchwartzApprox
 import math.SchwartzComplete
