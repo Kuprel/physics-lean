@@ -1,12 +1,12 @@
 import physics.Axioms
-import math.HilbertClocks
+import math.ClockInterference
 
 /-!
 # Applying frame comparisons and clock measurability to a Hilbert space
 
-The explicit choice of protocols matters. The same overlap quadratures
-are compared against the time origin and translated intervals are tested
-at the same reference vectors. Resetting the clock needs no new premise.
+The labels are arbitrary bijections before calibration. One stationary
+two-time comparison supplies the inner products and interval law.
+One specified scalar clock reading supplies continuity.
 -/
 namespace Theory.HilbertClocks
 open Axioms Set PartOnePremises
@@ -16,39 +16,34 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 variable {D : ℝ → Equiv.Perm E}
 
-theorem preserves_inner (h : A22 (quadrature D)) (t : ℝ) (x y : E) :
-    ⟪reset D t x,reset D t y⟫_ℂ = ⟪x,y⟫_ℂ := by
-  have a := Real.sigmoid_injective (h t 0 (x,y) true)
-  have b := Real.sigmoid_injective (h t 0 (x,y) false)
-  apply Complex.ext
-  · simpa [move,reset] using a
-  · simpa [move,reset] using b
+theorem stationary (h : A22 (overlapReadout D)) : Stationary D :=
+  overlap_iff.mp h
 
-theorem compares_intervals (h : A22 (separation D)) (a b s : ℝ) (x y : E) :
-    dist (move D (a+s) (b+s) x) y = dist (move D a b x) y := by
-  simpa only [add_zero] using Real.sigmoid_injective (h s 0 (a,b,x) y)
+theorem preserves_inner (h : A22 (overlapReadout D)) (t : ℝ) (x y : E) :
+    ⟪reset D t x,reset D t y⟫_ℂ = ⟪x,y⟫_ℂ :=
+  (stationary h).inner t x y
+
+theorem compares_intervals (h : A22 (overlapReadout D)) (a b s : ℝ) (x y : E) :
+    dist (move D (a+s) (b+s) x) y = dist (move D a b x) y :=
+  congrArg (dist · y) ((stationary h).translate a b s x)
 
 variable [SecondCountableTopology E]
 
-/-- Countability is automatic in this setting, including finite dimensions. -/
-theorem of_readings (overlaps : A22 (quadrature D)) (steps : A22 (separation D))
-    (clock : ∀ x y, A25 (fun t => dist (move D 0 t x) y)) :
-    Conditions (reset D) := by
-  refine ⟨preserves_inner overlaps,?_,?_,?_⟩
-  · simpa only [move_reset] using (show ∀ a b s x y,
-      dist (move D (a+s) (b+s) x) y = dist (move D a b x) y from compares_intervals steps)
-  · intro x y
-    simp only [move_reset]
-    exact clock x y
-  · exact fun x => countable_samples (fun t => move (reset D) 0 t x)
+theorem readings_iff :
+    A22 (overlapReadout D) ∧ A25 (clockReadout D) ↔ Conditions (reset D) :=
+  (and_congr_left' overlap_iff).trans clock_iff
 
-theorem generator_of_readings [CompleteSpace E] (overlaps : A22 (quadrature D))
-    (steps : A22 (separation D)) (clock : ∀ x y, A25 (fun t => dist (move D 0 t x) y)) :
+theorem of_readings (overlaps : A22 (overlapReadout D)) (clock : A25 (clockReadout D)) :
+    Conditions (reset D) :=
+  readings_iff.mp ⟨overlaps,clock⟩
+
+theorem generator_of_readings [CompleteSpace E] (overlaps : A22 (overlapReadout D))
+    (clock : A25 (clockReadout D)) :
     ∃! H : E →ₗ.[ℂ] E, IsSelfAdjoint H ∧
       (∀ x : H.domain, ∀ t, HasDerivAt (fun s => move D 0 s x.val)
         (-Complex.I • move D 0 t (H x)) t) ∧
-      ∀ x t, x ∈ H.domain ↔ DifferentiableAt ℝ (fun s => move D 0 s x) t := by
-  simpa only [move_reset] using generator (of_readings overlaps steps clock)
+      ∀ x t, x ∈ H.domain ↔ DifferentiableAt ℝ (fun s => move D 0 s x) t :=
+  generator_of_kernel (stationary overlaps) clock
 
 end
 end Theory.HilbertClocks

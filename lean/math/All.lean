@@ -269,6 +269,7 @@ import math.ChainFields
 import math.ChainLaw
 import math.ChainSpace
 import math.ChainTube
+import math.ChannelDistance
 import math.ChannelReadings
 import math.ChannelWords
 import math.CharacteristicForm
@@ -300,6 +301,7 @@ import math.ClassifiedFrames
 import math.CliffordLeg
 import math.ClockBases
 import math.ClockHamiltonian
+import math.ClockInterference
 import math.ClockProbes
 import math.Cloning
 import math.ClosedChanges
@@ -669,6 +671,7 @@ import math.FiniteLaboratories
 import math.FiniteLocality
 import math.FiniteMixtures
 import math.FiniteParticles
+import math.FinitePinsker
 import math.FiniteQubit
 import math.FiniteRecords
 import math.FiniteSlab
@@ -897,6 +900,7 @@ import math.HomologyCuts
 import math.Horizon
 import math.HorizonArea
 import math.HorizonCalibration
+import math.HorizonChannel
 import math.HorizonConnection
 import math.HorizonCriterion
 import math.HorizonCuts
@@ -954,6 +958,7 @@ import math.IntensityAction
 import math.InteractingStatistics
 import math.InteractionGraph
 import math.InterferenceReadout
+import math.InteriorCollapse
 import math.InteriorReadings
 import math.InternalContractions
 import math.InternalResponse
@@ -1197,6 +1202,7 @@ import math.MeasuredSymmetries
 import math.Measurement
 import math.MeasurementDisturbance
 import math.MeasurementMixtures
+import math.MessageIndependence
 import math.MetricDeterminant
 import math.MetricFamilies
 import math.MetricGaugeTerm
@@ -1276,6 +1282,7 @@ import math.MovingChains
 import math.MovingCut
 import math.MovingGraph
 import math.MuonPair
+import math.MutualDivergence
 import math.NarrowBeams
 import math.NegativeBand
 import math.NelsonStability
@@ -1401,6 +1408,7 @@ import math.OrbitContinuity
 import math.OrbitCovariance
 import math.OrbitGrid
 import math.OrbitRadial
+import math.OrbitReading
 import math.OrbitTransform
 import math.OrbitTranslation
 import math.OrbitUnitary
@@ -1551,6 +1559,7 @@ import math.PhotonExcitation
 import math.PhotonExpansion
 import math.PhotonField
 import math.PhotonFluid
+import math.PhotonFourier
 import math.PhotonFrames
 import math.PhotonFromStability
 import math.PhotonGeometry
@@ -1561,9 +1570,11 @@ import math.PhotonOperators
 import math.PhotonPolarization
 import math.PhotonReality
 import math.PhotonRunning
+import math.PhotonShell
 import math.PhotonSource
 import math.PhotonStability
 import math.PhotonState
+import math.PhotonTests
 import math.PhotonVacuum
 import math.PhysicalConsequences
 import math.PhysicalEmission
@@ -1657,6 +1668,7 @@ import math.QuadrupoleAverage
 import math.QuadrupolePower
 import math.QuadrupoleRadiation
 import math.QuadrupoleSource
+import math.QuantumCenter
 import math.QuantumChanges
 import math.QuantumChannels
 import math.QuantumCone
@@ -1664,10 +1676,12 @@ import math.QuantumDecoding
 import math.QuantumExample
 import math.QuantumFaces
 import math.QuantumField
+import math.QuantumIsolation
 import math.QuantumLinks
 import math.QuantumNewton
 import math.QuantumOperations
 import math.QuantumPairExample
+import math.QuantumPinsker
 import math.QuantumProducts
 import math.QuantumReadings
 import math.QuantumRegister

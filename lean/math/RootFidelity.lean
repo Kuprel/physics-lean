@@ -1,5 +1,5 @@
 import math.CausalCircuit
-import math.TraceDistance
+import math.ChannelDistance
 import math.Entanglement
 
 /-!
@@ -165,11 +165,6 @@ theorem through_gram (K : J → Matrix m n ℂ) (P Q : Matrix E n ℂ) :
     _ = _ := by simp only [evolve,conjTranspose_mul,conjTranspose_conjTranspose,Matrix.mul_assoc]
 
 variable {Φ : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ}
-theorem channel_pos (h : IsChannel Φ) (hp : ρ.PosSemidef) : (Φ ρ).PosSemidef := by
-  obtain ⟨K,_,eq⟩ := h.kraus
-  rw [eq]
-  exact evolve_pos K hp
-
 theorem data_processing (h : IsChannel Φ) (hp : ρ.PosSemidef) (hq : σ.PosSemidef)
     (ha : ρ.trace = 1) (hb : σ.trace = 1) :
     F ρ σ ≤ F (Φ ρ) (Φ σ) ∧
@@ -182,13 +177,7 @@ theorem data_processing (h : IsChannel Φ) (hp : ρ.PosSemidef) (hq : σ.PosSemi
       (by rw [through_gram,hP,eq]) (by rw [through_gram,hQ,eq])
     rw [through_gram,← eq,h.tp,e] at hz
     exact le_trans (Complex.re_le_norm (F ρ σ : ℂ)) hz
-  · obtain ⟨P,N,hP,hN,e,tr,_⟩ := jordan hp hq ha hb
-    obtain ⟨U,eq⟩ := attained (channel_pos h hp) (channel_pos h hq)
-      ((h.tp ρ).trans ha) ((h.tp σ).trans hb)
-    rw [← eq]
-    refine (variation_le_trace (channel_pos h hP) (channel_pos h hN)
-      (by rw [← map_sub,e,map_sub]) U).trans_eq ?_
-    rw [h.tp,tr, Complex.ofReal_re]
+  · exact contractive h hp hq ha hb
 
 open ClassicalContinuity
 

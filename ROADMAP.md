@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,524 modules and 288,520 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 22,798 named math proofs passed this check. |
+| Physics → math | The math library reached 2,546 modules and 290,358 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 22,986 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
@@ -22,7 +22,7 @@ for the identifiers currently in the source tree.
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 256 numbered predicates. A single frame comparison for a photon interference experiment supplies the two mode identities. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,729 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,059 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,751 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,421 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -41,8 +41,8 @@ remain available without U numbers.
 
 The [proof index](lean/problems/math/solved/) includes
 [entropy growth in an expanding test gas](lean/problems/math/EntropyArrow.md).
-The [free spin-two model](lean/problems/math/GravitonDispersion.md) has a
-written solution awaiting Lean formalization.
+The [free spin-two model](lean/problems/math/solved/30e-graviton-dispersion.md)
+now has a [Lean proof](lean/math/GravitonDispersion.lean).
 
 ## Links inside the mathematical foundation
 
@@ -139,6 +139,33 @@ an [area bound](lean/math/QuantumSheet.lean) and a
 [slab bound](lean/math/QuantumSlab.lean) with momentum, shear, boundary
 fluxes and entropy production. These links require the stated geometric
 balances and optical inequalities.
+
+[Clock interference](lean/math/ClockInterference.lean) reduces the time action
+to stationarity of a two-time kernel and measurability of
+[one scalar reading](lean/math/OrbitReading.lean). The proof supplies
+strong continuity and a self-adjoint generator on a separable complex
+Hilbert space. Its [physical application](lean/physics/HilbertClocks.lean)
+uses A22 and A25. For photons the action on [test functions](lean/math/PhotonTests.lean)
+is unique, with a [Fourier transformation law](lean/math/PhotonFourier.lean)
+and a [square-integrable restriction](lean/math/PhotonShell.lean)
+to the two massless modes.
+
+[Quantum Pinsker](lean/math/QuantumPinsker.lean), the
+[relative entropy identity](lean/math/MutualDivergence.lean) and
+[Araki–Lieb](lean/math/Entanglement.lean) control the trace distance
+from the product of the marginals by the square root of either
+subsystem entropy. The [bound](lean/math/QuantumIsolation.lean)
+survives joint processing and arbitrary finite measurements.
+
+For [shrinking spheres](lean/math/QuantumCenter.lean) the Schwarzschild
+tidal curvature diverges as the area goes to zero. **If** the mean
+state entropy stays within the area budget, even one perfect binary
+message eventually fails, and equiprobable messages become as hard to
+decode as random guessing. The [quantum version](lean/math/InteriorCollapse.lean)
+gives decoupling from an arbitrary reference. A [sweep](lean/math/HorizonChannel.lean)
+gives sufficient conditions for the budget. With outward flux one must
+account for the lost entropy separately. These theorems neither extend
+the spacetime through the singularity nor establish a physical area law.
 
 ## Next mathematical work
 
