@@ -1,5 +1,6 @@
 import math.ADMChart
 import math.ADMFlux
+import math.AcceleratingScale
 import math.AchronalRay
 import math.ActionBasis
 import math.ActionBoundary
@@ -793,6 +794,7 @@ import math.Horizon
 import math.HorizonArea
 import math.HorizonCalibration
 import math.HorizonConnection
+import math.HorizonCriterion
 import math.HorizonCuts
 import math.HorizonFlow
 import math.HorizonJet

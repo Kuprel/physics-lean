@@ -28,6 +28,7 @@ import math.VacuumHorizon
 import math.AdSVisible
 import math.AdSInducedMetric
 import math.AdSMaxwell
+import math.AcceleratingScale
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -388,3 +389,14 @@ open Theory
 #print axioms PoincareAdS.ads_symmetric
 #print axioms PoincareAdS.maxwell
 #print axioms PoincareAdS.potential_balance
+
+-- 22b. horizon-temperature, convergence and an accelerating counterexample
+#print axioms FlatExpansion.finite_light
+#print axioms FlatExpansion.future_lub
+#print axioms FlatExpansion.future_iff
+#print axioms FlatExpansion.future_radius
+#print axioms FlatExpansion.future_convergence
+#print axioms FlatExpansion.observable_interval
+#print axioms FlatExpansion.log_speed
+#print axioms FlatExpansion.log_acceleration
+#print axioms FlatExpansion.log_no_horizon

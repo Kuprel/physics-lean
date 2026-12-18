@@ -31,6 +31,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 22a | [Flat vacuum and horizon radius](22a-vacuum.md) | [Connection](../../../math/FlatConnection.lean), [Einstein tensor](../../../math/FlatCurvature.lean), [observer horizon](../../../math/VacuumHorizon.lean) |
 | 23a | [Unwrapped time and the visible boundary](23a-ads-chart.md) | [Universal cover](../../../math/AdSGlobalTime.lean), [coordinates](../../../math/AdSNullSection.lean), [diamond](../../../math/AdSVisible.lean), [metric](../../../math/AdSInducedMetric.lean) |
 | 23b | [AdS Maxwell balance](23b-ads-maxwell.md) | [Induced smooth metric and covariant identities](../../../math/AdSMaxwell.lean) |
+| 22b | [Event horizon criterion and acceleration](22b-event.md) | [Reachable interval](../../../math/HorizonCriterion.lean), [counterexample](../../../math/AcceleratingScale.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

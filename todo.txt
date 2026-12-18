@@ -1,14 +1,6 @@
 MATH SOLVED
 ===========
 
-horizon-temperature
-  - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
-    accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
-  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
-    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
-    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
-    −1/3. For w = −1 the exponential solution has only a future event horizon.
-
 rotating-btz-black-hole
   The rotating BTZ quotient has a regular exterior for ML ≥ |J|. Derive its
   signed radii and horizon generator from the quotient, with r₊² + r₋² = 8GML²,
@@ -35,6 +27,12 @@ maxwell-geometric-optics
   phase gradient k, transverse polarization parallel transported along k up to
   gauge, and intensity I satisfying ∇·(Ik) = 0. For smooth matching data the first
   omitted order bounds the local expansion error on compact ray segments.
+
+horizon-temperature
+  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
+    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
+    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
+    −1/3. For w = −1 the exponential solution has only a future event horizon.
 
 MATH UNSOLVED
 =============
