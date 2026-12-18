@@ -2709,6 +2709,7 @@ import math.WilsonHolonomy
 import math.WilsonInfluence
 import math.WilsonInvariant
 import math.WilsonJet
+import math.WilsonJoint
 import math.WilsonLaplace
 import math.WilsonLayerLoss
 import math.WilsonLinks
