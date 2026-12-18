@@ -1367,12 +1367,16 @@ import math.OperationalOdds
 import math.OperationalProperties
 import math.OperatorSmearing
 import math.OpticalCarrier
+import math.OpticalComparison
+import math.OpticalComponents
 import math.OpticalCorrection
 import math.OpticalDensity
+import math.OpticalDerivatives
 import math.OpticalEnergy
 import math.OpticalEvent
 import math.OpticalHierarchy
 import math.OpticalIntensity
+import math.OpticalLocal
 import math.OpticalMetricChart
 import math.OpticalNormalization
 import math.OpticalPhase

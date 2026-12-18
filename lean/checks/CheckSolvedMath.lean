@@ -44,6 +44,7 @@ import math.OpticalNormalization
 import math.OpticalDensity
 import math.HyperbolicResponse
 import math.OpticalEnergy
+import math.OpticalComparison
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -638,3 +639,14 @@ open Theory
 #print axioms WKB.energy_equation
 #print axioms WKB.Chart.packet_defect
 #print axioms WKB.exact_state
+
+-- 28d. maxwell-geometric-optics, uniform local comparison with exact Maxwell fields
+#print axioms WKB.jet_bound
+#print axioms WKB.carrier_cap
+#print axioms WKB.Chart.defect_bound
+#print axioms WKB.component_bound
+#print axioms WKB.Chart.restrict
+#print axioms WKB.Chart.defect_at
+#print axioms WKB.Chart.vacuum_on
+#print axioms WKB.Chart.reached_normal
+#print axioms WKB.Chart.comparison

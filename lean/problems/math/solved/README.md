@@ -46,6 +46,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 28a | [Maxwell characteristics, polarization and intensity](28a-optical-field.md) | [Field equations](../../../math/OpticalCorrection.lean), [optical laws](../../../math/OpticalNormalization.lean) |
 | 28b | [Exact optical residuals](28b-residuals.md) | [Arbitrary order](../../../math/OpticalHierarchy.lean), [metric densities](../../../math/OpticalDensity.lean) |
 | 28c | [Pointwise stability](28c-optical-stability.md) | [Proof](../../../math/HyperbolicResponse.lean) |
+| 28d | [Local Maxwell comparison](28d-optical-comparison.md) | [Proof](../../../math/OpticalComparison.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
