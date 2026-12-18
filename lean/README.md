@@ -34,7 +34,7 @@ physical applications. The [other checks](checks/) cover particular results.
 laws (A), experimental conditions (E), independent numerical inputs (C),
 selected math and physics results (M and P) and open targets (U). Search by
 topic with `python3 checks/results.py gravity` or look up a particular entry
-with `python3 checks/results.py M329`.
+with `python3 checks/results.py M97`.
 
 An M result uses only mathematical inputs. A P result uses at least one
 physical law or constant. The map excludes every result referring to an

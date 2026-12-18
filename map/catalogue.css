@@ -98,6 +98,7 @@
 .theorem-rows li {display:grid;grid-template-columns:1.55fr .52fr 1fr;gap:.5rem;align-items:center;padding:.8rem 1rem;color:var(--muted);font-size:.81rem;overflow-wrap:anywhere}
 .theorem-rows li+li {border-top:1px solid var(--rule)}
 .theorem-rows li>a {font:.82rem/1.5 var(--font-mono);text-decoration:none}
+.theorem-rows li>a strong {display:block;margin-bottom:.2rem;color:var(--ink);font:600 .9rem/1.35 var(--font-display)}
 .theorem-rows li>a:hover {text-decoration:underline}
 .theorem-rows li>div {display:flex;flex-wrap:wrap;gap:6px 13px}
 .load-more {display:block;margin:1rem auto}

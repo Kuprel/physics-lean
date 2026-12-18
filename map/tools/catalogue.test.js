@@ -371,7 +371,7 @@ test('each proof section has one ordered list and retains task ranks in searches
 
 test('each question opens its exact TODO text from its box and its related results', () => {
   const ctx = vm.createContext({ window: {}, document: { getElementById: () => null } });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'catalogue'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'ids', 'catalogue'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const byId = Object.fromEntries(ctx.window.MAP_NODES.map(n => [n.id, n]));
   const catalogue = ctx.window.createCatalogue({ byId });

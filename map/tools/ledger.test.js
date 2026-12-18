@@ -98,8 +98,8 @@ test('a missing upstream physical input prevents classification even with a comp
 
 test('mathematical equations, physical applications and constant evaluations stay distinct', () => {
   const m = build(graph());
-  for (const id of ['schrodinger-wave-equation', 'quantized-maxwell-field', 'quantum-maxwell-equation',
-    'curvature-area-product', 'quantum-pinsker', 'holographic-entropy', 'vacuum-dictionary']) {
+  for (const id of ['schrodinger-wave-equation', 'quantized-maxwell-field', 'spacelike-commutation',
+    'einstein-equation-from-action', 'holevo-bound', 'quantum-pinsker', 'holographic-entropy', 'vacuum-dictionary']) {
     assert.equal(m.info[id].proofStatus, 'standard', id);
     assert.equal(m.info[id].leanAxioms.length + m.info[id].constants.length, 0, id);
   }

@@ -82,8 +82,8 @@ test('each holography proof stays separate from the open AdS/CFT target', () => 
   assert.equal(open.target, 'duality');
   assert.ok(!open.d.length && !open.lean);
   assert.ok(!Object.keys(links).some(key => key.split('>').includes(open.id)));
-  for (const id of ['holographic-entropy', 'holographic-relative-entropy', 'flat-responses',
-    'finite-rank-obstruction', 'vacuum-dictionary']) {
+  for (const id of ['holographic-entropy', 'holographic-relative-entropy', 'thermal-recovery-pair',
+    'two-thermal-tests', 'vacuum-dictionary', 'dense-field-dictionary']) {
     const n = nodes.find(r => r.id === id);
     assert.match(n.code, /^M\d+$/);
     assert.match(n.mainProof, /^math\//);

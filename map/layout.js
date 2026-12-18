@@ -10,8 +10,7 @@
   // The open problems have no incoming arrows and can sit closer together.
   function rowTop(r) {
     if (r === 0) return 36;
-    return G.ROW1_Y + (r - 1) * G.ROWH + 85 * Math.min(3, Math.max(0, r - 2)) + (r > 13 ? 55 : 0)
-      - 56 * Math.max(0, r - 32);
+    return G.ROW1_Y + (r - 1) * G.ROWH + 85 * Math.min(3, Math.max(0, r - 2)) + (r > 13 ? 55 : 0);
   }
 
   function place(nodes) {
@@ -23,7 +22,7 @@
     });
     // Allow space for both the mathematical results and the physical
     // applications on either side of them. Keep the lower rows centered.
-    const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (21.5 - maxC) / 2) : 0;
+    const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (13 - maxC) / 2) : 0;
     maxC += 2 * insetPr;
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
     // Center one row of questions in registry order, with its label underneath.
@@ -31,7 +30,7 @@
     const logic = nodes.filter(n => n.k === 'logic').sort(numbered);
     const questions = nodes.filter(n => n.k === 'op').sort(numbered);
     const openRow = maxR + 2;
-    const step = Math.min(G.NODEW + 76, W / Math.max(1, questions.length));
+    const step = Math.min(G.NODEW + 44, W / Math.max(1, questions.length));
     const slots = new Map(questions.map((n, i) =>
       [n.id, (W - G.NODEW) / 2 + (i - (questions.length - 1) / 2) * step]));
     const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
@@ -88,25 +87,26 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Quantum theory', 1.5, 9, 2.45, ['shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
-    ['Space and time', 14.5, 7, 2.55, ['invariant-speed', 'mass-shell']],
-    ['Gravity and horizons', 13, 9, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
-    ['Particles', 5.65, 12, 1.2, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'mass-shell', 'positive-energy-classification']],
-    ['Measurement', 0.20, 13, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
-    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'quantized-maxwell-field', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'photon-vacuum-ray', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
-    ['Entropy and heat', 10.65, 13, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
-    ['Anti-de Sitter space', 15.5, 12, 2.95, ['anti-de-sitter-metric', 'ryu-takayanagi', 'ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
-    ['Forces', 1.25, 18, 1.4, ['soft-emission-factor', 'free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
-    ['QED and atoms', 5, 22, 1.9, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
-    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'quantum-area-bound', 'light-sheet-record-crossing', 'conditional-area-bound']],
-    ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'fine-structure-constant', 'collider-gravity-bound']],
-    ["Quantum channels", 1.0, 28, 2.75, ["quantum-channel-representations", "quantum-error-correction", "dyson-expansion", "lindblad-dynamics", "quantum-broadcasting", "adiabatic-evolution", "quantum-erasure-capacity", "schumacher-compression"]],
-    ["QED and scattering", 4.75, 28, 3.75, ["scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors", "qed-renormalization", "soft-infrared", "uehling-potential"]],
-    ["Gauge fields", 8.5, 28, 2.75, ["phase-charge", "maxwell-potentials", "yang-mills-equations", "ring-current", "flux-quantization", "gauge-vertices", "hall-conductance", "retarded-maxwell", "brst-identity", "wilson-lattice"]],
-    ["Field theory and matter", 12.25, 28, 3.75, ["helicity-parity-pair", "free-dirac-evolution", "fermi-gas-limits", "lattice-ground-state", "quantized-maxwell-field", "dirac-cauchy-flux", "wightman-reconstruction", "massless-scalar-limit", "vacuum-cyclicity", "lattice-vacuum-limit"]],
-    ["Geometry and gravity", 16.0, 28, 2.75, ["normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data", "adm-mass", "spherical-vacuum", "null-slab-entropy", "schwarzschild-orbits"]],
-    ['Holographic codes', 14, 26, 2.5, ['holographic-entropy', 'boundary-privacy', 'vacuum-dictionary', 'flat-responses', 'interval-levels']],
-    ['Matter and charge', 2.3, 26, 2.45, ['charge-quantization-from-anomalies', 'anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
+    ['Operators', 2, 1, ['hermitian-spectral-theorem', 'invariant-inner-product', 'gram-extension', 'orthogonal-mixture', 'unitary-logarithm']],
+    ['Dynamics', 11, 2, ['stone-unitary-group', 'stationary-clock-test', 'dyson-expansion', 'schrodinger-wave-equation', 'lindblad-dynamics', 'from-clock-readings', 'schrodinger-evolution']],
+    ['Entropy', 2, 3, ['spectral-entropy', 'relative-entropy-positive', 'matrix-strong-subadditivity', 'shannon-maximum', 'matrix-purification', 'quantum-free-energy', 'equal-trace-entropies', 'variational-entropy', 'strong-subadditivity', 'gibbs-entropy-maximum']],
+    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'complex-state-count', 'shared-qubit-registers', 'qubit-register-reconstruction']],
+    ['Channels', 2, 5, ['quantum-channel-representations', 'schumacher-compression', 'quantum-error-correction', 'holevo-bound', 'quantum-pinsker']],
+    ['Measurement', 11, 6, ['pair-trace-rule', 'uncertainty-relation', 'projective-measurement', 'perfect-readout-capacity', 'pair-control-extension']],
+    ['Correlations', 2, 7, ['classical-chsh', 'singlet-chsh-violation', 'no-signalling', 'tsirelson-bound', 'locc-entanglement', 'quantum-broadcasting']],
+    ['Spacetime', 11, 8, ['affine-lorentz-transformations', 'inertial-frame-transformations', 'mass-shell', 'lorentz-double-cover', 'minkowski-polarization', 'forward-influence-cone', 'inertial-frame-action', 'positive-energy-spectrum']],
+    ['Quantum fields', 2, 9, ['fock-commutator', 'wightman-reconstruction', 'vacuum-cyclicity', 'quartic-scalar-field', 'dirac-clifford', 'quantized-maxwell-field', 'detector-covariance']],
+    ['Particles', 11, 10, ['spin-quantization', 'pauli-exclusion', 'massive-little-group', 'free-spin-statistics', 'positive-energy-classification', 'joint-momentum-measure', 'particle-representation-equivalence', 'general-spin-statistics']],
+    ['QED', 2, 11, ['spacelike-commutation', 'quantum-electrodynamics', 'one-photon-coulomb-law', 'hydrogen-spectrum', 'massless-mode-criterion', 'free-light-mode', 'electric-repulsion-gravitational-attraction', 'fine-structure-constant']],
+    ['Geometry', 11, 12, ['levi-civita', 'contracted-bianchi', 'stationary-integrals', 'euler-lagrange-noether', 'bianchi-identities']],
+    ['Electroweak', 2, 13, ['higgs-potential', 'electroweak-masses-and-mixing', 'anomaly-traces', 'weak-doublet-charges', 'neutral-yukawa-couplings']],
+    ['Gauge fields', 2, 14, ['charge-conservation', 'soft-emission-factor', 'yang-mills-equations', 'charge-quantization-from-anomalies', 'hall-conductance', 'wilson-lattice', 'ward-takahashi', 'gauge-anomaly-cancellation']],
+    ['Gravity', 11, 15, ['natural-gravity-tensors', 'einstein-tensor-conservation', 'einstein-equation-from-action', 'spherical-vacuum', 'geodesic-motion', 'lorentz-force', 'universal-gravitational-coupling']],
+    ['Black holes', 2, 16, ['raychaudhuri', 'hawking-temperature', 'black-hole-area-entropy', 'jacobson-einstein-equation', 'horizon-temperature', 'schwarzschild-radius']],
+    ['Area bounds', 11, 16, ['light-sheet-entropy-bound', 'bekenstein-bound', 'quantum-area-bound', 'shrinking-reference', 'trace-decoupling']],
+    ['Planck scales', 2, 17, ['planck-units', 'planck-energy', 'horizon-qubit-scale', 'collider-response-scale']],
+    ['Holography', 11, 18, ['ryu-takayanagi', 'boundary-privacy', 'holographic-entropy', 'thermal-recovery-pair', 'holographic-relative-entropy', 'two-thermal-tests']],
+    ['Duality', 2, 19, ['vacuum-dictionary', 'dense-field-dictionary']]
   ];
   function headings(P) {
     const groups = new Map();
@@ -118,8 +118,8 @@
     const heading = (name, ids, r, cx, w) =>
       ({ id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH });
     // Reserve enough space for readable subject headings at overview scale.
-    const subjects = sections.map(([name, col, r, room, ids]) =>
-      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, Math.max(680, room * 212)));
+    const subjects = sections.map(([name, col, r, ids]) =>
+      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, 680));
     for (const [name, ids] of groups) {
       const xs = ids.map(id => P.byId[id].cx);
       const left = Math.min(...xs), right = Math.max(...xs);

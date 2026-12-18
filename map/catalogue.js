@@ -38,7 +38,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   for (const n of Object.values(byId)) for (const id of n.related || []) {
     for (const [a, b] of [[id, n.id], [n.id, id]]) {
       if (!related.has(a)) related.set(a, []);
-      related.get(a).push(b);
+      if (!related.get(a).includes(b)) related.get(a).push(b);
     }
   }
   const questionCount = id => totals.get(id)?.questions || 0;
@@ -159,10 +159,15 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
   }
+  // Names remain searchable even when a result no longer has a numbered box.
+  const archived = window.MapIds.archived;
+  const titles = new Map(Object.entries(archived).map(([id, [ref, title]]) => [ref, { id, title }]));
+  for (const n of Object.values(byId)) if (n.mainProof) titles.set(n.mainProof, { id: n.id, title: n.t });
   function theoremRow([ref, line, steps, ids]) {
     const mod = ref.split(':')[0], url = `${github}lean/${mod}.lean#L${line}`;
-    const relation = steps < 0 ? 'Outside map' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
-    return `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${esc(ref)} ↗</a><span>${relation}</span>
+    const relation = steps < 0 ? 'No listed path' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
+    const title = titles.get(ref)?.title;
+    return `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)} ↗</a><span>${relation}</span>
       <div>${ids.map(mapLink).join('')}</div></li>`;
   }
   let prior = null;
@@ -196,11 +201,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     if (isIndex && !window.MAP_THEOREMS) return loadTheorems(target);
     requested = null;
     const items = isIndex ? window.MAP_THEOREMS : isProof ? proofs : questions;
-    const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] :
+    const labels = isIndex ? ['Named directly', 'Indirect only', 'No listed path'] :
       isProof ? sections : [];
     const single = view === 'research' && questions.find(t => t.id === target);
     const topic = view === 'research' && Object.hasOwn(window.MAP_TOPICS, target) ? window.MAP_TOPICS[target] : null;
-    const parent = topic || Object.hasOwn(byId, target) ? target : '';
+    const parent = topic || Object.hasOwn(byId, target) || (isIndex && Object.hasOwn(archived, target)) ? target : '';
     const part = isProof && /^(critical|assumptions|solved|solved-pure|other)(?:-(\d+))?$/.exec(target || '');
     const sectionName = part ? proofSections[part[1]] || proofSections.solved : '';
     if (prior === view + '/' + target && !single) return;
@@ -214,13 +219,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
-      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} outside the map. Each link opens the Lean source. The nearest boxes follow proof and statement references. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
+      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} with no listed path. Links open the Lean source. Paths follow proof and statement references in the published index. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
       : isProof ? '<a href="#proofs/solved-pure">Math Solved</a> and <a href="#proofs/solved">Physics Solved</a> list established results awaiting formalization in Lean. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : 'Questions follow TODO order, starting with those closest to a solution given the current Lean proofs. <a href="#unsolved">See all unsolved problems on the map</a>.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>
-      <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by theorem, module' : 'by text, ID'} or @MapID">
+      <div class="directory-tools"><input type="search" aria-label="Search ${heading.toLowerCase()}" placeholder="Search ${isIndex ? 'by title, theorem, module' : 'by text, ID'} or @MapID">
       ${labels.length ? `<select class="${isIndex ? 'category' : 'todo-section'}" aria-label="${isIndex ? 'Theorem connection' : 'TODO section'}">
         <option value="">${isIndex ? 'All connections' : 'All sections'}</option>${labels.map(l => `<option value="${esc(l)}">${esc(sectionTitle(l))}</option>`).join('')}</select>` : ''}
       <span role="status"></span></div><div class="entries"></div></div>`;
@@ -234,6 +239,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       const code = window.MapIds.resultCode(q);
       const id = q.startsWith('@') ? (code ? window.MapIds.resolve(code, byId, {}) :
         window.MapIds.searchId(q.slice(1))).toLowerCase() : '';
+      const oldId = isIndex && (id || window.MapIds.searchId(q.toLowerCase()));
+      const exact = oldId && Object.hasOwn(archived, oldId) ? archived[oldId][0] : '';
       // In an individual section show just the work that belongs there.
       const otherOnly = isProof && select.value === proofSections.solved;
       const rows = items.map(t => {
@@ -245,6 +252,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
           if (label !== select.value) return false;
         }
+        if (exact) return t[0] === exact;
         if (code && !id) {
           if (isIndex) return t[2] === 0 && t[3].some(key => byId[key].code === code);
           return byId[t.parent].code === code;
@@ -256,13 +264,15 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         }
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
+        const namedResult = isIndex && titles.get(t[0]);
+        if (namedResult && match(namedResult.title + ' ' + namedResult.id.replaceAll('-', ' '), words)) return true;
         return match(isIndex ? `${t[0]} ${t[3].map(id => byId[id].code + ' ' + id).join(' ')}` :
           [t.id, t.proofId, t.goals, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text, t.other?.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';
       if (!rows.length && isProof && !q && select.value === proofSections.assumptions)
-        html += '<p class="explain">No open assumptions are listed. See the <a href="status/#axioms">physical inputs of each result</a>.</p>';
+        html += '<p class="explain">No open assumptions are listed. See the <a href="status/#axioms">axioms and constants of each result</a>.</p>';
       else if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
         html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;

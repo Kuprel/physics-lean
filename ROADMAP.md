@@ -325,8 +325,16 @@ identical correlations.
 
 ## Proof map
 
-The [registry](lean/results.tsv) selects 348 math results and 91 physics
-results across 22 topics. The 23 open questions have only U identifiers.
+The [registry](lean/results.tsv) selects 100 math results and 30 physics
+results across 18 topics. The map highlights results that supply a method
+used throughout a subject, state a central law or connect two subjects.
+For example, the map connects error correction and thermal states to
+recovery in holographic codes. Technical lemmas and variants remain in
+the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems).
+
+The M and P codes follow dependency order within each group. Use theorem
+names for durable links because the numbers change with the selection.
+The 23 open questions keep their U identifiers.
 The graph traces compiled proofs through intermediate results to the
 standard logical axioms, physical laws and independent constants. It
 excludes any result with a direct or indirect experimental condition.
@@ -341,7 +349,7 @@ python3 -B map/tools/leanindex.py --revision HEAD
 node map/tools/check.js
 node map/tools/status.js
 node --test map/tools/*.test.js
-node map/tools/audit.js M329
+node map/tools/audit.js M97
 ```
 
 The local Lean index is ignored by Git. Use `--check` with each of

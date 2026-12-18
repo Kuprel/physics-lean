@@ -292,445 +292,136 @@ C6	Theory.QEDCoulomb.permittivityUncertainty	physics/Constants.lean	Reported sta
 C7	Theory.Charges.hydrogenMassSI	physics/Constants.lean	Rounded input for the hydrogen example in kg
 C8	Theory.Scales.colliderGeV	physics/Constants.lean	Example setting, collision energy in GeV
 C9	Theory.Edge.radiusSI	physics/Constants.lean	Example setting, horizon radius in m
-M1	Theory.Counting.fdiff_rpow_mean	math/Counting.lean	Finite differences of a real power obey a mean value formula
-M2	Theory.Averaging.avg_invariant	math/Averaging.lean	A left-invariant measure makes an averaged form invariant
-M3	Theory.ExchangePhases.permutation_characters	math/ExchangePhases.lean	A circle character of a permutation group is trivial or sign
-M4	Theory.Counting.exponent_is_natural	math/Counting.lean	Which exponents send every positive integer to an integer?
-M5	Theory.Averaging.exists_invariant_inner	math/Averaging.lean	A compact group preserves an averaged inner product
-M6	Theory.Counting.counting_power_law	math/Counting.lean	A strictly increasing multiplicative count is a power
-M7	Theory.CyclicIsometry.extension	math/CyclicIsometry.lean	Matching Gram matrices give a linear isometry
-M8	Theory.QuantumChannels.evolve_pos	math/QuantumChannels.lean	Operator sums preserve positivity
-M9	Theory.TwoQubitGroup.hermitian_eq_conj_diagonal	math/TwoQubitGroup.lean	The spectral theorem for finite Hermitian matrices
-M10	Theory.Counting.hermitian_counts	math/Counting.lean	How do matrix dimensions compare across the three scalar systems?
-M11	Theory.Composite.hermitian_decomposition	math/Composite.lean	Every complex square matrix has two Hermitian parts
-M12	Theory.TwoQubitGroup.exists_hermitian_log	math/TwoQubitGroup.lean	Every unitary matrix has a Hermitian logarithm after factoring out i
-M13	Theory.Capacity.trace_mul_posSemidef_nonneg	math/Capacity.lean	Positive matrices have a nonnegative trace pairing
-M14	Theory.Uncertainty.robertson	math/Uncertainty.lean	The Robertson inequality as an inner product estimate
-M15	Theory.Universal.mixture_of_orthogonal_pure_states	math/Universal.lean	Positive matrices of trace one are convex sums of orthogonal projectors
-M16	Theory.GaussianReadings.exponential	math/GaussianReadings.lean	Entrywise exponentiation preserves positive semidefiniteness
-M17	Theory.TwoQubitGroup.exp_smul_hermitian	math/TwoQubitGroup.lean	The exponential acts on eigenvalues in a Hermitian eigenbasis
-M18	Theory.TwoQubitGroup.exists_log_of_special_unitary	math/TwoQubitGroup.lean	A special unitary matrix has a traceless skew-Hermitian logarithm
-M19	Theory.Stone.generator_test	math/Stone.lean	Integrating an orbit gives differentiable test vectors
-M20	Theory.Stone.dense	math/Stone.lean	The differentiable vectors form a dense subspace
-M21	Theory.Dyson.integrate_bound	math/DysonTerms.lean	The ordered-integral estimate gains a factorial
-M22	Theory.Continuity.one_parameter_group_differentiable	math/Continuity.lean	A continuous one-parameter group in a Banach algebra is differentiable
-M23	Theory.StrongSubadditivity.kernel_integral	math/StrongSubadditivity.lean	Integrating along a segment gives the log ratio
-M24	Theory.MaxwellPotential.smooth_integral	math/SmoothParameterIntegral.lean	A smooth parameter integral stays smooth
-M25	Theory.Stone.self_adjoint	math/Stone.lean	The infinitesimal generator multiplied by i is self-adjoint
-M26	Theory.Stone.stone	math/Stone.lean	Stone’s theorem for strongly continuous unitary groups
-M27	Theory.CausalAffine.affine_of_causal	math/CausalAffine.lean	Every order automorphism of the open norm cone is affine
-M28	Theory.Curvature.gauge_bianchi	math/Curvature.lean	A cyclic derivative identity for a matrix connection
-M29	Theory.Curvature.first_bianchi	math/Curvature.lean	The first Bianchi identity for a torsion-free connection
-M30	Theory.Curvature.exists_unique_connection	math/Curvature.lean	Existence and uniqueness of the Levi-Civita connection
-M31	Theory.Raychaudhuri.hasDerivAt_inv	math/Raychaudhuri.lean	The derivative of a matrix inverse
-M32	Theory.FieldAction.first_variation	math/FirstVariation.lean	The first variation of an integral functional
-M33	Theory.FieldCharge.balance	math/FieldCharge.lean	The integral of a divergence is the oriented boundary flux
-M34	Theory.Curvature.contracted_bianchi	math/Curvature.lean	The divergence of Ricci is half the derivative of scalar curvature
-M35	Theory.Curvature.ricci_symm	math/Curvature.lean	The Ricci tensor of a Levi-Civita connection is symmetric
-M36	Theory.FieldEuler.stationary_iff	math/FieldEuler.lean	Stationarity is equivalent to a pointwise Euler equation
-M37	Theory.Records.Network.jointly_accessible_records	math/RecordCuts.lean	Exactly when can a finite network deliver every bit?
-M38	Theory.Entanglement.pure_nonzero_spectrum	math/Entanglement.lean	Two partial traces of a rank-one outer product share a spectrum away from zero
-M39	Theory.Shannon.vonNeumann_eq_shannon	math/Shannon.lean	Matrix entropy is the Shannon sum of the eigenvalues
-M40	Theory.Shannon.shannon_le_log	math/Shannon.lean	The size of a finite alphabet bounds its Shannon entropy
-M41	Theory.Shannon.shannon_subadd	math/Shannon.lean	Joint entropy is at most the sum of the marginal entropies
-M42	Theory.Fano.chain_rule	math/Fano.lean	Entropy of a joint table splits into two contributions
-M43	Theory.RelativeEntropy.klein	math/RelativeEntropy.lean	A trace difference bounds relative entropy
-M44	Theory.Entanglement.purification	math/Entanglement.lean	Every positive matrix of trace one is a partial trace of an outer product
-M45	Theory.Entanglement.pure_reduced_entropy	math/Entanglement.lean	Matching nonzero spectra give equal entropies
-M46	Theory.MutualDivergence.product_chain	math/MutualDivergence.lean	Relative entropy to a product separates into three terms
-M47	Theory.Shannon.vonNeumann_le_diag	math/Shannon.lean	Reading the diagonal can only increase the entropy sum
-M48	Theory.Fano.lower	math/Fano.lean	Prediction error bounds mutual information for any prior
-M49	Theory.StrongSubadditivity.conditional_entropy_variational	math/StrongSubadditivity.lean	An entropy difference is an integral of optimal quadratic tests
-M50	Theory.RelativeEntropy.nonneg	math/RelativeEntropy.lean	Relative entropy is nonnegative for trace-one positive matrices
-M51	Theory.Shannon.vonNeumann_subadd	math/Shannon.lean	Partial traces bound the entropy of a positive matrix
-M52	Theory.Fano.fano	math/Fano.lean	How much information is needed to predict a random label?
-M53	Theory.StrongSubadditivity.strong_subadditivity	math/StrongSubadditivity.lean	Strong subadditivity as a matrix inequality
-M54	Theory.Entanglement.araki_lieb	math/Entanglement.lean	The Araki-Lieb inequality for matrices
-M55	Theory.LehmannReadings.momentum	math/LehmannReadings.lean	A common mass distribution determines the momentum measures
-M56	Theory.Forces.maxwell_unique	math/Forces.lean	The divergence condition picks out the Maxwell combination
-M57	Theory.PhotonFromStability.massless_iff	math/PhotonFromStability.lean	When does the stable two-vector model admit a massless mode?
-M58	Theory.PhotonFromStability.photon	math/PhotonFromStability.lean	A stable two-vector model with a light mode has gauge symmetry
-M59	Theory.LaboratoryNames.control_lifting	math/CalibrationTests.lean	Paths of transformations lift to paths of settings
-M60	Theory.StateCount.System.difference	math/StateCount.lean	The preparation cone generates the ambient space
-M61	Theory.QuantumLinks.control_from_pure_paths	math/QuantumLinks.lean	How can one bit control the other?
-M62	Theory.FiniteData.product_basis	math/LocalObservations.lean	Product preparations provide a basis for two laboratories
-M63	Theory.Apart.quaternion_excluded	math/SeparateLabs.lean	Quaternionic state counts conflict with local tomography
-M64	Theory.FiniteData.pair_witness	math/LaboratoryApplications.lean	Two-qubit density matrices realize the pair model
-M65	Theory.FiniteData.same	math/ObservedLabs.lean	The reconstructed laboratory is the observed one
-M66	Theory.FiniteData.finite_no_signalling	math/LocalObservations.lean	Finite preparation and test lists detect signalling
-M67	Theory.SphereRecovery.pair_states	math/SphereRecovery.lean	The states of two bits are the 4×4 density matrices
-M68	Theory.HilbertClocks.stationary_time_law	math/HilbertClocks.lean	Why does a Hilbert clock give continuous unitary evolution?
-M69	Theory.HilbertClocks.Stationary.measurable_iff	math/ClockInterference.lean	One measurable scalar detects continuity of every orbit
-M70	Theory.HilbertClocks.stationary_iff	math/ClockInterference.lean	Distance comparisons characterize a stationary clock
-M71	Theory.Universal.generatedBy_iff	math/Universal.lean	An interacting traceless Hamiltonian generates all two-qubit generators with local control
-M72	Theory.FiniteData.test_limit_closure	math/IdentifiedTests.lean	Limits of available tests in a reconstructed system are available
-M73	Theory.FiniteData.laboratory_tomography	math/LaboratoryApplications.lean	All product statistics determine a bipartite state
-M74	Theory.CanonicalPair.heisenberg	math/CanonicalPair.lean	The uncertainty relation
-M75	Theory.FiniteData.driven_gates	math/LaboratoryApplications.lean	Unitary propagation with a time-dependent Hamiltonian
-M76	Theory.FiniteData.laboratory_lindblad	math/LaboratoryApplications.lean	Continuous quantum dynamical semigroups
-M77	Theory.FiniteData.slow_gates	math/LaboratoryApplications.lean	Leakage falls inversely with running time under adiabatic evolution
-M78	Theory.MomentumReadout.measured	math/MomentumReadout.lean	The measured position and momentum spreads obey the uncertainty bound
-M79	Theory.FiniteData.separate_tests	math/IdentifiedTests.lean	Realizing an exact test in an independently supplied chart
-M80	Theory.HilbertClocks.generator	math/HilbertClocks.lean	Strongly continuous clock evolution has a self-adjoint generator
-M81	Theory.PairGroup.pair_group_eq	math/PairGroup.lean	Which changes of two qubits can the labs perform?
-M82	Theory.Bell.chsh_local_hidden_variables	math/Bell.lean	The local hidden-variable CHSH bound
-M83	Theory.Measurement.Projective.luders_rule	math/Measurement.lean	The Lüders update for a projective measurement
-M84	Theory.Locc.singlet_chsh_sqrt_two	math/Locc.lean	The singlet attains a CHSH score of magnitude 2√2
-M85	Theory.Locc.LabReachable.separable	math/Locc.lean	Messages alone cannot create entanglement
-M86	Theory.Composite.no_signalling	math/Composite.lean	Entanglement carries no signal
-M87	Theory.FiniteData.erasure_capacity	math/LaboratoryApplications.lean	Capacity of a flagged erasure channel
-M88	Theory.Measurement.Projective.repeatable	math/Measurement.lean	A repeated projective measurement repeats its outcome
-M89	Theory.Thermal.free_energy_gap	math/Thermal.lean	Relative entropy measures the exact excess free energy
-M90	Theory.FiniteData.finite_channels	math/IdentifiedChannels.lean	Operational processes have matrix channel representations
-M91	Theory.FiniteData.correct_one_site	math/LaboratoryApplications.lean	Exact correction of arbitrary noise on one of five qubits
-M92	Theory.FiniteData.finite_broadcasting	math/IdentifiedChannels.lean	Which quantum states can be broadcast?
-M93	Theory.FiniteData.coding_threshold	math/LaboratoryApplications.lean	The entropy threshold for quantum compression
-M94	Theory.Causality.isFrame_of_interval	math/Causality.lean	Preserving the quadratic interval preserves the Minkowski form
-M95	Theory.SignalAccess.relay_iff	math/SignalAccess.lean	The flash relay relation is exactly causal order
-M96	Theory.InertialWorldlines.clock_only	math/InertialWorldlines.lean	Without space, a nonlinear clock change can pass the worldline tests
-M97	Theory.InertialWorldlines.poincare	math/InertialWorldlines.lean	Worldlines and reciprocal clocks determine an affine isometry
-M98	Theory.PoincareCocycle.exact_cocycle	math/PoincareCocycle.lean	An infinitesimal Poincaré cocycle is exact
-M99	Theory.Relativity.light_speed_invariant_of_frames	math/Relativity.lean	Velocity addition leaves the limiting speed fixed
-M100	Theory.FreeAction.mass_shell	math/FreeAction.lean	The free action gives the relativistic energy relation
-M101	Theory.Gauge.every_shift_is_a_change_of_frame	math/Gauge.lean	A Lorentz transformation realizes each polarization shift
-M102	Theory.SignalCalibration.cone	math/SignalCalibration.lean	Signal accessibility is a cone inequality
-M103	Theory.CausalFrames.boostFrames_relativity	math/CausalFrames.lean	Admissible boosts form a relativistic family
-M104	Theory.Spin.little_group_massive	math/Spin.lean	A Lorentz frame fixing rest momentum acts orthogonally on space
-M105	Theory.SpinPoincare.two_lifts	math/SpinPoincare.lean	Each ordinary Poincaré transformation has two spin lifts
-M106	Theory.HelicityReflection.intertwine	math/HelicityReflection.lean	Reflection interchanges the two signs of helicity
-M107	Theory.JointMomentum.spectral	math/JointMomentum.lean	Commuting translations admit a joint momentum measure
-M108	Theory.SpinorFrames.spin_lift	math/SpinorFrames.lean	A continuous projective Poincaré action lifts to a unitary action
-M109	Theory.SpinParticle.rest_multiplet	math/SpinParticle.lean	The massive rest multiplet is irreducible
-M110	Theory.SectorLabels.massive_spin	math/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
-M111	Theory.ExchangePhases.braid_character_iff	math/ExchangePhases.lean	A common crossing phase determines a braid character
-M112	Theory.Exchange.pauli_exclusion_many	math/Exchange.lean	An antisymmetric wave function vanishes at repeated coordinates
-M113	Theory.MassCentralCharge.mass_central_charge	math/MassCentralCharge.lean	The boost and momentum commutator recovers the mass
-M114	Theory.FermiGas.cold_energy	math/FermiSphere.lean	The cold kinetic energy averages to three fifths of its endpoint
-M115	Theory.FiniteHelicity.mirror_classification	math/FiniteHelicity.lean	A finite mirror multiplet has one or two components
-M116	Theory.VacuumModes.two_point	math/VacuumModes.lean	The scalar mode integral gives the vacuum two-point kernel
-M117	Theory.MassiveSpinorField.locality_iff	math/MassiveSpinorField.lean	A charged free spinor passes the locality test at exactly one exchange sign
-M118	Theory.GalileanLimit.contraction	math/GalileanLimit.lean	Massive wave packets have a Galilean limit
-M119	Theory.ParticleHilbert.massive_strong	math/ParticleHilbert.lean	A Poincaré transformation moves every massive wave packet continuously
-M120	Theory.SpinIrrep.massive_irreducible	math/SpinIrrep.lean	The induced massive representation is irreducible
-M121	Theory.ContinuousSpin.continuous	math/ContinuousSpin.lean	The continuous-spin action is strongly continuous
-M122	Theory.SpinLabels.massive_iff	math/SpinLabels.lean	Two massive models are equivalent exactly when mass and spin agree
-M123	Theory.ContinuousLabels.labels	math/ContinuousLabels.lean	Radius and sign classify the continuous-spin models
-M124	Theory.SectorLabels.massless	math/SectorLabels.lean	Finite irreducible light-particle fibers have a single helicity
-M125	Theory.ObserverParticles.family	math/ObserverParticles.lean	The classified particle models pass the zero-floor test
-M126	Theory.QuantumField.fock_commutator	math/QuantumField.lean	The Fock ladder operators obey the canonical commutator
-M127	Theory.ExchangeSpace.orthonormal	math/ExchangeSpace.lean	The exchange-space occupation vectors are orthonormal
-M128	Theory.SpacetimePropagators.klein_gordon	math/SpacetimePropagators.lean	The Klein–Gordon propagator has a point source
-M129	Theory.QuantumField.energy_ladder	math/QuantumField.lean	Ladder operators shift the energy by one mode frequency
-M130	Theory.QuantumField.lattice_klein_gordon	math/QuantumField.lean	The quadratic lattice Hamiltonian gives a second-order wave equation
-M131	Theory.ParticleWaves.klein_gordon	math/ParticleWaves.lean	On-shell packets solve the Klein–Gordon equation
-M132	Theory.FockMotion.schrodinger	math/FockMotion.lean	Fock evolution solves the generator equation
-M133	Theory.QuantumField.continuum_error	math/QuantumField.lean	The lattice frequency approaches the continuum value with a controlled error
-M134	Theory.QuantumField.sourced_hamiltonian	math/QuantumField.lean	Completing the square isolates the energy of a static source
-M135	Theory.YukawaIntegral.radial	math/YukawaIntegral.lean	The radial integral gives exponential screening
-M136	Theory.DiracHamiltonian.free_essential	math/FreeDirac.lean	The free Dirac operator on smooth compactly supported spinors is essentially self-adjoint
-M137	Theory.DiracHamiltonian.Solution.domain_of_dependence	math/DiracCauchy.lean	Initial data in a ball fix the solution in its causal interior
-M138	Theory.PeriodicVacuum.fixed_box	math/MasslessModes.lean	In a periodic box the zero mode decides whether the massless limit exists
-M139	Theory.ScalarField.locality_iff	math/ScalarField.lean	A charged scalar passes the spacelike test at a single exchange sign
-M140	Theory.Soft.gam_clifford	math/Soft.lean	The Dirac matrices realize the spacetime metric
-M141	Theory.QED.dirac_solution_iff	math/QED.lean	A nonzero spinor solution exists exactly on the mass shell
-M142	Theory.SchrodingerMath.Potential.unitary_evolution	math/SchrodingerPDE.lean	The weak time-dependent Schrödinger equation has a unitary propagator
-M143	Theory.LatticeEvolution.lattice_dynamics	math/LatticeEvolution.lean	A positive lattice Hamiltonian has real-time Fock dynamics
-M144	Theory.SchrodingerMath.Potential.conserved	math/SchrodingerPDE.lean	Weak Schrödinger evolution preserves inner products
-M145	Theory.DiracPackets.dirac	math/DiracPackets.lean	On-shell spinor packets solve the Dirac equation
-M146	Theory.SchrodingerMath.Potential.schrodinger	math/SchrodingerPDE.lean	Each square-integrable initial state has a unique weak Schrödinger evolution
-M147	Theory.FreeField.ground_covariances	math/SiteCovariance.lean	The matrix square root controls ground-state fluctuations
-M148	Theory.WightmanDomain.uniqueness	math/WightmanDomain.lean	The same vacuum data give unitarily equivalent cyclic realizations
-M149	Theory.LocalVacuumCyclicity.reeh_schlieder	math/LocalVacuumCyclicity.lean	A local family acting on the vacuum has dense span
-M150	Theory.FreeField.smeared_limit	math/SmearedLattice.lean	The periodic lattice field converges at fixed volume
-M151	Theory.ChargedScalarField.construction	math/ChargedScalarField.lean	A massive interacting scalar field in two spacetime dimensions
-M152	Theory.MaxwellReadings.both_helicities	math/PhotonReconstruction.lean	Both photon helicities occur in the free construction
-M153	Theory.MaxwellReadings.free_maxwell	math/PhotonLocality.lean	An explicit free quantum field satisfies Maxwell’s equations and locality
-M154	Theory.MaxwellReadings.Radiation.clustering	math/PhotonCluster.lean	Free Maxwell correlations cluster along every nonzero translation
-M155	Theory.MaxwellReadings.Radiation.momentum_covariance	math/PhotonPoincare.lean	Four-momentum measures transform by the Lorentz action
-M156	Theory.MaxwellReadings.Radiation.strongly_continuous	math/PhotonContinuity.lean	The spacetime symmetry of the free field is strongly continuous
-M157	Theory.MaxwellReadings.Radiation.positive_energy	math/PhotonSpectrum.lean	Every future timelike observer sees a nonnegative energy spectrum
-M158	Theory.MaxwellReadings.Radiation.band	math/PhotonPair.lean	One test distinguishes the light cone from its interior
-M159	Theory.MaxwellReadings.hilbert_equation	math/PhotonEquations.lean	The reconstructed field annihilates divergence tests
-M160	Theory.MaxwellReadings.hilbert_commutation	math/PhotonEquations.lean	Free electromagnetic fields commute at spacelike separation
-M161	Theory.MaxwellReadings.Radiation.invariant_mass	math/PhotonPoincare.lean	Spacetime symmetry preserves the entire mass distribution
-M162	Theory.MaxwellReadings.Radiation.pair_masses	math/PhotonMasses.lean	Photon pairs have the full nonnegative squared-mass range
-M163	Theory.MaxwellReadings.Radiation.joint_spectrum	math/PhotonPair.lean	The joint energy and momentum spectrum is the closed forward cone
-M164	Theory.MaxwellReadings.Radiation.unique_ray	math/PhotonVacuumLine.lean	Only the vacuum ray is invariant along a nonzero translation
-M165	Theory.MaxwellReadings.Radiation.only_ground	math/PhotonHamiltonian.lean	Only the vacuum has a sharp energy
-M166	Theory.MaxwellReadings.Radiation.full_energy	math/PhotonHamiltonian.lean	The free Maxwell Hamiltonian has spectrum from zero to infinity
-M167	Theory.MaxwellReadings.Radiation.exact_reading	math/PhotonVacuumLine.lean	A single linear momentum reading has only the vacuum atom
-M168	Theory.MaxwellReadings.Radiation.pair_atomless	math/PhotonMasses.lean	The two-photon mass distribution has no atoms
-M169	Theory.MaxwellReadings.Radiation.soft_photons	math/PhotonGap.lean	One test reaches arbitrarily low energies for every observer
-M170	Theory.MaxwellReadings.Radiation.threshold	math/PhotonPole.lean	A sharp massless contribution can touch a continuum
-M171	Theory.Maxwell.gauge_invariant	math/Maxwell.lean	Adding a gradient leaves field strength unchanged
-M172	Theory.ScatteringReadings.scattering_process	math/ScatteringReadings.lean	Calibrated amplitudes determine a scattering model
-M173	Theory.MetricVertex.emitted	math/MetricVertex.lean	The metric variation of the scalar vertex gives a soft factor
-M174	Theory.Forces.charge_conservation	math/Forces.lean	Gauge invariance of the soft factor is equivalent to charge conservation
-M175	Theory.HigherSpin.no_force_of_spin_three_or_more	math/HigherSpin.lean	Gauge invariance forces both higher-spin couplings to vanish in the test collision
-M176	Theory.DoubleSoft.closure	math/DoubleSoft.lean	Two ordered soft limits force closure of the charge matrices
-M177	Theory.TreeResponse.one_photon	math/TreeResponse.lean	The static tree interaction realizes the one-photon kernel
-M178	Theory.QEDCoulomb.coulomb_from_exchange	math/QEDCoulomb.lean	Fourier transformation of static exchange gives the Coulomb potential
-M179	Theory.WavePolarizations.two_modes	math/WavePolarizations.lean	Null solutions have two independent gravitational polarizations
-M180	Theory.Hydrogen.spectrum	math/Hydrogen.lean	The radial Coulomb problem has the hydrogen energy levels
-M181	Theory.PacketScattering.cross_section	math/NarrowBeams.lean	Cross sections from narrow wave packets
-M182	Theory.Optical.optical_theorem	math/OpticalTheorem.lean	Forward scattering and total transition probability
-M183	Theory.Diagrams.time_ordered_wick	math/GradedOrdering.lean	Time-ordered products expand into signed pairings
-M184	Theory.QEDLoop.finite	math/QEDSubtracted.lean	Finite one-loop electron and photon two-point functions
-M185	Theory.FluxRing.eigenvalues	math/RingEigenstates.lean	The stationary spectrum of a charged particle on a ring
-M186	Theory.ChargedTransport.quantization	math/MonopoleCharge.lean	Matching the two patch transports quantizes the flux
-M187	Theory.YangMills.cubic	math/YangVertices.lean	The third-order gauge term is fixed by the bracket
-M188	Theory.Hall.Insulator.tknn	math/HallResponse.lean	The Hall response equals the Chern number
-M189	Theory.BRST.nilpotent	math/BRST.lean	The BRST differential squares to zero
-M190	Theory.Wilson.continuum	math/WilsonPlaquette.lean	Small Wilson squares recover the continuum coefficient
-M191	Theory.ScatteringReadings.factorization	math/ScatteringReadings.lean	Factorization fixes the amplitude near a pole
-M192	Theory.Links.definite_charge_commutator	math/Links.lean	A definite charge is an eigenvalue of the commutator action
-M193	Theory.MaxwellPotential.radial_potential	math/RadialPotential.lean	A closed two-form on a star-shaped open set has a potential
-M194	Theory.ComptonResponse.tree_compton	math/ComptonResponse.lean	The Dirac response gives both Compton orderings
-M195	Theory.Links.gauge_principle_selects_maxwell	math/Links.lean	Phase covariance selects the Maxwell coefficient relation
-M196	Theory.DiracMoment.g_two	math/DiracMoment.lean	The spin term has twice the orbital coefficient
-M197	Theory.QEDGauge.maxwell_dirac_gauge	math/QEDGauge.lean	A local phase transformation preserves the coupled Maxwell–Dirac equations
-M198	Theory.SoftResponse.residue	math/SoftResponse.lean	The soft Dirac response has a scalar leading factor
-M199	Theory.ElectronShells.shell_capacity	math/ElectronShells.lean	Fermionic shell n fits at most 2n² electrons
-M200	Theory.WardTakahashi.dressed	math/WardSeries.lean	The Ward-Takahashi identity for regulated QED
-M201	Theory.Compton.klein_nishina	math/KleinNishina.lean	Compton scattering from both tree diagrams
-M202	Theory.LeptonScattering.muon_pair	math/MuonPair.lean	The tree-level pair-production cross section
-M203	Theory.FormFactor.gordon	math/GordonCurrent.lean	The Dirac current separates into momentum and spin terms
-M204	Theory.SoftRadiation.cancellation	math/SoftVacuum.lean	How detector resolution enters the inclusive soft rate
-M205	Theory.Uehling.uehling	math/UehlingPotential.lean	The Uehling correction to the static potential
-M206	Theory.Retarded.retarded_maxwell	math/RetardedMaxwell.lean	Retarded solutions are unique up to a free gauge term
-M207	Theory.ScatteringReadings.expansion	math/ScatteringReadings.lean	The factor for emitting a soft carrier
-M208	Theory.FieldNoether.stress_identity	math/FieldNoether.lean	Translation symmetry connects stress divergence to the Euler term
-M209	Theory.PhaseCharge.phase_generator	math/PhaseCharge.lean	The charge generates a global phase rotation
-M210	Theory.YangMills.from_action	math/YangAction.lean	Variation gives the Yang–Mills equations and stress balance
-M211	Theory.ScatteringReadings.remainder	math/ScatteringReadings.lean	The leading soft pole with an error bound
-M212	Theory.ChiralMeasure.density_limit	math/ChiralMeasure.lean	The regulated density has a cubic and a linear charge term
-M213	Theory.FamilyReadings.weak_dimensions	math/FamilyReadings.lean	The family constraints restrict the weak multiplets
-M214	Theory.ExpansionReadings.convergent_local_expansion	math/ExpansionBounds.lean	Uniform bounds on masked sums give absolute convergence
-M215	Theory.AnomalyTraces.family_cancel	math/AnomalyTraces.lean	Cancellation determines both charges in the family ansatz
-M216	Theory.HiggsTerms.potential	math/HiggsTerms.lean	Symmetry determines the form of an invariant quartic potential
-M217	Theory.ChiralCharges.family_spectrum	math/ChiralCharges.lean	The consistent family has a fixed charge spectrum
-M218	Theory.ColourSinglets.nucleons	math/ColourSinglets.lean	The three-quark singlets have the expected total charges
-M219	Theory.GaugeMasses.photon_only	math/GaugeMasses.lean	The photon direction is the kernel of the gauge mass form
-M220	Theory.ChiralMeasure.criterion	math/ChiralMeasure.lean	Regulated consistency is equivalent to cancellation of the traces
-M221	Theory.ChiralArrays.flux_iff	math/ChiralArrays.lean	A flux condition is equivalent to a vanishing anomaly coefficient
-M222	Theory.FluxPump.family_iff	math/FluxPump.lean	Two flux tests fix the charges for any positive number of copies
-M223	Theory.HiggsTerms.yukawa	math/HiggsTerms.lean	Charge neutrality selects three Yukawa couplings
-M224	Theory.Orbit.regular	math/OrbitRadial.lean	One regularity bound controls three orbit expansions
-M225	Theory.WeakField.two_derivative	math/WeakShear.lean	A regular weak-field response has a two-derivative leading term
-M226	Theory.NormalCoordinates.normal_coordinates	math/NormalMetric.lean	The quadratic curvature term in normal coordinates
-M227	Theory.CarrierSelection.universal	math/CarrierSelection.lean	The carrier tests force a common nonzero spin-two coupling
-M228	Theory.GaugePropagation.einstein_of_initial	math/GaugePropagation.lean	Initial gauge data propagate the full linearized equation
-M229	Theory.Curvature.firstOrder_einstein_eq_candidate	math/Curvature.lean	The first-order Einstein tensor realizes the spin-two symbol
-M230	Theory.FirstOrderAction.background_response	math/FirstOrderAction.lean	A background shift of the first-order action gives the coupling term
-M231	Theory.Forces.ripples_travel_at_top_speed	math/Forces.lean	Every curved vacuum plane wave has null momentum
-M232	Theory.Maxwell.curved_maxwell_unique	math/Maxwell.lean	Gauge invariance fixes the curvature correction
-M233	Theory.MaxwellAction.metric_stress	math/MaxwellAction.lean	The metric variation of the Maxwell density gives the field stress
-M234	Theory.Orbit.photon_sphere	math/OrbitRadial.lean	Circular null orbits select radius 3M
-M235	Theory.Lovelock.Natural.lovelock	math/Lovelock.lean	The specified natural tensors reduce to the metric and Einstein tensor
-M236	Theory.EinsteinConstraints.constraints	math/EinsteinConstraints.lean	The time components of Einstein’s equation are the initial constraints
-M237	Theory.ADM.charges_exist	math/ADMFlux.lean	The asymptotic charges exist under decay and tail bounds
-M238	Theory.Birkhoff.Patch.birkhoff	math/BirkhoffChart.lean	Spherical vacuum patches have a constant mass parameter
-M239	Theory.Orbit.radial_integral	math/OrbitRadial.lean	The radial motion has an effective potential
-M240	Theory.VacuumEnergy.model	math/VacuumEnergy.lean	A vacuum shift leaves expansion unchanged in a null dust model
-M241	Theory.Orbit.deflection	math/OrbitRadial.lean	The weak bending angle agrees to first order with four times the impact parameter ratio
-M242	Theory.Orbit.perihelion	math/OrbitRadial.lean	The first mass derivative gives the weak perihelion advance
-M243	Theory.Orbit.shapiro	math/OrbitRadial.lean	The first-order time delay has a logarithmic term
-M244	Theory.Curvature.einstein_tensor_conserved	math/Curvature.lean	The Einstein tensor has zero covariant divergence
-M245	Theory.PalatiniVariation.equation	math/PalatiniVariation.lean	Stationarity is equivalent to Einstein’s equation
-M246	Theory.DirichletAction.Patch.stationarity_iff	math/DirichletAction.lean	The boundary term restores the metric variational equation
-M247	Theory.Maxwell.lorentz_force_of_metric	math/Maxwell.lean	The electromagnetic stress divergence gives the Lorentz force density
-M248	Theory.Unruh.hawking_temperature	math/Unruh.lean	The horizon period gives the inverse-mass temperature law
-M249	Theory.MetricMotion.geodesics	math/MetricMotion.lean	Stationary paths satisfy the geodesic equation
-M250	Theory.LocalGenerators.null_generator	math/LocalGenerators.lean	How far can we construct a light ray from local data?
-M251	Theory.Unruh.planck_at_unruh_from_modes	math/Unruh.lean	Accelerated modes give the Planck factor at the Unruh temperature
-M252	Theory.EntropyVariations.first_law	math/EntropyVariations.lean	Local relative entropy positivity equates two first variations
-M253	Theory.Schwarzschild.trapped	math/Schwarzschild.lean	Every future causal direction points to smaller radius inside 2M
-M254	Theory.Thermofield.mirror_iff	math/Thermofield.lean	The mirror of an operator on the doubled thermal state
-M255	Theory.OpticalPhase.geodesic	math/OpticalPhase.lean	A null phase gradient follows a geodesic
-M256	Theory.GravityLinks.probe_horizon_inside	math/GravityLinks.lean	Horizon containment is equivalent to a lower bound on resolution
-M257	Theory.StationaryGeometry.zeroth_law	math/StationaryGeometry.lean	A stationary horizon has constant surface gravity under the transport assumptions
-M258	Theory.KruskalCurvature.blowup	math/KruskalCurvature.lean	The same tidal component diverges toward zero radius
-M259	Theory.KruskalCurvature.finite_at_horizon	math/KruskalCurvature.lean	The tidal component stays finite at the horizon
-M260	Theory.PalatiniDensity.black_hole_area_entropy	math/PalatiniDensity.lean	The Einstein action gives one quarter of the area in Planck units
-M261	Theory.HorizonReadings.rates	math/HorizonReadings.lean	A detector’s excitation ratio gives the thermal period
-M262	Theory.Raychaudhuri.focusing	math/Raychaudhuri.lean	Initial focusing is minus the optical tidal trace
-M263	Theory.PencilReadout.trace	math/PencilReadout.lean	The transverse tidal trace is the Ricci contraction
-M264	Theory.LocalGenerators.light_sheet	math/LocalGenerators.lean	The local light sheet has a regular null generating curve
-M265	Theory.WeylConstruction.vacuum	math/WeylConstruction.lean	A positive covariance yields a cyclic Weyl representation
-M266	Theory.BisognanoWichmann.all_observables	math/BisognanoWichmann.lean	The wedge observables satisfy the KMS condition for boosts
-M267	Theory.Unruh.hawking_temperature_of_no_cone	math/Unruh.lean	Smoothness of the Euclidean tip fixes the thermal period
-M268	Theory.Thermofield.two_point	math/Thermofield.lean	Thermal correlations across the two copies
-M269	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The optical expansion splits into expansion, shear, twist and tidal terms
-M270	Theory.AntiDeSitter.vacuum_of_ricci	math/AntiDeSitter.lean	A Ricci tensor proportional to the metric fixes a vacuum equation
-M271	Theory.Schwarzschild.smooth_einstein	math/Schwarzschild.lean	The Einstein tensor of the Schwarzschild chart vanishes
-M272	Theory.PencilReadout.focusing	math/PencilReadout.lean	Curvature determines the leading loss of cross-sectional area
-M273	Theory.BoostClausius.einstein	math/BoostClausius.lean	Null heat balance gives Einstein’s equation up to a cosmological constant
-M274	Theory.NullStress.upper_limsup	math/NullGeodesicFocusing.lean	A local entropy bound for the free scalar
-M275	Theory.NullStress.focusing	math/NullAreaEntropy.lean	Focusing at a stationary cut
-M276	Theory.NullSlabFlux.balance	math/NullSlabFlux.lean	The integrated balance law accounts for both exit faces
-M277	Theory.BoltzmannCurrent.h_theorem	math/BoltzmannCurrent.lean	The kinetic entropy current has nonnegative divergence
-M278	Theory.AreaCapacity.large_ball_obstruction	math/AreaCapacity.lean	A fixed positive bit density outgrows a spherical area budget
-M279	Theory.Spacelike.Sweep.Record.crosses	math/RecordCrossing.lean	A covering sweep with no leakage accounts for the record entropy
-M280	Theory.TraceDistance.contractive	math/ChannelDistance.lean	Quantum channels cannot increase trace distance
-M281	Theory.QuantumDecoding.information	math/QuantumDecoding.lean	All finite readouts obey an accessible information bound
-M282	Theory.QuantumPinsker.pinsker	math/QuantumPinsker.lean	Relative entropy controls trace distance
-M283	Theory.AreaCapacity.entropy_from_reversibility	math/AreaCapacity.lean	Reversible transfer saturates the quarter-area expression
-M284	Theory.GasLightSheet.area_bound	math/GasLightSheet.lean	The gas entropy flux obeys an area difference bound
-M285	Theory.MutualDivergence.identity	math/MutualDivergence.lean	Mutual information measures departure from the product of the marginals
-M286	Theory.QuantumDecoding.area	math/QuantumSheet.lean	The error of a quantum decoder is constrained by area loss
-M287	Theory.QuantumDecoding.slab_bound	math/QuantumSlab.lean	A slab bounds noisy quantum readout with explicit geometric corrections
-M288	Theory.BekensteinMass.isolated_body	math/BekensteinMass.lean	The opposed light sheets bound entropy by rest mass and width
-M289	Theory.Spacelike.Sweep.Record.count	math/RecordCrossing.lean	A light sheet bounds the number of readable records
-M290	Theory.AreaCapacity.area_limited_information	math/AreaCapacity.lean	Admissibility gives a greatest readable alphabet size
-M291	Theory.NullSlab.covariant_entropy_bound	math/NullSlab.lean	The entropy bound on a weakly gravitating null slab
-M292	Theory.EinsteinSheet.integrated_radiation	math/EinsteinSheet.lean	Integrated radiation entropy is bounded by the decrease in area
-M293	Theory.QuantumDecoding.perfect_count	math/QuantumSheet.lean	The area loss bounds a perfectly decoded uniform quantum code
-M294	Theory.LocalReset.counterexample	math/ResetBound.lean	Can a noisy detector read more information than the area loss allows?
-M295	Theory.QuantumIsolation.decoupling	math/QuantumIsolation.lean	A low-entropy subsystem is nearly independent of every reference
-M296	Theory.QuantumCenter.curvature_product	math/QuantumCenter.lean	The cubed entropy budget and squared tidal component have a constant product
-M297	Theory.QuantumCenter.outward	math/QuantumCenter.lean	Stored entropy above the area budget requires an outward flux
-M298	Theory.QuantumCenter.minimum_area	math/QuantumCenter.lean	A perfectly readable equiprobable bit needs a minimum area
-M299	Theory.QuantumCenter.shrinking	math/QuantumCenter.lean	Uniform messages become indistinguishable as the area budget vanishes
-M300	Theory.QuantumCenter.swept_budget	math/QuantumCenter.lean	A spherical sweep supplies an entropy budget
-M301	Theory.QuantumIsolation.shrinking	math/InteriorCollapse.lean	An entropy-limited interior decouples from every finite reference
-M302	Theory.ModularSpectrum.Spectrum.vacuum	math/ModularSpectrum.lean	The vacuum contribution bounds the partition function from below
-M303	Theory.AntiDeSitter.metric_connection	math/AntiDeSitter.lean	The warped AdS metric gives the stated Levi-Civita connection
-M304	Theory.EntropyVariations.replica	math/EntropyVariations.lean	A replica defect gives the Ryu–Takayanagi expression
-M305	Theory.AdSSymmetry.central_charge	math/AdSSymmetry.lean	The chiral Ward law fixes the central charge
-M306	Theory.AdSVacuumEnergy.charges	math/AdSVacuumEnergy.lean	Matching the vacuum metric fixes the BTZ mass and spin
-M307	Theory.AdSScalar.real_mode_iff	math/AdSScalar.lean	A real radial scaling exponent exists exactly above the AdS threshold
-M308	Theory.EntropyVariations.interval	math/EntropyVariations.lean	The replica hypotheses give the regulated interval formula
-M309	Theory.AdSReadings.ads_einstein_equation	math/AdSReadings.lean	The AdS scale fixes a unique negative cosmological constant
-M310	Theory.BTZ.btz_einstein	math/BTZ.lean	The rotating BTZ metric solves the three-dimensional vacuum equation
-M311	Theory.HorizonCalibration.infinite	math/HorizonCalibration.lean	The specified boundary spectrum cannot have finitely many levels
-M312	Theory.BTZCount.horizon	math/BTZCount.lean	The logarithmic state count approximates the BTZ entropy with a remainder
-M313	Theory.BTZReadings.page	math/BTZReadings.lean	The free energies in the BTZ model exchange order
-M314	Theory.VacuumRigidity.vacuum_iff	math/VacuumRigidity.lean	The three-dimensional vacuum equation fixes the full curvature tensor
-M315	Theory.BrownYork.unique	math/BrownYork.lean	The limiting Brown–York stress determines the metric in the prescribed family
-M316	Theory.AdSReadings.unique_metric	math/AdSReadings.lean	Two smooth profiles determine a unique bulk solution in the AdS₃ ansatz
-M317	Theory.HolographicCode.interval_scaling	math/BoundaryScaling.lean	The least boundary dimension has a sharp AdS interval scaling law
-M318	Theory.HolographicCode.privacy_iff	math/BoundaryAlgebra.lean	Reconstruction on one side is equivalent to privacy on the other
-M319	Theory.HolographicCode.calibration_iff	math/BoundaryRelativeEntropy.lean	Basis states and one coherent superposition test exact recovery
-M320	Theory.HolographicCode.thermal_test_iff	math/HolographicThermal.lean	Exactly when a pure state and a thermal reference test recovery
-M321	Theory.HolographicCode.entropy_iff	math/HolographicConverse.lean	A marginal entropy test determines operator reconstruction
-M322	Theory.HolographicCode.least_dimension	math/BoundaryDimension.lean	The least number of added levels is the ceiling of the exponential of the entropy offset
-M323	Theory.HolographicCode.Complementary.correlations	math/HolographicBalance.lean	The encoder adds twice the common entropy correction to mutual information
-M324	Theory.HolographicCode.complementary_iff	math/HolographicConverse.lean	Reconstructing both factors is equivalent to a common entropy correction
-M325	Theory.HolographicCode.relative_characterization	math/HolographicBalance.lean	Two relative entropy identities characterize complementary reconstruction
-M326	Theory.HolographicCode.stability	math/HolographicConverse.lean	A small entropy error bounds distinguishability on the other side
-M327	Theory.HolographicCode.reference_criterion	math/HolographicReference.lean	One maximally entangled reference test detects exact recovery
-M328	Theory.HolographicCode.shrinking_cost	math/BoundaryScaling.lean	A positive shrinking offset can require two levels while remaining below one bit
-M329	Theory.HolographicCode.two_tests	math/HolographicThermal.lean	Two relative entropies certify complementary reconstruction
-M330	Theory.HolographicCode.Complementary.thermal_bound	math/HolographicThermal.lean	The thermal upper bound for a reconstructing boundary region
-M331	Theory.HolographicCode.thermal_code	math/HolographicThermal.lean	A thermofield pair gives an explicit entropy correction
-M332	Theory.HolographicCode.thermal_leakage	math/HolographicThermal.lean	One thermal entropy defect bounds information lost to an erased region
-M333	Theory.CyclicDictionary.Flat.obstruction	math/FlatResponses.lean	No finite index admits an exact dictionary in the exponential example
-M334	Theory.CyclicDictionary.Flat.all_orders	math/FlatResponses.lean	An exponential discrepancy escapes every inverse-power test
-M335	Theory.CyclicDictionary.criterion	math/CyclicDictionary.lean	Matching ordered words determines a unitary equivalence
-M336	Theory.CyclicDictionary.finite_duality_iff	math/BoundaryDuality.lean	Finite-dimensional dictionaries can be checked with bounded words
-M337	Theory.CyclicDictionary.duality_iff	math/VacuumDictionary.lean	Scalar vacuum responses decide equivalence of two given cyclic theories
-M338	Theory.CyclicDictionary.analytic_duality	math/AsymptoticDictionary.lean	Analytic interpolation can promote all-orders agreement to exact duality
-M339	Theory.JacobiMoments.ladder_duality	math/JacobiDynamics.lean	Four readings per level determine the dictionary on a finite ladder
-M340	Theory.JacobiMoments.sampled_sharp	math/JacobiResponses.lean	The worst case really needs a word of length 2d − 1
-M341	Theory.JacobiMoments.scalar_operator_gap	math/JacobiSeparation.lean	Accuracy of all vacuum readings can hide a fixed operator error
-M342	Theory.JacobiMoments.budget	math/JacobiEnergy.lean	An energy budget gives the exact worst error for a change at the top level
-M343	Theory.GraphDictionary.equivalence	math/GraphDictionary.lean	Four bounded operators record a closed graph including its domain
-M344	Theory.FieldGraph.reconstruction	math/FieldDictionary.lean	All vacuum words determine a unique unitary for the closed fields
-M345	Theory.HamiltonianDictionary.iff_generator	math/HamiltonianDictionary.lean	Matching the generator graphs is equivalent to matching the full time evolution
-M346	Theory.WightmanDictionary.duality	math/WightmanDictionary.lean	Vacuum correlations on dense test data decide the field dictionary
-M347	Theory.OrderedPairings.ordered_series	math/WickSeries.lean	The ordered Gaussian source series sums to an exponential
-M348	Theory.OrderedPairings.dense_two_strengths	math/GaussianDuality.lean	Two source strengths per ordered pair decide a Gaussian field dictionary
-P1	Theory.Axioms.A27.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
-P2	Theory.EnergyTests.rate	physics/EnergyTests.lean	A spectral floor rules out negative energy per copy
-P3	Theory.Axioms.A27.trial_comparison	physics/TrialBounds.lean	A repeatable sample bounds a trial energy
-P4	Theory.EnergyTests.stable	physics/EnergyTests.lean	A lower energy bound forces a symmetric quadratic form to be nonnegative
-P5	Theory.PhysicalReachability.given_pure_state_reachability	physics/PhysicalReachability.lean	Pure states can be connected in the representation of the laboratory
-P6	Theory.WeightedTables.tomography	physics/WeightedTables.lean	Local tests determine the joint preparation
-P7	Theory.BitGeometry.compact	physics/BitGeometry.lean	Closed probability coordinates give a compact image
-P8	Theory.Reconstruction.prepare_then_test	physics/SourceReconstruction.lean	Test a mixture after two changes
-P9	Theory.ObservableControls.reconstruction	physics/ObservableControls.lean	Observable controls give smooth transitivity on pure states
-P10	Theory.WeightedTables.preparations	physics/WeightedTables.lean	Two prescribed local preparations can be realized at once
-P11	Theory.Reconstruction.compact_controls	physics/SourceReconstruction.lean	Bounded reversible controls form a compact family
-P12	Theory.BitTestLimits.affine	physics/BitTestLimits.lean	Closure converts approximate bit effects into exact tests
-P13	Theory.BitGeometry.chart	physics/BitGeometry.lean	Finite tests give a bounded convex chart for a bit
-P14	Theory.OrderedLaboratories.weighted_laboratories	physics/OrderedLaboratories.lean	Weighted states from recorded probabilities
-P15	Theory.BinaryDiscrimination.sure_yes	physics/BinaryDiscrimination.lean	A nontrivial sharp bit test picks out a single certain state
-P16	Theory.Reconstruction.Measurements.proper_level_faces	physics/SourceReconstruction.lean	A proper face at each positive size
-P17	Theory.Reconstruction.Apparatus.comparePair	physics/SourceReconstruction.lean	The two-bit readout agrees with the face calibration
-P18	Theory.LaboratoryNames.paths	physics/LaboratoryNames.lean	Continuous motion can be realized by device settings
-P19	Theory.FiniteData.Trial.condition_left	physics/NormalizedLaboratories.lean	Conditioning on a positive-probability outcome gives a state
-P20	Theory.Reconstruction.Measurements.no_classical_bit	physics/MeasuredBall.lean	Continuous pure-state transport rules out a classical bit
-P21	Theory.Reconstruction.Measurements.rotations	physics/MeasuredBall.lean	The bit symmetries preserve a common inner product
-P22	Theory.Reconstruction.Measurements.pure_sphere	physics/MeasuredBall.lean	All pure states sit at one distance from the center
-P23	Theory.FiniteData.bit_state_ball	physics/BitBall.lean	An affine chart sends bit states onto a Euclidean ball
-P24	Theory.Reconstruction.Measurements.not_a_segment	physics/MeasuredBall.lean	Continuous motion rules out a one-dimensional bit
-P25	Theory.FiniteData.bit_weights	physics/ObservedTurns.lean	The measured bit representation admits a rotation-weight decomposition
-P26	Theory.FiniteData.pole_tests	physics/BitBall.lean	The rule for odds on the ball
-P27	Theory.Reconstruction.Apparatus.locality	physics/SourceReconstruction.lean	Local changes on either bit
-P28	Theory.FiniteData.three_dimensional_bit_ball	physics/FiniteQubit.lean	Pair and control constraints force a three-dimensional ball
-P29	Theory.FiniteData.sphere_groups	physics/ObservedTurns.lean	The possible connected rotation groups of the bit
-P30	Theory.FiniteData.bloch_ball_qubit	physics/FiniteQubit.lean	The three-dimensional ball is a qubit
-P31	Theory.FiniteData.pole_stabilizers	physics/ObservedTurns.lean	Which rotations can keep a pole fixed?
-P32	Theory.FiniteData.measured_pair_bound	physics/ObservedTurns.lean	Pair controls constrain the dimension of each bit
-P33	Theory.FiniteData.finite_clock_law	physics/FiniteClock.lean	Measurable finite clock readings give a continuous time law
-P34	Theory.CanonicalUnits.physical_weyl	physics/CanonicalUnits.lean	Weyl translations and modulations have a position representation
-P35	Theory.FiniteData.continuous_unitary_lift	physics/SchrodingerEvolution.lean	A continuous unitary group from observed evolution
-P36	Theory.Reconstruction.Apparatus.extend	physics/SourceReconstruction.lean	Pair controls extend through the selected faces
-P37	Theory.Reconstruction.Experiments.paths	physics/SourceReconstruction.lean	The pair admits paths of reversible actions
-P38	Theory.FiniteRecords.ports	physics/FiniteRecords.lean	The pair calibration supplies register ports
-P39	Theory.CanonicalUnits.oscillator_levels	physics/SchrodingerUnits.lean	Oscillator energy levels in physical units
-P40	Theory.CanonicalUnits.line_uncertainty	physics/LineUncertainty.lean	Gaussian states saturate the covariance uncertainty bound
-P41	Theory.FiniteData.exact_bit_tests	physics/FiniteTests.lean	All affine probability rules on the bit are available
-P42	Theory.OperationalRegisters.states_and_gates	physics/OperationalRegisters.lean	Pair operations give complete register control
-P43	Theory.FiniteData.pair_trace_rule	physics/FiniteQubit.lean	The Born rule for affine tests on two qubits
-P44	Theory.MeasurementMixtures.measurement_mixtures	physics/MeasurementMixtures.lean	Mixtures of binary tests
-P45	Theory.TestExtension.test_extension	physics/TestExtension.lean	Extending a test from a face
-P46	Theory.FiniteData.pair_automorphisms	physics/MeasuredSymmetries.lean	Which changes preserve mixtures and reach every state?
-P47	Theory.OperationalRegisters.registers	physics/OperationalRegisters.lean	Local coordinates identify an entire register
-P48	Theory.HilbertClocks.generator_of_readings	physics/HilbertClocks.lean	Interference and measurable clocks give a self-adjoint Hamiltonian
-P49	Theory.FiniteData.finite_quantum_reconstruction	physics/FiniteSources.lean	Quantum theory for every positive finite number of levels
-P50	Theory.OperationalEntropy.capacity	physics/OperationalEntropy.lean	Exactly N messages can be read perfectly from N levels
-P51	Theory.FiniteData.Normalized.schrodinger_equation	physics/SchrodingerEvolution.lean	Finite reconstruction and clock readings give Schrödinger evolution
-P52	Theory.OperationalEntropy.chsh	physics/OperationalEntropy.lean	The quantum CHSH score is at most 2√2 in magnitude
-P53	Theory.LaboratoryDevices.disturbance	physics/LaboratoryDevices.lean	Outcome probabilities do not fix the state afterward
-P54	Theory.LaboratoryDevices.noisy	physics/LaboratoryDevices.lean	When does a noisy singlet violate CHSH for the chosen settings?
-P55	Theory.OperationalEntropy.purify	physics/OperationalEntropy.lean	Every mixed state is part of a pure state
-P56	Theory.OperationalEntropy.readout	physics/OperationalEntropy.lean	The entropy of a complete readout
-P57	Theory.OperationalEntropy.pure	physics/OperationalEntropy.lean	The two parts of a pure state have equal entropy
-P58	Theory.OperationalEntropy.subadditive	physics/OperationalEntropy.lean	Subadditivity of von Neumann entropy
-P59	Theory.OperationalEntropy.triangle	physics/OperationalEntropy.lean	The Araki-Lieb inequality
-P60	Theory.OperationalEntropy.conditional	physics/OperationalEntropy.lean	Conditional entropy from a matrix optimization
-P61	Theory.OperationalEntropy.strong	physics/OperationalEntropy.lean	Strong subadditivity of entropy for three quantum systems
-P62	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	Gibbs probabilities maximize readout entropy at fixed mean energy
-P63	Theory.RecordSignals.agreement	physics/RecordSignals.lean	Comparing records preserves the answer to a signal test
-P64	Theory.PhysicalConsequences.forward_cone	physics/PhysicalConsequences.lean	Forward cone of controlled influences
-P65	Theory.PhysicalConsequences.energy_floor	physics/PhysicalConsequences.lean	The sharp energy floor of a generator
-P66	Theory.FrameReadings.distances	physics/FrameReadings.lean	Frame comparison fixes distances for pairs simultaneous in both charts
-P67	Theory.ObserverReadings.positivity	physics/ObserverReadings.lean	Repeatable tests exclude negative energy windows
-P68	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
-P69	Theory.ObserverReadings.spectrum	physics/ObserverReadings.lean	The joint spectrum lies in the forward cone
-P70	Theory.ObserverReadings.classification	physics/ObserverReadings.lean	Spectral stability gives a unique label for each irreducible particle action
-P71	Theory.LaboratorySpectra.convergent	physics/LaboratorySpectra.lean	Summable changes force convergence of laboratory averages
-P72	Theory.HistoryStatistics.translates	physics/HistoryStatistics.lean	Frame comparisons realize translations of the limiting state
-P73	Theory.LaboratorySpectra.stationary	physics/LaboratorySpectra.lean	Vanishing shifts of the averages imply a stationary limit
-P74	Theory.HistoryStatistics.general_spin_statistics	physics/HistoryStatistics.lean	The laboratory history construction yields a conditional exchange law
-P75	Theory.MaxwellReadings.photon_moments	physics/MaxwellReadings.lean	Frame comparisons preserve every ordered photon correlation
-P76	Theory.MaxwellReadings.mode_laws	physics/MaxwellReadings.lean	Frame agreement determines both photon mode laws
-P77	Theory.Charges.electric_beats_gravity	physics/Charges.lean	The hydrogen comparison brackets a charge scale
-P78	Theory.QEDCoulomb.inverse_alpha_bounds	physics/QEDCoulomb.lean	A permittivity interval gives a bound on inverse alpha
-P79	Theory.PhotonSource.coefficients	physics/PhotonSource.lean	A spectral floor restricts the quadratic photon coefficients
-P80	Theory.FieldCalibration.static_iff_light	physics/FieldCalibration.lean	A nonzero static extremum detects a massless wave
-P81	Theory.ActionReadings.gauge	physics/ActionReadings.lean	Gauge comparisons imply invariance of the functional
-P82	Theory.MassiveExpansion.leading_gravity_matter_action	physics/MassiveExpansion.lean	The gapped expansion and family tests constrain the effective action
-P83	Theory.FrameDetector.gauge_anomaly_cancellation	physics/FrameDetector.lean	Two detector comparisons imply consistency of the charge family
-P84	Theory.Scales.planck_length_value	physics/Scales.lean	A numerical interval for the Planck length
-P85	Theory.Scales.planck_energy_value	physics/Scales.lean	An interval for the Planck energy
-P86	Theory.Scales.lhc_suppression_value	physics/Scales.lean	Squared collider energy in Planck units
-P87	Theory.PlanckResponse.collider_error	physics/PlanckResponse.lean	An explicit bound on the geometric tail at collider energies
-P88	Theory.Edge.smallest_length_value	physics/Edge.lean	The localization scale lies between 2.2 and 2.3 times 10⁻³⁵ metres
-P89	Theory.ThermalReadout.occupation	physics/ThermalReadout.lean	Finite thermal readouts converge to the Bose occupation number
-P90	Theory.Edge.universe_qubits	physics/Edge.lean	The example radius gives an area budget near 5 × 10¹²² bits
-P91	Theory.OperationalEntropy.count	physics/OperationalEntropy.lean	A readout entropy budget bounds the number of error-free messages
+M1	Theory.TwoQubitGroup.hermitian_eq_conj_diagonal	math/TwoQubitGroup.lean	The spectral theorem for finite Hermitian matrices
+M2	Theory.Averaging.exists_invariant_inner	math/Averaging.lean	A compact group preserves an averaged inner product
+M3	Theory.CyclicIsometry.extension	math/CyclicIsometry.lean	Matching Gram matrices give a linear isometry
+M4	Theory.Counting.counting_power_law	math/Counting.lean	A strictly increasing multiplicative count is a power
+M5	Theory.Capacity.trace_mul_posSemidef_nonneg	math/Capacity.lean	Positive matrices have a nonnegative trace pairing
+M6	Theory.Universal.mixture_of_orthogonal_pure_states	math/Universal.lean	Positive matrices of trace one are convex sums of orthogonal projectors
+M7	Theory.StateCount.System.difference	math/StateCount.lean	The preparation cone generates the ambient space
+M8	Theory.TwoQubitGroup.exists_hermitian_log	math/TwoQubitGroup.lean	Every unitary matrix has a Hermitian logarithm after factoring out i
+M9	Theory.Shannon.vonNeumann_eq_shannon	math/Shannon.lean	Matrix entropy is the Shannon sum of the eigenvalues
+M10	Theory.RelativeEntropy.nonneg	math/RelativeEntropy.lean	Relative entropy is nonnegative for trace-one positive matrices
+M11	Theory.Stone.stone	math/Stone.lean	Stone’s theorem for strongly continuous unitary groups
+M12	Theory.FiniteData.driven_gates	math/LaboratoryApplications.lean	Unitary propagation with a time-dependent Hamiltonian
+M13	Theory.CanonicalPair.heisenberg	math/CanonicalPair.lean	The uncertainty relation
+M14	Theory.Entanglement.purification	math/Entanglement.lean	Every positive matrix of trace one is a partial trace of an outer product
+M15	Theory.FiniteData.finite_channels	math/IdentifiedChannels.lean	Operational processes have matrix channel representations
+M16	Theory.StrongSubadditivity.conditional_entropy_variational	math/StrongSubadditivity.lean	An entropy difference is an integral of optimal quadratic tests
+M17	Theory.FiniteData.laboratory_lindblad	math/LaboratoryApplications.lean	Continuous quantum dynamical semigroups
+M18	Theory.HilbertClocks.stationary_iff	math/ClockInterference.lean	Distance comparisons characterize a stationary clock
+M19	Theory.StrongSubadditivity.strong_subadditivity	math/StrongSubadditivity.lean	Strong subadditivity as a matrix inequality
+M20	Theory.Shannon.shannon_le_log	math/Shannon.lean	The size of a finite alphabet bounds its Shannon entropy
+M21	Theory.Thermal.free_energy_gap	math/Thermal.lean	Relative entropy measures the exact excess free energy
+M22	Theory.Apart.quaternion_excluded	math/SeparateLabs.lean	Quaternionic state counts conflict with local tomography
+M23	Theory.SphereRecovery.pair_states	math/SphereRecovery.lean	The states of two bits are the 4×4 density matrices
+M24	Theory.Measurement.Projective.luders_rule	math/Measurement.lean	The Lüders update for a projective measurement
+M25	Theory.QuantumDecoding.information	math/QuantumDecoding.lean	All finite readouts obey an accessible information bound
+M26	Theory.QuantumPinsker.pinsker	math/QuantumPinsker.lean	Relative entropy controls trace distance
+M27	Theory.FiniteData.coding_threshold	math/LaboratoryApplications.lean	The entropy threshold for quantum compression
+M28	Theory.FiniteData.finite_broadcasting	math/IdentifiedChannels.lean	Which quantum states can be broadcast?
+M29	Theory.Locc.LabReachable.separable	math/Locc.lean	Messages alone cannot create entanglement
+M30	Theory.Composite.no_signalling	math/Composite.lean	Entanglement carries no signal
+M31	Theory.FiniteData.correct_one_site	math/LaboratoryApplications.lean	Exact correction of arbitrary noise on one of five qubits
+M32	Theory.Entanglement.pure_reduced_entropy	math/Entanglement.lean	Matching nonzero spectra give equal entropies
+M33	Theory.Bell.chsh_local_hidden_variables	math/Bell.lean	The local hidden-variable CHSH bound
+M34	Theory.Locc.singlet_chsh_sqrt_two	math/Locc.lean	The singlet attains a CHSH score of magnitude 2√2
+M35	Theory.Spin.little_group_massive	math/Spin.lean	A Lorentz frame fixing rest momentum acts orthogonally on space
+M36	Theory.SchrodingerMath.Potential.schrodinger	math/SchrodingerPDE.lean	Each square-integrable initial state has a unique weak Schrödinger evolution
+M37	Theory.Causality.isFrame_of_interval	math/Causality.lean	Preserving the quadratic interval preserves the Minkowski form
+M38	Theory.JointMomentum.spectral	math/JointMomentum.lean	Commuting translations admit a joint momentum measure
+M39	Theory.QuantumField.fock_commutator	math/QuantumField.lean	The Fock ladder operators obey the canonical commutator
+M40	Theory.Soft.gam_clifford	math/Soft.lean	The Dirac matrices realize the spacetime metric
+M41	Theory.SpinPoincare.two_lifts	math/SpinPoincare.lean	Each ordinary Poincaré transformation has two spin lifts
+M42	Theory.InertialWorldlines.poincare	math/InertialWorldlines.lean	Worldlines and reciprocal clocks determine an affine isometry
+M43	Theory.CausalFrames.boostFrames_relativity	math/CausalFrames.lean	Admissible boosts form a relativistic family
+M44	Theory.WightmanDomain.uniqueness	math/WightmanDomain.lean	The same vacuum data give unitarily equivalent cyclic realizations
+M45	Theory.LocalVacuumCyclicity.reeh_schlieder	math/LocalVacuumCyclicity.lean	A local family acting on the vacuum has dense span
+M46	Theory.ChargedScalarField.construction	math/ChargedScalarField.lean	A massive interacting scalar field in two spacetime dimensions
+M47	Theory.MassiveSpinorField.locality_iff	math/MassiveSpinorField.lean	A charged free spinor passes the locality test at exactly one exchange sign
+M48	Theory.SpinLabels.massive_iff	math/SpinLabels.lean	Two massive models are equivalent exactly when mass and spin agree
+M49	Theory.SectorLabels.massive_spin	math/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
+M50	Theory.Hydrogen.spectrum	math/Hydrogen.lean	The radial Coulomb problem has the hydrogen energy levels
+M51	Theory.QEDCoulomb.coulomb_from_exchange	math/QEDCoulomb.lean	Fourier transformation of static exchange gives the Coulomb potential
+M52	Theory.MaxwellReadings.free_maxwell	math/PhotonLocality.lean	An explicit free quantum field satisfies Maxwell’s equations and locality
+M53	Theory.PhotonFromStability.massless_iff	math/PhotonFromStability.lean	When does the stable two-vector model admit a massless mode?
+M54	Theory.Exchange.pauli_exclusion_many	math/Exchange.lean	An antisymmetric wave function vanishes at repeated coordinates
+M55	Theory.FreeAction.mass_shell	math/FreeAction.lean	The free action gives the relativistic energy relation
+M56	Theory.MaxwellReadings.hilbert_commutation	math/PhotonEquations.lean	Free electromagnetic fields commute at spacelike separation
+M57	Theory.QEDGauge.maxwell_dirac_gauge	math/QEDGauge.lean	A local phase transformation preserves the coupled Maxwell–Dirac equations
+M58	Theory.WardTakahashi.dressed	math/WardSeries.lean	The Ward-Takahashi identity for regulated QED
+M59	Theory.ScatteringReadings.expansion	math/ScatteringReadings.lean	The factor for emitting a soft carrier
+M60	Theory.Forces.charge_conservation	math/Forces.lean	Gauge invariance of the soft factor is equivalent to charge conservation
+M61	Theory.FieldNoether.stress_identity	math/FieldNoether.lean	Translation symmetry connects stress divergence to the Euler term
+M62	Theory.Hall.Insulator.tknn	math/HallResponse.lean	The Hall response equals the Chern number
+M63	Theory.FluxPump.family_iff	math/FluxPump.lean	Two flux tests fix the charges for any positive number of copies
+M64	Theory.Wilson.continuum	math/WilsonPlaquette.lean	Small Wilson squares recover the continuum coefficient
+M65	Theory.FieldEuler.stationary_iff	math/FieldEuler.lean	Stationarity is equivalent to a pointwise Euler equation
+M66	Theory.Curvature.exists_unique_connection	math/Curvature.lean	Existence and uniqueness of the Levi-Civita connection
+M67	Theory.Curvature.first_bianchi	math/Curvature.lean	The first Bianchi identity for a torsion-free connection
+M68	Theory.AnomalyTraces.family_cancel	math/AnomalyTraces.lean	Cancellation determines both charges in the family ansatz
+M69	Theory.HiggsTerms.potential	math/HiggsTerms.lean	Symmetry determines the form of an invariant quartic potential
+M70	Theory.ChiralCharges.family_spectrum	math/ChiralCharges.lean	The consistent family has a fixed charge spectrum
+M71	Theory.GaugeMasses.photon_only	math/GaugeMasses.lean	The photon direction is the kernel of the gauge mass form
+M72	Theory.YangMills.from_action	math/YangAction.lean	Variation gives the Yang–Mills equations and stress balance
+M73	Theory.CarrierSelection.universal	math/CarrierSelection.lean	The carrier tests force a common nonzero spin-two coupling
+M74	Theory.Lovelock.Natural.lovelock	math/Lovelock.lean	The specified natural tensors reduce to the metric and Einstein tensor
+M75	Theory.Curvature.contracted_bianchi	math/Curvature.lean	The divergence of Ricci is half the derivative of scalar curvature
+M76	Theory.MetricMotion.geodesics	math/MetricMotion.lean	Stationary paths satisfy the geodesic equation
+M77	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The optical expansion splits into expansion, shear, twist and tidal terms
+M78	Theory.HiggsTerms.yukawa	math/HiggsTerms.lean	Charge neutrality selects three Yukawa couplings
+M79	Theory.Unruh.planck_at_unruh_from_modes	math/Unruh.lean	Accelerated modes give the Planck factor at the Unruh temperature
+M80	Theory.Schwarzschild.trapped	math/Schwarzschild.lean	Every future causal direction points to smaller radius inside 2M
+M81	Theory.Unruh.hawking_temperature_of_no_cone	math/Unruh.lean	Smoothness of the Euclidean tip fixes the thermal period
+M82	Theory.PalatiniVariation.equation	math/PalatiniVariation.lean	Stationarity is equivalent to Einstein’s equation
+M83	Theory.Curvature.einstein_tensor_conserved	math/Curvature.lean	The Einstein tensor has zero covariant divergence
+M84	Theory.Birkhoff.Patch.birkhoff	math/BirkhoffChart.lean	Spherical vacuum patches have a constant mass parameter
+M85	Theory.PalatiniDensity.black_hole_area_entropy	math/PalatiniDensity.lean	The Einstein action gives one quarter of the area in Planck units
+M86	Theory.BoostClausius.einstein	math/BoostClausius.lean	Null heat balance gives Einstein’s equation up to a cosmological constant
+M87	Theory.QuantumDecoding.area	math/QuantumSheet.lean	The error of a quantum decoder is constrained by area loss
+M88	Theory.BekensteinMass.isolated_body	math/BekensteinMass.lean	The opposed light sheets bound entropy by rest mass and width
+M89	Theory.EinsteinSheet.integrated_radiation	math/EinsteinSheet.lean	Integrated radiation entropy is bounded by the decrease in area
+M90	Theory.EntropyVariations.replica	math/EntropyVariations.lean	A replica defect gives the Ryu–Takayanagi expression
+M91	Theory.HolographicCode.privacy_iff	math/BoundaryAlgebra.lean	Reconstruction on one side is equivalent to privacy on the other
+M92	Theory.HolographicCode.thermal_test_iff	math/HolographicThermal.lean	Exactly when a pure state and a thermal reference test recovery
+M93	Theory.QuantumIsolation.decoupling	math/QuantumIsolation.lean	A low-entropy subsystem is nearly independent of every reference
+M94	Theory.Maxwell.lorentz_force_of_metric	math/Maxwell.lean	The electromagnetic stress divergence gives the Lorentz force density
+M95	Theory.HolographicCode.complementary_iff	math/HolographicConverse.lean	Reconstructing both factors is equivalent to a common entropy correction
+M96	Theory.HolographicCode.relative_characterization	math/HolographicBalance.lean	Two relative entropy identities characterize complementary reconstruction
+M97	Theory.HolographicCode.two_tests	math/HolographicThermal.lean	Two relative entropies certify complementary reconstruction
+M98	Theory.CyclicDictionary.duality_iff	math/VacuumDictionary.lean	Scalar vacuum responses decide equivalence of two given cyclic theories
+M99	Theory.WightmanDictionary.duality	math/WightmanDictionary.lean	Vacuum correlations on dense test data decide the field dictionary
+M100	Theory.QuantumIsolation.shrinking	math/InteriorCollapse.lean	An entropy-limited interior decouples from every finite reference
+P1	Theory.OperationalRegisters.states_and_gates	physics/OperationalRegisters.lean	Pair operations give complete register control
+P2	Theory.FiniteData.bit_state_ball	physics/BitBall.lean	An affine chart sends bit states onto a Euclidean ball
+P3	Theory.OperationalRegisters.registers	physics/OperationalRegisters.lean	Local coordinates identify an entire register
+P4	Theory.Reconstruction.Apparatus.extend	physics/SourceReconstruction.lean	Pair controls extend through the selected faces
+P5	Theory.FiniteData.finite_quantum_reconstruction	physics/FiniteSources.lean	Quantum theory for every positive finite number of levels
+P6	Theory.FiniteData.three_dimensional_bit_ball	physics/FiniteQubit.lean	Pair and control constraints force a three-dimensional ball
+P7	Theory.OperationalEntropy.capacity	physics/OperationalEntropy.lean	Exactly N messages can be read perfectly from N levels
+P8	Theory.FiniteData.bloch_ball_qubit	physics/FiniteQubit.lean	The three-dimensional ball is a qubit
+P9	Theory.FiniteData.pair_trace_rule	physics/FiniteQubit.lean	The Born rule for affine tests on two qubits
+P10	Theory.OperationalEntropy.strong	physics/OperationalEntropy.lean	Strong subadditivity of entropy for three quantum systems
+P11	Theory.FiniteData.Normalized.schrodinger_equation	physics/SchrodingerEvolution.lean	Finite reconstruction and clock readings give Schrödinger evolution
+P12	Theory.HilbertClocks.generator_of_readings	physics/HilbertClocks.lean	Interference and measurable clocks give a self-adjoint Hamiltonian
+P13	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	Gibbs probabilities maximize readout entropy at fixed mean energy
+P14	Theory.OperationalEntropy.chsh	physics/OperationalEntropy.lean	The quantum CHSH score is at most 2√2 in magnitude
+P15	Theory.Axioms.A27.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
+P16	Theory.OperationalEntropy.count	physics/OperationalEntropy.lean	A readout entropy budget bounds the number of error-free messages
+P17	Theory.PhysicalConsequences.forward_cone	physics/PhysicalConsequences.lean	Forward cone of controlled influences
+P18	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
+P19	Theory.ObserverReadings.spectrum	physics/ObserverReadings.lean	The joint spectrum lies in the forward cone
+P20	Theory.ObserverReadings.classification	physics/ObserverReadings.lean	Spectral stability gives a unique label for each irreducible particle action
+P21	Theory.HistoryStatistics.general_spin_statistics	physics/HistoryStatistics.lean	The laboratory history construction yields a conditional exchange law
+P22	Theory.MaxwellReadings.photon_moments	physics/MaxwellReadings.lean	Frame comparisons preserve every ordered photon correlation
+P23	Theory.QEDCoulomb.inverse_alpha_bounds	physics/QEDCoulomb.lean	A permittivity interval gives a bound on inverse alpha
+P24	Theory.FieldCalibration.static_iff_light	physics/FieldCalibration.lean	A nonzero static extremum detects a massless wave
+P25	Theory.Charges.electric_beats_gravity	physics/Charges.lean	The hydrogen comparison brackets a charge scale
+P26	Theory.FrameDetector.gauge_anomaly_cancellation	physics/FrameDetector.lean	Two detector comparisons imply consistency of the charge family
+P27	Theory.Scales.planck_length_value	physics/Scales.lean	A numerical interval for the Planck length
+P28	Theory.Scales.planck_energy_value	physics/Scales.lean	An interval for the Planck energy
+P29	Theory.Scales.lhc_suppression_value	physics/Scales.lean	Squared collider energy in Planck units
+P30	Theory.Edge.universe_qubits	physics/Edge.lean	The example radius gives an area budget near 5 × 10¹²² bits
 U1	UnsolvedTargets.magicStateThreshold	math/UnsolvedTargets.lean	magic-state-threshold
 U2	UnsolvedTargets.zhangYeung	math/UnsolvedTargets.lean	quantum-zhang-yeung
 U3	UnsolvedTargets.wernerEndpoint	math/UnsolvedTargets.lean	werner-distillation

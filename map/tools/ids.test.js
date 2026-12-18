@@ -1,7 +1,7 @@
 // Run with node --test map/tools/ids.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { canonical, searchId, searchLink, resultCode, resolve, former } = require('../ids');
+const { canonical, searchId, searchLink, resultCode, resolve, former, archived } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
 const ctx = vm.createContext({ window: {} });
 for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
@@ -21,14 +21,25 @@ test('every former MapID resolves without adding duplicate nodes or losing filte
     for (const id of [...(n.related || []), ...Object.keys(n.via || {})]) current(id);
   }
   for (const [old, id] of Object.entries(former)) {
-    current(id);
+    if (!Object.hasOwn(archived, id)) current(id);
     assert.equal(searchId(old), id);
     for (const prefix of ['', 'research/', 'proofs/', 'theorems/'])
-      assert.equal(resolve(prefix + old, byId, topics), prefix + id);
-    if (byId[id].k === 'op') assert.equal(resolve('rq-' + old, byId, topics), id);
+      assert.equal(resolve(prefix + old, byId, topics), (Object.hasOwn(archived, id) ? 'theorems/' : prefix) + id);
+    if (byId[id]?.k === 'op') assert.equal(resolve('rq-' + old, byId, topics), id);
   }
   for (const id of ['map', 'proofs/critical', 'research/group-1', 'unsolved'])
     assert.equal(resolve(id, byId, topics), id);
+});
+
+test('retired result names resolve to the exact indexed Lean proof', () => {
+  const refs = new Set(ctx.window.MAP_THEOREMS.map(t => t[0]));
+  const active = new Set(nodes.map(n => n.mainProof));
+  for (const [id, [ref, title]] of Object.entries(archived)) {
+    assert.ok(!byId[id] && !active.has(ref), id);
+    assert.ok(refs.has(ref) && title, ref);
+    for (const prefix of ['', 'proofs/', 'research/', 'theorems/'])
+      assert.equal(resolve(prefix + id, byId, topics), 'theorems/' + id);
+  }
 });
 
 test('Status, TODO, dependency links and article bookmarks use current IDs', () => {
@@ -48,6 +59,8 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
     assert.equal(searchLink(key), key);
   }
   for (const file of ['info/index.html', 'info/spheres.html', 'tools/checked.html']) {
+    for (const [, id] of read(file).matchAll(/href="\.\.\/#theorems\/([\w-]+)"/g))
+      assert.ok(Object.hasOwn(archived, id) || byId[id], id);
     for (const [, id] of read(file).matchAll(/href="\.\.\/#([\w-]+)"/g))
       if (!['map', 'research', 'proofs', 'theorems', 'unsolved', 'overview', 'list'].includes(id)) current(id);
   }
@@ -110,7 +123,17 @@ test('Status includes the exact MapID or link ID in hover text', () => {
 });
 
 test('the map shows every declaration type, named input and direct premise', () => {
-  const { MAP_DECLS: declarations, MAP_INPUTS: inputs } = ctx.window;
+  const { MAP_DECLS: declarations, MAP_INPUTS: inputs, MAP_LEAN: { snapshot } } = ctx.window;
+  // The map links to the audited commit. Source lines can move on main.
+  const files = new Map();
+  function source(file) {
+    if (!files.has(file)) {
+      const text = snapshot ? require('node:child_process').execFileSync('git',
+        ['show', snapshot + ':lean/' + file], { cwd: __dirname, encoding: 'utf8' }) : read('lean/' + file);
+      files.set(file, text.split('\n'));
+    }
+    return files.get(file);
+  }
   const layout = require('../layout');
   const graph = require('../model').build({ nodes, links, status, layout });
   const premises = nodes.filter(n => n.k === 'ax' || n.k === 'constant');
@@ -120,7 +143,7 @@ test('the map shows every declaration type, named input and direct premise', () 
     assert.ok(d.text && d.line > 0, ref);
     assert.ok(d.signature, ref);
     assert.equal(d.file, ref.split(':')[0] + '.lean');
-    assert.ok(read('lean/' + d.file).split('\n')[d.line - 1]?.length, ref);
+    assert.ok(source(d.file)[d.line - 1]?.trim().length, ref);
     for (const hyp of d.hyps) {
       const src = declarations[hyp] || inputs[hyp];
       assert.ok(src?.text && src.line > 0, hyp);
@@ -211,5 +234,20 @@ test('reading links exist and are distinct from proof evidence', () => {
       if (n.k === 'op') assert.equal(byId[id].k, 'pr', id);
     }
     if (n.k === 'op') assert.equal(n.d.length, 0);
+  }
+});
+
+test('reading links appear once in each direction even when both results name each other', () => {
+  const env = vm.createContext({ window: { MAP_TASKS: [], MapIds: { archived } },
+    document: { getElementById: () => null } });
+  vm.runInContext(read('map/catalogue.js'), env);
+  const { related } = env.window.createCatalogue({ byId });
+  for (const n of nodes) {
+    const links = related.get(n.id) || [];
+    assert.equal(links.length, new Set(links).size, n.id);
+    for (const id of n.related || []) {
+      assert.ok(links.includes(id));
+      assert.ok(related.get(id).includes(n.id));
+    }
   }
 });

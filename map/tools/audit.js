@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Inspect the statement, mathematical hypotheses and checked sources together.
-// Examples: node map/tools/audit.js M324 P1     node map/tools/audit.js --all
+// Examples: node map/tools/audit.js M95 P1     node map/tools/audit.js --all
 const { loadMap } = require('./registry');
 const { MAP_NODES: nodes, MAP_STATUS: status, MAP_DECLS: decls } = loadMap('formal', 'status-data');
 const results = nodes.filter(n => n.k === 'pr');
