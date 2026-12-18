@@ -2613,6 +2613,7 @@ import math.WilsonPatches
 import math.WilsonPath
 import math.WilsonPlaquette
 import math.WilsonPolarization
+import math.WilsonPower
 import math.WilsonPurity
 import math.WilsonRadial
 import math.WilsonRates
