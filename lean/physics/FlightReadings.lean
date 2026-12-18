@@ -1,15 +1,18 @@
 import math.FlightReadings
-import physics.Axioms
 import physics.GasCalibration
-import physics.KineticAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open MeasureTheory Filter Topology Real Set Axioms BoltzmannCollision BoltzmannCurrent
+open MeasureTheory Filter Topology Real Set ExperimentalConditions BoltzmannCollision BoltzmannCurrent
 
 open FlightReadings
 
 variable {P : Type*} [MeasurableSpace P]
+
+theorem ExperimentalConditions.CellReadings.budget {μ : Measure P} {w : P → ℝ} {F : ℝ → P → ℝ} {t : ℝ}
+    (lab : CellReadings μ w F t) : Budget μ w F t :=
+  Budget.of_local lab.value lab.positive lab.smooth lab.envelope
 
 namespace FlightReadings
 variable {μ : Measure P} {ν : Measure (Channel P)}

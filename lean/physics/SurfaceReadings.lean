@@ -1,11 +1,10 @@
 import physics.Scales
 import math.SurfaceReadings
-import physics.Axioms
-import physics.HorizonAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open MeasureTheory Set Axioms NoetherPotential CovariantDensity
+open MeasureTheory Set ExperimentalConditions NoetherPotential CovariantDensity
   PalatiniDensity BifurcationCharge
 
 variable {A X : Type*} [CommRing A] [Algebra ℝ A] [MeasurableSpace X]

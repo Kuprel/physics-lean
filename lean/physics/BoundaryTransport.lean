@@ -1,11 +1,11 @@
 import math.BoundaryTransport
 import physics.AdSReadings
 import physics.Axioms
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.BoundaryTransport
 noncomputable section
-open AdSBoundary AdSGravity Axioms RecordSignals AdSSymmetry
+open AdSBoundary AdSGravity Axioms ExperimentalConditions RecordSignals AdSSymmetry
 open BTZ (radius reciprocal)
 open Holography (brownHenneaux)
 

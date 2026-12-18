@@ -1,23 +1,23 @@
-import physics.Axioms
+import physics.ExperimentalConditions
 import math.PowerTails
 
 /-!
 # Static tests do not select a power
 
-A28–A31 allow every positive integral inverse power, with the same
+E1–E4 allow every positive integral inverse power, with the same
 charges, radii, and admissible screens.
 -/
 namespace Theory.StaticExperiments
-open Axioms Filter Topology
+open ExperimentalConditions Filter Topology
 
 theorem inversePower_facts {k : ℕ} (hk : 0 < k) :
-    A28 (inversePower k) ∧ A29 (inversePower k) ∧
-    A30 (inversePower k) ∧ A31 (inversePower k) := by
+    E1 (inversePower k) ∧ E2 (inversePower k) ∧
+    E3 (inversePower k) ∧ E4 (inversePower k) := by
   refine ⟨?_,?_,⟨k,hk,1,one_pos,2,by norm_num,?_⟩,⟨1,one_pos,?_⟩⟩
   · intro r hr
     have h : 0 < r := lt_trans (by norm_num [clearance,inversePower]) hr
     exact pow_nonneg (inv_nonneg.mpr h.le) _
-  · simpa [A29,inversePower,zero_pow hk.ne'] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).pow k
+  · simpa [E2,inversePower,zero_pow hk.ne'] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).pow k
   · intro r hr
     have h : 0 < r := by linarith
     change 1 ≤ r^k * |r⁻¹ ^ k|

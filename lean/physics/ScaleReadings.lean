@@ -1,12 +1,11 @@
 import math.ResponseEstimates
-import physics.Axioms
 import physics.LaboratorySpectra
 import physics.PlanckResponse
-import physics.ResponseAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open PlanckResponse Scales Axioms
+open PlanckResponse Scales ExperimentalConditions
 
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]

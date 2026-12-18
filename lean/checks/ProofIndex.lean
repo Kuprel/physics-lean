@@ -5,13 +5,22 @@ import Lean
 
 For each line of a tab-separated manifest (source file and matching Lean
 object file), emit the source, internal name, displayed name, declaration
-kind and direct constant references. Include private and generated terms
+kind and direct constant references. For theorems a `|` field separates
+these references from constants in the outer argument types. That lets
+the reader distinguish inputs from conclusions and proof terms.
+Include private and generated terms
 so that following an intermediate helper does not lose a dependency.
 
 Use this reader with the same Lean toolchain that compiled the objects.
 The candidate index consumes these rows separately from the axiom checks.
 -/
 open Lean
+
+-- Both named parameters and implications are forall binders in Lean.
+private partial def inputNames : Expr → List Name
+  | .forallE _ dom body _ => dom.getUsedConstants.toList ++ inputNames body
+  | .mdata _ body => inputNames body
+  | _ => []
 
 private def inspectModule (out : IO.FS.Handle) (source path : String) : IO Unit := do
   let (data, _) ← readModuleData path
@@ -25,7 +34,10 @@ private def inspectModule (out : IO.FS.Handle) (source path : String) : IO Unit 
       | _ => []
     let names := (ctors ++ used.toList).map Name.toString
     let parts := [source, ci.name.toString, (privateToUserName ci.name).toString, role]
-    out.putStrLn (String.intercalate "\t" (parts ++ names))
+    let inputs := if ci.isTheorem then
+        "|" :: (inputNames ci.type).eraseDups.map Name.toString
+      else []
+    out.putStrLn (String.intercalate "\t" (parts ++ names ++ inputs))
 
 def main (args : List String) : IO Unit := do
   let [manifest, output] := args

@@ -1,10 +1,11 @@
+import physics.Axioms
 import math.MirrorReadout
 import physics.ParticleReadings
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.MirrorReadout
 noncomputable section
-open RecordSignals Axioms FrameReadings Causality ParticleFrames SignalAccess
+open RecordSignals Axioms ExperimentalConditions FrameReadings Causality ParticleFrames SignalAccess
   RodCalibration Wigner Matrix SpinPoincare SpinFrame SpinPower SpinParticle
   SpinLittle SpinOrbit SpinWave ParticleReadings Helicity
 

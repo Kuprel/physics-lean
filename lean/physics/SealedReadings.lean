@@ -1,13 +1,12 @@
-import math.SealedReadings
-import physics.EntropyAxioms
+import math.EntropyArrays
+import physics.ExperimentalConditions
 import physics.EntropyReadings
-import physics.SlabAxioms
 import physics.StorageReadings
 
 namespace Theory
 noncomputable section
 open Set Filter Topology MeasureTheory Spacelike LightSheets NullSlabFlux
-  Axioms EntropyReadings
+  ExperimentalConditions EntropyReadings
 
 open SealedReadings
 variable {X : Type} [Fintype X]
@@ -28,43 +27,20 @@ variable {j : X → Current} {B : X → Beam} {L : X → ℝ}
   (lab : ClosedArray j B L)
 
 include lab in
-theorem sides : ∑ y, through (j y).side (L y) = 0 := by
-  exact lab.balance
-
-include lab in
 theorem transfers : ∃ f : X → X → ℝ,
     ∀ y, through (j y).side (L y) = ∑ z, (f y z - f z y) :=
   (transfers_iff _).mpr lab.balance
 
-include lab in
-theorem no_end_flux (y : X) : face (j y).v (L y) = 0 := by
-  apply (along (ray (lab.rays y))).end_closed
-  intro t ht
-  exact (lab.rays y).sealedEnd t ht
-
 variable [MeasurableSpace X] [MeasurableSingletonClass X]
 
-def sweep : Sweep (Measure.count (α := X)) where
-  j y := (j y).withRates
-  B := B
-  L := L
-  length y := (lab.rays y).length
-  localLaw := Measure.ae_count_iff.mpr fun y => along (ray (lab.rays y))
-  finiteSlice := Integrable.of_finite
-  finiteProduction := Integrable.of_finite
-  finiteEnd := Integrable.of_finite
-  finiteSide := Integrable.of_finite
-  finiteArea := Integrable.of_finite
+def sweep : Sweep (Measure.count (α := X)) :=
+  finiteSweep (j := fun y => (j y).withRates) (B := B) (L := L)
+    (fun y => ray (lab.rays y))
 
 theorem closed_entropy_current :
-    (sweep lab).endFlux = 0 ∧ (sweep lab).sideFlux = 0 ∧ (sweep lab).NoLeakage := by
-  have he : (sweep lab).endFlux = 0 := by
-    simp only [Sweep.endFlux,sweep,integral_count]
-    exact Finset.sum_eq_zero fun y _ => no_end_flux lab y
-  have hs : (sweep lab).sideFlux = 0 := by
-    rw [Sweep.sideFlux,integral_count]
-    exact sides (j := j) (L := L) lab
-  exact ⟨he,hs,he.le,hs.le⟩
+    (sweep lab).endFlux = 0 ∧ (sweep lab).sideFlux = 0 ∧ (sweep lab).NoLeakage :=
+  closed_sweep (j := fun y => (j y).withRates) (B := B) (L := L)
+    (fun y => ray (lab.rays y)) lab.balance
 
 theorem crosses (C : Cones X) {r : X → Set ℝ} {W : ℕ}
     (memory : StorageExperiment (sweep lab) r W) :

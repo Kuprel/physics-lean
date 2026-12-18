@@ -1,11 +1,12 @@
+import physics.Axioms
 import math.WedgeReadings
 import physics.ObserverReadings
-import physics.ScalarAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
 open WedgeWave WedgeTest WedgeDecay WedgeBoost WedgeCorrelation WeylVacuum
-  MeasureTheory Axioms
+  MeasureTheory Axioms ExperimentalConditions
 open scoped Real ComplexConjugate ComplexOrder
 
 namespace WedgeReadings

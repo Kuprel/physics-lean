@@ -1,12 +1,13 @@
+import physics.Axioms
 import math.PolarizationReadings
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 import physics.ChiralExperiments
 import physics.FamilyReadings
 
 namespace Theory
 noncomputable section
 open Filter Topology Charges ChargeTests PolarizationRates ProbeIntensities
-  TransitionMeter RayEmission Gauge Axioms
+  TransitionMeter RayEmission Gauge Axioms ExperimentalConditions
 
 namespace PolarizationReadings
 

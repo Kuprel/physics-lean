@@ -1,11 +1,11 @@
 import math.TaggedReadings
 import physics.Axioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.PulseCausality
 
 namespace Theory
 noncomputable section
-open Filter Topology Axioms PremiseLinks PulseCausality SpinStatistics
+open Filter Topology Axioms ExperimentalConditions PremiseLinks PulseCausality SpinStatistics
   FieldLocality Matrix
 
 variable {Frame Link Site H G : Type*}
@@ -33,15 +33,15 @@ theorem realizes (lab : TaggedExperiment R K Ω D κ lam ε ζ)
     simp [Tags.remote,J.low]
   have sign (v : H) : J.remote ζ b (J.hi v) = -(ζ : ℂ) • J.hi (b v) := by
     simp [Tags.remote,J.high]
-  unfold A55 at t
+  unfold E28 at t
   refine ⟨p,q,⟨i,by rw [t,mul_zero]; exact g⟩,a,b,J.lo,J.hi,J.flip a,
     J.remote ζ b,J.remote ζ d,?_,first,second,J.adjoint ζ adj,left,right,sign,?_⟩
   · intro u v e
     have eq := congrArg J.split e
     rw [J.high,J.high] at eq
     exact congrArg Prod.snd eq
-  · unfold A58 at ab
-    unfold A59 at ba
+  · unfold E31 at ab
+    unfold E32 at ba
     rw [mode.form,inner_add_right,inner_smul_right,ab,ba]
     push_cast
     ring

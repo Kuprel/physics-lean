@@ -1,17 +1,17 @@
-import physics.ElectromagneticAxioms
+import physics.Axioms
+import physics.ExperimentalConditions
 import physics.LightReadings
-import physics.MetricAxioms
 import physics.VectorApplications
 import physics.WaveReadings
 
 /-! # On-shell consequences of the measured response operators -/
 namespace Theory.WaveApplications
-open Axioms Forces
+open Axioms ExperimentalConditions Forces
 
 open VectorReadings QEDScattering PremiseLinks in
 /-- Scalar electric vertex with a measured free polarization and a
 nonsingular intermediate propagator. -/
-theorem scalar {J : Probe} (flux : A130 J) (p q a : Four) (m e : ℝ)
+theorem scalar {J : Probe} (flux : E103 J) (p q a : Four) (m e : ℝ)
     (hp : minkowski p p = -m^2) (hq : q ≠ 0)
     (wave : response J q a = 0) (physical : ¬ ∃ c : ℝ, a = c • q)
     (off : minkowski (p+q) (p+q) + m^2 ≠ 0) {x : ℝ}
@@ -29,7 +29,7 @@ open WeakField MetricReadings VariationalResponse GravitonMomentum
 Nonzero linearized curvature excludes a pure coordinate change. -/
 theorem gravity {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
     (same : A22 p) (test : MetricExperiment D p) (a22 : A26 s)
-    (clock : A171 s (response D)) (k : Vec) (h : Field) (sym : Sym h)
+    (clock : E144 s (response D)) (k : Vec) (h : Field) (sym : Sym h)
     (vac : leading (response D) k h = 0)
     (curv : ∃ i j l m, riemann k h i j l m ≠ 0) : ksq k = 0 := by
   obtain ⟨ne,eq,_⟩ := WaveReadings.linearized_einstein same test a22 clock
@@ -43,9 +43,9 @@ own regime and the field or curvature test that rules out a gauge mode. -/
 theorem null_wave {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
     {M g b d u v : ℝ} {J : VectorReadings.Probe}
     (same : A22 p) (test : MetricExperiment D p) (floor : A26 s)
-    (clock : A171 s (response D)) (flux : A130 J)
+    (clock : E144 s (response D)) (flux : E103 J)
     (vectorFloor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
-    (detect : A131 J M g b d u v) (k : Fin 4 → ℝ)
+    (detect : E104 J M g b d u v) (k : Fin 4 → ℝ)
     (mode : (∃ A B, |ksq k| < M^2 ∧ extremum M g b d u v k 0 A B ∧
       ∃ i j, k i * A j - k j * A i ≠ 0) ∨
       (∃ h : Field, Sym h ∧ leading (response D) k h = 0 ∧

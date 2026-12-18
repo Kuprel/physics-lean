@@ -1,11 +1,11 @@
 import math.ColourSinglets
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 import physics.ChargeReadings
 
 /-! # Singlets and local phase changes for the scanned population -/
 namespace Theory.ChargeApplications
 noncomputable section
-open Charges ChiralCharges Axioms FamilyReadings ChargeTests PolarizationRates
+open Charges ChiralCharges ExperimentalConditions FamilyReadings ChargeTests PolarizationRates
 open ColourSinglets ColourSinglets.Flavour
 
 variable {l : List Kind}

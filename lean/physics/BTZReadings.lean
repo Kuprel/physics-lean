@@ -1,11 +1,10 @@
 import math.BTZReadings
-import physics.Axioms
-import physics.BoundaryAxioms
+import physics.ExperimentalConditions
 import physics.BoundaryReadings
 
 namespace Theory.BTZReadings
 noncomputable section
-open Real BTZ Filter Topology Holography BoundaryReadings BTZCount Axioms
+open Real BTZ Filter Topology Holography BoundaryReadings BTZCount ExperimentalConditions
 variable {L G p q T : ℝ}
 
 variable {ι : Type*} {D : Data ι}

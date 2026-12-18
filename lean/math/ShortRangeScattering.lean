@@ -79,5 +79,22 @@ theorem three_dimensional {V : Three → ℝ} (hV : ContDiff ℝ ∞ V) (hk : Ha
   apply wave_operators (by simp [Three]) (by positivity)
   exact (continuous_const.mul hV.continuous).memLp_of_hasCompactSupport hk.mul_left
 
+/-- Both time directions use the same change of scale. -/
+theorem scaled_limits {V : Three → ℝ} (hv : ContDiff ℝ ∞ V) (hk : HasCompactSupport V)
+    {s m : ℝ} (hs : 0 < s) (hm : 0 < m) (l : ℝ) :
+    let c := s^2/(2*m)
+    let F := free (X := Three) c
+    let G := perturbed c (scaled hv.continuous hk l)
+    ∃ Wp Wm : Space Three →ₗᵢ[ℂ] Space Three, ∀ x,
+      Tendsto (fun t => G.U (-(t/s)) (F.U (t/s) x)) atTop (𝓝 (Wp x)) ∧
+      Tendsto (fun t => G.U (-(t/s)) (F.U (t/s) x)) atBot (𝓝 (Wm x)) := by
+  obtain ⟨Wp,Wm,hp,hn⟩ := three_dimensional hv hk hs hm l
+  have inv : Function.RightInverse (fun t : ℝ => t*s) (fun t => t/s) :=
+    fun t => mul_div_cancel_right₀ t hs.ne'
+  exact ⟨Wp,Wm,fun x => ⟨(clock_iff _ _ (tendsto_id.atTop_div_const hs)
+    (tendsto_id.atTop_mul_const hs) inv).mp hp x,
+    (clock_iff _ _ (tendsto_id.atBot_div_const hs)
+    (tendsto_id.atBot_mul_const hs) inv).mp hn x⟩⟩
+
 end
 end Theory.SchrodingerMath.Scattering

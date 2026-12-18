@@ -1,12 +1,24 @@
 import math.FamilyReadings
-import physics.Axioms
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Charges ChiralCharges Axioms
+open Charges ChiralCharges ExperimentalConditions
 
 open FamilyReadings
+
+namespace ExperimentalConditions.FamilyScan
+variable {l : List Kind}
+
+theorem toMeasurements (h : FamilyScan l) : Measurements l :=
+  ⟨fun k hk => ⟨h.colours k hk,h.partners k hk,h.hand k hk⟩,
+    h.bound,h.weak,h.total,h.uncoloured,h.flips⟩
+
+theorem of_measurements (m : Measurements l) (h : Minimal l) : FamilyScan l :=
+  ⟨fun k hk => (m.valid k hk).1,fun k hk => (m.valid k hk).2.1,
+    fun k hk => (m.valid k hk).2.2,m.bound,m.weak,m.total,m.uncoloured,m.flips,h⟩
+
+end ExperimentalConditions.FamilyScan
 
 namespace FamilyReadings
 

@@ -1,10 +1,10 @@
 import math.ShellReadings
 import physics.CaptureReadings
-import physics.EntropyAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Real Set Axioms AreaCapacity Shannon
+open Real Set ExperimentalConditions AreaCapacity Shannon
 
 open ShellReadings
 

@@ -1,14 +1,12 @@
 import math.ProductOdds
 import math.RegisterRegion
-import physics.Axioms
-import physics.EntropyAxioms
+import physics.ExperimentalConditions
 import physics.SealedReadings
 import physics.ShellReadings
-import physics.SlabAxioms
 
 /-! # Capture of a complete reconstructed register -/
 namespace Theory.TestedCapacity
-open ModelOperations QuantumTheory AreaCapacity RegisterRegion Axioms
+open ModelOperations QuantumTheory AreaCapacity RegisterRegion ExperimentalConditions
 
 open MeasureTheory Spacelike LightSheets NullSlabFlux EntropyReadings SealedReadings
 

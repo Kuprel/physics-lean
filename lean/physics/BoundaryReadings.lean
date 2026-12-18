@@ -1,11 +1,10 @@
 import math.BoundaryCutoffs
-import physics.Axioms
-import physics.BoundaryAxioms
+import physics.ExperimentalConditions
 import physics.HorizonCalibration
 
 namespace Theory
 noncomputable section
-open Filter Topology Real ModularSpectrum Axioms
+open Filter Topology Real ModularSpectrum ExperimentalConditions
 
 open BoundaryReadings
 

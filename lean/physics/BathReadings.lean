@@ -1,11 +1,10 @@
 import math.BathReadings
-import physics.Axioms
 import physics.GasCalibration
-import physics.KineticAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Filter Topology Real Axioms PairFreezeOut
+open Filter Topology Real ExperimentalConditions PairFreezeOut
 
 open BathReadings
 

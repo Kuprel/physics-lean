@@ -2,11 +2,11 @@ import math.FrameReadings
 import physics.Axioms
 import physics.PartialReadings
 import physics.RecordSignals
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open RecordSignals Axioms Causality CausalCone CausalFrames SignalAccess
+open RecordSignals Axioms ExperimentalConditions Causality CausalCone CausalFrames SignalAccess
   RodCalibration Module Set
 open scoped InnerProductSpace
 

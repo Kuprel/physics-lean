@@ -1,12 +1,13 @@
+import physics.Axioms
 import math.HistoryReadings
-import physics.HistoryAxioms
+import physics.ExperimentalConditions
 import physics.LaboratoryCluster
 import physics.LaboratorySpectra
 import physics.ObserverReadings
 
 namespace Theory
 noncomputable section
-open Filter Topology MeasureTheory Axioms LaboratoryLimit LocalVacuum
+open Filter Topology MeasureTheory Axioms ExperimentalConditions LaboratoryLimit LocalVacuum
   QubitFromModel QuantumConsequences QuantumTheory HistoryStatistics
 
 variable {A ι F : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
@@ -27,13 +28,13 @@ variable {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ℝ → ℕ → ℝ
 
 theorem refinement_of_summable {read : A → ℕ → ℂ} {e : A → ℕ → ℝ}
     (total : ∀ a, Summable (e a))
-    (step : ∀ a k, dist (read a k) (read a (k+1)) ≤ e a k) : A67 read :=
+    (step : ∀ a k, dist (read a k) (read a (k+1)) ≤ e a k) : E40 read :=
   fun a => cauchySeq_of_summable_dist ((summable_steps_iff read).mp ⟨e,total,step⟩ a)
 
 theorem refinement_of_geometric {read : A → ℕ → ℂ} {C r : A → ℝ}
     (hr : ∀ a, 0 ≤ r a) (lt : ∀ a, r a < 1)
     (step : ∀ a k, dist (read a k) (read a (k+1)) ≤ C a * r a ^ k) :
-    A67 read :=
+    E40 read :=
   fun a => cauchy_of_geometric (hr a) (lt a) (step a)
 
 /-- Use the usual frame comparison on the measured quadratures. -/
@@ -64,7 +65,7 @@ theorem shifts_of_comparison {read : A → ℕ → ℂ}
   rw [show read (L.move t u a) = read a from
     funext fun k => comparison_iff.mp (h k) t u a]
 
-theorem convergent_laboratory_data (h : A67 (LaboratoryLimit.average rules (HistoryReadings.samples r))) :
+theorem convergent_laboratory_data (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) :
     converges rules (samples r) ∧ ∀ k, matrix rules (samples r) k ∈
       StateAutomorphisms.densities (Fin (P.size k+1)) := by
   exact ⟨fun a => cauchySeq_tendsto_of_complete (h a),physical rules (samples r)⟩
@@ -99,7 +100,7 @@ theorem history_translation_spectra (shifts : A22 (HistoryReadings.shiftLimit L 
 include a22 copies in
 /-- The state is the specified limit of the finite readings. This form
 allows later experiments on that same state, with no choice of vacuum. -/
-theorem reconstruct (h : A67 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (clocks : Clocks L readings (LaboratoryLimit.limit rules (samples r)
       (convergent_laboratory_data rules r h).1)) :
     let z := LaboratoryLimit.limit rules (samples r) (convergent_laboratory_data rules r h).1
@@ -111,7 +112,7 @@ theorem reconstruct (h : A67 (LaboratoryLimit.average rules (HistoryReadings.sam
   exact ⟨T,cyclicity _ _ T⟩
 
 include a22 copies in
-theorem vacuum (h : A67 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+theorem vacuum (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (clocks : ∀ conv, Clocks L readings (LaboratoryLimit.limit rules (samples r) conv)) :
     ∃ z : State A, (∀ a, Tendsto (average rules (samples r) a) atTop (𝓝 (z.mean a))) ∧
       Translates z (histories w) ∧

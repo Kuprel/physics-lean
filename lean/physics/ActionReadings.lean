@@ -1,16 +1,21 @@
+import physics.Axioms
 import math.ActionReadings
 import math.MeasurableGain
 import math.ExpansionBounds
 import physics.EnergyTests
-import physics.InteractionAxioms
+import physics.ExperimentalConditions
 import physics.MassiveExpansion
 import physics.QuadratureReadings
-import physics.ResponseAxioms
 import physics.WorkReadings
 
 namespace Theory
 noncomputable section
-open Set ActionBasis ActionSeries Axioms SpinorContractions
+open Set ActionBasis ActionSeries Axioms ExperimentalConditions SpinorContractions
+
+open ActionReadings in
+theorem ExperimentalConditions.VertexTests.compared {q r : ℝ} {w : Word} (h : VertexTests q r w)
+    (attached : acts w) : Compared Eq q r w :=
+  (compared_iff q r w).mpr ⟨attached,h.spin,h.single,fun θ => equal (h.phase θ)⟩
 
 namespace ActionReadings
 

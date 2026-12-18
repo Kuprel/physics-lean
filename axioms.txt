@@ -7,6 +7,7 @@ by topic or by identifier, run either command from the repository root.
 
     python3 lean/checks/results.py clock
     python3 lean/checks/results.py A1
+    python3 lean/checks/results.py E1
 
 Mathematics
 -----------
@@ -25,18 +26,19 @@ properties of a family of transformations and its scalar readings.
 Physical premises
 -----------------
 
-An A identifier denotes a physical predicate. The Lean theorem states
-where the predicate is needed. A proof can use the predicate as an
-argument or derive it from other facts. Consequently, #print axioms
-alone cannot distinguish a mathematical theorem from a theorem that
-applies only to experiments satisfying particular physical premises.
+A identifies a general law in lean/physics/Axioms.lean. These laws
+concern preparations, tests, controls, composition of systems, inertial
+frames, signals, clocks and spectra.
 
-The core predicates in lean/physics/Axioms.lean concern preparations,
-tests, control paths, composition of systems, inertial records, clocks,
-spectra and static forces. Further files in lean/physics ending in
-Axioms.lean describe specific experiments. Named structures can group
-the predicates for a shared experiment. The individual laws have
-separate entries in the registry.
+E identifies a condition on a particular system or experiment in
+lean/physics/ExperimentalConditions.lean. For example, E1 concerns the
+acceleration of the chosen pair of bodies. Several conditions can be
+grouped in one structure when they must hold for the same data.
+
+Both kinds of input are Lean predicates. The theorem can take a predicate
+as an argument or derive it from other facts. The command #print axioms
+alone does not tell you which physical inputs a theorem takes. Use the
+argument report described in lean/README.md to find experimental inputs.
 
 The normalized reconstruction derives its weighted laws in
 lean/physics/NormalizedLaboratories.lean. The application in

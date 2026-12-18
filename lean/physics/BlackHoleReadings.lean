@@ -1,19 +1,18 @@
 import math.BlackHoleReadings
 import math.PacketContinuity
-import physics.HorizonAxioms
+import physics.ExperimentalConditions
 import physics.KillingReadings
-import physics.ScalarAxioms
 
 namespace Theory
 noncomputable section
-open Filter Topology Axioms SchwarzschildPackets ScalarPatches
+open Filter Topology ExperimentalConditions SchwarzschildPackets ScalarPatches
 open KruskalRadius (region Plane)
 open Unruh PremiseLinks GaussianReadings
 open scoped Real InnerProductSpace ComplexOrder
 
 /-- Small exterior packets and smooth-remainder integrability follow
 from their mathematical support and regularity conditions. -/
-theorem Axioms.PatchCalibration.scan {R : ℝ} {o : Event} {L : Lens R o}
+theorem ExperimentalConditions.PatchCalibration.scan {R : ℝ} {o : Event} {L : Lens R o}
     {a : Levels} (h : PatchCalibration L a) : ScalarPatches.Scan L a where
   remainder f g hf hg :=
     ⟨remainder_integrable L hf hg,h.regulator f g hf hg,h.residual f g hf hg⟩

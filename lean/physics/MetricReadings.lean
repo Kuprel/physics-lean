@@ -1,13 +1,29 @@
 import math.MetricReadings
 import physics.Axioms
 import physics.FieldCalibration
-import physics.MetricAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Axioms WeakField VariationalResponse Forces Matrix Filter Topology Set
+open Axioms ExperimentalConditions WeakField VariationalResponse Forces Matrix Filter Topology Set
 
 open MetricReadings
+
+theorem MetricReadings.calibration_of_meter {D : Device} {p : Tests}
+    (h : ∃ meter : ℝ → ℝ, Function.Injective meter ∧
+    ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
+      p false (L,k,h,t) (i,j) = meter (push L (change D k h t) i j) ∧
+      p true (L,k,h,t) (i,j) = meter (change D (L *ᵥ k) (push L h) t i j)) :
+    ∃ decode, E138 D p decode ∧ E139 D p decode := by
+  obtain ⟨meter,inj,read⟩ := h
+  obtain ⟨decode,left⟩ := inj.hasLeftInverse
+  refine ⟨decode,?_,?_⟩
+  · intro L hl k h
+    filter_upwards [read L hl k h] with t r i j
+    rw [(r i j).1,left _]
+  · intro L hl k h
+    filter_upwards [read L hl k h] with t r i j
+    rw [(r i j).2,left _]
 
 namespace MetricReadings
 

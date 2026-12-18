@@ -1,13 +1,19 @@
 import math.LehmannReadings
 import physics.ConnectedSpectrum
 import physics.MassBins
-import physics.SpectrumAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open MeasureTheory Set Axioms SpinFrame WightmanDomain GramCompletion
+open MeasureTheory Set ExperimentalConditions SpinFrame WightmanDomain GramCompletion
   TranslationAlgebra ConnectedSpectrum
 open scoped ENNReal
+
+theorem ExperimentalConditions.SpectralScan.bins {T : Type*} {N : Set ℝ → ℝ≥0∞}
+    {a : T → Four → ℂ} {ν : T → Measure Four} (h : SpectralScan N a ν) (f : T)
+    (U : Set Four) (hU : MeasurableSet U) :
+    MassBins.Bracket N (LehmannReadings.inBin (ν f) U) (LehmannReadings.rate (a f) U) :=
+  ⟨h.lower f U hU,h.upper f U hU⟩
 
 namespace LehmannReadings
 

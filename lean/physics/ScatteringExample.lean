@@ -1,11 +1,12 @@
+import physics.Axioms
 import math.ScatteringExample
-import physics.ScatteringAxioms
+import physics.ExperimentalConditions
 import physics.ScatteringReadings
 
 namespace Theory.ScatteringExample
 noncomputable section
 open Forces QEDScattering Emission SoftShell HigherSpin ScalarExchange Filter Topology
-  TreePoles ScatteringReadings Axioms
+  TreePoles ScatteringReadings Axioms ExperimentalConditions
 
 variable {ι : Type*} [Fintype ι] (k : Labels ι)
 

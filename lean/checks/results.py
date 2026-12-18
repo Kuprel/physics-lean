@@ -89,16 +89,17 @@ def physical_inputs():
     for path in sorted((ROOT / "physics").rglob("*.lean")):
         src = path.relative_to(ROOT).as_posix()
         for tag, matches in declarations(src).items():
-            if not re.fullmatch(r"A[1-9]\d*", tag):
+            if not re.fullmatch(r"[AE][1-9]\d*", tag):
                 continue
+            family = "Axioms" if tag[0] == "A" else "ExperimentalConditions"
             for kind, name, pos in matches:
-                if kind not in {"def", "structure"} or name not in {tag, "Axioms." + tag}:
+                if kind not in {"def", "structure"} or name not in {tag, family + "." + tag}:
                     continue
-                if not path.name.endswith("Axioms.lean"):
+                if src != f"physics/{family}.lean":
                     raise ValueError(f"Unexpected physical premise {tag} at {src}:{pos}")
                 if tag in inputs:
                     raise ValueError(f"Repeated physical premise {tag} at {src}:{pos}")
-                inputs[tag] = ("Theory.Axioms." + tag, src)
+                inputs[tag] = (f"Theory.{family}.{tag}", src)
     if not inputs:
         raise ValueError("Missing physical premises")
     return inputs
@@ -114,7 +115,7 @@ def records():
             raise ValueError("Unexpected result registry header")
         for row in rows:
             tag, name, src, note = (row[k] for k in HEADERS)
-            if not re.fullmatch("[LACMPU][1-9][0-9]*", tag) or tag in seen:
+            if not re.fullmatch("[LAECMPU][1-9][0-9]*", tag) or tag in seen:
                 raise ValueError(f"Invalid or duplicate ID {tag}")
             if name in names or not note:
                 raise ValueError(f"Duplicate declaration or missing note for {name}")
@@ -131,7 +132,7 @@ def records():
                     raise ValueError(f"Logical source {tag} absent from the Lean audit")
                 yield tag, name, src, note, line
                 continue
-            if tag.startswith("A"):
+            if tag.startswith(("A", "E")):
                 if physical.pop(tag, None) != (name, src):
                     raise ValueError(f"{tag} does not match its physical premise")
                 kinds = {"def", "structure"}
@@ -157,7 +158,7 @@ def records():
             yield tag, name, src, note, line
     if not {"L1", "L2", "L3"}.issubset(seen):
         raise ValueError("The registry must identify all three logical sources")
-    for prefix in "ACU":
+    for prefix in "AECU":
         ids = sorted(int(tag[1:]) for tag in seen if tag.startswith(prefix))
         if ids != list(range(1, len(ids) + 1)):
             raise ValueError(f"Number {prefix} identifiers consecutively starting at {prefix}1")
@@ -167,7 +168,7 @@ def records():
         raise ValueError(f"Unregistered physical premises {', '.join(physical)}")
 
 
-def read_graph(path):
+def read_graph(path, domains=None):
     """Use exact compiled names and retain unnamed helpers as intermediate vertices."""
     public, local = {}, {}
     shared = set()
@@ -196,6 +197,13 @@ def read_graph(path):
     with path.open(encoding="utf-8") as f:
         for row in f:
             src, name, display, kind, *used = row.rstrip("\n").split("\t")
+            if kind == "T" and "|" in used:
+                split = used.index("|")
+                if domains is not None and name in public:
+                    domains[name] = {arg for arg in used[split + 1:] if arg in local}
+                used = used[:split]
+            elif domains is not None and name in public:
+                raise ValueError("Generate the graph with the current ProofIndex.lean for --conditions")
             if name in shared:
                 key = (display, kind, frozenset(used))
                 if name in public or generated.setdefault(name, key) != key:
@@ -210,7 +218,7 @@ def source_references(refs, local, results):
     A reference can occur in a conclusion. This inventory alone does not show
     which assumptions a particular application of the theorem must supply.
     """
-    tags = {name: tag for tag, name, *_ in results if tag[0] in "AC"}
+    tags = {name: tag for tag, name, *_ in results if tag[0] in "AEC"}
     readers = defaultdict(set)
     found = defaultdict(set)
     for name, deps in refs.items():
@@ -248,7 +256,7 @@ def rank(public, refs):
                 needs[n].add(d)
                 readers[d].add(n)
             else:
-                match = re.match(r"^Theory\.Axioms\.(A[0-9]+)(\.|$)", d)
+                match = re.match(r"^Theory\.(?:Axioms|ExperimentalConditions)\.([AE][0-9]+)(\.|$)", d)
                 if match:
                     premises[n].add(match[1])
                 stack.extend(refs[d] - seen)
@@ -270,7 +278,7 @@ def rank(public, refs):
         if premises[n]:
             score += min(3, log(1 + len(premises[n])))
         yield (round(score, 3), n, src, len(uses), len(outputs), len(reach),
-               len(parents), len(inputs), ",".join(sorted(premises[n], key=lambda a: int(a[1:]))))
+               len(parents), len(inputs), ",".join(sorted(premises[n], key=lambda a: (a[0], int(a[1:])))))
 
 
 def main():
@@ -278,19 +286,22 @@ def main():
     cli.add_argument("query", nargs="?", help="Find an ID, Lean name, or subject")
     cli.add_argument("--graph", type=Path, help="Check proof IDs against a ProofIndex export")
     cli.add_argument("--rank", type=Path, help="Write candidate scores from --graph to a separate TSV")
-    cli.add_argument("--sources", type=Path, help="Export transitive A and C references for each named proof")
+    cli.add_argument("--sources", type=Path, help="Export transitive A, E and C references for each named proof")
+    cli.add_argument("--conditions", type=Path,
+                     help="List public proofs whose argument types contain experimental conditions")
     args = cli.parse_args()
     results = list(records())
-    if args.rank or args.sources:
+    if args.rank or args.sources or args.conditions:
         if not args.graph:
-            cli.error("--rank and --sources require --graph")
-        outputs = [p.resolve() for p in (args.rank, args.sources) if p]
+            cli.error("--rank, --sources and --conditions require --graph")
+        outputs = [p.resolve() for p in (args.rank, args.sources, args.conditions) if p]
         if len(set(outputs + [REGISTRY, args.graph.resolve()])) != len(outputs) + 2:
             cli.error("Use separate paths for the registry, graph and outputs")
     if args.graph:
-        public, refs, local = read_graph(args.graph)
+        domains = {} if args.conditions else None
+        public, refs, local = read_graph(args.graph, domains)
         for tag, name, source, _, _ in results:
-            if tag[0] in "ACU" and local.get(name) != source:
+            if tag[0] in "AECU" and local.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled definition in {source}")
             if tag[0] in "MP" and public.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled proof in {source}")
@@ -298,10 +309,26 @@ def main():
         if args.sources:
             with args.sources.open("w", encoding="utf-8") as f:
                 writer = csv.writer(f, delimiter="\t", lineterminator="\n")
-                writer.writerow(["declaration", "file", "physical_references", "constant_references"])
+                writer.writerow(["declaration", "file", "physical_references",
+                                 "experimental_references", "constant_references"])
                 for name, src in sorted(public.items()):
                     tags = sorted(found[name], key=lambda t: int(t[1:]))
-                    writer.writerow([name, src] + [",".join(t for t in tags if t[0] == k) for k in "AC"])
+                    writer.writerow([name, src] + [",".join(t for t in tags if t[0] == k) for k in "AEC"])
+        if args.conditions:
+            # Inspect *types of arguments* only. Bundle members are included
+            # even if this particular proof uses only some of the fields.
+            selected = []
+            for name, src in public.items():
+                conditions = {t for arg in domains[name] for t in found[arg] if t.startswith("E")}
+                if conditions:
+                    line = location(src, name, {"theorem", "lemma"})
+                    ordered = sorted(conditions, key=lambda t: int(t[1:]))
+                    selected.append((src, line, name, ",".join(ordered)))
+            with args.conditions.open("w", encoding="utf-8") as f:
+                writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+                writer.writerow(["file", "line", "declaration", "experimental_inputs"])
+                writer.writerows(sorted(selected))
+            print(f"{len(selected)} public proofs with experimental conditions in their inputs")
         if args.rank:
             with args.rank.open("w", encoding="utf-8") as f:
                 writer = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -309,7 +336,7 @@ def main():
                                  "two_step_files", "proof_inputs", "input_files", "premise_refs"])
                 writer.writerows(sorted(rank(public, refs), key=lambda x: (-x[0], x[1])))
     if args.query:
-        exact = re.fullmatch(r"[LACMPU]\d+", args.query.upper())
+        exact = re.fullmatch(r"[LAECMPU]\d+", args.query.upper())
         hits = 0
         for tag, name, src, note, line in results:
             if (tag == args.query.upper() if exact else
@@ -319,7 +346,7 @@ def main():
         if not hits:
             sys.exit("No matching result")
     else:
-        print("  ".join(f"{letter} {sum(r[0].startswith(letter) for r in results)}" for letter in "LACMPU"))
+        print("  ".join(f"{letter} {sum(r[0].startswith(letter) for r in results)}" for letter in "LAECMPU"))
 
 
 if __name__ == "__main__":

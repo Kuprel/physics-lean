@@ -6,19 +6,19 @@ open Theory.StaticExperiments
 
 namespace Theory.ScatteringSources
 noncomputable section
-open Filter Topology Axioms PhysicalConsequences PhysicalInputs Forces
+open Filter Topology ExperimentalConditions PhysicalConsequences PhysicalInputs Forces
 
 section Channel
 variable {P S ι : Type*} (T : StaticTest P S) (g : ι → ℝ)
 
-theorem static_iff (a26 : A30 T) : StaticResponse T g ↔ HasSource g := by
-  refine ⟨has_source T g a26,?_⟩
+theorem static_iff (power : E3 T) : StaticResponse T g ↔ HasSource g := by
+  refine ⟨has_source T g power,?_⟩
   rintro ⟨i,hi⟩ h
   exact (hi (h i)).elim
 
-theorem uncoupled (a26 : A30 T) :
+theorem uncoupled (power : E3 T) :
     ¬ StaticResponse T (fun _ : Unit => (0:ℝ)) := by
-  rw [static_iff _ _ a26]
+  rw [static_iff _ _ power]
   rintro ⟨i,h⟩
   exact h rfl
 

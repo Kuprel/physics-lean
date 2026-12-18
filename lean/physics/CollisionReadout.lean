@@ -1,4 +1,5 @@
-import physics.ScatteringAxioms
+import physics.Axioms
+import physics.ExperimentalConditions
 import physics.ScatteringReadings
 
 /-!
@@ -9,7 +10,7 @@ The final test uses a particular four-leg collision. It does not assume
 that such a collision can be prepared for every possible carrier.
 -/
 namespace Theory.CollisionReadout
-open Axioms ScatteringReadings HigherSpin Emission
+open Axioms ExperimentalConditions ScatteringReadings HigherSpin Emission
 
 variable {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)] [∀ i, CompleteSpace (X i)]

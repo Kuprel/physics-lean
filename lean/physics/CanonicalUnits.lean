@@ -42,9 +42,8 @@ theorem momentum_graph (v : X) (f d : Space X) :
 
 /-- With the physical exponent exp(-iaP/ℏ), the shift is precisely av. -/
 theorem displacement (a : ℝ) (v : X) (u : Space X) :
-    ⇑((shiftGroup hbar_SI v).U (a / hbar_SI) u) =ᵐ[volume] fun x => u (x - a • v) := by
-  simpa only [div_mul_cancel₀ _ reduced_planck_pos.ne'] using
-    translations hbar_SI v (a / hbar_SI) u
+    ⇑((shiftGroup hbar_SI v).U (a / hbar_SI) u) =ᵐ[volume] fun x => u (x - a • v) :=
+  CanonicalDomains.displacement reduced_planck_pos.ne' a v u
 
 end
 end Theory.CanonicalUnits

@@ -1,13 +1,12 @@
 import math.SliceReadings
 import math.SpectralBounds
-import physics.Axioms
 import physics.LocalVacuumCyclicity
-import physics.ScalarAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
 open Filter Topology MeasureTheory TranslationSpectrum LocalVacuumCyclicity
-  SpinFrame SpinStatistics HaagRigidity Axioms
+  SpinFrame SpinStatistics HaagRigidity ExperimentalConditions
 open scoped InnerProductSpace
 
 variable {T R Q : Type*} [AddCommGroup T] [Module ℝ T] [AddCommGroup R] [Module ℝ R]
@@ -26,7 +25,7 @@ theorem integrate {G : Grid} {f : Four → ℂ} {y : ℂ} (h : DistantSamples G 
   obtain ⟨b,hb,bd⟩ := h.bound
   exact tendsto_nhds_unique h.limit (tendsto_sample G f h.resolved hb bd)
 
-variable (h : A101 P m) {D : Data Four H} {L : Bool → StrongDual ℝ Four}
+variable (h : E74 P m) {D : Data Four H} {L : Bool → StrongDual ℝ Four}
   {j : E →ₗᵢ[ℂ] H} {Ω : E} {Φ : T →ₗ[ℝ] Module.End ℂ E}
   {W : Four → ℂ} {radius : R → ℝ} {weight : R → ℝ → ℝ → Four → ℂ}
   {grid : R → ℝ → ℝ → Grid}

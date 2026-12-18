@@ -1,11 +1,11 @@
 import math.MassReadings
 import physics.Axioms
 import physics.FrameReadings
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open RecordSignals Axioms FrameReadings Causality ParticleFrames FreeAction
+open RecordSignals Axioms ExperimentalConditions FrameReadings Causality ParticleFrames FreeAction
   SignalAccess RodCalibration Set Filter Topology Matrix
 open scoped InnerProductSpace
 

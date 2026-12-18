@@ -1,11 +1,10 @@
 import math.WeakReadings
-import physics.Axioms
-import physics.InteractionAxioms
+import physics.ExperimentalConditions
 import physics.LaboratorySpectra
 
 namespace Theory
 noncomputable section
-open Matrix Axioms YukawaSpectrum GaugeMasses Filter Topology
+open Matrix ExperimentalConditions YukawaSpectrum GaugeMasses Filter Topology
 open scoped ComplexOrder
 
 open WeakReadings

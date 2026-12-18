@@ -1,10 +1,10 @@
 import math.CaptureReadings
-import physics.EntropyAxioms
+import physics.ExperimentalConditions
 import physics.EntropyReadings
 
 namespace Theory
 noncomputable section
-open Real MeasureTheory Filter Topology Set Axioms AreaCapacity EntropyReadings
+open Real MeasureTheory Filter Topology Set ExperimentalConditions AreaCapacity EntropyReadings
 
 namespace CaptureReadings
 

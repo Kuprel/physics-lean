@@ -1,3 +1,4 @@
+import physics.ExperimentalConditions
 import math.PhysicalConsequences
 import math.SpectralBounds
 import physics.Axioms
@@ -5,7 +6,7 @@ import physics.Axioms
 open Theory.StaticExperiments
 
 namespace Theory.PhysicalConsequences
-open Axioms Filter Set Topology
+open Axioms ExperimentalConditions Filter Set Topology
 open scoped NNReal
 noncomputable section
 
@@ -24,14 +25,14 @@ theorem energy_floor {G : Type*} (s : G → Set ℝ) (h : A26 s) (g : G) :
 variable {Pair Screen : Type*} (T : StaticTest Pair Screen)
 
 /-- A nonzero signal at every sufficiently large separation. -/
-theorem signal (h : A30 T) : ∀ᶠ r in atTop, T.bare T.pair r ≠ 0 := by
+theorem signal (h : E3 T) : ∀ᶠ r in atTop, T.bare T.pair r ≠ 0 := by
   obtain ⟨n,_,c,hc,R,_,hR⟩ := h
   filter_upwards [eventually_gt_atTop R] with r hr
   intro hz
   exact hc.not_ge (by simpa only [hz,abs_zero,mul_zero] using hR r hr)
 
 /-- The bound is uniform in the admissible screen. -/
-theorem static_tail (attract : A28 T) (decay : A29 T) (power : A30 T) (shield : A31 T) :
+theorem static_tail (attract : E1 T) (decay : E2 T) (power : E3 T) (shield : E4 T) :
     Tendsto (T.bare T.pair) atTop (𝓝 0) ∧ ∃ η : ℝ, 0 < η ∧
       ∀ᶠ r in atTop, 0 < T.bare T.pair r ∧ ∀ b, T.admissible T.pair b r →
         η * T.bare T.pair r ≤ T.screened T.pair b r := by
@@ -47,7 +48,7 @@ theorem static_tail (attract : A28 T) (decay : A29 T) (power : A30 T) (shield : 
 open PhysicalInputs
 variable {ι : Type*} (g : ι → ℝ)
 
-theorem has_source (power : A30 T) (model : StaticResponse T g) : HasSource g := by
+theorem has_source (power : E3 T) (model : StaticResponse T g) : HasSource g := by
   by_contra h
   have h0 : ∀ i, g i = 0 := fun i => by
     by_contra hi
@@ -55,7 +56,7 @@ theorem has_source (power : A30 T) (model : StaticResponse T g) : HasSource g :=
   obtain ⟨_,hne,he⟩ := ((signal T power).and (model h0)).exists
   exact hne he
 
-theorem universal_from_signal (power : A30 T) (model : StaticResponse T g)
+theorem universal_from_signal (power : E3 T) (model : StaticResponse T g)
     (meet : ι → ι → Prop) (connected : ConnectedSpecies meet) (tests : CollisionTests g meet) :
     ∃ c : ℝ, c ≠ 0 ∧ ∀ i, g i = c :=
   universal_on_connected_species g (has_source T g power model) meet connected tests

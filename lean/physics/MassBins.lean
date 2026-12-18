@@ -1,11 +1,14 @@
 import math.MassBins
-import physics.Axioms
-import physics.SpectrumAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open MeasureTheory Filter Topology Set Axioms
+open MeasureTheory Filter Topology Set ExperimentalConditions
 open scoped ENNReal
+
+/-- The finite splitting and exhaustion tests follow from countable additivity. -/
+theorem ExperimentalConditions.MassCounter.toRefinement {N : Set ℝ → ℝ≥0∞} (c : MassCounter N) : BinCounts.Refinement N :=
+  BinCounts.of_additive (c.finite ∅ isCompact_empty) c.additive
 
 namespace MassBins
 variable {N : Set ℝ → ℝ≥0∞} (c : MassCounter N)

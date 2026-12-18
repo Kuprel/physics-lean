@@ -1,10 +1,10 @@
 import math.HorizonResponse
-import physics.HorizonAxioms
+import physics.ExperimentalConditions
 import physics.Scales
 
 namespace Theory.HeatReadings
 noncomputable section
-open Filter Topology Real Set RadiationFluid Axioms Raychaudhuri Scales
+open Filter Topology Real Set RadiationFluid ExperimentalConditions Raychaudhuri Scales
 open EinsteinSheet MetricLightSheets LightSheets
 
 variable {P : Profile} {L η : ℝ}

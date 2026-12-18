@@ -1,3 +1,5 @@
+import physics.Axioms
+import physics.ExperimentalConditions
 import math.IdentityObservations
 import math.ReconstructionObstruction
 import physics.IdentityControls
@@ -10,7 +12,7 @@ open Theory.OperationalProperties Theory.StaticExperiments
 
 namespace Theory.ReconstructionObstruction
 noncomputable section
-open Set Matrix StateCount Reconstruction Laboratory Axioms ManyTables
+open Set Matrix StateCount Reconstruction Laboratory Axioms ExperimentalConditions ManyTables
 open QuantumCone QuantumOperations MatrixLabs IdentityControls LaboratoryPairs
 open scoped ComplexOrder Kronecker NNReal
 
@@ -83,7 +85,7 @@ def physical : Prop :=
     A23 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) ∧
     A24 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
     A26 (fun _ : Unit => {0}) ∧
-    A28 neutral ∧ A29 neutral ∧ A30 neutral ∧ A31 neutral
+    E1 neutral ∧ E2 neutral ∧ E3 neutral ∧ E4 neutral
 
 theorem observations : physical := by
   refine ⟨fun _ _ _ _ _ => rfl,fun _ d => d.property,⟨1,one_pos,by simp⟩,

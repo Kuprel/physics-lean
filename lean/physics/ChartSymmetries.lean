@@ -2,11 +2,11 @@ import math.ChartSymmetries
 import math.SectorLabels
 import physics.Axioms
 import physics.FrameReadings
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.ChartSymmetries
 noncomputable section
-open RecordSignals Axioms FrameReadings Causality ParticleFrames SignalAccess RodCalibration
+open RecordSignals Axioms ExperimentalConditions FrameReadings Causality ParticleFrames SignalAccess RodCalibration
   SpinPoincare SpinIrrep SpinLabels ParticleHilbert MomentumSpectrum
   Wigner MeasureTheory Set
 

@@ -3,11 +3,11 @@ import physics.HeatReadings
 import physics.Axioms
 import physics.FlightReadings
 import physics.FluxCalibration
-import physics.KineticAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Set MeasureTheory Filter Topology Real Axioms FlightReadings
+open Set MeasureTheory Filter Topology Real Axioms ExperimentalConditions FlightReadings
   LightSheets Raychaudhuri MetricLightSheets RayTransport Rays EinsteinSheet
   GasLightSheet GasFlux
 open Curvature (SmoothFn smoothD)
@@ -17,6 +17,20 @@ variable {P : Type*} [MeasurableSpace P] {μ : Measure P}
   {p : P → BoltzmannCollision.Four} {F : ℝ → P → ℝ}
   {a : Arc} {e : Extension a} {c m : ℝ}
 open Scales
+
+structure ExperimentalConditions.GasExperiment (μ : Measure P) (p : P → BoltzmannCollision.Four)
+    (F : ℝ → P → ℝ) (e : Extension a) (c m : ℝ) : Prop where
+  inside : E165 e c
+  shell : E166 p m
+  source : ∀ t ∈ Icc 0 (e.stop-c), ∀ k, Horizon.IsLightRay k →
+      HeatComparison actionLength (1 / (4 * actionLength * newtonLength)) 1
+        (fun s => -Horizon.quad (contraction (GasReadings.R e c t)) k * s)
+        (fun _ => Horizon.quad (GasFlux.stress μ p (F t)) k)
+  cells : ∀ t ∈ Icc 0 (e.stop-c), CellReadings μ (weight p) F t
+  moments : E167 μ p F e c
+  changes : E168 μ p F e c
+  count : E169 μ p F
+  initial : ∃ b, E163 μ F b ∧ E164 μ p F e c b
 
 namespace GasReadings
 
@@ -35,7 +49,7 @@ theorem controls (lab : GasExperiment μ p F e c m) :
       have h := Real.log_le_log (exp_pos _) hq
       rw [log_exp] at h
       linarith
-    · simpa only [A191,expansion,deformation,J,V,add_zero] using bound
+    · simpa only [E164,expansion,deformation,J,V,add_zero] using bound
 
 theorem geometry (lab : GasExperiment μ p F e c m) :
     Geometry (beam μ p F (J e c) (V e c) (R e c)) newtonLength (e.stop-c) := by

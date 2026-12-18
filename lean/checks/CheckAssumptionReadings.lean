@@ -8,39 +8,22 @@ import physics.ArrayReadings
 import physics.Axioms
 import physics.BathReadings
 import physics.BlackHoleReadings
-import physics.BoundaryAxioms
-import physics.ChannelAxioms
-import physics.ChargeAxioms
-import physics.ComponentAxioms
 import physics.ComponentReadings
-import physics.ElectromagneticAxioms
-import physics.EntropyAxioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.FlightReadings
 import physics.GasReadings
 import physics.HeatReadings
-import physics.HistoryAxioms
 import physics.HistoryReadings
-import physics.HorizonAxioms
-import physics.InteractionAxioms
 import physics.InteriorReadings
 import physics.KillingReadings
-import physics.KineticAxioms
 import physics.LehmannReadings
 import physics.MassBins
 import physics.MaxwellReadings
-import physics.MetricAxioms
 import physics.ModeReadings
 import physics.PairReadings
 import physics.ReplicaReadings
-import physics.ResponseAxioms
-import physics.ScalarAxioms
 import physics.ScaleReadings
-import physics.ScatteringAxioms
-import physics.SignalAxioms
-import physics.SlabAxioms
 import physics.SliceReadings
-import physics.SpectrumAxioms
 import physics.SurfaceReadings
 import physics.WeakReadings
 import physics.WedgeReadings
@@ -178,12 +161,18 @@ run_cmd do
   -- An experimental condition must be a predicate, never a postulate.
   let table := include_str "../results.tsv"
   let mut readings : Array Name := #[]
+  let mut laws := 0
   for line in table.splitOn "\n" do
-    if !line.startsWith "A" then continue
-    let [tag, name, _, _] := line.splitOn "\t" | throwError "Malformed physical source {line}"
-    unless name == "Theory.Axioms." ++ tag do throwError "Incorrect declaration for {tag}"
+    if !line.startsWith "A" && !line.startsWith "E" then continue
+    let [tag, name, file, _] := line.splitOn "\t" | throwError "Malformed physical source {line}"
+    let isLaw := tag.startsWith "A"
+    let family := if isLaw then "Axioms" else "ExperimentalConditions"
+    if isLaw then laws := laws + 1
+    unless name == "Theory." ++ family ++ "." ++ tag && file == "physics/" ++ family ++ ".lean" do
+      throwError "Incorrect declaration or file for {tag}"
     readings := readings.push name.toName
-  if readings.isEmpty then throwError "No physical premises in the registry"
+  if laws == 0 || laws == readings.size then
+    throwError "Expected both general laws and experimental conditions in the registry"
   for n in readings do
     let some ci := env.find? n | throwError "Missing source predicate {n}"
     match ci with
@@ -193,7 +182,7 @@ run_cmd do
       Lean.Meta.forallTelescope ci.type fun _ result => pure result.isProp
     unless predicate do throwError "{n} must be a proposition after its parameters"
     prefixes := prefixes.insert n
-  logInfo m!"Checked {readings.size} physical predicates"
+  logInfo m!"Checked {laws} general laws and {readings.size - laws} experimental conditions"
   let mut extra : Array Name := #[]
   for mod in env.header.modules, data in env.header.moduleData do
     unless modules.contains mod.module do continue

@@ -78,5 +78,15 @@ theorem intertwines {L : Filter ℝ} [L.NeBot] {W : E →ₗᵢ[ℂ] E}
   refine u.congr' (Filter.Eventually.of_forall fun t => ?_)
   simp only [Function.comp_apply,← G.add,show s + -(t+s) = -t by ring,F.add]
 
+omit [CompleteSpace E] in
+/-- A cofinal change of the time parameter preserves a scattering limit.
+If the clock has a cofinal right inverse, the two formulations are equivalent. -/
+theorem clock_iff {L : Filter ℝ} {W : E →ₗᵢ[ℂ] E} {f g : ℝ → ℝ}
+    (hf : Tendsto f L L) (hg : Tendsto g L L) (right : Function.RightInverse g f) :
+    WaveOperator F G L W ↔
+      ∀ x, Tendsto (fun t => G.U (-(f t)) (F.U (f t) x)) L (𝓝 (W x)) := by
+  refine ⟨fun h x => (h x).comp hf,fun h x => ?_⟩
+  simpa only [Function.comp_def,right _] using (h x).comp hg
+
 end
 end Theory.SchrodingerMath.Cook

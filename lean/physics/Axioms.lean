@@ -2,12 +2,12 @@ import math.ControlSettings
 import math.ControlComposition
 
 /-!
-# Core physical premises
+# General physical laws
 
 These predicates describe preparations, tests, controls, inertial records,
-clocks, energy and static forces. Thematic files ending in `Axioms.lean`
-give the more specific experimental predicates. See `../results.tsv` for
-the complete numbering. Each premise is an explicit argument when used.
+clocks and spectra. Theorems take the applicable laws as hypotheses.
+Conditions on specific experiments have E identifiers in `Theory.ExperimentalConditions`.
+The registry in `../results.tsv` lists both families.
 
 Composition is a theorem of the operations model in `math.ControlComposition`.
 The inverse result in finite reconstruction uses closure of the controls
@@ -15,7 +15,7 @@ on the same system.
 -/
 
 namespace Theory.Axioms
-open Theory ModelOperations QuantumTheory OperationalProperties StaticExperiments
+open Theory ModelOperations QuantumTheory OperationalProperties
 open Set Filter Topology
 open scoped NNReal
 noncomputable section
@@ -240,29 +240,6 @@ def A27 {G : Type*} (s : G → Set ℝ) (vac : ℝ) (samples : Set ℝ)
     ∃ n : ℕ, N ≤ n ∧ ∃ e ∈ s g, prepared x n e ∧ e ≤ vac + n * (x + ε)
 
 end LocalPhysics
-
-section Gravity
-variable {Pair Screen : Type*} (T : StaticTest Pair Screen)
-
-/-- A28. Nonnegative inward acceleration for the fixed neutral pair. -/
-def A28 : Prop := ∀ r > clearance T, 0 ≤ T.bare T.pair r
-
-/-- A29. Decay at infinite separation. -/
-def A29 : Prop := Tendsto (T.bare T.pair) atTop (𝓝 0)
-
-/-- A30. A nonzero inverse-power lower bound in magnitude for all large
-separations. No specific exponent or asymptotic coefficient is assumed. -/
-def A30 : Prop :=
-  ∃ n : ℕ, 0 < n ∧ ∃ c : ℝ, 0 < c ∧ ∃ R : ℝ, 0 < R ∧
-    ∀ r > R, c ≤ r ^ n * |T.bare T.pair r|
-
-/-- A31. One lower fraction for every admissible shield and separation.
-The product form also makes sense when the bare signal is zero. -/
-def A31 : Prop :=
-  ∃ η : ℝ, 0 < η ∧ ∀ b, ∀ r > clearance T, T.admissible T.pair b r →
-    η * (T.bare T.pair r)^2 ≤ T.bare T.pair r * T.screened T.pair b r
-
-end Gravity
 
 end
 end Theory.Axioms

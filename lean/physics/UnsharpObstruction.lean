@@ -1,3 +1,5 @@
+import physics.Axioms
+import physics.ExperimentalConditions
 import math.ApproximateDiscrimination
 import math.UnsharpObstruction
 import physics.UnsharpReadout
@@ -9,7 +11,7 @@ open Theory.OperationalProperties
 namespace Theory.UnsharpLaboratory
 noncomputable section
 open Set Matrix QuantumOperations StateAutomorphisms KadisonWigner StateEffects
-open Axioms ModelOperations MatrixControlPaths QuantumPairExample LaboratoryPairs
+open Axioms ExperimentalConditions ModelOperations MatrixControlPaths QuantumPairExample LaboratoryPairs
 open scoped ComplexOrder Matrix.Norms.L2Operator NNReal
 
 /-- A perfect readout of k+1 states with k positive would already
@@ -66,7 +68,7 @@ def physical : Prop :=
   A24 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
   (∀ n, A26 (fun E : Fin n → ℝ => range E)) ∧
   let T := ReconstructionObstruction.neutral
-  A28 T ∧ A29 T ∧ A30 T ∧ A31 T
+  E1 T ∧ E2 T ∧ E3 T ∧ E4 T
 
 theorem observations : physical :=
   ⟨fun _ _ _ _ _ => rfl,fun _ d => d.property,⟨1,one_pos,by simp⟩,

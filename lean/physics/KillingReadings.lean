@@ -1,9 +1,9 @@
 import math.BlackHoleReadings
-import physics.HorizonAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.KillingReadings
 noncomputable section
-open MeasureTheory Filter Topology Axioms GaussianReadings SchwarzschildPackets
+open MeasureTheory Filter Topology ExperimentalConditions GaussianReadings SchwarzschildPackets
 
 /-- The packet shifts on the black-hole chart form an action preserving
 the exterior. The spectral phase law supplies stationarity. -/

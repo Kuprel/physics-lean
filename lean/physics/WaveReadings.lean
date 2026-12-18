@@ -1,12 +1,12 @@
 import math.WaveReadings
 import math.WeakFieldPackets
 import physics.Axioms
-import physics.MetricAxioms
+import physics.ExperimentalConditions
 import physics.MetricReadings
 
 namespace Theory
 noncomputable section
-open Axioms WeakField MetricReadings VariationalResponse Forces
+open Axioms ExperimentalConditions WeakField MetricReadings VariationalResponse Forces
   GravitonMomentum MeasureTheory Set
 open scoped InnerProductSpace
 
@@ -85,7 +85,7 @@ variable {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
 /-- One physical generator gives a single lower bound for every packet.
 The independent curvature channel then disappears. -/
 theorem reciprocity (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : A171 s (response D)) :
+    (a22 : A26 s) (clock : E144 s (response D)) :
     let K := response D
     let a := shearCoeff K
     let c := traceCoeff K
@@ -98,7 +98,7 @@ theorem reciprocity (same : A22 p) (test : MetricExperiment D p)
 /-- The quadratic part is exactly Einstein's operator up to a nonzero
 factor. The inequality controls the difference for the original reading. -/
 theorem linearized_einstein (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : A171 s (response D)) :
+    (a22 : A26 s) (clock : E144 s (response D)) :
     let K := response D
     let a := shearCoeff K
     a ≠ 0 ∧ (∀ k h, Sym h → leading K k h = (2*a) • einstein k h) ∧
@@ -119,7 +119,7 @@ theorem linearized_einstein (same : A22 p) (test : MetricExperiment D p)
 /-- The time comparison is attainable. For a stable packet spectrum,
 the closed support of the two helicities has a nonnegative time axis. -/
 theorem clock_example (K : Symbol) (h : joint K = closure gravitons) :
-    ∃ s : Unit → Set ℝ, A26 s ∧ A171 s K := by
+    ∃ s : Unit → Set ℝ, A26 s ∧ E144 s K := by
   refine ⟨fun _ => Ici 0,fun _ => ⟨0,fun _ hx => hx⟩,(),?_⟩
   intro ν law
   let _ := law.1
@@ -136,7 +136,7 @@ open Filter Topology
 /-- A sharp consistency check. In the full two-coefficient family there is
 a clock with an energy floor precisely for the nonzero Einstein line. -/
 theorem clock_iff (a c : ℝ) :
-    (∃ s : Unit → Set ℝ, A26 s ∧ A171 s (family a c)) ↔ a ≠ 0 ∧ c = a := by
+    (∃ s : Unit → Set ℝ, A26 s ∧ E144 s (family a c)) ↔ a ≠ 0 ∧ c = a := by
   have con : SpinTwoSpectrum.Conserves a (-a) c (-c) a :=
     (conserved_iff _ _ _ _ _).mpr ⟨rfl,rfl,rfl⟩
   rw [← Reciprocity.reciprocal_iff a (-a) c (-c) a,← SpinTwoSpectrum.stable_iff con]
@@ -152,7 +152,7 @@ theorem clock_iff (a c : ℝ) :
 /-- The earlier nonlinear detector satisfies A22, yet no choice of
 a physical clock with the required lower bound can realize it. -/
 theorem nonlinear_excluded (a22 : A26 s) :
-    ¬ A171 s (response MetricReadings.Example.device) := by
+    ¬ E144 s (response MetricReadings.Example.device) := by
   rw [MetricReadings.Example.recovered]
   rintro ⟨g,h⟩
   exact zero_ne_one ((clock_iff 1 0).mp
@@ -163,7 +163,7 @@ response by the square of the scale. Its limit is the first variation
 of the geometric Einstein tensor, up to the same nonzero factor for
 every wave. The contracted Bianchi identity gives its conservation. -/
 theorem tensor_limit (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : A171 s (response D)) :
+    (a22 : A26 s) (clock : E144 s (response D)) :
     let K := response D
     let a := shearCoeff K
     a ≠ 0 ∧ ∀ k : Vec, ∀ h : Field, Sym h →
@@ -202,7 +202,7 @@ linear detector. -/
 theorem realized_iff (a c : ℝ) :
     (∃ (D : Device) (p : Tests) (s : Unit → Set ℝ),
       A22 p ∧ MetricExperiment D p ∧ response D = family a c ∧ A26 s ∧
-      A171 s (response D)) ↔ a ≠ 0 ∧ c = a := by
+      E144 s (response D)) ↔ a ≠ 0 ∧ c = a := by
   constructor
   · rintro ⟨D,p,s,_,_,eq,lower,clock⟩
     rw [eq] at clock
@@ -256,7 +256,7 @@ variable {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
 /-- The calibrated metric and packet clock suffice for the leading
 Einstein response, including its variational origin. -/
 theorem gravity (same : A22 p) (test : MetricExperiment D p)
-    (floor : A26 s) (clock : A171 s (response D)) :
+    (floor : A26 s) (clock : E144 s (response D)) :
     let K := response D
     let a := shearCoeff K
     let c := traceCoeff K

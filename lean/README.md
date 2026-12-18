@@ -30,17 +30,36 @@ physical applications. The [other checks](checks/) cover particular results.
 
 ## Read a dependency
 
-[results.tsv](results.tsv) lists the three logical axioms (L), physical
-axioms (A), independent numerical inputs (C) and open targets (U).
-Run `python3 checks/results.py gravity` to search by topic or
-`python3 checks/results.py C1` to locate an ID.
+[results.tsv](results.tsv) indexes the logical axioms (L), general physical
+laws (A), experimental conditions (E), independent numerical inputs (C)
+and open targets (U). Search by topic with `python3 checks/results.py gravity`
+or locate a specific declaration with `python3 checks/results.py E1`.
 
-Physical axioms are predicates in [physics](physics/). A physical theorem
-can take one as a hypothesis and still report only standard logical axioms
-under `#print axioms`. Follow definitions, structure fields and proof terms
-as well. [ProofIndex](checks/ProofIndex.lean) exports these references,
-including private helpers. A reference can appear in the conclusion when
-a theorem derives a physical condition.
+[General laws](physics/Axioms.lean) apply across the specified class of
+systems. [Experimental conditions](physics/ExperimentalConditions.lean)
+refer to particular data or setups. Both are predicates. A conditional
+proof can depend on them while reporting only the standard logical axioms
+under `#print axioms`. Neither class belongs in `math/`.
+
+After building the foundations and problems, export an inventory from the
+compiled declarations. Run these commands from `lean/`.
+
+```sh
+mkdir -p .lake/audit
+for src in math/*.lean physics/*.lean problems/math/*.lean problems/physics/*.lean
+do
+  printf '%s\t%s\n' "$src" ".lake/build/lib/lean/${src%.lean}.olean"
+done > .lake/audit/manifest.tsv
+lake env lean --run checks/ProofIndex.lean .lake/audit/manifest.tsv .lake/audit/graph.tsv
+python3 checks/results.py --graph .lake/audit/graph.tsv \
+  --sources .lake/audit/sources.tsv --conditions .lake/audit/conditions.tsv
+```
+
+`--sources` traces types, constructor fields, definitions and proofs through
+private helpers. It includes conditions proved in a conclusion.
+`--conditions` lists only public theorems and lemmas with E references
+in their argument types, in file and line order. It includes every field
+in a required bundle. A smaller set of fields might suffice for the proof.
 
 For example, [finite frame reconstruction](math/FrameReconstruction.lean)
 constructs a mathematical model. The [laboratory theorem](physics/FiniteSources.lean)

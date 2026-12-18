@@ -2,11 +2,11 @@ import math.ParticleReadings
 import math.SectorLabels
 import physics.Axioms
 import physics.FrameReadings
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.ParticleReadings
 noncomputable section
-open RecordSignals Axioms FrameReadings Causality ParticleFrames SignalAccess
+open RecordSignals Axioms ExperimentalConditions FrameReadings Causality ParticleFrames SignalAccess
   RodCalibration Wigner Matrix SpinPoincare SpinFrame SpinPower SpinParticle
   SpinLittle SpinOrbit SpinWave ParticleHilbert StrongUnitary FrameChange
 

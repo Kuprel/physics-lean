@@ -34,10 +34,8 @@ theorem wave_limits (l : ℝ) :
     let G := perturbed c (scaled hv.continuous hk l)
     ∃ Wp Wm : Fourier.Space Three →ₗᵢ[ℂ] Fourier.Space Three, ∀ x,
       Tendsto (fun t => G.U (-(t/hbar_SI)) (F.U (t/hbar_SI) x)) atTop (𝓝 (Wp x)) ∧
-      Tendsto (fun t => G.U (-(t/hbar_SI)) (F.U (t/hbar_SI) x)) atBot (𝓝 (Wm x)) := by
-  obtain ⟨Wp,Wm,hp,hn⟩ := wave_operators hm hv hk l
-  exact ⟨Wp,Wm,fun x => ⟨(hp x).comp (tendsto_id.atTop_div_const reduced_planck_pos),
-    (hn x).comp (tendsto_id.atBot_div_const reduced_planck_pos)⟩⟩
+      Tendsto (fun t => G.U (-(t/hbar_SI)) (F.U (t/hbar_SI) x)) atBot (𝓝 (Wm x)) :=
+  scaled_limits hv hk reduced_planck_pos hm l
 
 include hm hv hk in
 theorem scattering_amplitude :

@@ -1,10 +1,11 @@
+import physics.Axioms
 import math.ComponentReadings
-import physics.ComponentAxioms
+import physics.ExperimentalConditions
 import physics.HistoryReadings
 
 namespace Theory
 noncomputable section
-open Filter Topology MeasureTheory Axioms LaboratoryLimit LocalVacuum
+open Filter Topology MeasureTheory Axioms ExperimentalConditions LaboratoryLimit LocalVacuum
   HistoryReadings LorentzSpectrum ObserverSpectrum
 open scoped ComplexConjugate
 
@@ -115,7 +116,7 @@ theorem spacelike_field_tests {i} (h : SpacelikeProbes L z P i) :
     ∃ v, (M₀).X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests (field M₀) i) := by
   obtain ⟨⟨v,hv⟩,test,l,r,e,pairs⟩ := h
   choose f g hf hg sep left right using pairs
-  unfold A89 at e
+  unfold E62 at e
   refine ⟨v,?_,⟨⟨f,g,hf,hg,?_,test,transverse,?_⟩⟩⟩
   · change z.representation (L.source i v) ≠ 0
     intro hz

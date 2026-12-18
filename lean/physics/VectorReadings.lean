@@ -1,12 +1,12 @@
 import math.VectorReadings
 import physics.Axioms
-import physics.ElectromagneticAxioms
+import physics.ExperimentalConditions
 import physics.PhotonSource
 import physics.TrialBounds
 
 namespace Theory
 noncomputable section
-open Axioms Matrix CoordinateChange Forces LocalInertial PhotonCalibration
+open Axioms ExperimentalConditions Matrix CoordinateChange Forces LocalInertial PhotonCalibration
   PhotonEnergy PhotonFromStability Filter Topology Set
 
 open VectorReadings
@@ -15,7 +15,7 @@ namespace VectorReadings
 variable {J : Probe}
 
 /-- Even a readout defined on whole profiles is fixed by the first derivatives. -/
-theorem first_order (h : A130 J) {F : Profile} {N : Fin 4 → Mat 4 ℝ}
+theorem first_order (h : E103 J) {F : Profile} {N : Fin 4 → Mat 4 ℝ}
     (skew : Skew F) (origin : ∀ a, F a 0 = F 0 0)
     (diff : ∀ a i j, HasDerivAt (fun t => F a t i j) (N a i j) 0) :
     J F = source N := by
@@ -24,7 +24,7 @@ theorem first_order (h : A130 J) {F : Profile} {N : Fin 4 → Mat 4 ℝ}
     tendsto_nhds_unique (h F skew origin d b) (flux_limit d b)
   exact eq.trans (derivative_source diff)
 
-theorem linear_profile (h : A130 J) (M : Mat 4 ℝ) (N : Fin 4 → Mat 4 ℝ)
+theorem linear_profile (h : E103 J) (M : Mat 4 ℝ) (N : Fin 4 → Mat 4 ℝ)
     (hm : Mᵀ = -M) (hn : ∀ a, (N a)ᵀ = -N a) :
     J (line M N) = source N := by
   apply first_order h
@@ -35,15 +35,15 @@ theorem linear_profile (h : A130 J) (M : Mat 4 ℝ) (N : Fin 4 → Mat 4 ℝ)
   · intro a i j
     simpa [line] using (((hasDerivAt_id' (0:ℝ)).mul_const (N a i j)).const_add (M i j))
 
-theorem calibrated (h : A130 J) {R : Type*} [CommRing R] [Algebra ℝ R]
+theorem calibrated (h : E103 J) {R : Type*} [CommRing R] [Algebra ℝ R]
     (δ : Fin 4 → Derivation ℝ R R) (p : R →ₐ[ℝ] ℝ) (x : Fin 4 → R)
     (hx : Coordinates δ x) : Calibrated δ p x (law J) :=
   LinearReadout.calibrated (linear_profile h) δ p x hx
 
-theorem maxwell (h : A130 J) : response J = candidate1 1 (-1) :=
+theorem maxwell (h : E103 J) : response J = candidate1 1 (-1) :=
   LinearReadout.maxwell (linear_profile h)
 
-theorem order (h : A130 J) : PhysicalInputs.VectorEquation (response J) 1 (-1) 0 := by
+theorem order (h : E103 J) : PhysicalInputs.VectorEquation (response J) 1 (-1) 0 := by
   intro k A i
   rw [maxwell h]
   simp
@@ -59,7 +59,7 @@ theorem trial_floor (floor : A26 (fun _ : Unit => range (energy M g b d u v))) :
 
 /-- The local equation and the energy test concern different experiments.
 The static light mode still requires a zero light mass. -/
-theorem two_derivative_electromagnetism (h : A130 J)
+theorem two_derivative_electromagnetism (h : E103 J)
     (floor : A26 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
     (∀ (R : Type) [CommRing R] [Algebra ℝ R] (δ : Fin 4 → Derivation ℝ R R)
@@ -70,12 +70,12 @@ theorem two_derivative_electromagnetism (h : A130 J)
   exact ⟨order h,fun _ _ _ => calibrated h,hb,hd,hv,hu,hg,massless_iff lower heavy⟩
 
 /-- The derivative readout realizes the shrinking-face rule. -/
-theorem derivative_flux : A130 derivativeProbe := by
+theorem derivative_flux : E103 derivativeProbe := by
   intro F _ _ diff b
   exact flux_limit diff b
 
 theorem example_trials (u : ℝ) (hu : 0 ≤ u) :
-    (∃ J, A130 J) ∧ A26 (fun _ : Unit => range (energy 1 0 (-1) (-0) u 0)) :=
+    (∃ J, E103 J) ∧ A26 (fun _ : Unit => range (energy 1 0 (-1) (-0) u 0)) :=
   ⟨⟨_,derivative_flux⟩,fun _ => ⟨0,fun e he =>
     PhotonStability.suffices_for_floor (g := 0) 1 hu (by norm_num) e he⟩⟩
 end VectorReadings

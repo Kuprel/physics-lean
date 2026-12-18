@@ -1,11 +1,12 @@
+import physics.Axioms
 import math.WorkReadings
 import physics.EnergyTests
-import physics.ResponseAxioms
+import physics.ExperimentalConditions
 import physics.TrialBounds
 
 namespace Theory
 noncomputable section
-open Set Axioms FiniteGap
+open Set Axioms ExperimentalConditions FiniteGap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {B : E →ₗ[ℝ] E} {W : E → ℝ} {F : ℝ → E → E}

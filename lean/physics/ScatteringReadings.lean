@@ -1,11 +1,11 @@
 import math.ScatteringReadings
 import math.SpectralBounds
 import physics.Axioms
-import physics.ScatteringAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.ScatteringReadings
 noncomputable section
-open Filter Topology Axioms SoftShell TreePoles Emission Forces QEDScattering
+open Filter Topology Axioms ExperimentalConditions SoftShell TreePoles Emission Forces QEDScattering
 
 /-- The frame comparison is on probabilities. Neither a complex
 amplitude nor its derivative is assumed invariant. -/
@@ -18,7 +18,7 @@ end Theory.ScatteringReadings
 
 namespace Theory
 noncomputable section
-open Filter Topology Axioms SoftShell TreePoles Emission HigherSpin ScatteringReadings
+open Filter Topology Axioms ExperimentalConditions SoftShell TreePoles Emission HigherSpin ScatteringReadings
 variable {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, NormedAddCommGroup (X i)] [∀ i, NormedSpace ℂ (X i)]
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -27,7 +27,7 @@ open Forces QEDScattering
 
 variable {k : Labels ι} {j : ℕ} {d : Data X Y} {r : Readings}
 
-theorem Axioms.ScatteringRun.calibration (h : ScatteringRun k j d r) : Calibration k j pol d r where
+theorem ExperimentalConditions.ScatteringRun.calibration (h : ScatteringRun k j d r) : Calibration k j pol d r where
   shell i := ⟨h.smooth i,h.annihilate i,h.states i⟩
   ray := h.ray
   line i := ⟨h.lineBound i,h.lineCorrect i⟩
@@ -44,7 +44,7 @@ theorem Axioms.ScatteringRun.calibration (h : ScatteringRun k j d r) : Calibrati
     filter_upwards [h.initial,h.response,h.output] with t start response out
     exact ⟨start,response,out⟩
 
-theorem Axioms.ScatteringRun.of_calibration (h : Calibration k j pol d r) :
+theorem ExperimentalConditions.ScatteringRun.of_calibration (h : Calibration k j pol d r) :
     ScatteringRun k j d r where
   smooth i := (h.shell i).smooth
   annihilate i := (h.shell i).annihilate
@@ -67,7 +67,7 @@ theorem Axioms.ScatteringRun.of_calibration (h : Calibration k j pol d r) :
   response := h.drive.mono fun _ h => h.2.1
   output := h.drive.mono fun _ h => h.2.2
 
-theorem Axioms.ScatteringFrames.allowed {D : ℝ × ℝ → Data X Y} {P : ℝ × ℝ → Readings}
+theorem ExperimentalConditions.ScatteringFrames.allowed {D : ℝ × ℝ → Data X Y} {P : ℝ × ℝ → Readings}
     (h : ScatteringFrames k j D P) : Allowed k.reference :=
   reference_allowed k h.mass h.sign h.away
 

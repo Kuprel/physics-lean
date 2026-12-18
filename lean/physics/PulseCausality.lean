@@ -1,11 +1,11 @@
 import math.PulseCausality
 import physics.Axioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.FieldLocality
 
 namespace Theory.PulseCausality
 noncomputable section
-open Axioms FieldLocality ModelOperations LabInterference ObserverSpectrum
+open Axioms ExperimentalConditions FieldLocality ModelOperations LabInterference ObserverSpectrum
   TensorProduct LocalPairs PremiseLinks SpinStatistics
 
 variable {Frame Link ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]

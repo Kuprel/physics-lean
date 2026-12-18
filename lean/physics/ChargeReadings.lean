@@ -1,10 +1,10 @@
 import math.ChargeReadings
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 import physics.TorusReadings
 
 namespace Theory.ChargeReadings
 noncomputable section
-open Charges ChiralCharges Axioms FamilyReadings
+open Charges ChiralCharges ExperimentalConditions FamilyReadings
 open PhysicalInputs (Charged)
 open QEDScattering Matrix
 

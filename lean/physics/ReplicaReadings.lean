@@ -1,8 +1,8 @@
-import physics.BoundaryAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.ReplicaReadings
 noncomputable section
-open Filter Topology Real Set Axioms Shannon EntropyReadings
+open Filter Topology Real Set ExperimentalConditions Shannon EntropyReadings
 
 variable {N : ℕ} {u : Fin (N+1) → ℝ} {G ℏ : ℝ} {bulk curve : ℝ → ℝ} {lengths : Set ℝ}
 

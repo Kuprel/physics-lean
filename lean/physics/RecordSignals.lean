@@ -1,12 +1,12 @@
 import math.RecordRoutes
 import math.RecordSignals
 import physics.Axioms
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 import physics.SignalCalibration
 
 namespace Theory
 noncomputable section
-open Set SignalAccess Causality Axioms
+open Set SignalAccess Causality Axioms ExperimentalConditions
 open scoped NNReal
 
 namespace RecordSignals
@@ -41,7 +41,7 @@ theorem moving_iff (a19 : A23 D.elapsed) (a20 : A24 D.elapsed D.distance) :
 end RecordSignals
 
 open RecordSignals in
-theorem Axioms.TripReplay.moving {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem ExperimentalConditions.TripReplay.moving {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {D : Experiment F X E} (trials : TripReplay D) : ∃ i l, 0 < (D.distance i l : ℝ) := by
   obtain ⟨s,hs,i,l,ht,eq⟩ := trials.forward
   exact ⟨i,l,by rw [eq]; exact mul_pos hs ht⟩

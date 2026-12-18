@@ -1,12 +1,12 @@
 import math.FieldLocality
 import physics.Axioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.LabInterference
 import physics.PhysicalConsequences
 
 namespace Theory
 noncomputable section
-open Axioms PremiseLinks LabInterference LocalPairs
+open Axioms ExperimentalConditions PremiseLinks LabInterference LocalPairs
 open scoped NNReal
 
 open FieldLocality
@@ -16,10 +16,10 @@ variable {Frame Site Link E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 namespace FieldLocality
 
 /-- A complete binary table already covers the fringe detector. -/
-theorem registered (binary : A53 T)
+theorem registered (binary : E26 T)
     (logged : ∀ p q, ∀ U ∈ K.gates p, ∀ V ∈ K.gates q, ∀ x : E, x ≠ 0 →
       ∀ z : ℂ, z = 1 ∨ z = Complex.I → (phase V z (U x),phase V z x) ∈ T.records p q) :
-    A54 T K :=
+    E27 T K :=
   fun p q U hu V hv x hx z hz => binary p q _ (logged p q U hu V hv x hx z hz)
 
 /-- The changed-expectation link once required by the unitary proof. -/

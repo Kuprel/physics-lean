@@ -11,6 +11,10 @@ fields, proofs and generated declarations as well.
 -/
 open Lean Elab Command
 
+private def physicalName (n : Name) : Bool :=
+  let n := privateToUserName n
+  (`Theory.Axioms).isPrefixOf n || (`Theory.ExperimentalConditions).isPrefixOf n
+
 run_cmd do
   let env ← getEnv
   let allowed : Array (String × Name) := #[
@@ -32,10 +36,10 @@ run_cmd do
       if seen.contains n then continue
       seen := seen.insert n
       if ci.isAxiom then throwError "Axiom declared in {m} by {n}"
-      if (`Theory.Axioms).isPrefixOf (privateToUserName n) then
+      if physicalName n then
         throwError "Physical premise declared inside {m} by {n}"
       for d in ci.getUsedConstantsAsSet do
-        if (`Theory.Axioms).isPrefixOf (privateToUserName d) then
+        if physicalName d then
           throwError "Physical premise {d} referenced by {n} in {m}"
       for a in ← collectAxioms n do
         unless allowed.any (fun entry => entry.2 == a) do

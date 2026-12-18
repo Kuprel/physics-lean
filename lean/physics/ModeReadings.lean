@@ -1,11 +1,11 @@
 import math.ModeReadings
 import physics.Axioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.TaggedReadings
 
 namespace Theory.ModeReadings
 noncomputable section
-open Axioms SpinStatistics PremiseLinks FieldLocality PulseCausality
+open Axioms ExperimentalConditions SpinStatistics PremiseLinks FieldLocality PulseCausality
 
 variable {κ l : ℂ}
 

@@ -1,10 +1,9 @@
 import math.StorageReadings
-import physics.Axioms
-import physics.EntropyAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Set Real Spacelike MeasureTheory Axioms
+open Set Real Spacelike MeasureTheory ExperimentalConditions
 
 open StorageReadings
 
@@ -14,7 +13,7 @@ variable {X : Type} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]
 namespace StorageReadings
 
 omit [Fintype X] [MeasurableSingletonClass X] in
-theorem _root_.Theory.Axioms.StorageExperiment.messages (lab : StorageExperiment D r W) : 0 < W := by
+theorem _root_.Theory.ExperimentalConditions.StorageExperiment.messages (lab : StorageExperiment D r W) : 0 < W := by
   obtain ⟨R,_⟩ := lab.read
   exact R.messages
 

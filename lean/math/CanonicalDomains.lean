@@ -248,5 +248,11 @@ theorem translations (scale : ℝ) (v : X) (t : ℝ) (u : Space X) :
   rw [e]
   exact Weyl.Model.translate_ae a u
 
+/-- The translation distance is independent of the choice of nonzero
+scale when the time parameter is divided by the same scale. -/
+theorem displacement {scale : ℝ} (hs : scale ≠ 0) (a : ℝ) (v : X) (u : Space X) :
+    ⇑((shiftGroup scale v).U (a / scale) u) =ᵐ[volume] fun x => u (x - a • v) := by
+  simpa only [div_mul_cancel₀ _ hs] using translations scale v (a / scale) u
+
 end
 end Theory.CanonicalDomains

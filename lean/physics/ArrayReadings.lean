@@ -1,10 +1,10 @@
 import math.ChargePeriods
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 import physics.ChiralArrays
 
 namespace Theory
 noncomputable section
-open Filter Topology Axioms Charges AnomalyTraces ChiralMeasure PolarizationRates
+open Filter Topology ExperimentalConditions Charges AnomalyTraces ChiralMeasure PolarizationRates
 
 open ArrayReadings
 

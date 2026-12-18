@@ -1,13 +1,17 @@
 import math.EntropyReadings
-import physics.Axioms
-import physics.ElectromagneticAxioms
-import physics.EntropyAxioms
+import physics.ExperimentalConditions
 
 namespace Theory
 noncomputable section
-open Set Filter Topology MeasureTheory Real Axioms Shannon
+open Set Filter Topology MeasureTheory Real ExperimentalConditions Shannon
 
 open EntropyReadings
+
+theorem ExperimentalConditions.Response.gaps {s : ℝ → ℝ} {x k : ℝ} (test : Response s x k) :
+    ∃ b : ℝ → ℝ, Tendsto b (𝓝[>] 0) (𝓝 k) ∧
+      ∀ᶠ h in 𝓝[>] (0 : ℝ), SealedReadings.productionTest (h*b h - (s (x+h) - s x)) := by
+  obtain ⟨b,lim,probes⟩ := test
+  exact ⟨b,lim,probes.mono fun _ h => (gap_iff _).mpr h⟩
 
 namespace EntropyReadings
 variable {s e : ℝ → ℝ} {θ G ℏ L : ℝ}

@@ -1,11 +1,12 @@
+import physics.Axioms
 import math.TorusReadings
-import physics.ChargeAxioms
+import physics.ExperimentalConditions
 import physics.PolarizationReadings
 
 namespace Theory
 noncomputable section
 open Filter Topology Charges ChargeTests PolarizationRates PolarizationReadings
-  Axioms
+  Axioms ExperimentalConditions
 
 open TorusReadings
 

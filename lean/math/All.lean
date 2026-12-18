@@ -516,6 +516,7 @@ import math.EnergyTests
 import math.Entanglement
 import math.EntanglementCut
 import math.EntropicUncertainty
+import math.EntropyArrays
 import math.EntropyBalance
 import math.EntropyContinuity
 import math.EntropyMixing
@@ -627,6 +628,7 @@ import math.FieldPolynomials
 import math.FieldPowers
 import math.FieldProducts
 import math.FieldPulses
+import math.FieldTransport
 import math.FierzPauli
 import math.FinalCoordinates
 import math.FiniteChannels
@@ -646,6 +648,7 @@ import math.FiniteMixtures
 import math.FiniteParticles
 import math.FiniteQubit
 import math.FiniteRecords
+import math.FiniteSlab
 import math.FiniteTests
 import math.FiniteTube
 import math.FirstCaustic
@@ -1119,6 +1122,7 @@ import math.MaxwellModes
 import math.MaxwellMomentum
 import math.MaxwellMovingFrame
 import math.MaxwellNaturality
+import math.MaxwellOperators
 import math.MaxwellOpticalMetric
 import math.MaxwellOptics
 import math.MaxwellOrientation
@@ -1929,6 +1933,7 @@ import math.SkeletonRemainder
 import math.SlabContraction
 import math.SlabCutoff
 import math.SlabMoments
+import math.SlabProfiles
 import math.SlabReadings
 import math.SlabSignals
 import math.SlabSpace

@@ -1,11 +1,11 @@
 import math.ModeApplications
 import physics.Axioms
-import physics.FieldAxioms
+import physics.ExperimentalConditions
 import physics.ModeReadings
 
 namespace Theory.ModeApplications
 noncomputable section
-open Axioms SpinStatistics PremiseLinks FieldLocality PulseCausality ModeReadings
+open Axioms ExperimentalConditions SpinStatistics PremiseLinks FieldLocality PulseCausality ModeReadings
 
 variable {Frame Link Site H G : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H]

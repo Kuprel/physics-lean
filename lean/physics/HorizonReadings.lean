@@ -2,11 +2,11 @@ import math.HorizonReadings
 import physics.Axioms
 import physics.MatterCalibration
 import physics.RecordSignals
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.HorizonReadings
 noncomputable section
-open Real Axioms RecordSignals RindlerThermometer
+open Real Axioms ExperimentalConditions RecordSignals RindlerThermometer
 open ModeCount RindlerMixing
 
 variable {h k c a ω T g : ℝ}

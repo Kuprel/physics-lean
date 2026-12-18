@@ -1,7 +1,7 @@
 import math.AdSReadings
 import physics.Axioms
 import physics.RecordSignals
-import physics.SignalAxioms
+import physics.ExperimentalConditions
 
 namespace Theory.AdSReadings
 noncomputable section
@@ -10,7 +10,7 @@ variable {d : ℕ} {L : ℝ}
 
 open AdSBoundary
 
-open Axioms RecordSignals
+open Axioms ExperimentalConditions RecordSignals
 variable {I X : Type*} {R : Experiment I X ℝ}
 
 /-- Two boundary data sent from the same event reach the endpoints
