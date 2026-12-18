@@ -1296,6 +1296,7 @@ import math.NullCoherentSymbol
 import math.NullCoreBounds
 import math.NullCurrentTransform
 import math.NullCutApproximation
+import math.NullDustVacuum
 import math.NullEnergyDomain
 import math.NullEntropy
 import math.NullFiniteSums

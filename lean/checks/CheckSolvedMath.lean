@@ -47,6 +47,7 @@ import math.OpticalEnergy
 import math.OpticalComparison
 import math.MaxwellGeometricOptics
 import math.VacuumShifts
+import math.NullDustVacuum
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -673,3 +674,18 @@ open Theory
 #print axioms VacuumShifts.solution_sets
 #print axioms VacuumShifts.arbitrary_levels
 #print axioms VacuumShifts.observable_range
+
+-- 29b. null-dust-vacuum-shift, the pulse geometry and simultaneous limits
+#print axioms VacuumPulse.solution
+#print axioms VacuumPulse.total_mass
+#print axioms VacuumEnergy.lorentzian
+#print axioms VacuumShifts.radius_law
+#print axioms VacuumShifts.clock_limit
+#print axioms VacuumShifts.expansion_all
+#print axioms VacuumShifts.exterior_shell
+#print axioms VacuumShifts.empty_interior
+#print axioms VacuumShifts.fixed_readings
+#print axioms VacuumShifts.joint_limit
+#print axioms VacuumShifts.simultaneous
+#print axioms VacuumShifts.repeated_quartic
+#print axioms VacuumShifts.null_dust_vacuum_shift

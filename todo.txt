@@ -1,17 +1,6 @@
 MATH SOLVED
 ===========
 
-null-dust-vacuum-shift
-  Fix G, M, Λ > 0. In four dimensions, the equation
-  Gₐᵦ + Λgₐᵦ = 8πG(Tₐᵦ − ¼gₐᵦ tr_g(T)) admits a smooth spherical pulse of
-  null dust of mass M. The spacetime has late-time expansion rate H = √(Λ/3).
-  Outside the pulse, the angular sectional curvature exceeds the empty
-  background value by 2GM/r³ at radius r > 0.
-  For arbitrary functions bⱼ of the cutoff K, adding the spacetime constant
-  b₀(K) + ⋯ + bₙ(K) to the matter Lagrangian leaves the entire solution set
-  unchanged. Both observables retain these values as K and n tend to infinity
-  along any sequence, even if the sum diverges.
-
 planck-scale-graviton-dispersion
   A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
   graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
