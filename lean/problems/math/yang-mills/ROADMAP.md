@@ -255,6 +255,32 @@ exchange the two index pairs at fixed separation. Differentiating
 the four-index rotation formula by [WilsonSpin](../../../math/WilsonSpin.lean)
 then gives the coefficient four in the infinitesimal identity.
 
+[CheckPower](CheckPower.lean) proves an unconditional estimate on each
+matched limit. Let $Q(r)$ be the reflected energy-density correlation and
+$b=\lim_{r\to\infty}Q(r)$. For $0<r\le s$,
+$
+0\le Q(s)-b\le(r/s)^6\,(Q(r)-b).
+$
+In particular, doubling the separation reduces the remaining excess by
+at least a factor of 64. This gives a power law. The gap criterion needs
+an exponential rate.
+
+Write $F(x)$ for the corresponding two-point function off the axis and
+$X=-Q'$, $W=Q''$, $K=-\Delta_{\rm space}F$, $J=\Delta_{\rm space}^2F$
+on the axis. The derivative insertion and divergence laws give
+conservation. [WilsonLaplace](../../../math/WilsonLaplace.lean) combines
+it with the angular identity to give $rK=7X$ and $rJ=-9K'$.
+[WilsonJet](../../../math/WilsonJet.lean) preserves positivity under
+differentiation of both arguments. [WilsonGram](../../../math/WilsonGram.lean)
+uses finite combinations to bound the pairing of a time derivative
+with a spatial Laplacian integrated along a finite time interval.
+[WilsonRadial](../../../math/WilsonRadial.lean) uses that inequality to
+improve any uniform bound $W\ge uK$ with $u\ge0$ to
+$W\ge (2+7u)K/9$. Starting at zero gives $W\ge K$ in the limit.
+[WilsonPower](../../../math/WilsonPower.lean) supplies all of these
+hypotheses from the conserved tensor and reflection positivity. No
+spectral gap or particular value of the plateau is assumed.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
