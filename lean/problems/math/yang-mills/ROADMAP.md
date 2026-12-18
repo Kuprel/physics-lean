@@ -249,6 +249,12 @@ choice of microscopic representative. Reflection positivity now holds
 for finite combinations of insertions at arbitrary positive times
 and spatial positions.
 
+[CheckAngular](CheckAngular.lean) expands the rotation of both
+stress insertions. Translation, inversion and permutation let us
+exchange the two index pairs at fixed separation. Differentiating
+the four-index rotation formula by [WilsonSpin](../../../math/WilsonSpin.lean)
+then gives the coefficient four in the infinitesimal identity.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
