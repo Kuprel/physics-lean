@@ -147,6 +147,15 @@ is uniform over separated spectators. Removing the scalar term gives
 by induction a bound on each fixed Wilson mixture correlation throughout
 the set of configurations with a fixed positive minimum separation.
 
+[CheckForm](CheckForm.lean) passes reflection positivity for every finite
+real combination of positive-time words through both limits. Applying
+[WilsonForms](../../../math/WilsonForms.lean) to `EuclideanData.flow`
+gives complete monotonicity for each diagonal correlation and a backward
+estimate for mixed ones. If the latter are bounded by $K 32^{-n}$ between
+$9nd$ and $10nd$, their value at $8nd$ has absolute value at most
+$(K+M)2^{-n}$, where $M$ bounds the mean of the two diagonal values
+at zero. This estimate still needs a bound in the later interval.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
