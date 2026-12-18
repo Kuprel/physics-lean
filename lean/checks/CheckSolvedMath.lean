@@ -33,6 +33,7 @@ import math.BTZEscape
 import math.FluidHorizons
 import math.AdSHolonomyCharges
 import math.HyperbolicExistence
+import math.HyperbolicChart
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -511,3 +512,14 @@ open Theory
 #print axioms Hyperbolic.Refinement.smooth_limit
 #print axioms Hyperbolic.zero_data
 #print axioms Hyperbolic.existence
+
+-- 26b. curved-spacetime-maxwell, local comparison in a characteristic cone
+#print axioms Hyperbolic.balance
+#print axioms Hyperbolic.remainder_bound
+#print axioms Hyperbolic.Cut.dissipative
+#print axioms Hyperbolic.Cut.estimate
+#print axioms Hyperbolic.weighted_rate
+#print axioms Hyperbolic.Cut.zero
+#print axioms Hyperbolic.NormalCone.cut
+#print axioms Hyperbolic.Cut.compareOn
+#print axioms Hyperbolic.solveOn
