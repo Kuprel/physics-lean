@@ -158,6 +158,16 @@ Theorem `generator_spectrum` identifies the closed energy set with the real numb
 
 Theorems `vacuum_ground` and `unique_ground` prove $\ker H=\mathbb C\Omega$. A one-dimensional kernel still allows positive spectral values accumulating at zero.
 
+## A sufficient test involving only the stress tensor
+
+[CheckStressGap](CheckStressGap.lean) proves `matched_of_stress`.
+For each group it suffices to find one matched refinement on which the
+sum of the reflected diagonal two-point functions of the Ward tensor
+converges exponentially to its limit. The [argument](ROADMAP.md#local-stress-correlations)
+uses reflection positivity, the operator product expansion, rotations
+and the translation Ward identity. The existence of a strictly positive
+rate in this test is open.
+
 ## Project target
 
 [CheckOctober](CheckOctober.lean) instantiates `UnsolvedTargets.massGap` with the spectrum of this Hamiltonian on a Wilson hierarchy. Each witness carries its actual lattice family, volume sequence, refinement and continuum properties. Theorem `october_iff` reduces the target to a nonzero excitation and a common time for the selected phase of one such witness per compact simple group. The October existence theorem supplies the hierarchies. The two further conditions are explicit premises of `october_from_construction`.
@@ -180,7 +190,7 @@ bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
 bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
 ```
 
-The October run checks eleven local modules. The November run checks 44,
+The October run checks eleven local modules. The November run checks 45,
 including ten common modules, the new U18 statement and an axiom audit.
 Use the [pinned November release](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317).
 [matching.py](matching.py) verifies a digest of the 330 original interface

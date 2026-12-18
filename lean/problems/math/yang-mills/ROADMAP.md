@@ -1,10 +1,11 @@
 # Yang–Mills mass gap
 
 **The continuum mass gap remains open.**
-Two sufficient conditions are checked below. The missing estimate is
-exponential suppression of long-distance fluctuations for at least one
-matched construction per group. Neither finite-size criterion has been
-proved along such a continuum trajectory.
+The missing estimate is exponential suppression of long-distance
+fluctuations for at least one matched construction per group. Below
+are sufficient conditions on [finite boxes](#a-sufficient-estimate)
+and [one stress correlation](#local-stress-correlations). No such
+estimate has been proved for a matched run.
 
 The [registered statement](UnsolvedTargets.lean) uses the matching interface.
 OpenAI's [matching theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Matching/Solution.lean)
@@ -219,6 +220,15 @@ word $w$. For large $L$, the scalar hypothesis gives
 $|Q'_w(L)|\le B_w L^3\exp(-\alpha L/1000000)$. The estimate controls
 products of any finite length. It requires no decay input for composite
 operators other than the specified Ward tensor.
+
+[CheckStressGap](CheckStressGap.lean) combines this with the mean value
+theorem in [WilsonSlope](../../../math/WilsonSlope.lean) to establish
+a common sampling interval for the entire family of reflected products.
+The replica argument transfers the bound to the selected phase. For the
+same matched model, `MatchedModel.stress_gap` excludes all energies in
+$(0,\alpha/4000000)$. The constants are sufficient bounds and need not
+be optimal. `matched_of_stress` asks for one such model per group.
+The open step in this proof path is the positive rate for $S(r)$.
 
 ## Verification checkpoint
 
