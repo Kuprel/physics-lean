@@ -623,6 +623,8 @@ import math.FlatCurvature
 import math.FlatEvolution
 import math.FlatLightSheet
 import math.FlightReadings
+import math.FluidExpansion
+import math.FluidHorizons
 import math.FluxCalibration
 import math.FluxPump
 import math.FockAdjoint
@@ -1331,6 +1333,7 @@ import math.ParticleEnergy
 import math.ParticleExchange
 import math.ParticleFrames
 import math.ParticleHilbert
+import math.ParticleHorizon
 import math.ParticleReadings
 import math.ParticleSpectrum
 import math.ParticleTransfer

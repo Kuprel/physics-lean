@@ -30,6 +30,7 @@ import math.AdSInducedMetric
 import math.AdSMaxwell
 import math.AcceleratingScale
 import math.BTZEscape
+import math.FluidHorizons
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -441,3 +442,19 @@ open Theory
 #print axioms BTZQuotient.Radii.trapped
 #print axioms BTZQuotient.Radii.escape_iff
 #print axioms BTZQuotient.rotating
+
+-- 22c. horizon-temperature, constant equation of state and both horizon thresholds
+#print axioms FlatExpansion.Solution.rate_law
+#print axioms FlatExpansion.Solution.first_integral
+#print axioms FlatExpansion.Solution.affine
+#print axioms FlatExpansion.power_law
+#print axioms FlatExpansion.fluid_solution
+#print axioms FlatExpansion.radiation
+#print axioms FlatExpansion.dust
+#print axioms FlatExpansion.critical
+#print axioms FlatExpansion.particle_iff
+#print axioms FlatExpansion.past_unbounded
+#print axioms FlatExpansion.fluid_horizons
+#print axioms FlatExpansion.coasting
+#print axioms FlatExpansion.negative_pressure_solution
+#print axioms FlatExpansion.negative_pressure_horizons

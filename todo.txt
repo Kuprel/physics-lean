@@ -1,12 +1,6 @@
 MATH SOLVED
 ===========
 
-horizon-temperature
-  - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
-    t^[2/(3(1+w))] from the big bang. Radiation and dust give exponents 1/2 and
-    2/3. A particle horizon exists iff w > −1/3, a future event horizon iff w <
-    −1/3. For w = −1 the exponential solution has only a future event horizon.
-
 ads3-boundary-reconstruction
   The local AdS₃ reconstruction descends to the boundary cylinder for periodic
   chiral data. The holonomies of constant-stress solutions distinguish global AdS

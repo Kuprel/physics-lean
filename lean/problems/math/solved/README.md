@@ -33,6 +33,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 23b | [AdS Maxwell balance](23b-ads-maxwell.md) | [Induced smooth metric and covariant identities](../../../math/AdSMaxwell.lean) |
 | 22b | [Event horizon criterion and acceleration](22b-event.md) | [Reachable interval](../../../math/HorizonCriterion.lean), [counterexample](../../../math/AcceleratingScale.lean) |
 | 24 | [Rotating BTZ quotient](24-btz.md) | [Development](../../../math/BTZDevelopment.lean), [angular action](../../../math/BTZCylinder.lean), [signed radii](../../../math/BTZRadii.lean), [generator](../../../math/BTZGenerator.lean), [escape threshold](../../../math/BTZEscape.lean) |
+| 22c | [Constant-pressure-ratio cosmology](22c-fluid.md) | [Power law](../../../math/FluidExpansion.lean), [particle horizon](../../../math/ParticleHorizon.lean), [thresholds and exponential branch](../../../math/FluidHorizons.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
