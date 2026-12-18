@@ -1,5 +1,5 @@
-/* Each row starts at a proof on the map. A map ancestor alone never
-   earns a filled dot. Each column is a physical axiom or a constant. */
+/* Each row starts at a proof on the map. Each column is a logical axiom,
+   physical axiom or constant. Only the Lean audit can fill a cell. */
 (function () {
   'use strict';
   const K = window.StatusKit;
@@ -9,9 +9,11 @@
   const kinds = { '': 'All results', standard: 'Math', strict: 'Physics', pr: 'Other proofs' };
 
   function matrix(el, { model: m, redraw }) {
-    const columns = [...m.axioms, ...m.constants].map(n => ({ id: n.id, title: n.t, label: n.code }));
+    const columns = [m.logic, m.axioms, m.constants].flatMap(group =>
+      [...group].sort((a, b) => number(a) - number(b)).map((n, i) =>
+        ({ id: n.id, title: n.t, label: n.code, start: i === 0, logic: n.k === 'logic' })));
     const rows = [], groups = [];
-    const table = K.el('table', { class: 'axiom-matrix', 'aria-label': 'Physical inputs by proved map result' });
+    const table = K.el('table', { class: 'axiom-matrix', 'aria-label': 'Axioms and constants by proved map result' });
     const head = K.el('tr', {}, [K.el('th', { scope: 'col' }, ['Map result',
       K.el('span', { text: 'Results using each input' })])]);
     for (const col of columns) {
@@ -19,7 +21,7 @@
       col.link = K.el('a', { href: K.mapLink(col.id) }, [col.label, col.count]);
       K.hover(col.link, () => K.mapTitle(col.title, col.id) +
         '<div class="k">' + K.plural(+col.count.textContent, 'visible result', 'visible results') + '</div>');
-      col.th = K.el('th', { scope: 'col' }, [col.link]);
+      col.th = K.el('th', { scope: 'col', class: col.start ? 'group-start' : '' }, [col.link]);
       head.append(col.th);
     }
     table.append(K.el('thead', {}, [head]));
@@ -33,20 +35,20 @@
       const group = { body, members: [] };
       for (const n of members) {
         const info = m.info[n.id], lean = [], map = [];
-        const inputs = new Set([...info.leanAxioms, ...info.constants]);
+        const inputs = new Set([...info.logicalAxioms, ...info.leanAxioms, ...info.constants]);
         const kind = info.proofStatus;
         const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
         const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
         for (const col of columns) {
           const inProof = inputs.has(col.id);
-          const td = K.el('td');
+          const td = K.el('td', { class: col.start ? 'group-start' : '' });
           if (inProof || info.ancestors.has(col.id)) {
             (inProof ? lean : map).push(col.label);
-            td.className = inProof ? 'lean' : 'map';
-            const text = inProof ? 'In proof' : 'Map only';
-            td.append(K.el('span', { class: 'matrix-mark', 'aria-label': text, role: 'img' }));
-            const detail = inProof ? (info.axiomPaths[col.id]?.join(' → ') || 'Lean matches this premise.') :
-              'The map shows a connection. The indexed proof has no matching premise.';
+            td.classList.add(inProof ? 'lean' : 'map');
+            td.setAttribute('aria-label', col.label + (inProof ? ' used in proof' : ' on map only'));
+            const detail = inProof ? (col.logic ? 'Lean lists this axiom in the proof’s dependencies.' :
+              info.axiomPaths[col.id]?.join(' → ') || 'Lean matches this premise.') :
+              'The map shows a connection. The indexed proof has no matching input.';
             K.hover(td, () => K.mapTitle(col.title, col.id) + K.mapTitle(n.t, n.id) +
               '<div class="k">' + K.esc(detail) + '</div>',
               () => col.th.classList.add('active'), () => col.th.classList.remove('active'));
@@ -64,9 +66,9 @@
     }
 
     const grid = K.el('div', { class: 'matrix-scroll', role: 'region',
-      'aria-label': 'Results by physical input' }, [table]);
+      'aria-label': 'Results by axiom or constant' }, [table]);
     grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
-    const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of physical inputs' })]);
+    const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of axioms and constants' })]);
     key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));
     const input = K.el('input', { type: 'search', placeholder: 'Find a result, M or P code',
       'aria-label': 'Filter results by title, M or P code, or MapID' });
@@ -125,17 +127,17 @@
   }
 
   StatusPage.add({
-    id: 'axioms', order: 5, short: 'Physical inputs by result', tableLabel: 'Compact list',
-    title: 'Which physical inputs does each proof use?',
+    id: 'axioms', order: 5, short: 'Axioms by result', tableLabel: 'Compact list',
+    title: 'Which axioms and constants does each proof use?',
     lede({ model }) {
       const range = prefix => window.MapIds.codeRange(model.nodes, prefix);
-      return 'The columns show the <a href="../info/#axioms">' + model.axioms.length +
-        ' physics axioms (' + range('A') + ')</a> and ' + model.constants.length + ' constants (' + range('C') + '). ' +
-        'A filled dot marks a physical input used by the Lean proof. A ring marks a connection found only on the map. ' +
-        'Select a result or column heading to open it on the map.';
+      return 'The columns show the <a href="../#lean-axioms">standard Lean axioms (' + range('L') + ')</a>, ' +
+        '<a href="../info/#axioms">physics axioms (' + range('A') + ')</a> and constants (' + range('C') + '). ' +
+        'Filled cells show inputs used in the proof. Select a result or a column heading to open it on the map.';
     },
-    how: 'The index follows each result’s theorem through arguments, definitions and earlier proofs. ' +
-      'A marks a physics axiom and C marks a constant. The map excludes proofs that refer to experimental conditions.',
+    how: 'Lean reports the logical axioms used by each theorem. The index traces physics axioms and constants ' +
+      'through arguments, definitions and earlier proofs. An outlined cell marks a link found only on the map. ' +
+      'Proofs that depend on experimental conditions remain in the theorem audit.',
     render(el, ctx) {
       if (!ctx.model.results.length || !ctx.model.axioms.length) {
         el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));

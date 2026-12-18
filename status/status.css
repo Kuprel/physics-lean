@@ -78,7 +78,7 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .viz .controls{display:flex;gap:.4rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .btn{font:600 .8rem/1 var(--font-display);color:var(--ink);background:var(--surface);border:1px solid var(--rule);
   border-radius:7px;padding:.45rem .65rem;cursor:pointer}
-.btn:hover:not(:disabled){border-color:var(--axis);background:var(--hover)}
+.btn:hover:not(:disabled,[aria-pressed="true"]){border-color:var(--axis);background:var(--hover)}
 .btn:disabled{cursor:default;color:var(--muted)}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .btn:focus-visible,.toc a:focus-visible{outline:2px solid var(--c-checked);outline-offset:2px}
@@ -94,7 +94,7 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .viz .empty{font:500 .95rem/1.5 var(--font-display);color:var(--muted);padding:2rem 0}
 .viz .error{font:500 .9rem/1.5 var(--font-mono);color:var(--c-open);white-space:pre-wrap}
 
-/* The physical input matrix keeps the headers and result names in view. */
+/* The input matrix keeps the headers and result names in view. */
 [data-proof="standard"]{--proof:var(--proved);--wash:var(--proved-wash)}
 [data-proof="strict"]{--proof:var(--c-checked);--wash:var(--c-checked-wash)}
 [data-proof="pr"]{--proof:var(--other);--wash:var(--other-wash)}
@@ -106,17 +106,17 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .proof-filters .btn{display:inline-flex;align-items:center;gap:.4rem;min-height:36px}
 .proof-filters b{font-variant-numeric:tabular-nums}
 .proof-filters [data-proof]:not([data-proof=""])::before{content:"";width:.72rem;height:.72rem;
-  background:var(--wash);border:1.5px solid var(--proof);border-radius:3px}
+  background:var(--proof);border:1px solid var(--proof);border-radius:2px}
 .proof-count{display:block;margin:.55rem 0;color:var(--muted);font:500 .82rem/1.4 var(--font-display);font-variant-numeric:tabular-nums}
 /* The page scrolls through all results. Keep input names below the sticky navigation. */
-.matrix-scroll{border:1px solid var(--rule);border-radius:8px;--label:26%}
+.matrix-scroll{border:1px solid var(--rule);border-radius:8px;--label:25%}
 .matrix-scroll:focus-visible{outline:2px solid var(--c-checked);outline-offset:-2px}
 .axiom-matrix{table-layout:fixed;border-spacing:0;width:100%;font:500 .8rem/1.25 var(--font-display);font-variant-numeric:tabular-nums}
 .axiom-matrix th,.axiom-matrix td{padding:0;text-align:center;border-bottom:1px solid var(--grid)}
 .axiom-matrix td,.axiom-matrix thead th:not(:first-child){border-left:1px solid var(--grid)}
 .axiom-matrix thead,#axioms table.data th{position:sticky;top:var(--toc-height,3rem);z-index:2}
-.axiom-matrix thead th{background:var(--bg);border-color:var(--rule);font-size:clamp(.625rem,.86vw,.76rem)}
-.axiom-matrix thead th a{padding-inline:0}
+.axiom-matrix thead th{background:var(--bg);border-color:var(--rule);font-size:clamp(.625rem,.81vw,.78rem)}
+.axiom-matrix thead th a{padding-inline:0;font:600 1em/1.25 var(--font-mono);letter-spacing:-.025em}
 #axioms tbody a{scroll-margin-top:calc(var(--toc-height,3rem) + 4rem)}
 #axioms table.data{overflow-wrap:anywhere}
 #axioms table.data th{white-space:normal}
@@ -128,19 +128,23 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .axiom-matrix a:hover,.axiom-matrix a:focus-visible{text-decoration:underline;outline-offset:-2px}
 .axiom-matrix tbody th[scope=row]{font-weight:500;background:var(--surface);border-left:3px solid var(--proof)}
 .axiom-matrix tbody th a{padding:.38rem .5rem .38rem 0;overflow-wrap:anywhere}
-.axiom-matrix tbody tr[data-proof]:is(:hover,:focus-within)>*{background:var(--wash)}
+.axiom-matrix tbody tr[data-proof]:is(:hover,:focus-within)>:not(.lean){background:var(--wash)}
 .matrix-group th{text-align:left;background:var(--bg)}
 .matrix-group span{display:block;position:sticky;left:0;width:var(--label);text-align:left;padding:.55rem .65rem}
-.matrix-mark{display:inline-block;width:.61rem;height:.61rem;border-radius:50%;vertical-align:middle}
-.axiom-matrix .lean .matrix-mark{background:var(--c-checked)}
-.axiom-matrix .map .matrix-mark{border:1.5px solid var(--muted)}
+.axiom-matrix :is(thead th,tbody td).group-start{border-left:2px solid var(--axis)}
+.axiom-matrix td.lean{background:var(--proof);print-color-adjust:exact}
+.axiom-matrix td.map{box-shadow:inset 0 0 0 2px var(--muted)}
+.axiom-matrix td:is(.lean,.map):hover{outline:2px solid var(--ink);outline-offset:-2px}
 .matrix-key{margin-top:.65rem;font:500 .82rem/1.5 var(--font-display)}
 .matrix-key summary{cursor:pointer;width:max-content}
 .matrix-key div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.3rem 1rem;margin:.65rem 0}
 .tip{overflow-wrap:anywhere}
-@media screen and (max-width:68rem){
+@media screen and (max-width:74rem){
+  .matrix-scroll{--label:19vw}
+}
+@media screen and (max-width:64rem){
   .matrix-scroll{overflow-x:auto;--label:clamp(9.25rem,25vw,17rem);scroll-padding-left:var(--label)}
-  .axiom-matrix{min-width:calc(var(--label) + 49rem)}
+  .axiom-matrix{min-width:calc(var(--label) + 52rem)}
 }
 @media(max-width:640px){
   .proof-tools input,.proof-tools select{font-size:1rem;width:100%}

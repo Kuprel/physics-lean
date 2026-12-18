@@ -20,6 +20,7 @@ test('the ledger covers every selected proof and its exact upstream sources', ()
     assert.equal(i.proofStatus, n.code[0] === 'M' ? 'standard' : 'strict', n.id);
     assert.equal(i.hasFoundation, n.code[0] === 'P');
     const logical = STANDARD.flatMap((_, j) => r.logical & (1 << j) ? ['L' + (j + 1)] : []);
+    assert.deepEqual(i.logicalAxioms.map(id => m.byId[id].code), logical, n.id);
     const roots = [...i.ancestors].filter(id => m.byId[id].k !== 'pr').map(id => m.byId[id].code);
     assert.deepEqual(new Set(roots), new Set([...logical, ...r.inputs]), n.id);
     if (n.code[0] === 'M') for (const id of i.ancestors)
@@ -42,6 +43,19 @@ test('losing evidence at one proof propagates through every downstream branch', 
     assert.equal(bad.info[n.id].proofStatus === 'pr', affected, n.id);
     if (affected) assert.equal(bad.info[n.id].strict, false);
   }
+});
+
+test('Status decodes only the logical axioms recorded for the exact theorem', () => {
+  const opts = graph();
+  const n = opts.nodes.find(n => n.code === 'M1');
+  const record = opts.status.proofAudit.results[n.id];
+  for (const [logical, expected] of [[5, ['l1', 'l3']], [2, ['l2']], [0, []], [8, []], [undefined, []]]) {
+    record.logical = logical;
+    assert.deepEqual(build(opts).info[n.id].logicalAxioms, expected);
+  }
+  record.logical = 7;
+  record.proof = 'math/Other:alternate';
+  assert.deepEqual(build(opts).info[n.id].logicalAxioms, []);
 });
 
 test('a stale declaration or extra logical axiom never receives a verified color', () => {

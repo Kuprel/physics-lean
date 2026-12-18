@@ -52,17 +52,24 @@
   // itself tell us whether an input is a physical or model assumption.
   const STANDARD = ['propext', 'Classical.choice', 'Quot.sound'];
   const verified = e => ['proof', 'premise', 'numerical', 'logical'].includes(e.kind);
-  function proofStatus(n, audit, roots, physical, complete) {
+  // Decode the axiom audit separately from the graph. A path drawn on the
+  // map cannot supply a missing logical dependency in the Status matrix.
+  function logicalInputs(n, audit) {
+    if (n.k !== 'pr') return null;
+    const r = audit?.results?.[n.id];
+    if (!r || r.proof !== n.mainProof || !Number.isInteger(r.logical) || r.logical < 0 || r.logical > 7 ||
+        !Array.isArray(audit.standard) || audit.standard.length !== STANDARD.length ||
+        !STANDARD.every((a, i) => audit.standard[i] === a)) return null;
+    return STANDARD.flatMap((_, i) => r.logical & (1 << i) ? ['l' + (i + 1)] : []);
+  }
+  function proofStatus(n, audit, roots, logical, physical, complete) {
     if (n.k !== 'pr') return n.k;
     const r = audit?.results?.[n.id];
-    if (!complete || !r || r.proof !== n.mainProof || n.lean?.length !== 1 || n.lean[0] !== r.proof ||
-        !Number.isInteger(r.logical) || r.logical < 0 || r.logical > 7 || !Array.isArray(r.inputs) ||
-        !Array.isArray(r.arguments) || r.arguments.some(tag => !r.inputs.includes(tag)) ||
-        !Array.isArray(audit.standard) || audit.standard.length !== STANDARD.length ||
-        !STANDARD.every((a, i) => audit.standard[i] === a)) return 'pr';
+    if (!complete || !logical || n.lean?.length !== 1 || n.lean[0] !== r.proof ||
+        !Array.isArray(r.inputs) || !Array.isArray(r.arguments) || r.arguments.some(tag => !r.inputs.includes(tag))) return 'pr';
     if (physical.length !== r.inputs.length || new Set(physical).size !== physical.length ||
         !physical.every(id => r.inputs.includes(id.toUpperCase()))) return 'pr';
-    const expected = [...physical, ...STANDARD.flatMap((_, i) => r.logical & (1 << i) ? ['l' + (i+1)] : [])];
+    const expected = [...physical, ...logical];
     if (expected.length !== roots.size || !expected.every(id => roots.has(id))) return 'pr';
     if (/^M[1-9]\d*$/.test(n.code) && r.proof.startsWith('math/') && !physical.length) return 'standard';
     if (/^P[1-9]\d*$/.test(n.code) && r.proof.startsWith('physics/') &&
@@ -180,7 +187,8 @@
         });
       const checked = [...u.arrows].every(verified);
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
-      const kind = proofStatus(n, status.proofAudit, roots, physical,
+      const logical = logicalInputs(n, status.proofAudit);
+      const kind = proofStatus(n, status.proofAudit, roots, logical, physical,
         whole && checked && (!physical.length || hasFoundation));
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
@@ -188,7 +196,7 @@
         debts: above.filter(d => need.has(d.key)),
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
-        leanAxioms, constants, axiomPaths, hasFoundation, whole,
+        logicalAxioms: logical || [], leanAxioms, constants, axiomPaths, hasFoundation, whole,
         strict: kind === 'strict', proofStatus: kind,
         _above: above
       };
@@ -257,6 +265,7 @@
 
     return {
       nodes, byId, edges, up, down, info, results, debts, unproven, ledger, PARTS, DEBT_TYPES, LINK_KINDS, partOf,
+      logic: nodes.filter(n => n.k === 'logic'),
       axioms: nodes.filter(n => n.k === 'ax'), constants: nodes.filter(n => n.k === 'constant'),
       counts: {
         boxes: nodes.length,
