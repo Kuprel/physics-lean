@@ -898,6 +898,7 @@ import math.HyperbolicLowerOrder
 import math.HyperbolicOrthant
 import math.HyperbolicPrimitive
 import math.HyperbolicRefinement
+import math.HyperbolicResponse
 import math.HyperbolicStability
 import math.HyperbolicStencil
 import math.IdentifiedChannels
@@ -1333,6 +1334,7 @@ import math.OperatorSmearing
 import math.OpticalCarrier
 import math.OpticalCorrection
 import math.OpticalDensity
+import math.OpticalEnergy
 import math.OpticalEvent
 import math.OpticalHierarchy
 import math.OpticalIntensity

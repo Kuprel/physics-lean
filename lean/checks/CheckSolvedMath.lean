@@ -42,6 +42,8 @@ import math.CurvedSpacetimeMaxwell
 import math.ThetaRotor
 import math.OpticalNormalization
 import math.OpticalDensity
+import math.HyperbolicResponse
+import math.OpticalEnergy
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -629,3 +631,10 @@ open Theory
 #print axioms WKB.Chart.volume_rate
 #print axioms WKB.Chart.packet_div
 #print axioms WKB.Chart.packet_d
+
+-- 28c. maxwell-geometric-optics, pointwise response of the exact evolution
+#print axioms Hyperbolic.stable_zero
+#print axioms Hyperbolic.local_stability
+#print axioms WKB.energy_equation
+#print axioms WKB.Chart.packet_defect
+#print axioms WKB.exact_state
