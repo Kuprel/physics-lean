@@ -1,6 +1,6 @@
 import CheckMatched
 import CheckSlide
-import CheckRates
+import CheckCutoff
 import CheckCuts
 import CheckPanels
 

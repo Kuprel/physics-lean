@@ -125,6 +125,14 @@ The unresolved direction is to **find** a successful test with
 $n\le S d_N$ along the required sequences. The lower bound does not
 assert that the test ever succeeds.
 
+[CheckCutoff](CheckCutoff.lean) gives the same obstruction in terms of
+the bare Wilson coefficient. If $b=2 b_0>0$ is the slope in the public
+normalization, every fixed $0<c<1/b$ eventually satisfies
+$\exp(c\beta(N,m))<n$ for every successful test. The proof checks that
+the measured slope and the slope in the renormalization group history
+coincide. It gives no bound between the two leading exponential scales
+that could control a subleading factor growing with $N$.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
