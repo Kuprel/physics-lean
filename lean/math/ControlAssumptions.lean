@@ -4,7 +4,7 @@ import math.ObservableControls
 # Prescribed labels and reachable representatives
 
 Only the weaker sectorwise rule is preserved by arbitrary refinements.
-A11 requires one label on the pure states. Reachable representatives
+The single-sector condition requires one label on the pure states. Reachable representatives
 depend separately on the topology of the control presentation.
 -/
 namespace Theory.ControlAssumptions
@@ -105,7 +105,7 @@ theorem faithful [TopologicalSpace G] [CompactSpace G]
 
 open ObservableControls in
 /-- In the observable presentation this is unconditional. The
-identification uses the original image, so it also preserves A10. -/
+identification uses the original image, so it also preserves closedness. -/
 theorem reduced {K : Set W} (stable : ∀ g, σ g '' K = K) :
     Lifts (action σ stable) := by
   intro u hu

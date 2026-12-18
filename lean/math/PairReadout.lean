@@ -5,7 +5,7 @@ import math.CompleteReadouts
 
 Order the four readout cells as 01, 10, 00, 11. First omit 01 and
 then omit the restriction of 10 to that three-level face. This determines
-an embedding of the bit without asking for a separate A15 instance
+an embedding of the bit without asking for a separate face identification
 for the coarse-grained disagreement test.
 -/
 namespace Theory.PairReadout

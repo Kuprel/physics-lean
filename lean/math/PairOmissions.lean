@@ -5,9 +5,9 @@ import math.JointOutcomes
 # The two nested faces used to extend a pair change
 
 Take a complete recorded readout in order 00, 01, 10, 11. Drop 00,
-then drop either 01 or 11 on that same three-level face. A15 and A16
-identify the two images and A17 extends changes through both inclusions.
-A18 for a control preserving only the final face is kept explicit.
+then drop either 01 or 11 on that same three-level face. The face and test
+conditions identify both images. Controls extend through both inclusions.
+Restriction of a control preserving only the final face is a separate condition.
 -/
 namespace Theory.PairOmissions
 noncomputable section

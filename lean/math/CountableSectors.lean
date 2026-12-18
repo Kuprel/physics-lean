@@ -4,7 +4,7 @@ import math.ObservableReconstruction
 /-!
 # Countably many prescribed labels and observable orbits
 
-A10 makes the minimum distance to a fixed target attainable. As the
+Compactness makes the minimum distance to a fixed target attainable. As the
 initial state varies this distance is continuous. The weaker sectorwise rule implies that it
 takes at most one value per label, so on a connected pure boundary with
 countably many labels its only value is zero.

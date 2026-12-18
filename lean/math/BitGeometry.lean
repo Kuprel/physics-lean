@@ -3,8 +3,7 @@ import math.OperationalProperties
 /-!
 # Finite bit geometry from the operational tests
 
-Use A1 on the full probability tables of the very same bit as A7 and
-A8. The test projection preserves mixtures. Only the affine span of
+Take convex mixtures of the full probability tables of a bit. The test projection preserves mixtures. Only the affine span of
 the projected states has to contain a ball. Repeated tests and constant
 coordinates can make the ambient interior empty.
 -/
@@ -16,7 +15,7 @@ variable {S B J T U : Type*} (E : Experiment S B J T U)
   {n : ℕ} (tests : Fin n → U)
 
 /-- The preparation and test part of the bit experiment. The identity
-suffices here because A1 refers only to the state set. -/
+suffices here because convexity concerns just the state set. -/
 def tables : Operations (U → ℝ) where
   states := range E.bit
   effects := range (fun u : U => (LinearMap.proj u : Module.Dual ℝ (U → ℝ)))

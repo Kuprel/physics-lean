@@ -8,7 +8,7 @@ import math.SectorContinuity
 
 There is a single affine chart for all preparations and tests. The
 existence of an available discriminator for antipodal states uses the
-attainment part of A12. We do not assume every valid rule is available.
+attainment of the discrimination endpoints. We do not assume every valid rule is available.
 -/
 namespace Theory
 noncomputable section

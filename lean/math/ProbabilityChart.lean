@@ -5,7 +5,7 @@ import math.ReconstructionInputs
 # A calibrated weighted chart from measured bit probabilities
 
 Use the laboratory total as the first coordinate. Reduce the actual
-A7 probabilities to their affine span and homogenize this reduction.
+the separating probabilities to their affine span and homogenize this reduction.
 The bit chart is then compact, full dimensional and normalized in exactly
 the laboratory units. No normalization of an independently chosen chart
 is inferred.
@@ -17,7 +17,7 @@ open Set StateCount Apart StateFromTests WeightedReachability Symmetries
 variable {A : StateCount.System} (w : Weight A)
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- H007 for an existing chart is equivalent to matching just the total. -/
+/-- Calibration of an existing chart is equivalent to matching just the total. -/
 theorem unit_iff {S : Set V} (C : WeightedChart A S) :
     C.coords '' base w = (fun v => ((1:ℝ),v)) '' S ↔
       ∀ x ∈ base w, (C.coords x).1 = 1 := by

@@ -2,11 +2,11 @@ import math.OperationalFaces
 import math.OrderedLaboratories
 
 /-!
-# Realizing the joint table in laboratory coordinates (H008 and H029)
+# Realizing the joint table in laboratory coordinates
 
 Only the four recorded outcome probabilities are compared with the
-experiment. A6 realizes the marginal, joint and total entries. These
-linear functions together give the table map. A9 makes it faithful.
+experiment. Grouping outcomes realizes the marginal, joint and total entries. These
+linear functions together give the table map. Tomographic separation makes it faithful.
 In the new coordinates tests are accepted only when an original effect
 has exactly the same readings on physical preparations.
 -/

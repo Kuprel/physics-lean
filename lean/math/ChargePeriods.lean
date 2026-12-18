@@ -82,7 +82,6 @@ theorem one_copy (p : ∃ q e, l.Perm (family q e)) (first : flat A l 0) (second
   classify (A := A) (B := B) p (m := 1) zero_lt_one
     (by simpa [copies] using first) (by simpa [copies] using second)
 
-
 theorem repeated_periods (hm : 0 < m) {q e : ℝ}
     (first : flat A (copies m (family q e)) 0) (second : flat B (copies m (family q e)) 1) :
     ∀ k ∈ copies m (family q e), ∃ n, rotation k.Y (2 * Real.pi * area n) = 1 := by
@@ -131,3 +130,16 @@ theorem contrasts_alone_insufficient :
 
 end
 end Theory.ChargePeriods
+
+namespace Theory.ArrayReadings
+open Charges AnomalyTraces ChiralMeasure PolarizationRates ChargeTests
+variable {A B : ArrayProbe}
+
+theorem flux_family {m : ℕ} (hm : 0 < m) {q r : ℝ}
+    (pickup : TorusReadings.Paired A B (copies m (family q r))) :
+    Consistent (family q r) := by
+  obtain ⟨a,b⟩ := ChiralArrays.flux_of_periods pickup
+    (ChargePeriods.repeated_periods hm pickup.first pickup.second)
+  exact FluxPump.gauge_anomaly_cancellation hm a b
+
+end Theory.ArrayReadings

@@ -5,7 +5,7 @@ import math.GasLightSheet
 # Local flux estimates and the operational capture test
 
 A finite-increment inequality yields the pointwise rate. In the gas
-model the spectral floor can be obtained from A22. For a finite code
+model the spectral floor follows from the energy bound. For a finite code
 alphabet it suffices to realize a single transfer for the largest code.
 -/
 namespace Theory.FluxCalibration

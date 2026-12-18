@@ -1,0 +1,36 @@
+import math.PhysicalReachability
+import physics.WeightedReachability
+
+namespace Theory.PhysicalReachability
+noncomputable section
+open Set ModelOperations Axioms AffineControlCharts
+
+variable {V W I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (O : Operations V)
+
+variable (a : V →ᵃ[ℝ] W) (mix : A1 O) (sep : InjOn a O.states)
+    (hi : (interior (a '' O.states)).Nonempty)
+
+/-- A reduced affine model needs no additional path or orbit data. -/
+def model (mix : A1 O) (sep : InjOn a O.states) (hi : (interior (a '' O.states)).Nonempty) :
+    Chart O (operators O) (a '' O.states) where
+  read := a
+  mix := mix
+  separate := sep
+  image := rfl
+  reduced := (Convex.affine_image a mix).interior_nonempty_iff_affineSpan_eq_top.mp hi
+  allowed := available O
+
+/-- The state-span convention holds for the project's weighted systems
+by WeightedReachability.spans. PureTransport is applied to the physical states,
+before changing coordinates. -/
+theorem given_pure_state_reachability (span : Submodule.span ℝ O.states = ⊤)
+    (a11 : PureTransport (operators O) O.states) :
+    let C := model O a mix sep hi
+    BijOn a (O.states.extremePoints ℝ) ((a '' O.states).extremePoints ℝ) ∧
+    (∀ u v : range (operators O), ∀ p : Path (C.realize u) (C.realize v),
+      (∀ t, p t ∈ range C.realize) → ∃! q : Path u v, ∀ t, C.realize (q t) = p t) ∧
+    C.Transitive :=
+  (model O a mix sep hi).given_pure_state_reachability span a11
+end
+end Theory.PhysicalReachability

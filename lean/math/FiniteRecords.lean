@@ -7,7 +7,7 @@ The recorded effects are built by appending one bit at a time. No
 agreement with matrix entries is postulated. The first measurement
 selects the pole, which is fixed by both port conventions. The tensor
 product rule then identifies all diagonal readings, even on correlated
-preparations. A6 is used only to group the recorded outcomes.
+preparations. Grouping the recorded outcomes suffices.
 -/
 namespace Theory
 noncomputable section

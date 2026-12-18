@@ -5,8 +5,8 @@ import math.WeightedTables
 # Calibration of a selected face
 
 The omitted outcome and the embedding must refer to the same experiment.
-A15 identifies the state set, A16 handles the tests, and A17 and A18
-identify the actions seen on that set. The mismatch calculation below
+Face identification determines the states and tests. Extension and
+restriction determine the actions seen on that set. The mismatch calculation below
 identifies which outcome has to be omitted for the shared bit face.
 -/
 namespace Theory.OperationalFaces

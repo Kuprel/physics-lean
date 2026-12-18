@@ -30,7 +30,7 @@ def odds (L : Frame) (ω : ℝ) := D.test (D.prepare (signal B w L ω))
 theorem probability (L : Frame) (ω : ℝ) : odds D B w L ω ∈ Set.Icc (0:ℝ) 1 :=
   O.valid _ D.available (D.possible _)
 
-/-- A19 on actual detector events. The reference frame is included
+/-- Frame agreement on detector events. The reference frame is included
 alongside the allowed observers, for each positive frequency. -/
 def protocol (L : {L : Frame // observer L ∨ L = 1}) (ω : Set.Ioi (0:ℝ)) (_ : Unit) :=
   odds D B w L.val ω.val

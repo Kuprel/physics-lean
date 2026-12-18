@@ -13,7 +13,7 @@ namespace Theory.BinaryDiscrimination
 noncomputable section
 open Set StateCount ModelOperations Reconstruction PairTables
 
-/-- The endpoint clause of A12, also useful in isolation. -/
+/-- Exact attainment at the two endpoints of a binary test. -/
 abbrev Attains {W : Type*} [AddCommGroup W] [Module ℝ W] (O : Operations W) :=
   OperationalProperties.Attainment O
 

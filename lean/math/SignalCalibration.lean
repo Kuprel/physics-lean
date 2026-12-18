@@ -5,7 +5,7 @@ import math.PhotonSource
 # Signal access and changes of inertial coordinates
 
 A speed bound is an inclusion. Saturation in every direction, plus
-relaying, gives the reverse inclusion. A19 transfers the order when
+relaying, gives the reverse inclusion. Frame agreement transfers the order when
 the same event pair can be tested by the two coordinate systems.
 -/
 namespace Theory.SignalCalibration

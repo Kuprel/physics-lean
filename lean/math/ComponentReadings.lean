@@ -96,3 +96,15 @@ theorem product (x : SpectralBoost.Mom) (a b : ℂ) :
 end ComponentReadings
 end
 end Theory
+
+namespace Theory.ComponentReadings
+open LaboratoryLimit LocalVacuum HistoryReadings
+variable {A ι F : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
+  [AddCommGroup F] [Module ℂ F] {L : Lab A ι F} {z : State A}
+  (w : HistoryReadings.Presentation L) (T : Translates z (histories w))
+
+include T in
+theorem vacuum_motion (t u : ℝ) :
+    motion z (histories w) t u z.vacuum = z.vacuum := by
+  rw [State.vacuum,shifted z _ T,map_one]
+end Theory.ComponentReadings

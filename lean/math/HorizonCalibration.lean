@@ -88,7 +88,7 @@ section Modular
 open ModularSpectrum
 
 /-- Any nonzero central charge in this modular spectrum requires an
-infinite state index. A22 also allows finite spectra. -/
+infinite state index. The lower bound also allows finite spectra. -/
 theorem infinite {ι : Type*} {c : ℝ} (S : Spectrum ι c) : Infinite ι := by
   classical
   refine ⟨fun finite => ?_⟩

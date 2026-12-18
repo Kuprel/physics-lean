@@ -8,7 +8,7 @@ import math.MatrixLabs
 Use the usual density matrices, all effects and the ordinary tensor
 table for every system. Give the controls only the identity at each
 size and fix the label to be the state coordinate. This is a choice of
-data permitted by the earlier sectorwise version of A11. In particular the omissions
+data permitted by sectorwise reachability. In particular the omissions
 range over *all* complete distinguishing readouts, and the experiments
 use the very preparations and tests on which reconstruction fails.
 -/
@@ -19,7 +19,7 @@ open QuantumCone QuantumOperations MatrixLabs IdentityControls
 open scoped ComplexOrder Kronecker NNReal
 
 /-- The fixed neutral pair has unit radii. Every screen halves the
-positive signal. A25 allows the inverse first power. -/
+positive signal. The response is proportional to the inverse distance. -/
 def neutral : StaticTest Unit Unit where
   pair := ()
   sourceCharge _ := 0

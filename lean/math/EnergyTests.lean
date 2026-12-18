@@ -4,7 +4,7 @@ import math.StaticExperiments
 /-!
 # Spectral tests for field and action models
 
-The floor in A22 is per generator. Keep the generator fixed as the
+The energy floor is per generator. Keep the generator fixed as the
 number of copies or the amplitude of a classical trial grows. An
 additive offset or a sublinear error in the copy energy is harmless.
 -/

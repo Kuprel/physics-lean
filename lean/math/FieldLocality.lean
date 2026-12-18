@@ -5,8 +5,8 @@ import math.LabInterference
 /-!
 # Spacelike locality from binary field experiments
 
-The field clause of A20 compares readings before and after a controllable
-change. It asks for a link only if the readings differ. A21 bounds these
+The locality condition compares readings before and after a controllable
+change. It asks for a link only if the readings differ. A finite propagation speed bounds these
 same links. Neither premise mentions a commutator or an exchange sign.
 -/
 namespace Theory

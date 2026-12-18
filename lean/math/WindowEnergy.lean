@@ -4,7 +4,7 @@ import math.ObserverSpectrum
 /-!
 # The energy origin of a filtered state
 
-A22 supplies a floor for each generator. To locate it, it suffices to
+Suppose each generator has a lower bound. To locate it, it suffices to
 be able to prepare a second copy of any state with no positive
 interaction cost. The infimum argument also works with arbitrarily
 small positive errors, without eigenvectors at the infimum.

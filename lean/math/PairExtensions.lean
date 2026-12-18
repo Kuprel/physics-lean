@@ -3,8 +3,8 @@ import math.OperationalFaces
 /-!
 # Extending a change while preserving an intermediate face
 
-Restrict a physical pair operation to the bit by A18. Extend back in
-two steps by A17, through the face excluding 00. This supplies the
+Restrict a physical pair operation to the bit by restriction to the face. Extend back in
+two steps, through the face excluding 00. This supplies the
 precise extension used in SwapCnot when the nested embeddings are
 calibrated to the indicated faces.
 -/

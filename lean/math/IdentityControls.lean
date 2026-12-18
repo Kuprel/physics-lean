@@ -7,7 +7,7 @@ import math.BitTestLimits
 Changing the available transformations leaves every preparation, effect
 and joint experiment unchanged. Fix each pure state's own coordinate as
 its sector. The former sectorwise rule, idle extension, pair access
-and both directions of the omission law still hold. A11 rules out
+and both directions of the omission law still hold. Transitivity on all pure states rules out
 this family even if one chooses a different label for every state.
 -/
 namespace Theory.IdentityControls

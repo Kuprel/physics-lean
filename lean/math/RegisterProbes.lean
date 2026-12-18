@@ -1,7 +1,7 @@
 import math.RegisterReadout
 
 /-!
-# Finite calibration for the register hypotheses H009–H019
+# Finite calibration of register observations
 
 At each width a basis can be selected from the product density matrices.
 The same finite list works for weights, individual probabilities, complete
@@ -57,7 +57,7 @@ theorem physical (localStates : ∀ k, ∀ a ∈ densities (Fin 2),
   simp only [read] at h
   rwa [matrix_injective T b n (eq.trans h.symm)]
 
-/-- H018 and H019 for any real linear output space. -/
+/-- Comparison on a basis for any real linear output space. -/
 theorem on_basis {W : Type*} [AddCommGroup W] [Module ℝ W] (f g : E →ₗ[ℝ] W) :
     (Products T b (n := n) fun x => f x = g x) ↔
       ∀ i, f (basis T b n i) = g (basis T b n i) := by
@@ -69,7 +69,7 @@ theorem on_basis {W : Type*} [AddCommGroup W] [Module ℝ W] (f g : E →ₗ[ℝ
     rw [(basis T b n).ext h]
     exact fun _ _ _ _ => rfl
 
-/-- H013 and H015 reduce to normalization of finitely many products. -/
+/-- The weight is determined by normalization of finitely many products. -/
 theorem weight_iff (w : Apart.Weight (F (size n))) :
     (Products T b (n := n) fun x => w.total x = (matrix T b n x).trace.re) ↔
       ∀ i, w.total (basis T b n i) = 1 := by
@@ -80,7 +80,7 @@ theorem weight_iff (w : Apart.Weight (F (size n))) :
   change (w.total _ = (matrix T b n (basis T b n i)).trace.re) ↔ _
   rw [trace_one,Complex.one_re]
 
-/-- H014 and H016 follow from Hermiticity and just the real
+/-- Correlations follow from Hermiticity and just the real
 Pauli correlations on the finite input basis. -/
 theorem correlations (C : E →ₗ[ℝ] M)
     (hermitian : ∀ i, (C (basis T b n i)).IsHermitian)

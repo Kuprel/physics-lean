@@ -3,7 +3,7 @@ import math.OperationalProperties
 /-!
 # Exact tests in calibrated charts
 
-A12 supplies one exact discriminator for each pair admitting arbitrarily
+Suppose we have one exact discriminator for each pair admitting arbitrarily
 small error. This is weaker than full closure. Removing the constant
 half test preserves every perfect discriminator and all approximations.
 -/

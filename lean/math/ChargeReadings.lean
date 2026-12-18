@@ -2,7 +2,7 @@ import math.TorusReadings
 import math.StaticResponse
 
 /-!
-# Charged species and static exchange from the A19 family scan
+# Charged species and static exchange from a family scan
 
 Charges in the scan are in units of one weak transition. The two
 members of a weak pair cannot both have charge magnitude below 1/2.

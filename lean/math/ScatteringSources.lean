@@ -6,7 +6,7 @@ import math.PhotonSource
 # Scattering amplitudes and static channel tests
 
 Separate the existence of a solution for an already specified process
-from the identification of a measured amplitude. A25 observes a tail.
+from the identification of a measured amplitude. The static test observes a tail.
 It does not specify which channel carries the tail.
 -/
 namespace Theory.ScatteringSources

@@ -5,7 +5,7 @@ import math.CausalFrames
 /-!
 # From a record-transfer experiment to light signals and frame order
 
-No chart is supplied as a bijection. The speed limit in A21 may be a
+No chart is supplied as a bijection. The assumed speed limit may be a
 loose upper bound. Take the maximum of the measured speeds and use
 replay to realize its entire boundary. Relays give the interior.
 An order test then distinguishes the boundary from the interior without
@@ -299,3 +299,12 @@ theorem velocities : lab.speeds = Set.Icc 0 1 := by
 end RecordSignals.Example
 end
 end Theory
+
+namespace Theory.RecordSignals
+variable {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A recorded pair at positive time separation for which a signal cannot be sent. -/
+def Gap (D : Experiment F X E) : Prop :=
+  ∃ i x y, 0 < (D.chart i y - D.chart i x).2 ∧ ¬ D.can i x y
+
+end Theory.RecordSignals

@@ -5,7 +5,7 @@ import math.PureReachability
 
 Use the image of the devices in the affine symmetry group. A path
 in this group records exactly the observable control at each time.
-A11 connects all pure pairs in this same group.
+Transitivity by paths connects all pure pairs in this same group.
 -/
 namespace Theory.ObservableControls
 noncomputable section

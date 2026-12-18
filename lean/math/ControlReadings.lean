@@ -2,9 +2,9 @@ import math.ControlAssumptions
 import math.OrderedLaboratories
 
 /-!
-# Recovering control paths from probabilities (H004–H006)
+# Recovering control paths from probabilities
 
-For an A10 image, a separating list of probabilities after each control
+For a closed image, a separating list of probabilities after each control
 determines the operator topology. If the original device topology is
 induced by these readings, even a nonfaithful presentation admits a
 continuous section fixing the identity. A finer topology on the device
@@ -44,7 +44,7 @@ end Device
 
 variable [FiniteDimensional ℝ V] {n : ℕ} (p : Fin n → V →ᵃ[ℝ] ℝ)
 
-/-- The readings from the original A7 tests after a given operation. -/
+/-- The readings from the original separating tests after a given operation. -/
 def readings (S : Set V) (u : range ρ) (x : S) (i : Fin n) : ℝ := p i (u.val x)
 
 variable (stable : ∀ g, ρ g '' S = S) (shape : FiniteShape S)
@@ -55,7 +55,7 @@ variable [TopologicalSpace G]
 include stable shape sep
 
 omit stable shape sep [FiniteDimensional ℝ V] in
-/-- H006 requires device names to be distinguishable. -/
+/-- Distinguish device names by their action on the states. -/
 theorem faithful [T0Space G]
     (measured : IsInducing (readings ρ p S ∘ rangeFactorization ρ)) :
     Function.Injective ρ := by

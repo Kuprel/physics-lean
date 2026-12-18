@@ -1,6 +1,6 @@
-name = "FromAxioms"
+name = "Theory"
 version = "0.1.0"
-defaultTargets = ["FromAxioms"]
+defaultTargets = ["math", "physics"]
 
 [[require]]
 name = "mathlib"
@@ -8,8 +8,13 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.0"
 
 [[lean_lib]]
-name = "FromAxioms"
-
-[[lean_lib]]
 name = "math"
 globs = ["math.+"]
+
+[[lean_lib]]
+name = "physics"
+globs = ["physics.+"]
+
+[[lean_lib]]
+name = "problems"
+roots = ["problems.math.UnsolvedTargets", "problems.math.EvaporationCountermodel", "problems.physics.UnsolvedTargets", "problems.physics.GravitationalCoupling"]

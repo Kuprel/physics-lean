@@ -5,8 +5,7 @@ import math.MeasuredCircuits
 /-!
 # Limits of physical tests in the original finite laboratory
 
-The reconstruction uses the approximation and discrimination clauses
-of A12. Once the effects have been identified, convergence on a finite
+The reconstruction uses test approximation and exact discrimination. Once the effects have been identified, convergence on a finite
 basis of actual preparations suffices for an exact, unique limiting test.
 -/
 namespace Theory

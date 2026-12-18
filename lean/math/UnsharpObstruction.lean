@@ -7,9 +7,9 @@ import math.SourceReconstruction
 
 Use the actual density matrices, unitary controls, product experiments
 and noisy tests of one family. All ordered local records are included.
-A15–A18 are implications for a complete distinguishing readout. There is
+The omission conditions require a complete distinguishing readout. There is
 no such readout in this model at any size above one. This is exactly
-where the new attainment clause of A12 excludes the example.
+where the exact discrimination condition excludes the example.
 -/
 namespace Theory.UnsharpLaboratory
 noncomputable section

@@ -3,8 +3,8 @@ import math.CalibratedPair
 /-!
 # Control settings and the transfer of sharp outcomes
 
-H027 is automatic for a measured affine response following a control.
-H028 follows when the A11 actions are implemented
+A control pulls an affine response back to another affine response.
+The face argument uses actions implemented
 in the same calibrated coordinates. The proof of unique sharp outcomes
 itself uses neither hypothesis.
 -/

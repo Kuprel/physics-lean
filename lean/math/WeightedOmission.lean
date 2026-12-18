@@ -4,7 +4,7 @@ import math.OperationalFaces
 /-!
 # From the normalized omission experiment to a weighted face
 
-A15 fixes the zero set on normalized states. Normalization then
+The omission condition fixes the zero set on normalized states. Normalization then
 determines the embedding on the entire cone and even its span. The
 omitted outcome must be observable somewhere for the face to be
 proper. For disagreement of a pair this follows from the two opposite

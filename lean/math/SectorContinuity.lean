@@ -1,11 +1,11 @@
 import math.SectorReadings
 
 /-!
-# The sector hypotheses H001–H003
+# Continuity of sector labels
 
 Continuity of discrete labels on all mixtures is very restrictive.
-A11 gives continuity on pure inputs and connectedness of the pure
-states directly. The local resolution and bit geometry arguments also
+A single orbit connected by paths gives a connected pure
+boundary with a constant label. The local resolution and bit geometry arguments also
 apply to the weaker sectorwise condition.
 -/
 namespace Theory.SectorContinuity
@@ -27,7 +27,7 @@ theorem constant_iff {X : Type*} [TopologicalSpace X] [TotallyDisconnectedSpace 
 
 variable {V G : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {S : Set V}
 
-/-- H002 from a local probability gap. Test choice may depend on
+/-- Local constancy from a local probability gap. Test choice may depend on
 both preparations. No connectedness or regularity of the labels is used. -/
 theorem pure (label : V → I) (inside : (interior S).Nonempty)
     (gap : Resolved S label) : ContinuousOn label (S.extremePoints ℝ) := by
@@ -70,7 +70,7 @@ theorem orbit (mix : Convex ℝ S) (stable : ∀ g, ρ g '' S = S)
   exact h
 
 omit [TopologicalSpace I] in
-/-- H003. If the chart has at most one dimension the two specified
+/-- If the chart has at most one dimension the two specified
 points exhaust the pure states. Otherwise the full boundary is connected. -/
 theorem boundary [FiniteDimensional ℝ V] (shape : FiniteShape S) (mix : Convex ℝ S)
     (yes : BitAxioms.SureYesIsUnique S) (stable : ∀ g, ρ g '' S = S)
@@ -87,7 +87,7 @@ theorem boundary [FiniteDimensional ℝ V] (shape : FiniteShape S) (mix : Convex
     · exact yk
   rwa [← sub.antisymm back]
 
-/-- An injective labelling satisfies the weaker sectorwise rule and can defeat H002,
+/-- An injective labelling satisfies the weaker sectorwise rule and can fail to be locally constant,
 even on a connected pure boundary. -/
 theorem obstruction [TotallyDisconnectedSpace I] (label : V → I)
     (inj : Function.Injective label) (conn : IsPreconnected (S.extremePoints ℝ))

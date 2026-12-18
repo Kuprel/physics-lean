@@ -4,7 +4,7 @@ import math.PhotonFromStability
 /-!
 # What the source predicates determine about a free photon
 
-A22 is a bound on spectra. For a variational model each trial energy,
+Assume a spectral lower bound. For a variational model each trial energy,
 including a common vacuum offset, must majorize some spectral energy.
 This comparison is weaker than requiring trials to be eigenstates.
 -/

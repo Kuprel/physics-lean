@@ -1,0 +1,64 @@
+# Lean refactoring roadmap
+
+Put the most general provable statement in [lean/math](lean/math/). Use
+[lean/physics](lean/physics/) to show how the physical premises and independent
+numerical inputs meet its hypotheses. Keep only the parts specific to a
+particular problem in [lean/problems](lean/problems/).
+
+## Refactoring progress
+
+The table records the 18 December 2026 verification pass. Counts exclude
+the two `All.lean` files unless indicated. Use [the registry](lean/results.tsv)
+for the identifiers currently in the source tree.
+
+| Direction | Verified result | Follow-up |
+|---|---|---|
+| Physics → math | The math library reached 2,066 modules and 251,907 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,297 named math proofs passed this check. |
+| Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
+| Problems → math | The first pass extracted 197 proofs from four OQM projects. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
+| Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Extract integrated flux arguments. |
+| Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
+| Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
+| Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
+| Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
+| Verification | All 2,284 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,104 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+
+The reconstruction distinguishes the bit from the pair. Composition follows
+from the operations model. The bit inverse follows from its group action.
+Recovering the pair inverse uses closure of the **pair** controls, spanning
+states and separating tests. The alternative proof takes pair reversibility
+directly. A mathematical reconstruction alone makes no claim that any given
+laboratory satisfies its hypotheses.
+
+## Full roadmap
+
+| Step | Work | Completion criterion |
+|---:|---|---|
+| 1 | Organize the foundation | Keep `math/`, `physics/`, `problems/` and `checks/` under `lean/`. Use Lake configuration for the roots. Remove the deprecated directory and temporary reports. |
+| 2 | Organize problems | Split mathematical and physical targets. Use `lean/problems/math/oqm/{solved,unsolved}/` with OQM codes. Keep both A60 developments together. |
+| 3 | Extract reusable mathematics from problems | A general theorem can be imported without importing an OQM project, a specific conjecture or a physics module. |
+| 4 | Extract reusable physics from problems | General physical deductions have explicit premises in the physics foundation. The final problem statement and its particular application remain together. |
+| 5 | Split physics proofs | Factor out generic algebra, geometry, probability and analysis. Keep the proof that the physical data satisfy the mathematical hypotheses in physics. |
+| 6 | Derive what can be proved about each axiom | Prove the mathematical part, identify any model conditions and retain only the physical claim that still needs an input. |
+| 7 | Minimize the physical premises | Test implications between individual clauses. Remove a premise only with a proof showing what replaces it. Record stronger assumptions and the limits of counterexamples. |
+| 8 | Extract mathematics from source nodes | Move independently defined mathematical objects and proven consequences into math. Check the entire dependency chain. |
+| 9 | Derive experimental conditions | Use existing axioms for the actual experiment wherever possible. Replace duplicate conditions with theorems and update downstream proofs. |
+| 10 | Isolate independent constants | Give each external numerical input a C number in [the registry](lean/results.tsv). Derive conversions, combinations and bounds elsewhere. Use variables for quantities that do not require a fixed input. |
+| 11 | Revise the remaining axioms | Combine equivalent formulations, separate logically independent claims and number any genuinely new physical premises. State exactly what each experiment assumes. |
+| 12 | Delete the old source collection | Keep the obsolete source collection and its imports out of the project. Only logical axioms, explicit physical premises and independent constants count as sources. |
+| 13 | Renumber the physical axioms | Order by subject and dependency. Update declarations, references, documentation and checks together. Old numbers need not be preserved. |
+| 14 | Connect fields through pure mathematics | Link quantum mechanics, field theory, electrodynamics, relativity, gravitation and statistical mechanics by sharing proofs of evolution, symmetry and conservation laws. Verify the links in math before using any physical predicate or numerical input. |
+| 15 | Repeat the passes | Revisit problems, physical applications and assumptions after each extraction. Look for further proofs that now share a common argument. |
+| 16 | Verify the whole repository | Build both foundations, both sets of problem statements and the standalone projects. Run the logical axiom and dependency checks, including private helpers and definitions. |
+| 17 | Check identifiers | Register L1–L3, the final A and C sets and a single U series for open targets. Match open OQM targets to existing U entries before adding any. |
+| 18 | Update navigation and documentation | Keep [the organization note](lean/ORGANIZATION.md), [Lean instructions](lean/README.md), [the registry](lean/results.tsv) and [the problem list](todo.txt) consistent with the sources. |
+| 19 | Publish the verified work | Review the scoped diff, record checks and remaining limitations, then commit and push. Keep unrelated changes separate. |
+| 20 | Revisit theorem selection later | Leave M and P unassigned during refactoring. Afterward review important theorems and lemmas for the map, aiming for fewer than 1,000 selected results. Open targets use U only. Map selection and layout are separate work. |
+
+## Using the roadmap
+
+Apply [the placement rule](lean/ORGANIZATION.md) after each pass.
+Run the [Lean checks](lean/README.md) before publishing. Keep mathematical
+and physical questions separate in the four sections of [todo.txt](todo.txt).
+Select the next foundational results by their use in other proofs, including
+both solved lists. Coordinate changes to the map separately.

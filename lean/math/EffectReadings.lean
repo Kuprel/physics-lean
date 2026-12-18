@@ -1,13 +1,13 @@
 import math.LaboratoryCalibration
 
 /-!
-# Compactness and the operational test hypotheses H020–H027
+# Compactness and the set of available tests
 
-On a spanning state space with A12, compactness of the observed tests
+On a spanning state space with uniform test approximation, compactness of the observed tests
 is equivalent to exact test closure. The proof uses a basis chosen from
 the preparations. A compact setting space can then be constructed.
 A finite list of fixed tests preceded only by onto controls cannot
-supply A12 on a nonempty normalized system.
+approximate every admissible response on a nonempty normalized system.
 -/
 namespace Theory.EffectReadings
 noncomputable section
@@ -23,7 +23,7 @@ theorem mixtures (full : Complete O) : measurement_mixtures O := by
   intro x hx
   exact (convex_Icc (0:ℝ) 1) (O.valid e he hx) (O.valid f hf hx) hp hq sum
 
-/-- H022 follows from completeness even when the preparations span
+/-- Completeness allows mixtures even when the preparations span
 only a proper subspace. -/
 theorem compact (full : Complete O) : IsCompact (readings O '' O.effects) := by
   have eq : O.effects = {e : Module.Dual ℝ W | MapsTo e O.states (Icc (0 : ℝ) 1)} :=
@@ -31,7 +31,7 @@ theorem compact (full : Complete O) : IsCompact (readings O '' O.effects) := by
   rw [eq]
   exact valid_readings O.states
 
-/-- H024 and H026 for a compact parameter space of measured responses.
+/-- Continuous settings for a compact parameter space of measured responses.
 This parameterizes the observations. -/
 theorem settings (spans : Submodule.span ℝ O.states = ⊤)
     (hc : IsCompact (readings O '' O.effects)) :

@@ -32,8 +32,8 @@ theorem convex_of_image {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {S : Set V}
 
-/-- This is a separate condition on available tests. A12 requires exact
-attainment only for discrimination of two preparations. -/
+/-- This is a separate condition on available tests. Exact discrimination of two
+preparations is a weaker requirement. -/
 def UniformClosure {W : Type*} [AddCommGroup W] [Module ℝ W]
     (states : Set W) (tests : Set (Module.Dual ℝ W)) : Prop :=
   ∀ e : Module.Dual ℝ W, Set.MapsTo e states (Set.Icc 0 1) →

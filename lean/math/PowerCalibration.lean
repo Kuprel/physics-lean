@@ -1,4 +1,4 @@
-import math.PowerTails
+import math.StaticBounds
 
 /-!
 # Calibrating a family of power laws
@@ -60,6 +60,16 @@ theorem power_calibration (k j : ℕ) :
     refine ⟨1,one_pos,fun _ _ => ?_⟩
     rw [mul_one]
     exact inverse_power _
+
+end
+end Theory.StaticExperiments
+
+namespace Theory.StaticExperiments
+noncomputable section
+
+/-- A power law of arbitrary strength with transparent screens. -/
+def scaledPower (k : ℕ) (a : ℝ) : StaticTest Unit Unit :=
+  response (fun r => a * r⁻¹ ^ k) (fun r => a * r⁻¹ ^ k)
 
 end
 end Theory.StaticExperiments

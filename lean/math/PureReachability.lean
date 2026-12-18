@@ -3,7 +3,7 @@ import math.BitGeometry
 /-!
 # Pure preparations and paths of realized controls
 
-The topology in A11 is that of the operator image. This is the group
+The topology for paths is that of the operator image. This is the group
 of distinguishable actions. The embedding in the affine symmetry group
 preserves and reflects paths. Lifting to a particular device presentation
 is a separate question.

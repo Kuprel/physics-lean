@@ -6,7 +6,7 @@ import math.ReconstructionInputs
 # Observable pair controls in a measured chart
 
 All available affine changes fix the center once the local rotations
-are present. Taking linear parts therefore loses no action, and A11
+are present. Taking linear parts therefore loses no action, and the path condition
 applies directly to the operator image of the measured pair group.
 -/
 namespace Theory.PairOperators

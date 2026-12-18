@@ -1,0 +1,330 @@
+id	declaration	file	note
+L1	propext	checks/AuditMath.lean	Propositional extensionality
+L2	Classical.choice	checks/AuditMath.lean	Classical choice
+L3	Quot.sound	checks/AuditMath.lean	Soundness of quotients
+A1	Theory.Axioms.A1	physics/Axioms.lean	Mixtures of normalized preparations
+A2	Theory.Axioms.A2	physics/Axioms.lean	Tests after a reversible change
+A3	Theory.Axioms.A3	physics/Axioms.lean	Grouping outcomes of a calibrated readout
+A4	Theory.Axioms.A4	physics/Axioms.lean	Separation by the chosen finite list of bit tests
+A5	Theory.Axioms.A5	physics/Axioms.lean	Existence of two distinct bit preparations
+A6	Theory.Axioms.A6	physics/Axioms.lean	Closure of the observed bit coordinates
+A7	Theory.Axioms.A7	physics/Axioms.lean	Uniform approximation of each valid bit effect
+A8	Theory.Axioms.A8	physics/Axioms.lean	Attainment of arbitrarily accurate binary discrimination
+A9	Theory.Axioms.A9	physics/Axioms.lean	Joint preparation with prescribed marginals
+A10	Theory.Axioms.A10	physics/Axioms.lean	A conditional state reproduces all tests of a positive-probability outcome
+A11	Theory.Axioms.A11	physics/Axioms.lean	Local tomography of joint preparations
+A12	Theory.Axioms.A12	physics/Axioms.lean	Closure of the actual control image
+A13	Theory.Axioms.A13	physics/Axioms.lean	A path of actual controls transports one pure preparation to another
+A14	Theory.Axioms.A14	physics/Axioms.lean	Extending a register operation by an idle bit
+A15	Theory.Axioms.A15	physics/Axioms.lean	Acting on the second bit with the first left idle
+A16	Theory.Axioms.A16	physics/Axioms.lean	Pair controls with spectators
+A17	Theory.Axioms.A17	physics/Axioms.lean	Faithful embedding of the smaller state space
+A18	Theory.Axioms.A18	physics/Axioms.lean	The embedded image is exactly the omitted-outcome face
+A19	Theory.Axioms.A19	physics/Axioms.lean	Restriction of tests to a face
+A20	Theory.Axioms.A20	physics/Axioms.lean	Extension of changes from a face
+A21	Theory.Axioms.A21	physics/Axioms.lean	Restriction of changes preserving a face
+A22	Theory.Axioms.A22	physics/Axioms.lean	Agreement on the same experiment across frames
+A23	Theory.Axioms.A23	physics/Axioms.lean	Forward time for controlled influences
+A24	Theory.Axioms.A24	physics/Axioms.lean	A uniform finite bound on signal speeds
+A25	Theory.Axioms.A25	physics/Axioms.lean	Measurability of a scalar clock
+A26	Theory.Axioms.A26	physics/Axioms.lean	A lower bound for each generator spectrum
+A27	Theory.Axioms.A27	physics/Axioms.lean	Repeatable preparations with sublinear excess per copy
+A28	Theory.Axioms.A28	physics/Axioms.lean	Nonnegative acceleration of a neutral pair
+A29	Theory.Axioms.A29	physics/Axioms.lean	Decay of the bare signal at large separation
+A30	Theory.Axioms.A30	physics/Axioms.lean	An inverse power lower bound for the tail
+A31	Theory.Axioms.A31	physics/Axioms.lean	A common lower fraction under shielding
+A32	Theory.Axioms.A32	physics/SignalAxioms.lean	Joint event records distinguish events
+A33	Theory.Axioms.A33	physics/SignalAxioms.lean	A shared chart position permits a local handoff
+A34	Theory.Axioms.A34	physics/SignalAxioms.lean	Two successive transfers can be relayed
+A35	Theory.Axioms.A35	physics/SignalAxioms.lean	An attainable speed is positive
+A36	Theory.Axioms.A36	physics/SignalAxioms.lean	The set of attainable speeds is closed
+A37	Theory.Axioms.A37	physics/SignalAxioms.lean	An observed trip can be replayed at its speed in any direction
+A38	Theory.Axioms.A38	physics/SignalAxioms.lean	The measured rest mass is positive
+A39	Theory.Axioms.A39	physics/SignalAxioms.lean	A timelike displacement has a rest frame
+A40	Theory.Axioms.A40	physics/SignalAxioms.lean	The rest action adds over consecutive durations
+A41	Theory.Axioms.A41	physics/SignalAxioms.lean	The unit rest action fixes the mass scale
+A42	Theory.Axioms.A42	physics/ChannelAxioms.lean	Isolation of an interaction by screening
+A43	Theory.Axioms.A43	physics/ChannelAxioms.lean	Transverse contrast of a collision probe
+A44	Theory.Axioms.A44	physics/ChannelAxioms.lean	Nonzero transfers use available collision links
+A45	Theory.Axioms.A45	physics/ChannelAxioms.lean	The final cell reading matches the net transfer
+A46	Theory.Axioms.A46	physics/ChannelAxioms.lean	Attainable profiles approach a common equilibrium
+A47	Theory.Axioms.A47	physics/ResponseAxioms.lean	Work is a potential difference
+A48	Theory.Axioms.A48	physics/ResponseAxioms.lean	The zero-frequency force agrees with the static response
+A49	Theory.Axioms.A49	physics/ResponseAxioms.lean	Force changes linearly with squared frequency
+A50	Theory.Axioms.A50	physics/ResponseAxioms.lean	The response solves the equilibrium equation
+A51	Theory.Axioms.A51	physics/ResponseAxioms.lean	The heavy operator obeys a lower norm bound
+A52	Theory.Axioms.A52	physics/ResponseAxioms.lean	The coupling gain product is bounded by one
+A53	Theory.Axioms.A53	physics/FieldAxioms.lean	A recorded binary change detects a controlled link
+A54	Theory.Axioms.A54	physics/FieldAxioms.lean	A change of fringe probability detects a controlled link
+A55	Theory.Axioms.A55	physics/FieldAxioms.lean	The tagged sites are simultaneous in the chosen frame
+A56	Theory.Axioms.A56	physics/FieldAxioms.lean	The tagged sites have positive spatial separation
+A57	Theory.Axioms.A57	physics/FieldAxioms.lean	The tagged remote insertion admits the given adjoint
+A58	Theory.Axioms.A58	physics/FieldAxioms.lean	The ordered particle correlation has its calibrated value
+A59	Theory.Axioms.A59	physics/FieldAxioms.lean	The reversed correlation has its calibrated antiparticle value
+A60	Theory.Axioms.A60	physics/FieldAxioms.lean	A designated tagged insertion is accessible to local pulse controls
+A61	Theory.Axioms.A61	physics/SpectrumAxioms.lean	Disjoint spectral bins have countably additive counts
+A62	Theory.Axioms.A62	physics/SpectrumAxioms.lean	Compact spectral windows have finite counts
+A63	Theory.Axioms.A63	physics/SpectrumAxioms.lean	The counter records no negative squared mass
+A64	Theory.Axioms.A64	physics/SpectrumAxioms.lean	Spectral amplitudes are measurable
+A65	Theory.Axioms.A65	physics/SpectrumAxioms.lean	The excitation counter respects constant lower comparisons
+A66	Theory.Axioms.A66	physics/SpectrumAxioms.lean	The excitation counter respects constant upper comparisons
+A67	Theory.Axioms.A67	physics/HistoryAxioms.lean	Cauchy convergence of the measured refinements
+A68	Theory.Axioms.A68	physics/HistoryAxioms.lean	Frequency counts are finite on compact sets
+A69	Theory.Axioms.A69	physics/HistoryAxioms.lean	The absolute first spectral moment is finite
+A70	Theory.Axioms.A70	physics/HistoryAxioms.lean	Compact spectral windows give achievable energy samples
+A71	Theory.Axioms.A71	physics/HistoryAxioms.lean	Increasing frequency windows reproduce the clock reading
+A72	Theory.Axioms.A72	physics/HistoryAxioms.lean	A source can be implemented with positive operational margin
+A73	Theory.Axioms.A73	physics/HistoryAxioms.lean	Composition can preserve the smaller operational margin
+A74	Theory.Axioms.A74	physics/HistoryAxioms.lean	Translation by an available duration costs at most that much margin
+A75	Theory.Axioms.A75	physics/HistoryAxioms.lean	The source alphabet includes an idle operation
+A76	Theory.Axioms.A76	physics/HistoryAxioms.lean	Translated source words approximate the laboratory on its reference vector
+A77	Theory.Axioms.A77	physics/HistoryAxioms.lean	The reference preparation has positive weight at joint zero energy
+A78	Theory.Axioms.A78	physics/ComponentAxioms.lean	Source operators distinguish component labels
+A79	Theory.Axioms.A79	physics/ComponentAxioms.lean	Reversal of a smearing is involutive
+A80	Theory.Axioms.A80	physics/ComponentAxioms.lean	Taking the adjoint reverses a smeared source
+A81	Theory.Axioms.A81	physics/ComponentAxioms.lean	Adjunction preserves the multiset of free and paired indices
+A82	Theory.Axioms.A82	physics/ComponentAxioms.lean	The measured momentum distribution has polynomial growth
+A83	Theory.Axioms.A83	physics/ComponentAxioms.lean	Squared packet norm gives the integrated intensity
+A84	Theory.Axioms.A84	physics/ComponentAxioms.lean	Component boosts preserve squared norm
+A85	Theory.Axioms.A85	physics/ComponentAxioms.lean	Boost transport has the stated component gain
+A86	Theory.Axioms.A86	physics/ComponentAxioms.lean	A component silent on the vacuum has finite bin integrals
+A87	Theory.Axioms.A87	physics/ComponentAxioms.lean	Increasing momentum bins recover the measured second moment
+A88	Theory.Axioms.A88	physics/ComponentAxioms.lean	A test excites the selected component
+A89	Theory.Axioms.A89	physics/ComponentAxioms.lean	The longitudinal probe product reproduces the calibrated transform
+A90	Theory.Axioms.A90	physics/ComponentAxioms.lean	The designated probe is fixed by reversal
+A91	Theory.Axioms.A91	physics/ComponentAxioms.lean	The probe supports lie in the prescribed spacelike configuration
+A92	Theory.Axioms.A92	physics/ComponentAxioms.lean	The Fourier probe has the calibrated transverse Gaussian envelope
+A93	Theory.Axioms.A93	physics/ComponentAxioms.lean	Paired pulse controls preserve inner products
+A94	Theory.Axioms.A94	physics/ComponentAxioms.lean	A paired scan resolves the difference of the two insertions
+A95	Theory.Axioms.A95	physics/ComponentAxioms.lean	A paired scan resolves the phase-shifted sum of the two insertions
+A96	Theory.Axioms.A96	physics/ComponentAxioms.lean	The measured spacelike margin dominates a pair of support points
+A97	Theory.Axioms.A97	physics/ScalarAxioms.lean	A polynomial weight makes the scalar packet measure integrable
+A98	Theory.Axioms.A98	physics/ScalarAxioms.lean	Scalar intensity is the integrated squared amplitude
+A99	Theory.Axioms.A99	physics/ScalarAxioms.lean	Boosts preserve scalar intensity
+A100	Theory.Axioms.A100	physics/ScalarAxioms.lean	A transverse half turn preserves scalar intensity
+A101	Theory.Axioms.A101	physics/ScalarAxioms.lean	Spanning property of the time slice sources
+A102	Theory.Axioms.A102	physics/ScalarAxioms.lean	Finite samples converge to the specified distant reading
+A103	Theory.Axioms.A103	physics/ScalarAxioms.lean	The sampling grid resolves the integrand almost everywhere
+A104	Theory.Axioms.A104	physics/ScalarAxioms.lean	One integrable envelope dominates all samples
+A105	Theory.Axioms.A105	physics/ScalarAxioms.lean	Regulated kernels are integrable on the tested patch
+A106	Theory.Axioms.A106	physics/ScalarAxioms.lean	The measured residual converges to the smooth remainder
+A107	Theory.Axioms.A107	physics/ScalarAxioms.lean	Timelike point samples agree within the packet resolution
+A108	Theory.Axioms.A108	physics/ScatteringAxioms.lean	The external momenta lie on the specified mass shells
+A109	Theory.Axioms.A109	physics/ScatteringAxioms.lean	Each external leg has an incoming or outgoing sign
+A110	Theory.Axioms.A110	physics/ScatteringAxioms.lean	External momenta are transverse to the chosen null hyperplane
+A111	Theory.Axioms.A111	physics/ScatteringAxioms.lean	One hard event differs from the no-signal reading
+A112	Theory.Axioms.A112	physics/ScatteringAxioms.lean	The external kinetic operators are differentiable at zero
+A113	Theory.Axioms.A113	physics/ScatteringAxioms.lean	The selected output vanishes on the unshifted kinetic range
+A114	Theory.Axioms.A114	physics/ScatteringAxioms.lean	Each preparation extends continuously along its mass shell
+A115	Theory.Axioms.A115	physics/ScatteringAxioms.lean	The external kinetic operator is twice smooth on the measured ray
+A116	Theory.Axioms.A116	physics/ScatteringAxioms.lean	The probe has a positive sensitivity bound
+A117	Theory.Axioms.A117	physics/ScatteringAxioms.lean	A probe correction can halve the error at any target
+A118	Theory.Axioms.A118	physics/ScatteringAxioms.lean	The longitudinal readings are continuous at zero transfer
+A119	Theory.Axioms.A119	physics/ScatteringAxioms.lean	The longitudinal current satisfies the measured Ward relation
+A120	Theory.Axioms.A120	physics/ScatteringAxioms.lean	The polarized source is differentiable at zero transfer
+A121	Theory.Axioms.A121	physics/ScatteringAxioms.lean	The measured branch solves the internal equation locally
+A122	Theory.Axioms.A122	physics/ScatteringAxioms.lean	The measured branch is continuous at the reference input
+A123	Theory.Axioms.A123	physics/ScatteringAxioms.lean	The internal equation is twice smooth at the reference point
+A124	Theory.Axioms.A124	physics/ScatteringAxioms.lean	The detector is twice smooth at the reference point
+A125	Theory.Axioms.A125	physics/ScatteringAxioms.lean	Undriven calibration agrees with the hard multilinear amplitude
+A126	Theory.Axioms.A126	physics/ScatteringAxioms.lean	The two hard-event readings decode to the reference value
+A127	Theory.Axioms.A127	physics/ScatteringAxioms.lean	The trial starts at the measured external state
+A128	Theory.Axioms.A128	physics/ScatteringAxioms.lean	The small-drive kinetic residual tends to the source
+A129	Theory.Axioms.A129	physics/ScatteringAxioms.lean	The reported response agrees locally with the driven trial
+A130	Theory.Axioms.A130	physics/ElectromagneticAxioms.lean	Small surface flux as the measured current
+A131	Theory.Axioms.A131	physics/ElectromagneticAxioms.lean	Detection at arbitrarily long wavelengths
+A132	Theory.Axioms.A132	physics/ElectromagneticAxioms.lean	Emission measures the on-shell Fourier amplitude
+A133	Theory.Axioms.A133	physics/ElectromagneticAxioms.lean	Absorption pairs with the opposite chiral amplitude
+A134	Theory.Axioms.A134	physics/ElectromagneticAxioms.lean	Spin transport preserves the test strength pairing
+A135	Theory.Axioms.A135	physics/ElectromagneticAxioms.lean	Emission intertwines changes of frame
+A136	Theory.Axioms.A136	physics/ElectromagneticAxioms.lean	Absorption is invariant under joint frame transport
+A137	Theory.Axioms.A137	physics/ElectromagneticAxioms.lean	Wave readings are supported on causally related occupied points
+A138	Theory.Axioms.A138	physics/ElectromagneticAxioms.lean	Integrated wave readings converge to the antisymmetric detector signal
+A139	Theory.Axioms.A139	physics/ChargeAxioms.lean	Every measured multiplet has a colour state
+A140	Theory.Axioms.A140	physics/ChargeAxioms.lean	Every measured multiplet has a weak component
+A141	Theory.Axioms.A141	physics/ChargeAxioms.lean	Each multiplet has one of the two handedness signs
+A142	Theory.Axioms.A142	physics/ChargeAxioms.lean	The magnitude of each measured third component is at most one half
+A143	Theory.Axioms.A143	physics/ChargeAxioms.lean	Weak transitions occur only in left-handed multiplets
+A144	Theory.Axioms.A144	physics/ChargeAxioms.lean	The family has fifteen measured states
+A145	Theory.Axioms.A145	physics/ChargeAxioms.lean	One left-handed weak multiplet is colourless
+A146	Theory.Axioms.A146	physics/ChargeAxioms.lean	The two scans pair up to a possible unmatched upper colourless state
+A147	Theory.Axioms.A147	physics/ChargeAxioms.lean	There is no removable opposite-handed singlet pair
+A148	Theory.Axioms.A148	physics/InteractionAxioms.lean	A spin-frame scan balances the two diagonal weights
+A149	Theory.Axioms.A149	physics/InteractionAxioms.lean	A lone two-form with scalar spectators has no detected component
+A150	Theory.Axioms.A150	physics/InteractionAxioms.lean	Charge rotations preserve the calibrated unit signal
+A151	Theory.Axioms.A151	physics/InteractionAxioms.lean	Derivatives of a detected coefficient act on fields
+A152	Theory.Axioms.A152	physics/InteractionAxioms.lean	A blank coefficient has zero signal
+A153	Theory.Axioms.A153	physics/InteractionAxioms.lean	Reversing a Yukawa vertex conjugates its reading
+A154	Theory.Axioms.A154	physics/InteractionAxioms.lean	A driven vertex has at least one field
+A155	Theory.Axioms.A155	physics/InteractionAxioms.lean	Source readouts add under superposition
+A156	Theory.Axioms.A156	physics/InteractionAxioms.lean	The signal along each one-dimensional drive is measurable
+A157	Theory.Axioms.A157	physics/InteractionAxioms.lean	The weak vacuum doublet is nonzero
+A158	Theory.Axioms.A158	physics/InteractionAxioms.lean	The weak drive has a nonzero response
+A159	Theory.Axioms.A159	physics/InteractionAxioms.lean	The weak drive has constant gain
+A160	Theory.Axioms.A160	physics/InteractionAxioms.lean	The hypercharge drive has constant gain
+A161	Theory.Axioms.A161	physics/InteractionAxioms.lean	Distinct quark modes can be separated by a threshold
+A162	Theory.Axioms.A162	physics/InteractionAxioms.lean	The neutral parent has positive mass
+A163	Theory.Axioms.A163	physics/InteractionAxioms.lean	The mixing map preserves norm
+A164	Theory.Axioms.A164	physics/InteractionAxioms.lean	Each neutral channel rate is weighted by its squared amplitude
+A165	Theory.Axioms.A165	physics/MetricAxioms.lean	The decoder recovers a transformed reference drive
+A166	Theory.Axioms.A166	physics/MetricAxioms.lean	The same decoder recovers the drive in the new frame
+A167	Theory.Axioms.A167	physics/MetricAxioms.lean	At nonzero momentum the drive is differentiable at zero amplitude
+A168	Theory.Axioms.A168	physics/MetricAxioms.lean	The response has five joint derivatives at the origin
+A169	Theory.Axioms.A169	physics/MetricAxioms.lean	On symmetric drives the skew response has at most quadratic size
+A170	Theory.Axioms.A170	physics/MetricAxioms.lean	On symmetric drives the flux imbalance has at most quadratic size
+A171	Theory.Axioms.A171	physics/MetricAxioms.lean	One clock spectrum contains the energies of all wave packets
+A172	Theory.Axioms.A172	physics/KineticAxioms.lean	The cell entropy reading is measurable near the observation
+A173	Theory.Axioms.A173	physics/KineticAxioms.lean	Cell populations are locally positive
+A174	Theory.Axioms.A174	physics/KineticAxioms.lean	Cell populations are locally differentiable
+A175	Theory.Axioms.A175	physics/KineticAxioms.lean	One integrable envelope bounds the weighted cell readings
+A176	Theory.Axioms.A176	physics/KineticAxioms.lean	All colliding populations are positive at the observation
+A177	Theory.Axioms.A177	physics/KineticAxioms.lean	Total momentum agrees before and after a collision
+A178	Theory.Axioms.A178	physics/KineticAxioms.lean	The net logarithmic event count is integrable
+A179	Theory.Axioms.A179	physics/KineticAxioms.lean	Weighted flight readings are measurable at each resolution
+A180	Theory.Axioms.A180	physics/KineticAxioms.lean	One integrable envelope bounds all resolutions of the flight test
+A181	Theory.Axioms.A181	physics/KineticAxioms.lean	Flight and collision counters agree in the fine-resolution limit
+A182	Theory.Axioms.A182	physics/KineticAxioms.lean	The freeze-out scan starts at inverse temperature at least three
+A183	Theory.Axioms.A183	physics/KineticAxioms.lean	The bath occupation scale is positive
+A184	Theory.Axioms.A184	physics/KineticAxioms.lean	The reaction rate is positive
+A185	Theory.Axioms.A185	physics/KineticAxioms.lean	The expansion scale is positive
+A186	Theory.Axioms.A186	physics/KineticAxioms.lean	The expansion rate is inversely proportional to squared inverse temperature
+A187	Theory.Axioms.A187	physics/KineticAxioms.lean	Initial abundance is nonnegative
+A188	Theory.Axioms.A188	physics/KineticAxioms.lean	Forward and reverse counts agree at loading
+A189	Theory.Axioms.A189	physics/KineticAxioms.lean	The short-flight discrepancy tends to zero
+A190	Theory.Axioms.A190	physics/KineticAxioms.lean	The measured logarithmic cut bounds the initial populations from below
+A191	Theory.Axioms.A191	physics/KineticAxioms.lean	The initial weighted count fits the contraction budget
+A192	Theory.Axioms.A192	physics/KineticAxioms.lean	The cut is strictly inside the measured ray segment
+A193	Theory.Axioms.A193	physics/KineticAxioms.lean	Gas momenta lie on the measured mass shell
+A194	Theory.Axioms.A194	physics/KineticAxioms.lean	Second moments of the gas are finite in the interior
+A195	Theory.Axioms.A195	physics/KineticAxioms.lean	Short occupation increments satisfy the flux bound
+A196	Theory.Axioms.A196	physics/KineticAxioms.lean	The initial particle count is measurable
+A197	Theory.Axioms.A197	physics/HorizonAxioms.lean	The two measured metric matrices are inverses
+A198	Theory.Axioms.A198	physics/HorizonAxioms.lean	The surface metric is symmetric
+A199	Theory.Axioms.A199	physics/HorizonAxioms.lean	The measured volume density at the centre is one
+A200	Theory.Axioms.A200	physics/HorizonAxioms.lean	The inverse metric at the centre agrees with the calibrated frame
+A201	Theory.Axioms.A201	physics/HorizonAxioms.lean	The generator vanishes at the centre
+A202	Theory.Axioms.A202	physics/HorizonAxioms.lean	The first derivative of the generator is the measured normal boost
+A203	Theory.Axioms.A203	physics/HorizonAxioms.lean	Metric variations agree with their boundary work
+A204	Theory.Axioms.A204	physics/HorizonAxioms.lean	Connection variations agree with their boundary work
+A205	Theory.Axioms.A205	physics/HorizonAxioms.lean	A coordinate change varies the density by its divergence
+A206	Theory.Axioms.A206	physics/HorizonAxioms.lean	At least one oriented normal boost has positive rate
+A207	Theory.Axioms.A207	physics/HorizonAxioms.lean	Measured boost rates are parallel along connecting paths
+A208	Theory.Axioms.A208	physics/HorizonAxioms.lean	The radiation pressure coefficient is positive
+A209	Theory.Axioms.A209	physics/HorizonAxioms.lean	The fluid velocity is a unit timelike vector
+A210	Theory.Axioms.A210	physics/HorizonAxioms.lean	The initial velocity is future directed
+A211	Theory.Axioms.A211	physics/HorizonAxioms.lean	The temperature profile is differentiable
+A212	Theory.Axioms.A212	physics/HorizonAxioms.lean	The velocity profile is differentiable
+A213	Theory.Axioms.A213	physics/HorizonAxioms.lean	Relative temperature changes follow the integrated thermal clock
+A214	Theory.Axioms.A214	physics/HorizonAxioms.lean	Relative frequency changes follow the integrated thermal clock
+A215	Theory.Axioms.A215	physics/HorizonAxioms.lean	The observation lasts longer than the thermal period at the lower edge
+A216	Theory.Axioms.A216	physics/HorizonAxioms.lean	The thermal frequency stays above the measured lower edge
+A217	Theory.Axioms.A217	physics/HorizonAxioms.lean	Brightness at a later time is at most twice its earlier value
+A218	Theory.Axioms.A218	physics/HorizonAxioms.lean	Population ratios are given by the measured Boltzmann factor
+A219	Theory.Axioms.A219	physics/HorizonAxioms.lean	Probe information changes converge to the area response
+A220	Theory.Axioms.A220	physics/HorizonAxioms.lean	Probe energy changes converge to the measured heat
+A221	Theory.Axioms.A221	physics/HorizonAxioms.lean	Level correlations are the Gram matrix of packet amplitudes
+A222	Theory.Axioms.A222	physics/HorizonAxioms.lean	A time shift contributes the phase at the measured frequency
+A223	Theory.Axioms.A223	physics/HorizonAxioms.lean	Exterior frequencies are nonnegative
+A224	Theory.Axioms.A224	physics/HorizonAxioms.lean	A half turn conjugates and attenuates the amplitude of each packet
+A225	Theory.Axioms.A225	physics/HorizonAxioms.lean	The exterior amplitude budget is integrable
+A226	Theory.Axioms.A226	physics/HorizonAxioms.lean	Finite exterior bands converge to the time signal
+A227	Theory.Axioms.A227	physics/HorizonAxioms.lean	Level readings are measurable under real scaling of a test
+A228	Theory.Axioms.A228	physics/HorizonAxioms.lean	Equation pulses have zero self-correlation
+A229	Theory.Axioms.A229	physics/HorizonAxioms.lean	Correlations converge locally uniformly along clock orbits
+A230	Theory.Axioms.A230	physics/EntropyAxioms.lean	Individual logarithmic channel scores vary smoothly
+A231	Theory.Axioms.A231	physics/EntropyAxioms.lean	The entropy flux uses a common affine calibration of the channel entropy
+A232	Theory.Axioms.A232	physics/EntropyAxioms.lean	The measured deficit is the limit of scaled finite relative entropies
+A233	Theory.Axioms.A233	physics/EntropyAxioms.lean	The reference response per unit step tends to its calibrated value
+A234	Theory.Axioms.A234	physics/EntropyAxioms.lean	Each storage section lies on its measured ray segment
+A235	Theory.Axioms.A235	physics/EntropyAxioms.lean	Each storage section is measurable
+A236	Theory.Axioms.A236	physics/EntropyAxioms.lean	The slice integral reports the entropy of a uniform tagged register
+A237	Theory.Axioms.A237	physics/EntropyAxioms.lean	The loading history is available in the region
+A238	Theory.Axioms.A238	physics/EntropyAxioms.lean	The loaded horizon fits the area budget
+A239	Theory.Axioms.A239	physics/EntropyAxioms.lean	Loading transfers the entropy of the complete uniform record
+A240	Theory.Axioms.A240	physics/SlabAxioms.lean	The current scan has positive length
+A241	Theory.Axioms.A241	physics/SlabAxioms.lean	The area-weighted entropy density is continuous
+A242	Theory.Axioms.A242	physics/SlabAxioms.lean	The area-weighted longitudinal entropy current is continuous
+A243	Theory.Axioms.A243	physics/SlabAxioms.lean	The time derivative of the weighted density is continuous
+A244	Theory.Axioms.A244	physics/SlabAxioms.lean	The spatial derivative of the weighted current is continuous
+A245	Theory.Axioms.A245	physics/SlabAxioms.lean	The transverse entropy divergence is continuous
+A246	Theory.Axioms.A246	physics/SlabAxioms.lean	The weighted density is differentiable in time
+A247	Theory.Axioms.A247	physics/SlabAxioms.lean	The weighted current is differentiable along the beam
+A248	Theory.Axioms.A248	physics/SlabAxioms.lean	Longitudinal entropy flows forward in the sampled triangle
+A249	Theory.Axioms.A249	physics/SlabAxioms.lean	The weighted current is at most the weighted density
+A250	Theory.Axioms.A250	physics/SlabAxioms.lean	The cut and the transported beam have equal area
+A251	Theory.Axioms.A251	physics/SlabAxioms.lean	The normal component agrees with the entropy flux on the cut
+A252	Theory.Axioms.A252	physics/SlabAxioms.lean	There is no longitudinal entropy flux through the terminal face
+A253	Theory.Axioms.A253	physics/SlabAxioms.lean	The integrated transverse entropy flux sums to zero
+A254	Theory.Axioms.A254	physics/SlabAxioms.lean	The beam uses unit initial area
+A255	Theory.Axioms.A255	physics/SlabAxioms.lean	The initial null expansion vanishes
+A256	Theory.Axioms.A256	physics/SlabAxioms.lean	The measured null energy varies continuously on the segment
+A257	Theory.Axioms.A257	physics/SlabAxioms.lean	The squared shear varies continuously up to the terminal cut
+A258	Theory.Axioms.A258	physics/SlabAxioms.lean	The measured null energy is nonnegative in the interior
+A259	Theory.Axioms.A259	physics/SlabAxioms.lean	The two orientations assign each cell the same initial entropy plus production
+A260	Theory.Axioms.A260	physics/SlabAxioms.lean	The measured stress tensor is continuous
+A261	Theory.Axioms.A261	physics/SlabAxioms.lean	Longitudinal energy flux and momentum density agree
+A262	Theory.Axioms.A262	physics/SlabAxioms.lean	The energy current is differentiable in the longitudinal coordinate
+A263	Theory.Axioms.A263	physics/SlabAxioms.lean	The longitudinal pressure is differentiable in the longitudinal coordinate
+A264	Theory.Axioms.A264	physics/SlabAxioms.lean	The spatial derivative of the energy current is continuous
+A265	Theory.Axioms.A265	physics/SlabAxioms.lean	The spatial derivative of the longitudinal pressure is continuous
+A266	Theory.Axioms.A266	physics/SlabAxioms.lean	The side energy transfer is continuous
+A267	Theory.Axioms.A267	physics/SlabAxioms.lean	The side momentum transfer is continuous
+A268	Theory.Axioms.A268	physics/SlabAxioms.lean	The energy change equals the accumulated net energy transfer
+A269	Theory.Axioms.A269	physics/SlabAxioms.lean	The momentum change equals the accumulated net momentum transfer
+A270	Theory.Axioms.A270	physics/SlabAxioms.lean	No energy current exits through the slab end
+A271	Theory.Axioms.A271	physics/SlabAxioms.lean	The pressure vanishes on the slab end
+A272	Theory.Axioms.A272	physics/SlabAxioms.lean	The integrated difference of the two side transfers sums to zero
+A273	Theory.Axioms.A273	physics/SlabAxioms.lean	The forward scan samples the stress on the outgoing diagonal
+A274	Theory.Axioms.A274	physics/SlabAxioms.lean	The reverse scan samples the same stress in reverse order
+A275	Theory.Axioms.A275	physics/SlabAxioms.lean	The chosen inertial frame minimizes measured total energy
+A276	Theory.Axioms.A276	physics/BoundaryAxioms.lean	Left plane weights are nonnegative
+A277	Theory.Axioms.A277	physics/BoundaryAxioms.lean	Right plane weights are nonnegative
+A278	Theory.Axioms.A278	physics/BoundaryAxioms.lean	The total scaling dimension of the plane vacuum vanishes
+A279	Theory.Axioms.A279	physics/BoundaryAxioms.lean	Left cylinder energies match the exponential coordinate response
+A280	Theory.Axioms.A280	physics/BoundaryAxioms.lean	Right cylinder energies match the exponential coordinate response
+A281	Theory.Axioms.A281	physics/BoundaryAxioms.lean	One regulator cell obeys the quarter-turn cycle identity
+A282	Theory.Axioms.A282	physics/BoundaryAxioms.lean	Finite lattices and finite spectral sums agree as their cutoffs grow independently
+A283	Theory.Axioms.A283	physics/BoundaryAxioms.lean	The normalized boundary action agrees locally with bulk plus angular work
+A284	Theory.Axioms.A284	physics/BoundaryAxioms.lean	The first-order odd part of the bulk response vanishes
+A285	Theory.Axioms.A285	physics/BoundaryAxioms.lean	The measured seam length is continuous at replica number one
+A286	Theory.Axioms.A286	physics/BoundaryAxioms.lean	The reference length is among the admissible lengths
+A287	Theory.Axioms.A287	physics/BoundaryAxioms.lean	No admissible length beats the reference at arbitrarily fine resolution
+C1	Theory.Scales.c_SI	physics/Constants.lean	SI definition, speed of light in vacuum in m/s
+C2	Theory.QEDCoulomb.planckSI	physics/Constants.lean	SI definition, Planck constant in J s
+C3	Theory.QEDCoulomb.chargeSI	physics/Constants.lean	SI definition, elementary charge in C
+C4	Theory.Scales.G_SI	physics/Constants.lean	Measured input, central value of the gravitational constant in m³/(kg s²)
+C5	Theory.QEDCoulomb.permittivitySI	physics/Constants.lean	Adjusted input, central vacuum permittivity in F/m
+C6	Theory.QEDCoulomb.permittivityUncertainty	physics/Constants.lean	Reported standard uncertainty in C5, in F/m
+C7	Theory.Charges.hydrogenMassSI	physics/Constants.lean	Rounded input for the hydrogen example in kg
+C8	Theory.Scales.colliderGeV	physics/Constants.lean	Example setting, collision energy in GeV
+C9	Theory.Edge.radiusSI	physics/Constants.lean	Example setting, horizon radius in m
+U1	UnsolvedTargets.magicStateThreshold	problems/math/UnsolvedTargets.lean	magic-state-threshold
+U2	UnsolvedTargets.zhangYeung	problems/math/UnsolvedTargets.lean	quantum-zhang-yeung
+U3	UnsolvedTargets.wernerEndpoint	problems/math/UnsolvedTargets.lean	werner-distillation
+U4	UnsolvedTargets.areaInequalities	problems/math/UnsolvedTargets.lean	hrt-inequalities
+U5	UnsolvedTargets.toricCodeThreshold	problems/math/UnsolvedTargets.lean	toric-code-threshold
+U6	UnsolvedTargets.kitaevSupersymmetry	problems/math/UnsolvedTargets.lean	kitaev-supersymmetry-restoration
+U7	UnsolvedTargets.atomicScattering	problems/math/UnsolvedTargets.lean	atomic-radiative-decay
+U8	UnsolvedTargets.depolarizing	problems/math/UnsolvedTargets.lean	depolarizing-capacity
+U9	UnsolvedTargets.manyCopyNonlocality	problems/math/UnsolvedTargets.lean	many-copy-nonlocality
+U10	UnsolvedTargets.mooreReadGap	problems/math/UnsolvedTargets.lean	moore-read-gap
+U11	UnsolvedTargets.hubbardDWaveOrder	problems/math/UnsolvedTargets.lean	hubbard-d-wave-order
+U12	UnsolvedTargets.criticalIsing	problems/math/UnsolvedTargets.lean	critical-3d-ising-limit
+U13	UnsolvedTargets.ikktDirections	problems/math/UnsolvedTargets.lean	ikkt-three-extended-directions
+U14	UnsolvedTargets.bfssThermalEnergy	problems/math/UnsolvedTargets.lean	bfss-thermal-energy
+U15	UnsolvedTargets.qed	problems/math/UnsolvedTargets.lean	qed-uv-completion
+U16	UnsolvedTargets.massGap	problems/math/UnsolvedTargets.lean	yang-mills-gap
+U17	UnsolvedTargets.protonDecayFormFactor	problems/math/UnsolvedTargets.lean	proton-decay-form-factor
+U18	UnsolvedTargets.qcd	problems/math/UnsolvedTargets.lean	qcd-confinement
+U19	UnsolvedTargets.scalarMatter	problems/physics/UnsolvedTargets.lean	scalar-dark-matter
+U20	UnsolvedTargets.baryonAsymmetry	problems/physics/UnsolvedTargets.lean	heavy-neutrino-baryogenesis
+U21	UnsolvedTargets.entropyArrow	problems/physics/UnsolvedTargets.lean	cosmic-initial-conditions
+U22	UnsolvedTargets.strongCP	problems/physics/UnsolvedTargets.lean	strong-cp
+U23	UnsolvedTargets.dispersion	problems/physics/UnsolvedTargets.lean	planck-scale-graviton-dispersion
+U24	UnsolvedTargets.evaporationScattering	problems/physics/UnsolvedTargets.lean	black-hole-evaporation-unitarity
+U25	UnsolvedTargets.boundaryCode	problems/physics/UnsolvedTargets.lean	bulk-boundary-stress-matching
+U26	UnsolvedTargets.cosmologicalHorizon	problems/physics/UnsolvedTargets.lean	cosmological-horizon
+U27	UnsolvedTargets.cosmologicalConstantPrediction	problems/physics/UnsolvedTargets.lean	cosmological-constant-prediction
+U28	UnsolvedTargets.cosmologicalConstant	problems/physics/UnsolvedTargets.lean	vacuum-energy-gravity
+U29	UnsolvedTargets.continuousSpinScattering	problems/physics/UnsolvedTargets.lean	continuous-spin-scattering
+U30	UnsolvedTargets.duality	problems/physics/UnsolvedTargets.lean	exact-ads-cft

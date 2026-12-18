@@ -3,7 +3,7 @@ import math.SourceReconstruction
 /-!
 # Running unitary circuits on the reconstructed family
 
-H030–H032 for arbitrary lists of unitary gates, including the empty
+Control and readout for arbitrary lists of unitary gates, including the empty
 circuit. The implementation is unique as an operation on the state
 span. No claim of uniqueness of device names or unitary phases is made.
 -/

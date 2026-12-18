@@ -1,5 +1,9 @@
-Lean hypotheses grouped by derivation
-=====================================
+Historical survey of Lean hypotheses
+====================================
+
+The identifiers, paths and progress notes below describe an earlier version of the
+project. For the current sources, see lean/results.tsv and lean/ORGANIZATION.md.
+Run python3 lean/checks/results.py from the repository root to look up a source.
 
 1,743 theorems and lemmas in 219 modules added after 7c8b617 through 0757bf1.
 2,006 ordinary premises and 2,184 instances, including 383 proposition-valued instances.
@@ -20,12 +24,11 @@ renames x to y. A line marked ×2 uses the condition twice. Structure fields sta
 PROGRESS SINCE THE SNAPSHOT
 ===========================
 
-The numbered entries below preserve the original inventory. For current dependencies, see
-lean/ASSUMPTION_DERIVATIONS.md and FiniteData.finite_quantum_reconstruction
-in lean/FromAxioms/FiniteSources.lean.
+The numbered entries below preserve the original inventory. The laboratory reconstruction
+is now in lean/physics/FiniteSources.lean.
 
 The 22 experiment groups from the last assumption list are checked
-together in lean/CheckAssumptionReadings.lean. The older labels below
+together in lean/checks/CheckAssumptionReadings.lean. The older labels below
 identify the original hypotheses. The new derivations use explicit
 measurements in axioms.txt. The batch tests what follows from those
 measurements, leaving their physical validity as a separate question.

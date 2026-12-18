@@ -4,7 +4,7 @@ import math.WeightedReachability
 # Reachability with the laboratory's own reversible controls
 
 Take all available changes having an available inverse. Their operator
-image is precisely the space on which A11 supplies paths. Every
+image is precisely the space on which the path condition is imposed. Every
 identification below is on preparations, without an assumption that
 arbitrary affine automorphisms can be performed in the laboratory.
 -/

@@ -5,7 +5,7 @@ import math.CalibratedPair
 
 A spanning list can be chosen from the physical pair states, without
 assuming normalized product states exist. Match the four joint cells to
-local tomography just on this list. A5 then fixes the weight everywhere.
+local tomography just on this list. Linearity then fixes the weight everywhere.
 Independent preparations in the cone give physical products with the
 required probabilities.
 -/

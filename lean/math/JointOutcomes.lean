@@ -3,8 +3,8 @@ import math.PairRecords
 /-!
 # From the recorded local tests to the joint readout
 
-The tensor table gives four binary outcome probabilities. A6 for these
-actual records supplies every local yes-yes test. Thus appending a bit
+The tensor table gives four binary outcome probabilities. Grouping these
+records supplies every local yes-yes test. Thus appending a bit
 and calibrating the pair use the same experimental input.
 -/
 namespace Theory.JointOutcomes

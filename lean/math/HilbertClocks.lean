@@ -185,3 +185,26 @@ theorem of_flow (F : Stone.Flow E) :
 end HilbertClocks
 end
 end Theory
+
+namespace Theory.HilbertClocks
+open Set PartOnePremises
+open scoped InnerProductSpace
+noncomputable section
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+def quadrature (D : ℝ → Equiv.Perm E) (t : ℝ) (p : E × E) (re : Bool) :=
+  let z := ⟪move D 0 t p.1,move D 0 t p.2⟫_ℂ
+  Real.sigmoid (if re then z.re else z.im)
+
+def separation (D : ℝ → Equiv.Perm E) (s : ℝ) (p : ℝ × ℝ × E) (y : E) :=
+  Real.sigmoid (dist (move D (p.1+s) (p.2.1+s) p.2.2) y)
+
+variable {D : ℝ → Equiv.Perm E}
+
+theorem probabilities (t : ℝ) (p : E × E) (b : Bool) (a c : ℝ) :
+    quadrature D t p b ∈ Icc (0:ℝ) 1 ∧ separation D t (a,c,p.1) p.2 ∈ Icc (0:ℝ) 1 :=
+  ⟨⟨Real.sigmoid_nonneg _,Real.sigmoid_le_one _⟩,
+    ⟨Real.sigmoid_nonneg _,Real.sigmoid_le_one _⟩⟩
+
+end
+end Theory.HilbertClocks

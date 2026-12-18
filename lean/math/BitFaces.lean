@@ -2,14 +2,14 @@ import math.BitTestLimits
 import math.WeightedTables
 
 /-!
-# Which probability-one faces does A15 determine?
+# Probability-one faces determined by omitting an outcome
 
-A15 fixes the zero face of the specified omitted outcome. This gives
+The omission rule fixes the zero face of the specified omitted outcome. This gives
 a unique sure-yes state for its complement if the embedded system has
 one state. A square with a distinguished corner illustrates why that
 conclusion does not extend to arbitrary tests just by using the same
 embedding. This example satisfies the former sectorwise rule.
-It makes no claim about A11 or a register representation.
+This argument is independent of control paths and register representations.
 -/
 namespace Theory.BitFaces
 noncomputable section
