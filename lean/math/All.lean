@@ -1201,6 +1201,7 @@ import math.ManyBitPauli
 import math.ManyBits
 import math.ManyQubitGroup
 import math.ManyTables
+import math.MarkovAverage
 import math.MassBins
 import math.MassBlocks
 import math.MassCentralCharge
