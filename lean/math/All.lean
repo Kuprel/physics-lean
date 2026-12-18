@@ -812,7 +812,10 @@ import math.IslandTransition
 import math.IsolatedMass
 import math.IsolatedRegion
 import math.IsolatedSlab
+import math.JacobiBlocks
 import math.JacobiEvolution
+import math.JacobiPhase
+import math.JacobiRigidity
 import math.JointFields
 import math.JointMesh
 import math.JointMomentum
@@ -1415,6 +1418,7 @@ import math.QEDParameter
 import math.QEDRadial
 import math.QEDScattering
 import math.QEDSubtracted
+import math.QuadraticMotion
 import math.QuantumChanges
 import math.QuantumChannels
 import math.QuantumCone
@@ -1948,6 +1952,7 @@ import math.SwapCnot
 import math.SwitchInstruments
 import math.SymanzikSector
 import math.Symmetries
+import math.SymplecticFlow
 import math.TableLocality
 import math.TaggedReadings
 import math.TangentScore
@@ -2061,6 +2066,7 @@ import math.UniformEdge
 import math.UniformFourth
 import math.UniformGreen
 import math.UnitaryActions
+import math.UnitaryContinuity
 import math.UnitaryEcho
 import math.UnitarySchur
 import math.Universal
@@ -2107,6 +2113,7 @@ import math.WardResidue
 import math.WardSeries
 import math.WardSubtraction
 import math.WardTraces
+import math.WaveAxis
 import math.WaveCauchy
 import math.WaveHilbert
 import math.WaveImpulse
@@ -2159,10 +2166,14 @@ import math.WernerVisibility
 import math.WeylConstruction
 import math.WeylEquivalence
 import math.WeylGaussian
+import math.WeylLift
 import math.WeylMatrices
 import math.WeylProjection
+import math.WeylPropagator
 import math.WeylScale
 import math.WeylSchrodinger
+import math.WeylTransport
+import math.WeylVacua
 import math.WeylVacuum
 import math.WickEnergy
 import math.WickMoments
