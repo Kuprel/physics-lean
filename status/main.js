@@ -15,9 +15,9 @@
         ['proofs/critical', 'Critical Path', latest.todoCritical],
         ['proofs/assumptions', 'Assumptions', latest.todoAssumptions],
         ['proofs/solved-pure', 'Solved Pure', pure],
-        ['research/unsolved-pure', 'Unsolved Pure', openPure],
+        ['research/unsolved-pure', 'Unsolved Math', openPure],
         ['proofs/solved', 'Solved', latest.todoOtherSolved - pure],
-        ['research/unsolved', 'Unsolved', latest.todoUnsolved - openPure]
+        ['research/unsolved', 'Unsolved Physics', latest.todoUnsolved - openPure]
       ];
       document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
         ...sections.flatMap(([path, title, count]) => count

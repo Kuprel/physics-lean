@@ -26,7 +26,7 @@
     const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (21.5 - maxC) / 2) : 0;
     maxC += 2 * insetPr;
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
-    // Center the two TODO groups on opposite halves of the bottom row.
+    // Give each TODO group space proportional to its number of boxes.
     // Reserve the following row for their headings.
     const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
     const numbered = (a, b) => +(a.code || '').slice(1) - +(b.code || '').slice(1);
@@ -36,8 +36,10 @@
     const slots = new Map();
     const openRow = maxR + 2;
     groups.forEach((group, side) => {
-      const center = W * (side ? 0.75 : 0.25);
-      const step = Math.min(G.NODEW + 76, (W / 2 - 420 - G.NODEW) / Math.max(1, group.length - 1));
+      if (!group.length) return;
+      const width = W * group.length / questions.length;
+      const center = side ? W - width / 2 : width / 2;
+      const step = Math.min(G.NODEW + 76, width / group.length);
       group.forEach((n, i) => slots.set(n.id, {
         x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
         group: side ? 'Unsolved Physics' : 'Unsolved Math', openKind: side ? 'open-physics' : 'open-math',

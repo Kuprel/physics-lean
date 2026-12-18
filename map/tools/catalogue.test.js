@@ -132,8 +132,15 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.ok(nodes.every(n => !n.d?.some(id => visible.includes(id))));
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
-  for (const [i, task] of research.entries())
-    assert.equal(ctx.window.MAP_REGISTRY[task.id], 'U' + (i + 1), task.id);
+  const open = read('../lean/results.tsv').trim().split(/\r?\n/)
+    .filter(row => /^U\d+\t/.test(row)).map(row => row.split('\t'));
+  assert.equal(open.length, research.length);
+  for (const [i, task] of research.entries()) {
+    const code = 'U' + (i + 1);
+    assert.equal(ctx.window.MAP_REGISTRY[task.id], code, task.id);
+    assert.deepEqual(open[i], [code, 'UnsolvedTargets.' + task.target,
+      task.targetFile.slice('lean/'.length), task.id]);
+  }
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   const latest = status.history.at(-1);
   assert.equal(proofs.filter(t => t.section === 'Solved').length, latest.todoOtherSolved - latest.todoSolvedPure);
@@ -150,7 +157,10 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
-  const lines = read('../lean/UnsolvedTargets.lean').split(/\r?\n/);
+  const targets = Object.fromEntries(['math', 'physics'].map(layer => {
+    const file = 'lean/problems/' + layer + '/UnsolvedTargets.lean';
+    return [file, read('../' + file).split(/\r?\n/)];
+  }));
   const { proofTargets, resolve } = require('../ids');
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
@@ -158,18 +168,20 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     assert.ok(['Critical Path', 'Solved', 'Solved Pure'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
-    assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
+    assert.equal(targets[t.targetFile][t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
     for (const id of [t.proofId, ...spec.aliases])
       for (const prefix of ['', 'research/', 'proofs/', 'rq-'])
         assert.equal(resolve(prefix + id, byId, ctx.window.MAP_TOPICS), 'proofs/' + t.proofId);
   }
   const linked = research.filter(t => t.target);
-  assert.equal(linked.length, lines.filter(line => /^-- \d+\. /.test(line)).length);
+  assert.equal(linked.length, Object.values(targets).flat().filter(line => /^-- U\d+ /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
-  for (const [i, { target, targetLine }] of linked.entries()) {
+  for (const [i, { id, section, target, targetFile, targetLine }] of linked.entries()) {
+    const layer = section === 'Unsolved Pure' ? 'math' : 'physics';
+    assert.equal(targetFile, 'lean/problems/' + layer + '/UnsolvedTargets.lean');
+    const lines = targets[targetFile];
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
-    const heading = lines.slice(0, targetLine - 1).findLast(l => /^-- \d+\. /.test(l));
-    assert.equal(Number(heading.match(/^-- (\d+)/)[1]), i + 1, target);
+    assert.equal(lines[targetLine - 2], '-- U' + (i + 1) + ' ' + id, target);
   }
   assert.equal(rows.length, lean.theorems);
   assert.equal(new Set(rows.map(row => row[0])).size, lean.theorems);
@@ -178,6 +190,23 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     assert.ok(line > 0);
     assert.equal(steps === -1, !parents.length);
     assert.ok(parents.every(id => ids.has(id)));
+  }
+});
+
+test('the open row follows the registry across the two question sections', () => {
+  const ctx = vm.createContext({ window: {} });
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'registry'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  const { MAP_NODES: nodes, MAP_TASKS: tasks, MAP_REGISTRY: codes } = ctx.window;
+  for (const n of nodes) if (n.k === 'op') n.code = codes[n.id];
+  const { byId, G } = require('../layout').compute(nodes, tasks);
+  let right = 0;
+  for (const { id, section } of tasks.filter(t => t.id)) {
+    const box = byId[id];
+    assert.equal(box.openKind, section === 'Unsolved Pure' ? 'open-math' : 'open-physics');
+    assert.equal(box.openCode, codes[id]);
+    assert.ok(box.x - right >= G.PAD, 'clearance before ' + id);
+    right = box.x + box.w;
   }
 });
 
@@ -224,6 +253,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
   const tasks = ['a', 'b', 'a'].map((parent, i) =>
     ({ section: 'Solved', parent, text: 'Task ' + i, line: i + 1 }));
+  Object.assign(tasks[0], { target: 'capture', targetFile: 'lean/problems/physics/UnsolvedTargets.lean', targetLine: 28 });
   tasks.unshift({ section: 'Critical Path', parent: 'a', text: 'Prerequisite', line: 20 });
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
@@ -234,6 +264,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
+  assert.ok(results().includes('/lean/problems/physics/UnsolvedTargets.lean#L28"'));
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
   fields.input.value = '@a';
   fields.input.input();

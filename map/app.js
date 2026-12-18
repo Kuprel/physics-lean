@@ -485,7 +485,8 @@
     if (labels.length) s += 'The paths above contain ' + new Intl.ListFormat('en').format(labels) + '.';
     return s;
   }
-  const GITHUB = 'https://github.com/kuprel/physics-lean/blob/main/lean/';
+  const SOURCE = 'https://github.com/Kuprel/physics-lean/blob/main/';
+  const GITHUB = SOURCE + 'lean/';
   /* A declaration's text is its docstring and then its signature. The docstring is prose: its lines are
      joined, and a line that starts with * or - starts an item of a list. */
   function declParts(text) {
@@ -517,7 +518,7 @@
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
-    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${GITHUB}UnsolvedTargets.lean#L${n.question.targetLine}" target="_blank" rel="noopener noreferrer"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
+    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${SOURCE}${esc(n.question.targetFile)}#L${n.question.targetLine}" target="_blank" rel="noopener noreferrer"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
       return d ? `<a href="${GITHUB}${d.file}#L${d.line}" target="_blank" rel="noopener noreferrer">${name}</a>` : name;

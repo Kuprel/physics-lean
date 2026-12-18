@@ -113,6 +113,19 @@ horizon-bound-equality
 MATH UNSOLVED
 =============
 
+cosmic-initial-conditions
+  There exists a family of expanding cosmologies indexed by size N with dynamics,
+  finite phase-space partitions and a boundary rule inducing the initial
+  probability law without conditioning on low entropy. For S(t) equal to the log
+  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
+  ≥ cN] → 1 as N → ∞.
+
+planck-scale-graviton-dispersion
+  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
+  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
+  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
+  fixed by the dynamics uniformly over regulators.
+
 magic-state-threshold
   Can a Clifford circuit distil a cleaner magic state at the noise threshold
   of the five-qubit protocol? Let A = X + Y + Z for the Pauli matrices and
@@ -179,6 +192,16 @@ many-copy-nonlocality
   deterministic local responses. Each lab may measure its copies jointly, with no
   communication, discarded trials or additional shared state.
 
+bulk-boundary-stress-matching
+  In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
+  positive-energy unitary boundary representation with two commuting Virasoro
+  algebras of central charge c on a common invariant dense domain. For a fixed
+  regulator, interval algebra and family of bulk codes K, the optimal dimension is
+  D = sup{dim K ∣ ∃ isometry V from K to the boundary, ∀ wedge operators O, ∃
+  interval operator B with BV = VO}. A finite sharp bound requires an attaining
+  code and an upper bound for all such codes. D = ∞ means admissible dimensions
+  are unbounded.
+
 moore-read-gap
   Does the energy needed to excite the Moore-Read state stay bounded away
   from zero as the system grows? For even N ≥ 4 set 2S = 2N−3. On the
@@ -204,6 +227,13 @@ critical-3d-ising-limit
   spacings tending to zero has the same non-Gaussian scaling limit. All separated
   spin correlations are conformally covariant with one positive scaling dimension
   and the connected four-point function is nonzero.
+
+continuous-spin-scattering
+  For fixed continuous-spin radius ρ > 0 and scalar mass m > 0 in 3+1 dimensions,
+  a theory exists with nonzero connected scattering between these species. At
+  every perturbative order it obeys Poincaré covariance, unitarity, crossing on a
+  specified connected analytic domain, factorization at physical poles and a
+  regulator-independent soft limit.
 
 ikkt-three-extended-directions
   Can ten equivalent directions spontaneously separate into three large
@@ -261,36 +291,6 @@ qcd-confinement
   asymptotic particle is a colour singlet. For the zero-momentum pion and nucleon
   correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
   bounds on the mass ratio.
-
-cosmic-initial-conditions
-  There exists a family of expanding cosmologies indexed by size N with dynamics,
-  finite phase-space partitions and a boundary rule inducing the initial
-  probability law without conditioning on low entropy. For S(t) equal to the log
-  volume of the occupied cell, some c > 0 and times t_N > 0 satisfy Pr[S(t_N)−S(0)
-  ≥ cN] → 1 as N → ∞.
-
-planck-scale-graviton-dispersion
-  A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
-  graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −
-  αq| ≤ Cq² for every 0 < q ≤ q₀. The constants α ∈ ℝ, C ≥ 0 and 0 < q₀ < 1 are
-  fixed by the dynamics uniformly over regulators.
-
-bulk-boundary-stress-matching
-  In AdS₃ with L,G > 0 and c = 3L/(2G) ≥ 1, the bulk stress modes admit a
-  positive-energy unitary boundary representation with two commuting Virasoro
-  algebras of central charge c on a common invariant dense domain. For a fixed
-  regulator, interval algebra and family of bulk codes K, the optimal dimension is
-  D = sup{dim K ∣ ∃ isometry V from K to the boundary, ∀ wedge operators O, ∃
-  interval operator B with BV = VO}. A finite sharp bound requires an attaining
-  code and an upper bound for all such codes. D = ∞ means admissible dimensions
-  are unbounded.
-
-continuous-spin-scattering
-  For fixed continuous-spin radius ρ > 0 and scalar mass m > 0 in 3+1 dimensions,
-  a theory exists with nonzero connected scattering between these species. At
-  every perturbative order it obeys Poincaré covariance, unitarity, crossing on a
-  specified connected analytic domain, factorization at physical poles and a
-  regulator-independent soft limit.
 
 exact-ads-cft
   For each finite N ≥ 2 at matched couplings, the independently constructed

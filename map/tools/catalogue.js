@@ -1,10 +1,20 @@
 const fs = require('node:fs'), path = require('node:path');
 const { proofTargets } = require('../ids');
 const targets = new Map();
-fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8').split(/\r?\n/).forEach((line, i) => {
-  const match = /^def (\w+)\b/.exec(line);
-  if (match) targets.set(match[1], i + 1);
-});
+for (const layer of ['math', 'physics']) {
+  const targetFile = 'lean/problems/' + layer + '/UnsolvedTargets.lean';
+  const lines = fs.readFileSync(path.join(__dirname, '../..', targetFile), 'utf8').split(/\r?\n/);
+  const namespaces = [];
+  lines.forEach((line, i) => {
+    if (line.startsWith('namespace ')) namespaces.push(line.slice(10));
+    if (line === 'end ' + namespaces.at(-1)) namespaces.pop();
+    const match = /^def (\w+)\b/.exec(line);
+    if (match && namespaces.length === 1 && namespaces[0] === 'UnsolvedTargets') {
+      if (targets.has(match[1])) throw Error('Repeated Lean target ' + match[1]);
+      targets.set(match[1], { targetFile, targetLine: i + 1 });
+    }
+  });
+}
 
 // Keep the catalogue section keys used by previous snapshots. Normalize
 // headings only, leaving task bodies, line numbers and sorting output intact.
@@ -85,7 +95,7 @@ function readTasks(text, nodes) {
       const { target } = proof;
       if (question || used.has(target) || !targets.has(target))
         throw Error('Invalid or repeated proof target at TODO line ' + task.line);
-      Object.assign(task, { proofId: line, target, targetLine: targets.get(target) });
+      Object.assign(task, { proofId: line, target }, targets.get(target));
       used.add(target);
     }
     const body = [];
@@ -114,7 +124,7 @@ function readTasks(text, nodes) {
       if (k !== 'op' || !title || reserved.has(id)) throw Error('Expected an open problem at TODO line ' + task.line);
       if (ids.has(id)) throw Error('Duplicate research ID ' + id);
       if (!targets.has(target) || used.has(target)) throw Error('Missing or repeated Lean target for ' + id);
-      Object.assign(task, { id, title, target, targetLine: targets.get(target) });
+      Object.assign(task, { id, title, target }, targets.get(target));
       ids.add(id);
       used.add(target);
     } else if (known.get(parent).k === 'op') {
