@@ -156,6 +156,16 @@ $9nd$ and $10nd$, their value at $8nd$ has absolute value at most
 $(K+M)2^{-n}$, where $M$ bounds the mean of the two diagonal values
 at zero. This estimate still needs a bound in the later interval.
 
+[CheckHalf](CheckHalf.lean) considers an insertion at time $t>0$
+followed by a shift of $s\ge 0$. If the remaining fields lie behind the
+reflection plane, the squared change of the real part is bounded by
+$M(Q(2t)-Q(2t+s))$. Here $Q$ is the reflected two-point function of the
+single insertion on the time axis and $M$ bounds the reflected norm
+squared of the remaining word. For fixed fields and a fixed minimum
+separation from each other and the plane, $M$ can be taken uniform.
+The proof gives convergence of $Q$ and vanishing of the change without
+assuming a gap. The stronger estimate `Fast` requires an exponential rate.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
