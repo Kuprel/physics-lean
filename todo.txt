@@ -10,9 +10,6 @@ horizon-temperature
     −1/3. For w = −1 the exponential solution has only a future event horizon.
 
 anti-de-sitter-metric
-  - The universal cover of the AdS hyperboloid unwraps global time. The
-    embedding-to-Poincaré coordinate transformation identifies the patch and its
-    visible conformal boundary.
   - In the AdS Poincaré metric, the Maxwell field equations imply covariant
     current conservation and the electromagnetic stress balance law.
 

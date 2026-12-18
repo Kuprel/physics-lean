@@ -25,6 +25,8 @@ import math.GasArrow
 import math.FamilyRatios
 import math.MajoranaCharge
 import math.VacuumHorizon
+import math.AdSVisible
+import math.AdSInducedMetric
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -356,3 +358,24 @@ open Theory
 #print axioms FlatExpansion.limiting_distance
 #print axioms FlatExpansion.exponential_horizon
 #print axioms FlatExpansion.flat_vacuum
+
+-- 23a. anti-de-sitter-metric, universal cover and Poincaré coordinates
+#print axioms PoincareAdS.universal
+#print axioms PoincareAdS.global_time
+#print axioms PoincareAdS.time_periods
+#print axioms PoincareAdS.patchChart
+#print axioms PoincareAdS.plus_embed
+#print axioms PoincareAdS.depth_embed
+#print axioms PoincareAdS.chart_embed
+#print axioms PoincareAdS.reconstruct
+#print axioms PoincareAdS.closedChart
+#print axioms PoincareAdS.boundary_limit
+#print axioms PoincareAdS.visible_iff
+#print axioms PoincareAdS.projects_lift
+#print axioms PoincareAdS.unique_lift
+#print axioms PoincareAdS.diamond
+#print axioms PoincareAdS.section_diff
+#print axioms PoincareAdS.boundary_metric
+#print axioms PoincareAdS.embed_diff
+#print axioms PoincareAdS.induced
+#print axioms PoincareAdS.logarithmic
