@@ -16,7 +16,7 @@ if [[ -f "$source_dir/YangMills/Existence.lean" ]]; then
     specific=(CheckCopies CheckReplicas CheckNovember CheckMirror CheckSlabs
               CheckQuarter CheckRectangle CheckTorus CheckPositive CheckDrops
               CheckSweeps CheckDecay CheckCuts CheckPanels CheckPartition CheckScale
-              UnsolvedTargets CheckMatched CheckWindow CheckSlide CheckBend CheckRates CheckCutoff CheckGrade CheckUniform CheckForm CheckHalf CheckDirection CheckStress CheckReturn CheckShell CheckWard CheckAudit)
+              UnsolvedTargets CheckMatched CheckWindow CheckSlide CheckBend CheckRates CheckCutoff CheckGrade CheckUniform CheckForm CheckHalf CheckDirection CheckStress CheckReturn CheckShell CheckWard CheckTransport CheckAudit)
 else
     version=october
     interfaces=(PublicTheory PublicWilson ChallengeSpec)

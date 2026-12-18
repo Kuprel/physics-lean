@@ -213,6 +213,13 @@ directional derivative for moving all points of the group together.
 constant against a cutoff derivative, absolute integrability, and the
 exact $L^3$ scaling of its $L^1$ norm.
 
+[CheckTransport](CheckTransport.lean) applies the identity to the
+negative-time group of a reflected correlation $Q_w(L)$ of a nonempty
+word $w$. For large $L$, the scalar hypothesis gives
+$|Q'_w(L)|\le B_w L^3\exp(-\alpha L/1000000)$. The estimate controls
+products of any finite length. It requires no decay input for composite
+operators other than the specified Ward tensor.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
