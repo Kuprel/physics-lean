@@ -1154,6 +1154,7 @@ import math.MaxwellExterior
 import math.MaxwellFieldStrength
 import math.MaxwellFourTensor
 import math.MaxwellFrame
+import math.MaxwellGeometricOptics
 import math.MaxwellHodge
 import math.MaxwellJacobian
 import math.MaxwellJets
@@ -1366,6 +1367,7 @@ import math.OperationalFaces
 import math.OperationalOdds
 import math.OperationalProperties
 import math.OperatorSmearing
+import math.OpticalBundle
 import math.OpticalCarrier
 import math.OpticalComparison
 import math.OpticalComponents
@@ -1381,7 +1383,9 @@ import math.OpticalMetricChart
 import math.OpticalNormalization
 import math.OpticalPhase
 import math.OpticalPolarization
+import math.OpticalRemainder
 import math.OpticalScreen
+import math.OpticalSignature
 import math.OpticalStress
 import math.OpticalSymbol
 import math.OpticalTheorem

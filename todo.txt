@@ -1,12 +1,6 @@
 MATH SOLVED
 ===========
 
-maxwell-geometric-optics
-  Before the first caustic, the leading short-wavelength Maxwell field has null
-  phase gradient k, transverse polarization parallel transported along k up to
-  gauge, and intensity I satisfying ∇·(Ik) = 0. For smooth matching data the first
-  omitted order bounds the local expansion error on compact ray segments.
-
 null-dust-vacuum-shift
   Fix G, M, Λ > 0. In four dimensions, the equation
   Gₐᵦ + Λgₐᵦ = 8πG(Tₐᵦ − ¼gₐᵦ tr_g(T)) admits a smooth spherical pulse of

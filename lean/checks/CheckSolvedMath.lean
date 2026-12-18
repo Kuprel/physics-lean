@@ -45,6 +45,7 @@ import math.OpticalDensity
 import math.HyperbolicResponse
 import math.OpticalEnergy
 import math.OpticalComparison
+import math.MaxwellGeometricOptics
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -650,3 +651,17 @@ open Theory
 #print axioms WKB.Chart.vacuum_on
 #print axioms WKB.Chart.reached_normal
 #print axioms WKB.Chart.comparison
+
+-- 28e. maxwell-geometric-optics, the optical laws and first-omitted-order bound before the first caustic
+#print axioms WKB.Chart.packet_tail
+#print axioms WKB.Chart.first_omitted
+#print axioms WKB.Chart.metric_pair
+#print axioms WKB.Chart.lorentz
+#print axioms WKB.Chart.time_regular
+#print axioms WKB.Chart.leading
+#print axioms WKB.Chart.screen_conn
+#print axioms WKB.Chart.deviation
+#print axioms WKB.Chart.first_cut
+#print axioms WKB.Chart.before_caustic
+#print axioms WKB.Chart.maxwell_geometric_optics
+#print axioms WKB.Chart.cauchy_approximation
