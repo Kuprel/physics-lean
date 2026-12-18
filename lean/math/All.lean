@@ -2596,6 +2596,7 @@ import math.WilsonFlux
 import math.WilsonForms
 import math.WilsonFrequency
 import math.WilsonGluing
+import math.WilsonGram
 import math.WilsonHankel
 import math.WilsonLinks
 import math.WilsonLocalization
