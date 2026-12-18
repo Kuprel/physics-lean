@@ -489,16 +489,22 @@ theorem partition_weighted (D : WilsonData B C) (c : WilsonTrajectory B C) (hp :
     (by positivity : 0 ≤ ((16:ℝ)^horizon C k (p b.1))^4)).trans_eq
   ring
 
-theorem gapless_growth (c : WilsonTrajectory B C) (r : FixedPointReturns C V) (hp : StrictMono p)
-    (h : ContinuumLimit D V p T) {k : ℕ} (hk : 0 < k)
+/-- For any upper bound on the rescaled fourth moments, failure of
+the gap forces divergence in the ordered lattice limit. Constants
+multiplying the bound may depend on the word. -/
+theorem growth_of_fourth (c : WilsonTrajectory B C) (r : FixedPointReturns C V)
+    (hp : StrictMono p) (h : ContinuumLimit D V p T) {k : ℕ} (hk : 0 < k)
+    {E : ℕ × ℕ → ℝ}
+    (a : ∀ {w : Raw C}, w ∈ Future C → ∃ A : ℝ, 0 < A ∧ ∀ᶠ b in latticeLimit,
+      (weighted D p k (orbit w k 2) b (horizon C k (p b.1)))^4 ≤ A * E b)
     (fail : ¬ Disjoint (operatorEnergies T) (Ioo 0 (rate k))) :
-    Tendsto (fun b : ℕ × ℕ => scaledError C k b.2 (p b.1)) latticeLimit atTop := by
+    Tendsto E latticeLimit atTop := by
   have t : ¬ SparseBound D T k := fun u => fail (gap_of_sparse c r hp h hk u)
   unfold SparseBound at t
   push Not at t
   obtain ⟨w,hw,o⟩ := t
   have s := samples r hp h
-  obtain ⟨A,ha,a⟩ := partition_weighted D c hp s hk hw
+  obtain ⟨A,ha,a⟩ := a hw
   obtain ⟨q,B,n,hq,hB,y⟩ := (box_alternative D c hp s k (orbit_good hw k 2)).resolve_left
     (fun e => o (sparse_back D T w k e))
   have g := horizon_large C hp hk
@@ -511,6 +517,12 @@ theorem gapless_growth (c : WilsonTrajectory B C) (r : FixedPointReturns C V) (h
   exact (div_le_iff₀ ha).mpr ((pow_le_pow_left₀
     (mul_nonneg hB.le (pow_nonneg (zero_lt_one.trans hq).le _)) (u _ t le_rfl) 4).trans
       (v.trans_eq (mul_comm _ _)))
+
+theorem gapless_growth (c : WilsonTrajectory B C) (r : FixedPointReturns C V) (hp : StrictMono p)
+    (h : ContinuumLimit D V p T) {k : ℕ} (hk : 0 < k)
+    (fail : ¬ Disjoint (operatorEnergies T) (Ioo 0 (rate k))) :
+    Tendsto (fun b : ℕ × ℕ => scaledError C k b.2 (p b.1)) latticeLimit atTop := by
+  exact growth_of_fourth c r hp h hk (partition_weighted D c hp (samples r hp h) hk) fail
 
 /-- A condition on the family alone, with the volume and mesh
 quantifiers in that order. -/

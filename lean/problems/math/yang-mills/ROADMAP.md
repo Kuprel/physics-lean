@@ -1,9 +1,10 @@
 # Yang–Mills mass gap
 
 **The continuum mass gap remains open.**
-The strongest checked result is a sufficient condition on two ordinary
-Wilson partition integrals. No proof that the required integrals satisfy
-that condition along a continuum trajectory has been obtained.
+Two sufficient conditions are checked below. The missing estimate is
+exponential suppression of long-distance fluctuations for at least one
+matched construction per group. Neither finite-size criterion has been
+proved along such a continuum trajectory.
 
 The [registered statement](UnsolvedTargets.lean) uses the matching interface.
 OpenAI's [matching theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Matching/Solution.lean)
@@ -83,9 +84,21 @@ $$
    `Rectangle.steps_fourth` controls a shift of $ns$ using the
    determinant at $s$ with a factor of $n^4$ in the fourth-power bound.
    In particular $s=2$ is independent of lattice spacing.
-4. Use the shifted estimate in the argument of `Reflected.control_box`.
-   Carry the resulting bound through the same ordered limits. A suitable
-   uniform decay estimate for this determinant would still need proof.
+4. [CheckBend](CheckBend.lean) carries this estimate through the ordered
+   limits to a matched continuum refinement. Write $4L=P_m d_N$, where
+   $P_m$ is the physical period. The remaining sufficient estimate is
+
+   $$
+   d_N^2\left|\frac{Z(2L-4)Z(2L+4)-Z(2L)^2}{Z(4L)}\right|
+   \le K e^{-\alpha P_m}.
+   $$
+
+   The constants $\alpha,K>0$ may depend on the group and run. The
+   bound is needed for arbitrarily large $m$ and, at each such $m$,
+   arbitrarily large $N$. All four integrals use the same bare coupling.
+   See `Reflected.ExponentialBend` and `Reflected.matched_of_one_bend`.
+   `Reflected.gapless_bend` gives a necessary divergence along each
+   refinement with positive energies below a specified rate.
 
 ## Verification checkpoint
 

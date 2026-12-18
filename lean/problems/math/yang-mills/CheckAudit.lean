@@ -1,5 +1,6 @@
 import CheckMatched
 import CheckSlide
+import CheckBend
 import CheckCuts
 import CheckPanels
 
