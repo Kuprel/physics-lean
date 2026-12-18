@@ -959,6 +959,8 @@ import math.LovelockAffinity
 import math.LovelockFrame
 import math.MagneticResponse
 import math.MagneticTrace
+import math.MajoranaCharge
+import math.MajoranaModes
 import math.ManyBitPauli
 import math.ManyBits
 import math.ManyQubitGroup
@@ -1968,6 +1970,7 @@ import math.Symmetries
 import math.SymplecticFlow
 import math.TableLocality
 import math.TaggedReadings
+import math.TakagiSimple
 import math.TangentScore
 import math.TeleportBounds
 import math.TeleportSharp

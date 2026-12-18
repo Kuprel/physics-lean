@@ -1,11 +1,6 @@
 MATH SOLVED
 ===========
 
-majorana-charge-quantization
-  A nonsingular complex symmetric Majorana mass matrix with distinct singular
-  values admits self-conjugate mass eigenfields. A Dirac mass term alone allows
-  a nonzero neutrino charge.
-
 horizon-temperature
   - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
     observer horizon radius is √(3/Λ) in units c = 1.

@@ -23,6 +23,7 @@ import math.RandomAccessDecoders
 import math.ErasureScale
 import math.GasArrow
 import math.FamilyRatios
+import math.MajoranaCharge
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -319,3 +320,21 @@ open Theory
 #print axioms FamilyMixing.families
 #print axioms FamilyMixing.ratios
 #print axioms FamilyMixing.nonunique
+
+-- 21. majorana-charge-quantization
+#print axioms Majorana.takagi
+#print axioms Majorana.coupled
+#print axioms Majorana.involution
+#print axioms Majorana.antilinear
+#print axioms Majorana.hermitian
+#print axioms Majorana.fixed
+#print axioms Majorana.independent
+#print axioms Majorana.eigenfield
+#print axioms Majorana.modes
+#print axioms Majorana.bilinear_transform
+#print axioms Majorana.neutral
+#print axioms Majorana.dirac_invariant
+#print axioms Majorana.charged_dirac
+#print axioms Majorana.fixed_phase
+#print axioms Majorana.mass_and_charge
+#print axioms ChargeTests.neutrinoCharges

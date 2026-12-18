@@ -1,6 +1,7 @@
 import problems.math.UnsolvedTargets
 import math.GasArrow
 import math.FamilyRatios
+import math.MajoranaCharge
 
 /-!
 # Instances of the archived problem predicates
@@ -24,5 +25,9 @@ theorem quartet : UnsolvedTargets.cpQuartet QuarkPhase.exampleMatrix :=
 
 #print axioms families
 #print axioms quartet
+
+theorem neutrino : UnsolvedTargets.neutrinoCharges := ChargeTests.neutrinoCharges
+
+#print axioms neutrino
 
 end Theory.SolvedTargets
