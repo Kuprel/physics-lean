@@ -39,6 +39,7 @@ import math.CurvedGauss
 import math.MaxwellCovariant
 import math.MaxwellNaturality
 import math.CurvedSpacetimeMaxwell
+import math.ThetaRotor
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -593,3 +594,12 @@ open Theory
 #print axioms CurvedMaxwell.Geometry.constraints
 #print axioms CurvedMaxwell.gauge_at
 #print axioms CurvedMaxwell.Geometry.curved_spacetime_maxwell
+
+-- 27. strong-cp, periodic Hamiltonian dynamics
+#print axioms Autonomous.complete
+#print axioms ThetaRotor.hamilton
+#print axioms ThetaRotor.complete
+#print axioms ThetaRotor.conserved
+#print axioms ThetaRotor.periodic
+#print axioms ThetaRotor.moving
+#print axioms ThetaRotor.fixed

@@ -69,6 +69,7 @@ import math.ArakiEntropy
 import math.AreaCapacity
 import math.ArrayReadings
 import math.AsymptoticGap
+import math.AutonomousFlow
 import math.Averaging
 import math.AxisSpectrum
 import math.BCSPairing
@@ -2144,6 +2145,7 @@ import math.ThermalImages
 import math.ThermalInterval
 import math.ThermalPacket
 import math.ThermalSpectrum
+import math.ThetaRotor
 import math.ThinBand
 import math.ThreeDimensions
 import math.ThreePacketBoundary

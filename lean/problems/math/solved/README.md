@@ -42,6 +42,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 26e | [Maxwell tensors and gauge freedom](26e-tensor-fields.md) | [Proof](../../../math/MaxwellTensorLaws.lean) |
 | 26f | [Coordinate changes for Maxwell fields](26f-coordinate-changes.md) | [Proof](../../../math/MaxwellNaturality.lean) |
 | 26g | [Curved-spacetime Maxwell theorem](26g-curved-maxwell.md) | [Field strength](../../../math/MaxwellFieldStrength.lean), [global theorem](../../../math/CurvedSpacetimeMaxwell.lean) |
+| 27 | [Strong CP in a rotor model](27-strong-cp.md) | [Hamiltonian flow](../../../math/ThetaRotor.lean), [matrix and vacuum tests](../../../checks/CheckStrongCP.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

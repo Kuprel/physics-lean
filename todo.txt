@@ -1,11 +1,6 @@
 MATH SOLVED
 ===========
 
-strong-cp
-  There exists a three-family model with nonsingular quark mass matrices Mᵤ,M_d, a
-  nonzero CP-odd mixing quartet and a dynamical phase a such that, for every bare
-  angle θ, each global vacuum minimum satisfies θ + arg det(MᵤM_d) + a = 0 mod 2π.
-
 maxwell-geometric-optics
   Before the first caustic, the leading short-wavelength Maxwell field has null
   phase gradient k, transverse polarization parallel transported along k up to
