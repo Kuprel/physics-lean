@@ -166,6 +166,15 @@ separation from each other and the plane, $M$ can be taken uniform.
 The proof gives convergence of $Q$ and vanishing of the change without
 assuming a gap. The stronger estimate `Fast` requires an exponential rate.
 
+[CheckDirection](CheckDirection.lean) extends the one-dimensional
+estimate to arbitrary positions in a half-space. For each pair of
+parallel rays choose a single tilted frame in which a fixed displacement
+from the first ray to the second becomes temporal. Both rays still
+advance in that frame. The qualitative bound there suffices for the
+comparison at infinity. Consequently the exponential rate is needed
+only along the original axis. The same argument in a rotated frame
+applies to an arbitrary fixed separating plane.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
