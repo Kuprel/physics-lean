@@ -50,6 +50,7 @@ import math.VacuumShifts
 import math.NullDustVacuum
 import math.TensorHelicity
 import math.DispersiveCutoffs
+import math.SymmetricEnergy
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -714,3 +715,18 @@ open Theory
 #print axioms DispersiveWave.linear_limit
 #print axioms DispersiveWave.remove_cutoff
 #print axioms DispersiveWave.sharp
+
+-- 30c. planck-scale-graviton-dispersion, symmetric Fock space and its maximal energy domain
+#print axioms SymmetricPackets.pack_eq_iff
+#print axioms SymmetricPackets.descend
+#print axioms SymmetricPackets.square_sum
+#print axioms SymmetricPackets.norm_vacuum
+#print axioms SymmetricPackets.self_adjoint
+#print axioms SymmetricPackets.domain_dense
+#print axioms SymmetricPackets.domain
+#print axioms SymmetricPackets.sector_energy
+#print axioms SymmetricPackets.sector_action
+#print axioms SymmetricPackets.vacuum_energy
+#print axioms SymmetricPackets.vacuum_fixed
+#print axioms SymmetricPackets.positive
+#print axioms SymmetricPackets.schrodinger

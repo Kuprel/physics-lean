@@ -52,6 +52,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 29b | [Null dust and simultaneous regulator limits](29b-null-dust-vacuum.md) | [Proof](../../../math/NullDustVacuum.lean) |
 | 30a | [The two tensor helicities](30a-tensor-helicity.md) | [Proof](../../../math/TensorHelicity.lean) |
 | 30b | [The dispersion law and uniform bound](30b-dispersion-law.md) | [Proof](../../../math/DispersiveCutoffs.lean) |
+| 30c | [All symmetric sectors and their energy operator](30c-symmetric-energy.md) | [Proof](../../../math/SymmetricEnergy.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

@@ -2221,6 +2221,8 @@ import math.SwapCnot
 import math.SwitchInstruments
 import math.SwitchedDetector
 import math.SymanzikSector
+import math.SymmetricEnergy
+import math.SymmetricPackets
 import math.Symmetries
 import math.SymplecticFlow
 import math.TableLocality
