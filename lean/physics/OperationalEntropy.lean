@@ -102,44 +102,29 @@ theorem pure (e : A × B ≃ Fin N) (ψ : A × B → ℂ) (unit : star ψ ⬝ᵥ
   obtain ⟨L,h,y,hy,eq⟩ := prepare E hn e hs
   exact ⟨L,h,y,hy,eq,by rw [eq]; exact pure_reduced_entropy k ψ⟩
 
-/- A complete list of effects gives actual tests and a normalized distribution. -/
+omit hx in
 open StateEffects in
+/-- The observed tests reproduce all Born probabilities in a single chart. -/
 theorem readout {W : ℕ} (P : Fin W → M) (hP : ∀ i, Effect (P i))
-    (total : ∑ i, P i = 1) {k : ℝ} (hk : 0 < k) :
+    (total : ∑ i, P i = 1) :
     ∃ L : (F N).Space →ₗ[ℝ] M, Identifies O L ∧
     ∃ f : Fin W → Module.Dual ℝ (F N).Space, (∀ i, f i ∈ (O).effects) ∧
       (∀ i y, y ∈ (O).states → f i y = (L y * P i).trace.re) ∧
-      (∀ i, 0 ≤ f i x) ∧ ∑ i, f i x = 1 ∧
-      shannon k (fun i => f i x) ≤ k * Real.log W := by
+      ∀ x ∈ (O).states, (∀ i, 0 ≤ f i x) ∧ (∑ i, f i x) = 1 ∧ ∀ k : ℝ, 0 < k →
+        shannon k (fun i => f i x) ≤ k * Real.log W ∧
+        (shannon k (fun i => f i x) = k * Real.log W ↔ ∀ i, f i x = 1 / (W : ℝ)) := by
   obtain ⟨L,h⟩ := coordinates E hn
-  choose f hf he using fun i => h.test _ (hP i)
-  have eq : ∀ i y, y ∈ (O).states → f i y = (L y * P i).trace.re := by
-    intro i y hy
-    rw [he i y hy, trace_mul_comm]
-    rfl
-  have s := h.states.mapsTo hx
-  have p := measurement_odds (L x) s.1 s.2 P (fun i => (hP i).1) total
-  have pos : ∀ i, 0 ≤ f i x := fun i => (eq i x hx).symm ▸ p.1 i
-  have one : ∑ i, f i x = 1 := by simp_rw [fun i => eq i x hx]; exact p.2
-  exact ⟨L,h,f,hf,eq,pos,one,by simpa using shannon_le_log k (fun i => f i x) hk pos one⟩
+  exact ⟨L,h,measurement h P hP total⟩
 
 omit hx in
-/-- Arbitrary readable preparations, with no purity or orthogonality assumption. -/
-theorem capacity {W : ℕ} (a : Fin W → (F N).Space) (ha : ∀ i, a i ∈ (O).states)
-    (f : Fin W → Module.Dual ℝ (F N).Space) (hf : ∀ i, f i ∈ (O).effects)
-    (yes : ∀ i, f i (a i) = 1) (no : ∀ i j, i ≠ j → f j (a i) = 0) :
-    W ≤ N := by
-  obtain ⟨L,h⟩ := coordinates E hn
-  choose P hp he using fun i => h.effect _ (hf i)
-  have state := fun i => (h.states.mapsTo (ha i)).1
-  have val (i j : Fin W) : (L (a i) * P j).trace = (f j (a i) : ℂ) := by
-    apply Complex.ext
-    · rw [Complex.ofReal_re, he j _ (ha i), trace_mul_comm]
-      rfl
-    · exact (Capacity.trace_mul_posSemidef_nonneg _ _ (state i) (hp j).1).2
-  exact Capacity.capacity_le_mixed (fun i => L (a i)) P state (fun i => (hp i).1)
-    (fun i => by rw [val,yes,Complex.ofReal_one])
-    (fun i j hij => by rw [val,no i j hij,Complex.ofReal_zero])
+/-- A normalized N-message code exists. Arbitrary binary tests, even
+without a joint normalization condition, cannot read more messages. -/
+theorem capacity : Nonempty (RegisterRegion.Code O N) ∧
+    ∀ {W : ℕ} (a : Fin W → (F N).Space), (∀ i, a i ∈ (O).states) →
+      ∀ f : Fin W → Module.Dual ℝ (F N).Space, (∀ i, f i ∈ (O).effects) →
+        (∀ i, f i (a i) = 1) → (∀ i j, i ≠ j → f j (a i) = 0) → W ≤ N := by
+  obtain ⟨_,h⟩ := coordinates E hn
+  exact sharp_capacity h
 
 omit hx in
 theorem count {W : ℕ} (hw : 0 < W) (a : Fin W → (F N).Space) (ha : ∀ i, a i ∈ (O).states)
@@ -148,20 +133,30 @@ theorem count {W : ℕ} (hw : 0 < W) (a : Fin W → (F N).Space) (ha : ∀ i, a 
     {b : ℝ} (cost : shannon 1 (fun j => ∑ i, 1 / (W : ℝ) * f j (a i)) ≤ b) :
     W ≤ N ∧ (W : ℝ) ≤ Real.exp b := by
   have eq := AreaCapacity.perfect_readout hw (fun i j => f j (a i)) yes no
-  exact ⟨capacity E hn a ha f hf yes no, AreaCapacity.count_of_entropy_le (eq ▸ cost)⟩
+  exact ⟨(capacity E hn).2 a ha f hf yes no, AreaCapacity.count_of_entropy_le (eq ▸ cost)⟩
 
 omit hx in
 open StateEffects Thermal in
+/-- The observed probabilities belong to the specified readout. The choice
+of chart and tests works for all preparations, energies and temperatures. -/
 theorem gibbs_bound {W : ℕ} [NeZero W] (P : Fin W → M) (hP : ∀ i, Effect (P i))
-    (total : ∑ i, P i = 1) (a : (F N).Space) (ha : a ∈ (O).states)
-    (energy : Fin W → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T) :
+    (total : ∑ i, P i = 1) :
+    ∃ L : (F N).Space →ₗ[ℝ] M, Identifies O L ∧
     ∃ f : Fin W → Module.Dual ℝ (F N).Space, (∀ i, f i ∈ (O).effects) ∧
-      (∑ i, f i a) = 1 ∧
-      let p := fun i => f i a
-      meanEnergy energy p = meanEnergy energy (gibbs energy k T) →
-        shannon k p ≤ shannon k (gibbs energy k T) ∧
-        (shannon k p = shannon k (gibbs energy k T) ↔ p = gibbs energy k T) := by
-  obtain ⟨_,_,f,hf,_,pos,one,_⟩ := readout E hn a ha P hP total hk
-  exact ⟨f,hf,one,gibbs_max_entropy energy (fun i => f i a) hk ht pos one⟩
+      (∀ i y, y ∈ (O).states → f i y = (L y * P i).trace.re) ∧
+      ∀ a ∈ (O).states, (∀ i, 0 ≤ f i a) ∧ (∑ i, f i a) = 1 ∧
+      ∀ (energy : Fin W → ℝ) (k T : ℝ), 0 < k → 0 < T →
+        let p := fun i => f i a
+        let q := gibbs energy k T
+        (T * (shannon k p - shannon k q) ≤ meanEnergy energy p - meanEnergy energy q ∧
+         (T * (shannon k p - shannon k q) = meanEnergy energy p - meanEnergy energy q ↔ p = q)) ∧
+        (meanEnergy energy p = meanEnergy energy q →
+          shannon k p ≤ shannon k q ∧ (shannon k p = shannon k q ↔ p = q)) := by
+  obtain ⟨L,h,f,hf,eq,law⟩ := readout E hn P hP total
+  refine ⟨L,h,f,hf,eq,fun a ha => ?_⟩
+  obtain ⟨pos,one,_⟩ := law a ha
+  exact ⟨pos,one,fun energy k T hk ht =>
+    ⟨gibbs_energy_bound energy _ hk ht pos one, gibbs_max_entropy energy _ hk ht pos one⟩⟩
+
 end
 end Theory.OperationalEntropy

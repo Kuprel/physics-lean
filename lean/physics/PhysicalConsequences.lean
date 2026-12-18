@@ -16,11 +16,14 @@ theorem forward_cone {Frame Link : Type*} (dt : Frame → Link → ℝ)
   obtain ⟨c,hc,h⟩ := bound
   exact ⟨c,hc,fun i l => by simpa only [abs_of_nonneg (forward i l)] using h i l⟩
 
-/-- A lower bound need not be attained. -/
+/-- The generator has a sharp spectral floor. For a nonempty closed
+spectrum the floor is a spectral value, with no claim of an eigenvector. -/
 theorem energy_floor {G : Type*} (s : G → Set ℝ) (h : A26 s) (g : G) :
-    ∃ e, PremiseLinks.EnergyFloor (s g) e := by
-  obtain ⟨e,he⟩ := h g
-  exact ⟨e, fun _ hx => he hx⟩
+    let e := sInf (s g)
+    PremiseLinks.EnergyFloor (s g) e ∧ ((s g).Nonempty →
+      IsGLB (s g) e ∧ (∀ ε : ℝ, 0 < ε → ∃ x ∈ s g, x < e + ε) ∧
+        (IsClosed (s g) → IsLeast (s g) e)) :=
+  sharp_edge (h g)
 
 variable {Pair Screen : Type*} (T : StaticTest Pair Screen)
 
