@@ -171,8 +171,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   for (const t of proofs)
     assert.ok(!t.goals && !t.other && !t.parts, t.parent);
   assert.ok(tasks.every(t => !Object.hasOwn(t, 'group')));
-  assert.equal(research.filter(t => t.section === 'Unsolved').length, latest.todoUnsolved - latest.todoUnsolvedPure);
-  assert.equal(research.filter(t => t.section === 'Unsolved Pure').length, latest.todoUnsolvedPure);
+  assert.ok(research.every(t => t.section === 'Unsolved'));
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
@@ -195,9 +194,8 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   const linked = research.filter(t => t.target);
   assert.equal(linked.length, Object.values(targets).flat().filter(line => /^-- U\d+ /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
-  for (const [i, { id, section, target, targetFile, targetLine }] of linked.entries()) {
-    const layer = section === 'Unsolved Pure' ? 'math' : 'physics';
-    assert.equal(targetFile, 'lean/problems/' + layer + '/UnsolvedTargets.lean');
+  for (const [i, { id, target, targetFile, targetLine }] of linked.entries()) {
+    assert.equal(targetFile, 'lean/problems/math/UnsolvedTargets.lean');
     const lines = targets[targetFile];
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
     assert.equal(lines[targetLine - 2], '-- U' + (i + 1) + ' ' + id, target);
@@ -212,17 +210,28 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   }
 });
 
-test('the open row follows the registry across the two question sections', () => {
+test('unsolved questions form one centered row in registry order with a label below', () => {
   const ctx = vm.createContext({ window: {} });
   for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'registry'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_NODES: nodes, MAP_TASKS: tasks, MAP_REGISTRY: codes } = ctx.window;
   for (const n of nodes) if (n.k === 'op') n.code = codes[n.id];
-  const { byId, G } = require('../layout').compute(nodes, tasks);
+  const { byId, G, W, H, headings } = require('../layout').compute(nodes);
+  const questions = tasks.filter(t => t.id);
+  const row = questions.map(t => byId[t.id]);
+  const labels = headings.filter(h => h.openKind);
+  assert.equal(labels.length, 1);
+  const [label] = labels;
+  assert.equal(label.name, 'Unsolved');
+  assert.equal(label.cx, W / 2);
+  assert.equal(row[0].cx + row.at(-1).cx, W);
+  assert.ok(label.y > row[0].y + row[0].h && label.y + label.h <= H);
+  assert.ok(Object.values(byId).filter(b => b.k !== 'op').every(b => b.y + b.h < row[0].y));
   let right = 0;
-  for (const { id, section } of tasks.filter(t => t.id)) {
+  for (const { id } of questions) {
     const box = byId[id];
-    assert.equal(box.openKind, section === 'Unsolved Pure' ? 'open-math' : 'open-physics');
+    assert.equal(box.openKind, 'op');
+    assert.equal(box.y, row[0].y);
     assert.equal(box.openCode, codes[id]);
     assert.ok(box.x - right >= G.PAD, 'clearance before ' + id);
     right = box.x + box.w;

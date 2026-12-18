@@ -8,11 +8,11 @@
 <meta name="claude:search" content="An interactive map of a proof. Boxes are results and arrows show what each one rests on, from 26 axioms about information, space and time down to the open problems of quantum gravity. Hover over a box to read it in plain words, zoom with the wheel or a pinch, and drag to move around. Search finds a box by a word in its name or its text, by the name of a Lean theorem, or by an author it cites. Each box lists the papers and books behind it. Colors and shapes show which results are checked by the Lean proof assistant, which are assumed or cited, and which are open. Also called a dependency graph or proof tree.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="map/map.css?rev=f12d913-1">
-<link rel="stylesheet" href="map/catalogue.css?rev=f12d913-1">
+<link rel="stylesheet" href="map/map.css?rev=f714257de1">
+<link rel="stylesheet" href="map/catalogue.css?rev=9c7df7c387">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Cstyle%3E.k%7Bfill:%23141b27%7D.s%7Bstroke:%23141b27%7D%40media%20(prefers-color-scheme:dark)%7B.k%7Bfill:%23e6ebf3%7D.s%7Bstroke:%23e6ebf3%7D%7D%3C/style%3E%3Crect%20class=%27k%27%20x=%279%27%20y=%272%27%20width=%2714%27%20height=%279%27%20rx=%274.5%27/%3E%3Cpath%20class=%27s%27%20d=%27M16%2011v8%27%20stroke-width=%272.2%27/%3E%3Crect%20x=%274%27%20y=%2719%27%20width=%2724%27%20height=%2711%27%20rx=%273%27%20fill=%27%23e3eefb%27%20stroke=%27%231f6fd0%27%20stroke-width=%272.4%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="header.css?rev=7edf56f-1">
-<script defer src="map/status-data.js?rev=674946ac52"></script>
+<script defer src="map/status-data.js?rev=cb4be3be46"></script>
 <script defer src="header.js?rev=23db9a6"></script>
 </head>
 <body>
@@ -28,8 +28,7 @@
   <button class="chip" type="button" id="key-pr" data-kind="pr" aria-pressed="false" title="Other Lean proofs, including conditional results and those awaiting review"><span class="sw pr"></span><span class="nm">Other proofs</span> <b></b></button>
   <button class="chip" type="button" id="key-as" data-kind="as" aria-pressed="false" title="Light up the assumed boxes"><span class="sw as"></span><span class="nm">Assumed</span> <b></b></button>
   <button class="chip" type="button" id="key-ci" data-kind="ci" aria-pressed="false" title="Highlight claims whose full scope still relies on the literature"><span class="sw ci"></span><span class="nm">Cited</span> <b></b></button>
-  <button class="chip" type="button" id="key-open-math" data-kind="open-math" aria-pressed="false" title="Show unsolved math problems"><span class="sw open-math"></span><span class="nm">Unsolved Math</span> <b></b></button>
-  <button class="chip" type="button" id="key-open-physics" data-kind="open-physics" aria-pressed="false" title="Show unsolved physics problems"><span class="sw open-physics"></span><span class="nm">Unsolved Physics</span> <b></b></button>
+  <button class="chip" type="button" id="key-op" data-kind="op" aria-pressed="false" title="Show all unsolved problems"><span class="sw op"></span><span class="nm">Unsolved</span> <b></b></button>
   <span class="arrows">
     <span><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg><span class="aw">Lean </span>link</span>
     <span class="disjoint"><svg viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 3"/><path d="M33 4L26 1V7Z" fill="currentColor"/></svg>break<span class="aw"> in chain</span></span>
@@ -88,7 +87,7 @@
     </div>
     <div class="tip" id="tip" aria-hidden="true" hidden></div>
     <p class="hint">Scroll to zoom. Drag to move.</p>
-    <figcaption>L1–L3 are across the top. C1–C9 run down the left, physics axioms down the right, and the bottom row lists U1–U22 in math and U23–U27 in physics. A list view is also available.</figcaption>
+    <figcaption>L1–L3 are across the top. C1–C9 run down the left, physics axioms down the right, and the red nodes U1–U23 are centered along the bottom. A list view is also available.</figcaption>
   </figure>
   <aside class="panel" id="panel" aria-label="Details of the selected box">
     <div class="panel-tools">
@@ -111,18 +110,18 @@
 <script defer src="map/data-1.js?rev=9d7bb41-1"></script>
 <script defer src="map/data-2.js?rev=23db9a6"></script>
 <script defer src="map/data-3.js?rev=23db9a6"></script>
-<script defer src="map/data-4.js?rev=23db9a6"></script>
-<script defer src="map/research.js?rev=3d36ed0245"></script>
+<script defer src="map/data-4.js?rev=5ead204844"></script>
+<script defer src="map/research.js?rev=cdbce73b1b"></script>
 <script defer src="map/sources.js?rev=23db9a6"></script>
 <script defer src="map/formal.js?rev=23db9a6"></script>
-<script defer src="map/layout.js?rev=95ed635833"></script>
+<script defer src="map/layout.js?rev=398b8d13da"></script>
 <script defer src="map/branches.js?rev=23db9a6"></script>
-<script defer src="map/catalogue-data.js?rev=6c48a86217"></script>
+<script defer src="map/catalogue-data.js?rev=8e86a0f177"></script>
 <script defer src="map/model.js?rev=abe90fb-1"></script>
-<script defer src="map/catalogue.js?rev=19170159a4"></script>
-<script defer src="map/ids.js?rev=cf022ad4b1"></script>
-<script defer src="map/registry.js?rev=740e387f23"></script>
+<script defer src="map/catalogue.js?rev=c989f8ad24"></script>
+<script defer src="map/ids.js?rev=e760b35abb"></script>
+<script defer src="map/registry.js?rev=1421e7959f"></script>
 <script defer src="map/inputs.js?rev=51c7cb1-1"></script>
-<script defer src="map/app.js?rev=35a24b261e"></script>
+<script defer src="map/app.js?rev=7eb78c5271"></script>
 </body>
 </html>

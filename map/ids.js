@@ -257,10 +257,6 @@
     // Open problems
     'critical-ising': 'critical-3d-ising-limit',
     'atomic-scattering': 'atomic-radiative-decay',
-    'dark-matter': 'scalar-dark-matter',
-    'baryon-asymmetry': 'heavy-neutrino-baryogenesis',
-    'cosmological-constant': 'vacuum-energy-gravity',
-    'vacuum-energy': 'vacuum-energy-gravity',
     'imperfect-decoding': 'imperfect-decoding-entropy',
     'boundary-realization': 'bulk-boundary-stress-matching',
     'evaporation-unitarity': 'black-hole-evaporation-unitarity',
@@ -287,7 +283,15 @@
   const searchId = term => searches.get(term.toLowerCase()) || term;
   const searchLink = term => term.split(/\s*(?:>|→)\s*/).map(searchId).join('>');
 
+  // Old group and retired question links open the current list, without
+  // assigning a retired question to an unrelated result or reusing its U number.
+  const retired = new Set(['dark-sector', 'dark-matter', 'scalar-dark-matter',
+    'baryon-asymmetry', 'heavy-neutrino-baryogenesis', 'cosmological-constant',
+    'cosmological-constant-prediction', 'vacuum-energy', 'vacuum-energy-gravity']);
   function resolve(hash, byId, topics) {
+    if (hash === 'open-math' || hash === 'open-physics') return 'unsolved';
+    if (hash === 'research/unsolved-pure' || retired.has(hash.replace(/^(?:research\/)?(?:rq-)?/, '')))
+      return 'research/unsolved';
     function node(key) {
       if (key.startsWith('rq-')) {
         const id = canonical(key.slice(3));

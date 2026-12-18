@@ -11,9 +11,7 @@
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
   const KIND = { logic: 'Lean axiom', ax: 'Physics axiom', standard: 'Math', strict: 'Physics',
     constant: 'Numerical input',
-    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Open problem',
-    'open-math': 'Unsolved Math', 'open-physics': 'Unsolved Physics' };
-  const openKind = kind => kind === 'open-math' || kind === 'open-physics';
+    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Unsolved' };
   const startingPoint = n => n.k === 'ax' || n.k === 'logic' || n.k === 'constant';
   const numbered = n => startingPoint(n) || n.k === 'op';
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
@@ -76,9 +74,7 @@
   });
 
   for (const n of NODES) if (n.k === 'op') {
-    const { openKind, openCode } = L.byId[n.id];
-    n.status = openKind;
-    n.t = openCode + ' · ' + n.t;
+    n.t = n.code + ' · ' + n.t;
   }
   const catalogue = window.createCatalogue({ byId, kinds: KIND, esc, byPlace });
 
@@ -270,11 +266,11 @@
       }
     } else if (kindFilter) {
       for (const n of NODES) {
-        if (kindFilter === 'ax' ? startingPoint(n) : kindFilter === 'op' ? n.k === 'op' : n.status === kindFilter) on.add(n.id);
+        if (kindFilter === 'ax' ? startingPoint(n) : n.status === kindFilter) on.add(n.id);
       }
     } else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
-    world.classList.toggle('show-open', !id && (kindFilter === 'op' || openKind(kindFilter)));
+    world.classList.toggle('show-open', !id && kindFilter === 'op');
     // A proof filter keeps its inputs legible, including the Lean axioms.
     const inputs = new Set();
     if (!id && (kindFilter === 'standard' || kindFilter === 'strict')) {
@@ -707,8 +703,7 @@ ${zoom}
 <li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
 <li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
-<li><span class="sw open-math"></span><span><b><a href="#open-math">Unsolved Math</a>.</b> Green outlines on the left mark open questions about mathematical constructions and limits.</span></li>
-<li><span class="sw open-physics"></span><span><b><a href="#open-physics">Unsolved Physics</a>.</b> Blue outlines on the right mark open physics questions. <a href="#unsolved">Show both groups</a>.</span></li>
+<li><span class="sw op"></span><span><b><a href="#unsolved">Unsolved</a>.</b> Red boxes along the bottom follow the order of the <a href="#research">open questions</a> in TODO.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
@@ -1208,8 +1203,8 @@ ${find}
     c.hidden = !size && c.dataset.kind !== 'standard';
     c.disabled = !size;
     c.addEventListener('click', () => {
-      if (openKind(c.dataset.kind)) {
-        location.hash = kindFilter === c.dataset.kind ? 'map' : c.dataset.kind;
+      if (c.dataset.kind === 'op') {
+        location.hash = kindFilter === 'op' ? 'map' : 'unsolved';
         return;
       }
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
@@ -1280,7 +1275,7 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['open-math', KIND['open-math']], ['open-physics', KIND['open-physics']],
+    const groups = [['op', KIND.op],
       ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
       ['strict', KIND.strict], ['standard', KIND.standard], ['constant', 'Numerical inputs'], ['ax', 'Physics axioms'], ['logic', 'Math axioms']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
@@ -1685,11 +1680,11 @@ ${find}
       keys(); paint(); show(); frameBoxes(sources[0].boxes, animate && !wasHidden);
       return;
     }
-    if (id === 'unsolved' || openKind(id)) {
+    if (id === 'unsolved') {
       dropSearch(); used();
-      pinned = null; hovered = null; kept = null; kindFilter = id === 'unsolved' ? 'op' : id;
+      pinned = null; hovered = null; kept = null; kindFilter = 'op';
       keys(); paint(); show();
-      frameBoxes(regions.filter(r => r.openKind && (kindFilter === 'op' || r.openKind === kindFilter))
+      frameBoxes(regions.filter(r => r.openKind)
         .flatMap(r => r.boxes), animate && !wasHidden);
       return;
     }

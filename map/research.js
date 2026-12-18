@@ -59,22 +59,6 @@ window.MAP_RESEARCH = [
       t: "Three extended directions in the Euclidean IKKT matrix model", target: "ikktDirections",
       related: ["yang-mills-equations","charge-lie-algebra","gauge-vertices"], src: ["anagnostopoulos2020"] },
   ] },
-  { name: "Cosmology", questions: [
-    { id: "scalar-dark-matter", n: "Dark matter", l: "Testing scalar|dark matter",
-      t: "Testing a scalar dark matter model", target: "scalarMatter",
-      related: ["pair-freeze-out","leading-gravity-matter-action","charged-scalar-field"], src: ["zwicky1933","aghanim2020"] },
-    { id: "heavy-neutrino-baryogenesis", n: "Baryon excess", l: "Heavy neutrinos and|the baryon excess",
-      t: "Baryon asymmetry from heavy neutrino decays", target: "baryonAsymmetry",
-      related: ["fermion-family","charge-quantization-from-anomalies"], src: ["sakharov1967"] },
-    { id: "cosmological-constant-prediction", n: "Predicting Λ", l: "Can we predict the|sign and size of Λ?",
-      t: "Predicting the sign and magnitude of the cosmological constant", target: "cosmologicalConstantPrediction",
-      related: ["einstein-equation-from-action","free-lattice-field"],
-      src: ["zeldovich1968","weinberg1989","riess1998"] },
-    { id: "vacuum-energy-gravity", n: "Vacuum energy", l: "Vacuum energy and|radiative stability",
-      t: "The cosmological constant problem", target: "cosmologicalConstant",
-      related: ["null-dust-vacuum-shift","einstein-equation-from-action","free-lattice-field"],
-      src: ["zeldovich1968","weinberg1989","riess1998","padilla2015"] },
-  ] },
   { name: "Horizons and AdS", questions: [
     { id: "bulk-boundary-stress-matching", n: "Boundary code", l: "Which boundary theory|reproduces the bulk?",
       t: "A boundary theory for the bulk stress and symmetries", target: "boundaryCode",
@@ -88,8 +72,8 @@ window.MAP_RESEARCH = [
     { id: "exact-ads-cft", n: "Exact AdS/CFT", l: "Exact AdS/CFT beyond|the semiclassical|limit",
       t: "Exact AdS/CFT beyond the semiclassical limit", target: "duality",
       related: ["ads3-boundary-reconstruction","cardy-btz-entropy","ads-scalar-modes"], src: ["maldacena1998","aharony2000"] },
-    { id: "cosmological-horizon", n: "Cosmic horizon", l: "Cosmic horizons|without AdS",
-      t: "Cosmological horizons without an AdS boundary", target: "cosmologicalHorizon",
+    { id: "cosmological-horizon", n: "Horizon bound", l: "Information in a|de Sitter patch",
+      t: "Does a de Sitter horizon bound the number of distinguishable messages?", target: "cosmologicalHorizon",
       related: ["jointly-accessible-records","conditional-area-bound","black-hole-area-entropy"], src: ["gibbons1977","bousso2000","bousso2002"] },
     { id: "bfss-thermal-energy", n: "BFSS energy", l: "Black zero-brane|energy from matrices",
       t: "Low-temperature energy of the BFSS matrix model", target: "bfssThermalEnergy",
@@ -106,6 +90,5 @@ window.MAP_TOPICS = {
   "holographic-theory": ["exact-ads-cft"],
   "interacting-fields": ["yang-mills-gap","qcd-confinement"],
   "information-paradox": ["black-hole-evaporation-unitarity"],
-  "our-universe": ["cosmological-horizon"],
-  "dark-sector": ["scalar-dark-matter","heavy-neutrino-baryogenesis"]
+  "our-universe": ["cosmological-horizon"]
 };

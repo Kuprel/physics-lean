@@ -657,25 +657,19 @@ test('completed joint readout bookmarks lead to the cut theorem and its countere
   assert.ok(!tasks.some(t => t.proofId === id));
 });
 
-test('predicting the cosmological constant has its own open question and Lean target', () => {
-  const id = 'cosmological-constant-prediction';
-  assert.equal(byId[id].k, 'op');
-  const task = tasks.find(t => t.id === id);
-  assert.equal(task.section, 'Unsolved');
-  assert.equal(task.target, 'cosmologicalConstantPrediction');
-  assert.equal(status.firstChecked[id], undefined);
+test('retired physics questions have no boxes and old bookmarks find the current list', () => {
+  for (const id of ['scalar-dark-matter', 'heavy-neutrino-baryogenesis',
+    'cosmological-constant-prediction', 'vacuum-energy-gravity']) {
+    assert.ok(!byId[id] && !tasks.some(t => t.id === id));
+    for (const prefix of ['', 'rq-', 'research/'])
+      assert.equal(resolve(prefix + id, byId, topics), 'research/unsolved');
+  }
+  for (const id of ['open-math', 'open-physics']) assert.equal(resolve(id, byId, topics), 'unsolved');
+  assert.equal(resolve('research/unsolved-pure', byId, topics), 'research/unsolved');
 });
 
-test('vacuum energy bookmarks lead to the open problem, with a separate checked null dust model', () => {
-  const id = 'vacuum-energy-gravity', model = 'null-dust-vacuum-shift';
-  for (const name of [id, 'vacuum-energy', 'cosmological-constant'])
-    for (const prefix of ['', 'rq-']) assert.equal(resolve(prefix + name, byId, topics), id);
-  assert.equal(byId[id].k, 'op');
-  const task = tasks.find(t => t.parent === id);
-  assert.equal(task.section, 'Unsolved');
-  assert.equal(task.target, 'cosmologicalConstant');
-  assert.ok(byId[id].related.includes(model));
-  assert.equal(status.firstChecked[id], undefined);
+test('the checked null dust model remains available after retiring the physics question', () => {
+  const model = 'null-dust-vacuum-shift';
   assert.ok(status.firstChecked[model]);
   assert.equal(byId[model].k, 'pr');
   assert.equal(byId[model].mainProof, 'VacuumEnergy:model');

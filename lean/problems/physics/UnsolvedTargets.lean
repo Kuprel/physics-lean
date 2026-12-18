@@ -4,11 +4,8 @@ import math.AreaCapacity
 /-!
 # Physical problem statements
 
-U23–U27 require observations, calibrated instruments or rules for
-which preparations and measurements an observer can physically realize.
-The registry links the open problems in `todo.txt` to their predicates.
-A solution must derive the predictions from the model and justify the
-regime where they apply.
+These predicates retain the physical benchmarks and their observational
+inputs. The numbered questions in `todo.txt` now live in the math module.
 -/
 
 open Theory Filter Set
@@ -42,11 +39,6 @@ def saturation (s : ℕ → ℝ) (W : ℕ → ℕ) : Prop :=
   Tendsto s atTop atTop ∧ (∀ n, 0 < W n ∧ Real.log (W n) ≤ s n) ∧
   Tendsto (fun n => Real.log (W n) / s n) atTop (𝓝 1)
 
--- U25. The readable code sizes are computed in the same expanding geometry.
--- U25 cosmological-horizon
-def cosmologicalHorizon (reads : ℕ → Prop) (G h H : ℝ) : Prop :=
-  0 < G → 0 < h → 0 < H → ∀ n, 0 < n → reads n → Real.log n ≤ Real.pi / (G * h * H^2)
-
 /-! ## Measured inputs and fields -/
 
 -- M p q contains just the models satisfying the physical premises and cone conditions.
@@ -59,15 +51,13 @@ def distinctModels {M : Type} (E : M → Fin 3 → ℝ) (prob : M → ℝ → �
   ∃ a b, StrictMono (E a) ∧ StrictMono (E b) ∧ ratio a ≠ ratio b ∧
     ∃ t : ℝ, 0 < t ∧ prob a t ≠ prob b t
 
--- U23. One pair (scalar mass, portal coupling) must fit all independently fixed data.
--- U23 scalar-dark-matter
+-- One pair (scalar mass, portal coupling) must fit all independently fixed data.
 def scalarMatter {n : ℕ} (allowed : Set (ℝ × ℝ)) (relic cross : ℝ × ℝ → ℝ)
     (power : ℝ × ℝ → Fin n → ℝ) (abundance : Set ℝ) (bands : Fin n → Set ℝ)
     (limit : ℝ → ℝ) : Prop :=
   ∃ p ∈ allowed, relic p ∈ abundance ∧ (∀ i, power p i ∈ bands i) ∧ cross p ≤ limit p.1
 
--- U24. η is the ratio predicted by evolving the coupled kinetic equations.
--- U24 heavy-neutrino-baryogenesis
+-- η is the ratio predicted by evolving the coupled kinetic equations.
 def baryonAsymmetry {P : Type} (allowed : Set P) (η : P → ℝ → ℝ) (lo hi : ℝ) : Prop :=
   ∃ p ∈ allowed, η p 0 = 0 ∧ ∃ x ∈ Icc lo hi, 0 < x ∧ Tendsto (η p) atTop (𝓝 x)
 
@@ -76,22 +66,20 @@ def vacuumEnergy (H : ℝ → ℝ → ℝ) (response : ℝ → ℝ) (lo hi : ℝ
   ∃ h : ℝ, 0 < h ∧ 3 * h^2 ∈ Icc lo hi ∧
     ∀ shift, Tendsto (H shift) atTop (𝓝 h) ∧ response shift ≠ 0
 
--- U26. Derive the signed value Λeff, its estimate and the error bound at the
+-- Derive the signed value Λeff, its estimate and the error bound at the
 -- stated order independently of late-time acceleration data. The interval
--- [lo, hi] enters only in the comparison. See todo.txt for the physical inputs.
--- U26 cosmological-constant-prediction
+-- [lo, hi] enters only in the comparison.
 def cosmologicalConstantPrediction (Λeff estimate error lo hi : ℝ) : Prop :=
   0 < lo ∧ 0 ≤ error ∧ |Λeff - estimate| ≤ error ∧
     Icc (estimate - error) (estimate + error) ⊆ Icc lo hi
 
--- U27. Observable tests for the cosmological constant problem in todo.txt.
+-- Observable tests for the cosmological constant problem.
 -- Scheme ranges over equivalent regulator and threshold matching prescriptions.
 -- After a constant shift, H gives the late-time rate and newton the weak-field
 -- coupling of each ordinary massive body, both as functions of the cutoff.
 -- Derive the estimate of Λ_eff and its error independently of the interval.
 -- The quantum bounds, absence of retuning, conservation and cosmic history
--- must be established from the same theory as required in todo.txt.
--- U27 vacuum-energy-gravity
+-- must be established from the same theory.
 def cosmologicalConstant {Scheme Body : Type} [Nonempty Scheme] [Nonempty Body]
     (H : Scheme → ℝ → ℝ → ℝ) (newton : Scheme → ℝ → Body → ℝ → ℝ)
     (estimate error G lo hi : ℝ) : Prop :=

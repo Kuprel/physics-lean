@@ -17,6 +17,7 @@
 .axiom-row a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.35rem .15rem;border:1px solid var(--axiom-line);border-radius:7px;background:var(--axiom);color:var(--axiom-ink);font-size:clamp(.7rem,.82vw,.81rem);hyphens:auto;overflow-wrap:anywhere;min-width:0}
 .axiom-row b {font-size:.88rem;color:var(--axiom-ink)}
 .branches {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.45vw,24px);margin-top:clamp(20px,3.25vh,42px)}
+.research-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 .branch h3 {display:flex;align-items:center;gap:10px;font:650 clamp(.95rem,1.22vw,1.2rem)/1.14 var(--font-display);letter-spacing:-.025em;min-height:2.4em;margin-bottom:14px}
 .branch h3 span {font:500 .77rem var(--font-mono);color:var(--muted);border-right:1px solid var(--rule);padding-right:9px}
 .landmark {--accent:var(--other);--wash:var(--other-wash);position:relative;margin-top:clamp(9px,1.3vh,14px);border-radius:9px}
@@ -27,8 +28,8 @@
   border-radius:inherit;box-shadow:0 2px 2px #13263908;font:570 clamp(.81rem,1vw,.96rem)/1.25 var(--font-display);letter-spacing:-.01em;text-decoration:none;text-wrap:balance}
 .landmark.ci .claim {border-style:dashed;border-color:var(--accent)}
 .landmark.as .claim {border-style:dashed}
-.landmark:is(.open-math,.open-physics) {--accent:var(--open)}
-.landmark:is(.open-math,.open-physics) .claim {background:transparent;border:2px solid var(--accent);color:var(--open-ink)}
+.landmark.op {--accent:var(--open)}
+.landmark.op .claim {background:var(--open-fill);border-color:var(--open-fill);color:#fff}
 .claim:hover,.claim:focus-visible {box-shadow:0 0 0 1.5px var(--accent);color:var(--accent);background:var(--surface)}
 .question-count {position:absolute;right:-5px;top:-6px;display:flex;align-items:center;justify-content:center;font:700 .72rem/1 var(--font-display);min-width:1.28rem;height:1.28rem;padding:0 5px;border-radius:1rem;background:var(--open-wash);color:var(--open);border:1px solid var(--open);text-decoration:none}
 .question-count:hover {outline:2px solid var(--open);outline-offset:1px}

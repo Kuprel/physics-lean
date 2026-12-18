@@ -32,11 +32,7 @@ window.MAP_REGISTRY = {
   "yang-mills-gap": "U18",
   "proton-decay-form-factor": "U19",
   "qcd-confinement": "U20",
-  "black-hole-evaporation-unitarity": "U21",
-  "exact-ads-cft": "U22",
-  "scalar-dark-matter": "U23",
-  "heavy-neutrino-baryogenesis": "U24",
-  "cosmological-horizon": "U25",
-  "cosmological-constant-prediction": "U26",
-  "vacuum-energy-gravity": "U27"
+  "cosmological-horizon": "U21",
+  "black-hole-evaporation-unitarity": "U22",
+  "exact-ads-cft": "U23"
 };

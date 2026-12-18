@@ -14,7 +14,7 @@
       - 56 * Math.max(0, r - 32);
   }
 
-  function place(nodes, tasks) {
+  function place(nodes) {
     let maxC = 0, maxR = 0;
     nodes.forEach(n => {
       if (n.k === 'op') return;
@@ -26,41 +26,29 @@
     const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (21.5 - maxC) / 2) : 0;
     maxC += 2 * insetPr;
     const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
-    // Give each TODO group space proportional to its number of boxes.
-    // Reserve the following row for their headings.
-    const pure = new Set(tasks.filter(t => t.section === 'Unsolved Pure').map(t => t.id));
+    // Center one row of questions in registry order, with its label underneath.
     const numbered = (a, b) => +(a.code || '').slice(1) - +(b.code || '').slice(1);
     const logic = nodes.filter(n => n.k === 'logic').sort(numbered);
     const questions = nodes.filter(n => n.k === 'op').sort(numbered);
-    const groups = [questions.filter(n => pure.has(n.id)), questions.filter(n => !pure.has(n.id))];
-    const slots = new Map();
     const openRow = maxR + 2;
-    groups.forEach((group, side) => {
-      if (!group.length) return;
-      const width = W * group.length / questions.length;
-      const center = side ? W - width / 2 : width / 2;
-      const step = Math.min(G.NODEW + 76, width / group.length);
-      group.forEach((n, i) => slots.set(n.id, {
-        x: Math.round(center + (i - (group.length - 1) / 2) * step - G.NODEW / 2),
-        group: side ? 'Unsolved Physics' : 'Unsolved Math', openKind: side ? 'open-physics' : 'open-math',
-        openCode: n.code
-      }));
-    });
+    const step = Math.min(G.NODEW + 76, W / Math.max(1, questions.length));
+    const slots = new Map(questions.map((n, i) =>
+      [n.id, (W - G.NODEW) / 2 + (i - (questions.length - 1) / 2) * step]));
     const H = rowTop(questions.length ? openRow + 1 : maxR) + G.NODEH + 30;
     const byId = {}, rows = {}, sides = [[], []];
     const inset = { pr: insetPr };
     nodes.forEach(n => {
       const slot = slots.get(n.id);
-      const r = slot ? openRow : n.r;
-      const x = slot ? slot.x : Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW);
+      const r = slot != null ? openRow : n.r;
+      const x = slot ?? Math.round(G.MX + (n.c + (inset[n.k] || 0)) * G.COLW);
       const b = { x, y: rowTop(r), w: G.NODEW, h: G.NODEH };
-      if (slot) {
+      if (slot != null) {
         // Match the axiom tag height at Fit scale without moving the row.
         b.h = G.AXH;
         b.y -= (b.h - G.NODEH) / 2;
-        b.openCode = slot.openCode;
-        b.openKind = slot.openKind;
-        b.group = slot.group;
+        b.openCode = n.code;
+        b.openKind = 'op';
+        b.group = 'Unsolved';
       } else if (n.k === 'logic') {
         const i = logic.indexOf(n);
         b.w = G.AXW; b.h = G.AXH;
@@ -536,8 +524,8 @@
     for (const e of sides) sideCurve(e, blocks);
   }
 
-  function compute(nodes, tasks = root.MAP_TASKS || []) {
-    const P = place(nodes, tasks), edges = parseEdges(nodes);
+  function compute(nodes) {
+    const P = place(nodes), edges = parseEdges(nodes);
     P.headings = headings(P);
     const inc = {}, out = {}, vertical = [], sides = [], top = {};
     for (const e of edges) {

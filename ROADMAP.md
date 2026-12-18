@@ -31,14 +31,13 @@ states and separating tests. The alternative proof takes pair reversibility
 directly. A mathematical reconstruction alone makes no claim that any given
 laboratory satisfies its hypotheses.
 
-The [27 open questions](todo.txt) are numbered in order of estimated
-remaining work within each section, given the available Lean proofs.
-U1–U22 are [mathematical targets](lean/problems/math/UnsolvedTargets.lean) including
-model construction, scattering, black-hole evaporation and bulk–boundary equivalence.
-The [physical targets U23–U27](lean/problems/physics/UnsolvedTargets.lean)
-need calibrated observations or operational rules for what can be prepared
-and measured. A target records a question. Its presence in Lean gives no
-proof of the answer.
+The [23 unsolved questions](todo.txt) are numbered U1–U23 in order of
+estimated remaining work given the available Lean proofs. The
+[mathematical targets](lean/problems/math/UnsolvedTargets.lean) include
+the de Sitter horizon bound, black-hole evaporation and bulk–boundary
+equivalence. A target records a question. Its presence in Lean gives no
+proof of the answer. The [physical benchmarks](lean/problems/physics/UnsolvedTargets.lean)
+remain available without U numbers.
 
 The [proof index](lean/problems/math/solved/) includes
 [entropy growth in an expanding test gas](lean/problems/math/EntropyArrow.md).
@@ -158,7 +157,7 @@ with unique transition probabilities. The geometry remains classical.
 ## Using the roadmap
 
 Apply [the placement rule](lean/ORGANIZATION.md) after each pass.
-Run the [Lean checks](lean/README.md) before publishing. Keep mathematical
-and physical questions separate in the four sections of [todo.txt](todo.txt).
+Run the [Lean checks](lean/README.md) before publishing. Use the Math Solved,
+Physics Solved and Unsolved sections of [todo.txt](todo.txt).
 Select the next foundational results by their use in other proofs, including
 both solved lists. Coordinate changes to the map separately.

@@ -2,48 +2,50 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const layout = require('../layout');
 const ctx = vm.createContext({ window: {} });
-for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research'])
+for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'model', 'registry', 'inputs'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
 const nodes = ctx.window.MAP_NODES;
 const L = layout.compute(nodes);
 
-test('one Lean root above the proofs, 13 physical inputs on each side, open questions below', () => {
-  const boxes = Object.values(L.byId), root = L.byId['lean-axioms'];
-  assert.deepEqual(boxes.filter(b => b.k === 'logic').map(b => b.id), ['lean-axioms']);
-  const sources = nodes.filter(n => n.k === 'logic' || n.k === 'ax');
-  assert.equal(sources.length, 27);
-  assert.ok(sources.every(n => !n.d?.length));
-  assert.equal(root.cx, L.W / 2);
-  assert.ok(boxes.every(b => b === root || b.y > root.y + root.h));
+test('three Lean axioms above, constants on the left, physics axioms on the right, questions below', () => {
+  const boxes = Object.values(L.byId), logic = boxes.filter(b => b.k === 'logic');
+  assert.deepEqual(logic.map(b => b.id), ['l1', 'l2', 'l3']);
+  assert.equal(logic[1].cx, L.W / 2);
+  assert.equal(logic[0].cx + logic[2].cx, L.W);
+  assert.ok(logic.every(b => b.y === logic[0].y));
+  assert.ok(boxes.filter(b => b.k !== 'logic').every(b => b.y > logic[0].y + logic[0].h));
+  assert.ok(nodes.filter(n => ['logic', 'constant', 'ax'].includes(n.k)).every(n => !n.d?.length));
   const proofs = boxes.filter(b => b.k === 'pr');
   const [left, right] = L.sides;
   for (const [side, col] of L.sides.entries()) {
-    assert.equal(col.length, 13);
+    const kind = side ? 'ax' : 'constant';
+    assert.equal(col.length, nodes.filter(n => n.k === kind).length);
+    assert.equal(col[0].cy + col.at(-1).cy, L.H);
     col.forEach((b, i) => {
-      assert.equal(b.id.split('-')[0], 'a' + (1 + i + side * 13));
+      assert.equal(b.k, kind);
+      assert.equal(b.id.split('-')[0], (side ? 'a' : 'c') + (i + 1));
       assert.equal(b.x, col[0].x);
-      assert.equal(b.y, left[i].y);
       if (i) assert.ok(col[i - 1].y + col[i - 1].h < b.y);
     });
   }
   assert.ok(proofs.every(b => b.x > left[0].x + left[0].w && b.x + b.w < right[0].x));
-  const open = nodes.filter(n => n.k === 'op');
-  const x0 = Math.min(...open.map(n => L.byId[n.id].x));
-  for (const n of open) {
-    const b = L.byId[n.id];
-    assert.equal(b.y, L.rowTop(n.r), n.id);
-    assert.ok(Math.abs(b.x - x0 - n.c * L.G.COLW) <= 1, n.id);
-    assert.ok(proofs.every(p => p.y + p.h < b.y), n.id);
-  }
+  const open = boxes.filter(b => b.k === 'op').sort((a,b) => a.x - b.x);
+  assert.equal(open.length, Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s)).length);
+  assert.equal(open[0].cx + open.at(-1).cx, L.W);
+  open.forEach((b, i) => {
+    assert.equal(b.openCode, 'U' + (i + 1));
+    assert.equal(b.y, open[0].y);
+    assert.ok(proofs.every(p => p.y + p.h < b.y), b.id);
+  });
 });
 
-test('the mathematical results form the center and the open questions line up by subject', () => {
+test('the mathematical results form the center and all unsolved questions share one heading', () => {
   const math = nodes.filter(n => n.mathReview);
   assert.ok(math.length > 0);
   for (const n of math) {
     const b = L.byId[n.id];
     assert.ok(Math.abs(b.cx - L.W / 2) < L.W / 4, n.id);
-    assert.ok(n.d.length && n.d.every(id => id === 'lean-axioms' || L.byId[id].math), n.id);
+    assert.ok(n.d.every(id => L.byId[id].k === 'logic' || L.byId[id].math), n.id);
   }
   for (const row of Object.values(L.rows)) {
     const first = row.findIndex(b => b.math), last = row.findLastIndex(b => b.math);
@@ -53,10 +55,10 @@ test('the mathematical results form the center and the open questions line up by
       assert.equal(new Set(row.map(b => b.x)).size, row.length);
     }
   }
-  for (const h of L.headings.filter(h => h.name.startsWith('Open · '))) {
-    const xs = h.ids.map(id => L.byId[id].cx);
-    assert.equal(h.cx, (Math.min(...xs) + Math.max(...xs)) / 2, h.name);
-  }
+  const headings = L.headings.filter(h => h.openKind);
+  assert.deepEqual(headings.map(h => h.name), ['Unsolved']);
+  assert.equal(headings[0].cx, L.W / 2);
+  assert.ok(headings[0].ids.every(id => L.byId[id].y + L.byId[id].h < headings[0].y));
 });
 
 test('deductions have room for arrows and stay inside the map', () => {
@@ -80,8 +82,10 @@ test('each dependency gets a separate port and a clear passage through intermedi
   for (const e of L.edges) {
     const a = L.byId[e.from], b = L.byId[e.to];
     reserve(...e.pts[0]);
-    reserve(e.tx, b.y);
-    if (a.k === 'ax') {
+    reserve(...e.pts.at(-1));
+    if (a.side != null) {
+      assert.equal(e.tx, a.side ? b.x + b.w : b.x);
+      assert.ok(e.ty > b.y && e.ty < b.y + b.h);
       assert.equal(e.sx, a.side ? a.x : a.x + a.w);
       assert.ok(e.sy > a.y && e.sy < a.y + a.h);
       continue;

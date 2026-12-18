@@ -7,7 +7,7 @@ import math.ManyBitPauli
 /-!
 # Mathematical problem statements
 
-U1–U22 ask for constructions, bounds or equivalences in specified
+U1–U23 ask for constructions, bounds or equivalences in specified
 mathematical models. Their parameters need no calibration against observed
 data. The registry links the open problems in `todo.txt` to their predicates.
 The definitions also include earlier benchmarks and notation shared
@@ -740,6 +740,16 @@ def continuousSpinScattering {Channel Motion Pole : Type} (ρ m : ℝ)
            Tendsto (fun z => (z-z₀) * F c z) (𝓝[T.sheet c] z₀)
              (𝓝 (∑ j ∈ Finset.range (n+1), T.split j (n-j) p))
 
+/-! ## Information in a de Sitter causal patch -/
+
+-- For each model in todo.txt, derive reads W from W localized preparations
+-- and a single measurement in the observer's algebra with ωᵢ(Eⱼ) = δᵢⱼ.
+-- Include the preparation and detector stress in the same evolution.
+-- The two-message example is a separate existence requirement.
+-- U21 cosmological-horizon
+def cosmologicalHorizon (reads : ℕ → Prop) (G h H : ℝ) : Prop :=
+  0 < G → 0 < h → 0 < H → ∀ n, 0 < n → reads n → Real.log n ≤ Real.pi / (G * h * H^2)
+
 /-! ## Black-hole evaporation -/
 
 -- Finite packet benchmark retained for CheckShellEvaporation.lean.
@@ -750,7 +760,7 @@ def evaporation (finalDim : ℕ → ℕ → ℕ) (maxEntropy : ℕ → ℕ → �
   ∀ d, 2 ≤ d → (∀ᶠ n in atTop, finalDim d n = 1 ∧ maxEntropy d n = 0) ∧
     ∀ k, Tendsto (fun n => err d n k) atTop (𝓝 0)
 
--- U21. H is the full collapse sector. K includes soft modes in the original
+-- U22. H is the full collapse sector. K includes soft modes in the original
 -- asymptotic region. Derive Φ, the remnant probability and time translations
 -- from the same dynamics in the regulator-free late-time limit.
 -- Φ ψ χ x y = ⟨x|Φ(|ψ⟩⟨χ|)|y⟩. See CheckEvaporationEndpoint.lean for the
@@ -764,7 +774,7 @@ def evaporationScattering {H K : Type} [NormedAddCommGroup H] [InnerProductSpace
   ∃ V : H →ₗᵢ[ℂ] K, (∀ t ψ, V (U t ψ) = W t (V ψ)) ∧
     ∀ ψ χ x y, Φ ψ χ x y = inner ℂ x (V ψ) * inner ℂ (V χ) y
 
--- U21. Fix the microscopic Hamiltonians, collapse sector and instruments
+-- U22. Fix the microscopic Hamiltonians, collapse sector and instruments
 -- before testing recovery. The incident source and the local detector
 -- must pass independent calibrations. Both answers require the same
 -- collapse, Hawking emission, probability and energy tests.
@@ -781,7 +791,7 @@ def evaporationCounterexample {H K : Type} [NormedAddCommGroup H] [InnerProductS
 
 -- Exhibit a qualifying model and decide whether every qualifying model
 -- recovers the entire state. A negative answer requires a qualifying countermodel.
--- U21 black-hole-evaporation-unitarity
+-- U22 black-hole-evaporation-unitarity
 def evaporationForced : Prop := EvaporationStatement.Forced
 
 def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
@@ -796,7 +806,7 @@ observables and source functionals must be constructed independently.
 The predicate records the required equivalence once those data are given.
 Choosing one model as a copy of the other does not settle the problem. -/
 
--- U22 exact-ads-cft
+-- U23 exact-ads-cft
 def duality {H K : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
     [NormedAddCommGroup K] [NormedSpace ℂ K] {Obs Src : Type}
     (Ω : H) (ω : K) (U : ℝ → H → H) (V : ℝ → K → K) (A : Obs → H → H)

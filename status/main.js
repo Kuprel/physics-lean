@@ -10,14 +10,13 @@
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
     const latest = status.history?.at(-1);
     if (latest?.todoCritical != null) {
-      const pure = latest.todoSolvedPure || 0, openPure = latest.todoUnsolvedPure || 0;
+      const pure = latest.todoSolvedPure || 0;
       const sections = [
         ['proofs/critical', 'Critical Path', latest.todoCritical],
         ['proofs/assumptions', 'Assumptions', latest.todoAssumptions],
-        ['proofs/solved-pure', 'Solved Pure', pure],
-        ['research/unsolved-pure', 'Unsolved Math', openPure],
-        ['proofs/solved', 'Solved', latest.todoOtherSolved - pure],
-        ['research/unsolved', 'Unsolved Physics', latest.todoUnsolved - openPure]
+        ['proofs/solved-pure', 'Math Solved', pure],
+        ['proofs/solved', 'Physics Solved', latest.todoOtherSolved - pure],
+        ['research/unsolved', 'Unsolved', latest.todoUnsolved]
       ];
       document.querySelector('.top .deck').append(K.el('br'), 'Browse the TODO by section. ',
         ...sections.flatMap(([path, title, count]) => count
