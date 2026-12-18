@@ -28,6 +28,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 19 | [Entropy growth in an expanding test gas](../EntropyArrow.md) | [Dynamics](../../../math/GasDynamics.lean), [boundary law](../../../math/GasLaw.lean), [cell probabilities](../../../math/CountCells.lean), [entropy growth](../../../math/GasArrow.lean) |
 | 20 | [Three-family threshold and mass ratios](20-families.md) | [Yukawa realizations](../../../math/YukawaRealization.lean), [quartets](../../../math/FamilyQuartets.lean), [threshold](../../../math/FamilyThreshold.lean), [two spectra](../../../math/FamilyRatios.lean) |
 | 21 | [Majorana eigenfields and charge](21-majorana.md) | [Unitary congruence](../../../math/TakagiSimple.lean), [eigenfields](../../../math/MajoranaModes.lean), [Dirac and Majorana charge phases](../../../math/MajoranaCharge.lean) |
+| 22a | [Flat vacuum and horizon radius](22a-vacuum.md) | [Connection](../../../math/FlatConnection.lean), [Einstein tensor](../../../math/FlatCurvature.lean), [observer horizon](../../../math/VacuumHorizon.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

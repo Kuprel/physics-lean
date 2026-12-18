@@ -591,6 +591,9 @@ import math.FirstOrderAction
 import math.FirstVariation
 import math.FiveGraph
 import math.FlaggedErasure
+import math.FlatConnection
+import math.FlatCurvature
+import math.FlatEvolution
 import math.FlatLightSheet
 import math.FlightReadings
 import math.FluxCalibration
@@ -1464,6 +1467,7 @@ import math.RadialAverage
 import math.RadialFlux
 import math.RadialGrowth
 import math.RadialPotential
+import math.RadialSignals
 import math.RadiationAction
 import math.RadiationCalibration
 import math.RadiationExample
@@ -2102,6 +2106,7 @@ import math.VacuumEnergy
 import math.VacuumExpansion
 import math.VacuumExponential
 import math.VacuumFields
+import math.VacuumHorizon
 import math.VacuumLimit
 import math.VacuumModes
 import math.VacuumNormalization

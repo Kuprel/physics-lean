@@ -24,6 +24,7 @@ import math.ErasureScale
 import math.GasArrow
 import math.FamilyRatios
 import math.MajoranaCharge
+import math.VacuumHorizon
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -338,3 +339,20 @@ open Theory
 #print axioms Majorana.fixed_phase
 #print axioms Majorana.mass_and_charge
 #print axioms ChargeTests.neutrinoCharges
+
+-- 22a. horizon-temperature, vacuum scale and observer radius
+#print axioms FlatExpansion.inverse
+#print axioms FlatExpansion.torsion
+#print axioms FlatExpansion.compatible
+#print axioms FlatExpansion.connection_eq
+#print axioms FlatExpansion.ricci_formula
+#print axioms FlatExpansion.scalar_formula
+#print axioms FlatExpansion.einstein_formula
+#print axioms FlatExpansion.components
+#print axioms FlatExpansion.Solution.equations
+#print axioms FlatExpansion.vacuum_solution
+#print axioms FlatExpansion.vacuum
+#print axioms FlatExpansion.on_interval
+#print axioms FlatExpansion.limiting_distance
+#print axioms FlatExpansion.exponential_horizon
+#print axioms FlatExpansion.flat_vacuum

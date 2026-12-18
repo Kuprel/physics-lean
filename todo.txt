@@ -2,8 +2,6 @@ MATH SOLVED
 ===========
 
 horizon-temperature
-  - In flat expanding vacuum with Λ > 0 and a(0) = 1, a(t) = exp(t√(Λ/3)) and the
-    observer horizon radius is √(3/Λ) in units c = 1.
   - A finite future event horizon exists iff ∫ₜ^∞ du/a(u) converges. The
     accelerating scale factor a(t) = t log t for t > 1 gives no such horizon.
   - For a flat expanding universe with Λ = 0 and p = wρ, w > −1 constant, a(t) ∝
