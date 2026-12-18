@@ -8,7 +8,7 @@ if [[ -f "$source_dir/lean/YangMills/Existence.lean" ]]; then
     source_dir="$source_dir/lean"
 fi
 
-common=(CheckWilson CheckTime CheckCompact CheckEnergy CheckHamiltonian
+common=(CheckWilson CheckTime CheckCompact CheckEnergy CheckHamiltonian CheckMass
         CheckMoments CheckPhases CheckSites CheckEuclidean)
 if [[ -f "$source_dir/YangMills/Existence.lean" ]]; then
     version=november

@@ -2122,6 +2122,7 @@ import math.SpectralCharacters
 import math.SpectralEnergy
 import math.SpectralFields
 import math.SpectralGrid
+import math.SpectralMass
 import math.SpectralMixing
 import math.SpectralPhases
 import math.SpectralPrimitive

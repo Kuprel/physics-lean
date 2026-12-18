@@ -105,6 +105,16 @@ The continuum arguments above use the Wightman axioms of the public reconstructi
 
 The trace test excludes every finite Wick profile, including the empty sum. Given linearity of a grade-four insertion, this implies that the centered trace label is nonzero. Faithfulness then rules out a one-dimensional Hilbert space. Theorem `positive_level` produces a strictly positive energy without assuming that the trace acting on the vacuum is nonzero. The October interface requires `TraceLinear` separately. The [November trace test](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/CorrelationHierarchy.lean#L177-L198) includes it as `linearInsertion`.
 
+[Jaffe and Witten, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6)
+also require the supremum of the admissible gap widths to be finite.
+[SpectralMass](../../../math/SpectralMass.lean) proves that these widths
+are bounded above exactly when a positive spectral value exists.
+[CheckMass](CheckMass.lean) proves that this finite, positive supremum
+formulation is equivalent to the spectral clauses of
+`UnsolvedTargets.massGap`. For the reconstructed Hamiltonian the supremum
+is then the least positive spectral value. This allows continuous spectrum
+at the endpoint. The existence of an empty interval remains to be proved.
+
 ## Hamiltonian and ground state
 
 [CheckHamiltonian](CheckHamiltonian.lean) constructs the self-adjoint generator $H$ of the reconstructed time evolution. The public spectral representation uses $e^{itE}$. The inverse translation therefore matches the convention $U(t)=e^{-itH}$ in [Stone](../../../math/Stone.lean).
@@ -135,7 +145,7 @@ bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
 bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
 ```
 
-The October run checks ten local modules. The November run checks 25,
-including the nine common modules. Only the interface from
+The October run checks eleven local modules. The November run checks 26,
+including the ten common modules. Only the interface from
 `YangMills/Existence.lean` is used for the November construction. The
 comparator challenge and the upstream existence proof are outside these checks.
