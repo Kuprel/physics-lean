@@ -2516,6 +2516,7 @@ import math.WightmanCovariance
 import math.WightmanDomain
 import math.WightmanSchwartz
 import math.Wigner
+import math.WilsonAxes
 import math.WilsonBootstrap
 import math.WilsonBoundary
 import math.WilsonChain
