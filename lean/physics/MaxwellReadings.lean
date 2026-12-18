@@ -1,5 +1,4 @@
-import math.PhotonInterference
-import math.PhotonState
+import math.PhotonLocality
 import physics.Axioms
 import physics.ExperimentalConditions
 
@@ -27,30 +26,29 @@ theorem photon_moments {D : Detector} (frames : Axioms.A22 (frameReadout D))
     correlation D (l.map (D.change g)) = correlation D l :=
   invariant_of_readout frames g l
 
-theorem spacelike_correlations {D : Detector} {f k : Test} {r : ℕ → Four × Four → ℂ}
-    (support : E107 f k r) (limit : E108 D f k r) (sep : separated f k)
+theorem spacelike_correlations {D : Detector} {f k : Test}
+    (out : E104 D) (incoming : E105 D) (sep : separated f k)
     (p l : List Test) : correlation D (p ++ f :: k :: l) = correlation D (p ++ k :: f :: l) :=
-  spacelike_swap (r := r) (fun n => Filter.Eventually.of_forall (support n)) limit sep p l
+  swap_iff.mpr (commute_of_maps (launch_iff.mp out) (receive_iff.mp incoming) sep) p l
 
 theorem real_pairing {D : Detector} (out : E104 D) (incoming : E105 D) : RealPairing D :=
-  inner_real out incoming
+  pairing_eq (launch_iff.mp out) (receive_iff.mp incoming)
 
 theorem photon_vacuum {D : Detector} (out : E104 D) (incoming : E105 D) :
     (∀ l, (photonState D).W l = correlation D (l.map Subtype.val)) ∧
-      ∃ u : realTests, 0 < ((photonState D).W [u,u]).re := by
-  obtain ⟨f,k,_,h⟩ := detectable D out incoming true
-  exact ⟨reconstruction_iff.mpr (real_pairing out incoming),
-    nontrivial_state (f := f) (fun e => h (by rw [e,map_zero]))⟩
+      ∃ u : realTests, 0 < ((photonState D).W [u,u]).re :=
+  reconstruct (launch_iff.mp out) (receive_iff.mp incoming)
 
+/-- The unitary action on vacuum states follows from the two-point integral.
+No comparison between independently measured mode transports is needed. -/
 theorem photon_unitaries {D : Detector} (out : E104 D) (incoming : E105 D)
-    (tests : E106 D) (frames : Axioms.A22 (frameReadout D)) :
+    (tests : E106 D) :
     ∃ U : Ordinary →* ((model D).F ≃ₗᵢ[ℂ] (model D).F),
       (∀ a, U a (WightmanDomain.Ω (model D)).val = (WightmanDomain.Ω (model D)).val) ∧
       ∀ (g : Lifted) (l : List realTests),
         U (projection g) ((model D).j (WightmanDomain.ket l)) =
           (model D).j (WightmanDomain.ket (l.map (frameTest tests g))) :=
-  unitary_of_pairs tests (real_pairing out incoming) fun g f k =>
-    photon_moments frames g [f,k]
+  vacuum_unitary (launch_iff.mp out) (receive_iff.mp incoming) (action_iff.mp tests)
 
 theorem maxwell {D : Detector} (h : PhotonReadings D) :
     (∀ g f b x, (spin g b)ᵀ * matrixAt (D.change g f) b (event g x) * spin g b =
@@ -61,12 +59,10 @@ theorem maxwell {D : Detector} (h : PhotonReadings D) :
     (∀ f g, separated f g → Commute (strengthField D f) (strengthField D g)) ∧
     (∀ b : Bool, ∃ f g, D.emit f (!b) = 0 ∧
       vacuum (strengthField D g (strengthField D f 1)) ≠ 0) := by
-  refine ⟨h.strength,fun f => source_free (h.emission f) (h.absorption f),
-    (frameReadout_iff D).mp h.frames,?_,
+  exact ⟨h.strength,fun f => source_free (h.emission f) (h.absorption f),
+    (frameReadout_iff D).mp h.frames,
+    fun _ _ => commute_of_maps (launch_iff.mp h.emission) (receive_iff.mp h.absorption),
     active_helicity D h.emission h.absorption⟩
-  intro f k sep
-  obtain ⟨r,supp,lim⟩ := h.wave f k
-  exact swap_iff.mp (spacelike_correlations supp lim sep)
 
 end
 end Theory.MaxwellReadings

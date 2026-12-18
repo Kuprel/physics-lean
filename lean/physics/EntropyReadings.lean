@@ -8,13 +8,13 @@ open Set Filter Topology MeasureTheory Real ExperimentalConditions Shannon
 open EntropyReadings
 
 /-- With free gains, the deficit condition tests precisely its sign. -/
-theorem ExperimentalConditions.deficit_iff (d : ℝ) : E202 d ↔ 0 ≤ d :=
+theorem ExperimentalConditions.deficit_iff (d : ℝ) : E200 d ↔ 0 ≤ d :=
   (gap_iff d).symm.trans (production_iff d)
 
 theorem ExperimentalConditions.Response.iff_gaps {s : ℝ → ℝ} {x k : ℝ} :
     Response s x k ↔ ∃ b : ℝ → ℝ, Tendsto b (𝓝[>] 0) (𝓝 k) ∧
       ∀ᶠ h in 𝓝[>] (0 : ℝ), SealedReadings.productionTest (h*b h - (s (x+h) - s x)) := by
-  simp only [Response,E202,E203,gap_iff]
+  simp only [Response,E200,E201,gap_iff]
 
 theorem ExperimentalConditions.Response.iff_rate {s : ℝ → ℝ} {x k d : ℝ}
     (der : HasDerivAt s d x) : Response s x k ↔ d ≤ k :=

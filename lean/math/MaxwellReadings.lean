@@ -4,11 +4,10 @@ import math.StaticExperiments
 /-!
 # Smeared field strengths on a single polynomial domain
 
-Both chiral components use arbitrary spacetime Schwartz tests. The scan
-resolves creation and absorption on the null cone and calibrates the
-antisymmetric one-particle signal against a causal wave response.
-The polynomial representation, covariance, source-free equations and
-commutator on every finite-particle vector are then consequences.
+Both chiral components use arbitrary spacetime Schwartz tests. The
+polynomial construction works with abstract emission and absorption maps.
+`PhotonLocality` constructs the free model and proves covariance, the
+source-free equations and spacelike commutation from its Fourier maps.
 -/
 namespace Theory
 noncomputable section

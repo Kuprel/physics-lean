@@ -1,4 +1,4 @@
-import math.CyclicIsometry
+import math.GramSymmetry
 
 /-!
 # Completing a possibly degenerate local inner product
@@ -57,30 +57,8 @@ theorem extend :
   have b (g : G) (x y : E) :
       inner ℂ (M.j x) (M.j y) = inner ℂ (M.j (r g x)) (M.j (r g y)) := by
     simp only [inner_eq_sum_norm_sq_div_four,← map_smul,← map_add,← map_sub,n]
-  choose f hf using fun g => extension M.j (fun x => M.j (r g x)) (total M) (b g)
-  have mult (a b : G) : f (a*b) = (f a).comp (f b) := by
-    ext x
-    apply determine (total M)
-    intro z
-    change f (a*b) (M.j z) = f a (f b (M.j z))
-    rw [hf,hf,hf,map_mul,Module.End.mul_apply]
-  have one : f 1 = LinearIsometry.id := by
-    ext x
-    apply determine (total M)
-    intro z
-    rw [hf,map_one]
-    rfl
-  have sur (g : G) : Function.Surjective (f g) := by
-    intro y
-    refine ⟨f g⁻¹ y,?_⟩
-    change ((f g).comp (f g⁻¹)) y = y
-    rw [← mult,mul_inv_cancel,one]
-    rfl
-  exact ⟨{
-    toFun g := LinearIsometryEquiv.ofSurjective (f g) (sur g)
-    map_one' := LinearIsometryEquiv.ext fun x => congrArg (fun T : M.F →ₗᵢ[ℂ] M.F => T x) one
-    map_mul' a b := LinearIsometryEquiv.ext fun x =>
-      congrArg (fun T : M.F →ₗᵢ[ℂ] M.F => T x) (mult a b) }, hf⟩
+  exact GramSymmetry.extend_total (total M) (fun g => r g)
+    (fun i => by rw [map_one];rfl) (fun g k i => by rw [map_mul];rfl) b
 
 end
 end Theory.GramCompletion

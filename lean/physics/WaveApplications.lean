@@ -29,7 +29,7 @@ open WeakField MetricReadings VariationalResponse GravitonMomentum
 Nonzero linearized curvature excludes a pure coordinate change. -/
 theorem gravity {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
     (same : A22 p) (test : MetricExperiment D p) (a22 : A26 s)
-    (clock : E141 s (response D)) (k : Vec) (h : Field) (sym : Sym h)
+    (clock : E139 s (response D)) (k : Vec) (h : Field) (sym : Sym h)
     (vac : leading (response D) k h = 0)
     (curv : ∃ i j l m, riemann k h i j l m ≠ 0) : ksq k = 0 := by
   obtain ⟨ne,eq,_⟩ := WaveReadings.linearized_einstein same test a22 clock
@@ -43,7 +43,7 @@ own regime and the field or curvature test that rules out a gauge mode. -/
 theorem null_wave {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
     {M g b d u v : ℝ} {J : VectorReadings.Probe}
     (same : A22 p) (test : MetricExperiment D p) (floor : A26 s)
-    (clock : E141 s (response D)) (flux : E102 J)
+    (clock : E139 s (response D)) (flux : E102 J)
     (vectorFloor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
     (detect : E103 J M g b d u v) (k : Fin 4 → ℝ)
     (mode : (∃ A B, |ksq k| < M^2 ∧ extremum M g b d u v k 0 A B ∧

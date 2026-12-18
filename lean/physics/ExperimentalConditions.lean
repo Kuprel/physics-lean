@@ -947,25 +947,14 @@ def E106 (D : Detector) : Prop :=
   ∀ g f b x, (spin g b)ᵀ * matrixAt (D.change g f) b (event g x) * spin g b =
   matrixAt f b x
 
-/-- E107. Wave readings are supported on causally related occupied points. -/
-def E107 (f g : MaxwellReadings.Test) (r : ℕ → Four × Four → ℂ) : Prop :=
-  ∀ n p, r n p ≠ 0 → occupied f p.1 ∧ occupied g p.2 ∧
-    SpinStatistics.interval (p.1-p.2) ≤ 0
-
-/-- E108. Integrated wave readings converge to the antisymmetric detector signal. -/
-def E108 (D : Detector) (f g : MaxwellReadings.Test) (r : ℕ → Four × Four → ℂ) : Prop :=
-  Tendsto (fun n => ∫ p, r n p) atTop (𝓝 (D.absorb f (D.emit g) - D.absorb g (D.emit f)))
-
-/-- A frame comparison uses the same vacuum and mode superposition
-and the same reference offset in both frames. The support and convergence
-tests use the same wave observations. -/
+/-- Three measurements identify the emission, absorption and test maps.
+A comparison of the vacuum and one-mode superposition in different frames
+also identifies how the detector transports the field. -/
 structure PhotonReadings (D : Detector) : Prop where
   emission : E104 D
   absorption : E105 D
   strength : E106 D
   frames : Axioms.A22 (frameReadout D)
-  wave : ∀ f g, ∃ r : ℕ → Four × Four → ℂ,
-      E107 f g r ∧ E108 D f g r
 end
 
 /-! ## The measured particle family -/
@@ -975,55 +964,55 @@ open Charges ChiralCharges
 
 open FamilyReadings
 
-/-- E109. Every measured multiplet has a colour state. -/
-def E109 (l : List Kind) : Prop :=
+/-- E107. Every measured multiplet has a colour state. -/
+def E107 (l : List Kind) : Prop :=
   ∀ k ∈ l, 0 < k.colours
 
-/-- E110. Every measured multiplet has a weak component. -/
-def E110 (l : List Kind) : Prop :=
+/-- E108. Every measured multiplet has a weak component. -/
+def E108 (l : List Kind) : Prop :=
   ∀ k ∈ l, 0 < k.partners
 
-/-- E111. Each multiplet has one of the two handedness signs. -/
-def E111 (l : List Kind) : Prop :=
+/-- E109. Each multiplet has one of the two handedness signs. -/
+def E109 (l : List Kind) : Prop :=
   ∀ k ∈ l, k.hand = 1 ∨ k.hand = -1
 
-/-- E112. The magnitude of each measured third component is at most one half. -/
-def E112 (l : List Kind) : Prop :=
+/-- E110. The magnitude of each measured third component is at most one half. -/
+def E110 (l : List Kind) : Prop :=
   ∀ k ∈ l, ∀ i < k.partners, |third k i| ≤ 1 / 2
 
-/-- E113. Weak transitions occur only in left-handed multiplets. -/
-def E113 (l : List Kind) : Prop :=
+/-- E111. Weak transitions occur only in left-handed multiplets. -/
+def E111 (l : List Kind) : Prop :=
   ∀ k ∈ l, responds k → k.hand = 1
 
-/-- E114. The family has fifteen measured states. -/
-def E114 (l : List Kind) : Prop :=
+/-- E112. The family has fifteen measured states. -/
+def E112 (l : List Kind) : Prop :=
   (scan l).length = 15
 
-/-- E115. One left-handed weak multiplet is colourless. -/
-def E115 (l : List Kind) : Prop :=
+/-- E113. One left-handed weak multiplet is colourless. -/
+def E113 (l : List Kind) : Prop :=
   (colourless (transitions (leftKinds l))).length = 1
 
-/-- E116. The two scans pair up to a possible unmatched upper colourless state. -/
-def E116 (l : List Kind) : Prop :=
+/-- E114. The two scans pair up to a possible unmatched upper colourless state. -/
+def E114 (l : List Kind) : Prop :=
   (scan (leftKinds l)).Perm (scan (rightKinds l)) ∨
   ∃ k ∈ leftKinds l, k.colours = 1 ∧ responds k ∧
     (scan (leftKinds l)).Perm (upper k :: scan (rightKinds l))
 
-/-- E117. There is no removable opposite-handed singlet pair. -/
-def E117 (l : List Kind) : Prop :=
+/-- E115. There is no removable opposite-handed singlet pair. -/
+def E115 (l : List Kind) : Prop :=
   Minimal l
 
 /-- Measurements on one minimal chiral family. -/
 structure FamilyScan (l : List Kind) : Prop where
-  colours : E109 l
-  partners : E110 l
-  hand : E111 l
-  bound : E112 l
-  weak : E113 l
-  total : E114 l
-  uncoloured : E115 l
-  flips : E116 l
-  minimal : E117 l
+  colours : E107 l
+  partners : E108 l
+  hand : E109 l
+  bound : E110 l
+  weak : E111 l
+  total : E112 l
+  uncoloured : E113 l
+  flips : E114 l
+  minimal : E115 l
 
 end
 
@@ -1035,34 +1024,34 @@ open Set ActionBasis ActionSeries SpinorContractions
 open ActionReadings
 variable {M : Type*} [AddCommGroup M] [Module ℂ M]
 
-/-- E118. A spin-frame scan balances the two diagonal weights. -/
-def E118 (w : Word) : Prop :=
+/-- E116. A spin-frame scan balances the two diagonal weights. -/
+def E116 (w : Word) : Prop :=
   ActionCovariance.balanced w
 
-/-- E119. A lone two-form with scalar spectators has no detected component. -/
-def E119 (w : Word) : Prop :=
+/-- E117. A lone two-form with scalar spectators has no detected component. -/
+def E117 (w : Word) : Prop :=
   ¬ loneStrength w
 
-/-- E120. Charge rotations preserve the calibrated unit signal. -/
-def E120 (q r : ℝ) (w : Word) : Prop :=
+/-- E118. Charge rotations preserve the calibrated unit signal. -/
+def E118 (q r : ℝ) (w : Word) : Prop :=
   ∀ θ, same (ChiralMeasure.rotation (charge q r w) θ) 1
 
 /-- Common comparisons for vertices and nonzero coefficients. -/
 structure VertexTests (q r : ℝ) (w : Word) : Prop where
-  spin : E118 w
-  single : E119 w
-  phase : E120 q r w
+  spin : E116 w
+  single : E117 w
+  phase : E118 q r w
 
-/-- E121. Derivatives of a detected coefficient act on fields. -/
-def E121 (P : Word → M) : Prop :=
+/-- E119. Derivatives of a detected coefficient act on fields. -/
+def E119 (P : Word → M) : Prop :=
   ∀ w, P w ≠ 0 → acts w
 
-/-- E122. A blank coefficient has zero signal. -/
-def E122 (eval : Word → M → ℂ) : Prop :=
+/-- E120. A blank coefficient has zero signal. -/
+def E120 (eval : Word → M → ℂ) : Prop :=
   ∀ w, same (eval w 0) 0
 
-/-- E123. Reversing a Yukawa vertex conjugates its reading. -/
-def E123 (P : Word → M) (eval : Word → M → ℂ) : Prop :=
+/-- E121. Reversing a Yukawa vertex conjugates its reading. -/
+def E121 (P : Word → M) (eval : Word → M → ℂ) : Prop :=
   ∀ w ∈ yukawa, same (eval (bar w) (P (bar w))) (star (eval w (P w)))
 
 /-- In a local expansion the blank coefficient is read against zero.
@@ -1070,23 +1059,23 @@ Reversing a Yukawa channel keeps the first quadrature and reverses
 the sign of the second. -/
 structure CoefficientReadings (P : Word → M) (eval : Word → M → ℂ)
     (q r : ℝ) : Prop where
-  attached : E121 P
+  attached : E119 P
   resolved : ∀ w, P w ≠ 0 → VertexTests q r w
-  blank : E122 eval
-  reverse : E123 P eval
+  blank : E120 eval
+  reverse : E121 P eval
 
 variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- E124. A driven vertex has at least one field. -/
-def E124 (vertex : ι → Word) : Prop :=
+/-- E122. A driven vertex has at least one field. -/
+def E122 (vertex : ι → Word) : Prop :=
   ∀ i, Nonempty (Fin (fields (vertex i)))
 
-/-- E125. Source readouts add under superposition. -/
-def E125 (out : ι → E → ℂ) : Prop :=
+/-- E123. Source readouts add under superposition. -/
+def E123 (out : ι → E → ℂ) : Prop :=
   ∀ i x y, same (out i (x+y)) (out i x + out i y)
 
-/-- E126. The signal along each one-dimensional drive is measurable. -/
-def E126 (out : ι → E → ℂ) : Prop :=
+/-- E124. The signal along each one-dimensional drive is measurable. -/
+def E124 (out : ι → E → ℂ) : Prop :=
   ∀ i x, Measurable fun t : ℝ => out i (t • x)
 
 /-- Test the separate vertices before summing their contributions.
@@ -1094,10 +1083,10 @@ Compare the readout on a combined drive with the sum of the two
 readings, and scan the intensity of each drive measurably. -/
 structure SourceReadings (vertex : ι → Word) (out : ι → E → ℂ)
     (q r : ℝ) : Prop where
-  field : E124 vertex
+  field : E122 vertex
   resolved : ∀ i, VertexTests q r (vertex i)
-  add : E125 out
-  scan : E126 out
+  add : E123 out
+  scan : E124 out
 end
 
 section
@@ -1106,46 +1095,46 @@ open scoped ComplexOrder
 
 open WeakReadings
 
-/-- E127. The weak vacuum doublet is nonzero. -/
-def E127 (vac : WeakDoublet.Vec) : Prop :=
+/-- E125. The weak vacuum doublet is nonzero. -/
+def E125 (vac : WeakDoublet.Vec) : Prop :=
   vac ≠ 0
 
-/-- E128. The weak drive has a nonzero response. -/
-def E128 (weak : ℝ → ℝ) : Prop :=
+/-- E126. The weak drive has a nonzero response. -/
+def E126 (weak : ℝ → ℝ) : Prop :=
   weak 1 ≠ 0
 
-/-- E129. The weak drive has constant gain. -/
-def E129 (weak : ℝ → ℝ) : Prop :=
+/-- E127. The weak drive has constant gain. -/
+def E127 (weak : ℝ → ℝ) : Prop :=
   ∀ r, weak r = weak 1 * r
 
-/-- E130. The hypercharge drive has constant gain. -/
-def E130 (hyper : ℝ → ℝ) : Prop :=
+/-- E128. The hypercharge drive has constant gain. -/
+def E128 (hyper : ℝ → ℝ) : Prop :=
   ∀ r, hyper r = hyper 1 * r
 
-/-- E131. Distinct quark modes can be separated by a threshold. -/
-def E131 (F : Fin 3 → Vertex) : Prop :=
+/-- E129. Distinct quark modes can be separated by a threshold. -/
+def E129 (F : Fin 3 → Vertex) : Prop :=
   ∀ k : Fin 3, k ≠ 2 → resolved (table (F k))
 
 structure WeakSector (vac : WeakDoublet.Vec) (weak hyper : ℝ → ℝ)
     (F : Fin 3 → Vertex) : Prop where
-  vacuum : E127 vac
-  coupled : E128 weak
-  weakGain : E129 weak
-  hyperGain : E130 hyper
-  quarks : E131 F
+  vacuum : E125 vac
+  coupled : E126 weak
+  weakGain : E127 weak
+  hyperGain : E128 hyper
+  quarks : E129 F
 
 open NeutralDecay InvisibleMixing
 
-/-- E132. The neutral parent has positive mass. -/
-def E132 (M : ℝ) : Prop :=
+/-- E130. The neutral parent has positive mass. -/
+def E130 (M : ℝ) : Prop :=
   0 < M
 
-/-- E133. The mixing map preserves norm. -/
-def E133 {n : ℕ} (T : Vec n →ₗ[ℂ] Vec n) : Prop :=
+/-- E131. The mixing map preserves norm. -/
+def E131 {n : ℕ} (T : Vec n →ₗ[ℂ] Vec n) : Prop :=
   ∀ x, ‖T x‖ = ‖x‖
 
-/-- E134. Each neutral channel rate is weighted by its squared amplitude. -/
-def E134 {n : ℕ} (s : Finset (Fin n)) (T : Vec n →ₗ[ℂ] Vec n) (M c : ℝ)
+/-- E132. Each neutral channel rate is weighted by its squared amplitude. -/
+def E132 {n : ℕ} (s : Finset (Fin n)) (T : Vec n →ₗ[ℂ] Vec n) (M c : ℝ)
     (rate : ℝ → Fin n → Fin n → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ i j,
     rate ε i j = Complex.normSq (((amplitudes T)ᴴ * project s * amplitudes T) i j) * events M c ε axial
@@ -1155,9 +1144,9 @@ channel is read before the inclusive sum, with no condition on the
 total rate. -/
 structure NeutralCounts {n : ℕ} (s : Finset (Fin n)) (T : Vec n →ₗ[ℂ] Vec n)
     (M c : ℝ) (rate : ℝ → Fin n → Fin n → ℝ) : Prop where
-  positive : E132 M
-  preserve : E133 T
-  counts : E134 s T M c rate
+  positive : E130 M
+  preserve : E131 T
+  counts : E132 s T M c rate
 end
 
 /-! ## The metric response and its generators -/
@@ -1167,30 +1156,30 @@ open WeakField VariationalResponse Forces Matrix Filter Topology Set
 
 open MetricReadings
 
-/-- E135. The decoder recovers a transformed reference drive. -/
-def E135 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
+/-- E133. The decoder recovers a transformed reference drive. -/
+def E133 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
   ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
     decode (p false (L,k,h,t) (i,j)) = push L (change D k h t) i j
 
-/-- E136. The same decoder recovers the drive in the new frame. -/
-def E136 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
+/-- E134. The same decoder recovers the drive in the new frame. -/
+def E134 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
   ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
     decode (p true (L,k,h,t) (i,j)) = change D (L *ᵥ k) (push L h) t i j
 
-/-- E137. At nonzero momentum the drive is differentiable at zero amplitude. -/
-def E137 (D : Device) : Prop :=
+/-- E135. At nonzero momentum the drive is differentiable at zero amplitude. -/
+def E135 (D : Device) : Prop :=
   ∀ k, k ≠ 0 → DifferentiableAt ℝ (D k) 0
 
-/-- E138. The response has five joint derivatives at the origin. -/
-def E138 (D : Device) : Prop :=
+/-- E136. The response has five joint derivatives at the origin. -/
+def E136 (D : Device) : Prop :=
   ContDiffAt ℝ 5 (Function.uncurry D) (0,0)
 
-/-- E139. On symmetric drives the skew response has at most quadratic size. -/
-def E139 (D : Device) : Prop :=
+/-- E137. On symmetric drives the skew response has at most quadratic size. -/
+def E137 (D : Device) : Prop :=
   ∀ k h, Sym h → ∀ i j, QuadraticError (fun t => skew i j (change D k h t))
 
-/-- E140. On symmetric drives the flux imbalance has at most quadratic size. -/
-def E140 (D : Device) : Prop :=
+/-- E138. On symmetric drives the flux imbalance has at most quadratic size. -/
+def E138 (D : Device) : Prop :=
   ∀ k h, Sym h → ∀ j, QuadraticError (fun t => MetricReadings.flux k j (change D k h t))
 
 /-- A weak metric experiment. The two settings compare
@@ -1198,11 +1187,11 @@ a transformed measurement and a measurement in the transformed frame
 using a common decoding of the two settings. The two balance tests
 bound errors on finite drives, before taking a derivative. -/
 structure MetricExperiment (D : Device) (p : Tests) : Prop where
-  drive : E137 D
-  smooth : E138 D
-  calibrated : ∃ decode, E135 D p decode ∧ E136 D p decode
-  order : E139 D
-  balance : E140 D
+  drive : E135 D
+  smooth : E136 D
+  calibrated : ∃ decode, E133 D p decode ∧ E134 D p decode
+  order : E137 D
+  balance : E138 D
 end
 
 section
@@ -1210,10 +1199,10 @@ open WeakField MetricReadings VariationalResponse Forces
   GravitonMomentum MeasureTheory Set
 open scoped InnerProductSpace
 
--- E141 Spectrum of a common packet clock
+-- E139 Spectrum of a common packet clock
 /-- Packet spectroscopy. The same generator resolves all packets.
 Only time translations of each packet are calibrated. -/
-def E141 {G : Type*} (s : G → Set ℝ) (K : Symbol) : Prop :=
+def E139 {G : Type*} (s : G → Set ℝ) (K : Symbol) : Prop :=
   ∃ g, WaveReadings.ClockSupport K (s g)
 end
 
@@ -1226,58 +1215,58 @@ open FlightReadings
 
 variable {P : Type*} [MeasurableSpace P]
 
-/-- E142. The cell entropy reading is measurable near the observation. -/
-def E142 (μ : Measure P) (w : P → ℝ) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
+/-- E140. The cell entropy reading is measurable near the observation. -/
+def E140 (μ : Measure P) (w : P → ℝ) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
   ∀ᶠ r in 𝓝 t, AEStronglyMeasurable (fun q => w q * entropy (F r q)) μ
 
-/-- E143. Cell populations are locally positive. -/
-def E143 (μ : Measure P) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
+/-- E141. Cell populations are locally positive. -/
+def E141 (μ : Measure P) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
   nearby μ t (fun q r => 0 < F r q)
 
-/-- E144. Cell populations are locally differentiable. -/
-def E144 (μ : Measure P) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
+/-- E142. Cell populations are locally differentiable. -/
+def E142 (μ : Measure P) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
   nearby μ t (fun q r => DifferentiableAt ℝ (fun x => F x q) r)
 
-/-- E145. One integrable envelope bounds the weighted cell readings. -/
-def E145 (μ : Measure P) (w : P → ℝ) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
+/-- E143. One integrable envelope bounds the weighted cell readings. -/
+def E143 (μ : Measure P) (w : P → ℝ) (F : ℝ → P → ℝ) (t : ℝ) : Prop :=
   ∃ b : P → ℝ, Integrable b μ ∧ nearby μ t (fun q r =>
     |w q| * (1 + |log (F r q)|) * (F r q + |deriv (fun x => F x q) r|) ≤ b q)
 
 structure CellReadings (μ : Measure P) (w : P → ℝ) (F : ℝ → P → ℝ) (t : ℝ) : Prop where
-  value : E142 μ w F t
-  positive : E143 μ F t
-  smooth : E144 μ F t
-  envelope : E145 μ w F t
+  value : E140 μ w F t
+  positive : E141 μ F t
+  smooth : E142 μ F t
+  envelope : E143 μ w F t
 
-/-- E146. All colliding populations are positive at the observation. -/
-def E146 (f : Four → P → ℝ) (x : Four) : Prop :=
+/-- E144. All colliding populations are positive at the observation. -/
+def E144 (f : Four → P → ℝ) (x : Four) : Prop :=
   ∀ q, 0 < f x q
 
-/-- E147. Total momentum agrees before and after a collision. -/
-def E147 (ν : Measure (Channel P)) (p : P → Four) : Prop :=
+/-- E145. Total momentum agrees before and after a collision. -/
+def E145 (ν : Measure (Channel P)) (p : P → Four) : Prop :=
   ∀ᵐ a ∂ν, p a.1.1 + p a.1.2 = p a.2.1 + p a.2.2
 
-/-- E148. The net logarithmic event count is integrable. -/
-def E148 (ν : Measure (Channel P)) (f : Four → P → ℝ) (x : Four) : Prop :=
+/-- E146. The net logarithmic event count is integrable. -/
+def E146 (ν : Measure (Channel P)) (f : Four → P → ℝ) (x : Four) : Prop :=
   let φ := fun q => -log (f x q)
   Integrable (fun a => event (f x) φ a + event (f x) φ a.swap) ν
 
-/-- E149. Weighted flight readings are measurable at each resolution. -/
-def E149 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
+/-- E147. Weighted flight readings are measurable at each resolution. -/
+def E147 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
     (f : Four → P → ℝ) (x : Four) : Prop :=
   ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
     Integrable (transfer (f x) φ) ν →
     ∀ n, AEStronglyMeasurable (fun q => φ q * flight p f x n q) μ
 
-/-- E150. One integrable envelope bounds all resolutions of the flight test. -/
-def E150 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
+/-- E148. One integrable envelope bounds all resolutions of the flight test. -/
+def E148 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
     (f : Four → P → ℝ) (x : Four) : Prop :=
   ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
     Integrable (transfer (f x) φ) ν →
     ∃ b : P → ℝ, Integrable b μ ∧ ∀ n, ∀ᵐ q ∂μ, ‖φ q * flight p f x n q‖ ≤ b q
 
-/-- E151. Flight and collision counters agree in the fine-resolution limit. -/
-def E151 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
+/-- E149. Flight and collision counters agree in the fine-resolution limit. -/
+def E149 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
     (f : Four → P → ℝ) (x : Four) : Prop :=
   ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
     Integrable (transfer (f x) φ) ν →
@@ -1286,13 +1275,13 @@ def E151 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
 
 structure FlightExperiment (μ : Measure P) (ν : Measure (Channel P))
     (p : P → Four) (f : Four → P → ℝ) (x : Four) : Prop where
-  positive : E146 f x
-  elastic : E147 ν p
+  positive : E144 f x
+  elastic : E145 ν p
   cells : ∀ i, CellReadings μ (fun q => p q i) (line f x i) 0
-  logCounts : E148 ν f x
-  measurable : E149 μ ν p f x
-  bounded : E150 μ ν p f x
-  compare : E151 μ ν p f x
+  logCounts : E146 ν f x
+  measurable : E147 μ ν p f x
+  bounded : E148 μ ν p f x
+  compare : E149 μ ν p f x
 end
 
 section
@@ -1300,48 +1289,48 @@ open Filter Topology Real PairFreezeOut
 
 open BathReadings
 
-/-- E152. The freeze-out scan starts at inverse temperature at least three. -/
-def E152 (s : ℝ) : Prop :=
+/-- E150. The freeze-out scan starts at inverse temperature at least three. -/
+def E150 (s : ℝ) : Prop :=
   3 ≤ s
 
-/-- E153. The bath occupation scale is positive. -/
-def E153 (b : ℝ) : Prop :=
+/-- E151. The bath occupation scale is positive. -/
+def E151 (b : ℝ) : Prop :=
   0 < b
 
-/-- E154. The reaction rate is positive. -/
-def E154 (r : ℝ) : Prop :=
+/-- E152. The reaction rate is positive. -/
+def E152 (r : ℝ) : Prop :=
   0 < r
 
-/-- E155. The expansion scale is positive. -/
-def E155 (h : ℝ) : Prop :=
+/-- E153. The expansion scale is positive. -/
+def E153 (h : ℝ) : Prop :=
   0 < h
 
-/-- E156. The expansion rate is inversely proportional to squared inverse
+/-- E154. The expansion rate is inversely proportional to squared inverse
 temperature. -/
-def E156 (H : ℝ → ℝ) (s h : ℝ) : Prop :=
+def E154 (H : ℝ → ℝ) (s h : ℝ) : Prop :=
   ∀ x ≥ s, H x * x^2 = h
 
-/-- E157. Initial abundance is nonnegative. -/
-def E157 (Y : ℝ → ℝ) (s : ℝ) : Prop :=
+/-- E155. Initial abundance is nonnegative. -/
+def E155 (Y : ℝ → ℝ) (s : ℝ) : Prop :=
   0 ≤ Y s
 
-/-- E158. Forward and reverse counts agree at loading. -/
-def E158 (Y : ℝ → ℝ) (s b r : ℝ) : Prop :=
+/-- E156. Forward and reverse counts agree at loading. -/
+def E156 (Y : ℝ → ℝ) (s b r : ℝ) : Prop :=
   forward Y r s = backward r b s
 
-/-- E159. The short-flight discrepancy tends to zero. -/
-def E159 (Y H : ℝ → ℝ) (s b r : ℝ) : Prop :=
+/-- E157. The short-flight discrepancy tends to zero. -/
+def E157 (Y H : ℝ → ℝ) (s b r : ℝ) : Prop :=
   ∀ x ≥ s, Tendsto (error Y H r b x) (𝓝[≠] 0) (𝓝 0)
 
 structure BathExperiment (Y H : ℝ → ℝ) (s b r h : ℝ) : Prop where
-  start : E152 s
-  occupation : E153 b
-  reaction : E154 r
-  clock : E155 h
-  expansion : E156 H s h
-  initial : E157 Y s
-  loading : E158 Y s b r
-  flights : E159 Y H s b r
+  start : E150 s
+  occupation : E151 b
+  reaction : E152 r
+  clock : E153 h
+  expansion : E154 H s h
+  initial : E155 Y s
+  loading : E156 Y s b r
+  flights : E157 Y H s b r
 end
 
 section
@@ -1354,12 +1343,12 @@ open Scales
 
 variable {P : Type*} [MeasurableSpace P] {a : Arc}
 
-/-- E160. The measured logarithmic cut bounds the initial populations from below. -/
-def E160 (μ : Measure P) (F : ℝ → P → ℝ) (b : ℝ≥0) : Prop :=
+/-- E158. The measured logarithmic cut bounds the initial populations from below. -/
+def E158 (μ : Measure P) (F : ℝ → P → ℝ) (b : ℝ≥0) : Prop :=
   ∀ᵐ q ∂μ, exp (-(b : ℝ)) ≤ F 0 q
 
-/-- E161. The initial weighted count fits the contraction budget. -/
-def E161 (μ : Measure P) (p : P → BoltzmannCollision.Four)
+/-- E159. The initial weighted count fits the contraction budget. -/
+def E159 (μ : Measure P) (p : P → BoltzmannCollision.Four)
     (F : ℝ → P → ℝ) (e : Extension a) (c : ℝ) (b : ℝ≥0) : Prop :=
   (1+(b : ℝ)) * (∫ q, weight p q * F 0 q ∂μ) ≤
     -expansion (metricOptics e).J (metricOptics e).V c / (4 * (newtonLength * actionLength))
@@ -1367,27 +1356,27 @@ def E161 (μ : Measure P) (p : P → BoltzmannCollision.Four)
 /- Apply the heat and area observations to first-order expansion and
 zeroth-order gas flux on each null tangent pencil. This specifies the
 experimental domain and the quarter-area coefficient explicitly. -/
-/-- E162. The cut is strictly inside the measured ray segment. -/
-def E162 (e : Extension a) (c : ℝ) : Prop :=
+/-- E160. The cut is strictly inside the measured ray segment. -/
+def E160 (e : Extension a) (c : ℝ) : Prop :=
   c ∈ Ioo 0 e.stop
 
-/-- E163. Gas momenta lie on the measured mass shell. -/
-def E163 (p : P → BoltzmannCollision.Four) (m : ℝ) : Prop :=
+/-- E161. Gas momenta lie on the measured mass shell. -/
+def E161 (p : P → BoltzmannCollision.Four) (m : ℝ) : Prop :=
   GasFlux.shell p m
 
-/-- E164. Second moments of the gas are finite in the interior. -/
-def E164 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ)
+/-- E162. Second moments of the gas are finite in the interior. -/
+def E162 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ)
     (e : Extension a) (c : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 (e.stop-c), ∀ i j, Integrable
   (fun q => lower (p q) i * lower (p q) j * F t q) μ
 
-/-- E165. Short occupation increments satisfy the flux bound. -/
-def E165 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ)
+/-- E163. Short occupation increments satisfy the flux bound. -/
+def E163 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ)
     (e : Extension a) (c : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 (e.stop-c), ∀ᵐ q ∂μ, GasReadings.increments p F actionLength t q
 
-/-- E166. The initial particle count is measurable. -/
-def E166 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ) : Prop :=
+/-- E164. The initial particle count is measurable. -/
+def E164 (μ : Measure P) (p : P → BoltzmannCollision.Four) (F : ℝ → P → ℝ) : Prop :=
   AEStronglyMeasurable (fun q => weight p q * F 0 q) μ
 
 end
@@ -1400,70 +1389,70 @@ open MeasureTheory Set NoetherPotential CovariantDensity
 
 variable {A X : Type*} [CommRing A] [Algebra ℝ A] [MeasurableSpace X]
 
-/-- E167. The two measured metric matrices are inverses. -/
-def E167 (p : Patch A) : Prop :=
+/-- E165. The two measured metric matrices are inverses. -/
+def E165 (p : Patch A) : Prop :=
   p.g * p.gi = 1
 
-/-- E168. The surface metric is symmetric. -/
-def E168 (p : Patch A) : Prop :=
+/-- E166. The surface metric is symmetric. -/
+def E166 (p : Patch A) : Prop :=
   p.g.transpose = p.g
 
-/-- E169. The measured volume density at the centre is one. -/
-def E169 (p : Patch A) : Prop :=
+/-- E167. The measured volume density at the centre is one. -/
+def E167 (p : Patch A) : Prop :=
   p.ev p.v = 1
 
-/-- E170. The inverse metric at the centre agrees with the calibrated frame. -/
-def E170 (p : Patch A) : Prop :=
+/-- E168. The inverse metric at the centre agrees with the calibrated frame. -/
+def E168 (p : Patch A) : Prop :=
   ∀ i j, p.ev (p.gi i j) = Horizon.eta i j
 
-/-- E171. The generator vanishes at the centre. -/
-def E171 (p : Patch A) : Prop :=
+/-- E169. The generator vanishes at the centre. -/
+def E169 (p : Patch A) : Prop :=
   ∀ i, p.ev (p.ξ i) = 0
 
-/-- E172. The first derivative of the generator is the measured normal boost. -/
-def E172 (p : Patch A) (rate : ℝ) : Prop :=
+/-- E170. The first derivative of the generator is the measured normal boost. -/
+def E170 (p : Patch A) (rate : ℝ) : Prop :=
   ∀ i j, p.ev (p.D.d j (p.ξ i)) =
   StationaryGeometry.boost rate (Pi.single j 1) i
 
-/-- E173. Metric variations agree with their boundary work. -/
-def E173 (p : Patch A) (G c Λ : ℝ) : Prop :=
+/-- E171. Metric variations agree with their boundary work. -/
+def E171 (p : Patch A) (G c Λ : ℝ) : Prop :=
   SurfaceReadings.balanced p.D id (theory p G c Λ 0).tensor
 
-/-- E174. Connection variations agree with their boundary work. -/
-def E174 (p : Patch A) (G c Λ : ℝ) : Prop :=
+/-- E172. Connection variations agree with their boundary work. -/
+def E172 (p : Patch A) (G c Λ : ℝ) : Prop :=
   SurfaceReadings.balanced p.D id (theory p G c Λ 0).conn
 
-/-- E175. A coordinate change varies the density by its divergence. -/
-def E175 (p : Patch A) (G c Λ : ℝ) : Prop :=
+/-- E173. A coordinate change varies the density by its divergence. -/
+def E173 (p : Patch A) (G c Λ : ℝ) : Prop :=
   let T := theory p G c Λ 0
   ∀ ξ, T.tensor.vary p.D (T.tensorLie ξ) + T.conn.vary p.D (CovariantDensity.lie p.D T.Γ ξ) =
     NoetherPotential.div p.D (fun i => T.L * ξ i)
 
 structure SurfaceSite (p : Patch A) (G c Λ rate : ℝ) : Prop where
-  inverse : E167 p
-  symmetric : E168 p
-  volume : E169 p
-  rods : E170 p
-  centre : E171 p
-  change : E172 p rate
-  tensor : E173 p G c Λ
-  connection : E174 p G c Λ
-  chart : E175 p G c Λ
+  inverse : E165 p
+  symmetric : E166 p
+  volume : E167 p
+  rods : E168 p
+  centre : E169 p
+  change : E170 p rate
+  tensor : E171 p G c Λ
+  connection : E172 p G c Λ
+  chart : E173 p G c Λ
 
-/-- E176. At least one oriented normal boost has positive rate. -/
-def E176 (rate : X → ℝ) : Prop :=
+/-- E174. At least one oriented normal boost has positive rate. -/
+def E174 (rate : X → ℝ) : Prop :=
   ∃ x, 0 < rate x
 
-/-- E177. Measured boost rates are parallel along connecting paths. -/
-def E177 (rate : X → ℝ) : Prop :=
+/-- E175. Measured boost rates are parallel along connecting paths. -/
+def E175 (rate : X → ℝ) : Prop :=
   ∀ x y, ∃ p : ℝ → X, p 0 = x ∧ p 1 = y ∧
     ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt (fun u => rate (p u)) 0 t
 
 structure SurfaceExperiment (μ : Measure X) (F : X → Patch A)
     (G c Λ : ℝ) (rate : X → ℝ) : Prop where
   localTest : ∀ᵐ x ∂μ, SurfaceSite (F x) G c Λ (rate x)
-  positive : E176 rate
-  transport : E177 rate
+  positive : E174 rate
+  transport : E175 rate
 end
 
 section
@@ -1471,78 +1460,78 @@ open Filter Topology Real Set RadiationFluid Raychaudhuri
 
 open HeatReadings
 
-/-- E178. The radiation pressure coefficient is positive. -/
-def E178 (P : Profile) : Prop :=
+/-- E176. The radiation pressure coefficient is positive. -/
+def E176 (P : Profile) : Prop :=
   0 < P.a
 
-/-- E179. The fluid velocity is a unit timelike vector. -/
-def E179 (P : Profile) (L : ℝ) : Prop :=
+/-- E177. The fluid velocity is a unit timelike vector. -/
+def E177 (P : Profile) (L : ℝ) : Prop :=
   ∀ t ∈ Icc 0 L, Horizon.quad Horizon.eta (P.u t) = -1
 
-/-- E180. The initial velocity is future directed. -/
-def E180 (P : Profile) : Prop :=
+/-- E178. The initial velocity is future directed. -/
+def E178 (P : Profile) : Prop :=
   P.u 0 0 < 0
 
-/-- E181. The temperature profile is differentiable. -/
-def E181 (P : Profile) (L : ℝ) : Prop :=
+/-- E179. The temperature profile is differentiable. -/
+def E179 (P : Profile) (L : ℝ) : Prop :=
   ∀ t ∈ Icc 0 L, DifferentiableAt ℝ P.temp t
 
-/-- E182. The velocity profile is differentiable. -/
-def E182 (P : Profile) (L : ℝ) : Prop :=
+/-- E180. The velocity profile is differentiable. -/
+def E180 (P : Profile) (L : ℝ) : Prop :=
   ∀ t ∈ Icc 0 L, DifferentiableAt ℝ P.u t
 
-/-- E183. Relative temperature changes follow the integrated thermal clock. -/
-def E183 (P : Profile) (ℏ L : ℝ) : Prop :=
+/-- E181. Relative temperature changes follow the integrated thermal clock. -/
+def E181 (P : Profile) (ℏ L : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 L, follows P.temp (HeatReadings.clock P ℏ) t
 
-/-- E184. Relative frequency changes follow the integrated thermal clock. -/
-def E184 (P : Profile) (ℏ L : ℝ) : Prop :=
+/-- E182. Relative frequency changes follow the integrated thermal clock. -/
+def E182 (P : Profile) (ℏ L : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 L, follows P.omega (HeatReadings.clock P ℏ) t
 
 structure ThermalProfile (P : Profile) (ℏ L : ℝ) : Prop where
-  coefficient : E178 P
-  unit : E179 P L
-  start : E180 P
-  temperature : E181 P L
-  velocity : E182 P L
-  tempBound : E183 P ℏ L
-  freqBound : E184 P ℏ L
+  coefficient : E176 P
+  unit : E177 P L
+  start : E178 P
+  temperature : E179 P L
+  velocity : E180 P L
+  tempBound : E181 P ℏ L
+  freqBound : E182 P ℏ L
 
 open scoped NNReal
 
-/-- E185. The observation lasts longer than the thermal period at the lower edge. -/
-def E185 (ℏ L w : ℝ) : Prop :=
+/-- E183. The observation lasts longer than the thermal period at the lower edge. -/
+def E183 (ℏ L w : ℝ) : Prop :=
   ℏ < π * L * w
 
-/-- E186. The thermal frequency stays above the measured lower edge. -/
-def E186 (P : Profile) (L w : ℝ) : Prop :=
+/-- E184. The thermal frequency stays above the measured lower edge. -/
+def E184 (P : Profile) (L w : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 L, w ≤ P.temp t * P.omega t
 
-/-- E187. Brightness at a later time is at most twice its earlier value. -/
-def E187 (P : Profile) (L : ℝ) : Prop :=
+/-- E185. Brightness at a later time is at most twice its earlier value. -/
+def E185 (P : Profile) (L : ℝ) : Prop :=
   ∀ t ∈ Ioo 0 L, ∀ u ∈ Ioo 0 t, brightness P t ≤ 2 * brightness P u
 
 structure BrightnessWindow (P : Profile) (ℏ L : ℝ) : Prop where
-  floor : ∃ w : ℝ≥0, E185 ℏ L w ∧ E186 P L w
-  comparison : E187 P L
+  floor : ∃ w : ℝ≥0, E183 ℏ L w ∧ E184 P L w
+  comparison : E185 P L
 
-/-- E188. Population ratios are given by the measured Boltzmann factor. -/
-def E188 (A : ℕ → RindlerReadings.Probe) (T : ℝ) : Prop :=
+/-- E186. Population ratios are given by the measured Boltzmann factor. -/
+def E186 (A : ℕ → RindlerReadings.Probe) (T : ℝ) : Prop :=
   ∀ n, ∃ j, ∀ i, (A n).p 0 j / (A n).p 0 i = exp (((A n).energy i - (A n).energy j)/T)
 
-/-- E189. Probe information changes converge to the area response. -/
-def E189 (A : ℕ → RindlerReadings.Probe) (S : ℝ) : Prop :=
+/-- E187. Probe information changes converge to the area response. -/
+def E187 (A : ℕ → RindlerReadings.Probe) (S : ℝ) : Prop :=
   Tendsto (fun n => deriv (A n).info 0) atTop (𝓝 S)
 
-/-- E190. Probe energy changes converge to the measured heat. -/
-def E190 (A : ℕ → RindlerReadings.Probe) (Q : ℝ) : Prop :=
+/-- E188. Probe energy changes converge to the measured heat. -/
+def E188 (A : ℕ → RindlerReadings.Probe) (Q : ℝ) : Prop :=
   Tendsto (fun n => deriv (A n).change 0) atTop (𝓝 Q)
 
 /-- Compare area and heat on a common refinement of thermal probes. -/
 def HeatComparison (ℏ η κ : ℝ) (θ F : ℝ → ℝ) : Prop :=
   ∀ᶠ ε in 𝓝[>] (0:ℝ), ∃ A : ℕ → RindlerReadings.Probe,
-    E188 A (ℏ * κ / (2 * π)) ∧
-    E189 A (η * areaChange θ ε) ∧ E190 A (heat κ F ε)
+    E186 A (ℏ * κ / (2 * π)) ∧
+    E187 A (η * areaChange θ ε) ∧ E188 A (heat κ F ε)
 end
 
 section
@@ -1551,42 +1540,42 @@ open scoped ComplexOrder ComplexConjugate InnerProductSpace
 
 variable {F R : Type*} [AddCommGroup F] [Module ℝ F]
 
-/-- E191. Level correlations are the Gram matrix of packet amplitudes. -/
-def E191 (D : Lab F R) (n : ℕ) {μ : Measure Modes} (a : F → Packet μ) : Prop :=
+/-- E189. Level correlations are the Gram matrix of packet amplitudes. -/
+def E189 (D : Lab F R) (n : ℕ) {μ : Measure Modes} (a : F → Packet μ) : Prop :=
   ∀ f g, D.level n f g = ⟪a f,a g⟫_ℂ
 
-/-- E192. A time shift contributes the phase at the measured frequency. -/
-def E192 (D : Lab F R) {μ : Measure Modes} (a : F → Packet μ) : Prop :=
+/-- E190. A time shift contributes the phase at the measured frequency. -/
+def E190 (D : Lab F R) {μ : Measure Modes} (a : F → Packet μ) : Prop :=
   ∀ t f, a (D.shift t f) = SpectralCharacters.rotate (t • KillingReadings.frequency) (a f)
 
-/-- E193. Exterior frequencies are nonnegative. -/
-def E193 (μ : Measure HorizonModes.Mark) : Prop :=
+/-- E191. Exterior frequencies are nonnegative. -/
+def E191 (μ : Measure HorizonModes.Mark) : Prop :=
   ∀ᵐ x ∂μ, 0 ≤ x.1
 
-/-- E194. A half turn conjugates and attenuates the amplitude of each packet. -/
-def E194 (μ : Measure HorizonModes.Mark) : Prop :=
+/-- E192. A half turn conjugates and attenuates the amplitude of each packet. -/
+def E192 (μ : Measure HorizonModes.Mark) : Prop :=
   ∀ᵐ x ∂μ, ∀ i : Bool, (if i then x.2.2.1 else x.2.2.2) =
     HorizonModes.turn x * conj (if i then x.2.1.1 else x.2.1.2)
 
-/-- E195. The exterior amplitude budget is integrable. -/
-def E195 (μ : Measure HorizonModes.Mark) : Prop :=
+/-- E193. The exterior amplitude budget is integrable. -/
+def E193 (μ : Measure HorizonModes.Mark) : Prop :=
   Integrable HorizonModes.budget μ
 
-/-- E196. Finite exterior bands converge to the time signal. -/
-def E196 (μ : Measure HorizonModes.Mark) (f : ℝ → ℂ) : Prop :=
+/-- E194. Finite exterior bands converge to the time signal. -/
+def E194 (μ : Measure HorizonModes.Mark) (f : ℝ → ℂ) : Prop :=
   ∀ t, Tendsto (fun n : ℕ => ∫ x in Metric.closedBall 0 (n:ℝ), HorizonModes.read x t ∂μ)
     atTop (𝓝 (f t))
 
-/-- E197. Level readings are measurable under real scaling of a test. -/
-def E197 (D : KillingReadings.Lab F R) : Prop :=
+/-- E195. Level readings are measurable under real scaling of a test. -/
+def E195 (D : KillingReadings.Lab F R) : Prop :=
   ∀ n f g, Measurable fun t : ℝ => D.level n (t • f) g
 
-/-- E198. Equation pulses have zero self-correlation. -/
-def E198 (D : KillingReadings.Lab F R) : Prop :=
+/-- E196. Equation pulses have zero self-correlation. -/
+def E196 (D : KillingReadings.Lab F R) : Prop :=
   ∀ n r, D.level n (D.equation r) (D.equation r) = 0
 
-/-- E199. Correlations converge locally uniformly along clock orbits. -/
-def E199 (D : KillingReadings.Lab F R) : Prop :=
+/-- E197. Correlations converge locally uniformly along clock orbits. -/
+def E197 (D : KillingReadings.Lab F R) : Prop :=
   ∀ f g, TendstoLocallyUniformly (fun n t => D.level n f (D.shift t g))
   (fun t => KillingReadings.entry D f (D.shift t g)) atTop
 
@@ -1594,12 +1583,12 @@ def E199 (D : KillingReadings.Lab F R) : Prop :=
 divided by the inverse temperature in time units. -/
 structure KillingPackets (D : KillingReadings.Lab F R) : Prop where
   packets : ∀ n, ∃ (μ : Measure Modes) (a : F → Packet μ),
-      E191 D n a ∧ E192 D a
-  real : E197 D
-  free : E198 D
-  controlled : E199 D
-  half : ∀ f g : D.outside, ∃ μ, E193 μ ∧ E194 μ ∧
-      E195 μ ∧ E196 μ (fun t => KillingReadings.entry D f (D.shift t g))
+      E189 D n a ∧ E190 D a
+  real : E195 D
+  free : E196 D
+  controlled : E197 D
+  half : ∀ f g : D.outside, ∃ μ, E191 μ ∧ E192 μ ∧
+      E193 μ ∧ E194 μ (fun t => KillingReadings.entry D f (D.shift t g))
 end
 
 /-! ## Entropy flux, capture and storage -/
@@ -1609,33 +1598,33 @@ open Set Filter Topology MeasureTheory Real Shannon
 
 open EntropyReadings
 
-/-- E200. Individual logarithmic channel scores vary smoothly. -/
-def E200 {n : ℕ} (u : ℝ → Fin (n+1) → ℝ) : Prop :=
+/-- E198. Individual logarithmic channel scores vary smoothly. -/
+def E198 {n : ℕ} (u : ℝ → Fin (n+1) → ℝ) : Prop :=
   ∀ i, ContDiff ℝ 1 (fun x => u x i)
 
-/-- E201. The entropy flux uses a common affine calibration of the channel entropy. -/
-def E201 {n : ℕ} (s : ℝ → ℝ) (u : ℝ → Fin (n+1) → ℝ) (g b : ℝ) : Prop :=
+/-- E199. The entropy flux uses a common affine calibration of the channel entropy. -/
+def E199 {n : ℕ} (s : ℝ → ℝ) (u : ℝ → Fin (n+1) → ℝ) (g b : ℝ) : Prop :=
   ∀ x, s x = g * shannon 1 (probabilities (u x)) + b
 
-/-- E202. The measured deficit is the limit of scaled finite relative entropies. -/
-def E202 (d : ℝ) : Prop :=
+/-- E200. The measured deficit is the limit of scaled finite relative entropies. -/
+def E200 (d : ℝ) : Prop :=
   ∃ (p : ℕ → Probe) (u : ℕ → ℝ),
     Tendsto (fun n => exp (u n) * ((p n).cost - (p n).change)) atTop (𝓝 d)
 
-/-- E203. The reference response per unit step tends to its calibrated value. -/
-def E203 (b : ℝ → ℝ) (k : ℝ) : Prop :=
+/-- E201. The reference response per unit step tends to its calibrated value. -/
+def E201 (b : ℝ → ℝ) (k : ℝ) : Prop :=
   Tendsto b (𝓝[>] 0) (𝓝 k)
 
 /-- The same deficit test is used on the initial cut, on interior steps,
 for local production and along capture histories. -/
 def Response (s : ℝ → ℝ) (x k : ℝ) : Prop :=
-  ∃ b : ℝ → ℝ, E203 b k ∧
-    ∀ᶠ h in 𝓝[>] (0 : ℝ), E202 (h*b h - (s (x+h) - s x))
+  ∃ b : ℝ → ℝ, E201 b k ∧
+    ∀ᶠ h in 𝓝[>] (0 : ℝ), E200 (h*b h - (s (x+h) - s x))
 
 structure EntropyExperiment (s e : ℝ → ℝ) (θ G ℏ L : ℝ) : Prop where
   channels : ∃ (n : ℕ) (u : ℝ → Fin (n+1) → ℝ) (g b : ℝ),
-    E200 u ∧ E201 s u g b
-  cut : E202 (-θ / (4 * (G * ℏ)) - s 0)
+    E198 u ∧ E199 s u g b
+  cut : E200 (-θ / (4 * (G * ℏ)) - s 0)
   thin : ∀ x ∈ Ioo 0 L, Response s x (2 * π / ℏ * e x)
 end
 
@@ -1647,24 +1636,24 @@ open StorageReadings
 variable {X : Type} [Fintype X] [MeasurableSpace X] [MeasurableSingletonClass X]
   {D : Sweep (Measure.count (α := X))} {r : X → Set ℝ} {W : ℕ}
 
-/-- E204. Each storage section lies on its measured ray segment. -/
-def E204 (D : Sweep (Measure.count (α := X))) (r : X → Set ℝ) : Prop :=
+/-- E202. Each storage section lies on its measured ray segment. -/
+def E202 (D : Sweep (Measure.count (α := X))) (r : X → Set ℝ) : Prop :=
   ∀ y, r y ⊆ Icc 0 (D.L y)
 
-/-- E205. Each storage section is measurable. -/
-def E205 (r : X → Set ℝ) : Prop :=
+/-- E203. Each storage section is measurable. -/
+def E203 (r : X → Set ℝ) : Prop :=
   ∀ y, MeasurableSet (r y)
 
-/-- E206. The slice integral reports the entropy of a uniform tagged register. -/
-def E206 (D : Sweep (Measure.count (α := X))) (r : X → Set ℝ) (W : ℕ) : Prop :=
+/-- E204. The slice integral reports the entropy of a uniform tagged register. -/
+def E204 (D : Sweep (Measure.count (α := X))) (r : X → Set ℝ) (W : ℕ) : Prop :=
   ∃ R : Register W, D.regionEntropy r = entropy R
 
 /-- A bounded measurable storage region and its joint register reading. -/
 structure StorageExperiment (D : Sweep (Measure.count (α := X)))
     (r : X → Set ℝ) (W : ℕ) : Prop where
-  bounded : E204 D r
-  measurable : E205 r
-  read : E206 D r W
+  bounded : E202 D r
+  measurable : E203 r
+  read : E204 D r W
 end
 
 section
@@ -1683,22 +1672,22 @@ open ShellReadings
 
 open scoped NNReal
 
-/-- E207. The loading history is available in the region. -/
-def E207 (R : Region) {m : ℝ≥0} (p : Transfer m) : Prop :=
+/-- E205. The loading history is available in the region. -/
+def E205 (R : Region) {m : ℝ≥0} (p : Transfer m) : Prop :=
   R.available m p
 
-/-- E208. The loaded horizon fits the area budget. -/
-def E208 (G A : ℝ) (m : ℝ≥0) : Prop :=
+/-- E206. The loaded horizon fits the area budget. -/
+def E206 (G A : ℝ) (m : ℝ≥0) : Prop :=
   Scales.area G 1 m ≤ A
 
-/-- E209. Loading transfers the entropy of the complete uniform record. -/
-def E209 (W : ℕ) {m : ℝ≥0} (p : Transfer m) : Prop :=
+/-- E207. Loading transfers the entropy of the complete uniform record. -/
+def E207 (W : ℕ) {m : ℝ≥0} (p : Transfer m) : Prop :=
   p.net = log W
 
 /-- Use the same mass and transfer for each observation of a code. -/
 def ShellExperiment (R : Region) (G A : ℝ) : Prop :=
   ∀ W, R.reads W → 0 < W → ∃ (m : ℝ≥0) (p : Transfer m),
-    E207 R p ∧ E208 G A m ∧ E209 W p
+    E205 R p ∧ E206 G A m ∧ E207 W p
 end
 
 /-! ## Paired light sheets and slab stresses -/
@@ -1710,84 +1699,84 @@ open Set Filter Topology MeasureTheory Spacelike LightSheets NullSlabFlux
 open SealedReadings SlabReadings
 variable {X : Type} [Fintype X]
 
-/-- E210. The current scan has positive length. -/
-def E210 (L : ℝ) : Prop :=
+/-- E208. The current scan has positive length. -/
+def E208 (L : ℝ) : Prop :=
   0 < L
 
-/-- E211. The area-weighted entropy density is continuous. -/
-def E211 (j : Current) : Prop :=
+/-- E209. The area-weighted entropy density is continuous. -/
+def E209 (j : Current) : Prop :=
   Continuous j.u
 
-/-- E212. The area-weighted longitudinal entropy current is continuous. -/
-def E212 (j : Current) : Prop :=
+/-- E210. The area-weighted longitudinal entropy current is continuous. -/
+def E210 (j : Current) : Prop :=
   Continuous j.v
 
-/-- E213. The time derivative of the weighted density is continuous. -/
-def E213 (j : Current) : Prop :=
+/-- E211. The time derivative of the weighted density is continuous. -/
+def E211 (j : Current) : Prop :=
   Continuous (temporal j.u)
 
-/-- E214. The spatial derivative of the weighted current is continuous. -/
-def E214 (j : Current) : Prop :=
+/-- E212. The spatial derivative of the weighted current is continuous. -/
+def E212 (j : Current) : Prop :=
   Continuous (spatial j.v)
 
-/-- E215. The transverse entropy divergence is continuous. -/
-def E215 (j : Current) : Prop :=
+/-- E213. The transverse entropy divergence is continuous. -/
+def E213 (j : Current) : Prop :=
   Continuous j.side
 
-/-- E216. The weighted density is differentiable in time. -/
-def E216 (j : Current) : Prop :=
+/-- E214. The weighted density is differentiable in time. -/
+def E214 (j : Current) : Prop :=
   ∀ x, Differentiable ℝ (fun t => j.u (t,x))
 
-/-- E217. The weighted current is differentiable along the beam. -/
-def E217 (j : Current) : Prop :=
+/-- E215. The weighted current is differentiable along the beam. -/
+def E215 (j : Current) : Prop :=
   ∀ t, Differentiable ℝ (fun x => j.v (t,x))
 
-/-- E218. Longitudinal entropy flows forward in the sampled triangle. -/
-def E218 (j : Current) (L : ℝ) : Prop :=
+/-- E216. Longitudinal entropy flows forward in the sampled triangle. -/
+def E216 (j : Current) (L : ℝ) : Prop :=
   ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, 0 ≤ j.v (t,x)
 
-/-- E219. The weighted current is at most the weighted density. -/
-def E219 (j : Current) (L : ℝ) : Prop :=
+/-- E217. The weighted current is at most the weighted density. -/
+def E217 (j : Current) (L : ℝ) : Prop :=
   ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, j.v (t,x) ≤ j.u (t,x)
 
-/-- E220. The cut and the transported beam have equal area. -/
-def E220 (j : Current) (B : Beam) (L : ℝ) : Prop :=
+/-- E218. The cut and the transported beam have equal area. -/
+def E218 (j : Current) (B : Beam) (L : ℝ) : Prop :=
   ∀ x ∈ Icc 0 L, j.area (x,x) = B.area x
 
-/-- E221. The normal component agrees with the entropy flux on the cut. -/
-def E221 (j : Current) (B : Beam) (L : ℝ) : Prop :=
+/-- E219. The normal component agrees with the entropy flux on the cut. -/
+def E219 (j : Current) (B : Beam) (L : ℝ) : Prop :=
   ∀ x ∈ Icc 0 L, j.density (x,x) - j.flow (x,x) = B.s x
 
-/-- E222. There is no longitudinal entropy flux through the terminal face. -/
-def E222 (j : Current) (L : ℝ) : Prop :=
+/-- E220. There is no longitudinal entropy flux through the terminal face. -/
+def E220 (j : Current) (L : ℝ) : Prop :=
   ∀ t ∈ Icc 0 L, j.v (t,L) = 0
 
 /-- Current profiles and finite relative entropy readings on one ray. -/
 structure CurrentScan (j : Current) (B : Beam) (L : ℝ) : Prop where
-  length : E210 L
-  density : E211 j
-  flow : E212 j
-  densityRate : E213 j
-  flowRate : E214 j
-  side : E215 j
-  time : E216 j
-  space : E217 j
-  forward : E218 j L
-  speed : E219 j L
-  probe : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, E202 (j.withRates.production (t,x))
-  area : E220 j B L
-  normal : E221 j B L
-  sealedEnd : E222 j L
+  length : E208 L
+  density : E209 j
+  flow : E210 j
+  densityRate : E211 j
+  flowRate : E212 j
+  side : E213 j
+  time : E214 j
+  space : E215 j
+  forward : E216 j L
+  speed : E217 j L
+  probe : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, E200 (j.withRates.production (t,x))
+  area : E218 j B L
+  normal : E219 j B L
+  sealedEnd : E220 j L
 
-/-- E223. The integrated transverse entropy flux sums to zero. -/
-def E223 (j : X → Current) (L : X → ℝ) : Prop :=
+/-- E221. The integrated transverse entropy flux sums to zero. -/
+def E221 (j : X → Current) (L : X → ℝ) : Prop :=
   ∑ y, through (j y).side (L y) = 0
 
 /-- Each ordered transfer is counted once at departure and once with
 the opposite sign at arrival. A single side need not have zero flux. -/
 structure ClosedArray (j : X → Current) (B : X → Beam) (L : X → ℝ) : Prop where
   rays : ∀ y, CurrentScan (j y) (B y) (L y)
-  balance : E223 j L
+  balance : E221 j L
 end
 
 section
@@ -1798,30 +1787,30 @@ open SlabReadings
 
 variable {X : Type} [Fintype X] {j k : X → Current} {B C : X → Beam} {L : ℝ}
 
-/-- E224. The beam uses unit initial area. -/
-def E224 (B : Beam) : Prop :=
+/-- E222. The beam uses unit initial area. -/
+def E222 (B : Beam) : Prop :=
   B.area 0 = 1
 
-/-- E225. The initial null expansion vanishes. -/
-def E225 (B : Beam) : Prop :=
+/-- E223. The initial null expansion vanishes. -/
+def E223 (B : Beam) : Prop :=
   theta B 0 = 0
 
-/-- E226. At a singular terminal cut the squared shear is continuous from within. -/
-def E226 (B : Beam) (L : ℝ) : Prop :=
+/-- E224. At a singular terminal cut the squared shear is continuous from within. -/
+def E224 (B : Beam) (L : ℝ) : Prop :=
   B.area L = 0 → ContinuousWithinAt (shearCost B) (Icc 0 L) L
 
-/-- E227. The measured null energy is nonnegative in the interior. -/
-def E227 (B : Beam) (L : ℝ) : Prop :=
+/-- E225. The measured null energy is nonnegative in the interior. -/
+def E225 (B : Beam) (L : ℝ) : Prop :=
   ∀ x ∈ Ioo 0 L, 0 ≤ B.energy x
 
 /-- The initial conditions are tested for each orientation. -/
 structure BeamScan (B : Beam) : Prop where
-  unit : E224 B
-  parallel : E225 B
+  unit : E222 B
+  parallel : E223 B
 
-/-- E228. The two orientations assign each cell the same initial entropy plus
+/-- E226. The two orientations assign each cell the same initial entropy plus
 production. -/
-def E228 (j k : X → Current) (L : ℝ) : Prop :=
+def E226 (j k : X → Current) (L : ℝ) : Prop :=
   ∀ y, initial (j y).u L + through (j y).withRates.production L =
   initial (k y).u L + through (k y).withRates.production L
 
@@ -1831,89 +1820,89 @@ structure OpposingScans (j k : X → Current) (B C : X → Beam) (L : ℝ) : Pro
   outward : ClosedArray j B (fun _ => L)
   inward : ClosedArray k C (fun _ => L)
   profiles : ∀ y, BeamScan (B y) ∧ BeamScan (C y)
-  nonneg : ∀ y, E227 (B y) L
-  sameCell : E228 j k L
+  nonneg : ∀ y, E225 (B y) L
+  sameCell : E226 j k L
 
 open NullStress IsolatedSlab Matrix
 
 variable [MeasurableSpace X] [MeasurableSingletonClass X]
   {T : X → Stress} {s u : X → Profile}
 
-/-- E229. The measured stress tensor is continuous. -/
-def E229 (T : Stress) : Prop :=
+/-- E227. The measured stress tensor is continuous. -/
+def E227 (T : Stress) : Prop :=
   Continuous T
 
-/-- E230. Longitudinal energy flux and momentum density agree. -/
-def E230 (T : Stress) : Prop :=
+/-- E228. Longitudinal energy flux and momentum density agree. -/
+def E228 (T : Stress) : Prop :=
   ∀ z, T z 1 0 = T z 0 1
 
-/-- E231. The energy current is differentiable in the longitudinal coordinate. -/
-def E231 (T : Stress) : Prop :=
+/-- E229. The energy current is differentiable in the longitudinal coordinate. -/
+def E229 (T : Stress) : Prop :=
   ∀ t, Differentiable ℝ (fun x => current T (t,x))
 
-/-- E232. The longitudinal pressure is differentiable in the longitudinal coordinate. -/
-def E232 (T : Stress) : Prop :=
+/-- E230. The longitudinal pressure is differentiable in the longitudinal coordinate. -/
+def E230 (T : Stress) : Prop :=
   ∀ t, Differentiable ℝ (fun x => pressure T (t,x))
 
-/-- E233. The spatial derivative of the energy current is continuous. -/
-def E233 (T : Stress) : Prop :=
+/-- E231. The spatial derivative of the energy current is continuous. -/
+def E231 (T : Stress) : Prop :=
   Continuous (spatial (current T))
 
-/-- E234. The spatial derivative of the longitudinal pressure is continuous. -/
-def E234 (T : Stress) : Prop :=
+/-- E232. The spatial derivative of the longitudinal pressure is continuous. -/
+def E232 (T : Stress) : Prop :=
   Continuous (spatial (pressure T))
 
-/-- E235. The side energy transfer is continuous. -/
-def E235 (s : Profile) : Prop :=
+/-- E233. The side energy transfer is continuous. -/
+def E233 (s : Profile) : Prop :=
   Continuous s
 
-/-- E236. The side momentum transfer is continuous. -/
-def E236 (u : Profile) : Prop :=
+/-- E234. The side momentum transfer is continuous. -/
+def E234 (u : Profile) : Prop :=
   Continuous u
 
-/-- E237. The energy change equals the accumulated net energy transfer. -/
-def E237 (T : Stress) (s : Profile) : Prop :=
+/-- E235. The energy change equals the accumulated net energy transfer. -/
+def E235 (T : Stress) (s : Profile) : Prop :=
   stripBalance (energy T) (current T) s
 
-/-- E238. The momentum change equals the accumulated net momentum transfer. -/
-def E238 (T : Stress) (u : Profile) : Prop :=
+/-- E236. The momentum change equals the accumulated net momentum transfer. -/
+def E236 (T : Stress) (u : Profile) : Prop :=
   stripBalance (current T) (pressure T) u
 
 /-- Finite balances at fixed longitudinal coordinate. -/
 structure StressScan (T : Stress) (s u : Profile) : Prop where
-  cont : E229 T
-  exchange : E230 T
-  flux : E231 T
-  force : E232 T
-  currentSlope : E233 T
-  pressureSlope : E234 T
-  sideEnergy : E235 s
-  sideMomentum : E236 u
-  first : E237 T s
-  second : E238 T u
+  cont : E227 T
+  exchange : E228 T
+  flux : E229 T
+  force : E230 T
+  currentSlope : E231 T
+  pressureSlope : E232 T
+  sideEnergy : E233 s
+  sideMomentum : E234 u
+  first : E235 T s
+  second : E236 T u
 
-/-- E239. No energy current exits through the slab end. -/
-def E239 (T : X → Stress) (L : ℝ) : Prop :=
+/-- E237. No energy current exits through the slab end. -/
+def E237 (T : X → Stress) (L : ℝ) : Prop :=
   ∀ y, ∀ t ∈ Icc 0 L, current (T y) (t,L) = 0
 
-/-- E240. The pressure vanishes on the slab end. -/
-def E240 (T : X → Stress) (L : ℝ) : Prop :=
+/-- E238. The pressure vanishes on the slab end. -/
+def E238 (T : X → Stress) (L : ℝ) : Prop :=
   ∀ y, ∀ t ∈ Icc 0 L, pressure (T y) (t,L) = 0
 
-/-- E241. The integrated difference of the two side transfers sums to zero. -/
-def E241 (s u : X → Profile) (L : ℝ) : Prop :=
+/-- E239. The integrated difference of the two side transfers sums to zero. -/
+def E239 (s u : X → Profile) (L : ℝ) : Prop :=
   ∑ y, through (s y - u y) L = 0
 
-/-- E242. The forward scan samples the stress on the outgoing diagonal. -/
-def E242 (T : X → Stress) (B : X → Beam) (L : ℝ) : Prop :=
+/-- E240. The forward scan samples the stress on the outgoing diagonal. -/
+def E240 (T : X → Stress) (B : X → Beam) (L : ℝ) : Prop :=
   ∀ y, ∀ x ∈ Icc 0 L, (B y).T x = T y (x,x)
 
-/-- E243. The reverse scan samples the same stress in reverse order. -/
-def E243 (T : X → Stress) (C : X → Beam) (L : ℝ) : Prop :=
+/-- E241. The reverse scan samples the same stress in reverse order. -/
+def E241 (T : X → Stress) (C : X → Beam) (L : ℝ) : Prop :=
   ∀ y, ∀ x ∈ Icc 0 L, (C y).T (L-x) = T y (x,x)
 
-/-- E244. The chosen inertial frame minimizes measured total energy. -/
-def E244 (T : X → Stress) (L : ℝ) : Prop :=
+/-- E242. The chosen inertial frame minimizes measured total energy. -/
+def E242 (T : X → Stress) (L : ℝ) : Prop :=
   ∀ A : Wigner.timeKeeping,
   measuredMomentum T L 0 ≤ (Wigner.toMatrix A *ᵥ measuredMomentum T L) 0
 
@@ -1923,12 +1912,12 @@ The width is taken in an energy-minimizing inertial frame. -/
 structure SlabExperiment (T : X → Stress) (s u : X → Profile)
     (B C : X → Beam) (L : ℝ) : Prop where
   cell : ∀ y, StressScan (T y) (s y) (u y)
-  currentEnd : E239 T L
-  pressureEnd : E240 T L
-  internal : E241 s u L
-  forward : E242 T B L
-  backward : E243 T C L
-  minimum : E244 T L
+  currentEnd : E237 T L
+  pressureEnd : E238 T L
+  internal : E239 s u L
+  forward : E240 T B L
+  backward : E241 T C L
+  minimum : E242 T L
 end
 
 /-! ## Boundary spectra and replica data -/
@@ -1938,80 +1927,80 @@ open Filter Topology Real ModularSpectrum
 
 open BoundaryReadings
 
-/-- E245. Left plane weights are nonnegative. -/
-def E245 {ι : Type*} (T : Data ι) : Prop :=
+/-- E243. Left plane weights are nonnegative. -/
+def E243 {ι : Type*} (T : Data ι) : Prop :=
   ∀ i, 0 ≤ T.h i
 
-/-- E246. Right plane weights are nonnegative. -/
-def E246 {ι : Type*} (T : Data ι) : Prop :=
+/-- E244. Right plane weights are nonnegative. -/
+def E244 {ι : Type*} (T : Data ι) : Prop :=
   ∀ i, 0 ≤ T.hbar i
 
-/-- E247. The total scaling dimension of the plane vacuum vanishes. -/
-def E247 {ι : Type*} (T : Data ι) : Prop :=
+/-- E245. The total scaling dimension of the plane vacuum vanishes. -/
+def E245 {ι : Type*} (T : Data ι) : Prop :=
   T.h T.vac + T.hbar T.vac = 0
 
-/-- E248. Left cylinder energies match the exponential coordinate response. -/
-def E248 {ι : Type*} (c : ℝ) (T : Data ι) : Prop :=
+/-- E246. Left cylinder energies match the exponential coordinate response. -/
+def E246 {ι : Type*} (c : ℝ) (T : Data ι) : Prop :=
   ∀ i, T.left i = stress c (T.h i) Real.exp 0
 
-/-- E249. Right cylinder energies match the exponential coordinate response. -/
-def E249 {ι : Type*} (c : ℝ) (T : Data ι) : Prop :=
+/-- E247. Right cylinder energies match the exponential coordinate response. -/
+def E247 {ι : Type*} (c : ℝ) (T : Data ι) : Prop :=
   ∀ i, T.right i = stress c (T.hbar i) Real.exp 0
 
-/-- E250. One regulator cell obeys the quarter-turn cycle identity. -/
-def E250 {ι : Type*} (T : Data ι) : Prop :=
+/-- E248. One regulator cell obeys the quarter-turn cycle identity. -/
+def E248 {ι : Type*} (T : Data ι) : Prop :=
   ∀ n, localRule (T.W n)
 
-/-- E251. Finite lattices and finite spectral sums agree as their cutoffs grow
+/-- E249. Finite lattices and finite spectral sums agree as their cutoffs grow
 independently. -/
-def E251 {ι : Type*} (T : Data ι) : Prop :=
+def E249 {ι : Type*} (T : Data ι) : Prop :=
   ∀ b d : ℂ, 0 < b.re → 0 < d.re → regularization T b d
 
 /-- Plane vacuum, local anomalous stress response, convergence of
 thermal traces and rotation of a single cell in the regulator. -/
 structure CylinderExperiment {ι : Type*} (c : ℝ) (T : Data ι) : Prop where
-  leftWeight : E245 T
-  rightWeight : E246 T
-  vacuum : E247 T
-  leftResponse : E248 c T
-  rightResponse : E249 c T
-  cell : E250 T
-  regulate : E251 T
+  leftWeight : E243 T
+  rightWeight : E244 T
+  vacuum : E245 T
+  leftResponse : E246 c T
+  rightResponse : E247 c T
+  cell : E248 T
+  regulate : E249 T
 end
 
 section
 open Filter Topology Real Set Shannon
 
-/-- E252. The normalized boundary action agrees locally with bulk plus angular work. -/
-def E252 {N : ℕ} (u : Fin (N+1) → ℝ) (G ℏ : ℝ) (bulk curve : ℝ → ℝ) : Prop :=
+/-- E250. The normalized boundary action agrees locally with bulk plus angular work. -/
+def E250 {N : ℕ} (u : Fin (N+1) → ℝ) (G ℏ : ℝ) (bulk curve : ℝ → ℝ) : Prop :=
   ReplicaReadings.action (EntropyReadings.probabilities u) =ᶠ[𝓝 1]
     fun n => bulk n + ReplicaReadings.angle n * curve n / (8*π*G*ℏ)
 
-/-- E253. The first-order odd part of the bulk response vanishes. -/
-def E253 (bulk : ℝ → ℝ) : Prop :=
+/-- E251. The first-order odd part of the bulk response vanishes. -/
+def E251 (bulk : ℝ → ℝ) : Prop :=
   Tendsto (fun t => t⁻¹ * (bulk (1+t) - bulk (1-t))) (𝓝[≠] 0) (𝓝 0)
 
-/-- E254. The measured seam length is continuous at replica number one. -/
-def E254 (curve : ℝ → ℝ) : Prop :=
+/-- E252. The measured seam length is continuous at replica number one. -/
+def E252 (curve : ℝ → ℝ) : Prop :=
   ContinuousAt curve 1
 
-/-- E255. The reference length is among the admissible lengths. -/
-def E255 (curve : ℝ → ℝ) (lengths : Set ℝ) : Prop :=
+/-- E253. The reference length is among the admissible lengths. -/
+def E253 (curve : ℝ → ℝ) (lengths : Set ℝ) : Prop :=
   curve 1 ∈ lengths
 
-/-- E256. No admissible length beats the reference at arbitrarily fine resolution. -/
-def E256 (curve : ℝ → ℝ) (lengths : Set ℝ) : Prop :=
+/-- E254. No admissible length beats the reference at arbitrarily fine resolution. -/
+def E254 (curve : ℝ → ℝ) (lengths : Set ℝ) : Prop :=
   ∀ s ∈ lengths, ∀ ε : ℝ, 0 < ε → curve 1 ≤ s + ε
 
 /-- Logarithmic scores refer only to the nonempty support. The bulk and
 boundary calculations are compared locally near replica number one. -/
 structure ReplicaExperiment {N : ℕ} (u : Fin (N+1) → ℝ) (G ℏ : ℝ)
     (bulk curve : ℝ → ℝ) (lengths : Set ℝ) : Prop where
-  seam : E252 u G ℏ bulk curve
-  reversal : E253 bulk
-  continuous : E254 curve
-  member : E255 curve lengths
-  compare : E256 curve lengths
+  seam : E250 u G ℏ bulk curve
+  reversal : E251 bulk
+  continuous : E252 curve
+  member : E253 curve lengths
+  compare : E254 curve lengths
 end
 
 end

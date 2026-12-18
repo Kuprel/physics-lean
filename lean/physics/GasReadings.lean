@@ -20,17 +20,17 @@ open Scales
 
 structure ExperimentalConditions.GasExperiment (μ : Measure P) (p : P → BoltzmannCollision.Four)
     (F : ℝ → P → ℝ) (e : Extension a) (c m : ℝ) : Prop where
-  inside : E162 e c
-  shell : E163 p m
+  inside : E160 e c
+  shell : E161 p m
   source : ∀ t ∈ Icc 0 (e.stop-c), ∀ k, Horizon.IsLightRay k →
       HeatComparison actionLength (1 / (4 * actionLength * newtonLength)) 1
         (fun s => -Horizon.quad (contraction (GasReadings.R e c t)) k * s)
         (fun _ => Horizon.quad (GasFlux.stress μ p (F t)) k)
   cells : ∀ t ∈ Icc 0 (e.stop-c), CellReadings μ (weight p) F t
-  moments : E164 μ p F e c
-  changes : E165 μ p F e c
-  count : E166 μ p F
-  initial : ∃ b, E160 μ F b ∧ E161 μ p F e c b
+  moments : E162 μ p F e c
+  changes : E163 μ p F e c
+  count : E164 μ p F
+  initial : ∃ b, E158 μ F b ∧ E159 μ p F e c b
 
 namespace GasReadings
 
@@ -49,7 +49,7 @@ theorem controls (lab : GasExperiment μ p F e c m) :
       have h := Real.log_le_log (exp_pos _) hq
       rw [log_exp] at h
       linarith
-    · simpa only [E161,expansion,deformation,J,V,add_zero] using bound
+    · simpa only [E159,expansion,deformation,J,V,add_zero] using bound
 
 theorem geometry (lab : GasExperiment μ p F e c m) :
     Geometry (beam μ p F (J e c) (V e c) (R e c)) newtonLength (e.stop-c) := by

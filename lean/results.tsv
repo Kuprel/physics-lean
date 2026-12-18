@@ -135,156 +135,154 @@ E103	Theory.ExperimentalConditions.E103	physics/ExperimentalConditions.lean	Dete
 E104	Theory.ExperimentalConditions.E104	physics/ExperimentalConditions.lean	Emission measures the on-shell Fourier amplitude
 E105	Theory.ExperimentalConditions.E105	physics/ExperimentalConditions.lean	Absorption pairs with the opposite chiral amplitude
 E106	Theory.ExperimentalConditions.E106	physics/ExperimentalConditions.lean	Spin transport preserves the test strength pairing
-E107	Theory.ExperimentalConditions.E107	physics/ExperimentalConditions.lean	Wave readings are supported on causally related occupied points
-E108	Theory.ExperimentalConditions.E108	physics/ExperimentalConditions.lean	Integrated wave readings converge to the antisymmetric detector signal
-E109	Theory.ExperimentalConditions.E109	physics/ExperimentalConditions.lean	Every measured multiplet has a colour state
-E110	Theory.ExperimentalConditions.E110	physics/ExperimentalConditions.lean	Every measured multiplet has a weak component
-E111	Theory.ExperimentalConditions.E111	physics/ExperimentalConditions.lean	Each multiplet has one of the two handedness signs
-E112	Theory.ExperimentalConditions.E112	physics/ExperimentalConditions.lean	The magnitude of each measured third component is at most one half
-E113	Theory.ExperimentalConditions.E113	physics/ExperimentalConditions.lean	Weak transitions occur only in left-handed multiplets
-E114	Theory.ExperimentalConditions.E114	physics/ExperimentalConditions.lean	The family has fifteen measured states
-E115	Theory.ExperimentalConditions.E115	physics/ExperimentalConditions.lean	One left-handed weak multiplet is colourless
-E116	Theory.ExperimentalConditions.E116	physics/ExperimentalConditions.lean	The two scans pair up to a possible unmatched upper colourless state
-E117	Theory.ExperimentalConditions.E117	physics/ExperimentalConditions.lean	There is no removable opposite-handed singlet pair
-E118	Theory.ExperimentalConditions.E118	physics/ExperimentalConditions.lean	A spin-frame scan balances the two diagonal weights
-E119	Theory.ExperimentalConditions.E119	physics/ExperimentalConditions.lean	A lone two-form with scalar spectators has no detected component
-E120	Theory.ExperimentalConditions.E120	physics/ExperimentalConditions.lean	Charge rotations preserve the calibrated unit signal
-E121	Theory.ExperimentalConditions.E121	physics/ExperimentalConditions.lean	Derivatives of a detected coefficient act on fields
-E122	Theory.ExperimentalConditions.E122	physics/ExperimentalConditions.lean	A blank coefficient has zero signal
-E123	Theory.ExperimentalConditions.E123	physics/ExperimentalConditions.lean	Reversing a Yukawa vertex conjugates its reading
-E124	Theory.ExperimentalConditions.E124	physics/ExperimentalConditions.lean	A driven vertex has at least one field
-E125	Theory.ExperimentalConditions.E125	physics/ExperimentalConditions.lean	Source readouts add under superposition
-E126	Theory.ExperimentalConditions.E126	physics/ExperimentalConditions.lean	The signal along each one-dimensional drive is measurable
-E127	Theory.ExperimentalConditions.E127	physics/ExperimentalConditions.lean	The weak vacuum doublet is nonzero
-E128	Theory.ExperimentalConditions.E128	physics/ExperimentalConditions.lean	The weak drive has a nonzero response
-E129	Theory.ExperimentalConditions.E129	physics/ExperimentalConditions.lean	The weak drive has constant gain
-E130	Theory.ExperimentalConditions.E130	physics/ExperimentalConditions.lean	The hypercharge drive has constant gain
-E131	Theory.ExperimentalConditions.E131	physics/ExperimentalConditions.lean	Distinct quark modes can be separated by a threshold
-E132	Theory.ExperimentalConditions.E132	physics/ExperimentalConditions.lean	The neutral parent has positive mass
-E133	Theory.ExperimentalConditions.E133	physics/ExperimentalConditions.lean	The mixing map preserves norm
-E134	Theory.ExperimentalConditions.E134	physics/ExperimentalConditions.lean	Each neutral channel rate is weighted by its squared amplitude
-E135	Theory.ExperimentalConditions.E135	physics/ExperimentalConditions.lean	The decoder recovers a transformed reference drive
-E136	Theory.ExperimentalConditions.E136	physics/ExperimentalConditions.lean	The same decoder recovers the drive in the new frame
-E137	Theory.ExperimentalConditions.E137	physics/ExperimentalConditions.lean	At nonzero momentum the drive is differentiable at zero amplitude
-E138	Theory.ExperimentalConditions.E138	physics/ExperimentalConditions.lean	The response has five joint derivatives at the origin
-E139	Theory.ExperimentalConditions.E139	physics/ExperimentalConditions.lean	On symmetric drives the skew response has at most quadratic size
-E140	Theory.ExperimentalConditions.E140	physics/ExperimentalConditions.lean	On symmetric drives the flux imbalance has at most quadratic size
-E141	Theory.ExperimentalConditions.E141	physics/ExperimentalConditions.lean	One clock spectrum contains the energies of all wave packets
-E142	Theory.ExperimentalConditions.E142	physics/ExperimentalConditions.lean	The cell entropy reading is measurable near the observation
-E143	Theory.ExperimentalConditions.E143	physics/ExperimentalConditions.lean	Cell populations are locally positive
-E144	Theory.ExperimentalConditions.E144	physics/ExperimentalConditions.lean	Cell populations are locally differentiable
-E145	Theory.ExperimentalConditions.E145	physics/ExperimentalConditions.lean	One integrable envelope bounds the weighted cell readings
-E146	Theory.ExperimentalConditions.E146	physics/ExperimentalConditions.lean	All colliding populations are positive at the observation
-E147	Theory.ExperimentalConditions.E147	physics/ExperimentalConditions.lean	Total momentum agrees before and after a collision
-E148	Theory.ExperimentalConditions.E148	physics/ExperimentalConditions.lean	The net logarithmic event count is integrable
-E149	Theory.ExperimentalConditions.E149	physics/ExperimentalConditions.lean	Weighted flight readings are measurable at each resolution
-E150	Theory.ExperimentalConditions.E150	physics/ExperimentalConditions.lean	One integrable envelope bounds all resolutions of the flight test
-E151	Theory.ExperimentalConditions.E151	physics/ExperimentalConditions.lean	Flight and collision counters agree in the fine-resolution limit
-E152	Theory.ExperimentalConditions.E152	physics/ExperimentalConditions.lean	The freeze-out scan starts at inverse temperature at least three
-E153	Theory.ExperimentalConditions.E153	physics/ExperimentalConditions.lean	The bath occupation scale is positive
-E154	Theory.ExperimentalConditions.E154	physics/ExperimentalConditions.lean	The reaction rate is positive
-E155	Theory.ExperimentalConditions.E155	physics/ExperimentalConditions.lean	The expansion scale is positive
-E156	Theory.ExperimentalConditions.E156	physics/ExperimentalConditions.lean	The expansion rate is inversely proportional to squared inverse temperature
-E157	Theory.ExperimentalConditions.E157	physics/ExperimentalConditions.lean	Initial abundance is nonnegative
-E158	Theory.ExperimentalConditions.E158	physics/ExperimentalConditions.lean	Forward and reverse counts agree at loading
-E159	Theory.ExperimentalConditions.E159	physics/ExperimentalConditions.lean	The short-flight discrepancy tends to zero
-E160	Theory.ExperimentalConditions.E160	physics/ExperimentalConditions.lean	The measured logarithmic cut bounds the initial populations from below
-E161	Theory.ExperimentalConditions.E161	physics/ExperimentalConditions.lean	The initial weighted count fits the contraction budget
-E162	Theory.ExperimentalConditions.E162	physics/ExperimentalConditions.lean	The cut is strictly inside the measured ray segment
-E163	Theory.ExperimentalConditions.E163	physics/ExperimentalConditions.lean	Gas momenta lie on the measured mass shell
-E164	Theory.ExperimentalConditions.E164	physics/ExperimentalConditions.lean	Second moments of the gas are finite in the interior
-E165	Theory.ExperimentalConditions.E165	physics/ExperimentalConditions.lean	Short occupation increments satisfy the flux bound
-E166	Theory.ExperimentalConditions.E166	physics/ExperimentalConditions.lean	The initial particle count is measurable
-E167	Theory.ExperimentalConditions.E167	physics/ExperimentalConditions.lean	The two measured metric matrices are inverses
-E168	Theory.ExperimentalConditions.E168	physics/ExperimentalConditions.lean	The surface metric is symmetric
-E169	Theory.ExperimentalConditions.E169	physics/ExperimentalConditions.lean	The measured volume density at the centre is one
-E170	Theory.ExperimentalConditions.E170	physics/ExperimentalConditions.lean	The inverse metric at the centre agrees with the calibrated frame
-E171	Theory.ExperimentalConditions.E171	physics/ExperimentalConditions.lean	The generator vanishes at the centre
-E172	Theory.ExperimentalConditions.E172	physics/ExperimentalConditions.lean	The first derivative of the generator is the measured normal boost
-E173	Theory.ExperimentalConditions.E173	physics/ExperimentalConditions.lean	Metric variations agree with their boundary work
-E174	Theory.ExperimentalConditions.E174	physics/ExperimentalConditions.lean	Connection variations agree with their boundary work
-E175	Theory.ExperimentalConditions.E175	physics/ExperimentalConditions.lean	A coordinate change varies the density by its divergence
-E176	Theory.ExperimentalConditions.E176	physics/ExperimentalConditions.lean	At least one oriented normal boost has positive rate
-E177	Theory.ExperimentalConditions.E177	physics/ExperimentalConditions.lean	Measured boost rates are parallel along connecting paths
-E178	Theory.ExperimentalConditions.E178	physics/ExperimentalConditions.lean	The radiation pressure coefficient is positive
-E179	Theory.ExperimentalConditions.E179	physics/ExperimentalConditions.lean	The fluid velocity is a unit timelike vector
-E180	Theory.ExperimentalConditions.E180	physics/ExperimentalConditions.lean	The initial velocity is future directed
-E181	Theory.ExperimentalConditions.E181	physics/ExperimentalConditions.lean	The temperature profile is differentiable
-E182	Theory.ExperimentalConditions.E182	physics/ExperimentalConditions.lean	The velocity profile is differentiable
-E183	Theory.ExperimentalConditions.E183	physics/ExperimentalConditions.lean	Relative temperature changes follow the integrated thermal clock
-E184	Theory.ExperimentalConditions.E184	physics/ExperimentalConditions.lean	Relative frequency changes follow the integrated thermal clock
-E185	Theory.ExperimentalConditions.E185	physics/ExperimentalConditions.lean	The observation lasts longer than the thermal period at the lower edge
-E186	Theory.ExperimentalConditions.E186	physics/ExperimentalConditions.lean	The thermal frequency stays above the measured lower edge
-E187	Theory.ExperimentalConditions.E187	physics/ExperimentalConditions.lean	Brightness at a later time is at most twice its earlier value
-E188	Theory.ExperimentalConditions.E188	physics/ExperimentalConditions.lean	Population ratios are given by the measured Boltzmann factor
-E189	Theory.ExperimentalConditions.E189	physics/ExperimentalConditions.lean	Probe information changes converge to the area response
-E190	Theory.ExperimentalConditions.E190	physics/ExperimentalConditions.lean	Probe energy changes converge to the measured heat
-E191	Theory.ExperimentalConditions.E191	physics/ExperimentalConditions.lean	Level correlations are the Gram matrix of packet amplitudes
-E192	Theory.ExperimentalConditions.E192	physics/ExperimentalConditions.lean	A time shift contributes the phase at the measured frequency
-E193	Theory.ExperimentalConditions.E193	physics/ExperimentalConditions.lean	Exterior frequencies are nonnegative
-E194	Theory.ExperimentalConditions.E194	physics/ExperimentalConditions.lean	A half turn conjugates and attenuates the amplitude of each packet
-E195	Theory.ExperimentalConditions.E195	physics/ExperimentalConditions.lean	The exterior amplitude budget is integrable
-E196	Theory.ExperimentalConditions.E196	physics/ExperimentalConditions.lean	Finite exterior bands converge to the time signal
-E197	Theory.ExperimentalConditions.E197	physics/ExperimentalConditions.lean	Level readings are measurable under real scaling of a test
-E198	Theory.ExperimentalConditions.E198	physics/ExperimentalConditions.lean	Equation pulses have zero self-correlation
-E199	Theory.ExperimentalConditions.E199	physics/ExperimentalConditions.lean	Correlations converge locally uniformly along clock orbits
-E200	Theory.ExperimentalConditions.E200	physics/ExperimentalConditions.lean	Individual logarithmic channel scores vary smoothly
-E201	Theory.ExperimentalConditions.E201	physics/ExperimentalConditions.lean	The entropy flux uses a common affine calibration of the channel entropy
-E202	Theory.ExperimentalConditions.E202	physics/ExperimentalConditions.lean	The measured deficit is the limit of scaled finite relative entropies
-E203	Theory.ExperimentalConditions.E203	physics/ExperimentalConditions.lean	The reference response per unit step tends to its calibrated value
-E204	Theory.ExperimentalConditions.E204	physics/ExperimentalConditions.lean	Each storage section lies on its measured ray segment
-E205	Theory.ExperimentalConditions.E205	physics/ExperimentalConditions.lean	Each storage section is measurable
-E206	Theory.ExperimentalConditions.E206	physics/ExperimentalConditions.lean	The slice integral reports the entropy of a uniform tagged register
-E207	Theory.ExperimentalConditions.E207	physics/ExperimentalConditions.lean	The loading history is available in the region
-E208	Theory.ExperimentalConditions.E208	physics/ExperimentalConditions.lean	The loaded horizon fits the area budget
-E209	Theory.ExperimentalConditions.E209	physics/ExperimentalConditions.lean	Loading transfers the entropy of the complete uniform record
-E210	Theory.ExperimentalConditions.E210	physics/ExperimentalConditions.lean	The current scan has positive length
-E211	Theory.ExperimentalConditions.E211	physics/ExperimentalConditions.lean	The area-weighted entropy density is continuous
-E212	Theory.ExperimentalConditions.E212	physics/ExperimentalConditions.lean	The area-weighted longitudinal entropy current is continuous
-E213	Theory.ExperimentalConditions.E213	physics/ExperimentalConditions.lean	The time derivative of the weighted density is continuous
-E214	Theory.ExperimentalConditions.E214	physics/ExperimentalConditions.lean	The spatial derivative of the weighted current is continuous
-E215	Theory.ExperimentalConditions.E215	physics/ExperimentalConditions.lean	The transverse entropy divergence is continuous
-E216	Theory.ExperimentalConditions.E216	physics/ExperimentalConditions.lean	The weighted density is differentiable in time
-E217	Theory.ExperimentalConditions.E217	physics/ExperimentalConditions.lean	The weighted current is differentiable along the beam
-E218	Theory.ExperimentalConditions.E218	physics/ExperimentalConditions.lean	Longitudinal entropy flows forward in the sampled triangle
-E219	Theory.ExperimentalConditions.E219	physics/ExperimentalConditions.lean	The weighted current is at most the weighted density
-E220	Theory.ExperimentalConditions.E220	physics/ExperimentalConditions.lean	The cut and the transported beam have equal area
-E221	Theory.ExperimentalConditions.E221	physics/ExperimentalConditions.lean	The normal component agrees with the entropy flux on the cut
-E222	Theory.ExperimentalConditions.E222	physics/ExperimentalConditions.lean	There is no longitudinal entropy flux through the terminal face
-E223	Theory.ExperimentalConditions.E223	physics/ExperimentalConditions.lean	The integrated transverse entropy flux sums to zero
-E224	Theory.ExperimentalConditions.E224	physics/ExperimentalConditions.lean	The beam uses unit initial area
-E225	Theory.ExperimentalConditions.E225	physics/ExperimentalConditions.lean	The initial null expansion vanishes
-E226	Theory.ExperimentalConditions.E226	physics/ExperimentalConditions.lean	At a singular terminal cut the squared shear is continuous from within
-E227	Theory.ExperimentalConditions.E227	physics/ExperimentalConditions.lean	The measured null energy is nonnegative in the interior
-E228	Theory.ExperimentalConditions.E228	physics/ExperimentalConditions.lean	The two orientations assign each cell the same initial entropy plus production
-E229	Theory.ExperimentalConditions.E229	physics/ExperimentalConditions.lean	The measured stress tensor is continuous
-E230	Theory.ExperimentalConditions.E230	physics/ExperimentalConditions.lean	Longitudinal energy flux and momentum density agree
-E231	Theory.ExperimentalConditions.E231	physics/ExperimentalConditions.lean	The energy current is differentiable in the longitudinal coordinate
-E232	Theory.ExperimentalConditions.E232	physics/ExperimentalConditions.lean	The longitudinal pressure is differentiable in the longitudinal coordinate
-E233	Theory.ExperimentalConditions.E233	physics/ExperimentalConditions.lean	The spatial derivative of the energy current is continuous
-E234	Theory.ExperimentalConditions.E234	physics/ExperimentalConditions.lean	The spatial derivative of the longitudinal pressure is continuous
-E235	Theory.ExperimentalConditions.E235	physics/ExperimentalConditions.lean	The side energy transfer is continuous
-E236	Theory.ExperimentalConditions.E236	physics/ExperimentalConditions.lean	The side momentum transfer is continuous
-E237	Theory.ExperimentalConditions.E237	physics/ExperimentalConditions.lean	The energy change equals the accumulated net energy transfer
-E238	Theory.ExperimentalConditions.E238	physics/ExperimentalConditions.lean	The momentum change equals the accumulated net momentum transfer
-E239	Theory.ExperimentalConditions.E239	physics/ExperimentalConditions.lean	No energy current exits through the slab end
-E240	Theory.ExperimentalConditions.E240	physics/ExperimentalConditions.lean	The pressure vanishes on the slab end
-E241	Theory.ExperimentalConditions.E241	physics/ExperimentalConditions.lean	The integrated difference of the two side transfers sums to zero
-E242	Theory.ExperimentalConditions.E242	physics/ExperimentalConditions.lean	The forward scan samples the stress on the outgoing diagonal
-E243	Theory.ExperimentalConditions.E243	physics/ExperimentalConditions.lean	The reverse scan samples the same stress in reverse order
-E244	Theory.ExperimentalConditions.E244	physics/ExperimentalConditions.lean	The chosen inertial frame minimizes measured total energy
-E245	Theory.ExperimentalConditions.E245	physics/ExperimentalConditions.lean	Left plane weights are nonnegative
-E246	Theory.ExperimentalConditions.E246	physics/ExperimentalConditions.lean	Right plane weights are nonnegative
-E247	Theory.ExperimentalConditions.E247	physics/ExperimentalConditions.lean	The total scaling dimension of the plane vacuum vanishes
-E248	Theory.ExperimentalConditions.E248	physics/ExperimentalConditions.lean	Left cylinder energies match the exponential coordinate response
-E249	Theory.ExperimentalConditions.E249	physics/ExperimentalConditions.lean	Right cylinder energies match the exponential coordinate response
-E250	Theory.ExperimentalConditions.E250	physics/ExperimentalConditions.lean	One regulator cell obeys the quarter-turn cycle identity
-E251	Theory.ExperimentalConditions.E251	physics/ExperimentalConditions.lean	Finite lattices and finite spectral sums agree as their cutoffs grow independently
-E252	Theory.ExperimentalConditions.E252	physics/ExperimentalConditions.lean	The normalized boundary action agrees locally with bulk plus angular work
-E253	Theory.ExperimentalConditions.E253	physics/ExperimentalConditions.lean	The first-order odd part of the bulk response vanishes
-E254	Theory.ExperimentalConditions.E254	physics/ExperimentalConditions.lean	The measured seam length is continuous at replica number one
-E255	Theory.ExperimentalConditions.E255	physics/ExperimentalConditions.lean	The reference length is among the admissible lengths
-E256	Theory.ExperimentalConditions.E256	physics/ExperimentalConditions.lean	No admissible length beats the reference at arbitrarily fine resolution
+E107	Theory.ExperimentalConditions.E107	physics/ExperimentalConditions.lean	Every measured multiplet has a colour state
+E108	Theory.ExperimentalConditions.E108	physics/ExperimentalConditions.lean	Every measured multiplet has a weak component
+E109	Theory.ExperimentalConditions.E109	physics/ExperimentalConditions.lean	Each multiplet has one of the two handedness signs
+E110	Theory.ExperimentalConditions.E110	physics/ExperimentalConditions.lean	The magnitude of each measured third component is at most one half
+E111	Theory.ExperimentalConditions.E111	physics/ExperimentalConditions.lean	Weak transitions occur only in left-handed multiplets
+E112	Theory.ExperimentalConditions.E112	physics/ExperimentalConditions.lean	The family has fifteen measured states
+E113	Theory.ExperimentalConditions.E113	physics/ExperimentalConditions.lean	One left-handed weak multiplet is colourless
+E114	Theory.ExperimentalConditions.E114	physics/ExperimentalConditions.lean	The two scans pair up to a possible unmatched upper colourless state
+E115	Theory.ExperimentalConditions.E115	physics/ExperimentalConditions.lean	There is no removable opposite-handed singlet pair
+E116	Theory.ExperimentalConditions.E116	physics/ExperimentalConditions.lean	A spin-frame scan balances the two diagonal weights
+E117	Theory.ExperimentalConditions.E117	physics/ExperimentalConditions.lean	A lone two-form with scalar spectators has no detected component
+E118	Theory.ExperimentalConditions.E118	physics/ExperimentalConditions.lean	Charge rotations preserve the calibrated unit signal
+E119	Theory.ExperimentalConditions.E119	physics/ExperimentalConditions.lean	Derivatives of a detected coefficient act on fields
+E120	Theory.ExperimentalConditions.E120	physics/ExperimentalConditions.lean	A blank coefficient has zero signal
+E121	Theory.ExperimentalConditions.E121	physics/ExperimentalConditions.lean	Reversing a Yukawa vertex conjugates its reading
+E122	Theory.ExperimentalConditions.E122	physics/ExperimentalConditions.lean	A driven vertex has at least one field
+E123	Theory.ExperimentalConditions.E123	physics/ExperimentalConditions.lean	Source readouts add under superposition
+E124	Theory.ExperimentalConditions.E124	physics/ExperimentalConditions.lean	The signal along each one-dimensional drive is measurable
+E125	Theory.ExperimentalConditions.E125	physics/ExperimentalConditions.lean	The weak vacuum doublet is nonzero
+E126	Theory.ExperimentalConditions.E126	physics/ExperimentalConditions.lean	The weak drive has a nonzero response
+E127	Theory.ExperimentalConditions.E127	physics/ExperimentalConditions.lean	The weak drive has constant gain
+E128	Theory.ExperimentalConditions.E128	physics/ExperimentalConditions.lean	The hypercharge drive has constant gain
+E129	Theory.ExperimentalConditions.E129	physics/ExperimentalConditions.lean	Distinct quark modes can be separated by a threshold
+E130	Theory.ExperimentalConditions.E130	physics/ExperimentalConditions.lean	The neutral parent has positive mass
+E131	Theory.ExperimentalConditions.E131	physics/ExperimentalConditions.lean	The mixing map preserves norm
+E132	Theory.ExperimentalConditions.E132	physics/ExperimentalConditions.lean	Each neutral channel rate is weighted by its squared amplitude
+E133	Theory.ExperimentalConditions.E133	physics/ExperimentalConditions.lean	The decoder recovers a transformed reference drive
+E134	Theory.ExperimentalConditions.E134	physics/ExperimentalConditions.lean	The same decoder recovers the drive in the new frame
+E135	Theory.ExperimentalConditions.E135	physics/ExperimentalConditions.lean	At nonzero momentum the drive is differentiable at zero amplitude
+E136	Theory.ExperimentalConditions.E136	physics/ExperimentalConditions.lean	The response has five joint derivatives at the origin
+E137	Theory.ExperimentalConditions.E137	physics/ExperimentalConditions.lean	On symmetric drives the skew response has at most quadratic size
+E138	Theory.ExperimentalConditions.E138	physics/ExperimentalConditions.lean	On symmetric drives the flux imbalance has at most quadratic size
+E139	Theory.ExperimentalConditions.E139	physics/ExperimentalConditions.lean	One clock spectrum contains the energies of all wave packets
+E140	Theory.ExperimentalConditions.E140	physics/ExperimentalConditions.lean	The cell entropy reading is measurable near the observation
+E141	Theory.ExperimentalConditions.E141	physics/ExperimentalConditions.lean	Cell populations are locally positive
+E142	Theory.ExperimentalConditions.E142	physics/ExperimentalConditions.lean	Cell populations are locally differentiable
+E143	Theory.ExperimentalConditions.E143	physics/ExperimentalConditions.lean	One integrable envelope bounds the weighted cell readings
+E144	Theory.ExperimentalConditions.E144	physics/ExperimentalConditions.lean	All colliding populations are positive at the observation
+E145	Theory.ExperimentalConditions.E145	physics/ExperimentalConditions.lean	Total momentum agrees before and after a collision
+E146	Theory.ExperimentalConditions.E146	physics/ExperimentalConditions.lean	The net logarithmic event count is integrable
+E147	Theory.ExperimentalConditions.E147	physics/ExperimentalConditions.lean	Weighted flight readings are measurable at each resolution
+E148	Theory.ExperimentalConditions.E148	physics/ExperimentalConditions.lean	One integrable envelope bounds all resolutions of the flight test
+E149	Theory.ExperimentalConditions.E149	physics/ExperimentalConditions.lean	Flight and collision counters agree in the fine-resolution limit
+E150	Theory.ExperimentalConditions.E150	physics/ExperimentalConditions.lean	The freeze-out scan starts at inverse temperature at least three
+E151	Theory.ExperimentalConditions.E151	physics/ExperimentalConditions.lean	The bath occupation scale is positive
+E152	Theory.ExperimentalConditions.E152	physics/ExperimentalConditions.lean	The reaction rate is positive
+E153	Theory.ExperimentalConditions.E153	physics/ExperimentalConditions.lean	The expansion scale is positive
+E154	Theory.ExperimentalConditions.E154	physics/ExperimentalConditions.lean	The expansion rate is inversely proportional to squared inverse temperature
+E155	Theory.ExperimentalConditions.E155	physics/ExperimentalConditions.lean	Initial abundance is nonnegative
+E156	Theory.ExperimentalConditions.E156	physics/ExperimentalConditions.lean	Forward and reverse counts agree at loading
+E157	Theory.ExperimentalConditions.E157	physics/ExperimentalConditions.lean	The short-flight discrepancy tends to zero
+E158	Theory.ExperimentalConditions.E158	physics/ExperimentalConditions.lean	The measured logarithmic cut bounds the initial populations from below
+E159	Theory.ExperimentalConditions.E159	physics/ExperimentalConditions.lean	The initial weighted count fits the contraction budget
+E160	Theory.ExperimentalConditions.E160	physics/ExperimentalConditions.lean	The cut is strictly inside the measured ray segment
+E161	Theory.ExperimentalConditions.E161	physics/ExperimentalConditions.lean	Gas momenta lie on the measured mass shell
+E162	Theory.ExperimentalConditions.E162	physics/ExperimentalConditions.lean	Second moments of the gas are finite in the interior
+E163	Theory.ExperimentalConditions.E163	physics/ExperimentalConditions.lean	Short occupation increments satisfy the flux bound
+E164	Theory.ExperimentalConditions.E164	physics/ExperimentalConditions.lean	The initial particle count is measurable
+E165	Theory.ExperimentalConditions.E165	physics/ExperimentalConditions.lean	The two measured metric matrices are inverses
+E166	Theory.ExperimentalConditions.E166	physics/ExperimentalConditions.lean	The surface metric is symmetric
+E167	Theory.ExperimentalConditions.E167	physics/ExperimentalConditions.lean	The measured volume density at the centre is one
+E168	Theory.ExperimentalConditions.E168	physics/ExperimentalConditions.lean	The inverse metric at the centre agrees with the calibrated frame
+E169	Theory.ExperimentalConditions.E169	physics/ExperimentalConditions.lean	The generator vanishes at the centre
+E170	Theory.ExperimentalConditions.E170	physics/ExperimentalConditions.lean	The first derivative of the generator is the measured normal boost
+E171	Theory.ExperimentalConditions.E171	physics/ExperimentalConditions.lean	Metric variations agree with their boundary work
+E172	Theory.ExperimentalConditions.E172	physics/ExperimentalConditions.lean	Connection variations agree with their boundary work
+E173	Theory.ExperimentalConditions.E173	physics/ExperimentalConditions.lean	A coordinate change varies the density by its divergence
+E174	Theory.ExperimentalConditions.E174	physics/ExperimentalConditions.lean	At least one oriented normal boost has positive rate
+E175	Theory.ExperimentalConditions.E175	physics/ExperimentalConditions.lean	Measured boost rates are parallel along connecting paths
+E176	Theory.ExperimentalConditions.E176	physics/ExperimentalConditions.lean	The radiation pressure coefficient is positive
+E177	Theory.ExperimentalConditions.E177	physics/ExperimentalConditions.lean	The fluid velocity is a unit timelike vector
+E178	Theory.ExperimentalConditions.E178	physics/ExperimentalConditions.lean	The initial velocity is future directed
+E179	Theory.ExperimentalConditions.E179	physics/ExperimentalConditions.lean	The temperature profile is differentiable
+E180	Theory.ExperimentalConditions.E180	physics/ExperimentalConditions.lean	The velocity profile is differentiable
+E181	Theory.ExperimentalConditions.E181	physics/ExperimentalConditions.lean	Relative temperature changes follow the integrated thermal clock
+E182	Theory.ExperimentalConditions.E182	physics/ExperimentalConditions.lean	Relative frequency changes follow the integrated thermal clock
+E183	Theory.ExperimentalConditions.E183	physics/ExperimentalConditions.lean	The observation lasts longer than the thermal period at the lower edge
+E184	Theory.ExperimentalConditions.E184	physics/ExperimentalConditions.lean	The thermal frequency stays above the measured lower edge
+E185	Theory.ExperimentalConditions.E185	physics/ExperimentalConditions.lean	Brightness at a later time is at most twice its earlier value
+E186	Theory.ExperimentalConditions.E186	physics/ExperimentalConditions.lean	Population ratios are given by the measured Boltzmann factor
+E187	Theory.ExperimentalConditions.E187	physics/ExperimentalConditions.lean	Probe information changes converge to the area response
+E188	Theory.ExperimentalConditions.E188	physics/ExperimentalConditions.lean	Probe energy changes converge to the measured heat
+E189	Theory.ExperimentalConditions.E189	physics/ExperimentalConditions.lean	Level correlations are the Gram matrix of packet amplitudes
+E190	Theory.ExperimentalConditions.E190	physics/ExperimentalConditions.lean	A time shift contributes the phase at the measured frequency
+E191	Theory.ExperimentalConditions.E191	physics/ExperimentalConditions.lean	Exterior frequencies are nonnegative
+E192	Theory.ExperimentalConditions.E192	physics/ExperimentalConditions.lean	A half turn conjugates and attenuates the amplitude of each packet
+E193	Theory.ExperimentalConditions.E193	physics/ExperimentalConditions.lean	The exterior amplitude budget is integrable
+E194	Theory.ExperimentalConditions.E194	physics/ExperimentalConditions.lean	Finite exterior bands converge to the time signal
+E195	Theory.ExperimentalConditions.E195	physics/ExperimentalConditions.lean	Level readings are measurable under real scaling of a test
+E196	Theory.ExperimentalConditions.E196	physics/ExperimentalConditions.lean	Equation pulses have zero self-correlation
+E197	Theory.ExperimentalConditions.E197	physics/ExperimentalConditions.lean	Correlations converge locally uniformly along clock orbits
+E198	Theory.ExperimentalConditions.E198	physics/ExperimentalConditions.lean	Individual logarithmic channel scores vary smoothly
+E199	Theory.ExperimentalConditions.E199	physics/ExperimentalConditions.lean	The entropy flux uses a common affine calibration of the channel entropy
+E200	Theory.ExperimentalConditions.E200	physics/ExperimentalConditions.lean	The measured deficit is the limit of scaled finite relative entropies
+E201	Theory.ExperimentalConditions.E201	physics/ExperimentalConditions.lean	The reference response per unit step tends to its calibrated value
+E202	Theory.ExperimentalConditions.E202	physics/ExperimentalConditions.lean	Each storage section lies on its measured ray segment
+E203	Theory.ExperimentalConditions.E203	physics/ExperimentalConditions.lean	Each storage section is measurable
+E204	Theory.ExperimentalConditions.E204	physics/ExperimentalConditions.lean	The slice integral reports the entropy of a uniform tagged register
+E205	Theory.ExperimentalConditions.E205	physics/ExperimentalConditions.lean	The loading history is available in the region
+E206	Theory.ExperimentalConditions.E206	physics/ExperimentalConditions.lean	The loaded horizon fits the area budget
+E207	Theory.ExperimentalConditions.E207	physics/ExperimentalConditions.lean	Loading transfers the entropy of the complete uniform record
+E208	Theory.ExperimentalConditions.E208	physics/ExperimentalConditions.lean	The current scan has positive length
+E209	Theory.ExperimentalConditions.E209	physics/ExperimentalConditions.lean	The area-weighted entropy density is continuous
+E210	Theory.ExperimentalConditions.E210	physics/ExperimentalConditions.lean	The area-weighted longitudinal entropy current is continuous
+E211	Theory.ExperimentalConditions.E211	physics/ExperimentalConditions.lean	The time derivative of the weighted density is continuous
+E212	Theory.ExperimentalConditions.E212	physics/ExperimentalConditions.lean	The spatial derivative of the weighted current is continuous
+E213	Theory.ExperimentalConditions.E213	physics/ExperimentalConditions.lean	The transverse entropy divergence is continuous
+E214	Theory.ExperimentalConditions.E214	physics/ExperimentalConditions.lean	The weighted density is differentiable in time
+E215	Theory.ExperimentalConditions.E215	physics/ExperimentalConditions.lean	The weighted current is differentiable along the beam
+E216	Theory.ExperimentalConditions.E216	physics/ExperimentalConditions.lean	Longitudinal entropy flows forward in the sampled triangle
+E217	Theory.ExperimentalConditions.E217	physics/ExperimentalConditions.lean	The weighted current is at most the weighted density
+E218	Theory.ExperimentalConditions.E218	physics/ExperimentalConditions.lean	The cut and the transported beam have equal area
+E219	Theory.ExperimentalConditions.E219	physics/ExperimentalConditions.lean	The normal component agrees with the entropy flux on the cut
+E220	Theory.ExperimentalConditions.E220	physics/ExperimentalConditions.lean	There is no longitudinal entropy flux through the terminal face
+E221	Theory.ExperimentalConditions.E221	physics/ExperimentalConditions.lean	The integrated transverse entropy flux sums to zero
+E222	Theory.ExperimentalConditions.E222	physics/ExperimentalConditions.lean	The beam uses unit initial area
+E223	Theory.ExperimentalConditions.E223	physics/ExperimentalConditions.lean	The initial null expansion vanishes
+E224	Theory.ExperimentalConditions.E224	physics/ExperimentalConditions.lean	At a singular terminal cut the squared shear is continuous from within
+E225	Theory.ExperimentalConditions.E225	physics/ExperimentalConditions.lean	The measured null energy is nonnegative in the interior
+E226	Theory.ExperimentalConditions.E226	physics/ExperimentalConditions.lean	The two orientations assign each cell the same initial entropy plus production
+E227	Theory.ExperimentalConditions.E227	physics/ExperimentalConditions.lean	The measured stress tensor is continuous
+E228	Theory.ExperimentalConditions.E228	physics/ExperimentalConditions.lean	Longitudinal energy flux and momentum density agree
+E229	Theory.ExperimentalConditions.E229	physics/ExperimentalConditions.lean	The energy current is differentiable in the longitudinal coordinate
+E230	Theory.ExperimentalConditions.E230	physics/ExperimentalConditions.lean	The longitudinal pressure is differentiable in the longitudinal coordinate
+E231	Theory.ExperimentalConditions.E231	physics/ExperimentalConditions.lean	The spatial derivative of the energy current is continuous
+E232	Theory.ExperimentalConditions.E232	physics/ExperimentalConditions.lean	The spatial derivative of the longitudinal pressure is continuous
+E233	Theory.ExperimentalConditions.E233	physics/ExperimentalConditions.lean	The side energy transfer is continuous
+E234	Theory.ExperimentalConditions.E234	physics/ExperimentalConditions.lean	The side momentum transfer is continuous
+E235	Theory.ExperimentalConditions.E235	physics/ExperimentalConditions.lean	The energy change equals the accumulated net energy transfer
+E236	Theory.ExperimentalConditions.E236	physics/ExperimentalConditions.lean	The momentum change equals the accumulated net momentum transfer
+E237	Theory.ExperimentalConditions.E237	physics/ExperimentalConditions.lean	No energy current exits through the slab end
+E238	Theory.ExperimentalConditions.E238	physics/ExperimentalConditions.lean	The pressure vanishes on the slab end
+E239	Theory.ExperimentalConditions.E239	physics/ExperimentalConditions.lean	The integrated difference of the two side transfers sums to zero
+E240	Theory.ExperimentalConditions.E240	physics/ExperimentalConditions.lean	The forward scan samples the stress on the outgoing diagonal
+E241	Theory.ExperimentalConditions.E241	physics/ExperimentalConditions.lean	The reverse scan samples the same stress in reverse order
+E242	Theory.ExperimentalConditions.E242	physics/ExperimentalConditions.lean	The chosen inertial frame minimizes measured total energy
+E243	Theory.ExperimentalConditions.E243	physics/ExperimentalConditions.lean	Left plane weights are nonnegative
+E244	Theory.ExperimentalConditions.E244	physics/ExperimentalConditions.lean	Right plane weights are nonnegative
+E245	Theory.ExperimentalConditions.E245	physics/ExperimentalConditions.lean	The total scaling dimension of the plane vacuum vanishes
+E246	Theory.ExperimentalConditions.E246	physics/ExperimentalConditions.lean	Left cylinder energies match the exponential coordinate response
+E247	Theory.ExperimentalConditions.E247	physics/ExperimentalConditions.lean	Right cylinder energies match the exponential coordinate response
+E248	Theory.ExperimentalConditions.E248	physics/ExperimentalConditions.lean	One regulator cell obeys the quarter-turn cycle identity
+E249	Theory.ExperimentalConditions.E249	physics/ExperimentalConditions.lean	Finite lattices and finite spectral sums agree as their cutoffs grow independently
+E250	Theory.ExperimentalConditions.E250	physics/ExperimentalConditions.lean	The normalized boundary action agrees locally with bulk plus angular work
+E251	Theory.ExperimentalConditions.E251	physics/ExperimentalConditions.lean	The first-order odd part of the bulk response vanishes
+E252	Theory.ExperimentalConditions.E252	physics/ExperimentalConditions.lean	The measured seam length is continuous at replica number one
+E253	Theory.ExperimentalConditions.E253	physics/ExperimentalConditions.lean	The reference length is among the admissible lengths
+E254	Theory.ExperimentalConditions.E254	physics/ExperimentalConditions.lean	No admissible length beats the reference at arbitrarily fine resolution
 C1	Theory.Scales.c_SI	physics/Constants.lean	SI definition, speed of light in vacuum in m/s
 C2	Theory.QEDCoulomb.planckSI	physics/Constants.lean	SI definition, Planck constant in J s
 C3	Theory.QEDCoulomb.chargeSI	physics/Constants.lean	SI definition, elementary charge in C

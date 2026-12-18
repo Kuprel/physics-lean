@@ -13,16 +13,16 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,572 modules and 292,385 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,160 named math proofs passed this check. |
+| Physics → math | The math library reached 2,595 modules and 294,307 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,369 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
-| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 256 numbered predicates. A single frame comparison for a photon interference experiment supplies the two mode identities. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
+| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,777 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,676 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,800 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,074 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -119,16 +119,32 @@ In a regular irreducible Weyl representation it admits a
 [continuous unitary evolution](lean/math/WeylPropagator.lean)
 with unique transition probabilities. The geometry remains classical.
 
-[Vacuum interference](lean/math/PhotonInterference.lean) determines the
-creation and annihilation terms separately. Frame independence of
-the [binary Born probabilities](lean/math/InterferenceReadout.lean) at three
-reference settings is equivalent to field covariance on polynomials.
-[Wick expansion](lean/math/FieldMoments.lean) then gives invariance of
-all ordered moments. With the specified inner product pairing on real
-tests and spin transport, the [vacuum model](lean/math/PhotonState.lean)
-carries a unitary action of the proper orthochronous Poincaré group.
-Applying [the comparison law](lean/physics/MaxwellReadings.lean) to the
-same physical experiment remains an explicit premise.
+The [quantized free Maxwell field](lean/math/PhotonLocality.lean) is a
+pure construction. The [Fourier maps](lean/math/PhotonLaunch.lean) supply
+both helicities and a nonzero, positive vacuum state. The weak
+[Maxwell and wave equations](lean/math/PhotonEquations.lean) apply to
+arbitrary spacetime Schwartz test matrices. The construction treats
+the free field on flat spacetime.
+
+The [light-cone chart](lean/math/PhotonChart.lean) has Jacobian 4π times
+the energy. The [invariant integral](lean/math/PhotonIntegral.lean) and
+[phase cancellation](lean/math/PhotonKernel.lean) give both two-point
+pairings and [all ordered vacuum moments](lean/math/PhotonCovariance.lean)
+in every frame. The [one-particle action](lean/math/PhotonReconstruction.lean)
+fixes the orthogonal complement of the emitted modes. For this model the
+binary interference comparison follows.
+
+For [spacelike commutation](lean/math/PhotonExchange.lean), the
+[regulated scalar kernel](lean/math/PhotonAxis.lean) is evaluated before
+taking the limit. [Quadratic vanishing](lean/math/PhotonDecay.lean) controls
+tests approaching the light cone and permits [removal of the cutoff](lean/math/PhotonScalar.lean).
+Transferring two factors of momentum to derivatives of the tests exchanges
+the chiral terms. No wave support or wave convergence measurement enters.
+
+The [detector application](lean/physics/MaxwellReadings.lean) uses E104
+and E105 to identify the emission and absorption maps. E106 also
+identifies the test action, sufficient for vacuum unitaries. A22 is
+used to compare the actual detector's transport of the polynomial field.
 
 The [production test](lean/math/ProductionTest.lean) with freely chosen
 gain is equivalent to a nonnegative entropy deficit. The

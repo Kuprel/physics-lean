@@ -44,38 +44,46 @@ theorem reflect_apply (u x : Vec) (i : Fin 4) :
   congr 1
   exact Finset.sum_congr rfl fun _ _ => by ring
 
-theorem align (k : Vec) : ∃ (R : Frame) (t s : ℝ),
-    Wigner.IsFrame R ∧ R *ᵥ time = time ∧ R *ᵥ plane t s = k := by
-  let r := Real.sqrt (k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2)
-  let w := plane (k 0) r
+/-- Two vectors of the same time component and interval are related by
+a spatial isometry, including when the spatial radius is zero. -/
+theorem spatial_match (k w : Vec) (ht : w 0 = k 0) (hq : ksq w = ksq k) :
+    ∃ R : Frame, Wigner.IsFrame R ∧ R *ᵥ time = time ∧
+      (∀ p, (R *ᵥ p) 0 = p 0) ∧ R *ᵥ w = k := by
   let u := w - k
-  have hu : u 0 = 0 := sub_self _
+  have hu : u 0 = 0 := sub_eq_zero.mpr ht
   by_cases hz : ksq u = 0
   · have eq : u = 0 := by
       rw [ksq_eq] at hz
       apply funext
       refine forall_fin4 hu ?_ ?_ ?_ <;> simp only [Pi.zero_apply] <;>
         nlinarith [sq_nonneg (u 1), sq_nonneg (u 2), sq_nonneg (u 3)]
-    exact ⟨1, k 0, r, Wigner.isFrame_one, one_mulVec _, by rw [one_mulVec]; exact sub_eq_zero.mp eq⟩
+    exact ⟨1, Wigner.isFrame_one, one_mulVec _, fun _ => by rw [one_mulVec], by rw [one_mulVec]; exact sub_eq_zero.mp eq⟩
   have he : 2 * kdot u w = ksq u := by
-    have hq : ksq w = ksq k := by
-      have hr : r ^ 2 = _ := Real.sq_sqrt (by positivity : 0 ≤ k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2)
-      simp [w, plane, ksq_eq, vec4_2, vec4_3]
-      linarith
     rw [← sub_eq_zero]
     refine Eq.trans ?_ (sub_eq_zero.mpr hq)
     simp only [u, ksq, kdot, Pi.sub_apply, Finset.mul_sum, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  refine ⟨reflection u, k 0, r, reflect_frame u hz, ?_, ?_⟩
+  refine ⟨reflection u, reflect_frame u hz, ?_, ?_, ?_⟩
   · have h : kdot u time = 0 := by
       simp [time, plane, kdot, Fin.sum_univ_four, hu, vec4_2, vec4_3]
     funext i
     simp [reflect_apply, h]
-  · change reflection u *ᵥ w = k
-    funext i
+  · intro p
+    rw [reflect_apply,hu,zero_mul,sub_zero]
+  · funext i
     rw [reflect_apply, he, div_self hz, mul_one]
     exact sub_sub_cancel _ _
 
+theorem align (k : Vec) : ∃ (R : Frame) (t s : ℝ),
+    Wigner.IsFrame R ∧ R *ᵥ time = time ∧ R *ᵥ plane t s = k := by
+  let r := Real.sqrt (k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2)
+  let w := plane (k 0) r
+  have hq : ksq w = ksq k := by
+    have hr : r ^ 2 = _ := Real.sq_sqrt (by positivity : 0 ≤ k 1 ^ 2 + k 2 ^ 2 + k 3 ^ 2)
+    simp [w, plane, ksq_eq, vec4_2, vec4_3]
+    linarith
+  obtain ⟨R,h,t,_,e⟩ := spatial_match k w rfl hq
+  exact ⟨R,k 0,r,h,t,e⟩
 
 /-- Every future timelike input and arbitrary momentum are the image of
 a rest input and an axial momentum under the same frame change. -/

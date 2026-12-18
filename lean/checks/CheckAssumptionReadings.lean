@@ -2,6 +2,7 @@ import math.GaussianReadings
 import math.HorizonModes
 import math.KruskalReadings
 import math.PacketContinuity
+import math.PhotonEquations
 import math.ScalarScaling
 import math.SchwarzschildPackets
 import physics.ArrayReadings
@@ -60,6 +61,20 @@ run_cmd do
       ``Theory.MaxwellReadings.commute_domains_iff,
       ``Theory.MaxwellReadings.photon_vacuum,
       ``Theory.MaxwellReadings.photon_unitaries,
+      ``Theory.MaxwellReadings.Differential.maxwell,
+      ``Theory.MaxwellReadings.Differential.massless,
+      ``Theory.MaxwellReadings.hilbert_commutation,
+      ``Theory.MaxwellReadings.hilbert_equation,
+      ``Theory.MaxwellReadings.free_maxwell,
+      ``Theory.MaxwellReadings.free_vacuum,
+      ``Theory.MaxwellReadings.spacelike_commutation,
+      ``Theory.MaxwellReadings.interference,
+      ``Theory.MaxwellReadings.ordered_vacuum,
+      ``Theory.MaxwellReadings.LightKernel.exchange,
+      ``Theory.MaxwellReadings.LightKernel.null_pairing,
+      ``Theory.MaxwellReadings.PhotonCone.invariant,
+      ``Theory.MaxwellReadings.implements_packet,
+      ``Theory.MaxwellReadings.packet_invariant,
       ``Theory.MaxwellReadings.maxwell,
       ``Theory.MassBins.recover,
       ``Theory.HistoryReadings.resolution,
