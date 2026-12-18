@@ -18,20 +18,20 @@ noncomputable section
 open VectorReadings Axioms ExperimentalConditions Forces QEDScattering Matrix Filter Topology
 variable {J : Probe}
 
-theorem polarization (h : E103 J) (q a : Four) (hq : q ≠ 0)
+theorem polarization (h : E102 J) (q a : Four) (hq : q ≠ 0)
     (hw : response J q a = 0) (hn : ¬ ∃ t : ℝ, a = t • q) :
     PremiseLinks.MasslessTransverse minkowski q a := by
   rw [maxwell h] at hw
   exact RadiativeModes.photon q a hq hw hn
 
-theorem mixed (h : E103 J) {ι : Type*} [Fintype ι] (d : SoftShell.Mixed.Channel ι)
+theorem mixed (h : E102 J) {ι : Type*} [Fintype ι] (d : SoftShell.Mixed.Channel ι)
     (B : SoftShell.Hard d.u) (a : Four) (hq : d.q ≠ 0)
     (hw : response J d.q a = 0) (hn : ¬ ∃ t : ℝ, a = t • d.q) :
     ∃ w : PremiseLinks.MasslessTransverse minkowski d.q a, d.Forced B w.1 0 (Emission.vec a) := by
   rw [maxwell h] at hw
   exact d.photon B a hq hw hn
 
-theorem scalar (h : E103 J) {D : ScalarExchange.Model} (hard : PhysicalEmission.Hard D)
+theorem scalar (h : E102 J) {D : ScalarExchange.Model} (hard : PhysicalEmission.Hard D)
     {a : Four} (hw : response J D.q a = 0) (hn : ¬ ∃ c : ℝ, a = c • D.q) :
     PremiseLinks.MasslessTransverse minkowski D.q a ∧
       PhysicalEmission.Forced D (PhysicalEmission.electric a)
@@ -41,7 +41,7 @@ theorem scalar (h : E103 J) {D : ScalarExchange.Model} (hard : PhysicalEmission.
 
 open DiracResponse ComptonResponse SoftResponse
 
-theorem spinor (h : E103 J) {m : ℝ} {p q a : Four} {u : Spinor}
+theorem spinor (h : E102 J) {m : ℝ} {p q a : Four} {u : Spinor}
     (hu : dirac m p *ᵥ u = 0) (hp : Soft.dot p p = -m^2)
     (hw : response J q a = 0) (ha : ¬ ∃ s : ℝ, a = s • q)
     (hn : Soft.dot p q ≠ 0) (e : ℝ) :
@@ -53,7 +53,7 @@ theorem spinor (h : E103 J) {m : ℝ} {p q a : Four} {u : Spinor}
   rw [maxwell h] at hw
   exact same_factor hu hp hw ha hn e
 
-theorem exchange (h : E103 J) (ξ q₁ q₂ : ℝ) :
+theorem exchange (h : E102 J) (ξ q₁ q₂ : ℝ) :
     ∃ A : ℝ → Four → Four,
       (∀ q k, k 0 = 0 → ksq k ≠ 0 → response J k (A q k) = QEDScattering.restCurrent q) ∧
       PhysicalInputs.OnePhoton (StaticResponse.between A q₁ q₂) ξ q₁ q₂ := by
@@ -63,7 +63,7 @@ theorem exchange (h : E103 J) (ξ q₁ q₂ : ℝ) :
 
 open PhotonEnergy PhotonFromStability
 theorem flat {M g b d u v : ℝ}
-    (h : E103 J) (floor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
+    (h : E102 J) (floor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
     (mode : lightMode M g b d u v) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
       b = -1 ∧ d = -g ∧ v = 0 ∧ u = 0 ∧ g^2 ≤ 1 := by
@@ -71,7 +71,7 @@ theorem flat {M g b d u v : ℝ}
   exact ⟨form,hb,hd,hv,w.mp mode,hg⟩
 
 open LocalInertial CoordinateChange Curvature
-theorem curved (h : E103 J) {R : Type*} [CommRing R] [Algebra ℝ R]
+theorem curved (h : E102 J) {R : Type*} [CommRing R] [Algebra ℝ R]
     (δ : Fin 4 → Derivation ℝ R R) (p : R →ₐ[ℝ] ℝ) (x : Fin 4 → R)
     (Γ : Fin 4 → Mat 4 R) (E : Mat 4 ℝ) (F : Mat 4 R)
     (hx : Coordinates δ x) {G q : Mat 4 R} (hi : G*q = 1)

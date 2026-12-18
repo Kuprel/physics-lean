@@ -116,7 +116,7 @@ theorem spacelike_field_tests {i} (h : SpacelikeProbes L z P i) :
     ∃ v, (M₀).X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests (field M₀) i) := by
   obtain ⟨⟨v,hv⟩,test,l,r,e,pairs⟩ := h
   choose f g hf hg sep left right using pairs
-  unfold E62 at e
+  unfold E61 at e
   refine ⟨v,?_,⟨⟨f,g,hf,hg,?_,test,transverse,?_⟩⟩⟩
   · change z.representation (L.source i v) ≠ 0
     intro hz

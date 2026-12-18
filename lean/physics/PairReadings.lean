@@ -27,7 +27,7 @@ variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
     [AddCommGroup F] [Module ℂ F] {L : HistoryReadings.Lab A ι F}
 
 omit [StarModule ℂ A] in
-theorem separated {c : ℝ} (hc : 0 < c) (sites : E69 S L.support c) :
+theorem separated {c : ℝ} (hc : 0 < c) (sites : E68 S L.support c) :
     PulseCausality.Separated S c (HistoryReadings.apart L) := by
   intro f a g b fg ab fb ag
   obtain ⟨i,empty|⟨p,hp,q,hq,margin⟩⟩ := sites f a g b
@@ -49,6 +49,7 @@ def clock {K : FieldLocality.Controls (F × F) (H ⊗[ℂ] H)}
     (time : A23 S.dt) (record : FieldDetection S K) (speed : A24 S.dt S.dist) : ℝ :=
   (FieldLocality.spacelike_commutation S K time record speed).choose
 
+omit [StarModule ℂ A] in
 include rules in
 /-- Use the very speed furnished by the causal experiment to calibrate
 the time coordinate of the two-copy site measurements. -/
@@ -56,7 +57,7 @@ theorem causal_port (d : PulseComparisons φ ops)
     (sep : φ.sep = HistoryReadings.apart L) (time : A23 S.dt)
     (record : FieldDetection S (PulseCausality.paired φ (controls d)))
     (speed : A24 S.dt S.dist)
-    (sites : E69 S L.support (clock time record speed)) :
+    (sites : E68 S L.support (clock time record speed)) :
     PulseCausality.Separated S (clock time record speed) φ.sep ∧
       ∃ port : Port (O 2), no_disturbance φ (controls d) port := by
   obtain ⟨port⟩ := exists_port rules
@@ -90,7 +91,7 @@ vacuum. A single clock is used to locate and test all joint gates. -/
 theorem paired_field_access
     (pulses : PulseComparisons Φ₀ gates)
     (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E69 S L.support (clock time record speed)) :
+    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     PulseCausality.Separated S (clock time record speed) (HistoryReadings.apart L) ∧
     ∃ K : Controls Φ₀, K.ops = gates ∧
     ∃ tr : LocalPairs.Translations Φ₀, (∀ k, tr.act k z.vacuum = z.vacuum) ∧
@@ -103,7 +104,7 @@ include rules in
 theorem exchange {i} (test : SpacelikeProbes L z P i)
     (pulses : PulseComparisons Φ₀ gates)
     (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E69 S L.support (clock time record speed)) :
+    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     ∀ j k f g, HistoryReadings.apart L f g →
       (Even n → X z B₀ j f * X z B₀ k g = X z B₀ k g * X z B₀ j f) ∧
       (Odd n → X z B₀ j f * X z B₀ k g = -(X z B₀ k g * X z B₀ j f)) := by
@@ -138,7 +139,7 @@ finite histories. No vacuum or translation law is supplied separately. -/
 theorem exchange_from_readings {i} (test : SpacelikeProbes L Z₁ P i)
     (pulses : PulseComparisons source₁ pulses₁)
     (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired source₁ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E69 S L.support (clock time record speed)) :
+    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     ∀ j k f g, HistoryReadings.apart L f g →
       (Even n → X Z₁ B₀ j f * X Z₁ B₀ k g = X Z₁ B₀ k g * X Z₁ B₀ j f) ∧
       (Odd n → X Z₁ B₀ j f * X Z₁ B₀ k g = -(X Z₁ B₀ k g * X Z₁ B₀ j f)) :=

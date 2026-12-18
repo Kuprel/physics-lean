@@ -1,3 +1,4 @@
+import math.WindowSupport
 import math.PulseStatistics
 import math.LocalVacuum
 
@@ -18,29 +19,27 @@ noncomputable section
 
 /-- Spectral resolution of a translated matrix element. The weighted
 measure may be complex. The positive measure in a window describes
-the energy distribution of the filtered state. -/
+the energy distribution of the filtered state. Only windows with finite
+counts are tested. Counts may diverge even on a bounded interval. -/
 def resolved (f : ℝ → ℂ) :=
-  ∃ (μ : Measure ℝ) (w : ℝ → ℂ), IsFiniteMeasureOnCompacts μ ∧
+  ∃ (μ : Measure ℝ) (w : ℝ → ℂ),
     Integrable w μ ∧ Integrable (fun p => ‖w p‖ * |p|) μ ∧
-    (∀ K : Set ℝ, IsCompact K → 0 ≤ ∫ p in K, p ∂μ) ∧
+    (∀ K : Set ℝ, IsCompact K → μ K < ⊤ → 0 ≤ ∫ p in K, p ∂μ) ∧
     ∀ t : ℝ, f t = ∫ p, w p * wave p t ∂μ
 
 theorem energy_floor {f : ℝ → ℂ} (h : resolved f) : positiveTime f := by
-  obtain ⟨μ,w,fin,hw,hp,lowest,he⟩ := h
-  have support : ∀ᵐ p ∂μ, 0 ≤ p := by
-    filter_upwards [Measure.support_mem_ae (μ := μ)] with p hx
-    by_contra! hn
-    obtain ⟨r,hr,hr'⟩ := nhds_basis_closedBall.mem_iff.mp (gt_mem_nhds hn)
-    have hm := (Measure.mem_support_iff_forall p).mp hx _ (Metric.closedBall_mem_nhds p hr)
-    have ht : ∀ x ∈ closedBall p r, 0 < -x := fun x h => neg_pos.mpr (hr' h)
-    have hz : 0 < ∫ x in closedBall p r, -x ∂μ := by
-      rw [setIntegral_pos_iff_support_of_nonneg_ae
-        ((ae_restrict_mem measurableSet_closedBall).mono fun x hx => (ht x hx).le)
-        (continuous_id.neg.continuousOn.integrableOn_compact (isCompact_closedBall _ _))]
-      exact lt_of_lt_of_le hm (measure_mono fun x hx => ⟨(ht x hx).ne',hx⟩)
-    rw [integral_neg] at hz
-    exact (not_lt.mpr (lowest _ (isCompact_closedBall p r))) (neg_pos.mp hz)
-  exact ⟨⟨μ,support,w,hw,hp⟩,he⟩
+  obtain ⟨μ,w,hw,hp,lowest,he⟩ := h
+  have support : ∀ᵐ p ∂μ, w p ≠ 0 → 0 ≤ p :=
+    WindowSupport.nonnegative_on_signal (f := id) continuous_id lowest hw
+  refine ⟨⟨μ.restrict (Set.Ici 0),ae_restrict_mem measurableSet_Ici,
+    w,hw.restrict,hp.restrict⟩,fun t => ?_⟩
+  change f t = ∫ p in Set.Ici 0, w p * wave p t ∂μ
+  rw [he t,← integral_indicator measurableSet_Ici]
+  apply integral_congr_ae
+  filter_upwards [support] with p h
+  by_cases m : p ∈ Set.Ici (0:ℝ)
+  · rw [Set.indicator_of_mem m]
+  · rw [Set.indicator_of_notMem m,not_not.mp (mt h m),zero_mul]
 
 variable {A ι F : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
     [AddCommGroup F] [Module ℂ F] (B : Histories A ι F)

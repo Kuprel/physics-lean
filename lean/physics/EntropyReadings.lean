@@ -1,4 +1,4 @@
-import math.EntropyReadings
+import math.ProductionTest
 import physics.ExperimentalConditions
 
 namespace Theory
@@ -7,23 +7,41 @@ open Set Filter Topology MeasureTheory Real ExperimentalConditions Shannon
 
 open EntropyReadings
 
-theorem ExperimentalConditions.Response.gaps {s : ℝ → ℝ} {x k : ℝ} (test : Response s x k) :
-    ∃ b : ℝ → ℝ, Tendsto b (𝓝[>] 0) (𝓝 k) ∧
+/-- With free gains, the deficit condition tests precisely its sign. -/
+theorem ExperimentalConditions.deficit_iff (d : ℝ) : E202 d ↔ 0 ≤ d :=
+  (gap_iff d).symm.trans (production_iff d)
+
+theorem ExperimentalConditions.Response.iff_gaps {s : ℝ → ℝ} {x k : ℝ} :
+    Response s x k ↔ ∃ b : ℝ → ℝ, Tendsto b (𝓝[>] 0) (𝓝 k) ∧
       ∀ᶠ h in 𝓝[>] (0 : ℝ), SealedReadings.productionTest (h*b h - (s (x+h) - s x)) := by
-  obtain ⟨b,lim,probes⟩ := test
-  exact ⟨b,lim,probes.mono fun _ h => (gap_iff _).mpr h⟩
+  simp only [Response,E202,E203,gap_iff]
+
+theorem ExperimentalConditions.Response.iff_rate {s : ℝ → ℝ} {x k d : ℝ}
+    (der : HasDerivAt s d x) : Response s x k ↔ d ≤ k :=
+  Response.iff_gaps.trans (response_iff der)
 
 namespace EntropyReadings
 variable {s e : ℝ → ℝ} {θ G ℏ L : ℝ}
 
+/-- A profile, one initial bound and the interior rate bounds recover the
+entire experiment, including the scores and the positive-step probes. -/
+theorem experiment_iff : EntropyExperiment s e θ G ℏ L ↔
+    profile s ∧ s 0 ≤ -θ / (4 * (G * ℏ)) ∧
+    ∀ x ∈ Ioo 0 L, deriv s x ≤ 2 * π / ℏ * e x := by
+  constructor
+  · intro lab
+    have h := (profile_iff_scores s).mpr lab.channels
+    exact ⟨h,sub_nonneg.mp ((deficit_iff _).mp lab.cut),fun x hx =>
+      (Response.iff_rate (smooth h x).hasDerivAt).mp (lab.thin x hx)⟩
+  · rintro ⟨h,cut,bound⟩
+    exact ⟨(profile_iff_scores s).mp h,(deficit_iff _).mpr (sub_nonneg.mpr cut),
+      fun x hx => (Response.iff_rate (smooth h x).hasDerivAt).mpr (bound x hx)⟩
+
 theorem entropy_flux_bounds (lab : EntropyExperiment s e θ G ℏ L) :
     Differentiable ℝ s ∧ s 0 ≤ -θ / (4 * (G * ℏ)) ∧
     ∀ x ∈ Ioo 0 L, deriv s x ≤ 2 * π / ℏ * e x := by
-  obtain ⟨n,u,g,b,reg,read⟩ := lab.channels
-  have h := smooth ((profile_iff_scores s).mpr ⟨n,u,g,b,reg,read⟩)
-  refine ⟨h,bound_of_gap ((gap_iff _).mpr lab.cut),fun x hx => ?_⟩
-  obtain ⟨w,lim,probes⟩ := (lab.thin x hx).gaps
-  exact rate_of_gaps (h x).hasDerivAt lim probes
+  obtain ⟨h,bounds⟩ := experiment_iff.mp lab
+  exact ⟨smooth h,bounds⟩
 
 open EinsteinSheet MetricLightSheets RayTransport Rays Curvature
 

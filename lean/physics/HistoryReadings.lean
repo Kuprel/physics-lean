@@ -24,38 +24,33 @@ variable (rules : Rules M ops) {P : Panel systems A}
 
 namespace HistoryReadings
 variable {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ℝ → ℕ → ℝ → Prop}
-  {readings : Set ℝ} (a22 : A26 s) (copies : A27 s vac readings prep)
+  {readings : Set ℝ} (stable : A26 s) (copies : A27 s vac readings prep)
 
+omit [Ring A] [StarRing A] [Algebra ℂ A] in
 theorem refinement_of_summable {read : A → ℕ → ℂ} {e : A → ℕ → ℝ}
     (total : ∀ a, Summable (e a))
     (step : ∀ a k, dist (read a k) (read a (k+1)) ≤ e a k) : E40 read :=
   fun a => cauchySeq_of_summable_dist ((summable_steps_iff read).mp ⟨e,total,step⟩ a)
 
+omit [Ring A] [StarRing A] [Algebra ℂ A] in
 theorem refinement_of_geometric {read : A → ℕ → ℂ} {C r : A → ℝ}
     (hr : ∀ a, 0 ≤ r a) (lt : ∀ a, r a < 1)
     (step : ∀ a k, dist (read a k) (read a (k+1)) ≤ C a * r a ^ k) :
     E40 read :=
   fun a => cauchy_of_geometric (hr a) (lt a) (step a)
 
-/-- Use the usual frame comparison on the measured quadratures. -/
+/-- Compare the reference readings of the same translated experiment. -/
 theorem comparison_iff {mean : A → ℂ} :
-    A22 (shiftReadout L mean) ↔ ∀ t u a, mean (L.move t u a) = mean a := by
-  constructor
-  · intro same t u a
-    exact Complex.ext (Real.sigmoid_injective (same true false (t,u,a) true))
-      (Real.sigmoid_injective (same true false (t,u,a) false))
-  · intro eq b c x i
-    cases b <;> cases c <;> simp [shiftReadout,eq]
+    A22 (shiftReadout L mean) ↔ ∀ t u a, mean (L.move t u a) = mean a :=
+  shift_iff
 
 /-- For convergent readings it suffices to compare the limiting
 experiment. No agreement at any finite resolution is required. -/
 theorem shifts_iff {read : A → ℕ → ℂ}
     (conv : ∀ a, ∃ z, Tendsto (read a) atTop (𝓝 z)) :
     A22 (shiftLimit L read) ↔ ∀ t u a, Tendsto
-      (fun k => read (L.move t u a) k - read a k) atTop (𝓝 0) := by
-  rw [shiftLimit,comparison_iff]
-  exact ⟨fun h t u a => (same_limit_iff (conv _) (conv _)).mp (h t u a),
-    fun h t u a => (same_limit_iff (conv _) (conv _)).mpr (h t u a)⟩
+      (fun k => read (L.move t u a) k - read a k) atTop (𝓝 0) :=
+  limit_iff conv
 
 theorem shifts_of_comparison {read : A → ℕ → ℂ}
     (h : ∀ k, A22 (shiftReadout L (fun a => read a k))) :
@@ -75,11 +70,11 @@ theorem uniform (conv : converges rules (samples r))
     LaboratoryCluster.uniform rules (samples r) (histories w) :=
   (shifts_iff conv).mp shifts
 
-include a22 copies in
+include stable copies in
 theorem resolution {f : ℝ → ℂ} (scan : FrequencyWindows readings f) : resolved f := by
-  obtain ⟨μ,u,fin,hp,windows,limit⟩ := scan
+  obtain ⟨μ,u,hp,windows,limit⟩ := scan
   obtain ⟨w,hi,hw,form⟩ := weight_of_bands hp limit
-  exact ⟨μ,w,fin,hi,hw,fun K hk => ObserverReadings.nonnegative a22 copies _ (windows K hk),form⟩
+  exact ⟨μ,w,hi,hw,fun K hk fin => ObserverReadings.nonnegative stable copies _ (windows K hk fin),form⟩
 
 variable [StarModule ℂ A]
 
@@ -89,15 +84,15 @@ structure Clocks (L : Lab A ι F) (readings : Set ℝ) (z : State A) : Prop wher
   second : ∀ (v : z.model.F) a t, FrequencyWindows readings
     (fun u => inner ℂ v (z.model.j (L.move t u a)))
 
-include a22 copies in
+include stable copies in
 theorem history_translation_spectra (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (conv : converges rules (samples r))
     (clocks : Clocks L readings (LaboratoryLimit.limit rules (samples r) conv)) :
     Frames rules (samples r) conv (histories w) :=
-  ⟨uniform rules r w conv shifts,fun v a u => resolution a22 copies (clocks.first v a u),
-    fun v a t => resolution a22 copies (clocks.second v a t)⟩
+  ⟨uniform rules r w conv shifts,fun v a u => resolution stable copies (clocks.first v a u),
+    fun v a t => resolution stable copies (clocks.second v a t)⟩
 
-include a22 copies in
+include stable copies in
 /-- The state is the specified limit of the finite readings. This form
 allows later experiments on that same state, with no choice of vacuum. -/
 theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
@@ -108,10 +103,10 @@ theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.sam
       InteractingStatistics.cyclic (fun i => X z (histories w) i) (apart L) z.vacuum := by
   let conv := (convergent_laboratory_data rules r h).1
   have T := translates rules (samples r) conv (histories w)
-    (history_translation_spectra rules r w a22 copies shifts conv clocks)
+    (history_translation_spectra rules r w stable copies shifts conv clocks)
   exact ⟨T,cyclicity _ _ T⟩
 
-include a22 copies in
+include stable copies in
 theorem vacuum (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (clocks : ∀ conv, Clocks L readings (LaboratoryLimit.limit rules (samples r) conv)) :
     ∃ z : State A, (∀ a, Tendsto (average rules (samples r) a) atTop (𝓝 (z.mean a))) ∧
@@ -120,7 +115,7 @@ theorem vacuum (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples 
   have conv := (convergent_laboratory_data rules r h).1
   let z := LaboratoryLimit.limit rules (samples r) conv
   exact ⟨z,moments rules (samples r) conv,
-    reconstruct rules r w a22 copies h shifts (clocks conv)⟩
+    reconstruct rules r w stable copies h shifts (clocks conv)⟩
 
 section Bounded
 variable {D : Type*} [CStarAlgebra D]
@@ -134,7 +129,7 @@ theorem cluster_comparison {Q : Panel systems D} {B : Lab D ι F}
     A22 (shiftReadout B z.mean) :=
   comparison_iff.mpr (LaboratoryCluster.stationary rules (samples q) (histories b) z hz hu)
 
-include a22 copies in
+include stable copies in
 theorem cluster {Q : Panel systems D} {B : Lab D ι F}
     (q : Represented ops Q) (b : Presentation B)
     (shifts : ∀ z, LaboratoryCluster.approximable rules (samples q) z →
@@ -145,8 +140,8 @@ theorem cluster {Q : Panel systems D} {B : Lab D ι F}
   obtain ⟨z,hz⟩ := LaboratoryCluster.experiments generated rules (samples q)
   have h := clocks z hz
   exact ⟨z,hz,comparison_iff.mp (shifts z hz), fun v a u =>
-    energy_floor (resolution a22 copies (h.first v a u)),fun v a t =>
-    energy_floor (resolution a22 copies (h.second v a t))⟩
+    energy_floor (resolution stable copies (h.first v a u)),fun v a t =>
+    energy_floor (resolution stable copies (h.second v a t))⟩
 end Bounded
 end HistoryReadings
 end

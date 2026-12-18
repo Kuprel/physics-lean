@@ -13,16 +13,16 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,416 modules and 280,180 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 22,085 named math proofs passed this check. |
+| Physics → math | The math library reached 2,524 modules and 288,520 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 22,798 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
-| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 259 numbered predicates. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 293 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
+| Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 256 numbered predicates. A single frame comparison for a photon interference experiment supplies the two mode identities. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,621 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 48,436 proofs including generated declarations. All 25 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,729 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 50,059 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -118,6 +118,27 @@ The [Jacobi evolution](lean/math/JacobiPhase.lean) is canonical.
 In a regular irreducible Weyl representation it admits a
 [continuous unitary evolution](lean/math/WeylPropagator.lean)
 with unique transition probabilities. The geometry remains classical.
+
+[Vacuum interference](lean/math/PhotonInterference.lean) determines the
+creation and annihilation terms separately. Frame independence of
+the [binary Born probabilities](lean/math/InterferenceReadout.lean) at three
+reference settings is equivalent to field covariance on polynomials.
+[Wick expansion](lean/math/FieldMoments.lean) then gives invariance of
+all ordered moments. With the specified inner product pairing on real
+tests and spin transport, the [vacuum model](lean/math/PhotonState.lean)
+carries a unitary action of the proper orthochronous Poincaré group.
+Applying [the comparison law](lean/physics/MaxwellReadings.lean) to the
+same physical experiment remains an explicit premise.
+
+The [production test](lean/math/ProductionTest.lean) with freely chosen
+gain is equivalent to a nonnegative entropy deficit. The
+[quantum decoding bound](lean/math/QuantumDecoding.lean) accounts for
+errors and the entropy within each message. When the entropy of the
+basis measurement equals the assigned entropy of a region, it gives
+an [area bound](lean/math/QuantumSheet.lean) and a
+[slab bound](lean/math/QuantumSlab.lean) with momentum, shear, boundary
+fluxes and entropy production. These links require the stated geometric
+balances and optical inequalities.
 
 ## Next mathematical work
 

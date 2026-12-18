@@ -641,6 +641,7 @@ import math.FieldEuler
 import math.FieldFrames
 import math.FieldLinks
 import math.FieldLocality
+import math.FieldMoments
 import math.FieldNoether
 import math.FieldPolynomials
 import math.FieldPowers
@@ -949,6 +950,7 @@ import math.InfinitesimalChart
 import math.IntensityAction
 import math.InteractingStatistics
 import math.InteractionGraph
+import math.InterferenceReadout
 import math.InteriorReadings
 import math.InternalContractions
 import math.InternalResponse
@@ -1539,6 +1541,7 @@ import math.PhaseTransport
 import math.PhotonAction
 import math.PhotonBounds
 import math.PhotonCalibration
+import math.PhotonCorrelations
 import math.PhotonElimination
 import math.PhotonEnergy
 import math.PhotonExcitation
@@ -1547,13 +1550,17 @@ import math.PhotonField
 import math.PhotonFluid
 import math.PhotonFrames
 import math.PhotonFromStability
+import math.PhotonGeometry
+import math.PhotonInterference
 import math.PhotonModes
 import math.PhotonMoments
 import math.PhotonOperators
 import math.PhotonPolarization
+import math.PhotonReality
 import math.PhotonRunning
 import math.PhotonSource
 import math.PhotonStability
+import math.PhotonState
 import math.PhotonVacuum
 import math.PhysicalConsequences
 import math.PhysicalEmission
@@ -1613,6 +1620,7 @@ import math.ProductLimits
 import math.ProductOdds
 import math.ProductPreparations
 import math.ProductSupport
+import math.ProductionTest
 import math.Products
 import math.ProjectivePoincare
 import math.PulseCausality
@@ -1649,6 +1657,7 @@ import math.QuadrupoleSource
 import math.QuantumChanges
 import math.QuantumChannels
 import math.QuantumCone
+import math.QuantumDecoding
 import math.QuantumExample
 import math.QuantumFaces
 import math.QuantumField
@@ -1658,6 +1667,9 @@ import math.QuantumOperations
 import math.QuantumPairExample
 import math.QuantumProducts
 import math.QuantumReadings
+import math.QuantumRegister
+import math.QuantumSheet
+import math.QuantumSlab
 import math.QuantumSystems
 import math.QuantumTheory
 import math.QuarkConvention
@@ -2357,6 +2369,7 @@ import math.VacuumNormalization
 import math.VacuumPowers
 import math.VacuumPulse
 import math.VacuumRecovery
+import math.VacuumRestriction
 import math.VacuumRigidity
 import math.VacuumShifts
 import math.VacuumSource
@@ -2489,6 +2502,7 @@ import math.WilsonTube
 import math.WilsonWalls
 import math.WindowCount
 import math.WindowEnergy
+import math.WindowSupport
 import math.WordEnergy
 import math.WordEvolution
 import math.WordReadings

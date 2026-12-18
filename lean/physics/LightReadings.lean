@@ -14,7 +14,7 @@ open LightReadings
 namespace LightReadings
 
 variable {M g b d u v q : ℝ}
-  {J : Probe} (flux : E103 J)
+  {J : Probe} (flux : E102 J)
   (floor : A26 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M)
 
 include flux in
@@ -26,12 +26,12 @@ include flux floor heavy
 
 /-- Translate the actual calibrated detector reading to the canonical
 symbol before using the purely mathematical screening criterion. -/
-theorem test_iff : E104 J M g b d u v ↔ u = 0 := by
+theorem test_iff : E103 J M g b d u v ↔ u = 0 := by
   obtain ⟨L,lower⟩ := trial_floor floor
-  rw [E104, show response J = leading from funext fun k => funext (reading flux k)]
+  rw [E103, show response J = leading from funext fun k => funext (reading flux k)]
   exact threshold_iff lower heavy
 
-theorem null_wave (detect : E104 J M g b d u v)
+theorem null_wave (detect : E103 J M g b d u v)
     {k A B : Vec} (hk : |ksq k| < M^2) (sol : extremum M g b d u v k 0 A B)
     (visible : ∃ i j, k i * A j - k j * A i ≠ 0) : ksq k = 0 := by
   obtain ⟨L,lower⟩ := trial_floor floor
@@ -42,10 +42,10 @@ omit flux floor heavy in
 /-- One derivative detector works for every stable mixing and
 nonnegative mass term. The experiment distinguishes the two branches. -/
 theorem examples :
-    ∃ P : Probe, E103 P ∧
+    ∃ P : Probe, E102 P ∧
       ∀ M g u : ℝ, 0 < M → g^2 ≤ 1 → 0 ≤ u →
         A26 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) ∧
-        (E104 P M g (-1) (-g) u 0 ↔ u = 0) ∧
+        (E103 P M g (-1) (-g) u 0 ↔ u = 0) ∧
         (lightMode M g (-1) (-g) u 0 ↔ u = 0) := by
   refine ⟨derivativeProbe,derivative_flux,?_⟩
   intro M g u hm hg hu

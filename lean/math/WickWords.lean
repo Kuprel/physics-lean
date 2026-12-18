@@ -41,5 +41,16 @@ def wick (v : I → K) : List I → List I → ℂ
   | [] => fun r => if r = [] then 1 else 0
   | i :: l => pick (fun j => ⟪v i, v j⟫_ℂ) (wick v l)
 
+/-- The pairing of two one-particle words is the original inner product. -/
+theorem wick_singleton (v : I → K) (i j : I) :
+    wick v [i] [j] = ⟪v i, v j⟫_ℂ := by
+  simp [wick,pick]
+
+/-- Each of the two bijections of slots contributes, even if letters coincide. -/
+theorem wick_pair (v : I → K) (i j k l : I) :
+    wick v [i,j] [k,l] = ⟪v i, v k⟫_ℂ * ⟪v j, v l⟫_ℂ +
+      ⟪v i, v l⟫_ℂ * ⟪v j, v k⟫_ℂ := by
+  simp [wick,pick]
+
 end
 end Theory.Ruelle

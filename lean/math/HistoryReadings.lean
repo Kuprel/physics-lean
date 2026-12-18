@@ -1,3 +1,4 @@
+import math.InterferenceReadout
 import math.LaboratorySpectra
 import math.LaboratoryCluster
 import math.ObserverReadings
@@ -180,19 +181,32 @@ theorem cauchy_of_geometric {X : Type*} [PseudoMetricSpace X] {f : ℕ → X}
   cauchySeq_of_summable_dist (Summable.of_nonneg_of_le (fun _ => dist_nonneg) step
     ((summable_geometric_of_lt_one hr lt).mul_left C))
 
-/-- A binary choice of the original or translated reading and a
-bounded, injective calibration for either quadrature. -/
+/-- The original and translated descriptions use the same reference
+in a binary interference measurement. -/
 def shiftReadout (L : Lab A ι F) (mean : A → ℂ)
-    (b : Bool) (x : ℝ × ℝ × A) (i : Bool) : ℝ :=
-  let z := mean (if b then L.move x.1 x.2.1 x.2.2 else x.2.2)
-  Real.sigmoid (if i then z.re else z.im)
+    (b : Bool) (x : (ℝ × ℝ × A) × Fin 3) : Bool → ℝ :=
+  let z := mean (if b then L.move x.1.1 x.1.2.1 x.1.2.2 else x.1.2.2)
+  InterferenceReadout.read z x.2
 
 def shiftLimit (L : Lab A ι F) (read : A → ℕ → ℂ) :=
   shiftReadout L (fun a => limUnder atTop (read a))
 
 theorem shift_range (L : Lab A ι F) (mean : A → ℂ) (b x i) :
     shiftReadout L mean b x i ∈ Set.Icc (0:ℝ) 1 :=
-  ⟨Real.sigmoid_nonneg _, Real.sigmoid_le_one _⟩
+  InterferenceReadout.range _ _ _
+
+theorem shift_total (L : Lab A ι F) (mean : A → ℂ) (b x) :
+    ∑ i, shiftReadout L mean b x i = 1 :=
+  InterferenceReadout.total _ _
+
+theorem shift_iff {mean : A → ℂ} :
+    (∀ b c x i, shiftReadout L mean b x i = shiftReadout L mean c x i) ↔
+      ∀ t u a, mean (L.move t u a) = mean a := by
+  constructor
+  · intro same t u a
+    exact InterferenceReadout.one_outcome fun r => same true false ((t,u,a),r) false
+  · intro eq b c x i
+    cases b <;> cases c <;> simp [shiftReadout,eq]
 
 theorem same_limit_iff {f g : ℕ → ℂ}
     (hf : ∃ x, Tendsto f atTop (𝓝 x)) (hg : ∃ y, Tendsto g atTop (𝓝 y)) :
@@ -205,6 +219,16 @@ theorem same_limit_iff {f g : ℕ → ℂ}
   · rintro rfl
     simpa only [sub_self] using hx.sub hy
   exact fun h => sub_eq_zero.mp (tendsto_nhds_unique (hx.sub hy) h)
+
+/-- Agreement of limiting probabilities is equivalent to vanishing
+discrepancy of the complex means. This includes nonstationary finite stages. -/
+theorem limit_iff {read : A → ℕ → ℂ}
+    (conv : ∀ a, ∃ z, Tendsto (read a) atTop (𝓝 z)) :
+    (∀ b c x i, shiftLimit L read b x i = shiftLimit L read c x i) ↔
+    ∀ t u a, Tendsto (fun k => read (L.move t u a) k - read a k) atTop (𝓝 0) := by
+  rw [shiftLimit,shift_iff]
+  exact ⟨fun h t u a => (same_limit_iff (conv _) (conv _)).mp (h t u a),
+    fun h t u a => (same_limit_iff (conv _) (conv _)).mpr (h t u a)⟩
 
 /-- Exhaust the real line by finite frequency windows. -/
 theorem band_limit {μ : Measure ℝ} {u f : ℝ → ℂ} (hi : Integrable u μ)

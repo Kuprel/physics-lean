@@ -67,7 +67,7 @@ theorem width_bound {G ℏ R : ℝ} (hg : 0 < G) (hh : 0 < ℏ)
     (lab : OpposingScans j k B C (2*R)) (sample : SlabExperiment T s u B C (2*R))
     (geom : ∀ y, OpticsTest (B y) G (2*R) ∧ OpticsTest (C y) G (2*R))
     (flux : ∀ y, beamTest (B y) G ℏ (2*R) ∧ beamTest (C y) G ℏ (2*R))
-    (cut : ∀ y, E229 (B y) (2*R) ∧ E229 (C y) (2*R)) :
+    (cut : ∀ y, E226 (B y) (2*R) ∧ E226 (C y) (2*R)) :
     (∫ y, (B y).entropy (2*R) ∂Measure.count) ≤
       2 * π * R * (mass (measuredMomentum T (2*R)) +
         ∫ y, (∫ x in 0..2*R, shearAllowance (B y) (C y) G (2*R) x) ∂Measure.count) / ℏ := by

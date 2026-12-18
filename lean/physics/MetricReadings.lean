@@ -14,7 +14,7 @@ theorem MetricReadings.calibration_of_meter {D : Device} {p : Tests}
     ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
       p false (L,k,h,t) (i,j) = meter (push L (change D k h t) i j) ∧
       p true (L,k,h,t) (i,j) = meter (change D (L *ᵥ k) (push L h) t i j)) :
-    ∃ decode, E138 D p decode ∧ E139 D p decode := by
+    ∃ decode, E135 D p decode ∧ E136 D p decode := by
   obtain ⟨meter,inj,read⟩ := h
   obtain ⟨decode,left⟩ := inj.hasLeftInverse
   refine ⟨decode,?_,?_⟩

@@ -16,12 +16,12 @@ variable {P H B I J G : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {s : G → Set ℝ} {vac : B → ℝ} {prep : B → ℝ → ℕ → ℝ → Prop}
 
 /-- The reference state has unit norm and is fixed by every clock. -/
-theorem stationary_vacuum (weight : E50 D d x) :
+theorem stationary_vacuum (weight : E49 D d x) :
     ‖D.vacuum d x‖ = 1 ∧ ∀ b (t : ℝ), D.T (t • d b) (D.vacuum d x) = D.vacuum d x :=
   ⟨D.vacuum_norm d x weight,D.vacuum_stationary d x⟩
 
 variable [Nonempty B] (inside : InteriorSources D d A localOps room)
-  (weight : E50 D d x)
+  (weight : E49 D d x)
   (weak : SourceApproximation D d A (fun L : H →L[ℂ] H => L) (D.vacuum d x))
   (floor : A26 s) (copies : ∀ b, A27 s (vac b) (D.readings (d b)) (prep b))
 
