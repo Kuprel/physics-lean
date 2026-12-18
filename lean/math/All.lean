@@ -2733,6 +2733,7 @@ import math.WilsonSpin
 import math.WilsonSubdivision
 import math.WilsonTiles
 import math.WilsonTime
+import math.WilsonTransverse
 import math.WilsonTube
 import math.WilsonUltraviolet
 import math.WilsonWalls
