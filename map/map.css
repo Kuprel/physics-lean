@@ -299,6 +299,10 @@ main{flex:1 1 auto;min-height:0;display:flex}
 /* Keep the hit area fixed on screen and clear a narrow halo through crossings. */
 .edge{pointer-events:stroke}
 .edge-hit{fill:none;stroke:transparent;stroke-width:6px;vector-effect:non-scaling-stroke;pointer-events:stroke}
+/* Skip the invisible wide hit paths during a gesture. The visible curves,
+   arrowheads, and labels continue to render as vectors at every scale. */
+#map.moving .edge-hits{display:none}
+#map.moving .edge,#map.moving .head{pointer-events:none}
 #world.dim :is(.edge,.edge-hit,.head):not(.on,.input){pointer-events:none}
 .trace>path:first-child{fill:none;stroke:var(--bg);stroke-width:6px;vector-effect:non-scaling-stroke;pointer-events:none}
 #map #world .trace .edge{stroke-width:calc(3px * var(--z));opacity:1}

@@ -157,7 +157,7 @@ test('the two solved queues can precede both question queues without renumbering
 test('the overview and TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'registry', 'formal', 'status-data', 'inputs'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'tasks', 'catalogue-data', 'registry', 'formal', 'status-data', 'inputs'])
     vm.runInContext(read(file + '.js'), ctx);
   const { MAP_NODES: nodes, MAP_BRANCHES: branches, MAP_TASKS: tasks, MAP_THEOREMS: rows,
     MAP_LEAN: lean, MAP_STATUS: status } = ctx.window;
@@ -232,7 +232,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
 
 test('unsolved questions form one centered row in registry order with a label below', () => {
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'registry'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'registry'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_NODES: nodes, MAP_TASKS: tasks, MAP_REGISTRY: codes } = ctx.window;
   for (const n of nodes) if (n.k === 'op') n.code = codes[n.id];
@@ -260,7 +260,7 @@ test('unsolved questions form one centered row in registry order with a label be
 
 test('regeneration preserves both lists, math prerequisites and named follow-ups', () => {
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal', 'registry', 'inputs'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'formal', 'registry', 'inputs'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_TASKS: tasks, MAP_NODES: nodes, MAP_LINKS: links } = ctx.window;
   const model = require('../model').build({ nodes, links, layout: require('../layout') });
@@ -313,6 +313,36 @@ test('a named task still follows the task on the same result in either solved se
   }
 });
 
+test('the theorem index loads only on demand, shares a request and respects navigation and retry', () => {
+  const fields = {}, scripts = [];
+  const page = { dataset: { src: 'map/catalogue-data.js?rev=abc' },
+    querySelector: key => fields[key] ??= { addEventListener() {} } };
+  const ctx = vm.createContext({ window: { MAP_TASKS: [], MapIds: require('../ids') }, document: {
+    getElementById: () => page, head: { append: script => scripts.push(script) },
+    createElement: () => ({ remove() {} })
+  } });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../catalogue.js'), 'utf8'), ctx);
+  const byId = { a: { code: 'M1', t: 'First' }, b: { code: 'P1', t: 'Second' } };
+  const { catalogue } = ctx.window.createCatalogue({ byId, esc: String });
+  assert.equal(scripts.length, 0);
+  catalogue('theorems', 'a');
+  catalogue('theorems', 'b');
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, page.dataset.src);
+  scripts[0].onerror();
+  assert.match(page.innerHTML, /Try again/);
+  fields.button.onclick();
+  assert.equal(scripts.length, 2);
+  catalogue('proofs', '');
+  ctx.window.MAP_THEOREMS = [['math/Test:one', 1, 0, ['a']], ['physics/Test:two', 2, 0, ['b']]];
+  scripts[1].onload();
+  assert.match(page.innerHTML, /No proof tasks/);
+  catalogue('theorems', 'b');
+  assert.match(fields['.entries'].innerHTML, /physics\/Test:two/);
+  assert.doesNotMatch(fields['.entries'].innerHTML, /math\/Test:one/);
+  assert.equal(scripts.length, 2);
+});
+
 test('each proof section has one ordered list and retains task ranks in searches', () => {
   const fields = {};
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
@@ -341,7 +371,7 @@ test('each proof section has one ordered list and retains task ranks in searches
 
 test('each question opens its exact TODO text from its box and its related results', () => {
   const ctx = vm.createContext({ window: {}, document: { getElementById: () => null } });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'catalogue'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'catalogue'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const byId = Object.fromEntries(ctx.window.MAP_NODES.map(n => [n.id, n]));
   const catalogue = ctx.window.createCatalogue({ byId });

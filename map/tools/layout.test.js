@@ -5,7 +5,19 @@ const ctx = vm.createContext({ window: {} });
 for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'model', 'registry', 'inputs'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
 const nodes = ctx.window.MAP_NODES;
-const L = layout.compute(nodes);
+const record = {};
+const L = layout.compute(nodes, { record });
+
+test('published routes reproduce every curve, arrowhead and node from the full layout', () => {
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../routes.js'), 'utf8'), ctx);
+  const routes = JSON.parse(JSON.stringify(ctx.window.MAP_ROUTES));
+  assert.deepEqual(routes, record);
+  assert.deepEqual(layout.compute(nodes, { routes }), L);
+  // A plan from a different graph must not affect even one route.
+  assert.deepEqual(layout.compute(nodes, {
+    routes: { key: routes.key + 1, rows: [], sides: routes.sides }
+  }), L);
+});
 
 test('three Lean axioms above, constants on the left, physics axioms on the right, questions below', () => {
   const boxes = Object.values(L.byId), logic = boxes.filter(b => b.k === 'logic');

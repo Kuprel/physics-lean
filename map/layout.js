@@ -335,7 +335,7 @@
     }
   }
 
-  function routeRows(P, layers, edges, inc, out) {
+  function routeRows(P, layers, edges, inc, out, saved, record) {
     const rows = [];
     for (const e of edges) {
       const a = P.byId[e.from], b = P.byId[e.to];
@@ -352,6 +352,21 @@
       }
     }
     const slots = rows.map((ps, r) => passages(layers[r] || [], P.W, ps.length));
+    // The solver assigns a slot to every bend. Save the slot numbers, not
+    // thousands of repeated SVG curves. Both paths use the same drawing code.
+    if (saved) {
+      let j = 0;
+      for (const e of edges) {
+        e.sx = e.points[0].x = saved[j++];
+        e.tx = e.points.at(-1).x = saved[j++];
+        e.headWidth = saved[j++];
+        for (let i = 1; i < e.points.length - 1; i++) {
+          const p = e.points[i];
+          p.x = slots[p.r][saved[j++]];
+        }
+      }
+      return;
+    }
     // Sweep from both ends so the position of a bend reflects both endpoints.
     for (let pass = 0; pass < 6; pass++) {
       for (let i = 0; i < rows.length; i++) {
@@ -360,6 +375,11 @@
       }
       ports(inc, P, false);
       ports(out, P, true);
+    }
+    if (record) {
+      const indexes = slots.map(row => new Map(row.map((x, i) => [x, i])));
+      record.rows = edges.flatMap(e => [e.sx, e.tx, e.headWidth,
+        ...e.points.slice(1, -1).map(p => indexes[p.r].get(p.x))]);
     }
   }
 
@@ -463,10 +483,10 @@
 
   // Start with one smooth Bézier. Split it at the most obstructed point
   // until it clears each box. Monotonicity keeps the interior clear too.
-  function sideCurve(e, blocks) {
+  function sideCurve(e, blocks, saved, record) {
     const dir = Math.sign(e.tx - e.sx), end = Math.abs(e.tx - e.sx) - 14;
-    const limits = sidePassages(e, blocks, dir, end);
-    const knots = [0, limits.length - 1];
+    const limits = saved ? saved.map(([x, y]) => ({ x, y })) : sidePassages(e, blocks, dir, end);
+    const knots = saved ? limits.map((_, i) => i) : [0, limits.length - 1];
     const slope = (p, q) => (q.y - p.y) / (q.x - p.x);
     for (;;) {
       let worst = 0, insert, index, height;
@@ -491,6 +511,7 @@
       limits[index].y = height;
       knots.splice(insert, 0, index);
     }
+    if (record) record.sides.push(knots.map(i => [limits[i].x, limits[i].y]));
     const mapX = x => e.sx + dir * x;
     const pts = knots.map(k => [mapX(limits[k].x), limits[k].y]);
     let d = 'M' + pts[0];
@@ -505,7 +526,7 @@
     e.head = [[e.tx, e.ty], [neck, e.ty - half], [neck, e.ty + half]].join(' ');
   }
 
-  function routeSides(P, layers, sides) {
+  function routeSides(P, layers, sides, saved, record) {
     // Order both fans by approach angle so that close neighbours don't
     // cross just as they leave a source or enter a result.
     for (const outgoing of [true, false]) {
@@ -529,11 +550,22 @@
         });
       }
     }
-    const blocks = Object.values(layers).flat();
-    for (const e of sides) sideCurve(e, blocks);
+    const blocks = saved ? null : Object.values(layers).flat();
+    if (record) record.sides = [];
+    sides.forEach((e, i) => sideCurve(e, blocks, saved?.[i], record));
   }
 
-  function compute(nodes) {
+  // Only reuse a plan for the same ordered graph, box geometry and headings.
+  // Editing a node or using a different data revision falls back to the solver.
+  function routeKey(P, edges) {
+    const input = JSON.stringify([G, P.W, Object.values(P.byId).map(b =>
+      [b.id, b.r, b.x, b.y, b.w, b.h, b.side]), P.headings, edges.map(e => [e.from, e.to])]);
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) h = Math.imul(h ^ input.charCodeAt(i), 16777619);
+    return h >>> 0;
+  }
+
+  function compute(nodes, { routes = root.MAP_ROUTES, record } = {}) {
     const P = place(nodes), edges = parseEdges(nodes);
     P.headings = headings(P);
     const inc = {}, out = {}, vertical = [], sides = [], top = {};
@@ -549,9 +581,12 @@
     shortcuts(nodes, inc);
     orderInputs(P, inc, out);
     const layers = arrange(P, vertical);
-    routeRows(P, layers, vertical, top, out);
+    const key = (routes || record) && routeKey(P, edges);
+    if (record) record.key = key;
+    const plan = !record && routes?.key === key && routes?.sides?.length === sides.length ? routes : null;
+    routeRows(P, layers, vertical, top, out, plan?.rows, record);
     vertical.forEach(e => route(e, layers));
-    routeSides(P, layers, sides);
+    routeSides(P, layers, sides, plan?.sides, record);
     return { ...P, edges, G, rowTop };
   }
 

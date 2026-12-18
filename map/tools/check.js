@@ -52,7 +52,7 @@ for (const [key, w] of Object.entries(works)) {
   if (['a', 't', 'v', 'u'].some(k => typeof w[k] !== 'string' || !w[k].trim()) ||
       !Number.isInteger(w.y) || w.y < 1600 || !/^https:\/\/\S+$/.test(w.u)) throw Error('Invalid publication ' + key);
 }
-const L = require('../layout').compute(nodes);
+const L = require('./routes').buildRoutes(nodes);
 for (const h of L.headings) for (const id of h.ids)
   if (!byId.has(id)) throw Error('Unknown zoom target ' + id);
 

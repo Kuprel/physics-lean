@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const { canonical, searchId, searchLink, resultCode, resolve, former } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
 const ctx = vm.createContext({ window: {} });
-for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'catalogue-data', 'registry', 'inputs'])
+for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
   vm.runInContext(read('map/' + file + '.js'), ctx);
 const { MAP_NODES: nodes, MAP_TOPICS: topics, MAP_LINKS: links, MAP_STATUS: status, MAP_TASKS: tasks } = ctx.window;
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));

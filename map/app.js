@@ -59,7 +59,8 @@
      assumed, cited or open boxes on every route above; unprovedSome: those on some routes only. */
   const boxesOf = ds => ds.filter(d => d.type !== 'arrow').map(d => d.node).sort(byPlace);
   NODES.forEach(n => {
-    n.anc = reach(n.id, up, 'from'); n.desc = reach(n.id, down, 'to');
+    n.anc = MODEL?.info[n.id].ancestors ?? reach(n.id, up, 'from');
+    n.desc = MODEL?.info[n.id].descendants ?? reach(n.id, down, 'to');
     // The map and status ledger use the same proof classification.
     // Keep the underlying proof kind for the graph and the Lean evidence.
     n.status = n.k;
@@ -109,7 +110,7 @@
 
   // Wide fallback targets sit behind every visible stroke. A nearby link
   // must not capture the pointer when it is directly over another arrow.
-  const gHits = el('g');
+  const gHits = el('g', { class: 'edge-hits' });
   gEdge.appendChild(gHits);
   L.edges.forEach((e, i) => {
     e.hit = el('path', { class: 'edge-hit', d: e.d + 'L' + e.pts.at(-1) });
@@ -287,22 +288,26 @@
     }
     placeTip();
     NODES.forEach(n => {
-      const classes = nodeEl[n.id].classList;
-      classes.toggle('on', on.has(n.id));
-      classes.toggle('input', inputs.has(n.id) && !on.has(n.id));
-      classes.toggle('sel', n.id === pinned);
+      const active = on.has(n.id), input = !active && inputs.has(n.id), selected = n.id === pinned;
+      if (!!n._on !== active) nodeEl[n.id].classList.toggle('on', n._on = active);
+      if (!!n._input !== input) nodeEl[n.id].classList.toggle('input', n._input = input);
+      if (!!n._selected !== selected) nodeEl[n.id].classList.toggle('sel', n._selected = selected);
     });
     L.edges.forEach(e => {
       const isUp = !!upSet && upSet.has(e.from) && upSet.has(e.to);
       const isDown = !!downSet && downSet.has(e.from) && downSet.has(e.to);
       const input = !id && !!kindFilter && (kindFilter === 'ax' ? on.has(e.from) :
         on.has(e.to) || inputs.has(e.to));
+      // A hover usually changes a few paths. Leave unrelated SVG elements alone.
+      const direct = e.from === id || e.to === id, active = isUp || isDown, below = isDown && !isUp;
+      if (!!e.direct === direct && !!e.on === active && !!e.input === input && !!e.down === below) return;
       for (const x of [e.hit, e.path, e.tip]) {
-        x.classList.toggle('direct', e.from === id || e.to === id);
-        x.classList.toggle('on', isUp || isDown);
-        x.classList.toggle('input', input);
-        x.classList.toggle('down', isDown && !isUp);
+        if (!!e.direct !== direct) x.classList.toggle('direct', direct);
+        if (!!e.on !== active) x.classList.toggle('on', active);
+        if (!!e.input !== input) x.classList.toggle('input', input);
+        if (!!e.down !== below) x.classList.toggle('down', below);
       }
+      e.direct = direct; e.on = active; e.input = input; e.down = below;
     });
   }
 
@@ -720,7 +725,7 @@ ${find}
   const box = () => svg.getBoundingClientRect();
   // Leave the bottom of the stage clear for navigation.
   const reserve = () => ({ top: 0, foot: 54 });
-  const fitK = () => { const r = box(), m = reserve();
+  const fitK = (r = box()) => { const m = reserve();
     return Math.max(0.01, Math.min((r.width - 28) / L.W, (r.height - 28 - m.top - m.foot) / L.H)); };
   /* Labels. Up to 100% the type grows with the map, so every box shows its whole designed label at one
      size. Past 100% the type keeps its screen size and a closer box holds more lines: the first sentence,
@@ -800,7 +805,18 @@ ${find}
   }
   const WEIGHT = { more: '500', eq: 'italic 600', code: '450', 'code fresh': '650', tag: '800', name: '650' };
   const fontOf = (kind, fs) => (WEIGHT[kind] || '600') + ' ' + fs.toFixed(2) + 'px ' + (/code/.test(kind) ? MONO : DISPLAY);
-  const widthOf = (t, kind, fs) => measure(t, fontOf(kind, fs));
+  // The same codes and titles recur at every scale. Bound the cache because
+  // paragraph wrapping at high zoom also measures partial lines.
+  const widths = new Map();
+  function widthOf(t, kind, fs) {
+    const font = fontOf(kind, fs), key = font + '\n' + t;
+    const cached = widths.get(key);
+    if (cached !== undefined) return cached;
+    const w = measure(t, font);
+    if (widths.size >= 12000) widths.clear();
+    widths.set(key, w);
+    return w;
+  }
   /* End a line with an ellipsis, shortened to fit. */
   function ellipsis(t, kind, fs, width) {
     let s = t.replace(/[\s,;:.…]+$/, '');
@@ -851,9 +867,13 @@ ${find}
   /* The rows of a box at zoom k. The designed lines always go together: if one is too wide, all of them
      shrink to the size that fits, so a label is never cut to its first words. */
   function rowsFor(n, k) {
-    const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
-    if (b.openCode) claim.unshift(b.openCode);
-    else if (n.k === 'pr' && numbered(n)) claim.unshift(n.code);
+    const b = n._box, width = boxWidth(n);
+    if (!n._claim) {
+      n._claim = n.l.split('|').map(s => s.trim()).filter(Boolean);
+      if (b.openCode) n._claim.unshift(b.openCode);
+      else if (n.k === 'pr' && numbered(n)) n._claim.unshift(n.code);
+    }
+    const claim = n._claim;
     if (isFar(k)) {
       if (numbered(n)) {
         const title = n.n || claim.slice(1).join(' ');
@@ -882,12 +902,10 @@ ${find}
   let sharedName = 0;
   const nameFitOf = n => n._name || (n._name = window.MapLayout.nameFit(n.n, t => widthOf(t, 'name', 100) / 100, n.k));
   const nameSize = () => sharedName || (sharedName = Math.min(...NODES.filter(n => n.n).map(n => nameFitOf(n).fs)));
-  let detailKey = '';
   /* Rows centered as a block on the box, by the middle of their capitals. */
   function layoutRows(n, rows) {
     const g = n._copy, b = n._box;
-    while (g.firstChild) g.removeChild(g.firstChild);
-    if (!rows.length) return;
+    let count = 0;
     const lhOf = row => row.lh || row.fs * 1.28;
     const block = rows.reduce((sum, row) => sum + lhOf(row), 0);
     let top = b.y + (b.h - block) / 2;
@@ -896,34 +914,59 @@ ${find}
       const y = top + lhOf(row) / 2 + row.fs * 0.35;
       top += lhOf(row);
       if (y > maxY) return;
-      const text = el('text', { x: b.cx, y: y.toFixed(2), class: 'line' + (row.k ? ' ' + row.k : '') }, row.t);
-      text.style.fontSize = row.fs.toFixed(2) + 'px';
-      g.appendChild(text);
+      const cls = 'line' + (row.k ? ' ' + row.k : ''), size = row.fs.toFixed(2) + 'px';
+      const baseline = y.toFixed(2);
+      let text = g.children[count++];
+      if (!text) {
+        text = el('text', { x: b.cx, y: baseline, class: cls }, row.t);
+        text.style.fontSize = size;
+        g.appendChild(text);
+      } else {
+        if (text.textContent !== row.t) text.textContent = row.t;
+        if (text.getAttribute('class') !== cls) text.setAttribute('class', cls);
+        if (text.getAttribute('y') !== baseline) text.setAttribute('y', baseline);
+        if (text._size !== size) text.style.fontSize = size;
+      }
+      text._size = size;
     });
+    while (g.childElementCount > count) g.lastChild.remove();
   }
-  function paintDetail() {
+  function paintDetail(r) {
     const k = view.k, far = isFar(k);
-    const overview = far && nameSize() * k < NAME_MIN;
-    const key = (overview ? 'overview' : far ? 'far' : lineBudget(k, G.NODEH).n) + ':' + Math.round(k * 40);
-    if (key === detailKey) return;
-    detailKey = key;
-    world.dataset.lod = far ? '0' : String(lineBudget(k, G.NODEH).n);
-    world.classList.toggle('overview', overview);
-    NODES.forEach(n => layoutRows(n, rowsFor(n, k)));
+    // At reading size the designed lines don't change until zoom passes 100%.
+    const key = !far && k <= 1 ? 1 : k;
+    const left = (-view.x - 64) / k, right = (r.width - view.x + 64) / k;
+    const top = (-view.y - 64) / k, bottom = (r.height - view.y + 64) / k;
+    for (const n of NODES) {
+      if (n._detailKey === key) continue;
+      const b = n._box;
+      if (b.x > right || b.x + b.w < left || b.y > bottom || b.y + b.h < top) continue;
+      layoutRows(n, rowsFor(n, k));
+      n._detailKey = key;
+    }
   }
-  function apply() {
+  let drawnScale;
+  function apply(r = box()) {
     traceEdge(null);
     const k = view.k;
     world.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${k.toFixed(4)})`);
-    world.style.setProperty('--k', k.toFixed(3));
-    /* Size the section titles independently of the codes inside the nodes. */
-    headings.forEach(r => {
-      const fs = Math.min(r.maxSize, clamp(64 * k, 13, 23) / k);
-      r.text.style.fontSize = fs.toFixed(1) + 'px';
-      r.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
-    });
-    zoomLevel.textContent = Math.round(k * 100) + '%';
-    paintDetail();
+    if (drawnScale !== k) {
+      drawnScale = k;
+      // Only arrows use this variable. Their stroke and head scales are
+      // constant above 72%, so panning and close zooms need no restyle.
+      const scale = Math.min(k, 0.72).toFixed(3);
+      if (gEdge.style.getPropertyValue('--k') !== scale) gEdge.style.setProperty('--k', scale);
+      const far = isFar(k), lod = far ? '0' : String(lineBudget(k, G.NODEH).n);
+      if (world.dataset.lod !== lod) world.dataset.lod = lod;
+      world.classList.toggle('overview', far && nameSize() * k < NAME_MIN);
+      headings.forEach(h => {
+        const fs = Math.min(h.maxSize, clamp(64 * k, 13, 23) / k);
+        h.text.style.fontSize = fs.toFixed(1) + 'px';
+        h.text.style.strokeWidth = (fs * 0.22).toFixed(1) + 'px';
+      });
+      zoomLevel.textContent = Math.round(k * 100) + '%';
+    }
+    paintDetail(r);
     placeTip();
   }
   /* A small name tag above a box, for when the map is too small to read: at the pointer, or on the box
@@ -944,22 +987,53 @@ ${find}
     tip.style.left = clamp(x, half, Math.max(half, box().width - half)) + 'px';
     tip.style.top = (above < 44 ? below : above) + 'px';
   }
-  function hold() {
-    const r = box(), w = L.W * view.k, h = L.H * view.k, m = 90;
+  function hold(r = box()) {
+    const w = L.W * view.k, h = L.H * view.k, m = 90;
     view.x = clamp(view.x, m - w, r.width - m); view.y = clamp(view.y, m - h, r.height - m);
   }
+  // Trackpads can deliver several wheel or pointer events before a paint.
+  // Accumulate the full transform in view and commit it once per frame.
+  let pending = 0, measured = null, motionTimer = 0;
+  function inputRect() { return measured || (measured = box()); }
+  function endMotion() {
+    clearTimeout(motionTimer);
+    motionTimer = 0;
+    svg.classList.remove('moving');
+  }
+  function scheduleView() {
+    if (pending) return;
+    if (!motionTimer) {
+      svg.classList.add('moving');
+      if (hovered) hover(null);
+    }
+    clearTimeout(motionTimer);
+    motionTimer = setTimeout(endMotion, 100);
+    used();
+    pending = requestAnimationFrame(() => {
+      const r = measured;
+      pending = 0; measured = null;
+      apply(r);
+    });
+  }
+  function cancelInput() {
+    if (pending) cancelAnimationFrame(pending);
+    pending = 0; measured = null;
+    if (motionTimer) endMotion();
+  }
   function go(t, animate) {
+    cancelInput();
     cancelAnimationFrame(frame);
-    if (!animate || reduce.matches) { view.k = t.k; view.x = t.x; view.y = t.y; hold(); apply(); return; }
+    const r = box();
+    if (!animate || reduce.matches) { view.k = t.k; view.x = t.x; view.y = t.y; hold(r); apply(r); return; }
     const s = { k: view.k, x: view.x, y: view.y }, t0 = performance.now();
     (function step(now) {
       const u = clamp((now - t0) / 300, 0, 1), q = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       view.k = s.k + (t.k - s.k) * q; view.x = s.x + (t.x - s.x) * q; view.y = s.y + (t.y - s.y) * q;
-      apply();
+      apply(r);
       if (u < 1) frame = requestAnimationFrame(step);
     })(t0);
   }
-  function fit(animate) { const r = box(), k = fitK(), m = reserve();
+  function fit(animate) { const r = box(), k = fitK(r), m = reserve();
     go({ k: k, x: (r.width - L.W * k) / 2, y: m.top + (r.height - m.top - m.foot - L.H * k) / 2 }, animate); }
   // Show all four boundaries of the graph on desktop. On a phone start
   // at the logical foundation with room to pan to either side.
@@ -971,10 +1045,12 @@ ${find}
   }
   function zoomAt(px, py, f) {
     cancelAnimationFrame(frame);
-    const k = clamp(view.k * f, fitK() * 0.7, 3), wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
-    view.k = k; view.x = px - wx * k; view.y = py - wy * k; hold(); apply(); used();
+    const r = inputRect(), k = clamp(view.k * f, fitK(r) * 0.7, 3);
+    const wx = (px - view.x) / view.k, wy = (py - view.y) / view.k;
+    view.k = k; view.x = px - wx * k; view.y = py - wy * k;
+    hold(r); scheduleView();
   }
-  function zoomBy(f) { const r = box(); zoomAt(r.width / 2, r.height / 2, f); }
+  function zoomBy(f) { const r = inputRect(); zoomAt(r.width / 2, r.height / 2, f); }
   /* Center a box. Near an edge of the map, such as the first row, the map's edge stays
      at the side of the stage instead of leaving an empty band. */
   function center(id, animate) {
@@ -993,16 +1069,16 @@ ${find}
 
   svg.addEventListener('wheel', e => {
     e.preventDefault();
-    const r = box(), f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : e.deltaMode ? 0.05 : 0.0017));
+    const r = inputRect(), f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : e.deltaMode ? 0.05 : 0.0017));
     zoomAt(e.clientX - r.left, e.clientY - r.top, f);
   }, { passive: false });
-  svg.addEventListener('dblclick', e => { const r = box(); zoomAt(e.clientX - r.left, e.clientY - r.top, 1.6); });
+  svg.addEventListener('dblclick', e => { const r = inputRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, 1.6); });
 
   const ptrs = new Map();
   let drag = null, moved = false, pinch = null;
   let pointerKind = 'mouse';
   gEdge.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || drag) return;
+    if (e.pointerType !== 'mouse' || drag || motionTimer) return;
     const edge = L.edges[e.target.dataset.edge];
     if (!edge || edge === traced) return;
     traceEdge(edge);
@@ -1025,7 +1101,7 @@ ${find}
     if (!ptrs.has(e.pointerId)) return;
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptrs.size === 2) {
-      const pq = [...ptrs.values()], r = box();
+      const pq = [...ptrs.values()], r = measured || box();
       const d = Math.hypot(pq[0][0] - pq[1][0], pq[0][1] - pq[1][1]) || 1;
       const mx = (pq[0][0] + pq[1][0]) / 2 - r.left, my = (pq[0][1] + pq[1][1]) / 2 - r.top;
       if (pinch) { view.x += mx - pinch.mx; view.y += my - pinch.my; zoomAt(mx, my, d / pinch.d); }
@@ -1036,7 +1112,7 @@ ${find}
         moved = true; svg.classList.add('grabbing');
         try { svg.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
       }
-      if (moved) { view.x = drag.x + dx; view.y = drag.y + dy; hold(); apply(); used(); if (hovered) hover(null); }
+      if (moved) { view.x = drag.x + dx; view.y = drag.y + dy; hold(inputRect()); scheduleView(); }
     }
   });
   function lift(e) {
@@ -1104,7 +1180,7 @@ ${find}
   // A hash change can place a different box under a stationary pointer.
   // Wait for actual movement before replacing the selected result's panel.
   gNode.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || (drag && moved)) return;
+    if (e.pointerType !== 'mouse' || motionTimer || (drag && moved)) return;
     const g = e.target.closest('.node'); if (g) hover(g.dataset.id);
   });
   gNode.addEventListener('pointerout', e => {
@@ -1273,10 +1349,10 @@ ${find}
     found.hidden = !searchSet; found.textContent = searchSet ? tally() : '';
   }
   const atlas = $('atlas'), directory = $('catalogue');
-  function setView(v, target = '') {
+  function setView(v, target = '', fromRoute = false) {
     const isList = v === 'list', isMap = v === 'map';
     if (isList && !listBuilt) buildList();
-    if (!isMap) { closeHits(); cancelAnimationFrame(frame); }
+    if (!isMap) { closeHits(); cancelInput(); cancelAnimationFrame(frame); }
     main.hidden = !isMap;
     list.hidden = !isList;
     atlas.hidden = v !== 'overview';
@@ -1289,7 +1365,7 @@ ${find}
     }
     if (!atlas.hidden) catalogue.overview();
     if (!directory.hidden) catalogue.catalogue(v, target);
-    if (isMap && !touched) initialView();
+    if (isMap && !fromRoute && !touched) initialView();
   }
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
@@ -1506,7 +1582,7 @@ ${find}
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     e.preventDefault();
-    if (!directory.hidden) { directory.querySelector('input').focus(); return; }
+    if (!directory.hidden) { directory.querySelector('input')?.focus(); return; }
     if (!atlas.hidden) { setView('map'); setHash('map', true); }
     openSearch();
   });
@@ -1647,7 +1723,7 @@ ${find}
     const boxId = Object.hasOwn(byId, id);
     const viewName = ['overview', 'list', 'research', 'proofs', 'theorems'].includes(id) ? id : 'map';
     const wasHidden = main.hidden;
-    setView(viewName, target);
+    setView(viewName, target, true);
     if (viewName !== 'map') return;
     kindFilter = null;
     if (id === 'lean-axioms') {
@@ -1681,6 +1757,10 @@ ${find}
   }).observe(svg);
   if (window.ResizeObserver) new ResizeObserver(markWide).observe(scroller);
   window.addEventListener('hashchange', () => fromHash(true));
-  keys(); paint(); fromHash(false);
-  if (document.fonts) document.fonts.ready.then(() => { detailKey = ''; sharedName = 0; NODES.forEach(n => { n._name = null; }); apply(); });
+  fromHash(false);
+  if (document.fonts) document.fonts.ready.then(() => {
+    widths.clear(); sharedName = 0; drawnScale = undefined;
+    NODES.forEach(n => { n._name = null; n._detailKey = null; });
+    if (!main.hidden) apply();
+  });
 })();

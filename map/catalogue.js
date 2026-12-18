@@ -1,7 +1,7 @@
 /* Browse the same claim IDs as the proof graph without making navigation links into premises. */
 window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace }) {
   const atlas = document.getElementById('atlas'), page = document.getElementById('catalogue');
-  const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS, theorems = window.MAP_THEOREMS;
+  const branches = window.MAP_BRANCHES, tasks = window.MAP_TASKS;
   const questions = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const proofSections = {
     ...(proofs.some(t => t.section === 'Critical Path') ? { critical: 'Critical Path' } : {}),
@@ -166,9 +166,36 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <div>${ids.map(mapLink).join('')}</div></li>`;
   }
   let prior = null;
+  // The graph needs the open questions immediately. Only the theorem
+  // explorer needs the complete index. Share one request across hash changes.
+  let loading = false, requested = null;
+  function loadTheorems(target) {
+    requested = target;
+    if (loading) return;
+    prior = null;
+    loading = true;
+    page.innerHTML = '<div class="directory"><p role="status">Loading the theorem index…</p></div>';
+    const script = document.createElement('script');
+    script.src = page.dataset.src;
+    script.onload = script.onerror = () => {
+      script.remove();
+      loading = false;
+      if (requested === null || page.hidden) return;
+      if (Array.isArray(window.MAP_THEOREMS)) {
+        catalogue('theorems', requested);
+        return;
+      }
+      page.innerHTML = '<div class="directory"><p role="alert">The theorem index could not load.</p>' +
+        '<button class="load-more">Try again</button></div>';
+      page.querySelector('button').onclick = () => loadTheorems(requested);
+    };
+    document.head.append(script);
+  }
   function catalogue(view, target) {
     const isIndex = view === 'theorems', isProof = view === 'proofs';
-    const items = isIndex ? theorems : isProof ? proofs : questions;
+    if (isIndex && !window.MAP_THEOREMS) return loadTheorems(target);
+    requested = null;
+    const items = isIndex ? window.MAP_THEOREMS : isProof ? proofs : questions;
     const labels = isIndex ? ['Named directly', 'Indirect only', 'Outside map'] :
       isProof ? sections : [];
     const single = view === 'research' && questions.find(t => t.id === target);
