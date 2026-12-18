@@ -1102,11 +1102,16 @@ import math.MaxwellClosure
 import math.MaxwellComponents
 import math.MaxwellConstraints
 import math.MaxwellCovariance
+import math.MaxwellCovariant
 import math.MaxwellCurlFrame
 import math.MaxwellDensity
+import math.MaxwellDivergence
 import math.MaxwellDomain
 import math.MaxwellEvolution
+import math.MaxwellExterior
+import math.MaxwellFourTensor
 import math.MaxwellFrame
+import math.MaxwellHodge
 import math.MaxwellLight
 import math.MaxwellModes
 import math.MaxwellMomentum
@@ -1122,6 +1127,7 @@ import math.MaxwellSlab
 import math.MaxwellStationary
 import math.MaxwellSymmetricSystem
 import math.MaxwellTensor
+import math.MaxwellTensorLaws
 import math.MaxwellVariation
 import math.MaxwellWave
 import math.MeasurableClock

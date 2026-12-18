@@ -36,6 +36,7 @@ import math.HyperbolicExistence
 import math.HyperbolicChart
 import math.CauchyAtlas
 import math.CurvedGauss
+import math.MaxwellCovariant
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -552,3 +553,17 @@ open Theory
 #print axioms CurvedMaxwell.Frame.evolution_iff
 #print axioms CurvedMaxwell.Evolution.constraint
 #print axioms CurvedMaxwell.Evolution.propagate
+
+-- 26e. curved-spacetime-maxwell, four-dimensional field and gauge independence
+#print axioms CurvedMaxwell.density_field
+#print axioms CurvedMaxwell.reconstruct
+#print axioms CurvedMaxwell.source_iff
+#print axioms CurvedMaxwell.closed_iff
+#print axioms CurvedMaxwell.gauge
+#print axioms CurvedMaxwell.closed_curvature
+#print axioms CurvedMaxwell.tensor_iff
+#print axioms CurvedMaxwell.tensor_eq
+#print axioms CurvedMaxwell.laws_iff
+#print axioms CurvedMaxwell.covariant_exterior
+#print axioms CurvedMaxwell.covariant_divergence
+#print axioms CurvedMaxwell.covariant_laws
