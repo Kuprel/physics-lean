@@ -2694,6 +2694,7 @@ import math.WilsonPower
 import math.WilsonPurity
 import math.WilsonRadial
 import math.WilsonRates
+import math.WilsonRatios
 import math.WilsonRectangle
 import math.WilsonReflection
 import math.WilsonReplica
