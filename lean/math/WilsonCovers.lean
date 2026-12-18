@@ -83,16 +83,15 @@ theorem covered_norm (p : 0 ≤ a)
   exact ((covered_absolute (f:=f) p r e).tsum_le_tsum (fun i => (e i).trans
     (le_mul_of_one_le_left ((norm_nonneg _).trans (e i)) (one_le_exp (by positivity)))) r).trans y
 
-theorem tail_bound (p : 0 ≤ a)
+omit [CompleteSpace V] in
+theorem tail_variation (p : 0 ≤ a)
     (r : Summable (fun i => exp (a*L i) * w i)) (y : (∑' i, exp (a*L i)*w i) ≤ b)
     (h : ∀ i, ‖f i‖ ≤ w i) (l : ∀ i, ‖g i‖ ≤ w i)
     {n : ℕ} (e : ∀ i, L i < n → f i = g i) :
-    ‖(∑' i, f i) - (∑' i, g i)‖ ≤ 2*exp (-a*n)*b := by
+    (∑' i, ‖f i - g i‖) ≤ 2*exp (-a*n)*b := by
   have s : Summable (fun i => ‖f i - g i‖) :=
     ((covered_absolute p r h).add (covered_absolute p r l)).of_nonneg_of_le
       (fun _ => norm_nonneg _) (fun i => norm_sub_le _ _)
-  rw [← (covered_summable p r h).tsum_sub (covered_summable p r l)]
-  apply (norm_tsum_le_tsum_norm s).trans
   apply le_trans _ (mul_le_mul_of_nonneg_left y (by positivity))
   rw [← tsum_mul_left]
   apply s.tsum_le_tsum _ (r.mul_left _)
@@ -107,8 +106,19 @@ theorem tail_bound (p : 0 ≤ a)
   exact mul_le_mul_of_nonneg_left
     (le_mul_of_one_le_left z (one_le_exp (by nlinarith))) (by norm_num)
 
-end
+theorem tail_bound (p : 0 ≤ a)
+    (r : Summable (fun i => exp (a*L i) * w i)) (y : (∑' i, exp (a*L i)*w i) ≤ b)
+    (h : ∀ i, ‖f i‖ ≤ w i) (l : ∀ i, ‖g i‖ ≤ w i)
+    {n : ℕ} (e : ∀ i, L i < n → f i = g i) :
+    ‖(∑' i, f i) - (∑' i, g i)‖ ≤ 2*exp (-a*n)*b := by
+  have s : Summable (fun i => ‖f i - g i‖) :=
+    ((covered_absolute p r h).add (covered_absolute p r l)).of_nonneg_of_le
+      (fun _ => norm_nonneg _) (fun i => norm_sub_le _ _)
+  rw [← (covered_summable p r h).tsum_sub (covered_summable p r l)]
+  apply (norm_tsum_le_tsum_norm s).trans
+  exact tail_variation p r y h l e
 
+end
 
 end
 end Theory.WilsonCovers
