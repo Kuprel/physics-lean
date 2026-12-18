@@ -185,6 +185,14 @@ covariance and linearity give oscillation bounds for every component
 across each fixed separating plane. Establishing the rate for this
 scalar remains open.
 
+[CheckReturn](CheckReturn.lean) applies the mixed estimate to a pair
+of words on one side of a plane and a third word on the other. When
+the groups have at least $8nd$ of spare separation in a fixed direction,
+a $K32^{-n}$ bound on the difference after translating the third word
+by $t$ in that direction, $nd\le t\le 2nd$, gives a $(M+K)2^{-n}$
+bound before translating it. The constant $M$ is uniform in the
+positions subject to the separation and field-list conditions.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
