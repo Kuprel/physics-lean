@@ -1049,15 +1049,11 @@ ${find}
       else stopAnimation();
     })(t0);
   }
-  function fit(animate) { const r = box(), k = fitK(r), m = reserve();
-    go({ k: k, x: (r.width - L.W * k) / 2, y: m.top + (r.height - m.top - m.foot - L.H * k) / 2 }, animate); }
-  // Show all four boundaries of the graph on desktop. On a phone start
-  // at the logical foundation with room to pan to either side.
-  function initialView() {
-    const r = box();
-    if (r.width >= 760 || !r.width) { fit(false); return; }
-    const k = Math.min(0.26, (r.width - 20) / (3 * G.AXW + 4 * G.PAD));
-    go({ k, x: (r.width - L.W * k) / 2, y: 10 }, false);
+  function fit(animate) {
+    const r = box(), k = fitK(r), m = reserve();
+    // Stay fitted across rotations and changes to the info panel until a gesture.
+    touched = false;
+    go({ k, x: (r.width - L.W * k) / 2, y: m.top + (r.height - m.top - m.foot - L.H * k) / 2 }, animate);
   }
   function zoomAt(px, py, f, continuous = false) {
     stopAnimation();
@@ -1159,8 +1155,8 @@ ${find}
     /* the near-tap fallback only at far zoom, where boxes are smaller than a finger; closer in, a tap
        on the background between boxes clears the selection */
     const id = g ? g.dataset.id : (touch && isFar(view.k)) ? nearBox(e) : null;
-    pin(id ? (pinned === id ? null : id) : null, { push: true });
-    tapped = touch && !!pinned;
+    toggleNode(id);
+    tapped = touch && !compact.matches && !!pinned;
     placeTip();
   });
 
@@ -1177,8 +1173,16 @@ ${find}
     catch (err) { try { location.hash = id || ''; } catch (err2) { /* the hash is optional */ } }
   }
   const panelStatus = $('panel-status');
+  function toggleNode(id) {
+    if (id && id === pinned && compact.matches && !main.classList.contains('info-open')) {
+      setInfo(true);
+      return;
+    }
+    pin(id === pinned ? null : id, { push: true });
+  }
   function pin(id, opts) {
     pinned = id; hovered = null; tapped = false; kept = null;
+    setInfo(!!id);
     if (id) { kindFilter = null; keys(); hideHint(); }
     paint(); show(); setHash(id, opts && opts.push);
     panelStatus.textContent = id ? byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.' : '';
@@ -1236,7 +1240,7 @@ ${find}
     if (k === '0') { fit(true); return; }
     if (!g) return;
     const id = g.dataset.id;
-    if (k === 'Enter' || k === ' ') { e.preventDefault(); pin(pinned === id ? null : id, { push: true }); hover(id); }
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); toggleNode(id); hover(id); }
     else if (k === 'Escape') pin(null, { push: true });
     else if (ARROW[k]) { const t = nearest(id, ARROW[k][0], ARROW[k][1]); if (t) { e.preventDefault(); nodeEl[t].focus(); } }
   });
@@ -1244,21 +1248,40 @@ ${find}
     const b = e.target.closest('[data-go]');
     if (b) { pin(b.dataset.go, { center: true, push: true }); focusHead(); }
   });
-  $('panel-close').addEventListener('click', unpin);
+  // Closing the mobile inspector leaves the highlighted path and its URL intact.
+  const compact = window.matchMedia('(max-width: 860px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)');
+  const infoBtn = $('panel-toggle'), closeBtn = $('panel-close');
+  function setInfo(open) {
+    main.classList.toggle('info-open', open);
+    infoBtn.setAttribute('aria-expanded', String(open));
+    infoBtn.setAttribute('aria-label', open ? 'Hide info' : 'Show info');
+    if (!open) { tapped = false; tip.hidden = true; }
+  }
+  infoBtn.addEventListener('click', () => {
+    closeHeader();
+    setInfo(!main.classList.contains('info-open'));
+  });
+  closeBtn.addEventListener('click', () => {
+    if (!compact.matches) { unpin(); return; }
+    setInfo(false);
+    infoBtn.focus({ preventScroll: true });
+  });
   /* On a phone the panel can take most of the height, to read, and give it back to the map. */
   const tallBtn = $('panel-tall');
   tallBtn.addEventListener('click', () => {
     const tall = $('main').classList.toggle('tall');
     tallBtn.setAttribute('aria-expanded', String(tall));
     tallBtn.setAttribute('aria-label', tall ? 'Make the panel shorter' : 'Make the panel taller');
-    /* the map changed height, so bring the box back into view */
-    requestAnimationFrame(() => { if (pinned) center(pinned, true); });
   });
   /* Escape lets go of the pinned box from anywhere but a field; on the map the map's own key does it. */
   document.addEventListener('keydown', e => {
-    if (main.hidden || e.key !== 'Escape' || !pinned || e.defaultPrevented) return;
+    if (main.hidden || e.key !== 'Escape' || e.defaultPrevented) return;
+    if (compact.matches && head.classList.contains('menu-open')) {
+      closeHeader(); menuBtn.focus(); return;
+    }
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || svg.contains(t))) return;
+    if (compact.matches && main.classList.contains('info-open')) { closeBtn.click(); return; }
     unpin();
   });
 
@@ -1271,13 +1294,14 @@ ${find}
     c.hidden = !size && c.dataset.kind !== 'standard';
     c.disabled = !size;
     c.addEventListener('click', () => {
+      if (compact.matches) closeHeader();
       if (c.dataset.kind === 'op') {
         location.hash = kindFilter === 'op' ? 'map' : 'unsolved';
         return;
       }
       kindFilter = kindFilter === c.dataset.kind ? null : c.dataset.kind;
       dropSearch();
-      pinned = null; hovered = null; keys(); paint(); show(); setView('map'); setHash('map');
+      pinned = null; hovered = null; setInfo(false); keys(); paint(); show(); setView('map'); setHash('map');
     });
   });
   /* The legend scrolls when even its smallest form does not fit; a fade marks the edge that has more. */
@@ -1338,7 +1362,7 @@ ${find}
   });
   $('zoom-in').addEventListener('click', () => zoomBy(1.35));
   $('zoom-out').addEventListener('click', () => zoomBy(1 / 1.35));
-  $('zoom-fit').addEventListener('click', () => { used(); fit(true); });
+  $('zoom-fit').addEventListener('click', () => { hideHint(); fit(true); });
 
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
@@ -1372,6 +1396,7 @@ ${find}
     if (isList && !listBuilt) buildList();
     if (!isMap) { closeHits(); cancelInput(); stopAnimation(); }
     main.hidden = !isMap;
+    updateHeader();
     list.hidden = !isList;
     atlas.hidden = v !== 'overview';
     directory.hidden = !['theorems', 'research', 'proofs'].includes(v);
@@ -1383,7 +1408,7 @@ ${find}
     }
     if (!atlas.hidden) catalogue.overview();
     if (!directory.hidden) catalogue.catalogue(v, target);
-    if (isMap && !fromRoute && !touched) initialView();
+    if (isMap && !fromRoute && !touched) fit(false);
   }
   list.addEventListener('click', e => {
     const b = e.target.closest('[data-go]'); if (!b) return;
@@ -1392,6 +1417,39 @@ ${find}
 
   /* ---------- search ---------- */
   const qIn = $('q'), hitsEl = $('hits'), qClear = $('q-clear'), qStatus = $('q-status'), searchBox = $('search'), bar = $('bar');
+  const head = document.querySelector('.map-head'), menuBtn = $('map-menu'), searchBtn = $('map-search');
+  head.querySelector('.views').id = 'map-nav';
+  function closeHeader() {
+    head.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (searchBtn.getAttribute('aria-expanded') === 'true' ||
+        (compact.matches && !main.hidden && bar.classList.contains('searching'))) {
+      searchBtn.setAttribute('aria-expanded', 'false');
+      qIn.blur(); closeHits(); bar.classList.remove('searching');
+    }
+  }
+  function updateHeader() {
+    closeHeader();
+    document.body.classList.toggle('compact-map', compact.matches && !main.hidden);
+    closeBtn.setAttribute('aria-label', compact.matches ? 'Hide info' : 'Close this box');
+  }
+  compact.addEventListener('change', updateHeader);
+  menuBtn.addEventListener('click', () => {
+    const open = !head.classList.contains('menu-open');
+    closeHeader();
+    head.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  searchBtn.addEventListener('click', () => {
+    if (bar.classList.contains('searching')) closeHeader();
+    else openSearch();
+  });
+  head.addEventListener('click', e => {
+    if (compact.matches && (e.target === head || e.target.closest('a'))) closeHeader();
+  });
+  main.addEventListener('pointerdown', () => {
+    if (compact.matches && bar.classList.contains('searching')) closeHeader();
+  });
   const coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
   if (coarse.matches) document.querySelector('.hint').textContent = 'Pinch to zoom. Drag to move.';
   const TEX = /\\\(.+?\\\)/g, MAXHITS = 12;
@@ -1543,6 +1601,7 @@ ${find}
   }
   function pick(i) {
     const h = hits[i]; if (!h) return;
+    if (compact.matches) { closeHeader(); dropSearch(); }
     closeHits(); pin(h.n.id, { center: true, push: true });
     if (coarse.matches) { qIn.blur(); focusHead(); }
   }
@@ -1564,11 +1623,20 @@ ${find}
     if (document.activeElement !== qIn) bar.classList.remove('searching');
     closeHits(); filterList();
   }
-  function openSearch() { bar.classList.add('searching'); qIn.focus(); qIn.select(); }
+  function openSearch() {
+    if (compact.matches && !main.hidden) {
+      closeHeader();
+      searchBtn.setAttribute('aria-expanded', 'true');
+    }
+    bar.classList.add('searching'); qIn.focus(); qIn.select();
+  }
   qIn.addEventListener('input', runSearch);
   qIn.addEventListener('focus', () => { clearTimeout(blurTimer); bar.classList.add('searching'); drawHits(); });
   qIn.addEventListener('blur', () => {
-    blurTimer = setTimeout(() => { closeHits(); if (hovered) hover(null); if (!qIn.value) bar.classList.remove('searching'); }, 160);
+    blurTimer = setTimeout(() => {
+      closeHits(); if (hovered) hover(null);
+      if (!qIn.value) { bar.classList.remove('searching'); searchBtn.setAttribute('aria-expanded', 'false'); }
+    }, 160);
   });
   qIn.addEventListener('keydown', e => {
     const k = e.key, can = !!searchSet && hits.length > 0 && list.hidden;
@@ -1743,6 +1811,7 @@ ${find}
     const wasHidden = main.hidden;
     setView(viewName, target, true);
     if (viewName !== 'map') return;
+    setInfo(boxId);
     kindFilter = null;
     if (id === 'lean-axioms') {
       dropSearch(); used();
@@ -1766,12 +1835,23 @@ ${find}
       if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.';
     } else {
       pinned = null; hovered = null; kept = null; paint(); show();
-      touched = false; initialView();
+      fit(false);
     }
   }
   if (window.ResizeObserver) new ResizeObserver(() => {
     if (main.hidden) return;
-    if (!touched) initialView(); else { hold(); apply(); }
+    if (!touched) { fit(false); return; }
+    const r = box();
+    // When the inspector shrinks the stage, keep a selected node above
+    // the zoom controls without changing the user's zoom.
+    if (compact.matches && pinned && main.classList.contains('info-open') && !frame) {
+      const b = L.byId[pinned], w = r.width, h = Math.max(0, r.height - reserve().foot);
+      const x = b.cx * view.k + view.x, y = b.cy * view.k + view.y;
+      const dx = Math.min(w / 2, b.w * view.k / 2 + 8), dy = Math.min(h / 2, b.h * view.k / 2 + 8);
+      view.x += clamp(x, dx, w - dx) - x;
+      view.y += clamp(y, dy, h - dy) - y;
+    }
+    hold(r); apply(r);
   }).observe(svg);
   if (window.ResizeObserver) new ResizeObserver(markWide).observe(scroller);
   window.addEventListener('hashchange', () => fromHash(true));

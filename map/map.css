@@ -82,6 +82,8 @@ button{font:inherit;color:inherit}
 [hidden]{display:none !important}
 
 /* ---------- header ---------- */
+.map-head{display:contents}
+.map-tool{display:none}
 .deck{flex:1 1 auto;min-width:0;font-size:.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{position:relative;z-index:5;flex:none;display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem .45rem;padding:.5rem clamp(16px,2vw,28px);border-bottom:1px solid var(--rule);font-family:var(--font-display)}
 /* The legend takes the room the controls leave, and it is a size container, so it shows the richest
@@ -532,5 +534,86 @@ body.listing .cmode,body.listing .ckey{display:none}
 @container (max-width:345px){
   .zoom output{display:none}
   #all-links{font-size:.75rem}
+}
+
+/* The mobile map keeps a single row above the canvas. Navigation, filters
+   and search float over it so opening them never changes the zoom. */
+body.compact-map{
+  --head-height:46px;
+  height:100vh;height:100dvh;padding-top:var(--head-height);
+}
+.compact-map .map-head{
+  display:block;position:absolute;inset:0 0 auto;z-index:5;
+  background:var(--surface);box-shadow:0 1px 0 var(--rule);
+}
+.compact-map .site-header{
+  display:flex;gap:0;align-items:center;flex-wrap:wrap;
+  padding:0 5px;border:0;font-size:.84rem;
+}
+.compact-map .site-header h1{order:0;flex:auto}
+.compact-map .site-header .brand{width:max-content;gap:.32rem;font-size:1rem;min-height:var(--head-height)}
+.compact-map .site-header .brand::before{width:1.3rem;height:1.3rem}
+.compact-map .site-header :is(.map-tool,.theme-switch){
+  display:grid;place-items:center;flex:none;order:1;margin:0;
+  width:42px;height:42px;background:transparent;color:var(--ink);
+  border:0;border-radius:50%;padding:0;cursor:pointer;
+}
+.compact-map .map-tool svg{
+  width:21px;height:21px;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;fill:none;
+}
+.compact-map #map-menu{order:-1}
+.compact-map #panel-toggle{order:2}
+.compact-map .site-header .map-tool[aria-expanded=true]{background:var(--bg);color:var(--ok)}
+.compact-map .site-header .views,.compact-map .bar,.compact-map .bar .find,
+.compact-map .bar .search,.compact-map .bar.searching .keys,.compact-map .hint{display:none}
+.compact-map .menu-open{bottom:0;overflow:auto;overscroll-behavior:contain;background:rgb(0 0 0 / .12)}
+.compact-map .menu-open .bar{background:var(--surface)}
+.compact-map .menu-open .site-header .views{
+  display:flex;order:3;flex:0 0 100%;flex-direction:column;gap:0;
+  padding:0 8px;border-top:1px solid var(--rule);
+}
+.compact-map .site-header .views span{display:flex;width:100%;align-items:center;justify-content:space-between}
+.compact-map .site-header .views a{padding:0;line-height:40px}
+.compact-map .menu-open .bar,.compact-map .bar.searching{
+  display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem .8rem;
+  border-top:1px solid var(--rule);border-bottom:0;
+}
+.compact-map .bar::after{display:none}
+.compact-map .menu-open .keys{
+  flex:1 1 100%;display:grid;gap:6px;grid-template-columns:1fr 1fr 42px;
+  overflow:visible;mask-image:none;
+}
+.compact-map .menu-open .chip{gap:.35rem;margin:0;padding-inline:.55rem}
+.compact-map .menu-open .chip b{margin-left:auto}
+.compact-map .menu-open .chip .nm{position:static;clip-path:none;width:auto;height:auto}
+.compact-map .menu-open .akey{display:inline-flex;grid-column:3;grid-row:1/3;align-self:center}
+.compact-map .menu-open .arrows{display:none}
+.compact-map .bar .cmode{margin-right:auto}
+.compact-map .bar .cmode select,.compact-map .bar .chip,.compact-map .bar .akey{min-height:40px}
+.compact-map .bar.searching .search{display:flex;flex:1 1 100%;min-width:0}
+.compact-map .search input{font-size:1rem;min-height:40px}
+.compact-map .search .hits{inset-inline:0;width:auto;max-height:min(46dvh,24rem)}
+.compact-map .stage{flex:1 1 0;min-height:0}
+.compact-map .zoom{bottom:max(10px,env(safe-area-inset-bottom))}
+.compact-map .zoom button,.compact-map .zoom select,.compact-map .zoom output{height:40px}
+.compact-map main:not(.info-open) .panel{display:none}
+.compact-map .panel{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+.compact-map .panel .ptool{width:40px;height:40px}
+.compact-map .panel .ptool.close{display:inline-flex}
+.compact-map .panel-tools{padding-top:.15rem}
+.compact-map .panel .panel-body>:first-child{padding-right:5rem}
+.compact-map .panel.scrolled .panel-tools{background:var(--surface);border-bottom-color:var(--rule)}
+@media (max-width:335px){
+  .compact-map .site-header .brand::before{display:none}
+  .compact-map .site-header .views{font-size:.75rem}
+  .compact-map .menu-open .chip{padding-inline:.3rem;gap:.2rem}
+}
+@media (min-width:670px){
+  .compact-map .menu-open .keys{grid-template-columns:repeat(4,1fr) 42px}
+  .compact-map .menu-open .akey{grid-column:5;grid-row:1}
+}
+@media (min-width:861px), (max-height:500px) and (orientation:landscape){
+  .compact-map .panel .panel-body>:first-child{padding-right:2.5rem}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}

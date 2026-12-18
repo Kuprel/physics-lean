@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Interactive proof map of mathematics and physics in Lean. Trace a proof to the standard Lean axioms, physical laws and constants. Search for math results by M code, physics results by P code and open questions by U code.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="map/map.css?rev=312016423f">
+<link rel="stylesheet" href="map/map.css?rev=e0a93d5131">
 <link rel="stylesheet" href="map/catalogue.css?rev=9c7df7c387">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Cstyle%3E.k%7Bfill:%23141b27%7D.s%7Bstroke:%23141b27%7D%40media%20(prefers-color-scheme:dark)%7B.k%7Bfill:%23e6ebf3%7D.s%7Bstroke:%23e6ebf3%7D%7D%3C/style%3E%3Crect%20class=%27k%27%20x=%279%27%20y=%272%27%20width=%2714%27%20height=%279%27%20rx=%274.5%27/%3E%3Cpath%20class=%27s%27%20d=%27M16%2011v8%27%20stroke-width=%272.2%27/%3E%3Crect%20x=%274%27%20y=%2719%27%20width=%2724%27%20height=%2711%27%20rx=%273%27%20fill=%27%23e3eefb%27%20stroke=%27%231f6fd0%27%20stroke-width=%272.4%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="header.css?rev=7edf56f-1">
@@ -16,8 +16,18 @@
 <script defer src="header.js?rev=23db9a6"></script>
 </head>
 <body>
+<div class="map-head">
 <header class="site-header" data-page="map">
   <h1><a class="brand" href="#map">Proof map</a></h1>
+  <button type="button" class="map-tool" id="map-menu" aria-label="Navigation and map filters" aria-controls="map-nav bar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <button type="button" class="map-tool" id="map-search" aria-label="Search the map" aria-controls="search" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+  </button>
+  <button type="button" class="map-tool" id="panel-toggle" aria-label="Show info" aria-controls="panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg>
+  </button>
 </header>
 
 <div class="bar" id="bar" hidden>
@@ -68,6 +78,7 @@
   </div>
   <button type="button" class="find" id="find" aria-label="Search the map"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4L14.3 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
   <span class="vh" id="q-status" role="status"></span>
+</div>
 </div>
 
 <section class="atlas" id="atlas" aria-label="Proof overview" hidden></section>
@@ -123,6 +134,6 @@
 <script defer src="map/ids.js?rev=5c9d1f1bf2"></script>
 <script defer src="map/registry.js?rev=3492327ca8"></script>
 <script defer src="map/inputs.js?rev=15b145607c"></script>
-<script defer src="map/app.js?rev=524ec3ea36"></script>
+<script defer src="map/app.js?rev=a0130ef753"></script>
 </body>
 </html>
