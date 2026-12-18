@@ -1,5 +1,5 @@
 import physics.Constants
-import math.Charges
+import math.PlanckRatios
 
 /-! # The residual-charge example at a specified hydrogen mass -/
 namespace Theory.Charges
@@ -22,8 +22,7 @@ force for these inputs. At eight parts in 10¹⁹ gravity wins. -/
 theorem electric_beats_gravity :
     G_SI * hydrogenMassSI ^ 2 < coulombSI * (1e-18 * chargeSI) ^ 2 ∧
       coulombSI * (8e-19 * chargeSI) ^ 2 < G_SI * hydrogenMassSI ^ 2 := by
-  unfold G_SI hydrogenMassSI chargeSI
-  norm_num
-  constructor <;> linarith only [coulomb_bounds.1,coulomb_bounds.2]
+  apply PlanckRatios.force_interval coulomb_bounds <;>
+    norm_num [G_SI, hydrogenMassSI, chargeSI]
 
 end Theory.Charges

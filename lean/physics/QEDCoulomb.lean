@@ -1,5 +1,5 @@
 import physics.Scales
-import math.QEDCoulomb
+import math.PlanckRatios
 
 /-!
 # Evaluating the electromagnetic coupling with SI inputs
@@ -21,11 +21,8 @@ theorem inverse_alpha_bounds (ε : ℝ)
     (hi : ε ≤ permittivitySI + permittivityUncertainty) :
     137.03599915 < (alpha chargeSI hbar_SI c_SI ε)⁻¹ ∧
       (alpha chargeSI hbar_SI c_SI ε)⁻¹ < 137.03599920 := by
-  rw [inverse_alpha_SI]
-  unfold chargeSI planckSI c_SI
-  unfold permittivitySI permittivityUncertainty at lo hi
-  norm_num at *
-  constructor <;> linarith
+  apply PlanckRatios.inverse_alpha_interval (h := planckSI) (c := c_SI) _ _ ⟨lo, hi⟩ <;>
+    norm_num [planckSI, c_SI, chargeSI, permittivitySI, permittivityUncertainty]
 
 theorem inverse_alpha_value :
     137.03599915 < (alpha chargeSI hbar_SI c_SI permittivitySI)⁻¹ ∧

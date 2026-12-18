@@ -87,16 +87,11 @@ open PhotonFromStability PhotonElimination PhotonAction PhotonEnergy MassiveResp
 component is enough. Its field strength can vanish. The conclusion is
 a propagating null solution with nonzero field strength. -/
 theorem static_iff_light {M g b d u v : ℝ} {G : Type*} {s : G → Set ℝ}
-    (a22 : A26 s) (gen : G) (vac : ℝ)
-    (trials : ∀ x, ∃ e ∈ s gen, e ≤ vac + energy M g b d u v x) (mass : 0 < M) :
+    (floor : A26 s) (gen : PhotonStability.EnergyProbe → G)
+    (trials : PhotonSource.ProbeBounds (fun i => s (gen i)) M g b d u v) (mass : 0 < M) :
     lightMode M g b d u v ↔
-      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B := by
-  obtain ⟨l,hl⟩ := a22 gen
-  have bound : PremiseLinks.EnergyFloor (range (energy M g b d u v)) (l-vac) := by
-    rintro _ ⟨x,rfl⟩
-    obtain ⟨e,he,le⟩ := trials x
-    linarith [show l ≤ e from hl he]
-  exact static_iff_light_of_bound bound mass
+      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B :=
+  static_iff_light_of_bound (trials.floor (fun i => floor (gen i))) mass
 end Light
 end
 end Theory.FieldCalibration

@@ -9,27 +9,16 @@ variable {G : Type*} {s : G → Set ℝ}
 
 /-- A large-copy comparison is sufficient. The observed energies need
 not be exactly additive, and the comparison need only hold eventually. -/
-theorem rate (a22 : A26 s) (g : G) (a : ℕ → ℝ) {x : ℝ}
+theorem rate (floor : A26 s) (g : G) (a : ℕ → ℝ) {x : ℝ}
     (trial : ∀ᶠ n in atTop, ∃ e ∈ s g, e ≤ a n)
-    (lim : Tendsto (fun n => a n / (n:ℝ)) atTop (𝓝 x)) : 0 ≤ x := by
-  obtain ⟨L,lower⟩ := a22 g
-  have floor := (tendsto_natCast_atTop_atTop (R := ℝ)).const_div_atTop L
-  refine le_of_tendsto_of_tendsto floor lim ?_
-  filter_upwards [trial] with n hn
-  obtain ⟨e,he,le⟩ := hn
-  exact div_le_div_of_nonneg_right ((lower he).trans le) (Nat.cast_nonneg _)
+    (lim : Tendsto (fun n => a n / (n:ℝ)) atTop (𝓝 x)) : 0 ≤ x :=
+  TrialBounds.rate_nonnegative (floor g) tendsto_natCast_atTop_atTop trial.frequently lim
 
-theorem copies (a22 : A26 s) (g : G) (vac x : ℝ) (error : ℕ → ℝ)
+theorem copies (floor : A26 s) (g : G) (vac x : ℝ) (error : ℕ → ℝ)
     (sublinear : Tendsto (fun n => error n / (n:ℝ)) atTop (𝓝 0))
-    (trial : ∀ᶠ n : ℕ in atTop, ∃ e ∈ s g, e ≤ vac + n * x + error n) : 0 ≤ x := by
-  refine rate a22 g _ trial ?_
-  have h := (((tendsto_natCast_atTop_atTop (R := ℝ)).const_div_atTop vac).add
-    (tendsto_const_nhds (x := x))).add sublinear
-  rw [zero_add,add_zero] at h
-  refine h.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with n hn
-  have ne := (Nat.cast_pos.mpr hn : (0:ℝ) < n).ne'
-  field_simp
+    (trial : ∀ᶠ n : ℕ in atTop, ∃ e ∈ s g, e ≤ vac + n * x + error n) : 0 ≤ x :=
+  TrialBounds.slope_of_trials (floor g) tendsto_natCast_atTop_atTop vac error sublinear
+    trial.frequently
 
 /-- The frame comparison determines the action on any separating
 family of readings. The set of transformations being compared must be
@@ -37,26 +26,18 @@ identified physically. This does not introduce a gauge group into A22. -/
 theorem action {I J W Y : Type*} (change : I → W → W) (value : W → Y)
     (test : Y → J → ℝ) (separates : Function.Injective test) (base : I)
     (id : ∀ w, change base w = w)
-    (a18 : A22 (fun i w => test (value (change i w)))) (i : I) (w : W) :
+    (same : A22 (fun i w => test (value (change i w)))) (i : I) (w : W) :
     value (change i w) = value w := by
   apply separates
   funext j
-  simpa only [id] using a18 i base w j
+  simpa only [id] using same i base w j
 
 /-- An arbitrary bounded-below spectrum can be compared with a
 quadratic energy plus a constant at every trial amplitude. Any negative
 direction would violate the same lower bound at large amplitude. -/
 theorem stable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (a22 : A26 s) (g : G) (vac : ℝ) (B : E →ₗ[ℝ] E) (symm : B.IsSymmetric)
-    (trial : ∀ x, ∃ e ∈ s g, e ≤ vac + inner ℝ (B x) x) : FiniteGap.Stable B := by
-  refine ⟨symm,?_⟩
-  intro x
-  apply copies a22 g vac _ (fun _ => 0) (by simp)
-  filter_upwards with n
-  obtain ⟨e,he,le⟩ := trial (Real.sqrt n • x)
-  refine ⟨e,he,?_⟩
-  rw [map_smul,real_inner_smul_left,real_inner_smul_right,← mul_assoc,
-    Real.mul_self_sqrt (Nat.cast_nonneg _)] at le
-  simpa using le
+    (floor : A26 s) (g : G) (vac : ℝ) (B : E →ₗ[ℝ] E) (symm : B.IsSymmetric)
+    (trial : ∀ x, ∃ e ∈ s g, e ≤ vac + inner ℝ (B x) x) : FiniteGap.Stable B :=
+  ⟨symm, (quadratic_iff B).mp (TrialBounds.lower_of_trials (floor g) trial)⟩
 end
 end Theory.EnergyTests

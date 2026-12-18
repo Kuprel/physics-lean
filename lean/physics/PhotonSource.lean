@@ -9,18 +9,14 @@ open Axioms ExperimentalConditions PhotonEnergy PhotonStability PhotonFromStabil
 
 variable {G : Type*} {s : G → Set ℝ} {M g b d u v : ℝ}
 
-/-- The same generator has to work for all trials. -/
-theorem coefficients (floor : A26 s) (gen : G) (vac : ℝ)
-    (trial : ∀ x, ∃ e ∈ s gen, e ≤ vac + energy M g b d u v x) (hm : 0 < M) :
+/-- Each of the six probes may use its own fixed generator and
+subquadratic comparison errors. The usual single-generator trial
+test supplies these data by `ProbeBounds.of_all`. -/
+theorem coefficients (floor : A26 s) (gen : EnergyProbe → G)
+    (trial : ProbeBounds (fun i => s (gen i)) M g b d u v) (hm : 0 < M) :
     b = -1 ∧ d = -g ∧ v = 0 ∧ 0 ≤ u ∧ g^2 ≤ 1 ∧
-      (lightMode M g b d u v ↔ u = 0) := by
-  obtain ⟨l, hl⟩ := floor gen
-  have bound : PremiseLinks.EnergyFloor (range (energy M g b d u v)) (l - vac) := by
-    rintro _ ⟨x, rfl⟩
-    obtain ⟨e, he, h⟩ := trial x
-    linarith [show l ≤ e from hl he]
-  obtain ⟨hb,hd,hv,hu,hg⟩ := restrictions bound
-  exact ⟨hb,hd,hv,hu,hg,massless_iff bound hm⟩
+      (lightMode M g b d u v ↔ u = 0) :=
+  trial.identification (fun i => floor (gen i)) hm
 
 theorem neutral_pair : E1 pair ∧ E2 pair ∧ E3 pair ∧ E4 pair :=
   StaticExperiments.inversePower_facts (k := 2) (by decide)

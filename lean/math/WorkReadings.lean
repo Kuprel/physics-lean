@@ -61,13 +61,8 @@ theorem trial (work : conservative B W) (closed : IsClosed (s g))
 
 theorem stable_of_lower (work : conservative B W)
     (lower : BddBelow (range fun x => W x - W 0)) : Stable B := by
-  refine ⟨symmetric work, fun x => ?_⟩
-  rw [← diagonal work]
-  refine (TrialBounds.lower_iff (f := fun y => W y - W 0) ?_).mp lower x
-  intro y n
-  refine ⟨Real.sqrt n • y,?_⟩
-  rw [diagonal work,diagonal work y,map_smul,real_inner_smul_left,real_inner_smul_right,
-    ← mul_assoc,Real.mul_self_sqrt (Nat.cast_nonneg _)]
+  refine ⟨symmetric work, (EnergyTests.quadratic_iff B).mp ?_⟩
+  simpa only [diagonal work] using lower
 
 variable [FiniteDimensional ℝ E]
 

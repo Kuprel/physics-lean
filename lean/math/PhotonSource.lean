@@ -12,7 +12,38 @@ namespace Theory.PhotonSource
 noncomputable section
 open StaticExperiments PhotonEnergy PhotonStability PhotonFromStability Set Filter Topology
 
-variable {G : Type*} {s : G → Set ℝ} {M g b d u v : ℝ}
+variable {M g b d u v : ℝ}
+
+/-- One comparison set for each ray, allowing both a fixed offset
+and any other error negligible relative to the squared amplitude. -/
+def ProbeBounds (S : EnergyProbe → Set ℝ) (M g b d u v : ℝ) :=
+  ∃ error : EnergyProbe → ℝ → ℝ,
+    (∀ i, Tendsto (fun t => error i t / t^2) atTop (𝓝 0)) ∧
+    ∀ i, ∃ᶠ t : ℝ in atTop, ∃ e ∈ S i, e ≤ energy M g b d u v (probeTrial g t i) + error i t
+
+theorem ProbeBounds.of_all {S : Set ℝ} {vac : ℝ}
+    (trials : ∀ x, ∃ e ∈ S, e ≤ vac + energy M g b d u v x) :
+    ProbeBounds (fun _ => S) M g b d u v := by
+  refine ⟨fun _ _ => vac, fun _ =>
+    (tendsto_pow_atTop (by decide : 2 ≠ 0)).const_div_atTop vac, fun i => ?_⟩
+  exact (Eventually.of_forall fun t => by
+    rw [add_comm]
+    exact trials (probeTrial g t i)).frequently
+
+variable {S : EnergyProbe → Set ℝ}
+
+theorem ProbeBounds.floor (trial : ProbeBounds S M g b d u v) (lower : ∀ i, BddBelow (S i)) :
+    PremiseLinks.EnergyFloor (range (energy M g b d u v)) 0 := by
+  obtain ⟨error, small, compare⟩ := trial
+  exact six_comparisons lower error small compare
+
+theorem ProbeBounds.identification (trial : ProbeBounds S M g b d u v)
+    (lower : ∀ i, BddBelow (S i)) (hm : 0 < M) :
+    b = -1 ∧ d = -g ∧ v = 0 ∧ 0 ≤ u ∧ g^2 ≤ 1 ∧
+      (lightMode M g b d u v ↔ u = 0) := by
+  have bound := trial.floor lower
+  obtain ⟨hb, hd, hv, hu, hg⟩ := restrictions bound
+  exact ⟨hb, hd, hv, hu, hg, massless_iff bound hm⟩
 
 /-- One neutral pair with a positive inverse-square signal and a screen
 that has no net effect on the source contribution. -/

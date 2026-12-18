@@ -55,6 +55,55 @@ theorem lower_iff {f : X → ℝ} (scale : ∀ x, ∀ n : ℕ, ∃ y, f y = n * 
   · rintro _ ⟨x,rfl⟩
     exact h x
 
+section Scaling
+open Filter Topology
+variable {J : Type*} {l : Filter J} {scale cost : J → ℝ} {x : ℝ}
+
+/-- A lower bound survives division by any scale diverging to positive
+infinity. A comparison along cofinally many indices is enough. -/
+theorem rate_nonnegative (lower : BddBelow S) (large : Tendsto scale l atTop)
+    (trial : ∃ᶠ i in l, ∃ e ∈ S, e ≤ cost i)
+    (rate : Tendsto (fun i => cost i / scale i) l (𝓝 x)) : 0 ≤ x := by
+  obtain ⟨L, hL⟩ := lower
+  apply le_of_tendsto_of_tendsto_of_frequently (large.const_div_atTop L) rate
+  apply (trial.and_eventually (large.eventually (eventually_gt_atTop 0))).mono
+  rintro i ⟨⟨e, he, le⟩, hi⟩
+  exact div_le_div_of_nonneg_right ((hL he).trans le) hi.le
+
+/-- A different offset, excess and subsequence may be used on each ray. -/
+theorem slope_of_trials (lower : BddBelow S) (large : Tendsto scale l atTop)
+    (offset : ℝ) (error : J → ℝ)
+    (small : Tendsto (fun i => error i / scale i) l (𝓝 0))
+    (trial : ∃ᶠ i in l, ∃ e ∈ S, e ≤ offset + scale i * x + error i) : 0 ≤ x := by
+  refine rate_nonnegative lower large trial ?_
+  have h := ((large.const_div_atTop offset).add (tendsto_const_nhds (x := x))).add small
+  rw [zero_add, add_zero] at h
+  apply h.congr'
+  filter_upwards [large.eventually (eventually_gt_atTop 0)] with i hi
+  have ne : scale i ≠ 0 := hi.ne'
+  field_simp
+
+theorem quadratic_nonnegative {c L : ℝ}
+    (bound : ∃ᶠ t : ℝ in atTop, L ≤ x * t^2 + c) : 0 ≤ x := by
+  have large := tendsto_pow_atTop (by decide : 2 ≠ 0) (α := ℝ)
+  apply slope_of_trials (S := Ici L) bddBelow_Ici large c (fun _ => 0) (by simp)
+  exact bound.mono fun t ht => ⟨L, self_mem_Ici, by simpa [mul_comm, add_comm] using ht⟩
+end Scaling
+
+/-- A stepped variational test can determine the exact floor without
+requiring an eigenvalue or even a closed set of attainable values. -/
+theorem floor_iff_approximate (lower : BddBelow S) (ne : S.Nonempty) (c : ℝ) :
+    sInf S ≤ c ↔ ∀ ε : ℝ, 0 < ε → ∃ e ∈ S, e ≤ c + ε := by
+  constructor
+  · intro h ε hε
+    obtain ⟨e, he, lt⟩ := exists_lt_of_csInf_lt ne (h.trans_lt (lt_add_of_pos_right c hε))
+    exact ⟨e, he, lt.le⟩
+  · intro h
+    apply le_of_forall_pos_le_add
+    intro ε hε
+    obtain ⟨e, he, le⟩ := h ε hε
+    exact (csInf_le lower he).trans le
+
 /-- Approximation does not force the threshold to be attained. -/
 theorem open_counterexample :
     (∀ ε : ℝ, 0 < ε → ∃ e ∈ Ioi (0:ℝ), e ≤ 0 + ε) ∧

@@ -69,6 +69,28 @@ theorem series (h : y = x + E^2 • K y) (hp : 0 < P) (hk : ‖K‖ ≤ 1 / P) (
     rw [norm_sub_rev]
     exact remainder K h hp hk hE n) ht
 
+/-- Sharp condition on the expansion parameter for the geometric
+tail to stay within a nonnegative relative tolerance. -/
+theorem tolerance_iff {X P δ : ℝ} (hp : 0 < P) (hd : 0 ≤ δ) :
+    (X < P ∧ X / P ≤ δ * (1 - X / P)) ↔ X / P ≤ δ / (1+δ) := by
+  have pos : 0 < 1 + δ := by positivity
+  rw [← div_lt_one hp, le_div_iff₀ pos]
+  constructor
+  · exact fun h => by linarith only [h.2]
+  · intro h
+    have strict : X / P < 1 := by
+      apply lt_of_mul_lt_mul_right _ pos.le
+      linarith
+    exact ⟨strict, by linarith⟩
+
+/-- Check the worst allowed input once. Every lower energy then has
+the same error guarantee. -/
+theorem tolerance_of_envelope {X Y P δ q : ℝ} (hp : 0 < P) (hd : 0 ≤ δ)
+    (le : X ≤ Y) (scale : Y / P < q) (cap : q ≤ δ / (1+δ)) :
+    X < P ∧ X / P ≤ δ * (1 - X / P) :=
+  (tolerance_iff hp hd).mpr
+    ((div_le_div_of_nonneg_right le hp.le).trans (scale.le.trans cap))
+
 /-- A dimensionless estimate for any scale and any tolerance.
 The bound includes all orders in the converging series. -/
 theorem relative_error (h : y = x + E^2 • K y) (hp : 0 < P) (hk : ‖K‖ ≤ 1 / P)
