@@ -1,5 +1,5 @@
 import math.VacuumEnergy
-import problems.physics.UnsolvedTargets
+import physics.UnsolvedTargets
 
 /-!
 # Classical null dust benchmark

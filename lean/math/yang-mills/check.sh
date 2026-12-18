@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Check either public Wilson specification with the foundation toolchain.
+set -euo pipefail
+source_dir=$(cd "${1:?Supply an October or November Wilson checkout}" && pwd)
+cd "$(dirname "$0")/../.."
+project=math/yang-mills
+if [[ -f "$source_dir/lean/YangMills/Existence.lean" ]]; then
+    source_dir="$source_dir/lean"
+fi
+
+common=(CheckWilson CheckTime CheckCompact CheckEnergy CheckHamiltonian CheckMass
+        CheckMoments CheckPhases CheckSites CheckEuclidean)
+if [[ -f "$source_dir/YangMills/Existence.lean" ]]; then
+    version=november
+    interfaces=(YangMills/PerturbativeMatching)
+    specific=(CheckCopies CheckReplicas CheckNovember CheckMirror CheckSlabs
+              CheckQuarter CheckRectangle CheckTorus CheckPositive CheckDrops
+              CheckSweeps CheckDecay CheckCuts CheckPanels CheckPartition CheckScale
+              UnsolvedTargets CheckMatched CheckWindow CheckSlide CheckBend CheckRates CheckCutoff CheckGrade CheckUniform CheckForm CheckHalf CheckDirection CheckStress CheckReturn CheckShell CheckWard CheckTransport CheckStressGap CheckEnergyDensity CheckDensity CheckAngular CheckPower CheckExcess CheckAudit)
+else
+    version=october
+    interfaces=(PublicTheory PublicWilson ChallengeSpec)
+    specific=(CheckOctober)
+fi
+for name in "${interfaces[@]}"; do
+    if [[ ! -f "$source_dir/$name.lean" ]]; then
+        echo "Missing public definitions in $source_dir/$name.lean" >&2
+        exit 1
+    fi
+done
+
+if [[ -z "${LEAN_PATH:-}" ]]; then
+    deps=()
+    for name in "${common[@]}" "${specific[@]}"; do
+        while read -r module; do
+            deps+=("$module")
+        done < <(awk '$1 == "import" && $2 ~ /^math[.]/ {print $2}' "$project/$name.lean")
+    done
+    lake build "${deps[@]}"
+    LEAN_PATH=$(lake env printenv LEAN_PATH)
+fi
+build_dir=$(mktemp -d)
+trap 'rm -r -- "$build_dir"' EXIT
+export LEAN_PATH="$build_dir:$LEAN_PATH"
+mkdir -p "$build_dir/YangMills/PhysicalOPE"
+compile() {
+    local root=$1 module=$2
+    echo "Checking $module"
+    shift 2
+    lean -j1 "$@" -R "$root" -o "$build_dir/$module.olean" "$root/$module.lean"
+}
+if [[ "$version" == november ]]; then
+    public="$build_dir/public"
+    python3 "$project/matching.py" "$source_dir" "$public" > "$build_dir/modules"
+    while read -r name; do
+        mkdir -p "$build_dir/$(dirname "$name")"
+        compile "$public" "$name" -Dbackward.isDefEq.respectTransparency=false \
+            -DmaxHeartbeats=0 -DmaxRecDepth=4096
+    done < "$build_dir/modules"
+    # Import the public definitions only. The comparator challenge has a placeholder.
+    echo 'import YangMills.Existence' > "$build_dir/ChallengeSpec.lean"
+    compile "$build_dir" ChallengeSpec
+else
+    for name in "${interfaces[@]}"; do
+        compile "$source_dir" "$name"
+    done
+fi
+for name in "${common[@]}" "${specific[@]}"; do
+    compile "$project" "$name"
+done
+echo "Verified ${#common[@]} shared and ${#specific[@]} $version checks."

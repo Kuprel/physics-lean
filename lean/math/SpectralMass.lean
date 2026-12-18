@@ -62,6 +62,12 @@ theorem least_positive (closed : IsClosed S) (hne : (widths S).Nonempty)
   rw [← le_antisymm (g.2 b) (width_le g.1 a.1.1 a.1.2)]
   exact a
 
+/-- Each parameter admits a model with a nonnegative spectrum containing
+zero and a positive energy, with an empty open interval just above zero.
+The positive energy supplies the finite upper bound on possible widths. -/
+def massGap {G : Type} (YM : G → Type*) (spec : (g : G) → YM g → Set ℝ) : Prop :=
+  ∀ g, ∃ T : YM g, 0 ∈ spec g T ∧ spec g T ⊆ Ici 0 ∧ (∃ e ∈ spec g T, 0 < e) ∧
+    ∃ Δ : ℝ, 0 < Δ ∧ Disjoint (spec g T) (Ioo 0 Δ)
 
 end
 end Theory.SpectralMass

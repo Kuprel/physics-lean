@@ -197,7 +197,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
   const targets = Object.fromEntries(['math', 'math/yang-mills', 'physics'].map(layer => {
-    const file = 'lean/problems/' + layer + '/UnsolvedTargets.lean';
+    const file = 'lean/' + layer + '/UnsolvedTargets.lean';
     return [file, read('../' + file).split(/\r?\n/)];
   }));
   const { proofTargets, resolve } = require('../ids');
@@ -218,10 +218,10 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   for (const [i, { id, target, targetFile, targetLine }] of linked.entries()) {
     if (id === 'yang-mills-gap') {
       assert.equal(target, 'yangMillsGap');
-      assert.equal(targetFile, 'lean/problems/math/yang-mills/UnsolvedTargets.lean');
+      assert.equal(targetFile, 'lean/math/yang-mills/UnsolvedTargets.lean');
       assert.equal(targets[targetFile][targetLine - 1], 'def yangMillsGap : Prop :=');
     } else {
-      assert.equal(targetFile, 'lean/problems/math/UnsolvedTargets.lean');
+      assert.equal(targetFile, 'lean/math/UnsolvedTargets.lean');
     }
     const lines = targets[targetFile];
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
@@ -325,7 +325,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
   const tasks = ['a', 'b', 'a'].map((parent, i) =>
     ({ section: 'Solved', parent, text: 'Task ' + i, line: i + 1 }));
-  Object.assign(tasks[0], { target: 'capture', targetFile: 'lean/problems/physics/UnsolvedTargets.lean', targetLine: 28 });
+  Object.assign(tasks[0], { target: 'capture', targetFile: 'lean/physics/UnsolvedTargets.lean', targetLine: 28 });
   tasks.unshift({ section: 'Critical Path', parent: 'a', text: 'Prerequisite', line: 20 });
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
@@ -336,7 +336,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
-  assert.ok(results().includes('/lean/problems/physics/UnsolvedTargets.lean#L28"'));
+  assert.ok(results().includes('/lean/physics/UnsolvedTargets.lean#L28"'));
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
   fields.input.value = '@a';
   fields.input.input();

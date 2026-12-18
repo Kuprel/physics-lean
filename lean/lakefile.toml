@@ -9,12 +9,16 @@ rev = "v4.33.0"
 
 [[lean_lib]]
 name = "math"
+globs = ["math.All"]
+
+# Make individual modules discoverable on demand. Only math.All selects
+# files for the main build, leaving the two nested projects separate.
+[[lean_lib]]
+name = "MathModules"
+roots = ["math"]
 globs = ["math.+"]
+defaultFacets = []
 
 [[lean_lib]]
 name = "physics"
 globs = ["physics.+"]
-
-[[lean_lib]]
-name = "problems"
-roots = ["problems.math.UnsolvedTargets", "problems.math.EvaporationCountermodel", "problems.math.MagicStateSpectra", "problems.physics.UnsolvedTargets", "problems.physics.GravitationalCoupling"]

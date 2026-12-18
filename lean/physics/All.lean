@@ -63,6 +63,7 @@ import physics.FrameDetector
 import physics.FrameReadings
 import physics.GasCalibration
 import physics.GasReadings
+import physics.GravitationalCoupling
 import physics.HeatReadings
 import physics.HeavySector
 import physics.HilbertClocks
@@ -184,6 +185,7 @@ import physics.TrialBounds
 import physics.UnsharpLaboratory
 import physics.UnsharpObstruction
 import physics.UnsharpReadout
+import physics.UnsolvedTargets
 import physics.VectorApplications
 import physics.VectorReadings
 import physics.WaveApplications

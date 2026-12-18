@@ -7,7 +7,7 @@ import math.EvaporationApparatus
 Decorating the metric probes makes an extra label visible. The scalar
 probes remain unchanged. The construction preserves the original data
 needed by the comparison, but cannot pass the incoming scalar test.
-The problem-specific consequence is in `problems.math.EvaporationCountermodel`.
+See `math.EvaporationCountermodel` for the counterexample.
 -/
 
 namespace Theory.EvaporationReadability

@@ -1,12 +1,12 @@
 import math.EvaporationStatement
 import math.EvaporationAlarm
-import problems.math.EvaporationCountermodel
+import math.EvaporationCountermodel
 import math.EvaporationSpectator
 import math.EvaporationSource
 import math.EvaporationVerdict
 import math.EvaporationChannel
 import math.EvaporationReference
-import problems.math.UnsolvedTargets
+import math.UnsolvedTargets
 
 /-!
 # Audit of the evaporation question

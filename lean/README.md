@@ -12,7 +12,7 @@ Run these commands from this directory with the toolchain in [lean-toolchain](le
 lake exe cache get
 lake build math
 lake env lean checks/AuditMath.lean
-lake build physics problems
+lake build physics
 lake env lean checks/Audit.lean
 lake env lean checks/CheckAssumptionReadings.lean
 python3 checks/results.py
@@ -47,12 +47,12 @@ refer to particular data or setups. Both are predicates. A conditional
 proof can depend on them while reporting only the standard logical axioms
 under `#print axioms`. Neither class belongs in `math/`.
 
-After building the foundations and problems, export an inventory from the
+After building both foundations, export an inventory from the
 compiled declarations. Run these commands from `lean/`.
 
 ```sh
 mkdir -p .lake/audit
-for src in math/*.lean physics/*.lean problems/math/*.lean problems/physics/*.lean
+for src in math/*.lean physics/*.lean
 do
   printf '%s\t%s\n' "$src" ".lake/build/lib/lean/${src%.lean}.olean"
 done > .lake/audit/manifest.tsv
@@ -64,9 +64,9 @@ python3 checks/results.py --foundation-only --graph .lake/audit/graph.tsv \
 The foundation export omits separately built projects. `--foundation-only`
 reports each such open target and checks its registry entry against its
 source. It still requires compiled proofs for every selected result and
-compiled definitions for the foundation inputs and problem roots. Omit
+compiled definitions for the foundation inputs and target modules. Omit
 the flag to require compiled entries for all targets, including the
-[Wilson target](problems/math/yang-mills/UnsolvedTargets.lean).
+[Wilson target](math/yang-mills/UnsolvedTargets.lean).
 
 `--sources` traces types, constructor fields, definitions and proofs through
 private helpers. It includes conditions proved in a conclusion.
@@ -81,11 +81,24 @@ The [Schrödinger equation](math/SchrodingerPDE.lean) and
 [Einstein equation](math/Curvature.lean) have mathematical formulations
 with explicit hypotheses on the models.
 
-## Problems
+## Questions and separate builds
 
-[Mathematical](problems/math/UnsolvedTargets.lean) and
-[physical](problems/physics/UnsolvedTargets.lean) targets state the
-questions. A target declaration alone proves nothing.
-The [OQM projects](problems/math/oqm/), [interval area law](problems/math/area-law/)
-and [Yang–Mills checks](problems/math/yang-mills/) have separate build
-instructions. Keep reusable arguments in the foundations.
+[Mathematical questions](math/UnsolvedTargets.lean) and
+[physical benchmarks](physics/UnsolvedTargets.lean) belong to their
+respective libraries. A target declaration alone proves nothing.
+
+Two mathematical projects have separate dependencies. The interval area
+law uses the QICLean revision pinned in its own [manifest](math/area-law/lake-manifest.json).
+The Wilson checks compile the public definitions from the
+[October](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464)
+or [November](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317)
+checkout. November includes the matched U18 target. Its mass gap remains open.
+
+```sh
+(cd math/area-law && lake exe cache get && lake build IntervalArea)
+bash math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
+bash math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
+```
+
+Run standalone OQM projects in their own repositories under `~/oqm/solved/`
+or `~/oqm/unsolved/`.

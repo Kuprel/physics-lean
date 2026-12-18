@@ -71,9 +71,9 @@ def location(source, name, kinds):
 
 
 def layer(source):
-    if source.startswith(("math/", "problems/math/")):
+    if source.startswith("math/"):
         return "M"
-    if source.startswith(("physics/", "problems/physics/")):
+    if source.startswith("physics/"):
         return "P"
     raise ValueError(f"Unexpected proof source {source}")
 
@@ -345,11 +345,11 @@ def main():
         public, refs, local = read_graph(args.graph, domains)
         exported = set(local.values())
         for tag, name, source, _, _ in results:
-            # Only nested problem projects have independent builds. Treat a
-            # missing name in an included module as an error in both modes.
+            # A separate project supplies the Wilson definitions. A missing
+            # declaration in an exported module is an error in either mode.
             if (args.foundation_only and tag.startswith("U") and name not in local
-                    and source not in exported and source.startswith("problems/")
-                    and len(Path(source).parts) > 3):
+                    and source not in exported
+                    and source == "math/yang-mills/UnsolvedTargets.lean"):
                 print(f"{tag} checked in source only, separate build for {source}", file=sys.stderr)
                 continue
             if tag[0] in "AECU" and local.get(name) != source:

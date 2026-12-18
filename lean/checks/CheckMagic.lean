@@ -1,4 +1,4 @@
-import problems.math.MagicStateSpectra
+import math.MagicStateSpectra
 
 /-! The weight-distribution exclusions use only the mathematical foundation. -/
 
@@ -15,9 +15,9 @@ run_cmd do
   let env ← getEnv
   let mut nDecls : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
-    if (`physics).isPrefixOf mod.module || (`problems.physics).isPrefixOf mod.module then
-      throwError "Unexpected physical import {mod.module}"
-    unless mod.module == `problems.math.MagicStateSpectra do continue
+    if (`physics).isPrefixOf mod.module || (`problems).isPrefixOf mod.module then
+      throwError "Unexpected import {mod.module}"
+    unless mod.module == `math.MagicStateSpectra do continue
     for name in data.constNames, decl in data.constants do
       if let .axiomInfo _ := decl then throwError "New axiom {name}"
       for ax in ← collectAxioms name do
@@ -25,4 +25,4 @@ run_cmd do
           throwError "{name} depends on {ax}"
       nDecls := nDecls + 1
   if nDecls == 0 then throwError "Missing magic-state proofs"
-  logInfo m!"Audited {nDecls} problem declarations"
+  logInfo m!"Audited {nDecls} magic-state declarations"

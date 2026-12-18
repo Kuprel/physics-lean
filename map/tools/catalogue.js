@@ -2,7 +2,7 @@ const fs = require('node:fs'), path = require('node:path');
 const { proofTargets } = require('../ids');
 const targets = new Map();
 for (const layer of ['math', 'math/yang-mills', 'physics']) {
-  const targetFile = 'lean/problems/' + layer + '/UnsolvedTargets.lean';
+  const targetFile = 'lean/' + layer + '/UnsolvedTargets.lean';
   const lines = fs.readFileSync(path.join(__dirname, '../..', targetFile), 'utf8').split(/\r?\n/);
   const namespaces = [];
   lines.forEach((line, i) => {

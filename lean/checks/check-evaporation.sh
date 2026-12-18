@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Build the actual imported modules and check the open-target bridges
-# without overwriting any existing UnsolvedTargets.olean.
+# Build the actual imported modules and check the open-target bridges.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
@@ -25,17 +24,12 @@ modules=()
 while IFS= read -r name; do
   modules+=("$name")
 done < <(awk '$1 == "import" && $2 ~ /^(math|physics)\./ {print $2}' \
-  problems/{math,physics}/UnsolvedTargets.lean problems/math/EvaporationCountermodel.lean "${checks[@]}" | sort -u)
-lake build "${modules[@]}"
+  "${checks[@]}" | sort -u)
+lake build math.UnsolvedTargets physics.UnsolvedTargets "${modules[@]}"
 
 scratch=$(mktemp -d "$PWD/.lake/evaporation-check.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
-export LEAN_PATH="$scratch:$(lake env printenv LEAN_PATH)"
-mkdir -p "$scratch/problems/"{math,physics}
-lean -o "$scratch/problems/math/EvaporationCountermodel.olean" problems/math/EvaporationCountermodel.lean
-for part in math physics; do
-  lean -o "$scratch/problems/$part/UnsolvedTargets.olean" "problems/$part/UnsolvedTargets.lean"
-done
+export LEAN_PATH="$(lake env printenv LEAN_PATH)"
 check_evaporation_file() {
   printf '\nChecking %s\n' "$1"
   lean -DwarningAsError=true "$1" | tee "$scratch/result"

@@ -590,6 +590,7 @@ import math.EvaporationApparatus
 import math.EvaporationChannel
 import math.EvaporationCollapse
 import math.EvaporationCompression
+import math.EvaporationCountermodel
 import math.EvaporationDecoupling
 import math.EvaporationDensity
 import math.EvaporationDynamics
@@ -1159,6 +1160,7 @@ import math.LorenzCauchy
 import math.Lovelock
 import math.LovelockAffinity
 import math.LovelockFrame
+import math.MagicStateSpectra
 import math.MagneticResponse
 import math.MagneticTrace
 import math.MajoranaCharge
@@ -2467,6 +2469,7 @@ import math.UnsharpLaboratory
 import math.UnsharpObservations
 import math.UnsharpObstruction
 import math.UnsharpReadout
+import math.UnsolvedTargets
 import math.UpperNullEntropy
 import math.VacuumAlgebra
 import math.VacuumBoundary

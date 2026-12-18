@@ -57,7 +57,6 @@ import math.GravitonDispersion
 /-!
 # Verified statements removed from the MATH SOLVED queue
 
-The order follows the proof index in problems/math/solved.
 Run `lake env lean checks/CheckSolvedMath.lean` after building its imports.
 -/
 

@@ -1,7 +1,7 @@
 import math.SheetSignal
 import math.SignalBudget
 import math.ResetGlobal
-import problems.physics.UnsolvedTargets
+import physics.UnsolvedTargets
 
 /-!
 # Scope of the noisy light-sheet claim
@@ -12,7 +12,7 @@ confined to the sheet. A single vacuum and two local resets determine
 both the detector statistics and the source of the focusing equation.
 
 In the Lean directory, after building the imported Theory modules,
-compile the targets with `lake build problems.physics.UnsolvedTargets`
+compile the targets with `lake build physics.UnsolvedTargets`
 and run `lake env lean checks/CheckSheetSignal.lean`.
 -/
 

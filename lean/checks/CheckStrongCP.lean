@@ -1,4 +1,4 @@
-import problems.math.UnsolvedTargets
+import math.UnsolvedTargets
 import math.FamilyQuartets
 import math.ThetaRotor
 
