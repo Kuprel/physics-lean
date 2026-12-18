@@ -81,6 +81,7 @@ import math.Apart
 import math.ApproximateDiscrimination
 import math.ArakiEntropy
 import math.AreaCapacity
+import math.AreaCone
 import math.ArrayReadings
 import math.AsymptoticDictionary
 import math.AsymptoticGap
@@ -448,6 +449,7 @@ import math.CurvedSpacetimeMaxwell
 import math.CurvedVariation
 import math.CutBalance
 import math.CutFlux
+import math.CutInformation
 import math.CutPropagation
 import math.CutPurification
 import math.CutStateInvariance
@@ -580,6 +582,7 @@ import math.EntropyArrays
 import math.EntropyBalance
 import math.EntropyContinuity
 import math.EntropyMixing
+import math.EntropyObstruction
 import math.EntropyReadings
 import math.EntropyResolvent
 import math.EntropyRigidity
@@ -1021,6 +1024,7 @@ import math.Imprimitivity
 import math.InclusiveDecay
 import math.InertialWorldlines
 import math.InfinitesimalChart
+import math.IngletonBound
 import math.IntensityAction
 import math.InteractingStatistics
 import math.InteractionGraph
@@ -1886,12 +1890,15 @@ import math.ReferenceLocality
 import math.RegionLimit
 import math.RegionProducts
 import math.RegisterCalibration
+import math.RegisterEntropy
+import math.RegisterInformation
 import math.RegisterInteractions
 import math.RegisterLocality
 import math.RegisterModel
 import math.RegisterObservations
 import math.RegisterPair
 import math.RegisterProbes
+import math.RegisterPurification
 import math.RegisterReadout
 import math.RegisterRegion
 import math.RegisterSynthesis
@@ -2736,4 +2743,5 @@ import math.YukawaSimple
 import math.YukawaSource
 import math.YukawaSpectrum
 import math.ZeroMode
+import math.ZhangYeung
 import math.ZonalDerivatives

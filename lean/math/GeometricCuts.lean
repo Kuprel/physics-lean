@@ -72,32 +72,10 @@ theorem regroup_area (hx : M.valid x) (hy : M.valid y) (hz : M.valid z) :
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_left (by exact_mod_cast mmi_bits i j) (hw i j)
 
-theorem monogamy (A B' C : B → Bool)
-    (ab : ∀ i, (A i && B' i) = false) (ac : ∀ i, (A i && C i) = false)
-    (bc : ∀ i, (B' i && C i) = false) :
-    M.entropy A + M.entropy B' + M.entropy C + M.entropy (fun b => A b || B' b || C b) ≤
-      M.entropy (fun b => A b || B' b) + M.entropy (fun b => A b || C b) +
-        M.entropy (fun b => B' b || C b) := by
-  obtain ⟨x,hxb,hx,vx⟩ := M.minimum (fun b => A b || B' b)
-  obtain ⟨y,hyb,hy,vy⟩ := M.minimum (fun b => A b || C b)
-  obtain ⟨z,hzb,hz,vz⟩ := M.minimum (fun b => B' b || C b)
-  let p := code x y z
-  have atBoundary (i : B) : aOnly (p (M.boundary i)) = A i ∧ bOnly (p (M.boundary i)) = B' i ∧
-      cOnly (p (M.boundary i)) = C i ∧ union3 (p (M.boundary i)) = (A i || B' i || C i) := by
-    have e : p (M.boundary i) = (A i || B' i, A i || C i, B' i || C i) :=
-      Prod.ext (congrFun hxb i) (Prod.ext (congrFun hyb i) (congrFun hzb i))
-    rw [e]
-    exact labels _ _ _ (ab i) (ac i) (bc i)
-  have bnd := add_le_add (add_le_add (add_le_add (M.lower (aOnly ∘ p) (M.regroup vx vy vz aOnly))
-    (M.lower (bOnly ∘ p) (M.regroup vx vy vz bOnly)))
-    (M.lower (cOnly ∘ p) (M.regroup vx vy vz cOnly)))
-    (M.lower (union3 ∘ p) (M.regroup vx vy vz union3))
-  rw [show (aOnly ∘ p) ∘ M.boundary = A from funext fun i => (atBoundary i).1,
-    show (bOnly ∘ p) ∘ M.boundary = B' from funext fun i => (atBoundary i).2.1,
-    show (cOnly ∘ p) ∘ M.boundary = C from funext fun i => (atBoundary i).2.2.1,
-    show (union3 ∘ p) ∘ M.boundary = (fun i => A i || B' i || C i) from
-      funext fun i => (atBoundary i).2.2.2] at bnd
-  rw [← hx,← hy,← hz]
-  exact bnd.trans (M.regroup_area vx vy vz)
+theorem monogamy : Monogamous M.entropy :=
+  monogamy_of_regrouping M.boundary M.entropy (fun x => M.H.real (M.surface x)) M.valid M.minimum
+    (fun _ _ _ hx hy hz f => M.lower _ (M.regroup hx hy hz f))
+    (fun _ _ _ hx hy hz => M.regroup_area hx hy hz)
+
 end
 end Theory.HomologyCuts.SurfaceCuts

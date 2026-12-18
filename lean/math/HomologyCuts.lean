@@ -38,20 +38,27 @@ theorem ssa_bits : ∀ p q : Bits,
 
 variable {V B : Type*}
 
+theorem submodular_of_interfaces {a : (V → Bool) → ℝ} {x y : V → Bool}
+    (h : ∃ w : Bits → Bits → ℝ, (∀ i j, 0 ≤ w i j) ∧
+      ∀ f, a (f ∘ code x y y) = cost w f) :
+    a (meet ∘ code x y y) + a (join ∘ code x y y) ≤ a x + a y := by
+  obtain ⟨w,hw,h⟩ := h
+  rw [h meet, h join, show a x = _ from h first,
+    show a y = _ from h second]
+  simp only [cost, ← Finset.sum_add_distrib, ← mul_add]
+  exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+    mul_le_mul_of_nonneg_left (by exact_mod_cast ssa_bits i j) (hw i j)
+
 /-- Submodularity, equivalent to strong subadditivity for overlapping regions. -/
 theorem strong_subadditivity (M : Model V B) (R S : B → Bool) :
     M.entropy (fun b => R b && S b) + M.entropy (fun b => R b || S b) ≤
       M.entropy R + M.entropy S := by
   obtain ⟨x,rfl,hx⟩ := M.minimum R
   obtain ⟨y,rfl,hy⟩ := M.minimum S
-  obtain ⟨w,hw,h⟩ := M.interfaces x y y
   let p := code x y y
   refine (add_le_add (M.lower (meet ∘ p)) (M.lower (join ∘ p))).trans ?_
-  rw [← hx, ← hy, h meet, h join, show M.area x = _ from h first,
-    show M.area y = _ from h second]
-  simp only [cost, ← Finset.sum_add_distrib, ← mul_add]
-  exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
-    mul_le_mul_of_nonneg_left (by exact_mod_cast ssa_bits i j) (hw i j)
+  rw [← hx, ← hy]
+  exact submodular_of_interfaces (M.interfaces x y y)
 
 def aOnly (q : Bits) := first q && second q && !third q
 def bOnly (q : Bits) := first q && !second q && third q
@@ -68,37 +75,71 @@ theorem labels : ∀ a b c : Bool, (a && b) = false → (a && c) = false → (b 
     let q := (a || b, a || c, b || c)
     aOnly q = a ∧ bOnly q = b ∧ cOnly q = c ∧ union3 q = (a || b || c) := by decide
 
-theorem monogamy (M : Model V B) (A B' C : B → Bool)
-    (ab : ∀ i, (A i && B' i) = false) (ac : ∀ i, (A i && C i) = false)
-    (bc : ∀ i, (B' i && C i) = false) :
-    M.entropy A + M.entropy B' + M.entropy C + M.entropy (fun b => A b || B' b || C b) ≤
-      M.entropy (fun b => A b || B' b) + M.entropy (fun b => A b || C b) +
-        M.entropy (fun b => B' b || C b) := by
-  obtain ⟨x,hxb,hx⟩ := M.minimum (fun b => A b || B' b)
-  obtain ⟨y,hyb,hy⟩ := M.minimum (fun b => A b || C b)
-  obtain ⟨z,hzb,hz⟩ := M.minimum (fun b => B' b || C b)
-  obtain ⟨w,hw,h⟩ := M.interfaces x y z
+/-- Monogamy of mutual information on disjoint boundary regions. -/
+def Monogamous (S : (B → Bool) → ℝ) : Prop :=
+  ∀ (A B' C : B → Bool)
+    (_ab : ∀ i, (A i && B' i) = false) (_ac : ∀ i, (A i && C i) = false)
+    (_bc : ∀ i, (B' i && C i) = false),
+    S A + S B' + S C + S (fun b => A b || B' b || C b) ≤
+      S (fun b => A b || B' b) + S (fun b => A b || C b) +
+        S (fun b => B' b || C b)
+
+def RegroupBound (a : (V → Bool) → ℝ) (x y z : V → Bool) : Prop :=
   let p := code x y z
-  have atBoundary (i : B) : aOnly (p (M.boundary i)) = A i ∧ bOnly (p (M.boundary i)) = B' i ∧
-      cOnly (p (M.boundary i)) = C i ∧ union3 (p (M.boundary i)) = (A i || B' i || C i) := by
-    have e : p (M.boundary i) = (A i || B' i, A i || C i, B' i || C i) :=
-      Prod.ext (congrFun hxb i) (Prod.ext (congrFun hyb i) (congrFun hzb i))
-    rw [e]
-    exact labels _ _ _ (ab i) (ac i) (bc i)
-  have bnd := add_le_add (add_le_add (add_le_add (M.lower (aOnly ∘ p))
-    (M.lower (bOnly ∘ p))) (M.lower (cOnly ∘ p))) (M.lower (union3 ∘ p))
-  rw [show (aOnly ∘ p) ∘ M.boundary = A from funext fun i => (atBoundary i).1,
-    show (bOnly ∘ p) ∘ M.boundary = B' from funext fun i => (atBoundary i).2.1,
-    show (cOnly ∘ p) ∘ M.boundary = C from funext fun i => (atBoundary i).2.2.1,
-    show (union3 ∘ p) ∘ M.boundary = (fun i => A i || B' i || C i) from
-      funext fun i => (atBoundary i).2.2.2] at bnd
-  refine bnd.trans ?_
-  rw [← hx, ← hy, ← hz, h aOnly, h bOnly, h cOnly, h union3,
-    show M.area x = _ from h first, show M.area y = _ from h second,
-    show M.area z = _ from h third]
+  a (aOnly ∘ p) + a (bOnly ∘ p) + a (cOnly ∘ p) + a (union3 ∘ p) ≤
+    a x + a y + a z
+
+theorem regroup_of_interfaces {a : (V → Bool) → ℝ} {x y z : V → Bool}
+    (h : ∃ w : Bits → Bits → ℝ, (∀ i j, 0 ≤ w i j) ∧
+      ∀ f, a (f ∘ code x y z) = cost w f) : RegroupBound a x y z := by
+  obtain ⟨w,hw,h⟩ := h
+  unfold RegroupBound
+  dsimp only
+  rw [h aOnly, h bOnly, h cOnly, h union3,
+    show a x = _ from h first, show a y = _ from h second,
+    show a z = _ from h third]
   simp only [cost, ← Finset.sum_add_distrib, ← mul_add]
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_left (by exact_mod_cast mmi_bits i j) (hw i j)
+
+/-- The same comparison works for discrete weights, continuum regulators
+and geometric area. Only the proof of the regrouping estimate changes. -/
+theorem monogamy_of_regrouping (boundary : B → V) (S : (B → Bool) → ℝ)
+    (a : (V → Bool) → ℝ) (valid : (V → Bool) → Prop)
+    (minimum : ∀ R, ∃ x, x ∘ boundary = R ∧ a x = S R ∧ valid x)
+    (lower : ∀ x y z, valid x → valid y → valid z → ∀ f : Bits → Bool,
+      S ((f ∘ code x y z) ∘ boundary) ≤ a (f ∘ code x y z))
+    (bound : ∀ x y z, valid x → valid y → valid z → RegroupBound a x y z) :
+    Monogamous S := by
+  intro A B' C ab ac bc
+  obtain ⟨x,hxb,hx,vx⟩ := minimum (fun b => A b || B' b)
+  obtain ⟨y,hyb,hy,vy⟩ := minimum (fun b => A b || C b)
+  obtain ⟨z,hzb,hz,vz⟩ := minimum (fun b => B' b || C b)
+  let p := code x y z
+  have atBoundary (i : B) : aOnly (p (boundary i)) = A i ∧ bOnly (p (boundary i)) = B' i ∧
+      cOnly (p (boundary i)) = C i ∧ union3 (p (boundary i)) = (A i || B' i || C i) := by
+    have e : p (boundary i) = (A i || B' i, A i || C i, B' i || C i) :=
+      Prod.ext (congrFun hxb i) (Prod.ext (congrFun hyb i) (congrFun hzb i))
+    rw [e]
+    exact labels _ _ _ (ab i) (ac i) (bc i)
+  have h := lower x y z vx vy vz
+  have bnd := add_le_add (add_le_add (add_le_add (h aOnly)
+    (h bOnly)) (h cOnly)) (h union3)
+  rw [show (aOnly ∘ p) ∘ boundary = A from funext fun i => (atBoundary i).1,
+    show (bOnly ∘ p) ∘ boundary = B' from funext fun i => (atBoundary i).2.1,
+    show (cOnly ∘ p) ∘ boundary = C from funext fun i => (atBoundary i).2.2.1,
+    show (union3 ∘ p) ∘ boundary = (fun i => A i || B' i || C i) from
+      funext fun i => (atBoundary i).2.2.2] at bnd
+  rw [← hx,← hy,← hz]
+  exact bnd.trans (bound x y z vx vy vz)
+
+theorem monogamy (M : Model V B) : Monogamous M.entropy :=
+  monogamy_of_regrouping M.boundary M.entropy M.area (fun _ => True)
+    (fun R => by
+      obtain ⟨x,p,q⟩ := M.minimum R
+      exact ⟨x,p,q,trivial⟩)
+    (fun _ _ _ _ _ _ _ => M.lower _)
+    (fun x y z _ _ _ => regroup_of_interfaces (M.interfaces x y z))
 
 /-- Every finite weighted cell decomposition with marked boundary cells
 gives a model. Each edge counts one interface patch and has two endpoints. -/
