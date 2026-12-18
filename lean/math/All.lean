@@ -2722,6 +2722,7 @@ import math.WilsonRates
 import math.WilsonRatios
 import math.WilsonRectangle
 import math.WilsonReflection
+import math.WilsonRegions
 import math.WilsonReplica
 import math.WilsonResampling
 import math.WilsonRigidity
