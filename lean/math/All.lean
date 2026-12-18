@@ -2626,6 +2626,7 @@ import math.WilsonSlide
 import math.WilsonSlope
 import math.WilsonSlots
 import math.WilsonSpectrum
+import math.WilsonSpin
 import math.WilsonSubdivision
 import math.WilsonTiles
 import math.WilsonTime
