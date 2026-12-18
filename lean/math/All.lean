@@ -2559,6 +2559,7 @@ import math.WilsonMoments
 import math.WilsonPatches
 import math.WilsonPath
 import math.WilsonPlaquette
+import math.WilsonPolarization
 import math.WilsonPurity
 import math.WilsonRates
 import math.WilsonRectangle
