@@ -6,6 +6,16 @@ fs.readFileSync(path.join(__dirname, '../../lean/UnsolvedTargets.lean'), 'utf8')
   if (match) targets.set(match[1], i + 1);
 });
 
+// Keep the catalogue section keys used by previous snapshots. Normalize
+// headings only, leaving task bodies, line numbers and sorting output intact.
+const headingAliases = new Map([
+  ['MATH SOLVED', 'SOLVED PURE'], ['MATH UNSOLVED', 'UNSOLVED PURE'],
+  ['PHYSICS SOLVED', 'SOLVED'], ['PHYSICS UNSOLVED', 'UNSOLVED'],
+  ['SOLVED PHYSICS', 'SOLVED'], ['UNSOLVED PHYSICS', 'UNSOLVED'],
+  ['OTHER SOLVED', 'SOLVED']
+]);
+const headingKey = line => headingAliases.get(line) ?? line;
+
 function proofText(body) {
   const task = {};
   task.text = body.join(' ');
@@ -44,14 +54,15 @@ function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
   const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
   // Earlier versions had one section for each kind of task.
-  const present = sections.filter(s => !s.endsWith(' Pure') || lines.includes(s.toUpperCase()));
+  const keys = lines.map(headingKey);
+  const present = sections.filter(s => !s.endsWith(' Pure') || keys.includes(s.toUpperCase()));
   const headings = present.map(s => s.toUpperCase());
-  const first = lines.find(Boolean);
+  const first = keys.find(Boolean);
   let section, next = first === 'SOLVED' || first === 'SOLVED PURE' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line) continue;
-    const heading = line === 'OTHER SOLVED' ? 'SOLVED' : line;
+    const heading = keys[i];
     if (headings.includes(heading)) {
       if (heading !== headings[next]) throw Error('Unexpected TODO section at line ' + (i + 1) + ': ' + line);
       section = present[next++];
@@ -154,14 +165,14 @@ function checkBranches(branches, nodes) {
 
 function todoCounts(text, nodes) {
   if (text == null) return { open: null, done: null, proofs: null, unsolved: null };
-  const lines = text.split(/\r?\n/);
+  const lines = text.split(/\r?\n/).map(headingKey);
   // Each task starts with a map ID on its own line. Older revisions used
   // inline IDs, plain-text labels or Markdown checkboxes.
   const labels = /^(?:OPEN  |DONE  |- \[[ x]\])/m.test(text);
   const ids = new Set((nodes || []).map(n => n.id));
   // A TODO revision can introduce IDs before the corresponding map commit.
   // Count its indented entries independently. readTasks checks all live IDs.
-  const solved = lines.findIndex(l => l === 'SOLVED' || l === 'SOLVED PURE' || l === 'OTHER SOLVED');
+  const solved = lines.findIndex(l => l === 'SOLVED' || l === 'SOLVED PURE');
   const startsSolved = ['SOLVED', 'SOLVED PURE'].includes(lines.find(Boolean));
   const structured = startsSolved || (solved >= 0 && (lines.includes('ASSUMPTIONS') || lines.includes('CRITICAL PATH')));
   const isTask = (line, i) => structured
@@ -211,7 +222,7 @@ function orderAssumptions(text, tasks, model) {
   if (inputs.length < 2) return text;
   const count = new Map(model.debts.filter(d => d.type === 'as').map(d => [d.id, d.blocks.length]));
   const lines = text.split('\n');
-  const start = inputs[0].line - 1, end = lines.findIndex(l => /^SOLVED( PURE)?$/.test(l.trimEnd()));
+  const start = inputs[0].line - 1, end = lines.findIndex(l => /^SOLVED( PURE)?$/.test(headingKey(l.trimEnd())));
   const blocks = inputs.map(({ parent, line }, i) => ({
     size: count.get(parent) || 0,
     text: lines.slice(line - 1, inputs[i + 1] ? inputs[i + 1].line - 1 : end)
@@ -221,8 +232,8 @@ function orderAssumptions(text, tasks, model) {
 }
 
 // The proof graph imposes precedence, including prerequisites connected
-// through results outside this section. The file gives the estimated order
-// of difficulty for Solved Pure. Only Solved ranks by research links.
+// through results outside this section. Solved Pure keeps the order in
+// todo.txt among ready tasks. Only Solved ranks by research links.
 function orderSolved(text, tasks, model) {
   // Reordering within a section preserves the line offsets of later sections.
   for (const section of ['Solved Pure', 'Solved'])
@@ -237,7 +248,7 @@ function orderSection(text, tasks, model, section) {
   const questions = byReach ? tasks.filter(t => t.id) : [];
   const parents = new Set(solved.map(t => t.parent));
   const lines = text.split('\n');
-  const end = lines.findIndex((line, i) => i >= solved.at(-1).line && /^(UN)?SOLVED( PURE)?\r?$/.test(line));
+  const end = lines.findIndex((line, i) => i >= solved.at(-1).line && /^(UN)?SOLVED( PURE)?$/.test(headingKey(line.trimEnd())));
   if (end < 0) throw Error('Missing heading after ' + section);
   const blocks = solved.map((t, i) => {
     const { ancestors, descendants } = model.info[t.parent];

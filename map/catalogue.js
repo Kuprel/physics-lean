@@ -238,7 +238,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           if (name === proofSections.assumptions)
             html += '<p class="explain">Assumptions required by the most results come first. Each result counts once, including indirect dependencies. The order matches the <a href="status/#ledger">Status table</a>.</p>';
           if (name === proofSections['solved-pure'])
-            html += '<p class="explain">Prerequisites come first. Among tasks ready to begin, the easiest to formalize in Lean come first.</p>';
+            html += '<p class="explain">The list starts with shared prerequisites and moves from general results to specialized applications.</p>';
           if (name === proofSections.solved)
             html += '<p class="explain">Within this section, prerequisites come first. Among ready topics, those supporting more open questions rank higher.</p>';
           html += '<ol class="ranked-tasks">' + entries.map(t =>
@@ -254,8 +254,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         for (const name of labels) {
           const entries = rows.filter(t => t.section === name);
           if (!entries.length) continue;
-          html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>` +
-            `<div class="work-items">${entries.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;
+          html += `<h3 class="todo-heading">${esc(name)} <span>${entries.length}</span></h3>`;
+          if (name === questionSections['unsolved-pure'])
+            html += '<p class="explain">Questions run from easiest to hardest by the estimated work to prove or disprove each statement.</p>';
+          html += `<div class="work-items">${entries.map(t => taskCard(t, single && t.id === target)).join('')}</div>`;
         }
       }
       results.innerHTML = html;

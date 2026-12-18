@@ -1,5 +1,17 @@
-SOLVED PURE
+MATH SOLVED
 ===========
+
+entropy-to-record-count
+  For an independent identically distributed finite-alphabet source, typical-set
+  codes achieve vanishing error above the Shannon entropy rate. No code does so
+  below it.
+
+uncertainty-relation
+  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
+    Weyl representation is unitarily equivalent to the Schrödinger representation.
+  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
+    functions. Their closures have maximal multiplication and weak-derivative
+    domains and generate phase shifts and translations.
 
 single-measurement-outcome
   For orthogonal pointer projectors Pᵢ summing to I and a channel with Kraus
@@ -7,10 +19,10 @@ single-measurement-outcome
   for all i,j. With two positive Born weights the unconditioned record is
   supported in no single slot.
 
-entropy-to-record-count
-  For an independent identically distributed finite-alphabet source, typical-set
-  codes achieve vanishing error above the Shannon entropy rate. No code does so
-  below it.
+conditional-entropy
+  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
+  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
+  entanglement attain zero on both sides.
 
 capture-record-bound
   For a unitary system–bath interaction with initial Gibbs bath marginal τ at
@@ -19,22 +31,10 @@ capture-record-bound
   heat bound is sharp iff the final state is a product with unchanged bath
   marginal.
 
-superposed-causal-orders
-  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
-  distinguish coherent |+⟩ control from the equal incoherent mixture. After
-  dephasing, each branch’s earlier statistics are independent of the later
-  instrument. Instruments on spacelike tensor factors preserve the other lab’s
-  marginal.
-
-horizon-bound-equality
-  A two-level memory admits erasure by a sequence of thermal qubits with a
-  finite-step excess heat bound tending to zero in the quasistatic limit taken
-  before the zero-error limit.
-
-fixed-bit-density-obstruction
-  For n uniform independent bits encoded in m qubits with per-bit error at most ε
-  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
-  (1+1/√2)/2.
+strong-subadditivity
+  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
+  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
+  B alone reconstructs ABC from AB.
 
 measurement-disturbance
   - Repeatable sharp instruments preserve their outcome subspaces. Nondisturbance
@@ -47,53 +47,10 @@ measurement-disturbance
     e^(−γt), the off-diagonal magnitude is multiplied by e^(−γt) and record trace
     distance is √(1−e^(−2γt)).
 
-conditional-entropy
-  For orthonormal bases X,Z on A with c = maxᵢⱼ |⟨xᵢ|zⱼ⟩|² and quantum memory B,
-  H(X|B)+H(Z|B) ≥ −log c + H(A|B). Mutually unbiased bases and maximal
-  entanglement attain zero on both sides.
-
-strong-subadditivity
-  For states ρ,σ with finite relative entropy, a channel preserves D(ρ∥σ) iff its
-  Petz map for σ recovers both states. In particular I(A,C|B) = 0 iff recovery on
-  B alone reconstructs ABC from AB.
-
-tsirelson-bound
-  Maximal CHSH violation fixes the singlet and effective measurements up to local
-  isometries and auxiliary systems. The extraction error admits a bound tending to
-  zero with the CHSH deficit.
-
 universal-two-qubit-interactions
   Every finite qubit unitary has an exact decomposition into one-qubit gates and
   controlled flips and a bounded-error approximation over a specified finite
   universal gate set.
-
-ads-killing-fields
-  For the global AdS₃ hyperboloid identified with SL(2,ℝ), the two sl₂ actions
-  integrate to (g,h)·x = gxh⁻¹ with kernel {(I,I),(−I,−I)}. On the universal cover
-  the kernel is the diagonal copy of the covering group’s centre.
-
-particle-representation-equivalence
-  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
-  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
-  helicity-h representation W = hP.
-
-continuous-spin-labels
-  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
-  equal to the squared little-group orbit radius. Rotation weights give an
-  unbounded helicity tower.
-
-static-source-interaction
-  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
-  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
-  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
-  vacuum overlap exp(−‖α‖²/2).
-
-uncertainty-relation
-  - For finitely many canonical pairs at fixed ℏ ≠ 0, every regular irreducible
-    Weyl representation is unitarily equivalent to the Schrödinger representation.
-  - Position and momentum on Euclidean L² are essentially self-adjoint on Schwartz
-    functions. Their closures have maximal multiplication and weak-derivative
-    domains and generate phase shifts and translations.
 
 position-momentum-uncertainty
   A normalized pure state on the line with finite position and momentum variances
@@ -110,8 +67,59 @@ schrodinger-wave-equation
     and position variance Var[x cos(ωt) + p sin(ωt)/(mω)] evaluated in the initial
     state.
 
-UNSOLVED PURE
+particle-representation-equivalence
+  With signature (+,−,−,−) and ℏ = c = 1, the Pauli–Lubanski vector obeys W² =
+  −m²s(s+1) on the massive spin-s irreducible representation. On a massless
+  helicity-h representation W = hP.
+
+static-source-interaction
+  For finitely many modes with energies Eⱼ > 0 and H = ∑ⱼ(Eⱼaⱼ†aⱼ + fⱼaⱼ† +
+  conj(fⱼ)aⱼ), Weyl displacement by αⱼ = −fⱼ/Eⱼ preserves the Hamiltonian domain
+  and diagonalizes H. The coherent ground state |α⟩ has energy −∑ⱼ|fⱼ|²/Eⱼ and
+  vacuum overlap exp(−‖α‖²/2).
+
+tsirelson-bound
+  Maximal CHSH violation fixes the singlet and effective measurements up to local
+  isometries and auxiliary systems. The extraction error admits a bound tending to
+  zero with the CHSH deficit.
+
+superposed-causal-orders
+  For a control qubit selecting VU or UV on a finite target, U = X and V = Z
+  distinguish coherent |+⟩ control from the equal incoherent mixture. After
+  dephasing, each branch’s earlier statistics are independent of the later
+  instrument. Instruments on spacelike tensor factors preserve the other lab’s
+  marginal.
+
+continuous-spin-labels
+  For a continuous-spin representation the Pauli–Lubanski invariant has magnitude
+  equal to the squared little-group orbit radius. Rotation weights give an
+  unbounded helicity tower.
+
+ads-killing-fields
+  For the global AdS₃ hyperboloid identified with SL(2,ℝ), the two sl₂ actions
+  integrate to (g,h)·x = gxh⁻¹ with kernel {(I,I),(−I,−I)}. On the universal cover
+  the kernel is the diagonal copy of the covering group’s centre.
+
+fixed-bit-density-obstruction
+  For n uniform independent bits encoded in m qubits with per-bit error at most ε
+  ≤ 1/2, m ≥ n(1−h₂(ε)). Two bits fit in one qubit with per-bit success
+  (1+1/√2)/2.
+
+horizon-bound-equality
+  A two-level memory admits erasure by a sequence of thermal qubits with a
+  finite-step excess heat bound tending to zero in the quasistatic limit taken
+  before the zero-error limit.
+
+MATH UNSOLVED
 =============
+
+magic-state-threshold
+  Can a Clifford circuit distil a cleaner magic state at the noise threshold
+  of the five-qubit protocol? Let A = X + Y + Z for the Pauli matrices and
+  ρ = (I + A/√7)/2. There exist n ≥ 1 and an n-qubit Clifford unitary U such
+  that applying U to ρ⊗ⁿ and projecting the last n−1 qubits onto the all-zero
+  word leaves an unnormalized first qubit σ with tr σ > 0 and
+  √7 tr(Aσ) > 3 tr σ.
 
 quantum-zhang-yeung
   For every finite density matrix on ABCD, the reduced von Neumann entropies
@@ -131,13 +139,23 @@ hrt-inequalities
   Hubeny–Rangamani–Takayanagi vectors in time-dependent asymptotically AdS
   spacetimes satisfying null convergence.
 
-depolarizing-capacity
-  A qubit channel applies I, X, Y, Z independently with probabilities 1−q, q/3,
-  q/3, q/3. The supremum of q ∈ [0,3/4] allowing positive unassisted quantum
-  capacity is 1/4. Positive capacity means that for some r > 0, trace-preserving
-  completely positive codes transmit at least rn qubits in n uses for all large n
-  with entanglement fidelity tending to 1, without side channels or shared
-  entanglement.
+toric-code-threshold
+  Can the toric code suppress logical errors at a 10.8% phase error rate?
+  On the L × L square torus let each edge independently suffer a Z error
+  with probability 27/250. Let E be the resulting edge chain over 𝔽₂.
+  There are decoders D_L using only the exact vertex syndrome ∂₁E such that
+  Pr[E + D_L(∂₁E) ∉ im ∂₂] → 0 as L → ∞, where ∂₂ maps each face to its
+  boundary edges.
+
+kitaev-supersymmetry-restoration
+  At what interaction strength does a chain of Majorana fermions recover
+  supersymmetry? On a ring of L ≥ 3 sites let bⱼ,cⱼ be Hermitian Majorana
+  operators on L fermion modes. Each squares to I and distinct operators
+  anticommute. With indices modulo L and 0 ≤ α ≤ 1/2, set
+  Q_L(α) = ∑ⱼ [(1−α)bⱼ + iα bⱼ bⱼ₊₁ cⱼ] and H_L(α) = Q_L(α)²/2.
+  Prove that e(α) = lim_{L→∞} λ_min(H_L(α))/L exists throughout this interval
+  and there is an α_c strictly between 0.46 and 0.47 such that e(α) > 0 for
+  α < α_c and e(α) = 0 for α ≥ α_c.
 
 atomic-radiative-decay
   For sufficiently weak coupling, the one-electron Pauli–Fierz Hamiltonian with
@@ -147,59 +165,19 @@ atomic-radiative-decay
   subthreshold spectral subspace after closure, without a separate soft-photon
   bound.
 
+depolarizing-capacity
+  A qubit channel applies I, X, Y, Z independently with probabilities 1−q, q/3,
+  q/3, q/3. The supremum of q ∈ [0,3/4] allowing positive unassisted quantum
+  capacity is 1/4. Positive capacity means that for some r > 0, trace-preserving
+  completely positive codes transmit at least rn qubits in n uses for all large n
+  with entanglement fidelity tending to 1, without side channels or shared
+  entanglement.
+
 many-copy-nonlocality
   For every finite entangled bipartite state ρ there exist n ≥ 1 and finite local
   measurement families on ρ⊗ⁿ whose joint table lies outside the convex hull of
   deterministic local responses. Each lab may measure its copies jointly, with no
   communication, discarded trials or additional shared state.
-
-critical-3d-ising-limit
-  For the zero-field critical nearest-neighbour Ising model on the infinite cubic
-  lattice, normalize the magnetization field to unit variance against a fixed
-  nonzero, nonnegative, smooth compactly supported test. Every sequence of
-  spacings tending to zero has the same non-Gaussian scaling limit. All separated
-  spin correlations are conformally covariant with one positive scaling dimension
-  and the connected four-point function is nonzero.
-
-qed-uv-completion
-  For noncompact lattice U(1) with one Wilson fermion, fixed charged mass
-  threshold m > 0 and reference distance r > 0, there exists a sequence of bare
-  parameters with spacing tending to zero and volume tending to infinity such that
-  all gauge-invariant correlators converge to a reflection-positive continuum
-  theory and 4πr²|F(r)| tends to a finite positive limit.
-
-yang-mills-gap
-  For every compact simple gauge group, construct a nontrivial pure quantum
-  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms. Its local fields
-  correspond to gauge-invariant polynomials in the curvature and its covariant
-  derivatives. Their short-distance correlations agree with the predictions of
-  asymptotic freedom and perturbative renormalization. The theory has a stress
-  tensor and an operator product expansion with the predicted short-distance
-  singularities. With vacuum energy zero, the Hamiltonian has nonnegative
-  spectrum, some positive spectral value and no spectrum in (0,Δ) for some Δ > 0.
-
-qcd-confinement
-  In the infinite-volume, zero-spacing limit of SU(3) lattice QCD with two
-  dynamical quarks of equal fixed positive renormalized mass, every finite-energy
-  asymptotic particle is a colour singlet. For the zero-momentum pion and nucleon
-  correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
-  bounds on the mass ratio.
-
-magic-state-threshold
-  Can a Clifford circuit distil a cleaner magic state at the noise threshold
-  of the five-qubit protocol? Let A = X + Y + Z for the Pauli matrices and
-  ρ = (I + A/√7)/2. There exist n ≥ 1 and an n-qubit Clifford unitary U such
-  that applying U to ρ⊗ⁿ and projecting the last n−1 qubits onto the all-zero
-  word leaves an unnormalized first qubit σ with tr σ > 0 and
-  √7 tr(Aσ) > 3 tr σ.
-
-toric-code-threshold
-  Can the toric code suppress logical errors at a 10.8% phase error rate?
-  On the L × L square torus let each edge independently suffer a Z error
-  with probability 27/250. Let E be the resulting edge chain over 𝔽₂.
-  There are decoders D_L using only the exact vertex syndrome ∂₁E such that
-  Pr[E + D_L(∂₁E) ∉ im ∂₂] → 0 as L → ∞, where ∂₂ maps each face to its
-  boundary edges.
 
 moore-read-gap
   Does the energy needed to excite the Moore-Read state stay bounded away
@@ -219,28 +197,13 @@ hubbard-d-wave-order
   Some δ > 0 satisfies tr(P_L D†D) ≥ δ L⁴ tr(P_L) for every sufficiently
   large such L.
 
-proton-decay-form-factor
-  If a new interaction can turn a proton into a positron and a neutral pion,
-  is the required strong-interaction amplitude nonzero? Take SU(3) lattice
-  QCD with the Wilson gauge action, overlap quarks, θ = 0, no electromagnetism
-  and positive u,d,s masses with m_u = m_d. Tune the light and strange masses
-  so that m_π/m_p → 135/938 and m_K/m_p → 495/938. For the colour singlet
-  O = ε_{abc}(u_aᵀ C P_R d_b) P_L u_c, use the same chiral normalization in
-  ⟨0|O|p⟩ = A P_L u_p and
-  ⟨π⁰(k)|O|p(p)⟩ = P_L [W₀(q²) + (γ·q/m_p) W₁(q²)] u_p, q = p − k.
-  Derive the on-shell form factors from the lattice correlation functions,
-  taking infinite volume before zero lattice spacing. Prove that this tuning
-  exists with A ≠ 0 and that m_p |W₀(0)| / |A| has a finite positive limit.
-
-kitaev-supersymmetry-restoration
-  At what interaction strength does a chain of Majorana fermions recover
-  supersymmetry? On a ring of L ≥ 3 sites let bⱼ,cⱼ be Hermitian Majorana
-  operators on L fermion modes. Each squares to I and distinct operators
-  anticommute. With indices modulo L and 0 ≤ α ≤ 1/2, set
-  Q_L(α) = ∑ⱼ [(1−α)bⱼ + iα bⱼ bⱼ₊₁ cⱼ] and H_L(α) = Q_L(α)²/2.
-  Prove that e(α) = lim_{L→∞} λ_min(H_L(α))/L exists throughout this interval
-  and there is an α_c strictly between 0.46 and 0.47 such that e(α) > 0 for
-  α < α_c and e(α) = 0 for α ≥ α_c.
+critical-3d-ising-limit
+  For the zero-field critical nearest-neighbour Ising model on the infinite cubic
+  lattice, normalize the magnetization field to unit variance against a fixed
+  nonzero, nonnegative, smooth compactly supported test. Every sequence of
+  spacings tending to zero has the same non-Gaussian scaling limit. All separated
+  spin correlations are conformally covariant with one positive scaling dimension
+  and the connected four-point function is nonzero.
 
 ikkt-three-extended-directions
   Can ten equivalent directions spontaneously separate into three large
@@ -262,8 +225,45 @@ bfss-thermal-energy
   lim_{T↓0} lim_{μ↓0} lim_{N→∞} E(N,μ,T)/(N² T^(14/5))
   = (9/14) [4¹³ · 15² · (π/7)¹⁴]^(1/5).
 
-SOLVED
-======
+qed-uv-completion
+  For noncompact lattice U(1) with one Wilson fermion, fixed charged mass
+  threshold m > 0 and reference distance r > 0, there exists a sequence of bare
+  parameters with spacing tending to zero and volume tending to infinity such that
+  all gauge-invariant correlators converge to a reflection-positive continuum
+  theory and 4πr²|F(r)| tends to a finite positive limit.
+
+yang-mills-gap
+  For every compact simple gauge group, construct a nontrivial pure quantum
+  Yang–Mills theory on ℝ⁴ satisfying the Wightman axioms. Its local fields
+  correspond to gauge-invariant polynomials in the curvature and its covariant
+  derivatives. Their short-distance correlations agree with the predictions of
+  asymptotic freedom and perturbative renormalization. The theory has a stress
+  tensor and an operator product expansion with the predicted short-distance
+  singularities. With vacuum energy zero, the Hamiltonian has nonnegative
+  spectrum, some positive spectral value and no spectrum in (0,Δ) for some Δ > 0.
+
+proton-decay-form-factor
+  If a new interaction can turn a proton into a positron and a neutral pion,
+  is the required strong-interaction amplitude nonzero? Take SU(3) lattice
+  QCD with the Wilson gauge action, overlap quarks, θ = 0, no electromagnetism
+  and positive u,d,s masses with m_u = m_d. Tune the light and strange masses
+  so that m_π/m_p → 135/938 and m_K/m_p → 495/938. For the colour singlet
+  O = ε_{abc}(u_aᵀ C P_R d_b) P_L u_c, use the same chiral normalization in
+  ⟨0|O|p⟩ = A P_L u_p and
+  ⟨π⁰(k)|O|p(p)⟩ = P_L [W₀(q²) + (γ·q/m_p) W₁(q²)] u_p, q = p − k.
+  Derive the on-shell form factors from the lattice correlation functions,
+  taking infinite volume before zero lattice spacing. Prove that this tuning
+  exists with A ≠ 0 and that m_p |W₀(0)| / |A| has a finite positive limit.
+
+qcd-confinement
+  In the infinite-volume, zero-spacing limit of SU(3) lattice QCD with two
+  dynamical quarks of equal fixed positive renormalized mass, every finite-energy
+  asymptotic particle is a colour singlet. For the zero-momentum pion and nucleon
+  correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
+  bounds on the mass ratio.
+
+PHYSICS SOLVED
+==============
 
 gauge-anomaly-cancellation
   - For one Dirac fermion in an external electromagnetic field, a
@@ -450,8 +450,8 @@ lorentz-force
 electron-g-factor
   The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).
 
-UNSOLVED
-========
+PHYSICS UNSOLVED
+================
 
 scalar-dark-matter
   For a real scalar S with symmetry S ↦ −S and Higgs coupling λS²|H|², there

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Orders Assumptions by use and Solved by relevance. Solved Pure uses the
-   difficulty order in todo.txt. Both solved sections respect prerequisites.
+/* Orders Assumptions by use and Solved by relevance. Solved Pure follows
+   todo.txt from foundations to applications. Both solved sections respect prerequisites.
    Writes map/status-data.js for the status page and the map's color modes.
    Run from the repository after python3 map/tools/leanindex.py and node map/tools/check.js:
      node map/tools/status.js

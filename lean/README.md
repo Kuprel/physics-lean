@@ -449,12 +449,18 @@ from open questions. Each group has a section for pure mathematics.
 
 * **Solved Pure** and **Solved** list established results. Within each section,
   put prerequisites first, even when the dependency runs through another
-  section. Rank ready topics by how many distinct open questions link to
-  the topic or a downstream result. Break ties by direct links, then by
-  downstream topics in the section. Keep the existing order for equal scores.
-* **Unsolved Pure** and **Unsolved** list open questions. Each has one red
-  map box. The numbered comments in the target file follow these two sections
-  in order.
+  section.
+  * In **MATH SOLVED** (Solved Pure), start with results that other entries
+    depend on, then move from general theorems to specialized applications.
+    The generator preserves this order among tasks whose prerequisites are ready.
+  * In **Solved**, rank ready topics by how many distinct open questions link
+    to the topic or a downstream result. Break ties by direct links, then by
+    downstream topics in the section. Keep the existing order for equal scores.
+* **Unsolved Pure** and **Unsolved** list open questions. In **MATH UNSOLVED**
+  (Unsolved Pure), rank them from easiest to hardest by the estimated work
+  to prove or disprove the full statement. Keep the numbered Lean comments
+  and the U numbers in the [map registry](../map/registry.js) in the same
+  order as the two open sections.
 
 Use **Pure** when the full task calls for only the three standard Lean
 axioms as sources. Ordinary mathematical hypotheses and definitions are

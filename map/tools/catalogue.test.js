@@ -67,7 +67,7 @@ test('history counts each TODO task even when its ID lands before its map node',
   assert.deepEqual(todoCounts(todo, [{ id: 'new-input' }]), expected);
 });
 
-test('Solved Pure keeps difficulty order among ready tasks while Solved ranks by research links', () => {
+test('Solved Pure keeps TODO order among ready tasks while Solved ranks by research links', () => {
   const nodes = ['easy', 'base', 'result', 'other', 'extra'].map(id => ({ id, k: 'pr' }));
   nodes.push({ id: 'q', k: 'op', t: 'Q', target: 'visibility', related: ['other'] },
     { id: 'r', k: 'op', t: 'R', target: 'manyCopyNonlocality', related: ['result'] });
@@ -76,8 +76,8 @@ test('Solved Pure keeps difficulty order among ready tasks while Solved ranks by
     ancestors: new Set(id === 'result' ? ['base'] : []),
     descendants: new Set(id === 'base' ? ['result'] : [])
   };
-  // Only the harder chain supports an open question. The easy task stays
-  // first, but the result still has to move behind its prerequisite.
+  // Only the chain supports an open question. The first task stays first,
+  // but the result still has to move behind its prerequisite.
   const text = ['SOLVED PURE', '===========', 'easy', '  Easy.', 'result', '  Result.', 'base', '  Base.', '',
     'UNSOLVED PURE', '=============', 'r', '  Another question.', '',
     'SOLVED', '======', 'extra', '  Extra.', 'other', '  Other.', '',
@@ -92,6 +92,15 @@ test('Solved Pure keeps difficulty order among ready tasks while Solved ranks by
   assert.deepEqual(todoCounts(ordered, nodes), {
     open: 7, done: 0, proofs: 5, unsolved: 2, critical: 0, assumptions: 0, solvedPure: 3, unsolvedPure: 1
   });
+  const current = value => value.replace(/^(UN)?SOLVED( PURE)?\n=+$/gm, (_, un, pure) => {
+    const title = (pure ? 'MATH ' : 'PHYSICS ') + (un || '') + 'SOLVED';
+    return title + '\n' + '='.repeat(title.length);
+  });
+  const renamed = current(text);
+  assert.deepEqual(parse(renamed), parse(text));
+  assert.deepEqual(todoCounts(renamed, nodes), todoCounts(text, nodes));
+  assert.equal(orderSolved(renamed, parse(renamed), model), current(ordered));
+  assert.equal(orderSolved(current(ordered), parse(current(ordered)), model), current(ordered));
   assert.throws(() => parse(text.replace('result\n', 'other\n')), /repeated TODO/);
   assert.throws(() => parse(text.replace('\nr\n', '\nq\n')), /Duplicate research/);
 });
@@ -109,7 +118,7 @@ test('theorem search keeps nearest ties across statements, definitions and proof
 test('the overview and TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'formal', 'status-data'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'registry', 'formal', 'status-data'])
     vm.runInContext(read(file + '.js'), ctx);
   const { MAP_NODES: nodes, MAP_BRANCHES: branches, MAP_TASKS: tasks, MAP_THEOREMS: rows,
     MAP_LEAN: lean, MAP_STATUS: status } = ctx.window;
@@ -123,6 +132,8 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.ok(nodes.every(n => !n.d?.some(id => visible.includes(id))));
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
+  for (const [i, task] of research.entries())
+    assert.equal(ctx.window.MAP_REGISTRY[task.id], 'U' + (i + 1), task.id);
   assert.equal(proofs.filter(t => t.section === 'Critical Path').length, status.history.at(-1).todoCritical);
   const latest = status.history.at(-1);
   assert.equal(proofs.filter(t => t.section === 'Solved').length, latest.todoOtherSolved - latest.todoSolvedPure);
