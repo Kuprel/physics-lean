@@ -2514,6 +2514,7 @@ import math.WilsonMoments
 import math.WilsonPath
 import math.WilsonPlaquette
 import math.WilsonPurity
+import math.WilsonRates
 import math.WilsonRectangle
 import math.WilsonReflection
 import math.WilsonReplica
