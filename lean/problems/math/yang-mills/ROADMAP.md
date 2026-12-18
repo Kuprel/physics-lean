@@ -204,6 +204,15 @@ reach a common reference point. For $\alpha>0$, the scalar hypothesis
 independent of both lists of fields. Only the prefactor and the lower
 cutoff on $L$ depend on the cluster data.
 
+[CheckWard](CheckWard.lean) derives simultaneous translation of any
+nonempty group of insertions from the public single-insertion identity.
+[WilsonPatches](../../../math/WilsonPatches.lean) splits a smooth cutoff
+into pieces that isolate one point at a time. The summed flux is the
+directional derivative for moving all points of the group together.
+[WilsonFlux](../../../math/WilsonFlux.lean) proves cancellation of a
+constant against a cutoff derivative, absolute integrability, and the
+exact $L^3$ scaling of its $L^1$ norm.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
