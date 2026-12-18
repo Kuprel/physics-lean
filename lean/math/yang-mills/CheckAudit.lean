@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWalkLimit
-import CheckGasExchange
+import CheckNormalized
 import CheckCuts
 import CheckPanels
 
