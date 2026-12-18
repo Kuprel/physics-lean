@@ -51,6 +51,7 @@ import math.NullDustVacuum
 import math.TensorHelicity
 import math.DispersiveCutoffs
 import math.SymmetricEnergy
+import math.TensorPackets
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -730,3 +731,11 @@ open Theory
 #print axioms SymmetricPackets.vacuum_fixed
 #print axioms SymmetricPackets.positive
 #print axioms SymmetricPackets.schrodinger
+
+-- 30d. planck-scale-graviton-dispersion, normalizable packets at every low momentum
+#print axioms SymmetricPackets.measure_single
+#print axioms SymmetricPackets.packet
+#print axioms TensorWaves.quantum_nonneg
+#print axioms TensorWaves.interior
+#print axioms TensorWaves.window_measure
+#print axioms TensorWaves.resolve
