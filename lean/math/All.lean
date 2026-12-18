@@ -1166,6 +1166,7 @@ import math.MetricMotion
 import math.MetricReadings
 import math.MetricResponse
 import math.MetricVertex
+import math.MetricVolume
 import math.MidpointNullCut
 import math.MirrorReadout
 import math.MixedEmission
@@ -1329,8 +1330,13 @@ import math.OperationalFaces
 import math.OperationalOdds
 import math.OperationalProperties
 import math.OperatorSmearing
+import math.OpticalCarrier
 import math.OpticalCorrection
+import math.OpticalDensity
+import math.OpticalEvent
+import math.OpticalHierarchy
 import math.OpticalIntensity
+import math.OpticalMetricChart
 import math.OpticalNormalization
 import math.OpticalPhase
 import math.OpticalPolarization

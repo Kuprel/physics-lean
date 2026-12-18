@@ -41,6 +41,7 @@ import math.MaxwellNaturality
 import math.CurvedSpacetimeMaxwell
 import math.ThetaRotor
 import math.OpticalNormalization
+import math.OpticalDensity
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -619,3 +620,12 @@ open Theory
 #print axioms FieldOptics.null_stress
 #print axioms FieldOptics.geometric_optics
 #print axioms FieldOptics.smooth_optics
+
+-- 28b. maxwell-geometric-optics, exact Maxwell residuals for smooth real quadratures
+#print axioms FieldOptics.exterior_residual
+#print axioms FieldOptics.current_residual
+#print axioms FieldOptics.real_carrier
+#print axioms MetricDeterminant.rate
+#print axioms WKB.Chart.volume_rate
+#print axioms WKB.Chart.packet_div
+#print axioms WKB.Chart.packet_d
