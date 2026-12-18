@@ -2666,6 +2666,7 @@ import math.WightmanDomain
 import math.WightmanMixing
 import math.WightmanSchwartz
 import math.Wigner
+import math.WilsonAttenuation
 import math.WilsonAxes
 import math.WilsonBootstrap
 import math.WilsonBoundary
