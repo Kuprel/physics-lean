@@ -1,4 +1,4 @@
-import Mathlib
+import math.AngularCover
 
 /-!
 # The AdS hyperboloid as a global time circle times Euclidean space
@@ -89,39 +89,13 @@ abbrev Unwrapped (n : ℕ) := ℝ × Space n
 
 def wind (p : Unwrapped n) : Circle × Space n := (Circle.exp p.1, p.2)
 
-theorem wind_onto : Function.Surjective (wind (n := n)) := by
-  rintro ⟨z,x⟩
-  exact ⟨((z:ℂ).arg,x),Prod.ext (Circle.exp_arg z) rfl⟩
+theorem wind_onto : Function.Surjective (wind (n := n)) := AngularCover.onto
 
 theorem wind_fibers (x y : Unwrapped n) :
-    wind x = wind y ↔ y + -x ∈ AddSubgroup.zmultiples ((2*π,0) : Unwrapped n) := by
-  rw [AddSubgroup.mem_zmultiples_iff]
-  constructor
-  · intro h
-    obtain ⟨j,hj⟩ := Circle.exp_eq_exp.mp (congrArg Prod.fst h.symm)
-    refine ⟨j, Prod.ext ?_ ?_⟩
-    · change j • (2*π) = y.1 + -x.1
-      rw [zsmul_eq_mul]
-      change y.1 = x.1 + j * (2*π) at hj
-      linarith
-    · change j • (0 : Space n) = y.2 + -x.2
-      rw [smul_zero, show y.2 = x.2 from congrArg (fun a : Circle × Space n => a.2) h.symm,add_neg_cancel]
-  · rintro ⟨j,h⟩
-    have h₁ : j • (2*π) = y.1 + -x.1 := congrArg Prod.fst h
-    have h₂ : j • (0: Space n) = y.2 + -x.2 := congrArg Prod.snd h
-    rw [zsmul_eq_mul] at h₁
-    rw [smul_zero, ← sub_eq_add_neg, eq_comm, sub_eq_zero] at h₂
-    exact Prod.ext (Circle.exp_eq_exp.mpr ⟨j,by linarith⟩).symm h₂.symm
+    wind x = wind y ↔ y + -x ∈ AddSubgroup.zmultiples ((2*π,0) : Unwrapped n) :=
+  AngularCover.fibers x y
 
-theorem wind_covering : IsCoveringMap (wind (n := n)) := by
-  have ho : IsOpenMap (wind (n := n)) :=
-    Circle.isCoveringMap_exp.isOpenMap.prodMap (show IsOpenMap (id : Space n → Space n) by
-      intro s h; simpa using h)
-  have hc : Continuous (wind (n := n)) :=
-    Circle.isCoveringMap_exp.continuous.prodMap continuous_id
-  exact ((ho.isQuotientMap hc wind_onto).isAddQuotientCoveringMap_of_addSubgroup
-    (AddSubgroup.zmultiples ((2*π,0) : Unwrapped n))
-    ⟨NormedSpace.discreteTopology_zmultiples _⟩ (fun {x y} => wind_fibers x y)).isCoveringMap
+theorem wind_covering : IsCoveringMap (wind (n := n)) := AngularCover.covering
 
 def projection (n : ℕ) (h : 0 < L) := globalChart n h ∘ wind
 

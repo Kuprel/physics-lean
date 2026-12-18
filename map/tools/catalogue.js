@@ -66,6 +66,13 @@ function readTasks(text, nodes) {
   // Earlier versions had one section for each kind of task.
   const keys = lines.map(headingKey);
   const present = sections.filter(s => !s.endsWith(' Pure') || keys.includes(s.toUpperCase()));
+  // The live queue groups the two solved sections. Older snapshots
+  // group math and physics separately. Keep strict ordering within each.
+  const mathOpen = keys.indexOf('UNSOLVED PURE'), physicsSolved = keys.indexOf('SOLVED');
+  if (physicsSolved >= 0 && physicsSolved < mathOpen) {
+    present.splice(present.indexOf('Solved'), 1);
+    present.splice(present.indexOf('Unsolved Pure'), 0, 'Solved');
+  }
   const headings = present.map(s => s.toUpperCase());
   const first = keys.find(Boolean);
   let section, next = first === 'SOLVED' || first === 'SOLVED PURE' ? 2 : first === 'ASSUMPTIONS' ? 1 : 0;

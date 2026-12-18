@@ -115,6 +115,25 @@ test('theorem search keeps nearest ties across statements, definitions and proof
   ]);
 });
 
+test('the two solved queues can precede both question queues without renumbering', () => {
+  const nodes = [
+    {id: 'm', k: 'pr'}, {id: 'p', k: 'pr'},
+    {id: 'x', k: 'op', t: 'X', target: 'visibility'},
+    {id: 'y', k: 'op', t: 'Y', target: 'manyCopyNonlocality'}
+  ];
+  const math = 'MATH SOLVED\nm\n  Math.', physics = 'PHYSICS SOLVED\np\n  Physics.';
+  const first = 'MATH UNSOLVED\nx\n  First?', last = 'PHYSICS UNSOLVED\ny\n  Last?';
+  for (const parts of [[math, physics, first, last], [math, first, physics, last]]) {
+    const text = parts.join('\n'), tasks = readTasks(text, nodes);
+    assert.deepEqual(tasks.map(t => t.line), [2, 5, 8, 11]);
+    assert.deepEqual(tasks.filter(t => t.id).map(t => t.id), ['x', 'y']);
+    assert.deepEqual(tasks.filter(t => !t.id).map(t => t.section), ['Solved Pure', 'Solved']);
+    assert.equal(todoCounts(text, nodes).unsolved, 2);
+  }
+  assert.throws(() => readTasks([math, physics, last, first].join('\n'), nodes), /Unexpected TODO/);
+  assert.throws(() => readTasks([math, physics, physics, first, last].join('\n'), nodes), /Unexpected TODO/);
+});
+
 test('the overview and TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });

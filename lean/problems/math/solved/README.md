@@ -32,6 +32,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 23a | [Unwrapped time and the visible boundary](23a-ads-chart.md) | [Universal cover](../../../math/AdSGlobalTime.lean), [coordinates](../../../math/AdSNullSection.lean), [diamond](../../../math/AdSVisible.lean), [metric](../../../math/AdSInducedMetric.lean) |
 | 23b | [AdS Maxwell balance](23b-ads-maxwell.md) | [Induced smooth metric and covariant identities](../../../math/AdSMaxwell.lean) |
 | 22b | [Event horizon criterion and acceleration](22b-event.md) | [Reachable interval](../../../math/HorizonCriterion.lean), [counterexample](../../../math/AcceleratingScale.lean) |
+| 24 | [Rotating BTZ quotient](24-btz.md) | [Development](../../../math/BTZDevelopment.lean), [angular action](../../../math/BTZCylinder.lean), [signed radii](../../../math/BTZRadii.lean), [generator](../../../math/BTZGenerator.lean), [escape threshold](../../../math/BTZEscape.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.

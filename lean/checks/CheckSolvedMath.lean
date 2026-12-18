@@ -29,6 +29,7 @@ import math.AdSVisible
 import math.AdSInducedMetric
 import math.AdSMaxwell
 import math.AcceleratingScale
+import math.BTZEscape
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -400,3 +401,43 @@ open Theory
 #print axioms FlatExpansion.log_speed
 #print axioms FlatExpansion.log_acceleration
 #print axioms FlatExpansion.log_no_horizon
+
+-- 24. rotating-btz-black-hole
+#print axioms AngularCover.covering
+#print axioms AngularCover.at_project
+#print axioms AngularCover.descends
+#print axioms BTZQuotient.transport_unique
+#print axioms BTZQuotient.hyperbolic
+#print axioms BTZQuotient.parabolic
+#print axioms BTZQuotient.equivariant
+#print axioms BTZQuotient.develop_diff
+#print axioms BTZQuotient.induced
+#print axioms BTZQuotient.angular_norm
+#print axioms BTZQuotient.pullback
+#print axioms BTZQuotient.read_charges
+#print axioms BTZQuotient.exterior_injective
+#print axioms BTZQuotient.image_exact
+#print axioms BTZQuotient.region_open
+#print axioms BTZQuotient.exteriorChart
+#print axioms BTZQuotient.regular
+#print axioms BTZQuotient.quotient_orbits
+#print axioms BTZQuotient.free
+#print axioms BTZQuotient.properly_discontinuous
+#print axioms BTZQuotient.real_rates
+#print axioms BTZQuotient.signed
+#print axioms BTZQuotient.Radii.unique
+#print axioms BTZQuotient.admissible_iff
+#print axioms BTZQuotient.Radii.extreme
+#print axioms BTZQuotient.Radii.massless
+#print axioms BTZQuotient.outer_boundary
+#print axioms BTZQuotient.Radii.roots
+#print axioms BTZQuotient.nonsingular
+#print axioms BTZQuotient.Radii.normal
+#print axioms BTZQuotient.Radii.velocity
+#print axioms BTZQuotient.Radii.acceleration
+#print axioms BTZQuotient.helix_lift
+#print axioms BTZQuotient.helix_tangent
+#print axioms BTZQuotient.Radii.no_return
+#print axioms BTZQuotient.Radii.trapped
+#print axioms BTZQuotient.Radii.escape_iff
+#print axioms BTZQuotient.rotating
