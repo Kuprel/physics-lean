@@ -230,6 +230,17 @@ $(0,\alpha/4000000)$. The constants are sufficient bounds and need not
 be optimal. `matched_of_stress` asks for one such model per group.
 The open step in this proof path is the positive rate for $S(r)$.
 
+[CheckEnergyDensity](CheckEnergyDensity.lean) reduces the test further.
+Only the reflected time-time component $Q(r)$ of the same Ward tensor is
+needed. A cone of unit vectors with time projection at least $3/4$
+suffices for [polarization](../../../math/WilsonPolarization.lean).
+For a fixed spectator, rotate the time-time estimate through this
+cone and recover all the tensor entries, using symmetry. Taking the
+corresponding reflected spectator for each entry gives the full
+stress test with half the exponent. Thus $Q(r)-Q(\infty)=O(e^{-\alpha r})$
+with $\alpha>0$ would exclude $(0,\alpha/8000000)$ in the selected
+spectrum. The observable is local and evaluated at a single spatial point.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the

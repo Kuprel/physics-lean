@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckCutoff
-import CheckStressGap
+import CheckEnergyDensity
 import CheckCuts
 import CheckPanels
 
