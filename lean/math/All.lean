@@ -2714,6 +2714,7 @@ import math.WilsonExclusions
 import math.WilsonExpansion
 import math.WilsonExtrapolation
 import math.WilsonFiniteGap
+import math.WilsonFlagCost
 import math.WilsonFlux
 import math.WilsonForms
 import math.WilsonFrequency
