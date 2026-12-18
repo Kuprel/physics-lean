@@ -2739,6 +2739,7 @@ import math.WilsonTime
 import math.WilsonTransverse
 import math.WilsonTube
 import math.WilsonUltraviolet
+import math.WilsonWalk
 import math.WilsonWalls
 import math.WilsonWave
 import math.WilsonWidth
