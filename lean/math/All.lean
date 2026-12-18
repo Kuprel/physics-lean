@@ -2713,6 +2713,7 @@ import math.WilsonLaplace
 import math.WilsonLayerLoss
 import math.WilsonLinks
 import math.WilsonLocalization
+import math.WilsonMarginal
 import math.WilsonMarkedExchange
 import math.WilsonMass
 import math.WilsonMixture
