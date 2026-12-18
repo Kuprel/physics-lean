@@ -2229,6 +2229,7 @@ import math.TeleportBounds
 import math.TeleportSharp
 import math.TeleportWeights
 import math.Teleportation
+import math.TensorHelicity
 import math.TestCones
 import math.TestExtension
 import math.Thermal

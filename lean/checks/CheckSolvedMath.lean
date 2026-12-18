@@ -48,6 +48,7 @@ import math.OpticalComparison
 import math.MaxwellGeometricOptics
 import math.VacuumShifts
 import math.NullDustVacuum
+import math.TensorHelicity
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -689,3 +690,11 @@ open Theory
 #print axioms VacuumShifts.simultaneous
 #print axioms VacuumShifts.repeated_quartic
 #print axioms VacuumShifts.null_dust_vacuum_shift
+
+-- 30a. planck-scale-graviton-dispersion, the two transverse tensor helicities
+#print axioms TensorWaves.tensor_iff
+#print axioms TensorWaves.mode_norm
+#print axioms TensorWaves.axial_rotation
+#print axioms TensorWaves.independent
+#print axioms TensorWaves.adapted
+#print axioms TensorWaves.spin_two

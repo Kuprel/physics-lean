@@ -50,6 +50,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 28e | [Geometric optics before the first caustic](28e-optical-remainder.md) | [Proof](../../../math/MaxwellGeometricOptics.lean) |
 | 29a | [Invariance of the solution set](29a-vacuum-shifts.md) | [Proof](../../../math/VacuumShifts.lean) |
 | 29b | [Null dust and simultaneous regulator limits](29b-null-dust-vacuum.md) | [Proof](../../../math/NullDustVacuum.lean) |
+| 30a | [The two tensor helicities](30a-tensor-helicity.md) | [Proof](../../../math/TensorHelicity.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
