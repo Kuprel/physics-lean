@@ -32,6 +32,7 @@ import math.AcceleratingScale
 import math.BTZEscape
 import math.FluidHorizons
 import math.AdSHolonomyCharges
+import math.HyperbolicExistence
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -496,3 +497,17 @@ open Theory
 #print axioms AdSCylinder.tr_zero
 #print axioms AdSCylinder.lift_unique
 #print axioms AdSCylinder.recover
+
+-- 26a. curved-spacetime-maxwell, smooth existence for symmetric systems
+#print axioms Hyperbolic.commutator
+#print axioms Hyperbolic.approximate
+#print axioms Hyperbolic.mass_rate
+#print axioms Hyperbolic.symmetric_pair
+#print axioms Hyperbolic.stable
+#print axioms Hyperbolic.uniform_energy
+#print axioms Hyperbolic.recover
+#print axioms Hyperbolic.uniform_points
+#print axioms Hyperbolic.Refinement.converges
+#print axioms Hyperbolic.Refinement.smooth_limit
+#print axioms Hyperbolic.zero_data
+#print axioms Hyperbolic.existence
