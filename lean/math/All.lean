@@ -2544,6 +2544,7 @@ import math.WilsonRectangle
 import math.WilsonReflection
 import math.WilsonReplica
 import math.WilsonResampling
+import math.WilsonShell
 import math.WilsonSlide
 import math.WilsonSpectrum
 import math.WilsonSubdivision
