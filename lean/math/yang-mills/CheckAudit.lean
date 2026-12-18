@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWalkLimit
-import CheckTransferCost
+import CheckStage
 import CheckCuts
 import CheckPanels
 
