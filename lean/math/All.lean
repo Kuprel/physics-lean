@@ -2686,6 +2686,7 @@ import math.WilsonChebyshev
 import math.WilsonClustering
 import math.WilsonComparison
 import math.WilsonContrast
+import math.WilsonCovers
 import math.WilsonCurvature
 import math.WilsonDoubling
 import math.WilsonDyadic
