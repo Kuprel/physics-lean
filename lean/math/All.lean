@@ -2730,6 +2730,7 @@ import math.WilsonPenalty
 import math.WilsonPlaquette
 import math.WilsonPolarization
 import math.WilsonPower
+import math.WilsonPropagation
 import math.WilsonPurity
 import math.WilsonRadial
 import math.WilsonRates
