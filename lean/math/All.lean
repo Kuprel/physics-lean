@@ -2556,6 +2556,7 @@ import math.WilsonHankel
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMoments
+import math.WilsonPatches
 import math.WilsonPath
 import math.WilsonPlaquette
 import math.WilsonPurity
