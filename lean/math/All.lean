@@ -2599,6 +2599,7 @@ import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonHankel
 import math.WilsonJet
+import math.WilsonLaplace
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMoments
