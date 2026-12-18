@@ -32,7 +32,7 @@ variable {w : ℝ} {H : Activities G c} {p : BudgetPoint}
 variable {δ : ℝ} {k : ℕ} {Y T : Support c}
 variable {σ C Λ ε : ℝ}
 
-def chance (R : Rep G c) (E : Set (Config G c)) :=
+def representedProbability (R : Rep G c) (E : Set (Config G c)) :=
   (∫ U in E, R.eval U ∂YM.Wilson.prior G c) /
     (∫ U, R.eval U ∂YM.Wilson.prior G c)
 
@@ -52,14 +52,14 @@ theorem peakRatio_nonneg (h : ∀ U, 0 < R.eval U) (o : Site c) (δ : ℝ) :
 
 theorem failure_estimate (r : R.Lawful σ C Λ ε w) (h : ∀ U, 0 < R.eval U)
     (a : w ≤ 1) (b : 0 < δ) (y : δ/2 ≤ R.p.supportExponent) (o : Site c) (n : ℕ) :
-    chance R (failure o R δ n) ≤ exp (-(δ/2)*n) * peakRatio o R δ := by
+    representedProbability R (failure o R δ n) ≤ exp (-(δ/2)*n) * peakRatio o R δ := by
   let μ := YM.Wilson.prior G c
   have z := failure_measurable r.labels.forced o δ n
   have l := peak_envelope r.labels.boundK a r.labels.forced b y o
   have m := (R.envelope r).integrable μ
   have q := ((R.exponentEnv r).exp.mul l).integrable μ
   have p : 0 ≤ (∫ U, R.eval U ∂μ) := integral_nonneg fun x => (h x).le
-  rw [chance,peakRatio,← mul_div_assoc]
+  rw [representedProbability,peakRatio,← mul_div_assoc]
   apply div_le_div_of_nonneg_right _ p
   rw [← integral_indicator z,peakIntegral,← integral_const_mul]
   apply integral_mono (m.indicator z) (q.const_mul _)
@@ -74,7 +74,7 @@ theorem failure_estimate (r : R.Lawful σ C Λ ε w) (h : ∀ U, 0 < R.eval U)
 variable {D : YM.Family G} {m N j : ℕ}
 
 theorem stage_failure (h : D.Makes) (b : m ≤ N) (j n : ℕ) :
-    chance (D.path.rep N j m) {U | ¬stableField D N m j n U} ≤
+    representedProbability (D.path.rep N j m) {U | ¬stableField D N m j n U} ≤
       exp (-(omissionRate D/2)*n) *
       (peakIntegral 0 (D.path.rep N j m) (omissionRate D) /
         YM.Wilson.partition G (D.side N j) (D.beta N j)) := by
