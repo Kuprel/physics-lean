@@ -53,14 +53,12 @@ theorem LocalCost.reward {S : Set I} {K : ℝ} {w f : C(I → G,ℝ)} (c : Local
     _ = _ := by ring
 
 
-include p in
-def localLayers {X : Type*} {height : X → ℕ} {δ : X → C(I → G,ℝ)} {R : ℕ}
-    {K a : ℝ} (ν : Law (I → G)) (v : ν.mean = mean μ D) (S : X → Set I)
+def rewardLayers {X : Type*} {height : X → ℕ} {δ : X → C(I → G,ℝ)} {R : ℕ}
+    {η : ℝ} (ν : Law (I → G)) (S : X → Set I)
     (sep : ∀ x y, height y + R ≤ height x → Disjoint (S x) (S y))
-    (cost : ∀ x, LocalCost D (S x) K) (u : ∀ x, Uses (S x) (δ x))
-    (z : ∀ x ω, 0 ≤ δ x ω) (l : ∀ x ω, δ x ω ≤ 1)
-    (mass : ∀ x, (∫ ω, δ x ω ∂μ) = a) :
-    Layers ν height δ R (exp (-K)*a) where
+    (u : ∀ x, Uses (S x) (δ x)) (l : ∀ x ω, δ x ω ≤ 1)
+    (gain : ∀ x (w : C(I → G,ℝ)), Uses (S x)ᶜ w → (∀ ω, 0 ≤ w ω) →
+      η * ν.mean w ≤ ν.mean (w*δ x)) : Layers ν height δ R η where
   eligible j w := (∀ ω, 0 ≤ w ω) ∧ ∀ y, height y ≤ j*R → Uses (S y)ᶜ w
   start _ := ⟨fun _ => zero_le_one,fun _ _ _ _ _ => rfl⟩
   positive _ _ h := h.1
@@ -75,10 +73,51 @@ def localLayers {X : Type*} {height : X → ℕ} {δ : X → C(I → G,ℝ)} {R 
     intro ω ω' b
     simp only [ContinuousMap.sub_apply,ContinuousMap.mul_apply,t _ _ b,q _ _ b]
   drop j w h x e := by
-    have i := (cost x).reward μ p (u x) (h.2 x e.le) (z x) h.1
-    rw [mass x] at i
-    rw [v,map_sub,sub_mul,one_mul]
-    exact sub_le_sub_left i _
+    rw [map_sub,sub_mul,one_mul]
+    exact sub_le_sub_left (gain x w (h.2 x e.le) h.1) _
+
+include p in
+def localLayers {X : Type*} {height : X → ℕ} {δ : X → C(I → G,ℝ)} {R : ℕ}
+    {K a : ℝ} (ν : Law (I → G)) (v : ν.mean = mean μ D) (S : X → Set I)
+    (sep : ∀ x y, height y + R ≤ height x → Disjoint (S x) (S y))
+    (cost : ∀ x, LocalCost D (S x) K) (u : ∀ x, Uses (S x) (δ x))
+    (z : ∀ x ω, 0 ≤ δ x ω) (l : ∀ x ω, δ x ω ≤ 1)
+    (mass : ∀ x, (∫ ω, δ x ω ∂μ) = a) :
+    Layers ν height δ R (exp (-K)*a) :=
+  rewardLayers ν S sep u l (by
+    intro x w e h
+    have i := (cost x).reward μ p (u x) e (z x) h
+    rwa [mass x,← v] at i)
+
+
+include p in
+omit [μ.IsMulRightInvariant] in
+/-- The choice of shift may depend on all the links. Each candidate
+is a fixed left translation, so summing over them costs only their
+number. No measurable selector is needed. -/
+theorem shift_reward {J : Type} [Fintype J] [Nonempty J] {r : ℝ} (g : J → I → G)
+    {w f : C(I → G,ℝ)} (z : ∀ x, 0 ≤ f x) (q : ∀ x, 0 ≤ w x)
+    (i : ∀ j x, w (g j*x) = w x)
+    (t : ∀ x, ∃ j, r * D x ≤ D (g j*x) * f (g j*x)) :
+    (r / Fintype.card J) * mean μ D w ≤ mean μ D (w*f) := by
+  let B := D*(w*f)
+  have a (j : J) : Integrable (fun x => B (g j*x)) μ :=
+    int_cont μ ⟨_,B.continuous.comp (continuous_const.mul continuous_id)⟩
+  have e (x : I → G) : r * (D*w) x ≤ ∑ j, B (g j*x) := by
+    obtain ⟨j,h⟩ := t x
+    apply le_trans _ (Finset.single_le_sum (f := fun l => B (g l*x))
+      (fun l _ => mul_nonneg (p _).le (mul_nonneg (q _) (z _))) (Finset.mem_univ j))
+    simp only [B,ContinuousMap.mul_apply,i]
+    rw [← mul_assoc,mul_left_comm (D (g j*x)),mul_comm (w x)]
+    exact mul_le_mul_of_nonneg_right h (q x)
+  have v := integral_mono ((int_cont μ (D*w)).const_mul r)
+    (integrable_finsetSum _ (fun j _ => a j)) e
+  rw [integral_const_mul,integral_finsetSum _ (fun j _ => a j)] at v
+  simp only [integral_mul_left_eq_self,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at v
+  rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity),mul_comm _ (Fintype.card J : ℝ)]
+  apply le_of_mul_le_mul_left _ (partition_pos μ D p)
+  rw [mul_left_comm,mean_scaled μ D p,mul_left_comm _ (Fintype.card J : ℝ),mean_scaled μ D p]
+  exact v
 
 
 end
