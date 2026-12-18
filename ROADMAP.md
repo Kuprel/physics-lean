@@ -13,7 +13,7 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,066 modules and 251,907 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,297 named math proofs passed this check. |
+| Physics → math | The math library reached 2,075 modules and 252,645 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical axiom or numerical input. All 19,381 named math proofs passed this check. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
 | Problems → math | The first pass extracted 197 proofs from four OQM projects. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Extract integrated flux arguments. |
@@ -21,7 +21,7 @@ for the identifiers currently in the source tree.
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physics axioms | The 287 individual conditions are numbered consecutively and grouped by experiment. | Split independent clauses and prove each implication that can replace an input. Recheck each affected application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,284 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,104 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,293 build targets in this pass compiled, including the import lists and four problem modules. The combined audit checked 43,265 proofs including generated declarations. All 21 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -29,6 +29,21 @@ Recovering the pair inverse uses closure of the **pair** controls, spanning
 states and separating tests. The alternative proof takes pair reversibility
 directly. A mathematical reconstruction alone makes no claim that any given
 laboratory satisfies its hypotheses.
+
+## Links inside the mathematical foundation
+
+The [clock construction](lean/math/ClockHamiltonian.lean) and
+[current algebra](lean/math/ModeCurrents.lean) give a common
+[equation of motion](lean/math/ModeEvolution.lean) for bosons and fermions.
+[Graph flux](lean/math/GraphFlux.lean) gives the electrostatic energy minimum.
+[Gauge transport](lean/math/LatticeGauge.lean) gives the
+[edge current](lean/math/LatticeQED.lean) and
+[local conservation law](lean/math/LatticeBalance.lean). The
+[charged sector](lean/math/DressedParticle.lean) has an
+[exact reduction](lean/math/ElectricStrings.lean) and
+[unitary evolution](lean/math/StringEvolution.lean) on a finite tree.
+These results concern the specified mathematical models. Construction
+of interacting continuum electrodynamics is a separate problem.
 
 ## Full roadmap
 

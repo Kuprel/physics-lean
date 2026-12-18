@@ -333,6 +333,7 @@ import math.DirichletAction
 import math.DistanceRegularGraphs
 import math.DoubleCommutant
 import math.DoubleSoft
+import math.DressedParticle
 import math.DysonFlow
 import math.DysonTerms
 import math.EchoReadouts
@@ -380,6 +381,7 @@ import math.EinsteinWaveFrame
 import math.EinsteinWaveProfile
 import math.EinsteinWaveVacuum
 import math.EinsteinWeyl
+import math.ElectricStrings
 import math.ElectronCM
 import math.ElectronExchange
 import math.ElectronInterference
@@ -610,6 +612,7 @@ import math.GraphCovariance
 import math.GraphDomination
 import math.GraphEndpoints
 import math.GraphEnvelope
+import math.GraphFlux
 import math.GraphLogarithm
 import math.GraphPowers
 import math.GraphReciprocity
@@ -758,8 +761,11 @@ import math.LaboratoryLimit
 import math.LaboratoryPairs
 import math.LaboratorySpectra
 import math.Landauer
+import math.LatticeBalance
 import math.LatticeEvolution
+import math.LatticeGauge
 import math.LatticeGriffiths
+import math.LatticeQED
 import math.LatticeResolvent
 import math.LatticeSkeleton
 import math.LatticeSquareRoot
@@ -932,6 +938,8 @@ import math.MixingTables
 import math.MixingTrees
 import math.ModeApplications
 import math.ModeCount
+import math.ModeCurrents
+import math.ModeEvolution
 import math.ModeLattice
 import math.ModeLimit
 import math.ModeLimits
@@ -1782,6 +1790,7 @@ import math.StoneSpectral
 import math.StoneSupport
 import math.StoneVonNeumann
 import math.StorageReadings
+import math.StringEvolution
 import math.StripAverage
 import math.StripIntegral
 import math.StripKernel
