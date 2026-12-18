@@ -2745,6 +2745,7 @@ import math.WilsonPatchLoss
 import math.WilsonPatches
 import math.WilsonPath
 import math.WilsonPenalty
+import math.WilsonPlaneProduct
 import math.WilsonPlaquette
 import math.WilsonPolarization
 import math.WilsonPower
