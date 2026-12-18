@@ -1,11 +1,6 @@
 MATH SOLVED
 ===========
 
-ads3-boundary-reconstruction
-  The local AdS₃ reconstruction descends to the boundary cylinder for periodic
-  chiral data. The holonomies of constant-stress solutions distinguish global AdS
-  from BTZ quotients.
-
 planck-scale-graviton-dispersion
   A microscopic Hamiltonian with unitary Planck-scale dynamics has low-energy
   graviton modes satisfying, in units c = 1 and with q = Gℏ|k|², |ω(k)²/|k|² − 1 −

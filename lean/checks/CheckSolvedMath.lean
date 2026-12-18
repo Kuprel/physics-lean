@@ -31,6 +31,7 @@ import math.AdSMaxwell
 import math.AcceleratingScale
 import math.BTZEscape
 import math.FluidHorizons
+import math.AdSHolonomyCharges
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -458,3 +459,40 @@ open Theory
 #print axioms FlatExpansion.coasting
 #print axioms FlatExpansion.negative_pressure_solution
 #print axioms FlatExpansion.negative_pressure_horizons
+
+-- 25. ads3-boundary-reconstruction
+#print axioms AdSCylinder.invariant_iff
+#print axioms AdSCylinder.correspondenceOnCylinder
+#print axioms AdSCylinder.descent_iff
+#print axioms AdSCylinder.waves
+#print axioms AdSCylinder.stress_pull
+#print axioms AdSCylinder.metric_pull
+#print axioms AdSCylinder.field_equation
+#print axioms AdSCylinder.boundary_law
+#print axioms AdSCylinder.smooth_metric
+#print axioms AdSCylinder.smooth_stress
+#print axioms AdSCylinder.metric_unique
+#print axioms AdSCylinder.stress_unique
+#print axioms AdSCylinder.stressCorrespondence
+#print axioms AdSCylinder.from_stress
+#print axioms AdSCylinder.global_reconstruction
+#print axioms AdSCylinder.read_limit
+#print axioms AdSCylinder.metric_injective
+#print axioms AdSCylinder.constant_unique
+#print axioms AdSCylinder.constant_pullback
+#print axioms AdSCylinder.charge_metric
+#print axioms AdSCylinder.global_charges
+#print axioms AdSCylinder.global_stress
+#print axioms AdSCylinder.around
+#print axioms AdSCylinder.normalized
+#print axioms AdSCylinder.frame_change
+#print axioms AdSCylinder.vacuum_pair
+#print axioms AdSCylinder.vacuum_holonomy
+#print axioms AdSCylinder.btz_holonomy
+#print axioms AdSCylinder.btz_fibers
+#print axioms AdSCylinder.btz_free
+#print axioms AdSCylinder.distinguishes
+#print axioms AdSCylinder.tr_strict
+#print axioms AdSCylinder.tr_zero
+#print axioms AdSCylinder.lift_unique
+#print axioms AdSCylinder.recover

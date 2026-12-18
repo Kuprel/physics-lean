@@ -34,6 +34,7 @@ statements. The live [queue](../../../../todo.txt) contains outstanding work.
 | 22b | [Event horizon criterion and acceleration](22b-event.md) | [Reachable interval](../../../math/HorizonCriterion.lean), [counterexample](../../../math/AcceleratingScale.lean) |
 | 24 | [Rotating BTZ quotient](24-btz.md) | [Development](../../../math/BTZDevelopment.lean), [angular action](../../../math/BTZCylinder.lean), [signed radii](../../../math/BTZRadii.lean), [generator](../../../math/BTZGenerator.lean), [escape threshold](../../../math/BTZEscape.lean) |
 | 22c | [Constant-pressure-ratio cosmology](22c-fluid.md) | [Power law](../../../math/FluidExpansion.lean), [particle horizon](../../../math/ParticleHorizon.lean), [thresholds and exponential branch](../../../math/FluidHorizons.lean) |
+| 25 | [Periodic AdS₃ reconstruction](25-cylinder.md) | [Profiles](../../../math/AdSCylinderData.lean), [metric](../../../math/AdSCylinderMetric.lean), [Ward stress](../../../math/AdSCylinderStress.lean), [angular holonomy](../../../math/AdSCylinderHolonomy.lean), [charges](../../../math/AdSHolonomyCharges.lean) |
 
 The [Lean check](../../../checks/CheckSolvedMath.lean) lists the principal
 declarations in this order and prints their logical dependencies.
