@@ -398,6 +398,7 @@ import math.CurvatureOrders
 import math.CurvaturePackets
 import math.CurvatureTranslations
 import math.CurvedDoublet
+import math.CurvedGauss
 import math.CurvedVariation
 import math.CutBalance
 import math.CutPropagation
@@ -1101,6 +1102,7 @@ import math.MaxwellClosure
 import math.MaxwellComponents
 import math.MaxwellConstraints
 import math.MaxwellCovariance
+import math.MaxwellCurlFrame
 import math.MaxwellDensity
 import math.MaxwellDomain
 import math.MaxwellEvolution
@@ -1108,13 +1110,17 @@ import math.MaxwellFrame
 import math.MaxwellLight
 import math.MaxwellModes
 import math.MaxwellMomentum
+import math.MaxwellMovingFrame
+import math.MaxwellOpticalMetric
 import math.MaxwellOptics
 import math.MaxwellOverlap
 import math.MaxwellPackets
+import math.MaxwellPrincipal
 import math.MaxwellRainich
 import math.MaxwellReadings
 import math.MaxwellSlab
 import math.MaxwellStationary
+import math.MaxwellSymmetricSystem
 import math.MaxwellTensor
 import math.MaxwellVariation
 import math.MaxwellWave

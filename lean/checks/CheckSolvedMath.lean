@@ -35,6 +35,7 @@ import math.AdSHolonomyCharges
 import math.HyperbolicExistence
 import math.HyperbolicChart
 import math.CauchyAtlas
+import math.CurvedGauss
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -538,3 +539,16 @@ open Theory
 #print axioms CauchyEvolution.Chart.start
 #print axioms CauchyEvolution.Atlas.System.solve
 #print axioms CauchyEvolution.Atlas.System.finite_speed
+
+-- 26d. curved-spacetime-maxwell, Maxwell reduction and Gauss constraints
+#print axioms CurvedMaxwell.inverse_metric
+#print axioms CurvedMaxwell.volume
+#print axioms CurvedMaxwell.positive
+#print axioms CurvedMaxwell.speed_sq
+#print axioms CurvedMaxwell.symbol_bound
+#print axioms CurvedMaxwell.principal_bound
+#print axioms CurvedMaxwell.Frame.causal
+#print axioms CurvedMaxwell.Frame.smooth_operator
+#print axioms CurvedMaxwell.Frame.evolution_iff
+#print axioms CurvedMaxwell.Evolution.constraint
+#print axioms CurvedMaxwell.Evolution.propagate
