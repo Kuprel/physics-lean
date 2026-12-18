@@ -11,43 +11,57 @@ A theorem mentioned only in a comment cannot give a proof edge.
 
 open Lean Elab Command Meta
 
-/-- Predicates asserted directly by a theorem, including on a constructed
-witness. Do not count a predicate under negation, disjunction or implication. -/
-private partial def resultPredicates (e : Expr) : Array Name := Id.run do
-  let e := e.consumeMData
-  if e.isAppOfArity ``And 2 then
-    return resultPredicates e.appFn!.appArg! ++ resultPredicates e.appArg!
-  if e.isAppOfArity ``Exists 2 then
-    if let .lam _ _ body _ := e.appArg!.consumeMData then
-      return resultPredicates body
-  if let some n := e.getAppFn.constName? then return #[n]
-  return #[]
-
 run_cmd do
   let env ← getEnv
-  let ours (n : Name) := (`Theory).isPrefixOf (privateToUserName n)
-  for (name, info) in env.constants do
-    unless ours name do continue
-    let some mod ← findModuleOf? name | continue
+  -- Printing every generated type is expensive. Only the entries in the
+  -- map registry need signatures. The dependency export still covers
+  -- every declaration, including private and generated ones.
+  let registry ← IO.FS.lines ((← IO.getEnv "MAP_RESULTS").getD "results.tsv")
+  let mut selected : Std.HashSet String := {}
+  for row in registry do
+    if let tag :: decl :: _ := row.splitOn "\t" then
+      if ["A", "C", "M", "P"].any (fun p => tag.startsWith p) then
+        selected := selected.insert decl
+  let output ← match ← IO.getEnv "MAP_OUTPUT" with
+    | none => pure none
+    | some path => some <$> IO.FS.Handle.mk path .write
+  -- Membership follows the import graph. Namespaces are independent of
+  -- modules, and a private helper may belong to any namespace.
+  let mut project : NameSet := {}
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless (`math).isPrefixOf mod.module || (`physics).isPrefixOf mod.module do continue
+    for n in data.constNames do project := project.insert n
+  let ours := fun n => project.contains n
+  for name in project do
+    let some info := env.find? name | throwError "Missing declaration {name}"
+    if info.isAxiom then throwError "Unexpected project axiom {name}"
+    let some mod ← findModuleOf? name | throwError "Unknown module for {name}"
     let body := (info.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
+    if body.contains ``sorryAx || info.type.getUsedConstants.contains ``sorryAx then
+      throwError "Incomplete declaration {name} in {mod}"
+    -- An inductive type includes the premises of all its constructors.
+    -- Keep this structural relation separate from proof-body references.
+    let ctors := match info with
+      | .inductInfo i => (i.ctors.filter ours).toArray
+      | _ => #[]
     let deps := (body.filter ours).map toString
     -- The constants in the hypotheses of the statement: the types of its leading binders,
     -- without unfolding definitions. A conclusion `¬ p` counts `p` as a hypothesis.
-    let (hyps, results) ← liftTermElabM do
+    let hyps ← liftTermElabM do
       forallTelescope info.type fun xs concl => do
         let mut acc : Array Name := #[]
         for x in xs do
           acc := acc ++ (← inferType x).getUsedConstants
         if concl.isAppOfArity ``Not 1 then
           acc := acc ++ concl.appArg!.getUsedConstants
-        return (acc, resultPredicates concl)
+        return acc
     let hyps := (hyps.filter ours).map toString
     let stmt := (info.type.getUsedConstants.filter ours).map toString
     let ranges ← findDeclarationRanges? name
     -- Source excerpts omit section variables. Keep the type Lean elaborated,
     -- including implicit parameters, instances and local hypotheses.
     let signature ← liftTermElabM do
-      if ranges.isNone then return ""
+      if ranges.isNone || !selected.contains name.toString then return ""
       return (← ppExpr info.type).pretty 100
     let line := ranges.map (·.selectionRange.pos.line)
     let lastLine := ranges.map (·.range.endPos.line)
@@ -55,6 +69,7 @@ run_cmd do
       ("id", toJson (toString name)), ("name", toJson (toString (privateToUserName name))),
       ("module", toJson (toString mod)), ("line", toJson line), ("lastLine", toJson lastLine),
       ("theorem", toJson info.isTheorem), ("uses", toJson deps), ("hyps", toJson hyps),
-      ("results", toJson ((results.filter ours).map toString)),
-      ("stmt", toJson stmt), ("signature", toJson signature)]
-    IO.println ("MAP " ++ row.compress)
+      ("constructors", toJson (ctors.map toString)), ("stmt", toJson stmt), ("signature", toJson signature)]
+    match output with
+    | some handle => handle.putStrLn row.compress
+    | none => IO.println ("MAP " ++ row.compress)

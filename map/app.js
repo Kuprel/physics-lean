@@ -6,14 +6,14 @@
   const SOURCES = window.MAP_SOURCES || {};
   if (!NODES.length || !window.MapLayout) return;
   const stats = window.MAP_LEAN;
-  const LEAN_NOTE = (stats ? `The Lean project has ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
+  const LEAN_NOTE = (stats ? `The two foundations have ${stats.files} proof files and ${stats.theorems.toLocaleString('en-US')} theorems and lemmas. ` : '') +
     'A checked box means Lean accepted a statement from the hypotheses in its proof. The audit checks for skipped proofs and new axioms. Deciding whether those hypotheses describe nature takes physical evidence.';
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
   const KIND = { logic: 'Lean axiom', ax: 'Physics axiom', standard: 'Math', strict: 'Physics',
     constant: 'Numerical input',
     pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Unsolved' };
   const startingPoint = n => n.k === 'ax' || n.k === 'logic' || n.k === 'constant';
-  const numbered = n => startingPoint(n) || n.k === 'op';
+  const numbered = n => startingPoint(n) || n.k === 'op' || /^[MP][1-9]\d*$/.test(n.code);
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -73,9 +73,6 @@
     }
   });
 
-  for (const n of NODES) if (n.k === 'op') {
-    n.t = n.code + ' · ' + n.t;
-  }
   const catalogue = window.createCatalogue({ byId, kinds: KIND, esc, byPlace });
 
   /* ---------- drawing ---------- */
@@ -439,49 +436,22 @@
   const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.status].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
   const pill = n => `<span class="pill ${n.status}">${KIND[n.status]}</span>`;
   function chain(n) {
-    const rest = many(n.desc.size, 'box rests', 'boxes rest') + ' on it.';
-
-    if (n.k === 'logic') return 'The arrows show where the saved audit reports this axiom. Proofs awaiting their individual axiom sets have no arrow here.';
-    if (n.k === 'constant') return 'This value is a numerical input. ' + rest;
-    if (n.k === 'ax' && n.declaration) return 'This physical premise is newer than the saved proof index. Its links are pending.';
-    if (n.k === 'ax') return 'A physical premise. ' + rest;
-    if (n.k === 'as') return (window.MAP_STATUS?.assumptionIds?.includes(n.id)
-      ? 'An assumption with a task in the Assumptions section of TODO. '
-      : 'This assumption has no current TODO entry. It still counts toward proof colors. ') + rest;
-    if (n.k === 'ci') return n.lean?.length
-      ? 'Lean checks the specific results and dependencies listed here. The full claim still draws on the cited literature.'
-      : 'The full claim comes from the cited literature.';
-    if (n.k === 'op') return 'This is an open research problem. The linked results give background. No proof is claimed.';
-    const S = new Set(n.anc); S.add(n.id);
-    const edges = L.edges.filter(e => S.has(e.from) && S.has(e.to));
-    const proofs = edges.filter(e => e.style === 'proof').length;
-    const matched = edges.filter(e => e.style === 'checked-input').length;
-    const unmatched = edges.filter(e => e.style === 'premise').length;
+    const rest = many(n.desc.size, 'displayed result uses', 'displayed results use') + ' it.';
+    if (n.k === 'logic') return 'Lean reports this logical axiom in the compiled proofs. ' + rest;
+    if (n.k === 'constant') return 'This is a numerical input. ' + rest;
+    if (n.k === 'ax') return 'This is a physical premise. ' + rest;
+    if (n.k === 'op') return 'This question is open. Related results give background.';
     const info = MODEL?.info[n.id];
-    const inputs = (info?.leanAxioms || []).map(id =>
-      id.split('-')[0].toUpperCase());
-    const audit = window.MAP_STATUS?.proofAudit?.results?.[n.id];
-    let s = n.status === 'standard' ? 'Only standard Lean axioms are needed. ' + audit.review + ' ' :
-      n.status === 'strict' ? 'Lean traces the proof to ' + new Intl.ListFormat('en').format(inputs) + '. All map dependencies are checked. ' :
-      'Lean checked the stated result under its hypotheses. ';
-    if (n.status === 'pr' && info && !info.hasFoundation && !n.unproved.length && !n.unprovedSome.length)
-      s += 'The index finds no path to A1–A26. Physical or model assumptions may still be present. ';
-    if (edges.some(e => e.style === 'numerical')) s += 'The calculation uses numerical inputs beyond the axioms. ';
-    if (info?.grayInputs?.length) s += 'A gray result earlier in the chain makes this result gray too. ';
-    const some = n.unprovedSome.length;
-    if (n.unproved.length) s += (n.mainProof ? 'The selected proof uses ' : 'Its proof paths include ') +
-      many(n.unproved.length, 'assumed or cited result', 'assumed or cited results') + '. ';
-    if (some) s += (n.unproved.length ? 'Another ' : '') + many(some, 'assumed or cited result lies', 'assumed or cited results lie') +
-      ' on some routes only. These dependencies still count toward proof status. ';
-    const counts = [[edges.filter(e => e.style === 'numerical').length, 'numerical input link'], [proofs, 'Lean proof link'], [matched, 'checked premise'], [unmatched, 'unmatched premise'],
-      [edges.filter(e => e.evidence.kind === 'cited').length, 'citation link'],
-      [edges.filter(e => e.evidence.kind === 'open').length, 'open question link'],
-      [edges.filter(e => e.gap).length, 'link without a proof', 'links without a proof']];
-    const labels = counts.filter(([n]) => n).map(([n, one, plural]) => many(n, one, plural || one + 's'));
-    if (labels.length) s += 'The paths above contain ' + new Intl.ListFormat('en').format(labels) + '.';
-    return s;
+    if (n.status === 'standard') return 'Lean checked this mathematical statement using only standard logical axioms. ' +
+      'Its definitions and proof have no physics dependencies. ' + rest;
+    if (n.status === 'strict') {
+      const tags = [...info.leanAxioms, ...info.constants].map(id => byId[id].code);
+      return 'Lean traces this result to ' + new Intl.ListFormat('en').format(tags) +
+        '. The dependency check includes definitions, hypotheses and earlier proofs. ' + rest;
+    }
+    return 'The proof index does not establish the full dependency chain for this result.';
   }
-  const SOURCE = 'https://github.com/Kuprel/physics-lean/blob/main/';
+  const SOURCE = 'https://github.com/Kuprel/physics-lean/blob/' + (stats?.snapshot || 'main') + '/';
   const GITHUB = SOURCE + 'lean/';
   /* A declaration's text is its docstring and then its signature. The docstring is prose: its lines are
      joined, and a line that starts with * or - starts an item of a list. */
@@ -506,11 +476,10 @@
   /* The Lean names of a box. Each opens to its docstring and statement; a box with many names starts
      with them closed, so the panel stays short. */
   function leanName(ref) {
-    const [file, name] = ref.split(':');
-    return name.startsWith('FromAxioms.') ? name : `FromAxioms.${file}.${name}`;
+    return ref.split(':')[1];
   }
   function nodeNames(n) {
-    if (n.declaration) return `<div class="node-names"><span>Lean · <code>${esc(n.declaration)}</code></span></div>`;
+    if (n.k === 'logic') return `<div class="node-names"><span>Lean · <code>${esc(n.declaration)}</code></span></div>`;
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
@@ -546,7 +515,7 @@
         /* the name alone opens the details, and the link to the source sits inside them, so a
            summary never holds a second control */
         const p = declParts(d.text);
-        const inputs = (up[n.id] || []).filter(e => e.evidence.callers?.includes(item.ref));
+        const inputs = (up[n.id] || []).filter(e => e.evidence.path?.[0] === item.ref);
         const matched = inputs.length ? '<p class="matches">Incoming links matched to this theorem</p><div class="chips">' +
           inputs.map(e => link(byId[e.from], edgeStyle(e))).join('') + '</div>' : '';
         const definitions = (d.hyps || []).map(ref => {
@@ -583,7 +552,7 @@
       (n.srcNote ? `<p class="note">${esc(n.srcNote)}</p>` : '');
   }
   function recentList() {
-    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot ${byId[r.id].status}"></span><span><b>${esc(r.name.replace(/^FromAxioms\..*?\.([^.]+\.[^.]+)$/, '$1'))}</b> ${esc(r.say)}</span></button></li>`).join('');
+    return RECENT.map(r => `<li><button type="button" class="link" data-go="${esc(r.id)}"><span class="dot ${byId[r.id].status}"></span><span><b>${esc(r.name)}</b> ${esc(r.say)}</span></button></li>`).join('');
   }
   const linkNotes = {
     premise: 'Unmatched premise. This input is listed on the map. The index has yet to find a matching Lean statement.',
@@ -599,22 +568,14 @@
   function evidence(e) {
     const {kind, path} = e.evidence;
     const label = '<b>' + esc(byId[e.from].t) + '</b> ';
-    if (kind === 'numerical') return '<li>' + label + 'This value enters the numerical example.</li>';
-    if (kind === 'logical') return '<li>' + label + 'Lean reports ' +
-      (e.evidence.axioms.map(name => '<code>' + esc(name) + '</code>').join(', ') || 'no logical axioms') +
-      ' across the listed proofs.</li>';
-    const note = e.evidence.suppliedBy ?
-      'The source theorem <code>' + esc(leanName(e.evidence.suppliedBy)) +
-      '</code> constructs a witness satisfying this premise. The receiving theorem takes the premise as an input.' :
-      e.style === 'checked-input' ?
-      'Checked premise. The theorem takes this input as a hypothesis.' :
-      kind === 'proof' ? 'A checked proof uses the following chain, starting with the caller.' : null;
-    const explanation = note ? note + '<code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code>' : linkNotes[kind];
-    const skipped = e.checked?.breaks.map(id => byId[id].t) || [];
-    const detail = (e.checked?.otherProof ? 'This link supports another theorem in the destination box. ' : '') +
-      (skipped.length ? 'The source theorem used here does not continue the proof from ' +
-        new Intl.ListFormat('en').format(skipped) + '.' : '');
-    return '<li>' + label + (detail ? '<b>Dotted.</b> ' + esc(detail) + ' ' : '') + explanation + '</li>';
+    if (kind === 'logical') return '<li>' + label + 'Lean reports <code>' +
+      esc(e.evidence.axioms[0]) + '</code> in the proof.</li>';
+    if (!path || e.checked?.dotted) return '<li>' + label + (linkNotes[kind] || 'No verified path.') + '</li>';
+    const note = kind === 'proof' ? 'The proof uses this result along the following path.' :
+      kind === 'numerical' ? 'The statement or proof refers to this constant.' :
+      e.evidence.argument ? 'An input type refers to this physical premise.' :
+      'The dependency occurs through a definition or an earlier proof.';
+    return '<li>' + label + note + ' <code>' + path.map(r => esc(leanName(r))).join(' → ') + '</code></li>';
   }
   let shownId = null, kept = null;
   function info(id) {
@@ -638,7 +599,9 @@
     if (n.k === 'pr' && n.unproved.length) h += `<h3>Required inputs</h3><div class="chips">${n.unproved.map(m => link(m)).join('')}</div>`;
     if (n.k === 'pr' && n.unprovedSome.length) h += `<h3>Inputs on other proofs or routes</h3><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
     const foundations = MODEL?.info[id].leanAxioms || [];
-    if (n.k === 'pr' && foundations.length) h += `<h3>Axioms used in Lean</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
+    if (n.k === 'pr' && foundations.length) h += `<h3>Physics axioms in the dependency graph</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
+    const constants = MODEL?.info[id].constants || [];
+    if (n.k === 'pr' && constants.length) h += `<h3>Constants used in Lean</h3><div class="chips">${constants.map(v => link(byId[v])).join('')}</div>`;
     const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
     const mainInputs = ups.filter(e => !other.has(e.from));
     if (mainInputs.length) h += `<h3>${n.alternatives ? 'Either proof suffices' : 'Rests on'}</h3><div class="chips">${mainInputs.map(e => link(byId[e.from], edgeStyle(e))).join('')}</div>`;
@@ -654,20 +617,15 @@
       const notice = dotted ? ' · ' + many(dotted, 'dotted arrow', 'dotted arrows') : '';
       h += '<details class="evidence"><summary>Check the incoming arrows' + notice + '</summary><ul>' + ups.map(evidence).join('') + '</ul></details>';
     }
-    const names = (n.lean || []).length, decls = window.MAP_DECLS || {};
-    const shut = n.k !== 'as' && (n.lean || []).filter(ref => decls[ref] && decls[ref].text).length > 3;
+    const names = (n.lean || []).length;
     const audit = window.MAP_STATUS?.proofAudit?.results?.[id];
-    if (n.k !== 'op' && !n.declaration) h += '<h3>In Lean</h3>';
-    if (n.pendingLogic || audit?.logical === null) {
-      h += '<p class="note">The color follows the saved proof dependencies. The exact logical axiom set is pending.</p>';
-    } else if (audit && MODEL) {
+    if (names) h += '<h3>In Lean</h3>';
+    if (audit && MODEL) {
       const logical = window.MapModel.STANDARD.filter((_, i) => audit.logical & (1 << i));
       const deps = logical.length ? new Intl.ListFormat('en').format(logical.map(a => `<code>${a}</code>`)) : 'no logical axioms';
-      const subject = audit.count === 1 ? 'This proof uses' : `Together, the ${audit.count} listed proofs use`;
-      h += `<p class="note">${subject} ${deps}.</p>`;
+      h += `<p class="note">This proof uses ${deps}.</p>`;
     }
-    if (n.k !== 'op' && !n.declaration) h += names ? (shut ? `<p class="note">${many(names, 'declaration', 'declarations')}. Open a declaration for its statement and input definitions.</p>` : '') +
-      `<div class="lean">${leanList(n)}</div>` : '<p class="note">This claim is not written in Lean.</p>';
+    if (names) h += `<div class="lean">${leanList(n)}</div>`;
     if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     if (n.src?.length || n.srcNote) h += `<h3>In the literature</h3>${sourceList(n)}`;
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
@@ -688,26 +646,25 @@
       'Search covers the names, explanations, Lean theorems, TODO entries and cited authors. Open a Lean name to see its statement and source on GitHub.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
-${window.MAP_STATUS?.proofAudit?.snapshot ? '<p class="note">Colors follow the saved proof index. The <a href="status/#theorems">theorem audit</a> marks pending logical axiom sets.</p>' : ''}
+<p>The <a href="status/#theorems">theorem audit</a> lists the exact logical axioms and physical inputs of each named proof. Results that depend on experimental conditions stay off the graph.</p>
 <p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. Constants are on the left and physics axioms on the right. Select a result to trace its inputs and consequences.</p>
 <p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="#research">${catalogue.questions.length} research questions</a><br>
 <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>
 ${use}
 ${zoom}
-<p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and assumptions stay visible.</p>
+<p><b>All links</b> starts on and shows all ${L.edges.length} arrows. Turn it off to simplify paths between results. Direct links from axioms and constants stay visible.</p>
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the three Lean axioms L1–L3, the physics axioms and numerical inputs C1–C9.</span></li>
-<li><span class="sw standard"></span><span><b>Math.</b> The proof uses at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. A separate review confirms that the statement needs no physical or model assumptions.</span></li>
-<li><span class="sw strict"></span><span><b>Physics.</b> The proof uses at least one of A1–A26, directly or through earlier proofs. Every result it depends on is green or blue.</span></li>
-<li><span class="sw pr"></span><span><b>Other Lean proofs.</b> These include model-dependent results and proofs awaiting review. A gray result turns every proof downstream of it gray too. <a href="status/#theorems">Browse the theorem audit</a>.</span></li>
-<li><span class="sw as"></span><span><b>Assumed.</b> An extra assumption that a proof takes as given, or an input from experiment.</span></li>
+<li><span class="sw standard"></span><span><b>Math (M).</b> Each proof uses a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The statement and proof are independent of the physics library.</span></li>
+<li><span class="sw strict"></span><span><b>Physics (P).</b> The statement takes a physics axiom as a premise or the result depends on a physical constant. All displayed dependencies are checked.</span></li>
+${count.pr ? '<li><span class="sw pr"></span><span><b>Incomplete audit.</b> A result or one of its dependencies is missing checked evidence.</span></li>' : ''}
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
 <li><span class="sw op"></span><span><b><a href="#unsolved">Unsolved</a>.</b> Red boxes along the bottom follow the order of the <a href="#research">open questions</a> in TODO.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
-<li>${line()}<span><b>Links.</b> A proof uses an earlier theorem, or the index matches a premise to a Lean statement. Arrows from constants show inputs to a formula or numerical example. Open <b>Check the incoming arrows</b> for details.</span></li>
+<li>${line()}<span><b>Links.</b> Arrows show proof dependencies and sources. A chain can stand in for a direct arrow when it reaches the same input. Related results are reading links only. Open <b>Check the incoming arrows</b> for details.</span></li>
 ${arrowKinds.has('disjoint') ? `<li>${line('1 3')}<span><b>Break in the chain.</b> Lean checks this step, but it uses a different theorem from at least one adjoining step. Select the destination and open <b>Check the incoming arrows</b> to see which.</span></li>` : ''}
 ${arrowKinds.has('premise') ? `<li>${line('4 3')}<span><b>Unmatched premise.</b> The map lists an input whose connection to the result still needs verification.</span></li>` : ''}
 ${arrowKinds.has('cited') ? `<li>${line('4 3')}<span><b>Cited.</b> A citation supplies this link.</span></li>` : ''}
@@ -882,9 +839,10 @@ ${find}
   function rowsFor(n, k) {
     const b = n._box, claim = n.l.split('|').map(s => s.trim()).filter(Boolean), width = boxWidth(n);
     if (b.openCode) claim.unshift(b.openCode);
+    else if (n.k === 'pr' && numbered(n)) claim.unshift(n.code);
     if (isFar(k)) {
       if (numbered(n)) {
-        const title = b.openCode ? n.n : claim.slice(1).join(' ');
+        const title = n.n || claim.slice(1).join(' ');
         const fsTitle = Math.min(20, (b.w - 22) / (widthOf(title, '', 100) / 100));
         if (fsTitle * k >= 8) {
           return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
@@ -898,7 +856,7 @@ ${find}
     }
     const budget = lineBudget(k, b.h), tag = numbered(n) ? 'tag' : '';
     const widest = Math.max(...claim.map((t, j) => widthOf(t, j ? '' : tag, budget.fs)));
-    const fs = widest > width ? budget.fs * width / widest : budget.fs;
+    const fs = Math.min(budget.fs, budget.fs * width / widest, (b.h - 5) / (1.28 * claim.length));
     const rows = claim.map((t, j) => ({ t: t, k: j ? '' : tag, fs: fs }));
     const slots = budget.n - claim.length;
     return slots > 0 ? rows.concat(extraLines(n, slots, width, budget.fs)) : rows;
@@ -992,7 +950,7 @@ ${find}
   function initialView() {
     const r = box();
     if (r.width >= 760 || !r.width) { fit(false); return; }
-    const k = Math.min(0.26, (r.width - 20) / G.ROOTW);
+    const k = Math.min(0.26, (r.width - 20) / (3 * G.AXW + 4 * G.PAD));
     go({ k, x: (r.width - L.W * k) / 2, y: 10 }, false);
   }
   function zoomAt(px, py, f) {
@@ -1365,7 +1323,7 @@ ${find}
       for (const t of ts) {
         let v, w;
         const i = e.t.indexOf(t);
-        if (e.n._box.openCode?.toLowerCase() === t || e.id === window.MapIds.searchId(t)) { v = 100; w = 'id'; }
+        if (e.n.code?.toLowerCase() === t || e.id === window.MapIds.searchId(t)) { v = 100; w = 'id'; }
         else if (i >= 0) {
           let j = i;
           while (j > 0 && /[a-z0-9]/.test(e.t[j - 1])) j = e.t.indexOf(t, j + 1);
@@ -1560,7 +1518,7 @@ ${find}
     published: { label: 'First published', none: 'no cited work', note: 'The year of the earliest work a box cites.',
       value: i => { const y = parseInt(i.year, 10); return isFinite(y) ? y : null; }, end: String,
       say: (i, v) => v == null ? 'no cited work' : v + ', ' + i.works[0].a },
-    checked: { label: 'First checked', none: 'not checked', note: 'When Lean first checked the box, from the history of the repository.',
+    checked: { label: 'First checked', none: 'not checked', note: 'When the result first appeared as checked on the map.',
       value: i => { const t = i.firstChecked ? Date.parse(i.firstChecked) : NaN; return isFinite(t) ? t : null; },
       end: (v, fine) => dayOf(v, fine).replace(/, \d{4}$/, ''), say: (i, v) => v == null ? 'not checked by machine' : dayOf(v) },
     lean: { label: 'Lean size', none: 'no Lean name', note: 'How many Lean names a box lists.', value: i => i.theorems || null, end: String,

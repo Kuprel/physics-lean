@@ -1,16 +1,6 @@
-/* What each result of the proof map still rests on. Shared by the map and the status page.
-
-   A result is a box checked by machine. Its debts are everything above it that is not yet a
-   machine-checked step from the 26 sources:
-     - a box above it that is assumed, cited or open, and
-     - an arrow above it that Lean does not check: an arrow between two checked boxes with no
-       proof path in the compiled Lean proofs, or a dependency argued only in words.
-   The ledger distinguishes required inputs from those used on only some routes.
-   Blue requires a Lean path to a numbered premise. Green requires a
-   separate review of the statement for physical or model assumptions.
-   Both follow checked dependencies. A versioned source snapshot can
-   precede the full per-theorem logical audit.
-   Usage: MapModel.build({ nodes, links, layout, sources, status }) after the data files load. */
+/* The map and the status page share one dependency model.
+   Colors require agreement between a registered proof, its compiled
+   dependency audit and all its displayed ancestors. */
 (function (root) {
   'use strict';
 
@@ -26,7 +16,7 @@
   ];
   function partOf(n) {
     const s = n.s || '';
-    if (n.k === 'ax' || n.k === 'logic') return 'axioms';
+    if (['ax', 'constant', 'logic'].includes(n.k)) return 'axioms';
     if (s === 'Mathematics') return 'math';
     if (n.k === 'op' || s === 'Open') return 'open';
     if (/AdS/.test(s)) return 'ads';
@@ -61,19 +51,23 @@
   // Lean's logical audit checks an implication as a whole. It cannot by
   // itself tell us whether an input is a physical or model assumption.
   const STANDARD = ['propext', 'Classical.choice', 'Quot.sound'];
-  const snapshot = sha => typeof sha === 'string' && /^[a-f0-9]{40}$/.test(sha);
-  const verified = e => ['proof', 'premise', 'logical'].includes(e.kind);
-  function proofStatus(n, audit, inputs, complete) {
+  const verified = e => ['proof', 'premise', 'numerical', 'logical'].includes(e.kind);
+  function proofStatus(n, audit, roots, physical, complete) {
     if (n.k !== 'pr') return n.k;
-    const result = audit?.results?.[n.id];
-    if (!complete || !Array.isArray(inputs) || !result || !Number.isInteger(result.count) || result.count < 1 ||
-        (!(snapshot(audit.snapshot) && result.logical === null) &&
-          (!Number.isInteger(result.logical) || result.logical < 0 || result.logical > 7)) ||
+    const r = audit?.results?.[n.id];
+    if (!complete || !r || r.proof !== n.mainProof || n.lean?.length !== 1 || n.lean[0] !== r.proof ||
+        !Number.isInteger(r.logical) || r.logical < 0 || r.logical > 7 || !Array.isArray(r.inputs) ||
+        !Array.isArray(r.arguments) || r.arguments.some(tag => !r.inputs.includes(tag)) ||
         !Array.isArray(audit.standard) || audit.standard.length !== STANDARD.length ||
         !STANDARD.every((a, i) => audit.standard[i] === a)) return 'pr';
-    if (inputs.length) return inputs.every(id => /^a(?:[1-9]|1\d|2[0-6])-/.test(id)) ? 'strict' : 'pr';
-    return typeof result.review === 'string' && result.review.trim() &&
-      n.mathReview?.note === result.review ? 'standard' : 'pr';
+    if (physical.length !== r.inputs.length || new Set(physical).size !== physical.length ||
+        !physical.every(id => r.inputs.includes(id.toUpperCase()))) return 'pr';
+    const expected = [...physical, ...STANDARD.flatMap((_, i) => r.logical & (1 << i) ? ['l' + (i+1)] : [])];
+    if (expected.length !== roots.size || !expected.every(id => roots.has(id))) return 'pr';
+    if (/^M[1-9]\d*$/.test(n.code) && r.proof.startsWith('math/') && !physical.length) return 'standard';
+    if (/^P[1-9]\d*$/.test(n.code) && r.proof.startsWith('physics/') &&
+        (r.arguments.some(tag => tag[0] === 'A') || r.inputs.some(tag => tag[0] === 'C'))) return 'strict';
+    return 'pr';
   }
 
   function build(opts) {
@@ -84,21 +78,19 @@
     const L = opts.layout.compute(nodes);
     const edges = L.edges.map(e => {
       const ev = links[e.from + '>' + e.to] || { kind: 'unknown' };
-      const hasPath = Array.isArray(ev.path) && ev.path.length >= 2;
-      const sourceLink = snapshot(ev.snapshot) && (!status.proofAudit || ev.snapshot === status.proofAudit.snapshot) &&
-        ev.axioms === undefined && byId[e.from]?.k === 'logic' && !!byId[e.to]?.mathReview?.note;
-      const kind = ev.kind === 'logical' && !sourceLink && (!Array.isArray(ev.axioms) || ev.axioms.some(a => !STANDARD.includes(a))) ? 'unknown' :
-        ev.kind === 'premise' && !hasPath ? 'unmatched' :
-        ev.kind === 'proof' && !hasPath ? 'missing' : ev.kind;
-      // A link can support a different theorem on the same box. Keep its
-      // inputs visible without attributing them to the selected proof.
-      const main = byId[e.to]?.mainProof;
-      const viaHelper = status.axiomPaths?.[e.to]?.[e.from]?.[0] === main;
-      const otherProof = !!main && (kind === 'proof' || kind === 'premise') &&
-        ev.callers?.length > 0 && !ev.callers.includes(main) && !viaHelper;
-      const breaks = ev.breaks || [];
+      const src = byId[e.from], dest = byId[e.to];
+      let kind = ev.kind;
+      if (kind === 'logical') {
+        if (src.k !== 'logic' || src.declaration !== STANDARD[+src.id.slice(1) - 1] ||
+            !Array.isArray(ev.axioms) || ev.axioms.length !== 1 || ev.axioms[0] !== src.declaration) kind = 'unknown';
+      } else if (verified(ev)) {
+        const expected = { pr: 'proof', ax: 'premise', constant: 'numerical' }[src.k];
+        if (expected !== kind || !Array.isArray(ev.path) || ev.path.length < 2 ||
+            ev.path[0] !== dest.mainProof || ev.path.at(-1) !== src.lean?.[0])
+          kind = kind === 'proof' ? 'missing' : 'unmatched';
+      }
       return { key: e.from + '>' + e.to, from: e.from, to: e.to, words: !!e.words, kind,
-        path: ev.path || null, otherProof, breaks, dotted: otherProof || breaks.length > 0 };
+        path: ev.path || null, otherProof: false, breaks: [], dotted: !verified({ kind }) };
     });
     const up = {}, down = {};
     edges.forEach(e => { (up[e.to] = up[e.to] || []).push(e); (down[e.from] = down[e.from] || []).push(e); });
@@ -178,31 +170,31 @@
       u.boxes.forEach(id => { if (debtIndex['box:' + id]) above.push(debtIndex['box:' + id]); });
       u.arrows.forEach(e => { if (debtIndex['arrow:' + e.key]) above.push(debtIndex['arrow:' + e.key]); });
       const need = needed(n.id);
-      // The Lean proof can reach an axiom without a direct map arrow.
-      // Standalone maps without an index can still show a matched direct premise.
-      const leanAxioms = status.leanAxioms?.[n.id] ?? (up[n.id] || [])
-        .filter(e => e.kind === 'premise' && (!n.mainProof || e.path[0] === n.mainProof))
-        .map(e => e.from).filter(id => byId[id]?.k === 'ax');
-      const hasFoundation = leanAxioms.length > 0 &&
-        leanAxioms.every(id => byId[id]?.k === 'ax');
+      const leanAxioms = status.leanAxioms?.[n.id] ?? [], constants = status.constants?.[n.id] ?? [];
+      const physical = [...leanAxioms, ...constants], axiomPaths = status.axiomPaths?.[n.id] || {};
+      const roots = new Set([...u.boxes].filter(id => ['ax', 'constant', 'logic'].includes(byId[id]?.k)));
+      const hasFoundation = physical.length > 0 && leanAxioms.every(id => byId[id]?.k === 'ax') &&
+        constants.every(id => byId[id]?.k === 'constant') && physical.every(id => {
+          const path = axiomPaths[id];
+          return Array.isArray(path) && path.length > 1 && path[0] === n.mainProof && path.at(-1) === byId[id].lean[0];
+        });
       const checked = [...u.arrows].every(verified);
       const whole = n.k === 'pr' && !above.some(d => d.type !== 'arrow');
-      const kind = proofStatus(n, status.proofAudit, status.leanAxioms?.[n.id],
-        whole && checked && (!leanAxioms.length || hasFoundation));
+      const kind = proofStatus(n, status.proofAudit, roots, physical,
+        whole && checked && (!physical.length || hasFoundation));
       info[n.id] = {
         part: partOf(n), ancestors: u.boxes, arrowsAbove: u.arrows, descendants: downstream(n.id),
         /* the debts that hold it back: those on every route above it */
         debts: above.filter(d => need.has(d.key)),
         /* debts on some routes above it but not all; empty unless a box with alternatives is above */
         someRoutes: above.filter(d => !need.has(d.key)),
-        leanAxioms, axiomPaths: status.axiomPaths?.[n.id] || {}, hasFoundation, whole,
-        strict: whole && hasFoundation && checked, proofStatus: kind,
+        leanAxioms, constants, axiomPaths, hasFoundation, whole,
+        strict: kind === 'strict', proofStatus: kind,
         _above: above
       };
     });
     const results = nodes.filter(n => n.k === 'pr');
-    // Color is a property of the entire box. Every displayed branch counts,
-    // including an alternative proof and a link to a different listed theorem.
+    // An unverified dependency disqualifies every result that uses it.
     // Take the initial gray set first so the result is independent of data order.
     const gray = new Set();
     for (const n of results) {
@@ -214,7 +206,7 @@
     for (const n of results) {
       const i = info[n.id];
       i.grayInputs = [...i.ancestors].filter(id => gray.has(id));
-      if (i.grayInputs.length) i.proofStatus = 'pr';
+      if (i.grayInputs.length) { i.proofStatus = 'pr'; i.strict = false; }
     }
     // The ledger counts checked paths separately from the color of the box.
     results.forEach(n => {
@@ -258,14 +250,14 @@
           const column = extraLinks.get(e.key);
           if (column) (required.has(column.key) ? marks : some).push(column);
         }
-        return { n, marks, some, done: i.strict };
+        return { n, marks, some, done: i.proofStatus === 'standard' || i.strict };
       });
       return { columns: [...debts.filter(visible), ...extraLinks.values()], rows };
     }
 
     return {
       nodes, byId, edges, up, down, info, results, debts, unproven, ledger, PARTS, DEBT_TYPES, LINK_KINDS, partOf,
-      axioms: nodes.filter(n => n.k === 'ax'),
+      axioms: nodes.filter(n => n.k === 'ax'), constants: nodes.filter(n => n.k === 'constant'),
       counts: {
         boxes: nodes.length,
         results: results.length,

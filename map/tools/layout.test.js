@@ -98,3 +98,38 @@ test('each dependency gets a separate port and a clear passage through intermedi
     }
   }
 });
+
+// The horizontal routes from physical inputs can span several columns.
+// Bound the whole Bézier segment, including the arcs between its waypoints.
+test('dependency curves clear every unrelated result', () => {
+  function meets(b, curve, depth = 0) {
+    if (curve.every(p => p[0] <= b.x) || curve.every(p => p[0] >= b.x + b.w) ||
+        curve.every(p => p[1] <= b.y) || curve.every(p => p[1] >= b.y + b.h)) return false;
+    if (depth === 12) return true;
+    const [p, q, r, s] = curve;
+    const mid = (a, z) => [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2];
+    const l = mid(p, q), m = mid(q, r), n = mid(r, s);
+    const u = mid(l, m), v = mid(m, n), w = mid(u, v);
+    return meets(b, [p, l, u, w], depth + 1) || meets(b, [w, v, n, s], depth + 1);
+  }
+  const boxes = Object.values(L.byId);
+  for (const e of L.edges) {
+    const commands = e.d.slice(1).split(/[CL]/);
+    let p = commands.shift().split(',').map(Number);
+    for (const command of commands) {
+      const numbers = command.split(',').map(Number);
+      assert.ok([2, 6].includes(numbers.length) && numbers.every(Number.isFinite));
+      const end = numbers.slice(-2);
+      const curve = numbers.length === 2 ? [p, p, end, end] :
+        [p, numbers.slice(0, 2), numbers.slice(2, 4), end];
+      const xs = curve.map(a => a[0]), ys = curve.map(a => a[1]);
+      const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+      for (const b of boxes) {
+        if (b.x >= x2 || b.x + b.w <= x1 || b.y >= y2 || b.y + b.h <= y1 ||
+            e.from === b.id || e.to === b.id) continue;
+        assert.ok(!meets(b, curve), e.from + ' → ' + e.to + ' crosses ' + b.id);
+      }
+      p = end;
+    }
+  }
+});

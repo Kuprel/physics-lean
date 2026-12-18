@@ -1,260 +1,586 @@
-/* Subject navigation only. Open problems have their own visible groups in research.js. */
+/* Reading groups. Only compiled proof terms create dependency arrows. */
 window.MAP_BRANCHES = [
-  { title: "Algebra and symmetry",
-    landmarks: {
-      "invariant-inner-product": "Invariant inner products",
-      "multiplicative-power-law": "Integer power laws",
-      "haar-invariance": "Haar measure",
-      "forward-differences": "Finite differences",
-      "permutation-characters": "Permutation characters"
+  {
+    "title": "Algebra and symmetry",
+    "landmarks": {
+      "invariant-inner-product": "Haar average",
+      "multiplicative-power-law": "Power laws",
+      "haar-invariance": "Haar symmetry",
+      "forward-differences": "Differences",
+      "permutation-characters": "Parity"
     },
-    more: ["ratio-squeeze", "multiplicative-logarithm", "integer-exponent", "haar-positivity", "linear-functional-rigidity", "upper-triangle", "self-adjoint-real-form", "transposition-sign", "character-uniqueness", "word-permutation-invariance", "skew-sum", "su-two-radial"] },
-  { title: "Matrices and operators",
-    landmarks: {
-      "hermitian-spectral-theorem": "Spectral theorem",
-      "hermitian-dimensions": "Hermitian dimensions",
-      "unitary-logarithm": "Unitary logarithms",
-      "robertson-inequality": "Robertson inequality",
-      "positive-kernel-exponential": "Positive kernels"
+    "more": [
+      "integer-exponent"
+    ]
+  },
+  {
+    "title": "Matrices and operators",
+    "landmarks": {
+      "hermitian-spectral-theorem": "Eigenbasis",
+      "hermitian-dimensions": "Matrix counts",
+      "unitary-logarithm": "Unitary log",
+      "robertson-inequality": "Spread bound",
+      "positive-kernel-exponential": "Kernel exp"
     },
-    more: ["hermitian-exponential", "hermitian-decomposition", "special-unitary-log", "commutator-bound", "positive-trace-pairing", "orthogonal-mixture", "positive-rank-one", "positive-kernel-powers", "positive-kernel-limit", "trace-overlaps", "partial-trace-test"] },
-  { title: "Analysis",
-    landmarks: {
-      "stone-unitary-group": "Stone’s theorem",
-      "differentiate-integrals": "Parameter integrals",
-      "even-taylor-bound": "Taylor bounds for even maps",
-      "complex-sinh-zeros": "Zeros of hyperbolic sine",
-      "dense-generator": "Dense generator domains"
+    "more": [
+      "kraus-positivity",
+      "positive-trace-pairing",
+      "gram-extension",
+      "orthogonal-mixture",
+      "hermitian-decomposition",
+      "hermitian-exponential",
+      "special-unitary-log"
+    ]
+  },
+  {
+    "title": "Analysis",
+    "landmarks": {
+      "stone-unitary-group": "Stone theorem",
+      "differentiate-integrals": "Smooth integral",
+      "dense-generator": "Dense domain",
+      "dyson-control": "Controlling the Dyson series"
     },
-    more: ["orbit-integral", "translate-derivative", "adjoint-orbit", "orbit-domain", "unitary-self-adjoint", "quadratic-lower-bound", "complex-sinh", "exchange-subspace", "banach-group-generator", "integral-log-ratio", "odd-even-derivatives", "line-derivatives", "quadratic-remainder", "cubic-remainder", "compact-integrable", "integral-derivative"] },
-  { title: "Geometry and variation",
-    landmarks: {
-      "matrix-differentiation": "Matrix derivatives",
-      "levi-civita": "Levi-Civita connection",
-      "contracted-bianchi": "Contracted Bianchi identity",
-      "first-variation": "First variation",
-      "cone-affine": "Affine maps on cones"
+    "more": [
+      "orbit-integral",
+      "unitary-self-adjoint",
+      "banach-group-generator",
+      "integral-log-ratio"
+    ]
+  },
+  {
+    "title": "Geometry and variation",
+    "landmarks": {
+      "matrix-differentiation": "Inverse rule",
+      "levi-civita": "Levi-Civita",
+      "contracted-bianchi": "Contraction",
+      "first-variation": "Variation",
+      "cone-affine": "Affine maps"
     },
-    more: ["cone-null-shifts", "cone-additivity", "cone-span", "matrix-derivation", "curvature-bianchi", "curvature-skew", "bianchi-identities", "ricci-symmetry", "matrix-riccati", "skew-double-divergence", "variational-parts", "box-divergence", "stationary-integrals", "closed-surface-flux"] },
-  { title: "Probability and information",
-    landmarks: {
-      "shannon-maximum": "Maximum entropy",
-      "fano-inequality": "Fano’s inequality",
+    "more": [
+      "bianchi-identities",
+      "curvature-bianchi",
+      "ricci-symmetry",
+      "box-divergence",
+      "stationary-integrals"
+    ]
+  },
+  {
+    "title": "Probability and information",
+    "landmarks": {
+      "shannon-maximum": "Entropy bound",
+      "fano-inequality": "Fano bound",
       "network-cut-theorem": "Network cuts",
       "relative-entropy-positive": "Relative entropy",
-      "matrix-strong-subadditivity": "Strong subadditivity"
+      "matrix-strong-subadditivity": "Matrix entropy"
     },
-    more: ["network-matching", "uniform-entropy", "entropy-tangent", "partial-trace-spectra", "spectral-entropy", "convex-x-log-x", "matrix-purification", "equal-trace-entropies", "diagonal-entropy", "classical-subadditivity", "entropy-chain-rule", "matrix-subadditivity", "decoding-information", "matrix-entropy-triangle", "variational-entropy", "klein-inequality"] },
-  { title: "Physical laws",
-    landmarks: {
-      "no-link-no-signalling": "Causality and signalling",
+    "more": [
+      "classical-subadditivity",
+      "spectral-entropy",
+      "matrix-purification",
+      "diagonal-entropy",
+      "partial-trace-spectra",
+      "matrix-subadditivity",
+      "entropy-chain-rule",
+      "product-relative-entropy",
+      "equal-trace-entropies",
+      "variational-entropy",
+      "matrix-entropy-triangle",
+      "decoding-information",
+      "klein-inequality"
+    ]
+  },
+  {
+    "title": "Stability and measurement",
+    "landmarks": {
       "energy-per-copy": "Energy per copy",
-      "photon-gauge-symmetry": "Photon gauge symmetry",
-      "gas-four-momentum-balance": "Four-momentum conservation",
-      "photon-field-covariance": "Covariance of the photon field"
+      "photon-gauge-symmetry": "Stability and gauge symmetry",
+      "repeatability-positivity": "Repeatability and positivity",
+      "spectral-mass-mixture": "Mass spectra and momentum tests"
     },
-    more: ["massless-mode-criterion", "stationary-packet-covariance", "spectral-mass-mixture"] },
-  { title: "Geometry of a bit",
-    landmarks: {
-      "bit-state-ball": "The bit is a ball",
-      "three-dimensional-bit-ball": "A three-dimensional ball",
-      "bloch-ball-qubit": "The ball is a qubit",
-      "two-qubits": "Two-qubit states",
-      "qubit-model-witness": "The qubit model"
+    "more": [
+      "massless-mode-criterion",
+      "repeatable-energy",
+      "stable-quadratic-energy"
+    ]
+  },
+  {
+    "title": "Geometry of a bit",
+    "landmarks": {
+      "bit-state-ball": "Bit states form a ball",
+      "three-dimensional-bit-ball": "Three dimensions for a bit",
+      "bloch-ball-qubit": "Qubit",
+      "two-qubits": "Two qubits",
+      "qubit-model-witness": "Qubit witness"
     },
-    more: [
-      "sector-label-obstruction",
-      "finite-state-geometry",
-      "weighted-laboratories",
-      "paths-to-device-names",
-      "control-lifting",
-      "pure-state-reachability",
-      "weight-calibration",
+    "more": [
+      "reachable-pure-bits",
+      "positive-differences",
+      "compact-bit-image",
       "single-level-face",
-      "proper-level-faces",
+      "product-state-preparation",
+      "control-lifting",
       "pair-face-calibration",
+      "pure-state-reachability",
+      "product-preparation-basis",
+      "weighted-laboratories",
+      "finite-state-geometry",
+      "finite-locality",
+      "complex-state-count",
+      "joint-table-tomography",
+      "paths-to-device-names",
+      "conditional-states",
+      "swap-cnot",
+      "rotation-weight-planes",
+      "proper-level-faces",
       "preparation-and-test",
-      "state-separation",
-      "reachable-pure-bits", "product-preparation-basis", "finite-locality",
-      "compact-reversible-symmetries", "conditional-states", "product-state-preparation", "complex-state-count", "bit-dimension-count",
-      "classical-bit-flip", "pure-boundary-states", "rotational-symmetries", "rotation-weight-planes", "transitive-sphere-actions",
-      "pole-stabilizers", "pure-state-sphere", "continuous-pole-flip", "interacting-bit-dimension-bound", "bit-ball-probabilities",
-      "swap-cnot"
-    ] },
-  { title: "Quantum systems",
-    landmarks: {
-      "qubit-register-reconstruction": "Registers of bits",
-      "finite-quantum-reconstruction": "Finite quantum theory",
-      "perfect-readout-capacity": "Perfect readout",
+      "transitive-sphere-actions",
+      "compact-reversible-symmetries",
+      "closed-bit-effects",
+      "classical-bit-flip",
+      "rotational-symmetries",
+      "pure-state-sphere",
+      "pole-stabilizers",
+      "bit-ball-probabilities",
+      "continuous-pole-flip",
+      "interacting-bit-dimension-bound"
+    ]
+  },
+  {
+    "title": "Quantum systems",
+    "landmarks": {
+      "finite-quantum-reconstruction": "Finite quantum reconstruction",
       "schrodinger-evolution": "Schrödinger’s equation",
-      "pair-trace-rule": "The two-qubit Born rule"
+      "from-clock-readings": "A Hamiltonian from readings",
+      "lindblad-dynamics": "Lindblad flow",
+      "perfect-readout-capacity": "Perfect readout"
     },
-    more: [
-      "lindblad-dynamics", "dyson-expansion", "adiabatic-evolution",
-      "local-pair-actions",
-      "pair-control-extension",
-      "pair-paths",
-      "register-calibration",
+    "more": [
       "observed-laboratories",
-      "test-limit-closure", "exact-bit-tests", "exact-laboratory-tests",
-      "stationary-time-law", "finite-clock-law",
+      "local-pair-actions",
+      "pair-paths",
+      "pair-control-extension",
+      "stationary-time-law",
+      "stationary-clock-test",
+      "scalar-clock-continuity",
+      "test-limit-closure",
+      "stone-generator",
+      "two-qubit-reversible-group",
+      "universal-two-qubit-interactions",
+      "quantum-model-axioms",
+      "uncertainty-relation",
+      "exact-laboratory-tests",
+      "position-momentum-uncertainty",
+      "shared-qubit-registers",
       "measurement-mixtures",
       "test-extension",
-      "stone-generator", "two-qubit-reversible-group", "shared-qubit-registers", "state-automorphisms", "matrix-reconstruction",
-      "quantum-model-axioms", "continuous-unitary-lift", "universal-two-qubit-interactions", "uncertainty-relation", "position-momentum-uncertainty"
-    ] },
-  { title: "Quantum information",
-    landmarks: {
+      "register-calibration",
+      "qubit-register-reconstruction",
+      "dyson-expansion",
+      "adiabatic-evolution",
+      "pair-trace-rule",
+      "finite-clock-law",
+      "state-automorphisms",
+      "physical-weyl",
+      "oscillator-levels",
+      "sharp-line-uncertainty",
+      "continuous-unitary-lift",
+      "exact-bit-tests"
+    ]
+  },
+  {
+    "title": "Quantum information",
+    "landmarks": {
       "projective-measurement": "Projective measurement",
-      "singlet-chsh-violation": "CHSH violation",
-      "no-signalling": "No signalling",
-      "quantum-entropy": "The entropy of quantum states",
-      "strong-subadditivity": "Strong subadditivity"
+      "singlet-chsh-violation": "The singlet violates CHSH",
+      "no-signalling": "No signal",
+      "quantum-entropy": "Readout entropy",
+      "strong-subadditivity": "Strong subadd."
     },
-    more: [
-      "quantum-channel-representations", "quantum-error-correction", "quantum-erasure-capacity", "quantum-broadcasting",
+    "more": [
+      "classical-chsh",
+      "repeatable-projection",
+      "locc-entanglement",
+      "quantum-free-energy",
+      "quantum-error-correction",
+      "quantum-channel-representations",
+      "quantum-broadcasting",
+      "tsirelson-bound",
+      "quantum-erasure-capacity",
       "schumacher-compression",
-      "measurement-disturbance", "tsirelson-bound", "noisy-chsh", "locc-entanglement", "purification",
-      "equal-subsystem-entropies", "subadditivity", "araki-lieb", "conditional-entropy", "gibbs-entropy-maximum"
-    ] },
-  { title: "Spacetime and spin",
-    landmarks: {
-      "inertial-frame-transformations": "One frame constant",
+      "measurement-disturbance",
+      "noisy-chsh",
+      "purification",
+      "equal-subsystem-entropies",
+      "subadditivity",
+      "gibbs-entropy-maximum",
+      "araki-lieb",
+      "conditional-entropy"
+    ]
+  },
+  {
+    "title": "Spacetime and spin",
+    "landmarks": {
+      "inertial-frame-transformations": "Boosts and relative motion",
       "invariant-speed": "Invariant speed",
-      "mass-shell": "Energy and momentum from the free action",
-      "lorentz-double-cover": "Two lifts of a spacetime motion",
-      "spin-quantization": "Spin comes in half steps"
+      "mass-shell": "The mass shell",
+      "lorentz-double-cover": "The spin double cover",
+      "spin-quantization": "Spin and rotations"
     },
-    more: [
-      "jointly-accessible-records", "helicity-parity-pair",
-      "signal-access", "signal-relay", "inertial-frame-action",
+    "more": [
+      "minkowski-polarization",
+      "relay-cone",
+      "signal-access",
+      "frame-counterexamples",
+      "affine-lorentz-transformations",
+      "poincare-cocycle",
+      "signal-relay",
+      "joint-momentum-measure",
       "observer-energy-positivity",
-      "forward-influence-cone", "spacelike-commutation",
+      "forward-influence-cone",
+      "projective-poincare-lift",
       "generator-energy-floor",
-      "affine-lorentz-transformations", "frame-counterexamples", "rod-calibration", "poincare-cocycle",
-      "polarization-shift", "projective-poincare-lift", "joint-momentum-measure", "positive-energy-spectrum"
-    ] },
-  { title: "Particle families",
-    landmarks: {
-      "massive-particle-representation": "Massive particles",
-      "helicity-reflection": "Massless helicities",
+      "polarization-shift",
+      "inertial-frame-action",
+      "rod-calibration",
+      "helicity-parity-pair",
+      "positive-energy-spectrum"
+    ]
+  },
+  {
+    "title": "Particle families",
+    "landmarks": {
+      "massive-particle-representation": "Spin at rest",
+      "helicity-reflection": "Reflection and light particles",
       "continuous-spin": "Continuous spin",
       "positive-energy-classification": "Particle classification",
-      "free-spin-statistics": "Spin and statistics"
+      "free-spin-statistics": "Spinor exchange at spacelike points"
     },
-    more: [
+    "more": [
+      "massive-little-group",
+      "pauli-exclusion",
+      "particle-exchange-sign",
+      "particle-representation-equivalence",
+      "particle-hilbert-spaces",
+      "particle-irreducibility",
+      "mass-central-charge",
+      "galilean-limit",
+      "half-integer-helicity",
+      "continuous-spin-labels",
+      "positive-energy-families",
       "fermi-gas-limits",
-      "particle-hilbert-spaces", "momentum-frame-equivalence", "particle-irreducibility", "particle-representation-equivalence", "continuous-spin-labels",
-      "positive-energy-families", "half-integer-helicity", "particle-exchange-sign", "pauli-exclusion", "free-field-modes",
-      "convergent-laboratory-data", "history-translation-spectra", "laboratory-vacuum-reconstruction", "interacting-field-model", "paired-field-access", "spacelike-field-tests", "general-spin-statistics"
-    ] },
-  { title: "Quantum fields",
-    landmarks: {
-      "fock-creation-annihilation": "Fock space",
-      "free-lattice-field": "Free lattice field",
-      "one-particle-sector": "One quantum above the vacuum",
-      "charged-scalar-field": "Free charged scalar field",
-      "scalar-vacuum-correlator": "Scalar vacuum normalization"
+      "history-translation-spectra",
+      "convergent-laboratory-data",
+      "laboratory-vacuum-reconstruction",
+      "general-spin-statistics"
+    ]
+  },
+  {
+    "title": "Quantum fields",
+    "landmarks": {
+      "schrodinger-wave-equation": "Schrödinger evolution in L²",
+      "free-dirac-evolution": "A self-adjoint Dirac operator",
+      "fock-creation-annihilation": "Creation and annihilation",
+      "quartic-scalar-field": "Quartic field",
+      "wightman-reconstruction": "Vacuum reconstruction"
     },
-    more: [
-      "free-dirac-evolution", "dirac-cauchy-flux", "lattice-ground-state", "lattice-vacuum-limit", "quartic-scalar-field",
-      "massless-scalar-limit", "quantized-maxwell-field", "wightman-reconstruction", "vacuum-cyclicity",
-      "lattice-dynamics", "lattice-dispersion", "klein-gordon-packets", "dirac-packets", "schrodinger-wave-equation",
-      "static-source-interaction", "dirac-mass-shell", "yukawa-range", "free-propagator-limits", "fock-occupation-basis"
-    ] },
-  { title: "Forces and QED",
-    landmarks: {
-      "soft-emission-factor": "The factor for emitting a soft carrier",
-      "charge-conservation": "Charge conservation",
-      "flat-spacetime-maxwell": "Maxwell’s equations",
-      "quantum-electrodynamics": "Quantum electrodynamics",
-      "hydrogen-spectrum": "Hydrogen’s energy levels"
+    "more": [
+      "fock-commutator",
+      "fock-occupation-basis",
+      "scalar-vacuum-correlator",
+      "charged-scalar-field",
+      "free-propagator-limits",
+      "dirac-mass-shell",
+      "fock-schrodinger",
+      "free-lattice-field",
+      "klein-gordon-packets",
+      "unitary-schrodinger",
+      "static-source-interaction",
+      "yukawa-range",
+      "lattice-dispersion",
+      "lattice-dynamics",
+      "schrodinger-conservation",
+      "dirac-packets",
+      "lattice-ground-state",
+      "dirac-cauchy-flux",
+      "massless-scalar-limit",
+      "vacuum-cyclicity",
+      "lattice-vacuum-limit"
+    ]
+  },
+  {
+    "title": "Quantum Maxwell field",
+    "landmarks": {
+      "quantized-maxwell-field": "The free quantum Maxwell field",
+      "photon-spectrum": "The full forward light cone",
+      "spacelike-commutation": "Spacelike commutation",
+      "photon-threshold": "A massless threshold",
+      "photon-vacuum-ray": "A unique vacuum ray"
     },
-    more: [
-      "scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi",
-      "soft-infrared", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors",
-      "qed-renormalization", "uehling-potential", "phase-charge", "maxwell-potentials",
-      "retarded-maxwell", "yang-mills-equations", "flux-quantization", "ring-current",
-      "hall-conductance", "wilson-lattice", "gauge-vertices", "brst-identity",
-      "scattering-process", "external-leg-factorization", "tree-level-soft-poles", "scalar-emission-vertex", "physical-wave-polarizations", "dirac-soft-photon-emission", "higher-spin-soft-decoupling", "two-derivative-electromagnetism", "free-light-mode",
-      "double-soft-charge-closure", "charge-lie-algebra", "local-phase-invariance", "tree-level-compton-scattering", "maxwell-static-exchange",
-      "one-photon-coulomb-law", "electron-shells", "electron-g-factor", "fine-structure-constant", "electric-repulsion-gravitational-attraction"
-    ] },
-  { title: "Matter and charge",
-    landmarks: {
-      "pair-freeze-out": "Pair annihilation and freeze-out",
+    "more": [
+      "photon-clustering",
+      "photon-spectrum-band",
+      "photon-momentum-atoms",
+      "photon-pair-atomless",
+      "soft-photon-states",
+      "photon-positive-energy",
+      "photon-momentum-covariance",
+      "photon-packet-construction",
+      "photon-pair-continuum",
+      "photon-hamiltonian",
+      "quantum-maxwell-equation",
+      "photon-poincare",
+      "photon-ground-state",
+      "photon-invariant-mass",
+      "detector-covariance",
+      "photon-field-covariance"
+    ]
+  },
+  {
+    "title": "Forces and QED",
+    "landmarks": {
+      "soft-emission-factor": "Soft factor",
+      "charge-conservation": "Soft gauge shifts and charge",
+      "flat-spacetime-maxwell": "Selecting the Maxwell operator",
+      "quantum-electrodynamics": "Gauge symmetry of Maxwell-Dirac",
+      "hydrogen-spectrum": "Bound hydrogen energies"
+    },
+    "more": [
+      "dirac-clifford",
+      "gauge-invariant-strength",
+      "scattering-process",
+      "external-leg-factorization",
+      "tree-level-soft-poles",
+      "scalar-emission-vertex",
+      "higher-spin-soft-decoupling",
+      "charge-lie-algebra",
+      "double-soft-charge-closure",
+      "maxwell-potentials",
+      "tree-level-compton-scattering",
+      "local-phase-invariance",
+      "maxwell-static-exchange",
+      "one-photon-coulomb-law",
+      "electron-g-factor",
+      "physical-wave-polarizations",
+      "dirac-soft-photon-emission",
+      "electron-shells",
+      "two-derivative-electromagnetism",
+      "scattering-flux",
+      "optical-theorem",
+      "perturbative-wick",
+      "ward-takahashi",
+      "phase-charge",
+      "free-light-mode",
+      "klein-nishina",
+      "lepton-scattering",
+      "qed-renormalization",
+      "electromagnetic-form-factors",
+      "ring-current",
+      "flux-quantization",
+      "gauge-vertices",
+      "yang-mills-equations",
+      "electric-repulsion-gravitational-attraction",
+      "uehling-potential",
+      "soft-infrared",
+      "hall-conductance",
+      "retarded-maxwell",
+      "wilson-lattice",
+      "brst-identity",
+      "fine-structure-constant"
+    ]
+  },
+  {
+    "title": "Matter and charge",
+    "landmarks": {
       "anomaly-traces": "Anomaly traces",
-      "charge-quantization-from-anomalies": "Charge quantization",
-      "neutral-yukawa-couplings": "Allowed Yukawa couplings",
-      "leading-gravity-matter-action": "Low-energy action"
+      "charge-quantization-from-anomalies": "Charge values from flux",
+      "neutral-yukawa-couplings": "Neutral Yukawa terms",
+      "leading-gravity-matter-action": "Leading gravity and matter terms"
     },
-    more: [
-      "fermion-family", "charged-species", "radiation-background",
-      "chiral-measure-invariance", "polarization-intensities", "regulated-anomaly-tests", "frame-detector-sources", "chiral-flux-balance",
-      "neutral-decay-model", "electroweak-parameters", "electroweak-masses-and-mixing", "action-symmetries", "convergent-local-expansion", "gauge-anomaly-cancellation", "weak-doublet-charges", "colour-singlet-charges", "higgs-potential"
-    ] },
-  { title: "Gravity and actions",
-    landmarks: {
+    "more": [
+      "chiral-index-limit",
+      "chiral-measure-invariance",
+      "chiral-flux-balance",
+      "fermion-family",
+      "convergent-local-expansion",
+      "higgs-potential",
+      "weak-doublet-charges",
+      "colour-singlet-charges",
+      "electroweak-masses-and-mixing",
+      "action-symmetries",
+      "gauge-anomaly-cancellation"
+    ]
+  },
+  {
+    "title": "Gravity and actions",
+    "landmarks": {
       "universal-gravitational-coupling": "Universal coupling",
-      "linearized-einstein-equation": "Weak gravity",
-      "einstein-tensor-conservation": "Curvature: why Einstein’s tensor is conserved",
-      "einstein-equation-from-action": "Einstein’s equation",
-      "lorentz-force": "Lorentz force"
+      "linearized-einstein-equation": "Linearized Einstein equation",
+      "einstein-tensor-conservation": "Einstein tensor conservation",
+      "einstein-equation-from-action": "Einstein’s equation from variation",
+      "lorentz-force": "Lorentz force density"
     },
-    more: [
-      "normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data",
-      "adm-mass", "spherical-vacuum", "schwarzschild-orbits", "null-dust-vacuum-shift",
-      "static-response",
-      "collision-tests", "connected-collisions",
-      "static-signal-tail",
-      "nonzero-matter-coupling",
-      "stable-quadratic-energy", "collider-response-scale", "wave-spectrum",
-      "regular-metric-response", "two-derivative-gravity", "spin-two-reciprocity", "euler-lagrange-noether", "spin-two-self-coupling", "einstein-tensor-linearization",
-      "light-and-gravity-wave-speed", "curved-spacetime-maxwell", "maxwell-action", "planck-units", "heavy-mass-expansion",
+    "more": [
+      "orbit-regularity",
+      "two-derivative-gravity",
+      "euler-lagrange-noether",
+      "normal-coordinates",
+      "einstein-tensor-linearization",
+      "spin-two-self-coupling",
+      "light-and-gravity-wave-speed",
+      "curved-spacetime-maxwell",
+      "maxwell-action",
+      "light-bending",
+      "schwarzschild-photon-sphere",
+      "perihelion-advance",
+      "shapiro-delay",
+      "planck-units",
+      "planck-energy",
+      "collider-response-scale",
+      "einstein-initial-data",
+      "natural-gravity-tensors",
+      "adm-mass",
+      "schwarzschild-orbits",
+      "gravitational-boundary-action",
+      "spherical-vacuum",
+      "null-dust-vacuum-shift",
       "collider-gravity-bound"
-    ] },
-  { title: "Rays and horizons",
-    landmarks: {
+    ]
+  },
+  {
+    "title": "Rays and horizons",
+    "landmarks": {
       "geodesic-motion": "Geodesic motion",
-      "null-geodesic-deviation": "Local focusing",
-      "schwarzschild-radius": "Schwarzschild radius",
+      "null-geodesic-deviation": "Null ray deviation",
+      "schwarzschild-radius": "Inside the Schwarzschild radius",
       "hawking-temperature": "Hawking temperature",
-      "black-hole-area-entropy": "Black-hole entropy"
+      "black-hole-area-entropy": "Area entropy"
     },
-    more: [
-      "null-generator", "scalar-wedge-vacuum", "stationary-horizon-geometry",
-      "null-screen-ricci-trace", "light-sheet-regularity", "maxwell-geometric-optics", "null-geodesic-focusing", "scalar-null-entropy", "stationary-null-focusing", "horizon-thermometry",
-      "horizon-temperature", "kms-boundary-condition", "thermal-boson-occupation", "jacobson-heat-law", "jacobson-einstein-equation",
-      "stationary-horizon-correlator", "gravitational-resolution-limit"
-    ] },
-  { title: "Area bounds",
-    landmarks: {
-      "light-sheet-entropy-bound": "Light-sheet entropy",
-      "light-sheet-record-bound": "Light-sheet count",
-      "capture-record-bound": "Capture bound",
-      "conditional-area-bound": "Area-limited information",
-      "register-area-bound": "Area bound for a finite register"
+    "more": [
+      "temperature-period",
+      "null-geodesic-focusing",
+      "horizon-thermometry",
+      "null-generator",
+      "null-screen-ricci-trace",
+      "horizon-temperature",
+      "jacobson-heat-law",
+      "light-sheet-regularity",
+      "jacobson-einstein-equation",
+      "raychaudhuri",
+      "scalar-wedge-vacuum",
+      "kms-boundary-condition",
+      "scalar-null-entropy",
+      "thermofield-mirror",
+      "stationary-null-focusing",
+      "maxwell-geometric-optics",
+      "central-curvature",
+      "gravitational-resolution-limit",
+      "stationary-horizon-geometry",
+      "thermofield-two-point",
+      "horizon-regularity",
+      "schwarzschild-vacuum",
+      "thermal-boson-occupation",
+      "resolution-in-metres"
+    ]
+  },
+  {
+    "title": "Area bounds",
+    "landmarks": {
+      "quantum-area-bound": "A noisy code on a light sheet",
+      "conditional-area-bound": "Conditional area capacity",
+      "light-sheet-entropy-bound": "Radiation on a light sheet",
+      "bekenstein-bound": "An isolated slab bound",
+      "trace-decoupling": "Quantum decoupling"
     },
-    more: [
-      "null-slab-entropy",
+    "more": [
+      "slab-flux-balance",
+      "quantum-pinsker",
+      "holevo-bound",
+      "boltzmann-entropy-production",
+      "mutual-divergence",
+      "light-sheet-record-crossing",
+      "gas-light-sheet-bound",
+      "channel-distance",
+      "quantum-slab",
+      "light-sheet-record-bound",
+      "horizon-bound-equality",
+      "fixed-bit-density-obstruction",
+      "register-area-bound",
       "imperfect-decoding-entropy",
-      "localized-record", "closed-entropy-current",
-      "boltzmann-equation", "boltzmann-entropy-production", "gas-sheet-controls", "gas-light-sheet-bound",
-      "radiation-profile", "radiation-cut", "radiation-entropy-flux-bounds",
-      "entropy-flux-bounds", "entropy-to-record-count", "light-sheet-record-crossing", "fixed-area-capture", "capture-heat-bound",
-      "fixed-bit-density-obstruction", "horizon-bound-equality", "isolated-rest-frame-slab", "opposing-light-sheets", "bekenstein-bound"
-    ] },
-  { title: "AdS and holography",
-    landmarks: {
-      "anti-de-sitter-metric": "Anti-de Sitter space in any dimension",
-      "rotating-btz-black-hole": "A rotating black hole in AdS₃",
-      "ads3-boundary-reconstruction": "Boundary gravity",
-      "cardy-btz-entropy": "Cardy entropy",
-      "ads-interval-entropy": "Entanglement and area"
+      "null-slab-entropy",
+      "entropy-to-record-count",
+      "horizon-qubit-scale"
+    ]
+  },
+  {
+    "title": "Quantum records near a center",
+    "landmarks": {
+      "one-bit-area": "Area for one perfect bit",
+      "shrinking-code": "Decoding near zero radius",
+      "shrinking-reference": "Decoupling near zero radius",
+      "curvature-area-product": "Area and tidal curvature"
     },
-    more: [
-      "ads-scalar-modes", "ryu-takayanagi", "btz-thermal-reference", "modular-spectrum", "hawking-page-transition",
-      "ads-einstein-equation", "boundary-stress-to-metric", "brown-henneaux-central-charge", "ads-killing-fields", "ads-vacuum-energy",
-      "ads3-vacuum-rigidity"
-    ] },
+    "more": [
+      "interior-flux",
+      "spherical-budget"
+    ]
+  },
+  {
+    "title": "Anti-de Sitter geometry",
+    "landmarks": {
+      "anti-de-sitter-metric": "The AdS connection",
+      "rotating-btz-black-hole": "Rotating BTZ geometry",
+      "ads3-boundary-reconstruction": "Two boundary profiles",
+      "cardy-btz-entropy": "Cardy and BTZ entropy",
+      "ads-interval-entropy": "AdS interval entropy"
+    },
+    "more": [
+      "einstein-from-ricci",
+      "thermal-vacuum-bound",
+      "ryu-takayanagi",
+      "ads-scalar-modes",
+      "ads-einstein-equation",
+      "modular-spectrum",
+      "hawking-page-transition",
+      "ads3-vacuum-rigidity",
+      "boundary-stress-to-metric",
+      "brown-henneaux-central-charge",
+      "ads-vacuum-energy"
+    ]
+  },
+  {
+    "title": "Holographic codes",
+    "landmarks": {
+      "holographic-entropy": "Complementary reconstruction",
+      "two-thermal-tests": "Two region tests",
+      "holographic-relative-entropy": "Relative entropy on both sides",
+      "thermal-leakage": "Thermal leakage",
+      "edge-dimension": "The minimum edge dimension"
+    },
+    "more": [
+      "boundary-privacy",
+      "thermal-recovery-pair",
+      "holographic-correlation",
+      "boundary-entropy-test",
+      "finite-recovery-tests",
+      "interval-levels",
+      "shrinking-edge",
+      "thermal-edge-code",
+      "thermal-boundary-entropy",
+      "reference-recovery",
+      "holographic-stability"
+    ]
+  },
+  {
+    "title": "Tests for exact duality",
+    "landmarks": {
+      "vacuum-dictionary": "Matching vacuum responses",
+      "finite-dictionary": "Two time steps and short words",
+      "analytic-dictionary": "When all orders are enough",
+      "finite-rank-obstruction": "A missing exact dictionary"
+    },
+    "more": [
+      "cyclic-dictionary",
+      "flat-responses"
+    ]
+  }
 ];

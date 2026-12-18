@@ -1,12 +1,11 @@
-/* Named declarations from the Lean catalogue. Logical axiom sets come
-   from collectAxioms. The A1–A26 filters use proof paths, never proximity
-   to a map box or absence of a #print axioms entry. */
+/* Theorem audit. Each row gives the logical axioms and the separately
+   traced physical inputs. Only selected proofs have map codes. */
 (function () {
   'use strict';
   const K = window.StatusKit;
   const fmt = n => n.toLocaleString('en-US');
   const pageSize = 25;
-  const github = 'https://github.com/kuprel/physics-lean/blob/main/lean/FromAxioms/';
+  const github = 'https://github.com/Kuprel/physics-lean/blob/' + (window.MAP_THEOREM_AUDIT?.snapshot || 'main') + '/lean/';
   const controls = new WeakMap();
 
   function readAudit(model) {
@@ -14,31 +13,25 @@
     const catalogue = window.MAP_THEOREMS;
     if (!audit || !catalogue?.length || !audit.numbered || !Array.isArray(audit.standard) ||
         audit.standard.join() !== window.MapModel.STANDARD.join() ||
-        audit.logical?.length !== catalogue.length || !(audit.snapshot && /^[a-f0-9]{40}$/.test(audit.snapshot)
-          ? /^[0-7?]+$/ : /^[0-7]+$/).test(audit.logical)) return null;
-    const reviewed = new Map();
-    for (const n of model.results) if (model.info[n.id].proofStatus === 'standard') {
-      for (const ref of n.lean) {
-        if (!reviewed.has(ref)) reviewed.set(ref, []);
-        reviewed.get(ref).push(n);
-      }
-    }
+        audit.logical?.length !== catalogue.length || !/^[0-7]+$/.test(audit.logical)) return null;
+    const selected = new Map(model.results.map(n => [n.mainProof, n]));
     const rows = catalogue.map(([ref, line], i) => {
-      const [module, local] = ref.split(':');
-      const name = local.startsWith('FromAxioms.') ? local : 'FromAxioms.' + module + '.' + local;
-      const { direct = [], via = [], noProjectInputs = false } = audit.numbered[ref] || {};
-      return { ref, name, module, line, direct, via, noProjectInputs, pure: reviewed.get(ref),
-        mask: audit.logical[i] === '?' ? '?' : +audit.logical[i],
-        search: (ref + ' ' + name).toLowerCase(), url: github + encodeURIComponent(module) + '.lean#L' + line };
+      const [module, name] = ref.split(':');
+      const { direct = [], via = [] } = audit.numbered[ref] || {};
+      const node = selected.get(ref);
+      return { ref, name, module, line, direct, via, node, mask: +audit.logical[i],
+        experimental: [...direct, ...via].some(tag => tag.startsWith('E')),
+        search: [ref, node?.t, node?.id, ...direct, ...via].join(' ').toLowerCase(),
+        url: github + module + '.lean#L' + line };
     });
     return { rows, standard: audit.standard };
   }
 
   function exportRows(rows, names) {
-    const csv = [['Theorem', 'Module', 'Line', 'Logical axioms', 'Direct premises', 'Indirect premises',
-      'Indirect only with no project names in inputs', 'Reviewed pure results', 'Source']];
+    const csv = [['Theorem', 'Module', 'Line', 'Logical axioms', 'In argument types', 'Other dependencies',
+      'Map code', 'Source']];
     for (const r of rows) csv.push([r.name, r.module, r.line, names(r.mask).join(' '),
-      r.direct.join(' '), r.via.join(' '), r.noProjectInputs ? 'Yes' : '', (r.pure || []).map(n => n.id).join(' '), r.url]);
+      r.direct.join(' '), r.via.join(' '), r.node?.code || '', r.url]);
     const text = csv.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
     const href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     const a = K.el('a', { href, download: 'lean-theorem-axioms.csv' });
@@ -48,35 +41,37 @@
 
   function directory({ rows, standard }, model) {
     const params = new URLSearchParams(location.search);
-    const names = mask => mask === '?' ? ['Pending'] : standard.filter((_, i) => mask & (1 << i));
-    const axes = new Map(model.axioms.map(n => [n.id.split('-')[0].toUpperCase(), n]));
+    const names = mask => standard.filter((_, i) => mask & (1 << i));
+    const axes = new Map([...model.axioms, ...model.constants].map(n => [n.code, n]));
     const direct = rows.filter(r => r.direct.length).length;
     const via = rows.filter(r => !r.direct.length && r.via.length).length;
     const filters = [
-      ['reviewed', 'Reviewed pure proofs', rows.filter(r => r.pure).length],
-      ['none', 'No A1–A26 path', rows.length - direct - via],
-      ['any', 'Any A1–A26 path', direct + via],
-      ['direct', 'Direct premises', direct],
-      ['via', 'Indirect paths only', via],
-      ['via-library', 'Indirect, no project inputs', rows.filter(r => r.noProjectInputs).length],
+      ['reviewed', 'Math on the map', rows.filter(r => r.node?.mathReview).length],
+      ['physics', 'Physics on the map', rows.filter(r => r.node?.code.startsWith('P')).length],
+      ['math', 'All proofs in lean/math', rows.filter(r => r.module.startsWith('math/')).length],
+      ['experimental', 'With experimental conditions', rows.filter(r => r.experimental).length],
+      ['none', 'No physical input recorded', rows.length - direct - via],
+      ['any', 'Any physical input', direct + via],
+      ['direct', 'In argument types', direct],
+      ['via', 'Outside argument types only', via],
       ['all', 'All theorems', rows.length]
     ];
     const root = K.el('div', { class: 'theorem-directory' });
     const search = K.el('input', { type: 'search', value: params.get('theorem') || '',
       placeholder: 'Find a theorem or module', 'aria-label': 'Search theorems and modules', spellcheck: 'false' });
-    const route = K.el('select', { 'aria-label': 'Numbered premises' });
+    const route = K.el('select', { 'aria-label': 'Physical inputs' });
     for (const [value, label, count] of filters) route.add(new Option(label + ' (' + fmt(count) + ')', value));
-    const single = K.el('optgroup', { label: 'Individual premises' });
+    const single = K.el('optgroup', { label: 'Physics axioms and constants' });
     for (const [label, n] of axes) {
       const count = rows.filter(r => r.direct.includes(label) || r.via.includes(label)).length;
       single.append(new Option(n.t + ' (' + fmt(count) + ')', label));
     }
     route.append(single);
     const logic = K.el('select', { 'aria-label': 'Exact set of logical axioms' });
-    logic.add(new Option(rows.some(r => r.mask === '?') ? 'All audit states' : 'Any standard subset', ''));
+    logic.add(new Option('Any standard subset', ''));
     const masks = new Map();
     for (const r of rows) masks.set(r.mask, (masks.get(r.mask) || 0) + 1);
-    for (const mask of [...masks.keys()].sort((a, b) => (b === '?' ? -1 : b) - (a === '?' ? -1 : a))) {
+    for (const mask of [...masks.keys()].sort((a, b) => b - a)) {
       const label = mask === 7 ? 'All three' : mask === 0 ? 'No logical axioms' : names(mask).join(' + ');
       logic.add(new Option(label + ' (' + fmt(masks.get(mask)) + ')', String(mask)));
     }
@@ -94,7 +89,7 @@
     const pager = K.el('div', { class: 'theorem-pages' }, [prev, K.el('label', {}, ['Page ', pageNumber]), pages, next]);
     const body = K.el('tbody');
     const table = K.el('table', { class: 'theorem-table', 'aria-label': 'Axioms of each named theorem or lemma' }, [
-      K.el('thead', {}, [K.el('tr', {}, ['Theorem or lemma', 'Source', 'Logical axioms', 'Numbered premises']
+      K.el('thead', {}, [K.el('tr', {}, ['Theorem or lemma', 'Source', 'Logical axioms', 'Physical inputs']
         .map(label => K.el('th', { scope: 'col', text: label })))]), body]);
     const widen = K.el('button', { class: 'btn', type: 'button', text: 'Search all theorems' });
     const empty = K.el('p', { class: 'empty' }, ['No matching theorems. ', widen]);
@@ -128,21 +123,26 @@
       if (url.protocol !== 'file:') history.replaceState(history.state, '', url);
       body.replaceChildren();
       for (const r of part) {
-        const sources = K.el('td', { 'data-label': 'Numbered premises' });
-        for (const [group, labels] of [['Direct', r.direct], ['Via proof', r.via]]) {
+        const sources = K.el('td', { 'data-label': 'Physical inputs' });
+        for (const [group, labels] of [['In arguments', r.direct], ['Other references', r.via]]) {
           if (!labels.length) continue;
           const line = K.el('div', { class: 'theorem-inputs' }, [group]);
-          for (const label of labels) line.append(K.el('a', { href: K.mapLink(axes.get(label).id), text: label }));
+          for (const label of labels) {
+            const n = axes.get(label);
+            const condition = window.MAP_THEOREM_AUDIT.conditions[label];
+            const href = n ? K.mapLink(n.id) : github + condition.file + '#L' + condition.line;
+            line.append(K.el('a', { href, text: label, title: n ? n.t : condition.title }));
+          }
           sources.append(line);
         }
-        if (r.noProjectInputs) sources.append(K.el('small', { text: 'No indexed project names in input types' }));
-        if (r.pure) for (const n of r.pure) sources.append(K.el('a', {
-          class: 'pure-proof', href: K.mapLink(n.id), text: 'Lean only · ' + n.n, title: n.mathReview.note
+        if (r.node) sources.append(K.el('a', {
+          class: r.node.mathReview ? 'pure-proof' : 'map-ref', href: K.mapLink(r.node.id),
+          text: r.node.code + ' · ' + r.node.n, title: r.node.t
         }));
         if (!sources.childElementCount) sources.textContent = 'No indexed path';
         body.append(K.el('tr', {}, [
           K.el('th', { scope: 'row' }, [K.el('a', { href: r.url, title: r.name, target: '_blank',
-            rel: 'noopener noreferrer', text: r.name.slice('FromAxioms.'.length) + ' ↗' })]),
+            rel: 'noopener noreferrer', text: r.name + ' ↗' })]),
           K.el('td', { 'data-label': 'Source', text: r.module + '.lean · ' + r.line }),
           K.el('td', { 'data-label': 'Logical axioms', text: names(r.mask).join(', ') || 'None' }), sources
         ]));
@@ -155,12 +155,14 @@
       matches = rows.filter(r => {
         if (logic.value && String(r.mask) !== logic.value) return false;
         if (!words.every(word => r.search.includes(word))) return false;
-        if (category === 'reviewed') return !!r.pure;
+        if (category === 'reviewed') return !!r.node?.mathReview;
+        if (category === 'physics') return r.node?.code.startsWith('P');
+        if (category === 'math') return r.module.startsWith('math/');
+        if (category === 'experimental') return r.experimental;
         if (category === 'none') return !r.direct.length && !r.via.length;
         if (category === 'any') return r.direct.length || r.via.length;
         if (category === 'direct') return r.direct.length;
         if (category === 'via') return !r.direct.length && r.via.length;
-        if (category === 'via-library') return r.noProjectInputs;
         return category === 'all' || r.direct.includes(category) || r.via.includes(category);
       });
       // A map link names a specific proof. Show it before longer names
@@ -182,29 +184,19 @@
 
   StatusPage.add({
     id: 'theorems', order: 7, short: 'Theorem audit',
-    title: 'Theorems using only standard Lean axioms',
+    title: 'Logical axioms and physical inputs of each theorem',
     lede() {
       const audit = window.MAP_THEOREM_AUDIT;
       if (!audit) return 'The per-theorem Lean audit is unavailable.';
-      const count = audit.logical.length, withPremise = Object.keys(audit.numbered).length;
-      if (audit.snapshot && /^[a-f0-9]{40}$/.test(audit.snapshot)) {
-        const checked = count - audit.logical.split('?').length + 1;
-        return 'The list opens with reviewed proofs on green map nodes. The <a href="https://github.com/Kuprel/physics-lean/tree/' +
-          audit.snapshot + '">saved proof index</a> traces ' + fmt(withPremise) + ' of ' + fmt(count) +
-          ' theorems and lemmas to A1–A26. Exact logical axiom sets are available for ' + fmt(checked) +
-          ' proofs. Pending rows still show their indexed dependencies. A proof with no numbered path can still assume a physical model.';
-      }
-      return 'Lean checked <strong>' + fmt(count) + '</strong> named theorems and lemmas using at most ' +
+      return 'Lean checked <strong>' + fmt(audit.logical.length) + '</strong> named theorems and lemmas using at most ' +
         '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. ' +
-        'A1–A26 appear as hypotheses in ' + fmt(withPremise) + ' of these statements or in proofs they use. ' +
-        'The list opens with the proofs on green map nodes, reviewed for physical and model assumptions. ' +
-        'The broader <strong>No A1–A26 path</strong> filter covers ' + fmt(count - withPremise) +
-        ' theorems and can include conditional results.';
+        'The dependency audit finds physical inputs in ' + fmt(Object.keys(audit.numbered).length) +
+        ' statements or proofs. The list opens with the math results selected for the map.';
     },
-    how: 'A direct match appears in the theorem’s inputs. An indirect path goes through another proof. ' +
-      '“Indirect, no project inputs” finds cases where the input types mention no indexed project declarations. ' +
-      'For example, a proof can construct its own witness for a numbered premise. ' +
-      'An equation can still encode a physical assumption. Select a theorem to inspect its Lean source.',
+    how: 'A marks a physics axiom, C a constant and E an experimental condition. ' +
+      'Inputs can occur in argument types, the conclusion, definitions or earlier proofs. ' +
+      'Experimental conditions link to their Lean source. Those results appear only in the full catalogue. ' +
+      'Open a statement to see all mathematical hypotheses.',
     render(el, { model }) {
       if (!controls.has(el)) {
         const audit = readAudit(model);

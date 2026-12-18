@@ -51,7 +51,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const normalized = text.toLowerCase();
     return terms.every(word => normalized.includes(word));
   };
-  const mapLink = id => `<a class="map-ref" href="#${id}" title="${esc(byId[id].t)}"><span class="sw ${byId[id].status}"></span>${esc(id)}</a>`;
+  const mapLink = id => `<a class="map-ref" href="#${id}" title="${esc(byId[id].t)}"><span class="sw ${byId[id].status}"></span>${esc(byId[id].code)} · ${esc(id)}</a>`;
   const pathLink = id => proofs.some(t => t.goals?.includes(id))
     ? `<a href="#proofs/${id}">Critical Path ↗</a>` : '';
   const taskLinks = id => {
@@ -66,7 +66,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   // The overview is a subject index. Only the full graph draws proof arrows.
   function tile(id, label) {
     const n = byId[id], count = questionCount(id);
-    const name = esc((n.k === 'op' ? n.code + ' · ' : '') + (label || n.l.replaceAll('|', ' ')));
+    const name = esc((n.code ? n.code + ' · ' : '') + (label || n.l.replaceAll('|', ' ')));
     const title = esc(`${n.t} · ${kinds[n.status]}`);
     return `<div class="landmark ${n.status}"><a class="claim" href="#${id}" title="${title}" aria-label="${title}">${name}</a>` +
       (count ? `<a class="question-count" href="#research/${id}" aria-label="${plural(count, 'research question')} for ${name}" title="${plural(count, 'research question')}">?${count > 1 ? ' ' + count : ''}</a>` : '') + '</div>';
@@ -133,7 +133,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       expand(button.getAttribute('aria-expanded') === 'true' ? -1 : i)));
   }
 
-  const github = 'https://github.com/Kuprel/physics-lean/blob/main/';
+  const github = 'https://github.com/Kuprel/physics-lean/blob/' + (window.MAP_LEAN?.snapshot || 'main') + '/';
   function proofText(t) {
     if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
@@ -153,10 +153,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       return `<article class="work-entry">${row}${proofText(t)}${goals ? `<div class="task-links">${goals}</div>` : ''}${extra}</article>`;
     }
     return `<article class="work-entry question"><a class="permalink" href="#${t.id}">On map ↗</a>
-      <details${focus ? ' open' : ''}><summary>${esc(byId[t.id].code)} · ${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
+      <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
   }
   function theoremRow([ref, line, steps, ids]) {
-    const mod = ref.split(':')[0], url = `${github}lean/FromAxioms/${mod}.lean#L${line}`;
+    const mod = ref.split(':')[0], url = `${github}lean/${mod}.lean#L${line}`;
     const relation = steps < 0 ? 'Outside map' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
     return `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${esc(ref)} ↗</a><span>${relation}</span>
       <div>${ids.map(mapLink).join('')}</div></li>`;
@@ -215,13 +215,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         }
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
-        return match(isIndex ? `${t[0]} FromAxioms.${t[0].replace(':', '.')} ${t[3].join(' ')}` :
+        return match(isIndex ? `${t[0]} ${t[3].map(id => byId[id].code + ' ' + id).join(' ')}` :
           [t.id, t.proofId, t.goals, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text, t.other?.text].join(' '), words);
       });
       page.querySelector('[role="status"]').textContent = `${format(rows.length)} of ${format(items.length)}`;
       let html = q || select?.value ? '<button class="reset-directory">Show all</button>' : '';
       if (!rows.length && isProof && !q && select.value === proofSections.assumptions)
-        html += '<p class="explain">No open assumptions are listed. The <a href="axioms.txt">axioms</a> include physical measurement rules. See the <a href="status/#ledger">proof status</a> and the <a href="lean/CheckAssumptionReadings.lean">combined Lean check</a>.</p>';
+        html += '<p class="explain">No open assumptions are listed. See the <a href="status/#axioms">physical inputs of each result</a>.</p>';
       else if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
         html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;

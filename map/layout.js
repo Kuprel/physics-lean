@@ -91,21 +91,22 @@
     ['Quantum theory', 1.5, 9, 2.45, ['shared-qubit-registers', 'qubit-model-witness', 'finite-quantum-reconstruction']],
     ['Space and time', 14.5, 7, 2.55, ['invariant-speed', 'mass-shell']],
     ['Gravity and horizons', 13, 9, 3.35, ['invariant-speed', 'einstein-tensor-conservation', 'jacobson-einstein-equation']],
-    ['Particles', 5.65, 12, 1.2, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'momentum-frame-equivalence', 'positive-energy-classification']],
+    ['Particles', 5.65, 12, 1.2, ['lorentz-double-cover', 'massive-particle-representation', 'spin-quantization', 'mass-shell', 'positive-energy-classification']],
     ['Measurement', 0.20, 13, 1.62, ['projective-measurement', 'measurement-disturbance', 'tsirelson-bound', 'singlet-chsh-violation', 'noisy-chsh', 'universal-two-qubit-interactions']],
-    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'free-field-modes', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'one-particle-sector', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
+    ['Quantum fields', 8.1, 13, 2.25, ['joint-momentum-measure', 'positive-energy-spectrum', 'particle-exchange-sign', 'quantized-maxwell-field', 'fock-creation-annihilation', 'free-lattice-field', 'lattice-dynamics', 'photon-vacuum-ray', 'klein-gordon-packets', 'dirac-packets', 'schrodinger-wave-equation', 'yukawa-range']],
     ['Entropy and heat', 10.65, 13, 2.6, ['locc-entanglement', 'quantum-model-axioms', 'purification', 'gibbs-entropy-maximum', 'thermal-boson-occupation', 'entropy-to-record-count', 'strong-subadditivity']],
     ['Anti-de Sitter space', 15.5, 12, 2.95, ['anti-de-sitter-metric', 'ryu-takayanagi', 'ads-einstein-equation', 'boundary-stress-to-metric', 'ads-vacuum-energy', 'ads3-vacuum-rigidity']],
     ['Forces', 1.25, 18, 1.4, ['soft-emission-factor', 'free-light-mode', 'flat-spacetime-maxwell', 'einstein-equation-from-action', 'leading-gravity-matter-action']],
     ['QED and atoms', 5, 22, 1.9, ['flat-spacetime-maxwell', 'local-phase-invariance', 'electron-g-factor', 'fine-structure-constant', 'hydrogen-spectrum', 'electron-shells']],
-    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'entropy-flux-bounds', 'light-sheet-record-crossing', 'conditional-area-bound']],
-    ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'heavy-mass-expansion', 'collider-gravity-bound']],
+    ['Black holes', 11.6, 21, 2.5, ['einstein-equation-from-action', 'gravitational-resolution-limit', 'quantum-area-bound', 'light-sheet-record-crossing', 'conditional-area-bound']],
+    ['Actions and scales', 6, 26, 3.25, ['spin-two-self-coupling', 'maxwell-action', 'planck-units', 'fine-structure-constant', 'collider-gravity-bound']],
     ["Quantum channels", 1.0, 28, 2.75, ["quantum-channel-representations", "quantum-error-correction", "dyson-expansion", "lindblad-dynamics", "quantum-broadcasting", "adiabatic-evolution", "quantum-erasure-capacity", "schumacher-compression"]],
     ["QED and scattering", 4.75, 28, 3.75, ["scattering-flux", "optical-theorem", "perturbative-wick", "ward-takahashi", "klein-nishina", "lepton-scattering", "electromagnetic-form-factors", "qed-renormalization", "soft-infrared", "uehling-potential"]],
     ["Gauge fields", 8.5, 28, 2.75, ["phase-charge", "maxwell-potentials", "yang-mills-equations", "ring-current", "flux-quantization", "gauge-vertices", "hall-conductance", "retarded-maxwell", "brst-identity", "wilson-lattice"]],
     ["Field theory and matter", 12.25, 28, 3.75, ["helicity-parity-pair", "free-dirac-evolution", "fermi-gas-limits", "lattice-ground-state", "quantized-maxwell-field", "dirac-cauchy-flux", "wightman-reconstruction", "massless-scalar-limit", "vacuum-cyclicity", "lattice-vacuum-limit"]],
     ["Geometry and gravity", 16.0, 28, 2.75, ["normal-coordinates", "natural-gravity-tensors", "gravitational-boundary-action", "einstein-initial-data", "adm-mass", "spherical-vacuum", "null-slab-entropy", "schwarzschild-orbits"]],
-    ['Matter and charge', 2.3, 26, 2.45, ['charged-species', 'anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
+    ['Holographic codes', 14, 26, 2.5, ['holographic-entropy', 'boundary-privacy', 'vacuum-dictionary', 'flat-responses', 'interval-levels']],
+    ['Matter and charge', 2.3, 26, 2.45, ['charge-quantization-from-anomalies', 'anomaly-traces', 'weak-doublet-charges', 'colour-singlet-charges', 'neutral-yukawa-couplings', 'higgs-potential']]
   ];
   function headings(P) {
     const groups = new Map();
@@ -268,7 +269,7 @@
       const step = Math.min(b.k === 'logic' ? 110 : outgoing ? 22 : 26, (b.w - 54) / Math.max(1, 2 * mid));
       edges.sort((a, b) => next(a) - next(b));
       edges.forEach((e, i) => {
-        const x = b.cx + Math.round((i - mid) * step);
+        const x = b.cx + (step < 1 ? (i - mid) * step : Math.round((i - mid) * step));
         e.points.at(outgoing ? 0 : -1).x = x;
         if (outgoing) e.sx = x;
         else {

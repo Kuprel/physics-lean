@@ -171,7 +171,7 @@ function theoremIndex(nodes, decls) {
 }
 
 function checkBranches(branches, nodes) {
-  const left = new Set(nodes.filter(n => !['ax', 'logic', 'op'].includes(n.k)).map(n => n.id));
+  const left = new Set(nodes.filter(n => !['ax', 'logic', 'constant', 'op'].includes(n.k)).map(n => n.id));
   for (const b of branches) {
     for (const id of [...Object.keys(b.landmarks), ...b.more]) {
       if (!left.delete(id)) throw Error('Unknown or repeated branch member ' + id);

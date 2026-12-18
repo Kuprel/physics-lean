@@ -1,20 +1,19 @@
 /* Each row starts at a proof on the map. A map ancestor alone never
-   earns a filled dot. Each column is one of the 26 physical premises. */
+   earns a filled dot. Each column is a physical axiom or a constant. */
 (function () {
   'use strict';
   const K = window.StatusKit;
   const step = n => +(n.s?.match(/\d+/)?.[0] || 99);
   const list = labels => labels.join(', ') || 'None';
   const charts = new WeakMap();
-  const kinds = { '': 'All results', standard: 'Lean only', strict: 'Lean + A1–A26', pr: 'Other proofs' };
+  const kinds = { '': 'All results', standard: 'Lean only', strict: 'Physics', pr: 'Other proofs' };
 
   function matrix(el, { model: m, redraw }) {
-    const columns = m.axioms.map(n => ({ id: n.id, title: n.t, label: n.id.split('-')[0].toUpperCase() }))
-      .sort((a, b) => +a.label.slice(1) - +b.label.slice(1));
+    const columns = [...m.axioms, ...m.constants].map(n => ({ id: n.id, title: n.t, label: n.code }));
     const rows = [], groups = [];
-    const table = K.el('table', { class: 'axiom-matrix', 'aria-label': 'Numbered axioms by proved map result' });
+    const table = K.el('table', { class: 'axiom-matrix', 'aria-label': 'Physical inputs by proved map result' });
     const head = K.el('tr', {}, [K.el('th', { scope: 'col' }, ['Map result',
-      K.el('span', { text: 'Results using each axiom' })])]);
+      K.el('span', { text: 'Results using each input' })])]);
     for (const col of columns) {
       col.count = K.el('span');
       col.link = K.el('a', { href: K.mapLink(col.id) }, [col.label, col.count]);
@@ -37,7 +36,7 @@
         const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
         const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
         for (const col of columns) {
-          const inProof = info.leanAxioms.includes(col.id);
+          const inProof = info.leanAxioms.includes(col.id) || info.constants.includes(col.id);
           const td = K.el('td');
           if (inProof || info.ancestors.has(col.id)) {
             (inProof ? lean : map).push(col.label);
@@ -63,9 +62,9 @@
     }
 
     const grid = K.el('div', { class: 'matrix-scroll', role: 'region', tabindex: 0,
-      'aria-label': 'Scroll through results and numbered axioms' }, [table]);
+      'aria-label': 'Scroll through results and physical inputs' }, [table]);
     grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
-    const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of A1–A26' })]);
+    const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of physical inputs' })]);
     key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));
     const input = K.el('input', { type: 'search', placeholder: 'Find a result or MapID',
       'aria-label': 'Filter results by title or MapID' });
@@ -92,7 +91,7 @@
     el.before(K.el('div', { class: 'proof-tools' }, [tabs, input]), count);
 
     // Keep the grid and its links across keystrokes. Recompute only visible
-    // rows and the 26 counts, including when viewing the compact list.
+    // rows and the input counts, including when viewing the compact list.
     return () => {
       K.tip.hide();
       for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.proof === selected));
@@ -123,13 +122,12 @@
   }
 
   StatusPage.add({
-    id: 'axioms', order: 5, short: 'A1–A26 by result', tableLabel: 'Compact list',
-    title: 'Which numbered axioms does each proof use?',
+    id: 'axioms', order: 5, short: 'Physical inputs by result', tableLabel: 'Compact list',
+    title: 'Which physical inputs does each proof use?',
     lede: 'A filled dot marks a premise reached in the Lean proof. A ring marks a connection found only on the map. ' +
       'Select a result or a column heading to open it on the map.',
-    how: 'Each row follows the main theorem when the map names one. Otherwise it follows all the listed theorems. ' +
-      'The index traces proof terms to named hypotheses, including the reviewed groups of hypotheses. ' +
-      'A blank row alone does not establish that a proof is free of physical assumptions.',
+    how: 'The index follows each result’s theorem through arguments, definitions and earlier proofs. ' +
+      'A marks a physics axiom and C marks a constant. The map excludes proofs that refer to experimental conditions.',
     render(el, ctx) {
       if (!ctx.model.results.length || !ctx.model.axioms.length) {
         el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));

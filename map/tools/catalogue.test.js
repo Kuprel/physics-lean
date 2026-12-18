@@ -137,12 +137,12 @@ test('the two solved queues can precede both question queues without renumbering
 test('the overview and TODO sections agree with the checked-in data', () => {
   const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'registry', 'formal', 'status-data'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'catalogue-data', 'registry', 'formal', 'status-data', 'inputs'])
     vm.runInContext(read(file + '.js'), ctx);
   const { MAP_NODES: nodes, MAP_BRANCHES: branches, MAP_TASKS: tasks, MAP_THEOREMS: rows,
     MAP_LEAN: lean, MAP_STATUS: status } = ctx.window;
   checkBranches(branches, nodes);
-  assert.ok(branches.every(b => Object.keys(b.landmarks).length === 5));
+  assert.ok(branches.every(b => [4, 5].includes(Object.keys(b.landmarks).length) && b.more.length > 0));
   const problems = nodes.filter(n => n.k === 'op');
   const visible = ctx.window.MAP_RESEARCH.flatMap(g => g.questions.map(q => q.id));
   assert.deepEqual([...visible].sort(), [...problems.map(n => n.id)].sort());
@@ -246,7 +246,7 @@ test('unsolved questions form one centered row in registry order with a label be
 
 test('regeneration preserves both lists, math prerequisites and named follow-ups', () => {
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'catalogue-data', 'formal', 'registry', 'inputs'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
   const { MAP_TASKS: tasks, MAP_NODES: nodes, MAP_LINKS: links } = ctx.window;
   const model = require('../model').build({ nodes, links, layout: require('../layout') });

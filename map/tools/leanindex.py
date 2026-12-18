@@ -1,176 +1,222 @@
 #!/usr/bin/env python3
-"""Index the dependencies in Lean's checked proof terms for the proof map.
+"""Build the proof map's local index from Lean, without parsing proof scripts.
 
-Run from the repository with python3 map/tools/leanindex.py. The source index
-keeps the spelling and locations used by the essay. Only Lean supplies edges.
+Run python3 map/tools/leanindex.py after building the two foundations. To
+reuse exports from the same build, pass --map-index and --axioms together.
+MAP_OUTPUT selects the JSONL output of checks/MapIndex.lean. The axiom file
+is stdout from LEAN_AXIOM_INDEX=1 lake env lean checks/Audit.lean.
 """
+import argparse
 import hashlib
 import json
 import os
 import re
 import subprocess
+import sys
+import tempfile
+from collections import deque
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LEAN = HERE.parents[1] / 'lean'
-DECL = re.compile(
-    r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*'
-    r'(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([^\s:({\[]+)', re.M)
+LEAN = HERE.parents[1] / "lean"
+sys.path.insert(0, str(LEAN / "checks"))
+import results
+
+STANDARD = ("propext", "Classical.choice", "Quot.sound")
+LAYERS = ("math", "physics")
 
 
-def lean_rows(file, prefix):
-    # Older checkouts have a summary-only Audit.lean. Run that same audit
-    # with a per-declaration printer in memory, leaving the Lean tree alone.
-    script = None
-    if file == 'Audit.lean':
-        source = (LEAN / file).read_text(encoding='utf-8')
-        if 'LEAN_AXIOM_INDEX' not in source:
-            collect = '    let axs ← collectAxioms n'
-            if source.count(collect) != 1:
-                raise ValueError('Cannot locate the per-theorem axiom check in Audit.lean')
-            script = source.replace(collect, collect + '\n' +
-                '    IO.println ("AXIOMS " ++ (toJson (n.toString, axs.map toString)).compress)')
-    result = subprocess.run(['lake', 'env', 'lean', '--stdin' if script else file], cwd=LEAN, text=True, input=script,
-                            env={**os.environ, 'LEAN_AXIOM_INDEX': '1'}, stdout=subprocess.PIPE)
-    if result.returncode:
-        raise SystemExit(result.stdout)
-    return [json.loads(s[len(prefix):]) for s in result.stdout.splitlines() if s.startswith(prefix)]
+def run(file, **kwargs):
+    subprocess.run(["lake", "env", "lean", "checks/" + file + ".lean"],
+                   cwd=LEAN, check=True, **kwargs)
 
 
-def compiled():
-    subprocess.run(['lake', 'build', 'FromAxioms'], cwd=LEAN, check=True)
-    axioms = dict(lean_rows('Audit.lean', 'AXIOMS '))
-    rows = lean_rows('MapIndex.lean', 'MAP ')
-    for row in rows:
-        if row['theorem']:
-            # Missing audit data must never be interpreted as an empty axiom set.
-            row['logicalAxioms'] = axioms[row['id']]
-    return rows
-
-
-def index(rows, modules):
-    # Keep generated helpers and private names distinct when tracing paths.
-    deps = {r['id']: r['uses'] for r in rows}
-    locations = {}
-    for r in rows:
-        if r['line']:
-            locations.setdefault((r['module'], r['line']), []).append(r)
-    names, out = {}, {}
-    for mod in modules:
-        text = (LEAN / 'FromAxioms' / (mod + '.lean')).read_text(encoding='utf-8')
-        module = 'FromAxioms.' + mod
-        for match in DECL.finditer(text):
-            kind, name = match.groups()
-            line = text.count('\n', 0, match.start(2)) + 1
-            # Lean supplies the namespace, including nested namespaces.
-            candidates = [r for r in locations.get((module, line), ())
-                          if r['name'].endswith('.' + name)]
-            if not candidates:
-                continue  # examples in comments and unnamed instances
-            if len(candidates) != 1:
-                raise ValueError(f'ambiguous declaration in {mod}:{line}')
-            row = candidates[0]
-            if kind in ('theorem', 'lemma') and not row['theorem']:
-                raise ValueError(f'expected theorem at {mod}:{line}')
-            key = mod + ':' + row['name'].removeprefix(module + '.')
-            if key in out:
-                raise ValueError(f'duplicate declaration {key}')
-            names[row['id']] = key
-            out[key] = dict(kind=kind, line=line, lastLine=row['lastLine'],
-                            signature=row.get('signature', ''))
-            if kind in ('theorem', 'lemma'):
-                out[key]['logicalAxioms'] = row['logicalAxioms']
-                # Check Lean's full list before projecting away anonymous
-                # helpers, field projections and other unindexed constants.
-                if not row['hyps']:
-                    out[key]['noProjectInputs'] = True
-
-    # Project through generated helpers until the next named declaration.
-    # check.js can then follow arbitrarily long paths between named theorems.
-    for raw, key in names.items():
-        uses, seen, pending = set(), {raw}, list(deps[raw])
-        while pending:
-            dep = pending.pop()
-            if dep in seen:
+def logical_index(path):
+    logical = {}
+    with path.open(encoding="utf-8") as data:
+        for line in data:
+            if not line.startswith("AXIOMS "):
                 continue
-            seen.add(dep)
-            if dep in names:
-                uses.add(names[dep])
-            else:
-                pending.extend(deps.get(dep, ()))
-        out[key]['uses'] = sorted(uses)
-    # Hypotheses and statement, for translations from axioms and assumptions.
-    rows_by_id = {r['id']: r for r in rows}
-    for raw, key in names.items():
-        row = rows_by_id[raw]
-        out[key]['hyps'] = sorted({names[h] for h in row.get('hyps', ()) if h in names})
-        out[key]['stmt'] = sorted({names[h] for h in row.get('stmt', ()) if h in names})
-        if row['theorem'] and row.get('results'):
-            out[key]['results'] = sorted({names[h] for h in row['results'] if h in names})
-    # Some hypotheses quantify over a shared embedding or a shared set
-    # of devices. Only unpack these reviewed bundles. A predicate in an
-    # arbitrary definition or a theorem conclusion need not be an input.
-    # Keep the intermediate definitions in the evidence shown on hover.
-    # Each entry supplies these predicates (possibly for witnesses). Do not
-    # unfold arbitrary definitions: a term can also construct its own table,
-    # or require a predicate only on the left of a nested implication.
-    a19 = 'PhysicalSources:FromAxioms.SourceNode.A19'
-    flux = 'EntropyReadings:FromAxioms.SourceNode.A19.fluxTest'
-    bundles = {
-        'TestExtension:Subspaces': [f'SourceNode:A{i}' for i in range(15, 19)],
-        'MeasurementMixtures:Before': ['SourceNode:A3'],
-        'MeasurementMixtures:Faces': ['SourceNode:A15', 'SourceNode:A16'],
-        'MeasurementMixtures:Wiring': ['SourceNode:A3', 'SourceNode:A6', 'SourceNode:A14'],
-        'MeasuredRegisters:Ports': ['SourceNode:A6', 'SourceNode:A14'],
-        'ReadoutReconstruction:Records': ['SourceNode:A6', 'SourceNode:A14'],
-        'ObservedTurns:Measured': ['FiniteControls:FromAxioms.SourceNode.A10.actual'],
-        'ActionReadings:same': [a19],
-        'PolarizationReadings:PickupTest': [a19],
-        'TorusReadings:trials': [a19],
-        'EntropyReadings:arcTest': [flux],
-        'EntropyReadings:beamTest': [flux],
-        'SliceReadings:readings': ['SliceReadings:FromAxioms.SourceNode.A19.distantReading'],
-        'SpinTwoSpectrum:Stable': ['PremiseLinks:EnergyFloor'],
-    }
-    constructors = {
-        "MeasurementMixtures:Faces": "MeasurementMixtures:Omission",
-        "MeasurementMixtures:Wiring": "MeasurementMixtures:Equipment",
-    }
-    ids = {key: raw for raw, key in names.items()}
-    for bundle, predicates in bundles.items():
-        if bundle not in out:
+            name, axioms = json.loads(line[7:])
+            if name in logical or not isinstance(axioms, list) or set(axioms) - set(STANDARD):
+                raise ValueError(f"Repeated declaration or invalid logical axioms for {name}")
+            logical[name] = [a for a in STANDARD if a in axioms]
+    if not logical:
+        raise ValueError("Expected a per-theorem export from checks/Audit.lean")
+    return logical
+
+
+def projection(graph, keys, start):
+    """Collapse only intermediate generated declarations. Preserve proof directions."""
+    queue = list(graph[start])
+    seen, found = {start}, set()
+    while queue:
+        n = queue.pop()
+        if n in seen:
             continue
-        route = [bundle]
-        fields = out[bundle]['uses']
-        if bundle in constructors:
-            record = constructors[bundle]
-            if record not in fields:
-                raise ValueError(f'{bundle} no longer supplies {record}')
-            fields = [names.get(h) for h in rows_by_id[ids[record] + '.mk']['hyps']]
-            route.append(record)
-        for key in predicates:
-            if key not in fields:
-                raise ValueError(f'{key} missing in {bundle}')
-            out[bundle].setdefault('components', {})[key] = route + [key]
-
-    found = {k.split(':')[0] for k in out}
-    if found != set(modules):
-        raise ValueError(f'missing modules: {set(modules) - found}')
-    return out
+        seen.add(n)
+        if n in keys:
+            found.add(keys[n])
+        else:
+            queue.extend(graph[n])
+    return sorted(found)
 
 
-def write_index(rows):
-    root = (LEAN / 'FromAxioms.lean').read_text(encoding='utf-8')
-    modules = sorted(re.findall(r'^import FromAxioms\.(\w+)$', root, re.M))
-    sources = ['FromAxioms.lean', 'MapIndex.lean', 'Audit.lean', 'lean-toolchain', 'lake-manifest.json']
-    sources.extend(f'FromAxioms/{mod}.lean' for mod in modules)
-    hashes = {f: hashlib.sha256((LEAN / f).read_bytes()).hexdigest() for f in sources}
-    out = index(rows, modules)
-    data = dict(sources=hashes, declarations=out)
-    (HERE / 'decls.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
-    n = sum(row['kind'] in ('theorem', 'lemma') for row in out.values())
-    print(f'{len(out)} declarations; {n} theorems; {len(modules)} modules')
+def input_paths(name, graph, local, targets, found, domains):
+    """Find shortest paths to source declarations. Prefer an actual argument when possible."""
+    def path_to(start, needed, first):
+        q, parent = deque(), {start: None}
+        def add(n, children):
+            for dep in sorted(children):
+                if dep not in parent and not found[dep].isdisjoint(needed):
+                    parent[dep] = n
+                    q.append(dep)
+        add(start, first)
+        paths = {}
+        while q and needed:
+            n = q.popleft()
+            if n in targets and targets[n] in needed:
+                tag = targets[n]
+                route, here = [], n
+                while here is not None:
+                    route.append(local[here][:-5] + ":" + here)
+                    here = parent[here]
+                paths[tag] = route[::-1]
+                needed.remove(tag)
+            add(n, graph[n])
+        return paths
+    paths = path_to(name, found[name].copy(), domains[name])
+    paths.update(path_to(name, found[name].difference(paths), graph[name]))
+    if paths.keys() != found[name]:
+        raise ValueError(f"Incomplete input paths for {name}")
+    return paths
 
 
-if __name__ == '__main__':
-    write_index(compiled())
+def index(rows, logical, registry):
+    local = {n: r["module"].replace(".", "/") + ".lean" for n, r in rows.items()}
+    actual = set(local.values())
+    expected = {f"{layer}/{module}.lean" for layer in LAYERS for module in
+                re.findall(rf"^import {layer}\.(\w+)$", (LEAN / layer / "All.lean").read_text(), re.M)}
+    if not expected or expected != actual:
+        raise ValueError(f"Imported modules differ from the proof index: {expected ^ actual}")
+    proofs = {name for name, row in rows.items() if row["theorem"]}
+    if proofs != logical.keys():
+        raise ValueError(f"Logical and dependency exports disagree on {len(proofs ^ logical.keys())} proofs")
+    # A body reference proves a theorem link. Type and constructor references
+    # count as well when checking the stronger source exclusion rule.
+    body = {n: set(r["uses"]) for n, r in rows.items()}
+    graph = {n: body[n].union(r["stmt"], r["constructors"]) for n, r in rows.items()}
+    domains = {n: set(r["hyps"]) for n, r in rows.items()}
+    if any(dep not in graph for deps in graph.values() for dep in deps):
+        raise ValueError("Missing declaration in the compiled dependency graph")
+    sources = {n: tag for tag, n, *_ in registry if tag[0] in "AEC"}
+    selected = {n: tag for tag, n, *_ in registry if tag[0] in "MP"}
+    for tag, n, src, _, line in registry:
+        if tag[0] in "LU":
+            continue
+        if local.get(n) != src or rows[n]["line"] != line or rows[n]["name"] != n:
+            raise ValueError(f"{tag} does not identify the exact compiled declaration {n} at {src}:{line}")
+        if (n in selected) != (n in proofs):
+            raise ValueError(f"Wrong declaration kind for {tag}")
+    found = results.source_references(graph, local, registry)
+    results.check_selection(registry, found, domains)
+
+    # A private declaration can share its visible name with a public one.
+    # Use the full compiled name for joins and require its exact source line.
+    keys, decls = {}, {}
+    for n in sorted(rows, key=lambda n: (local[n], rows[n]["line"] or 0, n)):
+        row = rows[n]
+        if not row["line"]:
+            continue
+        key = row["name"].rsplit(".", 1)[-1]
+        matches = results.scoped_declarations(local[n]).get(key, ())
+        kind = next((k for k, _, line, full in matches
+                     if row["line"] == line and row["name"] == full), None)
+        if not kind or (kind in ("theorem", "lemma")) != row["theorem"]:
+            continue
+        ref = local[n][:-5] + ":" + row["name"]
+        if ref in decls:
+            raise ValueError(f"Ambiguous map reference {ref}")
+        keys[n] = ref
+        decl = decls[ref] = dict(kind=kind, line=row["line"], lastLine=row["lastLine"])
+        if row["signature"]:
+            decl["signature"] = row["signature"]
+        if n in proofs:
+            decl["logicalAxioms"] = logical[n]
+            if n != row["name"]:
+                decl["private"] = True
+            if found[n]:
+                on_args = {tag for dep in domains[n] for tag in found[dep]}
+                decl["inputs"] = sorted(found[n], key=lambda t: (t[0], int(t[1:])))
+                decl["arguments"] = [t for t in decl["inputs"] if t in on_args]
+        if n in selected:
+            decl["paths"] = input_paths(n, graph, local, sources, found, domains)
+    for n in selected.keys() | sources.keys():
+        if n not in keys or (n in selected and not rows[n]["signature"]):
+            raise ValueError(f"Missing selected declaration or signature for {n}")
+    for n, ref in keys.items():
+        d = decls[ref]
+        d["uses"] = projection(body, keys, n)
+        # This second relation is only used to measure catalogue coverage.
+        d["stmt"] = sorted(set(projection(graph, keys, n)).difference(d["uses"]))
+        d["hyps"] = sorted(keys[h] for h in domains[n] if h in keys)
+    return decls
+
+
+def hashes():
+    sources = ["results.tsv", "checks/MapIndex.lean", "checks/Audit.lean", "checks/AuditMath.lean",
+               "checks/results.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json"]
+    for layer in LAYERS:
+        root = LEAN / layer / "All.lean"
+        sources.append(str(root.relative_to(LEAN)))
+        sources.extend(f"{layer}/{module}.lean" for module in
+                       re.findall(rf"^import {layer}\.(\w+)$", root.read_text(), re.M))
+    return {f: hashlib.sha256((LEAN / f).read_bytes()).hexdigest() for f in sources}
+
+
+def write_index(file, audit, before, revision):
+    rows = {}
+    with file.open(encoding="utf-8") as data:
+        for line in data:
+            r = json.loads(line)
+            if r["id"] in rows:
+                raise ValueError(f"Duplicate row for {r['id']}")
+            rows[r["id"]] = r
+    logical = logical_index(audit)
+    decls = index(rows, logical, list(results.records()))
+    if before != hashes():
+        raise ValueError("Lean sources changed while exporting the map")
+    out = dict(sources=before, declarations=decls, checked=len(logical))
+    if revision:
+        sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
+                                       revision + "^{commit}"], cwd=LEAN, text=True).strip()
+        subprocess.run(["git", "diff", "--quiet", sha, "--", "math", "physics"], cwd=LEAN, check=True)
+        out["snapshot"] = sha
+    (HERE / "decls.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
+    print(f"{len(logical)} proofs checked, {sum('logicalAxioms' in r for r in decls.values())} named proofs")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--map-index", type=Path)
+    cli.add_argument("--axioms", type=Path)
+    cli.add_argument("--revision", help="Pin foundation links to a matching git revision")
+    args = cli.parse_args()
+    if bool(args.map_index) != bool(args.axioms):
+        cli.error("Use --map-index and --axioms together")
+    before = hashes()
+    if args.map_index:
+        write_index(args.map_index, args.axioms, before, args.revision)
+        return
+    with tempfile.TemporaryDirectory() as directory:
+        file, audit = Path(directory) / "map.jsonl", Path(directory) / "axioms.txt"
+        subprocess.run(["lake", "build", "math", "physics"], cwd=LEAN, check=True)
+        run("AuditMath")
+        with audit.open("w") as f:
+            run("Audit", env={**os.environ, "LEAN_AXIOM_INDEX": "1"}, stdout=f)
+        run("MapIndex", env={**os.environ, "MAP_OUTPUT": str(file)})
+        write_index(file, audit, before, args.revision)
+
+
+if __name__ == "__main__":
+    main()

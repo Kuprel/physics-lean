@@ -21,7 +21,7 @@ HEADERS = ["id", "declaration", "file", "note"]
 
 
 @functools.lru_cache(None)
-def declarations(source):
+def scoped_declarations(source):
     """Find explicit statements. Ignore nested comments and quoted text."""
     lines = (ROOT / source).read_text(encoding="utf-8")
     # Newlines are retained so lookups can show the current source line.
@@ -38,19 +38,34 @@ def declarations(source):
         code.append(" " + "\n" * token[0].count("\n"))
         cursor = token.end()
     code.append(lines[cursor:] if not depth else "")
-    out = {}
+    out, scopes = {}, []
     for line, text in enumerate("".join(code).splitlines(), 1):
+        scope = re.match(r"^\s*(?:(?:noncomputable|public|private|meta)\s+)*(namespace|section|end)\b\s*(\S*)", text)
+        if scope:
+            if scope[1] == "end":
+                if scopes:
+                    scopes.pop()
+            else:
+                scopes.append(scope[2] if scope[1] == "namespace" else "")
+            continue
         match = re.search(r"\b(theorem|lemma|def|abbrev|structure|inductive)\s+([^\s:({\[]+)", text)
         if match:
-            name = match[2].removeprefix("_root_.")
-            out.setdefault(name.rsplit(".", 1)[-1], []).append((match[1], name, line))
+            short = match[2].removeprefix("_root_.")
+            full = short if match[2] != short else ".".join(filter(None, [*scopes, short]))
+            out.setdefault(short.rsplit(".", 1)[-1], []).append((match[1], short, line, full))
     return out
+
+
+@functools.lru_cache(None)
+def declarations(source):
+    return {key: [(kind, short, line) for kind, short, line, _ in items]
+            for key, items in scoped_declarations(source).items()}
 
 
 def location(source, name, kinds):
     key = name.rsplit(".", 1)[-1]
-    for kind, short, line in declarations(source).get(key, ()):
-        if kind in kinds and (short == name or name.endswith("." + short)):
+    for kind, _, line, full in scoped_declarations(source).get(key, ()):
+        if kind in kinds and full == name:
             return line
     return None
 
@@ -158,7 +173,7 @@ def records():
             yield tag, name, src, note, line
     if not {"L1", "L2", "L3"}.issubset(seen):
         raise ValueError("The registry must identify all three logical sources")
-    for prefix in "AECU":
+    for prefix in "AECMPU":
         ids = sorted(int(tag[1:]) for tag in seen if tag.startswith(prefix))
         if ids != list(range(1, len(ids) + 1)):
             raise ValueError(f"Number {prefix} identifiers consecutively starting at {prefix}1")
@@ -241,6 +256,30 @@ def source_references(refs, local, results):
     return found
 
 
+def check_selection(results, found, domains):
+    """Only publish physics with a law in an argument or an independent constant.
+
+    An occurrence of a law in a conclusion alone does not make it a premise.
+    Exclude experimental conditions even inside a helper or a returned value.
+    """
+    for tag, name, source, *_ in results:
+        if tag[0] not in "MP":
+            continue
+        if not source.startswith(("math/", "physics/")):
+            raise ValueError(f"{tag} must select a foundation result")
+        deps = found[name]
+        if tag[0] == "M":
+            if deps:
+                raise ValueError(f"{tag} depends on {sorted(deps)}")
+            continue
+        conditions = {t for t in deps if t.startswith("E")}
+        if conditions:
+            raise ValueError(f"{tag} reaches experimental conditions {sorted(conditions)}")
+        if not any(t.startswith("C") for t in deps) and not any(
+                t.startswith("A") for arg in domains[name] for t in found[arg]):
+            raise ValueError(f"{tag} needs a general law as an input or a numerical constant")
+
+
 def rank(public, refs):
     """Collapse generated helpers, private proofs and definitions up to the next named proof."""
     needs, readers, premises = defaultdict(set), defaultdict(set), defaultdict(set)
@@ -302,7 +341,7 @@ def main():
         if len(set(outputs + [REGISTRY, args.graph.resolve()])) != len(outputs) + 2:
             cli.error("Use separate paths for the registry, graph and outputs")
     if args.graph:
-        domains = {} if args.conditions else None
+        domains = {}
         public, refs, local = read_graph(args.graph, domains)
         exported = set(local.values())
         for tag, name, source, _, _ in results:
@@ -318,6 +357,7 @@ def main():
             if tag[0] in "MP" and public.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled proof in {source}")
         found = source_references(refs, local, results)
+        check_selection(results, found, domains)
         if args.sources:
             with args.sources.open("w", encoding="utf-8") as f:
                 writer = csv.writer(f, delimiter="\t", lineterminator="\n")

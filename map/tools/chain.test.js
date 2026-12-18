@@ -1,78 +1,92 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { markBreaks } = require('./axioms');
+const test = require('node:test'), assert = require('node:assert/strict');
+const { proofGraph } = require('./theorem-audit');
+const { loadMap } = require('./registry');
 const { build } = require('../model');
 
-function chain(endpoint, caller = 'result') {
-  const links = {
-    'a>b': {kind: 'premise', path: ['first', 'axiom'], callers: ['first', 'alternate']},
-    'b>c': {kind: 'proof', path: [caller, endpoint], callers: [caller]}
-  };
-  markBreaks(links, {
-    middle: {uses: ['helper']}, helper: {uses: ['alternate']},
-    unrelated: {uses: [], stmt: ['first']}
-  });
-  const nodes = [{id: 'a', k: 'ax'}, {id: 'b', k: 'pr'}, {id: 'c', k: 'pr', mainProof: 'result'}];
-  const edges = [{from: 'a', to: 'b'}, {from: 'b', to: 'c'}];
-  return build({nodes, links, layout: {compute: () => ({edges})}});
+function fixture() {
+  const decls = {};
+  function proof(code, id, uses = []) {
+    const ref = 'math/T:' + id;
+    decls[ref] = { kind: 'theorem', logicalAxioms: [], uses, stmt: [] };
+    return { id, code, k: 'pr', mainProof: ref, lean: [ref] };
+  }
+  const a = proof('M1', 'a');
+  const b = proof('M2', 'b', ['helper']);
+  const c = proof('M3', 'c', [a.mainProof, b.mainProof]);
+  const nodes = [c, b, a];
+  decls.helper = { kind: 'def', uses: [a.mainProof], stmt: [] };
+  return { nodes, a, b, c, decls, graph: () => proofGraph(nodes, decls) };
 }
 
-test('two checked steps through different theorems do not imply a continuous proof', () => {
-  const m = chain('unrelated');
-  assert.deepEqual(m.edges[1].breaks, ['a']);
-  assert.equal(m.edges[1].dotted, true);
-  assert.equal(m.edges[0].dotted, false);
-  assert.equal(m.edges[1].kind, 'proof');
-  assert.equal(m.unproven.length, 0);
-  assert.equal(m.info.c.strict, false);
+test('proof paths include helpers and remove only genuinely transitive dependencies', () => {
+  const { graph, a, b, c } = fixture();
+  assert.deepEqual(graph(), {
+    'b>c': { kind: 'proof', path: [c.mainProof, b.mainProof] },
+    'a>b': { kind: 'proof', path: [b.mainProof, 'helper', a.mainProof] }
+  });
 });
 
-test('the same theorem, or an actual proof path through a helper, continues the chain', () => {
-  for (const endpoint of ['first', 'middle']) {
-    const e = chain(endpoint).edges[1];
-    assert.equal(e.dotted, false);
-    assert.deepEqual(e.breaks, []);
+test('a declaration in a type or a shared helper does not establish a theorem call', () => {
+  const { graph, decls, a, b, c } = fixture();
+  decls.helper = { uses: [], stmt: [a.mainProof] };
+  decls[c.mainProof].uses = ['helper', b.mainProof];
+  assert.deepEqual(graph(), { 'b>c': { kind: 'proof', path: [c.mainProof, b.mainProof] } });
+});
+
+test('a second proof, duplicate owner or dependency cycle fails the build', () => {
+  const { graph, a, b, c, nodes, decls } = fixture();
+  b.lean.push(c.mainProof);
+  assert.throws(graph, /one public proof/);
+  b.lean.pop();
+  nodes.push({ ...a, id: 'alias', code: 'M4' });
+  assert.throws(graph, /Repeated proof/);
+  nodes.pop();
+  decls[a.mainProof].uses.push(c.mainProof);
+  assert.throws(graph, /cycle/);
+});
+
+test('each published edge joins the precise source and target and survives simplification', () => {
+  const { MAP_NODES: nodes, MAP_LINKS: links, MAP_STATUS: status } = loadMap('formal', 'status-data');
+  const m = build({ nodes, links, status, layout: require('../layout') });
+  assert.equal(m.edges.length, Object.keys(links).length);
+  const seen = new Set();
+  for (const e of m.edges) {
+    assert.ok(!e.dotted && !seen.has(e.key), e.key);
+    seen.add(e.key);
+    const src = m.byId[e.from], dst = m.byId[e.to];
+    assert.equal(dst.k, 'pr');
+    assert.ok(src.r < dst.r, e.key);
+    assert.ok(!(m.up[dst.id] || []).some(other => m.info[other.from].ancestors.has(src.id)),
+      'Redundant dependency ' + e.key);
+    if (src.k === 'logic') {
+      assert.equal(e.kind, 'logical');
+      assert.deepEqual([...links[e.key].axioms], [src.declaration]);
+    } else {
+      assert.equal(e.kind, { ax: 'premise', constant: 'numerical', pr: 'proof' }[src.k]);
+      assert.equal(e.path[0], dst.mainProof);
+      assert.equal(e.path.at(-1), src.lean[0]);
+      assert.equal(new Set(e.path).size, e.path.length, e.key);
+    }
+    if (e.kind === 'proof') {
+      const rank = x => +x.code.slice(1);
+      if (src.code[0] === dst.code[0]) assert.ok(rank(src) < rank(dst), e.key);
+      assert.ok(!src.code.startsWith('P') || dst.code.startsWith('P'), e.key);
+    }
   }
 });
 
-test('an arrow into a different destination proof is dotted', () => {
-  const e = chain('first', 'secondary').edges[1];
-  assert.equal(e.otherProof, true);
-  assert.equal(e.dotted, true);
-});
-
-test('an explicitly selected incoming proof cannot be replaced by another caller', () => {
-  const links = {
-    'a>b': {kind: 'proof', path: ['selected', 'a'], callers: ['selected', 'alternate']},
-    'b>c': {kind: 'proof', path: ['result', 'alternate']}
-  };
-  markBreaks(links, {}, {b: {mainProof: 'selected'}});
-  assert.deepEqual(links['b>c'].breaks, ['a']);
-});
-
-test('a partial break names only the input that is lost', () => {
-  const links = {
-    'a>b': {kind: 'proof', path: ['first', 'a']},
-    'x>b': {kind: 'proof', path: ['second', 'x']},
-    'b>c': {kind: 'proof', path: ['last', 'first']}
-  };
-  markBreaks(links, {});
-  assert.deepEqual(links['b>c'].breaks, ['x']);
-});
-
-test('a longer continuous proof is used when available, respecting pinned endpoints', () => {
-  const b = {lean: ['helper', 'first']};
-  const decls = {
-    last: {uses: ['helper', 'middle']}, middle: {uses: ['first']},
-    first: {kind: 'theorem'}, helper: {kind: 'theorem'}
-  };
-  for (const pinned of [true, false]) {
-    const links = {
-      'a>b': {kind: 'proof', path: ['first', 'a']},
-      'b>c': {kind: 'proof', path: ['last', 'helper']}
-    };
-    markBreaks(links, decls, {b, c: pinned ? {via: {b: 'helper'}} : {}});
-    assert.deepEqual(links['b>c'].path, pinned ? ['last', 'helper'] : ['last', 'middle', 'first']);
-    assert.deepEqual(links['b>c'].breaks, pinned ? ['a'] : undefined);
+test('each holography proof stays separate from the open AdS/CFT target', () => {
+  const { MAP_NODES: nodes, MAP_LINKS: links } = loadMap('formal');
+  const open = nodes.find(n => n.id === 'exact-ads-cft');
+  assert.equal(open.k, 'op');
+  assert.equal(open.target, 'duality');
+  assert.ok(!open.d.length && !open.lean);
+  assert.ok(!Object.keys(links).some(key => key.split('>').includes(open.id)));
+  for (const id of ['holographic-entropy', 'holographic-relative-entropy', 'flat-responses',
+    'finite-rank-obstruction', 'vacuum-dictionary']) {
+    const n = nodes.find(r => r.id === id);
+    assert.match(n.code, /^M\d+$/);
+    assert.match(n.mainProof, /^math\//);
   }
+  assert.ok(open.related.includes('vacuum-dictionary'));
 });

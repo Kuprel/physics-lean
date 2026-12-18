@@ -52,7 +52,7 @@
 
   function proofLabel(n, info) {
     if (info.proofStatus === 'standard') return 'Standard Lean only';
-    if (info.proofStatus === 'strict') return 'From axioms';
+    if (info.proofStatus === 'strict') return 'Physics';
     if (info.grayInputs?.length) return 'Gray result upstream';
     if (!info.hasFoundation && n.k === 'pr') return 'No indexed axiom path';
     return 'Conditional';
@@ -66,14 +66,14 @@
       const members = entries.filter(r => m.info[r.n.id].part === part.key);
       if (!members.length) continue;
       const count = kind => members.filter(r => m.info[r.n.id].proofStatus === kind).length;
-      const breakdown = [ ['standard', 'Lean only'], ['strict', 'with A1–A26'], ['pr', 'gray'] ]
+      const breakdown = [ ['standard', 'Lean only'], ['strict', 'physics'], ['pr', 'gray'] ]
         .filter(([kind]) => count(kind)).map(([kind, label]) => count(kind) + ' ' + label).join(' · ');
       const section = K.el('details', { class: 'proof-group', open: rows.length ? null : '' }, [
         K.el('summary', {}, [part.label, K.el('span', { text: breakdown })])
       ]);
       for (const { n } of members) {
         const info = m.info[n.id];
-        const inputs = info.leanAxioms.map(id => ({ href: K.mapLink(id), text: id.split('-')[0].toUpperCase() }));
+        const inputs = [...info.leanAxioms, ...info.constants].map(id => ({ href: K.mapLink(id), text: id.split('-')[0].toUpperCase() }));
         const proof = proofLabel(n, info);
         const label = inputs.map(a => a.text).join(', ');
         section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proof': info.proofStatus }, [
@@ -289,7 +289,7 @@
     parts.forEach(p => {
       const proofs = rows.filter(r => r.part === p && r.n.k === 'pr');
       band(proofs.filter(r => status(r) === 'standard'), 'var(--proved-wash)', 'Standard Lean only');
-      band(proofs.filter(r => status(r) === 'strict'), 'var(--c-checked-wash)', 'Uses numbered axioms');
+      band(proofs.filter(r => status(r) === 'strict'), 'var(--c-checked-wash)', 'Uses physical inputs');
       band(proofs.filter(r => status(r) === 'pr' && empty(r)), 'var(--other-wash)', 'No visible inputs');
     });
 
@@ -335,7 +335,7 @@
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
           : status(r) === 'standard' ? '<div>Standard Lean only. No physical or model assumptions.</div>'
-          : status(r) === 'strict' ? K.tipRow('Lean proof inputs', info[r.n.id].leanAxioms
+          : status(r) === 'strict' ? K.tipRow('Lean proof inputs', [...info[r.n.id].leanAxioms, ...info[r.n.id].constants]
             .map(id => id.split('-')[0].toUpperCase()).join(', '))
           : info[r.n.id].grayInputs?.length ? K.tipRow('Gray results upstream', info[r.n.id].grayInputs.length)
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
@@ -453,17 +453,17 @@
   StatusPage.add({
     id: 'ledger', order: 10, short: 'What each result rests on',
     title({ model: m }) {
-      return m.counts.standard + ' results use only standard Lean axioms and ' + m.counts.numbered + ' also use numbered axioms';
+      return m.counts.standard + ' results use only standard Lean axioms and ' + m.counts.numbered + ' also use physical laws or constants';
     },
     lede({ model: m }) {
-      const { proof = 0, premise = 0, logical = 0 } = m.counts.byKind;
+      const { proof = 0, premise = 0, logical = 0, numerical = 0 } = m.counts.byKind;
       const remaining = m.unproven.length;
       const summary = remaining
         ? K.plural(remaining, 'link still needs', 'links still need') + ' verification. '
         : 'All ' + m.edges.length + ' map links are checked. ';
       if (!m.ledger({ listedOnly: true }).columns.length)
         return summary + K.plural(logical, 'link starts', 'links start') + ' at the Lean foundation, ' +
-          proof + ' connect Lean theorems and ' + premise + ' match named premises. ' +
+          proof + ' connect Lean theorems, ' + premise + ' trace physical axioms and ' + numerical + ' trace constants. ' +
           'Open a group to see each result’s status. Select a result to inspect its hypotheses on the map.';
       const count = m.ledger({ listedOnly: true }).columns.filter(d => d.type === 'as').length;
       return 'The columns show ' + K.plural(count, 'distinct assumption', 'distinct assumptions') +
@@ -471,11 +471,9 @@
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
-    how: 'Green requires only standard Lean axioms and a review excluding physical and model assumptions. ' +
-      'Blue uses one or more of A1–A26 with every map dependency checked. A gray result on any branch makes every result that depends on it gray. ' +
-      'The <a href="../axioms.txt">axioms</a> include physical measurement rules. ' +
-      'When there are columns, solid cells mark required inputs. Outlines mark inputs used on some routes or by other theorems in the same box. ' +
-      'Totals count solid cells in the visible columns.',
+    how: 'The green results use only the three standard Lean axioms and have no dependencies on physics. ' +
+      'The blue results require physical laws or constants. The audit traces both statements and proofs, including definitions. ' +
+      'Results that refer to experimental conditions stay outside the map.',
     render
   });
 })();

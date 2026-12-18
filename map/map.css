@@ -269,6 +269,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
    as the short names come into view. */
 #world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:color-mix(in srgb,var(--proved) 19%,var(--proved-wash))}
 #world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:color-mix(in srgb,var(--ok) 21%,var(--ok-wash))}
+#world.overview:not([data-color]) .node.pr .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
 #world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--proved)}
 #world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--ok)}
 #world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}

@@ -31,9 +31,15 @@ physical applications. The [other checks](checks/) cover particular results.
 ## Read a dependency
 
 [results.tsv](results.tsv) indexes the logical axioms (L), general physical
-laws (A), experimental conditions (E), independent numerical inputs (C)
-and open targets (U). Search by topic with `python3 checks/results.py gravity`
-or locate a specific declaration with `python3 checks/results.py E1`.
+laws (A), experimental conditions (E), independent numerical inputs (C),
+selected math and physics results (M and P) and open targets (U). Search by
+topic with `python3 checks/results.py gravity` or look up a particular entry
+with `python3 checks/results.py M329`.
+
+An M result uses only mathematical inputs. A P result uses at least one
+physical law or constant. The map excludes every result referring to an
+experimental condition, even through a helper or definition. See the
+[map checks](../ROADMAP.md#proof-map) for how to reproduce this selection.
 
 [General laws](physics/Axioms.lean) apply across the specified class of
 systems. [Experimental conditions](physics/ExperimentalConditions.lean)

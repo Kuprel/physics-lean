@@ -13,16 +13,16 @@ for the identifiers currently in the source tree.
 
 | Direction | Verified result | Follow-up |
 |---|---|---|
-| Physics → math | The math library reached 2,632 modules and 296,426 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,560 named math proofs passed this check. |
+| Physics → math | The math library reached 2,637 modules and 297,576 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 23,604 public math proofs passed this check. The Lean audit covered 71,369 math declarations, including generated ones. |
 | Problems → physics | General calibration and static-response results live in physics. Only the application to gravitational coupling remains in the problem module. | Check for further arguments shared by distinct physical questions. |
-| Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The 12 OQM projects, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
+| Problems → math | The first pass extracted 197 proofs from four OQM projects. Another 99 public results generalize the entropy, circuit and measurement arguments in the independent A43 project. A [norm condition](lean/math/SpectrumNorm.lean) and a [triple overlap bound](lean/math/TripleInequality.lean) rule out [all ten proposed weight distributions in Appendix B](lean/problems/math/MagicStateThreshold.md) for the magic-state threshold problem. The standalone OQM repositories, interval area law and Yang–Mills checks have separate builds. | Compare new problem proofs against the foundation before adding shared results. |
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
 | Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 27 general laws. | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
-| Verification | All 2,837 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,395 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
+| Verification | All 2,842 build targets in this pass compiled, including the import lists and five problem modules. The combined audit checked 51,541 proofs including generated declarations. All 26 additional checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
 
 The reconstruction distinguishes the bit from the pair. Composition follows
 from the operations model. The bit inverse follows from its group action.
@@ -240,6 +240,28 @@ power law (ℓ/ε)^(c/3) with a ratio tending to one. Each cutoff can have
 its own code. This leaves the independent continuum theories and the
 exact duality in U23 open.
 
+## Thermal probes
+
+For a finite isometry and a Gibbs reference at positive inverse temperature,
+[one pure probe](lean/math/HolographicThermal.lean) detects exact recovery
+for every such encoding precisely when the energies are distinct and the
+probe occupies every energy level. An [undetected dephasing](lean/math/BoundaryProbe.lean)
+shows why both conditions matter. The positive direction uses the
+[fixed points of a quantum channel](lean/math/CyclicChannel.lean).
+
+Two scalar relative entropy comparisons with a shared product reference
+therefore certify both logical algebras. A different test works even with
+degenerate energies. A thermal entropy defect δ bounds the trace distance
+between the joint reference and lost output and the product of the reference
+marginal with the lost thermal output by √(δ/(2 p_min)). Here p_min is
+the smallest Gibbs weight. The estimate covers every mixed input and every
+finite reference.
+
+A [thermofield double](lean/math/Thermofield.lean) has two Gibbs marginals.
+Its mirror operators reverse products and fix the joint density uniquely.
+The same construction realizes the entropy correction β⟨E⟩ + log Z when
+the pair is inserted across the cut.
+
 ## Exact dictionaries
 
 The [U23 predicate](lean/problems/math/UnsolvedTargets.lean) now uses
@@ -262,6 +284,31 @@ with the index, but admits no dictionary at any index.
 [Analytic interpolation](lean/math/AsymptoticDictionary.lean) in the
 inverse index through zero removes this obstruction. Constructing the
 two independent theories and proving the comparison remain open.
+
+## Proof map
+
+The [registry](lean/results.tsv) selects 338 math results and 91 physics
+results across 22 topics. The 23 open questions have only U identifiers.
+The graph traces compiled proofs through intermediate results to the
+standard logical axioms, physical laws and independent constants. It
+excludes any result with a direct or indirect experimental condition.
+The full proof catalogue still includes conditional results.
+
+After committing the Lean sources, run these commands from the repository
+root to rebuild the map and inspect an individual proof.
+
+```sh
+node map/tools/registry.js
+python3 -B map/tools/leanindex.py --revision HEAD
+node map/tools/check.js
+node map/tools/status.js
+node --test map/tools/*.test.js
+node map/tools/audit.js M329
+```
+
+The local Lean index is ignored by Git. Use `--check` with each of
+`registry.js`, `check.js` and `status.js` to verify the generated files
+without rewriting them.
 
 ## Next mathematical work
 
@@ -296,7 +343,7 @@ two independent theories and proving the comparison remain open.
 | 17 | Check identifiers | Register L1–L3, the final A, E and C sets and a single U series for open targets. Match open OQM targets to existing U entries before adding any. |
 | 18 | Update navigation and documentation | Keep [the organization note](lean/ORGANIZATION.md), [Lean instructions](lean/README.md), [the registry](lean/results.tsv) and [the problem list](todo.txt) consistent with the sources. |
 | 19 | Publish the verified work | Review the scoped diff, record checks and remaining limitations, then commit and push. Keep unrelated changes separate. |
-| 20 | Revisit theorem selection later | Leave M and P unassigned during refactoring. Afterward review important theorems and lemmas for the map, aiming for fewer than 1,000 selected results. Open targets use U only. Map selection and layout are separate work. |
+| 20 | Review the proof map | Choose reusable theorems and lemmas with clear mathematical or physical consequences. Give selected results M or P codes, reserve U for open targets and run the compiled dependency checks. Keep the overview below 1,000 selected results. |
 
 ## Using the roadmap
 

@@ -17,7 +17,7 @@ code{font-size:.85em;overflow-wrap:anywhere}
 .fig text{font:16px var(--font-display);fill:var(--ink)}
 </style>
 <link rel="stylesheet" href="../header.css?rev=7edf56f-1">
-<script defer src="../map/status-data.js"></script>
+<script defer src="../map/status-data.js?rev=c343f0ebd6"></script>
 <script defer src="../header.js"></script>
 </head>
 <body>
@@ -179,7 +179,7 @@ It is orthogonal. To check the form, suppress the differential and wedge signs. 
 <p>This example cannot have the perpendicular pattern, which would give the whole rotation group. It must therefore give the hexagon. By uniqueness every proper example is conjugate to it. This proves the stated list. The argument uses odd ambient dimension at the zero-weight step and makes no claim in even ambient dimension. The result agrees with the list in <a href="https://arxiv.org/pdf/1004.1483#page=8">Masanes and Müller, Section IV E</a>.</p>
 
 <h2 id="checks">What Lean checks</h2>
-<p>The final theorem is <a href="https://github.com/kuprel/physics-lean/blob/main/lean/FromAxioms/SphereRecovery.lean"><code>SphereRecovery.higher_sphere_classification</code></a>. Its statement uses the original definition <code>G2Form.HigherSphereClassification</code>. The project writes \(d=n+1\), with the first coordinate reserved for the pole.</p>
+<p>The final theorem is <a href="https://github.com/kuprel/physics-lean/blob/main/lean/math/SphereRecovery.lean"><code>SphereRecovery.higher_sphere_classification</code></a>. Its statement uses the original definition <code>G2Form.HigherSphereClassification</code>. The project writes \(d=n+1\), with the first coordinate reserved for the pole.</p>
 <ul class="plain">
 <li><b>From rotations to weights.</b> <code>SphereLie</code> proves generation by exponentials and evaluation onto the tangent space. <code>SphereCartan</code>, <code>SphereEigen</code> and <code>SphereStrings</code> construct the root and weight spaces, the fixed pole and the raising operators.</li>
 <li><b>From weights to dimension.</b> <code>SphereSpectrum</code> constructs the real planes. <code>SphereWeights.full_or_six</code> proves the dichotomy and the count of six.</li>

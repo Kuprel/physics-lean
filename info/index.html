@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="../header.css?rev=7edf56f-1">
-<script defer src="../map/status-data.js?rev=cb4be3be46"></script>
+<script defer src="../map/status-data.js?rev=c343f0ebd6"></script>
 <script defer src="../header.js"></script>
 </head>
 <body>
@@ -24,6 +24,7 @@
     <p class="eyebrow">From experiments to the laws of physics</p>
     <h1>All of physics from simple axioms</h1>
     <p class="deck">A coin can be heads or tails. A quantum bit has a whole sphere of pure states. What can we learn about that sphere just by asking which experiments we can do?</p>
+    <p class="deck-2">This essay uses its original numbering. The <a href="../#map">proof map</a> now separates physical laws, constants and experimental conditions. Links here open the corresponding results or inputs, which can have different numbers.</p>
     <p class="deck-2">We start with <a href="#axioms">A1 to A18</a>, rules for preparing, changing and measuring systems. Then <a href="#everything">A19 to A26</a> bring in local observers, signals, energy and the pull between two neutral bodies.</p>
     <p class="deck-2">The aim is to see how far these 26 axioms take us toward the laws of physics. Along the way we’ll see where a proof needs an extra assumption and what experiment would have to establish.</p>
     <p class="prereq">You’ll need vectors, matrices, complex numbers and basic probability. The figures let you try the ideas by hand. Many of the arguments have been checked line by line by a proof-checking program. <a href="#checked">Checked by machine</a> explains what the program verified.</p>
@@ -143,66 +144,66 @@
   <p>The first 18 axioms describe the experiments we can combine, the information we can read out and the changes we can reverse. Each rule is paired with an example or a consequence. The remaining eight appear in <a href="#everything">Part two</a>. Each number opens its <a href="../#map">map node</a> and Lean declaration. See the <a href="../axioms.txt">full source list</a> and the <a href="../todo.txt">remaining assumptions</a>.</p>
   <h3 class="wide">Combining preparations, controls and tests</h3>
   <ol class="axioms wide principles" start="1">
-    <li id="a1"><a class="ax-id" href="../#a1-preparation-mixtures" title="A1 on the proof map">A1</a>
+    <li id="a1"><a class="ax-id" href="../#a1" title="Related map input A1">A1</a>
       <div class="ax-main"><h4>Preparation mixtures</h4><p>An unrecorded random choice between two preparations gives another allowed preparation. The weight is strictly positive on nonzero positive preparations. The states are exactly those positive preparations of weight one. Every positive size has a state.</p></div>
       <p class="ax-read">Flip a fair coin to choose one of two sources. Discard the coin record. You have made a new source.</p></li>
-    <li id="a2"><a class="ax-id" href="../#a2-sequential-transformations" title="A2 on the proof map">A2</a>
+    <li id="a2"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/OperationConditions.lean" title="Related definition in Lean">A2</a>
       <div class="ax-main"><h4>Sequential transformations</h4><p>Two compatible allowed transformations can be run in sequence. Each reversible two-bit device has an available two-sided inverse.</p></div>
       <p class="ax-read">If the output of one device fits the input of another, the two together count as one device.</p></li>
-    <li id="a3"><a class="ax-id" href="../#a3-sequential-tests" title="A3 on the proof map">A3</a>
+    <li id="a3"><a class="ax-id" href="../#a2" title="Related map input A2">A3</a>
       <div class="ax-main"><h4>Sequential tests</h4><p>After any allowed transformation, an available binary test is still an available experiment.</p></div>
       <p class="ax-read">Turning a magnet and then asking “up?” gives a test of the original preparation.</p></li>
-    <li id="a4"><a class="ax-id" href="../#a4-independent-preparation" title="A4 on the proof map">A4</a>
+    <li id="a4"><a class="ax-id" href="../#a9" title="Related map input A9">A4</a>
       <div class="ax-main"><h4>Independent preparation</h4><p>Every pair of allowed local states can occur together as the two marginals of a joint preparation. Read both marginals from one joint table using the certain test on the other port.</p></div>
       <p class="ax-read">Alice can ask for a fair coin and Bob for a biased one. Their results may still be correlated.</p></li>
-    <li id="a5"><a class="ax-id" href="../#a5-conditional-preparation" title="A5 on the proof map">A5</a>
+    <li id="a5"><a class="ax-id" href="../#a10" title="Related map input A10">A5</a>
       <div class="ax-main"><h4>Conditional preparation</h4><p>Keeping a recorded outcome of positive probability leaves valid conditional statistics for the other system. This holds at either port of the same weighted table for every available local test.</p></div>
       <p class="ax-read">Keep the trials on which Alice sees heads. Bob can use his half of those trials as a preparation, provided heads sometimes occurs.</p></li>
-    <li id="a6"><a class="ax-id" href="../#a6-joint-readout" title="A6 on the proof map">A6</a>
+    <li id="a6"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/JointOutcomes.lean" title="Related definition in Lean">A6</a>
       <div class="ax-main"><h4>Joint readout</h4><p>The certain event and complements are available. Joint frequencies are nonnegative and the joint total equals the preparation weight. For a system joined to a bit, any grouping of the recorded binary outcomes is available. Any subset of a complete distinguishing readout can also be grouped.</p></div>
       <p class="ax-read">For two coins, “do they agree?” groups heads-heads and tails-tails into a single yes.</p></li>
   </ol>
   <p>A <b>sector</b> is a class of states with a prescribed label. We fix those labels before asking which states a device can connect. A7 and A8 use the same list of bit tests.</p>
   <h3 class="wide">Describing and controlling a bit</h3>
   <ol class="axioms wide principles" start="7">
-    <li id="a7"><a class="ax-id" href="../#a7-finite-bit-tests" title="A7 on the proof map">A7</a>
+    <li id="a7"><a class="ax-id" href="../#a4" title="Related map input A4">A7</a>
       <div class="ax-main"><h4>Finite bit tests</h4><p>A fixed finite set of binary tests distinguishes all states of an elementary bit. The bit has at least two distinct preparations.</p></div>
       <p class="ax-read">If two sources agree on this short list of questions, they agree on every question about the bit.</p></li>
-    <li id="a8"><a class="ax-id" href="../#a8-state-closure" title="A8 on the proof map">A8</a>
+    <li id="a8"><a class="ax-id" href="../#a6" title="Related map input A6">A8</a>
       <div class="ax-main"><h4>State closure</h4><p>If the probabilities in the chosen bit coordinates converge, their limit is also an allowed state.</p></div>
       <p class="ax-read">The edge of the set of possible probability lists belongs to the set too.</p></li>
-    <li id="a9"><a class="ax-id" href="../#a9-local-tomography" title="A9 on the proof map">A9</a>
+    <li id="a9"><a class="ax-id" href="../#a11" title="Related map input A11">A9</a>
       <div class="ax-main"><h4>Local tomography</h4><p>The local marginals and joint local-test probabilities determine the composite state. The tests separate local positive preparations and each joint table determines the positive preparation at any weight.</p></div>
       <p class="ax-read">Two pairs can look identical on each side and still differ in how often the answers agree. The joint readings settle the question.</p></li>
-    <li id="a10"><a class="ax-id" href="../#a10-closed-reversible-controls" title="A10 on the proof map">A10</a>
+    <li id="a10"><a class="ax-id" href="../#a12" title="Related map input A12">A10</a>
       <div class="ax-main"><h4>Closed reversible controls</h4><p>An operator-norm limit of available reversible controls is available. In the affine span of the measured bit probabilities there is a choice of origin about which all reversible bit devices act linearly. The closed action represents exactly the available changes.</p></div>
       <p class="ax-read">If the largest error over unit inputs tends to zero, the limiting reversible control is available too.</p></li>
-    <li id="a11"><a class="ax-id" href="../#a11-continuous-reversibility" title="A11 on the proof map">A11</a>
+    <li id="a11"><a class="ax-id" href="../#a13" title="Related map input A13">A11</a>
       <div class="ax-main"><h4>Continuous reversibility</h4><p>All pure states of a system share one prescribed sector. For any two pure states, a continuous path of allowed reversible controls starts at the identity and ends at a control that takes the first state to the second. Apply this rule to the actual bit action in measured coordinates and to the actual pair action in every compatible bit chart.</p></div>
       <p class="ax-read">You can turn a dial continuously from doing nothing to taking any pure state to any other.</p></li>
-    <li id="a12"><a class="ax-id" href="../#a12-bit-measurement-completeness" title="A12 on the proof map">A12</a>
+    <li id="a12"><a class="ax-id" href="../#a7" title="Related map input A7">A12</a>
       <div class="ax-main"><h4>Bit measurement completeness</h4><p>Every affine binary probability rule on the bit can be approximated uniformly by available tests, to arbitrary accuracy. If two bit preparations can be distinguished with arbitrarily small error on both, some available binary test distinguishes them perfectly.</p></div>
       <p class="ax-read">Two preparations that can be told apart with arbitrarily small error can also be told apart with zero error. This does not require every limiting test to be available.</p></li>
   </ol>
   <p>A <b>register</b> is a collection of bits. To study a smaller system inside a larger one, pick an outcome to exclude. The states that never give that outcome form a <b>face</b>. A15 to A18 all use the same copy of the smaller system inside that face.</p>
   <h3 class="wide">Registers and smaller systems</h3>
   <ol class="axioms wide principles" start="13">
-    <li id="a13"><a class="ax-id" href="../#a13-idle-extension" title="A13 on the proof map">A13</a>
+    <li id="a13"><a class="ax-id" href="../#a14" title="Related map input A14">A13</a>
       <div class="ax-main"><h4>Idle extension</h4><p>A reversible register operation can act with one extra bit left unchanged. This includes a single bit. Either bit of a pair can be the idle one.</p></div>
       <p class="ax-read">An operation on two bits can run in a three-bit register while the third bit sits idle.</p></li>
-    <li id="a14"><a class="ax-id" href="../#a14-pair-access" title="A14 on the proof map">A14</a>
+    <li id="a14"><a class="ax-id" href="../#a16" title="Related map input A16">A14</a>
       <div class="ax-main"><h4>Pair access</h4><p>One designated bit can use each available pair device with any other bit while preserving the remaining product inputs. Require this for each compatible choice of local axes and pair orientation that represents the measured pair states. The proof must construct such coordinates.</p></div>
       <p class="ax-read">The first bit can be paired with the second, then with the third. The rule specifies how to route a device once you have it.</p></li>
-    <li id="a15"><a class="ax-id" href="../#a15-omitted-outcome-face" title="A15 on the proof map">A15</a>
+    <li id="a15"><a class="ax-id" href="../#a18" title="Related map input A18">A15</a>
       <div class="ax-main"><h4>Omitted-outcome face</h4><p>The smaller system maps one-to-one onto exactly the larger states assigning zero probability to the omitted outcome.</p></div>
       <p class="ax-read">Remove one possible reading from a three-level system. The states that never give that reading form a copy of the two-level system.</p></li>
-    <li id="a16"><a class="ax-id" href="../#a16-test-restriction" title="A16 on the proof map">A16</a>
+    <li id="a16"><a class="ax-id" href="../#a19" title="Related map input A19">A16</a>
       <div class="ax-main"><h4>Test restriction</h4><p>Each test on the larger system restricts to an allowed smaller-system test with the same probabilities.</p></div>
       <p class="ax-read">Feed the larger device only states from the copy. Its readings can be reproduced on the smaller system.</p></li>
-    <li id="a17"><a class="ax-id" href="../#a17-transformation-extension" title="A17 on the proof map">A17</a>
+    <li id="a17"><a class="ax-id" href="../#a20" title="Related map input A20">A17</a>
       <div class="ax-main"><h4>Transformation extension</h4><p>Every allowed smaller-system reversible change extends to a larger-system change that agrees on the embedded states.</p></div>
       <p class="ax-read">A turn you can make on the smaller system also works inside the larger one.</p></li>
-    <li id="a18"><a class="ax-id" href="../#a18-transformation-restriction" title="A18 on the proof map">A18</a>
+    <li id="a18"><a class="ax-id" href="../#a21" title="Related map input A21">A18</a>
       <div class="ax-main"><h4>Transformation restriction</h4><p>Every larger-system change mapping the face onto itself induces an allowed smaller-system change. The rule also holds for a face reached by two successive embeddings satisfying A15 and A17. The device may move the intermediate face if it preserves the final one.</p></div>
       <p class="ax-read">If a turn carries the whole copy back onto itself, the smaller laboratory can perform the resulting turn.</p></li>
   </ol>
@@ -669,32 +670,32 @@
   <p>A20 and A21 refer to the same controlled influences, such as a message sent from one apparatus to another. Later we use three dimensions of space and one of time as an additional physical input.</p>
   <h3 class="wide">Local experiments and the limits on signals</h3>
   <ol class="axioms wide principles" start="19">
-    <li id="a19"><a class="ax-id" href="../#a19-local-relativity" title="A19 on the proof map">A19</a>
+    <li id="a19"><a class="ax-id" href="../#a22" title="Related map input A22">A19</a>
       <div class="ax-main"><h4>Local relativity</h4><p>The same local protocol and event have the same probability in every local inertial frame. In an isolated finite system the clock labels reversible changes from a common reference. Shifting both endpoints preserves every probability. For each preparation and test the probability from time zero is Borel measurable in the end time.</p><p>Observers use a shared binary test to compare distances between simultaneous events. Each straight timelike flight has a rest frame. A second shared test measures the action of a massive free particle, whose rate at rest is \(-mc^2\).</p><p>For the two-vector experiment, measure the current by shrinking the spacing between flux readings. A static unit current across a sinusoidal pattern still gives a detectable transverse flux at arbitrarily long finite wavelengths.</p><p>For one minimal family the scan counts 15 chiral states. Weak weights have magnitude at most ½. Only left-handed multiplets respond, with one colourless transition. Flips preserve electric charge and colour, with only the upper colourless state allowed to go unmatched. A minimal family excludes opposite-handed weak singlets of equal colour and charge.</p><p>Two magnetic arrays test the same matter at weak settings 0 and 1. At arbitrarily large sizes and arbitrarily low positive frequencies, a separate pickup at rest carries the total signed crossing charge divided by the square of the area. Two frames agree on its binary click, with a bounded background in each. On each ordinary array the reference click probability stays a fixed distance below one.</p><p>For the spin-2 experiment, compare the same deflection in two polarization descriptions. In a closed cell, a unit impulse given to any one species can spread by balanced transfers on these tested links. The readings can approach a common momentum profile. In the weak metric experiment compare calibrated readings in the two frames and measure how the momentum imbalance falls with drive strength. The <a href="../axioms.txt">full list of experimental clauses</a> specifies the measurements.</p></div>
       <p class="ax-read">Moving the zero of the clock leaves the odds unchanged. The extra measurability condition makes the times when the probability exceeds a chosen threshold a Borel set.</p></li>
-    <li id="a20"><a class="ax-id" href="../#a20-forward-causality" title="A20 on the proof map">A20</a>
+    <li id="a20"><a class="ax-id" href="../#a23" title="Related map input A23">A20</a>
       <div class="ax-main"><h4>Forward causality</h4><p>Each controlled influence has nonnegative elapsed time in every local inertial frame.</p></div>
       <p class="ax-read">An observer can never date the arrival of a controlled message before it was sent.</p></li>
-    <li id="a21"><a class="ax-id" href="../#a21-finite-propagation-speed" title="A21 on the proof map">A21</a>
+    <li id="a21"><a class="ax-id" href="../#a24" title="Related map input A24">A21</a>
       <div class="ax-main"><h4>Finite propagation speed</h4><p>One finite positive speed bounds distance divided by elapsed time in magnitude for all controlled influences.</p></div>
       <p class="ax-read">With bound \(B\), the distance is at most \(B\,|\Delta t|\). Zero elapsed time therefore allows no travel. The rule leaves open which speeds a device can reach.</p></li>
-    <li id="a22"><a class="ax-id" href="../#a22-energy-lower-bound" title="A22 on the proof map">A22</a>
+    <li id="a22"><a class="ax-id" href="../#a26" title="Related map input A26">A22</a>
       <div class="ax-main"><h4>Energy lower bound</h4><p>Every defined physical time-translation generator has a spectrum bounded below. For the weak metric experiment, one clock measures time translations of both helicities and the allowed curvature packets. Every packet’s energy distribution lies in that clock’s spectrum.</p></div>
       <p class="ax-read">For each generator there is a floor to the possible energies. A state at the floor need not exist.</p></li>
   </ol>
   <p>Now choose <b>one realizable pair of electrically neutral bodies</b>. Use the same pair in all four rules below. Let \(r\) be the distance between their centers, greater than the sum of their radii. Write \(a(r)\) for the signed inward acceleration without a screen. When a screen is present, subtract its own pull before comparing the readings.</p>
   <h3 class="wide">What happens to the pull between two neutral bodies?</h3>
   <ol class="axioms wide principles" start="23">
-    <li id="a23"><a class="ax-id" href="../#a23-attraction" title="A23 on the proof map">A23</a>
+    <li id="a23"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/ExperimentalConditions.lean#L69" title="Related definition in Lean">A23</a>
       <div class="ax-main"><h4>Attraction</h4><p>The fixed neutral pair has nonnegative signed inward acceleration beyond contact.</p></div>
       <p class="ax-read">Take inward as positive. This rule allows zero pull at some distances. A25 rules it out sufficiently far away.</p></li>
-    <li id="a24"><a class="ax-id" href="../#a24-decay" title="A24 on the proof map">A24</a>
+    <li id="a24"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/ExperimentalConditions.lean#L72" title="Related definition in Lean">A24</a>
       <div class="ax-main"><h4>Decay</h4><p>The pair’s bare acceleration tends to zero at infinite separation.</p></div>
       <p class="ax-read">Moving the bodies farther and farther apart eventually makes the bare pull as small as you wish.</p></li>
-    <li id="a25"><a class="ax-id" href="../#a25-inverse-power-lower-bound" title="A25 on the proof map">A25</a>
+    <li id="a25"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/ExperimentalConditions.lean#L76" title="Related definition in Lean">A25</a>
       <div class="ax-main"><h4>Inverse-power lower bound</h4><p>For some integer n ≥ 1 and constants c,R &gt; 0, every r &gt; R satisfies <span class="power-bound">rⁿ |a(r)| ≥ c</span>.</p></div>
       <p class="ax-read">Beyond some distance the pull stays at least as large as a fixed inverse power. The exponent is unspecified.</p></li>
-    <li id="a26"><a class="ax-id" href="../#a26-no-arbitrarily-strong-shielding" title="A26 on the proof map">A26</a>
+    <li id="a26"><a class="ax-id" href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/ExperimentalConditions.lean#L82" title="Related definition in Lean">A26</a>
       <div class="ax-main"><h4>No arbitrarily strong shielding</h4><p>A single positive fraction of the bare signal survives every admissible screen at every allowed separation, after subtracting the screen’s own pull. At large separations the screened readings can approach a sum of contributions weighted by the species’ couplings to the proposed channel.</p></div>
       <p class="ax-read">It would violate this rule if a sequence of better screens could drive the surviving fraction to zero, even if no screen ever blocked the pull completely.</p></li>
   </ol>
@@ -782,7 +783,7 @@
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ \begin{aligned} &amp;[\,\mathcal O(x),\ \mathcal O(y)\,] = 0 \\ &amp;\text{whenever } |\mathbf x - \mathbf y| &gt; c\,|t_x - t_y| \end{aligned} \]</div>
   </div>
-  <p>Finite laboratory histories determine a <a href="../#laboratory-vacuum-reconstruction">vacuum state</a>. On that state, two clocks and the energy test constrain the spectrum. Component scans and <a href="../#paired-field-access">paired pulses</a> probe the fields at separated sites. Together with the speed limit, these measurements give the <a href="../#general-spin-statistics">exchange sign for every spin</a> in the interacting model.</p>
+  <p>Finite laboratory histories determine a <a href="../#laboratory-vacuum-reconstruction">vacuum state</a>. On that state, two clocks and the energy test constrain the spectrum. Component scans and <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/PairReadings.lean#L91">paired pulses</a> probe the fields at separated sites. Together with the speed limit, these measurements give the <a href="../#general-spin-statistics">exchange sign for every spin</a> in the interacting model.</p>
   <ul class="plain">
     <li><b>Antimatter.</b> A charged particle has a partner with the same mass and opposite charge in the relativistic field model. The electron’s partner, the positron, was discovered in 1932.</li>
     <li><b>Identical particles.</b> All electrons are ripples of one field. That is why any two of them are exactly alike, and not just similar.</li>
@@ -839,13 +840,13 @@
     <span class="say-k">In symbols</span>
     <div class="say-math">\[ (\kappa_i-\kappa_j)\,\Delta p=0,\qquad \Delta p\ne 0 \quad\Longrightarrow\quad \kappa_i=\kappa_j \]</div>
   </div>
-  <p>Equality passes along a chain of collisions. How can we tell that a chain reaches every species? In the <a href="../#connected-collisions">closed-cell test</a> of A19, give one species a unit of transverse momentum. Track how the impulse spreads through the same collisions used in the polarization tests.</p>
+  <p>Equality passes along a chain of collisions. How can we tell that a chain reaches every species? In the <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/CollisionCell.lean#L22">closed-cell test</a> of A19, give one species a unit of transverse momentum. Track how the impulse spreads through the same collisions used in the polarization tests.</p>
   <p>Imagine two groups that never exchange momentum. Give the impulse to the first group in one run and to the second in another. Each group keeps its own total, so the final readings differ by at least two units in total absolute difference. A19 lets both runs approach the same profile, which rules out such a split.</p>
   <p>A25 requires a distant signal. A26 lets screens isolate the channel. If every coupling vanished, those screens could suppress the signal arbitrarily far, contrary to the shielding bound. The <a href="../#universal-gravitational-coupling">common coupling</a> must therefore be nonzero.</p>
   <p>Equal coupling motivates a direct test of the <b>equivalence principle</b>. The MICROSCOPE satellite tested it in orbit with titanium and platinum and found no difference in how they fall, to about one part in \(10^{15}\).</p>
-  <p>How do we measure the <a href="../#regular-metric-response">weak metric response</a>? At fixed momentum, subtract the undriven reading and divide the change by the drive strength. Let that strength tend to zero. An imbalance proportional to its square disappears in this limit. A19 bounds the momentum imbalance and the effect of exchanging the detector indices this way. The resulting linear response is symmetric and conserves momentum.</p>
+  <p>How do we measure the <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/MetricReadings.lean#L50">weak metric response</a>? At fixed momentum, subtract the undriven reading and divide the change by the drive strength. Let that strength tend to zero. An imbalance proportional to its square disappears in this limit. A19 bounds the momentum imbalance and the effect of exchanging the detector indices this way. The resulting linear response is symmetric and conserves momentum.</p>
   <p>Taking the drive derivative uses one of the five continuous derivatives in A19. The remaining four give a <a href="../#two-derivative-gravity">long-wavelength estimate</a>. Reducing the momentum by half reduces the fourth-order error bound by a factor of sixteen for the same drive direction.</p>
-  <p>Which waves can the detector see? Lean builds the <a href="../#wave-spectrum">momentum spectrum</a> from translations of wave packets. Every observable wave appears, up to the sign of its momentum, in a packet of one of the two helicities or in a curvature packet.</p>
+  <p>Which waves can the detector see? Lean builds the <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/WaveReadings.lean#L35">momentum spectrum</a> from translations of wave packets. Every observable wave appears, up to the sign of its momentum, in a packet of one of the two helicities or in a curvature packet.</p>
   <p>A22 gives these packets a single clock. Its lower energy bound applies to all of them, ruling out a separate curvature branch. The leading response is then the <a href="../#linearized-einstein-equation">linearized Einstein operator</a> up to a nonzero scale. For a single plane wave, Lean identifies this limit with <a href="../#einstein-tensor-linearization">Einstein’s tensor computed from the metric</a> to first order, with the same scale for every wave.</p>
   <p>Can gravity’s own energy serve as a source? Lean checks <a href="../#einstein-equation-from-action">a first-order version of Deser’s argument</a>. Start with the free spin-two action and couple it to its response to a change in the background. One extra term gives the curvature action up to a divergence. Local stationarity then gives the metric equation below. A second proof starts from <a href="../#jacobson-einstein-equation">a local heat law</a>. The broader question of uniqueness in four dimensions relies on Lovelock’s theorem. <span class="status cited">cited uniqueness theorem</span></p>
   <div class="say classical">
@@ -889,12 +890,12 @@
   <p class="eyebrow">Step 10 <span class="uses">drawing on <a class="chip" href="#step-9">Step 9</a><a class="chip" href="#a19">A19 family scan</a><span class="chip">anomaly cancellation</span></span></p>
   <h2>The charges are forced</h2>
   <p>Step 9 said that a spin-1 carrier is consistent only if its charge is conserved exactly. Quantum theory sets a trap here. When a force treats left-handed and right-handed particles differently, as the weak force does, a conservation law that holds on paper can fail once quantum effects are counted. The failure is called an <b>anomaly</b>. If it strikes a charge that a carrier depends on, the extra components of Step 9 leak into the predictions, and probabilities stop adding up to one. Part one is violated.</p>
-  <p>The size of each leak is a plain sum over the particles of a family, built from their charges. For the stated spectrum, Lean proves that gauge invariance of the chiral measure in two backgrounds <a href="../#regulated-anomaly-tests">forces all four sums to vanish</a>.</p>
+  <p>The size of each leak is a plain sum over the particles of a family, built from their charges. For the stated spectrum, Lean proves that gauge invariance of the chiral measure in two backgrounds <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/TorusReadings.lean#L67">forces all four sums to vanish</a>.</p>
   <p>How do we know which particles to count? The <a href="#a19">A19 scan</a> counts 15 states in a minimal family, counting each colour separately. Flipping handedness pairs the states at equal charge and colour. With an odd total, one state must be left over. The scan permits only the upper member of the colourless pair to go unmatched. That gives eight left-handed states and seven right-handed ones.</p>
   <p>In the weak weight model, the measured bound of ½ allows only singles and pairs. A left-handed single would have a matching right-handed single, a combination excluded by minimality. So all eight left-handed states belong to pairs. The colourless pair takes two places. The other six must form <a href="../#fermion-family">one pair with three colours</a>, since two coloured pairs would take at least eight places. The flips identify three right-handed singles, two with colour and one without.</p>
-  <p>We can already <a href="../#charged-species">find a charged species</a>. The two quark charges differ by one weak step, so at least one lies half a step or more from zero. For each of its three colours the same charge occurs on the left and on the right. Two copies at rest give a positive exchange energy and an <a href="../#one-photon-coulomb-law">outward Coulomb force</a>. The scan alone still allows the paired colourless state to be neutral.</p>
+  <p>We can already <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/ChargeReadings.lean#L15">find a charged species</a>. The two quark charges differ by one weak step, so at least one lies half a step or more from zero. For each of its three colours the same charge occurs on the left and on the right. Two copies at rest give a positive exchange energy and an <a href="../#one-photon-coulomb-law">outward Coulomb force</a>. The scan alone still allows the paired colourless state to be neutral.</p>
   <p>How can we test the sums for this family? The second A19 experiment uses two magnetic arrays, each at a different weak setting. Add the signed charges crossing the cells and divide by the square of the area. Let that total drive a pickup at rest. In one frame its low-frequency signal vanishes. In a second frame the signal approaches the limiting total charge. The frames agree on the probability of the same click, so the limiting charge must vanish.</p>
-  <p>On the ordinary array, shifting the polarization adds or subtracts that total from a background amplitude. A19 keeps the reference click probability a fixed distance below one. That bounds the background, so <a href="../#polarization-intensities">both intensity changes tend to zero</a> on each array. The bound matters. Lean gives a one-cell example where a growing offset amplifies the residual signal and the intensity change stays at least two on infinitely many sizes.</p>
+  <p>On the ordinary array, shifting the polarization adds or subtracts that total from a background amplitude. A19 keeps the reference click probability a fixed distance below one. That bounds the background, so <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/physics/PolarizationReadings.lean#L53">both intensity changes tend to zero</a> on each array. The bound matters. Lean gives a one-cell example where a growing offset amplifies the residual signal and the intensity change stays at least two on infinitely many sizes.</p>
   <p>For any positive number of copies of the scanned family, the two settings together <a href="../#gauge-anomaly-cancellation">force all four anomaly sums to vanish</a>.</p>
   <p>Now ask what electric charges the members of this family could have. Two facts cut the unknowns down to two.</p>
   <ul class="plain">
@@ -1199,7 +1200,7 @@
     <li><h4>Horizons are warm</h4>
       <p>An observer with eternal uniform acceleration has a horizon, a surface that light from behind can never cross to reach them. Such an observer sees empty space as warm, with a temperature proportional to the acceleration \(a\): \(T = \hbar a / (2\pi c\,k_B)\). This is the Unruh effect. The <a href="../#scalar-wedge-vacuum">scalar vacuum</a> reconstructed from packet intensities gives this temperature for every pair of observables in the <a href="../#kms-boundary-condition">wedge algebra</a>. The argument from a single correlation function assumes a thermal interpretation of its imaginary period. The separate particle calculation counts quanta in a polynomial model and assumes the field modes have the specified form on both sides of the horizon.</p>
       <p>A <a href="../#horizon-thermometry">two-level detector</a> can absorb or emit one quantum. With the same coupling both ways, emission has one extra contribution. The ratio of the rates fixes the temperature at which the populations stop changing. Different positive energy gaps give the same answer.</p>
-      <p>On extended Schwarzschild, a separate <a href="../#stationary-horizon-correlator">scalar packet experiment</a> gives one equilibrium state. Its exterior and the scaling limit of its correlations near the horizon give the same <a href="../#hawking-temperature">Hawking temperature</a>. The proof uses A19 measurements on both sides of the horizon. Radiation from a collapsing star is a separate problem.</p>
+      <p>On extended Schwarzschild, a separate <a href="https://github.com/Kuprel/physics-lean/blob/main/lean/math/KruskalReadings.lean#L193">scalar packet experiment</a> gives one equilibrium state. Its exterior and the scaling limit of its correlations near the horizon give the same <a href="../#hawking-temperature">Hawking temperature</a>. The proof uses A19 measurements on both sides of the horizon. Radiation from a collapsing star is a separate problem.</p>
       <p>What connects time to temperature? In a finite <a href="../#gibbs-entropy-maximum">Gibbs state</a>, each energy level \(E_i\) has weight proportional to \(\exp[-E_i/(k_B T)]\). In a correlation of two observables, shifting one time back by \(i\hbar/(k_B T)\) <a href="../#kms-boundary-condition">exchanges their order</a>. For the accelerated observer’s field correlation, exchanging the order merely reverses the time difference. The function is even, so the shift brings us back to the same value.</p></li>
     <li><h4>Horizons hide information by area</h4>
       <p>Assign each small horizon patch entropy \(S = k_B A / (4\ell_P^{2})\). This local entropy law is an input here. A bound on the number of messages alone would only give an inequality.</p></li>
