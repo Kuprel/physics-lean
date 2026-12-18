@@ -180,7 +180,7 @@ bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
 bash problems/math/yang-mills/check.sh /path/to/OpenAI-YM-20261104
 ```
 
-The October run checks eleven local modules. The November run checks 41,
+The October run checks eleven local modules. The November run checks 42,
 including ten common modules, the new U18 statement and an axiom audit.
 Use the [pinned November release](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317).
 [matching.py](matching.py) verifies a digest of the 330 original interface

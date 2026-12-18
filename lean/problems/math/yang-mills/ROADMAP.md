@@ -193,6 +193,17 @@ by $t$ in that direction, $nd\le t\le 2nd$, gives a $(M+K)2^{-n}$
 bound before translating it. The constant $M$ is uniform in the
 positions subject to the separation and field-list conditions.
 
+[CheckShell](CheckShell.lean) now handles a stress insertion on the
+entire shell $L/16\le |x|\le L/8$ between two fixed clusters at distance
+$L$. In each of the eight directions in
+[WilsonShell](../../../math/WilsonShell.lean), displace the far cluster
+until both clusters are behind the separating plane. Apply the stress
+estimate and move the far cluster back. Two comparisons suffice to
+reach a common reference point. For $\alpha>0$, the scalar hypothesis
+`StressTail` gives an oscillation bound with rate $\alpha/1000000$
+independent of both lists of fields. Only the prefactor and the lower
+cutoff on $L$ depend on the cluster data.
+
 ## Verification checkpoint
 
 The public interfaces are pinned to the
