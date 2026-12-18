@@ -2518,6 +2518,7 @@ import math.WilsonRectangle
 import math.WilsonReflection
 import math.WilsonReplica
 import math.WilsonResampling
+import math.WilsonSlide
 import math.WilsonSpectrum
 import math.WilsonTiles
 import math.WilsonTime
