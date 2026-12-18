@@ -1,0 +1,27 @@
+# Established physics results
+
+These notes record completed entries from the physics section of
+[the queue](../../../../todo.txt) in the order they were checked.
+Each note gives the argument, links
+the Lean proof and identifies the physical model and its assumptions.
+The [check file](../../../checks/CheckSolvedPhysics.lean) prints the
+principal statements and their logical dependencies.
+
+Run the following from the `lean` directory.
+
+```sh
+lake build $(awk '/^import / {print $2}' checks/CheckSolvedPhysics.lean)
+lake env lean checks/CheckSolvedPhysics.lean
+```
+
+| Order | Problem | Principal Lean results |
+|---:|---|---|
+| 1 | [Redshift and distance duality](01-geodesic-motion.md) | [`DistanceDuality`](../../../math/DistanceDuality.lean) |
+| 2 | [Coulomb energy and force for shrinking sources](02-one-photon-coulomb-law.md) | [`CoulombWork`](../../../math/CoulombWork.lean), [`CoulombCancellation`](../../../math/CoulombCancellation.lean) |
+| 3 | [Lorentz force from point stress balance](03-lorentz-force.md) | [`PointStress`](../../../math/PointStress.lean) |
+| 4 | [Spherical Gaussian probes and trapped spheres](04-gravitational-resolution-limit.md) | [`GaussianCollapse`](../../../math/GaussianCollapse.lean) |
+| 5 | [Hawking–Page action and latent heat](05-hawking-page-transition.md) | [`BTZAction`](../../../math/BTZAction.lean) |
+| 6 | [Wedge entropy and the size–energy bound](06-bekenstein-bound.md) | [`WedgeEntropy`](../../../math/WedgeEntropy.lean) |
+| 7 | [Strain and quadrupole radiation](07-light-and-gravity-wave-speed.md) | [`QuadrupoleSource`](../../../math/QuadrupoleSource.lean), [`QuadrupoleRadiation`](../../../math/QuadrupoleRadiation.lean), [`QuadrupoleAverage`](../../../math/QuadrupoleAverage.lean), [`QuadrupolePower`](../../../math/QuadrupolePower.lean) |
+| 8 | [KMS states and the switched Unruh detector](08-kms-boundary-condition.md) | [`KMSFinite`](../../../math/KMSFinite.lean), [`KMSPersistence`](../../../math/KMSPersistence.lean), [`DetectorModes`](../../../math/DetectorModes.lean), [`UnruhDetector`](../../../math/UnruhDetector.lean) |
+| 9 | [A massless mode from a broken global symmetry](09-higgs-potential.md) | [`MixedSpectrum`](../../../math/MixedSpectrum.lean), [`GoldstoneCurrent`](../../../math/GoldstoneCurrent.lean), [`Goldstone`](../../../math/Goldstone.lean) |

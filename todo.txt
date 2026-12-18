@@ -32,52 +32,10 @@ maxwell-geometric-optics
 PHYSICS SOLVED
 ==============
 
-geodesic-motion
-  For null propagation in Robertson–Walker geometry, 1+z = a₀/aₑ. With photon
-  conservation and no absorption the luminosity and angular diameter distances
-  obey D_L = (1+z)² D_A.
-
-one-photon-coulomb-law
-  For two separated smooth charge densities shrinking to their centres at fixed
-  charges, the energy after self-energy subtraction and the force converge
-  independently of their profiles to QEDCoulomb.potential and
-  QEDCoulomb.coulomb_force.
-
-lorentz-force
-  A point charge q subject only to the external field F obeys m∇ᵤu = qF(·,u)♯ by
-  local stress balance, where u is its four-velocity.
-
-gravitational-resolution-limit
-  For localized spherical Gaussian probes in a specified spherical collapse model,
-  the trapped-surface threshold and the energy-spread versus radial-resolution
-  bound have explicit profile-dependent constants.
-
-hawking-page-transition
-  For thermal AdS₃ and nonrotating BTZ with the same boundary torus, the
-  regulated Euclidean action difference has a cutoff-independent limit that
-  yields the thermodynamic free energy difference. The latent heat is 1/(4G), in
-  units ℏ = k_B = 1.
-
-bekenstein-bound
-  For a localized wedge excitation with finite relative entropy, the
-  vacuum-subtracted entropy is at most the change in boost modular energy. A
-  size–energy bound follows for nonnegative energy density supported a bounded
-  distance from the wedge edge.
-
-light-and-gravity-wave-speed
-  In transverse traceless gauge, freely falling masses separated along n have
-  fractional strain nᵀh n/2 at long wavelength. For a slow compact source with
-  trace-free mass quadrupole Q, h = 2G Q̈ᵀᵀ(t−r/c)/(rc⁴) in the far zone and mean
-  radiated power is G⟨∑ᵢⱼ (d³Qᵢⱼ/dt³)²⟩/(5c⁵).
-
-kms-boundary-condition
-  - A faithful finite-dimensional state satisfies the KMS condition at inverse
-    temperature β for a fixed Hamiltonian iff it is Gibbs at β. The KMS identity
-    persists for convergent local correlators with a uniform strip bound.
-  - For a uniformly accelerated two-level detector of gap E > 0 in the Minkowski
-    vacuum with smooth switching, the long-time excitation to decay rate ratio is
-    exp(−2πcE/(ℏa)) at proper acceleration a > 0. The inertial excitation rate
-    vanishes.
+free-spin-statistics
+  Finite-component Wightman fields satisfying locality and analytic continuation
+  obey CPT. Particle and antiparticle masses agree and their additive internal
+  charges are opposite.
 
 electron-g-factor
   The one-loop electron magnetic moment correction is (g−2)/2 = α/(2π).
@@ -86,12 +44,6 @@ brown-henneaux-central-charge
   The integrable classical charges on the asymptotic AdS₃ boundary circle have two
   commuting Virasoro Poisson algebras with central charge 3L/(2G) and cylinder
   vacuum shift −c/24 per sector.
-
-higgs-potential
-  A spontaneously broken continuous global symmetry in a relativistic theory with
-  conserved current and the required spectral regularity implies a massless
-  Goldstone mode. A gauge redundancy alone does not satisfy the global symmetry
-  hypothesis.
 
 colour-singlet-charges
   For two light quarks, f_π²m_π² = (mᵤ+m_d)Σ to leading chiral order, where Σ is
@@ -124,11 +76,6 @@ ads-scalar-modes
     stable above the Breitenlohner–Freedman bound m²L² ≥ −d²/4. Both distinct
     falloffs admit normalizable modes for 0 < m²L² + d²/4 < 1.
 
-free-spin-statistics
-  Finite-component Wightman fields satisfying locality and analytic continuation
-  obey CPT. Particle and antiparticle masses agree and their additive internal
-  charges are opposite.
-
 particle-hilbert-spaces
   - For a local positive-energy theory with unique vacuum and local operators
     coupling to an isolated positive mass shell, Haag–Ruelle limits for disjoint
@@ -144,6 +91,11 @@ gauge-anomaly-cancellation
     limit its coefficient fixes the neutral pion two-photon amplitude.
   - An odd number of left-handed SU(2) doublets has a global anomaly. One quark
     and lepton family with all colours cancels it.
+
+collider-gravity-bound
+  In the low-energy scattering convention, the leading relative quantum correction
+  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
+  counterterm cubic in the Riemann tensor.
 
 hydrogen-spectrum
   - Hydrogen electric-dipole transitions require Δℓ = ±1 and Δm = 0, ±1. For a
@@ -162,11 +114,6 @@ hydrogen-spectrum
     as Zα → 0 at fixed n,j.
   - The leading logarithmic Lamb shift in nonrelativistic effective theory is
     independent of the separation scale between high and low photon energies.
-
-collider-gravity-bound
-  In the low-energy scattering convention, the leading relative quantum correction
-  to Newton’s potential is 41Gℏ/(10πc³r²). Pure gravity at two loops requires a
-  counterterm cubic in the Riemann tensor.
 
 MATH UNSOLVED
 =============
