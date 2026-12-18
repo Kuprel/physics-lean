@@ -464,6 +464,8 @@ import math.DiracSweep
 import math.DiracVariation
 import math.DirichletAction
 import math.DiscreteEvolution
+import math.DispersiveCutoffs
+import math.DispersiveOscillator
 import math.DistanceDuality
 import math.DistanceRegularGraphs
 import math.DoubleCommutant

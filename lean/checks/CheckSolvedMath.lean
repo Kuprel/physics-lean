@@ -49,6 +49,7 @@ import math.MaxwellGeometricOptics
 import math.VacuumShifts
 import math.NullDustVacuum
 import math.TensorHelicity
+import math.DispersiveCutoffs
 
 /-!
 # Verified statements removed from the MATH SOLVED queue
@@ -698,3 +699,18 @@ open Theory
 #print axioms TensorWaves.independent
 #print axioms TensorWaves.adapted
 #print axioms TensorWaves.spin_two
+
+-- 30b. planck-scale-graviton-dispersion, the Hamiltonian and sharp uniform dispersion estimate
+#print axioms DispersiveWave.positive
+#print axioms DispersiveWave.hamilton
+#print axioms DispersiveWave.unique_frequency
+#print axioms DispersiveWave.normal_energy
+#print axioms DispersiveWave.motion
+#print axioms DispersiveWave.amplitude_flow
+#print axioms DispersiveWave.cutoff_iff
+#print axioms DispersiveWave.exact_residual
+#print axioms DispersiveWave.low_energy
+#print axioms DispersiveWave.coefficient
+#print axioms DispersiveWave.linear_limit
+#print axioms DispersiveWave.remove_cutoff
+#print axioms DispersiveWave.sharp
