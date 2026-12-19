@@ -10,12 +10,18 @@
   addEventListener('hashchange', followBookmark);
 
   const flip = document.getElementById('flip');
+  const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 });
   function turn() {
     const t = flip.valueAsNumber / 100;
     document.getElementById('coin-zero').setAttribute('cy', 35 + 136 * t);
     document.getElementById('coin-one').setAttribute('cy', 171 - 136 * t);
     document.getElementById('qubit-pair').setAttribute('transform', `rotate(${180 * t} 290 103)`);
-    document.getElementById('progress').value = flip.value + '%';
+    const classical = percent.format(t);
+    const quantum = percent.format(Math.sin(Math.PI * t / 2) ** 2);
+    document.getElementById('progress').value = classical;
+    document.getElementById('coin-chance').textContent = classical;
+    document.getElementById('qubit-chance').textContent = quantum;
+    flip.setAttribute('aria-valuetext', `${classical} of a flip. Chance of reading 1 from 0 is ${classical} for the classical bit and ${quantum} for the qubit.`);
   }
   flip.addEventListener('input', turn);
   turn();
