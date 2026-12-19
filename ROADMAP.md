@@ -445,11 +445,10 @@ The local Lean index is ignored by Git. Use `--check` with each of
 `registry.js`, `check.js`, `status.js` and `tools/insert_checked.py` to
 verify the generated files without rewriting them. The mathematical
 steps linked from P31–P33 must occur in the compiled proof bodies.
-The [source viewer](https://kuprel.github.io/physics-lean/info/#fig-lean)
-uses Lean's declaration locations to open those steps, every numbered
-statement and each named proof in the [theorem audit](https://kuprel.github.io/physics-lean/status/#theorems).
-It loads one source file at a time. Links outside the essay and registry
-use the same theorem index as the map.
+Theorem names open the checked source line on GitHub. The **Read here**
+links open the [source viewer](https://kuprel.github.io/physics-lean/info/essay.html#fig-lean)
+in the full essay. It loads one source file at a time and uses the
+theorem index for declarations outside the essay and registry.
 
 ## Next mathematical work
 

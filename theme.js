@@ -15,14 +15,11 @@
   apply(preference());
 
   document.addEventListener('DOMContentLoaded', () => {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
+    const button = document.querySelector('.site-header .theme-switch');
+    if (!button) return;
     const scheme = matchMedia('(prefers-color-scheme: dark)');
     const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';
     const moon = '<path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'theme-switch';
 
     function isDark() {
       return root.dataset.theme ? root.dataset.theme === 'dark' : scheme.matches;
@@ -52,7 +49,6 @@
         else localStorage.setItem(key, value);
       } catch { /* The toggle still works without persistent storage. */ }
     });
-    header.append(button);
     sync();
     scheme.addEventListener('change', render);
     addEventListener('storage', event => { if (event.key === key || event.key === null) sync(); });

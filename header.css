@@ -27,21 +27,17 @@
   border-radius:5px; color:light-dark(#d01212,#ff5a5a); background:light-dark(#fde8e8,#3a1414);
 }
 .site-header .views span {display:contents}
-.site-header .theme-switch {
-  display:inline-grid; place-items:center; flex:none; width:34px; height:34px; margin-left:auto;
+.site-header .header-actions {display:flex; gap:4px; margin-left:auto}
+.site-header .header-actions > * {
+  display:inline-grid; place-items:center; flex:none; width:34px; height:34px;
   padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink); cursor:pointer;
 }
 .site-header .theme-switch svg {
   width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8;
   stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
 }
-.site-header .theme-switch:hover {background:var(--bg)}
-.site-header .theme-switch:focus-visible {outline:2px solid light-dark(#1f6fd0,#87bfff); outline-offset:2px}
-@media (max-width:1000px) {
-  .site-header .theme-switch {order:-1}
-  .site-header > :first-child {order:-2}
-}
-.site-header #view-proofs b {color:light-dark(#1757ac,#84b9f3); background:light-dark(#e3eefb,#152a47)}
+.site-header .header-actions > :hover {background:var(--bg)}
+.site-header .header-actions > :focus-visible {outline:2px solid light-dark(#1f6fd0,#87bfff); outline-offset:2px}
 @media (max-width:940px) {
   .site-header {gap:0 1.2rem; font-size:.82rem}
   .site-header .brand {font-size:1.1rem; min-height:2.5rem}
@@ -50,10 +46,12 @@
 }
 @media (max-width:780px) {
   .site-header {padding-inline:12px}
+  .site-header .header-actions {order:-1}
+  .site-header > :first-child {order:-2}
   .site-header .views {width:100%; justify-content:space-between; column-gap:.5rem}
   .site-header .views a {padding:.4rem 0 .5rem}
 }
-/* The brand and theme switch occupy the first row. Give each group of links a full row. */
+/* The brand and actions occupy the first row. Give each group of links a full row. */
 @media (max-width:580px) {
   .site-header {
     display:grid; grid-template-columns:auto 1fr;

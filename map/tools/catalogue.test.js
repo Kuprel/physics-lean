@@ -3,6 +3,11 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 const { todoCounts, readTasks, theoremIndex, checkBranches, orderSolved } = require('./catalogue');
 
+function loadCatalogue(ctx) {
+  for (const file of ['../../links.js', '../catalogue.js'])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), ctx);
+}
+
 test('an open problem keeps its stable ID and Lean target when TODO is reordered', () => {
   const nodes = [
     { id: 'bell', k: 'pr' }, { id: 'extension', k: 'pr' },
@@ -321,7 +326,7 @@ test('the theorem index loads only on demand, shares a request and respects navi
     getElementById: () => page, head: { append: script => scripts.push(script) },
     createElement: () => ({ remove() {} })
   } });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../catalogue.js'), 'utf8'), ctx);
+  loadCatalogue(ctx);
   const byId = { a: { code: 'M1', t: 'First' }, b: { code: 'P1', t: 'Second' } };
   const { catalogue } = ctx.window.createCatalogue({ byId, esc: String });
   assert.equal(scripts.length, 0);
@@ -335,12 +340,13 @@ test('the theorem index loads only on demand, shares a request and respects navi
   assert.equal(scripts.length, 2);
   catalogue('proofs', '');
   ctx.window.MAP_THEOREMS = [['math/Test:one', 1, 0, ['a']], ['physics/Test:two', 2, 0, ['b']]];
+  ctx.window.MAP_THEOREM_AUDIT = { snapshot: 'abc123' };
   scripts[1].onload();
   assert.match(page.innerHTML, /No proof tasks/);
   catalogue('theorems', 'b');
-  assert.match(fields['.entries'].innerHTML, /physics\/Test:two/);
-  assert.ok(fields['.entries'].innerHTML.includes('href="info/#lean/physics%2FTest%3Atwo"'));
-  assert.ok(fields['.entries'].innerHTML.includes('/lean/physics/Test.lean#L2"'));
+  assert.match(fields['.entries'].innerHTML,
+    /<li><a href="https:\/\/github\.com\/kuprel\/physics-lean\/blob\/abc123\/lean\/physics\/Test\.lean#L2"[^>]*>physics\/Test:two<\/a>/);
+  assert.ok(fields['.entries'].innerHTML.includes('href="info/essay.html#lean/physics%2FTest%3Atwo"'));
   assert.doesNotMatch(fields['.entries'].innerHTML, /math\/Test:one/);
   assert.equal(scripts.length, 2);
 });
@@ -354,14 +360,14 @@ test('each proof section has one ordered list and retains task ranks in searches
   tasks.unshift({ section: 'Critical Path', parent: 'a', text: 'Prerequisite', line: 20 });
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
+  loadCatalogue(ctx);
   const byId = { a: { t: 'First' }, b: { t: 'Second' } };
   ctx.window.createCatalogue({ byId, esc: String }).catalogue('proofs', 'solved');
   const results = () => fields['.entries'].innerHTML;
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
-  assert.ok(results().includes('href="info/#lean/math%2FUnsolvedTargets%3AUnsolvedTargets.jointRecords"'));
+  assert.ok(results().includes('href="info/essay.html#lean/math%2FUnsolvedTargets%3AUnsolvedTargets.jointRecords"'));
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
   fields.input.value = '@a';
   fields.input.input();
@@ -373,8 +379,9 @@ test('each proof section has one ordered list and retains task ranks in searches
 
 test('each question opens its exact TODO text from its box and its related results', () => {
   const ctx = vm.createContext({ window: {}, document: { getElementById: () => null } });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'ids', 'catalogue'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'ids'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
+  loadCatalogue(ctx);
   const byId = Object.fromEntries(ctx.window.MAP_NODES.map(n => [n.id, n]));
   const catalogue = ctx.window.createCatalogue({ byId });
   for (const q of catalogue.questions) {
@@ -395,7 +402,7 @@ test('a shared ID renders once and each filter shows its own tasks', () => {
     other: { text: 'Extension' } }];
   const ctx = vm.createContext({ window: { MAP_TASKS: tasks, MapIds: require('../ids') },
     document: { getElementById: () => page }, history: { replaceState() {} } });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalogue.js'), 'utf8'), ctx);
+  loadCatalogue(ctx);
   const catalogue = ctx.window.createCatalogue({ byId: {bell: {t: 'Bell'}}, esc: String });
   const results = () => fields['.entries'].innerHTML;
   catalogue.catalogue('proofs', '');

@@ -25,7 +25,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
     args = cli.parse_args()
-    page = SITE / "info" / "index.html"
+    page = SITE / "info" / "essay.html"
     data = checked_proofs()
     section = template()
     index = source_index(section, data)

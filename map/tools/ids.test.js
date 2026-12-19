@@ -36,7 +36,7 @@ test('the same 25 physical laws appear in seven groups in Lean, the map and the 
   assert.equal(laws.length, 25);
   assert.equal(codeRange(nodes, 'A'), 'A1–A25');
   const lean = read('lean/physics/Axioms.lean');
-  const essay = read('info/index.html');
+  const essay = read('info/essay.html');
   const groups = [...lean.matchAll(/^\/\-! ## (.+?) · A(\d+)–A(\d+) -\/$/gm)];
   assert.equal(groups.length, 7);
   let pos = 1;
@@ -77,7 +77,7 @@ test('state separation, routing and unitary generation have the stated physical 
 test('the essay, proof map and full theorem audit link to the current Lean statements', () => {
   const { createHash } = require('node:crypto');
   const { files, lines } = JSON.parse(read('info/lean-sources.json'));
-  const buttons = [...read('info/index.html').matchAll(/data-lean="([^"]+)"/g)].map(m => m[1]);
+  const buttons = [...read('info/essay.html').matchAll(/data-lean="([^"]+)"/g)].map(m => m[1]);
   const expected = new Set(buttons);
   for (const row of read('lean/results.tsv').trimEnd().split(/\r?\n/).slice(1)) {
     const [id, name, file] = row.split('\t');
@@ -105,7 +105,10 @@ test('the essay, proof map and full theorem audit link to the current Lean state
   for (const id of ['deterministic-reference', 'pair-gate-routing', 'unitary-controls']) {
     const n = byId[id];
     assert.ok(lines[n.mainProof] && n.mathSteps?.length, id);
-    for (const [, ref] of n.mathSteps) assert.ok(lines[ref], ref);
+    for (const [, ref] of n.mathSteps) {
+      assert.ok(lines[ref], ref);
+      assert.equal(ctx.window.MAP_STEP_LINES[ref], lines[ref], ref);
+    }
   }
 });
 
@@ -136,7 +139,7 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
     key.split('>').forEach(current);
     assert.equal(searchLink(key), key);
   }
-  for (const file of ['info/index.html', 'info/spheres.html', 'tools/checked.html']) {
+  for (const file of ['info/index.html', 'info/essay.html', 'info/spheres.html', 'tools/checked.html']) {
     for (const [, id] of read(file).matchAll(/href="\.\.\/#theorems\/([\w-]+)"/g))
       assert.ok(Object.hasOwn(archived, id) || byId[id], id);
     for (const [, id] of read(file).matchAll(/href="\.\.\/#([\w-]+)"/g))
@@ -145,7 +148,7 @@ test('Status, TODO, dependency links and article bookmarks use current IDs', () 
 });
 
 test('the essay uses the registered physics axiom numbers and separate experimental conditions', () => {
-  const essay = read('info/index.html');
+  const essay = read('info/essay.html');
   const entries = [...essay.matchAll(/<li id="([ae]\d+)"><a class="ax-id" href="([^"]+)"[^>]*>([AE]\d+)<\/a>/g)];
   const axioms = Array.from(nodes.filter(n => n.k === 'ax'), n => n.code);
   assert.deepEqual(entries.map(m => m[3]), [...axioms, 'E1', 'E2', 'E3', 'E4']);
@@ -318,6 +321,7 @@ test('reading links exist and are distinct from proof evidence', () => {
 test('reading links appear once in each direction even when both results name each other', () => {
   const env = vm.createContext({ window: { MAP_TASKS: [], MapIds: { archived } },
     document: { getElementById: () => null } });
+  vm.runInContext(read('links.js'), env);
   vm.runInContext(read('map/catalogue.js'), env);
   const { related } = env.window.createCatalogue({ byId });
   for (const n of nodes) {

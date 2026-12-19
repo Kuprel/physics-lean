@@ -569,7 +569,8 @@ body.compact-map{
 .compact-map .site-header h1{order:0;flex:auto}
 .compact-map .site-header .brand{width:max-content;gap:.32rem;font-size:1rem;min-height:var(--head-height)}
 .compact-map .site-header .brand::before{width:1.3rem;height:1.3rem}
-.compact-map .site-header :is(.map-tool,.theme-switch){
+.compact-map .site-header .header-actions{order:1;gap:0;margin:0}
+.compact-map .site-header :is(.map-tool,.header-actions > *){
   display:grid;place-items:center;flex:none;order:1;margin:0;
   width:42px;height:42px;background:transparent;color:var(--ink);
   border:0;border-radius:50%;padding:0;cursor:pointer;

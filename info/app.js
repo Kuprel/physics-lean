@@ -867,9 +867,16 @@ function initLean() {
     show(ref.split(':')[0], ref);
     fig.scrollIntoView({ behavior, block: 'start' });
   }
-  document.querySelectorAll('[data-lean]').forEach(b =>
-    b.addEventListener('click', () => jump(b.dataset.lean, 'smooth')));
-  index.then(({ files }) => {
+  index.then(({ files, lines }) => {
+    for (const button of document.querySelectorAll('[data-lean]')) {
+      const ref = button.dataset.lean;
+      const link = el('a', 'ref', button.textContent);
+      link.href = window.ProofLinks.lean(ref.split(':')[0] + '.lean', lines[ref], revision);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = 'View on GitHub';
+      button.replaceWith(link);
+    }
     options(files, filter.value);
     filter.addEventListener('input', () => options(files, filter.value));
     pick.addEventListener('change', () => { if (pick.value) show(pick.value); });

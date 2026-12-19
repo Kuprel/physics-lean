@@ -133,12 +133,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       expand(button.getAttribute('aria-expanded') === 'true' ? -1 : i)));
   }
 
-  const repo = 'https://github.com/Kuprel/physics-lean/blob/';
-  const github = repo + (window.MAP_LEAN?.snapshot || 'main') + '/';
+  const { repo, lean, reader } = window.ProofLinks;
   // The TODO list can move independently of the checked proofs.
-  const todo = repo + 'main/todo.txt';
-  const sourceURL = ref => 'info/#lean/' + encodeURIComponent(ref);
-  const targetURL = t => sourceURL('math/UnsolvedTargets:UnsolvedTargets.' + t.target);
+  const todo = repo + '/blob/main/todo.txt';
+  const targetURL = t => reader('math/UnsolvedTargets:UnsolvedTargets.' + t.target);
   function proofText(t) {
     if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
@@ -165,11 +163,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const titles = new Map(Object.entries(archived).map(([id, [ref, title]]) => [ref, { id, title }]));
   for (const n of Object.values(byId)) if (n.mainProof) titles.set(n.mainProof, { id: n.id, title: n.t });
   function theoremRow([ref, line, steps, ids]) {
-    const mod = ref.split(':')[0], url = `${github}lean/${mod}.lean#L${line}`;
+    const url = lean(ref.split(':')[0] + '.lean', line, window.MAP_THEOREM_AUDIT?.snapshot);
     const relation = steps < 0 ? 'No listed path' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
     const title = titles.get(ref)?.title;
-    return `<li><a href="${sourceURL(ref)}">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)}</a><span>${relation}</span>
-      <div>${ids.map(mapLink).join('')}<a href="${url}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>`;
+    return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="View on GitHub">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)}</a><span>${relation}</span>
+      <div>${ids.map(mapLink).join('')}<a href="${reader(ref)}">Read here</a></div></li>`;
   }
   let prior = null;
   // The graph needs the open questions immediately. Only the theorem
@@ -220,7 +218,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const heading = isIndex ? 'Theorem explorer' : isProof ? 'Tasks' : 'Unsolved';
     const named = isIndex && items.filter(t => !t[2]).length, outside = isIndex && items.filter(t => t[2] < 0).length;
     const intro = isIndex
-      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} with no listed path. Links open the Lean source. Paths follow proof and statement references in the published index. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
+      ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} with no listed path. Select a theorem to open its proof on GitHub. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
       : isProof ? '<a href="#proofs/solved-pure">Math Solved</a> and <a href="#proofs/solved">Physics Solved</a> list established results awaiting formalization in Lean. <a href="?color=tasks#map">View task counts on the graph</a>.'
       : 'Questions follow TODO order, starting with those closest to a solution given the current Lean proofs. <a href="#unsolved">See all unsolved problems on the map</a>.';
     page.innerHTML = `<div class="directory">
@@ -327,5 +325,5 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     page.scrollTop = 0;
     draw();
   }
-  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, sourceURL, targetURL, related, questions, proofs };
+  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, targetURL, related, questions, proofs };
 };

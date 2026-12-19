@@ -5,8 +5,7 @@
   const K = window.StatusKit;
   const fmt = n => n.toLocaleString('en-US');
   const pageSize = 25;
-  const sourceURL = ref => '../info/#lean/' + encodeURIComponent(ref);
-  const github = 'https://github.com/Kuprel/physics-lean/blob/' + (window.MAP_THEOREM_AUDIT?.snapshot || 'main') + '/lean/';
+  const { lean, reader } = window.ProofLinks;
   const controls = new WeakMap();
 
   function readAudit(model) {
@@ -23,7 +22,7 @@
       return { ref, name, module, line, direct, via, node, mask: +audit.logical[i],
         experimental: [...direct, ...via].some(tag => tag.startsWith('E')),
         search: [ref, node?.t, node?.id, ...direct, ...via].join(' ').toLowerCase(),
-        url: github + module + '.lean#L' + line };
+        url: lean(module + '.lean', line, audit.snapshot) };
     });
     return { rows, standard: audit.standard };
   }
@@ -131,7 +130,7 @@
           for (const label of labels) {
             const n = axes.get(label);
             const condition = window.MAP_THEOREM_AUDIT.conditions[label];
-            const href = n ? K.mapLink(n.id) : sourceURL(condition.ref);
+            const href = n ? K.mapLink(n.id) : '../' + reader(condition.ref);
             line.append(K.el('a', { href, text: label, title: n ? n.t : condition.title }));
           }
           sources.append(line);
@@ -142,7 +141,8 @@
         }));
         if (!sources.childElementCount) sources.textContent = 'No indexed path';
         body.append(K.el('tr', {}, [
-          K.el('th', { scope: 'row' }, [K.el('a', { href: sourceURL(r.ref), title: r.name, text: r.name })]),
+          K.el('th', { scope: 'row' }, [K.el('a', { href: r.url, target: '_blank',
+            rel: 'noopener noreferrer', title: 'View on GitHub', text: r.name })]),
           K.el('td', { 'data-label': 'Source' }, [K.el('a', { href: r.url, target: '_blank',
             rel: 'noopener noreferrer', title: 'View on GitHub', text: r.module + '.lean · ' + r.line + ' ↗' })]),
           K.el('td', { 'data-label': 'Logical axioms', text: names(r.mask).join(', ') || 'None' }), sources
@@ -203,7 +203,7 @@
     how: 'A marks a physics axiom, C a constant and E an experimental condition. ' +
       'Inputs can occur in argument types, the conclusion, definitions or earlier proofs. ' +
       'Experimental conditions link to their Lean source. Those results appear only in the full catalogue. ' +
-      'Select a theorem name to read the statement and proof here. File links open GitHub.',
+      'Select a theorem or file name to open its declaration on GitHub.',
     render(el, { model }) {
       if (!controls.has(el)) {
         const audit = readAudit(model);

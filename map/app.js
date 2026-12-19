@@ -468,8 +468,9 @@
     }
     return 'The proof index does not establish the full dependency chain for this result.';
   }
-  const SOURCE = 'https://github.com/Kuprel/physics-lean/blob/' + (stats?.snapshot || 'main') + '/';
-  const GITHUB = SOURCE + 'lean/';
+  const { lean, reader } = window.ProofLinks;
+  const githubLink = (file, line, label) =>
+    `<a href="${esc(lean(file, line, stats?.snapshot))}" target="_blank" rel="noopener noreferrer" title="View on GitHub">${label}</a>`;
   /* A declaration's text is its docstring and then its signature. The docstring is prose: its lines are
      joined, and a line that starts with * or - starts an item of a list. */
   function declParts(text) {
@@ -503,7 +504,7 @@
     if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${esc(catalogue.targetURL(n.question))}"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
-      return d ? `<a href="${catalogue.sourceURL(ref)}">${name}</a>` : name;
+      return d ? githubLink(d.file, d.line, name) : name;
     };
     const first = refs.length ? `<span>Lean · ${entry(refs[0])}</span>` : '<span>No Lean declaration listed</span>';
     const more = refs.length > 1 ? `<details><summary>${many(refs.length - 1, 'more declaration', 'more declarations')}</summary>${refs.slice(1).map(entry).join('')}</details>` : '';
@@ -525,7 +526,7 @@
         const mark = fresh.has(item.name) ? ' new' : '';
         const badge = fresh.has(item.name) ? '<b class="fresh">new</b>' : '';
         const name = esc(leanName(item.ref)) + badge;
-        const href = d ? `${GITHUB}${d.file}#L${d.line}` : '';
+        const href = d ? lean(d.file, d.line, stats?.snapshot) : '';
         if (!(d && d.text)) return `<div class="decl bare">` + (d
           ? `<a class="thm${mark}" href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
           : `<span class="thm${mark}">${name}</span>`) + '</div>';
@@ -537,7 +538,7 @@
           inputs.map(e => link(byId[e.from], edgeStyle(e))).join('') + '</div>' : '';
         const definitions = (d.hyps || []).map(ref => {
           const input = decls[ref] || window.MAP_INPUTS[ref];
-          const url = `${GITHUB}${input.file}#L${input.line}`;
+          const url = lean(input.file, input.line, stats?.snapshot);
           return `<details class="input-def"><summary>${esc(leanName(ref))}</summary>` +
             `<pre class="sig">${esc(input.text)}</pre><a class="src" href="${url}" target="_blank" rel="noopener noreferrer">Source on GitHub</a></details>`;
         }).join('');
@@ -551,7 +552,7 @@
         return `<details class="decl"${expanded ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
           (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') + full +
           (definitions ? '<p class="matches">Project definitions in the input types</p>' + definitions : '') +
-          matched + `<a class="src" href="${catalogue.sourceURL(item.ref)}">Read source</a> · <a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a>${audit}</div></details>`;
+          matched + `<a class="src" href="${reader(item.ref)}">Read here</a> · <a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a>${audit}</div></details>`;
       }).join('')).join('');
   }
   /* A reference is a key of MAP_SOURCES, optionally followed by # and a place in that work. */
@@ -604,7 +605,7 @@
     h += colorLine(n);
     const formula = n.math || n.eq || '';
     if (n.k === 'logic') h += '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';
-    else if (n.k === 'ax') h += `<p><a href="info/#${n.id}">Read ${n.code} and its example in the essay</a></p>`;
+    else if (n.k === 'ax') h += `<p><a href="info/essay.html#${n.id}">Read ${n.code} and its example in the essay</a></p>`;
     else if (n.k !== 'op' && (formula || !n.declaration)) h += formula
       ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
       : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
@@ -612,7 +613,7 @@
     if (n.mathSteps?.length) {
       h += '<h3>Mathematical steps</h3><ol class="math-steps">' +
         n.mathSteps.map(([label, ref]) =>
-          `<li><a href="${catalogue.sourceURL(ref)}">${esc(label)}</a></li>`).join('') + '</ol>';
+          `<li>${githubLink(ref.split(':')[0] + '.lean', window.MAP_STEP_LINES[ref], esc(label))}</li>`).join('') + '</ol>';
     }
     /* where the box stands and its neighbors come before the Lean names, which can run long */
     h += `<h3>Where it stands</h3><p>${esc(chain(n))}</p>`;

@@ -132,7 +132,7 @@
     lede({ model }) {
       const range = prefix => window.MapIds.codeRange(model.nodes, prefix);
       return 'The columns show the <a href="../#lean-axioms">standard Lean axioms (' + range('L') + ')</a>, ' +
-        '<a href="../info/#axioms">physics axioms (' + range('A') + ')</a> and constants (' + range('C') + '). ' +
+        '<a href="../info/essay.html#axioms">physics axioms (' + range('A') + ')</a> and constants (' + range('C') + '). ' +
         'Filled cells show inputs used in the proof. Select a result or a column heading to open it on the map.';
     },
     how: 'Lean reports the logical axioms used by each theorem. The index traces physics axioms and constants ' +
