@@ -25,6 +25,12 @@ law, condition or constant, including indirect references. Some may still
 contain arguments worth proving separately. See the [registry](lean/results.tsv)
 for current identifiers.
 
+The [subsequent proof revision](https://github.com/kuprel/physics-lean/commit/7cea47ee5065dabc222e1b3a134840171c72f625)
+links the matrix model to P5, P11 and P14. Its [release audit](lean/audits/)
+checked 54,151 proofs in 3,060 modules. The [statement review](lean/audits/statement-review.md)
+covers the remaining 87 results and takes a closer look at M46. The table
+below records the earlier published revision.
+
 | Direction | Verified result | Follow-up |
 |---|---|---|
 | Physics → math | The math library reached 2,843 modules and 320,380 lines of code. General results include time evolution, quantum channels, broadcasting, tomography and finite-register locality. | Keep checking that no proof in math refers to a physical law, experimental condition or numerical input. All 25,426 public math proofs passed this check. The Lean audit covered 75,246 math declarations, including 52,275 proofs. |
@@ -417,7 +423,7 @@ the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems).
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
 The 23 open questions keep their U identifiers.
-The selected proofs at this revision have 65 math-to-math links, 61
+The selected proofs in the current map have 65 math-to-math links, 62
 math-to-physics links and 20 physics-to-physics links. For example, M34
 gives the exact noisy singlet threshold and M26 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
@@ -435,6 +441,7 @@ from the repository root. For a committed source tree, add
 node map/tools/registry.js
 python3 -B map/tools/leanindex.py
 node map/tools/check.js
+node map/tools/routes.js
 node map/tools/status.js
 python3 -B tools/insert_checked.py
 node --test map/tools/*.test.js
@@ -442,7 +449,7 @@ node map/tools/audit.js M97
 ```
 
 The local Lean index is ignored by Git. Use `--check` with each of
-`registry.js`, `check.js`, `status.js` and `tools/insert_checked.py` to
+`registry.js`, `check.js`, `routes.js`, `status.js` and `tools/insert_checked.py` to
 verify the generated files without rewriting them. The mathematical
 steps linked from P31–P33 must occur in the compiled proof bodies.
 Theorem names open the checked source line on GitHub. The **Read here**

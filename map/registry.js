@@ -89,7 +89,7 @@ window.MAP_REGISTRY = {
   "Theory.Hydrogen.spectrum": "M50",
   "Theory.QEDCoulomb.coulomb_from_exchange": "M51",
   "Theory.MaxwellReadings.free_maxwell": "M52",
-  "Theory.FieldCalibration.static_iff_light_of_bound": "M53",
+  "Theory.FieldCalibration.static_iff_light_general": "M53",
   "Theory.Exchange.pauli_exclusion_many": "M54",
   "Theory.FreeAction.mass_shell": "M55",
   "Theory.MaxwellReadings.hilbert_commutation": "M56",

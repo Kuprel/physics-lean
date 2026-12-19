@@ -9,7 +9,7 @@ window.MAP_RESEARCH = [
       t: "Distilling the endpoint Werner state", target: "wernerEndpoint",
       related: ["locc-entanglement","matrix-purification","quantum-broadcasting"] },
     { id: "quantum-zhang-yeung", n: "Zhang-Yeung", l: "Quantum Zhang-Yeung|inequality",
-      t: "The four-party quantum Zhang-Yeung inequality", target: "zhangYeung",
+      t: "The four-party quantum Zhang-Yeung inequality", target: "quantumZhangYeung",
       related: ["matrix-strong-subadditivity","variational-entropy","equal-trace-entropies","strong-subadditivity"] },
     { id: "depolarizing-capacity", n: "Noisy channel", l: "Capacity of the|depolarizing channel",
       t: "Quantum capacity of the depolarizing channel", target: "depolarizing",
