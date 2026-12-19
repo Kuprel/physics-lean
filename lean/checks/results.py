@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "results.tsv"
+EVIDENCE = ROOT / "evidence.tsv"
 HEADERS = ["id", "declaration", "file", "note"]
 
 
@@ -183,6 +184,46 @@ def records():
         raise ValueError(f"Unregistered physical premises {', '.join(physical)}")
 
 
+def evidence(results):
+    """One result can have several witnesses, converses and restricted cases."""
+    primary = {tag: name for tag, name, *_ in results}
+    seen = set()
+    kinds = {"application", "model", "equivalence", "converse", "restricted", "obstruction"}
+    with EVIDENCE.open(encoding="utf-8") as f:
+        rows = csv.reader(f, delimiter="\t")
+        if next(rows, None) != ["id", "kind", "declaration", "file", "scope"]:
+            raise ValueError("Unexpected evidence header")
+        for tag, kind, name, src, scope in rows:
+            if tag not in primary or tag[0] not in "MPU" or kind not in kinds or not scope.strip():
+                raise ValueError(f"Invalid evidence for {tag} in {src}")
+            if (tag, name) in seen or name == primary[tag]:
+                raise ValueError(f"Duplicate evidence for {tag} at {name}")
+            seen.add((tag, name))
+            if not re.fullmatch(r"(?:math|physics)/\w+\.lean", src) or (
+                    tag[0] in "MU" and layer(src) != "M"):
+                raise ValueError(f"Invalid evidence file for {tag} at {src}")
+            line = location(src, name, {"theorem", "lemma"})
+            if not line:
+                raise ValueError(f"Missing supporting proof {name} in {src}")
+            yield tag, kind, name, src, scope, line
+
+
+def check_evidence(results, supporting, public, refs):
+    primary = {tag: name for tag, name, *_ in results}
+    for tag, kind, name, src, *_ in supporting:
+        if public.get(name) != src:
+            raise ValueError(f"{tag} lacks compiled evidence {name} in {src}")
+        if kind == "application":
+            todo, seen = [name], set()
+            while todo and primary[tag] not in seen:
+                dep = todo.pop()
+                if dep not in seen:
+                    seen.add(dep)
+                    todo.extend(refs.get(dep, ()))
+            if primary[tag] not in seen:
+                raise ValueError(f"{name} does not reference the registered theorem for {tag}")
+
+
 def read_graph(path, domains=None):
     """Use exact compiled names and retain unnamed helpers as intermediate vertices."""
     public, local = {}, {}
@@ -324,18 +365,20 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("query", nargs="?", help="Find an ID, Lean name, or subject")
     cli.add_argument("--graph", type=Path, help="Check proof IDs against a ProofIndex export")
+    cli.add_argument("--evidence", action="store_true", help="Show supporting proofs and their scope")
     cli.add_argument("--rank", type=Path, help="Write candidate scores from --graph to a separate TSV")
     cli.add_argument("--sources", type=Path, help="Export transitive A, E and C references for each named proof")
     cli.add_argument("--conditions", type=Path,
                      help="List public proofs whose argument types contain experimental conditions")
     args = cli.parse_args()
     results = list(records())
+    supporting = list(evidence(results))
     if args.rank or args.sources or args.conditions:
         if not args.graph:
             cli.error("--rank, --sources and --conditions require --graph")
         outputs = [p.resolve() for p in (args.rank, args.sources, args.conditions) if p]
-        if len(set(outputs + [REGISTRY, args.graph.resolve()])) != len(outputs) + 2:
-            cli.error("Use separate paths for the registry, graph and outputs")
+        if len(set(outputs + [REGISTRY, EVIDENCE, args.graph.resolve()])) != len(outputs) + 3:
+            cli.error("Use separate paths for the registries, graph and outputs")
     if args.graph:
         domains = {}
         public, refs, local = read_graph(args.graph, domains)
@@ -344,6 +387,7 @@ def main():
                 raise ValueError(f"{tag} lacks a compiled definition in {source}")
             if tag[0] in "MP" and public.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled proof in {source}")
+        check_evidence(results, supporting, public, refs)
         found = source_references(refs, local, results)
         check_selection(results, found, domains)
         if args.sources:
@@ -375,6 +419,7 @@ def main():
                 writer.writerow(["score", "declaration", "file", "uses", "caller_files",
                                  "two_step_files", "proof_inputs", "input_files", "premise_refs"])
                 writer.writerows(sorted(rank(public, refs), key=lambda x: (-x[0], x[1])))
+    selected = set()
     if args.query:
         exact = re.fullmatch(r"[LAECMPU]\d+", args.query.upper())
         hits = 0
@@ -382,11 +427,16 @@ def main():
             if (tag == args.query.upper() if exact else
                     args.query.casefold() in (name + " " + src + " " + note).casefold()):
                 print(f"{tag}\t{name}\t{src}:{line}\t{note}")
+                selected.add(tag)
                 hits += 1
         if not hits:
             sys.exit("No matching result")
-    else:
+    elif not args.evidence:
         print("  ".join(f"{letter} {sum(r[0].startswith(letter) for r in results)}" for letter in "LAECMPU"))
+    if args.evidence:
+        for tag, kind, name, src, scope, line in supporting:
+            if not args.query or tag in selected:
+                print(f"{tag}\t{kind}\t{name}\t{src}:{line}\t{scope}")
 
 
 if __name__ == "__main__":

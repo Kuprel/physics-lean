@@ -55,17 +55,41 @@ end Time
 section Light
 open PhotonFromStability PhotonElimination PhotonAction PhotonEnergy MassiveResponse
 
--- Preserve the original named arguments for callers of the stability result.
-set_option linter.unusedVariables false in
-/-- A homogeneous, source-free, static solution with a nonzero light
-component is enough. Its field strength can vanish. The conclusion is
-a propagating null solution with nonzero field strength. -/
+/-- The static test alone detects a light mode by M53. With the six
+energy probes and a lower bound on each comparison spectrum it also
+detects gauge invariance of the action and the standard heavy
+longitudinal coefficient. The heavy mass can have either sign or be zero.
+The test requires a nonzero light component. -/
 theorem static_iff_light {M g b d u v : ℝ} {G : Type*} {s : G → Set ℝ}
     (floor : A24 s) (gen : PhotonStability.EnergyProbe → G)
-    (trials : PhotonSource.ProbeBounds (fun i => s (gen i)) M g b d u v) (mass : 0 < M) :
-    lightMode M g b d u v ↔
-      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B :=
-  static_iff_light_general
+    (trials : PhotonSource.ProbeBounds (fun i => s (gen i)) M g b d u v) :
+    (lightMode M g b d u v ∧ PhotonAction.Gauge M g b d u ∧ v = 0) ↔
+      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B := by
+  refine ⟨fun h => static_iff_light_general.mp h.1, fun h => ?_⟩
+  obtain ⟨hb,hd,hv,_⟩ := PhotonStability.restrictions (trials.floor fun i => floor (gen i))
+  exact ⟨static_iff_light_general.mpr h,
+    (PhotonAction.coefficients ..).mpr ⟨hb,hd,static_iff_zero.mp h⟩,hv⟩
+
+/-- A single generator can supply all six comparisons. -/
+theorem stable_example :
+    ∃ s : Unit → Set ℝ, A24 s ∧
+      PhotonSource.ProbeBounds (fun _ => s ()) 1 0 (-1) (-0) 0 0 ∧
+      lightMode 1 0 (-1) (-0) 0 0 ∧ PhotonAction.Gauge 1 0 (-1) (-0) 0 := by
+  let s : Unit → Set ℝ := fun _ => range (energy 1 0 (-1) (-0) 0 0)
+  have floor : A24 s := (PhotonSource.family (u := 0) le_rfl).1.2.2.2.1
+  have trial : PhotonSource.ProbeBounds (fun _ => s ()) 1 0 (-1) (-0) 0 0 :=
+    PhotonSource.ProbeBounds.of_all (vac := 0) fun x => ⟨_,mem_range_self x,by simp⟩
+  have h := (static_iff_light floor (fun _ => ()) trial).mpr (static_iff_zero.mpr rfl)
+  exact ⟨s,floor,trial,h.1,h.2.1⟩
+
+/-- Without the floor the comparisons and static mode can hold while
+gauge invariance fails. -/
+theorem unbounded_example :
+    PhotonSource.ProbeBounds (fun _ => univ) 1 0 0 0 0 1 ∧
+    (∃ A B, A ≠ 0 ∧ extremum 1 0 0 0 0 1 0 0 A B) ∧ ¬ PhotonAction.Gauge 1 0 0 0 0 := by
+  refine ⟨PhotonSource.ProbeBounds.of_all (vac := 0) (fun _ => ⟨_,mem_univ _,le_rfl⟩),
+    static_iff_zero.mpr rfl,?_⟩
+  norm_num [PhotonAction.coefficients]
 end Light
 end
 end Theory.FieldCalibration

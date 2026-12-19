@@ -92,6 +92,27 @@ declarations in the imported modules, including private proofs and helpers.
 #print axioms Theory.SignalBoundary.represents
 #print axioms Theory.SignalBoundary.boundary
 
+-- M46. Select a positive coupling from the proved interval. The same field
+-- must exhibit locality, the translation gap and a compact fourth-order witness.
+section
+open Theory WightmanDomain TimeExcitation
+set_option autoImplicit false
+
+example : ∃ t : ℝ, 0 < t ∧ ∃ h : SmearFourth.Weak t,
+    let B := ScalarTransfer.build h
+    ∃ N : TimeRealization.Space B, ∃ U : Motion N PlanePoincare,
+      ChargedScalarField.Continuation B N ∧
+      (∀ f g, PlaneSeparation.Separated f g → Commute (φ B N f) (φ B N g)) ∧
+      ScalarAxioms.SpectrumCondition U.U ∧ ScalarAxioms.Massive (Ω N) U.U ∧
+      (∀ f, ScalarAxioms.moment (Ω N) (φ B N) [f] = 0) ∧
+      ∃ F : Fin 4 → BulkDistribution.Test, (∀ i, HasCompactSupport ⇑(F i)) ∧
+        ScalarAxioms.cumulant (Ω N) (φ B N) F ≠ 0 := by
+  obtain ⟨ε, pos, build⟩ := ChargedScalarField.construction
+  obtain ⟨h, _, _, _, _, N, U, field, _, cont, _⟩ := build ε ⟨pos, le_rfl⟩
+  exact ⟨ε, pos, h, N, U, cont, field.local_commutation, field.spectrum,
+    field.massive, field.centered, field.interacting⟩
+end
+
 open Lean Elab Command
 
 set_option maxHeartbeats 0 in

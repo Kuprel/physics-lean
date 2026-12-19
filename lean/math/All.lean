@@ -1251,6 +1251,7 @@ import math.MatrixControlPaths
 import math.MatrixIdle
 import math.MatrixInclusions
 import math.MatrixLabs
+import math.MatrixMotion
 import math.MatrixObservations
 import math.MatrixSymmetries
 import math.MatterCalibration
@@ -2632,6 +2633,7 @@ import math.VertexRules
 import math.Virasoro
 import math.VisibilitySeries
 import math.WaldEntropy
+import math.WardCutoff
 import math.WardLine
 import math.WardRegulator
 import math.WardResidue

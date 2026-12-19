@@ -15,6 +15,7 @@ lake env lean checks/AuditMath.lean
 lake build physics
 lake env lean checks/Audit.lean
 lake env lean checks/CheckAssumptionReadings.lean
+lake env lean --run checks/CheckResultArguments.lean
 python3 checks/results.py
 ```
 
@@ -28,6 +29,21 @@ the import graph and the logical axioms of all mathematical declarations.
 [CheckAssumptionReadings](checks/CheckAssumptionReadings.lean) checks the
 physical applications. The [other checks](checks/) cover particular results.
 
+For a release run `python3 -B checks/release.py`. It builds the two
+foundations, runs both audits and the individual checks, checks the
+compiled proof graph, and exports the inputs for the map. The default
+is one check at a time. On a machine with sufficient memory, use
+`--jobs 4`. Keep [the short manifest](audits/) from
+`.lake/audit/release.json` with the release. It identifies the source
+files and the logical axioms of each proof by SHA-256 digests. The
+full logs, `map.jsonl` and `axioms.txt` stay in the output directory.
+
+The [argument check](checks/CheckResultArguments.lean) inspects compiled
+proof terms even where the file disables Lean’s unused-variable warning.
+It reports unused explicit named parameters and missing theorems. A proof
+can still pass a redundant assumption to a helper. The check cannot
+establish that an assumption is necessary or that it has a model.
+
 ## Read a dependency
 
 [results.tsv](results.tsv) indexes the logical axioms (L), general physical
@@ -35,6 +51,19 @@ laws (A), experimental conditions (E), independent numerical inputs (C),
 selected math and physics results (M and P) and open targets (U). Search by
 topic with `python3 checks/results.py gravity` or look up a particular entry
 with `python3 checks/results.py M97`.
+
+The [statement review](audits/statement-review.md) compares the public claims
+with their Lean hypotheses and conclusions. It includes a closer look at
+[the quartic field construction](audits/statement-review.md#m46--the-quartic-scalar-field).
+
+[evidence.tsv](evidence.tsv) records additional proofs for an ID.
+Use `python3 checks/results.py --evidence P5` to see a model and its
+application, or omit the ID to list all recorded evidence. The registry
+checker resolves each name in its source file. With `--graph` it also
+requires a compiled proof and checks that an application reaches the
+registered declaration. A model supplies specified inputs. A restricted
+case or an obstruction leaves the full question open. Absence of a row
+means that no supporting proof is indexed here.
 
 An M result uses only mathematical inputs. A P result uses at least one
 physical law or constant. The map excludes every result referring to an

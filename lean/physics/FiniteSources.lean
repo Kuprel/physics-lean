@@ -94,9 +94,9 @@ theorem apparatus_of_reversible_pair
   exact ⟨s,original,fun _ _ _ _ => rfl⟩
 
 set_option maxHeartbeats 800000 in
-/-- The algebraic version suffices whenever the pair changes are known
-to be reversible by any argument. It does not use closedness of the pair. -/
-theorem reconstruction_of_reversible_pair
+/-- Keep the common experiments and their observed operations available
+for applications such as CHSH, before choosing any matrix charts. -/
+theorem experiments_of_reversible_pair
     (invertible : ModelOperations.Reversible (O 4)) (a2 : FiniteRecords.LargeBefore O)
     (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
@@ -105,7 +105,7 @@ theorem reconstruction_of_reversible_pair
     (pairMotion : PairTransport O d)
     (a6 : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
     (omissions : TestExtension.Subspaces O) (nested : A19.finite O) :
-    (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
+    ∃ E : Experiments.{0} F (O 2).changesˣ (O 4).changesˣ, observed E.m.D = O := by
   obtain ⟨s,eq,matched⟩ := apparatus_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
     invertible cells a10 bitMotion a6 (slots 0) omissions nested
   have tables_eq : tables s.m.L = tables L₀ := by
@@ -122,6 +122,23 @@ theorem reconstruction_of_reversible_pair
     before := by rw [eq]; exact a2
     pairMotion := pairMotion s eq matched
     wider := by rw [eq,tables_eq]; exact slots.wider }
+  exact ⟨E,eq⟩
+
+set_option maxHeartbeats 800000 in
+/-- The algebraic version suffices whenever the pair changes are known
+to be reversible by any argument. It does not use closedness of the pair. -/
+theorem reconstruction_of_reversible_pair
+    (invertible : ModelOperations.Reversible (O 4)) (a2 : FiniteRecords.LargeBefore O)
+    (cells : ∀ k, ∀ hk : 1 ≤ k, ∀ e ∈ (O k).effects, ∀ f ∈ (O 2).effects,
+      A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
+    (a10 : ClosedControls.devices (O 2))
+    (bitMotion : BitTransport O)
+    (pairMotion : PairTransport O d)
+    (a6 : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
+    (omissions : TestExtension.Subspaces O) (nested : A19.finite O) :
+    (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
+  obtain ⟨E,eq⟩ := experiments_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
+    invertible a2 cells a10 bitMotion pairMotion a6 slots omissions nested
   obtain ⟨dim,levels⟩ := Reconstruction.quantum_theory E
   constructor
   · change Module.finrank ℝ E.m.Space = 3 at dim

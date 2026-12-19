@@ -63,5 +63,17 @@ theorem universal_from_signal (power : E3 T) (model : StaticResponse T g)
     (meet : ι → ι → Prop) (connected : ConnectedSpecies meet) (tests : CollisionTests g meet) :
     ∃ c : ℝ, c ≠ 0 ∧ ∀ i, g i = c :=
   universal_on_connected_species g (has_source T g power model) meet connected tests
+
+/-- The signed bound already forces nonnegative elapsed times. -/
+theorem forward_cone_iff {Frame Link : Type*} (dt : Frame → Link → ℝ)
+    (dist : Frame → Link → ℝ≥0) :
+    (A21 dt ∧ A22 dt dist) ↔
+      ∃ c : ℝ, 0 < c ∧ ∀ i l, (dist i l : ℝ) ≤ c * dt i l := by
+  refine ⟨fun h => forward_cone dt dist h.1 h.2, ?_⟩
+  rintro ⟨c,hc,h⟩
+  have forward : A21 dt := fun i l =>
+    nonneg_of_mul_nonneg_right ((dist i l).coe_nonneg.trans (h i l)) hc
+  exact ⟨forward,c,hc,fun i l => by rw [abs_of_nonneg (forward i l)]; exact h i l⟩
+
 end
 end Theory.PhysicalConsequences

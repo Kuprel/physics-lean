@@ -23,6 +23,24 @@ also uses A20 and A23. Each experiment specifies which systems, tests
 and changes the laws apply to. A consequence in one model may still
 require a hypothesis for another class of experiments.
 
+The [normalized matrix laboratory](physics/MatrixNormalized.lean)
+uses trace weights and joint matrix tables. Its
+[control and omission proofs](physics/MatrixReconstructionInputs.lean)
+apply P5 to that same family in every positive dimension. The
+[clock and CHSH examples](physics/MatrixApplications.lean) apply P11
+to a rotating qubit and P14 to noisy singlets. These examples establish
+that the listed assumptions can hold together. The general theorems
+remain conditional on the laws of the laboratory under consideration.
+
+The number of laws used does not measure their strength. A20 equates
+readings across frames for a specified protocol. Even a single equality
+of complex numbers can be expressed this way, as
+[`ActionReadings.same_iff`](physics/QuadratureReadings.lean) shows.
+For bundled inputs, compare the individual equations exposed by
+[`experiment_iff`](physics/EntropyReadings.lean),
+[`heat_iff`](physics/CaptureReadings.lean) and
+[`family_test_iff`](physics/FamilyReadings.lean).
+
 ## Reusable results behind the P nodes
 
 The second column lists A references of a reusable entry point. An
@@ -36,7 +54,7 @@ substantial information about the experiment.
 | P4 · A3, A15–A19 | [`extension_of_readout`](physics/PairOmissions.lean) · A16, A18, A19 | Supply the calibrated joint readout. Use the exact face images and extensions only for omitting 00 followed by 01 or 11. Restriction is needed on the composite face. [Transporting zero sets](math/PairOmissions.lean) needs no injectivity of the inclusion. The chart still has to be faithful. |
 | P15 · A24, A25 | [`A25.samples_nonnegative_of_tail`](physics/SampleBounds.lean) · A25 | For every positive tolerance, sufficiently large prepared batches lose at most that tolerance per copy relative to the vacuum. [`noLinearLoss_iff`](math/RepeatedSamples.lean) characterizes this condition by the signs of all approachable rates. The example with total loss m at size m² rules out even a floor on all prepared totals. |
 | P18 · A20 | [`causal_iff_certain`](math/SignalCalibration.lean) · none | Given calibrated relay tests, a pair of charts preserves and reflects strict causal order exactly when their probability-one events agree. [Two identity charts](physics/SignalCalibration.lean) can disagree on other probabilities. |
-| P24 · A24 | [`static_iff_light_general`](math/FieldCalibration.lean) · none | Throughout this quadratic two-vector model, the static and propagating tests both mean that the light mass coefficient is zero. The [first variation at null momentum](math/PhotonFromStability.lean) proves this for arbitrary coefficients and heavy mass. Stability is still used to constrain the other coefficients. |
+| P24 · A24 | [`static_iff_light_general`](math/FieldCalibration.lean) · none | The static and propagating tests both mean that the light mass coefficient is zero. P24 uses the lower bounds on the six probe spectra for gauge invariance and the heavy longitudinal coefficient. [Two examples](physics/FieldCalibration.lean) show that one generator suffices and that the comparisons alone allow a static mode without gauge invariance. |
 | P26 · A20 | [`family_of_two_shifts`](math/FrameDetector.lean) · none | For each of the two family probes in arbitrarily large volumes, neither of the two opposite shifts may increase the detector probability along its own sequence of positive frequencies approaching zero. The contrast forces zero net charge. A single shift can miss a charged beam. |
 | [P31](physics/StateFromTests.lean) · A11 | [`deterministic_reference`](math/ReferenceStates.lean) · none | Joint cells with marginals p and b fill the interval from max(0, p+b−1) to min(p, b). Its width is min(p, 1−p, b, 1−b). A fixed deterministic reading vector collapses each interval, even if the reference label varies. Recovering just the first marginal on these records is equivalent to separation of the original preparations. |
 | [P32](physics/IdlePlacement.lean) · A14 | [`lift_to`](math/IdleProducts.lean) · none | Starting with an implemented pair device, insert before its second port until that port reaches the chosen partner. Append the other bits. This needs one extension per step and common axes only through the chosen site. |

@@ -1,0 +1,13 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "sources_sha256": "52becd4e72a9d2dab01b76d800642af1cfb481a616f518099c7aa4be1f98738e",
+  "modules": 3060,
+  "check_files": 26,
+  "proofs": 54151,
+  "logical_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_axioms_sha256": "39f662da7fbe0f4e60b0cd2375d7138782d4567ea4a7bf06c68e02d2e1fb1131"
+}

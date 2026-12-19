@@ -99,6 +99,19 @@ theorem classification (spectrumBound : A24 s)
     (nt : ∃ a x, U (MomentumSpectrum.translate a) x ≠ x) :
     ∃! l : Label, Represents U l ∧ ClassifiedFrames.Law U l :=
   SectorLabels.unique U h (particle_floor U h spectrumBound copies) irr nt
+
+/-- Existence of a bounded-below copy model is equivalent to the support
+condition. The reverse direction constructs a new additive model. -/
+theorem spectrum_iff (vacuum : ℝ) :
+    (∃ (spec : Unit → Set ℝ) (prep : ℝ → ℕ → ℝ → Prop), A24 spec ∧
+      A25 spec vacuum (ObserverParticles.readings U h) prep) ↔
+      ∀ x, (JointMomentum.law (translations U h) x).support ⊆ cone := by
+  constructor
+  · rintro ⟨_,_,bound,copies⟩
+    exact spectrum U h bound copies
+  · intro supported
+    exact ⟨_,_,additive vacuum ((ObserverParticles.support U h).mpr supported)⟩
+
 end Particles
 end ObserverReadings
 end

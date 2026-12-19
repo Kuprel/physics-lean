@@ -90,5 +90,14 @@ theorem from_laboratories (rules : Rules M ops) :
   obtain ⟨E⟩ := exists_meter rules
   exact ⟨E,single E,fun _ hm q r => (family_test E hm q r).trans (charges_forced q r).symm⟩
 end Reconstruction
+
+/-- For a fixed meter and positive copy count, both comparisons together
+characterize consistency within the two-parameter charge family. -/
+theorem gauge_anomaly_iff {m : ℕ} (hm : 0 < m) (q r : ℝ) :
+    (probe D (copies m (family q r)) 0 ∧ probe D (copies m (family q r)) 1) ↔
+      Consistent (family q r) :=
+  ⟨fun h => gauge_anomaly_cancellation D hm h.1 h.2,
+    fun h => (family_test D hm q r).mpr ((charges_forced q r).mp h)⟩
+
 end
 end Theory.FrameDetector

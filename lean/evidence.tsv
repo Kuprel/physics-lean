@@ -1,0 +1,22 @@
+id	kind	declaration	file	scope
+M11	equivalence	Theory.StoneConverse.stone_iff	math/StoneConverse.lean	Each self-adjoint operator generates a unique unitary flow.
+M15	model	Theory.StateExtension.transpose_states	math/StateExtension.lean	Transposition preserves density matrices and their mixtures.
+M15	obstruction	Theory.StateExtension.transpose_fails	math/StateExtension.lean	In dimension at least two, transposition fails positivity on the joint system with an idle reference.
+M17	equivalence	Theory.Lindblad.characterization	math/LindbladFlow.lean	For a fixed matrix generator, its exponentials are channels iff it has GKSL form.
+M17	converse	Theory.Lindblad.exponential	math/LindbladFlow.lean	A GKSL generator gives a continuous channel semigroup in matrix coordinates.
+M58	application	Theory.WardTakahashi.Cutoff.example_expansion	math/WardCutoff.lean	One open line with a compact momentum cutoff and regular external momenta. No closed cycles or cutoff limit.
+M58	model	Theory.WardTakahashi.Cutoff.spacelike_example	math/WardCutoff.lean	Unit mass and nonzero spacelike transfer with a neighborhood of nonempty terms.
+M85	model	Theory.RindlerCharge.solution	math/RindlerCharge.lean	Flat Rindler patch. Set the quadratic coefficient to zero for the Einstein density. No curved horizon is constructed.
+P5	model	Theory.MatrixNormalized.normalized	physics/MatrixNormalized.lean	Trace weights, unitary conjugations, joint matrix tables and a finite bit calibration.
+P5	application	Theory.MatrixNormalized.reconstruction	physics/MatrixReconstructionInputs.lean	The same matrix family satisfies the control, transport, composition and omission laws at every positive size.
+P11	application	Theory.MatrixNormalized.rotating_clock	physics/MatrixApplications.lean	The clock is a qubit undergoing a continuous unit-speed rotation.
+P14	model	Theory.MatrixNormalized.experiments	physics/MatrixApplications.lean	Joint experiments recover the observed matrix operations at every size.
+P14	application	Theory.MatrixNormalized.chsh	physics/MatrixApplications.lean	The reconstructed product coordinates realize all singlet visibilities.
+P17	equivalence	Theory.PhysicalConsequences.forward_cone_iff	physics/PhysicalConsequences.lean	The forward cone bound recovers both time orientation and the absolute speed bound.
+P19	equivalence	Theory.ObserverReadings.spectrum_iff	physics/ObserverReadings.lean	The converse supplies some spectrum and preparation predicate for the given vacuum.
+P24	application	Theory.FieldCalibration.stable_example	physics/FieldCalibration.lean	One spectrum suffices for all six trial families.
+P24	obstruction	Theory.FieldCalibration.unbounded_example	physics/FieldCalibration.lean	The comparisons and a static mode can hold without gauge invariance when the spectrum has no floor.
+P26	equivalence	Theory.FrameDetector.gauge_anomaly_iff	physics/FrameDetector.lean	Two probes characterize consistency within the two-parameter family for a positive number of copies.
+U1	restricted	Theory.HermitianCode.Candidates.appendix_exclusions	math/MagicStateSpectra.lean	A40 excludes ten candidate enumerators for Hermitian codes. General stabilizer protocols remain open.
+U2	restricted	Theory.ZhangYeung.pure	math/ZhangYeung.lean	The four-register inequality holds for pure states.
+U2	obstruction	Theory.ZhangYeung.obstruction	math/EntropyObstruction.lean	The outer entropy constraints alone admit a violation. This gives no density matrix.

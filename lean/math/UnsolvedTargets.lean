@@ -4,6 +4,7 @@ import math.NoisyBell
 import math.VacuumDictionary
 import math.Measurement
 import math.ManyBitPauli
+import math.RegisterEntropy
 
 /-!
 # Mathematical problem statements
@@ -47,12 +48,19 @@ def visibility (localForProjectors : NoisyBell.Pair → Prop) (K : ℝ) (lo hi :
   let v := sSup {x : ℝ | x ∈ Icc (0 : ℝ) 1 ∧ localForProjectors (NoisyBell.state x)}
   v = 1 / K ∧ ∀ n, (lo n : ℝ) ≤ v ∧ v ≤ (hi n : ℝ) ∧ hi n - lo n ≤ (1/2 : ℚ)^n
 
--- U2. S is the von Neumann entropy of each reduced density matrix.
--- U2 quantum-zhang-yeung
+-- The algebraic inequality also makes sense on unrealizable profiles.
 def zhangYeung (S : Finset (Fin 4) → ℝ) : Prop :=
   let I := fun (a b : Fin 4) => S {a} + S {b} - S {a,b}
   let J := fun (a b c : Fin 4) => S {a,c} + S {b,c} - S {c} - S {a,b,c}
   I 0 1 ≤ 2 * J 0 1 2 + J 0 2 1 + J 1 2 0 + J 0 1 3 + I 2 3
+
+/-- The same density matrix must supply all fifteen nonempty marginals.
+The entropy scale is one. Pure states are covered by ZhangYeung.pure. -/
+-- U2 quantum-zhang-yeung
+def quantumZhangYeung : Prop :=
+  ∀ (D : Fin 4 → Type) [∀ i, Fintype (D i)] [∀ i, Nonempty (D i)]
+    [∀ i, DecidableEq (D i)] (ρ : Mat (RegisterEntropy.Config D)),
+    density ρ → zhangYeung (RegisterEntropy.profile 1 ρ)
 
 -- U9. Build the copy state by regrouping the tensor factors by laboratory.
 abbrev Copies (m n k : ℕ) := (Fin k → Fin m) × (Fin k → Fin n)

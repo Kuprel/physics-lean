@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Build both foundations, check their compiled proofs and record the exact inputs."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def inputs():
+    files = [Path(name) for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                                     "results.tsv", "evidence.tsv")]
+    files.extend(p for p in Path("checks").iterdir() if p.suffix in {".lean", ".py", ".sh"})
+    modules = sorted(p for folder in ("math", "physics") for p in Path(folder).glob("*.lean"))
+    digest = hashlib.sha256()
+    for path in sorted(files + modules):
+        digest.update(path.as_posix().encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+    return modules, digest.hexdigest()
+
+
+def audit_index(path, modules):
+    """Canonicalize the per-proof export so iteration order does not affect the digest."""
+    records = {}
+    text = path.read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if not line.startswith("AXIOMS "):
+            continue
+        name, axioms = json.loads(line[7:])
+        if name in records or not isinstance(axioms, list) or set(axioms) - STANDARD:
+            raise ValueError(f"Invalid proof record {name}")
+        records[name] = sorted(axioms)
+    for key, count in [("project modules checked (excluding the import file)", modules),
+                       ("theorems checked, with the ones Lean generates", len(records))]:
+        if not count or f"{key}: {count}" not in text.splitlines():
+            raise ValueError(f"Incomplete axiom export for {key}")
+    data = json.dumps(records, sort_keys=True, separators=(",", ":")).encode()
+    return dict(proofs=len(records), logical_axioms=sorted({a for v in records.values() for a in v}),
+                proof_axioms_sha256=hashlib.sha256(data).hexdigest())
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path, default=Path(".lake/audit"))
+    cli.add_argument("--jobs", type=int, default=1, help="Concurrent independent Lean checks")
+    cli.add_argument("--objects", type=Path, help="Use an independently verified build in LEAN_PATH")
+    cli.add_argument("--lean", default="lean", help="Lean executable for --objects")
+    args = cli.parse_args()
+    os.chdir(ROOT)
+    modules, digest = inputs()
+    if args.objects:
+        objects = args.objects
+        lean = [args.lean]
+        if Path(os.environ.get("LEAN_PATH", "").split(os.pathsep)[0]).resolve() != objects.resolve():
+            cli.error("The object directory must be the first entry in LEAN_PATH")
+    else:
+        subprocess.run(["lake", "build", "math", "physics"], check=True)
+        objects = Path(".lake/build/lib/lean")
+        lean = ["lake", "env", "lean"]
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = out / "manifest.tsv"
+    manifest.write_text("".join(f"{src}\t{objects / src.with_suffix('.olean')}\n" for src in modules))
+    graph = out / "graph.tsv"
+    checks = sorted(Path("checks").glob("Check*.lean"))
+    checks.remove(Path("checks/CheckResultArguments.lean"))
+    index = out / "map.jsonl"
+    tasks = [
+        ("axioms", ["checks/Audit.lean"], {"LEAN_AXIOM_INDEX": "1"}),
+        ("math", ["checks/AuditMath.lean"], {}),
+        ("map", ["checks/MapIndex.lean"], {"MAP_OUTPUT": str(index), "MAP_RESULTS": "results.tsv"}),
+        ("graph", ["--run", "checks/ProofIndex.lean", manifest, graph], {}),
+        ("arguments", ["--run", "checks/CheckResultArguments.lean", objects, "results.tsv"], {}),
+        *((p.stem, [p], {}) for p in checks),
+    ]
+
+    def run(task):
+        name, cmd, env = task
+        log = out / f"{name}.txt"
+        with log.open("w") as f:
+            status = subprocess.run([*lean, "-DwarningAsError=true", *cmd], stdout=f,
+                                    stderr=subprocess.STDOUT, env={**os.environ, **env})
+        if status.returncode or re.search(r"sorryAx|depends on axioms:.*Lean\.ofReduce", log.read_text()):
+            raise RuntimeError(f"Check failed. See {log}")
+        print(f"Passed {name}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        list(pool.map(run, tasks))
+    subprocess.run([sys.executable, "-B", "checks/results.py", "--graph", graph,
+                    "--sources", out / "sources.tsv", "--conditions", out / "conditions.tsv"], check=True)
+    subprocess.run([sys.executable, "-B", "checks/check_reduced_inputs.py", graph], check=True)
+    if inputs() != (modules, digest):
+        sys.exit("Sources changed during verification")
+    summary = dict(toolchain=Path("lean-toolchain").read_text().strip(), sources_sha256=digest,
+                   modules=len(modules) - 2, check_files=len(checks),
+                   **audit_index(out / "axioms.txt", len(modules) - 2))
+    result = json.dumps(summary, indent=2) + "\n"
+    (out / "release.json").write_text(result)
+    print(result, end="")
+
+
+if __name__ == "__main__":
+    main()
