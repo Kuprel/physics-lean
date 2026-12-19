@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script src="../theme.js?rev=ce4cae83a6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the proof map · How much physics follows from math?</title>
+<title>All of physics from simple axioms? · About the proof map</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Cstyle%3E.k%7Bfill:%23141b27%7D.s%7Bstroke:%23141b27%7D%40media%20(prefers-color-scheme:dark)%7B.k%7Bfill:%23e6ebf3%7D.s%7Bstroke:%23e6ebf3%7D%7D%3C/style%3E%3Crect%20class=%27k%27%20x=%279%27%20y=%272%27%20width=%2714%27%20height=%279%27%20rx=%274.5%27/%3E%3Cpath%20class=%27s%27%20d=%27M16%2011v8%27%20stroke-width=%272.2%27/%3E%3Crect%20x=%274%27%20y=%2719%27%20width=%2724%27%20height=%2711%27%20rx=%273%27%20fill=%27%23e3eefb%27%20stroke=%27%231f6fd0%27%20stroke-width=%272.4%27/%3E%3C/svg%3E">
-<meta name="description" content="Can you build a machine that does half a flip? Can one color of hydrogen predict another? Try the calculations and see where the proof map needs an experiment.">
+<meta name="description" content="A coin has two sides. A quantum bit has a sphere of pure states. Follow a simple experiment from the shape of a bit to the probabilities of quantum mechanics.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?rev=0e3990b446">
 <link rel="stylesheet" href="../header.css?rev=a9eec9afc7">
@@ -23,115 +23,132 @@
 <main class="about">
   <div class="hero">
     <div class="hero-text">
-      <p class="eyebrow">About the proof map</p>
-      <h1>How much physics follows from math?</h1>
-      <p class="deck">A coin can be heads or tails. Call heads 0 and tails 1. A machine that flips a bit changes 0 to 1 and 1 to 0. Can you build me one that does <em>half</em> a flip?</p>
-      <p>I’ll pass the bit through the same machine twice, without looking in between. Only the bit goes from one pass to the next. I want the opposite of what I put in. Every time.</p>
+      <p class="eyebrow">From experiments to the laws of physics</p>
+      <h1>All of physics from simple axioms?</h1>
+      <p class="deck">A coin can be heads or tails. A quantum bit has a whole sphere of pure states. What can we learn about that sphere just by asking which experiments we can do?</p>
+      <p class="deck-2">Here we start with a few things a laboratory can do and see how much of quantum mechanics and gravity we can recover. The <a href="../#map">proof map</a> traces each result back to its assumptions.</p>
     </div>
-    <figure class="hero-fig bit-flip">
-      <svg viewBox="0 0 400 254" role="img" aria-label="The classical bit’s two possible starting states meet halfway along a line. The qubit’s states stay opposite each other as they rotate around a ball.">
-        <g text-anchor="middle">
-          <text x="82" y="18">0</text>
-          <text x="82" y="193">1</text>
-          <text x="82" y="222" class="bit-label">Classical bit</text>
-          <text x="82" y="244" id="coin-chance">50%</text>
-          <text x="290" y="18">0</text>
-          <text x="290" y="193">1</text>
-          <text x="290" y="222" class="bit-label">Qubit</text>
-          <text x="290" y="244" id="qubit-chance">50%</text>
-        </g>
-        <path d="M82 35V171M75 103H89" stroke="currentColor" stroke-width="2"/>
-        <circle cx="82" cy="103" r="10" fill="var(--bg)" stroke="var(--c)" stroke-width="3" id="coin-one"/>
-        <circle cx="82" cy="103" r="6" fill="var(--c)" id="coin-zero"/>
-        <circle cx="290" cy="103" r="68" fill="var(--q-wash)" stroke="var(--q)" stroke-width="1.5"/>
-        <ellipse cx="290" cy="103" rx="68" ry="18" fill="none" stroke="var(--q)" stroke-opacity=".45"/>
-        <path d="M290 35a36 68 0 0 1 0 136" fill="none" stroke="var(--q)" stroke-opacity=".45"/>
-        <g id="qubit-pair" transform="rotate(90 290 103)">
-          <path d="M290 35V171" stroke="var(--q)" stroke-width="2"/>
-          <circle cx="290" cy="171" r="10" fill="var(--bg)" stroke="var(--q)" stroke-width="3"/>
-          <circle cx="290" cy="35" r="6" fill="var(--q)"/>
-        </g>
+    <figure class="hero-fig">
+      <svg viewBox="0 0 460 236" role="img" aria-label="A classical bit is a line segment with two end states. A quantum bit fills a ball with pure states on the surface.">
+        <line x1="70" y1="48" x2="70" y2="172" stroke="currentColor" stroke-width="2"/>
+        <circle cx="70" cy="48" r="6" style="fill:var(--c)"/>
+        <circle cx="70" cy="172" r="6" style="fill:var(--c)"/>
+        <text x="70" y="30" text-anchor="middle">0</text>
+        <text x="70" y="198" text-anchor="middle">1</text>
+        <text x="70" y="228" text-anchor="middle" class="svg-cap">classical bit</text>
+        <circle cx="350" cy="110" r="70" style="fill:var(--q-wash)" stroke="currentColor" stroke-opacity=".55" stroke-width="1.25"/>
+        <path d="M280 110 A70 20 0 0 0 420 110" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.25"/>
+        <path d="M280 110 A70 20 0 0 1 420 110" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="1.25"/>
+        <path d="M350 40 A50 70 0 0 1 350 180" fill="none" style="stroke:var(--q)" stroke-width="2"/>
+        <line x1="350" y1="110" x2="391" y2="70" style="stroke:var(--q)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="391" cy="70" r="6.5" style="fill:var(--q);stroke:var(--q-wash)" stroke-width="2"/>
+        <circle cx="350" cy="40" r="5" fill="currentColor"/>
+        <circle cx="350" cy="180" r="5" fill="currentColor"/>
+        <text x="350" y="25" text-anchor="middle">0</text>
+        <text x="350" y="203" text-anchor="middle">1</text>
+        <text x="350" y="228" text-anchor="middle" class="svg-cap">quantum bit</text>
       </svg>
-      <div class="dial">
-        <label for="flip">Turn the dial</label>
-        <input type="range" id="flip" min="0" max="100" value="50" aria-describedby="flip-key">
-        <output for="flip" id="progress">50%</output>
-      </div>
-      <figcaption id="flip-key">The dot starts at 0, the ring at 1. Each picture shows the dot’s chance of giving 1 after one pass.</figcaption>
     </figure>
   </div>
 
   <section>
-    <h2>Why not toss a coin?</h2>
-    <p>Position on the line gives the chance of reading 1. Set the dial to 50%. Toss a fair coin on each pass. Heads, flip the bit. Tails, leave it alone.</p>
-    <p>Two heads undo each other. Two tails do nothing. I get my flip only when the tosses disagree. That happens half the time.</p>
-    <p>Could a cleverer rule work? Suppose 0 and 1 can both come out as 0 on the first pass. What should the machine do with that 0 on the second pass? In one case it must give 1, in the other 0. How can it tell?</p>
-    <p>The same trouble arises if both can come out as 1. So the first pass must keep the two possibilities distinct. It can leave them alone or swap them. Do either twice and you’re back where you started.</p>
-    <p>“Wait a minute. I can turn a coin halfway over and stand it on edge.” Quite right. Which way is the head facing? You’ve found an extra place to keep information.</p>
+    <h2>The mission</h2>
+    <p>Picture a dial that reversibly flips a bit. Stop halfway. Is the bit now a coin toss, or can you turn the dial back and recover the original state? The distinction will tell us something about the shape of a bit before we write down a single quantum amplitude.</p>
+    <p>We’ll ask a related question about gravity. Two electrically neutral bodies attract each other, even with a shield between them. What does that tell us about the pull at twice the distance?</p>
   </section>
 
   <section>
-    <h2>Where did the qubit keep the answer?</h2>
-    <p>Look at the quantum bit, or <em>qubit</em>. Halfway through, the points sit on opposite sides of the equator. Measure vertically and you get even odds for either point. Measure along the line joining them and you can tell them apart every time.</p>
-    <p>How far down has the dot come? On a ball of radius 1, a turn through an angle <i>θ</i> brings it from height 1 to cos <i>θ</i>. It’s come down 1 − cos <i>θ</i> out of a possible 2. The <a href="essay.html#step-4">measurement rule</a> says that fraction is the chance of reading 1.</p>
-    <div class="say">
-      <span class="say-k">Chance of 1</span>
-      <span><i>P</i>(1) = (1 − cos <i>θ</i>) / 2 = sin²(<i>θ</i> / 2)</span>
-    </div>
-    <p>Try 25% on the dial. The dot turns 45°, giving about 15% on the right and 25% on the left. At 90° both give 50%.</p>
-    <p>Now do two 90° turns in the same direction. The dot ends up at the bottom, the ring at the top. There’s our machine.</p>
-    <p>Why did I say <em>without looking</em>? Measure vertically between turns and throw away the record. That measurement leaves the qubit at a randomly chosen pole. The second turn takes either pole to the equator. You’re back to even odds. Nobody had to read the record.</p>
+    <h2>Experiments and probabilities</h2>
+    <p>You <b>prepare</b> a system, let it <b>change</b>, then <b>measure</b> it. A physical theory gives the probability of each outcome.</p>
+    <p>If all we can ask a coin is which side is up, one number tells us everything we can predict. The probability of heads is the <b>state</b> of our classical bit.</p>
+    <p>Call tails 0 and heads 1. Hide four coins under four cups, one heads up and three tails up. Pick a cup at random. You’ve prepared a point a quarter of the way along the line from 0 to 1.</p>
+    <p>Every interior point is a mixture of the two ends. The ends are special. To get zero by averaging two probabilities, both had to be zero already. The same goes for one. We call these two states <b>pure</b>.</p>
   </section>
 
   <section>
-    <h2>Who gave us the ball?</h2>
-    <p>Have we proved that nature must supply us with qubits? We quietly helped ourselves to a ball and a rule for measuring it. The <a href="../#map">proof map</a> lets you trace each argument back to its assumptions.</p>
-    <p>Of the <span id="total-results">133</span> results selected for the map, <a href="../status/?results=standard#axioms"><span id="math-results">100</span> follow from mathematics alone</a>. They include the <a href="../#uncertainty-relation">uncertainty principle</a> and a derivation of <a href="../#einstein-equation-from-action">Einstein’s equation for gravity</a>. Each proof says what must follow <em>if</em> its model’s assumptions hold.</p>
-    <p>A program called Lean checks the reasoning using at most three standard logical axioms. You won’t find a word about electrons in any of them.</p>
-    <details class="logic">
-      <summary>What are Lean’s three axioms?</summary>
-      <ul class="plain">
-        <li><a href="../#l1"><code>propext</code></a> lets us treat two logically equivalent statements as equal.</li>
-        <li><a href="../#l2"><code>Classical.choice</code></a> lets us choose an element from a collection we know is nonempty.</li>
-        <li><a href="../#l3"><code>Quot.sound</code></a> lets us group equivalent descriptions into one object, as when 1/2 and 2/4 represent the same number.</li>
-      </ul>
-    </details>
-    <p>The other <a href="../status/?results=strict#axioms"><span id="physics-results">33</span> results</a> also use physical laws or constants. One of our 25 physical axioms, <a href="../#a13">A13</a>, requires continuous, reversible motion between pure states. A pure state is one you can’t make by mixing other states. On the line only the two ends qualify. How can you get from one to the other while staying pure?</p>
-    <p>A circle would do the trick. Why <a href="../#three-dimensional-bit-ball">three dimensions</a>? That takes further assumptions about testing and controlling pairs of bits.</p>
-  </section>
-
-  <section>
-    <h2>Can you predict a color?</h2>
-    <p>I’ll show you one red line in the spectrum of glowing hydrogen and cover the rest. Where would you put a pencil mark for the next line?</p>
-    <p>Solve Schrödinger’s equation for an electron in the electric field of a fixed proton. You get <a href="../#hydrogen-spectrum">a simple pattern</a>. If it costs one unit of energy to free the electron from level 1, it costs 1/<i>n</i>² units to free it from level <i>n</i>.</p>
-    <p>Now add a physical rule. When the atom drops to a lower level by emitting a photon, the photon carries away the energy difference. Compare two drops ending at level 2.</p>
-    <div class="say">
-      <span class="say-k">3 → 2</span><span>1/4 − 1/9 = 5/36 of a unit</span>
-      <span class="say-k">4 → 2</span><span>1/4 − 1/16 = 3/16 of a unit</span>
-    </div>
-    <p>Divide the second answer by the first. You get 27/20 times the energy. A photon’s energy varies inversely with wavelength, so the second wavelength is 20/27 of the first.</p>
-    <p>The red line, from 3 to 2, measures about 656 nanometers. Put your mark at <strong>656 × 20/27 ≈ 486 nanometers</strong>.</p>
-    <details class="logic">
-      <summary>Uncover the spectrum</summary>
-      <figure>
-        <svg viewBox="0 0 400 76" width="100%" style="display:block;margin:.75rem 0" role="img" aria-label="Four hydrogen lines at about 410, 434, 486 and 656 nanometers. The blue-green line matches the prediction.">
-          <rect width="400" height="76" rx="8" fill="#090e19"/>
-          <g stroke-width="3">
-            <path d="M30 8v34" stroke="#936bff"/>
-            <path d="M54 8v34" stroke="#667dff"/>
-            <path d="M106 8v34" stroke="#39e2ef"/>
-            <path d="M276 8v34" stroke="#ff5146"/>
+    <h2>Flip a bit, slowly</h2>
+    <p>The dot starts at 0 and the ring at 1. Turn the dial slowly to exchange them.</p>
+    <figure class="fig">
+      <div class="hero-fig bit-flip" style="max-width:25rem;margin-inline:auto">
+        <svg viewBox="0 0 400 254" role="img" aria-label="The classical bit’s two possible starting states meet halfway along a line. The qubit’s states stay opposite each other as they rotate around a ball.">
+          <g text-anchor="middle">
+            <text x="82" y="18">0</text>
+            <text x="82" y="193">1</text>
+            <text x="82" y="222" class="bit-label">Classical bit</text>
+            <text x="82" y="244" id="coin-chance">50%</text>
+            <text x="290" y="18">0</text>
+            <text x="290" y="193">1</text>
+            <text x="290" y="222" class="bit-label">Qubit</text>
+            <text x="290" y="244" id="qubit-chance">50%</text>
           </g>
-          <g text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="15">
-            <text x="106" y="64">486 nm</text>
-            <text x="276" y="64">656 nm</text>
+          <path d="M82 35V171M75 103H89" stroke="currentColor" stroke-width="2"/>
+          <circle cx="82" cy="103" r="10" fill="var(--bg)" stroke="var(--c)" stroke-width="3" id="coin-one"/>
+          <circle cx="82" cy="103" r="6" fill="var(--c)" id="coin-zero"/>
+          <circle cx="290" cy="103" r="68" fill="var(--q-wash)" stroke="var(--q)" stroke-width="1.5"/>
+          <ellipse cx="290" cy="103" rx="68" ry="18" fill="none" stroke="var(--q)" stroke-opacity=".45"/>
+          <path d="M290 35a36 68 0 0 1 0 136" fill="none" stroke="var(--q)" stroke-opacity=".45"/>
+          <g id="qubit-pair" transform="rotate(90 290 103)">
+            <path d="M290 35V171" stroke="var(--q)" stroke-width="2"/>
+            <circle cx="290" cy="171" r="10" fill="var(--bg)" stroke="var(--q)" stroke-width="3"/>
+            <circle cx="290" cy="35" r="6" fill="var(--q)"/>
           </g>
         </svg>
-        <figcaption>There’s the blue-green line, right around 486 nanometers. The four lines are drawn at their <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">measured wavelengths</a>, rounded to the nearest nanometer.</figcaption>
-      </figure>
-    </details>
-    <p>We never looked up the electron’s mass or charge. They set the size of our energy unit, and that unit disappeared when we divided. The red line set the scale. The second line had a chance to prove us wrong.</p>
-    <p><a href="../#map">Explore the proof map</a> or <a href="essay.html">read the full essay</a> from bits to gravity.</p>
+        <div class="dial">
+          <label for="flip">Turn the dial</label>
+          <input type="range" id="flip" min="0" max="100" value="50" aria-describedby="flip-key">
+          <output for="flip" id="progress">50%</output>
+        </div>
+      </div>
+      <figcaption id="flip-key">Each setting starts a fresh experiment. The numbers give the chance of reading 1 for the bit that started at 0.</figcaption>
+    </figure>
+    <p>On a line the two marks have to meet. Both preparations now give exactly the same odds. Hand me the bit and ask me to undo the change. Should I put it back at 0 or at 1?</p>
+    <p>On the sphere of a quantum bit, or <em>qubit</em>, the marks stay opposite each other. Halfway through, both give even odds in a vertical measurement. Turn the detector sideways and you can tell them apart perfectly. Or leave the detector off, turn the dial back and recover the original state.</p>
+    <p>A circle would do for this trick. Why a sphere? Our laboratory rules give us <a href="../#bit-state-ball">a ball with pure states on its surface</a>. Curiously, we find out how many dimensions <em>one</em> bit needs by asking what we can do with <a href="essay.html#step-3">two bits together</a>.</p>
+  </section>
+
+  <section>
+    <h2>Where do the probabilities come from?</h2>
+    <p>A half turn about the vertical axis exchanges the two blue dots below and leaves the vertical test unchanged. So the dots give the same odds. What are they?</p>
+    <p>Toss a fair coin to decide which dot to prepare, then forget the toss. Every outcome probability is now the average of the two. On the ball, that puts us exactly halfway between the dots.</p>
+    <figure class="fig">
+      <svg class="fig-svg" viewBox="0 0 400 232" role="img" aria-label="Two pure states are a quarter of the way down the ball. Their equal mixture lies on the vertical axis at the same height, at a probability of one quarter.">
+        <circle cx="132" cy="116" r="92" fill="var(--q-wash)" stroke="var(--q)" stroke-width="1.5"/>
+        <path d="M132 24V208" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M52.33 70H211.67" stroke="var(--q)" stroke-width="2.5"/>
+        <path d="M211.67 70H304" stroke="currentColor" stroke-dasharray="4 4" opacity=".65"/>
+        <path d="M132 116L211.67 70M132 89A27 27 0 0 1 155.38 102.5" stroke="var(--q)" stroke-width="1.5" fill="none"/>
+        <text x="148" y="87">60°</text>
+        <g fill="var(--q)">
+          <circle cx="52.33" cy="70" r="6"/><circle cx="211.67" cy="70" r="6"/>
+        </g>
+        <circle cx="132" cy="70" r="6" fill="var(--surface)" stroke="var(--q)" stroke-width="3"/>
+        <g text-anchor="middle"><text x="132" y="16">0</text><text x="132" y="226">1</text></g>
+        <path d="M304 24V208M298 24H310M298 70H310M298 116H310M298 162H310M298 208H310" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="304" cy="70" r="6" fill="var(--c)"/>
+        <g><text x="320" y="29">0%</text><text x="320" y="75" class="svg-em">25%</text><text x="320" y="121">50%</text><text x="320" y="167">75%</text><text x="320" y="213">100%</text></g>
+      </svg>
+      <figcaption>A slice through the ball. The ring is the equal mixture of the two blue dots. All three give the same odds in the vertical test.</figcaption>
+    </figure>
+    <p>We can prepare that same midpoint a second way. Pick one of our four cups. If you find heads, prepare the bottom pole. If you find tails, prepare the top. That puts us a quarter of the way down the vertical axis.</p>
+    <p>So the midpoint gives 1 a quarter of the time. The two dots gave equal odds and their average is ¼. That settles it. <em>Each dot by itself</em> gives 1 a quarter of the time.</p>
+    <p>The argument works at any height. A dot at angle <i>θ</i> from the top of a unit ball has height cos <i>θ</i>. It’s come down 1 − cos <i>θ</i> out of a possible 2. At 60° that’s half a radius, or a quarter of the diameter.</p>
+    <div class="say">
+      <span class="say-k">In words</span>
+      <p>The chance of reading 1 is the fraction of the way down the ball.</p>
+      <span class="say-k">In symbols</span>
+      <span><i>P</i>(1) = (1 − cos <i>θ</i>) / 2 = sin²(<i>θ</i> / 2)</span>
+    </div>
+    <p>The last step is a trigonometric identity. In quantum mechanics sin(<i>θ</i> / 2) is the size of the amplitude for 1. There’s the <a href="essay.html#step-4">Born rule</a> telling us to square it.</p>
+  </section>
+
+  <section>
+    <h2>How far can mathematics take us?</h2>
+    <p>Did we prove that we could build the dial? We proved that <em>if</em> a laboratory can flip a bit smoothly and reversibly, a line can’t describe all its states.</p>
+    <p>Lean, a proof assistant, checks the reasoning. Of the <span id="total-results">133</span> results selected for the map, <a href="../status/?results=standard#axioms"><span id="math-results">100</span> follow from mathematical models alone</a>, using at most Lean’s three standard logical axioms. The other <span id="physics-results">33</span> also use physical laws or measured quantities.</p>
+    <p>Back to our two neutral bodies. Both 1/<i>r</i>² and 1/<i>r</i>³ can describe an attraction that weakens with distance and survives a shield. We can make both predictions agree with our first measurement.</p>
+    <p>Double the distance. One theory predicts a quarter of the pull. The other predicts an eighth.</p>
+    <p>With the bit we turned the detector sideways. With the two bodies we moved one of them. In both cases the mathematics helped us find the experiment worth doing.</p>
+    <p><a href="essay.html">Read the full essay</a> from bits to gravity, or <a href="../#map">explore the proof map</a>.</p>
   </section>
 </main>
 </body>
