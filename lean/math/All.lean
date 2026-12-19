@@ -859,6 +859,7 @@ import math.GeometricBraids
 import math.GeometricCuts
 import math.GibbsBalance
 import math.GibbsShift
+import math.GisinTheorem
 import math.Goldstone
 import math.GoldstoneCurrent
 import math.GordonCurrent
@@ -1095,6 +1096,7 @@ import math.KerrHorizon
 import math.KerrVacuum
 import math.KillingReadings
 import math.KillingStrip
+import math.KitaevBound
 import math.KleinNishina
 import math.KruskalCausal
 import math.KruskalChart

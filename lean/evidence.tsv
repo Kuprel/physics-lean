@@ -40,3 +40,5 @@ P26	obstruction	Theory.FrameDetector.gravity_unseen	physics/FrameDetector.lean	O
 U1	restricted	Theory.HermitianCode.Candidates.appendix_exclusions	math/MagicStateSpectra.lean	A40 excludes ten candidate enumerators for Hermitian codes. General stabilizer protocols remain open.
 U2	restricted	Theory.ZhangYeung.pure	math/ZhangYeung.lean	The four-register inequality holds for pure states.
 U2	obstruction	Theory.ZhangYeung.obstruction	math/EntropyObstruction.lean	The outer entropy constraints alone admit a violation. This gives no density matrix.
+U6	restricted	Theory.KitaevBound.critical_window	math/KitaevBound.lean	Any critical coupling with the stated phases lies between π/(π+4) ≈ 0.440 and 1/2. The window (0.46, 0.47) remains open.
+U9	restricted	Theory.GisinTheorem.manyCopyNonlocality_pure	math/GisinTheorem.lean	Every entangled pure state gives a nonlocal table from one copy, with two settings and two outcomes on each side (Gisin). Entangled mixed states remain open.
