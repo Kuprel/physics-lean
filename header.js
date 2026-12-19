@@ -10,7 +10,6 @@
   const links = [
     ['map', 'Map', '#map'],
     ['status', 'Status', 'status/'],
-    ['list', 'List', '#list'],
     ['research', 'Unsolved', '#research', counts?.todoUnsolved],
     ['theorems', 'Theorems', '#theorems'],
     ['about', 'About', 'info/']
