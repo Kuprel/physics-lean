@@ -1,7 +1,7 @@
 // Run with node --test map/tools/ids.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { canonical, searchId, searchLink, resultCode, resolve, former, archived } = require('../ids');
+const { canonical, searchId, searchLink, resultCode, codeRange, resolve, former, archived } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
 const ctx = vm.createContext({ window: {} });
 for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
@@ -29,6 +29,84 @@ test('every former MapID resolves without adding duplicate nodes or losing filte
   }
   for (const id of ['map', 'proofs/critical', 'research/group-1', 'unsolved'])
     assert.equal(resolve(id, byId, topics), id);
+});
+
+test('the same 25 physical laws appear in seven groups in Lean, the map and the essay', () => {
+  const laws = Array.from(nodes.filter(n => n.k === 'ax'));
+  assert.equal(laws.length, 25);
+  assert.equal(codeRange(nodes, 'A'), 'A1–A25');
+  const lean = read('lean/physics/Axioms.lean');
+  const essay = read('info/index.html');
+  const groups = [...lean.matchAll(/^\/\-! ## (.+?) · A(\d+)–A(\d+) -\/$/gm)];
+  assert.equal(groups.length, 7);
+  let pos = 1;
+  for (const [, name, start, end] of groups) {
+    assert.equal(+start, pos);
+    assert.ok(essay.includes('<h3 class="wide">' + name + '</h3>\n' +
+      '  <ol class="axioms wide principles" start="' + start + '">'), name);
+    for (; pos <= +end; pos++) {
+      const id = 'a' + pos, code = 'A' + pos, law = laws[pos - 1];
+      assert.equal(law.s, name, code);
+      assert.equal(law.id, id);
+      assert.equal(law.code, code);
+      assert.equal(law.declaration, 'Theory.Axioms.' + code);
+      assert.ok(lean.includes('\ndef ' + code + ' '), code);
+      assert.equal(resolve(code, byId, topics), id);
+      assert.equal(resolve(id, byId, topics), id);
+      assert.ok(!Object.hasOwn(archived, id));
+    }
+  }
+  assert.equal(pos, 26);
+});
+
+test('state separation, routing and unitary generation have the stated physical inputs', () => {
+  for (const [code, id, laws] of [
+    ['P31', 'deterministic-reference', ['A11']],
+    ['P32', 'pair-gate-routing', ['A14']],
+    ['P33', 'unitary-controls', ['A13', 'A18']]
+  ]) {
+    assert.equal(byId[id].code, code);
+    const proof = status.proofAudit.results[id];
+    assert.equal(proof.proof, byId[id].mainProof);
+    assert.deepEqual([...proof.arguments], laws);
+    assert.deepEqual([...proof.inputs], laws);
+    for (const law of laws) assert.equal(links[law.toLowerCase() + '>' + id].argument, true);
+  }
+});
+
+test('the essay, proof map and full theorem audit link to the current Lean statements', () => {
+  const { createHash } = require('node:crypto');
+  const { files, lines } = JSON.parse(read('info/lean-sources.json'));
+  const buttons = [...read('info/index.html').matchAll(/data-lean="([^"]+)"/g)].map(m => m[1]);
+  const expected = new Set(buttons);
+  for (const row of read('lean/results.tsv').trimEnd().split(/\r?\n/).slice(1)) {
+    const [id, name, file] = row.split('\t');
+    if (!id.startsWith('L')) expected.add(file.slice(0, -5) + ':' + name);
+  }
+  assert.deepEqual(expected, new Set(Object.keys(lines)));
+  assert.equal(ctx.window.MAP_THEOREM_AUDIT.snapshot, status.proofAudit.snapshot);
+  for (const { ref, line } of Object.values(ctx.window.MAP_THEOREM_AUDIT.conditions))
+    assert.equal(lines[ref], line, ref);
+  for (const node of nodes) for (const ref of node.lean || []) assert.ok(lines[ref], ref);
+  for (const [ref, line] of ctx.window.MAP_THEOREMS) {
+    if (lines[ref]) assert.equal(lines[ref], line, ref);
+    lines[ref] = line;
+  }
+  const sources = new Map();
+  for (const [file, revision] of Object.entries(files)) {
+    const source = read('lean/' + file + '.lean');
+    assert.equal(createHash('sha256').update(source).digest('hex').slice(0, 12), revision, file);
+    sources.set(file, source.split('\n'));
+  }
+  for (const [ref, line] of Object.entries(lines)) {
+    const [file, name] = ref.split(':');
+    assert.ok(sources.get(file)?.[line - 1]?.includes(name.split('.').at(-1)), ref);
+  }
+  for (const id of ['deterministic-reference', 'pair-gate-routing', 'unitary-controls']) {
+    const n = byId[id];
+    assert.ok(lines[n.mainProof] && n.mathSteps?.length, id);
+    for (const [, ref] of n.mathSteps) assert.ok(lines[ref], ref);
+  }
 });
 
 test('retired result names resolve to the exact indexed Lean proof', () => {

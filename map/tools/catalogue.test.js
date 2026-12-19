@@ -339,6 +339,8 @@ test('the theorem index loads only on demand, shares a request and respects navi
   assert.match(page.innerHTML, /No proof tasks/);
   catalogue('theorems', 'b');
   assert.match(fields['.entries'].innerHTML, /physics\/Test:two/);
+  assert.ok(fields['.entries'].innerHTML.includes('href="info/#lean/physics%2FTest%3Atwo"'));
+  assert.ok(fields['.entries'].innerHTML.includes('/lean/physics/Test.lean#L2"'));
   assert.doesNotMatch(fields['.entries'].innerHTML, /math\/Test:one/);
   assert.equal(scripts.length, 2);
 });
@@ -359,7 +361,7 @@ test('each proof section has one ordered list and retains task ranks in searches
   const ranks = () => [...results().matchAll(/<li value="(\d+)">.*?todo\.txt#L(\d+)"/g)].map(m => m.slice(1));
   assert.doesNotMatch(page.innerHTML, /All subjects|class="category"/);
   assert.doesNotMatch(results(), /<h4>/);
-  assert.ok(results().includes('/lean/math/UnsolvedTargets.lean#L26"'));
+  assert.ok(results().includes('href="info/#lean/math%2FUnsolvedTargets%3AUnsolvedTargets.jointRecords"'));
   assert.deepEqual(ranks(), [['1', '1'], ['2', '2'], ['3', '3']]);
   fields.input.value = '@a';
   fields.input.input();

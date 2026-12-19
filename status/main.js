@@ -6,6 +6,39 @@
   const params = new URLSearchParams(location.search);
   if (/^(dark|light)$/.test(params.get('theme') || '')) document.documentElement.dataset.theme = params.get('theme');
 
+  function proofSummary(model, status) {
+    const top = document.querySelector('.top'), info = top.querySelector('.build-info');
+    const revision = status.proofAudit?.snapshot;
+    const format = n => n.toLocaleString('en-US');
+    const totals = window.MAP_LEAN;
+    if (totals) {
+      info.append(format(totals.theorems) + ' named proofs in ' + format(totals.files) + ' Lean files');
+      if (revision) info.append(' · ', K.el('a', {
+        href: 'https://github.com/Kuprel/physics-lean/commit/' + revision, text: 'Revision ' + revision.slice(0, 7)
+      }));
+      info.hidden = false;
+    }
+    const added = model.results.filter(n => status.generated && status.firstChecked?.[n.id] === status.generated)
+      .sort((a, b) => a.code.localeCompare(b.code, 'en', { numeric: true }));
+    if (!added.length || added.length === model.results.length) return;
+    const list = K.el('ul');
+    for (const n of added) {
+      const items = status.proofAudit.results[n.id].inputs;
+      const inputs = K.el('span', { class: 'recent-inputs' });
+      for (const tag of items) {
+        const source = model.byId[tag.toLowerCase()];
+        inputs.append(K.el('a', { href: K.mapLink(source.id), text: tag, title: source.t }));
+      }
+      if (!items.length) inputs.textContent = 'Math';
+      const title = K.el('a', { href: K.mapLink(n.id), title: n.t },
+        [K.el('b', { text: n.code }), ' ', n.n || n.t]);
+      list.append(K.el('li', {}, [title, inputs]));
+    }
+    top.append(K.el('aside', { class: 'recent-proofs', 'aria-label': 'New on the map' }, [
+      K.el('h2', { text: 'New on the map' }), list
+    ]));
+  }
+
   function boot() {
     const status = window.MAP_STATUS || { history: [], firstChecked: {}, leanAxioms: {}, modules: [] };
     const latest = status.history?.at(-1);
@@ -36,6 +69,7 @@
     }
     const ctx = { model, status, sources: window.MAP_SOURCES || {}, kit: K };
     window.STATUS_CTX = ctx;
+    proofSummary(model, status);
 
     const only = params.get('only');
     const list = P.sections.slice().sort((a, b) => a.order - b.order)

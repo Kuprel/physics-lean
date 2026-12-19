@@ -52,6 +52,9 @@ window.MAP_BRANCHES = [
       "positive-differences",
       "three-dimensional-bit-ball",
       "complex-state-count",
+      "deterministic-reference",
+      "pair-gate-routing",
+      "unitary-controls",
       "shared-qubit-registers",
       "qubit-register-reconstruction"
     ]

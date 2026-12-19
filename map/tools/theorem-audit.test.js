@@ -65,6 +65,24 @@ test('a physical label requires an actual law in the arguments or a constant', (
   assert.deepEqual(audit().results.result.inputs, ['C9']);
 });
 
+test('a linked mathematical step has to occur in the proof, even through a helper', () => {
+  const { d, n, decls, audit } = auditFixture('P1');
+  const step = 'math/One:step', helper = 'physics/Two:helper';
+  d.inputs = d.arguments = ['A1'];
+  n.mathSteps = [['A sharp bound', step]];
+  decls[step] = { kind: 'theorem', logicalAxioms: [], uses: [] };
+  decls[helper] = { uses: [step] };
+  d.stmt = [step];
+  assert.throws(audit, /Invalid mathematical step/);
+  d.uses = [helper];
+  assert.deepEqual(audit().results.result.inputs, ['A1']);
+  decls[step].inputs = ['A1'];
+  assert.throws(audit, /Invalid mathematical step/);
+  decls[step].inputs = [];
+  decls[step].private = true;
+  assert.throws(audit, /Invalid mathematical step/);
+});
+
 test('a source witness must begin at the selected proof and end at its registered source', () => {
   const { d, n, ref, decls } = auditFixture('P1');
   d.inputs = ['C1'];

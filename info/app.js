@@ -732,90 +732,160 @@ function initCharge() {
 
 /* ---------- Lean source viewer ---------- */
 function initLean() {
-  const pre = $('lean-src'), tabs = $('lean-files'), pick = $('lean-select'), pathEl = $('lean-path'), copy = $('lean-copy'), fig = $('fig-lean');
-  if (!pre || !tabs) return;
-  let files = [], current = null;
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const pre = $('lean-src'), pick = $('lean-select'), filter = $('lean-filter');
+  const pathEl = $('lean-path'), copy = $('lean-copy'), fig = $('fig-lean');
+  if (!pre || !pick) return;
+  let current = null, request = 0;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const KW = /^(\s*)((?:private |protected |noncomputable |local )*(?:theorem|lemma|def|structure|abbrev|instance|namespace|section|end|import|open|variable|macro|set_option|attribute|run_cmd)(?![\w']))/;
-  const DECL = '(?:private |protected |noncomputable )*(?:theorem|lemma|def|structure|abbrev)\\s+';
-
-  function show(file, name) {
-    const rec = files.find((f) => f.file === file);
-    if (!rec) return;
-    current = rec;
-    tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.file === file)));
-    if (pick) pick.value = file;
-    pathEl.textContent = `${rec.path} · ${rec.lines} lines`;
-    const lines = rec.text.split('\n');
+  function render(text, line) {
+    const lines = text.trimEnd().split('\n');
     let from = -1, to = -1;
-    if (name) {
-      const re = new RegExp('^' + DECL + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "(?![\\w'.])");
-      const at = lines.findIndex((l) => re.test(l));
-      if (at >= 0) {
-        to = at;                                   // the statement runs to the line that carries ":="
-        while (to < lines.length - 1 && to - at < 24 && !/(\s:=(\s|$)|\bwhere\s*$)/.test(lines[to])) to++;
-        from = at;                                 // and starts at its doc comment, if it has one
-        while (from > 0 && /^\s*(set_option .* in|omit .* in|@\[.*\])\s*$/.test(lines[from - 1])) from--;
-        if (from > 0 && /-\/\s*$/.test(lines[from - 1])) {
-          let s0 = from - 1;
-          while (s0 > 0 && !/^\s*\/--/.test(lines[s0])) s0--;
-          if (/^\s*\/--/.test(lines[s0]) && from - s0 < 40) from = s0;
-        }
+    if (line) {
+      const at = line - 1;
+      if (!lines[at]) throw Error('Missing source line');
+      to = at;
+      while (to < lines.length - 1 && to - at < 24 && !/(\s:=(\s|$)|\bwhere\s*$)/.test(lines[to])) to++;
+      from = at;
+      while (from > 0 && /^\s*(set_option .* in|omit .* in|@\[.*\])\s*$/.test(lines[from - 1])) from--;
+      if (from > 0 && /-\/\s*$/.test(lines[from - 1])) {
+        let start = from - 1;
+        while (start > 0 && from - start < 40 && !/^\s*\/--/.test(lines[start])) start--;
+        if (/^\s*\/--/.test(lines[start])) from = start;
       }
     }
     let inDoc = false;
-    pre.innerHTML = lines.map((line, i) => {
-      const startsDoc = !inDoc && /\/-/.test(line);
-      const isCm = inDoc || startsDoc || /^\s*--/.test(line);
-      if (startsDoc) inDoc = true;
-      if (inDoc && /-\//.test(line)) inDoc = false;
-      const body = isCm ? esc(line) : esc(line).replace(KW, '$1<span class="kw">$2</span>');
-      const cls = 'l' + (isCm ? ' cm' : '') + (i >= from && i <= to ? ' hit' : '');
-      return `<span class="${cls}">${body}</span>`;
+    pre.innerHTML = lines.map((source, i) => {
+      if (/\/-/.test(source)) inDoc = true;
+      const comment = inDoc || /^\s*--/.test(source);
+      if (/-\//.test(source)) inDoc = false;
+      const body = comment ? esc(source) : esc(source).replace(KW, '$1<span class="kw">$2</span>');
+      const cls = 'l' + (comment ? ' cm' : '') + (i >= from && i <= to ? ' hit' : '');
+      return '<span class="' + cls + '">' + body + '</span>';
     }).join('');
-    if (from >= 0) {
-      const target = pre.children[from];
-      pre.scrollTop = Math.max(0, target.offsetTop - 14);
-    } else pre.scrollTop = 0;
+    pre.scrollTop = from >= 0 ? Math.max(0, pre.children[from].offsetTop - 14) : 0;
     pre.scrollLeft = 0;
+    return lines.length;
   }
 
+  async function load(url, type, options) {
+    const response = await fetch(url, options);
+    if (!response.ok) throw Error('Cannot load ' + url);
+    return response[type]();
+  }
+
+  const revision = window.MAP_STATUS?.proofAudit?.snapshot;
+  const catalogueURL = document.currentScript.dataset.src;
+  const index = load('lean-sources.json?rev=' + (revision || 'main'), 'json', { cache: 'no-cache' });
+  // The small index covers the essay and numbered results. A link from the
+  // complete theorem directory may need its full, shared Lean catalogue.
+  let catalogue;
+  async function theoremLine(ref) {
+    if (!catalogue) catalogue = new Promise((resolve, reject) => {
+      const script = el('script');
+      script.src = catalogueURL;
+      script.onload = script.onerror = () => {
+        script.remove();
+        if (Array.isArray(window.MAP_THEOREMS) && window.MAP_THEOREM_AUDIT?.snapshot === revision) {
+          resolve(new Map(window.MAP_THEOREMS));
+        } else {
+          catalogue = null;
+          reject(Error('The theorem index could not load for this revision'));
+        }
+      };
+      document.head.append(script);
+    });
+    return (await catalogue).get(ref);
+  }
+  function options(files, query) {
+    const match = query.trim().toLowerCase();
+    const groups = new Map();
+    const list = document.createDocumentFragment();
+    list.append(new Option('Choose a file', ''));
+    for (const file of Object.keys(files)) {
+      if (!file.toLowerCase().includes(match)) continue;
+      const [layer, name] = file.split('/');
+      if (!groups.has(layer)) {
+        const group = el('optgroup');
+        group.label = layer;
+        groups.set(layer, group);
+        list.append(group);
+      }
+      groups.get(layer).append(new Option(name + '.lean', file));
+    }
+    pick.replaceChildren(list);
+    pick.disabled = !groups.size;
+    if (!groups.size) pick.options[0].textContent = 'No matching files';
+    if (current && current.file.toLowerCase().includes(match)) pick.value = current.file;
+  }
+
+  // Follow the declaration line exported by Lean, including when another
+  // namespace in the same file declares a theorem with the same short name.
+  async function show(file, ref) {
+    const id = ++request;
+    copy.disabled = true;
+    pathEl.textContent = file + '.lean';
+    pre.setAttribute('aria-busy', 'true');
+    try {
+      const { files, lines } = await index;
+      if (id !== request) return;
+      if (!Object.hasOwn(files, file)) throw Error('Unknown source file');
+      const line = ref && (lines[ref] || await theoremLine(ref));
+      if (id !== request) return;
+      if (ref && !line) throw Error('Unknown declaration');
+      if (ref && filter.value) {
+        filter.value = '';
+        options(files, '');
+      }
+      pick.value = file;
+      if (file !== current?.file) pre.textContent = 'Loading source…';
+      const text = file === current?.file ? current.text :
+        await load('../lean/' + file + '.lean?rev=' + files[file], 'text');
+      if (id !== request) return;
+      const count = render(text, line);
+      pathEl.textContent = file + '.lean · ' + (ref ? 'line ' + line + ' of ' : '') +
+        count + (ref ? '' : ' lines');
+      current = { file, text };
+      copy.disabled = false;
+    } catch (error) {
+      if (id !== request) return;
+      current = null;
+      pre.textContent = 'Unable to open the Lean source. Select a file or try the proof again.';
+    } finally {
+      if (id === request) pre.removeAttribute('aria-busy');
+    }
+  }
+
+  copy.disabled = true;
   copy.addEventListener('click', () => {
     if (!current) return;
-    const done = (msg) => { copy.textContent = msg; setTimeout(() => { copy.textContent = 'Copy this file'; }, 1600); };
+    const done = msg => { copy.textContent = msg; setTimeout(() => { copy.textContent = 'Copy this file'; }, 1600); };
     try { navigator.clipboard.writeText(current.text).then(() => done('Copied'), () => done('Copy not allowed here')); }
     catch (err) { done('Copy not allowed here'); }
   });
-
-  document.querySelectorAll('[data-lean]').forEach((b) => b.addEventListener('click', () => {
-    const [file, name] = b.dataset.lean.split(':');
-    if (!files.length) return;
-    show(file, name);
-    fig.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
-
-  fetch('lean-sources.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((data) => {
-    files = data;
-    tabs.textContent = '';
-    for (const f of files) {
-      const b = el('button', 'btn', f.label);
-      b.type = 'button';
-      b.dataset.file = f.file;
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => show(f.file));
-      tabs.appendChild(b);
-      if (pick) {                                  // the same choice as a menu, for narrow screens
-        const o = document.createElement('option');
-        o.value = f.file;
-        o.textContent = f.label;
-        pick.appendChild(o);
-      }
+  function jump(ref, behavior) {
+    show(ref.split(':')[0], ref);
+    fig.scrollIntoView({ behavior, block: 'start' });
+  }
+  document.querySelectorAll('[data-lean]').forEach(b =>
+    b.addEventListener('click', () => jump(b.dataset.lean, 'smooth')));
+  index.then(({ files }) => {
+    options(files, filter.value);
+    filter.addEventListener('input', () => options(files, filter.value));
+    pick.addEventListener('change', () => { if (pick.value) show(pick.value); });
+    function linkedProof() {
+      if (!location.hash.startsWith('#lean/')) return false;
+      let ref;
+      try { ref = decodeURIComponent(location.hash.slice(6)); } catch { return false; }
+      if (!ref.includes(':') || !Object.hasOwn(files, ref.split(':')[0])) return false;
+      jump(ref, 'instant');
+      return true;
     }
-    if (pick) pick.addEventListener('change', () => show(pick.value));
-    show(files[0].file);
+    window.addEventListener('hashchange', linkedProof);
+    if (!request && !linkedProof()) show('physics/Axioms');
   }).catch(() => {
-    pre.innerHTML = '<span class="l">The Lean files could not be loaded in this view.</span>';
-    pathEl.textContent = '';
+    filter.disabled = pick.disabled = true;
+    pre.textContent = 'Unable to load the Lean source index. Reload the page to try again.';
   });
 }
 

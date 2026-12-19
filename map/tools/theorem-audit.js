@@ -40,6 +40,19 @@ function selected(n, decls) {
              !(args.some(t => t.startsWith('A')) || inputs.some(t => t.startsWith('C')))) {
     throw Error('Expected a physics axiom in an argument or a constant on ' + ref);
   }
+  // Reading links must be public mathematics used in the proof body.
+  // They do not create new nodes or contribute synthetic edges.
+  if (n.mathSteps?.length) {
+    const reached = new Set([ref]);
+    for (const caller of reached) for (const dep of decls[caller].uses) reached.add(dep);
+    for (const [label, step] of n.mathSteps) {
+      const theorem = decls[step];
+      if (!label || !step.startsWith('math/') || !reached.has(step) || !theorem ||
+          theorem.private || theorem.inputs?.length || !['theorem', 'lemma'].includes(theorem.kind))
+        throw Error('Invalid mathematical step ' + step + ' on ' + ref);
+      logic(step, theorem);
+    }
+  }
   return { proof: ref, logical, inputs, arguments: args };
 }
 

@@ -107,9 +107,9 @@ test('mathematical equations, physical applications and constant evaluations sta
     assert.equal(m.info[id].proofStatus, 'strict', id);
     assert.ok(m.info[id].leanAxioms.length > 0, id);
   }
-  assert.deepEqual([...m.info['detector-covariance'].leanAxioms], ['a22']);
-  assert.ok(m.info['schrodinger-evolution'].leanAxioms.includes('a25'));
-  assert.ok(m.info['repeatability-positivity'].leanAxioms.includes('a27'));
+  assert.deepEqual([...m.info['detector-covariance'].leanAxioms], ['a20']);
+  assert.ok(m.info['schrodinger-evolution'].leanAxioms.includes('a23'));
+  assert.ok(m.info['repeatability-positivity'].leanAxioms.includes('a25'));
   const scale = m.info['planck-energy'];
   assert.equal(scale.proofStatus, 'strict');
   assert.deepEqual([...scale.leanAxioms], []);

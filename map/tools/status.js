@@ -22,7 +22,7 @@ for (const row of fs.readFileSync(path.join(dir, '../lean/results.tsv'), 'utf8')
   const [tag, name, file, title] = row.split('\t');
   if (!/^E\d+$/.test(tag)) continue;
   const ref = file.slice(0, -5) + ':' + name;
-  audit.conditions[tag] = { title, file, line: decls[ref].line };
+  audit.conditions[tag] = { title, ref, file, line: decls[ref].line };
 }
 const leanAxioms = {}, constants = {}, axiomPaths = {};
 for (const [id, { proof, inputs }] of Object.entries(results)) {
@@ -72,11 +72,10 @@ if (!same) {
   if (last?.sha === 'working tree') history.pop();
   history.push({ date: generated, sha: snapshot?.slice(0, 7) || 'working tree', ...metrics });
 }
+// The map dates the result's first appearance. Renaming its Lean theorem
+// or changing the proof does not add a new result to the map.
 const firstChecked = {};
-for (const [id, { proof }] of Object.entries(results)) {
-  const prior = previous.proofAudit?.results?.[id]?.proof;
-  firstChecked[id] = (!prior || prior === proof) && previous.firstChecked?.[id] || generated;
-}
+for (const id of Object.keys(results)) firstChecked[id] = previous.firstChecked?.[id] || generated;
 const status = { generated, history, firstChecked, leanAxioms, constants, axiomPaths,
   assumptionIds: tasks.filter(t => t.section === 'Assumptions').map(t => t.parent),
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems),

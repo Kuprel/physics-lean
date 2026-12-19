@@ -21,6 +21,7 @@ for (const n of selected) {
   for (const s of [n.x, n.g, n.math || n.eq]) if (s) console.log(s);
   console.log(d.file + ':' + d.line, a.proof.split(':')[1], '\n' + d.signature);
   console.log('Lean:', status.proofAudit.standard.filter((_, i) => a.logical & (1 << i)).join(', ') || 'none');
+  for (const [label, proof] of n.mathSteps || []) console.log('Math ·', label, '·', proof);
   for (const tag of a.inputs) {
     const path = status.axiomPaths[n.id][tag.toLowerCase()];
     console.log(tag, a.arguments.includes(tag) ? 'in arguments' : 'other reference', path.join(' → '));

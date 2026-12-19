@@ -135,9 +135,10 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
 
   const repo = 'https://github.com/Kuprel/physics-lean/blob/';
   const github = repo + (window.MAP_LEAN?.snapshot || 'main') + '/';
-  // TODO and open targets can move independently of the checked proofs.
+  // The TODO list can move independently of the checked proofs.
   const todo = repo + 'main/todo.txt';
-  const targetURL = t => repo + 'main/' + t.targetFile + '#L' + t.targetLine;
+  const sourceURL = ref => 'info/#lean/' + encodeURIComponent(ref);
+  const targetURL = t => sourceURL('math/UnsolvedTargets:UnsolvedTargets.' + t.target);
   function proofText(t) {
     if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
@@ -147,7 +148,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       `<p>${esc(t.text)}</p>`;
   }
   function taskCard(t, focus) {
-    const target = t.target ? `<a class="lean-target" href="${esc(targetURL(t))}" title="UnsolvedTargets.${esc(t.target)}" target="_blank" rel="noopener noreferrer">Lean statement ↗</a>` : '';
+    const target = t.target ? `<a class="lean-target" href="${esc(targetURL(t))}" title="UnsolvedTargets.${esc(t.target)}">Lean statement</a>` : '';
     const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
     const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${todo}#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) {
@@ -167,8 +168,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const mod = ref.split(':')[0], url = `${github}lean/${mod}.lean#L${line}`;
     const relation = steps < 0 ? 'No listed path' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
     const title = titles.get(ref)?.title;
-    return `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)} ↗</a><span>${relation}</span>
-      <div>${ids.map(mapLink).join('')}</div></li>`;
+    return `<li><a href="${sourceURL(ref)}">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)}</a><span>${relation}</span>
+      <div>${ids.map(mapLink).join('')}<a href="${url}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>`;
   }
   let prior = null;
   // The graph needs the open questions immediately. Only the theorem
@@ -326,5 +327,5 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     page.scrollTop = 0;
     draw();
   }
-  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, targetURL, related, questions, proofs };
+  return { overview, catalogue, taskLinks, questionCount, proofCount, tasksFor, sourceURL, targetURL, related, questions, proofs };
 };

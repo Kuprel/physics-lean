@@ -90,7 +90,7 @@
     ['Operators', 2, 1, ['hermitian-spectral-theorem', 'invariant-inner-product', 'gram-extension', 'orthogonal-mixture', 'unitary-logarithm']],
     ['Dynamics', 11, 2, ['stone-unitary-group', 'stationary-clock-test', 'dyson-expansion', 'schrodinger-wave-equation', 'lindblad-dynamics', 'from-clock-readings', 'schrodinger-evolution']],
     ['Entropy', 2, 3, ['spectral-entropy', 'relative-entropy-positive', 'matrix-strong-subadditivity', 'shannon-maximum', 'matrix-purification', 'quantum-free-energy', 'equal-trace-entropies', 'variational-entropy', 'strong-subadditivity', 'gibbs-entropy-maximum']],
-    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'complex-state-count', 'shared-qubit-registers', 'qubit-register-reconstruction']],
+    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'complex-state-count', 'deterministic-reference', 'pair-gate-routing', 'unitary-controls', 'shared-qubit-registers', 'qubit-register-reconstruction']],
     ['Channels', 2, 5, ['quantum-channel-representations', 'schumacher-compression', 'quantum-error-correction', 'holevo-bound', 'quantum-pinsker']],
     ['Measurement', 11, 6, ['pair-trace-rule', 'uncertainty-relation', 'projective-measurement', 'perfect-readout-capacity', 'pair-control-extension']],
     ['Correlations', 2, 7, ['classical-chsh', 'singlet-chsh-violation', 'no-signalling', 'tsirelson-bound', 'locc-entanglement', 'quantum-broadcasting']],

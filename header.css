@@ -53,7 +53,7 @@
   .site-header .views {width:100%; justify-content:space-between; column-gap:.5rem}
   .site-header .views a {padding:.4rem 0 .5rem}
 }
-/* Keep the four map views beside the brand and the four reference links below. */
+/* The brand and theme switch occupy the first row. Give each group of links a full row. */
 @media (max-width:580px) {
   .site-header {
     display:grid; grid-template-columns:auto 1fr;
@@ -61,8 +61,7 @@
   }
   .site-header .brand {font-size:1rem; gap:.4rem}
   .site-header .views {display:contents}
-  .site-header .views span {display:flex; justify-content:space-between; align-items:center}
-  .site-header .views span:last-child {grid-column:1/-1}
+  .site-header .views span {grid-column:1/-1; display:flex; justify-content:space-between; align-items:center}
   .site-header .views a {padding:0; line-height:37px}
   .site-header .views b {font-size:.7rem; padding:.08rem .26rem}
 }

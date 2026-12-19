@@ -2,7 +2,7 @@
 window.MAP_NODES = (window.MAP_NODES || []).concat([
     { id: "finite-quantum-reconstruction", k: "pr", r: 5, c: 0, l: "Finite quantum|reconstruction", n: "Finite quantum reconstruction", t: "Quantum theory for every positive finite number of levels", s: "Steps 4 and 5",
       x: "Starting from normalized laboratory probabilities, derive the weighted preparation, marginal, conditioning, frequency and tomography laws. A bit then has four independent weighted coordinates. Every positive finite size has a matrix representation of its states, tests and reversible changes.",
-      g: "The reconstruction also uses controls, embeddings and binary joint recordings. Testing after a reversible change is only needed on arbitrarily large registers.",
+      g: "The measured two-bit controls extend through A14 in the last two positions. The proof also uses embeddings and binary joint recordings. Testing after a change is needed only on arbitrarily large registers.",
       eq: "\\rho\\geq0,\\quad \\operatorname{tr}\\rho=1,\\qquad p=\\operatorname{tr}(\\rho E),\\quad 0\\leq E\\leq I",
       src: ["masanes2011#Theorem 6","hardy2001","muller2021#Section 4","barenco1995"],
       related: ["two-qubits","pair-trace-rule","schrodinger-evolution","bloch-ball-qubit"],
@@ -188,7 +188,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
     { id: "repeatability-positivity", k: "pr", r: 8, c: 13, l: "Repeatability|and positivity", n: "Repeatability and positivity", t: "Repeatable samples have nonnegative energy", s: "Step 6",
       x: "A negative sample with sublinear excess energy per copy would contradict the lower bound on the fixed generator spectrum. Each repeatable sample is therefore nonnegative.",
       related: ["positive-energy-spectrum","positive-energy-classification"],
-      mainProof: "physics/SampleBounds:Theory.Axioms.A27.samples_nonnegative" },
+      mainProof: "physics/SampleBounds:Theory.Axioms.A25.samples_nonnegative" },
     { id: "entropy-to-record-count", k: "pr", r: 9, c: 0, l: "Decoding with|errors", n: "Decoding with errors", t: "Dimension and output entropy bound noisy message decoding", s: "The edge",
       x: "For W equally likely messages sent through N levels, the success probability times W cannot exceed N. The output entropy limits how many messages can be recovered at the observed error. With no errors, its exponential bounds the count.",
       g: "The detector is normalized. Here \\(\\varepsilon\\) is the probability of an incorrect guess, Y the outcome and \\(h_W\\) the Fano error term in nats.",

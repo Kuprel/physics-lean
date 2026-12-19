@@ -1,95 +1,49 @@
 #!/usr/bin/env python3
-"""Insert (or refresh) the "Checked by machine" section of the page.
+"""Refresh the source viewer and the Checked by machine section from the Lean index."""
+import argparse
+import re
 
-Usage: insert_checked.py THEOREMS FILES LINES
-Reads checked.html and fills.json (placeholder text) from this folder, and the
-Lean bundle that mksources.py wrote, then edits info/index.html.
-Refuses to write if any reference button points at a name the bundle does not declare.
-"""
-import json, os, re, sys
+from mksources import ROOT, SITE, checked_proofs, publish, publish_index, source_index, template
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.environ.get('SITE', os.path.dirname(HERE))
-PAGE = os.path.join(SITE, 'info', 'index.html')
-BUNDLE = os.path.join(SITE, 'info', 'lean-sources.json')
-FILLS = os.environ.get('FILLS', os.path.join(HERE, 'fills.json'))
+START = "<!-- ================= CHECKED BY MACHINE ================= -->\n"
+END = "<!-- ================= SOURCES ================= -->"
 
-theorems, files, lines = sys.argv[1:4]
-section = open(os.path.join(HERE, 'checked.html'), encoding='utf-8').read()
-fills = json.load(open(FILLS, encoding='utf-8'))
-fills.update({'THEOREMS': theorems, 'FILES': files, 'LINES': f'{int(lines):,}'})
-for key, val in fills.items():
-    section = section.replace('{{' + key + '}}', val)
-left = re.findall(r'\{\{[A-Z0-9_]+\}\}', section)
-if left:
-    sys.exit(f'unfilled placeholders: {sorted(set(left))}')
-section = re.sub(r'\n[ \t]*\n(?=[ \t]*<li>)', '\n', section)          # drop blank lines left by empty fills
-if '—' in section or '–' in section:
-    sys.exit('dash found in section text')
 
-# every reference must resolve to a declaration in the named file
-bundle = {r['file']: r['text'] for r in json.load(open(BUNDLE, encoding='utf-8'))}
-bad = []
-for ref in re.findall(r'data-lean="([^"]+)"', section):
-    f, name = ref.split(':')
-    pat = r'^(?:private |protected |noncomputable )*(?:theorem|lemma|def|structure|abbrev)\s+' + re.escape(name) + r"(?![\w'.])"
-    if f not in bundle or not re.search(pat, bundle[f], re.M):
-        bad.append(ref)
-if bad:
-    sys.exit('references that do not resolve: ' + ', '.join(bad))
-n_refs = len(re.findall(r'data-lean="', section))
+def render(html, section, counts):
+    for key, val in counts.items():
+        section = section.replace("{{" + key + "}}", val)
+    missing = re.findall(r"\{\{[A-Z0-9_]+\}\}", section)
+    if missing:
+        raise ValueError(f"Unfilled placeholders {missing}")
+    section = re.sub(r"\n[ \t]*\n(?=[ \t]*<li>)", "\n", section)
+    if html.count(START) != 1 or html.count(END) != 1 or html.index(START) >= html.index(END):
+        raise ValueError("Missing or out-of-order source section boundaries")
+    return html[:html.index(START) + len(START)] + section + html[html.index(END):]
 
-html = open(PAGE, encoding='utf-8').read()
 
-# 1. the section itself, before Sources
-MARK = '<!-- ================= CHECKED BY MACHINE ================= -->\n'
-SRC = '<!-- ================= SOURCES ================= -->'
-if MARK in html:
-    a = html.index(MARK)
-    b = html.index(SRC)
-    html = html[:a] + html[b:]
-assert html.count(SRC) == 1
-html = html.replace(SRC, MARK + section + SRC)
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true")
+    args = cli.parse_args()
+    page = SITE / "info" / "index.html"
+    data = checked_proofs()
+    section = template()
+    index = source_index(section, data)
+    lean = ROOT / "lean"
+    total = sum(len((lean / (name + ".lean")).read_text(encoding="utf-8").rstrip().splitlines())
+                for name in index["files"])
+    proofs = sum("logicalAxioms" in d for d in data["declarations"].values())
+    counts = {
+        "THEOREMS": f"{proofs:,}", "FILES": f'{len(index["files"]):,}', "LINES": f"{total:,}",
+        "LEAN_VERSION": (lean / "lean-toolchain").read_text().strip().split(":v")[-1],
+    }
+    text = render(page.read_text(encoding="utf-8"), section, counts)
+    if set(re.findall(r'data-lean="([^"]+)"', text)) - set(index["lines"]):
+        raise ValueError("Source buttons outside the checked section need indexing")
+    publish_index(index, args.check)
+    publish(page, text, args.check)
+    print(f"{proofs:,} named proofs in {total:,} lines")
 
-# 2. navigation
-nav_old = '    <li><a href="#ledger">The ledger</a></li>\n'
-nav_new = nav_old + '    <li><a href="#checked">Checked by machine</a></li>\n'
-if '#checked">Checked by machine' not in html:
-    assert html.count(nav_old) == 1
-    html = html.replace(nav_old, nav_new)
 
-# 3. Validate the essay's own search description without overwriting it.
-desc, = re.findall(r'<meta name="claude:search" content="([^"]*)">', html)
-assert len(desc) < 600, len(desc)
-
-# 4. pointers from the two "did not prove" lists
-p1_old = '''  <h3>What this page did not prove</h3>
-  <ul class="plain">
-'''
-p1_new = p1_old + '''    <li>The steps that were shown have since been checked by a proof-checking program. <a href="#checked">Checked by machine</a> lists what it confirmed and what it took as given.</li>
-'''
-if 'have since been checked by a proof-checking program' not in html:
-    assert html.count(p1_old) == 1
-    html = html.replace(p1_old, p1_new)
-
-p2_old = '''    <li>The area bound is conditional. Its physical scope and the microscopic explanation of horizon saturation remain open.</li>
-  </ul>
-'''
-p2_new = '''    <li>The area bound is conditional. Its physical scope and the microscopic explanation of horizon saturation remain open.</li>
-    <li>The next section repeats the algebra of Steps 6 to 11 in a proof checker. That removes slips of logic. It does not remove any item from this list.</li>
-  </ul>
-'''
-if 'repeats the algebra of Steps 6 to 11' not in html:
-    assert html.count(p2_old) == 1
-    html = html.replace(p2_old, p2_new)
-
-# 5. one sentence in the opening paragraph
-h_old = 'and eight figures let you try the ideas by hand.</p>'
-h_new = ('and eight figures let you try the ideas by hand. Much of the reasoning has also been checked line by line '
-         'by a proof-checking program, and <a href="#checked">a section near the end</a> says exactly which parts.</p>')
-if 'checked line by line by a proof-checking program' not in html:
-    assert html.count(h_old) == 1
-    html = html.replace(h_old, h_new)
-
-open(PAGE, 'w', encoding='utf-8').write(html)
-print(f'section written: {len(section)} bytes, {n_refs} references, description {len(desc)} chars, page {len(html.encode())} bytes')
+if __name__ == "__main__":
+    main()

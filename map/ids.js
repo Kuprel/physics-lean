@@ -435,7 +435,7 @@
     'register-area-bound': ['math/QuantumSheet:Theory.QuantumDecoding.perfect_count', 'The area loss bounds a perfectly decoded uniform quantum code'],
     'register-calibration': ['physics/FiniteRecords:Theory.FiniteRecords.ports', 'The pair calibration supplies register ports'],
     'relay-cone': ['math/SignalAccess:Theory.SignalAccess.relay_iff', 'The flash relay relation is exactly causal order'],
-    'repeatable-energy': ['physics/TrialBounds:Theory.Axioms.A27.trial_comparison', 'A repeatable sample bounds a trial energy'],
+    'repeatable-energy': ['physics/TrialBounds:Theory.Axioms.A25.trial_comparison', 'A repeatable sample bounds a trial energy'],
     'repeatable-projection': ['math/Measurement:Theory.Measurement.Projective.repeatable', 'A repeated projective measurement repeats its outcome'],
     'resolution-in-metres': ['physics/Edge:Theory.Edge.smallest_length_value', 'The localization scale lies between 2.2 and 2.3 times 10⁻³⁵ metres'],
     'retarded-maxwell': ['math/RetardedMaxwell:Theory.Retarded.retarded_maxwell', 'Retarded solutions are unique up to a free gauge term'],

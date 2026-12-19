@@ -262,8 +262,9 @@ button.ref{font-family:var(--font-mono);font-size:.72rem;line-height:1.35;color:
 button.ref:hover{border-color:var(--ink)}
 .lean-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
 .lean-bar .path{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere}
-.lean-pick{display:none;gap:.6rem;align-items:center;font-family:var(--font-display);font-weight:600;font-size:.875rem}
-.lean-pick select{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:10px;padding:.5rem .6rem}
+.lean-pick{display:grid;grid-template-columns:2fr 3fr;gap:.6rem;align-items:center;font-family:var(--font-display);font-weight:600;font-size:.875rem}
+.lean-pick label{display:grid;gap:.3rem;min-width:0}
+.lean-pick select,.lean-pick input{box-sizing:border-box;width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:10px;padding:.5rem .6rem}
 .lean-src{position:relative;margin:0;max-height:34rem;overflow:auto;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:.9rem 0;font-family:var(--font-mono);font-size:.78rem;line-height:1.55;tab-size:2;white-space:pre;display:grid;grid-template-columns:minmax(max-content,1fr);align-content:start}
 .lean-src .l{display:block;min-height:1.55em;padding:0 1rem}
 .lean-src .cm{color:var(--muted)}
@@ -287,8 +288,6 @@ button.ref:hover{border-color:var(--ink)}
   .charge-grid,.ledger{grid-template-columns:minmax(0,1fr)}
   .proof{grid-template-columns:minmax(0,1fr)}
   .lean-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #lean-files{display:none}
-  .lean-pick{display:flex}
   .lean-src{font-size:.72rem}
   ol.axioms>li{grid-template-columns:3.4rem minmax(0,1fr)}
   ol.axioms>li>.ax-read{grid-column:2}
@@ -297,6 +296,7 @@ button.ref:hover{border-color:var(--ink)}
   ol.axioms.terms>li>.ax-read{grid-column:1}
 }
 @media (max-width:640px){
+  .lean-pick{grid-template-columns:1fr}
   section p,section li{overflow-wrap:anywhere}
   .refs{max-width:100%}
   .fig{gap:1rem}
