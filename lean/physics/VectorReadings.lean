@@ -58,16 +58,17 @@ theorem trial_floor (floor : A24 (fun _ : Unit => range (energy M g b d u v))) :
   exact ⟨L,fun _ hx => h hx⟩
 
 /-- The local equation and the energy test concern different experiments.
-The static light mode still requires a zero light mass. -/
+The static light mode still requires a zero light mass. The heavy mass
+may have either sign or be zero. -/
 theorem two_derivative_electromagnetism (h : E102 J)
-    (floor : A24 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M) :
+    (floor : A24 (fun _ : Unit => range (energy M g b d u v))) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
     (∀ (R : Type) [CommRing R] [Algebra ℝ R] (δ : Fin 4 → Derivation ℝ R R)
       (p : R →ₐ[ℝ] ℝ) (x : Fin 4 → R), Coordinates δ x → Calibrated δ p x (law J)) ∧
     b = -1 ∧ d = -g ∧ v = 0 ∧ 0 ≤ u ∧ g^2 ≤ 1 ∧ (lightMode M g b d u v ↔ u = 0) := by
   obtain ⟨_,lower⟩ := trial_floor floor
   obtain ⟨hb,hd,hv,hu,hg⟩ := PhotonStability.restrictions lower
-  exact ⟨order h,fun _ _ _ => calibrated h,hb,hd,hv,hu,hg,massless_iff lower heavy⟩
+  exact ⟨order h,fun _ _ _ => calibrated h,hb,hd,hv,hu,hg,massless_iff⟩
 
 /-- The derivative readout realizes the shrinking-face rule. -/
 theorem derivative_flux : E102 derivativeProbe := by

@@ -52,7 +52,7 @@ theorem examples :
   have hL := suffices_for_floor M hu hg
   have lower : A24 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) :=
     fun _ => ⟨0,fun e he => hL e he⟩
-  exact ⟨lower,test_iff derivative_flux lower hm,massless_iff hL hm⟩
+  exact ⟨lower,test_iff derivative_flux lower hm,massless_iff⟩
 end LightReadings
 end
 end Theory

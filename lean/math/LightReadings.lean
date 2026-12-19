@@ -158,9 +158,8 @@ theorem threshold_iff : Threshold leading M g b d u v ↔ u = 0 := by
 The second has null momentum and a genuinely nonzero field strength. -/
 theorem free_light_mode (detect : Threshold leading M g b d u v) :
     (∃ A B : Vec, A ≠ 0 ∧ extremum M g b d u v 0 0 A B) ∧ lightMode M g b d u v := by
-  have wave := massless_iff lower heavy
-  have mode := wave.mpr ((threshold_iff lower heavy).mp detect)
-  exact ⟨(FieldCalibration.static_iff_light_of_bound lower heavy).mp mode,mode⟩
+  have mode : lightMode M g b d u v := massless_iff.mpr ((threshold_iff lower heavy).mp detect)
+  exact ⟨FieldCalibration.static_iff_light_general.mp mode,mode⟩
 
 /-- The measured Maxwell law, its action symmetry and the coefficients
 of the original two-vector model, with the free mode now derived. -/
@@ -169,10 +168,9 @@ theorem flat (detect : Threshold leading M g b d u v) :
     PhysicalInputs.MasslessPhoton (Real.sqrt u) ∧ Gauge M g b d u ∧
     b = -1 ∧ d = -g ∧ v = 0 ∧ u = 0 ∧ g^2 ≤ 1 := by
   obtain ⟨hb,hd,hv,_,hg⟩ := restrictions lower
-  have w := massless_iff lower heavy
   obtain ⟨_,mode⟩ := free_light_mode lower heavy detect
-  obtain ⟨mass,gauge,_⟩ := photon lower heavy mode
-  exact ⟨PhotonAction.equation,mass,gauge,hb,hd,hv,w.mp mode,hg⟩
+  obtain ⟨mass,gauge,_⟩ := photon lower mode
+  exact ⟨PhotonAction.equation,mass,gauge,hb,hd,hv,massless_iff.mp mode,hg⟩
 
 /-- No other observable free light waves occur below the heavy pole.
 Eliminating the massive field changes the coefficient of the vacuum

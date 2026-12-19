@@ -17,6 +17,7 @@ REDUCTIONS = {
     "SignalCalibration.causal_iff_certain": set(),
     "FieldCalibration.static_iff_light_general": set(),
     "FrameDetector.family_of_two_shifts": set(),
+    "FrameDetector.sums_of_two_shifts": set(),
     "StateFromTests.separation_at_extreme": {"A10", "A11"},
     "StateFromTests.deterministic_reference": set(),
     "StateFromTests.cell_interval": set(),

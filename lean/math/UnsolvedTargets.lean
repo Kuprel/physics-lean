@@ -91,12 +91,45 @@ def wernerEndpoint : Prop :=
     (∃ u v u' v' : (Fin n → Fin d) → ℂ, ∀ i j, x (i,j) = u i * v j + u' i * v' j) →
     0 ≤ (∑ i, ∑ j, star (x i) * copies (wernerTest d) n i j * x j).re
 
--- U8. fidelity q n k consists of attainable entanglement fidelities for unassisted codes.
--- U8 depolarizing-capacity
-def depolarizing (fidelity : ℝ → ℕ → ℕ → Set ℝ) : Prop :=
-  let good := fun q : ℝ => ∃ r : ℝ, 0 < r ∧ ∃ k : ℕ → ℕ, ∃ f : ℕ → ℝ,
+-- U8. Qubit l of a register is coordinate l. Pauli words use the labels of
+-- ManyBitPauli.pauliString, where 0, 1, 2, 3 stand for I, X, Y, Z.
+namespace Depolarizing
+open ManyBitPauli
+open scoped Matrix
+
+/-- One use applies I, X, Y, Z with probabilities 1 - q, q/3, q/3, q/3. -/
+def weight (q : ℝ) : Fin 4 → ℝ := ![1 - q, q / 3, q / 3, q / 3]
+
+/-- The Kraus operator of n independent uses for the Pauli word P. -/
+def noise (q : ℝ) {n : ℕ} (P : Labels n) : Register n :=
+  (Real.sqrt (∏ l, weight q (P l)) : ℂ) • pauliString P
+
+/-- A trace-preserving Kraus family of any finite length. -/
+def tracePreserving {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] {a : ℕ}
+    (K : Fin a → Matrix β α ℂ) : Prop :=
+  ∑ i, (K i)ᴴ * K i = 1
+
+/-- Entanglement fidelities of codes that send k qubits through n uses. The
+encoder E and the decoder D are channels, and nothing else is shared. The coded
+channel has Kraus operators D j * noise q P * E i on d = 2^k levels. F is
+Schumacher's ∑ |tr A|² / d², the overlap ⟨Φ|(id ⊗ Λ)(Φ)|Φ⟩ for the maximally
+entangled state Φ. -/
+def fidelity (q : ℝ) (n k : ℕ) : Set ℝ :=
+  {F | ∃ (a b : ℕ) (E : Fin a → Matrix (Bits n) (Bits k) ℂ)
+      (D : Fin b → Matrix (Bits k) (Bits n) ℂ), tracePreserving E ∧ tracePreserving D ∧
+      F = (∑ i, ∑ j, ∑ P : Labels n, ‖(D j * noise q P * E i).trace‖ ^ 2) / (2 ^ k) ^ 2}
+
+/-- Positive capacity. For some r > 0 and all large n, a code sends at least
+r n qubits through n uses, and the fidelities tend to one. -/
+def good (q : ℝ) : Prop :=
+  ∃ r : ℝ, 0 < r ∧ ∃ k : ℕ → ℕ, ∃ f : ℕ → ℝ,
     (∀ᶠ n in atTop, r * n ≤ k n ∧ f n ∈ fidelity q n (k n)) ∧ Tendsto f atTop (𝓝 1)
-  sSup {q : ℝ | q ∈ Icc (0 : ℝ) (3/4) ∧ good q} = 1/4
+
+end Depolarizing
+
+-- U8 depolarizing-capacity
+def depolarizing : Prop :=
+  sSup {q : ℝ | q ∈ Icc (0 : ℝ) (3/4) ∧ Depolarizing.good q} = 1/4
 
 -- Solved. P is a projective decomposition of the identity, K a channel's Kraus family.
 open scoped Matrix in
@@ -167,16 +200,18 @@ def yangMillsGap {G : Type} (simple : G → Prop) (Run : G → Type*)
       0 ∈ S ∧ S ⊆ Ici 0 ∧ (∃ e ∈ S, 0 < e) ∧ ∃ Δ : ℝ, 0 < Δ ∧ Disjoint S (Ioo 0 Δ)
 
 -- U20. Colour acts on finite-energy asymptotic particles of the continuum theory.
+-- Supply exact algorithms lo and hi for the mass ratio.
 -- U20 qcd-confinement
 def qcd {Group Particle : Type} (act : Group → Particle → Particle)
-    (pion nucleon : ℝ → ℂ) (lo hi : ℚ) : Prop :=
+    (pion nucleon : ℝ → ℂ) (lo hi : ℕ → ℚ) : Prop :=
   let mass := fun (C : ℝ → ℂ) (m : ℝ) =>
     (∀ᶠ t in atTop, C t ≠ 0) ∧ Tendsto (fun t => -Real.log ‖C t‖ / t) atTop (𝓝 m)
   (∀ g x, act g x = x) ∧ ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ mass pion a ∧ mass nucleon b ∧
-    b / a ∈ Icc (lo : ℝ) (hi : ℝ)
+    ∀ n, (lo n : ℝ) ≤ b / a ∧ b / a ≤ (hi n : ℝ) ∧ hi n - lo n ≤ (1/2 : ℚ)^n
 
 -- U17. L indexes regularized theories, T reflection-positive continuum theories.
 -- Test indexes all gauge-invariant smeared observables at the chosen charged mass.
+-- A proof of ¬qed for the specified data answers the question in the negative.
 -- U17 qed-uv-completion
 def qed {L T Test : Type} (a volume force : L → ℝ) (r : ℝ)
     (lattice : L → Test → ℂ) (continuum : T → Test → ℂ) : Prop :=
@@ -200,7 +235,7 @@ def atomicScattering {H Packet : Type} [NormedAddCommGroup H] [InnerProductSpace
     U g t v = Complex.exp (-Complex.I * (t : ℂ) * (E : ℂ)) • v
   let outgoing := fun (g : ℝ) (hs : List Packet) (v : H) (t : ℝ) =>
     U g (-t) (hs.foldr (fun h ψ => create h t ψ) (U g t v))
-  ContDiff ℝ ⊤ χ → HasCompactSupport χ → χ 0 ≠ 0 →
+  ContDiff ℝ (⊤ : ℕ∞) χ → HasCompactSupport χ → χ 0 ≠ 0 →
   ∃ ε : ℝ, 0 < ε ∧ ∀ g ∈ Ioo (0 : ℝ) ε, groundEnergy g < ionization g →
     (∃ v : H, v ≠ 0 ∧ eigen g (groundEnergy g) v) →
     (∀ E < ionization g, ∀ v : H, v ≠ 0 → eigen g E v → E = groundEnergy g) →
@@ -208,10 +243,12 @@ def atomicScattering {H Packet : Type} [NormedAddCommGroup H] [InnerProductSpace
     (Submodule.span ℂ {w | w ∈ below g ∧ ∃ hs v, eigen g (groundEnergy g) v ∧
       Tendsto (outgoing g hs v) atTop (𝓝 w)}).topologicalClosure = below g
 
--- U13. μ is the infinite-volume spin-flip symmetric critical Gibbs law of the
--- zero-field nearest-neighbor ferromagnet on ℤ³. Test the law of the entire
--- rescaled field on smooth compactly supported functions, using a single
--- normalizer. The limit at 0 from above includes every sequence of spacings.
+-- U13. `Ising` builds the critical law μ of the zero-field nearest-neighbour
+-- ferromagnet on ℤ³ from finite boxes. Test the law of the entire rescaled field
+-- on smooth compactly supported functions, using a single normalizer. Every
+-- admissible normalizing test f₀ must work. The limit at 0 from above includes
+-- every sequence of spacings. Covariance forces C 1 = 0, so the limit F is centered
+-- and is Gaussian exactly when E exp(i F f) = exp(-E (F f)² / 2) for every test f.
 open MeasureTheory
 open scoped Distributions
 abbrev Space3 := EuclideanSpace ℝ (Fin 3)
@@ -231,8 +268,49 @@ def spinCovariance (Δ : ℝ) (C : (n : ℕ) → (Fin n → Space3) → ℝ) : P
     (∀ i j, dist (y i) (y j)^2 = scale i * scale j * dist (x i) (x j)^2) →
     C n x = (∏ i, (scale i) ^ Δ) * C n y
 
+-- Zero field and coupling J = 1 on the boxes {-L,…,L}³, with free boundary condition.
+namespace Ising
+
+def box (L : ℕ) : Finset (Fin 3 → ℤ) :=
+  Fintype.piFinset fun _ => Finset.Icc (-(L : ℤ)) L
+
+/-- s lists the minus spins. All other spins are plus. -/
+def config (s : Finset (Fin 3 → ℤ)) : Spins := fun x => decide (x ∉ s)
+
+/-- Each nearest-neighbour pair inside the box is counted once. -/
+def bonds (L : ℕ) (σ : Spins) : ℝ :=
+  ∑ x ∈ box L, ∑ j : Fin 3,
+    if x + Pi.single j 1 ∈ box L then spin σ x * spin σ (x + Pi.single j 1) else 0
+
+/-- The expectation of g in the box for the Gibbs weight exp(β bonds). -/
+def mean (β : ℝ) (L : ℕ) (g : Spins → ℝ) : ℝ :=
+  (∑ s ∈ (box L).powerset, Real.exp (β * bonds L (config s)) * g (config s)) /
+    ∑ s ∈ (box L).powerset, Real.exp (β * bonds L (config s))
+
+/-- The sum over the box of the correlations of σ₀ and σₓ. -/
+def susceptibility (β : ℝ) (L : ℕ) : ℝ :=
+  ∑ x ∈ box L, mean β L fun σ => spin σ 0 * spin σ x
+
+/-- The set contains 0, where every susceptibility is 1. Classically it is [0, β_c): it is
+bounded (Peierls), susceptibilities grow with β (Griffiths) and are unbounded at β_c (Simon,
+Lieb). Aizenman, Barsky and Fernández showed that magnetization starts at the same β_c. -/
+def criticalBeta : ℝ :=
+  sSup {β : ℝ | 0 ≤ β ∧ BddAbove (range (susceptibility β))}
+
+/-- The moments of μ are the limits of the box correlations at β_c. Once the box contains A,
+the correlations increase with L (Griffiths), so the limits exist and are the moments of a law.
+Moments of ±1 spins determine the law, so μ is unique. The transition is continuous (Aizenman,
+Duminil-Copin, Sidoravicius 2015), so μ is the unique Gibbs law (Lebowitz, Martin-Löf). -/
+def freeLimit (μ : Measure Spins) : Prop :=
+  ∀ A : Finset (Fin 3 → ℤ),
+    Tendsto (fun L => mean criticalBeta L fun σ => ∏ x ∈ A, spin σ x) atTop
+      (𝓝 (∫ σ, ∏ x ∈ A, spin σ x ∂μ))
+
+end Ising
+
 -- U13 critical-3d-ising-limit
-def criticalIsing (μ : Measure Spins) [IsProbabilityMeasure μ] (f₀ : Test3) : Prop :=
+def criticalIsing : Prop :=
+  ∃ μ : Measure Spins, IsProbabilityMeasure μ ∧ Ising.freeLimit μ ∧ ∀ f₀ : Test3,
   let Z := fun a => Real.sqrt (∫ σ, magnetization a f₀ σ ^ 2 ∂μ)
   let Φ := fun a f σ => magnetization a f σ / Z a
   let point := fun (a : ℝ) (x : Space3) (σ : Spins) =>
@@ -246,6 +324,8 @@ def criticalIsing (μ : Measure Spins) [IsProbabilityMeasure μ] (f₀ : Test3) 
       Tendsto (fun a => ∫ σ, Complex.exp (Complex.I * (Φ a f σ : ℂ)) ∂μ)
         (𝓝[>] 0) (𝓝 (∫ t, Complex.exp (Complex.I * (F t f : ℂ)) ∂ν))) ∧
     (∫ t, F t f₀ ^ 2 ∂ν) = 1 ∧
+    (∃ f, ∫ t, Complex.exp (Complex.I * (F t f : ℂ)) ∂ν ≠
+      (Real.exp (-(∫ t, F t f ^ 2 ∂ν) / 2) : ℂ)) ∧
     (∀ n (x : Fin n → Space3), Function.Injective x →
       Tendsto (fun a => ∫ σ, ∏ i, point a (x i) σ ∂μ) (𝓝[>] 0) (𝓝 (C n x))) ∧
     (∀ n (f : Fin n → Test3), Pairwise (fun i j => Disjoint (tsupport (f i)) (tsupport (f j))) →
@@ -443,7 +523,8 @@ def pairObservable (n : ℕ) : Mat (Sector n) :=
 end Hubbard
 
 /-- The normalized ground projector avoids choosing a state inside a degenerate
-ground space. Positive trace and H - E I ≥ 0 certify that E is the lowest energy. -/
+ground space. Positive trace and H - E I ≥ 0 certify that E is the lowest energy.
+A proof of ¬hubbardDWaveOrder answers the question in the negative. -/
 -- U12 hubbard-d-wave-order
 def hubbardDWaveOrder : Prop :=
   ∃ δ : ℝ, 0 < δ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
@@ -509,8 +590,9 @@ end ProtonDecay
 
 /-- The two left-handed spin components at rest give A I and
 W₀ I + (q⁰/m_p) W₁ (I − σz) in proton units. In particular, the spin-up
-matrix element isolates W₀. Taking the lattice proton mass to zero sets
-the continuum limit at fixed physical proton mass. -/
+matrix element isolates W₀, as CheckTargetSanity.spin_up_ratio shows.
+Taking the lattice proton mass to zero sets the continuum limit at fixed
+physical proton mass. -/
 -- U19 proton-decay-form-factor
 def protonDecayFormFactor (data : ProtonDecay.Bare → ℕ → ℕ → ProtonDecay.Correlators) : Prop :=
   ∃ bare : ℕ → ProtonDecay.Bare, ∃ s : ℕ → ProtonDecay.Measurement,
@@ -523,8 +605,7 @@ def protonDecayFormFactor (data : ProtonDecay.Bare → ℕ → ℕ → ProtonDec
       Tendsto (fun n => (s n).vacuum) atTop (𝓝 (A • (1 : Mat (Fin 2)))) ∧
       Tendsto (fun n => (s n).transition) atTop
         (𝓝 (W₀ • (1 : Mat (Fin 2)) + (k * W₁) • (1 - Qubit.σz))) ∧
-      0 < ‖W₀‖ / ‖A‖ ∧
-      Tendsto (fun n => ‖(s n).transition 0 0‖ / ‖(s n).vacuum 0 0‖) atTop (𝓝 (‖W₀‖ / ‖A‖))
+      0 < ‖W₀‖ / ‖A‖
 
 -- U6. Use a Jordan-Wigner representation of the 2L Majorana operators.
 namespace Kitaev

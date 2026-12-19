@@ -325,7 +325,7 @@ M32	Theory.Entanglement.pure_reduced_entropy	math/Entanglement.lean	The two redu
 M33	Theory.Bell.chsh_local_hidden_variables	math/Bell.lean	The local hidden-variable CHSH bound
 M34	Theory.BinaryCHSH.noisy	math/BinaryCHSH.lean	The exact CHSH threshold for a singlet mixed with white noise
 M35	Theory.Spin.little_group_massive	math/Spin.lean	A Lorentz frame fixing rest momentum acts orthogonally on space
-M36	Theory.SchrodingerMath.Potential.schrodinger	math/SchrodingerPDE.lean	Unique weak Schrödinger evolution for potentials bounded on finite time intervals
+M36	Theory.SchrodingerMath.Potential.schrodinger	math/SchrodingerPDE.lean	Unique weak Schrödinger evolution for potentials continuous in time and bounded on finite time intervals
 M37	Theory.Causality.isFrame_of_interval	math/Causality.lean	Preserving the quadratic interval preserves the Minkowski form
 M38	Theory.JointMomentum.spectral	math/JointMomentum.lean	Commuting translations admit a joint momentum measure
 M39	Theory.QuantumField.fock_commutator	math/QuantumField.lean	Creation and annihilation on polynomial Fock space obey the canonical commutator
@@ -336,7 +336,7 @@ M43	Theory.CausalFrames.boostFrames_relativity	math/CausalFrames.lean	Admissible
 M44	Theory.WightmanDomain.uniqueness	math/WightmanDomain.lean	The same vacuum data give unitarily equivalent cyclic realizations
 M45	Theory.LocalVacuumCyclicity.reeh_schlieder	math/LocalVacuumCyclicity.lean	A local family acting on the vacuum has dense span
 M46	Theory.ChargedScalarField.construction	math/ChargedScalarField.lean	A local quartic scalar field in 1+1 dimensions with a mass gap and a nonzero connected four-point function
-M47	Theory.MassiveSpinorField.locality_iff	math/MassiveSpinorField.lean	One spinor component is local iff the exchange sign is +1 and the couplings have equal magnitude
+M47	Theory.MassiveSpinorField.locality_iff	math/MassiveSpinorField.lean	A nonzero spinor component is vacuum-local exactly with the anticommutator and equal coupling magnitudes
 M48	Theory.SpinLabels.massive_iff	math/SpinLabels.lean	Two massive models are equivalent exactly when mass and spin agree
 M49	Theory.SectorLabels.massive_spin	math/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
 M50	Theory.Hydrogen.spectrum	math/Hydrogen.lean	The radial Coulomb problem has the hydrogen energy levels
@@ -406,12 +406,12 @@ P13	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	Gibbs 
 P14	Theory.LaboratoryDevices.chsh_optimum	physics/LaboratoryDevices.lean	A singlet in reconstructed product coordinates attains the quantum CHSH bound
 P15	Theory.Axioms.A25.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
 P16	Theory.OperationalEntropy.decoding	physics/OperationalEntropy.lean	Dimension and output entropy bound noisy message decoding
-P17	Theory.PhysicalConsequences.forward_cone	physics/PhysicalConsequences.lean	Forward time and an absolute speed bound give the signed cone bound
+P17	Theory.PhysicalConsequences.no_loops	physics/PhysicalConsequences.lean	Forward time and a common speed bound exclude influence loops that visit another time or place
 P18	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
-P19	Theory.ObserverReadings.spectrum	physics/ObserverReadings.lean	Repeatable energy readings and spectral lower bounds imply forward-cone support
+P19	Theory.ObserverReadings.spectrum_of_observer	physics/ObserverReadings.lean	One observer’s repeatable energy readings and spectral lower bounds imply forward-cone support
 P20	Theory.ObserverReadings.classification	physics/ObserverReadings.lean	Spectral stability gives a unique label for each irreducible particle action
 P21	Theory.HistoryStatistics.general_spin_statistics	physics/HistoryStatistics.lean	The laboratory history construction yields a conditional exchange law
-P22	Theory.MaxwellReadings.photon_moments	physics/MaxwellReadings.lean	Field covariance implies invariance of ordered photon correlations
+P22	Theory.MaxwellReadings.photon_moments	physics/MaxwellReadings.lean	Frame agreement for the interference readout gives invariant photon correlations
 P23	Theory.QEDCoulomb.inverse_alpha_bounds	physics/QEDCoulomb.lean	A permittivity interval gives a bound on inverse alpha
 P24	Theory.FieldCalibration.static_iff_light	physics/FieldCalibration.lean	With bounded-below probe spectra a static mode detects a massless gauge field
 P25	Theory.Charges.electric_beats_gravity	physics/Charges.lean	The hydrogen comparison brackets a charge scale

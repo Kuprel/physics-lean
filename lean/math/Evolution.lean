@@ -11,9 +11,9 @@ composes like time, `U (s + t) = U s * U t`, into the Schrödinger equation. Thi
 that family.
 
 Continuity in time is a regularity assumption of its own, as in `Continuity.lean`. It is not
-rule pure-state reachability of the page. pure-state reachability says that any pure state can be carried to any other along a continuous
-path of reversible changes; it says nothing about how the change brought by a wait of `t`
-depends on `t`.
+the pure-state reachability rule of the page. That rule says that any pure state can be
+carried to any other along a continuous path of reversible changes; it says nothing about
+how the change brought by a wait of `t` depends on `t`.
 
 ## Where the group law comes from
 
@@ -60,11 +60,11 @@ can always be removed. In finite dimensions there is a short proof.
 ## What is not checked
 
 The matrices `U t` are assumed to be chosen so that their entries are continuous in `t`. This
-is assumed, not derived from finite state geometry to exact bit tests or frame symmetry to the static interaction. Two points are left open. First, continuity
-in time is a regularity input of its own. pure-state reachability gives a path between two pure states.
-Continuity as a function of the waiting time requires a separate argument. Second, a physical change acts on
-rays, and that a family of rays that changes continuously has a continuous choice of matrices
-is not proved here.
+is assumed, not derived from the rules of the page. Two points are left open. First,
+continuity in time is a regularity input of its own. The pure-state reachability rule gives a
+path between two pure states. Continuity as a function of the waiting time requires a
+separate argument. Second, a physical change acts on rays, and that a family of rays that
+changes continuously has a continuous choice of matrices is not proved here.
 
 For a family that obeys the group law exactly, continuity at time zero is enough
 (`Continuity.continuous_of_continuousAt_zero`, `Continuity.schrodinger_from_continuity_at_zero`).

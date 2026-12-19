@@ -11,7 +11,7 @@ chosen in which every one of them is a rotation, possibly with a mirror flip. Se
 choice gives the state space a center that no symmetry moves. Both come from one idea. Take
 an average over the whole group of symmetries.
 
-## PreparationRules
+## Setting
 
 * `G` is a compact topological group. It is the group of reversible changes.
 * `V` is a real vector space with a dot product. The states live in it.

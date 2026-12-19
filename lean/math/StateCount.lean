@@ -66,11 +66,11 @@ end System
 weighted preparations. Independent preparations realize every product table.
 The joint table need not itself be a product.
 
-This structure bundles two assumptions. `table` and `separates` are local tomography, local
-tomography. `prepare`, that independent preparations of the parts are states of
+This structure bundles two assumptions. `table` and `separates` are local tomography.
+`prepare`, that independent preparations of the parts are states of
 the pair, is a separate assumption that local tomography does not state. It is kept for
-compatibility; `LocalTomography` and `ProductPreparations` below name the two
-parts apart, and `count_multiplies_of_parts` uses them. -/
+compatibility. `LocalTomography` and `ProductPreparations` in `LocalTomography.lean` name
+the two parts apart, and `count_multiplies_of_parts` there uses them. -/
 structure LocalTables (A B P : System) where
   table : P.Space →ₗ[ℝ] A.Space ⊗[ℝ] B.Space
   separates : InjOn table P.cone

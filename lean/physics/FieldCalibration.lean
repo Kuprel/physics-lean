@@ -59,16 +59,14 @@ open PhotonFromStability PhotonElimination PhotonAction PhotonEnergy MassiveResp
 energy probes and a lower bound on each comparison spectrum it also
 detects gauge invariance of the action and the standard heavy
 longitudinal coefficient. The heavy mass can have either sign or be zero.
-The test requires a nonzero light component. -/
+The test requires a nonzero light component. A24 supplies the floor on
+the trial energies for `static_iff_light_of_bound`. -/
 theorem static_iff_light {M g b d u v : ℝ} {G : Type*} {s : G → Set ℝ}
     (floor : A24 s) (gen : PhotonStability.EnergyProbe → G)
     (trials : PhotonSource.ProbeBounds (fun i => s (gen i)) M g b d u v) :
     (lightMode M g b d u v ∧ PhotonAction.Gauge M g b d u ∧ v = 0) ↔
-      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B := by
-  refine ⟨fun h => static_iff_light_general.mp h.1, fun h => ?_⟩
-  obtain ⟨hb,hd,hv,_⟩ := PhotonStability.restrictions (trials.floor fun i => floor (gen i))
-  exact ⟨static_iff_light_general.mpr h,
-    (PhotonAction.coefficients ..).mpr ⟨hb,hd,static_iff_zero.mp h⟩,hv⟩
+      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B :=
+  static_iff_light_of_bound (trials.floor fun i => floor (gen i))
 
 /-- A single generator can supply all six comparisons. -/
 theorem stable_example :

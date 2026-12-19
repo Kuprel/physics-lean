@@ -37,13 +37,15 @@ theorem ProbeBounds.floor (trial : ProbeBounds S M g b d u v) (lower : ∀ i, Bd
   obtain ⟨error, small, compare⟩ := trial
   exact six_comparisons lower error small compare
 
+/-- The bounds fix b, d and v and give 0 ≤ u and g² ≤ 1. The light-mode
+criterion holds for every coefficient choice. The heavy mass may have
+either sign or be zero. -/
 theorem ProbeBounds.identification (trial : ProbeBounds S M g b d u v)
-    (lower : ∀ i, BddBelow (S i)) (hm : 0 < M) :
+    (lower : ∀ i, BddBelow (S i)) :
     b = -1 ∧ d = -g ∧ v = 0 ∧ 0 ≤ u ∧ g^2 ≤ 1 ∧
       (lightMode M g b d u v ↔ u = 0) := by
-  have bound := trial.floor lower
-  obtain ⟨hb, hd, hv, hu, hg⟩ := restrictions bound
-  exact ⟨hb, hd, hv, hu, hg, massless_iff bound hm⟩
+  obtain ⟨hb, hd, hv, hu, hg⟩ := restrictions (trial.floor lower)
+  exact ⟨hb, hd, hv, hu, hg, massless_iff⟩
 
 /-- One neutral pair with a positive inverse-square signal and a screen
 that has no net effect on the source contribution. -/

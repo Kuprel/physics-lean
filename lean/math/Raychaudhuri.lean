@@ -12,10 +12,12 @@ geometric half, from one fact about curved spacetime that is taken as given.
   measuring how far along. Let `J s` be the matrix that turns the sideways separations at the
   start into the sideways separations at `s`. Then `J'' = -K J`, where `K s` is the tidal
   matrix at `s`, the curvature `R(e_a, k, e_b, k)` on two unit vectors `e` across the ray.
-  This is the structure `Deviation` below. Lean's library has no geodesics on a curved
-  spacetime, so this law is an assumption here and not a theorem. That the trace of `K` is
-  the curvature along the ray, `R(k, k)`, is proved for every light ray
-  (`screen_trace_eq_ricci`).
+  This is the structure `Deviation` below. It is a hypothesis in this file. For a pencil of
+  rays of a smooth metric, in a chart orthonormal at its starting event, it holds near that
+  event (`Rays.Pencil.deviation`). Beyond the metric and nonzero `ħ`, `G` and `κ`,
+  `Rays.jacobson_of_metric` assumes only a symmetric stress tensor and the local heat law
+  `Rays.LocalHeat`. That the trace of `K` is the curvature along the ray, `R(k, k)`, is
+  proved for every light ray (`screen_trace_eq_ricci`).
 * **The temperature of a horizon.** A horizon with surface gravity `κ` has the temperature
   `ħ κ / (2 π)`. Units are chosen so that `c = 1` and Boltzmann's constant is `1`.
 * **Entropy is a multiple of area.** A patch of horizon of area `A` hides the entropy `η A`.
@@ -30,7 +32,8 @@ geometric half, from one fact about curved spacetime that is taken as given.
 * `riccati_of_jacobi`: the matrix `B = J' J⁻¹` obeys `B' = -K - B B`.
 * `raychaudhuri`: its trace, the expansion `θ`, obeys `θ' = -tr (B B) - tr K`.
   `trace_sq_of_parts` splits `tr (B B)` into expansion, shear and twist.
-  `raychaudhuri_two` is the usual form for a bundle with two sideways directions.
+  `raychaudhuri_usual_form` is the usual form `θ' = -θ² / m - tr (σ σ) - tr (ω ω) - tr K`,
+  and `raychaudhuri_two` is its case of two sideways directions.
 * `area_rate`: the area of the bundle changes at the rate `θ` times the area.
 * `focusing`: where the bundle is parallel, `θ' = -tr K`. So `θ(s) = -ρ s` to first order,
   with `ρ = tr K`.

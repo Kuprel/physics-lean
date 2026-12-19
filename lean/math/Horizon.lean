@@ -11,9 +11,9 @@ The argument has a geometric half and an algebraic half.
 
 The geometric half says this. Take any light ray `k` through any point. The energy that flows
 along `k` and the curvature along `k` stand in one fixed ratio: `R(k, k) = κ T(k, k)`.
-That half needs the geometry of curved spacetime, which Lean's library does not have yet.
-It is not proved in this file. The file `Raychaudhuri.lean` proves it from two named
-assumptions about how neighboring light rays move.
+That half needs the geometry of curved spacetime and is not proved in this file.
+`Raychaudhuri.lean` proves it from geodesic deviation and the Clausius relation, and
+`Rays.lean` derives geodesic deviation for the light rays of a smooth metric.
 
 This file proves the algebraic half. A symmetric quantity that vanishes on every light ray is
 a multiple of the metric. So `R(k, k) = κ T(k, k)` on all light rays gives `R - κ T = f g`.

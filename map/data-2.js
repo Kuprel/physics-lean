@@ -127,7 +127,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       x: "The stabilizer of a positive rest momentum has no mixed time-space components and has mutually orthonormal spatial columns.",
       related: ["lorentz-double-cover","spin-quantization","positive-energy-classification"],
       mainProof: "math/Spin:Theory.Spin.little_group_massive" },
-    { id: "schrodinger-wave-equation", k: "pr", r: 7, c: 8.34, l: "Schrödinger|evolution in L²", n: "Schrödinger evolution in L²", t: "Unique weak Schrödinger evolution for potentials bounded on finite time intervals", s: "Step 8",
+    { id: "schrodinger-wave-equation", k: "pr", r: 7, c: 8.34, l: "Schrödinger|evolution in L²", n: "Schrödinger evolution in L²", t: "Unique weak Schrödinger evolution for potentials continuous in time and bounded on finite time intervals", s: "Step 8",
       x: "In finite-dimensional Euclidean space, assume a measurable potential continuous in time almost everywhere, with a uniform essential bound on each compact time interval. Every initial time and square-integrable state determine a unique continuous weak solution.",
       g: "The Laplacian acts on the test, so the initial state need not have classical derivatives.",
       eq: "i\\partial_t\\psi=-c\\Delta\\psi+V(t,x)\\psi",
@@ -210,7 +210,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       eq: "\\operatorname{supp}\\mu_\\psi\\subseteq\\{(0,0)\\}\\cup\\{(E,p)\\mid E\\ge 0,\\ E^2-p^2\\ge(1/16)^2\\}",
       related: ["fock-commutator","wightman-reconstruction","vacuum-cyclicity"],
       mainProof: "math/ChargedScalarField:Theory.ChargedScalarField.construction" },
-    { id: "free-spin-statistics", k: "pr", r: 9, c: 6.96, l: "Spinor exchange|at spacelike points", n: "Spinor exchange at spacelike points", t: "One spinor component is local iff the exchange sign is +1 and the couplings have equal magnitude", s: "Step 8",
+    { id: "free-spin-statistics", k: "pr", r: 9, c: 6.96, l: "Spinor exchange|at spacelike points", n: "Spinor exchange at spacelike points", t: "A nonzero spinor component is vacuum-local exactly with the anticommutator and equal coupling magnitudes", s: "Step 8",
       x: "For positive mass and at least one nonzero coupling, the spacelike vacuum contraction test for a chosen component holds exactly when the exchange parameter is +1 and ‖κ‖ = ‖λ‖.",
       g: "This is a test of the specified free spinor contraction.",
       src: ["pauli1940","weinberg1995#Sections 5.2 and 5.5"],
@@ -225,9 +225,9 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       x: "At positive mass the symmetric spin power indexed by n has n + 1 components. Rotation at rest acts by its weight phases. A full turn acts by the sign (−1)ⁿ. The frame comparison uses the signal and rod calibrations.",
       src: ["born1926","pauli1927","sakurai2020#Chapter 3"],
       mainProof: "math/SectorLabels:Theory.SectorLabels.massive_spin" },
-    { id: "forward-influence-cone", k: "pr", r: 9, c: 13, l: "Forward cone of|controlled influences", n: "Forward cone", t: "Forward time and an absolute speed bound give the signed cone bound", s: "Step 6",
-      x: "Forward elapsed time and a common finite signal-speed bound give a forward cone in every frame. The distance of each controlled influence is bounded by the same positive speed times its signed elapsed time.",
-      g: "Conversely, nonnegative distances and the signed cone bound force forward time and the absolute speed bound.",
+    { id: "forward-influence-cone", k: "pr", r: 9, c: 13, l: "No loops of|controlled influences", n: "No influence loops", t: "Forward time and a common speed bound exclude influence loops that visit another time or place", s: "Step 6",
+      x: "In every frame, two events joined by chains of controlled influences in both directions have the same time and place. Elapsed times add along a chain and the common speed bounds the displacement, so a loop cannot leave its starting time or place.",
+      g: "Each law alone allows two links to join two places in both directions. With a single link the conclusion holds while either law fails, so it gives back neither law.",
       related: ["affine-lorentz-transformations","inertial-frame-action"],
-      mainProof: "physics/PhysicalConsequences:Theory.PhysicalConsequences.forward_cone" }
+      mainProof: "physics/PhysicalConsequences:Theory.PhysicalConsequences.no_loops" }
 ]);

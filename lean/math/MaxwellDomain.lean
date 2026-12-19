@@ -65,7 +65,7 @@ open Kirchhoff
 
 variable {E B E' B' j j' : Field} {ρ ρ' : Scalar}
 
-theorem curl_local (he : Regular E) (hf : Regular E') {y : Space}
+theorem curl_local {s : ℝ} (he : Regular E) (hf : Regular E') {y : Space}
     (h : ∀ i, ∀ᶠ z in 𝓝 y, E i (s,z) = E' i (s,z)) (i : Fin 3) :
     rot E i (s,y) = rot E' i (s,y) := by
   have d (k l : Fin 3) : dir (axis k) (E l) (s,y) = dir (axis k) (E' l) (s,y) := by

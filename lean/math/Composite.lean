@@ -9,16 +9,16 @@ An observable of Bob alone is `1 ⊗ₖ B`. A joint local measurement is `A ⊗�
 
 This file checks three claims of the page.
 
-* Rule local tomography (local tomography) holds in quantum theory over the complex numbers.
+* Local tomography holds in quantum theory over the complex numbers.
   The numbers `trace (ρ * (A ⊗ₖ B))`, for Hermitian `A` and `B`, fix the state `ρ` of the pair.
   See `local_tomography_complex` and `states_fixed_by_local_statistics`. This is local tomography in matrix
   form. The cone form `StateCount.LocalTables` used by the count of Step 3 is built for
   quantum theory in `QuantumCone.quantumTables`, which imports this file.
-* Rule local tomography fails in quantum theory over the real numbers.
+* Local tomography fails in quantum theory over the real numbers.
   Two different states of a pair of real bits give the same statistics
   for every pair of local measurements. See `local_tomography_real_fails`.
-* Rule causal locality (no signalling) holds in quantum theory.
-  Whatever Alice does to her half, Bob's reduced state stays the same.
+* No signalling holds in quantum theory. If Bob does not learn Alice's outcome,
+  whatever she does to her half leaves his reduced state the same.
   See `no_signalling`, `no_signalling_unitary` and `no_signalling_probability`.
 * `ptraceA` is Bob's reduced state and `ptraceB` is Alice's. Both keep
   positivity and trace. See `ptraceA_posSemidef`, `ptraceB_posSemidef`,
@@ -40,7 +40,7 @@ noncomputable section
 
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-! ## Rule local tomography holds over the complex numbers -/
+/-! ## Local tomography holds over the complex numbers -/
 
 omit [Fintype m] [DecidableEq m] in
 /-- Every complex matrix is a Hermitian matrix plus `i` times a Hermitian matrix.
@@ -67,7 +67,7 @@ theorem trace_mul_kronecker_eq_zero (M : Matrix (m × n) (m × n) ℂ)
     Matrix.kronecker_smul, Matrix.mul_add, Matrix.mul_smul, Matrix.trace_add, Matrix.trace_smul,
     h _ _ hA₁ hB₁, h _ _ hA₁ hB₂, h _ _ hA₂ hB₁, h _ _ hA₂ hB₂, smul_zero, add_zero]
 
-/-- Rule local tomography holds in quantum theory, in its linear form.
+/-- Local tomography holds in quantum theory, in its linear form.
 A matrix on the pair that pairs to zero with every product `A ⊗ₖ B`
 of Hermitian matrices is the zero matrix.
 So products of local observables see every direction in the state space of the pair. -/
@@ -79,7 +79,7 @@ theorem local_tomography_complex (M : Matrix (m × n) (m × n) ℂ)
   rw [Matrix.single_kronecker_single, Matrix.trace_mul_single] at key
   simpa using key
 
-/-- Rule local tomography holds in quantum theory.
+/-- Local tomography holds in quantum theory.
 If two states of the pair give the same expectation for every pair of local observables,
 then they are the same state.
 Local measurements and their correlations fix the state of the pair. -/
@@ -91,7 +91,7 @@ theorem states_fixed_by_local_statistics (ρ ρ' : Matrix (m × n) (m × n) ℂ)
   intro A B hA hB
   rw [Matrix.sub_mul, Matrix.trace_sub, h A B hA hB, sub_self]
 
-/-! ## Rule local tomography fails over the real numbers -/
+/-! ## Local tomography fails over the real numbers -/
 
 /-- The real matrix of a quarter turn of the plane. It is antisymmetric.
 No real symmetric observable of one bit can see it. -/
@@ -193,7 +193,7 @@ theorem rhoMinus_posSemidef : rhoMinus.PosSemidef :=
     rw [rhoMinus_quadratic_form]
     positivity
 
-/-- Rule local tomography fails in quantum theory over the real numbers.
+/-- Local tomography fails in quantum theory over the real numbers.
 There are two different states of a pair of real bits that give the same statistics
 for every pair of local measurements.
 A real state of the pair needs 10 numbers. Local measurements supply only 9.
@@ -206,7 +206,7 @@ theorem local_tomography_real_fails :
   ⟨rhoPlus, rhoMinus, rhoPlus_ne_rhoMinus, rhoPlus_posSemidef, rhoMinus_posSemidef,
     trace_rhoPlus, trace_rhoMinus, fun A B hA _ => real_pair_same_statistics A B hA⟩
 
-/-! ## Rule causal locality: no signalling -/
+/-! ## No signalling -/
 
 /-- Bob's reduced state. Sum the state of the pair over Alice's levels. -/
 def ptraceA (ρ : Matrix (m × n) (m × n) ℂ) : Matrix n n ℂ :=
@@ -266,7 +266,7 @@ theorem trace_ptraceA_conj (K : Matrix m m ℂ) (ρ : Matrix (m × n) (m × n) �
     Matrix.trace_mul_cycle, ← Matrix.mul_kronecker_mul, Matrix.mul_one]
   exact Matrix.trace_mul_comm _ _
 
-/-- Rule causal locality holds in quantum theory: no signalling.
+/-- No signalling holds in quantum theory.
 Alice performs any measurement on her half. Its outcomes `a` have operators `K a`
 with `∑ a, (K a)ᴴ * K a = 1`. Bob does not learn the outcome.
 Then Bob's reduced state is the same as before.
@@ -590,8 +590,8 @@ theorem ptraceA_conj (UA : Matrix m m ℂ) (UB : Matrix n n ℂ) (hUA : UA * UA�
 /-- Operators on separate factors commute: `(A ⊗ 1) (1 ⊗ B) = (1 ⊗ B) (A ⊗ 1)`.
 This is an identity of Kronecker products. When Alice's operation acts on her factor only and
 Bob's on his only, the order of the two does not matter. Step 8 of the page uses it for
-far-apart experiments; that such experiments act on separate factors (rule causal locality for fields) is
-taken as given there, not proved here. -/
+far-apart experiments; that such experiments act on separate factors (causal locality for
+fields) is taken as given there, not proved here. -/
 theorem spacelike_commute (A : Matrix m m ℂ) (B : Matrix n n ℂ) :
     (A ⊗ₖ (1 : Matrix n n ℂ)) * ((1 : Matrix m m ℂ) ⊗ₖ B) =
       ((1 : Matrix m m ℂ) ⊗ₖ B) * (A ⊗ₖ (1 : Matrix n n ℂ)) := by

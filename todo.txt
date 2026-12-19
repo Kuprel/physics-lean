@@ -135,10 +135,11 @@ U16: bfss-thermal-energy
 
 U17: qed-uv-completion
   For noncompact lattice U(1) with one Wilson fermion, fixed charged mass
-  threshold m > 0 and reference distance r > 0, there exists a sequence of bare
-  parameters with spacing tending to zero and volume tending to infinity such that
-  all gauge-invariant correlators converge to a reflection-positive continuum
-  theory and 4πr²|F(r)| tends to a finite positive limit.
+  threshold m > 0 and reference distance r > 0, prove or disprove that there
+  exists a sequence of bare parameters with spacing tending to zero and volume
+  tending to infinity such that all gauge-invariant correlators converge to a
+  reflection-positive continuum theory and 4πr²|F(r)| tends to a finite positive
+  limit.
 
 U18: yang-mills-gap
   For every compact simple gauge group, prove a mass gap in a nontrivial pure
@@ -168,7 +169,7 @@ U20: qcd-confinement
   dynamical quarks of equal fixed positive renormalized mass, every finite-energy
   asymptotic particle is a colour singlet. For the zero-momentum pion and nucleon
   correlators, −log|C(t)|/t tends to a positive mass as t grows, with certified
-  bounds on the mass ratio.
+  bounds on the mass ratio to any precision.
 
 U21: cosmological-horizon
   Does a de Sitter horizon bound the number of distinguishable messages?

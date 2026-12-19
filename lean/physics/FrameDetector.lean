@@ -99,5 +99,60 @@ theorem gauge_anomaly_iff {m : ℕ} (hm : 0 < m) (q r : ℝ) :
   ⟨fun h => gauge_anomaly_cancellation D hm h.1 h.2,
     fun h => (family_test D hm q r).mpr ((charges_forced q r).mp h)⟩
 
+/-- For every allowed matter list and positive copy count, the two
+comparisons, at weak weights `u = 0` and `u = 1` with no colour background,
+force the weak and cubic hypercharge sums to vanish. In the two-parameter
+family the strong sum vanishes identically and these two sums force the
+gravitational one. Outside the family the gravitational sum can stay
+nonzero (`gravity_unseen`). -/
+theorem anomaly_sums {m : ℕ} (hm : 0 < m) {l : List Kind} (hl : AnomalyTraces.Allowed l)
+    (h₀ : probe D (copies m l) 0) (h₁ : probe D (copies m l) 1) :
+    weakSum l = 0 ∧ cubicSum l = 0 :=
+  sums_of_two_shifts D hm hl (probe.twoShifts D h₀) (probe.twoShifts D h₁)
+
+/-- The comparisons need not see the gravitational sum. Eight colourless
+left-handed weak singlets of hypercharge 1 balance one colourless
+right-handed singlet of hypercharge 2 at every volume, so every probe
+passes. The gravitational sum is 6, so `gauge_anomaly_cancellation`
+cannot drop the two-parameter family. -/
+theorem gravity_unseen :
+    let l := List.replicate 8 (⟨1,1,1,1⟩ : Kind) ++ [⟨1,1,-1,2⟩]
+    AnomalyTraces.Allowed l ∧ (∀ m u, probe D (copies m l) u) ∧ ¬ Consistent l := by
+  intro l
+  have cube (n : ℕ) (k : ℕ) : ChiralMeasure.density MeasureWard.flat n k = (k:ℝ)^3 := by
+    have band : (ChiralMeasure.band n k : ℝ) = ChiralMeasure.area n * k := by
+      have e : ChiralMeasure.area n * (k:ℝ) = (((n+1)*k : ℕ) : ℝ) := by
+        change ((n:ℝ) + 1) * k = _
+        push_cast
+        ring
+      rw [ChiralMeasure.band,abs_of_nonneg (Nat.cast_nonneg k),e,Nat.floor_natCast]
+    have area : ChiralMeasure.area n ≠ 0 := by
+      change (n:ℝ) + 1 ≠ 0
+      positivity
+    rw [ChiralMeasure.density,band,mul_div_cancel_left₀ _ area]
+    simp only [MeasureWard.flat,ChiralRegulator.index]
+    push_cast
+    ring
+  have balanced (n : ℕ) (u : ℝ) : (l.map fun k =>
+      AnomalyTraces.weights k (ChiralMeasure.density MeasureWard.flat n) 0 0 u 1).sum = 0 := by
+    have one := cube n 1
+    have two := cube n 2
+    push_cast at one two
+    simp only [l,List.map_append,List.map_replicate,List.sum_append,List.sum_replicate,
+      List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,AnomalyTraces.weights]
+    norm_num [one,two]
+  refine ⟨?_,fun m u => (gauss D _ u).mpr ?_,?_⟩
+  · intro k hk
+    simp only [l,List.mem_append,List.mem_replicate,List.mem_singleton] at hk
+    rcases hk with ⟨-,rfl⟩|rfl <;> simp
+  · apply frequently_atTop.mpr
+    intro r
+    let Q : FluxPump.Profile (Fin 1) := ⟨fun _ _ _ _ _ => 1,by intros; exact zero_le_one,by simp⟩
+    refine ⟨r,le_rfl,0,Q,FluxPump.route Q 0 _ _ _ _ ?_⟩
+    rw [ChargeTests.copies,List.map_flatten,List.map_replicate,List.sum_flatten,
+      List.map_replicate,List.sum_replicate,balanced r u,smul_zero]
+  · rintro ⟨-,-,gravity,-⟩
+    norm_num [l,gravitySum] at gravity
+
 end
 end Theory.FrameDetector

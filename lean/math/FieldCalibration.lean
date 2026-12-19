@@ -117,16 +117,19 @@ theorem static_iff_light_general {M g b d u v : ℝ} :
       ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B :=
   lightMode_iff_zero.trans static_iff_zero.symm
 
--- Preserve the original named arguments for callers of the stability result.
-set_option linter.unusedVariables false in
-/-- A homogeneous, source-free, static solution with a nonzero light
-component is enough. Its field strength can vanish. The conclusion is
-a propagating null solution with nonzero field strength. -/
+/-- With a floor on the trial energies the static test also detects gauge
+invariance of the action and the standard heavy longitudinal coefficient.
+The floor is used only for these two conclusions. The heavy mass can have
+either sign or be zero. The static solution needs a nonzero light
+component, and its field strength can vanish. -/
 theorem static_iff_light_of_bound {M g b d u v L : ℝ}
-    (bound : PremiseLinks.EnergyFloor (range (energy M g b d u v)) L) (mass : 0 < M) :
-    lightMode M g b d u v ↔
-      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B :=
-  static_iff_light_general
+    (bound : PremiseLinks.EnergyFloor (range (energy M g b d u v)) L) :
+    (lightMode M g b d u v ∧ PhotonAction.Gauge M g b d u ∧ v = 0) ↔
+      ∃ A B, A ≠ 0 ∧ extremum M g b d u v 0 0 A B := by
+  refine ⟨fun h => static_iff_light_general.mp h.1, fun h => ?_⟩
+  obtain ⟨hb,hd,hv,_⟩ := PhotonStability.restrictions bound
+  exact ⟨static_iff_light_general.mpr h,
+    (PhotonAction.coefficients ..).mpr ⟨hb,hd,static_iff_zero.mp h⟩,hv⟩
 end Light
 end
 end Theory.FieldCalibration

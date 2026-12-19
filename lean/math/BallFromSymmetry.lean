@@ -17,7 +17,7 @@ This file joins the two halves into one theorem, `bit_is_a_ball_from_symmetry`. 
 from the symmetries as they are given. It ends with a dot product `B`, a center `c` and a
 radius `r` such that the state space is exactly the set of points within distance `r` of `c`.
 
-## PreparationRules
+## Setting
 
 * `G` is a compact topological group. It is the group of reversible changes.
 * `V` is a real vector space of finite dimension. The states live in it. It comes with some
@@ -28,8 +28,7 @@ radius `r` such that the state space is exactly the set of points within distanc
 
 ## What is assumed
 
-The theorem uses the model above and
-from these hypotheses.
+The theorem starts from the setting above and from these hypotheses.
 
 * `hcont`: `ρ g v` depends continuously on `g`.
 * `hS`: every symmetry sends the state space into itself.

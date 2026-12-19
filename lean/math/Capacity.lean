@@ -3,17 +3,17 @@ import Mathlib
 /-!
 # Quantum theory passes the tests of Part one
 
-Part one of the page starts from five rules, finite state geometry to exact bit tests, and ends with the textbook theory:
+Part one of the page starts from a list of rules and ends with the textbook theory:
 states are density matrices, reversible changes are unitary matrices, and probabilities come
 from the trace rule. This file checks the other direction for some of those rules. It starts
 from the textbook theory of a system with `N` levels and proves that the rules hold.
 
 * The capacity of `N` levels. `capacity_le`: no measurement tells more than `N` pure states of
   an `N`-level system apart perfectly. `capacity_le_mixed`: the same for any states, pure or
-  mixed. `capacity_attained`, `capacity_le_mixed_attained`: `N` states can be told apart. (Rule
-  finite state geometry of the page is a different statement, that a state is fixed by finitely many numbers; see
-  `Symmetries.FiniteShape`.)
-* exact bit tests side, valid odds. `born_probability_valid`: the trace rule `P(E) = tr(ρE)` always returns
+  mixed. `capacity_attained`, `capacity_le_mixed_attained`: `N` states can be told apart. (The
+  finite state geometry rule of the page is a different statement, that a state is fixed by
+  finitely many numbers; see `Symmetries.FiniteShape`.)
+* Valid odds. `born_probability_valid`: the trace rule `P(E) = tr(ρE)` always returns
   a real number between 0 and 1. `probabilities_sum_to_one`: the chances of the outcomes of
   one measurement add up to 1.
 * Reversible changes. `unitary_keeps_states`, `unitary_keeps_probabilities`: a unitary matrix

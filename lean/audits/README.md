@@ -20,7 +20,16 @@ use their explicit named arguments.
 
 - The [supporting proofs](../evidence.tsv) distinguish an example from
   an application of the registered theorem. P5, P11 and P14 use the same
-  matrix laboratory. M58 has a compactly supported open-line example.
+  matrix laboratory. M58 has compactly supported open-line examples for
+  all regular external momenta, and for every nonzero mass one with a
+  nonzero first-order self-energy. When p and p + q lie on opposite sides
+  of the mass shell, both sides of its first-order identity are nonzero.
+  Higher orders are empty. For every nonzero mass and spacelike transfer,
+  some formal closed loop with one scalar vertex has a nonzero vertex
+  correction. Its cutoff repeats along q. For nonzero q, a closed loop
+  with a bounded cutoff has zero correction. A single electron line of
+  nonzero mass with a continuous weight is a batch only if the weight
+  vanishes on the mass shell, so Gaussian damping gives none.
   No limit removing the cutoff is proved.
 - P17 and P26 have converses for the stated tests. For P19 the converse
   constructs a preparation model. M11 and M17 have separate generator

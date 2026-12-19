@@ -312,11 +312,11 @@ is an idealization.
 noncomputable def hawking (G ℏ m : ℝ) : ℝ :=
   Unruh.kmsTemperature ℏ 1 (2 * π / Unruh.surfaceGravity 1 (2 * G * m))
 
-theorem hawking_eq (hG : 0 < G) (hm : 0 < m) :
+theorem hawking_eq {m : ℝ} (hG : 0 < G) (hm : 0 < m) :
     hawking G ℏ m = Scales.temperature G ℏ 1 1 m := by
   simpa [hawking] using Unruh.hawking_temperature G ℏ 1 1 m hG one_pos one_pos hm
 
-theorem hawking_pos (hG : 0 < G) (hh : 0 < ℏ) (hm : 0 < m) : 0 < hawking G ℏ m := by
+theorem hawking_pos {m : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hm : 0 < m) : 0 < hawking G ℏ m := by
   rw [hawking_eq hG hm]
   unfold Scales.temperature
   positivity
@@ -374,7 +374,7 @@ theorem reference_deriv (G ℏ m : ℝ) :
   push_cast
   ring
 
-theorem reference_cost (hG : 0 < G) (hh : 0 < ℏ) (hm : 0 < m) :
+theorem reference_cost {m : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hm : 0 < m) :
     (reference G ℏ M).cost G ℏ m = 1 := by
   unfold Transfer.cost
   change hawking G ℏ m * deriv (Scales.entropy G ℏ 1 1) m = 1

@@ -146,5 +146,19 @@ theorem family_of_two_shifts {m : ℕ} (hm : 0 < m) (q r : ℝ) :
     (twoShifts D (copies m (family q r)) 0 ∧ twoShifts D (copies m (family q r)) 1) ↔
       Consistent (family q r) := by
   rw [twoShifts_iff,twoShifts_iff,FluxPump.family_iff hm q r,charges_forced]
+
+/-- For any allowed matter list and a positive number of copies, the two
+tests at weak weights `u = 0` and `u = 1`, with no colour background,
+force the weak and cubic hypercharge sums to vanish. -/
+theorem sums_of_two_shifts {m : ℕ} (hm : 0 < m) {l : List Kind} (hl : AnomalyTraces.Allowed l)
+    (h₀ : twoShifts D (copies m l) 0) (h₁ : twoShifts D (copies m l) 1) :
+    weakSum l = 0 ∧ cubicSum l = 0 := by
+  have test (u : ℝ) (h : twoShifts D (copies m l) u) :
+      6*0^2 * strongSum l + 6*u^2 * weakSum l + cubicSum l = 0 :=
+    FluxPump.separate hl 0 u (FluxPump.copies hm ((twoShifts_iff D _ u).mp h))
+  have cubic : cubicSum l = 0 := by simpa using test 0 h₀
+  have weak := test 1 h₁
+  rw [cubic] at weak
+  exact ⟨by linarith,cubic⟩
 end
 end Theory.FrameDetector

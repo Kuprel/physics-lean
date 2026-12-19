@@ -2638,6 +2638,7 @@ import math.WardLine
 import math.WardRegulator
 import math.WardResidue
 import math.WardSeries
+import math.WardShell
 import math.WardSubtraction
 import math.WardTraces
 import math.WaveAxis

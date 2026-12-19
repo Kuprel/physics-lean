@@ -63,11 +63,11 @@ theorem exchange (h : E102 J) (ξ q₁ q₂ : ℝ) :
 
 open PhotonEnergy PhotonFromStability
 theorem flat {M g b d u v : ℝ}
-    (h : E102 J) (floor : A24 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
+    (h : E102 J) (floor : A24 (fun _ : Unit => Set.range (energy M g b d u v)))
     (mode : lightMode M g b d u v) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
       b = -1 ∧ d = -g ∧ v = 0 ∧ u = 0 ∧ g^2 ≤ 1 := by
-  obtain ⟨form,_,hb,hd,hv,_,hg,w⟩ := two_derivative_electromagnetism h floor heavy
+  obtain ⟨form,_,hb,hd,hv,_,hg,w⟩ := two_derivative_electromagnetism h floor
   exact ⟨form,hb,hd,hv,w.mp mode,hg⟩
 
 open LocalInertial CoordinateChange Curvature

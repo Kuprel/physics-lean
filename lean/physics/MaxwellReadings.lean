@@ -26,6 +26,13 @@ theorem photon_moments {D : Detector} (frames : Axioms.A20 (frameReadout D))
     correlation D (l.map (D.change g)) = correlation D l :=
   invariant_of_readout frames g l
 
+/-- The comparison is equivalent to covariance of the whole polynomial
+field. Its readouts compare superpositions of the vacuum and one mode. -/
+theorem photon_covariance_iff {D : Detector} :
+    Axioms.A20 (frameReadout D) ↔ ∀ g f p, transform D g (strengthField D f p) =
+      strengthField D (D.change g f) (transform D g p) :=
+  frameReadout_iff D
+
 theorem spacelike_correlations {D : Detector} {f k : Test}
     (out : E104 D) (incoming : E105 D) (sep : separated f k)
     (p l : List Test) : correlation D (p ++ f :: k :: l) = correlation D (p ++ k :: f :: l) :=

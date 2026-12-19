@@ -112,6 +112,29 @@ theorem spectrum_iff (vacuum : ℝ) :
   · intro supported
     exact ⟨_,_,additive vacuum ((ObserverParticles.support U h).mpr supported)⟩
 
+/-- The energy readings of one future observer suffice. Lorentz covariance
+of the action carries their floor to every other observer, and the joint
+spectrum lies in the forward cone. -/
+theorem spectrum_of_observer {v : Four} (hv : Observer v) (spectrumBound : A24 s)
+    (copies : A25 s vac (readingsAt U h v) prepared) :
+    ∀ x, (JointMomentum.law (translations U h) x).support ⊆ cone :=
+  (single_observer U h hv).mp ((floor_at U h v).mp (nonnegative spectrumBound copies))
+
+/-- A copy model for the readings of one observer exists exactly when the
+spectrum lies in the forward cone. The converse constructs the model. The
+forward direction is not a definitional unfolding: Lorentz covariance
+(`law_move` and `observer_boost`) carries this observer's floor to every
+other observer. -/
+theorem spectrum_of_observer_iff {v : Four} (hv : Observer v) (vacuum : ℝ) :
+    (∃ (spec : Unit → Set ℝ) (prep : ℝ → ℕ → ℝ → Prop), A24 spec ∧
+      A25 spec vacuum (readingsAt U h v) prep) ↔
+      ∀ x, (JointMomentum.law (translations U h) x).support ⊆ cone := by
+  constructor
+  · rintro ⟨_,_,bound,copies⟩
+    exact spectrum_of_observer U h hv bound copies
+  · intro supported
+    exact ⟨_,_,additive vacuum ((floor_at U h v).mpr ((single_observer U h hv).mpr supported))⟩
+
 end Particles
 end ObserverReadings
 end

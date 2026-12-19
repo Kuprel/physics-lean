@@ -136,16 +136,17 @@ theorem lightMode_iff_zero : lightMode M g b d u v ↔ u = 0 := by
     refine ⟨p,A,0,0,2,hp,by norm_num [p, A, vec4_2],(free_null_iff hp).mpr ?_⟩
     simp [ht,zero_right]
 
--- Preserve the original named arguments for callers of the stability result.
-set_option linter.unusedVariables false in
-theorem massless_iff (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
-    (hm : 0 < M) : lightMode M g b d u v ↔ u = 0 :=
+/-- The criterion `lightMode_iff_zero` under the name used by the stability
+results. It needs no energy floor and no condition on the heavy mass. -/
+theorem massless_iff : lightMode M g b d u v ↔ u = 0 :=
   lightMode_iff_zero
 
+/-- The floor fixes the derivative coefficients and the light mode fixes
+the mass term. The heavy mass may have either sign or be zero. -/
 theorem photon (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
-    (hm : 0 < M) (wave : lightMode M g b d u v) :
+    (wave : lightMode M g b d u v) :
     MasslessPhoton (Real.sqrt u) ∧ Gauge M g b d u ∧ v = 0 := by
-  have h := (massless_iff floor hm).mp wave
+  have h := massless_iff.mp wave
   obtain ⟨hb, hd, hv, _, _⟩ := restrictions floor
   exact ⟨by simp [MasslessPhoton, h], (coefficients ..).mpr ⟨hb, hd, h⟩, hv⟩
 
@@ -187,8 +188,8 @@ theorem electromagnetic_limit {c : ℝ} {G : Subgroup (Equiv.Perm Events)}
       (∃ B, extremum M g b d u v (transport Λ k) (transport Λ J) (transport Λ A) B) ∧
       ‖transport Λ J - leading (transport Λ k) (transport Λ A)‖ ≤
         g^2 * E^2 / (M^2 - E^2) * ‖leading (transport Λ k) (transport Λ A)‖ := by
-  have hm := (photon floor h.mass wave).1
-  have hu := (massless_iff floor h.mass).mp wave
+  have hm := (photon floor wave).1
+  have hu := massless_iff.mp wave
   obtain ⟨_, hc, hs, _⟩ := from_floor floor h J A sol
   rw [hu, zero_smul, add_zero] at hs
   refine ⟨hm, equation, (match_iff h.mass g 1 0 0).mpr (sub_zero _), hc, hs, ?_⟩
