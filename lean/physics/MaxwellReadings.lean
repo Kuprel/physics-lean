@@ -15,13 +15,13 @@ theorem spacetime_action {D : Detector} (tests : E106 D) :
 
 /-- Compare the same bounded binary experiment in each frame. The mode
 laws are consequences of that comparison. -/
-theorem mode_laws {D : Detector} (frames : Axioms.A22 (frameReadout D))
+theorem mode_laws {D : Detector} (frames : Axioms.A20 (frameReadout D))
     (g : Lifted) (f : Test) :
     D.emit (D.change g f) = D.carry g (D.emit f) ∧
       ∀ v, D.absorb (D.change g f) (D.carry g v) = D.absorb f v :=
   recover_modes frames g f
 
-theorem photon_moments {D : Detector} (frames : Axioms.A22 (frameReadout D))
+theorem photon_moments {D : Detector} (frames : Axioms.A20 (frameReadout D))
     (g : Lifted) (l : List Test) :
     correlation D (l.map (D.change g)) = correlation D l :=
   invariant_of_readout frames g l

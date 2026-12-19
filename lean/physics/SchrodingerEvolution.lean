@@ -13,15 +13,15 @@ variable {F : ℕ → System.{0}} (O : Family F)
 /-- The finite chart is given. Its tests identify states, and it supplies
 the finite-rank factorization needed for continuity. -/
 theorem solve_clock {N : ℕ} (hn : 1 ≤ N)
-    (D : ℝ → (O N).changesˣ) (stationary : A22 (readings D))
-    (measurable : A25.readings (O N) (fun t => operator (O N) (interval D 0 t)))
+    (D : ℝ → (O N).changesˣ) (stationary : A20 (readings D))
+    (measurable : A23.readings (O N) (fun t => operator (O N) (interval D 0 t)))
     (C : (F N).Space →ₗ[ℝ] Matrix (Fin N) (Fin N) ℂ) (hc : Identifies (O N) C) :
     ∃ W H, Solution (O N) D C W H :=
   (solution_iff D hn hc).mpr ⟨stationary, measurable⟩
 
 variable {N : ℕ} (hn : 1 ≤ N) (model : Reconstructed O N) (D : ℝ → (O N).changesˣ)
-    (stationary : A22 (readings D))
-    (measurable : A25.readings (O N) (fun t => operator (O N) (interval D 0 t)))
+    (stationary : A20 (readings D))
+    (measurable : A23.readings (O N) (fun t => operator (O N) (interval D 0 t)))
 include hn model stationary measurable
 
 /-- Apply the derived finite model to a single isolated clock. -/
@@ -61,17 +61,16 @@ theorem schrodinger_equation
     (bitClosed : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
-    (complete : BitCompleteness (O 2)) (idle : IdleExtensions (tables L₀) O)
-    (spectators : RegisterAction O d)
-    (omissions : TestExtension.Embeddings O) (nested : A21.finite O)
+    (complete : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
+    (omissions : TestExtension.Embeddings O) (nested : A19.finite O)
     {N : ℕ} (hn : 1 ≤ N) (paths : ℝ → (O N).changesˣ)
-    (stationary : A22 (readings paths))
-    (measurable : A25.readings (O N) (fun t => operator (O N) (interval paths 0 t))) :
+    (stationary : A20 (readings paths))
+    (measurable : A23.readings (O N) (fun t => operator (O N) (interval paths 0 t))) :
     ∃ C W H, Solution (N := N) (O N) paths C W H ∧
       ∀ ψ : Fin N → ℂ, ∀ t : ℝ,
         HasDerivAt (fun s => W s *ᵥ ψ) (-(Complex.I • (H *ᵥ (W t *ᵥ ψ)))) t := by
   have model := (finite_quantum_reconstruction D pairClosed sequence cells
-    bitClosed bitMotion pairMotion complete idle spectators omissions nested).2 N hn
+    bitClosed bitMotion pairMotion complete slots omissions nested).2 N hn
   exact equation_of_chart O hn model paths stationary measurable
 
 end FiniteData.Normalized

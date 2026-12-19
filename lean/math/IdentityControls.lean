@@ -1,4 +1,5 @@
 import math.TestExtension
+import math.IdlePlacement
 import math.BitTestLimits
 
 /-!
@@ -58,5 +59,15 @@ theorem failure : ¬ Reconstructed (restrict O) 2 := by
 /-- In this concrete family every density matrix and every bounded
 linear probability rule is available. -/
 abbrev lab := restrict family
+/-- Pair access still has a device to route, even at the smallest width. -/
+theorem access (T : Tables F) (b : Sites F) (J : PairWigner.Chart) :
+    IdlePlacement.PairAccess T (restrict O) b ⊥ J := by
+  intro n _ j hj R hr
+  obtain rfl : R = 1 := Subgroup.mem_bot.mp hr
+  refine ⟨1,(restrict O _).changes.one_mem,?_⟩
+  intro a ha B hB eq x hx
+  have h := PairGates.point_inj (J := J) (PairGroup.product_mem (ha 0) (ha j)) hB eq
+  exact hx.trans ((LocalExperiments.split_product hj a).trans (congrArg _ h))
+
 end
 end Theory.IdentityControls

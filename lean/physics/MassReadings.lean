@@ -13,11 +13,11 @@ variable {F X : Type*}
 
 namespace MassReadings
 variable {D : Experiment F X Space}
-  (same : A22 D.prob) (records : EventLocality D)
+  (same : A20 D.prob) (records : EventLocality D)
   (gap : Gap D) (trials : TripReplay D)
-  (compare : A22 (rodProbe D))
+  (compare : A20 (rodProbe D))
   {m : ℝ} {S : Event → ℝ}
-  (agree : A22 (clockProbe D S)) (meas : A25 (fun t => S (0,t)))
+  (agree : A20 (clockProbe D S)) (meas : A23 (fun t => S (0,t)))
   (clock : RestAction D m S)
 
 local notation "obs" => charts same records gap trials
@@ -46,7 +46,7 @@ theorem proper_time {u : Event} (hu : BeforeC D.limit 0 u) :
   have eq : S u = S v := by
     have d : obs i y - obs i x = u := by rw [hx,hy,sub_zero]
     rw [← d]
-    exact (A22.partial_iff (timed D) (timeValue D S)).mp agree i j (x,y) hi hj
+    exact (A20.partial_iff (timed D) (timeValue D S)).mp agree i j (x,y) hi hj
   have inv := intervals same records gap trials compare (by simp) g hg (obs i x) (obs i y)
   rw [move,move,hx,hy,sub_zero] at inv
   change minkC D.limit v v = _ at inv

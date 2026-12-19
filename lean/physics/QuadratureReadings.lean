@@ -9,7 +9,7 @@ noncomputable section
 /-- Both descriptions use the same binary measurement with the same
 reference amplitude. Only the description changes. -/
 def same (x y : ℂ) : Prop :=
-  A22 (fun b : Bool => read (if b then x else y))
+  A20 (fun b : Bool => read (if b then x else y))
 
 theorem equal {x y : ℂ} (h : same x y) : x = y :=
   read_iff.mp (h true false)

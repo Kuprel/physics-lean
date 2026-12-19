@@ -23,7 +23,7 @@ is needed. Its parametrization need not be injective. -/
 def ZeroFaces (O : QuantumTheory.Family F) : Prop :=
   ∀ e ∈ (O 2).effects, ∀ p ∈ (O 2).effects, (∀ x ∈ (O 2).states, p x = 1 - e x) →
     ∀ x ∈ (O 2).states, e x = 0 → ∀ y ∈ (O 2).states, e y = 1 →
-    ∃ j, Axioms.A18 (O 1) (O 2) p j
+    ∃ j, Axioms.A16 (O 1) (O 2) p j
 
 theorem of_faces (O : QuantumTheory.Family F) (rem : MeasurementMixtures.Faces O) :
     ZeroFaces O := by

@@ -115,5 +115,55 @@ theorem missing_limit : ¬ IsClosed (range (coords punctured probe)) := by
   rw [k.closure_eq] at hz
   exact lt_irrefl _ hz.1
 
+/-- Distinguish a zero reading from a fixed positive reading. -/
+def flag (q : Probability) (x : Bool) : Probability := if x then q else low
+
+theorem flag_injective {q : Probability} (pos : 0 < q.val) :
+    Function.Injective (fun b => (flag q b).val) := by
+  intro b c h
+  cases b <;> cases c <;> simp [flag,low,pos.ne,pos.ne'] at *
+
+/-- The two bits are the outcomes conditional on a fair coin. The
+unconditional frequency forgets their order. The joint cell remembers it. -/
+def ordered : Experiment Unit (Bool × Bool) (Bool × Bool) Unit Unit where
+  left _ := ()
+  right := id
+  read _ _ := 1/2
+  bit b _ := ((flag high b.1).val + (flag high b.2).val) / 2
+  both z _ _ := (flag high z.1).val / 2
+  probLeft _ _ := by norm_num
+  probBit b _ := by
+    obtain ⟨h,k⟩ := (flag high b.1).property
+    obtain ⟨u,v⟩ := (flag high b.2).property
+    constructor <;> linarith
+  yes z _ _ := by
+    obtain ⟨h,k⟩ := (flag high z.1).property
+    constructor <;> linarith
+  no z _ _ := by
+    obtain ⟨h,k⟩ := (flag high z.2).property
+    simp only [id_eq]
+    constructor <;> linarith
+
+theorem ordered_ext (z w : Bool × Bool)
+    (h : ordered.bit z = ordered.bit w) (k : ordered.both z = ordered.both w) : z = w := by
+  have inj := flag_injective (q := high) zero_lt_one
+  have total := congrFun h ()
+  have yes := congrFun (congrFun k ()) ()
+  simp only [ordered] at total yes
+  exact Prod.ext (inj (by linarith)) (inj (by linarith))
+
+/-- The right event either never occurs or coincides with the fair
+left event. No right preparation has probability one. -/
+def correlated : Experiment Unit Bool Bool Unit Unit where
+  left _ := ()
+  right := id
+  read _ _ := 1/2
+  bit b _ := (flag half b).val
+  both z _ _ := (flag half z).val
+  probLeft _ _ := by norm_num
+  probBit b _ := (flag half b).property
+  yes z _ _ := by cases z <;> norm_num [flag,low,half]
+  no z _ _ := by norm_num
+
 end
 end Theory.BinaryExperiments

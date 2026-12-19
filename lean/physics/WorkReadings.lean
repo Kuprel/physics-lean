@@ -16,14 +16,14 @@ namespace WorkReadings
 
 /-- The spectrum can be open. A single fixed comparison tolerance
 already suffices to exclude a negative quadratic direction. -/
-theorem stable (floor : A26 s) (work : conservative B W)
+theorem stable (floor : A24 s) (work : conservative B W)
     (test : ∀ x, ∀ ε : ℝ, 0 < ε → ∃ e ∈ s g, e ≤ vac + (W x - W 0) + ε) :
     Stable B :=
   stable_of_lower work (TrialBounds.lower_of_approximation (f := fun x => W x - W 0)
     (floor g) test)
 
 theorem stable_quadratic_energy
-    (floor : A26 (fun _ : Unit => range (fun x => W x - W 0))) (lab : WorkCalibration B W F) :
+    (floor : A24 (fun _ : Unit => range (fun x => W x - W 0))) (lab : WorkCalibration B W F) :
     Stable B ∧ (∀ x, W x - W 0 = inner ℝ (B x) x) ∧
     (∀ u, 0 ≤ u → ∀ x, F u x = B x - u • x) :=
   ⟨stable_of_lower lab.1 (floor ()), diagonal lab.1, fun _ hu => kinetic lab.2 hu⟩
@@ -32,7 +32,7 @@ theorem stable_quadratic_energy
 zero modes, is the sum of the convergent series on the entire
 interval from zero to half the gap in squared frequency. -/
 theorem heavy_mass_expansion [FiniteDimensional ℝ E]
-    (floor : A26 (fun _ : Unit => range (fun x => W x - W 0)))
+    (floor : A24 (fun _ : Unit => range (fun x => W x - W 0)))
     (lab : WorkCalibration B W F)
     (x : Massive B) {z : ℝ} (hz : z ∈ Icc (0:ℝ) 1) :
     let H := sector B (stable_quadratic_energy floor lab).1

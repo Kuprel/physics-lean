@@ -18,8 +18,8 @@ open ComponentReadings (up down indices)
 namespace ComponentReadings
 variable {P : Panel ι F E n} {z : State A} (d : ComponentMeasurements L z P)
   {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ι → ℝ → ℕ → ℝ → Prop}
-  (a22 : A26 s)
-  (copies : ∀ i, A27 s vac (ObserverReadings.windows (P.μ i)) (prep i))
+  (spectrumBound : A24 s)
+  (copies : ∀ i, A25 s vac (ObserverReadings.windows (P.μ i)) (prep i))
 
 include d in
 theorem involution : Function.Involutive P.adj := by
@@ -62,21 +62,21 @@ theorem second (i f) : (z.mean (star (L.source i f) * L.source i f)).re =
   exact tendsto_nhds_unique (d.read i f) (cover.integral_tendsto_of_countably_generated
     (finite d i f))
 
-def packets (d : ComponentMeasurements L z P) (a22 : A26 s)
-    (copies : ∀ i, A27 s vac (ObserverReadings.windows (P.μ i)) (prep i))
+def packets (d : ComponentMeasurements L z P) (spectrumBound : A24 s)
+    (copies : ∀ i, A25 s vac (ObserverReadings.windows (P.μ i)) (prep i))
     (i) : Packets E (up P i) (down P i) := by
   have bounds := (SpectralBudgets.growth_iff
-    (ObserverReadings.positivity a22 (copies i))).mp (d.budget i)
+    (ObserverReadings.positivity spectrumBound (copies i))).mp (d.budget i)
   letI := bounds.1
   let boost (x : ℝ) : E →ₗᵢ[ℝ] E :=
     ⟨P.boost i x,fun v => (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (d.preserve i x v)⟩
-  exact ObserverReadings.packets a22 (copies i) bounds.2 (P.state i)
+  exact ObserverReadings.packets spectrumBound (copies i) bounds.2 (P.state i)
     (d.intensity i) boost (d.calibrated i)
 
 variable (w : HistoryReadings.Presentation L) (T : Translates z (histories w))
 
-def components (w : HistoryReadings.Presentation L) (d : ComponentMeasurements L z P) (a22 : A26 s)
-    (copies : ∀ i, A27 s vac (ObserverReadings.windows (P.μ i)) (prep i)) :
+def components (w : HistoryReadings.Presentation L) (d : ComponentMeasurements L z P) (spectrumBound : A24 s)
+    (copies : ∀ i, A25 s vac (ObserverReadings.windows (P.μ i)) (prep i)) :
     Components z (histories w) E n where
   adj := P.adj
   «conj» := P.reverse
@@ -84,12 +84,12 @@ def components (w : HistoryReadings.Presentation L) (d : ComponentMeasurements L
   up := up P
   down := down P
   rank := rank P
-  packets := packets d a22 copies
+  packets := packets d spectrumBound copies
   fourier := P.fourier
   second := second d
   finite := finite d
 
-local notation "M₀" => multiplet z (histories w) T (components w d a22 copies)
+local notation "M₀" => multiplet z (histories w) T (components w d spectrumBound copies)
 
 theorem interacting_field_model :
     let M := M₀
@@ -108,9 +108,9 @@ namespace ComponentReadings
 variable {P : Panel ι F E n} {z : State A} (w : HistoryReadings.Presentation L)
   (T : Translates z (histories w)) (d : ComponentMeasurements L z P)
   {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ι → ℝ → ℕ → ℝ → Prop}
-  (a22 : A26 s)
-  (copies : ∀ i, A27 s vac (ObserverReadings.windows (P.μ i)) (prep i))
-local notation "M₀" => multiplet z (histories w) T (components w d a22 copies)
+  (spectrumBound : A24 s)
+  (copies : ∀ i, A25 s vac (ObserverReadings.windows (P.μ i)) (prep i))
+local notation "M₀" => multiplet z (histories w) T (components w d spectrumBound copies)
 
 theorem spacelike_field_tests {i} (h : SpacelikeProbes L z P i) :
     ∃ v, (M₀).X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests (field M₀) i) := by

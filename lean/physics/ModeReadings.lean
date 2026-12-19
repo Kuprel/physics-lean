@@ -25,7 +25,7 @@ theorem free_field_modes (w : κ ≠ 0 ∨ l ≠ 0)
 
 theorem exchange (w : κ ≠ 0 ∨ l ≠ 0)
     (lab : TaggedExperiment R K Ω (kernel q) κ l (sign q) ζ)
-    (forward : A23 R.dt) (record : FieldDetection R K) (speed : A24 R.dt R.dist)
+    (forward : A21 R.dt) (record : FieldDetection R K) (speed : A22 R.dt R.dist)
     (hz : ζ = 1 ∨ ζ = -1) :
     Microcausal (signal q ζ) ∧ ζ * sign q = -1 ∧ ‖κ‖ = ‖l‖ := by
   apply TaggedReadings.exchange R K Ω lab forward record speed (free_field_modes q w lab).1

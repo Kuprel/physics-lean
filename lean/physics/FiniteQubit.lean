@@ -16,7 +16,7 @@ variable {F : ℕ → System} (m : Measurements F)
     (closed : ClosedControls ρ) (motion : PureTransport ρ m.reduction.states)
     (complete : BitCompleteness (observed m.D 2)) (records : JointOutcomes.Available m.D)
     (faces : MeasurementMixtures.Faces (observed m.D))
-    (idle : IdleExtensions (tables m.L) (observed m.D))
+    (idle : IdlePair (tables m.L) (observed m.D))
 
 include impl closed motion complete records faces idle
 
@@ -65,10 +65,10 @@ variable
       A3 (O (k*2)) (JointOutcomes.table (labs O d a1 a7 a8 a3 a9) hk (by decide) e f))
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables (labs O d a1 a7 a8 a3 a9)) O)
-    (omissions : TestExtension.Embeddings O) (nested : A21.finite O)
+    (a6 : BitCompleteness (O 2)) (idleRule : IdlePair (tables (labs O d a1 a7 a8 a3 a9)) O)
+    (omissions : TestExtension.Embeddings O) (nested : A19.finite O)
 
-include p a4 a5 cells a10 bitMotion a6 a12
+include p a4 a5 cells a10 bitMotion a6 idleRule
 
 set_option maxHeartbeats 650000 in
 /-- Construct the chart and the bit group from the laboratory. The only
@@ -83,7 +83,7 @@ theorem three_dimensional_bit_ball (faces : MeasurementMixtures.Faces O) :
     recorded_outcomes O d a1 a7 a8 a3 a9 cells
   have h := m.three_dimensional_bit_ball ρ (fun g => (closed.2 _).mpr ⟨g,rfl⟩)
     closed.1 (bitMotion m ρ orig closed) (by rw [orig]; exact a6)
-    records (by rw [orig]; exact faces) (by rw [orig]; exact a12)
+    records (by rw [orig]; exact faces) (by rw [orig]; exact idleRule)
   rwa [orig] at h
 
 /-- The same measured preparations and tests have the qubit trace rule. -/
@@ -91,7 +91,7 @@ theorem bloch_ball_qubit (faces : MeasurementMixtures.Faces O) :
     ∃ K : (F 2).Space →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3),
       BitBall.Represents (O 2) K ∧ BitBall.QubitReadings (O 2) K := by
   obtain ⟨K,ball⟩ := three_dimensional_bit_ball O d a1 a7 a8 a3 a9 p a4 a5
-    cells a10 bitMotion a6 a12 faces
+    cells a10 bitMotion a6 idleRule faces
   exact ⟨K,ball,ball.qubit⟩
 
 include pairClosed omissions nested
@@ -102,10 +102,10 @@ theorem measured_apparatus :
       observed s.m.D = O ∧ ∀ a b ha hb, (s.m.T a b ha hb).table = d.table a b := by
   exact apparatus_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
     (ClosedControls.devices.inverse pairClosed a1 a9) cells a10 bitMotion
-    a6 a12 ((TestExtension.embeddings_iff O nested).mp omissions) nested
+    a6 idleRule ((TestExtension.embeddings_iff O nested).mp omissions) nested
 
 local notation "apparatusExists" => measured_apparatus O d a1 a7 a8 a3 a9 p a4 a5
-  pairClosed cells a10 bitMotion a6 a12 omissions nested
+  pairClosed cells a10 bitMotion a6 idleRule omissions nested
 
 open TwoBits
 

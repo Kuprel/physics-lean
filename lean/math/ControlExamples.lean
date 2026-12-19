@@ -22,6 +22,21 @@ def scales : ℝˣ →* (ℝ →L[ℝ] ℝ) where
   map_one' := by simp
   map_mul' u v := by apply ContinuousLinearMap.ext; intro x; simp [mul_assoc,mul_left_comm]
 
+/-- Every positive gain is reachable continuously from the identity,
+even though the complete family of gains is not closed. -/
+theorem scales_joined {a : ℝ} (ha : 0 < a) :
+    ∃ g : range scales, Joined (⟨1,1,map_one scales⟩ : range scales) g ∧ g.val 1 = a := by
+  let k : ℝ → range scales := fun t =>
+    ⟨Real.exp t • (1 : ℝ →L[ℝ] ℝ),Units.mk0 _ (Real.exp_pos t).ne',rfl⟩
+  have cont : Continuous k :=
+    (Real.continuous_exp.smul continuous_const).subtype_mk _
+  have h : k 0 = ⟨1,1,map_one scales⟩ := by
+    apply Subtype.ext
+    simp [k]
+  refine ⟨k (Real.log a),?_,by simp [k,Real.exp_log ha]⟩
+  rw [← h]
+  exact (PathConnectedSpace.joined 0 (Real.log a)).map cont
+
 theorem scales_nonclosed : ¬ IsClosed (range scales) := by
   intro h
   have lim : Tendsto (fun x : ℝ => x • (1 : ℝ →L[ℝ] ℝ)) (𝓝[>] 0) (𝓝 0) := by

@@ -52,7 +52,7 @@ variable {M g b d u v : ℝ}
 
 /-- One bound on the trial energies suffices, whether obtained directly,
 from approximate comparisons at a fixed generator, or by repeatability. -/
-theorem trial_floor (floor : A26 (fun _ : Unit => range (energy M g b d u v))) :
+theorem trial_floor (floor : A24 (fun _ : Unit => range (energy M g b d u v))) :
     ∃ L, PremiseLinks.EnergyFloor (range (energy M g b d u v)) L := by
   obtain ⟨L,h⟩ := floor ()
   exact ⟨L,fun _ hx => h hx⟩
@@ -60,7 +60,7 @@ theorem trial_floor (floor : A26 (fun _ : Unit => range (energy M g b d u v))) :
 /-- The local equation and the energy test concern different experiments.
 The static light mode still requires a zero light mass. -/
 theorem two_derivative_electromagnetism (h : E102 J)
-    (floor : A26 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M) :
+    (floor : A24 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
     (∀ (R : Type) [CommRing R] [Algebra ℝ R] (δ : Fin 4 → Derivation ℝ R R)
       (p : R →ₐ[ℝ] ℝ) (x : Fin 4 → R), Coordinates δ x → Calibrated δ p x (law J)) ∧
@@ -75,7 +75,7 @@ theorem derivative_flux : E102 derivativeProbe := by
   exact flux_limit diff b
 
 theorem example_trials (u : ℝ) (hu : 0 ≤ u) :
-    (∃ J, E102 J) ∧ A26 (fun _ : Unit => range (energy 1 0 (-1) (-0) u 0)) :=
+    (∃ J, E102 J) ∧ A24 (fun _ : Unit => range (energy 1 0 (-1) (-0) u 0)) :=
   ⟨⟨_,derivative_flux⟩,fun _ => ⟨0,fun e he =>
     PhotonStability.suffices_for_floor (g := 0) 1 hu (by norm_num) e he⟩⟩
 end VectorReadings

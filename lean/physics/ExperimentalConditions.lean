@@ -107,7 +107,7 @@ def E7 (D : Experiment F X E) : Prop :=
 
 /-- A shared record experiment. Distinct events can be told apart
 somewhere. A local handoff and a relay of possible transfers are possible.
-Frame independence of the probabilities is the general A22 predicate. -/
+Frame independence of the probabilities is the general A20 predicate. -/
 structure EventLocality (D : Experiment F X E) : Prop where
   separate : E5 D
   handoff : E6 D
@@ -954,7 +954,7 @@ structure PhotonReadings (D : Detector) : Prop where
   emission : E104 D
   absorption : E105 D
   strength : E106 D
-  frames : Axioms.A22 (frameReadout D)
+  frames : Axioms.A20 (frameReadout D)
 end
 
 /-! ## The measured particle family -/

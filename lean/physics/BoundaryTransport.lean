@@ -12,7 +12,7 @@ open Holography (brownHenneaux)
 variable {I X : Type*} {R : Experiment I X ℝ} {L : ℝ}
 
 variable (records : EventLocality R)
-    (bound : A24 R.elapsed R.distance) (trials : TripReplay R)
+    (bound : A22 R.elapsed R.distance) (trials : TripReplay R)
     (hL : 0 < L) (F : Profile × Profile) (i : I) (z : X) (r u : ℝ) (hu : 0 < u)
 include records bound trials hL hu
 

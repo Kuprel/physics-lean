@@ -24,16 +24,6 @@ def PairTransport : Prop :=
   observed s.m.D = O → (∀ a b ha hb, (s.m.T a b ha hb).table = d.table a b) →
   ∀ K, Coordinates s.model K → PairOperators.FromPole (s.model.states K) (s.model.changes K)
 
-/-- The same two-port operation at each compatible register orientation. -/
-def RegisterAction : Prop :=
-  ∀ s : Apparatus.{0} F (O 2).changesˣ (O 4).changesˣ,
-  observed s.m.D = O → (∀ a b ha hb, (s.m.T a b ha hb).table = d.table a b) →
-  ∀ K, Coordinates s.model K → ∀ J, PairGates.Orientation J →
-    ⇑J '' s.model.states K = TwoBits.qubitPairs →
-    A16 (tables s.m.L) (observed s.m.D)
-      (SiteAxes.sites s.m.reduction.chart s.m.reduction.shape.2 K J)
-      (s.model.changes K) J
-
 variable (a1 : WeightedPreparations O d) (a7 : JointPreparations O d)
   (a8 : PortConditioning O d) (a3 : JointFrequencies O d) (a9 : WeightedTomography O d)
 local notation "D₀" => devices O d a1 a7 a8 a3 a9
@@ -88,8 +78,8 @@ theorem apparatus_of_reversible_pair
       A3 (O (k*2)) (JointOutcomes.table L₀ hk (by decide) e f))
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables L₀) O)
-    (omissions : TestExtension.Subspaces O) (nested : A21.finite O) :
+    (a6 : BitCompleteness (O 2)) (idle : IdlePair (tables L₀) O)
+    (omissions : TestExtension.Subspaces O) (nested : A19.finite O) :
     ∃ s : Apparatus.{0} F (O 2).changesˣ (O 4).changesˣ,
       observed s.m.D = O ∧ ∀ a b ha hb, (s.m.T a b ha hb).table = d.table a b := by
   obtain ⟨c,ρ,closed⟩ := ReferenceBit.centered R₀ (same O d a1 a7 a8 a3 a9) a10
@@ -99,7 +89,7 @@ theorem apparatus_of_reversible_pair
     recorded_outcomes O d a1 a7 a8 a3 a9 cells
   let s := FiniteControls.apparatus m (by rw [original]; exact a6) records ρ
     (by rw [original]; exact invertible)
-    closed (bitMotion m ρ original closed) (by rw [original]; exact a12)
+    closed (bitMotion m ρ original closed) (by rw [original]; exact idle)
     (by rw [original]; exact omissions) (by rw [original]; exact nested)
   exact ⟨s,original,fun _ _ _ _ => rfl⟩
 
@@ -113,17 +103,25 @@ theorem reconstruction_of_reversible_pair
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables L₀) O)
-    (a13 : RegisterAction O d)
-    (omissions : TestExtension.Subspaces O) (nested : A21.finite O) :
+    (a6 : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
+    (omissions : TestExtension.Subspaces O) (nested : A19.finite O) :
     (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   obtain ⟨s,eq,matched⟩ := apparatus_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
-    invertible cells a10 bitMotion a6 a12 omissions nested
+    invertible cells a10 bitMotion a6 (slots 0) omissions nested
+  have tables_eq : tables s.m.L = tables L₀ := by
+    funext a b ha hb
+    have equal (P Q : LocalTables (F a) (F b) (F (a*b))) (e : P.table = Q.table) : P = Q := by
+      cases P
+      cases Q
+      dsimp only at e
+      cases e
+      rfl
+    exact equal _ _ (matched a b ha hb)
   let E : Experiments F (O 2).changesˣ (O 4).changesˣ := {
     toApparatus := s
     before := by rw [eq]; exact a2
     pairMotion := pairMotion s eq matched
-    on_register := a13 s eq matched }
+    wider := by rw [eq,tables_eq]; exact slots.wider }
   obtain ⟨dim,levels⟩ := Reconstruction.quantum_theory E
   constructor
   · change Module.finrank ℝ E.m.Space = 3 at dim
@@ -145,13 +143,12 @@ theorem finite_quantum_reconstruction
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables L₀) O)
-    (a13 : RegisterAction O d)
-    (omissions : TestExtension.Embeddings O) (nested : A21.finite O) :
+    (a6 : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
+    (omissions : TestExtension.Embeddings O) (nested : A19.finite O) :
     (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   exact reconstruction_of_reversible_pair O d a1 a7 a8 a3 a9 p a4 a5
     (ClosedControls.devices.inverse pairClosed a1 a9) a2 cells a10 bitMotion pairMotion
-    a6 a12 a13 ((TestExtension.embeddings_iff O nested).mp omissions) nested
+    a6 slots ((TestExtension.embeddings_iff O nested).mp omissions) nested
 end FiniteData
 end
 end Theory

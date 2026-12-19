@@ -63,7 +63,7 @@ theorem exchange (h : E102 J) (ξ q₁ q₂ : ℝ) :
 
 open PhotonEnergy PhotonFromStability
 theorem flat {M g b d u v : ℝ}
-    (h : E102 J) (floor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
+    (h : E102 J) (floor : A24 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
     (mode : lightMode M g b d u v) :
     PhysicalInputs.VectorEquation (response J) 1 (-1) 0 ∧
       b = -1 ∧ d = -g ∧ v = 0 ∧ u = 0 ∧ g^2 ≤ 1 := by

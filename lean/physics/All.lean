@@ -72,6 +72,8 @@ import physics.HistoryStatistics
 import physics.HorizonCalibration
 import physics.HorizonReadings
 import physics.IdentityControls
+import physics.IdleEquivalence
+import physics.IdlePlacement
 import physics.InteriorReadings
 import physics.JointOutcomes
 import physics.JointReadings
@@ -87,6 +89,7 @@ import physics.LaboratorySpectra
 import physics.LehmannReadings
 import physics.LightReadings
 import physics.LineUncertainty
+import physics.LocalIndependence
 import physics.LocalTableActions
 import physics.LocalVacuumCyclicity
 import physics.MassBins
@@ -108,12 +111,14 @@ import physics.MetricReadings
 import physics.MirrorReadout
 import physics.ModeApplications
 import physics.ModeReadings
+import physics.NestedOmissions
 import physics.NormalizedLaboratories
 import physics.NormalizedReconstruction
 import physics.ObservableControls
 import physics.ObservableReconstruction
 import physics.ObservedTurns
 import physics.ObserverReadings
+import physics.OmissionConditions
 import physics.OneLevel
 import physics.OperationConditions
 import physics.OperationalConsequences
@@ -145,9 +150,16 @@ import physics.Reconstruction
 import physics.ReconstructionObstruction
 import physics.RecordSignals
 import physics.ReducedLaboratories
+import physics.RegisterAscent
 import physics.RegisterCalibration
+import physics.RegisterConditions
+import physics.RegisterDescent
+import physics.RegisterExtension
+import physics.RegisterOmissions
 import physics.RegisterProbes
 import physics.RegisterReadout
+import physics.RegisterTransport
+import physics.RegisterWidths
 import physics.ReplicaReadings
 import physics.RotatedReadout
 import physics.SampleBounds
@@ -167,6 +179,7 @@ import physics.ShellReadings
 import physics.SignalCalibration
 import physics.SlabReadings
 import physics.SliceReadings
+import physics.SlotExamples
 import physics.SourceReconstruction
 import physics.StateFromTests
 import physics.StaticCalibration
@@ -175,6 +188,7 @@ import physics.StaticPowers
 import physics.StorageReadings
 import physics.SurfaceReadings
 import physics.TaggedReadings
+import physics.TestConditions
 import physics.TestExtension
 import physics.TestedCapacity
 import physics.ThermalReadout

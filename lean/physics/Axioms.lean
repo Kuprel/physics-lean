@@ -1,5 +1,6 @@
 import math.ControlSettings
 import math.ControlComposition
+import math.IdlePlacement
 
 /-!
 # General physical laws
@@ -20,6 +21,8 @@ open Set Filter Topology
 open scoped NNReal
 noncomputable section
 
+/-! ## Preparations and tests · A1–A3 -/
+
 section Experiments
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (O : Operations V)
   {S B J T U : Type*} (E : StateFromTests.Experiment S B J T U)
@@ -39,6 +42,8 @@ def A3 {ι : Type*} [Fintype ι] (C : V →ₗ[ℝ] Matrix ι ι ℂ) : Prop :=
     ∃ e ∈ O.effects, ∀ x ∈ O.states, e x = ∑ i, p i * (C x i i).re
 
 end Experiments
+
+/-! ## A reference bit · A4–A8 -/
 
 section BitCoordinates
 variable {S B J T U : Type*} (E : StateFromTests.Experiment S B J T U)
@@ -74,6 +79,8 @@ def BitCompleteness : Prop := A7 O ∧ A8 O
 
 end Bit
 
+/-! ## Composite systems · A9–A11 -/
+
 section JointMeasurements
 variable {S B J T U : Type*} (E : StateFromTests.Experiment S B J T U)
 
@@ -97,6 +104,8 @@ def A11 : Prop := ∀ z w, E.read (E.left z) = E.read (E.left w) →
   E.bit (E.right z) = E.bit (E.right w) → E.both z = E.both w → z = w
 
 end JointMeasurements
+
+/-! ## Physical controls · A12–A14 -/
 
 section Controls
 variable {V G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -124,58 +133,61 @@ open StateAutomorphisms PairGates PairGroup KadisonWigner UnitaryActions
 open scoped Kronecker ComplexOrder TensorProduct
 variable {F : ℕ → StateCount.System} (T : Tables F) (O : Family F)
 
-/-- A14. A register with at least one bit can be extended by an idle
-bit. Here `size n` is the size of an `n + 1` bit register. -/
-def A14 : Prop :=
-  ∀ n, ∀ g ∈ (O (size n)).changes,
-    ∃ f ∈ (O (size (n+1))).changes, ∀ z,
-      (lastTable T n).table (f z) =
-        TensorProduct.map g LinearMap.id ((lastTable T n).table z)
+/-- A14. Extend a device on a nonempty register by one idle bit at
+the specified position. We distinguish the last two positions. A
+hypothesis at one position does not imply availability at the other. -/
+def A14 (n : ℕ) (p : IdlePlacement.Position) : Prop :=
+  IdlePlacement.At T O n p
 
-/-- A15, the other port. A change on the second bit can leave the first idle. -/
-def A15 : Prop :=
-  ∀ h ∈ (O 2).changes, ∃ f ∈ (O 4).changes, ∀ z,
-    (lastTable T 0).table (f z) =
-      TensorProduct.map LinearMap.id h ((lastTable T 0).table z)
+/-- Append the idle bit at the end of the register. -/
+def AppendIdle : Prop := ∀ n, A14 T O n .last
 
-/-- IdleExtensions. Both placements of the idle bit on a pair are permitted. -/
-def IdleExtensions : Prop := A14 T O ∧ A15 T O
+/-- Both orderings at width two. No hypothesis on larger systems. -/
+def IdlePair : Prop := ∀ p, A14 T O 0 p
 
-/-- A16. Couple the designated bit to each other site, with the remaining
-sites acting as spectators on product preparations. -/
-def A16 (b : Sites F) (D : PairFromModel.Changes) (J : PairWigner.Chart) : Prop :=
-  ∀ n, 1 ≤ n → ∀ j : Fin (n+1), ∀ h : 0 ≠ j, ∀ R ∈ D,
-    ∃ g ∈ (O (size n)).changes,
-      ∀ a : Fin (n+1) → BitMat, (∀ k, a k ∈ densities (Fin 2)) →
-      ∀ B ∈ densities Index, R (point J (a 0 ⊗ₖ a j)) = point J B →
-      ∀ x, matrix T b n x = piKron a →
-        matrix T b n (g x) = place h (LocalExperiments.others 0 j a) B
+/-- Apply the same one-bit extension rule in both orderings at each step. -/
+def IdleSlots : Prop := ∀ n p, A14 T O n p
+
+/-- Use both positions on a pair and append only at larger widths. -/
+def IdleExtensions : Prop := AppendIdle T O ∧ LocalTableActions.RightIdle T O
+
+theorem IdleSlots.append (h : IdleSlots T O) : AppendIdle T O := fun n => h n .last
+
+/-- The action on the second bit follows by reading the two tensor
+factors in the opposite order. No physical swap gate is required. -/
+theorem IdlePair.second (h : IdlePair T O) : LocalTableActions.RightIdle T O :=
+  (IdlePlacement.previous_iff T O).mp (h .previous)
+
+theorem IdleSlots.extensions (h : IdleSlots T O) : IdleExtensions T O :=
+  ⟨h.append T O,IdlePair.second T O (h 0)⟩
 
 end Registers
+
+/-! ## Removing an outcome · A15–A19 -/
 
 section Omission
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
   (L : Operations V) (R : Operations W) (p : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
 
-/-- A17. Distinct small preparations remain distinguishable. -/
-def A17 : Prop := InjOn j L.states
+/-- A15. Distinct small preparations remain distinguishable. -/
+def A15 : Prop := InjOn j L.states
 
-/-- A18. Every state of the zero-outcome face is represented. -/
-def A18 : Prop := ⇑j '' L.states = {x ∈ R.states | p x = 0}
+/-- A16. Every state of the zero-outcome face is represented. -/
+def A16 : Prop := ⇑j '' L.states = {x ∈ R.states | p x = 0}
 
 /-- Faithfulness and exact image use the same embedding. -/
-def OmissionFace : Prop := A17 L j ∧ A18 L R p j
+def OmissionFace : Prop := A15 L j ∧ A16 L R p j
 
-/-- A19. Restrict tests to the smaller system. -/
-def A19 : Prop :=
+/-- A17. Restrict tests to the smaller system. -/
+def A17 : Prop :=
   ∀ f ∈ R.effects, ∃ g ∈ L.effects, ∀ x ∈ L.states, f (j x) = g x
 
-/-- A20. Extend allowed transformations. -/
-def A20 : Prop :=
+/-- A18. Extend allowed transformations. -/
+def A18 : Prop :=
   ∀ g ∈ L.changes, ∃ f ∈ R.changes, ∀ x ∈ L.states, f (j x) = j (g x)
 
-/-- A21. Restrict transformations taking the face onto itself. -/
-def A21 : Prop :=
+/-- A19. Restrict transformations taking the face onto itself. -/
+def A19 : Prop :=
   ∀ f ∈ R.changes, ⇑f '' (⇑j '' L.states) = ⇑j '' L.states →
     ∃ g ∈ L.changes, ∀ x ∈ L.states, f (j x) = j (g x)
 
@@ -186,60 +198,69 @@ variable {F : ℕ → StateCount.System} (O : Family F)
 
 /-- A finite sequence of one-outcome omissions using the given devices.
 Each step has both the face property and the extension property. -/
-inductive A21.Chain (O : Family F) (n : ℕ) : ∀ m, ((F n).Space →ₗ[ℝ] (F m).Space) → Prop where
-  | start : A21.Chain O n n LinearMap.id
+inductive A19.Chain (O : Family F) (n : ℕ) : ∀ m, ((F n).Space →ₗ[ℝ] (F m).Space) → Prop where
+  | start : A19.Chain O n n LinearMap.id
   | step {m : ℕ} {i : (F n).Space →ₗ[ℝ] (F m).Space}
       {j : (F m).Space →ₗ[ℝ] (F (m+1)).Space} {p : Module.Dual ℝ (F (m+1)).Space} :
-      A21.Chain O n m i → OmissionFace (O m) (O (m+1)) p j → A20 (O m) (O (m+1)) j →
-        A21.Chain O n (m+1) (j ∘ₗ i)
+      A19.Chain O n m i → OmissionFace (O m) (O (m+1)) p j → A18 (O m) (O (m+1)) j →
+        A19.Chain O n (m+1) (j ∘ₗ i)
 
-/-- A21, finite omissions. Preserving the final face is sufficient.
+/-- A19, finite omissions. Preserving the final face is sufficient.
 An intermediate face need not be invariant under the change. -/
-def A21.finite : Prop :=
-  ∀ n, 1 ≤ n → ∀ m j, A21.Chain O n m j → A21 (O n) (O m) j
+def A19.finite : Prop :=
+  ∀ n, 1 ≤ n → ∀ m j, A19.Chain O n m j → A19 (O n) (O m) j
 
 end SuccessiveOmissions
 
-section LocalPhysics
-variable {Frame Protocol Outcome Link Generator : Type*}
+/-! ## Spacetime and clocks · A20–A23 -/
 
-/-- A22. Labels identify the same local protocol and event in different
+section Spacetime
+variable {Frame Protocol Outcome Link : Type*}
+
+/-- A20. Labels identify the same local protocol and event in different
 local inertial frames, with apparatus and outcomes transformed together. -/
-def A22 (prob : Frame → Protocol → Outcome → ℝ) : Prop :=
+def A20 (prob : Frame → Protocol → Outcome → ℝ) : Prop :=
   ∀ i j t e, prob i t e = prob j t e
 
-/-- A23. Link ranges over actual controlled influences. The elapsed time is signed. -/
-def A23 (dt : Frame → Link → ℝ) : Prop := ∀ i l, 0 ≤ dt i l
+/-- A21. Link ranges over actual controlled influences. The elapsed time is signed. -/
+def A21 (dt : Frame → Link → ℝ) : Prop := ∀ i l, 0 ≤ dt i l
 
-/-- A24. The speed is common to all links and frames. Use the absolute
-time difference here so that A24 does not encode A23. -/
-def A24 (dt : Frame → Link → ℝ) (dist : Frame → Link → ℝ≥0) : Prop :=
+/-- A22. The speed is common to all links and frames. Use the absolute
+time difference here so that A22 does not encode A21. -/
+def A22 (dt : Frame → Link → ℝ) (dist : Frame → Link → ℝ≥0) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ i l, (dist i l : ℝ) ≤ c * |dt i l|
 
-/-- A25. Each specified scalar clock reading from a fixed origin
+/-- A23. Each specified scalar clock reading from a fixed origin
 is Borel measurable. The finite spanning probes in the reconstruction
 are obtained from the state and test spaces. -/
-def A25 (reading : ℝ → ℝ) : Prop := Measurable reading
+def A23 (reading : ℝ → ℝ) : Prop := Measurable reading
 
-/-- A25 for the available preparations and tests of a finite system. -/
-def A25.readings {V : Type*} [AddCommGroup V] [Module ℝ V] (O : Operations V)
+/-- A23 for the available preparations and tests of a finite system. -/
+def A23.readings {V : Type*} [AddCommGroup V] [Module ℝ V] (O : Operations V)
     (evolve : ℝ → Module.End ℝ V) : Prop :=
-  ∀ x ∈ O.states, ∀ e ∈ O.effects, A25 (fun t => e (evolve t x))
+  ∀ x ∈ O.states, ∀ e ∈ O.effects, A23 (fun t => e (evolve t x))
 
-/-- A26. Generator ranges over defined physical time-translation generators.
+end Spacetime
+
+/-! ## Energy · A24–A25 -/
+
+section Energy
+variable {Generator : Type*}
+
+/-- A24. Generator ranges over defined physical time-translation generators.
 Each spectrum can have its own lower bound. -/
-def A26 (spectrum : Generator → Set ℝ) : Prop :=
+def A24 (spectrum : Generator → Set ℝ) : Prop :=
   ∀ g, BddBelow (spectrum g)
 
-/-- A27. For each measured sample one fixed generator allows arbitrarily
+/-- A25. For each measured sample one fixed generator allows arbitrarily
 many copies, up to any prescribed excess energy per copy. The preparation
 relation specifies which total energies are actually achievable. -/
-def A27 {G : Type*} (s : G → Set ℝ) (vac : ℝ) (samples : Set ℝ)
+def A25 {G : Type*} (s : G → Set ℝ) (vac : ℝ) (samples : Set ℝ)
     (prepared : ℝ → ℕ → ℝ → Prop) : Prop :=
   ∀ x ∈ samples, ∃ g : G, ∀ N : ℕ, ∀ ε : ℝ, 0 < ε →
     ∃ n : ℕ, N ≤ n ∧ ∃ e ∈ s g, prepared x n e ∧ e ≤ vac + n * (x + ε)
 
-end LocalPhysics
+end Energy
 
 end
 end Theory.Axioms

@@ -9,7 +9,7 @@ open Filter Topology Axioms ExperimentalConditions SoftShell TreePoles Emission 
 
 /-- The frame comparison is on probabilities. Neither a complex
 amplitude nor its derivative is assumed invariant. -/
-theorem compare {F : Type*} {r : F → Readings} (same : A22 r) (f g : F) :
+theorem compare {F : Type*} {r : F → Readings} (same : A20 r) (f g : F) :
     decode (r f) none = decode (r g) none ∧ amplitude (r f) = amplitude (r g) := by
   rw [show r f = r g from funext fun k => funext (same f g k)]
   exact ⟨rfl,rfl⟩
@@ -77,9 +77,9 @@ variable [∀ i, CompleteSpace (X i)] [CompleteSpace Y]
 
 variable {data : ℝ × ℝ → Data X Y} {prob : ℝ × ℝ → Readings}
 
-/-- The general A22 comparison identifies both quadratures. It is used
+/-- The general A20 comparison identifies both quadratures. It is used
 on the full readout before isolating any pole. -/
-theorem frames (same : A22 prob) (h : ScatteringFrames k j data prob) :
+theorem frames (same : A20 prob) (h : ScatteringFrames k j data prob) :
     Scattering (j+1) k.weights (vec ∘ k.p) (decode (prob (0,0)) none)
       (fun a b => amplitude (prob (a,b))) := by
   apply SoftShell.scattering (X := X) (detected h.detected)
@@ -91,7 +91,7 @@ theorem frames (same : A22 prob) (h : ScatteringFrames k j data prob) :
     hq.trans ScalarExchange.light,hw,
     hh.trans (compare same (a,b) (0,0)).1,obs⟩
 
-theorem invariant (same : A22 prob) (h : ScatteringFrames k j data prob) :
+theorem invariant (same : A20 prob) (h : ScatteringFrames k j data prob) :
     Invariant (j+1) k.weights (vec ∘ k.p) qUp pol :=
   TreePoles.invariant (frames same h)
 end ScatteringReadings

@@ -17,7 +17,7 @@ variable {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- Use the maximum attainable signal speed for the proper-time
 conversion. The least period, two field rates and equilibrium
 calibration are conclusions of the calculation. -/
-theorem thermometry (bound : A24 D.elapsed D.distance)
+theorem thermometry (bound : A22 D.elapsed D.distance)
     (trials : TripReplay D) (hh : 0 < h) (hk : 0 < k) (ha : 0 < a)
     (hw : 0 < ω) (hg : g ≠ 0) :
     let c := D.limit
@@ -34,7 +34,7 @@ theorem thermometry (bound : A24 D.elapsed D.distance)
 
 /-- Recover the original temperature predicate as well as existence
 and uniqueness of the equilibrium for any one working detector. -/
-theorem horizon_temperature (bound : A24 D.elapsed D.distance)
+theorem horizon_temperature (bound : A22 D.elapsed D.distance)
     (trials : TripReplay D) (hh : 0 < h) (hk : 0 < k) (ha : 0 < a)
     (hw : 0 < ω) (hg : g ≠ 0) :
     let c := D.limit

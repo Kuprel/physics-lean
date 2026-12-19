@@ -25,7 +25,7 @@ theorem read (O : ModelOperations.Operations E) (C : E →ₗ[ℝ] M)
 
 variable {U : Tomography F} {L : Labs U} (D : Dynamics L)
 
-/-- A2, A3 and A16 supply the circuit and routing clauses. Neither
+/-- A2, A3 and the derived pair action supply the circuit and routing clauses. Neither
 closure of the effects nor an extra test-mixture axiom occurs here. -/
 theorem equipment (G : PairFromModel.Changes) (J : PairWigner.Chart)
     (C : ∀ n, (F (size n)).Space →ₗ[ℝ] Register (n+1))
@@ -34,7 +34,7 @@ theorem equipment (G : PairFromModel.Changes) (J : PairWigner.Chart)
       ∀ i, (C n x i i).re = (matrix T b n x i i).re)
     (a2 : ∀ n, 1 ≤ n → A2 (observed D (size n)))
     (a3 : ∀ n, 1 ≤ n → A3 (observed D (size n)) (C n))
-    (a13 : A16 T (observed D) b G J) :
+    (pairAccess : IdlePlacement.PairAccess T (observed D) b G J) :
     MeasurementMixtures.Equipment T b G J (observed D) where
   states n hn := by
     have eq := total T b (L.tests (size n)).weight (C n) (norm n hn) (agree n hn)
@@ -42,6 +42,6 @@ theorem equipment (G : PairFromModel.Changes) (J : PairWigner.Chart)
     rw [Apart.base,ManyTables.preparations,eq]
   read n hn := read T b _ (C n) (a3 n hn) (agree n hn)
   before := a2
-  pair := a13
+  pair := pairAccess
 end
 end Theory.RegisterReadout

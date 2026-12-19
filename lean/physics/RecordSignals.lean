@@ -14,25 +14,25 @@ variable {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : Experiment F X E}
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
-theorem agreement (same : A22 D.prob) (i j : F) (x y : X) :
+theorem agreement (same : A20 D.prob) (i j : F) (x y : X) :
     D.can i x y ↔ D.can j x y := by
   unfold Experiment.can
   rw [same i j]
 
 omit [InnerProductSpace ℝ E] in
-theorem speed_bound (a19 : A23 D.elapsed) (a20 : A24 D.elapsed D.distance) :
+theorem speed_bound (forwardTime : A21 D.elapsed) (speedBound : A22 D.elapsed D.distance) :
     ∃ b : ℝ, 0 < b ∧ ∀ i l, (D.distance i l : ℝ) ≤ b * D.elapsed i l := by
-  obtain ⟨b,hb,H⟩ := a20
-  exact ⟨b,hb,fun i l => by simpa only [abs_of_nonneg (a19 i l)] using H i l⟩
+  obtain ⟨b,hb,H⟩ := speedBound
+  exact ⟨b,hb,fun i l => by simpa only [abs_of_nonneg (forwardTime i l)] using H i l⟩
 
 omit [InnerProductSpace ℝ E] in
 /-- With a bound and forward clocks, the positive-speed witness is
 equivalent to having at least one nonstationary trip. -/
-theorem moving_iff (a19 : A23 D.elapsed) (a20 : A24 D.elapsed D.distance) :
+theorem moving_iff (forwardTime : A21 D.elapsed) (speedBound : A22 D.elapsed D.distance) :
     (∃ i l, 0 < (D.distance i l : ℝ)) ↔ ∃ s, 0 < s ∧ s ∈ D.speeds := by
   constructor
   · rintro ⟨i,l,hd⟩
-    obtain ⟨b,hb,H⟩ := speed_bound a19 a20
+    obtain ⟨b,hb,H⟩ := speed_bound forwardTime speedBound
     have ht := pos_of_mul_pos_right (hd.trans_le (H i l)) hb.le
     exact ⟨_,div_pos hd ht,i,l,ht,(div_mul_cancel₀ _ ht.ne').symm⟩
   · rintro ⟨s,hs,i,l,ht,eq⟩
@@ -51,41 +51,41 @@ variable {F X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : Experiment F X E}
 
 /-- Only positive-duration records enter the supremum. -/
-theorem attained (cap : A24 D.elapsed D.distance) (trials : TripReplay D) :
+theorem attained (cap : A22 D.elapsed D.distance) (trials : TripReplay D) :
     0 < D.limit ∧ IsGreatest D.speeds D.limit := by
   obtain ⟨_,_,h⟩ := cap
   exact speed_attained (speeds_bounded h) trials.forward trials.closed
 
 /-- Derive the sharp speed, including its attainment, from a possibly
 non-sharp bound. Zero-duration links do not enter the supremum. -/
-theorem maximum (a19 : A23 D.elapsed) (a20 : A24 D.elapsed D.distance)
+theorem maximum (forwardTime : A21 D.elapsed) (speedBound : A22 D.elapsed D.distance)
     (trials : TripReplay D) :
     0 < D.limit ∧ IsGreatest D.speeds D.limit ∧
       ∀ i l, (D.distance i l : ℝ) ≤ D.limit * D.elapsed i l := by
-  obtain ⟨b,hb,H⟩ := speed_bound a19 a20
-  obtain ⟨hc,top⟩ := attained a20 trials
+  obtain ⟨b,hb,H⟩ := speed_bound forwardTime speedBound
+  obtain ⟨hc,top⟩ := attained speedBound trials
   have ratio (i) (l) (ht : 0 < D.elapsed i l) :
       (D.distance i l : ℝ) / D.elapsed i l ∈ D.speeds :=
     ⟨i,l,ht,(div_mul_cancel₀ _ ht.ne').symm⟩
   refine ⟨hc,top,?_⟩
   intro j k
-  rcases (a19 j k).eq_or_lt with hz|hp
+  rcases (forwardTime j k).eq_or_lt with hz|hp
   · simpa only [← hz,mul_zero] using H j k
   · exact (div_le_iff₀ hp).mp (top.2 (ratio j k hp))
 
 omit [InnerProductSpace ℝ E] in
 /-- Each individual frame separates events. If their labels coincide,
 a local handoff in both directions has zero duration in every frame. -/
-theorem injective (locality : EventLocality D) (a19 : A23 D.elapsed)
-    (a20 : A24 D.elapsed D.distance) (i : F) : Function.Injective (D.chart i) := by
+theorem injective (locality : EventLocality D) (forwardTime : A21 D.elapsed)
+    (speedBound : A22 D.elapsed D.distance) (i : F) : Function.Injective (D.chart i) := by
   intro x y eq
   let l : D.Link := ⟨(x,y),i,locality.handoff i x y eq⟩
   let r : D.Link := ⟨(y,x),i,locality.handoff i y x eq.symm⟩
   apply locality.separate
   intro j
-  obtain ⟨b,_,H⟩ := speed_bound a19 a20
+  obtain ⟨b,_,H⟩ := speed_bound forwardTime speedBound
   have ht : (D.chart j y - D.chart j x).2 = 0 :=
-    sub_eq_zero.mpr (le_antisymm (sub_nonneg.mp (a19 j r)) (sub_nonneg.mp (a19 j l)))
+    sub_eq_zero.mpr (le_antisymm (sub_nonneg.mp (forwardTime j r)) (sub_nonneg.mp (forwardTime j l)))
   have hd : ‖(D.chart j y - D.chart j x).1‖ ≤ b * (D.chart j y - D.chart j x).2 := H j l
   rw [ht,mul_zero] at hd
   exact (sub_eq_zero.mp (Prod.ext (norm_le_zero_iff.mp hd) ht : D.chart j y - D.chart j x = 0)).symm
@@ -113,9 +113,9 @@ theorem space (trials : TripReplay D) : Nontrivial E := by
 
 /-- Replay and the failed transfer replace both timing assumptions.
 There is no prior sign assumption on the travel time of an arbitrary link. -/
-theorem timing_of_gap (same : A22 D.prob) (records : EventLocality D)
+theorem timing_of_gap (same : A20 D.prob) (records : EventLocality D)
     (trials : TripReplay D) (gap : Gap D) :
-    A23 D.elapsed ∧ A24 D.elapsed D.distance := by
+    A21 D.elapsed ∧ A22 D.elapsed D.distance := by
   letI : Nontrivial E := space trials
   have available (i : F) (l : D.Link) : D.can i l.val.1 l.val.2 := by
     obtain ⟨j,hj⟩ := l.property
@@ -127,7 +127,7 @@ theorem timing_of_gap (same : A22 D.prob) (records : EventLocality D)
   exact (bound i l).2
 
 /-- An absolute speed cap already rules out one recorded transfer. -/
-theorem gap_of_cap (trials : TripReplay D) (cap : A24 D.elapsed D.distance) : Gap D := by
+theorem gap_of_cap (trials : TripReplay D) (cap : A22 D.elapsed D.distance) : Gap D := by
   letI : Nontrivial E := space trials
   obtain ⟨i,_,_⟩ := trials.moving
   obtain ⟨b,hb,h⟩ := cap
@@ -135,22 +135,22 @@ theorem gap_of_cap (trials : TripReplay D) (cap : A24 D.elapsed D.distance) : Ga
 
 /-- For experiment records, forward time is a consequence of frame
 agreement, handoffs, relays, replay and an absolute speed cap. -/
-theorem forward_of_cap (same : A22 D.prob) (records : EventLocality D) (trials : TripReplay D)
-    (cap : A24 D.elapsed D.distance) : A23 D.elapsed :=
+theorem forward_of_cap (same : A20 D.prob) (records : EventLocality D) (trials : TripReplay D)
+    (cap : A22 D.elapsed D.distance) : A21 D.elapsed :=
   (timing_of_gap same records trials (gap_of_cap trials cap)).1
 
-theorem gap_iff_cap (same : A22 D.prob) (records : EventLocality D) (trials : TripReplay D) :
-    Gap D ↔ A24 D.elapsed D.distance :=
+theorem gap_iff_cap (same : A20 D.prob) (records : EventLocality D) (trials : TripReplay D) :
+    Gap D ↔ A22 D.elapsed D.distance :=
   ⟨fun gap => (timing_of_gap same records trials gap).2, gap_of_cap trials⟩
 
-theorem gap_iff (same : A22 D.prob) (records : EventLocality D) (trials : TripReplay D) :
-    Gap D ↔ A23 D.elapsed ∧ A24 D.elapsed D.distance :=
+theorem gap_iff (same : A20 D.prob) (records : EventLocality D) (trials : TripReplay D) :
+    Gap D ↔ A21 D.elapsed ∧ A22 D.elapsed D.distance :=
   ⟨timing_of_gap same records trials, fun h => gap_of_cap trials h.2⟩
 
 /-- Handoffs, direct fastest trips and just one relay exhaust exactly
 the possible transfers. No positive-duration trip is faster than this. -/
 theorem signal_access (records : EventLocality D)
-    (a19 : A23 D.elapsed) (a20 : A24 D.elapsed D.distance) (trials : TripReplay D) :
+    (forwardTime : A21 D.elapsed) (speedBound : A22 D.elapsed D.distance) (trials : TripReplay D) :
     0 < D.limit ∧ IsGreatest D.speeds D.limit ∧
     (∀ i, Function.Bijective (D.chart i)) ∧
     (∀ i, ∀ p q : E × ℝ, Flash D.limit p q →
@@ -158,9 +158,9 @@ theorem signal_access (records : EventLocality D)
     ∀ i x y, D.can i x y ↔ ‖(D.chart i y - D.chart i x).1‖ ≤
       D.limit * (D.chart i y - D.chart i x).2 := by
   let _ : Nontrivial E := space trials
-  obtain ⟨hc,hm,H⟩ := maximum a19 a20 trials
+  obtain ⟨hc,hm,H⟩ := maximum forwardTime speedBound trials
   have bij (i) : Function.Bijective (D.chart i) :=
-    ⟨injective records a19 a20 i,surjective trials i⟩
+    ⟨injective records forwardTime speedBound i,surjective trials i⟩
   refine ⟨hc,hm,bij,fun i _ _ => realize trials hm.1 i,?_⟩
   intro i x y
   have direct {a b : X} (h : Flash D.limit (D.chart i a) (D.chart i b)) : D.can i a b := by
@@ -176,7 +176,7 @@ theorem signal_access (records : EventLocality D)
     · obtain ⟨z,rfl⟩ := (bij i).2 p
       exact records.relay i x z y (direct h₁) (direct h₂)
 
-theorem signal_access_of_gap (same : A22 D.prob) (records : EventLocality D)
+theorem signal_access_of_gap (same : A20 D.prob) (records : EventLocality D)
     (gap : Gap D) (trials : TripReplay D) :
     0 < D.limit ∧ IsGreatest D.speeds D.limit ∧
     (∀ i, Function.Bijective (D.chart i)) ∧
@@ -190,14 +190,14 @@ theorem signal_access_of_gap (same : A22 D.prob) (records : EventLocality D)
 variable {c : ℝ} {p q a b : E × ℝ}
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
-theorem bit_agreement (same : A22 D.prob) : A22 D.relayBit := by
+theorem bit_agreement (same : A20 D.prob) : A20 D.relayBit := by
   intro i j z u
   have eq : D.can i = D.can j := funext fun x => funext fun y =>
     propext (agreement same i j x y)
   unfold Experiment.relayBit
   rw [eq]
 
-variable (D) (same : A22 D.prob) (records : EventLocality D)
+variable (D) (same : A20 D.prob) (records : EventLocality D)
     (gap : Gap D) (trials : TripReplay D)
 include same records gap trials
 
@@ -206,7 +206,7 @@ the order-defined front into the fastest trips. -/
 theorem signal_relay :
     ∃ e : F → X ≃ E × ℝ, (∀ i x, e i x = D.chart i x) ∧
       (∀ i x y, Front (D.can i) x y ↔ Flash D.limit (e i x) (e i y)) ∧
-      A22 D.relayBit ∧
+      A20 D.relayBit ∧
       (∀ i x y, D.relayBit i (x,y) () = 1 ↔ Relay (Flash D.limit) (e i x) (e i y)) ∧
       Signals D.limit (changes e) (Flash D.limit) := by
   let _ : Nontrivial E := space trials
@@ -231,7 +231,7 @@ theorem inertial_frame_action :
     ∃ e : F → X ≃ E × ℝ, (∀ i x, e i x = D.chart i x) ∧
       CausalFrames.Causal D.limit (changes e) ∧
       (∀ g ∈ changes e, ∀ p q, BeforeC D.limit p q ↔ BeforeC D.limit (g p) (g q)) ∧
-      A22 D.relayBit ∧
+      A20 D.relayBit ∧
       ∃ u : F → X ≃ E × ℝ,
         (∀ i x, u i x = stretch D.limit (D.chart i x)) ∧
         (∀ i x y, D.relayBit i (x,y) () = 1 ↔ Relay (Flash 1) (u i x) (u i y)) ∧
@@ -249,7 +249,7 @@ theorem inertial_frame_action :
     -- Use frame i as the reference event labels of the unit-speed theorem.
     let z := fun k => (u i).symm.trans (u k)
     let prob := fun k (p : (E × ℝ) × (E × ℝ)) => D.relayBit k ((u i).symm p.1,(u i).symm p.2)
-    have cmp : A22 prob := fun a b _ _ => rel a b _ _
+    have cmp : A20 prob := fun a b _ _ => rel a b _ _
     have order := SignalCalibration.frames z prob cmp (fun k _ _ => test k _ _) i j
     simpa [z] using order
 end RecordSignals
@@ -259,8 +259,8 @@ namespace RecordSignals.Example
 /- An explicit record network on a line. The frame labels translate both
 origins, the sharp speed is one, and every speed in the interval occurs. -/
 
-theorem model : A22 lab.prob ∧ EventLocality lab ∧ A23 lab.elapsed ∧
-    A24 lab.elapsed lab.distance ∧ TripReplay lab ∧ lab.limit = 1 := by
+theorem model : A20 lab.prob ∧ EventLocality lab ∧ A21 lab.elapsed ∧
+    A22 lab.elapsed lab.distance ∧ TripReplay lab ∧ lab.limit = 1 := by
   refine ⟨fun _ _ _ _ => rfl,⟨?_,?_,?_⟩,?_,⟨1,one_pos,?_⟩,⟨?_,?_,?_⟩,?_⟩
   · exact fun x y h => add_right_cancel (h 0)
   · intro i x y eq

@@ -104,13 +104,13 @@ readout supplies a preparation of the bit, so no inhabitance or
 one-level dimension assumption is needed. -/
 theorem unique_yes (a1 : Axioms.A1 (chart P tests)) (a7 : Axioms.A9 P)
     (a4 : Axioms.BitCoordinates P tests) (no : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
-    (a14 : Axioms.OmissionFace L R no j) :
+    (faceEmbedding : Axioms.OmissionFace L R no j) :
     {x ∈ R.states | 1 - no x = 1}.Subsingleton := by
   intro x hx y hy
   let _ : Nonempty R.states := ⟨x,hx.1⟩
   have small := (subsingleton_coe L.states).mp (one_state P tests a1 a7 a4)
   have face := small.image j
-  rw [a14.2] at face
+  rw [faceEmbedding.2] at face
   exact face ⟨hx.1,sub_eq_self.mp hx.2⟩ ⟨hy.1,sub_eq_self.mp hy.2⟩
 
 /-- The usual form for a specified binary yes effect in weight-one
@@ -119,14 +119,14 @@ for each complete binary readout. -/
 theorem single_level_face (a1 : Axioms.A1 (chart P tests)) (a7 : Axioms.A9 P)
     (a4 : Axioms.BitCoordinates P tests) (w e : Module.Dual ℝ W)
     (unit : ∀ x ∈ R.states, w x = 1) (j : V →ₗ[ℝ] W)
-    (a14 : Axioms.OmissionFace L R (w - e) j) :
+    (faceEmbedding : Axioms.OmissionFace L R (w - e) j) :
     {x ∈ R.states | e x = 1}.Subsingleton := by
   have agree : {x ∈ R.states | e x = 1} = {x ∈ R.states | 1 - (w - e) x = 1} := by
     ext x
     refine and_congr_right fun hx => ?_
     rw [LinearMap.sub_apply,unit x hx,sub_sub_cancel]
   rw [agree]
-  exact unique_yes tests L R P a1 a7 a4 _ _ a14
+  exact unique_yes tests L R P a1 a7 a4 _ _ faceEmbedding
 end Face
 end
 end Theory.OneLevel

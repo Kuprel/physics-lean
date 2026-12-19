@@ -75,16 +75,56 @@ theorem solved (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
   simp_rw [mass_term]
   rw [full_solution hm hk, eq_sub_iff_add_eq]
 
-theorem massless_iff (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
-    (hm : 0 < M) : lightMode M g b d u v ↔ u = 0 := by
+/-- On a null momentum, including zero, the transverse kinetic terms
+vanish. Only the mass terms and two multiples of the momentum remain.
+This computation is independent of stability and of the sign of M. -/
+theorem free_null_iff {A B : Vec} (hk : ksq k = 0) :
+    extremum M g b d u v k 0 A B ↔
+      u • A + (b * kdot k A + d * kdot k B) • k = 0 ∧
+      M^2 • B + (d * kdot k A + (v-1) * kdot k B) • k = 0 := by
+  let P := u • A + (b * kdot k A + d * kdot k B) • k
+  let Q := M^2 • B + (d * kdot k A + (v-1) * kdot k B) • k
+  have variation (X Y : Vec) : HasDerivAt (fun t : ℝ =>
+      density M g b d u v k (A + t • X) (B + t • Y) - kdot 0 (A + t • X))
+      (kdot P X + kdot Q Y) 0 := by
+    have expansion : (fun t : ℝ =>
+        density M g b d u v k (A + t • X) (B + t • Y) - kdot 0 (A + t • X)) =
+        fun t : ℝ => density M g b d u v k A B + t * (kdot P X + kdot Q Y) +
+          t^2 * density M g b d u v k X Y := by
+      funext t
+      rw [symmetric 0, zero_right, symmetric P, symmetric Q]
+      simp only [PhotonEnergy.density, action, hk, P, Q, zero_mul, mul_zero,
+        add_right, scale_right]
+      rw [symmetric (A + t • X) A, symmetric (A + t • X) X,
+        symmetric (B + t • Y) B, symmetric (B + t • Y) Y]
+      simp only [add_right, scale_right, symmetric X A, symmetric Y B,
+        symmetric X k, symmetric Y k]
+      ring
+    rw [expansion]
+    simpa using (((hasDerivAt_id' (0 : ℝ)).mul_const (kdot P X + kdot Q Y)).const_add
+      (density M g b d u v k A B)).fun_add
+        ((hasDerivAt_pow 2 (0 : ℝ)).mul_const (density M g b d u v k X Y))
+  change _ ↔ P = 0 ∧ Q = 0
   constructor
-  · rintro ⟨p, A, B, i, j, hp, hf, hx⟩
-    have h₀ : |ksq p| < M^2 := by rw [hp, abs_zero]; exact sq_pos_of_pos hm
-    have ht := (solved floor hm h₀ 0 A).mp ⟨B, hx⟩
+  · intro h
+    exact ⟨nondegenerate P fun X => by
+      simpa only [zero_right, add_zero] using (variation X 0).unique (h X 0),
+      nondegenerate Q fun Y => by
+      simpa only [zero_right, zero_add] using (variation 0 Y).unique (h 0 Y)⟩
+  · rintro ⟨hp,hq⟩ X Y
+    have hv := variation X Y
+    rw [hp,hq,symmetric 0 X,symmetric 0 Y,zero_right,zero_right,add_zero] at hv
+    exact hv
+
+/-- A transverse light mode detects exactly the vanishing of the light
+mass coefficient, even when the longitudinal sector is unstable. -/
+theorem lightMode_iff_zero : lightMode M g b d u v ↔ u = 0 := by
+  constructor
+  · rintro ⟨p,A,B,i,j,hp,hf,hx⟩
+    have ht := ((free_null_iff hp).mp hx).1
     have hi := congrFun ht i
     have hj := congrFun ht j
-    simp only [effective, form, hp, mul_zero, zero_div, sub_zero, one_smul, zero_smul,
-      zero_add, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi hj
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi hj
     apply (mul_eq_zero.mp (show u * (p i * A j - p j * A i) = 0 by
       linear_combination p i * hj - p j * hi)).resolve_right hf
   · rintro rfl
@@ -93,9 +133,14 @@ theorem massless_iff (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
     have hp : ksq p = 0 := by norm_num [ksq_eq, p, vec4_2, vec4_3]
     have ht : kdot p A = 0 := by
       norm_num [kdot, p, A, Fin.sum_univ_four, vec4_2, vec4_3]
-    have h₀ : |ksq p| < M^2 := by rw [hp, abs_zero]; exact sq_pos_of_pos hm
-    obtain ⟨B, hx⟩ := (solved floor hm h₀ 0 A).mpr (by simp [effective, form, hp, ht])
-    exact ⟨p, A, B, 0, 2, hp, by norm_num [p, A, vec4_2], hx⟩
+    refine ⟨p,A,0,0,2,hp,by norm_num [p, A, vec4_2],(free_null_iff hp).mpr ?_⟩
+    simp [ht,zero_right]
+
+-- Preserve the original named arguments for callers of the stability result.
+set_option linter.unusedVariables false in
+theorem massless_iff (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
+    (hm : 0 < M) : lightMode M g b d u v ↔ u = 0 :=
+  lightMode_iff_zero
 
 theorem photon (floor : EnergyFloor (Set.range (energy M g b d u v)) L)
     (hm : 0 < M) (wave : lightMode M g b d u v) :

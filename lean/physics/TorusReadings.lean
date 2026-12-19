@@ -20,7 +20,7 @@ background can differ between frames and between requests. -/
 def trials (A : ArrayProbe) (l : List Kind) (u : ℝ) : Prop :=
   ∃ C : ℝ, ∀ N : ℕ, ∀ ε : ℝ, 0 < ε →
     ∃ (n : ℕ) (ω : ℝ) (r : Bool → ℂ), N ≤ n ∧ 0 < ω ∧ ω < ε ∧
-      (∀ b, ‖r b‖ ≤ C) ∧ A22 (protocol (net A l u n) ω r)
+      (∀ b, ‖r b‖ ≤ C) ∧ A20 (protocol (net A l u n) ω r)
 
 /-- Finite requests and a sequence of successful runs are equivalent.
 No uniform limit in the size or the frequency is assumed. -/
@@ -144,7 +144,7 @@ The parallel beam has a regular background and the same click probability
 in every allowed frame at every positive frequency. -/
 theorem cell_sources {n : ℕ} (hc : compatible l u n) {z : ℕ}
     (P : FluxPump.Profile (Fin (z+1))) :
-    A22 (FrameDetector.protocol D (FrameDetector.parallel (Fin (z+1)))
+    A20 (FrameDetector.protocol D (FrameDetector.parallel (Fin (z+1)))
       (fun i => (FluxPump.matter P l n 0 u i : ℂ))) := by
   obtain ⟨E,he⟩ := route hc P
   rw [FrameDetector.parallel_iff, ← Complex.ofReal_sum, ← funext he, FluxPump.closed,

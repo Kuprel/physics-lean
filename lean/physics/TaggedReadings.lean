@@ -46,10 +46,10 @@ theorem realizes (lab : TaggedExperiment R K Ω D κ lam ε ζ)
     push_cast
     ring
 
-/-- Apply the two insertions at the common speed supplied by A24.
+/-- Apply the two insertions at the common speed supplied by A22.
 The calibration has no exchange or commutativity premise. -/
 theorem exchange (lab : TaggedExperiment R K Ω D κ lam ε ζ)
-    (forward : A23 R.dt) (record : FieldDetection R K) (speed : A24 R.dt R.dist)
+    (forward : A21 R.dt) (record : FieldDetection R K) (speed : A22 R.dt R.dist)
     (mode : GivenField C D κ lam ε ζ)
     (inv : ∀ Λ : Matrix (Fin 4) (Fin 4) ℝ, IsFrameChange Λ → IsProper Λ → KeepsTime Λ →
       ∀ x, D (Λ *ᵥ x) = D x)

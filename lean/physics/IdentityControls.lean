@@ -24,32 +24,18 @@ theorem sectors {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (S : Set 
     ClosedControls (1 : Unit →* (V →L[ℝ] V)) ∧ Sectorwise (1 : Unit →* (V →L[ℝ] V)) S id :=
   ⟨(Set.finite_range _).isClosed,fun _ _ _ _ h => ⟨_,Joined.refl _,h⟩⟩
 
-theorem idle (T : Tables F) : IdleExtensions T (restrict O) := by
-  constructor
-  · intro n g hg
-    obtain rfl : g = 1 := Submonoid.mem_bot.mp hg
-    refine ⟨1,(restrict O _).changes.one_mem,fun z => ?_⟩
-    change _ = TensorProduct.map LinearMap.id LinearMap.id _
-    rw [TensorProduct.map_id]
-    rfl
-  · intro g hg
-    obtain rfl : g = 1 := Submonoid.mem_bot.mp hg
-    refine ⟨1,(restrict O _).changes.one_mem,fun z => ?_⟩
-    change _ = TensorProduct.map LinearMap.id LinearMap.id _
-    rw [TensorProduct.map_id]
-    rfl
+theorem slots (T : Tables F) : IdleSlots T (restrict O) := by
+  intro n p g hg
+  obtain rfl : g = 1 := Submonoid.mem_bot.mp hg
+  refine ⟨1,(restrict O _).changes.one_mem,fun z => ?_⟩
+  change _ = TensorProduct.map LinearMap.id LinearMap.id _
+  rw [TensorProduct.map_id]
+  rfl
 
-/-- Pair access still has a device to route, even at the smallest width. -/
-theorem access (T : Tables F) (b : Sites F) (J : PairWigner.Chart) :
-    A16 T (restrict O) b ⊥ J := by
-  intro n _ j hj R hr
-  obtain rfl : R = 1 := Subgroup.mem_bot.mp hr
-  refine ⟨1,(restrict O _).changes.one_mem,?_⟩
-  intro a ha B hB eq x hx
-  have h := PairGates.point_inj (J := J) (PairGroup.product_mem (ha 0) (ha j)) hB eq
-  exact hx.trans ((LocalExperiments.split_product hj a).trans (congrArg _ h))
+theorem idle (T : Tables F) : IdleExtensions T (restrict O) :=
+  (slots O T).extensions _ _
 
-/-- OmissionFace and A19 use the same embeddings. Both A20 and A21 are
+/-- OmissionFace and A17 use the same embeddings. Both A18 and A19 are
 witnessed by identity transformations on those very embeddings. -/
 theorem omissions (sub : TestExtension.Subspaces O) :
     TestExtension.Subspaces (restrict O) := by

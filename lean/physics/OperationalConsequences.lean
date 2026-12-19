@@ -78,7 +78,7 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
 This equivalence assembles the full conclusion once test extension is proved. -/
 theorem same_embedding :
     OmitOutcome.Subsystem L R p j ↔
-    OmissionFace L R p j ∧ test_extension L R j ∧ A19 L R j ∧ A20 L R j ∧ A21 L R j := by
+    OmissionFace L R p j ∧ test_extension L R j ∧ A17 L R j ∧ A18 L R j ∧ A19 L R j := by
   constructor
   · intro h
     exact ⟨⟨h.faithful,h.face⟩,h.extendTest,h.restrictTest,h.extend,h.restrict⟩
@@ -90,19 +90,19 @@ section FiniteOmissions
 variable {F : ℕ → StateCount.System} {O : Family F}
 
 /-- The one-step rule is the case of a chain of length one. -/
-theorem A21.one_step (h : A21.finite O) (n : ℕ) (hn : 1 ≤ n)
+theorem A19.one_step (h : A19.finite O) (n : ℕ) (hn : 1 ≤ n)
     (p : Module.Dual ℝ (F (n+1)).Space) (j : (F n).Space →ₗ[ℝ] (F (n+1)).Space)
-    (face : OmissionFace (O n) (O (n+1)) p j) (extend : A20 (O n) (O (n+1)) j) :
-    A21 (O n) (O (n+1)) j :=
-  h n hn _ _ (A21.Chain.step A21.Chain.start face extend)
+    (face : OmissionFace (O n) (O (n+1)) p j) (extend : A18 (O n) (O (n+1)) j) :
+    A19 (O n) (O (n+1)) j :=
+  h n hn _ _ (A19.Chain.step A19.Chain.start face extend)
 
 /-- A change preserving the final face can move the intermediate one. -/
-theorem A21.two_steps (h : A21.finite O) (n : ℕ) (hn : 1 ≤ n)
+theorem A19.two_steps (h : A19.finite O) (n : ℕ) (hn : 1 ≤ n)
     (p : Module.Dual ℝ (F (n+2)).Space) (j : (F (n+1)).Space →ₗ[ℝ] (F (n+2)).Space)
-    (face : OmissionFace (O (n+1)) (O (n+2)) p j) (extend : A20 (O (n+1)) (O (n+2)) j)
+    (face : OmissionFace (O (n+1)) (O (n+2)) p j) (extend : A18 (O (n+1)) (O (n+2)) j)
     (q : Module.Dual ℝ (F (n+1)).Space) (i : (F n).Space →ₗ[ℝ] (F (n+1)).Space)
-    (small : OmissionFace (O n) (O (n+1)) q i) (lift : A20 (O n) (O (n+1)) i) :
-    A21 (O n) (O (n+2)) (j ∘ₗ i) :=
+    (small : OmissionFace (O n) (O (n+1)) q i) (lift : A18 (O n) (O (n+1)) i) :
+    A19 (O n) (O (n+2)) (j ∘ₗ i) :=
   h n hn _ _ (.step (.step .start small lift) face extend)
 
 end FiniteOmissions

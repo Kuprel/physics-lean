@@ -80,8 +80,8 @@ numbered clauses for the same family. -/
 def apparatus (ρ : G →* (m.Space →L[ℝ] m.Space))
     (invertible : ModelOperations.Reversible (O 4))
     (a10 : ClosedControls.actual m ρ) (a11 : PureTransport ρ m.reduction.states)
-    (a12 : IdleExtensions (tables m.L) O) (rem : TestExtension.Subspaces O)
-    (a17 : A21.finite O) : Apparatus F G H where
+    (idleRule : IdlePair (tables m.L) O) (rem : TestExtension.Subspaces O)
+    (restrictChanges : A19.finite O) : Apparatus F G H where
   m := m
   ρ := ρ
   stable := stable m ρ a10
@@ -93,8 +93,8 @@ def apparatus (ρ : G →* (m.Space →L[ℝ] m.Space))
   action := pair m a6 records
   bitControl g := (a10.2 _).mpr ⟨g,rfl⟩
   physical := realized m a6 records invertible
-  restrict := A21.two_steps a17 2 (by decide)
-  idle := a12
+  restrict := A19.two_steps restrictChanges 2 (by decide)
+  idle := idleRule
 end FiniteControls
 end
 end Theory

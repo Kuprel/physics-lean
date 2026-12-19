@@ -88,7 +88,7 @@ variable {X W V : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 /-- It suffices to have the OmissionFace embedding for one representative of
 each sure-yes face up to physically allowed changes. -/
 theorem one_level (single : L.states.Subsingleton) (p : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
-    (a14 : OmissionFace L R p j)
+    (faceEmbedding : OmissionFace L R p j)
     (cal : C '' R.states = (fun v => ((1:ℝ),v)) '' K)
     (access : ∀ e ∈ R.effects, (∃ x ∈ R.states, e x = 0) →
       (∃ y ∈ R.states, e y = 1) → ∃ g ∈ R.changes, InjOn g R.states ∧
@@ -103,7 +103,7 @@ theorem one_level (single : L.states.Subsingleton) (p : Module.Dual ℝ W) (j : 
   have yc : e c = 1 := by rw [read c hc,ec]; exact also
   obtain ⟨g,hg,inj,send⟩ := access e he ⟨_,ha,na⟩ ⟨_,hb,yb⟩
   have face := single.image j
-  rw [a14.2] at face
+  rw [faceEmbedding.2] at face
   have stay := (R.onto g hg).subset
   have same := inj hb hc (face ⟨stay (mem_image_of_mem _ hb),send b hb yb⟩
     ⟨stay (mem_image_of_mem _ hc),send c hc yc⟩)

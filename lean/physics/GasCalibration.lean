@@ -18,13 +18,13 @@ open GasFlux GasLightSheet LightSheets Raychaudhuri
 moment conditions follow. The last inequality compares the measured
 density with the initial geometric contraction. -/
 theorem controls [Finite P] [MeasurableSingletonClass P] [IsFiniteMeasure μ]
-    {I : Type*} (s : I → Set ℝ) (a22 : Axioms.A26 s) (i : I)
+    {I : Type*} (s : I → Set ℝ) (spectrumBound : Axioms.A24 s) (i : I)
     (spec : levels p ⊆ s i) {m : ℝ} (hs : shell p m)
     (J V : ℝ → Screen) (G ℏ c b : ℝ) (hh : 0 < ℏ)
     (cap : ∀ q, β * p q 0 ≤ b)
     (cut : (1+b) * (∫ q, weight p q * gibbs p β q ∂μ) ≤ -expansion J V 0 / (4 * (G * ℏ))) :
     Controls μ p (fun _ => gibbs p β) J V G ℏ c := by
-  obtain ⟨L,lower⟩ := a22 i
+  obtain ⟨L,lower⟩ := spectrumBound i
   have floor : PremiseLinks.EnergyFloor (levels p) L := fun _ hx => lower (spec hx)
   refine ⟨?_,fun _ _ _ _ => Integrable.of_finite,?_,Integrable.of_finite,⟨b,?_,cut⟩⟩
   · intro t _

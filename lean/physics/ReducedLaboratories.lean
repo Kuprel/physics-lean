@@ -52,15 +52,15 @@ def Embeddings : Prop :=
     (∀ i j, p i (x j) = if i = j then 1 else 0) →
     (∀ y ∈ (O (k+1)).states, ∑ i, p i y = 1) →
     ∃ j, OmissionFace (O k) (O (k+1)) (p 0) j ∧
-      A19 (O k) (O (k+1)) j ∧ A20 (O k) (O (k+1)) j
+      A17 (O k) (O (k+1)) j ∧ A18 (O k) (O (k+1)) j
 
-/-- A21 for nested omissions includes the single omission being used.
+/-- A19 for nested omissions includes the single omission being used.
 It need only be stated once. -/
-theorem embeddings_iff (nested : A21.finite O) : Embeddings O ↔ Subspaces O := by
+theorem embeddings_iff (nested : A19.finite O) : Embeddings O ↔ Subspaces O := by
   constructor
   · intro h k hk x p hx hp read sum
     obtain ⟨j,face,tests,extend⟩ := h k hk x p hx hp read sum
-    exact ⟨j,face,tests,extend,A21.one_step nested k hk (p 0) j face extend⟩
+    exact ⟨j,face,tests,extend,A19.one_step nested k hk (p 0) j face extend⟩
   · intro h k hk x p hx hp read sum
     obtain ⟨j,face,tests,extend,_⟩ := h k hk x p hx hp read sum
     exact ⟨j,face,tests,extend⟩

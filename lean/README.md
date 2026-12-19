@@ -59,7 +59,13 @@ done > .lake/audit/manifest.tsv
 lake env lean --run checks/ProofIndex.lean .lake/audit/manifest.tsv .lake/audit/graph.tsv
 python3 checks/results.py --graph .lake/audit/graph.tsv \
   --sources .lake/audit/sources.tsv --conditions .lake/audit/conditions.tsv
+python3 -B checks/check_reduced_inputs.py .lake/audit/graph.tsv
 ```
+
+The [assumption check](checks/check_reduced_inputs.py) follows the proofs
+of P31–P33 into the math library. It also checks the register routes,
+the reductions in the [assumption guide](ASSUMPTIONS.md), and the six
+groups of counterexamples for the 25 laws.
 
 The graph check requires a compiled declaration for every U entry in
 [the mathematical targets](math/UnsolvedTargets.lean). U18 specifies a

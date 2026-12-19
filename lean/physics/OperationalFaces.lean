@@ -30,25 +30,25 @@ theorem affine_inverse (mix : A1 L) (x y z : face R p) {a b : ℝ}
     (mix ((chart h).symm x).property ((chart h).symm y).property ha hb sum)
   rw [map_add,map_smul,map_smul,back,back,back,hz]
 
-theorem tests (a15 : A19 L R j) (e : Module.Dual ℝ W) (he : e ∈ R.effects) :
+theorem tests (testRestriction : A17 L R j) (e : Module.Dual ℝ W) (he : e ∈ R.effects) :
     ∃ f ∈ L.effects, ∀ y : face R p, e y = f ((chart h).symm y) := by
-  obtain ⟨f,hf,hg⟩ := a15 e he
+  obtain ⟨f,hf,hg⟩ := testRestriction e he
   refine ⟨f,hf,fun y => ?_⟩
   rw [← hg _ ((chart h).symm y).property,back]
 
 include h in
 /-- Equality of the induced sets of transformations, so different
 devices realizing the same change are identified on preparations. -/
-theorem controls (a16 : A20 L R j) (a17 : A21 L R j) (F : L.states → W) :
+theorem controls (extendChanges : A18 L R j) (restrictChanges : A19 L R j) (F : L.states → W) :
     (∃ g ∈ L.changes, ∀ x : L.states, F x = j (g x)) ↔
     (∃ f ∈ R.changes, ⇑f '' face R p = face R p ∧ ∀ x : L.states, F x = f (j x)) := by
   rw [face,← h.2]
   constructor
   · rintro ⟨g,hg,e⟩
-    obtain ⟨f,hf,eq⟩ := a16 g hg
+    obtain ⟨f,hf,eq⟩ := extendChanges g hg
     exact ⟨f,hf,stabilizes hg eq,fun x => (e x).trans (eq _ x.property).symm⟩
   · rintro ⟨f,hf,hfix,e⟩
-    obtain ⟨g,hg,eq⟩ := a17 f hf hfix
+    obtain ⟨g,hg,eq⟩ := restrictChanges f hf hfix
     exact ⟨g,hg,fun x => (e x).trans (eq _ x.property)⟩
 
 section Mismatch
@@ -69,7 +69,7 @@ theorem disagreement (O : Operations (Joint T U)) (same : O.states = range (data
 /-- Exactly which OmissionFace instance is needed to identify the shared face. -/
 theorem calibrated (O : Operations (Joint T U)) (same : O.states = range (data E))
     (e : T) (f : U) {q : Module.Dual ℝ (Joint T U)} {i : V →ₗ[ℝ] Joint T U}
-    (reads : ∀ x ∈ cone (range (data E)), q x = mismatch e f x) (a14 : OmissionFace L O q i) :
+    (reads : ∀ x ∈ cone (range (data E)), q x = mismatch e f x) (faceEmbedding : OmissionFace L O q i) :
     BijOn i L.states {x ∈ O.states | x (some e) none = x (some e) (some f) ∧
       x none (some f) = x (some e) (some f)} := by
   have eq : face O q = {x ∈ O.states | x (some e) none = x (some e) (some f) ∧
@@ -79,7 +79,7 @@ theorem calibrated (O : Operations (Joint T U)) (same : O.states = range (data E
     have mem := ((units E x).mpr (same.subset hx)).1
     rw [reads _ mem,shared E mem]
   rw [← eq]
-  exact bijective a14
+  exact bijective faceEmbedding
 end Mismatch
 end
 end Theory.OperationalFaces

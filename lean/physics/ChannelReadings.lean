@@ -42,15 +42,15 @@ open ChannelReadings
 namespace ChannelReadings
 variable {p : Bool → ι × ι → ℝ → ℝ}
 
-/-- A22 identifies the two records. A single nonzero transverse transfer
+/-- A20 identifies the two records. A single nonzero transverse transfer
 then suffices for all polarizations in the collision test. -/
-theorem collision_tests (same : A22 p) (data : E16 g meet p) :
+theorem collision_tests (same : A20 p) (data : E16 g meet p) :
     CollisionTests g meet :=
   fun i j link => all_tests (funext (same true false (i,j))) (data i j link)
 
 /-- Connectivity is still an independent requirement. -/
 theorem universal (power : E3 T) (shield : E4 T) (isolate : E15 T g)
-    (same : A22 p) (data : E16 g meet p) (connected : ConnectedSpecies meet) :
+    (same : A20 p) (data : E16 g meet p) (connected : ConnectedSpecies meet) :
     ∃ c : ℝ, c ≠ 0 ∧ ∀ i, g i = c :=
   universal_on_connected_species g (nonzero power shield isolate) meet connected
     (collision_tests same data)
@@ -61,7 +61,7 @@ theorem example_pair :
     let g : Bool → ℝ := fun _ => 1
     let p : Bool → Bool × Bool → ℝ → ℝ := fun _ _ _ => 1/2
     E3 PhotonSource.pair ∧ E4 PhotonSource.pair ∧ E15 PhotonSource.pair g ∧
-    A22 p ∧ E16 g (fun i j => i ≠ j) p := by
+    A20 p ∧ E16 g (fun i j => i ≠ j) p := by
   refine ⟨PhotonSource.neutral_pair.2.2.1,PhotonSource.neutral_pair.2.2.2,?_,
     fun _ _ _ _ => rfl,?_⟩
   · filter_upwards with r

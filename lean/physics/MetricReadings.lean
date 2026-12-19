@@ -39,7 +39,7 @@ theorem identifies (test : MetricExperiment D p) (m : Measured D K) : K = respon
 theorem four_derivatives (test : MetricExperiment D p) : ContDiffAt ℝ 4 (response D) 0 :=
   response_smooth test.smooth
 
-theorem frame_law (same : A22 p) (test : MetricExperiment D p) : Covariant (response D) := by
+theorem frame_law (same : A20 p) (test : MetricExperiment D p) : Covariant (response D) := by
   obtain ⟨decode,base,rotated⟩ := test.calibrated
   apply (measured test).covariant
   intro L hl k h
@@ -47,7 +47,7 @@ theorem frame_law (same : A22 p) (test : MetricExperiment D p) : Covariant (resp
   funext i j
   rw [← h₁ i j,← h₀ i j,same true false]
 
-theorem regular_metric_response (same : A22 p) (test : MetricExperiment D p) :
+theorem regular_metric_response (same : A20 p) (test : MetricExperiment D p) :
     Regular (response D) := by
   refine ⟨four_derivatives test,frame_law same test,?_,?_⟩
   · intro k h hh i j
@@ -56,25 +56,25 @@ theorem regular_metric_response (same : A22 p) (test : MetricExperiment D p) :
     exact vanishes (measured test) (flux k j) (test.balance k h hh j)
 
 /-- The result applies to any proposed symbol giving all the same readings. -/
-theorem regular_of_measured (same : A22 p) (test : MetricExperiment D p) (m : Measured D K) :
+theorem regular_of_measured (same : A20 p) (test : MetricExperiment D p) (m : Measured D K) :
     Regular K :=
   (identifies test m).symm ▸ regular_metric_response same test
 
-theorem low_energy (same : A22 p) (test : MetricExperiment D p) :
+theorem low_energy (same : A20 p) (test : MetricExperiment D p) :
     let K := response D
     ∃ R > 0, ∀ k : Vec, ‖k‖ ≤ R → ∀ h : Field, Sym h →
       ‖K k h - leading K k h‖ ≤ (‖iteratedFDeriv ℝ 4 K 0‖+1) * ‖k‖^4 / 6 * ‖h‖ :=
   (regular_metric_response same test).low_energy
 
 /-- The smooth identity contact term fails these physical tests. -/
-theorem excludes_contact (same : A22 p) (test : MetricExperiment D p) :
+theorem excludes_contact (same : A20 p) (test : MetricExperiment D p) :
     ¬ Measured D (fun _ => ContinuousLinearMap.id ℝ Field) :=
   fun m => FieldCalibration.contact.2 (regular_of_measured same test m)
 
 namespace Example
 
 set_option maxHeartbeats 600000 in
-theorem tests : A22 readings ∧ MetricExperiment device readings := by
+theorem tests : A20 readings ∧ MetricExperiment device readings := by
   refine ⟨fun _ _ _ _ => rfl,?_,smooth.contDiffAt,?_,?_,?_⟩
   · intro k _
     have hd : DifferentiableAt ℝ (fun h : Field => (k,h)) 0 := by fun_prop

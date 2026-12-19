@@ -38,11 +38,11 @@ theorem equipment (G : PairFromModel.Changes) (J : PairWigner.Chart)
       (matrix T b k (basis T b k i) j j).re)
     (a2 : ∀ k, 1 ≤ k → Axioms.A2 (observed D (size k)))
     (a3 : ∀ k, 1 ≤ k → Axioms.A3 (observed D (size k)) (C k))
-    (a13 : Axioms.A16 T (observed D) b G J) :
+    (pairAccess : IdlePlacement.PairAccess T (observed D) b G J) :
     MeasurementMixtures.Equipment T b G J (observed D) where
   states k hk := (readout D T b k _ (a3 k hk) (prepared k hk) (agree k hk)).1
   read k hk := (readout D T b k _ (a3 k hk) (prepared k hk) (agree k hk)).2
   before := a2
-  pair := a13
+  pair := pairAccess
 end
 end Theory.RegisterProbes

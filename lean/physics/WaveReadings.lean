@@ -16,7 +16,7 @@ variable {K : Symbol} {D : Device} {p : Tests}
 
 /-- Locate an actual packet. A null momentum is detected by a helicity
 state. For a non-null momentum localize a scalar curvature packet. -/
-theorem detected (same : A22 p) (test : MetricExperiment D p)
+theorem detected (same : A20 p) (test : MetricExperiment D p)
     {k : Vec} {h : Field} (free : Free (response D) k h) :
     ∃ ν, Law (response D) ν ∧ SpinTwoSpectrum.orient k ∈ ν.support := by
   have reg := regular_metric_response same test
@@ -32,7 +32,7 @@ theorem detected (same : A22 p) (test : MetricExperiment D p)
 
 /-- Both assertions concern the same closed support. No energy bound
 or selection of an invariant subset is needed. -/
-theorem wave_spectrum (same : A22 p) (test : MetricExperiment D p) :
+theorem wave_spectrum (same : A20 p) (test : MetricExperiment D p) :
     CoversWaves (response D) (joint (response D)) ∧
       SpinTwoSpectrum.Covariant (joint (response D)) := by
   constructor
@@ -49,7 +49,7 @@ theorem wave_spectrum (same : A22 p) (test : MetricExperiment D p) :
 
 /-- The measured law cannot have the unrelated zero-only spectrum
 from the counterexample, even for a detector with zero response. -/
-theorem excludes_singleton (same : A22 p) (test : MetricExperiment D p)
+theorem excludes_singleton (same : A20 p) (test : MetricExperiment D p)
     (zero : response D = 0) : joint (response D) ≠ {0} := by
   intro empty
   have cover := (wave_spectrum same test).1
@@ -58,7 +58,7 @@ theorem excludes_singleton (same : A22 p) (test : MetricExperiment D p)
 
 /-- The energy data and the packet spectrum refer to the same detector. -/
 theorem stable {allowed : Set ℝ}
-    (same : A22 p) (test : MetricExperiment D p)
+    (same : A20 p) (test : MetricExperiment D p)
     (track : Tracks (response D) allowed) (lower : BddBelow allowed) :
     let K := response D
     let a := shearCoeff K
@@ -84,8 +84,8 @@ variable {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
 
 /-- One physical generator gives a single lower bound for every packet.
 The independent curvature channel then disappears. -/
-theorem reciprocity (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : E139 s (response D)) :
+theorem reciprocity (same : A20 p) (test : MetricExperiment D p)
+    (spectrumBound : A24 s) (clock : E139 s (response D)) :
     let K := response D
     let a := shearCoeff K
     let c := traceCoeff K
@@ -93,19 +93,19 @@ theorem reciprocity (same : A22 p) (test : MetricExperiment D p)
       Generates (VariationalResponse.quadratic a (-a) c (-c) a) a (-a) c (-c) a ∧
       joint K = closure gravitons := by
   obtain ⟨g,track⟩ := clock
-  exact stable same test (tracks_iff.mpr track) (a22 g)
+  exact stable same test (tracks_iff.mpr track) (spectrumBound g)
 
 /-- The quadratic part is exactly Einstein's operator up to a nonzero
 factor. The inequality controls the difference for the original reading. -/
-theorem linearized_einstein (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : E139 s (response D)) :
+theorem linearized_einstein (same : A20 p) (test : MetricExperiment D p)
+    (spectrumBound : A24 s) (clock : E139 s (response D)) :
     let K := response D
     let a := shearCoeff K
     a ≠ 0 ∧ (∀ k h, Sym h → leading K k h = (2*a) • einstein k h) ∧
     ∃ R > 0, ∀ k : Vec, ‖k‖ ≤ R → ∀ h : Field, Sym h →
       ‖K k h - (2*a) • einstein k h‖ ≤
         (‖iteratedFDeriv ℝ 4 K 0‖+1) * ‖k‖^4 / 6 * ‖h‖ := by
-  obtain ⟨ne,hr,_,_⟩ := reciprocity same test a22 clock
+  obtain ⟨ne,hr,_,_⟩ := reciprocity same test spectrumBound clock
   have eq : ∀ k h, Sym h → leading (response D) k h =
       (2 * shearCoeff (response D)) • einstein k h :=
     fun k h hh => funext fun i => funext fun j =>
@@ -119,7 +119,7 @@ theorem linearized_einstein (same : A22 p) (test : MetricExperiment D p)
 /-- The time comparison is attainable. For a stable packet spectrum,
 the closed support of the two helicities has a nonnegative time axis. -/
 theorem clock_example (K : Symbol) (h : joint K = closure gravitons) :
-    ∃ s : Unit → Set ℝ, A26 s ∧ E139 s K := by
+    ∃ s : Unit → Set ℝ, A24 s ∧ E139 s K := by
   refine ⟨fun _ => Ici 0,fun _ => ⟨0,fun _ hx => hx⟩,(),?_⟩
   intro ν law
   let _ := law.1
@@ -136,7 +136,7 @@ open Filter Topology
 /-- A sharp consistency check. In the full two-coefficient family there is
 a clock with an energy floor precisely for the nonzero Einstein line. -/
 theorem clock_iff (a c : ℝ) :
-    (∃ s : Unit → Set ℝ, A26 s ∧ E139 s (family a c)) ↔ a ≠ 0 ∧ c = a := by
+    (∃ s : Unit → Set ℝ, A24 s ∧ E139 s (family a c)) ↔ a ≠ 0 ∧ c = a := by
   have con : SpinTwoSpectrum.Conserves a (-a) c (-c) a :=
     (conserved_iff _ _ _ _ _).mpr ⟨rfl,rfl,rfl⟩
   rw [← Reciprocity.reciprocal_iff a (-a) c (-c) a,← SpinTwoSpectrum.stable_iff con]
@@ -149,21 +149,21 @@ theorem clock_iff (a c : ℝ) :
   · intro good
     exact clock_example _ ((family_joint a c).trans (PhysicalSpinTwo.light_only con good))
 
-/-- The earlier nonlinear detector satisfies A22, yet no choice of
+/-- The earlier nonlinear detector satisfies A20, yet no choice of
 a physical clock with the required lower bound can realize it. -/
-theorem nonlinear_excluded (a22 : A26 s) :
+theorem nonlinear_excluded (spectrumBound : A24 s) :
     ¬ E139 s (response MetricReadings.Example.device) := by
   rw [MetricReadings.Example.recovered]
   rintro ⟨g,h⟩
   exact zero_ne_one ((clock_iff 1 0).mp
-    ⟨fun _ => s g,fun _ => a22 g,(),h⟩).2
+    ⟨fun _ => s g,fun _ => spectrumBound g,(),h⟩).2
 
 /-- Scale down the momentum of a symmetric plane wave and divide the
 response by the square of the scale. Its limit is the first variation
 of the geometric Einstein tensor, up to the same nonzero factor for
 every wave. The contracted Bianchi identity gives its conservation. -/
-theorem tensor_limit (same : A22 p) (test : MetricExperiment D p)
-    (a22 : A26 s) (clock : E139 s (response D)) :
+theorem tensor_limit (same : A20 p) (test : MetricExperiment D p)
+    (spectrumBound : A24 s) (clock : E139 s (response D)) :
     let K := response D
     let a := shearCoeff K
     a ≠ 0 ∧ ∀ k : Vec, ∀ h : Field, Sym h →
@@ -173,7 +173,7 @@ theorem tensor_limit (same : A22 p) (test : MetricExperiment D p)
         (2*a) • Curvature.einstein (Curvature.waveD k) (Curvature.waveConnection k h)
           (Curvature.waveMetric h) (Curvature.waveInverse h) i j) ∧
       ∀ j, divergence k L j = 0 := by
-  obtain ⟨ne,eq,_⟩ := linearized_einstein same test a22 clock
+  obtain ⟨ne,eq,_⟩ := linearized_einstein same test spectrumBound clock
   have reg := regular_metric_response same test
   refine ⟨ne,fun k h hh => ⟨?_,?_,?_⟩⟩
   · have ev : Continuous (fun T : Op => T h) := by fun_prop
@@ -201,7 +201,7 @@ with either sign. The test probabilities below come from an explicit
 linear detector. -/
 theorem realized_iff (a c : ℝ) :
     (∃ (D : Device) (p : Tests) (s : Unit → Set ℝ),
-      A22 p ∧ MetricExperiment D p ∧ response D = family a c ∧ A26 s ∧
+      A20 p ∧ MetricExperiment D p ∧ response D = family a c ∧ A24 s ∧
       E139 s (response D)) ↔ a ≠ 0 ∧ c = a := by
   constructor
   · rintro ⟨D,p,s,_,_,eq,lower,clock⟩
@@ -255,8 +255,8 @@ variable {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
 
 /-- The calibrated metric and packet clock suffice for the leading
 Einstein response, including its variational origin. -/
-theorem gravity (same : A22 p) (test : MetricExperiment D p)
-    (floor : A26 s) (clock : E139 s (response D)) :
+theorem gravity (same : A20 p) (test : MetricExperiment D p)
+    (floor : A24 s) (clock : E139 s (response D)) :
     let K := response D
     let a := shearCoeff K
     let c := traceCoeff K

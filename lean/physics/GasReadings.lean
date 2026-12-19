@@ -82,7 +82,7 @@ theorem gas_sheet_controls (lab : GasExperiment μ p F e c m) :
   ⟨geometry lab,controls lab⟩
 
 theorem bound (lab : GasExperiment μ p F e c m)
-    (energy : A26 (fun _ : Unit => levels p)) :
+    (energy : A24 (fun _ : Unit => levels p)) :
     (∫ t in (0:ℝ)..(e.stop-c), flux μ p F t * (J e c t).det) ≤
       ((J e c 0).det - (J e c (e.stop-c)).det) / (4 * (newtonLength * actionLength)) :=
   by

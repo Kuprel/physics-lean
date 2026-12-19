@@ -16,16 +16,16 @@ namespace FrameReadings
 
 omit [InnerProductSpace ℝ E] in
 theorem distances {D : Experiment F X E}
-    (compare : A22 (rodProbe D)) (i j : F) (x y : X)
+    (compare : A20 (rodProbe D)) (i j : F) (x y : X)
     (hi : (D.chart i y - D.chart i x).2 = 0)
     (hj : (D.chart j y - D.chart j x).2 = 0) :
     ‖(D.chart j y - D.chart j x).1‖ = ‖(D.chart i y - D.chart i x).1‖ := by
-  exact (A22.partial_iff (simultaneous D) (lengthValue D)).mp compare j i (x,y) hj hi
+  exact (A20.partial_iff (simultaneous D) (lengthValue D)).mp compare j i (x,y) hj hi
 
 variable {D : Experiment F X E}
-  (same : A22 D.prob) (records : EventLocality D)
+  (same : A20 D.prob) (records : EventLocality D)
   (gap : Gap D) (trials : TripReplay D)
-  (compare : A22 (rodProbe D))
+  (compare : A20 (rodProbe D))
 
 /-- Use the measured labels, with bijectivity proved by the signal experiment. -/
 def charts (i : F) : X ≃ E × ℝ :=

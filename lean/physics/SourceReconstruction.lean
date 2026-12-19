@@ -69,7 +69,7 @@ theorem from_exact_data (D : Dynamics L) (rem : TestExtension.Subspaces (observe
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → MeasurementMixtures.Wiring M₀ (observed D) K)
-    (idle : Axioms.A14 (M₀).tables (observed D)) :
+    (idle : Axioms.AppendIdle (M₀).tables (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed D) N :=
   TestExtension.reconstruct (observed D) M₀ rem (fun N _ => ⟨(L.tests N).weight,rfl⟩)
     extend paths wire idle
@@ -115,7 +115,7 @@ theorem quantum_theory_of_lift
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       QuantumLinks.PairPaths ((M₀).states K) ((M₀).changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K → MeasurementMixtures.Wiring M₀ (observed D) K)
-    (idle : Axioms.A14 (M₀).tables (observed D)) :
+    (idle : Axioms.AppendIdle (M₀).tables (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed (observed D) N :=
   TestExtension.reconstruct (observed D) M₀ rem (fun N _ => ⟨(L.tests N).weight,rfl⟩)
     extend paths wire idle
@@ -166,12 +166,13 @@ theorem local_representation {F : ℕ → System} (O : Family F) (T : Tables F)
     {V G : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Group G]
     {S : Set V} (C : WeightedChart (F 2) S) (hi : (interior S).Nonempty)
     (ρ : G →* (V →L[ℝ] V)) (bit : ∀ g, liftChange C hi ρ g ∈ (O 2).changes)
-    (idle : IdleExtensions T O) :
+    (idle : IdlePair T O) :
     ∃! π : G × G →* (O 4).changesˣ,
       (∀ g h z, (lastTable T 0).table ((π (g,h)).val.val z) =
         TensorProduct.map (liftChange C hi ρ g) (liftChange C hi ρ h) ((lastTable T 0).table z)) ∧
       ∀ a b c d, π (a,b) = π (c,d) ↔ ρ a = ρ c ∧ ρ b = ρ d := by
-  obtain ⟨π,eq,uniq⟩ := LocalTableActions.reversible_pair T O C hi ρ (idle.1 0) idle.2 bit
+  obtain ⟨π,eq,uniq⟩ := LocalTableActions.reversible_pair T O C hi ρ (idle .last)
+    (IdlePair.second T O idle) bit
   exact ⟨π,⟨eq,LocalTableActions.recover T O C hi ρ π eq⟩,fun σ h => uniq σ h.1⟩
 
 /-- With an implemented action in a given chart, idle extensions on the
@@ -182,7 +183,7 @@ theorem locality_of_idle {F : ℕ → System} {T : Tomography F} {L : Labs T} (D
     (ρ : G →* (V →L[ℝ] V)) (action : PairAction C (Laboratory.pair L) H)
     (bit : ∀ g, liftChange C hi ρ g ∈ (observed D 2).changes)
     (physical : PairOperators.Realizes D C action)
-    (idle : IdleExtensions (tables L) (observed D)) :
+    (idle : IdlePair (tables L) (observed D)) :
     LocalChanges C (Laboratory.pair L) hi action ρ := by
   obtain ⟨π,⟨joint,_⟩,_⟩ := local_representation (observed D) (tables L) C hi ρ bit idle
   intro g h
@@ -226,7 +227,7 @@ structure Apparatus (F : ℕ → System) (G H : Type*) [Group G] [Group H] where
   bitControl : ∀ g, liftChange m.reduction.chart m.reduction.shape.2 ρ g ∈ (observed m.D 2).changes
   physical : PairOperators.Realizes m.D m.reduction.chart action
   restrict : PairOmissions.RestrictsTwice (observed m.D)
-  idle : IdleExtensions (tables m.L) (observed m.D)
+  idle : IdlePair (tables m.L) (observed m.D)
 
 variable {F : ℕ → System} {G H : Type*} [Group G] [Group H]
 

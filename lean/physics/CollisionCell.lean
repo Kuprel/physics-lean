@@ -44,7 +44,7 @@ emission. No connectedness or coupling equality is a premise. -/
 theorem universal {P S : Type*} {T : StaticTest P S} {g : ι → ℝ}
     {p : Bool → ι × ι → ℝ → ℝ}
     (power : E3 T) (shield : E4 T) (isolate : E15 T g)
-    (same : A22 p) (data : E16 g meet p) (cellTest : ClosedCell meet cell) :
+    (same : A20 p) (data : E16 g meet p) (cellTest : ClosedCell meet cell) :
     ∃ c : ℝ, c ≠ 0 ∧ ∀ i, g i = c :=
   ChannelReadings.universal power shield isolate same data (connected_collisions cellTest)
 
@@ -73,7 +73,7 @@ theorem three_species :
     let p : Bool → Fin 3 × Fin 3 → ℝ → ℝ := fun _ _ _ => 1/2
     let T := PhotonSource.pair
     ¬ neighbor 0 2 ∧ E3 T ∧ E4 T ∧ E15 T g ∧
-    A22 p ∧ E16 g neighbor p ∧ ClosedCell neighbor (fun a => {sample a}) := by
+    A20 p ∧ E16 g neighbor p ∧ ClosedCell neighbor (fun a => {sample a}) := by
   obtain ⟨power,shield,_,_,compare⟩ := ChannelReadings.example_pair
   refine ⟨by unfold neighbor; decide,power,shield,?_,fun _ _ _ _ => rfl,?_,three_cell⟩
   · filter_upwards with r
@@ -90,7 +90,7 @@ theorem separated_pairs :
     let T := PhotonSource.pair
     let p : Bool → (Bool × Bool) × (Bool × Bool) → ℝ → ℝ := fun _ _ _ => 1/2
     (E1 T ∧ E2 T ∧ E3 T ∧ E4 T) ∧ E15 T strength ∧
-    A22 p ∧ E16 strength pairs p ∧
+    A20 p ∧ E16 strength pairs p ∧
     (∀ i, ∃ j, i ≠ j ∧ pairs i j) ∧ ¬ ConnectedSpecies pairs ∧
     ¬ ∃ c : ℝ, ∀ i, strength i = c := by
   refine ⟨PhotonSource.neutral_pair,?_,fun _ _ _ _ => rfl,?_,?_,?_,?_⟩

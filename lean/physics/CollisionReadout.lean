@@ -26,7 +26,7 @@ theorem away (h : ScatteringFrames k j data prob) (i : ι) :
   exact_mod_cast h.away i
 
 /-- All coefficients of positive degree in the polarization shift vanish. -/
-theorem moments (same : A22 prob) (h : ScatteringFrames k j data prob) :
+theorem moments (same : A20 prob) (h : ScatteringFrames k j data prob) :
     ∀ r : ℕ, 1 ≤ r → r ≤ j+1 →
       ∑ i, k.weights i * mink (vec (k.p i)) pol ^ (j+1-r) *
         mink (vec (k.p i)) qUp ^ (r-1) = 0 :=
@@ -34,7 +34,7 @@ theorem moments (same : A22 prob) (h : ScatteringFrames k j data prob) :
     (ScatteringReadings.invariant same h)
 
 /-- Spin one. The charge here includes the sign of each external leg. -/
-theorem charge (same : A22 prob) (h : ScatteringFrames k 0 data prob) :
+theorem charge (same : A20 prob) (h : ScatteringFrames k 0 data prob) :
     ∑ i, (k.s i : ℂ) * k.g i = 0 :=
   (spin_one_charge_conservation k.weights (vec ∘ k.p) qUp pol (away h)).mp
     (ScatteringReadings.invariant same h)
@@ -43,7 +43,7 @@ theorem charge (same : A22 prob) (h : ScatteringFrames k 0 data prob) :
 theorem decoupling {Z : Fin 4 → Type*} [∀ i, NormedAddCommGroup (Z i)]
     [∀ i, NormedSpace ℂ (Z i)] [∀ i, CompleteSpace (Z i)]
     {runs : ℝ × ℝ → Data Z Y} {legs : Labels (Fin 4)}
-    (same : A22 prob) (h : ScatteringFrames legs j runs prob)
+    (same : A20 prob) (h : ScatteringFrames legs j runs prob)
     {Ea Eb p θ : ℝ} {ga gb : ℂ} (ha : 0 < Ea) (hb : 0 < Eb)
     (hp : p ≠ 0) (ht : Real.sin θ ≠ 0) (hj : 3 ≤ j+1)
     (mom : vec ∘ legs.p = momenta Ea Eb p θ) (couplings : legs.weights = weights ga gb) :

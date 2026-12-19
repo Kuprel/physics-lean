@@ -1,5 +1,5 @@
 import math.FiniteRecords
-import physics.SourceReconstruction
+import physics.IdleEquivalence
 
 namespace Theory
 noncomputable section
@@ -89,16 +89,17 @@ include read available in
 /-- Reconstruct all bounded tests by programming one final binary
 detector. Neither mixing nor grouping arbitrary complete readouts is an
 input to the construction. -/
-theorem by_detector (G : PairFromModel.Changes) (J : PairWigner.Chart)
-    (hd : ∀ U : PairWigner.Mat, Uᴴ * U = 1 → U ∈ PairGates.available G J)
+theorem by_detector
     (h0 : ∀ i, ∃ x ∈ (F 2).cone, (b i x).val = basisP (0 : Fin 2))
     (faces : MeasurementMixtures.Faces (observed D))
     (n : ℕ) (a2 : A2 (observed D (size (n+1))))
-    (action : A16 T₀ O₀ b G J) (N : ℕ) (hN : 1 ≤ N) (capacity : N ≤ size n) :
+    (axes : IdlePlacement.Coherent b) (idle : WiderIdle T₀ O₀)
+    (base : LocalExperiments.PurePairUse T₀ b 1 (O₀ 4))
+    (N : ℕ) (hN : 1 ≤ N) (capacity : N ≤ size n) :
     MeasurementMixtures.Charted (observed D) N := by
   let copy := Fin.castLEEmb capacity
   obtain ⟨states,gates⟩ := OperationalRegisters.gates_of_readings D X read
-    (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1) hd h0 action
+    (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1) h0 axes idle base
     (n+1) (by omega)
   have bound : N < size (n+1) := by
     change N < size n * 2
@@ -114,7 +115,7 @@ include read available in
 remain. This construction works for every orientation and pair group. -/
 theorem ports_of_readings (G : PairFromModel.Changes) (J : PairWigner.Chart)
     (a3 : ∀ k, 1 ≤ k → ∀ Q : CompleteReadouts.Complete (O₀ k) k, Axioms.A3 (O₀ k) Q.readings)
-    (action : A16 T₀ O₀ b G J) : MeasuredRegisters.Ports D b G J := by
+    (action : IdlePlacement.PairAccess T₀ O₀ b G J) : MeasuredRegisters.Ports D b G J := by
   have all (n : ℕ) := (register_iff D X b read
     (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1) n).mpr
       (test D X b read available n)
@@ -140,10 +141,7 @@ using a large enough register and reading its last bit. -/
 theorem all_tests
     (motion : ∀ K, Coordinates s.model K → PairOperators.FromPole (s.model.states K)
       (s.model.changes K))
-    (action : ∀ K, Coordinates s.model K → ∀ J, Orientation J →
-      ⇑J '' s.model.states K = qubitPairs →
-        A16 (tables s.m.L) (observed s.m.D)
-          (SiteAxes.sites s.m.reduction.chart s.m.reduction.shape.2 K J) (s.model.changes K) J)
+    (idle : WiderIdle (tables s.m.L) (observed s.m.D))
     (before : LargeBefore (observed s.m.D)) :
     ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed s.m.D) N := by
   let inv := ObservableReconstruction.invariant s.ρ s.stable
@@ -152,21 +150,25 @@ theorem all_tests
   obtain ⟨k,K,hk⟩ := model_meets_pair_hypotheses s.model
   have dim : k = 2 := Nat.succ.inj (hk.three SphereRecovery.turns_from_transitivity)
   subst k
-  obtain ⟨J,ho,hj,hd⟩ := OperationalRegisters.universal_chart s.model hk (s.extend K hk)
+  obtain ⟨J,ho,_,hd⟩ := OperationalRegisters.universal_chart s.model hk (s.extend K hk)
     (PairOperators.paths s.model hk (motion K hk))
   have local_eq := local_read s.m.D _ s.m.reduction.chart s.m.calibrated s.model.shared s.measured K
     hk.ball hk.pole_eq s.m.reduction.shape.2 J
   have hz := RegisterModel.zero_site hk.ball
     (SiteAxes.aligned s.m.reduction.chart s.m.reduction.shape.2 K J)
+  have axes := PairCoordinates.coherent s.m.reduction.chart s.m.reduction.shape.2 K J
+  have base := PairCoordinates.base s.m.reduction.chart s.m.reduction.shape.2 K J
+    (tables s.m.L) s.action ho (O := observed s.m.D 4)
+    (fun g => (s.physical _).mpr ⟨g,fun _ => rfl⟩)
   intro N hn
   obtain ⟨n,cap,a2⟩ := before N
-  exact by_detector s.m.D _ _ local_eq s.outcomes _ J hd hz
-    (TestExtension.faces _ s.rem) n a2 (action K hk J ho hj) N hn cap
+  exact by_detector s.m.D _ _ local_eq s.outcomes hz
+    (TestExtension.faces _ s.rem) n a2 axes idle (base.pure_pairs hd) N hn cap
 
 include hk in
 /-- Every grouping used by these ports is derived from the chart. -/
 theorem ports (all : ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed s.m.D) N)
-    (action : A16 (tables s.m.L) (observed s.m.D) B (s.model.changes K) J) :
+    (action : IdlePlacement.PairAccess (tables s.m.L) (observed s.m.D) B (s.model.changes K) J) :
     MeasuredRegisters.Ports s.m.D B (s.model.changes K) J := by
   have local_eq := local_read s.m.D _ s.m.reduction.chart s.m.calibrated s.model.shared s.measured K
     hk.ball hk.pole_eq s.m.reduction.shape.2 J
@@ -194,16 +196,25 @@ structure Experiments (F : ℕ → System) (G H : Type*) [Group G] [Group H]
   before : FiniteRecords.LargeBefore (observed m.D)
   pairMotion : ∀ K, Coordinates toApparatus.model K →
     PairOperators.FromPole (toApparatus.model.states K) (toApparatus.model.changes K)
-  on_register : ∀ K : m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates toApparatus.model K →
-    ∀ J, PairGates.Orientation J → ⇑J '' toApparatus.model.states K = TwoBits.qubitPairs →
-      A16 (tables m.L) (observed m.D) (SiteAxes.sites m.reduction.chart m.reduction.shape.2 K J)
-        (toApparatus.model.changes K) J
+  wider : WiderIdle (tables m.L) (observed m.D)
 
 variable (E : Experiments F G H)
 
+theorem Experiments.slots : IdleSlots (tables E.m.L) (observed E.m.D) :=
+  idle_slots_iff.mpr ⟨E.idle,E.wider⟩
+
+/-- The group used to select the chart is the actual group of pair
+devices. There is no separate register-access field. -/
+theorem Experiments.on_register (K : E.m.Space ≃ᵃ[ℝ] (Coord 2 → ℝ))
+    (hk : Coordinates E.model K) (J : PairWigner.Chart) (ho : PairGates.Orientation J)
+    (hj : ⇑J '' E.model.states K = TwoBits.qubitPairs) :
+    IdlePlacement.PairAccess (tables E.m.L) (observed E.m.D)
+      (SiteAxes.sites E.m.reduction.chart E.m.reduction.shape.2 K J) (E.model.changes K) J :=
+  E.toApparatus.routed E.wider K hk J ho hj
+
 theorem Experiments.charted :
     ∀ N, 1 ≤ N → MeasurementMixtures.Charted (observed E.m.D) N :=
-  FiniteRecords.all_tests E.toApparatus E.pairMotion E.on_register E.before
+  FiniteRecords.all_tests E.toApparatus E.pairMotion E.wider E.before
 
 /-- A2 then holds at every positive size, including one bit. -/
 theorem Experiments.before_test (N : ℕ) (hn : 1 ≤ N) : A2 (observed E.m.D N) := by
@@ -226,7 +237,7 @@ theorem reconstructed_readings :
     (E.m.bit E.a6) E.append E.joint
     (PairRecords.products E.m.D _ E.joint.toCoupling E.comparePair)
     E.locality E.a10 (fun _ _ => E.before_test _ (Nat.one_le_pow _ _ (by decide)))
-    E.extend E.paths ?_ E.idle.1
+    E.extend E.paths ?_ (E.slots.append _ _)
   intro K hk J ho hj
   exact MeasuredRegisters.records E.m.D _ hk.ball
     (SiteAxes.aligned E.m.reduction.chart E.m.reduction.shape.2 K J)

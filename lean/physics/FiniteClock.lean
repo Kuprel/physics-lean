@@ -10,15 +10,15 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {O : Operations V}
 
 theorem clock_shift (span : Submodule.span ℝ O.states = ⊤)
     (sep : ∀ x ∈ O.states, ∀ y ∈ O.states, (∀ e ∈ O.effects, e x = e y) → x = y)
-    (same : A22 (readings D)) : TimeShift (interval D) :=
+    (same : A20 (readings D)) : TimeShift (interval D) :=
   shift_of_span D span sep same
 
 variable [FiniteDimensional ℝ V]
 
 /-- A single reading requires no tomography. -/
 theorem single_reading (x : V) (hx : x ∈ O.states) (e : Module.Dual ℝ V)
-    (he : e ∈ O.effects) (same : A22 (readings D))
-    (clock : A25 (fun t => e (operator O (interval D 0 t) x))) :
+    (he : e ∈ O.effects) (same : A20 (readings D))
+    (clock : A23 (fun t => e (operator O (interval D 0 t) x))) :
     UniformContinuous fun t => e (operator O (interval D 0 t) x) := by
   refine uniform_probability D x hx e he ?_ clock
   intro a b s
@@ -28,8 +28,8 @@ theorem single_reading (x : V) (hx : x ∈ O.states) (e : Module.Dual ℝ V)
 spanning preparations and separation on the actual state set. -/
 theorem finite_clock_law (span : Submodule.span ℝ O.states = ⊤)
     (sep : ∀ x ∈ O.states, ∀ y ∈ O.states, (∀ e ∈ O.effects, e x = e y) → x = y)
-    (same : A22 (readings D))
-    (clock : A25.readings O (fun t => operator O (interval D 0 t))) :
+    (same : A20 (readings D))
+    (clock : A23.readings O (fun t => operator O (interval D 0 t))) :
     TimeShift (interval D) ∧ interval D 0 0 = 1 ∧
     (∀ s t, interval D 0 (s+t) = interval D 0 s * interval D 0 t) ∧
     ∀ x ∈ O.states, ∀ e ∈ O.effects,

@@ -17,7 +17,7 @@ or of the phases of the detector responses is used. -/
 theorem net_zero {w : ℕ → ℂ} {ω : ℕ → ℝ} {r : ℕ → Bool → ℂ} {z : ℂ} {C : ℝ}
     (hw : Tendsto w atTop (𝓝 z)) (hω : Tendsto ω atTop (𝓝[>] 0))
     (hr : ∀ k b, ‖r k b‖ ≤ C)
-    (sameRun : ∀ k, A22 (protocol (w k) (ω k) (r k))) : z = 0 := by
+    (sameRun : ∀ k, A20 (protocol (w k) (ω k) (r k))) : z = 0 := by
   have eq : click (z * ((1 : ℝ) : ℂ)) = click (z * ((0 : ℝ) : ℂ)) := by
     refine tendsto_nhds_unique_of_frequently_eq
       ((TransitionMeter.continuous.tendsto _).comp
@@ -34,7 +34,7 @@ def PickupTest (A : ArrayProbe) (l : List Kind) (u : ℝ) : Prop :=
   ∃ (size : ℕ → ℕ) (ω : ℕ → ℝ) (r : ℕ → Bool → ℂ) (C : ℝ),
     Tendsto size atTop atTop ∧ Tendsto ω atTop (𝓝[>] 0) ∧
     (∀ k, 0 < ω k) ∧ (∀ k b, ‖r k b‖ ≤ C) ∧
-    ∀ k, A22 (protocol (net A l u (size k)) (ω k) (r k))
+    ∀ k, A20 (protocol (net A l u (size k)) (ω k) (r k))
 
 /-- The profile normalization gives a full limit. A single sequence
 of calibrated comparisons suffices to identify its value. -/

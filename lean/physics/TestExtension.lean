@@ -87,7 +87,7 @@ theorem extend_on_face (hk : 1 ≤ k)
   intro z hz
   rw [LinearMap.comp_apply,← (same z hz).2,probability,block_pad,ep _ hz]
 
-/-- The remaining clauses are OmissionFace, A19, A20 and A21. All four
+/-- The remaining clauses are OmissionFace, A17, A18 and A19. All four
 are witnessed by one and the same embedding. -/
 def Subspaces : Prop :=
   ∀ k : ℕ, 1 ≤ k →
@@ -96,8 +96,8 @@ def Subspaces : Prop :=
     (∀ i j, p i (x j) = if i = j then 1 else 0) →
     (∀ y ∈ (O (k+1)).states, ∑ i, p i y = 1) →
     ∃ j, Axioms.OmissionFace (O k) (O (k+1)) (p 0) j ∧
-      Axioms.A19 (O k) (O (k+1)) j ∧ Axioms.A20 (O k) (O (k+1)) j ∧
-      Axioms.A21 (O k) (O (k+1)) j
+      Axioms.A17 (O k) (O (k+1)) j ∧ Axioms.A18 (O k) (O (k+1)) j ∧
+      Axioms.A19 (O k) (O (k+1)) j
 
 theorem faces (rem : Subspaces O) : MeasurementMixtures.Faces O := by
   intro n hn x p hx hp hread hsum
@@ -112,7 +112,7 @@ variable {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [Group H] {ρ : G →* (V →L[ℝ] V)} {S : Set V}
   (M : Model ρ S F H) [IsTopologicalGroup G] [CompactSpace G]
 
-/-- Test extension holds for every proposed face chart, even without A20 or A21. -/
+/-- Test extension holds for every proposed face chart, even without A18 or A19. -/
 theorem test_extension (hf : Faces O)
     (base : ∀ N, 1 ≤ N → ∃ w : Apart.Weight (F N), (O N).states = Apart.base w)
     (ext : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
@@ -140,7 +140,7 @@ theorem reconstruct (rem : Subspaces O)
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
       QuantumLinks.PairPaths (M.states K) (M.changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K)
-    (idle : Axioms.A14 M.tables O) :
+    (idle : Axioms.AppendIdle M.tables O) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   refine MeasurementMixtures.reconstruct M O ?_ base ext paths wire idle
   intro n hn x p hx hp hread hsum

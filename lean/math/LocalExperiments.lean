@@ -15,9 +15,12 @@ noncomputable section
 
 variable {m : ℕ} {i j : Fin m}
 
-theorem product_span {L R : Register m →ₗ[ℝ] Register m}
-    (h : ∀ a : Fin m → BitMat, (∀ i, a i ∈ densities (Fin 2)) →
-      L (piKron a) = R (piKron a)) {X : Register m} (hx : X.IsHermitian) : L X = R X := by
+/-- It suffices to compare the two linear maps on products of pure
+states. The Pauli expansion below uses only normalized rank-one factors. -/
+theorem pure_product_span {L R : Register m →ₗ[ℝ] Register m}
+    (h : ∀ v : Fin m → (Fin 2 → ℂ), (∀ i, star (v i) ⬝ᵥ v i = 1) →
+      L (piKron fun i => ketbra (v i) (v i)) = R (piKron fun i => ketbra (v i) (v i)))
+    {X : Register m} (hx : X.IsHermitian) : L X = R X := by
   have hs (s : Labels m) : L (pauliString s) = R (pauliString s) := by
     choose v p hv he using fun k => spectral
       (show (pauli4 (s k)).IsHermitian from pauli4_conjTranspose _)
@@ -34,13 +37,18 @@ theorem product_span {L R : Register m →ₗ[ℝ] Register m}
     rw [eq]
     simp only [map_sum,map_smul]
     exact Finset.sum_congr rfl fun w _ => congrArg ((∏ k, p k (w k)) • ·)
-      (h _ (fun k => ketbra_mem (by rw [hv,if_pos rfl])))
+      (h (fun k => v k (w k)) (fun k => by rw [hv,if_pos rfl]))
   have hex : X = ∑ s : Labels m, ((X * pauliString s).trace.re / 2^m) • pauliString s := by
     conv_lhs => rw [expand_hermitian hx]
     simp only [decode,synth,LinearMap.coe_mk,AddHom.coe_mk,← Complex.coe_smul,
       Complex.ofReal_div,Complex.ofReal_pow,Complex.ofReal_ofNat]
   rw [hex]
   simp only [map_sum,map_smul,hs]
+
+theorem product_span {L R : Register m →ₗ[ℝ] Register m}
+    (h : ∀ a : Fin m → BitMat, (∀ i, a i ∈ densities (Fin 2)) →
+      L (piKron a) = R (piKron a)) {X : Register m} (hx : X.IsHermitian) : L X = R X :=
+  pure_product_span (fun _ hv => h _ (fun i => ketbra_mem (hv i))) hx
 
 def others (i j : Fin m) (a : Fin m → BitMat) : Spectator i j :=
   Matrix.of fun u v => ∏ k, a k.val (u k) (v k)

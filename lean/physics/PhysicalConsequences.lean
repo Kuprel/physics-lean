@@ -11,14 +11,14 @@ open scoped NNReal
 noncomputable section
 
 theorem forward_cone {Frame Link : Type*} (dt : Frame → Link → ℝ)
-    (dist : Frame → Link → ℝ≥0) (forward : A23 dt) (bound : A24 dt dist) :
+    (dist : Frame → Link → ℝ≥0) (forward : A21 dt) (bound : A22 dt dist) :
     ∃ c : ℝ, 0 < c ∧ ∀ i l, (dist i l : ℝ) ≤ c * dt i l := by
   obtain ⟨c,hc,h⟩ := bound
   exact ⟨c,hc,fun i l => by simpa only [abs_of_nonneg (forward i l)] using h i l⟩
 
 /-- The generator has a sharp spectral floor. For a nonempty closed
 spectrum the floor is a spectral value, with no claim of an eigenvector. -/
-theorem energy_floor {G : Type*} (s : G → Set ℝ) (h : A26 s) (g : G) :
+theorem energy_floor {G : Type*} (s : G → Set ℝ) (h : A24 s) (g : G) :
     let e := sInf (s g)
     PremiseLinks.EnergyFloor (s g) e ∧ ((s g).Nonempty →
       IsGLB (s g) e ∧ (∀ ε : ℝ, 0 < ε → ∃ x ∈ s g, x < e + ε) ∧

@@ -12,9 +12,9 @@ open RecordSignals Axioms ExperimentalConditions FrameReadings Causality Particl
 
 variable {F X : Type*} {D : Experiment F X Space}
 
-variable (same : A22 D.prob) (records : EventLocality D)
+variable (same : A20 D.prob) (records : EventLocality D)
   (gap : Gap D) (trials : TripReplay D)
-  (compare : A22 (rodProbe D))
+  (compare : A20 (rodProbe D))
 
 local notation "obs" => charts same records gap trials
 include same records gap trials compare

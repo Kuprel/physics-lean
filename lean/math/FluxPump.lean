@@ -179,6 +179,21 @@ theorem route (o : C) (l : List Kind) (n : ℕ) (a u : ℝ)
   · simp [he,hz]
   · simp [he]
 
+/-- Total balance characterizes solvability. A single central cell is
+enough to route the flux on each of the selected arrays. -/
+theorem admits_iff_balanced (l : List Kind) (a u : ℝ) :
+    admits l a u ↔ ∃ᶠ n in atTop, ∃ (m : ℕ) (P : Profile (Fin (m+1))),
+      ∑ i, matter P l n a u i = 0 := by
+  constructor
+  · intro h
+    apply h.mono
+    rintro n ⟨m,P,E,hE⟩
+    exact ⟨m,P,by rw [← funext hE,closed]⟩
+  · intro h
+    apply h.mono
+    rintro n ⟨m,P,hz⟩
+    exact ⟨m,P,route P 0 l n a u (by rw [← net P,hz,zero_div])⟩
+
 private theorem exact_band (r : ℕ) (q : ℝ) (m : ℕ) (h : 6*|q| = m) :
     density MeasureWard.flat (6*r+5) q = q^3 := by
   have eq : area (6*r+5) = 6*((r:ℝ)+1) := by unfold area; push_cast; ring

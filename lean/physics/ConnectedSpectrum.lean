@@ -12,9 +12,9 @@ variable [CompleteSpace H] (A : Action H)
 
 /-- Apply repeatability directly to the spectral support in every
 inertial time direction. -/
-theorem support_of_copies {G : Type*} (s : G → Set ℝ) (bound : Axioms.A26 s)
+theorem support_of_copies {G : Type*} (s : G → Set ℝ) (bound : Axioms.A24 s)
     (vac : Observer → ℝ) {prep : Observer → ℝ → ℕ → ℝ → Prop}
-    (copies : ∀ b : Observer, Axioms.A27 s (vac b)
+    (copies : ∀ b : Observer, Axioms.A25 s (vac b)
       ((JointMomentum.data A).readings (FutureSpectrum.energy b.val)) (prep b)) (x : H) :
     (∀ᵐ p ∂JointMomentum.law A x, 0 ≤ p 0 ∧ Wigner.interval p ≤ 0) ∧
     (∀ᵐ t ∂IsolatedMass.masses (JointMomentum.law A x), 0 ≤ t) := by

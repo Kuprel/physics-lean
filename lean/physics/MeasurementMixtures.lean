@@ -71,13 +71,13 @@ theorem realize (s : Slice L R C D e j)
     (block_read hr e) (dilate e hsize he)
 end Embeddings
 
-/-- Only OmissionFace and A19, at each one-outcome omission. The same embedding
+/-- Only OmissionFace and A17, at each one-outcome omission. The same embedding
 must give the face and pull the tests back. -/
 structure Omission {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W] (L : Operations V) (R : Operations W)
     (p : Module.Dual ℝ W) (j : V →ₗ[ℝ] W) : Prop where
   identify : Axioms.OmissionFace L R p j
-  restrictTest : Axioms.A19 L R j
+  restrictTest : Axioms.A17 L R j
 
 variable {F : ℕ → StateCount.System} (O : Family F)
 def Faces : Prop :=
@@ -237,7 +237,7 @@ structure Equipment (T : Tables F) (b : Sites F) (D : Changes) (J : Chart) (O : 
   states : ∀ n, 1 ≤ n → (O (size n)).states = preparations T b n
   read : ∀ n, 1 ≤ n → Axioms.A3 (O (size n)) (matrix T b n)
   before : ∀ n, 1 ≤ n → Axioms.A2 (O (size n))
-  pair : Axioms.A16 T O b D J
+  pair : IdlePlacement.PairAccess T O b D J
 
 variable {V G H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [Group G] [TopologicalSpace G]
@@ -319,7 +319,7 @@ theorem reconstruct
     (paths : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K →
       QuantumLinks.PairPaths (M.states K) (M.changes K))
     (wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M K → Wiring M O K)
-    (idle : Axioms.A14 M.tables O) :
+    (idle : Axioms.AppendIdle M.tables O) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   have mix := measurement_mixtures M O (faces_of_subspaces O sub) base ext paths wire
   apply Reconstruction.assemble O M sub ext paths

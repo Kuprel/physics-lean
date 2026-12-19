@@ -15,8 +15,8 @@ variable {Frame Link ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace �
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : Operations W} (D : Port O)
 
 /-- The binary probabilities in the existing pulse experiment agree. -/
-theorem no_disturbance (forward : A23 S.dt) (record : FieldDetection S (paired φ K))
-    (speed : A24 S.dt S.dist) :
+theorem no_disturbance (forward : A21 S.dt) (record : FieldDetection S (paired φ K))
+    (speed : A22 S.dt S.dist) :
     ∃ c : ℝ, 0 < c ∧ (∀ i l, (S.dist i l : ℝ) ≤ c * S.dt i l) ∧
       (Separated S c φ.sep → PulseStatistics.no_disturbance φ K D) := by
   obtain ⟨c,hc,bound,loc⟩ := spacelike_commutation S _ forward record speed
@@ -31,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [AddCommGroup F]
 include D in
 /-- The paired-field proof with its no-disturbance premise discharged. -/
 theorem general_spin_statistics (P : PulseStatistics.Controls (field M))
-    (T : Translations (field M)) (forward : A23 S.dt)
-    (record : FieldDetection S (paired (field M) P)) (speed : A24 S.dt S.dist)
+    (T : Translations (field M)) (forward : A21 S.dt)
+    (record : FieldDetection S (paired (field M) P)) (speed : A22 S.dt S.dist)
     (ha : ∀ i, M.adj (M.adj i) = i)
     (hu : ∀ i, M.up (M.adj i) = M.up i) (hd : ∀ i, M.down (M.adj i) = M.down i)
     (active : ∃ i v, M.X i v ≠ 0 ∧ Nonempty (SpacetimeFields.Tests (field M) i)) :
@@ -52,8 +52,8 @@ variable {Site G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
 
 /-- Pass from the field experiments to the existing free-field proof.
 The field form, frame law and laboratory implementation are still inputs. -/
-theorem free_statistics (forward : A23 R.dt) (record : FieldDetection R L)
-    (speed : A24 R.dt R.dist) (C D : (Fin 4 → ℝ) → ℂ) (κ lam : ℂ) (ε ζ : ℝ)
+theorem free_statistics (forward : A21 R.dt) (record : FieldDetection R L)
+    (speed : A22 R.dt R.dist) (C D : (Fin 4 → ℝ) → ℂ) (κ lam : ℂ) (ε ζ : ℝ)
     (hF : GivenField C D κ lam ε ζ)
     (hD : ∀ Λ : Matrix (Fin 4) (Fin 4) ℝ, IsFrameChange Λ → IsProper Λ → KeepsTime Λ →
       ∀ x, D (Λ *ᵥ x) = D x)

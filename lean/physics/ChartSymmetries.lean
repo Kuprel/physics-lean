@@ -12,7 +12,7 @@ open RecordSignals Axioms ExperimentalConditions FrameReadings Causality Particl
 
 variable {F X : Type*} {D : Experiment F X Space}
 
-variable (same : A22 D.prob) (records : EventLocality D)
+variable (same : A20 D.prob) (records : EventLocality D)
   (gap : Gap D) (trials : TripReplay D)
   (meter : ℝ → ℝ)
 

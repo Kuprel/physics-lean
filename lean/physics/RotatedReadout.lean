@@ -46,7 +46,7 @@ theorem unique {X G : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] [Group G] (ρ : G →* (X →L[ℝ] X)) {K : Set X}
     (geometry : Symmetries.FiniteShape K) (stable : ∀ g, ρ g '' K = K)
     (a10 : ClosedControls ρ) (a6 : BitCompleteness R) (single : L.states.Subsingleton)
-    (p : Module.Dual ℝ W) (hp : p ∈ R.effects) (j : V →ₗ[ℝ] W) (a14 : OmissionFace L R p j)
+    (p : Module.Dual ℝ W) (hp : p ∈ R.effects) (j : V →ₗ[ℝ] W) (faceEmbedding : OmissionFace L R p j)
     (C : W →ₗ[ℝ] ℝ × X) (cal : C '' R.states = (fun v => ((1:ℝ),v)) '' K)
     (u : Module.Dual ℝ W) (unit : ∀ x ∈ R.states, u x = 1)
     (gate : range ρ → Module.End ℝ W)
@@ -82,7 +82,7 @@ theorem unique {X G : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   have c0 := (R.valid _ hp (stay hc)).1
   have w1 := (R.valid _ hp (stay hw)).2
   have face := single.image j
-  rw [a14.2] at face
+  rw [faceEmbedding.2] at face
   have eq := inj d hb hc (face ⟨stay hb,by linarith⟩ ⟨stay hc,by linarith⟩)
   exact congrArg Prod.snd (eb.symm.trans ((congrArg C eq).trans ec))
 end

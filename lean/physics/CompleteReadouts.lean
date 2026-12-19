@@ -36,8 +36,8 @@ variable {F : ℕ → StateCount.System} (O : Family F)
 the same readout as the first, including for nondeterministic inputs. -/
 theorem omit_first (rem : TestExtension.Subspaces O) {k : ℕ} (hk : 1 ≤ k)
     (Q : Complete (O (k+1)) (k+1)) :
-    ∃ j, OmissionFace (O k) (O (k+1)) (Q.p 0) j ∧ A19 (O k) (O (k+1)) j ∧
-      A20 (O k) (O (k+1)) j ∧ A21 (O k) (O (k+1)) j ∧
+    ∃ j, OmissionFace (O k) (O (k+1)) (Q.p 0) j ∧ A17 (O k) (O (k+1)) j ∧
+      A18 (O k) (O (k+1)) j ∧ A19 (O k) (O (k+1)) j ∧
       ∃ U : Complete (O k) k, ∀ i y, y ∈ (O k).states → U.p i y = Q.p i.succ (j y) := by
   obtain ⟨j,h15,h16,h17,h18⟩ :=
     rem k hk Q.x Q.p Q.state Q.test Q.exact_on Q.total

@@ -46,7 +46,7 @@ variable {systems : ℕ → StateCount.System} {V G D : Type*} [NormedAddCommGro
     (rules : Rules M O)
 
 def clock {K : FieldLocality.Controls (F × F) (H ⊗[ℂ] H)}
-    (time : A23 S.dt) (record : FieldDetection S K) (speed : A24 S.dt S.dist) : ℝ :=
+    (time : A21 S.dt) (record : FieldDetection S K) (speed : A22 S.dt S.dist) : ℝ :=
   (FieldLocality.spacelike_commutation S K time record speed).choose
 
 omit [StarModule ℂ A] in
@@ -54,9 +54,9 @@ include rules in
 /-- Use the very speed furnished by the causal experiment to calibrate
 the time coordinate of the two-copy site measurements. -/
 theorem causal_port (d : PulseComparisons φ ops)
-    (sep : φ.sep = HistoryReadings.apart L) (time : A23 S.dt)
+    (sep : φ.sep = HistoryReadings.apart L) (time : A21 S.dt)
     (record : FieldDetection S (PulseCausality.paired φ (controls d)))
-    (speed : A24 S.dt S.dist)
+    (speed : A22 S.dt S.dist)
     (sites : E68 S L.support (clock time record speed)) :
     PulseCausality.Separated S (clock time record speed) φ.sep ∧
       ∃ port : Port (O 2), no_disturbance φ (controls d) port := by
@@ -75,12 +75,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {z : State A} (w : HistoryReadings.Presentation L) (T : Translates z (HistoryReadings.histories w))
     {P : ComponentReadings.Panel ι F E n} (d : ComponentMeasurements L z P)
     {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ι → ℝ → ℕ → ℝ → Prop}
-    (a22 : A26 s)
-    (copies : ∀ i, A27 s vac (ObserverReadings.windows (P.μ i)) (prep i))
+    (spectrumBound : A24 s)
+    (copies : ∀ i, A25 s vac (ObserverReadings.windows (P.μ i)) (prep i))
     {gates : F → F → Gates (z.Domain ⊗[ℂ] z.Domain)}
 
 local notation "B₀" => HistoryReadings.histories w
-local notation "C₀" => components w d a22 copies
+local notation "C₀" => components w d spectrumBound copies
 local notation "M₀" => multiplet z B₀ T C₀
 local notation "Φ₀" => field M₀
 
@@ -90,8 +90,8 @@ variations. The same field carries spatial translations that fix its
 vacuum. A single clock is used to locate and test all joint gates. -/
 theorem paired_field_access
     (pulses : PulseComparisons Φ₀ gates)
-    (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
+    (time : A21 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
+    (speed : A22 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     PulseCausality.Separated S (clock time record speed) (HistoryReadings.apart L) ∧
     ∃ K : Controls Φ₀, K.ops = gates ∧
     ∃ tr : LocalPairs.Translations Φ₀, (∀ k, tr.act k z.vacuum = z.vacuum) ∧
@@ -103,23 +103,23 @@ theorem paired_field_access
 include rules in
 theorem exchange {i} (test : SpacelikeProbes L z P i)
     (pulses : PulseComparisons Φ₀ gates)
-    (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
+    (time : A21 S.dt) (record : FieldDetection S (PulseCausality.paired Φ₀ (controls pulses)))
+    (speed : A22 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     ∀ j k f g, HistoryReadings.apart L f g →
       (Even n → X z B₀ j f * X z B₀ k g = X z B₀ k g * X z B₀ j f) ∧
       (Odd n → X z B₀ j f * X z B₀ k g = -(X z B₀ k g * X z B₀ j f)) := by
-  obtain ⟨inv,up,down,_⟩ := interacting_field_model d a22 copies w T
-  obtain ⟨v,nz,h⟩ := spacelike_field_tests w T d a22 copies test
+  obtain ⟨inv,up,down,_⟩ := interacting_field_model d spectrumBound copies w T
+  obtain ⟨v,nz,h⟩ := spacelike_field_tests w T d spectrumBound copies test
   obtain ⟨_,K,_,tr,_,port,nd⟩ :=
-    paired_field_access rules w T d a22 copies pulses time record speed sites
+    paired_field_access rules w T d spectrumBound copies pulses time record speed sites
   exact PulseStatistics.general_spin_statistics port M₀ K tr nd inv up down ⟨i,v,nz,h⟩
 
 section FromLaboratory
 variable {R : HistoryReadings.Panel systems A} (r : HistoryReadings.Represented O R)
   (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r)))
-  (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+  (shifts : A20 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
   {values : Set ℝ} {run : ℝ → ℕ → ℝ → Prop}
-  (repeatClock : A27 s vac values run)
+  (repeatClock : A25 s vac values run)
 
 /-- The state used for all three scans of the reconstructed laboratory. -/
 abbrev prepared := LaboratoryLimit.limit rules (HistoryReadings.samples r)
@@ -131,19 +131,19 @@ variable (clocks : HistoryReadings.Clocks L values (prepared rules r h))
 
 local notation "Z₁" => prepared rules r h
 local notation "T₁" =>
-  And.left (HistoryReadings.reconstruct rules r w a22 repeatClock h shifts clocks)
-local notation "source₁" => field (multiplet Z₁ B₀ T₁ (components w scan₁ a22 copies))
+  And.left (HistoryReadings.reconstruct rules r w spectrumBound repeatClock h shifts clocks)
+local notation "source₁" => field (multiplet Z₁ B₀ T₁ (components w scan₁ spectrumBound copies))
 
 /-- Perform all three scans on the state reconstructed from the given
 finite histories. No vacuum or translation law is supplied separately. -/
 theorem exchange_from_readings {i} (test : SpacelikeProbes L Z₁ P i)
     (pulses : PulseComparisons source₁ pulses₁)
-    (time : A23 S.dt) (record : FieldDetection S (PulseCausality.paired source₁ (controls pulses)))
-    (speed : A24 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
+    (time : A21 S.dt) (record : FieldDetection S (PulseCausality.paired source₁ (controls pulses)))
+    (speed : A22 S.dt S.dist) (sites : E68 S L.support (clock time record speed)) :
     ∀ j k f g, HistoryReadings.apart L f g →
       (Even n → X Z₁ B₀ j f * X Z₁ B₀ k g = X Z₁ B₀ k g * X Z₁ B₀ j f) ∧
       (Odd n → X Z₁ B₀ j f * X Z₁ B₀ k g = -(X Z₁ B₀ k g * X Z₁ B₀ j f)) :=
-  exchange rules w T₁ scan₁ a22 copies test pulses time record speed sites
+  exchange rules w T₁ scan₁ spectrumBound copies test pulses time record speed sites
 end FromLaboratory
 end PairReadings
 end

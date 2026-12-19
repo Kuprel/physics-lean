@@ -8,12 +8,12 @@ open Set MeasureTheory Axioms
 
 variable {G : Type*} {spectrum : G → Set ℝ}
 
-theorem vacuum_min (a22 : A26 spectrum) (g : G) (vac : ℝ)
+theorem vacuum_min (spectrumBound : A24 spectrum) (g : G) (vac : ℝ)
     (pair : ∀ x ∈ spectrum g, ∀ δ : ℝ, 0 < δ →
       ∃ y ∈ spectrum g, y ≤ 2 * x - vac + δ)
     {x : ℝ} (hx : x ∈ spectrum g) : vac ≤ x := by
   let m := sInf (spectrum g)
-  have lower : ∀ y ∈ spectrum g, m ≤ y := fun _ h => csInf_le (a22 g) h
+  have lower : ∀ y ∈ spectrum g, m ≤ y := fun _ h => csInf_le (spectrumBound g) h
   have improved : (m + vac) / 2 ≤ m := by
     refine le_csInf ⟨_,hx⟩ ?_
     intro z hz
@@ -24,19 +24,19 @@ theorem vacuum_min (a22 : A26 spectrum) (g : G) (vac : ℝ)
 
 open LorentzSpectrum ObserverSpectrum
 
-theorem positivity {μ : Measure Four} (a22 : A26 spectrum) {vac : ℝ}
+theorem positivity {μ : Measure Four} (spectrumBound : A24 spectrum) {vac : ℝ}
     (pair : ∀ g, ∀ x ∈ spectrum g, ∀ δ : ℝ, 0 < δ →
       ∃ y ∈ spectrum g, y ≤ 2 * x - vac + δ)
     {gen : ℝ → ℝ → ℝ → ℝ → G} (test : windows μ spectrum vac gen) :
     floorTest μ := by
   intro t v a b ht h K hK
   obtain ⟨x,hx,le⟩ := test t v a b ht h K hK
-  exact nonneg_of_le_add_right ((vacuum_min a22 _ vac (pair _) hx).trans le)
+  exact nonneg_of_le_add_right ((vacuum_min spectrumBound _ vac (pair _) hx).trans le)
 
 /-- A two-level spectrum containing a common vacuum at zero can pass
 every single-window comparison and still have a negative energy. -/
 theorem negative :
-    ∃ μ : Measure Four, ∃ s : ℝ → Set ℝ, A26 s ∧ (∀ t, 0 ∈ s t) ∧
+    ∃ μ : Measure Four, ∃ s : ℝ → Set ℝ, A24 s ∧ (∀ t, 0 ∈ s t) ∧
       windows μ s 0 (fun t _ _ _ => t) ∧ ¬floorTest μ := by
   classical
   let p : Four := ((-1/2,-1/2),(0,0))

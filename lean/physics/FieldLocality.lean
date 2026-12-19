@@ -44,8 +44,8 @@ theorem local_of_no_link (record : FieldDetection T K) {p q : Site} (none : ¬ C
   · exact fun U hu V hv x hx z hz => Classical.byContradiction fun ne => none (record.2 _ _ U hu V hv x hx z hz ne)
 
 /-- One common speed works for all controls, tests and input vectors. -/
-theorem spacelike_commutation (forward : A23 T.dt) (record : FieldDetection T K)
-    (speed : A24 T.dt T.dist) :
+theorem spacelike_commutation (forward : A21 T.dt) (record : FieldDetection T K)
+    (speed : A22 T.dt T.dist) :
     ∃ c : ℝ, 0 < c ∧ (∀ i l, (T.dist i l : ℝ) ≤ c * T.dt i l) ∧
     ∀ p q, Outside T c p q → Local T K p q := by
   obtain ⟨c,hc,bound⟩ := PhysicalConsequences.forward_cone _ _ forward speed
@@ -64,8 +64,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-- The entire algebras commute. The same bound also controls every
 complete local instrument, including ones with infinitely many outcomes. -/
-theorem field_algebras (forward : A23 T.dt) (record : FieldDetection T (controls ρ))
-    (speed : A24 T.dt T.dist) :
+theorem field_algebras (forward : A21 T.dt) (record : FieldDetection T (controls ρ))
+    (speed : A22 T.dt T.dist) :
     ∃ c : ℝ, 0 < c ∧ (∀ i l, (T.dist i l : ℝ) ≤ c * T.dt i l) ∧
     ∀ p q, Outside T c p q →
       (∀ a b, (ρ p a).toLinearMap * (ρ q b).toLinearMap =
@@ -81,10 +81,10 @@ theorem field_algebras (forward : A23 T.dt) (record : FieldDetection T (controls
   exact ⟨comm,fun L h b => unchanged _ h _ (fun i => comm (L i) b)⟩
 end Algebras
 
-/-- Why A23 needs the experimental clause. With no registered links the
+/-- Why A21 needs the experimental clause. With no registered links the
 two timing constraints alone allow even a deterministic changed bit. -/
 theorem timing_alone (ops : Controls Bool E) :
-    ∃ S : Experiment Unit Bool Empty, A23 S.dt ∧ A24 S.dt S.dist ∧
+    ∃ S : Experiment Unit Bool Empty, A21 S.dt ∧ A22 S.dt S.dist ∧
       Outside S 1 false true ∧ ¬ FieldDetection S ops := by
   let S : Experiment Unit Bool Empty :=
     ⟨fun _ l => l.elim, fun _ l => l.elim, fun _ _ _ => 0, fun _ _ _ => 1,

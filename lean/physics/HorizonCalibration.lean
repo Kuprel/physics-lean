@@ -15,14 +15,14 @@ experiments is that a controllable change in a remote expectation
 would be recorded among the controlled influences. The bound uses
 the same speed and frame for every operation and readout. -/
 theorem commute (dt : F → L → ℝ) (dist : F → L → ℝ≥0)
-    (a19 : A23 dt) (a20 : A24 dt dist) :
+    (forwardTime : A21 dt) (speedBound : A22 dt dist) :
     ∃ c : ℝ, 0 < c ∧ ∀ (i : F) (t r : ℝ), c * t < r →
       ∀ (U : E ≃ₗ[ℂ] E) (P : E →ₗ[ℂ] E),
       (∀ x y, inner ℂ (U x) (U y) = inner ℂ x y) →
       (∀ ψ, inner ℂ (U ψ) (P (U ψ)) ≠ inner ℂ ψ (P ψ) →
         ∃ l, dt i l ≤ t ∧ r ≤ (dist i l : ℝ)) →
       NoSignal U P ∧ P ∘ₗ U.toLinearMap = U.toLinearMap ∘ₗ P := by
-  obtain ⟨c,hc,cone⟩ := PhysicalConsequences.forward_cone dt dist a19 a20
+  obtain ⟨c,hc,cone⟩ := PhysicalConsequences.forward_cone dt dist forwardTime speedBound
   refine ⟨c,hc,?_⟩
   intro i t r sep U P unitary link
   have no : NoSignal U P := by

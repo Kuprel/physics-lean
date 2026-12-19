@@ -18,9 +18,9 @@ local notation "E" => StateCount.System.Space (F (size n))
 local notation "O" => observed D (size n)
 
 /-- The remaining comparison is made on the measured state basis.
-The readout must use the same choice of ports as A16. -/
+The readout must use the same choice of ports as the implemented gates. -/
 def Ports (G : PairFromModel.Changes) (J : PairWigner.Chart) : Prop :=
-  Axioms.A16 (Laboratory.tables L) (observed D) b G J ∧
+  IdlePlacement.PairAccess (Laboratory.tables L) (observed D) b G J ∧
     ∃ Q : ∀ n, Complete (observed D (size n)) (size n),
       ∀ n, 1 ≤ n → Axioms.A3 (observed D (size n)) (recording D n (Q n)) ∧
         Matches D b n (Q n)

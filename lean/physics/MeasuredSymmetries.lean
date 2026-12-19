@@ -23,11 +23,11 @@ variable (a1 : WeightedPreparations O d) (a7 : JointPreparations O d)
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables (labs O d a1 a7 a8 a3 a9)) O)
-    (omissions : TestExtension.Embeddings O) (nested : A21.finite O)
+    (a6 : BitCompleteness (O 2)) (idleRule : IdlePair (tables (labs O d a1 a7 a8 a3 a9)) O)
+    (omissions : TestExtension.Embeddings O) (nested : A19.finite O)
 
 include a4 a5 pairClosed cells a10 bitMotion
-  pairMotion a6 a12 omissions nested
+  pairMotion a6 idleRule omissions nested
 
 /-- Before register reconstruction, classify every mixture-preserving
 surjection on the original measured pair. All changes use the same chart.
@@ -42,7 +42,7 @@ theorem pair_automorphisms :
         (∃ f, Symmetry (O 4) f ∧ ∀ x ∈ (O 4).states, C (f x) = conjN U (C x)) ∧
         (∃ f, Symmetry (O 4) f ∧ ∀ x ∈ (O 4).states, C (f x) = conjN U (C x)ᵀ) := by
   obtain ⟨s,orig,_,K,J,_,_,hj,_⟩ := pair_trace_rule O d a1 a7 a8 a3 a9 p a4 a5
-    pairClosed cells a10 bitMotion a6 a12 omissions nested pairMotion
+    pairClosed cells a10 bitMotion a6 idleRule omissions nested pairMotion
   have states := (congrArg (fun R : Family F => (R 4).states) orig.symm).trans s.normalized_pair
   exact pair_symmetries (O 4) s.m.reduction.chart (Laboratory.pair s.m.L) K J states hj
 

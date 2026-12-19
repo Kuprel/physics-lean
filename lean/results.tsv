@@ -15,20 +15,18 @@ A10	Theory.Axioms.A10	physics/Axioms.lean	A conditional state reproduces all tes
 A11	Theory.Axioms.A11	physics/Axioms.lean	Local tomography of joint preparations
 A12	Theory.Axioms.A12	physics/Axioms.lean	Closure of the actual control image
 A13	Theory.Axioms.A13	physics/Axioms.lean	A path of actual controls transports one pure preparation to another
-A14	Theory.Axioms.A14	physics/Axioms.lean	Extending a register operation by an idle bit
-A15	Theory.Axioms.A15	physics/Axioms.lean	Acting on the second bit with the first left idle
-A16	Theory.Axioms.A16	physics/Axioms.lean	Pair controls with spectators
-A17	Theory.Axioms.A17	physics/Axioms.lean	Faithful embedding of the smaller state space
-A18	Theory.Axioms.A18	physics/Axioms.lean	The embedded image is exactly the omitted-outcome face
-A19	Theory.Axioms.A19	physics/Axioms.lean	Restriction of tests to a face
-A20	Theory.Axioms.A20	physics/Axioms.lean	Extension of changes from a face
-A21	Theory.Axioms.A21	physics/Axioms.lean	Restriction of changes preserving a face
-A22	Theory.Axioms.A22	physics/Axioms.lean	Agreement on the same experiment across frames
-A23	Theory.Axioms.A23	physics/Axioms.lean	Forward time for controlled influences
-A24	Theory.Axioms.A24	physics/Axioms.lean	A uniform finite bound on signal speeds
-A25	Theory.Axioms.A25	physics/Axioms.lean	Measurability of a scalar clock
-A26	Theory.Axioms.A26	physics/Axioms.lean	A lower bound for each generator spectrum
-A27	Theory.Axioms.A27	physics/Axioms.lean	Repeatable preparations with sublinear excess per copy
+A14	Theory.Axioms.A14	physics/Axioms.lean	Extending a register operation by one idle bit at a specified position
+A15	Theory.Axioms.A15	physics/Axioms.lean	Faithful embedding of the smaller state space
+A16	Theory.Axioms.A16	physics/Axioms.lean	The embedded image is exactly the omitted-outcome face
+A17	Theory.Axioms.A17	physics/Axioms.lean	Restriction of tests to a face
+A18	Theory.Axioms.A18	physics/Axioms.lean	Extension of changes from a face
+A19	Theory.Axioms.A19	physics/Axioms.lean	Restriction of changes preserving a face
+A20	Theory.Axioms.A20	physics/Axioms.lean	Agreement on the same experiment across frames
+A21	Theory.Axioms.A21	physics/Axioms.lean	Forward time for controlled influences
+A22	Theory.Axioms.A22	physics/Axioms.lean	A uniform finite bound on signal speeds
+A23	Theory.Axioms.A23	physics/Axioms.lean	Measurability of a scalar clock
+A24	Theory.Axioms.A24	physics/Axioms.lean	A lower bound for each generator spectrum
+A25	Theory.Axioms.A25	physics/Axioms.lean	Repeatable preparations with sublinear excess per copy
 E1	Theory.ExperimentalConditions.E1	physics/ExperimentalConditions.lean	Nonnegative acceleration of a neutral pair
 E2	Theory.ExperimentalConditions.E2	physics/ExperimentalConditions.lean	Decay of the bare signal at large separation
 E3	Theory.ExperimentalConditions.E3	physics/ExperimentalConditions.lean	An inverse power lower bound for the tail
@@ -406,7 +404,7 @@ P11	Theory.FiniteData.Normalized.schrodinger_equation	physics/SchrodingerEvoluti
 P12	Theory.HilbertClocks.generator_of_readings	physics/HilbertClocks.lean	Interference and measurable clocks give a self-adjoint Hamiltonian
 P13	Theory.OperationalEntropy.gibbs_bound	physics/OperationalEntropy.lean	The Gibbs distribution uniquely maximizes entropy at fixed mean energy
 P14	Theory.LaboratoryDevices.chsh_optimum	physics/LaboratoryDevices.lean	A reconstructed singlet attains the quantum CHSH bound
-P15	Theory.Axioms.A27.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
+P15	Theory.Axioms.A25.samples_nonnegative	physics/SampleBounds.lean	Repeatable samples have nonnegative energy
 P16	Theory.OperationalEntropy.decoding	physics/OperationalEntropy.lean	Dimension and output entropy bound noisy message decoding
 P17	Theory.PhysicalConsequences.forward_cone	physics/PhysicalConsequences.lean	Forward cone of controlled influences
 P18	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
@@ -422,6 +420,9 @@ P27	Theory.Scales.planck_length_value	physics/Scales.lean	A numerical interval f
 P28	Theory.Scales.planck_energy_value	physics/Scales.lean	An interval for the Planck energy
 P29	Theory.Scales.lhc_suppression_value	physics/Scales.lean	Squared collider energy in Planck units
 P30	Theory.Edge.universe_qubits	physics/Edge.lean	The example radius gives an area budget near 5 × 10¹²² bits
+P31	Theory.StateFromTests.separation_of_deterministic	physics/StateFromTests.lean	Local tomography with a deterministic reference separates preparations
+P32	Theory.Axioms.route_to	physics/IdlePlacement.lean	Idle bits route a two-bit device to any partner of the first bit
+P33	Theory.RegisterAscent.unitary_controls	physics/RegisterAscent.lean	Bit motion and two face extensions generate every finite unitary conjugation
 U1	UnsolvedTargets.magicStateThreshold	math/UnsolvedTargets.lean	magic-state-threshold
 U2	UnsolvedTargets.zhangYeung	math/UnsolvedTargets.lean	quantum-zhang-yeung
 U3	UnsolvedTargets.wernerEndpoint	math/UnsolvedTargets.lean	werner-distillation

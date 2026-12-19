@@ -28,11 +28,11 @@ open WeakField MetricReadings VariationalResponse GravitonMomentum
 /-- Only the quadratic, long-wavelength response is set to zero.
 Nonzero linearized curvature excludes a pure coordinate change. -/
 theorem gravity {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
-    (same : A22 p) (test : MetricExperiment D p) (a22 : A26 s)
+    (same : A20 p) (test : MetricExperiment D p) (spectrumBound : A24 s)
     (clock : E139 s (response D)) (k : Vec) (h : Field) (sym : Sym h)
     (vac : leading (response D) k h = 0)
     (curv : ∃ i j l m, riemann k h i j l m ≠ 0) : ksq k = 0 := by
-  obtain ⟨ne,eq,_⟩ := WaveReadings.linearized_einstein same test a22 clock
+  obtain ⟨ne,eq,_⟩ := WaveReadings.linearized_einstein same test spectrumBound clock
   rw [eq k h sym,smul_eq_zero] at vac
   have zero := vac.resolve_left (mul_ne_zero (by norm_num) ne)
   exact ripples_travel_at_top_speed k h sym (fun i j => congrFun (congrFun zero i) j) curv
@@ -42,9 +42,9 @@ open PhotonEnergy PhotonStability PhotonFromStability PhotonAction PhotonElimina
 own regime and the field or curvature test that rules out a gauge mode. -/
 theorem null_wave {D : Device} {p : Tests} {G : Type*} {s : G → Set ℝ}
     {M g b d u v : ℝ} {J : VectorReadings.Probe}
-    (same : A22 p) (test : MetricExperiment D p) (floor : A26 s)
+    (same : A20 p) (test : MetricExperiment D p) (floor : A24 s)
     (clock : E139 s (response D)) (flux : E102 J)
-    (vectorFloor : A26 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
+    (vectorFloor : A24 (fun _ : Unit => Set.range (energy M g b d u v))) (heavy : 0 < M)
     (detect : E103 J M g b d u v) (k : Fin 4 → ℝ)
     (mode : (∃ A B, |ksq k| < M^2 ∧ extremum M g b d u v k 0 A B ∧
       ∃ i j, k i * A j - k j * A i ≠ 0) ∨

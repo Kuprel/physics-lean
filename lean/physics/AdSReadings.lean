@@ -17,7 +17,7 @@ variable {I X : Type*} {R : Experiment I X ℝ}
 of the attainable signal interval. The vacuum equation and the
 propagated values both follow from the input profiles. -/
 theorem boundary (records : EventLocality R)
-    (bound : A24 R.elapsed R.distance) (trials : TripReplay R)
+    (bound : A22 R.elapsed R.distance) (trials : TripReplay R)
     (hL : 0 < L) (F : Profile × Profile) (i : I) (z : X) (r u : ℝ) (hu : 0 < u) :
     let c := R.limit
     let x := (R.chart i z).1

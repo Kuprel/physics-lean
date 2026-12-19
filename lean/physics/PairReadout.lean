@@ -19,23 +19,23 @@ theorem combine {p q : Module.Dual ℝ Z} {e : Module.Dual ℝ W}
   compose_faces hp hq outer inner eq
 
 theorem restrict_test (into : MapsTo i A.states B.states)
-    (outer : A19 B R j) (inner : A19 A B i) : A19 A R (j ∘ₗ i) := by
+    (outer : A17 B R j) (inner : A17 A B i) : A17 A R (j ∘ₗ i) := by
   intro e he
   obtain ⟨f,hf,ef⟩ := outer e he
   obtain ⟨g,hg,fg⟩ := inner f hf
   exact ⟨g,hg,fun x hx => (ef _ (into hx)).trans (fg x hx)⟩
 
 theorem extend (into : MapsTo i A.states B.states)
-    (outer : A20 B R j) (inner : A20 A B i) : A20 A R (j ∘ₗ i) := by
+    (outer : A18 B R j) (inner : A18 A B i) : A18 A R (j ∘ₗ i) := by
   intro g hg
   obtain ⟨f,hf,fg⟩ := inner g hg
   obtain ⟨u,hu,uf⟩ := outer f hf
   exact ⟨u,hu,fun x hx => (uf _ (into hx)).trans (congrArg j (fg x hx))⟩
 
-/-- A21 along this chain applies to a change stabilizing both faces.
+/-- A19 along this chain applies to a change stabilizing both faces.
 Stabilizing the smaller one by itself is a different condition. -/
 theorem restrict_change (into : MapsTo i A.states B.states) (inj : InjOn j B.states)
-    (outer : A21 B R j) (inner : A21 A B i)
+    (outer : A19 B R j) (inner : A19 A B i)
     {f : Module.End ℝ Z} (hf : f ∈ R.changes)
     (big : ⇑f '' (⇑j '' B.states) = ⇑j '' B.states)
     (small : ⇑f '' (⇑(j ∘ₗ i) '' A.states) = ⇑(j ∘ₗ i) '' A.states) :
@@ -57,7 +57,7 @@ variable {F : ℕ → StateCount.System} (O : Family F)
 /-- The full shared embedding has test restriction and control extension. -/
 theorem two_omissions (rem : TestExtension.Subspaces O) (Q : Complete (O 4) 4) :
     ∃ j, OmissionFace (O 2) (O 4) (Q.p 0 + Q.p 1) j ∧
-      A19 (O 2) (O 4) j ∧ A20 (O 2) (O 4) j := by
+      A17 (O 2) (O 4) j ∧ A18 (O 2) (O 4) j := by
   obtain ⟨j,h15,h16,h17,_,U,read⟩ := omit_first O rem (k := 3) (by decide) Q
   obtain ⟨i,k15,k16,k17,_⟩ := omit_first O rem (k := 2) (by decide) U
   have into : MapsTo i (O 2).states (O 3).states :=

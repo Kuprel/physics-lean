@@ -25,6 +25,22 @@ theorem ClosedControls.of_settings [TopologicalSpace G] (h : CompactSettings ρ)
 theorem nonclosed_controls : ¬ ClosedControls scales :=
   scales_nonclosed
 
+/-- Test A12 and A13 with the same real representation space, group
+and two distinct endpoints. This concerns reachability of one pair,
+without assuming transitivity on all extreme states. -/
+theorem independent_control_laws :
+    let fixed : ℝˣ →* (ℝ →L[ℝ] ℝ) := 1
+    (ClosedControls fixed ∧ ¬ A13 fixed 1 2) ∧
+    (¬ ClosedControls scales ∧ A13 scales 1 2) := by
+  intro fixed
+  refine ⟨⟨?_,?_⟩,nonclosed_controls,scales_joined (by norm_num)⟩
+  · have images : range fixed = {1} := by
+      ext f
+      exact ⟨fun ⟨_,h⟩ => h.symm,fun h => ⟨1,(show f = 1 from h).symm⟩⟩
+    exact show IsClosed (range fixed) by rw [images]; exact isClosed_singleton
+  · rintro ⟨⟨_,g,rfl⟩,_,eq⟩
+    exact (by norm_num : (1:ℝ) ≠ 2) eq
+
 theorem ClosedControls.inverse_of_closed [FiniteDimensional ℝ V] {O : Operations V}
     (compact : IsCompact O.states) (span : Submodule.span ℝ O.states = ⊤)
     (closed : A12 (realization '' (O.changes : Set (Module.End ℝ V)))) :

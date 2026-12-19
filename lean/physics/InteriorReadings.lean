@@ -23,7 +23,7 @@ theorem stationary_vacuum (weight : E49 D d x) :
 variable [Nonempty B] (inside : InteriorSources D d A localOps room)
   (weight : E49 D d x)
   (weak : SourceApproximation D d A (fun L : H →L[ℂ] H => L) (D.vacuum d x))
-  (floor : A26 s) (copies : ∀ b, A27 s (vac b) (D.readings (d b)) (prep b))
+  (floor : A24 s) (copies : ∀ b, A25 s (vac b) (D.readings (d b)) (prep b))
 
 include inside weight weak floor copies in
 /-- Approximation by translated sources is tested on bounded operators.

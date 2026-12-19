@@ -155,8 +155,10 @@ import math.BitFaces
 import math.BitGeometry
 import math.BitRotations
 import math.BitTestLimits
+import math.BitTurns
 import math.BlackHoleMechanics
 import math.BlackHoleReadings
+import math.BlockGeneration
 import math.BoltzmannCollision
 import math.BoltzmannCurrent
 import math.BondiCutoff
@@ -406,10 +408,13 @@ import math.ContinuumSlater
 import math.ContinuumWave
 import math.ContractingCut
 import math.ContractionLists
+import math.ControlAscent
 import math.ControlAssumptions
 import math.ControlComposition
+import math.ControlDescent
 import math.ControlExamples
 import math.ControlOrbits
+import math.ControlOrientation
 import math.ControlOrigins
 import math.ControlReadings
 import math.ControlSettings
@@ -667,6 +672,8 @@ import math.ExpansionBounds
 import math.ExpansionReadings
 import math.ExponentialSamples
 import math.ExternalFactorization
+import math.FaceControls
+import math.FaceGeneration
 import math.FaceMotion
 import math.FaceTaylor
 import math.FaithfulActions
@@ -739,6 +746,7 @@ import math.FirstCaustic
 import math.FirstOrderAction
 import math.FirstVariation
 import math.FiveGraph
+import math.FixedObservables
 import math.FlaggedErasure
 import math.FlatConnection
 import math.FlatCurvature
@@ -1023,8 +1031,13 @@ import math.IdentifiedSymmetries
 import math.IdentifiedTests
 import math.IdentityControls
 import math.IdentityObservations
+import math.IdleConverse
+import math.IdlePlacement
 import math.IdlePorts
+import math.IdleProducts
+import math.IdleReadings
 import math.IdleRegisters
+import math.IdleRoutes
 import math.ImaginaryAverages
 import math.ImaginaryTime
 import math.ImaginaryUnique
@@ -1236,8 +1249,10 @@ import math.MatchingEnumeration
 import math.MatrixBasis
 import math.MatrixControlPaths
 import math.MatrixIdle
+import math.MatrixInclusions
 import math.MatrixLabs
 import math.MatrixObservations
+import math.MatrixSymmetries
 import math.MatterCalibration
 import math.MatterVertices
 import math.Maxwell
@@ -1488,6 +1503,7 @@ import math.ObserverReadings
 import math.ObserverSpectrum
 import math.OccupationCore
 import math.OddContractions
+import math.OmissionExamples
 import math.OmitOutcome
 import math.OneLevel
 import math.OneParticle
@@ -1582,12 +1598,14 @@ import math.PagePairings
 import math.PairBlocks
 import math.PairCalibration
 import math.PairCenter
+import math.PairCoordinates
 import math.PairExtensions
 import math.PairForces
 import math.PairFreezeOut
 import math.PairFromModel
 import math.PairGates
 import math.PairGroup
+import math.PairImplementation
 import math.PairKernel
 import math.PairLength
 import math.PairLocal
@@ -1671,6 +1689,7 @@ import math.PetzRoots
 import math.PhaseCharge
 import math.PhaseCollisions
 import math.PhaseOrbits
+import math.PhasePairs
 import math.PhaseTransport
 import math.PhotonAction
 import math.PhotonAxis
@@ -1849,6 +1868,7 @@ import math.QuantumPinsker
 import math.QuantumProducts
 import math.QuantumReadings
 import math.QuantumRegister
+import math.QuantumSections
 import math.QuantumSheet
 import math.QuantumSlab
 import math.QuantumSystems
@@ -1890,6 +1910,8 @@ import math.RankOneUpdates
 import math.RayBundle
 import math.RayContinuation
 import math.RayEmission
+import math.RayFactorization
+import math.RayPermutations
 import math.RayScreens
 import math.RayTransport
 import math.Raychaudhuri
@@ -1907,10 +1929,15 @@ import math.RecordRoutes
 import math.RecordSignals
 import math.ReducedColumn
 import math.ReferenceLocality
+import math.ReferenceStates
 import math.RegionLimit
 import math.RegionProducts
+import math.RegisterAccess
 import math.RegisterCalibration
+import math.RegisterControls
 import math.RegisterEntropy
+import math.RegisterExchange
+import math.RegisterExtension
 import math.RegisterInformation
 import math.RegisterInteractions
 import math.RegisterLocality
@@ -1923,6 +1950,7 @@ import math.RegisterReadout
 import math.RegisterRegion
 import math.RegisterSynthesis
 import math.RegisterWires
+import math.RegisterWitnesses
 import math.RegularCocycles
 import math.RegularFromPowers
 import math.RegularHorizon
@@ -2435,6 +2463,7 @@ import math.TeleportWeights
 import math.Teleportation
 import math.TensorHelicity
 import math.TensorPackets
+import math.TestAvailability
 import math.TestCones
 import math.TestExtension
 import math.Thermal
@@ -2536,6 +2565,7 @@ import math.TubeGrowth
 import math.Turns
 import math.TwistWeights
 import math.TwoBits
+import math.TwoOmissions
 import math.TwoQubitGroup
 import math.TwoQubitPPT
 import math.TwoTimeLimit
@@ -2552,6 +2582,7 @@ import math.UniformGreen
 import math.UnitaryActions
 import math.UnitaryContinuity
 import math.UnitaryEcho
+import math.UnitaryLifts
 import math.UnitarySchur
 import math.Universal
 import math.UniversalWard
@@ -2807,5 +2838,6 @@ import math.YukawaSimple
 import math.YukawaSource
 import math.YukawaSpectrum
 import math.ZeroMode
+import math.ZeroSections
 import math.ZhangYeung
 import math.ZonalDerivatives

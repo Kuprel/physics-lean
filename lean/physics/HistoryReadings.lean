@@ -24,7 +24,7 @@ variable (rules : Rules M ops) {P : Panel systems A}
 
 namespace HistoryReadings
 variable {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ℝ → ℕ → ℝ → Prop}
-  {readings : Set ℝ} (stable : A26 s) (copies : A27 s vac readings prep)
+  {readings : Set ℝ} (stable : A24 s) (copies : A25 s vac readings prep)
 
 omit [Ring A] [StarRing A] [Algebra ℂ A] in
 theorem refinement_of_summable {read : A → ℕ → ℂ} {e : A → ℕ → ℝ}
@@ -41,20 +41,20 @@ theorem refinement_of_geometric {read : A → ℕ → ℂ} {C r : A → ℝ}
 
 /-- Compare the reference readings of the same translated experiment. -/
 theorem comparison_iff {mean : A → ℂ} :
-    A22 (shiftReadout L mean) ↔ ∀ t u a, mean (L.move t u a) = mean a :=
+    A20 (shiftReadout L mean) ↔ ∀ t u a, mean (L.move t u a) = mean a :=
   shift_iff
 
 /-- For convergent readings it suffices to compare the limiting
 experiment. No agreement at any finite resolution is required. -/
 theorem shifts_iff {read : A → ℕ → ℂ}
     (conv : ∀ a, ∃ z, Tendsto (read a) atTop (𝓝 z)) :
-    A22 (shiftLimit L read) ↔ ∀ t u a, Tendsto
+    A20 (shiftLimit L read) ↔ ∀ t u a, Tendsto
       (fun k => read (L.move t u a) k - read a k) atTop (𝓝 0) :=
   limit_iff conv
 
 theorem shifts_of_comparison {read : A → ℕ → ℂ}
-    (h : ∀ k, A22 (shiftReadout L (fun a => read a k))) :
-    A22 (shiftLimit L read) := by
+    (h : ∀ k, A20 (shiftReadout L (fun a => read a k))) :
+    A20 (shiftLimit L read) := by
   apply comparison_iff.mpr
   intro t u a
   rw [show read (L.move t u a) = read a from
@@ -66,7 +66,7 @@ theorem convergent_laboratory_data (h : E40 (LaboratoryLimit.average rules (Hist
   exact ⟨fun a => cauchySeq_tendsto_of_complete (h a),physical rules (samples r)⟩
 
 theorem uniform (conv : converges rules (samples r))
-    (shifts : A22 (shiftLimit L (average rules (samples r)))) :
+    (shifts : A20 (shiftLimit L (average rules (samples r)))) :
     LaboratoryCluster.uniform rules (samples r) (histories w) :=
   (shifts_iff conv).mp shifts
 
@@ -85,7 +85,7 @@ structure Clocks (L : Lab A ι F) (readings : Set ℝ) (z : State A) : Prop wher
     (fun u => inner ℂ v (z.model.j (L.move t u a)))
 
 include stable copies in
-theorem history_translation_spectra (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+theorem history_translation_spectra (shifts : A20 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (conv : converges rules (samples r))
     (clocks : Clocks L readings (LaboratoryLimit.limit rules (samples r) conv)) :
     Frames rules (samples r) conv (histories w) :=
@@ -95,7 +95,7 @@ theorem history_translation_spectra (shifts : A22 (HistoryReadings.shiftLimit L 
 include stable copies in
 /-- The state is the specified limit of the finite readings. This form
 allows later experiments on that same state, with no choice of vacuum. -/
-theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A20 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (clocks : Clocks L readings (LaboratoryLimit.limit rules (samples r)
       (convergent_laboratory_data rules r h).1)) :
     let z := LaboratoryLimit.limit rules (samples r) (convergent_laboratory_data rules r h).1
@@ -107,7 +107,7 @@ theorem reconstruct (h : E40 (LaboratoryLimit.average rules (HistoryReadings.sam
   exact ⟨T,cyclicity _ _ T⟩
 
 include stable copies in
-theorem vacuum (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A22 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
+theorem vacuum (h : E40 (LaboratoryLimit.average rules (HistoryReadings.samples r))) (shifts : A20 (HistoryReadings.shiftLimit L (LaboratoryLimit.average rules (HistoryReadings.samples r))))
     (clocks : ∀ conv, Clocks L readings (LaboratoryLimit.limit rules (samples r) conv)) :
     ∃ z : State A, (∀ a, Tendsto (average rules (samples r) a) atTop (𝓝 (z.mean a))) ∧
       Translates z (histories w) ∧
@@ -126,14 +126,14 @@ theorem cluster_comparison {Q : Panel systems D} {B : Lab D ι F}
     (q : Represented ops Q) (b : Presentation B)
     (hu : LaboratoryCluster.uniform rules (samples q) (histories b))
     (z : State D) (hz : LaboratoryCluster.approximable rules (samples q) z) :
-    A22 (shiftReadout B z.mean) :=
+    A20 (shiftReadout B z.mean) :=
   comparison_iff.mpr (LaboratoryCluster.stationary rules (samples q) (histories b) z hz hu)
 
 include stable copies in
 theorem cluster {Q : Panel systems D} {B : Lab D ι F}
     (q : Represented ops Q) (b : Presentation B)
     (shifts : ∀ z, LaboratoryCluster.approximable rules (samples q) z →
-      A22 (shiftReadout B z.mean))
+      A20 (shiftReadout B z.mean))
     (clocks : ∀ z, LaboratoryCluster.approximable rules (samples q) z → Clocks B readings z) :
     ∃ z : State D, LaboratoryCluster.approximable rules (samples q) z ∧
       Translates z (histories b) := by

@@ -62,14 +62,13 @@ theorem finite_quantum_reconstruction
     (a10 : ClosedControls.devices (O 2))
     (bitMotion : BitTransport O)
     (pairMotion : PairTransport O d)
-    (a6 : BitCompleteness (O 2)) (a12 : IdleExtensions (tables L₀) O)
-    (a13 : RegisterAction O d)
-    (omissions : TestExtension.Embeddings O) (nested : A21.finite O) :
+    (a6 : BitCompleteness (O 2)) (slots : IdleSlots (tables L₀) O)
+    (omissions : TestExtension.Embeddings O) (nested : A19.finite O) :
     (F 2).count = 4 ∧ ∀ N, 1 ≤ N → Reconstructed O N := by
   exact FiniteData.finite_quantum_reconstruction O d D.weighted D.marginals D.ports
     D.frequencies D.determined p (And.left (comparison_laws D)) (And.right (comparison_laws D))
     pairClosed a2 cells
-    a10 bitMotion pairMotion a6 a12 a13 omissions nested
+    a10 bitMotion pairMotion a6 slots omissions nested
 
 end FiniteData.Normalized
 end

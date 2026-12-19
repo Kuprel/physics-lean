@@ -10,7 +10,7 @@ open Set Axioms ModelOperations StateFromTests
 
 theorem unique_of_omission {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W] (L : Operations V) (R : Operations W)
-    (p e : Module.Dual ℝ W) (j : V →ₗ[ℝ] W) (face : A18 L R p j)
+    (p e : Module.Dual ℝ W) (j : V →ₗ[ℝ] W) (face : A16 L R p j)
     (single : L.states.Subsingleton) (complement : ∀ x ∈ R.states, p x = 1 - e x)
     {y : W} (hy : y ∈ R.states) (yes : e y = 1) :
     {x ∈ R.states | e x = 1} = {y} :=
@@ -33,7 +33,7 @@ theorem omission : OmissionFace one bit omitTest corner := by
     change x.2 i = 0
     fin_cases i <;> norm_num <;> linarith [nn 0,nn 1]
 
-theorem restrictions : A19 one bit corner ∧ A20 one bit corner ∧ A21 one bit corner := by
+theorem restrictions : A17 one bit corner ∧ A18 one bit corner ∧ A19 one bit corner := by
   refine ⟨?_,?_,?_⟩
   · intro e he
     refine ⟨e.comp corner,?_,fun _ _ => rfl⟩

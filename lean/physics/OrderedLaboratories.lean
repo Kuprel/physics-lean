@@ -107,7 +107,7 @@ theorem exact_bit_tests (a7 : Axioms.A7 R) (closed : ClosedTests R)
 The single OmissionFace instance for another test cannot be substituted. -/
 theorem single_level_face (L : Operations V) (single : L.states.Subsingleton)
     (e : Module.Dual ℝ W) (p : Module.Dual ℝ W) (j : V →ₗ[ℝ] W)
-    (face : Axioms.A18 L R p j) (compl : ∀ x ∈ R.states, p x = 1 - e x) :
+    (face : Axioms.A16 L R p j) (compl : ∀ x ∈ R.states, p x = 1 - e x) :
     {x ∈ R.states | e x = 1}.Subsingleton := by
   intro y hy z hz
   have eq := BitFaces.unique_of_omission L R p e j face single compl hy.1 hy.2

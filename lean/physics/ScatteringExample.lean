@@ -12,7 +12,7 @@ variable {ι : Type*} [Fintype ι] (k : Labels ι)
 
 theorem example_frames :
     ∃ (d : ℝ × ℝ → Data (fun _ : Fin 4 => ℂ) ℝ) (r : ℝ × ℝ → Readings),
-      A22 r ∧ ScatteringFrames labels 0 d r ∧
+      A20 r ∧ ScatteringFrames labels 0 d r ∧
       Expansion (amplitude (r (0,0))) (3/10 + 3/10 * Complex.I) := by
   have h : Allowed labels :=
     ⟨(channel ![2,1,1,2]).null,(channel ![2,1,1,2]).shell,by intro i;fin_cases i <;>

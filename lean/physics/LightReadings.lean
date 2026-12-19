@@ -15,7 +15,7 @@ namespace LightReadings
 
 variable {M g b d u v q : ℝ}
   {J : Probe} (flux : E102 J)
-  (floor : A26 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M)
+  (floor : A24 (fun _ : Unit => range (energy M g b d u v))) (heavy : 0 < M)
 
 include flux in
 theorem reading (k A : Vec) : response J k A = leading k A := by
@@ -44,13 +44,13 @@ nonnegative mass term. The experiment distinguishes the two branches. -/
 theorem examples :
     ∃ P : Probe, E102 P ∧
       ∀ M g u : ℝ, 0 < M → g^2 ≤ 1 → 0 ≤ u →
-        A26 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) ∧
+        A24 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) ∧
         (E103 P M g (-1) (-g) u 0 ↔ u = 0) ∧
         (lightMode M g (-1) (-g) u 0 ↔ u = 0) := by
   refine ⟨derivativeProbe,derivative_flux,?_⟩
   intro M g u hm hg hu
   have hL := suffices_for_floor M hu hg
-  have lower : A26 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) :=
+  have lower : A24 (fun _ : Unit => range (energy M g (-1) (-g) u 0)) :=
     fun _ => ⟨0,fun e he => hL e he⟩
   exact ⟨lower,test_iff derivative_flux lower hm,massless_iff hL hm⟩
 end LightReadings

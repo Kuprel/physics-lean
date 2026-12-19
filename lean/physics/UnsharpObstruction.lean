@@ -44,7 +44,7 @@ def former_operational : Prop :=
     A6 (experiment devices (units ha (by decide))) p) ∧
   (∀ n, 1 ≤ n → motion n) ∧ Approximation (O 2) ∧
   IdleExtensions (Laboratory.tables laboratory) O ∧
-  A16 (Laboratory.tables laboratory) O QuantumExample.sites pairChanges standard ∧
+  IdlePlacement.PairAccess (Laboratory.tables laboratory) O QuantumExample.sites pairChanges standard ∧
   TestExtension.Subspaces O
 
 theorem experiments : former_operational := by
@@ -63,10 +63,10 @@ theorem experiments : former_operational := by
 elapsed time and distance refer to one set of links. Every finite list
 of energies is bounded below. The four signal conditions share one pair. -/
 def physical : Prop :=
-  (∀ n, A22 (fun (_ : Bool) (x : (O n).states) (e : (O n).effects) => e.val x.val)) ∧
-  A23 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) ∧
-  A24 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
-  (∀ n, A26 (fun E : Fin n → ℝ => range E)) ∧
+  (∀ n, A20 (fun (_ : Bool) (x : (O n).states) (e : (O n).effects) => e.val x.val)) ∧
+  A21 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) ∧
+  A22 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
+  (∀ n, A24 (fun E : Fin n → ℝ => range E)) ∧
   let T := ReconstructionObstruction.neutral
   E1 T ∧ E2 T ∧ E3 T ∧ E4 T
 

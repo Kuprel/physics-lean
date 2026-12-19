@@ -53,7 +53,7 @@ def formerOperational : Prop :=
     (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] (S : Set V),
       ClosedControls (1 : Unit →* (V →L[ℝ] V)) ∧ Sectorwise (1 : Unit →* (V →L[ℝ] V)) S id) ∧
     BitCompleteness (O 2) ∧ IdleExtensions (Laboratory.tables labs) O ∧
-    (∀ b J, A16 (Laboratory.tables labs) O b ⊥ J) ∧
+    (∀ b J, IdlePlacement.PairAccess (Laboratory.tables labs) O b ⊥ J) ∧
     TestExtension.Subspaces O
 
 theorem laboratories : formerOperational := by
@@ -81,10 +81,10 @@ every distance have speed one and the trivial time evolution has zero
 generator. The predicates impose no relation between the static signal
 and the available bit controls. -/
 def physical : Prop :=
-    (∀ n, A22 (fun (_ : Bool) (x : (O n).states) (e : (O n).effects) => e.val x.val)) ∧
-    A23 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) ∧
-    A24 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
-    A26 (fun _ : Unit => {0}) ∧
+    (∀ n, A20 (fun (_ : Bool) (x : (O n).states) (e : (O n).effects) => e.val x.val)) ∧
+    A21 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) ∧
+    A22 (fun (_ : Bool) (d : ℝ≥0) => (d : ℝ)) (fun _ d => d) ∧
+    A24 (fun _ : Unit => {0}) ∧
     E1 neutral ∧ E2 neutral ∧ E3 neutral ∧ E4 neutral
 
 theorem observations : physical := by

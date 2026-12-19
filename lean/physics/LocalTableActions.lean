@@ -19,6 +19,12 @@ theorem all_sizes :
 theorem both_ports (h : IdleExtensions T O) : First T O ∧ RightIdle T O :=
   ⟨h.1 0,h.2⟩
 
+/-- A14 supplies the first port at width two. An available exchange
+of the ports then supplies the other action in the original coordinates. -/
+theorem second_of_swap (first : AppendIdle T O) {σ : Module.End ℝ W} (hs : σ ∈ (O 4).changes)
+    (swap : ∀ z, table T (σ z) = TensorProduct.comm ℝ V V (table T z)) : LocalTableActions.RightIdle T O :=
+  via_swap T O (first 0) hs swap
+
 theorem readings (a2 : A2 (O 2)) (base : First T O) (right : RightIdle T O)
     {g h : Module.End ℝ V} (hg : g ∈ (O 2).changes) (hh : h ∈ (O 2).changes) :
     ∃ f ∈ (O 4).changes, ∀ e ∈ (O 2).effects, ∀ d ∈ (O 2).effects,

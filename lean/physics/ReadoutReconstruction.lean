@@ -28,7 +28,7 @@ variable {F : ℕ → StateCount.System} {T : Tomography F} {L : Labs T} (D : Dy
 /-- Measured product probabilities in the chosen port convention.
 One recorded list per width allows every binary grouping by A3. -/
 def Records (b : Sites F) (G : Changes) (J : PairWigner.Chart) : Prop :=
-  A16 (tables L) (observed D) b G J ∧
+  IdlePlacement.PairAccess (tables L) (observed D) b G J ∧
   ∃ C : ∀ n, (F (size n)).Space →ₗ[ℝ] Register (n+1),
     (∀ n, 1 ≤ n → A3 (observed D (size n)) (C n)) ∧
     (∀ n, 1 ≤ n → ∀ i, RegisterProbes.basis (tables L) b n i ∈ (observed D (size n)).states) ∧
@@ -74,7 +74,7 @@ theorem all_levels (a10 : ClosedControls ρ)
     (records : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       ∀ J, PairGates.Orientation J → ⇑J '' (M₀).states K = TwoBits.qubitPairs →
         Records D (SiteAxes.sites C shape.2 K J) ((M₀).changes K) J)
-    (idle : A14 (tables L) (observed D)) :
+    (idle : AppendIdle (tables L) (observed D)) :
     Module.finrank ℝ V = 3 ∧ ∀ N, 1 ≤ N →
       Reconstructed (observed D) N ∧ UniformClosure (observed D N).states (observed D N).effects ∧
       BitTestLimits.ClosedTests (observed D N) ∧ measurement_mixtures (observed D N) ∧
@@ -87,8 +87,8 @@ theorem all_levels (a10 : ClosedControls ρ)
   have wire : ∀ K : V ≃ᵃ[ℝ] (Coord 2 → ℝ), Coordinates M₀ K →
       MeasurementMixtures.Wiring M₀ (observed D) K := by
     intro K hk J ho hj
-    obtain ⟨a13,R,a3,prepared,agree⟩ := records K hk J ho hj
-    exact RegisterProbes.equipment D (tables L) _ _ J R prepared agree a2 a3 a13
+    obtain ⟨pairAccess,R,a3,prepared,agree⟩ := records K hk J ho hj
+    exact RegisterProbes.equipment D (tables L) _ _ J R prepared agree a2 a3 pairAccess
   obtain ⟨dim,reconstructed⟩ :=
     TestExtension.reconstruct (observed D) M₀ rem base extend paths wire idle
   refine ⟨dim,fun N hN => ?_⟩

@@ -9,7 +9,7 @@ noncomputable section
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] {O : Operations W} (D : Meter O)
     {ι : Type} [Fintype ι] (B : Beam ι) (w : ι → ℂ)
 
-theorem sameRun_iff : Axioms.A22 (protocol D B w) ↔ ∀ L, observer L → ∀ ω : ℝ, 0 < ω →
+theorem sameRun_iff : Axioms.A20 (protocol D B w) ↔ ∀ L, observer L → ∀ ω : ℝ, 0 < ω →
     odds D B w L ω = odds D B w 1 ω := by
   constructor
   · exact fun h L hL ω hω => h ⟨L,Or.inl hL⟩ ⟨1,Or.inr rfl⟩ ⟨ω,hω⟩ ()
@@ -21,38 +21,24 @@ theorem sameRun_iff : Axioms.A22 (protocol D B w) ↔ ∀ L, observer L → ∀ 
       · rw [hL]
     exact (aux i).trans (aux j).symm
 
-theorem intensities (s1 : Axioms.A22 (protocol D B w)) (c : ℂ) :
-    ‖soft 1 w B.p qC (pol + c • qC)‖^2 = ‖soft 1 w B.p qC pol‖^2 := by
-  have hl := factor B w c.re c.im
-  rw [Complex.re_add_im] at hl
-  apply (same _ _).mp
-  refine tendsto_nhds_unique_of_frequently_eq
-    ((TransitionMeter.continuous.tendsto _).comp hl)
-    ((TransitionMeter.continuous.tendsto _).comp (rest B w)) ?_
+theorem noGain (s1 : Axioms.A20 (protocol D B w)) (c : ℂ) : NoGain D B w c := by
   apply Eventually.frequently
   filter_upwards [self_mem_nhdsWithin] with ω hω
-  simpa only [odds,D.born,Function.comp_apply] using (sameRun_iff D B w).mp s1 _ (allowed c.re c.im) ω hω
+  exact ((sameRun_iff D B w).mp s1 _ (allowed c.re c.im) ω hω).le
 
-theorem conservation (s1 : Axioms.A22 (protocol D B w)) : ∑ i, w i = 0 := by
-  let G : RegulatedWard.Geometry ι := ⟨B.p,qC,pol,B.away⟩
-  have diff := PolarizationRates.difference G w 0
-  have same' (c : ℂ) : PolarizationRates.intensity G w 0 c =
-      ‖soft 1 w B.p qC pol‖^2 := by
-    simpa only [PolarizationRates.intensity,G,add_zero] using intensities D B w s1 c
-  rw [PolarizationRates.contrast,same',same',same'] at diff
-  have : ‖∑ i, w i‖^2 = 0 := by linarith
-  exact norm_eq_zero.mp (sq_eq_zero_iff.mp this)
+theorem conservation (s1 : Axioms.A20 (protocol D B w)) : ∑ i, w i = 0 :=
+  conservation_of_two D B w (noGain D B w s1 _) (noGain D B w s1 _)
 
-theorem parallel_iff : Axioms.A22 (protocol D (parallel ι) w) ↔ ∑ i, w i = 0 := by
-  refine ⟨conservation D _ _,fun h => (sameRun_iff D _ _).mpr ?_⟩
-  intro L _ ω _
-  have he (K : Frame) : signal (parallel ι) w K ω = Complex.I * ω := by
-    simp only [signal,line,parallel,← Finset.sum_mul,h,zero_mul,zero_add,mul_one]
-  rw [odds,odds,he,he]
+theorem intensities (s1 : Axioms.A20 (protocol D B w)) (c : ℂ) :
+    ‖soft 1 w B.p qC (pol + c • qC)‖^2 = ‖soft 1 w B.p qC pol‖^2 :=
+  intensity_eq_of_sum B w (conservation D B w s1) c
+
+theorem parallel_iff : Axioms.A20 (protocol D (parallel ι) w) ↔ ∑ i, w i = 0 :=
+  ⟨conservation D _ _,fun h => (sameRun_iff D _ _).mpr fun L _ ω _ => parallel_odds D w h L ω⟩
 
 /-- Availability of a family of preparations in a laboratory does
 not make its labels different observers' descriptions of one run. -/
-theorem single : ¬Axioms.A22 (protocol D (parallel Unit) (fun _ => 1)) := by
+theorem single : ¬Axioms.A20 (protocol D (parallel Unit) (fun _ => 1)) := by
   simp [parallel_iff]
 
 open Charges ChargeTests ChiralMeasure
@@ -61,21 +47,19 @@ open Charges ChargeTests ChiralMeasure
 and backgrounds need not agree between the two probes or volumes. -/
 def probe (l : List Kind) (u : ℝ) :=
   ∃ᶠ n in atTop, ∃ (m : ℕ) (P : FluxPump.Profile (Fin (m+1))) (A : Beam (Fin (m+1))),
-    Axioms.A22 (protocol D A (fun i => (FluxPump.matter P l n 0 u i : ℂ)))
+    Axioms.A20 (protocol D A (fun i => (FluxPump.matter P l n 0 u i : ℂ)))
+
+theorem probe.twoShifts {l : List Kind} {u : ℝ} (h : probe D l u) : twoShifts D l u := by
+  apply h.mono
+  rintro n ⟨m,P,A,hA⟩
+  exact ⟨m,P,A,noGain D A _ hA _,noGain D A _ hA _⟩
 
 theorem gauss (l : List Kind) (u : ℝ) : probe D l u ↔ FluxPump.admits l 0 u := by
-  constructor
-  · intro h
-    apply h.mono
-    rintro n ⟨m,P,A,hA⟩
-    have hz := conservation D A _ hA
-    rw [← Complex.ofReal_sum,Complex.ofReal_eq_zero] at hz
-    exact ⟨m,P,FluxPump.route P 0 l n 0 u (by rw [← FluxPump.net P,hz,zero_div])⟩
-  · intro h
-    apply h.mono
-    rintro n ⟨m,P,E,hE⟩
-    refine ⟨m,P,parallel _,(parallel_iff D _).mpr ?_⟩
-    rw [← Complex.ofReal_sum,← funext hE,FluxPump.closed,Complex.ofReal_zero]
+  refine ⟨fun h => (twoShifts_iff D l u).mp (probe.twoShifts D h),fun h => ?_⟩
+  apply ((FluxPump.admits_iff_balanced l 0 u).mp h).mono
+  rintro n ⟨m,P,hz⟩
+  refine ⟨m,P,parallel _,(parallel_iff D _).mpr ?_⟩
+  rw [← Complex.ofReal_sum,hz,Complex.ofReal_zero]
 
 theorem family_test {m : ℕ} (hm : 0 < m) (q r : ℝ) :
     (probe D (copies m (family q r)) 0 ∧ probe D (copies m (family q r)) 1) ↔
@@ -85,7 +69,7 @@ theorem family_test {m : ℕ} (hm : 0 < m) (q r : ℝ) :
 theorem gauge_anomaly_cancellation {m : ℕ} (hm : 0 < m) {q r : ℝ}
     (h₀ : probe D (copies m (family q r)) 0) (h₁ : probe D (copies m (family q r)) 1) :
     Consistent (family q r) :=
-  (charges_forced q r).mpr ((family_test D hm q r).mp ⟨h₀,h₁⟩)
+  (family_of_two_shifts D hm q r).mp ⟨probe.twoShifts D h₀,probe.twoShifts D h₁⟩
 
 section Reconstruction
 open QuantumConsequences QubitFromModel QuantumTheory
@@ -99,7 +83,7 @@ charge assignments. Existence of the meter follows from the operational
 reconstruction. The equivalence tests compatibility of the ray sources
 with frame symmetry. It does not assert that nature realizes those sources. -/
 theorem from_laboratories (rules : Rules M ops) :
-    ∃ E : Meter (ops 2), (¬Axioms.A22 (protocol E (parallel Unit) (fun _ => 1))) ∧
+    ∃ E : Meter (ops 2), (¬Axioms.A20 (protocol E (parallel Unit) (fun _ => 1))) ∧
       ∀ m : ℕ, 0 < m → ∀ q r : ℝ,
         (probe E (copies m (family q r)) 0 ∧ probe E (copies m (family q r)) 1) ↔
           Consistent (family q r) := by

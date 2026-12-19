@@ -10,7 +10,7 @@ variable {V U W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup U] [Modul
     {i : V →ₗ[ℝ] U} {j : U →ₗ[ℝ] W}
 
 theorem nested (inclusion : MapsTo i L.states M.states)
-    (inner : A20 L M i) (outer : A20 M R j) (restrict : A21 L R (j ∘ₗ i))
+    (inner : A18 L M i) (outer : A18 M R j) (restrict : A19 L R (j ∘ₗ i))
     {f : Module.End ℝ W} (hf : f ∈ R.changes)
     (fix : ⇑f '' (⇑(j ∘ₗ i) '' L.states) = ⇑(j ∘ₗ i) '' L.states) :
     ∃ g ∈ R.changes, ⇑g '' (⇑j '' M.states) = ⇑j '' M.states ∧
@@ -25,10 +25,10 @@ theorem nested (inclusion : MapsTo i L.states M.states)
 variable {C : W → Pair 2} {G : Set (Module.End ℝ (Pair 2))} {S : Set (Pair 2)}
 
 theorem extension (chart : Presentation R C G)
-    (into : MapsTo j M.states R.states) (outer : A20 M R j)
+    (into : MapsTo j M.states R.states) (outer : A18 M R j)
     (big : C '' (⇑j '' M.states) = never00 S)
     (small : ∀ a, a = pole 2 ∨ a = -pole 2 →
-      ∃ k : V →ₗ[ℝ] U, MapsTo k L.states M.states ∧ A20 L M k ∧ A21 L R (j ∘ₗ k) ∧
+      ∃ k : V →ₗ[ℝ] U, MapsTo k L.states M.states ∧ A18 L M k ∧ A19 L R (j ∘ₗ k) ∧
         C '' (⇑(j ∘ₗ k) '' L.states) = twoFace S a) :
     Extends S G := by
   apply transfer chart into.image_subset big

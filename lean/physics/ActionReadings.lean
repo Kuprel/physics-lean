@@ -110,7 +110,7 @@ theorem source_readings (lab : SourceReadings vertex out q r) (drive : ι → E)
 series. Its sources only require tests on the original vertices. -/
 theorem finite [Fintype ι]
     {B : E →ₗ[ℝ] E} {W : E → ℝ} {F : ℝ → E → E}
-    (floor : A26 (fun _ : Unit => range (fun x => W x - W 0))) (work : WorkCalibration B W F)
+    (floor : A24 (fun _ : Unit => range (fun x => W x - W 0))) (work : WorkCalibration B W F)
     {read : ι → Massive B → ℂ} (lab : SourceReadings vertex read q r)
     (drive : ι → Massive B) :
     let G := FiniteGap.sector B (WorkReadings.stable_quadratic_energy floor work).1
