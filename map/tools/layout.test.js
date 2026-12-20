@@ -91,7 +91,20 @@ test('M and P numbers follow proof dependencies within each group', () => {
   }
 });
 
-test('the mathematical results form the center and all questions share one heading', () => {
+test('physics and math share compact rows with subject headings outside the proofs', () => {
+  for (const h of L.headings.filter(h => !h.openKind)) {
+    const row = L.rows[h.r];
+    assert.ok(h.x + h.w < row[0].x || h.x > row.at(-1).x + row.at(-1).w, h.name);
+    const math = row.filter(b => b.math);
+    const physics = row.filter(b => !b.math);
+    assert.ok(physics.some(p => math[0].cx < p.cx && p.cx < math.at(-1).cx), h.name);
+    for (const p of physics) {
+      assert.ok(math.some(m => Math.abs(m.cx - p.cx) < 2 * L.G.COLW), p.id);
+    }
+  }
+});
+
+test('mathematics stays central and all questions share one heading', () => {
   const math = nodes.filter(n => n.code.startsWith('M'));
   assert.ok(math.length > 0);
   for (const n of math) {
@@ -100,8 +113,6 @@ test('the mathematical results form the center and all questions share one headi
     assert.ok(n.d.every(id => L.byId[id].k === 'logic' || L.byId[id].math), n.id);
   }
   for (const row of Object.values(L.rows)) {
-    const first = row.findIndex(b => b.math), last = row.findLastIndex(b => b.math);
-    if (first >= 0) assert.ok(row.slice(first, last + 1).every(b => b.math));
     if (row[0].openCode) {
       assert.ok(row.every(b => b.openCode && b.y === row[0].y));
       assert.equal(new Set(row.map(b => b.x)).size, row.length);

@@ -98,6 +98,11 @@
     'Curvature', 'Gravitation', 'Black holes', 'Area bounds',
     'Holography', 'State recovery', 'Reconstruction', 'Duality'
   ];
+  const gap = 106, headingWidth = 680;
+  function subjectOffset(P) {
+    return Math.min(6 * G.COLW, P.W / 2 - G.SIDE - gap - headingWidth / 2);
+  }
+
   function headings(P) {
     const groups = new Map();
     for (const b of Object.values(P.byId)) {
@@ -110,8 +115,9 @@
     // Reserve enough space for readable subject headings at overview scale.
     const subjects = sections.flatMap((name, i) => {
       const r = i + 1, ids = (P.rows[r] || []).filter(b => !b.openCode).map(b => b.id);
-      const col = r % 2 ? 2 : 11;
-      return ids.length ? [heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, 680)] : [];
+      // Keep labels outside the proof rows, never between two results.
+      const offset = (r % 2 ? -1 : 1) * subjectOffset(P);
+      return ids.length ? [heading(name, ids, r, P.W / 2 + offset, headingWidth)] : [];
     });
     for (const [name, ids] of groups) {
       const xs = ids.map(id => P.byId[id].cx);
@@ -139,81 +145,76 @@
     }
   }
 
-  // The first deductions span the whole width, before the subject columns
-  // begin. Move them into the slots nearest their inputs and uses.
-  function orderInputs(P, inc, out) {
-    // Penalize a long horizontal jump most when the rows are close.
-    function cost(b, x) {
-      const span = n => (n.cx - x) ** 2 / Math.max(G.ROWH, Math.abs(n.cy - b.cy));
-      let sum = 0;
-      for (const e of inc[b.id] || []) sum += span(P.byId[e.from]);
-      for (const e of out[b.id] || []) sum += span(P.byId[e.to]);
-      return sum;
-    }
-    for (const r of [3, 4, 5, 4, 3]) {
-      const row = P.rows[r];
-      if (!row || row.some(b => b.k === 'ax' || b.openCode)) continue;
-      for (let i = 0; i < row.length; i++) {
-        for (let j = i + 1; j < row.length; j++) {
-          const a = row[i], b = row[j];
-          if (a.math || b.math) continue;
-          if (cost(a, b.cx) + cost(b, a.cx) + 8 >= cost(a, a.cx) + cost(b, b.cx)) continue;
-          [a.x, b.x] = [b.x, a.x];
-          [a.cx, b.cx] = [b.cx, a.cx];
-          [row[i], row[j]] = [b, a];
+  // Give all six results the same spacing. Keep M numbers in reading order
+  // and put one physics result in each half of the row. At least one sits
+  // between math results, and the two physics results never touch.
+  function mixProofRows(P, edges) {
+    const neighbours = new Map(), rows = [];
+    const radius = subjectOffset(P) - headingWidth / 2 - gap - G.NODEW / 2;
+    for (const row of Object.values(P.rows)) {
+      const math = row.filter(b => b.math);
+      if (!math.length) continue;
+      const physics = row.filter(b => !b.math);
+      const r = row[0].r;
+      const taper = Math.max(0, (5 - r) / 4, (6 - (P.maxR - r)) / 10);
+      const shift = 140 * Math.sin(r * 1.16), center = P.W / 2 + shift;
+      const maxPitch = 2 * (radius - Math.abs(shift)) / (row.length - 1);
+      const pitch = Math.max(G.NODEW + gap, Math.min(maxPitch, 458 + 31 * Math.sin(r * 1.7) - 125 * taper));
+      const slots = row.map((_, i) => Math.round(center + (i - (row.length - 1) / 2) * pitch));
+      const seat = order => order.forEach((b, i) => {
+        b.cx = slots[i];
+        b.x = b.cx - b.w / 2;
+      });
+      row.forEach(b => neighbours.set(b, []));
+      if (physics.length !== 2 || math.length !== 4) {
+        seat(row);
+        continue;
+      }
+      const orders = [];
+      for (let i = 0; i < 3; i++) {
+        for (let j = 3; j < row.length; j++) {
+          if (j === i + 1 || j - i === row.length - 1) continue;
+          for (const [a, b] of [physics, [physics[1], physics[0]]]) {
+            const order = math.slice();
+            order.splice(i, 0, a);
+            order.splice(j, 0, b);
+            orders.push(order);
+          }
         }
+      }
+      seat([math[0], physics[0], math[1], math[2], physics[1], math[3]]);
+      rows.push({ orders, slots, seat });
+    }
+
+    // Prefer short proof links. Give long links from the fixed source columns
+    // less weight so that frequently used axioms don't split the graph.
+    for (const e of edges) {
+      const a = P.byId[e.from], b = P.byId[e.to];
+      if (!neighbours.has(b) || a.k === 'logic') continue;
+      neighbours.get(a)?.push(b);
+      neighbours.get(b).push(a);
+    }
+    // Sweep from both ends to account for prerequisites and later uses.
+    for (const sweep of [rows, [...rows].reverse()]) {
+      for (const { orders, slots, seat } of sweep) {
+        let best, cost = Infinity;
+        for (const order of orders) {
+          let length = 0;
+          order.forEach((b, i) => {
+            for (const n of neighbours.get(b)) {
+              const weight = n.side == null ? 1 : 0.1;
+              length += weight * Math.hypot(slots[i] - n.cx, b.cy - n.cy);
+            }
+          });
+          if (length < cost) { best = order; cost = length; }
+        }
+        seat(best);
       }
     }
   }
 
-  const gap = 58, mathGap = 106;
-
-  // Reserve a central span for the mathematics in each layer. Split the
-  // remaining results and headings where they fit with the least sideways
-  // movement. Preserve subject order and space for arrows between boxes.
-  function centerMath(P, boxes) {
-    const core = boxes.filter(b => b.math);
-    if (!core.length) return;
-    const rest = boxes.filter(b => !b.math);
-    const margin = G.SIDE + 48, middle = P.W / 2;
-    // Draw the first rows in toward L1–L3 and taper the last few rows
-    // above the questions. Keep the middle open for the subject headings.
-    const r = core[0].r;
-    const taper = Math.max(0, (5 - r) / 4, (6 - (P.maxR - r)) / 10);
-    const pitch = Math.max(G.NODEW + mathGap, G.COLW + 60 + 21 * Math.sin(r * 1.7) - 104 * taper);
-    const half = ((core.length - 1) * pitch + G.NODEW) / 2;
-    const desired = middle + 146 * Math.sin(r * 1.16);
-    const width = list => list.reduce((s, b) => s + b.w + gap, 0);
-    let split, center, score = Infinity;
-    for (let i = 0; i <= rest.length; i++) {
-      const left = margin + width(rest.slice(0, i)) + half;
-      const right = P.W - margin - width(rest.slice(i)) - half;
-      if (left > right) continue;
-      const x = Math.max(left, Math.min(right, desired));
-      const cost = 3 * Math.abs(x - desired) + rest.reduce((sum, b, j) =>
-        sum + Math.max(0, j < i ? b.cx - middle : middle - b.cx), 0);
-      if (cost < score) { score = cost; split = i; center = x; }
-    }
-    if (split == null) throw Error('No space for the mathematical results in row ' + r);
-    const put = (b, x) => { b.x = Math.round(x); b.cx = b.x + b.w / 2; };
-    core.forEach((b, i) => put(b, center - half + i * pitch));
-    function spread(list, start, end, home) {
-      const spare = end - start - width(list) + gap;
-      let x = start;
-      list.forEach((b, i) => {
-        const position = Math.max(0, Math.min(1, (b.cx - home) / (middle - margin)));
-        const base = 0.6 * position + 0.4 * (i + 0.5) / list.length;
-        const weight = base + 0.88 * taper * ((home === margin ? 1 : 0) - base);
-        put(b, x + spare * weight);
-        x += b.w + gap;
-      });
-    }
-    spread(rest.slice(0, split), margin, center - half - gap, margin);
-    spread(rest.slice(split), center + half + gap, P.W - margin, middle);
-  }
-
-  // The hand-placed rows define the reading order. Pull each result a little
-  // toward its neighbours, keeping the foundations and research tables rigid.
+  // After choosing the order, pull results a little toward their neighbours.
+  // The sources, subject headings and question row stay fixed.
   function arrange(P, edges) {
     const layers = {};
     for (const b of [...Object.values(P.byId), ...P.headings])
@@ -233,16 +234,13 @@
     }
     for (const boxes of Object.values(layers)) {
       boxes.sort((a, b) => a.x - b.x);
-      centerMath(P, boxes);
-      boxes.sort((a, b) => a.x - b.x);
       const centers = boxes.map(b => b.cx);
       boxes.forEach((b, i) => {
         if (b.ids || !b.r || b.openCode) return;
         const p = pull[b.id];
         // Each neighbour can use half of the spare gap, never the routing space.
         const extra = j => {
-          const horizontal = b.math && boxes[j].math ? mathGap : gap;
-          return Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - horizontal) / 2);
+          return Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - gap) / 2);
         };
         const left = i ? extra(i - 1) : b.x - G.SIDE - 48;
         const right = i + 1 < boxes.length ? extra(i + 1) : P.W - b.x - b.w - G.SIDE - 48;
@@ -578,7 +576,7 @@
       }
     }
     shortcuts(nodes, inc);
-    orderInputs(P, inc, out);
+    mixProofRows(P, edges);
     const layers = arrange(P, vertical);
     const key = (routes || record) && routeKey(P, edges);
     if (record) record.key = key;
