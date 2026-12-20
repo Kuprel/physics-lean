@@ -136,7 +136,7 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
 });
 
 test('selected math results have consecutive codes and no open question aliases', () => {
-  assert.equal(codeRange(nodes, 'M'), 'M1–M100');
+  assert.equal(codeRange(nodes, 'M'), 'M1–M150');
   assert.equal(codeRange(nodes, 'P'), 'P1–P33');
   assert.equal(codeRange(nodes, 'U'), 'U1–U5, U7–U23');
   const id = 'kitaev-supersymmetry-restoration', n = byId[id];
@@ -153,6 +153,14 @@ test('selected math results have consecutive codes and no open question aliases'
     assert.ok(!nodes.some(r => r.code === resultCode(key)));
     assert.notEqual(resolve(key, byId, topics), id);
   }
+});
+
+test('the About page shows the current proof counts before scripts load', () => {
+  const about = read('info/index.html');
+  const total = nodes.filter(n => n.k === 'pr').length;
+  const math = nodes.filter(n => n.mathReview).length;
+  for (const [group, count] of Object.entries({ total, math, physics: total - math }))
+    assert.ok(about.includes('<span id="' + group + '-results">' + count + '</span>'), group);
 });
 
 test('Status, TODO, dependency links and article bookmarks use current IDs', () => {

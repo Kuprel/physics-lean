@@ -413,8 +413,8 @@ identical correlations.
 
 ## Proof map
 
-The [registry](lean/results.tsv) selects 100 math results and 33 physics
-results across 20 topics. The map highlights results that supply a method
+The [registry](lean/results.tsv) selects 150 math results and 33 physics
+results across 25 topics. The map highlights results that supply a method
 used throughout a subject, state a central law or connect two subjects.
 The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
 for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
@@ -426,13 +426,13 @@ under their Lean names without a result code.
 
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
-Read M1–M100 from left to right within each row, starting at the top.
+Read M1–M150 from left to right within each row, starting at the top.
 [M61](lean/math/KitaevStrict.lean) places the first zero of the Kitaev
 chain’s limiting ground energy per site strictly between 0.457 and 0.499999.
 [The density vanishes on the whole interval from 0.499999 to 0.5](lean/math/KitaevRestoration.lean#L617-L623).
 A single transition in (0.46, 0.47) is a separate conjecture.
 
-The selected proofs in the current map have 66 math-to-math links, 62
+The selected proofs in the current map have 106 math-to-math links, 62
 math-to-physics links and 20 physics-to-physics links. For example, M36
 gives the exact noisy singlet threshold and M28 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH

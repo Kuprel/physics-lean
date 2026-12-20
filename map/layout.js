@@ -3,14 +3,14 @@
 (function (root) {
   // Leave room for the upright Constants and Physics Axioms headings.
   const labelSpace = 480;
-  const G = { COLW: 312, NODEW: 164, ROWH: 188, NODEH: 68, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
+  const G = { COLW: 312, NODEW: 178, ROWH: 144, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
     SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 138 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
   // The open problems have no incoming arrows and can sit closer together.
   function rowTop(r) {
     if (r === 0) return 36;
-    return G.ROW1_Y + (r - 1) * G.ROWH + 85 * Math.min(3, Math.max(0, r - 2)) + (r > 13 ? 55 : 0);
+    return G.ROW1_Y + (r - 1) * G.ROWH + 55 * Math.min(3, Math.max(0, r - 2));
   }
 
   function place(nodes) {
@@ -106,10 +106,23 @@
     ['Gravity', 11, 15, ['natural-gravity-tensors', 'einstein-tensor-conservation', 'einstein-equation-from-action', 'spherical-vacuum', 'geodesic-motion', 'lorentz-force', 'universal-gravitational-coupling']],
     ['Black holes', 2, 16, ['raychaudhuri', 'hawking-temperature', 'black-hole-area-entropy', 'jacobson-einstein-equation', 'btz-state-count']],
     ['Area bounds', 11, 16, ['light-sheet-entropy-bound', 'entropy-to-record-count', 'quantum-area-bound', 'trace-decoupling']],
-    ['Planck scales', 2, 17, ['planck-units', 'planck-energy', 'horizon-qubit-scale', 'collider-response-scale']],
     ['Tidal probes', 2, 18, ['orbit-metric', 'crossing-stress', 'quantum-clock-feedback']],
     ['Holography', 11, 18, ['ryu-takayanagi', 'boundary-privacy', 'holographic-entropy']],
-    ['Duality', 2, 19, ['vacuum-dictionary', 'euclidean-reconstruction', 'finite-holography']]
+    ['Duality', 2, 19, ['vacuum-dictionary', 'euclidean-reconstruction', 'finite-holography']],
+    ['Waves', 2, 20, ['position-momentum-uncertainty', 'adiabatic-evolution', 'unitary-schrodinger']],
+    ['Qubit gates', 11, 20, ['universal-two-qubit-interactions', 'two-qubit-reversible-group', 'quantum-reconstruction-model']],
+    ['Entanglement', 2, 21, ['schmidt-majorization', 'werner-pair-separability']],
+    ['Information', 11, 21, ['fano-inequality', 'entropy-continuity', 'fidelity-contraction', 'entropic-uncertainty', 'pure-zhang-yeung']],
+    ['Planck scales', 2, 22, ['planck-units', 'planck-energy', 'horizon-qubit-scale', 'collider-response-scale']],
+    ['Recovery', 11, 22, ['relative-entropy-data-processing', 'petz-recovery', 'quantum-erasure-capacity']],
+    ['Statistics', 2, 23, ['boltzmann-entropy-production', 'fock-occupation-basis', 'projective-poincare-lift', 'half-integer-helicity', 'particle-exchange-classification']],
+    ['Electrons', 2, 24, ['free-dirac-evolution', 'electron-shells', 'electron-g-factor']],
+    ['Scattering', 11, 24, ['optical-theorem', 'perturbative-wick', 'klein-nishina']],
+    ['Gauge theory', 11, 25, ['retarded-maxwell', 'light-ray-geodesics', 'flux-quantization', 'brst-identity', 'wilson-area-expansion']],
+    ['Relativity', 2, 26, ['gravitational-boundary-action', 'physical-wave-polarizations']],
+    ['Schwarzschild', 11, 26, ['schwarzschild-vacuum', 'schwarzschild-radius', 'schwarzschild-photon-sphere', 'light-bending', 'perihelion-advance']],
+    ['Null surfaces', 2, 27, ['null-geodesic-deviation', 'horizon-temperature', 'kms-boundary-condition', 'bekenstein-bound', 'diagonal-null-energy', 'stationary-null-focusing']],
+    ['AdS and codes', 11, 28, ['rotating-btz-black-hole', 'brown-henneaux-central-charge', 'holographic-relative-entropy', 'edge-dimension', 'droplet-reconstruction']]
   ];
   function headings(P) {
     const groups = new Map();

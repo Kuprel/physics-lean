@@ -390,6 +390,56 @@ M97	Theory.HolographicCode.complementary_iff	math/HolographicConverse.lean	Recon
 M98	Theory.CyclicDictionary.duality_iff	math/VacuumDictionary.lean	Scalar vacuum responses decide equivalence of two given cyclic theories
 M99	Theory.EuclideanWord.Admissible.reconstruct	math/EuclideanWordDuality.lean	Separated imaginary-time measurements determine a cyclic quantum theory
 M100	Theory.FiniteHolography.finite_holography	math/FiniteHolography.lean	Scalar field readings reconstruct a finite-rank matrix oscillator
+M101	Theory.MomentumReadout.measured	math/MomentumReadout.lean	The measured position and momentum spreads obey the uncertainty bound
+M102	Theory.FiniteData.slow_gates	math/LaboratoryApplications.lean	Adiabatic leakage is bounded by a constant divided by the running time
+M103	Theory.SchrodingerMath.Potential.unitary_evolution	math/SchrodingerPDE.lean	The weak time-dependent Schrödinger equation has a unitary propagator
+M104	Theory.Universal.generatedBy_iff	math/Universal.lean	Any traceless interacting two-qubit Hamiltonian and local control generate the full Lie algebra
+M105	Theory.PairGroup.pair_group_eq	math/PairGroup.lean	The reversible changes of a qubit pair are exactly unitary conjugations
+M106	Theory.QuantumTheory.reconstructed_example	math/QuantumExample.lean	One family realizes finite quantum reconstruction at every positive dimension
+M107	Theory.SchmidtProtocol.nielsen	math/SchmidtProtocol.lean	Majorization characterizes deterministic conversion of pure entangled states
+M108	Theory.Fano.fano	math/Fano.lean	Fano’s inequality bounds the information needed to predict a uniform label
+M109	Theory.EntropyContinuity.fannes_audenaert	math/EntropyContinuity.lean	The Fannes-Audenaert inequality controls changes in von Neumann entropy
+M110	Theory.RootFidelity.data_processing	math/RootFidelity.lean	Quantum channels preserve or increase root fidelity and contract trace distance
+M111	Theory.QuantumChannels.data_processing	math/QuantumChannels.lean	Quantum channels cannot increase relative entropy
+M112	Theory.Petz.equality_iff	math/PetzChannel.lean	Equality in data processing is equivalent to exact Petz recovery
+M113	Theory.BasisPinching.uncertainty	math/EntropicUncertainty.lean	Two measurements obey an entropic uncertainty bound with quantum memory
+M114	Theory.ZhangYeung.pure	math/ZhangYeung.lean	Pure four-party states satisfy the Zhang-Yeung inequality
+M115	Theory.FiniteData.erasure_capacity	math/LaboratoryApplications.lean	Quantum capacity of a flagged erasure channel
+M116	Theory.WernerPair.ppt_iff_separable	math/WernerPair.lean	Partial transpose detects separability of a noisy two-qubit singlet
+M117	Theory.BoltzmannCurrent.h_theorem	math/BoltzmannCurrent.lean	The kinetic entropy current has nonnegative divergence
+M118	Theory.ExchangeSpace.orthonormal	math/ExchangeSpace.lean	The exchange-space occupation vectors are orthonormal
+M119	Theory.SpinorFrames.spin_lift	math/SpinorFrames.lean	A continuous projective Poincaré action lifts to a unitary action
+M120	Theory.SectorLabels.massless	math/SectorLabels.lean	Finite irreducible light-particle fibers have a single helicity
+M121	Theory.ParticleExchange.classified	math/ParticleExchange.lean	The particle label fixes the full-turn sign and the local exchange sign
+M122	Theory.DiracHamiltonian.free_essential	math/FreeDirac.lean	The free Dirac operator on smooth compactly supported spinors is essentially self-adjoint
+M123	Theory.ElectronShells.shell_capacity	math/ElectronShells.lean	Fermionic shell n fits at most 2n² electrons
+M124	Theory.DiracMoment.g_two	math/DiracMoment.lean	The spin term has twice the orbital coefficient
+M125	Theory.Optical.optical_theorem	math/OpticalTheorem.lean	Forward scattering determines the total transition probability
+M126	Theory.Diagrams.time_ordered_wick	math/GradedOrdering.lean	Time-ordered products expand into signed pairings
+M127	Theory.Compton.klein_nishina	math/KleinNishina.lean	The two tree diagrams for Compton scattering give the Klein-Nishina cross section
+M128	Theory.Retarded.retarded_maxwell	math/RetardedMaxwell.lean	Retarded Maxwell solutions are unique up to a free gauge term
+M129	Theory.WKB.Chart.maxwell_geometric_optics	math/MaxwellGeometricOptics.lean	High-frequency Maxwell fields follow null geodesics
+M130	Theory.ChargedTransport.quantization	math/MonopoleCharge.lean	Matching the two patch transports quantizes the flux
+M131	Theory.BRST.nilpotent	math/BRST.lean	The BRST differential squares to zero
+M132	Theory.Wilson.area_law	math/WilsonLinks.lean	The leading strong-coupling power of a rectangular Wilson loop equals its area
+M133	Theory.DirichletAction.Patch.stationarity_iff	math/DirichletAction.lean	The boundary term restores the metric variational equation
+M134	Theory.WavePolarizations.two_modes	math/WavePolarizations.lean	Null solutions have two independent gravitational polarizations
+M135	Theory.Schwarzschild.smooth_einstein	math/Schwarzschild.lean	The Einstein tensor of the Schwarzschild chart vanishes
+M136	Theory.Schwarzschild.trapped	math/Schwarzschild.lean	Every future causal direction points to smaller radius inside the Schwarzschild horizon
+M137	Theory.Orbit.photon_sphere	math/OrbitRadial.lean	The Schwarzschild photon sphere lies at radius 3M
+M138	Theory.Orbit.deflection	math/OrbitRadial.lean	The leading Schwarzschild deflection is four times the ratio of mass to impact parameter
+M139	Theory.Orbit.perihelion	math/OrbitRadial.lean	The first mass derivative gives the weak perihelion advance
+M140	Theory.PencilReadout.focusing	math/PencilReadout.lean	Curvature determines the leading loss of cross-sectional area
+M141	Theory.Unruh.planck_at_unruh_from_modes	math/Unruh.lean	Accelerated modes give the Planck factor at the Unruh temperature
+M142	Theory.BisognanoWichmann.all_observables	math/BisognanoWichmann.lean	The wedge observables satisfy the KMS condition for boosts
+M143	Theory.BekensteinMass.isolated_body	math/BekensteinMass.lean	Opposed light sheets bound entropy by rest mass and width
+M144	Theory.ScalarPlane.diagonal_qnec	math/ScalarPlaneQNEC.lean	Null energy bounds the diagonal entropy variation on a scalar null plane
+M145	Theory.NullStress.focusing	math/NullAreaEntropy.lean	The upper second variation of area plus field entropy is nonpositive
+M146	Theory.BTZ.btz_einstein	math/BTZ.lean	The rotating BTZ metric solves the three-dimensional vacuum equation
+M147	Theory.AdSSymmetry.central_charge	math/AdSSymmetry.lean	The chiral Ward law fixes the Brown-Henneaux central charge
+M148	Theory.HolographicCode.relative_characterization	math/HolographicBalance.lean	Two relative entropy identities characterize complementary reconstruction
+M149	Theory.HolographicCode.least_dimension	math/BoundaryDimension.lean	The minimum edge dimension is the ceiling of the exponential of the entropy offset
+M150	Theory.Droplet.recover_model	math/DropletReconstruction.lean	Weak response data on one open patch determine the matrix oscillator model
 P1	Theory.OperationalRegisters.gates_of_readings	physics/OperationalRegisters.lean	Pair operations give complete register control
 P2	Theory.Reconstruction.Measurements.bit_state_ball	physics/BitBall.lean	An affine chart sends bit states onto a Euclidean ball
 P3	Theory.OperationalRegisters.registers	physics/OperationalRegisters.lean	Local coordinates identify an entire register

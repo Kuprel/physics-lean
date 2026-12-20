@@ -27,7 +27,9 @@ window.MAP_BRANCHES = [
     "more": [
       "lindblad-dynamics",
       "from-clock-readings",
-      "schrodinger-evolution"
+      "schrodinger-evolution",
+      "adiabatic-evolution",
+      "unitary-schrodinger"
     ]
   },
   {
@@ -52,7 +54,8 @@ window.MAP_BRANCHES = [
     },
     "more": [
       "positive-differences",
-      "three-dimensional-bit-ball"
+      "three-dimensional-bit-ball",
+      "quantum-reconstruction-model"
     ]
   },
   {
@@ -64,7 +67,9 @@ window.MAP_BRANCHES = [
       "shared-qubit-registers": "Register control"
     },
     "more": [
-      "qubit-register-reconstruction"
+      "qubit-register-reconstruction",
+      "universal-two-qubit-interactions",
+      "two-qubit-reversible-group"
     ]
   },
   {
@@ -76,7 +81,8 @@ window.MAP_BRANCHES = [
       "perfect-readout-capacity": "Readout capacity"
     },
     "more": [
-      "pair-control-extension"
+      "pair-control-extension",
+      "position-momentum-uncertainty"
     ]
   },
   {
@@ -90,7 +96,9 @@ window.MAP_BRANCHES = [
     },
     "more": [
       "locc-entanglement",
-      "quantum-broadcasting"
+      "quantum-broadcasting",
+      "schmidt-majorization",
+      "werner-pair-separability"
     ]
   },
   {
@@ -106,7 +114,21 @@ window.MAP_BRANCHES = [
       "quantum-free-energy",
       "equal-trace-entropies",
       "strong-subadditivity",
-      "gibbs-entropy-maximum"
+      "gibbs-entropy-maximum",
+      "boltzmann-entropy-production"
+    ]
+  },
+  {
+    "title": "Information inequalities",
+    "landmarks": {
+      "fano-inequality": "Fano’s inequality",
+      "entropy-continuity": "Entropy continuity",
+      "relative-entropy-data-processing": "Data processing",
+      "entropic-uncertainty": "Entropic uncertainty",
+      "pure-zhang-yeung": "Pure Zhang-Yeung"
+    },
+    "more": [
+      "fidelity-contraction"
     ]
   },
   {
@@ -118,7 +140,9 @@ window.MAP_BRANCHES = [
       "holevo-bound": "Holevo bound"
     },
     "more": [
-      "quantum-pinsker"
+      "quantum-pinsker",
+      "petz-recovery",
+      "quantum-erasure-capacity"
     ]
   },
   {
@@ -133,7 +157,8 @@ window.MAP_BRANCHES = [
       "forward-influence-cone",
       "inertial-frame-action",
       "positive-energy-spectrum",
-      "repeatability-positivity"
+      "repeatability-positivity",
+      "projective-poincare-lift"
     ]
   },
   {
@@ -161,7 +186,9 @@ window.MAP_BRANCHES = [
       "joint-momentum-measure",
       "particle-representation-equivalence",
       "general-spin-statistics",
-      "massive-little-group"
+      "massive-little-group",
+      "half-integer-helicity",
+      "particle-exchange-classification"
     ]
   },
   {
@@ -175,7 +202,8 @@ window.MAP_BRANCHES = [
     "more": [
       "dirac-clifford",
       "quantized-maxwell-field",
-      "detector-covariance"
+      "detector-covariance",
+      "fock-occupation-basis"
     ]
   },
   {
@@ -190,7 +218,22 @@ window.MAP_BRANCHES = [
       "massless-mode-criterion",
       "free-light-mode",
       "electric-repulsion-gravitational-attraction",
-      "fine-structure-constant"
+      "fine-structure-constant",
+      "retarded-maxwell",
+      "flux-quantization"
+    ]
+  },
+  {
+    "title": "Electrons and scattering",
+    "landmarks": {
+      "free-dirac-evolution": "Free Dirac operator",
+      "electron-shells": "Shell capacity",
+      "electron-g-factor": "Dirac g factor",
+      "optical-theorem": "Optical theorem",
+      "klein-nishina": "Klein-Nishina law"
+    },
+    "more": [
+      "perturbative-wick"
     ]
   },
   {
@@ -202,7 +245,9 @@ window.MAP_BRANCHES = [
       "hall-conductance": "Hall conductance"
     },
     "more": [
-      "wilson-lattice"
+      "wilson-lattice",
+      "brst-identity",
+      "wilson-area-expansion"
     ]
   },
   {
@@ -231,7 +276,21 @@ window.MAP_BRANCHES = [
       "lorentz-force",
       "universal-gravitational-coupling",
       "planck-energy",
-      "collider-response-scale"
+      "collider-response-scale",
+      "gravitational-boundary-action",
+      "physical-wave-polarizations"
+    ]
+  },
+  {
+    "title": "Schwarzschild geometry",
+    "landmarks": {
+      "schwarzschild-vacuum": "Schwarzschild metric",
+      "schwarzschild-radius": "Trapped directions",
+      "schwarzschild-photon-sphere": "Photon sphere",
+      "light-bending": "Light bending"
+    },
+    "more": [
+      "perihelion-advance"
     ]
   },
   {
@@ -243,7 +302,21 @@ window.MAP_BRANCHES = [
       "btz-state-count": "BTZ state count"
     },
     "more": [
-      "jacobson-einstein-equation"
+      "jacobson-einstein-equation",
+      "horizon-temperature",
+      "kms-boundary-condition"
+    ]
+  },
+  {
+    "title": "Null rays and entropy",
+    "landmarks": {
+      "light-ray-geodesics": "Geometric optics",
+      "null-geodesic-deviation": "Null ray deviation",
+      "bekenstein-bound": "Bekenstein bound",
+      "diagonal-null-energy": "Diagonal QNEC"
+    },
+    "more": [
+      "stationary-null-focusing"
     ]
   },
   {
@@ -271,6 +344,18 @@ window.MAP_BRANCHES = [
       "oscillator-unitary",
       "bmn-two-loop",
       "euclidean-reconstruction"
+    ]
+  },
+  {
+    "title": "AdS and reconstruction",
+    "landmarks": {
+      "rotating-btz-black-hole": "Rotating BTZ",
+      "brown-henneaux-central-charge": "Central charge",
+      "holographic-relative-entropy": "Two-sided recovery",
+      "droplet-reconstruction": "Droplet recovery"
+    },
+    "more": [
+      "edge-dimension"
     ]
   }
 ];

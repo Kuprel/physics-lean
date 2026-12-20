@@ -184,7 +184,8 @@
       y: (0.35 + (i - (lines.length - 1) / 2) * 1.04) + 'em' }, line)));
     gReg.appendChild(text);
     topic.add(new Option(name, name));
-    const maxSize = Math.min((w - 20) * 100 / width, lines.length > 1 ? 100 : 132);
+    // Keep neighboring subject names apart at Fit zoom on small screens.
+    const maxSize = Math.min((w - 20) * 100 / width, G.ROWH / (lines.length > 1 ? 1.8 : 1.4));
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
   const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 132 }];
