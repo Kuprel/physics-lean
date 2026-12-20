@@ -462,6 +462,7 @@ import math.BoseModes
 import math.BosePairings
 import math.BosonDisplacement
 import math.BosonDomain
+import math.BosonFibres
 import math.BosonGraphs
 import math.BosonGround
 import math.BosonLadder
@@ -640,6 +641,7 @@ import math.CollectiveCapacity
 import math.CollisionCell
 import math.ColorCasimir
 import math.ColourSinglets
+import math.ColourSupport
 import math.ColumnVariance
 import math.CommonSignal
 import math.CommonTest
@@ -2096,6 +2098,7 @@ import math.HolographicReference
 import math.HolographicStability
 import math.HolographicThermal
 import math.Holography
+import math.HolographyBenchmarks
 import math.HomologyCuts
 import math.Horizon
 import math.HorizonArea

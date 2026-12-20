@@ -319,7 +319,7 @@ M26	Theory.Stone.stone	math/Stone.lean	A strongly continuous unitary group has a
 M27	Theory.SharpInstrument.rank_one_repeatable	math/RankOneUpdates.lean	Repeatability singles out the Lüders update for rank-one projectors
 M28	Theory.FiniteData.laboratory_lindblad	math/LaboratoryApplications.lean	A continuous finite-dimensional quantum dynamical semigroup has a Lindblad generator
 M29	Theory.FiniteData.finite_channels	math/IdentifiedChannels.lean	A positive trace-preserving process extension is a channel iff it passes the reference test
-M30	Theory.Droplet.MomentFit.Law.ordered	math/DropletMomentOrder.lean	Positive moment ratios are nondecreasing in the starting exponent
+M30	Theory.SphereRecovery.pair_states	math/SphereRecovery.lean	The states of two bits are the 4×4 density matrices
 M31	Theory.HilbertClocks.generator_iff	math/ClockInterference.lean	A stationary clock has a unique Hamiltonian iff its combined displacement reading is measurable
 M32	Theory.SignalAccess.relay_iff	math/SignalAccess.lean	The flash relay relation is exactly causal order
 M33	Theory.InertialWorldlines.poincare	math/InertialWorldlines.lean	Worldlines and reciprocal clocks determine an affine isometry
@@ -393,20 +393,20 @@ M100	Theory.Lovelock.Natural.lovelock	math/Lovelock.lean	The metric and Einstein
 M101	Theory.PalatiniVariation.equation	math/PalatiniVariation.lean	A pointwise Palatini variation identity is equivalent to Einstein’s equation
 M102	Theory.Schwarzschild.smooth_einstein	math/Schwarzschild.lean	The Einstein tensor of the Schwarzschild chart vanishes
 M103	Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.reconstruction	math/EventAxisMetric.lean	An orbit survey with one probe axis recovers both exterior metric functions
-M104	Theory.JacobiBounds.quadratic	math/JacobiReading.lean	Jacobi clock readings have a cubic error bound
+M104	Theory.ExpandingHistory.solution	math/ThreeConstantRecovery.lean	Uniform recovery of three expansion constants from six noisy readings
 M105	Theory.PalatiniDensity.black_hole_area_entropy	math/PalatiniDensity.lean	The Einstein density gives the quarter-area formula for Wald entropy
 M106	Theory.HorizonCutoff.schwarzschild	math/HorizonCutoff.lean	The Euclidean no-cone condition and a two-level detector fix the same Schwarzschild temperature
 M107	Theory.BoostClausius.einstein	math/BoostClausius.lean	Null heat balance gives Einstein’s equation up to a cosmological constant
-M108	Theory.RadialEnvelope.ratio	math/RadialResolution.lean	Squared ratios have a quadratic error bound
+M108	Theory.BisognanoWichmann.all_observables	math/BisognanoWichmann.lean	The wedge observables satisfy the KMS condition for boosts
 M109	Theory.EinsteinSheet.integrated_radiation	math/EinsteinSheet.lean	Integrated radiation entropy is bounded by the decrease in area
 M110	Theory.BekensteinMass.isolated_body	math/BekensteinMass.lean	Opposed light sheets bound entropy by rest mass and width
-M111	Theory.SingletFour.patterns	math/SingletFourPoint.lean	Four-slot permutations give each balanced binary pattern four times
+M111	Theory.QuantumDecoding.area	math/QuantumSheet.lean	Area loss and boundary flux bound decoding demand under the light-sheet conditions
 M112	Theory.NullStress.focusing	math/NullAreaEntropy.lean	The upper second variation of area plus field entropy is nonpositive
-M113	Theory.ScalarSeparation.compare	math/ScalarSeparation.lean	Scalar signals fitted to the same endpoint are strictly ordered in the interior
+M113	Theory.QuantumIsolation.decoupling	math/QuantumIsolation.lean	A low-entropy subsystem is nearly independent of every reference
 M114	Theory.FractionalGram.strict	math/FractionalGram.lean	Fractional powers of a shifted correlation matrix have strict negative type
 M115	Theory.HolographicCode.privacy_iff	math/BoundaryAlgebra.lean	Reconstruction on one side is equivalent to privacy on the other
 M116	Theory.ThermalCircle.black_hole	math/ThermalEntropy.lean	Counting occupied modes on a circle gives the entropy of a rotating BTZ black hole
-M117	Theory.OrderedVolume.recover	math/OrderedVolume.lean	A determinant bound controls recovery error
+M117	Theory.BosonPermanent.species	math/BosonFibres.lean	Bosonic packet overlaps factor by species
 M118	Theory.HolographicCode.complementary_iff	math/HolographicConverse.lean	Reconstructing both factors is equivalent to a common entropy correction
 M119	Theory.ShellRigidity.identify	math/ShellRigidity.lean	Equal return tables fix the exponent and scaled chord lengths
 M120	Theory.Petz.equality_iff	math/PetzChannel.lean	Equality in data processing is equivalent to exact Petz recovery
@@ -505,11 +505,12 @@ U20	UnsolvedTargets.qcd	math/UnsolvedTargets.lean	qcd-confinement
 U21	UnsolvedTargets.cosmologicalHorizon	math/UnsolvedTargets.lean	cosmological-horizon
 U22	UnsolvedTargets.evaporationForced	math/UnsolvedTargets.lean	black-hole-evaporation-unitarity
 U23	UnsolvedTargets.duality	math/UnsolvedTargets.lean	exact-ads-cft
-U24	Theory.SingletFour.solution	math/SingletFourPoint.lean	Finite-colour correction to a free singlet four-point response
-U25	Theory.ScalarSeparation.solution	math/ScalarOptimum.lean	Exact noise threshold and unique optimal separation of scalar returns
-U26	Theory.ThreeReturns.solution	math/ThreeReturnClock.lean	Three returns recover a clock with unknown dimension and step
-U27	Theory.SixStateGeometry.solution	math/SixStateGeometry.lean	Six shell states determine dimension and distances and five may fail
-U28	Theory.Droplet.MomentFit.solution	math/DropletThreshold.lean	First rank obstructions to a positive radial moment fit
-U29	Theory.RadialEnvelope.solution	math/RadialResolution.lean	Finite-height remainder and resolution of signed radial products
-U30	Theory.JacobiBounds.solution	math/JacobiAmbiguity.lean	Sharp error order for curvature recovery from two Jacobi channels
-U31	Theory.ExpandingHistory.solution	math/ThreeConstantRecovery.lean	Uniform recovery of three expansion constants from six noisy readings
+U24	UnsolvedTargets.oddWallLocalization	math/UnsolvedTargets.lean	odd-wall-localization
+U25	UnsolvedTargets.wilsonVolumeUniqueness	math/UnsolvedTargets.lean	wilson-volume-uniqueness
+U26	UnsolvedTargets.lightestScalarGlueball	math/UnsolvedTargets.lean	lightest-scalar-glueball
+U27	UnsolvedTargets.confiningStringForce	math/UnsolvedTargets.lean	confining-string-force
+U28	UnsolvedTargets.planarWilsonExpansion	math/UnsolvedTargets.lean	planar-wilson-expansion
+U29	UnsolvedTargets.massiveAdjointDecoupling	math/UnsolvedTargets.lean	massive-adjoint-decoupling
+U30	UnsolvedTargets.selfDualScalarMaximum	math/UnsolvedTargets.lean	self-dual-scalar-maximum
+U31	UnsolvedTargets.adsBlackHoleDegeneracy	math/UnsolvedTargets.lean	ads-black-hole-degeneracy
+U32	UnsolvedTargets.nonlinearAdSConcentration	math/UnsolvedTargets.lean	nonlinear-ads-concentration

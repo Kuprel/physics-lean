@@ -1,4 +1,5 @@
 import math.SingletFourPoint
+import math.UnsolvedTargets
 
 /-!
 # A finite-word obstruction to a unitary dictionary
