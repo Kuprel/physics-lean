@@ -165,26 +165,11 @@ theorem continuous_moment (t : ℝ) (k : ℕ) : Continuous (fun M => moment t M 
   have b := (BulkDistribution.continuous_gauss (k*2)).comp (continuous_K t)
   exact continuous_const.mul (b.add b)
 
-private theorem subtraction {a b : ℝ} (k : ℕ) :
-    ((a-b)^k)^2 ≤ (2^k:ℝ)^2 * ((a^k)^2 + (b^k)^2) := by
-  have e : |a-b| ≤ 2 * max |a| |b| := by
-    rw [two_mul]
-    exact (abs_sub _ _).trans (add_le_add (le_max_left _ _) (le_max_right _ _))
-  rw [← sq_abs,abs_pow]
-  apply (pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (abs_nonneg _) e k) 2).trans
-  rw [mul_pow,mul_pow]
-  apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-  rcases le_total |a| |b| with h|h
-  · rw [max_eq_right h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_left (sq_nonneg _)
-  · rw [max_eq_left h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_right (sq_nonneg _)
-
 theorem moments (i : Times) (h : All M g) (k : ℕ) :
     state ht ((atRow ht i h ^ k)^2) ≤ moment t M k := by
   have u := BulkDistribution.mono ht (F := ((atRow ht i h ^ k)^2))
     (G := ((2:ℝ)^k)^2 • (((positive ht i h)^k)^2 + ((positive ht i h.neg)^k)^2))
-    (fun _ _ => subtraction k)
+    (fun _ _ => LocalFieldState.sub_pow_sq_le k)
   rw [map_smul,map_add,smul_eq_mul] at u
   exact u.trans (mul_le_mul_of_nonneg_left
     (add_le_add (positive_bound ht i h k) (positive_bound ht i h.neg k)) (sq_nonneg _))

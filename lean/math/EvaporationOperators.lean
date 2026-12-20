@@ -142,7 +142,7 @@ theorem Observed.unique [L.NeBot] (h : Observed L S ρ σ) (g : Observed L S ρ 
   exact ext_inner_left ℂ fun x => tendsto_nhds_unique (h.matrix hr hs x y) (g.matrix hr ht x y)
 
 omit [CompleteSpace H] [CompleteSpace K] in
-private theorem single_left [DecidableEq R] (i : R) (x : K) (q : Joint R K) :
+theorem single_left [DecidableEq R] (i : R) (x : K) (q : Joint R K) :
     ⟪PiLp.single 2 i x, q⟫_ℂ = ⟪x, q i⟫_ℂ := by
   rw [PiLp.inner_apply, Finset.sum_eq_single i]
   · simp

@@ -187,14 +187,6 @@ variable {H K R ι κ : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 section Basis
 variable [DecidableEq R]
 
-private theorem block_inner (i : R) (x : K) (q : Joint R K) :
-    ⟪PiLp.single 2 i x, q⟫_ℂ = ⟪x, q i⟫_ℂ := by
-  rw [PiLp.inner_apply, Finset.sum_eq_single i]
-  · simp
-  · intro j _ hj
-    simp [hj]
-  · simp
-
 omit [InnerProductSpace ℂ K] in
 private theorem block_sum (x : Joint R K) :
     (∑ i, PiLp.single 2 i (x i) : Joint R K) = x := by
@@ -209,7 +201,7 @@ private theorem block_basis [CompleteSpace K] (b : HilbertBasis ι ℂ K) :
   have hf : Orthonormal ℂ f := by
     rw [orthonormal_iff_ite]
     rintro ⟨r,i⟩ ⟨s,j⟩
-    simp only [f, block_inner, PiLp.single_apply]
+    simp only [f, EvaporationOperators.single_left, PiLp.single_apply]
     by_cases h : r = s
     · subst s
       simp [orthonormal_iff_ite.mp b.orthonormal]
@@ -221,7 +213,7 @@ private theorem block_basis [CompleteSpace K] (b : HilbertBasis ι ℂ K) :
     ext r
     change x r = 0
     have he (j : ι) : ⟪b j, x r⟫_ℂ = 0 := by
-      rw [← block_inner]
+      rw [← EvaporationOperators.single_left]
       exact Submodule.inner_right_of_mem_orthogonal
         (Submodule.subset_span (Set.mem_range_self (f := f) (r,j))) hx
     apply norm_eq_zero.mp

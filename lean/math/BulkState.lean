@@ -36,21 +36,6 @@ theorem const (a : ℝ) : Good t (fun _ _ => a) :=
   ⟨fun _ => Observable.const _ _,fun k => ⟨(a^k)^2,fun n =>
     (HermiteResponse.const (grid n 1).stable ht.1.le _).le⟩⟩
 
-private theorem point {a b : ℝ} (k : ℕ) :
-    ((a+b)^k)^2 ≤ (2^k:ℝ)^2 * ((a^k)^2 + (b^k)^2) := by
-  have e : |a+b| ≤ 2 * max |a| |b| := by
-    rw [two_mul]
-    exact (abs_add_le _ _).trans (add_le_add (le_max_left _ _) (le_max_right _ _))
-  rw [← sq_abs,abs_pow]
-  apply (pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (abs_nonneg _) e k) 2).trans
-  rw [mul_pow,mul_pow]
-  apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-  rcases le_total |a| |b| with h|h
-  · rw [max_eq_right h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_left (sq_nonneg _)
-  · rw [max_eq_left h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_right (sq_nonneg _)
-
 include ht in
 theorem add (f : Good t F) (g : Good t G) : Good t (F+G) := by
   refine ⟨fun n => (f.obs n).add (g.obs n),fun k => ?_⟩
@@ -61,7 +46,7 @@ theorem add (f : Good t F) (g : Good t G) : Good t (F+G) := by
   have b := ((g.obs n).pow k).pow 2
   have s := (grid n 1).stable
   have p := HermiteResponse.mono s ht.1.le ((((f.obs n).add (g.obs n)).pow k).pow 2)
-    ((Observable.const _ ((2^k:ℝ)^2)).mul (a.add b)) (fun _ => point k)
+    ((Observable.const _ ((2^k:ℝ)^2)).mul (a.add b)) (fun _ => LocalFieldState.add_pow_sq_le k)
   rw [HermiteResponse.scale,HermiteResponse.add s ht.1.le a b] at p
   exact p.trans (mul_le_mul_of_nonneg_left (add_le_add (u n) (v n)) (sq_nonneg _))
 

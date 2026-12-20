@@ -18,10 +18,13 @@ run_cmd do
   -- every declaration, including private and generated ones.
   let registry ← IO.FS.lines ((← IO.getEnv "MAP_RESULTS").getD "results.tsv")
   let mut selected : Std.HashSet String := {}
+  let mut targets : Std.HashSet String := {}
   for row in registry do
     if let tag :: decl :: file :: _ := row.splitOn "\t" then
-      if file != "math/UnsolvedTargets.lean" && ["A", "C", "M", "P", "U"].any (fun p => tag.startsWith p) then
+      if ["A", "C", "M", "P", "U"].any (fun p => tag.startsWith p) then
         selected := selected.insert decl
+      if tag.startsWith "U" && file == "math/UnsolvedTargets.lean" then
+        targets := targets.insert decl
   let output ← match ← IO.getEnv "MAP_OUTPUT" with
     | none => pure none
     | some path => some <$> IO.FS.Handle.mk path .write
@@ -51,6 +54,11 @@ run_cmd do
     -- without unfolding definitions. A conclusion `¬ p` counts `p` as a hypothesis.
     let hyps ← liftTermElabM do
       forallTelescope info.type fun xs concl => do
+        -- An open U must be a defined predicate, possibly with parameters.
+        -- Check its type separately from the proof audit for solved entries.
+        if targets.contains name.toString then
+          unless info.isDefinition && !info.isTheorem && concl == mkSort .zero do
+            throwError "Open target {name} must be a definition returning Prop"
         let mut acc : Array Name := #[]
         for x in xs do
           acc := acc ++ (← inferType x).getUsedConstants

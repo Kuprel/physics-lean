@@ -196,21 +196,6 @@ theorem part_bound (f : Test) (k : ℕ) :
   simp only [pow_mul] at b
   exact b
 
-private theorem abs_bound {a b : ℝ} (k : ℕ) :
-    ((a-b)^k)^2 ≤ (2^k:ℝ)^2 * ((a^k)^2 + (b^k)^2) := by
-  have e : |a-b| ≤ 2 * max |a| |b| := by
-    rw [two_mul]
-    exact (abs_sub _ _).trans (add_le_add (le_max_left _ _) (le_max_right _ _))
-  rw [← sq_abs,abs_pow]
-  apply (pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (abs_nonneg _) e k) 2).trans
-  rw [mul_pow,mul_pow]
-  apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-  rcases le_total |a| |b| with h|h
-  · rw [max_eq_right h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_left (sq_nonneg _)
-  · rw [max_eq_left h,← abs_pow,sq_abs]
-    exact le_add_of_nonneg_right (sq_nonneg _)
-
 theorem mono {F G : algebra ht} (p : ∀ (n : ℕ) (x : Space n), F.val n x ≤ G.val n x) :
     state ht F ≤ state ht G :=
   le_of_tendsto_of_tendsto (BulkState.tendsto ht F) (BulkState.tendsto ht G)
@@ -221,7 +206,7 @@ theorem moments (f : Test) (k : ℕ) :
     state ht ((Φ ht f^k)^2) ≤ momentBound k f := by
   have u := mono ht (F := ((Φ ht f ^ k)^2))
     (G := ((2:ℝ)^k)^2 • (((field ht (samplePart f))^k)^2 +
-      ((field ht (samplePart (-f)))^k)^2)) (fun _ _ => abs_bound k)
+      ((field ht (samplePart (-f)))^k)^2)) (fun _ _ => LocalFieldState.sub_pow_sq_le k)
   rw [map_smul,map_add,smul_eq_mul] at u
   exact u.trans (mul_le_mul_of_nonneg_left
     (add_le_add (part_bound ht f k) (part_bound ht (-f) k)) (sq_nonneg _))

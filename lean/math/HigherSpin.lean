@@ -1,4 +1,4 @@
-import Mathlib
+import math.Forces
 
 /-!
 # Step 9, every spin at once: which carriers can make a long-range force
@@ -34,26 +34,20 @@ noncomputable section
 /-! ## Helpers for vectors with four components -/
 
 /-- Entry 0 of a list of four. -/
-theorem vec4_0 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 0 = a := rfl
+theorem vec4_0 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 0 = a := Forces.vec4_0 a b c d
 
 /-- Entry 1 of a list of four. -/
-theorem vec4_1 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 1 = b := rfl
+theorem vec4_1 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 1 = b := Forces.vec4_1 a b c d
 
 /-- Entry 2 of a list of four. -/
-theorem vec4_2 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 2 = c := rfl
+theorem vec4_2 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 2 = c := Forces.vec4_2 a b c d
 
 /-- Entry 3 of a list of four. -/
-theorem vec4_3 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 3 = d := rfl
+theorem vec4_3 {α : Type*} (a b c d : α) : (![a, b, c, d] : Fin 4 → α) 3 = d := Forces.vec4_3 a b c d
 
 /-- To prove something for all four indices, prove it for 0, 1, 2 and 3. -/
 theorem forall_fin4 {P : Fin 4 → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) :
-    ∀ n, P n := by
-  intro n
-  fin_cases n
-  · exact h0
-  · exact h1
-  · exact h2
-  · exact h3
+    ∀ n, P n := Forces.forall_fin4 h0 h1 h2 h3
 
 /-! ## The soft factor -/
 

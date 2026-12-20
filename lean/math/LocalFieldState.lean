@@ -177,13 +177,7 @@ structure Good (F : Family) : Prop where
   obs : ∀ n, Observable (free n) (F n)
   moments : ∀ k : ℕ, ∃ B : ℝ, ∀ n, (∫ x, (F n x ^ k)^2 ∂free n) ≤ B
 
-namespace Good
-variable {F G : Family}
-
-theorem const (a : ℝ) : Good (fun _ _ => a) := by
-  exact ⟨fun _ => Observable.const _ _,fun k => ⟨(a^k)^2,fun n => by simp⟩⟩
-
-private theorem point {a b : ℝ} (k : ℕ) :
+theorem add_pow_sq_le {a b : ℝ} (k : ℕ) :
     ((a+b)^k)^2 ≤ (2^k:ℝ)^2 * ((a^k)^2 + (b^k)^2) := by
   have e : |a+b| ≤ 2 * max |a| |b| := by
     rw [two_mul]
@@ -198,6 +192,19 @@ private theorem point {a b : ℝ} (k : ℕ) :
   · rw [max_eq_left h,← abs_pow,sq_abs]
     exact le_add_of_nonneg_right (sq_nonneg _)
 
+theorem sub_pow_sq_le {a b : ℝ} (k : ℕ) :
+    ((a-b)^k)^2 ≤ (2^k:ℝ)^2 * ((a^k)^2 + (b^k)^2) := by
+  have h := add_pow_sq_le (a := a) (b := -b) k
+  rw [← sq_abs ((-b)^k), abs_pow, abs_neg, ← abs_pow, sq_abs] at h
+  rw [sub_eq_add_neg]
+  exact h
+
+namespace Good
+variable {F G : Family}
+
+theorem const (a : ℝ) : Good (fun _ _ => a) := by
+  exact ⟨fun _ => Observable.const _ _,fun k => ⟨(a^k)^2,fun n => by simp⟩⟩
+
 theorem add (f : Good F) (g : Good G) : Good (F+G) := by
   refine ⟨fun n => (f.obs n).add (g.obs n),fun k => ?_⟩
   obtain ⟨A,u⟩ := f.moments k
@@ -208,7 +215,7 @@ theorem add (f : Good F) (g : Good G) : Good (F+G) := by
   apply le_trans _ (mul_le_mul_of_nonneg_left (add_le_add (u n) (v n)) (sq_nonneg _))
   rw [← integral_add a b,← integral_const_mul]
   exact integral_mono ((((f.obs n).add (g.obs n)).pow k).pow 2).int
-    ((a.add b).const_mul _) (fun _ => point k)
+    ((a.add b).const_mul _) (fun _ => add_pow_sq_le k)
 
 theorem mul (f : Good F) (g : Good G) : Good (F*G) := by
   refine ⟨fun n => (f.obs n).mul (g.obs n),fun k => ?_⟩

@@ -1,4 +1,4 @@
-import Mathlib
+import math.Composite
 
 /-!
 # Quantum theory passes the tests of Part one
@@ -343,7 +343,7 @@ omit [DecidableEq m] [DecidableEq n] in
 averages. -/
 theorem trace_kronecker_mul (α A : Matrix m m ℂ) (β B : Matrix n n ℂ) :
     ((α ⊗ₖ β) * (A ⊗ₖ B)).trace = (α * A).trace * (β * B).trace := by
-  rw [← Matrix.mul_kronecker_mul, Matrix.trace_kronecker]
+  exact Theory.Composite.product_correlations_factorize α A β B
 
 /-- **No entanglement, no violation: product states.** Alice holds a state `α` and Bob holds
 a state `β`, prepared separately. Each of them picks one of two sharp yes-or-no measurements
