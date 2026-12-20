@@ -121,7 +121,17 @@ def physical_inputs():
     return inputs
 
 
+def is_open(tag, src):
+    return tag.startswith("U") and src == "math/UnsolvedTargets.lean"
+
+
+def is_result(tag, src):
+    # A solved U keeps its number and points to its checked theorem.
+    return tag[0] in "MPU" and not is_open(tag, src)
+
+
 def records():
+    open_tags = set()
     seen, names = set(), set()
     inputs = numerical_inputs()
     physical = physical_inputs()
@@ -158,14 +168,13 @@ def records():
                 kinds = {"def"}
                 if inputs.pop(tag, None) != (name, note):
                     raise ValueError(f"{tag} does not match its source label")
-            elif tag.startswith("U"):
-                if not src.endswith("/UnsolvedTargets.lean"):
-                    raise ValueError(f"{tag} is missing its problem statement")
+            elif is_open(tag, src):
+                open_tags.add(tag)
                 kinds = {"def"}
                 if f"-- {tag} {note}\n" not in (ROOT / src).read_text(encoding="utf-8"):
                     raise ValueError(f"{tag} is missing its source label")
             else:
-                if not tag.startswith(layer(src)):
+                if layer(src) != ("M" if tag.startswith("U") else tag[0]):
                     raise ValueError(f"{tag} is in the wrong layer")
                 kinds = {"theorem", "lemma"}
             line = location(src, name, kinds)
@@ -181,7 +190,7 @@ def records():
     # Closing a question must not change the numbers of other targets.
     targets = (ROOT / "math/UnsolvedTargets.lean").read_text(encoding="utf-8")
     active = set(re.findall(r"^-- (U[1-9]\d*) ", targets, re.M))
-    if active != {tag for tag in seen if tag.startswith("U")}:
+    if active != open_tags:
         raise ValueError("Register exactly the open questions in UnsolvedTargets.lean")
     if inputs:
         raise ValueError(f"Unregistered inputs {', '.join(inputs)}")
@@ -309,12 +318,12 @@ def check_selection(results, found, domains):
     Exclude experimental conditions even inside a helper or a returned value.
     """
     for tag, name, source, *_ in results:
-        if tag[0] not in "MP":
+        if not is_result(tag, source):
             continue
         if not source.startswith(("math/", "physics/")):
             raise ValueError(f"{tag} must select a foundation result")
         deps = found[name]
-        if tag[0] == "M":
+        if tag[0] in "MU":
             if deps:
                 raise ValueError(f"{tag} depends on {sorted(deps)}")
             continue
@@ -388,9 +397,9 @@ def main():
         domains = {}
         public, refs, local = read_graph(args.graph, domains)
         for tag, name, source, _, _ in results:
-            if tag[0] in "AECU" and local.get(name) != source:
+            if (tag[0] in "AEC" or is_open(tag, source)) and local.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled definition in {source}")
-            if tag[0] in "MP" and public.get(name) != source:
+            if is_result(tag, source) and public.get(name) != source:
                 raise ValueError(f"{tag} lacks a compiled proof in {source}")
         check_evidence(results, supporting, public, refs)
         found = source_references(refs, local, results)

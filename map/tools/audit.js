@@ -6,7 +6,7 @@ const { MAP_NODES: nodes, MAP_STATUS: status, MAP_DECLS: decls } = loadMap('form
 const results = nodes.filter(n => n.k === 'pr');
 const args = process.argv.slice(2);
 if (!args.length) {
-  console.log('Pass one or more M or P codes, result slugs or --all.');
+  console.log('Pass one or more M, P or solved U codes, result slugs or --all.');
   process.exit(0);
 }
 const selected = args.includes('--all') ? results : args.map(id => {

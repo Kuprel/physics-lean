@@ -17,13 +17,13 @@ test('the ledger covers every selected proof and its exact upstream sources', ()
   for (const { n, marks, some, done } of ledger.rows) {
     const i = m.info[n.id], r = opts.status.proofAudit.results[n.id];
     assert.ok(done && !marks.length && !some.length && !i.grayInputs.length, n.id);
-    assert.equal(i.proofStatus, n.code[0] === 'M' ? 'standard' : 'strict', n.id);
+    assert.equal(i.proofStatus, n.mathReview ? 'standard' : 'strict', n.id);
     assert.equal(i.hasFoundation, n.code[0] === 'P');
     const logical = STANDARD.flatMap((_, j) => r.logical & (1 << j) ? ['L' + (j + 1)] : []);
     assert.deepEqual(i.logicalAxioms.map(id => m.byId[id].code), logical, n.id);
     const roots = [...i.ancestors].filter(id => m.byId[id].k !== 'pr').map(id => m.byId[id].code);
     assert.deepEqual(new Set(roots), new Set([...logical, ...r.inputs]), n.id);
-    if (n.code[0] === 'M') for (const id of i.ancestors)
+    if (n.mathReview) for (const id of i.ancestors)
       assert.ok(['logic', 'standard'].includes(m.info[id].proofStatus), id);
     for (const tag of r.inputs) {
       const id = tag.toLowerCase(), path = i.axiomPaths[id];

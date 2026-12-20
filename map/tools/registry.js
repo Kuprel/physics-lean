@@ -6,7 +6,7 @@ function registry() {
   const rows = fs.readFileSync(path.join(dir, '../lean/results.tsv'), 'utf8').trimEnd().split(/\r?\n/);
   const codes = {}, last = {};
   for (const row of rows.slice(1)) {
-    const [code, declaration, , note] = row.split('\t');
+    const [code, declaration, file, note] = row.split('\t');
     const family = code[0];
     if (family === 'E') continue;
     const number = Number(code.slice(1)), previous = last[family] || 0;
@@ -15,7 +15,7 @@ function registry() {
         (family === 'U' ? number <= previous : number !== previous + 1))
       throw Error('Unexpected result code ' + code);
     last[family] = number;
-    const key = family === 'U' ? note : declaration;
+    const key = file === 'math/UnsolvedTargets.lean' ? note : declaration;
     if (!key || Object.hasOwn(codes, key)) throw Error('Invalid registry key ' + key);
     codes[key] = code;
   }

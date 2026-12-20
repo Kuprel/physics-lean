@@ -135,13 +135,21 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
   }
 });
 
-test('selected math results have consecutive codes and no open question aliases', () => {
-  assert.equal(codeRange(nodes, 'M'), 'M1–M150');
+test('M1–M256 are distinct from solved U6 and the open questions', () => {
+  assert.equal(codeRange(nodes, 'M'), 'M1–M256');
   assert.equal(codeRange(nodes, 'P'), 'P1–P33');
-  assert.equal(codeRange(nodes, 'U'), 'U1–U5, U7–U23');
+  assert.equal(codeRange(nodes, 'U'), 'U1–U23');
+  assert.equal(codeRange(nodes.filter(n => n.k === 'op'), 'U'), 'U1–U5, U7–U23');
+  assert.equal(byId['entropy-chain-rule'].code, 'M61');
+  assert.equal(byId['entropy-chain-rule'].mainProof, 'math/Fano:Theory.Fano.chain_rule');
   const id = 'kitaev-supersymmetry-restoration', n = byId[id];
-  assert.equal(n.code, 'M61');
-  assert.ok(!n.solved && !n.question && !n.target);
+  assert.equal(n.code, 'U6');
+  assert.ok(n.solved && n.k === 'pr' && !n.target);
+  assert.equal(nodes.filter(m => m.id.includes('kitaev')).length, 1);
+  assert.deepEqual(Array.from(n.d).sort(), ['pauli-basis', 'tensor-product-adjoint']);
+  for (const parent of n.d) assert.equal(links[parent + '>' + n.id].kind, 'proof');
+  assert.match(n.math, /\\exists/);
+  assert.doesNotMatch(n.math + n.g + n.x, /0\.4[67]\b/);
   assert.doesNotMatch(read('lean/math/UnsolvedTargets.lean'), /\bU6\b|namespace Kitaev\b|\bkitaevSupersymmetry\b/);
   assert.equal(n.mainProof, 'math/KitaevStrict:Theory.KitaevStrict.first_zero_target');
   assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
@@ -150,8 +158,7 @@ test('selected math results have consecutive codes and no open question aliases'
   assert.equal(resolve(n.code, byId, topics), id);
   assert.equal(resolve('theorems/' + n.code, byId, topics), 'theorems/' + id);
   for (const key of ['U6', 'u6', '@U6']) {
-    assert.ok(!nodes.some(r => r.code === resultCode(key)));
-    assert.notEqual(resolve(key, byId, topics), id);
+    assert.equal(resolve(resultCode(key), byId, topics), id);
   }
 });
 
@@ -324,7 +331,7 @@ test('every public code opens its single registered item in the map and filters'
         assert.equal(resultCode('@' + key), code);
       }
     }
-    if (code.startsWith('U')) {
+    if (file === 'math/UnsolvedTargets.lean') {
       assert.equal(n.id, slug);
       assert.equal('UnsolvedTargets.' + n.target, name);
       assert.equal(n.k, 'op');
@@ -333,7 +340,7 @@ test('every public code opens its single registered item in the map and filters'
     else {
       const ref = file.slice(0, -5) + ':' + name;
       assert.deepEqual([...n.lean], [ref]);
-      if (code[0] === 'M' || code[0] === 'P') {
+      if ('MPU'.includes(code[0])) {
         assert.equal(n.mainProof, ref);
         assert.equal(n.t, code + ' · ' + slug.replace(/[–—]/g, '-'));
       } else assert.equal(n.declaration, name);

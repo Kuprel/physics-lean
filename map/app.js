@@ -11,9 +11,10 @@
   const L = window.MapLayout.compute(NODES), G = L.G, NS = 'http://www.w3.org/2000/svg';
   const KIND = { logic: 'Lean axiom', ax: 'Physics axiom', standard: 'Math', strict: 'Physics',
     constant: 'Numerical input',
-    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Unsolved' };
+    pr: 'Other Lean proof', as: 'Assumed', ci: 'Cited', op: 'Unsolved', solved: 'Solved' };
   const startingPoint = n => n.k === 'ax' || n.k === 'logic' || n.k === 'constant';
-  const numbered = n => startingPoint(n) || n.k === 'op' || /^[MP][1-9]\d*$/.test(n.code);
+  const displayKind = n => n.solved && n.status === 'standard' ? 'solved' : n.status;
+  const numbered = n => startingPoint(n) || /^[MPU][1-9]\d*$/.test(n.code);
   const byId = {}; NODES.forEach(n => { byId[n.id] = n; });
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -161,7 +162,7 @@
   const topic = $('zoom-topic');
   const sources = [
     { name: 'Math Axioms', boxes: [...mathBoxes, { x: L.W / 2, y: 0, w: 0, h: 120 }] },
-    { name: 'Mathematics', boxes: NODES.filter(n => n.mathReview).map(n => L.byId[n.id]) },
+    { name: 'Mathematics', boxes: NODES.filter(n => n.mathReview && !n.solved).map(n => L.byId[n.id]) },
     ...L.sides.map((boxes, i) => ({ name: sideLabels[i], boxes }))
   ].filter(r => r.boxes.length);
   sources.forEach(s => topic.add(new Option(s.name, s.name)));
@@ -185,7 +186,7 @@
     gReg.appendChild(text);
     topic.add(new Option(name, name));
     // Keep neighboring subject names apart at Fit zoom on small screens.
-    const maxSize = Math.min((w - 20) * 100 / width, G.ROWH / (lines.length > 1 ? 1.8 : 1.4));
+    const maxSize = Math.min((w - 20) * 100 / width, G.ROWH / (lines.length > 1 ? 2.24 : 1.4));
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
   const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 132 }];
@@ -217,9 +218,9 @@
     const tasks = catalogue.proofCount(n.id);
     const taskLabel = many(tasks, 'proof task', 'proof tasks');
     const g = el('g', {
-      class: 'node ' + n.k + (n.status === n.k ? '' : ' ' + n.status),
+      class: 'node ' + n.k + (n.status === n.k ? '' : ' ' + n.status) + (displayKind(n) === 'solved' ? ' solved' : ''),
       'data-id': n.id, role: 'button', tabindex: i === 0 ? 0 : -1,
-      'aria-label': n.t + '. ' + KIND[n.status] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (tasks ? '. ' + taskLabel : '') + (research ? '. ' + research : '') + '.'
+      'aria-label': n.t + '. ' + KIND[displayKind(n)] + (isFresh(n) ? '. Recently proved' : '') + (extra ? '. ' + above : '') + (tasks ? '. ' + taskLabel : '') + (research ? '. ' + research : '') + '.'
     });
     g.appendChild(shape(n, b, -5, 'ring'));
     g.appendChild(shape(n, b, 0, 'shape'));
@@ -277,14 +278,14 @@
       }
     } else if (kindFilter) {
       for (const n of NODES) {
-        if (kindFilter === 'ax' ? startingPoint(n) : n.status === kindFilter) on.add(n.id);
+        if (kindFilter === 'ax' ? startingPoint(n) : displayKind(n) === kindFilter) on.add(n.id);
       }
     } else if (searchSet) searchSet.forEach(v => on.add(v));
     world.classList.toggle('dim', !!(id || kindFilter || searchSet));
     world.classList.toggle('show-open', !id && kindFilter === 'op');
     // A proof filter keeps its inputs legible, including the Lean axioms.
     const inputs = new Set();
-    if (!id && (kindFilter === 'standard' || kindFilter === 'strict')) {
+    if (!id && (kindFilter === 'standard' || kindFilter === 'strict' || kindFilter === 'solved')) {
       for (const key of on) for (const parent of byId[key].anc) inputs.add(parent);
     }
     placeTip();
@@ -451,8 +452,8 @@
     });
   }
   const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.status}"></span>${esc(n.t)}</button>`;
-  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[n.status].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
-  const pill = n => `<span class="pill ${n.status}">${KIND[n.status]}</span>`;
+  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[displayKind(n)].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
+  const pill = n => `<span class="pill ${n.status}">${KIND[displayKind(n)]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'displayed result uses', 'displayed results use') + ' it.';
     if (n.k === 'logic') return 'Lean reports this logical axiom in the compiled proofs. ' + rest;
@@ -460,6 +461,7 @@
     if (n.k === 'ax') return 'This is a physical premise. ' + rest;
     if (n.k === 'op') return 'This question is open. Related results give background.';
     const info = MODEL?.info[n.id];
+    if (displayKind(n) === 'solved') return 'This question is solved. Lean checked the proof using only standard logical axioms.';
     if (n.status === 'standard') return 'Lean checked this mathematical statement using only standard logical axioms. ' +
       'Its definitions and proof have no physics dependencies. ' + rest;
     if (n.status === 'strict') {
@@ -655,12 +657,14 @@
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
     shownId = id; scroller.classList.toggle('pinned', id === pinned);
   }
-  const count = { standard: 0, strict: 0, pr: 0, as: 0, ci: 0, op: 0 };
-  NODES.forEach(n => { count[n.status] = (count[n.status] || 0) + 1; });
+  const count = { standard: 0, solved: 0, strict: 0, pr: 0, as: 0, ci: 0, op: 0 };
+  NODES.forEach(n => { const kind = displayKind(n); count[kind] = (count[kind] || 0) + 1; });
   const proofCount = L.edges.filter(e => e.style === 'proof').length;
   const premiseCount = L.edges.filter(e => e.style === 'checked-input').length;
   const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
-  const codeRange = prefix => window.MapIds.codeRange(NODES, prefix);
+  const codeRange = prefix => window.MapIds.codeRange(prefix === 'U' ? NODES.filter(n => n.k === 'op') : NODES, prefix);
+  const solvedLinks = NODES.filter(n => displayKind(n) === 'solved')
+    .map(n => '<a href="#' + n.code + '">Solved ' + n.code + '</a> · ').join('');
   function intro() {
     const touch = coarse.matches;
     const use = touch
@@ -673,7 +677,7 @@
 ${colorGuide()}
 <p>The <a href="status/#theorems">theorem audit</a> lists the exact logical axioms and physical inputs of each named proof. Results that depend on experimental conditions stay off the graph.</p>
 <p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. Constants are on the left and physics axioms on the right. Select a result to trace its inputs and consequences.</p>
-<p class="work-guide"><a href="status/?results=standard#axioms">Math ${codeRange('M')}</a> · <a href="status/?results=strict#axioms">Physics ${codeRange('P')}</a> · <a href="#research">Unsolved ${codeRange('U')}</a></p>
+<p class="work-guide"><a href="status/?results=standard#axioms">Math ${codeRange('M')}</a> · <a href="status/?results=strict#axioms">Physics ${codeRange('P')}</a> · ${solvedLinks}<a href="#research">Unsolved ${codeRange('U')}</a></p>
 ${catalogue.proofs.length ? `<p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>` : ''}
 ${use}
 ${zoom}
@@ -685,7 +689,7 @@ ${zoom}
 <li><span class="sw strict"></span><span><b>Physics (P).</b> The statement takes a physics axiom as a premise or the result depends on a physical constant. All displayed dependencies are checked.</span></li>
 ${count.pr ? '<li><span class="sw pr"></span><span><b>Incomplete audit.</b> A result or one of its dependencies is missing checked evidence.</span></li>' : ''}
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
-<li><span class="sw op"></span><span><b><a href="#unsolved">Unsolved</a>.</b> Red boxes along the bottom follow the order of the <a href="#research">open questions</a> in TODO.</span></li>
+<li><span class="sw solved"></span><span><b>Questions (U).</b> A green border marks a solved question. Red boxes mark the <a href="#unsolved">open questions</a> in <a href="#research">TODO</a>.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">
@@ -701,7 +705,7 @@ ${find}
 <h3>What remains</h3>
 <p>Box colors describe results. Lines describe the connections between them. Select a box and open <b>Check the incoming arrows</b> to see the proof names or the reason for each gap. One verified use links two boxes even when they contain several results.</p>
 <h3>The count</h3>
-<p class="tally">Of ${count.standard + count.strict + count.pr} Lean-checked results, ${count.standard} are green, ${count.strict} blue and ${count.pr} gray. The map shows ${proofCount} links to earlier proofs, ${premiseCount} checked premise links and ${L.edges.filter(e => e.style === 'logical').length} links to the Lean axioms.</p>
+<p class="tally">Of ${count.standard + count.solved + count.strict + count.pr} Lean-checked results, ${count.standard + count.solved} are green, ${count.strict} blue and ${count.pr} gray. The map shows ${proofCount} links to earlier proofs, ${premiseCount} checked premise links and ${L.edges.filter(e => e.style === 'logical').length} links to the Lean axioms.</p>
 <h3>The machine</h3>
 <p class="note">${esc(LEAN_NOTE)}</p>`;
     scroller.scrollTop = 0; shownId = null;
@@ -888,7 +892,7 @@ ${find}
           return [{ t: claim[0], k: 'tag', fs: 20 }, { t: title, k: '', fs: fsTitle }];
         }
         // The shorter proof boxes need room for up to four characters at Fit.
-        const fs = Math.min(TAG / k, b.h * (n.k === 'pr' ? 0.8 : 0.68),
+        const fs = Math.min(TAG / k, b.h * (n.k === 'pr' && !n.solved ? 0.8 : 0.68),
           (b.w - 10) * 100 / widthOf(claim[0], 'tag', 100));
         return [{ t: claim[0], k: 'tag', fs }];
       }
@@ -1191,7 +1195,7 @@ ${find}
     setInfo(!!id);
     if (id) { kindFilter = null; keys(); hideHint(); }
     paint(); show(); setHash(id, opts && opts.push);
-    panelStatus.textContent = id ? byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.' : '';
+    panelStatus.textContent = id ? byId[id].t + '. ' + KIND[displayKind(byId[id])] + '. Its details are in the panel.' : '';
     if (id && opts && opts.center) center(id, true);
   }
   /* Focus moves to the new heading of the panel, so a keyboard reader stays in the panel. */
@@ -1373,11 +1377,11 @@ ${find}
   const main = $('main'), list = $('list'), listIn = $('list-in');
   let listBuilt = false;
   function buildList() {
-    const groups = [['op', KIND.op],
+    const groups = [['op', KIND.op], ['solved', 'Solved questions'],
       ['ci', 'Cited results'], ['as', 'Assumed'], ['pr', KIND.pr],
       ['strict', KIND.strict], ['standard', KIND.standard], ['constant', 'Numerical inputs'], ['ax', 'Physics axioms'], ['logic', 'Math axioms']];
     listIn.innerHTML = '<p class="found" id="found" hidden></p>' + groups.map(gr => {
-      const items = order.filter(n => n.status === gr[0]);
+      const items = order.filter(n => displayKind(n) === gr[0]);
       return `<section data-n="${items.length}"><h2><span class="sw ${gr[0]}"></span><span>${gr[1]} <span class="n">(${items.length})</span></span></h2>` + items.map(n =>
         `<article class="item" data-id="${n.id}"><div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>` +
         (n.g ? `<p class="given">${esc(n.g)}</p>` : '') + (n.k === 'pr' ? `<p class="note">${esc(chain(n))}</p>` : '') +
@@ -1475,7 +1479,7 @@ ${find}
     tasks: catalogue.tasksFor(n.id).flatMap(t => t.other
       ? [t, { ...t.other, section: 'Solved', parent: t.parent }] : [t])
       .map(t => ({ t, f: fold(t.section + ' ' + t.text) })),
-    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.declaration || '') + ' ' + (n.target || '') + ' ' + KIND[n.status] + (n.k === 'pr' ? ' checked by machine' : '')),
+    n: n, id: fold(n.id), t: fold(n.t), s: fold(stepOf(n) + ' ' + (n.declaration || '') + ' ' + (n.target || '') + ' ' + KIND[displayKind(n)] + (n.k === 'pr' ? ' checked by machine' : '')),
     x: fold((n.x || n.t).replace(TEX, ' ')), g: fold((n.g || '').replace(TEX, ' ')),
     tex: fold(((n.x + ' ' + (n.g || '')).match(TEX) || []).join(' ') + ' ' + (n.eq || '') + ' ' + (n.math || '')),
     src: (n.src || []).map(sourceOf).filter(r => r.s).map(r => ({
@@ -1570,7 +1574,7 @@ ${find}
   function row(h, i) {
     const n = h.n, step = stepOf(n);
     return `<li class="hit" role="option" id="hit-${i}" data-hit="${i}" aria-selected="false"><span class="dot ${n.status}"></span><span class="hit-t">${markUp(n.t, terms)}</span>` +
-      `<span class="hit-k">${esc(KIND[n.status])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
+      `<span class="hit-k">${esc(KIND[displayKind(n)])}${step ? ' · ' + esc(step) : ''}</span>${why(h)}</li>`;
   }
   const tally = () => (hits.length ? many(hits.length, 'box matches', 'boxes match') : 'No box matches') + ' “' + qIn.value.trim() + '”.';
   function results() {
@@ -1838,7 +1842,7 @@ ${find}
       dropSearch();
       pinned = id; hovered = null; kept = null; kindFilter = null; keys();
       hideHint(); paint(); show(); center(id, animate && !wasHidden);
-      if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[byId[id].status] + '. Its details are in the panel.';
+      if (animate) panelStatus.textContent = byId[id].t + '. ' + KIND[displayKind(byId[id])] + '. Its details are in the panel.';
     } else {
       pinned = null; hovered = null; kept = null; paint(); show();
       fit(false);

@@ -177,7 +177,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const open = read('../lean/results.tsv').trim().split(/\r?\n/)
-    .filter(row => /^U\d+\t/.test(row)).map(row => row.split('\t'));
+    .map(row => row.split('\t')).filter(([tag, , file]) => /^U\d+$/.test(tag) && file === 'math/UnsolvedTargets.lean');
   assert.equal(open.length, research.length);
   assert.deepEqual(open.map(row => row[0]),
     Array.from({ length: 23 }, (_, i) => 'U' + (i + 1)).filter(code => code !== 'U6'));
@@ -237,29 +237,30 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   }
 });
 
-test('unsolved questions form one centered row in registry order with a label below', () => {
+test('open and solved questions share a centered row with a label below', () => {
   const ctx = vm.createContext({ window: {} });
-  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'registry'])
+  for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'tasks', 'registry', 'inputs'])
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file + '.js'), 'utf8'), ctx);
-  const { MAP_NODES: nodes, MAP_TASKS: tasks, MAP_REGISTRY: codes } = ctx.window;
-  for (const n of nodes) if (n.k === 'op') n.code = codes[n.id];
+  const { MAP_NODES: nodes, MAP_TASKS: tasks } = ctx.window;
   const { byId, G, W, H, headings } = require('../layout').compute(nodes);
-  const questions = tasks.filter(t => t.id);
-  const row = questions.map(t => byId[t.id]);
+  const questions = nodes.filter(n => n.code.startsWith('U')).sort((a, b) => +a.code.slice(1) - +b.code.slice(1));
+  const openIds = questions.filter(n => !n.solved).map(n => n.id);
+  assert.deepEqual(openIds, tasks.filter(t => t.id).map(t => t.id));
+  const row = questions.map(n => byId[n.id]);
   const labels = headings.filter(h => h.openKind);
   assert.equal(labels.length, 1);
   const [label] = labels;
-  assert.equal(label.name, 'Unsolved');
+  assert.equal(label.name, 'Questions');
   assert.equal(label.cx, W / 2);
   assert.equal(row[0].cx + row.at(-1).cx, W);
   assert.ok(label.y > row[0].y + row[0].h && label.y + label.h <= H);
-  assert.ok(Object.values(byId).filter(b => b.k !== 'op').every(b => b.y + b.h < row[0].y));
+  assert.ok(Object.values(byId).filter(b => !b.openCode).every(b => b.y + b.h < row[0].y));
   let right = 0;
-  for (const { id } of questions) {
+  for (const { id, code } of questions) {
     const box = byId[id];
     assert.equal(box.openKind, 'op');
     assert.equal(box.y, row[0].y);
-    assert.equal(box.openCode, codes[id]);
+    assert.equal(box.openCode, code);
     assert.ok(box.x - right >= G.PAD, 'clearance before ' + id);
     right = box.x + box.w;
   }

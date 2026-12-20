@@ -12,7 +12,7 @@ checkBranches(branches, nodes);
 const tasks = readTasks(fs.readFileSync(path.join(dir, '../todo.txt'), 'utf8'), nodes);
 const links = proofGraph(nodes, decls);
 const byId = new Map(), cited = new Set();
-const kinds = { logic: 'L', ax: 'A', constant: 'C', op: 'U', pr: 'MP' };
+const kinds = { logic: 'L', ax: 'A', constant: 'C', op: 'U', pr: 'MPU' };
 for (const n of nodes) {
   if (byId.has(n.id) || !/^[a-z0-9-]+$/.test(n.id)) throw Error('Invalid or repeated id ' + n.id);
   if (!n.code || !kinds[n.k]?.includes(n.code[0])) throw Error('Incorrect registry entry for ' + n.id);
@@ -37,7 +37,7 @@ if (nodes.length !== Object.keys(registry).length) throw Error('The map and regi
 for (const n of nodes) for (const id of n.related || []) {
   if (!byId.has(id) || n.id === id) throw Error('Invalid reading link ' + id + ' on ' + n.id);
 }
-// Question numbers are stable. Removing a solved problem leaves a gap.
+// Only open questions occur in TODO, in the order of their stable U numbers.
 let lastQuestion = 0;
 for (const t of tasks.filter(t => t.id)) {
   const number = Number(byId.get(t.id).code.slice(1));

@@ -34,7 +34,7 @@ function selected(n, decls) {
   const inputs = d.inputs || [], args = d.arguments || [];
   if (inputs.some(t => !/^[AC][1-9]\d*$/.test(t)) || new Set(inputs).size !== inputs.length ||
       args.some(t => !inputs.includes(t))) throw Error('Invalid or experimental source on ' + ref);
-  if (/^M[1-9]\d*$/.test(n.code)) {
+  if (/^[MU][1-9]\d*$/.test(n.code)) {
     if (inputs.length || !ref.startsWith('math/')) throw Error('Non-math input on ' + ref);
   } else if (!/^P[1-9]\d*$/.test(n.code) || !ref.startsWith('physics/') ||
              !(args.some(t => t.startsWith('A')) || inputs.some(t => t.startsWith('C')))) {

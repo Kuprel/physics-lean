@@ -17,7 +17,7 @@
   function partOf(n) {
     const s = n.s || '';
     if (['ax', 'constant', 'logic'].includes(n.k)) return 'axioms';
-    if (s === 'Mathematics') return 'math';
+    if (n.mathReview || s === 'Mathematics') return 'math';
     if (n.k === 'op' || s === 'Open') return 'open';
     if (/AdS/.test(s)) return 'ads';
     const m = s.match(/Steps? (\d+)/);
@@ -71,7 +71,7 @@
         !physical.every(id => r.inputs.includes(id.toUpperCase()))) return 'pr';
     const expected = [...physical, ...logical];
     if (expected.length !== roots.size || !expected.every(id => roots.has(id))) return 'pr';
-    if (/^M[1-9]\d*$/.test(n.code) && r.proof.startsWith('math/') && !physical.length) return 'standard';
+    if (/^[MU][1-9]\d*$/.test(n.code) && r.proof.startsWith('math/') && !physical.length) return 'standard';
     if (/^P[1-9]\d*$/.test(n.code) && r.proof.startsWith('physics/') &&
         (r.arguments.some(tag => tag[0] === 'A') || r.inputs.some(tag => tag[0] === 'C'))) return 'strict';
     return 'pr';

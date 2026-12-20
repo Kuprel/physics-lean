@@ -19,8 +19,8 @@ run_cmd do
   let registry ← IO.FS.lines ((← IO.getEnv "MAP_RESULTS").getD "results.tsv")
   let mut selected : Std.HashSet String := {}
   for row in registry do
-    if let tag :: decl :: _ := row.splitOn "\t" then
-      if ["A", "C", "M", "P"].any (fun p => tag.startsWith p) then
+    if let tag :: decl :: file :: _ := row.splitOn "\t" then
+      if file != "math/UnsolvedTargets.lean" && ["A", "C", "M", "P", "U"].any (fun p => tag.startsWith p) then
         selected := selected.insert decl
   let output ← match ← IO.getEnv "MAP_OUTPUT" with
     | none => pure none

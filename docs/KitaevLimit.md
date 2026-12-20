@@ -1,16 +1,18 @@
 # When can the Kitaev chain recover supersymmetry?
 
-[M61](../lean/math/KitaevStrict.lean#L24-L45) proves **$0.457 < a_* < 0.499999$**.
+U6 asks for lower and upper bounds strictly inside $(0,1/2)$.
+[The Lean proof](../lean/math/KitaevStrict.lean#L24-L45) gives
+**$0.457 < a_* < 1/2-\varepsilon$** with $\varepsilon=10^{-6}$.
 Here $a_*$ is the first coupling in $[0,1/2]$ at which the limiting ground
 energy per site $e(\alpha)$ of the [periodic ring](../lean/math/KitaevBound.lean#L31-L54)
-vanishes. The proof also gives $e(\alpha)=0$ throughout $[0.499999,0.5]$.
+vanishes. The proof also gives $e(\alpha)=0$ throughout $[1/2-\varepsilon,1/2]$.
 
 The [lower bound](../lean/math/Kitaev457.lean#L47-L74) includes the endpoint.
 For every real $0\le\alpha\le457/1000$, the limit exists and is strictly
 positive. The [upper bound](../lean/math/KitaevRestoration.lean#L612-L629)
 uses a finite-ring estimate on the total energy. For $N\ge 2^{30}$ and
-$0.499999\le\alpha\le 1/2$, it lies between zero and $2^{-49}/N^2$.
-The estimate extends far enough to give a zero strictly below $0.499999$.
+$1/2-\varepsilon\le\alpha\le 1/2$, it lies between zero and $2^{-49}/N^2$.
+The estimate extends far enough to give a zero strictly below $1/2-\varepsilon$.
 The local proof adapts the [standalone upper-bound argument](https://github.com/Kuprel/kitaev-bound/tree/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper)
 to the same Hamiltonian and ground energy definition as the lower bound.
 

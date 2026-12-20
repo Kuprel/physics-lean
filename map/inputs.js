@@ -1,5 +1,5 @@
 /* Bind display codes from the Lean registry. One result means one proof.
-   Open targets use their question slugs and never receive a proof code. */
+   Open questions use slugs. Solved questions keep their U code and link a proof. */
 (() => {
   const registry = window.MAP_REGISTRY;
   const byId = new Map(window.MAP_NODES.map(n => [n.id, n]));
@@ -14,7 +14,9 @@
     n.code = registry[key];
     if (n.k === 'pr') {
       n.lean = [n.mainProof];
-      n.mathReview = n.code?.startsWith('M');
+      n.solved = n.code?.startsWith('U');
+      n.mathReview = n.code?.startsWith('M') || n.solved;
+      if (n.solved) n.r = questionRow;
     }
     if (n.k === 'pr' || n.k === 'op') n.t = n.code + ' · ' + n.t;
   }

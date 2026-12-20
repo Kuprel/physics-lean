@@ -111,7 +111,7 @@ main{padding:1rem 1.5rem 4rem;display:flex;flex-direction:column;gap:1.5rem}
 .viz .error{font:500 .9rem/1.5 var(--font-mono);color:var(--c-open);white-space:pre-wrap}
 
 /* The input matrix keeps the headers and result names in view. */
-[data-proof="standard"]{--proof:var(--proved);--wash:var(--proved-wash)}
+[data-proof="standard"],[data-proof="solved"]{--proof:var(--proved);--wash:var(--proved-wash)}
 [data-proof="strict"]{--proof:var(--c-checked);--wash:var(--c-checked-wash)}
 [data-proof="pr"]{--proof:var(--other);--wash:var(--other-wash)}
 .proof-tools,.proof-filters{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}

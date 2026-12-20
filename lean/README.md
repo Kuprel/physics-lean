@@ -48,7 +48,8 @@ establish that an assumption is necessary or that it has a model.
 
 [results.tsv](results.tsv) indexes the logical axioms (L), general physical
 laws (A), experimental conditions (E), independent numerical inputs (C),
-selected math and physics results (M and P) and open targets (U). Search by
+selected math and physics results (M and P) and questions (U). Open questions
+point to their targets. Solved U6 points to its proof. Search by
 topic with `python3 checks/results.py gravity` or look up a particular entry
 with `python3 checks/results.py M97`.
 
@@ -122,11 +123,11 @@ All [22 open questions](../todo.txt) are stated in
 [math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). A target
 declaration alone proves nothing.
 
-[M61](math/KitaevStrict.lean) proves the bounds on supersymmetry
+[U6](math/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site
-first vanishes strictly between 0.457 and 0.499999 and
-[stays zero throughout the interval from 0.499999 to 0.5](math/KitaevRestoration.lean#L617-L623).
-Run `lake build math.KitaevStrict` to check M61, including the integer
+first vanishes strictly between $0.457$ and $1/2-\varepsilon$ with
+$\varepsilon=10^{-6}$ and [vanishes on $[1/2-\varepsilon,1/2]$](math/KitaevRestoration.lean#L617-L623).
+Run `lake build math.KitaevStrict` to check U6, including the integer
 certificates. The [proof notes](../docs/KitaevLimit.md) describe the stronger
 conjecture and an independent Python check.
 

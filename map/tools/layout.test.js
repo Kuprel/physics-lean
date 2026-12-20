@@ -27,7 +27,7 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   assert.ok(logic.every(b => b.y === logic[0].y));
   assert.ok(boxes.filter(b => b.k !== 'logic').every(b => b.y > logic[0].y + logic[0].h));
   assert.ok(nodes.filter(n => ['logic', 'constant', 'ax'].includes(n.k)).every(n => !n.d?.length));
-  const proofs = boxes.filter(b => b.k === 'pr');
+  const proofs = boxes.filter(b => b.k === 'pr' && !b.openCode);
   const [left, right] = L.sides;
   for (const [side, col] of L.sides.entries()) {
     const kind = side ? 'ax' : 'constant';
@@ -41,9 +41,12 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
     });
   }
   assert.ok(proofs.every(b => b.x > left[0].x + left[0].w && b.x + b.w < right[0].x));
-  const open = boxes.filter(b => b.k === 'op').sort((a,b) => a.x - b.x);
+  const open = boxes.filter(b => b.openCode).sort((a,b) => a.x - b.x);
   const codes = Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s));
   assert.equal(open.length, codes.length);
+  assert.equal(open[5].openCode, 'U6');
+  assert.equal(open[5].k, 'pr');
+  assert.equal(open.filter(b => b.k === 'op').length, 22);
   assert.equal(open[0].cx + open.at(-1).cx, L.W);
   open.forEach((b, i) => {
     assert.equal(b.openCode, codes[i]);
@@ -53,11 +56,11 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   });
 });
 
-test('M1 through M150 follow the reading order and each proof has one subject heading', () => {
+test('M1 through M256 follow the reading order and each proof has one subject heading', () => {
   const codes = new Map(nodes.map(n => [n.id, n.code]));
   const ordered = Object.values(L.rows).flat().filter(b => b.math).map(b => codes.get(b.id));
-  assert.deepEqual(ordered, Array.from({ length: 150 }, (_, i) => 'M' + (i + 1)));
-  for (const n of nodes.filter(n => n.mathReview)) {
+  assert.deepEqual(ordered, Array.from({ length: 256 }, (_, i) => 'M' + (i + 1)));
+  for (const n of nodes.filter(n => n.code.startsWith('M'))) {
     for (const id of n.d) {
       const prerequisite = codes.get(id);
       if (prerequisite.startsWith('M'))
@@ -67,11 +70,11 @@ test('M1 through M150 follow the reading order and each proof has one subject he
   // Jump to a section looks up a heading by its name.
   assert.equal(new Set(L.headings.map(h => h.name)).size, L.headings.length);
   const subjects = L.headings.filter(h => !h.openKind).flatMap(h => h.ids);
-  assert.deepEqual(subjects.sort(), Array.from(nodes.filter(n => n.k === 'pr'), n => n.id).sort());
+  assert.deepEqual(subjects.sort(), Array.from(nodes.filter(n => n.k === 'pr' && !n.solved), n => n.id).sort());
 });
 
-test('the mathematical results form the center and all unsolved questions share one heading', () => {
-  const math = nodes.filter(n => n.mathReview);
+test('the mathematical results form the center and all questions share one heading', () => {
+  const math = nodes.filter(n => n.code.startsWith('M'));
   assert.ok(math.length > 0);
   for (const n of math) {
     const b = L.byId[n.id];
@@ -81,13 +84,13 @@ test('the mathematical results form the center and all unsolved questions share 
   for (const row of Object.values(L.rows)) {
     const first = row.findIndex(b => b.math), last = row.findLastIndex(b => b.math);
     if (first >= 0) assert.ok(row.slice(first, last + 1).every(b => b.math));
-    if (row[0].k === 'op') {
-      assert.ok(row.every(b => b.k === 'op' && b.y === row[0].y));
+    if (row[0].openCode) {
+      assert.ok(row.every(b => b.openCode && b.y === row[0].y));
       assert.equal(new Set(row.map(b => b.x)).size, row.length);
     }
   }
   const headings = L.headings.filter(h => h.openKind);
-  assert.deepEqual(headings.map(h => h.name), ['Unsolved']);
+  assert.deepEqual(headings.map(h => h.name), ['Questions']);
   assert.equal(headings[0].cx, L.W / 2);
   assert.ok(headings[0].ids.every(id => L.byId[id].y + L.byId[id].h < headings[0].y));
 });

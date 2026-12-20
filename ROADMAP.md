@@ -134,7 +134,7 @@ in a product energy basis. The [thermal cutoff estimates](lean/math/ModeCutoff.l
 also give a [finite test of horizon regularity](lean/math/HorizonCutoff.lean).
 
 The [22 unsolved questions](todo.txt) retain their original numbers
-U1–U5 and U7–U23. The [Kitaev chain bounds](docs/KitaevLimit.md) are proved in M61.
+U1–U5 and U7–U23. The green border at [U6](docs/KitaevLimit.md) marks the proved Kitaev chain bounds.
 The [mathematical targets](lean/math/UnsolvedTargets.lean) include U18,
 the Yang–Mills mass gap. The separate
 [Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
@@ -413,8 +413,8 @@ identical correlations.
 
 ## Proof map
 
-The [registry](lean/results.tsv) selects 150 math results and 33 physics
-results across 25 topics. The map highlights results that supply a method
+The [registry](lean/results.tsv) selects 256 M results, 33 P results
+and one solved question (U6) across 34 topics. The map highlights results that supply a method
 used throughout a subject, state a central law or connect two subjects.
 The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
 for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
@@ -426,15 +426,22 @@ under their Lean names without a result code.
 
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
-Read M1–M150 from left to right within each row, starting at the top.
-[M61](lean/math/KitaevStrict.lean) places the first zero of the Kitaev
-chain’s limiting ground energy per site strictly between 0.457 and 0.499999.
-[The density vanishes on the whole interval from 0.499999 to 0.5](lean/math/KitaevRestoration.lean#L617-L623).
-A single transition in (0.46, 0.47) is a separate conjecture.
+Read M1–M256 from left to right within each row, starting at the top.
+Importance guides selection. The order puts every selected prerequisite
+before its uses. For example, [M61](lean/math/Fano.lean) is the entropy
+chain rule, which feeds into Fano’s inequality at M76.
 
-The selected proofs in the current map have 106 math-to-math links, 62
-math-to-physics links and 20 physics-to-physics links. For example, M36
-gives the exact noisy singlet threshold and M28 controls trace distance
+[U6](lean/math/KitaevStrict.lean) asks for nontrivial bounds on the first
+zero $a_*$ of the Kitaev chain’s limiting ground energy per site. Its two
+incoming proof links are [M7 and M24](lean/math/ManyBitPauli.lean), the
+adjoint rule for tensor products and the Pauli basis. The proof gives
+$0.457<a_*<1/2-\varepsilon$ with $\varepsilon=10^{-6}$ and
+[zero density on the entire final interval](lean/math/KitaevRestoration.lean#L617-L623)
+$[1/2-\varepsilon,1/2]$. It requires no assumption of a single transition.
+
+There are 265 links between M results, 78 from M to P, 20 between P
+results and two from M to U6. For example, M86
+gives the exact noisy singlet threshold and M72 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
 violation to lower bounds on mutual information and coherence.
 The graph traces compiled proofs through intermediate results to the
@@ -454,7 +461,7 @@ node map/tools/routes.js
 node map/tools/status.js
 python3 -B tools/insert_checked.py
 node --test map/tools/*.test.js
-node map/tools/audit.js M61 M100
+node map/tools/audit.js M61 U6
 ```
 
 The local Lean index is ignored by Git. Use `--check` with each of

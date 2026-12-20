@@ -6,7 +6,7 @@
   const number = n => Number(n.code.slice(1));
   const list = labels => labels.join(', ') || 'None';
   const charts = new WeakMap();
-  const kinds = { '': 'All results', standard: 'Math', strict: 'Physics', pr: 'Other proofs' };
+  const kinds = { '': 'All results', standard: 'Math', strict: 'Physics', solved: 'Solved questions', pr: 'Other proofs' };
 
   function matrix(el, { model: m, redraw }) {
     const columns = [m.logic, m.axioms, m.constants].flatMap(group =>
@@ -26,7 +26,7 @@
     }
     table.append(K.el('thead', {}, [head]));
     const parts = new Map(m.PARTS.map(p => [p.key, p.label]));
-    for (const [prefix, name] of [['M', 'Math'], ['P', 'Physics']]) {
+    for (const [prefix, name] of [['M', 'Math'], ['P', 'Physics'], ['U', 'Solved questions']]) {
       const members = m.results.filter(n => n.code.startsWith(prefix)).sort((a, b) => number(a) - number(b));
       if (!members.length) continue;
       const body = K.el('tbody', {}, [K.el('tr', { class: 'matrix-group' }, [
@@ -36,7 +36,7 @@
       for (const n of members) {
         const info = m.info[n.id], lean = [], map = [];
         const inputs = new Set([...info.logicalAxioms, ...info.leanAxioms, ...info.constants]);
-        const kind = info.proofStatus;
+        const kind = n.solved && info.proofStatus === 'standard' ? 'solved' : info.proofStatus;
         const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
         const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
         for (const col of columns) {
@@ -70,8 +70,8 @@
     grid.addEventListener('scroll', () => K.tip.hide(), { passive: true });
     const key = K.el('details', { class: 'matrix-key' }, [K.el('summary', { text: 'Names of axioms and constants' })]);
     key.append(K.el('div', {}, columns.map(c => K.el('a', { href: K.mapLink(c.id), text: c.title }))));
-    const input = K.el('input', { type: 'search', placeholder: 'Find a result, M or P code',
-      'aria-label': 'Filter results by title, M or P code, or MapID' });
+    const input = K.el('input', { type: 'search', placeholder: 'Find a result, M, P or U code',
+      'aria-label': 'Filter results by title, M, P or U code, or MapID' });
     const tabs = K.el('div', { class: 'proof-filters', role: 'group', 'aria-label': 'Proof status' });
     const count = K.el('span', { class: 'proof-count', role: 'status' });
     const empty = K.el('p', { class: 'empty', text: 'No matching results. Clear the search or select All results.' });

@@ -45,13 +45,14 @@
     const model = window.MapModel.build({ nodes: window.MAP_NODES || [], links: window.MAP_LINKS || {},
       layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });
     const deck = document.querySelector('.top .deck');
+    const open = model.nodes.filter(n => n.k === 'op');
     const groups = [
-      ['M', 'Math', '?results=standard#axioms'],
-      ['P', 'Physics', '?results=strict#axioms'],
-      ['U', model.nodes.filter(n => n.k === 'op').length + ' unsolved', '../#research/unsolved']
+      [window.MapIds.codeRange(model.nodes, 'M'), 'Math', '?results=standard#axioms'],
+      [window.MapIds.codeRange(model.nodes, 'P'), 'Physics', '?results=strict#axioms'],
+      ...model.results.filter(n => n.solved).map(n => [n.code, 'Solved', K.mapLink(n.id)]),
+      [window.MapIds.codeRange(open, 'U'), open.length + ' unsolved', '../#research/unsolved']
     ];
-    const codes = groups.flatMap(([prefix, title, href]) => {
-      const range = window.MapIds.codeRange(model.nodes, prefix);
+    const codes = groups.flatMap(([range, title, href]) => {
       if (!range) return [];
       return [K.el('a', { href, text: title + ' ' + range }), ' · '];
     });

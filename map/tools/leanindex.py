@@ -110,9 +110,9 @@ def index(rows, logical, registry):
     if any(dep not in graph for deps in graph.values() for dep in deps):
         raise ValueError("Missing declaration in the compiled dependency graph")
     sources = {n: tag for tag, n, *_ in registry if tag[0] in "AEC"}
-    selected = {n: tag for tag, n, *_ in registry if tag[0] in "MP"}
+    selected = {n: tag for tag, n, src, *_ in registry if results.is_result(tag, src)}
     for tag, n, src, _, line in registry:
-        if tag[0] in "LU":
+        if tag[0] == "L" or results.is_open(tag, src):
             continue
         if local.get(n) != src or rows[n]["line"] != line or rows[n]["name"] != n:
             raise ValueError(f"{tag} does not identify the exact compiled declaration {n} at {src}:{line}")

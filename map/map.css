@@ -110,6 +110,7 @@ button{font:inherit;color:inherit}
 .sw.strict,.pill.strict{border-color:var(--ok);background:var(--ok-wash)}
 .sw:is(.pr,.as,.ci),.pill:is(.pr,.as,.ci){border-color:var(--other);background:var(--other-wash)}
 .sw.op,.pill.op{border-color:var(--open-fill);background:var(--open-fill);color:#fff}
+.sw.solved{border:2px solid var(--proved);border-radius:6px;background:var(--proved-wash)}
 .sw.standard{background:var(--map-face,var(--proved-wash))}
 .sw.strict{background:var(--map-face,var(--ok-wash))}
 .sw.as{border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
@@ -215,7 +216,7 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .region{font:700 48px/1 var(--font-display);letter-spacing:0;fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
 #world.dim .region{opacity:.3}
 #world.dim.show-open .region.research{opacity:1}
-.region.research{fill:var(--open-ink)}
+.region.research{fill:var(--ink)}
 .region.axiom-title{fill:var(--ink)}
 :root[data-theme="dark"] .region.axiom-title{fill:#fff}
 @media (prefers-color-scheme:dark){
@@ -276,6 +277,9 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node.ci .shape{stroke-dasharray:2 3.4}
 .node.op .shape{fill:var(--map-face,var(--open-fill));stroke:var(--open)}
 .node.op.sel .shape{stroke:var(--ink)}
+#world .node.pr.solved .shape{stroke:var(--proved);stroke-width:2px;vector-effect:non-scaling-stroke}
+#world:not([data-color]) .node.pr.standard.solved .shape{fill:var(--proved-wash)}
+#world:not([data-color]) .node.pr.standard.solved .copy text.tag{fill:var(--proved);stroke:none}
 #world .node.op .copy text{fill:#fff}
 #world[data-lod="0"] .node:is(.op,.pr) .badge{display:none}
 /* At full-map scale color carries the information that no longer fits
@@ -283,8 +287,8 @@ main{flex:1 1 auto;min-height:0;display:flex}
    as the short names come into view. */
 #world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:var(--map-face,color-mix(in srgb,var(--proved) 19%,var(--proved-wash)))}
 #world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:var(--map-face,color-mix(in srgb,var(--ok) 21%,var(--ok-wash)))}
-#world.overview:not([data-color]) .node.pr .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
-#world.overview:not([data-color]) .node.pr.standard .shape{fill:var(--map-face,var(--proved))}
+#world.overview:not([data-color]) .node.pr:where(:not(.solved)) .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
+#world.overview:not([data-color]) .node.pr.standard:where(:not(.solved)) .shape{fill:var(--map-face,var(--proved))}
 #world.overview:not([data-color]) .node.pr.strict .shape{fill:var(--map-face,var(--ok))}
 #world.overview:not([data-color]) .node.pr:not(.strict,.standard) .shape{fill:color-mix(in srgb,var(--other) 65%,var(--other-wash))}
 .badge circle{fill:var(--other);stroke:var(--surface);stroke-width:1.5}

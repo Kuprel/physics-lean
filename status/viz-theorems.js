@@ -48,8 +48,9 @@
     const direct = rows.filter(r => r.direct.length).length;
     const via = rows.filter(r => !r.direct.length && r.via.length).length;
     const filters = [
-      ['reviewed', 'Math on the map', rows.filter(r => r.node?.mathReview).length],
+      ['reviewed', 'Math on the map', rows.filter(r => r.node?.code.startsWith('M')).length],
       ['physics', 'Physics on the map', rows.filter(r => r.node?.code.startsWith('P')).length],
+      ['solved', 'Solved questions', rows.filter(r => r.node?.solved).length],
       ['math', 'All proofs in lean/math', rows.filter(r => r.module.startsWith('math/')).length],
       ['experimental', 'With experimental conditions', rows.filter(r => r.experimental).length],
       ['none', 'No physical input recorded', rows.length - direct - via],
@@ -60,7 +61,7 @@
     ];
     const root = K.el('div', { class: 'theorem-directory' });
     const search = K.el('input', { type: 'search', value: params.get('theorem') || '',
-      placeholder: 'Find a theorem, module, M or P code', 'aria-label': 'Search by theorem, module, M or P code', spellcheck: 'false' });
+      placeholder: 'Find a theorem, module, M, P or U code', 'aria-label': 'Search by theorem, module, M, P or U code', spellcheck: 'false' });
     const route = K.el('select', { 'aria-label': 'Physical inputs' });
     for (const [value, label, count] of filters) route.add(new Option(label + ' (' + fmt(count) + ')', value));
     const single = K.el('optgroup', { label: 'Physics axioms and constants' });
@@ -155,15 +156,15 @@
       const term = search.value.toLowerCase().trim();
       const words = term.split(/\s+/);
       const code = window.MapIds.resultCode(term);
-      if (followCode && code && (route.value === 'reviewed' || route.value === 'physics')) {
-        if (code[0] === 'M') route.value = 'reviewed';
-        if (code[0] === 'P') route.value = 'physics';
+      if (followCode && code && ['reviewed', 'physics', 'solved'].includes(route.value)) {
+        route.value = { M: 'reviewed', P: 'physics', U: 'solved' }[code[0]];
       }
       const category = route.value;
       matches = rows.filter(r => {
         if (logic.value && String(r.mask) !== logic.value) return false;
         if (code ? r.node?.code !== code : !words.every(word => r.search.includes(word))) return false;
-        if (category === 'reviewed') return !!r.node?.mathReview;
+        if (category === 'reviewed') return r.node?.code.startsWith('M');
+        if (category === 'solved') return !!r.node?.solved;
         if (category === 'physics') return r.node?.code.startsWith('P');
         if (category === 'math') return r.module.startsWith('math/');
         if (category === 'experimental') return r.experimental;

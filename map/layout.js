@@ -3,20 +3,22 @@
 (function (root) {
   // Leave room for the upright Constants and Physics Axioms headings.
   const labelSpace = 480;
-  const G = { COLW: 312, NODEW: 178, ROWH: 144, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
+  const G = { COLW: 312, NODEW: 178, ROWH: 136, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
     SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 138 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
-  // The open problems have no incoming arrows and can sit closer together.
+  // The last row reserves a slot for each question, including solved ones.
   function rowTop(r) {
     if (r === 0) return 36;
     return G.ROW1_Y + (r - 1) * G.ROWH + 55 * Math.min(3, Math.max(0, r - 2));
   }
 
+  const isQuestion = n => n.k === 'op' || n.solved;
+
   function place(nodes) {
     let maxC = 0, maxR = 0;
     nodes.forEach(n => {
-      if (n.k === 'op') return;
+      if (isQuestion(n)) return;
       maxC = Math.max(maxC, n.c);
       maxR = Math.max(maxR, n.r);
     });
@@ -28,7 +30,7 @@
     // Center one row of questions in registry order, with its label underneath.
     const numbered = (a, b) => +(a.code || '').slice(1) - +(b.code || '').slice(1);
     const logic = nodes.filter(n => n.k === 'logic').sort(numbered);
-    const questions = nodes.filter(n => n.k === 'op').sort(numbered);
+    const questions = nodes.filter(isQuestion).sort(numbered);
     const openRow = maxR + 2;
     const step = Math.min(G.NODEW + 44, W / Math.max(1, questions.length));
     const slots = new Map(questions.map((n, i) =>
@@ -47,7 +49,7 @@
         b.y -= (b.h - G.NODEH) / 2;
         b.openCode = n.code;
         b.openKind = 'op';
-        b.group = 'Unsolved';
+        b.group = 'Questions';
       } else if (n.k === 'logic') {
         const i = logic.indexOf(n);
         b.w = G.AXW; b.h = G.AXH;
@@ -60,7 +62,7 @@
         sides[b.side].push(b);
       }
       b.cx = b.x + b.w / 2; b.cy = b.y + b.h / 2; b.id = n.id; b.r = r; b.k = n.k;
-      b.math = !!n.mathReview;
+      b.math = !!n.mathReview && !b.openCode;
       byId[n.id] = b;
       if (b.side == null) (rows[r] = rows[r] || []).push(b);
     });
@@ -87,42 +89,14 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Operators', 2, 1, ['hermitian-spectral-theorem', 'invariant-inner-product', 'gram-extension', 'stone-von-neumann', 'orthogonal-mixture', 'unitary-logarithm', 'positive-trace-pairing', 'multiplicative-power-law']],
-    ['Dynamics', 11, 2, ['stone-unitary-group', 'weyl-propagator', 'stationary-clock-test', 'dyson-convergence', 'schrodinger-wave-equation', 'lindblad-dynamics', 'from-clock-readings', 'schrodinger-evolution']],
-    ['Entropy', 2, 3, ['spectral-entropy', 'relative-entropy-positive', 'matrix-strong-subadditivity', 'shannon-maximum', 'matrix-purification', 'quantum-free-energy', 'equal-trace-entropies', 'strong-subadditivity', 'gibbs-entropy-maximum']],
-    ['Clocks', 2, 4, ['probability-clock', 'event-reconstruction']],
-    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'deterministic-reference', 'pair-gate-routing', 'unitary-controls', 'shared-qubit-registers', 'qubit-register-reconstruction']],
-    ['Channels', 2, 5, ['quantum-channel-representations', 'schumacher-compression', 'quantum-error-correction', 'holevo-bound', 'quantum-pinsker']],
-    ['Measurement', 11, 6, ['pair-trace-rule', 'uncertainty-relation', 'projective-measurement', 'perfect-readout-capacity', 'pair-control-extension']],
-    ['Correlations', 2, 7, ['classical-chsh', 'singlet-chsh-violation', 'no-signalling', 'tsirelson-bound', 'locc-entanglement', 'quantum-broadcasting', 'gisin-theorem']],
-    ['Spacetime', 11, 8, ['affine-lorentz-transformations', 'repeatability-positivity', 'mass-shell', 'lorentz-double-cover', 'minkowski-polarization', 'forward-influence-cone', 'inertial-frame-action', 'positive-energy-spectrum']],
-    ['Quantum fields', 2, 9, ['fock-commutator', 'wightman-reconstruction', 'vacuum-cyclicity', 'quartic-scalar-field', 'dirac-clifford', 'quantized-maxwell-field', 'detector-covariance']],
-    ['Particles', 11, 10, ['spin-quantization', 'pauli-exclusion', 'massive-little-group', 'free-spin-statistics', 'positive-energy-classification', 'joint-momentum-measure', 'particle-representation-equivalence', 'general-spin-statistics', 'kitaev-supersymmetry-restoration']],
-    ['QED', 2, 11, ['spacelike-commutation', 'quantum-electrodynamics', 'one-photon-coulomb-law', 'hydrogen-spectrum', 'massless-mode-criterion', 'free-light-mode', 'electric-repulsion-gravitational-attraction', 'fine-structure-constant']],
-    ['Geometry', 11, 12, ['levi-civita', 'contracted-bianchi', 'stationary-integrals', 'euler-lagrange-noether', 'bianchi-identities']],
-    ['Electroweak', 2, 13, ['higgs-potential', 'electroweak-masses-and-mixing', 'anomaly-traces', 'charge-quantization-from-anomalies', 'gauge-anomaly-cancellation']],
-    ['Matrix models', 11, 13, ['oscillator-unitary', 'bmn-two-loop']],
-    ['Gauge fields', 2, 14, ['charge-conservation', 'yang-mills-equations', 'hall-conductance', 'wilson-lattice', 'ward-takahashi']],
-    ['Gravity', 11, 15, ['natural-gravity-tensors', 'einstein-tensor-conservation', 'einstein-equation-from-action', 'spherical-vacuum', 'geodesic-motion', 'lorentz-force', 'universal-gravitational-coupling']],
-    ['Black holes', 2, 16, ['raychaudhuri', 'hawking-temperature', 'black-hole-area-entropy', 'jacobson-einstein-equation', 'btz-state-count']],
-    ['Area bounds', 11, 16, ['light-sheet-entropy-bound', 'entropy-to-record-count', 'quantum-area-bound', 'trace-decoupling']],
-    ['Tidal probes', 2, 18, ['orbit-metric', 'crossing-stress', 'quantum-clock-feedback']],
-    ['Holography', 11, 18, ['ryu-takayanagi', 'boundary-privacy', 'holographic-entropy']],
-    ['Duality', 2, 19, ['vacuum-dictionary', 'euclidean-reconstruction', 'finite-holography']],
-    ['Waves', 2, 20, ['position-momentum-uncertainty', 'adiabatic-evolution', 'unitary-schrodinger']],
-    ['Qubit gates', 11, 20, ['universal-two-qubit-interactions', 'two-qubit-reversible-group', 'quantum-reconstruction-model']],
-    ['Entanglement', 2, 21, ['schmidt-majorization', 'werner-pair-separability']],
-    ['Information', 11, 21, ['fano-inequality', 'entropy-continuity', 'fidelity-contraction', 'entropic-uncertainty', 'pure-zhang-yeung']],
-    ['Planck scales', 2, 22, ['planck-units', 'planck-energy', 'horizon-qubit-scale', 'collider-response-scale']],
-    ['Recovery', 11, 22, ['relative-entropy-data-processing', 'petz-recovery', 'quantum-erasure-capacity']],
-    ['Statistics', 2, 23, ['boltzmann-entropy-production', 'fock-occupation-basis', 'projective-poincare-lift', 'half-integer-helicity', 'particle-exchange-classification']],
-    ['Electrons', 2, 24, ['free-dirac-evolution', 'electron-shells', 'electron-g-factor']],
-    ['Scattering', 11, 24, ['optical-theorem', 'perturbative-wick', 'klein-nishina']],
-    ['Gauge theory', 11, 25, ['retarded-maxwell', 'light-ray-geodesics', 'flux-quantization', 'brst-identity', 'wilson-area-expansion']],
-    ['Relativity', 2, 26, ['gravitational-boundary-action', 'physical-wave-polarizations']],
-    ['Schwarzschild', 11, 26, ['schwarzschild-vacuum', 'schwarzschild-radius', 'schwarzschild-photon-sphere', 'light-bending', 'perihelion-advance']],
-    ['Null surfaces', 2, 27, ['null-geodesic-deviation', 'horizon-temperature', 'kms-boundary-condition', 'bekenstein-bound', 'diagonal-null-energy', 'stationary-null-focusing']],
-    ['AdS and codes', 11, 28, ['rotating-btz-black-hole', 'brown-henneaux-central-charge', 'holographic-relative-entropy', 'edge-dimension', 'droplet-reconstruction']]
+    'Linear algebra', 'Quantum states', 'Operators', 'Time evolution',
+    'Measurement', 'Spacetime', 'Qubit registers', 'Entropy',
+    'Correlations', 'Information', 'Entanglement', 'Relativity',
+    'Particles', 'Spin', 'Quantum fields', 'Scalar fields',
+    'Dirac theory', 'Maxwell theory', 'Light', 'Photon spectra',
+    'Scattering', 'Variations', 'Gauge theory', 'Electroweak',
+    'Gravitation', 'Black holes', 'Horizons', 'Null surfaces',
+    'Area bounds', 'Anti-de Sitter', 'Holography', 'Duality'
   ];
   function headings(P) {
     const groups = new Map();
@@ -134,8 +108,11 @@
     const heading = (name, ids, r, cx, w) =>
       ({ id: name, name, ids, r, cx, x: cx - w / 2, y: rowTop(r), w, h: G.NODEH });
     // Reserve enough space for readable subject headings at overview scale.
-    const subjects = sections.map(([name, col, r, ids]) =>
-      heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, 680));
+    const subjects = sections.flatMap((name, i) => {
+      const r = i + 1, ids = (P.rows[r] || []).filter(b => !b.openCode).map(b => b.id);
+      const col = r % 2 ? 2 : 11;
+      return ids.length ? [heading(name, ids, r, G.MX + (col + P.inset.pr) * G.COLW + G.NODEW / 2, 680)] : [];
+    });
     for (const [name, ids] of groups) {
       const xs = ids.map(id => P.byId[id].cx);
       const left = Math.min(...xs), right = Math.max(...xs);
@@ -175,7 +152,7 @@
     }
     for (const r of [3, 4, 5, 4, 3]) {
       const row = P.rows[r];
-      if (!row || row.some(b => b.k === 'ax' || b.k === 'op')) continue;
+      if (!row || row.some(b => b.k === 'ax' || b.openCode)) continue;
       for (let i = 0; i < row.length; i++) {
         for (let j = i + 1; j < row.length; j++) {
           const a = row[i], b = row[j];
@@ -201,7 +178,7 @@
     // above the questions. Keep the middle open for the subject headings.
     const r = core[0].r;
     const taper = Math.max(0, (5 - r) / 4, (6 - (P.maxR - r)) / 10);
-    const pitch = Math.max(G.NODEW + gap, G.COLW + 31 * Math.sin(r * 1.7) - 104 * taper);
+    const pitch = Math.max(G.NODEW + gap, G.COLW - 10 + 21 * Math.sin(r * 1.7) - 104 * taper);
     const half = ((core.length - 1) * pitch + G.NODEW) / 2;
     const desired = middle + 146 * Math.sin(r * 1.16);
     const width = list => list.reduce((s, b) => s + b.w + gap, 0);
@@ -258,7 +235,7 @@
       boxes.sort((a, b) => a.x - b.x);
       const centers = boxes.map(b => b.cx);
       boxes.forEach((b, i) => {
-        if (b.ids || !b.r || b.k === 'op') return;
+        if (b.ids || !b.r || b.openCode) return;
         const p = pull[b.id];
         // Each neighbour can use half of the spare gap, never the routing space.
         const extra = j => Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - 58) / 2);
