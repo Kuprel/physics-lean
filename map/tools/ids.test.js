@@ -31,6 +31,16 @@ test('every former MapID resolves without adding duplicate nodes or losing filte
     assert.equal(resolve(id, byId, topics), id);
 });
 
+test('every map node has a sidebar formula, including axioms and open questions', () => {
+  for (const n of nodes) {
+    const formula = n.math || n.eq;
+    assert.equal(typeof formula, 'string', n.id);
+    assert.match(formula, /[=<>]|\\[a-zA-Z]+/, n.id);
+    assert.doesNotMatch(formula, /[\x00-\x1f]|\\[\[(]/, n.id);
+    if (n.notation) assert.equal(typeof n.notation, 'string', n.id);
+  }
+});
+
 test('the same 25 physical laws appear in seven groups in Lean, the map and the essay', () => {
   const laws = Array.from(nodes.filter(n => n.k === 'ax'));
   assert.equal(laws.length, 25);

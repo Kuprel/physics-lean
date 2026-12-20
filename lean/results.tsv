@@ -350,7 +350,7 @@ M57	Theory.FreeAction.mass_shell	math/FreeAction.lean	The free action gives the 
 M58	Theory.MaxwellReadings.hilbert_commutation	math/PhotonEquations.lean	Free electromagnetic fields commute at spacelike separation
 M59	Theory.QEDGauge.maxwell_dirac_gauge	math/QEDGauge.lean	A local phase transformation preserves the coupled Maxwell–Dirac equations
 M60	Theory.WardTakahashi.dressed	math/WardSeries.lean	The formal Ward–Takahashi identity for integrable batches regular almost everywhere
-M61	Theory.KitaevStrict.first_zero_target	math/KitaevStrict.lean	The first zero of the Kitaev chain’s energy density lies strictly between 0.457 and 0.499999
+M61	Theory.KitaevStrict.first_zero_target	math/KitaevStrict.lean	Bounds on the first zero of the Kitaev chain’s energy density
 M62	Theory.Forces.charge_conservation	math/Forces.lean	Gauge invariance of the soft factor is equivalent to charge conservation
 M63	Theory.FieldNoether.stress_identity	math/FieldNoether.lean	Translation symmetry connects stress divergence to the Euler term
 M64	Theory.Hall.Insulator.tknn	math/HallResponse.lean	The Hall response equals the Chern number

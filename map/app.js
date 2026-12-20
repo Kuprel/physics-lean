@@ -600,15 +600,14 @@
     const n = byId[id];
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
-    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}${catalogue.taskLinks(id)}<p>${esc(n.x)}</p>`;
+    let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>`;
+    h += `<h3>Mathematical definition</h3><div class="eq">${formulaHTML(n.math || n.eq)}</div>`;
+    if (n.notation) h += `<p class="note">${esc(n.notation)}</p>`;
+    h += `<p>${esc(n.x)}</p>${nodeNames(n)}${catalogue.taskLinks(id)}`;
     if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}" target="_blank" rel="noopener noreferrer">Read the companion Lean proof</a></p>`;
     h += colorLine(n);
-    const formula = n.math || n.eq || '';
     if (n.k === 'logic') h += '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';
     else if (n.k === 'ax') h += `<p><a href="info/essay.html#${n.id}">Read ${n.code} and its example in the essay</a></p>`;
-    else if (n.k !== 'op' && (formula || !n.declaration)) h += formula
-      ? `<h3>In mathematics</h3><div class="eq">${formulaHTML(formula)}</div>`
-      : `<h3>In mathematics</h3><p class="note">See the formal statement under In Lean.</p>`;
     if (n.g) h += `<h3>${n.k === 'ci' ? 'What Lean checks' : 'Inputs and scope'}</h3><p class="given">${esc(n.g)}</p>`;
     if (n.mathSteps?.length) {
       h += '<h3>Mathematical steps</h3><ol class="math-steps">' +

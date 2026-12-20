@@ -17,6 +17,8 @@ for (const n of nodes) {
   if (byId.has(n.id) || !/^[a-z0-9-]+$/.test(n.id)) throw Error('Invalid or repeated id ' + n.id);
   if (!n.code || !kinds[n.k]?.includes(n.code[0])) throw Error('Incorrect registry entry for ' + n.id);
   if (!n.t || !n.l || !n.s || (n.k === 'pr' && !n.x)) throw Error('Missing statement on ' + n.id);
+  const formula = n.math || n.eq;
+  if (typeof formula !== 'string' || !formula.trim()) throw Error('Missing mathematical definition on ' + n.id);
   if (n.k === 'ax' || n.k === 'constant') {
     if (n.lean?.length !== 1 || n.lean[0].split(':')[1] !== n.declaration ||
         !decls[n.lean[0]] || isThm(n.lean[0])) throw Error('Incorrect physical input on ' + n.id);
