@@ -220,7 +220,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
     const intro = isIndex
       ? `${format(named)} named directly · ${format(items.length - named - outside)} reached indirectly · ${format(outside)} with no listed path. Select a theorem to open its proof on GitHub. <a href="status/?premise=all#theorems">Filter by Lean axioms or numbered premises</a>.`
       : isProof ? '<a href="#proofs/solved-pure">Math Solved</a> and <a href="#proofs/solved">Physics Solved</a> list established results awaiting formalization in Lean. <a href="?color=tasks#map">View task counts on the graph</a>.'
-      : 'Questions follow TODO order, starting with those closest to a solution given the current Lean proofs. <a href="#unsolved">See all unsolved problems on the map</a>.';
+      : 'Unsolved problems follow TODO order, starting with those closest to a solution given the current Lean proofs. <a href="#unsolved">Show them on the map</a>.';
     page.innerHTML = `<div class="directory">
       <div class="directory-head"><h2>${heading} <span>${format(items.length)}</span></h2></div>
       <p class="explain">${intro}</p>

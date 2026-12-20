@@ -49,7 +49,6 @@ window.MAP_SOURCES = {
   haag1964: {"a": "Rudolf Haag and Daniel Kastler", "t": "An Algebraic Approach to Quantum Field Theory", "v": "Journal of Mathematical Physics 5, 848", "y": 1964, "u": "https://doi.org/10.1063/1.1704187"},
   wightman1956: {"a": "Arthur Wightman", "t": "Quantum Field Theory in Terms of Vacuum Expectation Values", "v": "Physical Review 101, 860", "y": 1956, "u": "https://doi.org/10.1103/PhysRev.101.860"},
   streater1964: {"a": "Raymond Streater and Arthur Wightman", "t": "PCT, Spin and Statistics, and All That", "v": "W. A. Benjamin, New York; reprinted by Princeton University Press, 2000", "y": 1964, "u": "https://doi.org/10.1515/9781400884230"},
-  einstein1916: {"a": "Albert Einstein", "t": "Die Grundlage der allgemeinen Relativitätstheorie", "v": "Annalen der Physik 49, 769", "y": 1916, "u": "https://doi.org/10.1002/andp.19163540702"},
   zeeman1964: {"a": "E. C. Zeeman", "t": "Causality Implies the Lorentz Group", "v": "Journal of Mathematical Physics 5, 490", "y": 1964, "u": "https://doi.org/10.1063/1.1704140"},
   wigner1939: {"a": "Eugene Wigner", "t": "On Unitary Representations of the Inhomogeneous Lorentz Group", "v": "Annals of Mathematics 40, 149", "y": 1939, "u": "https://doi.org/10.2307/1968551"},
   dirac1926: {"a": "Paul Dirac", "t": "On the theory of quantum mechanics", "v": "Proceedings of the Royal Society A 112, 661", "y": 1926, "u": "https://doi.org/10.1098/rspa.1926.0133"},

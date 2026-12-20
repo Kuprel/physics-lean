@@ -689,7 +689,7 @@ ${zoom}
 <li><span class="sw strict"></span><span><b>Physics (P).</b> The statement takes a physics axiom as a premise or the result depends on a physical constant. All displayed dependencies are checked.</span></li>
 ${count.pr ? '<li><span class="sw pr"></span><span><b>Incomplete audit.</b> A result or one of its dependencies is missing checked evidence.</span></li>' : ''}
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
-<li><span class="sw solved"></span><span><b>Questions (U).</b> A green border marks a solved question. Red boxes mark the <a href="#unsolved">open questions</a> in <a href="#research">TODO</a>.</span></li>
+<li><span class="sw solved"></span><span><b>Unsolved (U).</b> Red boxes mark the <a href="#unsolved">open questions</a> in <a href="#research">TODO</a>. Solved questions stay in the row with a green border.</span></li>
 </ul>
 <h3>The arrows</h3>
 <ul class="keylist">

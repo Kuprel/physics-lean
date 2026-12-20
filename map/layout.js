@@ -3,7 +3,7 @@
 (function (root) {
   // Leave room for the upright Constants and Physics Axioms headings.
   const labelSpace = 480;
-  const G = { COLW: 312, NODEW: 178, ROWH: 136, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
+  const G = { COLW: 312, NODEW: 178, ROWH: 160, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
     SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 138 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
@@ -49,7 +49,7 @@
         b.y -= (b.h - G.NODEH) / 2;
         b.openCode = n.code;
         b.openKind = 'op';
-        b.group = 'Questions';
+        b.group = 'Unsolved';
       } else if (n.k === 'logic') {
         const i = logic.indexOf(n);
         b.w = G.AXW; b.h = G.AXH;
@@ -89,14 +89,13 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    'Linear algebra', 'Quantum states', 'Operators', 'Time evolution',
-    'Measurement', 'Spacetime', 'Qubit registers', 'Entropy',
-    'Correlations', 'Information', 'Entanglement', 'Relativity',
-    'Particles', 'Spin', 'Quantum fields', 'Scalar fields',
-    'Dirac theory', 'Maxwell theory', 'Light', 'Photon spectra',
-    'Scattering', 'Variations', 'Gauge theory', 'Electroweak',
-    'Gravitation', 'Black holes', 'Horizons', 'Null surfaces',
-    'Area bounds', 'Anti-de Sitter', 'Holography', 'Duality'
+    'Linear algebra', 'Matrices', 'Operators', 'Quantization',
+    'Quantum laws', 'Quantum states', 'Spacetime', 'Particles',
+    'Geometry', 'Entropy', 'Information', 'Coding',
+    'Entanglement', 'Spin', 'Quantum fields', 'Field theory',
+    'Electrodynamics', 'Interactions', 'Gauge fields', 'Mass and curvature',
+    'Gravitation', 'Black holes', 'Area bounds', 'Holography',
+    'Duality'
   ];
   function headings(P) {
     const groups = new Map();

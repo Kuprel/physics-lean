@@ -56,10 +56,10 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   });
 });
 
-test('M1 through M256 follow the reading order and each proof has one subject heading', () => {
+test('M1 through M150 follow the reading order and each proof has one subject heading', () => {
   const codes = new Map(nodes.map(n => [n.id, n.code]));
   const ordered = Object.values(L.rows).flat().filter(b => b.math).map(b => codes.get(b.id));
-  assert.deepEqual(ordered, Array.from({ length: 256 }, (_, i) => 'M' + (i + 1)));
+  assert.deepEqual(ordered, Array.from({ length: 150 }, (_, i) => 'M' + (i + 1)));
   for (const n of nodes.filter(n => n.code.startsWith('M'))) {
     for (const id of n.d) {
       const prerequisite = codes.get(id);
@@ -90,7 +90,7 @@ test('the mathematical results form the center and all questions share one headi
     }
   }
   const headings = L.headings.filter(h => h.openKind);
-  assert.deepEqual(headings.map(h => h.name), ['Questions']);
+  assert.deepEqual(headings.map(h => h.name), ['Unsolved']);
   assert.equal(headings[0].cx, L.W / 2);
   assert.ok(headings[0].ids.every(id => L.byId[id].y + L.byId[id].h < headings[0].y));
 });

@@ -250,7 +250,7 @@ test('open and solved questions share a centered row with a label below', () => 
   const labels = headings.filter(h => h.openKind);
   assert.equal(labels.length, 1);
   const [label] = labels;
-  assert.equal(label.name, 'Questions');
+  assert.equal(label.name, 'Unsolved');
   assert.equal(label.cx, W / 2);
   assert.equal(row[0].cx + row.at(-1).cx, W);
   assert.ok(label.y > row[0].y + row[0].h && label.y + label.h <= H);

@@ -4,16 +4,14 @@ window.MAP_BRANCHES = [
     "title": "Linear algebra",
     "landmarks": {
       "hermitian-spectral-theorem": "Eigenbasis",
-      "invariant-inner-product": "Haar average",
       "gram-extension": "Matching inner products",
+      "invariant-inner-product": "Haar average",
       "hermitian-decomposition": "Matrix split",
       "haar-invariance": "Haar symmetry"
     },
     "more": [
-      "hermitian-dimensions",
       "bit-state-ball",
-      "matrix-differentiation",
-      "differentiate-integrals"
+      "matrix-differentiation"
     ]
   },
   {
@@ -22,11 +20,11 @@ window.MAP_BRANCHES = [
       "positive-trace-pairing": "Trace pairing",
       "orthogonal-mixture": "Projector sum",
       "positive-differences": "Differences of positive states",
-      "multiplicative-power-law": "Power laws",
-      "unitary-logarithm": "Unitary log"
+      "unitary-logarithm": "Unitary log",
+      "kraus-positivity": "Kraus positivity"
     },
     "more": [
-      "kraus-positivity",
+      "multiplicative-power-law",
       "hermitian-exponential",
       "special-unitary-log",
       "partial-trace-spectra",
@@ -37,50 +35,40 @@ window.MAP_BRANCHES = [
   {
     "title": "Operators",
     "landmarks": {
+      "stone-unitary-group": "Stone theorem",
+      "unitary-self-adjoint": "Self-adjoint generator",
       "orbit-integral": "Orbit integral",
       "dense-generator": "Dense domain",
-      "unitary-self-adjoint": "Self-adjoint generator",
-      "spectral-continuity": "Spectral continuity",
-      "stone-unitary-group": "Stone theorem"
+      "uncertainty-relation": "Uncer­tainty"
     },
     "more": [
-      "robertson-inequality",
-      "uncertainty-relation",
+      "spectral-continuity",
       "from-clock-readings"
     ]
   },
   {
     "title": "Canonical motion",
     "landmarks": {
-      "schrodinger-regularity": "Weyl continuity",
-      "schrodinger-irreducibility": "Weyl irreducibility",
       "stone-von-neumann": "Stone–von Neumann theorem",
       "weyl-propagator": "Canonical quantization",
-      "dyson-convergence": "Convergence of driven states"
+      "schrodinger-wave-equation": "Schrödinger evolution in L²",
+      "schrodinger-regularity": "Weyl continuity",
+      "schrodinger-irreducibility": "Weyl irreducibility"
     },
     "more": [
-      "schrodinger-wave-equation",
-      "dyson-expansion",
-      "adiabatic-evolution",
-      "unitary-schrodinger",
-      "position-momentum-uncertainty",
       "schrodinger-evolution"
     ]
   },
   {
     "title": "Time and clocks",
     "landmarks": {
-      "probability-clock": "Time from probabilities",
       "stationary-clock-test": "When a clock has a Hamiltonian",
-      "event-reconstruction": "Plane wave reconstruction",
       "affine-lorentz-transformations": "From worldlines to Poincaré maps",
-      "stationary-time-law": "Time shifts"
+      "relay-cone": "Relaying light signals",
+      "inertial-frame-action": "Frame changes preserve causality"
     },
     "more": [
-      "relay-cone",
-      "invariant-speed",
-      "forward-influence-cone",
-      "inertial-frame-action"
+      "forward-influence-cone"
     ]
   },
   {
@@ -88,68 +76,58 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "tensor-product-multiplication": "Tensor multiplication",
       "tensor-product-adjoint": "Tensor adjoint",
-      "pauli-orthogonality": "Pauli orthogonality",
       "pauli-basis": "Pauli basis",
-      "two-qubits": "Two qubits"
+      "two-qubits": "Two qubits",
+      "finite-quantum-reconstruction": "Finite quantum reconstruction"
     },
     "more": [
+      "pauli-orthogonality",
       "pair-gate-routing",
       "unitary-controls",
       "shared-qubit-registers",
-      "universal-two-qubit-interactions",
-      "two-qubit-reversible-group",
       "qubit-register-reconstruction",
-      "pair-control-extension",
-      "finite-quantum-reconstruction",
-      "quantum-reconstruction-model"
+      "pair-control-extension"
     ]
   },
   {
     "title": "Local tests",
     "landmarks": {
-      "repeatable-projection": "Repeatable measurement",
-      "product-preparation-basis": "Product bases",
       "projective-measurement": "Repeatability and the Lüders rule",
       "quantum-channel-representations": "The channel criterion",
-      "lindblad-dynamics": "Lindblad flow"
+      "lindblad-dynamics": "Lindblad flow",
+      "fidelity-contraction": "Fidelity and distance",
+      "pair-trace-rule": "Born rule"
     },
     "more": [
       "deterministic-reference",
-      "channel-distance",
-      "fidelity-contraction",
-      "perfect-readout-capacity",
-      "pair-trace-rule"
+      "perfect-readout-capacity"
     ]
   },
   {
     "title": "Entropy",
     "landmarks": {
       "spectral-entropy": "Eigen entropy",
+      "entropy-chain-rule": "Entropy chain rule",
       "relative-entropy-positive": "Relative entropy",
       "shannon-maximum": "Entropy bound",
-      "klein-inequality": "Klein bound",
-      "diagonal-entropy": "Diagonal bound"
+      "klein-inequality": "Klein bound"
     },
     "more": [
+      "diagonal-entropy",
       "matrix-purification",
       "classical-subadditivity",
-      "entropy-chain-rule",
       "gibbs-entropy-maximum"
     ]
   },
   {
     "title": "Correlations",
     "landmarks": {
-      "matrix-subadditivity": "Trace entropy",
-      "matrix-entropy-triangle": "Entropy gap",
+      "matrix-strong-subadditivity": "Matrix entropy",
+      "equal-trace-entropies": "Equal entropies",
       "mutual-divergence": "Mutual information as divergence",
-      "product-relative-entropy": "Product divergence",
-      "matrix-strong-subadditivity": "Matrix entropy"
+      "quantum-free-energy": "Free energy"
     },
     "more": [
-      "equal-trace-entropies",
-      "quantum-free-energy",
-      "boltzmann-entropy-production",
       "strong-subadditivity"
     ]
   },
@@ -158,29 +136,28 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "holevo-bound": "The Holevo bound",
       "quantum-pinsker": "Quantum Pinsker inequality",
-      "schumacher-compression": "Source coding",
       "fano-inequality": "Fano’s inequality",
-      "entropy-continuity": "Entropy continuity"
+      "relative-entropy-data-processing": "Data processing",
+      "petz-recovery": "Petz recovery"
     },
     "more": [
-      "relative-entropy-data-processing",
-      "petz-recovery",
-      "entropic-uncertainty"
+      "schumacher-compression",
+      "entropy-continuity"
     ]
   },
   {
     "title": "Entanglement",
     "landmarks": {
       "quantum-broadcasting": "No cloning",
-      "locc-entanglement": "Cannot entangle",
       "no-signalling": "No signal",
       "quantum-error-correction": "Five-qubit code",
-      "classical-chsh": "Classical CHSH bound"
+      "singlet-chsh-violation": "Optimal CHSH for a noisy singlet",
+      "schmidt-majorization": "Nielsen’s theorem"
     },
     "more": [
-      "singlet-chsh-violation",
+      "locc-entanglement",
+      "classical-chsh",
       "gisin-theorem",
-      "schmidt-majorization",
       "quantum-erasure-capacity",
       "tsirelson-bound"
     ]
@@ -188,19 +165,16 @@ window.MAP_BRANCHES = [
   {
     "title": "Space and time",
     "landmarks": {
-      "massive-little-group": "The massive little group",
       "minkowski-polarization": "Intervals fix inner products",
+      "mass-shell": "The mass shell",
       "lorentz-double-cover": "The spin double cover",
       "joint-momentum-measure": "Joint spectral measure",
-      "mass-shell": "The mass shell"
+      "positive-energy-classification": "Particle classification"
     },
     "more": [
-      "inertial-frame-transformations",
-      "mass-central-charge",
-      "projective-poincare-lift",
+      "massive-little-group",
       "repeatability-positivity",
-      "positive-energy-spectrum",
-      "positive-energy-classification"
+      "positive-energy-spectrum"
     ]
   },
   {
@@ -208,28 +182,25 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "particle-representation-equivalence": "Mass and spin determine the model",
       "spin-quantization": "Spin and rotations",
-      "half-integer-helicity": "Helicity labels",
       "particle-exchange-classification": "Exchange signs",
-      "free-spin-statistics": "Spinor exchange at spacelike points"
+      "pauli-exclusion": "Pauli exclusion",
+      "general-spin-statistics": "Spin and statistics"
     },
     "more": [
-      "particle-irreducibility",
-      "pauli-exclusion",
-      "positive-energy-families",
-      "general-spin-statistics"
+      "particle-irreducibility"
     ]
   },
   {
-    "title": "Fock space",
+    "title": "Quantum matter",
     "landmarks": {
       "fock-commutator": "Canonical commutators",
-      "fock-occupation-basis": "Occupation vectors",
-      "fock-schrodinger": "Many-particle Schrödinger law",
-      "lattice-dynamics": "Lattice evolution",
-      "fermi-gas-limits": "Cold Fermi gas"
+      "free-dirac-evolution": "Free Dirac operator",
+      "hydrogen-spectrum": "Bound hydrogen energies",
+      "kitaev-supersymmetry-restoration": "Kitaev chain bounds",
+      "dirac-clifford": "Clifford relations"
     },
     "more": [
-      "kitaev-supersymmetry-restoration"
+      "electron-shells"
     ]
   },
   {
@@ -237,143 +208,58 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "wightman-reconstruction": "Vacuum reconstruction",
       "vacuum-cyclicity": "Local vacuum cyclicity",
-      "klein-gordon-packets": "Klein-Gordon wave packets",
-      "positive-kernel-exponential": "Kernel exp",
-      "scalar-vacuum-correlator": "Scalar vacuum correlator"
-    },
-    "more": [
-      "scalar-wedge-vacuum",
-      "free-lattice-field",
-      "detector-covariance"
-    ]
-  },
-  {
-    "title": "Scalar field",
-    "landmarks": {
-      "quartic-stability": "Quartic stability",
+      "scalar-wedge-vacuum": "A Gaussian vacuum",
       "time-reflection-positivity": "Reflection positivity",
-      "time-generator": "Hamiltonian graphs",
-      "timelike-mass-gap": "Timelike gap",
-      "scalar-mass-shell": "Mass shell bound"
+      "quartic-scalar-field": "Quartic field"
     },
     "more": [
-      "connected-four-point",
-      "vacuum-clustering",
-      "boost-ward-identity",
-      "quartic-scalar-field"
-    ]
-  },
-  {
-    "title": "Dirac theory",
-    "landmarks": {
-      "dirac-clifford": "Clifford relations",
-      "free-dirac-evolution": "Free Dirac operator",
-      "electron-g-factor": "Dirac g factor",
-      "electron-shells": "Shell capacity",
-      "hydrogen-spectrum": "Bound hydrogen energies"
-    },
-    "more": [
-      "dirac-mass-shell",
-      "dirac-cauchy-flux",
-      "electromagnetic-form-factors"
+      "scalar-vacuum-correlator",
+      "quartic-stability",
+      "detector-covariance"
     ]
   },
   {
     "title": "Maxwell theory",
     "landmarks": {
       "gauge-invariant-strength": "Gauge-invariant field strength",
-      "flat-spacetime-maxwell": "Selecting the Maxwell operator",
-      "curved-spacetime-maxwell": "Maxwell on curved space",
-      "maxwell-action": "Maxwell stress from the action",
-      "retarded-maxwell": "Retarded fields"
-    },
-    "more": [
-      "maxwell-geometric-optics",
-      "light-ray-geodesics"
-    ]
-  },
-  {
-    "title": "Photons",
-    "landmarks": {
+      "retarded-maxwell": "Retarded fields",
       "quantized-maxwell-field": "The free quantum Maxwell field",
       "spacelike-commutation": "Spacelike commutation",
-      "massless-mode-criterion": "Static and massless modes",
-      "one-photon-coulomb-law": "The Coulomb potential",
-      "photon-packet-construction": "Both helicities"
+      "one-photon-coulomb-law": "The Coulomb potential"
     },
     "more": [
-      "quantum-maxwell-equation",
-      "photon-clustering",
+      "massless-mode-criterion",
       "free-light-mode"
-    ]
-  },
-  {
-    "title": "Photon spectra",
-    "landmarks": {
-      "photon-vacuum-ray": "A unique vacuum ray",
-      "photon-spectrum-band": "One photon versus two",
-      "photon-spectrum": "The full forward light cone",
-      "photon-positive-energy": "Positive energy for every observer"
-    },
-    "more": [
-      "photon-hamiltonian"
-    ]
-  },
-  {
-    "title": "QED",
-    "landmarks": {
-      "quantum-electrodynamics": "Gauge symmetry of Maxwell-Dirac",
-      "ward-takahashi": "Ward-Takahashi",
-      "optical-theorem": "Optical theorem",
-      "perturbative-wick": "Wick expansion",
-      "klein-nishina": "Klein-Nishina law"
-    },
-    "more": [
-      "maxwell-static-exchange",
-      "yukawa-range",
-      "qed-renormalization",
-      "fine-structure-constant",
-      "electric-repulsion-gravitational-attraction"
     ]
   },
   {
     "title": "Scattering",
     "landmarks": {
-      "charge-conservation": "Soft gauge shifts and charge",
-      "universal-gravitational-coupling": "Universal coupling",
-      "soft-emission-factor": "Soft emission",
-      "dirac-soft-photon-emission": "Dirac photon residue"
+      "quantum-electrodynamics": "Gauge symmetry of Maxwell-Dirac",
+      "ward-takahashi": "Ward-Takahashi",
+      "optical-theorem": "Optical theorem",
+      "perturbative-wick": "Wick expansion",
+      "universal-gravitational-coupling": "Universal coupling"
     },
     "more": [
-      "charge-lie-algebra"
-    ]
-  },
-  {
-    "title": "Variations",
-    "landmarks": {
-      "euler-lagrange-noether": "Noether’s identity",
-      "stationary-integrals": "Stationarity",
-      "first-variation": "Variation",
-      "phase-charge": "Phase generator",
-      "local-phase-invariance": "Local phase invariance"
-    },
-    "more": [
-      "geodesic-motion",
-      "lorentz-force"
+      "fine-structure-constant",
+      "electric-repulsion-gravitational-attraction",
+      "charge-conservation"
     ]
   },
   {
     "title": "Gauge theory",
     "landmarks": {
-      "hall-conductance": "Hall conductance",
+      "euler-lagrange-noether": "Noether’s identity",
       "wilson-lattice": "Wilson loops at small scale",
       "yang-mills-equations": "Yang-Mills from the action",
-      "flux-quantization": "Flux quantization",
-      "brst-identity": "BRST nilpotence"
+      "brst-identity": "BRST nilpotence",
+      "wilson-area-expansion": "Wilson area law"
     },
     "more": [
-      "wilson-area-expansion",
-      "gauge-vertices"
+      "first-variation",
+      "stationary-integrals",
+      "hall-conductance"
     ]
   },
   {
@@ -382,25 +268,23 @@ window.MAP_BRANCHES = [
       "charge-quantization-from-anomalies": "Charge values from flux",
       "anomaly-traces": "Anomaly traces",
       "higgs-potential": "The quartic Higgs potential",
-      "electroweak-masses-and-mixing": "The massless gauge direction",
-      "weak-doublet-charges": "Weak multiplet charges"
+      "electroweak-masses-and-mixing": "The massless gauge direction"
     },
     "more": [
-      "chiral-measure-invariance",
-      "neutral-yukawa-couplings",
       "gauge-anomaly-cancellation"
     ]
   },
   {
     "title": "Curvature",
     "landmarks": {
+      "geodesic-motion": "Geodesic motion",
       "levi-civita": "Levi-Civita",
       "bianchi-identities": "First Bianchi",
       "contracted-bianchi": "Contraction",
-      "einstein-tensor-conservation": "Einstein tensor conservation",
-      "curvature-bianchi": "Cyclic sum"
+      "einstein-tensor-conservation": "Einstein tensor conservation"
     },
     "more": [
+      "curvature-bianchi",
       "einstein-from-ricci",
       "ricci-symmetry"
     ]
@@ -410,31 +294,14 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "natural-gravity-tensors": "Natural gravity tensors",
       "einstein-equation-from-action": "Local metric variation",
-      "gravitational-boundary-action": "Boundary action",
       "physical-wave-polarizations": "Two wave modes",
-      "einstein-initial-data": "Einstein constraints"
+      "spherical-vacuum": "Spherical vacuum geometry",
+      "schwarzschild-vacuum": "Schwarzschild metric"
     },
     "more": [
       "planck-energy",
-      "adm-mass",
-      "einstein-tensor-linearization",
-      "linearized-einstein-equation",
       "collider-response-scale",
       "planck-units"
-    ]
-  },
-  {
-    "title": "Black holes",
-    "landmarks": {
-      "spherical-vacuum": "Spherical vacuum geometry",
-      "schwarzschild-vacuum": "Schwarzschild metric",
-      "schwarzschild-radius": "Trapped directions",
-      "schwarzschild-photon-sphere": "Photon sphere",
-      "light-bending": "Light bending"
-    },
-    "more": [
-      "schwarzschild-orbits",
-      "perihelion-advance"
     ]
   },
   {
@@ -444,73 +311,39 @@ window.MAP_BRANCHES = [
       "hawking-temperature": "Hawking temperature",
       "black-hole-area-entropy": "Area entropy",
       "jacobson-einstein-equation": "Einstein from Clausius",
-      "horizon-temperature": "Unruh temperature"
+      "light-sheet-entropy-bound": "Radiation on a light sheet"
     },
     "more": [
-      "stationary-horizon-geometry",
-      "temperature-period",
       "null-geodesic-focusing",
       "kms-boundary-condition",
       "horizon-qubit-scale"
     ]
   },
   {
-    "title": "Null surfaces",
-    "landmarks": {
-      "light-sheet-entropy-bound": "Radiation on a light sheet",
-      "null-geodesic-deviation": "Null ray deviation",
-      "bekenstein-bound": "Bekenstein bound",
-      "diagonal-null-energy": "Diagonal QNEC",
-      "stationary-null-focusing": "Null focusing"
-    },
-    "more": [
-      "null-generator",
-      "scalar-null-entropy",
-      "null-slab-entropy"
-    ]
-  },
-  {
     "title": "Area bounds",
     "landmarks": {
+      "bekenstein-bound": "Bekenstein bound",
+      "diagonal-null-energy": "Diagonal QNEC",
       "quantum-area-bound": "A noisy code on a light sheet",
       "trace-decoupling": "Quantum decoupling",
-      "ryu-takayanagi": "The replica area formula",
-      "boundary-privacy": "Privacy and reconstruction",
-      "holographic-entropy": "Complementary reconstruction"
+      "ryu-takayanagi": "The replica area formula"
     },
     "more": [
-      "entropy-to-record-count",
-      "one-bit-area",
-      "imperfect-decoding-entropy"
-    ]
-  },
-  {
-    "title": "Anti-de Sitter",
-    "landmarks": {
-      "anti-de-sitter-metric": "The AdS connection",
-      "ads-einstein-equation": "AdS solves Einstein’s equation",
-      "ads-scalar-modes": "AdS scalar threshold",
-      "btz-state-count": "BTZ entropy from modes",
-      "rotating-btz-black-hole": "Rotating BTZ"
-    },
-    "more": [
-      "brown-henneaux-central-charge",
-      "cardy-btz-entropy",
-      "hawking-page-transition"
+      "boundary-privacy",
+      "entropy-to-record-count"
     ]
   },
   {
     "title": "Holography",
     "landmarks": {
-      "holographic-relative-entropy": "Two-sided recovery",
-      "edge-dimension": "Edge dimension",
-      "ads-interval-entropy": "AdS interval entropy",
-      "thermofield-mirror": "Thermal mirror",
-      "finite-recovery-tests": "A finite test for recovery"
+      "btz-state-count": "BTZ entropy from modes",
+      "brown-henneaux-central-charge": "Central charge",
+      "holographic-entropy": "Complementary reconstruction",
+      "ads-einstein-equation": "AdS solves Einstein’s equation",
+      "holographic-relative-entropy": "Two-sided recovery"
     },
     "more": [
-      "vacuum-dictionary",
-      "cyclic-dictionary"
+      "anti-de-sitter-metric"
     ]
   },
   {
@@ -523,9 +356,7 @@ window.MAP_BRANCHES = [
       "droplet-reconstruction": "Droplet recovery"
     },
     "more": [
-      "closed-field-reconstruction",
-      "analytic-dictionary",
-      "dense-field-dictionary"
+      "vacuum-dictionary"
     ]
   }
 ];
