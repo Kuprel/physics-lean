@@ -11,7 +11,7 @@ window.MAP_BRANCHES = [
     },
     "more": [
       "bit-state-ball",
-      "determinant-recovery"
+      "fractional-negative-type"
     ]
   },
   {
@@ -92,6 +92,7 @@ window.MAP_BRANCHES = [
       "tensor-product-multiplication": "Tensor multiplication",
       "tensor-product-adjoint": "Tensor adjoint",
       "pauli-basis": "Pauli basis",
+      "two-qubits": "Two qubits",
       "finite-quantum-reconstruction": "Finite quantum reconstruction"
     },
     "more": [
@@ -165,7 +166,7 @@ window.MAP_BRANCHES = [
       "thermal-boson-occupation": "Bose occupation"
     },
     "more": [
-      "hawking-temperature"
+      "kms-boundary-condition"
     ]
   },
   {
@@ -242,7 +243,8 @@ window.MAP_BRANCHES = [
       "fock-commutator": "Canonical commutators",
       "free-dirac-evolution": "Free Dirac operator",
       "hydrogen-spectrum": "Bound hydrogen energies",
-      "kitaev-supersymmetry-restoration": "Kitaev chain bounds"
+      "kitaev-supersymmetry-restoration": "Kitaev chain bounds",
+      "boson-species": "Boson packets by species"
     },
     "more": [
       "dirac-clifford"
@@ -334,11 +336,9 @@ window.MAP_BRANCHES = [
       "physical-wave-polarizations": "Two wave modes",
       "schwarzschild-vacuum": "Schwarzschild metric",
       "orbit-metric": "Metric from orbiting clocks",
-      "jacobi-clock-bound": "Jacobi clock bound"
+      "three-constant-recovery": "Three constants from two clocks"
     },
     "more": [
-      "moving-clock-density",
-      "three-constant-recovery",
       "planck-energy",
       "heavy-sector-response",
       "collider-response-scale",
@@ -349,9 +349,10 @@ window.MAP_BRANCHES = [
     "title": "Horizons",
     "landmarks": {
       "raychaudhuri": "Raychaudhuri’s equation",
-      "light-sheet-entropy-bound": "Radiation on a light sheet",
+      "hawking-temperature": "Hawking temperature",
       "black-hole-area-entropy": "Area entropy",
-      "jacobson-einstein-equation": "Einstein from Clausius"
+      "jacobson-einstein-equation": "Einstein from Clausius",
+      "light-sheet-entropy-bound": "Radiation on a light sheet"
     },
     "more": [
       "horizon-qubit-scale"
@@ -361,49 +362,25 @@ window.MAP_BRANCHES = [
     "title": "Area bounds",
     "landmarks": {
       "bekenstein-bound": "Bekenstein bound",
+      "quantum-area-bound": "A noisy code on a light sheet",
       "stationary-null-focusing": "Null focusing",
-      "boundary-privacy": "Privacy and reconstruction",
-      "entropy-to-record-count": "Decoding with errors"
+      "trace-decoupling": "Quantum decoupling"
     },
     "more": [
-      "holographic-entropy"
+      "boundary-privacy",
+      "entropy-to-record-count"
     ]
   },
   {
     "title": "Holography",
     "landmarks": {
       "btz-state-count": "BTZ entropy from modes",
-      "finite-holography": "Finite-rank holography",
-      "vacuum-dictionary": "Matching vacuum responses",
-      "ads-slice-geometry": "AdS slice geometry"
+      "holographic-entropy": "Complementary reconstruction",
+      "ads-slice-geometry": "AdS slice geometry",
+      "vacuum-dictionary": "Matching vacuum responses"
     },
     "more": [
-      "singlet-four-point"
-    ]
-  },
-  {
-    "title": "Droplet measurements",
-    "landmarks": {
-      "moment-ratio-order": "Moment ratios",
-      "squared-ratio-remainder": "Squared ratio bound",
-      "droplet-moment-threshold": "Moment fits",
-      "finite-height-resolution": "Probe height"
-    },
-    "more": [
-      "droplet-reconstruction"
-    ]
-  },
-  {
-    "title": "Scalar probes",
-    "landmarks": {
-      "fitted-signal-order": "Order of fitted signals",
-      "fractional-negative-type": "Strict negative type",
-      "return-table-rigidity": "Return table rigidity",
-      "scalar-resolution": "Scalar resolution"
-    },
-    "more": [
-      "three-return-clock",
-      "six-state-geometry"
+      "return-table-rigidity"
     ]
   },
   {
@@ -412,10 +389,11 @@ window.MAP_BRANCHES = [
       "oscillator-unitary": "Matrix and fermion states",
       "scalar-cylinder-unitary": "Scalar correspondence",
       "bmn-two-loop": "Spin chain and string",
-      "euclidean-reconstruction": "Imaginary-time reconstruction"
+      "euclidean-reconstruction": "Imaginary-time reconstruction",
+      "finite-holography": "Finite-rank holography"
     },
     "more": [
-      "balanced-permutations"
+      "droplet-reconstruction"
     ]
   }
 ];

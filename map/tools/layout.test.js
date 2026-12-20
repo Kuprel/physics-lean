@@ -45,8 +45,8 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   const codes = Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s));
   assert.equal(open.length, codes.length);
   assert.deepEqual(open.filter(b => b.k === 'pr').map(b => b.openCode),
-    ['U6', 'U24', 'U25', 'U26', 'U27', 'U28', 'U29', 'U30', 'U31']);
-  assert.equal(open.filter(b => b.k === 'op').length, 22);
+    ['U6']);
+  assert.equal(open.filter(b => b.k === 'op').length, 31);
   assert.equal(open[0].cx + open.at(-1).cx, L.W);
   open.forEach((b, i) => {
     assert.equal(b.openCode, codes[i]);

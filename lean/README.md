@@ -117,18 +117,21 @@ The [Schrödinger equation](math/SchrodingerPDE.lean) and
 [Einstein equation](math/Curvature.lean) have mathematical formulations
 with explicit hypotheses on the models.
 
+The [finite measurement benchmarks](math/HolographyBenchmarks.lean)
+cover the [singlet correction](math/SingletFourPoint.lean),
+[scalar resolution](math/ScalarOptimum.lean), [three clock returns](math/ThreeReturnClock.lean),
+[six-state geometry](math/SixStateGeometry.lean), [moment thresholds](math/DropletThreshold.lean),
+[finite-height resolution](math/RadialResolution.lean), [moving clocks](math/JacobiAmbiguity.lean)
+and [recovery of three constants](math/ThreeConstantRecovery.lean).
+The original Lean names are retained for compatibility with proof checks.
+
 ## Questions and separate builds
 
-All [22 open questions](../todo.txt) are stated in
-[math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). A target
-declaration alone proves nothing. Eight problems on scalar, droplet and clock measurements now
-have proofs of their exact targets, covering the [singlet correction](math/SingletFourPoint.lean)
-(U24), [scalar resolution](math/ScalarOptimum.lean) (U25), [three clock returns](math/ThreeReturnClock.lean)
-(U26), [six-state geometry](math/SixStateGeometry.lean) (U27),
-[moment thresholds](math/DropletThreshold.lean) (U28),
-[finite-height resolution](math/RadialResolution.lean) (U29),
-[moving clocks](math/JacobiAmbiguity.lean) (U30) and
-[recovery of three constants](math/ThreeConstantRecovery.lean) (U31).
+All [31 open questions](../todo.txt) have statements in
+[math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). The new U24–U32
+cover Yang–Mills theory, the AdS/CFT correspondence and gravitational
+concentration. Lean checks each statement as a proposition. Constructing
+the specified models and proving the claims remain open.
 
 [U6](math/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site

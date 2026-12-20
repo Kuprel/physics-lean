@@ -96,7 +96,7 @@
     'Coding', 'Entanglement', 'Nonlocality', 'Fields and matter',
     'Maxwell theory', 'Scattering', 'Interactions', 'Gauge fields',
     'Curvature', 'Gravitation', 'Black holes', 'Area bounds',
-    'Horizons', 'Holography', 'Reconstruction', 'Duality'
+    'Holography', 'State recovery', 'Reconstruction', 'Duality'
   ];
   function headings(P) {
     const groups = new Map();

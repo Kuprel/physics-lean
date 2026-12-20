@@ -9,8 +9,9 @@
     id: 'problems', order: 6, short: 'Lean checks for U problems',
     title: ({ model }) => 'Verification of ' + window.MapIds.codeRange(problems(model), 'U'),
     lede({ model }) {
-      const all = problems(model), solved = all.filter(n => n.solved).length;
-      return 'Lean verified ' + solved + ' proofs and checked the statements of ' + (all.length - solved) +
+      const all = problems(model), solved = all.filter(n => n.solved);
+      const proofs = solved.length === 1 ? 'the proof of ' + solved[0].code : solved.length + ' proofs';
+      return 'Lean verified ' + proofs + ' and checked the statements of ' + (all.length - solved.length) +
         ' open problems. Select a title for its mathematical definition or a source link for the exact Lean declaration.';
     },
     render(el, { model, status }) {

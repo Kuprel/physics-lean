@@ -139,7 +139,7 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
   for (const [id, [ref, title]] of Object.entries(archived)) {
     assert.ok(!byId[id] && !active.has(ref), id);
     assert.ok(!ctx.window.MAP_REGISTRY[ref.split(':')[1]], id);
-    assert.doesNotMatch(title, /^[MP]\d+\b/);
+    assert.doesNotMatch(title, /^[MPU]\d+\b/);
     assert.ok(refs.has(ref) && title, ref);
     for (const prefix of ['', 'proofs/', 'research/', 'theorems/'])
       assert.equal(resolve(prefix + id, byId, topics), 'theorems/' + id);
@@ -154,8 +154,8 @@ test('Fano’s inequality uses the entropy chain rule regardless of its current 
 test('M1–M128 are distinct from solved and open U numbers', () => {
   assert.equal(codeRange(nodes, 'M'), 'M1–M128');
   assert.equal(codeRange(nodes, 'P'), 'P1–P64');
-  assert.equal(codeRange(nodes, 'U'), 'U1–U31');
-  assert.equal(codeRange(nodes.filter(n => n.k === 'op'), 'U'), 'U1–U5, U7–U23');
+  assert.equal(codeRange(nodes, 'U'), 'U1–U32');
+  assert.equal(codeRange(nodes.filter(n => n.k === 'op'), 'U'), 'U1–U5, U7–U32');
   const id = 'kitaev-supersymmetry-restoration', n = byId[id];
   assert.equal(n.code, 'U6');
   assert.ok(n.solved && n.k === 'pr' && !n.target);
@@ -168,27 +168,41 @@ test('M1–M128 are distinct from solved and open U numbers', () => {
   assert.equal(n.mainProof, 'math/KitaevStrict:Theory.KitaevStrict.first_zero_target');
   assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
   assert.ok(!tasks.some(t => t.id === id));
-  assert.equal(status.history.at(-1).todoUnsolved, 22);
-  for (const [code, slug, proof] of [
-    ['U24', 'singlet-four-point', 'math/SingletFourPoint:Theory.SingletFour.solution'],
-    ['U25', 'scalar-resolution', 'math/ScalarOptimum:Theory.ScalarSeparation.solution'],
-    ['U26', 'three-return-clock', 'math/ThreeReturnClock:Theory.ThreeReturns.solution'],
-    ['U27', 'six-state-geometry', 'math/SixStateGeometry:Theory.SixStateGeometry.solution'],
-    ['U28', 'droplet-moment-threshold', 'math/DropletThreshold:Theory.Droplet.MomentFit.solution'],
-    ['U29', 'finite-height-resolution', 'math/RadialResolution:Theory.RadialEnvelope.solution'],
-    ['U30', 'moving-clock-density', 'math/JacobiAmbiguity:Theory.JacobiBounds.solution'],
-    ['U31', 'three-constant-recovery', 'math/ThreeConstantRecovery:Theory.ExpandingHistory.solution']
-  ]) {
-    const node = byId[slug];
-    assert.equal(resolve(code, byId, topics), slug);
-    assert.equal(node.mainProof, proof);
-    assert.ok(node.solved && node.k === 'pr' && !node.target);
-    assert.ok(!tasks.some(t => t.id === slug));
-  }
+  assert.equal(status.history.at(-1).todoUnsolved, 31);
+  assert.deepEqual(Array.from(nodes.filter(m => m.solved), m => m.code), ['U6']);
   assert.equal(resolve(n.code, byId, topics), id);
   assert.equal(resolve('theorems/' + n.code, byId, topics), 'theorems/' + id);
   for (const key of ['U6', 'u6', '@U6']) {
     assert.equal(resolve(resultCode(key), byId, topics), id);
+  }
+});
+
+test('completed finite models remain accessible separately from the new open statements', () => {
+  const proofs = new Set(ctx.window.MAP_THEOREMS.map(t => t[0]));
+  const targets = read('lean/math/UnsolvedTargets.lean');
+  for (const [slug, name] of [
+    ['singlet-four-point', 'singletFourPoint'],
+    ['scalar-resolution', 'scalarResolution'],
+    ['three-return-clock', 'threeReturnClock'],
+    ['six-state-geometry', 'sixStateGeometry'],
+    ['droplet-moment-threshold', 'dropletMomentThreshold'],
+    ['finite-height-resolution', 'finiteHeightResolution'],
+    ['moving-clock-density', 'movingClockDensity'],
+    ['three-constant-recovery', 'threeConstantRecovery']
+  ]) {
+    const proof = byId[slug]?.mainProof || archived[slug]?.[0];
+    assert.ok(proofs.has(proof), slug);
+    assert.ok(!targets.includes('def ' + name + ' '), name);
+    assert.ok(!tasks.some(t => t.id === slug));
+    if (byId[slug]) assert.match(byId[slug].code, /^M\d+$/);
+  }
+  for (let i = 24; i <= 32; ++i) {
+    const code = 'U' + i;
+    const q = byId[resolve(code, byId, topics)];
+    assert.equal(q.k, 'op', code);
+    assert.ok(q.math && q.notation && !q.solved && !q.mainProof, code);
+    assert.equal(q.targetRef, 'math/UnsolvedTargets:UnsolvedTargets.' + q.target);
+    assert.ok(ctx.window.MAP_DECLS[q.targetRef].signature, code);
   }
 });
 

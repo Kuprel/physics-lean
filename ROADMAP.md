@@ -133,9 +133,9 @@ give lower bounds on correlations, coherence and the free energy excess
 in a product energy basis. The [thermal cutoff estimates](lean/math/ModeCutoff.lean)
 also give a [finite test of horizon regularity](lean/math/HorizonCutoff.lean).
 
-The [22 unsolved questions](todo.txt) retain their original numbers
-U1–U5 and U7–U23. Green borders mark the proved [Kitaev chain
-bounds](docs/KitaevLimit.md) at U6 and the eight results U24–U31.
+The [31 unsolved questions](todo.txt) are U1–U5 and U7–U32.
+A green border marks the proved [Kitaev chain bounds](docs/KitaevLimit.md)
+at U6, the only solved result in the Unsolved row.
 The [mathematical targets](lean/math/UnsolvedTargets.lean) include U18,
 the Yang–Mills mass gap. The separate
 [Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
@@ -415,7 +415,7 @@ identical correlations.
 ## Proof map
 
 The [registry](lean/results.tsv) selects 128 M results, 64 P results
-and nine solved questions (U6 and U24–U31) across 31 topics. Each review starts from
+and the proved Kitaev bounds (U6) across 29 topics. Each review starts from
 all public proofs in the indexed math library. The [ranking script](lean/checks/results.py)
 counts how many other proofs and modules use each result and how many
 earlier results it brings together. The final choice also weighs connections
@@ -450,42 +450,26 @@ $0.457<a_*<1/2-\varepsilon$ with $\varepsilon=10^{-6}$ and
 [zero density on the entire final interval](lean/math/KitaevRestoration.lean#L617-L623)
 $[1/2-\varepsilon,1/2]$. It requires no assumption of a single transition.
 
-[U24](lean/math/SingletFourPoint.lean) gives the exact connected correction
-to a singlet four-point function. [U25](lean/math/ScalarOptimum.lean)
-gives the sharp error threshold and unique optimal separation for a scalar
-return. [U26](lean/math/ThreeReturnClock.lean) recovers a clock from three
-returns. [U27](lean/math/SixStateGeometry.lean) recovers the dimension and
-distances from six states and exhibits an ambiguity for five.
+The [finite measurement benchmarks](lean/math/HolographyBenchmarks.lean)
+are part of the mathematics library. All eight proofs remain in the
+catalogue. At M104, [two clocks](lean/math/ThreeConstantRecovery.lean)
+recover matter coupling, the vacuum term and curvature with a uniform
+error bound even when the two fits use different event times.
+The [rigidity theorem](lean/math/ShellRigidity.lean) at M119 supports
+both the three-return and six-state results. It uses the
+[strict negative type theorem](lean/math/FractionalGram.lean) at M114.
 
-[U28](lean/math/DropletThreshold.lean) locates the first failure of a
-common positive moment fit at rank seven, or rank 26 with only two readings.
-[U29](lean/math/RadialResolution.lean) bounds the error in the squared
-ratio at finite height and identifies two regimes in which the observation
-intervals must be disjoint or must overlap.
+The [new statements](lean/math/UnsolvedTargets.lean) U24–U29 concern
+localization of odd wall correlations, the infinite-volume limit, the
+lightest scalar glueball, the confining force, large-rank expansions
+and decoupling of heavy matter. U30–U32 ask about the lowest unprotected
+scalar dimension, the count of exact black-hole states and near-trapping
+in five-dimensional AdS. Lean checks the statements of all 31 open
+problems. Their sidebars give the formulas and link to the declarations.
+Only U6 has proof arrows in this row.
 
-[U30](lean/math/JacobiAmbiguity.lean) gives upper and lower bounds of
-the same order for density recovery from two moving clocks.
-
-[U31](lean/math/ThreeConstantRecovery.lean) proves a uniform stability
-bound for recovering three constants from two clocks at three events.
-
-The eight proofs use the following mathematical results.
-
-| Question | Proof dependency |
-| --- | --- |
-| U24 | [M111](lean/math/SingletFourPoint.lean) counts each balanced binary pattern four times among the 24 permutations. |
-| U25 | [M113](lean/math/ScalarSeparation.lean) strictly orders scalar returns at interior points once they agree at the endpoint. |
-| U26 and U27 | [M119](lean/math/ShellRigidity.lean) recovers the exponent and scaled distances from a return table. Its proof uses [M114](lean/math/FractionalGram.lean) on strict negative type. |
-| U28 | [M30](lean/math/DropletMomentOrder.lean) orders the ratios of moments of a positive measure. |
-| U29 | [M108](lean/math/RadialResolution.lean) bounds the quadratic error in a squared ratio. |
-| U30 | [M104](lean/math/JacobiReading.lean) bounds the cubic remainder in a Jacobi clock reading. |
-| U31 | [M117](lean/math/OrderedVolume.lean) bounds the reconstruction error for three linear measurements using a determinant lower bound. |
-
-Only solved U nodes have arrows. Lean checks the statements of the other
-22 questions. Their sidebars link to those statements.
-
-There are 98 links between M results, 143 from M to P, 41 between P
-results and ten from M to solved U nodes. For example, M76
+There are 113 links between M results, 143 from M to P, 41 between P
+results and two from M to U6. For example, M76
 gives the exact noisy singlet threshold and M64 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
 violation to lower bounds on mutual information and coherence.
@@ -506,7 +490,7 @@ node map/tools/routes.js
 node map/tools/status.js
 python3 -B tools/insert_checked.py
 node --test map/tools/*.test.js
-node map/tools/audit.js M56 M66 U6 U24 U25 U26 U27 U28 U29 U30 U31
+node map/tools/audit.js M56 M66 M104 M117 M119 U6
 ```
 
 To export the full graph, run
@@ -556,6 +540,9 @@ hypotheses in the specified models.
 | 11 | Many-body theory and statistical mechanics | Relate local operator identities to energy density, gaps and pairing. | U11, U12 |
 | 12 | Matrix models and geometry | Determine when symmetry survives the order of limits. | U15, U16 |
 | 13 | Quantum fields and holography | Test exact dictionaries with convergent higher correlations beyond Gaussian models. | U13, U17, U23 |
+| 14 | Yang–Mills theory and spectral theory | Control reflection estimates through the continuum and volume limits, then isolate the first mass. | U18, U24–U27, U29 |
+| 15 | Large-rank limits and holography | Estimate large-rank correlations and state counts, and locate spectral extrema at fixed rank. | U23, U28, U30, U31 |
+| 16 | Nonlinear evolution and gravity | Bound scalar concentration up to the first near-trapping event for small smooth data. | U32 |
 
 ## Full roadmap
 
