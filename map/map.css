@@ -110,7 +110,7 @@ button{font:inherit;color:inherit}
 .sw.strict,.pill.strict{border-color:var(--ok);background:var(--ok-wash)}
 .sw:is(.pr,.as,.ci),.pill:is(.pr,.as,.ci){border-color:var(--other);background:var(--other-wash)}
 .sw.op,.pill.op{border-color:var(--open-fill);background:var(--open-fill);color:#fff}
-.sw.solved{border:2px solid var(--proved);border-radius:6px;background:var(--proved-wash)}
+.sw.solved{border:2px solid var(--proved);border-radius:6px;background:var(--map-face,var(--surface))}
 .sw.standard{background:var(--map-face,var(--proved-wash))}
 .sw.strict{background:var(--map-face,var(--ok-wash))}
 .sw.as{border-style:dashed;border-radius:2px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
@@ -278,14 +278,15 @@ main{flex:1 1 auto;min-height:0;display:flex}
 .node.op .shape{fill:var(--map-face,var(--open-fill));stroke:var(--open)}
 .node.op.sel .shape{stroke:var(--ink)}
 #world .node.pr.solved .shape{stroke:var(--proved);stroke-width:2px;vector-effect:non-scaling-stroke}
-#world:not([data-color]) .node.pr.standard.solved .shape{fill:var(--proved-wash)}
+/* Keep solved U numbers outlined even when the M boxes switch to solid fills. */
+#world:not([data-color]) .node.pr.standard.solved .shape{fill:var(--map-face,var(--surface))}
 #world:not([data-color]) .node.pr.standard.solved .copy text.tag{fill:var(--proved);stroke:none}
 #world .node.op .copy text{fill:#fff}
 #world[data-lod="0"] .node:is(.op,.pr) .badge{display:none}
 /* At full-map scale color carries the information that no longer fits
    inside the boxes. Retain distinct outlines and a light label background
    as the short names come into view. */
-#world[data-lod="0"]:not([data-color]) .node.pr.standard .shape{fill:var(--map-face,color-mix(in srgb,var(--proved) 19%,var(--proved-wash)))}
+#world[data-lod="0"]:not([data-color]) .node.pr.standard:where(:not(.solved)) .shape{fill:var(--map-face,color-mix(in srgb,var(--proved) 19%,var(--proved-wash)))}
 #world[data-lod="0"]:not([data-color]) .node.pr.strict .shape{fill:var(--map-face,color-mix(in srgb,var(--ok) 21%,var(--ok-wash)))}
 #world.overview:not([data-color]) .node.pr:where(:not(.solved)) .copy text.tag{fill:white;paint-order:stroke;stroke:#101d2bc9;stroke-width:.08em;stroke-linejoin:round}
 #world.overview:not([data-color]) .node.pr.standard:where(:not(.solved)) .shape{fill:var(--map-face,var(--proved))}

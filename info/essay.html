@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="styles.css?rev=0e3990b446">
 <link rel="stylesheet" href="../header.css?rev=a9eec9afc7">
-<script defer src="../map/status-data.js?rev=ddfaea0d67"></script>
+<script defer src="../map/status-data.js?rev=739b72f25e"></script>
 <script defer src="../links.js?rev=fcad441175"></script>
 <script defer src="../header.js?rev=4338fa2026"></script>
 </head>
@@ -579,7 +579,7 @@
   <p>That identity gives us a precise test for the link between Steps 3 and 5. Take the original table of preparations and measurements from A11. Express each bit in the coordinates of Step 3. For <em>every</em> pair of local tests, the table and the 15 numbers must give the same joint probabilities. Lean proves this for the same preparations used in the count. It also <a href="https://github.com/kuprel/physics-lean/blob/af4d80ce8dc4c9eafd163fb09f42c505aba47472/lean/math/LaboratoryApplications.lean#L48" target="_blank" rel="noopener noreferrer">checks the whole construction on ordinary qubits</a>. The joint probabilities agree with the trace rule, and an independent rotation on each side works even for entangled pairs.</p>
   <p>The fair coins could share a classical instruction to agree. That alone would tell us nothing about entanglement. What matters in Step 3 is that the pair can be <b>pure</b> while each bit separately is mixed. No independent preparation or random mixture of independent preparations can make such a state.</p>
   <h3>From two bits to any number of levels</h3>
-  <p>Which lists of 15 numbers describe physical states? <a href="../#two-qubits">The checked two-bit theorem</a> gives the \(4\times4\) density matrices and the trace rule, allowing for a possible mirror reversal of Bob’s axes. A13 connects pure pair states by physical controls. The recorded outcomes identify the copies of the bit inside the pair with the same measured coordinates.</p>
+  <p>Which lists of 15 numbers describe physical states? <a href="../#theorems/two-qubits">The checked two-bit theorem</a> gives the \(4\times4\) density matrices and the trace rule, allowing for a possible mirror reversal of Bob’s axes. A13 connects pure pair states by physical controls. The recorded outcomes identify the copies of the bit inside the pair with the same measured coordinates.</p>
   <p>For example, look at the face with 00 excluded. Inside it we can keep just 01 and 10. A15 and A16 identify the smaller systems, A18 lets us extend their changes, and A19 lets us restrict changes that preserve a face. With compatible choices on these nested faces the proof constructs a swap and a controlled flip on the four classical preparations.</p>
   <p>Which changes can the two labs perform? First take any reversible change preserving the density matrices. It preserves the overlap \(\operatorname{tr}(\rho\sigma)\). <a href="https://github.com/kuprel/physics-lean/blob/af4d80ce8dc4c9eafd163fb09f42c505aba47472/lean/physics/MeasuredSymmetries.lean#L36" target="_blank" rel="noopener noreferrer">Lean checks</a> that one unitary matrix describes the change on every state, possibly after transposing all the states.</p>
   <p>Next use the controlled flip. A phase rotation on Bob’s bit now depends on Alice’s bit. Together with separate rotations, that interaction gives <a href="https://github.com/kuprel/physics-lean/blob/af4d80ce8dc4c9eafd163fb09f42c505aba47472/lean/math/PairGroup.lean#L91" target="_blank" rel="noopener noreferrer">every unitary change of the pair</a>. Transposition would let Bob reverse one axis of his ball while Alice did nothing, provided a change on a face can act on the free bit independently. Such a reversal on one bit fails the symmetry test for the pair.</p>
@@ -1353,8 +1353,8 @@
   <p>Each proof name opens its exact line on GitHub. The <a href="../status/#theorems">theorem catalogue</a> lists the full library. The <a href="../#map">proof map</a> traces the dependencies of selected results.</p>
 
   <div class="lean-stats wide">
-    <div class="stat"><span class="v">37,225</span><span class="k">named theorems and lemmas checked by Lean</span></div>
-    <div class="stat"><span class="v">4,411 files</span><span class="k">561,237 lines of definitions, statements and proofs</span></div>
+    <div class="stat"><span class="v">38,920</span><span class="k">named theorems and lemmas checked by Lean</span></div>
+    <div class="stat"><span class="v">4,513 files</span><span class="k">586,893 lines of definitions, statements and proofs</span></div>
     <div class="stat"><span class="v">0</span><span class="k">steps skipped. No proof uses <code>sorry</code>, Lean's word for a gap.</span></div>
     <div class="stat"><span class="v">3</span><span class="k">logical axioms used, the standard three of Lean's library. The project adds none.</span></div>
   </div>
@@ -1861,6 +1861,6 @@ LEAN_AXIOM_INDEX=1 lake env lean checks/Audit.lean</pre>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script defer src="app.js?rev=5fbca153cf" data-src="../map/catalogue-data.js?rev=45369ac303"></script>
+<script defer src="app.js?rev=5fbca153cf" data-src="../map/catalogue-data.js?rev=c1b85ff731"></script>
 </body>
 </html>

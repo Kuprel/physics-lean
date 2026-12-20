@@ -180,7 +180,8 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     .map(row => row.split('\t')).filter(([tag, , file]) => /^U\d+$/.test(tag) && file === 'math/UnsolvedTargets.lean');
   assert.equal(open.length, research.length);
   assert.deepEqual(open.map(row => row[0]),
-    Array.from({ length: 23 }, (_, i) => 'U' + (i + 1)).filter(code => code !== 'U6'));
+    Array.from({ length: 31 }, (_, i) => 'U' + (i + 1))
+      .filter(code => !['U6', 'U24', 'U25', 'U26', 'U27', 'U28', 'U29', 'U30', 'U31'].includes(code)));
   for (const [i, task] of research.entries()) {
     const code = open[i][0];
     assert.equal(read('../todo.txt').split(/\r?\n/)[task.line - 1], code + ': ' + task.id);

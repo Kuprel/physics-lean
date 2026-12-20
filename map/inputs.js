@@ -12,6 +12,8 @@
   for (const n of window.MAP_NODES) {
     const key = n.k === 'op' ? n.id : n.k === 'pr' ? n.mainProof.split(':')[1] : n.declaration;
     n.code = registry[key];
+    // A target has a compiled declaration, but cannot serve as a proof.
+    if (n.k === 'op') n.targetRef = 'math/UnsolvedTargets:UnsolvedTargets.' + n.target;
     if (n.k === 'pr') {
       n.lean = [n.mainProof];
       n.solved = n.code?.startsWith('U');

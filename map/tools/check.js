@@ -41,6 +41,9 @@ for (const n of nodes) for (const id of n.related || []) {
 let lastQuestion = 0;
 for (const t of tasks.filter(t => t.id)) {
   const number = Number(byId.get(t.id).code.slice(1));
+  const target = decls[byId.get(t.id).targetRef];
+  if (target?.kind !== 'def' || target.line !== t.targetLine || !target.signature)
+    throw Error('Missing checked Lean definition for ' + t.id);
   if (!Number.isInteger(number) || number <= lastQuestion) throw Error('Open question out of order ' + t.id);
   lastQuestion = number;
 }
@@ -64,7 +67,7 @@ for (const h of L.headings) for (const id of h.ids)
 
 // Every sidebar statement uses a compiled signature and a source link.
 // Include the source definitions mentioned in arguments even if they have no box.
-const refs = new Set(nodes.flatMap(n => n.lean || []));
+const refs = new Set(nodes.flatMap(n => n.targetRef ? [n.targetRef] : n.lean || []));
 const files = new Map();
 // Retain local binders in the source excerpt. Show the complete type separately.
 function statement(source) {

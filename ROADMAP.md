@@ -134,7 +134,8 @@ in a product energy basis. The [thermal cutoff estimates](lean/math/ModeCutoff.l
 also give a [finite test of horizon regularity](lean/math/HorizonCutoff.lean).
 
 The [22 unsolved questions](todo.txt) retain their original numbers
-U1–U5 and U7–U23. The green border at [U6](docs/KitaevLimit.md) marks the proved Kitaev chain bounds.
+U1–U5 and U7–U23. Green borders mark the proved [Kitaev chain
+bounds](docs/KitaevLimit.md) at U6 and the eight results U24–U31.
 The [mathematical targets](lean/math/UnsolvedTargets.lean) include U18,
 the Yang–Mills mass gap. The separate
 [Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
@@ -414,8 +415,14 @@ identical correlations.
 ## Proof map
 
 The [registry](lean/results.tsv) selects 128 M results, 64 P results
-and one solved question (U6) across 29 topics. The selection favors central
-laws, methods used across fields and proofs that support open problems.
+and nine solved questions (U6 and U24–U31) across 31 topics. Each review starts from
+all public proofs in the indexed math library. The [ranking script](lean/checks/results.py)
+counts how many other proofs and modules use each result and how many
+earlier results it brings together. The final choice also weighs connections
+to physics, relevance to open questions and overlap with other selections.
+For example, [geometric optics](lean/math/MaxwellGeometricOptics.lean)
+connects Maxwell’s equations to geodesics and the focusing of light rays.
+
 The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
 for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
 [BTZ entropy from mode counts](lean/math/ThermalEntropy.lean) and
@@ -431,20 +438,54 @@ Each row pairs four mathematical results with two physical results.
 P1–P64 cover individual consequences of physical laws and constants,
 including [oscillator levels](lean/physics/SchrodingerUnits.lean) and
 [the Bose occupation](lean/physics/ThermalReadout.lean).
-Importance guides selection. The order puts every selected prerequisite
-before its uses. For example, [M61](lean/math/Fano.lean) is the entropy
-chain rule, which feeds into Fano’s inequality at M66.
+Every selected prerequisite comes before its uses. For example, the
+[entropy chain rule](lean/math/Fano.lean) at M56 feeds into Fano’s
+inequality at M66. No M number is reserved for a particular proof.
 
 [U6](lean/math/KitaevStrict.lean) asks for nontrivial bounds on the first
 zero $a_*$ of the Kitaev chain’s limiting ground energy per site. Its two
-incoming proof links are [M7 and M24](lean/math/ManyBitPauli.lean), the
+incoming proof links are [M7 and M23](lean/math/ManyBitPauli.lean), the
 adjoint rule for tensor products and the Pauli basis. The proof gives
 $0.457<a_*<1/2-\varepsilon$ with $\varepsilon=10^{-6}$ and
 [zero density on the entire final interval](lean/math/KitaevRestoration.lean#L617-L623)
 $[1/2-\varepsilon,1/2]$. It requires no assumption of a single transition.
 
-There are 114 links between M results, 141 from M to P, 41 between P
-results and two from M to U6. For example, M76
+[U24](lean/math/SingletFourPoint.lean) gives the exact connected correction
+to a singlet four-point function. [U25](lean/math/ScalarOptimum.lean)
+gives the sharp error threshold and unique optimal separation for a scalar
+return. [U26](lean/math/ThreeReturnClock.lean) recovers a clock from three
+returns. [U27](lean/math/SixStateGeometry.lean) recovers the dimension and
+distances from six states and exhibits an ambiguity for five.
+
+[U28](lean/math/DropletThreshold.lean) locates the first failure of a
+common positive moment fit at rank seven, or rank 26 with only two readings.
+[U29](lean/math/RadialResolution.lean) bounds the error in the squared
+ratio at finite height and identifies two regimes in which the observation
+intervals must be disjoint or must overlap.
+
+[U30](lean/math/JacobiAmbiguity.lean) gives upper and lower bounds of
+the same order for density recovery from two moving clocks.
+
+[U31](lean/math/ThreeConstantRecovery.lean) proves a uniform stability
+bound for recovering three constants from two clocks at three events.
+
+The eight proofs use the following mathematical results.
+
+| Question | Proof dependency |
+| --- | --- |
+| U24 | [M111](lean/math/SingletFourPoint.lean) counts each balanced binary pattern four times among the 24 permutations. |
+| U25 | [M113](lean/math/ScalarSeparation.lean) strictly orders scalar returns at interior points once they agree at the endpoint. |
+| U26 and U27 | [M119](lean/math/ShellRigidity.lean) recovers the exponent and scaled distances from a return table. Its proof uses [M114](lean/math/FractionalGram.lean) on strict negative type. |
+| U28 | [M30](lean/math/DropletMomentOrder.lean) orders the ratios of moments of a positive measure. |
+| U29 | [M108](lean/math/RadialResolution.lean) bounds the quadratic error in a squared ratio. |
+| U30 | [M104](lean/math/JacobiReading.lean) bounds the cubic remainder in a Jacobi clock reading. |
+| U31 | [M117](lean/math/OrderedVolume.lean) bounds the reconstruction error for three linear measurements using a determinant lower bound. |
+
+Only solved U nodes have arrows. Lean checks the statements of the other
+22 questions. Their sidebars link to those statements.
+
+There are 98 links between M results, 143 from M to P, 41 between P
+results and ten from M to solved U nodes. For example, M76
 gives the exact noisy singlet threshold and M64 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
 violation to lower bounds on mutual information and coherence.
@@ -465,8 +506,15 @@ node map/tools/routes.js
 node map/tools/status.js
 python3 -B tools/insert_checked.py
 node --test map/tools/*.test.js
-node map/tools/audit.js M61 U6
+node map/tools/audit.js M56 M66 U6 U24 U25 U26 U27 U28 U29 U30 U31
 ```
+
+To export the full graph, run
+`node map/tools/proof-graph.js > lean/.lake/proof-graph.jsonl`.
+Each line names a proof and lists the paths from its body to its immediate
+prerequisites. The export includes private lemmas. Both graphs omit a direct
+link when another route already reaches the same prerequisite. The original
+Lean references remain available in the index.
 
 The local Lean index is ignored by Git. Use `--check` with each of
 `registry.js`, `check.js`, `routes.js`, `status.js` and `tools/insert_checked.py` to

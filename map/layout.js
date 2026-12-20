@@ -22,16 +22,16 @@
       maxC = Math.max(maxC, n.c);
       maxR = Math.max(maxR, n.r);
     });
-    // Allow space for both the mathematical results and the physical
-    // applications on either side of them. Keep the lower rows centered.
-    const insetPr = nodes.some(n => n.mathReview) ? Math.max(0, (13 - maxC) / 2) : 0;
-    maxC += 2 * insetPr;
-    const W = Math.round(G.MX * 2 + maxC * G.COLW + G.NODEW);
     // Center one row of questions in registry order, with its label underneath.
     const numbered = (a, b) => +(a.code || '').slice(1) - +(b.code || '').slice(1);
     const logic = nodes.filter(n => n.k === 'logic').sort(numbered);
     const questions = nodes.filter(isQuestion).sort(numbered);
     const openRow = maxR + 2;
+    // Keep room for the padded boxes as new U numbers join the same row.
+    const columns = nodes.some(n => n.mathReview) ? Math.max(13, maxC) : maxC;
+    const bodyWidth = Math.round(G.MX * 2 + columns * G.COLW + G.NODEW);
+    const W = Math.max(bodyWidth, questions.length * (G.NODEW + 2 * G.PAD));
+    const insetPr = (columns - maxC + (W - bodyWidth) / G.COLW) / 2;
     const step = Math.min(G.NODEW + 44, W / Math.max(1, questions.length));
     const slots = new Map(questions.map((n, i) =>
       [n.id, (W - G.NODEW) / 2 + (i - (questions.length - 1) / 2) * step]));
@@ -92,11 +92,11 @@
     'Linear algebra', 'Tensor products', 'Matrices', 'Operators',
     'Continuity', 'Quantization', 'Quantum laws', 'Measurement',
     'Spacetime', 'Relativity', 'Particles', 'Geometry',
-    'Spin', 'Entropy', 'Correlations', 'Information',
-    'Coding', 'Entanglement', 'Nonlocality', 'Quantum fields',
-    'Matter', 'Maxwell theory', 'Scattering', 'Interactions',
-    'Gauge fields', 'Curvature', 'Gravitation', 'Horizons',
-    'Area bounds', 'Holography', 'Reconstruction', 'Duality'
+    'Quantum fields', 'Entropy', 'Correlations', 'Information',
+    'Coding', 'Entanglement', 'Nonlocality', 'Fields and matter',
+    'Maxwell theory', 'Scattering', 'Interactions', 'Gauge fields',
+    'Curvature', 'Gravitation', 'Black holes', 'Area bounds',
+    'Horizons', 'Holography', 'Reconstruction', 'Duality'
   ];
   function headings(P) {
     const groups = new Map();
@@ -166,6 +166,8 @@
     }
   }
 
+  const gap = 58, mathGap = 106;
+
   // Reserve a central span for the mathematics in each layer. Split the
   // remaining results and headings where they fit with the least sideways
   // movement. Preserve subject order and space for arrows between boxes.
@@ -173,12 +175,12 @@
     const core = boxes.filter(b => b.math);
     if (!core.length) return;
     const rest = boxes.filter(b => !b.math);
-    const gap = 58, margin = G.SIDE + 48, middle = P.W / 2;
+    const margin = G.SIDE + 48, middle = P.W / 2;
     // Draw the first rows in toward L1–L3 and taper the last few rows
     // above the questions. Keep the middle open for the subject headings.
     const r = core[0].r;
     const taper = Math.max(0, (5 - r) / 4, (6 - (P.maxR - r)) / 10);
-    const pitch = Math.max(G.NODEW + gap, G.COLW - 10 + 21 * Math.sin(r * 1.7) - 104 * taper);
+    const pitch = Math.max(G.NODEW + mathGap, G.COLW + 60 + 21 * Math.sin(r * 1.7) - 104 * taper);
     const half = ((core.length - 1) * pitch + G.NODEW) / 2;
     const desired = middle + 146 * Math.sin(r * 1.16);
     const width = list => list.reduce((s, b) => s + b.w + gap, 0);
@@ -238,7 +240,10 @@
         if (b.ids || !b.r || b.openCode) return;
         const p = pull[b.id];
         // Each neighbour can use half of the spare gap, never the routing space.
-        const extra = j => Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - 58) / 2);
+        const extra = j => {
+          const horizontal = b.math && boxes[j].math ? mathGap : gap;
+          return Math.max(0, (Math.abs(centers[j] - centers[i]) - (boxes[j].w + b.w) / 2 - horizontal) / 2);
+        };
         const left = i ? extra(i - 1) : b.x - G.SIDE - 48;
         const right = i + 1 < boxes.length ? extra(i + 1) : P.W - b.x - b.w - G.SIDE - 48;
         const dx = p ? 120 * p.x / (0.7 + p.weight) : 0;
@@ -250,7 +255,8 @@
         const wave = Math.sin(b.cx / 157 + b.r * 1.4) + 0.6 * Math.cos(b.cx / 97 + 4.1 * b.r);
         const offset = Math.tanh((dy + 27 * wave) / 25);
         const open = Math.abs(rowTop(b.r + Math.sign(offset)) - rowTop(b.r));
-        b.y += Math.round(offset * Math.min(70, (open - G.NODEH - 44) / 2));
+        const clearance = b.math ? 54 : 44;
+        b.y += Math.round(offset * Math.min(70, (open - G.NODEH - clearance) / 2));
         b.cy = b.y + b.h / 2;
       });
     }

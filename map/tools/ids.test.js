@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const { canonical, searchId, searchLink, resultCode, codeRange, resolve, former, archived } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
 const ctx = vm.createContext({ window: {} });
-for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
+for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
   vm.runInContext(read('map/' + file + '.js'), ctx);
 const { MAP_NODES: nodes, MAP_TOPICS: topics, MAP_LINKS: links, MAP_STATUS: status, MAP_TASKS: tasks } = ctx.window;
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
@@ -31,6 +31,16 @@ test('every former MapID resolves without adding duplicate nodes or losing filte
     assert.equal(resolve(id, byId, topics), id);
 });
 
+test('node titles and labels use theorem names or statements at every zoom level', () => {
+  for (const n of nodes) {
+    for (const title of [n.n, n.l, n.t]) if (title) assert.doesNotMatch(title, /\?/, n.id);
+  }
+  for (const branch of ctx.window.MAP_BRANCHES)
+    for (const [id, title] of Object.entries(branch.landmarks)) assert.doesNotMatch(title, /\?/, id);
+  for (const [id, [, title]] of Object.entries(archived)) assert.doesNotMatch(title, /\?/, id);
+  for (const task of tasks) if (task.id) assert.equal(task.title, byId[task.id].t);
+});
+
 test('every map node has a sidebar formula, including axioms and open questions', () => {
   for (const n of nodes) {
     const formula = n.math || n.eq;
@@ -38,6 +48,7 @@ test('every map node has a sidebar formula, including axioms and open questions'
     assert.match(formula, /[=<>]|\\[a-zA-Z]+/, n.id);
     assert.doesNotMatch(formula, /[\x00-\x1f]|\\[\[(]/, n.id);
     if (n.notation) assert.equal(typeof n.notation, 'string', n.id);
+    if (n.code.startsWith('U')) assert.ok(n.notation?.trim(), n.id);
   }
 });
 
@@ -135,13 +146,16 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
   }
 });
 
-test('M1–M128 are distinct from solved U6 and the open questions', () => {
+test('Fano’s inequality uses the entropy chain rule regardless of its current number', () => {
+  assert.equal(byId['entropy-chain-rule'].mainProof, 'math/Fano:Theory.Fano.chain_rule');
+  assert.equal(links['entropy-chain-rule>fano-inequality'].kind, 'proof');
+});
+
+test('M1–M128 are distinct from solved and open U numbers', () => {
   assert.equal(codeRange(nodes, 'M'), 'M1–M128');
   assert.equal(codeRange(nodes, 'P'), 'P1–P64');
-  assert.equal(codeRange(nodes, 'U'), 'U1–U23');
+  assert.equal(codeRange(nodes, 'U'), 'U1–U31');
   assert.equal(codeRange(nodes.filter(n => n.k === 'op'), 'U'), 'U1–U5, U7–U23');
-  assert.equal(byId['entropy-chain-rule'].code, 'M61');
-  assert.equal(byId['entropy-chain-rule'].mainProof, 'math/Fano:Theory.Fano.chain_rule');
   const id = 'kitaev-supersymmetry-restoration', n = byId[id];
   assert.equal(n.code, 'U6');
   assert.ok(n.solved && n.k === 'pr' && !n.target);
@@ -155,10 +169,51 @@ test('M1–M128 are distinct from solved U6 and the open questions', () => {
   assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
   assert.ok(!tasks.some(t => t.id === id));
   assert.equal(status.history.at(-1).todoUnsolved, 22);
+  for (const [code, slug, proof] of [
+    ['U24', 'singlet-four-point', 'math/SingletFourPoint:Theory.SingletFour.solution'],
+    ['U25', 'scalar-resolution', 'math/ScalarOptimum:Theory.ScalarSeparation.solution'],
+    ['U26', 'three-return-clock', 'math/ThreeReturnClock:Theory.ThreeReturns.solution'],
+    ['U27', 'six-state-geometry', 'math/SixStateGeometry:Theory.SixStateGeometry.solution'],
+    ['U28', 'droplet-moment-threshold', 'math/DropletThreshold:Theory.Droplet.MomentFit.solution'],
+    ['U29', 'finite-height-resolution', 'math/RadialResolution:Theory.RadialEnvelope.solution'],
+    ['U30', 'moving-clock-density', 'math/JacobiAmbiguity:Theory.JacobiBounds.solution'],
+    ['U31', 'three-constant-recovery', 'math/ThreeConstantRecovery:Theory.ExpandingHistory.solution']
+  ]) {
+    const node = byId[slug];
+    assert.equal(resolve(code, byId, topics), slug);
+    assert.equal(node.mainProof, proof);
+    assert.ok(node.solved && node.k === 'pr' && !node.target);
+    assert.ok(!tasks.some(t => t.id === slug));
+  }
   assert.equal(resolve(n.code, byId, topics), id);
   assert.equal(resolve('theorems/' + n.code, byId, topics), 'theorems/' + id);
   for (const key of ['U6', 'u6', '@U6']) {
     assert.equal(resolve(resultCode(key), byId, topics), id);
+  }
+});
+
+test('only proved U nodes have edges, and each edge has Lean evidence', () => {
+  const proved = nodes.filter(n => n.solved);
+  for (const n of nodes.filter(n => n.k === 'op')) {
+    assert.ok(!Object.keys(links).some(key => key.split('>').includes(n.id)), n.id);
+  }
+  for (const n of proved) {
+    const audit = status.proofAudit.results[n.id];
+    assert.equal(audit.proof, n.mainProof);
+    assert.deepEqual(Array.from(audit.inputs), []);
+    assert.equal(audit.logical, 7);
+    assert.ok(n.d.some(id => /^M\d+$/.test(byId[id].code)), n.code);
+    for (const id of n.d) {
+      const evidence = links[id + '>' + n.id], parent = byId[id];
+      if (parent.k === 'logic') {
+        assert.equal(evidence.kind, 'logical');
+        assert.deepEqual(Array.from(evidence.axioms), [parent.declaration]);
+      } else {
+        assert.equal(evidence.kind, 'proof');
+        assert.equal(evidence.path[0], n.mainProof);
+        assert.equal(evidence.path.at(-1), parent.mainProof);
+      }
+    }
   }
 });
 
@@ -336,6 +391,14 @@ test('every public code opens its single registered item in the map and filters'
       assert.equal('UnsolvedTargets.' + n.target, name);
       assert.equal(n.k, 'op');
       assert.equal(n.mainProof, undefined);
+      assert.equal(n.targetRef, file.slice(0, -5) + ':' + name);
+      const target = ctx.window.MAP_DECLS[n.targetRef];
+      assert.equal(target.kind, 'def');
+      assert.equal(target.file, file);
+      assert.equal(target.line, tasks.find(t => t.id === n.id).targetLine);
+      assert.match(target.text, new RegExp('def ' + n.target + '\\b'));
+      assert.match(target.signature, /\bProp$/);
+      assert.ok(!Object.hasOwn(status.proofAudit.results, n.id));
     } else if (code.startsWith('L')) assert.equal(n.declaration, name);
     else {
       const ref = file.slice(0, -5) + ':' + name;

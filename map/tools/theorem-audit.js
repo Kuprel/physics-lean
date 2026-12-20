@@ -88,24 +88,16 @@ function nearest(ref, decls, owners) {
   return paths;
 }
 
-function proofGraph(nodes, decls) {
-  const owners = new Map(), byCode = new Map(), roots = new Map(), near = new Map();
-  for (const n of nodes) {
-    if (byCode.has(n.code)) throw Error('Duplicate code ' + n.code);
-    byCode.set(n.code, n);
-    if (n.k !== 'pr') continue;
-    if (owners.has(n.mainProof)) throw Error('Repeated proof ' + n.mainProof);
-    owners.set(n.mainProof, n);
-    const { logical, inputs } = selected(n, decls);
-    const labels = standard.flatMap((_, i) => logical & (1 << i) ? ['L' + (i + 1)] : []);
-    roots.set(n, new Set([...labels, ...inputs]));
-  }
+// Both the displayed map and the full proof graph use the same reduction.
+// Keep the original dependency index intact for the audit and the catalogue.
+function proofDependencies(owners, decls) {
+  const near = new Map();
   for (const [ref, n] of owners) near.set(n, nearest(ref, decls, owners));
 
   // Retain only a shortest witness for each edge of the transitive reduction.
   const memo = new Map(), visiting = new Set();
   function ancestors(n) {
-    if (visiting.has(n)) throw Error('Dependency cycle through ' + n.id);
+    if (visiting.has(n)) throw Error('Dependency cycle through ' + (n.id || n));
     if (!memo.has(n)) {
       visiting.add(n);
       const above = new Set();
@@ -118,13 +110,43 @@ function proofGraph(nodes, decls) {
     }
     return memo.get(n);
   }
-  const links = {};
-  for (const [n, candidates] of near) {
-    const extra = new Set(roots.get(n));
+  let removed = 0;
+  for (const candidates of near.values()) {
     const indirect = new Set();
     for (const p of candidates.keys()) for (const a of ancestors(p)) indirect.add(a);
+    for (const p of candidates.keys()) if (indirect.has(p)) {
+      candidates.delete(p);
+      removed++;
+    }
+  }
+  return { edges: near, removed };
+}
+
+function fullProofGraph(decls) {
+  const owners = new Map();
+  for (const [ref, d] of Object.entries(decls)) {
+    if (Array.isArray(d.logicalAxioms)) owners.set(ref, ref);
+  }
+  return proofDependencies(owners, decls);
+}
+
+function proofGraph(nodes, decls) {
+  const owners = new Map(), byCode = new Map(), roots = new Map();
+  for (const n of nodes) {
+    if (byCode.has(n.code)) throw Error('Duplicate code ' + n.code);
+    byCode.set(n.code, n);
+    if (n.k !== 'pr') continue;
+    if (owners.has(n.mainProof)) throw Error('Repeated proof ' + n.mainProof);
+    owners.set(n.mainProof, n);
+    const { logical, inputs } = selected(n, decls);
+    const labels = standard.flatMap((_, i) => logical & (1 << i) ? ['L' + (i + 1)] : []);
+    roots.set(n, new Set([...labels, ...inputs]));
+  }
+  const { edges } = proofDependencies(owners, decls);
+  const links = {};
+  for (const [n, candidates] of edges) {
+    const extra = new Set(roots.get(n));
     for (const [p, path] of candidates) {
-      if (indirect.has(p)) continue;
       for (const code of roots.get(p)) {
         if (!roots.get(n).has(code)) throw Error(n.id + ' is missing ' + code + ' from ' + p.id);
         extra.delete(code);
@@ -151,4 +173,4 @@ function proofGraph(nodes, decls) {
   return links;
 }
 
-module.exports = { readLeanIndex, theoremAudit, proofGraph };
+module.exports = { readLeanIndex, theoremAudit, proofGraph, fullProofGraph };

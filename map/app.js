@@ -96,7 +96,7 @@
 
   const sideLabels = ['Constants', 'Physics Axioms'];
   const mathBoxes = NODES.filter(n => n.k === 'logic').map(n => L.byId[n.id]);
-  const mathTitle = el('text', { class: 'region axiom-title', x: L.W / 2, y: 67, dy: '0.35em' }, 'Math Axioms');
+  const mathTitle = el('text', { class: 'region axiom-title', x: L.W / 2, y: 50, dy: '0.35em' }, 'Math Axioms');
   gReg.appendChild(mathTitle);
   const axiomTitles = L.sides.map((column, i) => {
     const x = i ? L.W - G.MARGIN / 2 : G.MARGIN / 2;
@@ -106,7 +106,7 @@
     lines.forEach((word, j) => text.append(el('tspan', { x: 0, y: (lines.length === 1 ? 0.35 : j * 1.1 - 0.2) + 'em' }, word)));
     gReg.appendChild(text);
     const width = Math.max(...lines.map(word => measure(word, '700 100px ' + DISPLAY)));
-    return { text, maxSize: (G.MARGIN - 40) * 100 / width };
+    return { text, maxSize: (G.MARGIN - 80) * 100 / width };
   });
 
   // Wide fallback targets sit behind every visible stroke. A nearby link
@@ -189,7 +189,7 @@
     const maxSize = Math.min((w - 20) * 100 / width, G.ROWH / (lines.length > 1 ? 2.24 : 1.4));
     return { name, text, maxSize, openKind: heading.openKind, boxes: [heading, ...ids.map(id => L.byId[id])] };
   });
-  const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 132 }];
+  const headings = [...regions, ...axiomTitles, { text: mathTitle, maxSize: 116 }];
 
   /* The outline of a box. The fill of a color mode is the same shape set in by `inset`, leaving a mat
      of the surface color, so the status outline keeps its contrast against any step of the ramp. */
@@ -273,9 +273,6 @@
       upSet = new Set(byId[id].anc); upSet.add(id);
       downSet = new Set(byId[id].desc); downSet.add(id);
       upSet.forEach(v => on.add(v)); downSet.forEach(v => on.add(v));
-      for (const other of catalogue.related.get(id) || []) {
-        if (byId[id].k === 'op' || byId[other].k === 'op') on.add(other);
-      }
     } else if (kindFilter) {
       for (const n of NODES) {
         if (kindFilter === 'ax' ? startingPoint(n) : displayKind(n) === kindFilter) on.add(n.id);
@@ -452,14 +449,14 @@
     });
   }
   const link = (n, cls) => `<button type="button" class="link ${cls || ''}" data-go="${n.id}"><span class="dot ${n.status}"></span>${esc(n.t)}</button>`;
-  const stepOf = n => (n.s && n.s.toLowerCase() !== KIND[displayKind(n)].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
+  const stepOf = n => n.targetRef ? 'Lean target' : (n.s && n.s.toLowerCase() !== KIND[displayKind(n)].toLowerCase()) ? n.s : n.k === 'ax' ? (/^a\d/.test(n.id) ? 'Part one' : 'Part two') : '';
   const pill = n => `<span class="pill ${n.status}">${KIND[displayKind(n)]}</span>`;
   function chain(n) {
     const rest = many(n.desc.size, 'displayed result uses', 'displayed results use') + ' it.';
     if (n.k === 'logic') return 'Lean reports this logical axiom in the compiled proofs. ' + rest;
     if (n.k === 'constant') return 'This is a numerical input. ' + rest;
     if (n.k === 'ax') return 'This is a physical premise. ' + rest;
-    if (n.k === 'op') return 'This question is open. Related results give background.';
+    if (n.k === 'op') return 'Lean checked the problem statement. The problem remains open. Related results give background.';
     const info = MODEL?.info[n.id];
     if (displayKind(n) === 'solved') return 'This question is solved. Lean checked the proof using only standard logical axioms.';
     if (n.status === 'standard') return 'Lean checked this mathematical statement using only standard logical axioms. ' +
@@ -504,7 +501,7 @@
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
-    if (n.question) return `<div class="node-names">${id}<span>Open target · <a href="${esc(catalogue.targetURL(n.question))}"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
+    if (n.question) return `<div class="node-names">${id}<span>Lean-checked statement · <a href="${esc(catalogue.targetURL(n.question))}"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
       return d ? githubLink(d.file, d.line, name) : name;
@@ -517,7 +514,7 @@
     const decls = window.MAP_DECLS || {};
     const files = {};
     const fresh = new Set(RECENT.filter(r => r.id === n.id).map(r => r.name));
-    const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(ref => ref !== n.mainProof)] : n.lean || [];
+    const refs = n.targetRef ? [n.targetRef] : n.lean || [];
     refs.forEach(ref => {
       const i = ref.indexOf(':');
       (files[ref.slice(0, i)] = files[ref.slice(0, i)] || []).push({ name: ref.slice(i + 1), ref: ref });
@@ -645,13 +642,13 @@
     }
     const names = (n.lean || []).length;
     const audit = window.MAP_STATUS?.proofAudit?.results?.[id];
-    if (names) h += '<h3>In Lean</h3>';
+    if (names || n.targetRef) h += '<h3>' + (n.targetRef ? 'Statement in Lean' : 'In Lean') + '</h3>';
     if (audit && MODEL) {
       const logical = window.MapModel.STANDARD.filter((_, i) => audit.logical & (1 << i));
       const deps = logical.length ? new Intl.ListFormat('en').format(logical.map(a => `<code>${a}</code>`)) : 'no logical axioms';
       h += `<p class="note">This proof uses ${deps}.</p>`;
     }
-    if (names) h += `<div class="lean">${leanList(n)}</div>`;
+    if (names || n.targetRef) h += `<div class="lean">${leanList(n)}</div>`;
     if (names) h += `<p class="note"><a href="#theorems/${id}">Find theorems nearest this box</a></p>`;
     if (n.src?.length || n.srcNote) h += `<h3>In the literature</h3>${sourceList(n)}`;
     panel.innerHTML = h; scroller.scrollTop = 0; math(panel); markWide();
@@ -663,8 +660,9 @@
   const premiseCount = L.edges.filter(e => e.style === 'checked-input').length;
   const line = (dash, color) => `<svg viewBox="0 0 26 10" aria-hidden="true"${color ? ' style="color:var(' + color + ')"' : ''}><path d="M1 5H19" fill="none" stroke="currentColor" stroke-width="1.6"${dash ? ' stroke-dasharray="' + dash + '"' : ''}/><path d="M25 5L18 2V8Z" fill="currentColor"/></svg>`;
   const codeRange = prefix => window.MapIds.codeRange(prefix === 'U' ? NODES.filter(n => n.k === 'op') : NODES, prefix);
-  const solvedLinks = NODES.filter(n => displayKind(n) === 'solved')
-    .map(n => '<a href="#' + n.code + '">Solved ' + n.code + '</a> · ').join('');
+  const solved = order.filter(n => displayKind(n) === 'solved');
+  const solvedLinks = solved.length ? 'Solved ' +
+    solved.map(n => '<a href="#' + n.code + '">' + n.code + '</a>').join(', ') + ' · ' : '';
   function intro() {
     const touch = coarse.matches;
     const use = touch

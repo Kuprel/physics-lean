@@ -111,8 +111,9 @@ def index(rows, logical, registry):
         raise ValueError("Missing declaration in the compiled dependency graph")
     sources = {n: tag for tag, n, *_ in registry if tag[0] in "AEC"}
     selected = {n: tag for tag, n, src, *_ in registry if results.is_result(tag, src)}
+    targets = {n for tag, n, src, *_ in registry if results.is_open(tag, src)}
     for tag, n, src, _, line in registry:
-        if tag[0] == "L" or results.is_open(tag, src):
+        if tag[0] == "L":
             continue
         if local.get(n) != src or rows[n]["line"] != line or rows[n]["name"] != n:
             raise ValueError(f"{tag} does not identify the exact compiled declaration {n} at {src}:{line}")
@@ -151,8 +152,8 @@ def index(rows, logical, registry):
                 decl["arguments"] = [t for t in decl["inputs"] if t in on_args]
         if n in selected:
             decl["paths"] = input_paths(n, graph, local, sources, found, domains)
-    for n in selected.keys() | sources.keys():
-        if n not in keys or (n in selected and not rows[n]["signature"]):
+    for n in selected.keys() | sources.keys() | targets:
+        if n not in keys or ((n in selected or n in targets) and not rows[n]["signature"]):
             raise ValueError(f"Missing selected declaration or signature for {n}")
     for n, ref in keys.items():
         d = decls[ref]

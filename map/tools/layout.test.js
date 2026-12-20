@@ -44,8 +44,8 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   const open = boxes.filter(b => b.openCode).sort((a,b) => a.x - b.x);
   const codes = Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s));
   assert.equal(open.length, codes.length);
-  assert.equal(open[5].openCode, 'U6');
-  assert.equal(open[5].k, 'pr');
+  assert.deepEqual(open.filter(b => b.k === 'pr').map(b => b.openCode),
+    ['U6', 'U24', 'U25', 'U26', 'U27', 'U28', 'U29', 'U30', 'U31']);
   assert.equal(open.filter(b => b.k === 'op').length, 22);
   assert.equal(open[0].cx + open.at(-1).cx, L.W);
   open.forEach((b, i) => {
@@ -70,6 +70,14 @@ test('M1 through M128 follow the reading order and each proof has one subject he
   assert.equal(new Set(L.headings.map(h => h.name)).size, L.headings.length);
   const subjects = L.headings.filter(h => !h.openKind).flatMap(h => h.ids);
   assert.deepEqual(subjects.sort(), Array.from(nodes.filter(n => n.k === 'pr' && !n.solved), n => n.id).sort());
+});
+
+test('math nodes leave room for the proof links between them', () => {
+  const math = Object.values(L.byId).filter(b => b.math);
+  for (const a of math) for (const b of math) {
+    if (a.r === b.r && a.x < b.x) assert.ok(b.x - a.x - a.w >= 106, a.id);
+    if (a.r + 1 === b.r && Math.abs(a.x - b.x) < a.w) assert.ok(b.y - a.y - a.h >= 54, a.id);
+  }
 });
 
 test('M and P numbers follow proof dependencies within each group', () => {

@@ -49,7 +49,7 @@ establish that an assumption is necessary or that it has a model.
 [results.tsv](results.tsv) indexes the logical axioms (L), general physical
 laws (A), experimental conditions (E), independent numerical inputs (C),
 selected math and physics results (M and P) and questions (U). Open questions
-point to their targets. Solved U6 points to its proof. Search by
+point to their targets. Solved questions point to their proofs. Search by
 topic with `python3 checks/results.py gravity` or look up a particular entry
 with `python3 checks/results.py M97`.
 
@@ -121,7 +121,14 @@ with explicit hypotheses on the models.
 
 All [22 open questions](../todo.txt) are stated in
 [math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). A target
-declaration alone proves nothing.
+declaration alone proves nothing. Eight problems on scalar, droplet and clock measurements now
+have proofs of their exact targets, covering the [singlet correction](math/SingletFourPoint.lean)
+(U24), [scalar resolution](math/ScalarOptimum.lean) (U25), [three clock returns](math/ThreeReturnClock.lean)
+(U26), [six-state geometry](math/SixStateGeometry.lean) (U27),
+[moment thresholds](math/DropletThreshold.lean) (U28),
+[finite-height resolution](math/RadialResolution.lean) (U29),
+[moving clocks](math/JacobiAmbiguity.lean) (U30) and
+[recovery of three constants](math/ThreeConstantRecovery.lean) (U31).
 
 [U6](math/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site

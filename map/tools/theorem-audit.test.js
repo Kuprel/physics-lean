@@ -1,6 +1,6 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { STANDARD } = require('../model');
-const { theoremAudit, proofGraph } = require('./theorem-audit');
+const { theoremAudit, proofGraph, fullProofGraph } = require('./theorem-audit');
 const { loadMap } = require('./registry');
 
 const proof = (ref, code) => ({ id: ref.split(':')[1], k: 'pr', mainProof: ref, lean: [ref], code });
@@ -144,4 +144,22 @@ test('the map, status and searchable catalogue agree on every named proof and in
     else assert.ok(r.arguments.some(t => t.startsWith('A')) || r.inputs.some(t => t.startsWith('C')));
   }
   assert.equal(named, selected.size);
+});
+
+test('the full proof graph keeps witnesses and removes only transitive body references', () => {
+  const thm = (...uses) => ({ uses, logicalAxioms: [] });
+  const decls = {
+    A: thm(), B: { ...thm('A'), private: true }, C: thm('A'),
+    D: thm('B', 'A', 'helper'), E: thm('D', 'B', 'A', 'C'),
+    helper: { uses: ['C'] }, F: { ...thm(), stmt: ['E'] },
+  };
+  const { edges, removed } = fullProofGraph(decls);
+  assert.equal(removed, 4);
+  assert.equal(edges.size, 6);
+  assert.deepEqual([...edges.get('D').values()], [['D', 'B'], ['D', 'helper', 'C']]);
+  assert.deepEqual([...edges.get('E').keys()], ['D']);
+  assert.equal(edges.get('F').size, 0);
+  assert.deepEqual(decls.E.uses, ['D', 'B', 'A', 'C']);
+  decls.A.uses.push('E');
+  assert.throws(() => fullProofGraph(decls), /cycle/);
 });

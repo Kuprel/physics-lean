@@ -319,3 +319,19 @@ table.data tr:hover td{background:var(--hover)}
   .controls,.toc{display:none}
   .viz{break-inside:avoid;border-color:#999}
 }
+
+/* Each U retains its number after a proof replaces the open statement. */
+.problem-checks{list-style:none;padding:0;margin:0;font:500 .9rem/1.4 var(--font-display)}
+.problem-checks li{display:grid;grid-template-columns:minmax(0,1fr) 13rem auto;gap:.4rem 1.25rem;
+  padding:.7rem .4rem;align-items:baseline;border-top:1px solid var(--grid)}
+.problem-checks li:hover{background:var(--hover)}
+.problem-checks .problem-name{text-decoration:none;overflow-wrap:anywhere}
+.problem-checks .problem-name:hover{text-decoration:underline}
+.problem-checks span,.problem-checks a:last-child{font-size:.81rem;color:var(--muted)}
+.problem-checks .verified{color:var(--proved);font-weight:650}
+.problem-checks span::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.5rem;background:var(--c-open)}
+.problem-checks .verified::before{background:var(--proved)}
+@media(max-width:760px){
+  .problem-checks li{grid-template-columns:minmax(0,1fr) auto;gap:.45rem .65rem;padding:.75rem 0}
+  .problem-checks .problem-name{grid-column:1/-1}
+}

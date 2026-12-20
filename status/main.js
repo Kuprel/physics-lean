@@ -29,7 +29,7 @@
         const source = model.byId[tag.toLowerCase()];
         inputs.append(K.el('a', { href: K.mapLink(source.id), text: tag, title: source.t }));
       }
-      if (!items.length) inputs.textContent = 'Math';
+      if (!items.length) inputs.textContent = n.solved ? 'Solved' : 'Math';
       const title = K.el('a', { href: K.mapLink(n.id), title: n.t },
         [K.el('b', { text: n.code }), ' ', n.n || n.t]);
       list.append(K.el('li', {}, [title, inputs]));
@@ -46,10 +46,11 @@
       layout: window.MapLayout, sources: window.MAP_SOURCES || {}, status });
     const deck = document.querySelector('.top .deck');
     const open = model.nodes.filter(n => n.k === 'op');
+    const solved = model.results.filter(n => n.solved);
     const groups = [
       [window.MapIds.codeRange(model.nodes, 'M'), 'Math', '?results=standard#axioms'],
       [window.MapIds.codeRange(model.nodes, 'P'), 'Physics', '?results=strict#axioms'],
-      ...model.results.filter(n => n.solved).map(n => [n.code, 'Solved', K.mapLink(n.id)]),
+      [window.MapIds.codeRange(solved, 'U'), solved.length + ' solved', '?results=solved#axioms'],
       [window.MapIds.codeRange(open, 'U'), open.length + ' unsolved', '../#research/unsolved']
     ];
     const codes = groups.flatMap(([range, title, href]) => {
