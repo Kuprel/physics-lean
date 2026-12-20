@@ -56,21 +56,31 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   });
 });
 
-test('M1 through M150 follow the reading order and each proof has one subject heading', () => {
+test('M1 through M128 follow the reading order and each proof has one subject heading', () => {
   const codes = new Map(nodes.map(n => [n.id, n.code]));
   const ordered = Object.values(L.rows).flat().filter(b => b.math).map(b => codes.get(b.id));
-  assert.deepEqual(ordered, Array.from({ length: 150 }, (_, i) => 'M' + (i + 1)));
-  for (const n of nodes.filter(n => n.code.startsWith('M'))) {
-    for (const id of n.d) {
-      const prerequisite = codes.get(id);
-      if (prerequisite.startsWith('M'))
-        assert.ok(+prerequisite.slice(1) < +n.code.slice(1), prerequisite + ' must precede ' + n.code);
-    }
+  assert.deepEqual(ordered, Array.from({ length: 128 }, (_, i) => 'M' + (i + 1)));
+  const layers = Object.values(L.rows).filter(row => row.some(b => b.math));
+  assert.equal(layers.length, 32);
+  for (const row of layers) {
+    assert.equal(row.filter(b => b.math).length, 4);
+    assert.equal(row.filter(b => codes.get(b.id).startsWith('P')).length, 2);
   }
   // Jump to a section looks up a heading by its name.
   assert.equal(new Set(L.headings.map(h => h.name)).size, L.headings.length);
   const subjects = L.headings.filter(h => !h.openKind).flatMap(h => h.ids);
   assert.deepEqual(subjects.sort(), Array.from(nodes.filter(n => n.k === 'pr' && !n.solved), n => n.id).sort());
+});
+
+test('M and P numbers follow proof dependencies within each group', () => {
+  const codes = new Map(nodes.map(n => [n.id, n.code]));
+  for (const n of nodes.filter(n => /^[MP]/.test(n.code))) {
+    for (const id of n.d) {
+      const prerequisite = codes.get(id);
+      if (prerequisite[0] === n.code[0])
+        assert.ok(+prerequisite.slice(1) < +n.code.slice(1), prerequisite + ' must precede ' + n.code);
+    }
+  }
 });
 
 test('the mathematical results form the center and all questions share one heading', () => {

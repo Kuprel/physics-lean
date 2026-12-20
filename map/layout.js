@@ -3,7 +3,7 @@
 (function (root) {
   // Leave room for the upright Constants and Physics Axioms headings.
   const labelSpace = 480;
-  const G = { COLW: 312, NODEW: 178, ROWH: 160, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
+  const G = { COLW: 312, NODEW: 178, ROWH: 136, NODEH: 72, MX: 420 + labelSpace, ROW1_Y: 352, PAD: 19,
     SIDE: 334 + labelSpace, AXW: 196, AXH: 104, MARGIN: 138 + labelSpace };
 
   // More room for links that fan out from the axioms and the main results.
@@ -89,13 +89,14 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    'Linear algebra', 'Matrices', 'Operators', 'Quantization',
-    'Quantum laws', 'Quantum states', 'Spacetime', 'Particles',
-    'Geometry', 'Entropy', 'Information', 'Coding',
-    'Entanglement', 'Spin', 'Quantum fields', 'Field theory',
-    'Electrodynamics', 'Interactions', 'Gauge fields', 'Mass and curvature',
-    'Gravitation', 'Black holes', 'Area bounds', 'Holography',
-    'Duality'
+    'Linear algebra', 'Tensor products', 'Matrices', 'Operators',
+    'Continuity', 'Quantization', 'Quantum laws', 'Measurement',
+    'Spacetime', 'Relativity', 'Particles', 'Geometry',
+    'Spin', 'Entropy', 'Correlations', 'Information',
+    'Coding', 'Entanglement', 'Nonlocality', 'Quantum fields',
+    'Matter', 'Maxwell theory', 'Scattering', 'Interactions',
+    'Gauge fields', 'Curvature', 'Gravitation', 'Horizons',
+    'Area bounds', 'Holography', 'Reconstruction', 'Duality'
   ];
   function headings(P) {
     const groups = new Map();

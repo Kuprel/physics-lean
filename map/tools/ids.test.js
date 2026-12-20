@@ -135,9 +135,9 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
   }
 });
 
-test('M1–M150 are distinct from solved U6 and the open questions', () => {
-  assert.equal(codeRange(nodes, 'M'), 'M1–M150');
-  assert.equal(codeRange(nodes, 'P'), 'P1–P33');
+test('M1–M128 are distinct from solved U6 and the open questions', () => {
+  assert.equal(codeRange(nodes, 'M'), 'M1–M128');
+  assert.equal(codeRange(nodes, 'P'), 'P1–P64');
   assert.equal(codeRange(nodes, 'U'), 'U1–U23');
   assert.equal(codeRange(nodes.filter(n => n.k === 'op'), 'U'), 'U1–U5, U7–U23');
   assert.equal(byId['entropy-chain-rule'].code, 'M61');

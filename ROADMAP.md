@@ -413,8 +413,8 @@ identical correlations.
 
 ## Proof map
 
-The [registry](lean/results.tsv) selects 150 M results, 33 P results
-and one solved question (U6) across 25 topics. The selection favors central
+The [registry](lean/results.tsv) selects 128 M results, 64 P results
+and one solved question (U6) across 29 topics. The selection favors central
 laws, methods used across fields and proofs that support open problems.
 The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
 for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
@@ -426,10 +426,14 @@ under their Lean names without a result code.
 
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
-Read M1–M150 from left to right within each row, starting at the top.
+Read M1–M128 from left to right within each row, starting at the top.
+Each row pairs four mathematical results with two physical results.
+P1–P64 cover individual consequences of physical laws and constants,
+including [oscillator levels](lean/physics/SchrodingerUnits.lean) and
+[the Bose occupation](lean/physics/ThermalReadout.lean).
 Importance guides selection. The order puts every selected prerequisite
 before its uses. For example, [M61](lean/math/Fano.lean) is the entropy
-chain rule, which feeds into Fano’s inequality at M68.
+chain rule, which feeds into Fano’s inequality at M66.
 
 [U6](lean/math/KitaevStrict.lean) asks for nontrivial bounds on the first
 zero $a_*$ of the Kitaev chain’s limiting ground energy per site. Its two
@@ -439,9 +443,9 @@ $0.457<a_*<1/2-\varepsilon$ with $\varepsilon=10^{-6}$ and
 [zero density on the entire final interval](lean/math/KitaevRestoration.lean#L617-L623)
 $[1/2-\varepsilon,1/2]$. It requires no assumption of a single transition.
 
-There are 138 links between M results, 78 from M to P, 20 between P
-results and two from M to U6. For example, M80
-gives the exact noisy singlet threshold and M66 controls trace distance
+There are 114 links between M results, 141 from M to P, 41 between P
+results and two from M to U6. For example, M76
+gives the exact noisy singlet threshold and M64 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
 violation to lower bounds on mutual information and coherence.
 The graph traces compiled proofs through intermediate results to the
