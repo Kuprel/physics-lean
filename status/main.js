@@ -35,7 +35,7 @@
       list.append(K.el('li', {}, [title, inputs]));
     }
     top.append(K.el('aside', { class: 'recent-proofs', 'aria-label': 'New on the map' }, [
-      K.el('h2', { text: 'New on the map' }), list
+      K.el('h2', { text: 'New on the map · ' + added.length }), list
     ]));
   }
 
@@ -48,7 +48,7 @@
     const groups = [
       ['M', 'Math', '?results=standard#axioms'],
       ['P', 'Physics', '?results=strict#axioms'],
-      ['U', 'Unsolved', '../#research/unsolved']
+      ['U', model.nodes.filter(n => n.k === 'op').length + ' unsolved', '../#research/unsolved']
     ];
     const codes = groups.flatMap(([prefix, title, href]) => {
       const range = window.MapIds.codeRange(model.nodes, prefix);

@@ -87,26 +87,29 @@
 
   // A heading occupies its own cells. Routing and zoom-to-section use the same coordinates.
   const sections = [
-    ['Operators', 2, 1, ['hermitian-spectral-theorem', 'invariant-inner-product', 'gram-extension', 'orthogonal-mixture', 'unitary-logarithm']],
-    ['Dynamics', 11, 2, ['stone-unitary-group', 'stationary-clock-test', 'dyson-expansion', 'schrodinger-wave-equation', 'lindblad-dynamics', 'from-clock-readings', 'schrodinger-evolution']],
-    ['Entropy', 2, 3, ['spectral-entropy', 'relative-entropy-positive', 'matrix-strong-subadditivity', 'shannon-maximum', 'matrix-purification', 'quantum-free-energy', 'equal-trace-entropies', 'variational-entropy', 'strong-subadditivity', 'gibbs-entropy-maximum']],
-    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'complex-state-count', 'deterministic-reference', 'pair-gate-routing', 'unitary-controls', 'shared-qubit-registers', 'qubit-register-reconstruction']],
+    ['Operators', 2, 1, ['hermitian-spectral-theorem', 'invariant-inner-product', 'gram-extension', 'stone-von-neumann', 'orthogonal-mixture', 'unitary-logarithm', 'positive-trace-pairing', 'multiplicative-power-law']],
+    ['Dynamics', 11, 2, ['stone-unitary-group', 'weyl-propagator', 'stationary-clock-test', 'dyson-convergence', 'schrodinger-wave-equation', 'lindblad-dynamics', 'from-clock-readings', 'schrodinger-evolution']],
+    ['Entropy', 2, 3, ['spectral-entropy', 'relative-entropy-positive', 'matrix-strong-subadditivity', 'shannon-maximum', 'matrix-purification', 'quantum-free-energy', 'equal-trace-entropies', 'strong-subadditivity', 'gibbs-entropy-maximum']],
+    ['Clocks', 2, 4, ['probability-clock', 'event-reconstruction']],
+    ['Quantum states', 11, 4, ['bit-state-ball', 'bloch-ball-qubit', 'two-qubits', 'finite-quantum-reconstruction', 'positive-differences', 'three-dimensional-bit-ball', 'deterministic-reference', 'pair-gate-routing', 'unitary-controls', 'shared-qubit-registers', 'qubit-register-reconstruction']],
     ['Channels', 2, 5, ['quantum-channel-representations', 'schumacher-compression', 'quantum-error-correction', 'holevo-bound', 'quantum-pinsker']],
     ['Measurement', 11, 6, ['pair-trace-rule', 'uncertainty-relation', 'projective-measurement', 'perfect-readout-capacity', 'pair-control-extension']],
-    ['Correlations', 2, 7, ['classical-chsh', 'singlet-chsh-violation', 'no-signalling', 'tsirelson-bound', 'locc-entanglement', 'quantum-broadcasting']],
-    ['Spacetime', 11, 8, ['affine-lorentz-transformations', 'inertial-frame-transformations', 'mass-shell', 'lorentz-double-cover', 'minkowski-polarization', 'forward-influence-cone', 'inertial-frame-action', 'positive-energy-spectrum']],
+    ['Correlations', 2, 7, ['classical-chsh', 'singlet-chsh-violation', 'no-signalling', 'tsirelson-bound', 'locc-entanglement', 'quantum-broadcasting', 'gisin-theorem']],
+    ['Spacetime', 11, 8, ['affine-lorentz-transformations', 'repeatability-positivity', 'mass-shell', 'lorentz-double-cover', 'minkowski-polarization', 'forward-influence-cone', 'inertial-frame-action', 'positive-energy-spectrum']],
     ['Quantum fields', 2, 9, ['fock-commutator', 'wightman-reconstruction', 'vacuum-cyclicity', 'quartic-scalar-field', 'dirac-clifford', 'quantized-maxwell-field', 'detector-covariance']],
-    ['Particles', 11, 10, ['spin-quantization', 'pauli-exclusion', 'massive-little-group', 'free-spin-statistics', 'positive-energy-classification', 'joint-momentum-measure', 'particle-representation-equivalence', 'general-spin-statistics']],
+    ['Particles', 11, 10, ['spin-quantization', 'pauli-exclusion', 'massive-little-group', 'free-spin-statistics', 'positive-energy-classification', 'joint-momentum-measure', 'particle-representation-equivalence', 'general-spin-statistics', 'kitaev-supersymmetry-restoration']],
     ['QED', 2, 11, ['spacelike-commutation', 'quantum-electrodynamics', 'one-photon-coulomb-law', 'hydrogen-spectrum', 'massless-mode-criterion', 'free-light-mode', 'electric-repulsion-gravitational-attraction', 'fine-structure-constant']],
     ['Geometry', 11, 12, ['levi-civita', 'contracted-bianchi', 'stationary-integrals', 'euler-lagrange-noether', 'bianchi-identities']],
-    ['Electroweak', 2, 13, ['higgs-potential', 'electroweak-masses-and-mixing', 'anomaly-traces', 'weak-doublet-charges', 'neutral-yukawa-couplings']],
-    ['Gauge fields', 2, 14, ['charge-conservation', 'soft-emission-factor', 'yang-mills-equations', 'charge-quantization-from-anomalies', 'hall-conductance', 'wilson-lattice', 'ward-takahashi', 'gauge-anomaly-cancellation']],
+    ['Electroweak', 2, 13, ['higgs-potential', 'electroweak-masses-and-mixing', 'anomaly-traces', 'charge-quantization-from-anomalies', 'gauge-anomaly-cancellation']],
+    ['Matrix models', 11, 13, ['oscillator-unitary', 'bmn-two-loop']],
+    ['Gauge fields', 2, 14, ['charge-conservation', 'yang-mills-equations', 'hall-conductance', 'wilson-lattice', 'ward-takahashi']],
     ['Gravity', 11, 15, ['natural-gravity-tensors', 'einstein-tensor-conservation', 'einstein-equation-from-action', 'spherical-vacuum', 'geodesic-motion', 'lorentz-force', 'universal-gravitational-coupling']],
-    ['Black holes', 2, 16, ['raychaudhuri', 'hawking-temperature', 'black-hole-area-entropy', 'jacobson-einstein-equation', 'horizon-temperature', 'schwarzschild-radius']],
-    ['Area bounds', 11, 16, ['light-sheet-entropy-bound', 'bekenstein-bound', 'quantum-area-bound', 'shrinking-reference', 'trace-decoupling']],
+    ['Black holes', 2, 16, ['raychaudhuri', 'hawking-temperature', 'black-hole-area-entropy', 'jacobson-einstein-equation', 'btz-state-count']],
+    ['Area bounds', 11, 16, ['light-sheet-entropy-bound', 'entropy-to-record-count', 'quantum-area-bound', 'trace-decoupling']],
     ['Planck scales', 2, 17, ['planck-units', 'planck-energy', 'horizon-qubit-scale', 'collider-response-scale']],
-    ['Holography', 11, 18, ['ryu-takayanagi', 'boundary-privacy', 'holographic-entropy', 'thermal-recovery-pair', 'holographic-relative-entropy', 'two-thermal-tests']],
-    ['Duality', 2, 19, ['vacuum-dictionary', 'dense-field-dictionary']]
+    ['Tidal probes', 2, 18, ['orbit-metric', 'crossing-stress', 'quantum-clock-feedback']],
+    ['Holography', 11, 18, ['ryu-takayanagi', 'boundary-privacy', 'holographic-entropy']],
+    ['Duality', 2, 19, ['vacuum-dictionary', 'euclidean-reconstruction', 'finite-holography']]
   ];
   function headings(P) {
     const groups = new Map();

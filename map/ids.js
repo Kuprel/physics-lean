@@ -195,6 +195,21 @@
   // Use the name, since M and P numbers identify the current selection only.
   // MapID → [Lean declaration, searchable result title].
   const archived = Object.freeze({
+    'horizon-temperature': ['math/Unruh:Theory.Unruh.planck_at_unruh_from_modes', 'Normalized complex powers give the Planck factor at the Unruh temperature'],
+    'schwarzschild-radius': ['math/Schwarzschild:Theory.Schwarzschild.trapped', 'Every future causal direction points to smaller radius inside 2M'],
+    'dyson-expansion': ['math/LaboratoryApplications:Theory.FiniteData.driven_gates', 'Time-dependent matrix Hamiltonians give gates with a Dyson series error bound'],
+    'variational-entropy': ['math/StrongSubadditivity:Theory.StrongSubadditivity.conditional_entropy_variational', 'An entropy difference is an integral of optimal quadratic tests'],
+    'complex-state-count': ['math/SeparateLabs:Theory.Apart.quaternion_excluded', 'Quaternionic state counts conflict with local tomography'],
+    'inertial-frame-transformations': ['math/CausalFrames:Theory.CausalFrames.boostFrames_relativity', 'Admissible boosts form a relativistic family'],
+    'soft-emission-factor': ['math/ScatteringReadings:Theory.ScatteringReadings.expansion', 'The soft factor determines the inverse-momentum coefficient of a calibrated amplitude'],
+    'weak-doublet-charges': ['math/ChiralCharges:Theory.ChiralCharges.family_spectrum', 'The consistent family has a fixed charge spectrum'],
+    'neutral-yukawa-couplings': ['math/HiggsTerms:Theory.HiggsTerms.yukawa', 'Charge neutrality permits exactly three Yukawa terms in the chosen family'],
+    'bekenstein-bound': ['math/BekensteinMass:Theory.BekensteinMass.isolated_body', 'Entropy bound for opposed shear-free light sheets with an entropy gradient bound'],
+    'thermal-recovery-pair': ['math/HolographicThermal:Theory.HolographicCode.thermal_test_iff', 'Exactly when a pure state and a thermal reference test recovery'],
+    'holographic-relative-entropy': ['math/HolographicBalance:Theory.HolographicCode.relative_characterization', 'Two relative entropy identities characterize complementary reconstruction'],
+    'two-thermal-tests': ['math/HolographicThermal:Theory.HolographicCode.two_tests', 'Two relative entropies certify complementary reconstruction'],
+    'dense-field-dictionary': ['math/WightmanDictionary:Theory.WightmanDictionary.duality', 'Vacuum correlations on dense test data decide the field dictionary'],
+    'shrinking-reference': ['math/InteriorCollapse:Theory.QuantumIsolation.shrinking', 'An entropy-limited interior decouples from every finite reference'],
     'action-symmetries': ['physics/ActionReadings:Theory.ActionReadings.gauge', 'Gauge comparisons imply invariance of the functional'],
     'adiabatic-evolution': ['math/LaboratoryApplications:Theory.FiniteData.slow_gates', 'Leakage falls inversely with running time under adiabatic evolution'],
     'adm-mass': ['math/ADMFlux:Theory.ADM.charges_exist', 'The asymptotic charges exist under decay and tail bounds'],
@@ -527,10 +542,17 @@
   const searchLink = term => term.split(/\s*(?:>|→)\s*/).map(searchId).join('>');
   // A complete result code selects one entry even when it prefixes other codes.
   const resultCode = term => /^@?[mpu][1-9]\d*$/i.test(term) ? term.replace(/^@/, '').toUpperCase() : '';
-  // Registry codes start at 1 and are consecutive within each group.
+  // Do not include closed questions in a range or shift later U numbers.
   function codeRange(nodes, prefix) {
-    const count = nodes.filter(n => n.code?.startsWith(prefix)).length;
-    return count > 1 ? prefix + '1–' + prefix + count : count ? prefix + '1' : '';
+    const numbers = nodes.filter(n => n.code?.startsWith(prefix))
+      .map(n => Number(n.code.slice(1))).sort((a, b) => a - b);
+    const ranges = [];
+    for (let i = 0; i < numbers.length; i++) {
+      const start = numbers[i];
+      while (numbers[i + 1] === numbers[i] + 1) i++;
+      ranges.push(prefix + start + (start === numbers[i] ? '' : '–' + prefix + numbers[i]));
+    }
+    return ranges.join(', ');
   }
 
   // Old group and retired question links open the current list, without
@@ -554,7 +576,8 @@
       return canonical(key);
     }
     const [view, target] = hash.split('/');
-    const task = proofIds.get((target || view).replace(/^rq-/, ''));
+    const question = (target || view).replace(/^rq-/, '');
+    const task = proofIds.get(question);
     if (task) return view === 'theorems' ? 'theorems/' + proofTargets[task].parent : 'proofs/' + task;
     const previous = canonical(target || view);
     if (Object.hasOwn(archived, previous)) return 'theorems/' + previous;

@@ -42,13 +42,29 @@ test('three Lean axioms above, constants on the left, physics axioms on the righ
   }
   assert.ok(proofs.every(b => b.x > left[0].x + left[0].w && b.x + b.w < right[0].x));
   const open = boxes.filter(b => b.k === 'op').sort((a,b) => a.x - b.x);
-  assert.equal(open.length, Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s)).length);
+  const codes = Object.values(ctx.window.MAP_REGISTRY).filter(s => /^U/.test(s));
+  assert.equal(open.length, codes.length);
   assert.equal(open[0].cx + open.at(-1).cx, L.W);
   open.forEach((b, i) => {
-    assert.equal(b.openCode, 'U' + (i + 1));
+    assert.equal(b.openCode, codes[i]);
     assert.equal(b.y, open[0].y);
     assert.ok(proofs.every(p => p.y + p.h < b.y), b.id);
   });
+});
+
+test('M1 through M100 follow the reading order and each proof has one subject heading', () => {
+  const codes = new Map(nodes.map(n => [n.id, n.code]));
+  const ordered = Object.values(L.rows).flat().filter(b => b.math).map(b => codes.get(b.id));
+  assert.deepEqual(ordered, Array.from({ length: 100 }, (_, i) => 'M' + (i + 1)));
+  for (const n of nodes.filter(n => n.mathReview)) {
+    for (const id of n.d) {
+      const prerequisite = codes.get(id);
+      if (prerequisite.startsWith('M'))
+        assert.ok(+prerequisite.slice(1) < +n.code.slice(1), prerequisite + ' must precede ' + n.code);
+    }
+  }
+  const subjects = L.headings.filter(h => !h.openKind).flatMap(h => h.ids);
+  assert.deepEqual(subjects.sort(), Array.from(nodes.filter(n => n.k === 'pr'), n => n.id).sort());
 });
 
 test('the mathematical results form the center and all unsolved questions share one heading', () => {

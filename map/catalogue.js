@@ -119,8 +119,8 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       expansion.hidden = !branch;
       if (!branch) return;
       // Put the results directly under the selected row at every breakpoint.
-      expansion.style.setProperty('--desktop-row', Math.floor(index / 6) + 2);
-      expansion.style.setProperty('--tablet-row', Math.floor(index / 3) + 2);
+      expansion.style.setProperty('--desktop-row', Math.floor(index / 5) + 2);
+      expansion.style.setProperty('--tablet-row', Math.floor(index / 4) + 2);
       expansion.style.setProperty('--phone-row', Math.floor(index / 2) + 2);
       const more = branch.more.map(id => byId[id]).sort(byPlace);
       expansion.innerHTML = `<div><h3>${esc(branch.title)}</h3><button type="button">Close ×</button></div>

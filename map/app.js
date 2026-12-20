@@ -601,7 +601,7 @@
     const ups = (up[id] || []).slice().sort((p, q) => byPlace(byId[p.from], byId[q.from]));
     const downs = (down[id] || []).slice().sort((p, q) => byPlace(byId[p.to], byId[q.to]));
     let h = `<div class="meta">${pill(n)}<span class="step">${esc(stepOf(n))}</span></div><h2 tabindex="-1">${esc(n.t)}</h2>${nodeNames(n)}${catalogue.taskLinks(id)}<p>${esc(n.x)}</p>`;
-    if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}">Read the full argument and see what Lean checks</a></p>`;
+    if (n.proofPage) h += `<p><a href="${esc(n.proofPage)}" target="_blank" rel="noopener noreferrer">Read the companion Lean proof</a></p>`;
     h += colorLine(n);
     const formula = n.math || n.eq || '';
     if (n.k === 'logic') h += '<p><a href="status/#theorems">Browse the logical axioms of each theorem</a></p>';

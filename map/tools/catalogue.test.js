@@ -179,8 +179,10 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   const open = read('../lean/results.tsv').trim().split(/\r?\n/)
     .filter(row => /^U\d+\t/.test(row)).map(row => row.split('\t'));
   assert.equal(open.length, research.length);
+  assert.deepEqual(open.map(row => row[0]),
+    Array.from({ length: 23 }, (_, i) => 'U' + (i + 1)).filter(code => code !== 'U6'));
   for (const [i, task] of research.entries()) {
-    const code = 'U' + (i + 1);
+    const code = open[i][0];
     assert.equal(read('../todo.txt').split(/\r?\n/)[task.line - 1], code + ': ' + task.id);
     assert.equal(ctx.window.MAP_REGISTRY[task.id], code, task.id);
     assert.deepEqual(open[i], [code, 'UnsolvedTargets.' + task.target,
@@ -223,7 +225,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     assert.equal(targetFile, targetPath);
     if (id === 'yang-mills-gap') assert.equal(target, 'yangMillsGap');
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
-    assert.equal(lines[targetLine - 2], '-- U' + (i + 1) + ' ' + id, target);
+    assert.equal(lines[targetLine - 2], '-- ' + open[i][0] + ' ' + id, target);
   }
   assert.equal(rows.length, lean.theorems);
   assert.equal(new Set(rows.map(row => row[0])).size, lean.theorems);

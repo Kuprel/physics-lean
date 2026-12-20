@@ -2,7 +2,8 @@
 
 This pass covered the 65 mathematics and 22 physics results outside the
 [earlier review](README.md#statement-review). Together the two passes
-covered the 100 M and 33 P entries in [the registry](../results.tsv).
+covered the 100 M and 33 P entries in the [18 December registry](https://github.com/Kuprel/physics-lean/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/results.tsv).
+The numbers below refer to that revision. The [current selection](../results.tsv) has changed.
 [M46](#m46--the-quartic-scalar-field) received a separate, deeper review.
 
 I compared each title and proof-map description with the compiled statement

@@ -28,7 +28,7 @@ for current identifiers.
 The [subsequent proof revision](https://github.com/kuprel/physics-lean/commit/7cea47ee5065dabc222e1b3a134840171c72f625)
 links the matrix model to P5, P11 and P14. Its [release audit](lean/audits/)
 checked 54,151 proofs in 3,060 modules. The [statement review](lean/audits/statement-review.md)
-covers the remaining 87 results and takes a closer look at M46. The table
+covers the remaining 87 results and takes a closer look at the quartic scalar field. The table
 below records the earlier published revision.
 
 | Direction | Verified result | Follow-up |
@@ -133,10 +133,10 @@ give lower bounds on correlations, coherence and the free energy excess
 in a product energy basis. The [thermal cutoff estimates](lean/math/ModeCutoff.lean)
 also give a [finite test of horizon regularity](lean/math/HorizonCutoff.lean).
 
-The [23 unsolved questions](todo.txt) are numbered U1–U23 in order of
-estimated remaining work given the available Lean proofs. The
-[mathematical targets](lean/math/UnsolvedTargets.lean) define all 23,
-including U18, the Yang–Mills mass gap. The separate
+The [22 unsolved questions](todo.txt) retain their original numbers
+U1–U5 and U7–U23. The [Kitaev chain bounds](docs/KitaevLimit.md) are proved in M61.
+The [mathematical targets](lean/math/UnsolvedTargets.lean) include U18,
+the Yang–Mills mass gap. The separate
 [Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
 to the public definitions and proves the equivalent statement for a
 matched model. The mass gap itself remains open.
@@ -414,18 +414,27 @@ identical correlations.
 ## Proof map
 
 The [registry](lean/results.tsv) selects 100 math results and 33 physics
-results across 18 topics. The map highlights results that supply a method
+results across 20 topics. The map highlights results that supply a method
 used throughout a subject, state a central law or connect two subjects.
-For example, the map connects error correction and thermal states to
-recovery in holographic codes. Technical lemmas and variants remain in
-the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems).
+The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
+for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
+[BTZ entropy from mode counts](lean/math/ThermalEntropy.lean) and
+[finite-rank holography](lean/math/FiniteHolography.lean). The last result
+concerns a matrix oscillator. The full AdS/CFT question U23 remains open.
+Proofs outside the selection stay in the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems)
+under their Lean names without a result code.
 
 The M and P codes follow dependency order within each group. Use theorem
 names for durable links because the numbers change with the selection.
-The 23 open questions keep their U identifiers.
-The selected proofs in the current map have 65 math-to-math links, 62
-math-to-physics links and 20 physics-to-physics links. For example, M34
-gives the exact noisy singlet threshold and M26 controls trace distance
+Read M1–M100 from left to right within each row, starting at the top.
+[M61](lean/math/KitaevStrict.lean) places the first zero of the Kitaev
+chain’s limiting ground energy per site strictly between 0.457 and 0.499999.
+[The density vanishes on the whole interval from 0.499999 to 0.5](lean/math/KitaevRestoration.lean#L617-L623).
+A single transition in (0.46, 0.47) is a separate conjecture.
+
+The selected proofs in the current map have 66 math-to-math links, 62
+math-to-physics links and 20 physics-to-physics links. For example, M36
+gives the exact noisy singlet threshold and M28 controls trace distance
 by relative entropy. Both enter P14, which relates an observed CHSH
 violation to lower bounds on mutual information and coherence.
 The graph traces compiled proofs through intermediate results to the
@@ -445,7 +454,7 @@ node map/tools/routes.js
 node map/tools/status.js
 python3 -B tools/insert_checked.py
 node --test map/tools/*.test.js
-node map/tools/audit.js M97
+node map/tools/audit.js M61 M100
 ```
 
 The local Lean index is ignored by Git. Use `--check` with each of
@@ -467,7 +476,7 @@ theorem index for declarations outside the essay and registry.
 | 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |
 | 5 | Measurement and reconstruction | Prove implications between physical predicates. Separate model identities from claims about actual observations. |
 
-## Shared mathematical arguments for U1–U23
+## Shared mathematical arguments for the open questions
 
 Look first for a proof applicable in several fields. Each row is a direction
 for research. Establishing a criterion leaves the work of verifying its
@@ -476,7 +485,7 @@ hypotheses in the specified models.
 | Order | Fields | Mathematical objective | Targets |
 |---:|---|---|---|
 | 1 | Statistical mechanics and gravity | Derive limiting energies from log partition functions with successive regulator limits. | U16, U20 |
-| 2 | Spectral theory and quantum fields | Relate energy thresholds, Euclidean decay and spectral gaps. | U6, U11, U18, U20 |
+| 2 | Spectral theory and quantum fields | Relate energy thresholds, Euclidean decay and spectral gaps. | U11, U18, U20 |
 | 3 | Lattice gauge theory and scattering | Preserve positivity in continuum limits and bound errors in extracting masses and form factors. | U17–U20 |
 | 4 | Critical phenomena and field theory | Detect non-Gaussian limits using connected four-point functions. | U13, U17, U23 |
 | 5 | Relativity and scattering | Relate unitary symmetries, particle sectors and estimates for low-energy radiation. | U7, U14, U22 |
@@ -485,7 +494,7 @@ hypotheses in the specified models.
 | 8 | Entropy and decoding | Use entropy inequalities and conditional distributions to bound information loss. | U2, U5, U8 |
 | 9 | Entanglement and Bell tests | Reduce tensor-power questions to bounds on low-rank matrices and measurement tables. | U3, U9 |
 | 10 | Stabilizers and coding theory | Express postselected Clifford amplitudes as signed weight sums. | U1, U5 |
-| 11 | Many-body theory and statistical mechanics | Relate local operator identities to energy density, gaps and pairing. | U6, U11, U12 |
+| 11 | Many-body theory and statistical mechanics | Relate local operator identities to energy density, gaps and pairing. | U11, U12 |
 | 12 | Matrix models and geometry | Determine when symmetry survives the order of limits. | U15, U16 |
 | 13 | Quantum fields and holography | Test exact dictionaries with convergent higher correlations beyond Gaussian models. | U13, U17, U23 |
 

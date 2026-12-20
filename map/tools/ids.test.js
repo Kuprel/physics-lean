@@ -117,9 +117,31 @@ test('retired result names resolve to the exact indexed Lean proof', () => {
   const active = new Set(nodes.map(n => n.mainProof));
   for (const [id, [ref, title]] of Object.entries(archived)) {
     assert.ok(!byId[id] && !active.has(ref), id);
+    assert.ok(!ctx.window.MAP_REGISTRY[ref.split(':')[1]], id);
+    assert.doesNotMatch(title, /^[MP]\d+\b/);
     assert.ok(refs.has(ref) && title, ref);
     for (const prefix of ['', 'proofs/', 'research/', 'theorems/'])
       assert.equal(resolve(prefix + id, byId, topics), 'theorems/' + id);
+  }
+});
+
+test('selected math results have consecutive codes and no open question aliases', () => {
+  assert.equal(codeRange(nodes, 'M'), 'M1–M100');
+  assert.equal(codeRange(nodes, 'P'), 'P1–P33');
+  assert.equal(codeRange(nodes, 'U'), 'U1–U5, U7–U23');
+  const id = 'kitaev-supersymmetry-restoration', n = byId[id];
+  assert.equal(n.code, 'M61');
+  assert.ok(!n.solved && !n.question && !n.target);
+  assert.doesNotMatch(read('lean/math/UnsolvedTargets.lean'), /\bU6\b|namespace Kitaev\b|\bkitaevSupersymmetry\b/);
+  assert.equal(n.mainProof, 'math/KitaevStrict:Theory.KitaevStrict.first_zero_target');
+  assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
+  assert.ok(!tasks.some(t => t.id === id));
+  assert.equal(status.history.at(-1).todoUnsolved, 22);
+  assert.equal(resolve(n.code, byId, topics), id);
+  assert.equal(resolve('theorems/' + n.code, byId, topics), 'theorems/' + id);
+  for (const key of ['U6', 'u6', '@U6']) {
+    assert.ok(!nodes.some(r => r.code === resultCode(key)));
+    assert.notEqual(resolve(key, byId, topics), id);
   }
 });
 

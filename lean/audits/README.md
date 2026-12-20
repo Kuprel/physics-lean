@@ -2,6 +2,8 @@
 
 ## 18 December 2026
 
+The result codes on this page refer to the [18 December registry](https://github.com/Kuprel/physics-lean/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/results.tsv).
+
 The [manifest](2026-12-18.json) covers the foundation sources, registries
 and checks committed alongside it. The [statement review](statement-review.md)
 covers the remaining 87 registered statements and traces the quartic

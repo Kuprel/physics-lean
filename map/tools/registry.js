@@ -4,14 +4,17 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const dir = path.resolve(__dirname, '..');
 function registry() {
   const rows = fs.readFileSync(path.join(dir, '../lean/results.tsv'), 'utf8').trimEnd().split(/\r?\n/);
-  const codes = {}, counts = {};
+  const codes = {}, last = {};
   for (const row of rows.slice(1)) {
     const [code, declaration, , note] = row.split('\t');
     const family = code[0];
     if (family === 'E') continue;
-    counts[family] = (counts[family] || 0) + 1;
-    if (!/^[LACMPU]\d+$/.test(code) || code !== family + counts[family])
+    const number = Number(code.slice(1)), previous = last[family] || 0;
+    // U numbers survive a question's removal from the open list.
+    if (!/^[LACMPU][1-9]\d*$/.test(code) ||
+        (family === 'U' ? number <= previous : number !== previous + 1))
       throw Error('Unexpected result code ' + code);
+    last[family] = number;
     const key = family === 'U' ? note : declaration;
     if (!key || Object.hasOwn(codes, key)) throw Error('Invalid registry key ' + key);
     codes[key] = code;

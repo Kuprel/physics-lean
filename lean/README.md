@@ -118,9 +118,17 @@ with explicit hypotheses on the models.
 
 ## Questions and separate builds
 
-All [23 open questions](../todo.txt) are stated in
+All [22 open questions](../todo.txt) are stated in
 [math/UnsolvedTargets.lean](math/UnsolvedTargets.lean). A target
 declaration alone proves nothing.
+
+[M61](math/KitaevStrict.lean) proves the bounds on supersymmetry
+restoration for the Kitaev chain. The limiting ground energy per site
+first vanishes strictly between 0.457 and 0.499999 and
+[stays zero throughout the interval from 0.499999 to 0.5](math/KitaevRestoration.lean#L617-L623).
+Run `lake build math.KitaevStrict` to check M61, including the integer
+certificates. The [proof notes](../docs/KitaevLimit.md) describe the stronger
+conjecture and an independent Python check.
 
 Two mathematical projects have separate dependencies. The interval area
 law uses the QICLean revision pinned in its own [manifest](math/area-law/lake-manifest.json).

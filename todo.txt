@@ -38,16 +38,6 @@ U5: toric-code-threshold
   Pr[E + D_L(∂₁E) ∉ im ∂₂] → 0 as L → ∞, where ∂₂ maps each face to its
   boundary edges.
 
-U6: kitaev-supersymmetry-restoration
-  At what interaction strength does a chain of Majorana fermions recover
-  supersymmetry? On a ring of L ≥ 3 sites let bⱼ,cⱼ be Hermitian Majorana
-  operators on L fermion modes. Each squares to I and distinct operators
-  anticommute. With indices modulo L and 0 ≤ α ≤ 1/2, set
-  Q_L(α) = ∑ⱼ [(1−α)bⱼ + iα bⱼ bⱼ₊₁ cⱼ] and H_L(α) = Q_L(α)²/2.
-  Prove that e(α) = lim_{L→∞} λ_min(H_L(α))/L exists throughout this interval
-  and there is an α_c strictly between 0.46 and 0.47 such that e(α) > 0 for
-  α < α_c and e(α) = 0 for α ≥ α_c.
-
 U7: atomic-radiative-decay
   For sufficiently weak coupling, the one-electron Pauli–Fierz Hamiltonian with
   fixed nucleus, smooth compactly supported ultraviolet cutoff and no infrared

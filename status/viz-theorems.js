@@ -15,13 +15,15 @@
         audit.standard.join() !== window.MapModel.STANDARD.join() ||
         audit.logical?.length !== catalogue.length || !/^[0-7]+$/.test(audit.logical)) return null;
     const selected = new Map(model.results.map(n => [n.mainProof, n]));
+    const retired = new Map(Object.entries(window.MapIds.archived).map(([id, [ref, title]]) =>
+      [ref, id + ' ' + title]));
     const rows = catalogue.map(([ref, line], i) => {
       const [module, name] = ref.split(':');
       const { direct = [], via = [] } = audit.numbered[ref] || {};
       const node = selected.get(ref);
       return { ref, name, module, line, direct, via, node, mask: +audit.logical[i],
         experimental: [...direct, ...via].some(tag => tag.startsWith('E')),
-        search: [ref, node?.t, node?.id, ...direct, ...via].join(' ').toLowerCase(),
+        search: [ref, node?.t, node?.id, retired.get(ref), ...direct, ...via].join(' ').toLowerCase(),
         url: lean(module + '.lean', line, audit.snapshot) };
     });
     return { rows, standard: audit.standard };

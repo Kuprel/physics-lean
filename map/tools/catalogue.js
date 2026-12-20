@@ -61,6 +61,7 @@ const sections = ['Critical Path', 'Assumptions', 'Solved Pure', 'Unsolved Pure'
 const reserved = new Set(['map', 'overview', 'list', 'research', 'unsolved', 'unsolved-pure', 'proofs', 'theorems']);
 function readTasks(text, nodes) {
   const known = new Map(nodes.map(n => [n.id, n])), ids = new Set(), used = new Set();
+  const open = nodes.filter(n => n.k === 'op' && n.code).sort((a, b) => +a.code.slice(1) - +b.code.slice(1));
   const lines = text.split(/\r?\n/), tasks = [], proofIds = new Set();
   // Earlier versions had one section for each kind of task.
   const keys = lines.map(headingKey);
@@ -91,7 +92,7 @@ function readTasks(text, nodes) {
     const numbered = numberedQuestion.exec(line);
     if (numbered) {
       const [, code, id] = numbered;
-      if (known.get(id)?.code !== code || code !== 'U' + (ids.size + 1))
+      if (known.get(id)?.code !== code || open[ids.size]?.id !== id)
         throw Error('Incorrect unsolved code at TODO line ' + (i + 1) + ': ' + line);
       line = id;
     }

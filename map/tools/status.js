@@ -75,7 +75,11 @@ if (!same) {
 // The map dates the result's first appearance. Renaming its Lean theorem
 // or changing the proof does not add a new result to the map.
 const firstChecked = {};
-for (const id of Object.keys(results)) firstChecked[id] = previous.firstChecked?.[id] || generated;
+for (const id of Object.keys(results)) {
+  const first = previous.firstChecked?.[id];
+  // When replacing a working-tree point, keep its additions on that same point.
+  firstChecked[id] = !first || (last?.sha === 'working tree' && first === last.date) ? generated : first;
+}
 const status = { generated, history, firstChecked, leanAxioms, constants, axiomPaths,
   assumptionIds: tasks.filter(t => t.section === 'Assumptions').map(t => t.parent),
   modules: Object.values(modules).sort((p, q) => q.theorems - p.theorems),

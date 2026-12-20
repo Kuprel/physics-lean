@@ -6,7 +6,8 @@ window.MAP_BRANCHES = [
       "hermitian-spectral-theorem": "Spectral theorem",
       "invariant-inner-product": "Invariant inner product",
       "gram-extension": "Gram isometry",
-      "orthogonal-mixture": "Spectral mixture"
+      "orthogonal-mixture": "Spectral mixture",
+      "stone-von-neumann": "Stone–von Neumann theorem"
     },
     "more": [
       "positive-trace-pairing",
@@ -19,8 +20,9 @@ window.MAP_BRANCHES = [
     "landmarks": {
       "stone-unitary-group": "Stone’s theorem",
       "stationary-clock-test": "Clock stationarity",
-      "dyson-expansion": "Dyson evolution",
-      "schrodinger-wave-equation": "Schrödinger evolution"
+      "dyson-convergence": "Dyson series limits",
+      "schrodinger-wave-equation": "Schrödinger evolution",
+      "weyl-propagator": "Canonical quantization"
     },
     "more": [
       "lindblad-dynamics",
@@ -50,12 +52,18 @@ window.MAP_BRANCHES = [
     },
     "more": [
       "positive-differences",
-      "three-dimensional-bit-ball",
-      "complex-state-count",
-      "deterministic-reference",
-      "pair-gate-routing",
-      "unitary-controls",
-      "shared-qubit-registers",
+      "three-dimensional-bit-ball"
+    ]
+  },
+  {
+    "title": "Registers and control",
+    "landmarks": {
+      "deterministic-reference": "State separation",
+      "pair-gate-routing": "Routing two-bit gates",
+      "unitary-controls": "Unitary control",
+      "shared-qubit-registers": "Register control"
+    },
+    "more": [
       "qubit-register-reconstruction"
     ]
   },
@@ -77,7 +85,8 @@ window.MAP_BRANCHES = [
       "classical-chsh": "Classical CHSH bound",
       "singlet-chsh-violation": "Singlet correlations",
       "no-signalling": "No signalling",
-      "tsirelson-bound": "Tsirelson bound"
+      "tsirelson-bound": "Tsirelson bound",
+      "gisin-theorem": "Gisin’s theorem"
     },
     "more": [
       "locc-entanglement",
@@ -96,7 +105,6 @@ window.MAP_BRANCHES = [
       "matrix-purification",
       "quantum-free-energy",
       "equal-trace-entropies",
-      "variational-entropy",
       "strong-subadditivity",
       "gibbs-entropy-maximum"
     ]
@@ -117,16 +125,27 @@ window.MAP_BRANCHES = [
     "title": "Space and time",
     "landmarks": {
       "affine-lorentz-transformations": "Lorentz geometry",
-      "inertial-frame-transformations": "Relativistic boosts",
+      "minkowski-polarization": "Minkowski form",
       "mass-shell": "Energy and momentum",
       "lorentz-double-cover": "Spin double cover"
     },
     "more": [
-      "minkowski-polarization",
       "forward-influence-cone",
       "inertial-frame-action",
       "positive-energy-spectrum",
       "repeatability-positivity"
+    ]
+  },
+  {
+    "title": "Clocks and geometry",
+    "landmarks": {
+      "probability-clock": "Time from probabilities",
+      "event-reconstruction": "Plane wave reconstruction",
+      "orbit-metric": "Geometry from orbits",
+      "quantum-clock-feedback": "Quantum clock feedback"
+    },
+    "more": [
+      "crossing-stress"
     ]
   },
   {
@@ -135,7 +154,8 @@ window.MAP_BRANCHES = [
       "spin-quantization": "Spin quantization",
       "pauli-exclusion": "Pauli exclusion",
       "free-spin-statistics": "Spinor exchange",
-      "positive-energy-classification": "Particle classification"
+      "positive-energy-classification": "Particle classification",
+      "kitaev-supersymmetry-restoration": "Kitaev chain bounds"
     },
     "more": [
       "joint-momentum-measure",
@@ -177,15 +197,12 @@ window.MAP_BRANCHES = [
     "title": "Symmetries and forces",
     "landmarks": {
       "charge-conservation": "Charge conservation",
-      "soft-emission-factor": "Soft emission",
+      "ward-takahashi": "Ward–Takahashi identity",
       "yang-mills-equations": "Yang–Mills equations",
-      "charge-quantization-from-anomalies": "Charge quantization"
+      "hall-conductance": "Hall conductance"
     },
     "more": [
-      "hall-conductance",
-      "wilson-lattice",
-      "ward-takahashi",
-      "gauge-anomaly-cancellation"
+      "wilson-lattice"
     ]
   },
   {
@@ -194,10 +211,10 @@ window.MAP_BRANCHES = [
       "higgs-potential": "Higgs potential",
       "electroweak-masses-and-mixing": "Electroweak mixing",
       "anomaly-traces": "Anomaly cancellation",
-      "neutral-yukawa-couplings": "Yukawa couplings"
+      "charge-quantization-from-anomalies": "Charge quantization"
     },
     "more": [
-      "weak-doublet-charges"
+      "gauge-anomaly-cancellation"
     ]
   },
   {
@@ -223,25 +240,22 @@ window.MAP_BRANCHES = [
       "raychaudhuri": "Raychaudhuri equation",
       "hawking-temperature": "Hawking temperature",
       "black-hole-area-entropy": "Area entropy",
-      "jacobson-einstein-equation": "Einstein from heat balance"
+      "btz-state-count": "BTZ state count"
     },
     "more": [
-      "horizon-temperature",
-      "schwarzschild-radius",
-      "horizon-qubit-scale"
+      "jacobson-einstein-equation"
     ]
   },
   {
     "title": "Information and geometry",
     "landmarks": {
       "light-sheet-entropy-bound": "Light sheet entropy",
-      "bekenstein-bound": "Bekenstein bound",
+      "entropy-to-record-count": "Record count",
       "quantum-area-bound": "Quantum decoding",
-      "shrinking-reference": "Decoupling near the center"
+      "trace-decoupling": "Trace decoupling"
     },
     "more": [
-      "trace-decoupling",
-      "entropy-to-record-count"
+      "horizon-qubit-scale"
     ]
   },
   {
@@ -250,13 +264,13 @@ window.MAP_BRANCHES = [
       "ryu-takayanagi": "Replica area formula",
       "boundary-privacy": "Reconstruction and privacy",
       "holographic-entropy": "Holographic entropy",
-      "vacuum-dictionary": "Vacuum correlations"
+      "vacuum-dictionary": "Vacuum correlations",
+      "finite-holography": "Finite-rank holography"
     },
     "more": [
-      "thermal-recovery-pair",
-      "holographic-relative-entropy",
-      "two-thermal-tests",
-      "dense-field-dictionary"
+      "oscillator-unitary",
+      "bmn-two-loop",
+      "euclidean-reconstruction"
     ]
   }
 ];

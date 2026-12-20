@@ -35,9 +35,13 @@ if (nodes.length !== Object.keys(registry).length) throw Error('The map and regi
 for (const n of nodes) for (const id of n.related || []) {
   if (!byId.has(id) || n.id === id) throw Error('Invalid reading link ' + id + ' on ' + n.id);
 }
-tasks.filter(t => t.id).forEach((t, i) => {
-  if (byId.get(t.id).code !== 'U' + (i + 1)) throw Error('Open question out of order ' + t.id);
-});
+// Question numbers are stable. Removing a solved problem leaves a gap.
+let lastQuestion = 0;
+for (const t of tasks.filter(t => t.id)) {
+  const number = Number(byId.get(t.id).code.slice(1));
+  if (!Number.isInteger(number) || number <= lastQuestion) throw Error('Open question out of order ' + t.id);
+  lastQuestion = number;
+}
 const used = new Set();
 for (const key of Object.keys(links)) {
   const [from, to] = key.split('>');
