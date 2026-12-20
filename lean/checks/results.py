@@ -174,10 +174,15 @@ def records():
             yield tag, name, src, note, line
     if not {"L1", "L2", "L3"}.issubset(seen):
         raise ValueError("The registry must identify all three logical sources")
-    for prefix in "AECMPU":
+    for prefix in "AECMP":
         ids = sorted(int(tag[1:]) for tag in seen if tag.startswith(prefix))
         if ids != list(range(1, len(ids) + 1)):
             raise ValueError(f"Number {prefix} identifiers consecutively starting at {prefix}1")
+    # Closing a question must not change the numbers of other targets.
+    targets = (ROOT / "math/UnsolvedTargets.lean").read_text(encoding="utf-8")
+    active = set(re.findall(r"^-- (U[1-9]\d*) ", targets, re.M))
+    if active != {tag for tag in seen if tag.startswith("U")}:
+        raise ValueError("Register exactly the open questions in UnsolvedTargets.lean")
     if inputs:
         raise ValueError(f"Unregistered inputs {', '.join(inputs)}")
     if physical:

@@ -9,7 +9,7 @@ import math.RegisterEntropy
 /-!
 # Mathematical problem statements
 
-U1–U23 ask for constructions, bounds or equivalences in specified
+The open questions ask for constructions, bounds or equivalences in specified
 mathematical models. Their parameters need no calibration against observed
 data. The registry links the open problems in `todo.txt` to their predicates.
 Earlier benchmarks share notation with physical problems.
@@ -606,39 +606,6 @@ def protonDecayFormFactor (data : ProtonDecay.Bare → ℕ → ℕ → ProtonDec
       Tendsto (fun n => (s n).transition) atTop
         (𝓝 (W₀ • (1 : Mat (Fin 2)) + (k * W₁) • (1 - Qubit.σz))) ∧
       0 < ‖W₀‖ / ‖A‖
-
--- U6. Use a Jordan-Wigner representation of the 2L Majorana operators.
-namespace Kitaev
-open ManyBitPauli
-
-def majorana {L : ℕ} (j : Fin L) (P : BitMat) : Register L :=
-  piKron fun k => if k < j then Qubit.σz else if k = j then P else 1
-
-def b {L : ℕ} (j : Fin L) := majorana j Qubit.σx
-def c {L : ℕ} (j : Fin L) := majorana j Qubit.σy
-
-/-- The successor wraps around the ring in the fermion variables. -/
-def charge (L : ℕ) [NeZero L] (α : ℝ) : Register L :=
-  ∑ j : Fin L, ((1 - (α : ℂ)) • b j + (Complex.I * α) • (b j * b (j + 1) * c j))
-
-def hamiltonian (L : ℕ) [NeZero L] (α : ℝ) : Register L :=
-  (1 / 2 : ℂ) • (charge L α)^2
-
-/-- E is an attained spectral lower bound, including at degeneracies. -/
-def ground (L : ℕ) [NeZero L] (α E : ℝ) : Prop :=
-  let H := hamiltonian L α
-  (H - (E : ℂ) • 1).PosSemidef ∧
-    ∃ ψ : Bits L → ℂ, ψ ≠ 0 ∧ H *ᵥ ψ = (E : ℂ) • ψ
-
-end Kitaev
-
--- U6 kitaev-supersymmetry-restoration
-def kitaevSupersymmetry : Prop :=
-  ∃ αc : ℝ, 46 / 100 < αc ∧ αc < 47 / 100 ∧
-    ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
-      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, Kitaev.ground (n+3) α (E n)) ∧
-        Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)
 
 /-- A limit of measured values. The defining condition includes the existence
 of the relevant integrals or traces and is required throughout a tail of the

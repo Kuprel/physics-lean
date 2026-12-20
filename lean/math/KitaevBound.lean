@@ -1,10 +1,9 @@
-import math.UnsolvedTargets
+import math.ManyBitPauli
 
 /-!
 # Supersymmetry stays broken in the Kitaev ring below `α = π/(π+4)`
 
-Lower bounds for the ground energy of `UnsolvedTargets.Kitaev.hamiltonian`,
-the model of the U6 statement `UnsolvedTargets.kitaevSupersymmetry`.
+We bound the ground energy of `Theory.Kitaev.hamiltonian`.
 Write `Q = charge L α`, `X = Σⱼ bⱼ` and `K = Σⱼ i(bⱼ₊₁ - bⱼ)cⱼ`.
 
 * `anticomm`: on a ring of `L ≥ 2` sites `QX + XQ = 2(1-α)L + 2αK`, and
@@ -29,8 +28,44 @@ Write `Q = charge L α`, `X = Σⱼ bⱼ` and `K = Σⱼ i(bⱼ₊₁ - bⱼ)c�
 
 set_option autoImplicit false
 
+namespace Theory.Kitaev
+open ManyBitPauli Filter Set
+open scoped Topology ComplexOrder Matrix Fin.CommRing
+noncomputable section
+
+/-- Jordan–Wigner representation of the Majorana operators on a periodic ring. -/
+def majorana {L : ℕ} (j : Fin L) (P : BitMat) : Register L :=
+  piKron fun k => if k < j then Qubit.σz else if k = j then P else 1
+
+def b {L : ℕ} (j : Fin L) := majorana j Qubit.σx
+def c {L : ℕ} (j : Fin L) := majorana j Qubit.σy
+
+/-- The successor wraps around the ring in the fermion variables. -/
+def charge (L : ℕ) [NeZero L] (α : ℝ) : Register L :=
+  ∑ j : Fin L, ((1 - (α : ℂ)) • b j + (Complex.I * α) • (b j * b (j + 1) * c j))
+
+def hamiltonian (L : ℕ) [NeZero L] (α : ℝ) : Register L :=
+  (1 / 2 : ℂ) • (charge L α)^2
+
+/-- E is an attained spectral lower bound, including at degeneracies. -/
+def ground (L : ℕ) [NeZero L] (α E : ℝ) : Prop :=
+  let H := hamiltonian L α
+  (H - (E : ℂ) • 1).PosSemidef ∧
+    ∃ ψ : Bits L → ℂ, ψ ≠ 0 ∧ H *ᵥ ψ = (E : ℂ) • ψ
+
+/-- A sharper single-transition hypothesis, independent of the proved restoration bounds. -/
+def kitaevSupersymmetry : Prop :=
+  ∃ αc : ℝ, 46 / 100 < αc ∧ αc < 47 / 100 ∧
+    ∀ α : ℝ, α ∈ Icc 0 (1 / 2 : ℝ) →
+      ∃ E : ℕ → ℝ, ∃ e : ℝ, (∀ n, Kitaev.ground (n+3) α (E n)) ∧
+        Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
+        (α < αc → 0 < e) ∧ (αc ≤ α → e = 0)
+
+end
+end Theory.Kitaev
+
 namespace Theory.KitaevBound
-open Matrix Filter Set ManyBitPauli UnsolvedTargets UnsolvedTargets.Kitaev
+open Matrix Filter Set ManyBitPauli Kitaev
 open scoped ComplexOrder Topology Real
 
 noncomputable section

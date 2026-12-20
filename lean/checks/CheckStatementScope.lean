@@ -9,12 +9,12 @@ open Matrix
 open scoped ComplexOrder
 set_option autoImplicit false
 
--- M15. Preservation of preparations and mixtures alone does not imply complete positivity.
+-- Quantum channels. Preservation of preparations and mixtures alone does not imply complete positivity.
 example : StateExtension.Mixtures (StateExtension.trans (Fin 2)) ∧
     ¬ StateExtension.Idle (StateExtension.trans (Fin 2)) :=
   ⟨StateExtension.transpose_states, StateExtension.transpose_fails (by simp)⟩
 
--- M59. The expansion itself permits a zero coefficient and a regular amplitude.
+-- Soft emission. The expansion itself permits a zero coefficient and a regular amplitude.
 example : TreePoles.Expansion (fun _ => 0) 0 := by
   constructor
   · simp only [mul_zero]

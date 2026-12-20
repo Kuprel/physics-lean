@@ -40,19 +40,6 @@ theorem closed_boundary {L : ℕ} [NeZero L] (f : Toric.Checks L) :
   simpa [Toric.syndrome, Toric.boundary] using
     cancel (f v) (f (v.1,v.2-1)) (f (v.1-1,v.2)) (f (v.1-1,v.2-1))
 
--- U6. Both endpoints belong to the specified window and lie in opposite phases.
-theorem endpoints (h : kitaevSupersymmetry) :
-    ∃ E F : ℕ → ℝ, ∃ e : ℝ, 0 < e ∧
-      (∀ n, Kitaev.ground (n+3) 0 (E n)) ∧
-      (∀ n, Kitaev.ground (n+3) (1/2) (F n)) ∧
-      Tendsto (fun n => E n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 e) ∧
-      Tendsto (fun n => F n / ((n+3 : ℕ) : ℝ)) atTop (𝓝 0) := by
-  obtain ⟨c,lo,hi,phase⟩ := h
-  obtain ⟨E,e,he,lim,pos,_⟩ := phase 0 (by norm_num)
-  obtain ⟨F,f,hf,lim',_,zero⟩ := phase (1/2) (by norm_num)
-  rw [zero (by linarith)] at lim'
-  exact ⟨E,F,e,pos (by linarith),he,hf,lim,lim'⟩
-
 -- U7. The form-factor hypotheses can hold together. With `ContDiff ℝ ⊤` they could not:
 -- `⊤` means analytic, and no analytic function with compact support is nonzero at 0.
 theorem smooth_form_factor : ∃ χ : EuclideanSpace ℝ (Fin 3) → ℝ,

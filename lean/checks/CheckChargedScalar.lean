@@ -92,7 +92,7 @@ declarations in the imported modules, including private proofs and helpers.
 #print axioms Theory.SignalBoundary.represents
 #print axioms Theory.SignalBoundary.boundary
 
--- M46. Select a positive coupling from the proved interval. The same field
+-- Quartic scalar field. Select a positive coupling from the proved interval. The same field
 -- must exhibit locality, the translation gap and a compact fourth-order witness.
 section
 open Theory WightmanDomain TimeExcitation
