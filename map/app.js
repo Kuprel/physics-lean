@@ -1354,12 +1354,23 @@ ${find}
     frameBoxes(region.boxes);
   });
   function frameBoxes(boxes, animate = true) {
-    const r = box(), h = r.height - reserve().foot;
-    const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
+    const r = box(), h = r.height - reserve().foot, width = r.width - 40;
+    let left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
     const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
-    // Keep names visible even when the widest sections need panning on a phone.
-    const minZoom = boxes.some(b => b.openKind || b.side != null) ? 0 : (NAME_MIN + 1) / nameSize();
-    const k = clamp(Math.min((r.width - 40) / (right - left), (h - 40) / (bottom - top)), minZoom, 1);
+    // Fit the whole row when its codes are readable. On narrow screens
+    // keep the heading and the physics and math results beside it in view.
+    const subject = boxes.find(b => b.ids && !b.openKind);
+    if (subject) {
+      const row = L.rows[subject.r];
+      const before = row.findLast(b => b.cx < subject.cx) || subject;
+      const after = row.find(b => b.cx > subject.cx) || subject;
+      const end = after.x + after.w;
+      const span = clamp(width * G.NODEH / TAG, end - before.x, right - left);
+      left = clamp((left + right - span) / 2, end - span, before.x);
+      right = left + span;
+    }
+    const minZoom = boxes.some(b => b.ids || b.side != null) ? 0 : (NAME_MIN + 1) / nameSize();
+    const k = clamp(Math.min(width / (right - left), (h - 40) / (bottom - top)), minZoom, 1);
     go({ k, x: (r.width - k * (left + right)) / 2, y: (h - k * (top + bottom)) / 2 }, animate);
   }
   const allLinks = $('all-links');

@@ -91,13 +91,13 @@ test('M and P numbers follow proof dependencies within each group', () => {
   }
 });
 
-test('physics flanks the four math results at close spacing with headings outside each row', () => {
+test('subject headings alternate between the outer physics results and the central math group', () => {
   for (const h of L.headings.filter(h => !h.openKind)) {
     const row = L.rows[h.r];
-    assert.ok(h.x + h.w < row[0].x || h.x > row.at(-1).x + row.at(-1).w, h.name);
     assert.deepEqual(row.map(b => b.math), [false, true, true, true, true, false], h.name);
-    assert.ok(row[1].cx - row[0].cx < 2 * L.G.COLW, row[0].id);
-    assert.ok(row.at(-1).cx - row.at(-2).cx < 2 * L.G.COLW, row.at(-1).id);
+    const [left, right] = h.r % 2 ? row.slice(0, 2) : row.slice(-2);
+    assert.ok(h.x - (left.x + left.w) >= 2 * L.G.PAD, h.name);
+    assert.ok(right.x - (h.x + h.w) >= 2 * L.G.PAD, h.name);
   }
 });
 
@@ -161,7 +161,7 @@ test('each dependency gets a separate port and a clear passage through intermedi
 
 // The horizontal routes from physical inputs can span several columns.
 // Bound the whole Bézier segment, including the arcs between its waypoints.
-test('dependency curves clear every unrelated result', () => {
+test('dependency curves clear every heading and unrelated result', () => {
   function meets(b, curve, depth = 0) {
     if (curve.every(p => p[0] <= b.x) || curve.every(p => p[0] >= b.x + b.w) ||
         curve.every(p => p[1] <= b.y) || curve.every(p => p[1] >= b.y + b.h)) return false;
@@ -172,7 +172,7 @@ test('dependency curves clear every unrelated result', () => {
     const u = mid(l, m), v = mid(m, n), w = mid(u, v);
     return meets(b, [p, l, u, w], depth + 1) || meets(b, [w, v, n, s], depth + 1);
   }
-  const boxes = Object.values(L.byId);
+  const boxes = [...Object.values(L.byId), ...L.headings];
   for (const e of L.edges) {
     const commands = e.d.slice(1).split(/[CL]/);
     let p = commands.shift().split(',').map(Number);
