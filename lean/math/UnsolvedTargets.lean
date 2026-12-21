@@ -1061,7 +1061,8 @@ structure Evolution where
   δ : Field
   ψ : Field
   velocity : Field
-  smooth : ∀ f ∈ [A,δ,ψ,velocity], ContDiff ℝ ⊤ f
+  -- The typed top is smooth regularity, below the analytic order.
+  smooth : ∀ f ∈ [A,δ,ψ,velocity], ContDiff ℝ (⊤ : ℕ∞) f
 
 namespace Evolution
 open Real

@@ -1,0 +1,700 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1in,bottom=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{132D42}
+\definecolor{teal}{HTML}{07655F}
+\definecolor{muted}{HTML}{435665}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Sharp ranges and stability for symmetric Renyi divergences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\renewcommand{\proofname}{\color{teal}Proof}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tfracone}{\tfrac12}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\stitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\shead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt plus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily Symmetric R\'enyi divergences}
+\fancyhead[R]{\small\color{muted}\sffamily Research draft}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\startpaper}[1]{\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QUANTUM INFORMATION}\hfill
+{\small\sffamily\color{muted}Research draft\enspace / \enspace 21 December 2026}\par
+\vspace{11pt}
+{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{7pt}
+{\color{teal}\hrule height 0.9pt}\vspace{10pt}}
+
+\newcommand{\rh}{\rho}
+\newcommand{\sg}{\sigma}
+\newcommand{\Dsym}{D^{\mathrm{sym}}}
+\newcommand{\Fid}{F}
+\newcommand{\da}{d_{\mathrm{tr}}}
+\newcommand{\kap}{\kappa}
+\newcommand{\vop}{V}
+\newcommand{\de}{\delta}
+\newcommand{\cz}{c_z}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calE}{\mathcal E}
+\begin{document}
+\startpaper{Sharp ranges and stability for\\[2pt] symmetric R\'enyi divergences}
+
+\noindent\textbf{Abstract.}
+Fix the affinity $\Tr\sqrt{\rho}\sqrt{\sigma}$ of two finite-dimensional quantum states.
+We determine all possible values of their symmetrized Petz--R\'enyi divergence
+at any one order. Every admissible finite value for faithful inputs is attained
+by a commuting pair of qubits. Away from order one half, the minimizing states themselves
+split into two common blocks with interchanged probabilities.
+For a deficit $\eps$ at fixed order and affinity we construct an exact extremizing pair at the same
+affinity within trace distance $O(\sqrt{\eps})$ of each state, uniformly in the
+dimension. The exponent is optimal even for two classical outcomes.
+We also determine ranges for the symmetrized $\alpha$-$z$ divergences at
+fixed root fidelity, including all $z>0$ for $\alpha>1$.
+
+\stitle{How much does one overlap determine?}
+
+A single overlap can leave a large uncertainty about the performance of a
+state discrimination procedure. We ask which values of a second overlap are
+actually possible, and what one can infer about the states if the value is
+close to an endpoint. Fix density matrices $\rho,\sigma$ on a finite-dimensional
+complex Hilbert space. Write
+\[
+ f=\Tr\sqrt{\rho}\sqrt{\sigma},\qquad F=\|\sqrt{\rho}\sqrt{\sigma}\|_1 .
+\]
+We call $f$ the \emph{affinity} and $F$ the \emph{root fidelity}. Both
+coincide with the Bhattacharyya coefficient for commuting states.
+Throughout, logarithms are natural and the trace distance is
+$\da(A,B)=\tfrac12\|A-B\|_1$. Put
+\begin{align}
+ Q_\alpha(\rho,\sigma)&=\Tr\rho^\alpha\sigma^{1-\alpha},&
+ V_\alpha&=\sqrt{Q_\alpha(\rho,\sigma)Q_\alpha(\sigma,\rho)},\label{eq:Q}\\
+ \Dsym_\alpha(\rho,\sigma)&=\frac{\log V_\alpha}{\alpha-1}. \label{eq:D}
+\end{align}
+Thus we average the two directed Petz divergences. We take $\alpha>0$
+and at $\alpha=1$ use the limit, half the sum of the two relative entropies.
+For $0<x\le1$ define
+\[
+ t_x=\arcosh(1/x),\qquad s=|2\alpha-1|,\qquad H_s(x)=x\cosh(s t_x).
+\]
+The generic case will have $0<f<1$. Equal states have $f=1$ and zero
+divergence. At $\alpha=1/2$ the divergence is fixed at $-2\log f$.
+
+\begin{theorem}[Exact Petz range]\label{th:range}
+Fix $0<f<1$. For faithful states the ranges are
+\[
+\begin{array}{c|c}
+ \text{Order} & \text{All attainable values}\\ \hline
+ 0<\alpha<1,\ \alpha\ne 1/2 & f<V_\alpha\le H_s(f)\\
+ \alpha=1 & 2t_f\tanh t_f\le\Dsym_1<\infty\\
+ \alpha>1 & H_s(f)\le V_\alpha<\infty .
+\end{array}
+\]
+Each value is attained by two commuting qubit states. If singular states are
+allowed, $V_\alpha=f$ is attained for $0<\alpha<1$ and infinite divergence
+is possible for $\alpha\ge1$.
+\end{theorem}
+
+
+The minimum of \eqref{eq:D} is at $V_\alpha=H_s(f)$ on both sides of
+order one. For $\alpha<1$ the negative denominator reverses the comparison.
+For a fixed $f$ set $d_f=\sqrt{1-f^2}$, $a_f=(1+d_f)/2$, $b_f=1-a_f$ and
+write $\calE_f$ for the pairs
+\begin{equation}\label{eq:block}
+ \rho_0=a_f\tau_++b_f\tau_-,\qquad
+ \sigma_0=b_f\tau_++a_f\tau_- ,
+ \qquad \tau_+\tau_-=0 ,
+\end{equation}
+where $\tau_\pm$ are density matrices on the original space. A measurement
+of the two orthogonal supports reduces this experiment to two coins.
+Preparing $\tau_\pm$ conditional on the outcome recovers the states exactly.
+
+\begin{theorem}[Stability at the minimum]\label{th:stab}
+Suppose $0<f<1$, $\alpha>0$ and $\alpha\ne 1/2$. For $\alpha\ne1$ let
+$\eps=|V_\alpha-H_s(f)|$, and at $\alpha=1$ let
+$\eps=\Dsym_1-2t_f\tanh t_f$. For finite divergence there is a pair in
+$\calE_f$ such that
+\begin{equation}\label{eq:stability}
+ \max\{\da(\rho,\rho_0),\da(\sigma,\sigma_0)\}
+ \le \frac{\sqrt{20 K_s\eps}}{(1-f)\sqrt{1+f}},
+ \qquad
+ K_s=\begin{cases}
+  6/[s^2(1-s^2)] & 0<s<1,\\
+  3/2            & s=1,\\
+  48/[s^2(s^2-1)]+1/s^2 & s>1 .
+ \end{cases}
+\end{equation}
+In particular, equality in the minimum occurs exactly for \eqref{eq:block}.
+For any fixed $0<f<1$ the exponent $1/2$ is optimal. For fixed order the
+prefactor must grow at least as fast as $(1-f)^{-1}$ as $f$ approaches one.
+\end{theorem}
+
+The two qubit states of Theorem~\ref{th:range} reproduce the specified
+numbers at one order. There is no assertion of a common qubit model
+for a whole function of the order. Theorem~\ref{th:stab} gives a stronger
+conclusion near the minimum. The original states are close to a single
+experiment that has the extremal values at \emph{all} orders. Measuring the
+two supports in \eqref{eq:block} and preparing the corresponding states
+recovers each input within twice the right side of \eqref{eq:stability},
+by contraction and the triangle inequality. Assign any unused subspace to
+either outcome.
+
+\shead{Context}
+The joint range of two classical $f$-divergences is the convex hull of the
+binary range \cite{HV}. Sharp symmetric inequalities with binary extremizers
+are studied in \cite{Sason,Nishi}. Averaging logarithms in \eqref{eq:D}
+introduces a product of two directed overlaps. The central issue here is
+controlling this product for asymmetric pairs, including above order one.
+Salazar \cite{Salazar} bounds the symmetric Petz divergence in terms of
+triangular discrimination and observable statistics. We compare the bounds
+in Section~\ref{sec:comparison}. We use the spectral representation of
+Nussbaum and Szko\l a \cite{NS,AJ}. Our stability argument returns from the
+spectral data to states on the original Hilbert space.
+
+
+\stitle{A scalar representation and the exact range}\label{sec:scalar}
+
+Let $p_i,q_j$ be the eigenvalues of $\rho,\sigma$ and let
+$W_{ij}=|\langle u_i,v_j\rangle|^2$ be the transition probabilities between
+orthonormal eigenbases. First assume all eigenvalues are positive. On the
+finite set of pairs $i,j$ put
+\[
+ X_{ij}=\tfrac12\log(p_i/q_j),\qquad
+ \nu_{ij}=W_{ij}\sqrt{p_iq_j},\qquad
+ m_{ij}=W_{ij}(p_i+q_j)/2 .
+\]
+Then $m$ is a probability law, $\nu$ has mass $f$, and
+$\dd m=\cosh X\,\dd\nu$. For
+$L(r)=\int e^{rX}\dd\nu$ the spectral trace formula gives
+\begin{equation}\label{eq:profile}
+ L(1)=L(-1)=1,\qquad L(2\alpha-1)=Q_\alpha(\rho,\sigma),\qquad
+ V_\alpha=\sqrt{L(s)L(-s)} .
+\end{equation}
+In particular $\int\sinh X\,\dd\nu=0$. For $r>0$ the identity
+\begin{equation}\label{eq:balance}
+ \sqrt{L(r)L(-r)}
+ =\min_{z\in\R}\int\cosh(r(X-z))\,\dd\nu
+\end{equation}
+follows by minimizing $(e^{-rz}L(r)+e^{rz}L(-r))/2$. This choice of origin
+allows for a directed asymmetry of arbitrary size.
+
+\begin{lemma}[Opposite exponential moments]\label{lem:moment}
+Let $\nu$ be any positive measure of finite mass $f>0$ and $X$ a real
+variable. Assume that $L$ is finite at $\pm a,\pm b$, with $0<a<b$.
+Put $A_r=\sqrt{L(r)L(-r)}/f$. Then
+\begin{equation}\label{eq:opposite}
+ A_b\ge T_{b/a}(A_a),\qquad T_s(u)=\cosh(s\arcosh u),\quad u\ge1.
+\end{equation}
+If $A_a=1$, then $X$ is constant almost everywhere. Every pair
+$A_a>1,\ A_b\ge T_{b/a}(A_a)$ is obtained on two points.
+\end{lemma}
+\begin{proof}
+The function $T_r$ is strictly increasing for $r>0$ and strictly convex
+for $r>1$. Indeed at $u=\cosh t$, $t>0$,
+\begin{equation}\label{eq:Tderivative}
+ T_r''(u)=
+ \frac{r(r^2-1)}{\sinh^3 t}
+ \int_0^t \sinh(ry)\sinh y\,\dd y .
+\end{equation}
+This follows by differentiating $r\sinh(rt)/\sinh t$ and integrating the
+derivative of the numerator of the resulting quotient. Take the minimizer
+in \eqref{eq:balance} at $b$, use Jensen's inequality under $\nu/f$ on
+$T_{b/a}(\cosh(a(X-z)))$, and minimize at $a$. If $A_a=1$, the attaining
+integrand at $a$ is identically one almost everywhere.
+
+For a probability law with masses $w,1-w$ at $\pm t$ we have
+$A_r^2=1+4w(1-w)\sinh^2(rt)$. Start at $t_0=\arcosh(A_a)/a$.
+The continuous ratio $\sinh(bt)/\sinh(at)$ there equals
+$\sqrt{(T_{b/a}(A_a)^2-1)/(A_a^2-1)}$ and tends to infinity.
+Choose $t\ge t_0$ making the ratio $\sqrt{(A_b^2-1)/(A_a^2-1)}$.
+The equation $4w(1-w)=(A_a^2-1)/\sinh^2(at)$ has a solution in $(0,1)$.
+Scaling the law to mass $f$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:range}]
+For $s>1$ use \eqref{eq:opposite} at $1,s$. For $0<s<1$ use it at
+$s,1$ and invert $T_{1/s}$. We have $A_1=1/f$ so the lower endpoint
+$A_s=1$ is excluded. Differentiating at $\alpha=1$ gives the stated
+minimum at order one. Indeed $V_1=1$, and both the derivative of
+$\log V_\alpha$ and its limit after division by $\alpha-1$ give $\Dsym_1$.
+
+For a direct realization fix $h=\frac12\arccos f\in(0,\pi/4)$ and set
+\begin{equation}\label{eq:angles}
+ P_\theta=(\cos^2(\theta-h),\sin^2(\theta-h)),\qquad
+ R_\theta=(\cos^2(\theta+h),\sin^2(\theta+h)).
+\end{equation}
+For $h<\theta\le\pi/4$ their affinity is $f$. At $\theta=\pi/4$
+the two probabilities are interchanged, giving $H_s(f)$ at every order.
+As $\theta\downarrow h$, the pair approaches $(1,0),(f^2,1-f^2)$.
+Below order one the limiting geometric mean is $f$, while at and above
+order one the divergence grows without bound. Continuity fills each
+interval. For $0<\alpha<1$, mixing both inputs with a vanishing amount of
+the maximally mixed state extends the closed bounds to arbitrary supports.
+For $\alpha\ge1$, finiteness of both directed divergences requires equal
+supports, where the faithful argument applies.
+\end{proof}
+
+
+\stitle{Controlling the spectral ratios}
+
+Under $m$ put $\kap=\sech X=2\sqrt{p_iq_j}/(p_i+q_j)$, so that
+$\E_m\kap=f$. Write $\mathcal V=\Var_m\kap$. Terms with $p_i+q_j=0$
+always have zero weight and can be omitted. The next two steps separate
+the scalar deficit estimate from the matrix approximation.
+
+\begin{lemma}\label{lem:variance}
+Under the hypotheses of Theorem~\ref{th:stab}, $\mathcal V\le K_s\eps$.
+\end{lemma}
+
+\begin{proof}
+We start with faithful states. The function $H_s(x)=xT_s(1/x)$ on
+$0<x\le1$ has second derivative $x^{-3}T_s''(1/x)$. By
+\eqref{eq:Tderivative}, if $x=\sech t$ and $s\ne0,1$, this has the
+sign of $s-1$ and satisfies
+\begin{equation}\label{eq:curvature}
+ |H_s''(x)|\ \ge\ s|s^2-1|\coth^3 t
+ \int_0^t sy^2\,\dd y\ \ge\ c_s,\qquad
+ c_s=\frac{s^2|s^2-1|}{3}.
+\end{equation}
+Here $\sinh y\ge y$ and $t\ge\tanh t$ for $t\ge0$.
+For $0<s<1$, the arithmetic mean bounds the geometric mean from above.
+Consequently
+\[
+ V_\alpha\le\int\cosh(sX)\,\dd\nu
+   =\E_m H_s(\kap)\le H_s(f)-\frac{c_s}{2}\mathcal V.
+\]
+The last step applies Jensen to $H_s(x)+c_s x^2/2$. Dividing by $1-\alpha$
+and letting $\alpha\uparrow1$ gives $\eps\ge(2/3)\mathcal V$ at order
+one, since $c_s/(2(1-\alpha))\to 2/3$ and both overlaps tend to one.
+
+For $s>1$ take a minimizer $z$ in \eqref{eq:balance} at $r=s$. Let
+$C=\cosh z$, $\kap_z=\sech(X-z)$ and
+$\dd m_z=\cosh(X-z)\,\dd\nu/C$. By \eqref{eq:profile}, $m_z$ is a
+probability law with $\E_{m_z}\kap_z=f/C$. Convexity with the remainder
+in \eqref{eq:curvature} gives
+\begin{align}
+ \eps&\ge f\big[T_s(C/f)-T_s(1/f)\big]
+            +\tfrac12 c_s C\Var_{m_z}\kap_z \notag\\
+ &\ge s^2(C-1)+\tfrac12 c_s C\Var_{m_z}\kap_z .\label{eq:shift}
+\end{align}
+Indeed $T_s'(1+)=s^2$ and $T_s'$ is increasing. This controls the
+translation along with the variation. If $\eps\ge s^2$, the trivial bound
+$\mathcal V\le1$ suffices. Otherwise $C\le2$, $\dd m\le2C^2\dd m_z$ and
+$|\kap-\kap_z|\le|z|/2$, since $|\sech'|\le1/2$. Thus
+\[
+ \mathcal V\le\E_m(\kap-f/C)^2
+ \le 4C^2\Var_{m_z}\kap_z+z^2/2
+ \le (16/c_s+1/s^2)\eps ,
+\]
+where $z^2/2\le C-1$. This proves the claim. The same regularization
+or support restriction as in Theorem~\ref{th:range} applies. In the
+regularization the original eigenbases can be kept fixed and
+$2p_iq_j/(p_i+q_j)$ extends continuously by zero at the origin.
+\end{proof}
+
+\stitle{From spectral data to a pair of nearby states}
+
+\begin{proposition}[A variance bound for quantum states]\label{prop:matrix}
+For any states with $0<f<1$ there is a pair \eqref{eq:block} on the same space
+for which
+\[
+ \max\{\da(\rho,\rho_0),\da(\sigma,\sigma_0)\}
+ \le\frac{\sqrt{20\mathcal V}}{(1-f)\sqrt{1+f}} .
+\]
+\end{proposition}
+\begin{proof}
+Restrict to the support of $\rho+\sigma$. Put $X_0=\sqrt{\rho}$,
+$Y_0=\sqrt{\sigma}$ and define Hermitian matrices
+\begin{equation}\label{eq:AB}
+ A=\frac{X_0+Y_0}{\sqrt{2(1+f)}},\quad
+ B=\frac{X_0-Y_0}{\sqrt{2(1-f)}},\quad
+ R=2X_0Y_0-f(\rho+\sigma).
+\end{equation}
+Then $A>0$, $\Tr A^2=\Tr B^2=1$ and $\Tr AB=0$.
+The variance has the exact form
+\begin{equation}\label{eq:R}
+ 2\mathcal V=\sum_{i,j:p_i+q_j>0}
+  \frac{|\langle u_i,Rv_j\rangle|^2}{p_i+q_j}.
+\end{equation}
+Indeed the numerator is $W_{ij}|2\sqrt{p_iq_j}-f(p_i+q_j)|^2$.
+Cauchy--Schwarz in these two bases shows that for any Hermitian $T$,
+\begin{equation}\label{eq:dual}
+ |\Tr TR|^2\le2\mathcal V\,\Tr T^2(\rho+\sigma).
+\end{equation}
+The second factor comes from summing $(p_i+q_j)|\langle u_i,Tv_j\rangle|^2$.
+Also,
+\[
+ (1-f^2)(A^2-B^2)=(R+R^*)/2,\qquad
+ \rho+\sigma=(1+f)A^2+(1-f)B^2 .
+\]
+In any orthonormal basis let $a_i,b_i$ be the diagonal entries of
+$A^2,B^2$. Take $T$ diagonal in that basis with entries
+$(a_i-b_i)/(a_i+b_i)$. Taking real parts before applying \eqref{eq:dual}
+gives
+\begin{equation}\label{eq:delta}
+ \Delta=\sum_i\frac{(a_i-b_i)^2}{a_i+b_i}
+       \le\frac{2\mathcal V}{(1-f)^2(1+f)} .
+\end{equation}
+In detail, $(1-f^2)^2\Delta^2\le2\mathcal V(1+f)\Delta$.
+
+Choose the eigenbasis of $G=A^{-1}(AB^2A)^{1/2}A^{-1}$.
+Since $GA^2G=B^2$, we have $b_i=g_i^2a_i$ for the corresponding
+eigenvalues $g_i\ge0$. This is the fidelity measurement
+\cite{FC,ChenZhu}. It gives
+\[
+ F_*=\sum_i\sqrt{a_i b_i}=\Tr AGA=\|A|B|\|_1,\qquad
+ 2(1-F_*)=\sum_i(\sqrt{a_i}-\sqrt{b_i})^2\le\Delta .
+\]
+Schatten H\"older with exponents $4,2,4$ applied to
+$A^{1/2}(A^{1/2}|B|^{1/2})|B|^{1/2}$ yields $F_*^2\le\Tr A|B|$.
+It follows that
+\begin{equation}\label{eq:ABclose}
+ D^2:=\|A-|B|\|_2^2\le 2(1-F_*^2)\le 2\Delta .
+\end{equation}
+
+Write $B=B_+-B_-$ with orthogonal positive parts. Both are nonzero
+since $A>0$, $\Tr AB=0$ and $\Tr B^2=1$. Let $r=\Tr B_+^2$ so that
+$\Tr B_-^2=1-r$. Then
+\[
+ |2r-1|=|\Tr (|B|-A)B|\le D.
+\]
+Set $U=B_+/\sqrt{2r}$, $W=B_-/\sqrt{2(1-r)}$, $S=U+W$, $J=U-W$.
+Both $S$ and $J$ have Hilbert--Schmidt norm one, and
+\[
+ \|S-|B|\|_2^2=\|J-B\|_2^2
+ =(\sqrt r-1/\sqrt2)^2+(\sqrt{1-r}-1/\sqrt2)^2
+ \le(2r-1)^2 .
+\]
+Put $c=\sqrt{(1+f)/2}$ and $d=\sqrt{(1-f)/2}$. Then
+$X_0=cA+dB,\ Y_0=cA-dB$. Replace these by $X_*=cS+dJ$ and
+$Y_*=cS-dJ$. They are positive and their squares are the pair
+\eqref{eq:block} with $\tau_+=2U^2$, $\tau_-=2W^2$. Each replacement
+costs at most $(2c+d)D\le\sqrt5 D$ in Hilbert--Schmidt norm.
+For positive $L,M$ of Hilbert--Schmidt norm one,
+$\tfrac12\|L^2-M^2\|_1\le\|L-M\|_2$ by factoring the difference as
+$L(L-M)+(L-M)M$. Now use \eqref{eq:delta} and \eqref{eq:ABclose}.
+\end{proof}
+
+
+\begin{proof}[Completion of Theorem~\ref{th:stab}]
+Lemma~\ref{lem:variance} and Proposition~\ref{prop:matrix} prove the estimate.
+The block form has $V_\alpha=H_s(f)$ by direct substitution, and its
+order-one divergence is the corresponding limit. The zero-deficit case
+proves the converse.
+
+For sharpness take the commuting qubits in \eqref{eq:angles} with
+$\theta=\pi/4+\eta$, allowing either sign of $\eta$ near zero.
+Their deficit is analytic there and even in $\eta$ by exchange of
+states and outcomes, hence $O(\eta^2)$. Every qubit pair of the form
+\eqref{eq:block} sums to the identity. Consequently its maximum trace
+distance from the given pair is at least
+\[
+ \tfrac14\|\diag(P_\theta+R_\theta)-I\|_1
+   =\tfrac12 f|\sin(2\eta)| .
+\]
+This rules out any exponent greater than $1/2$.
+
+Next fix $\theta$ strictly between zero and $\pi/4$ and take $h\downarrow0$.
+The same trace distance bound stays positive. The two values of $\kap$
+are $1+O(h^2)$, so $\mathcal V=O(h^4)$. For each fixed $s$ the arithmetic
+mean of the directed overlaps differs from $H_s(f)$ by $O(h^4)$ by
+Taylor expansion at $f$, since $H_s$ is analytic near one. The directed
+overlaps differ by $O(h^3)$ because
+$\int\sinh X\,\dd\nu=0$, $X=O(h)$, and
+$\sinh(sX)-s\sinh X=O(X^3)$. Their geometric and arithmetic means
+therefore differ by $O(h^6)$. At order one,
+$\Dsym_1=2\E_m[X\tanh X]$ and the function
+$x\mapsto 2\arcosh(1/x)\sqrt{1-x^2}$ is analytic near one, giving
+the same $O(h^4)$ deficit. Since $1-f=1-\cos(2h)$ has order $h^2$,
+this proves the claimed growth of the prefactor.
+\end{proof}
+
+\stitle{Comparison with earlier symmetric bounds}\label{sec:comparison}
+
+Let $\delta=\E_m\tanh^2X$, the triangular discrimination normalized to
+lie in $[0,1]$. In particular
+\begin{equation}\label{eq:variance}
+ \mathcal V=1-f^2-\delta .
+\end{equation}
+Thus Proposition~\ref{prop:matrix} is a stability statement for the elementary
+inequality $f\le\sqrt{1-\delta}$. It also has an operational consequence.
+The gap in this scalar inequality controls how accurately the two quantum
+states can be measured and prepared again from a single classical bit.
+
+Salazar's Lemma 1 \cite{Salazar} uses the lower bound obtained from
+$\log H_s(x)/(\alpha-1)$ at $x=\sqrt{1-\delta}$.
+The fixed-affinity bound implies it immediately. Indeed for $t>0$
+\[
+ \frac{\dd}{\dd t}\log\frac{\cosh(st)}{\cosh t}
+    =s\tanh(st)-\tanh t .
+\]
+Its sign is the sign of $s-1$ for $s\ge0$, $s\ne1$. The divergence
+bound therefore strictly improves when $f<\sqrt{1-\delta}$.
+At order one use that $2t\tanh t$ increases with $t$.
+The inputs summarize different experimental information. In particular, a
+lower bound on $\delta$ from an observable can remain useful when $f$
+is unavailable.
+
+\shead{Why the order of averaging matters}
+In the proof following equation (40) of the arXiv version of
+\cite{Salazar}, the two laws $P,Q$ are put on two copies of the
+outcome space with weights $1/2$ and then exchanged. If their directed
+overlaps are $u,v$, the resulting directed divergence is
+$\log((u+v)/2)/(\alpha-1)$. The mean of the original divergences is
+$\log\sqrt{uv}/(\alpha-1)$. For $P=(1/2,1/2)$, $Q=(1/4,3/4)$
+and $\alpha=2$, the two sums are $4/3$ and $5/4$.
+The two quantities differ, and the first exceeds the second.
+This observation concerns the equality used in that proof. The claimed
+inequality follows from the stronger bound proved here. The minimization
+in \eqref{eq:balance} handles the asymmetry directly.
+
+
+\stitle{The two-parameter family at fixed fidelity}\label{sec:az}
+
+In this section the fixed datum will usually be $F$, the root fidelity.
+For $z>0$ use the $\alpha$-$z$ overlap \cite{AD}
+\begin{align}
+ Q_{\alpha,z}(\rho,\sigma)
+ &=\Tr\left(\sigma^{(1-\alpha)/(2z)}
+       \rho^{\alpha/z}\sigma^{(1-\alpha)/(2z)}\right)^z,\qquad
+ V_{\alpha,z}=\sqrt{Q_{\alpha,z}(\rho,\sigma)Q_{\alpha,z}(\sigma,\rho)}.
+ \label{eq:az}
+\end{align}
+The symmetric divergence is $\log V_{\alpha,z}/(\alpha-1)$. The choices
+$z=1$ and $z=\alpha$ give the Petz and sandwiched overlaps, respectively.
+For commuting pairs \eqref{eq:az} is independent of $z$.
+
+\par\penalty-10000
+\begin{theorem}[Fixed root fidelity]\label{th:az}
+Fix $0<F<1$. The following are exact ranges over all finite-dimensional states.
+\begin{enumerate}
+\item For $0<\alpha<1$ and $z\ge\max\{\alpha,1-\alpha\}$,
+\[
+ F^{2z}\le V_{\alpha,z}\le H_s(F).
+\]
+Both endpoints and all intermediate values occur on a qubit.
+\item For $\alpha>1$ and \emph{every} $z>0$, the finite values are exactly
+$[H_s(F),\infty)$. At fixed affinity $0<f<1$ instead, the finite values
+are exactly $[H_s(f),\infty)$. Each finite value has a faithful commuting
+qubit realization. The same statements hold for the log-Euclidean limit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The Araki--Lieb--Thirring inequality \cite{ALT} shows that $Q_{\alpha,z}$
+is nonincreasing in $z$ in finite dimension. For $0<z_1<z_2$, use the
+positive matrices $\rho^{\alpha/z_2},\sigma^{(1-\alpha)/z_2}$ with power
+$z_2/z_1$ and trace exponent $z_1$. For $\alpha>1$ we work on the common
+support of a pair with finite divergence.
+
+\shead{Orders below one}
+By exchanging the states one may assume $\alpha\ge1/2$.
+Monotonicity in $z$ reduces the upper bound to $z=\alpha$.
+Measure both states in a basis attaining root fidelity. For faithful
+states the basis construction is the one used in the proof of
+Proposition~\ref{prop:matrix}, with $A=\sqrt{\rho}$ and $B=\sqrt{\sigma}$.
+Data processing for the sandwiched divergence \cite{FrankLieb} bounds
+each quantum overlap from above by the corresponding classical overlap
+because $\alpha-1<0$. Apply Theorem~\ref{th:range} to the two measured
+laws, whose affinity is $F$. Regularization extends this bound to singular
+inputs. For the lower bound factor
+\[
+ \sqrt\rho\sqrt\sigma=
+ \rho^{(z-\alpha)/(2z)}
+ \big(\rho^{\alpha/(2z)}\sigma^{(1-\alpha)/(2z)}\big)
+ \sigma^{(z-1+\alpha)/(2z)} .
+\]
+H\"older with reciprocal exponents $(z-\alpha)/(2z),1/(2z)$ and
+$(z-1+\alpha)/(2z)$ gives $F\le Q_{\alpha,z}^{1/(2z)}$.
+Factors with zero exponent may be omitted. The reverse direction gives
+the other overlap.
+
+To fill the whole interval use the path, for $0\le y\le F$,
+\[
+ \rho_y=\tfrac12\begin{pmatrix}1+d_F&y\\y&1-d_F\end{pmatrix},\qquad
+ \sigma_y=\tfrac12\begin{pmatrix}1-d_F&y\\y&1+d_F\end{pmatrix}.
+\]
+The determinants are both $(F^2-y^2)/4$. For two-by-two states the
+identity $F(\rho,\sigma)^2=\Tr\rho\sigma+2\sqrt{\det\rho\det\sigma}$
+follows by summing the two singular values of $\sqrt\rho\sqrt\sigma$.
+It gives root fidelity $F$ along the path. At zero we have the
+interchanged classical pair. At $y=F$ both states are pure and
+$Q_{\alpha,z}=F^{2z}$ in either direction. Continuity proves the claim.
+
+\shead{Orders above one}
+The finite-dimensional Lie product formula gives
+\[
+ Q_{\alpha,\infty}(\rho,\sigma)
+ =\lim_{z\to\infty}Q_{\alpha,z}(\rho,\sigma)
+ =\Tr\exp\big(\alpha\log\rho+(1-\alpha)\log\sigma\big).
+\]
+Set $C=(\log\rho+\log\sigma)/2$ and $D=(\log\rho-\log\sigma)/2$.
+Stahl's theorem on the Bessis--Moussa--Villani conjecture
+\cite[Theorems 1 and 2]{Stahl} gives a positive measure $\nu$ of
+compact support with
+\begin{equation}\label{eq:bmv}
+ L(r)=\Tr\exp(C+rD)=\int e^{rX}\,\dd\nu(X),\qquad r\in\R .
+\end{equation}
+Indeed choose $b>\|D\|$, apply the theorem to $C$ and $bI-D>0$,
+and push the measure forward by $x\mapsto b-x$.
+Compact support extends the resulting identity from $r\ge0$ to the
+whole real axis by analyticity. In \eqref{eq:bmv} both $L(1)$ and
+$L(-1)$ are one. The mass $\ell=L(0)$ satisfies $\ell\le f\le F$
+by Golden--Thompson and the trace norm inequality. Hence
+\begin{equation}\label{eq:chain}
+ V_{\alpha,z}\ge V_{\alpha,\infty}\ge H_s(\ell)
+     \ge H_s(f)\ge H_s(F)
+\end{equation}
+by Lemma~\ref{lem:moment} and the monotonicity in
+Section~\ref{sec:comparison}. The classical path \eqref{eq:angles} fills
+the ranges. This argument uses no data-processing hypothesis for $z$.
+\end{proof}
+
+The distinction between the two fixed data is significant. At $0<\alpha<1$
+the path above ends at pure states where $f=F^2$.
+At fixed $f$ and $z\ge1$, monotonicity in $z$ still gives the upper endpoint
+$H_s(f)$ and for $s>0$ the Petz stability result applies with the larger deficit
+$H_s(f)-V_{\alpha,z}$.
+The case $z=1/2$ of directed trace-norm overlaps has a separate
+interpolation and equality theory \cite{TraceOverlap}.
+
+
+\stitle{A uniform stability transfer above order one}
+
+The spectral law of Section~\ref{sec:scalar} and the positive measure in
+\eqref{eq:bmv} have different masses. Their common first derivative data
+allow us to transfer stability between them. Define
+$j(x)=2t_x\tanh t_x$ and write $J=\Dsym_1(\rho,\sigma)$.
+
+\begin{theorem}\label{th:transfer}
+Let $\alpha>1$, $s=2\alpha-1$, $0<z\le\infty$ and $g=f$ or $g=F$.
+Suppose $0<g<1$ and $V=V_{\alpha,z}$ is finite. Then
+\begin{equation}\label{eq:transfer}
+ 0\le J-j(g)\le \frac{4(1+V)}{s^2-1}\big(V-H_s(g)\big).
+\end{equation}
+There is an extremizing pair in $\calE_g$ on the same Hilbert space with
+maximum trace distance at most
+\[
+ \left(\frac{\sqrt{30}}{1-g}+\frac{1}{\sqrt8}\right)
+ \sqrt{\frac{4(1+V)}{s^2-1}\big(V-H_s(g)\big)} .
+\]
+For $g=f$ the term $1/\sqrt8$ can be dropped.
+\end{theorem}
+
+\begin{proof}
+Work with the compactly supported measure in \eqref{eq:bmv}.
+As before $\dd m=\cosh X\,\dd\nu$ is a probability measure and
+$\E_m\kap=\ell$ for $\kap=\sech X$.
+Differentiating a trace exponential gives
+$L'(r)=\Tr D\exp(C+rD)$ by cyclicity. Hence
+\begin{equation}\label{eq:orderone}
+ \E_m j(\kap)=L'(1)-L'(-1)=J .
+\end{equation}
+Put $k=(s^2-1)/4$. We claim $H_s-kj$ is convex and nonincreasing.
+By \eqref{eq:Tderivative} and $j=2\,\partial_s H_s|_{s=1}$ we have
+\[
+ j''(\sech t)=4\coth^3t\int_0^t\sinh^2 y\,\dd y,\qquad
+ H_s''(\sech t)\ge s^2 k\, j''(\sech t)
+\]
+using $\sinh(sy)\ge s\sinh y$. At one the left derivatives are
+$H_s'(1)=1-s^2$ and $j'(1)=-4$, proving the claim.
+Jensen and $\ell\le g$ imply
+\begin{equation}\label{eq:arithmetic}
+ k(J-j(g))\le M-H_s(g),\qquad M=\tfrac12(L(s)+L(-s)).
+\end{equation}
+
+Put $B=\sqrt{L(s)L(-s)}$. Take a balancing shift $w$ from
+\eqref{eq:balance}, so $M=B\cosh(sw)$. Applying Jensen to
+$T_s(\cosh(X-w))$ under $\nu/\ell$ yields
+$B\ge\ell\,T_s(\cosh(w)/\ell)$. Since $T_s'$ is increasing and
+$\ell\le1$, integration from $1$ to $\cosh w$ gives
+\[
+ B-H_s(\ell)\ge\ell\big[T_s(\cosh(w)/\ell)-T_s(1/\ell)\big]
+ \ge T_s(\cosh w)-1=\cosh(sw)-1 .
+\]
+Therefore $M-H_s(g)\le(1+B)(B-H_s(g))\le(1+V)(V-H_s(g))$.
+Together with \eqref{eq:arithmetic} and $J\ge j(f)\ge j(g)$, this proves
+\eqref{eq:transfer}.
+
+Apply Theorem~\ref{th:stab} at order one and use $f\le g$.
+If $g=F$, replace the two weights in \eqref{eq:block} by those
+corresponding to $F$ while keeping the two conditional states. Each
+change costs $\tfrac12(d_f-d_g)\le\sqrt{(g-f)/2}$. By convexity of $j$
+and $j'(1)=-4$, $4(g-f)\le j(f)-j(g)\le J-j(g)$. This proves the
+stated estimate.
+\end{proof}
+
+The result covers every finite $z>0$ above order one and the limiting
+log-Euclidean quantity. In particular the exact extremizers for either
+fixed datum are precisely the orthogonal block pairs in \eqref{eq:block}.
+The examples of Theorem~\ref{th:stab} commute, so they also apply here.
+
+\stitle{Scope of verification}
+
+The accompanying Lean development proves the opposite-moment region,
+the positive binary realization, the spectral reduction for positive
+definite matrices and the fixed-affinity qubit range for
+$\alpha\notin\{0,1/2,1\}$. The declarations
+\texttt{Theory.RenyiRange.quantum\_window} and
+\texttt{Theory.RenyiRange.qubits\_iff} give the two implications.
+The order-one and support limits, stability estimates and two-parameter
+extensions have mathematical proofs above and are outside that core check.
+
+
+\begin{thebibliography}{99}
+\small
+\bibitem{HV} P. Harremo\"es and I. Vajda,
+On pairs of $f$-divergences and their joint range, \arxiv{1007.0097}.
+\bibitem{Sason} I. Sason, Tight bounds for symmetric divergence measures and a
+refined bound for lossless source coding, \arxiv{1403.7164}.
+\bibitem{Nishi} T. Nishiyama, On relations between tight bounds for symmetric
+$f$-divergences and binary divergences, \arxiv{2210.09571}.
+\bibitem{Salazar} D. S. P. Salazar, Uncertainty relation for symmetric
+Petz--R\'enyi relative entropy, \href{https://doi.org/10.1103/PhysRevE.109.L052106}
+{Phys. Rev. E \textbf{109}, L052106 (2024)}. Equation numbers here refer to
+\arxiv{2402.01390v1}.
+\bibitem{NS} M. Nussbaum and A. Szko\l a, The Chernoff lower bound for symmetric
+quantum hypothesis testing, \arxiv{quant-ph/0607216}.
+\bibitem{AJ} G. Androulakis and T. C. John, Quantum $f$-divergences via
+Nussbaum--Szko\l a distributions and applications to $f$-divergence inequalities,
+\arxiv{2308.02929}.
+\bibitem{FC} C. A. Fuchs and C. M. Caves, Mathematical techniques for quantum
+communication theory, \mbox{\arxiv{quant-ph/9604001}}.
+\bibitem{ChenZhu} D. Chen and H. Zhu, Optimal quantum measurements with respect to
+the fidelity, \arxiv{2511.22487}.
+\bibitem{AD} K. M. R. Audenaert and N. Datta,
+$\alpha$-$z$-relative R\'enyi entropies, \arxiv{1310.7178}.
+\bibitem{ALT} K. M. R. Audenaert, On the Araki--Lieb--Thirring inequality,
+\arxiv{math/0701129}.
+\bibitem{FrankLieb} R. L. Frank and E. H. Lieb,
+Monotonicity of a relative R\'enyi entropy, \arxiv{1306.5358}.
+\bibitem{Stahl} H. R. Stahl, Proof of the BMV conjecture,
+\arxiv{1107.4875}.
+\bibitem{TraceOverlap} Z. Maleki Khouzani and S. M. Manjegani,
+Trace-norm overlaps of quantum states. Interpolation, equality, and
+data-processing rigidity, \arxiv{2609.14203}.
+\end{thebibliography}
+\end{document}

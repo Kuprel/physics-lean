@@ -1,0 +1,950 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1in,bottom=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{132D42}
+\definecolor{teal}{HTML}{07655F}
+\definecolor{muted}{HTML}{435665}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Sharp dimension bounds from Petz overlaps}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\renewcommand{\proofname}{\color{teal}Proof}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tfracone}{\tfrac12}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\stitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\shead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt plus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily Sharp dimension bounds from Petz overlaps}
+\fancyhead[R]{\small\color{muted}\sffamily Research draft}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\startpaper}[1]{\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QUANTUM INFORMATION}\hfill
+{\small\sffamily\color{muted}Research draft\enspace / \enspace 21 December 2026}\par
+\vspace{11pt}
+{\noindent\LARGE\bfseries\color{ink}#1\par}
+\vspace{7pt}
+{\color{teal}\hrule height 0.9pt}\vspace{10pt}}
+
+\newcommand{\Trio}{\mathcal T}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\qq}{\mathsf Q}
+\newcommand{\mlo}{\mathsf L}
+\newcommand{\mhi}{\mathsf B}
+\newcommand{\mlow}{\mathsf A}
+\newcommand{\He}{\mathcal H}
+\newcommand{\ov}{\mathcal Q}
+\newcommand{\cP}{\mathsf P}
+\newcommand{\gauss}{\mathcal G}
+\renewcommand{\labelitemi}{\(\bullet\)}
+
+\begin{document}
+\startpaper{Sharp dimension bounds from Petz overlaps}
+
+\noindent\textbf{Abstract.}
+How many quantum levels can one certify from $k$ power overlaps of
+two preparations? For any $k$ distinct orders strictly between zero
+and one, the largest possible minimum dimension is
+$1+\lceil k/2\rceil$. The same formula holds for any $k$ distinct
+orders above one. A commuting pair always suffices at the stated
+dimension. The lower bound rules out even noncommuting pairs of
+smaller dimension, with independent relative errors of any prescribed
+size below one. We prove it by forcing eigenvalues into disjoint
+intervals. The examples use increasingly small or large readings.
+For three readings, we also determine the exact qubit range at
+fixed affinity with two independently chosen directed orders.
+The dimension drops from three to two when both directed orders
+reach one, with relative entropy at the transition.
+
+\stitle{How much dimension can the data force?}
+
+Let $\rho,\sigma$ be finite-dimensional positive semidefinite matrices
+of trace one, and write
+\[
+ F(s)=\Tr\rho^{1-s}\sigma^s.
+\]
+For $s<0$ require $\operatorname{supp}\rho\subseteq
+\operatorname{supp}\sigma$, and for $s>1$ require the reverse
+inclusion. Interpret negative powers on their supports. The Petz
+divergence of $\sigma$ relative to $\rho$ at order $s>0$, $s\ne1$,
+is $\log F(s)/(s-1)$ when $F(s)>0$. We count the least Hilbert space
+dimension of a single pair matching all the readings. A match need
+not preserve the spectra, eigenbases or any other property of the
+original states.
+
+\begin{theorem}[Sharp dimension bound]\label{th:many}
+Let $k\ge1$, and put $d_k=1+\lceil k/2\rceil$.
+\begin{enumerate}
+\item Any $k$ finite readings at distinct real orders other than
+$0,1$ can be reproduced by commuting states in dimension at most
+$d_k$. Either directed relative entropy can also be included as one
+of the $k$ readings.
+\item Fix any $k$ distinct orders in $(0,1)$, or any $k$ distinct
+orders in $(1,\infty)$. For every $0\le\delta<1$ there are faithful
+commuting states of dimension $d_k$ with positive readings such that
+every pair satisfying
+\[
+ (1-\delta) F(s)\le \widetilde F(s)\le(1+\delta) F(s)
+\]
+at those orders has dimension at least $d_k$. The competing states
+may be singular or noncommuting.
+\end{enumerate}
+\end{theorem}
+
+Thus $2d-1$ readings suffice to exclude dimension $d$, for every
+$d\ge1$. Any $2d-2$ can always be matched in dimension at most $d$.
+For instance, a five-reading certificate of four levels can lose
+all power to exclude three levels upon deletion of any one reading.
+There is no gain from choosing particularly favorable orders within
+one of the two intervals for this worst-case count. The size of the
+individual signals can depend strongly on the choice of orders.
+
+\shead{Meaning of a reading}
+We assume access to numbers or certified error bars for the same two
+states. Estimating them may require many copies, spectral estimation
+or other information. This is a conditional dimension bound.
+Correlation-based tests of Hilbert space dimension \cite{Brunner}
+and tests using several preparations and pairwise overlaps
+\cite{Giordani} have different inputs.
+
+\shead{Relation to earlier work}
+The spectral distributions of Nussbaum and Szko\l a \cite{NS,AJ}
+give a classical pair of laws with up to quadratically many outcomes.
+Joint ranges of classical $f$-divergences and their support reductions
+are studied in \cite{HV,GSS}. Our upper bound is an application of
+generalized Gaussian quadrature, or principal representations of
+moment spaces \cite{DS}. We give its short proof to cover support
+endpoints and logarithmic readings. Counting classical nodes alone
+cannot prove the lower bound, since a quantum pair in a small
+dimension can generate many classical nodes. Instead, the observations
+will localize eigenvalues of one of the original states.
+Sections~\ref{sec:three}--\ref{sec:quarter} treat the sharper question
+of which triples can come from qubits, including orders on opposite
+sides of the interval $(0,1)$.
+
+\stitle{A short proof of the commuting upper bound}\label{sec:manyup}
+
+\begin{lemma}[Interpolation]\label{lem:cheb}
+A nonzero linear combination of $n$ ordered powers of $y>0$ has at
+most $n-1$ zeros counted with multiplicity. One can include repeated
+exponents by using $y^\lambda, y^\lambda\log y,\ldots$ in that order.
+For distinct exponents the number of positive zeros is at most the
+number of sign changes in the coefficient list.
+\end{lemma}
+\begin{proof}
+Put $x=\log y$, divide by the exponential with the lowest exponent,
+then differentiate. The dimension drops by one, so Rolle's theorem
+proves the first assertion by induction. For distinct exponents the
+derivative has the coefficient signs of the tail. If the first two
+coefficients have the same sign, the derivative near $-\infty$ has
+the same sign as the function there. It must have an extra zero before
+the first zero of the function, if such a zero exists. This proves
+the sharper sign count by the same induction.
+\end{proof}
+
+
+Let $p_i,q_j$ be the eigenvalues of the two states in orthonormal
+eigenbases $x_i,z_j$. Set $W_{ij}=|\langle x_i,z_j\rangle|^2$.
+The row and column sums of $W$ are one. The spectral trace formula is
+\begin{equation}\label{eq:spec}
+ F(s)=\sum_{i,j} W_{ij}\,p_i^{1-s}q_j^s .
+\end{equation}
+For each cell with $(p_i+q_j)W_{ij}>0$ put mass
+$(p_i+q_j)W_{ij}/2$ at $z=\log(q_j/p_i)$, allowing infinite
+endpoints. This is a probability law. With
+$g_s(z)=e^{sz}/(1+e^z)$, the expectation of $2g_s$ is $F(s)$.
+The expectations of $2g_0$ and $2g_1$ are one, using the continuous
+endpoint values of those functions. The two relative entropies are
+the expectations of $-2zg_0$ and $2zg_1$ respectively. A finite
+relative entropy requires the same support inclusion as a power
+just outside the adjacent endpoint.
+
+Conversely, weights $w_j$ giving these expectations yield commuting
+states with entries $2w_j g_0(z_j)$ and $2w_j g_1(z_j)$.
+It suffices to match $n=k+2$ functions, counting the two
+normalizations and using $g_0+g_1=1$.
+
+First work on a finite interval $[l,r]$, $l<r$. Adjoin one more
+function $g_\lambda$, with exponent smaller than all the previous
+exponents. Among laws with the given moments minimize its expectation.
+The moment body is the compact convex hull of the evaluation curve.
+At the lower boundary there is a nonzero linear combination $H$ of
+the $n+1$ functions, nonnegative on the interval, with expectation
+zero at the minimizer and nonnegative coefficient of $g_\lambda$.
+Indeed separate the body from a point just below the minimum on
+the same vertical line and take a limit of unit normals, dropping
+the constant coordinate before separation. The constant is restored
+using $g_0+g_1=1$.
+
+Every support point is a zero. Multiplying by $1+e^z$ and applying
+Lemma~\ref{lem:cheb} with $y=e^z$ gives at most $n$ zeros counted
+with multiplicity, and at most $n-1$ if the new coefficient vanishes.
+Interior zeros count twice. More than $\lceil n/2\rceil$ nodes
+would therefore require even $n$, both endpoints, and exactly $n$
+zeros with both endpoints simple. In this case the coefficient of
+$g_\lambda$ is positive. Just left of $l$ the function is negative,
+but it is positive sufficiently far to the left by the lowest
+exponent. This gives an extra zero, a contradiction.
+
+For infinite endpoints truncate the finitely many original nodes
+to finite intervals, matching the moments of each truncated law.
+Pass to a subsequential limit of the at most $\lceil n/2\rceil$
+weights and nodes in the compactified interval. Only endpoints
+already present in the original support need be allowed to diverge.
+At each such endpoint all the required functions have finite
+continuous limits by the support conditions. Delete zero weights
+and use the commuting construction. This proves the upper bound
+in Theorem~\ref{th:many}. For faithful input the finite interval
+argument alone gives faithful output.
+
+
+\stitle{From error bars to individual eigenvalues}\label{sec:local}
+
+We will use one bound for both ranges of orders in the theorem.
+Interchanging the two states changes $s$ into $1-s$. Thus orders
+above one can be treated as orders below zero.
+Write $F(0)=1$ as a normalization in this argument.
+
+\begin{proposition}[Spectral interval test]\label{prop:force}
+Suppose the dimension is at most $d$. Let $a<b<c\le1$, $b<1$,
+$b\ne0$, and suppose the readings are finite. If $\sigma$ has no
+eigenvalue in $(t,H)$ with $0<t<H$, then
+\begin{equation}\label{eq:force}
+ F(b)\ \le\ F(a)^\theta(dt)^{1-\theta}+H^{b-c}F(c),
+ \qquad \theta=\frac{1-b}{1-a}.
+\end{equation}
+If every eigenvalue is at least $H$, the second term alone suffices.
+For $0<a<1$ one also has
+\begin{equation}\label{eq:ends}
+ q_{\min}^{\,a}\le F(a),\qquad q_{\max}\ge1/d .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Split \eqref{eq:spec} according to the eigenvalue $q_j$.
+For $q_j\le t$ apply H\"older to the factors
+$(W_{ij}p_i^{1-a}q_j^a)^\theta$ and $(W_{ij}q_j)^{1-\theta}$.
+Their product gives the summand at $b$ on positive cells, and
+zero cells are handled by the support conditions. The sum of
+$W_{ij}q_j$ on these columns is at most $dt$. For $q_j\ge H$
+use $(p_i/q_j)^{c-b}\le H^{b-c}$. This proves \eqref{eq:force}.
+For \eqref{eq:ends} use $p_i^{1-a}\ge p_i$, the row sums, and
+$\sum_j q_j=1$.
+\end{proof}
+
+The test uses a lower bound on $F(b)$ and upper bounds on the two
+other readings. A strict violation forces an eigenvalue into the
+stated interval. Pairwise disjoint intervals require different
+eigenvalues. The first term of \eqref{eq:force} can also be bounded
+above, for any $X>0$, by
+\begin{equation}\label{eq:tangent}
+ \theta X^{a-b} F(a)+(1-\theta)X^{1-b}dt.
+\end{equation}
+This follows from weighted arithmetic--geometric mean, and optimizing
+$X$ recovers the first term. For example this version allows one
+to certify exclusion using rational arithmetic for suitably chosen
+rational orders and scales.
+
+\stitle{Families attaining the dimension bound}\label{sec:manylow}
+
+It suffices to consider $k=2d-1$. For even $k$ use any $k-1$ of
+the orders, which give the same bound. We construct a commuting pair
+in dimension $d+1$ whose data exclude dimension $d$. The parameter
+$T$ tends to infinity. Write $u_T\asymp v_T$ when the ratio of
+positive quantities stays between positive constants independent
+of $T$. In particular, every fixed $0\le\delta<1$ preserves all
+such comparisons under the permitted errors.
+
+\shead{How one interval is forced}
+Suppose the target readings at $a<b<c$ have the form
+\begin{equation}\label{eq:line}
+ F(s)\asymp e^{-(A+Ds)T},\qquad s=a,b,c,\qquad A\ge0,\quad D\ge2 .
+\end{equation}
+Then every fit of dimension at most $d$ to these readings must have
+an eigenvalue of $\sigma$ in
+\begin{equation}\label{eq:band}
+ I(A,D)=\big(e^{-(A+D+2)T},\,e^{-(D-1)T}\big)
+\end{equation}
+for all sufficiently large $T$. Indeed, divide the right side of
+\eqref{eq:force} for the fit by its middle reading. The two terms
+are $O(e^{-2(1-\theta)T})$ and $O(e^{-(c-b)T})$, respectively,
+since $b=\theta a+(1-\theta)$. This contradicts \eqref{eq:force}.
+The conclusion holds uniformly over the fits. With only $b,c$ as in
+\eqref{eq:line}, the same reasoning forces an eigenvalue strictly
+below $e^{-(D-1)T}$.
+
+\shead{Orders strictly between zero and one}
+Write $0<s_1<\cdots<s_{2d-1}<1$. For $d=1$, dimension one gives
+only the reading one, and two almost orthogonal faithful diagonal
+states have arbitrarily small overlap. Now suppose $d\ge2$.
+For $i=1,\ldots,d-1$ choose lines $h_i(s)=A_i+D_i s$ with
+\[
+ A_1=\frac4{1-s_1},\qquad D_{d-1}=2,\qquad
+ A_{i+1}=\frac{A_i+4}{1-s_{2i+1}}-4,\qquad
+ D_i=D_{i+1}+A_{i+1}+4 .
+\]
+The recursions run forward for $A$ and backward for $D$.
+Adjacent lines meet at $s_{2i+1}$, and their slopes strictly decrease.
+Consequently $h_i$ is minimal among all the lines on
+$[s_{2i-1},s_{2i+1}]$. Use diagonal entries
+\[
+ P_i=e^{-A_i T},\qquad Q_i=e^{-(A_i+D_i)T},\qquad 1\le i\le d-1.
+\]
+Place the two remaining probabilities on separate coordinates, so
+each distribution has total mass one. This gives
+$F(s)=\sum_i e^{-h_i(s)T}$ at the prescribed orders. Thus
+\eqref{eq:line} holds for each of the $d-1$ successive triples.
+The intervals \eqref{eq:band} are disjoint since
+$D_i-1>D_{i+1}+A_{i+1}+2$.
+
+Two further eigenvalues are required. One is at least $1/d$, above all
+these intervals. By \eqref{eq:ends} another is at most a constant times
+$e^{-(D_1+A_1/s_1)T}$. It lies below the first interval because
+$A_1/s_1>A_1+2$. This is a contradiction in dimension $d$.
+For faithful examples mix each state with the maximally mixed state
+by a sufficiently small positive amount depending on $T$. By continuity
+at each of the finitely many orders one can keep every reading within
+a factor of two of its previous positive value. Hence all comparisons
+and the exclusion still hold.
+
+\shead{Orders above one}
+Exchange the states and sort the resulting negative orders as
+$s_1<\cdots<s_{2d-1}<0$. Append $s_{2d}=0$, with reading one.
+This time use $d$ lines. Start with $A_d=0$, $D_d=2$ and define,
+backwards for $i<d$,
+\[
+ D_i=D_{i+1}+A_{i+1}+4,\qquad
+ A_i=A_{i+1}-s_{2i}(D_i-D_{i+1}).
+\]
+Then $h_i$ is minimal on $[s_{2i-2},s_{2i}]$ for $i\ge2$, and
+$h_1$ is minimal at $s_1,s_2$. Set
+\[
+ P_i=(2d)^{-1}e^{-A_i T},\qquad
+ Q_i=(2d)^{-1}e^{-(A_i+D_i)T},\qquad 1\le i\le d .
+\]
+Give both remaining probabilities to coordinate $d+1$.
+These states are faithful. The last coordinate contributes a bounded
+term while $\min_i h_i(s)\le 2s<0$ at every negative order, so
+\eqref{eq:line} holds on each indicated triple and also for the
+first two readings. This includes the appended normalization.
+The first two orders force an eigenvalue below $e^{-(D_1-1)T}$.
+The next $d-1$ triples force $d-1$ disjoint intervals above that
+threshold. The trace forces one more eigenvalue at least $1/d$.
+This also covers $d=1$. The contradiction proves
+Theorem~\ref{th:many}.
+
+The two families use opposite extremes of the dynamic range.
+The first has vanishing readings. The second has growing readings
+and small spectral weights. Neither construction establishes a
+dimension-independent bound on the experimental cost.
+
+
+\stitle{Exact dimension for three observations}\label{sec:three}
+
+We next ask which triples force the third level. The answer depends
+on the orders when they do not all lie in one of the two intervals of
+Theorem~\ref{th:many}. It also depends on whether one allows a change
+of eigenbasis. For $\gamma>1/2$ write
+\[
+ R_\gamma(\rho,\sigma)=
+ \begin{cases}
+ \Tr\rho^\gamma\sigma^{1-\gamma},&\gamma\ne 1,\\
+ \Tr\rho(\log\rho-\log\sigma),&\gamma=1 .
+ \end{cases}
+\]
+At order one we use the informative limit of the divergence,
+since the overlap itself tends to one. At and above order one we require
+$\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ in the direction
+shown, restricting negative powers and logarithms to their supports.
+We study finite values of
+\begin{equation}\label{eq:data}
+ f=\Tr\sqrt{\rho}\sqrt{\sigma},\qquad
+ u=R_\alpha(\rho,\sigma),\qquad v=R_\beta(\sigma,\rho).
+\end{equation}
+The order of the two inputs matters. For $\gamma\ne1$ the directed
+Petz--R\'enyi divergence in nats is $\log R_\gamma/(\gamma-1)$.
+The affinity $f$ is generally different from the root fidelity
+$\|\sqrt\rho\sqrt\sigma\|_1$.
+We focus on $0<f<1$. At $f=1$ the states coincide. At $f=0$ the supports
+are orthogonal, which permits finite data only below order one.
+
+\begin{theorem}[Dimension threshold]\label{th:dimension}
+For $\alpha,\beta>1/2$ and $0<f<1$ the following statements hold.
+\begin{enumerate}
+ \item Any two readings in \eqref{eq:data} can be matched by commuting
+       qubits. All three can be matched by commuting qutrits.
+ \item When $\alpha,\beta\ge1$, every finite triple has a qubit
+       realization. At fixed $f$ a commuting qubit pair realizes only
+       a single curve. Points in the interior require noncommuting
+       states if the dimension is two.
+ \item When $\min\{\alpha,\beta\}<1$, an open set of triples has no
+       qubit realization. The minimum dimension there is three.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{dimension-curves.pdf}
+ \caption{Analytic regions at $f=1/4$. The axes are the directed
+ readings $u,v$ of \eqref{eq:data}. In A the lower outside edge is
+ $uv=f^2$. The marked example is Proposition~\ref{prop:strong}.
+ In B the exact region continues above and to the right of the frame.
+ The curves use Corollaries~\ref{cor:quarter} and~\ref{cor:high}.}
+ \label{fig:regions}
+\end{figure}
+
+\shead{A robust example}
+At $\alpha=\beta=3/4$, a necessary condition for qubits is
+\begin{equation}\label{eq:small}
+ f\le u^2+\tfrac65 v .
+\end{equation}
+For $0<r<1$ take
+\[
+ \rho=\diag(r,1-r,0),\qquad \sigma=\diag(r^5,0,1-r^5).
+\]
+Only the first component contributes, so $(f,u,v)=(r^3,r^2,r^4)$.
+For $r=1/9$ even the one-sided bounds
+\[
+ f\ge\tfrac12\cdot\tfrac1{729},\qquad
+ u\le\tfrac32\cdot\tfrac1{81},\qquad
+ v\le\tfrac32\cdot\tfrac1{6561}
+\]
+violate \eqref{eq:small}. This certifies dimension at least three
+with $50\%$ independent relative error about the nominal values.
+Section~\ref{sec:quarter} gives a second example with larger signals
+and the exact tests for these three orders.
+
+Keeping both directed readings separate will be important. Bounds on
+symmetrized divergences \cite{Salazar} control only one combination of
+the readings when the two orders agree.
+\stitle{Boundary curves and the full classification}\label{sec:statement}
+
+Exchange the states and relabel the readings when necessary. We may thus
+assume $\alpha\ge1$ if just one order is at least one.
+Define two functions on $y>0$ by
+\[
+ A(y)=\begin{cases} y^{a},\quad a=2(1-\alpha), & \alpha\ne1,\\
+                  -2\log y,&\alpha=1,\end{cases}
+ \qquad
+ B(y)=\begin{cases} y^{b},\quad b=2\beta,&\beta\ne1,\\
+                  2y^2\log y,&\beta=1.\end{cases}
+\]
+Extend positive powers continuously to zero. When $\alpha<1$ we have
+$0<a<1$ and when $\beta<1$ we have $1<b<2$. Use the shorthand
+$u_0=A(f)$, $v_0=B(f)$.
+
+\shead{The commuting curve $\mhi$}
+Set $h=\tfrac12\arccos f$. Run through
+\begin{equation}\label{eq:commuting}
+ P_\theta=(\cos^2(\theta-h),\sin^2(\theta-h)),\qquad
+ Q_\theta=(\cos^2(\theta+h),\sin^2(\theta+h)),
+ \quad h\le\theta\le\pi/2-h .
+\end{equation}
+Read $u,v$ from these diagonal states wherever finite. This is a graph
+$v=\mhi(u)$. Each coordinate runs strictly monotonically along the curve.
+The endpoints are interpreted by limits. For example, the first state
+is pure at $\theta=h$, where $u=u_0$ and $v=f^{b}$ if $\beta<1$.
+At the opposite endpoint $u=f^{2-a}$ if $\alpha<1$, and $u$ tends to
+infinity if $\alpha\ge1$.
+
+\shead{The pure-state curve $\mlo$}
+For $\beta<1$ let $0\le d\le \min(f,\sqrt{1-f^2})$, $e=\sqrt{1-d^2}$.
+Let $Y$ take values $d,e$ with probabilities giving mean $f$. If the
+two values agree the law is constant. Set
+\begin{equation}\label{eq:pure}
+ u=\E A(Y),\qquad v=\E B(Y).
+\end{equation}
+These are the data for a pure first state and a second state with
+eigenvalues $d^2,e^2$. The squared overlaps of the pure vector with the
+eigenbasis are the probabilities of $Y$. If $\alpha<1$ this arc runs from
+$(f,f)$ to $(u_0,v_0)$. Complete it by interchanging the two states and
+their orders, thereby including the arc with pure second state.
+If $\alpha\ge1$ retain only \eqref{eq:pure} for $d>0$. It runs from
+$(u_0,v_0)$ towards $(\infty,f)$. In either case the resulting lower
+graph is denoted by $v=\mlo(u)$.
+
+\begin{theorem}[Exact directed ranges]\label{th:joint}
+At fixed $0<f<1$ the finite triples in \eqref{eq:data} are as follows.
+\begin{enumerate}
+\item If $\alpha,\beta<1$, the unrestricted range is
+\begin{equation}\label{eq:inside}
+ f^{2-a}\le u\le f^a,\qquad
+ f(f/u)^{(b-1)/(1-a)}\le v\le\mhi(u).
+\end{equation}
+The qubit range replaces the lower bound on $v$ by $\mlo(u)$.
+\item If $\alpha\ge1$ and $\beta<1$, both ranges include the point
+$(u_0,v_0)$. At $u>u_0$ the unrestricted range is
+$v_0<v\le\mhi(u)$, and the qubit range is $\mlo(u)\le v\le\mhi(u)$.
+\item If $\alpha,\beta\ge1$, both ranges are given by
+$u>u_0$ and $v\ge\mhi(u)$.
+\end{enumerate}
+Every point of the unrestricted range has a commuting realization in
+dimension at most three. The commuting qubit triples are exactly the
+curve $\mhi$ in all cases.
+\end{theorem}
+
+
+\stitle{The moment argument}\label{sec:mom}
+
+With the spectral notation of \eqref{eq:spec}, for $p_i>0$ put mass $p_iW_{ij}$ at
+$Y_{ij}=\sqrt{q_j/p_i}$. This is a probability law $\mu$. The spectral
+trace formula gives
+\begin{equation}\label{eq:mom}
+ \E_\mu Y=f,\qquad \E_\mu A(Y)=u,\qquad
+ \E_\mu Y^2\le1,\qquad \E_\mu B(Y)=v .
+\end{equation}
+The last identity uses $q_jW_{ij}=0$ where $p_i=0$ if $\beta\ge1$.
+In that case $\E_\mu Y^2=1$. If $\alpha\ge1$ all the nodes carrying
+positive mass are positive. Conversely, for a law with weights $w_i$
+on nodes $y_i$ satisfying these conditions, take diagonal states
+\begin{equation}\label{eq:lift}
+ P=(w_1,\ldots,w_k,0),\qquad
+ Q=(w_1y_1^2,\ldots,w_ky_k^2,1-\E_\mu Y^2).
+\end{equation}
+Omit the last component if the second moment is one.
+
+\shead{The binary graph}
+Every commuting qubit pair of affinity $f$ has the form
+\eqref{eq:commuting} up to a simultaneous permutation. Indeed the
+square-root probability vectors are unit vectors in the first quadrant,
+separated by angle $2h$. In the open interval both probabilities are
+positive, $\E Y^2=1$ and there are two distinct positive nodes.
+The four moments for $1,Y,Y^2,A(Y)$ determine this two-node law
+uniquely among laws with at most two nodes. The difference would be
+supported on at most four points. Its weights vanish because the
+evaluation matrix has independent columns by Lemma~\ref{lem:cheb}.
+The law recovers the ordered binary pair by \eqref{eq:lift}, so
+$u(\theta)$ is continuous and injective in the open interval. The
+same argument for $B$ gives strict monotonicity of $v(\theta)$.
+The endpoint values follow by substitution or limits. In particular
+the range of $u$ in the interior is $(f^{2-a},f^a)$ below order one
+and $(u_0,\infty)$ at and above it.
+
+For arbitrary pairs, if $\alpha<1$, concavity gives $u\le f^a$.
+H\"older interpolation of moments at $a,1,2$ gives
+$f\le u^{1/(2-a)}(\E Y^2)^{(1-a)/(2-a)}$, hence $u\ge f^{2-a}$.
+Equality at the upper endpoint forces $Y=f$ almost surely.
+Equality at the lower endpoint requires $\E Y^2=1$ and a single
+positive node $1/f$, with the remaining mass at zero.
+If $\alpha\ge1$, strict convexity gives $u\ge u_0$, with equality
+only for $Y=f$. A constant is impossible when $\beta\ge1$.
+
+\shead{A supporting function}
+For interior $u$, let $d<e$ be the nodes on the binary graph.
+Interpolate $B$ at these two nodes, matching values and derivatives,
+by $C(y)=c_0+c_1 y+c_2 y^2+c_3 A(y)$.
+Existence and uniqueness follow from Lemma~\ref{lem:cheb}. If
+$\beta\ge1$, $B-C$ has two double zeros and is positive at infinity.
+It is therefore nonnegative throughout $(0,\infty)$, and taking
+expectations proves $v\ge\mhi(u)$.
+
+If $\beta<1$, the two highest powers of $C-B$ are $c_2 y^2-y^b$.
+We claim $c_2>0$. For $\alpha\ne1$ four zeros force four sign
+changes, and the coefficient of $y^b$ is negative. At $\alpha=1$
+replace $-2\log y$ by $(y^{-2\varepsilon}-1)/\varepsilon$ and take
+$\varepsilon\downarrow0$ at the same two nodes. The interpolation
+matrices and first derivatives converge, and the limiting matrix is
+invertible. Thus $c_2\ge0$, with zero ruled out by the four zeros
+in a four-function system. Consequently $C-B$ is nonnegative with
+zeros only at $d,e$. It extends to zero when $\alpha<1$.
+Taking expectations and using $\E Y^2\le1$ proves $v\le\mhi(u)$,
+strictly if the second moment is below one.
+
+\shead{The remaining bound}
+When $\alpha,\beta<1$, interpolation at $a,1,b$ gives the lower
+bound in \eqref{eq:inside}. Equality occurs when all positive
+nodes agree. For $\alpha\ge1>\beta$, strict convexity of $B$ gives
+$v\ge v_0$ with equality only when $u=u_0$.
+
+\stitle{Realizing the full range in three dimensions}\label{sec:qutrit}
+
+For $\beta<1$ hold $f$ and an interior $u$ fixed. Use two nodes
+$d<f<e$ and mean $f$, so the lower weight is $(e-f)/(e-d)$.
+Let $d_*$ be the lower node on the commuting graph. For each
+$0<d\le d_*$ there is a unique $e=e(d)>f$ with $\E A(Y)=u$.
+Indeed the chord at $f$ moves strictly from $A(f)$ to $A(d)$
+as $e$ moves from $f$ to infinity, by strict concavity or convexity.
+The target lies strictly between these endpoints since this holds
+at $d_*$ and $A$ is monotone. The solution is continuous and
+increases with $d$, since moving the lower endpoint inward requires
+the other endpoint to move outward. Hence
+\[
+ \E Y^2=f^2+(f-d)(e(d)-f)\le1.
+\]
+For this last inequality, equality occurs at $d_*$ and nowhere
+earlier by binary uniqueness. At $d\downarrow0$ the second moment
+has a limit below one, as follows.
+
+If $\alpha<1$, continuity gives $e(0)=(f/u)^{1/(1-a)}<1/f$,
+and the limiting second moment is $f e(0)$. At $d=0$,
+$v=f e(0)^{b-1}$ gives the lower endpoint. If $\alpha\ge1$,
+then $A(d)\to\infty$ forces $e(d)\to f$. Thus $v\to v_0$ and
+$\E Y^2\to f^2$. Continuity gives every admissible $v$ via
+\eqref{eq:lift}. The endpoint laws were already described above.
+
+Suppose next $\alpha,\beta\ge1$ and $v>\mhi(u)$. Add a third node
+$T$ with weight $w/B(T)$ to the binary law with data $(f,u,\mhi(u))$.
+The contributions per unit $w$ to the five moments in the order
+$1,Y,Y^2,A(Y),B(Y)$ converge to $(0,0,0,0,1)$ as $T\to\infty$.
+At this limiting coefficient vector the equations hold with
+$w=v-\mhi(u)>0$. The Jacobian in the first two weights, their two
+nodes and $w$ is invertible. Its leading four-by-four block is the
+Hermite interpolation matrix for $1,y,y^2,A(y)$, up to transpose and
+positive weight factors. Apply the implicit function theorem with
+the coefficient vector as parameter. For every sufficiently large
+finite $T$, the corrected nodes and weights remain positive and the
+five moments hold exactly. Here $\E Y^2=1$, so \eqref{eq:lift} needs
+only three coordinates.
+
+
+\stitle{The additional restriction for a qubit}\label{sec:qubit}
+
+First suppose $\beta<1$. On the pure-state arc \eqref{eq:pure} the
+interval $[d,e]$ shrinks as $d$ increases. A strictly convex function
+has a strictly smaller chord value at the fixed interior mean $f$ when
+the interval shrinks. For a strictly concave function it has a strictly
+larger one. This proves that the arcs have the stated endpoints and are
+graphs. For $\alpha,\beta<1$ the complete lower graph is strictly
+decreasing. The arc with pure first state has $u\ge f$, $v\le f$.
+
+\begin{lemma}[Orientation]\label{lem:orientation}
+If $\rho,\sigma$ are qubits and $R_\beta(\sigma,\rho)<f$ for some
+$1/2<\beta<1$, then the larger eigenvalue of $\rho$ is strictly
+larger than the larger eigenvalue of $\sigma$.
+\end{lemma}
+\begin{proof}
+Assume the opposite weak ordering. The two-by-two transition matrix
+is a convex combination of the two permutations. For each permutation
+write $p$ for the eigenvalue paired with the larger eigenvalue $q$ of
+$\sigma$. Then $p\le q$ and $p(1-p)\ge q(1-q)$. For positive eigenvalues
+let $s=2\beta-1$ and $K(x)=\sinh(sx)/\sinh x$ with $K(0)=s$.
+This even function decreases on $x>0$, since the derivative numerator
+$s\cosh(sx)\sinh x-\sinh(sx)\cosh x$ starts at zero and has derivative
+$(s^2-1)\sinh(sx)\sinh x<0$. Now
+\[
+ p^\beta q^{1-\beta}-p^{1-\beta}q^\beta
+   =(p-q)K\big(\tfrac12\log(p/q)\big).
+\]
+The absolute logarithm for the second cell $(1-p,1-q)$ is at least as
+large as that for the first, by $p(1-p)\ge q(1-q)$. The sum of the two
+differences is nonpositive. This remains true by continuity at zero
+eigenvalues and by linearity for the transition matrix. Hence
+$R_\beta(\rho,\sigma)\le R_\beta(\sigma,\rho)$. The product is at least
+$f^2$ by Cauchy--Schwarz applied to the spectral sums, a contradiction.
+\end{proof}
+
+\begin{lemma}[Pure-state lower boundary]\label{lem:pure}
+For a qubit pair with $\beta<1$ one has $v\ge\mlo(u)$.
+\end{lemma}
+\begin{proof}
+We first handle the portion of the graph represented by \eqref{eq:pure}.
+Only $v<f$ needs consideration. At a constant node the claim follows
+from the endpoint conditions. If $d=0$ on the lower arc with $\alpha<1$,
+then $u=f$ and interpolation gives $v\ge f$. Otherwise the matching
+pure law has two distinct positive nodes $d<f<e$ with $d^2+e^2=1$.
+
+Let $p\ge1/2$ and $q\ge1/2$ denote the largest eigenvalues of
+$\rho$ and $\sigma$. Lemma~\ref{lem:orientation} gives $p>q$.
+We claim the spectral law in \eqref{eq:mom} is supported on $[d,\infty)$.
+The smallest candidate node is $\sqrt{(1-q)/p}$. If it were smaller
+than $d$, the node $\sqrt{q/p}$ would exceed $e$ because the sum of
+their squares is $1/p\ge1$. Both nodes with denominator $1-p$, when
+present, are at least one since $p>q$. Thus all nodes would lie
+strictly outside $[d,e]$. There $A$ lies strictly on one side of its
+chord through $d,e$ by strict convexity or concavity. Its average could
+not equal the required chord value at the mean $f$.
+
+Now interpolate $B$ by $C\in\operatorname{span}\{1,y,A(y)\}$ with a
+simple contact at $d$ and double contact at $e$. Lemma~\ref{lem:cheb}
+gives a unique interpolant. Since $B$ dominates at infinity, $B-C$
+is nonnegative throughout $[d,\infty)$. Taking expectations yields
+$v\ge\mlo(u)$.
+
+If both orders lie below one and $u<f$, \eqref{eq:inside} gives
+$v>f$. Apply the argument just proved to the exchanged pair and
+exchange the orders. The other arc is its strictly decreasing inverse,
+giving the same inequality in the original coordinates.
+\end{proof}
+
+\stitle{Why every point between the curves is attained}\label{sec:fill}
+
+Write the ordered spectra as $(\cos^2 x,\sin^2 x)$ and
+$(\cos^2 y,\sin^2 y)$ for $x,y\in[0,\pi/4]$.
+The squared change-of-basis entries are
+$\bigl(\begin{smallmatrix}\lambda&1-\lambda\\1-\lambda&\lambda\end{smallmatrix}\bigr)$,
+with every $\lambda\in[0,1]$ realized by a real rotation. At affinity $f$
+the constraint is
+\[
+ f=\lambda\cos(x-y)+(1-\lambda)\sin(x+y).
+\]
+As $\sin(x+y)\le\cos(x-y)$, the admissible spectra form the convex polygon
+\begin{equation}\label{eq:polygon}
+ K_f=\{x,y\ge0:\ x+y\le\arcsin f,\quad |x-y|\le\arccos f\}.
+\end{equation}
+The upper bounds $\pi/4$ are automatic. Away from a maximally mixed
+state the equation determines $\lambda$ continuously. At a maximally
+mixed state the overlaps are independent of $\lambda$, which gives
+continuity by compactness. The nonaxial edges exactly describe commuting
+pairs. One sees this also by sorting the two spectra in
+\eqref{eq:commuting}. The signs of the two unsorted biases determine
+whether sorting requires one swap. Thus this boundary path runs along
+the binary graph once.
+
+For a coordinate of order at least one use the compact coordinate
+$z\mapsto 1/(1+z)$, assigning zero at infinity. For these coordinates
+the map on $K_f$ extends continuously as well. To see this for $u$ as
+$y\to0$, take the projector onto the small eigenvector of $\sigma$.
+The $\rho$-mass there is bounded below away from zero. Indeed
+$\Tr\rho\sigma\le f$ by the spectral expression, so the mass on the
+other eigenvector is at most $f/\cos^2 y$. For $\alpha>1$, Jensen's
+inequality for that column gives a contribution at least
+$(1-f/\cos^2 y)^\alpha(\sin^2y)^{1-\alpha}$ for small $y$.
+For $\alpha=1$ the entropy of the first state is bounded by $\log2$,
+while $-\Tr\rho\log\sigma$ diverges. The argument for $v$ is identical
+after exchanging the states.
+
+We now follow the two coordinate axes in the polygon.
+\begin{itemize}
+\item If both orders are below one, they trace exactly the two
+      pure-state arcs. Their union forms a simple closed curve with
+      the commuting graph. Strict separation inside the $u$ interval
+      follows from $\E Y^2<1$ on the pure-first arc away from its
+      commuting endpoint, and from the exchanged argument on the other.
+\item If $\alpha\ge1>\beta$, the edge $x=0$ traces the pure-first arc.
+      On $y=0$ we have $u=\infty$ and $v$ runs monotonically from $f$
+      to $f^{2-b}$ by the same chord argument with the states exchanged.
+      This closes the gap at the compactified edge between the two graphs.
+\item If both orders are at least one, the two axes map to the segments
+      $u=\infty$ and $v=\infty$ from the limiting endpoints of the
+      commuting curve to the corner $(\infty,\infty)$. Each remaining
+      finite coordinate runs monotonically by strict convexity on the
+      pure-state arc.
+\end{itemize}
+In all cases the boundary image winds once around every point strictly
+inside the stated region in compact coordinates. A continuous map from a
+closed polygon omitting an interior point of this image would contract
+that boundary loop in the plane punctured at the omitted point. Its
+winding number would be zero. Thus the entire region is attained. The
+finite boundaries themselves have the explicit realizations above.
+This completes the proof of Theorem~\ref{th:joint}.
+
+\stitle{Why all three readings are needed}\label{sec:pairs}
+
+\begin{proof}[Proof of Theorem~\ref{th:dimension}]
+The binary graph already fits either of the two pairs containing $f$.
+To fix $u,v$, vary the affinity $g$ while holding $u$ fixed on the
+commuting graph. The solution in \eqref{eq:commuting} depends continuously
+on $g$ by strict monotonicity and compactness of the angle interval.
+
+When $\alpha,\beta<1$, $g$ ranges from $u^{1/a}$ to $u^{1/(2-a)}$.
+At these endpoints the values of $v$ are $u^{b/a}$ and
+$u^{(2-b)/(2-a)}$. Jensen applied to $Y^a$ with exponent $b/a$, and
+then to the exchanged law, puts every admissible $v$ between these
+values. Thus some commuting pair has the required $u,v$.
+
+For $\alpha\ge1$ let $g_*$ be the solution of $A(g_*)=u$.
+The binary solutions run over $g_*<g<1$. At $g\downarrow g_*$
+the limit has pure first state, giving $g_*^b$ when $\beta<1$ and
+infinity otherwise. For $\beta<1$, every feasible pair satisfies
+$v\ge f^b\ge g_*^b$ and $v<1$. As $g\uparrow1$ the square-root
+probability vectors coalesce, so $v\to1$ by continuity in this case.
+
+For $\alpha,\beta\ge1$ the limit as $g\uparrow1$ is $v\to1$ for
+$\beta>1$, or zero for $\beta=1$. Indeed along any converging subsequence
+the common limiting law must be pure, since otherwise $u$ would have its
+equal-state value. If the vanishing cell had $P_i\le Q_i$ along a
+subsequence, its contribution to $u$ would tend to zero, also at order
+one since $|P_i\log(P_i/Q_i)|\le Q_i/e$. This again contradicts fixed
+$u$. Thus $Q_i<P_i$ eventually and its contribution to $v$ tends to zero
+by the same bound. The other cell gives the equal-state limit.
+The intermediate value theorem now supplies the two-reading match in
+every case.
+
+Finally, the two lower curves in the first case of
+Theorem~\ref{th:joint} are strictly separated at any nonconstant
+pure-first point with two positive nodes, by strict moment interpolation.
+In the mixed case $\mlo(u)>v_0$ at every finite $u>u_0$.
+The strict gaps persist under small changes of $f,u,v$ by continuity.
+This proves both the dimension threshold and its minimality.
+\end{proof}
+
+
+\stitle{Two algebraic tests}\label{sec:quarter}
+
+The general curves have simple formulas for two choices of the orders.
+The tests below involve only the observed numbers, including for singular
+states when the relevant readings are finite.
+
+\begin{corollary}[Quarter orders]\label{cor:quarter}
+For $\alpha=\beta=3/4$ and $0<f<1$ the unrestricted test is
+\begin{equation}\label{eq:algebra}
+ u,v\ge0,\qquad u^2\le f,\qquad uv\ge f^2,\qquad
+ (v-uf)^2\le(f-u^2)(1-f^2).
+\end{equation}
+For the qubit test exchange $u,v$ if necessary so that $u\ge v$.
+If $u^2=f$ the unrestricted test suffices. Otherwise put
+\[
+ D=f-u^2,\quad N=v-uf,\quad M=uv-f^2.
+\]
+In addition to \eqref{eq:algebra}, require
+\begin{equation}\label{eq:qubittest}
+ N^4-4N^2 MD+2M^2 D^2\ge D^4 .
+\end{equation}
+This pair of tests is necessary and sufficient.
+\end{corollary}
+
+\begin{proof}
+Use $Z=\sqrt Y$ in \eqref{eq:mom}. The moments of orders one to three
+are $u,f,v$, and the fourth moment is at most one. Cauchy--Schwarz gives
+$uv\ge f^2$. The Gram matrix of $1,Z,Z^2$ stays positive semidefinite
+if the bottom diagonal entry is increased to one. Its determinant is
+$D(1-f^2)-N^2$, giving the last inequality. At $D=0$ we have $v=uf$,
+with an immediate realization by $(1,0),(u^4,1-u^4)$.
+
+For $D>0$ define $S=N/D$, $P=M/D$. The polynomial
+$z^2-Sz+P$ is nonnegative at zero and equals $-D$ at $z=u$.
+It has roots $0\le z_1<u<z_2$. Give them probabilities with mean
+$u$. The recurrence $m_{n+2}=S m_{n+1}-P m_n$ gives
+$m_2=f,m_3=v$ and $m_4=f^2+N^2/D\le1$. Thus \eqref{eq:lift}
+with nodes $y_i=z_i^2$ proves sufficiency. The binary graph is
+$v=fu+\sqrt{(f-u^2)(1-f^2)}$, since $v\ge f^2/u\ge uf$.
+
+If $u\ge v$ then $u\ge f$. At fixed $u,f$ the pure-first graph
+\eqref{eq:pure} corresponds to $z_1^4+z_2^4=1$ by uniqueness of
+the two-node law. As $v$ increases, $S$ increases and $P=uS-f$.
+Implicit differentiation gives $\dd z_i/\dd S=(z_i-u)/(2z_i-S)>0$
+for both roots, so the qubit condition is precisely $z_1^4+z_2^4\ge1$.
+Expand this as $S^4-4S^2P+2P^2\ge1$ and clear denominators.
+\end{proof}
+
+\begin{corollary}[Order three halves]\label{cor:high}
+If $\alpha=\beta=3/2$, each of the unrestricted and qubit tests is
+\begin{equation}\label{eq:high}
+ fu>1,\qquad (fu-1)(fv-1)\ge(1-f^2)^2 .
+\end{equation}
+Commuting qubits give equality.
+\end{corollary}
+\begin{proof}
+For the binary graph $\E Y^{-1}=u$, $\E Y^2=1$ and $\E Y^3=v$.
+If the two nodes have sum $s$ and product $p$, the moment recurrence
+gives $s=f+pu$, $1=sf-p$ and $v=s-pf$. Hence
+$(fu-1)p=1-f^2$ and $fv-1=p(1-f^2)$.
+Now apply Theorem~\ref{th:joint}.
+\end{proof}
+
+\stitle{Explicit error budgets}
+
+Write $a_i=p_i^{1/4}$, $b_j=q_j^{1/4}$ in this section and take
+$\alpha=\beta=3/4$. For a qubit, order the $q_j$ so that $q_1\le q_2$.
+The first column contributes at most $b_1^2$ to $f$ since each
+$a_i\le1$ and the column sums to one. Moreover
+\[
+ u=\sum_{ij}W_{ij}a_i^3 b_j\ge b_1\sum_{ij}W_{ij}a_i^4=b_1 .
+\]
+The second column contributes at most $2^{1/4}v$ because
+$b_2\ge 2^{-1/4}$. Thus $f\le u^2+2^{1/4}v$, which implies
+\eqref{eq:small}. For the family in the introduction, the lower
+endpoint of the affinity interval and the upper endpoints of the
+other two intervals already exclude a qubit if
+\begin{equation}\label{eq:budget}
+ \big[(1+\delta)^2+\tfrac65(1+\delta)\big]r<1-\delta .
+\end{equation}
+Every $0\le\delta<1$ is possible, for instance at
+$r=(1-\delta)/7$. All three signals then tend to zero as
+$\delta\uparrow1$. The result concerns relative errors, and it gives
+no uniform guarantee against a fixed absolute noise floor.
+
+\begin{proposition}[Larger signals]\label{prop:strong}
+Every qubit pair obeys
+\[
+ 9u+16v-24f\ \ge\
+ \min\big\{9/20-f,\ (49/50)(f-1/16)\big\}.
+\]
+The commuting qutrit pair
+$P=(4/9,5/9,0)$ and $Q=(9/64,0,55/64)$ gives
+$(f,u,v)=(1/4,1/3,3/16)$, which excludes all qubits with independent
+relative errors of $1.5\%$ per reading.
+\end{proposition}
+\begin{proof}
+The left side is the sum with weights $W_{ij}$ of $ab(3a-4b)^2$
+at $a=a_i,b=b_j$. If both $b_j\ge1/4$, then
+\[
+ ab(3a-4b)^2-\tfrac9{20}a^4+a^2b^2
+  =a(b-a/4)(3a-4b)^2+\tfrac15 a^2(3a-5b)^2\ge0 .
+\]
+Otherwise the smaller column contributes at most $1/16$ to $f$.
+The other has $b\ge399/400$ because $b^4>255/256$, so
+$4b-3a\ge99/100$ and the summand is at least $(49/50)a^2 b^2$.
+This proves the inequality. For the specified triple the largest
+possible left side is $0.18$. The difference between either branch
+and the left side is smallest at $f=0.985/4$, $u=1.015/3$ and
+$v=1.015\cdot3/16$. There the smaller branch is $0.180075$.
+\end{proof}
+
+
+\stitle{Scope of the formal checks}
+
+For $\alpha=\beta=3/4$ the Lean files in
+\texttt{Theory.OverlapDimension} use positive semidefinite complex
+matrices of trace one, including singular matrices.
+Theorems \texttt{qutrit\_iff} and \texttt{compress\_three} check
+\eqref{eq:algebra} for $0\le f\le1$ and construct commuting qutrits.
+Theorems \texttt{all\_pairs} and \texttt{minimal} check every
+two-reading match with commuting qubits. Theorems \texttt{witness},
+\texttt{relative} and \texttt{half\_error} check the robust exclusions.
+In the subnamespace \texttt{Bands}, \texttt{force} and \texttt{dimension}
+verify the arbitrary-order interval test in the form \eqref{eq:tangent}
+and count disjoint intervals for a single pair of matrices.
+For $2n+1$ orders in $(0,1)$, $n\ge1$, \texttt{Orders.sharp} verifies
+the robust lower bound for faithful inputs. The general compression,
+lower bound above one, filling argument and full qubit test
+\eqref{eq:qubittest} have paper proofs only.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Brunner} N. Brunner et al., Testing the Hilbert space dimension,
+\arxiv{0802.0760}.
+\bibitem{Giordani} T. Giordani et al., Witnesses of coherence and dimension
+from multiphoton indistinguishability tests, \arxiv{2104.09235}.
+\bibitem{NS} M. Nussbaum and A. Szko\l a, The Chernoff lower bound for symmetric
+quantum hypothesis testing, \arxiv{quant-ph/0607216}.
+\bibitem{AJ} G. Androulakis and T. C. John, Quantum $f$-divergences via
+Nussbaum--Szko\l a distributions and applications to $f$-divergence inequalities,
+\arxiv{2308.02929}.
+\bibitem{HV} P. Harremo\"es and I. Vajda,
+On pairs of $f$-divergences and their joint range, \arxiv{1007.0097}.
+\bibitem{GSS} A. Guntuboyina, S. Saha and G. Schiebinger, Sharp
+inequalities for $f$-divergences, \arxiv{1302.0336}.
+\bibitem{DS} H. Dette and K. Schorning, Complete classes of designs for
+nonlinear regression models and principal representations of moment
+spaces, \arxiv{1306.4872}.
+\bibitem{Salazar} D. S. P. Salazar, Uncertainty relation for symmetric
+Petz--R\'enyi relative entropy, \href{https://doi.org/10.1103/PhysRevE.109.L052106}
+{Phys. Rev. E \textbf{109}, L052106 (2024)}.
+\end{thebibliography}
+\end{document}
