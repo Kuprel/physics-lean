@@ -145,11 +145,10 @@
     }
   }
 
-  // Give all six results the same spacing. Keep M numbers in reading order
-  // and put one physics result in each half of the row. At least one sits
-  // between math results, and the two physics results never touch.
-  function mixProofRows(P, edges) {
-    const neighbours = new Map(), rows = [];
+  // Keep the math results in reading order, flanked by a physics result
+  // on either end. All six use the same pitch, with headings outside.
+  function centerProofRows(P, inc, out) {
+    const pairs = [];
     const radius = subjectOffset(P) - headingWidth / 2 - gap - G.NODEW / 2;
     for (const row of Object.values(P.rows)) {
       const math = row.filter(b => b.math);
@@ -160,55 +159,31 @@
       const shift = 140 * Math.sin(r * 1.16), center = P.W / 2 + shift;
       const maxPitch = 2 * (radius - Math.abs(shift)) / (row.length - 1);
       const pitch = Math.max(G.NODEW + gap, Math.min(maxPitch, 458 + 31 * Math.sin(r * 1.7) - 125 * taper));
-      const slots = row.map((_, i) => Math.round(center + (i - (row.length - 1) / 2) * pitch));
-      const seat = order => order.forEach((b, i) => {
-        b.cx = slots[i];
+      const order = physics.length === 2 ? [physics[0], ...math, physics[1]] : row;
+      order.forEach((b, i) => {
+        b.cx = Math.round(center + (i - (row.length - 1) / 2) * pitch);
         b.x = b.cx - b.w / 2;
       });
-      row.forEach(b => neighbours.set(b, []));
-      if (physics.length !== 2 || math.length !== 4) {
-        seat(row);
-        continue;
-      }
-      const orders = [];
-      for (let i = 0; i < 3; i++) {
-        for (let j = 3; j < row.length; j++) {
-          if (j === i + 1 || j - i === row.length - 1) continue;
-          for (const [a, b] of [physics, [physics[1], physics[0]]]) {
-            const order = math.slice();
-            order.splice(i, 0, a);
-            order.splice(j, 0, b);
-            orders.push(order);
-          }
-        }
-      }
-      seat([math[0], physics[0], math[1], math[2], physics[1], math[3]]);
-      rows.push({ orders, slots, seat });
+      if (physics.length === 2) pairs.push(physics);
     }
 
-    // Prefer short proof links. Give long links from the fixed source columns
-    // less weight so that frequently used axioms don't split the graph.
-    for (const e of edges) {
-      const a = P.byId[e.from], b = P.byId[e.to];
-      if (!neighbours.has(b) || a.k === 'logic') continue;
-      neighbours.get(a)?.push(b);
-      neighbours.get(b).push(a);
+    // Pick the left and right physics results by their links to earlier
+    // and later rows. Discount the long links from fixed source columns.
+    function cost(b, x) {
+      function distance(n) {
+        const weight = n.side == null ? 1 : 0.25;
+        return weight * Math.hypot(x - n.cx, b.cy - n.cy);
+      }
+      let sum = 0;
+      for (const e of inc[b.id] || []) sum += distance(P.byId[e.from]);
+      for (const e of out[b.id] || []) sum += distance(P.byId[e.to]);
+      return sum;
     }
-    // Sweep from both ends to account for prerequisites and later uses.
-    for (const sweep of [rows, [...rows].reverse()]) {
-      for (const { orders, slots, seat } of sweep) {
-        let best, cost = Infinity;
-        for (const order of orders) {
-          let length = 0;
-          order.forEach((b, i) => {
-            for (const n of neighbours.get(b)) {
-              const weight = n.side == null ? 1 : 0.1;
-              length += weight * Math.hypot(slots[i] - n.cx, b.cy - n.cy);
-            }
-          });
-          if (length < cost) { best = order; cost = length; }
-        }
-        seat(best);
+    for (const sweep of [pairs, [...pairs].reverse()]) {
+      for (const [a, b] of sweep) {
+        if (cost(a, b.cx) + cost(b, a.cx) >= cost(a, a.cx) + cost(b, b.cx)) continue;
+        [a.cx, b.cx] = [b.cx, a.cx];
+        [a.x, b.x] = [b.x, a.x];
       }
     }
   }
@@ -576,7 +551,7 @@
       }
     }
     shortcuts(nodes, inc);
-    mixProofRows(P, edges);
+    centerProofRows(P, inc, out);
     const layers = arrange(P, vertical);
     const key = (routes || record) && routeKey(P, edges);
     if (record) record.key = key;

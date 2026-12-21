@@ -91,16 +91,13 @@ test('M and P numbers follow proof dependencies within each group', () => {
   }
 });
 
-test('physics and math share compact rows with subject headings outside the proofs', () => {
+test('physics flanks the four math results at close spacing with headings outside each row', () => {
   for (const h of L.headings.filter(h => !h.openKind)) {
     const row = L.rows[h.r];
     assert.ok(h.x + h.w < row[0].x || h.x > row.at(-1).x + row.at(-1).w, h.name);
-    const math = row.filter(b => b.math);
-    const physics = row.filter(b => !b.math);
-    assert.ok(physics.some(p => math[0].cx < p.cx && p.cx < math.at(-1).cx), h.name);
-    for (const p of physics) {
-      assert.ok(math.some(m => Math.abs(m.cx - p.cx) < 2 * L.G.COLW), p.id);
-    }
+    assert.deepEqual(row.map(b => b.math), [false, true, true, true, true, false], h.name);
+    assert.ok(row[1].cx - row[0].cx < 2 * L.G.COLW, row[0].id);
+    assert.ok(row.at(-1).cx - row.at(-2).cx < 2 * L.G.COLW, row.at(-1).id);
   }
 });
 
