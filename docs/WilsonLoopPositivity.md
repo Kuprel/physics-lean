@@ -283,3 +283,47 @@ to prove the rational convergence and ratio bounds, differentiability
 of this potential at the integers and its long-distance expansion
 with positive tension. A finite list of rectangles cannot certify
 those properties.
+
+## A free string meets the target
+
+The U27 predicate is not vacuous. A
+[free Gaussian string](../lean/math/GaussianString.lean) satisfies it,
+with the order of limits as stated. This model contains no gauge field,
+and it says nothing about SU(3).
+
+At lattice spacing \(1/d\), with \(d=k+1\), a string of \(r\) links
+between fixed ends has two transverse components and normal modes of
+frequency \(\omega_j=2\sin(\pi j/(2r))\), \(1\le j\le r-1\). Time is
+continuous and runs over \(t\) lattice units. The world sheet is held
+at zero on the boundary of the rectangle, so each mode contributes the
+oscillator kernel at zero displacement. The amplitude is
+\[
+ W(r,t)=e^{-\sigma_0 rt}\prod_{j=1}^{r-1}
+ \frac{\omega_j}{2\sinh(t\,\omega_j)},\qquad
+ \sigma_0=\frac{\sigma}{d^2}-\frac4\pi .
+\]
+All excited states are kept. The counterterm \(-4/\pi\) cancels the
+linear divergence of the zero-point energy, which is exactly
+\(\sum_j\omega_j=\cot(\pi/(4r))-1\)
+([GaussianStringCot](../lean/math/GaussianStringCot.lean)).
+
+At a fixed time extent \(T\), removing the cutoff gives the force
+\(\sigma+\pi/(12R^2)+\Theta(R,T)\). The excited-state part
+\(\Theta(R,T)\) is strictly positive and has a finite continuum limit
+([GaussianStringThermal](../lean/math/GaussianStringThermal.lean)).
+The mean value theorem writes each mode's mixed difference through
+one kernel. Jordan's inequality gives a bound of order
+\(j\,e^{-(T/R)j}\), uniform in \(d\), and Tannery's theorem passes to
+the limit. A second application of dominated convergence shows that
+\(\Theta(R,T)\to0\) as \(T\to\infty\). For every real \(\sigma\) and
+integer \(R\ge1\), the model's static force is therefore exactly
+\(\sigma+\pi/(12R^2)\), and no other value satisfies the definition.
+For \(\sigma>0\) this gives
+`confiningStringForce (fun _ : Unit => gaussianLoops σ)`.
+The coefficient \(\pi/12=\pi(D-2)/24\) with \(D-2=2\) is the
+Lüscher term (Lüscher, Symanzik and Weisz 1980; Lüscher 1981).
+
+The amplitudes do not depend on the volume index, so that limit is
+trivial here. The
+[checks](../lean/checks/CheckGaussianString.lean) restate the main
+results and print the axiom dependencies.

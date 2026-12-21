@@ -1351,6 +1351,11 @@ import math.EuclideanWordSublattices
 import math.EuclideanWordCovers
 import math.EuclideanWordGenus
 import math.EuclideanWordGenusFirst
+import math.EuclideanWordTorusExpansion
+import math.EuclideanWordTorusContent
+import math.EuclideanWordTorusCorrection
+import math.EuclideanWordTorusMoments
+import math.EuclideanWordTorusSecond
 import math.EuclideanWordHeat
 import math.EuclideanWordInterference
 import math.EuclideanWordKernel
@@ -2098,6 +2103,10 @@ import math.GaussianReadings
 import math.GaussianSchwartz
 import math.GaussianSource
 import math.GaussianSplit
+import math.GaussianString
+import math.GaussianStringCot
+import math.GaussianStringKernel
+import math.GaussianStringThermal
 import math.GaussianTides
 import math.GaussianVectors
 import math.GaussianVertex
@@ -2802,6 +2811,11 @@ import math.MetricResponse
 import math.MetricVertex
 import math.MetricVolume
 import math.MidpointNullCut
+import math.MinimalTheta
+import math.MinimalThetaLine
+import math.MinimalThetaModular
+import math.MinimalThetaSeries
+import math.MinimalThetaSlope
 import math.MinorAnnihilator
 import math.MinorContraction
 import math.MinorDiagonal
@@ -2885,6 +2899,10 @@ import math.MomentDual
 import math.MomentEntropy
 import math.MomentLayers
 import math.MomentPrefix
+import math.MomentSharpPlane
+import math.MomentSharpRatio
+import math.MomentSharpSpread
+import math.MomentSharpTwo
 import math.MomentSlopes
 import math.MomentVisibility
 import math.MomentumCasimir

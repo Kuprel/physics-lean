@@ -466,7 +466,12 @@ and decoupling of heavy matter. U30–U32 ask about the lowest unprotected
 scalar dimension, the count of exact black-hole states and near-trapping
 in five-dimensional AdS. Lean checks the statements of all 31 open
 problems. Their sidebars give the formulas and link to the declarations.
-Only U6 has proof arrows in this row.
+Only U6 has proof arrows in this row. Model witnesses show that the U27
+and U30 predicates are not vacuous: a
+[free Gaussian string](docs/WilsonLoopPositivity.md#a-free-string-meets-the-target)
+has force σ + π/(12R²) with U27's order of limits, and the
+[lattice theta function](docs/MinimalTheta.md) is smallest at the
+hexagonal point. Neither touches the gauge theories the targets name.
 
 There are 113 links between M results, 143 from M to P, 41 between P
 results and two from M to U6. For example, M76

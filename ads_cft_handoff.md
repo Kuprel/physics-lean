@@ -1,10 +1,62 @@
 # AdS/CFT (U23) handoff
 
 Updated 2026-12-21 UTC. Claude covered the work through 7o.
-Codex continued through 7y and the U23–U32 work below.
+Codex continued through 7y and the U23–U32 work below. Claude added
+row 7z and the round below on 21 December.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round on 21 December 2026 (done)
+
+The user asked Claude to continue U23–U32 and approved four rungs. One
+agent proved each and an independent agent rechecked it. Claude then
+recompiled every installed file verbatim on conductor: all exit 0, and
+every axiom report lists only propext, Classical.choice and Quot.sound.
+**None of them solves an open target.** They were committed on main on
+21 December 2026, with no `lean/results.tsv` code or proof-map box.
+`docs/EuclideanWord.md` has never been committed and still is not.
+
+1. **U27 witness** (`math.GaussianString`, `GaussianStringCot`,
+   `GaussianStringKernel`, `GaussianStringThermal`; checks in
+   `CheckGaussianString`). A free Gaussian string with D − 2 = 2 on a
+   spatial lattice: the zero-point sum is exactly cot(π/(4r)) − 1, and
+   the thermal part has an explicit limit. `staticForce_iff` gives force
+   exactly σ + π/(12R²) with U27's order of limits, so
+   `confiningStringForce_gaussian` witnesses the U27 predicate. Written
+   up in `docs/WilsonLoopPositivity.md#a-free-string-meets-the-target`.
+   It says nothing about SU(3).
+2. **U30 witness** (`math.MinimalThetaSeries`, `Modular`, `Slope`,
+   `Line`, `MinimalTheta`; checks in `CheckMinimalTheta`). Montgomery's
+   theorem at α = 1: on the chamber the lattice theta function is
+   strictly smallest at (1+i√3)/2, so S(τ) = {−Θ(τ)} satisfies
+   `selfDualScalarMaximum`. The route is a Poisson dual series, a
+   termwise comparison at fixed height and a contraction on the middle
+   line, with no derivatives. Written up in `docs/MinimalTheta.md`.
+   Other α, monotonicity in Re τ and anything about 𝒩=4 are not proved.
+3. **Row 7z** (`math.EuclideanWordTorusExpansion`, `Content`,
+   `Correction`, `Moments`, `Second`; checks in
+   `CheckEuclideanWordTorusCorrection`). The SU(N) torus partition
+   function has no 1/N term, and N²(Z_N − Z_∞) tends to an explicit
+   positive Z₂ given in closed form. Written up in
+   `docs/EuclideanWord.md#corrections-on-the-torus` and row 7z of
+   `docs/U23Roadmap.md`. Branch points, the sphere and higher genus
+   remain open.
+4. **Sharp moment constants** (`math.MomentSharpSpread`, `Two`,
+   `Plane`, `Ratio`; checks in `CheckMomentSharp`). All three sketches
+   below are now proved. Not yet written up in `docs/`.
+
+Two sentences of `ROADMAP.md`, after the U24–U32 paragraph, mention the
+model witnesses. `lean/math/All.lean` imports all the new modules.
+
+**Infrastructure lesson.** Lean resolves the root `math` in the first
+`LEAN_PATH` entry that has a `math/` directory. A private agent build
+directory therefore hides a shared base build, and imports of base
+modules fail. The fix used here symlinks every base `.olean` and
+`.ilean` into the agent's `build/math/` and removes the target's own
+outputs before each compile, so nothing is written through a link. The
+conductor directory `/var/tmp/brett-jepa-u23.YjKp6cAs` was deleted when
+the round ended.
 
 ### Session close on 21 December 2026
 
@@ -77,9 +129,32 @@ In `beyond_adjacent`, Dⱼ proportional to 1 + 64·8^|j−4| passes every
 such triple while the four readings at (m,a,b) = (4,1,3) exclude a
 mixture even at 25% error.
 
-**Proof sketches awaiting formalization and independent review.**
-These concern optimal universal constants and a change of dimension.
-They are separate from the checked four-reading cutoff above.
+**Sharp constants, proved on 21 December 2026** (`Theory.MomentSharp`,
+checks in `CheckMomentSharp`). These concern optimal universal
+constants and a change of dimension. They are separate from the
+checked four-reading cutoff above. Lean proves, for moments of finitely
+many atoms:
+
+- The spread inequality A ≤ cosh((a/b) arcosh B) (`spreads`), from
+  inverting `SymmetricMoments.envelope`.
+- Sketch 1: for every F < 2 a strictly log-convex five-entry table
+  meeting the hypotheses of `MomentApproximation.two` has no fit with
+  M ≤ L ≤ F·M (`two_optimal`). For five-entry tables the best factor
+  is exactly 2 (`factor_iff`). At fixed γ the tables r^|t| force
+  F ≥ 2^(1−γ) (`limit_bound`). The strict example is exp(c|t| + t²),
+  not the sketch's family.
+- Sketch 2: a tolerance is universal for the four readings exactly
+  when δ ≥ 3/5, even with the fitter's own gains (`universal_iff`,
+  `ratio_readings_sharp`). The condition b > 2a is not needed.
+- Sketch 3: for every δ < 1 there are n and T > 0 such that the
+  two-variable readings admit no fit (`no_universal`); n > (1+δ)/(1−δ)
+  suffices in the proof. The data are log-convex along every line
+  (`line_slopes`).
+
+Not covered: measures with infinitely many atoms, tables with fewer
+than five entries, whether 2^(1−γ) is attained, other reading schemes,
+and the statement for every large n and T. The original sketches
+follow.
 
 1. Put A = √(M(m−a)M(m+a))/M(m), define B at b, and set γ = a/b.
    For moments, A ≤ C(B) where C(z) = cosh(γ arcosh z). Take the
@@ -1371,6 +1446,13 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
   conductor and all 27 reports for `CheckCylinderGeometry` passed. This only recovers spatial
   geometry with the unit of length given.
 
+- **7z. Torus corrections for SU(N) (done 2026-12-21).** For fixed area the SU(N) torus partition
+  function has no 1/N term: content sums cancel under transposing a diagram. `torusZSU_second_order`
+  shows that N²(Z_N − Z_∞) tends to the positive coefficient `torusCorrection`.
+  `torusCorrection_closed` writes it as t²P∑c(λ)²q^|λ| + tP²∑nσ(n)qⁿ, with q = e^(−t/2) and
+  P = ∑q^|λ|. The exact summand holds when 8(|λ| + |μ|) ≤ N, and a Tannery argument controls the
+  rest. Branch points, the sphere and higher genus remain open.
+
 ## Completed benchmarks and the new open problems
 
 The U numbers are identifiers. U23 has no later U as a premise. Its Lean predicate checks
@@ -2006,7 +2088,7 @@ from the sibling serves as an axiom here.
 
 ## Bookkeeping not done yet
 
-- Rows 7c–7y have no `lean/results.tsv` code and no proof-map box, because another session edits those files. The
+- Rows 7c–7z and the 21 December witnesses have no `lean/results.tsv` code and no proof-map box, because another session edits those files. The
   proposed box for 7c is "Stable smooth responses", next to `euclidean-reconstruction` in `map/data-4.js`.
 - The two public artifacts (the proof map and the main page) were not republished, because this session's artifact
   connector could not find them.
@@ -2027,9 +2109,7 @@ Each comes with an honest assessment.
     Weyl’s product is shift invariant. Use row 7s to bound the remaining dimensions and row 7l for the
     torus majorant. For each exceptional family, sum over determinant twists with a Gaussian majorant.
     The normalized U(N) logarithm should have the SU(N) coefficient after subtracting log θ(t).
-  - The 1/N term on the torus should vanish: the content sums cancel under transposing a diagram and the charge
-    coupling 2m(|λ| − |μ|) cancels under m ↦ −m. This matches Riemann–Hurwitz (branch points come in pairs). It
-    needs a quantitative remainder bound, so it is harder.
+  - Done as row 7z on 2026-12-21: the 1/N term on the torus vanishes and the 1/N² coefficient is explicit.
   - Branch points and 1/N corrections need S_n characters, which Mathlib lacks. The sphere (the Douglas–Kazakov
     transition at area π²) needs an equilibrium-measure analysis. Both are hard.
   - The U(N) fermion dictionary (Slater determinants of winding kernels) needs the Weyl integration formula for
