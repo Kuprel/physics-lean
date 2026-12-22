@@ -4,12 +4,70 @@ Updated 2026-12-22 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
-below). Rounds 4 to 8 are lattice Yang–Mills. On 22 December 2026 all code
+below). Rounds 4 to 9 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
 conductor.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round 9 on 22 December 2026: the string tension at weak coupling
+
+The user asked to continue and to "get to a publishable result". The paper
+draft is `docs/string-tension/string-tension.tex`. It is not about the gap theorem
+of round 8, because that overlaps recent work (see "Prior work" below).
+
+**Theorem.** Let λ = N/β, with weight exp(−β Σ Re Tr(1 − U_p)). For every closed
+G ⊂ U(N), every d ≥ 3 and every limit of cubic periodic tori, the string tension
+is at most C λ² exp(C √log(1/λ)) for small λ, with one absolute constant. So
+σ ≤ C_ε λ^(2−ε). The classical bound is O(λ). For SU(N) in d = 3 the expected
+order is λ². R × T loops with T ≤ R satisfy 1 − W ≤ C λ R exp(C √log T) up to
+R = 1/(8λ). **Neither U18 nor U23 is proved**: there is no lower bound on σ and
+no continuum limit.
+
+**Proof idea.** (1) One step in time: for averages Ψ of ordered products along
+paths, E‖Ψ(x) − Ψ(y)‖² ≤ N(E(1+2λ)^I − 1), where I counts the common edges of
+two random paths. (2) Paths with E I = O(log w + R/w). (3) Induction over
+scales; each step loses √2, which gives the factor exp(C √log).
+
+**The whole theorem is proved in Lean for d = 4**, for every `Limit R ν β P`, with explicit
+constants: for l = N²/β ≤ 1/4 (β in the convention of the library, so l = λ),
+σ ≤ e^43 l² exp(22 √log(1/l)). Other dimensions are by hand only. An independent reader
+checked the hand proof before the Lean proof was written.
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonCharge` | `Charged`: an observable that transforms like an open line. `Charged.form`: its correlation in time has a positive quadratic form, so it is convex, log-convex and decreasing. `Form.power`. |
+| `WilsonHarmonic` | `step`: the one-step inequality for functions with the Gaussian mean value property. |
+| `WilsonCloud`, `WilsonWords` | Independent Gaussian matrices; `pair_noise`: the noise in two words with k common letters costs at most N((1+2N/b)^k − 1). `mix_step`. |
+| `WilsonPathStep` | `Limit.average_step`: the one-step inequality for a mean of lattice routes in every infinite-volume limit. |
+| `WilsonStairs`, `WilsonStaircase` | The staircases, their common links (`shared_sum`, `common_stair`) and their distance from the straight line (`stair_flat`). |
+| `WilsonScaleStep` | `loss`: the induction over scales, with the facts about ℓ as hypotheses (`Loss`). |
+| `WilsonTension` | `Limit.any_loop`: loops do not depend on place and plane. `Limit.loss`: all hypotheses of `Loss` hold. |
+| `WilsonWeakTension` | `Limit.mean_power`, `Limit.rate_tendsto` (σ exists and is the infimum), `Limit.tension_le`, `Limit.tension_power`, `Limit.loops`. |
+
+The modules are imported in `lean/math/All.lean`. `lean/checks/CheckWilsonTension.lean`
+spells out the definitions, states the result for SU(n) (`Final.special`) and prints the axioms.
+The whole library was not rebuilt, `release.py` was not run, and nothing was
+added to `results.tsv` or `evidence.tsv`.
+
+**Prior work found in this round.** The gap closing (round 8) is not new in
+substance for d = 4: Rémondière (Zenodo 24157182, SU(2)), Boiko (Zenodo
+24531438, SU(2), free limit) and truth-mines PR 978 (Lean, SU(N), merged
+21 December 2026, before our commit). Do not claim priority for it. For the
+string tension bound, searches of the web, arXiv, Zenodo and GitHub found
+nothing.
+
+**Next steps, in order.**
+
+1. Read Borgs–Seiler, Comm. Math. Phys. 91 (1983) 329, in full. The publisher blocked
+   the download. They compare several string tensions and prove infrared
+   bounds. If those already bound σ, the claim of novelty changes. Check
+   Göpfert–Mack at the same time.
+2. Compile the TeX file. No TeX engine was found on the conductor PATH, so it has never been
+   compiled. Add the author line.
+3. Optional: remove the factor exp(C √log), and the round 8 result for
+   `wilsonLaw` in `CheckLatticeMass`.
 
 ### Claude round 8 on 22 December 2026: the mass gap closes as β → ∞
 
@@ -40,7 +98,7 @@ no continuum limit. The statement and a proof outline are in
   `no_uniform_gap` and `energy_vanishes`. All eleven modules and the check
   pass with warnings as errors, with standard axioms only. The whole library
   was not rebuilt, and `check_wilson_frontier.py` was not run.
-- Prior work: a search on 22 December 2026 found no earlier proof that the
+- Prior work (superseded, see round 9: earlier proofs exist for SU(N)): a search on 22 December 2026 found no earlier proof that the
   infinite-volume mass tends to zero for a nonabelian group in four
   dimensions. Chatterjee's survey (arXiv:1803.01950, Problems 5.1 and 5.2)
   poses the mass gap and the diverging correlation length as open. Read those

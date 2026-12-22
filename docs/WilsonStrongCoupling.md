@@ -337,9 +337,44 @@ number \(\beta_0\) such that for all \(\beta\ge\beta_0\) and in every limit
 In units of the lattice spacing the correlation length \(1/\text{mass}\)
 therefore diverges as \(\beta\to\infty\). A continuum limit needs this. The
 theorem gives no rate, no positive lower bound for the mass at large
-\(\beta\), and no continuum limit. The Lean proof is for four dimensions. A
-literature search on 22 December 2026 found no earlier proof of this
-statement in infinite volume. That does not show that it is new.
+\(\beta\), and no continuum limit. The Lean proof is for four dimensions.
+
+The statement is not new in substance for SU(N) in four dimensions. Notes
+by Rémondière ([Zenodo 24157182](https://doi.org/10.5281/zenodo.24157182)) and
+Boiko ([Zenodo 24531438](https://doi.org/10.5281/zenodo.24531438)), both for SU(2)
+and unrefereed, and a Lean proof for SU(N) in
+[truth-mines pull request 978](https://github.com/tomato414941/truth-mines/pull/978)
+are earlier.
+
+## The string tension at weak coupling
+
+Let \(\lambda=N/\beta\), with the weight written as
+\(\exp(-\beta\sum_p\operatorname{Re}\operatorname{Tr}(1-U_p))\). For every closed
+\(G\subseteq U(N)\) and every dimension \(d\ge3\) the string tension is at most
+\(C\lambda^2\exp(C\sqrt{\log(1/\lambda)})\) for small \(\lambda\), with one absolute
+constant \(C\). The proof is in the draft
+[string-tension.tex](string-tension/string-tension.tex).
+
+For \(d=4\) the theorem is proved in Lean, in
+[`WilsonWeakTension`](../lean/math/WilsonWeakTension.lean), for every compact group with a
+continuous unitary representation of dimension \(N\) and for every infinite-volume limit. With
+\(\lambda\le1/4\):
+
+- all mean Wilson loops are positive (`Limit.mean_pos`);
+- \(-\log W(R,T)/(RT)\) converges when \(R\) and \(T\) go to infinity, and the
+  limit \(\sigma\) is the infimum over all loops (`Limit.rate_tendsto`);
+- \(\sigma\le e^{43}\lambda^2\exp(22\sqrt{\log(1/\lambda)})\) (`Limit.tension_le`), so
+  \(\sigma\le C_\varepsilon\lambda^{2-\varepsilon}\) for every \(\varepsilon>0\)
+  (`Limit.tension_power`);
+- loops with sides \(T\le R\le1/(8\lambda)\) satisfy
+  \(1-W(R,T)\le2e^{20}\exp(9\sqrt{\lceil\log_2T\rceil})\,\lambda R\) (`Limit.loops`).
+
+In Lean the weight is \(\exp(-\beta\sum_p(1-\operatorname{Re}\operatorname{tr}\rho(U_p)/N))\), so
+\(\lambda=N^2/\beta\) there. The check is
+[`CheckWilsonTension`](../lean/checks/CheckWilsonTension.lean), with the statement for SU(n)
+in `Final.special`. Other dimensions are proved by hand only. The bound says nothing from below,
+and nothing about a continuum limit. We found no earlier proof, but the paper of Borgs and Seiler
+(Comm. Math. Phys. 91, 1983) has not been read in full.
 
 ## The mass gap at strong coupling
 

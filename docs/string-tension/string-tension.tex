@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{An upper bound on the string tension of lattice Yang--Mills theory at weak coupling}
+\author{}
+\date{Draft, 22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider lattice gauge theory with the Wilson action on $\Z^d$, $d\ge 3$, for an arbitrary closed
+group $G\subseteq U(N)$, with weight $\exp(-\beta\sum_p\re\Tr(1-U_p))$. We prove that every infinite-volume
+limit of cubic periodic tori has string tension
+\[
+\sigma(\beta)\;\le\; C\lambda^{2}\exp\!\big(C\sqrt{\log(1/\lambda)}\,\big),\qquad \lambda=N/\beta ,
+\]
+for small $\lambda$, with a universal constant $C$; in particular $\sigma\le C_\varepsilon\lambda^{2-\varepsilon}$
+for every $\varepsilon>0$, uniformly in $N$, $G$ and $d$. Bounding large loops by powers of the plaquette gives
+only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order. We also show
+that $R\times T$ Wilson loops with $T\le R$ stay close to $1$ for $R$ up to $\lambda^{-1+o(1)}$. The proof
+combines a reflection positivity inequality for averages of parallel transports in neighbouring time slices, a family of
+lattice paths with small overlap, and an induction over scales. For $d=4$ the proof has been checked in Lean.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $G\subseteq U(N)$ be a closed subgroup, $d\ge 3$ and $\beta>0$. On a periodic cubic torus
+$\Lambda_H=(\Z/H)^d$, $H$ even, attach $U_e\in G$ to each oriented edge, with $U_{-e}=U_e^{-1}$, and
+consider the probability measure with density proportional to
+\begin{equation}\label{eq:weight}
+\exp\Big(-\beta\sum_p\re\Tr(1-U_p)\Big)=\exp\Big(-\frac{\beta}{2}\sum_p\norm{U_p-1}^2\Big)
+\end{equation}
+with respect to product Haar measure. Here $\norm{X}^2=\Tr X^*X$ on $M_N(\C)$ and the sum is over unoriented
+plaquettes. Let $P$ be any weak limit of these measures along even $H\to\infty$, and $\E$ its expectation.
+For $SU(N)$ with weight $\exp(\frac{2}{g^2}\sum_p\re\Tr U_p)$ we have $\lambda:=N/\beta=g^2N/2$, half the
+'t~Hooft coupling.
+
+For $R,T\ge 0$ let $W(R,T)=\frac1N\E\re\Tr U_{\partial(R\times T)}$ be the normalised expectation of the
+rectangular Wilson loop. It does not depend on the coordinate plane, because the measures on cubic tori are invariant
+under permutations of the axes. Put
+\[
+\ell(R,T)=1-W(R,T)\in[0,2].
+\]
+We show below that, for $\lambda<1$, $W(R,T)>0$ and $-\log W(R,T)$ is concave in each variable and vanishes when
+$R=0$ or $T=0$. So $-\frac1{RT}\log W(R,T)$ is non-increasing in $R$ and in $T$, and the string tension
+\[
+\sigma=\lim_{R,T\to\infty}-\frac{1}{RT}\log W(R,T)=\inf_{R,T\ge1}-\frac1{RT}\log W(R,T)
+\]
+exists.
+
+\begin{theorem}\label{thm:loops}
+There is a universal constant $C$ such that for all $N\ge1$, all closed $G\subseteq U(N)$, all $d\ge3$, all
+$\beta>0$, all $P$ as above and all integers $1\le T\le R\le \beta/(8N)$,
+\[
+\ell(R,T)\;\le\; C\,\frac{N R}{\beta}\,\exp\!\big(C\sqrt{\log T}\,\big).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:sigma}
+There are universal constants $C$ and $\lambda_0\in(0,1)$ such that, in the same generality, if $\lambda=N/\beta\le\lambda_0$ then
+\[
+\sigma\;\le\; C\lambda^2\exp\!\big(C\sqrt{\log(1/\lambda)}\,\big).
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm:sigma} from Theorem \ref{thm:loops}]
+Let $C_1\ge1$ be the constant of Theorem \ref{thm:loops} and let $R$ be the integer part of
+$\frac{1}{8C_1\lambda}\exp(-C_1\sqrt{\log(1/\lambda)})$, which is at least $1$ for small $\lambda$. Then $R\le\beta/(8N)$ and
+$\log R\le\log(1/\lambda)$, so $\ell(R,R)\le 1/8$. Hence
+$\sigma\le-R^{-2}\log(1-\ell(R,R))\le 2\ell(R,R)/R^2\le R^{-2}$. The integer part of a number $x\ge1$ is at least $x/2$, so
+$\sigma\le256\,C_1^2\lambda^2\exp(2C_1\sqrt{\log(1/\lambda)})$.
+\end{proof}
+
+\paragraph{The static potential.} Let $V(R)=\lim_{T}-\frac1T\log W(R,T)$. By concavity $V(R)\le-\frac1R\log W(R,R)$, so Theorem
+\ref{thm:loops} gives $V(R)\le 2C\lambda\exp(C\sqrt{\log R})$ whenever $R\le\beta/(8N)$ and the right side of that theorem at $T=R$ is at most $1/2$.
+
+\paragraph{What the bound says.}
+The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78}, and $\ell(1,1)=O(\lambda)$
+give $\sigma=O(\lambda)$. In dimension two and for $G=U(N)$ or $SU(N)$ this is the true order: in infinite volume the plaquettes are independent, $\sigma=-\log W(1,1)$, and
+this is of order $\lambda$ as $\beta\to\infty$. So the restriction $d\ge3$ is necessary. For $G=SU(N)$, $N\ge2$, and $d=3$ the coupling $g^2$ has the
+dimension of a mass, and the string tension in lattice units is expected to be of order $\lambda^2$ (see \cite{KKN} for
+an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to a factor $\lambda^{-o(1)}$,
+with the expected dependence on $N$. In other cases the theorem is far from sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$. For
+$G=U(1)$ and $d=3$ the same is expected; G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings for the Villain action. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
+expects $\sigma=0$ at weak coupling. We prove no lower bound on $\sigma$ and nothing about a continuum limit.
+
+\paragraph{Related work.}
+Reflection positivity for the Wilson action is due to Osterwalder and Seiler \cite{OS}. Infrared bounds from reflection positivity were
+introduced in \cite{FSS,DLS}, and Borgs and Seiler \cite{BS} used them for Polyakov loops to prove deconfinement at
+positive temperature and weak coupling in three or more space dimensions. Proposition \ref{prop:exact} below is a bound of the same family, for open lines at zero temperature.
+Averaging over paths with few intersections is a standard device in probability \cite{BPP}.
+We have not found Theorems \ref{thm:loops} and \ref{thm:sigma} in the literature.
+\textbf{[Draft note, to be removed: the full text of \cite{BS} was not available when this was written. Check whether its inequalities between string tensions already give a bound on $\sigma$.]}
+
+\section{Two facts from reflection positivity}\label{sec:rp}
+
+Single out the axis $e_0$ as time. A \emph{path} is a lattice path from $0$ to $Re_1$ in the slice $\{x_0=0\}$ which uses no
+unoriented edge twice. For a probability distribution $(p_\gamma)$ on finitely many paths let $A=\sum_\gamma p_\gamma\gamma$, a formal
+combination, and write $L$ for the straight path. For $t\ge0$ and paths $\gamma,\gamma'$ let $U_{\gamma,\gamma',t}$ be the holonomy of the loop that
+runs along $\gamma'$ in the slice $x_0=t$, down the time direction at $Re_1$, back along $\gamma$ in the slice $x_0=0$ and up at $0$.
+
+\begin{lemma}\label{lem:transfer}
+There are a real Hilbert space $\mathcal H$, a self-adjoint operator $\T$ on it with $0\le\T\le1$, and vectors
+$\hat\gamma\in\mathcal H$ such that $\E\re\Tr U_{\gamma,\gamma',t}=\ip{\hat\gamma}{\T^t\hat\gamma'}$ for all $\gamma,\gamma'$ and $t\ge0$.
+\end{lemma}
+\begin{proof}
+This is the construction of \cite{OS}. Let $\mathcal V$ be the real vector space with basis the pairs $(s,\gamma)$, $s\ge0$, and define
+$B((s,\gamma),(t,\gamma'))=\E\re\Tr U_{\gamma,\gamma',s+t}$ and $B_1(u,v)=B(u,\tau v)$ with $\tau(t,\gamma)=(t+1,\gamma)$. Both forms are symmetric, because $P$ inherits invariance under translations, reflections and permutations of the axes from the tori and $\re\Tr U=\re\Tr U^*$. We claim that both are positive
+semidefinite; it suffices to prove this on large tori.
+
+For $B$ reflect in the slice $x_0=0$. By translation invariance the loop may be placed with $\gamma$ at time $-s$ and $\gamma'$ at time $t$. Then
+$B((s,\gamma),(t,\gamma'))=\E\re\Tr F_{t,\gamma'}(\theta F_{s,\gamma})^*$, where $F_{t,\gamma'}$ is the parallel transport that goes up from $0$ to time $t$, along $\gamma'$, and
+down to time $0$, and $\theta$ is the reflection. Conditionally on the links in the two reflection slices $x_0=0,H/2$ the two halves of the torus are independent and
+exchanged by $\theta$. So for $F=\sum c_{t,\gamma}F_{t,\gamma}$ we get $\E\re\Tr F(\theta F)^*=\E\norm{\E[F\mid x_0=0,H/2]}^2\ge0$.
+
+For $B_1$ reflect by $x_0\mapsto1-x_0$. The loop is gauge invariant, so we may set the time-like links that cross the two reflection planes to $1$. The part of the weight
+\eqref{eq:weight} that couples the halves is then
+$\exp(\beta\sum_e\re\Tr x_ey_e^*)$ up to a constant, where $x$ and $y=\theta x$ are the spatial links adjacent to the planes. Let the transports $F$ now start in the slice $x_0=1$. The kernel is $\sum_n\frac{\beta^n}{n!}\ip{x^{\otimes n}}{y^{\otimes n}}$ with real inner products, so
+the form is a sum of terms $\frac{\beta^n}{n!}\norm{\int x^{\otimes n}\otimes F}^2\ge0$, the integral being over the links of one half.
+
+The numbers $B(v,\tau^nv)$ are bounded in $n$. As $\tau$ is symmetric for $B$, repeated use of the Cauchy--Schwarz inequality
+gives $B(\tau v,\tau v)\le B(v,v)$. So $\tau$ induces a contraction $\T$ on the completion $\mathcal H$ of $\mathcal V$ modulo null vectors, and $\T\ge0$ because
+$B_1\ge0$. Take $\hat\gamma=(0,\gamma)$.
+\end{proof}
+
+We write $A$ also for the vector $\sum p_\gamma\hat\gamma$, and $\norm{\cdot}_{\mathcal H}$ for the norm of $\mathcal H$. Put
+\[
+D_A(t)=\ip{A}{(1-\T^t)A}.
+\]
+Since $\norm{\hat\gamma}^2_{\mathcal H}=N$ and $\ip{L}{\T^TL}=N\,W(R,T)$, we have $D_L(T)=N\ell(R,T)$. The spectral theorem gives the following facts.
+\begin{itemize}
+\item[(a)] $t\mapsto D_A(t)$ is non-decreasing and concave with $D_A(0)=0$; so $D_A(T)\le T\,D_A(1)$.
+\item[(b)] By symmetry in the two arguments, $\ell(R,T)$ is non-decreasing and concave in $R$ and in $T$ and vanishes when either is $0$. Also $W(R,\cdot)=\int s^{(\cdot)}\,d\mu(s)$ for a
+probability measure $\mu$ on $[0,1]$, so $W(R,T)$ is log-convex in each variable. It follows that $W(R,T)\ge W(1,1)^{RT}$, and this is positive if
+$W(1,1)>0$. By \eqref{eq:straight} below, $\ell(1,1)\le\lambda<1$, so the statements about $\sigma$ in Section \ref{sec:results} hold.
+\item[(c)] $v\mapsto\ip{v}{(1-\T^t)v}^{1/2}$ is a seminorm bounded by $\norm{v}_{\mathcal H}$. So for all $A$
+\begin{equation}\label{eq:split}
+\sqrt{N\ell(R,T)}\;\le\;\norm{L-A}_{\mathcal H}+\sqrt{T\,D_A(1)} .
+\end{equation}
+\end{itemize}
+
+\section{The one-step inequality}\label{sec:step}
+
+\begin{proposition}\label{prop:exact}
+Let $E$ be a finite-dimensional real inner product space, $m$ a finite positive measure with compact support in $E$, and $\beta>0$. Let $(x,y)\in E\times E$
+have law proportional to $e^{-\frac{\beta}2|x-y|^2}m(dx)m(dy)$, and let $\omega$ be a centred Gaussian vector in $E$, independent of $(x,y)$, with variance $1/\beta$ in every direction. Let
+$\Psi:E\to\C^n$ be a polynomial map with $\E\,\Psi(u+\omega)=\Psi(u)$ for all $u\in E$. Then
+\begin{equation}\label{eq:exact}
+\E|\Psi(x)-\Psi(y)|^2\;\le\;\E\re\ip{\Psi(x+\omega)}{\Psi(y+\omega)}-\E\re\ip{\Psi(x)}{\Psi(y)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $z\in E$ put $F(z)=\int\big(\Psi(2z-x)-\Psi(x)\big)e^{-\beta|x-z|^2}m(dx)$. Then
+\[
+0\le\int_E|F(z)|^2dz=\iiint\re\ip{\Psi(2z-x)-\Psi(x)}{\Psi(2z-y)-\Psi(y)}\,e^{-\beta|x-z|^2-\beta|y-z|^2}\,dz\,m(dx)m(dy).
+\]
+Substitute $z=\frac{x+y}2+\frac\omega2$. The exponent becomes $-\frac\beta2|x-y|^2-\frac\beta2|\omega|^2$, while $2z-x=y+\omega$ and $2z-y=x+\omega$. So, up to a positive factor, the right side is
+\[
+\E\re\ip{\Psi(y+\omega)-\Psi(x)}{\Psi(x+\omega)-\Psi(y)}
+=\E\re\ip{\Psi(y+\omega)}{\Psi(x+\omega)}-\E|\Psi(x)|^2-\E|\Psi(y)|^2+\E\re\ip{\Psi(x)}{\Psi(y)},
+\]
+where we averaged over $\omega$ in the two middle terms. Rearranging gives \eqref{eq:exact}.
+\end{proof}
+
+\begin{proposition}\label{prop:step}
+Let $A=\sum p_\gamma\gamma$ with $p$ a probability distribution on paths, and let $I=I(\gamma,\gamma')$ be the number of unoriented edges common to
+two independent paths with law $p$. Then
+\[
+D_A(1)\;\le\;\frac N2\Big(\E_{p\otimes p}\,(1+2\lambda)^{I}-1\Big).
+\]
+In particular
+\begin{equation}\label{eq:straight}
+\ell(R,1)\le\tfrac12\big((1+2\lambda)^R-1\big)\le\lambda R\,e^{2\lambda R}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices to work on a large even torus and pass to the limit. Consider the reflection $x_0\mapsto1-x_0$ with its two planes $x_0=\frac12$ and $x_0=\frac{H+1}2$. Take $H\ge4$. The quantity
+$D_A(1)=\sum p_\gamma p_{\gamma'}(\E\re\Tr U_{\gamma,\gamma',0}-\E\re\Tr U_{\gamma,\gamma',1})$ is an expectation of gauge-invariant functions, so we may set the time-like links across both planes to $1$.
+Let $x$ be the family of spatial links in the slices $x_0=1$ and $x_0=H/2$, and $y$ the family of their mirror images in $x_0=0$ and $x_0=H/2+1$. A plaquette crossing a plane contributes
+$\norm{x_e-y_e}^2$ to \eqref{eq:weight}. Integrating over all other links gives $(x,y)$ the law of Proposition \ref{prop:exact}, where $E$ is a sum of copies of $M_N(\C)$ with inner
+product $\re\Tr X^*Y$ and $m$ is a positive measure on a product of copies of $G$. Let $\Psi(x)=\sum p_\gamma x_\gamma$, where $x_\gamma$ is the ordered product along $\gamma$ of the matrices of the slice $x_0=1$, with
+$x_e^*$ for an edge traversed backwards. Then $D_A(1)=\frac12\E\norm{\Psi(x)-\Psi(y)}^2$. Each $x_\gamma$ is real affine in every link separately, because $\gamma$ uses no edge twice, so $\E\Psi(u+\omega)=\Psi(u)$ and Proposition \ref{prop:exact} applies.
+
+Expand $\E_\omega\re\Tr(x+\omega)_\gamma(y+\omega)_{\gamma'}^*$ in $\omega$. The components $\omega_e$ are independent and centred, and each occurs at most once in either factor. So the contribution of a pair $\gamma,\gamma'$ to the
+right side of \eqref{eq:exact} is a sum over non-empty sets $S$ of common edges. In the term for $S$ the links $e\in S$ are replaced by $\omega_e$ in both factors, or by $\omega_e^*$ where the edge is traversed backwards. The average over $\omega_e$ is
+$1/\beta$ times the sum over $\omega_e$ in the real orthonormal basis $\{E_{ij},iE_{ij}\}$ of $M_N(\C)$. If the two paths traverse $e$ in opposite directions the sum over $E_{ij}$ and $iE_{ij}$ cancels. If they traverse it in the same direction it gives
+$\frac2\beta\sum_{ij}E_{ij}\otimes E_{ij}^*$ in the trace $\Tr x_\gamma y_{\gamma'}^*$ (or the same with $E_{ij}^*\otimes E_{ij}$). By the rules
+\[
+\sum_{ij}\Tr(PE_{ij}QE_{ij}^*)=\Tr P\,\Tr Q,\qquad \sum_{ij}\Tr(PE_{ij})\Tr(QE_{ij}^*)=\Tr PQ
+\]
+each contraction raises the number of traces by at most one. So the term for $S$ is $(2/\beta)^{|S|}$ times a product of at most $|S|+1$ traces of unitary matrices, and its absolute value is at most
+$N(2N/\beta)^{|S|}$. Summing over $S$ gives at most $N((1+2\lambda)^{I}-1)$. The first claim follows. For the second take $A=L$, where $I=R$.
+\end{proof}
+
+\begin{remark}
+For $\Psi$ linear, \eqref{eq:exact} is the usual Gaussian domination bound. For $R=1$ the second claim is $1-W(1,1)\le\lambda$. For $G=U(N)$ in dimension two $1-W(1,1)\sim\lambda/2$, so a factor $2$ is lost.
+\end{remark}
+
+\section{Paths with small overlap}\label{sec:paths}
+
+Let $w=2^J$ with $J\ge0$ and $R\ge4w$. We define a random path from $0$ to $Re_1$ in the plane of $e_1$ and $e_2$; this is where $d\ge3$ is used. Let $s_j$ be uniform on $\{0,\dots,2^j-1\}$ and
+$u_j$ uniform on $\{2^{j-1},\dots,2^j-1\}$ for $1\le j\le J$, all independent, and $s_0=u_0=0$. The path is a graph of a step function of $x_1$ together with its vertical jumps: its height is $s_j$ for $u_j\le x_1\le u_{j+1}$ when $j<J$, it is
+$s_J$ for $u_J\le x_1\le R-u_J$, and the right end is the mirror image of the left end. For $J=0$ this is the straight path $L$. As $u_1<\dots<u_J<w\le R/4$, no edge is used twice. Let $A_w$ be the corresponding average.
+
+\begin{lemma}\label{lem:overlap}
+For two independent copies, $I\le 2R$ and $\E I\le 2+6J+R/w$. So if $4\lambda R\le1$ then
+\[
+D_{A_w}(1)\le e\,\lambda N\,(2+6J+R/w).
+\]
+\end{lemma}
+\begin{proof}
+By symmetry count edges in the left half and double.
+
+\emph{Horizontal edges.} Over $[0,1]$ both paths have height $0$. Let $2^{k-1}\le x<2^k$ with $k\le J$. Over $[x,x+1]$ the height is $s_{k-1}$ or $s_k$, depending on $u_k$ only. Two independent variables, uniform on $2^i$ and $2^{i'}$ values,
+agree with probability at most $2^{-\max(i,i')}$. So the heights agree with probability at most $2^{-(k-1)}$, and these $x$ contribute at most $1$. For $2^J\le x\le R/2$ the height is $s_J$, and the
+contribution is at most $R/(2w)$. After doubling, the horizontal edges contribute at most $2+2J+R/w$.
+
+\emph{Vertical edges.} A jump at $u_j$ has length $|s_j-s_{j-1}|\le 2^j-1$. Jumps with different index occur at different $x_1$, and $u_j=u_j'$ has probability $2^{-(j-1)}$. So index $j$ contributes at most $2$, and after
+doubling the vertical edges contribute at most $4J$. A single path has at most $2\sum_{j\le J}(2^j-1)\le4w\le R$ vertical edges, so $I\le2R$.
+
+Finally $(1+2\lambda)^I-1\le 2\lambda I e^{2\lambda I}\le 2e\lambda I$ when $4\lambda R\le1$, and Proposition \ref{prop:step} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+$\displaystyle\norm{L-A_w}_{\mathcal H}\le\sqrt{2N}\,\Big(\sqrt{\ell(R,w)}+2\sum_{j=1}^{J-1}\sqrt{\ell(2^{j+1},2^j)}\Big)$ for $J\ge1$, and $L=A_w$ for $J=0$.
+\end{lemma}
+\begin{proof}
+By convexity it suffices to bound $\norm{L-\gamma}_{\mathcal H}$ for each path $\gamma$ of the family. Here $\norm{\gamma-\gamma'}^2_{\mathcal H}=\E\norm{U_\gamma-U_{\gamma'}}^2$. Replace successively each horizontal segment of
+$\gamma$, over $[a,b]$ at height $h>0$, by the segment that goes down at $a$, along height $0$, and up at $b$. The intermediate curves may use vertical edges twice, which is harmless here. After all replacements the vertical edges cancel and $L$ remains. Each
+replacement multiplies the holonomy by a conjugate of the holonomy of the boundary of a $(b-a)\times h$ rectangle, so it changes the holonomy by an amount of $L^2$ norm $\sqrt{2N\ell(b-a,h)}$, because $\norm{V-1}^2=2N-2\re\Tr V$ for unitary $V$ and $W$ does not depend on the coordinate plane. The
+segment at height $s_J$ has $b-a\le R$ and $h\le w$. The two segments at height $s_j$, $1\le j<J$, have $b-a\le2^{j+1}$ and $h\le2^j$. Use the monotonicity of $\ell$.
+\end{proof}
+
+\section{Induction over scales}\label{sec:induction}
+
+For $j\ge0$ let
+\[
+\Phi_j=\sup\Big\{\frac{\ell(r,2^j)}{\lambda r}:\ r\in\Z,\ 2^j\le r\le\frac1{4\lambda}\Big\},\qquad \Phi_J^*=\max_{j\le J}\Phi_j ,
+\]
+with $\sup\emptyset=0$.
+
+\begin{proposition}\label{prop:rec}
+For all integers $k\ge2$ and $J\ge0$, with $\mu_k=\sqrt2\,(1+7\cdot2^{-k/2})$,
+\[
+\sqrt{\Phi^*_{J+k}}\;\le\;\mu_k\sqrt{\Phi_J^*}+\sqrt{e\,(2^k+2+6J)} .
+\]
+\end{proposition}
+\begin{proof}
+For $j<k$ we have $\ell(r,2^j)\le2^j\ell(r,1)\le2^j\lambda re^{2\lambda r}\le e2^k\lambda r$ by concavity and \eqref{eq:straight}, so $\Phi_j\le e2^k$. Any other index $j\le J+k$ is of the form $J'+k$ with $J'\le J$. So it suffices to bound
+$\Phi_{J+k}$ by the right side.
+
+Let $T=2^{J+k}\le R\le1/(4\lambda)$ and $w=2^J$. Then $R\ge4w$. Insert Lemmas \ref{lem:overlap} and \ref{lem:norm} in \eqref{eq:split} and divide by $\sqrt{N\lambda R}$:
+\[
+\sqrt{\frac{\ell(R,T)}{\lambda R}}\le\sqrt2\Big(\sqrt{\Phi_J}+2\sum_{j=1}^{J-1}\sqrt{\Phi_j\,2^{j+1}/R}\Big)+\sqrt{\frac{eT}{R}\Big(2+6J+\frac Rw\Big)} .
+\]
+We used $2^{j+1}\le R\le1/(4\lambda)$. The last term is at most $\sqrt{e(2+6J+2^k)}$, because $T\le R$ and $T/w=2^k$. As $R\ge2^{J+k}$, the sum satisfies
+$2\sum_{j=1}^{J-1}2^{(j+1)/2}R^{-1/2}\le2\cdot2^{-k/2}\sum_{i\ge0}2^{-i/2}\le7\cdot2^{-k/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:loops}]
+Let $J\ge1$ and apply Proposition \ref{prop:rec} $m=\lceil J/k\rceil$ times with $k=2+\lceil\sqrt J\,\rceil$, starting from $\Phi_0^*=\Phi_0\le e$. Since $\mu_k\le8$ and all additive terms are at most $\sqrt{e(2^k+2+6mk)}$,
+\[
+\sqrt{\Phi_J^*}\le 8^{m}\,(m+1)\sqrt{e\,(2^k+2+6mk)} .
+\]
+Here $m\le\sqrt J+1$, so $\Phi_J\le C\exp(C\sqrt J)$ with a universal constant $C$; this also holds for $J=0$. Given $1\le T\le R\le1/(8\lambda)$ choose $j$ with $2^{j-1}<T\le2^j$ and put $r=\max(R,2^j)\le2R\le1/(4\lambda)$.
+By monotonicity $\ell(R,T)\le\ell(r,2^j)\le\Phi_j\lambda r\le2\lambda R\,\Phi_j$, and $j\le1+\log_2T$.
+\end{proof}
+
+\begin{remark}
+The factor $\exp(C\sqrt{\log T})$ comes from the factor $\sqrt2$ in $\mu_k$, which is lost once per step. For $G=SU(N)$ perturbation theory suggests that $\ell(R,T)$ is of order $\lambda R\log T$ for $d=3$ and $\lambda R$ for
+$d\ge4$ in the range of Theorem \ref{thm:loops}. For $d\ge4$ the averages can be spread over $d-2\ge2$ transverse directions, but this alone does not remove the factor.
+\end{remark}
+
+\section{What has been checked in Lean}\label{sec:lean}
+
+For $d=4$ the whole proof is formalised in Lean~4 with Mathlib, for the actual infinite-volume limits. It uses only the
+standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The gauge group is any compact, second countable Hausdorff
+group with a continuous unitary representation of dimension $N$, and $P$ is any limit point of the measures on cubic tori with even side. The constants are explicit:
+\begin{align*}
+\ell(R,T)&\le 2e^{20}\exp\!\big(9\sqrt{\lceil\log_2T\rceil}\,\big)\,\lambda R &&\text{for }T\le R\le\tfrac1{8\lambda},\ R\ge1,\\
+\sigma&\le e^{43}\,\lambda^2\exp\!\big(22\sqrt{\log(1/\lambda)}\,\big) &&\text{for all }\lambda\le\tfrac14 .
+\end{align*}
+The formal proof also shows that $W(R,T)>0$ for $\lambda\le\frac14$, and that $-\frac1{RT}\log W(R,T)$ converges to its infimum when $R$ and $T$ tend to
+infinity independently. The main theorems are \texttt{Limit.loops}, \texttt{Limit.rate\_tendsto} and \texttt{Limit.tension\_le} in the file \texttt{WilsonWeakTension}. The steps are in these files:
+\begin{itemize}
+\item \texttt{WilsonCharge}: Lemma \ref{lem:transfer}, for observables with the same transformation law as an open line.
+\item \texttt{WilsonHarmonic}: Proposition \ref{prop:exact}, with an additional positive definite kernel in the weight.
+\item \texttt{WilsonCloud}, \texttt{WilsonWords}, \texttt{WilsonPathStep}: Proposition \ref{prop:step}. The count of traces is replaced by an estimate for Gaussian noise with the same result.
+\item \texttt{WilsonStairs}, \texttt{WilsonStaircase}: Lemma \ref{lem:overlap} and the paths of Lemma \ref{lem:norm}.
+\item \texttt{WilsonTension}: Lemma \ref{lem:norm} and the inequality \eqref{eq:split}.
+\item \texttt{WilsonScaleStep}: the induction of Section \ref{sec:induction}.
+\end{itemize}
+Other dimensions $d\ge3$ are proved here by hand only.
+
+\begin{thebibliography}{99}
+\bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
+\bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380.
+\bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, Infrared bounds, phase transitions and continuous symmetry breaking, \emph{Comm. Math. Phys.} 50 (1976), 79--95.
+\bibitem{GM} M. G\"opfert and G. Mack, Proof of confinement of static quarks in 3-dimensional $U(1)$ lattice gauge theory for all values of the coupling constant, \emph{Comm. Math. Phys.} 82 (1982), 545--606.
+\bibitem{KKN} D. Karabali, C. Kim and V. P. Nair, On the vacuum wave function and string tension of Yang--Mills theories in $(2+1)$ dimensions, \emph{Phys. Lett. B} 434 (1998), 103--109.
+\bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.
+\bibitem{Seiler78} E. Seiler, Upper bound on the color-confining potential, \emph{Phys. Rev. D} 18 (1978), 482--483.
+\end{thebibliography}
+\end{document}

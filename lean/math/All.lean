@@ -4784,7 +4784,9 @@ import math.WilsonBootstrap
 import math.WilsonBoundary
 import math.WilsonChain
 import math.WilsonCharacter
+import math.WilsonCharge
 import math.WilsonChebyshev
+import math.WilsonCloud
 import math.WilsonClustering
 import math.WilsonComb
 import math.WilsonComparison
@@ -4821,6 +4823,7 @@ import math.WilsonGram
 import math.WilsonHalfSpace
 import math.WilsonHamiltonian
 import math.WilsonHankel
+import math.WilsonHarmonic
 import math.WilsonHolonomy
 import math.WilsonInfinite
 import math.WilsonInfiniteLocal
@@ -4856,6 +4859,7 @@ import math.WilsonParallel
 import math.WilsonPatchLoss
 import math.WilsonPatches
 import math.WilsonPath
+import math.WilsonPathStep
 import math.WilsonPenalty
 import math.WilsonPlaneFit
 import math.WilsonPlaneProduct
@@ -4883,6 +4887,7 @@ import math.WilsonResampling
 import math.WilsonRestoration
 import math.WilsonRigidity
 import math.WilsonRough
+import math.WilsonScaleStep
 import math.WilsonSector
 import math.WilsonSelection
 import math.WilsonSeparation
@@ -4898,9 +4903,12 @@ import math.WilsonSpatialRemainder
 import math.WilsonSpectrum
 import math.WilsonSpin
 import math.WilsonSpread
+import math.WilsonStaircase
+import math.WilsonStairs
 import math.WilsonSteps
 import math.WilsonStrongCoupling
 import math.WilsonSubdivision
+import math.WilsonTension
 import math.WilsonTent
 import math.WilsonTiles
 import math.WilsonTilts
@@ -4917,7 +4925,9 @@ import math.WilsonWalkPatches
 import math.WilsonWalkScale
 import math.WilsonWalls
 import math.WilsonWave
+import math.WilsonWeakTension
 import math.WilsonWidth
+import math.WilsonWords
 import math.WindowCount
 import math.WindowEnergy
 import math.WindowSupport
