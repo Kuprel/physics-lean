@@ -1,11 +1,13 @@
 # The lattice mass, and confinement at strong coupling
 
 This page is about Wilson's lattice gauge theory in four dimensions at
-fixed lattice spacing. Four facts are proved in Lean for SU(n) with
+fixed lattice spacing. Five facts are proved in Lean for SU(n) with
 \(n\ge2\):
 
 - for every \(\beta\ge0\) one step in time is a positive operator, and one
   time step of gauge-invariant observables decides the lattice mass;
+- for every \(\beta>0\) the gauge-invariant states have exactly one
+  Hamiltonian, and the lattice mass is its lowest energy above the vacuum;
 - for every \(\beta>0\) the lattice mass is finite, with an explicit upper
   bound;
 - for \(0\le\beta\le 1/1152\) the infinite lattice theory has a unique vacuum
@@ -13,22 +15,25 @@ fixed lattice spacing. Four facts are proved in Lean for SU(n) with
 - in the same range rectangular Wilson loops obey an area law.
 
 They are also proved for `wilsonLaw`, the law in the
-[public statement](../lean/math/yang-mills/) behind U18. There the first fact
-holds for every gauge group. The bound for every \(\beta>0\) and the gap hold
-for every gauge group with more than one element, so for every simple one.
+[public statement](../lean/math/yang-mills/) behind U18. There the first two
+facts hold for every gauge group. The bound for every \(\beta>0\) and the gap
+hold for every gauge group with more than one element, so for every simple one.
 
 **This does not prove U18.** U18 concerns the continuum theory. There the
 lattice spacing goes to zero and \(\beta\to\infty\). The gap and the area law
 are proved only at the opposite end. The bound for every \(\beta>0\) is an
 upper bound on the mass, so it does not show that the mass is positive when
-\(\beta>1/1152\). Positivity of the time step does not show that either.
+\(\beta>1/1152\). Neither positivity of the time step nor the Hamiltonian
+shows that.
 
 The results for small \(\beta\) are classical (Osterwalder and Seiler for the
 strong-coupling gap and area law, Durhuus and Fröhlich for the slab
 argument). Positivity of the time step is classical too
 ([Lüscher](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-54/issue-3/Construction-of-a-selfadjoint-strictly-positive-transfer-matrix-for-euclidean/cmp/1103900872.full),
-Osterwalder and Seiler). What is new here is a complete formal proof for the
-actual Wilson measure, with explicit constants.
+Osterwalder and Seiler). Lüscher's operator is strictly positive on a finite
+lattice, which gives a Hamiltonian there. Strict positivity can be lost in a
+limit, so the infinite lattice needs its own proof. What is new here is a
+complete formal proof for the actual Wilson measure, with explicit constants.
 
 ## Convention
 
@@ -151,9 +156,78 @@ The second criterion turns the gap into an inequality between neighbouring
 times. It does not prove the inequality. For \(\beta>1/1152\) no \(m>0\) is
 known here.
 
-It is also not proved that \(T\) is injective on the gauge-invariant states for
-\(\beta>0\). That is what a Hamiltonian \(H\) with \(T=e^{-H}\) on all of these
-states would need.
+## The Hamiltonian
+
+Call the closed span of the states of gauge-invariant local observables the
+**physical states**. A time step always leads to a physical state. For
+\(\beta>0\) it also loses none of them. Let the representation be faithful, as
+it is for SU(n). Then for every \(\beta>0\), in every limit and along every
+axis,
+
+\[
+ T\psi=0\quad\Longleftrightarrow\quad
+ \psi\text{ is orthogonal to all physical states}
+\]
+
+(`RealizesAlong.kernel` in
+[`WilsonHamiltonian`](../lean/math/WilsonHamiltonian.lean), and
+`special_kernel` for SU(n)). So \(T\) is injective on the physical states, and
+there \(T=e^{-H}\) for exactly one operator \(H\)
+(`RealizesAlong.hamiltonian`, `special_hamiltonian`). It may be unbounded. By
+`RealizesAlong.energy`:
+
+- \(H\) is self-adjoint, \(H\ge0\) and \(H\Omega=0\);
+- the lattice mass is the lowest energy above the vacuum. For every real
+  \(m\), the mass is at least \(m\) exactly when
+  \(\langle\psi,H\psi\rangle\ge m\|\psi\|^2\) for all \(\psi\perp\Omega\) in
+  the domain of \(H\);
+- there is exactly one unitary flow with generator \(H\), the time evolution
+  \(e^{-itH}\). Time is measured in lattice steps.
+
+For \(0<\beta\le1/1152\) the Hamiltonian has no spectrum between 0 and
+\(\log(1/\beta)-\log576\) (`RealizesAlong.strong_energy`).
+
+Correlations also never vanish. Let \(F\) be a gauge-invariant local observable
+whose state is not a multiple of \(\Omega\). For \(\beta>0\) its connected
+correlation \(G_F(n)\) is strictly positive at every \(n\)
+(`RealizesAlong.never_zero`).
+
+The proof that \(T\) is injective has three steps.
+
+1. The plaquettes between the time slices 0 and 1 enter through the
+   exponential of a positive definite kernel. Each single term of its power
+   series gives a nonnegative form, which is at most a constant times
+   \(\langle F,TF\rangle\). The constant does not depend on the size of the
+   lattice ([`WilsonLayer`](../lean/math/WilsonLayer.lean)). Let \(T\psi=0\). By
+   the Cauchy–Schwarz inequality \(\psi\) is orthogonal to every observable of
+   later times multiplied by such a term
+   ([`WilsonNull`](../lean/math/WilsonNull.lean)).
+2. In term \(n\) the weight of these plaquettes is replaced by a multiple of
+   \((1+\sum_p(1+\chi(U_p)))^n\). In a faithful representation \(\chi(U)=1\)
+   only for \(U=1\), so high powers concentrate where all these plaquettes are
+   trivial. There the spatial links at time 0 are a gauge transform of those at
+   time 1. So a gauge-invariant \(F\) can be read off from later links.
+3. Averaging over finitely many links at times \(t\ge1\) with their local
+   weight does not change the state of \(F\)
+   ([`WilsonMoves`](../lean/math/WilsonMoves.lean)). Average the later
+   observables of step 2 in the same way and divide by suitable constants. As
+   \(n\to\infty\) they converge uniformly to the average of \(F\). So \(\psi\)
+   is orthogonal to the state of \(F\)
+   ([`WilsonKernel`](../lean/math/WilsonKernel.lean)).
+
+The proof uses neither a gap nor uniqueness of the limit. The step from an
+injective \(T\) to \(H\) is general. A positive operator of norm at most 1 is
+\(e^{-H}\) for some \(H\) exactly when it is injective, and then \(H\) is unique
+([`PositiveHeat`](../lean/math/PositiveHeat.lean)).
+
+Both hypotheses are needed. At \(\beta=0\) the operator \(T\) is the projection
+to the vacuum, and it kills the character of a plaquette, less its mean
+(`zero_coupling`). For the trivial representation of SU(n), \(n\ge2\), the same
+happens at every \(\beta\) (`trivial_representation`). Both are in
+[`CheckWilsonHamiltonian`](../lean/checks/CheckWilsonHamiltonian.lean).
+
+This gives no positive lower bound for the energies above the vacuum when
+\(\beta>1/1152\). It is again a result at fixed spacing.
 
 ## The mass is finite for every \(\beta>0\)
 
@@ -279,6 +353,11 @@ axis:
 - at every \(\beta\ge0\) one step in time is a positive operator
   (`positive_step`), and one time step of gauge-invariant local observables
   decides the lattice mass (`one_step`);
+- at every \(\beta>0\) the time step is injective on the physical states
+  (`step_kernel`). They have exactly one Hamiltonian (`has_hamiltonian`), and
+  its lowest energy above the vacuum is the lattice mass (`lowest_energy`).
+  This holds for every public gauge group, because these are groups of
+  matrices;
 - the lattice mass is finite for every gauge group with more than one element
   and every \(\beta>0\), with the bound above (`finite_mass`);
 - for \(0<\beta\le1/1152\) the two-sided bound holds (`mass_between`) and the
@@ -300,7 +379,8 @@ the mass in physical units.
 
 [`CheckWilsonStrongCoupling`](../lean/checks/CheckWilsonStrongCoupling.lean),
 [`CheckWilsonMassBound`](../lean/checks/CheckWilsonMassBound.lean),
-[`CheckWilsonPositive`](../lean/checks/CheckWilsonPositive.lean) and
+[`CheckWilsonPositive`](../lean/checks/CheckWilsonPositive.lean),
+[`CheckWilsonHamiltonian`](../lean/checks/CheckWilsonHamiltonian.lean) and
 `CheckLatticeMass` spell out the definitions and list the axioms of the
 theorems. All use only `propext`, `Classical.choice` and `Quot.sound`. The last
 one needs the public definitions and is run by

@@ -1,5 +1,5 @@
 import math.WilsonAreaLaw
-import math.WilsonSector
+import math.WilsonHamiltonian
 import math.SpecialHaar
 
 /-!
@@ -14,8 +14,12 @@ At every β > 0 the lattice mass is finite, with an explicit upper bound
 (`special_mass_finite`). At strong coupling it lies between two multiples of log(1/β)
 (`special_mass_between`). No positive lower bound is proved for β > 1/1152.
 
-At every β ≥ 0 one step in time is a positive operator (`special_positive`), and the lattice
+At every β ≥ 0 one step in time is a positive operator T (`special_positive`), and the lattice
 mass is decided by one time step of gauge invariant local observables (`special_one_step`).
+
+At every β > 0 the operator T is injective on the physical states, the closed span of the gauge
+invariant ones. There is exactly one Hamiltonian A with T = e^(-A) on them
+(`special_hamiltonian`), and the lattice mass is its lowest energy above the vacuum.
 
 These are statements about the lattice theory at fixed spacing. They are not the
 continuum theory, which needs β → ∞.
@@ -216,7 +220,45 @@ theorem special_one_step (hb : 0 ≤ β) (l : Limit (defining n) (haar n) β P)
   r.gauge_step l hb (Real.exp_pos _).le
 
 omit [NeZero n] in
-/-- The objects in the last four theorems exist: at every β there is an infinite-volume limit,
+/-- The defining representation is faithful. -/
+theorem defining_faithful : Function.Injective (defining n).ρ := fun _ _ e => Subtype.ext e
+
+/-- **The kernel of one step in time for SU(n)**, at every β > 0. A state is killed if and only
+if it is orthogonal to the states of all gauge invariant local observables. So the step is
+injective on the closed span of those states. -/
+theorem special_kernel (hβ : 0 < β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) (ψ : H) :
+    T ψ = 0 ↔ ∀ F, GaugeInvariant F.1 → ⟪vec F,ψ⟫_ℂ = 0 :=
+  r.kernel l hβ defining_faithful ψ
+
+/-- **SU(n) lattice Yang–Mills theory has a Hamiltonian at every β > 0.** On the physical
+states T = e^(-A) for exactly one operator A, in every infinite-volume limit and along every
+axis. By `RealizesAlong.energy` it is self-adjoint and nonnegative, the vacuum has energy
+zero, and the lowest energy above the vacuum is the lattice mass. -/
+theorem special_hamiltonian (hβ : 0 < β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) :
+    ∃! A : physical vec →ₗ.[ℂ] physical vec, PositiveHeat.GeneratesOn A T :=
+  r.hamiltonian l hβ defining_faithful
+
+/-- **The lowest energy of SU(n), n ≥ 2, above the vacuum.** At every β > 0 it has an explicit
+upper bound. For β ≤ 1/1152 it is at least log(1/β) - log 576, and the Hamiltonian has no
+spectrum between zero and that value. -/
+theorem special_energy (h : 2 ≤ n) (hβ : 0 < β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) {A : physical vec →ₗ.[ℂ] physical vec}
+    (g : PositiveHeat.GeneratesOn A T) :
+    (∀ m : ℝ, (∀ x y : physical vec, (x,y) ∈ A.graph → ⟪vec (oneAlong a),(x : H)⟫_ℂ = 0 →
+        m * ‖x‖^2 ≤ (⟪x,y⟫_ℂ).re) →
+      m ≤ 140 * β + 4 * Real.log (1/β) + Real.log (49152 * (n:ℝ)^10)) ∧
+    (β ≤ 1/1152 →
+      (∀ x y : physical vec, (x,y) ∈ A.graph → ⟪vec (oneAlong a),(x : H)⟫_ℂ = 0 →
+        (Real.log (1/β) - Real.log 576) * ‖x‖^2 ≤ (⟪x,y⟫_ℂ).re) ∧
+      ∀ s ∈ Set.Ioo 0 (Real.log (1/β) - Real.log 576), (s:ℂ) ∉ EuclideanGap.spectrum A) :=
+  ⟨fun m b => by
+    simpa only [Fintype.card_fin] using r.energy_le l hβ (special_moves h) g b,
+    fun hs => r.strong_energy l hβ hs g⟩
+
+omit [NeZero n] in
+/-- The objects in these theorems exist: at every β there is an infinite-volume limit,
 and every limit has a transfer operator in every direction. -/
 theorem special_transfer (β : ℝ) (a : Axis) :
     ∃ P : Measure (Cell → SU n), Limit (defining n) (haar n) β P ∧

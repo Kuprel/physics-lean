@@ -3458,6 +3458,7 @@ import math.PolygonalLoops
 import math.PolynomialComparison
 import math.PositiveBraids
 import math.PositiveGenerator
+import math.PositiveHeat
 import math.PositiveProducts
 import math.PositiveStep
 import math.Postselection
@@ -4759,6 +4760,7 @@ import math.WilsonGauge
 import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonHalfSpace
+import math.WilsonHamiltonian
 import math.WilsonHankel
 import math.WilsonHolonomy
 import math.WilsonInfinite
@@ -4767,7 +4769,9 @@ import math.WilsonInfluence
 import math.WilsonInvariant
 import math.WilsonJet
 import math.WilsonJoint
+import math.WilsonKernel
 import math.WilsonLaplace
+import math.WilsonLayer
 import math.WilsonLayerLoss
 import math.WilsonLimits
 import math.WilsonLinks
@@ -4780,7 +4784,9 @@ import math.WilsonMidplane
 import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
+import math.WilsonMoves
 import math.WilsonNoise
+import math.WilsonNull
 import math.WilsonOmissions
 import math.WilsonPackets
 import math.WilsonPacking

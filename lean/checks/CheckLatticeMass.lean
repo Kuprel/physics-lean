@@ -6,9 +6,9 @@ import math.WilsonStrongCoupling
 
 `wilsonLaw` is the law on periodic lattices from which the public statement of U18 builds
 its continuum limits. The results of `math.WilsonMassBound`, `math.WilsonVacuumAxes`,
-`math.WilsonPositive`, `math.WilsonSector` and `math.WilsonStrongCoupling` are stated here
-for that law, for the public gauge groups and
-with time along the public time axis.
+`math.WilsonPositive`, `math.WilsonSector`, `math.WilsonHamiltonian` and
+`math.WilsonStrongCoupling` are stated here for that law, for the public gauge groups and with
+time along the public time axis.
 
 * `exists_infinite`, `exists_transfer`: at every real β the laws on lattices of even side
   have an infinite-volume limit, and every limit has a transfer operator.
@@ -16,6 +16,9 @@ with time along the public time axis.
 * `gauge_mass`: it is the mass of the gauge invariant states.
 * `positive_step`, `one_step`: at every β ≥ 0 one step in time is a positive operator, and the
   lattice mass is decided by one time step of gauge invariant local observables.
+* `step_kernel`, `has_hamiltonian`, `lowest_energy`: at every β > 0 that operator is injective on
+  the closed span of the gauge invariant states. It is e^(-A) there for exactly one operator A,
+  which is self-adjoint and nonnegative. The lattice mass is the lowest energy above the vacuum.
 * `finite_mass`: for every gauge group with more than one element, in particular every simple
   one (`simple_nontrivial`), and every β > 0 the lattice mass is finite, with an explicit
   bound.
@@ -98,7 +101,8 @@ theorem moves [Nontrivial g.image] : ∃ u, (colour g).ρ u ≠ 1 := by
 /-! ## The transfer operator and the lattice mass -/
 
 section
-open WilsonVacuum (HalfAlong RealizesAlong oneAlong GaugeInvariant connectedAlong)
+open WilsonVacuum (HalfAlong RealizesAlong oneAlong GaugeInvariant connectedAlong physical)
+open PositiveHeat (GeneratesOn)
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ}
   {P : Measure (Edge → g.image)}
 
@@ -153,6 +157,37 @@ theorem one_step (hb : 0 ≤ β) (h : InfiniteVolume g ν β P)
       ∀ F, GaugeInvariant F.1 → (connectedAlong timeAxis P F 1).re ≤
         Real.exp (-m) * (connectedAlong timeAxis P F 0).re :=
   r.gauge_step (infinite_iff.mp h) hb (Real.exp_pos _).le
+
+/-- The public gauge groups consist of matrices, so the representation in the Wilson action is
+faithful. -/
+theorem faithful : Function.Injective (colour g).ρ := fun _ _ e => Subtype.ext (Subtype.ext e)
+
+/-- **The kernel of one step in time**, for every public gauge group and every β > 0. A state is
+killed if and only if it is orthogonal to the states of all gauge invariant local observables. -/
+theorem step_kernel (hβ : 0 < β) (h : InfiniteVolume g ν β P)
+    (r : RealizesAlong timeAxis P vec T) (ψ : H) :
+    T ψ = 0 ↔ ∀ F, GaugeInvariant F.1 → ⟪vec F,ψ⟫_ℂ = 0 :=
+  r.kernel (infinite_iff.mp h) hβ faithful ψ
+
+/-- **The public lattice theory has a Hamiltonian at every β > 0**, for every public gauge group
+and in every infinite-volume limit. On the physical states, the closed span of the gauge
+invariant ones, one step in time is e^(-A) for exactly one operator A. -/
+theorem has_hamiltonian (hβ : 0 < β) (h : InfiniteVolume g ν β P)
+    (r : RealizesAlong timeAxis P vec T) :
+    ∃! A : physical vec →ₗ.[ℂ] physical vec, GeneratesOn A T :=
+  r.hamiltonian (infinite_iff.mp h) hβ faithful
+
+/-- **The lattice mass is the lowest energy above the vacuum.** The Hamiltonian is self-adjoint
+and nonnegative. For every real m, the mass is at least m if and only if every energy above the
+vacuum is at least m. -/
+theorem lowest_energy (h : InfiniteVolume g ν β P) (r : RealizesAlong timeAxis P vec T)
+    {A : physical vec →ₗ.[ℂ] physical vec} (k : GeneratesOn A T) :
+    IsSelfAdjoint A ∧ (∀ x y : physical vec, (x,y) ∈ A.graph → 0 ≤ (⟪x,y⟫_ℂ).re) ∧
+      ∀ m : ℝ, (∀ ψ, ⟪vec (oneAlong timeAxis),ψ⟫_ℂ = 0 → ‖T ψ‖ ≤ Real.exp (-m) * ‖ψ‖) ↔
+        ∀ x y : physical vec, (x,y) ∈ A.graph → ⟪vec (oneAlong timeAxis),(x : H)⟫_ℂ = 0 →
+          m * ‖x‖^2 ≤ (⟪x,y⟫_ℂ).re :=
+  have e := r.energy (infinite_iff.mp h) k
+  ⟨e.1,e.2.1,e.2.2.2.1⟩
 
 /-- **For every gauge group with more than one element, and every β > 0, the lattice mass is
 finite.** There is a gauge invariant local observable of mean zero whose state survives one
@@ -410,6 +445,9 @@ end WilsonPublicCheck.LatticeMass
 #print axioms WilsonPublicCheck.LatticeMass.gauge_mass
 #print axioms WilsonPublicCheck.LatticeMass.positive_step
 #print axioms WilsonPublicCheck.LatticeMass.one_step
+#print axioms WilsonPublicCheck.LatticeMass.step_kernel
+#print axioms WilsonPublicCheck.LatticeMass.has_hamiltonian
+#print axioms WilsonPublicCheck.LatticeMass.lowest_energy
 #print axioms WilsonPublicCheck.LatticeMass.finite_mass
 #print axioms WilsonPublicCheck.LatticeMass.mass_between
 #print axioms WilsonPublicCheck.LatticeMass.unique_infinite
