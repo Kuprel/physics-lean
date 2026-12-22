@@ -3676,6 +3676,7 @@ import math.RecordRoutes
 import math.RecordSignals
 import math.ReducedColumn
 import math.ReferenceStates
+import math.ReflectionGap
 import math.RegionLimit
 import math.RegionProducts
 import math.RegisterAccess
@@ -4719,6 +4720,7 @@ import math.WightmanDomain
 import math.WightmanMixing
 import math.WightmanSchwartz
 import math.Wigner
+import math.WilsonAreaLaw
 import math.WilsonAttenuation
 import math.WilsonAxes
 import math.WilsonBarriers
@@ -4756,6 +4758,8 @@ import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonHankel
 import math.WilsonHolonomy
+import math.WilsonInfinite
+import math.WilsonInfiniteLocal
 import math.WilsonInfluence
 import math.WilsonInvariant
 import math.WilsonJet
@@ -4767,6 +4771,7 @@ import math.WilsonLocalization
 import math.WilsonMarginal
 import math.WilsonMarkedExchange
 import math.WilsonMass
+import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
 import math.WilsonNoise
@@ -4805,6 +4810,7 @@ import math.WilsonSelection
 import math.WilsonSeparation
 import math.WilsonShell
 import math.WilsonSingleScale
+import math.WilsonSlabs
 import math.WilsonSlide
 import math.WilsonSlope
 import math.WilsonSlots
@@ -4814,6 +4820,7 @@ import math.WilsonSpectrum
 import math.WilsonSpin
 import math.WilsonSpread
 import math.WilsonSteps
+import math.WilsonStrongCoupling
 import math.WilsonSubdivision
 import math.WilsonTiles
 import math.WilsonTilts
@@ -4822,6 +4829,7 @@ import math.WilsonTransverse
 import math.WilsonTube
 import math.WilsonTurning
 import math.WilsonUltraviolet
+import math.WilsonVacuum
 import math.WilsonWalk
 import math.WilsonWalkPatches
 import math.WilsonWalkScale

@@ -141,6 +141,9 @@ the Yang–Mills mass gap. The separate
 [Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
 to the public definitions and proves the equivalent statement for a
 matched model. The mass gap itself remains open.
+For SU(n) on the infinite lattice at fixed spacing and
+$0\le\beta\le1/1152$, a [mass gap and an area law](docs/WilsonStrongCoupling.md)
+are proved. That is strong coupling, the opposite end from the continuum limit.
 
 The mathematical library includes [entropy growth in an expanding test
 gas](lean/physics/GasArrow.lean) and [dispersion in the free spin-two
