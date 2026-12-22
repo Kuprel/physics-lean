@@ -926,6 +926,9 @@ and U30 predicates are not vacuous: a
 has force σ + π/(12R²) with U27's order of limits, and the
 [lattice theta function](docs/MinimalTheta.md) is smallest at the
 hexagonal point. Neither touches the gauge theories the targets name.
+For U32 an [exact analytic solution](docs/AdSAnalyticSolution.md) other
+than empty anti-de Sitter space proves the statement for ε ≥ 1 and
+reduces it to 0 < ε < 1, the instability question, which stays open.
 
 There are 113 links between M results, 143 from M to P, 41 between P
 results and two from M to U6. For example, M76

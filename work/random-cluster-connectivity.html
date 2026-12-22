@@ -1,0 +1,108 @@
+<div id="rc-four-towns" class="tabular-nums">
+  <style>
+    #rc-four-towns {display:grid;gap:14px}
+    #rc-four-towns .rc-map {display:grid;grid-template-columns:repeat(auto-fit,minmax(73px,1fr));gap:6px}
+    #rc-four-towns figure {margin:0;display:grid;justify-items:center;padding:6px 0;border-radius:8px;background:color-mix(in srgb,var(--foreground) 4%,transparent)}
+    #rc-four-towns figure.hit {background:color-mix(in srgb,var(--viz-series-1) 15%,transparent)}
+    #rc-four-towns figure.hide {opacity:.24}
+    #rc-four-towns .rc-node {fill:var(--foreground);font-size:12px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+    #rc-four-towns figcaption {font-size:12px}
+    #rc-four-towns .rc-key {display:inline-block;width:18px;vertical-align:middle;margin-inline-end:5px;border-top:3px solid var(--viz-series-2)}
+    #rc-four-towns .rc-closed {border-top:2px dashed var(--muted-foreground)}
+    #rc-four-towns .rc-won {display:inline-block;vertical-align:middle;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;background:color-mix(in srgb,var(--viz-series-1) 29%,transparent)}
+  </style>
+  <h3>Four towns on a ring</h3>
+  <div class="viz-controls">
+    <label class="form-label">Group weight q <output id="rc-qv"></output>
+      <input id="rc-q" class="form-range" type="range" min="0.05" max="1" step=".05" value=".5">
+    </label>
+    <label class="form-label">Open link weight <output id="rc-zv"></output>
+      <input id="rc-z" class="form-range" type="range" min=".05" max="2" step=".05" value=".5">
+    </label>
+  </div>
+  <div class="viz-grid" aria-live="polite">
+    <div class="card viz-stat"><span>Chance C reaches D</span><div id="rc-base" class="viz-stat-value"></div></div>
+    <div class="card viz-stat"><span>Given that A reaches B</span><div id="rc-given" class="viz-stat-value"></div></div>
+  </div>
+  <div class="viz-row">
+    <button type="button" class="btn" aria-pressed="true" id="rc-any">All 16 networks</button>
+    <button type="button" class="btn" aria-pressed="false" id="rc-cond">Given A reaches B</button>
+  </div>
+  <div class="viz-row text-small">
+    <span><i class="rc-key"></i>Open link</span>
+    <span><i class="rc-key rc-closed"></i>Closed link</span>
+    <span><i class="rc-won"></i>C reaches D</span>
+  </div>
+  <div class="rc-map"></div>
+  <div id="rc-total" class="text-small" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById("rc-four-towns");
+  const find=id=>root.querySelector("#rc-"+id);
+  const nodes=[[11,11],[59,11],[59,49],[11,49]], names="ACBD";
+  const map=root.querySelector(".rc-map");
+  const svgEl=(tag,attr)=>{
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,val] of Object.entries(attr))el.setAttribute(key,val);
+    return el;
+  };
+  const scenes=[];
+  for(let m=0;m<16;m++){
+    const fig=document.createElement("figure");
+    const svg=svgEl("svg",{width:70,height:60,"aria-hidden":true});
+    const label=document.createElement("figcaption");
+    const parts=[0,1,2,3],links=[];
+    for(let a=0;a<4;a++){
+      const b=(a+1)%4,on=m&(1<<a),old=parts[b],next=parts[a];
+      if(on){
+        links.push(names[a]+names[b]);
+        for(let j=0;j<4;j++)if(parts[j]===old)parts[j]=next;
+      }
+      const [x,y]=nodes[a],[u,v]=nodes[b];
+      svg.append(svgEl("line",{x1:x+Math.sign(u-x)*8,y1:y+Math.sign(v-y)*8,x2:u-Math.sign(u-x)*8,y2:v-Math.sign(v-y)*8,stroke:on?"var(--viz-series-2)":"var(--muted-foreground)","stroke-dasharray":on?"none":"2 4","stroke-width":on?3:1.5,"stroke-linecap":"round"}));
+    }
+    nodes.forEach(([x,y],i)=>{const t=svgEl("text",{x,y,class:"rc-node"});t.textContent=names[i];svg.append(t)});
+    const ab=parts[0]===parts[2],cd=parts[1]===parts[3];
+    fig.classList.toggle("hit",cd);
+    fig.append(svg,label);
+    scenes.push({ab,cd,e:links.length,k:new Set(parts).size,fig,label,description:"Open links "+(links.join(", ")||"none")+". "+(cd?"C can reach D.":"C cannot reach D.")});
+  }
+  scenes.sort((a,b)=>a.e-b.e||Number(a.ab)-Number(b.ab));
+  scenes.forEach(s=>map.append(s.fig));
+  let cond=false;
+  const percent=x=>x.toLocaleString("en",{style:"percent",maximumFractionDigits:2});
+  function render(save=false){
+    const q=Number(find("q").value),z=Number(find("z").value);
+    find("qv").textContent=q.toFixed(2);find("zv").textContent=z.toFixed(2);
+    let total=0,ab=0,cd=0,both=0;
+    for(const s of scenes){
+      s.w=q**s.k*z**s.e;total+=s.w;
+      if(s.ab)ab+=s.w;if(s.cd)cd+=s.w;if(s.ab&&s.cd)both+=s.w;
+    }
+    find("base").textContent=percent(cd/total);find("given").textContent=percent(both/ab);
+    find("any").setAttribute("aria-pressed",String(!cond));
+    find("cond").setAttribute("aria-pressed",String(cond));
+    for(const s of scenes){
+      const live=!cond||s.ab;
+      s.fig.classList.toggle("hide",!live);
+      s.label.textContent=live?percent(s.w/(cond?ab:total)):"—";
+      s.fig.setAttribute("aria-label",s.description+" "+(live?s.label.textContent:"Excluded"));
+    }
+    find("total").textContent=cond?"7 networks with A connected to B · 5 also connect C to D":"16 networks · 7 connect C to D";
+    if(save&&window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{q,z,cond},privateContent:null}).catch(()=>{});
+  }
+  function load(s){
+    const a=s?.modelContent||{};
+    find("q").value=Number.isFinite(a.q)&&a.q>=.05&&a.q<=1?a.q:.5;
+    find("z").value=Number.isFinite(a.z)&&a.z>=.05&&a.z<=2?a.z:.5;
+    cond=a.cond===true;
+    render();
+  }
+  for(const id of ["q","z"])find(id).addEventListener("input",()=>render(true));
+  find("any").addEventListener("click",()=>{cond=false;render(true)});
+  find("cond").addEventListener("click",()=>{cond=true;render(true)});
+  window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals&&"widgetState" in e.detail.globals)load(e.detail.globals.widgetState)});
+  load(window.openai?.widgetState);
+})();
+</script>

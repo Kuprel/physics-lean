@@ -35,8 +35,10 @@ and the uniform bound `e^{-t(|λ|+|μ|)/4}` is row 7n's `summandSU_le`.
 
 Migdal's formula and Weyl's classification remain inputs, as in rows 7l and 7n. The closed form
 `torusCorrection t = t² φ(t/2)⁻¹ ∑_λ c(λ)² q^{|λ|} + t φ(t/2)⁻² ∑_{n ≥ 1} n σ(n) qⁿ` is proved in
-`EuclideanWordTorusSecond`. Not proved: the Gross–Taylor interpretation of the coefficient by
-branched covering maps, the terms beyond `1/N²`, and the analogous expansion for U(N).
+`EuclideanWordTorusSecond`. The terms beyond `1/N²` are in `EuclideanWordTorusSeries`, and
+`EuclideanWordTorusGrossTaylor` writes every coefficient through counts of tuples of permutations,
+the algebraic form of Gross and Taylor's branched covers. Not proved: the passage from those
+tuples to covering maps, and the analogous expansion for U(N).
 -/
 namespace Theory.EuclideanWord.Strings
 noncomputable section

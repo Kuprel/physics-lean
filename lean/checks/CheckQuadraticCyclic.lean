@@ -1,0 +1,50 @@
+import math.QuadraticCyclic
+
+set_option autoImplicit false
+open Theory
+
+#print axioms Theory.WordOperators.input
+#print axioms Theory.WordOperators.SymmetricCore
+#print axioms Theory.WordOperators.SymmetricCore.action
+#print axioms Theory.WordOperators.SymmetricCore.acts
+#print axioms Theory.WordOperators.SymmetricCore.marked
+#print axioms Theory.WordOperators.SymmetricCore.symmetric
+#print axioms Theory.WordOperators.SymmetricCore.iterates
+#print axioms Theory.WordOperators.SymmetricCore.orbit
+#print axioms Theory.WordOperators.SymmetricCore.dense_first
+#print axioms Theory.WordOperators.SymmetricCore.essential
+#print axioms Theory.QuadraticWords.insertions
+#print axioms Theory.QuadraticWords.field
+#print axioms Theory.QuadraticWords.pair
+#print axioms Theory.QuadraticWords.invariant
+#print axioms Theory.QuadraticWords.symmetric
+#print axioms Theory.QuadraticWords.map
+#print axioms Theory.QuadraticWords.lifted
+#print axioms Theory.QuadraticWords.size
+#print axioms Theory.QuadraticWords.nonneg_size
+#print axioms Theory.QuadraticWords.one_step
+#print axioms Theory.QuadraticWords.iterate
+#print axioms Theory.QuadraticWords.uniform
+#print axioms Theory.QuadraticWords.self_adjoint
+#print axioms Theory.QuadraticWords.Model
+#print axioms Theory.QuadraticWords.Smear
+#print axioms Theory.QuadraticWords.single
+#print axioms Theory.QuadraticWords.Model.essential
+#print axioms Theory.QuadraticWords.Model.rotation
+#print axioms Theory.QuadraticWords.Model.generator
+#print axioms Theory.QuadraticWords.Model.unique
+#print axioms Theory.QuadraticWords.Model.rate
+#print axioms Theory.QuadraticWords.Model.differentiate
+#print axioms Theory.QuadraticWords.Model.conjugate
+#print axioms Theory.QuadraticWords.Test
+#print axioms Theory.QuadraticWords.reverse
+#print axioms Theory.QuadraticWords.build
+#print axioms Theory.QuadraticWords.separate
+#print axioms Theory.QuadraticWords.Model.observe
+#print axioms Theory.QuadraticWords.Model.paired
+#print axioms Theory.QuadraticWords.Model.misses
+#print axioms Theory.QuadraticWords.Model.stable
+#print axioms Theory.QuadraticWords.Model.probe
+#print axioms Theory.QuadraticWords.Model.tests
+#print axioms Theory.QuadraticWords.Model.cyclic
+#print axioms Theory.QuadraticWords.Model.regular

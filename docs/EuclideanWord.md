@@ -823,12 +823,198 @@ at $N=128$ and $0.73787$ at $N=1024$.
 
 In Gross and Taylor's expansion the odd powers of $1/N$ are absent on
 the torus because branch points come in pairs. The proof here uses only
-the transposition symmetry. Reading $Z_2$ as a count of branched covers
-is not proved. Higher orders, and the U(N) theory, whose charge also
-couples to the diagrams, are not covered. Migdal's formula and Weyl's
-classification remain inputs, as in rows 7l and 7n.
+the transposition symmetry. The next three sections give every order
+and read the coefficients as counts of branched covers. The U(N)
+theory, whose charge also couples to the diagrams, is not covered.
+Migdal's formula and Weyl's classification remain inputs, as in rows
+7l and 7n.
 
 The [checks](../lean/checks/CheckEuclideanWordTorusCorrection.lean)
 compute the contents of the two diagrams with two boxes, restate the
 transposition symmetry, the exact weight of a pair, both limits, the
 sign of $Z_2$ and its closed form, and print the axiom dependencies.
+
+## Every order on the torus
+
+The [expansion](../lean/math/EuclideanWordTorusSeries.lean) of the
+SU(N) torus partition function continues to every order. For $t>0$
+and every $h$,
+
+$$N^h\Big(Z_N(t)-\sum_{j<h}\frac{Z^{(j)}(t)}{N^j}\Big)\to Z^{(h)}(t),
+\qquad
+\Big|Z_N(t)-\sum_{j<h}\frac{Z^{(j)}(t)}{N^j}\Big|\le\frac{K_h(t)}{N^h}
+\quad(N\ge1).$$
+
+The coefficient of $N^{-j}$ is a sum over pairs of Young diagrams,
+
+$$Z^{(j)}(t)=\sum_{\lambda,\mu}q^{|\lambda|+|\mu|}\,
+p_j\big(c(\lambda)+c(\mu),\,|\lambda|-|\mu|\big),\qquad q=e^{-t/2},$$
+
+where $p_j(c,e)$ is the coefficient of $z^j$ in
+$\exp\!\big(-tcz+\tfrac12te^2z^2\big)$:
+
+$$p_j(c,e)=\sum_{2l\le j}\frac{(-tc)^{j-2l}}{(j-2l)!}\,
+\frac{(te^2/2)^l}{l!}.$$
+
+The first coefficients are those of the earlier sections:
+$Z^{(0)}=\varphi(t/2)^{-2}$ and $Z^{(2)}=Z_2$.
+
+Only even powers of $1/N$ occur. Transposing both diagrams keeps the
+sizes and reverses the total content, and $p_j(-c,e)=(-1)^jp_j(c,e)$,
+so $Z^{(2m+1)}=0$ for every $m$. Hence, for every $h$,
+
+$$N^{2h}\Big(Z_N(t)-\sum_{j\le h}\frac{Z^{(2j)}(t)}{N^{2j}}\Big)\to0 .$$
+
+This is the predicate `Infrared.evenExpansion` that the open target
+U28 states for Wilson loops of the four-dimensional theory. The
+two-dimensional torus is a sequence that satisfies it. U28 itself is
+not addressed.
+
+The proof uses the exact weight of the previous section. Once
+$8(|\lambda|+|\mu|)\le N$, a pair of diagrams contributes
+$q^{|\lambda|+|\mu|}\exp(-tc/N+te^2/(2N^2))$ with $c=c(\lambda)+c(\mu)$
+and $e=|\lambda|-|\mu|$. The
+[remainder](../lean/math/EuclideanWordTorusOrdersPoly.lean) of the
+exponential after $h$ terms in $z=1/N$ is at most a power of
+$|\lambda|+|\mu|$ times $N^{-h}$, with an exponential factor that the
+weight absorbs. Larger pairs use the uniform bound of row 7n, and
+$1\le\big(8(1+|\lambda|+|\mu|)/N\big)^h$ supplies the power of $N$.
+An [abstract statement](../lean/math/EuclideanWordTorusOrders.lean) for
+any family with such weights carries the sums.
+
+This is an asymptotic expansion. For each fixed $h$ the remainder is
+$O(N^{-h})$. Nothing is claimed about convergence of the series in
+$1/N$. Migdal's formula and Weyl's classification remain inputs, and
+U(N) is not treated. The
+[checks](../lean/checks/CheckEuclideanWordTorusOrders.lean) print the
+axiom dependencies.
+
+## Counting branched covers without characters
+
+In Gross and Taylor's reading, the diagram sums of the last sections
+count maps from a worldsheet to the torus. A map with $n$ sheets and
+$k$ simple branch points is described by its monodromy: two
+permutations $a,b$ of the sheets for the two cycles of the torus and
+one transposition $\tau_i$ for each branch point, with
+
+$$a\,b\,a^{-1}b^{-1}\,\tau_1\cdots\tau_k=1 .$$
+
+Let $H(n,k)$ be the number of such tuples in the symmetric group on
+$n$ points. The
+[theorem](../lean/math/EuclideanWordBranchedCovers.lean)
+`coverCount_eq` says that for all $n$ and $k$
+
+$$H(n,k)=n!\sum_{|\lambda|=n}c(\lambda)^k ,$$
+
+the sum over the Young diagrams with $n$ boxes of the $k$-th power of
+the content. Dividing by $n!$ counts each cover, connected or not, with
+weight one over the number of its automorphisms.
+
+The classical proof uses the characters of the symmetric group: the
+content is the value of the central character on the class of
+transpositions. The Lean proof does not define or use characters.
+
+**A trace.** The
+[count](../lean/math/EuclideanWordHurwitzCount.lean) is $n!$ times the
+trace of the $k$-th power of one operator: multiplication by the sum of
+all transpositions, acting on the functions of a permutation that are
+constant on conjugacy classes. This is a class-sum argument that goes
+back to Frobenius.
+
+**Cut and join.** Send a permutation $\sigma$ to the polynomial
+$p_\sigma$ in $N$ variables that sums the monomials of the colourings
+of the sheets constant on the cycles of $\sigma$. On paper it is the
+product of the power sums of the cycle lengths. Multiplying $\sigma$ by
+a transposition cuts one cycle in two or joins two cycles. With the
+Vandermonde product $V=\prod_{i<j}(x_i-x_j)$ and
+$E=\sum_a(x_a\partial_a)^2$, the
+[identity](../lean/math/EuclideanWordHurwitzCutJoin.lean)
+
+$$\sum_\tau V\,p_{\tau\sigma}=\tfrac12\Big(E-\sum_{j<N}j^2-(2N-1)n\Big)
+\big(V\,p_\sigma\big)$$
+
+holds for every $\sigma$. This is the cut-and-join equation of Goulden
+and Jackson in the form in which the sum over transpositions is the
+Hamiltonian of free fermions on a circle. The operator on the right is
+diagonal on monomials.
+
+**Independence.** In $n$ variables the polynomials $p_\sigma$, one for
+each conjugacy class, are
+[linearly independent](../lean/math/EuclideanWordHurwitzIndependent.lean).
+The proof colours each sheet by its cycle and compares one coefficient.
+
+**The spectrum.** The polynomial $V\sum_\sigma\varphi(\sigma)p_\sigma$
+of a class function $\varphi$ is alternating, so it is determined by
+its coefficients at strictly decreasing exponents. These are
+$r_i+n-1-i$ for the rows $r_0\ge r_1\ge\cdots$ of a diagram with $n$
+boxes, and there $\tfrac12(\sum_i\alpha_i^2-\text{shift})$ is the
+content. So the
+[operator](../lean/math/EuclideanWordHurwitzSpectrumMap.lean) is
+diagonal with the contents as eigenvalues, one for each diagram, and
+its $k$-th power has trace $\sum_\lambda c(\lambda)^k$.
+
+Special cases follow. With no branch points the number of commuting
+pairs of permutations is $n!$ times the number of partitions of $n$.
+An odd number of branch points gives no covers, as transposing a
+diagram reverses its content. For two sheets $H(2,k)=2(1+(-1)^k)$.
+
+For $0\le q<1$ the
+[generating function](../lean/math/EuclideanWordBranchedCoversSeries.lean)
+converges and
+$\sum_\lambda c(\lambda)^kq^{|\lambda|}=\sum_nq^nH(n,k)/n!$. With $k=2$
+the content term of the $1/N^2$ coefficient becomes
+
+$$Z_2(t)=\frac{t^2}{\varphi(t/2)}\sum_{n\ge0}\frac{H(n,2)}{n!}\,q^n
++\frac{t}{\varphi(t/2)^2}\sum_{n\ge1}n\sigma(n)q^n ,$$
+
+a count of covers of the torus with two simple branch points, times
+the factor $\varphi^{-1}$ of the unbranched covers of the other
+orientation.
+
+What is counted are tuples of permutations. The step from tuples to
+covering maps of surfaces is proved in this library only for
+unbranched covers (rows 7p and 7q). The second term of $Z_2$ is not
+read as a count of covers. Migdal's formula remains an input. The
+[checks](../lean/checks/CheckEuclideanWordBranchedCovers.lean) print
+the axiom dependencies.
+
+## Every coefficient counts pairs of covers
+
+The two previous sections combine. Write $w(n,k)=H(n,k)/n!$ for the
+weighted number of covers with $n$ sheets and $k$ simple branch points.
+For $t>0$ and every $j$ the
+[coefficient](../lean/math/EuclideanWordTorusGrossTaylor.lean) of
+$N^{-j}$ is a convergent sum over pairs of sheet numbers,
+
+$$Z^{(j)}(t)=\sum_{n,m\ge0}q^{n+m}\sum_{2l\le j}
+\frac{\big(t(n-m)^2/2\big)^l}{l!}\,\frac{(-t)^k}{k!}
+\sum_{i=0}^{k}\binom ki\,w(n,i)\,w(m,k-i),\qquad k=j-2l .$$
+
+This is the form Gross and Taylor gave to the $1/N$ expansion on the
+torus. Each term is a pair of covers, one for each orientation, with
+$n$ and $m$ sheets and with $i$ and $k-i$ simple branch points. Each
+branch point carries a factor $t$. There are $l$ further insertions,
+each weighted by $t(n-m)^2/2$.
+
+At order zero the inner sum is the number of pairs of diagrams with $n$
+and $m$ boxes. At order two it is
+
+$$\tfrac12t^2\big(w(n,2)\,w(m,0)+2\,w(n,1)\,w(m,1)+w(n,0)\,w(m,2)\big)
++\tfrac12t(n-m)^2\,w(n,0)\,w(m,0),$$
+
+where the middle term vanishes. For odd $j$ every term vanishes,
+because no tuple has an odd number of transpositions. So the absence of
+odd powers of $1/N$ holds at each pair of sheet numbers separately.
+
+The proof groups the pairs of diagrams by their two sizes, expands
+$(c(\lambda)+c(\mu))^k$ by the binomial theorem and applies the count
+of the previous section. The expansion of $Z_N$ is restated with these
+coefficients, to every order and with the same remainder bound.
+
+What is proved is an identity between coefficients defined from
+Migdal's formula and counts of tuples of permutations. Not proved: a
+geometric reading of the insertions weighted by $(n-m)^2$; the count of
+connected covers, which would give the free energy; U(N); and the
+passage from tuples to covering maps for branched covers. The
+[checks](../lean/checks/CheckEuclideanWordTorusGrossTaylor.lean) write
+out the two definitions and print the axiom dependencies.

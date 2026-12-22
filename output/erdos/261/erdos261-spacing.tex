@@ -1,0 +1,442 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=0.96in,top=1.02in,bottom=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,microtype}
+\definecolor{ink}{HTML}{183348}
+\definecolor{teal}{HTML}{056B66}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={How far must a representation extend? A partial result on Erdos 261}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\vspace{6pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\dn}[1]{\lVert#1\rVert}
+\newcommand{\ph}{\varphi}
+\newcommand{\soft}{\mathcal S}
+\newcommand{\branch}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\pf}{\textit{Proof.}\ }
+\begin{document}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}How far must a representation extend?\par}
+\vspace{2pt}
+{\large Short returns in the binary sum problem of Erd\H os and Graham\par}
+\vspace{9pt}
+
+Put $w_j=j2^{-j}$. Suppose $n\ge 2$ and $w_n$ is a sum of at least two distinct
+$w_j$. Every index in the sum must exceed $n$, since the weights through $n$
+are at least $w_n$. How small can the last index be?
+
+\heading{1.\quad Results}
+All logarithms have base two. For a set of integers $n$ of natural density one,
+\textbf{every} such representation with largest index $b$ satisfies
+\begin{equation}
+ b-n\ \ge\ \tfrac72\log n-O(\log\log n).
+ \label{eq:span}
+\end{equation}
+The statement allows a starting integer to have no representation. It gives
+no upper bound on the first time a representation exists.
+
+There is a related restriction on infinite expansions. Write
+$x=\sum_{j\ge1}w_jd_j$ with $d_j\in\{0,1\}$. Call position $k$ a
+\emph{branch} along this path if, keeping the digits through $k-1$, either
+choice at $k$ can be completed to $x$. We allow eventually constant
+completions. For fixed rational $x$, uniformly over its paths, the number of
+branches through $T$ is at most
+\begin{equation}
+ \left(\frac27+O_x\left(\frac{\log\log T}{\log T}\right)\right)
+ \frac{T}{\log T}.
+ \label{eq:branches}
+\end{equation}
+Thus the number of prefixes of length $T$ with at least one completion
+is at most two raised to this bound. Indeed a binary tree of finite height
+with at most $d$ forks on each path has at most $2^d$ leaves, by induction
+at the first fork. Even arbitrarily sparse forks could yield continuum
+many paths, so this does not settle the cardinality question.
+
+\heading{Background and method}
+The residual algorithm goes back to Borwein and Loring \cite{BL}.
+Yu \cite{Yu} gives a bound with leading constant $2/3$ in
+\eqref{eq:branches}. Davis \cite{Da} obtains $1/3$ by counting the
+possible positions of pairs of branches at distance up to about $3\log n$.
+We use the same integer equation and include a version of the short-range
+estimate for completeness.
+
+The additional range reaches $(7/2)\log n-O(\log\log n)$. We compare two
+nearby starting positions with the same gap and endpoint data. After a
+change of scale, the high binary digits in a difference cancel away from
+a small exceptional set. The remaining condition confines one fractional
+part to a short interval depending on a second fractional part. We bound
+such coincidences by a second derivative estimate and an $L^2$ bound
+for the Fourier coefficients of the interval condition. The estimates
+are independent of any numerical search.
+\newpage
+\heading{2.\quad The integer equation}
+Let $x=p/(2^v q)$ where $q$ is odd. For a path representing $x$ write
+\[
+ R_j=2^j\left(x-\sum_{i=1}^j w_i d_i\right),\qquad
+ R_j=2R_{j-1}-jd_j,\qquad 0\le R_j\le j+2.
+\]
+The upper endpoint follows by summing the remaining series.
+Conversely, every value of $R_j$ in this interval can be completed.
+The two inverse images of $[0,j+3]$ under the next step cover $[0,j+2]$,
+and a residual satisfying the bounds tends to zero on the original
+scale. Thus the branch test at $k$ is $k\le 2R_{k-1}\le k+2$.
+
+Suppose $k\ge v$ and $k,k+t$ are branches on a single path.
+Complement all digits and replace $x$ by $2-x$ if necessary to have
+$d_k=1$. At $k+t$ use the option $d_{k+t}=1$, leaving all earlier
+digits unchanged. We have $qR_k=c$ and $qR_{k+t}=b$ for integers
+$1\le c\le 2q$, $0\le b\le 2q$. The case $c=0$ cannot lead to another
+branch. Let $S(u)=\sum_{i\ge0}i2^i\operatorname{bit}_i(u)$ for nonnegative
+integers $u$. Iteration gives
+\begin{equation}
+ A=\frac{c2^t-b}{q}=(k+t)u-S(u),\qquad
+ u=\sum_{a=1}^t d_{k+a}2^{t-a},\qquad 1\le u<2^t .
+ \label{eq:equation}
+\end{equation}
+In particular $ku\le A\le(k+t)u$. In the proof we only use this
+necessary condition. The letter $b$ in \eqref{eq:equation} denotes the
+final scaled residual and is unrelated to the largest index in \eqref{eq:span}.
+
+\heading{Counting lemma}
+Let $X=2^m$ be large. For $m^{60}\le Y\le X^{1/200}$, $1\le t\le4m$ and
+a positive integer $A\le X^{7/2}Y^{-50}$, let $\soft$ consist of all integers
+$X\le k<2X$ for which \eqref{eq:equation} has a solution $u$ in its
+stated range, treating $A$ as fixed. Then
+\begin{equation}
+ |\soft|\ll X m^2 Y^{-1/6}.
+ \label{eq:lemma}
+\end{equation}
+All constants here are absolute. We first deduce the conclusions.
+
+Take $Y=m^{60}$. For $t\le (7/2)m-3100\log m$, every candidate $A$ in
+\eqref{eq:equation} satisfies $A\le 2^{t+1}\le X^{7/2}Y^{-50}$
+whenever it is a positive integer. Summing \eqref{eq:lemma} over the
+$O(m)$ gaps and $O_q(1)$ choices of $c,b$ leaves $O_q(X/m^7)$
+possible starting positions. This bound covers all targets with the
+specified $q$, provided $v\le k$.
+
+For a finite representation of $w_n$ by later terms, use that path
+for $x=w_n$. Both $n$ and its last index are branches, since at $n$
+one could take the singleton, and at the last term the outgoing
+residual is zero. We may take $q=1,v=n$. The dyadic exceptional counts
+sum to density zero, proving \eqref{eq:span}.
+\newpage
+For \eqref{eq:branches}, ignore the first $T/(\log T)^2$ positions and,
+if needed, those below $v$. Cover the rest by intervals $[X,2X)$ as
+above, including parts of the end intervals. There are $O_q(T/(\log T)^7)$
+exceptional starts in total. Every other gap between consecutive branches
+starting in this range exceeds $(7/2)\log T-O(\log\log T)$. Such gaps
+sum to at most $T$ when their endpoints are at most $T$. Allowing one
+last branch and adding back all ignored positions proves \eqref{eq:branches}.
+
+\heading{3.\quad The range $A<X^3/Y$}
+We adapt the monotonicity argument in \cite{Da}. Assign one witness $u_k$
+to each $k\in\soft$. Write $H=A/X$ and $W=Y^{1/6}$. If $H\le X/W$,
+there are at most $X/W$ witnesses since $u_k\le H$ and each $u_k$
+determines $k$. Otherwise
+\[
+ X/W<H<X^2/Y,\qquad
+ u_k=\frac A{k+t}+E_k,\qquad E_k=\frac{S(u_k)}{k+t}.
+\]
+Within each residue class of $k$ modulo $t+1$, the selected $u_k$ decrease
+strictly, since $A/(k+h)<A/(k+t)$ when $h>t$. Also
+$S(u)=\sum_{i\ge1}2^i\lfloor u/2^i\rfloor$ is nondecreasing by the binary
+expansion. Thus $E_k$ decreases weakly along each class, with total drop
+over all classes $O(m^2H/X)$ since $S(u_k)\le tH$.
+
+Discard the last start in each class and each start for which the next
+gap $h$ in that class exceeds $W$. This costs $O(m(1+X/W))$. Also discard
+those with $E_k-E_{k+h}>\lambda=Y^{-1/3}$, at cost $O(m^2H/(X\lambda))$.
+Every remaining start has, for some $1\le h\le W$,
+\[
+ \dn{G_h(k)}\le\lambda,\qquad
+ G_h(k)=\frac{Ah}{(k+t)(k+h+t)} ,
+\]
+where $\dn{\,\cdot\,}$ denotes distance to the nearest integer.
+The function $G_h$ decreases, has size $O(hH/X)$, and has derivative
+of magnitude comparable to $hH/X^2$ throughout $[X,2X]$.
+Counting the relevant integers and the length of each preimage yields
+\[
+ \sum_{h\le W} O\left((1+hH/X)(1+\lambda X^2/(hH))\right)
+ \ll W+\frac{H W^2}{X}+\frac{\lambda X^2}{H}\log(2W)+\lambda WX .
+\]
+This and the discarded starts give \eqref{eq:lemma}.
+
+\heading{4.\quad The remaining range}
+From now on put
+\begin{equation}
+ Z=A/X^3,\qquad Y^{-1}\le Z\le X^{1/2}Y^{-50},\qquad
+ L=k+t-m,\qquad g(k)=\frac A{XL}.
+ \label{eq:scales}
+\end{equation}
+In particular $L\asymp X$, $g\asymp ZX$ and $-g'\asymp Z$ on $[X,2X+Y]$.
+Fix an integer $1\le h\le Y$. We will show that
+$\#\{k:k,k+h\in\soft\}\ll X/Y$.
+
+\newpage
+\heading{5.\quad Two fractional parts}
+Choose the power of two $M$ and the integer parameters $J,D$ by
+\[
+ ZY^6\le M<2ZY^6,\qquad J=\lceil ZY^{30}\rceil,\qquad
+ D=\lceil MY^8\rceil .
+\]
+Split $[X,2X)$ into $J$ consecutive half-open intervals $I$ of the
+same real length $B=X/J$. Define the two phases
+\[
+ \theta(k)=\frac{g(k)}M,\qquad
+ \ph(k)=\frac{hA}{L(L+h)},\qquad \e(u)=\exp(2\pi\mathrm i u).
+\]
+We regard a function on $\T=\R/\Z$ as a periodic function on $\R$.
+
+\textbf{Fourier estimate.}
+For each $I$ let $f_I$ be any trigonometric polynomial of degree at
+most $D$ with $\int_{\T}|f_I|^2\le 1$. For an integer $|r|\le Y$,
+require $\int_{\T} f_I=0$ when $r=0$. Then
+\begin{equation}
+ \sum_I\left|\sum_{k\in I\cap\Z}\e(r\ph(k))f_I(\theta(k))\right|
+ \ll X Y^{-7}.
+ \label{eq:fourier}
+\end{equation}
+
+\pf We use the following second derivative bound. If a real phase $F$
+on an interval of length $B$ satisfies $\lambda\le|F''|\le C\lambda$,
+then
+\[
+ \left|\sum_k \e(F(k))\right|\ll_C B\sqrt\lambda+\lambda^{-1/2},
+ \qquad (B\ge1).
+\]
+For $\lambda\ge 1/16$ this is immediate. Otherwise $F'$ is monotone.
+The parts where $\dn{F'}\le\sqrt\lambda$ consist of $O_C(1+B\lambda)$
+intervals each of length $O(\lambda^{-1/2})$. The complementary intervals
+each contribute $O(\lambda^{-1/2})$ by summation by parts. Indeed the
+successive phase differences are monotone and lie between the same
+two consecutive integers at distance at least $\sqrt\lambda$ from both.
+The reciprocal $1/(1-\e(u))$ has sup norm and total variation
+$O(\lambda^{-1/2})$ on that reduced interval, as follows from its
+cotangent formula. Apply this to
+$\e(F(k))-\e(F(k+1))$, retaining a possible last term separately.
+
+Write $S_{I,s}$ for the sum on $I$ with phase $F=r\ph+s\theta$.
+By Parseval and Cauchy--Schwarz, the square of the left side of
+\eqref{eq:fourier} is bounded by
+\begin{equation}
+ J\sum_{|s|\le D}^{*}\sum_I |S_{I,s}|^2 ,
+ \label{eq:parseval}
+\end{equation}
+omitting $s=0$ if $r=0$. Direct differentiation gives
+\[
+ F''(k)=\frac{2A}{X L^3}\,w(k),\qquad
+ w(k)=rX\left(1-\left(\frac{L}{L+h}\right)^3\right)+\frac{s}{M}.
+\]
+Here $|w|\ll Y^8$. If $r\ne0$, $w$ is monotone and
+$|w'|\asymp |r|h/X$.
+\newpage
+Remove $O(1)$ intervals closest to a point minimizing $|w|$ on
+$[X,2X]$. In each direction, at distance comparable to $j$ intervals
+from that point, $|w|\gg j/J$. Its maximum on such an interval is at
+most a constant times its minimum. Both statements follow from the
+two-sided bound on $|w'|$, also when the minimizer is an endpoint.
+The second derivative estimate and a trivial bound on the removed
+intervals yield, for $r\ne0$,
+\[
+ \sum_I |S_{I,s}|^2
+ \ll B^2+\frac{XZ Y^8}{J}+\frac{XJ}{Z}\log(2J).
+\]
+For $r=0$ and $s\ne0$, $w=s/M$ is constant. In that case the bound is
+$O(XZY^8/J+XJM/(Z|s|))$. Summing over $s$ in \eqref{eq:parseval}
+and using $M\le D$ bounds that expression in both cases by
+\[
+ O\left(X^2\frac D J+X ZD Y^8+\frac{XJ^2D}{Z}\log X\right)
+ \ll X^2 Y^{-16}+ XZ^2 Y^{74}\log X
+ \ll X^2Y^{-15}.
+\]
+We used $J\asymp ZY^{30}$, $D\asymp ZY^{14}$ and \eqref{eq:scales}.
+This proves \eqref{eq:fourier}. \hfill$\square$
+
+\heading{6.\quad A moving interval condition}
+Let $\delta$ be a power of two with $Y^{-3}/2<\delta\le Y^{-3}$.
+For each $I$, suppose $\Phi_I$ is real and piecewise constant on
+$\T$, with jumps confined to the union $\mathcal G_I$ of two
+translated grids of step $\delta/M$. Put $\omega=Y^{-5}/M$.
+There are $O(X/Y)$ integers $k$ across all intervals $I$ satisfying
+either \eqref{eq:boundary} or \eqref{eq:band}.
+\begin{align}
+ &\dist(\theta(k),\mathcal G_I)\le\omega, \label{eq:boundary}\\
+ &\dn{\ph(k)-\Phi_I(\theta(k))}\le C_0 Y^{-2}. \label{eq:band}
+\end{align}
+Here $C_0$ is fixed and distances are on the circle.
+
+\pf Use the normalized Fej\'er kernel
+\[
+ \mathcal F_d(u)=\frac1d\left|\sum_{a=0}^{d-1}\e(au)\right|^2
+ =\sum_{|r|<d}(1-|r|/d)\e(ru).
+\]
+It is nonnegative of integral one. From the geometric sum its mass
+outside $\dn{u}<\omega$ is $O(1/(d\omega))$.
+Convolving the indicator of the $2\omega$-neighborhood of $\mathcal G_I$
+with $\mathcal F_D$ gives a function between zero and one which is at least
+$1-O(Y^{-3})$ on the $\omega$-neighborhood and has mean $O(Y^{-2})$.
+Subtract that mean and apply \eqref{eq:fourier} with $r=0$ to count
+$O(XY^{-2})$ occurrences of \eqref{eq:boundary}.
+\newpage
+Away from \eqref{eq:boundary}, for each $0<|r|\le Y$ we can replace
+$\e(-r\Phi_I)$ by its convolution with $\mathcal F_D$, with pointwise
+error $O(Y^{-3})$. The convolution has sup norm at most one. Thus
+\eqref{eq:fourier}, with the boundary count, gives
+\[
+ \left|\sum_{I}\sum_{k\in I\cap\Z}
+ \e\big(r(\ph(k)-\Phi_I(\theta(k)))\big)\right|\ll X Y^{-2}.
+\]
+Take $d=\lfloor Y\rfloor$. Whenever \eqref{eq:band} holds, the kernel
+$\mathcal F_d$ at this phase difference is at least $d/2$ for large $X$,
+since all $d$ summands have arguments within $O(C_0/Y)$ of zero.
+Summing its Fourier expansion gives an upper bound $O(X/d+XY^{-2})$
+on the count. \hfill$\square$
+
+\heading{7.\quad The binary correction}
+For a nonnegative real $z$ write $z=\sum_{a\in\Z}\epsilon_a 2^a$ in
+binary, taking the terminating convention at dyadic rationals. Put
+\[
+ \D(z)=\sum_{a\in\Z} a\,2^a\epsilon_a .
+\]
+The negative part converges absolutely. If $z=u/X$ with $u$ an integer,
+then $S(u)=m u+X\D(z)$. Therefore, for each selected witness $u_k$,
+\begin{equation}
+ z_k=u_k/X=g(k)+\D(z_k)/L .
+ \label{eq:exact}
+\end{equation}
+Since $u_k\le A/X$, we have $z_k\le ZX$ and
+$|z_k-g(k)|\ll Z m$ by summing the terms in $\D$.
+If two nonnegative numbers lie in the same half-open dyadic cell of
+length $P\ge 1$, their digits of weight at least $P$ coincide and their
+$\D$ values differ by $O(P(1+\log P))$. We apply this fact at two scales.
+
+\textbf{Coarse scale.}
+Choose a power of two $P\asymp X Y^{-14}$. Discard an interval $I$
+if $g(k)$ comes within $CZY^2$ of a multiple of $P$ anywhere in $I$,
+with a fixed sufficiently large $C$. Because $-g'\asymp Z$, this costs
+at most
+\[
+ O\big((1+ZX/P)(B+Y^2+1)\big)\ll X Y^{-10}
+\]
+integer positions. Indeed there are $O(1+ZX/P)$ relevant multiples,
+and each forbidden subinterval has length $O(Y^2)$ before extending
+it to the blocks that it meets.
+
+In each retained $I$ choose its left endpoint $k_*$ and denote evaluation
+there by a subscript $*$. Put
+\[
+ E_I=\D(g_*)/L_*,\qquad d(k)=g(k)-g(k+h)=\frac{hA}{X L(L+h)},
+ \qquad c_I=\frac{X}{L_*+h}.
+\]
+For $k,k+h\in\soft$ with $k\in I$, the three numbers $g_*,z_k,z_{k+h}$
+are in the same $P$-cell, since $|d|\ll hZ$.
+\newpage
+Thus $\D(z_k)=\D(g_*)+O(Pm)$, and likewise at $k+h$.
+As $B\ge Y$ and $|d'|\ll hZ/X$, equation \eqref{eq:exact} gives
+\begin{align}
+ z_k&=g(k)+E_I+O(Y^{-10}),\nonumber\\
+ z_{k+h}&=g(k)+E_I-d_*+O(Y^{-10}).
+ \label{eq:coarse}
+\end{align}
+Indeed the error before simplification is
+$O(Pm/X+Zm/J+hZ/J)$, which suffices by the chosen powers.
+The argument applies also when $k+h$ is in a different interval.
+
+\textbf{Fine scale.}
+Individually discard $k$ for which $g(k)$ comes within $CZY^2$
+of a multiple of $M$. This costs $O((1+ZX/M)(1+Y^2))\ll X Y^{-4}$.
+Now $z_k$ and $z_{k+h}$ are in the same $M$-cell.
+
+Let $D_0(y)$ be the sum in $\D$ of the digits with
+$\delta\le 2^a<M$ of the representative of $y\bmod M$ in $[0,M)$.
+This defines a periodic step function on $\R$ with jumps only at
+$\delta\Z$. The omitted terms below $\delta$ have absolute sum
+$O(\delta(1+|\log\delta|))$. For $u\in\T$ put
+\[
+ P_I(u)=D_0(Mu+E_I-d_*)-D_0(Mu+E_I),\qquad
+ \Phi_I(u)=c_I\big(P_I(u)-hE_I\big).
+\]
+The two arguments determine grids $\mathcal G_I$ as in Section 6.
+Outside \eqref{eq:boundary}, both arguments at $u=\theta(k)$ are
+farther than $Y^{-5}$ from $\delta\Z$, so the perturbations
+in \eqref{eq:coarse} preserve their $D_0$ values. The high digits
+cancel exactly. Consequently
+\[
+ \D(z_{k+h})-\D(z_k)=P_I(\theta(k))+O(Y^{-2}).
+\]
+Subtracting \eqref{eq:exact} and multiplying by $X$ gives the integer
+\[
+ u_{k+h}-u_k=-\ph(k)+\frac{X}{L+h}
+ \left(\D(z_{k+h})-\D(z_k)-h(z_k-g(k))\right).
+\]
+Replacing $X/(L+h)$ by $c_I$ costs $O((M+hZ)m/J)=O(Y^{-2})$,
+since the $\D$ difference is $O(Mm)$. The integer is therefore
+$-\ph(k)+\Phi_I(\theta(k))+O(Y^{-2})$, which implies \eqref{eq:band}.
+On discarded blocks one may use any constant $\Phi_I$ and grids.
+Section 6 and the discarded counts prove the desired $O(X/Y)$ bound
+for pairs at each fixed gap $h$.
+
+\newpage
+\heading{8.\quad Completing the estimate}
+Partition the integers in $[X,2X)$ into consecutive groups of at most
+$\lfloor Y\rfloor$ integers, with only the final group possibly shorter.
+Let $a_i$ count members of $\soft$ in group $i$. Every distinct pair in a
+group has distance at most $Y$. By Cauchy--Schwarz and the bound just proved,
+\[
+ |\soft|^2
+ \ll \frac X Y\sum_i a_i^2
+ \le \frac{C X}{Y}
+ \left(|\soft|+2\sum_{1\le h\le Y}\#\{k:k,k+h\in\soft\}\right)
+ \ll \frac{X^2}{Y}.
+\]
+This gives $|\soft|\ll X Y^{-1/2}$ throughout \eqref{eq:scales}.
+Together with Section 3 it proves the counting lemma, and hence
+\eqref{eq:span} and \eqref{eq:branches}. \hfill$\square$
+
+\textbf{Power saving away from the endpoint.}
+For a fixed $0<\varepsilon\le 1/2$ take $Y=X^{\varepsilon/100}$.
+If $t\le(7/2-\varepsilon)m$, then
+$A\le 2^{t+1}\le X^{7/2}Y^{-50}$ for large $X$. The same proof, after
+summing over gaps and residuals, leaves
+$O_{\varepsilon,q}(X^{1-\varepsilon/700})$ possible starting positions.
+Indeed $m^3Y^{-1/6}\ll_{\varepsilon}X^{-\varepsilon/700}$.
+The union is over all paths and targets with fixed odd denominator $q$
+and with the power of two in the denominator cleared by the first branch.
+
+\heading{What the estimate leaves open}
+A short return supplies an exact equation with two bounded endpoint
+residuals. This lets us count where such returns can occur. To settle
+the finite part of \href{https://www.erdosproblems.com/261}{Erd\H os problem 261},
+one would need to produce a suitable endpoint for \emph{each} starting
+integer or rule out all endpoints for a counterexample. For the infinite
+part, even a sequence of independent binary choices at times growing
+faster than every exponential would suffice for a suitable rational.
+The bounds here are compatible with both possibilities.
+
+\heading{References}
+\begingroup
+\small
+\makeatletter\renewcommand{\section}[2]{}\makeatother
+\begin{thebibliography}{99}
+\bibitem{BL} P. Borwein and T. A. Loring,
+\href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P46.pdf}{Some questions of Erd\H os and Graham on numbers of the form
+$\sum g_n/2^{g_n}$}, Math. Comp. \textbf{54} (1990), 377--394.
+\bibitem{Yu} Y. Yu,
+\href{https://zenodo.org/records/25107538/files/main.pdf}{Representations of numbers as sums of distinct terms $a/2^a$},
+public manuscript, 2026, Appendix A.
+\bibitem{Da} C. Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/research/research/erdos-261-binary-representations/continuum.md}{Counting short returns across rational targets}, research note, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

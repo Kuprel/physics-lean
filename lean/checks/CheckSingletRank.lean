@@ -1,0 +1,50 @@
+import math.SingletRank
+
+set_option autoImplicit false
+open Theory
+
+#print axioms Theory.SingletLoops.agrees
+#print axioms Theory.SingletLoops.joined
+#print axioms Theory.SingletLoops.Line
+#print axioms Theory.SingletLoops.left
+#print axioms Theory.SingletLoops.right
+#print axioms Theory.SingletLoops.covers
+#print axioms Theory.SingletLoops.path
+#print axioms Theory.SingletLoops.covers_right
+#print axioms Theory.SingletLoops.Paint
+#print axioms Theory.SingletLoops.paint
+#print axioms Theory.SingletLoops.loops
+#print axioms Theory.SingletLoops.le_left
+#print axioms Theory.SingletLoops.pos
+#print axioms Theory.SingletLoops.le_right
+#print axioms Theory.SingletLoops.count
+#print axioms Theory.SingletLoops.value
+#print axioms Theory.SingletLoops.monochrome
+#print axioms Theory.SingletLoops.lines
+#print axioms Theory.SingletLoops.uncoloured
+#print axioms Theory.SingletLoops.pair
+#print axioms Theory.SingletLoops.Wick
+#print axioms Theory.SingletLoops.deficit
+#print axioms Theory.SingletLoops.upper
+#print axioms Theory.SingletLoops.strict
+#print axioms Theory.SingletLoops.series
+#print axioms Theory.SingletLoops.exact_gram
+#print axioms Theory.SingletLoops.terms
+#print axioms Theory.SingletLoops.orders
+#print axioms Theory.SingletLoops.distribute
+#print axioms Theory.SingletLoops.all_orders
+#print axioms Theory.SingletLoops.one_order
+#print axioms Theory.SingletLoops.coefficient
+#print axioms Theory.SingletLoops.gram
+#print axioms Theory.SingletLoops.at_rank
+#print axioms Theory.SingletLoops.expansion
+#print axioms Theory.SingletLoops.free
+#print axioms Theory.SingletLoops.one_line
+#print axioms Theory.SingletLoops.first_correction
+#print axioms Theory.RankPowers.power
+#print axioms Theory.RankPowers.coeff
+#print axioms Theory.RankPowers.pascal
+#print axioms Theory.RankPowers.step
+#print axioms Theory.RankPowers.leading_term
+#print axioms Theory.RankPowers.remainder
+#print axioms Theory.RankPowers.expansion

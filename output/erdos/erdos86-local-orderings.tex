@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.94in,right=0.94in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,microtype}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{teal}{HTML}{086E68}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Partial results on Erdos problem 86}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\vspace{7pt}\noindent{\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ha}{\tfrac12}
+\newcommand{\sco}{\operatorname{sc}}
+\newcommand{\proj}{\pi}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\Model}{T}
+\newcommand{\all}{\mathcal V}
+\newcommand{\cond}{\mid}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\barr}[1]{\overline{#1}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eq}[1]{\eqref{#1}}
+\begin{document}
+{\LARGE\bfseries\color{ink} Local orderings in a square-free cube}\\[4pt]
+{\large\color{teal}A restriction on the shapes of the missing edges}
+
+Call the edges in a square-free graph $G\subseteq Q_n$ red and all other cube edges blue. A square is \emph{exceptional} if it has just one red edge, or exactly two red edges meeting in a vertex. Write $\delta$ for the proportion of exceptional squares, and $p$ for the red edge density.
+
+\textbf{Theorem.} Along any sequence with $n\to\infty$ and $\delta\to0$, one has $p\to0$. In particular this conclusion holds whenever every connected component of the blue graph is a subcube with all its internal edges blue.
+
+\textit{Scope.} This gives a necessary condition for a counterexample to Erd\H{o}s problem 86. It does not rule out a density above $1/2$ if the exceptional squares have positive limiting density. The argument below is a research draft.
+
+\heading{1. Blue components and directions at a vertex}
+First work inside any subcube having no exceptional squares. Two incident blue edges always complete to a fully blue square. Write $B_x$ for the set of blue directions at a vertex $x$, and $R_x$ for the remaining directions. Write $x^i$ for $x$ with bit $i$ toggled. Along a blue edge $xx^i$, square completion gives $B_x=B_{x^i}$, by applying it from each end. The blue component of $x$ is therefore the subcube obtained by varying all bits in $B_x$. Call these subcubes cells.
+
+Describe a cell by a word in $0,1,*$ with stars on the coordinates it leaves free. Two cells have a \emph{conflict} at a position where they fix opposite bits. Distinct cells must have at least one conflict because they are disjoint. They cannot have exactly two. If they did, one could choose a vertex in each so that they differ only at those two positions. Both vertices have red edges in both positions, giving a red square.
+
+For distinct $i,j\in R_x$, say that $i$ beats $j$ if $j\in B_{x^i}$. At least one beats the other since a red square is forbidden. If both did, the square would have exactly two adjacent red edges. Thus this gives a tournament, an orientation of the complete graph on $R_x$.
+
+Even in the full cube with exceptional squares, we define a tournament at each $x$ by the same rule, breaking any mutual wins by the natural order of the positions. A restriction containing no exceptional square inherits the tournament on its red directions. All claims about cells refer to a cube or face with no exceptional squares.
+
+\newpage
+\heading{2. A five-direction obstruction}
+In a cube without exceptional squares, the tournament at $x$ cannot have five distinct directions $a,a',b,b',c$ satisfying
+\[
+                 \{a,a'\}\longrightarrow\{b,b'\}
+              \longrightarrow\{c\}\longrightarrow\{a,a'\}.
+\]
+Each arrow means every direction in the first group beats every direction in the second. Restrict to these five coordinates and take $x=0$ by flipping bits. Identify a vertex with the set of positions where it is one.
+
+Suppose the pattern occurs. The cell of $\{a,b,c\}$ fixes all three of $a,b,c$ to one. For example, if $a$ were free then this cell would contain $\{b,c\}$, which lies in the cell of $\{b\}$ since $b$ beats $c$. But the cell of $\{b\}$ fixes $a$ to zero, since $b$ loses to $a$. The same argument applies cyclically.
+
+Compare the cell of $\{a,b,c\}$ to the cell of $\{a'\}$. Among $a,b,c$, the singleton cell conflicts on $c$, agrees by a free position on $b$, and conflicts on $a$ exactly when $a'$ loses to $a$. On $b'$ there can be no conflict, since both vertices have a zero there. The only remaining possible conflict is at $a'$, where the singleton cell fixes a one. As two conflicts are impossible, the triple cell must leave $a'$ free if $a'$ beats $a$, and must fix it to zero otherwise. The same rule applies to $b'$.
+
+Now compare the cells at $\{a,b,c\}$ and $\{a',b',c\}$. The preceding rule in both directions shows exactly one conflict among $a,a'$ and exactly one among $b,b'$. They agree at $c$. This contradicts the prohibition on two conflicts and proves the obstruction.
+
+\heading{3. Few cyclic triples}
+Choose a uniform $x$ and an independent uniform direction $c$ in the original cube. Make a zero-one matrix $M$ on the $n$ directions, with $M_{ab}=1$ just when $a,b,c$ are distinct, all are red at $x$, and
+\[
+                    a\longrightarrow b\longrightarrow c\longrightarrow a.
+\]
+Let $u=\E_{a,b} M_{ab}$ with uniform independent indices. By Cauchy--Schwarz twice,
+\[
+  \E_{a,a',b,b'}M_{ab}M_{ab'}M_{a'b}M_{a'b'}
+     =\E_{a,a'}\left(\E_b M_{ab}M_{a'b}\right)^2
+     \ge \left(\E_b(\E_a M_{ab})^2\right)^2\ge u^4 .
+\]
+\newpage
+If the product is one, either $a=a'$ or $b=b'$, or the five distinct directions span a face with at least one exceptional square by Section 2. A uniform five-dimensional face contains 80 squares, each uniformly distributed when the face is generated from uniform $x$ and ordered distinct directions. Hence for $n\ge5$,
+\[
+                   (\E_{x,c} u)^4\le \E_{x,c}u^4\le 2/n+80\delta .
+\]
+For three uniformly sampled distinct directions at $x$, the probability of a red cyclic triple is therefore at most
+\[
+        \eta=\frac{2n^2}{(n-1)(n-2)}(2/n+80\delta)^{1/4}.
+\]
+Here the factor two accounts for the two cyclic orders. Conditioning on distinct indices accounts for the remaining ratio.
+
+\heading{4. A transitive face has few cells}
+Fix $k\ge 3$ and take a uniform $k$-dimensional face. The probability that it contains an exceptional square or a red cyclic triple at any vertex is at most
+\[
+        2^{k-2}\binom{k}{2}\delta+2^k\binom{k}{3}\eta .
+\]
+In all other faces each vertex tournament is transitive, since a failure of transitivity is a directed triangle.
+
+Take two cells in such a good face and choose representatives $x,y$ differing just in the nonempty set $T$ of their conflicts. All directions in $T$ are red at $x$. There is a direction $i$ beating every other member of $T$, since the tournament is transitive. The cell of $x^i$ leaves $T\setminus\{i\}$ free, so it contains $y$. This cell and the cell of $x$ have just the one conflict $i$.
+
+If there are $m$ cells, each of the $k$ coordinates yields a complete bipartite graph on the cells fixing it to zero and the cells fixing it to one. Every pair of cells belongs to exactly one such graph. Thus $m\le k+1$ by the Graham--Pollak argument. Indeed, if $m>k+1$ there are nonzero real weights $z_C$ with total zero and sum zero on the zero side of each of the $k$ bipartitions. Then $\sum_{C<D}z_Cz_D=0$ by the partition of pairs, but the square of the total gives $-\frac12\sum_C z_C^2<0$ for the same sum.
+
+A cell $C$ fixing $d_C$ coordinates has mass $w_C=2^{-d_C}$ and its vertices have red degree $d_C$. Thus the average red degree is $\sum_C w_C\log_2(1/w_C)\le\log_2 m$ by concavity of the logarithm. Since the mean red density of a random face is $p$, we have
+\[
+ p\le \frac{\log_2(k+1)}k+2^{k-2}\binom{k}{2}\delta+2^k\binom{k}{3}\eta.
+\]
+Let $n\to\infty$ with $\delta\to0$ at fixed $k$, then let $k\to\infty$. \hfill$\square$
+
+\newpage
+\heading{5. An explicit bound when the blue components are subcubes}
+When $\delta=0$ the argument also gives
+\[
+                              p\le 3 n^{-1/14}.
+\]
+We can assume $n\ge 5$. Write $d=|R_x|$ and let $C_x$ count unordered directed triangles in the tournament at $x$. For fixed $c\in R_x$, restrict $M$ from Section 3 to the $d$ rows and columns in $R_x$. Any two rows have at most one common one by Section 2. If the column sums are $m_b$, then
+\[
+ \sum_b m_b(m_b-1)\le d(d-1),\qquad
+ \left(\sum_b m_b\right)^2\le d\left(d^2+\sum_b m_b\right).
+\]
+Thus $\sum_b m_b\le d^{3/2}+d$. Each directed triangle is counted once for each of its three choices of $c$. Consequently
+\[
+ C_x\le \tfrac23 d^{5/2},\qquad \E_x C_x\le \tfrac23 p n^{5/2}.
+\]
+
+Choose uniform $x$ and include each direction independently in $T$ with probability $\tau\le 1/2$. Set $y=x^T$, where the superscript means to flip the indicated bits, and write $\lambda=n\tau$. The number of conflicts $H$ of the cells at $x,y$ is $|T\cap R_x\cap R_y|$. For each direction $i$, let $g_i$ denote its red indicator. Since $g_i$ ignores bit $i$, we have
+\[
+  \E H=\tau\sum_i\E[g_i(x)g_i(y)]
+       \ge \tau\sum_i(\E g_i)^2\ge\lambda p^2 .
+\]
+For the first inequality, the bit-flip averaging operator on Walsh characters indexed by $S$ has eigenvalues $(1-2\tau)^{|S|}\ge0$. The constant character contributes $(\E g_i)^2$.
+
+First flip the directions in $T\setminus R_x$, obtaining $z$ in the cell of $x$. For each fixed $T$, this map is a bijection inside each cell since $R_x$ is constant on that cell. Thus $z$ is uniform and independent of $T$. Now $y=z^{T\cap R_z}$. If the subtournament on $T\cap R_z$ has no directed triangle, $H\le1$ by the same winning-direction argument as in Section 4. Otherwise $H\le |T|$. Each given triple lies in $T$ with probability $\tau^3$, conditional on which $\E |T|\le 3+\lambda$. Summing over triples gives
+\[
+  \lambda p^2\le 1+(3+\lambda)\tau^3\E C_z
+       \le 1+\tfrac23(3+\lambda)\lambda^3 p/\sqrt n.
+\]
+Take $\lambda=n^{1/7}$. Then $p^2\le n^{-1/7}+\frac83p n^{-1/14}$, which gives the bound. \hfill$\square$
+
+\textbf{Context.} For the original question see P. Erd\H{o}s, \href{https://assets.cambridge.org/97805216/07667/excerpt/9780521607667_excerpt.pdf\#page=3}{\emph{Some Unsolved Problems}}, p.~3, problem 12. No claim of priority is made here.
+\end{document}

@@ -1,0 +1,53 @@
+import math.PairRecursion
+
+set_option autoImplicit false
+open Theory
+
+#print axioms Theory.PairRemoval.route
+#print axioms Theory.PairRemoval.first
+#print axioms Theory.PairRemoval.injection
+#print axioms Theory.PairRemoval.split
+#print axioms Theory.PairRemoval.More
+#print axioms Theory.PairRemoval.up
+#print axioms Theory.PairRemoval.draw
+#print axioms Theory.PairRemoval.move
+#print axioms Theory.PairRemoval.head_move
+#print axioms Theory.PairRemoval.peel
+#print axioms Theory.PairRemoval.head
+#print axioms Theory.PairRemoval.rest
+#print axioms Theory.PairRemoval.second
+#print axioms Theory.PairRemoval.closed
+#print axioms Theory.PairRemoval.open_edge
+#print axioms Theory.PairRemoval.product
+#print axioms Theory.PairRemoval.Colours
+#print axioms Theory.PairRemoval.drop
+#print axioms Theory.PairRemoval.put
+#print axioms Theory.PairRemoval.put_main
+#print axioms Theory.PairRemoval.put_drop
+#print axioms Theory.PairRemoval.recover
+#print axioms Theory.PairRemoval.forced
+#print axioms Theory.PairRemoval.mate
+#print axioms Theory.PairRemoval.later
+#print axioms Theory.PairRemoval.rule
+#print axioms Theory.PairRemoval.through
+#print axioms Theory.PairRemoval.compatible
+#print axioms Theory.PairRemoval.Reserve
+#print axioms Theory.PairRemoval.extract
+#print axioms Theory.PairRemoval.extend
+#print axioms Theory.PairRemoval.reserve
+#print axioms Theory.PairRemoval.release
+#print axioms Theory.PairRemoval.bind
+#print axioms Theory.PairRemoval.close_count
+#print axioms Theory.PairRemoval.tie_count
+#print axioms Theory.PairRemoval.close_lines
+#print axioms Theory.PairRemoval.tie_lines
+#print axioms Theory.PairRemoval.close_deficit
+#print axioms Theory.PairRemoval.tie_deficit
+#print axioms Theory.PairRemoval.remove
+#print axioms Theory.PairRemoval.survivor
+#print axioms Theory.PairRemoval.connect
+#print axioms Theory.PairRemoval.closeValue
+#print axioms Theory.PairRemoval.tieValue
+#print axioms Theory.PairRemoval.close_value
+#print axioms Theory.PairRemoval.tie_value
+#print axioms Theory.PairRemoval.recursion

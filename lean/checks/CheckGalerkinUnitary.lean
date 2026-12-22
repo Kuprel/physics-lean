@@ -1,0 +1,51 @@
+import math.GalerkinUnitary
+
+set_option autoImplicit false
+open Theory
+
+#print axioms Theory.Galerkin.scalar_limit
+#print axioms Theory.Galerkin.weak_limit
+#print axioms Theory.Galerkin.Law
+#print axioms Theory.Galerkin.Tests
+#print axioms Theory.Galerkin.Weak
+#print axioms Theory.Galerkin.lip
+#print axioms Theory.Galerkin.difference
+#print axioms Theory.Galerkin.linear_error
+#print axioms Theory.Galerkin.pass
+#print axioms Theory.Galerkin.compression
+#print axioms Theory.Galerkin.apply
+#print axioms Theory.Galerkin.regular
+#print axioms Theory.Galerkin.pairing
+#print axioms Theory.Galerkin.skew
+#print axioms Theory.Galerkin.finite
+#print axioms Theory.Galerkin.conserved
+#print axioms Theory.Galerkin.projected
+#print axioms Theory.Galerkin.initial_test
+#print axioms Theory.Galerkin.batch
+#print axioms Theory.Galerkin.exists_weak
+#print axioms Theory.Galerkin.integrate
+#print axioms Theory.Galerkin.chain
+#print axioms Theory.Galerkin.UniformTests
+#print axioms Theory.Galerkin.Bounded
+#print axioms Theory.Galerkin.Weak.repeated
+#print axioms Theory.Galerkin.Weak.sub
+#print axioms Theory.Galerkin.Bounded.sub
+#print axioms Theory.Galerkin.Weak.trivial
+#print axioms Theory.Galerkin.Weak.unique
+#print axioms Theory.Galerkin.Weak.add
+#print axioms Theory.Galerkin.Weak.smul
+#print axioms Theory.Galerkin.Bounded.add
+#print axioms Theory.Galerkin.Bounded.smul
+#print axioms Theory.Galerkin.Weak.strong
+#print axioms Theory.Galerkin.System
+#print axioms Theory.Galerkin.System.motion
+#print axioms Theory.Galerkin.System.initial
+#print axioms Theory.Galerkin.System.weak
+#print axioms Theory.Galerkin.System.short
+#print axioms Theory.Galerkin.System.bounded
+#print axioms Theory.Galerkin.System.identify
+#print axioms Theory.Galerkin.System.compose
+#print axioms Theory.Galerkin.System.norm
+#print axioms Theory.Galerkin.System.evolve
+#print axioms Theory.Galerkin.System.strong
+#print axioms Theory.Galerkin.System.composable

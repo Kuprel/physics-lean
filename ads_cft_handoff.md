@@ -1,11 +1,455 @@
 # AdS/CFT (U23) handoff
 
-Updated 2026-12-21 UTC. Claude covered the work through 7o.
+Updated 2026-12-22 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
-row 7z and the round below on 21 December.
+row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
+moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
+below). Rounds 4 to 8 are lattice Yang–Mills. On 22 December 2026 all code
+and notes in the working tree were committed, and the session moved to
+conductor.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round 8 on 22 December 2026: the mass gap closes as β → ∞
+
+The user asked for "a publishable result". This is the candidate. For every
+ε > 0 there is β₀ such that for all β ≥ β₀ the lattice mass is less than ε, in
+every infinite-volume limit on ℤ⁴ and along every axis. It holds for SU(n)
+with n ≥ 2, and for every compact group with a one-parameter subgroup that
+moves in the representation. Finite groups are excluded. So the correlation
+length diverges, which a continuum limit needs. **Neither U18 nor U23 is
+proved.** There is no rate, no positive lower bound on the mass at large β and
+no continuum limit. The statement and a proof outline are in
+`docs/WilsonStrongCoupling.md`, "The mass tends to zero at weak coupling".
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonFrobenius` | The real inner product on matrices and its invariance under the group. |
+| `WilsonGaussian` | `quadratic`, `quartic`: Gaussian domination for a reflected pair of fields. The direction may depend on the field. |
+| `WilsonCurrent` | `Limit.current`: b·E⟨J′,J⟩ ≤ d Σφ² for a covariant weighted change of links in one time step. `Limit.quartic_face`: b²·E‖ρ(U_p)−1‖⁴ ≤ 48d² for every plaquette. b = β/N, d the real dimension of the matrices. |
+| `WilsonSkew` | `Limit.skew`: a move of finitely many links may depend on all links it does not move. |
+| `WilsonComb`, `WilsonRough` | The gauge of a comb of paths. `Flat R k F`: F is at most C·(roughness)^k. `Flat.mean`: b^(k/2)·E\|F\| ≤ C for k ≤ 4. |
+| `WilsonFlow` | One-parameter subgroups and the first and second differences of a plaquette along them. |
+| `WilsonProbe` | The observable: the largest inner product of a weighted sum of plaquettes with a conjugate of X. `probe_energy` bounds its change in one step. |
+| `WilsonVariance` | `density_square` and `variance`: a lower bound for the variance which does not depend on β. |
+| `WilsonTent` | `data`: the explicit weights, products of tent functions. |
+| `WilsonCritical` | `slow`, `critical`, `mass_vanishes`, and for SU(n) `special_flow`, `special_slow`, `special_critical`. |
+
+- Checks: `CheckWilsonCritical` is new. It also proves `finite_none`,
+  `no_uniform_gap` and `energy_vanishes`. All eleven modules and the check
+  pass with warnings as errors, with standard axioms only. The whole library
+  was not rebuilt, and `check_wilson_frontier.py` was not run.
+- Prior work: a search on 22 December 2026 found no earlier proof that the
+  infinite-volume mass tends to zero for a nonabelian group in four
+  dimensions. Chatterjee's survey (arXiv:1803.01950, Problems 5.1 and 5.2)
+  poses the mass gap and the diverging correlation length as open. Read those
+  two problems again before citing them. A search does not prove novelty.
+
+**Next steps, in order.**
+
+1. The paper draft: statement, proof, relation to prior work, what Lean
+   checks, and what it does not show. Not started.
+2. State the result for `wilsonLaw` in `CheckLatticeMass`, as for rounds 5 to 7.
+3. Optional: the correlation at every distance, Cov(O, O n steps later)
+   > qⁿ Var(O), from positivity of T. Dimensions d ≥ 5 should follow in the
+   same way. In d = 3 the weights must change, because the comb uses the third
+   spatial axis. A power-law rate from exponential moments is a paper idea
+   and has not been checked.
+
+**The move to conductor.** The clone is `~/quantum` on `brett@conductor`.
+Data that is not in git (Erdős certificates, PDFs, CSV files,
+`map/tools/decls.json`) was copied into it. Scratch files are in
+`~/quantum-scratch/ym/`: `thooft/` has the build scripts and logs, `lit/` has
+the preprints used in the search. They are untrusted downloads: run Python on
+them with `-I`. The compiled base for this round is kept in
+`/var/tmp/brett-jepa-ym.uyeYTxdF` (66 MB). Delete it when the work is done.
+To compile module X there, without ssh:
+
+```
+D=/var/tmp/brett-jepa-ym.uyeYTxdF
+cp -p ~/quantum/lean/math/X.lean $D/lanes/base/src/math/
+MAX=6000 $D/bin/bash/jepa $D/remote_lc.sh $D base X
+```
+
+It takes one of three slots, runs at idle priority and treats warnings as
+errors. For a draft, set `OPTS=-DwarningAsError=false`.
+
+### Claude round 7 on 22 December 2026: the Hamiltonian at fixed spacing (committed as `fabf375f`)
+
+The user asked for the next step named in round 6: T is injective on the
+gauge-invariant states for β > 0, which gives H with T = e^(−H). It is done
+for every faithful representation, in every infinite-volume limit and along
+every axis, and also for `wilsonLaw`. **Neither U18 nor U23 is proved**, and
+this gives no positive lower bound on the mass for β > 1/1152. Exact
+statements are in `docs/WilsonStrongCoupling.md`.
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonLayer` | `layer`: on a torus of even side one term of the exponential series of the cut plaquettes gives a nonnegative form, at most n!/βⁿ times the form with the full weight. The constant does not depend on the volume. |
+| `WilsonMoves` | `Limit.move`: multiplying finitely many links by fixed group elements changes a limit state only by the local weight, at every real β and for every limit. `Realizes.renewed`: averaging over links at times ≥ 1 keeps the state of an observable. |
+| `WilsonNull` | `Realizes.null`: if Tψ = 0, then ψ is orthogonal to every later observable times one term of the series. |
+| `WilsonKernel` | `Realizes.kernel`: for β > 0 and a faithful representation, Tψ = 0 exactly when ψ is orthogonal to all gauge-invariant local states. |
+| `PositiveHeat` | Abstract and reusable. `generates_iff`: a positive contraction is e^(−A) for some A exactly when it is injective. `Generates.unique`. `Generates.mass_iff`: T ≤ e^(−m) off a fixed vector exactly when A ≥ m there. `GeneratesOn` is the version for a step that lives on a subspace. Built on `HeatGenerator`. |
+| `WilsonHamiltonian` | `physical` (closed span of the gauge-invariant local states) and, for `RealizesAlong`: `kernel`, `injective_on`, `never_zero` (connected correlations are strictly positive), `hamiltonian` (exactly one H), `energy` (self-adjoint, H ≥ 0, HΩ = 0, lowest energy above the vacuum = lattice mass, unique unitary flow), `energy_le`, `strong_energy`. |
+
+- Changed: `WilsonStrongCoupling` (`special_kernel`, `special_hamiltonian`,
+  `special_energy`; it now imports `WilsonHamiltonian`) and
+  `CheckLatticeMass` (`step_kernel`, `has_hamiltonian`, `lowest_energy`).
+- Checks: `CheckWilsonHamiltonian` is new. It also proves that both
+  hypotheses are needed: `zero_coupling` (β = 0) and
+  `trivial_representation`. It and the four checks that use changed modules
+  pass with warnings as errors, with standard axioms only. The whole library
+  was not rebuilt.
+- Not proved: any bound on the spectrum of T near zero, and a version for
+  representations that are not faithful.
+- Not registered: no map boxes and no `results.tsv` rows.
+- The conductor directory for this round was deleted.
+
+### Claude round 6 on 22 December 2026: the time step is a positive operator (committed as `9db42722`)
+
+The user asked for the third next step named in round 4: positivity of the
+one-step time operator T by reflection through links. It is done, for every
+β ≥ 0. **Neither U18 nor U23 is proved**, and this gives no lower bound on
+the mass for β > 1/1152. Exact statements are in
+`docs/WilsonStrongCoupling.md`.
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonMidplane` | `positive`: on a periodic lattice of side 2H the Wilson law is reflection positive in the planes halfway between the times 0, 1 and H, H+1, for β ≥ 0. Each cut link is split into a product of two Haar variables, so no gauge fixing is needed. |
+| `PositiveStep` | Abstract facts for a positive contraction T that fixes a unit vector: square root, log-convex correlations, `one_step` and `gap_iff` (a gap is seen after one step), spectrum in [0,1], real powers `flow` with the same gap. Reusable. |
+| `WilsonPositive` | `Realizes.positive_iff`: T is positive exactly when the state is reflection positive in the plane between two time slices. `RealizesAlong.positive`: T is positive in every limit, along every axis, at every β ≥ 0. Also `gap_step`, `effective_mass`, `spectrum_real`, `real_time`. |
+| `WilsonSector` | `Limit.regauge`: every limit is gauge invariant. `Realizes.averaged`: T maps every local state to a gauge-invariant local state. `RealizesAlong.gauge_mass` (every real β): the lattice mass is the mass of the gauge-invariant states. `RealizesAlong.gauge_step` (β ≥ 0): it is at least m exactly when every gauge-invariant local observable has G(1) ≤ e^(−m) G(0). |
+
+- Changed: `WilsonHalfSpace` (steps of the proof of `gap_iff` are now named
+  lemmas; no statement changed), `WilsonStrongCoupling` (`special_positive`,
+  `special_one_step`), `CheckLatticeMass` (`gauge_mass`, `positive_step`,
+  `one_step` for `wilsonLaw`).
+- Checks: `CheckWilsonPositive` is new. It and the three checks that use
+  changed modules (`CheckLatticeMass`, `CheckWilsonMassBound`,
+  `CheckWilsonStrongCoupling`) pass with warnings as errors, with standard
+  axioms only. The whole library was not rebuilt.
+- Left open then: T is injective on the gauge-invariant states for β > 0.
+  Round 7 proves it.
+- Literature: arXiv 2606.19362 (Faizal, Shabir) claims a continuum SU(N)
+  theory with a gap. Claude read only the steps that carry the gap between
+  scales. Theorems 5.4 and 11.1 treat blocking to a coarser lattice,
+  a_(k+1) = b·a_k, and need e^(a_k) bounded along the flow. The continuum
+  limit there uses a_k = b^(−k)·a_0. As written that is not a route to U18.
+- Not registered: no map boxes and no `results.tsv` rows.
+- The conductor directory for this round was deleted.
+
+### Claude round 5 on 21–22 December 2026: the lattice mass is finite (committed as `61a35994`)
+
+The user asked for the two next steps named in round 4: a finite gap for
+β > 0, then the same results for the public `wilsonLaw`. Both are done.
+**Neither U18 nor U23 is proved.** Exact statements are in
+`docs/WilsonStrongCoupling.md`.
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonPair` | Two squares coupled along time, as an integral over eight group elements. `tube_floor`: their characters have correlation at least e^(−4β)(β⁴/24)(2N)⁻⁶·variance². |
+| `WilsonPairVariance` | `variance_ge`: the normalized real trace of any nontrivial N-dimensional unitary representation has Haar variance ≥ 1/(2N²). |
+| `WilsonPairTorus` | `torus_tube`: exact identity on every torus of side ≥ 5 at every real β, after the neighbouring plaquette weights are divided out. |
+| `WilsonHalfSpace`, `WilsonLimits` | Transfer operator for any reflective state, `Realizes.gap_iff`, limits of even periodic lattices at every real β (`exists_limit`, `Limit.reflective`). |
+| `WilsonGauge` | `regauge`, `GaugeInvariant`: the dressed squares are gauge invariant. |
+| `WilsonMassBound` | `Realizes.finite_gap`, `Realizes.mass_le`: for β > 0 the lattice mass is finite and ≤ 140β + 4 log(1/β) + log(49152 N¹⁰). Only gauge-invariant local observables are used, so this also bounds the mass of the gauge-invariant states. |
+| `WilsonVacuumAxes` | Limits are invariant under relabeling of the axes. The mass is the same in all four directions (`RealizesAlong.same_mass`). |
+
+- Changed from round 4: `WilsonInfiniteLocal`, `WilsonInfinite` and
+  `WilsonVacuum` now give decay at any rate q ≥ 576β (q = 1/2 before), so
+  the mass is ≥ log(1/β) − log 576 for 0 < β ≤ 1/1152. `WilsonStrongCoupling`
+  has the SU(n) versions (`special_mass_finite`, `special_mass_between`).
+  The main round 4 theorems (`mass_gap`, `cluster`, `area_law`, `special_*`)
+  are unchanged. `local_decay`, `cluster_complex` and `later_decay` now take
+  the rate q.
+- Public law: `lean/checks/CheckLatticeMass.lean` restates everything for
+  `wilsonLaw`, public gauge groups and the public time axis. It is listed in
+  `ROOTS` of `check_wilson_frontier.py`. The finite bound covers every gauge
+  group with more than one element, so every simple one. `special n` is
+  SU(n+1) as a public `GaugeGroup`.
+- Checks: `CheckWilsonMassBound`, `CheckWilsonStrongCoupling`,
+  `CheckWilsonMirror`, `CheckLatticeMass`. All modules and checks pass with
+  warnings as errors on conductor. The whole library was not rebuilt.
+- Module names `WilsonTube` and `WilsonAxes` were already taken by unrelated
+  files. Look for a free name before adding a `Wilson*` module.
+- Still not proved: a lower bound on the mass for β > 1/1152, and anything
+  about β → ∞. The upper bound grows with β, so it says nothing about the mass
+  in physical units.
+- Not registered: no map boxes and no `results.tsv` rows.
+- The conductor directory for this round was deleted. The public modules
+  compile there in about three minutes from the pinned checkout with
+  `matching.py`, using the flags in `check_wilson_frontier.py`.
+
+### Claude round 4 on 21 December 2026: strong-coupling Yang–Mills (committed as `ae79476e`)
+
+The user asked to continue toward U18 or U23, proving theorems along the way.
+**Neither U18 nor U23 is proved.** What landed is the strong-coupling lattice
+theory, for the actual Wilson measure in four dimensions with
+0 ≤ β ≤ 1/1152. See `docs/WilsonStrongCoupling.md` for exact statements.
+
+| Module (`lean/math/`) | Content |
+|---|---|
+| `WilsonSlabs`, `WilsonAreaLaw` | Area law on periodic lattices, uniform in the volume. `loop_reduction` holds at every real β and reduces the area law to a two-link correlation in one slab. |
+| `WilsonInfiniteLocal`, `WilsonInfinite` | Infinite-volume state on ℤ⁴: exists, unique (single-link conditional equations), translation invariant, clusters like 2⁻ⁿ. |
+| `WilsonMirror` | Site-reflection positivity of the periodic law at every real β, even side. |
+| `ReflectionGap` | Abstract step: positive form + symmetric step + decay with any prefactor gives a self-adjoint contraction with a gap. Reusable. |
+| `WilsonVacuum` | `mass_gap`: transfer operator with norm ≤ 1/2 off the vacuum. |
+| `WilsonStrongCoupling` | Area law on ℤ⁴, and both results for SU(n), n ≥ 2, in the defining representation. |
+
+- Checks: `CheckWilsonMirror`, `CheckWilsonStrongCoupling` (28 theorems,
+  standard axioms only). All eight modules pass with warnings as errors.
+  Imports were added to `All.lean`, but the whole library was not rebuilt.
+- Not registered: no map boxes and no `results.tsv` rows.
+- The three next theorems named here were proved in rounds 5 and 6.
+- What still blocks U18 is unchanged: an estimate that is uniform as β → ∞ on
+  a matched run. Nothing in this round helps with that crossover.
+- The conductor directory for this round was deleted.
+
+### Claude round 3 on 21 December 2026: U1 and U2 searches (stopped, not committed)
+
+The user asked to "try to get to proving U1–U32, any of them" and said U6
+is already proved. Every other target is a recognised open problem. Only
+three have a finite witness that a computer could find: U1 (a better
+protocol), U2 (a violating state) and U3 (a distilling vector, believed not
+to exist). Claude tried U1 and U2. **Nothing was solved.** The user then
+asked to stop gracefully. All jobs were stopped, and the conductor directory
+`/var/tmp/brett-jepa-u1.SHaAt8r5` was deleted (no process left).
+
+- **U1.** Code, method, validation and results are in `work/u1-magic/README.md`
+  (untracked). Every stabilizer protocol is an (n+1)-qubit graph state up to
+  local Cliffords, with 8 corner states per input. The search is exact over
+  all LC orbits of connected graphs up to 10 vertices (n ≤ 9 inputs,
+  4.1·10⁹ cases), with arithmetic in ℤ[√7]. Nothing beats 3/√7. The value is
+  reached only by the pass-through (n=1), the five-qubit code (n=5) and their
+  composition (n=9). Annealing for 10–15 inputs found nothing better either. A
+  hub-with-leaves family approaches 3/√7 from below; its limit is the
+  pass-through. The literature had covered all 5-qubit codes, some 7-qubit
+  codes and GF(4)-linear codes below 20 qubits. The negative direction (no
+  protocol at any n) is the real open problem. A one-qubit induction fails
+  because ρ_T(ε₅) = t Σ_P Π_P⁺ − (3t−1) I/2 has a negative weight.
+- **U2.** A gradient search (`work/u1-magic/zy.py`) of ZY/I(A:B) over
+  four-party qubit and 3·2·2·3 states found no violation (110 restarts, all
+  ≈ 0). Preprints arXiv:2612.03820 and 2612.06097 (December 2026) violate
+  the five-party conditioned inequality. They say the four-party case is open,
+  and that duality constructions cannot reach four parties.
+- Tooling notes: compiling and running the downloaded nauty source was
+  refused by the permission classifier, so `lcgen.c` has its own isomorphism
+  test. Zsh does not split `$var` into words. Use bash for argument loops.
+
+### Claude round 2 on 21 December 2026 (done, committed on 22 December)
+
+After the first round the user said "Try harder", switched the session
+to Fable 5.2 and turned ultracode on (it is off again). Three
+multi-agent workflows and several single agents ran. The user later
+asked for speed, so compiles ran three at a time and late agents ran at
+effort high. Four results landed. **No open target is solved.**
+It was committed on 22 December 2026, when the session moved to conductor.
+
+**1. U32: an exact solution other than empty space**
+(`lean/math/AdSAnalyticEvolution.lean`, namespace `Theory.AdSAnalytic`;
+page `docs/AdSAnalyticSolution.md`; one sentence in `ROADMAP.md`).
+U32 (`UnsolvedTargets.nonlinearAdSConcentration`) is the only closed
+proposition among U23–U32. Before this round Lean had no solution of
+its system except the vacuum, which satisfies the statement only for
+ε > 1 (there A = 1 everywhere).
+
+- `exists_nontrivial_evolution (k) (hε : 0 < ε)`: there are T > 0 and
+  an `Evolution` with `solves T`, `small k ε` and A(T, x) < 1 at some
+  interior x. No hypotheses.
+- `concentration_of_one_le (k) (hε : 1 ≤ ε)`: U32's statement holds for
+  every ε ≥ 1. The case ε = 1 is new.
+- `concentration_iff`: U32 is equivalent to its restriction to
+  0 < ε < 1. That range is the instability conjecture of Bizoń and
+  Rostworowski and **stays open**. The solution lives for a short time
+  (|t| < 1/60000) and says nothing about long-time dynamics.
+
+Method: Cauchy–Kovalevskaya in a regular variable. With y = sin²x,
+φ = cos⁴x·Ψ, velocity = cos⁴x·X, g = (1−y)Ψ_y − 2Ψ,
+e = (1−y)³(4y g² + (1−y)X²), a = A e^(−δ) the system is Ψ_t = aX,
+X_t = 8ag + 4y(ag)_y, δ_y = −e/2,
+y(1−y)A_y = (1+y)(1−A) − y(1−y)Ae/2, with polynomial coefficients and
+no singular point at y = 0 or y = 1. Data Ψ = c, X = 0 (the lowest
+mode). The chain, 30 modules:
+
+| Step | Modules | Content |
+|---|---|---|
+| Definitions | `AdSRegularSystem`, `DoubleSeries`, `DoubleSeriesOps` | The regular system `Fields.Solves τ r`; `Formal := PowerSeries (PowerSeries ℝ)`. |
+| Back to the target | `AdSRegularSlices`, `AdSRegularInitial`, `AdSRegularEvolution` | A solution of the regular system on a box gives an `Evolution` with `solves T` (`evolution_solves`), a smooth cutoff outside the box (`exists_cutoff`), smallness and A < 1 from the data (`lt_one_of_data`). |
+| Formal solution | `AdSSeriesAlgebra`, `AdSSeriesExp`, `AdSSeriesSystem`, `AdSSeriesCausal`, `AdSSeriesSolution` | Namespace `Theory.AdSSeries`: `psi c`, `chi c`, `A`, `δ` as double power series by recursion on the order in t; `psi_equation`, `chi_equation`, `solution_unique`. |
+| Weighted norms | `DoubleSeriesTameWeights`, `DoubleSeriesNorm`, `DoubleSeriesNormOps`, `DoubleSeriesTame`, `DoubleSeriesTameOps`, `DoubleSeriesTameCausal`, `DoubleSeriesTameStep` | Namespace `Theory.DoubleSeries`: `nrm ρ m U`, `Tame K ρ₀ B M U` (order m in t bounded by B Kᵐ/((m+1)²(ρ₀−ρ)ᵐ) on every radius ρ < ρ₀), loss of one derivative, `Tame.step_of_dt` (needs 4C ≤ BK), `converges_of_tame`. |
+| Convergence | `AdSConvergeDerived`, `AdSConvergeStep`, `AdSConvergeSolution` | Namespace `Theory.AdSConverge`: `hyp_all` for |c| ≤ 1/400000 with K = 60000 and ρ₀ = 4; `convergentSolution` with τ = 1/60000, radius 2 in y, and |coeff (1−A) m n| ≤ (1/400)·30000ᵐ·(1/2)ⁿ. |
+| Series to functions | `DoubleSeriesEvalSum`, `DoubleSeriesEvalMul`, `DoubleSeriesEvalDeriv`, `DoubleSeriesEvalSmooth`, `DoubleSeriesEvalCalculus` | Namespace `Theory.DoubleSeriesEval`: `evalCalculus τ r : Theory.AdSAnalytic.EvalCalculus τ r` (sums, products, exponential, both derivatives and smoothness of convergent double series). |
+| Assembly | `AdSAnalyticCalculus`, `AdSAnalyticSolves`, `AdSAnalyticAssembly`, `AdSAnalyticEvolution` | `ConvergentSolution` and `EvalCalculus` are structures, so the last file is three short applications. |
+
+Checks: `CheckAdSRegularEvolution`, `CheckAdSSeries`,
+`CheckDoubleSeriesTame`, `CheckAdSConverge`,
+`CheckAdSAnalyticEvolution` (restates the three theorems with root
+names `_root_.UnsolvedTargets…`, including the ε = 1 instance).
+
+**2. U23 row 7aa: every order of the SU(N) torus expansion**
+(`EuclideanWordTorusOrdersPoly`, `EuclideanWordTorusOrders`,
+`EuclideanWordTorusSeries`; check `CheckEuclideanWordTorusOrders`).
+`coefSU j t` is the sum over pairs of diagrams of
+exp(−t(|λ|+|μ|)/2)·`orderPoly t (c(λ)+c(μ)) (|λ|−|μ|) j`, where
+`orderPoly` is the coefficient of zʲ in exp(−tcz + te²z²/2).
+`torusZSU_orders` (N^h times the remainder after h terms tends to
+`coefSU h t`), `torusZSU_orders_bound` (remainder ≤ K/N^h for all
+N ≥ 1), `coefSU_zero`, `coefSU_two = torusCorrection`, `coefSU_odd`,
+`torusZSU_evenExpansion`, which is the predicate
+`UnsolvedTargets.Infrared.evenExpansion` that U28 states for Wilson
+loops in four dimensions. U28 itself is not addressed. The expansion
+is asymptotic; no convergence in 1/N is claimed.
+
+**3. U23 row 7ab: branched covers of the torus without characters**
+(19 modules `EuclideanWordHurwitz*`, `EuclideanWordBranchedCovers`,
+`EuclideanWordBranchedCoversSeries`; seven check files
+`CheckEuclideanWordHurwitz*`, `CheckEuclideanWordBranchedCovers`).
+`Hurwitz.coverCount n k` counts tuples (a, b, τ₁…τ_k) in S_n with every
+τᵢ a transposition and a b a⁻¹ b⁻¹ τ₁⋯τ_k = 1.
+`coverCount_eq (n k)`: it equals n!·∑ over diagrams with n boxes of
+content^k, for all n and k, with no hypotheses. The textbook proof
+uses the characters of S_n, which Mathlib lacks. This one does not:
+
+- `coverCount_eq_trace` (`…HurwitzCount`, `…CountPairs`): the count is
+  n! times the trace of the k-th power of "sum over the products with
+  all transpositions" on class functions;
+- `cutJoin N n : CutJoin N n` (`…CutJoinSums/Poly/Matrix/Trace`,
+  `…CutJoin`): multiplied by the Vandermonde product, that operator is
+  diagonal on monomials;
+- `independent n : Independent n` (`…Orbits`, `…Independent`,
+  `…IndependentPowerSums`): the products of power sums are independent;
+- `trace_swapOpClass_pow` (`…Diagrams`, `…Alternating`,
+  `…SpectrumCount`, `…SpectrumMap`, `…Spectrum`): hence the trace is
+  the sum of content^k.
+
+Corollaries: `factorial_dvd_coverCount`, `coverCount_zero`,
+`card_commute_eq_factorial_mul_card_diagrams`, `coverCount_odd`,
+`coverCount_two`, and in the series file `torusCorrection_eq_covers`
+(the content term of the 1/N² coefficient of row 7z as a generating
+function of covers with two branch points).
+
+**4. U23 row 7ac: the Gross–Taylor form of every coefficient**
+(`EuclideanWordTorusGrossTaylor`; check
+`CheckEuclideanWordTorusGrossTaylor`). With
+`branchedWeight n k = coverCount n k / n!`, `coefSU_eq_covers`:
+for t > 0 and every j, `coefSU j t` is the convergent sum over (n, m)
+of exp(−t/2)^(n+m)·`sheetCoef t j n m`, where `sheetCoef` is a finite
+sum over l with 2l ≤ j, k = j − 2l, of
+(t(n−m)²/2)^l/l!·(−t)^k/k!·∑ᵢ C(k,i)·w(n,i)·w(m,k−i).
+`sheetCoef_odd`: odd orders vanish at each (n, m). The expansion is
+restated with these coefficients (`torusZSU_orders_covers`,
+`torusZSU_even_bound_covers`, `torusZSU_evenExpansion_covers`).
+
+**Not proved in rows 7aa–7ac.** Migdal's formula stays an input.
+`coverCount` counts tuples of permutations; the passage to covering
+maps of the torus is proved only without branch points (rows 7p, 7q).
+The connected covers (the free energy), a geometric reading of the
+(n−m)² insertions, U(N), the sphere and higher genus are open.
+
+**Verification by Claude, from the installed files, on conductor,
+with warnings as errors.** U32: 30 modules and 5 checks, all exit 0,
+152 axiom reports. Rows 7aa and 7ab: 22 modules and 8 checks, all
+exit 0, 97 reports. Row 7ac: 1 module and 1 check, exit 0, 16 reports.
+Every report lists only `propext`, `Classical.choice`, `Quot.sound`.
+A text scan of the 53 modules and their checks found no `sorry`,
+`axiom`, `native_decide`, `unsafe`, `opaque` or `implemented_by`, no
+option other than `autoImplicit false`, and two local instances (a
+`HasAntidiagonal` instance with its proof field in
+`DoubleSeriesEvalSum`, and `open scoped Classical in` in the Hurwitz
+definitions). A name scan found no clash between the 944 public
+declarations of the 53 modules and the other modules of `lean/math`.
+`All.lean` itself was not compiled. The sources in the compile base
+equalled the repository before the comment fixes described next.
+
+**Independent verifier agents** then passed both U23 lanes. All
+orders: recompile, axiom reports for all 53 public declarations, the
+expansion checked in 80-digit arithmetic to order 8 at t = 3 and
+t = 11/2. Cover count: recompile, 351 axiom reports, a negative
+control (a false value, an unused hypothesis and a `sorry` were each
+rejected), the count by enumeration for n, k ≤ 4 and by convolution
+for n, k ≤ 6, `CutJoin` for 17 pairs (N, n). Their wording remarks
+were applied to five comments (the Hurwitz definition files and
+`EuclideanWordBranchedCovers` now say that the tuples are not
+identified with covering maps; `EuclideanWordTorusCorrection` and
+`CheckEuclideanWordTorusOrders` point to the new modules), and the 35
+affected files were recompiled once more: all exit 0, 124
+axiom reports, standard axioms only. The U32 chain had no separate
+verifier agent, because its workflow was stopped once the parts
+existed. Its check is Claude's recompile, the statements pinned to the
+root names of `UnsolvedTargets` in the check file, and a reading of the
+target's definitions.
+
+**Minor points left as they are** (from the cover-count verifier).
+`trace_swapOpClass_pow` keeps `CutJoin n n` and `Independent n` as
+hypotheses although both are theorems now; `coverCount_eq` discharges
+them. Two helper lemmas are proved twice in different namespaces
+(`CutJoinProof.euler_monomial` and `Spectrum.euler_monomial`;
+`CutJoinProof.mem_swaps_iff` and `mem_swaps`). The short name
+`Hurwitz.independent` also exists as `Theory.EuclideanWord.independent`
+in `EuclideanWordCutoffs`; use full names when both namespaces are
+open. Attributions in module headers (Frobenius, Hurwitz, Goulden and
+Jackson, Dijkgraaf, Gross and Taylor) were written from memory and
+not checked against the papers.
+
+**Docs written.** `docs/AdSAnalyticSolution.md` (new); three sections
+at the end of `docs/EuclideanWord.md` ("Every order on the torus",
+"Counting branched covers without characters", "Every coefficient
+counts pairs of covers"); rows 7aa, 7ab, 7ac in `docs/U23Roadmap.md`;
+one sentence on U32 in `ROADMAP.md`.
+
+**`All.lean`.** The 53 modules are imported at their alphabetical
+positions. During the round another session sorted the whole file and
+removed the imports of about 88 modules it deleted; those hunks are
+not Claude's. If a commit is requested, stage only the 53 added lines
+(a patch with `git apply --cached`), and stage the files of this round
+by explicit path: the 53 modules, the 14 new check files, the comment
+change in `lean/math/EuclideanWordTorusCorrection.lean`,
+`docs/AdSAnalyticSolution.md` and this file. `docs/EuclideanWord.md`,
+`docs/U23Roadmap.md` and `ROADMAP.md` also carry one-line hunks of
+other sessions (EuclideanWord line 410; U23Roadmap lines 112, 115,
+126, 220; ROADMAP lines 146–910). Stage only this round's hunks there:
+the last three sections of EuclideanWord and the sentence before them,
+rows 7z–7ac, and the U32 sentence after "Neither touches the gauge
+theories the targets name."
+
+**Not done.** No commit. No `lean/results.tsv` code, no proof-map box,
+no artifact republished (another session edits those files).
+`docs/U23Roadmap.md` has two links to `BMNBESIdentification.lean` and
+`BMNDiagramPrediction.lean`, which another session deleted from the
+working tree; that is its work in progress.
+
+**What could come next.** For U32 nothing short of long-time control:
+the statement for 0 < ε < 1 asks for concentration at late times, and
+this construction gives a short time only. For U23: the connected
+covers (logarithm of the generating function, the free energy
+F₁ = −log φ and its 1/N² correction), the U(N) theory with its charge,
+the monodromy correspondence for branched covers (needs covering-space
+theory with punctures), and the sphere (Douglas–Kazakov).
+
+**Lessons for the next multi-agent round.**
+- State interfaces as structures (`EvalCalculus`, `ConvergentSolution`,
+  `CutJoin`, `Independent`) and let each agent prove one against the
+  others as hypotheses. The final assembly is then a few lines, and
+  slow lanes do not block fast ones.
+- A single agent with a narrow brief and effort high finished each U32
+  part in about twenty minutes. The broad workflow lanes took hours.
+- Give every agent its own namespace when two might prove similar
+  lemmas (`Theory.DoubleSeries` and `Theory.DoubleSeriesEval`).
+- A shared compile base must be refreshed when an installed file
+  changes: a stale compiled copy of `EuclideanWordHurwitzCount` kept an
+  old lemma name and clashed with a later module. Compare checksums of
+  the base against the repository before the final recompile.
+- zsh does not split an unquoted variable into words. Put lists in a
+  file and use `$(cat file)`, or run the script with bash.
+
+**Infrastructure.** The conductor directory of this round
+(`/var/tmp/brett-jepa-u23.qrpxN2wZ`, peak about 340 MB) was deleted at
+the end, with no process left. The helper
+scripts lived in the session scratch folder and are gone with it. The
+rules are in "Compiling Lean on conductor" below: idle priority, one
+thread per compile, processes named `jepa`, at most three compiles at
+once (the user agreed to three on 21 December).
 
 ### Claude round on 21 December 2026 (done)
 
@@ -14,7 +458,8 @@ agent proved each and an independent agent rechecked it. Claude then
 recompiled every installed file verbatim on conductor: all exit 0, and
 every axiom report lists only propext, Classical.choice and Quot.sound.
 **None of them solves an open target.** They were committed on main on
-21 December 2026, with no `lean/results.tsv` code or proof-map box.
+21 December 2026 as `ff4ef50e` and pushed to `origin/main` at the
+user's request, with no `lean/results.tsv` code or proof-map box.
 `docs/EuclideanWord.md` has never been committed and still is not.
 
 1. **U27 witness** (`math.GaussianString`, `GaussianStringCot`,
@@ -1026,6 +1471,8 @@ Compile on `brett@conductor`, not locally, because it is faster. The rules there
 - The user has training on conductor. Run each build with `nice -n 19 ionice -c 3 chrt -i 0`,
   `LEAN_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, Lean `-j1`, make `-j1` and a serial flock in the private
   directory. These settings supersede the historical parallel settings below.
+- On 2026-12-21 the user agreed to up to three compiles at once when a round is slow (three slot
+  locks instead of one flock). Each compile keeps the idle priority and one thread.
 - On 2026-12-21 the user raised the scratch allowance for this work
   on conductor to 8 GB on `/var`. Keep the private directory below
   that limit and delete it after verification.
@@ -1451,7 +1898,22 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
   shows that N²(Z_N − Z_∞) tends to the positive coefficient `torusCorrection`.
   `torusCorrection_closed` writes it as t²P∑c(λ)²q^|λ| + tP²∑nσ(n)qⁿ, with q = e^(−t/2) and
   P = ∑q^|λ|. The exact summand holds when 8(|λ| + |μ|) ≤ N, and a Tannery argument controls the
-  rest. Branch points, the sphere and higher genus remain open.
+  rest. The sphere and higher genus remain open.
+
+- **7aa. Every order on the torus (done 2026-12-21).** `torusZSU_orders` expands the
+  SU(N) torus partition function to every order in 1/N with coefficients `coefSU j t` and a remainder
+  at most K/N^h. Odd coefficients vanish (`coefSU_odd`), so `torusZSU_evenExpansion` gives the
+  predicate `Infrared.evenExpansion`. The expansion is asymptotic.
+
+- **7ab. Branched covers without characters (done 2026-12-21).** `coverCount_eq`:
+  the number of (a, b, τ₁…τ_k) in S_n with a b a⁻¹ b⁻¹ τ₁⋯τ_k = 1 is n!·∑ content^k over the
+  diagrams with n boxes. The proof uses a trace on class functions, the cut-and-join identity with
+  the Vandermonde product and the independence of power-sum products. `torusCorrection_eq_covers`
+  reads the content term of row 7z as covers with two branch points. Tuples are counted, not maps.
+
+- **7ac. Gross–Taylor form (done 2026-12-21).** `coefSU_eq_covers`: every `coefSU j t`
+  is a convergent sum over pairs of sheet numbers of products of weighted cover counts
+  (`sheetCoef`), with insertions weighted by t(n−m)²/2. Connected covers and U(N) remain open.
 
 ## Completed benchmarks and the new open problems
 
@@ -2015,7 +2477,9 @@ from the sibling serves as an axiom here.
   This gives an equivalence at the U31 rate. No access to such
   independent fugacities or windowed readings in the physical index
   is assumed or proved.
-  For U32, `AdSPartial`, `AdSScalarMass` and `AdSConstraintFlow` derive the
+  For U32, `AdSAnalyticEvolution` (2026-12-21) constructs an exact solution other than the vacuum,
+  proves the statement for ε ≥ 1 and shows U32 equivalent to its restriction to 0 < ε < 1.
+  Everything below is about that open range. `AdSPartial`, `AdSScalarMass` and `AdSConstraintFlow` derive the
   radial mass and the time constraint from the four equations. The mass is
   m = (1−A) sin² x / cos⁴ x. Its radial derivative is nonnegative and the
   integrating factor exp(−δ) makes the time-constraint defect constant in x.
@@ -2088,7 +2552,7 @@ from the sibling serves as an axiom here.
 
 ## Bookkeeping not done yet
 
-- Rows 7c–7z and the 21 December witnesses have no `lean/results.tsv` code and no proof-map box, because another session edits those files. The
+- Rows 7c–7ac, the 21 December witnesses and the exact U32 solution have no `lean/results.tsv` code and no proof-map box, because another session edits those files. The
   proposed box for 7c is "Stable smooth responses", next to `euclidean-reconstruction` in `map/data-4.js`.
 - The two public artifacts (the proof map and the main page) were not republished, because this session's artifact
   connector could not find them.
@@ -2110,8 +2574,10 @@ Each comes with an honest assessment.
     torus majorant. For each exceptional family, sum over determinant twists with a Gaussian majorant.
     The normalized U(N) logarithm should have the SU(N) coefficient after subtracting log θ(t).
   - Done as row 7z on 2026-12-21: the 1/N term on the torus vanishes and the 1/N² coefficient is explicit.
-  - Branch points and 1/N corrections need S_n characters, which Mathlib lacks. The sphere (the Douglas–Kazakov
-    transition at area π²) needs an equilibrium-measure analysis. Both are hard.
+  - Done as rows 7aa–7ac on 2026-12-21: every order on the torus, and branch points counted without S_n
+    characters (cut-and-join instead). Still open here: connected covers (the free energy), U(N), and covering
+    maps with branch points instead of tuples of permutations. The sphere (the Douglas–Kazakov transition at
+    area π²) needs an equilibrium-measure analysis and is hard.
   - The U(N) fermion dictionary (Slater determinants of winding kernels) needs the Weyl integration formula for
     U(N), which is not in Mathlib.
   - A torus partition function from the lattice needs uniform tail bounds on the Bessel ratios: 1 − r_m ≥ c m²/β
