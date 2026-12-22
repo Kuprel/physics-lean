@@ -5,13 +5,17 @@ import math.WilsonStrongCoupling
 # The lattice mass and the area law for the public Wilson law
 
 `wilsonLaw` is the law on periodic lattices from which the public statement of U18 builds
-its continuum limits. The results of `math.WilsonMassBound`, `math.WilsonVacuumAxes` and
-`math.WilsonStrongCoupling` are stated here for that law, for the public gauge groups and
+its continuum limits. The results of `math.WilsonMassBound`, `math.WilsonVacuumAxes`,
+`math.WilsonPositive`, `math.WilsonSector` and `math.WilsonStrongCoupling` are stated here
+for that law, for the public gauge groups and
 with time along the public time axis.
 
 * `exists_infinite`, `exists_transfer`: at every real β the laws on lattices of even side
   have an infinite-volume limit, and every limit has a transfer operator.
 * `same_mass`: the lattice mass of a limit is the same in all four directions.
+* `gauge_mass`: it is the mass of the gauge invariant states.
+* `positive_step`, `one_step`: at every β ≥ 0 one step in time is a positive operator, and the
+  lattice mass is decided by one time step of gauge invariant local observables.
 * `finite_mass`: for every gauge group with more than one element, in particular every simple
   one (`simple_nontrivial`), and every β > 0 the lattice mass is finite, with an explicit
   bound.
@@ -94,7 +98,7 @@ theorem moves [Nontrivial g.image] : ∃ u, (colour g).ρ u ≠ 1 := by
 /-! ## The transfer operator and the lattice mass -/
 
 section
-open WilsonVacuum (HalfAlong RealizesAlong oneAlong GaugeInvariant)
+open WilsonVacuum (HalfAlong RealizesAlong oneAlong GaugeInvariant connectedAlong)
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ}
   {P : Measure (Edge → g.image)}
 
@@ -126,6 +130,29 @@ theorem same_mass (h : InfiniteVolume g ν β P) {a b : Axis} {H K : Type} [Norm
 
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {vec : HalfAlong g.image timeAxis →ₗ[ℂ] H} {T : H →L[ℂ] H}
+
+/-- **The lattice mass is the mass of the gauge invariant states**, at every real β. -/
+theorem gauge_mass (h : InfiniteVolume g ν β P) (r : RealizesAlong timeAxis P vec T) {q : ℝ}
+    (hq : 0 ≤ q) : (∀ ψ, ⟪vec (oneAlong timeAxis),ψ⟫_ℂ = 0 → ‖T ψ‖ ≤ q * ‖ψ‖) ↔
+      ∀ F, GaugeInvariant F.1 → ⟪vec (oneAlong timeAxis),vec F⟫_ℂ = 0 →
+        ‖T (vec F)‖ ≤ q * ‖vec F‖ :=
+  r.gauge_mass (infinite_iff.mp h) hq
+
+/-- **One step in time is a positive operator** for every public gauge group at every β ≥ 0,
+in every infinite-volume limit. -/
+theorem positive_step (hb : 0 ≤ β) (h : InfiniteVolume g ν β P)
+    (r : RealizesAlong timeAxis P vec T) : T.IsPositive :=
+  r.positive (infinite_iff.mp h) hb
+
+/-- **The lattice mass is decided by one time step of gauge invariant local observables.** For
+β ≥ 0 it is at least m if and only if the connected correlation of each of them with its copy
+one step later is at most e^(-m) times the one at separation zero. -/
+theorem one_step (hb : 0 ≤ β) (h : InfiniteVolume g ν β P)
+    (r : RealizesAlong timeAxis P vec T) (m : ℝ) :
+    (∀ ψ, ⟪vec (oneAlong timeAxis),ψ⟫_ℂ = 0 → ‖T ψ‖ ≤ Real.exp (-m) * ‖ψ‖) ↔
+      ∀ F, GaugeInvariant F.1 → (connectedAlong timeAxis P F 1).re ≤
+        Real.exp (-m) * (connectedAlong timeAxis P F 0).re :=
+  r.gauge_step (infinite_iff.mp h) hb (Real.exp_pos _).le
 
 /-- **For every gauge group with more than one element, and every β > 0, the lattice mass is
 finite.** There is a gauge invariant local observable of mean zero whose state survives one
@@ -359,6 +386,11 @@ example (F : C(Edge → g.image,ℂ)) : F ∈ WilsonVacuum.HalfAlong g.image tim
 example (F : WilsonVacuum.HalfAlong g.image timeAxis) (x : Edge → g.image) :
     (WilsonVacuum.laterAlong timeAxis F).1 x =
       F.1 (fun e => x (e.1 + Pi.single timeAxis 1,e.2)) := rfl
+example (P : Measure (Edge → g.image)) (F : WilsonVacuum.HalfAlong g.image timeAxis) (n : ℕ) :
+    WilsonVacuum.connectedAlong timeAxis P F n =
+      ∫ x, conj (F.1 (WilsonVacuum.reflectAlong timeAxis x)) *
+        F.1 (fun e => x (e.1 + Pi.single timeAxis (n:ℤ),e.2)) ∂P -
+      (∫ x, conj (F.1 (WilsonVacuum.reflectAlong timeAxis x)) ∂P) * ∫ x, F.1 x ∂P := rfl
 example {l : ℕ+} (a : Axis) (y : Site l) (n : ℕ) (U : Configuration g l) :
     WilsonAreaLaw.path a y (n+1) U = WilsonAreaLaw.path a y n U * U (y + n • Pi.single a 1,a) :=
   rfl
@@ -375,6 +407,9 @@ end WilsonPublicCheck.LatticeMass
 #print axioms WilsonPublicCheck.LatticeMass.exists_infinite
 #print axioms WilsonPublicCheck.LatticeMass.exists_transfer
 #print axioms WilsonPublicCheck.LatticeMass.same_mass
+#print axioms WilsonPublicCheck.LatticeMass.gauge_mass
+#print axioms WilsonPublicCheck.LatticeMass.positive_step
+#print axioms WilsonPublicCheck.LatticeMass.one_step
 #print axioms WilsonPublicCheck.LatticeMass.finite_mass
 #print axioms WilsonPublicCheck.LatticeMass.mass_between
 #print axioms WilsonPublicCheck.LatticeMass.unique_infinite

@@ -3459,6 +3459,7 @@ import math.PolynomialComparison
 import math.PositiveBraids
 import math.PositiveGenerator
 import math.PositiveProducts
+import math.PositiveStep
 import math.Postselection
 import math.PotentialForm
 import math.PowerCalibration
@@ -4775,6 +4776,7 @@ import math.WilsonMarginal
 import math.WilsonMarkedExchange
 import math.WilsonMass
 import math.WilsonMassBound
+import math.WilsonMidplane
 import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
@@ -4794,6 +4796,7 @@ import math.WilsonPlaneFit
 import math.WilsonPlaneProduct
 import math.WilsonPlaquette
 import math.WilsonPolarization
+import math.WilsonPositive
 import math.WilsonPower
 import math.WilsonPowerBarrier
 import math.WilsonPrediction
@@ -4813,6 +4816,7 @@ import math.WilsonReplica
 import math.WilsonResampling
 import math.WilsonRestoration
 import math.WilsonRigidity
+import math.WilsonSector
 import math.WilsonSelection
 import math.WilsonSeparation
 import math.WilsonShell

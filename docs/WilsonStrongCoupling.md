@@ -1,9 +1,11 @@
 # The lattice mass, and confinement at strong coupling
 
 This page is about Wilson's lattice gauge theory in four dimensions at
-fixed lattice spacing. Three facts are proved in Lean for SU(n) with
+fixed lattice spacing. Four facts are proved in Lean for SU(n) with
 \(n\ge2\):
 
+- for every \(\beta\ge0\) one step in time is a positive operator, and one
+  time step of gauge-invariant observables decides the lattice mass;
 - for every \(\beta>0\) the lattice mass is finite, with an explicit upper
   bound;
 - for \(0\le\beta\le 1/1152\) the infinite lattice theory has a unique vacuum
@@ -11,20 +13,22 @@ fixed lattice spacing. Three facts are proved in Lean for SU(n) with
 - in the same range rectangular Wilson loops obey an area law.
 
 They are also proved for `wilsonLaw`, the law in the
-[public statement](../lean/math/yang-mills/) behind U18. There the two facts
-about the mass hold for every gauge group with more than one element, so for
-every simple one.
+[public statement](../lean/math/yang-mills/) behind U18. There the first fact
+holds for every gauge group. The bound for every \(\beta>0\) and the gap hold
+for every gauge group with more than one element, so for every simple one.
 
 **This does not prove U18.** U18 concerns the continuum theory. There the
 lattice spacing goes to zero and \(\beta\to\infty\). The gap and the area law
 are proved only at the opposite end. The bound for every \(\beta>0\) is an
 upper bound on the mass, so it does not show that the mass is positive when
-\(\beta>1/1152\).
+\(\beta>1/1152\). Positivity of the time step does not show that either.
 
 The results for small \(\beta\) are classical (Osterwalder and Seiler for the
 strong-coupling gap and area law, Durhuus and Fröhlich for the slab
-argument). What is new here is a complete formal proof for the actual
-Wilson measure, with explicit constants.
+argument). Positivity of the time step is classical too
+([Lüscher](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-54/issue-3/Construction-of-a-selfadjoint-strictly-positive-transfer-matrix-for-euclidean/cmp/1103900872.full),
+Osterwalder and Seiler). What is new here is a complete formal proof for the
+actual Wilson measure, with explicit constants.
 
 ## Convention
 
@@ -72,10 +76,84 @@ Time can run along any of the four axes. The mass is the same for all of them
 (`RealizesAlong.same_mass` in
 [`WilsonVacuumAxes`](../lean/math/WilsonVacuumAxes.lean)).
 
-The observables here need not be gauge invariant. Below, the lower bound on
-the mass covers all states, and the upper bound uses only gauge-invariant
-observables. So both bounds also hold for the mass of the gauge-invariant
-states alone.
+The observables here need not be gauge invariant. The mass is the same if
+only gauge-invariant ones are used
+([below](#only-gauge-invariant-states-survive-a-time-step)).
+
+## One step in time is a positive operator
+
+For \(\beta\ge0\) the operator \(T\) is positive: \(\langle\psi,T\psi\rangle\ge0\)
+for every \(\psi\). This holds in every limit and along every axis
+(`RealizesAlong.positive` in
+[`WilsonPositive`](../lean/math/WilsonPositive.lean), and `special_positive`
+for SU(n)).
+
+For a local observable \(F\),
+
+\[
+ \langle F,TF\rangle=\int \overline{F(\theta x)}\,F(\tau x)\,dP(x),
+\]
+
+where \(\tau x\) is the configuration read one time step later. The two factors
+are mirror images in the plane halfway between the times 0 and 1. So \(T\) is
+positive exactly when the state is reflection positive in that plane
+(`Realizes.positive_iff`). On a periodic lattice of side \(2H\) the proof has
+three steps ([`WilsonMidplane`](../lean/math/WilsonMidplane.lean)).
+
+1. The reflection \(t\mapsto1-t\) has two planes. They cut the time links from
+   0 to 1 and those from \(H\) to \(H+1\). Every other link lies on one side.
+2. Write each cut link as a product of two independent Haar variables, one for
+   each side. The weight becomes one factor for each side times
+   \(\exp(-\beta\sum_p(1-\chi(u_pv_p^{-1})))\). The sum runs over the cut
+   plaquettes. Here \(u_p\) depends on one side only, and \(v_p\) is the same
+   function of the mirror image of the other side.
+3. For \(\beta\ge0\) that exponential is a positive definite kernel. So the
+   mean of an observable of one side times its mirror image is nonnegative.
+
+Reflection in a plane of sites, which defines the inner product, works at every
+real \(\beta\). Step 3 uses \(\beta\ge0\).
+
+Let \(G_F(n)\) be the connected correlation of \(F\) with its copy \(n\) steps
+later. For \(\beta\ge0\):
+
+- \(G_F(n)\) is real, nonnegative, decreasing and log-convex in \(n\)
+  (`RealizesAlong.correlations`);
+- so the effective mass \(\log(G_F(n)/G_F(n+1))\), where it is defined, never
+  increases with \(n\), and each of its values is an upper bound for the
+  lattice mass (`RealizesAlong.effective_mass`);
+- the spectrum of \(T\) lies in \([0,1]\). If \(\|T\psi\|\le q\|\psi\|\) for all
+  \(\psi\perp\Omega\), then it lies in \([0,q]\cup\{1\}\)
+  (`Realizes.spectrum_real`);
+- \(T\) has positive powers \(T^s\) for all real \(s>0\), and
+  \(T^{s+t}=T^sT^t\). With the same bound \(q\),
+  \(\|T^s\psi\|\le q^s\|\psi\|\) for all \(\psi\perp\Omega\)
+  (`Realizes.real_time`).
+
+The facts about positive operators behind this list are in
+[`PositiveStep`](../lean/math/PositiveStep.lean).
+
+## Only gauge-invariant states survive a time step
+
+Every limit is gauge invariant, at every real \(\beta\) (`Limit.regauge` in
+[`WilsonSector`](../lean/math/WilsonSector.lean)). Let \(F\) be a local
+observable. Move it one step later and average it over all changes of gauge at
+the later sites. The average is a gauge-invariant local observable, and its
+state is \(TF\) (`Realizes.averaged`). Two criteria follow.
+
+- At every real \(\beta\) the lattice mass is the mass of the gauge-invariant
+  states (`RealizesAlong.gauge_mass`).
+- For \(\beta\ge0\) one time step decides it. The lattice mass is at least
+  \(m\) exactly when \(G_F(1)\le e^{-m}\,G_F(0)\) for every gauge-invariant
+  local observable \(F\) (`RealizesAlong.gauge_step`, and `special_one_step`
+  for SU(n)).
+
+The second criterion turns the gap into an inequality between neighbouring
+times. It does not prove the inequality. For \(\beta>1/1152\) no \(m>0\) is
+known here.
+
+It is also not proved that \(T\) is injective on the gauge-invariant states for
+\(\beta>0\). That is what a Hamiltonian \(H\) with \(T=e^{-H}\) on all of these
+states would need.
 
 ## The mass is finite for every \(\beta>0\)
 
@@ -151,8 +229,7 @@ does not. That step is general and is proved in
 \(q^{-2n}\|T^n\psi\|^2\) with \(a=\|\psi\|^2\), first for observables and then
 for all \(\psi\perp\Omega\) by continuity.
 
-Not proved: that \(T\) is positive, and any lower bound on the mass for
-\(\beta>1/1152\).
+No positive lower bound on the mass is proved for \(\beta>1/1152\).
 
 ## The area law
 
@@ -197,7 +274,11 @@ for `wilsonLaw` and the public gauge groups, with time along the public time
 axis:
 
 - at every real \(\beta\), limits and transfer operators exist
-  (`exists_infinite`, `exists_transfer`);
+  (`exists_infinite`, `exists_transfer`), and the lattice mass is the mass of
+  the gauge-invariant states (`gauge_mass`);
+- at every \(\beta\ge0\) one step in time is a positive operator
+  (`positive_step`), and one time step of gauge-invariant local observables
+  decides the lattice mass (`one_step`);
 - the lattice mass is finite for every gauge group with more than one element
   and every \(\beta>0\), with the bound above (`finite_mass`);
 - for \(0<\beta\le1/1152\) the two-sided bound holds (`mass_between`) and the
@@ -218,7 +299,8 @@ the mass in physical units.
 ## Checks
 
 [`CheckWilsonStrongCoupling`](../lean/checks/CheckWilsonStrongCoupling.lean),
-[`CheckWilsonMassBound`](../lean/checks/CheckWilsonMassBound.lean) and
+[`CheckWilsonMassBound`](../lean/checks/CheckWilsonMassBound.lean),
+[`CheckWilsonPositive`](../lean/checks/CheckWilsonPositive.lean) and
 `CheckLatticeMass` spell out the definitions and list the axioms of the
 theorems. All use only `propext`, `Classical.choice` and `Quot.sound`. The last
 one needs the public definitions and is run by

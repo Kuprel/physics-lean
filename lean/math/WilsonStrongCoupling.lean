@@ -1,5 +1,5 @@
 import math.WilsonAreaLaw
-import math.WilsonVacuumAxes
+import math.WilsonSector
 import math.SpecialHaar
 
 /-!
@@ -13,6 +13,9 @@ operator hold for 0 ≤ β ≤ 1/1152 with no further assumption.
 At every β > 0 the lattice mass is finite, with an explicit upper bound
 (`special_mass_finite`). At strong coupling it lies between two multiples of log(1/β)
 (`special_mass_between`). No positive lower bound is proved for β > 1/1152.
+
+At every β ≥ 0 one step in time is a positive operator (`special_positive`), and the lattice
+mass is decided by one time step of gauge invariant local observables (`special_one_step`).
 
 These are statements about the lattice theory at fixed spacing. They are not the
 continuum theory, which needs β → ∞.
@@ -197,8 +200,23 @@ theorem special_mass_between (h : 2 ≤ n) (hβ : 0 < β) (hs : β ≤ 1/1152)
       m ≤ 140 * β + 4 * Real.log (1/β) + Real.log (49152 * (n:ℝ)^10) :=
   ⟨(r.mass_between l hβ hs (special_moves h)).1,(special_mass_finite h hβ l r).2⟩
 
+/-- **One step in time is a positive operator for SU(n)** at every β ≥ 0, in every
+infinite-volume limit of the periodic lattices and along every axis. -/
+theorem special_positive (hb : 0 ≤ β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) : T.IsPositive := r.positive l hb
+
+/-- **For SU(n) the lattice mass is decided by one time step of gauge invariant local
+observables.** For β ≥ 0 it is at least m if and only if the connected correlation of each of
+them with its copy one step later is at most e^(-m) times the one at separation zero. -/
+theorem special_one_step (hb : 0 ≤ β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) (m : ℝ) :
+    (∀ ψ, ⟪vec (oneAlong a),ψ⟫_ℂ = 0 → ‖T ψ‖ ≤ Real.exp (-m) * ‖ψ‖) ↔
+      ∀ F, GaugeInvariant F.1 → (connectedAlong a P F 1).re ≤
+        Real.exp (-m) * (connectedAlong a P F 0).re :=
+  r.gauge_step l hb (Real.exp_pos _).le
+
 omit [NeZero n] in
-/-- The objects in the last two theorems exist: at every β there is an infinite-volume limit,
+/-- The objects in the last four theorems exist: at every β there is an infinite-volume limit,
 and every limit has a transfer operator in every direction. -/
 theorem special_transfer (β : ℝ) (a : Axis) :
     ∃ P : Measure (Cell → SU n), Limit (defining n) (haar n) β P ∧

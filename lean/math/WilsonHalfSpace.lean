@@ -318,6 +318,45 @@ theorem decay (h : Realizes P vec T) {q : ℝ}
   obtain ⟨C,hC⟩ := d F
   exact ⟨C,fun n => by rw [h.connected_eq]; exact hC n⟩
 
+omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
+theorem step_pow (h : Realizes P vec T) (n : ℕ) (F : Half G) :
+    (T^n) (vec F) = vec ((later^n) F) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ',mul_apply_eq_comp,ih,h.step,← Module.End.mul_apply,← pow_succ']
+
+omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
+theorem fixed_pow (h : Realizes P vec T) (n : ℕ) : (T^n) (vec one) = vec one := by
+  rw [h.step_pow]
+  congr 1
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ,Module.End.mul_apply]; exact ih
+
+/-- The state of an observable with its vacuum part removed. -/
+def _root_.Theory.WilsonVacuum.excite (vec : Half G →ₗ[ℂ] H) (F : Half G) : H :=
+  vec F - ⟪vec one,vec F⟫_ℂ • vec one
+
+omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
+theorem vacuum_self (h : Realizes P vec T) : ⟪vec one,vec one⟫_ℂ = 1 := by
+  rw [inner_self_eq_norm_sq_to_K,h.unit]
+  norm_num
+
+omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
+theorem excite_orth (h : Realizes P vec T) (F : Half G) : ⟪vec one,excite vec F⟫_ℂ = 0 := by
+  rw [excite,inner_sub_right,inner_smul_right,h.vacuum_self,mul_one,sub_self]
+
+omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
+/-- Connected correlations are matrix elements of the powers of T off the vacuum. -/
+theorem connected_excite (h : Realizes P vec T) (F : Half G) (n : ℕ) :
+    connected P F n = ⟪excite vec F,(T^n) (excite vec F)⟫_ℂ := by
+  have m : ⟪vec one,vec ((later^n) F)⟫_ℂ = ⟪vec one,vec F⟫_ℂ := by
+    rw [← h.step_pow,← ReflectionGap.power_symm T h.symm,h.fixed_pow]
+  rw [← h.connected_eq]
+  simp only [excite,map_sub,map_smul,h.fixed_pow,h.step_pow,inner_sub_left,inner_sub_right,
+    inner_smul_left,inner_smul_right,h.vacuum_self,m,inner_conj_symm]
+  ring
+
 omit [IsTopologicalGroup G] [SecondCountableTopology G] [BorelSpace G] in
 /-- **Criterion for a mass gap.** The bound on T away from the vacuum is equivalent to decay
 of the connected correlations of each observable, with any prefactor. -/
@@ -326,35 +365,17 @@ theorem gap_iff (h : Realizes P vec T) {q : ℝ} (hq : 0 ≤ q) :
       ∀ F, ∃ C : ℝ, ∀ n, ‖connected P F n‖ ≤ C * q^n := by
   constructor
   · intro g F
-    let ψ := vec F - ⟪vec one,vec F⟫_ℂ • vec one
-    have ww : ⟪vec one,vec one⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K,h.unit]; norm_num
-    have o : ⟪vec one,ψ⟫_ℂ = 0 := by
-      rw [inner_sub_right,inner_smul_right,ww,mul_one,sub_self]
-    have fixn (n : ℕ) : (T^n) (vec one) = vec one := by
-      induction n with
-      | zero => rfl
-      | succ n ih => rw [pow_succ,mul_apply_eq_comp,h.fixed,ih]
-    have stepn (n : ℕ) : (T^n) (vec F) = vec ((later^n) F) := by
-      induction n with
-      | zero => rfl
-      | succ n ih => rw [pow_succ',mul_apply_eq_comp,ih,h.step,← Module.End.mul_apply,← pow_succ']
+    let ψ := excite vec F
     have b (n : ℕ) : ⟪vec one,(T^n) ψ⟫_ℂ = 0 ∧ ‖(T^n) ψ‖ ≤ q^n * ‖ψ‖ := by
       induction n with
-      | zero => exact ⟨o,by simp⟩
+      | zero => exact ⟨h.excite_orth F,by simp⟩
       | succ n ih =>
         rw [pow_succ',mul_apply_eq_comp]
         refine ⟨by rw [← h.symm,h.fixed,ih.1],(g _ ih.1).trans ?_⟩
         rw [pow_succ',mul_assoc]
         exact mul_le_mul_of_nonneg_left ih.2 hq
     refine ⟨‖ψ‖ * ‖ψ‖,fun n => ?_⟩
-    have e : connected P F n = ⟪ψ,(T^n) ψ⟫_ℂ := by
-      have m : ⟪vec one,vec ((later^n) F)⟫_ℂ = ⟪vec one,vec F⟫_ℂ := by
-        rw [← stepn,← ReflectionGap.power_symm T h.symm,fixn]
-      rw [← h.connected_eq]
-      simp only [ψ,map_sub,map_smul,fixn,stepn,inner_sub_left,inner_sub_right,inner_smul_left,
-        inner_smul_right,ww,m,inner_conj_symm]
-      ring
-    rw [e,mul_assoc,mul_comm ‖ψ‖ (q^n)]
+    rw [h.connected_excite,mul_assoc,mul_comm ‖ψ‖ (q^n)]
     exact (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left (b n).2 (norm_nonneg _))
   intro d
   have fix : later (one : Half G) = one := rfl
