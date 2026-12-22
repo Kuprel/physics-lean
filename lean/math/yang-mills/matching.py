@@ -49,7 +49,7 @@ def prepare(source, build):
     visit("YangMills.PerturbativeMatching")
     manifest = "".join(f"{name} {sha256(modules[name]).hexdigest()}\n" for name in sorted(modules))
     if sha256(manifest.encode()).hexdigest() != DIGEST:
-        raise SystemExit("Unexpected November matching sources. See README.md for the pinned revision.")
+        raise SystemExit("Unexpected November matching sources. See docs/README.md for the pinned revision.")
     for name, raw in modules.items():
         text = raw.decode()
         if name in EDITS:

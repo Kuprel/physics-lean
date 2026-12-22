@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum feedback | Two returns locate the vacuum term and the curvature</title>
+<style>
+:root { color-scheme:light; --paper:#f5f4ee; --ink:#173638; --sub:#516766; --line:#d3dad2; --teal:#006e69; --copper:#a64725; --cream:#fffcf6; --night:#0d262b; --mint:#8fe0c4; --sun:#ffc66b; --code:ui-monospace,SFMono-Regular,Menlo,monospace }
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main {width:min(1180px,93%);margin:auto;padding:24px 0 38px}
+nav,.row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav {border-bottom:1px solid #becac4;padding:0 0 16px;flex-wrap:wrap}
+.brand,.kicker {font:600 11px/1.5 var(--code);letter-spacing:.12em;text-transform:uppercase}
+a {color:var(--teal);text-underline-offset:3px}
+.links {font-size:14px;display:flex;gap:20px;align-items:center}
+h1,h2,h3,p {margin:0}
+h1 {font:normal clamp(34px,4.6vw,60px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.intro {display:flex;justify-content:space-between;align-items:center;padding:28px 0;gap:24px}
+.intro p {max-width:580px;color:var(--sub);font-size:clamp(15px,1.5vw,18px);line-height:1.48}
+h2 {font:normal 26px/1.17 Georgia,serif;letter-spacing:-.025em}
+h3 {font-size:16px}
+p {text-wrap:pretty}
+button,input {font:inherit}
+button {border:1px solid #b4c7bf;background:transparent;color:var(--teal);border-radius:7px;font-weight:550;padding:7px 11px;font-size:13px;cursor:pointer}
+button:hover {background:#e8f0e9}
+:focus-visible {outline:3px solid #eb814b;outline-offset:3px}
+.layout {display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:stretch}
+.panel {background:#fffefb;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.source,.readings,.detail,.foot {padding:22px 24px}
+.source {border-bottom:1px solid var(--line)}
+.note,small {color:var(--sub);font-size:13px;line-height:1.45}
+.note {margin-top:8px}
+.kicker {color:var(--teal);margin-bottom:6px}
+.controls {display:grid;grid-template-columns:1fr;gap:15px;margin-top:19px}
+label {display:flex;justify-content:space-between;gap:4px;align-items:baseline;font-weight:530;font-size:14px}
+output {font:600 13px var(--code);color:var(--teal)}
+input[type=range] {display:block;accent-color:var(--teal);width:100%;cursor:pointer;height:20px;margin:5px 0 0}
+.presets {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+table {border-collapse:collapse;width:100%;margin-top:12px;font-size:14px}
+th,td {text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th {font-weight:550;color:var(--sub);font-size:13px}
+td.num {font-family:var(--code)}
+.skycard {background:var(--night);color:#edf9f4;border:0;display:flex;flex-direction:column}
+.skyhead {padding:23px 25px 0}
+.skycard .kicker {color:var(--mint)}
+.skycard h2 {color:#fffdf7}
+.skycard p {color:#c3d6d5}
+.plot {width:100%;min-height:300px;flex:1;display:block;margin:4px auto 0}
+.plot text {font:11px var(--code);fill:#c4d6d6}
+.key {display:flex;justify-content:center;gap:20px;font-size:13px;color:#d0e2df;margin:0 14px 16px;flex-wrap:wrap}
+.key b {display:inline-block;vertical-align:-2px;width:14px;height:14px;border-radius:3px;margin-right:6px}
+.result {margin:auto 0 0;border-top:1px solid #335054;padding:15px 24px 19px;background:#123138;font-size:14px;color:#d8e8e4}
+.result strong {color:var(--mint)}
+.readout {margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:20px 0}
+.item {padding:0 18px;border-right:1px solid var(--line)}
+.item:last-child {border:0}
+.item label {color:var(--sub);font-weight:400;font-size:13px}
+.item strong {display:block;margin-top:6px;font:500 clamp(17px,1.8vw,23px)/1.2 var(--code);color:var(--teal)}
+.detail {margin-top:18px}
+.foot {display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:18px}
+.foot p {font-size:14px;margin-top:8px;color:var(--sub)}
+.foot h3 {font:normal 22px Georgia,serif}
+code {font:.92em var(--code)}
+@media (max-width:860px) {
+  .layout,.foot {grid-template-columns:1fr}
+  .readout {grid-template-columns:repeat(2,1fr);row-gap:16px}
+  .item:nth-child(even) {border:0}
+  .item:last-child {grid-column:span 2}
+  .intro {display:block}
+  .intro p {margin-top:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <div class="brand">Relational clocks · stage 9</div>
+  <div class="links"><a href="#method">How it works</a><a href="../docs/QuantumFeedback.md">Proofs ↗</a></div>
+</nav>
+<div class="intro"><h1>Two returns locate the vacuum term and the curvature</h1><p>Two quantum clocks share an expanding cell, and their mean energy drives the expansion that sets their readings. Choose a vacuum term and a spatial curvature. The simulator computes the returns, and the inequalities proved in Lean turn two of them into a region for both constants.</p></div>
+<noscript>This viewer requires JavaScript. The proofs are described in docs/QuantumFeedback.md.</noscript>
+<section class="layout">
+  <div class="panel">
+    <section class="source">
+      <div class="row"><div><div class="kicker">01 / Hidden constants</div><h2>Choose what the clocks do not know</h2></div><button id="reset" type="button">Reset</button></div>
+      <p class="note">Both values are in the units of the proofs: Λπ² and kπ², with the light clock's period setting the scale. The proofs assume |Λ|π² ≤ 1/30 and |k|π² ≤ 1/3.</p>
+      <div class="controls">
+        <div><label for="L">Vacuum term Λπ² <output id="Lout"></output></label><input id="L" type="range" min="-100" max="100" step="1" value="0"></div>
+        <div><label for="k">Curvature kπ² <output id="kout"></output></label><input id="k" type="range" min="-100" max="100" step="1" value="30"></div>
+      </div>
+      <div class="presets">
+        <button type="button" data-L="0" data-k="0">Calibrated</button>
+        <button type="button" data-L="0" data-k="30">Curvature only</button>
+        <button type="button" data-L="30" data-k="0">Vacuum term only</button>
+        <button type="button" data-L="90" data-k="30">Both</button>
+        <button type="button" data-L="90" data-k="3">Sign undecided</button>
+        <button type="button" data-L="5" data-k="0">Later event</button>
+      </div>
+    </section>
+    <section class="readings">
+      <div class="kicker">02 / Readings</div>
+      <h2>Six return probabilities</h2>
+      <table>
+        <thead><tr><th>Event</th><th>Light return</th><th>Matter return</th></tr></thead>
+        <tbody>
+          <tr><td>First</td><td class="num">499/625</td><td class="num">577/625</td></tr>
+          <tr><td>Second</td><td class="num">247/625</td><td class="num" id="r4"></td></tr>
+          <tr><td>Third</td><td class="num">121/625</td><td class="num" id="r6"></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Returns are counted in order, so the matter return at the second event is the fourth and at the third event the sixth. The first event fixes the coupling. With Λ = k = 0 the matter returns are 601/625 and (577+24√2)/625. A fixed background would give 577/625 at the second event. Matter returns are shown as multiples of 1/625.</p>
+    </section>
+  </div>
+  <div class="panel skycard">
+    <div class="skyhead"><div class="kicker">03 / What the proofs allow</div><h2>The region for Λπ² and kπ²</h2><p class="note" id="zoomnote"></p></div>
+    <svg class="plot" id="plot" viewBox="0 0 520 380" role="img" aria-label="Region allowed by the proved brackets"></svg>
+    <div class="key"><span><b style="background:rgba(143,224,196,.55)"></b>allowed by the brackets</span><span><b style="background:var(--sun);border-radius:50%"></b>chosen constants</span></div>
+    <div class="result" id="verdict"></div>
+  </div>
+</section>
+<section class="panel readout">
+  <div class="item"><label>Second-event gap D₂</label><strong id="d2"></strong></div>
+  <div class="item"><label>Third-event gap D₃</label><strong id="d3"></strong></div>
+  <div class="item"><label>Ratio D₃/D₂</label><strong id="ratio"></strong></div>
+  <div class="item"><label>Sign of k</label><strong id="sign"></strong></div>
+  <div class="item"><label>Vacuum term</label><strong id="vac"></strong></div>
+</section>
+<section class="panel detail" id="later">
+  <div class="kicker">04 / A later event</div>
+  <h2>The matter return at light time 5π/3</h2>
+  <p class="note">Fit the calibrated cubic at the second event instead, and read the matter return where the light return is 499/625 again, on the second half cycle of the light clock. The calibrated history gives 601/625 there too. With the second-event returns and the later light return within 1/1000 of their calibrated values, a return above 617/625 shows Λ &gt; 0 or k &lt; 0, and one below 580/625 shows Λ &lt; 0 or k &gt; 0 (<a href="../lean/math/EventFeedbackLater.lean">probe_later_curved_margin</a>). The test needs the matter phase there between 11π and 12π, so it covers only small constants.</p>
+  <table>
+    <thead><tr><th>Event</th><th>Light return</th><th>Matter return</th></tr></thead>
+    <tbody>
+      <tr><td>Second</td><td class="num">247/625</td><td class="num" id="l4"></td></tr>
+      <tr><td>Later, light time 5π/3</td><td class="num">499/625</td><td class="num" id="l8"></td></tr>
+    </tbody>
+  </table>
+  <div class="result" id="laterverdict"></div>
+</section>
+<section class="panel detail">
+  <div class="kicker">05 / Explicit intervals</div>
+  <h2>Each sign case the brackets allow</h2>
+  <p class="note">For each sign case whose region is not empty, the intervals of <code>probe_constants</code> and the coupling bounds of <code>probe_coupling</code>, evaluated at these gaps. The coupling bounds depend on the unknown constants, so the table gives their range over the region.</p>
+  <table>
+    <thead><tr><th>Case</th><th>Λπ² between</th><th>kπ² between</th><th>κπ² between</th></tr></thead>
+    <tbody id="cases"></tbody>
+  </table>
+  <p class="note" id="truth"></p>
+</section>
+<section class="panel foot" id="method">
+  <div><h3>What is proved</h3>
+    <p>Under any natural local response with |Λ|π² ≤ 1/30, in a space of curvature k with |k|π² ≤ 1/3, the gaps D₂ = τ<sub>t</sub>/π − 20/9 and D₃ = τ<sub>w</sub>/π − 5 lie between linear forms in Λπ² and kπ², one set for each sign case (<a href="../lean/math/EventFeedbackSign.lean">probe_region</a>). The shaded region is where those inequalities hold.</p>
+    <p>A ratio D₃/D₂ of at most 21/2 gives kD₂ &lt; 0, and one of at least 29/2 gives kD₂ &gt; 0 (<a href="../lean/math/EventFeedbackSign.lean">probe_sign</a>). A ratio outside (6, 32/5) shows Λ ≠ 0 (<a href="../lean/math/EventFeedbackSingle.lean">probe_detects_vacuum</a>). A ratio of at most 59/10 gives ΛD₂ &lt; 0, and one of at least 32/5 gives ΛD₂ &gt; 0 (<a href="../lean/math/EventFeedbackSigns.lean">probe_vacuum_sign</a>). The fourth return stays within 7/1250 of 601/625 (<a href="../lean/math/EventFeedbackRobust.lean">probe_robust</a>).</p>
+  </div>
+  <div><h3>What is computed here</h3>
+    <p>The returns come from a numerical integration of the coupled equations in light units, with the launch rate fitted to the first event. They are not part of the proofs. The regions and intervals then apply the proved inequalities to those numbers.</p>
+    <p>The readings are exact here. Real returns carry errors, and the third event sits where the light return is extreme, so small errors there move its inferred light time a lot.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const PI=Math.PI;
+// Light units: X = η/π, T = τ/π, a the scale, R = πa²H, K = κπ², L = Λπ², k the curvature times π².
+// dT/dX = a, da/dX = R, dR/dX = 3K/25 + 2La³/3 - ka, with a(0) = 1 and 3R(0)² = K + L - 3k.
+function deriv(y,L,k,K){return [y[1],y[2],3*K/25+2*L/3*y[1]**3-k*y[1]];}
+function integrate(R0,L,k,X1,n){
+  const K=3*R0*R0-L+3*k,h=X1/n;let y=[0,1,R0];
+  for(let i=0;i<n;i++){
+    const a=deriv(y,L,k,K),b=deriv(y.map((v,j)=>v+h/2*a[j]),L,k,K),
+      c=deriv(y.map((v,j)=>v+h/2*b[j]),L,k,K),d=deriv(y.map((v,j)=>v+h*c[j]),L,k,K);
+    y=y.map((v,j)=>v+h/6*(a[j]+2*b[j]+2*c[j]+d[j]));
+  }
+  return y;
+}
+function fit(L,k){
+  let lo=3,hi=8;
+  for(let i=0;i<70;i++){const m=(lo+hi)/2;if(integrate(m,L,k,1/3,600)[0]<2/3)lo=m;else hi=m;}
+  return (lo+hi)/2;
+}
+function gaps(L,k){
+  const R0=fit(L,k),K=3*R0*R0-L+3*k;
+  const T2=integrate(R0,L,k,2/3,1200)[0],T3=integrate(R0,L,k,1,1800)[0];
+  return {R0,K,T2,T3,D2:T2-20/9,D3:T3-5};
+}
+const fringe=(p,x)=>1-2*p*(1-p)*(1-Math.cos(x));
+const matterReturn=T=>fringe(24/25,0.75*PI*T);
+// Brackets of probe_region: D2 between p2l L + q2l k and p2h L + q2h k, D3 likewise.
+const BR={"1,1":[47/125,-6/125,399/1000,-47/1000,4423/1000,-299/1000,1017/200,-36/125],
+  "-1,1":[197/500,-6/125,93/250,-23/500,598/125,-37/125,209/50,-57/200],
+  "1,-1":[191/500,-47/1000,81/200,-49/1000,4633/1000,-291/1000,5349/1000,-151/500],
+  "-1,-1":[401/1000,-47/1000,189/500,-6/125,626/125,-36/125,4371/1000,-299/1000]};
+// Intervals of probe_constants: [L lower, L upper, k lower, k upper] as coefficients of (D2, D3).
+const IV={"1,1":[[-211/100,44/125],[-339/100,133/250],[-373/10,11/4],[-501/10,113/25]],
+  "-1,1":[[-161/50,543/1000],[-269/100,209/500],[-473/10,223/50],[-87/2,169/50]],
+  "1,-1":[[-111/50,69/200],[-133/50,449/1000],[-393/10,14/5],[-212/5,371/100]],
+  "-1,-1":[[-7/2,11/20],[-109/50,91/250],[-256/5,47/10],[-379/10,143/50]]};
+// Launch-rate bounds of the *_rates lemmas: R0 between 5 + cl L + el k and 5 + cu L + eu k.
+const RATES={"1,1":[-1271/5000,159/2000,-1499/10000,483/5000],
+  "-1,1":[-1499/10000,159/2000,-1271/5000,483/5000],
+  "1,-1":[-1271/5000,483/5000,-1499/10000,159/2000],
+  "-1,-1":[-1499/10000,483/5000,-1271/5000,159/2000]};
+const CASES=[[1,1],[-1,1],[1,-1],[-1,-1]];
+function clip(poly,a,b,c){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const P=poly[i],Q=poly[(i+1)%poly.length],fp=a*P[0]+b*P[1]+c,fq=a*Q[0]+b*Q[1]+c;
+    if(fp>=0)out.push(P);
+    if((fp>=0)!==(fq>=0)){const t=fp/(fp-fq);out.push([P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1])]);}
+  }
+  return out;
+}
+function area(poly){let s=0;for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length];s+=P[0]*Q[1]-Q[0]*P[1];}return Math.abs(s)/2;}
+function region(D2,D3){
+  const res=[];
+  for(const [sL,sk] of CASES){
+    const c=BR[sL+","+sk];
+    let poly=[[0,0],[sL/30,0],[sL/30,sk/3],[0,sk/3]];
+    poly=clip(poly,-c[0],-c[1],D2);
+    poly=clip(poly,c[2],c[3],-D2);
+    poly=clip(poly,-c[4],-c[5],D3);
+    poly=clip(poly,c[6],c[7],-D3);
+    if(poly.length>=3&&area(poly)>1e-13)res.push({q:[sL,sk],poly});
+  }
+  return res;
+}
+function intervals(D2,D3,q){const v=IV[q[0]+","+q[1]].map(([a,b])=>a*D2+b*D3);return {L:[v[0],v[1]],k:[v[2],v[3]]};}
+function coupling(q,poly){
+  const [cl,el,cu,eu]=RATES[q[0]+","+q[1]];let lo=Infinity,hi=-Infinity;
+  for(const [L,k] of poly){lo=Math.min(lo,3*(5+cl*L+el*k)**2-L+3*k);hi=Math.max(hi,3*(5+cu*L+eu*k)**2-L+3*k);}
+  return [lo,hi];
+}
+function verdict(D2,D3){
+  // The integration error is far below 1e-9, so a smaller gap is the calibrated value 0.
+  if(Math.abs(D2)<1e-9)return {r:NaN,sign:null,vsign:null,vac:null};
+  const r=D3/D2;
+  return {r,sign:r<=21/2?-Math.sign(D2):r>=29/2?Math.sign(D2):null,
+    vsign:r<=59/10?-Math.sign(D2):r>=32/5?Math.sign(D2):null,vac:r<=6||r>=32/5};
+}
+// The test of probe_later_curved_margin: second-event matter return within 1/1000 of 601/625,
+// later matter phase 3πT/4 in [11π, 12π], thresholds 617/625 and 580/625.
+function later(r4,T5,r8){
+  const inputs=Math.abs(r4-601/625)<=1/1000,half=T5>=44/3&&T5<=16;
+  return {inputs,half,sign:!inputs||!half?null:r8>617/625?1:r8<580/625?-1:0};
+}
+const el=id=>document.getElementById(id);
+const fmt=(x,d=4)=>(x>=0?"+":"−")+Math.abs(x).toFixed(d);
+const caseName=q=>(q[0]>0?"Λ ≥ 0":"Λ ≤ 0")+", "+(q[1]>0?"k > 0":"k < 0");
+function draw(reg,L,k){
+  const svg=el("plot"),W=520,H=380,m={l:62,r:18,t:16,b:40};
+  let xs=[L],ys=[k];
+  for(const {poly} of reg)for(const [a,b] of poly){xs.push(a);ys.push(b);}
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const px=Math.max(x1-x0,0.0015),py=Math.max(y1-y0,0.015);
+  x0-=px*.35;x1+=px*.35;y0-=py*.35;y1+=py*.35;
+  if(x1-x0<0.004){const c=(x0+x1)/2;x0=c-0.002;x1=c+0.002;}
+  if(y1-y0<0.04){const c=(y0+y1)/2;y0=c-0.02;y1=c+0.02;}
+  x0=Math.max(x0,-1/30);x1=Math.min(x1,1/30);y0=Math.max(y0,-1/3);y1=Math.min(y1,1/3);
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="#0f2f35" stroke="#335054"/>`;
+  const ticks=(a,b,n)=>{const st=Math.pow(10,Math.floor(Math.log10((b-a)/n)));const mult=[1,2,5,10].find(u=>(b-a)/(u*st)<=n)*st;const out=[];for(let v=Math.ceil(a/mult)*mult;v<=b+1e-12;v+=mult)out.push(v);return out;};
+  for(const v of ticks(x0,x1,5)){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="#1f4249"/><text x="${X(v)}" y="${H-m.b+15}" text-anchor="middle">${v.toFixed(4)}</text>`;}
+  for(const v of ticks(y0,y1,5)){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f4249"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(3)}</text>`;}
+  if(x0<0&&x1>0)s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="#7fa6a3" stroke-dasharray="4 3"/>`;
+  if(y0<0&&y1>0)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#7fa6a3" stroke-dasharray="4 3"/>`;
+  for(const {poly} of reg)s+=`<polygon points="${poly.map(([a,b])=>X(a)+","+Y(b)).join(" ")}" fill="rgba(143,224,196,.45)" stroke="#8fe0c4"/>`;
+  s+=`<circle cx="${X(L)}" cy="${Y(k)}" r="5" fill="#ffc66b" stroke="#0d262b"/>`;
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Λπ²</text><text x="14" y="${(m.t+H-m.b)/2}" text-anchor="middle" transform="rotate(-90 14 ${(m.t+H-m.b)/2})">kπ²</text>`;
+  svg.innerHTML=s;
+  el("zoomnote").textContent=`Zoomed to Λπ² in [${x0.toFixed(4)}, ${x1.toFixed(4)}] and kπ² in [${y0.toFixed(3)}, ${y1.toFixed(3)}].`;
+}
+function update(){
+  const L=+el("L").value/3000,k=+el("k").value/300;
+  el("Lout").textContent=fmt(L,4);el("kout").textContent=fmt(k,3);
+  const g=gaps(L,k),r4=matterReturn(g.T2),r6=matterReturn(g.T3);
+  el("r4").textContent=(625*r4).toFixed(3)+"/625";el("r6").textContent=(625*r6).toFixed(3)+"/625";
+  const T5=integrate(g.R0,L,k,5/3,3000)[0],r8=matterReturn(T5),lv=later(r4,T5,r8);
+  el("l4").textContent=(625*r4).toFixed(3)+"/625";el("l8").textContent=(625*r8).toFixed(3)+"/625";
+  el("laterverdict").innerHTML=!lv.half?`The matter phase at the later event is ${(0.75*T5).toFixed(3)}π, outside [11π, 12π], so the later test does not apply.`:
+    !lv.inputs?`The matter phase there is ${(0.75*T5).toFixed(3)}π, but the matter return at the second event is more than 1/1000 from 601/625, so the inputs of the test fail.`:
+    lv.sign===0?`Later return <strong>${(625*r8).toFixed(2)}/625</strong>, between 580/625 and 617/625: at this precision the test gives no verdict.`:
+    `Later return <strong>${(625*r8).toFixed(2)}/625</strong>, ${lv.sign>0?"above 617/625":"below 580/625"}, so <strong>${lv.sign>0?"Λ > 0 or k < 0":"Λ < 0 or k > 0"}</strong>${k===0?` (in flat space, ${lv.sign>0?"Λ > 0":"Λ < 0"})`:L===0?` (under the calibrated response, ${lv.sign>0?"k < 0":"k > 0"})`:""}.`;
+  el("d2").textContent=fmt(g.D2,5);el("d3").textContent=fmt(g.D3,5);
+  const v=verdict(g.D2,g.D3);
+  el("ratio").textContent=Number.isFinite(v.r)?v.r.toFixed(2):"undefined";
+  el("sign").textContent=v.sign===null?"undecided":v.sign>0?"k > 0":"k < 0";
+  el("vac").textContent=v.vsign!==null?(v.vsign>0?"Λ > 0":"Λ < 0"):v.vac?"Λ ≠ 0":"no verdict";
+  const reg=region(g.D2,g.D3);draw(reg,L,k);
+  let rows="";
+  for(const {q,poly} of reg){
+    const iv=intervals(g.D2,g.D3,q),c=coupling(q,poly);
+    rows+=`<tr><td>${caseName(q)}</td><td class="num">${iv.L[0].toFixed(5)} … ${iv.L[1].toFixed(5)}</td><td class="num">${iv.k[0].toFixed(4)} … ${iv.k[1].toFixed(4)}</td><td class="num">${c[0].toFixed(3)} … ${c[1].toFixed(3)}</td></tr>`;
+  }
+  const zero=Math.abs(g.D2)<1e-9&&Math.abs(g.D3)<1e-9;
+  el("cases").innerHTML=rows||`<tr><td colspan="4">${zero?"With D₂ = D₃ = 0 the brackets allow only Λ = k = 0.":"No sign case fits these gaps."}</td></tr>`;
+  el("truth").textContent=`Chosen values: Λπ² = ${L.toFixed(5)}, kπ² = ${k.toFixed(4)}, κπ² = ${g.K.toFixed(4)} (launch rate πH₀ = ${g.R0.toFixed(5)}).`;
+  const band=Math.abs(r4-601/625)<=7/1250;
+  el("verdict").innerHTML=`Fourth return <strong>${(625*r4).toFixed(2)}/625</strong>, ${band?"within":"outside"} 7/1250 of 601/625; a fixed background would give 577/625. `+
+    (Number.isNaN(v.r)?"Both gaps vanish, as the calibrated history requires. ":v.sign===null?"The ratio lies inside the window (21/2, 29/2), so the proofs do not give the sign of k. ":`The ratio lies outside (21/2, 29/2), so <strong>${v.sign>0?"k > 0":"k < 0"}</strong>. `)+
+    (v.vsign!==null?`It lies outside the second window (59/10, 32/5), so <strong>${v.vsign>0?"Λ > 0":"Λ < 0"}</strong>.`:
+      v.vac?"It lies outside (6, 32/5), so <strong>Λ ≠ 0</strong>, but inside (59/10, 32/5), so the proofs do not give its sign.":"");
+}
+for(const id of ["L","k"])el(id).addEventListener("input",update);
+for(const b of document.querySelectorAll(".presets button"))b.addEventListener("click",()=>{el("L").value=b.dataset.L;el("k").value=b.dataset.k;update();});
+el("reset").addEventListener("click",()=>{el("L").value=0;el("k").value=30;update();});
+update();
+</script>
+</body>
+</html>

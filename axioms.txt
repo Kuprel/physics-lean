@@ -38,7 +38,7 @@ grouped in one structure when they must hold for the same data.
 Both kinds of input are Lean predicates. The theorem can take a predicate
 as an argument or derive it from other facts. The command #print axioms
 alone does not tell you which physical inputs a theorem takes. Use the
-argument report described in lean/README.md to find experimental inputs.
+argument report described in docs/README.md to find experimental inputs.
 
 The normalized reconstruction derives its weighted laws in
 lean/physics/NormalizedLaboratories.lean. The application in
@@ -56,7 +56,7 @@ The values are inputs to calculations. Lean does not measure them.
 Checking dependencies
 ---------------------
 
-See lean/README.md for the build and audit commands. AuditMath checks the
+See docs/README.md for the build and audit commands. AuditMath checks the
 math library in isolation. ProofIndex traces declarations through their
 types, definitions and proofs. Open targets have U identifiers and provide
 no extra logical axiom or physical input.

@@ -1,7 +1,10 @@
 import CheckSlide
+import CheckWallGradient
+import CheckDropThreshold
+import CheckOddProjection
 import CheckWalkLimit
 import CheckVolumeCost
-import CheckPlaneSteps
+import CheckPlaneCover
 import CheckCuts
 import CheckPanels
 

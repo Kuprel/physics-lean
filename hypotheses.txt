@@ -2,7 +2,7 @@ Historical survey of Lean hypotheses
 ====================================
 
 The identifiers, paths and progress notes below describe an earlier version of the
-project. For the current sources, see lean/results.tsv and lean/ORGANIZATION.md.
+project. For the current sources, see lean/results.tsv and docs/ORGANIZATION.md.
 Run python3 lean/checks/results.py from the repository root to look up a source.
 
 1,743 theorems and lemmas in 219 modules added after 7c8b617 through 0757bf1.

@@ -27,7 +27,7 @@ for current identifiers.
 
 The [subsequent proof revision](https://github.com/kuprel/physics-lean/commit/7cea47ee5065dabc222e1b3a134840171c72f625)
 links the matrix model to P5, P11 and P14. Its [release audit](lean/audits/)
-checked 54,151 proofs in 3,060 modules. The [statement review](lean/audits/statement-review.md)
+checked 54,151 proofs in 3,060 modules. The [statement review](docs/audits/statement-review.md)
 covers the remaining 87 results and takes a closer look at the quartic scalar field. The table
 below records the earlier published revision.
 
@@ -39,7 +39,7 @@ below records the earlier published revision.
 | Axioms → pure math | Proved composition, inverse criteria, finite-clock regularity, the Hamiltonian construction, and calibration results under explicit mathematical conditions. | Derive the conditions on paired readings whenever a model specifies both experiments. |
 | Axioms → other axioms | The normalized reconstruction derives five weighted conditions. Two detector contrasts follow from the underlying readings. Transport already implies agreement of every invariant sector label. | Remove redundant physical inputs and check the counterexamples to stronger conclusions. |
 | Source nodes → pure math | General definitions, estimates and model constructions are in the math library. The standalone source collection is gone. | Keep the math audit and the check for indirect imports passing. |
-| Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 25 general laws in [seven groups](lean/ASSUMPTIONS.md). | Check for implications between laws and keep the mathematical derivations separate. |
+| Source nodes → physical laws | [Axioms.lean](lean/physics/Axioms.lean) contains 25 general laws in [seven groups](docs/ASSUMPTIONS.md). | Check for implications between laws and keep the mathematical derivations separate. |
 | Experimental conditions → proofs | [ExperimentalConditions.lean](lean/physics/ExperimentalConditions.lean) contains 254 numbered predicates. Two conditions about causal wave readings dropped out when spacelike commutation was proved directly. The [spectral support proof](lean/math/WindowSupport.lean) uses only windows with finite counts. One continuous stress field supplies the two opposed energy profiles. A separate shear check is needed only at a singular final cut. The argument report identifies 297 public proofs that take experimental conditions. Including references through definitions and proofs gives 357. | Reduce broad bundles of conditions at each application. |
 | Source nodes → constants | Nine independent numerical inputs have C identifiers. Four derived quantities moved to the subject modules. | Derive combinations where they are used. |
 | Verification | All 3,057 foundation modules compiled, including the two import lists. The combined audit checked 54,093 proofs including generated declarations. All 24 additional Lean checks passed. | Repeat after changes to the hypotheses. Check the independent projects against the new imports. |
@@ -62,7 +62,7 @@ remains a physical input.
 
 ## Smaller hypotheses and counterexamples
 
-The [assumption guide](lean/ASSUMPTIONS.md) records the current inputs
+The [assumption guide](docs/ASSUMPTIONS.md) records the current inputs
 to P1, P4, P15, P18, P24, P26 and P31–P33 and their reusable mathematical results.
 Six groups of local witnesses cover the 25 registered laws. The settings
 vary by group. Independence in one model of all 25 remains open.
@@ -223,12 +223,125 @@ In a regular irreducible Weyl representation it admits a
 [continuous unitary evolution](lean/math/WeylPropagator.lean)
 with unique transition probabilities. The geometry remains classical.
 
+For [one Gaussian initial state](docs/PacketGeometry.md), the Fourier
+powers of its position density at two axial frequencies and one diagonal
+frequency recover the exact wave metric in the given coordinates.
+[Three frequencies are necessary](lean/math/WaveTomography.lean), and
+the [global reconstruction](lean/math/WaveSampling.lean) requires a dense
+set of observation times. On a general smooth four-dimensional chart,
+the [initial acceleration of the packet width](lean/math/EinsteinPacketTest.lean)
+gives the null Ricci contraction after correcting for free spreading. Nine null
+directions per event and stress conservation then test Einstein's equation
+up to a cosmological constant.
+
+The [converse](docs/ProbabilityGeometry.md) starts with three transition
+probability histories. Smooth positive definite width data with the
+specified launch conditions give a [unique plane-wave metric](lean/math/ProbabilityPlane.lean)
+in the fixed chart. A [trace condition](lean/math/ProbabilitySource.lean)
+characterizes the Einstein–Maxwell subclass. For anti-de Sitter metrics,
+[all null Jacobi transition tables](lean/math/NullPacketScale.lean) miss
+the curvature radius. [One timelike history](lean/math/TimelikePacketScale.lean)
+with a calibrated proper-time parameter recovers it.
+
+[Time from transition probabilities](docs/RelationalTime.md) uses three
+comparisons at each event with no input chronology. For a scalar Jacobi
+probe, the [consistency test](lean/math/ProbabilityClockTest.lean) determines
+elapsed time and the tidal coefficient on a regular branch. Two such
+curves agreeing on time [recover the observed plane-wave metric](lean/math/UntimedPlane.lean)
+with fixed, unmixed transverse axes. One nondegenerate timelike triple
+fixes the [anti-de Sitter radius](lean/math/UntimedRadius.lean) even when
+the cycle count is unknown. The probe normalization supplies the unit.
+
+The [research roadmap](docs/RelationalRoadmap.md) tracks the extension to
+[coupled transverse motion](docs/CoupledGeometry.md). Ten untimed comparisons
+per event determine the affine parameter, the observed plane-wave metric
+and [other quantum transitions](lean/math/CoupledPredictions.lean#L53)
+on a regular branch. [Overlapping experiments](lean/math/ClockAtlas.lean#L87)
+give one clock exactly when the measured differences around closed routes
+sum to zero, assuming a connected cover and a chosen origin.
+[Full coverage](lean/math/GlobalClock.lean#L123) fixes the global metric
+in this chart. The [source ambiguity](lean/math/CoupledSource.lean#L42)
+leaves the positive coupling free unless the intensity is calibrated.
+
+[Event geometry](docs/EventGeometry.md) starts with paired preparations
+and comparisons on a set of events. Local reading tests give charts,
+dimension and a signed tangent metric when the consistency conditions
+hold. A four-dimensional example has no single global chart. A time
+orientation still requires extra information.
+
+[Clocks and light](docs/ClocksLight.md) tests a three-axis clock on a
+circular orbit. In the Schwarzschild model, 42 probabilities at a usable
+endpoint predict elapsed proper time and the shadow's angular radius.
+At a tidal ratio of one half, the orbiting and hovering radii are about
+40.89° and 45°. The [interactive example](relational/ClocksLight.html)
+shows how identical local data can give different optical predictions
+when the assumed geometry deeper inside is changed.
+
+The [orbit survey](docs/OrbitSurvey.md) first relates the time and radial
+metric coefficients. Under dominant energy, [two distinct orbits](docs/TwoClockArea.md)
+with equal area estimates force the Schwarzschild exterior in that class.
+[Finite error bounds](docs/ClockForecast.md) give testable shadow angles.
+
+With independent metric coefficients, [local quantum clocks](docs/ClocksOnly.md)
+recover both functions on and outside the photon sphere given dense
+coverage, regularity, dominant energy and finite mass. They predict
+[light arrivals](docs/FlashClocks.md) at an omitted orbit. A
+[hidden matter layer](docs/RadialGeometry.md#an-invisible-shell) leaves an
+interval of possible inner areas.
+
+With [one probe axis](docs/OneAxisSurvey.md), the first and fourth gaps
+between arrivals can predict a greater than 391-fold contrast between
+two later probability ratios. The [viewer](relational/OrbitSurvey.html#predict)
+also shows the test with measurement error. A dense survey with complete
+arrival records recovers both outer metric functions up to choice of
+static time unit. With [three receivers](docs/TwelveProbabilities.md), twelve
+probabilities can bound the middle radius and shadow angle. [The example](relational/OrbitSurvey.html#three)
+gives 19.45–20.58 and 34.1°–36.5°, respectively. Under an additional
+phase bound and radial monotonicity, [48 selected entries](docs/FiniteMetric.md)
+can constrain both metric coefficients at the orbit to any target precision.
+The choice of orbits and the required precision can vary with the target.
+[The matter calculation](docs/FiniteMatter.md) bounds radial pressure and
+a shell average while admitting unbounded density at an interior point.
+[Crossing probes](docs/CrossingProbes.md) recover the local effective density
+from untimed short-run limits at two velocities. The [entropy calculation](docs/OrbitEntropy.md)
+relates a unitary exchange to Schwarzschild area from clock tables.
+Agreement with a specified wave signal forces a leading coefficient of ¼.
+Deriving the exchange from microscopic black hole physics remains open.
+
 The [quantized free Maxwell field](lean/math/PhotonLocality.lean) is a
 pure construction. The [Fourier maps](lean/math/PhotonLaunch.lean) supply
 both helicities and a nonzero, positive vacuum state. The weak
 [Maxwell and wave equations](lean/math/PhotonEquations.lean) apply to
 arbitrary spacetime Schwartz test matrices. The construction treats
 the free field on flat spacetime.
+
+[Limits of photon packets](lean/math/PhotonLimits.lean) give a field on
+the same finite-particle polynomial domain. For a complex test, keep the
+square-integrable packets of both the test and its adjoint. Two
+[vacuum readings](lean/math/PhotonLimits.lean#L87) of a test difference
+determine the distance between the packet pairs. Every Cauchy family
+has a unique limit. Frame covariance, the source-free identity for limits
+of divergence tests and [all finite vacuum correlations](lean/math/PhotonLimits.lean#L109)
+pass to these limits.
+
+For [locality](lean/math/PhotonLimits.lean#L132), simultaneous norm limits
+need only eventual spacelike separation of the paired tests. Independent
+[weak limits](lean/math/PhotonLimits.lean#L156) suffice when each sufficiently
+late test in the first family is spacelike separated from all sufficiently
+late tests in the second. These statements assign no spacetime support to
+an arbitrary pair of square-integrable packets.
+
+There is also a sufficient [spacetime condition](lean/math/PhotonRestriction.lean#L152).
+Take compactly supported components that are integrable with three
+integrable derivatives along time lines. No spatial derivatives are
+required. Both light-cone restrictions are square integrable. Every
+shrinking bump family along a countably generated filter gives
+[the same limit](lean/math/PhotonSmoothing.lean) for the packets and
+all finite vacuum correlations. Spacelike separated compact supports
+stay separated for independently small smoothing radii, so the limiting
+fields commute on the polynomial domain. This includes
+[measurable spatial cuts](lean/math/PhotonSharp.lean) and an explicit
+half-space test with no continuous representative even up to null sets.
 
 The [light-cone chart](lean/math/PhotonChart.lean) has Jacobian 4π times
 the energy. The [invariant integral](lean/math/PhotonIntegral.lean) and
@@ -412,6 +525,338 @@ per ordered pair of dense labels then suffice. These reductions do not
 establish that the finite-rank interacting theories of U23 exist or have
 identical correlations.
 
+### U23 roadmap for AdS/CFT
+
+[Combined roadmap for holography and relational clocks](docs/HolographyAndClocks.md)
+
+**20 December 2026 · U23 remains open.** The [global AdS₅ scalar modes](docs/AdSCylinder.md)
+match the relative two-point weights of the four-dimensional cylinder
+at every radial and angular level. A [unitary on the scalar sectors](lean/math/CylinderDictionary.lean)
+transports the vacuum, time evolution and bounded packet transitions.
+Earlier Lean results concern
+exact reconstruction from separated amplitudes, an oscillator
+dictionary, reduced models of gravity and interaction tests. Stage 6
+compares two excitations on a cyclic trace
+with two waves traveling in opposite directions on a string.
+[Scope, checks and next calculations](docs/U23Roadmap.md) give the
+assumptions behind each result.
+
+| Stage | Status | Concrete progress or next test |
+|---|---|---|
+| 1. Exact dictionary | Proved for oscillators | At every finite rank $N\ge 2$, a [unitary map](docs/FiniteHolography.md) matches states, time evolution and the specified probes. |
+| 2. Classical geometry | Proved in the reduced model | The [circular hole](docs/ClassicalGiant.md) predicts the leading matrix signal. At half charge and order two its [far-field power error](docs/GiantCorrections.md) is $3/(4N)+o(1/N)$. |
+| 3. Quantize the moving hole | **First correction explained** | **The leading power error fell from $3/(4N)$ to $1/(8N^2)$** in that same [half-charge test](lean/checks/CheckHoleMotion.lean). At maximal charge the [quantized hole](docs/HoleMotion.md) also recovers the first nonzero signal. |
+| 4. Several heights and harmonics | Proved in the large-rank limit | Both [quantum calculations](lean/math/FluxProbeComparison.lean) give $32/6561$ at half charge, order two and height one. Their limiting powers [obey](lean/checks/CheckFluxSpacing.lean) $9I_3^2=8I_2I_4$. |
+| 5. Finite-rank tests | **Proved for emission paths** | The matrix and [vacancy](docs/VacancyWords.md) agree on signed far-field sequences. At [finite height](docs/FiniteHeight.md), the matrix and quantum bulk give the same signal. For rank eight and charges six and eight, the cross-ratio for $[4]$ versus $[2,2]$ goes from $1$ far away to about $1.48009$ at height one in the separate numerical calculation. |
+| 6. Coupling-dependent dynamics | **Fourth-order energies agree in the models** | The [BES phase](docs/BMNBES.md) recovers the string correction $-2gn^2/J$ and the cubic coefficient **336**. [Longer rings](docs/BMNFour.md) and [particle diagrams](docs/BMNDiagrams.md) independently select $\beta=4\zeta(3)$. On four letters a [finite-size correction](docs/BMNWrapping.md) of about $-130.599$ is essential at fourth order. |
+| 7. Full AdS/CFT | **Open** | [Separated amplitudes](docs/EuclideanWord.md) determine a cyclic quantum system for bounded positive probes. When they converge as a regulator is removed, [every smooth source response converges](lean/math/SmoothedLimit.lean). Two regulated theories whose amplitudes approach each other [make the same smooth predictions](lean/math/SmoothedLimitAgree.lean). [Lattice gauge theory](lean/math/EuclideanWordLattice.lean) supplies such amplitudes at every spacing, and in two dimensions they [converge as the spacing goes to zero](lean/math/EuclideanWordFlux.lean). For U(1) the Fourier series is an [exact dictionary](lean/math/EuclideanWordAbelian.lean) between Wilson's theory and the flux model, and [on any number of links](lean/math/EuclideanWordLinks.lean) the holonomy gives an isometric one. For SU(2) the [characters of the holonomy](lean/math/EuclideanWordSU2Links.lean) give the same dictionary, with the Bessel factors computed from Wilson's integral. In the continuum, [paths that wind around the circle](lean/math/EuclideanWordWinding.lean) give a second theory with the same tables. For SU(2) the continuum theory is also [a free fermion on the circle](lean/math/EuclideanWordSU2Fermion.lean), whose propagator is the winding kernel minus its mirror image. For U(N) on a torus, Migdal's partition function [converges at large N](lean/math/EuclideanWordStrings.lean) to a sum over covering maps of the torus. That limit is the leading term of Gross and Taylor's string expansion. It equals [two free chiral bosons](lean/math/EuclideanWordBosons.lean) and a U(1) charge, and for SU(N) [only the strings remain](lean/math/EuclideanWordSUStrings.lean). The free energy [sums over connected worldsheets](lean/math/EuclideanWordConnected.lean). The [classification of connected covers](lean/math/EuclideanWordCovers.lean) gives the number of covers and the symmetry factor for each. At [higher genus](lean/math/EuclideanWordGenus.lean) each extra handle suppresses the nonconstant weights by at least a factor of $N^2$. For SU(N) the [first correction](lean/math/EuclideanWordGenusFirst.lean) is $2e^{-t/2}N^{2-2g}$ for $g\ge2$. The [two physical theories](todo.txt) must still supply matching data at every finite rank and coupling. |
+| 8. Quantum matter and gravity | **Open** | Start with quantum rules alone and derive how spacetime bends and how that bending changes the next quantum measurement. [Prediction test](docs/QuantumGravity.md) |
+
+Power means the squared magnitude of a normalized amplitude. The
+stage 3 error is the matrix power minus the bulk prediction as
+$N\to\infty$. [Centering the vacuum](docs/AffineCalibration.md)
+accounts for the $1/(8N^2)$ term. [Occupied orbitals](docs/CellCalibration.md)
+change the half-charge orders 4–6 prediction
+[from $+1$ to $-3$](lean/checks/CheckDropletCell.lean), matching the
+matrix. The nesting cutoff still affects individual powers.
+
+At $N=k=4$ and $q=2$ the stage 3 power is
+[at most $1/16$](lean/checks/CheckHoleMotion.lean) and the recalibrated
+circular hole gives [at most $1/15$](lean/checks/CheckDropletAffine.lean).
+The [vacancy prediction](lean/checks/CheckVacancyPrediction.lean) and
+[matrix calculation](lean/checks/CheckFluxRank.lean) both give $10/123$.
+The vacancy changes how the quantum states are constructed.
+[No common normalization](lean/math/DropletCellGain.lean) fixes the
+circular model at two distinct limiting charge fractions.
+A [second test](docs/VacancyOrder.md) rules out **any** common positive
+position measure at $N\ge26$ for charges five and six with monomial
+states and one quadratic multiplier.
+
+**A parallel black hole test.** The [particle count](docs/ThermalCircle.md)
+and [gravity calculation](docs/BlackHole.md) agree on the leading
+quarter-area coefficient for rotating BTZ and a particular charged
+spherical solution in three space dimensions. In the latter model,
+[three calibrated clocks](docs/ClockEntropy.md) determine the area and
+predict a fourth probability. Counting compatible states still
+gives $1/4$. For ordinary Schwarzschild the microscopic count is open.
+
+In stage 6, $J$ counts background letters and $g=\lambda/J^2$.
+The [particle calculation](lean/math/BMNTrace.lean) starts with local
+swaps. The [string calculation](lean/math/BMNSphereExpansion.lean)
+starts with a metric and constraints. At fixed positive mode number $n$,
+the two-loop coefficient approaches $-n^4/4$ with leading error
+$n^4(5/2+\pi^2n^2/6)/J^2$. Dropping a contact term would leave an
+error of order $1/J$. This tests a planar weak coupling expansion.
+It does not control the full energy at fixed coupling or finite rank.
+
+[Pair scattering](docs/BMNModes.md) changes the basis comparison.
+At fixed bandwidth, the first correction to the entire matrix agrees
+after a rotation built using both matrices, giving a [probability
+bound](lean/math/BMNDynamicsBorn.lean). The [derivative of the map](lean/math/BMNUnitaryTail.lean)
+cannot be extended directly to all modes. For the projected string
+Hamiltonian with a growing number $L$ of pairs, a level retains the
+first energy correction [exactly when](docs/BMNCutoff.md) $L^2/J\to0$.
+The [three schedules](lean/math/BMNCutoffExample.lean) at $g=n=1$
+give $-2$, $-17/4$ and $+1/4$ for the coefficient of $1/J$.
+Keeping $g$ fixed while diagonalizing the [entire two-loop ring](docs/BMNFull.md)
+gives $-3/2$ in the same example. [No growing sharp cutoff](lean/math/BMNFullObstruction.lean)
+on the projected string produces it. The high modes probe the limits
+of these approximations.
+
+The [two scattering rules](docs/BMNBethe.md) agree on both weak
+coefficients at every allowed charge. At fixed $g>0$, the extra
+string-motivated phase changes the first correction by
+$-2gn^2(1-1/\sqrt{1+gn^2})^2$. Only the full phase in this family
+[agrees with the projected string](lean/math/BMNBetheMatch.lean)
+when $L^2/J\to0$.
+
+At fixed charge, the [three-loop operator](docs/BMNThree.md) requires
+the extra phase to have zero strength at this order. For four letters
+the two nonzero predictions are $12t-48t^2+336t^3$ and
+$12t-48t^2+264t^3$ through cubic order, with $t=\lambda/(16\pi^2)$.
+At every allowed positive mode [no single constant](lean/checks/CheckBMNThree.lean)
+passes both tests. The string limit holds $g$ fixed and takes
+$\lambda$ to infinity.
+
+The [coupling-dependent calculation](lean/checks/CheckBMNBES.lean)
+starts from the double Fourier integral for the BES phase. At fixed
+$J$ it agrees with both three-loop particle operators. At fixed $g>0$
+it gives the string coefficient. When $J$ grows and $g$ tends to zero,
+the [leading fraction of the discrepancy removed](docs/BMNBES.md)
+runs strictly from zero to one with $\sqrt{\lambda}/(4\pi)$.
+
+The [fourth-order test](docs/BMNFour.md) determines the required
+coefficient in the particle operator at every length from five up.
+On four letters the [sum over virtual charges](docs/BMNWrapping.md)
+equals the difference between the cyclic particle calculation and
+the asymptotic scattering prediction. [Twelve charges with a tail
+bound](lean/math/BMNWrapPrecision.lean) fix that difference within
+$2\times10^{-13}$. Two [regulated particle diagrams](docs/BMNDiagrams.md)
+give $\beta=4\zeta(3)$ without fitting any string energy. A
+[dependency check](lean/checks/CheckBMNDiagram.lean) enforces
+this separation. Deriving the whole phase from particle dynamics
+remains open.
+
+#### Quantum matter and gravity
+
+Change the quantum state of the matter and keep the detector fixed.
+Can we derive a change in curvature from the quantum dynamics, then
+use that curvature to predict the probability of a detector click?
+[Stage 8](docs/QuantumGravity.md) requires an independent calculation
+of the same probability directly from the quantum rules. Keep the
+detector reading out of the reconstruction and show that the predicted
+change exceeds the error bound.
+
+This goal can progress alongside U23. The [clock example](docs/ClockEntropy.md)
+already predicts a fourth reading from three others. It still assumes
+a family of spacetime geometries and a law for the clock.
+
+#### Evidence for the reduced models
+
+For every \(N\ge 2\) the [traceless matrix and relative fermion
+oscillators](docs/OscillatorDictionary.md) realize the exact comparison
+predicate on two separately constructed Hilbert spaces. The
+[unitary](lean/math/OscillatorUnitary.lean) matches the vacua, the
+[time groups and generators](lean/math/SingletDynamics.lean) and
+[all closed trace fields](lean/math/TraceDomains.lean) with degrees
+2 through \(N\). The connected ordered quadratic
+[four-point value](lean/math/TraceMoments.lean) is \(16(N^2-1)\).
+There are normalized functionals for every smooth compact time source
+on the [bounded graph blocks](lean/math/TraceDuality.lean) and for
+[direct driving of the unbounded quadratic pair](lean/math/TraceScattering.lean).
+A single nonzero [resonant pulse](lean/math/TraceSurvival.lean) even
+determines the rank from the vacuum survival probability.
+
+These [specializations](lean/checks/CheckOscillatorDuality.lean) address
+a model of the half-BPS sector. U23 still requires independent constructions
+of the full type IIB and super Yang–Mills theories at matched couplings,
+a dictionary beyond the oscillator sector and equality for the physical
+source class.
+
+There is a [large-rank vacuum calculation](docs/DropletDictionary.md)
+for the same filled states. Moments of the fermionic transition density
+recover all [trace readings](lean/math/HusimiBulk.lean). The finite
+occupations have a gray region of positive area. Rescaling lengths by
+\(\sqrt N\) gives a [unit disk limit with exact integrated error](lean/math/VacuumDisk.lean).
+The [scalar and one-form equations](lean/math/LLMEquations.lean) hold
+at every positive height. With the classical Lin–Lunin–Maldacena
+metric prescription the [limiting line element](lean/math/VacuumGeometry.lean)
+agrees along every differentiable interior path with the induced metric
+of the unit \(\mathrm{AdS}_5\) time cover times \(S^5\). This argument
+uses a specific metric prescription and a large-rank limit. Neither
+supplies the missing finite-rank type IIB theory.
+
+The [bounded quantum occupation](docs/QuantumDroplet.md) is reconstructed
+from matrix traces and their Laplacian. Its [operator dictionary](lean/math/DropletDuality.lean)
+identifies the outgoing states for every smooth compact spacetime source
+on the upper half-space, with a calculated plane current on the matrix
+side. [Vacuum products](lean/math/QuantumDroplet.lean) and the
+[time-ordered response](lean/math/DropletResponse.lean) converge to those
+of the classical disk field. These results concern one linear observable
+of the two oscillators. Deriving their physical interpretation and
+constructing additional independent observables remain open.
+
+A [single real smooth source](docs/SourceRecovery.md) in any nonempty
+open spacetime region distinguishes all positive ranks of these models
+given the exact complex vacuum amplitude. With any fixed source, all
+sufficiently large ranks give readings within any prescribed positive
+tolerance. Operator readings dense in one [open spatial patch](lean/math/PatchCyclicity.lean)
+and the vacuum already determine the unitary uniquely. These readings
+are nonlocal averages on the plane.
+
+For [cyclic systems with nonnegative energy](docs/SourceDictionary.md)
+and norm-continuous bounded observables, agreement on weak real sources
+in any open time interval determines the full time and operator dictionary.
+The [proof](lean/math/SourceWords.lean) uses positive energy to recover
+arbitrary operator order from time-ordered measurements. For the
+[droplet kernel](lean/math/KernelDictionary.lean), one open spacetime
+patch suffices. U23 still requires constructing the two physical systems
+and proving the source comparison.
+
+In the traceless oscillator, [projecting a trace away from products
+of lower traces](docs/SingleTrace.md) gives a nonzero single-particle
+state exactly for \(2\le p\le N\) among charges \(p\ge2\).
+The [unitary image](lean/math/MatrixSingleParticle.lean) is an explicit
+weighted sum of excited determinants. Its [two-point function in
+time](lean/math/TraceTime.lean) has the finite-rank coefficient in
+[Aprile et al., equation (60)](https://arxiv.org/abs/2007.09395).
+At rank two the [raw quartic](lean/checks/CheckTraceExclusion.lean)
+is nonzero and lies entirely in the space of products.
+
+The [energy multiplicities](docs/TraceSpectrum.md) count partitions
+into parts from 2 through \(N\). The boson tower with these modes
+matches the vacuum, time evolution and [transitions among the vacuum
+and single particles](lean/math/TowerDictionary.lean). Including all
+integer modes from 2 upwards produces one extra state at \(N+1\) and
+a [finite-time error](lean/math/TowerSeparation.lean) for every isometry.
+The [giant-graviton expansion](lean/math/GiantExpansion.lean) of the
+character holds coefficient by coefficient with a sharp first error
+for each truncation. The physical interpretation of the signed terms
+remains open here.
+
+For the [quadratic trace](docs/QuadraticTower.md) the same unitary
+matches the unbounded operators and the [driven vacuum states](lean/math/PairScattering.lean).
+At charge \(p\) with \(k\) pairs the squared raising amplitude is
+\(2(k+1)(N^2-1+2p-2k)\). [Linear creation](lean/math/LinearPairObstruction.lean)
+already fails at the second step. Its relative error on number states
+[tends to zero](lean/math/PairRateLimit.lean) exactly when
+\(p/(N^2-1)\) does.
+
+The [linearized scalar calculation](docs/ScalarModes.md) derives
+one mode at every \(E=J=k\ge2\) in a separated family on
+\(\mathrm{AdS}_5\times S^5\). Its free quantization has the same
+[excess state](lean/math/ScalarTower.lean) at \(N+1\). Imposing a
+one-particle cutoff gives a [transition dictionary](lean/math/ScalarDictionary.lean).
+With the quadratic-action normalization, the [interior two-point
+kernel](lean/math/ChiralTraceLimit.lean) is the large-rank limit of
+rescaled packets of projected matrix traces. The starting scalar
+equations and the kinetic coefficient are physical inputs.
+
+For [vacuum-to-packet transitions](docs/PacketSources.md), the
+finite-rank dictionary matches every smooth compact current on the
+interior chart. [Outgoing states](lean/math/PacketLimit.lean) converge
+in norm to the uncut scalar experiment at large rank. A [single weak
+real current](lean/math/PacketRank.lean) in any open patch separates
+all ranks and the limit when the complex amplitudes are read exactly.
+
+The [spherical D3 probe](docs/SphericalGiant.md) has \(E=J=Nr^2\)
+on its expanded circular branch. Projective quantization gives
+[one wave per charge](lean/math/D3Harmonics.lean) from zero through
+\(N\). The [quantum expectation](lean/math/D3Coherent.lean) of the
+charge in an evaluation state equals the classical moment map.
+[Requiring both scalar and brane spectra](lean/math/D3Bridge.lean)
+keeps exactly \(2,\ldots,N\). Whether the full theory implements
+that joint test remains open.
+
+For [symmetric parallel branes](docs/SymmetricGiants.md) the
+[vacuum and time comparison](lean/math/D3Rigidity.lean) forces
+precisely \(2,\ldots,N\) among selections acting separately on
+each brane. The slot regulator is [exact below energy
+\(2(m+1)\)](lean/math/D3Stability.lean) for \(m\) slots.
+[Elementary transitions](lean/math/D3Dictionary.lean) match for
+every smooth compact time source. The comparison leaves room for
+constraints mixing occupation patterns and for different microscopic
+operators.
+
+The [signed brane dictionary](docs/BraneFields.md) couples
+occupation patterns. Only the vacuum survives the center test
+as an [individual determinant](lean/math/D3ClosedTest.lean).
+An explicit [orthogonal projection](lean/math/D3Projector.lean)
+implements matrix trace subtraction. Signed jumps give a
+[unique implementing unitary](lean/math/D3Fields.lean) for all
+closed trace fields. Deriving these bulk rules from the interacting
+theory remains open.
+
+A [projected spherical giant](docs/SingleGiant.md) gives a principal-minor
+sum of the traceless matrix. Its [line](lean/math/D3Coincidence.lean)
+coincides with the single-particle trace line only at charges two and
+three. If \(k\to\infty\) with \(k/N\to a\), their
+[squared overlap](lean/math/D3Alignment.lean) tends to \(a e^{1-a}\).
+
+A [light trace between two projected giants](docs/GiantEmission.md)
+has an exact finite-rank three-point coefficient. At fixed trace
+charge \(q\) and \(k\to\infty\) with \(k/N\to a\), its limit is
+\((-1)^{q-1}\sqrt{(1-a)^q/q}\). The [rotating scalar profile](lean/math/D3ProbeLimit.lean)
+gives the same dependence on the orbit radius. Deriving the
+interaction from the bulk action is a separate step.
+
+[Horizontal derivatives of the interior droplet](docs/BulkMultipoles.md)
+give bounded measurements at each positive height. In the far field
+they [recover creation and annihilation in norm](lean/math/DropletStrong.lean)
+on every polynomial state. The [giant transition](lean/math/D3Scan.lean)
+then gives the finite-rank matrix three-point coefficient directly.
+
+[Finite-rank scalar reconstruction](docs/FiniteHolography.md)
+gives the unique oscillator unitary, the full domains of the closed
+trace fields and all compact time drives of the bounded graph probes.
+The [connected four-point signal](lean/math/InteriorCorrelations.lean)
+distinguishes every rank. The particle construction supplies the
+scalar field. Deriving it from independent gravity dynamics remains open.
+
+[At two fixed heights](docs/FixedHeight.md) the projected giant
+transition determines its limiting charge fraction below maximal
+charge. At half charge and order two, the magnitude ratio between
+heights 1 and 2 [tends to 81/256](lean/checks/CheckFixedHeight.lean).
+The theorem includes finite-rank bounds for the two approximations.
+
+[A classical circular hole](docs/ClassicalGiant.md) with one flux
+quantum gives the same ratio as a weighted trace calculation at all
+positive heights for \(0<a<1\). [At half charge](lean/checks/CheckFluxGiant.lean)
+the ratio from height 1 to height 3 is \((19/27)^4\). The stationary
+probe shares this charge and fixes its wrapped radius.
+
+[Quantizing a circular boundary wave](docs/DropletEdge.md) fixes the
+light-state norm from the reduced symplectic form. The calibrated
+classical and matrix intensities agree at large rank. At half
+charge, order two and height one both [tend to 32/6561](lean/checks/CheckDropletEdge.lean).
+
+[The first finite-rank difference](docs/GiantCorrections.md) in
+far-field squared magnitude is \((q+1)(1-a)^{q-1}/(2N)\) for a
+positive limiting charge fraction \(a<1\). At maximal charge the
+classical moment vanishes, while the [rank-four matrix example](lean/checks/CheckFluxRank.lean)
+has squared magnitude \(10/123\) at order two.
+
+[Quantizing the hole position](docs/HoleMotion.md) recovers the
+first correction and the magnified maximal-charge limit. At half
+charge and order two the remaining power difference has coefficient
+\(1/8\) at order \(1/N^2\). The [rank-four test](lean/checks/CheckHoleMotion.lean)
+gives a positive bulk power at most \(1/16\), below \(10/123\).
+
+[Quantizing the missing orbital](docs/Vacancy.md) retains the
+geometric moment polynomial and changes the space of states. The
+vacancy and the matrix agree at [two charges with one probe](lean/checks/CheckVacancyComparison.lean)
+and at all allowed ranks, charges and orders for this family.
+The value zero at residual charge one records an absent state.
+The [direct calculation with matrix entries](lean/math/MinorWords.lean)
+extends the comparison to products of traces. The
+[finite-height theorem](lean/math/HeightForecast.lean) uses the full
+intermediate state in the quantum bulk. For one emission of order
+$a+b$ and two of orders $a,b\ge2$, and distinct admissible charges,
+the determinant vanishes at infinity and is nonzero at every
+sufficiently large finite height. The first correction to the power
+ratio [identifies the charge difference](lean/math/HeightInference.lean).
+Deriving the orbital and center rules from gravity remains open.
+
 ## Proof map
 
 The [registry](lean/results.tsv) selects 128 M results, 64 P results
@@ -424,9 +869,9 @@ For example, [geometric optics](lean/math/MaxwellGeometricOptics.lean)
 connects Maxwell’s equations to geodesics and the focusing of light rays.
 
 The selection includes [Gisin’s theorem](lean/math/GisinTheorem.lean)
-for pure states, [geometry from clock readings](lean/math/EventReconstruction.lean),
+for pure states, [geometry from clock readings](docs/RelationalRoadmap.md),
 [BTZ entropy from mode counts](lean/math/ThermalEntropy.lean) and
-[finite-rank holography](lean/math/FiniteHolography.lean). The last result
+[finite-rank holography](docs/FiniteHolography.md). The last result
 concerns a matrix oscillator. The full AdS/CFT question U23 remains open.
 Proofs outside the selection stay in the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems)
 under their Lean names without a result code.
@@ -483,7 +928,7 @@ standard logical axioms, physical laws and independent constants. It
 excludes any result with a direct or indirect experimental condition.
 The full proof catalogue still includes conditional results.
 
-After building the [Lean libraries](lean/README.md), run these commands
+After building the [Lean libraries](docs/README.md), run these commands
 from the repository root. For a committed source tree, add
 `--revision HEAD` to the index command to pin the source links.
 
@@ -518,8 +963,8 @@ theorem index for declarations outside the essay and registry.
 
 | Order | Area | Question to resolve before choosing physical inputs |
 |---:|---|---|
-| 1 | Electromagnetism | Operator covariance, locality and the source-free identity are in [MaxwellOperators](lean/math/MaxwellOperators.lean). Extend the results to weaker field regularity where useful. |
-| 2 | Relativity and optics | [Finite slabs](lean/math/FiniteSlab.lean) give the mass bound with an explicit shear correction. Relate focusing to quantum wave packets. |
+| 1 | Electromagnetism | [Time derivatives alone](lean/math/PhotonRestriction.lean) suffice for [local fields with sharp spatial cuts](lean/math/PhotonSharp.lean). Find the weakest time regularity compatible with arbitrary measurable spatial cuts. |
+| 2 | Relativity and optics | [Finite slabs](lean/math/FiniteSlab.lean) give the mass bound with an explicit shear correction. Bound the error in [tidal recovery](lean/math/JacobiCovariance.lean) from noisy packet data under explicit regularity assumptions, including at a [classical focus](lean/math/PacketFocus.lean). |
 | 3 | Quantum fields and electrodynamics | Derive propagation, symmetries and conservation directly from operators. Specify the domain and the role of any cutoff. |
 | 4 | Statistical mechanics | Derive relaxation, equilibrium and energy estimates for the same dynamics. |
 | 5 | Measurement and reconstruction | Prove implications between physical predicates. Separate model identities from claims about actual observations. |
@@ -544,7 +989,7 @@ hypotheses in the specified models.
 | 10 | Stabilizers and coding theory | Express postselected Clifford amplitudes as signed weight sums. | U1, U5 |
 | 11 | Many-body theory and statistical mechanics | Relate local operator identities to energy density, gaps and pairing. | U11, U12 |
 | 12 | Matrix models and geometry | Determine when symmetry survives the order of limits. | U15, U16 |
-| 13 | Quantum fields and holography | Test exact dictionaries with convergent higher correlations beyond Gaussian models. | U13, U17, U23 |
+| 13 | Quantum fields and holography | Follow the [U23 roadmap](#u23-roadmap-for-adscft) from the [finite-height comparison](docs/FiniteHeight.md) through [pair dynamics](docs/BMNModes.md) and the [two limits of the dressing phase](docs/BMNBES.md) to the [four-loop test](docs/BMNFour.md), [finite-size correction](docs/BMNWrapping.md) and [particle diagrams](docs/BMNDiagrams.md). Derive the [spectrum](docs/SphericalGiant.md) and [amplitudes](docs/QuadraticTower.md) from interacting dynamics and extend [source reconstruction](docs/SourceDictionary.md) to physical fields. | U13, U17, U23 |
 | 14 | Yang–Mills theory and spectral theory | Control reflection estimates through the continuum and volume limits, then isolate the first mass. | U18, U24–U27, U29 |
 | 15 | Large-rank limits and holography | Estimate large-rank correlations and state counts, and locate spectral extrema at fixed rank. | U23, U28, U30, U31 |
 | 16 | Nonlinear evolution and gravity | Bound scalar concentration up to the first near-trapping event for small smooth data. | U32 |
@@ -570,14 +1015,14 @@ hypotheses in the specified models.
 | 15 | Repeat the passes | Use new results to simplify earlier proofs. Compare the conclusions and assumptions before and after each replacement. |
 | 16 | Verify the whole repository | Build both proof libraries and check the nested mathematical projects separately. Run the logical axiom and dependency checks, including private helpers and definitions. |
 | 17 | Check identifiers | Register L1–L3, the final A, E and C sets and a single U series for open targets. Match open OQM targets to existing U entries before adding any. |
-| 18 | Update navigation and documentation | Keep [the organization note](lean/ORGANIZATION.md), [Lean instructions](lean/README.md), [the registry](lean/results.tsv) and [the problem list](todo.txt) consistent with the sources. |
+| 18 | Update navigation and documentation | Keep [the organization note](docs/ORGANIZATION.md), [Lean instructions](docs/README.md), [the registry](lean/results.tsv) and [the problem list](todo.txt) consistent with the sources. |
 | 19 | Publish the verified work | Review the scoped diff, record checks and remaining limitations, then commit and push. Keep unrelated changes separate. |
 | 20 | Review the proof map | Review M and P together after substantial changes. Prefer shared mathematical results and applications with explicit inputs. Exclude all experimental conditions and reserve U for open targets. Run the compiled dependency checks. Keep the overview below 1,000 selected results. |
 
 ## Using the roadmap
 
-Apply [the placement rule](lean/ORGANIZATION.md) after each pass.
-Run the [Lean checks](lean/README.md) before publishing. Use the Math Solved,
+Apply [the placement rule](docs/ORGANIZATION.md) after each pass.
+Run the [Lean checks](docs/README.md) before publishing. Use the Math Solved,
 Physics Solved and Unsolved sections of [todo.txt](todo.txt).
 Select the next foundational results by their use in other proofs, including
 both solved lists. Coordinate changes to the map separately.

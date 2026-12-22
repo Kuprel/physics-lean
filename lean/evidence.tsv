@@ -48,4 +48,10 @@ U6	restricted	Theory.Kitaev457.first_zero_gt_457	math/Kitaev457.lean	The first z
 U6	restricted	Theory.KitaevStrict.ring_rate	math/KitaevRestoration.lean	On [½ − ε, ½] with ε = 10⁻⁶ the total ground energy is at most 2⁻⁴⁹/N² for N ≥ 2³⁰.
 U6	restricted	Theory.KitaevStrict.restoration	math/KitaevRestoration.lean	Every sequence of ground energies has zero limiting energy density throughout [½ − ε, ½] with ε = 10⁻⁶.
 U6	restricted	Theory.KitaevStrict.first_zero_strict	math/KitaevStrict.lean	The first zero lies strictly between 0.457 and ½ − ε for ε = 10⁻⁶.
-U9	restricted	Theory.GisinTheorem.manyCopyNonlocality_pure	math/GisinTheorem.lean	Every entangled pure state gives a nonlocal table from one copy, with two settings and two outcomes on each side (Gisin). Entangled mixed states remain open.
+U9	restricted	Theory.GisinTheorem.manyCopyNonlocality_pure	math/GisinTheorem.lean	Every entangled pure state gives a nonlocal table from one copy, with two settings and two outcomes on each side (Gisin).
+U9	restricted	Theory.BellSigns.manyCopyNonlocality_two_qubit	math/BellManyCopies.lean	All entangled two-qubit states, including mixed states, give nonlocal finite tables on finitely many copies.
+U9	restricted	Theory.BellSigns.manyCopyNonlocality_of_distillable	math/BellManyCopies.lean	A negative partial-transpose direction of Schmidt rank at most two on a finite block suffices.
+U9	restricted	Theory.BellSigns.manyCopyNonlocality_of_gain	math/BellManyCopies.lean	Strict realignment gain after local compression on a finite block suffices. The Bell experiment retains both outcomes.
+U9	restricted	Theory.BellSigns.manyCopyNonlocality_ppt_qutrit	math/BellManyCopies.lean	The noisy parameter-four Horodecki family for t greater than two is strictly PPT, entangled and many-copy nonlocal.
+U9	equivalence	Theory.BellSigns.manyCopyNonlocality_iff_full_rank	math/BellActivation.lean	The unresolved case reduces to full-rank entangled states outside the distillation and compressed realignment criteria.
+U9	obstruction	Theory.BellSigns.ppt_no_uniform_copy_bound	math/BellActivation.lean	For every N some strictly PPT state in dimensions four by three is local through N copies and nonlocal on a larger finite power.

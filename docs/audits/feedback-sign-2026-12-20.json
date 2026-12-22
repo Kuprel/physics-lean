@@ -1,0 +1,4835 @@
+{
+  "date": "2026-12-20",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "lean_build": "4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release",
+  "mathlib_revision_in_manifest": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "flags": [
+    "-DautoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "result": "passed",
+  "scan": "Each entry point checks all imported math constants using collectAxioms, rejects project axioms and imports from physics, problems and checks. The printed axiom lists below are selected examples.",
+  "source_digest_method": "SHA-256 of concatenated UTF-8 relative path, NUL byte and unchanged contents for each path under lean/, in sorted path-component order.",
+  "scope": "Relational checks, including CheckEventFeedback. Counts overlap across checks. Only the local import closures listed here were audited.",
+  "build": "New isolated build on conductor against the Mathlib build of the manifest revision, used read-only. Compiled all 37 math modules that CheckEventFeedback imports, in topological order, from sources copied from the local tree into an empty build directory. Confirmed that the 37 compiled sources and the check match the local tree. Verified all 546 source hashes recorded in feedback-window-2026-12-20.json against the local tree. One changed: checks/CheckEventFeedback.lean, which this audit extends with the four new modules. Ran CheckEventFeedback. The combined counts replace the previous counts of this check by its new counts. The new modules declare constants only in the Feedback namespace, every module that uses that namespace is imported by CheckEventFeedback and by no other check, and the axiom scan of a constant does not depend on other imports. No single scan over all 18 import lists was run. The other individual reports are carried forward.",
+  "combined": {
+    "declarations": 14633,
+    "theorems": 10994,
+    "math_modules": 532
+  },
+  "individual_checks": {
+    "checks/CheckClockArea.lean": {
+      "declarations": 6244,
+      "theorems": 4683,
+      "math_modules": 233,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Chart.mixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.source_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.saturates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.dichotomy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.area_rigidity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.area_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.example_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.two_skies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.entire_exterior": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.every_orbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.third_clock": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.three_realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Layer.ambiguity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Layer.all_times": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Layer.all_directions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Layer.not_dominant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.dominant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.identical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.area_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.two_angles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Twin.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.hidden_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Shared.history": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Shared.sky": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.area_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.with_light_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.alternatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.complete_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.replica": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.decision": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.area_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.forty_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.forty_skies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.forty_ppm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.ideal_degrees": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Axes.errors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Trial.from_logs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Trial.from_absolute": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Seen.positive_precision": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Trial.Limits.forty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.area_from_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.light_from_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.two_clock_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Normal.law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Normal.exact_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.normal_prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.normal_realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Normal.from_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.passes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.circular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.critical_rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Critical.one_turn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.both": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.delays": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.two_probabilities": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.pair_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.decision": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.hidden_below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Receiver.finite_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.from_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.quantum_from_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Flash.separation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.joint_realization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.late": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Spacing.untimed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Jet.mixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Frame.tidal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Frame.at_equator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.delays": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.both": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Match.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Match.compare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.ambiguity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.all_fractions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.change_of_class": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.common_areas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.no_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Echo.Survey.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Echo.Survey.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Echo.Survey.tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Echo.Survey.null_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.tends_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.interior_vacuum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.finite_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.late_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.scale_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.ceiling_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Halo.strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Halo.omitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Halo.angular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Target.bands": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.Survey.selected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Clocks.example_selected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.gap_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.gain_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.stable_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.RowError.blocks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.Close.tide_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckClocksLight.lean": {
+      "declarations": 3381,
+      "theorems": 2627,
+      "math_modules": 95,
+      "printed_axioms": {
+        "Theory.JacobiEvolution.Coupled.Full.sample_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.Rotating.constraints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.Rotating.elapsed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.recover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.read_time": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.good_near": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.geodesic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.curvature_diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.parallel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.isCurvature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.rider_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Ray.passage_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Ray.circular_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Lab.clocks_and_light": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Lab.at_half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Observed.clock_and_light": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Observed.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.check_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.forecast_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.all_transitions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.usable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.solve_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.elapsed_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.half": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Solver.recovery_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.no_uniform_precision": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.two_choices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Circle.opposite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.full_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.fit_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.pairs_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Full.robust_pairs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Interior.jets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Interior.size": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Orbital.Interior.alternatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckEventGeometry.lean": {
+      "declarations": 4545,
+      "theorems": 3408,
+      "math_modules": 137,
+      "printed_axioms": {
+        "Theory.EventGeometry.Wave.realization_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Wave.Marks.Passes.overlap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Wave.Exact.result": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.no_self_lorentzian": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Gaussian.prob": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Wave.contrast_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Plane.metric_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Plane.curvature_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Plane.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Plane.existence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Plane.Model.predictions_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.nearby_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Patch.mixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.atlas_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.AtlasTest.manifold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Torus.result": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Wave.Flat.no_arrow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Gaussian.criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.finite_realization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.no_countable_atlas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Cone.rank_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Cone.Frame.flat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Holography.Minimal.interior_separation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Wave.flat_AdS": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Protocol.indistinguishable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Quadric.trace_tangent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Quadric.eigen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Holography.Minimal.measured": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Holography.Minimal.column_eigen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckRelationalTime.lean": {
+      "declarations": 3464,
+      "theorems": 2632,
+      "math_modules": 94,
+      "printed_axioms": {
+        "Theory.JacobiEvolution.Relational.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.transition_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.sample_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Record.valid_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.unit_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Describes.before": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Describes.elapsed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Describes.recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.some_branch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Graph.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Describes.read_coefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.Compatible.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.clock_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.close_returns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Relational.no_uniform_error_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.timelike_launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.snapshot_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.baseline": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.read_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.scalar_from_record": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.read_time": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.untimed_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.constant_base": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.example_record": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.repeated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.same_phase": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.joint_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.joint_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.joint_time": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.change_units": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Untimed.on_axis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Untimed.slice_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Untimed.metric_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Untimed.common_branch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.readout": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Describes.sweep_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Describes.elapsed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.some_branch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Describes.recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Test.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.coupled_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.transition_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.predict_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Atlas.loop_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Atlas.atlas_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Atlas.global_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Coupled.Atlas.complete_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.on_axis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.metric_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.source_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.measured_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.coupling_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.trace_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.calibrated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.turning_vacuum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.turning_realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Coupled.global_prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckSphericalSurvey.lean": {
+      "declarations": 3570,
+      "theorems": 2756,
+      "math_modules": 96,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Chart.levi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Chart.components": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Chart.angular_ricci": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.radial_derivatives": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.at_equator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.geodesic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.parallel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.boosted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.isCurvature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Site.usable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Seen.line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Seen.elapsed_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.optical_maximum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.bracket": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.location": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.profile": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.survey": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Exterior.moving": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.examples": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.half_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.six": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Fits.forecast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckTidalProbes.lean": {
+      "declarations": 2915,
+      "theorems": 2272,
+      "math_modules": 83,
+      "printed_axioms": {
+        "Theory.JacobiEvolution.Tidal.force_of_jet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Tidal.power_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Tidal.local_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.identifies_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.optimal_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.three_iff_metric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.two_fail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.time_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.sampling_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.polarization_hidden": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.focused_packet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.response_ricci": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.einstein_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.selected_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.OverlapGeometry.no_negative_direction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Width.Admissible.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Width.Admissible.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.overlap_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.JacobiEvolution.Record.consistent_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Plane.null_ray": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Plane.on_axis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Plane.lorentzian": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Plane.metric_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.plane_metric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.Wave.Profiles.source_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.same_launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.identical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.common_launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.no_decoder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.timelike_launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.recovers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EinsteinGeometry.NullPacket.Radius.radius_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckGateSurvey.lean": {
+      "declarations": 6746,
+      "theorems": 5051,
+      "math_modules": 273,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Normal.recover_gate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.counter_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.phase_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.early_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.four_ratios": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.finite_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.robust_trigger": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.test_realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Optics.Receiver.shift_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.delay_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sweep.measured": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.action_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.intercept_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.deficit_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.under": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.separate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.forecast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.available": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.withheld": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.omitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.ceiling_area": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Shell.axis_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Factor.budget_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.joint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.complete": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.four_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.pair_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.estimate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded.stopping": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.quick_prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.fast_realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.repeatable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.protected_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.halo_safe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckFiniteSurvey.lean": {
+      "declarations": 6499,
+      "theorems": 4813,
+      "math_modules": 255,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.constraint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.compare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.inner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.outer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.forecast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.receiver1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.receiver2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.receiver3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.tight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.eventually_tight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.encloses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.sufficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.all_models": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.twelve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.reading_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.robust_twelve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.of_check": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.finite_prediction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckFiniteMetric.lean": {
+      "declarations": 6697,
+      "theorems": 4948,
+      "math_modules": 274,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Errors.cos_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Errors.phase_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Errors.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Errors.valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example.uncertain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.signed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.relative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.recovered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.Tail.error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.safe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.converges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.angle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.fits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.sixteen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.frame_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.radial_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.estimate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.squeeze": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.eligible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.choose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.infer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.halo_answer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.halo_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.persists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.resilient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.robust": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.halo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckFiniteObstruction.lean": {
+      "declarations": 6953,
+      "theorems": 5126,
+      "math_modules": 291,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Radial.Perturb.correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Kernel.fades": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.vanish": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.peak_deriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.shrinks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.raise": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.tilt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.equal_integrals": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.same_duration": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.same_bend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.deriv_ramp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.step_fades": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.step_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.one_sided": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.spike": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.adjust": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.joint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.room": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.declining": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.finiteness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.small": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.isolated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.close": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Shot.exact_images": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.all_images": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.unchanged_sites": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.gate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.between": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Through.gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Through.long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.original": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.central": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.unrestricted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.remember": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.retain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.capture": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.nearby": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.no_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.unbounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.separation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckSharpDensity.lean": {
+      "declarations": 7067,
+      "theorems": 5223,
+      "math_modules": 301,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.rangeP": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.rangeB": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.grazing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.small_fade": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.initial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.third": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.decomposition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.quadratic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.off_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.shrinks_uniformly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.converges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.reaches": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Saturation.segment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.Allowed.isolated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.full_range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.identified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.Perturb.benchmark": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.narrow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.relation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.pressure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.pressure_cont": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.pressure_halo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Span.robust_pressure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckDensityContrast.lean": {
+      "declarations": 7126,
+      "theorems": 5264,
+      "math_modules": 306,
+      "printed_axioms": {
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.computed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.answer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.located": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.pair_cont": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.surround": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.supply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.available": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.ninety_six": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.share_ok": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.shell_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.observe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.remember_read": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.shell_fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.together": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.exactly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter.combined": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckCrossingProbes.lean": {
+      "declarations": 7209,
+      "theorems": 5310,
+      "math_modules": 309,
+      "printed_axioms": {
+        "Theory.EventGeometry.Crossing.second": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.displacement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.row_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.reads": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.pace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Samples.recover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.approaches": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Records.limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Records.recover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.possible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Shows.value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.realizable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.circular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.all_times": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.frame": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.channels": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.stress": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.Report.supply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.Report.Matches.planes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.Report.Matches.all": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Tilt.Report.Matches.source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.laws": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.null": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.density_cont": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.signal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.reference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.contrast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckLaunchPrecision.lean": {
+      "declarations": 3376,
+      "theorems": 2619,
+      "math_modules": 86,
+      "printed_axioms": {
+        "Theory.EventGeometry.Crossing.follows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Forward.limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.schedule": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.aligned": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.gain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.bias": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.consistent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.matched": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.quadratic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.difference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Rises.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.decline": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Rises.stop": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.coincide": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.displayed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.spread_rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.spread_rises": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.kick_rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.kick_rises": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.alone_base": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.alone_shifted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckCrossingMotion.lean": {
+      "declarations": 7351,
+      "theorems": 5390,
+      "math_modules": 313,
+      "printed_axioms": {
+        "Theory.EventGeometry.Crossing.Motion.Path.timelike": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.plane": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.orthogonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.wedges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.rest": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.different": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.form": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.path_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.observations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Path.radial_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.supply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.values": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.check": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.gaps": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.angle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.gamma": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.velocity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.moving": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.radial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.angular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.Data.Fits.halo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Crossing.Motion.possible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckOrbitEntropy.lean": {
+      "declarations": 5220,
+      "theorems": 3995,
+      "math_modules": 132,
+      "printed_axioms": {
+        "Theory.EventGeometry.Entropy.Scatter.row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.col": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.equal_weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.balance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.sizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.log_low": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.log_factors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.growth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.far": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.count_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.net_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.readable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.increments": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.local_slope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.States.quarter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.strength": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.transmitted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.spectrum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.packet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.from_flux": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.emits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Scatter.absorbs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.spectators": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.rounded.positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.rounded.floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.rounded.bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.rounded.agrees": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.realizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Ladder.bounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.example_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.rigidity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Reads.value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.available": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Accepted.decoded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Accepted.state_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Accepted.predicted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.obtain_tables": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.realized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.cycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.fails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.midpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckEntropySpectrum.lean": {
+      "declarations": 5362,
+      "theorems": 4109,
+      "math_modules": 139,
+      "printed_axioms": {
+        "Theory.EventGeometry.Entropy.SmoothLaw.diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.SmoothLaw.slope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.SmoothLaw.differential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.SmoothLaw.integrate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.SmoothLaw.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.smooth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.soft_spectrum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.no_integer_continuum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.inverse": [
+          "propext"
+        ],
+        "Theory.EventGeometry.Entropy.Register.unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.nonempty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.grows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.entropy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.probabilities": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.taller": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.up": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.unbounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.fine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.digit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.determined": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.area_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.scale_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.delta": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.spread": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.ideal_units": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.characterize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.increments": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.exists_units": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.between": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.full": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.separated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.approaches": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.compatible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.display": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.log_correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.accurate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Entropy.Register.observable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "checks/CheckEventFeedback.lean": {
+      "declarations": 2888,
+      "theorems": 2393,
+      "math_modules": 37,
+      "printed_axioms": {
+        "Theory.EventGeometry.Feedback.Spin.born": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Spin.mean": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Schrodinger.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Motion.probabilities": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Fluid.unique_pressure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Fluid.conservation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Calibrated.law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.World.full": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.World.every_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.Constraint.elapsed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.Constraint.scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.Field.unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Gauge.field": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.iff_field": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.curvature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.focus": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.realization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.unfringe_fringe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Fluid.rate_time": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.readout": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.predicts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.calibrates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.forecasts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.sample_predicts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.sample_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.sample_static": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.sample_branch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_predicts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_static": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.continuousAt_predict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.stable_known": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_tolerates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.unfringeOn_fringe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.readout_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Motion.event": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.composition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.reads_fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_fraction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_composition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Represents.law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.launch_slopes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.slope_ne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.constants": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.attracts_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.calibrated_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.chain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.rate_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.drift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.vacuum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_vacuum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.einstein_sectional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.flat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.rate_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.departure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_curvature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Rising.inv_cont": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Rising.inv_deriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.settles_on": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.sign_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.reach_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.overtakes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.separate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.agree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Fluid.crossing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.speed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.identify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_rises": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_identifies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.gap_roots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.gap_sign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.gap_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.three_meets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.two_meets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.History.overtakes_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.speed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.three_events": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.two_events": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.two_events": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_reference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_certifies": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_sixth_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_orders": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.launch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Curved.launch_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Pair.Coupled.launch_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_seventh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_reference_cubic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_three": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_launch_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_eighth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.stays": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.passes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.cubes_spread": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.poly_slope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Mesh.holds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.compare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.track": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.posRoof_holds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.negFloor_holds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.above": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_light_units": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.track_to": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.rate_above": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.rate_below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.posRoofLate_holds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.negFloorLate_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.above_late": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Flat.below_late": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_detects": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.stays_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Mesh.holds_on": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.compare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.launch_rate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.between": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.cubes_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.cubes_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.track_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.crude": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.boot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.rate_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.rate_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.floor_push": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.roof_push": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.start_up": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.start_down": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.gap_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.gap_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_bent_units": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.posClosed_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.posClosed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.negClosed_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.negClosed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.posOpen_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.posOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.negOpen_rates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.Bent.negOpen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.ratio_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.ratio_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_region": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Theory.EventGeometry.Feedback.probe_sign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "previous_report": "feedback-window-2026-12-20.json",
+    "previous_sources_match": false,
+    "changed_paths": [
+      "checks/CheckEventFeedback.lean"
+    ],
+    "previous_combined": {
+      "declarations": 13903,
+      "theorems": 10312,
+      "math_modules": 528
+    },
+    "net_new_names": {
+      "declarations": 730,
+      "theorems": 682,
+      "math_modules": 4
+    },
+    "additional_math_paths": [
+      "math/EventFeedbackBent.lean",
+      "math/EventFeedbackClosed.lean",
+      "math/EventFeedbackOpen.lean",
+      "math/EventFeedbackSign.lean"
+    ]
+  },
+  "previous_sources_sha256": "d37da7d702b35a65956c4d042d86b8403590118454d6f7b95b85c74aa1f20036",
+  "conductor_build_scope": "The 37 compiled modules and the check, digested by the source digest method.",
+  "conductor_build_sha256": "a4757d790112f282201d48db89160d726c3089dbdde2980e5a28ca0a03988302",
+  "all_sources_sha256": "286947b0b31475d7b2d1841c90d8d62d30b32f987100788c16ed393c60ac1e26",
+  "source_sha256": {
+    "checks/CheckClockArea.lean": "191efa817b39a262fe448f75122ba77945e54f07fe6bac58aa285c9d51b449f6",
+    "checks/CheckClocksLight.lean": "8ddba35023c10b01c7cc63d8ff4eaa41f560c9051ed2f1b7e4869157679a6865",
+    "checks/CheckCrossingMotion.lean": "f7f86d25812a001f56f57dfade1c5d82f79e028602adc6c4db25b03cdf758058",
+    "checks/CheckCrossingProbes.lean": "d37684e5126f47e119b4b85465fa42f9f59e928cb6564e234714aa0eca12fae9",
+    "checks/CheckDensityContrast.lean": "4c49dd77f2cd96ae70683e76768dfa1819f5acd975fb6a23cfc1da0c95853313",
+    "checks/CheckEntropySpectrum.lean": "7fd3797acbcba756bf7f1259c19645bc1d048f0d07eefd404f9ff097303cadc2",
+    "checks/CheckEventFeedback.lean": "bc5c52c8e0394af22dbe39e6bdc8a8bf745673b4f995834fdcedff4bacf55c20",
+    "checks/CheckEventGeometry.lean": "8c63c84f87d1edb0762d268a709d0cee8e7b1bde872ca85a9cf01d6a42642d9f",
+    "checks/CheckFiniteMetric.lean": "b5c5e3ef1b05f9e55a9e083b1db5ca1e8db83329e1f3a4f1888705763ca680c3",
+    "checks/CheckFiniteObstruction.lean": "2fa39f9226e4bde59f5d5c87ce89bcfad109949b65d2278d94f11ed603844cff",
+    "checks/CheckFiniteSurvey.lean": "7135bef42afab2fe6b4e4c53d111abf67c94f917215e355d0297a5d33bdd7576",
+    "checks/CheckGateSurvey.lean": "3f6f5c6171a9f784b7ecb01dee971e40a00f5f4dd72482a3ed40c09fbe023a95",
+    "checks/CheckLaunchPrecision.lean": "e0bc2f78f4afc173f03870c7a074608dc554e2a3b02751ed9dfed78493724e3b",
+    "checks/CheckOrbitEntropy.lean": "4e792a6bd744ae996b6c8d9a281a96332a924c343f1f3102aeaee74837e020a3",
+    "checks/CheckRelationalTime.lean": "b8bc64a7ec611611a5e4c288ce7da8f9861e8895dee33d2f3045d38d2bb69b29",
+    "checks/CheckSharpDensity.lean": "c259299d636120b0387e2c419ab52fc9fdfb86ee588e1e168b91f1a258357b8e",
+    "checks/CheckSphericalSurvey.lean": "79252278f0478cd1de9daaed7e7e86ed4c861772127a8341e51f725d777a11fc",
+    "checks/CheckTidalProbes.lean": "850bf56d8174bcbfd95d4fc08f88f85a17e3e6db0cceb3f89f54dc9b550ad2d7",
+    "math/AdSGlobalTime.lean": "0a30abf934f78d1f2b68c11cd1447e8ebcef59b8467e79f763f850e3d5243ad0",
+    "math/AdSInducedMetric.lean": "69d4545c813aecd92ed95f9e70900385986985f0b956819f6c928dd585c6820b",
+    "math/AdSNullSection.lean": "9f3e0a83f4644941bfe9ca127dfd7ce4e9b4df31c1b09f12673dcb0711124958",
+    "math/AdaptedCurvature.lean": "c64aa9375e272c9820df37d73d65308e33c0a35c0fa1aa08caa9d6544e1adb61",
+    "math/AngularCover.lean": "415af6b9f052d615f632d83766eed1b74d9c6a813b7f3ae1b73e58ce414e5058",
+    "math/AntiDeSitter.lean": "8aff8b53314e697aece565964ebc972224a51671dab32e2752222817d429b7ca",
+    "math/BoostLaplace.lean": "d32970c44de7e8f6f7640e41767932a77628cac3d2f27749218a390123205daa",
+    "math/BoostSpectrum.lean": "5ea4e3b066354322988926af53e3639a10be138770b12738247dde17b48ed7b0",
+    "math/ClockAtlas.lean": "1b8063c8453436b64d6022687dfeb998bd4e16cf7d74a667d35eb4ed4adf76aa",
+    "math/CollapseQuanta.lean": "a3bb22b017f657c0d48097deaaa673cba50d0984926e66252e9bd2507c0bbd79",
+    "math/CollapseRays.lean": "432390641a9020047d48af32f89228e21a2ea6010ea5e2fab21431e23bdf132b",
+    "math/CoupledAction.lean": "0f8ecff6826da2f3fc9982fcc8d54f8095e0bd899a40244faeb5de42cf16b6f6",
+    "math/CoupledClock.lean": "e2079df055527c10af896d235da8aabf74681016b5510907d540736226bbd5c8",
+    "math/CoupledDynamics.lean": "621ead3254c6e612ccc268dbc59eb9f0d09206202b928418940fc81958c2490f",
+    "math/CoupledPlane.lean": "803a668eb3e9f3dbfc0711f39781a9183b748933694db6e7bf4a6776aaac6c75",
+    "math/CoupledPredictions.lean": "3467ec9d35a10aac699476c76959cc608a36369fbb27f464d31a155c06aeb080",
+    "math/CoupledReadout.lean": "a880e310651eb5a2c09709b6b245fa8816c7929fc76410bc3076a0d61cbb5f28",
+    "math/CoupledSource.lean": "fd726fbd8ae55d550e2e313471cc82c5920d45d2c7d9f950082aeec4fb05a3c5",
+    "math/Curvature.lean": "8dc9c20b9616e4f107b8bf9e35617f2a8d10c431e1acf50828b0567b747f979c",
+    "math/CyclicIsometry.lean": "4a4e4a6f819508e5d5a6161c6795b7530b66464f37fea9f33a3524fb490444e7",
+    "math/DysonEvolution.lean": "154703a9f3fd4f71b049f4388920c464f9a1440756c67014b4e779d1ff29f39c",
+    "math/DysonTerms.lean": "4546e7b18404214092cc61ba6b40f3ff09e9d18a41b6630dac9bb2be5f5742cb",
+    "math/EinsteinCalibration.lean": "621b339ec4a125e59f59aeb47a2057e91c37d0747a42d9b238c06b23237ee496",
+    "math/EinsteinCurvature.lean": "5e5b30dca5b4770657bc550f6b415c703be713e00160390a563b0d196a394a68",
+    "math/EinsteinForce.lean": "91a9e31d3f73463dbbc49c6d212f632d10421e1005474a712b5b88a9a1481184",
+    "math/EinsteinFromNull.lean": "e0d86b619f6a4f586785f13e5c82454c74e4be8c58466682b040715251d17819",
+    "math/EinsteinGeometry.lean": "2371ee430d555603ba1f37135b1a61255ddbef59e569d7e71fe5a75ef24ba2ae",
+    "math/EinsteinJetIdentity.lean": "4dc3803c753e84d4d1348820de0962bda38ae4562283292f5e1caa6bd16dfc47",
+    "math/EinsteinJetSymmetry.lean": "a5b6acedb34d0283436e02539485629a4a2e3132216dd813ba61063abe679f95",
+    "math/EinsteinJetTensor.lean": "98e5eec07be06da6eedaa249f8fab3414faa193eccd7884e40152e640f0439b6",
+    "math/EinsteinLowDimension.lean": "2186017a3f6b8c12b857eb55efb01552c597b408a5de00f8b03a05bfa463938c",
+    "math/EinsteinMaxwell.lean": "a25964f778a2a4f0d77f0cdfd9a5fdac366c98f5186b3ce7120d4d361aebf4f5",
+    "math/EinsteinNatural.lean": "ba3647ff18fdce50b674a3f02c2fb9fc9e7160f7b5787d802b37299695c88adc",
+    "math/EinsteinNull.lean": "c65ebcb47eb16ff453835862b2f85c4bfb1f72f4ddff52d83d554cc262853750",
+    "math/EinsteinNullFrames.lean": "aea8c83cdda5f4653de07dcccbb744f77c627c72f13c2687f8b4cbd06c6e40ca",
+    "math/EinsteinNullSharp.lean": "149733d1f02ac55d11d4b070bdaf54cf908850dfa93bf8b958eaddd1171725fa",
+    "math/EinsteinPacketTest.lean": "656d7943b782b639facad5e7deff261e579fb0457b7ce12b42c5c8fce16d0369",
+    "math/EinsteinProfiles.lean": "98a1cc89605a043296253ad1b7d5124fe5d85d03f254b7fcda2eed6a15bd9ce2",
+    "math/EinsteinTrace.lean": "8f93740f78143171809c8099b70a96014b544c585af423791d28aed469476815",
+    "math/EinsteinTraceFree.lean": "9738ed534b36eeab03988ef30c085f32fd885d26aeb1baea3d35e2a737e4b10b",
+    "math/EinsteinWave.lean": "aacabe804df04af6cd6b8571b5247d54853f16b32492a97d7ea83b7cb5504a1e",
+    "math/EinsteinWaveFrame.lean": "1f211be45944defa833bacd76205bfa7a440bcf0805cc78d34320eae6a46588a",
+    "math/EinsteinWaveProfile.lean": "08735d193fb4f8973249df9dd1f8160ad5c06a62a7d2cfbc224cba88b4fd4cf6",
+    "math/EinsteinWaveVacuum.lean": "38e8f43a38dbb0e32126295391f6a96215c74f47c43b64a564463d082581ea64",
+    "math/EinsteinWeyl.lean": "cffe8ad3c42998dfb62e5ac6f80e86212e736fd009888baf69770bf777818751",
+    "math/ElectromagneticVariation.lean": "2c929b9cb628068ff40667d59a45181268670fbee877ef4036a70def1ba4f150",
+    "math/EventActionBounds.lean": "e3afc1c3f1aeddf4e6f8c269b6a9485444bec71c8eb5414ca066fecf10df79a8",
+    "math/EventActionInterval.lean": "d4ca5a4f4b5241dedc8e7cb986ccbc6f505e020cfdd3f2ece84f48be19da0ae8",
+    "math/EventAdS.lean": "863d3d78b544cae86259d6493fe84f4dcb25c83e98dda9f473fddeb35b4772e1",
+    "math/EventAdSBoundary.lean": "3a7363727f3b687ba714d73f9881f62b4a23843f50ebff25fc93cae07fd8b5dd",
+    "math/EventAlteredHalo.lean": "4db429702895f898944447aa382dba45ef1bd58016ad942e1efb3ca7fa1f922a",
+    "math/EventAngleStability.lean": "cec529ddea0567ebbd661909e33075a1f03d520b480752cec4a4fff11e236163",
+    "math/EventAngularBands.lean": "9693199988303dcf3cf399c5fc255c44a9d0e2d022c7274badff84a0c1abbe20",
+    "math/EventArcContinuity.lean": "8244a38636552e20d7252e0d089c3b7392ea17d885b6592a16749326a8f72195",
+    "math/EventAreaAmbiguity.lean": "1e53622b52669ea818e6c25080d239012a4bdd27f7621c3f2a147042a0b55739",
+    "math/EventAreaCriterion.lean": "9ba56e4d8d613e2c9855340a87bc1122cbbdfee3db016fe598fc1319ec4ccf47",
+    "math/EventAreaExample.lean": "75518266e3ee7969f68909089c87d1a9ccc902432da497e994c20ed1aded3acb",
+    "math/EventAreaFloor.lean": "ea8e63a713a945087966fcc3032fa34eded53aa665898c1deff4bc75a8cbf8f0",
+    "math/EventAreaGates.lean": "20c69f9bf03b8af6a670962ec0b33ee77431c090ca82fa80240dcc2410519e9e",
+    "math/EventAreaRate.lean": "266ae9613125b62c4f1db5f43e641714f807e8b58695eb50067cc21b1663c9f7",
+    "math/EventAtlas.lean": "3c5151d9672430ebb0d0b5992897f28191e4185d91d15c9b70aada7ad8bc3256",
+    "math/EventAxisArea.lean": "c94a787497da1f5efd0907920cd7c2d302f7d8cf092a307672fa5cca5fb9c812",
+    "math/EventAxisAvailable.lean": "30b7ee01f42a965118de0044449b311e97b64e7c548330fdfc00ee03c274ff8b",
+    "math/EventAxisDeficit.lean": "1d7c3b6f9112ae5a6fd2bb31ea54d15218bebb0767ce9da74bd6801df4def9e0",
+    "math/EventAxisDepth.lean": "a46aa993aedd216f210807e1aa30fe2ab9d6d1a8d09c8682fed25c6b34a20c21",
+    "math/EventAxisEnvelope.lean": "ab72bd5def1b91218dea13f9a7eca659ade303d5b729973d01d093f6005bbc2a",
+    "math/EventAxisLines.lean": "cfcf300e94eaede3c0b728ded5745cbb709fab4b9db39f6aad7340e99c192f2f",
+    "math/EventAxisMarker.lean": "9a040f5ba1e58f02f935620e6811c4aa486edb87f89271082f25438c797f8442",
+    "math/EventAxisMetric.lean": "d3a9fe58cdd88d55d18c4a6669960f203d36344fd1d84be4cf225e3228a9f5b1",
+    "math/EventAxisOmission.lean": "5000aff3d86be49af626de27a20ad60958b1499dce8cbd220f227ef812011303",
+    "math/EventAxisPath.lean": "64d3357fd9e16266a43a024274c8adba44245878df1481280addd936d731c01e",
+    "math/EventAxisSource.lean": "21bd98e20d6929ace0464375c88603f8ec84c4cf34ed94458453186d32d949d0",
+    "math/EventAxisStream.lean": "cc478000744027c9ef71bc76045047677670b2ec7af129664dd6785c3c39be7f",
+    "math/EventBarrier.lean": "c528ba9dd1c9cbf38f8f6a47b74e74be5ad2ee9a38ecbf25e2338b5e1eb52c3d",
+    "math/EventBlindProfiles.lean": "85361b121b05c78571a7f6c5f2842164f07161ab31ddfb851834e54651eec465",
+    "math/EventBorn.lean": "8cb175d248320cbc2de022b3b1e97b4aa1f303278bcae1772f257f9b1873728d",
+    "math/EventBoundaryCorrection.lean": "b897708e31907d33c73a00ea4e75475806055051d78e5ac88aeadc91688638bc",
+    "math/EventBulkProfile.lean": "6185f544ace2ee717c512511f842ab051092d1b837252e56f9b0d1ae0ed2e78c",
+    "math/EventBulkWave.lean": "05f9cbe35f5f3ee5f94cd2ba6ebe1e893bbf5635ba06d900e734cb341a408f71",
+    "math/EventCapUnique.lean": "01cf3e35b3474f9bcf70408b621efe29d83815f71e4573953a545fe6af6aef1c",
+    "math/EventCertifiedReading.lean": "0aeb6de322f66f8dd39fbb237ef8717323eacf3a5b2c96f50c6e4a2b55c99ff1",
+    "math/EventCircle.lean": "7e833e4a3c0e5ff3482f3d1c4270a6a77b14a446b216842182b19434de58cdee",
+    "math/EventCircularBlind.lean": "29fd278bf2a9100ab3d140e4ab3aaee3a6460470754de39fb72dd71f0f41f076",
+    "math/EventClockAnalytic.lean": "2c24d535722be8a47908ff28f8049535f02e398f5d8b594938984041207d222d",
+    "math/EventClockArithmetic.lean": "6763996f0c62c12087b6c38992e295e6c55d5bd7ac1d41cab346cee4fc6312fa",
+    "math/EventClockBalance.lean": "9cc64ad4249d3e5f598961291f6b1a0c7c050982137df25896c43ced12d00d90",
+    "math/EventClockBudget.lean": "1120dfa1e188272a74de88888c0fa2b9eb2d144d825d2a35e40fd353dff5b079",
+    "math/EventClockExceptions.lean": "a7aecd55636dbaede9043fb012aa9aa1b1d265c40a0b667e7d0489172cf6357a",
+    "math/EventClockForecast.lean": "7a8d62041fddd926295fb14d05cb11d9e45ade189436da7015070320b8559265",
+    "math/EventClockLocations.lean": "6100dd8850eb8b6c905a8fe4dae7dc70c7e5f9e7062678242d16b938f952ffc3",
+    "math/EventClockMargins.lean": "a40fa32f9761ec7e6fecb2add0ff4a243af9e818012e86c61d94cc4d852d1caa",
+    "math/EventClockMarker.lean": "69702bf151ef6f7477787d95d52e8b77407bb0ff602b4202c8412d5aaa3087d0",
+    "math/EventClockMatter.lean": "2ee31ed2b9351e1cbca80e2cfd78ba79cde5b8a071c33f88084f4d5263f70577",
+    "math/EventClockMetric.lean": "3ca8d4622c99726c6d0c4b94213f6b2314dcc131162937150409629d2d7b148f",
+    "math/EventClockOptics.lean": "9dfd6dd366cefc480bd26141ded39b9572a33fb13d480d07370a611cf0bedabd",
+    "math/EventClockPrediction.lean": "4d6fee9664170c4d68480487ee40384c67220c716f294e6f21f372a984c9745d",
+    "math/EventClockRatios.lean": "12d79422a7faf1b3207639d4ab792e2269ea6a565bf7fb0eb0be65b72f410c63",
+    "math/EventClockResidual.lean": "c43ff9caa671e67a4a27a8d3c9267d7bd16e32c983e998863f8632cabd0a484e",
+    "math/EventClockScale.lean": "66ab8cab710ebc4c566b3c737b72a31a0356ecccd2765ba0a35bbc1254d532bf",
+    "math/EventClockSolver.lean": "ba6043b16ee381fd5788e7becc5ede495cffa268a18a390f892d5c2d92652427",
+    "math/EventClocks.lean": "2497895b3e717040988f2da135eed11a6f9010bd0c3819fae50d7dacd3bd6626",
+    "math/EventClocksLight.lean": "4078598679e4421d0c8a1c2f90f4bf6dac97e666270b2b785da2d8a85fb0f844",
+    "math/EventColumnWave.lean": "b9ce00ce24d8aff93e0b7b7cdb99da24eb9b71f188dd99ea7366d73eb76d7c05",
+    "math/EventCone.lean": "aaab8620eeb4c5961c04f83ba8498856333a8e218ae163e52af0386950ceac57",
+    "math/EventConeMetric.lean": "2a1f3cc652372710a0c475a30f0f105df415903e8f567c8d573c4c9e6851e289",
+    "math/EventConformal.lean": "ac4ea8370870b362644b84c7e5e2b37b4fc7bb6210d48d202e4de241740894ed",
+    "math/EventConformalChart.lean": "9b45d4b506eff95059ba1bdb5295e49703e4641070d212bc7f0e6357a840a5d7",
+    "math/EventCoordinates.lean": "d368baa426d11c3ff2cd34ab3a12e4ebd37f620d4aa42e94b119f9a689b21022",
+    "math/EventCriticalAction.lean": "186db5c78b8c53533d6e303a1b6aa86776114cdd1256764110d97b0fafa8786b",
+    "math/EventCriticalLimit.lean": "3ba61401f0679d587b88eec8be5c302be6014ccbd58d9475d6cdc9cea4f871e3",
+    "math/EventCrossingAxes.lean": "4d6e33fe997b10e2c20fcb048318fd7300539d4ae3ad1a349e3d0e51d0fe6299",
+    "math/EventCrossingDensity.lean": "d5876f9ff43c14a82dedb280d39c4b84131b6ed7d222b33cc54acf4369a3794c",
+    "math/EventCrossingLaw.lean": "d272d191697fe62a04974aaca0d46fed0fb5800055171e5ec8c6ebb0925450f8",
+    "math/EventCrossingMotion.lean": "d5c8177e7aa2105d78469a57eae9b235b92d3bf1b11076782fcb56d6c2c0a259",
+    "math/EventCrossingNoSpeed.lean": "32b6c1bda1c6726149561973a3b2976aa69822a8509fb24758f87de72212c411",
+    "math/EventCrossingSignal.lean": "7cc913bef61cef77bfcda907dd20fb83178ba572058a2b1836a5d1c31eb2253e",
+    "math/EventCubicCorrection.lean": "4a1adeb206444f935310652522d3313d7a494d87920fe02cea3f73ef4a3271a2",
+    "math/EventCubicEnergy.lean": "54fe394032f6d49c66cd4ee1943d69811af68e27cc59cce217dc97f340bb95a2",
+    "math/EventCubicExterior.lean": "5da657db91539713cc0f1fa71e6be9f3ee674b234ca0146c02b5454f24d498a0",
+    "math/EventCubicFamily.lean": "b37f09c4f822e1edf1b9542b5bbc0e217584db636464dc9d70123563d3df6725",
+    "math/EventCubicJoin.lean": "f784294fa24c4def766b4530d98a6974c5916258c8e4dbdb8cd87adee34caac4",
+    "math/EventCubicSafety.lean": "81e42016e771e6cd968508b4312323b6e775da6d16db086bb35d9f03e1ec8708",
+    "math/EventDeficitWidth.lean": "d2cba99a5ac67948101b81260d944776b4d470a7f57af5b70d101e6d7ce811de",
+    "math/EventDensityAverage.lean": "0411da87877051eb066a3e1033bc9cc548acf7392946e09b1e2bc2f3f6174fde",
+    "math/EventDensityBoundary.lean": "c7ac7673cca191af7a0b7947d7d3eb3b39b0bcfee0e4451292fdc0fa9444e842",
+    "math/EventDensityContrast.lean": "915b9c24f3197c55afb7cdcae61fa1bc337986f375286685355ce3c8c4fe5672",
+    "math/EventDirections.lean": "f6f433525b3cb292d2cab47e7a76a99e4969358e2b352594ee6536c38980f819",
+    "math/EventDrift.lean": "5e2718ad356df312cf2e3ca076332f8d48959efa540353744580b8a33545a10a",
+    "math/EventEchoEnergy.lean": "7f6f61075a2f85e9a1910702afb988d311082c9ca190298073e9b113fcc430cf",
+    "math/EventEchoEnvelope.lean": "6c14da905887374eeac6252f5d06da38c3b70ce99f3ec4cfd66a5ccdddfa38dd",
+    "math/EventEchoMetric.lean": "29c7d5976ff4366a32eb6431f999cf1b6e52d94feef3e8b410999206aa5f8c8c",
+    "math/EventEchoSource.lean": "e52f12e50c9b3192e39553d19905607ae1332c9199cc4912ad16cd4ee41f091c",
+    "math/EventEchoTangent.lean": "28125fd2b951830dc0641f5e373611dc7bc94b10915151effd922b1812cf8bcd",
+    "math/EventEntropyBalance.lean": "0d1118050f4e6ca7fc84f5255a422124642ead9d3d5020a4153d391e7494a667",
+    "math/EventEntropyClocks.lean": "43c36e8953e88f57c8d82f83bf355af2d42eda4b58448a1fee0831f897c1833a",
+    "math/EventEntropyCycle.lean": "75788f19997183ce267f9124c1dac20bdf3525f1e02ddb90dd2328762aa8433c",
+    "math/EventEntropyFlux.lean": "1c0a23350ee4fbd731d42bb1cf8f18d9891ebb46ac6d9a656f956a43c324964a",
+    "math/EventEntropyJumps.lean": "fa9abf46998f634641aa3036ad0d90904854ac87694b4449e49471c0fa222e64",
+    "math/EventEntropyLadder.lean": "5e1a2cac6fadbb7a5b7a1fc8f91130bc2c244a27ee0171a342d2f246111b64a6",
+    "math/EventEntropyObservable.lean": "e8810516285995a920021d32620128a8767fc47cbaa4efc9390eeaefd067bc64",
+    "math/EventEntropyRealOdds.lean": "9d57be4563d87c5416a8792fdbaced43c0c8dd49a31ca19e25150276bf945d44",
+    "math/EventEntropyRegister.lean": "161e76367dc97f712ddc6bb41fff305b13604ae6bad6eecc7875e2e32251fa08",
+    "math/EventEntropyRound.lean": "f3d2d7678d8432ccf0e9125b91264bb14417ccc045927acec7b19105f5307e57",
+    "math/EventEntropySoft.lean": "544a483aa62c176fc95c879ce9a3d0ff8dd4b321e3763a254085967c9429f5dd",
+    "math/EventEntropySpacing.lean": "4a6820cf3331825fe3662af0a695ff67aed19acb819cfc11dd120eedc94c5a3f",
+    "math/EventEntropySpectrum.lean": "b0789e7f81a6960261d064205940e464053959f3015ffec49f9b4fc3e86c8ddd",
+    "math/EventEntropySwap.lean": "f28e26698ebd6ddc7aef7773dfe23dcc9c54d17dd7902cf291bdbfb1766bafc4",
+    "math/EventEntropyTail.lean": "829f4539c3df76f1997f8edc8bbc76dfbfefb931409d5fa432e268897eef1efe",
+    "math/EventEnvelope.lean": "a412a810319f6461827228cf0d9438c76c38c8a3fd62a1e077d246fe027cdf7f",
+    "math/EventEnvelopeLimit.lean": "004946a0a55a7d14a563fcede6b5344e8ed09dade6172e54e510deb04e11afdb",
+    "math/EventExactDensity.lean": "4d85305f4ea0688e3689d645f3705dd3b0e094fdfca803fdff41802fefe8054b",
+    "math/EventExchangeArea.lean": "7a79d09c1090966fe61c0cd38df89efb28b8f4b4f52f92f076b9c1072c0245ea",
+    "math/EventExchangeCount.lean": "6c064bb32532bb1ef35aa4414ef1f9ed8d626db2c1530e62a530da28f830ab1d",
+    "math/EventExchangeGrowth.lean": "ea656cc04aeafc3cc68e5a8b4ff8ebbddcb0277f58255c172a766e43da14ed27",
+    "math/EventExchangeLog.lean": "7900f3a0063cc069d33f2ab1224545a1ec1a8be5d6be833022413076d04883be",
+    "math/EventExtraDimensions.lean": "ab941743330105736b624c0413f7136144911342957f429f7bebdad0bc165949",
+    "math/EventFastPairs.lean": "eed3ebd80c21d5d18945ce2b003d45bb79a53d268e3a480cf45962667a06711d",
+    "math/EventFeedbackBent.lean": "07d0785d89948a26f130fe4e2b50c541cbb4b8bf4ee06d7d860ec497710b1dcf",
+    "math/EventFeedbackClosed.lean": "02d370cb185a18de888ac352db9fc54b97352dcc51b9377492eb298b86b91b10",
+    "math/EventFeedbackComposition.lean": "7760f3a48dc455c32c8006bd70ee5c992de32c99c251bcbe1f7e7675a656a94e",
+    "math/EventFeedbackCoupled.lean": "f2db0ffa957a24aaf0b178ad5d38b7146c84d8c91ed255b1c15b361b1ea9d9c7",
+    "math/EventFeedbackCurvature.lean": "7cabeee19216d9a4bf9e2255d37563aef526836bc90d41e7ecffa05a74b15c49",
+    "math/EventFeedbackFrame.lean": "54da6a75fb56e06e1ddc892dbc8cb8441492f3f1545b734bfdaa5227de38ab42",
+    "math/EventFeedbackGauge.lean": "e1699a12903e47b25bcd7c3cb76b4d52407b72dfa57226a2a176beac74ff31e3",
+    "math/EventFeedbackGravity.lean": "47c8520e24e012e758696d86b4c2af2a06898d1b04da980e4e2f65bc368ccbdd",
+    "math/EventFeedbackHistory.lean": "68c4be365d6032291ba6c2dc430b529cf80f228f523227d710854a0e03757dc9",
+    "math/EventFeedbackIdentify.lean": "3b4e7e76c9dd492f87380cc9184b00263681ccab21673048b6914bff4e9dca20",
+    "math/EventFeedbackInterval.lean": "43ab55e8661e17efc156f5e851834f6d1020891f99e2cd45f48ac6d99f0d4509",
+    "math/EventFeedbackLaunch.lean": "15912e0594b9f6395266f342f71cc55b520f2f67aa527732b3a121b2e71e1f6e",
+    "math/EventFeedbackMotion.lean": "b07ae38e84cc897caa890cd7541470a26697e143e89d71641befc513d59fcd95",
+    "math/EventFeedbackOpen.lean": "b50bd7dcaf4d5074cb9908ab648b7a132ac860529bfe2ad0f9e3f3c52ddab1ff",
+    "math/EventFeedbackPredict.lean": "ecb34a72bdf943a30d92108aead8008eb96c6ada93177c1181a9e192d46f4d78",
+    "math/EventFeedbackReadout.lean": "ed15437defa81d8bdf34bce40be79a9c26b23ebb37cb7800b0e091c736320776",
+    "math/EventFeedbackScale.lean": "7575659582fdd16e7f052a6155cc32d272ee2380fbf1d37c24eb348dba8585e2",
+    "math/EventFeedbackSeparate.lean": "24af16eb52f71415dc8d6aca820773352b7e32772aec2f4db39dbf72b76820d7",
+    "math/EventFeedbackSign.lean": "55ce9a22de70a463a2e32b82ff23756e31827d696b82dcefa3b33ce57a001431",
+    "math/EventFeedbackSource.lean": "1203ebbf02dde089d2d845d8845e66a112dd529864f596f6b199d590934f8919",
+    "math/EventFeedbackSpin.lean": "b9133144ff406092b359fc664e050c1d409fc4f1c9e497d831945e7dada86a1a",
+    "math/EventFeedbackTolerance.lean": "eba18bb553b2684ad937ad8e1be91f7a1ac1d11f49330b9bcc3de71c5ed1b2d4",
+    "math/EventFeedbackVacuum.lean": "11a48e5cdceaae0efdba8b5596ca8b9a9d80fb13232a6e40d1cf4c30cb04c0c9",
+    "math/EventFeedbackWindow.lean": "7fdd6f08b4d37be446dc7c8bda6b18a6c7b2d0d15a5335b00bfd862b43c52047",
+    "math/EventFiniteBox.lean": "35a6ff4f28e713e9c7ca174fc44812569f534f23eedb70239ebf2a88341e9e07",
+    "math/EventFiniteChoice.lean": "1063f00d5dc8892314c892beb4159d847294074b69cf30d7c8ea8935639dfc17",
+    "math/EventFiniteCorrection.lean": "54e62375c278ee1a46c48ed4ccbc4582aac37364ebc151f16883e888817e3f2f",
+    "math/EventFiniteErrors.lean": "590a4152c51f4178eb17d0773f1eeb1716fd295cc6b8860fe3ef0317dd7b6f91",
+    "math/EventFiniteForecast.lean": "7584944dcf794c0dc1fbbc10d9daba5cfbb0578bf2fee93f1973d7e95d7dc5e8",
+    "math/EventFiniteHalo.lean": "a07cf7bce3271f195387be49ab5b0f7f67d8321019f50154b3c4ac5248bdee9a",
+    "math/EventFiniteKernel.lean": "73b9fe09cf40f1169956c68d378e8f18204ba43d4ae4555546ef2595f8a9a567",
+    "math/EventFiniteLimit.lean": "04b2879ea9a0300562a161be920da733fa312d8ae03ae23af4c0b00f7a86341d",
+    "math/EventFiniteLines.lean": "89aef747c8bd6d7ceda1da4e33a6d9aa7696cc2b943f136994cb124116ff31c5",
+    "math/EventFiniteNoise.lean": "476df367ec436221f181374220e899988580d67b944f76838ffb0b477c2696bc",
+    "math/EventFiniteObstruction.lean": "a071d6b928865e958f3eb09c002ee55974cae6a20d8a04181b1bb578353f5f84",
+    "math/EventFinitePhase.lean": "e7cf8dd642f8dbf96633b057ca3bb5ab99df5ced13e380ba23095b981ac180b3",
+    "math/EventFinitePressure.lean": "84dee4afa0dae0992c81926f04635c28bbb96948466d213806618d80922e8d80",
+    "math/EventFiniteProbabilities.lean": "2c464ab0e32675facb1cd710f0115227898ba97552f0fa309b7bd115189c8b5e",
+    "math/EventFiniteStable.lean": "0d3869cbb2ebb560dea95b266964c3d1d85efaab3d5444340e2c7a071b35c411",
+    "math/EventFiniteTarget.lean": "5090684de18ce3e84769e631da99d896a36706bcb735e7a467872760e53d5491",
+    "math/EventFlashClock.lean": "6b349289db228a294fefb2d4d33e287456774bf9a8d8d55dc0e8629b3576bcea",
+    "math/EventFlashCopy.lean": "4fc57cf1b9374a012cf1cb7577a02e5566861691444ccf9708032c0a9115455b",
+    "math/EventFlashDecision.lean": "29e0cba3bd287ad87e6f9cc4fe90b5af8c6ec43470d5012ed3f10cc984b70d50",
+    "math/EventFlashDelay.lean": "cab844c28c7e7289322776eac262fa96fbfdbb6f2fd9e314e43f2ef8c9a4c073",
+    "math/EventFlashExample.lean": "ba27214167c6b2a6cb7a8699835d9b981430ca49253a3b4aa71360ada73f77ad",
+    "math/EventFlashFinite.lean": "167214f7e168b571fa785ee3d00dbd988f7c3483cf8c736249527cd0b17ae795",
+    "math/EventFlashForecast.lean": "fbefbce56dae74d6af04875a7d169e0d7663db85feaf3c19c293dcf4c0067c56",
+    "math/EventFlashGates.lean": "a71a902306f370a2d1c3aaf5d525b8a3225596017deba70f5ec090786dadb78f",
+    "math/EventFlashIntegral.lean": "35d202a2facf9a8234b7d3ac9f47fc81f1324f9d84da46838da5f883d9af0578",
+    "math/EventFlashKernel.lean": "2208b98f281b80955c9f722b157d2e4f40c28693352b2ebe532f9f21924c5ef0",
+    "math/EventFlashNumbers.lean": "2478339cbb200af88f2e69e482973e951668ad432c4f3d6cfd39234ffee33328",
+    "math/EventFlashPath.lean": "d77efbc401f3754fef9f094900bf22da487a3f432ada71a1a64b363fd1acef99",
+    "math/EventFlashRange.lean": "7a04a90fc8bca5026567d87dd8270b29d176c0df59ad31370cb28a8b959d3ff8",
+    "math/EventFlashReceiver.lean": "27103c9985c29693889e928082891dfe816be178a53533b05f3c77ab53c3f588",
+    "math/EventFlashSignal.lean": "bd08d619d50a00caa571d1269281078c4c3cd17e6b6f8ab8c7b5828446122ee1",
+    "math/EventFlashTest.lean": "f19c69f727fdf43ccc4d1ac642fa51438bbe38cced0d1338b115d0aa063f577e",
+    "math/EventFlashWidth.lean": "f4094f0a9b8c68dbb863619d8ef029d8490b8b284e7e39a29cf43eacf9b98c8c",
+    "math/EventFlashWindows.lean": "74e503028a788d5818adab5d3f9a6c3d863dee8ab2516f2eaa3cedc36a7a4f5b",
+    "math/EventForty.lean": "454f94188a50358dbe1ec4b8936f10ca926eee11a92a11d12906a8031c767cb3",
+    "math/EventFortyEight.lean": "00d4cf7761aba51335a7a6f19c24e7b4841f619beb3d5d097dcfb8b41196e421",
+    "math/EventFortyEightErrors.lean": "2e739ac76164d371e17b66930ee9dfdf09e7a0ab1cc05a98ba2cb3576dca2156",
+    "math/EventFreeRay.lean": "0fe938f11ce4dabcd4ec0ad8a9ed1e1e743ed7b5d798d7dac88f58db2aa23159",
+    "math/EventFullReadout.lean": "5fb926fa35b8f1b79c37c91cf2ea7e84460bcaf956ef522c0f2a7a3792825b67",
+    "math/EventGateClock.lean": "a355710acbf7c758ac97ffc694b91230cb01580c766e20de43e8dbb2b468e9d7",
+    "math/EventGateError.lean": "ad1a18ae93fbe30dac8c6d7641e387a119e6f8e0f34ec1a326999c48541b8f6e",
+    "math/EventGateExample.lean": "f33ad554fac5d9e8aa84f892f3c1f73629b235765cdd054208fe57018d4f92f8",
+    "math/EventGateOrder.lean": "4384178aadc5657eae4afbb5114e89fbd739acbb57ed55f5ad067efd2b9da2ac",
+    "math/EventGatePair.lean": "f296b891b69931558b7913af4d1d2cc0fefecf391b72185d3b8f6e458d921b5c",
+    "math/EventGatePrefix.lean": "c766d427f37f9639df83eeb931121ce61b01b2b0ce539a8383815efa1501abb5",
+    "math/EventGateRatio.lean": "917b9a10bae9d44224dbeffd7f0dec898981ae7189d0bc387e14fff88364d52e",
+    "math/EventGateSlide.lean": "d946c0f91f58a5884969eda653db9f6871252a8f04696ce60531f57038e9dacf",
+    "math/EventGateSlope.lean": "28fec07609c6cc72a297bd646065f69632cdcfa2d5772ab356737a723767f113",
+    "math/EventGateTables.lean": "2ac38ef12c76478e63463e5108d18a2bf1a976e778aaff7dfc78bcd91f776810",
+    "math/EventGateWindow.lean": "2b7ec89007c2e06e8d6f093683c7a1fb4ce45a981033c208808676bfc2023af3",
+    "math/EventGaussianRank.lean": "8d1ab55598a7486633ec360ffed1c98b22272f5b52374fbdbc5162c6b2973aa9",
+    "math/EventGlobalVacuum.lean": "988915c18df53ea740843b5f80b663dc9df384316b527fbc7eb6ff8c8bc53610",
+    "math/EventHaloFreedom.lean": "3ea9f44caedefd776dc664c7fc8b4392690ced61576d4b476276510077062bdd",
+    "math/EventHaloMargin.lean": "83b835ca528194e11c37fdfa412324048df7d3623d5f4283b52d4aa408be6905",
+    "math/EventHaloProfile.lean": "ae0421dd32daae2eea20935394498cfa171baf8346400ec4dc8361cd0964dc6e",
+    "math/EventHaloStress.lean": "68257979e8b238e18bf9ee6decb6c734ac03b912bda148b9228fe3926ba57415",
+    "math/EventHaloSurvey.lean": "f1bb14730c46db4c28f4a54ab955c2eeba10488652918689578e9513d63336fb",
+    "math/EventHessian.lean": "e4feca629d8f4d6526db91678d25c0ec561ab27bf1acd6e9160d33bf6631c5a1",
+    "math/EventHiddenArea.lean": "63037a82be2b690a617c921bd7d0d9127d9b78ad47a40ce1fd2f3350262ce0b4",
+    "math/EventHiddenDensity.lean": "9be5c46debb040636aa699adf001ef4b90ca7315ce8482f4cbad388f4c5c6131",
+    "math/EventHiddenJets.lean": "d4364c41df397483717b4afc4a9e9ef4c3f11754bcfc9d1aed22e6573cd1af5a",
+    "math/EventHiddenWeight.lean": "f9f7cf61f0083c7f401b50302c0e32f5db2fcca5aaa4961f07523c44a0eb44bd",
+    "math/EventImageFrames.lean": "d546502a40d63a120feae29602c625542a64440f2bf3716906cbefdf31c8783f",
+    "math/EventImageGates.lean": "970f7eeebed19df409ef43d741410f5855983aba8f1c51e04a42cee5945cfd0f",
+    "math/EventImageRows.lean": "115234a7e1f61f5a683a8db816a20cec376cb202b93808beffb330df5ff04d5b",
+    "math/EventImpactCircle.lean": "d6bb9a10d42a49f417732bb882994232aa5b443e5c88034bfb522caeadbb4e1e",
+    "math/EventInnerBarrier.lean": "445b6176bed2be75ec475a9c1c0fd699356e31cee7bf9f230961046b4a9de0c9",
+    "math/EventInnerCone.lean": "90327d560f7530c238a755ef8e393928b4a118251f5e815f65a5363aaa86b96b",
+    "math/EventInnerCubic.lean": "9eda519893b2a72ff9caf58ea4ed523700bdb1617452e903d629c65649edd4ab",
+    "math/EventInnerMass.lean": "1eb301f3f2c6a3138d179c332c53ab60e21698031e449fb4fd44c4fe6d3f8504",
+    "math/EventInnerSource.lean": "ad97b33c05df2201ca449991a43ce83d97f7eb671af10fbb021a0e755866c818",
+    "math/EventJoinLimit.lean": "b5a9176a616c3a3ca5ddf1a2e97fd6ae34adf8f0470dac79b3525403e92e4a63",
+    "math/EventJoint.lean": "4b0b54b715d967d1fe1c4ac769fa07c41d7b87f2b76eaa9d45b27955af41d716",
+    "math/EventLabelRadius.lean": "d58d8b428cf9da3a8222fd3168e090612b9e7ea0c6f791556448bfdd33d04076",
+    "math/EventLandmarks.lean": "2bc6fbed17bcd74cb60b2bbba4dd70004d5caaaa8dab0129531071259ab8c161",
+    "math/EventLaunchBranch.lean": "87023fd7a52bc4aa17fe6920b9032a199e54567b1876dfa40e9dc0bd35981a52",
+    "math/EventLaunchError.lean": "e7cfb3629a6f9447389325754b462ca22ccdca717fd331003afdc4fac7e85d55",
+    "math/EventLaunchLimit.lean": "90373738bc2776eb6a5ea207380ccd0088ab7d5742e1298c0564c41de6a6154e",
+    "math/EventLaunchPair.lean": "f18d195b7e7ba619dab37b4e129015cd1305d8b13e39597705aafdbc05da1d9b",
+    "math/EventLaunchScale.lean": "88cfd9fb6b748d32b5559d59f44d9b69a279baba1ac5f16c58b4b906a52e7c50",
+    "math/EventLaunchSequences.lean": "8f717287b0f2d65ae7f0d0ebf7c482c2246c44aa01bb9b9c60c1af6b1c381c2b",
+    "math/EventLightPath.lean": "c5fda6a91c9c865d158cd884b5e08ceeef7e8cd51060a9f52a009b3b81824277",
+    "math/EventLocal.lean": "23e31ac0bf467120e38b8bf3cf5273e8bb3ee00ff6dc86108e3787881824e0e6",
+    "math/EventLocalClocks.lean": "33896d494313866c45c56c92b49ab730285b3276d8e10a63516c3296824c0b41",
+    "math/EventLogIntegral.lean": "0201c0fff38f549c1442ca4f4c76e26a4964d4836a7aaa02f2474972ae64e4a4",
+    "math/EventManifold.lean": "bd596522816d6bacbdbee3969ef88636dcfcfac9755c48e9f41f00e52940544a",
+    "math/EventMeasuredClock.lean": "e57641f2a7d7a28b2bd4f0f5e7a597a9e0c058abd326ae622dc3f1487ce6aee6",
+    "math/EventMeasuredShell.lean": "a0aa870b6febce3ba54dd838286cc6c3a18d0834aad7c37f1f7916b0c4781f9b",
+    "math/EventMetric.lean": "23269a9128914125eb78e83dffaaaa8b2823d0b5f38891026e2cd4ff358a6770",
+    "math/EventNarrowBump.lean": "3a796dfff2438d8f641db43d8f2e911e86ab6b11d82bd563be3d85f3f92f2a0d",
+    "math/EventNearLaunch.lean": "384824de3511880c8cf0b3582a66beff3208b2839ce90aa52829ec4eda59fc96",
+    "math/EventNearRadial.lean": "9d1f20c18b2493d0594145c15d2a75db45e97045f7c3dec9d689104d2a4bdbae",
+    "math/EventNearby.lean": "69c5bdef8ee030c24188488fdc3c848836efd203e764bb6378256c2c7e855abe",
+    "math/EventNinetySix.lean": "508a53be25c7fa9c50451b8cfffcf6521b2bb3116d85919cd71ddf58b7db8143",
+    "math/EventNormalCrossing.lean": "8434d8c6b1735b0bd206290ac6ebd2ca53563eb538c35748b9c365357c2335bb",
+    "math/EventNormalForecast.lean": "3634cd1c1311ef18969e5a4a1355fb7ff7dff326fffe077083ef2ff3862e2ffc",
+    "math/EventNormalInference.lean": "97b1b36d3f9a8e8b5543e84809b7ad2171f89d3a53bdef0e93deb73074c5a4d7",
+    "math/EventNormalLocation.lean": "bdf63162671e67b167301a0a7be90b4963fcdafad488aee3a0707b8e52b72fc9",
+    "math/EventNormalMode.lean": "85952c5f8f573ddec37437e1eb568a13facf3a05cb8eace3bae9989713d0fb11",
+    "math/EventNormalPair.lean": "a54cee7c77f2ba7b4fcbf20b96a69c334a1eba2bedbe6b1a6caa3c2dbcfc819b",
+    "math/EventNormalTolerance.lean": "bc17c380786b156e98ee324870abb4422698c580d8db06984a6985d9714094a9",
+    "math/EventObservations.lean": "dfb192de649df0c092053dad5358208b89c50fa8e6234497a1192fccf2267f2a",
+    "math/EventOffsetLimit.lean": "c52ae1bb519f2a0ab173b99a67615d60829a321f0fd657321f3ee918f1e85efa",
+    "math/EventOmittedPhase.lean": "1c12a4dc2bffdd22eb833db49ecc400fa74bdda2e477f24149da77e0a49a6113",
+    "math/EventOmittedTest.lean": "05208457fe2acc7bd5566174a6665b843c1949fe81f4a77b3593971c82343b98",
+    "math/EventOneClock.lean": "c4da0104696aaff600cad94cab300ef2e56dbab042434c96199ee3e648103714",
+    "math/EventOpticalParameter.lean": "d61ddb0ae2dcb8e45177eb3ef8fca37863a5476cb3c42d589be5542bb93d9c74",
+    "math/EventOpticalTurn.lean": "e4229b62aebce498b9f93c98c1c9cf4335f81010c5c0506ab0f0670f31599c98",
+    "math/EventOrbit.lean": "ef0932a821b7e45c57415a3f80dafc926e61a0da2371cc7a66671bd421263322",
+    "math/EventOrbitAxes.lean": "d1262a03fbc1dd2ec5d49b977bb28339aaf14c3f413147f190cec99261604648",
+    "math/EventOrbitConnection.lean": "b111cbff61d093c8c307b04055451f8f5301e10e8dc84011b5f2a24e76fafb41",
+    "math/EventOrbitCoverage.lean": "452bd9d41111e5d05fee77983e97086481f95dd43fc374cf11d1a55bf99f9fa8",
+    "math/EventOrbitCurvature.lean": "b89e15c43f02ce2f6db7485bd5e3c1e446c45796aebb7986a1f9dfe200352a64",
+    "math/EventOrbitExterior.lean": "730e15848419407500a7420f0fd16122aa98b6288083209549bedca59645ba44",
+    "math/EventOrbitFamily.lean": "5a7631704bf611a6eee960a2a8bcafdeb73da474ab438d90db145f1d426f7fd4",
+    "math/EventOrbitForecast.lean": "bd236cfebc44cb762ef8e554625be0cf82144da6557659ee8cfd1f7163cffba0",
+    "math/EventOrbitInverse.lean": "1ea3bb2185ebe1ab11088b9a5f78488b27c3a05e59d62e729ddcf3c6fd80509c",
+    "math/EventOrbitJacobi.lean": "801e444e6221d1458b7843f0bc03961d17ef20f20549558fae9864e8ea612f70",
+    "math/EventOrbitLab.lean": "6dc9f6ff059a0f8c9fda396c4030eb9090ee459412a5e2cc0366939a72080171",
+    "math/EventOrbitParallel.lean": "21d887a726d23187a0ef5805c9ae390314e476ed619fcdd6c9da9a977f6aefbf",
+    "math/EventOrbitParameters.lean": "bf98419f036f71f7420562eb479c37a762f6445c8e72d8c78c00232c63e13c35",
+    "math/EventOrbitReceiver.lean": "06df96723964eeeb98e6fa37d8c1c6cad1e26c37a5e6a53d1271837aaedba5e6",
+    "math/EventOrbitReplica.lean": "144e4e3929b6dbb54338ce60aeb327a3d9d815ce696e859ea1a30c466cd766b7",
+    "math/EventOrbitSensitivity.lean": "199ecd25b6264447b6eb41c2fc5eaa35cdd76108fa9d3554adc0779fa422ec84",
+    "math/EventOrbitSpectrum.lean": "7de9e9a965939a55e338f45e10b4c611df1e8f205eff83fffff386319c245860",
+    "math/EventOrbitSpin.lean": "f183b65468c8eb52d5c6773c9bfb29d4fcc126b6a8587c66316fd3036491591d",
+    "math/EventOrbitTrace.lean": "05e5c4dbd082a325580e7ac12f1fa72e3a927f1263d5e10f087442a673b173cb",
+    "math/EventOrientation.lean": "490f272576b6d6239a2293ad9473509699969cc964217fa1d36ff6c492f35d38",
+    "math/EventPairCount.lean": "2ef741fb0959ead6718198611c32b9feef6c9b9dcc2440e3aa7eb57172b22fd8",
+    "math/EventPairLimit.lean": "d273e25b18280b1c76403b53ea4a1424be68e644d9e1486df88f06626cd8917d",
+    "math/EventPairTolerance.lean": "7c099ef49b5be14b7cb1baeec211fe928d4deca92d8e2b5adfa902c09db411c3",
+    "math/EventPassage.lean": "831287c3000b5d45cf19238db8a695baa923f5eb2d3120f9bb4cfb7eb9cc0f93",
+    "math/EventPatches.lean": "a85e22db6f1c107ade3563642368d3bb63d9dce9f7691a59a2641c6cf848f6fa",
+    "math/EventPhaseContrast.lean": "7f6236390954c156e81f3477fa1761741d1f1ba653605254a9cf76c77e409a95",
+    "math/EventPhaseDecision.lean": "c81e3ae81c9bf98c2b1b9fd8c088f1d39f5adc29c588681114edbafa938f3175",
+    "math/EventPhaseEarly.lean": "41f7364a1cb1d11a678b485b05408d3a52bf1390caba12d6ce2d9624e9d84f8d",
+    "math/EventPhaseMargins.lean": "3281567cc3c5299aa046405da50ea8f5717c9427d00fefe66ec38f0c69868dc3",
+    "math/EventPhaseNoise.lean": "c63fd4a6af218636c1434a6efb2c8b4b30cd28669c29a036d598d685f3f06253",
+    "math/EventPhaseOrder.lean": "1457386c6357abe2dc33686686af75f0df5ce4887156f472c4b51e51a2b99e5e",
+    "math/EventPhasePrecision.lean": "93d1ff0ddf1d20cce28e85d3b885c9b5fec3094b505d2e8aca37a8dfac470376",
+    "math/EventPhaseRate.lean": "9c6ce5b5a630f9220fa6fff3406b035e23c865611ac8fc41a4bc9ed8fd7d98c5",
+    "math/EventPhaseRealization.lean": "3f737dea07a4e806552785144b0ddf243958cc1ac7c95252f0a87c70fc00e619",
+    "math/EventPhaseRobust.lean": "be8e2b21334a284644fd4e6521f93da1bab369c3767825026c7cd406a5edb6b8",
+    "math/EventPhaseSignal.lean": "c8805e9edff69ed3510a77a6db3f8060b791372942147eb2a2777b32e9006eba",
+    "math/EventPhaseSparse.lean": "67b45e5277fed35b6699cc9a485ee63abb5063013dbe62d9d699228c283db067",
+    "math/EventPhaseTest.lean": "0048ab28b336b5a86258cb7fb9b0f96ff106ac079b665328527b2b73dab10c59",
+    "math/EventPhaseTotals.lean": "fd053f2f43e9bd2906e189a246a5a31a4845c25592495481c8bbdeb684e0f76a",
+    "math/EventPlane.lean": "5b66facce704da0bbc76ea2d1476d8470d4e194a36b061314530e11aad3f365b",
+    "math/EventProtocol.lean": "de6dadaa6bd3925adea6920c2b38806d1a656b695c989d8da72c681aeaa6d3a9",
+    "math/EventProtocolStates.lean": "31cf51f36553b0963aa14077d054c7f46f9c57909ebe6d55f7a02cd0d72b3c9f",
+    "math/EventQuantumWave.lean": "3d49b88edd169bc300effb20ceb8ce107ae5bab27828029b7a91aa9aadb8ce7d",
+    "math/EventRadialBounds.lean": "45335b0d903e91df5f71a7aa2cd7c184033f2b5877825c4df00a6351d09142fc",
+    "math/EventRadialFinite.lean": "c580c34a3131047766da787ceb694c7500161882e7551e58b96ec2e5aba447d6",
+    "math/EventRadialFlight.lean": "ad8b8fd0bddc6ea395c0e877b321f433e664177c2d3de42dbdc6d7f434dab9d6",
+    "math/EventRadialFrame.lean": "55aba7b9a7e2ee735d5aff0f6c1b714856dd1d7cae16652747c9ef9bb9eab8aa",
+    "math/EventRadialInverse.lean": "24f58d2905763b0c2a6999f7977868ec1916832d3e9003a24e2bb26546642012",
+    "math/EventRadialJet.lean": "48d84068e84b44cb27b2e7e3b9d3dd692dd9a46a8f1936349a18a3b8246b21f7",
+    "math/EventRadialMass.lean": "d370b92965a5fba0a1dc74b433309ac9bdb0ebfac3337c835e8a38051d4ca5b5",
+    "math/EventRadialMatter.lean": "0b74783ac883779732609e4b4b9bb31ebcefa39c0b7eaf357f613775605048e7",
+    "math/EventRadialPath.lean": "650a98712f85e0dccce6f8ada387908cd7fb910ee596bd5c345daeba97fd9dc4",
+    "math/EventRadialPlanes.lean": "e807b81a414a6d684e21c6c6d11ffd4b1c9f83ca9c037ce5ec66273d5ef48e86",
+    "math/EventRadialRay.lean": "dab34d66776aba90695cd08b1ec7611854bb785e6daa4fecc3018203644d8ac1",
+    "math/EventRadialRealization.lean": "1f41c50da7b598a657719c5bc1ac0c84c4af612074d4bab0306faa906305267a",
+    "math/EventRadialResponse.lean": "c560a997d90a7bd411f82148520bc5d3827bad09e7f946e5f61ddb2df3b6bd1c",
+    "math/EventRadialSite.lean": "472faf50d6fd773d3e62648793c25ff94e027c6f470dd945db2bd00a6a75f9cb",
+    "math/EventRadialSky.lean": "6cb03e1cbda8e72552ba685f31a7851a2562905554da41c081f9f332dbb51eb1",
+    "math/EventRadialSource.lean": "17aa60a81aa33e7cb5692124a6a759318052a716271fd94ee0676175f834890e",
+    "math/EventRadialTides.lean": "a8b50b5fc88c4bd2b6247a6977d57328119337645cbfbcba5351eb42dbe0c286",
+    "math/EventRadialTravel.lean": "a667189c3d196ddf4710960e305a3f62e6ef40917d84f33412e0e819aad2ff10",
+    "math/EventRadialVacuum.lean": "f9cc584a50c87192b58ef5b3dbdfb19466a73372e1a65fd412b152ae4232d149",
+    "math/EventRadialWeights.lean": "b63df64e05d0b4e081d6e1c978f7478765622e5d38873c1b95f9d820bc153d57",
+    "math/EventRayEdge.lean": "de097fff82cc94e36e3787e4560a81fe5fe7456623b90130da3f32fffb0b0ce6",
+    "math/EventRayGeometry.lean": "916cb5534dd4f417c6c5717ad7a62fdce4b5a9ddf95690e8729c6b2c4bcb26b9",
+    "math/EventRaySolution.lean": "54a7eddcec5abae5fa44e9c169c02d18269ee0516574803ebe0623e4f3a2ea49",
+    "math/EventRaySpiral.lean": "b413751edac27ebe2ec57e14b455545081f86cc13bd7d4e4b829f46714256ae6",
+    "math/EventRayThreshold.lean": "5926fc9afd43bc8c4a94011dfcda0ba38b0389f13244b78e0b0511731205ff6f",
+    "math/EventReadingTolerance.lean": "13b554689458431d4f2f1d92c4dd55f7c814c02fbc043f68b21c88e70096d2bc",
+    "math/EventReconstruction.lean": "8b0854441af31413a706ee2c8e8e6d9bb7a5ec2b2f3b64c4516c36334e1edd09",
+    "math/EventRigid.lean": "684f7eee99dd5540cd682f93ea868308aad973298c7f4acc43966a28fdeb4ea4",
+    "math/EventRisingSlope.lean": "04e174e8f7036048b75d702bc2bddbd7a760b25da6b355ea4fb93b49efb62b54",
+    "math/EventRotationFlow.lean": "9ea007ed1f99e0d4f7aaaf761e31b8c90e0236f4a2213a91915bdc80609428f2",
+    "math/EventSampling.lean": "0e5694feaeb62de1edb6d47d8b600f330ccd097f9c23ab1c71ad8db3ce096fac",
+    "math/EventSaturatedSlope.lean": "8d69bb931dfa333fc1fcb93105d87eccffa00919bbe923375fa446eaf1472f1d",
+    "math/EventSaturationLimit.lean": "44e38a9cc4f16647ae2e4288dd39aa26d1fe75bf6d8891c861a7ff3ce2be428b",
+    "math/EventSaturationMargin.lean": "c9b163560a4f43b22a1bf0b13202f8673c528b33d0e6dca2d8d51ff53db8c52f",
+    "math/EventSaturationProfile.lean": "12b6d933351e864ae92d4be3338006538499a3df7c6c460986480f1a4097fee8",
+    "math/EventSectional.lean": "875beb04c7171b5b062f2f72161e5cc9012cea07c715512cddc7d6eb3ee7b96f",
+    "math/EventShadow.lean": "c151559760ae107789762f111c803e775599088b29357a7cb86d5278422bf200",
+    "math/EventShadowAxis.lean": "d286e5bfa36d4c5e31a752d25778cfbd26cfa38cc208f46b33ba6a7364624581",
+    "math/EventShadowFreedom.lean": "a8d63fba5a53b56fe735e6d3278b1114e7968663dc1f881dd7a35c8abb85a28d",
+    "math/EventShadowTolerance.lean": "62cf7dd83595d7ae8389d704e5b19950d6c2dbf5d6ce6876f3832185739ea59a",
+    "math/EventSharpRank.lean": "d41d6b6836ed93b4f125166611af1305e6d7b4ecb420570bd7864be9dd83a889",
+    "math/EventShellAndPoint.lean": "fb3f1f0b323e2e8a1e638005f8ddd6b0709627b55227a0435fa84f234098f5ec",
+    "math/EventShellClocks.lean": "a669286f148a98342826b47b10eb9e7f7e34c8ab1f27ed2e61b09caf55f43e96",
+    "math/EventShellDecision.lean": "1c3f494142a8f84c50c96df44df4ebbdf2cce6a2a0135298f3dfeac590b88d0d",
+    "math/EventShellHidden.lean": "4c388f2d2f1d634444f329d6a71dd79ae7fee318ca001a8fce21ccc8e839befa",
+    "math/EventShellMatter.lean": "2569b5b56a2ecf7d9e06129c8a30379a9625b89f2752be5761304245069e492d",
+    "math/EventShellOrbit.lean": "236a150b4c0fb46d89ee6de5d931145eab034d8e0bed314883a8efadf11933cb",
+    "math/EventShellProfile.lean": "2db8325f058f1124383904425bef1e4ef2d38fb126c1e9332cbd15b160576cb1",
+    "math/EventShellShape.lean": "192a756060e3583fb26ae4fb394ac70cb74b1985328f9e60561d910dc804788e",
+    "math/EventShellSurvey.lean": "0fcd01e8bee38de916855ff73a9a1a38ce6be11731eac62792e63c978ad9bc69",
+    "math/EventShortResponse.lean": "7814883bd6afc94647b1b5e3ca32208abcd12ce5151b7c44606a40d4415a172d",
+    "math/EventSignature.lean": "7d1702747a79acc71ab583a770ca098e4f84ed47c28587db5ef47fd4c55ad129",
+    "math/EventSingleCurve.lean": "b4fc125fb485387c3d53a6b429e149da95e71b26dad0a2f27f157d1502360086",
+    "math/EventSingleOrbit.lean": "babe845ce290f8d905638ef43ec7af2e3c9ad00a0de837998179e9f3a8357fa5",
+    "math/EventSingleRead.lean": "723c63b7c226c242bd7c181dcdee81a494a6a9bd042e896eddd0c6856dab9df3",
+    "math/EventSixOrbits.lean": "dc9fda7f06fa5235c1209e24492014e460a6a1008c9ba198e0decbf9f3cc4d2e",
+    "math/EventSkyFrame.lean": "f4459b839cb8ae8f7b5c9b0d3222484f3a506dea4fdaeb81ffca1b65bae67f19",
+    "math/EventSnapshot.lean": "aaf859d63169557a23ebf88f670fe8b95e08021a3d913aa9bbc92f39ac1ec990",
+    "math/EventSpanBranch.lean": "c2b6dc27527cbcfdb8b36d299a7391d5ef71b98f7722d35750c00d9111ebaa9e",
+    "math/EventSpanBudget.lean": "b04c4a94d3ce008b47bc6df99d65cf69c6e6db0ab7249d31f07d06e2b716f934",
+    "math/EventSpanChoose.lean": "3f3134d4df4ab37dfb95c82fbb09352ef8fe2c4edf7df583807d622998430b60",
+    "math/EventSpanFrame.lean": "9321e1e43f489c3224e53ed8e331bd93f1f405d660457e33fc12fbd4957d77ac",
+    "math/EventSpanHalo.lean": "1eeb1880c7c119317e33d2ebeb63c54a7cfca38b7b3a05e25e2236b982d7ed31",
+    "math/EventSpanMargin.lean": "72ae1dfed796b2ba2a66fa746137430fcedce0fb4ec9966baa5747ab28ab6149",
+    "math/EventSpanOpen.lean": "e6265e7f8e65419d75589e5124c25db6acb57670995b24d897c10af5079419cc",
+    "math/EventSpanPacket.lean": "d0a002f2da954fa3f7e45a4fefa78e3fe9f911260cc02f6960decd0d62e28588",
+    "math/EventSpanPair.lean": "7cb8e59e478dbb04c93489f43e4bf48ec044866bb017ef2f4807ab2968f4ab40",
+    "math/EventSpanRadial.lean": "6b8c0d72a750d8ce6cb0b6985a94fa337ac4afdea639d3917d01acc997eeef20",
+    "math/EventSpanResilient.lean": "62ea7afacbeea336aabe59bcc696ec4c33c48a61d52c13c7af667dc7734488cb",
+    "math/EventSpanSecant.lean": "d77be353dd272f2d83aa935d9516dd8449eb79be12740509385883fdc3ba990d",
+    "math/EventSpanSqueeze.lean": "e917e59c93f02e957bce868711913d4258e167e23192f070fdcaccfcc3acabbf",
+    "math/EventSpanStable.lean": "66ed9c03e32fe50595f41a25ead3e657e8d1cf9a719f1463c2d00f37573d1522",
+    "math/EventSpanTail.lean": "887553031b9ec0c7fab3946b287ef2a612a9ee534a14f4457793d6d667b9995f",
+    "math/EventSparseTrigger.lean": "3ebaf767f8a34aa460ff9148a57a70d4b2e24e086a7a8c65ee103315a502e400",
+    "math/EventSpectralStability.lean": "678939aecf10e78f2695fd4aefe7ab90237b225ab8d2cea02d30fd9b6b6cacb8",
+    "math/EventSphericalClock.lean": "10f20f04585d396f5faba5da024ff25b7d51293fcb15be5b071464ecab69f8d3",
+    "math/EventSphericalEstimate.lean": "4398b095982d4810ac86392a98ba907287891670a809bab015f1d8245f238434",
+    "math/EventSphericalFrame.lean": "20d2aab34c7fdb082580cd06e752a76972c96c1b10b1056a1423599a96db6a6b",
+    "math/EventSphericalJet.lean": "3f91f9527a93dfd2d21976e9ccc123118773ef07822f1f47b8abf6a365ecda72",
+    "math/EventSphericalProfile.lean": "30d3bbec452228dcbf5226a748701b422d5c3070d706e59231f20bd7be5828c0",
+    "math/EventSphericalReading.lean": "d827c7a9d96ff94859e417cfa8c505cc72042672317d3b1db15dfbc25df9e394",
+    "math/EventSphericalSite.lean": "777de9bd6c946a102537657435b9a51d6e615f74b05cbc88ce3add630a7c4cb7",
+    "math/EventSphericalSize.lean": "9dcbb172a5998711379c0df9ca0c9c71c59606f92c60c9c3cef8afba07889f65",
+    "math/EventSphericalSky.lean": "1a9c1f3a4083e78d3d7b53ff828f20ce77b1d522e9abef02f6c33b6a83df9efe",
+    "math/EventSphericalSource.lean": "8179708246e1bedefa7f969a69b4043405eaf70995d23bbbd0070c6494c64136",
+    "math/EventSphericalSurvey.lean": "5ee0175cf26b8b5360cb405b9a9fc1bc93264719c68a13e0e57dafdadc81663b",
+    "math/EventSphericalTides.lean": "4073d9c458031f543ac779100cb4fce9437795aa7d5ff9860cf3fb034564ba64",
+    "math/EventSphericalTransport.lean": "c8d83e942a69c39d4b4d981a87507b122d7875d3746f43f3bae212334f446a70",
+    "math/EventSpike.lean": "52256eb08e4bd7a3919fe0018e2ee537d9294d3fb33bda3a215ec3f3f8242572",
+    "math/EventSurveyBounds.lean": "085da8f8a0d91a845fed9e3819350fe1d476e62273dff49c235e61dc0b5d2fcf",
+    "math/EventSurveyDecision.lean": "632b37a81aac82624920b996c333bbacf0595eb7f795b8ee8c9eb539011187ce",
+    "math/EventSurveyExample.lean": "a58b012641f10e18c8b8325a3fd985dad0b03928020d9738a604272104e35ecf",
+    "math/EventSurveyPrecision.lean": "1fbbf3c56cdb51ca7703afae91e64c796241b7f9d72e39281406a517dab21069",
+    "math/EventThirdClock.lean": "b0c1e7a522d9ad066f2ef77a781738df9e3afe8845488358dcb7b7f7530c761f",
+    "math/EventThreeReceivers.lean": "ab15dfbb9131d4d55a477d8728374e1d328607db258ffd4d51ab47450f1d2929",
+    "math/EventTiltFrame.lean": "d726b4505d078afcab7021de01dce4eecd91d22c655e804cec9265f86ad481bf",
+    "math/EventTiltSource.lean": "2cb8ffc44ae9fe65fc3395479eb743c6e719a709ffe530892210ec70fda08e70",
+    "math/EventTimeFormula.lean": "28f049887c2fe4030e3fd0b1aedb02bffbe0283246e81b9bfa358a9f98dadf3d",
+    "math/EventTorus.lean": "44259f0f07b84ac725599573617a0c75382b3b35b6be45172273d77f958f56fa",
+    "math/EventTorusCharts.lean": "139c73bef805bd4d86fe2e6ac8aa78359ee7489fcdcd8d282e03e9dc2a8749c8",
+    "math/EventTorusTable.lean": "78abaab9a2a493afa8875339b7db4185381125b2908bf7960b2a87b9feafb574",
+    "math/EventTwelveProbabilities.lean": "cb434e3feb1d021010fa13c018a656f9c58ca63401bd0eaa23cf3194af501976",
+    "math/EventTwinBounds.lean": "eb067aa94cbc550a4fffded052ddd019199ac397a46a83677a5bdf02b04d5dc0",
+    "math/EventTwinClock.lean": "ffa249c84c1af1c1df5ae8b5c711cc63ef41e3addb987765c8dd0bdb70135ad2",
+    "math/EventTwinEnergy.lean": "d1554207f64db6b34e25af0051c8f297dff4c5696c4904af428d8fec49e2424a",
+    "math/EventTwinProfile.lean": "2f41efb9d93006d7ac11eac5c7942427017ebe0d527eed9b63287c62e8edf86d",
+    "math/EventTwinSky.lean": "6892fe4e207e202f985298ee5eafacde28489fdc3b94e47c7e38563c36465853",
+    "math/EventTwoClockArea.lean": "7dae25c080c99485ae541fbc90bd8d6867d67f7fe092834a9618dcbb4e67af25",
+    "math/EventTwoForecast.lean": "6176f4d6c359c194fd468944d9dd37d7450a3812d7887986a2ab614b8dd4b97c",
+    "math/EventTwoOrbits.lean": "6b7a94f17834e17dc91dd4a4b5fb67c3fc3e258c15aeb54433f0e4b13af8b4e6",
+    "math/EventTwoPairs.lean": "8a69c00003f4d45ded8ef8a9c213ef4465fc5b4b1ba1ad87192a3a3fd17b71c5",
+    "math/EventTwoSkies.lean": "6e6d4f1a0aac33adfd4280714185f64714ff7189394cb76b6ca0a1d40049d8a0",
+    "math/EventVerticalLabel.lean": "ce27788fb741b1463b57e7ad67fbef3221244f6375700f92514a0e610d16cd33",
+    "math/EventWave.lean": "1c4c6425679c020aa35bd9e8431ff20009d7c29a4047f5461558b0ca195aa0a9",
+    "math/Exchange.lean": "9e736d6fb82c37212843061395885b6a420fa2b38df3dfc74561f55a323c1fff",
+    "math/FirstOrderAction.lean": "79f21bf1bb20fe4b30e9a3b472c78fa4b64dc1df21ff24dc77895c40519e34f7",
+    "math/FlatConnection.lean": "cbac54c8ad70f9228a30bd69e73c828d69d30ef83040f9fab8049d9f679c20bd",
+    "math/FlatCurvature.lean": "46ae44214bef210f0b1527fe21852485d198ed805ddd141b8b6b3ad3afd090ce",
+    "math/FlatEvolution.lean": "3893f08d5389b780cce265809de60f20e85f12363ffcb1ee4d46a38470f9f547",
+    "math/Forces.lean": "14d104a789632194b024f8610cb64b0fb93f6eb32d859ada26bde187381a2a27",
+    "math/Gauge.lean": "5a2bed00d1c4e0e3f4727b764cbe5b35e4d11e94c026561024c1e1d596a6574f",
+    "math/GaussianTides.lean": "5e237ab8029c63c94298203369522a932876a8f36787a3e66515a6fbb07ea35b",
+    "math/GlobalClock.lean": "ab0cdc74f5b2114dd379878e4a2f1fe66f5f31ac33efd57a5ca8cfe5f517eef9",
+    "math/HawkingFlux.lean": "e5ad631076bc1248f5147ad9edbfc88ef5821df7629ac4f5a6029dd9cf74e35b",
+    "math/HigherSpin.lean": "40bebcb4a46da105955dbcf7c5d12b4c11ce5481cf36901b6f23cb9a38520c42",
+    "math/Holography.lean": "798f0e53c0dc2c643c10e2a8d1a2ee73aa2d72a42078599000a6a16899719b3a",
+    "math/Horizon.lean": "fae52a15248d4d62ac5f88c5139e1acebe682a582c069abb6b087bdf40097d4d",
+    "math/JacobiBlocks.lean": "6f434efaef3383865e9eb3e49ea86202e85707e855da3c41390142e2caae0737",
+    "math/JacobiCovariance.lean": "85c9ed9e0e896e4bd467811d8c3c8b8ab137c49d30e0b9bb3b69905b880732bb",
+    "math/JacobiEvolution.lean": "bed91d7a882424dfedb83667d6cef5a855a8b5b6837f9c742ce865898f5260d2",
+    "math/JacobiOscillator.lean": "315328fe9b4bcdbfb60444baa2e96ca551f6d87b737b40f5e7e6779a0db06f67",
+    "math/JacobiPhase.lean": "d5d2fcd09a2bd9c3b6c7ab817a22c49654db94625e7c252d8df7cd0c9d7a1b6f",
+    "math/JacobiReadout.lean": "c480a6f65282ec5325649d21749bfc9745ec689388ebf6f44cd236d6be61cc1f",
+    "math/LightSheets.lean": "00205ec3406c664047e3760a44decce020c9a77c60a0dec1904da4ba9107f3e4",
+    "math/LinearContinuation.lean": "4d89b1e92f0ff9aefdad05b22b3393e98aa70634d2f77f6c4d1927f5bc2f7770",
+    "math/Lovelock.lean": "4f2c9bb36f6807d44ba44be220c5e0d6da767389d04cc7303dfa996fcea9e2e2",
+    "math/LovelockAffinity.lean": "4da04a2840232fa5f0e8f754e4a755278774bdb799ec09837052bc6ee612355e",
+    "math/LovelockFrame.lean": "bdb76833e052b28eda9bc8406e8102c94e9dd67287e4f1d1146f552e1e2a7c34",
+    "math/Maxwell.lean": "3796b2c55bb1a3b028926a3f3b5343f88725ec3289f266ae0274a5476e5ccb71",
+    "math/MaxwellAction.lean": "d1ed8a61d26a52c48cc02f43755005d8fad701aa96ee02e8e3178b1129a9b142",
+    "math/NullPacketGeometry.lean": "08b2aea52335ff027c9d2e238f44aec071fd181b356ada1388dbe3a7912a41a2",
+    "math/NullPacketScale.lean": "a98dbf1f4c3ce4e8bfb33490dc130d0f54917c6c7ad8775d62139fa3665c94ee",
+    "math/NullRadiation.lean": "4d5ea182b6d39cb500d6409d92cdcad7bb34659360d65a4f5ada9381bc43c8c7",
+    "math/OrbitRadial.lean": "fa45ca0aaac92a89b0da533bbe2abe02e4504e01037d404aa6050b79341b2871",
+    "math/OverlapSignature.lean": "51638f69d04027c8afa99f59d69b891df8fd6551ef9ac3f1c05b084d0d618b8e",
+    "math/PacketFocus.lean": "f36869046ff818a1649d7a67efea01883ee26e03a71462ab5119ff0ff63d33e7",
+    "math/PacketPulse.lean": "d8520319d708655e3b7cfe37e61335413bdfef8418b3ba55035603f58a13a40b",
+    "math/PalatiniVariation.lean": "bc0b9d5125db0fa2588566ee823de906f6d099fe23406568cd9bd0d83f5e508b",
+    "math/ProbabilityClock.lean": "3ab3d62eb68ba72783504c56d443dd1abb52b7abc63d03309be44820d41ee490",
+    "math/ProbabilityClockTest.lean": "927ee94d87f72abd3925da25bb926fccbff2f085d334f4a1dc604f22c61056d5",
+    "math/ProbabilityPlane.lean": "db7b56d24e9ce47e9f9cf6c461ad3863218a455f1538897e229639bd8d48fb45",
+    "math/ProbabilitySource.lean": "d808ac5fb86c6313fdc25b4600361b4acf9217c21db59962c095a48229bbbe43",
+    "math/ProbabilityWidths.lean": "451528e617fd5c5270d148019a8c50aa25668967a927b7a037421796234e3eed",
+    "math/QED.lean": "51083a14b1e5dc00b5a5a32b8410f20f3f7c88a05eaf223dd0663f0e93f535fa",
+    "math/QEDGauge.lean": "a92ea5827cd1d351143a1eefbde963739825e7bb7b5b9269f583b72cdc02a1d2",
+    "math/QuadraticMotion.lean": "c24ef4907fc77c66623260837116d713e8af5043142d21403888e671a19d99fa",
+    "math/QuadraticWidths.lean": "eeb43b2f3530b98a30ac6b1dbaecca99f722898e73146767236e110a2490b1c4",
+    "math/QuantumField.lean": "929b875206bc55b5cd4789fec7fd9b92d9cbd8edb56c7049091399147034e0d6",
+    "math/RadialFlux.lean": "90dcaa648275e3d851e083dd9d5645a62c65a0940d2300282d612c878c2860f0",
+    "math/RadiationAction.lean": "4aa56a923ff65d9d117519b6bdab0918b67eb96fca80baa4b001b0acca90aff6",
+    "math/RayBundle.lean": "2a8a371040ecb205fa43f2aa8cb15b37a6754b7dfd562bc0785e6c9b3325c7e4",
+    "math/RayContinuation.lean": "0ff7fd87965d13a5e6ba371f25594341e14ed1ac2e2e39809496dd2c67d24215",
+    "math/RayTransport.lean": "9196fa2fd9c02e2af97c3a1305cfe08e82e747143fa659ac43e4f627cd6abd16",
+    "math/Raychaudhuri.lean": "9fa93f5cbd667428bc548081e6c9f758d66a92b5daeaecdb4e93b85217ddaec4",
+    "math/Rays.lean": "f9bcc6104aa8c65f2b1bfd1140653a044604d30f3fe6bd1c7497304767d3b352",
+    "math/RelationalCycles.lean": "682e8862ec24b9a71520581d4733966f97183a98d093f69ffe24220331e5289a",
+    "math/RelationalTime.lean": "b061eed20965cebfcee3b34dba15612170ee02204fd8a1240642293005b7f598",
+    "math/Relativity.lean": "10278af3ccbbc2212dbb352e13ee28f2c276fd7e8f4bfa8f18b751924991c226",
+    "math/RindlerMixing.lean": "a19b143f8b5fb4893d4c0d477dcdf4ae344638b839baa4e36c0865de7ae95f64",
+    "math/RindlerProduct.lean": "7f0599e09b421fb319ab2c23f6ac55ec9523c00eddc0773dc54a67255ea3eb87",
+    "math/RindlerWaves.lean": "eb777ae34cd1e92167cf97049a1f065b0322da4ad3e6698241401df522d36716",
+    "math/Scales.lean": "b3362ef4ad2f309805eaadb50a264837d546833528ebbab7d8605b1babae2d3a",
+    "math/SchrodingerLimits.lean": "b104bc33a3351e3d3a880bc09dc0eadfb15d00a45dd19ef334cd2264a5a8f026",
+    "math/Schwarzschild.lean": "41502ae3fddfbc7538a69db98430034d07f26ec1477e250bd2cd5e453c53c289",
+    "math/ScreenProjection.lean": "02c9a8a270bf07f7f867f5729005da147017acf12cd3af7c50366ca132ed850d",
+    "math/Soft.lean": "2294d2120d7c286ccb7be77081d69955c1aa95775d87458b2d5304ee9885f65d",
+    "math/Spin.lean": "7d5f7f6b454048ace8a5d1a61729f8251c583bdecdf18e335911127dc1896220",
+    "math/StoneVonNeumann.lean": "4225c96bb8860c3a6a9d5dd2740b635acd08589f93badb0cc90c2da09c93d433",
+    "math/SymplecticFlow.lean": "e7504252c78435fb0e861dc59585f6be4d868d056d7314590f78e87f365e410c",
+    "math/TidalProbeCount.lean": "605420b5e950da8261c508a9bc15764756feb072206692eeb49ecee13f8ad24e",
+    "math/TidalProbes.lean": "7007244f448b480389a1d8274b3467fb15a7c4065dbaf8a0742b430aeabea821",
+    "math/TimelikePacketScale.lean": "b25321630f4028bf6b3c26ac94599437af0d0fb5e3c4c247ba56a4f6e43e1e19",
+    "math/UnitaryContinuity.lean": "016b283a2e5485ae7181f0e9b379c3ad878264de6f5dad0d9bfeefe0d695ca4f",
+    "math/Unruh.lean": "4c09c63419e2ff2edd2e5d67534ec2e7c16212b067339e91407bc42dec1c728b",
+    "math/UntimedPlane.lean": "795545fd70688ca797849a5954786554a0b3e19402f4778d1e58aca82f03e77e",
+    "math/UntimedRadius.lean": "b4c6e1f7ad104d01bce0029f0fb8a419829411685e465e8d8eb7a9e3240f762f",
+    "math/WaveAxis.lean": "0627e4ce287f56dc1ba811a696b0e4489b1bd52eff24abe2daec4501146257d6",
+    "math/WaveSampling.lean": "d695648bec3f41bd3b41ed18f917dce74e4963a50f8182c456c1b15a8cb0c0a6",
+    "math/WaveTides.lean": "2068eb4745063039d53e1975bba919d71144b35366d009447ef66a52bf0065a6",
+    "math/WaveTomography.lean": "4c41b11532f545e868906e55f166ba8a3dd40a97345880c34ffd01131b23149a",
+    "math/WeylEquivalence.lean": "509e995a2f2b7ccbb71f6fe8caabc68c7e0be1590c8f3ad301fa2b5e7983f6b7",
+    "math/WeylGaussian.lean": "ba5dbfe85b78a67a9a032766d73a206f9b7b0089f6f4e0809ef46ef17dc5f532",
+    "math/WeylLift.lean": "3b744fec65eff4e43c122cc1cb54fe720abee443722d013dd73f99ae9e6ec343",
+    "math/WeylProjection.lean": "4c01a31f8c77e9a87a9e2ca78b528d958ef3f7d150f36c3752d508ad196f200c",
+    "math/WeylPropagator.lean": "57df666300489dead48479759e35c75ed38c5674c62773c8136bec8928202cb9",
+    "math/WeylSchrodinger.lean": "d71e4708f05a89d356f37170dcb0e90f49e45ba210c4c24285676e0baaad85eb",
+    "math/WeylTransport.lean": "a219d7f0b73164b924328fdb11537c5847c3254d9e6fa7e0a0932cff5568faab",
+    "math/WeylVacua.lean": "2218b1a45ca38a9bba714f2bb3065c6277364d71705f49c1cf92996afc5fb02e",
+    "math/WidthSynthesis.lean": "11f5355ea2a711d602bcaae912d3a47727ee7e7c8c3b2051cace09c7eb50052f",
+    "math/Wigner.lean": "94bfee22a62d5b9f69f22a0a9b214235ada040bd56e7b2e7f784db230c29e616"
+  }
+}

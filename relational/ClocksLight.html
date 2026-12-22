@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clocks and light | A shadow from 42 probabilities</title>
+<style>
+:root { color-scheme:light; --paper:#f5f4ee; --ink:#173638; --sub:#516766; --line:#d3dad2; --teal:#006e69; --copper:#a64725; --cream:#fffcf6; --night:#0d262b; --mint:#78e4c8; --sun:#ffc693; --code:ui-monospace,"SFMono-Regular",Consolas,monospace }
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main {width:min(1180px,93%);margin:auto;padding:24px 0 38px}
+nav,.row,.brand,.key,.side,.statline {display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav {border-bottom:1px solid #becac4;padding:0 0 16px;flex-wrap:wrap}
+.brand,.kicker {font:600 11px/1.5 var(--code);letter-spacing:.12em;text-transform:uppercase}
+.brand svg {width:31px;height:31px;color:var(--teal)}
+a {color:var(--teal);text-underline-offset:3px}
+.links {font-size:14px;display:flex;gap:20px;align-items:center}
+h1,h2,h3,p {margin:0}
+h1 {font:normal clamp(37px,5vw,66px)/1.1 Georgia,serif;letter-spacing:-.045em}
+.intro {display:flex;justify-content:space-between;align-items:center;padding:28px 0;gap:24px}
+.intro p {max-width:560px;color:var(--sub);font-size:clamp(15px,1.5vw,18px);line-height:1.48}
+h2 {font:normal 26px/1.17 Georgia,serif;letter-spacing:-.025em}
+h3 {font-size:16px}
+p {text-wrap:pretty}
+button,select,input {font:inherit}
+button {border:1px solid #b4c7bf;background:transparent;color:var(--teal);border-radius:7px;font-weight:550;padding:7px 11px;font-size:13px;cursor:pointer}
+button:hover {background:#e8f0e9}
+:focus-visible {outline:3px solid #eb814b;outline-offset:3px}
+.layout {display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:stretch}
+.panel {background:#fffefb;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.source,.readings,.detail,.foot {padding:22px 24px}
+.source {border-bottom:1px solid var(--line)}
+.note,small {color:var(--sub);font-size:13px;line-height:1.45}
+.note {margin-top:8px}
+.kicker {color:var(--teal);margin-bottom:6px}
+.controls {display:grid;grid-template-columns:1fr 1fr;gap:15px 23px;margin-top:19px}
+label {display:flex;justify-content:space-between;gap:4px;align-items:baseline;font-weight:530;font-size:14px}
+output {font:600 13px var(--code);color:var(--teal)}
+input[type=range] {display:block;accent-color:var(--teal);width:100%;cursor:pointer;height:20px;margin:5px 0 0}
+.grid {display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr));align-items:center;gap:4px;margin:14px 0 10px}
+.lab {text-align:center;font:12px/1.4 var(--code);color:var(--sub)}
+.cell {border:1px solid transparent;border-radius:4px;padding:0;display:inline-block;width:100%;height:28px}
+.cell:hover,.cell.chosen {box-shadow:inset 0 0 0 2px var(--cream);border-color:var(--night)}
+.probval {font:13px/1.6 var(--code);color:var(--ink);overflow-wrap:anywhere}
+.heat {display:inline-block;width:64px;height:7px;border-radius:4px;background:linear-gradient(90deg,#e4f1e9,#087566);margin:0 6px}
+.legend {display:flex;align-items:center;font-size:12px;color:var(--sub)}
+.skycard {background:var(--night);color:#edf9f4;border:0;display:flex;flex-direction:column}
+.skyhead {padding:23px 25px 0}
+.skycard .kicker {color:var(--mint)}
+.skycard h2 {color:#fffdf7;font-size:29px}
+.skycard p {color:#c3d6d5}
+.sky {width:100%;max-height:403px;min-height:242px;flex:1;display:block;margin:2px auto 0}
+.sky text {font:12px var(--code);fill:#c4d6d6}
+.sky .degree {fill:#f3fcf7;font-size:14px;font-weight:bold}
+.key {justify-content:center;gap:23px;font-size:13px;color:#d0e2df;margin:0 14px 20px;flex-wrap:wrap}
+.key b {display:inline-block;vertical-align:4px;width:21px;border-top:2px solid var(--mint);margin-right:6px}
+.key b.ray {border-top:2px dashed var(--sun)}
+.result {margin:auto 0 0;border-top:1px solid #335054;padding:17px 24px 21px;background:#123138}
+.values {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.values .big {font:normal clamp(36px,4.2vw,52px)/1.16 Georgia,serif;letter-spacing:-.025em;color:var(--mint);font-variant-numeric:lining-nums}
+.values .ray {color:var(--sun)}
+.values small {color:#d2e3e0;font-size:14px}
+#verdict {font-size:14px;margin-top:9px}
+.readout {margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:22px 0}
+.item {padding:0 20px;border-right:1px solid var(--line)}
+.item:last-child {border:0}
+.item label {color:var(--sub);font-weight:400;font-size:14px}
+.item strong {display:block;margin-top:6px;font:500 clamp(20px,2vw,26px)/1.2 var(--code);color:var(--teal)}
+.challenge {display:grid;grid-template-columns:1.4fr .9fr;gap:28px;margin:18px 0;border-color:#e1ccbc;background:#fff8ef}
+.challenge .kicker,.challenge output {color:var(--copper)}
+.challenge p {color:#624f42}
+.challenge input {accent-color:var(--copper)}
+.challenge .note {max-width:730px;font-size:14px}
+.challenge .side {align-items:stretch;justify-content:center;flex-direction:column;gap:15px}
+.challenge button {width:100%;color:#913416;border-color:#d7ad90}
+.challenge button:hover {background:#fae5d1}
+.foot {display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.foot p {font-size:14px;margin-top:8px;color:var(--sub)}
+.foot h3 {font:normal 22px Georgia,serif}
+details {border-top:1px solid var(--line);padding:15px 2px}
+summary {color:var(--teal);font-weight:550;cursor:pointer}
+details p {max-width:90ch;margin-top:10px;font-size:15px}
+code {font: .92em var(--code)}
+#alert {background:#ffdfcc;color:#871f0e;padding:12px 16px;border-radius:8px;margin:0 0 16px}
+[hidden] {display:none!important}
+@media (max-width:930px) {
+  .layout {grid-template-columns:1fr 1fr}
+  .source,.readings,.detail,.foot {padding:19px}
+  .controls {gap:12px 18px}
+  .intro p {max-width:48%}
+  .item {padding:0 14px}
+  .item label {font-size:13px}
+  .skyhead {padding-inline:20px}
+  .values .big {font-size:38px}
+  .note {font-size:13px}
+  .legend {flex-wrap:wrap}
+  .statline {align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media (max-width:760px) {
+  main {width:min(94%,590px);padding-top:15px}
+  .layout,.challenge,.foot {grid-template-columns:1fr;gap:14px}
+  .intro {display:block;padding:22px 0 20px}
+  .intro p {max-width:none;margin-top:10px}
+  .readout {grid-template-columns:repeat(2,1fr);row-gap:18px;margin-top:14px}
+  .item:nth-child(even) {border:0}
+  .item:last-child {grid-column:span 2}
+  .readout strong {font-size:22px}
+  .grid {gap:3px;grid-template-columns:28px repeat(7,minmax(0,1fr))}
+  .controls label {flex-wrap:wrap}
+  .challenge {margin:14px 0}
+  .sky {min-height:auto;flex:auto}
+  .skyhead {padding:20px 18px 0}
+  .key {gap:15px}
+  .foot {gap:24px}
+  .source,.readings,.detail,.foot,.result {padding:17px}
+}
+@media (max-width:400px) {
+  .row {flex-wrap:wrap}
+  .values .big {font-size:33px}
+  .brand {font-size:10px}
+  .links {font-size:13px;gap:12px}
+  .key {font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="17" r="10"/><ellipse cx="17" cy="17" rx="16" ry="6" transform="rotate(-39 17 17)"/><circle cx="17" cy="17" r="2.5" fill="currentColor"/></svg>Relational geometry</div>
+  <div class="links"><a href="#method">How it works</a><a href="OrbitSurvey.html">Light paths ↗</a></div>
+</nav>
+<div class="intro"><h1>Clocks and light</h1><p>Can a clock tell you how big a black hole looks? Use 42 probabilities from a three-axis quantum probe to predict the shadow’s size. Check it against a separate calculation of light paths.</p></div>
+<noscript>This simulation requires JavaScript. The proof and its worked example are in docs/ClocksLight.md.</noscript>
+<p id="alert" role="alert" hidden></p>
+<section class="layout">
+  <div class="panel">
+    <section class="source">
+      <div class="row"><div><div class="kicker">01 / Simulate an orbit</div><h2>Choose the hidden inputs</h2></div><button id="reset" type="button">Reset</button></div>
+      <p class="note">The simulator uses these values. The decoder receives only the table below. It gets no timestamps or sky angles.</p>
+      <div class="controls">
+        <div><label for="mass">Mass <output id="massv"></output></label><input id="mass" type="range" min=".25" max="1.5" step=".05" value="1"></div>
+        <div><label for="ratio">Radius / mass <output id="ratiov"></output></label><input id="ratio" type="range" min="5.5" max="12" step=".1" value="6"></div>
+        <div><label for="time">Elapsed time <output id="timev"></output></label><input id="time" type="range" min=".15" max="1.5" step=".01" value=".8"></div>
+        <div><label for="angle">Probe rotation <output id="anglev"></output></label><input id="angle" type="range" min="0" max="180" step="1" value="24"></div>
+      </div>
+    </section>
+    <section class="readings">
+      <div class="row"><div><div class="kicker">02 / Decode the readings</div><h2>42 transition probabilities</h2></div><button id="export" type="button">Save JSON</button></div>
+      <p class="note">Each row uses one output shift. The columns change the launch preparation. Select a square to read its probability.</p>
+      <div class="grid" id="grid" role="group" aria-label="Six output shifts by seven input settings"></div>
+      <div class="statline"><span class="probval" id="probval"></span><span class="legend">Smaller<span class="heat"></span>Larger</span></div>
+      <p class="note">Logarithmic colors. The unit shifts are in position (x) or momentum (p). Column 0 is the reference.</p>
+    </section>
+  </div>
+  <section class="panel skycard">
+    <div class="skyhead"><div class="kicker">03 / Check against light</div>
+      <h2>The shadow’s angular radius</h2>
+      <p class="note">Each outline is centered for comparison. The distance from the middle measures sky angle. The scale below shows the angle from the center.</p>
+    </div>
+    <svg class="sky" viewBox="0 0 510 345" role="img" aria-labelledby="diagramTitle diagramDescription">
+      <title id="diagramTitle">Two predictions of shadow size for an orbiting observer</title>
+      <desc id="diagramDescription">The solid outline uses the probability table. The dashed outline uses the optical barrier.</desc>
+      <defs><clipPath id="disc"><circle cx="255" cy="162" r="142"/></clipPath></defs>
+      <g clip-path="url(#disc)" id="stars"></g>
+      <g id="guides" stroke="#567379" stroke-width=".8" fill="none"></g>
+      <circle id="disk" cx="255" cy="162" fill="#041316" stroke="#78e4c8" stroke-width="3.8"/>
+      <circle id="ray" cx="255" cy="162" stroke="#ffc693" stroke-width="2.35" stroke-dasharray="7 5" fill="none"/>
+      <g stroke="#78e4c8" stroke-width="1.25"><line id="radius" x1="255" y1="162" y2="162"/><circle cx="255" cy="162" r="2.4" fill="#78e4c8"/><path id="lead" fill="none"/></g>
+      <text x="408" y="116" class="degree" id="skyangle"></text>
+      <text x="408" y="132">radius</text>
+      <g id="marks"></g>
+    </svg>
+    <div class="key"><span><b></b>Quantum readings</span><span><b class="ray"></b>Light barrier</span></div>
+    <div class="result" aria-live="polite">
+      <div class="values"><div><small>From the clock</small><div class="big" id="fromclock"></div></div><div><small>From light</small><div class="big ray" id="fromlight"></div></div></div>
+      <p id="verdict"></p>
+    </div>
+  </section>
+</section>
+<section class="panel readout" aria-label="Decoded values from the probabilities">
+  <div class="item"><label>Elapsed time</label><strong id="elapsed"></strong></div>
+  <div class="item"><label>Mass</label><strong id="decodedmass"></strong></div>
+  <div class="item"><label>Orbital radius</label><strong id="decodedradius"></strong></div>
+  <div class="item"><label>Weak / strong tide</label><strong id="quotient"></strong></div>
+  <div class="item"><label>Hovering prediction</label><strong id="hover"></strong></div>
+</section>
+<section class="panel detail challenge">
+  <div><div class="kicker">04 / Challenge the assumption</div><h2>Change the geometry below the orbit</h2>
+  <p class="note">A smooth change confined to radii below five times the mass leaves all 42 probabilities unchanged. Raise the light barrier and watch the two outlines separate. This alternative profile can violate the vacuum equation.</p>
+  <p id="extra" class="note"></p></div>
+  <div class="side">
+    <div><label for="peak">Barrier height <output id="peakv"></output></label><input type="range" min="0" max="3" step=".05" value="0" id="peak"></div>
+    <button type="button" id="toggle">Double the barrier</button>
+  </div>
+</section>
+<section class="foot">
+  <div><h3>How many axes?</h3><p id="pairs"></p><p>This tests the Gaussian model of the instrument. It cannot establish the number of spatial dimensions of our universe.</p></div>
+  <div><h3>What remains hidden?</h3><p>At rotations 0° and 180° the entire probability history agrees. The two shadow centers point in opposite directions. An extra directional reference is needed to tell them apart.</p><p id="situation"></p><p><a href="../docs/ClocksLight.md">Read the derivation ↗</a></p></div>
+</section>
+<details id="method">
+  <summary>How the two calculations work</summary>
+  <p>The simulated observer follows a circular free-fall orbit around a spherical, nonrotating mass. Three freely carried axes measure relative motion. The simulation solves the linear Jacobi equation in rotating axes and evaluates squared overlaps of displaced Gaussian states. All quantities use the same calibrated probe units with <i>G</i> and <i>c</i> equal to one.</p>
+  <p>For each row, differences of logarithms reconstruct the transfer matrix. A linear solve gives the rotation generator and the initial tidal force. A component that grows linearly in the rotating frame fixes elapsed proper time. If <i>q</i> is the ratio of the weaker to the stronger compressive tide, the squared sine of the predicted angular radius is <code>3(1−q)² / (3−3q+q²)</code>.</p>
+  <p>The optical calculation searches for the maximum of <code>f(x)/x²</code> between the horizon and observer, then transforms the limiting light direction to the moving frame. With the original lapse <code>f(x)=1−2m/x</code> the peak is at <code>3m</code>. The optional change multiplies the lapse by the selected factor below <code>4m</code> and returns smoothly to the original value by <code>5m</code>.</p>
+  <p>This offline simulation uses floating-point arithmetic. The Lean proofs address exact mathematical models. They do not certify browser arithmetic, a finite counting experiment, or how an accretion disk would appear. Very short durations amplify small measurement errors. The generated tables have the assumed form by construction.</p>
+</details>
+</main>
+<script>
+"use strict";
+// All arrays are row-major. Only the 6 by 7 table crosses into decode().
+const nseq = (n,f) => Array.from({length:n},(_,i)=>f(i));
+const mat = (n,m,f) => nseq(n,i=>nseq(m,j=>f(i,j)));
+const eye = n => mat(n,n,(i,j)=>+(i===j));
+const diag = d => mat(d.length,d.length,(i,j)=>i===j?d[i]:0);
+const tr = A => mat(A[0].length,A.length,(i,j)=>A[j][i]);
+const sum = v => v.reduce((a,b)=>a+b,0);
+const trace = A => sum(A.map((r,i)=>r[i]));
+const scale = (c,A) => A.map(row=>row.map(x=>x*c));
+const plus = (A,B) => A.map((r,i)=>r.map((x,j)=>x+B[i][j]));
+const minus = (A,B) => plus(A,scale(-1,B));
+const mul = (A,B) => mat(A.length,B[0].length,(i,j)=>sum(A[i].map((v,k)=>v*B[k][j])));
+const block = (A,i,j) => A.slice(i,i+3).map(row=>row.slice(j,j+3));
+const join = (A,B,C,D) => A.concat(C).map((row,i)=>row.concat(i<3?B[i]:D[i-3]));
+const dot = (A,B) => trace(mul(tr(A),B));
+const maxNorm = A => Math.max(...A.map(r=>sum(r.map(Math.abs))));
+const skew = ([x,y,z]) => [[0,x,y],[-x,0,z],[-y,-z,0]];
+const rad = Math.PI/180;
+
+function expm(A) {
+  const s = Math.max(0,Math.ceil(Math.log2(4*maxNorm(A))));
+  const H = scale(2**-s,A);
+  let T = eye(A.length), Z = T;
+  for(let k=1;k<=22;k++) {
+    T = scale(1/k,mul(T,H));
+    Z = plus(Z,T);
+  }
+  for(let i=0;i<s;i++) Z = mul(Z,Z);
+  return Z;
+}
+
+// Solve a square system with partial pivoting. B can have several columns.
+function solve(A,B) {
+  const n=A.length, M = A.map((r,i)=>r.concat(B[i]));
+  const limit = 64*Number.EPSILON*maxNorm(A);
+  for(let i=0;i<n;i++) {
+    let p=i;
+    for(let j=i+1;j<n;j++) if(Math.abs(M[j][i])>Math.abs(M[p][i])) p=j;
+    [M[i],M[p]]=[M[p],M[i]];
+    const d=M[i][i];
+    if(!(Math.abs(d)>limit)) throw Error("The response cannot be resolved at this precision.");
+    M[i]=M[i].map(x=>x/d);
+    for(let j=0;j<n;j++) if(j!==i) {
+      const r=M[j][i];
+      M[j]=M[j].map((v,k)=>v-r*M[i][k]);
+    }
+  }
+  return M.map(row=>row.slice(n));
+}
+
+// Forward calculation. The tidal force is constant in the rotating axes.
+// A fixed tilt mixes all axes, including the direction normal to the orbit.
+function simulate(m,r,t,angle) {
+  const a=m/r**3, b=a*(1+3*m/(r-3*m));
+  const K=diag([-a-b,b,a]), J=skew([0,Math.sqrt(a),0]);
+  const Q=mul(expm(skew([0,angle*rad,0])),expm(skew([.59,.23,-.31])));
+  const S=mul(expm(scale(t,J)),Q);
+  const H=join(J,eye(3),scale(-1,K),J);
+  const F=expm(scale(t,H));
+  const read=(i,j)=>mul(mul(tr(S),block(F,i,j)),Q);
+  const A=read(0,0), B=read(0,3), C=read(3,0), D=read(3,3);
+  const U=join(scale(-1,B),A,scale(-1,D),C);
+  return U.map(row=>{
+    const n=sum(row.map(x=>x*x));
+    return [n,...row.map(x=>n+1-2*x)].map(x=>Math.exp(-Math.PI*x));
+  });
+}
+
+// Arithmetic reconstruction. No mass, radius, time, orientation or angle is supplied.
+function decode(prob) {
+  if(!Array.isArray(prob)||prob.length!==6||prob.some(r=>!Array.isArray(r)||r.length!==7||
+     r.some(p=>!Number.isFinite(p)||!(p>0&&p<=1)))) throw Error("Expected six rows of seven positive probabilities.");
+  const U=prob.map(row=>row.slice(1).map(p=>(1+(Math.log(p)-Math.log(row[0]))/Math.PI)/2));
+  const B=scale(-1,block(U,0,0)), A=block(U,0,3);
+  const D=scale(-1,block(U,3,0)), C=block(U,3,3);
+  const M=tr(eye(3).map(e=>minus(mul(B,skew(e)),mul(skew(e),B)).flat()));
+  const V=minus(D,A).flat().map(x=>[x]);
+  const W=skew(solve(mul(tr(M),M),mul(tr(M),V)).flat());
+  const K=solve(B,minus(minus(mul(A,W),mul(W,A)),C));
+  const W2=mul(W,W), a=-trace(W2)/2, b=trace(mul(W2,K))/a, q=a/b;
+  if(!(a>0&&q>0&&q<1)) throw Error("The inferred tidal strengths do not fit a circular orbit.");
+  const S=mul(scale(-1,W2),plus(K,scale(a+b,eye(3))));
+  const h=2*a+b, X=scale(-2,mul(W,S)), Y=scale(b,S), P=scale(h,S), R=scale(-h,mul(W,S));
+  const out=(x,y)=>plus(mul(A,x),mul(B,y));
+  const time=(dot(out(P,R),out(X,Y))-dot(P,X))/dot(P,P);
+  const u=(1-q)/3, radius=Math.sqrt(u/a), mass=radius*u;
+  const sin2=3*(1-q)**2/(3-3*q+q*q);
+  const orbit=Math.asin(Math.sqrt(sin2))/rad;
+  const hover=Math.asin((1-q)*Math.sqrt(1+2*q))/rad;
+  if(![time,mass,radius,orbit,hover].every(Number.isFinite)) throw Error("The numerical solution is singular.");
+  // The inverse residual is charged to the error budget, as in Full.Margin.
+  const M0=join(A,B,C,D), N=solve(M0,eye(6));
+  const epsilon=(1-maxNorm(minus(eye(6),mul(N,M0))))*Math.PI/(6*maxNorm(N));
+  return {time,mass,radius,q,a,b,orbit,hover,sin2,epsilon};
+}
+
+// The light calculation uses only the supplied simulation geometry. Find the
+// highest barrier and the angle of its tangent plane in the observer's sky.
+function light(m,r,extra=0) {
+  function bump(x) {
+    const z=5-x/m;
+    if(z<=0) return 0;
+    if(z>=1) return 1;
+    const u=Math.exp(-1/z), v=Math.exp(-1/(1-z));
+    return u/(u+v);
+  }
+  const V=x=>(1-2*m/x)*(1+extra*bump(x))/(x*x);
+  let lo=2*m, hi=r;
+  for(let i=0;i<100;i++) {
+    const l=lo+(hi-lo)/3,h=hi-(hi-lo)/3;
+    if(V(l)<V(h)) lo=l; else hi=h;
+  }
+  const s=(lo+hi)/2, edge=Math.sqrt(1-V(r)/V(s));
+  const w2=m/(r-3*m);
+  const hover=Math.acos(edge)/rad;
+  const orbit=Math.acos(edge*Math.sqrt((1+w2)/(1+edge*edge*w2)))/rad;
+  return {s,orbit,hover};
+}
+
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+const val=id=>Number(el(id).value);
+const deg=n=>n.toFixed(2)+"°";
+const rows=["+p₁","+p₂","+p₃","−x₁","−x₂","−x₃"];
+const cols=["0","x₁","x₂","x₃","p₁","p₂","p₃"];
+const cells=[];
+let selected=4, probabilities;
+
+function tag(label) {
+  const e=document.createElement("span");
+  e.className="lab"; e.textContent=label;el("grid").append(e);
+}
+function selectCell(i) {
+  selected=i;
+  const r=Math.floor(i/7), c=i%7;
+  cells.forEach((b,n)=>{b.classList.toggle("chosen",n===i);b.setAttribute("aria-pressed",n===i?"true":"false")});
+  put("probval",cols[c]+" → "+rows[r]+"   "+probabilities[r][c].toPrecision(7));
+}
+tag("");cols.forEach(tag);
+rows.forEach((label,r)=>{
+  tag(label);
+  cols.forEach((col,c)=>{
+    const e=document.createElement("button"), i=7*r+c;
+    e.className="cell"; e.type="button";
+    e.addEventListener("click",()=>selectCell(i));
+    e.addEventListener("keydown",ev=>{
+      const step={ArrowRight:1,ArrowLeft:-1,ArrowUp:-7,ArrowDown:7}[ev.key];
+      if(step!==undefined) {
+        ev.preventDefault();
+        const k=(i+step+42)%42;
+        selectCell(k);cells[k].focus();
+      }
+    });
+    cells.push(e);el("grid").append(e);
+  });
+});
+function table() {
+  cells.forEach((b,n)=>{
+    const i=Math.floor(n/7), j=n%7, v=probabilities[i][j];
+    const t=Math.max(0,Math.min(1,1+Math.log(v)/19));
+    const rgb=[228-220*t,241-124*t,233-131*t].map(Math.round);
+    b.style.backgroundColor="rgb("+rgb.join(",")+")";
+    b.title=cols[j]+" to "+rows[i]+" = "+v.toPrecision(10);
+    b.setAttribute("aria-label",b.title);
+  });
+  selectCell(selected);
+}
+function svg(parent,tag,attrs,label) {
+  const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.keys(attrs).forEach(k=>e.setAttribute(k,attrs[k]));
+  if(label)e.textContent=label;
+  el(parent).append(e);
+}
+const px=a=>142*a/90;
+for(let i=0;i<570;i++) {
+  const s=i=>Math.sin(i*213.1)*349.4%1;
+  svg("stars","circle",{cx:255+144*s(2*i+3),cy:162+144*s(3*i+7),r:i%14===0?1.05:.55,fill:"#e6fffb",opacity:.54+.34*s(i)});
+}
+for(let i=0;i<12;i++) {
+  svg("guides","line",{x1:255,y1:162,x2:397,y2:162,transform:"rotate("+30*i+" 255 162)",opacity:".52"});
+}
+for(let i=15;i<=90;i+=15) {
+  svg("guides","circle",{cx:255,cy:162,r:px(i),"stroke-dasharray":i%30?"2 5":"none",opacity:i%30?.68:1});
+}
+svg("marks","line",{x1:255,x2:397,y1:312,y2:312,stroke:"#70949a"});
+for(let i=0;i<=90;i+=30) {
+  const x=255+px(i);
+  svg("marks","line",{x1:x,x2:x,y1:308,y2:316,stroke:"#90adb2"});
+  svg("marks","text",{x:x,y:332,"text-anchor":"middle"},i+"°");
+}
+svg("marks","text",{x:232,y:316,"text-anchor":"end"},"Sky angle");
+function redraw() {
+  try {
+    const m=val("mass"), r=m*val("ratio"), t=val("time"), angle=val("angle"), c=val("peak");
+    put("massv",m.toFixed(2));put("ratiov",(r/m).toFixed(1));
+    put("timev",t.toFixed(2));put("anglev",angle+"°");put("peakv",(1+c).toFixed(2)+"×");
+    probabilities=simulate(m,r,t,angle);
+    const d=decode(probabilities);
+    const opt=light(m,r,c);
+    table();
+    put("fromclock",deg(d.orbit));put("fromlight",deg(opt.orbit));put("skyangle",deg(d.orbit));
+    put("elapsed",d.time.toFixed(4));put("decodedmass",d.mass.toFixed(4));
+    put("decodedradius",d.radius.toFixed(4));put("quotient",d.q.toFixed(5));put("hover",deg(d.hover));
+    const difference=Math.abs(opt.orbit-d.orbit);
+    put("verdict",difference<.0001?"The two angular radii agree to within 0.0001°.":"The optical radius is "+deg(difference)+" smaller. The original prediction fails.");
+    el("disk").setAttribute("r",px(d.orbit));el("ray").setAttribute("r",px(opt.orbit));
+    const x=255+px(d.orbit);
+    el("radius").setAttribute("x2",x);
+    el("lead").setAttribute("d","M"+x+" 162 L"+(x+44)+" 118 H401");
+    put("diagramDescription","The solid outline has radius "+deg(d.orbit)+" from the probabilities. The dashed outline has radius "+deg(opt.orbit)+" from the optical calculation.");
+    put("extra",c===0?"The reference profile is Schwarzschild.":"The probabilities still give "+deg(d.orbit)+". The hovering observer would now see "+deg(opt.hover)+".");
+    put("toggle",c===0?"Double the barrier":"Restore Schwarzschild");
+    const e=Math.floor(d.epsilon*1000)/1000;
+    put("pairs","A two-axis Gaussian model cannot reproduce this table, even with freely adjusted shifts and row and column gains. The estimated exclusion holds while each absolute log-probability error stays below "+e.toFixed(3)+".");
+    const status=val("ratio")===6?"at the threshold of radial stability":val("ratio")<6?"radially unstable":"radially stable";
+    put("situation","This orbit is "+status+". The outer grid gives angular distance from each cap’s center.");
+    el("alert").hidden=true;
+  } catch(e) {
+    el("alert").hidden=false;put("alert",e.message);
+  }
+}
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",redraw));
+el("toggle").addEventListener("click",()=>{el("peak").value=val("peak")===0?1:0;redraw()});
+el("reset").addEventListener("click",()=>{
+  document.querySelectorAll("input").forEach(e=>e.value=e.defaultValue);selected=4;redraw();
+});
+el("export").addEventListener("click",()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(probabilities,null,2)+"\n"],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="clock-probabilities.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+redraw();
+</script>
+</body>
+</html>
