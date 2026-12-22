@@ -97,16 +97,21 @@ this is of order $\lambda$ as $\beta\to\infty$. So the restriction $d\ge3$ is ne
 dimension of a mass, and the string tension in lattice units is expected to be of order $\lambda^2$ (see \cite{KKN} for
 an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to a factor $\lambda^{-o(1)}$,
 with the expected dependence on $N$. In other cases the theorem is far from sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$. For
-$G=U(1)$ and $d=3$ the same is expected; G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings for the Villain action. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
+$G=U(1)$ and $d=3$ the same is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
 expects $\sigma=0$ at weak coupling. We prove no lower bound on $\sigma$ and nothing about a continuum limit.
 
 \paragraph{Related work.}
 Reflection positivity for the Wilson action is due to Osterwalder and Seiler \cite{OS}. Infrared bounds from reflection positivity were
-introduced in \cite{FSS,DLS}, and Borgs and Seiler \cite{BS} used them for Polyakov loops to prove deconfinement at
-positive temperature and weak coupling in three or more space dimensions. Proposition \ref{prop:exact} below is a bound of the same family, for open lines at zero temperature.
+introduced in \cite{FSS,DLS}. Borgs and Seiler \cite{BS} proved them for Polyakov loops. For $G=U(N)$ or $SU(N)$ in $k\ge3$ space dimensions they obtain deconfinement if the number $L_0$ of time layers
+satisfies $(1+2\lambda)^{L_0}\le1+c_k$, so for $L_0$ up to a constant times $1/\lambda$. Their bound contains the factor $(1+2\lambda)^{L_0}-1$ \cite[(III.59)]{BS}, which is also the factor for a straight line in \eqref{eq:straight} below, and it
+comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, and the use of open lines at zero temperature.
+
+Borgs and Seiler also compare string tensions. For the tensions of 't~Hooft and Polyakov at inverse temperature $b$ they prove $\sigma_{\mathrm{tH}}(b)\le\sigma_{\mathrm P}(b)$, and at zero temperature $\sigma_{\mathrm P}(\infty)\le\sigma$
+\cite[(II.48), (II.50)]{BS}. The second inequality bounds $\sigma$ from below, so deconfinement gives no upper bound on $\sigma$ in this way. If one assumes that $\sigma$ is of the order of the square of the
+deconfinement temperature, their theorem suggests $\sigma=O(\lambda^2)$ for $d\ge4$. We know of no proof along these lines.
+
 Averaging over paths with few intersections is a standard device in probability \cite{BPP}.
 We have not found Theorems \ref{thm:loops} and \ref{thm:sigma} in the literature.
-\textbf{[Draft note, to be removed: the full text of \cite{BS} was not available when this was written. Check whether its inequalities between string tensions already give a bound on $\sigma$.]}
 
 \section{Two facts from reflection positivity}\label{sec:rp}
 
@@ -310,10 +315,11 @@ Other dimensions $d\ge3$ are proved here by hand only.
 
 \begin{thebibliography}{99}
 \bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
-\bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380.
+\bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380. Formula numbers refer to the preprint MPI-PAE/PTh 16/83.
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
 \bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, Infrared bounds, phase transitions and continuous symmetry breaking, \emph{Comm. Math. Phys.} 50 (1976), 79--95.
 \bibitem{GM} M. G\"opfert and G. Mack, Proof of confinement of static quarks in 3-dimensional $U(1)$ lattice gauge theory for all values of the coupling constant, \emph{Comm. Math. Phys.} 82 (1982), 545--606.
+\bibitem{Ito} K. R. Ito, Upper and lower bound for the string tension in the three-dimensional lattice quantum electrodynamics, \emph{Nucl. Phys. B} 205 (1982), 440--448; see also 215 (1983), 136.
 \bibitem{KKN} D. Karabali, C. Kim and V. P. Nair, On the vacuum wave function and string tension of Yang--Mills theories in $(2+1)$ dimensions, \emph{Phys. Lett. B} 434 (1998), 103--109.
 \bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.
 \bibitem{Seiler78} E. Seiler, Upper bound on the color-confining potential, \emph{Phys. Rev. D} 18 (1978), 482--483.

@@ -373,8 +373,13 @@ In Lean the weight is \(\exp(-\beta\sum_p(1-\operatorname{Re}\operatorname{tr}\r
 \(\lambda=N^2/\beta\) there. The check is
 [`CheckWilsonTension`](../lean/checks/CheckWilsonTension.lean), with the statement for SU(n)
 in `Final.special`. Other dimensions are proved by hand only. The bound says nothing from below,
-and nothing about a continuum limit. We found no earlier proof, but the paper of Borgs and Seiler
-(Comm. Math. Phys. 91, 1983) has not been read in full.
+and nothing about a continuum limit.
+
+We found no earlier proof of the bound. Borgs and Seiler (Comm. Math. Phys. 91, 1983) prove
+deconfinement for up to a constant times \(1/\lambda\) time layers, with the same factor
+\((1+2\lambda)^{L}-1\) for a straight line. Their inequalities between string tensions bound
+\(\sigma\) only from below. For U(1) in three dimensions with the Villain action, Ito (Nucl.
+Phys. B 205, 1982) has a much smaller upper bound.
 
 ## The mass gap at strong coupling
 

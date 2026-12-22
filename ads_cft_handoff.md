@@ -56,17 +56,20 @@ substance for d = 4: Rémondière (Zenodo 24157182, SU(2)), Boiko (Zenodo
 24531438, SU(2), free limit) and truth-mines PR 978 (Lean, SU(N), merged
 21 December 2026, before our commit). Do not claim priority for it. For the
 string tension bound, searches of the web, arXiv, Zenodo and GitHub found
-nothing.
+nothing. **Borgs–Seiler has now been read** (the preprint MPI-PAE/PTh 16/83, 88 pages, a scan in
+KEK's public library; not the journal version). It has no upper bound on σ: (II.48) and
+(II.50) are σ_tH ≤ σ_P and σ_P(∞) ≤ σ_W. Its infrared bound (III.59) has the factor
+(1+2λ)^L − 1 of our straight line, by the same count, so only the average over paths and the
+zero-temperature use are ours. It gives deconfinement for L ≲ c/λ time layers in d ≥ 4, which
+suggests σ = O(λ²) there but does not prove it. INSPIRE's list of papers citing it was
+checked by title only. Ito, Nucl. Phys. B 205 (1982) 440, bounds σ above for U(1), d = 3,
+Villain action, exponentially small (abstract read only). The paper draft says all this.
 
 **Next steps, in order.**
 
-1. Read Borgs–Seiler, Comm. Math. Phys. 91 (1983) 329, in full. The publisher blocked
-   the download. They compare several string tensions and prove infrared
-   bounds. If those already bound σ, the claim of novelty changes. Check
-   Göpfert–Mack at the same time.
-2. Compile the TeX file. No TeX engine was found on the conductor PATH, so it has never been
+1. Compile the TeX file. No TeX engine was found on the conductor PATH, so it has never been
    compiled. Add the author line.
-3. Optional: remove the factor exp(C √log), and the round 8 result for
+2. Optional: remove the factor exp(C √log), and the round 8 result for
    `wilsonLaw` in `CheckLatticeMass`.
 
 ### Claude round 8 on 22 December 2026: the mass gap closes as β → ∞
