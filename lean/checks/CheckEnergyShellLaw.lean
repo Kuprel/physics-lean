@@ -1,5 +1,5 @@
 import checks.CheckEnergyThreshold
-import math.EnergyInversion
+import physics.EnergyInversion
 
 /-!
 # The energy in the matched Wilson limit at every positive time

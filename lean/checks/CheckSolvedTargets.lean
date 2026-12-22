@@ -1,5 +1,5 @@
 import math.UnsolvedTargets
-import math.GasArrow
+import physics.GasArrow
 import math.FamilyRatios
 import math.MajoranaCharge
 import math.GravitonDispersion

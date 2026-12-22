@@ -197,14 +197,6 @@ theorem fits_of_covers (c : M.SubquadraticCovers) : M.SubquadraticFits := by
   filter_upwards [M.cover_implies_fit i,u ε p] with b h a
   exact h ε p a
 
-theorem cover_obstruction (g : ¬∃ Δ : ℝ, 0 < Δ ∧ Disjoint M.spectrum (Ioo 0 Δ))
-    {δ : ℝ} (p : 0 < δ) (h : ∃ᶠ x in lateBoxes, δ ≤ M.nearPart x) :
-    ∃ᶠ i in atTop, ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ b in latticeLimit,
-      ¬SectionCover (M.farKernel b i) (M.availableSteps b) ε := by
-  apply (M.fit_obstruction g p h).mono
-  rintro i ⟨ε,u,v⟩
-  exact ⟨ε,u,(v.and_eventually (M.cover_implies_fit i)).mono fun _ a c => a.1 (a.2 ε u c)⟩
-
 end MatchedModel
 end
 end WilsonPublicCheck
@@ -214,4 +206,3 @@ end WilsonPublicCheck
 #print axioms WilsonPublicCheck.Mirror.fit_of_cover
 #print axioms WilsonPublicCheck.Mirror.cover_lower_bound
 #print axioms WilsonPublicCheck.MatchedModel.fits_of_covers
-#print axioms WilsonPublicCheck.MatchedModel.cover_obstruction

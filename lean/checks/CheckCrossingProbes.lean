@@ -1,4 +1,4 @@
-import math.EventCrossingSignal
+import physics.EventCrossingSignal
 
 /-!
 # Recovering the missing density with moving probes

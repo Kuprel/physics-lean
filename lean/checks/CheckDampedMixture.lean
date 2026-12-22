@@ -1,4 +1,4 @@
-import math.DampedMixture
+import physics.DampedMixture
 
 set_option autoImplicit false
 

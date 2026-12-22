@@ -1,15 +1,15 @@
 # When can the Kitaev chain recover supersymmetry?
 
 U6 asks for lower and upper bounds strictly inside $(0,1/2)$.
-[The Lean proof](../lean/math/KitaevStrict.lean#L24-L45) gives
+[The Lean proof](../lean/physics/KitaevStrict.lean#L24-L45) gives
 **$0.457 < a_* < 1/2-\varepsilon$** with $\varepsilon=10^{-6}$.
 Here $a_*$ is the first coupling in $[0,1/2]$ at which the limiting ground
 energy per site $e(\alpha)$ of the [periodic ring](../lean/math/KitaevBound.lean#L31-L54)
 vanishes. The proof also gives $e(\alpha)=0$ throughout $[1/2-\varepsilon,1/2]$.
 
-The [lower bound](../lean/math/Kitaev457.lean#L47-L74) includes the endpoint.
+The [lower bound](../lean/physics/Kitaev457.lean#L48-L75) includes the endpoint.
 For every real $0\le\alpha\le457/1000$, the limit exists and is strictly
-positive. The [upper bound](../lean/math/KitaevRestoration.lean#L612-L629)
+positive. The [upper bound](../lean/physics/KitaevRestoration.lean#L527-L544)
 uses a finite-ring estimate on the total energy. For $N\ge 2^{30}$ and
 $1/2-\varepsilon\le\alpha\le 1/2$, it lies between zero and $2^{-49}/N^2$.
 The estimate extends far enough to give a zero strictly below $1/2-\varepsilon$.
@@ -27,7 +27,7 @@ motivates the question. The proof uses no simulation or experimental input.
 From the `lean` directory with the project's dependencies installed, run
 
 ```sh
-lake build math.KitaevStrict
+lake build physics.KitaevStrict
 lake env lean checks/CheckKitaev.lean
 ```
 
@@ -142,15 +142,15 @@ since $\pi/(\pi+4)>0.439$ (already $\pi>3.14$ suffices).
 
 ## How Lean checks the matrices
 
-The [six-site](../lean/math/KitaevSix.lean) and [seven-site](../lean/math/KitaevSeven.lean)
+The [six-site](../lean/physics/KitaevSix.lean) and [seven-site](../lean/physics/KitaevSeven.lean)
 files supply integer matrices. At elaboration time a small expander turns
 sparse rows into natural-number literals. Lean verifies the resulting
 matrices directly, so neither the expander nor the coefficient search
 needs a correctness assumption.
 
-The [finite tests](../lean/math/KitaevCheck.lean) check symmetry, the parity and
+The [finite tests](../lean/physics/KitaevCheck.lean) check symmetry, the parity and
 boundary identities for $A$, and the charge at each endpoint. The
-[correctness proof](../lean/math/KitaevVerify.lean) identifies the row and column
+[correctness proof](../lean/physics/KitaevVerify.lean) identifies the row and column
 indices with the model's bit strings, site zero in the least significant
 bit. It proves that the integer charge equals $100000R_\alpha$ and that
 the two placements of $B_\alpha$ give the correction in (1). The Lean
@@ -173,7 +173,7 @@ coordinate of largest absolute value bounds its smallest eigenvalue below
 by $-D\,2^{56}\ge -s^2$. Hence $sP\succeq GG^\dagger\succeq0$, which gives
 (1) with $m=1$. Interpolation is also proved in Lean.
 
-For speed, [KitaevPacking](../lean/math/KitaevPacking.lean) adds $2^{51}$ to each
+For speed, [KitaevPacking](../lean/physics/KitaevPacking.lean) adds $2^{51}$ to each
 signed factor entry and packs the shifted entries in base $2^{112}$.
 Reversing one row makes the middle digit of the product encode the dot
 product. A digit is less than $2^{52}$ and

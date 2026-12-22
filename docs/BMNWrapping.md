@@ -90,7 +90,7 @@ I_Q=\int_{\mathbb R}M_Q(x)\frac{dx}{2\pi}
 $$
 
 Now $B(0)=324$ and $B(Q)\to0$. The [absolutely convergent
-sum](../lean/math/BMNWrapSum.lean) is precisely the third row.
+sum](../lean/physics/BMNWrapSum.lean) is precisely the third row.
 If a common multiplier is put on this virtual contribution, the
 energy error is $o(t^4)$ **if and only if the multiplier is one**.
 This test fixes one overall coefficient. It does not determine
@@ -109,7 +109,7 @@ s_N-C_N-\frac{27820712}{405u^8}
 <\sum_{Q=1}^\infty I_Q<s_N-C_N .
 $$
 
-With [twelve charges](../lean/math/BMNWrapPrecision.lean) and that
+With [twelve charges](../lean/physics/BMNWrapPrecision.lean) and that
 tail estimate, the infinite sum lies strictly between
 $-130.59880307656324$ and $-130.59880307656304$.
 The interval uses rational arithmetic throughout. It measures

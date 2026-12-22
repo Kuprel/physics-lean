@@ -34,12 +34,6 @@ def metricPart (k : ℝ) : Branch → ℂ
   | .s => 10*k
   | .t => 10*((k:ℂ)+4)
 
-theorem polarization (k : ℝ) (c : Branch) :
-    Mixed k (mass k c) (potentialPart c) (metricPart k c) := by
-  cases c <;>
-    simp only [Mixed,firstResidual,secondResidual,eigen,mass,potentialPart,metricPart,
-      light,heavy] <;> push_cast <;> constructor <;> ring
-
 theorem mass_dimension (k : ℝ) (c : Branch) :
     (k + offset c)*(k + offset c - 4) = mass k c := by
   cases c <;> norm_num [mass,light,heavy,offset]
@@ -75,14 +69,6 @@ theorem admissible (hk : 2 ≤ k) (c : Branch) (l r : ℕ) (Δ : ℝ) :
   · rintro rfl
     have a : (2:ℝ) ≤ k := by exact_mod_cast hk
     exact ⟨rfl,by linarith [Nat.cast_nonneg (α := ℝ) (offset c)]⟩
-
-theorem admissible_spectrum (hk : 2 ≤ k) (l r : ℕ) (Δ : ℝ) :
-    ((∃ B H, (B ≠ 0 ∨ H ≠ 0) ∧ Mixed k (Δ*(Δ-4)) B H) ∧
-      Normalizable 4 (mode 4 l Δ r)) ↔ Δ = k ∨ Δ = k+8 := by
-  rw [spectrum (by exact_mod_cast hk),or_and_right]
-  change (_ = mass k .s ∧ _) ∨ (_ = mass k .t ∧ _) ↔ _
-  rw [admissible hk,admissible hk]
-  norm_num [offset]
 
 end
 end Theory.KaluzaKlein

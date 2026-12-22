@@ -7,7 +7,7 @@ Im τ > 0, 0 ≤ Re τ ≤ 1/2, |τ| ≥ 1, the target
 is at the self-dual point τ = (1+i√3)/2.
 
 A natural modular-invariant function has this shape. The
-[witness](../lean/math/MinimalTheta.lean) takes the lattice theta
+[witness](../lean/physics/MinimalTheta.lean) takes the lattice theta
 function
 
 $$\Theta(\tau)=\sum_{(m,n)\in\mathbb Z^2}\exp\Big(-\frac{\pi|m+n\tau|^2}{\operatorname{Im}\tau}\Big),$$

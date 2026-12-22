@@ -1,5 +1,5 @@
 import math.WallProjection
-import CheckOddProjection
+import CheckOddProjectionValues
 
 /-!
 # The two losses in a Wilson odd-wall measurement

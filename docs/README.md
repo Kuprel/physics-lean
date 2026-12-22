@@ -33,6 +33,7 @@ in alphabetical order.
 
 [AuditMath](../lean/checks/AuditMath.lean) checks coverage of the math directory,
 the import graph and the logical axioms of all mathematical declarations.
+It also rejects named, parameter-free scalar definitions, including private ones.
 [Audit](../lean/checks/Audit.lean) checks the two foundations together.
 [CheckAssumptionReadings](../lean/checks/CheckAssumptionReadings.lean) checks the
 physical applications. The [other checks](../lean/checks/) cover particular results.
@@ -106,7 +107,7 @@ the reductions in the [assumption guide](ASSUMPTIONS.md), and the six
 groups of counterexamples for the 25 laws.
 
 The graph check requires a compiled declaration for every U entry in
-[the mathematical targets](../lean/math/UnsolvedTargets.lean). U18 specifies a
+the registry. U18 specifies a
 matched construction and a single refinement. The separate
 [Wilson check](../lean/math/yang-mills/CheckMatched.lean) instantiates it with
 the public definitions and proves the equivalence with the criterion
@@ -130,24 +131,26 @@ cover the [singlet correction](../lean/math/SingletFourPoint.lean),
 [scalar resolution](../lean/math/ScalarOptimum.lean), [three clock returns](../lean/math/ThreeReturnClock.lean),
 [six-state geometry](../lean/math/SixStateGeometry.lean), [moment thresholds](../lean/math/DropletThreshold.lean),
 [finite-height resolution](../lean/math/RadialResolution.lean), [moving clocks](../lean/math/JacobiAmbiguity.lean)
-and [recovery of three constants](../lean/math/ThreeConstantRecovery.lean).
+and [recovery of three constants](../lean/physics/ThreeConstantRecovery.lean).
 The original Lean names are retained for compatibility with proof checks.
 The [benchmark review](HolographyBenchmarks.md) compares all eight
 results with earlier work and links to the stronger rank classification.
 
 ## Questions and separate builds
 
-All [31 open questions](../todo.txt) have statements in
-[math/UnsolvedTargets.lean](../lean/math/UnsolvedTargets.lean). The new U24–U32
+Of the [31 open questions](../todo.txt), U13, U16, U19, U30 and U31 use fixed
+values in [physics/UnsolvedTargets.lean](../lean/physics/UnsolvedTargets.lean).
+The other 26 statements and the shared definitions live in
+[math/UnsolvedTargets.lean](../lean/math/UnsolvedTargets.lean). U24–U32
 cover Yang–Mills theory, the AdS/CFT correspondence and gravitational
 concentration. Lean checks each statement as a proposition. Constructing
 the specified models and proving the claims remain open.
 
-[U6](../lean/math/KitaevStrict.lean) proves the bounds on supersymmetry
+[U6](../lean/physics/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site
 first vanishes strictly between $0.457$ and $1/2-\varepsilon$ with
-$\varepsilon=10^{-6}$ and [vanishes on $[1/2-\varepsilon,1/2]$](../lean/math/KitaevRestoration.lean#L617-L623).
-Run `lake build math.KitaevStrict` to check U6, including the integer
+$\varepsilon=10^{-6}$ and [vanishes on $[1/2-\varepsilon,1/2]$](../lean/physics/KitaevRestoration.lean#L532-L538).
+Run `lake build physics.KitaevStrict` to check U6, including the integer
 certificates. The [proof notes](KitaevLimit.md) describe the stronger
 conjecture and an independent Python check.
 

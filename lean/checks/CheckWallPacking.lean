@@ -1,5 +1,5 @@
 import math.WallVisibility
-import CheckOddProjection
+import CheckOddProjectionValues
 
 /-!
 # A quadratic translation estimate for the matched Wilson walls

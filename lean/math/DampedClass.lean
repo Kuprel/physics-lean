@@ -37,28 +37,5 @@ theorem ignore_lower (s : MeasurableSet B) (h : μ (Iio m) = 0) :
   rw [← Measure.restrict_apply s,Measure.restrict_eq_self_of_ae_mem
     (show ∀ᵐ x ∂μ, x ∈ Ici m from MassLaplace.supported.mp h)]
 
-theorem null_iff (d : Sixth A) (a : MassUV.Law (scalar A) μ)
-    (r : Represents (reduced A) ν) (s : MeasurableSet B) :
-    ν B = 0 ↔ volume (B ∩ Ioi A.rate) = 0 ∧ μ (B ∩ Ioi 0) = 0 := by
-  have j (z : volume (B ∩ Ioi A.rate) = 0) : ν B = weighted μ amplitude B := by
-    have v : volume (B ∩ Ici A.rate) = 0 := by
-      refine measure_mono_null (t:=(B ∩ Ioi A.rate) ∪ {A.rate}) ?_
-        (measure_union_null z (measure_singleton _))
-      intro x h
-      rcases (mem_Ici.mp h.2).eq_or_lt with p|p
-      · exact Or.inr p.symm
-      exact Or.inl ⟨h.1,p⟩
-    rw [← ignore_lower s (support d a r),singular d a r (s.inter measurableSet_Ici) v,
-      ignore_lower s (show weighted μ amplitude (Iio A.rate) = 0 from
-        withDensity_absolutelyContinuous _ _ (d.support a))]
-  constructor
-  · intro h
-    have w := controls_length d a r h
-    rw [Measure.restrict_apply s] at w
-    rw [j w,amplitude_null a.support] at h
-    exact ⟨w,h⟩
-  rintro ⟨v,h⟩
-  rwa [j v,amplitude_null a.support]
-
 end
 end Theory.DampedRadial

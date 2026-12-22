@@ -1,11 +1,11 @@
 import math.SingletFourPoint
 import math.ScalarOptimum
-import math.ThreeReturnClock
+import physics.ThreeReturnClock
 import math.SixStateGeometry
 import math.DropletThreshold
 import math.RadialResolution
 import math.JacobiAmbiguity
-import math.ThreeConstantRecovery
+import physics.ThreeConstantRecovery
 
 /-! The supplied propositions serve as the types of the solutions. -/
 set_option autoImplicit false

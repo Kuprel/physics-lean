@@ -1,4 +1,4 @@
-import math.DampedSlope
+import physics.DampedSlope
 
 set_option autoImplicit false
 

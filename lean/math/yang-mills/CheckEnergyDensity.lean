@@ -122,22 +122,9 @@ theorem energy_total (p : 0 < α) (h : E.Fast α E.energy) : E.StressTail (α/2)
   simpa only [total,E.axis_point _ (by linarith : 0 < 2*t),
     E.axis_point _ (by linarith : 0 < 2*t+s)] using a
 
-theorem energy_gap (p : 0 < α) (h : E.Fast α E.energy) :
-    Disjoint (operatorEnergies T) (Ioo 0 (α/8000000)) := by
-  rw [show α/8000000 = α/2/4000000 by ring]
-  exact E.stress_gap (half_pos p) (E.energy_total p h)
-
 end EuclideanData
 
 end Reflected
-
-theorem matched_of_energy
-    (w : ∀ G, ∃ M : MatchedModel G, ∃ α : ℝ, 0 < α ∧ M.data.Fast α M.data.energy) :
-    MatchedGap := by
-  apply matched_gap_iff.mpr
-  intro G
-  obtain ⟨M,α,p,h⟩ := w G
-  exact ⟨M,α/8000000,by positivity,M.data.energy_gap p h⟩
 
 theorem stress_iff_energy {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G) :
     (∃ α : ℝ, 0 < α ∧ M.data.StressTail α) ↔
@@ -152,6 +139,5 @@ end
 end WilsonPublicCheck
 
 #print axioms WilsonPublicCheck.Reflected.EuclideanData.energy_total
-#print axioms WilsonPublicCheck.Reflected.EuclideanData.energy_gap
-#print axioms WilsonPublicCheck.matched_of_energy
+
 #print axioms WilsonPublicCheck.stress_iff_energy

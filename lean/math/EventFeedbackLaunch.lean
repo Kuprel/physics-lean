@@ -177,20 +177,5 @@ theorem Coupled.calibrated_iff (r : P.Coupled T C f g) :
 
 end Pair
 
-/-! ## The example -/
-
-/-- Under any natural response, the probe forecast `601/625` follows once the
-launch values pass the calibration test `82 H^2 + 50 K = 0`. The coupling is
-not supplied. -/
-theorem probe_launch {T : Natural} {C : History} {f g : ℝ → Spin} {s t : ℝ}
-    (r : probe.Coupled T C f g) (h : 82*C.H 0^2 + 50*C.K 0 = 0)
-    (us : s ∈ C.D) (l₀ : 0 < C.η s) (l₁ : C.η s ≤ π) (m₁ : C.τ s ≤ 4*π/3)
-    (u : t ∈ C.D) (b₀ : 0 ≤ C.η t) (b₁ : C.η t ≤ π)
-    (L : probe.light.transition (g s) = 499/625) (M : probe.matter.transition (f s) = 577/625)
-    (N : probe.light.transition (g t) = 247/625) :
-    probe.matter.transition (f t) = 601/625 := by
-  obtain ⟨κ,k,v⟩ := r.calibrated_iff.mpr (by rw [probe_source.1,probe_source.2]; linarith)
-  exact (probe_predicts k v r us l₀ l₁ m₁ u b₀ b₁ L M N).1
-
 end
 end Theory.EventGeometry.Feedback

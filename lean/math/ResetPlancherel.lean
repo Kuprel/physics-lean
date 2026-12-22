@@ -1,5 +1,10 @@
 import math.SheetSignal
-import math.ResetBound
+import math.ResetPrincipal
+import math.ResetCovariance
+import math.ResetDamping
+import math.ResetDetector
+import math.ResetSwap
+import math.ResetOptics
 
 /-!
 # The vacuum as a projection on position-space smearings

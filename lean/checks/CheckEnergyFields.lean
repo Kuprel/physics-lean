@@ -1,4 +1,4 @@
-import math.EnergyFields
+import physics.EnergyFields
 
 set_option autoImplicit false
 

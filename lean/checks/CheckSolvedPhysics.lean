@@ -1,15 +1,15 @@
 import math.AdSBoundaryModes
 import math.AdSCharges
 import math.AdSLog
-import math.AdSRobin
+import physics.AdSRobin
 import math.AdSStability
 import math.AxialChecks
 import math.BTZAction
-import math.CPTAction
-import math.CPTBoundary
-import math.CPTCharge
-import math.CPTJost
-import math.CPTMass
+import physics.CPTAction
+import physics.CPTBoundary
+import physics.CPTCharge
+import physics.CPTJost
+import physics.CPTMass
 import math.CoulombCancellation
 import math.CoulombReversal
 import math.CoulombWork
@@ -19,7 +19,7 @@ import math.DetectorModes
 import math.DistanceDuality
 import math.DoubletAnomaly
 import math.FilteredScattering
-import math.GaussianCollapse
+import physics.GaussianCollapse
 import math.Goldstone
 import math.GoldstoneCurrent
 import math.GravityMatching
@@ -35,12 +35,11 @@ import math.PionWard
 import math.PoincareGenerators
 import math.PointStress
 import math.PointStressTests
-import math.QuadrupoleAverage
-import math.QuadrupolePower
+import physics.QuadrupoleAverage
+import physics.QuadrupolePower
 import math.QuadrupoleRadiation
 import math.QuadrupoleSource
 import math.QuarkDegeneracy
-import math.RiemannCounterterm
 import math.RuelleKernels
 import math.SchwingerMoment
 import math.UnruhDetector
@@ -50,6 +49,7 @@ import math.VertexPauli
 import math.Virasoro
 import math.WedgeEntropy
 import math.WeinbergVariation
+import physics.RiemannCounterterm
 
 /-!
 # Principal results of the physics queue

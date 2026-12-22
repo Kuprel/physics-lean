@@ -1,5 +1,5 @@
 import math.ChartSymmetries
-import math.SectorLabels
+import physics.SectorLabels
 import physics.Axioms
 import physics.FrameReadings
 import physics.ExperimentalConditions

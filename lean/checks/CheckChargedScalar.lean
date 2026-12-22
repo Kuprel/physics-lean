@@ -1,4 +1,4 @@
-import math.ChargedScalarField
+import physics.ChargedScalarField
 
 /-!
 # Audit the interacting scalar construction

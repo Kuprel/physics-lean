@@ -1,5 +1,5 @@
 import math.EventAreaGates
-import math.EventClockMarker
+import physics.EventClockMarker
 import math.EventEchoEnergy
 import math.EventEchoSource
 import math.EventShellClocks

@@ -143,7 +143,7 @@ to the public definitions and proves the equivalent statement for a
 matched model. The mass gap itself remains open.
 
 The mathematical library includes [entropy growth in an expanding test
-gas](lean/math/GasArrow.lean) and [dispersion in the free spin-two
+gas](lean/physics/GasArrow.lean) and [dispersion in the free spin-two
 model](lean/math/GravitonDispersion.lean). The [interval area
 law](lean/math/area-law/) and [Yang–Mills](lean/math/yang-mills/) have
 separate builds under the same library.
@@ -549,7 +549,7 @@ assumptions behind each result.
 | 4. Several heights and harmonics | Proved in the large-rank limit | Both [quantum calculations](lean/math/FluxProbeComparison.lean) give $32/6561$ at half charge, order two and height one. Their limiting powers [obey](lean/checks/CheckFluxSpacing.lean) $9I_3^2=8I_2I_4$. |
 | 5. Finite-rank tests | **Proved for emission paths** | The matrix and [vacancy](docs/VacancyWords.md) agree on signed far-field sequences. At [finite height](docs/FiniteHeight.md), the matrix and quantum bulk give the same signal. For rank eight and charges six and eight, the cross-ratio for $[4]$ versus $[2,2]$ goes from $1$ far away to about $1.48009$ at height one in the separate numerical calculation. |
 | 6. Coupling-dependent dynamics | **Fourth-order energies agree in the models** | The [BES phase](docs/BMNBES.md) recovers the string correction $-2gn^2/J$ and the cubic coefficient **336**. [Longer rings](docs/BMNFour.md) and [particle diagrams](docs/BMNDiagrams.md) independently select $\beta=4\zeta(3)$. On four letters a [finite-size correction](docs/BMNWrapping.md) of about $-130.599$ is essential at fourth order. |
-| 7. Full AdS/CFT | **Open** | [Separated amplitudes](docs/EuclideanWord.md) determine a cyclic quantum system for bounded positive probes. When they converge as a regulator is removed, [every smooth source response converges](lean/math/SmoothedLimit.lean). Two regulated theories whose amplitudes approach each other [make the same smooth predictions](lean/math/SmoothedLimitAgree.lean). [Lattice gauge theory](lean/math/EuclideanWordLattice.lean) supplies such amplitudes at every spacing, and in two dimensions they [converge as the spacing goes to zero](lean/math/EuclideanWordFlux.lean). For U(1) the Fourier series is an [exact dictionary](lean/math/EuclideanWordAbelian.lean) between Wilson's theory and the flux model, and [on any number of links](lean/math/EuclideanWordLinks.lean) the holonomy gives an isometric one. For SU(2) the [characters of the holonomy](lean/math/EuclideanWordSU2Links.lean) give the same dictionary, with the Bessel factors computed from Wilson's integral. In the continuum, [paths that wind around the circle](lean/math/EuclideanWordWinding.lean) give a second theory with the same tables. For SU(2) the continuum theory is also [a free fermion on the circle](lean/math/EuclideanWordSU2Fermion.lean), whose propagator is the winding kernel minus its mirror image. For U(N) on a torus, Migdal's partition function [converges at large N](lean/math/EuclideanWordStrings.lean) to a sum over covering maps of the torus. That limit is the leading term of Gross and Taylor's string expansion. It equals [two free chiral bosons](lean/math/EuclideanWordBosons.lean) and a U(1) charge, and for SU(N) [only the strings remain](lean/math/EuclideanWordSUStrings.lean). The free energy [sums over connected worldsheets](lean/math/EuclideanWordConnected.lean). The [classification of connected covers](lean/math/EuclideanWordCovers.lean) gives the number of covers and the symmetry factor for each. At [higher genus](lean/math/EuclideanWordGenus.lean) each extra handle suppresses the nonconstant weights by at least a factor of $N^2$. For SU(N) the [first correction](lean/math/EuclideanWordGenusFirst.lean) is $2e^{-t/2}N^{2-2g}$ for $g\ge2$. The [two physical theories](todo.txt) must still supply matching data at every finite rank and coupling. |
+| 7. Full AdS/CFT | **Open** | [Separated amplitudes](docs/EuclideanWord.md) determine a cyclic quantum system for bounded positive probes. When they converge as a regulator is removed, [every smooth source response converges](lean/math/SmoothedLimit.lean). Two regulated theories whose amplitudes approach each other [make the same smooth predictions](lean/math/SmoothedLimitAgree.lean). [Lattice gauge theory](lean/math/EuclideanWordLattice.lean) supplies such amplitudes at every spacing, and in two dimensions they [converge as the spacing goes to zero](lean/math/EuclideanWordFlux.lean). For U(1) the Fourier series is an [exact dictionary](lean/math/EuclideanWordAbelian.lean) between Wilson's theory and the flux model, and [on any number of links](lean/math/EuclideanWordLinks.lean) the holonomy gives an isometric one. For SU(2) the [characters of the holonomy](lean/math/EuclideanWordSU2Links.lean) give the same dictionary, with the Bessel factors computed from Wilson's integral. In the continuum, [paths that wind around the circle](lean/math/EuclideanWordWinding.lean) give a second theory with the same tables. For SU(2) the continuum theory is also [a free fermion on the circle](lean/physics/EuclideanWordSU2Fermion.lean), whose propagator is the winding kernel minus its mirror image. For U(N) on a torus, Migdal's partition function [converges at large N](lean/math/EuclideanWordStrings.lean) to a sum over covering maps of the torus. That limit is the leading term of Gross and Taylor's string expansion. It equals [two free chiral bosons](lean/math/EuclideanWordBosons.lean) and a U(1) charge, and for SU(N) [only the strings remain](lean/math/EuclideanWordSUStrings.lean). The free energy [sums over connected worldsheets](lean/math/EuclideanWordConnected.lean). The [classification of connected covers](lean/math/EuclideanWordCovers.lean) gives the number of covers and the symmetry factor for each. At [higher genus](lean/math/EuclideanWordGenus.lean) each extra handle suppresses the nonconstant weights by at least a factor of $N^2$. For SU(N) the [first correction](lean/math/EuclideanWordGenusFirst.lean) is $2e^{-t/2}N^{2-2g}$ for $g\ge2$. The [two physical theories](todo.txt) must still supply matching data at every finite rank and coupling. |
 | 8. Quantum matter and gravity | **Open** | Start with quantum rules alone and derive how spacetime bends and how that bending changes the next quantum measurement. [Prediction test](docs/QuantumGravity.md) |
 
 Power means the squared magnitude of a normalized amplitude. The
@@ -630,7 +630,7 @@ coefficient in the particle operator at every length from five up.
 On four letters the [sum over virtual charges](docs/BMNWrapping.md)
 equals the difference between the cyclic particle calculation and
 the asymptotic scattering prediction. [Twelve charges with a tail
-bound](lean/math/BMNWrapPrecision.lean) fix that difference within
+bound](lean/physics/BMNWrapPrecision.lean) fix that difference within
 $2\times10^{-13}$. Two [regulated particle diagrams](docs/BMNDiagrams.md)
 give $\beta=4\zeta(3)$ without fitting any string energy. A
 [dependency check](lean/checks/CheckBMNDiagram.lean) enforces
@@ -887,17 +887,17 @@ Every selected prerequisite comes before its uses. For example, the
 [entropy chain rule](lean/math/Fano.lean) at M56 feeds into Fano’s
 inequality at M66. No M number is reserved for a particular proof.
 
-[U6](lean/math/KitaevStrict.lean) asks for nontrivial bounds on the first
+[U6](lean/physics/KitaevStrict.lean) asks for nontrivial bounds on the first
 zero $a_*$ of the Kitaev chain’s limiting ground energy per site. Its two
 incoming proof links are [M7 and M23](lean/math/ManyBitPauli.lean), the
 adjoint rule for tensor products and the Pauli basis. The proof gives
 $0.457<a_*<1/2-\varepsilon$ with $\varepsilon=10^{-6}$ and
-[zero density on the entire final interval](lean/math/KitaevRestoration.lean#L617-L623)
+[zero density on the entire final interval](lean/physics/KitaevRestoration.lean#L532-L538)
 $[1/2-\varepsilon,1/2]$. It requires no assumption of a single transition.
 
 The [finite measurement benchmarks](lean/math/HolographyBenchmarks.lean)
 are part of the mathematics library. All eight proofs remain in the
-catalogue. At M104, [two clocks](lean/math/ThreeConstantRecovery.lean)
+catalogue. At M104, [two clocks](lean/physics/ThreeConstantRecovery.lean)
 recover matter coupling, the vacuum term and curvature with a uniform
 error bound even when the two fits use different event times.
 The [rigidity theorem](lean/math/ShellRigidity.lean) at M119 supports
@@ -907,7 +907,7 @@ both the three-return and six-state results. It uses the
 The [new statements](lean/math/UnsolvedTargets.lean) U24–U29 concern
 localization of odd wall correlations, the infinite-volume limit, the
 lightest scalar glueball, the confining force, large-rank expansions
-and decoupling of heavy matter. U30–U32 ask about the lowest unprotected
+and decoupling of heavy matter. [U30–U31](lean/physics/UnsolvedTargets.lean) and U32 ask about the lowest unprotected
 scalar dimension, the count of exact black-hole states and near-trapping
 in five-dimensional AdS. Lean checks the statements of all 31 open
 problems. Their sidebars give the formulas and link to the declarations.

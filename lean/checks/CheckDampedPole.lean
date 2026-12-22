@@ -1,4 +1,4 @@
-import math.DampedPole
+import physics.DampedPole
 
 set_option autoImplicit false
 

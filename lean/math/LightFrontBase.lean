@@ -14,48 +14,6 @@ open scoped InnerProductSpace ComplexConjugate Real NNReal ENNReal
 
 open WedgeWave WedgeTest WedgeCorrelation LightFrontShell ModularStrip
 
-def base : Submodule ℝ One :=
-  (wedgeSpace 0).comap (FT.toLinearEquiv.toLinearMap.restrictScalars ℝ)
-
-theorem base_closed : IsClosed (base : Set One) := (wedge_closed 0).preimage FT.continuous
-
-theorem base_mem (m : ℝ) (x : One) : x ∈ base ↔ FT x ∈ wedgeSpace m := by
-  rw [independent m 0]
-  rfl
-
-theorem ψ_mem (m : ℝ) (f : Test) : ψ m f ∈ base := by
-  rw [base_mem m,ψ,FT.apply_symm_apply]
-  exact ket_mem m f
-
-theorem ψ_dense (m : ℝ) : closure (range (ψ m)) = base := by
-  refine Set.Subset.antisymm (closure_minimal ?_ base_closed) ?_
-  · rintro _ ⟨f,rfl⟩
-    exact ψ_mem m f
-  intro x hx
-  have h : FT x ∈ closure (range (ket m)) := (base_mem m x).mp hx
-  have c : closure (range (ket m)) ⊆ FT.symm ⁻¹' closure (range (ψ m)) := by
-    refine closure_minimal ?_ (isClosed_closure.preimage FT.symm.continuous)
-    rintro _ ⟨f,rfl⟩
-    exact subset_closure (mem_range_self (f:=ψ m) f)
-  simpa only [mem_preimage,FT.symm_apply_apply] using c h
-
-theorem position_condition (x : One) : x ∈ base ↔
-    ∀ y : One, Boundary (fun t => ⟪y,U t x⟫_ℂ) (fun t => ⟪y,U t (star x)⟫_ℂ) := by
-  rw [base_mem 0,mem_iff]
-  constructor
-  · intro h y
-    simpa only [FT_real,FT_U,LinearIsometryEquiv.inner_map_map] using h (FT y)
-  rintro h y
-  obtain ⟨a,rfl⟩ := FT.surjective y
-  simpa only [FT_real,FT_U,LinearIsometryEquiv.inner_map_map] using h a
-
-theorem preserves (A : One →L[ℂ] One) (a : ∀ t x, U t (A x) = A (U t x))
-    (b : ∀ x, star (A x) = A (star x)) {x : One} (h : x ∈ base) : A x ∈ base := by
-  rw [position_condition] at h ⊢
-  intro y
-  simpa only [b,a,ContinuousLinearMap.adjoint_inner_left] using
-    h (ContinuousLinearMap.adjoint A y)
-
 theorem star_transfer (x y : One) : ⟪x,star y⟫_ℂ = ⟪y,star x⟫_ℂ := by
   simpa only [star_star] using star_inner (star x) y
 
@@ -100,12 +58,6 @@ theorem extend_along (r : ℝ) (x : One) :
     (B:=A.extend.comp (along r).toLinearIsometry) (fun i => ?_) x
   change along r (A.extend (tensor i.1 i.2)) = A.extend (along r _)
   rw [extend_tensor,along_tensor,along_tensor,extend_tensor]
-
-theorem extend_base {x : One} (h : x ∈ base) : A.extend x ∈ base :=
-  preserves A.extend.toContinuousLinearMap A.extend_U A.extend_star h
-
-theorem pull_base {x : One} (h : x ∈ base) : dual A.extend x ∈ base :=
-  preserves (dual A.extend) A.pull_U A.pull_star h
 
 theorem decomposition (hs : MeasurableSet S) (x : One) :
     A.extend (dual A.extend x) + B.extend (dual B.extend x) = x := by

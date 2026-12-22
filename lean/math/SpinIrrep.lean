@@ -165,15 +165,6 @@ theorem induced_irreducible (cyc : Cyclic M.D) : Irreducible M.U := by
   obtain ⟨A,ha,n⟩ := hit L M.inv f nz p hp
   exact cyc _ _ n ha
 
-theorem massive_cyclic (hm : 0 < m) (n : ℕ) :
-    Cyclic (V := space n) (massiveModel hm n).D := by
-  apply cyclic
-  exact SpinWeights.irreducible hm
-
-theorem massive_irreducible (hm : 0 < m) (n : ℕ) :
-    Irreducible (μ := ShellMeasure.massive hm) (V := space n) (massiveModel hm n).U :=
-  induced_irreducible (V := space n) (massiveModel hm n) (massive_cyclic hm n)
-
 theorem light_irreducible (n : ℤ) : Irreducible (ParticleHilbert.light n) :=
   induced_irreducible (lightModel n) (cyclic scalar_simple)
 

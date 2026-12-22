@@ -47,15 +47,6 @@ theorem two_probabilities (o : Normal.Aligned Q) (t : ℝ) :
   rw [(Normal.PairLaw.recover (Normal.law _ o t) h).1]
   exact F.separated.1
 
-theorem pair_test (o : Normal.Aligned Q)
-    (a : Normal.zero (Full.sample (F.orbit.experiment Q) t) = Normal.common)
-    (b : Normal.shift (Full.sample (F.orbit.experiment Q) t) = Normal.common) :
-    1/F.shorter - 1/F.longer = √(1/486 : ℝ)/π ∧
-    Normal.target (Full.sample (F.orbit.experiment Q) t) = Normal.reserve := by
-  obtain ⟨k,_,e⟩ := Normal.exact_pair (Normal.law _ o t) a b
-  rw [eq_div_iff pi_pos.ne',mul_comm,← split,F.separated.1,k]
-  exact ⟨rfl,e⟩
-
 theorem peak_from_long (h : F.accepts p) : fromLong p F.longer = G.A G.p := by
   obtain ⟨a,q,_⟩ := F.readings h
   have w := F.clock_pos

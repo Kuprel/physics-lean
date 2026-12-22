@@ -40,7 +40,7 @@ Write $x$ for the first phase, $y$ for the later phase, and $j$ for the later ga
 | Middle | 0.1666 | [0.240238, 0.240255] | [1199.975, 1200.025] | (9.997, 10.0018) |
 | Outer | 0.1615 | [0.234272, 0.234289] | [1309.69, 1309.76] | (10.6783, 10.6835) |
 
-The [forecast](../lean/math/EventThreeReceivers.lean) applies to **every compatible realization** passing the first three input columns. It does not assume a common source radius or an energy inequality. The [existence proof](../lean/math/EventFiniteHalo.lean) supplies a concrete geometry in which these conditions hold. The three receiver radii in that construction are 19.5, 20 and 20.5. Each source radius may vary independently over $[6,8)$. This construction supplies a check against empty hypotheses. It is separate from the proof of the prediction.
+The [forecast](../lean/physics/EventThreeReceivers.lean) applies to **every compatible realization** passing the first three input columns. It does not assume a common source radius or an energy inequality. The [existence proof](../lean/math/EventFiniteHalo.lean) supplies a concrete geometry in which these conditions hold. The three receiver radii in that construction are 19.5, 20 and 20.5. Each source radius may vary independently over $[6,8)$. This construction supplies a check against empty hypotheses. It is separate from the proof of the prediction.
 
 ## How the bounds work
 

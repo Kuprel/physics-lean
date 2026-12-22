@@ -85,7 +85,6 @@ theorem sampling (hn : 2 ≤ n) (i : Site n) :
   rw [field,sample_axis hn,sample_axis hn]
   rfl
 
-
 theorem flat_value (i : Axis n) (hi : i.val < n+1) : value i = 1 := by
   rw [value,flat i hi]
   exact full _ (by norm_num)
@@ -134,7 +133,6 @@ theorem compare_edge (h : LipschitzWith K bump) (e : Bond n) :
 private theorem square {a b c : ℝ} (h : |a| ≤ c * |b|) :
     a*a ≤ c^2 * (b*b) := by
   simpa only [mul_pow,sq_abs,← sq] using pow_le_pow_left₀ (abs_nonneg _) h 2
-
 open Matrix in
 theorem variance (h : LipschitzWith K bump) (n : ℕ) :
     Var[probe n 1 (field n); law n 1] ≤ ((K:ℝ)^2)^2 * 45 := by
@@ -159,8 +157,6 @@ theorem variance (h : LipschitzWith K bump) (n : ℕ) :
     exact mul_le_mul_of_nonneg_left ((add_le_add (mass_bound n) (kinetic n)).trans
       (by norm_num)) (sq_nonneg _))
 
-
-
 open LocalFieldState
 open QuarticTori (sizes)
 open SchwingerLimit Filter Topology
@@ -179,17 +175,6 @@ theorem sampled :
   change ⇑(probe n 1 (field n)) = _
   rw [show field n = _ from funext (sampling hn)]
 
-theorem mean_zero {t : ℝ} (ht : 0 ≤ t) : state ht observable = 0 := by
-  have e : eval t observable = fun _ => 0 := by
-    funext n
-    have h : GaussianVertex.Centered (free n) := QuarticLattice.centered n 1
-    have a := (model n).centered (probe n 1 (field n)) h t
-    simp only [QuarticGibbs.Grid.moment,pow_one] at a
-    exact a
-  have p := LocalFieldState.tendsto ht observable
-  rw [e] at p
-  exact tendsto_nhds_unique p tendsto_const_nhds
-
 theorem overlap (n : ℕ) : 1 ≤ ∑ i, patch n i * field n i ^ 4 := by
   rw [← BoundedInteraction.area n]
   apply sum_le_sum
@@ -201,20 +186,6 @@ theorem overlap (n : ℕ) : 1 ≤ ∑ i, patch n i * field n i ^ 4 := by
         (one_le_pow₀ (plateau n k)))
   · rw [show BoundedInteraction.tile n i = 0 by simp [BoundedInteraction.tile,hi]]
     exact mul_nonneg ((LocalFieldState.area n).nonneg i) (by positivity)
-
-/-- Connected response at a fixed smooth profile, with no selection
-of a different subsequence for different correlations. -/
-theorem strict :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, ∀ ht : 0 < t, t ≤ δ →
-      state ht.le observable = 0 ∧
-      state ht.le (observable^4) - 3 * (state ht.le (observable^2))^2 ≤ -12*t ∧ -12*t < 0 := by
-  obtain ⟨δ,hδ,r⟩ := BoundedInteraction.uniform (show (0:ℝ) < 2 by norm_num)
-  refine ⟨δ,hδ,fun t ht hu => ⟨mean_zero ht.le,?_,mul_neg_of_neg_of_pos (by norm_num) ht⟩⟩
-  apply le_of_tendsto ((LocalFieldState.tendsto ht.le (observable^4)).sub
-    (((LocalFieldState.tendsto ht.le (observable^2)).pow 2).const_mul 3))
-  exact Eventually.of_forall (fun n => r le_rfl (LocalFieldState.area n)
-    (fun i => bounded i) (overlap n) ht hu)
-
 
 end
 end Theory.SmoothProbe

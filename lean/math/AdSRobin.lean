@@ -77,13 +77,6 @@ theorem reduced {u : ℝ → ℝ} (hu : ContDiff ℝ 2 u) (hr : r ∈ Ioo 0 (π/
   field_simp
   linear_combination -2 * u r * sin_sq_add_cos_sq r
 
-def coupling : ℝ := cosh (π/2) / sinh (π/2)
-
-theorem mixed : Boundary coupling sinh := by
-  have hs : 0 < sinh (π/2) := sinh_pos_iff.mpr (by positivity)
-  refine ⟨sinh_zero, ?_⟩
-  rw [(hasDerivAt_sinh _).deriv, coupling, div_mul_cancel₀ _ hs.ne']
-
 theorem center : Tendsto (profile sinh) (𝓝[>] 0) (𝓝 1) := by
   have hs : Tendsto (fun r : ℝ => r⁻¹ * sin r) (𝓝[≠] 0) (𝓝 1) := by
     simpa using (hasDerivAt_sin 0).tendsto_slope_zero

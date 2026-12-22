@@ -1,5 +1,5 @@
 import checks.CheckSectorTransfer
-import CheckUV
+import CheckUVValues
 
 /-!
 # The same leading energy singularity in every vacuum

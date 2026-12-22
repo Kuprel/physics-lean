@@ -33,13 +33,6 @@ theorem mixture (a : MassUV.Law F μ) (k : ℕ) :
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [wave]; ring
 
-theorem reduced_positive (d : Sixth A) (a : MassUV.Law (scalar A) μ) : Positive (reduced A) := by
-  refine (mixture a 0).congr fun t p => ?_
-  rw [reduced,moment_zero,d.inversion a p]
-
-theorem reduced_measure (d : Sixth A) (a : MassUV.Law (scalar A) μ) :
-    ∃ ν, Represents (reduced A) ν := represent (reduced_positive d a)
-
 theorem tilt (r : Represents F ν) (b : ν (Iio m) = 0) :
     Positive (fun t => exp (m*t)*F t) := by
   intro ι s t c p h

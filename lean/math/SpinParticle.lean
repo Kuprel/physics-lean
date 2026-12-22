@@ -28,16 +28,6 @@ theorem spin_projection (n : ℕ) (t : ℝ) (ψ : Shell m → space n) (x : Bits
       SpinWeights.phase (weight x) t * (ψ (rest hm)).1 x := by
   rw [show SpinLift.rot t = (SpinWeights.turn hm t).1 from rfl,at_rest,SpinWeights.rotate]
 
-/-- The spin labels recovered at rest form exactly one irreducible multiplet. -/
-theorem rest_multiplet (n : ℕ) :
-    Module.finrank ℂ (space n) = n+1 ∧
-    ∀ S : Submodule ℂ (space n),
-      (∀ h : Massive hm, ∀ v ∈ S, massive hm n ⟨0,h.1⟩ (fun _ => v) (rest hm) ∈ S) →
-      S = ⊥ ∨ S = ⊤ := by
-  refine ⟨states n,fun S h => SpinWeights.irreducible hm S ?_⟩
-  intro g v hv
-  simpa only [at_rest] using h g v hv
-
 theorem probability (n : ℕ) (g : Lifted) (ψ : Shell m → space n) :
     (∫ v, (energyOf m v)⁻¹ * ‖massive hm n g ψ (shellPoint hm v)‖ ^ 2) =
       ∫ v, (energyOf m v)⁻¹ * ‖ψ (shellPoint hm v)‖ ^ 2 :=

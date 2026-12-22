@@ -1,4 +1,4 @@
-import math.DampedClass
+import physics.DampedClass
 
 set_option autoImplicit false
 

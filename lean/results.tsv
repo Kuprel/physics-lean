@@ -331,8 +331,8 @@ M38	Theory.SpinLabels.massive_iff	math/SpinLabels.lean	Two massive models are eq
 M39	Theory.SpinPoincare.two_lifts	math/SpinPoincare.lean	Each proper orthochronous Poincaré transformation has exactly two spin lifts
 M40	Theory.Exchange.pauli_exclusion_many	math/Exchange.lean	An antisymmetric wave function vanishes at repeated coordinates
 M41	Theory.QuantumField.fock_commutator	math/QuantumField.lean	Creation and annihilation on polynomial Fock space obey the canonical commutator
-M42	Theory.SectorLabels.massive_spin	math/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
-M43	Theory.ParticleExchange.classified	math/ParticleExchange.lean	The particle label fixes the full-turn sign and the local exchange sign
+M42	Theory.SectorLabels.massive_spin	physics/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
+M43	Theory.ParticleExchange.classified	physics/ParticleExchange.lean	The particle label fixes the full-turn sign and the local exchange sign
 M44	Theory.Soft.gam_clifford	math/Soft.lean	The Dirac matrices realize the spacetime metric
 M45	Theory.MetricMotion.geodesics	math/MetricMotion.lean	Integral first-variation tests for a metric imply the geodesic equation
 M46	Theory.FieldNoether.stress_identity	math/FieldNoether.lean	Translation symmetry connects stress divergence to the Euler term
@@ -368,7 +368,7 @@ M75	Theory.Bell.chsh_local_hidden_variables	math/Bell.lean	The local hidden-vari
 M76	Theory.BinaryCHSH.noisy	math/BinaryCHSH.lean	The exact CHSH threshold for a singlet mixed with white noise
 M77	Theory.MaxwellReadings.free_maxwell	math/PhotonLocality.lean	An explicit free quantum field satisfies Maxwell’s equations and locality
 M78	Theory.Hydrogen.spectrum	math/Hydrogen.lean	The radial Coulomb problem has the hydrogen energy levels
-M79	Theory.PositiveTime.positive	math/TransferDecay.lean	Reflection in time gives a positive form for the interacting scalar field
+M79	Theory.PositiveTime.positive	physics/TransferDecay.lean	Reflection in time gives a positive form for the interacting scalar field
 M80	Theory.Maxwell.gauge_invariant	math/Maxwell.lean	Adding a gradient leaves field strength unchanged
 M81	Theory.MaxwellReadings.hilbert_commutation	math/PhotonEquations.lean	Free electromagnetic fields commute at spacelike separation
 M82	Theory.WKB.Chart.maxwell_geometric_optics	math/MaxwellGeometricOptics.lean	High-frequency Maxwell fields follow null geodesics
@@ -378,12 +378,12 @@ M85	Theory.WardTakahashi.dressed	math/WardSeries.lean	The formal Ward-Takahashi 
 M86	Theory.Optical.optical_theorem	math/OpticalTheorem.lean	Forward scattering determines the total transition probability
 M87	Theory.Diagrams.time_ordered_wick	math/GradedOrdering.lean	Time-ordered products expand into signed pairings
 M88	Theory.CarrierSelection.universal	math/CarrierSelection.lean	The carrier tests force a common nonzero spin-two coupling
-M89	Theory.ChargedScalarField.construction	math/ChargedScalarField.lean	A local quartic scalar field in 1+1 dimensions with a mass gap and a nonzero connected four-point function
+M89	Theory.ChargedScalarField.construction	physics/ChargedScalarField.lean	A local quartic scalar field in 1+1 dimensions with a mass gap and a nonzero connected four-point function
 M90	Theory.Hall.Insulator.tknn	math/HallResponse.lean	The Hall response equals the Chern number
 M91	Theory.Wilson.continuum	math/WilsonPlaquette.lean	Small Wilson squares recover the continuum coefficient
 M92	Theory.YangMills.from_action	math/YangAction.lean	Variation gives the Yang-Mills equations and stress balance
 M93	Theory.Wilson.area_law	math/WilsonLinks.lean	The leading strong-coupling power of a rectangular Wilson loop equals its area
-M94	Theory.EuclideanWord.Fermion.lattice_fermion	math/EuclideanWordSU2Fermion.lean	Wilson’s SU(2) lattice measurements converge to those of a free fermion on a circle
+M94	Theory.EuclideanWord.Fermion.lattice_fermion	physics/EuclideanWordSU2Fermion.lean	Wilson’s SU(2) lattice measurements converge to those of a free fermion on a circle
 M95	Theory.EuclideanWord.Strings.Torus.torusZSU_covers	math/EuclideanWordCovers.lean	The large-N log partition function of SU(N) on a torus counts connected covers
 M96	Theory.FluxPump.family_iff	math/FluxPump.lean	Two flux tests fix the charges for any positive number of copies
 M97	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The optical expansion splits into expansion, shear, twist and tidal terms
@@ -393,7 +393,7 @@ M100	Theory.Lovelock.Natural.lovelock	math/Lovelock.lean	The metric and Einstein
 M101	Theory.PalatiniVariation.equation	math/PalatiniVariation.lean	A pointwise Palatini variation identity is equivalent to Einstein’s equation
 M102	Theory.Schwarzschild.smooth_einstein	math/Schwarzschild.lean	The Einstein tensor of the Schwarzschild chart vanishes
 M103	Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.reconstruction	math/EventAxisMetric.lean	An orbit survey with one probe axis recovers both exterior metric functions
-M104	Theory.ExpandingHistory.solution	math/ThreeConstantRecovery.lean	Uniform recovery of three expansion constants from six noisy readings
+M104	Theory.ExpandingHistory.solution	physics/ThreeConstantRecovery.lean	Uniform recovery of three expansion constants from six noisy readings
 M105	Theory.PalatiniDensity.black_hole_area_entropy	math/PalatiniDensity.lean	The Einstein density gives the quarter-area formula for Wald entropy
 M106	Theory.HorizonCutoff.schwarzschild	math/HorizonCutoff.lean	The Euclidean no-cone condition and a two-level detector fix the same Schwarzschild temperature
 M107	Theory.BoostClausius.einstein	math/BoostClausius.lean	Null heat balance gives Einstein’s equation up to a cosmological constant
@@ -401,7 +401,7 @@ M108	Theory.BisognanoWichmann.all_observables	math/BisognanoWichmann.lean	The we
 M109	Theory.EinsteinSheet.integrated_radiation	math/EinsteinSheet.lean	Integrated radiation entropy is bounded by the decrease in area
 M110	Theory.BekensteinMass.isolated_body	math/BekensteinMass.lean	Opposed light sheets bound entropy by rest mass and width
 M111	Theory.QuantumDecoding.area	math/QuantumSheet.lean	Area loss and boundary flux bound decoding demand under the light-sheet conditions
-M112	Theory.NullStress.focusing	math/NullAreaEntropy.lean	The upper second variation of area plus field entropy is nonpositive
+M112	Theory.NullStress.focusing	physics/NullAreaEntropy.lean	The upper second variation of area plus field entropy is nonpositive
 M113	Theory.QuantumIsolation.decoupling	math/QuantumIsolation.lean	A low-entropy subsystem is nearly independent of every reference
 M114	Theory.FractionalGram.strict	math/FractionalGram.lean	Fractional powers of a shifted correlation matrix have strict negative type
 M115	Theory.HolographicCode.privacy_iff	math/BoundaryAlgebra.lean	Reconstruction on one side is equivalent to privacy on the other
@@ -487,20 +487,20 @@ U2	UnsolvedTargets.quantumZhangYeung	math/UnsolvedTargets.lean	quantum-zhang-yeu
 U3	UnsolvedTargets.wernerEndpoint	math/UnsolvedTargets.lean	werner-distillation
 U4	UnsolvedTargets.areaInequalities	math/UnsolvedTargets.lean	hrt-inequalities
 U5	UnsolvedTargets.toricCodeThreshold	math/UnsolvedTargets.lean	toric-code-threshold
-U6	Theory.KitaevStrict.first_zero_target	math/KitaevStrict.lean	Bounds on the first zero of the Kitaev chain’s energy density
+U6	Theory.KitaevStrict.first_zero_target	physics/KitaevStrict.lean	Bounds on the first zero of the Kitaev chain’s energy density
 U7	UnsolvedTargets.atomicScattering	math/UnsolvedTargets.lean	atomic-radiative-decay
 U8	UnsolvedTargets.depolarizing	math/UnsolvedTargets.lean	depolarizing-capacity
 U9	UnsolvedTargets.manyCopyNonlocality	math/UnsolvedTargets.lean	many-copy-nonlocality
 U10	UnsolvedTargets.boundaryCode	math/UnsolvedTargets.lean	bulk-boundary-stress-matching
 U11	UnsolvedTargets.mooreReadGap	math/UnsolvedTargets.lean	moore-read-gap
 U12	UnsolvedTargets.hubbardDWaveOrder	math/UnsolvedTargets.lean	hubbard-d-wave-order
-U13	UnsolvedTargets.criticalIsing	math/UnsolvedTargets.lean	critical-3d-ising-limit
+U13	UnsolvedTargets.criticalIsing	physics/UnsolvedTargets.lean	critical-3d-ising-limit
 U14	UnsolvedTargets.continuousSpinScattering	math/UnsolvedTargets.lean	continuous-spin-scattering
 U15	UnsolvedTargets.ikktDirections	math/UnsolvedTargets.lean	ikkt-three-extended-directions
-U16	UnsolvedTargets.bfssThermalEnergy	math/UnsolvedTargets.lean	bfss-thermal-energy
+U16	UnsolvedTargets.bfssThermalEnergy	physics/UnsolvedTargets.lean	bfss-thermal-energy
 U17	UnsolvedTargets.qed	math/UnsolvedTargets.lean	qed-uv-completion
 U18	UnsolvedTargets.yangMillsGap	math/UnsolvedTargets.lean	yang-mills-gap
-U19	UnsolvedTargets.protonDecayFormFactor	math/UnsolvedTargets.lean	proton-decay-form-factor
+U19	UnsolvedTargets.protonDecayFormFactor	physics/UnsolvedTargets.lean	proton-decay-form-factor
 U20	UnsolvedTargets.qcd	math/UnsolvedTargets.lean	qcd-confinement
 U21	UnsolvedTargets.cosmologicalHorizon	math/UnsolvedTargets.lean	cosmological-horizon
 U22	UnsolvedTargets.evaporationForced	math/UnsolvedTargets.lean	black-hole-evaporation-unitarity
@@ -511,6 +511,6 @@ U26	UnsolvedTargets.lightestScalarGlueball	math/UnsolvedTargets.lean	lightest-sc
 U27	UnsolvedTargets.confiningStringForce	math/UnsolvedTargets.lean	confining-string-force
 U28	UnsolvedTargets.planarWilsonExpansion	math/UnsolvedTargets.lean	planar-wilson-expansion
 U29	UnsolvedTargets.massiveAdjointDecoupling	math/UnsolvedTargets.lean	massive-adjoint-decoupling
-U30	UnsolvedTargets.selfDualScalarMaximum	math/UnsolvedTargets.lean	self-dual-scalar-maximum
-U31	UnsolvedTargets.adsBlackHoleDegeneracy	math/UnsolvedTargets.lean	ads-black-hole-degeneracy
+U30	UnsolvedTargets.selfDualScalarMaximum	physics/UnsolvedTargets.lean	self-dual-scalar-maximum
+U31	UnsolvedTargets.adsBlackHoleDegeneracy	physics/UnsolvedTargets.lean	ads-black-hole-degeneracy
 U32	UnsolvedTargets.nonlinearAdSConcentration	math/UnsolvedTargets.lean	nonlinear-ads-concentration

@@ -2,7 +2,7 @@ import physics.TorusReadings
 import math.NeutralSpectrum
 import math.GaugeCurvature
 import math.EinsteinFrame
-import math.LeadingOperators
+import physics.LeadingOperators
 import math.DiracVariation
 import physics.HeavySector
 

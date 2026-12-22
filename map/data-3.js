@@ -192,7 +192,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       math: "\\begin{gathered}U(2\\pi)=(-1)^{n(\\ell)}I \\\\ \\varepsilon=(-1)^{n(\\ell)}\\quad\\text{for a local field test}\\end{gathered}",
       notation: "The unique particle label is \\(\\ell\\). For massive spin \\(j\\) or helicity \\(h\\), \\(n=2j\\) or \\(2|h|\\). For continuous spin only the full turn is asserted.",
       related: ["particle-representation-equivalence","general-spin-statistics"],
-      mainProof: "math/ParticleExchange:Theory.ParticleExchange.classified" },
+      mainProof: "physics/ParticleExchange:Theory.ParticleExchange.classified" },
     { id: "free-dirac-evolution", k: "pr", r: 13, c: 4.79, l: "A self-adjoint|Dirac operator", n: "Free Dirac operator", t: "The free Dirac operator on smooth compactly supported spinors is essentially self-adjoint", s: "Quantum matter",
       x: "The closure of the minimal operator gives the self-adjoint free Hamiltonian, with smooth compactly supported spinors as a core.",
       math: "\\begin{gathered}H_0=im\\gamma^0+i\\gamma^0\\gamma^j\\partial_j \\\\ \\mathcal D(H_0)=C_c^\\infty(\\mathbb R^3,\\mathbb C^4) \\\\ \\overline{H_0}^{\\,*}=\\overline{H_0}\\end{gathered}",
@@ -313,7 +313,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       notation: "\\(L\\) counts spatial links, \\(\\beta\\) is the lattice coupling parameter and \\(w^{(n)}\\) replaces each time step in the word \\(w\\) by \\(n\\) steps. \\(W\\) and \\(F\\) denote the lattice and fermion vacuum amplitudes.",
       g: "The fermion lives in the odd sector. Mode \\(m\\ge1\\) acquires the factor \\(e^{\\tau(1-m^2)/2}\\) per step.",
       related: ["wilson-lattice","euclidean-reconstruction","torus-cover-expansion"],
-      mainProof: "math/EuclideanWordSU2Fermion:Theory.EuclideanWord.Fermion.lattice_fermion" },
+      mainProof: "physics/EuclideanWordSU2Fermion:Theory.EuclideanWord.Fermion.lattice_fermion" },
     { id: "torus-cover-expansion", k: "pr", r: 24, c: 7.07, l: "Gauge theory and|torus covers", n: "Connected torus covers", t: "The large-N log partition function of SU(N) on a torus counts connected covers", s: "Gauge theory",
       x: "For two-dimensional Yang–Mills theory on a torus, the large-rank limit has a convergent expansion over connected finite covers. Each cover contributes an area weight divided by its number of symmetries over the torus.",
       math: "\\begin{gathered}\\lim_{N\\to\\infty}\\log Z_{\\mathrm{SU}(N)}(t) \\\\ =2\\sum_{[p]}\\frac{e^{-t\\deg(p)/2}}{|\\operatorname{Deck}(p)|},\\qquad t>0\\end{gathered}",
@@ -339,5 +339,5 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       notation: "Here \\(2\\le\\kappa\\le4\\) and \\(|\\Lambda|,|k|\\le0.01\\). The scale factor starts at one and satisfies \\((a')^2=(\\kappa(18a+7)/25+\\Lambda a^4)/3-ka^2\\) on the expanding branch. Proper time starts at zero with \\(\\tau'=a\\).",
       g: "The two fits may use different event times. Each uses one time in each of \\([1,2]/32\\), \\([3,4]/32\\) and \\([5,6]/32\\). One finite \\(C>0\\) works for every pair of fits.",
       related: ["orbit-metric","stationary-clock-test"],
-      mainProof: "math/ThreeConstantRecovery:Theory.ExpandingHistory.solution" }
+      mainProof: "physics/ThreeConstantRecovery:Theory.ExpandingHistory.solution" }
 ]);

@@ -11,7 +11,6 @@ noncomputable section
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
  [CompleteSpace H]
 open ContinuousLinearMap
-
 omit [CompleteSpace H] in
 theorem reflects {T : H →L[ℂ] H} (ht : T^2 = 1) (u : H) : T (T u) = u := by
   rw [← mul_apply_eq_comp,← pow_two,ht,one_apply_eq_self]
@@ -51,14 +50,6 @@ theorem expectation (h : IsCHSHTuple P Q R S) (v : H) :
     mul_apply_eq_comp,inner_sub_right,inner_add_right,
     move P h.A₀_sa,move Q h.A₁_sa,add_re,sub_re]
   rfl
-
-theorem certify {v : H} {δ : ℝ} (h : IsCHSHTuple P Q R S) (hv : ‖v‖ = 1)
-    (hq : 2*√2 - (⟪v,(P*R + P*S + Q*R - Q*S) v⟫_ℂ).re ≤ δ) :
-    ∃ u, Certified (alice h) (bob h) v u (bound δ) := by
-  rw [← expectation h] at hq
-  obtain ⟨u,_,z⟩ := robust (separated h) hv hq
-  exact ⟨u,z⟩
-
 
 end
 end Theory.Rigidity

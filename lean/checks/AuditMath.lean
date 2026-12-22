@@ -15,6 +15,15 @@ private def physicalName (n : Name) : Bool :=
   let n := privateToUserName n
   (`Theory.Axioms).isPrefixOf n || (`Theory.ExperimentalConditions).isPrefixOf n
 
+-- Section parameters occur as binders in the compiled type. Check private
+-- definitions too, while skipping Lean's internal auxiliary declarations.
+private def fixedScalar (ci : ConstantInfo) : Bool := Id.run do
+  if ci.isTheorem || ci.type.isForall || (privateToUserName ci.name).isInternal then
+    return false
+  let some ty := ci.type.getAppFn.constName? | return false
+  return #[`Nat, `Int, `Rat, `Real, `Complex, `NNReal, `ENNReal, `EReal,
+    `ENat, `NNRat, `Float].contains ty
+
 run_cmd do
   let env ← getEnv
   let allowed : Array (String × Name) := #[
@@ -36,6 +45,8 @@ run_cmd do
       if seen.contains n then continue
       seen := seen.insert n
       if ci.isAxiom then throwError "Axiom declared in {m} by {n}"
+      if fixedScalar ci then
+        throwError "Fixed numerical definition {n} in {m} belongs in physics"
       if physicalName n then
         throwError "Physical premise declared inside {m} by {n}"
       for d in ci.getUsedConstantsAsSet do

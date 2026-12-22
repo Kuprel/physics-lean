@@ -1,5 +1,5 @@
 import math.NullCoherentDomain
-import math.NullChargeIdentity
+import math.NullIntegratedVariation
 
 /-!
 # Section estimates under superposition
@@ -16,8 +16,6 @@ open LightFront ScalarPlane
 open scoped ClosedSubmodule
 
 namespace LinearDomain
-
-variable {C : Cut} {x : Space C} {ℏ : ℝ}
 
 variable {T R : ℝ → ℂ → ℝ}
 
@@ -41,20 +39,6 @@ theorem Bounds.mul (h : Bounds T) (r : ℝ) :
 
 def density (z : ℂ) (A t : ℝ) (T : ℝ → ℂ → ℝ) (p : ℝ × ℂ) :=
   2*π*((p.1-Core.offset z A t p.2) * T p.1 p.2)
-
-theorem on_disk (h : ∀ y, SmoothAt x ℏ y) (m : ℝ) (z : ℂ) (A t : ℝ) :
-    (fun p : ℝ × ℂ => generator x (Disk.region z A) ℏ m t p.1 p.2) =ᵐ[volume]
-      density z A t (stress x ℏ) := by
-  have a : ∀ᵐ y ∂(volume : Measure ℂ), y ∈ Disk.disk z A → y ∈ interior (Disk.disk z A) :=
-    (ae_restrict_iff' measurableSet_closedBall).mp (ae_interior z A)
-  rw [Measure.volume_eq_prod ℝ ℂ]
-  filter_upwards [Measure.quasiMeasurePreserving_snd (μ:=volume) (ν:=volume) |>.ae a] with p hp
-  apply generator_eq _ m t (Core.offset z A t p.2) (h p.2)
-  by_cases d : p.2 ∈ Disk.disk z A
-  · rw [Core.offset,indicator_of_mem d]
-    exact inside C z A (hp d) t
-  rw [Core.offset,indicator_of_notMem d]
-  exact outside C z A d t
 
 end LinearDomain
 

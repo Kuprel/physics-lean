@@ -1,4 +1,5 @@
 import math.EventFiniteObstruction
+import physics.EventSurveyDecision
 
 /-!
 # What no finite set of normal clock readings determines in the halo model

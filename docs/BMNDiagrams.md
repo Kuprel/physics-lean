@@ -13,7 +13,7 @@ $$
 \boxed{\beta=4\sum_{n=1}^\infty\frac1{n^3}=4\zeta(3).}
 $$
 
-The [comparison theorem](../lean/math/BMNDiagramPrediction.lean)
+The [comparison theorem](../lean/physics/BMNDiagramPrediction.lean)
 uses that result to predict the energy. For example, on five sites
 the fourth coefficient above the free energy is $-920-128\zeta(3)$
 in powers of $\lambda/(16\pi^2)$. On [four sites](BMNWrapping.md)

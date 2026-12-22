@@ -1,5 +1,5 @@
-import math.BMNFourExample
-import math.BMNWrapWorldsheet
+import physics.BMNFourExample
+import physics.BMNWrapWorldsheet
 
 /-! # A length threshold for the fourth-order energy test -/
 namespace CheckBMNFour

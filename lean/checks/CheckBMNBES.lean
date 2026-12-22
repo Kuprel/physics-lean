@@ -1,4 +1,4 @@
-import math.BMNBESIdentification
+import physics.BMNBESIdentification
 
 /-! # Tests of the coupling-dependent dressing phase for one pair -/
 namespace CheckBMNBES

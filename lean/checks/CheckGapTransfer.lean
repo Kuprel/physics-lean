@@ -1,6 +1,6 @@
 import checks.CheckGapDirectional
 import checks.CheckGapSignal
-import math.ChargeExclusion
+import physics.ChargeExclusion
 
 /-!
 # From the energy-density field to the full physical spectrum

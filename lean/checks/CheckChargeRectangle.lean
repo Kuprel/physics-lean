@@ -1,4 +1,4 @@
-import math.ChargeRectangle
+import physics.ChargeRectangle
 
 set_option autoImplicit false
 

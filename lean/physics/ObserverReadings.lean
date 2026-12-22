@@ -1,5 +1,5 @@
 import math.ObserverReadings
-import math.SectorLabels
+import physics.SectorLabels
 import physics.SampleBounds
 import physics.WindowEnergy
 

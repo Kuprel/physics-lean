@@ -1,5 +1,5 @@
 import checks.CheckEnergyGrowth
-import math.DampedClass
+import physics.DampedClass
 
 /-!
 # Spectral data of the rescaled Wilson energy

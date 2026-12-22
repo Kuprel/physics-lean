@@ -23,7 +23,8 @@ run_cmd do
     if let tag :: decl :: file :: _ := row.splitOn "\t" then
       if ["A", "C", "M", "P", "U"].any (fun p => tag.startsWith p) then
         selected := selected.insert decl
-      if tag.startsWith "U" && file == "math/UnsolvedTargets.lean" then
+      if tag.startsWith "U" &&
+          (file == "math/UnsolvedTargets.lean" || file == "physics/UnsolvedTargets.lean") then
         targets := targets.insert decl
   let output ← match ← IO.getEnv "MAP_OUTPUT" with
     | none => pure none

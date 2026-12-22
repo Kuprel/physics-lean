@@ -1,6 +1,6 @@
 import checks.CheckEnergyShellLaw
-import CheckStrictMass
-import math.EnergyFields
+import CheckStrictMassValues
+import physics.EnergyFields
 import math.RadialShellQuotient
 
 /-!

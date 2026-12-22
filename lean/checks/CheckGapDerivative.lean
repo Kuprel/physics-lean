@@ -1,5 +1,6 @@
 import checks.CheckGapCost
 import math.ChargeSlope
+import physics.BulkDistribution
 
 /-!
 # The derivative of a translated field on the common domain

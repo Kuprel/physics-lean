@@ -38,22 +38,6 @@ theorem share_ok {F : Flash Halo.model} (q : 6 ≤ F.s) (v : 16 ≤ F.o) :
 
 def inner := station 16 le_rfl
 def outer := station 24 (by norm_num)
-def shell : ℝ × ℝ := (3497/6720,3497/53760)
-
-theorem shell_value :
-    (total Halo.factor inner outer,average Halo.factor inner outer) = shell := by
-  rw [← answer Halo.dominant]
-  norm_num [shell,pair,mean,change,mass,radius,conclusion,Sparse.result,
-    Flash.x,inner,outer,station,Halo.factor,Halo.d,Halo.e,Halo.model,Halo.f]
-
-theorem observe {W : Set (ℝ × ℝ)} (h : W ∈ 𝓝 shell) :
-    ∀ᶠ j in atTop, ∃ (z : Reports) (ε : ℝ), Ends Halo.factor inner outer j z ∧ 0 < ε ∧
-      ∀ y : Reports, max (dist y.1 z.1) (dist y.2 z.2) < ε → Forces W j y := by
-  rw [← shell_value] at h
-  exact ninety_six Halo.dominant
-    (available Halo.dominant (share_ok (F:=inner) le_rfl le_rfl))
-    (available Halo.dominant (share_ok (F:=outer) le_rfl (by norm_num [outer,station])))
-    (by norm_num [inner,outer,station]) h
 
 end
 end Theory.EventGeometry.Spherical.Radial.AxisSurvey.Matter

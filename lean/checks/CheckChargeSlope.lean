@@ -1,4 +1,5 @@
 import math.ChargeSlope
+import physics.BulkState
 
 set_option autoImplicit false
 

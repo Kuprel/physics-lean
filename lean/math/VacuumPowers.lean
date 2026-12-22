@@ -47,11 +47,5 @@ theorem vacuum_modular (ha : Standard M a) (x : H) :
   rw [inner_conj_symm,inner_conj_symm] at e
   exact e.symm
 
-theorem identify (ha : Standard M a) (F : Stone.Flow H)
-    (h : ∀ x y, VacuumAlgebra.modular a M x y → Imaginary F x y) (t : ℝ) :
-    (flow M a a).U t = F.U t :=
-  ImaginaryTime.unique (implements ha ha)
-    (show Implements F (C M a a) from fun x => h _ _ (vacuum_modular ha x)) t
-
 end
 end Theory.RelativeGraph.Resolvent

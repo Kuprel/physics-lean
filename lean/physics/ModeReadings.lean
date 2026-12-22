@@ -1,4 +1,4 @@
-import math.ModeReadings
+import physics.ModeReadingsModel
 import physics.Axioms
 import physics.ExperimentalConditions
 import physics.TaggedReadings

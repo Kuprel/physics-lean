@@ -11,7 +11,6 @@ fixed time box, including its faces.
 -/
 namespace Theory.SignalWindow
 open MeasureTheory Complex
-open SmearFourth (Weak)
 open SectionDecay (Tests Times q)
 open SchwingerWindows (Window)
 open SchwingerMoving (Space)
@@ -19,7 +18,6 @@ open SchwingerProfiles (Gaps)
 open SchwingerMultitime (translate displaced)
 open TimeGaps (Points gaps)
 open SharpAnalytic (tube)
-open SignalTube (cumulant)
 open HeatWords (domain)
 open FiniteTube (axis)
 noncomputable section

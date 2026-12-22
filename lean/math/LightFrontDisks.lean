@@ -1,4 +1,4 @@
-import math.LightFrontAlgebra
+import math.LightFrontWeyl
 import math.ShrinkingPatch
 
 /-!

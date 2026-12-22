@@ -33,11 +33,6 @@ theorem base_limit (hx : Tendsto X l (𝓝 x)) (hw : Tendsto W l (𝓝 w)) (hp :
   simp only [Bethe.response,zero_mul,add_zero]
   exact b.mul ((Bethe.atan_slope.tendsto _).comp ((hx.mul (hw.sub_const 1)).mul b))
 
-theorem response_limit (hh : Tendsto H l (𝓝 h)) (hx : Tendsto X l (𝓝 x))
-    (hw : Tendsto W l (𝓝 w)) (hp : 1 ≤ w) (hs : sinc x ≠ 0) :
-    Tendsto (fun i => response (H i) (X i) (W i)) l (𝓝 (response h x w)) :=
-  (base_limit hx hw hp).add (extra_limit hh hx hw (zero_lt_one.trans_le hp) hs)
-
 theorem sinc_even {j : ℕ} (hj : 0 < j) (m : ℕ) (he : j = 2*m) :
     sinc ((j:ℝ)*(π/2)) = 0 := by
   have a : (j:ℝ)*(π/2) = m*π := by rw [he]; push_cast; ring

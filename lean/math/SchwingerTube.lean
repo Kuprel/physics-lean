@@ -1,5 +1,7 @@
 import math.SchwingerUniqueness
-import math.ChainLaw
+import math.ChainTube
+import math.FiniteCutoff
+import math.FiniteIdentity
 
 /-!
 # Polynomial continuation of finite correlations
@@ -14,7 +16,7 @@ open FiniteTube (axis Bound)
 open FiniteIdentity (Distribution Moments Represents)
 open SchwingerUniqueness (Regular FullSupport)
 open HeatWords (domain)
-open SmearFourth (Weak)
+
 noncomputable section
 variable {ι : Type} [Fintype ι]
   {W V : (ι → ℂ) → ℂ} {M N : Moments ι}
@@ -93,13 +95,6 @@ theorem Continues.delay (a : Continues M) {r : ι → ℝ} (p : ∀ i, 0 ≤ r i
     ring
   rw [u]
   exact e _ (fun i => add_pos_of_pos_of_nonneg (q i) (p i))
-
-theorem chain {t : ℝ} (ht : Weak t) (j : ι) (v u : FieldProducts.Packet)
-    (w : List (ScalarChain.Slab ι)) : Continues (ChainTube.moment ht j v u w) := by
-  let A := ScalarTransfer.build ht
-  obtain ⟨d,h⟩ := ChainTube.family A j v u w
-  exact ⟨ChainTube.continuation A j v u w,⟨ChainTube.holomorphic A j v u w,
-    d,FiniteTube.growth h⟩,ChainTube.euclidean A j v u w⟩
 
 omit [Fintype ι] in
 theorem axis_mem {s : ι → ℝ} (p : ∀ i, 0 < s i) : axis s ∈ domain ι :=

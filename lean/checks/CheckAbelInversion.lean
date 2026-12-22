@@ -1,4 +1,4 @@
-import math.AbelInversion
+import physics.AbelInversion
 
 set_option autoImplicit false
 

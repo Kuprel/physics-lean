@@ -29,19 +29,5 @@ theorem circular {G : Exterior} {U V : Factor G} {F : Flash G}
     congr
   rw [r]
 
-variable {ι : Type*} [Fintype ι] (S : ι → Shot Halo.model)
-
-theorem all_times {δ y : ℝ} (d : 0 < δ) (a : 77/1280 ≤ y) :
-    ∃ V : Base, Clocks.Isolated V ∧ Fits S V ∧
-      (∀ r, |V.D r - Halo.factor.D r| < δ) ∧
-      (∀ i, Indistinguishable V Halo.factor (S i).flash) ∧
-      Indistinguishable V Halo.factor Halo.pulse ∧
-      radial V = 401/640 ∧ V.pressure 20 = Halo.factor.pressure 20 ∧ V.density 20 = y := by
-  obtain ⟨V,h,g,c,e,v,p,r⟩ := sharp S d a
-  have b : V.D 20 = Halo.factor.D 20 := by
-    exact mul_right_cancel₀ (show Halo.model.F (20^2) ≠ 0 by
-      norm_num [Halo.model,Halo.f]) (v.trans original.1.symm)
-  exact ⟨V,h,g,c,fun i => circular (e i),circular b,v,p,r⟩
-
 end
 end Theory.EventGeometry.Crossing

@@ -1193,7 +1193,7 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
   - Honest limit: this is SU(2) only. SU(N) for N ≥ 3 has conjugacy classes with several angles.
 - **7k: SU(2) as a free fermion (done 2026-12-20).** One file, installed and imported in `All.lean` after
   `math.EuclideanWordSU2Links`.
-  - `lean/math/EuclideanWordSU2Fermion.lean`, namespace `Theory.EuclideanWord.Fermion`, imports
+  - `lean/physics/EuclideanWordSU2Fermion.lean`, namespace `Theory.EuclideanWord.Fermion`, imports
     `math.EuclideanWordWinding` and `math.EuclideanWordSU2Links`. Everything lives on row 7i's space
     `Lp ℂ 2 (windStep τ hτ).μ` and is parametrized by `hτ : 0 < τ` (τ implicit) so the types match 7i's.
     - `haar_regular` (local instance: `(μ𝕋).Regular`, via `show (addHaarMeasure ⊤).Regular`), which makes
@@ -1234,7 +1234,7 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
   - Honest limit: SU(2) only, on a spatial circle, and a restatement of the known continuum theory. U(N) as N free
     fermions (Karlin–McGregor determinants of winding kernels) and the large-N droplet are open.
 - **7l: U(N) on a torus at large N is free strings (done 2026-12-20).** Gross and Taylor's leading order, for all
-  t > 0. One file, installed and imported in `All.lean` after `math.EuclideanWordSU2Fermion`.
+  t > 0. One file, installed and imported in `All.lean` after `physics.EuclideanWordSU2Fermion`.
   - `lean/math/EuclideanWordStrings.lean`, namespace `Theory.EuclideanWord.Strings`, imports only
     `math.EuclideanWordWinding`.
     - Definitions: `Weight N` (antitone `Fin N → ℤ`), `casimir N w = Σ_i w_i(w_i + N − 1 − 2i)` and

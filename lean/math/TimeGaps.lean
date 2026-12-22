@@ -10,14 +10,12 @@ Reflecting one block therefore puts a full unit between the two blocks.
 -/
 namespace Theory.TimeGaps
 open SectionDecay SliceMaps SlicePath SliceRun
-open ScalarHamiltonian (K)
-open ScalarTransfer (Model)
-open SmearFourth (Weak)
+
 open SliceChain (fill)
 open HeatWords (domain)
 open Complex
 noncomputable section
-variable {k : ℕ} {t : ℝ} {ht : Weak t}
+variable {k : ℕ} {t : ℝ}
 
 abbrev Points (k : ℕ) := Fin k → ℂ
 
@@ -67,11 +65,6 @@ theorem origin {p : ℂ} {z : Points k} (h : gaps p z ∈ domain (Fin k)) (g : P
     Origin p (sequence z g) := by
   rw [Origin,diff_list,← decode]
   exact regular h _
-
-theorem identify (A : Model ht) {p : ℂ} {z : Points k} (h : gaps p z ∈ domain (Fin k))
-    (g : Profiles k) : ket A p (sequence z g) = operator A some h g := by
-  rw [ket,diff_list,← decode,run_decode A h]
-  rfl
 
 def speed (i : Fin k) : ℝ := i.val + 1/2
 

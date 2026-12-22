@@ -1,4 +1,7 @@
-import math.ThreePacketBoundary
+import math.ThreePackets
+import math.PacketMoments
+import math.TubeGrowth
+import math.TubeEdge
 
 /-!
 # The two-time scalar boundary is fixed by the Euclidean moments
@@ -115,31 +118,6 @@ theorem relation {ι : Type} (s : Finset ι) (c : ι → ℂ)
       exact add (scale _ (a i)) ih
   exact unique (k s) b (fun x y p q => by
     simpa only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using e x y p q)
-
-open ThreePackets
-open FieldProducts (Packet)
-open SmearFourth (Weak)
-variable {t d : ℝ} (ht : Weak t) (u m v : Packet)
-
-def data (d : ℝ) : Moments := fun s r => (moment ht u m v d s r : ℂ)
-
-theorem realize (A : ScalarTransfer.Model ht) (b : 0 < d) (h : Fits m d) :
-    ∃ L : Distribution, Represents (data ht u m v d) L ∧
-      ∀ p : Test, Tendsto (pairing (slice (ScalarTube.continuation A u m v b h)) p)
-        (𝓝[>] 0) (𝓝 (L p)) := by
-  obtain ⟨a,e,g⟩ := ScalarTube.reconstruction A u m v b h
-  obtain ⟨L,j⟩ := ThreePacketBoundary.boundary A u m v b h
-  have k (p : Test) : Tendsto (pairing (slice (ScalarTube.continuation A u m v b h)) p)
-      (𝓝[>] 0) (𝓝 (L p)) := by
-    unfold pairing slice
-    simp_rw [coords]
-    exact j p
-  exact ⟨L,⟨_,a,e,fun p _ => SchwartzEdge.integrable (family a g) p,k⟩,k⟩
-
-theorem canonical (b : 0 < d) (h : Fits m d) :
-    ∃! L : Distribution, Represents (data ht u m v d) L := by
-  obtain ⟨L,a,_⟩ := realize ht u m v (ScalarTransfer.build ht) b h
-  exact ⟨L,a,fun _ j => unique j a (fun _ _ _ _ => rfl)⟩
 
 end
 end Theory.PacketUniqueness

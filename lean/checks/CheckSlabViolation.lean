@@ -1,4 +1,4 @@
-import math.SlabViolation
+import physics.SlabViolation
 
 set_option autoImplicit false
 

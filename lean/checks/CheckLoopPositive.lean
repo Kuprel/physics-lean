@@ -1,6 +1,6 @@
 import checks.CheckLoopBond
 import checks.CheckWilsonVolume
-import CheckCutoff
+import CheckCutoffValues
 import math.CreutzLimit
 
 /-!

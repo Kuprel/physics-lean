@@ -120,7 +120,6 @@ theorem transfer (f h : C(Configuration g (C.period m * C.denominator N),ℂ)) :
 def displacedPair (z : Offset (C.period m * C.denominator N)) (w : Raw C) (i j : ℕ) :=
   innerAt C.haar (C.beta N m) (insertionDelta D N m k i w)
     ((insertionDelta D N m k j w).comp (shifted g z.val))
-
 include hw in
 theorem move (z : Offset (C.period m * C.denominator N)) (i j r : ℕ) :
     displacedPair D N m k z w (i+r) j = displacedPair D N m k z w i (j+r) := by
@@ -134,7 +133,6 @@ theorem move (z : Offset (C.period m * C.denominator N)) (i j r : ℕ) :
   simp only [ContinuousMap.comp_apply,shifted_comm U (delta C N m (k*r))]
 
 variable (p : ℕ → ℕ) (b : ℕ × ℕ) (c : WilsonTrajectory B C)
-
 include hw c in
 theorem increment_norm (i : ℕ) (a : Visible C w k (p b.1) b.2)
     (h : i ≤ horizon C k (p b.1)) :
@@ -152,7 +150,6 @@ theorem increment_norm (i : ℕ) (a : Visible C w k (p b.1) b.2)
   unfold innerAt f insertionDelta
   rw [WilsonPairing.sub_left,WilsonPairing.sub_right,WilsonPairing.sub_right]
   rfl
-
 include hw c in
 theorem middle (z : Offset (C.period (p b.1) * C.denominator b.2)) (n : ℕ)
     (a : Visible C w k (p b.1) b.2) (h : n ≤ horizon C k (p b.1)) :
@@ -173,7 +170,6 @@ theorem zero_translate (f : C(Configuration g l,ℂ)) : f.comp (shifted g 0) = f
   funext e
   change U (e.1+0,e.2) = _
   rw [add_zero]
-
 include hw c in
 theorem middle_zero (n : ℕ) (a : Visible C w k (p b.1) b.2)
     (h : n ≤ horizon C k (p b.1)) :
@@ -192,21 +188,9 @@ abbrev Plane (b : ℕ × ℕ) := Spatial.Offset
 def response (b : ℕ × ℕ) (n : ℕ) (z : M.Plane b) :=
   Spatial.displacedPair M.data.lattice b.2 (M.data.periods b.1) 1 z M.probe (2*n) 0
 
-theorem response_max :
-    ∀ᶠ b in latticeLimit, ∀ n, n ≤ M.room b →
-      M.response b n ⟨0,rfl⟩ = M.reading b n ∧
-        ∀ z, |M.response b n z| ≤ M.reading b n := by
-  filter_upwards [visible_eventually M.data.lattice M.data.trajectory M.data.increasing 1
-    M.probe_future] with b a
-  intro n e
-  exact ⟨Spatial.middle_zero M.data.lattice M.probe_future 1 M.data.periods b
-    M.data.trajectory n a e,fun z =>
-    Spatial.middle M.data.lattice M.probe_future 1 M.data.periods b M.data.trajectory z n a e⟩
-
 end MatchedModel
 
 end
 end WilsonPublicCheck
 
 #print axioms WilsonPublicCheck.Spatial.middle
-#print axioms WilsonPublicCheck.MatchedModel.response_max

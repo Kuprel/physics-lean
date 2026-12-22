@@ -1,6 +1,6 @@
 import math.SheetSignal
 import math.SignalBudget
-import math.ResetGlobal
+import physics.ResetGlobal
 
 /-!
 # Scope of the noisy light-sheet claim

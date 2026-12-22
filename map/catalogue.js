@@ -136,7 +136,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const { repo, lean, reader } = window.ProofLinks;
   // The TODO list can move independently of the checked proofs.
   const todo = repo + '/blob/main/todo.txt';
-  const targetURL = t => reader('math/UnsolvedTargets:UnsolvedTargets.' + t.target);
+  const targetURL = t => reader(t.targetFile.slice(5, -5) + ':UnsolvedTargets.' + t.target);
   function proofText(t) {
     if (t.statements) return `<ul class="proof-parts">${t.statements.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
     return t.parts ?
@@ -159,13 +159,13 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       <details${focus ? ' open' : ''}><summary>${esc(t.title)}</summary><p>${esc(t.text)}</p></details>${row}</article>`;
   }
   // Names remain searchable even when a result no longer has a numbered box.
-  const archived = window.MapIds.archived;
-  const titles = new Map(Object.entries(archived).map(([id, [ref, title]]) => [ref, { id, title }]));
-  for (const n of Object.values(byId)) if (n.mainProof) titles.set(n.mainProof, { id: n.id, title: n.t });
+  const { archived, theoremKey } = window.MapIds;
+  const titles = new Map(Object.entries(archived).map(([id, [ref, title]]) => [theoremKey(ref), { id, title }]));
+  for (const n of Object.values(byId)) if (n.mainProof) titles.set(theoremKey(n.mainProof), { id: n.id, title: n.t });
   function theoremRow([ref, line, steps, ids]) {
     const url = lean(ref.split(':')[0] + '.lean', line, window.MAP_THEOREM_AUDIT?.snapshot);
     const relation = steps < 0 ? 'No listed path' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
-    const title = titles.get(ref)?.title;
+    const title = titles.get(theoremKey(ref))?.title;
     return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="View on GitHub">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)}</a><span>${relation}</span>
       <div>${ids.map(mapLink).join('')}<a href="${reader(ref)}">Read here</a></div></li>`;
   }
@@ -251,7 +251,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
           const label = isIndex ? labels[t[2] < 0 ? 2 : t[2] > 0 ? 1 : 0] : t.section;
           if (label !== select.value) return false;
         }
-        if (exact) return t[0] === exact;
+        if (exact) return theoremKey(t[0]) === theoremKey(exact);
         if (code && !id) {
           if (isIndex) return t[2] === 0 && t[3].some(key => byId[key].code === code);
           return byId[t.parent].code === code;
@@ -263,7 +263,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         }
         if (single && q === single.id) return t.id === q;
         if (!words.length) return true;
-        const namedResult = isIndex && titles.get(t[0]);
+        const namedResult = isIndex && titles.get(theoremKey(t[0]));
         if (namedResult && match(namedResult.title + ' ' + namedResult.id.replaceAll('-', ' '), words)) return true;
         return match(isIndex ? `${t[0]} ${t[3].map(id => byId[id].code + ' ' + id).join(' ')}` :
           [t.id, t.proofId, t.goals, t.title, t.parent, byId[t.parent].t, t.section, t.target, t.text, t.other?.text].join(' '), words);

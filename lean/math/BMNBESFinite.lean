@@ -47,16 +47,6 @@ theorem residual_eq (J n : ℕ) (hg : 0 ≤ g) (hx : x ∈ Ioo 0 (π/2)) :
       Bethe.alpha x (freq J g x) - phase (coupling J g) x (freq J g x) := by
   rw [residual_split,Bethe.residual_eq J n 0 hg hx,zero_mul,sub_zero]
 
-theorem residual_cont (J n : ℕ) (hg : 0 ≤ g) :
-    ContinuousOn (residual J n g) (Icc 0 (π/2)) := by
-  intro x hx
-  have w : ContinuousAt (freq J g) x := by unfold freq Bethe.band Bethe.waveNumber; fun_prop
-  have t : ContinuousAt (fun y => response (coupling J g) y (freq J g y)) x :=
-    response_limit tendsto_const_nhds tendsto_id w (freq_ge J hg x) (sinc_pos hx).ne'
-  apply ContinuousAt.continuousWithinAt
-  exact ((continuousAt_const.mul continuousAt_id).sub continuousAt_const).sub
-    ((continuousAt_id.mul (w.sub continuousAt_const)).mul t)
-
 theorem low (J : ℕ) (hn : 0 < n) (g : ℝ) : residual J n g 0 < 0 := by
   simpa [residual] using (show 0 < phaseSize n by unfold phaseSize; positivity)
 
@@ -71,12 +61,6 @@ theorem solution_iff (hn : 0 < n) (h : 2*n ≤ J) (g x : ℝ) :
   rintro ⟨⟨a,b⟩,z⟩
   exact ⟨a.lt_of_ne (by rintro rfl; exact (low J hn g).ne z),
     b.lt_of_ne (by rintro rfl; exact (high h g).ne' z),z⟩
-
-theorem finite_solution (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g) :
-    ∃ x, Solution J n g x := by
-  obtain ⟨x,hx,e⟩ := intermediate_value_Icc (by positivity : 0 ≤ π/2) (residual_cont J n hg)
-    (show (0:ℝ) ∈ Icc _ _ from ⟨(low J hn g).le,(high h g).le⟩)
-  exact ⟨x,(solution_iff hn h g x).mpr ⟨hx,e⟩⟩
 
 end
 end Theory.PlaneWave.BES

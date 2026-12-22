@@ -1,6 +1,7 @@
 import checks.CheckEnergyReadingLaw
 import CheckMassRate
 import math.EnergyEdge
+import physics.EnergyScalar
 
 /-!
 # The fitted mass edge for every matched energy correlation

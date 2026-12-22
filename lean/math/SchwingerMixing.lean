@@ -1,5 +1,7 @@
 import math.SchwingerSpatial
-import math.SchwingerAxioms
+import math.SchwingerPositive
+import math.SchwingerCluster
+import math.SchwingerSeparation
 
 /-!
 # Spatial clustering in the ordered-test Hilbert space
@@ -12,16 +14,16 @@ the total set of test vectors to the whole Hilbert space.
 namespace Theory.SchwingerMixing
 open Filter Topology
 open BulkDistribution (Plane)
-open SmearFourth (Weak)
+
 open SchwingerGrowth (Points Joint)
 open SchwingerBlocks (pair)
-open SchwingerFunctions (distribution)
+
 open SchwingerShift (source)
-open SchwingerSpace (space insertTest test Index Ω)
-open SchwingerSpatial (momentumFlow)
+open SchwingerSpace (Index)
+
 open scoped InnerProductSpace
 noncomputable section
-variable {k l : ℕ} {t : ℝ} (ht : Weak t) (hs : 2*t ≤ UniformClustering.radius)
+variable {k l : ℕ} {t : ℝ}
 
 section WeakLimit
 variable {E J : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -70,7 +72,6 @@ variable {E J : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Complete
 
 def Mix (V : Stone.Flow E) (o x y : E) :=
   Tendsto (fun s => ⟪x,V.U s y⟫_ℂ) atTop (𝓝 (⟪x,o⟫_ℂ * ⟪o,y⟫_ℂ))
-
 omit [CompleteSpace E] in
 theorem reverse (V : Stone.Flow E) (o x y : E) :
     Mix V o x y ↔ Tendsto (fun s => ⟪y,V.U (-s) x⟫_ℂ) atTop (𝓝 ⟪y,⟪o,x⟫_ℂ • o⟫_ℂ) := by
@@ -104,19 +105,6 @@ def reflect (P : Joint k) : Joint k :=
   SchwartzMap.compCLMOfContinuousLinearEquiv ℝ
     (ContinuousLinearEquiv.piCongrRight (fun _ : Fin k => PlaneReflection.θ)) P
 
-theorem initial (P : source k) (Q : source l) :
-    Tendsto (fun r => ⟪insertTest ht hs k P,(momentumFlow ht hs).U r (insertTest ht hs l Q)⟫_ℂ)
-      atTop (𝓝 ((distribution ht hs k (reflect P.val) : ℂ) * (distribution ht hs l Q : ℂ))) := by
-  conv_rhs => rw [← Complex.ofReal_mul]
-  refine ((Complex.continuous_ofReal.tendsto _).comp
-    (SchwingerCluster.cluster ht hs exchange (reflect P.val) Q.val)).congr fun r => ?_
-  have h := SchwingerSpatial.displaced P Q 0 r
-  change pair P.val (SchwingerSpatial.spatial r Q).val PlaneReflection.θ 0 =
-    pair (reflect P.val) Q.val id (FreeKernel.act exchange (r,0)) at h
-  exact ((congrArg (inner ℂ (insertTest ht hs k P)) (SchwingerSpatial.on_test ht hs r Q)).trans
-    ((SchwingerSpace.gram ht hs P (SchwingerSpatial.spatial r Q)).trans
-      (congrArg (fun F => (SchwingerFunctions.value t F : ℂ)) h))).symm
-
 section Factor
 variable {E J : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
@@ -138,7 +126,6 @@ theorem factor {a : J → E} (d : CyclicIsometry.Total a) (V : Stone.Flow E)
   unfold Mix
   rw [l,r,show A i * B o * (A o * B j) = A o * B o * (A i * B j) by ring,u,one_mul]
   exact h i j
-
 omit [CompleteSpace E] in
 theorem fixed_ray (V : Stone.Flow E) (o : E) (h : ∀ x y, Mix V o x y)
     (x : E) (e : ∀ r, V.U r x = x) : x = ⟪o,x⟫_ℂ • o := by
@@ -151,17 +138,6 @@ theorem fixed_ray (V : Stone.Flow E) (o : E) (h : ∀ x y, Mix V o x y)
   exact tendsto_nhds_unique tendsto_const_nhds p
 
 end Factor
-
-theorem cluster (x y : space ht hs) : Mix (momentumFlow ht hs) (Ω ht hs) x y :=
-  factor (SchwingerSpace.total ht hs) (momentumFlow ht hs) ⟨0,SchwingerSpace.unit⟩
-    (SchwingerSpace.normalized ht hs) (SchwingerSpatial.fixes ht hs)
-    (fun i : Index => (distribution ht hs i.1 (reflect i.2.val) : ℂ))
-    (fun i : Index => (distribution ht hs i.1 i.2.val : ℂ))
-    (fun i j => initial ht hs i.2 j.2) x y
-
-theorem only_vacuum (x : space ht hs) (e : ∀ r, (momentumFlow ht hs).U r x = x) :
-    x = ⟪Ω ht hs,x⟫_ℂ • Ω ht hs :=
-  fixed_ray (momentumFlow ht hs) (Ω ht hs) (cluster ht hs) x e
 
 theorem both_ends {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     (T V : Stone.Flow E) (o : E) (f : ∀ t, T.U t o = o) (h : ∀ x y, Mix V o x y)
@@ -177,14 +153,6 @@ theorem both_ends {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   have p := ((reverse V o y (T.U (-t) x)).mp (h _ _)).comp
     (tendsto_neg_atBot_atTop (G := ℝ))
   simpa only [Function.comp_def,neg_neg,inner_smul_right,e,mul_comm] using p
-
-theorem spacetime (x y : space ht hs) (u : ℝ) :
-    Tendsto (fun r => ⟪x,SchwingerSpatial.translate ht hs (u,r) y⟫_ℂ)
-      atTop (𝓝 (⟪x,Ω ht hs⟫_ℂ * ⟪Ω ht hs,y⟫_ℂ)) ∧
-    Tendsto (fun r => ⟪x,SchwingerSpatial.translate ht hs (u,r) y⟫_ℂ)
-      atBot (𝓝 (⟪x,Ω ht hs⟫_ℂ * ⟪Ω ht hs,y⟫_ℂ)) :=
-  both_ends (SchwingerClock.time ht hs) (momentumFlow ht hs) (Ω ht hs)
-    (SchwingerClock.fixed ht hs) (cluster ht hs) x y u
 
 end
 end Theory.SchwingerMixing

@@ -1,4 +1,4 @@
-import math.ChargeExclusion
+import physics.ChargeExclusion
 
 set_option autoImplicit false
 

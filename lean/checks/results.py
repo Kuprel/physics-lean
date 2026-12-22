@@ -19,6 +19,25 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "results.tsv"
 EVIDENCE = ROOT / "evidence.tsv"
 HEADERS = ["id", "declaration", "file", "note"]
+TARGET_FILES = ("math/UnsolvedTargets.lean", "physics/UnsolvedTargets.lean")
+
+# Stable IDs for results moved with their fixed numerical specializations.
+# check_selection still rejects any A, E or C dependency for these proofs.
+SPECIALIZATIONS = {
+    "M42": "physics/SectorLabels.lean",
+    "M43": "physics/ParticleExchange.lean",
+    "M79": "physics/TransferDecay.lean",
+    "M89": "physics/ChargedScalarField.lean",
+    "M94": "physics/EuclideanWordSU2Fermion.lean",
+    "M104": "physics/ThreeConstantRecovery.lean",
+    "M112": "physics/NullAreaEntropy.lean",
+    "U6": "physics/KitaevStrict.lean",
+}
+SPECIALIZED_EVIDENCE = {
+    ("U6", "physics/Kitaev457.lean"),
+    ("U6", "physics/KitaevRestoration.lean"),
+    ("U6", "physics/KitaevStrict.lean"),
+}
 
 
 @functools.lru_cache(None)
@@ -122,7 +141,7 @@ def physical_inputs():
 
 
 def is_open(tag, src):
-    return tag.startswith("U") and src == "math/UnsolvedTargets.lean"
+    return tag.startswith("U") and src in TARGET_FILES
 
 
 def is_result(tag, src):
@@ -174,7 +193,10 @@ def records():
                 if f"-- {tag} {note}\n" not in (ROOT / src).read_text(encoding="utf-8"):
                     raise ValueError(f"{tag} is missing its source label")
             else:
-                if layer(src) != ("M" if tag.startswith("U") else tag[0]):
+                if tag in SPECIALIZATIONS:
+                    if src != SPECIALIZATIONS[tag]:
+                        raise ValueError(f"Wrong specialization file for {tag}")
+                elif layer(src) != ("M" if tag.startswith("U") else tag[0]):
                     raise ValueError(f"{tag} is in the wrong layer")
                 kinds = {"theorem", "lemma"}
             line = location(src, name, kinds)
@@ -188,9 +210,9 @@ def records():
         if ids != list(range(1, len(ids) + 1)):
             raise ValueError(f"Number {prefix} identifiers consecutively starting at {prefix}1")
     # Closing a question must not change the numbers of other targets.
-    targets = (ROOT / "math/UnsolvedTargets.lean").read_text(encoding="utf-8")
-    active = set(re.findall(r"^-- (U[1-9]\d*) ", targets, re.M))
-    if active != open_tags:
+    active = [tag for file in TARGET_FILES for tag in re.findall(
+        r"^-- (U[1-9]\d*) ", (ROOT / file).read_text(encoding="utf-8"), re.M)]
+    if len(active) != len(open_tags) or set(active) != open_tags:
         raise ValueError("Register exactly the open questions in UnsolvedTargets.lean")
     if inputs:
         raise ValueError(f"Unregistered inputs {', '.join(inputs)}")
@@ -214,7 +236,7 @@ def evidence(results):
                 raise ValueError(f"Duplicate evidence for {tag} at {name}")
             seen.add((tag, name))
             if not re.fullmatch(r"(?:math|physics)/\w+\.lean", src) or (
-                    tag[0] in "MU" and layer(src) != "M"):
+                    tag[0] in "MU" and layer(src) != "M" and (tag, src) not in SPECIALIZED_EVIDENCE):
                 raise ValueError(f"Invalid evidence file for {tag} at {src}")
             line = location(src, name, {"theorem", "lemma"})
             if not line:

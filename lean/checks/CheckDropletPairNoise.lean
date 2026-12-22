@@ -1,4 +1,4 @@
-import math.DropletPairNoise
+import physics.DropletPairNoise
 
 set_option autoImplicit false
 

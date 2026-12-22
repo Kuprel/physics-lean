@@ -53,7 +53,7 @@ $$
 Z=\exp\!\left[-\pi\left(1+\frac{(1/486)^2-1/486}{4}\right)\right]\simeq0.04328367 .
 $$
 
-This local identity follows from the oscillator alone. The two reference laboratories add a geometric prediction. With exact inputs the [third orbit](../lean/math/EventNormalInference.lean) has $r=9$, $a=1/729$, $q=2/3$, $\sin^2\alpha=3/13$ and angular radius 28.70°–28.72°. A positive duration realizing both comparisons exists. The [uncertain version](../lean/math/EventNormalForecast.lean) gives the third row of the table. The [arrival experiment](FlashClocks.md) uses fresh probes at other endpoints to test propagation.
+This local identity follows from the oscillator alone. The two reference laboratories add a geometric prediction. With exact inputs the [third orbit](../lean/math/EventNormalInference.lean) has $r=9$, $a=1/729$, $q=2/3$, $\sin^2\alpha=3/13$ and angular radius 28.70°–28.72°. A positive duration realizing both comparisons exists. The [uncertain version](../lean/physics/EventNormalForecast.lean) gives the third row of the table. The [arrival experiment](FlashClocks.md) uses fresh probes at other endpoints to test propagation.
 
 ## From raw tables to a certificate
 

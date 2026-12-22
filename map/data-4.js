@@ -168,12 +168,12 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       src: ["miura2024","miura2025"],
       mathSteps: [
         ["The thermodynamic limit","math/KitaevLimit:Theory.KitaevLimit.ring_limit"],
-        ["The first zero and its lower bound","math/Kitaev457:Theory.Kitaev457.first_zero_gt_457"],
-        ["Restoration on a full interval","math/KitaevRestoration:Theory.KitaevStrict.zero_interval"],
-        ["Both strict bounds","math/KitaevStrict:Theory.KitaevStrict.first_zero_strict"]
+        ["The first zero and its lower bound","physics/Kitaev457:Theory.Kitaev457.first_zero_gt_457"],
+        ["Restoration on a full interval","physics/KitaevRestoration:Theory.KitaevStrict.zero_interval"],
+        ["Both strict bounds","physics/KitaevStrict:Theory.KitaevStrict.first_zero_strict"]
       ],
       related: ["pauli-exclusion","fock-commutator"],
-      mainProof: "math/KitaevStrict:Theory.KitaevStrict.first_zero_target" },
+      mainProof: "physics/KitaevStrict:Theory.KitaevStrict.first_zero_target" },
     { id: "leading-gravity-matter-action", k: "pr", r: 31, c: 13, l: "Effective|action", n: "Effective action", t: "A finite massive sector gives a controlled low-energy expansion for gravity and matter", s: "Charge and mass",
       x: "In the finite model, stability, allowed vertices and two detector comparisons identify the leading terms in the gravity and matter action. Eliminating the massive variables gives a unique solution and a quantitative remainder.",
       math: "\\begin{gathered}\\|A(t,s)-A_{\\rm lead}(t,s)\\| \\\\ \\le (t^5+s^3)\\sum_w\\|a_w\\|,\\quad 0\\le t,s\\le1\\end{gathered}",
@@ -193,7 +193,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       notation: "\\(J\\) is the Jacobi matrix and \\(S_A\\) the field entropy on a patch of area \\(A\\). Here \\(\\Delta_h^2s(0)=s(-h)+s(h)-2s(0)\\).",
       g: "The comparison bundle obeys geodesic deviation and starts with nonzero area and zero deformation. Take the upper limit in displacement first, then in patch area.",
       related: ["raychaudhuri","jacobson-einstein-equation","quantum-area-bound"],
-      mainProof: "math/NullAreaEntropy:Theory.NullStress.focusing" },
+      mainProof: "physics/NullAreaEntropy:Theory.NullStress.focusing" },
     { id: "ads-slice-geometry", k: "pr", r: 31, c: 8.21, l: "Geometry from|probabilities", n: "AdS slice geometry", t: "Scalar transition probabilities determine the equal-time AdS₅ geometry up to isometry", s: "Holography",
       x: "Compare two labelled families of normalized scalar packets at the same scaling dimension. Their pairwise transition probabilities agree exactly when a single isometry of the whole hyperbolic time slice takes every point in one family to its counterpart.",
       math: "\\begin{gathered}d_{ij}=\\operatorname{arcosh}\\!\\left(2 P_{ij}^{-1/(2\\Delta)}-1\\right) \\\\ P=P^{\\prime}\\iff \\exists T\\in\\operatorname{Isom}(\\mathbb H^4), \\\\ T u_i=u_i^{\\prime}\\quad\\text{for all }i\\end{gathered}",

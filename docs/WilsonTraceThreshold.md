@@ -186,7 +186,7 @@ spatial line integrals as \(F\). By the two-direction difference
 formula they have equal integrals with weight \(u\) on each compact
 positive interval. Differentiate to recover \(F\) pointwise.
 [AbelInversion](../lean/math/AbelInversion.lean) completes the proof,
-using [MassUnique](../lean/math/MassUnique.lean) for uniqueness.
+using [MassUnique](../lean/physics/MassUnique.lean) for uniqueness.
 
 The short-distance normalization now yields a statement about this
 measure without any assumed spectral formula. In the conventions above,

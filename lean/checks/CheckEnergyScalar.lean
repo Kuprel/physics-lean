@@ -1,4 +1,4 @@
-import math.EnergyScalar
+import physics.EnergyScalar
 
 set_option autoImplicit false
 

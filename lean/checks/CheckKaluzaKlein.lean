@@ -1,5 +1,6 @@
 import math.ChiralTraceLimit
 import math.LatitudeBasis
+import physics.ChiralNormalization
 
 /-!
 # Checks for the linearized scalar comparison

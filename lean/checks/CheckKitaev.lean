@@ -1,4 +1,4 @@
-import math.KitaevStrict
+import physics.KitaevStrict
 
 /-!
 # Check the Kitaev restoration bounds in isolation

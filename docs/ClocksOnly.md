@@ -21,7 +21,7 @@ $$
 \exp(-\pi\,5999/4800)\simeq 0.01971577 .
 $$
 
-The [two readings](../lean/math/EventClockMarker.lean) fix the vertical tidal coefficient to $1/1200$. In the example they select a unique radius of 20 in probe units. Now make a different comparison, starting a fresh probe at one light arrival and stopping it at the next arrival of the same winding direction. Compare the unshifted input with the negative position shift of the reference.
+The [two readings](../lean/physics/EventClockMarker.lean) fix the vertical tidal coefficient to $1/1200$. In the example they select a unique radius of 20 in probe units. Now make a different comparison, starting a fresh probe at one light arrival and stopping it at the next arrival of the same winding direction. Compare the unshifted input with the negative position shift of the reference.
 
 | Quantity withheld from the survey | Prediction at this receiver |
 |---|---:|
@@ -156,7 +156,7 @@ The [sharp ceiling](../lean/math/EventShellClocks.lean) on the inner area is $4\
 The main Lean names are `Radial.Clocks.Survey.reconstruction`, `Radial.Clocks.Survey.tensor`, `Radial.Clocks.example_selected` and `Radial.Shell.sharp` under `Theory.EventGeometry.Spherical`. From the [Lean project](../lean/) with its pinned dependencies, run
 
 ~~~sh
-lake build math.EventAreaGates math.EventClockMarker math.EventEchoEnergy math.EventEchoSource math.EventShellClocks math.EventClockMatter
+lake build math.EventAreaGates physics.EventClockMarker math.EventEchoEnergy math.EventEchoSource math.EventShellClocks math.EventClockMatter
 lake env lean -DautoImplicit=false -DwarningAsError=true checks/CheckClockArea.lean
 ~~~
 

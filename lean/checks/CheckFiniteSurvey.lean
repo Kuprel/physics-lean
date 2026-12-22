@@ -1,4 +1,4 @@
-import math.EventFiniteHalo
+import physics.EventFiniteHalo
 import math.EventTwelveProbabilities
 
 /-!

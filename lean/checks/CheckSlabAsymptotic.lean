@@ -1,6 +1,6 @@
 import checks.CheckSlabApplied
 import checks.CheckSlabScales
-import math.SlabPassage
+import physics.SlabPassage
 import math.CreutzLimit
 
 /-!

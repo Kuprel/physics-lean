@@ -1,7 +1,7 @@
 import checks.CheckTraceReading
 import checks.CheckTraceUV
 import checks.CheckTraceThreshold
-import math.AbelInversion
+import physics.AbelInversion
 
 /-!
 # The unique invariant-mass law of the selected stress trace

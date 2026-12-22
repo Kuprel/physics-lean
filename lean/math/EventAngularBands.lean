@@ -1,4 +1,4 @@
-import math.EventForty
+import math.EventSurveyBounds
 
 /-!
 # Outward degree bounds from exact inequalities for the squared sine
@@ -94,12 +94,6 @@ theorem ideal_degrees {α : ℝ} (p : α ∈ Ioo (0:ℝ) (π/2))
     (s : 194960367/1396912451 < sin α^2 ∧ sin α^2 < 1434702249/9814663397) :
     21.93 < degrees α ∧ degrees α < 22.48 :=
   degree_interval p ⟨s.1.le,s.2.le⟩ (by norm_num)
-    (by norm_num [lowTest]) (by norm_num [highTest])
-
-theorem Forty.degrees_bound {α : ℝ} (p : α ∈ Ioo (0:ℝ) (π/2))
-    (s : (forecastBand Forty.first Forty.second Forty.source).Holds (sin α^2)) :
-    21.50 < degrees α ∧ degrees α < 22.94 :=
-  degree_interval p ⟨(Forty.limits s).1.le,(Forty.limits s).2.le⟩ (by norm_num)
     (by norm_num [lowTest]) (by norm_num [highTest])
 
 end

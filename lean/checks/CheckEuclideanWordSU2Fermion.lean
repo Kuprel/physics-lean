@@ -1,4 +1,4 @@
-import math.EuclideanWordSU2Fermion
+import physics.EuclideanWordSU2Fermion
 
 /-!
 # Checks for the free fermion of the SU(2) theory

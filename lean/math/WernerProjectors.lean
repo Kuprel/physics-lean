@@ -96,7 +96,6 @@ theorem grouping {P : A → Q} (h : Projective P) :
     have e := congrArg (fun X : Q => X * P k) both
     simpa [Matrix.add_mul,h.orthogonal i k hik,h.orthogonal j k hjk] using e.symm
   simp [group,hik,hjk,zero]
-
 omit [Fintype A] [Fintype B] in
 theorem grouped_mixture {X : Pair} {P : Fin m → Bool → Q} {R : Fin n → Bool → Q}
     (h : Mixture (born X P R)) (f : Fin m → Bool → A) (g : Fin n → Bool → B) :
@@ -147,21 +146,6 @@ theorem reduce_projectors (X : Pair) : ProjectorLocal X ↔ SpinLocal X := by
     choose b g hb using fun j => grouping (hr j)
     rw [funext ha, funext hb]
     exact grouped_mixture (h m n a b) f g
-
-theorem projective_threshold {v : ℝ} (hv : 0 ≤ v) :
-    ProjectorLocal (state v) ↔ v ≤ 1 / K :=
-  (reduce_projectors _).trans (spin_threshold hv)
-
-theorem visibility :
-    sSup {v : ℝ | v ∈ Set.Icc (0:ℝ) 1 ∧ ProjectorLocal (state v)} = 1 / K := by
-  have hk := K_bounds.1
-  have hk' : 0 < K := zero_lt_one.trans_le hk
-  have hr : 0 ≤ 1 / K := by positivity
-  have hm : 1 / K ∈ {v : ℝ | v ∈ Set.Icc (0:ℝ) 1 ∧ ProjectorLocal (state v)} :=
-    ⟨⟨hr, (div_le_iff₀ hk').mpr (by simpa using hk)⟩,(projective_threshold hr).mpr le_rfl⟩
-  have hb : ∀ v ∈ {v : ℝ | v ∈ Set.Icc (0:ℝ) 1 ∧ ProjectorLocal (state v)}, v ≤ 1 / K :=
-    fun _ hv => (projective_threshold hv.1.1).mp hv.2
-  exact le_antisymm (csSup_le ⟨_,hm⟩ hb) (le_csSup ⟨_,fun _ hy => hb _ hy⟩ hm)
 
 end
 end Theory.WernerLocality

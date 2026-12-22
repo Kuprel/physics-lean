@@ -78,7 +78,6 @@ def firstMap (b : Bits n)
   map_smul' c x := Subtype.ext (by ext i; exact map_smul (column strong v i b) c x)
   cont := ((PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun a => (column strong v a b).continuous)).subtype_mk _
-
 include strong in
 theorem first_degree (w : H) (nw : w ≠ 0) :
     ∃ (r : ℕ) (a b : Bits r) (x : H), column strong w a b x ≠ 0 ∧
@@ -97,7 +96,6 @@ theorem first_degree (w : H) (nw : w ≠ 0) :
   have low (j : ℕ) (lt : j < r) (u t : Bits j) (y : H) : column strong w u t y = 0 :=
     Classical.byContradiction fun e => Nat.find_min first lt ⟨u,t,y,e⟩
   exact ⟨r,a,b,x,hx,low⟩
-
 include strong in
 theorem inter (w : H) (nw : w ≠ 0) :
     ∃ (r : ℕ) (F : H →L[ℂ] space r), (∃ x, F x ≠ 0) ∧
@@ -130,24 +128,6 @@ theorem simple_onto {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
     rw [bot,Submodule.mem_bot] at z
     exact nw (T.injective (z.trans (map_zero T).symm))
   exact ⟨LinearIsometryEquiv.ofSurjective T (LinearMap.range_eq_top.mp full),e⟩
-
-theorem onto_spin [CompleteSpace H] [Nontrivial H] (cyc : Cyclic V)
-    (r : ℕ) (F : H →L[ℂ] space r) (ne : ∃ x, F x ≠ 0)
-    (law : ∀ g x, F (V g x) = spin hm r g (F x)) :
-    ∃ T : H ≃ₗᵢ[ℂ] space r, ∀ g x, T (V g x) = spin hm r g (T x) :=
-  by
-    refine simple_onto (V := V) (K := ↥(space r)) cyc (spin hm r) ?_ ?_ F ne law
-    · intro g y
-      exact SpinPower.norm_spin hm r g y
-    · intro S hS
-      exact SpinWeights.irreducible hm S hS
-
-include strong in
-theorem classify [CompleteSpace H] [Nontrivial H] (cyc : Cyclic V) :
-    ∃ (n : ℕ) (T : H ≃ₗᵢ[ℂ] space n), ∀ g x, T (V g x) = spin hm n g (T x) := by
-  obtain ⟨w,nw⟩ := exists_ne (0 : H)
-  obtain ⟨r,F,ne,law⟩ := MassiveExhaustion.inter (V := V) strong w nw
-  exact ⟨r,onto_spin (V := V) cyc r F ne law⟩
 
 end
 end Theory.MassiveExhaustion

@@ -21,4 +21,11 @@ defaultFacets = []
 
 [[lean_lib]]
 name = "physics"
+globs = ["physics.All"]
+
+# The standalone Wilson checks use their own public specification.
+[[lean_lib]]
+name = "PhysicsModules"
+roots = ["physics"]
 globs = ["physics.+"]
+defaultFacets = []

@@ -76,36 +76,14 @@ theorem second : (∫ r in Ioi (0:ℝ), shell r * r^2) = 3/2 := by
   field_simp
   ring
 
-def variance := 3/2 - 4/π
 def mean (s : ℝ) := ∫ r in Ioi (0:ℝ), shell r * (s*r)
 def spread (s : ℝ) :=
   √((∫ r in Ioi (0:ℝ), shell r * (s*r)^2) - mean s ^ 2)
-
-theorem positive : 0 < variance := by
-  rw [variance,sub_pos,div_lt_iff₀ pi_pos]
-  linarith [pi_gt_three]
 
 theorem mean_eq (s : ℝ) : mean s = s * (2 / √π) := by
   unfold mean
   simp_rw [mul_left_comm (shell _) s]
   rw [integral_const_mul,first]
-
-theorem spread_eq {s : ℝ} (hs : 0 < s) : spread s = s * √variance := by
-  unfold spread
-  simp_rw [mul_pow, mul_left_comm (shell _) (s^2)]
-  rw [integral_const_mul,second,mean_eq,mul_pow,div_pow,sq_sqrt pi_pos.le,
-    show s^2 * (3/2) - s^2 * (2^2/π) = s^2 * variance by unfold variance; ring,
-    sqrt_mul (sq_nonneg _), sqrt_sq hs.le]
-
-/-- The resolution R is an upper bound on the radial standard deviation. -/
-theorem resolution {s h c R : ℝ} (hs : 0 < s) (hh : 0 < h) (hc : 0 < c)
-    (hr : spread s ≤ R) :
-    spread (h*c/s) * spread s = (3/2 - 4/π) * h*c ∧
-    (3/2 - 4/π) * h*c ≤ spread (h*c/s) * R := by
-  have e : spread (h*c/s) * spread s = variance * h*c := by
-    rw [spread_eq hs,spread_eq (by positivity),mul_mul_mul_comm,← sq,sq_sqrt positive.le]
-    field_simp
-  exact ⟨e, e.ge.trans (mul_le_mul_of_nonneg_left hr (sqrt_nonneg _))⟩
 
 end
 end Theory.GaussianRadii

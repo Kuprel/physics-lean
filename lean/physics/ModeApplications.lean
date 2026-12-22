@@ -2,6 +2,7 @@ import math.ModeApplications
 import physics.Axioms
 import physics.ExperimentalConditions
 import physics.ModeReadings
+import physics.MassiveSpinorField
 
 namespace Theory.ModeApplications
 noncomputable section

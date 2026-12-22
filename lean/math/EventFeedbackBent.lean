@@ -659,46 +659,5 @@ theorem gap_upper {X a : ℝ → ℝ} {γ : List ℝ} {c b : ℝ} (c₀ : c ≤ 
   show c*(a y₁ - poly γ (X y₁)) ≤ c*(a y₂ - poly γ (X y₂))
   nlinarith
 
-/-! ## The example -/
-
-/-- A probe history in a space of curvature `k`, in light units, on the label
-interval `[0, t]`. -/
-theorem probe_bent_units {T : Natural} {Λ κ k : ℝ} {C : History} {f g : ℝ → Spin} {t : ℝ}
-    (e : T.Represents Λ κ) (r : probe.Curved k T C f g) (u : t ∈ C.D) :
-    Bent (fun y => C.η y/π) (fun y => C.τ y/π) C.a (fun y => π*(C.a y^2*C.H y))
-      (fun y => C.N y/(C.a y*π)) (κ*π^2) (Λ*π^2) (k*π^2) t := by
-  have π₀ := pi_pos
-  have π₁ : π ≠ 0 := π₀.ne'
-  have sub : Icc 0 t ⊆ C.D := (convex_iff_ordConnected.mp C.interval).out C.launch u
-  have A := probe_source.1
-  refine ⟨fun y hy => ?_, fun y hy => ?_, fun y hy => ?_, fun y hy => ?_, fun y hy => ?_,
-    fun y hy => ?_, ?_, ?_, C.size0, ?_⟩
-  · exact ((C.light y (sub hy)).div_const π).congr_deriv (by rw [div_div])
-  · have a₀ := (C.space y (sub hy)).ne'
-    exact ((C.proper y (sub hy)).div_const π).congr_deriv (by field_simp)
-  · have a₀ := (C.space y (sub hy)).ne'
-    exact (C.da y (sub hy)).congr_deriv (by field_simp)
-  · have a₀ := (C.space y (sub hy)).ne'
-    have I := r.rate_law e (sub hy)
-    rw [A] at I
-    refine ((C.slopes (sub hy)).2.2.const_mul π).congr_deriv ?_
-    rw [I]
-    field_simp
-    ring
-  · exact div_pos (C.lapse y (sub hy)) (mul_pos (C.space y (sub hy)) π₀)
-  · show 0 < π*(C.a y^2*C.H y)
-    have := C.space y (sub hy)
-    have := C.expanding y (sub hy)
-    positivity
-  · show C.η 0/π = 0
-    rw [C.light0, zero_div]
-  · show C.τ 0/π = 0
-    rw [C.proper0, zero_div]
-  · show 3*(π*(C.a 0^2*C.H 0))^2 = κ*π^2 + Λ*π^2 - 3*(k*π^2)
-    have l := r.launch_law e
-    rw [A, probe_source.2] at l
-    rw [C.size0]
-    linear_combination π^2*l
-
 end
 end Theory.EventGeometry.Feedback

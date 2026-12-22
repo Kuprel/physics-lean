@@ -86,7 +86,7 @@ def generate(path, tag):
         else:
             for arr, c in zip(b, values):
                 add_word(arr, word, int(c))
-    title = f"""import math.KitaevCheck
+    title = f"""import physics.KitaevCheck
 
 /-!
 # {tag}-site witness for the Kitaev chain
@@ -121,7 +121,7 @@ def main():
     args = parser.parse_args()
     for last, tag in [(45500, "Six"), (45700, "Seven")]:
         src = HERE / f"kitaev_{last}.txt"
-        output = HERE.parents[1] / "math" / f"Kitaev{tag}.lean"
+        output = HERE.parents[1] / "physics" / f"Kitaev{tag}.lean"
         data = generate(src, tag).encode("utf-8")
         if args.check:
             if not output.is_file() or output.read_bytes() != data:

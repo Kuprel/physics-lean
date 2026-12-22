@@ -1,4 +1,4 @@
-import math.EventDensityContrast
+import physics.EventDensityContrast
 
 /-!
 # Finite shell averages and pointwise density ambiguity in the same experiment

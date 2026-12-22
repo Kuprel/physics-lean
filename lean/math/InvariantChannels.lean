@@ -25,20 +25,6 @@ structure Channel where
 
 attribute [instance] Channel.meas Channel.sf
 
-def normalization := ENNReal.ofReal (1 / (2 * (2*Real.pi)^3))
-
-def massive {m : ℝ} (hm : 0 < m) : Channel where
-  X := Wigner.Shell m
-  μ := normalization • ShellMeasure.massive hm
-  transform A p := A • p
-  invariant A := (ShellMeasure.massive_invariant hm A).smul_measure _
-
-def massless : Channel where
-  X := Wigner.Shell 0
-  μ := normalization • ShellMeasure.light
-  transform A p := A • p
-  invariant A := (ShellMeasure.light_invariant A).smul_measure _
-
 def Channel.pair (C D : Channel) : Channel where
   X := C.X × D.X
   μ := C.μ.prod D.μ
@@ -51,11 +37,8 @@ def Channel.identical (C : Channel) (n : ℕ) : Channel where
   transform := C.transform
   invariant A := (C.invariant A).smul_measure _
 
-def twoScalars {m : ℝ} (hm : 0 < m) := ((massive hm).pair (massive hm)).identical 2
-
 abbrev Channel.packet (C : Channel) := Lp ℂ 2 C.μ
 abbrev States {ι : Type*} (C : ι → Channel) := lp (fun i => (C i).packet) 2
-
 
 /-- The direct sum includes all specified channels, with absolute
 convergence of the sum of their integrated overlaps. -/
@@ -81,7 +64,6 @@ theorem channel_norm {ι : Type*} {C : ι → Channel} (x : States C) :
   apply integral_congr_ae
   filter_upwards with p
   rw [inner_self_eq_norm_sq_to_K,← RCLike.ofReal_pow,RCLike.ofReal_re]
-
 
 end
 end Theory.Optical

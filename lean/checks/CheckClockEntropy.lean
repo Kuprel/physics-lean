@@ -1,4 +1,4 @@
-import math.ConicalClockError
+import physics.ConicalClockError
 
 /-! # The return probabilities, the fourth test and the state count -/
 namespace CheckClockEntropy

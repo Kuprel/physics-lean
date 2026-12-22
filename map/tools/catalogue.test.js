@@ -2,6 +2,23 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 const { todoCounts, readTasks, theoremIndex, checkBranches, orderSolved } = require('./catalogue');
+const { isTarget, loadMap } = require('./registry');
+
+test('every open question resolves to its current source and Lean declaration', () => {
+  const { MAP_NODES: nodes } = loadMap();
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const read = name => fs.readFileSync(path.join(__dirname, '../..', name), 'utf8');
+  const questions = readTasks(read('todo.txt'), nodes).filter(t => t.id);
+  assert.equal(questions.length, nodes.filter(n => n.k === 'op').length);
+  for (const { id, target, targetFile, targetLine } of questions) {
+    const node = byId.get(id);
+    assert.ok(isTarget(targetFile.slice(5)), id);
+    assert.equal(node.targetRef, targetFile.slice(5, -5) + ':UnsolvedTargets.' + target);
+    const lines = read(targetFile).split(/\r?\n/);
+    assert.equal(lines[targetLine - 2], '-- ' + node.code + ' ' + id);
+    assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
+  }
+});
 
 function loadCatalogue(ctx) {
   for (const file of ['../../links.js', '../catalogue.js'])
@@ -177,7 +194,7 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.deepEqual(readTasks(read('../todo.txt'), nodes), JSON.parse(JSON.stringify(tasks)));
   const research = tasks.filter(t => t.id), proofs = tasks.filter(t => !t.id);
   const open = read('../lean/results.tsv').trim().split(/\r?\n/)
-    .map(row => row.split('\t')).filter(([tag, , file]) => /^U\d+$/.test(tag) && file === 'math/UnsolvedTargets.lean');
+    .map(row => row.split('\t')).filter(([tag, , file]) => /^U\d+$/.test(tag) && isTarget(file));
   assert.equal(open.length, research.length);
   assert.deepEqual(open.map(row => row[0]),
     Array.from({ length: 32 }, (_, i) => 'U' + (i + 1))
@@ -204,8 +221,10 @@ test('the overview and TODO sections agree with the checked-in data', () => {
   assert.equal(research.length, status.history.at(-1).todoUnsolved);
   assert.equal(proofs.length, status.history.at(-1).todoProofs);
   assert.deepEqual([...research.map(t => t.id)].sort(), [...visible].sort());
-  const targetPath = 'lean/math/UnsolvedTargets.lean';
-  const lines = read('../' + targetPath).split(/\r?\n/);
+  const sources = new Map(['math', 'physics'].map(layer => {
+    const path = 'lean/' + layer + '/UnsolvedTargets.lean';
+    return [path, read('../' + path).split(/\r?\n/)];
+  }));
   const { proofTargets, resolve } = require('../ids');
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   for (const t of proofs.filter(t => t.proofId)) {
@@ -213,17 +232,19 @@ test('the overview and TODO sections agree with the checked-in data', () => {
     assert.ok(['Critical Path', 'Solved', 'Solved Pure'].includes(t.section));
     assert.equal(t.parent, spec.parent);
     assert.equal(t.target, spec.target);
-    assert.equal(t.targetFile, targetPath);
+    const lines = sources.get(t.targetFile);
+    assert.ok(lines, t.targetFile);
     assert.equal(lines[t.targetLine - 1].match(/^def (\w+)\b/)?.[1], t.target);
     for (const id of [t.proofId, ...spec.aliases])
       for (const prefix of ['', 'research/', 'proofs/', 'rq-'])
         assert.equal(resolve(prefix + id, byId, ctx.window.MAP_TOPICS), 'proofs/' + t.proofId);
   }
   const linked = research.filter(t => t.target);
-  assert.equal(linked.length, lines.filter(line => /^-- U\d+ /.test(line)).length);
+  assert.equal(linked.length, [...sources.values()].flat().filter(line => /^-- U\d+ /.test(line)).length);
   assert.equal(new Set(linked.map(t => t.target)).size, linked.length);
   for (const [i, { id, target, targetFile, targetLine }] of linked.entries()) {
-    assert.equal(targetFile, targetPath);
+    const lines = sources.get(targetFile);
+    assert.ok(lines, targetFile);
     if (id === 'yang-mills-gap') assert.equal(target, 'yangMillsGap');
     assert.equal(lines[targetLine - 1].match(/^def (\w+)\b/)?.[1], target);
     assert.equal(lines[targetLine - 2], '-- ' + open[i][0] + ' ' + id, target);

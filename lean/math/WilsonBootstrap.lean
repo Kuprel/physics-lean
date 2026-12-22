@@ -414,22 +414,5 @@ theorem Transfer.cube_estimate {Z : Shape → ℝ} (t : Transfer Z) {n m : ℕ+}
   refine ⟨j,e,?_⟩
   linarith only [b,s,r,f,show 0 ≤ (299/300:ℝ)^(2^j) by positivity]
 
-def exponent := Real.log (300/299)
-
-theorem exponent_pos : 0 < exponent := Real.log_pos (by norm_num)
-
-theorem Transfer.exponential {Z : Shape → ℝ} (t : Transfer Z) {n m : ℕ+}
-    (h : defect Z (cube n) ≤ 1/75) (a : n ≤ m) (i : Fin 4) :
-    axial Z i (cube m) ≤ Real.exp (-exponent * m.val / (2*n.val)) := by
-  obtain ⟨j,u,v⟩ := t.cube_estimate h a
-  apply ((t.axial_le i _).trans v).trans
-  have g : (299/300:ℝ) = Real.exp (-exponent) := by
-    rw [Real.exp_neg,exponent,Real.exp_log (by norm_num : (0:ℝ) < 300/299)]
-    norm_num
-  rw [g,← Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_pow,Nat.cast_ofNat]
-  have p : (0:ℝ) < n.val := by exact_mod_cast n.pos
-  apply (le_div_iff₀ (by positivity : (0:ℝ) < 2*n.val)).mpr
-  linarith only [mul_le_mul_of_nonneg_left u.le exponent_pos.le]
-
 end
 end Theory.WilsonBootstrap

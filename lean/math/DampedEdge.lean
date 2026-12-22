@@ -58,12 +58,5 @@ theorem threshold (d : Sixth A) (a : MassUV.Law (scalar A) μ)
     ν (Iio m) = 0 ↔ m ≤ A.rate :=
   ⟨lower_bound r,fun h => measure_mono_null (Iio_subset_Iio h) (support d a r)⟩
 
-theorem envelope_positive (d : Sixth A) (a : MassUV.Law (scalar A) μ) (h : m ≤ A.rate) :
-    Positive (envelope A m) := by
-  obtain ⟨ν,r⟩ := reduced_measure d a
-  apply (tilt r ((threshold d a r).mpr h)).congr
-  intro t _
-  simp only [envelope,reduced,factor,mul_assoc]
-
 end
 end Theory.DampedRadial

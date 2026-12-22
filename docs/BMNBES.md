@@ -148,10 +148,10 @@ After dividing by $h$ only adjacent charges remain. These are exactly
 the weights in the [Arutyunov, Frolov and Staudacher phase](https://arxiv.org/pdf/hep-th/0406256).
 The [summed bound](../lean/math/BMNBESStringLimit.lean) controls the
 error in the normalized series by a finite multiple of $1/h$ for
-$|(w-1)/(w+1)|\le b<1$. The [energy limit](../lean/math/BMNBESRate.lean)
+$|(w-1)/(w+1)|\le b<1$. The [energy limit](../lean/physics/BMNBESRate.lean)
 holds for any sequence of solutions with bounded $Jx$.
 [The selected roots have this property](../lean/math/BMNBESLargeRoots.lean).
-For [actual levels of the projected string](../lean/math/BMNBESStringTest.lean)
+For [actual levels of the projected string](../lean/physics/BMNBESStringTest.lean)
 the agreement through $1/J$ holds exactly when the growing pair
 count $L$ satisfies $L^2/J\to0$.
 
@@ -177,12 +177,12 @@ a sum of functions involving $\arctan v-v/(1+v^2)$. A
 controls the sign of the change of this sum. The angular weight
 $\sin(3u)$ itself changes sign. Subtracting a multiple of $\sin u$
 inside the integral leaves its value unchanged and makes the
-[integrand nonnegative](../lean/math/BMNBESSign.lean) with strict
+[integrand nonnegative](../lean/physics/BMNBESSign.lean) with strict
 positivity on an open set.
 
 Consequently, for each $0<r<1$ there is exactly one $h>0$ such that
 $R_J\to r$ precisely when $h_J\to h$. The
-[identification theorem](../lean/math/BMNBESIdentification.lean)
+[identification theorem](../lean/physics/BMNBESIdentification.lean)
 also gives $R_J\to0$ exactly for $h_J\to0$ and $R_J\to1$ exactly
 for $h_J\to\infty$. This identifies a parameter from a limiting
 energy comparison within the model. It provides no claim of

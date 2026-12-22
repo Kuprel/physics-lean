@@ -83,7 +83,7 @@ at $x=27$. Both profiles approach one at infinity and satisfy the dominant inequ
 | Area in units of $16\pi$ | 1 | Between 0.63529 and 0.63530 |
 | Angular radius | 40.89°–40.91° | 37.68°–37.71° |
 
-[The area bounds](../lean/math/EventTwinBounds.lean) and [the angular calculation](../lean/math/EventTwinSky.lean) imply that every area estimator using only this one-orbit history incurs greater than 22.3% relative error in at least one admissible case.
+[The area bounds](../lean/physics/EventTwinBounds.lean) and [the angular calculation](../lean/math/EventTwinSky.lean) imply that every area estimator using only this one-orbit history incurs greater than 22.3% relative error in at least one admissible case.
 
 ## How the conclusion changes with the assumptions
 

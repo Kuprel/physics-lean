@@ -1,4 +1,4 @@
-import math.BMNWrapSum
+import math.BMNWrapTelescope
 
 /-!
 # A single rational expression for truncation estimates
@@ -33,9 +33,6 @@ theorem mass_rational {q : ℝ} (h : 0 < q) :
   field_simp
   unfold depth link numerator
   ring
-
-theorem charge_magnitude (m : ℕ) : -contribution m = magnitude ((m:ℝ)+1) := by
-  rw [contribution,(single_charge (by simp : 1 ≤ (m:ℝ)+1)).value,mass_rational (by positivity)]
 
 /-- Successive approximations written using n(n+1) to preserve the
 reflection n ↦ -n-1. -/

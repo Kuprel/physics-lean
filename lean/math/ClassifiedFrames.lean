@@ -63,10 +63,5 @@ theorem law {l : Label} (e : Represents U l) : Law U l := by
     rw [a]
     exact v
 
-theorem classification [CompleteSpace H] (h : Eligible U) :
-    ∃! l, Represents U l ∧ Law U l := by
-  obtain ⟨l,e,u⟩ := (all_particles U).mp h
-  exact ⟨l,⟨e,law e⟩,fun t f => u t f.1⟩
-
 end
 end Theory.ClassifiedFrames

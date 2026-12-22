@@ -1,4 +1,4 @@
-import math.MinimalTheta
+import physics.MinimalTheta
 
 /-!
 # Checks for the minimal theta function at `α = 1`

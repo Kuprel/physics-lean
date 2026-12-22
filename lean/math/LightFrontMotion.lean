@@ -84,21 +84,6 @@ theorem on_there (r : ℝ) (x : One) : (B.step r).T (B.there.extend x) = B.there
 theorem moved_T (r : ℝ) (x : One) : (B.moveBy C r).T x = (B.step r).T (C.T x) := by
   rw [moveBy,Cut.T_add,Cut.commute]
 
-theorem moved_pair (m r : ℝ) (f : Test × Test) :
-    (B.step r).T (B.pair C m f) = B.pair (B.moveBy C r) m f := by
-  rw [pair,pair,moved_T]
-
-theorem forward (m : ℝ) (r : ℝ≥0) (f g : Test) :
-    (B.step r).T (B.pair C m (f,g)) = B.pair C m (NullWedge.advance r f,g) := by
-  simp only [pair,combine]
-  rw [Cut.commute,map_add,on_here,on_there,ψ_advance]
-
-theorem boosted (m t : ℝ) (f g : Test) : C.boostAt t (B.pair C m (f,g)) =
-    B.pair C m (WedgeBoost.act (rapidity t) f,WedgeBoost.act (rapidity t) g) := by
-  simp only [Cut.boostAt_apply,pair,C.T.symm_apply_apply,combine,map_add,
-    Channel.extend_U,ψ_U]
-  rw [show -π*(2*t) = rapidity t by unfold rapidity;ring]
-
 theorem moved_boost (r s : ℝ) (x : One) :
     (B.moveBy C r).boostAt s x =
       (B.step r).T (C.boostAt s ((B.step (-r)).T x)) := by

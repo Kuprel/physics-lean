@@ -68,11 +68,5 @@ theorem certificate {r L : ℝ} (c : Terms → ℝ)
   have h := inequality hf (model m n u v)
   simpa only [kernelTable,map_add,map_smul,map_sum,smul_eq_mul] using h
 
-theorem transfer {r L : ℝ} (hr : 0 ≤ r) (c : Terms → ℝ)
-    (margin : r + ∑ k, |c k| ≤ L)
-    (model : ∀ m n (a : Fin m → Dir) (b : Fin n → Dir), Local (kernelTable L c a b)) :
-    ProjectorLocal (NoisyBell.state r) ∧ r ≤ projectiveVisibility :=
-  WernerBound.transfer hr (certificate c margin model)
-
 end
 end Theory.TangentScore

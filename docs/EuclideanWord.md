@@ -407,7 +407,7 @@ SU(2) theory should be a free particle on the circle whose wavefunction
 is odd under the exchange of the two eigenvalues. This is the SU(2)
 case of Douglas's free fermions.
 
-The [fermion theory](../lean/math/EuclideanWordSU2Fermion.lean) is built
+The [fermion theory](../lean/physics/EuclideanWordSU2Fermion.lean) is built
 from the winding theory of row 7i. The wavefunctions are the
 square-integrable functions of the angle. The mirror
 $\theta\mapsto-\theta$ acts on them, and $(1-\mathrm{mirror})/2$ projects

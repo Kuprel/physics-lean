@@ -1,5 +1,5 @@
 import math.BMNWrapAgreement
-import math.BMNWrapPrecision
+import math.BMNWrapTail
 
 /-!
 # The two complex forward factors give the finite-size energy
@@ -56,14 +56,6 @@ theorem product (q x : ℝ) : forward q x = (mirror q x:ℂ) := by
 theorem real_part (q x : ℝ) :
     (forward q x).re = mirror q x ∧ (forward q x).im = 0 := by
   simp [product]
-
-theorem worldsheet :
-    HasSum (fun m : ℕ => (∫ x, (forward ((m:ℝ)+1) x).re)/(2*π))
-      (gaugeCoeff-asymptoticCoeff) := by
-  have e : gaugeCoeff-asymptoticCoeff = shift := by
-    rw [← coefficients_equal,stringCoeff,has_sum.tsum_eq,add_sub_cancel_left]
-  simp only [e,product,Complex.ofReal_re]
-  exact has_sum
 
 end
 end Theory.PlaneWave.Wrapping

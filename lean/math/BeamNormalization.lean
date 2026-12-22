@@ -18,19 +18,6 @@ theorem reciprocal {E : ℝ} (h : 0 < E) : 2*E*(2*π)^3 * one E = 1 := by
   unfold one
   field_simp
 
-theorem shell_weight {m : ℝ} (s : Set Spatial) {P : Spatial → Shell m} (hP : Measurable P)
-    {f : Shell m → ENNReal} (hf : Measurable f) :
-    (∫⁻ p, f p ∂(Optical.normalization • measure s P)) =
-      ∫⁻ v in s, ENNReal.ofReal (one (energyOf m v)) * f (P v) := by
-  rw [lintegral_smul_measure,formula s hP hf,smul_eq_mul,Optical.normalization,
-    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  apply lintegral_congr
-  intro v
-  rw [← mul_assoc,ShellMeasure.density,← ENNReal.ofReal_mul (by positivity)]
-  congr 2
-  unfold one
-  ring
-
 theorem product_norm (a b : Spatial → ℂ) {m n : ℝ}
     (ha : (∫ p, one (energyOf m p) * ‖a p‖^2) = 1)
     (hb : (∫ k, one (energyOf n k) * ‖b k‖^2) = 1) :
@@ -52,7 +39,6 @@ theorem product_norm (a b : Spatial → ℂ) {m n : ℝ}
         ring
       _ = _ := by rw [hr,mul_one]
   simpa only [h] using ha
-
 
 end
 end Theory.PacketScattering

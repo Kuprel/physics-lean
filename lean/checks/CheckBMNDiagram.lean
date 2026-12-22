@@ -1,4 +1,4 @@
-import math.BMNDiagramPrediction
+import physics.BMNDiagramPrediction
 
 /-! # Do the particle graphs actually fix the scattering coefficient? -/
 namespace CheckBMNDiagram

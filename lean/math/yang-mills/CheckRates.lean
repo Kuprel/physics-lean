@@ -125,8 +125,6 @@ theorem gap_grid_cost (c : WilsonTrajectory B C) (r : FixedPointReturns C V)
     (by positivity) (Real.exp_pos _).le).trans_eq
   rw [← mul_assoc A, mul_left_comm,← Real.exp_add,neg_mul,add_neg_cancel,Real.exp_zero,mul_one]
 
-
-
 /-- Taking the union over rational grid spacings gives the full open
 interval, with no rounding of its upper endpoint. -/
 theorem gap_cost (c : WilsonTrajectory B C) (r : FixedPointReturns C V)
@@ -151,8 +149,6 @@ theorem energy_floor (M : NovemberModel G) {x : ℝ} (hx : x ∈ operatorEnergie
   by_contra! d
   exact Set.disjoint_left.mp
     (gap_cost M.realizes.1 r M.strict (h M.periods M.increasing) d) hx ⟨v,u⟩
-
-
 
 /-- Uniform in the choice of late period, with the cutoff threshold
 allowed to depend on the period. The exponent is finite because otherwise
@@ -179,42 +175,6 @@ theorem cost_floor {B : Maxwell.Reference G.val} {run : Construction G.val}
   exact w.not_ge (z.trans (Real.exp_le_exp.mpr
     (mul_le_mul_of_nonneg_right i (by positivity))))
 
-
-
-section
-open WilsonBootstrap Rectangle
-
-/-- In a realizing construction every successful two-cube test has
-a positive lower bound on its physical side. This conclusion does not
-assume that a test succeeds, that a mass gap exists or that bare
-couplings on different volumes are equal. -/
-theorem cube_floor {B : Maxwell.Reference G.val} {run : Construction G.val}
-    (r : run.Realizes B) :
-    ∃ a : ℝ, 0 < a ∧ ∀ᶠ m in atTop, ∀ᶠ N in atTop, ∀ n : ℕ+,
-      CubeTest run.family.haar (run.family.beta N m) n →
-        a * (run.family.denominator N).val < (n.val:ℝ) := by
-  let C := run.family
-  obtain ⟨R,rp,y⟩ := cost_floor (G := G) r
-  refine ⟨min 1 (exponent/(8*R)),lt_min zero_lt_one (div_pos exponent_pos (by positivity)),?_⟩
-  filter_upwards [y,C.periodStrict.tendsto_atTop.eventually (eventually_ge_atTop 2)] with m h p
-  filter_upwards [h] with N d n t
-  have := C.probability
-  have := C.invariantHaar
-  let q := halfSide (extent_eq r.1 N m)
-  have a : 2*q.val = (C.period m).val * (C.denominator N).val := by
-    rw [← PNat.mul_coe]
-    exact congrArg PNat.val (halfSide_eq (extent_eq r.1 N m))
-  apply lower_size rp p a
-  intro j
-  have v := d.trans_le (min_le_left _ _)
-  rw [vacuumError,shortfall_axial (extent_eq r.1 N m)] at v
-  exact v.trans_le ((transfer C.haar (C.beta N m)).exponential
-    ((cubeTest_iff _ _ _).mp t) j timeAxis)
-
-end
-
-
-
 /-- The guaranteed gap is at least R if the combined cost has
 exponent 2R on a volume sequence and its cutoff subsequences. -/
 theorem matched_rate_select {run : Construction G.val} (w : MatchedRun run) {R K : ℝ}
@@ -239,10 +199,7 @@ theorem matched_of_rate
   obtain ⟨M,_,v⟩ := matched_rate_select (G := G) w d
   exact ⟨M,R,h,v⟩
 
-
-
 end Reflected
-
 
 end
 end WilsonPublicCheck
@@ -251,6 +208,6 @@ end WilsonPublicCheck
 #print axioms WilsonPublicCheck.Reflected.gap_cost
 #print axioms WilsonPublicCheck.Reflected.energy_floor
 #print axioms WilsonPublicCheck.Reflected.cost_floor
-#print axioms WilsonPublicCheck.Reflected.cube_floor
+
 #print axioms WilsonPublicCheck.Reflected.matched_rate_select
 #print axioms WilsonPublicCheck.Reflected.matched_of_rate

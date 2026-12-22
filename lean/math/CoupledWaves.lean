@@ -16,18 +16,6 @@ open AdSNormal Set Filter Topology
 def Equations (B H : Field) (p : Point) :=
   box B p - 4/5 * H p = 0 ∧ box H p - 32 * H p - 80 * internal B p = 0
 
-theorem solve {k μ : ℝ} {B H : ℂ} (e : Mixed k μ B H) (f : Field) (p : Point)
-    (u : box f p = (μ - (eigen 2 k:ℂ)) * f p)
-    (v : internal f p = eigen 2 k * f p) :
-    Equations (fun x => B * f x) (fun x => H * f x) p := by
-  rw [Equations,scalesBox _ _ _,scalesBox _ _ _,scalesInternal _ _ _,u,v]
-  obtain ⟨a,b⟩ := e
-  unfold firstResidual at a
-  unfold secondResidual at b
-  constructor
-  · linear_combination f p * a
-  · linear_combination f p * b
-
 structure Label where
   outer : Three
   inner : Five
@@ -57,12 +45,6 @@ theorem positive (i : Label) : 0 < left 4 (dimension i) := by
     by exact_mod_cast ((indices i).1.trans (indices i).2.1)
   unfold left
   linarith
-
-theorem solutions (i : Label) {p : Point} (hp : Inside p) :
-    Equations (potentialField i) (metricField i) p :=
-  solve (polarization (k i) i.branch) (scalar i) p
-    (box_wave _ _ _ _ (indicial i) (positive i) _ hp)
-    (internal_wave _ _ _ _ hp)
 
 theorem normalizable (i : Label) :
     Normalizable 4 (mode 4 (deg3 i.outer) (dimension i) i.radial) :=

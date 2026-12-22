@@ -1,4 +1,4 @@
-import math.MomentVisibility
+import physics.MomentVisibility
 
 /-! Two series for projective Werner visibility. The first group audits the
 scalar and algebraic steps in the spherical construction. Its geometric

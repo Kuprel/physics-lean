@@ -81,7 +81,6 @@ theorem centered_bound {f : ℝ → ℝ} (hf : Controlled f) (R : ℝ)
   exact (mul_le_mul_of_nonneg_left (hf v hv t (Ioc_subset_Icc_self ht)) (abs_nonneg _)).trans
     (pv_bound R t)
 
-
 theorem principal_deriv (R : ℝ) {v : ℝ} (hv : v ∈ Icc (0:ℝ) 1) :
     HasDerivAt (principal (pv R) pulse) (principal (pv R) rate v) v := by
   have h₁ : v ∈ Ioo (-1:ℝ) 2 := ⟨by linarith [hv.1],by linarith [hv.2]⟩
@@ -124,7 +123,6 @@ theorem center_regular (R : ℝ) {d : ℝ} (hd : 0 < d)
   rw [intervalIntegral.integral_sub (h₁.intervalIntegrable _ _) (h₂.intervalIntegrable _ _),
     intervalIntegral.integral_mul_const,h₀,zero_mul,sub_zero]
 
-
 theorem principal_limit (R : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (hb : Controlled f)
     (hs : ∀ w ∉ Ioc (0:ℝ) 1, f w = 0) {v : ℝ} (hv : v ∈ Icc (0:ℝ) 1) :
     Tendsto (fun d => smear (regular R d) f v) (𝓝[>] 0) (𝓝 (principal (pv R) f v)) := by
@@ -160,21 +158,6 @@ theorem principal_limit (R : ℝ) {f : ℝ → ℝ} (hf : Continuous f) (hb : Co
       continuousAt_const.mul (continuousAt_const.div
         (continuousAt_const.add (continuousAt_id.pow _)) (by simpa using hp))
     simpa [hp] using hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
-
-theorem principal_flux (R : ℝ) {v : ℝ} (hv : v ∈ Icc (0:ℝ) 1) :
-    (principal (pv R) rate v * pulse v - rate v * principal (pv R) pulse v) / mass =
-      flux R v := by
-  have hf (w : ℝ) (hw : w ∉ Ioc (0:ℝ) 1) : pulse w = 0 ∧ rate w = 0 := by
-    by_cases he : w = 0
-    · simp [he,pulse,q,rate]
-    exact support (fun h => hw ⟨lt_of_le_of_ne h.1 (Ne.symm he),h.2⟩)
-  have ht := principal_limit R rate_cont rate_control (fun w hw => (hf w hw).2) hv
-  have hp := principal_limit R pulse_cont pulse_control (fun w hw => (hf w hw).1) hv
-  apply tendsto_nhds_unique _ (reset_limit R (fun _ _ => 0) (fun _ => 0) 0 hv)
-  apply (((ht.mul_const (pulse v)).sub (hp.const_mul (rate v))).div_const mass).congr'
-  filter_upwards [self_mem_nhdsWithin] with d hd
-  exact (differentiated (regular_cont R hd) (fun _ => 0) 0 0 hv).deriv.symm
-
 
 end
 end Theory.LocalReset

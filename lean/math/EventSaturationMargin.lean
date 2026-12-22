@@ -16,8 +16,6 @@ open Real Set Filter Topology
 namespace Saturation
 
 def P (t : ℝ) := (20+t)^3+(20+t)
-def b₁ : ℝ := 601/8020^2
-def b (t : ℝ) := -1/8020+b₁*t
 
 theorem rangeP {t : ℝ} (h : |t| ≤ 1) : 0 < P t ∧ P t ≤ 10000 := by
   obtain ⟨u,v⟩ := abs_le.mp h
@@ -27,21 +25,6 @@ theorem rangeP {t : ℝ} (h : |t| ≤ 1) : 0 < P t ∧ P t ≤ 10000 := by
   exact ⟨by have : 0 < 20+t := by linarith
             positivity,
     by linarith only [pow_le_pow_left₀ (by linarith : 0 ≤ 20+t) c 3,c]⟩
-
-theorem rangeB {t : ℝ} (h : |t| ≤ 1) : b t < 0 ∧ |b t| ≤ 1 := by
-  rw [b,b₁,abs_le]
-  obtain ⟨u,v⟩ := abs_le.mp h
-  refine ⟨?_,?_,?_⟩ <;> linarith
-
-theorem grazing {t : ℝ} (h : |t| ≤ 1) : 0 ≤ 1+t*b t + P t*(b t+t*b₁) := by
-  have a : 1+t*b t + P t*(b t+t*b₁) =
-      t^2*(601*2403-8020*60+(1202*60-8020)*t+1202*t^2)/8020^2 := by
-    unfold b b₁ P
-    ring
-  rw [a]
-  have c : 0 ≤ 601*2403-8020*60+(1202*60-8020)*t+1202*t^2 := by
-    linarith only [(abs_le.mp h).1,sq_nonneg t]
-  positivity
 
 def fade (n : ℕ) (t : ℝ) := 1/(1+n*t^2)
 

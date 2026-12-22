@@ -39,11 +39,6 @@ theorem light (R : Realization U lightFrames ShellMeasure.light) : ∃ l, Repres
   · refine ⟨.continuousSpin r pos s,by_model (K := Fiber) R (model r s) T ?_⟩
     exact e
 
-theorem exhaustion [CompleteSpace H] (h : Eligible U) : ∃ l, Represents U l := by
-  rcases MassiveClassification.reduction h with ⟨m,pos,n,e⟩|⟨R⟩
-  · exact ⟨.massive m pos n,e⟩
-  · exact light (Classical.choice R)
-
 theorem between {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     {D : SharpMass.Action F} (e : Equivalent U W) (f : Equivalent U D) : Equivalent W D := by
   obtain ⟨A,a⟩ := e
@@ -51,7 +46,6 @@ theorem between {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   refine ⟨A.symm.trans B,fun g x => ?_⟩
   obtain ⟨y,rfl⟩ := A.surjective x
   simp only [LinearIsometryEquiv.trans_apply,← a,A.symm_apply_apply,b]
-
 set_option maxHeartbeats 500000 in
 theorem unique {l t : Label} (e : Represents U l) (f : Represents U t) : l = t := by
   cases l <;> cases t <;> unfold Represents at e f
@@ -114,24 +108,5 @@ theorem eligible_model {m : ℝ} {μ : Measure (Shell m)} {V : MomentumSpectrum.
   obtain ⟨ν,i,q,e⟩ := p.spectrum x
   exact ⟨ν,i,q.mono fun _ h => ⟨h.1.le,h.2.le.trans (neg_nonpos.mpr (sq_nonneg m))⟩,e⟩
 
-theorem eligible {l : Label} (e : Represents U l) : Eligible U := by
-  cases l <;> unfold Represents at e
-  · rename_i m hm n
-    exact pullback e (eligible_model (K := SpinPower.space n) (ParticleSpectrum.massive hm n))
-  · rename_i n
-    exact pullback e (eligible_model (K := ℂ) (ParticleSpectrum.light n))
-  · rename_i r h s
-    exact pullback e (eligible_model (K := Fiber) (ParticleSpectrum.continuous_spin h s))
-
-/-- Exactly one massive spin, signed helicity, or positive-radius continuous
-spin label, up to unitary equivalence of the full Poincaré action. -/
-theorem all_particles [CompleteSpace H] (U : SharpMass.Action H) :
-    Eligible U ↔ ∃! l : Label, Represents U l := by
-  constructor
-  · intro h
-    obtain ⟨l,e⟩ := exhaustion h
-    exact ⟨l,e,fun t f => unique f e⟩
-  · rintro ⟨_,e,_⟩
-    exact eligible e
 end
 end Theory.AllParticles

@@ -1,4 +1,4 @@
-import math.ResponseMargin
+import physics.ResponseMargin
 import math.HarmonicTail
 
 /-!

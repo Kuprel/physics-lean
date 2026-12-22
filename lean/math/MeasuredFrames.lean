@@ -26,7 +26,6 @@ def Outputs {V : Type*} [SMul ℂ V] (c : ℝ) (g : Equiv.Perm Event)
   ∃ R : Frame, (R = 1 ∨ R = Helicity.mirror) ∧
   ∃ u : Lifted, Fits c g R u ∧ ∀ x y, (∃ v, Fits c g R v ∧ A v x = y) ↔
     y = A u x ∨ y = z • A u x
-
 include h r in
 theorem outputs {V : Type*} [SMul ℂ V] {g : Equiv.Perm Event} (hg : g ∈ G)
     (A : Lifted → V → V) (z : ℂ) (hz : ∀ u x, A (other u) x = z • A u x) :
@@ -44,7 +43,6 @@ theorem outputs {V : Type*} [SMul ℂ V] {g : Equiv.Perm Event} (hg : g ∈ G)
     · exact ⟨other u,(e _).mpr (.inr rfl),hz _ _⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-
 include h r in
 theorem projective_action (ρ : Ordinary →* PU E) (cont : Continuous ρ) :
     ∃! f : Lifted →* Unitaries E, (∀ x, Continuous fun g => operator (f g) x) ∧
@@ -113,11 +111,5 @@ theorem spectrum (s3 : EnergyFloor (readings U cont) 0) :
     ∀ x, (JointMomentum.law (translations U cont) x).support ⊆ cone :=
   (ObserverParticles.support U cont).mp s3
 
-theorem classify (s3 : EnergyFloor (readings U cont) 0)
-    (irr : ∀ S : Submodule ℂ E, IsClosed (S : Set E) →
-      (∀ g, ∀ x ∈ S, U g x ∈ S) → S = ⊥ ∨ S = ⊤)
-    (nt : ∃ a x, U (MomentumSpectrum.translate a) x ≠ x) :
-    ∃! l : Label, Represents U l :=
-  (classification U cont irr nt).mp s3
 end
 end Theory.MeasuredFrames

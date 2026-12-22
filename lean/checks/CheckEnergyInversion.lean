@@ -1,4 +1,4 @@
-import math.EnergyInversion
+import physics.EnergyInversion
 
 set_option autoImplicit false
 

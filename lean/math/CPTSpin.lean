@@ -31,19 +31,7 @@ and a π rotation around the third axis. -/
 def weight (u : ℂ) :=
   (-I*exp u)^s.a * (I*exp (-u))^s.b * (I*exp u)^s.c * (-I*exp (-u))^s.d
 
-def endpoint := (π : ℂ)/2 * I
-
 theorem analytic : Differentiable ℂ s.weight := by unfold weight; fun_prop
-
-theorem positive : s.weight endpoint = s.sign := by
-  have e : exp (-endpoint) = -I := by
-    rw [exp_neg,endpoint,exp_pi_div_two_mul_I,inv_I]
-  simp [weight,e,show exp endpoint = I from exp_pi_div_two_mul_I,sign,right,pow_add]
-
-theorem negative : s.weight (-endpoint) = (-1)^s.left := by
-  have e : exp (-endpoint) = -I := by
-    rw [exp_neg,endpoint,exp_pi_div_two_mul_I,inv_I]
-  simp [weight,e,show exp endpoint = I from exp_pi_div_two_mul_I,left,pow_add]
 
 theorem grade_sq : s.grade * s.grade = 1 := by unfold grade; split <;> simp
 theorem sign_sq : s.sign * s.sign = 1 := by simp [sign,← mul_pow]

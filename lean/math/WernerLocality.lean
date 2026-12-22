@@ -102,9 +102,5 @@ theorem joint (v : ℝ) (a : Fin m → Dir) (b : Fin n → Dir) :
 def SpinLocal (X : Pair) : Prop :=
   ∀ (m n : ℕ) (a : Fin m → Dir) (b : Fin n → Dir), Mixture (born X (spin ∘ a) (spin ∘ b))
 
-theorem spin_threshold {v : ℝ} (hv : 0 ≤ v) : SpinLocal (state v) ↔ v ≤ 1 / K := by
-  simp only [SpinLocal,joint,mixture_iff]
-  exact threshold hv
-
 end
 end Theory.WernerLocality

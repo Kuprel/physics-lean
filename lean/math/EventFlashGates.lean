@@ -52,24 +52,6 @@ theorem gates (z : F.Forecast d) (o : Normal.Aligned B)
     fun k h => ⟨Normal.with_early l r (y k h).1,Normal.against_early l r (y k h).2⟩,
     fun k h => ⟨Normal.with_late l r (n k h).1,Normal.against_late l r (n k h).2⟩⟩
 
-theorem quantum (f : Fits P G) (n : G.Dominant)
-    (a : Forty.first.mid.Covers (P i)) (b : Forty.second.mid.Covers (P j))
-    (o : Normal.Aligned Q)
-    (c : Normal.Close (Normal.zero (Full.sample (F.orbit.experiment Q) t)))
-    (e : Normal.Close (Normal.shift (Full.sample (F.orbit.experiment Q) t)))
-    (h : d ∈ Icc 0 (2*π)) (v : Normal.Aligned B) : F.Predictions B d := by
-  obtain ⟨l,r⟩ := (Normal.law F.orbit o t).tide_window c e
-  exact F.gates (F.forecast f n a b o c e h) v l r
-
-theorem quantum_from_tables (f : Fits P G) (n : G.Dominant)
-    {l : Reading Forty.first.mid} {r : Reading Forty.second.mid}
-    (a : l.Matches (P i)) (b : r.Matches (P j))
-    (o : Normal.Aligned Q)
-    (c : Normal.Close (Normal.zero (Full.sample (F.orbit.experiment Q) t)))
-    (e : Normal.Close (Normal.shift (Full.sample (F.orbit.experiment Q) t)))
-    (h : d ∈ Icc 0 (2*π)) (v : Normal.Aligned B) : F.Predictions B d :=
-  F.quantum f n (f.covers_record a) (f.covers_record b) o c e h v
-
 theorem separation (z : F.Predictions B d) {k j : ℕ} (a : 3 ≤ k) (b : 1 ≤ j) :
     0.545 < F.forward B d k - F.backward B d j := by
   linarith only [(z.2.2.2 k a).1.1,(z.2.2.1 j b).2.2]

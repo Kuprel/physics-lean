@@ -1,5 +1,6 @@
 import math.EventFiniteErrors
-import math.EventThreeReceivers
+import math.EventFiniteForecast
+import math.EventHaloSurvey
 import math.EventFiniteLimit
 
 /-!
@@ -22,15 +23,6 @@ theorem recovers {G : Exterior} {U : Factor G} {F : Flash G} {m : Mark} {e : ℝ
     (h : report t U F m e) (u : Errors.encloses t m.1 m.2 e) : t.seen U F := by
   obtain ⟨p,k,c,d⟩ := h
   exact valid k c d u
-
-theorem uncertain {G : Exterior} {U : Factor G} {A B C : Flash G}
-    {a b c : Mark} {e : ℝ} (h : report one U A a e) (k : report two U B b e)
-    (n : report three U C c e) (x : Errors.encloses one a.1 a.2 e)
-    (y : Errors.encloses two b.1 b.2 e) (z : Errors.encloses three c.1 c.2 e) :
-    A.x < B.x ∧ B.x < C.x ∧ B.o ∈ Ioo (19.45:ℝ) 20.58 ∧
-    G.F B.x/G.A G.p ∈ Ioo (157.7:ℝ) 162.5 ∧
-    AngularRange (U.receives B.x B.orbit.rider) 34.1 36.5 :=
-  prediction (recovers h x) (recovers k y) (recovers n z)
 
 end
 end Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example

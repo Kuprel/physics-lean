@@ -1,8 +1,10 @@
 // Run with node --test map/tools/ids.test.js
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { canonical, searchId, searchLink, resultCode, codeRange, resolve, former, archived } = require('../ids');
+const { canonical, searchId, searchLink, resultCode, codeRange, resolve, former, archived, theoremKey } = require('../ids');
 const read = file => fs.readFileSync(path.join(__dirname, '..', '..', file), 'utf8');
+const { isTarget } = require('./registry');
+const targetSources = ['math', 'physics'].map(layer => read('lean/' + layer + '/UnsolvedTargets.lean')).join('\n');
 const ctx = vm.createContext({ window: {} });
 for (const file of ['data-1', 'data-2', 'data-3', 'data-4', 'research', 'branches', 'formal', 'status-data', 'tasks', 'catalogue-data', 'registry', 'inputs'])
   vm.runInContext(read('map/' + file + '.js'), ctx);
@@ -134,13 +136,18 @@ test('the essay, proof map and full theorem audit link to the current Lean state
 });
 
 test('retired result names resolve to the exact indexed Lean proof', () => {
-  const refs = new Set(ctx.window.MAP_THEOREMS.map(t => t[0]));
-  const active = new Set(nodes.map(n => n.mainProof));
+  const refs = new Map();
+  for (const [ref] of ctx.window.MAP_THEOREMS) {
+    const key = theoremKey(ref);
+    refs.set(key, (refs.get(key) || 0) + 1);
+  }
+  const active = new Set(nodes.filter(n => n.mainProof).map(n => theoremKey(n.mainProof)));
   for (const [id, [ref, title]] of Object.entries(archived)) {
-    assert.ok(!byId[id] && !active.has(ref), id);
+    assert.ok(!byId[id] && !active.has(theoremKey(ref)), id);
     assert.ok(!ctx.window.MAP_REGISTRY[ref.split(':')[1]], id);
     assert.doesNotMatch(title, /^[MPU]\d+\b/);
-    assert.ok(refs.has(ref) && title, ref);
+    assert.equal(refs.get(theoremKey(ref)), 1, ref);
+    assert.ok(title && fs.existsSync(path.join(__dirname, '../../lean', ref.split(':')[0] + '.lean')), ref);
     for (const prefix of ['', 'proofs/', 'research/', 'theorems/'])
       assert.equal(resolve(prefix + id, byId, topics), 'theorems/' + id);
   }
@@ -164,8 +171,8 @@ test('M1–M128 are distinct from solved and open U numbers', () => {
   for (const parent of n.d) assert.equal(links[parent + '>' + n.id].kind, 'proof');
   assert.match(n.math, /\\exists/);
   assert.doesNotMatch(n.math + n.g + n.x, /0\.4[67]\b/);
-  assert.doesNotMatch(read('lean/math/UnsolvedTargets.lean'), /\bU6\b|namespace Kitaev\b|\bkitaevSupersymmetry\b/);
-  assert.equal(n.mainProof, 'math/KitaevStrict:Theory.KitaevStrict.first_zero_target');
+  assert.doesNotMatch(targetSources, /\bU6\b|namespace Kitaev\b|\bkitaevSupersymmetry\b/);
+  assert.match(n.mainProof, /^(math|physics)\/KitaevStrict:Theory\.KitaevStrict\.first_zero_target$/);
   assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
   assert.ok(!tasks.some(t => t.id === id));
   assert.equal(status.history.at(-1).todoUnsolved, 31);
@@ -178,8 +185,8 @@ test('M1–M128 are distinct from solved and open U numbers', () => {
 });
 
 test('completed finite models remain accessible separately from the new open statements', () => {
-  const proofs = new Set(ctx.window.MAP_THEOREMS.map(t => t[0]));
-  const targets = read('lean/math/UnsolvedTargets.lean');
+  const proofs = new Set(ctx.window.MAP_THEOREMS.map(t => theoremKey(t[0])));
+  const targets = targetSources;
   for (const [slug, name] of [
     ['singlet-four-point', 'singletFourPoint'],
     ['scalar-resolution', 'scalarResolution'],
@@ -191,7 +198,7 @@ test('completed finite models remain accessible separately from the new open sta
     ['three-constant-recovery', 'threeConstantRecovery']
   ]) {
     const proof = byId[slug]?.mainProof || archived[slug]?.[0];
-    assert.ok(proofs.has(proof), slug);
+    assert.ok(proofs.has(theoremKey(proof)), slug);
     assert.ok(!targets.includes('def ' + name + ' '), name);
     assert.ok(!tasks.some(t => t.id === slug));
     if (byId[slug]) assert.match(byId[slug].code, /^M\d+$/);
@@ -201,7 +208,8 @@ test('completed finite models remain accessible separately from the new open sta
     const q = byId[resolve(code, byId, topics)];
     assert.equal(q.k, 'op', code);
     assert.ok(q.math && q.notation && !q.solved && !q.mainProof, code);
-    assert.equal(q.targetRef, 'math/UnsolvedTargets:UnsolvedTargets.' + q.target);
+    const file = tasks.find(t => t.id === q.id).targetFile;
+    assert.equal(q.targetRef, file.slice(5, -5) + ':UnsolvedTargets.' + q.target);
     assert.ok(ctx.window.MAP_DECLS[q.targetRef].signature, code);
   }
 });
@@ -400,7 +408,7 @@ test('every public code opens its single registered item in the map and filters'
         assert.equal(resultCode('@' + key), code);
       }
     }
-    if (file === 'math/UnsolvedTargets.lean') {
+    if (isTarget(file)) {
       assert.equal(n.id, slug);
       assert.equal('UnsolvedTargets.' + n.target, name);
       assert.equal(n.k, 'op');
@@ -443,7 +451,7 @@ test('reading links exist and are distinct from proof evidence', () => {
 });
 
 test('reading links appear once in each direction even when both results name each other', () => {
-  const env = vm.createContext({ window: { MAP_TASKS: [], MapIds: { archived } },
+  const env = vm.createContext({ window: { MAP_TASKS: [], MapIds: { archived, theoremKey } },
     document: { getElementById: () => null } });
   vm.runInContext(read('links.js'), env);
   vm.runInContext(read('map/catalogue.js'), env);

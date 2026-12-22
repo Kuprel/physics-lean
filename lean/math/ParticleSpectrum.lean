@@ -15,7 +15,6 @@ noncomputable section
 
 variable {m : ℝ} {μ : Measure (Shell m)}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
-
 omit [InnerProductSpace ℂ V] in
 theorem support (f : Lp V 2 μ) :
     ∀ᵐ p ∂distribution f, 0 < p 0 ∧ Wigner.interval p = -m^2 := by
@@ -73,11 +72,6 @@ theorem particle [SFinite μ] [SecondCountableTopology V] {U : Rep μ V}
   obtain ⟨f,n⟩ := packet
   by_contra! fixed
   exact n (no_fixed law f (fun a => fixed a f))
-
-theorem massive (hm : 0 < m) (n : ℕ) : Particle (μ := ShellMeasure.massive hm)
-    (V := SpinPower.space n) (massiveModel hm n).U :=
-  particle (V := SpinPower.space n) (massiveModel hm n).law (ParticleHilbert.massive_strong hm n)
-    (massive_irreducible hm n) (ShellPackets.rest_packet hm n)
 
 theorem light (n : ℤ) : Particle (ParticleHilbert.light n) :=
   particle (light_law n) (ParticleHilbert.light_strong n) (light_irreducible n)

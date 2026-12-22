@@ -1,4 +1,4 @@
-import math.DampedCoverage
+import physics.DampedCoverage
 
 set_option autoImplicit false
 

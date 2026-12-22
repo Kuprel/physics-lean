@@ -13,25 +13,6 @@ namespace Theory.EventGeometry.Spherical.Normal
 noncomputable section
 open Real Set Orbital JacobiEvolution Coupled
 
-def common := exp (-π*(2429/1944 : ℝ))
-def reserve := exp (-π*(1+((1/486:ℝ)^2-1/486)/4))
-
-theorem nominal : Relational.cost common = 2429/1944 := by
-  rw [Relational.cost,common,log_exp]
-  field_simp
-
-theorem exact_pair {v b x y z : ℝ} (h : PairLaw v b x y z) (u : x = common) (w : y = common) :
-    v = 1/486 ∧ b = -(1/2) ∧ z = reserve := by
-  obtain ⟨m,e⟩ := h.equal (w.trans u.symm)
-  rw [u,nominal] at e
-  have k : v = 1/486 := by linarith only [e]
-  exact ⟨k,m,by rw [h.other,k,m,reserve]; congr 1; ring⟩
-
-theorem reverse {x y z : ℝ} (h : PairLaw (1/486) (-(1/2)) x y z) :
-    x = common ∧ y = common ∧ z = reserve := by
-  rw [h.plain,h.displaced,h.other,common,reserve]
-  norm_num
-
 theorem crossing_time : ∃ t > 0, drift (1/486) t = -(1/2) := by
   let u := √(1/486:ℝ)
   have p : 0 < u := by unfold u; positivity
@@ -47,16 +28,6 @@ theorem crossing_time : ∃ t > 0, drift (1/486) t = -(1/2) := by
     change sin (u*(z/u))/u = _
     rw [mul_div_cancel₀ _ p.ne',v]
     field_simp⟩
-
-theorem possible (S : Site) (h : S.vertical = 1/486) :
-    ∃ t > 0, ∀ Q, Aligned Q →
-      let p := Full.sample (S.experiment Q) t
-      zero p = common ∧ shift p = common ∧ target p = reserve := by
-  obtain ⟨t,u,a⟩ := crossing_time
-  refine ⟨t,u,fun Q q => ?_⟩
-  have e := law S q t
-  rw [h,a] at e
-  exact reverse e
 
 theorem angle {α : ℝ} (p : α ∈ Ioo (0:ℝ) (π/2)) (h : sin α^2 = 3/13) :
     28.70 < degrees α ∧ degrees α < 28.72 :=

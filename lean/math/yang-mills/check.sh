@@ -4,6 +4,7 @@ set -euo pipefail
 source_dir=$(cd "${1:?Supply an October or November Wilson checkout}" && pwd)
 cd "$(dirname "$0")/../.."
 project=math/yang-mills
+values=physics/yang-mills
 if [[ -f "$source_dir/lean/YangMills/Existence.lean" ]]; then
     source_dir="$source_dir/lean"
 fi
@@ -46,13 +47,28 @@ for name in "${interfaces[@]}"; do
     fi
 done
 
+# Keep the order of the public checks in both layers. A mixed check
+# imports its own mathematical part as well as earlier specializations.
+sources=()
+for name in "${common[@]}" "${specific[@]}"; do
+    if [[ -f "$project/$name.lean" ]]; then
+        sources+=("$project/$name.lean")
+    elif [[ ! -f "$values/$name.lean" ]]; then
+        echo "Missing check $name" >&2
+        exit 1
+    fi
+done
+for name in "${common[@]}" "${specific[@]}"; do
+    for file in "$values/$name.lean" "$values/${name}Values.lean"; do
+        if [[ -f "$file" ]]; then sources+=("$file"); fi
+    done
+done
+
 if [[ -z "${LEAN_PATH:-}" ]]; then
     deps=()
-    for name in "${common[@]}" "${specific[@]}"; do
-        while read -r module; do
-            deps+=("$module")
-        done < <(awk '$1 == "import" && $2 ~ /^math[.]/ {print $2}' "$project/$name.lean")
-    done
+    while read -r module; do
+        deps+=("$module")
+    done < <(awk '$1 == "import" && $2 ~ /^(math|physics)[.]/ {print $2}' "${sources[@]}" | sort -u)
     lake build "${deps[@]}"
     LEAN_PATH=$(lake env printenv LEAN_PATH)
 fi
@@ -82,7 +98,8 @@ else
         compile "$source_dir" "$name"
     done
 fi
-for name in "${common[@]}" "${specific[@]}"; do
-    compile "$project" "$name"
+for file in "${sources[@]}"; do
+    name=${file##*/}
+    compile "${file%/*}" "${name%.lean}"
 done
 echo "Verified ${#common[@]} shared and ${#specific[@]} $version checks."

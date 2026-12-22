@@ -1,5 +1,5 @@
 import math.AllParticles
-import math.SpinContinuation
+import math.Links
 
 /-!
 # From particle labels to field statistics
@@ -12,7 +12,7 @@ point-local field exists for it.
 -/
 namespace Theory.ParticleExchange
 open MeasureTheory SpinFrame SpinPoincare SpinParticle SpinLittle Wigner
-open SpinContinuation AllParticles ContinuousSpin
+open AllParticles ContinuousSpin
 noncomputable section
 
 def index : Label → ℕ
@@ -74,27 +74,6 @@ theorem turn {l : Label} (e : Represents U l) (x : H) :
     apply T.injective
     rw [hT,map_smul]
     exact (continuous_turn r s _).trans (by cases s <;> simp [index])
-
-def LocalTest (n : ℕ) (ε : ℝ) : Prop :=
-  ∃ (W V : ℂ → ℂ) (a b : ℝ), Orbit n W ∧ Orbit n V ∧
-    0 < a+b ∧ W middle = a ∧ V middle = b ∧ (ε = 1 ∨ ε = -1) ∧
-    W 0 = (ε : ℂ) * V endPoint
-
-/-- A full rotation of the actual representation multiplies every vector
-by the sign found from locality. The sign is independent of the field used. -/
-theorem classified [CompleteSpace H] (h : SharpMass.Eligible U) :
-    ∃! l, Represents U l ∧
-      (∀ x, U fullTurn x = ((-1 : ℂ)^index l) • x) ∧
-      (ordinary l → ∀ ε, LocalTest (index l) ε →
-        ε = (-1 : ℝ)^index l ∧ ∀ x, U fullTurn x = (ε : ℂ) • x) := by
-  obtain ⟨l,hl,hu⟩ := (all_particles U).mp h
-  refine ⟨l, ⟨hl, turn hl, ?_⟩, fun j hj => hu j hj.1⟩
-  rintro _ ε ⟨W,V,a,b,hw,hv,hn,wa,vb,hs,hc⟩
-  have he := (statistics hw hv hn wa vb hs hc).1
-  refine ⟨he,fun x => ?_⟩
-  rw [turn hl, he]
-  push_cast
-  rfl
 
 end
 end Theory.ParticleExchange

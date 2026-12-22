@@ -66,27 +66,6 @@ theorem field_mix (a : One) :
   unfold realField linearSymbol
   linear_combination h
 
-theorem kernel_complex (a b : One) :
-    (kernel (state C v) a b : ℂ) = realField v C a * realField v C b := by
-  have e (y : One) : realField v C y = ↑(2 * (⟪y,label C v⟫_ℂ).re) := by
-    rw [realField,linearSymbol,← inner_conj_symm (label C v) y,add_comm,add_conj]
-  rw [e,e,kernel,state,normal_coherent,ofReal_mul]
-
-theorem kernel_mix (a b : One) :
-    linearSymbol a (label C v) (label C w) * linearSymbol b (label C v) (label C w) =
-      combine (kernel (state C (sumLabel v w)) a b)
-        (kernel (state C (diffLabel v w)) a b) (kernel (state C (both v w)) a b) := by
-  have e (x : One) : realField (both v w) C x =
-      realField (sumLabel v w) C x + realField (diffLabel v w) C x := by
-    simp only [realField,linearSymbol,label_both,inner_add_right,inner_add_left]
-    ring
-  have f (x : One) : linearSymbol x (label C v) (label C w) =
-      (realField (sumLabel v w) C x + I * realField (diffLabel v w) C x)/2 := by
-    rw [field_mix]
-    ring
-  simp only [kernel_complex,e,f,combine]
-  linear_combination realField (diffLabel v w) C a * realField (diffLabel v w) C b / 4 * I_sq
-
 variable {C : Cut} {ℏ : ℝ} {z : ℂ} {A t : ℝ} {K L M : One → One → ℝ} {e f g : ℝ}
 
 theorem Profile.combine_real (h : Profile C ℏ z A t K e) (k : Profile C ℏ z A t L f)

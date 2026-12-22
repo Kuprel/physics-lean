@@ -1,4 +1,4 @@
-import math.NullAreaEntropy
+import physics.NullAreaEntropy
 
 /-!
 # Audit the scalar null energy and stationary focusing bounds

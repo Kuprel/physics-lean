@@ -36,17 +36,5 @@ def Certificate (r : ℝ) : Prop :=
       0 ≤ Q ∧ F (dots a b) ≤ Q ∧ L*Q + ∑ j, c j * H j ≤ 1 ∧
       (∀ j, |H j| ≤ Q) ∧ r + ∑ j, |c j| ≤ L
 
-theorem transfer {r : ℝ} (hr : 0 ≤ r) (cert : Certificate r) :
-    ProjectorLocal (NoisyBell.state r) ∧ r ≤ projectiveVisibility := by
-  have h : AllLocal r := by
-    intro m n a b
-    apply (dual _).mpr
-    intro F hf
-    obtain ⟨Q,L,c,H,hq,hs,hl,hv,hm⟩ := cert m n a b F hf
-    rw [map_smul,smul_eq_mul]
-    exact rounding c H hr hq hs hl hv hm
-  have hbound := (threshold hr).mp h
-  exact ⟨(projective_threshold hr).mpr hbound, certified.1.symm ▸ hbound⟩
-
 end
 end Theory.WernerBound

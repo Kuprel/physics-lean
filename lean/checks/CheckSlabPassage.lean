@@ -1,4 +1,4 @@
-import math.SlabPassage
+import physics.SlabPassage
 
 set_option autoImplicit false
 

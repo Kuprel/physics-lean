@@ -81,7 +81,6 @@ theorem spin_axis (hm : 0 < m) (he : 0 < ε) (r : ℝ) (b : Bool) (i : Index) :
   simp only [packet,e,profile,on_axis r hy]
   ring
 
-
 /-- The spin basis at y is transported by A. Its column matrix is
 pol(m,A B(y),b), by `MassiveSpinors.transform`. -/
 def component (hm : 0 < m) (he : 0 < ε) (κ lam : ℂ) (A : Spinor) (x : Four) (j : Index) :=
@@ -131,7 +130,6 @@ theorem scalar_covariant (m : ℝ) (he : 0 < ε) (κ lam : ℂ) (A B : Spinor) (
     scalarStar m he κ lam (B*A) (matrix B *ᵥ x) = scalarStar m he κ lam A x := by
   simp only [scalar,scalarStar,scalarPacket,shift_covariant,and_self]
 
-
 def starComponent (hm : 0 < m) (he : 0 < ε) (κ lam : ℂ) (A : Spinor) (x : Four) (j : Index) :=
   ChargedExterior.adjoint (conj lam • bra (spin hm he A x true j)) (conj κ • spin hm he A x false j)
 
@@ -171,17 +169,6 @@ theorem inner_axis (m : ℝ) (he : 0 < ε) (l r : ℝ) :
   unfold SpectralBoost.energy
   push_cast
   linear_combination ((ε:ℂ)*y.1.1 + ε*y.1.2) * Complex.I_sq
-
-theorem scalar_value (m : ℝ) (he : 0 < ε) (κ lam : ℂ) (ζ l r : ℝ) :
-    (FieldPolynomials.vacuum (scalar m he κ lam 1 (-axis l)
-      (scalarStar m he κ lam 1 (-axis r) 1)) +
-    ζ * FieldPolynomials.vacuum (scalarStar m he κ lam 1 (-axis r)
-      (scalar m he κ lam 1 (-axis l) 1))) / MassiveScalar.normFactor =
-    ScalarField.value κ lam ζ (MassiveScalar.packet m he l) (MassiveScalar.packet m he r) := by
-  simp only [scalar,scalarStar,FieldPolynomials.two_point,LinearMap.smul_apply,smul_eq_mul,
-    LinearMap.comp_apply,LinearMap.fst_apply,LinearMap.snd_apply,innerₛₗ_apply_apply,
-    inner_smul_right,inner_axis,ScalarField.value,ScalarField.phi,ScalarField.phiStar,
-    ScalarField.particle,ScalarField.anti,MassiveScalar.normFactor]
 
 end
 end Theory.FieldFrames

@@ -1,4 +1,4 @@
-import math.EventDensityBoundary
+import physics.EventDensityBoundary
 
 /-!
 # Sharp density range and stable pressure from finite probability data

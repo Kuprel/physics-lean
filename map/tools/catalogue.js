@@ -1,18 +1,21 @@
 const fs = require('node:fs'), path = require('node:path');
 const { proofTargets } = require('../ids');
 const targets = new Map();
-const targetFile = 'lean/math/UnsolvedTargets.lean';
-const lines = fs.readFileSync(path.join(__dirname, '../..', targetFile), 'utf8').split(/\r?\n/);
-const namespaces = [];
-lines.forEach((line, i) => {
-  if (line.startsWith('namespace ')) namespaces.push(line.slice(10));
-  if (line === 'end ' + namespaces.at(-1)) namespaces.pop();
-  const match = /^def (\w+)\b/.exec(line);
-  if (match && namespaces.length === 1 && namespaces[0] === 'UnsolvedTargets') {
-    if (targets.has(match[1])) throw Error('Repeated Lean target ' + match[1]);
-    targets.set(match[1], { targetFile, targetLine: i + 1 });
-  }
-});
+for (const layer of ['math', 'physics']) readTargets('lean/' + layer + '/UnsolvedTargets.lean');
+
+function readTargets(targetFile) {
+  const lines = fs.readFileSync(path.join(__dirname, '../..', targetFile), 'utf8').split(/\r?\n/);
+  const namespaces = [];
+  lines.forEach((line, i) => {
+    if (line.startsWith('namespace ')) namespaces.push(line.slice(10));
+    if (line === 'end ' + namespaces.at(-1)) namespaces.pop();
+    const match = /^def (\w+)\b/.exec(line);
+    if (match && namespaces.length === 1 && namespaces[0] === 'UnsolvedTargets') {
+      if (targets.has(match[1])) throw Error('Repeated Lean target ' + match[1]);
+      targets.set(match[1], { targetFile, targetLine: i + 1 });
+    }
+  });
+}
 
 // Keep the catalogue section keys used by previous snapshots. Normalize
 // headings only, leaving task bodies, line numbers and sorting output intact.

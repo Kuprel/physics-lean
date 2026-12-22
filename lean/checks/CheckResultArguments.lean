@@ -39,7 +39,7 @@ def check (root : System.FilePath) (table : System.FilePath) : IO Unit := do
     unless line.startsWith "M" || line.startsWith "P" || line.startsWith "U" do continue
     let [tag, name, file, _] := line.splitOn "\t"
       | throw (IO.userError s!"Malformed registry row {line}")
-    if file == "math/UnsolvedTargets.lean" then continue
+    if file == "math/UnsolvedTargets.lean" || file == "physics/UnsolvedTargets.lean" then continue
     let path := (root / file).withExtension "olean"
     unless ← path.pathExists do
       IO.eprintln s!"{tag} missing module {path}"

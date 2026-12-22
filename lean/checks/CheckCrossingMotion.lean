@@ -1,4 +1,6 @@
 import math.EventCrossingNoSpeed
+import physics.EventNormalCrossing
+import physics.EventSurveyDecision
 
 /-!
 # Inferring motion and stress from paired launches

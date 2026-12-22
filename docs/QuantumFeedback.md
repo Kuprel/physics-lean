@@ -759,7 +759,7 @@ The [check](../lean/checks/CheckEventFeedback.lean) covers 2,467 proofs in
 `Classical.choice` and `Quot.sound`. Run it from `lean/`:
 
 ```sh
-lake build math.EventFeedbackComposition math.EventFeedbackLaunch math.EventFeedbackTolerance math.EventFeedbackPredict math.EventFeedbackLocate math.EventFeedbackRobust math.EventFeedbackSingle math.EventFeedbackSigns math.EventFeedbackRecord math.EventFeedbackMargin math.EventFeedbackLater math.EventFeedbackTurns math.EventFeedbackCount
+lake build physics.EventFeedbackComposition physics.EventFeedbackLaunch physics.EventFeedbackTolerance physics.EventFeedbackPredict physics.EventFeedbackLocate physics.EventFeedbackRobust physics.EventFeedbackSingle physics.EventFeedbackSigns physics.EventFeedbackRecord physics.EventFeedbackMargin physics.EventFeedbackLater physics.EventFeedbackTurns physics.EventFeedbackCount
 lake env lean -DautoImplicit=false -DwarningAsError=true checks/CheckEventFeedback.lean
 ```
 

@@ -62,18 +62,6 @@ theorem predict_band (a : t.Covers (P u) (P i) (P v))
   have m := (f.located b h.2.1).mul n v k
   exact b.2.1.2.div m h.2.1.2.2.2 (v.product k)
 
-theorem forty_ppm
-    (a : Forty.first.Covers (P u) (P i) (P v))
-    (b : Forty.second.Covers (P w) (P j) (P z))
-    (d : Forty.source.Holds (f.signal i)) :
-    ∃ (axis : Sky) (α : ℝ), α ∈ Ioo (0:ℝ) (π/2) ∧ sin α^2 = f.signal j ∧
-      (∀ y, f.sees j y ↔ cos α ≤ axis.dot y) ∧
-      21.50 < degrees α ∧ degrees α < 22.94 := by
-  obtain ⟨axis,α,p,q,m⟩ := f.observed j
-  have c := f.predict_band a b d Forty.ready
-  rw [← q] at c
-  exact ⟨axis,α,p,q,m,Forty.degrees_bound p c⟩
-
 end Fits
 end
 end Theory.EventGeometry.Spherical

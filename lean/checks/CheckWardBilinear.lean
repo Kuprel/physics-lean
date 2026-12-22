@@ -1,5 +1,5 @@
 import checks.CheckWardPositions
-import CheckPower
+import CheckPowerValues
 
 /-!
 # Linearity and centering in a selected two-point function

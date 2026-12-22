@@ -1,5 +1,5 @@
 import checks.CheckTracePole
-import math.MassAsymptotic
+import physics.MassAsymptotic
 
 /-!
 # Ultraviolet growth of any invariant-mass representation of the trace

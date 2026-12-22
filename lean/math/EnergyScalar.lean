@@ -63,10 +63,5 @@ theorem Sixth.law (d : Sixth A) {μ : Measure ℝ} (r : LaplaceTests.Represents 
   rw [(RadialTrace.mixture_line r q).2,← d.scalar_reading q,RadialTrace.reading]
   field_simp
 
-theorem Admissible.unique (d : Admissible A) :
-    ∃! μ, LaplaceTests.Represents (reading A) μ := by
-  obtain ⟨μ,r⟩ := d.measure
-  exact ⟨μ,r,fun _ h => RadialTrace.unique (d.power.law h) (d.power.law r)⟩
-
 end
 end Theory.RadialEnergy

@@ -13,15 +13,15 @@ import math.HermiteRodrigues
 import math.OscillatorPackets
 import math.PauliShell
 import math.BosonGround
-import math.CHSHMixed
-import math.CHSHOutcomes
+import physics.CHSHMixed
+import physics.CHSHOutcomes
 import math.SwitchInstruments
 import math.ContinuousCasimir
 import math.AdSIntegration
 import math.AdSCenter
 import math.RandomAccessDecoders
 import math.ErasureScale
-import math.GasArrow
+import physics.GasArrow
 import math.FamilyRatios
 import math.MajoranaCharge
 import math.VacuumHorizon
@@ -53,6 +53,7 @@ import math.DispersiveCutoffs
 import math.SymmetricEnergy
 import math.TensorPackets
 import math.GravitonDispersion
+import physics.ParticleSpectrum
 
 /-!
 # Verified statements removed from the MATH SOLVED queue

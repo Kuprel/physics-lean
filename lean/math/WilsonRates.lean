@@ -38,28 +38,6 @@ theorem between_rates {x y : ℝ} (hx : 0 < x) (h : x < y) :
 
 open WilsonBootstrap
 
-/-- If the two bounds hold on a box, a successful starting size cannot
-be too small. Sizes above the box itself need no estimate. -/
-theorem lower_size {n q D P : ℕ+} {R : ℝ} (r : 0 < R) (p : 2 ≤ P.val)
-    (e : 2*q.val = P.val*D.val)
-    (b : n ≤ q → exp (-(2*R)*P.val) < exp (-exponent*q.val/(2*n.val))) :
-    min 1 (exponent / (8*R)) * D.val < (n.val:ℝ) := by
-  have np : (0:ℝ) < n.val := by exact_mod_cast n.pos
-  have dp : (0:ℝ) < D.val := by exact_mod_cast D.pos
-  by_cases h : n ≤ q
-  · apply lt_of_le_of_lt (mul_le_mul_of_nonneg_right (min_le_right _ _) dp.le)
-    have v := (lt_div_iff₀ (by positivity)).mp (exp_lt_exp.mp (b h))
-    have u : 2*(q.val:ℝ) = P.val*D.val := by exact_mod_cast e
-    have z : 0 < (P.val:ℝ) := by exact_mod_cast P.pos
-    rw [div_mul_eq_mul_div,div_lt_iff₀ (by positivity)]
-    apply lt_of_mul_lt_mul_left _ z.le
-    linarith only [v,congrArg (exponent * ·) u]
-  · apply lt_of_le_of_lt (mul_le_mul_of_nonneg_right (min_le_left _ _) dp.le)
-    rw [one_mul]
-    have v := Nat.mul_le_mul_right D.val p
-    change ¬ n.val ≤ q.val at h
-    exact_mod_cast (show D.val < n.val by omega)
-
 /-- Logarithmic growth, uniformly in the second index. -/
 def LogSlope (d : ℕ → ℕ) (β : ℕ → ℕ → ℝ) (b : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ m, |β n m / log (d n : ℝ) - b| < ε
@@ -104,7 +82,6 @@ theorem LogSlope.exp_lower (u : LogSlope d β b) (hd : StrictMono d)
   have l := mul_lt_mul_of_pos_right k z
   rw [mul_right_comm,sub_mul,div_mul_cancel₀ _ z.ne'] at l
   linarith only [l,(div_lt_iff₀ j).mp y]
-
 
 end
 end Theory.WilsonDyadic

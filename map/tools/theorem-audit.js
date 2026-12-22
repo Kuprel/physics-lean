@@ -3,6 +3,8 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs'), path = require('node:path');
 const { STANDARD: standard } = require('../model');
+const registered = {};
+require('./registry').registry(registered);
 
 function readLeanIndex() {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'decls.json'), 'utf8'));
@@ -34,8 +36,10 @@ function selected(n, decls) {
   const inputs = d.inputs || [], args = d.arguments || [];
   if (inputs.some(t => !/^[AC][1-9]\d*$/.test(t)) || new Set(inputs).size !== inputs.length ||
       args.some(t => !inputs.includes(t))) throw Error('Invalid or experimental source on ' + ref);
+  const specialization = /^[MU][1-9]\d*$/.test(n.code) && ref.startsWith('physics/') &&
+    registered[n.code] === ref;
   if (/^[MU][1-9]\d*$/.test(n.code)) {
-    if (inputs.length || !ref.startsWith('math/')) throw Error('Non-math input on ' + ref);
+    if (inputs.length || (!ref.startsWith('math/') && !specialization)) throw Error('Non-math input on ' + ref);
   } else if (!/^P[1-9]\d*$/.test(n.code) || !ref.startsWith('physics/') ||
              !(args.some(t => t.startsWith('A')) || inputs.some(t => t.startsWith('C')))) {
     throw Error('Expected a physics axiom in an argument or a constant on ' + ref);
@@ -47,7 +51,8 @@ function selected(n, decls) {
     for (const caller of reached) for (const dep of decls[caller].uses) reached.add(dep);
     for (const [label, step] of n.mathSteps) {
       const theorem = decls[step];
-      if (!label || !step.startsWith('math/') || !reached.has(step) || !theorem ||
+      const eligible = step.startsWith('math/') || (specialization && step.startsWith('physics/'));
+      if (!label || !eligible || !reached.has(step) || !theorem ||
           theorem.private || theorem.inputs?.length || !['theorem', 'lemma'].includes(theorem.kind))
         throw Error('Invalid mathematical step ' + step + ' on ' + ref);
       logic(step, theorem);

@@ -25,13 +25,5 @@ structure ActsOn (Q : L →ₗ[ℂ] R →ₗ[ℂ] H) (A B : Side H) (P : Side L)
   bz : ∀ x y, B.Z (Q x y) = Q x (S.Z y)
   bx : ∀ x y, B.X (Q x y) = Q x (S.X y)
 
-theorem factors {Q : L →ₗ[ℂ] R →ₗ[ℂ] H} {A B : Side H} {P : Side L} {S : Side R}
-    (h : ActsOn Q A B P S) (x : L) (y : R) :
-    extract A B (Q x y) = groupBits Q (swap P x) ((turn.comp (swap S)) y) := by
-  apply ext <;> apply ext <;>
-    simp [extract_apply,twist,collect_apply,both_apply,swap_apply,turn_apply,
-      groupBits,h.az,h.ax,h.bz,h.bx] <;> module
-
-
 end
 end Theory.Rigidity

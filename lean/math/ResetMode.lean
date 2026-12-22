@@ -69,15 +69,6 @@ theorem rate_bound (v : ℝ) : ‖rate v‖ ≤ 2 := by
     nlinarith [h.2,sq_nonneg v]
   · simp [(support h).2]
 
-def mass := ∫ v in (0:ℝ)..1, pulse v ^ 2
-
-theorem mass_pos : 0 < mass := by
-  apply intervalIntegral.integral_pos zero_lt_one
-  · exact (pulse_cont.pow 2).continuousOn
-  · exact fun v _ => sq_nonneg _
-  · exact ⟨1/2,by norm_num,by norm_num [pulse,q]⟩
-
-
 def wedge (v w : ℝ) := pulse v * rate w - rate v * pulse w
 
 def quotient (v w : ℝ) := 2*v*(1-v)*w*(1-w)*(v*w + (1-v)*(1-w))

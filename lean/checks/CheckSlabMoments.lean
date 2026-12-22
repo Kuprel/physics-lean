@@ -1,5 +1,5 @@
 import checks.CheckSlabCenter
-import CheckOddProjection
+import CheckOddProjectionValues
 import math.WallProjection
 
 /-!

@@ -46,17 +46,6 @@ theorem residual {t a d : ℝ} (h : |t| ≤ 1) (x : |a| ≤ 1/50000) (y : |d| �
   obtain ⟨v,w⟩ := rangeP h
   linarith only [(abs_le.mp c).1,w,mul_le_mul_of_nonneg_left u v.le]
 
-theorem stable (n : ℕ) {g : jets 20} (h : ‖onWindow 20 g‖ ≤ 1/50000) :
-    Allowed (profile n + cube g) := by
-  intro r w
-  have z : |r-20| ≤ 1 := abs_le.mpr ⟨by linarith only [w.1],by linarith only [w.2]⟩
-  have v := residual z ((control g r).1.trans h) ((control g r).2.trans h)
-  rw [P,add_sub_cancel] at v
-  change 0 ≤ 1+(((profile n).val r).1+((cube g).val r).1) +
-    (r^3+r)*(((profile n).val r).2+((cube g).val r).2)
-  rw [third]
-  linarith only [mul_le_mul_of_nonneg_left v (sq_nonneg (r-20)),quadratic n z]
-
 theorem tiny {g : jets 20} {δ : ℝ} (v : ‖onWindow 20 g‖ < δ) (r : ℝ) :
     |((cube g).val r).1| < δ := by
   by_cases w : r ∈ window 20

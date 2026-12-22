@@ -1,4 +1,5 @@
-import math.EventThreeReceivers
+import math.EventFiniteForecast
+import math.EventHaloSurvey
 import math.EventSparseTrigger
 import math.EventAxisAvailable
 
@@ -52,38 +53,6 @@ theorem produces {r : Reading} (a : 6 ≤ F.s) (b : 0 < u)
   change r.trigger ((1/256)/Halo.a (√(F.o^2)))
     (Halo.f (√(F.o^2))/Halo.a (√(F.o^2))-F.o^2) u
   rwa [sqrt_sq (radial_pos (F.inner.trans F.span)).le]
-
-theorem receiver1 (a : 6 ≤ F.s) (o : F.o = 19.5) :
-    one.seen Halo.factor F := by
-  apply produces (u:=0.294) a (by norm_num)
-  · rw [o]
-    norm_num
-  · rw [o]
-    norm_num [Reading.trigger,one,Halo.a,Halo.f]
-
-theorem receiver2 (a : 6 ≤ F.s) (o : F.o = 20) :
-    two.seen Halo.factor F := by
-  apply produces (u:=0.2972) a (by norm_num)
-  · rw [o]
-    norm_num
-  · rw [o]
-    norm_num [Reading.trigger,two,Halo.a,Halo.f]
-
-theorem receiver3 (a : 6 ≤ F.s) (o : F.o = 20.5) :
-    three.seen Halo.factor F := by
-  apply produces (u:=0.3003) a (by norm_num)
-  · rw [o]
-    norm_num
-  · rw [o]
-    norm_num [Reading.trigger,three,Halo.a,Halo.f]
-
-theorem realized :
-    ∃ A B C : Flash model, one.seen Halo.factor A ∧ two.seen Halo.factor B ∧ three.seen Halo.factor C ∧
-      A.s = B.s ∧ B.s = C.s ∧ A.o = 19.5 ∧ B.o = 20 ∧ C.o = 20.5 := by
-  let A : Flash model := ⟨6,19.5,pulse.inner,pulse.below,by norm_num [model]⟩
-  let C : Flash model := ⟨6,20.5,pulse.inner,pulse.below,by norm_num [model]⟩
-  exact ⟨A,pulse,C,receiver1 le_rfl rfl,receiver2 le_rfl rfl,receiver3 le_rfl rfl,
-    rfl,rfl,rfl,rfl,rfl⟩
 
 end
 end Theory.EventGeometry.Spherical.Radial.AxisSurvey.Sparse.Example

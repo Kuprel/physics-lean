@@ -40,16 +40,5 @@ theorem weak_transfer (J : ℕ) (hx : Tendsto x (𝓝[>] 0) (𝓝 a))
   exact gain_limit (hx.const_mul _) (hy.const_mul _) hx hy (weak_freq J t hx)
     (weak_freq J t hy) ha zero_lt_one zero_lt_one
 
-theorem weak_series_g (hJ : 0 < J) (hx : Tendsto x (𝓝[>] 0) (𝓝 a)) :
-    Tendsto (fun g => series (coupling J g) (x g) (freq J g (x g)) / g) (𝓝[>] 0)
-      (𝓝 (factor J*(4*zetaSum 3*sinc a*sinc (2*a)))) := by
-  have t : Tendsto (fun g : ℝ => g) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
-  have q := weak_series (weak_h_pos hJ) hx (weak_freq J t hx)
-  apply (q.const_mul (factor J)).congr'
-  filter_upwards [self_mem_nhdsWithin] with g hg
-  have p := factor_pos hJ
-  rw [coupling_sq J (show 0 < g from hg).le,div_mul_eq_div_div]
-  field_simp
-
 end
 end Theory.PlaneWave.BES

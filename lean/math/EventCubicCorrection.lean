@@ -40,7 +40,6 @@ def shift : jets 20 →ₗ[ℝ] jets 20 where
     ring
 
 def cube := shift.comp (shift.comp shift)
-def profile (n : ℕ) := shift (basic n)
 
 theorem shifted (f : jets 20) (r : ℝ) :
     (shift f).val r = ((r-20)*(f.val r).1,(f.val r).1+(r-20)*(f.val r).2) := rfl
@@ -50,33 +49,12 @@ theorem third (f : jets 20) (r : ℝ) :
   simp only [cube,LinearMap.comp_apply,shifted,Prod.mk.injEq]
   constructor <;> ring
 
-theorem initial (n : ℕ) : (profile n).val 20 = (0,-1/8020) := by
-  rw [profile,shifted,fixed]
-  simp
-
 theorem ext {f g : jets 20} (h : ∀ r, (f.val r).1 = (g.val r).1) : f = g := by
   apply Subtype.ext
   funext r
   have p := f.property.2.1 r
   rw [show (fun r => (f.val r).1) = (fun r => (g.val r).1) from funext h] at p
   exact Prod.ext (h r) (p.unique (g.property.2.1 r))
-
-theorem decomposition (n : ℕ) :
-    cube ((n:ℝ) • basic n) = profile 0 - profile n := by
-  apply ext
-  intro r
-  rw [third]
-  change (r-20)^3*((n:ℝ)*((basic n).val r).1) =
-    ((profile 0).val r).1-((profile n).val r).1
-  simp only [profile,shifted,value,main,fade,Nat.cast_zero,zero_mul,add_zero,div_one]
-  field_simp
-  ring
-
-theorem quadratic (n : ℕ) {r : ℝ} (h : |r-20| ≤ 1) :
-    (r-20)^2 ≤ 1+((profile n).val r).1+(r^3+r)*((profile n).val r).2 := by
-  have w := bound n h
-  rw [P,add_sub_cancel] at w
-  exact w
 
 end Saturation
 

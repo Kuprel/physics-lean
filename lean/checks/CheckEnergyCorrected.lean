@@ -1,5 +1,5 @@
 import checks.CheckEnergyReduced
-import math.DampedReadings
+import physics.DampedReadings
 import math.LaplaceOrders
 
 /-!

@@ -1,6 +1,6 @@
 import CheckSlide
 import CheckWallGradient
-import CheckDropThreshold
+import CheckBendRate
 import CheckOddProjection
 import CheckWalkLimit
 import CheckVolumeCost

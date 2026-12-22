@@ -1,4 +1,5 @@
 import math.EventFortyEightErrors
+import physics.EventFiniteNoise
 
 /-!
 # Both metric functions from finite probability data

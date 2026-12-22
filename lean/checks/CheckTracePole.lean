@@ -1,5 +1,5 @@
 import math.MassPoint
-import CheckMatched
+import CheckMatchedValues
 
 /-!
 # The scalar pole test on a matched Wilson hierarchy

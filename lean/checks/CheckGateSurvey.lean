@@ -1,6 +1,8 @@
 import math.EventGateExample
 import math.EventAxisArea
 import math.EventAxisOmission
+import physics.EventFlashForecast
+import physics.EventFlashTest
 
 /-!
 # One-axis measurements, finite predictions and exterior reconstruction

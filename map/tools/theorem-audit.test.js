@@ -43,6 +43,19 @@ test('a source reached through a helper still excludes a math result', () => {
   }
 });
 
+test('an existing specialization keeps its ID and still excludes physical premises', () => {
+  const ref = 'physics/KitaevStrict:Theory.KitaevStrict.first_zero_target';
+  const n = proof(ref, 'U6');
+  const { d } = auditFixture();
+  const audit = () => theoremAudit([n], { [ref]: d }, [[ref]]);
+  assert.doesNotThrow(audit);
+  d.inputs = ['C1'];
+  assert.throws(audit, /Non-math input/);
+  d.inputs = [];
+  n.code = 'M1';
+  assert.throws(audit, /Non-math input/);
+});
+
 test('an experimental reference stays searchable but excludes the entire displayed proof', () => {
   const { d, decls, ref, audit } = auditFixture('P1');
   d.inputs = ['A1', 'C2', 'E5'];
@@ -139,7 +152,7 @@ test('the map, status and searchable catalogue agree on every named proof and in
     assert.deepEqual(new Set(r.inputs), new Set([...direct, ...via]), ref);
     assert.deepEqual([...r.inputs], [...s.leanAxioms[n.id], ...s.constants[n.id]].map(k => k.toUpperCase()), ref);
     assert.equal(n.mathReview, n.code.startsWith('M') || n.solved);
-    assert.equal(n.mathReview, ref.startsWith('math/'));
+    assert.equal(n.mathReview, r.inputs.length === 0);
     if (n.mathReview) assert.equal(r.inputs.length, 0);
     else assert.ok(r.arguments.some(t => t.startsWith('A')) || r.inputs.some(t => t.startsWith('C')));
   }
