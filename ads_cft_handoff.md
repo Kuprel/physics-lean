@@ -59,7 +59,8 @@ no continuum limit. The statement and a proof outline are in
 
 **The move to conductor.** The clone is `~/quantum` on `brett@conductor`.
 Data that is not in git (Erdős certificates, PDFs, CSV files,
-`map/tools/decls.json`) was copied into it. Scratch files are in
+`map/tools/decls.json`) was copied into it. On 22 December the Erdős work moved
+to its own repository, `github.com/Kuprel/erdos` (`~/erdos` on the Mac). Scratch files are in
 `~/quantum-scratch/ym/`: `thooft/` has the build scripts and logs, `lit/` has
 the preprints used in the search. They are untrusted downloads: run Python on
 them with `-I`. The compiled base for this round is kept in
