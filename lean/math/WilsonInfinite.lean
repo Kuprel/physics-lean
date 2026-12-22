@@ -6,7 +6,8 @@ import math.WilsonInfiniteLocal
 For 0 ≤ β ≤ 1/1152 the periodic Wilson laws converge as the period grows.
 `exists_state` gives the limit, a probability measure on configurations of
 the links of ℤ⁴. It is translation invariant (`shift_state`) and its time
-correlations decay exponentially (`cluster`). `gibbs_unique` says it is the
+correlations decay exponentially (`cluster`). The factor per time step can be
+taken to be 576 β when β > 0 (`cluster_rate`). `gibbs_unique` says it is the
 only measure whose single-link conditional averages have the Wilson form.
 
 Two measures with the same conditional averages inside a box of radius m
@@ -219,7 +220,8 @@ theorem local_compare {k r : ℕ} {P Q : Measure (Cell → G)} [IsProbabilityMea
     {s : Finset Cell} (inside : ∀ e ∈ s, size e ≤ k) {f : C(Cell → G,ℝ)} (hf : Uses s f)
     {A : ℝ} (hA : ∀ x, |f x| ≤ A) :
     |∫ x, f x ∂P - ∫ x, f x ∂Q| ≤ 8 * A * s.card * (1/2 : ℝ)^r := by
-  have h := local_decay R ν hb hs (box_nonempty (k+r)) (fun e => k + r - size e)
+  have h := local_decay R ν hb hs (q := 1/2) (by norm_num) (by norm_num)
+    (by linarith only [hs]) (box_nonempty (k+r)) (fun e => k + r - size e)
     (fun p i hi j hj => by have := size_slow p hj hi; omega)
     (fun e _ he => nearby_box (by omega))
     (fun g => ∫ x, g x ∂P - ∫ x, g x ∂Q) (M := 2) (by norm_num)
@@ -418,23 +420,25 @@ theorem shift_state (a : Axis → ℤ) (f : C(Cell → G,ℝ)) :
 
 /-! ## Exponential clustering -/
 
-theorem half_sub (n c : ℕ) : (1/2 : ℝ)^(n-c) ≤ 2^c * (1/2 : ℝ)^n := by
+theorem rate_sub {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (n c : ℕ) :
+    q^(n-c) ≤ (q⁻¹)^c * q^n := by
   rcases le_total c n with h|h
   · obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h
-    rw [Nat.add_sub_cancel_left,pow_add,← mul_assoc,← mul_pow]
-    norm_num
+    rw [Nat.add_sub_cancel_left,pow_add,← mul_assoc,← mul_pow,inv_mul_cancel₀ hq.ne',one_pow,
+      one_mul]
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h
-  rw [Nat.sub_eq_zero_of_le h,pow_zero,pow_add,mul_right_comm,← mul_pow]
-  norm_num
-  exact one_le_pow₀ (by norm_num)
+  rw [Nat.sub_eq_zero_of_le h,pow_zero,pow_add,mul_right_comm,← mul_pow,inv_mul_cancel₀ hq.ne',
+    one_pow,one_mul]
+  exact one_le_pow₀ ((one_le_inv₀ hq).mpr hq1)
 
 include hb hs in
-/-- Two local observables separated by n time steps are correlated at most
-by a constant times 2^(-n). -/
-theorem cluster {s t : Finset Cell} {F f : C(Cell → G,ℝ)} (hF : Uses s F) (hf : Uses t f) :
+/-- Two local observables separated by n time steps are correlated at most by a constant
+times qⁿ, for every rate q between 576 β and 1. -/
+theorem cluster_rate {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (hr : 576*β ≤ q) {s t : Finset Cell}
+    {F f : C(Cell → G,ℝ)} (hF : Uses s F) (hf : Uses t f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ,
       |∫ x, F x * f (shift (Pi.single 0 (n:ℤ)) x) ∂state R ν β -
-        (∫ x, F x ∂state R ν β) * ∫ x, f x ∂state R ν β| ≤ C * (1/2 : ℝ)^n := by
+        (∫ x, F x ∂state R ν β) * ∫ x, f x ∂state R ν β| ≤ C * q^n := by
   have p := state_prob R ν hb hs
   let P := state R ν β
   let a := s.sup size
@@ -442,7 +446,7 @@ theorem cluster {s t : Finset Cell} {F f : C(Cell → G,ℝ)} (hF : Uses s F) (h
   have bF (x) : |F x| ≤ ‖F‖ := F.norm_coe_le_norm x
   have mF : |∫ x, F x ∂P| ≤ ‖F‖ := by
     simpa using integral_close P (f := F) (g := 0) (fun x => by simpa using bF x)
-  refine ⟨8 * ‖F‖ * ‖f‖ * t.card * 2^(a+b),by positivity,fun n => ?_⟩
+  refine ⟨8 * ‖F‖ * ‖f‖ * t.card * (q⁻¹)^(a+b),by positivity,fun n => ?_⟩
   let v : Axis → ℤ := Pi.single 0 (n:ℤ)
   let t' : Finset Cell := t.image fun e => (e.1 + v,e.2)
   let m := b + 2*n + 1
@@ -464,11 +468,11 @@ theorem cluster {s t : Finset Cell} {F f : C(Cell → G,ℝ)} (hF : Uses s F) (h
     have x := coord_le i 0
     change n ≤ (i.1 0 + v 0).natAbs + b
     omega
-  have h := local_decay R ν hb hs (box_nonempty m)
+  have h := local_decay R ν hb hs hq hq1 hr (box_nonempty m)
     (fun e => min (m - size e) ((e.1 0).natAbs - a))
-    (fun q i hi j hj => by
-      have x := size_slow q hj hi
-      have y := links_close q hi hj 0
+    (fun p i hi j hj => by
+      have x := size_slow p hj hi
+      have y := links_close p hi hj 0
       omega)
     (fun e _ he => nearby_box (by omega)) L (M := 2*‖F‖) (by positivity)
     (fun c => by simp [L,integral_mul_const]) (fun g h D q => by
@@ -506,11 +510,20 @@ theorem cluster {s t : Finset Cell} {F f : C(Cell → G,ℝ)} (hF : Uses s F) (h
   rw [e] at h
   have c : (t'.card : ℝ) ≤ t.card := by exact_mod_cast card_image_le
   refine h.trans ?_
-  calc 4 * (2*‖F‖) * ‖f‖ * t'.card * (1/2 : ℝ)^(n-(a+b))
-      ≤ 4 * (2*‖F‖) * ‖f‖ * t.card * (2^(a+b) * (1/2 : ℝ)^n) :=
-        mul_le_mul (mul_le_mul_of_nonneg_left c (by positivity)) (half_sub n (a+b))
+  calc 4 * (2*‖F‖) * ‖f‖ * t'.card * q^(n-(a+b))
+      ≤ 4 * (2*‖F‖) * ‖f‖ * t.card * ((q⁻¹)^(a+b) * q^n) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left c (by positivity)) (rate_sub hq hq1 n (a+b))
           (by positivity) (by positivity)
     _ = _ := by ring
+
+include hb hs in
+/-- Two local observables separated by n time steps are correlated at most
+by a constant times 2^(-n). -/
+theorem cluster {s t : Finset Cell} {F f : C(Cell → G,ℝ)} (hF : Uses s F) (hf : Uses t f) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ,
+      |∫ x, F x * f (shift (Pi.single 0 (n:ℤ)) x) ∂state R ν β -
+        (∫ x, F x ∂state R ν β) * ∫ x, f x ∂state R ν β| ≤ C * (1/2 : ℝ)^n :=
+  cluster_rate R ν hb hs (by norm_num) (by norm_num) (by linarith only [hs]) hF hf
 
 end
 

@@ -7,12 +7,130 @@ Links of ℤ⁴ are called cells. `heat` averages an observable over one link
 with the Wilson weight of the six plaquettes around it. `local_decay` is the
 estimate behind the infinite-volume theory. It bounds a functional which is
 unchanged by `heat` on the links of a finite region with positive label d.
-The bound decays with the label on the support of the observable.
+The bound decays like q^d with the label on the support of the observable,
+for any rate q between 576 β and 1.
 -/
 set_option autoImplicit false
 namespace Theory.WilsonInfinite
 open Filter Topology MeasureTheory Real Finset Theory.WilsonTransfer Theory.WilsonLocal
 noncomputable section
+
+/-! ## Single-link estimates with a general rate -/
+
+section
+variable {I : Type} [DecidableEq I]
+
+/-- Oscillations after an average over the link i. The oscillation at i is removed, and a
+fraction ε of it passes to each neighbour. -/
+def spread (ε : ℝ) (n : I → Finset I) (i : I) (a : I → ℝ) (j : I) : ℝ :=
+  a j - (if j = i then a j else 0) + (if j ∈ n i then ε * a i else 0)
+
+theorem spread_drop [Fintype I] {ε K : ℝ} (hε : 0 ≤ ε) (hK : 0 ≤ K) (small : 48 * ε * K ≤ 1)
+    {n : I → Finset I} {a w : I → ℝ} (ha : ∀ j, 0 ≤ a j) (hw : ∀ j, 0 ≤ w j)
+    (size : ∀ i, (n i).card ≤ 24) (near : ∀ i, ∀ j ∈ n i, w j ≤ K * w i) (i : I) :
+    ∑ j, spread ε n i a j * w j ≤ (∑ j, a j * w j) - a i * w i / 2 := by
+  have l : (∑ j ∈ n i, w j) ≤ (24 : ℝ) * (K * w i) := by
+    have v := sum_le_card_nsmul (n i) w (K * w i) (near i)
+    rw [nsmul_eq_mul] at v
+    exact v.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast size i) (mul_nonneg hK (hw i)))
+  have b := mul_le_mul_of_nonneg_left l (mul_nonneg hε (ha i))
+  have c := mul_le_mul_of_nonneg_right small (mul_nonneg (ha i) (hw i))
+  simp only [spread,add_mul,sub_mul,ite_mul,zero_mul,sum_add_distrib,sum_sub_distrib,
+    sum_ite_eq',mem_univ,if_true,← sum_filter,filter_mem_eq_inter,univ_inter,← mul_sum]
+  linarith only [b,c]
+
+variable [Fintype I] {G : Type} [TopologicalSpace G]
+
+/-- Iterate the single-link estimates. A functional which ignores averages over links of
+weight below one is bounded by the weighted oscillations. -/
+theorem decay_rate [Nonempty I] [Nonempty G] {ε K : ℝ} (hε : 0 ≤ ε) (hK : 1 ≤ K)
+    (small : 48 * ε * K ≤ 1) {n : I → Finset I} {w : I → ℝ}
+    (hw : ∀ j, 0 ≤ w j) (size : ∀ i, (n i).card ≤ 24)
+    (near : ∀ i, ∀ j ∈ n i, w j ≤ K * w i)
+    (L : C(I → G,ℝ) → ℝ) {M : ℝ} (hm : 0 ≤ M)
+    (const : ∀ c, L (ContinuousMap.const _ c) = 0)
+    (lip : ∀ f g : C(I → G,ℝ), ∀ B : ℝ, (∀ x, |f x - g x| ≤ B) → |L f - L g| ≤ M * B)
+    (move : ∀ (f : C(I → G,ℝ)) a, Osc f a → ∀ i,
+      ∃ g : C(I → G,ℝ), Osc g (spread ε n i a) ∧ (∀ x, |f x - g x| ≤ a i) ∧
+        (w i < 1 → L f = L g))
+    {f : C(I → G,ℝ)} {a : I → ℝ} (hf : Osc f a) :
+    |L f| ≤ 2*M * ∑ i, a i * w i := by
+  have K0 : 0 ≤ K := zero_le_one.trans hK
+  let N := (Fintype.card I : ℝ)
+  have hN : 1 ≤ N := by
+    unfold N
+    exact_mod_cast (show 1 ≤ Fintype.card I from Fintype.card_pos)
+  have p : 0 < N := zero_lt_one.trans_le hN
+  let q := 1 - 1/(2*N)
+  have hq : 0 ≤ q := sub_nonneg.mpr ((div_le_one (by positivity)).mpr (by linarith only [hN]))
+  have sq : q < 1 := sub_lt_self _ (by positivity)
+  have aux (k : ℕ) (F : C(I → G,ℝ)) (b : I → ℝ) (h : Osc F b) :
+      |L F| ≤ 2*M * (∑ i, b i * w i) + M * q^k * ∑ i, b i := by
+    induction k generalizing F b with
+    | zero =>
+      let x : I → G := fun _ => Classical.arbitrary G
+      have r := lip F (ContinuousMap.const _ (F x)) (∑ i, b i) (fun y => h.all y x)
+      rw [const,sub_zero] at r
+      rw [pow_zero,mul_one]
+      exact r.trans (le_add_of_nonneg_left (mul_nonneg (by positivity)
+        (sum_nonneg fun i _ => mul_nonneg (h.pos i) (hw i))))
+    | succ k ih =>
+      obtain ⟨i,_,hi⟩ := univ.exists_max_image b univ_nonempty
+      obtain ⟨g,eg,mg,far⟩ := move F b h i
+      have err : |L F - L g| ≤ M * (b i * w i) := by
+        rcases lt_or_ge (w i) 1 with t|t
+        · rw [far t,sub_self,abs_zero]
+          exact mul_nonneg hm (mul_nonneg (h.pos i) (hw i))
+        exact (lip F g _ mg).trans
+          (mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (h.pos i) t) hm)
+      have dw := spread_drop hε K0 small h.pos hw size near i
+      have su : (∑ j, spread ε n i b j) ≤ q * ∑ j, b j := by
+        have a := spread_drop hε K0 small h.pos (w := fun _ => 1) (fun _ => zero_le_one) size
+          (fun _ _ _ => by rwa [mul_one]) i
+        simp only [mul_one] at a
+        have mx : ∑ j, b j ≤ N * b i := by
+          simpa [nsmul_eq_mul,N] using sum_le_card_nsmul univ b (b i) hi
+        refine a.trans ?_
+        dsimp only [q]
+        rw [sub_mul,one_mul,one_div,inv_mul_eq_div]
+        exact sub_le_sub_left ((div_le_iff₀ (by positivity)).mpr (by linarith only [mx])) _
+      have d := mul_le_mul_of_nonneg_left dw (show 0 ≤ 2*M by positivity)
+      have v := mul_le_mul_of_nonneg_left su (show 0 ≤ M * q^k by positivity)
+      have e : |L F| ≤ |L F - L g| + |L g| := by
+        simpa only [sub_add_cancel] using abs_add_le (L F - L g) (L g)
+      rw [pow_succ]
+      linarith only [e,err,d,v,ih g _ eg]
+  have t := tendsto_pow_atTop_nhds_zero_of_lt_one hq sq
+  have z := (((t.const_mul M).mul_const (∑ i, a i)).const_add (2*M * ∑ i, a i * w i))
+  simpa using ge_of_tendsto z (Eventually.of_forall fun k => aux k f a hf)
+
+variable [CompactSpace G] [T2Space G] [SecondCountableTopology G] [MeasurableSpace G]
+  [BorelSpace G]
+
+/-- Averaging over the link i moves at most a fraction 1 - δ of its oscillation. -/
+theorem resample_spread [Nonempty G] (T : Step (I → G)) (i : I) {f : C(I → G,ℝ)} {a : I → ℝ}
+    (hf : Osc f a) {n : I → Finset I}
+    (own : ∀ x y, Apart i x y → ∀ z, T.K x z = T.K y z)
+    (outside : ∀ j ∉ n i, ∀ x y, Apart j x y → ∀ z, T.K x z = T.K y z) :
+    Osc (resample T i f) (spread (1 - T.δ) n i a) := by
+  intro j x y h
+  by_cases e : j = i
+  · subst j
+    rw [fixed T i (own x y h) f h,sub_self,abs_zero,spread,if_pos rfl,sub_self,zero_add]
+    split
+    · exact mul_nonneg (sub_nonneg.mpr T.le) (hf.pos i)
+    exact le_rfl
+  have b : |avg T x (vary i f x) - avg T x (vary i f y)| ≤ a j :=
+    avg_close T x _ _ _ (fun z => hf j _ _ (replace_apart i j h z))
+  change |avg T x (vary i f x) - avg T y (vary i f y)| ≤ _
+  rw [spread,if_neg e,sub_zero]
+  refine (abs_sub_le _ (avg T x (vary i f y)) _).trans (add_le_add b ?_)
+  split
+  · exact avg_range T x y (vary i f y) (a i) (fun z w => hf i _ _ (replace_same i y z w))
+  next hj =>
+    rw [avg_eq T (outside j hj x y h),sub_self,abs_zero]
+
+end
 
 /-! ## Plaquettes around a link -/
 
@@ -194,8 +312,9 @@ theorem bond_local (e : Cell) {x y : Cell → G} (h : ∀ i ∈ nearby unit e, x
   rw [face_local (grid unit) p (fun i hi => h i (mem_biUnion.mpr ⟨p,hp,hi⟩))]
 
 omit [IsTopologicalGroup G] in
-theorem bond_range [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (hs : β ≤ 1/1152) (e : Cell)
-    (x : Cell → G) : 95/96 ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
+/-- The weight around one link is within 12 β of one. -/
+theorem bond_near [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (e : Cell) (x : Cell → G) :
+    1 - 12*β ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
   let q (p : (Axis → ℤ) × Plane) := 1 - R.trace ((grid unit).face p x)
   have r (p) : 0 ≤ q p ∧ q p ≤ 2 := by
     obtain ⟨l,u⟩ := abs_le.mp (R.bound ((grid unit).face p x))
@@ -207,11 +326,17 @@ theorem bond_range [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (hs : β ≤ 1/1152) 
     have l : ((around unit e).card : ℝ) ≤ 6 := by exact_mod_cast around_card unit e
     linarith only [b,l]
   have c := mul_nonneg hb a
-  have d : β * ∑ p ∈ around unit e, q p ≤ 1/1152 * 12 := mul_le_mul hs b a (by norm_num)
-  change 95/96 ≤ exp (-β * ∑ p ∈ around unit e, q p) ∧ exp (-β * ∑ p ∈ around unit e, q p) ≤ 1
+  have d := mul_le_mul_of_nonneg_left b hb
+  change 1 - 12*β ≤ exp (-β * ∑ p ∈ around unit e, q p) ∧ exp (-β * ∑ p ∈ around unit e, q p) ≤ 1
   rw [neg_mul]
   exact ⟨le_trans (by linarith only [d]) (one_sub_le_exp_neg _),
     exp_le_one_iff.mpr (neg_nonpos.mpr c)⟩
+
+omit [IsTopologicalGroup G] in
+theorem bond_range [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (hs : β ≤ 1/1152) (e : Cell)
+    (x : Cell → G) : 95/96 ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
+  have h := bond_near R hb e x
+  exact ⟨by linarith only [h.1,hs],h.2⟩
 
 omit [Group G] [IsTopologicalGroup G] in
 theorem set_cont (e : Cell) :
@@ -350,10 +475,10 @@ def boxStep (i : B) : Step (B → G) where
   prob := inferInstance
   K x z := bond R β i.1 (fill B (replace i x z))
   cont := ((bond_cont R β i.1).comp (fill_cont B)).comp (replace_cont i)
-  δ := 95/96
-  pos := by norm_num
-  le := by norm_num
-  range x z := bond_range R hb hs i.1 _
+  δ := 1 - 12*β
+  pos := by linarith only [hs]
+  le := by linarith only [hb]
+  range x z := bond_near R hb i.1 _
 
 theorem box_resample (i : B) (hi : nearby unit i.1 ⊆ B) (f : C(B → G,ℝ)) :
     (resample (boxStep R ν B hb hs i) i f).comp (partMap B) =
@@ -373,8 +498,9 @@ theorem box_resample (i : B) (hi : nearby unit i.1 ⊆ B) (f : C(B → G,ℝ)) :
 include hb hs in
 /-- A functional which is unchanged by averaging over the links of B with d ≠ 0
 is small on observables supported where d is large. The bound does not
-involve the size of B. -/
-theorem local_decay {B : Finset Cell} (hB : B.Nonempty) (d : Cell → ℕ)
+involve the size of B. The rate q can be any number between 576 β and 1. -/
+theorem local_decay {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (hr : 576*β ≤ q)
+    {B : Finset Cell} (hB : B.Nonempty) (d : Cell → ℕ)
     (slow : ∀ p, ∀ i ∈ (grid unit).links p, ∀ j ∈ (grid unit).links p, d i ≤ d j + 1)
     (inner : ∀ e ∈ B, d e ≠ 0 → nearby unit e ⊆ B)
     (L : C(Cell → G,ℝ) → ℝ) {M : ℝ} (hm : 0 ≤ M)
@@ -383,10 +509,10 @@ theorem local_decay {B : Finset Cell} (hB : B.Nonempty) (d : Cell → ℕ)
     (fix : ∀ e ∈ B, d e ≠ 0 → ∀ f, Uses B f → L f = L (heat R β ν e f))
     {s : Finset Cell} (hsB : s ⊆ B) {f : C(Cell → G,ℝ)} (hf : Uses s f)
     {A : ℝ} (hA : ∀ x, |f x| ≤ A) {r : ℕ} (far : ∀ e ∈ s, r ≤ d e) :
-    |L f| ≤ 4 * M * A * s.card * (1/2 : ℝ)^r := by
+    |L f| ≤ 4 * M * A * s.card * q^r := by
   have : Nonempty B := hB.to_subtype
   have hA0 : 0 ≤ A := (abs_nonneg _).trans (hA 1)
-  let w (i : B) := (1/2 : ℝ)^(d i.1)
+  let w (i : B) := q^(d i.1)
   let a (i : B) := if i.1 ∈ s then 2 * A else 0
   let n (i : B) : Finset B := univ.filter fun j => j.1 ∈ nearby unit i.1
   let F : C(B → G,ℝ) := f.comp (fillMap B)
@@ -397,31 +523,31 @@ theorem local_decay {B : Finset Cell} (hB : B.Nonempty) (d : Cell → ℕ)
   have sz (i) : (n i).card ≤ 24 :=
     (card_le_card_of_injOn Subtype.val (fun j hj => (mem_filter.mp hj).2)
       Subtype.val_injective.injOn).trans (nearby_card unit i.1)
-  have nr (i) (j) (h : j ∈ n i) : w j ≤ 2 * w i := by
+  have nr (i) (j) (h : j ∈ n i) : w j ≤ q⁻¹ * w i := by
     obtain ⟨p,hp,hj⟩ := mem_biUnion.mp (mem_filter.mp h).2
     have l := slow p i.1 ((mem_around unit i.1 p).mp hp) j.1 hj
-    have q : (1/2 : ℝ)^(d j.1 + 1) ≤ (1/2 : ℝ)^d i.1 :=
-      pow_le_pow_of_le_one (by norm_num) (by norm_num) l
-    rw [pow_succ] at q
-    unfold w
-    linarith only [q]
+    rw [inv_mul_eq_div,le_div_iff₀ hq,← pow_succ]
+    exact pow_le_pow_of_le_one hq.le hq1 l
   have o : Osc F a := by
     intro i x y h
     unfold a
     split
     · exact (abs_sub _ _).trans ((add_le_add (hA _) (hA _)).trans_eq (two_mul A).symm)
     next hi =>
-      have q : F x = F y := hf _ _ fun j hj => by
+      have k : F x = F y := hf _ _ fun j hj => by
         have m := hsB hj
         change fill B x j = fill B y j
         simp only [fill,m,dite_true]
         exact h ⟨j,m⟩ (by rintro rfl; exact hi hj)
-      rw [q,sub_self,abs_zero]
-  have k := decay w0 sz nr (fun g => L (g.comp (partMap B))) hm (fun c => const c)
-    (fun g h D q => lip _ _ D (fun x => q (part B x))) (by
+      rw [k,sub_self,abs_zero]
+  have k := decay_rate (ε := 12*β) (by linarith only [hb]) ((one_le_inv₀ hq).mpr hq1) (by
+      rw [← div_eq_mul_inv,div_le_one hq]
+      linarith only [hr]) w0 sz nr (fun g => L (g.comp (partMap B))) hm (fun c => const c)
+    (fun g h D k => lip _ _ D (fun x => k (part B x))) (by
       intro g b hg i
       let T := boxStep R ν B hb hs i
-      refine ⟨resample T i g,resample_osc T i hg rfl ?_ ?_,shift_bound T i hg,fun hi => ?_⟩
+      have o : 1 - T.δ = 12*β := sub_sub_cancel _ _
+      refine ⟨resample T i g,o ▸ resample_spread T i hg ?_ ?_,shift_bound T i hg,fun hi => ?_⟩
       · intro x y h z
         change bond R β i.1 (fill B (replace i x z)) = bond R β i.1 (fill B (replace i y z))
         rw [replace_eq h]
@@ -433,19 +559,19 @@ theorem local_decay {B : Finset Cell} (hB : B.Nonempty) (d : Cell → ℕ)
             (by rintro rfl; exact hj (mem_filter.mpr ⟨mem_univ _,hc⟩))
         simp only [fill,m,dite_false]
       have di : d i.1 ≠ 0 := by
-        intro q
-        simp [w,q] at hi
+        intro k
+        simp [w,k] at hi
       have u : Uses B (g.comp (partMap B)) := fun x y h =>
         congrArg g (funext fun j => h j.1 j.2)
       change L (g.comp (partMap B)) = L ((resample T i g).comp (partMap B))
       rw [fix i.1 i.2 di _ u,box_resample R ν B hb hs i (inner i.1 i.2 di)]) o
-  have t : ∑ i, a i * w i ≤ s.card * (2 * A * (1/2 : ℝ)^r) := by
-    have c := sum_coe_sort B (fun e => (if e ∈ s then 2 * A else 0) * (1/2 : ℝ)^(d e))
+  have t : ∑ i, a i * w i ≤ s.card * (2 * A * q^r) := by
+    have c := sum_coe_sort B (fun e => (if e ∈ s then 2 * A else 0) * q^(d e))
     refine c.trans_le ?_
     simp only [ite_mul,zero_mul,← sum_filter,filter_mem_eq_inter,inter_eq_right.mpr hsB]
     rw [← nsmul_eq_mul]
     exact sum_le_card_nsmul _ _ _ fun i hi => mul_le_mul_of_nonneg_left
-      (pow_le_pow_of_le_one (by norm_num) (by norm_num) (far i hi)) (by positivity)
+      (pow_le_pow_of_le_one hq.le hq1 (far i hi)) (by positivity)
   simp only [e] at k
   refine k.trans ((mul_le_mul_of_nonneg_left t (by positivity)).trans_eq ?_)
   ring

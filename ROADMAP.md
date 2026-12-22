@@ -144,6 +144,8 @@ matched model. The mass gap itself remains open.
 For SU(n) on the infinite lattice at fixed spacing and
 $0\le\beta\le1/1152$, a [mass gap and an area law](docs/WilsonStrongCoupling.md)
 are proved. That is strong coupling, the opposite end from the continuum limit.
+At every $\beta>0$ the lattice mass is finite, with an explicit upper bound.
+The bound grows with $\beta$, so it does not limit the continuum mass.
 
 The mathematical library includes [entropy growth in an expanding test
 gas](lean/physics/GasArrow.lean) and [dispersion in the free spin-two

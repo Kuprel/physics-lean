@@ -39,6 +39,7 @@ ROOTS = (
     "CheckSectorRates",
     "CheckTraceTwoTimes",
     "CheckGapHeavy",
+    "CheckLatticeMass",
 )
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 IMPORT = re.compile(r"^(?:public )?import (?:all )?([\w.]+)", re.M)

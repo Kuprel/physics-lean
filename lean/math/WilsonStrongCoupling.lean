@@ -1,14 +1,18 @@
 import math.WilsonAreaLaw
-import math.WilsonVacuum
+import math.WilsonVacuumAxes
 import math.SpecialHaar
 
 /-!
-# Confinement and a mass gap for SU(n) lattice Yang–Mills theory at strong coupling
+# SU(n) lattice Yang–Mills theory: confinement and the mass gap at strong coupling
 
 The area law passes from tori to the infinite-volume state on ℤ⁴, where it holds
 for rectangles of every size. For SU(n) with n ≥ 2 in its defining representation
 the centre contains exp(2πi/n), so both the area law and the gap of the transfer
 operator hold for 0 ≤ β ≤ 1/1152 with no further assumption.
+
+At every β > 0 the lattice mass is finite, with an explicit upper bound
+(`special_mass_finite`). At strong coupling it lies between two multiples of log(1/β)
+(`special_mass_between`). No positive lower bound is proved for β > 1/1152.
 
 These are statements about the lattice theory at fixed spacing. They are not the
 continuum theory, which needs β → ∞.
@@ -151,6 +155,57 @@ theorem special_mass_gap (h : 2 ≤ n) :
     exact not_isUnit_zero u⟩
   obtain ⟨H,_,_,_,vec,T,a,b,c,d,e,f,g,i,k,l⟩ := WilsonVacuum.mass_gap (defining n) (haar n) hb hs
   exact ⟨H,_,_,_,vec,T,a,b,c,d,e,f,g,i,k,l t⟩
+
+end
+
+/-! ## The mass of SU(n) at every positive coupling -/
+
+section
+open Theory.SpecialColour Theory.WilsonVacuum Matrix
+variable {n : ℕ} [NeZero n]
+
+/-- For n ≥ 2 the defining representation is not trivial. -/
+theorem special_moves (h : 2 ≤ n) : ∃ g, (defining n).ρ g ≠ 1 :=
+  ⟨centre n,fun e => by
+    have u := centre_unit h
+    rw [e,sub_self] at u
+    exact not_isUnit_zero u⟩
+
+variable {β : ℝ} {P : Measure (Cell → SU n)} {a : Axis} {H : Type} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {vec : HalfAlong (SU n) a →ₗ[ℂ] H} {T : H →L[ℂ] H}
+
+/-- **The lattice mass of SU(n), n ≥ 2, is finite at every β > 0.** Here P is any
+infinite-volume limit of the periodic lattices, and T is one step in time along the axis a.
+There is a gauge invariant local observable of mean zero whose state survives the step, and
+the mass has an explicit bound. -/
+theorem special_mass_finite (h : 2 ≤ n) (hβ : 0 < β) (l : Limit (defining n) (haar n) β P)
+    (r : RealizesAlong a P vec T) :
+    (∃ F, GaugeInvariant F.1 ∧ ⟪vec (oneAlong a),vec F⟫_ℂ = 0 ∧ T (vec F) ≠ 0) ∧
+    ∀ m : ℝ, (∀ F, GaugeInvariant F.1 → ⟪vec (oneAlong a),vec F⟫_ℂ = 0 →
+        ‖T (vec F)‖ ≤ Real.exp (-m) * ‖vec F‖) →
+      m ≤ 140 * β + 4 * Real.log (1/β) + Real.log (49152 * (n:ℝ)^10) :=
+  ⟨r.finite_gap l hβ (special_moves h),fun m g => by
+    simpa only [Fintype.card_fin] using r.mass_le l hβ (special_moves h) g⟩
+
+/-- **The lattice mass of SU(n), n ≥ 2, grows like log(1/β) as β → 0.** -/
+theorem special_mass_between (h : 2 ≤ n) (hβ : 0 < β) (hs : β ≤ 1/1152)
+    (l : Limit (defining n) (haar n) β P) (r : RealizesAlong a P vec T) :
+    (∀ ψ, ⟪vec (oneAlong a),ψ⟫_ℂ = 0 →
+      ‖T ψ‖ ≤ Real.exp (-(Real.log (1/β) - Real.log 576)) * ‖ψ‖) ∧
+    ∀ m : ℝ, (∀ F, GaugeInvariant F.1 → ⟪vec (oneAlong a),vec F⟫_ℂ = 0 →
+        ‖T (vec F)‖ ≤ Real.exp (-m) * ‖vec F‖) →
+      m ≤ 140 * β + 4 * Real.log (1/β) + Real.log (49152 * (n:ℝ)^10) :=
+  ⟨(r.mass_between l hβ hs (special_moves h)).1,(special_mass_finite h hβ l r).2⟩
+
+omit [NeZero n] in
+/-- The objects in the last two theorems exist: at every β there is an infinite-volume limit,
+and every limit has a transfer operator in every direction. -/
+theorem special_transfer (β : ℝ) (a : Axis) :
+    ∃ P : Measure (Cell → SU n), Limit (defining n) (haar n) β P ∧
+      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+        (vec : HalfAlong (SU n) a →ₗ[ℂ] H) (T : H →L[ℂ] H), RealizesAlong a P vec T := by
+  obtain ⟨P,l⟩ := exists_limit (defining n) (haar n) β
+  exact ⟨P,l,l.along a⟩
 
 end
 end

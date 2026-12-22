@@ -4754,8 +4754,10 @@ import math.WilsonFluxDrop
 import math.WilsonForms
 import math.WilsonFrequency
 import math.WilsonGasExchange
+import math.WilsonGauge
 import math.WilsonGluing
 import math.WilsonGram
+import math.WilsonHalfSpace
 import math.WilsonHankel
 import math.WilsonHolonomy
 import math.WilsonInfinite
@@ -4766,11 +4768,13 @@ import math.WilsonJet
 import math.WilsonJoint
 import math.WilsonLaplace
 import math.WilsonLayerLoss
+import math.WilsonLimits
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonMarginal
 import math.WilsonMarkedExchange
 import math.WilsonMass
+import math.WilsonMassBound
 import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
@@ -4778,6 +4782,9 @@ import math.WilsonNoise
 import math.WilsonOmissions
 import math.WilsonPackets
 import math.WilsonPacking
+import math.WilsonPair
+import math.WilsonPairTorus
+import math.WilsonPairVariance
 import math.WilsonParallel
 import math.WilsonPatchLoss
 import math.WilsonPatches
@@ -4830,6 +4837,7 @@ import math.WilsonTube
 import math.WilsonTurning
 import math.WilsonUltraviolet
 import math.WilsonVacuum
+import math.WilsonVacuumAxes
 import math.WilsonWalk
 import math.WilsonWalkPatches
 import math.WilsonWalkScale

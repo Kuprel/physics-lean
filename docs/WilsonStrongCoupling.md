@@ -1,18 +1,27 @@
-# Confinement and a mass gap at strong lattice coupling
+# The lattice mass, and confinement at strong coupling
 
 This page is about Wilson's lattice gauge theory in four dimensions at
-fixed lattice spacing and small \(\beta\). Two facts are proved in Lean
-for SU(n) with \(n\ge2\) and \(0\le\beta\le 1/1152\):
+fixed lattice spacing. Three facts are proved in Lean for SU(n) with
+\(n\ge2\):
 
-- the infinite lattice theory has a unique vacuum and a mass gap;
-- rectangular Wilson loops obey an area law.
+- for every \(\beta>0\) the lattice mass is finite, with an explicit upper
+  bound;
+- for \(0\le\beta\le 1/1152\) the infinite lattice theory has a unique vacuum
+  and a mass gap;
+- in the same range rectangular Wilson loops obey an area law.
+
+They are also proved for `wilsonLaw`, the law in the
+[public statement](../lean/math/yang-mills/) behind U18. There the two facts
+about the mass hold for every gauge group with more than one element, so for
+every simple one.
 
 **This does not prove U18.** U18 concerns the continuum theory. There the
-lattice spacing goes to zero and \(\beta\to\infty\), the opposite end from
-the range covered here. Nothing below says that the gap or the area law
-survives as \(\beta\) grows.
+lattice spacing goes to zero and \(\beta\to\infty\). The gap and the area law
+are proved only at the opposite end. The bound for every \(\beta>0\) is an
+upper bound on the mass, so it does not show that the mass is positive when
+\(\beta>1/1152\).
 
-The results themselves are classical (Osterwalder and Seiler for the
+The results for small \(\beta\) are classical (Osterwalder and Seiler for the
 strong-coupling gap and area law, Durhuus and Fröhlich for the slab
 argument). What is new here is a complete formal proof for the actual
 Wilson measure, with explicit constants.
@@ -26,63 +35,129 @@ matrix size. For SU(n) this \(\beta\) is the usual \(2n/g^2\).
 The general theorems hold for any compact, second countable, Hausdorff gauge
 group with a continuous finite-dimensional unitary representation.
 
-## The infinite lattice
+## Limits of periodic lattices
 
-[`WilsonInfinite`](../lean/math/WilsonInfinite.lean) takes the periodic
-lattice with side \(L\) and lets \(L\to\infty\). For
-\(0\le\beta\le1/1152\):
+At every real \(\beta\) the periodic lattices with even side have limits on
+\(\mathbb Z^4\), because probability measures on a compact space form a
+compact space (`exists_limit` in
+[`WilsonLimits`](../lean/math/WilsonLimits.lean)). For large \(\beta\) the
+limit may depend on how the side goes to infinity. The statements below hold
+for every limit.
 
-- the mean of every continuous observable converges (`state_tendsto`);
-- the limit is the only probability measure on configurations of
-  \(\mathbb Z^4\) that satisfies the single-link conditional equations of the
-  Wilson weight (`state_gibbs`, `gibbs_unique`);
-- it is translation invariant (`shift_state`);
-- two local observables separated by \(n\) time steps have connected
-  correlation at most \(C\,2^{-n}\), where \(C\) depends on the observables
-  (`cluster`).
-
-The conditional equations are stated in integrated form: averaging any
-continuous observable over one link with its local weight does not change its
-mean.
-
-## The mass gap
-
-The periodic law with even side is reflection positive at every real
-\(\beta\) ([`WilsonMirror`](../lean/math/WilsonMirror.lean)). In the range
-above this passes to the infinite lattice. Take the continuous observables of
-finitely many links at times \(t\ge0\), with inner product
+Each limit is invariant under translations, under time reflection and under
+all permutations of the four axes. It is also reflection positive, because the
+periodic law with even side is
+([`WilsonMirror`](../lean/math/WilsonMirror.lean)). Take the continuous
+observables of finitely many links at times \(t\ge0\), with inner product
 
 \[
  \langle F,E\rangle=\int \overline{F(\theta x)}\,E(x)\,dP(x),
 \]
 
 where \(\theta\) reverses time. Completing gives a Hilbert space, and moving
-one time step gives an operator \(T\).
-[`WilsonVacuum.mass_gap`](../lean/math/WilsonVacuum.lean) proves:
+one time step gives an operator \(T\). At every real \(\beta\):
 
 - \(T\) is self-adjoint and \(\|T\|\le1\);
-- the constant observable is a unit vector \(\Omega\) with \(T\Omega=\Omega\);
-- \(\|T\psi\|\le\frac12\|\psi\|\) whenever \(\psi\perp\Omega\);
-- the spectrum of \(T\) lies in \(\{1\}\) and the disc of radius \(1/2\);
-- if the gauge group is not trivial, some nonzero \(\psi\) is orthogonal to
-  \(\Omega\).
+- the constant observable is a unit vector \(\Omega\) with \(T\Omega=\Omega\).
 
-So the mass gap is at least \(\log 2\) in units of the inverse spacing.
+The **lattice mass** is \(-\log q\), where \(q\) is the norm of \(T\) on the
+vectors orthogonal to \(\Omega\). It is measured in units of the inverse
+spacing. `Realizes.gap_iff` in
+[`WilsonHalfSpace`](../lean/math/WilsonHalfSpace.lean) says what this means for
+correlations: \(\|T\psi\|\le q\|\psi\|\) for all \(\psi\perp\Omega\) exactly when
+every local observable has connected correlations at most \(C\,q^n\) with its
+copy \(n\) steps later, where \(C\) may depend on the observable.
+
+Time can run along any of the four axes. The mass is the same for all of them
+(`RealizesAlong.same_mass` in
+[`WilsonVacuumAxes`](../lean/math/WilsonVacuumAxes.lean)).
+
+The observables here need not be gauge invariant. Below, the lower bound on
+the mass covers all states, and the upper bound uses only gauge-invariant
+observables. So both bounds also hold for the mass of the gauge-invariant
+states alone.
+
+## The mass is finite for every \(\beta>0\)
+
+Let the representation have dimension \(N\) and not be trivial. For every
+\(\beta>0\) and every limit there is a gauge-invariant local observable of
+mean zero whose state \(\psi\) has \(T\psi\ne0\), and
+
+\[
+ \text{mass}\;\le\;140\,\beta+4\log(1/\beta)+\log(49152\,N^{10}).
+\]
+
+These are `Realizes.finite_gap` and `Realizes.mass_le` in
+[`WilsonMassBound`](../lean/math/WilsonMassBound.lean). For SU(n) see
+`special_mass_finite`. The proof has four steps.
+
+1. Take a spatial square at time 0 and its copy at time 1. Four plaquettes
+   lie between them. Multiply each square by the inverse weights of all
+   other plaquettes that touch it, 17 for each square. On every periodic
+   lattice with side at least 5 the eight links can then be integrated
+   exactly ([`WilsonPairTorus`](../lean/math/WilsonPairTorus.lean)).
+2. What is left is an integral over eight group elements. It is
+   \(e^{-4\beta}\) times a power series in \(\beta\) with nonnegative
+   coefficients, and the coefficient of \(\beta^4\) is strictly positive
+   ([`WilsonPair`](../lean/math/WilsonPair.lean)).
+3. That coefficient is bounded below through the Haar variance of \(\chi\),
+   which is at least \(1/(2N^2)\) for every nontrivial representation
+   ([`WilsonPairVariance`](../lean/math/WilsonPairVariance.lean)).
+4. So the two dressed squares are correlated by a definite amount. A small
+   norm of \(T\) off the vacuum would make that correlation too small. The
+   dressed squares are gauge invariant
+   ([`WilsonGauge`](../lean/math/WilsonGauge.lean)).
+
+For \(\beta=0\) the mass is infinite, so the hypothesis \(\beta>0\) is needed.
+
+## The mass gap at strong coupling
+
+[`WilsonInfinite`](../lean/math/WilsonInfinite.lean) shows that for
+\(0\le\beta\le1/1152\) there is only one limit:
+
+- the mean of every continuous observable converges (`state_tendsto`);
+- the limit is the only probability measure on configurations of
+  \(\mathbb Z^4\) that satisfies the single-link conditional equations of the
+  Wilson weight (`state_gibbs`, `gibbs_unique`);
+- two local observables separated by \(n\) time steps have connected
+  correlation at most \(C\,q^n\) for every \(q\le1\) with \(q>0\) and
+  \(q\ge576\,\beta\), where \(C\) depends on the observables (`cluster_rate`).
+
+The conditional equations are stated in integrated form: averaging any
+continuous observable over one link with its local weight does not change its
+mean.
+
+It follows that \(\|T\psi\|\le576\,\beta\,\|\psi\|\) whenever
+\(\psi\perp\Omega\) (`Realizes.strong_rate` in
+[`WilsonVacuum`](../lean/math/WilsonVacuum.lean)). The factor is at most
+\(1/2\), so the mass is at least \(\log2\). For \(0<\beta\le1/1152\) both
+bounds together give
+
+\[
+ \log(1/\beta)-\log576\;\le\;\text{mass}\;\le\;
+ 4\log(1/\beta)+140\,\beta+\log(49152\,N^{10}).
+\]
+
+The mass therefore grows like \(\log(1/\beta)\) as \(\beta\to0\). The two
+coefficients differ. For SU(2) the strong-coupling series for the lightest
+glueball starts with \(-4\log u\), where \(u=\beta/4+\cdots\)
+([Langelage, Münster and Philipsen](https://arxiv.org/abs/0805.1163), eq. 29).
+That agrees with the coefficient 4 of the upper bound.
 
 The constant \(C\) above depends on the observable, but the bound on \(T\)
 does not. That step is general and is proved in
 [`ReflectionGap`](../lean/math/ReflectionGap.lean): if
 \(f(n)^2\le a f(2n)\) and \(f\) is bounded, then \(f(n)\le a\). Apply it to
-\(4^n\|T^n\psi\|^2\) with \(a=\|\psi\|^2\), first for observables and then for
-all \(\psi\perp\Omega\) by continuity.
+\(q^{-2n}\|T^n\psi\|^2\) with \(a=\|\psi\|^2\), first for observables and then
+for all \(\psi\perp\Omega\) by continuity.
 
-Not proved: that \(T\) is positive, and that \(T\ne0\) on the complement of
-the vacuum when \(\beta>0\), which would say that the gap is finite.
+Not proved: that \(T\) is positive, and any lower bound on the mass for
+\(\beta>1/1152\).
 
 ## The area law
 
 For a rectangle with sides \(r\) and \(T\) in any coordinate plane of
-\(\mathbb Z^4\),
+\(\mathbb Z^4\), and \(0\le\beta\le1/1152\),
 
 \[
  |W(r,T)|\le 8n^3\,(32\,n^2\,2^{-r})^T .
@@ -115,8 +190,36 @@ Step 1 has no restriction on \(\beta\). An area law at larger \(\beta\) would
 follow from decay of the two-link correlation in one slab, uniformly in the
 frozen links. That uniformity is a strong requirement and is not proved.
 
+## The public Wilson law
+
+[`CheckLatticeMass`](../lean/checks/CheckLatticeMass.lean) restates the results
+for `wilsonLaw` and the public gauge groups, with time along the public time
+axis:
+
+- at every real \(\beta\), limits and transfer operators exist
+  (`exists_infinite`, `exists_transfer`);
+- the lattice mass is finite for every gauge group with more than one element
+  and every \(\beta>0\), with the bound above (`finite_mass`);
+- for \(0<\beta\le1/1152\) the two-sided bound holds (`mass_between`) and the
+  limit is unique (`unique_infinite`);
+- in the same range the area law holds on periodic lattices for every gauge
+  group with a central element \(z\) such that \(1-z\) is invertible
+  (`area_law`). SU(n) with \(n\ge2\) is built as a public gauge group
+  (`special`) and satisfies this (`special_area_law`).
+
+Every simple group in the public sense has more than one element
+(`simple_nontrivial`).
+
+In every Wilson family that meets the public regularity condition, \(\beta\)
+eventually exceeds \(1/1152\) as the spacing goes to zero. The upper bound still
+applies there, but it grows with \(\beta\), so it gives no information about
+the mass in physical units.
+
 ## Checks
 
-[`CheckWilsonStrongCoupling`](../lean/checks/CheckWilsonStrongCoupling.lean)
-spells out the definitions and lists the axioms of 28 theorems. All use only
-`propext`, `Classical.choice` and `Quot.sound`.
+[`CheckWilsonStrongCoupling`](../lean/checks/CheckWilsonStrongCoupling.lean),
+[`CheckWilsonMassBound`](../lean/checks/CheckWilsonMassBound.lean) and
+`CheckLatticeMass` spell out the definitions and list the axioms of the
+theorems. All use only `propext`, `Classical.choice` and `Quot.sound`. The last
+one needs the public definitions and is run by
+[`check_wilson_frontier.py`](../lean/checks/check_wilson_frontier.py).
