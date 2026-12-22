@@ -18,8 +18,8 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title{An upper bound on the string tension of lattice Yang--Mills theory at weak coupling}
-\author{}
-\date{Draft, 22 December 2026}
+\author{Brett Kuprel}
+\date{22 December 2026}
 \begin{document}
 \maketitle
 
@@ -87,8 +87,12 @@ $\sigma\le-R^{-2}\log(1-\ell(R,R))\le 2\ell(R,R)/R^2\le R^{-2}$. The integer par
 $\sigma\le256\,C_1^2\lambda^2\exp(2C_1\sqrt{\log(1/\lambda)})$.
 \end{proof}
 
-\paragraph{The static potential.} Let $V(R)=\lim_{T}-\frac1T\log W(R,T)$. By concavity $V(R)\le-\frac1R\log W(R,R)$, so Theorem
-\ref{thm:loops} gives $V(R)\le 2C\lambda\exp(C\sqrt{\log R})$ whenever $R\le\beta/(8N)$ and the right side of that theorem at $T=R$ is at most $1/2$.
+\paragraph{The static potential.} Let $V(R)=\lim_{T}-\frac1T\log W(R,T)$. By concavity
+$V(R)$ is at most $-\frac1R\log W(R,R)$, so Theorem \ref{thm:loops} gives
+\[
+V(R)\le 2C\lambda\exp(C\sqrt{\log R})
+\]
+whenever $R\le\beta/(8N)$ and the right side of that theorem at $T=R$ is at most $1/2$.
 
 \paragraph{What the bound says.}
 The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78}, and $\ell(1,1)=O(\lambda)$
@@ -176,10 +180,10 @@ For $z\in E$ put $F(z)=\int\big(\Psi(2z-x)-\Psi(x)\big)e^{-\beta|x-z|^2}m(dx)$. 
 0\le\int_E|F(z)|^2dz=\iiint\re\ip{\Psi(2z-x)-\Psi(x)}{\Psi(2z-y)-\Psi(y)}\,e^{-\beta|x-z|^2-\beta|y-z|^2}\,dz\,m(dx)m(dy).
 \]
 Substitute $z=\frac{x+y}2+\frac\omega2$. The exponent becomes $-\frac\beta2|x-y|^2-\frac\beta2|\omega|^2$, while $2z-x=y+\omega$ and $2z-y=x+\omega$. So, up to a positive factor, the right side is
-\[
-\E\re\ip{\Psi(y+\omega)-\Psi(x)}{\Psi(x+\omega)-\Psi(y)}
-=\E\re\ip{\Psi(y+\omega)}{\Psi(x+\omega)}-\E|\Psi(x)|^2-\E|\Psi(y)|^2+\E\re\ip{\Psi(x)}{\Psi(y)},
-\]
+\begin{align*}
+&\E\re\ip{\Psi(y+\omega)-\Psi(x)}{\Psi(x+\omega)-\Psi(y)}\\
+&\qquad=\E\re\ip{\Psi(y+\omega)}{\Psi(x+\omega)}-\E|\Psi(x)|^2-\E|\Psi(y)|^2+\E\re\ip{\Psi(x)}{\Psi(y)},
+\end{align*}
 where we averaged over $\omega$ in the two middle terms. Rearranging gives \eqref{eq:exact}.
 \end{proof}
 
@@ -311,7 +315,12 @@ infinity independently. The main theorems are \texttt{Limit.loops}, \texttt{Limi
 \item \texttt{WilsonTension}: Lemma \ref{lem:norm} and the inequality \eqref{eq:split}.
 \item \texttt{WilsonScaleStep}: the induction of Section \ref{sec:induction}.
 \end{itemize}
-Other dimensions $d\ge3$ are proved here by hand only.
+Other dimensions $d\ge3$ are proved here by hand only. The files are at \url{https://github.com/Kuprel/quantum/tree/main/lean/math}.
+
+\section*{AI use}
+
+Brett Kuprel directed the project. Claude (Anthropic) developed the arguments, wrote the Lean files listed in Section \ref{sec:lean}, checked the literature and wrote this manuscript. Those files build on
+earlier modules of the same library, which were written with Claude and OpenAI Codex.
 
 \begin{thebibliography}{99}
 \bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
