@@ -148,6 +148,8 @@ At every $\beta>0$ the lattice mass is finite, with an explicit upper bound.
 The bound grows with $\beta$, so it does not limit the continuum mass.
 At every $\beta\ge0$ one step in time is a positive operator.
 At every $\beta>0$ the gauge-invariant states have exactly one Hamiltonian.
+As $\beta\to\infty$ the lattice mass [tends to zero](docs/WilsonStrongCoupling.md),
+as a continuum limit needs. No rate is proved.
 
 The mathematical library includes [entropy growth in an expanding test
 gas](lean/physics/GasArrow.lean) and [dispersion in the free spin-two

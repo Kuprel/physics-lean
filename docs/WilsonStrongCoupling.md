@@ -14,7 +14,11 @@ fixed lattice spacing. Five facts are proved in Lean for SU(n) with
   and a mass gap;
 - in the same range rectangular Wilson loops obey an area law.
 
-They are also proved for `wilsonLaw`, the law in the
+A sixth fact concerns the other end: as \(\beta\to\infty\) the lattice mass
+[tends to zero](#the-mass-tends-to-zero-at-weak-coupling). It is proved for the
+infinite-volume limits on this page.
+
+The first five are also proved for `wilsonLaw`, the law in the
 [public statement](../lean/math/yang-mills/) behind U18. There the first two
 facts hold for every gauge group. The bound for every \(\beta>0\) and the gap
 hold for every gauge group with more than one element, so for every simple one.
@@ -24,7 +28,8 @@ lattice spacing goes to zero and \(\beta\to\infty\). The gap and the area law
 are proved only at the opposite end. The bound for every \(\beta>0\) is an
 upper bound on the mass, so it does not show that the mass is positive when
 \(\beta>1/1152\). Neither positivity of the time step nor the Hamiltonian
-shows that.
+shows that. A finite mass in physical units needs the lattice mass to tend to
+zero, which is proved here, but at the right rate, which is not.
 
 The results for small \(\beta\) are classical (Osterwalder and Seiler for the
 strong-coupling gap and area law, Durhuus and Fröhlich for the slab
@@ -262,6 +267,80 @@ These are `Realizes.finite_gap` and `Realizes.mass_le` in
 
 For \(\beta=0\) the mass is infinite, so the hypothesis \(\beta>0\) is needed.
 
+## The mass tends to zero at weak coupling
+
+Let some one-parameter subgroup of the compact group \(G\) have a nonzero
+velocity \(X\) in the representation. For SU(n) with \(n\ge2\) take
+\(\operatorname{diag}(e^{it},e^{-it},1,\ldots,1)\) (`special_flow`). A finite
+group has no such subgroup (`finite_none`), and the result says nothing about
+finite groups.
+
+For every \(\varepsilon>0\) there is \(\beta_0\) such that for all
+\(\beta\ge\beta_0\), in every limit and along every axis,
+
+\[
+ \text{mass}<\varepsilon .
+\]
+
+This is `mass_vanishes` in
+[`WilsonCritical`](../lean/math/WilsonCritical.lean), and `special_critical`
+for SU(n). It holds already for the mass measured on gauge-invariant local
+observables. So no gap is uniform in \(\beta\) (`no_uniform_gap`), and the
+lowest energy of the Hamiltonian above the vacuum tends to zero
+(`energy_vanishes`). The last two statements are in
+[`CheckWilsonCritical`](../lean/checks/CheckWilsonCritical.lean).
+
+The proof gives one slow observable (`slow`). For every \(q<1\) there are a
+gauge-invariant observable \(O\) of finitely many spatial links at time 0 and a
+number \(\beta_0\) such that for all \(\beta\ge\beta_0\) and in every limit
+
+\[
+ \operatorname{Cov}(O,\;O\text{ one step later})>q\operatorname{Var}(O)>0 .
+\]
+
+\(O\) does not depend on \(\beta\) or on the limit. Write \(b=\beta/N\), let
+\(d\) be the real dimension of the matrices, and let \(L=\|X\|\).
+
+1. For links at time 0 with weights \(\varphi\), carried to one point by a
+   gauge-covariant choice of paths, compare a time slice with the next one.
+   Reflection positivity through links gives a Gaussian upper bound in which
+   the direction may depend on the field
+   ([`WilsonGaussian`](../lean/math/WilsonGaussian.lean)). It bounds the mean
+   square of the weighted change by \(d\sum\varphi^2/b\), and it gives
+   \(b^2\,\mathbb E\|\rho(U_p)-1\|^4\le48d^2\) for every plaquette
+   ([`WilsonCurrent`](../lean/math/WilsonCurrent.lean)).
+2. In the gauge of a comb of paths the links of a finite region are close to
+   the identity in the mean
+   ([`WilsonComb`](../lean/math/WilsonComb.lean),
+   [`WilsonRough`](../lean/math/WilsonRough.lean)). There a weighted sum of
+   plaquettes \(F=\sum\psi(v)\rho(U_{12}(v))\) is the sum of its links with the
+   lattice curl \(\varphi\) of \(\psi\) as weights, up to a quadratic error. So
+   one time step changes \(\sqrt b\,F\) by at most
+   \(d\sum\varphi^2+O(b^{-1/2})\) in mean square
+   ([`WilsonProbe`](../lean/math/WilsonProbe.lean)).
+3. \(O\) is the maximum over \(h\in G\) of
+   \(\langle\rho(h)X\rho(h)^*,F\rangle\). It is gauge invariant and changes no
+   faster than \(F\).
+4. Move finitely many links along the one-parameter subgroup by angles
+   \(a/\sqrt b\). The first order drops out when the move is compared with the
+   opposite one, so the density of the move has mean square at most
+   \(2\exp(L^2\sum(\operatorname{curl}a)^2)\) for large \(\beta\). One of finitely
+   many directions raises the rescaled \(O\) by at least \(L^2/2\). This gives a
+   lower bound for its variance
+   ([`WilsonVariance`](../lean/math/WilsonVariance.lean)).
+5. Products of tent functions, spread over \(T\) time steps, satisfy
+   \(T\sum\varphi^2\le(\sum\psi\operatorname{curl}a)^2\) and
+   \(\sum(\operatorname{curl}a)^2\le4\)
+   ([`WilsonTent`](../lean/math/WilsonTent.lean)). With \(T\) large the change
+   is as small as desired against the variance.
+
+In units of the lattice spacing the correlation length \(1/\text{mass}\)
+therefore diverges as \(\beta\to\infty\). A continuum limit needs this. The
+theorem gives no rate, no positive lower bound for the mass at large
+\(\beta\), and no continuum limit. The Lean proof is for four dimensions. A
+literature search on 22 December 2026 found no earlier proof of this
+statement in infinite volume. That does not show that it is new.
+
 ## The mass gap at strong coupling
 
 [`WilsonInfinite`](../lean/math/WilsonInfinite.lean) shows that for
@@ -380,7 +459,8 @@ the mass in physical units.
 [`CheckWilsonStrongCoupling`](../lean/checks/CheckWilsonStrongCoupling.lean),
 [`CheckWilsonMassBound`](../lean/checks/CheckWilsonMassBound.lean),
 [`CheckWilsonPositive`](../lean/checks/CheckWilsonPositive.lean),
-[`CheckWilsonHamiltonian`](../lean/checks/CheckWilsonHamiltonian.lean) and
+[`CheckWilsonHamiltonian`](../lean/checks/CheckWilsonHamiltonian.lean),
+[`CheckWilsonCritical`](../lean/checks/CheckWilsonCritical.lean) and
 `CheckLatticeMass` spell out the definitions and list the axioms of the
 theorems. All use only `propext`, `Classical.choice` and `Quot.sound`. The last
 one needs the public definitions and is run by
