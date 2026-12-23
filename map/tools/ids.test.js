@@ -173,7 +173,7 @@ test('M1–M128 are distinct from solved and open U numbers', () => {
   assert.doesNotMatch(n.math + n.g + n.x, /0\.4[67]\b/);
   assert.doesNotMatch(targetSources, /\bU6\b|namespace Kitaev\b|\bkitaevSupersymmetry\b/);
   assert.match(n.mainProof, /^(math|physics)\/KitaevStrict:Theory\.KitaevStrict\.first_zero_target$/);
-  assert.match(n.proofPage, /kitaev-bound\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
+  assert.match(n.proofPage, /oqm-b28\/blob\/[a-f0-9]{40}\/Kitaev\/Upper\/Result\.lean/);
   assert.ok(!tasks.some(t => t.id === id));
   assert.equal(status.history.at(-1).todoUnsolved, 31);
   assert.deepEqual(Array.from(nodes.filter(m => m.solved), m => m.code), ['U6']);

@@ -4,7 +4,7 @@ import physics.KitaevRestoration
 /-!
 # Strict bounds on the first zero of the energy density
 
-Adapted from [kitaev-bound v1.1.1](https://github.com/Kuprel/kitaev-bound/tree/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper).
+Adapted from [oqm-b28 v1.1.1](https://github.com/Kuprel/oqm-b28/tree/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper).
 Source sections in order are `Result`.
 -/
 

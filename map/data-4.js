@@ -164,7 +164,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       notation: "\\(E_0(N,\\alpha)\\) is the ground energy of a periodic ring with \\(N\\) sites. The proof gives \\(0.457<\\alpha_*<\\tfrac12-\\varepsilon\\), where \\(\\varepsilon=10^{-6}\\).",
       g: "These bounds establish the onset of supersymmetry restoration under the energy-density criterion. They do not require a unique transition.",
       eq: "0.457<\\alpha_*<\\tfrac12-\\varepsilon,\\quad\\varepsilon=10^{-6}",
-      proofPage: "https://github.com/Kuprel/kitaev-bound/blob/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper/Result.lean#L17-L37",
+      proofPage: "https://github.com/Kuprel/oqm-b28/blob/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper/Result.lean#L17-L37",
       src: ["miura2024","miura2025"],
       mathSteps: [
         ["The thermodynamic limit","math/KitaevLimit:Theory.KitaevLimit.ring_limit"],

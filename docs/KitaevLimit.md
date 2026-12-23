@@ -13,7 +13,7 @@ positive. The [upper bound](../lean/physics/KitaevRestoration.lean#L527-L544)
 uses a finite-ring estimate on the total energy. For $N\ge 2^{30}$ and
 $1/2-\varepsilon\le\alpha\le 1/2$, it lies between zero and $2^{-49}/N^2$.
 The estimate extends far enough to give a zero strictly below $1/2-\varepsilon$.
-The local proof adapts the [standalone upper-bound argument](https://github.com/Kuprel/kitaev-bound/tree/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper)
+The local proof adapts the [standalone upper-bound argument](https://github.com/Kuprel/oqm-b28/tree/d7f364286a9541c6ddc26dc9147a0b54c993e385/Kitaev/Upper)
 to the same Hamiltonian and ground energy definition as the lower bound.
 
 A [stronger conjecture](../lean/math/KitaevBound.lean#L56-L62)
