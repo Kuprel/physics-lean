@@ -71,7 +71,8 @@
         !physical.every(id => r.inputs.includes(id.toUpperCase()))) return 'pr';
     const expected = [...physical, ...logical];
     if (expected.length !== roots.size || !expected.every(id => roots.has(id))) return 'pr';
-    if (/^[MU][1-9]\d*$/.test(n.code) && r.proof.startsWith('math/') && !physical.length) return 'standard';
+    // checks/results.py lists the M and U results that may live in physics/. None may use a physical input.
+    if (/^[MU][1-9]\d*$/.test(n.code) && /^(?:math|physics)\//.test(r.proof) && !physical.length) return 'standard';
     if (/^P[1-9]\d*$/.test(n.code) && r.proof.startsWith('physics/') &&
         (r.arguments.some(tag => tag[0] === 'A') || r.inputs.some(tag => tag[0] === 'C'))) return 'strict';
     return 'pr';
