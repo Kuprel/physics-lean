@@ -85,7 +85,7 @@ theorem le_rest (i : Fin 4) (x : Shape) : x ≤ rest i x := by
   · exact le_rfl
   exact two_le _
 
-theorem le_both (x : Shape) : x ≤ both x := fun j => two_le _
+theorem le_both (x : Shape) : x ≤ both x := fun _ => two_le _
 
 section
 def pressure (Z : Shape → ℝ) (x : Shape) := log (Z x) / volume x
@@ -145,7 +145,7 @@ theorem loss_pair {u v w : ℝ} {m n : ℕ} (p : 0 < u) (q : 0 < v) (r : 0 < w)
   linarith only [t,mul_nonneg (sub_nonneg.mpr l) (sub_nonneg.mpr
     (pow_le_one₀ h.le a (n := n)))]
 
-theorem loss_shrink {u v w : ℝ} {m n : ℕ} (p : 0 < u) (q : 0 < v) (r : 0 < w)
+theorem loss_shrink {u v w : ℝ} {m n : ℕ} (_ : 0 < u) (q : 0 < v) (r : 0 < w)
     (b : v ≤ u^m) : loss v w n ≤ loss u w (m*n) := by
   unfold loss
   rw [pow_mul]
@@ -178,7 +178,7 @@ theorem Transfer.axial_step (t : Transfer Z) (i : Fin 4) (x : Shape) :
   unfold axial loss
   rw [sub_sub_cancel]
   field_simp
-  <;> linarith only [t.improve i x]
+  linarith only [t.improve i x]
 
 end
 

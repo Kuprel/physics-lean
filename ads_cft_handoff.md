@@ -310,7 +310,7 @@ It was committed on 22 December 2026, when the session moved to conductor.
 
 **1. U32: an exact solution other than empty space**
 (`lean/math/AdSAnalyticEvolution.lean`, namespace `Theory.AdSAnalytic`;
-page `docs/AdSAnalyticSolution.md`; one sentence in `ROADMAP.md`).
+page `docs/AdSAnalyticSolution.md`; one sentence in `refactor-plan.md`).
 U32 (`UnsolvedTargets.nonlinearAdSConcentration`) is the only closed
 proposition among U23–U32. Before this round Lean had no solution of
 its system except the vacuum, which satisfies the statement only for
@@ -458,7 +458,7 @@ not checked against the papers.
 at the end of `docs/EuclideanWord.md` ("Every order on the torus",
 "Counting branched covers without characters", "Every coefficient
 counts pairs of covers"); rows 7aa, 7ab, 7ac in `docs/U23Roadmap.md`;
-one sentence on U32 in `ROADMAP.md`.
+one sentence on U32 in `refactor-plan.md`.
 
 **`All.lean`.** The 53 modules are imported at their alphabetical
 positions. During the round another session sorted the whole file and
@@ -468,9 +468,9 @@ not Claude's. If a commit is requested, stage only the 53 added lines
 by explicit path: the 53 modules, the 14 new check files, the comment
 change in `lean/math/EuclideanWordTorusCorrection.lean`,
 `docs/AdSAnalyticSolution.md` and this file. `docs/EuclideanWord.md`,
-`docs/U23Roadmap.md` and `ROADMAP.md` also carry one-line hunks of
+`docs/U23Roadmap.md` and `refactor-plan.md` also carry one-line hunks of
 other sessions (EuclideanWord line 410; U23Roadmap lines 112, 115,
-126, 220; ROADMAP lines 146–910). Stage only this round's hunks there:
+126, 220; refactor-plan lines 146–910). Stage only this round's hunks there:
 the last three sections of EuclideanWord and the sentence before them,
 rows 7z–7ac, and the U32 sentence after "Neither touches the gauge
 theories the targets name."
@@ -509,7 +509,7 @@ theory with punctures), and the sphere (Douglas–Kazakov).
 (`/var/tmp/brett-jepa-u23.qrpxN2wZ`, peak about 340 MB) was deleted at
 the end, with no process left. The helper
 scripts lived in the session scratch folder and are gone with it. The
-rules are in "Compiling Lean on conductor" below: idle priority, one
+rules are in "Compiling Lean on conductor" below: `nice -n 19`, one
 thread per compile, processes named `jepa`, at most three compiles at
 once (the user agreed to three on 21 December).
 
@@ -553,7 +553,7 @@ user's request, with no `lean/results.tsv` code or proof-map box.
    `Plane`, `Ratio`; checks in `CheckMomentSharp`). All three sketches
    below are now proved. Not yet written up in `docs/`.
 
-Two sentences of `ROADMAP.md`, after the U24–U32 paragraph, mention the
+Two sentences of `refactor-plan.md`, after the U24–U32 paragraph, mention the
 model witnesses. `lean/math/All.lean` imports all the new modules.
 
 **Infrastructure lesson.** Lean resolves the root `math` in the first
@@ -1521,7 +1521,7 @@ Several sessions edit `~/quantum` at once.
     Use these results by import, adding new modules for joint proofs. The combined research table is
     `docs/HolographyAndClocks.md`. Keep the physical meanings of the two models separate.
   - Stage 8, quantum matter and gravity. Don't work on stage 8.
-- `lean/math/All.lean` and `ROADMAP.md` are shared. Make small insertions only.
+- `lean/math/All.lean` and `refactor-plan.md` are shared. Make small insertions only.
 - Another session edits `lean/results.tsv` and `map/data-*.js`. Their codes are sequential, so coordinate before
   adding to them.
 
@@ -1530,11 +1530,12 @@ Several sessions edit `~/quantum` at once.
 Compile on `brett@conductor`, not locally, because it is faster. The rules there:
 
 - Name processes `jepa`.
-- The user has training on conductor. Run each build with `nice -n 19 ionice -c 3 chrt -i 0`,
+- The user has training on conductor. Run each build with `nice -n 19 ionice -c 3` (on 2026-12-22
+  the user asked for plain `nice` in place of the idle scheduling class),
   `LEAN_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, Lean `-j1`, make `-j1` and a serial flock in the private
   directory. These settings supersede the historical parallel settings below.
 - On 2026-12-21 the user agreed to up to three compiles at once when a round is slow (three slot
-  locks instead of one flock). Each compile keeps the idle priority and one thread.
+  locks instead of one flock). Each compile keeps `nice -n 19` and one thread.
 - On 2026-12-21 the user raised the scratch allowance for this work
   on conductor to 8 GB on `/var`. Keep the private directory below
   that limit and delete it after verification.
@@ -1558,7 +1559,7 @@ Claude’s build scripts were in the session scratch folder
   `/var/tmp/brett-jepa-u23.XfpjbgkV`, was deleted at the end of the session on 2026-12-20, and no processes were
   left running. The next session must make a new directory and copy the closure again.
 - `sync.sh Mod…` pushes every file in `new/` (work in progress) and regenerates the Makefile. It then runs
-  make on the targets. Use `make -k -j1` and the idle settings above. Read `$D/logs/math.Mod.log` afterwards.
+  make on the targets. Use `make -k -j1` and the `nice` settings above. Read `$D/logs/math.Mod.log` afterwards.
   It copies with `cp -p`, so unchanged files keep their times and are not rebuilt. Before that fix every push
   rebuilt the whole `new/` chain, about 7.5 minutes; now a small change takes under a minute. Files outside `new/`
   (for example `ThermalEta.lean`) must be copied to `$D/src/math/` by hand.
@@ -1850,7 +1851,7 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
     worldsheets".
   - `docs/U23Roadmap.md` has rows 7c–7o and the next tests. Row 7f now says the SU(2) flux form is derived in 7j.
     Rows 7i and 7k now point to 7l.
-  - `ROADMAP.md` has the stage 7 row, now with an SU(2) sentence, a fermion sentence, a strings sentence, a bosons/SU(N) sentence and a free-energy sentence.
+  - `refactor-plan.md` has the stage 7 row, now with an SU(2) sentence, a fermion sentence, a strings sentence, a bosons/SU(N) sentence and a free-energy sentence.
 
 - **7p. Sublattices of the torus (done 2026-12-20).** `lean/math/EuclideanWordSublattices.lean` imports
   `math.EuclideanWordConnected` in namespace `Theory.EuclideanWord.Strings`.
@@ -1875,7 +1876,7 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
     weight at t = 2. All 20 axiom reports use the three standard axioms. The 186-module closure including
     both new check files and the previous connected check matched conductor by MD5.
   - Both modules are in `All.lean`. The arguments and links are in `docs/EuclideanWord.md`, `docs/U23Roadmap.md`
-    and the stage 7 row of `ROADMAP.md`. Only unbranched connected covers of the torus are classified here.
+    and the stage 7 row of `refactor-plan.md`. Only unbranched connected covers of the torus are classified here.
 
 - **7r. Higher genus (done 2026-12-20).** `lean/math/EuclideanWordGenus.lean` imports
   `math.EuclideanWordSUStrings` in namespace `Theory.EuclideanWord.Strings`. Here h counts extra handles, g = 1+h.

@@ -3,7 +3,7 @@
 **Start with quantum rules alone and derive how spacetime bends and how
 that bending changes the next quantum measurement.**
 
-[Stage 8](../ROADMAP.md#quantum-matter-and-gravity) is open. The first
+[Stage 8](../refactor-plan.md#quantum-matter-and-gravity) is open. The first
 target is a model in which changing a quantum preparation makes a
 measurable difference to the gravitational field and to a later
 detector probability. The calculation should predict the odds of an

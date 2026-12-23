@@ -25,6 +25,12 @@ noncomputable section
 
 variable {d : ℝ}
 
+local instance (d : ℝ) : IsUniformAddGroup (sources d) :=
+  IsUniformInducing.isUniformAddGroup (sources d).subtype ⟨rfl⟩
+
+local instance (d : ℝ) : FirstCountableTopology (sources d) :=
+  (sources d).isEmbedding_subtype.isInducing.firstCountableTopology
+
 variable {t : ℝ} (ht : Weak t)
 
 theorem field (a : algebra ht) : Linear (fun f : Test => (state ht (a * Φ ht f) : ℂ)) := by

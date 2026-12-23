@@ -882,7 +882,7 @@ for pure states, [geometry from clock readings](docs/RelationalRoadmap.md),
 [BTZ entropy from mode counts](lean/math/ThermalEntropy.lean) and
 [finite-rank holography](docs/FiniteHolography.md). The last result
 concerns a matrix oscillator. The full AdS/CFT question U23 remains open.
-Proofs outside the selection stay in the [theorem explorer](https://kuprel.github.io/physics-lean/#theorems)
+Proofs outside the selection stay in the [theorem explorer](https://kuprel.github.io/quantum/#theorems)
 under their Lean names without a result code.
 
 The M and P codes follow dependency order within each group. Use theorem
@@ -967,7 +967,7 @@ The local Lean index is ignored by Git. Use `--check` with each of
 verify the generated files without rewriting them. The mathematical
 steps linked from P31–P33 must occur in the compiled proof bodies.
 Theorem names open the checked source line on GitHub. The **Read here**
-links open the [source viewer](https://kuprel.github.io/physics-lean/info/essay.html#fig-lean)
+links open the [source viewer](https://kuprel.github.io/quantum/info/essay.html#fig-lean)
 in the full essay. It loads one source file at a time and uses the
 theorem index for declarations outside the essay and registry.
 

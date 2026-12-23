@@ -37,6 +37,7 @@ P24	application	Theory.FieldCalibration.stable_example	physics/FieldCalibration.
 P24	obstruction	Theory.FieldCalibration.unbounded_example	physics/FieldCalibration.lean	The comparisons and a static mode can hold without gauge invariance when the spectrum has no floor.
 P26	equivalence	Theory.FrameDetector.gauge_anomaly_iff	physics/FrameDetector.lean	Two probes characterize consistency within the two-parameter family for a positive number of copies.
 P26	obstruction	Theory.FrameDetector.gravity_unseen	physics/FrameDetector.lean	Outside the family the probes can pass without consistency. Eight colourless left-handed weak singlets of hypercharge 1 and one right-handed singlet of hypercharge 2 pass every probe with gravitational sum 6.
+P51	equivalence	Theory.Oscillator.closure_eq	math/OscillatorCore.lean	The Hamiltonian, defined by its levels on the Hermite basis, is the closure of the harmonic oscillator differential operator on Schwartz functions.
 U1	restricted	Theory.HermitianCode.Candidates.appendix_exclusions	math/MagicStateSpectra.lean	A40 excludes ten candidate enumerators for Hermitian codes. General stabilizer protocols remain open.
 U2	restricted	Theory.ZhangYeung.pure	math/ZhangYeung.lean	The four-register inequality holds for pure states.
 U2	obstruction	Theory.ZhangYeung.obstruction	math/EntropyObstruction.lean	The outer entropy constraints alone admit a violation. This gives no density matrix.

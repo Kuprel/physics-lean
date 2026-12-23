@@ -43,6 +43,7 @@ theorem quad_compress (z : I × J → ℂ) (M : Mat (I × J)) (V : Mat I) (W : M
 
 variable [DecidableEq I] [DecidableEq J]
 
+omit [DecidableEq I] [DecidableEq J] in
 theorem pile_compare {D : Type} [Fintype D] (R : Mat (I × J)) (V : D → Mat I)
     (W : D → Mat J) (v w : D → ℝ) (hv : ∀ i, 0 ≤ v i) (hw : ∀ i, v i ≤ w i)
     (k : ℕ) (h : ∀ z, TwoTerms z → 0 ≤ quad z (pile k R))
@@ -59,7 +60,7 @@ variable [AddGroup I] [AddGroup J]
 
 private def leftOp (r : Option (Randomization I J)) : Mat I := r.elim 1 first
 private def rightOp (r : Option (Randomization I J)) : Mat J := r.elim 1 second
-private def prob (I J : Type) [Fintype I] [Fintype J] (a s : ℝ)
+private def prob (I J : Type) [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (a s : ℝ)
     (r : Option (Randomization I J)) : ℝ :=
   r.elim a (fun _ => s * (Fintype.card (Randomization I J) : ℝ)⁻¹)
 
@@ -90,7 +91,7 @@ theorem whiten_lower {R : Mat (I × J)} (ht : R.trace = 1) {s : ℝ}
   have e := pile_compare R leftOp rightOp _ _ hl hu k h z hz
   rw [average_eq ht,average_eq ht,zero_smul,zero_add,smul_smul,pile_scale,pile_one] at e
   simpa only [quad,Matrix.smul_mulVec,one_mulVec,dotProduct_smul,Complex.real_smul,
-    Complex.re_ofReal_mul,whiten] using e
+    Complex.re_ofReal_mul,whiten,smul_smul] using e
 
 section
 variable {m n : ℕ}

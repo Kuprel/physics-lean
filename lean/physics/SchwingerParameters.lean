@@ -21,6 +21,12 @@ open Filter Topology
 noncomputable section
 variable {t : ℝ} (ht : Weak t)
 
+local instance (r : ℝ) : IsUniformAddGroup (sources r) :=
+  IsUniformInducing.isUniformAddGroup (sources r).subtype ⟨rfl⟩
+
+local instance (r : ℝ) : FirstCountableTopology (sources r) :=
+  (sources r).isEmbedding_subtype.isInducing.firstCountableTopology
+
 theorem first {d : ℝ} (T : sources d →L[ℝ] Test) (f : Fin 4 → Test) :
     Linear (fun x => (connected ht (Function.update f 0 (T x)) : ℂ)) := by
   let A := Φ ht (f 1) * (Φ ht (f 2) * Φ ht (f 3))

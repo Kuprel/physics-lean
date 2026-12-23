@@ -3,7 +3,7 @@
 The [combined roadmap](HolographyAndClocks.md) joins the four-dimensional
 comparison to the clock and gravity tests.
 
-The [roadmap table](../ROADMAP.md#u23-roadmap-for-adscft) tracks eight
+The [roadmap table](../refactor-plan.md#u23-roadmap-for-adscft) tracks eight
 stages. Stage 8 asks a further question about the origin of gravity. The [open problem](../todo.txt) asks for the physical theories
 at every matched finite rank and coupling. The
 [Lean predicate](../lean/math/UnsolvedTargets.lean) specifies how supplied

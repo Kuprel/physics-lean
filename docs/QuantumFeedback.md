@@ -754,8 +754,8 @@ intended.
 
 ## Verification
 
-The [check](../lean/checks/CheckEventFeedback.lean) covers 2,467 proofs in
-46 math modules, counting dependencies, and allows only `propext`,
+The [check](../lean/checks/CheckEventFeedback.lean) covers 2,469 proofs in
+68 project modules, counting dependencies, and allows only `propext`,
 `Classical.choice` and `Quot.sound`. Run it from `lean/`:
 
 ```sh

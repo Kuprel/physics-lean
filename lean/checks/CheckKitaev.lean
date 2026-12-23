@@ -49,10 +49,11 @@ run_cmd do
   let mut modules : Nat := 0
   let mut decls : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
-    if (`physics).isPrefixOf mod.module || (`problems).isPrefixOf mod.module ||
-        (`checks).isPrefixOf mod.module then
+    -- The fixed certificates live in physics. No physical premise may enter.
+    if #[`physics.Axioms, `physics.ExperimentalConditions].contains mod.module ||
+        (`problems).isPrefixOf mod.module || (`checks).isPrefixOf mod.module then
       throwError "Unexpected import {mod.module}"
-    unless (`math).isPrefixOf mod.module do continue
+    unless (`math).isPrefixOf mod.module || (`physics).isPrefixOf mod.module do continue
     modules := modules + 1
     for name in data.constNames, decl in data.constants do
       if decl.isAxiom then throwError "New axiom {name}"
@@ -61,4 +62,4 @@ run_cmd do
           throwError "{name} depends on {ax}"
       decls := decls + 1
   if decls == 0 then throwError "Missing Kitaev proofs"
-  logInfo m!"Audited {decls} declarations in {modules} math modules"
+  logInfo m!"Audited {decls} declarations in {modules} project modules"

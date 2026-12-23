@@ -44,9 +44,11 @@ run_cmd do
   let mut seen : NameSet := {}
   for mod in env.header.modules, data in env.header.moduleData do
     let m := mod.module
-    if (`physics).isPrefixOf m || (`problems).isPrefixOf m || (`checks).isPrefixOf m then
+    -- Modules with fixed numerical values live in physics. No physical premise may enter.
+    if #[`physics.Axioms, `physics.ExperimentalConditions].contains m ||
+        (`problems).isPrefixOf m || (`checks).isPrefixOf m then
       throwError "Unexpected import {m}"
-    unless (`math).isPrefixOf m do continue
+    unless (`math).isPrefixOf m || (`physics).isPrefixOf m do continue
     modules := modules + 1
     for ci in data.constants do
       if seen.contains ci.name then continue
@@ -57,4 +59,4 @@ run_cmd do
           throwError "Unexpected axiom {a} used by {ci.name}"
       declarations := declarations + 1
       if ci.isTheorem then proofs := proofs + 1
-  logInfo m!"Checked {declarations} declarations including {proofs} proofs in {modules} math modules."
+  logInfo m!"Checked {declarations} declarations including {proofs} proofs in {modules} project modules."

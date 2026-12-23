@@ -26,7 +26,7 @@ A21	Theory.Axioms.A21	physics/Axioms.lean	Forward time for controlled influences
 A22	Theory.Axioms.A22	physics/Axioms.lean	A uniform finite bound on signal speeds
 A23	Theory.Axioms.A23	physics/Axioms.lean	Measurability of a scalar clock
 A24	Theory.Axioms.A24	physics/Axioms.lean	A lower bound for each generator spectrum
-A25	Theory.Axioms.A25	physics/Axioms.lean	Repeatable preparations with sublinear excess per copy
+A25	Theory.Axioms.A25	physics/Axioms.lean	Repeatable preparations with arbitrarily small excess per copy
 E1	Theory.ExperimentalConditions.E1	physics/ExperimentalConditions.lean	Nonnegative acceleration of a neutral pair
 E2	Theory.ExperimentalConditions.E2	physics/ExperimentalConditions.lean	Decay of the bare signal at large separation
 E3	Theory.ExperimentalConditions.E3	physics/ExperimentalConditions.lean	An inverse power lower bound for the tail
@@ -321,7 +321,7 @@ M28	Theory.FiniteData.laboratory_lindblad	math/LaboratoryApplications.lean	A con
 M29	Theory.FiniteData.finite_channels	math/IdentifiedChannels.lean	A positive trace-preserving process extension is a channel iff it passes the reference test
 M30	Theory.SphereRecovery.pair_states	math/SphereRecovery.lean	The states of two bits are the 4×4 density matrices
 M31	Theory.HilbertClocks.generator_iff	math/ClockInterference.lean	A stationary clock has a unique Hamiltonian iff its combined displacement reading is measurable
-M32	Theory.SignalAccess.relay_iff	math/SignalAccess.lean	The flash relay relation is exactly causal order
+M32	Theory.SignalAccess.relay_iff	math/SignalAccess.lean	The flash relay relation is exactly strict causal order
 M33	Theory.InertialWorldlines.poincare	math/InertialWorldlines.lean	Worldlines and reciprocal clocks determine an affine isometry
 M34	Theory.Causality.isFrame_of_interval	math/Causality.lean	Preserving the quadratic interval preserves the Minkowski form
 M35	Theory.Spin.little_group_massive	math/Spin.lean	A Lorentz frame fixing rest momentum acts orthogonally on space

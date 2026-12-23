@@ -2,6 +2,10 @@ name = "Theory"
 version = "0.1.0"
 defaultTargets = ["math", "physics"]
 
+# Without this Lean turns an unknown name in a statement into a new variable.
+[leanOptions]
+autoImplicit = false
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

@@ -20,8 +20,6 @@ open scoped ClosedSubmodule
 
 open RelativeGraph
 
-variable {C : Cut} {x y : Space C} {m t b : ℝ} {B : Region}
-
 theorem probe_shift (C D : Cut) (ℏ : ℝ) (z : ℂ) (w a b : ℝ) (n : ℕ)
     (h : ∀ p ∈ window z n, D.height p = C.height p + b) :
     probe C ℏ z w a n = probe D ℏ z (w-b) a n := by

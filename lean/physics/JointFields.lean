@@ -22,6 +22,12 @@ open ScalarChain (Slab assemble)
 open Filter Topology
 noncomputable section
 
+local instance (r : ℝ) : IsUniformAddGroup (sources r) :=
+  IsUniformInducing.isUniformAddGroup (sources r).subtype ⟨rfl⟩
+
+local instance (r : ℝ) : FirstCountableTopology (sources r) :=
+  (sources r).isEmbedding_subtype.isInducing.firstCountableTopology
+
 variable {d : ℝ} {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z]
 
 variable {t : ℝ} (ht : Weak t)

@@ -86,6 +86,9 @@ theorem scale (f : κ → sources d) (c : ℝ) :
   rw [← at_zero ht,← at_zero ht,body_scale,backward,smul_mul_smul_comm,
     ← pow_add,map_smul,smul_eq_mul,Complex.ofReal_mul]
 
+local instance (r : ℝ) : FirstCountableTopology (sources r) :=
+  (sources r).isEmbedding_subtype.isInducing.firstCountableTopology
+
 theorem family [Fintype κ] :
     MixedTesting.Family (W ht j hd v u l) (u.length + (count l + v.length)) := by
   constructor

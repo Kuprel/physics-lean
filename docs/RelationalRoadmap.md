@@ -244,4 +244,4 @@ The [coupled derivation](CoupledGeometry.md) gives the full test and its limits.
 The [scalar derivation](RelationalTime.md) explains the experiment and a
 worked example. The [geometry discussion](ProbabilityGeometry.md) shows
 why a universal metric cannot be recovered from arbitrary tables of overlaps.
-The [project roadmap](../ROADMAP.md) tracks the broader Lean development.
+The [project roadmap](../refactor-plan.md) tracks the broader Lean development.

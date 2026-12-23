@@ -4,7 +4,7 @@ Use [the placement rule](ORGANIZATION.md) to choose where a proof belongs.
 The two foundations are [math](../lean/math/) and [physics](../lean/physics/). Each imports
 its own modules through `All.lean`. The shared namespace is `Theory`.
 
-The [project roadmap](../ROADMAP.md) links the main results. The
+The [project roadmap](../refactor-plan.md) links the main results. The
 [relational geometry roadmap](RelationalRoadmap.md) includes an
 [interactive clock and shadow calculation](../relational/ClocksLight.html), the [clock-only inverse theorem](ClocksOnly.md), the
 [one-axis prediction](OneAxisSurvey.md) and an [interactive three-receiver test](../relational/OrbitSurvey.html#three) with [twelve probabilities](TwelveProbabilities.md). [Longer runs](FiniteMetric.md) also constrain the radial coefficient. [Matter from clock readings](FiniteMatter.md) compares the density at one point with the mean over a shell. [Crossing probes](CrossingProbes.md) recover the point density from launch limits. [Schwarzschild entropy](OrbitEntropy.md) gives the quarter coefficient under an explicit wave comparison. In [quantum feedback](QuantumFeedback.md) two quantum clocks drive the expansion that relates them, and three of their return probabilities predict a fourth. Under any natural local response, the fourth return also fixes the vacuum term and the coupling, a third event separates the curvature, and seven readings predict an eighth. With inputs known only to within 1/1000, a fourth return outside 594/625 to 608/625 still gives the sign of the vacuum term, or under the calibrated response that of the curvature, and a later event reads the vacuum term about a hundred times more finely. For a small vacuum term the fourth return also gives an explicit interval for it and, in flat space, a window for the sixth return that tests flatness. In curved space the readings put the vacuum term, the curvature and the coupling in explicit intervals, the side of that window gives the sign of the curvature, and a second window detects a vacuum term and gives its sign. An [interactive example](../relational/QuantumFeedback.html) draws the region the proofs allow.
@@ -47,6 +47,12 @@ is one check at a time. On a machine with sufficient memory, use
 files and the logical axioms of each proof by SHA-256 digests. The
 full logs, `map.jsonl` and `axioms.txt` stay in the output directory.
 
+The release script lists every failed check at the end. It leaves out the
+checks that import the public Wilson definitions, because Lake does not
+build those. Run them with
+`python3 checks/check_wilson_frontier.py /path/to/checkout`. If a new check
+fits neither script, the release stops and names it.
+
 The [argument check](../lean/checks/CheckResultArguments.lean) inspects compiled
 proof terms even where the file disables Lean’s unused-variable warning.
 It reports unused explicit named parameters and missing theorems. A proof
@@ -78,7 +84,7 @@ means that no supporting proof is indexed here.
 An M result uses only mathematical inputs. A P result uses at least one
 physical law or constant. The map excludes every result referring to an
 experimental condition, even through a helper or definition. See the
-[map checks](../ROADMAP.md#proof-map) for how to reproduce this selection.
+[map checks](../refactor-plan.md#proof-map) for how to reproduce this selection.
 
 [General laws](../lean/physics/Axioms.lean) apply across the specified class of
 systems. [Experimental conditions](../lean/physics/ExperimentalConditions.lean)

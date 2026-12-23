@@ -25,7 +25,6 @@ open Filter Topology CutEntropy LightFront ScalarPlane Raychaudhuri
 open scoped Real
 
 variable {J J' K : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
-    {C : Cut} {x : State C.space} {z : ℂ} {ℏ m G : ℝ}
 
 /-- The symmetric second difference of the true area ratio is determined
 by the tidal trace when the bundle is initially parallel. -/

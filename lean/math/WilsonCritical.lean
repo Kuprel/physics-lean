@@ -13,7 +13,7 @@ that for all β ≥ β₀ and in every infinite-volume limit of the periodic lat
   Cov(O, O one step later) ≥ q Var(O) > 0      (`slow`).
 
 So the norm of the transfer operator on the gauge invariant states orthogonal to the vacuum tends
-to one, and the lattice mass tends to zero, along every axis (`RealizesAlong.critical`,
+to one, and the lattice mass tends to zero, along every axis (`critical`,
 `special_critical`). In other words, the correlation length diverges as β → ∞. A continuum limit
 needs this. The theorem does not say that the mass is positive at large β, and it gives no
 continuum limit.

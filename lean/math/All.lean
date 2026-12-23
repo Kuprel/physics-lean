@@ -483,6 +483,7 @@ import math.BellGrid
 import math.BellInformation
 import math.BellLocalTables
 import math.BellManyCopies
+import math.BellMargin
 import math.BellMomentBounds
 import math.BellMoments
 import math.BellRealignment
