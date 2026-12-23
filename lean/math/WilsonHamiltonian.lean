@@ -35,6 +35,7 @@ noncomputable section
 /-! ## Physical states -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G]
 
 /-- The gauge invariant observables in a space of observables. -/
@@ -82,6 +83,7 @@ end
 /-! ## One step on the physical states -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]
@@ -218,6 +220,18 @@ theorem RealizesAlong.clear (r : RealizesAlong a P vec T)
     ∀ s ∈ Set.Ioo 0 m, (s:ℂ) ∉ EuclideanGap.spectrum A :=
   g.clear (Ω := (⟨vec (oneAlong a),physical_mem vec (one_invariant a)⟩ : physical vec))
     r.unit r.fixed r.norm b
+
+end
+
+/-! ## Bounds in four dimensions -/
+
+section
+variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}
+  [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ} {P : Measure (Cell → G)} {H : Type}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T : H →L[ℂ] H}
+  {a : Axis} {vec : HalfAlong G a →ₗ[ℂ] H}
 
 /-- **An upper bound for the lowest energy above the vacuum, at every β > 0.** It holds for
 every representation which is not trivial. -/

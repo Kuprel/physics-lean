@@ -24,6 +24,7 @@ noncomputable section
 
 /-! ## Sums over planes -/
 
+/-- The six planes of four dimensions. -/
 theorem plane_sum (g : Axis → Axis → ℝ) : ∑ p : Plane, g p.val.1 p.val.2 =
     g 0 1 + g 0 2 + g 0 3 + g 1 2 + g 1 3 + g 2 3 := by
   have h : (Finset.univ : Finset Plane) = {⟨(0,1),by decide⟩,⟨(0,2),by decide⟩,
@@ -34,14 +35,27 @@ theorem plane_sum (g : Axis → Axis → ℝ) : ∑ p : Plane, g p.val.1 p.val.2
   ring
 
 /-- A symmetric function has the same sum over planes after a relabeling of the axes. -/
-theorem plane_turn (g : Axis → Axis → ℝ) (h : ∀ i j, g i j = g j i) (σ : Equiv.Perm Axis) :
+theorem plane_turn [Extra] (g : Axis → Axis → ℝ) (h : ∀ i j, g i j = g j i) (σ : Equiv.Perm Axis) :
     ∑ p : Plane, g (σ p.val.1) (σ p.val.2) = ∑ p : Plane, g p.val.1 p.val.2 := by
   have double (f : Axis → Axis → ℝ) (s : ∀ i j, f i j = f j i) :
       2 * ∑ p : Plane, f p.val.1 p.val.2 = ∑ i, ∑ j, f i j - ∑ i, f i i := by
-    rw [plane_sum]
-    simp only [Fin.sum_univ_four]
-    rw [s 1 0,s 2 0,s 3 0,s 2 1,s 3 1,s 3 2]
-    ring
+    have up : ∑ p : Plane, f p.val.1 p.val.2 = ∑ i, ∑ j, if i < j then f i j else 0 := by
+      rw [← Fintype.sum_prod_type fun p : Axis × Axis => if p.1 < p.2 then f p.1 p.2 else 0,
+        ← Finset.sum_filter]
+      exact (Finset.sum_subtype _ (by simp) fun p : Axis × Axis => f p.1 p.2).symm
+    have down : ∑ i, ∑ j, (if i < j then f i j else 0) = ∑ i, ∑ j, if j < i then f i j else 0 := by
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [s j i]
+    have diag : ∑ i, f i i = ∑ i, ∑ j, if i = j then f i j else 0 := by simp
+    have all : ∑ i, ∑ j, f i j = ∑ i, ∑ j, (if i < j then f i j else 0) +
+        ∑ i, ∑ j, (if j < i then f i j else 0) + ∑ i, ∑ j, if i = j then f i j else 0 := by
+      simp only [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      rcases lt_trichotomy i j with h | h | h
+      · simp [h,h.ne,h.asymm]
+      · simp [h]
+      simp [h,h.ne',h.asymm]
+    linarith only [up,down,diag,all]
   have a := double (fun i j => g (σ i) (σ j)) fun i j => h _ _
   have b := double g h
   have c : ∑ i, ∑ j, g (σ i) (σ j) = ∑ i, ∑ j, g i j := by
@@ -53,6 +67,7 @@ theorem plane_turn (g : Axis → Axis → ℝ) (h : ∀ i j, g i j = g j i) (σ 
 /-! ## Relabeling the axes -/
 
 section
+variable [Extra]
 variable {A G : Type}
 
 /-- The configuration after the axes are relabeled by σ. -/
@@ -96,6 +111,7 @@ theorem turn_turn (a : Axis) (x : (Axis → A) × Axis → G) :
 end
 
 section
+variable [Extra]
 variable {L : ℕ} {G : Type} [Group G]
 
 /-- Product of links around the square at v with sides in directions i and j. -/
@@ -152,6 +168,7 @@ end
 /-! ## The half space along any axis -/
 
 section
+variable [Extra]
 variable {G : Type}
 
 /-- Reversal of the axis a. Links along a are inverted. -/
@@ -281,6 +298,7 @@ end
 /-! ## Transfer operators along any axis -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G]
 
 /-- A Hilbert space and an operator T for time along the axis a. The fields say that the
@@ -349,6 +367,7 @@ end
 /-! ## Limits of the periodic lattices -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]
@@ -399,6 +418,15 @@ theorem RealizesAlong.same_mass (r : RealizesAlong a P vec T) (s : RealizesAlong
 
 end
 
+end
+
+/-! ## Bounds in four dimensions -/
+
+section
+variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]
+  [ν.IsHaarMeasure] {β : ℝ} {P : Measure (Cell → G)}
 variable [Nonempty N] {a : Axis} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] {vec : HalfAlong G a →ₗ[ℂ] H} {T : H →L[ℂ] H}
 

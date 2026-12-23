@@ -4,17 +4,17 @@ import math.WilsonScaleStep
 /-!
 # The lattice string tension at weak coupling
 
-Let P be any infinite-volume limit of the Wilson theory on ℤ⁴ with a compact gauge group and a
-unitary representation ρ of dimension N. The weight is exp(-β ∑ (1 - Re tr ρ(plaquette)/N)), and
-l = N²/β. `mean P R T` is the mean of the normalized R × T Wilson loop. It does not depend on
+Let P be any infinite-volume limit of the Wilson theory on ℤ^d, d ≥ 3, with a compact gauge group
+and a unitary representation ρ of dimension N. The weight is exp(-β ∑ (1 - Re tr ρ(plaquette)/N)),
+and l = N²/β. `mean P R T` is the mean of the normalized R × T Wilson loop. It does not depend on
 the place and the plane of the loop (`Limit.any_loop`).
 
+* `drift_near`: observables with the same charges have drifts in time which differ by at most their
+  distance.
+* `stair_root`: a staircase is close to the straight line, up to small loops.
 * `Limit.loss`: 1 - mean satisfies all hypotheses of `math.WilsonScaleStep`.
-* `Limit.loop_bound`: 1 - mean R (2^J) ≤ e^20 e^(9√J) l R if 2^J ≤ R ≤ 1/(4l).
-* `Limit.tension`: there are universal constants C and l₀ such that for l ≤ l₀ some square loop
-  has mean at least 1/2 and -log(mean)/area ≤ l² exp(C √(log(1/l))).
-* `Limit.mean_power`: mean (m R) (n T) ≥ (mean R T)^(m n), so the bound for one loop is a bound for
-  all large loops, and for the string tension in every definition by the decay of large loops.
+
+`math.WilsonWeakTension` draws the conclusions, and `math.WilsonPerimeter` improves them.
 -/
 
 set_option autoImplicit false
@@ -97,6 +97,7 @@ end
 /-! ## Wilson loops -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G]
 
 theorem path_turn (σ : Equiv.Perm Axis) (a : Axis) (y : Axis → ℤ) (n : ℕ) (x : Cell → G) :
@@ -135,7 +136,7 @@ theorem axes {a j : Axis} (h : j ≠ a) : ∃ σ : Equiv.Perm Axis, σ.symm 0 = 
     simpa [k] using this)
   refine ⟨((Equiv.swap 1 k).trans (Equiv.swap 0 a)).symm,?_,?_⟩
   · change Equiv.swap 0 a (Equiv.swap 1 k 0) = a
-    rw [Equiv.swap_apply_of_ne_of_ne (by decide) k0.symm,Equiv.swap_apply_left]
+    rw [Equiv.swap_apply_of_ne_of_ne axis10.symm k0.symm,Equiv.swap_apply_left]
   change Equiv.swap 0 a (Equiv.swap 1 k 1) = j
   rw [Equiv.swap_apply_left]
   simp [k]
@@ -171,7 +172,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.any_loop (h : Limit R ν β P) {a j : A
 omit [Nonempty N] in
 theorem _root_.Theory.WilsonVacuum.Limit.mean_symm (h : Limit R ν β P) (r T : ℕ) :
     mean R P r T = mean R P T r := by
-  rw [← h.any_loop (a := 1) (j := 0) (by decide) 0 r T,mean]
+  rw [← h.any_loop (a := 1) (j := 0) axis10.symm 0 r T,mean]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   dsimp only
   rw [loop_flip,R.inverse]
@@ -235,7 +236,7 @@ theorem straight_loop (r n : ℕ) (x : Cell → G) :
   unfold straight
   field_simp
 
-omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
+omit [Extra] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
   [T2Space G] [MeasurableSpace G] [BorelSpace G] in
 theorem loop_dist (g : G) : ‖R.ρ g - 1‖^2 = 2 * Fintype.card N * (1 - R.trace g) := by
   have n0 : 0 < (Fintype.card N : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
@@ -398,10 +399,10 @@ theorem corr_le {E : Finset Cell} {u v : Axis → ℤ} {A : (Cell → G) → Mat
   have b : 0 ≤ drift P A n := integral_nonneg fun x => sq_nonneg _
   linarith only [a,b]
 
-/-- **The comparison of a straight line with another observable** which has the same charges. -/
-theorem compare {E : Finset Cell} {u v : Axis → ℤ} {A B : (Cell → G) → Matrix N N ℂ}
+/-- Two observables with the same charges have drifts which differ by at most their distance. -/
+theorem drift_near {E : Finset Cell} {u v : Axis → ℤ} {A B : (Cell → G) → Matrix N N ℂ}
     (a : Charged R E u v A) (b : Charged R E u v B) (h : Limit R ν β P) (hb : 0 ≤ β) (n : ℕ) :
-    √(drift P A n) ≤ √(n * drift P B 1) + √2 * root P (A - B) := by
+    √(drift P A n) ≤ √(drift P B n) + √2 * root P (A - B) := by
   have hp := h.prob
   have ab := Charged.sub a b
   have fB := b.form h hb
@@ -422,15 +423,22 @@ theorem compare {E : Finset Cell} {u v : Axis → ℤ} {A B : (Cell → G) → M
     rw [e]
     exact norm_add_le _ _
   rw [root_drift] at t
-  refine t.trans (add_le_add (Real.sqrt_le_sqrt ?_) ?_)
-  · rw [drift_eq b h,drift_eq b h]
-    linarith only [fB.linear n]
+  refine t.trans (add_le_add le_rfl ?_)
   rw [root,← Real.sqrt_mul (by norm_num),drift_eq ab h]
   refine Real.sqrt_le_sqrt ?_
   have z : corr P (A-B) 0 = ∫ x, ‖(A-B) x‖^2 ∂P := by
     simp only [corr,carry_zero,real_inner_self_eq_norm_sq]
   rw [← z]
   linarith only [fD.nonneg n]
+
+/-- **The comparison of a straight line with another observable** which has the same charges. -/
+theorem compare {E : Finset Cell} {u v : Axis → ℤ} {A B : (Cell → G) → Matrix N N ℂ}
+    (a : Charged R E u v A) (b : Charged R E u v B) (h : Limit R ν β P) (hb : 0 ≤ β) (n : ℕ) :
+    √(drift P A n) ≤ √(n * drift P B 1) + √2 * root P (A - B) := by
+  refine (drift_near a b h hb n).trans (add_le_add (Real.sqrt_le_sqrt ?_) le_rfl)
+  have fB := b.form h hb
+  rw [drift_eq b h,drift_eq b h]
+  linarith only [fB.linear n]
 
 /-- The distance of one staircase from the straight line. -/
 theorem stair_root (h : Limit R ν β P) (hb : 0 ≤ β) {J r : ℕ} (hr : 4 * 2^J ≤ r) (S U : ℕ) :
@@ -458,7 +466,7 @@ theorem stair_root (h : Limit R ν β P) (hb : 0 ≤ β) {J r : ℕ} (hr : 4 * 2
     rw [← Real.sqrt_mul (by positivity)]
     congr 1
     simp only [g,loop_dist]
-    rw [mean_loss (loop_trace_cont _ _ _ _ _),h.any_loop (by decide)]
+    rw [mean_loss (loop_trace_cont _ _ _ _ _),h.any_loop axis21.symm]
     rfl
   refine a.trans ?_
   simp only [b]

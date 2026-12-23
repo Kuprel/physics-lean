@@ -112,6 +112,7 @@ open Set MeasureTheory WilsonResampling
 noncomputable section
 
 section
+variable [Extra]
 variable {L : ℕ}
 
 /-- A plaquette which is cut by the plane between the times 0 and 1. -/
@@ -148,6 +149,7 @@ theorem glue_align [NeZero L] [Nonempty N] {H : ℕ} (hL : L = 2*H)
 end
 
 section
+variable [Extra]
 variable {L : ℕ} [NeZero L] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] (R : Colour G N) (ν : Measure G)

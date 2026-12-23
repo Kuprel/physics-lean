@@ -189,12 +189,10 @@ theorem four {p : Axis → Prop} (h0 : p 0) (h1 : p 1) (h2 : p 2) (h3 : p 3) (k 
 theorem cube_sum (K : ℤ) (f₀ f₁ f₂ f₃ : ℤ → ℝ) :
     ∑ v ∈ cube K, f₀ (v 0) * f₁ (v 1) * f₂ (v 2) * f₃ (v 3) =
       (∑ n ∈ seg K, f₀ n) * (∑ n ∈ seg K, f₁ n) * (∑ n ∈ seg K, f₂ n) * ∑ n ∈ seg K, f₃ n := by
-  have h := Finset.prod_univ_sum (fun _ : Axis => seg K) fun k n => (![f₀,f₁,f₂,f₃] k) n
-  rw [Fin.prod_univ_four] at h
-  refine Eq.trans ?_ h.symm
-  refine Finset.sum_congr rfl fun v _ => ?_
-  rw [Fin.prod_univ_four]
-  rfl
+  have h := Finset.prod_univ_sum (fun _ : Fin 4 => seg K) fun k n => (![f₀,f₁,f₂,f₃] k) n
+  refine Eq.trans ?_ (h.symm.trans (Fin.prod_univ_four _))
+  exact Finset.sum_congr rfl fun v _ =>
+    (Fin.prod_univ_four fun k : Fin 4 => (![f₀,f₁,f₂,f₃] k) (v k)).symm
 
 /-- A sum of a function with finite support does not change under a translation. -/
 theorem slide {A : Type} [AddCommMonoid A] (F : (Axis → ℤ) → A) {s : Finset (Axis → ℤ)}

@@ -35,10 +35,12 @@ noncomputable section
 /-! ## The peak -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N] [Nonempty N]
   (R : Colour G N)
 
 open scoped ComplexOrder in
+omit [Extra] in
 /-- In a faithful unitary representation only the identity has normalized trace 1. -/
 theorem trace_lt (faithful : Function.Injective R.ρ) {g : G} (h : g ≠ 1) : R.trace g < 1 := by
   refine lt_of_le_of_ne (abs_le.mp (R.bound g)).2 fun e => h (faithful ?_)
@@ -114,6 +116,7 @@ end
 /-! ## Reading time 0 at time 1 -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- In the gauge in which the time links between the times 0 and 1 are trivial, and with
@@ -265,6 +268,7 @@ end
 /-! ## Averages and the gauge -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (β : ℝ) (ν : Measure G) [IsProbabilityMeasure ν]
@@ -295,6 +299,7 @@ end
 /-! ## The kernel of the time step -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}
@@ -310,7 +315,8 @@ theorem Realizes.tendsto_vec (r : Realizes P vec T) (p : IsProbabilityMeasure P)
   refine tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
     (fun n => ?_) (tendsto_iff_norm_sub_tendsto_zero.mp h))
   rw [← map_sub]
-  exact r.bound p (K n - E) (norm_nonneg _) fun x => ((K n).1 - E.1).norm_coe_le_norm x
+  refine r.bound p (K n - E) (norm_nonneg ((K n).1 - E.1)) fun x => ?_
+  exact ((K n).1 - E.1).norm_coe_le_norm x
 
 /-- **A null vector of the time step is orthogonal to every gauge invariant local
 observable.** -/

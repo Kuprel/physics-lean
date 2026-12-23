@@ -26,6 +26,9 @@ noncomputable section
 
 /-! ## Holonomies -/
 
+section
+variable [Extra]
+
 /-- An oriented link. The value true means the positive direction. -/
 abbrev Step := Cell × Bool
 
@@ -44,7 +47,10 @@ theorem Route.append {p q r : Axis → ℤ} {l m : List Step} (h : Route p l q) 
   | nil => exact k
   | cons _ ih => exact Route.cons (ih k)
 
+end
+
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- The ordered product along a list of oriented links. -/
@@ -166,13 +172,14 @@ end
 /-! ## One step on a torus -/
 
 section
+variable [Extra]
 open Theory.WilsonMidplane Theory.WilsonMirror
 variable {L : ℕ} [NeZero L] {H : ℕ} {G N : Type} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] [Fintype N] [DecidableEq N] [Nonempty N] (R : Colour G N)
   (ν : Measure G) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {Γ : Type} [Fintype Γ]
 
-omit [NeZero L] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
+omit [Extra] [NeZero L] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] [Nonempty N] in
 theorem rho_iso {I : Type} (x : I → G) : Iso fun e => R.ρ (x e) := by
   intro e b B
@@ -260,6 +267,7 @@ end
 /-! ## One step in infinite volume -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}

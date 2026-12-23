@@ -19,23 +19,24 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title{An upper bound on the string tension of lattice Yang--Mills theory at weak coupling}
 \author{Brett Kuprel}
-\date{22 December 2026}
+\date{23 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 We consider lattice gauge theory with the Wilson action on $\Z^d$, $d\ge 3$, for an arbitrary closed
-group $G\subseteq U(N)$, with weight $\exp(-\beta\sum_p\re\Tr(1-U_p))$. We prove that every infinite-volume
-limit of cubic periodic tori has string tension
+group $G\subseteq U(N)$, with weight $\exp(-\beta\sum_p\re\Tr(1-U_p))$. Put $\lambda=N/\beta$. We prove that every
+infinite-volume limit of cubic periodic tori has string tension
 \[
-\sigma(\beta)\;\le\; C\lambda^{2}\exp\!\big(C\sqrt{\log(1/\lambda)}\,\big),\qquad \lambda=N/\beta ,
+\sigma\le C_d\,\lambda^{d-1}\quad(d\ge4),\qquad\qquad \sigma\le C\lambda^2\log(1/\lambda)\quad(d=3)
 \]
-for small $\lambda$, with a universal constant $C$; in particular $\sigma\le C_\varepsilon\lambda^{2-\varepsilon}$
-for every $\varepsilon>0$, uniformly in $N$, $G$ and $d$. Bounding large loops by powers of the plaquette gives
-only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order. We also show
-that $R\times T$ Wilson loops with $T\le R$ stay close to $1$ for $R$ up to $\lambda^{-1+o(1)}$. The proof
-combines a reflection positivity inequality for averages of parallel transports in neighbouring time slices, a family of
-lattice paths with small overlap, and an induction over scales. For $d=4$ the proof has been checked in Lean.
+for $\lambda\le\frac14$, with constants which do not depend on $N$ and $G$. Bounding large loops by powers of
+the plaquette gives only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order.
+The reason for the power $d-1$ is that a string can spread. We show that $\sigma\le10(d-1)\lambda/w^{d-2}$ for every $w\le c_d/\lambda$ such that $(w+1)\times(w+1)$ Wilson
+loops are close to $1$. We also show that for $1\le T\le R$ the normalised $R\times T$ Wilson loop is at least $1-C\lambda R$ if $d\ge4$, and at least
+$1-C\lambda R(1+\log T)$ if $d=3$, so that $w$ can be chosen of order $1/\lambda$, up to a logarithm if $d=3$. The proofs combine a reflection positivity inequality for averages of parallel
+transports in neighbouring time slices with families of lattice paths with small overlap. All theorems have
+been checked in Lean, in every dimension.
 \end{abstract}
 
 \section{Results}\label{sec:results}
@@ -65,63 +66,79 @@ $R=0$ or $T=0$. So $-\frac1{RT}\log W(R,T)$ is non-increasing in $R$ and in $T$,
 exists.
 
 \begin{theorem}\label{thm:loops}
-There is a universal constant $C$ such that for all $N\ge1$, all closed $G\subseteq U(N)$, all $d\ge3$, all
-$\beta>0$, all $P$ as above and all integers $1\le T\le R\le \beta/(8N)$,
+There is a universal constant $C$ such that for all $N\ge1$, all closed $G\subseteq U(N)$, all
+$\beta>0$, all $P$ as above and all integers $1\le T\le R$,
 \[
-\ell(R,T)\;\le\; C\,\frac{N R}{\beta}\,\exp\!\big(C\sqrt{\log T}\,\big).
+\ell(R,T)\le C\,\frac{N}{\beta}\,R\,(1+\log T)\quad\text{if }d\ge3,\qquad\qquad
+\ell(R,T)\le C\,\frac{N}{\beta}\,R\quad\text{if }d\ge4 .
 \]
 \end{theorem}
+
+\begin{theorem}\label{thm:box}
+Let $w\ge1$ be an integer. In the same generality, if
+\begin{equation}\label{eq:box}
+250\,(d-1)(w+1)\lambda\le1\qquad\text{and}\qquad 4\,(d^2-d-1)^2\,\ell(w+1,w+1)\le1,
+\end{equation}
+then
+\[
+\sigma\le\frac{10\,(d-1)\,\lambda}{w^{d-2}} .
+\]
+\end{theorem}
+
+This has a simple meaning. The string between two static charges carries one unit of electric flux. The flux through a hyperplane orthogonal to the string can be distributed evenly over a
+cross section with $w^{d-2}$ sites. The electric energy per unit length is then of order $\lambda w^{d-2}(w^{-(d-2)})^2=\lambda w^{-(d-2)}$. The second condition in \eqref{eq:box} ensures that the transports
+along different paths in the box are almost equal, so that their average is not small.
 
 \begin{theorem}\label{thm:sigma}
-There are universal constants $C$ and $\lambda_0\in(0,1)$ such that, in the same generality, if $\lambda=N/\beta\le\lambda_0$ then
+There are constants $C$ and $C_d$ such that, in the same generality, if $\lambda=N/\beta\le\frac14$ then
 \[
-\sigma\;\le\; C\lambda^2\exp\!\big(C\sqrt{\log(1/\lambda)}\,\big).
+\sigma\le C\lambda^2\log(1/\lambda)\quad\text{if }d=3,\qquad\qquad \sigma\le C_d\,\lambda^{d-1}\quad\text{if }d\ge4 .
 \]
 \end{theorem}
 
-\begin{proof}[Proof of Theorem \ref{thm:sigma} from Theorem \ref{thm:loops}]
-Let $C_1\ge1$ be the constant of Theorem \ref{thm:loops} and let $R$ be the integer part of
-$\frac{1}{8C_1\lambda}\exp(-C_1\sqrt{\log(1/\lambda)})$, which is at least $1$ for small $\lambda$. Then $R\le\beta/(8N)$ and
-$\log R\le\log(1/\lambda)$, so $\ell(R,R)\le 1/8$. Hence
-$\sigma\le-R^{-2}\log(1-\ell(R,R))\le 2\ell(R,R)/R^2\le R^{-2}$. The integer part of a number $x\ge1$ is at least $x/2$, so
-$\sigma\le256\,C_1^2\lambda^2\exp(2C_1\sqrt{\log(1/\lambda)})$.
+\begin{proof}[Proof of Theorem \ref{thm:sigma} from Theorems \ref{thm:loops} and \ref{thm:box}]
+Let $C_1\ge1$ be the constant of Theorem \ref{thm:loops}. Let $q=1$ if $d\ge4$, and $q=2\log(1/\lambda)\ge1$ if $d=3$. For $1\le r\le1/\lambda$ we have $\ell(r,r)\le C_1q\lambda r$. Indeed, if $d=3$ then $1+\log r\le1+\log(1/\lambda)\le q$. Put
+$K=250(d^2-d-1)^2C_1$, and let $w+1$ be the integer part of $1/(Kq\lambda)$. If $w\ge1$, then both conditions in \eqref{eq:box} hold. As $w+1\ge2$ we have $w\ge\frac12(w+1)\ge1/(4Kq\lambda)$, and Theorem \ref{thm:box} gives $\sigma\le10(d-1)\lambda(4Kq\lambda)^{d-2}$.
+If $w<1$, then $2Kq\lambda>1$. By \eqref{eq:straight} below $\ell(1,1)\le\lambda\le\frac14$, so $\sigma\le-\log(1-\ell(1,1))\le2\lambda\le2\lambda(2Kq\lambda)^{d-2}$.
 \end{proof}
 
 \paragraph{The static potential.} Let $V(R)=\lim_{T}-\frac1T\log W(R,T)$. By concavity
-$V(R)$ is at most $-\frac1R\log W(R,R)$, so Theorem \ref{thm:loops} gives
+$V(R)$ is at most $-\frac1R\log W(R,R)$. So Theorem \ref{thm:loops} gives
 \[
-V(R)\le 2C\lambda\exp(C\sqrt{\log R})
+V(R)\le 2C\lambda(1+\log R)\quad\text{if }d\ge3,\qquad\qquad V(R)\le2C\lambda\quad\text{if }d\ge4,
 \]
-whenever $R\le\beta/(8N)$ and the right side of that theorem at $T=R$ is at most $1/2$.
+whenever the right side of that theorem at $T=R$ is at most $1/2$. For $G=SU(N)$, $N\ge2$, these are the orders of the Coulomb
+potential with its self-energy in lattice perturbation theory.
 
 \paragraph{What the bound says.}
 The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78}, and $\ell(1,1)=O(\lambda)$
-give $\sigma=O(\lambda)$. In dimension two and for $G=U(N)$ or $SU(N)$ this is the true order: in infinite volume the plaquettes are independent, $\sigma=-\log W(1,1)$, and
+give $\sigma=O(\lambda)$. In the same way Theorem \ref{thm:loops} alone gives $\sigma=O(\lambda^2)$ for $d\ge4$, from loops of size $1/\lambda$. In dimension two and for $G=U(N)$ or $SU(N)$ this is the true order: in infinite volume the plaquettes are independent, $\sigma=-\log W(1,1)$, and
 this is of order $\lambda$ as $\beta\to\infty$. So the restriction $d\ge3$ is necessary. For $G=SU(N)$, $N\ge2$, and $d=3$ the coupling $g^2$ has the
 dimension of a mass, and the string tension in lattice units is expected to be of order $\lambda^2$ (see \cite{KKN} for
-an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to a factor $\lambda^{-o(1)}$,
-with the expected dependence on $N$. In other cases the theorem is far from sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$. For
-$G=U(1)$ and $d=3$ the same is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
+an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to the factor $\log(1/\lambda)$,
+with the expected dependence on $N$. In other cases Theorem \ref{thm:sigma} is not sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$, and for $d\ge5$ one expects $\sigma=0$ at weak coupling. The power $d-1$ comes from the self-energy of a thin line, which is of order $\lambda$ per unit length: transports over distances much larger
+than $1/\lambda$ are not almost equal, and Theorem \ref{thm:box} does not apply. For $d=3$ this self-energy grows logarithmically with the length. This is the logarithm in Theorems \ref{thm:loops} and \ref{thm:sigma}. For
+$G=U(1)$ and $d=3$ an exponentially small $\sigma$ is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
 expects $\sigma=0$ at weak coupling. We prove no lower bound on $\sigma$ and nothing about a continuum limit.
 
 \paragraph{Related work.}
 Reflection positivity for the Wilson action is due to Osterwalder and Seiler \cite{OS}. Infrared bounds from reflection positivity were
 introduced in \cite{FSS,DLS}. Borgs and Seiler \cite{BS} proved them for Polyakov loops. For $G=U(N)$ or $SU(N)$ in $k\ge3$ space dimensions they obtain deconfinement if the number $L_0$ of time layers
 satisfies $(1+2\lambda)^{L_0}\le1+c_k$, so for $L_0$ up to a constant times $1/\lambda$. Their bound contains the factor $(1+2\lambda)^{L_0}-1$ \cite[(III.59)]{BS}, which is also the factor for a straight line in \eqref{eq:straight} below, and it
-comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, and the use of open lines at zero temperature.
+comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, the comparison of scales in Proposition \ref{prop:compare}, and the use of open lines at zero temperature. For $U(1)$ in four dimensions $\sigma=0$ at weak coupling \cite{Guth,FS}.
 
 Borgs and Seiler also compare string tensions. For the tensions of 't~Hooft and Polyakov at inverse temperature $b$ they prove $\sigma_{\mathrm{tH}}(b)\le\sigma_{\mathrm P}(b)$, and at zero temperature $\sigma_{\mathrm P}(\infty)\le\sigma$
 \cite[(II.48), (II.50)]{BS}. The second inequality bounds $\sigma$ from below, so deconfinement gives no upper bound on $\sigma$ in this way. If one assumes that $\sigma$ is of the order of the square of the
 deconfinement temperature, their theorem suggests $\sigma=O(\lambda^2)$ for $d\ge4$. We know of no proof along these lines.
 
 Averaging over paths with few intersections is a standard device in probability \cite{BPP}.
-We have not found Theorems \ref{thm:loops} and \ref{thm:sigma} in the literature.
+We have not found Theorems \ref{thm:loops}, \ref{thm:box} and \ref{thm:sigma} in the literature.
 
 \section{Two facts from reflection positivity}\label{sec:rp}
 
-Single out the axis $e_0$ as time. A \emph{path} is a lattice path from $0$ to $Re_1$ in the slice $\{x_0=0\}$ which uses no
-unoriented edge twice. For a probability distribution $(p_\gamma)$ on finitely many paths let $A=\sum_\gamma p_\gamma\gamma$, a formal
-combination, and write $L$ for the straight path. For $t\ge0$ and paths $\gamma,\gamma'$ let $U_{\gamma,\gamma',t}$ be the holonomy of the loop that
+Single out the axis $e_0$ as time. A \emph{curve} is a lattice path from $0$ to $Re_1$ in the slice $\{x_0=0\}$, and a \emph{path} is a curve which uses no
+unoriented edge twice. For a probability distribution $(p_\gamma)$ on finitely many curves let $A=\sum_\gamma p_\gamma\gamma$, a formal
+combination, and write $L$ for the straight path. For $t\ge0$ and curves $\gamma,\gamma'$ let $U_{\gamma,\gamma',t}$ be the holonomy of the loop that
 runs along $\gamma'$ in the slice $x_0=t$, down the time direction at $Re_1$, back along $\gamma$ in the slice $x_0=0$ and up at $0$.
 
 \begin{lemma}\label{lem:transfer}
@@ -148,20 +165,22 @@ gives $B(\tau v,\tau v)\le B(v,v)$. So $\tau$ induces a contraction $\T$ on the 
 $B_1\ge0$. Take $\hat\gamma=(0,\gamma)$.
 \end{proof}
 
-We write $A$ also for the vector $\sum p_\gamma\hat\gamma$, and $\norm{\cdot}_{\mathcal H}$ for the norm of $\mathcal H$. Put
+We write $A$ also for the vector $\sum p_\gamma\hat\gamma$, and $\norm{\cdot}_{\mathcal H}$ for the norm of $\mathcal H$. For $v\in\mathcal H$ put
 \[
-D_A(t)=\ip{A}{(1-\T^t)A}.
+D_v(t)=\ip{v}{(1-\T^t)v}.
 \]
-Since $\norm{\hat\gamma}^2_{\mathcal H}=N$ and $\ip{L}{\T^TL}=N\,W(R,T)$, we have $D_L(T)=N\ell(R,T)$. The spectral theorem gives the following facts.
+Since $\norm{\hat\gamma}^2_{\mathcal H}=N$ and $\ip{L}{\T^TL}=N\,W(R,T)$, we have $D_L(T)=N\ell(R,T)$. More generally, let $U_\gamma$ be the parallel transport along $\gamma$. Then
+\begin{equation}\label{eq:norms}
+\norm{\hat\gamma-\hat\gamma'}^2_{\mathcal H}=\E\norm{U_\gamma-U_{\gamma'}}^2,\qquad
+2D_A(t)=\E\Big\lVert\sum_\gamma p_\gamma\big(U^{(t)}_\gamma-U_\gamma\big)\Big\rVert^2,
+\end{equation}
+where $U^{(t)}_\gamma$ is the transport that goes up from $0$ to time $t$, along $\gamma$ in the slice $x_0=t$, and down. The spectral theorem gives the following facts.
 \begin{itemize}
-\item[(a)] $t\mapsto D_A(t)$ is non-decreasing and concave with $D_A(0)=0$; so $D_A(T)\le T\,D_A(1)$.
+\item[(a)] $t\mapsto D_v(t)$ is non-decreasing and concave with $D_v(0)=0$; so $D_v(T)\le T\,D_v(1)$.
 \item[(b)] By symmetry in the two arguments, $\ell(R,T)$ is non-decreasing and concave in $R$ and in $T$ and vanishes when either is $0$. Also $W(R,\cdot)=\int s^{(\cdot)}\,d\mu(s)$ for a
 probability measure $\mu$ on $[0,1]$, so $W(R,T)$ is log-convex in each variable. It follows that $W(R,T)\ge W(1,1)^{RT}$, and this is positive if
 $W(1,1)>0$. By \eqref{eq:straight} below, $\ell(1,1)\le\lambda<1$, so the statements about $\sigma$ in Section \ref{sec:results} hold.
-\item[(c)] $v\mapsto\ip{v}{(1-\T^t)v}^{1/2}$ is a seminorm bounded by $\norm{v}_{\mathcal H}$. So for all $A$
-\begin{equation}\label{eq:split}
-\sqrt{N\ell(R,T)}\;\le\;\norm{L-A}_{\mathcal H}+\sqrt{T\,D_A(1)} .
-\end{equation}
+\item[(c)] $v\mapsto D_v(t)$ is a positive semidefinite quadratic form with $D_v(t)\le\norm v^2_{\mathcal H}$. So $\sqrt{D_v(t)}$ is a seminorm bounded by $\norm v_{\mathcal H}$.
 \end{itemize}
 
 \section{The one-step inequality}\label{sec:step}
@@ -221,7 +240,7 @@ $N(2N/\beta)^{|S|}$. Summing over $S$ gives at most $N((1+2\lambda)^{I}-1)$. The
 For $\Psi$ linear, \eqref{eq:exact} is the usual Gaussian domination bound. For $R=1$ the second claim is $1-W(1,1)\le\lambda$. For $G=U(N)$ in dimension two $1-W(1,1)\sim\lambda/2$, so a factor $2$ is lost.
 \end{remark}
 
-\section{Paths with small overlap}\label{sec:paths}
+\section{Comparison of two scales}\label{sec:paths}
 
 Let $w=2^J$ with $J\ge0$ and $R\ge4w$. We define a random path from $0$ to $Re_1$ in the plane of $e_1$ and $e_2$; this is where $d\ge3$ is used. Let $s_j$ be uniform on $\{0,\dots,2^j-1\}$ and
 $u_j$ uniform on $\{2^{j-1},\dots,2^j-1\}$ for $1\le j\le J$, all independent, and $s_0=u_0=0$. The path is a graph of a step function of $x_1$ together with its vertical jumps: its height is $s_j$ for $u_j\le x_1\le u_{j+1}$ when $j<J$, it is
@@ -246,76 +265,413 @@ doubling the vertical edges contribute at most $4J$. A single path has at most $
 Finally $(1+2\lambda)^I-1\le 2\lambda I e^{2\lambda I}\le 2e\lambda I$ when $4\lambda R\le1$, and Proposition \ref{prop:step} applies.
 \end{proof}
 
+For $0\le s<w$ let $\Pi_s$ be the path that goes up from $0$ to the height $s$, runs along this height to $x_1=R$, and goes down to $Re_1$. Put
+\[
+\varepsilon_w=\sqrt{\ell(w,w)}+\sum_{j=1}^{J-1}\sqrt{\ell(2^{j+1},2^j)} .
+\]
+
 \begin{lemma}\label{lem:norm}
-$\displaystyle\norm{L-A_w}_{\mathcal H}\le\sqrt{2N}\,\Big(\sqrt{\ell(R,w)}+2\sum_{j=1}^{J-1}\sqrt{\ell(2^{j+1},2^j)}\Big)$ for $J\ge1$, and $L=A_w$ for $J=0$.
+\begin{itemize}
+\item[(i)] Let $\gamma$ be a path of the family with $s_J=s$. Then $\norm{\gamma-\Pi_s}_{\mathcal H}\le2\sqrt{2N}\,\varepsilon_w$.
+\item[(ii)] $\norm{\Pi_s-\Pi_{s'}}_{\mathcal H}\le\sqrt{2N\ell(R,w)}$ for $0\le s,s'<w$.
+\item[(iii)] $\sqrt{N\ell(R,T)}\le\sqrt{D_{\Pi_s}(T)}+2\sqrt{N\ell(T,w)}$ for all $T\ge0$.
+\end{itemize}
 \end{lemma}
 \begin{proof}
-By convexity it suffices to bound $\norm{L-\gamma}_{\mathcal H}$ for each path $\gamma$ of the family. Here $\norm{\gamma-\gamma'}^2_{\mathcal H}=\E\norm{U_\gamma-U_{\gamma'}}^2$. Replace successively each horizontal segment of
-$\gamma$, over $[a,b]$ at height $h>0$, by the segment that goes down at $a$, along height $0$, and up at $b$. The intermediate curves may use vertical edges twice, which is harmless here. After all replacements the vertical edges cancel and $L$ remains. Each
-replacement multiplies the holonomy by a conjugate of the holonomy of the boundary of a $(b-a)\times h$ rectangle, so it changes the holonomy by an amount of $L^2$ norm $\sqrt{2N\ell(b-a,h)}$, because $\norm{V-1}^2=2N-2\re\Tr V$ for unitary $V$ and $W$ does not depend on the coordinate plane. The
-segment at height $s_J$ has $b-a\le R$ and $h\le w$. The two segments at height $s_j$, $1\le j<J$, have $b-a\le2^{j+1}$ and $h\le2^j$. Use the monotonicity of $\ell$.
+If two curves differ by the boundary of an $a\times b$ rectangle, their holonomies differ by a factor which is conjugate to the holonomy of this boundary. So their distance in $\mathcal H$ is $\sqrt{2N\ell(a,b)}$, by \eqref{eq:norms} and because $\norm{V-1}^2=2N-2\re\Tr V$ for unitary $V$ and $W$
+does not depend on the coordinate plane. An edge that is run through in both directions in succession can be cancelled. We use the monotonicity of $\ell$ throughout.
+
+(i) Replace each horizontal segment of $\gamma$ at a height $s_j$ with $1\le j<J$, over $[a,b]$, by the curve that goes down at $a$, along height $0$, and up at $b$. For each $j$ there are two such segments, with $b-a\le2^{j+1}$ and height at most $2^j$. After cancellation
+the curve runs at height $0$ over $[0,u_J]$ and $[R-u_J,R]$ and at height $s$ between them. Move these two end pieces to the height $s$. Each costs at most $\sqrt{2N\ell(w,w)}$, and the result is $\Pi_s$.
+
+(ii) The two paths differ by an $R\times|s-s'|$ rectangle.
+
+(iii) By \eqref{eq:norms}, $2D_{\Pi_s}(T)=\E\norm{Y-1}^2$, where $Y$ is the holonomy of the loop $U_{\Pi_s,\Pi_s,T}$. This loop consists of the boundary of the $R\times T$ rectangle at height $s$ and the boundaries of two $T\times s$ rectangles, at $x_1=0$ and at $x_1=R$. So
+$\sqrt{2N\ell(R,T)}\le\sqrt{2D_{\Pi_s}(T)}+2\sqrt{2N\ell(T,s)}$.
 \end{proof}
 
-\section{Induction over scales}\label{sec:induction}
+\begin{proposition}\label{prop:compare}
+Let $w=2^J$, $R\ge4w$ and $T\ge0$. Then
+\begin{equation}\label{eq:compare}
+\sqrt{\ell(R,T)}\;\le\;\Big[\big(\sqrt{\ell(R,w)}+4\varepsilon_w\big)^2+\tfrac1N D_{A_w}(T)\Big]^{1/2}+2\sqrt{\ell(T,w)}+3\varepsilon_w .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $A=A_w=\sum p_\gamma\gamma$. By Lemma \ref{lem:norm} (i) and (ii), any two paths of the family satisfy
+$\norm{\gamma-\gamma'}_{\mathcal H}\le\sqrt{2N}\,(\sqrt{\ell(R,w)}+4\varepsilon_w)$. As $v\mapsto D_v(T)$ is a quadratic form,
+\begin{align*}
+\sum_\gamma p_\gamma D_\gamma(T)&=D_A(T)+\sum_\gamma p_\gamma D_{\gamma-A}(T)\le D_A(T)+\sum_\gamma p_\gamma\norm{\gamma-A}^2_{\mathcal H}\\
+&=D_A(T)+\frac12\sum_{\gamma,\gamma'}p_\gamma p_{\gamma'}\norm{\gamma-\gamma'}^2_{\mathcal H}.
+\end{align*}
+So some path $\gamma$ of the family satisfies $D_\gamma(T)\le D_A(T)+N(\sqrt{\ell(R,w)}+4\varepsilon_w)^2$. Let $s$ be its height $s_J$. Then
+$\sqrt{D_{\Pi_s}(T)}\le\sqrt{D_\gamma(T)}+\norm{\Pi_s-\gamma}_{\mathcal H}\le\sqrt{D_\gamma(T)}+2\sqrt{2N}\,\varepsilon_w$. Insert this in Lemma \ref{lem:norm} (iii) and divide by $\sqrt N$.
+\end{proof}
+
+\begin{remark}
+It is essential that $\sqrt{\ell(R,w)}$ has the coefficient $1$ in \eqref{eq:compare}, and that the cost $D_{A_w}(T)$ of the step from $w$ to $T$ is added to its square. The direct estimate
+$\sqrt{D_L(T)}\le\norm{L-A_w}_{\mathcal H}+\sqrt{D_{A_w}(T)}$ has the coefficient $\sqrt2$. This factor is then lost at each scale, and one obtains Theorem \ref{thm:loops} only with an additional factor
+$\exp(C\sqrt{\log T})$.
+\end{remark}
+
+\section{The induction in dimension at least three}\label{sec:induction}
 
 For $j\ge0$ let
 \[
 \Phi_j=\sup\Big\{\frac{\ell(r,2^j)}{\lambda r}:\ r\in\Z,\ 2^j\le r\le\frac1{4\lambda}\Big\},\qquad \Phi_J^*=\max_{j\le J}\Phi_j ,
 \]
-with $\sup\emptyset=0$.
+with $\sup\emptyset=0$. For $r\le1/(4\lambda)$, concavity and \eqref{eq:straight} give $\ell(r,2^j)\le2^j\ell(r,1)\le e2^j\lambda r$. So $\Phi_j\le e2^j$; in particular these numbers are finite. If $w=2^j\le1/(4\lambda)$ and $j\le J$, then
+\begin{equation}\label{eq:eps}
+\varepsilon_w\le\sqrt{\Phi^*_J\lambda w}\,\Big(1+\sum_{i\ge0}2^{-i/2}\Big)\le5\sqrt{\Phi_J^*\lambda w} .
+\end{equation}
 
-\begin{proposition}\label{prop:rec}
-For all integers $k\ge2$ and $J\ge0$, with $\mu_k=\sqrt2\,(1+7\cdot2^{-k/2})$,
-\[
-\sqrt{\Phi^*_{J+k}}\;\le\;\mu_k\sqrt{\Phi_J^*}+\sqrt{e\,(2^k+2+6J)} .
-\]
+\begin{proposition}\label{prop:log}
+If $d\ge3$, then $\Phi_J\le C(1+J)$ for all $J\ge0$, with a universal constant $C$.
 \end{proposition}
 \begin{proof}
-For $j<k$ we have $\ell(r,2^j)\le2^j\ell(r,1)\le2^j\lambda re^{2\lambda r}\le e2^k\lambda r$ by concavity and \eqref{eq:straight}, so $\Phi_j\le e2^k$. Any other index $j\le J+k$ is of the form $J'+k$ with $J'\le J$. So it suffices to bound
-$\Phi_{J+k}$ by the right side.
-
-Let $T=2^{J+k}\le R\le1/(4\lambda)$ and $w=2^J$. Then $R\ge4w$. Insert Lemmas \ref{lem:overlap} and \ref{lem:norm} in \eqref{eq:split} and divide by $\sqrt{N\lambda R}$:
+Let $2^J\le R\le1/(4\lambda)$. Put $M=\sqrt{\Phi_J^*}+\sqrt{1+J}$ and $x_j=\sqrt{\ell(R,2^j)/(\lambda R)}$. We claim that
+\begin{equation}\label{eq:chain}
+x_j\le\sqrt{e(1+2j)}+107\,M\sqrt{2^j/R}\qquad\text{for }0\le j\le\max(J-1,0).
+\end{equation}
+For $j=0$ this is \eqref{eq:straight}. Let it hold for $j$, and let $j+1\le J-1$. Use Proposition \ref{prop:compare} with $w=2^j$ and $T=2w$, which is possible because $4w\le 2^J\le R$. By Lemma \ref{lem:overlap} and (a),
 \[
-\sqrt{\frac{\ell(R,T)}{\lambda R}}\le\sqrt2\Big(\sqrt{\Phi_J}+2\sum_{j=1}^{J-1}\sqrt{\Phi_j\,2^{j+1}/R}\Big)+\sqrt{\frac{eT}{R}\Big(2+6J+\frac Rw\Big)} .
+\frac{D_{A_w}(T)}{N\lambda R}\le\frac{2w}R\,e\Big(2+6j+\frac Rw\Big)\le 2e+12e(1+J)\frac wR .
 \]
-We used $2^{j+1}\le R\le1/(4\lambda)$. The last term is at most $\sqrt{e(2+6J+2^k)}$, because $T\le R$ and $T/w=2^k$. As $R\ge2^{J+k}$, the sum satisfies
-$2\sum_{j=1}^{J-1}2^{(j+1)/2}R^{-1/2}\le2\cdot2^{-k/2}\sum_{i\ge0}2^{-i/2}\le7\cdot2^{-k/2}$.
+The other terms are bounded by \eqref{eq:eps} and the definition of $\Phi_j$. For non-negative numbers
+\[
+\sqrt{(x+a)^2+b^2+c^2}\le\sqrt{x^2+b^2}+a+c .
+\]
+So
+\[
+x_{j+1}\le\sqrt{x_j^2+2e}+(20+6+2\sqrt2+15)M\sqrt{w/R}\le\sqrt{x_j^2+2e}+44\,M\sqrt{2^j/R} .
+\]
+By the same inequality and \eqref{eq:chain}, $\sqrt{x_j^2+2e}\le\sqrt{e(3+2j)}+107M\sqrt{2^j/R}$. As $107+44\le107\sqrt2$, the claim holds for $j+1$.
+
+Now let $m=20$ and $J\ge m$, and use Proposition \ref{prop:compare} with $w=2^{J-m}$ and $T=2^J$. We bound $\sqrt{\ell(R,w)/(\lambda R)}$ by \eqref{eq:chain}, and also $\sqrt{\ell(T,w)/(\lambda T)}$ by \eqref{eq:chain} with $T$ in the place of $R$. Since
+$T\le R$ and $T/w=2^m$, Lemma \ref{lem:overlap} gives $D_{A_w}(T)\le eN\lambda R\,(2+6J+2^m)$. So
+\[
+x_J\le3\Big(\sqrt{e(1+2J)}+107\,M\,2^{-m/2}\Big)+35\,M\,2^{-m/2}+\sqrt{e(2+6J+2^m)}\le\tfrac12\sqrt{\Phi_J^*}+C'\sqrt{1+J}.
+\]
+Take the supremum over $R$. The resulting bound for $\sqrt{\Phi_J}$ also holds for $J<m$ if $C'$ is large, because $\Phi_J\le e2^m$. Its right side is non-decreasing in $J$. So it is a bound for $\sqrt{\Phi_J^*}$ too, and
+$\sqrt{\Phi_J^*}\le2C'\sqrt{1+J}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:loops}]
-Let $J\ge1$ and apply Proposition \ref{prop:rec} $m=\lceil J/k\rceil$ times with $k=2+\lceil\sqrt J\,\rceil$, starting from $\Phi_0^*=\Phi_0\le e$. Since $\mu_k\le8$ and all additive terms are at most $\sqrt{e(2^k+2+6mk)}$,
+\begin{proof}[Proof of Theorem \ref{thm:loops} for $d\ge3$]
+If $R>1/(8\lambda)$, the bound is trivial because $\ell(R,T)\le2\le16\lambda R$. Given $1\le T\le R\le1/(8\lambda)$ choose $j$ with $2^{j-1}<T\le2^j$ and put $r=\max(R,2^j)\le2R\le1/(4\lambda)$.
+By monotonicity
+\begin{equation}\label{eq:end}
+\ell(R,T)\le\ell(r,2^j)\le\Phi_j\lambda r\le2\lambda R\,\Phi_j,
+\end{equation}
+and $j\le1+\log_2T$.
+\end{proof}
+
+\section{Two transverse directions}\label{sec:deep}
+
+Let $d\ge4$, $w=4^K$ with $K\ge0$, $J=2K$ and $R\ge16w$. In addition to $s_j$ and $u_j$ let $v_j$ be uniform on $\{0,\dots,2^{\lceil j/2\rceil}-1\}$ for $1\le j\le J$, independent of each other and of the $s_j,u_j$, and $v_0=0$. We define a random path in the space of $e_1,e_2,e_3$.
+It has height $s_j$ in the direction $e_2$ and depth $v_j$ in the direction $e_3$ for $u_j\le x_1\le u_{j+1}$, and $s_J$ and $v_J$ in the middle part. If $v_{j-1}\ne v_j$, then at $x_1=u_j$ it goes down from height $s_{j-1}$ to height $0$, moves in the direction $e_3$, and goes up to $s_j$.
+If $v_{j-1}=v_j$, it goes from height $s_{j-1}$ to $s_j$ directly. The right end is the mirror image of the left end. No edge is used twice. Let $B_w$ be the corresponding average.
+
+\begin{lemma}\label{lem:deep}
+For two independent copies, $I\le2R$ and $\E I\le84+R/8^K$. So if $4\lambda R\le1$ then $D_{B_w}(1)\le e\lambda N(84+R/8^K)$.
+\end{lemma}
+\begin{proof}
+Again count in the left half and double. Edges in the direction $e_1$ are common only if height and depth agree. These are independent, so for $2^{k-1}\le x<2^k$ with $k\le J$ the probability is at most $2^{-(k-1)}2^{-(k-1)/2}$. The sum over all these $x$ is at most $\sum_k2^{-(k-1)/2}\le4$.
+The edge over $[0,1]$ contributes $1$, and the middle part at most $R/(2\cdot8^K)$.
+
+Edges in the other directions lie over the points $u_j$, and $u_j=u'_j$ has probability $2^{-(j-1)}$. Over $u_j$ each path has at most two vertical pieces, at the depths $v_{j-1}$ and $v_j$, of length at most $2^j$. Two pieces of different paths have common edges only if their depths agree, which has probability
+at most $2^{-(j-1)/2}$. So the four pairs of pieces contribute at most $8\cdot2^{-(j-1)/2}$, and the sum over $j$ is at most $28$. The pieces in the direction $e_3$ have length at most $2^{\lceil j/2\rceil}$ and contribute at most $\sum_j2^{\lceil j/2\rceil-(j-1)}\le6$.
+The total is at most $2(4+1+28+6)+R/8^K$.
+
+A single path has at most $R$ edges in the direction $e_1$, at most $2\sum_{j\le J}2\cdot2^j\le8w$ in the direction $e_2$, and at most $2\sum_{j\le J}2^{\lceil j/2\rceil}\le8w$ in the direction $e_3$. So $I\le R+16w\le2R$. The last claim follows as in Lemma \ref{lem:overlap}.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+$\norm{A_w-B_w}_{\mathcal H}\le\sqrt{2^{K+1}D_{A_w}(1)}+6\sqrt{2N}\,\varepsilon_w$.
+\end{lemma}
+\begin{proof}
+For $0\le v<2^K$ let $A^{(v)}$ be the average of the curves that go from $0$ to $ve_3$, then along a planar path of the family of $A_w$, shifted by $ve_3$, and back from $Re_1+ve_3$ to $Re_1$. Let $B^{(v)}$ be the average of the paths of the family of $B_w$ under the condition $v_J=v$. Then
+$B_w$ is the mean of the $B^{(v)}$ over $v$. By convexity it suffices to bound $\norm{A_w-A^{(v)}}_{\mathcal H}$ and $\norm{A^{(v)}-B^{(v)}}_{\mathcal H}$ for each $v$.
+
+The measure $P$ is invariant under the exchange of $e_0$ and $e_3$, and this turns the depth $v$ into the time $v$. So \eqref{eq:norms} and (a) give $\norm{A_w-A^{(v)}}^2_{\mathcal H}=2D_{A_w}(v)\le2\cdot2^KD_{A_w}(1)$.
+
+For the second distance use the same values of $s_j$ and $u_j$ in both families, and $v_J=v$. Start with the planar curve at depth $v$. As in Lemma \ref{lem:norm} move its segments at the heights $s_j$ with $1\le j<J$ to height $0$. Then move the two pieces at height $0$ and depth $v$ over $[0,u_J]$ and $[R-u_J,R]$ to
+depth $0$. Now move each segment over $[u_j,u_{j+1}]$ with $1\le j<J$, and its mirror image, first to the depth $v_j$ and then to the height $s_j$. After cancellation this is a path of the second family. Since $v_j\le2^j$ and $v\le w$, the total cost is at most
+$\sqrt{2N}$ times $2\sqrt{\ell(w,w)}+6\sum_{1\le j<J}\sqrt{\ell(2^{j+1},2^j)}$.
+\end{proof}
+
+By (c) and (a), $\sqrt{D_{A_w}(T)}\le\sqrt{T\,D_{B_w}(1)}+\norm{A_w-B_w}_{\mathcal H}$. Insert this in \eqref{eq:compare} and use $\sqrt{a^2+b^2}\le a+b$ and Lemmas \ref{lem:overlap}, \ref{lem:deep} and \ref{lem:flat}. For $w=4^K$, $R\ge16w$, $T\ge0$ and $4\lambda R\le1$ this gives
+\begin{equation}\label{eq:two}
+\begin{aligned}
+\sqrt{\ell(R,T)}\le{}&\sqrt{\ell(R,w)}+2\sqrt{\ell(T,w)}+16\,\varepsilon_w\\
+&+\Big[e\lambda T\Big(84+\frac R{8^K}\Big)\Big]^{1/2}+\Big[2e\lambda2^K\Big(2+12K+\frac R{4^K}\Big)\Big]^{1/2}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:const}
+If $d\ge4$, then $\Phi_J\le C$ for all $J\ge0$, with a universal constant $C$.
+\end{proposition}
+\begin{proof}
+Let $2^J\le R\le1/(4\lambda)$, $M=1+\sqrt{\Phi_J^*}$ and $x_j=\sqrt{\ell(R,2^j)/(\lambda R)}$. We claim that
+\begin{equation}\label{eq:sum}
+x_{2K}\le26+124\,M\,2^K/\sqrt R\qquad\text{if }K=0\text{ or }4^{K+1}\le2^J .
+\end{equation}
+For $K=0$ we have $x_0\le\sqrt e$. If $4^{K+2}\le2^J$, use \eqref{eq:two} with $w=4^K$ and $T=4w$, and divide by $\sqrt{\lambda R}$. By \eqref{eq:eps} the second and the third term are at most $(4+80)M\sqrt{w/R}$. Since $T/8^K=4\cdot2^{-K}$ and $2^K(2+12K)\le14w$, the last two terms are at most
+$\sqrt{336ew/R}+\sqrt{4e2^{-K}}$ and $\sqrt{28ew/R}+\sqrt{2e2^{-K}}$. So
 \[
-\sqrt{\Phi_J^*}\le 8^{m}\,(m+1)\sqrt{e\,(2^k+2+6mk)} .
+x_{2K+2}\le x_{2K}+124\,M\,2^K/\sqrt R+7\cdot2^{-K/2}.
 \]
-Here $m\le\sqrt J+1$, so $\Phi_J\le C\exp(C\sqrt J)$ with a universal constant $C$; this also holds for $J=0$. Given $1\le T\le R\le1/(8\lambda)$ choose $j$ with $2^{j-1}<T\le2^j$ and put $r=\max(R,2^j)\le2R\le1/(4\lambda)$.
-By monotonicity $\ell(R,T)\le\ell(r,2^j)\le\Phi_j\lambda r\le2\lambda R\,\Phi_j$, and $j\le1+\log_2T$.
+Since $\sum_{i<K}2^i\le2^K$ and $\sqrt e+7\sum_{i\ge0}2^{-i/2}\le26$, the claim follows.
+
+Now let $m=11$ and let $J=2(K+m)$ be even. Use \eqref{eq:two} with $w=4^K$ and $T=2^J$. We bound $\sqrt{\ell(R,w)}$ and $\sqrt{\ell(T,w)}$ by \eqref{eq:sum}, the latter with $T$ in the place of $R$. Since $T\le R$ and $T/8^K\le4^m$, the last two terms of \eqref{eq:two}, divided by $\sqrt{\lambda R}$, are bounded by an absolute constant. So
+\[
+x_J\le3\cdot26+(3\cdot124+80)M2^{-m}+C'',
+\]
+and hence $\sqrt{\Phi_J}\le\frac14\sqrt{\Phi_J^*}+C'$ for even $J\ge2m$. By concavity $\Phi_{J+1}\le2\Phi_J$, so $\sqrt{\Phi_J}\le\frac12\sqrt{\Phi_J^*}+2C'$ for all $J>2m$. For $J\le2m$ we have $\Phi_J\le e4^m$. As before, the bound holds for $\sqrt{\Phi_J^*}$ too, with a larger constant, and $\Phi_J^*\le C$.
+\end{proof}
+
+Theorem \ref{thm:loops} for $d\ge4$ follows from Proposition \ref{prop:const} and \eqref{eq:end}.
+
+\begin{remark}
+For $d=3$ the sum of the costs of all scales is $\sum_j\frac1{NR}D_{A_{2^j}}(2^{j+1})$, and each scale contributes a constant times $\lambda$. This is the logarithm in Theorem \ref{thm:loops}. For $d\ge4$ the paths at the scale $w=4^K$ are spread over $8^K$ lines instead of $4^K$, and the costs have a finite
+sum. For $G=SU(N)$ perturbation theory suggests that both bounds in Theorem \ref{thm:loops} have the right order as long as they are small.
+\end{remark}
+
+\section{Every string has at least the energy of a straight string}\label{sec:string}
+
+In this section and the next we also use Lemma \ref{lem:transfer} for paths with other common endpoints. The proof is the same.
+
+\begin{proposition}\label{prop:string}
+Let $\lambda<1$ and $R\ge1$. Let $A$ be a finite real linear combination of lattice paths in the slice $\{x_0=0\}$ which stay in $\{0\le x_1\le R\}$, start at the same site of $\{x_1=0\}$ and end at the same site of $\{x_1=R\}$. Then
+\[
+\ip A{\T A}\le e^{-\sigma R}\ip AA .
+\]
+\end{proposition}
+
+For the straight path $\ip L{\T^TL}=N\,W(R,T)\le Ne^{-\sigma RT}$ by the definition of $\sigma$, and the claim follows from log-convexity in $T$. The point is that other combinations of paths, which can have a much larger component in the states of lowest energy, do not have a lower energy. We first
+fix the gauge and collect the properties of the measure which we need.
+
+\paragraph{The gauge.} Fix the gauge by a transformation which is trivial in the slice $\{x_0=0\}$ and turns all time-like links into $1$, and let $Q$ be the law of the remaining spatial links $z$ if the original configuration has the law $P$. For functions of finitely many links the following holds.
+\begin{itemize}
+\item[(Q1)] $Q$ is invariant under translations and reflections of the coordinates $x_1,\dots,x_{d-1}$, and it is reflection positive in the plane of sites $x_1=0$ for all functions of the links in $\{x_1\ge0\}$. Indeed the gauge transformation at a site depends only on the time-like links over the same point of space.
+\item[(Q2)] Let $x$ be the family of the spatial links in the slices $x_0=1,2,\dots$, and let $y$ be the family of the links in the slices $x_0=0,-1,\dots$, in this order, so that $y_e$ is the mirror image of $x_e$. For functions $X$ and $Y$ the number $\E_QX(y)Y(x)$ is a limit of
+\[
+\frac1{\mathcal Z}\iint X(y)Y(x)\,\kappa(x,y)\exp\Big(\beta\sum_e\re\Tr x_ey_e^*\Big)\,\rho(dx)\rho(dy),
+\]
+where $e$ runs over the spatial edges in the slices $1$ and $0$, $\rho$ is a finite measure and $\kappa$ is a positive definite kernel. To see this, take a torus and turn all time-like links into $1$, except those which cross the plane
+$x_0=\frac{H+1}2$. For given time-like links this is a translation of the spatial links, which preserves Haar measure. The plaquettes at the plane give, after integration over the remaining time-like links $v$, the kernel $\int k(x^v,y)\,dv=\iint k(x^v,y^{v'})\,dv\,dv'$, where $k$ is the exponential of $\beta\sum_e\re\Tr x_ey_e^*$ over the edges next to the plane, and $x^v$ is the gauge transform of these links by $v$. The two sides are equal because $k(x^g,y^g)=k(x,y)$, and the right side is positive definite because $k$ is.
+\item[(Q3)] Given all other links, a spatial link $z_e$ has a density proportional to $\exp(\beta\re\Tr z_eY_e^*)$ with respect to Haar measure, where $Y_e$ is the sum, over the plaquettes at $e$, of the products of their other three links.
+\end{itemize}
+
+\begin{proof}[Proof of Proposition \ref{prop:string}]
+Exchange the roles of $e_0$ and $e_1$. Now the paths lie in $\{x_1=0\}$ and go from a site $b$ in the slice $x_0=0$ to a site $b'$ in the slice $x_0=R$, they stay in the slices between, and $\T$ stands for the translation by $e_1$. Let $s$ be the shift of configurations by $e_1$ and $\theta$ the reflection $x_1\mapsto-x_1$. For a continuous function
+$F$ of finitely many links with values in $M_N(\C)$ let
+\[
+(ZF)(z)=u(z)\,F(sz)\,u'(z)^*,\qquad \ip FG=\E_Q\re\Tr F(\theta z)^*G(z),
+\]
+where $u$ and $u'$ are the links from $b$ to $b+e_1$ and from $b'$ to $b'+e_1$. Since $u(\theta sz)=u(z)^*$, the operator $Z$ is symmetric. The combination $A$ defines a function $F=\sum_\gamma p_\gamma U_\gamma$ of the links in the slices $0,\dots,R$ over $x_1=0$, and $\ip A{\T^nA}=\ip F{Z^nF}$.
+
+We call a function $F$ \emph{slow} if there is a $K$ with $|\ip{Z^nF}{Z^nF}|\le Ke^{-2n\sigma R}$ for all large $n$. We use two facts.
+\begin{itemize}
+\item[(S1)] If $F$ is slow and depends only on links in $\{x_1\ge0\}$, then $\ip FF\ge0$, $\ip{ZF}{ZF}\le e^{-2\sigma R}\ip FF$ and $\ip F{ZF}\le e^{-\sigma R}\ip FF$.
+\item[(S2)] Slow functions form a linear space, and it is closed under uniform convergence of functions of a fixed finite set of links.
+\end{itemize}
+In the situation of (S1) the form is positive semidefinite by (Q1), so $a_n=\ip{Z^nF}{Z^nF}=\ip F{Z^{2n}F}$ is log-convex. So $a_{n+1}/a_n$ is non-decreasing, its limit is at most $e^{-2\sigma R}$, and $a_n\le e^{-2n\sigma R}a_0$. This and $\ip F{ZF}^2\le a_0a_1$ give (S1). For general $F$ there is a $j$, which depends only on the set of links, such that $Z^jF$ depends only on links in
+$\{x_1\ge0\}$. So if $F$ is slow, then $\ip{Z^nF}{Z^nF}\le e^{-2(n-j)\sigma R}\sup\norm F^2$ for $n\ge j$. This bound survives uniform limits, and sums are treated with the Cauchy--Schwarz inequality.
+
+We show in three steps that every continuous function of finitely many links in the slices $0,\dots,R$ is slow. Then (S1) proves the proposition.
+
+\emph{Step 1: constants.} Let $F=M$ be a constant matrix. Then
+\[
+\ip{Z^nM}{Z^nM}=\E_Q\re\Tr M^*u_{2n}M(u_{2n}')^*,
+\]
+where $u_{2n}$ and $u'_{2n}$ are the transports along $2n$ links in the direction $e_1$ from $b$ and from $b'$. The first is a function of the slice $0$ and the second of the slice $R$. Let $\tilde u_{2n}$ and $\tilde u'_{2n}$ be their mirror images under
+$x_0\mapsto1-x_0$, in the slices $1$ and $1-R$. By (Q2) and the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:rails}
+\big|\E_Q(u_{2n})_{ij}\overline{(u'_{2n})_{kl}}\big|^2\le\E_Q(u_{2n})_{ij}\overline{(\tilde u_{2n})_{ij}}\ \E_Q(\tilde u'_{2n})_{kl}\overline{(u'_{2n})_{kl}}\le N\,W(2n,1)\cdot N\,W(2n,2R-1).
+\end{equation}
+In the last step we added the other matrix entries, whose terms are non-negative. As $W(S,T)\le e^{-\sigma ST}$, the right side is at most $N^2e^{-4n\sigma R}$. So $M$ is slow.
+
+\emph{Step 2: the slices $0$ and $1$.} Let $M$ be a constant matrix and $f$ a continuous function of the links over a finite set $E$ of spatial edges, in the slices $0$ and $1$. In the notation of (Q2) put $a_E=\beta\sum_{e\in E}(N+\re\Tr x_ey_e^*)$. By the theorem of Stone and Weierstrass $fe^{a_E}$ is a uniform limit of linear combinations of functions $\varphi(y)\chi(x)$, where
+$\varphi$ and $\chi$ are products of real and imaginary parts of matrix entries of the links over $E$. So by (S2) we may assume that $f=\varphi(y)\chi(x)e^{-a_E}$. For large $n$ let $E'$ be the union of $E+ne_1$ and its mirror image $\theta(E+ne_1)$. Then $\ip{Z^n(fM)}{Z^n(fM)}$ is a linear combination of terms $\E_Q X(y)Y(x)e^{-a_{E'}}$, where $X$ is the product of an entry
+$X_0$ of the transport $u_{2n}$ from $b-ne_1$ to $b+ne_1$ and of a product $\Phi$ of real and imaginary parts of matrix entries of links over $E'$, whose number $p$ does not depend on $n$, and $Y$ is the same with $u'_{2n}$. In (Q2) the factor $e^{-a_{E'}}$ cancels the coupling over the edges in $E'$, up to the constant $e^{-\beta N|E'|}$. What remains is a positive definite kernel $\kappa'$. By the Cauchy--Schwarz inequality it suffices to bound
+the integral of $X(y)\overline{X(x)}\,\kappa'(x,y)$, and the same for $Y$.
+
+For two kernels write $k_1\ll k_2$ if $k_2-k_1$ is positive definite. If $\xi$ is the real or imaginary part of a matrix entry, then $\xi(x_e)\xi(y_e)\ll\re\Tr x_ey_e^*$. By Schur's theorem on products of positive definite kernels
+\[
+\Phi(x)\Phi(y)\ll\big(a_{E'}/\beta\big)^{p}\ll p!\,\beta^{-p}e^{a_{E'}} .
+\]
+So the integral of $X_0(y)\Phi(y)\overline{X_0(x)}\Phi(x)\kappa'$ is at most a constant times that of $X_0(y)\overline{X_0(x)}\kappa'e^{a_{E'}}$. Here the full coupling is restored, up to a constant, and we get $\E_QX_0(y)\overline{X_0(x)}\le N\,W(2n,1)$ as in \eqref{eq:rails}. The constants depend on $E$, $p$, $\beta$ and $N$, but not on $n$. So $fM$ is slow as in Step 1, and by (S2) all functions of the slices $0$ and $1$
+are slow.
+
+\emph{Step 3: the next slice.} Let $1\le j<R$, and suppose that all functions of finitely many links in the slices $0,\dots,j$ are slow. Let $S$ be a finite set of links such that all functions of $S$ are slow. Let $e\in S$ be a link in the slice $j$, let $\hat e$ be the link over it in the slice $j+1$, and suppose that $S$ contains all other links of the plaquettes at $e$ except $\hat e$. We show that all functions of $S\cup\{\hat e\}$ are slow. This suffices, because we can start with a large set $S$ in the
+slices $0,\dots,j$ and add any finite set of links in the slice $j+1$ one by one.
+
+The transports $u_{2n}$ and $u'_{2n}$ do not use links in the slice $j$. So for large $n$ the links $e+ne_1$ and $\theta(e+ne_1)$ occur only in one factor each of $\ip{Z^nF}{Z^nF}$, and this number does not change if $F$ is replaced by its conditional expectation $\bar F$ given all links except $z_e$. By (Q3)
+\[
+\bar F=\frac1{D(z_{\hat e},Y)}\int_GF\big|_{z_e=g}\,e^{\beta\re\Tr g(z_{\hat e}+Y)^*}dg,\qquad D(h,Y)=\int_Ge^{\beta\re\Tr g(h+Y)^*}dg,
+\]
+where $Y$ is a function of the links in $S\setminus\{e\}$. Take $F=b(z_e)\,c\,e^{-\beta\re\Tr z_eY^*}$, where $b$ is a polynomial in the matrix entries and their conjugates and $c$ is a continuous matrix function of $S\setminus\{e\}$. This is a function of $S$, so it is slow, and hence $\bar F=(Kb)(z_{\hat e})\,c/D$ is slow, where $(Kb)(h)=\int_Gb(g)e^{\beta\re\Tr gh^*}dg$ for $h\in G$. Let $\mathcal P_p$ be the space of the restrictions to $G$ of polynomials of degree at most $p$. As Haar measure is invariant, $K$ maps $\mathcal P_p$ to
+itself. It is injective: if $Kb=0$, then
+\[
+0=\iint\overline{b(h)}\,b(g)\,e^{\beta\re\Tr gh^*}dg\,dh=\sum_j\frac{\beta^j}{j!}\Big\lVert\int b(g)\,g^{\otimes j}dg\Big\rVert^2
+\]
+with real tensor powers of $g\in M_N(\C)\cong\R^{2N^2}$. So $b$ is orthogonal to all polynomials, hence $b=0$ on $G$. So $K\mathcal P_p=\mathcal P_p$, and $b(z_{\hat e})\,c/D$ is slow for all polynomials $b$ and all $c$. The function $D$ is continuous and positive. By (S2) and the theorem of Stone and Weierstrass all functions of $(S\setminus\{e\})\cup\{\hat e\}$ are slow. Finally, if $F$ is any continuous function of $S\cup\{\hat e\}$, then $\bar F$ is a
+continuous function of $(S\setminus\{e\})\cup\{\hat e\}$. So $\bar F$ is slow, and therefore $F$ is slow.
+\end{proof}
+
+\section{A string in a box}\label{sec:box}
+
+We prove Theorem \ref{thm:box}. Put $m=d-2$, $\Lambda=\{0,\dots,w-1\}^m$, $n=|\Lambda|=w^m$ and $r=w+1$. We regard $h\in\Lambda$ as the site with $x_0=x_1=0$ and the transverse coordinates $h$.
+
+\paragraph{The paths.} For $h,k\in\Lambda$ and $1\le j\le w$ let $\gamma_{hk}^{j,+}$ be the path from $h$ to $k+re_1$ which goes straight to $x_1=j$, there changes the transverse coordinates one after the other from those of $h$ to those of $k$, first $x_2$, then $x_3$, and so on, and then goes straight to $x_1=r$. Let $\gamma_{hk}^{j,-}$ be the mirror image of
+$\gamma_{kh}^{j,+}$ under $x_1\mapsto r-x_1$, run backwards. We write $\gamma^\alpha_{hk}$ with $\alpha\in\mathcal A=\{1,\dots,w\}\times\{+,-\}$. No path uses an edge twice, and each has at most $r+m(w-1)\le(d-1)r$ edges.
+
+\begin{lemma}\label{lem:boxoverlap}
+Let $h$, $k$ and $\alpha$ be independent and uniformly distributed. Then each edge lies on $\gamma^\alpha_{hk}$ with probability at most $1/n$. So the number $I$ of common edges of two independent copies satisfies $\E I\le(d-1)r/n$.
+\end{lemma}
+\begin{proof}
+By symmetry it suffices to consider the sign $+$. An edge in the direction $e_1$ over $[i,i+1]$ with transverse coordinates $u$ is used if $i<j$ and $h=u$, or $i\ge j$ and $k=u$. For given $j$ this has probability $1/n$. An edge in the direction of the transverse axis number $i$ is used only if $j$ is the coordinate $x_1$ of the edge and
+$k_1,\dots,k_{i-1},h_{i+1},\dots,h_m$ have given values. This has probability at most $w^{-1}w^{-(m-1)}=1/n$. Finally $\E I$ is the sum over the edges of the squares of these probabilities, and their sum is the mean number of edges of a path.
+\end{proof}
+
+\paragraph{The transports.} We use the gauge of Section \ref{sec:string} with the time axis $e_0$, and the law $Q$ of the spatial links $z$. Let $z^{(0)}$ and $z^{(1)}$ be the families of the links in the slices $x_0=0$ and $x_0=1$. Let $\mathcal F$ be the space of continuous functions $\psi$ of finitely many links in these two slices, all in
+$\{x_1\ge0\}$, with values in $M_N(\C)\otimes M_n(\C)$. We write $\psi(h,h')\in M_N(\C)$, $h,h'\in\Lambda$, for the blocks. With the reflection $\theta:x_1\mapsto-x_1$ put $\ip\psi\varphi=\E_Q\re\Tr\psi(\theta z)^*\varphi(z)$ and $|\psi|=\ip\psi\psi^{1/2}$. This is a seminorm by (Q1), and $|\psi|^2=\sum_{h,h'}|\psi(h,h')|^2$.
+
+For a family $x$ of matrices, one for each edge, let $x_\gamma$ be the ordered product along $\gamma$ as in Section \ref{sec:step}, and let $V(x)$ have the blocks
+\[
+V(x)(h,k)=\frac1{n|\mathcal A|}\sum_{\alpha\in\mathcal A}x_{\gamma^\alpha_{hk}} .
+\]
+Let $s$ be the shift by $e_1$, and let $\omega$ be a family of independent centred Gaussian matrices, one for each edge, with variance $1/\beta$ in every real direction. We consider the operators
+\[
+(B\psi)(z)=V(z^{(0)})\,\psi(s^rz)\,V(z^{(1)})^*,\qquad(\tilde B\psi)(z)=\E_\omega V(z^{(0)}+\omega)\,\psi(s^rz)\,V(z^{(1)}+\omega)^*
+\]
+on $\mathcal F$. They describe two lines in neighbouring slices, which move independently in the box. In $\tilde B$ the two lines feel the same noise.
+
+\begin{lemma}\label{lem:sup}
+Let $\psi$ be a continuous function of finitely many links in $\{x_1\ge0\}$ with values in a space of matrices with the norm $\norm{\cdot}$. Let $T(z)$ be linear maps of this space which depend continuously on finitely many links in $\{0\le x_1\le r\}$, with $\norm{T(z)}\le c$ for all $z$. Then the function $z\mapsto T(z)\psi(s^rz)$ has seminorm at most $c\,|\psi|$. In particular $|B\psi|\le|\psi|$ for $\psi\in\mathcal F$. Moreover $B$ is symmetric.
+\end{lemma}
+\begin{proof}
+Let $\iota=\theta s^r$ be the reflection $x_1\mapsto r-x_1$. It leaves $Q$ invariant. Let $(Z\psi)(z)=T(z)\psi(s^rz)$ and $(Z'\psi)(z)=T(\iota z)^*\psi(s^rz)$. The substitution $z\mapsto\iota z$ gives $\ip\varphi{Z\psi}=\ip{Z'\varphi}\psi$. So $Z'Z$ is symmetric and non-negative, and the numbers $\ip\psi{(Z'Z)^j\psi}$ are log-convex in $j$. They are at most $c^{2j}\sup\norm\psi^2$. Hence
+$|Z\psi|^2=\ip\psi{Z'Z\psi}\le c^2|\psi|^2$. For $B$ the map is $X\mapsto V(z^{(0)})XV(z^{(1)})^*$. The matrix $V$ has norm at most $1$, since $\norm{\sum_kV(h,k)v_k}\le\frac1n\sum_k\norm{v_k}\le n^{-1/2}\norm v$. By the definition of the paths with the sign $-$ we have $V(\iota z)=V(z)^*$, so $Z'=Z$ in this case.
+\end{proof}
+
+\paragraph{Products of blocks.} Let $V_M(z)=V(z)V(s^rz)\cdots V(s^{(M-1)r}z)$ and
+\begin{align*}
+t_M&=\ip1{B^M1}=\E_Q\re\Tr V_M(z^{(0)})V_M(z^{(1)})^*,\\
+X_M&=\ip1{\tilde B^M1}=\E_Q\E_\omega\re\Tr V_M(z^{(0)}+\omega)V_M(z^{(1)}+\omega)^* .
+\end{align*}
+Here $1$ is the unit matrix, and we used that the noise in different blocks is independent.
+
+\begin{lemma}\label{lem:tension}
+$0\le t_M\le e^{-\sigma rM}X_M$.
+\end{lemma}
+\begin{proof}
+All entries of $V_M$ are real affine in every link. As in the proof of Proposition \ref{prop:step}, Proposition \ref{prop:exact} gives $2\,\E_Q\norm{V_M(z^{(0)})}^2\le X_M+t_M$. The block $(h,k)$ of $V_M(z^{(0)})$ is $1/n$ times an average of transports along paths from $h$ to $k+Mre_1$. So Proposition \ref{prop:string} with $R=Mr$, summed over the blocks, gives $0\le t_M\le e^{-\sigma rM}\,\E_Q\norm{V_M(z^{(0)})}^2$.
+In particular $t_M\le\E_Q\norm{V_M(z^{(0)})}^2$, and therefore $\E_Q\norm{V_M(z^{(0)})}^2\le X_M$.
+\end{proof}
+
+Let $\mu\le1$ be the smallest number with $|B\psi|\le\mu|\psi|$ for all $\psi\in\mathcal F$.
+
+\begin{lemma}\label{lem:mu}
+If $t_M\le Kq^M$ for all $M$, with constants $K$ and $q$, then $\mu\le q$.
+\end{lemma}
+\begin{proof}
+We use Section \ref{sec:string} without the exchange of the axes, with $B$ in the place of $Z$ and $q$ in the place of $e^{-\sigma R}$. Let $\psi=fA$ with a constant matrix $A$ and a scalar function $f$ of links in the slices $0$ and $1$. The argument of Step 2, with the entries of $V_{2M}(z^{(0)})$ and $V_{2M}(z^{(1)})$ in the place of those of $u_{2n}$ and $u_{2n}'$, bounds $\ip{B^M\psi}{B^M\psi}$ by a constant times the sum over all entries of
+$\E_QV_{2M}(z^{(0)})_{ab}\overline{V_{2M}(z^{(1)})_{ab}}$. This is $t_{2M}\le Kq^{2M}$. Sums of such functions are dense in $\mathcal F$, so $|B\psi|\le q|\psi|$ for all $\psi\in\mathcal F$ by (S1) and (S2).
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+Let $\delta=\E\big[(1+2\lambda)^I-1\big]$ with $I$ as in Lemma \ref{lem:boxoverlap}. If $(1+2\lambda)^{(d-1)r}\le\frac54$, $\delta\le\frac1{100}$ and $\mu\ge\frac34$, then there is a $K$ such that $X_M\le K(\mu+3\delta)^M$ for all $M$.
+\end{lemma}
+\begin{proof}
+Consider two paths $\gamma$ and $\gamma'$ of the family with $I$ common edges, and the maps
+\[
+T(z)X=z^{(0)}_\gamma X\big(z^{(1)}_{\gamma'}\big)^*,\qquad \tilde T(z)X=\E_\omega(z^{(0)}+\omega)_\gamma X\big((z^{(1)}+\omega)_{\gamma'}\big)^*
+\]
+on $M_N(\C)$. Expand $\re\Tr Y^*\tilde T(z)X$ in $\omega$ as in the proof of Proposition \ref{prop:step}. The term of a set $S\ne\emptyset$ of common edges is $(2/\beta)^{|S|}$ times a product of at most $|S|+1$ traces, in which $X$ and $Y^*$ occur once and all other matrices are unitary. If $X$ and $Y^*$ are in the same trace, it is at most $\norm X\norm Y$, and otherwise
+the product of the two traces is at most $N\norm X\norm Y$. The other traces are at most $N$. So the term is at most $(2\lambda)^{|S|}\norm X\norm Y$, and $\norm{\tilde T(z)-T(z)}\le(1+2\lambda)^I-1$.
+
+Let $D=\tilde B-B$ and $|\psi|_\infty=n\max_{h,h'}|\psi(h,h')|$. Then $|\psi|\le|\psi|_\infty$. The block $(h,h')$ of $B\psi$ is a mean over $k,k',\alpha,\alpha'$ of functions $T(z)\psi(k,k')(s^rz)$, and the same holds for $D$ with $\tilde T-T$. So Lemma \ref{lem:sup} gives
+\[
+|B\psi|_\infty\le\frac1n\sum_{k,k'}|\psi(k,k')|\le|\psi|,\quad\ |D\psi|_\infty\le\tfrac14|\psi|_\infty,\quad\ |BD\psi|_\infty\le\frac1n\sum_{h,h'}|(D\psi)(h,h')|\le\delta|\psi|_\infty .
+\]
+Let $u_M=\tilde B^M1$ and $q=\mu+3\delta$. We claim that $|Bu_M|\le Kq^M$ and $|u_M|_\infty\le3Kq^M$. If $K$ is large, this is true for $M=0$ and $M=1$. Let it hold for $M$ and $M+1$. Since $Bu_{M+2}=B(Bu_{M+1})+BDu_{M+1}$ and $Bu_{M+1}\in\mathcal F$,
+\[
+|Bu_{M+2}|\le\mu|Bu_{M+1}|+\delta|u_{M+1}|_\infty\le(\mu+3\delta)Kq^{M+1}=Kq^{M+2}.
+\]
+Moreover $u_{M+2}=B(Bu_M)+BDu_M+Du_{M+1}$, so
+\[
+|u_{M+2}|_\infty\le|Bu_M|+\delta|u_M|_\infty+\tfrac14|u_{M+1}|_\infty\le Kq^{M+2}\Big(\frac{1+3\delta}{q^2}+\frac3{4q}\Big)\le3Kq^{M+2},
+\]
+because $q\ge\frac34$. Now $X_M=\ip1{u_M}\le|1|\,|u_M|_\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:trial}
+If $4(d^2-d-1)^2\ell(r,r)\le1$, then $\mu\ge\frac34$.
+\end{lemma}
+\begin{proof}
+Let $c_h$ be the path in the plane $\{x_0=x_1=0\}$ from the corner $0$ to $h$ which changes the coordinates $x_2,x_3,\dots$ one after the other, and let $v(h,h')=(z^{(0)}_{c_h})^*z^{(1)}_{c_{h'}}$. This function is in $\mathcal F$, and $v(\theta z)=v(z)$, so $\ip vv=n^2N$. Let $\tau^\alpha_{hk}$ be the curve that runs along $c_h$, then along $\gamma^\alpha_{hk}$, and then back along $c_k+re_1$. It goes from $0$ to $re_1$.
+Multiplying out we find
+\[
+\ip v{Bv}=n^2\,\E\,\E_Q\re\Tr z^{(0)}_\tau\big(z^{(1)}_{\tau'}\big)^*,
+\]
+where $\tau$ and $\tau'$ are independent curves $\tau^\alpha_{hk}$ with uniform $h,k,\alpha$. Such a curve can be deformed to the straight path $L$ from $0$ to $re_1$ across $q=2m+\frac12m(m-1)$ rectangles with sides at most $r$: move the straight pieces at both ends to the axis across the at most $m$ pieces of $c_h$ and $c_k$, and then, at $x_1=j$, move the piece in the direction of the transverse axis number $i$ past the $m-i$
+pieces of $c_h$ with larger number. As in Lemma \ref{lem:norm}, each rectangle costs at most $\sqrt{2N\ell(r,r)}$ in $L^2$, and so does the step from $z^{(0)}_L$ to $z^{(1)}_L$. Therefore
+\[
+\E_Q\re\Tr z^{(0)}_\tau\big(z^{(1)}_{\tau'}\big)^*=N-\tfrac12\E_Q\norm{z^{(0)}_\tau-z^{(1)}_{\tau'}}^2\ge N\big(1-(2q+1)^2\ell(r,r)\big)\ge\tfrac34N,
+\]
+because $2q+1=m^2+3m+1=d^2-d-1$. So $\ip v{Bv}\ge\frac34\ip vv$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:box}]
+By \eqref{eq:box} and $I\le(d-1)r$ we have $2\lambda I\le\frac1{125}$. So $(1+2\lambda)^{(d-1)r}\le\frac54$ and $(1+2\lambda)^I-1\le\frac52\lambda I$. Lemma \ref{lem:boxoverlap} gives $\delta\le\frac52\lambda(d-1)r/n\le\frac1{100}$. By Lemma \ref{lem:trial} $\mu\ge\frac34$. Now Lemmas \ref{lem:tension} and \ref{lem:growth} give
+\[
+t_M\le K\big(e^{-\sigma r}(\mu+3\delta)\big)^M,
+\]
+and Lemma \ref{lem:mu} gives $\mu\le e^{-\sigma r}(\mu+3\delta)$. So $e^{\sigma r}\le1+3\delta/\mu\le1+4\delta$, and $\sigma r\le4\delta\le10\lambda(d-1)r/n$.
 \end{proof}
 
 \begin{remark}
-The factor $\exp(C\sqrt{\log T})$ comes from the factor $\sqrt2$ in $\mu_k$, which is lost once per step. For $G=SU(N)$ perturbation theory suggests that $\ell(R,T)$ is of order $\lambda R\log T$ for $d=3$ and $\lambda R$ for
-$d\ge4$ in the range of Theorem \ref{thm:loops}. For $d\ge4$ the averages can be spread over $d-2\ge2$ transverse directions, but this alone does not remove the factor.
+The first condition in \eqref{eq:box} controls the noise in one block, and the second is used only for $\mu\ge\frac34$. For $w\gg1/\lambda$ we expect that $\mu$ decreases exponentially with $w$, because each line in the box has a self-energy of order $\lambda$ per unit length. A better bound for $d\ge4$ along these lines needs estimates of the noise relative to $\mu$.
 \end{remark}
 
 \section{What has been checked in Lean}\label{sec:lean}
 
-For $d=4$ the whole proof is formalised in Lean~4 with Mathlib, for the actual infinite-volume limits. It uses only the
-standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The gauge group is any compact, second countable Hausdorff
-group with a continuous unitary representation of dimension $N$, and $P$ is any limit point of the measures on cubic tori with even side. The constants are explicit:
+Theorems \ref{thm:loops}, \ref{thm:box} and \ref{thm:sigma} are proved in Lean~4 with Mathlib, in all dimensions $d\ge3$ and for the actual infinite-volume limits. The proofs use only
+the three standard axioms of Lean, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The gauge group is any compact, second countable Hausdorff
+group with a continuous unitary representation of dimension $N\ge1$, and $P$ is any limit point of the measures on cubic tori with even side. The constants are explicit. For $R\ge1$ and $0\le T\le R$
 \begin{align*}
-\ell(R,T)&\le 2e^{20}\exp\!\big(9\sqrt{\lceil\log_2T\rceil}\,\big)\,\lambda R &&\text{for }T\le R\le\tfrac1{8\lambda},\ R\ge1,\\
-\sigma&\le e^{43}\,\lambda^2\exp\!\big(22\sqrt{\log(1/\lambda)}\,\big) &&\text{for all }\lambda\le\tfrac14 .
+\ell(R,T)&\le 11520000\,(1+\lceil\log_2T\rceil)\,\lambda R &&\text{if }d\ge3,\\
+\ell(R,T)&\le 7840000\,\lambda R &&\text{if }d\ge4,
+\intertext{and with $c_d=(d^2-d-1)^2$, for $\lambda\le\frac14$,}
+\sigma&\le 10\,(d-1)\,\lambda\,\big(829440000\,c_d\,\lambda\log(1/\lambda)\big)^{d-2} &&\text{if }d\ge3,\\
+\sigma&\le 10\,(d-1)\,\lambda\,\big(125440000\,c_d\,\lambda\big)^{d-2} &&\text{if }d\ge4 .
 \end{align*}
+In particular $\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)$ for $d=3$ and $\sigma\le7\cdot10^{21}\lambda^3$ for $d=4$. We did not try to find good constants.
+
+The bounds for the loops are the theorems \texttt{Limit.loop\_log} and \texttt{Limit.loop\_le} in the file \texttt{WilsonPerimeter}. Theorem \ref{thm:box} is
+\texttt{Limit.tension\_width} in the file \texttt{WilsonBreadth}, with the same constants as here. The four bounds for $\sigma$ are in the file \texttt{WilsonSharp}, under the names \texttt{Limit.tension\_dim\_log}, \texttt{Limit.tension\_dim}, \texttt{Limit.tension\_plane} for $d=3$ and \texttt{Limit.tension\_cube} for $d=4$. The dimension is a parameter: \texttt{[Extra]} stands for $d\ge3$ and \texttt{[Deep]} for $d\ge4$.
 The formal proof also shows that $W(R,T)>0$ for $\lambda\le\frac14$, and that $-\frac1{RT}\log W(R,T)$ converges to its infimum when $R$ and $T$ tend to
-infinity independently. The main theorems are \texttt{Limit.loops}, \texttt{Limit.rate\_tendsto} and \texttt{Limit.tension\_le} in the file \texttt{WilsonWeakTension}. The steps are in these files:
+infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt{WilsonWeakTension}. The steps are in these files:
 \begin{itemize}
 \item \texttt{WilsonCharge}: Lemma \ref{lem:transfer}, for observables with the same transformation law as an open line.
 \item \texttt{WilsonHarmonic}: Proposition \ref{prop:exact}, with an additional positive definite kernel in the weight.
 \item \texttt{WilsonCloud}, \texttt{WilsonWords}, \texttt{WilsonPathStep}: Proposition \ref{prop:step}. The count of traces is replaced by an estimate for Gaussian noise with the same result.
-\item \texttt{WilsonStairs}, \texttt{WilsonStaircase}: Lemma \ref{lem:overlap} and the paths of Lemma \ref{lem:norm}.
-\item \texttt{WilsonTension}: Lemma \ref{lem:norm} and the inequality \eqref{eq:split}.
-\item \texttt{WilsonScaleStep}: the induction of Section \ref{sec:induction}.
+\item \texttt{WilsonStairs}, \texttt{WilsonStaircase}: the paths of Section \ref{sec:paths} and Lemma \ref{lem:overlap}. The heights $s_j$ of one path are the residues of one number modulo $2^j$, and so are the $u_j$.
+\item \texttt{WilsonRoutes}, \texttt{WilsonFar}, \texttt{WilsonPlanar}: Lemma \ref{lem:norm} and Proposition \ref{prop:compare}.
+\item \texttt{WilsonScaleLog}: the induction of Section \ref{sec:induction}.
+\item \texttt{WilsonDepth}, \texttt{WilsonDeepRoutes}, \texttt{WilsonTwoScales}, \texttt{WilsonScaleSum}: the paths, the estimates and the induction of Section \ref{sec:deep}.
+\item \texttt{WilsonAxial}, \texttt{WilsonAxialLaw}, \texttt{WilsonAxialCut}, \texttt{WilsonAxialForm}: the gauge of Section \ref{sec:string} with (Q1), (Q2) and (Q3).
+\item \texttt{WilsonFrames}: the facts (S1) and (S2).
+\item \texttt{WilsonLetters}, \texttt{WilsonRail}, \texttt{WilsonClamp}, \texttt{WilsonSeed}: Steps 1 and 2 of Section \ref{sec:string}.
+\item \texttt{WilsonLadder}, \texttt{WilsonQuiet}, \texttt{WilsonPeel}, \texttt{WilsonSlices}: Step 3.
+\item \texttt{WilsonSandwich}, \texttt{WilsonDecay}, \texttt{WilsonCharges}: Proposition \ref{prop:string}.
+\item \texttt{WilsonAmplitude}: Lemmas \ref{lem:sup} and \ref{lem:mu}.
+\item \texttt{WilsonOneStep}, \texttt{WilsonMiddle}, \texttt{WilsonTrain}, \texttt{WilsonBlocks}, \texttt{WilsonParts}, \texttt{WilsonLoom}, \texttt{WilsonWeave}, \texttt{WilsonStrip}, \texttt{WilsonString}: the products of blocks and Lemma \ref{lem:tension}.
+\item \texttt{WilsonGrowth}, \texttt{WilsonForce}: Lemma \ref{lem:growth}, and the conclusion for a general family of paths.
+\item \texttt{WilsonLegs}, \texttt{WilsonReach}, \texttt{WilsonWays}, \texttt{WilsonBox}: the paths in the box and Lemma \ref{lem:boxoverlap}.
+\item \texttt{WilsonTrial}, \texttt{WilsonTour}: Lemma \ref{lem:trial}.
 \end{itemize}
-Other dimensions $d\ge3$ are proved here by hand only. The files are at \url{https://github.com/Kuprel/quantum/tree/main/lean/math}.
+The files are at \url{https://github.com/Kuprel/quantum/tree/main/lean/math}.
 
 \section*{AI use}
 
@@ -327,7 +683,9 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 \bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380. Formula numbers refer to the preprint MPI-PAE/PTh 16/83.
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
 \bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, Infrared bounds, phase transitions and continuous symmetry breaking, \emph{Comm. Math. Phys.} 50 (1976), 79--95.
+\bibitem{FS} J. Fr\"ohlich and T. Spencer, Massless phases and symmetry restoration in abelian gauge theories and spin systems, \emph{Comm. Math. Phys.} 83 (1982), 411--454.
 \bibitem{GM} M. G\"opfert and G. Mack, Proof of confinement of static quarks in 3-dimensional $U(1)$ lattice gauge theory for all values of the coupling constant, \emph{Comm. Math. Phys.} 82 (1982), 545--606.
+\bibitem{Guth} A. H. Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys. Rev. D} 21 (1980), 2291--2307.
 \bibitem{Ito} K. R. Ito, Upper and lower bound for the string tension in the three-dimensional lattice quantum electrodynamics, \emph{Nucl. Phys. B} 205 (1982), 440--448; see also 215 (1983), 136.
 \bibitem{KKN} D. Karabali, C. Kim and V. P. Nair, On the vacuum wave function and string tension of Yang--Mills theories in $(2+1)$ dimensions, \emph{Phys. Lett. B} 434 (1998), 103--109.
 \bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.

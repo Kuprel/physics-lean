@@ -24,9 +24,10 @@ noncomputable section
 /-! ## The reflection -/
 
 section
+variable [Extra]
 variable {L : ℕ}
 
-theorem apart : (1 : Axis) ≠ 0 := by decide
+theorem apart : (1 : Axis) ≠ 0 := axis10
 
 /-- The site at the opposite time. -/
 abbrev back (s : Site L) : Site L := turn 1 s
@@ -187,6 +188,7 @@ theorem below_opposite (hL : L = 2*H) (p : Site L × Plane) :
 end
 
 section
+variable [Extra]
 variable {L : ℕ} {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N]
   (R : Colour G N)
 
@@ -215,6 +217,7 @@ theorem midway_face (x : Link L → G) (p : Site L × Plane) :
     back,back,back,turn_side 1 s hi,turn_side 1 s hj,add_right_comm _ (side L i),
     add_right_comm _ (side L j)]
 
+omit [Extra] in
 theorem low_trace (a b c a' b' c' : G) :
     R.trace ((a'⁻¹ * a) * (b * ((c'⁻¹ * c)⁻¹ * b'⁻¹))) =
       R.trace (a * b * c⁻¹ * (a' * b' * c'⁻¹)⁻¹) := by
@@ -222,6 +225,7 @@ theorem low_trace (a b c a' b' c' : G) :
   simp only [mul_inv_rev,inv_inv,mul_assoc] at h ⊢
   exact h
 
+omit [Extra] in
 theorem high_trace (a b c a' b' c' : G) :
     R.trace ((a * a'⁻¹) * (b' * ((c * c'⁻¹)⁻¹ * b⁻¹))) =
       R.trace (c⁻¹ * b⁻¹ * a * (c'⁻¹ * b'⁻¹ * a')⁻¹) := by
@@ -342,6 +346,7 @@ end
 /-! ## Reflection positivity -/
 
 section
+variable [Extra]
 variable {L : ℕ} [NeZero L] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (ν : Measure G)

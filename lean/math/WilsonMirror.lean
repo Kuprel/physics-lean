@@ -26,6 +26,7 @@ noncomputable section
 /-! ## The reflection -/
 
 section
+variable [Extra]
 variable {L : ℕ}
 
 /-- The link whose value is read by the reflected configuration at e.
@@ -138,9 +139,11 @@ end
 /-! ## Invariance of the action -/
 
 section
+variable [Extra]
 variable {L : ℕ} {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N]
   (R : Colour G N)
 
+omit [Extra] in
 /-- A plaquette traversed backwards from another corner has the same trace. -/
 theorem trace_rotate (a b c d : G) :
     R.trace (a⁻¹ * (d * ((c⁻¹)⁻¹ * b⁻¹))) = R.trace (a * (b * (c⁻¹ * d⁻¹))) := by
@@ -205,6 +208,7 @@ end
 /-! ## The two halves -/
 
 section
+variable [Extra]
 variable {L : ℕ}
 
 /-- Time coordinate of a site, between 0 and L-1. -/
@@ -275,7 +279,7 @@ theorem height_turn (s : Site L) {i : Axis} (h : i ≠ 0) :
 
 theorem height_back (hL : L = 2*H) (s : Site L) (h : height s < H) :
     H ≤ height (turn 0 s) := by
-  have k : (1 : Axis) ≠ 0 := by decide
+  have k : (1 : Axis) ≠ 0 := axis10
   have a := height_step hL (turn 0 s)
   rw [← turn_back s k,height_turn s k] at a
   split at a <;> omega
@@ -350,6 +354,7 @@ end
 /-! ## Reflection of the law -/
 
 section
+variable [Extra]
 variable {L : ℕ} [NeZero L] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (ν : Measure G)

@@ -350,36 +350,63 @@ are earlier.
 
 Let \(\lambda=N/\beta\), with the weight written as
 \(\exp(-\beta\sum_p\operatorname{Re}\operatorname{Tr}(1-U_p))\). For every closed
-\(G\subseteq U(N)\) and every dimension \(d\ge3\) the string tension is at most
-\(C\lambda^2\exp(C\sqrt{\log(1/\lambda)})\) for small \(\lambda\), with one absolute
-constant \(C\). The proof is in the draft
-[string-tension.tex](string-tension/string-tension.tex).
+\(G\subseteq U(N)\) and \(\lambda\le1/4\) the string tension \(\sigma\) is at most
 
-For \(d=4\) the theorem is proved in Lean, in
-[`WilsonWeakTension`](../lean/math/WilsonWeakTension.lean), for every compact group with a
-continuous unitary representation of dimension \(N\) and for every infinite-volume limit. With
-\(\lambda\le1/4\):
+- \(C_d\,\lambda^{d-1}\) in every dimension \(d\ge4\);
+- \(C\lambda^2\log(1/\lambda)\) in dimension three.
 
-- all mean Wilson loops are positive (`Limit.mean_pos`);
+Loops with sides \(1\le T\le R\) satisfy
+\(1-W(R,T)\le C\lambda R\) for \(d\ge4\) and \(1-W(R,T)\le C\lambda R(1+\log T)\) for \(d\ge3\),
+with one absolute constant \(C\).
+The paper is the draft [string-tension.tex](string-tension/string-tension.tex).
+
+The bounds for \(\sigma\) come from a theorem about a string that spreads over a box. Let
+\(250(d-1)(w+1)\lambda\le1\), and let the \((w+1)\times(w+1)\) loop satisfy
+\(4(d^2-d-1)^2(1-W(w+1,w+1))\le1\). Then \(\sigma\le10(d-1)\lambda/w^{d-2}\).
+The electric flux of the string is spread over a cross section with \(w^{d-2}\) sites, and its
+energy per unit length is that much smaller. The loop bounds allow \(w\) of order \(1/\lambda\), up to the
+logarithm in dimension three.
+
+All of this is proved in Lean, for every compact group with a
+continuous unitary representation of dimension \(N\) and for every infinite-volume limit of cubic tori:
+
+- all mean Wilson loops are positive for \(\lambda\le1/4\) (`Limit.mean_pos`);
 - \(-\log W(R,T)/(RT)\) converges when \(R\) and \(T\) go to infinity, and the
   limit \(\sigma\) is the infimum over all loops (`Limit.rate_tendsto`);
-- \(\sigma\le e^{43}\lambda^2\exp(22\sqrt{\log(1/\lambda)})\) (`Limit.tension_le`), so
-  \(\sigma\le C_\varepsilon\lambda^{2-\varepsilon}\) for every \(\varepsilon>0\)
-  (`Limit.tension_power`);
-- loops with sides \(T\le R\le1/(8\lambda)\) satisfy
-  \(1-W(R,T)\le2e^{20}\exp(9\sqrt{\lceil\log_2T\rceil})\,\lambda R\) (`Limit.loops`).
+- \(1-W(R,T)\le7840000\,\lambda R\) for \(d\ge4\) and \(T\le R\) (`Limit.loop_le` in
+  [`WilsonPerimeter`](../lean/math/WilsonPerimeter.lean));
+- \(1-W(R,T)\le11520000\,(1+\lceil\log_2T\rceil)\,\lambda R\) for \(d\ge3\) and \(T\le R\)
+  (`Limit.loop_log`, in the same file);
+- a combination of paths between two planes at distance \(R\) decays at least like
+  \(e^{-\sigma RT}\) in the time \(T\), just as the straight path does (`Limit.charged_decay` in
+  [`WilsonCharges`](../lean/math/WilsonCharges.lean));
+- the theorem about the box, with the constants given above (`Limit.tension_width` in
+  [`WilsonBreadth`](../lean/math/WilsonBreadth.lean));
+- the bounds for \(\sigma\) in all dimensions, with explicit constants (`Limit.tension_dim` and
+  `Limit.tension_dim_log` in [`WilsonSharp`](../lean/math/WilsonSharp.lean)). In particular
+  \(\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)\) for \(d=3\) (`Limit.tension_plane`) and
+  \(\sigma\le7\cdot10^{21}\lambda^3\) for \(d=4\) (`Limit.tension_cube`).
 
 In Lean the weight is \(\exp(-\beta\sum_p(1-\operatorname{Re}\operatorname{tr}\rho(U_p)/N))\), so
-\(\lambda=N^2/\beta\) there. The check is
-[`CheckWilsonTension`](../lean/checks/CheckWilsonTension.lean), with the statement for SU(n)
-in `Final.special`. Other dimensions are proved by hand only. The bound says nothing from below,
-and nothing about a continuum limit.
+\(\lambda=N^2/\beta\) there. The dimension is \(D+3\), where \(D\) is the instance argument
+`Extra.D`. Its default value is 1, so statements without the variable `[Extra]` are about four
+dimensions. `[Deep]` means \(D>0\). The checks are
+[`CheckWilsonSharp`](../lean/checks/CheckWilsonSharp.lean) for \(\sigma\) and
+[`CheckWilsonPerimeter`](../lean/checks/CheckWilsonPerimeter.lean) for the loops, with the statements for SU(n)
+and an explicit dimension. Two earlier and weaker bounds for \(\sigma\) are still in the library, in
+`WilsonPerimeter` (\(\lambda^2\) and \(\lambda^2\log^2(1/\lambda)\)) and in
+[`WilsonWeakTension`](../lean/math/WilsonWeakTension.lean).
 
-We found no earlier proof of the bound. Borgs and Seiler (Comm. Math. Phys. 91, 1983) prove
+The bounds say nothing from below, and nothing about a continuum limit. For SU(N) the order
+\(\lambda^2\) is expected in three dimensions, so there only the logarithm is too much. In four
+dimensions the true string tension of SU(N) is expected to be exponentially small.
+
+We found no earlier proof of the bounds. Borgs and Seiler (Comm. Math. Phys. 91, 1983) prove
 deconfinement for up to a constant times \(1/\lambda\) time layers, with the same factor
 \((1+2\lambda)^{L}-1\) for a straight line. Their inequalities between string tensions bound
 \(\sigma\) only from below. For U(1) in three dimensions with the Villain action, Ito (Nucl.
-Phys. B 205, 1982) has a much smaller upper bound.
+Phys. B 205, 1982) has a much smaller upper bound. For U(1) in four dimensions \(\sigma=0\) at weak
+coupling (Guth 1980, Fröhlich and Spencer 1982).
 
 ## The mass gap at strong coupling
 

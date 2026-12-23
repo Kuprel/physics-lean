@@ -56,10 +56,11 @@ theorem tilt_move (e : J → C(I → G,ℝ)) (a : I → G) (f : C(I → G,ℝ)) 
 end
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (β : ℝ)
 
-/-- The action of finitely many plaquettes of ℤ⁴. -/
+/-- The action of finitely many plaquettes of ℤ^d. -/
 def load (B : Finset ((Axis → ℤ) × Plane)) (x : Cell → G) : ℝ := ∑ p ∈ B, cost R β p x
 
 theorem load_cont (B : Finset ((Axis → ℤ) × Plane)) : Continuous (load R β B) :=
@@ -75,7 +76,7 @@ theorem load_regauge (B : Finset ((Axis → ℤ) × Plane)) (h : (Axis → ℤ) 
     load R β B (regauge h x) = load R β B x :=
   Finset.sum_congr rfl fun p _ => cost_regauge R β p h x
 
-/-- The link of ℤ⁴ closest to the origin which wraps to a given link of a torus. -/
+/-- The link of ℤ^d closest to the origin which wraps to a given link of a torus. -/
 def closest {L : ℕ} (l : Link L) : Cell := (fun a => (l.1 a).valMinAbs,l.2)
 
 theorem wrap_closest {L : ℕ} (l : Link L) : wrap L (closest l) = l :=
@@ -88,7 +89,7 @@ theorem closest_wrap (k : ℕ) {e : Cell} (he : size e ≤ k) : closest (wrap (2
   refine (ZMod.valMinAbs_spec _ _).mpr ⟨rfl,?_,?_⟩ <;> push_cast <;> omega
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
-/-- Multiplication of the links in S, on a large torus and on ℤ⁴. -/
+/-- Multiplication of the links in S, on a large torus and on ℤ^d. -/
 theorem unroll_move (k : ℕ) (S : Finset Cell) (u : S → G) (x : Link (2*k+1+1) → G) {e : Cell}
     (he : size e ≤ k) : unroll (2*k+1+1) (x * fun l => fill S u (closest l)) e =
       (unroll (2*k+1+1) x * fill S u) e :=
@@ -146,6 +147,7 @@ end
 /-! ## Moves in infinite volume -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]
@@ -210,6 +212,7 @@ end
 /-! ## Averages over the links of S -/
 
 section
+variable [Extra]
 variable {G : Type}
 
 /-- The configuration x with the group elements g on the links of S. -/
@@ -248,6 +251,7 @@ theorem place_cont [TopologicalSpace G] (S : Finset Cell) :
 end
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (β : ℝ) (ν : Measure G) [IsProbabilityMeasure ν]
@@ -318,6 +322,7 @@ end
 /-! ## Averages at later times keep the state -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]

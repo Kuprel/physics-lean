@@ -3,8 +3,8 @@ import math.WilsonTension
 /-!
 # An upper bound for the string tension at weak coupling
 
-Let P be any infinite-volume limit of the Wilson theory on ℤ⁴ with a compact gauge group and a
-unitary representation of dimension N, with weight exp(-β ∑ (1 - Re tr ρ(plaquette)/N)). Put
+Let P be any infinite-volume limit of the Wilson theory on ℤ^d, d ≥ 3, with a compact gauge group
+and a unitary representation of dimension N, with weight exp(-β ∑ (1 - Re tr ρ(plaquette)/N)). Put
 l = N²/β and suppose l ≤ 1/4.
 
 * All mean Wilson loops are positive (`Limit.mean_pos`), and a large loop is at least the product
@@ -15,6 +15,8 @@ l = N²/β and suppose l ≤ 1/4.
   ε > 0 it is at most a constant times l^(2-ε) (`Limit.tension_power`). No constant depends on
   the group or on N.
 * A loop with sides T ≤ r ≤ 1/(8l) has mean at least 1 - 2e^20 e^(9√⌈log₂ T⌉) l r (`Limit.loops`).
+
+`math.WilsonPerimeter` has better bounds without the factor exp(22 √(log(1/l))).
 -/
 
 set_option autoImplicit false
@@ -25,6 +27,7 @@ open Theory.WilsonVacuum Theory.WilsonCharge
 noncomputable section
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N]
   [MeasurableSpace G] (R : Colour G N) (P : Measure (Cell → G))
 
@@ -132,6 +135,7 @@ theorem scale {l : ℝ} (hl : 0 < l) (small : 4*l ≤ 1) :
 /-! ## Loops in the infinite volume -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}

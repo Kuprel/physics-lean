@@ -25,6 +25,7 @@ noncomputable section
 /-! ## The plaquette below a spatial link -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- The product of the links around the plaquette below the link e. It starts one time step
@@ -135,6 +136,7 @@ end
 /-! ## One term of the series in infinite volume -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}

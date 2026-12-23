@@ -11,29 +11,53 @@ Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
 
-### Claude round 9 on 22 December 2026: the string tension at weak coupling
+### Claude round 9 on 22 and 23 December 2026: the string tension at weak coupling
 
 The user asked to continue and to "get to a publishable result". The paper
 draft is `docs/string-tension/string-tension.tex`. It is not about the gap theorem
 of round 8, because that overlaps recent work (see "Prior work" below).
 
-**Theorem.** Let λ = N/β, with weight exp(−β Σ Re Tr(1 − U_p)). For every closed
-G ⊂ U(N), every d ≥ 3 and every limit of cubic periodic tori, the string tension
-is at most C λ² exp(C √log(1/λ)) for small λ, with one absolute constant. So
-σ ≤ C_ε λ^(2−ε). The classical bound is O(λ). For SU(N) in d = 3 the expected
-order is λ². R × T loops with T ≤ R satisfy 1 − W ≤ C λ R exp(C √log T) up to
-R = 1/(8λ). **Neither U18 nor U23 is proved**: there is no lower bound on σ and
-no continuum limit.
+**Theorem (third version, 23 December 2026).** Let λ = N/β ≤ 1/4, with weight exp(−β Σ Re Tr(1 − U_p)).
+For every closed G ⊂ U(N) and every limit of cubic periodic tori:
 
-**Proof idea.** (1) One step in time: for averages Ψ of ordered products along
+- d ≥ 4: σ ≤ C_d λ^(d−1), and R × T loops with T ≤ R satisfy 1 − W ≤ C λ R;
+- d = 3: σ ≤ C λ² log(1/λ), and 1 − W ≤ C λ R (1 + log T).
+
+Both bounds for σ follow from the **box theorem**: σ ≤ 10(d−1)λ/w^(d−2) for every w ≥ 1 with
+250(d−1)(w+1)λ ≤ 1 and 4(d²−d−1)²(1 − W(w+1,w+1)) ≤ 1.
+
+The classical bound is O(λ). For SU(N) in d = 3 the expected order is λ². The loop bounds have the
+order that perturbation theory suggests. The first version (pushed as 186f0e7d) had
+σ ≤ C λ² exp(C √log(1/λ)), and the second one λ² for d ≥ 4 and λ² log²(1/λ) for d = 3.
+**Neither U18 nor U23 is proved**: there is no lower bound on σ and no continuum limit.
+
+**Proof idea for the loops.** (1) One step in time: for averages Ψ of ordered products along
 paths, E‖Ψ(x) − Ψ(y)‖² ≤ N(E(1+2λ)^I − 1), where I counts the common edges of
-two random paths. (2) Paths with E I = O(log w + R/w). (3) Induction over
-scales; each step loses √2, which gives the factor exp(C √log).
+two random paths. (2) Paths with E I = O(log w + R/w). (3) Comparison of two scales: the drift in
+time is a quadratic form, so the mean drift of the paths is the drift of the mean plus the variance.
+Hence √ℓ(R,w) enters with the coefficient 1 and not √2, and the costs of the scales add up in ℓ
+itself. This gives one logarithm. (4) For d ≥ 4 a second transverse direction is used: paths with
+heights up to w and depths up to √w have E I = O(1 + R/w^(3/2)), and the costs have a finite sum.
 
-**The whole theorem is proved in Lean for d = 4**, for every `Limit R ν β P`, with explicit
-constants: for l = N²/β ≤ 1/4 (β in the convention of the library, so l = λ),
-σ ≤ e^43 l² exp(22 √log(1/l)). Other dimensions are by hand only. An independent reader
-checked the hand proof before the Lean proof was written.
+**Proof idea for the box theorem.** (5) *String decay:* in the axial gauge every combination A of paths
+between two planes at distance R satisfies ⟨A,𝕋A⟩ ≤ e^(−σR)⟨A,A⟩, not only the straight line. Exchange
+the axes 0 and 1: the ends become two rails, whose growth is given by Wilson loops, and the growth is the
+same for all functions of the links between the rails (weights exp(−β agree) for the slices 0 and 1, then
+the heat kernel of one link maps polynomials onto themselves). (6) *Box:* lines go from any of the
+n = w^(d−2) sites of a cross section to any other, so two lines share only O(w/n) edges in the mean. Let B be the
+transfer operator along the string for two lines in neighbouring slices, with norm μ, and B̃ the same with
+common noise. Then ⟨1,B̃^M 1⟩ ≤ K(μ+3δ)^M with δ = O(λw/n), and with (5) μ ≤ e^(−σ(w+1))(μ+3δ).
+A trial state shows μ ≥ 3/4. So σ(w+1) ≤ 4δ.
+
+**Everything is proved in Lean, in every dimension**, for every `Limit R ν β P` (l = N²/β in the
+convention of the library, so l = λ): the box theorem is `Limit.tension_width`, the bounds for σ are
+`Limit.tension_dim` (d ≥ 4) and `Limit.tension_dim_log` (d ≥ 3), with the special cases
+σ ≤ 7·10²¹ l³ for d = 4 (`Limit.tension_cube`) and σ ≤ 5·10¹¹ l² log(1/l) for d = 3 (`Limit.tension_plane`).
+
+**The dimension is now a parameter of the lattice library.** `math.WilsonClustering` defines
+`Axis := Fin (Extra.D + 3)`. `Extra` is a class with the instance D = 1, so statements without
+`[Extra]` are about ℤ⁴ as before. `[Deep]` means D > 0. Results at strong coupling
+(β ≤ 1/1152) are still for ℤ⁴ only.
 
 | Module (`lean/math/`) | Content |
 |---|---|
@@ -44,12 +68,31 @@ checked the hand proof before the Lean proof was written.
 | `WilsonStairs`, `WilsonStaircase` | The staircases, their common links (`shared_sum`, `common_stair`) and their distance from the straight line (`stair_flat`). |
 | `WilsonScaleStep` | `loss`: the induction over scales, with the facts about ℓ as hypotheses (`Loss`). |
 | `WilsonTension` | `Limit.any_loop`: loops do not depend on place and plane. `Limit.loss`: all hypotheses of `Loss` hold. |
-| `WilsonWeakTension` | `Limit.mean_power`, `Limit.rate_tendsto` (σ exists and is the infimum), `Limit.tension_le`, `Limit.tension_power`, `Limit.loops`. |
+| `WilsonWeakTension` | `Limit.mean_power`, `Limit.rate_tendsto` (σ exists and is the infimum), and the first version of the bounds. |
+| `WilsonRoutes`, `WilsonFar` | Slabs of a route, and the L² distance of two routes in terms of loops. `hat_near`: a staircase is close to the route of constant height. |
+| `WilsonPlanar` | `family_drift`: the variance argument. `Limit.planar`: the comparison of two scales for d ≥ 3. |
+| `WilsonScaleLog` | The induction with one logarithm. |
+| `WilsonDepth`, `WilsonDeepRoutes`, `WilsonTwoScales` | The paths with a height and a depth. `Limit.spread`: the comparison of two scales for d ≥ 4. |
+| `WilsonScaleSum` | The induction without a logarithm. |
+| `WilsonPerimeter` | `Limit.loop_log` (d ≥ 3), `Limit.loop_le` (d ≥ 4), and the second version of the bounds for σ. |
+| `WilsonAxial`, `WilsonAxialLaw`, `WilsonAxialCut`, `WilsonAxialForm` | The axial gauge and its law: reflection positivity for all functions, the cut between the times 0 and 1, the weight exp(−β agree). |
+| `WilsonFrames` | Rates of a symmetric operator on a semidefinite form: `Slow`, `Frame.rate`. |
+| `WilsonLetters`, `WilsonRail`, `WilsonClamp`, `WilsonSeed` | Growth under a transport for all functions of the slices 0 and 1 (`Limit.seed`). |
+| `WilsonLadder`, `WilsonQuiet`, `WilsonPeel`, `WilsonSlices` | From one slice to the next (`Limit.peel`, `Limit.ruled`). |
+| `WilsonSandwich`, `WilsonDecay`, `WilsonCharges` | String decay (`Limit.charged_decay`). |
+| `WilsonAmplitude` | The norm of a transport on the functions of two slices (`Limit.amp_trans`, `Limit.amp_sand`). |
+| `WilsonOneStep`, `WilsonMiddle`, `WilsonTrain`, `WilsonBlocks`, `WilsonParts` | Noise with a matrix in the middle, and products of M blocks (`Limit.chain_step`). |
+| `WilsonLoom`, `WilsonWeave`, `WilsonStrip`, `WilsonString`, `WilsonGrowth`, `WilsonForce` | Any family of routes between two cross sections. `Loom.tension_le`: σ r ≤ 4δ. |
+| `WilsonLegs`, `WilsonReach`, `WilsonWays`, `WilsonBox`, `WilsonTrial`, `WilsonTour` | The routes in a box, their overlap, and the trial state. |
+| `WilsonBreadth`, `WilsonSharp` | `Limit.tension_width`, then the powers of λ. |
 
-The modules are imported in `lean/math/All.lean`. `lean/checks/CheckWilsonTension.lean`
-spells out the definitions, states the result for SU(n) (`Final.special`) and prints the axioms.
-The whole library was not rebuilt, `release.py` was not run, and nothing was
-added to `results.tsv` or `evidence.tsv`.
+The modules are imported in `lean/math/All.lean`. `lean/checks/CheckWilsonTension.lean`,
+`lean/checks/CheckWilsonPerimeter.lean` and `lean/checks/CheckWilsonSharp.lean` spell out the definitions,
+state the results for SU(n) and print the axioms (`Final.sharp_three`, `Final.sharp_four`, `Final.sharp`,
+`Final.wide` in the last one).
+All changed and new files compile with warnings as errors. Every module of `lean/math` above the
+changed base and 180 of the check files that use the lattice were recompiled after commit e35a5aeb, without
+an error. `release.py` was not run, and nothing was added to `results.tsv` or `evidence.tsv`.
 
 **Prior work found in this round.** The gap closing (round 8) is not new in
 substance for d = 4: Rémondière (Zenodo 24157182, SU(2)), Boiko (Zenodo
@@ -67,10 +110,41 @@ Villain action, exponentially small (abstract read only). The paper draft says a
 
 **Next steps, in order.**
 
-1. Compile the TeX file. No TeX engine was found on the conductor PATH, so it has never been
-   compiled. Add the author line.
-2. Optional: remove the factor exp(C √log), and the round 8 result for
+1. The paper compiles (18 pages, tectonic) and has its author line and AI-use section since
+   186f0e7d. The arXiv submission is in the user's hands. Send no emails about it without the
+   user's go-ahead.
+2. Any copy of the paper from before 23 December 2026 has weaker bounds. Use the current file.
+3. Optional: remove the last logarithm for d = 3, and the round 8 result for
    `wilsonLaw` in `CheckLatticeMass`.
+
+**The last logarithm for d = 3 (open).** It comes from the condition on the box: loops of size w have a
+mean near 1 only for w ≤ c/(λ log(1/λ)), because the self-energy of a thin line grows with the
+logarithm of its length. Notes on what does not work:
+
+- *Obstruction.* Let W₀ be the rectangular loops of the Gaussian U(1) field on ℤ³ and s = c λ² log²(1/λ).
+  W = W₀ exp(−sRT) is symmetric, has reflection positivity in both directions, and satisfies the
+  loop bound of the paper for d = 3. Its string tension is s. So rectangles, positivity and the loop bound alone
+  cannot give more than log². A better bound needs other information about the gauge field.
+- *The target is plausible.* In the Gaussian model V(2R) − V(R) = 0.11 λ for R = 2, 4, 8.
+- *Finite T does not help.* σRT ≤ log(W(R,T)/W(2R,T)) holds for all R, T, but the right side still has the
+  logarithm of the short sides (Gaussian model: it grows like λR log R at T = R).
+- *Where the logarithms come from.* One from the ends of the path (the self-energy of a static charge), one
+  from the range R ≤ c/(λ log(1/λ)) in which the loop bound is not trivial.
+- *Averages of thin lines cannot do it.* Every thin line has a self-energy of order λ w log w. Jumps of size v
+  cost λ v log v, so within a cost of order λ per unit length the lines spread only over v ≤ w/log w.
+  Any balance of jumps against the attraction of two lines gives λ² log(1/λ) again.
+- *Route that is left (no proof).* Smeared transports that are always unitary, for example
+  Ψ = U₀ exp(mean over routes γ of the antihermitian part of U₀* U_γ), repeated at every scale. Then E‖Ψ‖² = N and
+  no growth rates are needed; `Limit.charged_decay` already covers all such observables, and the one-step inequality has
+  a version for smooth Ψ with an error term from second derivatives. Missing: bounds for the fluctuations of
+  smeared routes at every scale. The thin time-like ends cost λT for a displacement T, so the
+  concavity argument stops at T ≈ 1/λ.
+
+**Beyond λ^(d−1) for d ≥ 4 (open).** The box stops at w ≈ 1/λ because thin lines lose their mean there. Heuristically
+two lines with short jumps would give λ⁵ for d = 4 and σ = 0 for d ≥ 5 (the relative motion of two lines has no bound state
+in d − 2 ≥ 3 dimensions). The missing step is a bound for the contact density of the lowest state of two lines in
+terms of energies measured relative to that state. Deconfinement for d ≥ 5 at zero temperature is not
+known for nonabelian groups, as far as we know, so this step should be hard.
 
 ### Claude round 8 on 22 December 2026: the mass gap closes as β → ∞
 

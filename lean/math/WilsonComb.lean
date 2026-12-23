@@ -185,11 +185,11 @@ theorem step1 (a b c d : ℤ) : (![a,b,c,d] : Axis → ℤ) + unit 1 = ![a,b+1,c
 
 theorem step2 (a b c d : ℤ) : (![a,b,c,d] : Axis → ℤ) + unit 2 = ![a,b,c+1,d] := by
   funext k
-  fin_cases k <;> simp [unit]
+  fin_cases k <;> simp [unit] <;> rfl
 
 theorem step3 (a b c d : ℤ) : (![a,b,c,d] : Axis → ℤ) + unit 3 = ![a,b,c,d+1] := by
   funext k
-  fin_cases k <;> simp [unit]
+  fin_cases k <;> simp [unit] <;> rfl
 
 theorem comb_vec (x : Cell → G) (a b c d : ℤ) : comb x ![a,b,c,d] =
     walk (fun n => x (![0,n,0,0],1)) b * walk (fun n => x (![0,b,n,0],2)) c *

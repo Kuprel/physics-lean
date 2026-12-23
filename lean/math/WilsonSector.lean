@@ -31,6 +31,7 @@ noncomputable section
 /-! ## Changes of gauge on a torus -/
 
 section
+variable [Extra]
 variable {L : ℕ} {G : Type} [Group G]
 
 /-- A change of gauge on the periodic lattice. -/
@@ -70,9 +71,10 @@ end
 /-! ## Gauge invariance in infinite volume -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
-/-- A change of gauge on ℤ⁴ near the origin, read on a large torus. -/
+/-- A change of gauge on ℤ^d near the origin, read on a large torus. -/
 theorem unroll_regauge (k : ℕ) (g : (Axis → ℤ) → G) (x : Link (2*k+1+1) → G) {e : Cell}
     (he : size e + 1 ≤ k) : regauge g (unroll (2*k+1+1) x) e =
       unroll (2*k+1+1) (regaugeTorus (fun v => g fun a => (v a).valMinAbs) x) e := by
@@ -132,6 +134,7 @@ end
 /-! ## Averages over changes of gauge -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- A change of gauge at the sites of V only. -/
@@ -210,6 +213,7 @@ end
 /-! ## The time step and the gauge -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   {P : Measure (Cell → G)} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -345,6 +349,7 @@ end
 /-! ## Limits of the periodic lattices, with time along any axis -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]

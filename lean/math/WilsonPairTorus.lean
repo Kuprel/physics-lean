@@ -23,7 +23,7 @@ open Filter Topology MeasureTheory Real Theory.WilsonTransfer Theory.WilsonLocal
   Theory.WilsonInfinite Theory.WilsonResampling
 noncomputable section
 
-/-! ## Links and plaquettes on ℤ⁴ -/
+/-! ## Links and plaquettes on ℤ^d -/
 
 /-- Directions of the four links of the square, in plaquette order. -/
 def way : Fin 4 → Axis := ![1,2,1,2]
@@ -78,9 +78,9 @@ theorem ends_space : ∀ i, (ends i).2 ≠ 0 := by decide +kernel
 section
 variable (L : ℕ)
 
-def wrapFace (p : (Axis → ℤ) × Plane) : Site L × Plane := (wrapSite L p.1,p.2)
+def wrapFace [Extra] (p : (Axis → ℤ) × Plane) : Site L × Plane := (wrapSite L p.1,p.2)
 
-theorem wrap_around (e : Cell) :
+theorem wrap_around [Extra] (e : Cell) :
     around (side L) (wrap L e) = (around unit e).image (wrapFace L) := by
   unfold around
   rw [Finset.image_union,Finset.image_image,Finset.image_image]
@@ -140,10 +140,10 @@ section
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (β : ℝ)
 
-/-- The cost of a plaquette of ℤ⁴. -/
-def cost (p : (Axis → ℤ) × Plane) (x : Cell → G) : ℝ := β * (1 - R.trace ((grid unit).face p x))
+/-- The cost of a plaquette of ℤ^d. -/
+def cost [Extra] (p : (Axis → ℤ) × Plane) (x : Cell → G) : ℝ := β * (1 - R.trace ((grid unit).face p x))
 
-theorem cost_cont (p : (Axis → ℤ) × Plane) : Continuous (cost R β p) := by
+theorem cost_cont [Extra] (p : (Axis → ℤ) × Plane) : Continuous (cost R β p) := by
   have c : Continuous ((grid unit).face (G := G) p) := by unfold Sides.face; fun_prop
   exact continuous_const.mul (continuous_const.sub (R.cont_trace.comp c))
 

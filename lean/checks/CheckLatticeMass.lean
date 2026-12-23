@@ -71,9 +71,9 @@ theorem infinite_iff {ν : Measure g.image} {β : ℝ} {P : Measure (Edge → g.
     InfiniteVolume g ν β P ↔ WilsonVacuum.Limit (colour g) ν β P := by
   constructor
   · rintro ⟨p,l,a,b,t⟩
-    exact ⟨p,l,a,b,fun f => by simpa only [torus_public] using t f⟩
+    exact ⟨p,l,a,b,fun f => (tendsto_congr fun n => torus_public ν β n f).mpr (t f)⟩
   rintro ⟨p,l,a,b,t⟩
-  exact ⟨p,l,a,b,fun f => by simpa only [torus_public] using t f⟩
+  exact ⟨p,l,a,b,fun f => (tendsto_congr fun n => torus_public ν β n f).mp (t f)⟩
 
 /-! ## Simple gauge groups are not trivial -/
 

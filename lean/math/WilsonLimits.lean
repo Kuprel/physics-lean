@@ -3,7 +3,7 @@ import math.WilsonHalfSpace
 /-!
 # Infinite-volume Wilson states at every coupling
 
-The Wilson laws on periodic lattices of even side have limits on ℤ⁴ at every real β,
+The Wilson laws on periodic lattices of even side have limits on ℤ^d at every real β,
 because probability measures on a compact space form a compact space. The limit may
 depend on the way the side is sent to infinity. Every limit is invariant under all
 translations and under time reflection, and it is reflection positive. So every limit
@@ -22,6 +22,7 @@ noncomputable section
 /-! ## Translations of a torus -/
 
 section
+variable [Extra]
 variable {L : ℕ} {G : Type}
 
 /-- A translated configuration on the torus. -/
@@ -60,6 +61,7 @@ end
 /-! ## Limits of the periodic lattices -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (ν : Measure G) [IsProbabilityMeasure ν]
@@ -140,7 +142,13 @@ theorem transfer_exists (R : Colour G N) (ν : Measure G) [IsProbabilityMeasure 
 
 /-! ## Agreement with the unique state at strong coupling -/
 
-variable [Nonempty N]
+end
+
+section
+variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}
+  [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ} {P : Measure (Cell → G)}
 
 theorem state_limit (hb : 0 ≤ β) (hs : β ≤ 1/1152) : Limit R ν β (state R ν β) := by
   refine ⟨state_prob R ν hb hs,atTop,inferInstance,le_rfl,fun f => ?_⟩

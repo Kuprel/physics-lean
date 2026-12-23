@@ -23,6 +23,7 @@ noncomputable section
 /-! ## Local observables are dense -/
 
 section
+variable [Extra]
 variable {G : Type} [TopologicalSpace G]
 
 /-- Replace the links outside s by the identity. -/
@@ -67,9 +68,10 @@ theorem uses_dense [Group G] [CompactSpace G] (f : C(Cell → G,ℝ)) {ε : ℝ}
 
 end
 
-/-! ## The periodic laws read on ℤ⁴ -/
+/-! ## The periodic laws read on ℤ^d -/
 
 section
+variable [Extra]
 variable (L : ℕ)
 
 def wrapSite (v : Axis → ℤ) : Site L := fun a => (v a : ZMod L)
@@ -201,12 +203,12 @@ def Gibbs (Q : Measure (Cell → G)) : Prop :=
   ∀ e, ∀ f : C(Cell → G,ℝ), ∫ x, f x ∂Q = ∫ x, heat R β ν e f x ∂Q
 
 omit [Group G] [IsTopologicalGroup G] [T2Space G] in
-theorem obs_integrable (Q : Measure (Cell → G)) [IsProbabilityMeasure Q] (f : C(Cell → G,ℝ)) :
+theorem obs_integrable [Extra] (Q : Measure (Cell → G)) [IsProbabilityMeasure Q] (f : C(Cell → G,ℝ)) :
     Integrable f Q :=
   f.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 omit [Group G] [IsTopologicalGroup G] [T2Space G] in
-theorem integral_close (Q : Measure (Cell → G)) [IsProbabilityMeasure Q] {f g : C(Cell → G,ℝ)}
+theorem integral_close [Extra] (Q : Measure (Cell → G)) [IsProbabilityMeasure Q] {f g : C(Cell → G,ℝ)}
     {ε : ℝ} (h : ∀ x, |f x - g x| ≤ ε) : |∫ x, f x ∂Q - ∫ x, g x ∂Q| ≤ ε := by
   rw [← integral_sub (obs_integrable Q f) (obs_integrable Q g),← Real.norm_eq_abs]
   simpa using norm_integral_le_of_norm_le_const (μ := Q) (f := fun x => f x - g x) (C := ε)
@@ -256,17 +258,17 @@ theorem local_close (f : C(Cell → G,ℝ)) {ε : ℝ} (hε : 0 < ε) :
   constructor <;> linarith only [b.1,b.2,c.1,c.2,d.1,d.2,hε]
 
 variable (β) in
-/-- The law on the torus of side n+1, read on ℤ⁴. -/
-def torus (n : ℕ) : Measure (Cell → G) := (law R ν (n+1) β).map (unroll (n+1))
+/-- The law on the torus of side n+1, read on ℤ^d. -/
+def torus [Extra] (n : ℕ) : Measure (Cell → G) := (law R ν (n+1) β).map (unroll (n+1))
 
 omit [T2Space G] [Nonempty N] in
-theorem torus_prob (n : ℕ) : IsProbabilityMeasure (torus R ν β n) := by
+theorem torus_prob [Extra] (n : ℕ) : IsProbabilityMeasure (torus R ν β n) := by
   have := probability R ν (n+1) β
   exact Measure.isProbabilityMeasure_map (unroll_cont (n+1)).measurable.aemeasurable
 
 omit [CompactSpace G] [T2Space G] [Nonempty N] [IsTopologicalGroup G]
   [IsProbabilityMeasure ν] in
-theorem torus_integral (n : ℕ) (f : C(Cell → G,ℝ)) :
+theorem torus_integral [Extra] (n : ℕ) (f : C(Cell → G,ℝ)) :
     ∫ x, f x ∂torus R ν β n = ∫ x, f (unroll (n+1) x) ∂law R ν (n+1) β :=
   integral_map (unroll_cont (n+1)).measurable.aemeasurable f.continuous.aestronglyMeasurable
 
@@ -368,10 +370,10 @@ theorem gibbs_unique {Q : Measure (Cell → G)} [IsProbabilityMeasure Q] (hQ : G
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] [Group G] in
-theorem shift_cont (a : Axis → ℤ) : Continuous (shift (G := G) a) :=
+theorem shift_cont [Extra] (a : Axis → ℤ) : Continuous (shift (G := G) a) :=
   continuous_pi fun e => continuous_apply (e.1 + a,e.2)
 
-def shiftMap (a : Axis → ℤ) : C(Cell → G,Cell → G) := ⟨shift a,shift_cont a⟩
+def shiftMap [Extra] (a : Axis → ℤ) : C(Cell → G,Cell → G) := ⟨shift a,shift_cont a⟩
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] [Nonempty N] in

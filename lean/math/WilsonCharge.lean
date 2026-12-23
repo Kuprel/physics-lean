@@ -135,6 +135,7 @@ end
 /-! ## Time slices carried to time zero -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- The time slice n, carried to time 0 along the time links. -/
@@ -307,6 +308,7 @@ end
 /-! ## Observables with charges at their ends -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Fintype N] [DecidableEq N]
 
@@ -326,7 +328,7 @@ theorem carry_cont (n : ℕ) : Continuous (carry (G := G) n) := by
   simp only [carry_apply]
   exact ((path_cont _ _ _).mul (continuous_apply _)).mul (path_cont _ _ _).inv
 
-omit [IsTopologicalGroup G] in
+omit [Extra] [IsTopologicalGroup G] in
 theorem inner_frame (R : Colour G N) (g h : G) (A B : Matrix N N ℂ) :
     ⟪R.ρ g * A * R.ρ h⁻¹,R.ρ g * B * R.ρ h⁻¹⟫_ℝ = ⟪A,B⟫_ℝ := by
   rw [inner_mul_right,← R.unitary,Matrix.mul_assoc (R.ρ g * B),← map_mul,inv_inv,
@@ -440,6 +442,7 @@ end
 /-! ## Reflection between two slices -/
 
 section
+variable [Extra]
 open Theory.WilsonMidplane Theory.WilsonMirror WilsonResampling
 variable {L : ℕ} [NeZero L] {H : ℕ} {G N : Type} [Group G]
 
@@ -513,7 +516,7 @@ variable [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpa
   [BorelSpace G] [Nonempty N] {ν : Measure G} [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ}
   {P : Measure (Cell → G)}
 
-omit [T2Space G] [Nonempty N] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
+omit [Extra] [T2Space G] [Nonempty N] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G] in
 /-- The kernel of the cut plaquettes is positive on vector functions. -/
 theorem vector_reflection {X I F : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]

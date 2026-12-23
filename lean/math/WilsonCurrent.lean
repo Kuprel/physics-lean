@@ -30,6 +30,7 @@ noncomputable section
 /-! ## The next time slice -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- The next time slice, carried to the present one along the time links. -/
@@ -61,6 +62,7 @@ end
 /-! ## Two halves of a periodic lattice -/
 
 section
+variable [Extra]
 open Theory.WilsonMidplane Theory.WilsonMirror
 variable {L : ℕ} [NeZero L] {H : ℕ} {G : Type} [Group G]
 
@@ -117,6 +119,7 @@ theorem wing_far (x : Link L → G) {e : Cell} (h0 : e.1 0 = 0) (h : e.2 ≠ 0) 
 end
 
 section
+variable [Extra]
 open Theory.WilsonMidplane Theory.WilsonMirror WilsonResampling
 variable {L : ℕ} [NeZero L] {H : ℕ} {G N : Type} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
@@ -288,6 +291,7 @@ end
 /-! ## Currents in a frame -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N]
   (R : Colour G N)
 
@@ -343,6 +347,7 @@ theorem drift_cont (F : Frame φ E V) {X : Type} [TopologicalSpace X] {u a c : X
 end
 
 section
+variable [Extra]
 open Theory.WilsonMidplane Theory.WilsonMirror
 variable {L : ℕ} [NeZero L] {H : ℕ} {G N : Type} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
@@ -471,6 +476,7 @@ end
 /-! ## Infinite volume -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 theorem face_shift (v w : Axis → ℤ) (q : Plane) (x : Cell → G) :

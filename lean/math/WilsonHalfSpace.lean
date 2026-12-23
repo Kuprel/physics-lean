@@ -5,7 +5,7 @@ import math.ReflectionGap
 /-!
 # Transfer operator of a reflection positive lattice state
 
-Configurations live on the links of ℤ⁴. Take any probability measure which is invariant
+Configurations live on the links of ℤ^d. Take any probability measure which is invariant
 under time shifts and time reflection and is reflection positive. Local observables of
 the half space of nonnegative times then form a dense part of a Hilbert space, and one
 time step is a self-adjoint contraction T which fixes the vacuum.
@@ -25,17 +25,17 @@ open Filter Topology MeasureTheory Theory.WilsonTransfer Theory.WilsonLocal Theo
 open scoped InnerProductSpace ComplexConjugate
 noncomputable section
 
-/-! ## Time reflection on ℤ⁴ -/
+/-! ## Time reflection on ℤ^d -/
 
 /-- The link read by the reflected configuration at e. -/
-def flip (e : Cell) : Cell :=
+def flip [Extra] (e : Cell) : Cell :=
   (Function.update e.1 0 (if e.2 = 0 then -(e.1 0) - 1 else -(e.1 0)),e.2)
 
 /-- Reversal of the time axis. Time links are inverted. -/
-def reflect {G : Type} [Group G] (x : Cell → G) : Cell → G :=
+def reflect [Extra] {G : Type} [Group G] (x : Cell → G) : Cell → G :=
   fun e => if e.2 = 0 then (x (flip e))⁻¹ else x (flip e)
 
-theorem flip_flip (e : Cell) : flip (flip e) = e := by
+theorem flip_flip [Extra] (e : Cell) : flip (flip e) = e := by
   refine Prod.ext (funext fun a => ?_) rfl
   by_cases h : a = 0
   · subst h
@@ -43,7 +43,7 @@ theorem flip_flip (e : Cell) : flip (flip e) = e := by
     split_ifs <;> omega
   simp [flip,h]
 
-theorem flip_shift (e : Cell) (n : ℤ) :
+theorem flip_shift [Extra] (e : Cell) (n : ℤ) :
     flip (e.1 + Pi.single 0 n,e.2) = ((flip e).1 + Pi.single 0 (-n),e.2) := by
   refine Prod.ext (funext fun a => ?_) rfl
   by_cases h : a = 0
@@ -52,7 +52,7 @@ theorem flip_shift (e : Cell) (n : ℤ) :
     split_ifs <;> omega
   simp [flip,h]
 
-theorem wrap_flip (L : ℕ) (e : Cell) : WilsonMirror.origin (wrap L e) = wrap L (flip e) := by
+theorem wrap_flip [Extra] (L : ℕ) (e : Cell) : WilsonMirror.origin (wrap L e) = wrap L (flip e) := by
   refine Prod.ext (funext fun a => ?_) rfl
   by_cases h : a = 0
   · subst h
@@ -62,6 +62,7 @@ theorem wrap_flip (L : ℕ) (e : Cell) : WilsonMirror.origin (wrap L e) = wrap L
   simp [WilsonMirror.origin,wrap,flip,h]
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 theorem reflect_reflect (x : Cell → G) : reflect (reflect x) = x := by
@@ -96,6 +97,7 @@ end
 /-! ## Observables of the half space -/
 
 section
+variable [Extra]
 variable (G : Type) [TopologicalSpace G]
 
 /-- Continuous complex observables of finitely many links at nonnegative times. -/
@@ -155,10 +157,11 @@ end
 /-! ## Reflective states -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
 
-/-- A probability measure on configurations of ℤ⁴ with the symmetries and the positivity
+/-- A probability measure on configurations of ℤ^d with the symmetries and the positivity
 needed for a transfer operator in time. -/
 structure Reflective (P : Measure (Cell → G)) : Prop where
   prob : IsProbabilityMeasure P

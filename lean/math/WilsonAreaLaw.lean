@@ -85,7 +85,7 @@ variable {L : ℕ} [NeZero L]
 def slab (a : Axis) (t : ZMod L) : Set (Link L) := {e | e.2 = a ∧ e.1 a = t}
 
 /-- All links in the other three directions. -/
-def wall (a : Axis) : Set (Link L) := {e | e.2 ≠ a}
+def wall [Extra] (a : Axis) : Set (Link L) := {e | e.2 ≠ a}
 
 omit [NeZero L] in
 theorem slab_apart (a : Axis) {s t : ZMod L} (h : s ≠ t) : Disjoint (slab a s) (slab a t) :=
@@ -173,6 +173,7 @@ end
 /-! ## Lattice paths and rectangles -/
 
 section
+variable [Extra]
 variable {L : ℕ} {G : Type} [Group G]
 
 /-- The product of n successive links in direction a, starting at y. -/

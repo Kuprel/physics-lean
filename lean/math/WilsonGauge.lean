@@ -2,7 +2,7 @@ import math.WilsonHalfSpace
 import math.WilsonPairTorus
 
 /-!
-# Gauge invariant observables on ℤ⁴
+# Gauge invariant observables on ℤ^d
 
 A change of gauge multiplies the link from v to w by h(v) on the left and by h(w)⁻¹ on the
 right. Plaquette traces do not see it. Neither do the two dressed squares of
@@ -20,6 +20,7 @@ open Theory.WilsonTransfer Theory.WilsonLocal Theory.WilsonInfinite Theory.Wilso
 noncomputable section
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- A change of gauge. The group element h v acts at the site v. -/
@@ -74,7 +75,7 @@ variable {N : Type} [TopologicalSpace G] [IsTopologicalGroup G] [Fintype N] [Dec
   (R : Colour G N) (β : ℝ)
 
 omit [IsTopologicalGroup G] in
-theorem cost_regauge (p : (Axis → ℤ) × Plane) (h : (Axis → ℤ) → G) (x : Cell → G) :
+theorem cost_regauge [Extra] (p : (Axis → ℤ) × Plane) (h : (Axis → ℤ) → G) (x : Cell → G) :
     cost R β p (regauge h x) = cost R β p x := by
   rw [cost,cost,face_regauge,R.invariant]
 

@@ -33,6 +33,7 @@ noncomputable section
 /-! ## Observables on the two sides of a time step -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- An observable which uses only links at or before time zero. -/
@@ -128,7 +129,7 @@ theorem Realizes.pair_next (r : Realizes P vec T) (hP : Reflective P) {B : C(Cel
   rw [map_one,one_mul]
   rfl
 
-omit [CompleteSpace H] in
+omit [Extra] [CompleteSpace H] in
 /-- Removing the vacuum component does not increase the norm. -/
 theorem remove_le {w : H} (hw : ‖w‖ = 1) (v : H) : ‖v - ⟪w,v⟫_ℂ • w‖ ≤ ‖v‖ := by
   let z := v - ⟪w,v⟫_ℂ • w
@@ -212,7 +213,7 @@ theorem below_card : below.card = 17 := by decide +kernel
 theorem above_card : above.card = 17 := by decide +kernel
 
 omit [IsTopologicalGroup G] in
-theorem cost_local {p : (Axis → ℤ) × Plane} {x y : Cell → G}
+theorem cost_local [Extra] {p : (Axis → ℤ) × Plane} {x y : Cell → G}
     (h : ∀ e ∈ (grid unit).links p, x e = y e) : cost R β p x = cost R β p y := by
   rw [cost,cost,Theory.WilsonInfinite.face_local (grid unit) p h]
 

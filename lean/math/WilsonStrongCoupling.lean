@@ -32,9 +32,10 @@ open Filter Topology MeasureTheory Theory.WilsonTransfer Theory.WilsonLocal Theo
 open scoped InnerProductSpace ComplexConjugate
 noncomputable section
 
-/-! ## Loops on ℤ⁴ -/
+/-! ## Loops on ℤ^d -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G]
 
 /-- The product of n successive links in direction a, starting at y. -/

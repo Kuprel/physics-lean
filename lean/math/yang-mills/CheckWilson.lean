@@ -563,6 +563,7 @@ theorem same_law (g : GaugeGroup) (l : ℕ+) (β : ℝ) (ν : Measure g.image) :
     rfl
   unfold WilsonLocal.law wilsonLaw
   simp only [e]
+  rfl
 
 open TopologicalSpace
 open WilsonLocal (layer Apart)

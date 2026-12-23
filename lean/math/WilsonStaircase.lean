@@ -22,10 +22,12 @@ open Theory.WilsonWords Theory.WilsonPathStep Theory.WilsonStairs
 open scoped Matrix.Norms.Frobenius InnerProductSpace Matrix
 noncomputable section
 
+variable [Extra]
+
 /-! ## The links -/
 
 /-- The site in the column c at height y. -/
-def spot (c y : ℕ) : Axis → ℤ := ![0,c,y,0]
+def spot (c y : ℕ) : Axis → ℤ := fun a => if a = 1 then (c:ℤ) else if a = 2 then (y:ℤ) else 0
 
 /-- The horizontal link from the column c to the next one. -/
 def across (c y : ℕ) : Cell := (spot c y,1)
@@ -33,13 +35,21 @@ def across (c y : ℕ) : Cell := (spot c y,1)
 /-- The vertical link in the column c above the height y. -/
 def upward (c y : ℕ) : Cell := (spot c y,2)
 
+theorem unit_steps (n : ℕ) (a b : Axis) : (n • unit b : Axis → ℤ) a = if a = b then (n:ℤ) else 0 := by
+  rw [Pi.smul_apply,unit,Pi.single_apply]
+  split_ifs <;> simp
+
 theorem spot_right (c y n : ℕ) : spot c y + n • unit 1 = spot (c+n) y := by
   funext a
-  fin_cases a <;> simp [spot,unit]
+  rw [Pi.add_apply,unit_steps]
+  by_cases h : a = 1 <;> simp [spot,h]
 
 theorem spot_up (c y n : ℕ) : spot c y + n • unit 2 = spot c (y+n) := by
   funext a
-  fin_cases a <;> simp [spot,unit]
+  rw [Pi.add_apply,unit_steps]
+  by_cases h : a = 1
+  · simp [spot,h,axis21.symm]
+  by_cases k : a = 2 <;> simp [spot,h,k,axis21]
 
 theorem spot_right_one (c y : ℕ) : spot c y + unit 1 = spot (c+1) y := by
   simpa using spot_right c y 1
@@ -49,14 +59,14 @@ theorem spot_up_one (c y : ℕ) : spot c y + unit 2 = spot c (y+1) := by
 
 theorem spot_zero : spot 0 0 = 0 := by
   funext a
-  fin_cases a <;> simp [spot]
+  simp [spot]
 
-theorem spot_time (c y : ℕ) : spot c y 0 = 0 := rfl
+theorem spot_time (c y : ℕ) : spot c y 0 = 0 := by simp [spot,axis10.symm,axis20.symm]
 
 theorem spot_inj {c y c' y' : ℕ} (h : spot c y = spot c' y') : c = c' ∧ y = y' := by
   have a := congrFun h 1
   have b := congrFun h 2
-  simp only [spot,Matrix.cons_val_one,Matrix.cons_val_zero,Matrix.cons_val] at a b
+  simp only [spot,if_true,if_neg axis21] at a b
   exact ⟨by exact_mod_cast a,by exact_mod_cast b⟩
 
 theorem across_inj {c y c' y' : ℕ} (h : across c y = across c' y') : c = c' ∧ y = y' :=
@@ -66,7 +76,7 @@ theorem upward_inj {c y c' y' : ℕ} (h : upward c y = upward c' y') : c = c' �
   spot_inj (congrArg Prod.fst h)
 
 theorem across_ne (c y c' y' : ℕ) : across c y ≠ upward c' y' := fun h =>
-  absurd (congrArg Prod.snd h) (by decide : (1 : Axis) ≠ 2)
+  absurd (congrArg Prod.snd h) axis21.symm
 
 /-! ## The routes -/
 
@@ -220,8 +230,8 @@ theorem stair_nodup (h : ℕ → ℕ) (n : ℕ) : ((stair h n).map Prod.fst).Nod
 theorem stair_base {h : ℕ → ℕ} {n : ℕ} {e : Cell} (k : e ∈ (stair h n).map Prod.fst) :
     e.1 0 = 0 ∧ e.2 ≠ 0 := by
   rcases mem_stair k with ⟨c,_,rfl⟩ | ⟨c,_,i,_,rfl⟩
-  · exact ⟨rfl,(by decide : (1 : Axis) ≠ 0)⟩
-  exact ⟨rfl,(by decide : (2 : Axis) ≠ 0)⟩
+  · exact ⟨spot_time c (h c),axis10⟩
+  exact ⟨spot_time (c+1) i,axis20⟩
 
 /-- The number of common links of two staircases. -/
 theorem common_stair (h k : ℕ → ℕ) (n : ℕ) :

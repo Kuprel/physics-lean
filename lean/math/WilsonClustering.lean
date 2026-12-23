@@ -761,25 +761,74 @@ end Sides
 
 end
 
-/-! ## Four-dimensional incidence -/
+/-! ## The lattice
+
+The dimension is D + 3. The number D is an instance argument. Its default value is 1, so all
+statements without the variable `[Extra]` are about four dimensions. -/
+
+/-- The number of dimensions beyond three. -/
+class Extra where
+  /-- the number of additional directions -/
+  D : ℕ
+
+/-- Four dimensions, the default. -/
+instance four : Extra := ⟨1⟩
+
+/-- At least four dimensions. -/
+class Deep extends Extra where
+  /-- there is a direction besides 0, 1 and 2 -/
+  pos : 0 < D
 
 section
-abbrev Axis := Fin 4
+variable [Extra]
+
+abbrev Axis := Fin (Extra.D + 3)
 abbrev Plane := {p : Axis × Axis // p.1 < p.2}
 
+/-- The first directions are different. -/
+theorem axis_ne {i j : ℕ} (hi : i < Extra.D+3) (hj : j < Extra.D+3) (h : i ≠ j) :
+    (Fin.ofNat (Extra.D+3) i : Axis) ≠ Fin.ofNat (Extra.D+3) j := by
+  intro e
+  have q := congrArg Fin.val e
+  simp only [Fin.ofNat] at q
+  rw [Nat.mod_eq_of_lt hi,Nat.mod_eq_of_lt hj] at q
+  exact h q
+
+theorem axis10 : (1 : Axis) ≠ 0 := axis_ne (i := 1) (j := 0) (by omega) (by omega) (by omega)
+theorem axis20 : (2 : Axis) ≠ 0 := axis_ne (i := 2) (j := 0) (by omega) (by omega) (by omega)
+theorem axis21 : (2 : Axis) ≠ 1 := axis_ne (i := 2) (j := 1) (by omega) (by omega) (by omega)
+
+/-- The planes which contain a direction. -/
 def touching (i : Axis) := univ.filter (fun p : Plane => p.val.1 = i ∨ p.val.2 = i)
 
-theorem three : ∀ i, (touching i).card = 3 := by decide
-
-variable {V : Type} [AddCommGroup V] (u : Axis → V)
-
 /-- Forward links on a periodic lattice. For a torus of side L take
-V = (Fin 4 → ZMod L) and let u be the coordinate unit vectors. -/
-def grid : Sides (V × Axis) (V × Plane) where
+V = (Axis → ZMod L) and let u be the coordinate unit vectors. -/
+def grid {V : Type} [AddCommGroup V] (u : Axis → V) : Sides (V × Axis) (V × Plane) where
   a p := (p.1,p.2.val.1)
   b p := (p.1 + u p.2.val.1,p.2.val.2)
   c p := (p.1 + u p.2.val.2,p.2.val.1)
   d p := (p.1,p.2.val.2)
+
+end
+
+section
+variable [h : Deep]
+
+theorem axis30 : (3 : Axis) ≠ 0 :=
+  axis_ne (i := 3) (j := 0) (by have := h.pos; omega) (by omega) (by omega)
+theorem axis31 : (3 : Axis) ≠ 1 :=
+  axis_ne (i := 3) (j := 1) (by have := h.pos; omega) (by omega) (by omega)
+theorem axis32 : (3 : Axis) ≠ 2 :=
+  axis_ne (i := 3) (j := 2) (by have := h.pos; omega) (by omega) (by omega)
+
+end
+
+/-! ## Four-dimensional incidence -/
+
+section
+theorem three : ∀ i, (touching i).card = 3 := by decide
+
+variable {V : Type} [AddCommGroup V] (u : Axis → V)
 
 variable [DecidableEq V] [Fintype V]
 
@@ -807,6 +856,8 @@ end
 /-! ## Periodic time separation -/
 
 section
+variable [Extra]
+
 abbrev Site (L : ℕ) := Axis → ZMod L
 abbrev Link (L : ℕ) := Site L × Axis
 
@@ -818,6 +869,7 @@ def circle (t : ZMod L) := min t.val (L - t.val)
 
 def layer (e : Link L) := circle (e.1 0)
 
+omit [Extra] in
 theorem circle_step (t : ZMod L) :
     circle (t+1) ≤ circle t + 1 ∧ circle t ≤ circle (t+1) + 1 := by
   have e : (1 : ZMod L).val ≤ 1 := by
@@ -856,9 +908,16 @@ variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N]
 
-/-- Wilson moments on the periodic four-dimensional lattice with side length L. -/
+/-- Wilson moments on the periodic lattice with side length L. -/
 def wilson (R : Colour G N) (μ : Measure (Link L → G)) (β : ℝ) (f : C(Link L → G,ℝ)) :=
   (grid (side L)).moment R μ β f
+
+end
+
+section
+variable {L : ℕ} [NeZero L] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  [Fintype N] [DecidableEq N] [Nonempty N]
 
 /-- Uniform decay in temporal separation measured in lattice steps, in the
 strong-coupling regime. The Haar measure can be continuous. -/
@@ -893,7 +952,7 @@ theorem haar_right : ν.IsMulRightInvariant := by
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 /-- Product Haar prior, tilted by the normalized Wilson density. -/
-def law (L : ℕ) [NeZero L] (β : ℝ) : Measure (Link L → G) :=
+def law [Extra] (L : ℕ) [NeZero L] (β : ℝ) : Measure (Link L → G) :=
   let μ := Measure.pi (fun _ : Link L => ν)
   let D := (grid (side L)).density R β
   μ.withDensity (fun x => ENNReal.ofReal (D x / ∫ y, D y ∂μ))
@@ -942,7 +1001,7 @@ variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (ν : Measure G) [IsProbabilityMeasure ν]
 
-theorem probability (L : ℕ) [NeZero L] (β : ℝ) :
+theorem probability [Extra] (L : ℕ) [NeZero L] (β : ℝ) :
     IsProbabilityMeasure (law R ν L β) := by
   let S := grid (side L)
   let μ := Measure.pi (fun _ : Link L => ν)

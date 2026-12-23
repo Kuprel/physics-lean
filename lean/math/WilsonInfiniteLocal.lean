@@ -3,7 +3,7 @@ import math.WilsonClustering
 /-!
 # Local estimates on the infinite lattice
 
-Links of ℤ⁴ are called cells. `heat` averages an observable over one link
+Links of ℤ^d are called cells. `heat` averages an observable over one link
 with the Wilson weight of the six plaquettes around it. `local_decay` is the
 estimate behind the infinite-volume theory. It bounds a functional which is
 unchanged by `heat` on the links of a finite region with positive label d.
@@ -135,12 +135,14 @@ end
 /-! ## Plaquettes around a link -/
 
 section
+variable [Extra]
 variable {V : Type} [AddCommGroup V] [DecidableEq V] (u : Axis → V)
 
 /-- The second direction of a plane containing i. -/
 def other (i : Axis) (p : Plane) : Axis := if p.val.1 = i then p.val.2 else p.val.1
 
-/-- The six plaquettes containing a link: two in each of three planes. -/
+/-- The plaquettes containing a link: two in each plane which contains its direction. In four
+dimensions there are six. -/
 def around (e : V × Axis) : Finset (V × Plane) :=
   (touching e.2).image (fun p => (e.1,p)) ∪
     (touching e.2).image (fun p => (e.1 - u (other e.2 p),p))
@@ -169,7 +171,7 @@ theorem mem_around (e : V × Axis) (p : V × Plane) :
   · exact mem_union_right _ (mem_image.mpr ⟨p,by simp [touching],by simp [other]⟩)
   · exact mem_union_left _ (mem_image.mpr ⟨p,by simp [touching],rfl⟩)
 
-/-- The same sum on ℤ⁴ and on a torus, written without reference to the lattice size. -/
+/-- The same sum on ℤ^d and on a torus, written without reference to the lattice size. -/
 theorem sum_around (hu : ∀ k, u k ≠ 0) (e : V × Axis) (h : V × Plane → ℝ) :
     ∑ p ∈ around u e, h p =
       ∑ p ∈ touching e.2, (h (e.1,p) + h (e.1 - u (other e.2 p),p)) := by
@@ -184,12 +186,19 @@ theorem sum_around (hu : ∀ k, u k ≠ 0) (e : V × Axis) (h : V × Plane → �
   rw [sum_union d,sum_image (fun _ _ _ _ h => congrArg Prod.snd h),
     sum_image (fun _ _ _ _ h => congrArg Prod.snd h),sum_add_distrib]
 
+/-- Links sharing a plaquette with e. -/
+def nearby (e : V × Axis) : Finset (V × Axis) := (around u e).biUnion (grid u).links
+
+end
+
+section
+variable {V : Type} [AddCommGroup V] [DecidableEq V] (u : Axis → V)
+
+/-! The number six belongs to four dimensions. -/
+
 theorem around_card (e : V × Axis) : (around u e).card ≤ 6 :=
   (card_union_le _ _).trans
     ((Nat.add_le_add card_image_le card_image_le).trans (by rw [three]))
-
-/-- Links sharing a plaquette with e. -/
-def nearby (e : V × Axis) : Finset (V × Axis) := (around u e).biUnion (grid u).links
 
 theorem nearby_card (e : V × Axis) : (nearby u e).card ≤ 24 := by
   refine card_biUnion_le.trans ?_
@@ -214,7 +223,8 @@ end
 /-! ## Cells and finite boxes -/
 
 section
-/-- Links of the infinite lattice ℤ⁴. -/
+variable [Extra]
+/-- Links of the infinite lattice ℤ^d. -/
 abbrev Cell := (Axis → ℤ) × Axis
 
 /-- Reduce a link modulo the period. -/
@@ -290,6 +300,7 @@ end
 /-! ## Averages over one link -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Fintype N] [DecidableEq N] (R : Colour G N) (β : ℝ)
 
@@ -310,33 +321,6 @@ theorem bond_local (e : Cell) {x y : Cell → G} (h : ∀ i ∈ nearby unit e, x
   unfold bond
   refine congrArg (fun r => exp (-β * r)) (sum_congr rfl fun p hp => ?_)
   rw [face_local (grid unit) p (fun i hi => h i (mem_biUnion.mpr ⟨p,hp,hi⟩))]
-
-omit [IsTopologicalGroup G] in
-/-- The weight around one link is within 12 β of one. -/
-theorem bond_near [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (e : Cell) (x : Cell → G) :
-    1 - 12*β ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
-  let q (p : (Axis → ℤ) × Plane) := 1 - R.trace ((grid unit).face p x)
-  have r (p) : 0 ≤ q p ∧ q p ≤ 2 := by
-    obtain ⟨l,u⟩ := abs_le.mp (R.bound ((grid unit).face p x))
-    exact ⟨sub_nonneg.mpr u,by unfold q; linarith only [l]⟩
-  have a : 0 ≤ ∑ p ∈ around unit e, q p := sum_nonneg fun p _ => (r p).1
-  have b : ∑ p ∈ around unit e, q p ≤ 12 := by
-    have b := sum_le_card_nsmul (around unit e) q 2 (fun p _ => (r p).2)
-    rw [nsmul_eq_mul] at b
-    have l : ((around unit e).card : ℝ) ≤ 6 := by exact_mod_cast around_card unit e
-    linarith only [b,l]
-  have c := mul_nonneg hb a
-  have d := mul_le_mul_of_nonneg_left b hb
-  change 1 - 12*β ≤ exp (-β * ∑ p ∈ around unit e, q p) ∧ exp (-β * ∑ p ∈ around unit e, q p) ≤ 1
-  rw [neg_mul]
-  exact ⟨le_trans (by linarith only [d]) (one_sub_le_exp_neg _),
-    exp_le_one_iff.mpr (neg_nonpos.mpr c)⟩
-
-omit [IsTopologicalGroup G] in
-theorem bond_range [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (hs : β ≤ 1/1152) (e : Cell)
-    (x : Cell → G) : 95/96 ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
-  have h := bond_near R hb e x
-  exact ⟨by linarith only [h.1,hs],h.2⟩
 
 omit [Group G] [IsTopologicalGroup G] in
 theorem set_cont (e : Cell) :
@@ -402,9 +386,40 @@ theorem heat_mul (e : Cell) (F f : C(Cell → G,ℝ))
 
 end
 
+section
+variable {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N] (R : Colour G N)
+
+/-- The weight around one link is within 12 β of one. -/
+theorem bond_near [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (e : Cell) (x : Cell → G) :
+    1 - 12*β ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
+  let q (p : (Axis → ℤ) × Plane) := 1 - R.trace ((grid unit).face p x)
+  have r (p) : 0 ≤ q p ∧ q p ≤ 2 := by
+    obtain ⟨l,u⟩ := abs_le.mp (R.bound ((grid unit).face p x))
+    exact ⟨sub_nonneg.mpr u,by unfold q; linarith only [l]⟩
+  have a : 0 ≤ ∑ p ∈ around unit e, q p := sum_nonneg fun p _ => (r p).1
+  have b : ∑ p ∈ around unit e, q p ≤ 12 := by
+    have b := sum_le_card_nsmul (around unit e) q 2 (fun p _ => (r p).2)
+    rw [nsmul_eq_mul] at b
+    have l : ((around unit e).card : ℝ) ≤ 6 := by exact_mod_cast around_card unit e
+    linarith only [b,l]
+  have c := mul_nonneg hb a
+  have d := mul_le_mul_of_nonneg_left b hb
+  change 1 - 12*β ≤ exp (-β * ∑ p ∈ around unit e, q p) ∧ exp (-β * ∑ p ∈ around unit e, q p) ≤ 1
+  rw [neg_mul]
+  exact ⟨le_trans (by linarith only [d]) (one_sub_le_exp_neg _),
+    exp_le_one_iff.mpr (neg_nonpos.mpr c)⟩
+
+theorem bond_range [Nonempty N] {β : ℝ} (hb : 0 ≤ β) (hs : β ≤ 1/1152) (e : Cell)
+    (x : Cell → G) : 95/96 ≤ bond R β e x ∧ bond R β e x ≤ 1 := by
+  have h := bond_near R hb e x
+  exact ⟨by linarith only [h.1,hs],h.2⟩
+
+end
+
 /-! ## Finite regions -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] (B : Finset Cell)
 
 /-- Extend a configuration on B by the identity. -/

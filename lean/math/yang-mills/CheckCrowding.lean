@@ -52,6 +52,8 @@ theorem face_product (h : D.Selected) (v : m < N) (z : 0 < a) (p : ℕ) :
   have y := h.represents N p m v.le
   have c (i : Bond l) : LocalCost (law h N p m v) {i} (bondCost D m) := by
     simpa using local_cost h N p m v {i}
+  have : IsProbabilityMeasure (YM.Wilson.prior G l) := inferInstance
+  have : (YM.Wilson.prior G l).IsMulLeftInvariant := inferInstance
   have e := plane_bound (YM.Lattice.step (S := Per l)) flagPlane G.probHaar
     (YM.Wilson.prior G l) (face_steps (D.S.side_four m p)).2 prior_bond
     (law_positive h N p m v) c (F := trigger G (D.levels.budget m).threshold a)

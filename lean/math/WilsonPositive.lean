@@ -5,7 +5,7 @@ import math.PositiveStep
 /-!
 # One step in time is a positive operator
 
-T is one time step of the lattice theory on ℤ⁴ (`WilsonHalfSpace`). For a local observable F
+T is one time step of the lattice theory on ℤ^d (`WilsonHalfSpace`). For a local observable F
 of the half space ⟨F, T F⟩ is the mean of F(θx)* F(x one step later). The two factors are
 mirror images in the plane halfway between the times 0 and 1. So T is positive exactly when
 the state is reflection positive in that plane (`Realizes.positive_iff`).
@@ -37,6 +37,7 @@ noncomputable section
 /-! ## Positivity of T is reflection positivity between two time slices -/
 
 section
+variable [Extra]
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
 
@@ -189,6 +190,7 @@ end
 /-! ## Limits of the periodic lattices -/
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] [Nonempty N] {R : Colour G N} {ν : Measure G}
