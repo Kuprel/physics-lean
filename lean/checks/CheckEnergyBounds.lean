@@ -1,5 +1,5 @@
 import checks.CheckEnergyShellLaw
-import CheckStrictMassValues
+import CheckStrictMass
 import physics.EnergyFields
 import math.RadialShellQuotient
 

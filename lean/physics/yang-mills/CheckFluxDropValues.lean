@@ -31,6 +31,13 @@ theorem offAxis_radial (a : i ∈ side timeAxis) (n : ℕ) (s : ℝ) :
     j _ u,j _ (by positivity),j _ (by positivity)]
   rfl
 
+theorem drop_from_bend (q : 0 < s) (d : s^2 ≤ D * stamp n)
+    (h : change (M.radialData.fluxCore s) (stamp n) < 0) :
+    M.RadialDrop D n := by
+  obtain ⟨x,k,e⟩ := M.radialData.drop_of_core (stamp_pos n) q h
+  refine ⟨x,s,k.1,k.2,d,?_⟩
+  rwa [M.axialTriple_eq,M.axialTriple_eq]
+
 theorem offAxis_from_bend (a : i ∈ side timeAxis) (q : 0 < s)
     (h : change (M.radialData.fluxCore s) (stamp n) < -(5*K)) :
     ∃ u ∈ Ioo 0 s, M.offAxis i n u < -K := by
@@ -46,6 +53,12 @@ theorem cone_drop (n : ℕ) :
   apply (M.radialData.cone_core (stamp_two n) u
     (by rw [cone_sq]; linarith) (cone_lt n).le).1.trans_lt
   exact neg_neg_of_pos (div_pos (M.second_strict _ (radius_pos u _)) (by norm_num))
+
+theorem level_at_radius {r : ℝ} (p : 0 < r) :
+    M.level (nextIndex r) ≤ M.radialData.second r := by
+  rw [← M.level_eq]
+  exact (M.radialData.curvature_bounds (stamp_pos _)).2.trans
+    (M.radialData.second_falls p (stamp_pos _) (nextIndex_bounds p).1)
 
 theorem cone_margin (a : i ∈ side timeAxis) (n : ℕ) :
     ∃ u ∈ Ioo 0 (coneRadius n), ∀ᶠ b in latticeLimit,

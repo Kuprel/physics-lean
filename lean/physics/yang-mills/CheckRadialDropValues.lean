@@ -22,6 +22,15 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {n : ℕ} {x y D : ℝ}
 
+theorem axialTriple_eq (n : ℕ) (s : ℝ) :
+    M.axialTriple n s = Data.delta M.radialData.field (stamp n) s := by
+  have p := stamp_pos n
+  simp only [axialTriple,Data.delta,change,Data.field]
+  rw [M.radial_excess (radius_pos p s),M.radial_excess (radius_pos (by positivity) s),
+    M.radial_excess (radius_pos (by positivity) s)]
+  unfold excess
+  ring
+
 theorem drop_negative {i : Axis} (a : i ∈ side timeAxis) (p : 0 < x) (q : x < y)
     (h : y^5*M.axialTriple n y < x^5*M.axialTriple n x) :
     ∃ s ∈ Ioo 0 y, M.offAxis i n s < 0 := by
@@ -78,6 +87,7 @@ theorem matched_of_radial_drop
 end
 end WilsonPublicCheck
 
+#print axioms WilsonPublicCheck.MatchedModel.axialTriple_eq
 #print axioms WilsonPublicCheck.MatchedModel.drop_negative
 #print axioms WilsonPublicCheck.MatchedModel.crossing_of_drop
 #print axioms WilsonPublicCheck.MatchedModel.gap_of_radial_drop

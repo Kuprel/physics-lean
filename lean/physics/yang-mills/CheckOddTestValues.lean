@@ -1,5 +1,5 @@
 import CheckOddTest
-import CheckSpatialFloorValues
+import CheckSpatialFloor
 
 /-!
 # A positive fraction of the score on a spatial slab suffices

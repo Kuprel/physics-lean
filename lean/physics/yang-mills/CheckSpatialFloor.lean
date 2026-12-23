@@ -1,4 +1,5 @@
-import CheckSpatialFloor
+import CheckThreeReadings
+import math.WilsonSpatialFloor
 import CheckThreeReadingsValues
 
 /-!
@@ -24,6 +25,8 @@ open WilsonInvariant WilsonInvariant.Data
 namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {i : Axis} {s : ℕ → ℝ} {c : ℝ}
+
+def runningIndex (n : ℕ) := M.radialData.widthIndex (stamp n)
 
 theorem index_floor (n : ℕ) : 8 ≤ M.runningIndex n :=
   M.radialData.width_eight M.second_strict M.bendRate_anti (stamp_pos n)

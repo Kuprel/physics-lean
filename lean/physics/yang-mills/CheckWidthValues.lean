@@ -24,7 +24,16 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {r s α : ℝ}
 
+def level (n : ℕ) : ℝ := secondDiff M.samplesAt (2*n)
+
 theorem level_pos (n : ℕ) : 0 < M.level n := M.second_pos _
+
+theorem level_eq (n : ℕ) : WilsonInvariant.change M.radialData.Y (stamp n) = M.level n := by
+  have p := stamp_pos n
+  rw [WilsonInvariant.change,M.radial_excess p,M.radial_excess (show 0 < stamp n+1 by positivity),
+    M.radial_excess (show 0 < stamp n+2 by positivity)]
+  simp only [level,secondDiff,samplesAt,stamp,Nat.cast_add,Nat.cast_one,Nat.cast_ofNat,
+    Nat.cast_mul,← add_assoc]
 
 theorem neighbor_lt (n : ℕ) :
     M.level (n+1) < exp (-2*M.energyRate)*M.level n := by
@@ -69,6 +78,9 @@ theorem spatial_bounds (n : ℕ) (q : 0 ≤ s) :
            d*(7/2*(R (stamp (n+1))-R (stamp (n+1)+2))) - 12*d^2*R (stamp (n+1)-2) ≤ U at e
   simpa only [show stamp (n+1)-2 = stamp n by rw [stamp_next,add_sub_cancel_right],
     ← stamp_next (n+1),M.level_eq] using! e
+
+def upperWidth (n : ℕ) :=
+  7 * (M.level n / M.level (n+1) - 1) + 16/(stamp (n+1)+1)
 
 theorem upper_width_limit :
     Tendsto M.upperWidth atTop (𝓝 (7 * (exp (2*M.energyRate)-1))) := by

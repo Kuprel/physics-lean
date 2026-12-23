@@ -12,12 +12,12 @@ The order in `lateBoxes` is cutoff first, physical period second and separation 
 
 | Lean result | What it proves |
 | --- | --- |
-| [`cone_margin`](../../../lean/math/yang-mills/CheckFluxDrop.lean) | For $y=\sqrt{9/10}(t+2)$ there is a reading at $0<s<y$ below $-V_j/351$, where $j$ rounds $\sqrt{(t+2)^2+y^2}$ up to the even time grid. |
-| [`strong_boxes`](../../../lean/math/yang-mills/CheckStrongCrossing.lean) | For arbitrarily late $n$, a reading at $0<s<t+2$ lies below $-V_n/15000$. If $m=0$ such readings occur beyond every fixed multiple of $\sqrt t$. |
-| [`box_margin`](../../../lean/math/yang-mills/CheckLinearCrossing.lean) | For $t\ge20$ on each spatial axis there is an $s\in(0,32t)$ with $R_n(s)<-2^{-29}V_j$ eventually in the two box limits. Here $j=\lfloor(3n+2)/2\rfloor$ and $3t/2\le t_j\le3t/2+1$. The later reading may be much smaller than $V_n$. |
-| [`profile_uniform`](../../../lean/math/yang-mills/CheckSpatialUniform.lean) | For every finite $D$, the normalized response converges to the profile below uniformly over $\|z\|^2\le Dt$. The observing position may depend on the box. |
-| [`rate_from_first`](../../../lean/math/yang-mills/CheckFirstZero.lean) | The location of the first nonpositive reading determines the energy rate, including the case of rate zero. |
-| [`gap_of_crossing` and `matched_of_crossing`](../../../lean/math/yang-mills/CheckFirstZero.lean) | A cofinal crossing within $\sqrt{Dt}$ yields an explicit spectral gap. One successful matched refinement for each compact simple group suffices. |
+| [`cone_margin`](../../../lean/physics/yang-mills/CheckFluxDropValues.lean) | For $y=\sqrt{9/10}(t+2)$ there is a reading at $0<s<y$ below $-V_j/351$, where $j$ rounds $\sqrt{(t+2)^2+y^2}$ up to the even time grid. |
+| [`strong_boxes`](../../../lean/physics/yang-mills/CheckStrongCrossingValues.lean) | For arbitrarily late $n$, a reading at $0<s<t+2$ lies below $-V_n/15000$. If $m=0$ such readings occur beyond every fixed multiple of $\sqrt t$. |
+| [`box_margin`](../../../lean/physics/yang-mills/CheckLinearCrossingValues.lean) | For $t\ge20$ on each spatial axis there is an $s\in(0,32t)$ with $R_n(s)<-2^{-29}V_j$ eventually in the two box limits. Here $j=\lfloor(3n+2)/2\rfloor$ and $3t/2\le t_j\le3t/2+1$. The later reading may be much smaller than $V_n$. |
+| [`profile_uniform`](../../../lean/physics/yang-mills/CheckSpatialUniformValues.lean) | For every finite $D$, the normalized response converges to the profile below uniformly over $\|z\|^2\le Dt$. The observing position may depend on the box. |
+| [`rate_from_first`](../../../lean/physics/yang-mills/CheckFirstZeroValues.lean) | The location of the first nonpositive reading determines the energy rate, including the case of rate zero. |
+| [`gap_of_crossing` and `matched_of_crossing`](../../../lean/physics/yang-mills/CheckFirstZeroValues.lean) | A cofinal crossing within $\sqrt{Dt}$ yields an explicit spectral gap. One successful matched refinement for each compact simple group suffices. |
 
 ## Exact spatial profile
 
@@ -65,21 +65,21 @@ A drop in $s^5G$ forces $J<0$ somewhere. Since $J(0)=0$, it also forces $R<0$ so
 
 ## The sharp threshold for six axial readings
 
-[`matched_of_radial_drop`](../../../lean/math/yang-mills/CheckRadialDrop.lean) proves that it suffices to find one matched refinement per group and a fixed finite $D$ such that, at arbitrarily large sampled times, two radii $0<x<y$ satisfy
+[`matched_of_radial_drop`](../../../lean/physics/yang-mills/CheckRadialDropValues.lean) proves that it suffices to find one matched refinement per group and a fixed finite $D$ such that, at arbitrarily large sampled times, two radii $0<x<y$ satisfy
 
 $$
 y^2\le Dt,\qquad y^5G(t,y)<x^5G(t,x).
 $$
 
-The radii may vary with time. For each of the two radii $s$, put $r_k=\sqrt{(t+k)^2+s^2}$. Then $G(t,s)=E(r_0)-2E(r_1)+E(r_2)$ uses the axial energy pair $E$ directly. The constant plateau cancels. [`cone_drop`](../../../lean/math/yang-mills/CheckFluxDrop.lean) supplies a drop with $y^2\le(9/10)(t+2)^2$ for every $n$.
+The radii may vary with time. For each of the two radii $s$, put $r_k=\sqrt{(t+k)^2+s^2}$. Then $G(t,s)=E(r_0)-2E(r_1)+E(r_2)$ uses the axial energy pair $E$ directly. The constant plateau cancels. [`cone_drop`](../../../lean/physics/yang-mills/CheckFluxDropValues.lean) supplies a drop with $y^2\le(9/10)(t+2)^2$ for every $n$.
 
 [`drop_threshold` and `drop_above_threshold`](../../../lean/physics/yang-mills/CheckDropThreshold.lean) show that a cofinal drop at $y^2\le Dt$ implies $mD\ge5$, and $mD>5$ suffices for a drop at all sufficiently late times. The equality case is left open. The six-reading criterion thus excludes the interval $(0,5/(8{,}000{,}000D))$. For comparison, the first sign change has threshold $5-\sqrt{10}$. The [power-law example](../../../lean/math/WilsonPowerBarrier.lean) rules out deriving the required scale from the radial identities and Gram bound alone.
 
 ## Related checks
 
-- [`boxWidth_limit`](../../../lean/math/yang-mills/CheckWidthRate.lean) recovers $7m$ from the six-direction loss divided by the signal and multiplied by $t/s^2$ when $s>0$ and $s^2/t\to0$.
-- [`wall_response_limit`](../../../lean/math/yang-mills/CheckWallResponse.lean) gives the exact normalized optimal two-wall prediction score for $F_{n+2j}-qF_n$ as $(e^{-2mj}-q)^2$ in the ordered limit.
-- [`plane_rate`](../../../lean/math/yang-mills/CheckWallLag.lean) uses one spatial plane and a fixed time lag. [`array_rate`](../../../lean/math/yang-mills/CheckWallArray.lean) combines translated detectors. [`gradient_rate`](../../../lean/math/yang-mills/CheckWallGradient.lean) gives $m\ge c/14$ from a positive normalized spatial difference estimate using equal-time detector correlations.
+- [`boxWidth_limit`](../../../lean/physics/yang-mills/CheckWidthRateValues.lean) recovers $7m$ from the six-direction loss divided by the signal and multiplied by $t/s^2$ when $s>0$ and $s^2/t\to0$.
+- [`wall_response_limit`](../../../lean/physics/yang-mills/CheckWallResponseValues.lean) gives the exact normalized optimal two-wall prediction score for $F_{n+2j}-qF_n$ as $(e^{-2mj}-q)^2$ in the ordered limit.
+- [`plane_rate`](../../../lean/physics/yang-mills/CheckWallLagValues.lean) uses one spatial plane and a fixed time lag. [`array_rate`](../../../lean/physics/yang-mills/CheckWallArrayValues.lean) combines translated detectors. [`gradient_rate`](../../../lean/physics/yang-mills/CheckWallGradientValues.lean) gives $m\ge c/14$ from a positive normalized spatial difference estimate using equal-time detector correlations.
 
 ## Reproduction
 

@@ -21,6 +21,8 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {n : ℕ} {t D : ℝ}
 
+def bendRate := M.radialData.curvatureRate
+
 theorem bendRate_pos (p : 0 < t) : 0 < M.bendRate t :=
   M.radialData.curvatureRate_pos (M.second_strict _ p) p
 

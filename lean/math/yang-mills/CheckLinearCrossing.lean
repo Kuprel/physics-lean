@@ -21,11 +21,6 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {i : Axis} {n : ℕ}
 
-theorem radial_power (x y : ℝ) (p : 0 < x) (e : x ≤ y) :
-    M.radialData.Y y ≤ (x/y)^6*M.radialData.Y x := by
-  rw [M.radial_excess (p.trans_le e),M.radial_excess p]
-  exact (M.energy_power.choose_spec.2.2 x y p e).2
-
 /-- The first sampled time at least three halves of the original one. -/
 def comparisonIndex (n : ℕ) := (3*n+2)/2
 

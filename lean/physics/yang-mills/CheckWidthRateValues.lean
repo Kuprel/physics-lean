@@ -20,6 +20,8 @@ open YangMills WilsonLaplace WilsonInvariant WilsonAxes WilsonJet WilsonForms Wi
 namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 
+def incrementSlope (r : ℝ) := change M.radialData.X r / change M.radialData.Y r
+
 theorem change_pos {r : ℝ} (p : 0 < r) : 0 < change M.radialData.Y r := by
   apply lt_of_lt_of_le _ (M.radialData.curvature_bounds p).1
   have q : 0 < r+2 := by positivity
@@ -46,6 +48,8 @@ theorem incrementSlope_anti : AntitoneOn M.incrementSlope (Ioi 0) := by
   intro s u t v k
   rw [← j _ u,← j _ v]
   exact a u v k
+
+def intervalSlope (n : ℕ) := -log (M.level (n+1) / M.level n) / 2
 
 theorem intervalSlope_bounds (n : ℕ) :
     M.incrementSlope (stamp (n+1)) ≤ M.intervalSlope n ∧
@@ -81,6 +85,10 @@ theorem incrementSlope_limit :
   filter_upwards [eventually_ge_atTop 1] with n h
   have u := (M.intervalSlope_bounds (n-1)).1
   rwa [Nat.sub_add_cancel h] at u
+
+/-- The normalized transverse second moment. -/
+def widthCoefficient (n : ℕ) :=
+  stamp n * change M.radialData.spatialSecond (stamp n) / M.level n
 
 theorem coefficient_bounds (n : ℕ) :
     7*M.incrementSlope (stamp n) ≤ M.widthCoefficient n ∧
@@ -127,6 +135,8 @@ theorem loss_le_coefficient (n : ℕ) {s : ℝ} (hs : 0 ≤ s) :
   have := M.level_pos n
   unfold widthCoefficient
   field_simp
+
+def widthRatio (n : ℕ) (s : ℝ) := stamp n * M.spatialLoss n s / (s^2*M.level n)
 
 theorem widthRatio_bounds (n : ℕ) {s : ℝ} (hs : 0 < s) :
     M.widthCoefficient (n+1) - 12*(s^2 / stamp (n+1))*(M.level n / M.level (n+1))

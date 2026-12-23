@@ -30,10 +30,6 @@ theorem first_le (h : M.Crosses D x) : M.firstCrossing x ≤ D := by
   rintro _ ⟨z,_,u,_⟩
   exact (div_nonneg (sq_nonneg _) (stamp_pos _).le).trans u
 
-theorem first_linear_bound :
-    ∀ᶠ x in lateBoxes, M.firstCrossing x ≤ 1024 * stamp x.1 :=
-  M.crossing_linear.mono fun _ b => M.first_le b
-
 theorem shell_profile {z : ℝ} (u : z ∈ Icc (3:ℝ) 4) : shape z ≤ -(4/75) := by
   have p : 1 - 2*z/3 + z^2/15 ≤ -(2/5) := by
     nlinarith only [mul_nonneg (sub_nonneg.mpr u.1) (sub_nonneg.mpr u.2),u.1]
@@ -51,5 +47,3 @@ end MatchedModel
 
 end
 end WilsonPublicCheck
-
-#print axioms WilsonPublicCheck.MatchedModel.first_linear_bound

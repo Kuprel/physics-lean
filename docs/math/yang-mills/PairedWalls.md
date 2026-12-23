@@ -2,7 +2,7 @@
 
 For the later single-distance result and the remaining integral estimate, see [Three energy readings and a local test on Wilson walls](OddProjection.md).
 
-**U18 remains open.** [`matched_of_paired`](../../../lean/math/yang-mills/CheckPairedWalls.lean) proves a sufficient condition for the matched gap. The missing result is a uniform lower bound on how well two spatially reflected functions of the time walls predict two energy differences. The restriction on the predictors matters. Optimizing the two predictors independently removes the key sign constraint.
+**U18 remains open.** [`matched_of_paired`](../../../lean/physics/yang-mills/CheckPairedWallsValues.lean) proves a sufficient condition for the matched gap. The missing result is a uniform lower bound on how well two spatially reflected functions of the time walls predict two energy differences. The restriction on the predictors matters. Optimizing the two predictors independently removes the key sign constraint.
 
 ## The finite lattice question
 
@@ -28,10 +28,10 @@ The constants and axis can depend on the refinement. The predictors may depend o
 
 1. [Spatial reflection](../../../lean/math/yang-mills/CheckSideMirror.lean) preserves the Wilson law after the corresponding changes of coordinates. Reflection positivity gives $\operatorname{Re}\mathbb E[a\overline b]\ge0$. It supplies a sign, leaving the size of the scores open.
 2. [`score_bound`](../../../lean/math/yang-mills/CheckPairScore.lean) applies time reflection positivity to $2(a-b)-(1+c)(F-J)$ and $2c(a+b)-(1+c)(F+J)$. The score inequality and the sign give $\|F-J\|^2\le(4-4c^2)S$ in the time reflection form.
-3. Put $\ell_n(s)=V_n-R_n(s)$ in the continuum. [`grid_twice` and `paired_doubling`](../../../lean/math/yang-mills/CheckPairedWalls.lean) give $\ell_n(2d)\le(4-4c^2)\ell_n(d)$. Integer physical shifts double exactly on every cutoff. The proof takes the cutoff limit first and the period limit second.
-4. [`dyadic_obstruction`](../../../lean/math/yang-mills/CheckSpatialDoubling.lean) shows that zero energy rate would violate every fixed factor $0\le q<4$ at arbitrarily late times in this range. Thus the fixed improvement $4c^2$ implies positive rate.
+3. Put $\ell_n(s)=V_n-R_n(s)$ in the continuum. [`grid_twice`](../../../lean/math/yang-mills/CheckPairedWalls.lean) and [`paired_doubling`](../../../lean/physics/yang-mills/CheckPairedWallsValues.lean) give $\ell_n(2d)\le(4-4c^2)\ell_n(d)$. Integer physical shifts double exactly on every cutoff. The proof takes the cutoff limit first and the period limit second.
+4. [`dyadic_obstruction`](../../../lean/physics/yang-mills/CheckSpatialDoublingValues.lean) shows that zero energy rate would violate every fixed factor $0\le q<4$ at arbitrarily late times in this range. Thus the fixed improvement $4c^2$ implies positive rate.
 
-For any natural number $k$ with $(1-c^2)^k<1/100$, [`quantitative_paired`](../../../lean/math/yang-mills/CheckPairedWalls.lean) gives
+For any natural number $k$ with $(1-c^2)^k<1/100$, [`quantitative_paired`](../../../lean/physics/yang-mills/CheckPairedWallsValues.lean) gives
 $$
 m\ \ge\ \delta=\frac{3}{20\,4^kD},\qquad
 \operatorname{spec}(H_{\rm phys})\cap\left(0,\frac{\delta}{8{,}000{,}000}\right)=\varnothing .
@@ -40,13 +40,13 @@ Here $m$ is the energy decay rate. The spectral bound uses the existing [energy-
 
 ## How to detect nearly quadratic growth
 
-Write $Y$ for the centered axial energy pair and $h=-Y'''/Y''$. [`bendRate_limit`](../../../lean/math/yang-mills/CheckBendRate.lean) gives $h(t)\to m$. There are arbitrarily late sampled times with $r h(r)\ge(19/20)(t+2)h(t)$ for every $r\ge t$. At these times the [weighted radial derivative](../../../lean/math/WilsonFluxDrop.lean) and [a common mean value point](../../../lean/math/WilsonBendRate.lean) give a [same-time negative response](../../../lean/math/yang-mills/CheckStrongCrossing.lean) at some $0<s<t+2$ with
+Write $Y$ for the centered axial energy pair and $h=-Y'''/Y''$. [`bendRate_limit`](../../../lean/physics/yang-mills/CheckBendRateValues.lean) gives $h(t)\to m$. There are arbitrarily late sampled times with $r h(r)\ge(19/20)(t+2)h(t)$ for every $r\ge t$. At these times the [weighted radial derivative](../../../lean/math/WilsonFluxDrop.lean) and [a common mean value point](../../../lean/math/WilsonBendRate.lean) give a [same-time negative response](../../../lean/math/yang-mills/CheckStrongCrossing.lean) at some $0<s<t+2$ with
 $$
 \frac35 < \frac{s^2 h(t)}t < 12,\qquad R_n(s)<-\frac{V_n}{15000}.
 $$
 This also holds in all sufficiently late boxes at those fixed $n,s$. The reference signal is measured at the same time even when the signal decays rapidly.
 
-Suppose $m<3/(20\,4^kD)$. Set $L=2^k$ and $d=\lfloor s/L\rfloor$. For sufficiently late such times, $d^2\ge Dt$. The upper bound $\ell_n(x)\le 2x^2h(t)V_n/t$ gives $\ell_n(d)\le24V_n/L^2$. A bound with factor $q$ at every doubling up to $Ld$ would give $\ell_n(Ld)\le V_n/4$ if $(q/4)^k<1/100$. The same upper bound makes the rounding loss $\ell_n(s-Ld)\le V_n/4$ since $0\le s-Ld<L$ and $h(t)/t\to0$. Reflection positivity gives $\ell_n(s)\le2\ell_n(Ld)+2\ell_n(s-Ld)\le V_n$, contradicting the strictly negative response. This is [`dyadic_threshold`](../../../lean/math/yang-mills/CheckSpatialDoubling.lean).
+Suppose $m<3/(20\,4^kD)$. Set $L=2^k$ and $d=\lfloor s/L\rfloor$. For sufficiently late such times, $d^2\ge Dt$. The upper bound $\ell_n(x)\le 2x^2h(t)V_n/t$ gives $\ell_n(d)\le24V_n/L^2$. A bound with factor $q$ at every doubling up to $Ld$ would give $\ell_n(Ld)\le V_n/4$ if $(q/4)^k<1/100$. The same upper bound makes the rounding loss $\ell_n(s-Ld)\le V_n/4$ since $0\le s-Ld<L$ and $h(t)/t\to0$. Reflection positivity gives $\ell_n(s)\le2\ell_n(Ld)+2\ell_n(s-Ld)\le V_n$, contradicting the strictly negative response. This is [`dyadic_threshold`](../../../lean/physics/yang-mills/CheckSpatialDoublingValues.lean).
 
 ## Why the radial argument alone stops
 

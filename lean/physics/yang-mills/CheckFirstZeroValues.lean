@@ -86,6 +86,10 @@ theorem crossing_iff :
   obtain ⟨d,_,_,e⟩ := M.crossing_bounds h
   exact ⟨d,e.frequently⟩
 
+theorem first_linear_bound :
+    ∀ᶠ x in lateBoxes, M.firstCrossing x ≤ 1024 * stamp x.1 :=
+  M.crossing_linear.mono fun _ b => M.first_le b
+
 theorem first_ge (h : M.energyRate*D < lowerRoot) :
     ∀ᶠ x in lateBoxes, D ≤ M.firstCrossing x := by
   filter_upwards [M.crossing_linear,M.positive_inside h] with x a b
@@ -189,6 +193,7 @@ theorem matched_of_crossing
 end
 end WilsonPublicCheck
 
+#print axioms WilsonPublicCheck.MatchedModel.first_linear_bound
 #print axioms WilsonPublicCheck.MatchedModel.positive_inside
 #print axioms WilsonPublicCheck.MatchedModel.crossing_bounds
 #print axioms WilsonPublicCheck.MatchedModel.gap_of_crossing

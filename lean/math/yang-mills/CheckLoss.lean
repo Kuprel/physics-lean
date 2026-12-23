@@ -85,17 +85,6 @@ theorem far_bounds (b : ℕ × ℕ) (i : ℕ) :
 theorem nonnegative (b : ℕ × ℕ) (i : ℕ) : 0 ≤ M.reading b i :=
   (M.near_bounds b i).1.trans (M.near_bounds b i).2
 
-theorem sampleSignal_limit :
-    Tendsto (fun i : ℕ => secondDiff M.samplesAt (2*i)) atTop (𝓝 0) :=
-  (second_limit M.samples_limit).comp (tendsto_atTop_mono (f:=id)
-    (fun n => show n ≤ 2*n by omega) tendsto_id)
-
-theorem loss_limit (i : ℕ) :
-    Tendsto (fun b => M.near b i - M.far b i) latticeLimit
-      (𝓝 (secondDiff M.samplesAt (2*i) - secondDiff M.samplesAt (2*(i+1)))) := by
-  simp only [M.loss_balance]
-  exact (M.reading_limit i).sub (M.reading_limit _)
-
 /-- Send the cutoff to infinity first, the physical period next, and
 the distance of the local probe last. -/
 def lateBoxes := (atTop : Filter ℕ).curry latticeLimit

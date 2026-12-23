@@ -1,4 +1,5 @@
-import CheckStrictMass
+import CheckUV
+import math.WilsonUltraviolet
 import CheckUVValues
 
 /-!
@@ -22,9 +23,17 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {r s α : ℝ}
 
+def effectiveMass := M.radialData.localMass
+
 theorem propagates : Propagates M.radialData :=
   system_propagates M.data.density_balance M.data.density_positive M.data.density_anti
     M.density_limit fun _ p => M.density_above p
+
+theorem uv_mass : Tendsto (fun t => t * M.effectiveMass t) (𝓝[>] 0) (𝓝 4) :=
+  M.radialData.scaled_mass M.amplitude_positive M.uv_excess
+
+theorem mass_origin : Tendsto M.effectiveMass (𝓝[>] 0) atTop :=
+  M.radialData.mass_diverges M.amplitude_positive M.uv_excess
 
 theorem mass_end : Tendsto M.effectiveMass atTop (𝓝 M.energyRate) :=
   M.radialData.rate_limit
@@ -50,6 +59,11 @@ theorem gram_strict (p : 0 < r) :
   rw [← M.radial_excess p]
   exact M.radialData.gram_strict M.propagates M.amplitude_positive M.uv_excess p
 
+theorem mass_continuous : ContinuousOn M.effectiveMass (Ioi 0) := by
+  intro t b
+  exact (((M.radialData.dl t b).continuousAt.div
+    (M.radialData.dy t b).continuousAt (M.radialData.pos _ b).ne').sqrt).continuousWithinAt
+
 theorem mass_range : M.effectiveMass '' Ioi 0 = Ioi M.energyRate := by
   ext m
   constructor
@@ -74,6 +88,7 @@ end MatchedModel
 end
 end WilsonPublicCheck
 
+#print axioms WilsonPublicCheck.MatchedModel.uv_mass
 #print axioms WilsonPublicCheck.MatchedModel.mass_strict
 #print axioms WilsonPublicCheck.MatchedModel.mass_pos
 #print axioms WilsonPublicCheck.MatchedModel.gram_strict

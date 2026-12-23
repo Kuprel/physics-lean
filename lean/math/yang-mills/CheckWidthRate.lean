@@ -52,16 +52,6 @@ end Width
 namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 
-def incrementSlope (r : ℝ) := change M.radialData.X r / change M.radialData.Y r
-
-def intervalSlope (n : ℕ) := -log (M.level (n+1) / M.level n) / 2
-
-/-- The normalized transverse second moment. -/
-def widthCoefficient (n : ℕ) :=
-  stamp n * change M.radialData.spatialSecond (stamp n) / M.level n
-
-def widthRatio (n : ℕ) (s : ℝ) := stamp n * M.spatialLoss n s / (s^2*M.level n)
-
 end MatchedModel
 end
 end WilsonPublicCheck

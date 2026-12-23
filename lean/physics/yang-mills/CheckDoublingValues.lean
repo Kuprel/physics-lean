@@ -25,6 +25,20 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {r s α : ℝ}
 
+theorem samples_bound (n : ℕ) : ((n:ℝ)+1)^6 * M.samplesAt n ≤ M.excess 1 := by
+  have p := M.excess_nonneg (show (0:ℝ) < 2+n by positivity)
+  have b := (M.energy_power.choose_spec.2.2 1 (2+n) zero_lt_one (by linarith)).2
+  change M.samplesAt n ≤ (1/(2+(n:ℝ)))^6 * M.excess 1 at b
+  rw [div_pow,one_pow,div_mul_eq_mul_div,one_mul,le_div_iff₀ (by positivity),mul_comm] at b
+  exact (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (by positivity) (by linarith : (n:ℝ)+1 ≤ 2+n) 6) p).trans b
+
+theorem reading_bound (n : ℕ) :
+    ((n:ℝ)+1)^8 * secondDiff M.samplesAt (2*n) ≤ M.excess 1 := by
+  rw [show (8:ℕ) = 6+2 by decide,pow_add,mul_assoc]
+  exact (mul_le_mul_of_nonneg_left (M.samples_hankel.even_bound M.samples_limit n)
+    (by positivity)).trans (M.samples_bound n)
+
 theorem rate_of_double (h : M.DoubleTest) : 0 < M.energyRate := by
   obtain ⟨C,t⟩ := h
   have a (n : ℕ) : ((n:ℝ)+1)^7 * M.samplesAt n ≤ M.excess 1 * ((n:ℝ)+1) := by
@@ -59,6 +73,7 @@ end MatchedModel
 end
 end WilsonPublicCheck
 
+#print axioms WilsonPublicCheck.MatchedModel.reading_bound
 #print axioms WilsonPublicCheck.MatchedModel.rate_of_double
 #print axioms WilsonPublicCheck.MatchedModel.gap_of_double
 #print axioms WilsonPublicCheck.MatchedModel.large_doubles_of_no_gap

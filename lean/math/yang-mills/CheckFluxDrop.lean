@@ -26,13 +26,6 @@ theorem lateral_limit (a : i ∈ side timeAxis) (n : ℕ) (s : ℝ) :
   simp only [lateral,dif_pos a]
   exact M.response_limit n _
 
-theorem drop_from_bend (q : 0 < s) (d : s^2 ≤ D * stamp n)
-    (h : change (M.radialData.fluxCore s) (stamp n) < 0) :
-    M.RadialDrop D n := by
-  obtain ⟨x,k,e⟩ := M.radialData.drop_of_core (stamp_pos n) q h
-  refine ⟨x,s,k.1,k.2,d,?_⟩
-  rwa [M.axialTriple_eq,M.axialTriple_eq]
-
 def coneRadius (n : ℕ) := sqrt (9/10*(stamp n+2)^2)
 
 theorem cone_sq (n : ℕ) : coneRadius n ^ 2 = 9/10*(stamp n+2)^2 :=
@@ -62,12 +55,6 @@ theorem nextIndex_bounds {r : ℝ} (p : 0 < r) :
   constructor
   · linarith only [Nat.le_ceil (r/2)]
   linarith only [Nat.ceil_lt_add_one (show 0 ≤ r/2 by positivity)]
-
-theorem level_at_radius {r : ℝ} (p : 0 < r) :
-    M.level (nextIndex r) ≤ M.radialData.second r := by
-  rw [← M.level_eq]
-  exact (M.radialData.curvature_bounds (stamp_pos _)).2.trans
-    (M.radialData.second_falls p (stamp_pos _) (nextIndex_bounds p).1)
 
 end MatchedModel
 end

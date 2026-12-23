@@ -58,9 +58,22 @@ theorem uv_pair :
     (M.hierarchy.correlation none (fun _ => M.scaledEnergy r) (r • oneStep) -
       (amplitude G.val : ℂ))
 
+/-- The plateau makes no contribution to the normalized short-distance limit. -/
+theorem uv_excess :
+    Tendsto (fun r : ℝ => r^8 * M.radialData.Y r) (𝓝[>] 0) (𝓝 (amplitude G.val)) := by
+  have t : Tendsto (fun r : ℝ => r) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+  have z := (t.pow 8).mul_const M.plateau
+  simp only [zero_pow (by decide : (8:ℕ) ≠ 0),zero_mul] at z
+  have h := M.uv_pair.sub z
+  rw [sub_zero] at h
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with r p
+  rw [M.radial_excess p,excess,mul_sub]
+
 end MatchedModel
 
 end
 end WilsonPublicCheck
 
+#print axioms WilsonPublicCheck.MatchedModel.uv_excess
 #print axioms WilsonPublicCheck.MatchedModel.uv_pair

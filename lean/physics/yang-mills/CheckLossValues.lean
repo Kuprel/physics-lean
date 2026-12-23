@@ -62,6 +62,11 @@ theorem slow_of_no_gap (a : ¬∃ Δ : ℝ, 0 < Δ ∧ Disjoint M.spectrum (Ioo 
   by_contra! p
   exact a ⟨_,by positivity,M.probe_gap p ((M.probe_iff _).mpr le_rfl)⟩
 
+theorem sampleSignal_limit :
+    Tendsto (fun i : ℕ => secondDiff M.samplesAt (2*i)) atTop (𝓝 0) :=
+  (second_limit M.samples_limit).comp (tendsto_atTop_mono (f:=id)
+    (fun n => show n ≤ 2*n by omega) tendsto_id)
+
 theorem remote_limit (i : ℕ) :
     Tendsto (fun b => M.remoteSignal b i) latticeLimit (𝓝 0) := by
   apply tendsto_order.mpr
@@ -83,6 +88,12 @@ theorem remote_limit (i : ℕ) :
 theorem remote_fraction (i : ℕ) {ε : ℝ} (p : 0 < ε) :
     ∀ᶠ b in latticeLimit, M.remoteSignal b i < ε * M.reading b i :=
   (M.remote_limit i).eventually_lt ((M.reading_limit i).const_mul ε) (mul_pos p (M.second_pos _))
+
+theorem loss_limit (i : ℕ) :
+    Tendsto (fun b => M.near b i - M.far b i) latticeLimit
+      (𝓝 (secondDiff M.samplesAt (2*i) - secondDiff M.samplesAt (2*(i+1)))) := by
+  simp only [M.loss_balance]
+  exact (M.reading_limit i).sub (M.reading_limit _)
 
 theorem strict_net_loss (i : ℕ) :
     ∀ᶠ b in latticeLimit, (1-exp (-2*M.energyRate)) * M.reading b i <

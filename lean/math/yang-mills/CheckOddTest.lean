@@ -1,5 +1,6 @@
 import CheckOddCopies
-import CheckSpatialFloor
+import CheckThreeReadings
+import math.WilsonSpatialFloor
 
 /-!
 # A positive fraction of the score on a spatial slab suffices

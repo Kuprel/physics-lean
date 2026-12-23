@@ -33,8 +33,6 @@ end Width
 namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 
-def bendRate := M.radialData.curvatureRate
-
 end MatchedModel
 end
 end WilsonPublicCheck

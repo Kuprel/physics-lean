@@ -1,6 +1,6 @@
 # Three energy readings and a local test on Wilson walls
 
-**U18 remains open.** [`matched_of_capture`](../../../lean/math/yang-mills/CheckOddProjection.lean) gives a sufficient condition using the Wilson integral on a spatial slab. Any fixed positive fraction of the available prediction score suffices if the detector is odd under reflection through the slab center. The unresolved part is proving such a fraction survives for a matched refinement of each gauge group.
+**U18 remains open.** [`matched_of_capture`](../../../lean/physics/yang-mills/CheckOddProjectionValues.lean) gives a sufficient condition using the Wilson integral on a spatial slab. Any fixed positive fraction of the available prediction score suffices if the detector is odd under reflection through the slab center. The unresolved part is proving such a fraction survives for a matched refinement of each gauge group.
 
 ## Three spatial positions
 
@@ -14,9 +14,9 @@ Write $m$ for the exponential decay rate of the centered axial energy pair. Thes
 
 | Result | Conclusion |
 | --- | --- |
-| [`three_limit`](../../../lean/math/yang-mills/CheckThreeReadings.lean) | $\displaystyle t B_t/L_t(1)\to 27m/5$, including $m=0$. The denominator is eventually positive. |
-| [`three_floor`](../../../lean/math/yang-mills/CheckSpatialFloor.lean) | For every $0\le b<216/5$, eventually $t^2 B_t>b L_t(1)$. |
-| [`three_iff` and `three_gap`](../../../lean/math/yang-mills/CheckThreeReadings.lean) | Some $\alpha>0$ with $tB_t\ge\alpha L_t(1)$ cofinally is equivalent to $m>0$. It excludes physical energies in $(0,\alpha/43{,}200{,}000)$. |
+| [`three_limit`](../../../lean/physics/yang-mills/CheckThreeReadingsValues.lean) | $\displaystyle t B_t/L_t(1)\to 27m/5$, including $m=0$. The denominator is eventually positive. |
+| [`three_floor`](../../../lean/physics/yang-mills/CheckSpatialFloor.lean) | For every $0\le b<216/5$, eventually $t^2 B_t>b L_t(1)$. |
+| [`three_iff` and `three_gap`](../../../lean/physics/yang-mills/CheckThreeReadingsValues.lean) | Some $\alpha>0$ with $tB_t\ge\alpha L_t(1)$ cofinally is equivalent to $m>0$. It excludes physical energies in $(0,\alpha/43{,}200{,}000)$. |
 
 The order of limits is cutoff first, period second and time last. Cofinal means arbitrarily late times, arbitrarily large periods at each selected time, and arbitrarily fine cutoffs at each selected period. A single simultaneous sequence need not witness this condition. The limit identifies the energy rate, and the earlier [energy estimate](../../../lean/physics/yang-mills/CheckMassRate.lean) bounds the Hamiltonian gap from below.
 
@@ -54,14 +54,14 @@ Choose a positive integer $N$ with $N\varepsilon\ge4$. At a fixed time there is 
 2. The sum of the $N$ detectors therefore has squared norm at most $N\|a\|^2$. [`drift` and `sum_overlap`](../../../lean/math/yang-mills/CheckSpreadScore.lean) control the change of each overlap with $F$ by $\|F-TF\|^2$. All translates use the same box and cutoff.
 3. [`odd_gradient`](../../../lean/math/yang-mills/CheckOddTest.lean) gives $L_t(1)\le N^3(2w)^2 B_t$. Together with $(2w)^2\le Dt$, this supplies the three-reading condition with $\alpha=1/(N^3D)$.
 
-Under the open estimate, [`odd_rate` and `odd_gap`](../../../lean/math/yang-mills/CheckOddTest.lean) imply
+Under the open estimate, [`odd_rate` and `odd_gap`](../../../lean/physics/yang-mills/CheckOddTestValues.lean) imply
 
 $$
 m\ge\frac5{27N^3 D},\qquad
 \operatorname{spec}(H_{\rm phys})\cap\left(0,\frac1{43{,}200{,}000N^3D}\right)=\varnothing .
 $$
 
-Conversely [`capture_vanishes`](../../../lean/math/yang-mills/CheckOddProjection.lean) proves that $m=0$ forces every fixed positive fraction to fail eventually, uniformly over every allowed slab for fixed $D$. The local test is sufficient. The reverse implication from a gap to local capture is unproved.
+Conversely [`capture_vanishes`](../../../lean/physics/yang-mills/CheckOddProjectionValues.lean) proves that $m=0$ forces every fixed positive fraction to fail eventually, uniformly over every allowed slab for fixed $D$. The local test is sufficient. The reverse implication from a gap to local capture is unproved.
 
 ## Why the radial proof stops one power short
 
@@ -96,6 +96,6 @@ The first term measures information lost outside the slab. The second measures t
 
 ## Related tests
 
-The [earlier test](PairedWalls.md) used a time increment and two predictors. For the direct energy insertion [`unit_pair`](../../../lean/math/yang-mills/CheckOnePair.lean) needs an excess $c/\sqrt t$ over half the unrestricted score at a single unit displacement. [`sector_rate_improved`](../../../lean/math/yang-mills/CheckThreeReadings.lean) then gives $m\ge20c^2/27$. [`sector_iff`](../../../lean/math/yang-mills/CheckWallSector.lean), [`fits_iff`](../../../lean/math/yang-mills/CheckSectorScore.lean) and [`peak_trial`](../../../lean/math/yang-mills/CheckSectorTest.lean) eliminate detector optimization for that test. The odd detector proof above changes the support and symmetry conditions and allows any fixed positive fraction.
+The [earlier test](PairedWalls.md) used a time increment and two predictors. For the direct energy insertion [`unit_pair`](../../../lean/math/yang-mills/CheckOnePair.lean) needs an excess $c/\sqrt t$ over half the unrestricted score at a single unit displacement. [`sector_rate_improved`](../../../lean/physics/yang-mills/CheckThreeReadingsValues.lean) then gives $m\ge20c^2/27$. [`sector_iff`](../../../lean/math/yang-mills/CheckWallSector.lean), [`fits_iff`](../../../lean/math/yang-mills/CheckSectorScore.lean) and [`peak_trial`](../../../lean/math/yang-mills/CheckSectorTest.lean) eliminate detector optimization for that test. The odd detector proof above changes the support and symmetry conditions and allows any fixed positive fraction.
 
 The standard checker runs from `lean` with `bash math/yang-mills/check.sh ~/yang-mills-existence`. The scalar sharpness example can be built separately with `lake build math.WilsonFloorExample`.

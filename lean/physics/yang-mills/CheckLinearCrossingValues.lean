@@ -21,6 +21,11 @@ namespace MatchedModel
 variable {G : {g : GaugeGroup // g.IsSimple}} (M : MatchedModel G)
 variable {i : Axis} {n : ℕ}
 
+theorem radial_power (x y : ℝ) (p : 0 < x) (e : x ≤ y) :
+    M.radialData.Y y ≤ (x/y)^6*M.radialData.Y x := by
+  rw [M.radial_excess (p.trans_le e),M.radial_excess p]
+  exact (M.energy_power.choose_spec.2.2 x y p e).2
+
 theorem second_strict (x : ℝ) (p : 0 < x) : 0 < M.radialData.second x :=
   add_pos_of_pos_of_nonneg (M.lap_strict p) (mul_nonneg (by positivity) (M.radialData.down _ p))
 
