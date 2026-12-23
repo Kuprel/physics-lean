@@ -31,6 +31,10 @@ order that perturbation theory suggests. The first version (pushed as 186f0e7d) 
 σ ≤ C λ² exp(C √log(1/λ)), and the second one λ² for d ≥ 4 and λ² log²(1/λ) for d = 3.
 **Neither U18 nor U23 is proved**: there is no lower bound on σ and no continuum limit.
 
+For d = 3 the logarithm in the loop bound is necessary. If G contains the scalars U(1), then
+V(R) ≥ c log(R+1)/(1+Nβ) is known (Glimm–Jaffe 1977, Fröhlich 1979, short proof in Chatterjee,
+arXiv:2602.00436, whose shells of sup distance k also exist on tori). The paper cites this. It is not in Lean.
+
 **Proof idea for the loops.** (1) One step in time: for averages Ψ of ordered products along
 paths, E‖Ψ(x) − Ψ(y)‖² ≤ N(E(1+2λ)^I − 1), where I counts the common edges of
 two random paths. (2) Paths with E I = O(log w + R/w). (3) Comparison of two scales: the drift in

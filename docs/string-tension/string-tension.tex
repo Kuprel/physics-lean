@@ -110,6 +110,11 @@ V(R)\le 2C\lambda(1+\log R)\quad\text{if }d\ge3,\qquad\qquad V(R)\le2C\lambda\qu
 whenever the right side of that theorem at $T=R$ is at most $1/2$. For $G=SU(N)$, $N\ge2$, these are the orders of the Coulomb
 potential with its self-energy in lattice perturbation theory.
 
+If $d=3$ and $G$ contains the scalar matrices $z1$ with $|z|=1$, for example $G=U(N)$, then there is also a lower bound, $V(R)\ge c\,(1+N\beta)^{-1}\log(R+1)$ with a universal constant $c>0$.
+It goes back to Glimm and Jaffe \cite{GJ} and Fr\"ohlich \cite{Frohlich}. Chatterjee \cite{Chatterjee} gave a short direct proof for free boundary conditions, which also works on large tori. So for such $G$
+and $\lambda\le\frac14$ the potential in the range above is of order $\beta^{-1}(1+\log R)$, with constants that depend only on $N$. In particular, the logarithm in Theorem \ref{thm:loops} cannot be removed
+if $d=3$.
+
 \paragraph{What the bound says.}
 The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78}, and $\ell(1,1)=O(\lambda)$
 give $\sigma=O(\lambda)$. In the same way Theorem \ref{thm:loops} alone gives $\sigma=O(\lambda^2)$ for $d\ge4$, from loops of size $1/\lambda$. In dimension two and for $G=U(N)$ or $SU(N)$ this is the true order: in infinite volume the plaquettes are independent, $\sigma=-\log W(1,1)$, and
@@ -671,7 +676,11 @@ infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt
 \item \texttt{WilsonLegs}, \texttt{WilsonReach}, \texttt{WilsonWays}, \texttt{WilsonBox}: the paths in the box and Lemma \ref{lem:boxoverlap}.
 \item \texttt{WilsonTrial}, \texttt{WilsonTour}: Lemma \ref{lem:trial}.
 \end{itemize}
-The files are at \url{https://github.com/Kuprel/quantum/tree/main/lean/math}.
+The files are in the folder \texttt{lean/math} of \url{https://github.com/Kuprel/quantum}. The final statements for $SU(N)$ are in
+\begin{center}
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonSharp.lean}.
+\end{center}
+There the weight is $\exp(-\beta\sum_p(1-\frac1N\re\Tr U_p))$, so that $\lambda=N^2/\beta$.
 
 \section*{AI use}
 
@@ -681,9 +690,12 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 \begin{thebibliography}{99}
 \bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
 \bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380. Formula numbers refer to the preprint MPI-PAE/PTh 16/83.
+\bibitem{Chatterjee} S. Chatterjee, A short proof of confinement in three-dimensional lattice gauge theories with a central $U(1)$, arXiv:2602.00436 (2026), to appear in \emph{Adv. Nonlinear Stud.}
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
+\bibitem{Frohlich} J. Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys. Lett. B} 83 (1979), 195--198.
 \bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, Infrared bounds, phase transitions and continuous symmetry breaking, \emph{Comm. Math. Phys.} 50 (1976), 79--95.
 \bibitem{FS} J. Fr\"ohlich and T. Spencer, Massless phases and symmetry restoration in abelian gauge theories and spin systems, \emph{Comm. Math. Phys.} 83 (1982), 411--454.
+\bibitem{GJ} J. Glimm and A. Jaffe, Quark trapping for lattice $U(1)$ gauge fields, \emph{Phys. Lett. B} 66 (1977), 67--69.
 \bibitem{GM} M. G\"opfert and G. Mack, Proof of confinement of static quarks in 3-dimensional $U(1)$ lattice gauge theory for all values of the coupling constant, \emph{Comm. Math. Phys.} 82 (1982), 545--606.
 \bibitem{Guth} A. H. Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys. Rev. D} 21 (1980), 2291--2307.
 \bibitem{Ito} K. R. Ito, Upper and lower bound for the string tension in the three-dimensional lattice quantum electrodynamics, \emph{Nucl. Phys. B} 205 (1982), 440--448; see also 215 (1983), 136.
