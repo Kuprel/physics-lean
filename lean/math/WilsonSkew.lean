@@ -16,6 +16,7 @@ open Filter Topology MeasureTheory Theory.WilsonTransfer Theory.WilsonLocal Theo
 noncomputable section
 
 section
+variable [Extra]
 variable {G : Type} [Group G] (S : Finset Cell)
 
 theorem fill_mul (u v : S → G) : fill S (u * v) = fill S u * fill S v := by
@@ -29,6 +30,7 @@ theorem fill_here (u : S → G) (e : S) : fill S u e.1 = u e := dif_pos e.2
 end
 
 section
+variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [Fintype N] [DecidableEq N] {R : Colour G N} {ν : Measure G} [IsProbabilityMeasure ν]

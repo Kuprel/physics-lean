@@ -17,7 +17,7 @@ The user asked to continue and to "get to a publishable result". The paper
 draft is `docs/string-tension/string-tension.tex`. It is not about the gap theorem
 of round 8, because that overlaps recent work (see "Prior work" below).
 
-**Theorem (third version, 23 December 2026).** Let λ = N/β ≤ 1/4, with weight exp(−β Σ Re Tr(1 − U_p)).
+**Theorem (upper bounds, third version, 23 December 2026).** Let λ = N/β ≤ 1/4, with weight exp(−β Σ Re Tr(1 − U_p)).
 For every closed G ⊂ U(N) and every limit of cubic periodic tori:
 
 - d ≥ 4: σ ≤ C_d λ^(d−1), and R × T loops with T ≤ R satisfy 1 − W ≤ C λ R;
@@ -26,14 +26,21 @@ For every closed G ⊂ U(N) and every limit of cubic periodic tori:
 Both bounds for σ follow from the **box theorem**: σ ≤ 10(d−1)λ/w^(d−2) for every w ≥ 1 with
 250(d−1)(w+1)λ ≤ 1 and 4(d²−d−1)²(1 − W(w+1,w+1)) ≤ 1.
 
-The classical bound is O(λ). For SU(N) in d = 3 the expected order is λ². The loop bounds have the
-order that perturbation theory suggests. The first version (pushed as 186f0e7d) had
+**Theorem (sharp loop bounds, fourth version, 23 December 2026).** For G = U(N), and for SU(N) with N ≥ 2, with
+constants that do not depend on N, for all β > 0 and 1 ≤ T ≤ R:
+
+- d ≥ 4: 1 − W ≥ (c/d) min(1, λR); d = 3: 1 − W ≥ c min(1, λR(1 + log T));
+- d ≥ 3: W(R,T)² ≤ (1 + λ/(4(d−1)))^(−T), so V(R) ≥ λ/(16(d−1)) for λ ≤ 1/4 and all R;
+- if the loops of the box theorem satisfy its condition, then λ(w+1) ≤ (d−1)/12, and λ(w+1) log(1/λ) ≤ 56 for
+  d = 3. So the box theorem cannot give better powers, and for d = 3 it cannot give a bound without the logarithm.
+
+The classical bound is O(λ). For SU(N) in d = 3 the expected order is λ². The first version (pushed as 186f0e7d) had
 σ ≤ C λ² exp(C √log(1/λ)), and the second one λ² for d ≥ 4 and λ² log²(1/λ) for d = 3.
 **Neither U18 nor U23 is proved**: there is no lower bound on σ and no continuum limit.
 
-For d = 3 the logarithm in the loop bound is necessary. If G contains the scalars U(1), then
-V(R) ≥ c log(R+1)/(1+Nβ) is known (Glimm–Jaffe 1977, Fröhlich 1979, short proof in Chatterjee,
-arXiv:2602.00436, whose shells of sup distance k also exist on tori). The paper cites this. It is not in Lean.
+If d = 3 and G contains the scalars U(1), then V(R) ≥ c log(R+1)/(1+Nβ) is known (Glimm–Jaffe 1977, Fröhlich 1979,
+short proof in Chatterjee, arXiv:2602.00436). The paper cites this. It is not in Lean. For SU(N) we have the logarithm
+for loops, but not for V(R).
 
 **Proof idea for the loops.** (1) One step in time: for averages Ψ of ordered products along
 paths, E‖Ψ(x) − Ψ(y)‖² ≤ N(E(1+2λ)^I − 1), where I counts the common edges of
@@ -52,6 +59,14 @@ n = w^(d−2) sites of a cross section to any other, so two lines share only O(w
 transfer operator along the string for two lines in neighbouring slices, with norm μ, and B̃ the same with
 common noise. Then ⟨1,B̃^M 1⟩ ≤ K(μ+3δ)^M with δ = O(λw/n), and with (5) μ ≤ e^(−σ(w+1))(μ+3δ).
 A trial state shows μ ≥ 3/4. So σ(w+1) ≤ 4δ.
+
+**Proof idea for the sharp loop bounds.** (7) Multiply the time-like links of one step j on the right by
+V⁻¹exp(t a X_k)V, with an orthonormal family X_k in the Lie algebra, ΣX_k*X_k = κN. The frames V read only spatial links and
+later time-like links, so scores of different steps are orthogonal. If a = 1 on one side of the loop and 0 on the other,
+the loop is multiplied by exp(tX_k). (8) d ≥ 3, only the links of the loop: insert (K − F_j)/(K + κN), F_j = Σ_k f_jk X_k,
+after the loop for every j. Each factor has mean square ≤ K/(K + κN), and the product gives the exponential decay.
+(9) d = 3: all links within the distance M move, a is logarithmic, and V runs along a comb in the next slice. The
+Cramér–Rao inequality gives κλ T H_M W² ≤ 196 (1 − W²) if 8λM⁴ ≤ 1.
 
 **Everything is proved in Lean, in every dimension**, for every `Limit R ν β P` (l = N²/β in the
 convention of the library, so l = λ): the box theorem is `Limit.tension_width`, the bounds for σ are
@@ -89,14 +104,21 @@ convention of the library, so l = λ): the box theorem is `Limit.tension_width`,
 | `WilsonLoom`, `WilsonWeave`, `WilsonStrip`, `WilsonString`, `WilsonGrowth`, `WilsonForce` | Any family of routes between two cross sections. `Loom.tension_le`: σ r ≤ 4δ. |
 | `WilsonLegs`, `WilsonReach`, `WilsonWays`, `WilsonBox`, `WilsonTrial`, `WilsonTour` | The routes in a box, their overlap, and the trial state. |
 | `WilsonBreadth`, `WilsonSharp` | `Limit.tension_width`, then the powers of λ. |
+| `WilsonGenerators`, `UnitaryGenerators` | `Generators R K C`: orthonormal directions with the Casimir sum C. `bend_le`: the second derivative of a plaquette. The directions for SU(n) (`special`, C = n − 1) and U(n) (`unitary`, C = n). |
+| `WilsonScore`, `WilsonResponse` | Integration by parts for one step, orthogonal steps, and the inequality for the mean of the loop (`response`). |
+| `WilsonLoopBound`, `LogarithmicCutoff`, `WilsonPlaneFrames` | `single` (links of the loop only), the cutoff, and `plane` (the logarithm for d = 3). |
+| `WilsonTower`, `WilsonLoopDecay` | `Tower.tower_bound`: the product over all steps. `decay`: exponential decay for all β > 0. `decay_of` allows second derivatives that depend on the spatial links. |
+| `WilsonTwoSided`, `WilsonPotential`, `WilsonNear` | `Limit.two_sided_plane`, `Limit.two_sided`; the static potential; `Limit.near_side`, `Limit.near_plane` (how wide the boxes can be). |
 
 The modules are imported in `lean/math/All.lean`. `lean/checks/CheckWilsonTension.lean`,
 `lean/checks/CheckWilsonPerimeter.lean` and `lean/checks/CheckWilsonSharp.lean` spell out the definitions,
 state the results for SU(n) and print the axioms (`Final.sharp_three`, `Final.sharp_four`, `Final.sharp`,
-`Final.wide` in the last one).
+`Final.wide` in the last one). `lean/checks/CheckWilsonTwoSided.lean` does this for the sharp loop bounds, the
+potential and the box widths, for SU(n) and U(n).
 All changed and new files compile with warnings as errors. Every module of `lean/math` above the
 changed base and 180 of the check files that use the lattice were recompiled after commit e35a5aeb, without
-an error. `release.py` was not run, and nothing was added to `results.tsv` or `evidence.tsv`.
+an error. The modules of the fourth version and the modules that use the changed `WilsonSkew` pass in the same way.
+`release.py` was not run, and nothing was added to `results.tsv` or `evidence.tsv`.
 
 **Prior work found in this round.** The gap closing (round 8) is not new in
 substance for d = 4: Rémondière (Zenodo 24157182, SU(2)), Boiko (Zenodo
@@ -114,16 +136,21 @@ Villain action, exponentially small (abstract read only). The paper draft says a
 
 **Next steps, in order.**
 
-1. The paper compiles (18 pages, tectonic) and has its author line and AI-use section since
+1. The paper compiles (22 pages, tectonic) and has its author line and AI-use section since
    186f0e7d. The arXiv submission is in the user's hands. Send no emails about it without the
    user's go-ahead.
-2. Any copy of the paper from before 23 December 2026 has weaker bounds. Use the current file.
-3. Optional: remove the last logarithm for d = 3, and the round 8 result for
-   `wilsonLaw` in `CheckLatticeMass`.
+2. Any copy of the paper without Theorem 2 (sharp loop bounds) is older. Use the current file.
+3. Optional: remove the last logarithm for d = 3 (below), the logarithm in V(R) for SU(N) and d = 3, and the round 8
+   result for `wilsonLaw` in `CheckLatticeMass`.
+
+**The logarithm in V(R) for SU(N), d = 3 (hand sketch, not proved).** Use `decay_of` with the comb frames. Its bound is
+the mean of Π_j J_j/(J_j + κλ), where J_j depends on the spatial links of the slice j + 1. For typical links J_j ≤ C/log M. The slices with
+rough links need a bound of the kind E exp(s Σ_j cost(p + j e₀)) ≤ (1 − s)^(−N²T) for one spatial plaquette in T slices,
+from Gaussian domination. This should give V(R) ≥ cκλ(1 + log min(R, 1/(Nλ))).
 
 **The last logarithm for d = 3 (open).** It comes from the condition on the box: loops of size w have a
 mean near 1 only for w ≤ c/(λ log(1/λ)), because the self-energy of a thin line grows with the
-logarithm of its length. Notes on what does not work:
+logarithm of its length. For U(N) and SU(N) this is now a theorem (`Limit.near_plane`). Notes on what does not work:
 
 - *Obstruction.* Let W₀ be the rectangular loops of the Gaussian U(1) field on ℤ³ and s = c λ² log²(1/λ).
   W = W₀ exp(−sRT) is symmetric, has reflection positivity in both directions, and satisfies the

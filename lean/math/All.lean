@@ -2700,6 +2700,7 @@ import math.LocalVacuumCyclicity
 import math.LocalVariation
 import math.LocalizedEntropy
 import math.Locc
+import math.LogarithmicCutoff
 import math.LogarithmicPole
 import math.LogarithmicTail
 import math.LoopAnchors
@@ -4573,6 +4574,7 @@ import math.UniformGreen
 import math.UnitaryActions
 import math.UnitaryContinuity
 import math.UnitaryEcho
+import math.UnitaryGenerators
 import math.UnitaryLifts
 import math.UnitarySchur
 import math.Universal
@@ -4835,6 +4837,7 @@ import math.WilsonFrobenius
 import math.WilsonGasExchange
 import math.WilsonGauge
 import math.WilsonGaussian
+import math.WilsonGenerators
 import math.WilsonGluing
 import math.WilsonGram
 import math.WilsonGrowth
@@ -4860,6 +4863,8 @@ import math.WilsonLimits
 import math.WilsonLinks
 import math.WilsonLocalization
 import math.WilsonLoom
+import math.WilsonLoopBound
+import math.WilsonLoopDecay
 import math.WilsonMarginal
 import math.WilsonMarkedExchange
 import math.WilsonMass
@@ -4870,6 +4875,7 @@ import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
 import math.WilsonMoves
+import math.WilsonNear
 import math.WilsonNoise
 import math.WilsonNull
 import math.WilsonOmissions
@@ -4890,10 +4896,12 @@ import math.WilsonPenalty
 import math.WilsonPerimeter
 import math.WilsonPlanar
 import math.WilsonPlaneFit
+import math.WilsonPlaneFrames
 import math.WilsonPlaneProduct
 import math.WilsonPlaquette
 import math.WilsonPolarization
 import math.WilsonPositive
+import math.WilsonPotential
 import math.WilsonPower
 import math.WilsonPowerBarrier
 import math.WilsonPrediction
@@ -4915,6 +4923,7 @@ import math.WilsonRegions
 import math.WilsonRemainderRate
 import math.WilsonReplica
 import math.WilsonResampling
+import math.WilsonResponse
 import math.WilsonRestoration
 import math.WilsonRigidity
 import math.WilsonRough
@@ -4923,6 +4932,7 @@ import math.WilsonSandwich
 import math.WilsonScaleLog
 import math.WilsonScaleStep
 import math.WilsonScaleSum
+import math.WilsonScore
 import math.WilsonSector
 import math.WilsonSeed
 import math.WilsonSelection
@@ -4954,12 +4964,14 @@ import math.WilsonTiles
 import math.WilsonTilts
 import math.WilsonTime
 import math.WilsonTour
+import math.WilsonTower
 import math.WilsonTrain
 import math.WilsonTransverse
 import math.WilsonTrial
 import math.WilsonTube
 import math.WilsonTurning
 import math.WilsonTwoScales
+import math.WilsonTwoSided
 import math.WilsonUltraviolet
 import math.WilsonVacuum
 import math.WilsonVacuumAxes

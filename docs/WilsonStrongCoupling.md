@@ -360,14 +360,25 @@ Loops with sides \(1\le T\le R\) satisfy
 with one absolute constant \(C\).
 The paper is the draft [string-tension.tex](string-tension/string-tension.tex).
 
+For U(N), and for SU(N) with \(N\ge2\), the loop bounds are sharp up to constants that do not depend on \(N\).
+For all \(\beta>0\) and \(1\le T\le R\):
+
+- \(1-W(R,T)\ge c\min(1,\lambda R(1+\log T))\) in dimension three;
+- \(1-W(R,T)\ge\frac cd\min(1,\lambda R)\) in every dimension \(d\ge4\);
+- \(W(R,T)^2\le\bigl(1+\frac{\lambda}{4(d-1)}\bigr)^{-T}\) in every dimension \(d\ge3\).
+
+So the static potential \(V(R)\) is at least \(\lambda/(16(d-1))\) at every distance. For \(d\ge4\) it is
+of order \(\lambda\) up to distances of order \(1/\lambda\).
+
 The bounds for \(\sigma\) come from a theorem about a string that spreads over a box. Let
 \(250(d-1)(w+1)\lambda\le1\), and let the \((w+1)\times(w+1)\) loop satisfy
 \(4(d^2-d-1)^2(1-W(w+1,w+1))\le1\). Then \(\sigma\le10(d-1)\lambda/w^{d-2}\).
 The electric flux of the string is spread over a cross section with \(w^{d-2}\) sites, and its
 energy per unit length is that much smaller. The loop bounds allow \(w\) of order \(1/\lambda\), up to the
-logarithm in dimension three.
+logarithm in dimension three. For U(N) and SU(N) larger boxes do not satisfy the condition on the loops, so
+this theorem cannot give better bounds for \(\sigma\).
 
-All of this is proved in Lean, for every compact group with a
+All of this is proved in Lean. The upper bounds for \(\sigma\) and \(1-W\) hold for every compact group with a
 continuous unitary representation of dimension \(N\) and for every infinite-volume limit of cubic tori:
 
 - all mean Wilson loops are positive for \(\lambda\le1/4\) (`Limit.mean_pos`);
@@ -387,24 +398,40 @@ continuous unitary representation of dimension \(N\) and for every infinite-volu
   \(\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)\) for \(d=3\) (`Limit.tension_plane`) and
   \(\sigma\le7\cdot10^{21}\lambda^3\) for \(d=4\) (`Limit.tension_cube`).
 
+The sharp bounds hold for every group with orthonormal skew-Hermitian matrices \(X_k\) in its Lie algebra for
+which \(\sum_kX_k^*X_k\) is a positive scalar (`Generators` in
+[`WilsonGenerators`](../lean/math/WilsonGenerators.lean)). The matrices for U(N) and SU(N) are in
+[`UnitaryGenerators`](../lean/math/UnitaryGenerators.lean). The proof moves the time-like links near one side of
+the loop, one time step after the other, and integrates by parts:
+
+- the two-sided bounds for loops (`Limit.two_sided` for \(d\ge4\) and `Limit.two_sided_plane` for \(d=3\) in
+  [`WilsonTwoSided`](../lean/math/WilsonTwoSided.lean));
+- the exponential decay in \(T\) for all loops and all \(\beta>0\) (`decay` in
+  [`WilsonLoopDecay`](../lean/math/WilsonLoopDecay.lean));
+- the bounds for the static potential ([`WilsonPotential`](../lean/math/WilsonPotential.lean));
+- the largest possible boxes (`Limit.near_side` and `Limit.near_plane` in
+  [`WilsonNear`](../lean/math/WilsonNear.lean)).
+
 In Lean the weight is \(\exp(-\beta\sum_p(1-\operatorname{Re}\operatorname{tr}\rho(U_p)/N))\), so
 \(\lambda=N^2/\beta\) there. The dimension is \(D+3\), where \(D\) is the instance argument
 `Extra.D`. Its default value is 1, so statements without the variable `[Extra]` are about four
 dimensions. `[Deep]` means \(D>0\). The checks are
 [`CheckWilsonSharp`](../lean/checks/CheckWilsonSharp.lean) for \(\sigma\) and
 [`CheckWilsonPerimeter`](../lean/checks/CheckWilsonPerimeter.lean) for the loops, with the statements for SU(n)
-and an explicit dimension. Two earlier and weaker bounds for \(\sigma\) are still in the library, in
+and an explicit dimension. [`CheckWilsonTwoSided`](../lean/checks/CheckWilsonTwoSided.lean) has the sharp
+bounds for SU(n) and U(n). Two earlier and weaker bounds for \(\sigma\) are still in the library, in
 `WilsonPerimeter` (\(\lambda^2\) and \(\lambda^2\log^2(1/\lambda)\)) and in
 [`WilsonWeakTension`](../lean/math/WilsonWeakTension.lean).
 
-The bounds say nothing from below, and nothing about a continuum limit. For SU(N) the order
+There is no lower bound for \(\sigma\), and nothing about a continuum limit. For SU(N) the order
 \(\lambda^2\) is expected in three dimensions, so there only the logarithm is too much. In four
 dimensions the true string tension of SU(N) is expected to be exponentially small.
 
 We found no earlier proof of the bounds. Borgs and Seiler (Comm. Math. Phys. 91, 1983) prove
 deconfinement for up to a constant times \(1/\lambda\) time layers, with the same factor
 \((1+2\lambda)^{L}-1\) for a straight line. Their inequalities between string tensions bound
-\(\sigma\) only from below. For U(1) in three dimensions with the Villain action, Ito (Nucl.
+\(\sigma\) only from below. Simon and Yaffe (Phys. Lett. B 115, 1982) proved upper bounds for loops by a
+perimeter law. For U(1) in three dimensions with the Villain action, Ito (Nucl.
 Phys. B 205, 1982) has a much smaller upper bound. For U(1) in four dimensions \(\sigma=0\) at weak
 coupling (Guth 1980, Fröhlich and Spencer 1982).
 

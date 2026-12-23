@@ -34,7 +34,8 @@ for $\lambda\le\frac14$, with constants which do not depend on $N$ and $G$. Boun
 the plaquette gives only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order.
 The reason for the power $d-1$ is that a string can spread. We show that $\sigma\le10(d-1)\lambda/w^{d-2}$ for every $w\le c_d/\lambda$ such that $(w+1)\times(w+1)$ Wilson
 loops are close to $1$. We also show that for $1\le T\le R$ the normalised $R\times T$ Wilson loop is at least $1-C\lambda R$ if $d\ge4$, and at least
-$1-C\lambda R(1+\log T)$ if $d=3$, so that $w$ can be chosen of order $1/\lambda$, up to a logarithm if $d=3$. The proofs combine a reflection positivity inequality for averages of parallel
+$1-C\lambda R(1+\log T)$ if $d=3$, so that $w$ can be chosen of order $1/\lambda$, up to a logarithm if $d=3$. For $G=U(N)$ and for $G=SU(N)$, $N\ge2$, we prove upper bounds for loops which show that these two estimates are sharp,
+up to constants which do not depend on $N$. The proofs combine a reflection positivity inequality for averages of parallel
 transports in neighbouring time slices with families of lattice paths with small overlap. All theorems have
 been checked in Lean, in every dimension.
 \end{abstract}
@@ -74,8 +75,20 @@ $\beta>0$, all $P$ as above and all integers $1\le T\le R$,
 \]
 \end{theorem}
 
+For the groups $U(N)$ and $SU(N)$ these bounds are sharp, up to constants which do not depend on $N$.
+
+\begin{theorem}\label{thm:sharp}
+Let $G=U(N)$ with $N\ge1$, or $G=SU(N)$ with $N\ge2$. There is a universal constant $c>0$ such that for all $\beta>0$, all $P$ as above and all integers $1\le T\le R$,
+\[
+\ell(R,T)\ge c\,\min\Big(1,\frac N\beta\,R\,(1+\log T)\Big)\quad\text{if }d=3,\qquad\qquad
+\ell(R,T)\ge\frac cd\,\min\Big(1,\frac N\beta\,R\Big)\quad\text{if }d\ge4 .
+\]
+\end{theorem}
+
+The following theorem bounds the string tension in terms of the largest loops which are close to $1$.
+
 \begin{theorem}\label{thm:box}
-Let $w\ge1$ be an integer. In the same generality, if
+Let $w\ge1$ be an integer. In the generality of Theorem \ref{thm:loops}, if
 \begin{equation}\label{eq:box}
 250\,(d-1)(w+1)\lambda\le1\qquad\text{and}\qquad 4\,(d^2-d-1)^2\,\ell(w+1,w+1)\le1,
 \end{equation}
@@ -90,7 +103,7 @@ cross section with $w^{d-2}$ sites. The electric energy per unit length is then 
 along different paths in the box are almost equal, so that their average is not small.
 
 \begin{theorem}\label{thm:sigma}
-There are constants $C$ and $C_d$ such that, in the same generality, if $\lambda=N/\beta\le\frac14$ then
+There are constants $C$ and $C_d$ such that, in the generality of Theorem \ref{thm:loops}, if $\lambda=N/\beta\le\frac14$ then
 \[
 \sigma\le C\lambda^2\log(1/\lambda)\quad\text{if }d=3,\qquad\qquad \sigma\le C_d\,\lambda^{d-1}\quad\text{if }d\ge4 .
 \]
@@ -108,12 +121,15 @@ $V(R)$ is at most $-\frac1R\log W(R,R)$. So Theorem \ref{thm:loops} gives
 V(R)\le 2C\lambda(1+\log R)\quad\text{if }d\ge3,\qquad\qquad V(R)\le2C\lambda\quad\text{if }d\ge4,
 \]
 whenever the right side of that theorem at $T=R$ is at most $1/2$. For $G=SU(N)$, $N\ge2$, these are the orders of the Coulomb
-potential with its self-energy in lattice perturbation theory.
+potential with its self-energy in lattice perturbation theory. In the other direction, for $G=U(N)$ and for $G=SU(N)$, $N\ge2$, Proposition \ref{prop:perimeter} below gives
+\begin{equation}\label{eq:potential}
+V(R)\ge\frac{\lambda}{16(d-1)}\qquad\text{for all }d\ge3,\ R\ge1\text{ and }\lambda\le\tfrac14 .
+\end{equation}
+So for these groups and $d\ge4$ the potential is of order $\lambda$ up to distances of order $1/\lambda$.
 
-If $d=3$ and $G$ contains the scalar matrices $z1$ with $|z|=1$, for example $G=U(N)$, then there is also a lower bound, $V(R)\ge c\,(1+N\beta)^{-1}\log(R+1)$ with a universal constant $c>0$.
+If $d=3$ and $G$ contains the scalar matrices $z1$ with $|z|=1$, for example $G=U(N)$, then there is also a lower bound with a logarithm, $V(R)\ge c\,(1+N\beta)^{-1}\log(R+1)$ with a universal constant $c>0$.
 It goes back to Glimm and Jaffe \cite{GJ} and Fr\"ohlich \cite{Frohlich}. Chatterjee \cite{Chatterjee} gave a short direct proof for free boundary conditions, which also works on large tori. So for such $G$
-and $\lambda\le\frac14$ the potential in the range above is of order $\beta^{-1}(1+\log R)$, with constants that depend only on $N$. In particular, the logarithm in Theorem \ref{thm:loops} cannot be removed
-if $d=3$.
+and $\lambda\le\frac14$ the potential in the range above is of order $\beta^{-1}(1+\log R)$, with constants that depend only on $N$. For $SU(N)$ and $d=3$ we have the logarithm only in Theorem \ref{thm:sharp}, so for loops, and not for $V(R)$.
 
 \paragraph{What the bound says.}
 The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78}, and $\ell(1,1)=O(\lambda)$
@@ -122,7 +138,8 @@ this is of order $\lambda$ as $\beta\to\infty$. So the restriction $d\ge3$ is ne
 dimension of a mass, and the string tension in lattice units is expected to be of order $\lambda^2$ (see \cite{KKN} for
 an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to the factor $\log(1/\lambda)$,
 with the expected dependence on $N$. In other cases Theorem \ref{thm:sigma} is not sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$, and for $d\ge5$ one expects $\sigma=0$ at weak coupling. The power $d-1$ comes from the self-energy of a thin line, which is of order $\lambda$ per unit length: transports over distances much larger
-than $1/\lambda$ are not almost equal, and Theorem \ref{thm:box} does not apply. For $d=3$ this self-energy grows logarithmically with the length. This is the logarithm in Theorems \ref{thm:loops} and \ref{thm:sigma}. For
+than $1/\lambda$ are not almost equal, and Theorem \ref{thm:box} does not apply. For $d=3$ this self-energy grows logarithmically with the length. This is the logarithm in Theorems \ref{thm:loops} and \ref{thm:sigma}. By Corollary \ref{cor:narrow} below, Theorem \ref{thm:box} cannot give
+a better power of $\lambda$ for $U(N)$ and $SU(N)$, $N\ge2$, and if $d=3$ it cannot give a bound without the logarithm. For
 $G=U(1)$ and $d=3$ an exponentially small $\sigma$ is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
 expects $\sigma=0$ at weak coupling. We prove no lower bound on $\sigma$ and nothing about a continuum limit.
 
@@ -132,12 +149,15 @@ introduced in \cite{FSS,DLS}. Borgs and Seiler \cite{BS} proved them for Polyako
 satisfies $(1+2\lambda)^{L_0}\le1+c_k$, so for $L_0$ up to a constant times $1/\lambda$. Their bound contains the factor $(1+2\lambda)^{L_0}-1$ \cite[(III.59)]{BS}, which is also the factor for a straight line in \eqref{eq:straight} below, and it
 comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, the comparison of scales in Proposition \ref{prop:compare}, and the use of open lines at zero temperature. For $U(1)$ in four dimensions $\sigma=0$ at weak coupling \cite{Guth,FS}.
 
+Simon and Yaffe \cite{SY} proved upper bounds on Wilson loops by a perimeter law, see also Chatterjee \cite{Chatterjee21}. Proposition \ref{prop:perimeter} is a bound of this kind with an explicit constant. The logarithm in Theorem \ref{thm:sharp} comes from the mechanism of Mermin and Wagner \cite{MW}, which was also used in
+\cite{Chatterjee} for groups with a central $U(1)$.
+
 Borgs and Seiler also compare string tensions. For the tensions of 't~Hooft and Polyakov at inverse temperature $b$ they prove $\sigma_{\mathrm{tH}}(b)\le\sigma_{\mathrm P}(b)$, and at zero temperature $\sigma_{\mathrm P}(\infty)\le\sigma$
 \cite[(II.48), (II.50)]{BS}. The second inequality bounds $\sigma$ from below, so deconfinement gives no upper bound on $\sigma$ in this way. If one assumes that $\sigma$ is of the order of the square of the
 deconfinement temperature, their theorem suggests $\sigma=O(\lambda^2)$ for $d\ge4$. We know of no proof along these lines.
 
 Averaging over paths with few intersections is a standard device in probability \cite{BPP}.
-We have not found Theorems \ref{thm:loops}, \ref{thm:box} and \ref{thm:sigma} in the literature.
+We have not found Theorems \ref{thm:loops}--\ref{thm:sigma} in the literature.
 
 \section{Two facts from reflection positivity}\label{sec:rp}
 
@@ -437,7 +457,7 @@ Theorem \ref{thm:loops} for $d\ge4$ follows from Proposition \ref{prop:const} an
 
 \begin{remark}
 For $d=3$ the sum of the costs of all scales is $\sum_j\frac1{NR}D_{A_{2^j}}(2^{j+1})$, and each scale contributes a constant times $\lambda$. This is the logarithm in Theorem \ref{thm:loops}. For $d\ge4$ the paths at the scale $w=4^K$ are spread over $8^K$ lines instead of $4^K$, and the costs have a finite
-sum. For $G=SU(N)$ perturbation theory suggests that both bounds in Theorem \ref{thm:loops} have the right order as long as they are small.
+sum.
 \end{remark}
 
 \section{Every string has at least the energy of a straight string}\label{sec:string}
@@ -639,10 +659,137 @@ and Lemma \ref{lem:mu} gives $\mu\le e^{-\sigma r}(\mu+3\delta)$. So $e^{\sigma 
 The first condition in \eqref{eq:box} controls the noise in one block, and the second is used only for $\mu\ge\frac34$. For $w\gg1/\lambda$ we expect that $\mu$ decreases exponentially with $w$, because each line in the box has a self-energy of order $\lambda$ per unit length. A better bound for $d\ge4$ along these lines needs estimates of the noise relative to $\mu$.
 \end{remark}
 
+\section{The bounds for loops are sharp}\label{sec:sharp}
+
+We prove Theorem \ref{thm:sharp}. Let $X_1,\dots,X_m$ be the matrices $(E_{kl}-E_{lk})/\sqrt2$ and $i(E_{kl}+E_{lk})/\sqrt2$ with $k<l$, and if $G=U(N)$ also the matrices $iE_{kk}$.
+They are skew-Hermitian, they lie in the Lie algebra of $G$, they are orthonormal for the real inner product $\re\Tr X^*Y$, and
+\begin{equation}\label{eq:casimir}
+\sum_kX_k^*X_k=\kappa N\cdot1\qquad\text{with }\kappa=1\text{ for }U(N)\text{ and }\kappa=1-\tfrac1N\ge\tfrac12\text{ for }SU(N) .
+\end{equation}
+So $\sum_k\norm{X_kY}^2=\sum_k\norm{YX_k}^2=\kappa N\norm Y^2$ for all $Y\in M_N(\C)$.
+
+\paragraph{Moving the links of one time step.} Let $R,T\ge1$, and let the sides of the loop $\partial(R\times T)$ in the direction $e_0$ lie over the points $0$ and $Re_1$ of space. For $0\le j<T$
+and a point $y$ of space let $g_j(y)$ be the link from $(j,y)$ to $(j+1,y)$. Fix a real function $a$ with finite support on space, with $a(0)=1$ and $a(Re_1)=0$, and matrices $V_j(y)\in G$ which are functions of finitely many spatial links and time-like links of the steps after $j$, such that
+$V_j(0)$ is the transport from $(T,0)$ straight down to $(j+1,0)$. Let $\varphi_{jk}^t$ be the map which replaces $g_j(y)$ by
+\[
+g_j(y)\,V_j(y)^{-1}e^{ta(y)X_k}V_j(y)
+\]
+for all $y$ and leaves all other links unchanged. For given $j$ and $k$ these maps form a one-parameter group, and they preserve the product of the Haar measures. Let $D_{jk}$ be the derivative along $\varphi_{jk}^t$ at $t=0$, let $S=\beta\sum_p\re\Tr(1-U_p)$ and $f_{jk}=D_{jk}S$. Only the finitely many plaquettes which contain a moving link contribute to $f_{jk}$.
+We use the following facts, where $F$ is a smooth function of finitely many links.
+\begin{itemize}
+\item[(L1)] $\E D_{jk}F=\E f_{jk}F$. This holds on large tori, because there $\int(F\circ\varphi_{jk}^t)\,e^{-S\circ\varphi_{jk}^t}$ does not depend on $t$, and hence for $P$. In particular $\E f_{jk}=0$ and $\E f_{jk}f_{jl}=\E D_{jk}f_{jl}$.
+\item[(L2)] Let $U$ be the holonomy of the loop, read from the site $(T,0)$, so that it ends with $g_0(0)g_1(0)\cdots g_{T-1}(0)$. Since $V_j(0)^{-1}=g_{j+1}(0)\cdots g_{T-1}(0)$, we have $U\circ\varphi_{jk}^t=Ue^{tX_k}$ and $D_{jk}U=UX_k$.
+\item[(L3)] If $i<j$, then $f_{jl}$ does not depend on the links $g_i$. So $D_{ik}f_{jl}=0$, and $\E f_{ik}f_{jl}=0$ by (L1).
+\item[(L4)] Let $p$ be the plaquette over the spatial edge from $y$ to $y'$ in the step $j$, and let $u$ be the link from $(j+1,y)$ to $(j+1,y')$. Then $\re\Tr U_p\circ\varphi^t_{jk}=\re\Tr e^{ta(y)X_k}Ae^{-ta(y')X_k}B$ with $A=V_j(y)uV_j(y')^{-1}$ and some $B\in G$, and $AB$ is conjugate to $U_p$.
+\end{itemize}
+
+\begin{proposition}\label{prop:perimeter}
+Let $d\ge3$, $\beta>0$, $R\ge1$ and $T\ge0$. Then
+\[
+W(R,T)^2\le\Big(1+\frac{\kappa\lambda}{2(d-1)}\Big)^{-T} .
+\]
+\end{proposition}
+\begin{proof}
+Let $a(y)=0$ for $y\ne0$, so that only the links of the loop move. Put $F_j=\sum_kf_{jk}X_k$, $K=2(d-1)\beta$ and $A_j=(K-F_j)/(K+\kappa N)$. Let $B$ be a smooth function with values in $M_N(\C)$ and $D_{jk}B=0$ for all $k$. By (L1), (L2) and \eqref{eq:casimir}
+\[
+\E\re\Tr UF_jB=\sum_k\E\re\Tr(D_{jk}U)X_kB=\E\re\Tr U\sum_kX_k^2B=-\kappa N\,\E\re\Tr UB ,
+\]
+and therefore
+\begin{equation}\label{eq:insert}
+\E\re\Tr UA_jB=\E\re\Tr UB .
+\end{equation}
+Moreover
+\[
+\E\norm{F_jB}^2=\sum_{k,l}\E f_{jk}f_{jl}\re\Tr(X_kB)^*X_lB=\sum_{k,l}\E(D_{jk}f_{jl})\re\Tr(X_kB)^*X_lB .
+\]
+The link $g_j(0)$ lies in $2(d-1)$ plaquettes. By (L4) each of them contributes $\beta\re\Tr X_k^*X_lZ$ or $\beta\re\Tr X_l^*X_kZ$ to $D_{jk}f_{jl}$, with a unitary matrix $Z$. Let $(E_i)$ be an orthonormal basis of the real space $M_N(\C)$ and put $Z_i=\sum_k(\re\Tr E_i^*X_kB)X_k$. Then
+\[
+\sum_{k,l}\re\Tr(X_kB)^*X_lB\,\re\Tr X_k^*X_lZ=\sum_i\re\Tr Z_i^*Z_iZ\le\sum_i\norm{Z_i}^2=\sum_k\norm{X_kB}^2=\kappa N\norm B^2 .
+\]
+So $\E\norm{F_jB}^2\le K\kappa N\,\E\norm B^2$. Since $F_j$ is skew-Hermitian, $\norm{(K-F_j)B}^2=K^2\norm B^2+\norm{F_jB}^2$, and
+\begin{equation}\label{eq:shrink}
+\E\norm{A_jB}^2\le\frac K{K+\kappa N}\,\E\norm B^2 .
+\end{equation}
+By (L3) we can apply \eqref{eq:insert} and \eqref{eq:shrink} to $B=A_{j+1}A_{j+2}\cdots A_{T-1}$, for $j=T-1,\dots,1,0$. This gives
+\[
+\big(N\,W(R,T)\big)^2=\big(\E\re\Tr UA_0A_1\cdots A_{T-1}\big)^2\le\E\norm U^2\;\E\norm{A_0A_1\cdots A_{T-1}}^2\le N^2\Big(\frac K{K+\kappa N}\Big)^T ,
+\]
+and $\kappa N/K=\kappa\lambda/(2(d-1))$.
+\end{proof}
+
+For $d=3$ we let all time-like links of one step within a certain distance of the loop move, with a function $a$ which decreases logarithmically. This costs little energy, as in the theorem of Mermin and Wagner \cite{MW}. As $G$ is not abelian, the direction $X_k$ has to be transported to the other points. This
+is the purpose of the matrices $V_j(y)$. Different transports differ by the holonomies of thin loops, and these are close to $1$ by \eqref{eq:straight}.
+
+\begin{proposition}\label{prop:planar}
+Let $d=3$ and $R,T\ge1$. Let $M\ge1$ be an integer with $M\le R$ and $8\lambda M^4\le1$, and let $H_M=1+\frac12+\dots+\frac1M$. Then
+\[
+\kappa\lambda\,T\,H_M\,W(R,T)^2\le196\,\big(1-W(R,T)^2\big) .
+\]
+\end{proposition}
+\begin{proof}
+Let $|y|=\max(|y_1|,|y_2|)$ and $a(y)=\max(0,1-H_{|y|}/H_M)$, where $H_0=0$. Then $a(Re_1)=0$ because $M\le R$. For $|y|\le M$ let $c_j(y)$ be the transport in the slice $x_0=j+1$ from the corner $(-M,-M)$ to $y$, first in the direction $e_1$ and then in the direction $e_2$, and let
+$V_j(y)=V_j(0)c_j(0)^{-1}c_j(y)$. The other $V_j(y)$ do not matter, because $a(y)=0$ for $|y|\ge M$.
+
+\emph{The mean of the loop.} Put $f_k=\sum_jf_{jk}$ and $W_0=\E U$. By (L1) and (L2) we have $\E f_k(U-W_0)=\E f_kU=TW_0X_k$. Multiply by $X_k^*$, take the real part of the trace and sum over $k$. By \eqref{eq:casimir}, the Cauchy--Schwarz inequality, Bessel's inequality and (L3)
+\[
+T\kappa N\re\Tr W_0=\E\sum_kf_k\re\Tr(U-W_0)X_k^*\le\Big(\sum_{j,k}\E f_{jk}^2\Big)^{1/2}\big(\E\norm{U-W_0}^2\big)^{1/2} .
+\]
+Here $\re\Tr W_0=N\,W(R,T)$, and so $\E\norm{U-W_0}^2=N-\norm{W_0}^2\le N(1-W(R,T)^2)$. With (L1) we get
+\begin{equation}\label{eq:rao}
+T^2\kappa^2N^3\,W(R,T)^2\le\big(1-W(R,T)^2\big)\sum_{j,k}\E D_{jk}^2S .
+\end{equation}
+
+\emph{The second derivative.} Let $p$, $A$ and $B$ be as in (L4), and put $a=a(y)$, $b=a(y')$, $Z=AB$ and $Q_k=aX_kA-bAX_k$. As $X_k$ is skew-Hermitian and $B=A^*Z$, we have $aBX_k-bX_kB=-Q_k^*Z+aA^*[Z,X_k]$. So
+\begin{align*}
+-D_{jk}^2\re\Tr U_p&=-\re\Tr Q_k(aBX_k-bX_kB)=\re\Tr Q_kQ_k^*Z-a\re\Tr Q_kA^*[Z,X_k]\\
+&\le\tfrac32\norm{Q_k}^2+\tfrac12a^2\norm{[Z-1,X_k]}^2 .
+\end{align*}
+Now $Q_k=(a-b)X_kA+b[X_k,A-1]$. We sum over $k$ with \eqref{eq:casimir}, and use $\norm{V-1}^2=2N(1-\tau(V))$ for unitary $V$, where $\tau(V)=\frac1N\re\Tr V$. The result is
+\begin{equation}\label{eq:bend}
+-\sum_kD_{jk}^2\re\Tr U_p\le\kappa N^2\Big(3(a-b)^2+24\,b^2\big(1-\tau(A)\big)+4a^2\big(1-\tau(U_p)\big)\Big) .
+\end{equation}
+
+\emph{The sum over the plaquettes.} There are $4(2n+1)$ edges between $|y|=n$ and $|y|=n+1$. So the sum of $(a(y)-a(y'))^2$ over all edges is at most
+\[
+\sum_{n<M}\frac{4(2n+1)}{(n+1)^2H_M^2}\le\frac8{H_M} .
+\]
+If $y'=y+e_2$, then $A=1$. If $y'=y+e_1$, then $A$ is conjugate to the holonomy of the boundary of a rectangle with sides $1$ and $y_2+M\le2M$. As $4\lambda M\le\frac12$, \eqref{eq:straight} gives $\E(1-\tau(A))\le\ell(2M,1)\le4\lambda M$ and $\E(1-\tau(U_p))=\ell(1,1)\le\lambda$. There are at most $4M^2$ points
+with $a(y)\ne0$. So the mean of the sum of the brackets in \eqref{eq:bend} over all plaquettes of the step $j$ is at most
+\[
+\frac{24}{H_M}+4M^2(96\lambda M+8\lambda)\le\frac{24}{H_M}+416\,\lambda M^3\le\frac{24}{H_M}+\frac{52}M\le\frac{76}{H_M} .
+\]
+Now \eqref{eq:rao} gives $T^2\kappa^2N^3\,W(R,T)^2\le(1-W(R,T)^2)\,T\beta\kappa N^2\cdot76/H_M$. This is the claim, even with $76$ in the place of $196$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:sharp}]
+Let $1\le T\le R$. Since $(1-W)^2\ge0$ we have $\ell(R,T)\ge\frac12(1-W(R,T)^2)$. So if $z\,W(R,T)^2\le1-W(R,T)^2$ for some $z>0$, then $\ell(R,T)\ge\frac z{2(1+z)}\ge\frac14\min(1,z)$. Proposition \ref{prop:perimeter} with $R$ and $T$ exchanged and
+$(1+x)^R\ge1+Rx$ show that this holds with $z=\kappa\lambda R/(2(d-1))$. This is the second bound.
+
+Now let $d=3$. If $8\lambda T\ge1$, then $z=\kappa\lambda R/4\ge\frac1{64}$, and $\ell(R,T)\ge\frac1{256}$. If $8\lambda T<1$, let $M$ be the integer part of $T^{1/4}$. Then $M\le T$ and $8\lambda M^4\le1$. Moreover $5H_M\ge1+\log T$, because $H_M\ge1$ and $H_M\ge\log(M+1)\ge\frac14\log T$. So
+Proposition \ref{prop:planar} with $R$ and $T$ exchanged shows that we can take $z=\kappa\lambda R(1+\log T)/980$.
+\end{proof}
+
+The next statement limits the use of Theorem \ref{thm:box}.
+
+\begin{corollary}\label{cor:narrow}
+Let $G=U(N)$, or $G=SU(N)$ with $N\ge2$, and let $w$ satisfy the second condition in \eqref{eq:box}. Then $\lambda(w+1)\le\frac{d-1}{12}$. If $d=3$ and $\lambda\le\frac14$, then also $\lambda(w+1)\log(1/\lambda)\le56$.
+\end{corollary}
+\begin{proof}
+Put $r=w+1$ and $W=W(r,r)$. As $d^2-d-1\ge5$ we have $1-W\le\frac1{100}$, so $zW^2\le q(1-W^2)$ implies $z\le\frac q{49}$ for $z,q\ge0$. Proposition \ref{prop:perimeter} gives this with $z=\kappa\lambda r$ and $q=2(d-1)$, and the first claim follows.
+Let $d=3$. If $\lambda>\frac18$, then the second claim follows from the first. If $\lambda\le\frac18$, let $s\ge1$ be the integer part of $1/(8\lambda)$ and $M$ that of $s^{1/4}$. Then $8\lambda M^4\le1$ and $5H_M\ge1+\log s$. As $1/\lambda\le16s$, we have
+$\log(1/\lambda)\le7H_M$. If $M\le r$, then Proposition \ref{prop:planar} gives $\kappa\lambda rH_M\le\frac{196}{49}=4$, and the claim follows. If $r<M$, then $\lambda r\log(1/\lambda)\le7\lambda M^2\le1$.
+\end{proof}
+
+So for these groups the bound of Theorem \ref{thm:box} is never smaller than $c_d\lambda^{d-1}$, and never smaller than $c\lambda^2\log(1/\lambda)$ if $d=3$ and $\lambda\le\frac14$, with constants $c_d,c>0$.
+
+\begin{remark}
+The proofs use only that there are orthonormal matrices $X_k$ in the Lie algebra of $G$ for which $\sum_kX_k^*X_k=\kappa N\cdot1$ with $\kappa>0$. So the results of this section hold for all such groups, with constants which depend also on $\kappa$. An example is $SO(3)\subset U(3)$ with $\kappa=\frac13$.
+\end{remark}
+
 \section{What has been checked in Lean}\label{sec:lean}
 
-Theorems \ref{thm:loops}, \ref{thm:box} and \ref{thm:sigma} are proved in Lean~4 with Mathlib, in all dimensions $d\ge3$ and for the actual infinite-volume limits. The proofs use only
-the three standard axioms of Lean, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The gauge group is any compact, second countable Hausdorff
+Theorems \ref{thm:loops}--\ref{thm:sigma}, Propositions \ref{prop:perimeter} and \ref{prop:planar} and Corollary \ref{cor:narrow} are proved in Lean~4 with Mathlib, in all dimensions $d\ge3$ and for the actual infinite-volume limits. The proofs use only
+the three standard axioms of Lean, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Theorems \ref{thm:loops}, \ref{thm:box} and \ref{thm:sigma} the gauge group is any compact, second countable Hausdorff
 group with a continuous unitary representation of dimension $N\ge1$, and $P$ is any limit point of the measures on cubic tori with even side. The constants are explicit. For $R\ge1$ and $0\le T\le R$
 \begin{align*}
 \ell(R,T)&\le 11520000\,(1+\lceil\log_2T\rceil)\,\lambda R &&\text{if }d\ge3,\\
@@ -651,12 +798,22 @@ group with a continuous unitary representation of dimension $N\ge1$, and $P$ is 
 \sigma&\le 10\,(d-1)\,\lambda\,\big(829440000\,c_d\,\lambda\log(1/\lambda)\big)^{d-2} &&\text{if }d\ge3,\\
 \sigma&\le 10\,(d-1)\,\lambda\,\big(125440000\,c_d\,\lambda\big)^{d-2} &&\text{if }d\ge4 .
 \end{align*}
-In particular $\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)$ for $d=3$ and $\sigma\le7\cdot10^{21}\lambda^3$ for $d=4$. We did not try to find good constants.
+In particular $\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)$ for $d=3$ and $\sigma\le7\cdot10^{21}\lambda^3$ for $d=4$. For $G=U(N)$ and for $G=SU(N)$, $N\ge2$, all $\beta>0$ and $1\le T\le R$
+\[
+\tfrac1{15680}\,m\le\ell(R,T)\le23040000\,m\quad\text{with }m=\min\big(1,\lambda R(1+\log T)\big)\text{ if }d=3,
+\]
+\[
+\tfrac1{32(d-1)}\,m\le\ell(R,T)\le7840000\,m\quad\text{with }m=\min(1,\lambda R)\text{ if }d\ge4 .
+\]
+The upper bounds for the potential are $V(R)\le46080000\,\lambda(1+\log R)$ if $d\ge3$, and $V(R)\le15680000\,\lambda$ if $d\ge4$, as long as the right side is at most $1/R$. We did not try to find good constants.
 
 The bounds for the loops are the theorems \texttt{Limit.loop\_log} and \texttt{Limit.loop\_le} in the file \texttt{WilsonPerimeter}. Theorem \ref{thm:box} is
 \texttt{Limit.tension\_width} in the file \texttt{WilsonBreadth}, with the same constants as here. The four bounds for $\sigma$ are in the file \texttt{WilsonSharp}, under the names \texttt{Limit.tension\_dim\_log}, \texttt{Limit.tension\_dim}, \texttt{Limit.tension\_plane} for $d=3$ and \texttt{Limit.tension\_cube} for $d=4$. The dimension is a parameter: \texttt{[Extra]} stands for $d\ge3$ and \texttt{[Deep]} for $d\ge4$.
 The formal proof also shows that $W(R,T)>0$ for $\lambda\le\frac14$, and that $-\frac1{RT}\log W(R,T)$ converges to its infimum when $R$ and $T$ tend to
-infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt{WilsonWeakTension}. The steps are in these files:
+infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt{WilsonWeakTension}.
+
+The two-sided bounds for loops are \texttt{Limit.two\_sided\_plane} for $d=3$ and \texttt{Limit.two\_sided} for $d\ge4$ in the file \texttt{WilsonTwoSided}. Proposition \ref{prop:perimeter} is \texttt{decay} in the file \texttt{WilsonLoopDecay}, and Proposition \ref{prop:planar} is \texttt{plane} in the file
+\texttt{WilsonPlaneFrames}. Corollary \ref{cor:narrow} is in the file \texttt{WilsonNear}. The bounds for the static potential, with \eqref{eq:potential}, are in the file \texttt{WilsonPotential}. There the gauge group is any group with matrices $X_k$ as in Section \ref{sec:sharp}. The file \texttt{UnitaryGenerators} contains these matrices for $U(N)$ and $SU(N)$. The steps are in these files:
 \begin{itemize}
 \item \texttt{WilsonCharge}: Lemma \ref{lem:transfer}, for observables with the same transformation law as an open line.
 \item \texttt{WilsonHarmonic}: Proposition \ref{prop:exact}, with an additional positive definite kernel in the weight.
@@ -675,10 +832,14 @@ infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt
 \item \texttt{WilsonGrowth}, \texttt{WilsonForce}: Lemma \ref{lem:growth}, and the conclusion for a general family of paths.
 \item \texttt{WilsonLegs}, \texttt{WilsonReach}, \texttt{WilsonWays}, \texttt{WilsonBox}: the paths in the box and Lemma \ref{lem:boxoverlap}.
 \item \texttt{WilsonTrial}, \texttt{WilsonTour}: Lemma \ref{lem:trial}.
+\item \texttt{WilsonGenerators}, \texttt{WilsonSkew}, \texttt{WilsonScore}, \texttt{WilsonResponse}: the facts (L1) to (L4), \eqref{eq:rao} and \eqref{eq:bend}.
+\item \texttt{WilsonTower}, \texttt{WilsonLoopDecay}: Proposition \ref{prop:perimeter}.
+\item \texttt{LogarithmicCutoff}, \texttt{WilsonPlaneFrames}: Proposition \ref{prop:planar}. The proof there gives the constant $196$.
 \end{itemize}
-The files are in the folder \texttt{lean/math} of \url{https://github.com/Kuprel/quantum}. The final statements for $SU(N)$ are in
-\begin{center}
-\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonSharp.lean}.
+The files are in the folder \texttt{lean/math} of \url{https://github.com/Kuprel/quantum}. The final statements on the string tension for $SU(N)$, and those on loops and potentials for $SU(N)$ and $U(N)$, are in
+\begin{center}\small
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonSharp.lean},\\
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonTwoSided.lean}.
 \end{center}
 There the weight is $\exp(-\beta\sum_p(1-\frac1N\re\Tr U_p))$, so that $\lambda=N^2/\beta$.
 
@@ -691,6 +852,7 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 \bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
 \bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380. Formula numbers refer to the preprint MPI-PAE/PTh 16/83.
 \bibitem{Chatterjee} S. Chatterjee, A short proof of confinement in three-dimensional lattice gauge theories with a central $U(1)$, arXiv:2602.00436 (2026), to appear in \emph{Adv. Nonlinear Stud.}
+\bibitem{Chatterjee21} S. Chatterjee, A probabilistic mechanism for quark confinement, \emph{Comm. Math. Phys.} 385 (2021), 1007--1039.
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
 \bibitem{Frohlich} J. Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys. Lett. B} 83 (1979), 195--198.
 \bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer, Infrared bounds, phase transitions and continuous symmetry breaking, \emph{Comm. Math. Phys.} 50 (1976), 79--95.
@@ -700,7 +862,9 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 \bibitem{Guth} A. H. Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys. Rev. D} 21 (1980), 2291--2307.
 \bibitem{Ito} K. R. Ito, Upper and lower bound for the string tension in the three-dimensional lattice quantum electrodynamics, \emph{Nucl. Phys. B} 205 (1982), 440--448; see also 215 (1983), 136.
 \bibitem{KKN} D. Karabali, C. Kim and V. P. Nair, On the vacuum wave function and string tension of Yang--Mills theories in $(2+1)$ dimensions, \emph{Phys. Lett. B} 434 (1998), 103--109.
+\bibitem{MW} N. D. Mermin and H. Wagner, Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models, \emph{Phys. Rev. Lett.} 17 (1966), 1133--1136.
 \bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.
 \bibitem{Seiler78} E. Seiler, Upper bound on the color-confining potential, \emph{Phys. Rev. D} 18 (1978), 482--483.
+\bibitem{SY} B. Simon and L. G. Yaffe, Rigorous perimeter law upper bound on Wilson loops, \emph{Phys. Lett. B} 115 (1982), 145--147.
 \end{thebibliography}
 \end{document}
