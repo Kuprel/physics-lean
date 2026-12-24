@@ -158,7 +158,7 @@ theorem sum_content_pow_odd (n : ℕ) {k : ℕ} (hk : Odd k) :
   rw [Finset.sum_neg_distrib] at h
   linarith
 
-/-- **An odd number of branch points.** There is no tuple `(a, b, τ₁, …, τₖ)` with
+/-- **An odd number of branch points.** There is no tuple `(a, b, τ₁, …, τₖ)` with `k` transpositions and
 `a b a⁻¹ b⁻¹ τ₁ ⋯ τₖ = 1` when `k` is odd. -/
 theorem coverCount_odd (n : ℕ) {k : ℕ} (hk : Odd k) : coverCount n k = 0 := by
   have h := coverCount_eq n k
@@ -245,8 +245,8 @@ theorem diagrams_two : diagrams 2 = {Finsupp.single 0 2, Finsupp.single 1 1} := 
 
 end BranchedCovers
 
-/-- **Two sheets.** The number of tuples `(a, b, τ₁, …, τₖ)` of permutations of two sheets with
-`a b a⁻¹ b⁻¹ τ₁ ⋯ τₖ = 1` is `2 (1 + (-1)^k)`: four for even `k`, none for odd `k`. -/
+/-- **Two sheets.** The number of tuples `(a, b, τ₁, …, τₖ)` of two permutations of two sheets and `k` transpositions
+with `a b a⁻¹ b⁻¹ τ₁ ⋯ τₖ = 1` is `2 (1 + (-1)^k)`: four for even `k`, none for odd `k`. -/
 theorem coverCount_two (k : ℕ) : (coverCount 2 k : ℤ) = 2 * (1 + (-1) ^ k) := by
   rw [coverCount_eq, BranchedCovers.diagrams_two,
     Finset.sum_pair BranchedCovers.row_two_ne_column_two, BranchedCovers.content_row_two,

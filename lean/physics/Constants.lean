@@ -8,7 +8,7 @@ a decimal here does not establish an exact value in nature. In particular
 the reported standard uncertainty is not a deterministic error bound.
 
 C1–C3 are [SI defining values](https://www.bipm.org/en/measurement-units/si-defining-constants).
-C4–C6 use the [CODATA tables](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
+C4–C6 use the [2022 CODATA tables](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
 C7–C9 record the inputs of the existing worked examples. Derived
 quantities belong with their applications. See Scales, Charges and PlanckResponse.
 -/

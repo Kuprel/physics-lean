@@ -3,8 +3,8 @@ import math.ScatteringSources
 /-!
 # Identifying a long-range source and testing a deflection
 
-Screen readings need only approach the isolated channel at each fixed
-separation. A single transverse change of polarization description measures
+Screen readings need only approach some weighted sum of the couplings at
+each fixed separation. A single transverse change of polarization description measures
 the mismatch in a collision. The remaining comparisons are consequences.
 -/
 namespace Theory

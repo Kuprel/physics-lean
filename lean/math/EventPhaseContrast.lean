@@ -5,7 +5,7 @@ import math.EventPhaseOrder
 
 Only the reference stream must begin at the radial front. The
 prediction applies to any initial azimuth at the same radius and
-with the same emission radius. No energetic condition is needed.
+with the same emission radius. The only energy condition is `Factor.small`, part of `Recorded`.
 -/
 namespace Theory.EventGeometry.Spherical.Radial.AxisSurvey
 noncomputable section

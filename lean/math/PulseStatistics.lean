@@ -71,8 +71,8 @@ end Pulses
 variable {ι F H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {n : ℕ}
     (φ : InteractingStatistics.Field ι F H n)
 
-/-- The two real pulse directions for a possibly non-Hermitian
-field product. Only the reversible dynamics is locally controlled. -/
+/-- The two real pulse directions for a possibly non-Hermitian field product. The gates map the algebraic tensor
+square of `H` onto itself. Only the reversible dynamics is locally controlled. -/
 structure Controls where
   ops : F → F → Gates (H ⊗[ℂ] H)
   unitary : ∀ f g, ∀ U ∈ ops f g, preserves U

@@ -120,7 +120,7 @@ theorem summable_coverCount {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (k : ℕ) :
 
 /-- **The generating function of the covers of the torus.** For `0 ≤ q < 1` the sum of
 `q^{|δ|} c(δ)^k` over all Young diagrams is the sum over `n` of `qⁿ/n!` times the number of
-tuples `(a, b, τ₁, …, τₖ)` of permutations of `n` sheets with `a b a⁻¹ b⁻¹ τ₁ ⋯ τₖ = 1`. -/
+tuples `(a, b, τ₁, …, τₖ)` of two permutations of `n` sheets and `k` transpositions with `a b a⁻¹ b⁻¹ τ₁ ⋯ τₖ = 1`. -/
 theorem tsum_content_pow {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (k : ℕ) :
     ∑' δ : Strings.Diagram, q ^ Strings.size δ * (Strings.content δ : ℝ) ^ k =
       ∑' n : ℕ, q ^ n * (coverCount n k : ℝ) / (n.factorial : ℝ) :=
@@ -130,7 +130,7 @@ theorem tsum_content_pow {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (k : ℕ) :
 `q = e^{-t/2}` and Euler's `P = φ(t/2)⁻¹`, the coefficient of `1/N²` in the expansion of Migdal's
 SU(N) torus partition function is
 `t² P ∑_n qⁿ · coverCount n 2 / n! + t P² ∑_{n ≥ 1} n σ(n) qⁿ`: its content part is the
-generating function of the tuples `(a, b, τ₁, τ₂)` with `a b a⁻¹ b⁻¹ τ₁ τ₂ = 1`. -/
+generating function of the tuples `(a, b, τ₁, τ₂)` with transpositions `τ₁`, `τ₂` and `a b a⁻¹ b⁻¹ τ₁ τ₂ = 1`. -/
 theorem torusCorrection_eq_covers {t : ℝ} (ht : 0 < t) :
     Strings.torusCorrection t =
       t ^ 2 * (Theory.ThermalCircle.euler (t / 2))⁻¹ *
@@ -151,7 +151,7 @@ theorem torusCorrection_eq_covers {t : ℝ} (ht : 0 < t) :
 `q = e^{-t/2}` and `P = φ(t/2)⁻¹`, Migdal's SU(N) torus partition function satisfies
 `N² (torusZSU N t - P²) → t² P ∑_n qⁿ · coverCount n 2 / n! + t P² ∑_{n ≥ 1} n σ(n) qⁿ`. This is
 `Strings.torusZSU_second_order` with the sum of squared contents replaced by the counts of the
-tuples `(a, b, τ₁, τ₂)` with `a b a⁻¹ b⁻¹ τ₁ τ₂ = 1`. -/
+tuples `(a, b, τ₁, τ₂)` with transpositions `τ₁`, `τ₂` and `a b a⁻¹ b⁻¹ τ₁ τ₂ = 1`. -/
 theorem torusZSU_second_order_covers {t : ℝ} (ht : 0 < t) :
     Filter.Tendsto
       (fun N : ℕ => (N : ℝ) ^ 2 *

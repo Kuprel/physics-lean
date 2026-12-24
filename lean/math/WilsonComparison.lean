@@ -451,9 +451,9 @@ variable (μ : Measure (I → G)) [IsProbabilityMeasure μ]
   [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
 variable {J : Type} [Fintype J] {s : J → Set I} {d : I → ℕ} {e : J → C(I → G,ℝ)}
 
-/-- The wall projection attains equality in the covariance relation.
-We only need the original observable in order to integrate it out
-inside the two layers. -/
+/-- The variance of the wall projection of `y`, times `cosh (n*a)^2`, is at most the wave cost of `y`.
+The projection attains equality in the covariance relation, as `compress` requires. We only need
+the original observable in order to integrate it out inside the two layers. -/
 theorem compression_walls (u : ∀ j, Uses (s j) (e j)) (b : Slow d s)
     {H W : Set I} (l : LocalRatio (density e) H (H ∪ W)) (w : W ⊆ inside d 0)
     {n : ℕ} {y : C(I → G,ℝ)} (v : Uses (H ∪ W) y) (uy : Uses (bulk d n) y) (a : ℝ) :

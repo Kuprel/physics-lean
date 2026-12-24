@@ -5,8 +5,8 @@ import math.Links
 # From particle labels to field statistics
 
 Transport the central turn from all three Wigner models to an arbitrary
-eligible action. For finite spin or helicity, identify that actual turn
-with the exchange factor of a local field satisfying the two-point tests.
+eligible action. For finite spin or helicity, `physics.ParticleExchange` identifies that actual turn with the
+exchange factor of a local field satisfying the two-point tests, whose boost weight is assumed to match the label.
 The turn is computed also for continuous spin, without assuming such a
 point-local field exists for it.
 -/

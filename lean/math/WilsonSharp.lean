@@ -2,7 +2,7 @@ import math.WilsonBreadth
 import math.WilsonPerimeter
 
 /-!
-# The string tension at weak coupling decreases like the power d - 1 of the coupling
+# The string tension at weak coupling decreases at least as fast as the power d - 1 of the coupling
 
 Let P be any infinite-volume limit of the Wilson theory on ℤ^d with a compact gauge group and a
 unitary representation of dimension N, with weight exp(-β ∑ (1 - Re tr ρ(plaquette)/N)). Put

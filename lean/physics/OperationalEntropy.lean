@@ -5,9 +5,9 @@ import physics.FiniteRecords
 /-!
 # Information and measurements in a reconstructed experiment
 
-One coordinate map per size works for every preparation, measurement,
-partition and choice of entropy units below. All matrix estimates are
-proved independently in the mathematics library.
+One coordinate map per size works for every preparation, measurement, partition and choice of entropy units below.
+A partition is a product labeling of the matrix coordinates. Its parts are not proved to be separate laboratories.
+All matrix estimates are proved independently in the mathematics library.
 -/
 
 namespace Theory.OperationalEntropy
@@ -53,8 +53,8 @@ omit [DecidableEq A] in
 theorem labeled_state (e : A ≃ Fin N) : label e (C₀ x) ∈ densities A :=
   labeled (state E hn x hx) e
 
-/-- A purifying vector is itself realized by a preparation in the larger
-system. Its first marginal in the given product labeling is the input. -/
+/-- A purifying vector is itself realized by a preparation in the larger system. Its first marginal in the given product
+labeling of the matrix coordinates is the input. Identity with two jointly prepared laboratories is not proved. -/
 theorem purify :
     ∃ ψ : Fin N × Fin N → ℂ, star ψ ⬝ᵥ ψ = 1 ∧ ptraceB (ketbra ψ ψ) = C₀ x ∧
       ∃ y ∈ (observed E.m.D (N*N)).states,
@@ -62,7 +62,7 @@ theorem purify :
   have s := state E hn x hx
   obtain ⟨ψ,unit,eq⟩ := purification s.1 s.2
   exact ⟨ψ,unit,eq,prepare E (Nat.mul_pos hn hn) finProdFinEquiv (ketbra_mem unit)⟩
-
+/-- The marginals use a product labeling of the matrix coordinates. Identity with two laboratories is not proved. -/
 theorem subadditive (e : A × B ≃ Fin N) {k : ℝ} (hk : 0 < k) :
     let Y := label e (C₀ x)
     let hp := (labeled_state E hn x hx e).1
@@ -186,7 +186,7 @@ theorem decoding {W : ℕ} (hw : 0 < W) {Y : Type*} [Fintype Y]
   MessagePacking.budgets (chart_ok E hn) hn hw r
 
 omit hx in
-/-- The threshold is in nats per independent input letter. -/
+/-- The threshold is in nats per independent input letter, for a detector with one outcome per memory level. -/
 theorem memory_rate {D : Type} [Fintype D] [DecidableEq D] {p : D → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1) :
     IsGLB {R : ℝ | 0 ≤ R ∧

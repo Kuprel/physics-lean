@@ -88,7 +88,7 @@ variable {S B J T U : Type*} (E : StateFromTests.Experiment S B J T U)
 def A9 : Prop := ∀ s b, ∃ z, E.left z = s ∧ E.right z = b
 
 /-- A10. A single conditional state reproduces the entire row of joint tests
-for a specified event of positive probability. -/
+for one event of probability `p`. `ConditionalStates` asks for it when `0 < p`. -/
 def A10 (read : B → U → ℝ) (p : ℝ) (row : U → ℝ) : Prop :=
   ∃ u, ∀ f, row f = p * read u f
 
@@ -222,7 +222,7 @@ local inertial frames, with apparatus and outcomes transformed together. -/
 def A20 (prob : Frame → Protocol → Outcome → ℝ) : Prop :=
   ∀ i j t e, prob i t e = prob j t e
 
-/-- A21. Link ranges over actual controlled influences. The elapsed time is signed. -/
+/-- A21. Link ranges over actual controlled influences. The elapsed time `dt` along a link is signed. -/
 def A21 (dt : Frame → Link → ℝ) : Prop := ∀ i l, 0 ≤ dt i l
 
 /-- A22. The speed is common to all links and frames. Use the absolute

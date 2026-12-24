@@ -11,8 +11,8 @@ import math.RegisterEntropy
 
 The open questions ask for constructions, bounds or equivalences in specified
 mathematical models. Questions with fixed numerical inputs are collected in
-`physics.UnsolvedTargets`. The registry links each question to its predicate.
-Earlier benchmarks share notation with physical problems.
+`physics.UnsolvedTargets`. The registry links each question to its predicate. A predicate with arguments is a
+condition on data that a solution must construct first. Earlier benchmarks share notation with physical problems.
 -/
 
 open Theory Filter Set
@@ -143,7 +143,7 @@ def noSingleSlot {d m : ℕ} (ρ : Mat (Fin d)) (K : Fin m → Mat (Fin d)) : Pr
   let w := fun i => (Measurement.branch K ρ i).trace.re
   (∃ i j, i ≠ j ∧ 0 < w i ∧ 0 < w j) → ¬∃ i, ∀ j, j ≠ i → w j = 0
 
--- U4. Coordinates enumerate the nonempty unions with a common cutoff.
+-- U4. Build rt and hrt from the geometries in todo.txt. Coordinates enumerate the nonempty unions with a common cutoff.
 -- U4 hrt-inequalities
 def areaInequalities {n : ℕ} (rt hrt : Set (Fin (2^n - 1) → ℝ)) : Prop :=
   ∀ c : Fin (2^n - 1) → ℝ, (∀ a ∈ rt, 0 ≤ ∑ i, c i * a i) →
@@ -647,7 +647,7 @@ end BFSS
 
 /-! ## Cosmology, gravity and scattering -/
 
--- Solved. EntropyArrow.md constructs an expanding test gas and a fixed
+-- Solved. physics/GasArrow.lean proves this for an expanding test gas and a fixed
 -- partition. μ is the initial law and volume is the volume of the cell
 -- reached by the dynamics. See TestGas.arrow and checks/CheckSolvedTargets.lean.
 def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ → Ω → ℝ) : Prop :=
@@ -655,9 +655,9 @@ def entropyArrow {Ω : Type} (μ : ℕ → Set Ω → ℝ) (volume : ℕ → ℝ
     Tendsto (fun n => μ n {x | c * n ≤ Real.log (volume n (t n) x) -
       Real.log (volume n 0 x)}) atTop (𝓝 1)
 
--- Solved. TensorWaves.planck_scale_graviton_dispersion constructs the free
--- spin-two Hamiltonian and proves this bound for all regulators.
--- See checks/CheckSolvedTargets.lean and GravitonDispersion.md.
+-- Solved. TensorWaves.planck_scale_graviton_dispersion constructs the free spin-two Hamiltonian and proves this bound
+-- for all regulators. The coefficient α = 1 comes from the chosen energy function. The model has a preferred frame
+-- and makes no prediction for interacting quantum gravity. See checks/CheckSolvedTargets.lean.
 def dispersion {Reg : Type} (ω : Reg → ℝ → ℝ) (G h : ℝ) : Prop :=
   ∃ α C q₀ : ℝ, 0 ≤ C ∧ 0 < q₀ ∧ q₀ < 1 ∧ ∀ r p, 0 < p →
     let q := G * h * p^2
@@ -683,7 +683,7 @@ def boundaryCode {D H K : Type} [AddCommGroup D] [Module ℝ D]
 -- U14. Use the 3+1 dimensional spectrum with continuous-spin radius ρ and scalar
 -- mass m. Supply the physical channels and residues, the Wigner action, and
 -- the common analytic sheets of each candidate before testing the amplitudes.
--- The soft prescription gives the regulated amplitude as the cutoff ε falls.
+-- regulated ε is the amplitude for one soft regulator at cutoff ε. Regulator independence must be shown separately.
 -- For S = 1 + iT, cut j k is the phase-space contraction of Tⱼ† with Tₖ.
 -- split j k contracts the two lower-point amplitudes over the pole states.
 structure ScatteringData (Channel Motion Pole : Type) where
@@ -775,14 +775,14 @@ def evaporationCounterexample {H K : Type} [NormedAddCommGroup H] [InnerProductS
     {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
   EvaporationStatement.Negative S
 
--- Exhibit a qualifying model and decide whether every qualifying model
--- recovers the entire state. A negative answer requires a qualifying countermodel.
+-- As written, the conditions exclude every model, because they ask for the free-field relations of arbitrarily strong
+-- test fields. The three statements are thus false and say nothing about black holes. The physical question is open.
 -- U22 black-hole-evaporation-unitarity
 def evaporationForced : Prop := EvaporationStatement.Forced
 
 def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
 
--- Existence must be established independently of either verdict.
+-- Existence must be established independently of either verdict. A negative answer requires a qualifying countermodel.
 def evaporationRealizable : Prop := EvaporationStatement.Realizable
 
 /-! ## Exact bulk–boundary equivalence

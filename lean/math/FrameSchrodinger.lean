@@ -50,8 +50,8 @@ theorem frame_schrodinger (hn : 1 ≤ n) {b : Probes n} (h : Motion f) (m : b.Me
   exact ⟨H,⟨fit,solves_exp H,group_of_selfAdjoint g.hermitian,wave_derivative H,
     g.on_rays,fun _ hp => g.von_neumann hp⟩,fun _ k => b.fits_unique hn k.1 fit⟩
 
-/-- Select the probes before specifying a state or any action. The same
-pure inputs provide both tomography and the equations for the generator. -/
+/-- Select the probes before specifying a state or any action. These pure
+inputs provide tomography. In `finite_dynamics` they also determine the generator. -/
 theorem finite_probes (n : ℕ) :
     ∃ b : Probes n, (∀ i, ray (b.vectors i) ∈ (laws (Fin n)).extremePoints ℝ) ∧
       ∀ p q : ListSpace (Fin n), Law p → Law q →

@@ -19,8 +19,8 @@ measurement is projective.
 * `two_weights`: an entangled pure state has two positive Schmidt weights.
 * `gisin`: for a unit vector `ψ` whose density matrix is not `Locc.Separable`, two projective
   two-outcome measurements on each side give a table of `copies (ψ ψ*) 1` that is not local.
-* `manyCopyNonlocality_pure`: the conclusion of `UnsolvedTargets.manyCopyNonlocality`, with
-  `k = 1` and `X = Y = A = B = 2`, for every rank-one density matrix that is not separable.
+* `manyCopyNonlocality_pure`: the conclusion of `UnsolvedTargets.manyCopyNonlocality`, for every
+  rank-one density matrix that is not separable. The proof takes `k = 1` and `X = Y = A = B = 2`.
 * `manyCopyNonlocality_of_mixed`: so the open problem U9 reduces to entangled states that are not
   pure.
 
@@ -647,9 +647,9 @@ theorem gisin_unit {m n : ℕ} (ψ : Fin m × Fin n → ℂ) (hψ : ∑ i, ‖ψ
         ((copies (vecMulVec ψ (star ψ)) 1 * (E x a ⊗ₖ F y b)).trace).re) :=
   gisin ψ (by rw [trace_ketbra, hψ, Complex.ofReal_one]) hent
 
-/-- **U9 for pure states.** The conclusion of `UnsolvedTargets.manyCopyNonlocality` holds, with
-one copy and two settings and two outcomes on each side, for every density matrix of rank one
-that is not separable. -/
+/-- **U9 for pure states.** The conclusion of `UnsolvedTargets.manyCopyNonlocality` holds for every
+density matrix of rank one that is not separable. One copy, two settings and two outcomes on each
+side are enough, by `gisin`. -/
 theorem manyCopyNonlocality_pure : ∀ m n : ℕ, ∀ ρ : Mat (Fin m × Fin n), density ρ →
     ¬Locc.Separable ρ → (∃ ψ : Fin m × Fin n → ℂ, ρ = vecMulVec ψ (star ψ)) →
     ∃ k X Y A B : ℕ, 0 < k ∧ 0 < X ∧ 0 < Y ∧

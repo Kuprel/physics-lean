@@ -4,8 +4,8 @@ import math.EventFeedbackSign
 # The fourth return with an unknown vacuum term and curvature
 
 Three readings predict the fourth return `601/625` when the response is
-calibrated and space is flat. This file shows that the prediction barely
-moves when the vacuum term and the curvature are unknown but small. The
+calibrated and space is flat. This file shows that the prediction barely moves when the vacuum
+term and the curvature are unknown but small, in a history that reaches light time `π`. The
 brackets of `probe_region`, and in flat space those of `probe_interval`, keep
 the gap `D₂ = τ_t/π - 20/9` within `3/100`. The matter phase at the second
 event then stays within `9π/400` of `5π/3`, and the return within `7/1250` of

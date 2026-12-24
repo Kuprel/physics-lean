@@ -22,7 +22,7 @@ and a table of correlations. Three assumptions are made about the set of such st
 The conclusion is `d ≤ 3`. With the counting of Step 3 it becomes `d = 3`.
 
 The proof has an algebraic heart, `invariant_subspace_is_everything`. In dimension three
-and above, a set of tables that is closed under rotations on both sides is either empty of
+and above, a linear space of tables that is closed under rotations on both sides is either empty of
 content or holds every table. A shared bit would need a set of tables of dimension `n`
 inside a space of dimension `n * n`, and for `n ≥ 3` there is no such set. For `n = 2`
 there is one, and it is the one the qubit uses. `mem_qubitShared_iff` identifies that
@@ -147,7 +147,7 @@ theorem keep_row_col (T : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
   · have ha' : ¬i = a := fun h => ha h.symm
     simp [Matrix.single, ha, ha']
 
-/-- A set of tables closed under rotations from the left is closed under keeping one row. -/
+/-- For `3 ≤ n`, a linear space of tables closed under rotations from the left is closed under keeping one row. -/
 theorem keep_row_mem (hn : 3 ≤ n) {𝒯 : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ)}
     (hL : ∀ R ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ T ∈ 𝒯, R * T ∈ 𝒯)
     {T : Matrix (Fin n) (Fin n) ℝ} (hT : T ∈ 𝒯) (i : Fin n) :
@@ -157,7 +157,7 @@ theorem keep_row_mem (hn : 3 ≤ n) {𝒯 : Submodule ℝ (Matrix (Fin n) (Fin n
   exact 𝒯.smul_mem _ (𝒯.add_mem (𝒯.sub_mem (𝒯.sub_mem hT (hL _ (halfTurn_mem i p) T hT))
     (hL _ (halfTurn_mem i q) T hT)) (hL _ (halfTurn_mem p q) T hT))
 
-/-- A set of tables closed under rotations from the right is closed under keeping one
+/-- For `3 ≤ n`, a linear space of tables closed under rotations from the right is closed under keeping one
 column. -/
 theorem keep_col_mem (hn : 3 ≤ n) {𝒯 : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ)}
     (hR : ∀ S ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ T ∈ 𝒯, T * S ∈ 𝒯)

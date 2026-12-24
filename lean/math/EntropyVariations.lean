@@ -91,7 +91,7 @@ theorem bulk_derivative {A bulk curve : ℝ → ℝ} {S d : ℝ}
   filter_upwards [defect] with n hn
   simp [hn]
 
-/-- The homologous minimum at the original geometry determines the
+/-- The length at replica number one determines the
 entropy of the normalized replica action. -/
 theorem replica {S G ℏ length : ℝ} {A bulk curve : ℝ → ℝ}
     (entropy : HasDerivAt A S 1) (stationary : HasDerivAt bulk 0 1)

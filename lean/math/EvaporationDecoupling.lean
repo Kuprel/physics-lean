@@ -152,8 +152,8 @@ def CommonRay (L : Filter α) (S : ∀ n, Emission H K (ι n)) : Prop :=
   ∃ u : ∀ n, Hidden (ι n), (∀ n, ‖u n‖ = 1) ∧
     ∀ ψ, Tendsto (fun n => ‖ψ‖ ^ 2 - ‖(S n).projected (u n) ψ‖ ^ 2) L (𝓝 0)
 
-/-- The projected amplitudes need not have a phase convention compatible
-across regulators. Products of amplitudes suffice. -/
+/-- A common hidden ray forces the two-by-two minors of the limiting radiation kernel (`Minors`) to vanish. The
+projected amplitudes need no phase convention compatible across regulators. Products of amplitudes suffice. -/
 theorem minors_of_common [L.NeBot]
     (hf : MatrixLimit L (fun n => (S n).radiation) Φ)
     (hc : CommonRay L S) : Minors Φ := by

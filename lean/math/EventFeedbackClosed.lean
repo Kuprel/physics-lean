@@ -7,7 +7,7 @@ import math.EventFeedbackBent
 carries it out when the curvature is positive, `0 < k ≤ 1/3` in units of
 `1/π²`, for each sign of the vacuum term with `|Λ|π² ≤ 1/30`.
 
-In each quadrant a floor and a roof of degree 7 hold the scale up to light
+In each quadrant a floor and a roof of degree at most 7 hold the scale up to light
 time `1`. Each is certified on two corners of the quadrant by mesh
 certificates of at most 64 nodes. Two chains of differences, with gap
 polynomials for the vacuum term and for the curvature, then bound

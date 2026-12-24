@@ -279,8 +279,8 @@ theorem flux_instanton {τ : ℝ} (hτ : 0 < τ) :
 
 /-! ## The winding theory -/
 
-/-- One transfer step of the winding theory: Brownian paths on the circle for time `τ`, with
-the winding sum divided by its maximum `windSum τ 0`. -/
+/-- One transfer step of the winding theory. Its kernel is the winding sum for time `τ`,
+divided by its maximum `windSum τ 0`. -/
 abbrev windStep (τ : ℝ) (hτ : 0 < τ) : WilsonTransfer.Step 𝕋 where
   μ := μ𝕋
   prob := inferInstance
@@ -465,7 +465,7 @@ theorem windRP (τ : ℝ) (hτ : 0 < τ) (u : C(𝕋, ℝ)) :
 
 /-! ## The winding theory as a regulated theory -/
 
-/-- **The winding theory**: Brownian paths on the circle that may wind around it, as a
+/-- **The winding theory**: the winding sum as the transfer kernel of a
 regulated theory of row 7e, with the Wilson-loop probes of row 7g. -/
 def windingTheory (τ : ℝ) (hτ : 0 < τ) : Data ℝ where
   X := 𝕋

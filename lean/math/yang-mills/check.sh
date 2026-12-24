@@ -47,6 +47,23 @@ for name in "${interfaces[@]}"; do
     fi
 done
 
+# A check that no list names would never be compiled.
+for file in "$project"/Check*.lean "$values"/Check*.lean; do
+    name=${file##*/}
+    name=${name%.lean}
+    if [[ "$file" == "$values/"* ]]; then name="$name|${name%Values}"; fi
+    if ! grep -qwE "$name" "$project/check.sh"; then
+        echo "Add $file to a list in $project/check.sh" >&2
+        exit 1
+    fi
+done
+
+# Nothing below would notice the loss of the axiom audit of the physics half.
+if [[ ! -f "$values/CheckAuditValues.lean" ]]; then
+    echo "Missing check $values/CheckAuditValues.lean" >&2
+    exit 1
+fi
+
 # Keep the order of the public checks in both layers. A mixed check
 # imports its own mathematical part as well as earlier specializations.
 sources=()

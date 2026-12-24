@@ -5,7 +5,7 @@ import math.PairLocal
 
 This file is the third step of the pair part of the reconstruction of Masanes and Mueller
 (New J. Phys. 13 (2011) 063001, arXiv:1004.1483, Appendix A, Lemma 8, and Section IV G,
-Theorem 5). A state of a pair of bits is a triple `ω = (x, y, T)` (`ThreeDimensions.Pair 2`).
+after Theorem 5). A state of a pair of bits is a triple `ω = (x, y, T)` (`ThreeDimensions.Pair 2`).
 Its length is `|x|² + |y|² + Σ T_ij²`, and in the statements below it is always written out in
 full.
 
@@ -19,7 +19,7 @@ full.
   `SwapAndCnot`, then every change in `𝒢` keeps the length. `B` is what an average over a
   compact group gives (`Averaging.exists_invariant_inner`, Masanes and Mueller's Lemma 2,
   after the triples are carried to a Euclidean space).
-* `shared_is_qubit` (the last part of Masanes and Mueller's Theorem 5): if every extreme state
+* `shared_is_qubit` (Masanes and Mueller, Section IV G after Theorem 5, eqs. (35) to (37)): if every extreme state
   of the shared bit has length 3, the shared bit is exactly the shared bit of two qubits,
   `qubitShared`, or its mirror image in the chart of the second bit.
 * `invariant_plane_cases`: a space of 2 by 2 tables that is kept by rotations on both sides,
@@ -39,7 +39,7 @@ replaced by explicit rotations. The rotations that flip the sign of two of the t
 show that `B` has no cross terms between the fifteen coordinates. Rotations carrying the pole to
 each coordinate direction then show that `B` gives the same weight to all coordinates of the
 same kind. The swap and the CNOT finish the proof as in the paper. Of `B` only `B v v > 0` for
-one nonzero `v` is used, not its symmetry. For Theorem 5 the paper uses that every reversible
+one nonzero `v` is used, not its symmetry. For the shared bit the paper uses that every reversible
 change is orthogonal and a parametrization. Here only the length of the extreme states is used.
 Length 3 on the whole sphere puts the center of the shared bit orthogonal to all its directions,
 and the two product states "both 0" and "both 1" then put the center at the middle point
@@ -891,8 +891,8 @@ private theorem mirror_shape (s : ℝ) (N : Matrix (Fin 2) (Fin 2) ℝ) :
     fin_cases i <;> fin_cases j <;> simp
   rw [h1, ← turn_eq_localPair, turn_shape, Matrix.one_mul, hF]
 
-/-- **The shared bit is the round qubit** (the last part of Masanes and Mueller's Theorem 5,
-d = 3, with the radius).
+/-- **The shared bit is the round qubit** (Masanes and Mueller, Section IV G after Theorem 5,
+eqs. (35) to (37), d = 3, with the radius).
 
 Assume nonnegative odds for product measurements (`hP`), the subspace conditions for the pair (`hSubspace`: the shared
 bit is a straight-line image of the unit ball of a bit), and that each ball can be turned

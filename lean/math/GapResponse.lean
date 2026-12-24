@@ -4,8 +4,8 @@ import math.FiniteGap
 # Solving for the massive modes
 
 For a finite quadratic field with a standard kinetic term, solve the
-Fourier mode equation at squared momentum z times half the gap. The
-gap supplies absolute convergence on the entire closed unit interval.
+Fourier mode equation at squared momentum z times half the lower bound `d`.
+The bound supplies absolute convergence on the entire closed unit interval.
 -/
 namespace Theory.FiniteGap.Gap
 noncomputable section

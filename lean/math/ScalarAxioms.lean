@@ -8,8 +8,8 @@ import math.Stone
 We use real Schwartz tests for a Hermitian field. Its values act by
 complex-linear endomorphisms on a common complex dense domain. Both
 the translation spectral measures and the generators refer to the
-given unitary representation. Products below are genuine operator
-products on that domain.
+given unitary representation U(a) = exp(−i(a⁰H − a¹P)) with H ≥ 0. Since φ(x+a) = U(a) φ(x) U(a)⁻¹, the time-reflected
+field φ(−t,x) has the usual Wightman form. Products below are genuine operator products on that domain.
 -/
 namespace Theory.ScalarAxioms
 open BulkDistribution (Test Plane)

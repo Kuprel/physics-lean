@@ -68,8 +68,8 @@ theorem local_solution (h : PatchTest p G c Λ k) : Solution p G c Λ 0 k := by
   · rw [v]
     exact normal
 
-/-- Parallel transport in a consistently oriented frame fixes the
-measured rate on any connected family of sites. -/
+/-- A rate with zero derivative along a path between any two sites is constant. The sites carry no
+topology and the path may jump, so the hypothesis already says that the rate is constant. -/
 theorem parallel_rate (rate : X → ℝ) (start : ∃ x, 0 < rate x)
     (connect : ∀ x y, ∃ p : ℝ → X, p 0 = x ∧ p 1 = y ∧
       ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt (fun u => rate (p u)) 0 t) :

@@ -33,7 +33,7 @@ export LEAN_PATH="$(lake env printenv LEAN_PATH)"
 check_evaporation_file() {
   printf '\nChecking %s\n' "$1"
   lean -DwarningAsError=true "$1" | tee "$scratch/result"
-  if grep -Eq 'sorryAx|depends on axioms:.*Lean\.ofReduce' "$scratch/result"; then
+  if grep -Eq 'sorryAx|Lean\.(ofReduce|trustCompiler)|\._native\.' "$scratch/result"; then
     exit 1
   fi
 }

@@ -17,9 +17,9 @@ open scoped NNReal
 namespace FieldLocality
 
 /-- The ports can stand for extended regions. The time and distance
-entries for two ports bound the allowed endpoints of a link. Records
-compare a binary probability with and without a local intervention,
-with no selection of outcomes at the sending port. -/
+entries for two ports bound the allowed endpoints of a link. The time entry bounds the size of the time
+difference, whichever port comes first, so a link can run either way. Records compare a binary probability
+with and without a local intervention, with no selection of outcomes at the sending port. -/
 structure Experiment (Frame Site Link : Type*) where
   dt : Frame → Link → ℝ
   dist : Frame → Link → ℝ≥0
@@ -54,7 +54,7 @@ variable (T : Experiment Frame Site Link) (K : Controls Site E)
 def Connects (p q : Site) : Prop :=
   ∃ l, ∀ i, T.dt i l ≤ T.elapsed i p q ∧ T.gap i p q ≤ T.dist i l
 
-/-- A single frame outside the forward cone suffices. -/
+/-- The ports are spacelike separated at the speed c in some frame. A single frame suffices. -/
 def Outside (c : ℝ) (p q : Site) : Prop :=
   ∃ i, c * T.elapsed i p q < (T.gap i p q : ℝ)
 

@@ -5,7 +5,7 @@ import math.EventPhaseSignal
 
 Fix any early ray with positive winding. A sufficiently long finite
 prefix rejects every prescribed candidate below the true spin ratio.
-The necessity and eventual sufficiency use no matter or source bound.
+The necessity and eventual sufficiency use no matter or source bound beyond `Factor.small`.
 -/
 namespace Theory.EventGeometry.Spherical.Radial.AxisSurvey.Recorded
 noncomputable section

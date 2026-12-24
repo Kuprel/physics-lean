@@ -2,7 +2,7 @@ import math.ColourSinglets
 import physics.ExperimentalConditions
 import physics.ChargeReadings
 
-/-! # Singlets and local phase changes for the scanned population -/
+/-! # Singlets and global phase changes for the scanned population -/
 namespace Theory.ChargeApplications
 noncomputable section
 open Charges ChiralCharges ExperimentalConditions FamilyReadings ChargeTests PolarizationRates
@@ -22,8 +22,8 @@ theorem nucleons {A B : ArrayProbe} (scan : FamilyScan l) {m : ℕ} (hm : 0 < m)
 
 open QEDGauge ChargeReadings PhysicalInputs
 
-/-- For a nonzero scanned coupling the transformed polynomial solution
-has exactly the same nonzero field strength. -/
+/-- For a nonzero scanned coupling a global phase change gives another polynomial solution with exactly the
+same nonzero field strength. `QEDGauge.maxwell_dirac_gauge` treats local phases. -/
 theorem phase (h : FamilyScan l) (e : ℝ) (he : 0 < e) :
     ∃ q : ℝ, (∀ i < 3, paired l 3 i q) ∧ Charged (e*q) ∧
       MaxwellDirac polyD polyConst polyConj (e*q) 0 (examplePotential (e*q)) exampleSpinor ∧

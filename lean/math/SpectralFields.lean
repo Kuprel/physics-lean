@@ -4,8 +4,8 @@ import math.SpacelikeBoundary
 # Operator spin-statistics from vacuum norms
 
 Only diagonal spectral integrals are required of the vacuum states.
-Polarization gives both orderings. One real separated pair per
-component suffices, specified by its ordinary Fourier test functions.
+Polarization gives both orderings. One real separated pair per component suffices. Two integrable functions never
+form such a pair. Delta functions at one transverse point can. `SpacetimeFields` allows ordinary test functions.
 The adjoint component uses its own measure. The conclusion holds on
 the entire domain and for every spacelike pair.
 -/
@@ -49,9 +49,9 @@ structure LinearTests where
   transform : ∀ f, fourier f = φ.fourier f
   finite : ∀ i f, Integrable (fun p => ‖φ.fourier f p‖^2) (φ.S i).μ
 
-/-- The test pair is specified independently of the spectrum by its
-separation profile. The projected axis is chosen to make the boost
-weight nonnegative. No vacuum expectation values occur in this data. -/
+/-- The test pair is specified independently of the spectrum by its separation profile. The profile does not depend on
+the transverse momentum, so two integrable functions never form a pair. Delta functions at one transverse point can.
+The projected axis is chosen to make the boost weight nonnegative. No vacuum expectation values occur in this data. -/
 structure Pair (i : ι) where
   f : F
   g : F

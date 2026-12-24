@@ -258,9 +258,9 @@ theorem equal_couplings_from_frames_at_nonzero :
   (equal_couplings_from_frames_at 2 2 1 (π / 2) 1 1 two_pos two_pos one_ne_zero
     (by simp)).mpr rfl
 
-/-- **Spin 3 and up, from frames, one collision at a time.** For the same collision and every
-spin `j` from 3 up, the soft factor gives every observer the same answer only if the carrier
-couples to neither kind of particle. -/
+/-- **Spin 3 and up, from frames, one collision at a time.** For the same collision, at any angle
+except 0 and a half turn, and every spin `j` from 3 up, the soft factor gives every observer the
+same answer only if the carrier couples to neither kind of particle. -/
 theorem higher_spin_from_frames_at (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0 < Ea)
     (hEb : 0 < Eb) (hk : k ≠ 0) (hθ : Real.sin θ ≠ 0) (j : ℕ) (hj : 3 ≤ j) :
     SameInEveryFrameAt j (weights ga gb) (momenta Ea Eb k θ) ↔ (ga = 0 ∧ gb = 0) := by

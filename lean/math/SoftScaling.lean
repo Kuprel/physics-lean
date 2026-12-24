@@ -51,8 +51,8 @@ theorem doubled (j : ℕ) (w : ι → ℂ) (p : ι → Four) (q e : Four) :
     soft j (copies w) (copies p) q e = 2 * soft j w p q e := by
   simp [soft,copies,Fintype.sum_prod_type,two_mul]
 
-/-- Replacing each ray by two parallel copies of half its energy
-leaves this leading response unchanged. -/
+/-- Replacing each ray by two parallel rays of half its energy, each
+with the full coupling, leaves this leading response unchanged. -/
 def SplitInvariant (j : ℕ) (w : ι → ℂ) (p : ι → Four) (q e : Four) : Prop :=
   soft j w (rescale 2 p) q e = soft j (copies w) (copies p) q e
 

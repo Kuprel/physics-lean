@@ -4,9 +4,9 @@ import math.SchrodingerFree
 /-!
 # The spatial Schrödinger equation with a time-dependent potential
 
-On any finite-dimensional real inner product space, for every L² datum
-at any time, the equation i∂ₜψ = −cΔψ + V(t,x)ψ has one continuous L²
-solution in the sense of Schwartz tests. Its two-time evolution is
+On any finite-dimensional real inner product space, let V be measurable in space, continuous in time at almost every
+point and essentially bounded on each compact time interval. For every L² datum at any time, the equation
+i∂ₜψ = −cΔψ + V(t,x)ψ then has one continuous L² solution in the sense of Schwartz tests. Its two-time evolution is
 unitary. The statement below uses only spatial integrals and scalar
 derivatives. The interaction picture and the free group are conclusions.
 -/

@@ -36,8 +36,8 @@ theorem family (hu : 0 ≤ u) : physics u ∧ (lightMode 1 0 (-1) (-0) u 0 ↔ u
   refine ⟨⟨fun _ _ _ _ => rfl, fun _ _ => zero_le_one, ⟨1,one_pos,by simp⟩,
     fun _ => ⟨0, fun _ he => h _ he⟩, neutral_pair⟩, massless_iff⟩
 
-/-- A20–A25 and E1–E4 admit both choices. A1–A19 concern independent operational
-data which can be held fixed in this comparison. -/
+/-- A20, A21, A22, A24 and E1–E4 admit both choices. A1–A19 concern independent
+operational data which can be held fixed in this comparison. -/
 theorem light_mode_undetermined :
     (physics 0 ∧ lightMode 1 0 (-1) (-0) 0 0) ∧
     (physics 1 ∧ ¬ lightMode 1 0 (-1) (-0) 1 0) :=

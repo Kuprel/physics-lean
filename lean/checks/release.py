@@ -16,6 +16,8 @@ from check_wilson_frontier import discover
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+# Each use of native_decide adds an axiom such as foo._native.native_decide.ax_1_1. Lean wraps long reports.
+UNTRUSTED = re.compile(r"sorryAx|depends on axioms: \[[^\]]*(?:Lean\.(?:ofReduce|trustCompiler)|\._native\.)")
 
 
 def inputs():
@@ -27,6 +29,19 @@ def inputs():
     for path in sorted(files + modules):
         digest.update(path.as_posix().encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
     return modules, digest.hexdigest()
+
+
+def subfolders():
+    """List the Lean sources below math and physics. They are separate builds."""
+    return sorted(p for folder in ("math", "physics") for p in Path(folder).glob("*/**/*.lean")
+                  if ".lake" not in p.parts)
+
+
+def require_kernel(paths):
+    """Refuse a source that skips the kernel, because no report of axioms shows it."""
+    names = [str(p) for p in paths if "skipKernelTC" in p.read_text(encoding="utf-8")]
+    if names:
+        raise ValueError(f"Remove debug.skipKernelTC from these files: {', '.join(names)}")
 
 
 def split_checks():
@@ -75,6 +90,8 @@ def main():
     args = cli.parse_args()
     os.chdir(ROOT)
     modules, digest = inputs()
+    separate = subfolders()
+    require_kernel([Path("lakefile.toml"), *modules, *Path("checks").glob("*.lean"), *separate])
     if args.objects:
         objects = args.objects
         lean = [args.lean]
@@ -106,7 +123,7 @@ def main():
         with log.open("w") as f:
             status = subprocess.run([*lean, "-DwarningAsError=true", *cmd], stdout=f,
                                     stderr=subprocess.STDOUT, env={**os.environ, **env})
-        failed = status.returncode or re.search(r"sorryAx|depends on axioms:.*Lean\.ofReduce", log.read_text())
+        failed = status.returncode or UNTRUSTED.search(log.read_text())
         print(f"FAILED {name}. See {log}" if failed else f"Passed {name}", flush=True)
         return name if failed else None
 
@@ -128,6 +145,8 @@ def main():
     print(result, end="")
     print(f"Run checks/check_wilson_frontier.py for the other {len(wilson)} checks. "
           "They need the public Wilson definitions.")
+    (out / "subfolders.txt").write_text("".join(f"{p}\n" for p in separate))
+    print(f"Not covered: {len(separate)} Lean files in subfolders of math and physics. See {out / 'subfolders.txt'}")
 
 
 if __name__ == "__main__":

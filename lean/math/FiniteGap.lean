@@ -4,7 +4,7 @@ import Mathlib
 # From a finite stable quadratic sector to its elimination scale
 
 Shift the vacuum energy to zero. the energy bound bounds the quadratic form from
-below, but zero modes can remain. Retain the kernel. On its orthogonal
+below, but zero modes can remain. Set the kernel aside. On its orthogonal
 complement derive strict positivity, a uniform positive gap and an
 inverse with a quantitative bound. No spectrum is supplied.
 -/
@@ -121,7 +121,7 @@ def inverse := G.equiv.symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 theorem solve (x : E) : G.D (G.inverse x) = x := G.equiv.apply_symm_apply x
 
-/-- Measuring squared momentum in units of half the gap leaves a
+/-- Measuring squared momentum in units of half the lower bound `d` leaves a
 uniform contraction for every dimensionless parameter up to one. -/
 def step : E →L[ℝ] E := (G.d/2) • G.inverse
 

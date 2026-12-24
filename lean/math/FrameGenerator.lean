@@ -115,7 +115,7 @@ theorem traceless_unique (hn : 1 ≤ n) (hh : H.IsHermitian) (hk : K.IsHermitian
   have hr := (mul_eq_zero.mp ht.symm).resolve_right nz
   exact sub_eq_zero.mp (by rw [er,hr,zero_smul])
 
-/-- Selecting trace zero gives an actual bijective classification, even
+/-- Selecting trace zero gives each measured motion exactly one generator, even
 though the phases of the vectors were never specified. -/
 theorem canonical_generator (hn : 1 ≤ n) (b : Probes n)
     (f : ℝ → ListSpace (Fin n) → ListSpace (Fin n)) :

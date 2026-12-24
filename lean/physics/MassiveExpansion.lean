@@ -34,8 +34,8 @@ theorem effective {m : ℕ} (hm : 0 < m)
     exact result.2 t ht s hs
 
 /-- MapID leading-gravity-matter-action. No masses, gap, inverse,
-series coefficients, analytic expansion, or infinite family of
-symmetry checks are supplied. The low modes in the kernel remain. -/
+series coefficients, analytic expansion, or infinite family of symmetry checks are supplied. Sources, readouts
+and solutions live on the orthogonal complement of the kernel. The terms are labels with complex coefficients. -/
 theorem leading_gravity_matter_action (B : E →ₗ[ℝ] E) (hv : Stable B)
     (A : Sources ι (Massive B)) {m : ℕ} (hm : 0 < m)
     (h₀ : probe D (copies m (family q r)) 0)

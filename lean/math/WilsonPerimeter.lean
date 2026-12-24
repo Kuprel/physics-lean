@@ -2,7 +2,7 @@ import math.WilsonTwoScales
 import math.WilsonWeakTension
 
 /-!
-# The string tension at weak coupling is of the order of the square of the coupling
+# The string tension at weak coupling is at most of the order of the square of the coupling
 
 Let P be any infinite-volume limit of the Wilson theory on ℤ^d with a compact gauge group and a
 unitary representation of dimension N, with weight exp(-β ∑ (1 - Re tr ρ(plaquette)/N)). Put

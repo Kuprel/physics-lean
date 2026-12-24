@@ -2,7 +2,7 @@ import math.OpticalBundle
 import math.CurvedSpacetimeMaxwell
 
 /-!
-# Maxwell geometric optics before the first caustic
+# Maxwell geometric optics for a smooth phase
 -/
 namespace Theory.WKB
 noncomputable section
@@ -59,8 +59,8 @@ theorem before_caustic {a s t c : ℝ} (h : C.Remainder D a S A N)
   exact ⟨_,M,hc.regular u ⟨hs.trans hu.1,hu.2.trans_lt ht⟩,hM,fun _ hr => min hr,
     fun ε he hu θ V hv h0 r hr => err ε he hu θ V hv h0 _ (inside r hr)⟩
 
-/-- The same real Maxwell expansion gives the optical laws, a
-geodesic-deviation screen, and the first-omitted-order error. -/
+/-- The same real Maxwell expansion gives the optical laws, a geodesic-deviation screen, and the first-omitted-order
+error against vacuum fields that start from the longer packet. Its last coefficient must obey the slice constraints. -/
 theorem maxwell_geometric_optics (hk : IsCompact D) (a : ℝ) (h : C.Matching S A (N+4))
     (h0 : RegularLeading S (A 0)) :
     C.OpticalLaws S (A 0) ∧ C.Remainder D a S A N ∧
@@ -76,8 +76,8 @@ theorem maxwell_geometric_optics (hk : IsCompact D) (a : ℝ) (h : C.Matching S 
   exact ⟨fun t ht => C.deviation Y P E l w.follows w.cut t (w.calibrated t ht)
     w.dual (w.transport t ht),c,hc,cut,fun _ _ => C.before_caustic e cut⟩
 
-/-- A Cauchy version. Only the prescribed data, and the local expression
-of the geometry and current, enter the hypotheses. -/
+/-- A Cauchy version for admissible data that equal the longer packet on the slice, so its last coefficient obeys the
+slice constraints. Only these data and the local expression of the geometry and current enter the hypotheses. -/
 theorem cauchy_approximation {X : Type} [MetricSpace X] (G : Geometry X) (H : G.Cauchy)
     (i : X) (hf : (G.patch i).F = C.frame) (hl : (G.patch i).l = C.l)
     {s : G.Current} (hj : s.j i = 0) (hρ : s.ρ i = 0)

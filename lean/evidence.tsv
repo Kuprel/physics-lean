@@ -16,7 +16,7 @@ M85	model	Theory.WardTakahashi.Shell.near_shell	math/WardShell.lean	Unit mass, p
 M105	model	Theory.RindlerCharge.solution	math/RindlerCharge.lean	Flat Rindler patch. Set the quadratic coefficient to zero for the Einstein density. No curved horizon is constructed.
 P2	application	Theory.ReconstructionModel.bit_state_ball	physics/ReconstructionModel.lean	The measured bit of the matrix experiments has a ball chart. The count exceeds the chart dimension by one.
 P5	model	Theory.MatrixNormalized.normalized	physics/MatrixNormalized.lean	Trace weights, unitary conjugations, joint matrix tables and a finite bit calibration.
-P5	application	Theory.MatrixNormalized.reconstruction	physics/MatrixReconstructionInputs.lean	The same matrix family satisfies the control, transport, composition and omission laws at every positive size.
+P5	application	Theory.MatrixNormalized.reconstruction	physics/MatrixReconstructionInputs.lean	The bit of the same matrix family has four coordinates, and every positive size has a matrix representation.
 P5	model	Theory.ReconstructionModel.premises	physics/ReconstructionModel.lean	A normalized matrix presentation exists. Every such presentation satisfies all the remaining premises.
 P6	application	Theory.ReconstructionModel.bit_ball	physics/ReconstructionModel.lean	The normalized matrix presentation gives a three-dimensional ball for the bit.
 P7	model	Theory.MatrixNormalized.experiments	physics/MatrixApplications.lean	Joint experiments recover the observed matrix operations at every size.
@@ -49,7 +49,7 @@ U6	restricted	Theory.Kitaev457.first_zero_gt_457	physics/Kitaev457.lean	The firs
 U6	restricted	Theory.KitaevStrict.ring_rate	physics/KitaevRestoration.lean	On [½ − ε, ½] with ε = 10⁻⁶ the total ground energy is at most 2⁻⁴⁹/N² for N ≥ 2³⁰.
 U6	restricted	Theory.KitaevStrict.restoration	physics/KitaevRestoration.lean	Every sequence of ground energies has zero limiting energy density throughout [½ − ε, ½] with ε = 10⁻⁶.
 U6	restricted	Theory.KitaevStrict.first_zero_strict	physics/KitaevStrict.lean	The first zero lies strictly between 0.457 and ½ − ε for ε = 10⁻⁶.
-U9	restricted	Theory.GisinTheorem.manyCopyNonlocality_pure	math/GisinTheorem.lean	Every entangled pure state gives a nonlocal table from one copy, with two settings and two outcomes on each side (Gisin).
+U9	restricted	Theory.GisinTheorem.gisin_unit	math/GisinTheorem.lean	Every entangled pure state gives a nonlocal table from one copy, with two settings and two outcomes on each side (Gisin).
 U9	restricted	Theory.BellSigns.manyCopyNonlocality_two_qubit	math/BellManyCopies.lean	All entangled two-qubit states, including mixed states, give nonlocal finite tables on finitely many copies.
 U9	restricted	Theory.BellSigns.manyCopyNonlocality_of_distillable	math/BellManyCopies.lean	A negative partial-transpose direction of Schmidt rank at most two on a finite block suffices.
 U9	restricted	Theory.BellSigns.manyCopyNonlocality_of_gain	math/BellManyCopies.lean	Strict realignment gain after local compression on a finite block suffices. The Bell experiment retains both outcomes.

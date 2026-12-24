@@ -30,7 +30,7 @@ theorem stable_quadratic_energy
 
 /-- In particular the unique measured solution, on removing the
 zero modes, is the sum of the convergent series on the entire
-interval from zero to half the gap in squared frequency. -/
+interval from zero to half the lower bound `H.d` in squared frequency. -/
 theorem heavy_mass_expansion [FiniteDimensional ℝ E]
     (floor : A24 (fun _ : Unit => range (fun x => W x - W 0)))
     (lab : WorkCalibration B W F)

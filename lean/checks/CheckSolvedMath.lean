@@ -659,7 +659,7 @@ open Theory
 #print axioms WKB.Chart.reached_normal
 #print axioms WKB.Chart.comparison
 
--- 28e. maxwell-geometric-optics, the optical laws and first-omitted-order bound before the first caustic
+-- 28e. maxwell-geometric-optics, the optical laws and first-omitted-order bound for a smooth phase
 #print axioms WKB.Chart.packet_tail
 #print axioms WKB.Chart.first_omitted
 #print axioms WKB.Chart.metric_pair

@@ -91,8 +91,8 @@ theorem kg (h : Regular a) : KG m (field μ a) := by
   simp only [sq, he, Pi.smul_apply]
   module
 
-/-- The positive branch is the range of the Clifford factor, as proved
-by `DiracPackets.all_polarizations`. -/
+/-- The field of a regular positive-branch amplitude solves the Dirac equation. The positive branch
+is the range of the Clifford factor, as proved by `DiracPackets.all_polarizations`. -/
 theorem dirac {u : Shell m → Spinor} (h : Regular u)
     (hu : ∀ q, ∃ b, polarize q b = u q) : Dirac m (field μ u) := by
   intro x

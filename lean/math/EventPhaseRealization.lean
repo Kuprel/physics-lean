@@ -5,7 +5,7 @@ import math.EventOmittedPhase
 /-!
 # An analytic realization of the two-pair test
 
-The test has no energy hypothesis. Here we use that hypothesis
+The only energy condition of the test is `Factor.small`. Here we use dominant energy
 to prove that a known family of exact models triggers it. No
 numerical ray tracing enters the proof.
 -/

@@ -4,9 +4,9 @@ import math.Curvature
 /-!
 # Maxwell's equations in curved spacetime, with no approximation
 
-The file on forces finds Maxwell's equations for one wave in flat spacetime. This file proves
-them in a curved spacetime. Every statement is an exact identity for an arbitrary metric.
-Nothing is expanded in a small quantity. No field is assumed to be weak.
+The file on forces finds Maxwell's equations for one wave in flat spacetime. This file writes them
+in a curved spacetime. It proves the equation without a source and the consequences of the equation
+with one, exactly and for an arbitrary metric. No field is assumed to be weak.
 
 ## The setting
 

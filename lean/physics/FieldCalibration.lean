@@ -55,9 +55,9 @@ end Time
 section Light
 open PhotonFromStability PhotonElimination PhotonAction PhotonEnergy MassiveResponse
 
-/-- The static test alone detects a light mode by M53. With the six
-energy probes and a lower bound on each comparison spectrum it also
-detects gauge invariance of the action and the standard heavy
+/-- The static test alone detects a light mode by `static_iff_light_general`.
+With the six energy probes and a lower bound on each comparison spectrum it
+also detects gauge invariance of the action and the standard heavy
 longitudinal coefficient. The heavy mass can have either sign or be zero.
 The test requires a nonzero light component. A24 supplies the floor on
 the trial energies for `static_iff_light_of_bound`. -/

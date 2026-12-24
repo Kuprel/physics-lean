@@ -4,8 +4,8 @@ import physics.EventFeedbackLater
 /-!
 # Counted turning points
 
-`EventFeedbackRecord` derives the half cycles at the first three events from
-records of the returns since the launch. The later event of
+`EventFeedbackRecord` derives the half cycles of both clocks at the first two events, and that of
+the light clock at the third, from records of the returns since the launch. The later event of
 `EventFeedbackLater` lies on the sixth half cycle of the matter clock and on
 the second of the light clock, so its records must count turning points.
 

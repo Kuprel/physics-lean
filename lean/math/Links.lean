@@ -1251,7 +1251,7 @@ theorem spin_soft_factor_from_poles {ι : Type*} [Fintype ι] (j : ℕ) (s : ι 
     spinPoleTerm_eq j (s n) (hs n) (g n) (m n) (p n) q e (hp n) hq he
 
 /-- **No long-range force of spin 3 or more, starting from the poles.** Two particles of
-masses `ma` and `mb` collide head on and are deflected (the collision of `Forces.lean`). A
+masses `ma` and `mb` collide head on and are deflected, but not by a half turn (the collision of `Forces.lean`). A
 massless carrier of spin `j` is given off, moving up the z axis with the circular polarization
 of `HigherSpin.lean`. The amplitude for this is the sum, over the four lines, of vertex over
 propagator (`spinPoleTerm`), not a soft factor taken as given. Ask that this sum does not

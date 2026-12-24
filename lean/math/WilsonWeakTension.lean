@@ -31,11 +31,11 @@ variable [Extra]
 variable {G N : Type} [Group G] [TopologicalSpace G] [Fintype N] [DecidableEq N]
   [MeasurableSpace G] (R : Colour G N) (P : Measure (Cell → G))
 
-/-- Minus the logarithm of the mean loop, divided by the area. -/
+/-- Minus the logarithm of the mean loop, divided by the area. In Lean log 0 = 0, so a loop with mean 0 has rate 0. -/
 def rate (r T : ℕ) : ℝ := -Real.log (mean R P r T) / (r*T)
 
-/-- The string tension: the infimum of the rates of all loops. By `Limit.rate_tendsto` it is also
-their limit. -/
+/-- The string tension: the infimum of the rates of all loops. For 0 < β and N²/β ≤ 1/4 it is also
+their limit, by `Limit.rate_tendsto`, and all mean loops are positive. -/
 def tension : ℝ := ⨅ p : ℕ × ℕ, rate R P (p.1+1) (p.2+1)
 
 end

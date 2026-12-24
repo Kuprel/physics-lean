@@ -183,11 +183,11 @@ open PhysicalConsequences PhysicalInputs Forces QEDScattering
 
 variable {P S ι : Type*} {T : StaticTest P S} {g : ι → ℝ} {meet : ι → ι → Prop}
 
--- E15 Isolation of an interaction by screening
-/-- Isolation of the proposed channel. Admissible screens can
-approximate its calibrated response using finitely many species at each
-large separation. Neither a perfect screen nor a finite species universe
-is required. -/
+-- E15 Screens could suppress the distant signal if every coupling vanished
+/-- Isolation of the proposed channel. At each large separation, admissible screens bring the reading
+arbitrarily close to some finite sum of couplings with free weights. So if every coupling vanished, they
+could suppress the signal arbitrarily far. Under E3 and E4 the condition holds exactly when some coupling
+is nonzero and admissible screens exist at all large separations. -/
 def E15 (T : StaticTest P S) (g : ι → ℝ) : Prop :=
   ∀ᶠ r in atTop, ∃ (s : Finset ι) (k : ι → ℝ),
     (∑ i ∈ s, g i * k i) ∈ closure ((fun b => T.screened T.pair b r) ''
@@ -241,7 +241,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {B : E →ₗ[ℝ] E} {W : E → ℝ} {F : ℝ → E → E}
   {I : Type*} {s : I → Set ℝ} {g : I} {vac : ℝ}
 
-/-- E20. Work is a potential difference. -/
+/-- E20. Work is a potential difference. Here `W` is twice the mechanical work. -/
 def E20 (B : E →ₗ[ℝ] E) (W : E → ℝ) : Prop :=
   WorkReadings.conservative B W
 
@@ -296,7 +296,7 @@ variable {Frame Site Link E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 def E26 : Prop :=
   ∀ p q, ∀ r ∈ T.records p q, r.1 ≠ r.2 → Connects T p q
 
-/-- E27. A fringe probability can witness a link even when the
+/-- E27. A fringe probability can witness a link, in either direction, even when the
 laboratory does not list it in its binary record table. -/
 def E27 : Prop :=
   ∀ p q, ∀ U ∈ K.gates p, ∀ V ∈ K.gates q, ∀ x : E, x ≠ 0 →
@@ -617,7 +617,7 @@ variable {ι F H Frame Link : Type*} [NormedAddCommGroup H] [InnerProductSpace �
     {ops : F → F → Gates (H ⊗[ℂ] H)}
     {S : FieldLocality.Experiment Frame (F × F) Link}
 
-/-- E65. Paired pulse controls preserve inner products. -/
+/-- E65. Paired pulse controls preserve inner products. They map finite sums of products to finite sums. -/
 def E65 (ops : F → F → Gates (H ⊗[ℂ] H)) : Prop :=
   ∀ f g, ∀ U ∈ ops f g, ∀ x y, inner ℂ (U x) (U y) = inner ℂ x y
 
@@ -1111,7 +1111,7 @@ def E127 (weak : ℝ → ℝ) : Prop :=
 def E128 (hyper : ℝ → ℝ) : Prop :=
   ∀ r, hyper r = hyper 1 * r
 
-/-- E129. Distinct quark modes can be separated by a threshold. -/
+/-- E129. The three masses of each quark type are pairwise different. A threshold separates any two. -/
 def E129 (F : Fin 3 → Vertex) : Prop :=
   ∀ k : Fin 3, k ≠ 2 → resolved (table (F k))
 
@@ -1156,17 +1156,17 @@ open WeakField VariationalResponse Forces Matrix Filter Topology Set
 
 open MetricReadings
 
-/-- E133. The decoder recovers a transformed reference drive. -/
+/-- E133. The decoder recovers the transformed reference response. -/
 def E133 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
   ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
     decode (p false (L,k,h,t) (i,j)) = push L (change D k h t) i j
 
-/-- E134. The same decoder recovers the drive in the new frame. -/
+/-- E134. The same decoder recovers the response in the new frame. -/
 def E134 (D : Device) (p : Tests) (decode : ℝ → ℝ) : Prop :=
   ∀ L : Frame, Wigner.IsFrame L → ∀ k h, ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ i j,
     decode (p true (L,k,h,t) (i,j)) = change D (L *ᵥ k) (push L h) t i j
 
-/-- E135. At nonzero momentum the drive is differentiable at zero amplitude. -/
+/-- E135. At nonzero momentum the response is differentiable at zero drive. -/
 def E135 (D : Device) : Prop :=
   ∀ k, k ≠ 0 → DifferentiableAt ℝ (D k) 0
 
@@ -1343,7 +1343,7 @@ open Scales
 
 variable {P : Type*} [MeasurableSpace P] {a : Arc}
 
-/-- E158. The measured logarithmic cut bounds the initial populations from below. -/
+/-- E158. All initial populations lie above one positive floor. A thermal gas has to be cut off in momentum. -/
 def E158 (μ : Measure P) (F : ℝ → P → ℝ) (b : ℝ≥0) : Prop :=
   ∀ᵐ q ∂μ, exp (-(b : ℝ)) ≤ F 0 q
 
@@ -1443,7 +1443,7 @@ structure SurfaceSite (p : Patch A) (G c Λ rate : ℝ) : Prop where
 def E174 (rate : X → ℝ) : Prop :=
   ∃ x, 0 < rate x
 
-/-- E175. Measured boost rates are parallel along connecting paths. -/
+/-- E175. The measured boost rate is the same at every site. It has zero derivative along connecting paths. -/
 def E175 (rate : X → ℝ) : Prop :=
   ∀ x y, ∃ p : ℝ → X, p 0 = x ∧ p 1 = y ∧
     ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt (fun u => rate (p u)) 0 t
@@ -1499,7 +1499,7 @@ structure ThermalProfile (P : Profile) (ℏ L : ℝ) : Prop where
 
 open scoped NNReal
 
-/-- E183. The observation lasts longer than the thermal period at the lower edge. -/
+/-- E183. The observation lasts longer than 1/π of the thermal period at the lower edge. -/
 def E183 (ℏ L w : ℝ) : Prop :=
   ℏ < π * L * w
 
@@ -1527,7 +1527,7 @@ def E187 (A : ℕ → RindlerReadings.Probe) (S : ℝ) : Prop :=
 def E188 (A : ℕ → RindlerReadings.Probe) (Q : ℝ) : Prop :=
   Tendsto (fun n => deriv (A n).change 0) atTop (𝓝 Q)
 
-/-- Compare area and heat on a common refinement of thermal probes. -/
+/-- Compare area and heat on thermal probes. For `ℏ κ ≠ 0` they exist exactly when the local heat law holds. -/
 def HeatComparison (ℏ η κ : ℝ) (θ F : ℝ → ℝ) : Prop :=
   ∀ᶠ ε in 𝓝[>] (0:ℝ), ∃ A : ℕ → RindlerReadings.Probe,
     E186 A (ℏ * κ / (2 * π)) ∧

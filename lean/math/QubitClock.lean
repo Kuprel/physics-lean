@@ -83,7 +83,7 @@ theorem regular {φ : ℝ → ℝ} (cont : Continuous φ) :
     rfl
   fun_prop
 
-/-- This one qubit test suffices for every test of an additive rotation. -/
+/-- All readings of an additive rotation are measurable in time exactly when its phase is linear. -/
 theorem measurable_iff (f : ℝ →ₗ[ℚ] ℝ) :
     (∀ x ∈ (family 2).states, ∀ e ∈ (family 2).effects,
       Measurable fun t => e (operator (family 2) (interval (path f) 0 t) x)) ↔

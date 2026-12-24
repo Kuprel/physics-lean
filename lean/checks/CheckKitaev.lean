@@ -3,7 +3,7 @@ import physics.KitaevStrict
 /-!
 # Check the Kitaev restoration bounds in isolation
 
-Run `lake env lean checks/CheckKitaev.lean` after `lake build math.KitaevStrict`.
+Run `lake env lean checks/CheckKitaev.lean` after `lake build physics.KitaevStrict`.
 Check the endpoint using the periodic ring ground predicate, then audit every
 declaration in the mathematical modules imported by the proof.
 -/

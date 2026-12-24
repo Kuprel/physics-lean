@@ -23,8 +23,8 @@ abbrev Frames := FramesAlong B (finiteState rules P) atTop h
 theorem translates (K : Frames rules P h B) : Translates s₀ B :=
   (frames_iff B (finiteState rules P) atTop h).mp K
 
-/-- The state, translation law and physical port are conclusions. The
-nonzero response required by Law concerns the measured second moment. -/
+/-- The state, translation law and physical port are conclusions. The exchange law asks for a nonzero second moment
+and for reversible pulses on two copies of the history domain. No such pulses are known for free Bose fields. -/
 theorem general_spin_statistics (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Frames rules P h B) :
     ∃ s : State A, (∀ a, Tendsto (average rules P a) atTop (𝓝 (s.mean a))) ∧

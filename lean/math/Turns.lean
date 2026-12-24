@@ -39,7 +39,7 @@ SU(3) fixing the pole. The exceptional group G₂ realizes the second case.
 
 * With every turn about the pole the old theorem applies.
 * For `G₂` the turns about the pole include `1 ⊗ U` on `ℝ² ⊗ ℝ³`, for every rotation `U` of
-  `ℝ³`, in a suitable frame. `block_heart` shows that a nonzero set of tables closed under these
+  `ℝ³`, in a suitable frame. `block_heart` shows that a nonzero linear space of tables closed under these
   turns from both sides has at least `3 * 3 = 9` dimensions. the subspace conditions for the pair allows at most
   `n + 1 = 7`. So `G₂` is excluded.
 
@@ -139,7 +139,7 @@ end Core
 /-! ## The block heart
 
 Turning every block of a table by the same rotation `U`. With three coordinates or more
-inside a block, a nonzero set of tables closed under these turns, from both sides, holds a
+inside a block, a nonzero linear space of tables closed under these turns, from both sides, holds a
 whole copy `C ⊗ M_m(ℝ)`, so it has at least `m * m` dimensions. -/
 
 section Blocks

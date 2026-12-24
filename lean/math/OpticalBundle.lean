@@ -3,7 +3,7 @@ import math.OpticalScreen
 import math.FirstCaustic
 
 /-!
-# A field-derived null ray bundle and its first focal cut
+# A field-derived null ray bundle and its deviation equation
 -/
 namespace Theory.WKB
 noncomputable section

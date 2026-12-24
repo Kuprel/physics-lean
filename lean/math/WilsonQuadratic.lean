@@ -6,8 +6,8 @@ import math.WilsonSharp
 # The string tension is at most a constant times λ²
 
 In every dimension d ≥ 3 and for every compact gauge group in U(N) the string tension is at most
-C λ², where λ = N²/β ≤ 1/4 and C depends only on N and d (`Limit.tension_quadratic`). For d = 3 this
-is the power of λ which is expected.
+C λ², where λ = N²/β ≤ 1/4 and C depends only on N and d (`Limit.tension_quadratic`). For SU(N) with
+N ≥ 2 and d = 3 this is the power of λ which is expected.
 -/
 
 set_option autoImplicit false

@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 namespace WorkReadings
 
 /-- Work on the segment from x to x+y is the displacement tested
-against the sum of the endpoint forces in these energy units. -/
+against the sum of the endpoint forces. This is twice the mechanical work, which takes their mean. -/
 def conservative (B : E →ₗ[ℝ] E) (W : E → ℝ) : Prop :=
   ∀ x y, W (x+y) - W x = inner ℝ (B x + B (x+y)) y
 

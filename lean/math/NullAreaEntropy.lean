@@ -10,8 +10,8 @@ import math.Raychaudhuri
 /-!
 # Focusing at a stationary cut
 
-Compare the entropy of a disk on the scalar null plane with a two-dimensional
-screen transported by geodesic deviation. Use the same affine parameter and
+On the scalar null plane move a disk of the cut. Compare the vacuum-subtracted entropy beyond the cut
+with a two-dimensional screen transported by geodesic deviation. Use the same affine parameter and
 normalize both contributions by their initial areas. The comparison keeps
 the tidal trace and the scalar stress separate until the last step.
 

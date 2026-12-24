@@ -6,8 +6,8 @@ import physics.SpinContinuation
 # From particle labels to field statistics
 
 Transport the central turn from all three Wigner models to an arbitrary
-eligible action. For finite spin or helicity, identify that actual turn
-with the exchange factor of a local field satisfying the two-point tests.
+eligible action. For finite spin or helicity, identify that actual turn with the exchange factor of a
+local field satisfying the two-point tests. Its boost weight is assumed to match the particle label.
 The turn is computed also for continuous spin, without assuming such a
 point-local field exists for it.
 -/
@@ -24,8 +24,8 @@ def LocalTest (n : ℕ) (ε : ℝ) : Prop :=
     0 < a+b ∧ W middle = a ∧ V middle = b ∧ (ε = 1 ∨ ε = -1) ∧
     W 0 = (ε : ℂ) * V endPoint
 
-/-- A full rotation of the actual representation multiplies every vector
-by the sign found from locality. The sign is independent of the field used. -/
+/-- A full turn multiplies every vector by a sign fixed by the label. For finite spin or helicity, a local field passing
+the two-point tests has the same exchange sign if its boost weight matches the label. That match is assumed. -/
 theorem classified [CompleteSpace H] (h : SharpMass.Eligible U) :
     ∃! l, Represents U l ∧
       (∀ x, U fullTurn x = ((-1 : ℂ)^index l) • x) ∧

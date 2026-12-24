@@ -11,10 +11,10 @@ events can. A phase that passed `π` or `2π` would, by the intermediate value
 theorem, have put its return at a turning point earlier: at its minimum, `121/625`
 for the light clock and `529/625` for the matter clock, or back at `1`.
 
-`probe_halves` and `probe_last_half` derive every half-cycle hypothesis from
-such records. `probe_recorded_vacuum` and `probe_recorded_signs` restate the
-reading of the vacuum term in flat space and the signs of both constants in
-curved space with records in place of half cycles.
+`probe_halves` and `probe_last_half` derive from such records the half cycles of both clocks at
+the first two events and that of the light clock at the third. `probe_recorded_vacuum` and
+`probe_recorded_signs` restate the reading of the vacuum term in flat space and the signs of both
+constants in curved space with records in place of half cycles.
 -/
 namespace Theory.EventGeometry.Feedback
 noncomputable section

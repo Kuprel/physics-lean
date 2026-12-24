@@ -39,8 +39,8 @@ theorem packet_tail (hk : IsCompact D) (S : Fn) (A : ℕ → Two) (N k : ℕ) :
 
 variable (C : Chart)
 
-/-- N is the last order retained in the approximation. Matching through
-N+4 suffices for a pointwise bound of order N+1. -/
+/-- N is the last order retained in the approximation. Matching through N+4 suffices for a pointwise bound of order N+1
+against vacuum fields that start from the packet of order N+4. Its last coefficient must obey the slice constraints. -/
 def Remainder (D : Set Event) (a : ℝ) (S : Fn) (A : ℕ → Two) (N : ℕ) :=
   ∃ M : ℝ, 0 ≤ M ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ θ V, C.VacuumOn D V →
     Trace D a (tensor (packet S A (N+4) ε θ)) V →

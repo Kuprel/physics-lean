@@ -4,8 +4,8 @@ import math.EventFlashExample
 /-!
 # A finite comparison of four probabilities
 
-No table, time, orbit radius, mass, viewing angle, energy condition
-or infinite series of gates is needed. The two ratios tolerate any
+No table, time, orbit radius, mass, viewing angle or infinite series of gates is needed. The only
+energy condition is `Factor.small`, a mild pressure bound at the orbit. The two ratios tolerate any
 unknown positive gain common to the two entries of their own gate.
 -/
 namespace Theory.EventGeometry.Spherical

@@ -20,11 +20,11 @@ What is assumed and what is proved:
   `e` to `e + c q`.
 * Proved: `soft_shift_iff` and `invariant_iff` turn "the answer does not depend on the
   frame" into `j` plain equations. For spin 1 the single equation is conservation of charge
-  (`spin_one_charge_conservation`). For a real collision of two kinds of particle, spin 2
-  forces the two couplings to be equal (`spin_two_equivalence_principle`, and for any
-  number of kinds that can scatter pairwise `spin_two_equivalence_principle_many`), and
-  every spin from 3 up forces both couplings to vanish (`no_force_of_spin_three_or_more`).
-  `carrier_menu` puts the three cases in one statement.
+  (`spin_one_charge_conservation`). For a head-on collision of two kinds of particle, at any
+  angle except 0 and a half turn, spin 2 forces the two couplings to be equal
+  (`spin_two_equivalence_principle`, and for any number of kinds that can scatter pairwise
+  `spin_two_equivalence_principle_many`), and every spin from 3 up forces both couplings to
+  vanish (`no_force_of_spin_three_or_more`). `carrier_menu` puts the three cases in one statement.
 -/
 
 namespace Theory.HigherSpin
@@ -394,14 +394,14 @@ theorem phase_ne_one (θ : ℝ) (hθ : Real.sin θ ≠ 0) : phase θ ≠ 1 := by
   rw [h, Complex.one_im] at him
   exact hθ him.symm
 
-/-- If the particles are really deflected, `cos θ + i sin θ` is not -1. -/
+/-- If the angle `θ` is neither 0 nor a half turn, `cos θ + i sin θ` is not -1. -/
 theorem phase_ne_neg_one (θ : ℝ) (hθ : Real.sin θ ≠ 0) : phase θ ≠ -1 := by
   intro h
   have him := phase_im θ
   rw [h, Complex.neg_im, Complex.one_im, neg_zero] at him
   exact hθ him.symm
 
-/-- If the particles are really deflected, the square of `cos θ + i sin θ` is not 1. -/
+/-- If the angle `θ` is neither 0 nor a half turn, the square of `cos θ + i sin θ` is not 1. -/
 theorem phase_sq_ne_one (θ : ℝ) (hθ : Real.sin θ ≠ 0) : phase θ ^ 2 ≠ 1 := by
   intro h
   have h2 : (phase θ - 1) * (phase θ + 1) = 0 := by linear_combination h
@@ -512,10 +512,10 @@ theorem spin_two_equivalence_principle_many {κ : Type*} (g : κ → ℂ) (E : �
     fun h i j => (spin_two_equivalence_principle _ _ _ _ _ _ (hE i) (hE j) (hk i j)
       (hθ i j)).mpr (h i j)⟩
 
-/-- **Spin 3 and up: nothing.** For the same collision and every spin `j` from 3 up, a
-massless carrier gives the same answer in every frame only if it couples to neither kind of
-particle. So no carrier of spin 3 or more can produce a long-range force. This is the
-page's "Spin 3 and up: nothing", for all those spins at once. -/
+/-- **Spin 3 and up: nothing.** For the same collision, at any angle except 0 and a half turn,
+and every spin `j` from 3 up, a massless carrier gives the same answer in every frame only if it
+couples to neither kind of particle. So no carrier of spin 3 or more can produce a long-range
+force. This is the page's "Spin 3 and up: nothing", for all those spins at once. -/
 theorem no_force_of_spin_three_or_more (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0 < Ea)
     (hEb : 0 < Eb) (hk : k ≠ 0) (hθ : Real.sin θ ≠ 0) (j : ℕ) (hj : 3 ≤ j) :
     Invariant j (weights ga gb) (momenta Ea Eb k θ) qUp pol ↔ (ga = 0 ∧ gb = 0) := by
@@ -553,10 +553,10 @@ theorem no_force_of_spin_three_or_more (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0
     rw [hg.1, hg.2]
     ring
 
-/-- **The menu of Step 9 in one statement.** For the collision of two kinds of particle and
-a massless carrier of spin `j ≥ 1`, the answer is the same in every frame in exactly three
-cases. Spin 1, with any couplings. Spin 2, with one coupling for both kinds. Or no coupling
-at all. -/
+/-- **The menu of Step 9 in one statement.** For the collision of two kinds of particle, at any
+angle except 0 and a half turn, and a massless carrier of spin `j ≥ 1`, the answer is the same
+in every frame in exactly three cases. Spin 1, with any couplings. Spin 2, with one coupling for
+both kinds. Or no coupling at all. -/
 theorem carrier_menu (Ea Eb k θ : ℝ) (ga gb : ℂ) (hEa : 0 < Ea) (hEb : 0 < Eb)
     (hk : k ≠ 0) (hθ : Real.sin θ ≠ 0) (j : ℕ) (hj : 1 ≤ j) :
     Invariant j (weights ga gb) (momenta Ea Eb k θ) qUp pol ↔

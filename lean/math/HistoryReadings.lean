@@ -360,7 +360,7 @@ variable [StarModule ℂ A]
 section Bounded
 variable {D : Type*} [CStarAlgebra D]
 
-/-- For bounded history algebras the alternative construction requires
+/-- For bounded history algebras of bounded energy the alternative construction requires
 no summability test. The span of isometries follows from the unitary span. -/
 theorem generated : LaboratoryCluster.generated D := by
   intro x

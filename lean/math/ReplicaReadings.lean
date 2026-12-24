@@ -6,8 +6,8 @@ import math.StaticExperiments
 
 Use the nonzero probabilities of a finite resolution. Compute the
 derivative of the negative log of the power sum on both sides of
-replica number one. The competing lengths are those of homologous
-curves at the original geometry.
+replica number one. The competing lengths are an arbitrary set
+of real numbers, with no homology condition.
 -/
 namespace Theory
 noncomputable section

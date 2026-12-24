@@ -216,8 +216,8 @@ theorem equivalence_principle (B : LinearMap.BilinForm ℝ V) (hB : ∀ a b, B a
   rw [← hsum]
   module
 
-/-- The other direction, so that nothing is hidden: with one coupling for everything and
-momentum conserved, the demand of relativity is met for every carrier momentum. -/
+/-- The other direction, so that nothing is hidden: with one coupling for everything and momentum conserved,
+the demand of relativity is met for every carrier momentum with a finite soft factor (`B (p n) q ≠ 0`). -/
 theorem universal_coupling_invariant (B : LinearMap.BilinForm ℝ V) (hB : ∀ a b, B a b = B b a)
     (s : ι → ℝ) (g₀ : ℝ) (p : ι → V) (q : V) (hq : ∀ n, B (p n) q ≠ 0)
     (hcons : ∑ n, s n • p n = 0) : Invariant2 B s (fun _ => g₀) p q := by
