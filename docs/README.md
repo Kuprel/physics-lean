@@ -173,6 +173,10 @@ nineteen are conditions on data that a solution must construct first. Separate
 checks supply the Wilson definitions for U18 and U24–U27. All 31
 questions remain open.
 
+[ViennaTargets](../lean/math/ViennaTargets.lean) states the 29 problems that the
+IQOQI Vienna list still shows as open. They are not U entries. The
+[number table](ViennaToOQM.md) matches them to the Open Quantum Problems catalogue.
+
 [U6](../lean/physics/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site
 first vanishes strictly between $0.457$ and $1/2-\varepsilon$ with

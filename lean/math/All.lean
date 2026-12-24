@@ -4638,6 +4638,7 @@ import math.VertexContraction
 import math.VertexParameters
 import math.VertexPauli
 import math.VertexRules
+import math.ViennaTargets
 import math.Virasoro
 import math.VisibilitySeries
 import math.VolumeConvergence
