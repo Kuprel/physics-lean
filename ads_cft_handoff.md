@@ -4,14 +4,73 @@ Updated 2026-12-24 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
-below). Rounds 4 to 12 are lattice Yang–Mills. On 22 December 2026 all code
+below). Rounds 4 to 13 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
 conductor. It ended on 24 December 2026 with all its work committed and pushed.
 Round 10 (24 December 2026) is committed and pushed too. Rounds 11 and 12 (the same day) are below
-and are committed.
+and are committed. Round 13 (the same day) is committed too, but the proof index, the map and the essay do not have it yet.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round 13 on 24 December 2026: for d = 3 the constant does not depend on N
+
+**State.** Committed: 41 new modules `Trace*` and `Wilson*` in `lean/math`, `lean/checks/CheckWilsonUniform.lean`, 41 lines in `All.lean`,
+a new version of the string tension paper (45 pages), a changed section in `docs/WilsonStrongCoupling.md`, and this file. No old module was
+changed. The names of the new modules: `ls ~/quantum-scratch/ym/tension/notes/uniform/lean/math` (same files).
+
+- *Checked:* the 41 modules were compiled from scratch in import order, with warnings as errors, on top of 187 old modules whose sources are
+  the ones in the tree. `CheckWilsonUniform` passes. Only the three standard axioms. `leanchecker` accepts all 41 modules. None of
+  the 759 new names exists elsewhere in the library. The paper compiles without undefined references.
+- *Not done:* `All.lean` was not compiled as a whole, and `release.py` was not run.
+
+**Still to do: index, map and essay.**
+1. Run `map/tools/reindex.py --revision HEAD`.
+2. The Wilson loop box M93 (`map/data-3.js`) and step 9 of the essay (`info/essay.html`) still state the older theorem, with a constant that
+   depends on N and d (`Limit.tension_quadratic`). That is true, but weaker. Change both to `Limit.tension_uniform` and "depends only on d".
+   The two public artifacts have the older statement too.
+
+*Shared tree:* the working copy of `All.lean` has the line `import math.ViennaTargets` of another session, whose file is not committed. Leave this
+line out of a commit (it is a hunk of its own in `git add -p`) as long as `lean/math/ViennaTargets.lean` is not in the repository.
+
+**Theorem.** For every d ≥ 3 there is a constant C, which depends only on d, such that σ ≤ C λ² for all N, all closed G ⊂ U(N), all
+λ = N/β ≤ 1/4 and all limits of cubic even tori (`Limit.tension_uniform` in `WilsonUniform`). In Lean C is chosen before the group, the
+representation, β and the limit. The statement is new only for d = 3, because λ^(d−1) is better for d ≥ 4. For SU(N) and d = 3 this is the
+expected order, uniformly in N. C is not explicit and astronomically large (blocks of side 2⁴⁰ + 1). It is an upper bound only. U18 and U23 stay open.
+
+**What is different from the proof with C_N** (Sections 10 to 16 of the paper; Section 17 names the Lean files of every step).
+- All matrix functions are measured in the norms (E tr|F|^p)^(1/p) with tr = Tr/N and p = 2^(n+1). In Lean this is "level n". A product
+  costs one level.
+- *Noise:* noncommutative Khintchine for Gaussian matrices (`kick_fine`) and the inequality of Ball, Carlen and Lieb. Result: `noise_fine`.
+- *Reflection gain:* 2 − 1/p in the place of 2, by Stein interpolation between L² and L^∞ (`Limit.fold_fine`).
+- *The √T law for sums along an axis* was the missing step (Part XXXIV of the notes). It follows from exponential moments. The proof of
+  the multivariate Golden–Thompson inequality (Sutter, Berta, Tomamichel) reduces E tr exp(S) to the mean square of a product, and reflection
+  positivity bounds this mean square (`golden`, `Mirror.edge`, `Limit.total_fine`). No Markov property is needed.
+- *Induction:* `Limit.levels_fine`. The end of the proof is the old one (`Limit.thick_decay`, `Limit.fat_string`).
+
+**Review.** Referee agents read Sections 10 to 16 and marked every statement and every step of the proofs as correct. They found two faults, a
+missing recent reference (Tomar, arXiv:2611.38488) and the Lean section. Both are repaired. The numbers which the second paper cites
+(Theorems 1, 3, 4, 5, Proposition 7, Section 8) did not change.
+
+**Before the submission.** The abstract has 1623 characters, arXiv allows 1920 (limit from memory). Two references were not fully checked: the
+journal data of Tropp (Appl. Comput. Harmon. Anal. 44 (2018), 700–736) and the abstract of King (Comm. Math. Phys. 105 (1986), 675–690).
+
+**What could come next.**
+- *Second paper, easy:* in Corollary 4(c) of `centre-charge.tex` the constant C_N for d = 3 becomes universal. In Lean, `all_quadratic` in
+  `WilsonWeakCharge` has to use `Limit.tension_uniform`. The draft was left as it is, so that it still agrees with Lean.
+- *All charges for d = 3 without the logarithm (sketch, not proved).* The levels need not be done again for ρ^{⊗m}. Take the thick string F of the
+  last step and use F^{⊗m}. For unitary F and F′ we have ‖F^{⊗m} − F′^{⊗m}‖ ≤ m ‖F − F′‖ in the normalised L² norm. So strings of length
+  and duration of order 1/(m²λ) should give σ_S ≤ C (m²λ)² for every limit. Missing: `Limit.thick_decay` for the representation U^{⊗m}.
+- *Better in m (sketch, not proved).* E Re (tr F*F′)^m loses only about m E tr|F−F′|²/2 + m² E(Im tr F*F′)²/2. The trace of the
+  noise on one link has variance of order λ/N², so the second term should be small for m ≤ N². This would give σ_S ≤ C (mλ)². Missing: an
+  estimate of the trace part of thick lines through all levels.
+- *Subadditivity without clustering:* averaging `Limit.pair_loops` along axis 2 and Jensen's inequality give σ(S⊗S) ≤ 2σ(S) only if the
+  character of S is real. Then the centre acts trivially in S⊗S for irreducible S, so this says nothing new.
+- *U23–U32:* nothing was proved in this round, only the Lean statements were read. U32 (`nonlinearAdSConcentration`) is the only one of
+  them which is a closed proposition. The others take the physical data as parameters.
+
+Sources and scripts: `~/quantum-scratch/ym/tension/notes/uniform`, and Part XXXVI of `notes.md` there. From now on edit the paper in the repository
+and not `uniform.tex`. The build folder was deleted. `build.py $D checks/CheckWilsonUniform` (below) builds everything from scratch.
 
 ### Claude round 12 on 24 December 2026: weak coupling for all charges, without clustering
 
@@ -42,7 +101,7 @@ only through its normalised trace (`Limit.recolour`), so the old lemmas apply to
 **What could come next.**
 - *Idea, not worked out:* put the m lines of ρ^{⊗m} into m disjoint boxes. Then the noise costs m instead of m², which should give
   m^(2d−3) l^(d−1). One needs strings with charges at m different sites; the handles of Theorem C do this for two sites.
-- d = 3 without the logarithm for all charges: this needs `WilsonQuadratic` (78 modules) for ρ^{⊗m}. Large, and not started.
+- d = 3 without the logarithm for all charges: not started. Round 13 has a sketch which needs only the last step of the proof for ρ^{⊗m}.
 - m²l > 1/4: nothing is proved there without clustering.
 
 ### Claude round 11 on 24 December 2026: weak coupling for all charges
@@ -134,7 +193,7 @@ of round 8, because that overlaps recent work (see "Prior work" below).
 For every closed G ⊂ U(N) and every limit of cubic periodic tori:
 
 - d ≥ 4: σ ≤ C_d λ^(d−1), and R × T loops with T ≤ R satisfy 1 − W ≤ C λ R;
-- d = 3: σ ≤ C λ² log(1/λ), and 1 − W ≤ C λ R (1 + log T). Since then also σ ≤ C_N λ² (see "The last logarithm" below).
+- d = 3: σ ≤ C λ² log(1/λ), and 1 − W ≤ C λ R (1 + log T). Since then also σ ≤ C λ² (round 13 above).
 
 Both bounds for σ follow from the **box theorem**: σ ≤ 10(d−1)λ/w^(d−2) for every w ≥ 1 with
 250(d−1)(w+1)λ ≤ 1 and 4(d²−d−1)²(1 − W(w+1,w+1)) ≤ 1.
@@ -249,14 +308,14 @@ Villain action, exponentially small (abstract read only). The paper draft says a
 
 **Next steps, in order.**
 
-1. The paper compiles (41 pages, tectonic) and has its author line and AI-use section since
+1. The paper compiles (45 pages since round 13, tectonic) and has its author line and AI-use section since
    186f0e7d. The arXiv submission is in the user's hands. It needs the .tex file, not a PDF. Send no emails about it
    without the user's go-ahead.
-2. Any copy of the paper without Theorem 5 (no logarithm for d = 3) is older. Use the current file.
+2. Any copy of the paper without Theorem 5 (no logarithm for d = 3), or with a constant C_N in it, is older. Use the current file.
 3. The user wants every statement of the paper proved in Lean first, with the three standard axioms only. After a change
    compare each statement with its Lean version. Section 17 of the paper names the files.
-4. If the user wants a stronger result, there are two candidates, both without a proof so far: a constant for d = 3 that
-   does not depend on N, and the logarithm in V(R) for SU(N) and d = 3. The ideas are below.
+4. If the user wants a stronger result, a candidate without a proof so far is the logarithm in V(R) for SU(N) and d = 3. The idea is
+   below. More candidates are in round 13 above.
 5. Optional: the round 8 result for `wilsonLaw` in `CheckLatticeMass`.
 
 **The logarithm in V(R) for SU(N), d = 3 (hand sketch, not proved).** Use `decay_of` with the comb frames. Its bound is
@@ -264,7 +323,8 @@ the mean of Π_j J_j/(J_j + κλ), where J_j depends on the spatial links of the
 rough links need a bound of the kind E exp(s Σ_j cost(p + j e₀)) ≤ (1 − s)^(−N²T) for one spatial plaquette in T slices,
 from Gaussian domination. This should give V(R) ≥ cκλ(1 + log min(R, 1/(Nλ))).
 
-**The last logarithm for d = 3 is removed (Lean and paper, 23 December 2026).**
+**The last logarithm for d = 3 is removed (Lean and paper, 23 December 2026).** Round 13 has replaced this version by one in which C
+depends only on d. The older proof is still in the library.
 For every N and every d ≥ 3 there is a constant C such that σ ≤ C λ² for all closed G ⊂ U(N), all λ ≤ 1/4 and all
 limits of cubic periodic tori (`Limit.tension_quadratic` in `WilsonQuadratic`). C depends only on N and d. It is not
 explicit. The blocks of the proof have a side of about 2·10²⁴, so C is astronomically large. The statement is new only for d = 3; for d ≥ 4 the bound λ^(d−1) is better.
@@ -301,17 +361,7 @@ Notes on what does not work (for later attempts on better constants or other bou
   cost λ v log v, so within a cost of order λ per unit length the lines spread only over v ≤ w/log w.
   Any balance of jumps against the attraction of two lines gives λ² log(1/λ) again.
 
-Still open for d = 3: a lower bound on σ of the order λ², an explicit constant, and a constant that does not depend on N
-(the box theorem has one, with the logarithm).
-
-**A constant for d = 3 that does not depend on N (idea, not proved).** Use the normalised Schatten norms
-(E tr|F|^q)^(1/q) with tr = Tr/N. In them the Gaussian noise has the size C √(qλ) for every N. The one-step inequality
-(`Limit.one_step`) works for every norm on the matrices. The noise estimate should work with the Ball–Carlen–Lieb inequality
-in place of `two_point`, and the reflection gain (`Limit.fold_sub`) by interpolation between L² and L^∞. What is missing is
-the √T law for sums along an axis (`Limit.odd_sum`) in these norms: our proof gives it uniformly in N only for
-E (tr|S|²)^k. The Lyons–Zheng decomposition into a forward and a backward martingale would give it, but it needs the
-Markov property along the axis, which we cannot prove for limits of cubic tori. Details are in Part XXXIV of
-`~/quantum-scratch/ym/tension/notes/notes.md`.
+Still open for d = 3: a lower bound on σ of the order λ², and an explicit constant without the logarithm.
 
 **Beyond λ^(d−1) for d ≥ 4 (open).** The box stops at w ≈ 1/λ because thin lines lose their mean there. Heuristically
 two lines with short jumps would give λ⁵ for d = 4 and σ = 0 for d ≥ 5 (the relative motion of two lines has no bound state

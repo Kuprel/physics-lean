@@ -9,6 +9,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\re}{Re}
 \newcommand{\E}{\mathbb E}
 \newcommand{\C}{\mathbb C}
@@ -22,7 +23,7 @@
 \DeclareMathOperator{\cay}{cay}
 \title{An upper bound on the string tension of lattice Yang--Mills theory at weak coupling}
 \author{Brett Kuprel}
-\date{23 December 2026}
+\date{24 December 2026}
 \begin{document}
 \maketitle
 
@@ -31,15 +32,15 @@ We consider lattice gauge theory with the Wilson action on $\Z^d$, $d\ge 3$, for
 group $G\subseteq U(N)$, with weight $\exp(-\beta\sum_p\re\Tr(1-U_p))$. Put $\lambda=N/\beta$. We prove that every
 infinite-volume limit of cubic periodic tori has string tension
 \[
-\sigma\le C_d\,\lambda^{d-1}\quad(d\ge4),\qquad\qquad \sigma\le C\lambda^2\log(1/\lambda)\quad(d=3)
+\sigma\le C_d\,\lambda^{d-1}
 \]
-for $\lambda\le\frac14$, with constants which do not depend on $N$ and $G$. For $d=3$ we also remove the logarithm, with a constant which depends on $N$: $\sigma\le C_N\lambda^2$. Bounding large loops by powers of
-the plaquette gives only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order.
+for $\lambda\le\frac14$, with constants which do not depend on $N$ and $G$. Bounding large loops by powers of
+the plaquette gives only $\sigma=O(\lambda)$. For $SU(N)$, $N\ge2$, in three dimensions $\lambda^2$ is the predicted order, uniformly in $N$.
 The reason for the power $d-1$ is that a string can spread. We show that $\sigma\le10(d-1)\lambda/w^{d-2}$ for every $w\le c_d/\lambda$ such that $(w+1)\times(w+1)$ Wilson
 loops are close to $1$. We also show that for $1\le T\le R$ the normalised $R\times T$ Wilson loop is at least $1-C\lambda R$ if $d\ge4$, and at least
 $1-C\lambda R(1+\log T)$ if $d=3$, so that $w$ can be chosen of order $1/\lambda$, up to a logarithm if $d=3$. For $G=U(N)$ and for $G=SU(N)$, $N\ge2$, we prove upper bounds for loops which show that these two estimates are sharp,
 up to constants which do not depend on $N$. The proofs combine a reflection positivity inequality for averages of parallel
-transports in neighbouring time slices with families of lattice paths with small overlap. The bound without the logarithm uses lines which are averaged over blocks, on all scales up to $1/\lambda$. All theorems have
+transports in neighbouring time slices with families of lattice paths with small overlap. If $d=3$, then this gives only $\sigma\le C\lambda^2\log(1/\lambda)$. To remove the logarithm we use lines which are averaged over blocks, on all scales up to $1/\lambda$, and estimates in the $L^p$ norms of the normalised trace. All theorems have
 been checked in Lean, in every dimension.
 \end{abstract}
 
@@ -118,22 +119,24 @@ $K=250(d^2-d-1)^2C_1$, and let $w+1$ be the integer part of $1/(Kq\lambda)$. If 
 If $w<1$, then $2Kq\lambda>1$. By \eqref{eq:straight} below $\ell(1,1)\le\lambda\le\frac14$, so $\sigma\le-\log(1-\ell(1,1))\le2\lambda\le2\lambda(2Kq\lambda)^{d-2}$.
 \end{proof}
 
-For $d=3$ we can also remove the logarithm. Then our constant depends on $N$.
+For $d=3$ we can also remove the logarithm.
 
 \begin{theorem}\label{thm:nolog}
-Let $d=3$. For every $N$ there is a constant $C_N$ such that, in the generality of Theorem \ref{thm:loops}, if $\lambda\le\frac14$ then
+Let $d=3$. There is a universal constant $C$ such that, in the generality of Theorem \ref{thm:loops}, if $\lambda\le\frac14$ then
 \[
-\sigma\le C_N\,\lambda^2 .
+\sigma\le C\,\lambda^2 .
 \]
 \end{theorem}
 
-The proof is in Sections \ref{sec:thick} to \ref{sec:ends}. It works for all $d\ge3$, with a constant which depends on $N$ and $d$, but for $d\ge4$ Theorem \ref{thm:sigma} is stronger. So for $d=3$ we have a bound with a constant which does not depend on $N$, and a bound of the predicted order in $\lambda$, but we do not have both
-at the same time. We did not compute $C_N$. It is very large, because the proof uses blocks with a side of more than $10^{24}$.
+The proof is in Sections \ref{sec:thick} to \ref{sec:ends}. It works for all $d\ge3$, with a constant which depends only on $d$, but for $d\ge4$ Theorem \ref{thm:sigma} is stronger. We did not compute $C$. It is very large, because the proof uses blocks with a side of more than $10^{12}$. The
+constant in Theorem \ref{thm:sigma} is much better, and its proof is shorter.
 
 \paragraph{The idea of the proof of Theorem \ref{thm:nolog}.} The logarithm in Theorem \ref{thm:sigma} is the self-energy of a thin line. So we use thick lines. Divide the lattice into blocks with an odd side $B$. The line of the next level between the centres of two neighbouring blocks is a unitary average of the transports along parallel lines of the length $B$, one for each site of the
 block. We repeat this until the lines have a width of order $1/\lambda$. Three facts keep the errors under control. First, the change of a slice in one time step is not worse than independent noise of size $\sqrt\lambda$ on all links. Such noise changes a line of any level only by $O(\sqrt\lambda)$, because the weight of a single link in a line decreases geometrically with the level.
 Second, by reflection positivity $s$ time steps cost only $\sqrt s$ times as much as one step. Third, we need the same bounds for the lines which are averaged in all directions, and not only in the slices orthogonal to the time axis. The two kinds of lines differ by terms of the second order, and by reflection positivity these terms do not accumulate from level to level. It follows that the plaquettes made of
 lines of level $j$ differ from $1$ by $O(\sqrt{\lambda B^j})$ in the mean, as long as $\lambda B^j$ is small. At the last level a string with a length of order $1/\lambda$ hardly changes during a time of order $1/\lambda$. So $\sigma\lambda^{-2}$ is bounded.
+The constants do not depend on $N$, because we measure matrix functions $F$ of the configuration only in the norms $(\E\frac1N\Tr(F^*F)^{p/2})^{1/p}$. For these norms noise of size $\sqrt\lambda$ on one link has the size $C\sqrt{p\lambda}$ for all $N$, and independent
+contributions still add up in quadrature. The second fact above then needs an estimate for exponential moments of sums of matrices which do not commute. We prove it with the method behind the multivariate Golden--Thompson inequality \cite{SBT}.
 
 \paragraph{The static potential.} Let $V(R)=\lim_{T}-\frac1T\log W(R,T)$. By concavity
 $V(R)$ is at most $-\frac1R\log W(R,R)$. So Theorem \ref{thm:loops} gives
@@ -156,18 +159,17 @@ The inequality $W(R,T)\ge W(1,1)^{RT}$, which goes back to Seiler \cite{Seiler78
 give $\sigma=O(\lambda)$. In the same way Theorem \ref{thm:loops} alone gives $\sigma=O(\lambda^2)$ for $d\ge4$, from loops of size $1/\lambda$. In dimension two and for $G=U(N)$ or $SU(N)$ this is the true order: in infinite volume the plaquettes are independent, $\sigma=-\log W(1,1)$, and
 this is of order $\lambda$ as $\beta\to\infty$. So the restriction $d\ge3$ is necessary. For $G=SU(N)$, $N\ge2$, and $d=3$ the coupling $g^2$ has the
 dimension of a mass, and the string tension in lattice units is expected to be of order $\lambda^2$ (see \cite{KKN} for
-an analytic prediction). Theorem \ref{thm:sigma} proves the upper half of this up to the factor $\log(1/\lambda)$,
-with the expected dependence on $N$. Theorem \ref{thm:nolog} removes this factor, with a constant which depends on $N$. In other cases Theorem \ref{thm:sigma} is not sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$, and for $d\ge5$ one expects $\sigma=0$ at weak coupling. The power $d-1$ comes from the self-energy of a thin line, which is of order $\lambda$ per unit length: transports over distances much larger
+an analytic prediction). Theorem \ref{thm:nolog} proves the upper half of this, with the expected dependence on $N$. In other cases Theorem \ref{thm:sigma} is not sharp. For $SU(N)$ and $d=4$ asymptotic freedom predicts an exponentially small $\sigma$, and for $d\ge5$ one expects $\sigma=0$ at weak coupling. The power $d-1$ comes from the self-energy of a thin line, which is of order $\lambda$ per unit length: transports over distances much larger
 than $1/\lambda$ are not almost equal, and Theorem \ref{thm:box} does not apply. For $d=3$ this self-energy grows logarithmically with the length. This is the logarithm in Theorems \ref{thm:loops} and \ref{thm:sigma}. By Corollary \ref{cor:narrow} below, Theorem \ref{thm:box} cannot give
 a better power of $\lambda$ for $U(N)$ and $SU(N)$, $N\ge2$, and if $d=3$ it cannot give a bound without the logarithm. This is why the proof of Theorem \ref{thm:nolog} uses thick lines. For
-$G=U(1)$ and $d=3$ an exponentially small $\sigma$ is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
+$G=U(1)$ and $d=3$ an exponentially small $\sigma$ is expected. For the Villain action this is known: G\"opfert and Mack \cite{GM} proved $\sigma>0$ at all couplings, with an exponentially small lower bound, and Ito \cite{Ito} gave an upper bound of the same form. According to a recent preprint of Tomar \cite{Tomar}, the Wilson action with free boundary conditions also has an area law at all couplings, for $U(1)$ with an exponentially small lower bound on the string tension, and more generally for all closed $G\subseteq U(N)$ which contain the scalar matrices $z1$ with $|z|=1$. For finite groups, and for representations whose charges can be screened, such as $SO(3)\subset U(3)$, one
 expects $\sigma=0$ at weak coupling. We prove no lower bound on $\sigma$ and nothing about a continuum limit.
 
 \paragraph{Related work.}
 Reflection positivity for the Wilson action is due to Osterwalder and Seiler \cite{OS}. Infrared bounds from reflection positivity were
 introduced in \cite{FSS,DLS}. Borgs and Seiler \cite{BS} proved them for Polyakov loops. For $G=U(N)$ or $SU(N)$ in $k\ge3$ space dimensions they obtain deconfinement if the number $L_0$ of time layers
 satisfies $(1+2\lambda)^{L_0}\le1+c_k$, so for $L_0$ up to a constant times $1/\lambda$. Their bound contains the factor $(1+2\lambda)^{L_0}-1$ \cite[(III.59)]{BS}, which is also the factor for a straight line in \eqref{eq:straight} below, and it
-comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, the comparison of scales in Proposition \ref{prop:compare}, and the use of open lines at zero temperature. For $U(1)$ in four dimensions $\sigma=0$ at weak coupling \cite{Guth,FS}.
+comes from the same count of contractions. What we add to it is the average over paths in Proposition \ref{prop:step}, the comparison of scales in Proposition \ref{prop:compare}, and the use of open lines at zero temperature. For $U(1)$ in four dimensions $\sigma=0$ at weak coupling \cite{Guth,FS,King}.
 
 Simon and Yaffe \cite{SY} proved upper bounds on Wilson loops by a perimeter law, see also Chatterjee \cite{Chatterjee21}. Proposition \ref{prop:perimeter} is a bound of this kind with an explicit constant. The logarithm in Theorem \ref{thm:sharp} comes from the mechanism of Mermin and Wagner \cite{MW}, which was also used in
 \cite{Chatterjee} for groups with a central $U(1)$.
@@ -808,16 +810,38 @@ The proofs use only that there are orthonormal matrices $X_k$ in the Lie algebra
 
 \section{Thick lines}\label{sec:thick}
 
-In Sections \ref{sec:thick} to \ref{sec:ends} we prove Theorem \ref{thm:nolog}. The proof works for all $d\ge3$, with a constant which depends on $N$ and $d$. We replace the thin lines of the
-previous sections by averages over blocks. In these sections we write $\norm F_q=(\E\norm F^q)^{1/q}$ for functions $F$ of the configuration with values in $M_N(\C)$ or in $\R$. They are always continuous functions of finitely many
-links. The letter $C$ stands for positive constants which depend only on $N$, on $d$ and on the side $B$ of the blocks, and which may differ from one occurrence to the next.
+In Sections \ref{sec:thick} to \ref{sec:ends} we prove Theorem \ref{thm:nolog}. The proof works for all $d\ge3$, with a constant which depends only on $d$. We replace the thin lines of the
+previous sections by averages over blocks. The letter $C$ stands for positive constants which depend only on $d$ and on the side $B$ of the blocks, and which may differ from one occurrence to the next. No constant in these sections depends on $N$ or $G$, except for the prefactors in the definition of slow functions in the proof of Proposition \ref{prop:thick}, which do not enter the result.
+
+\paragraph{Norms.} Let $\tr=\frac1N\Tr$ be the normalised trace on $M_N(\C)$, and let $\norm X_\infty$ be the operator norm of a matrix $X$. In these sections we consider functions $F$ of the configuration with values in $M_N(\C)$ or in $\C$, where we regard a number as a multiple of
+the unit matrix. They are continuous functions of finitely many links, and sometimes also of finitely many independent random matrices with values in $U(N)$. We put
+\[
+\norm F_p=\big(\E\tr(F^*F)^{p/2}\big)^{1/p},\qquad\norm F_\infty=\sup\norm{F(\cdot)}_\infty .
+\]
+\emph{The exponents $p$ and $q$ are always powers of $2$ with $p,q\ge2$.} We call $F$ unitary if all its values are unitary. For all such functions $F$ and $H$
+\begin{itemize}
+\item[(N1)] $\norm{F+H}_p\le\norm F_p+\norm H_p$ and $\norm F_p\le\norm F_{2p}\le\norm F_\infty$, moreover $\norm{F^*}_p=\norm F_p$, and $\norm{uFv}_p=\norm F_p$ and $\norm u_p=1$ if $u$ and $v$ are unitary,
+\item[(N2)] $\norm{FH}_p\le\norm F_{2p}\norm H_{2p}$ and $\norm{FH}_p\le\norm F_\infty\norm H_p$,
+\item[(N3)] $\norm{F+H}_p^2+\norm{F-H}_p^2\le2\norm F_p^2+2(p-1)\norm H_p^2$.
+\end{itemize}
+These are well-known properties of the $L^p$ norms of a tracial state \cite{PisierXu}, and (N3) is the inequality of Ball, Carlen and Lieb \cite{BCL}, see \cite{RicardXu} for general tracial states. For powers of $2$ they have short proofs. Let $\tau(F)=\E\tr F$. Then $\tau(FH)=\tau(HF)$ and $\norm F_{2p}^2=\norm{F^*F}_p$. We also show that
+$|\tau(F^p)|\le\norm F_p^p$. For $p=2$ the first part of (N2) follows from the Cauchy--Schwarz inequality, since $\norm{FH}_2^2=\tau(F^*F\,HH^*)$, and the other claims are clear. Suppose that all claims hold for $p$. Put $A=F^*F$ and $D=HH^*$. Then
+\[
+\norm{FH}_{2p}^{2p}=\tau\big((H^*AH)^p\big)=\tau\big((AD)^p\big)\le\norm{AD}_p^p\le\norm A_{2p}^p\norm D_{2p}^p=\norm F_{4p}^{2p}\norm H_{4p}^{2p},
+\]
+and $|\tau(F^{2p})|\le\norm{F^2}_p^p\le\norm F_{2p}^{2p}$. The triangle inequality for $2p$ follows, if we expand $(F+H)^*(F+H)$ and use (N2). Taking $H=1$ in (N2) we get $\norm F_p\le\norm F_{2p}$. The second part of (N2) holds since $H^*F^*FH\le\norm F_\infty^2H^*H$. Finally let $A=F^*F+H^*H$ and $D=F^*H+H^*F$, and $f=\norm F_{2p}$ and $h=\norm H_{2p}$. Then
+$\norm A_p\le f^2+h^2$ and $\norm D_p\le2fh$, so
+\begin{align*}
+\norm{F+H}_{2p}^2+\norm{F-H}_{2p}^2&=\norm{A+D}_p+\norm{A-D}_p\le2\big(\norm A_p^2+(p-1)\norm D_p^2\big)^{1/2}\\
+&\le2\big((f^2+h^2)^2+4(p-1)f^2h^2\big)^{1/2}\le2f^2+2(2p-1)h^2 .
+\end{align*}
+The same facts hold for single matrices $X$ and the numbers $\norm X_p=(\tr(X^*X)^{p/2})^{1/p}$, because we can regard matrices as constant functions. They also hold, with the same proofs, for measurable matrix functions which have finite moments of all orders. We use this only in Lemma \ref{lem:kick}. By (N2) products of small factors are of a higher order, but each product costs a factor $2$ in the exponent.
 
 \paragraph{Averages of unitary matrices.} For $M\in M_N(\C)$ put $S=\frac14(M-M^*)$ and
 \[
 \cay M=(1+S)(1-S)^{-1}=2(1-S)^{-1}-1 .
 \]
-The matrix $S$ is skew-Hermitian, so $\norm{(1-S)X}^2=\norm X^2+\norm{SX}^2$ for all $X$. Hence $1-S$ is invertible, multiplication by $(1-S)^{-1}$ from the left or from the right does not increase the
-norm, and $\cay M$ is unitary. Let $u_i$ be unitary matrices, where $i$ runs over a finite set with a distinguished element $o$. Put
+The matrix $S$ is skew-Hermitian, so $|(1-S)\xi|^2=|\xi|^2+|S\xi|^2$ for all vectors $\xi$. Hence $1-S$ is invertible, $\norm{(1-S)^{-1}}_\infty\le1$, and $\cay M$ is unitary. Let $u_i$ be unitary matrices, where $i$ runs over a finite set with a distinguished element $o$. Put
 \[
 \Av_iu_i=u_o\cay\big(\av_iu_o^{-1}u_i\big),
 \]
@@ -825,21 +849,21 @@ where $\av_i$ is the arithmetic mean. This is a unitary matrix. Since $\cay(gMg^
 \begin{equation}\label{eq:equivariant}
 \Av_i(gu_ih)=g\,(\Av_iu_i)\,h,\qquad\Av_i(u_i^{-1})=(\Av_iu_i)^{-1}
 \end{equation}
-for unitary $g$ and $h$, and $\Av_iu=u$.
+for unitary $g$ and $h$, and $\Av_iu=u$. If the $u_i$ are unitary functions, then $\Av_iu_i$ is again a unitary function.
 
 \begin{lemma}\label{lem:average}
-There is a universal constant $C$ such that for all unitary matrices $u_i$, $v_i$, $p_i$, $q_i$
+There is a universal constant $C$ such that for all $p$ and all unitary functions $u_i$, $v_i$, $a_i$, $b_i$
 \begin{itemize}
-\item[(i)] $\norm{\Av_iu_i-u_o}\le\av_i\norm{u_i-u_o}$ and $\norm{\Av_iu_i-\av_iu_i}\le\av_i\norm{u_i-u_o}^2$,
-\item[(ii)] $\norm{\Av_iu_i-\Av_iv_i}\le2\norm{u_o-v_o}+\av_i\norm{u_i-v_i}$,
-\item[(iii)] $\norm{\Av_i(p_iq_i)-(\Av_ip_i)(\Av_iq_i)}\le C\av_i\big(\norm{p_i-p_o}^2+\norm{q_i-q_o}^2\big)$.
+\item[(i)] $\norm{\Av_iu_i-u_o}_p\le\av_i\norm{u_i-u_o}_p$ and $\norm{\Av_iu_i-\av_iu_i}_p\le\av_i\norm{u_i-u_o}_{2p}^2$,
+\item[(ii)] $\norm{\Av_iu_i-\Av_iv_i}_p\le2\norm{u_o-v_o}_p+\av_i\norm{u_i-v_i}_p$,
+\item[(iii)] $\norm{\Av_i(a_ib_i)-(\Av_ia_i)(\Av_ib_i)}_p\le C\av_i\big(\norm{a_i-a_o}_{2p}^2+\norm{b_i-b_o}_{2p}^2\big)$.
 \end{itemize}
 \end{lemma}
 \begin{proof}
-Let $w_i=u_o^{-1}u_i$ and $M=\av_iw_i$. Then $S=\frac14((M-1)-(M-1)^*)$ has norm at most $\frac12\norm{M-1}$, and $\cay M-1=2S(1-S)^{-1}$. This gives the first part of (i). Moreover $\cay M-1-2S=2S(1-S)^{-1}S$ has norm at most
-$\frac12\norm{M-1}^2$, and $2S-(M-1)=\frac12\av_i(w_i-1)^*(w_i-1)$. So $\norm{\cay M-M}\le\av_i\norm{w_i-1}^2$, and this is the second part. For (ii) use
-$\cay M-\cay M'=2(1-S)^{-1}(S-S')(1-S')^{-1}$, whose norm is at most $\norm{M-M'}$. In (iii) we may assume $p_o=q_o=1$, by \eqref{eq:equivariant}. By (i) both $\Av_i(p_iq_i)$ and $(\Av_ip_i)(\Av_iq_i)$ are equal to
-$1+\av_i(p_i-1)+\av_i(q_i-1)$, up to terms of the size of the right side.
+Let $w_i=u_o^{-1}u_i$ and $M=\av_iw_i$. Then $S=\frac14((M-1)-(M-1)^*)$ satisfies $\norm S_q\le\frac12\norm{M-1}_q$, and $\cay M-1=2S(1-S)^{-1}$. This gives the first part of (i). Moreover $\cay M-1-2S=2S(1-S)^{-1}S$ is at most
+$2\norm S_{2p}^2\le\frac12\norm{M-1}_{2p}^2$ in $\norm\cdot_p$, and $2S-(M-1)=\frac12\av_i(w_i-1)^*(w_i-1)$ is at most $\frac12\av_i\norm{w_i-1}_{2p}^2$. This is the second part. For (ii) use
+$\cay M-\cay M'=2(1-S)^{-1}(S-S')(1-S')^{-1}$, whose norm is at most $\norm{M-M'}_p$. In (iii) we may assume $a_o=b_o=1$, by \eqref{eq:equivariant}. By (i) and (N2) both $\Av_i(a_ib_i)$ and $(\Av_ia_i)(\Av_ib_i)$ are equal to
+$1+\av_i(a_i-1)+\av_i(b_i-1)$, up to terms of the size of the right side.
 \end{proof}
 
 \paragraph{Blocks.} Let $B=2m+1$ be an odd integer. A \emph{field} is a family $u$ of unitary matrices $u(y,c)$ for the links from $y$ to $y+e_c$. The configuration gives a field, which we denote by $x$. For $y,b\in\Z^d$ let
@@ -866,28 +890,50 @@ For $s\ge0$ let $V^j(X;s)=V^j(X;1)V^j(X+e_a;1)\cdots V^j(X+(s-1)e_a;1)$ and $V^j
 reflection of $x_a$ maps $V^j(X;s)$ to $V^j(X';-s)$, where $X'$ is the mirror image of $X$. If necessary we write $T^{a,j}_c$ and $V^{a,j}$.
 
 \begin{proposition}\label{prop:levels}
-Let $B\ge256^{10}$. There are positive constants $C_0$, $C_1$ and $\varepsilon\le1$, which depend only on $N$, $d$ and $B$, such that for all closed $G\subseteq U(N)$, all $\lambda>0$, all limits $P$, all levels $j\ge0$, all axes $a$, $c$ and $c'$ with $c,c'\ne a$, all $X$ and all
-integers $k\ge1$ the lines of type $a$ satisfy
+Let $B\ge2^{40}$. There are positive constants $C_0$, $C_1$ and $\varepsilon\le1$, which depend only on $d$ and $B$, such that for all $N$, all closed $G\subseteq U(N)$, all $\lambda>0$, all limits $P$, all levels $j\ge0$, all axes $a$, $c$ and $c'$ with $c,c'\ne a$, all $X$ and all
+$p$ the lines of type $a$ satisfy
 \begin{align*}
-(\mathrm P_j)&\quad\big\lVert T^j_c(X)T^j_{c'}(X+B^je_c)-T^j_{c'}(X)T^j_c(X+B^je_{c'})\big\rVert_{2k}\le C_0k^3\sqrt{\lambda B^j}&&\text{if }k^{10}\lambda B^j\le\varepsilon,\\
-(\mathrm S_j)&\quad\big\lVert T^j_c(X)-V^j(X;1)\,T^j_c(X+e_a)\,V^j(X+B^je_c;1)^{-1}\big\rVert_{2k}\le C_1k^2\sqrt\lambda&&\text{if }k^{10}\lambda B^j\le4^{10}\varepsilon .
+(\mathrm P_j)&\quad\big\lVert T^j_c(X)T^j_{c'}(X+B^je_c)-T^j_{c'}(X)T^j_c(X+B^je_{c'})\big\rVert_p\le C_0\,p^2\sqrt{\lambda B^j}&&\text{if }p^8\lambda B^j\le\varepsilon,\\
+(\mathrm S_j)&\quad\big\lVert T^j_c(X)-V^j(X;1)\,T^j_c(X+e_a)\,V^j(X+B^je_c;1)^{-1}\big\rVert_p\le C_1\,p\,\sqrt\lambda&&\text{if }p^8\lambda B^j\le8^8\varepsilon .
 \end{align*}
 \end{proposition}
 
 So the plaquettes made of thick lines are close to $1$ as long as $B^j$ is small compared with $1/\lambda$, and a thick line changes only by $O(\sqrt\lambda)$ from one slice to the next, however long it is. This is wrong for thin lines: if $G=U(N)$, then by
 Theorem \ref{thm:sharp} and \eqref{eq:norms} a straight line of length $R\le1/\lambda$ changes by an amount of order $\sqrt{\lambda R}$.
 
-From now on we always assume that $B\ge256^{10}$. The proof is an induction over $j$, and it is finished at the end of Section \ref{sec:types}. We derive $(\mathrm S_j)$ from the statements $(\mathrm P_i)$ with $i<j$, by a comparison of two neighbouring slices with independent
+From now on we always assume that $B\ge2^{40}$. The proof is an induction over $j$, and it is finished at the end of Section \ref{sec:types}. We derive $(\mathrm S_j)$ from the statements $(\mathrm P_i)$ with $i<j$, by a comparison of two neighbouring slices with independent
 noise. Then we derive $(\mathrm P_j)$ from $(\mathrm S_j)$. Here $(\mathrm S_j)$ for the lines of type $a$ gives only plaquettes in planes which contain the axis $a$, and so we have to compare lines of different types. The induction works because $C_1$ does not depend on $C_0$.
 
 \section{One step is not worse than independent noise}\label{sec:pairs}
 
-For an invertible matrix $M\in M_N(\C)$ let $\nu(M)=M(M^*M)^{-1/2}$. This is the only unitary matrix with the smallest distance from $M$. So $\nu(uMv)=u\,\nu(M)\,v$ for unitary $u$ and $v$, $\nu(M^*)=\nu(M)^{-1}$, and
-$\norm{\nu(M)-1}\le\norm{\nu(M)-M}+\norm{M-1}\le2\norm{M-1}$. Let $\omega$ be a centred Gaussian matrix with variance $1/\beta$ in every real direction of $M_N(\C)$, and let $\gamma$ be the law of $\nu(1+\omega)$. It is
-invariant under $g\mapsto g^{-1}$ and under conjugation by unitary matrices. As $\E\norm\omega^{2j}\le(2N^2j/\beta)^j$, a random matrix $g$ with the law $\gamma$ satisfies
-\begin{equation}\label{eq:kick}
-\norm{g-1}_{2j}\le c_N\,j\sqrt\lambda\qquad\text{for all integers }j\ge1,\quad\text{with }c_N=3\sqrt N .
+For an invertible matrix $M\in M_N(\C)$ let $|M|=(M^*M)^{1/2}$ and $\nu(M)=M|M|^{-1}$. This is a unitary matrix, $\nu(uMv)=u\,\nu(M)\,v$ for unitary $u$ and $v$, and $\nu(M^*)=\nu(M)^{-1}$. We have
+\[
+|M|-1=(|M|+1)^{-1}(M^*M-1)=(|M|+1)^{-1}\big(M^*(M-1)+(M-1)^*\big),
+\]
+and the matrices $(|M|+1)^{-1}M^*$ and $(|M|+1)^{-1}$ have an operator norm of at most $1$. So
+\begin{equation}\label{eq:polar}
+\norm{\nu(M)-1}_p\le\norm{\nu(M)(1-|M|)}_p+\norm{M-1}_p\le3\,\norm{M-1}_p .
 \end{equation}
+Let $\omega$ be a centred Gaussian matrix with variance $1/\beta$ in every real direction of $M_N(\C)$, with respect to the inner product $\re\Tr X^*Y$, and let $\gamma$ be the law of $\nu(1+\omega)$. This matrix is defined with probability $1$, because $1+\omega$ is almost surely invertible. The law $\gamma$ is
+invariant under $g\mapsto g^{-1}$ and under conjugation by unitary matrices.
+
+The first bound in the next lemma is the noncommutative Khintchine inequality for Gaussian variables \cite{Buchholz,Tropp}. We give the short proof.
+
+\begin{lemma}\label{lem:kick}
+We have $\norm\omega_p\le\sqrt{p\lambda}$. So a random matrix $g$ with the law $\gamma$ satisfies
+\begin{equation}\label{eq:kick}
+\norm{g-1}_p\le3\sqrt{p\lambda}\qquad\text{for all }p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X$ be the Hermitian matrix $\begin{pmatrix}0&\omega\\\omega^*&0\end{pmatrix}$. We have $X=\sum_ig_iA_i$ with fixed Hermitian matrices $A_i$ and independent centred Gaussian variables $g_i$ with variance $1/\beta$. Since $\E\omega\omega^*=\E\omega^*\omega=2N/\beta=2\lambda$, we have $\frac1\beta\sum_iA_i^2=\E X^2=2\lambda$. For an integer $k\ge1$ integration by
+parts gives
+\[
+\E\Tr X^{2k}=\frac1\beta\sum_i\ \sum_{r+s=2k-2}\E\Tr A_iX^rA_iX^s .
+\]
+In an orthonormal basis of eigenvectors of $X$ with the eigenvalues $\xi_1,\xi_2,\dots$ the trace on the right is $\sum_{m,n}|(A_i)_{mn}|^2\xi_n^r\xi_m^s$. As $r+s$ is even, $(r+s)\,\xi_n^r\xi_m^s\le r\,\xi_n^{r+s}+s\,\xi_m^{r+s}$, and so this sum is at most $\Tr A_i^2X^{2k-2}$. Hence
+$\E\Tr X^{2k}\le(2k-1)\,2\lambda\,\E\Tr X^{2k-2}$, and by induction $\E\tr(\omega^*\omega)^k\le(2\lambda)^k\cdot1\cdot3\cdots(2k-1)\le(2k\lambda)^k$. The first claim is the case $p=2k$, and the second one follows from \eqref{eq:polar}.
+\end{proof}
 
 For the field $x$ and an axis $a$ let $x'$ be the next slice, carried back along the links in the direction $a$:
 \[
@@ -921,33 +967,52 @@ Now $2z-p=q+\omega$ and $\nu(q_e+\omega_e)=q_e\,\nu(1+q_e^{-1}\omega_e)$. For gi
 
 \section{Sums along an axis}\label{sec:axis}
 
-\begin{lemma}\label{lem:double}
-Let $\theta$ be the reflection in a plane of sites orthogonal to an axis, and let $F$ be a function of links on one side of this plane with values in $M_N(\C)$. Then
-$\norm{F-F\circ\theta}_{2r}\le\big(2-\frac1{2r}\big)\norm F_{2r}$ for all integers $r\ge1$.
+In this section $\theta$ is a reflection in a plane of sites orthogonal to an axis, and we use reflection positivity in the following form. If $F$ is a function of links on one side of this plane with values in $M_n(\C)$, then $\E\tr(F\circ\theta)^*F\ge0$. This follows from the proof of
+Lemma \ref{lem:transfer}. The first lemma is a version of Stein's interpolation theorem \cite{Stein}.
+
+\begin{lemma}\label{lem:interpolation}
+Let $z\mapsto H(z)$ be a bounded continuous map from the strip $0\le\re z\le1$ to the continuous matrix functions of a fixed finite set of links, which is analytic for $0<\re z<1$, with respect to the norm $\norm\cdot_\infty$. If $\norm{H(iy)}_\infty\le M_0$ and $\norm{H(1+iy)}_2\le M_1$ for all $y\in\R$, then
+$\norm{H(2/p)}_p\le M_0^{1-2/p}M_1^{2/p}$ for all $p$.
 \end{lemma}
 \begin{proof}
-For all matrices $u$ and $v$ we have
+Let $K=H(2/p)$. For $\epsilon>0$ let $R=K^*K+\epsilon$ and $\kappa=\E\tr R^{p/2}$, and consider the bounded function
 \[
-\norm{u-v}^r\le2^{r-1}\,\big\lVert\,\norm u^{r-1}u-\norm v^{r-1}v\,\big\rVert .
+\varphi(z)=\E\tr R^{-\frac12+\frac p2-\frac{pz}4}K^*H(z),
 \]
-Indeed, for given $\norm u$ and $\norm v$ the square of the left side is a convex function of $\re\Tr u^*v$, and the square of the right side is an affine function. So it suffices to consider the cases where $v$ is a real multiple of $u$. There the inequality follows from
-$|s-t|^r\le|s^r-t^r|$ and $(s+t)^r\le2^{r-1}(s^r+t^r)$ for $s,t\ge0$. Now let $K=\norm F^{r-1}F$. Reflection positivity, as in the proof of Lemma \ref{lem:transfer}, gives $\E\re\Tr(K\circ\theta)^*K\ge0$. So
+which is analytic for $0<\re z<1$. Its value for $z=2/p$ is $\E\tr R^{p/2-1}K^*K=\kappa-\epsilon\,\E\tr R^{p/2-1}$. Since $K^*K\le R$,
 \[
-\E\norm{F-F\circ\theta}^{2r}\le4^{r-1}\,\E\norm{K-K\circ\theta}^2\le4^{r-1}\cdot2\,\E\norm K^2=2^{2r-1}\,\E\norm F^{2r},
+\norm{R^{\frac p4-\frac12}K^*}_2^2=\E\tr R^{\frac p2-1}K^*K\le\kappa .
 \]
-and $2^{1-1/(2r)}\le2-\frac1{2r}$, because the convex function $2^{-t}$ is at most $1-\frac t2$ for $0\le t\le1$.
+The imaginary powers of $R$ are unitary. So the Cauchy--Schwarz inequality gives $|\varphi(1+iy)|\le\kappa^{1/2}M_1$ and
+\[
+|\varphi(iy)|\le\norm{R^{\frac p4}}_2\,\norm{R^{\frac p4-\frac12}K^*H(iy)}_2\le\kappa M_0 .
+\]
+By the three lines theorem $|\varphi(2/p)|\le(\kappa M_0)^{1-2/p}(\kappa^{1/2}M_1)^{2/p}=\kappa^{1-1/p}M_0^{1-2/p}M_1^{2/p}$. For $\epsilon\to0$ the numbers $\kappa$ and $\varphi(2/p)$ converge to $\norm K_p^p$, and the claim follows.
+\end{proof}
+
+\begin{lemma}\label{lem:double}
+Let $\theta$ be the reflection in a plane of sites orthogonal to an axis, and let $F$ be a function of links on one side of this plane with values in $M_N(\C)$. Then
+$\norm{F-F\circ\theta}_p\le\big(2-\frac1p\big)\norm F_p$.
+\end{lemma}
+\begin{proof}
+For $\epsilon>0$ let $R=F^*F+\epsilon$ and $F_z=FR^{-\frac12+\frac{pz}4}$. These are functions of links on the same side of the plane, and $F_{2/p}=F$. We use Lemma \ref{lem:interpolation} for $H(z)=F_z-F_z\circ\theta$. As $F^*F\le R$, we have $\norm{F_{iy}}_\infty\le1$ and $\norm{F_{1+iy}}_2^2\le\E\tr R^{p/2}$. So we can take $M_0=2$, and by
+reflection positivity
+\[
+\norm{H(1+iy)}_2^2=2\norm{F_{1+iy}}_2^2-2\re\E\tr(F_{1+iy}\circ\theta)^*F_{1+iy}\le2\,\E\tr R^{p/2}=:M_1^2 .
+\]
+Hence $\norm{F-F\circ\theta}_p\le2^{1-2/p}\,2^{1/p}\,(\E\tr R^{p/2})^{1/p}$. For $\epsilon\to0$ the right side converges to $2^{1-1/p}\norm F_p$. Finally $2^{1-1/p}\le2-\frac1p$, because the convex function $2^{-t}$ is at most $1-\frac t2$ for $0\le t\le1$.
 \end{proof}
 
 \begin{proposition}\label{prop:axis}
-Let $a$ be an axis and let $\rho$ be the reflection $x_a\mapsto1-x_a$. Let $u$, $v$ and $f$ be functions of links in the slab $\{0\le x_a\le1\}$, where $u$ and $v$ have unitary values and $f$ has values in $M_N(\C)$, and suppose that
+Let $a$ be an axis and let $\rho$ be the reflection $x_a\mapsto1-x_a$. Let $u$, $v$ and $f$ be functions of links in the slab $\{0\le x_a\le1\}$, where $u$ and $v$ are unitary and $f$ has values in $M_N(\C)$, and suppose that
 \[
 u\circ\rho=u^{-1},\qquad v\circ\rho=v^{-1},\qquad f\circ\rho=-u^{-1}fv .
 \]
 Let $u_t$, $v_t$, $f_t$ be the translates by $te_a$, and $u_{[0,t]}=u_0u_1\cdots u_{t-1}$, $v_{[0,t]}=v_0v_1\cdots v_{t-1}$. Then
 \[
-\Big\lVert\sum_{0\le t<T}u_{[0,t]}\,f_t\,v_{[0,t]}^{-1}\Big\rVert_q\le C\,q\,\sqrt T\,\norm f_{4q}
+\Big\lVert\sum_{0\le t<T}u_{[0,t]}\,f_t\,v_{[0,t]}^{-1}\Big\rVert_q\le C\sqrt{qT}\,\norm f_{4q}
 \]
-for all $T\ge1$ and all integers $q\ge2$, with a constant $C$ which depends only on $N$.
+for all $T\ge1$ and all $q$, with a universal constant $C$.
 \end{proposition}
 \begin{proof}
 Let $S_T$ be the sum.
@@ -959,47 +1024,78 @@ u_{[0,n]}^{-1}\,S_{2n}\,v_{[0,n]}=S_n'-S_n\circ\rho_n .
 \end{equation}
 Here $S_n'$ is a function of links in $\{x_a\ge n\}$, and $S_n\circ\rho_n$ is its mirror image in the plane $x_a=n$.
 
-\emph{The mean square.} By \eqref{eq:fold} and Lemma \ref{lem:double} with $r=1$, or rather its proof, $\norm{S_{2n}}_2\le\sqrt2\,\norm{S_n}_2$. Also $\norm{S_{n+1}}_2\le\norm{S_n}_2+\norm f_2$. By induction
+\emph{The mean square.} By \eqref{eq:fold} and reflection positivity, as in the proof of Lemma \ref{lem:double}, $\norm{S_{2n}}_2\le\sqrt2\,\norm{S_n}_2$. Also $\norm{S_{n+1}}_2\le\norm{S_n}_2+\norm f_2$. By induction
 $\norm{S_T}_2\le(4\sqrt T-3)\norm f_2$ for all $T\ge1$.
 
-\emph{Bounded functions.} Suppose that $\norm f\le\delta$ everywhere. Let $n=2N^2$ be the real dimension of $M_N(\C)$, and let $D_\alpha$ be the ball of radius $\alpha$ in $M_N(\C)$ with $0<\alpha\delta\le1$. For $\eta\in D_\alpha$ and $\zeta\in M_N(\C)$ put $\ip\eta\zeta=\re\Tr\eta^*\zeta$. We
-consider real continuous functions $F(x,\eta)$ of finitely many links in $\{x_a\ge0\}$ and of $\eta\in D_\alpha$, with the form
+\emph{Exponential moments for bounded functions.} Suppose that $\norm f_\infty\le\delta$ with $\delta>0$, and let $0<2\alpha\delta\le1$. Consider the functions with values in $M_{2N}(\C)$
 \[
-\ip FH=\int_{D_\alpha}\E\,F(\theta x,\eta)\,H(x,\eta)\,d\eta,
+U=\begin{pmatrix}u&0\\0&v\end{pmatrix},\qquad h=\begin{pmatrix}0&f\\f^*&0\end{pmatrix},\qquad\hat S=\begin{pmatrix}0&S_T\\S_T^*&0\end{pmatrix}=\sum_{0\le t<T}U_{[0,t]}\,h_t\,U_{[0,t]}^{-1} .
 \]
-where $\theta$ is the reflection $x_a\mapsto-x_a$. It is symmetric, and positive semidefinite by reflection positivity. For a continuous function $\varphi$ on $\R$ let
+Then $U$ is unitary, $h$ is Hermitian, $\norm h_\infty\le\delta$, $U\circ\rho=U^{-1}$ and $h\circ\rho=-U^{-1}hU$. Now $\tr$ is the normalised trace on $M_{2N}(\C)$. We claim that
+\begin{equation}\label{eq:exponential}
+\E\tr e^{2\alpha\hat S}\le e^{1+17\alpha^2\delta^2T} .
+\end{equation}
+For $\zeta\in\C$ let
 \[
-(K_\varphi F)(x,\eta)=\varphi(\ip\eta{f(x)})\,F\big(x^+,u(x)^{-1}\eta\,v(x)\big),
+G(\zeta)=\prod_{0\le t<T}U_{[0,t]}\,e^{\zeta\alpha h_t}\,U_{[0,t]}^{-1}=\Big(\prod_{0\le t<T}e^{\zeta\alpha h_t}U_t\Big)U_{[0,T]}^{-1},
 \]
-where $x^+$ is the configuration translated by one step, so that $F(x^+,\cdot)$ is the translate of $F$ by $e_a$. For $\varphi=\exp$ we get $(K_\varphi^T1)(x,\eta)=e^{\ip\eta{S_T(x)}}$, by induction. The substitution $(x,\eta)\mapsto(\rho x,u(x)^{-1}\eta\,v(x))$ preserves the
-measure, and it shows that $\ip{K_\varphi F}H=\ip F{K_\psi H}$ with $\psi(t)=\varphi(-t)$. So $K_c$ with $\varphi=\cosh$ is symmetric and $K_s$ with $\varphi=\sinh$ is antisymmetric.
+where the factors are ordered by $t$. This function of $\zeta$ is analytic, and it is bounded on the strip $0\le\re\zeta\le1$. If $\zeta$ is imaginary, then $G(\zeta)$ is unitary. We show below that
+\begin{equation}\label{eq:edge}
+\norm{G(1+iy)}_2^2\le e^{1+17\alpha^2\delta^2T}\qquad\text{for all }y\in\R .
+\end{equation}
+Then Lemma \ref{lem:interpolation} with $p=2n$ gives $\E\tr\big(G(\tfrac1n)^*G(\tfrac1n)\big)^n=\norm{G(\tfrac1n)}_{2n}^{2n}\le e^{1+17\alpha^2\delta^2T}$, if $n$ is a power of $2$. Since $G(\frac1n)^*G(\frac1n)=1+\frac{2\alpha}n\hat S+O(n^{-2})$ uniformly, the powers on the left converge uniformly to $e^{2\alpha\hat S}$ for $n\to\infty$. This proves
+\eqref{eq:exponential}. The argument is the proof of the multivariate Golden--Thompson inequality by Sutter, Berta and Tomamichel \cite{SBT}. We need it for the product of $\E$ and the trace, because the bound \eqref{eq:edge} holds only after averaging over the configuration.
 
-Put $s=\cosh(\alpha\delta)$ and $r=\sinh(\alpha\delta)$. Write $|F|=\ip FF^{1/2}$. The numbers $|K_c^nF|^2$ are log-convex in $n$ and at most $s^{2n}\int\E F^2$. As in the proof of (S1) in Section \ref{sec:string}, this gives $|K_cF|\le s|F|$. In the same way $|K_sF|\le r|F|$. So
-$K=K_c+K_s$ has norm at most $s+r$. Its square is better than $(s+r)^2$: the operator $D=K_cK_s+K_sK_c$ is antisymmetric with $|DF|\le2sr|F|$, and $|(K_c^2-s^2)F|^2\le s^4|F|^2-|K_c^2F|^2$ because $|K_c^2F|\le s|K_cF|$. As $\ip F{DF}=0$, we get
+\emph{Proof of \eqref{eq:edge}.} Let $\zeta=1+iy$, and let $\theta$ be the reflection $x_a\mapsto-x_a$. We consider continuous functions $F$ of finitely many links in $\{x_a\ge0\}$ with values in $M_{2N}(\C)$, and the Hermitian form
 \[
-|(K_c^2+D)F|^2=|K_c^2F|^2+2\ip{(K_c^2-s^2)F}{DF}+|DF|^2\le s^4|F|^2+2|DF|^2\le(s^4+8s^2r^2)|F|^2 ,
+\ip FH=\E\tr F(\theta x)^*H(x) .
 \]
-and hence $|K^2F|\le(s^2+4r^2)|F|+r^2|F|$. Since $s^2+5r^2\le e^{12\alpha^2\delta^2}$ and $s+r\le e$, it follows that
+It is positive semidefinite by reflection positivity. Write $|F|=\ip FF^{1/2}$. We have $|F|\le\norm F_2$. Let
 \[
-\int_{D_\alpha}\E\,e^{\ip\eta{S_T}}\,d\eta=\ip1{K^T1}\le|D_\alpha|\,e^{1+12\alpha^2\delta^2T} .
+(KF)(x)=e^{\zeta\alpha h(x)}\,U(x)\,F(x^+)\,U(x)^{-1}\,e^{\bar\zeta\alpha h(x)},
 \]
-For a matrix $S\ne0$ the ball of radius $\frac\alpha4$ with the centre $\frac{\alpha S}{2\norm S}$ lies in $D_\alpha$, and on it $\ip\eta S\ge\frac\alpha4\norm S$. So the left side is at least $4^{-n}|D_\alpha|\,\E e^{\alpha\norm{S_T}/4}$. With $\alpha=1/(\delta\sqrt T)$ we get
-$\E e^{\norm{S_T}/(4\delta\sqrt T)}\le4^ne^{13}$. Therefore $\norm{S_T}_p\le C\,p\sqrt T\,\delta$ for all $p\ge1$.
+where $x^+$ is the configuration translated by one step, so that $F(x^+)$ is the translate of $F$ by $e_a$. By induction $K^T1=G(\zeta)G(\zeta)^*$, and so $\ip1{K^T1}=\norm{G(\zeta)}_2^2$. The substitution $x\mapsto\rho x$ preserves the measure. It maps $F(\theta x)$ to $F(x^+)$ and $H(x^+)$ to $H(\theta x)$, and
+$e^{\zeta\alpha h}U$ to $U^{-1}e^{-\zeta\alpha h}$. This shows that
+\[
+\ip F{KH}=\ip{K^\dagger F}H\qquad\text{with}\qquad(K^\dagger F)(x)=e^{-\bar\zeta\alpha h(x)}\,U(x)\,F(x^+)\,U(x)^{-1}\,e^{-\zeta\alpha h(x)} .
+\]
+Let $\mathcal L$ be the operator $X\mapsto h(x)X+Xh(x)$ on $M_{2N}(\C)$. It is self-adjoint for the inner product $\tr X^*Y$, and its norm is at most $2\delta$. With the unitary function $W=e^{iy\alpha h}$ we have
+\[
+KF=W\,e^{\alpha\mathcal L}\big(UF(x^+)U^{-1}\big)W^{-1},\qquad K^\dagger F=W\,e^{-\alpha\mathcal L}\big(UF(x^+)U^{-1}\big)W^{-1} .
+\]
+Put $K_c=\frac12(K+K^\dagger)$ and $K_s=\frac12(K-K^\dagger)$, and $s=\cosh(2\alpha\delta)$ and $r=\sinh(2\alpha\delta)$. Then $K_c$ is symmetric and $K_s$ is antisymmetric for the form $\ip\cdot\cdot$, and $\norm{K_cF}_2\le s\norm F_2$ and $\norm{K_sF}_2\le r\norm F_2$.
+The numbers $|K_c^nF|^2$ are log-convex in $n$ and at most $s^{2n}\norm F_2^2$. As in the proof of (S1) in Section \ref{sec:string}, this gives $|K_cF|\le s|F|$. In the same way $|K_sF|\le r|F|$. So
+$K=K_c+K_s$ has norm at most $s+r$. Its square is better than $(s+r)^2$: the operator $D=K_cK_s+K_sK_c$ is antisymmetric with $|DF|\le2sr|F|$, and $|(K_c^2-s^2)F|^2\le s^4|F|^2-|K_c^2F|^2$ because $|K_c^2F|\le s|K_cF|$. As $\re\ip F{DF}=0$, we get
+\[
+|(K_c^2+D)F|^2=|K_c^2F|^2+2\re\ip{(K_c^2-s^2)F}{DF}+|DF|^2\le s^4|F|^2+2|DF|^2\le(s^4+8s^2r^2)|F|^2 ,
+\]
+and hence $|K^2F|\le(s^2+4r^2)|F|+r^2|F|$. Since $s^2+5r^2=1+6r^2\le e^{34\alpha^2\delta^2}$ and $s+r\le e$, it follows that $\ip1{K^T1}\le e^{1+17\alpha^2\delta^2T}$. This is \eqref{eq:edge}.
 
-\emph{The general case.} Let $\delta=\norm f_{4q}>0$. For $l>0$ let $f^{\le l}=\min(1,l/\norm f)\,f$, and put $f^{(0)}=f^{\le\delta}$ and $f^{(i)}=f^{\le2^i\delta}-f^{\le2^{i-1}\delta}$ for $i\ge1$. Only finitely many of these functions are different from $0$, and their sum is $f$. As $\norm f\circ\rho=\norm f$, they satisfy the same assumptions as $f$. We
-have $\norm{f^{(i)}}\le2^i\delta$, and $f^{(i)}=0$ where $\norm f\le2^{i-1}\delta$, if $i\ge1$. So Markov's inequality gives $\norm{f^{(i)}}_2\le2^i\delta\,(4\cdot4^{-i})^q$. Let $S^{(i)}$ be the sum $S_T$ for $f^{(i)}$. By the two previous steps
+\emph{Bounded functions.} The eigenvalues of $\hat S$ are the singular values of $S_T$ and their negatives. So by \eqref{eq:exponential}
+\[
+\frac{(2\alpha)^q}{q!}\,\norm{S_T}_q^q\le\E\tr\cosh(2\alpha\hat S)\le e^{1+17\alpha^2\delta^2T} .
+\]
+If $q\le T$, then we take $2\alpha\delta=\sqrt{q/T}$ and get $\norm{S_T}_q\le q\,\delta\sqrt{T/q}\,e^{1/2+17/4}$. If $q>T$, then $\norm{S_T}_q\le T\delta\le\sqrt{qT}\,\delta$. So with a universal constant $C\ge1$
+\[
+\norm{S_T}_q\le C\sqrt{qT}\,\delta\qquad\text{for all }q .
+\]
+
+\emph{The general case.} Let $\delta=\norm f_{4q}>0$. For $l>0$ let $f^{\le l}=f\varphi_l(f^*f)$ with $\varphi_l(t)=\min(1,l/\sqrt t)$. So the singular values of $f$ are cut off at $l$. This is a continuous function of $f$. Put $f^{(0)}=f^{\le\delta}$ and $f^{(i)}=f^{\le2^i\delta}-f^{\le2^{i-1}\delta}$ for $i\ge1$. Only finitely many of these functions are different from $0$, and their sum is $f$. Since
+$f^*f\circ\rho=v^{-1}f^*fv$, they satisfy the same assumptions as $f$. We have $\norm{f^{(i)}}_\infty\le2^i\delta$, and for $i\ge1$ only the singular values of $f$ which are larger than $2^{i-1}\delta$ contribute to $f^{(i)}$. So Markov's inequality gives $\norm{f^{(i)}}_2\le2^i\delta\,(4\cdot4^{-i})^q$. Let $S^{(i)}$ be the sum $S_T$ for $f^{(i)}$. By the Cauchy--Schwarz
+and Jensen inequalities and the two previous steps
 \begin{align*}
-\E\norm{S^{(i)}}^q&\le\norm{S^{(i)}}_2\,\norm{S^{(i)}}_{2q-2}^{q-1}\\
-&\le4\sqrt T\,2^i\delta\,(4\cdot4^{-i})^q\,\big(2Cq\sqrt T\,2^i\delta\big)^{q-1}\le\big(8Cq\sqrt T\,2^{-i}\delta\big)^q,
+\norm{S^{(i)}}_q^q&\le\norm{S^{(i)}}_2\,\norm{S^{(i)}}_{2q}^{q-1}\\
+&\le4\sqrt T\,2^i\delta\,(4\cdot4^{-i})^q\,\big(C\sqrt{2qT}\,2^i\delta\big)^{q-1}\le\big(8\sqrt2\,C\sqrt{qT}\,2^{-i}\delta\big)^q .
 \end{align*}
-if $C\ge1$. The sum over $i$ of the norms $\norm{S^{(i)}}_q$ is at most $16Cq\sqrt T\,\delta$.
+The sum over $i$ of the norms $\norm{S^{(i)}}_q$ is at most $16\sqrt2\,C\sqrt{qT}\,\delta$.
 \end{proof}
 
 \begin{corollary}\label{cor:climb}
-Let $u$ and $v$ be as in Proposition \ref{prop:axis}, and let $f$ be a unitary function of links in the slice $\{x_a=0\}$. Then for all integers $T\ge1$ and $q\ge2$
+Let $u$ and $v$ be as in Proposition \ref{prop:axis}, and let $f$ be a unitary function of links in the slice $\{x_a=0\}$. Then for all integers $T\ge1$ and all $q$
 \[
-\norm{f-u_{[0,T]}\,f_T\,v_{[0,T]}^{-1}}_q\le C\,q\,\sqrt T\,\norm{f-u\,f_1\,v^{-1}}_{4q} .
+\norm{f-u_{[0,T]}\,f_T\,v_{[0,T]}^{-1}}_q\le C\sqrt{qT}\,\norm{f-u\,f_1\,v^{-1}}_{4q}
 \]
+with a universal constant $C$.
 \end{corollary}
 \begin{proof}
 We have $f\circ\rho=f_1$. So $f-uf_1v^{-1}$ satisfies the condition on $f$ in the proposition. The sum is a telescoping sum, and it is equal to $f-u_{[0,T]}f_Tv_{[0,T]}^{-1}$.
@@ -1022,12 +1118,12 @@ By \eqref{eq:equivariant} and induction, $\kappa^j_y(\tau,u)=\kappa^j_y(u,\tau)^
 because $k_y=\kappa^j_{By}(u,\tau)^{-1}\kappa^{j+1}_y(u,\tau)$.
 
 \begin{proposition}\label{prop:noise}
-There is a constant $C_2$, which depends only on $N$ and $d$, and for every $C_0$ there is an $\varepsilon_0>0$, which depends only on $C_0$, $N$, $d$ and $B$, such that the following holds for all $0<\varepsilon\le\varepsilon_0$ and $J\ge0$. Suppose that $(\mathrm P_i)$ holds for all $i<J$ with the constants $C_0$ and $\varepsilon$. Let $S$ be a finite set of
+There is a constant $C_2$, which depends only on $d$, and for every $C_0$ there is an $\varepsilon_0>0$, which depends only on $C_0$, $d$ and $B$, such that the following holds for all $0<\varepsilon\le\varepsilon_0$ and $J\ge0$. Suppose that $(\mathrm P_i)$ holds for all $i<J$ with the constants $C_0$ and $\varepsilon$. Let $S$ be a finite set of
 links in the slice, and let $x^S(l)=x(l)g_l$ for $l\in S$ and $x^S(l)=x(l)$ for $l\notin S$, with independent matrices $g_l$ with the law $\gamma$, which are independent of $x$. Then
 \[
-\norm{\Phi^J(x^S;x)(e)-(\mathcal B^Jx)(e)}_{2k}\le C_2\,k^2\sqrt\lambda
+\norm{\Phi^J(x^S;x)(e)-(\mathcal B^Jx)(e)}_p\le C_2\,p\,\sqrt\lambda
 \]
-for all links $e$ and all integers $k\ge1$ with $k^{10}\lambda B^J\le4^{10}\varepsilon$. Here the norm refers to the joint law of $x$ and the matrices $g_l$.
+for all links $e$ and all $p$ with $p^8\lambda B^J\le8^8\varepsilon$. Here the norm refers to the joint law of $x$ and the matrices $g_l$.
 \end{proposition}
 
 The reason is the following. By \eqref{eq:block} the influence of a single link on the lines decreases from level to level by the factor
@@ -1037,170 +1133,189 @@ The reason is the following. By \eqref{eq:block} the influence of a single link 
 Up to a constant there are $|\mathcal D_A|^J$ links close to a line of level $J$. The noise is independent for different links, and to the first order it has the mean zero. So the squares of the contributions add up. This gives $|\mathcal D_A|^J\vartheta^{2J}\lambda=B^{(3-d)J}\lambda\le\lambda$. The contributions of the
 second order have to be bounded separately. For this we need the statements $(\mathrm P_i)$.
 
-\paragraph{One link.} Let $\tau$ be a field, $l=(p_0,c_0)$ a link, $g$ a unitary matrix and $h=\norm{g-1}$. Let $u$, $v$ and $w$ be three fields which are equal except at $l$, where
+\paragraph{One link.} We consider functions of $x$ and of the matrices $g_{l'}$, and the norms refer to the joint law. Let $S$ be a finite set of links in the slice, let $l$ be a link in the slice which does not belong to $S$, and let $g=g_l$. We compare the three fields
 \[
-u(l)=\tau(l),\qquad v(l)=\tau(l)\,g,\qquad w(l)=\tau(l)\,g^{-1} .
+u=x^S,\qquad v=x^{S\cup\{l\}},\qquad w=v\circ\iota ,
 \]
-Write $\tau^j=\mathcal B^j\tau$, $u^j=\Phi^j(u;\tau)$, $v^j=\Phi^j(v;\tau)$ and $w^j=\Phi^j(w;\tau)$. Let $p_{j+1}$ be the site with $p_j-Bp_{j+1}\in\mathcal D_A$. We measure distances between sites in the maximum norm. Let $\zeta_j$ be the sum of the numbers
+where $\iota$ is the involution which replaces $g_l$ by $g_l^{-1}$ and does not change the other variables. They are equal except at $l$, where $u(l)=x(l)$, $v(l)=x(l)\,g$ and $w(l)=x(l)\,g^{-1}$. Write $\tau^j=\mathcal B^jx$, $u^j=\Phi^j(u;x)$, $v^j=\Phi^j(v;x)$ and $w^j=\Phi^j(w;x)$. Let $y_0$ be the first site of $l$, and let
+$y_{j+1}$ be the site with $y_j-By_{j+1}\in\mathcal D_A$. We measure distances between sites in the maximum norm. Let $\zeta_j(q)$ be the sum of the numbers
 \[
-\norm{\tau^j(y,c)\tau^j(y+e_c,c')-\tau^j(y,c')\tau^j(y+e_{c'},c)}\qquad\text{and}\qquad\norm{q^j(y,c)-\tau^j(y,c)}\quad\text{for }q=u,v,w
+\norm{\tau^j(y,c)\tau^j(y+e_c,c')-\tau^j(y,c')\tau^j(y+e_{c'},c)}_q\qquad\text{and}\qquad\norm{r^j(y,c)-\tau^j(y,c)}_q\quad\text{for }r=u,v,w
 \]
-over all $c,c'\in A$ and all $y$ with $|y-p_j|\le9m+4$.
+over all $c,c'\in A$ and all $y$ with $|y-y_j|\le9m+4$.
 
 \begin{lemma}\label{lem:onelink}
-There is a constant $C$ such that for all $J\ge0$ and all links $e$, with $U_J=(1+h)\prod_{i<J}(1+C\zeta_i)$,
+Let $n_j(q)=\vartheta^j\norm{g-1}_q$. For all $S$ and $l$ as above there are numbers $\rho_j(q)\ge0$ and $s_j(q)\ge0$ for all $j\ge0$ and all $q$ such that $\rho_0(q)\le\norm{g-1}_{2q}^2$, $s_0(q)\le\norm{g-1}_{4q}^4$,
 \begin{align*}
-\norm{v^J(e)-u^J(e)}\ \text{and}\ \norm{w^J(e)-u^J(e)}&\le\vartheta^J\,h\,U_J,\\
-\norm{v^J(e)+w^J(e)-2u^J(e)}&\le\vartheta^{2J}h^2+C\,\vartheta^J\,h^2\,U_J^4\,\Big(h+\sum_{i<J}\vartheta^i\zeta_i\Big) .
+\rho_{j+1}(q)&\le\vartheta\,\rho_j(q)+C\,\zeta_j(2q)\,(n_j+\rho_j)(2q),\\
+s_{j+1}(q)&\le\vartheta\,s_j(q)+C\big(\zeta_j(2q)\,s_j(2q)+\zeta_j(4q)\,(n_j+\rho_j)(4q)^2+(n_j+\rho_j)(2q)\,\rho_j(2q)\big),
 \end{align*}
-If the first site of $e$ has a distance larger than $2$ from $p_J$, then $u^J(e)=v^J(e)=w^J(e)$.
+where $C$ depends only on $d$ and $B$, and such that for all links $e$ and all $j$ and $q$
+\[
+\norm{v^j(e)-w^j(e)}_q\le2n_j(q)+\rho_j(q),\qquad\norm{v^j(e)+w^j(e)-2u^j(e)}_q\le n_j(2q)^2+s_j(q) .
+\]
+If the first site of $e$ has a distance larger than $2$ from $y_j$, then $u^j(e)=v^j(e)=w^j(e)$.
 \end{lemma}
 \begin{proof}
-We say that three fields $u$, $v$, $w$ form a \emph{bump} at the site $p$ with the sizes $(n,\rho,s)$, if they are equal on all links whose first site has a distance larger than $2$ from $p$, and if there are a skew-Hermitian matrix $K$ and real numbers $r_e$ such that, with sums over the other links,
-\begin{gather*}
-\sum_e\norm{r_eK}\le n,\qquad\sum_e\big(\norm{v(e)-u(e)-r_eK}+\norm{w(e)-u(e)+r_eK}\big)\le\rho,\\
-\sum_e\norm{v(e)+w(e)-2u(e)-(r_eK)^2}\le s .
-\end{gather*}
-We show that $u^j$, $v^j$, $w^j$ form a bump at $p_j$ in a suitable gauge, and we follow the sizes from level to level.
+In this proof the sizes $n$, $\rho$, $s$ and $\delta$ are functions of the exponent $q$. For such a function $f\ge0$ we write $X=O(f)$ if $\norm X_q\le Cf(q)$ for all $q$. If $X=O(f)$ and $Y=O(h)$, then $\norm{XY}_q\le C^2f(2q)h(2q)$ by (N2).
 
-\emph{(a) The start.} We use the gauge in which $\tau[p_0,b]=1$ for all $b$. Then $u(l)=1$, and $v(l)=g'$ and $w(l)=g'^{-1}$ with a matrix $g'$ conjugate to $g$. Let $K=\frac12(g'-g'^{-1})$ and $r_l=1$, and $r_e=0$ for $e\ne l$. With $q=\frac12(g'+g'^{-1})$ we have
+We say that three fields $u$, $v$, $w$ form a \emph{bump} at the site $z$ with the sizes $(n,\rho,s)$, if they are equal on all links whose first site has a distance larger than $2$ from $z$, and if there are a skew-Hermitian function $K$ and real numbers $r_e$, which do not depend on the configuration and vanish for the links just mentioned, such that for all $q$, with sums over the other links,
 \begin{gather*}
-g'-1-K=g'^{-1}-1+K=q-1,\qquad g'+g'^{-1}-2-K^2=-(q-1)^2,\\
-\norm{q-1}=\tfrac12\norm{(g'-1)^2g'^{-1}}\le\tfrac12h^2 .
+\sum_e|r_e|\,\norm K_q\le n(q),\qquad\sum_e\big(\norm{v(e)-u(e)-r_eK}_q+\norm{w(e)-u(e)+r_eK}_q\big)\le\rho(q),\\
+\sum_e\norm{v(e)+w(e)-2u(e)-(r_eK)^2}_q\le s(q).
 \end{gather*}
-So we have a bump at $p_0$ with the sizes $(h,h^2,h^4)$.
+We may assume that $n$, $\rho$ and $s$ are non-decreasing functions of $q$, because by (N1) this holds for the smallest possible sizes. We show that $u^j$, $v^j$, $w^j$ form a bump at $y_j$ in a suitable gauge, and we follow the sizes from level to level. The gauge transformations depend on the configuration, but they are unitary and do not change the norms.
 
-\emph{(b) One average.} Let $u$, $v$, $w$ be a bump at $p$ with the sizes $(n,\rho,s)$, and let $p-Bp'\in\mathcal D_A$. Suppose that $u$, $v$, $w$ and a fourth field $\tau$ differ from $1$ by at most $\delta$ on all links whose first site has a distance of at most $8m+4$ from $Bp'$, and that $n$, $\rho$ and $\delta$ are bounded by a constant which depends only on
-$N$, $d$ and $B$. Let $u'$, $v'$, $w'$ arise from $u$, $v$, $w$ as in \eqref{eq:follow}, with $\tau$ in the place of $\mathcal B^j\tau$. We claim that they form a bump at $p'$ with the same matrix $K$ and the sizes
+\emph{(a) The start.} We use the gauge in which $x[y_0,b]=1$ for all $b$. Then $u(l)=1$, and $v(l)=g'$ and $w(l)=g'^{-1}$ with a matrix $g'=hgh^{-1}$, where $h$ is a unitary function of $x$. Let $K=\frac12(g'-g'^{-1})$ and $r_l=1$, and $r_e=0$ for $e\ne l$. With $k=\frac12(g'+g'^{-1})$ we have
+\[
+g'-1-K=g'^{-1}-1+K=k-1=\tfrac12(g'-1)^2g'^{-1},\qquad g'+g'^{-1}-2-K^2=-(k-1)^2 .
+\]
+So we have a bump at $y_0$ with the sizes $n(q)=\norm{g-1}_q$, $\rho(q)=\norm{g-1}_{2q}^2$ and $s(q)=\norm{g-1}_{4q}^4$.
+
+\emph{(b) One average.} Let $u$, $v$, $w$ be a bump at $z$ with the sizes $(n,\rho,s)$, and let $z-Bz'\in\mathcal D_A$. Suppose that $u$, $v$, $w$ and a fourth field $\tau$ differ from $1$ by at most $\delta(q)$ in the norm $\norm\cdot_q$, for all $q$, on all links whose first site has a distance of at most $8m+4$ from $Bz'$, where $\delta$ is a non-decreasing function.
+Let $u'$, $v'$, $w'$ arise from $u$, $v$, $w$ as in \eqref{eq:follow}, with $\tau$ in the place of $\mathcal B^j\tau$. We claim that they form a bump at $z'$ with the same $K$ and the sizes
 \begin{equation}\label{eq:sizes}
-\vartheta n,\qquad\vartheta\rho+C\delta(n+\rho),\qquad\vartheta s+C\big(\delta s+\delta(n+\rho)^2+(n+\rho)\rho+(n+\rho)^3\big).
+\vartheta n,\qquad\vartheta\rho+Co_1,\qquad\vartheta s+Co_2,
 \end{equation}
+where
+\begin{align*}
+o_1(q)&=\delta(2q)\,(n+\rho)(2q),\\
+o_2(q)&=\delta(2q)\,s(2q)+\delta(4q)\,(n+\rho)(4q)^2+(n+\rho)(2q)\,\rho(2q) .
+\end{align*}
 
-Put $o_1=\delta(n+\rho)$ and let $o_2$ be the last bracket in \eqref{eq:sizes}. Let $E$ be a unitary matrix which is built from boundedly many links of $u$ and $\tau$ in the region above by products, inverses and averages, and let $E^+$ and $E^-$ be the matrices which are built in the same way from $v$ and $\tau$ and from $w$ and $\tau$. Then $E$ and $E^\pm$ differ from $1$ by $O(\delta)$. We show that
+Let $E$ be a unitary function which is built from boundedly many links of $u$ and $\tau$ in the region above by products, inverses and averages, and let $E^+$ and $E^-$ be the functions which are built in the same way from $v$ and $\tau$ and from $w$ and $\tau$. First we have the simple bounds
+\begin{equation}\label{eq:simple}
+E-1,\,E^\pm-1=O(\delta),\qquad E^\pm-E=O(n+\rho),\qquad\norm{E^++E^--2E}_q\le C\big(s(q)+(n+\rho)(2q)^2\big).
+\end{equation}
+They hold for the links, and they pass to products and inverses. For averages with the distinguished member $1$ let $M$ be the mean of the members, $S=\frac14(M-M^*)$ and $R=(1-S)^{-1}$, so that the average is $2R-1$, and define $S^\pm$ and $R^\pm$ in the same way for the members with the index $\pm$. With $D^\pm=S^\pm-S$ we have
+\begin{equation}\label{eq:resolvent}
+R=1+RS,\qquad R^\pm-R=RD^\pm R^\pm=RD^\pm R+RD^\pm RD^\pm R^\pm .
+\end{equation}
+Since the operator norms of $R$ and $R^\pm$ are at most $1$, \eqref{eq:simple} passes to such averages. The general case follows from $\Av_iE_i=E_o\Av_i(E_o^{-1}E_i)$.
+
+Next we show that
 \begin{equation}\label{eq:triple}
 E^\pm-E=L^\pm+O(o_1),\qquad E^++E^--2E=(rK)^2+Q+O(o_2)
 \end{equation}
-with a real number $r$ and matrices $L^\pm=\pm rK+O(\rho)$ and $Q=O(s)$, where $rK=O(n)$, and where $L^\pm$ and $Q$ are skew-Hermitian up to $O(o_1)$ and $O(o_2)$. For a link $e$ of $u$ we take $r=r_e$, $L^+=v(e)-u(e)$, $L^-=w(e)-u(e)$ and $Q=L^++L^--(r_eK)^2$. If $u$ and $u+L$ are unitary, then
+with a real number $r$ and functions $L^\pm=\pm rK+O(\rho)$ and $Q=O(s)$, where $rK=O(n)$, and where $L^\pm+(L^\pm)^*=O(o_1)$ and $Q+Q^*=O(o_2)$. For a link $e$ of $u$ we take $r=r_e$, $L^+=v(e)-u(e)$, $L^-=w(e)-u(e)$ and $Q=L^++L^--(r_eK)^2$. If $u$ and $u+L$ are unitary, then
 \[
 L+L^*=-(u-1)^*L-L^*(u-1)-L^*L .
 \]
-As $L^\pm=O(\delta)$, this shows that $L^\pm$ is skew-Hermitian up to $O(o_1)$. The sum of the two identities shows it for $Q$, because $(L^\pm)^*L^\pm=-(r_eK)^2+O((n+\rho)\rho)$ and $(r_eK)^2$ is Hermitian. For a link of $\tau$ all these terms are $0$.
+As $L^\pm$ is $O(\delta)$ and $O(n+\rho)$, this shows that $L^\pm+(L^\pm)^*=O(o_1)$. The sum of the two identities shows that $Q+Q^*=O(o_2)$. Indeed, $K^*=-K$ gives $(L^\pm)^*L^\pm=-(r_eK)^2$ up to an error of at most $C(n+\rho)(2q)\rho(2q)$ in $\norm\cdot_q$, the matrix $(r_eK)^2$ is Hermitian, and \eqref{eq:simple} bounds $L^++L^-$. For a link of $\tau$ all these terms are $0$.
 
-The terms $(r,L^\pm,Q)$ add up for products, they change their sign for inverses, and for averages they are the means of the terms of the members. For products this follows from
+The terms $(r,L^\pm,Q)$ add up for products, they change their sign for inverses, and for averages they are the means of the terms of the members. For products this follows from \eqref{eq:simple} and
 \[
 E^+F^++E^-F^--2EF=(E^++E^--2E)F+E(F^++F^--2F)+\sum_\pm(E^\pm-E)(F^\pm-F),
 \]
-where the last sum is $2r_Er_FK^2+O(o_2)$. For inverses it follows from $E^{-1}=E^*$. For averages we may assume that the distinguished member is $1$ in all three cases, by the rule for products. Let $M$ be the mean of the members $E_i$, and $S=\frac14(M-M^*)$. The Hermitian matrices $(r_iK)^2$ drop out of $S$. So $S^\pm-S$ is half the mean of the $L^\pm_i$, up to $O(o_1)$, and $S^++S^--2S$ is
-half the mean of the $Q_i$, up to $O(o_2)$. We expand $\cay M=2(1-S)^{-1}-1$. The terms of the second order in $S^\pm-S$ are $2(S^+-S)^2+2(S^--S)^2=(\bar rK)^2+O(o_2)$, where $\bar r$ is the mean of the $r_i$.
-
-Now consider $u'(y,c)=k_y^{-1}(\mathcal Bu)(y,c)k_{y+e_c}$. The terms of the connecting paths $u[By,b]$ and $u[B(y+e_c),b]$ cancel. What remains is the mean over $b\in\mathcal D_A$ of the sums of the terms of the links $(By+b+ie_c,c)$ with $0\le i<B$. In the sum over all $(y,c)$ each link of the finer lattice occurs $B$ times with the weight $1/|\mathcal D_A|$. This gives the factor $\vartheta$. The
-errors are $O(o_1)$ and $O(o_2)$, because a line $(y,c)$ contains links whose first site has a distance of at most $2$ from $p$ only if $|y-p'|\le2$. This proves \eqref{eq:sizes}.
-
-\emph{(c) The gauges.} All constructions are compatible with gauge transformations which act on $\tau^j$, $u^j$, $v^j$ and $w^j$ in the same way. We start with the gauge of (a). If a gauge for the fields of level $j$ is given, then \eqref{eq:follow} gives the fields of level $j+1$, and we transform them with $g_y=\tau^{j+1}[p_{j+1},y-p_{j+1}]$. So at each level $\tau^j[p_j,b]=1$ for all $b$. Therefore a link of $\tau^j$ differs from $1$
-by at most a sum of plaquettes, and all four fields differ from $1$ by at most $C\zeta_j$ on the links whose first site has a distance of at most $9m+4$ from $p_j$. So we can use (b) with $\delta=C\zeta_j$. In (b) also $\tau^{j+1}(y,c)$ differs from $1$ by at most $C\zeta_j$, if $y$ is close to $p_{j+1}$. So $\norm{g_y-1}\le C\zeta_j$ for $|y-p_{j+1}|\le3$, and the transformation adds at most $C\zeta_jn_{j+1}$ to the second size and at
-most $C\zeta_jn_{j+1}^2$ to the third. If $n_j$, $\rho_j$, $s_j$ are the sizes at level $j$, then
-\begin{gather*}
-n_{j+1}=\vartheta n_j,\qquad\rho_{j+1}\le\vartheta\rho_j+C\zeta_j(n_j+\rho_j),\\
-s_{j+1}\le\vartheta s_j+C\big(\zeta_js_j+\zeta_j(n_j+\rho_j)^2+(n_j+\rho_j)\rho_j+(n_j+\rho_j)^3\big).
-\end{gather*}
-The assumption in (b) that the sizes and $\zeta_j$ are bounded is no restriction, because unitary matrices have the norm $\sqrt N$.
-
-\emph{(d) The solution.} We have $n_j=\vartheta^jh$. As $\vartheta$ is a constant, $n_{j+1}+\rho_{j+1}\le\vartheta(1+C\zeta_j)(n_j+\rho_j)$ with a larger $C$, and hence $n_j+\rho_j\le\vartheta^jhU_j$. Induction gives $\rho_j\le\vartheta^jhU_j(h+C\sum_{i<j}\zeta_i)$. Now put $s_j=\vartheta^jh^2U_j^4t_j$. We obtain
+where the last sum is $2r_Er_FK^2+O(o_2)$. For inverses it follows from $E^{-1}=E^*$. For averages we may assume that the distinguished member is $1$ in all three cases, by the rule for products. The Hermitian matrices $(r_iK)^2$ drop out of $S$. So $D^\pm$ is half the mean of the $L^\pm_i$, up to $O(o_1)$, and $D^++D^-$ is
+half the mean of the $Q_i$, up to $O(o_2)$. Now we use \eqref{eq:resolvent}. If we replace the factors $R$ and $R^\pm$ by $1$, then we get
 \[
-t_{j+1}\le t_j+C\vartheta^j\Big(h+\sum_{i\le j}\zeta_i\Big),\qquad t_0\le h^2(1+h)^{-4}\le h,
+2(R^\pm-R)=2D^\pm+O(o_1),\qquad2(R^++R^--2R)=2(D^++D^-)+2\sum_\pm(D^\pm)^2+O(o_2) .
 \]
-and so $t_J\le C(h+\sum_{i<J}\vartheta^i\zeta_i)$. The first differences at level $J$ are at most $n_J+\rho_J$, and the second difference is at most $n_J^2+s_J$.
+Here we used that $S$, $S^\pm=O(\delta)$, and for the first equation that $D^\pm$ is also $O(\delta)$. Since $D^\pm=\pm\frac12\bar rK$ up to $O(\rho)$ and $O(o_1)$, where $\bar r$ is the mean of the $r_i$, the sum of the terms $2(D^\pm)^2$ is $(\bar rK)^2+O(o_2)$.
+
+Now consider $u'(y,c)=k_y^{-1}(\mathcal Bu)(y,c)k_{y+e_c}$. The terms of the connecting paths $u[By,b]$ and $u[B(y+e_c),b]$ cancel. What remains is the mean over $b\in\mathcal D_A$ of the sums of the terms of the links $(By+b+ie_c,c)$ with $0\le i<B$. In the sum over all $(y,c)$ each link of the finer lattice occurs $B$ times with the weight $1/|\mathcal D_A|$. This gives the factor $\vartheta$, also for the sum of the numbers $|r_e|$. The
+errors are $O(o_1)$ and $O(o_2)$, because a line $(y,c)$ contains links whose first site has a distance of at most $2$ from $z$ only if $|y-z'|\le2$. This proves \eqref{eq:sizes}.
+
+\emph{(c) The gauges.} All constructions are compatible with gauge transformations which act on $\tau^j$, $u^j$, $v^j$ and $w^j$ in the same way. We start with the gauge of (a). If a gauge for the fields of level $j$ is given, then \eqref{eq:follow} gives the fields of level $j+1$, and we transform them with $h_y=\tau^{j+1}[y_{j+1},y-y_{j+1}]$. So at each level $\tau^j[y_j,b]=1$ for all $b$. Therefore a link of $\tau^j$ differs from $1$
+by at most a sum of plaquettes, and all four fields differ from $1$ by at most $C\zeta_j(q)$ in $\norm\cdot_q$ on the links whose first site has a distance of at most $9m+4$ from $y_j$. So we can use (b) with $\delta=C\zeta_j$. In (b) also $\tau^{j+1}(y,c)$ differs from $1$ by at most $C\zeta_j(q)$, if $y$ is close to $y_{j+1}$. So $\norm{h_y-1}_q\le C\zeta_j(q)$ for $|y-y_{j+1}|\le3$. The transformation replaces $r_eK$ by $h_y\,r_eK\,h_{y'}^{-1}$. This
+adds at most $C\zeta_j(2q)n_j(2q)$ to the second size and at most $C\zeta_j(2q)n_j(4q)^2$ to the third. This gives the recursion in the lemma. The bounds for $v^j(e)-w^j(e)$ and $v^j(e)+w^j(e)-2u^j(e)$ follow from the definition of a bump, because
+$\norm{(r_eK)^2}_q\le|r_e|^2\norm K_{2q}^2\le n_j(2q)^2$.
 \end{proof}
 
 \begin{lemma}\label{lem:twopoint}
-Let $k\ge1$ be an integer. (i) For all $x$ and $y$ in a real inner product space
+Let $\iota$ be a measure preserving involution, and let $X$ and $Y$ be functions with $X\circ\iota=X$. Put $Y_\pm=\frac12(Y\pm Y\circ\iota)$. Then
 \[
-\tfrac12\big(|x+y|^{2k}+|x-y|^{2k}\big)\le\big(|x|^2+(4k+1)|y|^2\big)^k .
-\]
-(ii) Let $\iota$ be a measure preserving involution of a probability space, and let $X$ and $Y$ be bounded functions with values in $M_N(\C)$ with $X\circ\iota=X$. Put $Y_\pm=\frac12(Y\pm Y\circ\iota)$. Then
-\[
-\norm{X+Y}_{2k}^2\le\big(\norm X_{2k}+\norm{Y_+}_{2k}\big)^2+(4k+1)\norm{Y_-}_{2k}^2 .
+\norm{X+Y}_p^2\le\big(\norm X_p+\norm{Y_+}_p\big)^2+(p-1)\norm{Y_-}_p^2 .
 \]
 \end{lemma}
 \begin{proof}
-(i) We may assume that $t=2\ip xy\ge0$. Let $s=|x|^2+|y|^2$, and let $f_k=\frac12((s+t)^k+(s-t)^k)$ and $h_k=\frac12((s+t)^k-(s-t)^k)$. Then $f_{k+1}=sf_k+th_k$ and $h_{k+1}=sh_k+tf_k$. As $t^2\le4s|y|^2$, we get $th_k\le4k|y|^2f_k$ by induction:
-\[
-th_{k+1}=s\,th_k+t^2f_k\le4k|y|^2sf_k+4s|y|^2f_k\le4(k+1)|y|^2f_{k+1} .
-\]
-So $f_{k+1}\le(s+4k|y|^2)f_k$, and $f_k\le(s+4k|y|^2)^k$. This is the claim.
-
-(ii) The functions $X+Y_++Y_-$ and $X+Y_+-Y_-$ have the same law. So (i) gives $\norm{X+Y}_{2k}^2\le\big\lVert\,\norm{X+Y_+}^2+(4k+1)\norm{Y_-}^2\big\rVert_k$. Now use the triangle inequality for $\norm\cdot_k$ and for $\norm\cdot_{2k}$.
+The functions $X+Y_++Y_-$ and $X+Y_+-Y_-$ have the same norm, because $\iota$ exchanges them. So the claim follows from (N3) and the triangle inequality.
 \end{proof}
 
 \begin{proof}[Proof of Proposition \ref{prop:noise}]
-In this proof $C'$ stands for constants which depend on $C_0$, $N$, $d$ and $B$, and $C_3$, $C_4$ depend only on $N$ and $d$. We use induction over $J$, for all sets $S$. For $J=0$ the difference is $0$ or $x(e)(g_e-1)$, and \eqref{eq:kick} gives the claim. Let $J\ge1$ and $k^{10}\lambda B^J\le4^{10}\varepsilon$. We put the matrices $g_l$ on the links of $S$ one after the other. For the step from
-$S$ to $S\cup\{l\}$ we use Lemma \ref{lem:onelink} with $\tau=x$, $u=x^S$, $v=x^{S\cup\{l\}}$ and $g=g_l$. The field $w$ arises from $v$ by the involution $\iota:g_l\mapsto g_l^{-1}$, which preserves the law and does not change $u$. We apply Lemma \ref{lem:twopoint} (ii) with
+In this proof $C'$ stands for constants which depend on $C_0$, $d$ and $B$, and $C_4$ depends only on $d$. We use induction over $J$, for all sets $S$. For $J=0$ the difference is $0$ or $x(e)(g_e-1)$, and \eqref{eq:kick} gives the claim. Let $J\ge1$ and $p^8\lambda B^J\le8^8\varepsilon$. We put the matrices $g_l$ on the links of $S$ one after the other. For the step from
+$S$ to $S\cup\{l\}$ we use Lemma \ref{lem:onelink}, and Lemma \ref{lem:twopoint} with
 \begin{gather*}
 X=u^J(e)-\tau^J(e),\qquad Y=v^J(e)-u^J(e),\\
 Y_+=\tfrac12\big(v^J(e)+w^J(e)-2u^J(e)\big),\qquad Y_-=\tfrac12\big(v^J(e)-w^J(e)\big).
 \end{gather*}
 
-\emph{The size of the factors.} For $i<J$ and integers $q\ge1$ with $q^{10}\lambda B^i\le\varepsilon$, $(\mathrm P_i)$ and the induction hypothesis give
-\[
-\norm{\zeta_i}_{2q}\le C'q^3\sqrt{\lambda B^i}\le C'\sqrt\varepsilon\,q^{-2} .
-\]
-We can take $q=32k\,2^{J-i}$, because $(128\cdot2^{J-i})^{10}\le B^{J-i}$. The numbers $\frac1{2q}$ for these $q$ add up to at most $\frac1{64k}$. So H\"older's inequality gives
-\[
-\Big\lVert\prod_{i<J}(1+C\zeta_i)\Big\rVert_{64k}\le\prod_{i<J}\big(1+C'\sqrt\varepsilon\,2^{-(J-i)}\big)\le2,
-\]
-if $\varepsilon_0$ is small enough. By \eqref{eq:kick} also $\norm{1+h}_{64k}\le1+32c_Nk\sqrt\lambda\le2$, and hence $\norm{U_J}_{32k}\le4$. With $q=4k$ we get
-\[
-\sum_{i<J}\vartheta^i\norm{\zeta_i}_{8k}\le C'k^3\sqrt\lambda\sum_{i<J}B^{-i/2}\le C'k^3\sqrt\lambda .
-\]
-Now \eqref{eq:kick}, H\"older's inequality and Lemma \ref{lem:onelink} give
-\[
-\norm{Y_-}_{2k}\le C_3\,\vartheta^J\,k\sqrt\lambda,\qquad\norm{Y_+}_{2k}\le C_3\,\vartheta^{2J}\,k^2\lambda+C'\,\vartheta^J\,k^2\lambda\cdot k^3\sqrt\lambda .
-\]
+\emph{The size of the factors.} Let $i<J$ and $q\le2^{J-i+1}p$. Since $B\ge2^{40}$, we have $q^8\lambda B^i\le2^{8(J-i+1)}\,8^8\,B^{-(J-i)}\varepsilon\le\varepsilon$. So $(\mathrm P_i)$ and the induction hypothesis give
+\begin{equation}\label{eq:zeta}
+\zeta_i(q)\le C'q^2\sqrt{\lambda B^i} .
+\end{equation}
+Moreover $q^2\sqrt{\lambda B^i}\le4\cdot8^4\sqrt\varepsilon\,(4B^{-1/2})^{J-i}$. So these numbers are small if $\varepsilon_0$ is small, and also their sum over $i<J$ is small if we take the largest $q$ for each $i$. By \eqref{eq:kick} we have $n_j(q)\le3\vartheta^j\sqrt{q\lambda}$ for all $q$.
 
-\emph{The sum over the links.} If $a_{n+1}^2\le(a_n+\alpha_n)^2+\beta_n^2$ for non-negative numbers and $a_0=0$, then $a_n\le\sum\alpha_i+(\sum\beta_i^2)^{1/2}$, by induction. We use this for the norms $a_n$ of $\Phi^J(x^S;x)(e)-(\mathcal B^Jx)(e)$ for the growing sets $S$. By Lemma \ref{lem:onelink} a link $l$ contributes only if the first site of $e$ has a distance of at most $2$ from $p_J$. There are at most
-$5^{d-1}(d-1)|\mathcal D_A|^J$ such links. As $|\mathcal D_A|\vartheta^2=B^{3-d}\le1$ and $|\mathcal D_A|\vartheta=B$, the norm in the proposition is at most
+We claim that for all $j\le J$
+\begin{equation}\label{eq:rho}
+\begin{aligned}
+\rho_j(q)&\le C'\,\vartheta^j\,q^3\lambda\sqrt{B^j}&&\text{if }q\le2^{J-j+1}p,\\
+s_j(q)&\le C'\,\vartheta^j\,q^4\lambda^{3/2}&&\text{if }q\le2^{J-j}p .
+\end{aligned}
+\end{equation}
+For $j=0$ this follows from \eqref{eq:kick}, since $\lambda\le8^8\varepsilon$ is bounded. Suppose that the first bound holds for $j$ with some constant $D$ in the place of $C'$, and let $q\le2^{J-j}p$. By Lemma \ref{lem:onelink} and \eqref{eq:zeta}
 \[
-C_4k^2\lambda+C'k^2\sqrt\lambda\cdot k^3\lambda B^J+\big((4k+1)\,C_4\,k^2\lambda\big)^{1/2} .
+\rho_{j+1}(q)\le D\vartheta^{j+1}q^3\lambda\sqrt{B^j}+C'q^2\sqrt{\lambda B^j}\,\big(\vartheta^j\sqrt{q\lambda}+D\vartheta^jq^3\lambda\sqrt{B^j}\big) .
 \]
-Here $\lambda$ and $k^3\lambda B^J$ are at most $4^{10}\varepsilon$. So if $\varepsilon_0$ is small enough, this is at most $C_2k^2\sqrt\lambda$ with $C_2=2+(5C_4)^{1/2}$. We may enlarge $C_2$, so that it also covers the case $J=0$.
+Put $b=\vartheta^{j+1}q^3\lambda\sqrt{B^{j+1}}$. The first term is at most $\frac14D\,b$, and the second one is at most $(C'+C'D\,q^2\sqrt{\lambda B^j})\,b$. So we choose first $D$ and then $\varepsilon_0$, and get the bound for $j+1$. In particular $\rho_j(q)\le\vartheta^j\sqrt{q\lambda}$ for these $q$, if $\varepsilon_0$ is small enough. For the second bound let $\sigma_j$ be the supremum of
+$s_j(q)/(\vartheta^jq^4\lambda^{3/2})$ over $q\le2^{J-j}p$. Lemma \ref{lem:onelink} gives
+\[
+\sigma_{j+1}\le\Big(1+C'\sup_{q\le2^{J-j}p}\zeta_j(q)\Big)\sigma_j+C'\,\vartheta^j\sqrt{B^j} .
+\]
+The sum of the suprema over $j<J$ is small, and $\vartheta^j\sqrt{B^j}\le B^{-j/2}$. So the numbers $\sigma_j$ are bounded.
+
+For $j=J$ and $q=p$ it follows that
+\begin{equation}\label{eq:both}
+\norm{Y_-}_p\le n_J(p)+\tfrac12\rho_J(p)\le4\,\vartheta^J\sqrt{p\lambda},\qquad\norm{Y_+}_p\le\tfrac12n_J(2p)^2+\tfrac12s_J(p)\le9\,\vartheta^{2J}p\lambda+C'\vartheta^Jp^4\lambda^{3/2} .
+\end{equation}
+For the first bound we used that $\rho_J(p)\le C'\vartheta^J\sqrt{p\lambda}\;p^{5/2}\sqrt{\lambda B^J}$, and here $p^{5/2}\sqrt{\lambda B^J}\le8^4\sqrt\varepsilon$.
+
+\emph{The sum over the links.} If $a_{n+1}^2\le(a_n+\alpha_n)^2+\beta_n^2$ for non-negative numbers and $a_0=0$, then $a_n\le\sum\alpha_i+(\sum\beta_i^2)^{1/2}$, by induction. We use this for the norms $a_n$ of $\Phi^J(x^S;x)(e)-(\mathcal B^Jx)(e)$ for the growing sets $S$. By Lemma \ref{lem:onelink} a link $l$ contributes only if the first site of $e$ has a distance of at most $2$ from $y_J$. There are at most
+$C_4|\mathcal D_A|^J$ such links, with $C_4=5^{d-1}(d-1)$. As $|\mathcal D_A|\vartheta^2=B^{3-d}\le1$ and $|\mathcal D_A|\vartheta=B$, the norm in the proposition is at most
+\[
+9C_4\,p\lambda+C'p\sqrt\lambda\;p^3\lambda B^J+\big((p-1)\,16\,C_4\,p\lambda\big)^{1/2} .
+\]
+Here $\lambda$ and $p^3\lambda B^J$ are at most $8^8\varepsilon$. So if $\varepsilon_0$ is small enough, this is at most $C_2p\sqrt\lambda$ with $C_2=1+4C_4^{1/2}$.
 \end{proof}
 
 \section{Thick lines in different slices}\label{sec:slices}
 
 \begin{proposition}\label{prop:slip}
-There is a constant $C_1$, which depends only on $N$ and $d$, and for every $C_0$ there is an $\varepsilon_0>0$, which depends only on $C_0$, $N$, $d$ and $B$, such that the following holds for all $0<\varepsilon\le\varepsilon_0$ and $J\ge0$. If $(\mathrm P_i)$ holds for all $i<J$ with the constants $C_0$ and $\varepsilon$, then $(\mathrm S_J)$ holds with the constants $C_1$ and $\varepsilon$.
+There is a constant $C_1$, which depends only on $d$, and for every $C_0$ there is an $\varepsilon_0>0$, which depends only on $C_0$, $d$ and $B$, such that the following holds for all $0<\varepsilon\le\varepsilon_0$ and $J\ge0$. If $(\mathrm P_i)$ holds for all $i<J$ with the constants $C_0$ and $\varepsilon$, then $(\mathrm S_J)$ holds with the constants $C_1$ and $\varepsilon$.
 \end{proposition}
 \begin{proof}
-By translation invariance we may take $X=0$. Let $x'$ be the next slice, carried back, as in Section \ref{sec:pairs}. It is the gauge transform of the field in the slice through $e_a$ with the function $y\mapsto x(y,a)$. So $(\mathcal B^Jx')(0,c)=x(0,a)\,T^J_c(e_a)\,x(B^Je_c,a)^{-1}$, and a comparison of \eqref{eq:connection} with \eqref{eq:kappa} gives $V^J(B^Jy;1)=\kappa^J_y(x,x')\,x(B^Jy,a)$ for all $y$ with $y_a=0$. Hence the norm of the matrix in $(\mathrm S_J)$ is $F(x,x')$, where
+By translation invariance we may take $X=0$. Let $x'$ be the next slice, carried back, as in Section \ref{sec:pairs}. It is the gauge transform of the field in the slice through $e_a$ with the function $y\mapsto x(y,a)$. So $(\mathcal B^Jx')(0,c)=x(0,a)\,T^J_c(e_a)\,x(B^Je_c,a)^{-1}$, and a comparison of \eqref{eq:connection} with \eqref{eq:kappa} gives $V^J(B^Jy;1)=\kappa^J_y(x,x')\,x(B^Jy,a)$ for all $y$ with $y_a=0$. Fix $p$, and for two fields $u$ and $v$ let
 \[
-F(u,v)=\big\lVert(\mathcal B^Ju)(0,c)-\kappa^J_0(u,v)\,(\mathcal B^Jv)(0,c)\,\kappa^J_{e_c}(u,v)^{-1}\big\rVert .
+F(u,v)=\big\lVert(\mathcal B^Ju)(0,c)-\kappa^J_0(u,v)\,(\mathcal B^Jv)(0,c)\,\kappa^J_{e_c}(u,v)^{-1}\big\rVert_p .
 \]
+Here the fields are fixed, and the norm is the norm of a matrix. So $F$ is a non-negative function of pairs of fields, and the norm of the matrix function in $(\mathrm S_J)$ is $(\E F(x,x')^p)^{1/p}$.
 
 \emph{A third field.} For fields $u$ and $w$ let $z_{0,y}(w,u)=0$ and
 \[
-z_{j+1,y}(w,u)=2z_{j,By}(w,u)+\av_{b\in\mathcal D_A}\Big(z_{j,By+b}(w,u)+C_5\,\norm{\Phi^j(w;u)[By,b]-(\mathcal B^ju)[By,b]}^2\Big),
+z_{j+1,y}(w,u)=2z_{j,By}(w,u)+\av_{b\in\mathcal D_A}\Big(z_{j,By+b}(w,u)+C_5\,\norm{\Phi^j(w;u)[By,b]-(\mathcal B^ju)[By,b]}_{2p}^2\Big),
 \]
-where $C_5$ is the constant of Lemma \ref{lem:average} (iii). We claim that
+where $C_5$ is the constant of Lemma \ref{lem:average} (iii). These are again norms of matrices. We claim that
 \begin{equation}\label{eq:cocycle}
-\norm{\kappa^j_y(u,v)-\kappa^j_y(u,w)\,\kappa^j_y(w,v)}\le z_{j,y}(w,u)+z_{j,y}(w,v) .
+\norm{\kappa^j_y(u,v)-\kappa^j_y(u,w)\,\kappa^j_y(w,v)}_p\le z_{j,y}(w,u)+z_{j,y}(w,v) .
 \end{equation}
-This is trivial for $j=0$. In the average \eqref{eq:kappa} for $\kappa^{j+1}_y(u,v)$ we replace the matrices $\kappa^j(u,v)$ by $\kappa^j(u,w)\,\kappa^j(w,v)$, at the same sites. The error is bounded by Lemma \ref{lem:average} (ii) and the claim for $j$. The new members of the average are products $p_bq_b$ with
+This is trivial for $j=0$. In the average \eqref{eq:kappa} for $\kappa^{j+1}_y(u,v)$ we replace the matrices $\kappa^j(u,v)$ by $\kappa^j(u,w)\,\kappa^j(w,v)$, at the same sites. The error is bounded by Lemma \ref{lem:average} (ii) and the claim for $j$. The new members of the average are products $f_bh_b$ with
 \[
-p_b=(\mathcal B^ju)[By,b]\,\kappa^j_{By+b}(u,w)\,(\mathcal B^jw)[By,b]^{-1},\qquad q_b=(\mathcal B^jw)[By,b]\,\kappa^j_{By+b}(w,v)\,(\mathcal B^jv)[By,b]^{-1} .
+f_b=(\mathcal B^ju)[By,b]\,\kappa^j_{By+b}(u,w)\,(\mathcal B^jw)[By,b]^{-1},\qquad h_b=(\mathcal B^jw)[By,b]\,\kappa^j_{By+b}(w,v)\,(\mathcal B^jv)[By,b]^{-1} .
 \]
-The averages of $p_b$ and of $q_b$ are $\kappa^{j+1}_y(u,w)$ and $\kappa^{j+1}_y(w,v)$. As $\kappa^j(w,u)=\kappa^j(u,w)^{-1}$, we have $\norm{p_b-p_0}=\norm{\Phi^j(w;u)[By,b]-(\mathcal B^ju)[By,b]}$, and similarly for $q_b$ with $v$ in the place of $u$. So Lemma \ref{lem:average} (iii) gives \eqref{eq:cocycle} for $j+1$.
+The averages of $f_b$ and of $h_b$ are $\kappa^{j+1}_y(u,w)$ and $\kappa^{j+1}_y(w,v)$. As $\kappa^j(w,u)=\kappa^j(u,w)^{-1}$, we have $\norm{f_b-f_0}_{2p}=\norm{\Phi^j(w;u)[By,b]-(\mathcal B^ju)[By,b]}_{2p}$, and similarly for $h_b$ with $v$ in the place of $u$. So Lemma \ref{lem:average} (iii) gives \eqref{eq:cocycle} for $j+1$.
 
 Now \eqref{eq:cocycle} for $j=J$ at the sites $0$ and $e_c$ shows that $F(u,v)\le K(w,u)+K(w,v)$ with
 \[
-K(w,u)=\norm{\Phi^J(w;u)(0,c)-(\mathcal B^Ju)(0,c)}+z_{J,0}(w,u)+z_{J,e_c}(w,u) .
+K(w,u)=\norm{\Phi^J(w;u)(0,c)-(\mathcal B^Ju)(0,c)}_p+z_{J,0}(w,u)+z_{J,e_c}(w,u) .
 \]
-All these functions are invariant if the same gauge transformation is applied to both fields. As $F(u,v)^{2k}\le2^{2k-1}(K(w,u)^{2k}+K(w,v)^{2k})$, Proposition \ref{prop:pairs} gives $\norm{F(x,x')}_{2k}\le2\norm{K(xg,x)}_{2k}$.
+All these functions are invariant if the same gauge transformation is applied to both fields. As $F(u,v)^p\le2^{p-1}(K(w,u)^p+K(w,v)^p)$, Proposition \ref{prop:pairs} gives $\big(\E F(x,x')^p\big)^{1/p}\le2\,\big(\E K(xg,x)^p\big)^{1/p}$.
 
-\emph{The size of the terms.} Let $k^{10}\lambda B^J\le4^{10}\varepsilon$. By Proposition \ref{prop:noise} the first term of $K(xg,x)$ is at most $C_2k^2\sqrt\lambda$ in the norm $\norm\cdot_{2k}$. For $i<J$ we can use the same proposition with $2k$ in the place of $k$. The path $[By,b]$ has at most $dm$ lines, so
+\emph{The size of the terms.} Let $p^8\lambda B^J\le8^8\varepsilon$. By Proposition \ref{prop:noise} the first term of $K(xg,x)$ is at most $C_2p\sqrt\lambda$ in $L^p$. For $i<J$ we can use the same proposition with $2p$ in the place of $p$. The path $[By,b]$ has at most $dm$ lines, so for the norm of matrix functions
 \[
-\norm{\Phi^i(xg;x)[By,b]-(\mathcal B^ix)[By,b]}_{4k}\le Ck^2\sqrt\lambda .
+\norm{\Phi^i(xg;x)[By,b]-(\mathcal B^ix)[By,b]}_{2p}\le Cp\sqrt\lambda .
 \]
-Hence $\norm{z_{J,y}(xg,x)}_{2k}\le C\,3^J\,k^4\lambda$, by the recursion for $z$. As $9\le B$, the right side is at most $Ck^2\sqrt\lambda\,(k^4\lambda B^J)^{1/2}$. If $\varepsilon_0$ is small enough, then this is at most $\frac12k^2\sqrt\lambda$. So $(\mathrm S_J)$ holds with $C_1=2(C_2+1)$.
+The $L^p$ norm of the square of a matrix norm $\norm\cdot_{2p}$ is the square of the norm $\norm\cdot_{2p}$ of the matrix function. Hence $z_{J,y}(xg,x)$ is at most $C\,3^J\,p^2\lambda$ in $L^p$, by the recursion for $z$. As $9\le B$, the right side is at most $Cp\sqrt\lambda\,(p^2\lambda B^J)^{1/2}$. If $\varepsilon_0$ is small enough, then this is at most $\frac12p\sqrt\lambda$. So $(\mathrm S_J)$ holds with $C_1=2(C_2+1)$.
 \end{proof}
 
 We need three consequences. For $b\in\mathcal D_A$ put
@@ -1210,35 +1325,35 @@ E_b(X;s)=V^{j+1}(X;s)^{-1}\;T^j[X,b]\;V^j(X+B^jb;s)\;T^j[X+se_a,b]^{-1} .
 This is a closed path. It compares the path $[X,b]$ of lines of level $j$ in two slices at the distance $s$, where the slices are connected by $V^{j+1}$ at one end and by $V^j$ at the other end.
 
 \begin{lemma}\label{lem:distance}
-Let $(\mathrm S_j)$ hold with the constants $C_1$ and $\varepsilon$, and let $k\ge1$ be an integer.
+Let $(\mathrm S_j)$ hold with the constants $C_1$ and $\varepsilon$, and let $p^8\lambda B^j\le\varepsilon$.
 \begin{itemize}
-\item[(i)] If $k^{10}\lambda B^j\le\varepsilon$, then for all $s\in\Z$, with a constant $C_6$ which depends only on $N$,
+\item[(i)] For all $s\in\Z$, with a universal constant $C_6$,
 \[
-\norm{T^j_c(X)-V^j(X;s)\,T^j_c(X+se_a)\,V^j(X+B^je_c;s)^{-1}}_{2k}\le C_6\,C_1\,k^3\sqrt{|s|\lambda} .
+\norm{T^j_c(X)-V^j(X;s)\,T^j_c(X+se_a)\,V^j(X+B^je_c;s)^{-1}}_p\le C_6\,C_1\,p^2\sqrt{|s|\lambda} .
 \]
-\item[(ii)] If $k^{10}\lambda B^{j+1}\le\varepsilon$, then $\norm{E_b(X;s)-1}_{4k}\le CC_1k^3\sqrt{|s|\lambda}$ for all $s\in\Z$ and $b\in\mathcal D_A$.
-\item[(iii)] If $k^{10}\lambda B^{j+1}\le\varepsilon$, then $\big\lVert\av_{b\in\mathcal D_A}(E_b(X;s)-1)\big\rVert_{2k}\le CC_1^2\,k^7\lambda s$ for all $s\ge0$.
+\item[(ii)] $\norm{E_b(X;s)-1}_{2p}\le CC_1p^2\sqrt{|s|\lambda}$ for all $s\in\Z$ and $b\in\mathcal D_A$.
+\item[(iii)] $\big\lVert\av_{b\in\mathcal D_A}(E_b(X;s)-1)\big\rVert_p\le CC_1^2\,p^5\lambda s$ for all $s\ge0$.
 \end{itemize}
 \end{lemma}
 \begin{proof}
-(i) For $s\ge1$ use Corollary \ref{cor:climb} with $q=2k$, $f=T^j_c(X)$, $u=V^j(X;1)$ and $v=V^j(X+B^je_c;1)$, and $(\mathrm S_j)$ with $4k$ in the place of $k$. By translation invariance the norm for $-s$ is the same as for $s$.
+(i) For $s\ge1$ use Corollary \ref{cor:climb} with $q=p$, $f=T^j_c(X)$, $u=V^j(X;1)$ and $v=V^j(X+B^je_c;1)$, and $(\mathrm S_j)$ with $4p$ in the place of $p$. This gives a bound of the order $\sqrt{ps}\;p\sqrt\lambda$. By translation invariance the norm for $-s$ is the same as for $s$.
 
-(ii) We have $\norm{E_b(X;s)-1}=\norm{T^j[X,b]-V^{j+1}(X;s)\,T^j[X+se_a,b]\,V^j(X+B^jb;s)^{-1}}$. So for $s\ge1$ we can use Corollary \ref{cor:climb} with $q=4k$, and it remains to bound $E_b(X;1)-1$ in the norm $\norm\cdot_{16k}$. By definition $V^{j+1}(X;1)$ is the average of the matrices $M_b=T^j[X,b]V^j(X+B^jb;1)T^j[X+e_a,b]^{-1}$. Each of them
-differs from $M_0=V^j(X;1)$ by at most the sum of $dm$ differences as in $(\mathrm S_j)$. As $\norm{E_b(X;1)-1}=\norm{M_b-V^{j+1}(X;1)}$, Lemma \ref{lem:average} (i) and $(\mathrm S_j)$ with $8k$ in the place of $k$ give the bound $CC_1k^2\sqrt\lambda$. This is allowed, because $8^{10}\le B$.
+(ii) We have $\norm{E_b(X;s)-1}_{2p}=\norm{T^j[X,b]-V^{j+1}(X;s)\,T^j[X+se_a,b]\,V^j(X+B^jb;s)^{-1}}_{2p}$. So for $s\ge1$ we can use Corollary \ref{cor:climb} with $q=2p$, and it remains to bound $E_b(X;1)-1$ in the norm $\norm\cdot_{8p}$. By definition $V^{j+1}(X;1)$ is the average of the matrices $M_b=T^j[X,b]V^j(X+B^jb;1)T^j[X+e_a,b]^{-1}$. Each of them
+differs from $M_0=V^j(X;1)$ by at most the sum of $dm$ differences as in $(\mathrm S_j)$. As $\norm{E_b(X;1)-1}_{8p}=\norm{M_b-V^{j+1}(X;1)}_{8p}$, Lemma \ref{lem:average} (i) and $(\mathrm S_j)$ with $8p$ in the place of $p$ give the bound $CC_1p\sqrt\lambda$.
 
-(iii) Let $\bar E(X;s)=\av_b(E_b(X;s)-1)$, and let $a_1=CC_1k^3\sqrt\lambda$ be the bound of (ii) for $s=1$. By definition $\Av_bE_b(X;1)=1$, so Lemma \ref{lem:average} (i) gives $\norm{\bar E(X;1)}_{2k}\le4a_1^2$. For $s,t\ge0$ and $V'=V^{j+1}(X+se_a;t)$ we have
+(iii) Let $\bar E(X;s)=\av_b(E_b(X;s)-1)$, and let $a_1=CC_1p^2\sqrt\lambda$ be the bound of (ii) for $s=1$. By definition $\Av_bE_b(X;1)=1$, so Lemma \ref{lem:average} (i) gives $\norm{\bar E(X;1)}_p\le4a_1^2$. For $s,t\ge0$ and $V'=V^{j+1}(X+se_a;t)$ we have
 \[
 E_b(X;s+t)=V'^{-1}E_b(X;s)V'\cdot E_b(X+se_a;t) .
 \]
-By (ii) and the Cauchy--Schwarz inequality it follows that
+By (ii) and (N2) it follows that
 \begin{equation}\label{eq:mean}
-\bar E(X;s+t)=V'^{-1}\bar E(X;s)V'+\bar E(X+se_a;t)\quad\text{up to an error of at most }a_1^2\sqrt{st}\text{ in }\norm\cdot_{2k} .
+\bar E(X;s+t)=V'^{-1}\bar E(X;s)V'+\bar E(X+se_a;t)\quad\text{up to an error of at most }a_1^2\sqrt{st}\text{ in }\norm\cdot_p .
 \end{equation}
 Let $s=t=n$, and let $\theta$ be the reflection in the plane $x_a=X_a+n$. The function $F=V'\,\bar E(X+ne_a;n)\,V'^{-1}$ depends only on links on one side of this plane, and $F\circ\theta=\av_b(E_b(X;n)^{-1}-1)$. For a unitary matrix $E$ we have $E-1=-(E^{-1}-1)+E^{-1}(E-1)^2$. So by \eqref{eq:mean} the matrix $V'\,\bar E(X;2n)\,V'^{-1}$ is equal to $F-F\circ\theta$ up to an error of at most $2a_1^2n$, and Lemma \ref{lem:double} gives
 \[
-\norm{\bar E(X;2n)}_{2k}\le\Big(2-\frac1{2k}\Big)\norm{\bar E(X;n)}_{2k}+2a_1^2n .
+\norm{\bar E(X;2n)}_p\le\Big(2-\frac1p\Big)\norm{\bar E(X;n)}_p+2a_1^2n .
 \]
-By induction $\norm{\bar E(X;2^i)}_{2k}\le4ka_1^22^i$. The binary expansion of $s$ and \eqref{eq:mean} give $\norm{\bar E(X;s)}_{2k}\le5ka_1^2s$.
+By induction $\norm{\bar E(X;2^i)}_p\le2pa_1^22^i$. The binary expansion of $s$ and \eqref{eq:mean} give $\norm{\bar E(X;s)}_p\le Cpa_1^2s$.
 \end{proof}
 
 Without the reflection in (iii) we would only get a bound of the order $\lambda s\log s$.
@@ -1251,7 +1366,7 @@ Let $H^j_c(X)$ be the lines which we obtain as in Section \ref{sec:thick} if $A$
 \[
 t^{j+1}_X=t^j_X\;H^j_c(X+B^je_c)\,H^j_c(X+2B^je_c)\cdots H^j_c(X+(B-1)B^je_c) .
 \]
-This transforms like a transport from $X$ to $X+B^{j+1}e_c$. Since $r_j<B^j$, it depends only on links in $\{x_c\ge X_c\}$. The line $H^{j+1}_c(X)$ is an average, and its members differ from the product of the lines $H^j_c(X+iB^je_c)$, $0\le i<B$, by at most a sum of plaquettes made of lines of level $j$. So if these plaquettes are at most $\eta_j$ in some norm
+This transforms like a transport from $X$ to $X+B^{j+1}e_c$. Since $r_j<B^j$, it depends only on links in $\{x_c\ge X_c\}$. The line $H^{j+1}_c(X)$ is an average, and its members differ from the product of the lines $H^j_c(X+iB^je_c)$, $0\le i<B$, by at most a sum of plaquettes made of lines of level $j$. So if these plaquettes are at most $\eta_j$ in the norm
 $\norm\cdot_q$, then
 \begin{equation}\label{eq:onesided}
 \norm{t^j_X-H^j_c(X)}_q\le C\sum_{i<j}\eta_i .
@@ -1259,10 +1374,10 @@ $\norm\cdot_q$, then
 The same holds for the lines of type $a$ in the directions $c\ne a$, with one-sided paths made of these lines.
 
 \begin{lemma}\label{lem:gain}
-Let $m\ge3$. Fix $c$ and $j$, and put $\ell=B^j$ and $w_X=H^j_c(X)$. For each $X$ let $g_X$ be a unitary function which transforms like a transport from $X$ to $X+\ell e_c$, which depends only on links between sites at a distance of at most $r_j$ from the segment between these sites, and which is compatible with translations and with the reflections of the coordinate $x_c$. Put $w_{[i]}=w_0w_{\ell e_c}\cdots w_{(i-1)\ell e_c}$. Then for all integers $k\ge1$
+Let $m\ge3$. Fix $c$ and $j$, and put $\ell=B^j$ and $w_X=H^j_c(X)$. For each $X$ let $g_X$ be a unitary function which transforms like a transport from $X$ to $X+\ell e_c$, which depends only on links between sites at a distance of at most $r_j$ from the segment between these sites, and which is compatible with translations and with the reflections of the coordinate $x_c$. Put $w_{[i]}=w_0w_{\ell e_c}\cdots w_{(i-1)\ell e_c}$. Then for all $p$
 \begin{align*}
-\Big\lVert\sum_{0\le i<B}w_{[i]}\,(g-w)_{i\ell e_c}\,w_{[i+1]}^{-1}\Big\rVert_{2k}&\le B\Big(1-\frac1{8k}\Big)\norm{g_0-w_0}_{2k}\\
-&\quad+C\big(\norm{t^j_0-w_0}_{4k}+\norm{g_0-w_0}_{4k}\big)\norm{g_0-w_0}_{4k} .
+\Big\lVert\sum_{0\le i<B}w_{[i]}\,(g-w)_{i\ell e_c}\,w_{[i+1]}^{-1}\Big\rVert_p&\le B\Big(1-\frac1{4p}\Big)\norm{g_0-w_0}_p\\
+&\quad+C\big(\norm{t^j_0-w_0}_{2p}+\norm{g_0-w_0}_{2p}\big)\norm{g_0-w_0}_{2p} .
 \end{align*}
 \end{lemma}
 \begin{proof}
@@ -1278,7 +1393,7 @@ For $1\le i<m$ we have $\Delta_i=w_0M_iw_0^{-1}$, where $M_i$ depends only on li
 \[
 F-F\circ\theta+\Delta_{-1}+\Delta_0+\Delta_m
 \]
-up to an error which is bounded by the last term of the lemma. By Lemma \ref{lem:double} the norm of this sum is at most $\big((2-\frac1{2k})(m-1)+3\big)\norm{g_0-w_0}_{2k}$, and $(2-\frac1{2k})(m-1)+3\le(2m+1)(1-\frac1{8k})$ for $m\ge3$.
+up to an error which is bounded by the last term of the lemma. By Lemma \ref{lem:double} the norm of this sum is at most $\big((2-\frac1p)(m-1)+3\big)\norm{g_0-w_0}_p$, and $(2-\frac1p)(m-1)+3\le(2m+1)(1-\frac1{4p})$ for $m\ge3$.
 \end{proof}
 
 \paragraph{Lines of type $a$ in all directions.} Now fix $a$, and let $A$ be the set of the other axes. The lines of type $a$ have only directions in $A$. We extend them by
@@ -1298,15 +1413,15 @@ with the distinguished index $(0,0)$. So $\Gamma_X(b,s)$ goes from $X$ along the
 Then $g_X=\tilde A^j_c(X)$ satisfies the assumptions of Lemma \ref{lem:gain} for every $c$, and $\Delta^0_c=0$. If necessary we write $\Delta^{a,j}_c$.
 
 \begin{lemma}\label{lem:twist}
-Let $k\ge1$ be an integer, and let $\eta$ be a bound in the norm $\norm\cdot_{4k}$ for the following matrices, for all sites and directions: the plaquettes $H^j_c(X)H^j_{c'}(X+B^je_c)-H^j_{c'}(X)H^j_c(X+B^je_{c'})$, the differences $\Delta^j_c(X)$, the matrices in Lemma \ref{lem:distance} (i) with $|s|\le B^j$, and $E_b(X;s)-1$ with $|s|\le B^{j+1}$. Let $\zeta$ be a bound for
-$\av_{b\in\mathcal D_A}(E_b(X;B^{j+1})-1)$ in the norm $\norm\cdot_{2k}$. Then for all $c$, with $H_{[i]}=H^j_c(0)H^j_c(B^je_c)\cdots H^j_c((i-1)B^je_c)$,
+Let $\eta$ be a bound in the norm $\norm\cdot_{2p}$ for the following matrices, for all sites and directions: the plaquettes $H^j_c(X)H^j_{c'}(X+B^je_c)-H^j_{c'}(X)H^j_c(X+B^je_{c'})$, the differences $\Delta^j_c(X)$, the matrices in Lemma \ref{lem:distance} (i) with $|s|\le B^j$, and $E_b(X;s)-1$ with $|s|\le B^{j+1}$. Let $\zeta$ be a bound for
+$\av_{b\in\mathcal D_A}(E_b(X;B^{j+1})-1)$ in the norm $\norm\cdot_p$. Then for all $c$, with $H_{[i]}=H^j_c(0)H^j_c(B^je_c)\cdots H^j_c((i-1)B^je_c)$,
 \[
-\norm{\Delta^{j+1}_c(0)}_{2k}\le\Big\lVert\sum_{0\le i<B}H_{[i]}\,\Delta^j_c(iB^je_c)\,H_{[i+1]}^{-1}\Big\rVert_{2k}+C(\eta^2+\zeta) .
+\norm{\Delta^{j+1}_c(0)}_p\le\Big\lVert\sum_{0\le i<B}H_{[i]}\,\Delta^j_c(iB^je_c)\,H_{[i+1]}^{-1}\Big\rVert_p+C(\eta^2+\zeta) .
 \]
 \end{lemma}
 \begin{proof}
-\emph{The first order.} Let $E$ be a unitary matrix which is built from unitary matrices $E_i$ by products, inverses and averages. Its \emph{linear part} is obtained from the matrices $E_i-1$ by sums, changes of the sign and means. By Lemma \ref{lem:average} (i) the matrix $E-1$ differs from the linear part by at most a constant times a sum of terms $\norm{E_i-1}\norm{E_{i'}-1}$, where averages give means of such terms.
-So if the matrices $E_i-1$ are at most $C\eta$ in $\norm\cdot_{4k}$, then the difference is at most $C\eta^2$ in $\norm\cdot_{2k}$. The constant does not depend on the number of members of an average.
+\emph{The first order.} Let $E$ be a unitary function which is built from unitary functions $E_i$ by products, inverses and averages. Its \emph{linear part} is obtained from the functions $E_i-1$ by sums, changes of the sign and means. By Lemma \ref{lem:average} (i) and (N2) the function $E-1$ differs from the linear part in the norm $\norm\cdot_p$ by at most a constant times a sum of terms $\norm{E_i-1}_{2p}\norm{E_{i'}-1}_{2p}$, where averages give means of such terms.
+So if the functions $E_i-1$ are at most $C\eta$ in $\norm\cdot_{2p}$, then the difference is at most $C\eta^2$ in $\norm\cdot_p$. The constant does not depend on the number of members of an average.
 
 \emph{The frames.} We multiply all lines of level $j$ at their ends by unitary matrices, so that they become close to $1$. For $v\in\Z^d$ let $h(v)=H^j[0,v]$ and $f_s(v)=h(v)\,(S^j_{B^jv})^{-1}\,V^j(B^jv;s)$. At the site $B^jv$ we use $h(v)$ for the symmetric lines and $f_0(v)$ for the lines $A^j$. At the height $s$ over this site we use $f_s(v)$ for the lines $T^j$. So we put
 \begin{align*}
@@ -1314,7 +1429,7 @@ h_c(v)&=h(v)\,H^j_c(B^jv)\,h(v+e_c)^{-1},\\
 \alpha_c(v)&=f_0(v)\,A^j_c(B^jv)\,f_0(v+e_c)^{-1}=h(v)\,\tilde A^j_c(B^jv)\,h(v+e_c)^{-1},\\
 \tau_c(v,s)&=f_s(v)\,T^j_c(B^jv+se_a)\,f_s(v+e_c)^{-1}\qquad(c\ne a).
 \end{align*}
-Now $h_c(v)-1$ is bounded by a sum of plaquettes, $\alpha_c(v)-h_c(v)=h(v)\,\Delta^j_c(B^jv)\,h(v+e_c)^{-1}$, the norm of $\tau_c(v,s)-\tau_c(v,0)$ is the norm of one of the matrices in Lemma \ref{lem:distance} (i), and $\alpha_c(v)=\Av_s\tau_c(v,s)$ for $c\ne a$. So for boundedly many $v$ all these matrices differ from $1$ by at most $C\eta$ in $\norm\cdot_{4k}$.
+Now $h_c(v)-1$ is bounded by a sum of plaquettes, $\alpha_c(v)-h_c(v)=h(v)\,\Delta^j_c(B^jv)\,h(v+e_c)^{-1}$, the norm of $\tau_c(v,s)-\tau_c(v,0)$ is the norm of one of the matrices in Lemma \ref{lem:distance} (i), and $\alpha_c(v)=\Av_s\tau_c(v,s)$ for $c\ne a$. So for boundedly many $v$ all these matrices differ from $1$ by at most $C\eta$ in $\norm\cdot_{2p}$.
 
 Since $V^{j+1}(X;s)=V^j(X;s)\,E_0(X;s)^{-1}$, the matrix
 \[
@@ -1342,11 +1457,11 @@ For each $b$ this is the sum in the lemma for the lines which start at $B^jb$ in
 \[
 V^{j+1}(0;B^{j+1})\,\Gamma_{B^{j+1}e_a}(b,s)=W\,E_{b'}(Z;B^{j+1})^{-1}\,W^{-1}\;\Gamma_0(b,s)\prod_{0\le i<B}\tilde A^j_a(B^j(b+ie_a)) .
 \]
-So $\tilde A^{j+1}_a(0)\,h(v')^{-1}$ has the linear part \eqref{eq:linear} with $\alpha_a$ in the place of $h_a$, and in addition the linear part of the first factor. For given $b_a$ and $s$ the matrix $W$ does not depend on $b'$. As $E^{-1}-1=-(E-1)+E^{-1}(E-1)^2$, the mean of this part over $b'\in\mathcal D_A$ is at most $\zeta+C\eta^2$ in $\norm\cdot_{2k}$. The rest is as before.
+So $\tilde A^{j+1}_a(0)\,h(v')^{-1}$ has the linear part \eqref{eq:linear} with $\alpha_a$ in the place of $h_a$, and in addition the linear part of the first factor. For given $b_a$ and $s$ the matrix $W$ does not depend on $b'$. As $E^{-1}-1=-(E-1)+E^{-1}(E-1)^2$, the mean of this part over $b'\in\mathcal D_A$ is at most $\zeta+C\eta^2$ in $\norm\cdot_p$. The rest is as before.
 \end{proof}
 
 \begin{lemma}\label{lem:squares}
-Let $q\ge1$. In the norm $\norm\cdot_q$ let $U$ be a bound for the differences in Lemma \ref{lem:distance} (i) with $|s|\le B^j$, and $\delta$ a bound for $\Delta^{a,j}_c$, for all $a$, $c$ and all sites. Then the plaquettes of the symmetric lines of level $j$ are at most $3U+4\delta$, and the plaquettes of the lines of type $a$ are at most $7U+8\delta$.
+In the norm $\norm\cdot_q$ let $U$ be a bound for the differences in Lemma \ref{lem:distance} (i) with $|s|\le B^j$, and $\delta$ a bound for $\Delta^{a,j}_c$, for all $a$, $c$ and all sites. Then the plaquettes of the symmetric lines of level $j$ are at most $3U+4\delta$, and the plaquettes of the lines of type $a$ are at most $7U+8\delta$.
 \end{lemma}
 \begin{proof}
 By Lemma \ref{lem:average} (i) the difference $A^j_c-T^j_c$ is at most $U$ for $c\ne a$. For a plaquette in the plane of $e_c$ and $e_{c'}$ we use the lines of type $a=c$. Then $A^j_c(X)=V^j(X;B^j)$. In the plaquette
@@ -1360,27 +1475,27 @@ $4U$ and $4\delta$.
 \begin{proof}[Proof of Proposition \ref{prop:levels}]
 Consider also the statement
 \[
-(\mathrm T_j)\qquad\norm{\Delta^{a,j}_c(X)}_{2k}\le C_7\,k^8\lambda B^j\qquad\text{for all }a,c,X\text{ and }k\ge1\text{ with }k^{10}\lambda B^j\le\varepsilon .
+(\mathrm T_j)\qquad\norm{\Delta^{a,j}_c(X)}_p\le C_7\,p^6\lambda B^j\qquad\text{for all }a,c,X\text{ and all }p\text{ with }p^8\lambda B^j\le\varepsilon .
 \]
-Let $C_1$ be the constant of Proposition \ref{prop:slip} and $C_6$ that of Lemma \ref{lem:distance} (i). Put $C_0=7C_6C_1+8$. In this proof $C'$ stands for constants which depend only on $N$, $d$ and $B$, but not on $C_7$ and $\varepsilon$. We choose first $C_7$ and then $\varepsilon$, and we prove $(\mathrm S_j)$, $(\mathrm T_j)$ and $(\mathrm P_j)$ by induction. Let $J\ge0$, and suppose that these statements hold for all $j<J$.
+Let $C_1$ be the constant of Proposition \ref{prop:slip} and $C_6$ that of Lemma \ref{lem:distance} (i). Put $C_0=7C_6C_1+8$. In this proof $C'$ stands for constants which depend only on $d$ and $B$, but not on $C_7$ and $\varepsilon$. We choose first $C_7$ and then $\varepsilon$, and we prove $(\mathrm S_j)$, $(\mathrm T_j)$ and $(\mathrm P_j)$ by induction. Let $J\ge0$, and suppose that these statements hold for all $j<J$.
 
-$(\mathrm S_J)$ holds by Proposition \ref{prop:slip}, if $\varepsilon$ is small enough. So Lemma \ref{lem:distance} (i) holds for all levels $j\le J$. If $C_7\sqrt\varepsilon\le1$, then
+$(\mathrm S_J)$ holds by Proposition \ref{prop:slip}, if $\varepsilon$ is small enough. So Lemma \ref{lem:distance} holds for all levels $j\le J$. If $C_7\sqrt\varepsilon\le1$, then
 \begin{equation}\label{eq:small}
-C_7\,k^8\lambda B^j\le k^3\sqrt{\lambda B^j}\qquad\text{for }k^{10}\lambda B^j\le\varepsilon,
+C_7\,p^6\lambda B^j\le p^2\sqrt{\lambda B^j}\qquad\text{for }p^8\lambda B^j\le\varepsilon,
 \end{equation}
-because $k^5\sqrt{\lambda B^j}\le\sqrt\varepsilon$.
+because $p^4\sqrt{\lambda B^j}\le\sqrt\varepsilon$.
 
-$(\mathrm T_J)$ is trivial for $J=0$. Let $J=j+1$ and $k^{10}\lambda B^{j+1}\le\varepsilon$. As $8^{10}\le B$, we can use the statements of the levels $i\le j$ also with $2k$ and $4k$ in the place of $k$. By Lemma \ref{lem:squares} and \eqref{eq:small} the plaquettes of the symmetric lines of level $i\le j$ are at most $C'k^3\sqrt{\lambda B^i}$ in the norm $\norm\cdot_{4k}$. With Lemma \ref{lem:distance} it follows that the numbers in Lemma \ref{lem:twist} satisfy
+$(\mathrm T_J)$ is trivial for $J=0$. Let $J=j+1$ and $p^8\lambda B^{j+1}\le\varepsilon$. As $2^8\le B$, we can use the statements of the levels $i\le j$ also with $2p$ in the place of $p$. By Lemma \ref{lem:squares} and \eqref{eq:small} the plaquettes of the symmetric lines of level $i\le j$ are at most $C'p^2\sqrt{\lambda B^i}$ in the norm $\norm\cdot_{2p}$. With Lemma \ref{lem:distance} it follows that the numbers in Lemma \ref{lem:twist} satisfy
 \[
-\eta\le C'k^3\sqrt{\lambda B^{j+1}},\qquad\zeta\le C'k^7\lambda B^{j+1},
+\eta\le C'p^2\sqrt{\lambda B^{j+1}},\qquad\zeta\le C'p^5\lambda B^{j+1},
 \]
-and by \eqref{eq:onesided} $\norm{t^j_0-H^j_c(0)}_{4k}\le C'k^3\sqrt{\lambda B^j}$. Now Lemmas \ref{lem:twist} and \ref{lem:gain} and $(\mathrm T_j)$ with $k$ and $2k$ give
+and by \eqref{eq:onesided} $\norm{t^j_0-H^j_c(0)}_{2p}\le C'p^2\sqrt{\lambda B^j}$. Now Lemmas \ref{lem:twist} and \ref{lem:gain} and $(\mathrm T_j)$ with $p$ and $2p$ give
 \[
-\norm{\Delta^{j+1}_c(0)}_{2k}\le\Big(1-\frac1{8k}\Big)C_7\,k^8\lambda B^{j+1}+C'k^3\sqrt{\lambda B^j}\;C_7\,k^8\lambda B^j+C'k^7\lambda B^{j+1} .
+\norm{\Delta^{j+1}_c(0)}_p\le\Big(1-\frac1{4p}\Big)C_7\,p^6\lambda B^{j+1}+C'p^2\sqrt{\lambda B^j}\;C_7\,p^6\lambda B^j+C'p^5\lambda B^{j+1} .
 \]
-The first term is smaller than the bound in $(\mathrm T_{j+1})$ by $\frac18C_7k^7\lambda B^{j+1}$. The second term is at most $C'\sqrt\varepsilon\,C_7k^7\lambda B^{j+1}$, because $k^4\sqrt{\lambda B^j}\le\sqrt\varepsilon$. So $(\mathrm T_{j+1})$ holds, if $C_7\ge16C'$ and $C'\sqrt\varepsilon\le\frac1{16}$.
+The first term is smaller than the bound in $(\mathrm T_{j+1})$ by $\frac14C_7p^5\lambda B^{j+1}$. The second term is at most $C'\sqrt\varepsilon\,C_7p^5\lambda B^{j+1}$, because $p^3\sqrt{\lambda B^j}\le\sqrt\varepsilon$. So $(\mathrm T_{j+1})$ holds, if $C_7\ge8C'$ and $C'\sqrt\varepsilon\le\frac18$.
 
-$(\mathrm P_J)$ follows from Lemma \ref{lem:squares} with $q=2k$, Lemma \ref{lem:distance} (i) and \eqref{eq:small}: the plaquettes of the lines of type $a$ are at most $(7C_6C_1+8)\,k^3\sqrt{\lambda B^J}=C_0k^3\sqrt{\lambda B^J}$.
+$(\mathrm P_J)$ follows from Lemma \ref{lem:squares} with $q=p$, Lemma \ref{lem:distance} (i) and \eqref{eq:small}: the plaquettes of the lines of type $a$ are at most $(7C_6C_1+8)\,p^2\sqrt{\lambda B^J}=C_0\,p^2\sqrt{\lambda B^J}$.
 \end{proof}
 
 \section{Strings with thick ends}\label{sec:ends}
@@ -1397,15 +1512,15 @@ Let $\lambda\le\frac14$, let $R,r\ge1$ be integers, and put $b=0$ and $b'=Re_0$.
 \end{itemize}
 Let $F^{(r)}$ be the translate of $F$ by $re_1$. Then
 \[
-\E\re\Tr F^*\,\mathbf u\,F^{(r)}\,\mathbf u'^{-1}\le e^{-\sigma Rr}\,\E\norm F^2 .
+\E\re\tr F^*\,\mathbf u\,F^{(r)}\,\mathbf u'^{-1}\le e^{-\sigma Rr}\,\norm F_2^2 .
 \]
 \end{proposition}
 \begin{proof}
 We use the gauge and the law $Q$ of Section \ref{sec:string}, and we change the proof of Proposition \ref{prop:string} as follows. Let $s$ be the shift by $e_1$ and $\theta$ the reflection $x_1\mapsto-x_1$, as there. Now let
 \[
-(ZF)(z)=\mathbf u(z)\,F(s^rz)\,\mathbf u'(z)^*,\qquad\ip FG=\E_Q\re\Tr F(\theta z)^*G(z) .
+(ZF)(z)=\mathbf u(z)\,F(s^rz)\,\mathbf u'(z)^*,\qquad\ip FG=\E_Q\re\tr F(\theta z)^*G(z) .
 \]
-By (iii) the operator $Z$ is symmetric. For the function $F$ in the proposition, $\ip F{ZF}$ is the left side, and $\ip FF=\E\norm F^2$. We define slow functions with $Rr$ in the place of $R$. The proofs of (S1) and (S2) do not change. So it suffices to show that every continuous function of finitely many links in the slices $0,\dots,R$ is slow. Let $\mathbf u_{2n}$ and $\mathbf u'_{2n}$ be the products of $2n$ consecutive
+By (iii) the operator $Z$ is symmetric. For the function $F$ in the proposition, $\ip F{ZF}$ is the left side, and $\ip FF=\norm F_2^2$. We define slow functions with $Rr$ in the place of $R$. The proofs of (S1) and (S2) do not change. So it suffices to show that every continuous function of finitely many links in the slices $0,\dots,R$ is slow. Let $\mathbf u_{2n}$ and $\mathbf u'_{2n}$ be the products of $2n$ consecutive
 translates of $\mathbf u$ and of $\mathbf u'$. They lead from $b$ to $b+Me_1$ and from $b'$ to $b'+Me_1$ with $M=2nr$. Steps 2 and 3 of the proof of Proposition \ref{prop:string} remain valid, since they use only that $\mathbf u_{2n}$ is a function of the slices $x_0\le0$ and $\mathbf u'_{2n}$ a function of the slices $x_0\ge R$.
 
 In Step 1 we use the Cauchy--Schwarz inequality as in \eqref{eq:rails}. We have to bound the product of
@@ -1413,7 +1528,7 @@ In Step 1 we use the Cauchy--Schwarz inequality as in \eqref{eq:rails}. We have 
 \E_Q\re\Tr\tilde{\mathbf u}_{2n}^*\,\mathbf u_{2n}\qquad\text{and}\qquad\E_Q\re\Tr(\tilde{\mathbf u}'_{2n})^*\,\mathbf u'_{2n},
 \]
 where the tilde stands for the mirror image under $x_0\mapsto1-x_0$. Consider the second factor. The function $\mathbf u'_{2n}$ starts in the slice $x_0=R$, and its mirror image in the slice $x_0=1-R$. The distance is $2R-1$. We exchange the axes $e_0$ and $e_1$. Then $\mathbf u'_{2n}$ becomes a translate of a function $F'$, which transforms like a transport from $0$ to $Me_0$ and depends only on links in
-$\{x_1\ge0,\ 0\le x_0\le M\}$, and the second factor is $\ip{F'}{Z_0^{2R-1}F'}$, where $Z_0$ is the operator of Section \ref{sec:string} for strings of the length $M$ with thin ends. In the proof of Proposition \ref{prop:string} we have seen that all such functions $F'$ are slow, for strings of the length $M$. So (S1) and the Cauchy--Schwarz inequality show that the second factor is at most
+$\{x_1\ge0,\ 0\le x_0\le M\}$, and the second factor is $\ip{F'}{Z_0^{2R-1}F'}$, where $Z_0$ is the operator of Section \ref{sec:string} for strings of the length $M$ with thin ends, and the form is the one of that section, with $\Tr$ in the place of $\tr$. In the proof of Proposition \ref{prop:string} we have seen that all such functions $F'$ are slow, for strings of the length $M$. So (S1) and the Cauchy--Schwarz inequality show that the second factor is at most
 \[
 e^{-\sigma M(2R-1)}\ip{F'}{F'}\le N\,e^{-\sigma M(2R-1)} .
 \]
@@ -1421,7 +1536,7 @@ In the same way the first factor is at most $Ne^{-\sigma M}$. So the product is 
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:nolog}]
-Let $d\ge3$ and $\lambda\le\frac14$. We fix $B=2^{80}+1$ and take $\varepsilon$ from Proposition \ref{prop:levels}. All constants depend now only on $N$ and $d$. Let $J\ge0$ with $\lambda B^J\le\varepsilon$, let $s\ge1$ be an integer, and put $\ell=B^J$. We use the lines $T^J_0$ of type $a=1$ in the direction $e_0$, and $V=V^{1,J}$. Let $t_X$ be the one-sided path from $X$ to $X+\ell e_0$ which is made
+Let $d\ge3$ and $\lambda\le\frac14$. We fix $B=2^{40}+1$ and take $\varepsilon$ from Proposition \ref{prop:levels}. All constants depend now only on $d$. Let $J\ge0$ with $2^8\lambda B^J\le\varepsilon$, let $s\ge1$ be an integer, and put $\ell=B^J$. We use the lines $T^J_0$ of type $a=1$ in the direction $e_0$, and $V=V^{1,J}$. Let $t_X$ be the one-sided path from $X$ to $X+\ell e_0$ which is made
 of lines of type $1$ of the levels below $J$, as in Section \ref{sec:types}, and let $\bar t_X$ be the path from $X-\ell e_0$ to $X$ whose inverse is the mirror image of $t_X$ under $x_0\mapsto2X_0-x_0$. Then $t_X$ depends only on links in $\{x_0\ge X_0\}$, and $\bar t_X$ only on links in $\{x_0\le X_0\}$. Put
 \[
 F=t_0\,\bar t_{2\ell e_0},\qquad\mathbf u=\bar t_0^{\,-1}\,V(-\ell e_0;s)\,\bar t_{se_1},\qquad\mathbf u'=t_{2\ell e_0}\,V(3\ell e_0;s)\,t_{2\ell e_0+se_1}^{-1} .
@@ -1432,15 +1547,15 @@ The matrix $F$ is almost equal to $\mathbf u\,F^{(s)}\,\mathbf u'^{-1}$. To see 
 \[
 \bar t_0\,\big(F-\mathbf u\,F^{(s)}\,\mathbf u'^{-1}\big)\,t_{2\ell e_0}=Y-V(-\ell e_0;s)\;Y^{(s)}\;V(3\ell e_0;s)^{-1} .
 \]
-We replace the eight paths in $Y$ and $Y^{(s)}$ by the lines $T^J_0$ between the same sites, and then we use Lemma \ref{lem:distance} (i) for each of the four lines. By \eqref{eq:onesided} and Proposition \ref{prop:levels} with $k=1$
+We replace the eight paths in $Y$ and $Y^{(s)}$ by the lines $T^J_0$ between the same sites, and then we use Lemma \ref{lem:distance} (i) for each of the four lines. By \eqref{eq:onesided} and Proposition \ref{prop:levels} with $p=2$
 \[
 \norm{F-\mathbf u\,F^{(s)}\,\mathbf u'^{-1}}_2\le8\,\norm{t_0-T^J_0(0)}_2+C\sqrt{\lambda s}\le C\big(\sqrt{\lambda\ell}+\sqrt{\lambda s}\big) .
 \]
-So there is an $\varepsilon'\in(0,\varepsilon]$, which depends only on $N$ and $d$, such that this norm is at most $1$ if $\lambda\ell\le\varepsilon'$ and $\lambda s\le\varepsilon'$. As all matrices are unitary, Proposition \ref{prop:thick} gives
+So there is an $\varepsilon'\in(0,2^{-8}\varepsilon]$, which depends only on $d$, such that this norm is at most $1$ if $\lambda\ell\le\varepsilon'$ and $\lambda s\le\varepsilon'$. As all matrices are unitary, Proposition \ref{prop:thick} gives
 \[
-N-\tfrac12\le\E\re\Tr F^*\,\mathbf u\,F^{(s)}\,\mathbf u'^{-1}\le N\,e^{-2\sigma\ell s} .
+\tfrac12\le\E\re\tr F^*\,\mathbf u\,F^{(s)}\,\mathbf u'^{-1}\le e^{-2\sigma\ell s} .
 \]
-Hence $e^{-2\sigma\ell s}\ge\frac12$, and $2\sigma\ell s\le1$.
+Hence $2\sigma\ell s\le\log2\le1$.
 
 If $\lambda\le\varepsilon'$, let $J$ be the largest number with $\lambda B^J\le\varepsilon'$, and let $s$ be the integer part of $\varepsilon'/\lambda$. Then $\ell\ge\varepsilon'/(B\lambda)$ and $s\ge\varepsilon'/(2\lambda)$, so $\sigma\le B\lambda^2/\varepsilon'^2$. If $\lambda>\varepsilon'$, then $\sigma\le2\lambda\le2\lambda^2/\varepsilon'$, as in the proof of Theorem \ref{thm:sigma}.
 \end{proof}
@@ -1474,8 +1589,8 @@ infinity independently. This is \texttt{Limit.rate\_tendsto} in the file \texttt
 The two-sided bounds for loops are \texttt{Limit.two\_sided\_plane} for $d=3$ and \texttt{Limit.two\_sided} for $d\ge4$ in the file \texttt{WilsonTwoSided}. Proposition \ref{prop:perimeter} is \texttt{decay} in the file \texttt{WilsonLoopDecay}, and Proposition \ref{prop:planar} is \texttt{plane} in the file
 \texttt{WilsonPlaneFrames}. Corollary \ref{cor:narrow} is in the file \texttt{WilsonNear}. The bounds for the static potential, with \eqref{eq:potential}, are in the file \texttt{WilsonPotential}. There the gauge group is any group with matrices $X_k$ as in Section \ref{sec:sharp}. The file \texttt{UnitaryGenerators} contains these matrices for $U(N)$ and $SU(N)$.
 
-Theorem \ref{thm:nolog} is \texttt{Limit.tension\_quadratic} in the file \texttt{WilsonQuadratic}. It is proved for all $d\ge3$, with a constant which depends only on $N$ and $d$. Sections \ref{sec:thick} to \ref{sec:ends} follow the formal proof, and all their numbered
-statements have a formal version, sometimes with other constants.
+Theorem \ref{thm:nolog} is \texttt{Limit.tension\_uniform} in the file \texttt{WilsonUniform}. It is proved for all $d\ge3$, with a constant which depends only on $d$. In the formal statement this constant is chosen before the group, its representation, $\beta$ and $P$. The formal proof has the same steps as Sections
+\ref{sec:thick} to \ref{sec:ends}, and all their numbered statements have a formal version, sometimes with other constants. The library also contains an earlier proof with a constant which depends on $N$ and $d$ (\texttt{Limit.tension\_quadratic} in the file \texttt{WilsonQuadratic}).
 
 The steps are in these files:
 \begin{itemize}\raggedright
@@ -1499,27 +1614,29 @@ The steps are in these files:
 \item \texttt{WilsonGenerators}, \texttt{WilsonSkew}, \texttt{WilsonScore}, \texttt{WilsonResponse}: the facts (L1) to (L4), \eqref{eq:rao} and \eqref{eq:bend}.
 \item \texttt{WilsonTower}, \texttt{WilsonLoopDecay}: Proposition \ref{prop:perimeter}.
 \item \texttt{LogarithmicCutoff}, \texttt{WilsonPlaneFrames}: Proposition \ref{prop:planar}. The proof there gives the constant $196$.
-\item \texttt{WilsonCayley}, \texttt{WilsonMidPair}: the averages of unitary matrices and Lemma \ref{lem:average}.
+\item \texttt{TraceNorm}, \texttt{TraceMatrix}, \texttt{WilsonLevel}, \texttt{WilsonLevelFine}: the norms of Section \ref{sec:thick} with (N1), (N2) and (N3). The number $n$ in these files stands for the exponent $p=2^{n+1}$.
+\item \texttt{WilsonCayley}, \texttt{WilsonMidPair}, \texttt{WilsonLevelMid}: the averages of unitary matrices and Lemma \ref{lem:average}.
 \item \texttt{WilsonField}, \texttt{WilsonKnit}, \texttt{WilsonMesh}, \texttt{WilsonMeshBox}, \texttt{WilsonFollow}, \texttt{WilsonFat}, \texttt{WilsonFatBox}: the lines of Section \ref{sec:thick}, their symmetries and the links on which they depend, and \eqref{eq:follow}.
-\item \texttt{WilsonThird}, \texttt{WilsonPolar}, \texttt{WilsonGaussLaw}, \texttt{WilsonPairNoise}, \texttt{WilsonSmear}: \eqref{eq:kick} and Proposition \ref{prop:pairs} (\texttt{Limit.one\_step}).
-\item \texttt{WilsonHalves}: Lemma \ref{lem:double} (\texttt{Limit.fold\_sub}).
-\item \texttt{WilsonCarrier}, \texttt{WilsonBinary}, \texttt{WilsonWeighted}, \texttt{WilsonDual}, \texttt{WilsonDualBound}, \texttt{WilsonLevels}, \texttt{WilsonCurrentSum}: Proposition \ref{prop:axis} (\texttt{Limit.odd\_sum}).
-\item \texttt{WilsonBump}, \texttt{WilsonBumpSum}, \texttt{WilsonUpTo}, \texttt{WilsonTriple}, \texttt{WilsonTripleMean}, \texttt{WilsonBumpJet}, \texttt{WilsonBumpStep}, \texttt{WilsonBumpLevel}, \texttt{WilsonBumpMove}, \texttt{WilsonBumpRun}, \texttt{WilsonBumpAdvance}, \texttt{WilsonBumpChain}, \texttt{WilsonBumpEffect}: Lemma \ref{lem:onelink}.
-\item \texttt{WilsonTwoPoint}, \texttt{WilsonSize}: Lemma \ref{lem:twopoint}, and the norms $\norm\cdot_q$.
-\item \texttt{WilsonNoiseCount}, \texttt{WilsonNoiseSize}, \texttt{WilsonNoiseStage}, \texttt{WilsonNoiseWalk}, \texttt{WilsonNoiseSum}, \texttt{WilsonNoiseBound}: Proposition \ref{prop:noise} (\texttt{noise\_size}).
-\item \texttt{WilsonCocycle}, \texttt{WilsonCocycleBox}, \texttt{WilsonSlipSize}, \texttt{WilsonSlipCost}, \texttt{WilsonSlip}: Proposition \ref{prop:slip} (\texttt{Limit.slip}).
-\item \texttt{WilsonSlackA}, \texttt{WilsonSlackB}, \texttt{WilsonSlackC}, \texttt{WilsonSlack}, \texttt{WilsonSliceGap}: Corollary \ref{cor:climb} and Lemma \ref{lem:distance}.
-\item \texttt{WilsonBend}, \texttt{WilsonBeakA}, \texttt{WilsonBeak}, \texttt{WilsonFoldChain}: \eqref{eq:onesided} and Lemma \ref{lem:gain} (\texttt{Limit.beak\_small}, \texttt{Limit.fold\_chain}).
-\item \texttt{WilsonTwistA} to \texttt{WilsonTwistF}, \texttt{WilsonTwist}: Lemma \ref{lem:twist} (\texttt{Limit.twist\_step}).
-\item \texttt{WilsonSquares}, \texttt{WilsonSquareSize}: Lemma \ref{lem:squares}.
-\item \texttt{WilsonTwistNumber}, \texttt{WilsonTwistLevel}, \texttt{WilsonTwistNext}, \texttt{WilsonTwistClimb}, \texttt{WilsonEveryLevel}: Proposition \ref{prop:levels} (\texttt{Limit.levels}).
+\item \texttt{WilsonThird}, \texttt{WilsonPolar}, \texttt{WilsonPolarSize}, \texttt{WilsonGaussLaw}, \texttt{WilsonGaussMoment}: \eqref{eq:polar} and Lemma \ref{lem:kick} (\texttt{kick\_fine}).
+\item \texttt{WilsonPairTorus}, \texttt{WilsonPairNoise}, \texttt{WilsonSmear}: Proposition \ref{prop:pairs} (\texttt{Limit.one\_step}).
+\item \texttt{TraceState}, \texttt{TracePower}, \texttt{TraceStrip}: Lemma \ref{lem:interpolation}, for functions with values in a $C^*$-algebra with a tracial state.
+\item \texttt{TraceFold}, \texttt{TraceGolden}, \texttt{TraceEdge}, \texttt{TraceWalk}, \texttt{TraceCut}: Lemma \ref{lem:double}, \eqref{eq:exponential}, \eqref{eq:edge} and the other steps in the proof of Proposition \ref{prop:axis}, in a $C^*$-algebra with a tracial state and a reflection.
+\item \texttt{WilsonOneSide}: Lemma \ref{lem:double}, Proposition \ref{prop:axis} and Corollary \ref{cor:climb} for the lattice (\texttt{Limit.fold\_fine}, \texttt{Limit.total\_fine}, \texttt{Limit.climb\_fine}).
+\item \texttt{WilsonBumpSum}, \texttt{WilsonBumpLevel}, \texttt{WilsonBumpChain}, \texttt{WilsonBendLevel}, \texttt{WilsonUnder}, \texttt{WilsonJetLevel}, \texttt{WilsonJetMean}, \texttt{WilsonLump}, \texttt{WilsonLumpBasic}, \texttt{WilsonLumpLocal}, \texttt{WilsonLumpRun}, \texttt{WilsonLumpStep}, \texttt{WilsonLumpEffect}: Lemma \ref{lem:onelink} (\texttt{effect}).
+\item \texttt{TraceMatrix}, \texttt{WilsonNoiseCount}, \texttt{WilsonNoiseStage}, \texttt{WilsonNoiseWalk}, \texttt{WilsonNoiseRecursion}, \texttt{WilsonNoiseLevel}: Lemma \ref{lem:twopoint} and Proposition \ref{prop:noise} (\texttt{Fine.step}, \texttt{Fine.walk}, \texttt{noise\_fine}).
+\item \texttt{WilsonCocycle}, \texttt{WilsonCocycleBox}, \texttt{WilsonCocycleLevel}, \texttt{WilsonSlipCost}, \texttt{WilsonFineLine}, \texttt{WilsonSlipLevel}: Proposition \ref{prop:slip} (\texttt{Limit.slip\_fine}).
+\item \texttt{WilsonSlackA}, \texttt{WilsonSlackB}, \texttt{WilsonSlackC}, \texttt{WilsonClimbLevel}, \texttt{WilsonClimbMean}: Lemma \ref{lem:distance} (\texttt{Limit.drag\_fine}, \texttt{Limit.slack\_fine}) and \eqref{eq:mean} (\texttt{Limit.mean\_fine}).
+\item \texttt{WilsonBend}, \texttt{WilsonBeakA}, \texttt{WilsonBeak}, \texttt{WilsonBeakLevel}, \texttt{WilsonFoldChain}, \texttt{WilsonChainLevel}: \eqref{eq:onesided} and Lemma \ref{lem:gain} (\texttt{Limit.beak\_fine}, \texttt{Limit.chain\_fine}).
+\item \texttt{WilsonTwistA} to \texttt{WilsonTwistF}, \texttt{WilsonTwist}, \texttt{WilsonTwistOrder}, \texttt{WilsonTwistNear}, \texttt{WilsonTwistFine}: Lemma \ref{lem:twist} (\texttt{Limit.twist\_fine}).
+\item \texttt{WilsonSquareFine}: Lemma \ref{lem:squares} (\texttt{Limit.hub\_fine}, \texttt{Limit.type\_fine}).
+\item \texttt{WilsonEveryFine}: Proposition \ref{prop:levels} (\texttt{Limit.levels\_fine}).
 \item \texttt{WilsonHalfDecay}, \texttt{WilsonThickRail}, \texttt{WilsonThick}: Proposition \ref{prop:thick} (\texttt{Limit.thick\_decay}).
-\item \texttt{WilsonFatStringA}, \texttt{WilsonFatStringB}, \texttt{WilsonFatString}, \texttt{WilsonQuadratic}: the proof of Theorem \ref{thm:nolog} from Propositions \ref{prop:levels} and \ref{prop:thick}.
+\item \texttt{WilsonFatStringA}, \texttt{WilsonFatStringB}, \texttt{WilsonFatString}, \texttt{WilsonUniform}: the proof of Theorem \ref{thm:nolog} from Propositions \ref{prop:levels} and \ref{prop:thick}.
 \end{itemize}
 The files are in the folder \texttt{lean/math} of \url{https://github.com/Kuprel/quantum}. The final statements on the string tension for $SU(N)$, and those on loops and potentials for $SU(N)$ and $U(N)$, are in
 \begin{center}\small
 \url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonSharp.lean},\\
-\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonQuadratic.lean},\\
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonUniform.lean},\\
 \url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonTwoSided.lean}.
 \end{center}
 There the weight is $\exp(-\beta\sum_p(1-\frac1N\re\Tr U_p))$, so that $\lambda=N^2/\beta$.
@@ -1531,8 +1648,10 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 
 \begin{thebibliography}{99}
 \bibitem{Balaban} T. Ba\l aban, Averaging operations for lattice gauge theories, \emph{Comm. Math. Phys.} 98 (1985), 17--51.
+\bibitem{BCL} K. Ball, E. A. Carlen and E. H. Lieb, Sharp uniform convexity and smoothness inequalities for trace norms, \emph{Invent. Math.} 115 (1994), 463--482.
 \bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, Unpredictable paths and percolation, \emph{Ann. Probab.} 26 (1998), 1198--1211.
 \bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380. Formula numbers refer to the preprint MPI-PAE/PTh 16/83.
+\bibitem{Buchholz} A. Buchholz, Operator Khintchine inequality in non-commutative probability, \emph{Math. Ann.} 319 (2001), 1--16.
 \bibitem{Chatterjee} S. Chatterjee, A short proof of confinement in three-dimensional lattice gauge theories with a central $U(1)$, arXiv:2602.00436 (2026), to appear in \emph{Adv. Nonlinear Stud.}
 \bibitem{Chatterjee21} S. Chatterjee, A probabilistic mechanism for quark confinement, \emph{Comm. Math. Phys.} 385 (2021), 1007--1039.
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, \emph{J. Stat. Phys.} 18 (1978), 335--383.
@@ -1544,9 +1663,16 @@ earlier modules of the same library, which were written with Claude and OpenAI C
 \bibitem{Guth} A. H. Guth, Existence proof of a nonconfining phase in four-dimensional $U(1)$ lattice gauge theory, \emph{Phys. Rev. D} 21 (1980), 2291--2307.
 \bibitem{Ito} K. R. Ito, Upper and lower bound for the string tension in the three-dimensional lattice quantum electrodynamics, \emph{Nucl. Phys. B} 205 (1982), 440--448; see also 215 (1983), 136.
 \bibitem{KKN} D. Karabali, C. Kim and V. P. Nair, On the vacuum wave function and string tension of Yang--Mills theories in $(2+1)$ dimensions, \emph{Phys. Lett. B} 434 (1998), 103--109.
+\bibitem{King} C. King, Deconfining phase transition in the $U(1)$ model with Wilson's action, \emph{Comm. Math. Phys.} 105 (1986), 675--690.
 \bibitem{MW} N. D. Mermin and H. Wagner, Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models, \emph{Phys. Rev. Lett.} 17 (1966), 1133--1136.
 \bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.
+\bibitem{PisierXu} G. Pisier and Q. Xu, Non-commutative $L^p$-spaces, in: \emph{Handbook of the Geometry of Banach Spaces}, Vol. 2, North-Holland, 2003, 1459--1517.
+\bibitem{RicardXu} \'E. Ricard and Q. Xu, A noncommutative martingale convexity inequality, \emph{Ann. Probab.} 44 (2016), 867--882.
 \bibitem{Seiler78} E. Seiler, Upper bound on the color-confining potential, \emph{Phys. Rev. D} 18 (1978), 482--483.
 \bibitem{SY} B. Simon and L. G. Yaffe, Rigorous perimeter law upper bound on Wilson loops, \emph{Phys. Lett. B} 115 (1982), 145--147.
+\bibitem{Stein} E. M. Stein, Interpolation of linear operators, \emph{Trans. Amer. Math. Soc.} 83 (1956), 482--492.
+\bibitem{SBT} D. Sutter, M. Berta and M. Tomamichel, Multivariate trace inequalities, \emph{Comm. Math. Phys.} 352 (2017), 37--58.
+\bibitem{Tomar} T. S. Tomar, Area law for three-dimensional $U(1)$ lattice gauge theory with the Wilson action at every coupling, arXiv:2611.38488 (2026).
+\bibitem{Tropp} J. A. Tropp, Second-order matrix concentration inequalities, \emph{Appl. Comput. Harmon. Anal.} 44 (2018), 700--736.
 \end{thebibliography}
 \end{document}
