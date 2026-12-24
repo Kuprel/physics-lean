@@ -21,7 +21,7 @@ of round 8, because that overlaps recent work (see "Prior work" below).
 For every closed G ⊂ U(N) and every limit of cubic periodic tori:
 
 - d ≥ 4: σ ≤ C_d λ^(d−1), and R × T loops with T ≤ R satisfy 1 − W ≤ C λ R;
-- d = 3: σ ≤ C λ² log(1/λ), and 1 − W ≤ C λ R (1 + log T).
+- d = 3: σ ≤ C λ² log(1/λ), and 1 − W ≤ C λ R (1 + log T). Since then also σ ≤ C_N λ² (see "The last logarithm" below).
 
 Both bounds for σ follow from the **box theorem**: σ ≤ 10(d−1)λ/w^(d−2) for every w ≥ 1 with
 250(d−1)(w+1)λ ≤ 1 and 4(d²−d−1)²(1 − W(w+1,w+1)) ≤ 1.
@@ -140,36 +140,54 @@ Villain action, exponentially small (abstract read only). The paper draft says a
    186f0e7d. The arXiv submission is in the user's hands. Send no emails about it without the
    user's go-ahead.
 2. Any copy of the paper without Theorem 2 (sharp loop bounds) is older. Use the current file.
-3. Optional: remove the last logarithm for d = 3 (below), the logarithm in V(R) for SU(N) and d = 3, and the round 8
-   result for `wilsonLaw` in `CheckLatticeMass`.
+3. The bound σ ≤ C λ² for d = 3 is proved in Lean (below). With the user's go-ahead: add the theorem to the paper, or
+   write a second paper.
+4. Optional: the logarithm in V(R) for SU(N) and d = 3, and the round 8 result for `wilsonLaw` in `CheckLatticeMass`.
 
 **The logarithm in V(R) for SU(N), d = 3 (hand sketch, not proved).** Use `decay_of` with the comb frames. Its bound is
 the mean of Π_j J_j/(J_j + κλ), where J_j depends on the spatial links of the slice j + 1. For typical links J_j ≤ C/log M. The slices with
 rough links need a bound of the kind E exp(s Σ_j cost(p + j e₀)) ≤ (1 − s)^(−N²T) for one spatial plaquette in T slices,
 from Gaussian domination. This should give V(R) ≥ cκλ(1 + log min(R, 1/(Nλ))).
 
-**The last logarithm for d = 3 (open).** It comes from the condition on the box: loops of size w have a
-mean near 1 only for w ≤ c/(λ log(1/λ)), because the self-energy of a thin line grows with the
-logarithm of its length. For U(N) and SU(N) this is now a theorem (`Limit.near_plane`). Notes on what does not work:
+**The last logarithm for d = 3 is removed (Lean, 23 December 2026; not in the paper yet).**
+For every N and every d ≥ 3 there is a constant C such that σ ≤ C λ² for all closed G ⊂ U(N), all λ ≤ 1/4 and all
+limits of cubic periodic tori (`Limit.tension_quadratic` in `WilsonQuadratic`). C depends only on N and d. It is not
+explicit. The blocks of the proof have a side of about 2·10²⁴, so C is astronomically large. The statement is new only for d = 3; for d ≥ 4 the bound λ^(d−1) is better.
+Lean accepts the theorem with the axioms `propext`, `Classical.choice` and `Quot.sound` only.
+
+- *Files.* 78 new modules in `lean/math` (all imported by `WilsonQuadratic`) and `lean/checks/CheckWilsonQuadratic.lean`, with the
+  statements for SU(n) and U(n) in dimension 3. They were built from scratch together with all library modules below them
+  (the new ones with warnings as errors), and Lean's `leanchecker` was run on them. `release.py` was not run. A hand proof of 18 pages is in
+  `/var/tmp/brett-jepa-ym.uyeYTxdF/notes/nolog`, a temporary folder. Two reviewing agents found no gap in it. The Lean proof follows
+  the same plan but differs in details.
+- *Idea.* Thin lines have a self-energy with a logarithm. So the string is made of fat lines. The lattice is divided into
+  blocks of side B, and the line of the next level is a unitary average of B lines in a row over the sites of a block
+  (`WilsonCayley`, `WilsonMesh`). This is repeated up to the width ≈ 1/λ.
+- *One step in time* (`WilsonSmear`, `WilsonPairNoise`, `WilsonThird`). One step between two slices is not worse than
+  independent noise of variance 1/β on every link. This holds for all functions, not only for polynomials.
+- *Noise estimate* (`WilsonNoiseBound`). Such noise changes a line of any level in L^(2k) by at most C k² √λ, if the
+  plaquettes made of the lines of the lower levels are small. No logarithm appears, because each link enters a fat line with
+  a weight that decreases geometrically with the level.
+- *Many steps* (`WilsonCurrentSum`, `WilsonSlack`). By reflection positivity s steps cost only √s times one step.
+- *Induction* (`WilsonTwist`, `WilsonFoldChain`, `WilsonTwistClimb`, `WilsonEveryLevel`). The averages in a slice across one
+  axis are compared with averages in all directions. The difference is of the second order, and reflection makes its sum over a
+  block smaller by the factor 1 − 1/(8k). So the plaquettes of the lines of level j stay below C k³ √(λ Bʲ).
+- *End* (`WilsonThick`, `WilsonBeak`, `WilsonFatString`). A string whose ends become thin like a cone still decays at least
+  like e^(−σR) per step. Moved by s ≈ c/λ steps, a string of length ≈ c/λ hardly changes. So σ (c/λ)² ≤ 1.
+
+Notes on what does not work (for later attempts on better constants or other bounds):
 
 - *Obstruction.* Let W₀ be the rectangular loops of the Gaussian U(1) field on ℤ³ and s = c λ² log²(1/λ).
   W = W₀ exp(−sRT) is symmetric, has reflection positivity in both directions, and satisfies the
   loop bound of the paper for d = 3. Its string tension is s. So rectangles, positivity and the loop bound alone
-  cannot give more than log². A better bound needs other information about the gauge field.
-- *The target is plausible.* In the Gaussian model V(2R) − V(R) = 0.11 λ for R = 2, 4, 8.
-- *Finite T does not help.* σRT ≤ log(W(R,T)/W(2R,T)) holds for all R, T, but the right side still has the
-  logarithm of the short sides (Gaussian model: it grows like λR log R at T = R).
-- *Where the logarithms come from.* One from the ends of the path (the self-energy of a static charge), one
-  from the range R ≤ c/(λ log(1/λ)) in which the loop bound is not trivial.
+  cannot give more than log².
+- *The box theorem* cannot do it for U(N) and SU(N): its condition fails for w ≥ C/(λ log(1/λ)) (`Limit.near_plane`).
 - *Averages of thin lines cannot do it.* Every thin line has a self-energy of order λ w log w. Jumps of size v
   cost λ v log v, so within a cost of order λ per unit length the lines spread only over v ≤ w/log w.
   Any balance of jumps against the attraction of two lines gives λ² log(1/λ) again.
-- *Route that is left (no proof).* Smeared transports that are always unitary, for example
-  Ψ = U₀ exp(mean over routes γ of the antihermitian part of U₀* U_γ), repeated at every scale. Then E‖Ψ‖² = N and
-  no growth rates are needed; `Limit.charged_decay` already covers all such observables, and the one-step inequality has
-  a version for smooth Ψ with an error term from second derivatives. Missing: bounds for the fluctuations of
-  smeared routes at every scale. The thin time-like ends cost λT for a displacement T, so the
-  concavity argument stops at T ≈ 1/λ.
+
+Still open for d = 3: a lower bound on σ of the order λ², an explicit constant, and a constant that does not depend on N
+(the box theorem has one, with the logarithm).
 
 **Beyond λ^(d−1) for d ≥ 4 (open).** The box stops at w ≈ 1/λ because thin lines lose their mean there. Heuristically
 two lines with short jumps would give λ⁵ for d = 4 and σ = 0 for d ≥ 5 (the relative motion of two lines has no bound state
@@ -230,17 +248,16 @@ to its own repository, `github.com/Kuprel/erdos` (`~/erdos` on the Mac). Scratch
 `~/quantum-scratch/ym/`: `thooft/` has the build scripts and logs, `lit/` has
 the preprints used in the search. They are untrusted downloads: run Python on
 them with `-I`. The compiled base for this round is kept in
-`/var/tmp/brett-jepa-ym.uyeYTxdF` (66 MB). Delete it when the work is done.
-To compile module X there, without ssh:
+`/var/tmp/brett-jepa-ym.uyeYTxdF` (about 760 MB). Copy out `notes` and delete the rest when the work is done.
+Do not use the compiled files in `lanes/base`, or the script `remote_lc.sh`, which links them into other lanes. They are
+older than the dimension parameter, and Lean gives no error when old and new compiled files are mixed. To build
+everything below `WilsonQuadratic` from the last commit:
 
 ```
 D=/var/tmp/brett-jepa-ym.uyeYTxdF
-cp -p ~/quantum/lean/math/X.lean $D/lanes/base/src/math/
-MAX=6000 $D/bin/bash/jepa $D/remote_lc.sh $D base X
+rm -rf $D/lanes/final && python3 $D/fresh.py     # 188 modules, three at once, about 22 minutes
+$D/replay-final.sh WilsonQuadratic               # runs Lean's leanchecker on one module
 ```
-
-It takes one of three slots, runs at idle priority and treats warnings as
-errors. For a draft, set `OPTS=-DwarningAsError=false`.
 
 ### Claude round 7 on 22 December 2026: the Hamiltonian at fixed spacing (committed as `fabf375f`)
 

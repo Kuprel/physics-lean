@@ -353,12 +353,14 @@ Let \(\lambda=N/\beta\), with the weight written as
 \(G\subseteq U(N)\) and \(\lambda\le1/4\) the string tension \(\sigma\) is at most
 
 - \(C_d\,\lambda^{d-1}\) in every dimension \(d\ge4\);
-- \(C\lambda^2\log(1/\lambda)\) in dimension three.
+- \(C\lambda^2\log(1/\lambda)\) in dimension three, and also \(C_N\lambda^2\) with a constant \(C_N\) that
+  depends on \(N\).
 
 Loops with sides \(1\le T\le R\) satisfy
 \(1-W(R,T)\le C\lambda R\) for \(d\ge4\) and \(1-W(R,T)\le C\lambda R(1+\log T)\) for \(d\ge3\),
 with one absolute constant \(C\).
-The paper is the draft [string-tension.tex](string-tension/string-tension.tex).
+The paper is the draft [string-tension.tex](string-tension/string-tension.tex). The bound
+\(C_N\lambda^2\) is not in the paper yet.
 
 For U(N), and for SU(N) with \(N\ge2\), the loop bounds are sharp up to constants that do not depend on \(N\).
 For all \(\beta>0\) and \(1\le T\le R\):
@@ -396,7 +398,27 @@ continuous unitary representation of dimension \(N\) and for every infinite-volu
 - the bounds for \(\sigma\) in all dimensions, with explicit constants (`Limit.tension_dim` and
   `Limit.tension_dim_log` in [`WilsonSharp`](../lean/math/WilsonSharp.lean)). In particular
   \(\sigma\le5\cdot10^{11}\lambda^2\log(1/\lambda)\) for \(d=3\) (`Limit.tension_plane`) and
-  \(\sigma\le7\cdot10^{21}\lambda^3\) for \(d=4\) (`Limit.tension_cube`).
+  \(\sigma\le7\cdot10^{21}\lambda^3\) for \(d=4\) (`Limit.tension_cube`);
+- \(\sigma\le C\lambda^2\) for \(d\ge3\) without the logarithm (`Limit.tension_quadratic` in
+  [`WilsonQuadratic`](../lean/math/WilsonQuadratic.lean)). Here \(C\) depends only on \(N\) and \(d\),
+  and it is not explicit.
+
+The last bound is better than the others only for \(d=3\). For small \(\lambda\) its proof does not use
+the theorem about the box. The logarithm comes from the energy of a thin line, so the string is made of
+thick lines. The lattice is divided into blocks, and the line between two neighbouring blocks is a
+unitary average of the parallel transports that start at the sites of a block. This is repeated until
+the lines have a width of order \(1/\lambda\). The main steps are:
+
+- one step between two time slices is not worse than independent noise on the links (`Limit.one_step` in
+  [`WilsonSmear`](../lean/math/WilsonSmear.lean));
+- such noise changes a line of any level by at most a constant times \(\sqrt\lambda\) (`noise_size` in
+  [`WilsonNoiseBound`](../lean/math/WilsonNoiseBound.lean));
+- \(s\) steps cost only \(\sqrt s\) times as much as one step, by reflection positivity
+  (`Limit.cord_climb` in [`WilsonSlack`](../lean/math/WilsonSlack.lean));
+- so the loops made of lines of length \(\ell\) are close to 1 as long as \(\lambda\ell\) is small. The proof is
+  an induction over the levels (`Limit.levels` in [`WilsonEveryLevel`](../lean/math/WilsonEveryLevel.lean));
+- a string of length \(c/\lambda\) made of such lines hardly changes in the time \(c/\lambda\), and this
+  bounds \(\sigma\) (`Limit.fat_string` in [`WilsonFatString`](../lean/math/WilsonFatString.lean)).
 
 The sharp bounds hold for every group with orthonormal skew-Hermitian matrices \(X_k\) in its Lie algebra for
 which \(\sum_kX_k^*X_k\) is a positive scalar (`Generators` in
@@ -416,7 +438,8 @@ In Lean the weight is \(\exp(-\beta\sum_p(1-\operatorname{Re}\operatorname{tr}\r
 \(\lambda=N^2/\beta\) there. The dimension is \(D+3\), where \(D\) is the instance argument
 `Extra.D`. Its default value is 1, so statements without the variable `[Extra]` are about four
 dimensions. `[Deep]` means \(D>0\). The checks are
-[`CheckWilsonSharp`](../lean/checks/CheckWilsonSharp.lean) for \(\sigma\) and
+[`CheckWilsonSharp`](../lean/checks/CheckWilsonSharp.lean) for \(\sigma\),
+[`CheckWilsonQuadratic`](../lean/checks/CheckWilsonQuadratic.lean) for the bound without the logarithm, and
 [`CheckWilsonPerimeter`](../lean/checks/CheckWilsonPerimeter.lean) for the loops, with the statements for SU(n)
 and an explicit dimension. [`CheckWilsonTwoSided`](../lean/checks/CheckWilsonTwoSided.lean) has the sharp
 bounds for SU(n) and U(n). Two earlier and weaker bounds for \(\sigma\) are still in the library, in
@@ -424,7 +447,7 @@ bounds for SU(n) and U(n). Two earlier and weaker bounds for \(\sigma\) are stil
 [`WilsonWeakTension`](../lean/math/WilsonWeakTension.lean).
 
 There is no lower bound for \(\sigma\), and nothing about a continuum limit. For SU(N) the order
-\(\lambda^2\) is expected in three dimensions, so there only the logarithm is too much. In four
+\(\lambda^2\) is expected in three dimensions, so there the bound \(C_N\lambda^2\) has the right power. In four
 dimensions the true string tension of SU(N) is expected to be exponentially small.
 
 We found no earlier proof of the bounds. Borgs and Seiler (Comm. Math. Phys. 91, 1983) prove
