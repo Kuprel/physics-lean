@@ -62,7 +62,10 @@ charge is bounded at every β; known since 1987, a different proof). Checks: `Ch
 **Pitfall.** `Limit.string_decay` exists already in `WilsonString`. Names of the form `_root_.Theory.WilsonVacuum.Limit.x` are shared by
 all modules, so compare them with the whole library before a file goes into `All.lean`. `All.lean` itself was not compiled in this round.
 
-**Not done.** No proof-map box, essay text or index entry, and the public artifacts were not changed.
+**Public pages.** The Wilson loop box of the proof map and the essay state both theorems, and the index has the 15 modules
+(rebuilt with `map/tools/reindex.py`, 113 files). None of the 272 new names exists elsewhere in the library. **Still to do:** the two public
+Claude artifacts. On 24 December the connector was signed in to an account that does not own them ("not found" for both). Build them
+with `tools/artifacts.py` and republish them from the account that owns them.
 
 Notes, scripts and the written proofs: `~/quantum-scratch/ym/screening/` (`planB.md`, `proofs.md`, `one.sh`, `replay.sh`, and the PDF in
 `paper/`). The build folder of this round was deleted.
