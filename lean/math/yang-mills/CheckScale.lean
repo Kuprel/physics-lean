@@ -14,8 +14,11 @@ by a common constant suffices on a cofinal sequence of periods,
 and, at each such period, a cofinal sequence of cutoffs.
 
 All decay and spectral estimates below are consequences of that
-test and a realizing Wilson construction. Success along a continuum
-trajectory remains to be established.
+test and a realizing Wilson construction for the same gauge group.
+Success along a continuum trajectory remains to be established, and it
+depends on the group. The matrices O(3) × {±1} in U(4) fail the test at
+every size once the coupling β is large, because the sign ±1 is a
+separate ℤ₂ gauge field. The proof is not part of this library.
 -/
 
 set_option autoImplicit false

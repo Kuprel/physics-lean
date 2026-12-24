@@ -21,24 +21,22 @@ variable {G : {g : GaugeGroup // g.IsSimple}}
 namespace Reflected
 open Wilson WilsonDyadic
 
-/-- A single matched run with a successful bounded-size test per group suffices. -/
-theorem matched_of_one_test
-    (source : ∀ g : GaugeGroup, g.IsSimple → ∃ run : Construction g,
-      Nonempty (MatchedRun run) ∧ BoundedCubeTest run.family) : MatchedGap := by
-  apply matched_gap_iff.mpr
-  intro G
-  obtain ⟨run,⟨w⟩,t⟩ := source G.val G.property
+/-- For a given gauge group a single matched run with a successful
+bounded-size test suffices. Such a model for every simple group is the
+target `MatchedGap` (`matched_gap_iff`). Some groups with a disconnected
+image fail the test (`CheckScale`), so they need another argument. -/
+theorem matched_of_one_test {run : Construction G.val} (w : MatchedRun run)
+    (t : BoundedCubeTest run.family) :
+    ∃ M : MatchedModel G, ∃ Δ : ℝ, 0 < Δ ∧ Disjoint M.spectrum (Ioo 0 Δ) := by
   obtain ⟨k,hk,e⟩ := test_of_exponential (test_exponential w.trajectory t)
   obtain ⟨M,_,v⟩ := matched_partition_select (G := G) w hk e
   exact ⟨M,rate k, rate_pos (by positivity),v⟩
 
-theorem matched_of_test (construction : MatchingExistence)
-    (estimate : ∀ g : GaugeGroup, g.IsSimple → ∀ {run : Construction g},
-      MatchedRun run → BoundedCubeTest run.family) : MatchedGap := by
-  apply matched_of_one_test
-  intro g hg
-  obtain ⟨run,⟨w⟩⟩ := construction g hg
-  exact ⟨run,⟨w⟩,estimate g hg w⟩
+theorem matched_of_test (construction : ∃ run : Construction G.val, Nonempty (MatchedRun run))
+    (estimate : ∀ {run : Construction G.val}, MatchedRun run → BoundedCubeTest run.family) :
+    ∃ M : MatchedModel G, ∃ Δ : ℝ, 0 < Δ ∧ Disjoint M.spectrum (Ioo 0 Δ) := by
+  obtain ⟨_,⟨w⟩⟩ := construction
+  exact matched_of_one_test w (estimate w)
 
 end Reflected
 end

@@ -14,8 +14,8 @@ by a common constant suffices on a cofinal sequence of periods,
 and, at each such period, a cofinal sequence of cutoffs.
 
 All decay and spectral estimates below are consequences of that
-test and a realizing Wilson construction. Success along a continuum
-trajectory remains to be established.
+test and a realizing Wilson construction for the same gauge group. Success along a
+continuum trajectory remains to be established. Some groups fail the test (see `CheckScale`).
 -/
 
 set_option autoImplicit false
@@ -78,29 +78,29 @@ theorem test_exponential (c : WilsonTrajectory B C) (u : BoundedCubeTest C) :
   rw [one_mul]
   exact seed_bound c w b t
 
-/-- One verified construction with successful tests per group suffices.
-It does not have to be every trajectory allowed by the bare intervals. -/
-theorem november_of_one_test
-    (source : ∀ (g : GaugeGroup), g.IsSimple → ∃ (B : Maxwell.Reference g) (run : Construction g),
-      run.Realizes B ∧ BoundedCubeTest run.family) :
-    NovemberTarget := by
-  intro G
-  obtain ⟨B,run,a,t⟩ := source G.val G.property
+/-- For a given gauge group one verified construction with successful
+tests suffices. It does not have to be every trajectory allowed by the
+bare intervals. Some groups fail the test, see `CheckScale`. -/
+theorem november_of_one_test {G : {g : GaugeGroup // g.IsSimple}}
+    {B : Maxwell.Reference G.val} {run : Construction G.val}
+    (a : run.Realizes B) (t : BoundedCubeTest run.family) :
+    ∃ M : NovemberModel G, ∃ Δ : ℝ, 0 < Δ ∧
+      Disjoint (operatorEnergies M.hierarchy) (Ioo 0 Δ) := by
   obtain ⟨D,V,r,h⟩ := a.2
   obtain ⟨k,hk,e⟩ := test_of_exponential (test_exponential a.1 t)
   obtain ⟨M,v⟩ := partition_select (G := G) a D V r h hk e
-  obtain ⟨z,p,u⟩ := M.spectrum_facts
-  exact ⟨M,z,p,u,WilsonDyadic.rate k,WilsonDyadic.rate_pos (by positivity),v⟩
+  exact ⟨M,WilsonDyadic.rate k,WilsonDyadic.rate_pos (by positivity),v⟩
 
-/-- A sufficient statement using exactly the public existence type. -/
-theorem november_of_test (construction : NovemberExistence)
-    (estimate : ∀ (g : GaugeGroup), g.IsSimple → ∀ {B : Maxwell.Reference g}
-      {run : Construction g}, run.Realizes B → BoundedCubeTest run.family) :
-    NovemberTarget := by
-  apply november_of_one_test
-  intro g hg
-  obtain ⟨B,run,r⟩ := construction g hg
-  exact ⟨B,run,r,estimate g hg r⟩
+/-- The same conclusion if some construction exists for this group and
+every construction passes the test. -/
+theorem november_of_test {G : {g : GaugeGroup // g.IsSimple}}
+    (construction : ∃ (B : Maxwell.Reference G.val) (run : Construction G.val), run.Realizes B)
+    (estimate : ∀ {B : Maxwell.Reference G.val} {run : Construction G.val},
+      run.Realizes B → BoundedCubeTest run.family) :
+    ∃ M : NovemberModel G, ∃ Δ : ℝ, 0 < Δ ∧
+      Disjoint (operatorEnergies M.hierarchy) (Ioo 0 Δ) := by
+  obtain ⟨_,_,r⟩ := construction
+  exact november_of_one_test r (estimate r)
 
 end Reflected
 

@@ -15,8 +15,10 @@ shortfall to tend to infinity in the order of limits of the public
 construction. Conversely, an exponential upper bound along a single
 cofinal sequence implies a gap in a selected continuum hierarchy.
 
-The final implication is conditional. Neither the existence input
-nor the exponential estimate is postulated in this module.
+The final implication is conditional and concerns one gauge group.
+Neither the existence input nor the exponential estimate is postulated
+in this module. The partition test fails for some groups with a disconnected
+image, such as O(3) × {±1} in U(4). The proof is not part of this library.
 -/
 
 set_option autoImplicit false
@@ -557,17 +559,17 @@ theorem partition_select {G : {g : GaugeGroup // g.IsSimple}}
 /-- The new analytic input here has no field labels, hierarchy, phases
 or Wightman theory. In particular the choice of volume subsequence is
 made after inspecting only finite Boltzmann integrals. -/
-theorem november_from_partitions (construction : NovemberExistence)
-    (estimate : ∀ (g : GaugeGroup), g.IsSimple → ∀ {B : Maxwell.Reference g}
-      {run : Construction g}, run.Realizes B → ∃ k : ℕ, 0 < k ∧ PartitionTest run.family k) :
-    NovemberTarget := by
-  intro G
-  obtain ⟨B,run,a⟩ := construction G.val G.property
+theorem november_from_partitions {G : {g : GaugeGroup // g.IsSimple}}
+    (construction : ∃ (B : Maxwell.Reference G.val) (run : Construction G.val), run.Realizes B)
+    (estimate : ∀ {B : Maxwell.Reference G.val} {run : Construction G.val},
+      run.Realizes B → ∃ k : ℕ, 0 < k ∧ PartitionTest run.family k) :
+    ∃ M : NovemberModel G, ∃ Δ : ℝ, 0 < Δ ∧
+      Disjoint (operatorEnergies M.hierarchy) (Ioo 0 Δ) := by
+  obtain ⟨B,run,a⟩ := construction
   obtain ⟨D,V,r,h⟩ := a.2
-  obtain ⟨k,hk,e⟩ := estimate _ G.property a
+  obtain ⟨k,hk,e⟩ := estimate a
   obtain ⟨M,v⟩ := partition_select (G := G) a D V r h hk e
-  obtain ⟨z,p,u⟩ := M.spectrum_facts
-  exact ⟨M,z,p,u,rate k,rate_pos (by positivity),v⟩
+  exact ⟨M,rate k,rate_pos (by positivity),v⟩
 
 def ExponentialShortfall (C : WilsonFamily g) : Prop :=
   ∃ α K : ℝ, 0 < α ∧ 0 < K ∧ ∃ᶠ m : ℕ in atTop, ∃ᶠ N : ℕ in atTop,
