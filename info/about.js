@@ -26,6 +26,19 @@
   flip.addEventListener('input', turn);
   turn();
 
+  // Two halves of a pair whose answers always match when the detectors line up.
+  const twist = document.getElementById('twist');
+  function turnDetector() {
+    const angle = twist.valueAsNumber;
+    const differ = percent.format(Math.sin(Math.PI * angle / 360) ** 2);
+    document.getElementById('detector').setAttribute('transform', `rotate(${angle} 328 80)`);
+    document.getElementById('differ').textContent = differ;
+    document.getElementById('angle').value = angle + '°';
+    twist.setAttribute('aria-valuetext', `${angle} degrees. The answers differ ${differ} of the time. Each half alone reads 1 half the time.`);
+  }
+  twist.addEventListener('input', turnDetector);
+  turnDetector();
+
   const audit = window.MAP_STATUS?.proofAudit;
   if (audit) {
     const results = Object.values(audit.results);

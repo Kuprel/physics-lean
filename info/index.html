@@ -13,7 +13,7 @@
 <script defer src="../map/status-data.js?rev=910fe70ae0"></script>
 <script defer src="../links.js?rev=fcad441175"></script>
 <script defer src="../header.js?rev=4338fa2026"></script>
-<script defer src="about.js?rev=fdc6bd42a1"></script>
+<script defer src="about.js?rev=2c8b1ee02b"></script>
 </head>
 <body>
 <header class="site-header" data-page="about">
@@ -25,8 +25,8 @@
     <div class="hero-text">
       <p class="eyebrow">From experiments to the laws of physics</p>
       <h1>All of physics from simple axioms?</h1>
-      <p class="deck">A coin can be heads or tails. A quantum bit has a whole sphere of pure states. What can we learn about that sphere just by asking which experiments we can do?</p>
-      <p class="deck-2">Here we start with a few things a laboratory can do and see how much of quantum mechanics and gravity we can recover. The <a href="../#map">proof map</a> traces each result back to its assumptions.</p>
+      <p class="deck">If you know everything about a coin, you know which side is up. You can know everything about a quantum bit and still not know what it will answer. Could the world have been any other way?</p>
+      <p class="deck-2">We start with a few things a person can do in a laboratory and ask how much of physics has to follow. The <a href="../#map">proof map</a> traces each result back to its assumptions.</p>
     </div>
     <figure class="hero-fig">
       <svg viewBox="0 0 460 236" role="img" aria-label="A classical bit is a line segment with two end states. A quantum bit fills a ball with pure states on the surface.">
@@ -52,20 +52,18 @@
   </div>
 
   <section>
-    <h2>The mission</h2>
-    <p>Special relativity begins with two statements about experiments. The laws of physics are the same for everyone in steady motion, and everyone measures the same speed of light. From those Einstein worked out slow clocks and short rulers.</p>
-    <p>Quantum mechanics is usually taught the other way round. A state is a list of complex numbers. Square the size of one to get a probability. The rules work superbly, but they began as inspired guesses. Why these rules?</p>
-    <p>In 2001 <a href="https://arxiv.org/abs/quant-ph/0101012">Lucien Hardy</a> showed that you can start somewhere else. He derived the quantum rules from five axioms about preparing and measuring systems. <a href="https://arxiv.org/abs/0911.0695">Dakić and Brukner</a>, <a href="https://arxiv.org/abs/1004.1483">Masanes and Müller</a>, and <a href="https://arxiv.org/abs/1011.6451">Chiribella, D’Ariano and Perinotti</a> followed with lists of their own. The project is called <b>quantum reconstruction</b>. Philip Ball’s <a href="https://www.quantamagazine.org/quantum-theory-rebuilt-from-simple-physical-principles-20170830/">2017 article in Quanta</a> is a good introduction and the inspiration for this page.</p>
-    <p>We’ll start with a dial that reversibly flips a bit. Stop halfway. Is the bit now a coin toss, or can you turn the dial back and recover the original state? The distinction will tell us something about the shape of a bit before we write down a single quantum amplitude.</p>
-    <p>We’ll ask a related question about gravity. Two electrically neutral bodies attract each other, even with a shield between them. What does that tell us about the pull at twice the distance?</p>
+    <h2>Why these laws?</h2>
+    <p>In 1905 <a href="https://doi.org/10.1002/andp.19053221004">Albert Einstein</a> built special relativity on two statements. The laws of physics are the same for everyone in steady motion, and everyone measures the same speed of light. Accept both, and people in motion can disagree about whether two things happened at the same time. The strangeness stays, but you can see where it comes from.</p>
+    <p>Quantum mechanics came to us as a set of instructions. Describe a system with complex numbers. Square their sizes to get probabilities. <a href="https://doi.org/10.1007/BF01397477">Max Born</a> put the square in a footnote. The instructions have passed every test so far. They don’t say why the world should follow them. John Wheeler asked it in four words. <a href="https://doi.org/10.1111/j.1749-6632.1986.tb12434.x">How come the quantum?</a></p>
+    <p>Let’s turn the question around. You can prepare things, change them and measure them. Write down a few plain facts about how that works. What kinds of world are left?</p>
+    <p>Each axiom marks a place where nature could have gone another way. For systems with finitely many levels, once all of ours hold, one theory is left. It’s quantum mechanics.</p>
   </section>
 
   <section>
-    <h2>Experiments and probabilities</h2>
-    <p>You <b>prepare</b> a system, let it <b>change</b>, then <b>measure</b> it. A physical theory gives the probability of each outcome.</p>
-    <p>If all we can ask a coin is which side is up, one number tells us everything we can predict. The probability of heads is the <b>state</b> of our classical bit.</p>
-    <p>Call tails 0 and heads 1. Hide four coins under four cups, one heads up and three tails up. Pick a cup at random. You’ve prepared a point a quarter of the way along the line from 0 to 1.</p>
-    <p>Every interior point is a mixture of the two ends. The ends are special. To get zero by averaging two probabilities, both had to be zero already. The same goes for one. We call these two states <b>pure</b>.</p>
+    <h2>What is a state?</h2>
+    <p>You <b>prepare</b> a system, let it <b>change</b>, then <b>measure</b> it. The <b>state</b> is whatever you need to know to predict the odds.</p>
+    <p>For a coin that’s one number, the chance of heads. Call tails 0 and heads 1. Hide four coins under four cups, one heads up and three tails up, and pick a cup at random. You’ve prepared a point a quarter of the way along the line from 0 to 1.</p>
+    <p>The coin under your cup is already heads or tails. The quarter describes what you don’t know. Only at the two ends of the line is there nothing left to learn. We call those states <b>pure</b>.</p>
   </section>
 
   <section>
@@ -104,9 +102,10 @@
       </div>
       <figcaption id="flip-key">Each setting starts a fresh experiment. The numbers give the chance of reading 1 for the bit that started at 0.</figcaption>
     </figure>
-    <p>On a line the two marks have to meet. Both preparations now give exactly the same odds. Hand me the bit and ask me to undo the change. Should I put it back at 0 or at 1?</p>
-    <p>On the sphere of a quantum bit, or <em>qubit</em>, the marks stay opposite each other. Halfway through, both give even odds in a vertical measurement. Turn the detector sideways and you can tell them apart perfectly. Or leave the detector off, turn the dial back and recover the original state.</p>
-    <p>A circle would do for this trick. In fact a circle is what you get if you write quantum theory with real numbers only. Why a sphere? Our laboratory rules give us <a href="../#bit-state-ball">a ball with pure states on its surface</a>. Curiously, we find out how many dimensions <em>one</em> bit needs by asking what we can do with <a href="essay.html#step-3">two bits together</a>.</p>
+    <p>On a line the two marks have to meet. Halfway along, nothing in the bit remembers where it started. Turn the dial back and you can’t tell whether to aim for 0 or for 1.</p>
+    <p>On the sphere of a quantum bit, or <em>qubit</em>, the marks stay opposite each other all the way round. Turn the dial back and you recover the original state. Nothing was lost.</p>
+    <p>Now look at the qubit halfway. It’s as pure as when it started, and our rules allow no finer description. The vertical test still comes out at random. The coin’s odds came from something we didn’t know. The qubit’s odds remain when, by our rules, there’s nothing left to know.</p>
+    <p><a href="https://doi.org/10.1002/andp.19013090310">Max Planck</a> counted energy in lumps, and <a href="https://doi.org/10.1080/14786441308634955">Niels Bohr</a>’s atoms jumped from level to level. Yet what sets quantum theory apart from a coin toss is a smooth path from every pure state to every other. In 2001 <a href="https://arxiv.org/abs/quant-ph/0101012">Lucien Hardy</a> derived the theory from five axioms. Strike the word “continuous” from the last one and you get the ordinary probability of coins and dice. In our list that job belongs to <a href="../#a13">A13</a>.</p>
   </section>
 
   <section>
@@ -141,14 +140,44 @@
       <span class="say-k">In symbols</span>
       <span><i>P</i>(1) = (1 − cos <i>θ</i>) / 2 = sin²(<i>θ</i> / 2)</span>
     </div>
-    <p>The last step is a trigonometric identity. In quantum mechanics sin(<i>θ</i> / 2) is the size of the amplitude for 1. There’s the <a href="essay.html#step-4">Born rule</a> telling us to square it.</p>
+    <p>The last step is a trigonometric identity. In quantum mechanics sin(<i>θ</i> / 2) is the size of the amplitude for 1. There’s Born’s footnote, the <a href="essay.html#step-4">rule</a> telling us to square it.</p>
+    <p>In 1957 <a href="https://doi.org/10.1512/iumj.1957.6.56050">Andrew Gleason</a> reached the same rule from the other side. Take the geometry of quantum theory in three or more dimensions. Let each outcome have one probability, whatever else is measured with it. No other rule fits.</p>
   </section>
 
   <section id="take-away-a-rule">
-    <h2>Take away a rule</h2>
-    <p>One way to see what a rule does is to remove it. Hardy found that his list hangs on a single word. His last axiom asks for a <em>continuous</em> reversible change between any two pure states. Strike out “continuous” and you get the ordinary probability of coins and dice.</p>
-    <p>Our dial does the same job. Rule <a href="../#a13">A13</a> says we can turn it smoothly from any pure state to any other. A coin can’t do that.</p>
-    <p>Rule <a href="../#a11">A11</a> is about pairs. Test each half of a pair, compare notes, and you know everything there is to know about the pair. We can check that by counting the numbers it takes to describe two bits. One of them records how often the source fires.</p>
+    <h2>The whole and its parts</h2>
+    <p>If you know everything about two coins, you know everything about each one. Two qubits can break that rule. The pair can be in a pure state, with nothing left to learn about it, while each half on its own is a fair coin toss whichever way you turn the detector. What you know is how the answers fit together.</p>
+    <figure class="fig">
+      <div class="hero-fig bit-flip" style="max-width:25rem;margin-inline:auto">
+        <svg viewBox="0 0 400 196" role="img" aria-label="Two detectors, one for each half of the pair. The left one stays upright and the right one turns. Each half alone gives even odds. The angle between the detectors sets how often the two answers differ.">
+          <g fill="var(--q-wash)" stroke="var(--q)" stroke-width="1.5"><circle cx="72" cy="80" r="56"/><circle cx="328" cy="80" r="56"/></g>
+          <path d="M328 24V136" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+          <g stroke="var(--q)" stroke-width="2.5" stroke-linecap="round" fill="var(--q)">
+            <g><path d="M72 80V24"/><circle cx="72" cy="24" r="6"/></g>
+            <g id="detector" transform="rotate(60 328 80)"><path d="M328 80V24"/><circle cx="328" cy="24" r="6"/></g>
+          </g>
+          <g text-anchor="middle">
+            <text x="200" y="66">Answers differ</text>
+            <text x="200" y="100" id="differ" style="font-size:28px;font-weight:700">25%</text>
+            <text x="72" y="166" class="bit-label">One half</text>
+            <text x="72" y="188">Reads 1: 50%</text>
+            <text x="328" y="166" class="bit-label">The other</text>
+            <text x="328" y="188">Reads 1: 50%</text>
+          </g>
+        </svg>
+        <div class="dial">
+          <label for="twist">Turn one detector</label>
+          <input type="range" id="twist" min="0" max="180" step="5" value="60" aria-describedby="twist-key">
+          <output for="twist" id="angle">60°</output>
+        </div>
+      </div>
+      <figcaption id="twist-key">An entangled pair whose answers always match when the detectors line up. Each setting starts a fresh experiment.</figcaption>
+    </figure>
+    <p>Neither half notices the dial. Each stays a fair coin. All that changes is how often the two answers differ. <a href="https://doi.org/10.1017/S0305004100013554">Erwin Schrödinger</a> named this entanglement in 1935 and called it the trait that sets quantum mechanics apart.</p>
+    <p>The same year <a href="https://doi.org/10.1103/PhysRev.47.777">Einstein, Podolsky and Rosen</a> argued that the theory must be leaving something out. Perhaps each half carries its answers from the start, like a coin under a cup. In 1964 <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195">John Bell</a> found a way to tell. Here is the idea in a simple form.</p>
+    <p>Turn one detector by 60° and the answers differ a quarter of the time. Turn it by 60° more. If the answers were there all along, and neither half feels what happens to the other, the second turn can add at most another quarter. At 120° the answers should differ no more than half the time.</p>
+    <p>Set the dial to 120°. Quantum mechanics says three quarters, and <a href="https://doi.org/10.1103/PhysRevLett.49.1804">experiments</a> side with quantum mechanics.</p>
+    <p>Strange as the pair is, you can reach it through its parts. Repeat the experiment, test each half separately, compare notes, and you can work out the state of the whole. This is rule <a href="../#a11">A11</a>. It sounds modest, but it goes a long way toward picking the numbers quantum theory is made of. The table counts how many it takes to describe two bits, including one for how often the source fires, and how many the local tests supply.</p>
     <figure class="fig">
       <div class="table-scroll">
         <table class="tbl">
@@ -163,60 +192,57 @@
       </div>
       <figcaption>Quaternions extend the complex numbers with two more square roots of −1.</figcaption>
     </figure>
-    <p>With real numbers, a pair of bits hides one number that no local tests can reach. With quaternions, the local tests ask for more numbers than the pair can hold. Of these four theories only the complex one passes both tests. <a href="essay.html#step-3">The essay</a> uses the other rules to deal with theories outside the table.</p>
+    <p>With real numbers, the pair hides one number that no local test can reach. With quaternions, the local tests ask for more numbers than the pair can hold. Of these four theories, only complex quantum theory turns smoothly and lets the parts reveal the whole. The complex numbers we took as an instruction come out as an answer. <a href="essay.html#step-3">The essay</a> deals with theories outside the table.</p>
   </section>
 
-  <section id="since-2017">
-    <h2>What has happened since 2017?</h2>
-    <p>Ball’s article left some large questions open. Which list of axioms is the right one? Must causes come in a definite order? What can any of this tell us about gravity? Here is some of the progress, and where our proofs stand.</p>
+  <section id="where-the-search-stands">
+    <h2>Where the search stands</h2>
+    <p>Deriving quantum theory from simple principles is called <b>quantum reconstruction</b>. In 1936 <a href="https://doi.org/10.2307/1968621">Garrett Birkhoff and John von Neumann</a> looked for the logic beneath quantum mechanics. Hardy’s axioms brought the search into the laboratory. <a href="https://arxiv.org/abs/0911.0695">Dakić and Brukner</a>, <a href="https://arxiv.org/abs/1004.1483">Masanes and Müller</a>, and <a href="https://arxiv.org/abs/1011.6451">Chiribella, D’Ariano and Perinotti</a> found other ways in. In the last few years the questions have grown sharper.</p>
     <div class="proofs wide">
       <div class="proof">
         <div class="proof-id"><b>Do we need complex numbers?</b><span>2021 to 2026</span></div>
-        <p>Renou and colleagues <a href="https://arxiv.org/abs/2101.10873">designed a test</a> with two independent sources and three laboratories. Real-number quantum theory, with systems combined in the usual way, can’t match the complex prediction. Experiments on <a href="https://arxiv.org/abs/2103.08123">superconducting qubits</a> and <a href="https://arxiv.org/abs/2111.15128">photons</a> beat the real-number limit. Then Barrios Hita and colleagues <a href="https://arxiv.org/abs/2503.17307">changed the rule for combining systems</a>, and real numbers reproduced every prediction.</p>
-        <div class="rest"><b>In this project</b><p>The dispute is about how systems combine. That’s the job A11 does in the table above.</p></div>
+        <p>Write quantum theory with real numbers, combine systems in the usual way, and <a href="https://arxiv.org/abs/2101.10873">some predictions change</a>. Experiments on <a href="https://arxiv.org/abs/2103.08123">superconducting qubits</a> and <a href="https://arxiv.org/abs/2111.15128">photons</a> sided with complex numbers. Then <a href="https://arxiv.org/abs/2503.17307">a different rule for combining systems</a> let real numbers match every prediction. The numbers matter less than how parts make a whole.</p>
+        <div class="rest"><b>In this project</b><p>A11 says how parts make a whole. It does the choosing in the table above.</p></div>
       </div>
       <div class="proof">
         <div class="proof-id"><b>Is the Born rule extra?</b><span>2019 to 2025</span></div>
-        <p>Masanes, Galley and Müller <a href="https://arxiv.org/abs/1811.11060">argued that it isn’t</a>. If finitely many numbers describe any mixture of a finite system, they say, the other postulates fix the probabilities. Adrian Kent <a href="https://quantum-journal.org/papers/q-2025-05-20-1749/">offered other rules</a> that he says meet the same assumptions. The authors <a href="https://arxiv.org/abs/2309.01650">replied</a> that his rules bring in pure states the postulates exclude.</p>
-        <div class="rest"><b>In this project</b><p>The four cups give the odds from mixtures and the shape of the ball. The state a detector leaves behind still needs a rule of its own.</p></div>
+        <p>Masanes, Galley and Müller <a href="https://arxiv.org/abs/1811.11060">argue that it isn’t</a>. If finitely many numbers describe any mixture of a finite system, they say, the other postulates fix the probabilities. Adrian Kent <a href="https://quantum-journal.org/papers/q-2025-05-20-1749/">offers counterexamples</a>. The authors <a href="https://arxiv.org/abs/2309.01650">reject them</a>.</p>
+        <div class="rest"><b>In this project</b><p>The argument with the two dots uses mixtures, symmetry and the shape of the ball.</p></div>
       </div>
       <div class="proof">
-        <div class="proof-id"><b>Which axioms?</b><span>2019 to 2021</span></div>
-        <p>There are more lists now. They start from <a href="https://arxiv.org/abs/1801.05798">tests</a>, from <a href="https://arxiv.org/abs/1910.02649">filters</a> or from <a href="https://arxiv.org/abs/1802.00367">wiring diagrams</a>. They arrive at quantum theory or at a slightly larger family that includes it. No single list has won.</p>
-        <div class="rest"><b>In this project</b><p>We use 19 small rules for the finite theory. The <a href="../#map">map</a> shows which of them each result needs.</p></div>
-      </div>
-      <div class="proof">
-        <div class="proof-id"><b>Infinitely many levels</b><span>2022</span></div>
-        <p>Most reconstructions stop at systems with finitely many levels. Heunen and Kornell <a href="https://arxiv.org/abs/2109.07418">found axioms</a> that single out Hilbert spaces, the infinite ones included. The axioms never mention probabilities or complex numbers. They describe the mathematics and leave the laboratory out.</p>
-        <div class="rest"><b>In this project</b><p>The reconstruction covers every finite number of levels. Position and momentum need infinitely many.</p></div>
-      </div>
-      <div class="proof">
-        <div class="proof-id"><b>What about gravity?</b><span>2022</span></div>
-        <p>Suppose gravity carries the force between two objects and can entangle them. Galley, Giacomini and Selby <a href="https://arxiv.org/abs/2012.01441">proved</a> that gravity then can’t be classical. They compared a broad class of theories without assuming quantum mechanics. Table-top experiments have been proposed to look for the entanglement.</p>
+        <div class="proof-id"><b>Is gravity quantum?</b><span>2022</span></div>
+        <p>Suppose gravity carries the force between two objects and can entangle them. Then <a href="https://arxiv.org/abs/2012.01441">gravity can’t be classical</a>. Galley, Giacomini and Selby proved it without assuming quantum mechanics. Proposed table-top experiments would look for the entanglement.</p>
         <div class="rest"><b>In this project</b><p>Gravity needs more input. We add measurements on two neutral bodies and ask how the force falls off.</p></div>
       </div>
       <div class="proof">
         <div class="proof-id"><b>Must causes come in order?</b><span>2023 to 2026</span></div>
-        <p>Quantum theory allows two operations to happen in no definite order. Van der Lugt, Barrett and Chiribella <a href="https://arxiv.org/abs/2208.00719">found a test</a> that uses only the recorded results, given a distant observer and no influence faster than light or back in time. <a href="https://arxiv.org/abs/2506.16949">Two</a> <a href="https://arxiv.org/abs/2506.20516">experiments</a> with photons have beaten the limit that any definite order would set. Both leave loopholes open.</p>
+        <p>Quantum theory allows two operations to happen in no definite order. <a href="https://arxiv.org/abs/2208.00719">One test</a> needs only the recorded results, a distant observer, and no influence faster than light or back in time. <a href="https://arxiv.org/abs/2506.16949">Two</a> <a href="https://arxiv.org/abs/2506.20516">experiments</a> with photons have beaten the limit that any definite order would set. Both leave loopholes open.</p>
         <div class="rest"><b>In this project</b><p>Prepare, change, measure. Our rules take that order for granted.</p></div>
       </div>
       <div class="proof">
         <div class="proof-id"><b>Where does energy come from?</b><span>2026</span></div>
-        <p>Giannelli and Chiribella <a href="https://arxiv.org/abs/2403.13223">derived quantum theory</a> together with an energy that drives its motion. Their first principle says that a rapid series of collisions with identical systems can produce any reversible change.</p>
+        <p>Giannelli and Chiribella <a href="https://arxiv.org/abs/2403.13223">derived quantum theory</a> together with an energy that drives its changes.</p>
         <div class="rest"><b>In this project</b><p>We use clocks. If every frame agrees on the results, the clock readings fix the energy up to a constant.</p></div>
       </div>
     </div>
-    <p>None of this settles what a quantum state <em>is</em>. A reconstruction tells us which experiments lead to the mathematics. People who agree on every line of it can still disagree about what it describes.</p>
+    <p>There are new starting points too. Some lists of axioms begin with <a href="https://arxiv.org/abs/1801.05798">tests</a>, <a href="https://arxiv.org/abs/1910.02649">filters</a> or <a href="https://arxiv.org/abs/1802.00367">wiring diagrams</a>. <a href="https://arxiv.org/abs/2109.07418">Another</a> reaches spaces with infinitely many dimensions, which our reconstruction doesn’t. Julian Zilly has <a href="https://arxiv.org/abs/2603.11900">used Lean</a> to check the algebraic core of a different derivation. Many roads lead to the same theory.</p>
+  </section>
+
+  <section id="holding-the-dial">
+    <h2>Who is holding the dial?</h2>
+    <p>Our rules talk about what somebody can prepare, change and measure. But a laboratory is made of atoms, and so is the person in it. A theory of everything has to describe the one holding the dial.</p>
+    <p>In 1961 <a href="https://doi.org/10.1007/978-3-642-78374-6_20">Eugene Wigner</a> put a friend in the laboratory. The friend measures a qubit and sees a definite result. For Wigner, waiting outside, the friend and the qubit are one quantum system, and nothing has been settled yet. Who is right?</p>
+    <p>In 2018 <a href="https://arxiv.org/abs/1604.07422">Daniela Frauchiger and Renato Renner</a> made the question sharper. They let people use quantum theory to describe other people who use it. Under a few natural assumptions, someone can see one result and have to conclude that somebody else was certain of the opposite. Physicists still disagree about which assumption has to go.</p>
+    <p>So what <em>is</em> a quantum state? It may be a piece of the world, or it may be what someone inside the world can say about the rest. The derivation runs the same way for both. Our rules leave the person outside the experiment, and that question stays open.</p>
   </section>
 
   <section>
     <h2>How far can mathematics take us?</h2>
-    <p>Did we prove that we could build the dial? We proved that <em>if</em> a laboratory can flip a bit smoothly and reversibly, a line can’t describe all its states.</p>
-    <p>Lean, a proof assistant, checks the reasoning. Of the <span id="total-results">193</span> results selected for the map, <a href="../status/?results=standard#axioms"><span id="math-results">129</span> follow from mathematical models alone</a>, using at most Lean’s three standard logical axioms. These include the 128 M results and the <a href="../#kitaev-supersymmetry-restoration">Kitaev chain bounds at U6</a>. The other <span id="physics-results">64</span> also use physical laws or measured quantities.</p>
-    <p>Keeping the two apart matters for a reconstruction, where the whole point is to know what you assumed. In 2026 Julian Zilly <a href="https://arxiv.org/abs/2603.11900">used Lean</a> to check the algebraic core of a different derivation of quantum mechanics.</p>
-    <p>Back to our two neutral bodies. Both 1/<i>r</i>² and 1/<i>r</i>³ can describe an attraction that weakens with distance and survives a shield. We can make both predictions agree with our first measurement.</p>
-    <p>Double the distance. One theory predicts a quarter of the pull. The other predicts an eighth.</p>
-    <p>With the bit we turned the detector sideways. With the two bodies we moved one of them. In both cases the mathematics helped us find the experiment worth doing.</p>
+    <p>Mathematics can’t tell us that the world obeys the rules. It can tell us what has to be true if it does.</p>
+    <p>Lean, a proof assistant, checks that reasoning line by line. Of the <span id="total-results">193</span> results selected for the map, <a href="../status/?results=standard#axioms"><span id="math-results">129</span> follow from mathematical models alone</a>. The other <span id="physics-results">64</span> also use physical laws or measured quantities, and the map names them.</p>
+    <p>A proof also runs backwards. If an experiment ever contradicts a conclusion, at least one assumption is false about the world. We’d know which ones to suspect.</p>
+    <p>Take gravity. Two electrically neutral bodies attract each other, even with a shield between them. Isaac Newton’s force, which falls as 1/<i>r</i>², fits that. So does one that falls as 1/<i>r</i>³, and we can make both agree with our first measurement.</p>
+    <p>Double the distance. One theory predicts a quarter of the pull and the other predicts an eighth. The mathematics can’t choose between them. It tells us which measurement will.</p>
     <p><a href="essay.html">Read the full essay</a> from bits to gravity, or <a href="../#map">explore the proof map</a>.</p>
   </section>
 </main>
