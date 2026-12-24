@@ -376,6 +376,29 @@ test('the theorem index loads only on demand, shares a request and respects navi
   assert.equal(scripts.length, 2);
 });
 
+test('theorem rows look alike while browsing and show a title only to explain a search match', () => {
+  const fields = {};
+  const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };
+  const ids = require('../ids');
+  const [ref, title] = ids.archived['adm-mass'];
+  const ctx = vm.createContext({ window: { MAP_TASKS: [], MapIds: ids,
+    MAP_THEOREMS: [[ref, 1, -1, []], ['math/Test:one', 2, 0, ['a']], ['math/Test:two', 3, -1, []]] },
+    document: { getElementById: () => page }, history: { replaceState() {} } });
+  loadCatalogue(ctx);
+  const byId = { a: { id: 'a', code: 'M1', t: 'First result', mainProof: 'math/Test:one' } };
+  ctx.window.createCatalogue({ byId, esc: String }).catalogue('theorems', '');
+  const results = () => fields['.entries'].innerHTML;
+  assert.equal(results().match(/<li>/g).length, 3);
+  assert.doesNotMatch(results(), /<strong>/);
+  fields.input.value = title;
+  fields.input.input();
+  assert.equal(results().match(/<li>/g).length, 1);
+  assert.ok(results().includes(`<strong>${title}</strong>${ref}`));
+  fields.input.value = '';
+  fields.input.input();
+  assert.doesNotMatch(results(), /<strong>/);
+});
+
 test('each proof section has one ordered list and retains task ranks in searches', () => {
   const fields = {};
   const page = { querySelector: key => fields[key] ??= { addEventListener(type, fn) { this[type] = fn; } } };

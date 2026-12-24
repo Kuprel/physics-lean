@@ -162,10 +162,11 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
   const { archived, theoremKey } = window.MapIds;
   const titles = new Map(Object.entries(archived).map(([id, [ref, title]]) => [theoremKey(ref), { id, title }]));
   for (const n of Object.values(byId)) if (n.mainProof) titles.set(theoremKey(n.mainProof), { id: n.id, title: n.t });
-  function theoremRow([ref, line, steps, ids]) {
+  // Few theorems have a title. Show it in a search, where it explains the match.
+  function theoremRow([ref, line, steps, ids], searching) {
     const url = lean(ref.split(':')[0] + '.lean', line, window.MAP_THEOREM_AUDIT?.snapshot);
     const relation = steps < 0 ? 'No listed path' : !steps ? 'Named directly' : `Indirect · ${plural(steps, 'step')}`;
-    const title = titles.get(theoremKey(ref))?.title;
+    const title = searching && titles.get(theoremKey(ref))?.title;
     return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="View on GitHub">${title ? `<strong>${esc(title)}</strong>` : ''}${esc(ref)}</a><span>${relation}</span>
       <div>${ids.map(mapLink).join('')}<a href="${reader(ref)}">Read here</a></div></li>`;
   }
@@ -274,7 +275,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
         html += '<p class="explain">No open assumptions are listed. See the <a href="status/#axioms">axioms and constants of each result</a>.</p>';
       else if (!rows.length) html += '<p class="explain">No matches. Try a different term or clear the filters.</p>';
       else if (isIndex) {
-        html += `<ul class="theorem-rows">${rows.slice(0, limit).map(theoremRow).join('')}</ul>`;
+        html += `<ul class="theorem-rows">${rows.slice(0, limit).map(t => theoremRow(t, !!q)).join('')}</ul>`;
         if (limit < rows.length) html += `<button class="load-more">Show ${Math.min(rows.length - limit, 100)} more</button>`;
       } else if (isProof) {
         for (const name of sections) {
