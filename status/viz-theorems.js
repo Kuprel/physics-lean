@@ -20,8 +20,8 @@
     const rows = catalogue.map(([ref, line], i) => {
       const [module, name] = ref.split(':');
       const { direct = [], via = [] } = audit.numbered[ref] || {};
-      const node = selected.get(ref);
-      return { ref, name, module, line, direct, via, node, mask: +audit.logical[i],
+      const node = selected.get(ref), others = (node?.unnamed?.laws || []).map(id => id.toUpperCase());
+      return { ref, name, module, line, direct, via, others, node, mask: +audit.logical[i],
         experimental: [...direct, ...via].some(tag => tag.startsWith('E')),
         search: [ref, node?.t, node?.id, retired.get(ref), ...direct, ...via].join(' ').toLowerCase(),
         url: lean(module + '.lean', line, audit.snapshot) };
@@ -31,9 +31,9 @@
 
   function exportRows(rows, names) {
     const csv = [['Theorem', 'Module', 'Line', 'Logical axioms', 'In argument types', 'Other dependencies',
-      'Map code', 'Source']];
+      'Under other names', 'Map code', 'Source']];
     for (const r of rows) csv.push([r.name, r.module, r.line, names(r.mask).join(' '),
-      r.direct.join(' '), r.via.join(' '), r.node?.code || '', r.url]);
+      r.direct.join(' '), r.via.join(' '), r.others.join(' '), r.node?.code || '', r.url]);
     const text = csv.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
     const href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     const a = K.el('a', { href, download: 'lean-theorem-axioms.csv' });
@@ -127,7 +127,7 @@
       body.replaceChildren();
       for (const r of part) {
         const sources = K.el('td', { 'data-label': 'Physical inputs' });
-        for (const [group, labels] of [['In arguments', r.direct], ['Other references', r.via]]) {
+        for (const [group, labels] of [['In arguments', r.direct], ['Other references', r.via], ['Under other names', r.others]]) {
           if (!labels.length) continue;
           const line = K.el('div', { class: 'theorem-inputs' }, [group]);
           for (const label of labels) {
@@ -194,17 +194,18 @@
 
   StatusPage.add({
     id: 'theorems', order: 7, short: 'Theorem audit',
-    title: 'Logical axioms and physical inputs of each theorem',
+    title: 'Logical axioms and numbered physical inputs of each theorem',
     lede() {
       const audit = window.MAP_THEOREM_AUDIT;
       if (!audit) return 'The per-theorem Lean audit is unavailable.';
       return 'Lean checked <strong>' + fmt(audit.logical.length) + '</strong> named theorems and lemmas using at most ' +
         '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. ' +
-        'The dependency audit finds physical inputs in ' + fmt(Object.keys(audit.numbered).length) +
+        'The dependency audit finds numbered physical inputs in ' + fmt(Object.keys(audit.numbered).length) +
         ' statements or proofs. The list opens with the math results selected for the map.';
     },
     how: 'A marks a physics axiom, C a constant and E an experimental condition. ' +
-      'Inputs can occur in argument types, the conclusion, definitions or earlier proofs. ' +
+      'The audit finds them by name in argument types, the conclusion, definitions or earlier proofs. ' +
+      'Laws inside a laboratory record, a model or a joint table, or in weighted form, are listed only for the physics results on the map. ' +
       'Experimental conditions link to their Lean source. Those results appear only in the full catalogue. ' +
       'Select a theorem or file name to open its declaration on GitHub.',
     render(el, { model }) {

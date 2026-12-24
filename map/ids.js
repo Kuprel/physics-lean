@@ -377,7 +377,7 @@
     'conditional-area-bound': ['math/AreaCapacity:Theory.AreaCapacity.area_limited_information', 'Admissibility gives a greatest readable alphabet size'],
     'conditional-entropy': ['physics/OperationalEntropy:Theory.OperationalEntropy.conditional', 'Conditional entropy from a matrix optimization'],
     'conditional-states': ['physics/NormalizedLaboratories:Theory.FiniteData.Trial.condition_left', 'Conditioning on a positive-probability outcome gives a state'],
-    'cone-affine': ['math/CausalAffine:Theory.CausalAffine.affine_of_causal', 'Every order automorphism of the open norm cone is affine'],
+    'cone-affine': ['math/CausalAffine:Theory.CausalAffine.affine_of_causal', 'Every order automorphism of the open norm cone is affine in finite space dimension two or more'],
     'continuous-pole-flip': ['physics/MeasuredBall:Theory.Reconstruction.Measurements.not_a_segment', 'Continuous motion rules out a one-dimensional bit'],
     'continuous-spin': ['math/ContinuousSpin:Theory.ContinuousSpin.continuous', 'The continuous-spin action is strongly continuous'],
     'continuous-spin-labels': ['math/ContinuousLabels:Theory.ContinuousLabels.labels', 'Radius and sign classify the continuous-spin models'],

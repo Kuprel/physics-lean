@@ -41,19 +41,19 @@ E11	Theory.ExperimentalConditions.E11	physics/ExperimentalConditions.lean	The me
 E12	Theory.ExperimentalConditions.E12	physics/ExperimentalConditions.lean	A timelike displacement has a rest frame
 E13	Theory.ExperimentalConditions.E13	physics/ExperimentalConditions.lean	The rest action adds over consecutive durations
 E14	Theory.ExperimentalConditions.E14	physics/ExperimentalConditions.lean	The unit rest action fixes the mass scale
-E15	Theory.ExperimentalConditions.E15	physics/ExperimentalConditions.lean	Isolation of an interaction by screening
+E15	Theory.ExperimentalConditions.E15	physics/ExperimentalConditions.lean	Screens could suppress the distant signal if every coupling vanished
 E16	Theory.ExperimentalConditions.E16	physics/ExperimentalConditions.lean	Transverse contrast of a collision probe
 E17	Theory.ExperimentalConditions.E17	physics/ExperimentalConditions.lean	Nonzero transfers use available collision links
 E18	Theory.ExperimentalConditions.E18	physics/ExperimentalConditions.lean	The final cell reading matches the net transfer
 E19	Theory.ExperimentalConditions.E19	physics/ExperimentalConditions.lean	Attainable profiles approach a common equilibrium
-E20	Theory.ExperimentalConditions.E20	physics/ExperimentalConditions.lean	Work is a potential difference
+E20	Theory.ExperimentalConditions.E20	physics/ExperimentalConditions.lean	Work is a potential difference, counted at twice its mechanical value
 E21	Theory.ExperimentalConditions.E21	physics/ExperimentalConditions.lean	The zero-frequency force agrees with the static response
 E22	Theory.ExperimentalConditions.E22	physics/ExperimentalConditions.lean	Force changes linearly with squared frequency
 E23	Theory.ExperimentalConditions.E23	physics/ExperimentalConditions.lean	The response solves the equilibrium equation
 E24	Theory.ExperimentalConditions.E24	physics/ExperimentalConditions.lean	The heavy operator obeys a lower norm bound
 E25	Theory.ExperimentalConditions.E25	physics/ExperimentalConditions.lean	The coupling gain product is bounded by one
 E26	Theory.ExperimentalConditions.E26	physics/ExperimentalConditions.lean	A recorded binary change detects a controlled link
-E27	Theory.ExperimentalConditions.E27	physics/ExperimentalConditions.lean	A change of fringe probability detects a controlled link
+E27	Theory.ExperimentalConditions.E27	physics/ExperimentalConditions.lean	A change of fringe probability detects a controlled link in either direction
 E28	Theory.ExperimentalConditions.E28	physics/ExperimentalConditions.lean	The tagged sites are simultaneous in the chosen frame
 E29	Theory.ExperimentalConditions.E29	physics/ExperimentalConditions.lean	The tagged sites have positive spatial separation
 E30	Theory.ExperimentalConditions.E30	physics/ExperimentalConditions.lean	The tagged remote insertion admits the given adjoint
@@ -155,13 +155,13 @@ E125	Theory.ExperimentalConditions.E125	physics/ExperimentalConditions.lean	The 
 E126	Theory.ExperimentalConditions.E126	physics/ExperimentalConditions.lean	The weak drive has a nonzero response
 E127	Theory.ExperimentalConditions.E127	physics/ExperimentalConditions.lean	The weak drive has constant gain
 E128	Theory.ExperimentalConditions.E128	physics/ExperimentalConditions.lean	The hypercharge drive has constant gain
-E129	Theory.ExperimentalConditions.E129	physics/ExperimentalConditions.lean	Distinct quark modes can be separated by a threshold
+E129	Theory.ExperimentalConditions.E129	physics/ExperimentalConditions.lean	The three masses of each quark type are pairwise different
 E130	Theory.ExperimentalConditions.E130	physics/ExperimentalConditions.lean	The neutral parent has positive mass
 E131	Theory.ExperimentalConditions.E131	physics/ExperimentalConditions.lean	The mixing map preserves norm
 E132	Theory.ExperimentalConditions.E132	physics/ExperimentalConditions.lean	Each neutral channel rate is weighted by its squared amplitude
-E133	Theory.ExperimentalConditions.E133	physics/ExperimentalConditions.lean	The decoder recovers a transformed reference drive
-E134	Theory.ExperimentalConditions.E134	physics/ExperimentalConditions.lean	The same decoder recovers the drive in the new frame
-E135	Theory.ExperimentalConditions.E135	physics/ExperimentalConditions.lean	At nonzero momentum the drive is differentiable at zero amplitude
+E133	Theory.ExperimentalConditions.E133	physics/ExperimentalConditions.lean	The decoder recovers the transformed reference response
+E134	Theory.ExperimentalConditions.E134	physics/ExperimentalConditions.lean	The same decoder recovers the response in the new frame
+E135	Theory.ExperimentalConditions.E135	physics/ExperimentalConditions.lean	At nonzero momentum the response is differentiable at zero drive
 E136	Theory.ExperimentalConditions.E136	physics/ExperimentalConditions.lean	The response has five joint derivatives at the origin
 E137	Theory.ExperimentalConditions.E137	physics/ExperimentalConditions.lean	On symmetric drives the skew response has at most quadratic size
 E138	Theory.ExperimentalConditions.E138	physics/ExperimentalConditions.lean	On symmetric drives the flux imbalance has at most quadratic size
@@ -184,7 +184,7 @@ E154	Theory.ExperimentalConditions.E154	physics/ExperimentalConditions.lean	The 
 E155	Theory.ExperimentalConditions.E155	physics/ExperimentalConditions.lean	Initial abundance is nonnegative
 E156	Theory.ExperimentalConditions.E156	physics/ExperimentalConditions.lean	Forward and reverse counts agree at loading
 E157	Theory.ExperimentalConditions.E157	physics/ExperimentalConditions.lean	The short-flight discrepancy tends to zero
-E158	Theory.ExperimentalConditions.E158	physics/ExperimentalConditions.lean	The measured logarithmic cut bounds the initial populations from below
+E158	Theory.ExperimentalConditions.E158	physics/ExperimentalConditions.lean	All initial populations lie above one positive floor
 E159	Theory.ExperimentalConditions.E159	physics/ExperimentalConditions.lean	The initial weighted count fits the contraction budget
 E160	Theory.ExperimentalConditions.E160	physics/ExperimentalConditions.lean	The cut is strictly inside the measured ray segment
 E161	Theory.ExperimentalConditions.E161	physics/ExperimentalConditions.lean	Gas momenta lie on the measured mass shell
@@ -201,7 +201,7 @@ E171	Theory.ExperimentalConditions.E171	physics/ExperimentalConditions.lean	Metr
 E172	Theory.ExperimentalConditions.E172	physics/ExperimentalConditions.lean	Connection variations agree with their boundary work
 E173	Theory.ExperimentalConditions.E173	physics/ExperimentalConditions.lean	A coordinate change varies the density by its divergence
 E174	Theory.ExperimentalConditions.E174	physics/ExperimentalConditions.lean	At least one oriented normal boost has positive rate
-E175	Theory.ExperimentalConditions.E175	physics/ExperimentalConditions.lean	Measured boost rates are parallel along connecting paths
+E175	Theory.ExperimentalConditions.E175	physics/ExperimentalConditions.lean	The measured boost rate is the same at every site
 E176	Theory.ExperimentalConditions.E176	physics/ExperimentalConditions.lean	The radiation pressure coefficient is positive
 E177	Theory.ExperimentalConditions.E177	physics/ExperimentalConditions.lean	The fluid velocity is a unit timelike vector
 E178	Theory.ExperimentalConditions.E178	physics/ExperimentalConditions.lean	The initial velocity is future directed
@@ -209,7 +209,7 @@ E179	Theory.ExperimentalConditions.E179	physics/ExperimentalConditions.lean	The 
 E180	Theory.ExperimentalConditions.E180	physics/ExperimentalConditions.lean	The velocity profile is differentiable
 E181	Theory.ExperimentalConditions.E181	physics/ExperimentalConditions.lean	Relative temperature changes follow the integrated thermal clock
 E182	Theory.ExperimentalConditions.E182	physics/ExperimentalConditions.lean	Relative frequency changes follow the integrated thermal clock
-E183	Theory.ExperimentalConditions.E183	physics/ExperimentalConditions.lean	The observation lasts longer than the thermal period at the lower edge
+E183	Theory.ExperimentalConditions.E183	physics/ExperimentalConditions.lean	The observation lasts longer than 1/π of the thermal period at the lower edge
 E184	Theory.ExperimentalConditions.E184	physics/ExperimentalConditions.lean	The thermal frequency stays above the measured lower edge
 E185	Theory.ExperimentalConditions.E185	physics/ExperimentalConditions.lean	Brightness at a later time is at most twice its earlier value
 E186	Theory.ExperimentalConditions.E186	physics/ExperimentalConditions.lean	Population ratios are given by the measured Boltzmann factor
@@ -332,7 +332,7 @@ M39	Theory.SpinPoincare.two_lifts	math/SpinPoincare.lean	Each proper orthochrono
 M40	Theory.Exchange.pauli_exclusion_many	math/Exchange.lean	An antisymmetric wave function vanishes at repeated coordinates
 M41	Theory.QuantumField.fock_commutator	math/QuantumField.lean	Creation and annihilation on polynomial Fock space obey the canonical commutator
 M42	Theory.SectorLabels.massive_spin	physics/SectorLabels.lean	A spin multiplet has n + 1 components and a fixed rotation sign
-M43	Theory.ParticleExchange.classified	physics/ParticleExchange.lean	The particle label fixes the full-turn sign and the local exchange sign
+M43	Theory.ParticleExchange.classified	physics/ParticleExchange.lean	The particle label fixes the full-turn sign and the exchange sign of a field whose boost weight is assumed to match
 M44	Theory.Soft.gam_clifford	math/Soft.lean	The Dirac matrices realize the spacetime metric
 M45	Theory.MetricMotion.geodesics	math/MetricMotion.lean	Integral first-variation tests for a metric imply the geodesic equation
 M46	Theory.FieldNoether.stress_identity	math/FieldNoether.lean	Translation symmetry connects stress divergence to the Euler term
@@ -341,7 +341,7 @@ M48	Theory.Curvature.first_bianchi	math/Curvature.lean	The first Bianchi identit
 M49	Theory.DiracHamiltonian.free_essential	math/FreeDirac.lean	The free Dirac operator on smooth compactly supported spinors is essentially self-adjoint
 M50	Theory.QuarticGibbs.Grid.stable	math/QuarticGibbs.lean	The finite Wick quartic action has a lower bound
 M51	Theory.WightmanDomain.uniqueness	math/WightmanDomain.lean	The same vacuum data give unitarily equivalent cyclic realizations
-M52	Theory.LocalVacuumCyclicity.reeh_schlieder	math/LocalVacuumCyclicity.lean	A local family acting on the vacuum has dense span
+M52	Theory.LocalVacuumCyclicity.reeh_schlieder	math/LocalVacuumCyclicity.lean	With positive energy and weak additivity, a local family acting on the vacuum has dense span
 M53	Theory.Entanglement.purification	math/Entanglement.lean	Every positive matrix of trace one is a partial trace of an outer product
 M54	Theory.Shannon.vonNeumann_eq_shannon	math/Shannon.lean	Matrix entropy is the Shannon sum of the eigenvalues
 M55	Theory.Shannon.shannon_le_log	math/Shannon.lean	The size of a finite alphabet bounds its Shannon entropy
@@ -386,7 +386,7 @@ M93	Theory.Wilson.area_law	math/WilsonLinks.lean	The leading strong-coupling pow
 M94	Theory.EuclideanWord.Fermion.lattice_fermion	physics/EuclideanWordSU2Fermion.lean	Wilson’s SU(2) lattice measurements converge to those of a free fermion on a circle
 M95	Theory.EuclideanWord.Strings.Torus.torusZSU_covers	math/EuclideanWordCovers.lean	The large-N log partition function of SU(N) on a torus counts connected covers
 M96	Theory.FluxPump.family_iff	math/FluxPump.lean	Two flux tests fix the charges for any positive number of copies
-M97	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The optical expansion splits into expansion, shear, twist and tidal terms
+M97	Theory.Raychaudhuri.raychaudhuri_usual_form	math/Raychaudhuri.lean	The rate of change of the optical expansion splits into expansion, shear, twist and tidal terms
 M98	Theory.Curvature.einstein_tensor_conserved	math/Curvature.lean	The Einstein tensor has zero covariant divergence
 M99	Theory.WavePolarizations.two_modes	math/WavePolarizations.lean	Null solutions have two independent gravitational polarizations
 M100	Theory.Lovelock.Natural.lovelock	math/Lovelock.lean	The metric and Einstein tensor span a class of natural tensors in four dimensions
@@ -395,7 +395,7 @@ M102	Theory.Schwarzschild.smooth_einstein	math/Schwarzschild.lean	The Einstein t
 M103	Theory.EventGeometry.Spherical.Radial.AxisSurvey.Survey.reconstruction	math/EventAxisMetric.lean	An orbit survey with one probe axis recovers both exterior metric functions
 M104	Theory.ExpandingHistory.solution	physics/ThreeConstantRecovery.lean	Uniform recovery of three expansion constants from six noisy readings
 M105	Theory.PalatiniDensity.black_hole_area_entropy	math/PalatiniDensity.lean	The Einstein density gives the quarter-area formula for Wald entropy
-M106	Theory.HorizonCutoff.schwarzschild	math/HorizonCutoff.lean	The Euclidean no-cone condition and a two-level detector fix the same Schwarzschild temperature
+M106	Theory.HorizonCutoff.schwarzschild	math/HorizonCutoff.lean	The Euclidean no-cone condition and an accelerated two-level detector fix the same Schwarzschild temperature
 M107	Theory.BoostClausius.einstein	math/BoostClausius.lean	Null heat balance gives Einstein’s equation up to a cosmological constant
 M108	Theory.BisognanoWichmann.all_observables	math/BisognanoWichmann.lean	The wedge observables satisfy the KMS condition for boosts
 M109	Theory.EinsteinSheet.integrated_radiation	math/EinsteinSheet.lean	Integrated radiation entropy is bounded by the decrease in area
@@ -438,7 +438,7 @@ P17	Theory.PhysicalConsequences.no_loops	physics/PhysicalConsequences.lean	Forwa
 P18	Theory.SignalCalibration.frames	physics/SignalCalibration.lean	Calibrated relay tests give causal changes of chart
 P19	Theory.ObserverReadings.spectrum_of_observer	physics/ObserverReadings.lean	One observer’s repeatable energy readings and spectral lower bounds imply forward-cone support
 P20	Theory.ObserverReadings.classification	physics/ObserverReadings.lean	Spectral stability gives a unique label for each irreducible particle action
-P21	Theory.HistoryStatistics.general_spin_statistics	physics/HistoryStatistics.lean	The laboratory history construction yields a conditional exchange law
+P21	Theory.HistoryStatistics.general_spin_statistics	physics/HistoryStatistics.lean	Reversible pulses on laboratory histories give the exchange law, with none known for free Bose fields
 P22	Theory.MaxwellReadings.photon_moments	physics/MaxwellReadings.lean	Frame agreement for the interference readout gives invariant photon correlations
 P23	Theory.QEDCoulomb.inverse_alpha_bounds	physics/QEDCoulomb.lean	A permittivity interval gives a bound on inverse alpha
 P24	Theory.FieldCalibration.static_iff_light	physics/FieldCalibration.lean	With bounded-below probe spectra a static mode detects a massless gauge field
@@ -458,8 +458,8 @@ P37	Theory.FiniteData.pair_automorphisms	physics/MeasuredSymmetries.lean	Unitary
 P38	Theory.MeasuredCircuits.run	physics/MeasuredCircuits.lean	One laboratory chart realizes every finite gate sequence and its final test
 P39	Theory.LaboratoryDevices.disturbance	physics/LaboratoryDevices.lean	Two qubit instruments agree on every probability but leave different states
 P40	Theory.LaboratoryDevices.updates	physics/LaboratoryDevices.lean	Repeatability fixes the state update for a sharp rank-one measurement
-P41	Theory.OperationalEntropy.purify	physics/OperationalEntropy.lean	Every reconstructed finite state is the marginal of a preparable pure state
-P42	Theory.OperationalEntropy.subadditive	physics/OperationalEntropy.lean	Entropy is additive exactly for an independent pair of preparations
+P41	Theory.OperationalEntropy.purify	physics/OperationalEntropy.lean	Every finite state is the marginal of a preparable pure state in product coordinates
+P42	Theory.OperationalEntropy.subadditive	physics/OperationalEntropy.lean	Entropy is additive exactly for a product state
 P43	Theory.OperationalEntropy.triangle	physics/OperationalEntropy.lean	The joint entropy bounds the difference between the marginal entropies
 P44	Theory.OperationalEntropy.memory_rate	physics/OperationalEntropy.lean	Shannon entropy is the infimum memory rate for asymptotically reliable readout
 P45	Theory.OperationalEntropy.quantum_cost	physics/OperationalEntropy.lean	Excess free energy controls both coherence and the classical population error
@@ -480,7 +480,7 @@ P59	Theory.ConnectedSpectrum.support_of_copies	physics/ConnectedSpectrum.lean	Re
 P60	Theory.MaxwellReadings.mode_laws	physics/MaxwellReadings.lean	Frame agreement fixes how emission and absorption transform
 P61	Theory.PhotonSource.coefficients	physics/PhotonSource.lean	Six families of energy probes constrain the coefficients of a two-vector model
 P62	Theory.FrameDetector.anomaly_sums	physics/FrameDetector.lean	Two detector tests force the weak and cubic anomaly sums to vanish
-P63	Theory.MassiveExpansion.leading_gravity_matter_action	physics/MassiveExpansion.lean	A finite massive sector gives a controlled low-energy expansion for gravity and matter
+P63	Theory.MassiveExpansion.leading_gravity_matter_action	physics/MassiveExpansion.lean	A finite massive sector gives a controlled low-energy expansion in labelled gravity and matter terms
 P64	Theory.HeavySector.collider	physics/HeavySector.lean	A Planck-scale gap bounds the gravitational response correction at collider energies
 U1	UnsolvedTargets.magicStateThreshold	math/UnsolvedTargets.lean	magic-state-threshold
 U2	UnsolvedTargets.quantumZhangYeung	math/UnsolvedTargets.lean	quantum-zhang-yeung

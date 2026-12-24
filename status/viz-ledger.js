@@ -73,13 +73,15 @@
       ]);
       for (const { n } of members) {
         const info = m.info[n.id];
-        const inputs = [...info.leanAxioms, ...info.constants].map(id => ({ href: K.mapLink(id), text: m.byId[id].code }));
+        const link = id => ({ href: K.mapLink(id), text: m.byId[id].code });
+        const inputs = [...info.leanAxioms, ...info.constants].map(link), others = (n.unnamed?.laws || []).map(link);
         const proof = proofLabel(n, info);
-        const label = inputs.map(a => a.text).join(', ');
+        const label = inputs.map(a => a.text).join(', ') +
+          (others.length ? ' · under other names ' + others.map(a => a.text).join(', ') : '');
         section.append(K.el('a', { class: 'proof-row', href: K.mapLink(n.id), 'data-proof': info.proofStatus }, [
           K.el('span', { text: n.t }), K.el('span', { text: info.proofStatus === 'strict' ? label : proof })
         ]));
-        rows.push({ id: n.id, title: n.t, part: part.label, inputs, proof });
+        rows.push({ id: n.id, title: n.t, part: part.label, inputs, others, proof });
       }
       el.append(section);
     }
@@ -88,7 +90,8 @@
         { key: 'title', label: 'Map box', link: r => K.mapLink(r.id) },
         { key: 'part', label: 'Group' },
         { key: 'proof', label: 'Proof status' },
-        { key: 'inputs', label: 'Axioms reached in Lean', links: r => r.inputs }
+        { key: 'inputs', label: 'Axioms reached in Lean', links: r => r.inputs },
+        { key: 'others', label: 'Under another name', links: r => r.others }
       ],
       rows
     };
@@ -334,9 +337,10 @@
       return K.mapTitle(r.n.t, r.n.id) + `<div class="k" style="margin:.2rem 0 .35rem">${K.esc(r.part.label)}</div>` +
         (r.marks.length ? groups.filter(g => by[g.type]).map(g => K.tipRow(g.label, by[g.type], K.debtCat(g.type))).join('') +
           K.tipRow('Required columns', r.marks.length) + (r.some.length ? K.tipRow('More on some routes only', r.some.length) : '')
-          : status(r) === 'standard' ? '<div>Standard Lean only. No physical or model assumptions.</div>'
+          : status(r) === 'standard' ? '<div>Standard Lean only. No numbered physics axiom, experimental condition or physical constant.</div>'
           : status(r) === 'strict' ? K.tipRow('Lean proof inputs', [...info[r.n.id].leanAxioms, ...info[r.n.id].constants]
-            .map(id => id.split('-')[0].toUpperCase()).join(', '))
+            .map(id => id.split('-')[0].toUpperCase()).join(', ')) +
+            (r.n.unnamed ? K.tipRow('Under other names', r.n.unnamed.laws.map(id => id.toUpperCase()).join(', ')) : '')
           : info[r.n.id].grayInputs?.length ? K.tipRow('Gray results upstream', info[r.n.id].grayInputs.length)
           : r.some.length ? K.tipRow('Some routes only', r.some.length)
           : r.n.k === 'ci' ? '<div>The full result relies on a citation.</div>'
@@ -471,9 +475,10 @@
         summary + K.plural(proof, 'proof path connects', 'proof paths connect') + ' Lean theorems and ' +
         K.plural(premise, 'link matches', 'links match') + ' a premise in a Lean statement.';
     },
-    how: 'The green results use only the three standard Lean axioms and have no dependencies on physics. ' +
-      'The blue results require physical laws or constants. The audit traces both statements and proofs, including definitions. ' +
-      'Results that refer to experimental conditions stay outside the map.',
+    how: 'The green results use only the three standard Lean axioms and refer to no physics axiom, experimental condition ' +
+      'or physical constant. The blue results require physical laws or constants. The audit finds these by name in both ' +
+      'statements and proofs, including definitions. Some results also assume laws under other names, for example inside a ' +
+      'laboratory record. Results that refer to an experimental condition by name stay outside the map.',
     render
   });
 })();

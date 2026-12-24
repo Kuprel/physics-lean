@@ -1,5 +1,6 @@
 /* Each row starts at a proof on the map. Each column is a logical axiom,
-   physical axiom or constant. Only the Lean audit can fill a cell. */
+   physical axiom or constant. Only the Lean audit can fill a cell.
+   map/inputs.js lists the laws that a theorem assumes under another name. */
 (function () {
   'use strict';
   const K = window.StatusKit;
@@ -34,19 +35,21 @@
       ])]);
       const group = { body, members: [] };
       for (const n of members) {
-        const info = m.info[n.id], lean = [], map = [];
-        const inputs = new Set([...info.logicalAxioms, ...info.leanAxioms, ...info.constants]);
+        const info = m.info[n.id], lean = [], other = [], map = [];
+        const named = new Set([...info.logicalAxioms, ...info.leanAxioms, ...info.constants]);
+        const inputs = new Set([...named, ...(n.unnamed?.laws || [])]);
         const kind = n.solved && info.proofStatus === 'standard' ? 'solved' : info.proofStatus;
         const label = K.el('a', { href: K.mapLink(n.id), text: n.t, 'aria-label': n.t + ', ' + kinds[kind] });
         const tr = K.el('tr', { 'data-proof': kind }, [K.el('th', { scope: 'row' }, [label])]);
         for (const col of columns) {
-          const inProof = inputs.has(col.id);
+          const inProof = named.has(col.id), unnamed = !inProof && inputs.has(col.id);
           const td = K.el('td', { class: col.start ? 'group-start' : '' });
-          if (inProof || info.ancestors.has(col.id)) {
-            (inProof ? lean : map).push(col.label);
+          if (inProof || unnamed || info.ancestors.has(col.id)) {
+            (inProof ? lean : unnamed ? other : map).push(col.label);
             td.classList.add(inProof ? 'lean' : 'map');
-            td.setAttribute('aria-label', col.label + (inProof ? ' used in proof' : ' on map only'));
-            const detail = inProof ? (col.logic ? 'Lean lists this axiom in the proof’s dependencies.' :
+            td.setAttribute('aria-label', col.label +
+              (inProof ? ' used in proof' : unnamed ? ' assumed under another name' : ' on map only'));
+            const detail = unnamed ? n.unnamed.say : inProof ? (col.logic ? 'Lean lists this axiom in the proof’s dependencies.' :
               info.axiomPaths[col.id]?.join(' → ') || 'Lean matches this premise.') :
               'The map shows a connection. The indexed proof has no matching input.';
             K.hover(td, () => K.mapTitle(col.title, col.id) + K.mapTitle(n.t, n.id) +
@@ -56,7 +59,7 @@
           tr.append(td);
         }
         const row = { id: n.id, code: n.code, inputs, title: n.t, part: parts.get(info.part), kind, status: kinds[kind],
-          lean: list(lean), map: list(map), search: (n.t + ' ' + n.id).toLowerCase(), tr };
+          lean: list(lean), other: list(other), map: list(map), search: (n.t + ' ' + n.id).toLowerCase(), tr };
         rows.push(row);
         group.members.push(row);
         body.append(tr);
@@ -119,6 +122,7 @@
           { key: 'part', label: 'Part' },
           { key: 'status', label: 'Proof status' },
           { key: 'lean', label: 'Reached in Lean' },
+          { key: 'other', label: 'Under another name' },
           { key: 'map', label: 'Only on the map' }
         ],
         rows: visible
@@ -133,11 +137,13 @@
       const range = prefix => window.MapIds.codeRange(model.nodes, prefix);
       return 'The columns show the <a href="../#lean-axioms">standard Lean axioms (' + range('L') + ')</a>, ' +
         '<a href="../info/essay.html#axioms">physics axioms (' + range('A') + ')</a> and constants (' + range('C') + '). ' +
-        'Filled cells show inputs used in the proof. Select a result or a column heading to open it on the map.';
+        'Filled cells show inputs used in the proof. Outlined cells show laws that the theorem assumes under another name. ' +
+        'Select a result or a column heading to open it on the map.';
     },
     how: 'Lean reports the logical axioms used by each theorem. The index traces physics axioms and constants ' +
-      'through arguments, definitions and earlier proofs. An outlined cell marks a link found only on the map. ' +
-      'Proofs that depend on experimental conditions remain in the theorem audit.',
+      'by name through arguments, definitions and earlier proofs. An outlined cell marks a law that enters under another name, ' +
+      'for example inside a laboratory record, or a link found only on the map. ' +
+      'Proofs that refer to an experimental condition by name remain in the theorem audit.',
     render(el, ctx) {
       if (!ctx.model.results.length || !ctx.model.axioms.length) {
         el.append(K.el('p', { class: 'empty', text: 'No results or axioms are on the map yet.' }));

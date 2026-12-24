@@ -146,7 +146,7 @@ window.createCatalogue = function createCatalogue({ byId, kinds, esc, byPlace })
       `<p>${esc(t.text)}</p>`;
   }
   function taskCard(t, focus) {
-    const target = t.target ? `<a class="lean-target" href="${esc(targetURL(t))}" title="UnsolvedTargets.${esc(t.target)}">Lean statement</a>` : '';
+    const target = t.target ? `<a class="lean-target" href="${esc(targetURL(t))}" title="UnsolvedTargets.${esc(t.target)}">Lean ${byId[t.id]?.complete ? 'statement' : 'condition'}</a>` : '';
     const bookmark = t.proofId ? `<a href="#proofs/${t.proofId}">${esc(t.proofId)}</a>` : '';
     const row = `<div class="entry-meta">${bookmark}${mapLink(t.parent)}${t.id ? pathLink(t.id) : ''}${target}<a href="${todo}#L${t.line}" target="_blank" rel="noopener noreferrer">TODO ↗</a></div>`;
     if (!t.id) {

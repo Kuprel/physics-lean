@@ -97,6 +97,27 @@ test('state separation, routing and unitary generation have the stated physical 
   }
 });
 
+test('laws inside laboratory records are listed for every result that assumes them', () => {
+  const listed = {};
+  for (const n of nodes.filter(n => n.unnamed)) {
+    const { laws } = n.unnamed, { inputs } = status.proofAudit.results[n.id];
+    laws.forEach(current);
+    assert.ok(!laws.some(law => inputs.includes(law.toUpperCase())), n.code);
+    (listed[laws.join(' ')] ??= []).push(+n.code.slice(1));
+  }
+  for (const codes of Object.values(listed)) codes.sort((a, b) => a - b);
+  assert.deepEqual(listed, {
+    'a1 a9 a10 a11': [1, 2, 4, 6, 7, 8, 9, 10, 13, 14, 16, 34, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
+    'a1 a9 a11': [3, 32],
+    'a1 a9 a11 a12 a13': [21, 35, 36]
+  });
+});
+
+test('an open question counts as a complete statement only if its Lean target has no arguments', () => {
+  for (const n of nodes.filter(n => n.k === 'op'))
+    assert.equal(n.complete, targetSources.includes('\ndef ' + n.target + ' : Prop :='), n.code);
+});
+
 test('the essay, proof map and full theorem audit link to the current Lean statements', () => {
   const { createHash } = require('node:crypto');
   const { files, lines } = JSON.parse(read('info/lean-sources.json'));

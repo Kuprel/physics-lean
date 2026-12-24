@@ -455,16 +455,23 @@
     const rest = many(n.desc.size, 'displayed result uses', 'displayed results use') + ' it.';
     if (n.k === 'logic') return 'Lean reports this logical axiom in the compiled proofs. ' + rest;
     if (n.k === 'constant') return 'This is a numerical input. ' + rest;
-    if (n.k === 'ax') return 'This is a physical premise. ' + rest;
-    if (n.k === 'op') return 'Lean checked the problem statement. The problem remains open. Related results give background.';
+    if (n.k === 'ax') {
+      const others = NODES.filter(m => m.unnamed?.laws.includes(n.id)).length;
+      return 'This is a physical premise. ' + rest +
+        (others ? ' ' + many(others, 'more physics result assumes', 'more physics results assume') + ' it under another name.' : '');
+    }
+    if (n.k === 'op') return (n.complete ? 'Lean checks that the statement is a complete and well-formed proposition.' :
+      'Lean checks that the condition is well formed. A solution must first construct the data that it speaks about.') +
+      ' The problem remains open. Related results give background.';
     const info = MODEL?.info[n.id];
     if (displayKind(n) === 'solved') return 'This question is solved. Lean checked the proof using only standard logical axioms.';
     if (n.status === 'standard') return 'Lean checked this mathematical statement using only standard logical axioms. ' +
-      'Its definitions and proof have no physics dependencies. ' + rest;
+      'It refers to no physics axiom, experimental condition or physical constant. ' + rest;
     if (n.status === 'strict') {
       const tags = [...info.leanAxioms, ...info.constants].map(id => byId[id].code);
       return 'Lean traces this result to ' + new Intl.ListFormat('en').format(tags) +
-        '. The dependency check includes definitions, hypotheses and earlier proofs. ' + rest;
+        ' by name. The dependency check includes definitions, hypotheses and earlier proofs. ' + rest +
+        (n.unnamed ? ' ' + n.unnamed.say : '');
     }
     return 'The proof index does not establish the full dependency chain for this result.';
   }
@@ -501,7 +508,7 @@
     const refs = n.mainProof ? [n.mainProof, ...n.lean.filter(r => r !== n.mainProof)] : n.lean || [];
     const decls = window.MAP_DECLS || {};
     const id = `<span>Map ID <code>${esc(n.id)}</code></span>`;
-    if (n.question) return `<div class="node-names">${id}<span>Lean-checked statement · <a href="${esc(catalogue.targetURL(n.question))}"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
+    if (n.question) return `<div class="node-names">${id}<span>${n.complete ? 'Statement' : 'Condition'} in Lean · <a href="${esc(catalogue.targetURL(n.question))}"><code>UnsolvedTargets.${esc(n.target)}</code></a></span></div>`;
     const entry = ref => {
       const d = decls[ref], name = `<code>${esc(leanName(ref))}</code>`;
       return d ? githubLink(d.file, d.line, name) : name;
@@ -549,8 +556,10 @@
         const full = d.signature ? '<p class="matches">Lean type including section parameters</p>' +
           `<pre class="sig">${esc(d.signature)}</pre>` +
           (d.signature.includes('⋯') ? '<p class="note">Lean abbreviates proof terms already supplied with ⋯. The source shows the arguments.</p>' : '') : '';
+        const labels = /\(a\d+ :/.test(p.sig + d.signature) ?
+          '<p class="note">Names such as a7 only label the hypotheses. They are not the numbers of the axioms.</p>' : '';
         return `<details class="decl"${expanded ? ' open' : ''}><summary><span class="thm${mark}">${name}</span></summary><div class="decl-in">` +
-          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') + full +
+          (p.doc ? `<div class="doc">${docHTML(p.doc)}</div>` : '') + (p.sig ? `<pre class="sig">${esc(p.sig)}</pre>` : '') + full + labels +
           (definitions ? '<p class="matches">Project definitions in the input types</p>' + definitions : '') +
           matched + `<a class="src" href="${reader(item.ref)}">Read here</a> · <a class="src" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Line ${d.line} on GitHub, ${esc(item.name)}">Line ${d.line} on GitHub</a>${audit}</div></details>`;
       }).join('')).join('');
@@ -623,6 +632,7 @@
     if (n.k === 'pr' && n.unprovedSome.length) h += `<h3>Inputs on other proofs or routes</h3><div class="chips">${n.unprovedSome.map(m => link(m)).join('')}</div>`;
     const foundations = MODEL?.info[id].leanAxioms || [];
     if (n.k === 'pr' && foundations.length) h += `<h3>Physics axioms in the dependency graph</h3><div class="chips">${foundations.map(v => link(byId[v])).join('')}</div>`;
+    if (n.unnamed) h += `<h3>Physics axioms under other names</h3><div class="chips">${n.unnamed.laws.map(v => link(byId[v])).join('')}</div>`;
     const constants = MODEL?.info[id].constants || [];
     if (n.k === 'pr' && constants.length) h += `<h3>Constants used in Lean</h3><div class="chips">${constants.map(v => link(byId[v])).join('')}</div>`;
     const other = new Set((MODEL?.up[id] || []).filter(e => e.otherProof).map(e => e.from));
@@ -642,7 +652,7 @@
     }
     const names = (n.lean || []).length;
     const audit = window.MAP_STATUS?.proofAudit?.results?.[id];
-    if (names || n.targetRef) h += '<h3>' + (n.targetRef ? 'Statement in Lean' : 'In Lean') + '</h3>';
+    if (names || n.targetRef) h += '<h3>' + (!n.targetRef ? 'In Lean' : n.complete ? 'Statement in Lean' : 'Condition in Lean') + '</h3>';
     if (audit && MODEL) {
       const logical = window.MapModel.STANDARD.filter((_, i) => audit.logical & (1 << i));
       const deps = logical.length ? new Intl.ListFormat('en').format(logical.map(a => `<code>${a}</code>`)) : 'no logical axioms';
@@ -673,7 +683,7 @@
       'Enter an M, P or U code to find one box. You can also search by name, explanation, Lean theorem, TODO text or cited author.</p>';
     panel.innerHTML = `<h2 tabindex="-1">How to read the map</h2>
 ${colorGuide()}
-<p>The <a href="status/#theorems">theorem audit</a> lists the exact logical axioms and physical inputs of each named proof. Results that depend on experimental conditions stay off the graph.</p>
+<p>The <a href="status/#theorems">theorem audit</a> lists the exact logical axioms of each named proof, and the physics axioms and constants it refers to by name. Some physics results also assume axioms inside a laboratory record, a model or a joint table, or in weighted form. Their boxes list these too. Results that refer to an experimental condition by name stay off the graph. P58, P63 and P64 spell out such conditions in their statements.</p>
 <p>Start at the <a href="#lean-axioms">three Lean axioms</a> at the top. Constants are on the left and physics axioms on the right. Select a result to trace its inputs and consequences.</p>
 <p class="work-guide"><a href="status/?results=standard#axioms">Math ${codeRange('M')}</a> · <a href="status/?results=strict#axioms">Physics ${codeRange('P')}</a> · ${solvedLinks}<a href="#research">Unsolved ${codeRange('U')}</a></p>
 ${catalogue.proofs.length ? `<p class="work-guide"><a href="#proofs">${catalogue.proofs.length} proof tasks</a> · <a href="?color=${colorMode === 'tasks' ? 'status' : 'tasks'}#map">${colorMode === 'tasks' ? 'Restore proof status colors' : 'Show task counts on the graph'}</a></p>` : ''}
@@ -683,7 +693,7 @@ ${zoom}
 <h3>The boxes</h3>
 <ul class="keylist">
 <li><span class="sw ax"></span><span><b>Sources.</b> White boxes mark the Lean axioms ${codeRange('L')}, physics axioms ${codeRange('A')} and numerical inputs ${codeRange('C')}.</span></li>
-<li><span class="sw standard"></span><span><b>Math (M).</b> Each proof uses a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The statement and proof are independent of the physics library.</span></li>
+<li><span class="sw standard"></span><span><b>Math (M).</b> Each proof uses a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The statement and proof refer to no physics axiom, experimental condition or physical constant.</span></li>
 <li><span class="sw strict"></span><span><b>Physics (P).</b> The statement takes a physics axiom as a premise or the result depends on a physical constant. All displayed dependencies are checked.</span></li>
 ${count.pr ? '<li><span class="sw pr"></span><span><b>Incomplete audit.</b> A result or one of its dependencies is missing checked evidence.</span></li>' : ''}
 ${count.ci ? '<li><span class="sw ci"></span><span><b>Cited.</b> The literature supplies the full claim. Lean can still verify individual steps and their dependencies.</span></li>' : ''}
