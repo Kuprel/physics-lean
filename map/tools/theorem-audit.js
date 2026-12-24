@@ -12,7 +12,7 @@ function readLeanIndex() {
     const src = path.join(__dirname, '..', '..', 'lean', file);
     return fs.existsSync(src) && createHash('sha256').update(fs.readFileSync(src)).digest('hex') === sha;
   });
-  if (!current) throw Error('The Lean proof index is stale. Run python3 map/tools/leanindex.py first.');
+  if (!current) throw Error('The Lean proof index is stale. Run python3 -B map/tools/reindex.py first.');
   if (data.snapshot && !/^[a-f0-9]{40}$/.test(data.snapshot)) throw Error('Invalid proof snapshot revision');
   return data;
 }

@@ -955,6 +955,22 @@ node --test map/tools/*.test.js
 node map/tools/audit.js M56 M66 M104 M117 M119 U6
 ```
 
+The second command builds the whole library, which can take most of a day.
+After a change to a few Lean files, use this command instead:
+
+```sh
+python3 -B map/tools/reindex.py --revision HEAD
+```
+
+It starts from the current index and usually takes minutes. It compiles only
+the changed files, the files that import them and everything these import.
+The compiled files of Mathlib must be in `LEAN_PATH`. Add `--plan` to see the
+number of files first. A new worktree has no index of its own, so pass one
+from another checkout with `--index`. `--reuse SOURCES OBJECTS` copies compiled
+files from a finished build. The total that includes generated proofs can be
+slightly off until the next full build. A change to the audits, the toolchain
+or Mathlib always needs the full build.
+
 To export the full graph, run
 `node map/tools/proof-graph.js > lean/.lake/proof-graph.jsonl`.
 Each line names a proof and lists the paths from its body to its immediate

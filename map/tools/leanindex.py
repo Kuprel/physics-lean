@@ -5,6 +5,8 @@ Run python3 map/tools/leanindex.py after building the two foundations. To
 reuse exports from the same build, pass --map-index and --axioms together.
 MAP_OUTPUT selects the JSONL output of checks/MapIndex.lean. The axiom file
 is stdout from LEAN_AXIOM_INDEX=1 lake env lean checks/Audit.lean.
+
+After a change to a few Lean files, reindex.py updates the index much faster.
 """
 import argparse
 import hashlib
@@ -29,6 +31,22 @@ LAYERS = ("math", "physics")
 def run(file, **kwargs):
     subprocess.run(["lake", "env", "lean", "checks/" + file + ".lean"],
                    cwd=LEAN, check=True, **kwargs)
+
+
+def modules(layer):
+    """The modules that All.lean lists, in its order."""
+    return re.findall(rf"^import {layer}\.(\w+)$", (LEAN / layer / "All.lean").read_text(), re.M)
+
+
+def read_rows(path):
+    rows = {}
+    with path.open(encoding="utf-8") as data:
+        for line in data:
+            r = json.loads(line)
+            if r["id"] in rows:
+                raise ValueError(f"Duplicate row for {r['id']}")
+            rows[r["id"]] = r
+    return rows
 
 
 def logical_index(path):
@@ -92,11 +110,9 @@ def input_paths(name, graph, local, targets, found, domains):
     return paths
 
 
-def index(rows, logical, registry):
+def index(rows, logical, registry, expected):
     local = {n: r["module"].replace(".", "/") + ".lean" for n, r in rows.items()}
     actual = set(local.values())
-    expected = {f"{layer}/{module}.lean" for layer in LAYERS for module in
-                re.findall(rf"^import {layer}\.(\w+)$", (LEAN / layer / "All.lean").read_text(), re.M)}
     if not expected or expected != actual:
         raise ValueError(f"Imported modules differ from the proof index: {expected ^ actual}")
     proofs = {name for name, row in rows.items() if row["theorem"]}
@@ -168,33 +184,33 @@ def hashes():
     sources = ["results.tsv", "checks/MapIndex.lean", "checks/Audit.lean", "checks/AuditMath.lean",
                "checks/results.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json"]
     for layer in LAYERS:
-        root = LEAN / layer / "All.lean"
-        sources.append(str(root.relative_to(LEAN)))
-        sources.extend(f"{layer}/{module}.lean" for module in
-                       re.findall(rf"^import {layer}\.(\w+)$", root.read_text(), re.M))
+        sources.extend(f"{layer}/{module}.lean" for module in ["All", *modules(layer)])
     return {f: hashlib.sha256((LEAN / f).read_bytes()).hexdigest() for f in sources}
 
 
-def write_index(file, audit, before, revision):
-    rows = {}
-    with file.open(encoding="utf-8") as data:
-        for line in data:
-            r = json.loads(line)
-            if r["id"] in rows:
-                raise ValueError(f"Duplicate row for {r['id']}")
-            rows[r["id"]] = r
-    logical = logical_index(audit)
-    decls = index(rows, logical, list(results.records()))
-    if before != hashes():
+def pinned(revision):
+    """The full name of a commit that has the same Lean files as the working tree."""
+    sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
+                                   revision + "^{commit}"], cwd=LEAN, text=True).strip()
+    if subprocess.run(["git", "diff", "--quiet", sha, "--", "math", "physics"], cwd=LEAN).returncode:
+        raise SystemExit(f"The Lean files differ from {revision}. Commit them first.")
+    return sha
+
+
+def save(sources, decls, checked, snapshot):
+    if sources != hashes():
         raise ValueError("Lean sources changed while exporting the map")
-    out = dict(sources=before, declarations=decls, checked=len(logical))
-    if revision:
-        sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
-                                       revision + "^{commit}"], cwd=LEAN, text=True).strip()
-        subprocess.run(["git", "diff", "--quiet", sha, "--", "math", "physics"], cwd=LEAN, check=True)
-        out["snapshot"] = sha
+    out = dict(sources=sources, declarations=decls, checked=checked)
+    if snapshot:
+        out["snapshot"] = snapshot
     (HERE / "decls.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
-    print(f"{len(logical)} proofs checked, {sum('logicalAxioms' in r for r in decls.values())} named proofs")
+    print(f"{checked} proofs checked, {sum('logicalAxioms' in r for r in decls.values())} named proofs")
+
+
+def write_index(file, audit, before, snapshot):
+    rows, logical = read_rows(file), logical_index(audit)
+    expected = {f"{layer}/{module}.lean" for layer in LAYERS for module in modules(layer)}
+    save(before, index(rows, logical, list(results.records()), expected), len(logical), snapshot)
 
 
 def main():
@@ -205,9 +221,10 @@ def main():
     args = cli.parse_args()
     if bool(args.map_index) != bool(args.axioms):
         cli.error("Use --map-index and --axioms together")
+    snapshot = args.revision and pinned(args.revision)
     before = hashes()
     if args.map_index:
-        write_index(args.map_index, args.axioms, before, args.revision)
+        write_index(args.map_index, args.axioms, before, snapshot)
         return
     with tempfile.TemporaryDirectory() as directory:
         file, audit = Path(directory) / "map.jsonl", Path(directory) / "axioms.txt"
@@ -216,7 +233,7 @@ def main():
         with audit.open("w") as f:
             run("Audit", env={**os.environ, "LEAN_AXIOM_INDEX": "1"}, stdout=f)
         run("MapIndex", env={**os.environ, "MAP_OUTPUT": str(file)})
-        write_index(file, audit, before, args.revision)
+        write_index(file, audit, before, snapshot)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ def checked_proofs():
         raise SystemExit("Build the Lean index with python3 -B map/tools/leanindex.py first.")
     data = json.loads(path.read_text(encoding="utf-8"))
     if data["sources"] != leanindex.hashes():
-        raise SystemExit("Lean sources changed. Rebuild map/tools/decls.json before updating the essay.")
+        raise SystemExit("Lean sources changed. Run python3 -B map/tools/reindex.py before updating the essay.")
     return data
 
 
