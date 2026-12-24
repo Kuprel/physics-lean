@@ -41,7 +41,9 @@ structure Trial (F : Family H) where
   unit : ‖ψ‖ = 1
 
 /-- Electric charge and three angular momentum components on the
-prepared sector. The generators on the total space may be unbounded. -/
+prepared sector. The generators on the total space may be unbounded.
+The names are not tested. The conditions below only ask that the four
+operators vanish on every history, as the zero operator does. -/
 structure Charges (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
     (J : ℕ → Type) [∀ n, Fintype (J n)] where
   op : ∀ n, Option (Fin 3) → Total K (J n) →ₗ.[ℂ] Total K (J n)
@@ -343,7 +345,7 @@ def Correspondence (v : Trial S.F) : Prop :=
   let L := S.c.hbar * S.c.G
   let ε := S.F.tolerance v.k
   S.O.Reads S.D X.chart v.ψ X.stress ∧
-    S.O.Scalar S.D S.c.hbar L ε X.chart X.green v.ψ X.mean ∧
+    S.O.Scalar S.D S.c.hbar L ε (S.c.G * S.mass v.ψ) X.chart X.green v.ψ X.mean ∧
     S.O.Coupled S.D S.c.hbar L ε (S.c.G * S.mass v.ψ) X.chart X.green v.ψ X.mean X.stress ∧
     Einstein S.c.G S.c.hbar (S.mass v.ψ) ε X.chart X.stress
 

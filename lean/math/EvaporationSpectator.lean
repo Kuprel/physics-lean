@@ -471,23 +471,23 @@ theorem coupled (h : O.Coupled D ℏ L ε r X G ψ φ T) :
   simp only [stress]
   exact h f hf p hp i j
 
-theorem scalar (h : O.Scalar D ℏ L ε X G ψ φ) :
-    (probes O).Scalar (theory D) ℏ L ε X G (put b ψ) φ where
+theorem scalar (h : O.Scalar D ℏ L ε r X G ψ φ) :
+    (probes O).Scalar (theory D) ℏ L ε r X G (put b ψ) φ where
   noncommuting := h.noncommuting
   antisymmetric := h.antisymmetric
   moments l hl := by rw [moment]; exact h.moments l hl
   zero l hl := by
     simp only [state, ← map_sub, LinearIsometry.norm_map]
     exact h.zero l hl
-  product f g hf hg l hl := by
+  product f g l hl := by
     simp only [state, ← map_smul, ← map_sub, LinearIsometry.norm_map]
-    exact h.product f g hf hg l hl
-  shell f hf l hl := by
+    exact h.product f g l hl
+  shell f l hf hl := by
     simp only [state, ← map_sub, LinearIsometry.norm_map]
-    exact h.shell f hf l hl
-  regular f hf l hl := by
+    exact h.shell f l hf hl
+  regular f l hl := by
     simp only [moment]
-    exact h.regular f hf l hl
+    exact h.regular f l hl
   mean f hf := by
     simp only [moment]
     exact h.mean f hf
@@ -917,7 +917,8 @@ end Theory.EvaporationTag
 The same visible instruments act on the two orthogonal copies. Every
 polynomial in them has the same expectation on the two incident inputs.
 Thus the construction proving non-entailment for the weaker class is
-excluded by the incoming condition in the main problem.
+excluded by the incoming condition in the main problem. This closes the
+input side only. Idle degrees of freedom can still join the radiation.
 -/
 
 namespace Theory.EvaporationTag

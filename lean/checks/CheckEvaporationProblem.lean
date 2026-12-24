@@ -11,8 +11,9 @@ import math.UnsolvedTargets
 /-!
 # Audit of the evaporation question
 
-The target and the counterexample are propositions about a fixed input.
-These equivalences reduce each one to physical and regulated tests.
+`evaporationFromCollapse` and `evaporationCounterexample` speak about one
+fixed experiment. U22 asks whether some experiment meets the first. These
+equivalences reduce the statements to physical and regulated tests.
 No realization of either side is claimed.
 -/
 
@@ -42,6 +43,11 @@ theorem incompatible (hr : UnsolvedTargets.evaporationFromCollapse S)
 theorem alternatives : EvaporationStatement.Ready S ↔
     UnsolvedTargets.evaporationFromCollapse S ∨ UnsolvedTargets.evaporationCounterexample S :=
   EvaporationStatement.answers
+
+theorem possible : UnsolvedTargets.evaporationPossible ↔
+    ∃ E : Experiment, Calibrated E.setup ∧ EnergyTight E.setup ∧ PositiveTests E.setup := by
+  simp only [UnsolvedTargets.evaporationPossible, EvaporationStatement.Possible,
+    EvaporationStatement.positive_tests]
 
 theorem forced :
     UnsolvedTargets.evaporationForced ↔
@@ -318,6 +324,7 @@ run_cmd do
   let mut thms : Nat := 0
   let mut names := #[``UnsolvedTargets.evaporationFromCollapse,
     ``UnsolvedTargets.evaporationCounterexample, ``EvaporationProblemChecks.recovery,
+    ``UnsolvedTargets.evaporationPossible, ``EvaporationProblemChecks.possible,
     ``UnsolvedTargets.evaporationForced, ``UnsolvedTargets.evaporationCountermodel,
     ``EvaporationProblemChecks.forced, ``EvaporationProblemChecks.countermodel,
     ``EvaporationProblemChecks.counterexample, ``EvaporationProblemChecks.incompatible,

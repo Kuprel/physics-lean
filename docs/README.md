@@ -170,8 +170,8 @@ cover Yang–Mills theory, the AdS/CFT correspondence and gravitational
 concentration. Lean checks that each question is well formed. Twelve (U1–U3,
 U5, U8, U9, U11–U13, U15, U22 and U32) are complete propositions. The other
 nineteen are conditions on data that a solution must construct first. Separate
-checks supply the Wilson definitions for U18 and U24–U27. As written, the
-conditions of U22 [exclude every model](../todo.txt). All 31 questions remain open.
+checks supply the Wilson definitions for U18 and U24–U27. All 31
+questions remain open.
 
 [U6](../lean/physics/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site

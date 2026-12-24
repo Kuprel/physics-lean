@@ -341,9 +341,10 @@ end Theory.EvaporationGeometry
 The same fixed probes are used on every collapse state. In a regular
 chart the scalar field is tested in Weyl form, with phases computed from
 retarded and advanced solutions of the massless wave equation. Test the
-relations on the entire orbit of a state under finite products of field
-operators. The stress probe must also give the scalar stress response to
-coherent displacements. All limits here are at fixed physical coordinates.
+relations on every state reached by a few weak field operators, with one
+bound on their total strength and one time window. The stress probe must
+also give the scalar stress response to coherent displacements. All limits
+here are at fixed physical coordinates.
 -/
 
 namespace Theory.EvaporationField
@@ -449,38 +450,65 @@ The allowed wave number in Planck units is at most √ε. -/
 def Low (X : Chart) (L ε : ℝ) (f : Field) : Prop :=
   X.Test f ∧ L * (∫ p : Event, ∑ i, (smoothD 4 i f).val p ^ 2) ≤ ε * ∫ p : Event, f.val p ^ 2
 
-def Supported (X : Chart) (L ε : ℝ) (l : List Field) := ∀ f ∈ l, Low X L ε f
+/-- The spatial L² norm of a source, integrated over coordinate time.
+In flat space the wave sent out by the source ħ f carries energy at most
+ħ² impulse²/2. -/
+def impulse (f : Field) : ℝ :=
+  ∫ t : ℝ, Real.sqrt (∫ y : Spatial, f.val (event t y) ^ 2)
+
+/-- A word of low-energy tests that are weak together and close in time. In
+flat space all the waves that they send out carry less than ε Planck
+energies. With no bound on the strength the relations below would fix the
+light cones for good and contradict the loss of mass. The time r is the
+light-crossing time G M of the hole. Much later, a pulse that fell in has
+moved the horizon and changed the waves that leave near it, so the relations
+of one fixed chart need not hold. -/
+def Supported (X : Chart) (ℏ L ε r : ℝ) (l : List Field) : Prop :=
+  (∀ f ∈ l, Low X L ε f) ∧ Real.sqrt L * (ℏ * (l.map impulse).sum ^ 2) ≤ ε ∧
+    ∃ t : ℝ, ∀ f ∈ l, ∀ p ∈ tsupport f.val, |p 0 - t| ≤ r
+
+theorem Supported.swap {X : Chart} {ℏ L ε r : ℝ} {f g : Field} {l : List Field}
+    (h : Supported X ℏ L ε r (f :: g :: l)) : Supported X ℏ L ε r (g :: f :: l) := by
+  obtain ⟨h,k,t,ht⟩ := h
+  simp only [List.map_cons,List.sum_cons] at k
+  refine ⟨fun a ha => h a (by simpa only [List.mem_cons,or_left_comm] using ha),?_,
+    t,fun a ha => ht a (by simpa only [List.mem_cons,or_left_comm] using ha)⟩
+  simpa only [List.map_cons,List.sum_cons,add_left_comm] using k
 
 /-- Regularity and the Weyl relations in the continuum. They are tested
-on every displaced state, including the empty word. -/
-structure Scalar (ℏ L ε : ℝ) (X : Chart) (G : Propagator X) (ψ : H) (φ : Field) : Prop where
-  noncommuting : ∃ f g, Low X L ε f ∧ Low X L ε g ∧
+with weak pulses on every state displaced by weak pulses, including the
+empty word. -/
+structure Scalar (ℏ L ε r : ℝ) (X : Chart) (G : Propagator X) (ψ : H) (φ : Field) : Prop where
+  noncommuting : ∃ f g, Supported X ℏ L ε r [f,g] ∧
     4 * ε < ‖G.phase ℏ f g - G.phase ℏ g f‖
   antisymmetric : ∀ f g, X.Test f → X.Test g → G.form f g = -G.form g f
-  moments : ∀ l, Supported X L ε l → Cauchy (map (O.characteristic D ψ l) atTop)
-  zero : ∀ l, Supported X L ε l → Tendsto (fun n =>
+  moments : ∀ l, Supported X ℏ L ε r l → Cauchy (map (O.characteristic D ψ l) atTop)
+  zero : ∀ l, Supported X ℏ L ε r l → Tendsto (fun n =>
     ‖O.state D ψ (0 :: l) n - O.state D ψ l n‖) atTop (𝓝 0)
-  product : ∀ f g, Low X L ε f → Low X L ε g → ∀ l, Supported X L ε l →
+  product : ∀ f g l, Supported X ℏ L ε r (f :: g :: l) →
     ∀ᶠ n in atTop, ‖O.state D ψ (f :: g :: l) n -
       G.phase ℏ f g • O.state D ψ ((f + g) :: l) n‖ ≤ ε
-  shell : ∀ f, Low X L ε f → ∀ l, Supported X L ε l →
+  shell : ∀ f l, X.Test f → Supported X ℏ L ε r (X.wave f :: l) →
     ∀ᶠ n in atTop, ‖O.state D ψ (X.wave f :: l) n - O.state D ψ l n‖ ≤ ε
-  regular : ∀ f, Low X L ε f → ∀ l, Supported X L ε l → Continuous (fun t : ℝ =>
-    (atTop : Filter ℕ).limUnder (O.characteristic D ψ (t • f :: l)))
-  mean : ∀ f, Low X L ε f → ∃ d : ℂ, HasDerivAt (fun t : ℝ =>
+  regular : ∀ f l, Supported X ℏ L ε r (f :: l) → ContinuousOn (fun t : ℝ =>
+    (atTop : Filter ℕ).limUnder (O.characteristic D ψ (t • f :: l))) (Set.Icc (-1) 1)
+  mean : ∀ f, Supported X ℏ L ε r [f] → ∃ d : ℂ, HasDerivAt (fun t : ℝ =>
     (atTop : Filter ℕ).limUnder (O.characteristic D ψ [t • f])) d 0 ∧
     ‖d - Complex.I * (smear X f φ : ℂ)‖ ≤ ε * ∫ p : Event, |f.val p|
   equation : ∀ p ∈ X.regular, (X.wave φ).val p = 0
 
 /-- The measured stress cannot be calibrated independently of the
 matter sector. A coherent excitation changes its expectation by the
-change in the classical stress of the one-point function. -/
-def Coupled (ℏ L ε scale : ℝ) (X : Chart) (G : Propagator X) (ψ : H) (φ : Field)
+change in the classical stress of the one-point function. The error may
+include a fraction ε of the stress already present, because the wave and
+the matter attract each other. -/
+def Coupled (ℏ L ε r : ℝ) (X : Chart) (G : Propagator X) (ψ : H) (φ : Field)
     (T : Tensor) : Prop :=
-  ∀ f, Low X L ε f → ∀ p ∈ X.regular, ∀ i j,
+  ∀ f, Supported X ℏ L ε r [f] → ∀ p ∈ X.regular, ∀ i j,
     let change := scalarStress X (φ - ℏ • G.causal f) p i j - scalarStress X φ p i j
     ∃ z : ℝ, Tendsto (O.stressAt D ψ [f] p i j) atTop (𝓝 (z : ℂ)) ∧
-      |z - (T i j).val p - change| ≤ ε * (|change| + ℏ / scale ^ 4)
+      |z - (T i j).val p - change| ≤
+        ε * (|change| + (∑ a, ∑ b, |(T a b).val p|) + ℏ / r ^ 4)
 
 /-- Read both sides of the gravitational field equation in the same
 microscopic history. -/
@@ -490,17 +518,18 @@ def Reads (X : Chart) (ψ : H) (T : Tensor) : Prop :=
       (𝓝 ((X.g i j).val p : ℂ)) ∧
     Tendsto (O.stressAt D ψ [] p i j) atTop (𝓝 ((T i j).val p : ℂ))
 
-variable {O D} {ℏ L ε : ℝ} {X : Chart} {G : Propagator X} {ψ : H} {φ : Field}
+variable {O D} {ℏ L ε r : ℝ} {X : Chart} {G : Propagator X} {ψ : H} {φ : Field}
 
-theorem Scalar.locality (h : O.Scalar D ℏ L ε X G ψ φ) {f g : Field}
-    (hf : Low X L ε f) (hg : Low X L ε g) (hs : X.Spacelike f g)
-    {l : List Field} (hl : Supported X L ε l) :
+theorem Scalar.locality (h : O.Scalar D ℏ L ε r X G ψ φ) {f g : Field} {l : List Field}
+    (hl : Supported X ℏ L ε r (f :: g :: l)) (hs : X.Spacelike f g) :
     ∀ᶠ n in atTop, ‖O.state D ψ (f :: g :: l) n - O.state D ψ (g :: f :: l) n‖ ≤ 2 * ε := by
   have hr : X.Spacelike g f := fun y hy x hx => (hs x hx y hy).symm
-  have h₁ := h.product f g hf hg l hl
-  have h₂ := h.product g f hg hf l hl
-  rw [G.local_phase ℏ f g hf.1 hg.1 hs] at h₁
-  rw [G.local_phase ℏ g f hg.1 hf.1 hr, add_comm g f] at h₂
+  have hf := (hl.1 f (by simp)).1
+  have hg := (hl.1 g (by simp)).1
+  have h₁ := h.product f g l hl
+  have h₂ := h.product g f l hl.swap
+  rw [G.local_phase ℏ f g hf hg hs] at h₁
+  rw [G.local_phase ℏ g f hg hf hr, add_comm g f] at h₂
   filter_upwards [h₁, h₂] with n hn hm
   rw [two_mul, ← dist_eq_norm]
   rw [← dist_eq_norm] at hn hm
@@ -508,15 +537,14 @@ theorem Scalar.locality (h : O.Scalar D ℏ L ε X G ψ φ) {f g : Field}
 
 /-- An effective commutator is required to be resolvable above the
 error budget. This implies a nonzero commutator in the actual histories. -/
-theorem Scalar.quantum (h : O.Scalar D ℏ L ε X G ψ φ) (hψ : ‖ψ‖ = 1) :
-    ∃ f g, Low X L ε f ∧ Low X L ε g ∧
+theorem Scalar.quantum (h : O.Scalar D ℏ L ε r X G ψ φ) (hψ : ‖ψ‖ = 1) :
+    ∃ f g, Supported X ℏ L ε r [f,g] ∧
       ∀ᶠ n in atTop, 2 * ε < ‖O.state D ψ [f,g] n - O.state D ψ [g,f] n‖ := by
-  obtain ⟨f,g,hf,hg,he⟩ := h.noncommuting
-  refine ⟨f,g,hf,hg,?_⟩
-  have hl : Supported X L ε [] := by simp [Supported]
-  have h₂ := h.product g f hg hf [] hl
+  obtain ⟨f,g,hl,he⟩ := h.noncommuting
+  refine ⟨f,g,hl,?_⟩
+  have h₂ := h.product g f [] hl.swap
   rw [add_comm g f] at h₂
-  filter_upwards [h.product f g hf hg [] hl, h₂] with n ha hb
+  filter_upwards [h.product f g [] hl, h₂] with n ha hb
   let x := O.state D ψ [f,g] n
   let y := O.state D ψ [g,f] n
   let z := O.state D ψ [f+g] n

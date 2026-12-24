@@ -775,14 +775,19 @@ def evaporationCounterexample {H K : Type} [NormedAddCommGroup H] [InnerProductS
     {J : ℕ → Type} [∀ n, Fintype (J n)] (S : EvaporationCollapse.Setup H K J) : Prop :=
   EvaporationStatement.Negative S
 
--- As written, the conditions exclude every model, because they ask for the free-field relations of arbitrarily strong
--- test fields. The three statements are thus false and say nothing about black holes. The physical question is open.
+-- Some qualifying model returns the entire state in its radiation. It is
+-- not known whether any model qualifies.
 -- U22 black-hole-evaporation-unitarity
+def evaporationPossible : Prop := EvaporationStatement.Possible
+
+-- The same claim for every qualifying model is false, by a proof on paper.
+-- Idle degrees of freedom of zero energy can be added to the radiation of
+-- any qualifying model and leave it mixed (`EvaporationStatement`).
 def evaporationForced : Prop := EvaporationStatement.Forced
 
 def evaporationCountermodel : Prop := EvaporationStatement.Countermodel
 
--- Existence must be established independently of either verdict. A negative answer requires a qualifying countermodel.
+-- Some model qualifies. By the same proof on paper a countermodel then exists as well.
 def evaporationRealizable : Prop := EvaporationStatement.Realizable
 
 /-! ## Exact bulk–boundary equivalence

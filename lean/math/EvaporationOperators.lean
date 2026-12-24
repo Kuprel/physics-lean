@@ -225,7 +225,9 @@ noncomputable section
 abbrev Total (K J : Type) [NormedAddCommGroup K] := Joint (Option J) K
 
 /-- A detector of localized residual objects, plus the energy of every
-inaccessible outcome. Zero energy labels are deliberately permitted. -/
+inaccessible outcome. Zero energy labels are deliberately permitted.
+The set of localized labels can be empty. No condition asks the detector
+to respond to an object that is present. -/
 structure Detector (J : Type) where
   cost : J → ℝ
   nonneg : ∀ j, 0 ≤ cost j

@@ -179,25 +179,25 @@ U21: cosmological-horizon
   such model satisfies log W ≤ π/(GℏH²).
 
 U22: black-hole-evaporation-unitarity
-  Does black-hole radiation preserve the full quantum state of infalling matter?
+  Can black-hole radiation preserve the full quantum state of infalling matter?
   Let 𝓔 consist of the models E satisfying EvaporationStatement.Ready E.setup
   in lean/math/EvaporationStatement.lean. This requires independent source and
   detector calibration, the low-energy Einstein limit, Hawking flux with greybody
-  factors, mass loss and controlled limits for probability and energy.
-  As written, these Lean conditions exclude every model, because they ask for the
-  free-field relations of arbitrarily strong test fields. The three Lean statements
-  of this question are false for that reason and say nothing about black holes.
-  The physical question is open.
-  Correct the conditions, then prove 𝓔 ≠ ∅. For E ∈ 𝓔, remove the cutoff before
-  taking the late-time limit.
+  factors, mass loss and controlled limits for probability and energy. It is not
+  known whether 𝓔 is empty. For E ∈ 𝓔, remove the cutoff before taking the
+  late-time limit.
   Let Φ be the resulting channel from states on the collapse space H to states
   on the radiation space K of the original asymptotic region, including soft
   modes. Let p(ψ) be the limiting remnant probability for input ψ.
-  Prove or disprove that every E ∈ 𝓔 satisfies p(ψ) = 0 for all unit ψ ∈ H
+  Prove or disprove that some E ∈ 𝓔 satisfies p(ψ) = 0 for all unit ψ ∈ H
   and admits a single linear isometry V : H → K such that
     V U_in(t) = U_out(t) V  for all time translations t ∈ ℝ,
     (Φ ⊗ id_R)(ρ) = (V ⊗ I_R)ρ(V† ⊗ I_R)
   for every finite-dimensional reference R and every density operator ρ on H ⊗ R.
+  Unless 𝓔 is empty, some E ∈ 𝓔 fails. By a proof on paper, idle degrees of
+  freedom of zero energy can be added to the radiation and leave it mixed. Such a
+  model need not lose any information. A model that succeeds may in turn return
+  part of the state in idle degrees of freedom of K.
 
 U23: exact-ads-cft
   For each finite N ≥ 2 at matched couplings, the independently constructed

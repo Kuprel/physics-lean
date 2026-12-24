@@ -4,10 +4,21 @@ import math.EvaporationQuestion
 /-!
 # The physical evaporation targets
 
-The source, the meaning of a localized detection and the radiation
-readout must be calibrated independently of the recovery claim. The
-same requirements apply on both sides. The polynomial visibility
-condition is now a consequence of the source calibration.
+The source, the localized detector and the radiation readout must be
+calibrated independently of the recovery claim. The same requirements
+apply on both sides. The polynomial visibility condition is now a
+consequence of the source calibration.
+
+It is not known whether any experiment meets the requirements. `Possible`
+is the target U22. By a proof on paper, every experiment that is `Ready`
+gives one that is `Ready` and `Negative`. Add qubits of zero energy to K and
+to the hidden labels, and entangle them on all states of K orthogonal to the
+vacuum. Transform the probes, the charges and the total Hamiltonian in the
+same way. Every requirement still holds. So `Realizable` implies
+`Countermodel`, and `Forced` is false. Such a countermodel need not lose any
+information. A `Positive` experiment may in turn return part of the state in
+idle states of zero energy in K, because no requirement ties them to the
+probes.
 -/
 
 namespace Theory.EvaporationStatement

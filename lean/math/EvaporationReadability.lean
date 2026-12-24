@@ -178,8 +178,8 @@ theorem simulate (O : Probes K J) (a : Test) {s : ℝ} (ha : a.Far s) :
     exact ⟨.adjoint u,hu,fun n => by rw [Test.operator,Test.operator,h]⟩
 
 theorem scalar_change {P Q : Probes K J} (he : P.weyl = Q.weyl)
-    {D : Theory H K J} {X : Chart} {G : Propagator X} {ψ : H} {φ : Field} {ℏ L ε : ℝ}
-    (h : P.Scalar D ℏ L ε X G ψ φ) : Q.Scalar D ℏ L ε X G ψ φ := by
+    {D : Theory H K J} {X : Chart} {G : Propagator X} {ψ : H} {φ : Field} {ℏ L ε r : ℝ}
+    (h : P.Scalar D ℏ L ε r X G ψ φ) : Q.Scalar D ℏ L ε r X G ψ φ := by
   have hs : P.state D ψ = Q.state D ψ := by
     funext l n
     simp only [Probes.state,Probes.word,he]
