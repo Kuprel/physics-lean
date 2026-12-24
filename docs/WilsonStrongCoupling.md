@@ -367,10 +367,10 @@ For all \(\beta>0\) and \(1\le T\le R\):
 
 - \(1-W(R,T)\ge c\min(1,\lambda R(1+\log T))\) in dimension three;
 - \(1-W(R,T)\ge\frac cd\min(1,\lambda R)\) in every dimension \(d\ge4\);
-- \(W(R,T)^2\le\bigl(1+\frac{\lambda}{4(d-1)}\bigr)^{-T}\) in every dimension \(d\ge3\).
+- \(W(R,T)^2\le\bigl(1+\frac{\lambda}{4(d-1)}\bigr)^{-T}\) in every dimension \(d\ge3\), also for \(T>R\).
 
-So the static potential \(V(R)\) is at least \(\lambda/(16(d-1))\) at every distance. For \(d\ge4\) it is
-of order \(\lambda\) up to distances of order \(1/\lambda\).
+So for \(\lambda\le1/4\) the static potential \(V(R)\) is at least \(\lambda/(16(d-1))\) at every distance.
+For \(d\ge4\) it is of order \(\lambda\) up to distances of order \(1/\lambda\).
 
 The bounds for \(\sigma\) come from a theorem about a string that spreads over a box. Let
 \(250(d-1)(w+1)\lambda\le1\), and let the \((w+1)\times(w+1)\) loop satisfy
@@ -392,7 +392,8 @@ continuous unitary representation of dimension \(N\) and for every infinite-volu
   (`Limit.loop_log`, in the same file);
 - a combination of paths between two planes at distance \(R\) decays at least like
   \(e^{-\sigma RT}\) in the time \(T\), just as the straight path does (`Limit.charged_decay` in
-  [`WilsonCharges`](../lean/math/WilsonCharges.lean));
+  [`WilsonCharges`](../lean/math/WilsonCharges.lean) for one time step, `Limit.thick_decay` in
+  [`WilsonThick`](../lean/math/WilsonThick.lean) for any number);
 - the theorem about the box, with the constants given above (`Limit.tension_width` in
   [`WilsonBreadth`](../lean/math/WilsonBreadth.lean));
 - the bounds for \(\sigma\) in all dimensions, with explicit constants (`Limit.tension_dim` and

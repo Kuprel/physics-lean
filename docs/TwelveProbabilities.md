@@ -40,7 +40,7 @@ Write $x$ for the first phase, $y$ for the later phase, and $j$ for the later ga
 | Middle | 0.1666 | [0.240238, 0.240255] | [1199.975, 1200.025] | (9.997, 10.0018) |
 | Outer | 0.1615 | [0.234272, 0.234289] | [1309.69, 1309.76] | (10.6783, 10.6835) |
 
-The [forecast](../lean/physics/EventThreeReceivers.lean) applies to **every compatible realization** passing the first three input columns. It does not assume a common source radius or an energy inequality. The [existence proof](../lean/math/EventFiniteHalo.lean) supplies a concrete geometry in which these conditions hold. The three receiver radii in that construction are 19.5, 20 and 20.5. Each source radius may vary independently over $[6,8)$. This construction supplies a check against empty hypotheses. It is separate from the proof of the prediction.
+The [forecast](../lean/physics/EventThreeReceivers.lean) applies to **every compatible realization** passing the first three input columns. It does not assume a common source radius, or an energy inequality beyond the probe's [local bound](OneAxisSurvey.md#which-assumptions-remain). The [existence proof](../lean/physics/EventFiniteHalo.lean) supplies a concrete geometry in which these conditions hold. The three receiver radii in that construction are 19.5, 20 and 20.5. Each source radius may vary independently over $[6,8)$. This construction supplies a check against empty hypotheses. It is separate from the proof of the prediction.
 
 ## How the bounds work
 
@@ -70,7 +70,7 @@ The proof converts the squared sine interval into degree bounds by [trigonometri
 
 The [finite prediction theorem](../lean/math/EventTwelveProbabilities.lean) gives the following order of choices.
 
-1. Fix an admissible subject, a dense family of possible reference orbits, and any open neighborhood of the true triple $(r,W,\sin^2\alpha)$.
+1. Fix an admissible subject, a dense family of possible reference orbits with one common source radius, and any open neighborhood of the true triple $(r,W,\sin^2\alpha)$.
 2. There exist two reference stations, one on either side of the subject, and a box of intermediate quantities. The subject can be absent from the reference family.
 3. For every sufficiently late second gap, the three stations pass the [explicit check](../lean/math/EventFiniteBox.lean). Every compatible geometry giving those twelve entries has its subject triple in the requested neighborhood.
 4. For that choice there is a positive tolerance on the twelve entries within which the conclusion still holds. The [continuity proof](../lean/math/EventFiniteStable.lean) allows the tolerance to depend on the target, station selection and index.
@@ -79,7 +79,7 @@ This is a finite witness for an ideal survey. Finding adequate neighbors can req
 
 ## Logarithmic errors
 
-For an individual pair, let the true and reported natural logs of both entries differ by at most $e$. Each measured cosine can then be wrong by at most $e/\pi$. The [interval construction](../lean/math/EventFiniteErrors.lean) propagates that uncertainty through the inverse cosine and label. The [uncertain forecast](../lean/math/EventFiniteNoise.lean) requires each resulting interval to fit inside the corresponding input cuts. The [next audit](audits/finite-metric-2026-12-19.json) covers these two modules. The viewer uses an extra small numerical margin. A failed cut withholds the prediction.
+For an individual pair, let the true and reported natural logs of both entries differ by at most $e$. Each measured cosine can then be wrong by at most $e/\pi$. The [interval construction](../lean/math/EventFiniteErrors.lean) propagates that uncertainty through the inverse cosine and label. The [uncertain forecast](../lean/physics/EventFiniteNoise.lean) requires each resulting interval to fit inside the corresponding input cuts. The [next audit](audits/finite-metric-2026-12-19.json) covers these two modules. The viewer uses an extra small numerical margin. A failed cut withholds the prediction.
 
 ## Related work
 

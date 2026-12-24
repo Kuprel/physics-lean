@@ -158,7 +158,7 @@ $\tau$ and conformal time $\eta$. At scale $a$ use the sum of the
 two generator expectations divided by $4$ and $4a$, respectively.
 At fixed states, dividing by volume gives density and differentiating
 the energy with respect to volume gives minus the pressure.
-[These computations](../lean/math/CylinderStress.lean) agree exactly
+[These computations](../lean/physics/CylinderStress.lean) agree exactly
 with the [two-spin model](QuantumFeedback.md) at every time. The
 conversion between times and the calibrated response of a homogeneous
 expanding universe are supplied. This universe is separate from the
@@ -173,7 +173,7 @@ $247/625$ for the light clock at the second, force a rest return of
 the scale $19/3$ and the scalar curvature $1458/(6859\pi^2)$ at
 the second event.
 
-The [forecast and existence theorems](../lean/math/CylinderForecast.lean)
+The [forecast and existence theorems](../lean/physics/CylinderForecast.lean)
 include a nonzero tolerance. If the three inputs are each within
 $1/1000$ of those values, the fourth lies in $[594/625,608/625]$.
 Holding the scale at one gives at most $578/625$. The

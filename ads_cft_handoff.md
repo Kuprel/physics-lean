@@ -2167,7 +2167,7 @@ The row numbers are section 7 of `docs/U23Roadmap.md`. All of these proofs use o
   predicate `Infrared.evenExpansion`. The expansion is asymptotic.
 
 - **7ab. Branched covers without characters (done 2026-12-21).** `coverCount_eq`:
-  the number of (a, b, τ₁…τ_k) in S_n with a b a⁻¹ b⁻¹ τ₁⋯τ_k = 1 is n!·∑ content^k over the
+  the number of (a, b, τ₁…τ_k) in S_n, each τᵢ a transposition, with a b a⁻¹ b⁻¹ τ₁⋯τ_k = 1 is n!·∑ content^k over the
   diagrams with n boxes. The proof uses a trace on class functions, the cut-and-join identity with
   the Vandermonde product and the independence of power-sum products. `torusCorrection_eq_covers`
   reads the content term of row 7z as covers with two branch points. Tuples are counted, not maps.

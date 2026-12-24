@@ -266,7 +266,7 @@ the transfer operator and the probes, so Wilson's tables on $L$ links
 equal the flux tables with $L$ plaquettes per step. On a circle of fixed
 length, lattice spacing $a$ gives $L\propto1/a$ links and $n\propto1/a$
 steps per letter, and $\beta=1/(g^2a^2)$. Then $Ln/\beta$ tends to $g^2$
-times the area between the probes, and Wilson's own tables converge to
+times the area covered by $n$ steps, and Wilson's own tables converge to
 the continuum theory with that $\tau$.
 
 This is the first case here in which the lattice limit is proved rather
@@ -298,7 +298,8 @@ and the transfer kernel is the
 $\sum_n e^{-(\theta'-\theta-2\pi n)^2/(2\tau)}$. Each term is $e^{-S}$
 for a classical solution, whose field strength is constant and whose
 total flux is $\theta'-\theta-2\pi n$. The sum runs over classical
-solutions instead of electric fluxes.
+solutions instead of electric fluxes. The Lean proof starts from this
+sum. That Brownian motion on the circle leads to it is a standard fact.
 
 The construction of row 7e turns this kernel by itself into a regulated
 theory, with the same Wilson-loop probes as the lattice theory. Every
@@ -321,7 +322,7 @@ solutions, which is the flux sum at $4\pi^2/\tau$. Small and large values
 of $g^2A$ are exchanged.
 
 This is a small instance of what stage 7 asks for: a theory written in
-gauge-theory variables and a theory of paths, built independently and
+gauge-theory variables and a sum over windings, built independently and
 related by an explicit unitary map. It is not a string theory, and the
 paths do not move in a higher-dimensional space. For U(N) at large N the
 analogous expansion of two-dimensional Yang–Mills theory is Gross and
@@ -607,8 +608,9 @@ is at most $e^{-t(|\lambda|+|\mu|)/4}$ whatever the value of $N$.
 At finite $N$ the U(N) sum couples the charge to the diagrams, because
 U(N) is $(\mathrm{U}(1)\times\mathrm{SU}(N))/\mathbb Z_N$ rather than a
 product. In the limit the coupling disappears: the U(N) limit is
-$\theta(t)$ times the SU(N) limit. The steps listed as not proved in
-the previous section remain open for SU(N).
+$\theta(t)$ times the SU(N) limit. For SU(N) the
+[corrections](#corrections-on-the-torus) in $1/N$ follow below. The sphere
+and the derivation of Migdal's formula from the lattice remain open.
 
 The [SU(N) checks](../lean/checks/CheckEuclideanWordSUStrings.lean)
 evaluate the Casimir of the fundamental, adjoint and determinant

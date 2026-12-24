@@ -31,7 +31,7 @@ $$
 
 where $M(x)=x(1-F(x))^2$, $Q=F-xA$ and $D=1-F-2xA$. If $u>L$, monotonicity of $xD(x)$ bounds $M(u)-M(L)$ by $uD(u)\log(u/L)$. Use $\log y\le0.368 y$ and $M(L)\le L$. When $u\le L$ we already have $M(u)\le L$. In either case $H_i\le L+(a_i+0.276/L)k$.
 
-At the stated precision [the estimates](../lean/math/EventAreaExample.lean) give $3.958<h<4.000641$. Density bounds and $0.03703\le A(p)\le0.03744$ yield [the angular ranges](../lean/math/EventTwoForecast.lean). The [six-clock estimate](../lean/math/EventSurveyPrecision.lean) uses interval bounds on tangent crossings with no pressure condition. Lean verifies [both degree conversions](../lean/math/EventAngularBands.lean), including 21.93°–22.48° for the exact six-clock inputs.
+At the stated precision [the estimates](../lean/physics/EventAreaExample.lean) give $3.958<h<4.000641$. Density bounds and $0.03703\le A(p)\le0.03744$ yield [the angular ranges](../lean/physics/EventTwoForecast.lean). The [six-clock estimate](../lean/physics/EventSurveyPrecision.lean) uses interval bounds on tangent crossings with no pressure condition. Lean verifies [both degree conversions](../lean/physics/EventAngularBands.lean), including [21.93°–22.48°](../lean/math/EventAngularBands.lean) for the exact six-clock inputs.
 
 ## A third laboratory using two comparisons
 
@@ -47,13 +47,13 @@ $$
 
 Thus $B=[c(Y)-c(X)-1]/2$ and, when $B\ne0$, $v=1+[1-c(X)]/B^2$. This calculation does not require a usable full transfer matrix.
 
-At $X=Y=\exp(-\pi\,2429/1944)\simeq0.01973474$ the [exact prediction](../lean/math/EventNormalCrossing.lean) is $B=-1/2$, $v=1/486$ and
+At $X=Y=\exp(-\pi\,2429/1944)\simeq0.01973474$ the [exact prediction](../lean/physics/EventNormalCrossing.lean) is $B=-1/2$, $v=1/486$ and
 
 $$
 Z=\exp\!\left[-\pi\left(1+\frac{(1/486)^2-1/486}{4}\right)\right]\simeq0.04328367 .
 $$
 
-This local identity follows from the oscillator alone. The two reference laboratories add a geometric prediction. With exact inputs the [third orbit](../lean/math/EventNormalInference.lean) has $r=9$, $a=1/729$, $q=2/3$, $\sin^2\alpha=3/13$ and angular radius 28.70°–28.72°. A positive duration realizing both comparisons exists. The [uncertain version](../lean/physics/EventNormalForecast.lean) gives the third row of the table. The [arrival experiment](FlashClocks.md) uses fresh probes at other endpoints to test propagation.
+This local identity follows from the oscillator alone. The two reference laboratories add a geometric prediction. With exact inputs the [third orbit](../lean/physics/EventNormalInference.lean) has $r=9$, $a=1/729$, $q=2/3$, $\sin^2\alpha=3/13$ and angular radius 28.70°–28.72°. A positive duration realizing both comparisons exists. The [uncertain version](../lean/physics/EventNormalForecast.lean) gives the third row of the table. The [arrival experiment](FlashClocks.md) uses fresh probes at other endpoints to test propagation.
 
 ## From raw tables to a certificate
 
@@ -81,7 +81,7 @@ $$
 
 [The spectral bound](../lean/math/EventSphericalEstimate.lean) gives $|\Delta a|\le e_K$ and $|\Delta q|\le2e_K/v$ even with different principal axes. The entire resulting interval for each coefficient must lie inside the chosen nominal window. A [certificate](../lean/math/EventMeasuredClock.lean) applies to every compatible underlying record in the stated log or absolute error model.
 
-One [sufficient budget](../lean/math/EventClockBudget.lean) for 40 parts per million around the trial coefficients is
+One [sufficient budget](../lean/physics/EventClockBudget.lean) for 40 parts per million around the trial coefficients is
 
 | Parameter | Required bound |
 |---|---:|

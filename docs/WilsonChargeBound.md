@@ -177,8 +177,8 @@ $$
 \operatorname{spec}(H)\cap(0,m/2)=\varnothing.
 $$
 
-The [rectangle](../lean/math/ChargeRectangle.lean),
-[exclusion](../lean/math/ChargeExclusion.lean) and
+The [rectangle](../lean/physics/ChargeRectangle.lean),
+[exclusion](../lean/physics/ChargeExclusion.lean) and
 [transfer](../lean/checks/CheckGapTransfer.lean) proofs leave open
 whether $m>0$. The [wall applications](../lean/checks/CheckGapWall.lean)
 give the resulting spectral intervals for four forms of a positive

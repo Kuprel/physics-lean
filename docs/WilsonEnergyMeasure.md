@@ -68,7 +68,7 @@ G(t)=\int_{[0,\infty)}\int_x^\infty
    \sqrt{E^2-x^2}\, e^{-tE}\,dE\,d\nu(x).
 $$
 
-This also proves uniqueness of ν. The derivative $(PF)'(t)=-tF(t)$
+This also proves [uniqueness of ν](../lean/physics/EnergyScalar.lean). The derivative $(PF)'(t)=-tF(t)$
 recovers each previous profile on the positive axis.
 
 Write m for M.energyRate. The existing Wilson slope result gives

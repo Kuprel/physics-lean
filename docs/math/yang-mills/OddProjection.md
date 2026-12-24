@@ -10,7 +10,7 @@ $$
 L_t(d)=C_t(0)-C_t(d),\qquad B_t=4L_t(1)-L_t(2).
 $$
 
-Write $m$ for the exponential decay rate of the centered axial energy pair. These statements are proved for any given matched model.
+Write $m$ for the exponential decay rate of the centered axial energy pair. The pair averages all vacuum sectors, and the physical Hamiltonian acts in [the selected one](../../WilsonChargeBound.md). These statements are proved for any given matched model.
 
 | Result | Conclusion |
 | --- | --- |

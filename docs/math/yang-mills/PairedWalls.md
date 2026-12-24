@@ -36,11 +36,11 @@ $$
 m\ \ge\ \delta=\frac{3}{20\,4^kD},\qquad
 \operatorname{spec}(H_{\rm phys})\cap\left(0,\frac{\delta}{8{,}000{,}000}\right)=\varnothing .
 $$
-Here $m$ is the energy decay rate. The spectral bound uses the existing [energy-to-spectrum implication](../../../lean/physics/yang-mills/CheckMassRate.lean). No value of $c$ has been established for the required refinements.
+Here $m$ is the decay rate of the energy pair, which averages all vacuum sectors, and $H_{\rm phys}$ acts in [the selected one](../../WilsonChargeBound.md). The spectral bound uses the existing [energy-to-spectrum implication](../../../lean/physics/yang-mills/CheckMassRate.lean). No value of $c$ has been established for the required refinements.
 
 ## How to detect nearly quadratic growth
 
-Write $Y$ for the centered axial energy pair and $h=-Y'''/Y''$. [`bendRate_limit`](../../../lean/physics/yang-mills/CheckBendRateValues.lean) gives $h(t)\to m$. There are arbitrarily late sampled times with $r h(r)\ge(19/20)(t+2)h(t)$ for every $r\ge t$. At these times the [weighted radial derivative](../../../lean/math/WilsonFluxDrop.lean) and [a common mean value point](../../../lean/math/WilsonBendRate.lean) give a [same-time negative response](../../../lean/math/yang-mills/CheckStrongCrossing.lean) at some $0<s<t+2$ with
+Write $Y$ for the centered axial energy pair and $h=-Y'''/Y''$. [`bendRate_limit`](../../../lean/physics/yang-mills/CheckBendRateValues.lean) gives $h(t)\to m$. There are arbitrarily late sampled times with $r h(r)\ge(19/20)(t+2)h(t)$ for every $r\ge t$. At these times the [weighted radial derivative](../../../lean/math/WilsonFluxDrop.lean) and [a common mean value point](../../../lean/math/WilsonBendRate.lean) give a [same-time negative response](../../../lean/physics/yang-mills/CheckStrongCrossingValues.lean) at some $0<s<t+2$ with
 $$
 \frac35 < \frac{s^2 h(t)}t < 12,\qquad R_n(s)<-\frac{V_n}{15000}.
 $$

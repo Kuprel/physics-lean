@@ -39,7 +39,7 @@ functions](../lean/math/ProductHarmonics.lean) have eigenvalues
 [latitude modes](../lean/math/LatitudeBasis.lean) are complete after absorbing
 the square root of the volume weight.
 
-[Diagonalization](../lean/math/ScalarMixing.lean) gives precisely two squared
+[Diagonalization](../lean/physics/ScalarMixing.lean) gives precisely two squared
 masses. [Normalizability](../lean/math/ScalarBranches.lean) within the chosen
 family fixes the falloff exponent.
 
@@ -49,7 +49,7 @@ family fixes the falloff exponent.
 | \(t\) | \((k+4)(k+8)\) | \(k+8\) | \(t\) | \(10(k+4)t\) |
 
 The \(k=2\) light field saturates the Breitenlohner–Freedman bound.
-The [solutions](../lean/math/CoupledWaves.lean) are functions of all ten
+The [solutions](../lean/physics/CoupledWaves.lean) are functions of all ten
 coordinates. Lean verifies both equations by differentiating them
 and [exhibits a point](../lean/math/NonzeroWaves.lean) where both fields are
 nonzero. The PDE claims concern the interior chart.
@@ -86,7 +86,7 @@ The [Klein–Gordon current](../lean/math/WaveCurrent.lean) integrated over
 \(x,y\) and averaged over \(\psi\) gives
 \(1/[2(k-1)(k+1)(k+2)]\). [Different charges](../lean/math/ChiralIntegrals.lean)
 are orthogonal. The other angular factors give \((2\pi)^5/4\).
-With the [coupling and kinetic factor](../lean/math/ChiralNormalization.lean)
+With the [coupling and kinetic factor](../lean/physics/ChiralNormalization.lean)
 from [equations (3.16) and (3.23)](https://arxiv.org/abs/hep-th/9806074)
 the squared norm is \(16N^2 k/(k+1)^2\). The spherical harmonic norm
 is already included in the integral.

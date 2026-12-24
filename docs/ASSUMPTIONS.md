@@ -29,7 +29,7 @@ uses trace weights and joint matrix tables. Its
 apply P5 to that same family in every positive dimension. The
 [clock and CHSH examples](../lean/physics/MatrixApplications.lean) apply P11
 to a rotating qubit and P14 to noisy singlets. These examples establish
-that the listed assumptions can hold together. The general theorems
+that A1–A20 and A23 can hold together. The general theorems
 remain conditional on the laws of the laboratory under consideration.
 
 The number of laws used does not measure their strength. A20 equates
@@ -115,9 +115,13 @@ extend an existing device by inserting one untouched bit in that position.
 |---|---|---|
 | [Second-port action](../lean/physics/Axioms.lean) | A14 with the first of two bits idle | `IdlePair.second` reads the tensor table in the opposite order. The first bit stays fixed while the device acts on the second. This is the second placement specialized to two bits. |
 | [Pair routing](../lean/physics/IdlePlacement.lean) | An actual two-bit device, compatible axes and A14 above two bits | `WiderIdle.implemented` builds its action between the first and any chosen partner. Insert idle bits before the partner to move it to its target. Append any remaining bits afterwards. |
-| [P1 and P3](../lean/physics/OperationalRegisters.lean) | Pure-product tests at width two, consistent partner axes and both placements at larger widths | P1 recovers the register states and unitary gates. P3 adds the tests using A2 and A3. |
+| [P1 and P3](../lean/physics/OperationalRegisters.lean) | Pure-product tests at width two, consistent partner axes and both placements at larger widths | P1 recovers the register states and unitary gates. P3 adds the tests using A2, A3 and mixing of tests. |
 | [P6, P8 and P9](../lean/physics/FiniteQubit.lean) | Only the two-bit instance `IdlePair` | The bit and pair proofs use 12, 12 and 14 numbered laws respectively. |
 | [P5](../lean/physics/NormalizedReconstruction.lean) and [P11](../lean/physics/SchrodingerEvolution.lean) | `IdleSlots` at each width | The pair group is implemented by the measured controls. The [detector proof](../lean/physics/FiniteRecords.lean) calls P1. P5 references A1–A19. P11 adds A20 and A23. |
+
+The numbers 12, 12 and 14 count the laws that the statements name. P1, P6, P8
+and P9 also assume A1 and A9–A11, and P3 also assumes A1, A9 and A11, inside a
+laboratory record or in weighted form.
 
 The [pure induction](../lean/math/IdleProducts.lean) acts on product inputs and
 uses [the two-bit implementation](../lean/math/PairImplementation.lean) as its

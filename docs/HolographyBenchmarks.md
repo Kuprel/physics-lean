@@ -15,7 +15,7 @@ establish priority.
 | [Droplet moment thresholds](../lean/math/DropletDichotomy.lean) | The first failure with any number of readings occurs at rank 7. The first failure with two occurs at rank 26. | Strongest paper candidate. The later [minimum theorem](../lean/math/DropletMinimal.lean) determines the answer at every rank and [four readings](../lean/math/DropletFourNoise.lean) tolerate independent errors. |
 | [Moving clock density](../lean/math/JacobiAmbiguity.lean) | The optimal worst-case error has order $h+\varepsilon/h^2$ for two scalar Jacobi channels, unknown sampling times and bounded Lipschitz curvature. | Worth pursuing. A time change produces indistinguishable data even at zero noise. Earlier [clock compasses](https://arxiv.org/abs/2006.09716) use a different observation model. [Optimal differentiation](https://arxiv.org/abs/2609.15564) puts the rate itself in context. |
 | [Three constant recovery](../lean/physics/ThreeConstantRecovery.lean) | Six fringes at three unknown events control the sum of the errors of three parameters linearly, uniformly over the stated compact set. | Interesting stability statement. Its relevance depends on the evolution law, mixing fractions and timing windows. Compare the different data in [cosmic chronometer studies](https://arxiv.org/abs/2011.11645). |
-| [Three returns](../lean/math/ThreeReturnClock.lean) | Three lags fix the exponent, radius parameter and step on the stated branch. Two can coincide at distinct exponents. | A good paired result with the common-shell experiment. |
+| [Three returns](../lean/physics/ThreeReturnClock.lean) | Three lags fix the exponent, radius parameter and step on the stated branch. Two can coincide at distinct exponents. | A good paired result with the common-shell experiment. |
 | [Six states](../lean/math/SixStateGeometry.lean) | Six distinct directions in four dimensions fix the exponent and distances. Five can fail. The [simplex argument](../lean/math/ShellSimplex.lean) works in general dimension. | The sharp protocol is the most interesting part. The mathematical rigidity follows closely from a known distance transformation. |
 | [Scalar resolution](../lean/math/ScalarOptimum.lean) | Given an exact reference, the adjacent signal gap determines the tolerable error and has a unique maximizing separation. | Useful complement to the finite inverse problem. |
 | [Finite height](../lean/math/RadialResolution.lean) | For $h^2\ge M$ the squared ratio has remainder at most $2M^2/h^4$, with the stated budget on signed products. | The explicit error budget is useful. Individual windows are rescaled Tricomi functions with [known integrals](https://dlmf.nist.gov/13.4) and [asymptotics](https://dlmf.nist.gov/13.7). |
@@ -33,7 +33,8 @@ strictly negative for every nonzero vector of coefficients summing to
 zero. A Euclidean realization would therefore have affinely independent
 points. This explains the obstruction to $m+2$ points in dimension $m$.
 The [cylinder application](../lean/math/CylinderInference.lean) also
-specifies the physical packet assumptions and the weaker protocols that fail.
+specifies the physical packet assumptions and the weaker protocols that fail,
+five positions and [two returns](../lean/physics/CylinderInference.lean).
 
 ## What the droplet theorem rules out
 

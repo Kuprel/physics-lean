@@ -195,7 +195,7 @@ Neighboring slopes give tighter location bounds with exact data, while
 division by small slope differences can amplify measurement errors.
 For the six nominal records above, let every slope, intercept and
 $S_B$ vary independently by up to one part in 25,000. The
-[interval calculation](../lean/math/EventSurveyPrecision.lean) still
+[interval calculation](../lean/physics/EventSurveyPrecision.lean) still
 rules out an angle of 23° at E. The [raw table conditions](ClockForecast.md)
 give one way to verify these tolerances for a trial solution.
 

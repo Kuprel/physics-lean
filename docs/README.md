@@ -7,7 +7,7 @@ its own modules through `All.lean`. The shared namespace is `Theory`.
 The [project roadmap](../refactor-plan.md) links the main results. The
 [relational geometry roadmap](RelationalRoadmap.md) includes an
 [interactive clock and shadow calculation](../relational/ClocksLight.html), the [clock-only inverse theorem](ClocksOnly.md), the
-[one-axis prediction](OneAxisSurvey.md) and an [interactive three-receiver test](../relational/OrbitSurvey.html#three) with [twelve probabilities](TwelveProbabilities.md). [Longer runs](FiniteMetric.md) also constrain the radial coefficient. [Matter from clock readings](FiniteMatter.md) compares the density at one point with the mean over a shell. [Crossing probes](CrossingProbes.md) recover the point density from launch limits. [Schwarzschild entropy](OrbitEntropy.md) gives the quarter coefficient under an explicit wave comparison. In [quantum feedback](QuantumFeedback.md) two quantum clocks drive the expansion that relates them, and three of their return probabilities predict a fourth. Under any natural local response, the fourth return also fixes the vacuum term and the coupling, a third event separates the curvature, and seven readings predict an eighth. With inputs known only to within 1/1000, a fourth return outside 594/625 to 608/625 still gives the sign of the vacuum term, or under the calibrated response that of the curvature, and a later event reads the vacuum term about a hundred times more finely. For a small vacuum term the fourth return also gives an explicit interval for it and, in flat space, a window for the sixth return that tests flatness. In curved space the readings put the vacuum term, the curvature and the coupling in explicit intervals, the side of that window gives the sign of the curvature, and a second window detects a vacuum term and gives its sign. An [interactive example](../relational/QuantumFeedback.html) draws the region the proofs allow.
+[one-axis prediction](OneAxisSurvey.md) and an [interactive three-receiver test](../relational/OrbitSurvey.html#three) with [twelve probabilities](TwelveProbabilities.md). [Longer runs](FiniteMetric.md) also constrain the radial coefficient. [Matter from clock readings](FiniteMatter.md) compares the density at one point with the mean over a shell. [Crossing probes](CrossingProbes.md) recover the point density from launch limits. [Schwarzschild entropy](OrbitEntropy.md) gives the quarter coefficient under an explicit wave comparison. In [quantum feedback](QuantumFeedback.md) two quantum clocks drive the expansion that relates them, and three of their return probabilities predict a fourth. Under any natural local response, the fourth return also fixes the vacuum term and the coupling in flat space, a third event separates the curvature, and seven readings predict an eighth. With inputs known only to within 1/1000, a fourth return outside 594/625 to 608/625 still gives the sign of the vacuum term in flat space, or under the calibrated response that of the curvature. A later event gives these signs too, and in a numerical integration it detects a vacuum term about a hundred times smaller. For a small vacuum term in flat space the fourth return also gives an explicit interval for it and a window for the sixth return that tests flatness. In curved space the readings put the vacuum term, the curvature and the coupling in explicit intervals, the side of that window gives the sign of the curvature, and a second window detects a vacuum term and gives its sign. An [interactive example](../relational/QuantumFeedback.html) draws the region the proofs allow.
 The [U23 roadmap](U23Roadmap.md) tracks the separate AdS/CFT project.
 Keep research notes under `docs/` and interactive examples outside the
 Lean project.
@@ -31,8 +31,8 @@ For a smaller build, select a module such as `lake build math.SchrodingerPDE`.
 Add new foundation modules to the corresponding `All.lean`. Keep the imports
 in alphabetical order.
 
-[AuditMath](../lean/checks/AuditMath.lean) checks coverage of the math directory,
-the import graph and the logical axioms of all mathematical declarations.
+[AuditMath](../lean/checks/AuditMath.lean) checks coverage of the top level of the
+math directory, the import graph and the logical axioms of all declarations there.
 It also rejects named, parameter-free scalar definitions, including private ones.
 [Audit](../lean/checks/Audit.lean) checks the two foundations together.
 [CheckAssumptionReadings](../lean/checks/CheckAssumptionReadings.lean) checks the
@@ -51,13 +51,29 @@ The release script lists every failed check at the end. It leaves out the
 checks that import the public Wilson definitions, because Lake does not
 build those. Run them with
 `python3 checks/check_wilson_frontier.py /path/to/checkout`. If a new check
-fits neither script, the release stops and names it.
+fits neither script, the release stops and names it. The audits and the
+source digest cover the top level of `math` and `physics`. The subfolders are
+[separate builds](#questions-and-separate-builds). The release lists their Lean
+files in `subfolders.txt` in the output directory.
 
 The [argument check](../lean/checks/CheckResultArguments.lean) inspects compiled
 proof terms even where the file disables Lean’s unused-variable warning.
 It reports unused explicit named parameters and missing theorems. A proof
 can still pass a redundant assumption to a helper. The check cannot
 establish that an assumption is necessary or that it has a model.
+
+With the option `debug.skipKernelTC` Lean stores a declaration that its kernel
+has not checked, and no report of axioms shows this. The release refuses a
+source that sets the option. To send the declarations of a compiled module
+through the kernel again, replay it:
+
+```sh
+lake env leanchecker math.SchrodingerPDE
+```
+
+`leanchecker` comes with Lean. A name also selects the modules below it, so
+`math physics` replays every compiled module of the two directories. The
+release does not run it.
 
 ## Read a dependency
 
@@ -81,9 +97,11 @@ registered declaration. A model supplies specified inputs. A restricted
 case or an obstruction leaves the full question open. Absence of a row
 means that no supporting proof is indexed here.
 
-An M result uses only mathematical inputs. A P result uses at least one
-physical law or constant. The map excludes every result referring to an
-experimental condition, even through a helper or definition. See the
+An M result refers to no physics axiom, experimental condition or physical
+constant. A P result uses at least one physical law or constant. The map
+excludes every result that refers to an experimental condition by name, even
+through a helper or definition. P58 spells out E20 instead of naming it, P63
+spells out E116–E118 and E122, and P64 spells out E24 and E25. See the
 [map checks](../refactor-plan.md#proof-map) for how to reproduce this selection.
 
 [General laws](../lean/physics/Axioms.lean) apply across the specified class of
@@ -134,7 +152,7 @@ with explicit hypotheses on the models.
 
 The [finite measurement benchmarks](../lean/math/HolographyBenchmarks.lean)
 cover the [singlet correction](../lean/math/SingletFourPoint.lean),
-[scalar resolution](../lean/math/ScalarOptimum.lean), [three clock returns](../lean/math/ThreeReturnClock.lean),
+[scalar resolution](../lean/math/ScalarOptimum.lean), [three clock returns](../lean/physics/ThreeReturnClock.lean),
 [six-state geometry](../lean/math/SixStateGeometry.lean), [moment thresholds](../lean/math/DropletThreshold.lean),
 [finite-height resolution](../lean/math/RadialResolution.lean), [moving clocks](../lean/math/JacobiAmbiguity.lean)
 and [recovery of three constants](../lean/physics/ThreeConstantRecovery.lean).
@@ -146,18 +164,22 @@ results with earlier work and links to the stronger rank classification.
 
 Of the [31 open questions](../todo.txt), U13, U16, U19, U30 and U31 use fixed
 values in [physics/UnsolvedTargets.lean](../lean/physics/UnsolvedTargets.lean).
-The other 26 statements and the shared definitions live in
+The other 26 and the shared definitions live in
 [math/UnsolvedTargets.lean](../lean/math/UnsolvedTargets.lean). U24–U32
 cover Yang–Mills theory, the AdS/CFT correspondence and gravitational
-concentration. Lean checks each statement as a proposition. Constructing
-the specified models and proving the claims remain open.
+concentration. Lean checks that each question is well formed. Twelve (U1–U3,
+U5, U8, U9, U11–U13, U15, U22 and U32) are complete propositions. The other
+nineteen are conditions on data that a solution must construct first. Separate
+checks supply the Wilson definitions for U18 and U24–U27. As written, the
+conditions of U22 [exclude every model](../todo.txt). All 31 questions remain open.
 
 [U6](../lean/physics/KitaevStrict.lean) proves the bounds on supersymmetry
 restoration for the Kitaev chain. The limiting ground energy per site
 first vanishes strictly between $0.457$ and $1/2-\varepsilon$ with
 $\varepsilon=10^{-6}$ and [vanishes on $[1/2-\varepsilon,1/2]$](../lean/physics/KitaevRestoration.lean#L532-L538).
 Run `lake build physics.KitaevStrict` to check U6, including the integer
-certificates. The [proof notes](KitaevLimit.md) describe the stronger
+certificates. Whether the chain has a single transition, between $0.46$ and
+$0.47$, remains open. The [proof notes](KitaevLimit.md) describe this stronger
 conjecture and an independent Python check.
 
 Two mathematical projects have separate dependencies. The interval area

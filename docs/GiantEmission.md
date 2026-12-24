@@ -84,7 +84,7 @@ dependence. At zero initial phase the [mode value](../lean/math/D3ModeValue.lean
 is \((1-a)^{q/2}\), using the explicit separated solution at the
 coordinate endpoint. The matrix limit is the signed
 [mode value divided by \(\sqrt q\)](../lean/math/D3ProbeLimit.lean).
-With the [quadratic action normalization](../lean/math/ChiralNormalization.lean)
+With the [quadratic action normalization](../lean/physics/ChiralNormalization.lean)
 this factor becomes \(4N/(q+1)\) times the value of the normalized mode.
 The comparison does not derive an interaction vertex, its boundary terms,
 or an extension to the full type IIB theory.

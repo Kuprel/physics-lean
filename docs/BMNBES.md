@@ -4,7 +4,7 @@ A calculation with three local interactions on a ring gives **336**
 for the cubic energy coefficient of the four-letter example. A phase
 designed to reproduce the string calculation gives **264** when used
 unchanged at weak coupling. [No constant multiplier](BMNThree.md)
-can pass both tests.
+between 0 and 1 can pass both tests.
 
 Lean now checks a single coupling-dependent scattering rule. The
 [Beisert, Eden and Staudacher phase](https://arxiv.org/pdf/hep-th/0610251)
@@ -20,7 +20,7 @@ the whole correction required by the string.
 | Large $J$ at fixed $g>0$ and fixed $n>0$ | $E=2\sqrt{1+gn^2}-2gn^2/J+o(1/J)$, including the independently calculated [string response](BMN.md) |
 | $J$ grows and $g$ tends to zero | The leading fraction of the cubic discrepancy removed by dressing increases continuously from 0 to 1 as the microscopic coupling increases. |
 
-The [main theorem](../lean/math/BMNBESDual.lean) and
+The [main theorem](../lean/physics/BMNBESDual.lean) and
 [checks](../lean/checks/CheckBMNBES.lean) concern one oppositely moving
 pair in a planar model. The asymptotic Bethe equations, their phase,
 the particle operators and the reduced string Hamiltonian are inputs.
@@ -83,7 +83,7 @@ q_{j+1}(x)=(ae^{-ix})^j-(ae^{ix})^j .
 $$
 
 At $-x$ the radius $a$ changes sign as well. Lean proves that the
-[full complex sum](../lean/math/BMNBESDouble.lean)
+[full complex sum](../lean/physics/BMNBESDouble.lean)
 $\Phi=\sum_{j,k\ge1} c_{jk} q_{j+1}(x)q_{k+1}(-x)$
 is real. Exchanging the particles negates it. The
 [absolute convergence estimate](../lean/math/BMNBESMajorant.lean)
@@ -101,8 +101,8 @@ $$
 At the upper endpoint every pair with an odd index difference
 contains one even index, so its sine factor vanishes. The continuous
 residual has opposite signs at the two endpoints. This gives a
-[solution at every nonnegative coupling](../lean/math/BMNBESFinite.lean).
-For positive coupling the proof checks [both complex equations](../lean/math/BMNBESSelection.lean),
+[solution at every nonnegative coupling](../lean/physics/BMNBESFinite.lean).
+For positive coupling the proof checks [both complex equations](../lean/physics/BMNBESSelection.lean),
 including the factors $\exp(\pm 2i\Phi)$, and recovers the energy
 from the second charge. We select the smallest root for a
 single-valued prediction. Global uniqueness remains open here.
@@ -116,12 +116,12 @@ $$
 \frac{2048}5\zeta(5)h^5.
 $$
 
-The [weak estimate](../lean/math/BMNBESWeak.lean) identifies the
-zeta constants with the Riemann zeta function. After summation
+The [weak estimate](../lean/physics/BMNBESWeak.lean) identifies the
+[zeta constants](../lean/math/BMNBESWeak.lean) with the Riemann zeta function. After summation
 only this first pair contributes at leading order. A
 [mean value argument](../lean/math/BMNBESSecant.lean) compares
 the two roots without dividing by their separation. The
-[energy formula](../lean/math/BMNBESFourth.lean) for every choice
+[energy formula](../lean/physics/BMNBESFourth.lean) for every choice
 of root at fixed $J$ gives
 
 $$
@@ -146,11 +146,11 @@ $$
 
 After dividing by $h$ only adjacent charges remain. These are exactly
 the weights in the [Arutyunov, Frolov and Staudacher phase](https://arxiv.org/pdf/hep-th/0406256).
-The [summed bound](../lean/math/BMNBESStringLimit.lean) controls the
+The [summed bound](../lean/physics/BMNBESStringLimit.lean) controls the
 error in the normalized series by a finite multiple of $1/h$ for
 $|(w-1)/(w+1)|\le b<1$. The [energy limit](../lean/physics/BMNBESRate.lean)
 holds for any sequence of solutions with bounded $Jx$.
-[The selected roots have this property](../lean/math/BMNBESLargeRoots.lean).
+[The selected roots have this property](../lean/physics/BMNBESLargeRoots.lean).
 For [actual levels of the projected string](../lean/physics/BMNBESStringTest.lean)
 the agreement through $1/J$ holds exactly when the growing pair
 count $L$ satisfies $L^2/J\to0$.
@@ -164,13 +164,13 @@ D(h)=2B_{10}(h)/h,\qquad
 R_J=\frac{2J(E_0-E)}{g_J^3 n^6},\qquad h_J=J\sqrt{g_J}/(4\pi).
 $$
 
-The [joint limit](../lean/math/BMNBESCrossover.lean) gives
+The [joint limit](../lean/physics/BMNBESCrossover.lean) gives
 $R_J/D(h_J)\to1$. This includes sequences on which $D(h_J)$
 itself tends to zero and sequences on which $h_J$ has no limit.
 The [weight](../lean/math/BMNBESCurve.lean) has $D(0)=0$ by
-continuity, $D(h)/h^2\to4\zeta(3)$ at zero and $D(h)\to1$ at infinity.
+continuity, [$D(h)/h^2\to4\zeta(3)$](../lean/physics/BMNBESCurve.lean) at zero and $D(h)\to1$ at infinity.
 
-Why is it [strictly increasing](../lean/math/BMNBESIncreasing.lean)?
+Why is it [strictly increasing](../lean/physics/BMNBESIncreasing.lean)?
 The derivative of the normalized Gamma kernel can be written as
 a sum of functions involving $\arctan v-v/(1+v^2)$. A
 [telescoping inequality](../lean/math/BMNBESTelescope.lean)

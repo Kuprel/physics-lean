@@ -16,7 +16,7 @@ $$
 t=\lambda/(16\pi^2).
 $$
 
-The [scattering prediction](../lean/math/BMNFourExample.lean)
+The [scattering prediction](../lean/physics/BMNFourExample.lean)
 has fourth coefficient $-920-128\zeta(3)$. In particular, setting
 $\beta=0$ fails, even if we allow an arbitrary choice of eigenvalue
 at every coupling. [Lean checks](../lean/checks/CheckBMNFour.lean)
@@ -104,7 +104,7 @@ choice of eigenvectors.
 Let $f$ be a particle energy above the free energy with leading
 coefficient $A=(J/\pi)^2\sin^2\theta$ in $g$. For any solution of
 the specified scattering equation with energy $E$, the
-[discrepancy theorem](../lean/math/BMNFourMatch.lean) gives
+[discrepancy theorem](../lean/physics/BMNFourMatch.lean) gives
 
 $$
 \lim_{g\downarrow0}\frac{f(g)-(E-2)}{g^4}

@@ -27,7 +27,7 @@ $$
 P(u)=\left(1-\frac{2u}{3}+\frac{u^2}{15}\right)e^{-u/2}.
 $$
 
-By [the radial limit](../../../lean/math/WilsonDiffusion.lean) and [the increment limit](../../../lean/math/yang-mills/CheckDiffusion.lean), uniformly on each bounded range of $\|z\|^2/t$,
+By [the radial limit](../../../lean/math/WilsonDiffusion.lean) and [the increment limit](../../../lean/physics/yang-mills/CheckDiffusionValues.lean), uniformly on each bounded range of $\|z\|^2/t$,
 
 $$
 \frac{R_n(z)}{V_n}-P\left(m\frac{\|z\|^2}{t}\right)\longrightarrow0.
@@ -43,7 +43,7 @@ $$
 \left(0,\frac{5-\sqrt{10}}{8{,}000{,}000\,D}\right).
 $$
 
-The energy rate and the Hamiltonian gap are distinct quantities. The implication above is a lower bound on the latter.
+The energy rate and the Hamiltonian gap are distinct quantities. The implication above is a lower bound on the latter. The rate belongs to an average over all vacuum sectors, the gap to [the selected sector](../../WilsonChargeBound.md).
 
 ## Why a sign change is unavoidable
 

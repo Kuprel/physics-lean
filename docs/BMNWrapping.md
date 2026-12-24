@@ -16,7 +16,7 @@ worldsheet.
 | Nonconstant mode of the gauge operator | $-2496+576\zeta(3)-1440\zeta(5)$ |
 
 Here $t=\lambda/(16\pi^2)$. The energy above the free value starts
-with $12t-48t^2+336t^3$. The [comparison](../lean/math/BMNWrapAgreement.lean)
+with $12t-48t^2+336t^3$. The [comparison](../lean/physics/BMNWrapAgreement.lean)
 and [checks](../lean/checks/CheckBMNFour.lean) reproduce a known
 perturbative result. The calculations take published interaction
 rules as input. No infinite-volume quantum field theory or full
@@ -70,9 +70,9 @@ P_r(x)=9x^4+6(3r^2-1)x^2+(3r^2+1)^2 .
 $$
 
 At $Q=1$ the two removable singularities at $x=\pm1/\sqrt3$
-have measure zero. The [partial fraction proof](../lean/math/BMNWrapSplit.lean)
-handles this case separately. The [integrals](../lean/math/BMNWrapIntegrals.lean)
-use primitives of shifted quadratic factors and their powers.
+have measure zero. The [partial fraction proof](../lean/physics/BMNWrapSplit.lean)
+handles this case separately. The [integrals](../lean/physics/BMNWrapIntegrals.lean)
+use primitives of shifted quadratic factors and [their powers](../lean/math/BMNWrapIntegrals.lean).
 For $L(q)=3q^2+3q+1$, put
 
 $$
@@ -81,7 +81,7 @@ S(q)=-\frac{1296}L+\frac{3240}{L^2}-\frac{1944}{L^3}+\frac{324}{L^4},
 \qquad B(q)=2S(q)+T(q)-T(q+1)
 $$
 
-where $L=L(q)$. For each charge the [integrated answer](../lean/math/BMNWrapTelescope.lean)
+where $L=L(q)$. For each charge the [integrated answer](../lean/physics/BMNWrapTelescope.lean)
 is
 
 $$
@@ -101,7 +101,7 @@ the individual amplitudes from one energy measurement.
 Write $s_N=\sum_{Q=1}^N I_Q$ and $u=N(N+1)$. With
 $C_N=(252u^3-5392u^2/5+10672u/3-12864176/945)/u^7$,
 [polynomial inequalities](../lean/math/BMNWrapBounds.lean) bound
-each consecutive difference. The [tail theorem](../lean/math/BMNWrapTail.lean)
+each consecutive difference. The [tail theorem](../lean/physics/BMNWrapTail.lean)
 gives, for every $N\ge1$,
 
 $$

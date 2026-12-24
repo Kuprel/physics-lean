@@ -1,6 +1,6 @@
 # One flux quantum and a giant matrix transition
 
-At half charge the limiting ratio of magnitudes between heights 1 and 2
+At half charge and angular order \(q=2\) the limiting ratio of magnitudes between heights 1 and 2
 is \(81/256\). Reserve height 3. The ratio between heights 1 and 3 must be
 \((19/27)^4\). Both [predictions](../lean/checks/CheckFluxGiant.lean) hold for the
 weighted traceless matrix transition and for **every** member of a family

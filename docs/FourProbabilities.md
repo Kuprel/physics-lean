@@ -4,7 +4,7 @@
 
 Start a quantum clock at one arrival of light and stop it at the next arrival from the same direction. Repeat with a different input preparation. The ratio of the two probabilities puts a bound on a second pair for light that went the other way around the central object.
 
-**The test uses one flash geometry and one orbit.** It needs no measured distance, mass, image size, elapsed time, initial azimuth, pressure bound, finite-mass assumption or limit of many windings. It uses the specified static spherical metric class, circular geodesic, normal-axis probe, signed settings, separated ray families and their indices. The optical part of the calculation allows an independent radial metric function. No experiment has been carried out.
+**The test uses one flash geometry and one orbit.** It needs no measured distance, mass, image size, elapsed time, initial azimuth, finite-mass assumption or limit of many windings. It uses the specified static spherical metric class, circular geodesic, normal-axis probe, signed settings, separated ray families and their indices. The probe needs [$D(r)Q(r^2)<1$](OneAxisSurvey.md#which-assumptions-remain) at the orbit, a mild upper bound on the radial pressure there that dominant energy implies. The optical part of the calculation allows an independent radial metric function. No experiment has been carried out.
 
 ## Which four numbers?
 

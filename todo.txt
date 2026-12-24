@@ -184,7 +184,12 @@ U22: black-hole-evaporation-unitarity
   in lean/math/EvaporationStatement.lean. This requires independent source and
   detector calibration, the low-energy Einstein limit, Hawking flux with greybody
   factors, mass loss and controlled limits for probability and energy.
-  Prove 𝓔 ≠ ∅. For E ∈ 𝓔, remove the cutoff before taking the late-time limit.
+  As written, these Lean conditions exclude every model, because they ask for the
+  free-field relations of arbitrarily strong test fields. The three Lean statements
+  of this question are false for that reason and say nothing about black holes.
+  The physical question is open.
+  Correct the conditions, then prove 𝓔 ≠ ∅. For E ∈ 𝓔, remove the cutoff before
+  taking the late-time limit.
   Let Φ be the resulting channel from states on the collapse space H to states
   on the radiation space K of the original asymptotic region, including soft
   modes. Let p(ψ) be the limiting remnant probability for input ψ.

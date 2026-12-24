@@ -24,13 +24,13 @@ use the following return probabilities.
 | 48 | $1/316$ | Input |
 | 64 | **$4/3469$** | Prediction |
 
-The [calculation](../lean/math/ConicalClockExample.lean) recovers elapsed
+The [calculation](../lean/physics/ConicalClockExample.lean) recovers elapsed
 stationary time $1$, $m=5/2$ and $e^2=144$. The inferred boundary is at
 coordinate $24$, with area $6144\pi$. A sphere at coordinate $r$ has
 areal radius $\sqrt{Cr}$ where $C=L^2/4$. The distinction matters when
 interpreting these distances.
 
-The [finite-precision test](../lean/math/ConicalClockError.lean)
+The [finite-precision test](../lean/physics/ConicalClockError.lean)
 permits each of the first three probabilities to differ independently
 from the value shown by at most **0.1% of that value**. Among compatible
 nonextremal charged solutions with the probes outside the horizon,

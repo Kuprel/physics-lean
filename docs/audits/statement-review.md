@@ -3,7 +3,7 @@
 This pass covered the 65 mathematics and 22 physics results outside the
 [earlier review](README.md#statement-review). Together the two passes
 covered the 100 M and 33 P entries in the [18 December registry](https://github.com/Kuprel/physics-lean/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/results.tsv).
-The numbers below refer to that revision. The [current selection](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/results.tsv) has changed.
+The numbers below refer to that revision. The [current selection](../../lean/results.tsv) has changed.
 [M46](#m46--the-quartic-scalar-field) received a separate, deeper review.
 
 I compared each title and proof-map description with the compiled statement
@@ -87,7 +87,7 @@ and four corrections above. The counts describe this pass only.
 | [M69](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/HiggsTerms.lean#L69) | Keep | Symmetry forces radial dependence. The degree bound on the real axis is a separate assumption and allows a constant or lower-degree potential. |
 | [M70](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/ChiralCharges.lean#L34) | Keep | Four consistency sums vanish for the chosen family. The charge list, including the variant with an extra neutral entry, follows in that normalization. |
 | [M71](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/GaugeMasses.lean#L70) | Clarify | The neutral change of variables leaves the photon coordinate free. Only g and the breaking scale v must be positive. The other coupling can be any real number. |
-| [M73](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/CarrierSelection.lean#L143) | Clarify | A nonzero inverse-radius tail excludes positive mass. A nonzero soft factor invariant under splitting selects spin two. The collision tests and graph connectivity then force equality of couplings. |
+| [M73](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/CarrierSelection.lean#L143) | Clarify | A nonzero inverse-radius tail excludes positive mass. A nonzero soft factor invariant under splitting, with the full coupling on each half, selects spin two. The collision tests and graph connectivity then force equality of couplings. |
 | [M75](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/Curvature.lean#L639) | Keep | This contraction uses commuting derivations and a torsion-free connection compatible with a symmetric invertible metric. |
 | [M76](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/MetricMotion.lean#L173) | Retitle | [StationaryComponent](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/MetricMotion.lean) requires a weighted integral identity on every interval along every parameter line. The proof localizes those tests. It does not construct an action functional. |
 | [M78](https://github.com/Kuprel/quantum/blob/7cea47ee5065dabc222e1b3a134840171c72f625/lean/math/HiggsTerms.lean#L32) | Retitle | The iff enumerates neutral triples among a fixed list of fields under anomaly cancellation. It imposes no nonzero value or magnitude for any coupling. |

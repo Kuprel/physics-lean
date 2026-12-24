@@ -91,7 +91,7 @@ $$
 
 For a [free radial coefficient under dominant energy](../lean/math/EventRadialFinite.lean), the same upper bound holds when the difference on the left is multiplied by $d(o)$. The monotonicity of $d$ gives the cancellation needed for that statement.
 
-For the example with the two uncertain reference clocks and two local comparisons, $K=1$ with the motion and $K=1.2$ against it suffice. The [proper gap bounds](../lean/math/EventFlashForecast.lean) use $z\ge2\pi n$. The [normal probe](../lean/math/EventFlashSignal.lean) compares its unshifted input to a negative unit position shift of the evolved reference. The probability at duration $\tau$ is
+For the example with the two uncertain reference clocks and two local comparisons, $K=1$ with the motion and $K=1.2$ against it suffice. The [proper gap bounds](../lean/physics/EventFlashForecast.lean) use $z\ge2\pi n$. The [normal probe](../lean/math/EventFlashSignal.lean) compares its unshifted input to a negative unit position shift of the evolved reference. The probability at duration $\tau$ is
 
 $$
 Z(v,\tau)=\exp\!\left[-\pi\{v+(1-v)\cos^2(\sqrt v\,\tau)\}\right].
@@ -99,7 +99,7 @@ $$
 
 The [proved separation](../lean/math/EventFlashGates.lean) exceeds 54.5 percentage points for any with-motion index at least three and any against-motion index at least one. Each probability increases with index in this particular regime. Oscillatory dependence on duration precludes assuming this in general.
 
-The [exact realization](../lean/math/EventFlashExample.lean) takes a Schwarzschild source at $s=5/2$ and receiver at $o=9$. The viewer uses sources at or above $11/4$ so the [hidden shell](RadialGeometry.md#an-invisible-shell) leaves the entire displayed series unchanged. The [halo example](ClocksOnly.md#a-prediction-at-a-missing-orbit) uses a different orbit and reverses the ordering. Comparing the two examples changes more than just the matter distribution.
+The [exact realization](../lean/physics/EventFlashExample.lean) takes a Schwarzschild source at $s=5/2$ and receiver at $o=9$. The viewer uses sources at or above $11/4$ so the [hidden shell](RadialGeometry.md#an-invisible-shell) leaves the entire displayed series unchanged. The [halo example](ClocksOnly.md#a-prediction-at-a-missing-orbit) uses a different orbit and reverses the ordering. Comparing the two examples changes more than just the matter distribution.
 
 ## The inner area and an arrival record
 

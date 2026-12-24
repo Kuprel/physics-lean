@@ -8,7 +8,7 @@ This result concerns the effective source in the Einstein equation with positive
 
 ## A numerical prediction
 
-In the [halo example](FiniteMatter.md), the circular light and clock data at finitely many orbits are compatible with every scaled density $y\ge77/1280$ at radius 20, even with fixed geometric outputs. Here $y=\kappa r^2\rho_{\rm physical}$, and the scaled radial pressure is $-77/1280$. The [stronger obstruction](../lean/math/EventCircularBlind.lean) preserves **all 42 probabilities at every elapsed time and every initial orientation** of the circular probe at the selected orbits. The finitely many light paths specified by the survey still agree. Further light paths can differ.
+In the [halo example](FiniteMatter.md), the circular light and clock data at finitely many orbits are compatible with every scaled density $y\ge77/1280$ at radius 20, even with fixed geometric outputs. Here $y=\kappa r^2\rho_{\rm physical}$, and the scaled radial pressure is $-77/1280$. The [stronger obstruction](../lean/physics/EventCircularBlind.lean) preserves **all 42 probabilities at every elapsed time and every initial orientation** of the circular probe at the selected orbits. The finitely many light paths specified by the survey still agree. Further light paths can differ.
 
 Now launch in a radial direction at local speed $1/\sqrt{2}$ in units where light speed is one. Measure along a perpendicular axis. Write $K_{\rm pass}$ for the tide recovered from the probabilities. The [separating prediction](../lean/math/EventCrossingSignal.lean) is
 

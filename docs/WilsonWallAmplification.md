@@ -228,7 +228,7 @@ wall detector on the patch. It gives a very small, explicit loss.
    The second entry of the limiting sequence is negative. Its
    contribution to the difference is at least $e^{z/2}$. The
    remaining tail has a geometric bound. The
-   [symbolic estimate](../lean/math/SlabViolation.lean) gives a
+   [symbolic estimate](../lean/physics/SlabViolation.lean) gives a
    difference strictly larger than $100z$, contradicting the upper
    bound $25\cdot 7z/3$.
 

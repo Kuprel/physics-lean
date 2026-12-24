@@ -39,11 +39,11 @@ Reindexing the lattice proves Θ(τ+1) = Θ(τ), Θ(−1/τ) = Θ(τ) and
 **The middle of each row.** At every height y ≥ 1/2,
 Θ(1/2+iy) < Θ(x+iy) for 0 ≤ x < 1/2
 ([MinimalThetaSlope](../lean/math/MinimalThetaSlope.lean)). With
-N = nk, each term changes by at least −N²(1+cos 2πx) when x moves to
-1/2. The four terms with n, k = ±1 gain 8(1+cos 2πx)e^{−2πy}. The
-possible losses total at most (1+cos 2πx)(Σₙ n²e^{−πyn²})², and
+N = nk, each cosine rises by at most N²(1+cos 2πx) when x moves to
+1/2. Together the four terms with n, k = ±1 fall by 4(1+cos 2πx)e^{−2πy}.
+The others rise by at most (1+cos 2πx)((Σₙ n²e^{−πyn²})² − 4e^{−2πy}), and
 Σₙ n²e^{−πyn²} ≤ (32/15)e^{−πy} once e^{−πy} ≤ 1/4. Since
-(32/15)² < 8, the gain wins. This compares values only. It does not
+(32/15)² < 8, the fall wins. This compares values only. It does not
 claim that Θ is monotone in x.
 
 **The middle line.** Write G(y) = Θ(1/2+iy) and y₀ = √3/2

@@ -12,7 +12,7 @@ $$
 H_i=\frac{4(1-q_i)^3}{27 a_i},\qquad \widehat{\mathcal A}_i=4\pi H_i.
 $$
 
-[The decision theorem](../lean/math/EventSurveyDecision.lean) applies to finite or infinite collections, including repeated measurements of one orbit.
+[The decision theorem](../lean/physics/EventSurveyDecision.lean) applies to finite or infinite collections, including repeated measurements of one orbit.
 
 | Condition on the tables | What every admissible explanation must respect |
 |---|---|
@@ -70,7 +70,7 @@ There are two separate obstructions to uniqueness.
    $F(s)-A(s)t+J(s)t^2/2+c\,t^3$ at $x=s-t$. The value and first two derivatives match. [Control of both pressure bounds](../lean/math/EventCubicSafety.lean) allows a range of coefficients even if one inequality is tight. [Moving the root](../lean/math/EventHiddenArea.lean) gives an open interval of inner areas. The [same outer data](../lean/math/EventAreaCriterion.lean) include all orbit locations and the full angular thresholds. A [version for flashes](../lean/math/EventFlashDecision.lean) preserves all paths considered here when the sources have a fixed lower cutoff strictly outside the old inner zero.
 2. **Just one distinct orbit.** Repeating the experiment at the same radius, even for every time, leaves extra freedom. If its original exterior is vacuum, the [replica construction](../lean/math/EventSingleOrbit.lean) supplies an alternative with positive density and the same local dynamics. For a small $\epsilon>0$ set $z=(1-q-\epsilon)/3$, $s=z/a$, $k=(q+2z)/q$, $b_0=\epsilon(1+k)^4/(3k)$ and $c=1-q-z-b_0/(1+k)^3$. The [profile](../lean/math/EventOrbitFamily.lean) is $F(su^2)=1-c/u-b_0u^2/(u+k)^3$. At $u=1$ it reproduces the tides and rotation. The preceding interior deformation then applies.
 
-A concrete [indistinguishable pair](../lean/math/EventTwinClock.lean) illustrates the size of the ambiguity. Compare Schwarzschild at $x=36$ to
+A concrete [indistinguishable pair](../lean/physics/EventTwinClock.lean) illustrates the size of the ambiguity. Compare Schwarzschild at $x=36$ to
 
 $$
 u=\sqrt{x/27},\qquad F(x)=1-\frac{19/u+125u/(u+4)^2}{64}
@@ -83,7 +83,7 @@ at $x=27$. Both profiles approach one at infinity and satisfy the dominant inequ
 | Area in units of $16\pi$ | 1 | Between 0.63529 and 0.63530 |
 | Angular radius | 40.89°–40.91° | 37.68°–37.71° |
 
-[The area bounds](../lean/physics/EventTwinBounds.lean) and [the angular calculation](../lean/math/EventTwinSky.lean) imply that every area estimator using only this one-orbit history incurs greater than 22.3% relative error in at least one admissible case.
+[The area bounds](../lean/physics/EventTwinBounds.lean) and [the angular calculation](../lean/physics/EventTwinSky.lean) imply that every area estimator using only this one-orbit history incurs greater than 22.3% relative error in at least one admissible case.
 
 ## How the conclusion changes with the assumptions
 

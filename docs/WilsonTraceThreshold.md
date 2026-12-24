@@ -185,7 +185,7 @@ converges for every \(t>0\), decays at infinity and has the same
 spatial line integrals as \(F\). By the two-direction difference
 formula they have equal integrals with weight \(u\) on each compact
 positive interval. Differentiate to recover \(F\) pointwise.
-[AbelInversion](../lean/math/AbelInversion.lean) completes the proof,
+[AbelInversion](../lean/physics/AbelInversion.lean) completes the proof,
 using [MassUnique](../lean/physics/MassUnique.lean) for uniqueness.
 
 The short-distance normalization now yields a statement about this
