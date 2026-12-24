@@ -339,12 +339,16 @@ therefore diverges as \(\beta\to\infty\). A continuum limit needs this. The
 theorem gives no rate, no positive lower bound for the mass at large
 \(\beta\), and no continuum limit. The Lean proof is for four dimensions.
 
-The statement is not new in substance for SU(N) in four dimensions. Notes
-by Rémondière ([Zenodo 24157182](https://doi.org/10.5281/zenodo.24157182)) and
-Boiko ([Zenodo 24531438](https://doi.org/10.5281/zenodo.24531438)), both for SU(2)
-and unrefereed, and a Lean proof for SU(N) in
+The statement is not new in substance for SU(N) in four dimensions. Three
+earlier works state or imply it. An unrefereed note by Rémondière
+([Zenodo 24157182](https://doi.org/10.5281/zenodo.24157182)) states it for
+SU(2). A Lean proof for SU(N) in
 [truth-mines pull request 978](https://github.com/tomato414941/truth-mines/pull/978)
-are earlier.
+shows that the decay rate of plaquette correlations tends to zero, and this
+rate is an upper bound for the mass. An unrefereed preprint by Boiko
+([Zenodo 24531438](https://doi.org/10.5281/zenodo.24531438)) proves a free limit
+of the plaquette fields for SU(2), from which the statement follows by a short
+argument.
 
 ## The string tension at weak coupling
 
