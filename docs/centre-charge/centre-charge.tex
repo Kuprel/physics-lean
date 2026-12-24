@@ -30,8 +30,8 @@
 We consider lattice gauge theory with the Wilson action on $\Z^d$, $d\ge3$, for an arbitrary compact gauge group $G\subseteq U(N)$ and an arbitrary coupling $\beta>0$. We prove that the string tension between two
 static charges in a unitary representation $S$ of $G$ depends only on the character by which the centre of $G$ acts in $S$. For $SU(N)$ this says that the string tension depends only on the $N$-ality of the charge.
 This is expected, because gluons can screen all other properties of a charge. When the centre acts trivially, it says that the string tension is zero, and stronger results are known in this case, under slightly different assumptions. For the other characters we know of no earlier proof. We also prove that the string tension is a subadditive function of the character, in every infinite-volume limit
-which clusters in the mean along one axis. So for $SU(N)$ the tension $\sigma_k$ of $N$-ality $k$ satisfies $\sigma_k\le\min(k,N-k)\,\sigma_1$, and the characters with string tension zero form a group. The proofs use reflection
-positivity and the conditional distribution of one link, and no expansion. They do not show that a string tension is positive, and they say nothing about the continuum limit. All theorems have been checked in Lean.
+which clusters in the mean along one axis. So for $SU(N)$ the tension $\sigma_k$ of $N$-ality $k$ satisfies $\sigma_k\le\min(k,N-k)\,\sigma_1$, and the characters with string tension zero form a group. At weak coupling we prove an upper bound for the string tension of every representation, in every infinite-volume limit. With $\lambda=N/\beta\le N^{-2}$ the string tensions of all irreducible representations of $SU(N)$ are at most $C_d(N^2\lambda)^{d-1}$ if $d\ge4$, and at most
+$C(N^2\lambda)^2\log(4/(N^2\lambda))$ if $d=3$. The proofs use reflection positivity and the conditional distribution of one link, and no cluster expansion. They do not show that a string tension is positive, and they say nothing about the continuum limit. All theorems have been checked in Lean.
 \end{abstract}
 
 \section{Results}\label{sec:results}
@@ -91,6 +91,55 @@ Let $G=SU(N)$, $N\ge2$, $d\ge3$ and $\beta>0$.
 $\sigma_l\le m\sigma_k=0$.
 \end{proof}
 
+In \cite{Tension} we proved upper bounds for $\sigma_1$ at weak coupling, for every limit $P$. By Corollary \ref{cor:sun} they extend to all irreducible representations at once, if $N\le3$ or if $P$ clusters in the mean.
+
+\begin{corollary}\label{cor:weak}
+Let $G=SU(N)$, $N\ge2$, $d\ge3$ and $\beta>0$, and let $S$ be an irreducible representation of $G$.
+\begin{itemize}
+\item[(a)] If $N\le3$, then $\sigma_S=0$ or $\sigma_S=\sigma_1$.
+\item[(b)] If $P$ clusters in the mean, then $\sigma_S\le\lfloor N/2\rfloor\,\sigma_1$.
+\item[(c)] Let $\lambda=N/\beta\le\frac14$. Suppose that $N\le3$ or that $P$ clusters in the mean. Then
+\[
+\sigma_S\le\lfloor N/2\rfloor\,C_d\,\lambda^{d-1}\quad\text{if }d\ge4,\qquad\qquad\sigma_S\le C_N\,\lambda^2\quad\text{if }d=3,
+\]
+where $C_d$ depends only on $d$ and $C_N$ depends only on $N$.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+Let $k$ be the $N$-ality of $S$, $0\le k<N$. If $N\le3$, then $k\equiv0$ or $k\equiv\pm1$ modulo $N$, and $\sigma_{N-1}=\sigma_1$. This proves (a). In (b) we have $\sigma_S\le\min(k,N-k)\,\sigma_1$ and $\min(k,N-k)\le N/2$. For (c) we use that $\sigma_1\le C_d\lambda^{d-1}$ if $d\ge4$ \cite[Theorem 4]{Tension} and $\sigma_1\le C_N'\lambda^2$ if $d=3$ \cite[Theorem 5]{Tension}.
+\end{proof}
+
+For $N\ge4$ this needs the assumption on $P$. The next theorem does not need it, and it holds for general $G$.
+
+\begin{theorem}\label{thm:power}
+Let $d\ge3$ and $\beta>0$, let $P$ be as above, and let $\lambda=N/\beta$. Suppose that every $z\in Z(G)$ is a scalar matrix $a(z)1$. Let $m\ge0$, and let $S$ be a representation of $G$ in which every $z\in Z(G)$ acts as $a(z)^m$. If $m^2\lambda\le\frac14$, then
+\[
+\sigma_S\le C\,(m^2\lambda)^2\log\frac1{m^2\lambda}\quad\text{if }d=3,\qquad\qquad\sigma_S\le C_d\,(m^2\lambda)^{d-1}\quad\text{if }d\ge4,
+\]
+where $C$ is a universal constant and $C_d$ depends only on $d$. For $m=0$ the right sides are $0$.
+\end{theorem}
+
+The assumption on $Z(G)$ holds if $\C^N$ is an irreducible representation of $G$. One can take $C=5\cdot10^{11}$ and $C_4=7\cdot10^{21}$. We prove the theorem in Section \ref{sec:power}. By Theorem \ref{thm:centre} it suffices to consider the tensor power $U\mapsto U^{\otimes m}$, and for this representation we repeat the proof of
+\cite[Theorem 3]{Tension}, which bounds the string tension by the energy of a unit of electric flux that is spread over a box. The energy of $m$ units of flux in the same box is $m^2$ times as large, and the box has to be smaller, because $U^{\otimes m}$ changes up to $m$ times as much as $U$. This is the reason for the factor $m^2$ at both places.
+
+\begin{corollary}\label{cor:all}
+Let $G=SU(N)$, $N\ge2$, $d\ge3$ and $\beta>0$, let $P$ be as above, and let $C$ and $C_d$ be the constants of Theorem \ref{thm:power}.
+\begin{itemize}
+\item[(a)] If $S$ has the $N$-ality $k$, $0\le k\le N$, then the bounds of Theorem \ref{thm:power} hold with $m=\min(k,N-k)$, if $m^2\lambda\le\frac14$.
+\item[(b)] If $N^2\lambda\le1$, then for all irreducible representations $S$ of $G$
+\[
+\sigma_S\le C\,\Big(\frac{N^2\lambda}4\Big)^2\log\frac4{N^2\lambda}\quad\text{if }d=3,\qquad\qquad\sigma_S\le C_d\,\Big(\frac{N^2\lambda}4\Big)^{d-1}\quad\text{if }d\ge4 .
+\]
+\end{itemize}
+\end{corollary}
+\begin{proof}
+(a) For $m=k$ this is Theorem \ref{thm:power}. The conjugate $\bar S$ has the $N$-ality $N-k$, and $\sigma_{\bar S}=\sigma_S$. (b) $S$ has some $N$-ality $0\le k<N$, and $m=\min(k,N-k)\le N/2$. So $m^2\lambda\le N^2\lambda/4\le\frac14$, and the function $x\mapsto x^2\log(1/x)$ is increasing for $0<x\le\frac14$.
+\end{proof}
+
+If $P$ clusters in the mean, then Corollary \ref{cor:weak} is stronger for $N\ge4$. It has the factor $\lfloor N/2\rfloor$ in the place of a multiple of $N^{2(d-1)}$, it holds for all $\lambda\le\frac14$, and it has no logarithm for $d=3$. For $m^2\lambda>\frac14$ Theorem \ref{thm:power} says nothing.
+
+The constants in Corollaries \ref{cor:weak} and \ref{cor:all} do not depend on $S$. This is a statement about the string tension only. In perturbation theory the leading term of $1-W_S(R,T)$ for a fixed loop is proportional to the eigenvalue of the quadratic Casimir operator in $S$, and this is not bounded in $S$.
+
 \paragraph{The idea of the proofs.} The usual argument is that a gluon can bind to a static charge and change $S$ into $S'$, at a finite cost of energy. To turn this into a proof one needs a local function $Y$ of the gauge field which transforms at one site under $S$ and under the conjugate of $S'$. Such functions exist exactly because the
 centre does not see the difference (Lemma \ref{lem:covariants}). But $Y(z)$ is a matrix which can vanish for some gauge fields $z$, and in the state of lowest energy the norm of $Y$ could be extremely small if the string is long. We avoid this as follows. Consider a very long loop of $S'$ with two sides in the direction
 of the axis $1$, at the times $0$ and $T+1$. We ask how fast the functions of the gauge field between these two rails grow under the transport by one step along the axis $1$. Functions of the form $Y^*X$, with $Y$ near the upper rail and with $X$ arbitrary, grow at most like $\exp(-\sigma_S(T+\frac12)n)$, because
@@ -114,7 +163,7 @@ $\Z/2$ gauge field with the Wilson action, and it has a positive string tension 
 the action with an infinite coefficient. So this does not contradict Theorem \ref{thm:centre}. With the weight \eqref{eq:weight} Theorem \ref{thm:centre} holds for this group, and the adjoint charge has string tension zero.
 \end{remark}
 
-\paragraph{What is not proved.} The theorems do not show that any $\sigma_S$ is positive. At strong coupling this is known if the centre acts non-trivially \cite{OS}. If $k$ and $N$ have a common factor, we have no lower bound for $\sigma_k/\sigma_1$. The theorems are statements about $R,T\to\infty$ at a fixed $\beta$. Numerical work shows that
+\paragraph{What is not proved.} The theorems do not show that any $\sigma_S$ is positive. At strong coupling this is known if the centre acts non-trivially \cite{OS}. Theorem \ref{thm:power} gives only upper bounds. For $SU(N)$ and $d=4$ they are far from the expected behaviour, because $\sigma_1$ should decrease exponentially in $1/\lambda$. If $k$ and $N$ have a common factor, we have no lower bound for $\sigma_k/\sigma_1$. The theorems are statements about $R,T\to\infty$ at a fixed $\beta$. Numerical work shows that
 the potential of an adjoint charge rises linearly up to some distance before the string breaks \cite[Section 4.3]{Greensite}, and that at accessible distances representations with the same $N$-ality can have different slopes \cite{DPV,LP}. Nothing is said here about the distances at which the asymptotic behaviour begins.
 
 \paragraph{Earlier work.} The dependence of the string tension on the $N$-ality is folklore. In the review \cite{Greensite} it is derived from ``very general energetics arguments'', see also \cite{LT,DPV}. Anber and Pellizzani \cite{AP} wrote in 2017 that a direct proof is lacking. They gave an argument to leading order in a semiclassical regime, based on a conjectured continuity to supersymmetric Yang--Mills theory. Armoni and Lucini \cite{AL} found that the leading term of the strong coupling
@@ -408,13 +457,122 @@ W_S(T+1,2n)\,W_{S'}(T+1,2n)\le e^{-\sigma_{S\otimes S'}(2T+1)n}.
 Take the logarithm, divide by $-2n(T+1)$, and let $n,T\to\infty$.
 \end{proof}
 
+\section{Proof of Theorem \ref{thm:power}}\label{sec:power}
+
+For $m=0$ the claim is a part of Theorem \ref{thm:centre}. Let $m\ge1$, and let $S_m(U)=U^{\otimes m}$ on $\mathcal V=(\C^N)^{\otimes m}$. By Theorem \ref{thm:centre} we have $\sigma_S=\sigma_{S_m}$. Let $\ell(R,T)=1-\frac1N\E\re\Tr U_{\partial(R\times T)}$, and let $\norm X_2^2=\Tr X^*X$.
+
+\begin{proposition}\label{prop:box}
+Let $w\ge1$ be an integer. If
+\begin{equation}\label{eq:box}
+250\,(d-1)(w+1)\,m^2\lambda\le1\qquad\text{and}\qquad4\,(d^2-d-1)^2\,m^2\,\ell(w+1,w+1)\le1,
+\end{equation}
+then $\sigma_{S_m}\le10\,(d-1)\,m^2\lambda\,w^{-(d-2)}$.
+\end{proposition}
+
+For $m=1$ this is \cite[Theorem 3]{Tension}. The new part of the proof is the treatment of the $m$ factors.
+
+\begin{proof}[Proof of Theorem \ref{thm:power} from Proposition \ref{prop:box}]
+Put $\nu=m^2\lambda\le\frac14$. By \cite[Theorem 1]{Tension} there is a constant $C_1\ge1$ such that $\ell(r,r)\le C_1q\lambda r$ for all integers $1\le r\le1/\nu$, where $q=1$ if $d\ge4$, and $q=2\log(1/\nu)\ge1+\log(1/\nu)$ if $d=3$. Put $K=250(d^2-d-1)^2C_1$, and let $w+1$ be the integer part of $1/(Kq\nu)$.
+If $w\ge1$, then \eqref{eq:box} holds and $w\ge\frac12(w+1)\ge1/(4Kq\nu)$, so $\sigma_{S_m}\le10(d-1)\nu(4Kq\nu)^{d-2}$. If $w<1$, then $2Kq\nu>1$. By \cite{Tension} $\ell(1,1)\le\lambda$, and by \eqref{eq:tensor} below $1-W_{S_m}(1,1)\le m^2\ell(1,1)\le\nu\le\frac14$. So
+$\sigma_{S_m}\le-\log W_{S_m}(1,1)\le2\nu\le2\nu(2Kq\nu)^{d-2}$.
+\end{proof}
+
+If $U$ and $V$ are unitary, then we can replace the $m$ factors of $U^{\otimes m}$ by $V$ one after the other, and
+\begin{equation}\label{eq:tensor}
+\norm{U^{\otimes m}-V^{\otimes m}}_2\le m\,N^{\frac{m-1}2}\,\norm{U-V}_2 .
+\end{equation}
+With $V=1$ and $\norm{U-1}_2^2=2\re\Tr(1-U)$ this gives $1-W_{S_m}\le m^2(1-W_{S_1})$ for all loops.
+
+\paragraph{Independent copies.} The matrix $U^{\otimes m}$ is not affine in $U$, and for $m\ge2$ this is a difficulty in the proof of \cite{Tension}. We avoid it as follows. Take $m$ copies $x_e^{(1)},\dots,x_e^{(m)}\in M_N(\C)$ of each link $e$. For a path $\gamma$ let $x_\gamma^{(j)}$ be the ordered product of the $j$-th copies along $\gamma$, with the
+adjoint matrix for an edge which is traversed backwards, and put
+\[
+x_{[\gamma]}=x^{(1)}_\gamma\otimes\cdots\otimes x^{(m)}_\gamma .
+\]
+If all copies are equal to $z\in G$, this is $S_m(z_\gamma)$. If $\gamma$ uses no edge twice, $x_{[\gamma]}$ is real affine in each single matrix $x^{(j)}_e$. Let $\omega$ be a family of independent centred Gaussian matrices $\omega^{(j)}_e$ with the variance $m/\beta$ in every real direction of $M_N(\C)$. If $\Psi$ is a function of the copies and $z$ is a configuration of a slice, then
+$\Psi(z)$ and $\Psi(z+\omega)$ are the values at $x_e^{(j)}=z_e$ and at $x_e^{(j)}=z_e+\omega_e^{(j)}$.
+
+\begin{lemma}\label{lem:copies}
+Let $\Psi$ be a function of the copies of finitely many links of a slice, with values in a Hilbert space of finite dimension, which is real affine in each matrix $x^{(j)}_e$ separately. Then
+\[
+2\,\E_Q\abs{\Psi(z_0)}^2\le\E_Q\E_\omega\re\ip{\Psi(z_0+\omega)}{\Psi(z_1+\omega)}+\E_Q\re\ip{\Psi(z_0)}{\Psi(z_1)} .
+\]
+\end{lemma}
+\begin{proof}
+By (Q2) the three expectations are limits of integrals over pairs $(x,y)$ with the weight $\kappa(x,y)\exp(\beta\sum_e\re\Tr x_ey_e^*)\,\rho(dx)\rho(dy)$. Up to a constant factor
+\[
+\exp\big(\beta\re\Tr x_ey_e^*\big)=\exp\Big(-\frac\beta2\norm{x_e-y_e}_2^2\Big)=\prod_{j=1}^m\exp\Big(-\frac\beta{2m}\norm{x_e-y_e}_2^2\Big)
+\]
+because $x_e$ and $y_e$ are unitary. So we can regard $x$ and $y$ as points of the space of all $m$ copies, which lie on the diagonal, and the weight is a Gaussian function of their distance with the parameter $\beta/m$, times $\kappa(x,y)\rho(dx)\rho(dy)$. This is the situation of \cite[Proposition 7]{Tension}. There $\kappa=1$, but the proof is the same for a positive definite kernel $\kappa$. The proposition assumes that
+$\E_\omega\Psi(u+\omega)=\Psi(u)$ for all $u$, and this is true because $\Psi$ is affine in each copy and the copies of $\omega$ are independent and centred. It says that
+\[
+\E_Q\abs{\Psi(z_0)-\Psi(z_1)}^2\le\E_Q\E_\omega\re\ip{\Psi(z_0+\omega)}{\Psi(z_1+\omega)}-\E_Q\re\ip{\Psi(z_0)}{\Psi(z_1)},
+\]
+and by (Q2) $z_0$ and $z_1$ have the same law.
+\end{proof}
+
+\begin{lemma}\label{lem:noise}
+Let $\gamma$ and $\gamma'$ be paths which use no edge twice, and let $I$ be the number of their common edges. Let $u$ and $v$ be configurations of a slice with values in $U(N)$. Then for all $X,Y\in\End\mathcal V$
+\[
+\Big|\E_\omega\re\Tr Y^*(u+\omega)_{[\gamma]}X\big((v+\omega)_{[\gamma']}\big)^*-\re\Tr Y^*u_{[\gamma]}X\big(v_{[\gamma']}\big)^*\Big|\le\big((1+2m\lambda)^{mI}-1\big)\norm X_2\norm Y_2 .
+\]
+\end{lemma}
+\begin{proof}
+For a set $A$ of pairs $(e,j)$ let $F_A$ be the term in the expansion of $(u+\omega)_{[\gamma]}$ in which $\omega_e^{(j)}$ stands in the place of $u_e$ for $(e,j)\in A$, and $u_e$ in all other places. Let $F_A'$ be the same for $v$ and $\gamma'$. Each $\omega^{(j)}_e$ occurs at most once in $F_A$ and in $F'_{A'}$. So $\E_\omega\Tr Y^*F_AXF_{A'}'^*=0$ if
+$A\ne A'$. The term with $A=A'=\emptyset$ is the second term on the left side of the lemma. It remains to consider the non-empty sets $A=A'$ of pairs $(e,j)$, where $e$ is a common edge. By the Cauchy--Schwarz inequality
+\[
+\abs{\E_\omega\Tr Y^*F_AXF_A'^*}=\abs{\E_\omega\Tr(YF_A')^*(F_AX)}\le\big(\E_\omega\norm{F_AX}_2^2\big)^{1/2}\big(\E_\omega\norm{YF'_A}_2^2\big)^{1/2}.
+\]
+$F_A$ is a product of matrices, each of which acts on one factor of $\mathcal V$. They are independent. Some are unitary, and the others are $\omega_e^{(j)}$ or its adjoint, with
+\[
+\E_\omega\,\omega_e^{(j)*}\omega_e^{(j)}=\E_\omega\,\omega_e^{(j)}\omega_e^{(j)*}=\frac{2Nm}\beta\,1=2m\lambda\,1 .
+\]
+So $\E_\omega\norm{F_AX}_2^2=(2m\lambda)^{\abs A}\norm X_2^2$, if we take the means one after the other from the left to the right, and in the same way $\E_\omega\norm{YF_A'}_2^2=(2m\lambda)^{\abs A}\norm Y_2^2$. There are $mI$ pairs $(e,j)$, and the sum of $(2m\lambda)^{\abs A}$ over the non-empty sets $A$ is $(1+2m\lambda)^{mI}-1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:box}]
+We use the notation of \cite[Section 8]{Tension}. So $r=w+1$, $\Lambda=\{0,\dots,w-1\}^{d-2}$, $n=w^{d-2}$, and for $h,k\in\Lambda$ there are paths $\gamma^\alpha_{hk}$, $\alpha\in\mathcal A$, from $h$ to $k+re_1$ in the box, each with at most $(d-1)r$ edges and without repeated edges. Let $V(x)$ be the matrix with the blocks
+\[
+V(x)(h,k)=\frac1{n\abs{\mathcal A}}\sum_{\alpha\in\mathcal A}x_{[\gamma^\alpha_{hk}]}\in\End\mathcal V .
+\]
+It is real affine in each copy of each link. The operators $B$ and $\tilde B$, the products $V_M$ and the numbers $t_M$, $X_M$ and $\mu$ are defined as in \cite{Tension}, with this $V$, with the noise $\omega$ of the copies, and with functions $\psi$ with values in $\End\mathcal V\otimes M_n(\C)$. In particular
+\[
+t_M=\E_Q\re\Tr V_M(z_0)V_M(z_1)^*,\qquad X_M=\E_Q\E_\omega\re\Tr V_M(z_0+\omega)V_M(z_1+\omega)^* ,
+\]
+and $\mu\le1$ is the norm of $B$. The proof in \cite{Tension} has the following steps.
+
+\emph{The string.} $0\le t_M\le e^{-\sigma rM}X_M$ with $\sigma=\sigma_{S_m}$. By Lemma \ref{lem:copies} $2\,\E_Q\norm{V_M(z_0)}_2^2\le X_M+t_M$. The block $(h,k)$ of $V_M(z_0)$ has the charge $S_m$ at $h$ and the opposite charge at $k+Mre_1$. Lemma \ref{lem:string} is true also if $p+Re_1$ is replaced by $p+Re_1+a$ with $a_0=a_1=0$. To see this, let the two rails in Sections \ref{sec:rails} and
+\ref{sec:strings} lie over different points of the plane $\{x_1=0\}$. Nothing else changes in the proofs. We use the lemma with $n=1$ for each block, and get $0\le t_M\le e^{-\sigma rM}\E_Q\norm{V_M(z_0)}_2^2$. So $\E_Q\norm{V_M(z_0)}_2^2\le X_M$, and the claim follows.
+
+\emph{The norm of $B$.} If $t_M\le Kq^M$ for all $M$, then $\mu\le q$. The proof in \cite{Tension} uses only that the matrix entries of $V$ are continuous functions of finitely many links.
+
+\emph{The noise.} Let $I$ be the number of common edges of two independent paths $\gamma^\alpha_{hk}$ with uniformly distributed $h,k,\alpha$, and let $\delta=\E\big[(1+2m\lambda)^{mI}-1\big]$. By \cite{Tension} we have $I\le(d-1)r$ and $\E I\le(d-1)r/n$. So $2m\lambda\cdot mI\le\frac1{125}$ by \eqref{eq:box}, and $\delta\le\frac52m^2\lambda(d-1)r/n\le\frac1{100}$. With
+Lemma \ref{lem:noise} in the place of the expansion in traces, the proof in \cite{Tension} gives $X_M\le K(\mu+3\delta)^M$ for all $M$, if $\mu\ge\frac34$.
+
+\emph{The trial function.} Let $c_h$ be the path from $0$ to $h$ of \cite{Tension}, and let
+\[
+v(h,h')=S_m\big((z_0)_{c_h}\big)^*\,S_m\big((z_1)_{c_{h'}}\big).
+\] Then $\ip vv=n^2N^m$. The number $\ip v{Bv}$ is $n^2$ times the mean of
+\[
+\E_Q\re\Tr S_m\big((z_0)_\tau\big)S_m\big((z_1)_{\tau'}\big)^*
+\]
+over certain curves $\tau$ and $\tau'$ with the same endpoints. By \cite{Tension}
+\[
+\E_Q\norm{(z_0)_\tau-(z_1)_{\tau'}}_2^2\le2N(d^2-d-1)^2\,\ell(r,r).
+\]
+So by \eqref{eq:tensor} each of these numbers is at least $N^m\big(1-m^2(d^2-d-1)^2\ell(r,r)\big)\ge\frac34N^m$. Hence $\mu\ge\frac34$.
+
+Together these steps give $t_M\le K\big(e^{-\sigma r}(\mu+3\delta)\big)^M$, hence $\mu\le e^{-\sigma r}(\mu+3\delta)$. So $e^{\sigma r}\le1+4\delta$, and $\sigma r\le4\delta\le10(d-1)m^2\lambda r/n$.
+\end{proof}
+
 \section{What has been checked in Lean}\label{sec:lean}
 
-Theorems \ref{thm:centre} and \ref{thm:split} and Corollary \ref{cor:sun} have been proved in Lean 4 with Mathlib, for all $d\ge3$ and for every limit $P$ of cubic periodic tori of even side, along any subsequence or ultrafilter. The gauge group is a compact, second countable Hausdorff group with an injective continuous
+Theorems \ref{thm:centre}, \ref{thm:split} and \ref{thm:power} and Corollaries \ref{cor:sun}, \ref{cor:weak} and \ref{cor:all} have been proved in Lean 4 with Mathlib, for all $d\ge3$ and for every limit $P$ of cubic periodic tori of even side, along any subsequence or ultrafilter. The gauge group is a compact, second countable Hausdorff group with an injective continuous
 unitary representation $\rho$, and the weight is $\exp(-\beta\sum_p(1-\frac1N\re\Tr\rho(U_p)))$. So $\beta$ in Lean is $N$ times the $\beta$ of this paper. The proofs use no axioms besides the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The files are in the repository \url{https://github.com/Kuprel/quantum}. The main statements for $SU(N)$ and the list of the axioms are in
 \begin{center}\small
 \url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonCentre.lean},\\
-\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonNality.lean}.
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonNality.lean},\\
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonWeakCharge.lean},\\
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonPowerTension.lean}.
 \end{center}
 The proof in Lean follows the proof above. The modules are in the folder \texttt{lean/math}, and the names of the main theorems are:
 \begin{itemize}\raggedright
@@ -428,7 +586,11 @@ The proof in Lean follows the proof above. The modules are in the folder \texttt
 \item \texttt{WilsonCentre}, \texttt{WilsonCentreTension}: \texttt{Limit.centre\_loops}, \texttt{Limit.centre\_tension} and \texttt{Limit.centre\_zero} are \eqref{eq:main} and Theorem \ref{thm:centre}, and \texttt{special\_zero} is the statement $\sigma_0=0$ of Corollary \ref{cor:sun};
 \item \texttt{WilsonSplit}: \texttt{Limit.pair\_loops}, \texttt{Limit.split\_loops} and \texttt{Limit.split\_tension} are Proposition \ref{prop:pair} and Theorem \ref{thm:split};
 \item \texttt{WilsonSplit}: \texttt{clusters\_ergodic} and \texttt{Limit.clusters\_strong} say that \eqref{eq:cluster} holds if $s_2$ is ergodic, and for $d=4$ if $\beta\le1/1152$, which is $\beta\le1/(1152N)$ in the notation of this paper;
-\item \texttt{WilsonNality}: \texttt{Limit.dual\_tension}, \texttt{Limit.fuse\_tension} and \texttt{Limit.power\_tension} are the properties of $\sigma(\chi)$, and \texttt{special\_nality}, \texttt{special\_fuse}, \texttt{special\_min}, \texttt{special\_lower} and \texttt{special\_prime} are the rest of Corollary \ref{cor:sun}.
+\item \texttt{WilsonNality}: \texttt{Limit.dual\_tension}, \texttt{Limit.fuse\_tension} and \texttt{Limit.power\_tension} are the properties of $\sigma(\chi)$, and \texttt{special\_nality}, \texttt{special\_fuse}, \texttt{special\_min}, \texttt{special\_lower} and \texttt{special\_prime} are the rest of Corollary \ref{cor:sun};
+\item \texttt{WilsonWeakCharge}: \texttt{exists\_nality} says that every irreducible representation has an $N$-ality, and \texttt{special\_two\_values}, \texttt{special\_half}, \texttt{small\_dim}, \texttt{all\_dim} and \texttt{all\_quadratic} are Corollary \ref{cor:weak}. The bounds from \cite{Tension} are theorems of the same library;
+\item \texttt{WilsonCopies}, \texttt{WilsonCopyStep}: \texttt{middle\_slots} is Lemma \ref{lem:noise}, and \texttt{Limit.copy\_step} is Lemma \ref{lem:copies};
+\item \texttt{WilsonCopyWeave}, \texttt{WilsonCopyGrowth}, \texttt{WilsonCopyForce}: the steps in the proof of Proposition \ref{prop:box}, among them \texttt{cable\_trace} for the traces and \texttt{Limit.cable\_decay} for the string, again with the exponent $\sigma_S(R-\frac12)$;
+\item \texttt{WilsonPowerTension}: \texttt{Limit.cable\_width} is Proposition \ref{prop:box}, \texttt{Limit.power\_dim}, \texttt{Limit.power\_dim\_log}, \texttt{Limit.power\_cube} and \texttt{Limit.power\_plane} are Theorem \ref{thm:power}, and \texttt{special\_dim}, \texttt{special\_plane}, \texttt{every\_dim}, \texttt{every\_cube} and \texttt{every\_plane} are Corollary \ref{cor:all}.
 \end{itemize}
 The statements in Remark \ref{rem:need} have not been checked in Lean, and neither has the statement that every character of $Z(G)$ occurs in a representation of $G$. The modules \texttt{WilsonScreening}, \texttt{WilsonScreens} and \texttt{WilsonAdjoint} contain a proof, with similar methods, that the static potential $-\lim_T\frac1T\log W_S(R,T)$ is bounded in $R$ for every $\beta>0$ and every limit $P$ if $S$ is the adjoint representation of $SU(N)$ (\texttt{gluon\_bounded}), or if
 $S$ is the defining representation of $SO(3)$ and this is also the representation in the action (\texttt{rotation\_bounded}). As explained in Section \ref{sec:results}, stronger statements of this kind are known under slightly different assumptions.
@@ -452,6 +614,7 @@ Brett Kuprel directed the project. Claude (Anthropic) found the theorems and the
 \bibitem{Froehlich} J. Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys. Lett. B} 83 (1979), 195--198.
 \bibitem{Greensite} J. Greensite, The confinement problem in lattice gauge theory, \emph{Prog. Part. Nucl. Phys.} 51 (2003), 1--83, arXiv:hep-lat/0301023.
 \bibitem{Kanazawa} T. Kanazawa, Generalizing the Tomboulis--Yaffe inequality to $SU(N)$ lattice gauge theories and general classical spin systems, \emph{Ann. Physics} 324 (2009), 1634--1665, arXiv:0808.3442.
+\bibitem{Tension} B. Kuprel, An upper bound on the string tension of lattice Yang--Mills theory at weak coupling, preprint, 23 December 2026, \url{https://github.com/Kuprel/quantum/blob/main/docs/string-tension/string-tension.tex}.
 \bibitem{LP} B. Lucini and M. Panero, $SU(N)$ gauge theories at large $N$, \emph{Phys. Rep.} 526 (2013), 93--163, arXiv:1210.4997.
 \bibitem{LT} B. Lucini and M. Teper, The $k=2$ string tension in four dimensional $SU(N)$ gauge theories, \emph{Phys. Lett. B} 501 (2001), 128--133, arXiv:hep-lat/0012025.
 \bibitem{Michael} C. Michael, Adjoint sources in lattice gauge theory, \emph{Nucl. Phys. B} 259 (1985), 58--76.

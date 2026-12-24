@@ -4825,6 +4825,11 @@ import math.WilsonCocycleBox
 import math.WilsonComb
 import math.WilsonComparison
 import math.WilsonContrast
+import math.WilsonCopies
+import math.WilsonCopyForce
+import math.WilsonCopyGrowth
+import math.WilsonCopyStep
+import math.WilsonCopyWeave
 import math.WilsonCovariants
 import math.WilsonCoverCut
 import math.WilsonCovers
@@ -4958,6 +4963,7 @@ import math.WilsonPositive
 import math.WilsonPotential
 import math.WilsonPower
 import math.WilsonPowerBarrier
+import math.WilsonPowerTension
 import math.WilsonPrediction
 import math.WilsonProbe
 import math.WilsonProfile
@@ -5074,6 +5080,7 @@ import math.WilsonWalkScale
 import math.WilsonWalls
 import math.WilsonWave
 import math.WilsonWays
+import math.WilsonWeakCharge
 import math.WilsonWeakTension
 import math.WilsonWeave
 import math.WilsonWeighted

@@ -4,13 +4,62 @@ Updated 2026-12-24 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
-below). Rounds 4 to 10 are lattice Yang–Mills. On 22 December 2026 all code
+below). Rounds 4 to 12 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
 conductor. It ended on 24 December 2026 with all its work committed and pushed.
-Round 10 (24 December 2026) is committed and pushed too.
+Round 10 (24 December 2026) is committed and pushed too. Rounds 11 and 12 (the same day) are below
+and are committed.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round 12 on 24 December 2026: weak coupling for all charges, without clustering
+
+**State.** New modules `WilsonCopies`, `WilsonCopyStep`, `WilsonCopyWeave`, `WilsonCopyGrowth`, `WilsonCopyForce`, `WilsonPowerTension`
+(namespace `Theory.WilsonCopies`, 124 + 2 names, no clash with the library), `lean/checks/CheckWilsonPowerTension.lean`, six lines in
+`All.lean`, Theorem 5, Corollary 6 and Section 8 of `docs/centre-charge/centre-charge.tex` (20 pages), a paragraph in
+`docs/WilsonStrongCoupling.md`. All six compile, `leanchecker` passes on each, only the three standard axioms. `All.lean` was not compiled as a
+whole. The proof index and the public pages do not have the modules yet. No old module was changed.
+
+**Theorem.** d ≥ 3, G compact with a faithful ρ of dimension N in the action, *any* limit P of cubic even tori, l = N²/β (λ of the paper).
+Let every central z act as a scalar a(z) in ρ and as a(z)^m in S. If q = m²l ≤ 1/4, then
+- d ≥ 4: σ_S ≤ 10(d−1) q (125440000 (D²+5D+5)² q)^(d−2) with D = d − 3 (`Limit.power_dim`); d = 4: 7·10²¹ q³ (`Limit.power_cube`);
+- d ≥ 3: the same with logarithms (`Limit.power_dim_log`); d = 3: 5·10¹¹ q² log(1/q) (`Limit.power_plane`).
+
+SU(n): m = min(k, n−k) for the N-ality k (`special_dim`, `special_plane`). For β ≥ n⁴ all irreducible representations together
+(`every_dim`, `every_cube`, `every_plane`), q = n⁴/(4β). It is an upper bound only. U18 and U23 stay open.
+
+**Compared with round 11.** No clustering and general G, but m^(2(d−1)) in the place of m, only for m²l ≤ 1/4, and a logarithm for d = 3.
+
+**Proof idea.** By Theorem B take S = ρ^{⊗m}. The box proof of the string tension paper needs functions which are affine in each link. The
+weight exp(β Re tr xy*) is the product of m equal factors with β/m, so the m tensor factors may be treated as m copies of the link with
+*independent* noise of variance m/β (`Limit.copy_step`). Then every tensor factor is affine in its own copy. Two routes with c common links
+cost at most (1+2ml)^(mc) − 1 (`middle_slots`, by Cauchy–Schwarz, no counting of traces). The trace loses at most m² times as much as for ρ
+(`cable_trace`). A *slot* is a *-homomorphism M_N → M_I, and S(g) is an ordered product of slots of ρ(g) (`Cabled`). A limit depends on ρ
+only through its normalised trace (`Limit.recolour`), so the old lemmas apply to ρ⊗1 on the larger space.
+
+**What could come next.**
+- *Idea, not worked out:* put the m lines of ρ^{⊗m} into m disjoint boxes. Then the noise costs m instead of m², which should give
+  m^(2d−3) l^(d−1). One needs strings with charges at m different sites; the handles of Theorem C do this for two sites.
+- d = 3 without the logarithm for all charges: this needs `WilsonQuadratic` (78 modules) for ρ^{⊗m}. Large, and not started.
+- m²l > 1/4: nothing is proved there without clustering.
+
+### Claude round 11 on 24 December 2026: weak coupling for all charges
+
+**State.** New: `lean/math/WilsonWeakCharge.lean`, `lean/checks/CheckWilsonWeakCharge.lean`, Corollary 4 of
+`docs/centre-charge/centre-charge.tex`, a paragraph in `docs/WilsonStrongCoupling.md` and one line in `All.lean`. Compiled, only the three
+standard axioms, `leanchecker` passes on the module. The proof index and the public pages do not have the module yet.
+
+**Result.** SU(n), action of the defining representation, any limit P of cubic even tori, S irreducible, l = n²/β (λ of the paper):
+- every S has an N-ality (`exists_nality`);
+- n ≤ 3, every β > 0: σ_S = 0 or σ_S = σ_1 (`special_two_values`);
+- every n, if P clusters in the mean: σ_S ≤ ⌊n/2⌋ σ_1 (`special_half`);
+- l ≤ 1/4, and n ≤ 3 or P clusters: σ_S ≤ ⌊n/2⌋ C_d l^(d−1) for d ≥ 4 (`small_dim`, `all_dim`), σ_S ≤ C l² for d = 3 (`all_quadratic`). The
+  constants do not depend on S. For d = 4 and n ≤ 3 the bound is 7·10²¹ l³ (`small_cube`).
+
+This combines round 9 with round 10. It is a short corollary, and only an upper bound. U18 and U23 stay open.
+
+The clustering is removed in round 12 above, at the price of a larger power of m.
 
 ### Claude round 10 on 24 December 2026: the string tension depends only on the charge of the centre
 
@@ -63,9 +112,8 @@ charge is bounded at every β; known since 1987, a different proof). Checks: `Ch
 all modules, so compare them with the whole library before a file goes into `All.lean`. `All.lean` itself was not compiled in this round.
 
 **Public pages.** The Wilson loop box of the proof map and the essay state both theorems, and the index has the 15 modules
-(rebuilt with `map/tools/reindex.py`, 113 files). None of the 272 new names exists elsewhere in the library. **Still to do:** the two public
-Claude artifacts. On 24 December the connector was signed in to an account that does not own them ("not found" for both). Build them
-with `tools/artifacts.py` and republish them from the account that owns them.
+(rebuilt with `map/tools/reindex.py`, 113 files). None of the 272 new names exists elsewhere in the library. The two public
+Claude artifacts were republished on 24 December from `124af230`, so they have both theorems too.
 
 Notes, scripts and the written proofs: `~/quantum-scratch/ym/screening/` (`planB.md`, `proofs.md`, `one.sh`, `replay.sh`, and the PDF in
 `paper/`). The build folder of this round was deleted.

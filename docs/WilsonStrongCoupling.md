@@ -476,6 +476,22 @@ For SU(n) the first statement says that the string tension \(\sigma_k\) depends 
 second one gives \(\sigma_{k+l}\le\sigma_k+\sigma_l\), so \(\sigma_k\le\min(k,n-k)\,\sigma_1\). If \(n\) is prime,
 then either all \(\sigma_k\) with \(k\not\equiv0\) are positive or all are zero.
 
+With the bounds for \(\sigma_1\) at weak coupling this bounds the string tensions of all irreducible
+representations at once. For SU(2) and SU(3) each of them is \(0\) or \(\sigma_1\) (`special_two_values`). So in
+every limit \(P\) with \(\lambda=n^2/\beta\le1/4\) each is at most \(C_d\lambda^{d-1}\) for \(d\ge4\)
+(`small_dim`) and at most \(C\lambda^2\) for \(d=3\) (`all_quadratic`), however large the representation is. For
+\(n\ge4\) there is a factor \(\lfloor n/2\rfloor\), and \(P\) has to cluster in the mean (`all_dim`,
+`all_quadratic`).
+
+There is also a bound for every charge in every limit \(P\), without the assumption that \(P\) clusters. Let the
+centre act in \(S\) as in \(\rho^{\otimes m}\), and let \(4m^2\lambda\le1\). Then \(\sigma_S\) is at most
+\(C_d(m^2\lambda)^{d-1}\) for \(d\ge4\) (`Limit.power_dim`) and at most
+\(5\cdot10^{11}(m^2\lambda)^2\log(1/(m^2\lambda))\) for \(d=3\) (`Limit.power_plane`). For SU(n) one can take
+\(m=\min(k,n-k)\), where \(k\) is the \(n\)-ality. So for \(\beta\ge n^4\) one bound holds for all irreducible
+representations: in four dimensions \(\sigma_S\le1.1\cdot10^{20}\,(n^4/\beta)^3\) (`every_cube`). The proof repeats
+the box argument for the string tension with loops in \(\rho^{\otimes m}\). The weight of a link is the product
+of \(m\) equal weights with \(\beta/m\), so each of the \(m\) factors gets its own independent noise.
+
 The full written proofs are in the draft [centre-charge.tex](centre-charge/centre-charge.tex), with the
 earlier work. The first statement was expected, because gluons can screen everything about a charge except the
 action of the centre. For a trivial action of the centre stronger results are known (Nissim 2026, and for
@@ -486,10 +502,15 @@ the second statement, we found no earlier proof.
 
 The modules are in the namespace `Theory.WilsonScreening`. The last ones are
 [`WilsonCentreTension`](../lean/math/WilsonCentreTension.lean),
-[`WilsonSplit`](../lean/math/WilsonSplit.lean) and [`WilsonNality`](../lean/math/WilsonNality.lean).
+[`WilsonSplit`](../lean/math/WilsonSplit.lean), [`WilsonNality`](../lean/math/WilsonNality.lean) and
+[`WilsonWeakCharge`](../lean/math/WilsonWeakCharge.lean). The bound without clustering is in the namespace
+`Theory.WilsonCopies`, and its last module is
+[`WilsonPowerTension`](../lean/math/WilsonPowerTension.lean).
 [`WilsonAdjoint`](../lean/math/WilsonAdjoint.lean) shows that the static potential of an adjoint charge is
 bounded at every \(\beta>0\). The checks are [`CheckWilsonCentre`](../lean/checks/CheckWilsonCentre.lean),
-[`CheckWilsonNality`](../lean/checks/CheckWilsonNality.lean) and
+[`CheckWilsonNality`](../lean/checks/CheckWilsonNality.lean),
+[`CheckWilsonWeakCharge`](../lean/checks/CheckWilsonWeakCharge.lean),
+[`CheckWilsonPowerTension`](../lean/checks/CheckWilsonPowerTension.lean) and
 [`CheckWilsonScreening`](../lean/checks/CheckWilsonScreening.lean).
 
 ## The mass gap at strong coupling
