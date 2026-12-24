@@ -1,6 +1,6 @@
 # AdS/CFT (U23) handoff
 
-Updated 2026-12-22 UTC. Claude covered the work through 7o.
+Updated 2026-12-24 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
@@ -136,12 +136,12 @@ Villain action, exponentially small (abstract read only). The paper draft says a
 
 **Next steps, in order.**
 
-1. The paper compiles (22 pages, tectonic) and has its author line and AI-use section since
+1. The paper compiles (41 pages, tectonic) and has its author line and AI-use section since
    186f0e7d. The arXiv submission is in the user's hands. Send no emails about it without the
    user's go-ahead.
-2. Any copy of the paper without Theorem 2 (sharp loop bounds) is older. Use the current file.
-3. The bound σ ≤ C λ² for d = 3 is proved in Lean (below). With the user's go-ahead: add the theorem to the paper, or
-   write a second paper.
+2. Any copy of the paper without Theorem 5 (no logarithm for d = 3) is older. Use the current file.
+3. Done: the bound σ ≤ C λ² for d = 3 is Theorem 5 of the paper, with a full written proof in Sections 10 to 16. The
+   user chose the same paper over a second one.
 4. Optional: the logarithm in V(R) for SU(N) and d = 3, and the round 8 result for `wilsonLaw` in `CheckLatticeMass`.
 
 **The logarithm in V(R) for SU(N), d = 3 (hand sketch, not proved).** Use `decay_of` with the comb frames. Its bound is
@@ -149,7 +149,7 @@ the mean of Π_j J_j/(J_j + κλ), where J_j depends on the spatial links of the
 rough links need a bound of the kind E exp(s Σ_j cost(p + j e₀)) ≤ (1 − s)^(−N²T) for one spatial plaquette in T slices,
 from Gaussian domination. This should give V(R) ≥ cκλ(1 + log min(R, 1/(Nλ))).
 
-**The last logarithm for d = 3 is removed (Lean, 23 December 2026; not in the paper yet).**
+**The last logarithm for d = 3 is removed (Lean and paper, 23 December 2026).**
 For every N and every d ≥ 3 there is a constant C such that σ ≤ C λ² for all closed G ⊂ U(N), all λ ≤ 1/4 and all
 limits of cubic periodic tori (`Limit.tension_quadratic` in `WilsonQuadratic`). C depends only on N and d. It is not
 explicit. The blocks of the proof have a side of about 2·10²⁴, so C is astronomically large. The statement is new only for d = 3; for d ≥ 4 the bound λ^(d−1) is better.
@@ -157,9 +157,9 @@ Lean accepts the theorem with the axioms `propext`, `Classical.choice` and `Quot
 
 - *Files.* 78 new modules in `lean/math` (all imported by `WilsonQuadratic`) and `lean/checks/CheckWilsonQuadratic.lean`, with the
   statements for SU(n) and U(n) in dimension 3. They were built from scratch together with all library modules below them
-  (the new ones with warnings as errors), and Lean's `leanchecker` was run on them. `release.py` was not run. A hand proof of 18 pages is in
-  `/var/tmp/brett-jepa-ym.uyeYTxdF/notes/nolog`, a temporary folder. Two reviewing agents found no gap in it. The Lean proof follows
-  the same plan but differs in details.
+  (the new ones with warnings as errors), and Lean's `leanchecker` was run on them. `release.py` was not run. The written
+  proof in the paper (Sections 10 to 16) follows the Lean proof, and Section 17 lists the Lean file of every step. An older hand proof,
+  which differs in details, is in `/var/tmp/brett-jepa-ym.uyeYTxdF/notes/nolog`, a temporary folder.
 - *Idea.* Thin lines have a self-energy with a logarithm. So the string is made of fat lines. The lattice is divided into
   blocks of side B, and the line of the next level is a unitary average of B lines in a row over the sites of a block
   (`WilsonCayley`, `WilsonMesh`). This is repeated up to the width ≈ 1/λ.

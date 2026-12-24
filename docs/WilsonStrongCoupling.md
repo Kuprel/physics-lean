@@ -359,8 +359,8 @@ Let \(\lambda=N/\beta\), with the weight written as
 Loops with sides \(1\le T\le R\) satisfy
 \(1-W(R,T)\le C\lambda R\) for \(d\ge4\) and \(1-W(R,T)\le C\lambda R(1+\log T)\) for \(d\ge3\),
 with one absolute constant \(C\).
-The paper is the draft [string-tension.tex](string-tension/string-tension.tex). The bound
-\(C_N\lambda^2\) is not in the paper yet.
+The paper is the draft [string-tension.tex](string-tension/string-tension.tex). It contains full written
+proofs of the bounds in this section.
 
 For U(N), and for SU(N) with \(N\ge2\), the loop bounds are sharp up to constants that do not depend on \(N\).
 For all \(\beta>0\) and \(1\le T\le R\):
