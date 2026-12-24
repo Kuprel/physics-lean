@@ -4,6 +4,7 @@ M28	equivalence	Theory.Lindblad.characterization	math/LindbladFlow.lean	For a fi
 M28	converse	Theory.Lindblad.exponential	math/LindbladFlow.lean	A GKSL generator gives a continuous channel semigroup in matrix coordinates.
 M29	model	Theory.StateExtension.transpose_states	math/StateExtension.lean	Transposition preserves density matrices and their mixtures.
 M29	obstruction	Theory.StateExtension.transpose_fails	math/StateExtension.lean	In dimension at least two, transposition fails positivity on the joint system with an idle reference.
+M30	application	Theory.ModelExamples.quantum_pair	math/ModelExamples.lean	The ordinary quantum model keeps every mixture of qubit pairs and reaches every pure state in every compatible chart, so its states are the density matrices up to the mirror.
 M85	application	Theory.WardTakahashi.Cutoff.example_expansion	math/WardCutoff.lean	One open line with a compact momentum cutoff and regular external momenta. No closed cycles or cutoff limit.
 M85	model	Theory.WardTakahashi.Cutoff.spacelike_example	math/WardCutoff.lean	Unit mass and nonzero spacelike transfer with a neighborhood of nonempty terms.
 M85	application	Theory.WardTakahashi.Shell.dressed_nonvacuous	math/WardShell.lean	Feynman-gauge one-loop self-energy and vertex with photon mass one, cut off to a small cube around zero, for every nonzero mass and all regular external momenta. The first-order self-energy is not zero. The contracted first-order vertex is not zero when p and p + q lie on opposite sides of the shell. Orders two and higher are empty. No closed cycles or cutoff limit.
@@ -13,6 +14,7 @@ M85	model	Theory.WardTakahashi.Shell.closed_nonvacuous	math/WardShell.lean	A for
 M85	obstruction	Theory.WardTakahashi.Shell.correction_zero_of_bounded	math/WardShell.lean	For nonzero q, a closed loop whose terms vanish almost everywhere outside a bounded set has zero vertex correction. A closed loop with a nonzero correction needs an unbounded cutoff.
 M85	obstruction	Theory.WardTakahashi.Shell.weight_vanishes_on_shell	math/WardShell.lean	If a batch consists of a single electron line of nonzero mass with a continuous weight, the weight vanishes at every point of the mass shell. A Gaussian or any other continuous weight without zeros gives no such batch.
 M85	model	Theory.WardTakahashi.Shell.near_shell	math/WardShell.lean	Unit mass, p = q = 0. A line weighted by its squared denominators and cut off to a ball that meets the shell is a batch whose integrand is not zero arbitrarily close to the shell. A continuous weight on a single uncut line of nonzero mass must vanish on the shell (weight_vanishes_on_shell). This weight vanishes only on the shell.
+M87	model	Theory.ModelExamples.mode_contracts	math/ModelExamples.lean	One fermion mode on 2 × 2 matrices, whose contraction of the lowering operator with the raising operator is 1.
 M105	model	Theory.RindlerCharge.solution	math/RindlerCharge.lean	Flat Rindler patch. Set the quadratic coefficient to zero for the Einstein density. No curved horizon is constructed.
 P2	application	Theory.ReconstructionModel.bit_state_ball	physics/ReconstructionModel.lean	The measured bit of the matrix experiments has a ball chart. The count exceeds the chart dimension by one.
 P5	model	Theory.MatrixNormalized.normalized	physics/MatrixNormalized.lean	Trace weights, unitary conjugations, joint matrix tables and a finite bit calibration.
@@ -25,6 +27,7 @@ P9	application	Theory.ReconstructionModel.pair_trace	physics/ReconstructionModel
 P10	model	Theory.MatrixNormalized.experiments	physics/MatrixApplications.lean	Joint experiments recover the observed matrix operations at every size.
 P11	application	Theory.MatrixNormalized.rotating_clock	physics/MatrixApplications.lean	The clock is a qubit undergoing a continuous unit-speed rotation.
 P11	model	Theory.ReconstructionModel.clock_premises	physics/ReconstructionModel.lean	A qubit rotating at unit speed satisfies A20 and A23 for its clock.
+P12	model	Theory.PhysicsExamples.clock_group	physics/PhysicsExamples.lean	The quantum harmonic oscillator passes both clock tests at every mass and frequency, and some state changes in time.
 P13	model	Theory.MatrixNormalized.experiments	physics/MatrixApplications.lean	Joint experiments recover the observed matrix operations at every size.
 P14	model	Theory.MatrixNormalized.experiments	physics/MatrixApplications.lean	Joint experiments recover the observed matrix operations at every size.
 P14	application	Theory.MatrixNormalized.chsh	physics/MatrixApplications.lean	The reconstructed product coordinates realize all singlet visibilities.
@@ -37,7 +40,12 @@ P24	application	Theory.FieldCalibration.stable_example	physics/FieldCalibration.
 P24	obstruction	Theory.FieldCalibration.unbounded_example	physics/FieldCalibration.lean	The comparisons and a static mode can hold without gauge invariance when the spectrum has no floor.
 P26	equivalence	Theory.FrameDetector.gauge_anomaly_iff	physics/FrameDetector.lean	Two probes characterize consistency within the two-parameter family for a positive number of copies.
 P26	obstruction	Theory.FrameDetector.gravity_unseen	physics/FrameDetector.lean	Outside the family the probes can pass without consistency. Eight colourless left-handed weak singlets of hypercharge 1 and one right-handed singlet of hypercharge 2 pass every probe with gravitational sum 6.
+P48	model	Theory.PhysicsExamples.schrodinger_weyl	physics/PhysicsExamples.lean	Shifts and phases on square-integrable functions satisfy the Weyl law at the physical scale, regularity and irreducibility in every finite dimension.
+P50	model	Theory.PhysicsExamples.hermite_moments	physics/PhysicsExamples.lean	All normalized Hermite functions have finite moments. The first is Gaussian and the second is not.
 P51	equivalence	Theory.Oscillator.closure_eq	math/OscillatorCore.lean	The Hamiltonian, defined by its levels on the Hermite basis, is the closure of the harmonic oscillator differential operator on Schwartz functions.
+P52	model	Theory.PhysicsExamples.gaussian_packet	physics/PhysicsExamples.lean	Every decaying complex quadratic exponent gives a normalized Gaussian state, with any mean position, mean momentum and chirp.
+P53	application	Theory.PhysicsExamples.bump_waves	physics/PhysicsExamples.lean	A smooth bump potential, which is not zero, has both wave operators for every mass and coupling.
+P54	application	Theory.PhysicsExamples.bump_scattering	physics/PhysicsExamples.lean	A smooth bump potential with positive integral has the Born expansion with a quadratic error for every mass.
 U1	restricted	Theory.HermitianCode.Candidates.appendix_exclusions	math/MagicStateSpectra.lean	A40 excludes ten candidate enumerators for Hermitian codes. General stabilizer protocols remain open.
 U2	restricted	Theory.ZhangYeung.pure	math/ZhangYeung.lean	The four-register inequality holds for pure states.
 U2	obstruction	Theory.ZhangYeung.obstruction	math/EntropyObstruction.lean	The outer entropy constraints alone admit a violation. This gives no density matrix.

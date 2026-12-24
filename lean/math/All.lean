@@ -2968,6 +2968,7 @@ import math.ModeLimit
 import math.ModeLimits
 import math.ModeQuantization
 import math.ModeReadings
+import math.ModelExamples
 import math.ModelOperations
 import math.ModularAnalytic
 import math.ModularCut

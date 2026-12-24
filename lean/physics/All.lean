@@ -459,6 +459,7 @@ import physics.PhotonSource
 import physics.PhysicalConsequences
 import physics.PhysicalReachability
 import physics.PhysicalTime
+import physics.PhysicsExamples
 import physics.PlanckResponse
 import physics.PlaneMomentum
 import physics.PlaneReflection
