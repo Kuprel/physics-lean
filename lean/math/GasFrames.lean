@@ -69,7 +69,7 @@ theorem kinetic_equation (Λ : Wigner.timeKeeping) (b x : Four) (f : Four → P 
     (hf : ∀ q, DifferentiableAt ℝ (fun y => f y q) (move b Λ x))
     (he : equation μ ν p (f ∘ move b Λ) x) :
     equation μ ν (observer Λ p) f (move b Λ x) := by
-  unfold equation at he ⊢
+  unfold equation tested at he ⊢
   rw [stream Λ b x f hf] at he
   exact he
 end
@@ -131,6 +131,6 @@ theorem gas_in_frame {c : ℝ} {G : Subgroup (Equiv.Perm Event)}
   refine ⟨Λ, hΛ, hf, incoming hf (shell_in_frame Λ hs),
     momentum (collision_in_frame Λ hc), ?_⟩
   intro x f hp hd hreg hi he
-  exact (h_theorem hp hreg hi (kinetic_equation Λ b x f hd he)).1
+  exact (h_theorem hp hreg hi (kinetic_equation Λ b x f hd he _)).1
 end
 end Theory.GasFrames

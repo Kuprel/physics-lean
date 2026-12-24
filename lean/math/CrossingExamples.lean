@@ -40,7 +40,7 @@ theorem escaping_local : escaping.Along flat 1 := by
   refine ⟨zero_le_one, hc, hc, h0, h0, h0, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact fun t _ => hasDerivAt_const t (1 * 1 : ℝ)
   · exact fun _ x => hasDerivAt_const x (1 * 1 : ℝ)
-  · exact fun _ _ _ _ => ⟨by norm_num [Current.v, escaping], le_rfl⟩
+  · exact fun _ _ _ _ => by norm_num [Current.u, Current.v, escaping]
   · exact fun _ _ _ _ => by norm_num [Current.production, escaping]
   · intro x _
     simp [flat, escaping, Beam.area]

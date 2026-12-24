@@ -43,18 +43,26 @@ theorem local_of_no_link (record : FieldDetection T K) {p q : Site} (none : ¬ C
   refine ⟨fun r hr => Classical.byContradiction fun ne => none (record.1 _ _ _ hr ne),?_,h,comm⟩
   · exact fun U hu V hv x hx z hz => Classical.byContradiction fun ne => none (record.2 _ _ U hu V hv x hx z hz ne)
 
+/-- The speed c bounds every recorded link in every frame. Such a speed
+exists exactly when A21 and A22 hold (`forward_cone_iff`). -/
+def Bounds (c : ℝ) : Prop := 0 < c ∧ ∀ i l, (T.dist i l : ℝ) ≤ c * T.dt i l
+
+/-- At every such speed, spacelike separated sites commute. -/
+theorem commutation_at {c : ℝ} (speed : Bounds T c) (record : FieldDetection T K) {p q : Site}
+    (out : Outside T c p q) : Local T K p q := by
+  obtain ⟨i,far⟩ := out
+  apply local_of_no_link T K record
+  rintro ⟨l,hit⟩
+  exact far.not_ge ((show (T.gap i p q : ℝ) ≤ T.dist i l from (hit i).2).trans
+    ((speed.2 i l).trans (mul_le_mul_of_nonneg_left (hit i).1 speed.1.le)))
+
 /-- One common speed works for all controls, tests and input vectors. -/
 theorem spacelike_commutation (forward : A21 T.dt) (record : FieldDetection T K)
     (speed : A22 T.dt T.dist) :
     ∃ c : ℝ, 0 < c ∧ (∀ i l, (T.dist i l : ℝ) ≤ c * T.dt i l) ∧
     ∀ p q, Outside T c p q → Local T K p q := by
   obtain ⟨c,hc,bound⟩ := PhysicalConsequences.forward_cone _ _ forward speed
-  refine ⟨c,hc,bound,?_⟩
-  rintro p q ⟨i,far⟩
-  apply local_of_no_link T K record
-  rintro ⟨l,hit⟩
-  exact far.not_ge ((show (T.gap i p q : ℝ) ≤ T.dist i l from (hit i).2).trans
-    ((bound i l).trans (mul_le_mul_of_nonneg_left (hit i).1 hc.le)))
+  exact ⟨c,hc,bound,fun _ _ out => commutation_at T K ⟨hc,bound⟩ record out⟩
 
 section Algebras
 

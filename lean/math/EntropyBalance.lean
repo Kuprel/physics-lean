@@ -45,7 +45,7 @@ structure Along (j : Current) (B : Beam) (L : ℝ) : Prop where
   side_cont : Continuous j.side
   time_deriv : ∀ t x, HasDerivAt (fun r => j.u (r,x)) (j.dt (t,x)) t
   space_deriv : ∀ t x, HasDerivAt (fun r => j.v (t,r)) (j.dx (t,x)) x
-  future : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, 0 ≤ j.v (t,x) ∧ j.v (t,x) ≤ j.u (t,x)
+  future : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, |j.v (t,x)| ≤ j.u (t,x)
   second : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, 0 ≤ j.production (t,x)
   jacobian : ∀ x ∈ Icc 0 L, j.area (x,x) = B.area x
   normal : ∀ x ∈ Icc 0 L, j.density (x,x) - j.flow (x,x) = B.s x
@@ -85,8 +85,7 @@ theorem Along.slice_le (h : j.Along B L) {r : Set ℝ} (hr : r ⊆ Icc 0 L) :
   refine setIntegral_mono_set (hf.continuousOn.integrableOn_compact isCompact_Icc) ?_
     (ae_of_all _ fun _ hx => hr hx)
   filter_upwards [ae_restrict_mem measurableSet_Icc] with x hx
-  have ht := h.future x hx 0 (left_mem_Icc.mpr hx.1)
-  exact ht.1.trans ht.2
+  exact (abs_nonneg _).trans (h.future x hx 0 (left_mem_Icc.mpr hx.1))
 
 theorem Along.end_closed (h : j.Along B L) (he : ∀ t ∈ Icc 0 L, j.v (t,L) = 0) :
     face j.v L = 0 := by

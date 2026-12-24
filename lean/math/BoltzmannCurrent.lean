@@ -67,19 +67,25 @@ def current (μ : Measure P) (p : P → Four) (f : Four → P → ℝ) (x : Four
 def divergence (J : Four → Four) (x : Four) :=
   ∑ i, deriv (fun t : ℝ => J (x + t • Pi.single i 1) i) 0
 
+/-- The local kinetic equation, tested against one observable. -/
+def tested (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
+    (f : Four → P → ℝ) (x : Four) (φ : P → ℝ) : Prop :=
+  Integrable (fun q => φ q * streaming p f x q) μ →
+    Integrable (transfer (f x) φ) ν →
+    (∫ q, φ q * streaming p f x q ∂μ) = collision ν (f x) φ
+
 /-- The local kinetic equation, tested against any admissible observable. -/
 def equation (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
     (f : Four → P → ℝ) (x : Four) : Prop :=
-  ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
-    Integrable (transfer (f x) φ) ν →
-    (∫ q, φ q * streaming p f x q ∂μ) = collision ν (f x) φ
+  ∀ φ : P → ℝ, tested μ ν p f x φ
 
 variable {μ : Measure P} {ν : Measure (Channel P)} {p : P → Four}
   {f : Four → P → ℝ} {x : Four}
 
 theorem balance (hf : ∀ q, 0 < f x q)
     (hr : ∀ i, Regular μ (fun q => p q i) (line f x i) 0)
-    (hn : Integrable (production (f x)) ν) (he : equation μ ν p f x) :
+    (hn : Integrable (production (f x)) ν)
+    (he : tested μ ν p f x (fun q => -log (f x q))) :
     divergence (current μ p f) x = ∫ a, production (f x) a ∂ν := by
   let D := fun i => integrand (fun q => p q i) (line f x i) 0
   have hi (i : Fin 4) (_ : i ∈ Finset.univ) : Integrable (D i) μ :=
@@ -93,16 +99,18 @@ theorem balance (hf : ∀ q, 0 < f x q)
     dsimp only [D, integrand]
     rw [h₀]
     ring
-  have ht := he (fun q => -log (f x q)) (hs.symm ▸ integrable_finsetSum _ hi)
+  have ht := he (hs.symm ▸ integrable_finsetSum _ hi)
     (by rw [log_test hf]; exact hn)
   rw [hs, integral_finsetSum _ hi, collision, log_test hf] at ht
   rw [divergence, ← ht]
   exact Finset.sum_congr rfl fun i _ => (hr i).differentiate.2.deriv
 
-/-- Relativistic H theorem with the equality criterion of detailed balance. -/
+/-- Relativistic H theorem with the equality criterion of detailed balance.
+Only the logarithmic test of the kinetic equation enters. -/
 theorem h_theorem (hf : ∀ q, 0 < f x q)
     (hr : ∀ i, Regular μ (fun q => p q i) (line f x i) 0)
-    (hn : Integrable (production (f x)) ν) (he : equation μ ν p f x) :
+    (hn : Integrable (production (f x)) ν)
+    (he : tested μ ν p f x (fun q => -log (f x q))) :
     0 ≤ divergence (current μ p f) x ∧
     (divergence (current μ p f) x = 0 ↔
       ∀ᵐ a ∂ν, pair (f x) a.1 = pair (f x) a.2) := by

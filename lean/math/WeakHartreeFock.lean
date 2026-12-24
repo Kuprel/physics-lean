@@ -76,7 +76,7 @@ theorem equations (ha : Herm A) (hb : Interaction B) {u : ι → H}
   intro i v
   apply weak_eq hu hf
   intro z hz
-  have hv := variation hu i h (field_form ha hb u (Finset.univ.erase i))
+  have hv := variation i h (field_form ha hb u (Finset.univ.erase i))
     ⟨_,remove_one hb u i⟩ hz
   rw [fockForm,← Finset.add_sum_erase _ _ (Finset.mem_univ i),hb.cancel,zero_add]
   exact hv

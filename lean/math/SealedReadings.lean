@@ -56,7 +56,7 @@ structure RayTest (j : Current) (B : Beam) (L : ℝ) : Prop where
   time : ∀ t x, HasDerivAt (fun r => j.u (r,x)) (j.dt (t,x)) t
   space : ∀ t x, HasDerivAt (fun r => j.v (t,r)) (j.dx (t,x)) x
   streams : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x,
-    ∃ s a : ℝ, 0 ≤ s ∧ a ∈ Icc (0:ℝ) 1 ∧ j.u (t,x) = s ∧ j.v (t,x) = a*s
+    ∃ s a : ℝ, 0 ≤ s ∧ |a| ≤ 1 ∧ j.u (t,x) = s ∧ j.v (t,x) = a*s
   probe : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, productionTest (j.production (t,x))
   matchCut : ∀ x ∈ Icc 0 L, compareAt j B x
   endFace : ∀ t ∈ Icc 0 L, j.area (t,L) = 0 ∨ j.flow (t,L) = 0
@@ -68,8 +68,8 @@ theorem along {j : Current} {B : Beam} {L : ℝ} (test : RayTest j B L) :
     fun x hx t ht => second_law (test.probe x hx t ht),?_,?_⟩
   · intro x hx t ht
     obtain ⟨s,a,hs,ha,e,f⟩ := test.streams x hx t ht
-    rw [e,f]
-    exact ⟨mul_nonneg ha.1 hs,mul_le_of_le_one_left hs ha.2⟩
+    rw [e,f,abs_mul,abs_of_nonneg hs]
+    exact mul_le_of_le_one_left hs ha
   · intro x hx
     obtain ⟨_,inj,_,area,_⟩ := test.matchCut x hx
     exact inj area

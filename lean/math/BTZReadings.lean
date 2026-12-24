@@ -163,9 +163,9 @@ theorem variation (hL : 0 < L) (hG : 0 < G) (hq : |q| < p) {t : ℝ} (ht : 0 < t
       ((hasDerivAt_id' t).mul_const p) ((hasDerivAt_id' t).mul_const q)
       (mul_pos ht ((abs_nonneg _).trans_lt hq))
 
-/-- The regular circle fixes one positive temperature. The entropy
-of the boundary measurement obeys the first law at every positive
-scale, with its zero value and continuity derived from the count. -/
+/-- The regular circle fixes one positive temperature. The entropy of the
+boundary measurement obeys the first law at every positive scale and tends
+to 0 with the scale. At scale 0 the count does not grow, so its logarithm per unit scale tends to 0. -/
 theorem btz_thermal_reference (hL : 0 < L) (hG : 0 < G) (hq : |q| < p) :
     (∃! T, regular L G p q T) ∧
     (∀ T, regular L G p q T → surfaceGravity L p q = 2 * π * T) ∧

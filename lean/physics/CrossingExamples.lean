@@ -113,7 +113,7 @@ def localized (hG : 0 < G) (hh : 0 < ℏ) (hw : 0 < W) :
     ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i y x hx
     have hp := (along hG hh).future x hx 0 (left_mem_Icc.mpr hx.1)
-    exact mul_nonneg (sq_nonneg _) (hp.1.trans hp.2)
+    exact mul_nonneg (sq_nonneg _) ((abs_nonneg _).trans hp)
   · intro i y
     exact (continuous_const.mul hc).continuousOn.integrableOn_compact isCompact_Icc
   · intro i
@@ -128,7 +128,7 @@ def localized (hG : 0 < G) (hh : 0 < ℏ) (hw : 0 < W) :
   · apply ae_of_all
     intro y x hx
     have hp := (along hG hh).future x hx 0 (left_mem_Icc.mpr hx.1)
-    have hn : 0 ≤ d x := hp.1.trans hp.2
+    have hn : 0 ≤ d x := (abs_nonneg _).trans hp
     change (∑ _i : Fin W, log W * ((W : ℝ)⁻¹ ^ 2 * d x)) ≤ d x
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     have he : log W ≤ W := by linarith [Real.log_le_sub_one_of_pos hw']

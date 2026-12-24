@@ -10,11 +10,11 @@ one H-almost everywhere, with one half precisely on its interface.
 For the application the probabilities are normalized bulk volumes in
 shrinking balls on the same cutoff slice.
 
-The homology rule is minimization over regions with a given trace.
-It must allow Boolean regrouping. No dimension or connectedness
-restriction is placed on the boundary regions. We never need H to
-be finite on the whole bulk or an assumption identifying area with
-a nonlocal perimeter.
+The homology rule is minimization over regions with a given trace, for each
+allowed boundary region. At any other boundary region the entropy is only a lower
+bound for the areas. The bulk regions must allow Boolean regrouping. The allowed
+boundary regions can be disconnected. We never need H to be finite on the whole
+bulk or an assumption identifying area with a nonlocal perimeter.
 -/
 namespace Theory.HomologyCuts
 open MeasureTheory Set Filter Topology
@@ -33,7 +33,8 @@ structure SurfaceCuts (V B : Type*) [MeasurableSpace V] where
   regular : ∀ x, valid x → ∀ᵐ p ∂H, RegularAt (sample p) x (surface x) p
   regroup : ∀ {x y z}, valid x → valid y → valid z → ∀ f, valid (f ∘ code x y z)
   entropy : (B → Bool) → ℝ
-  minimum : ∀ R, ∃ x, x ∘ boundary = R ∧ H.real (surface x) = entropy R ∧ valid x
+  allowed : (B → Bool) → Prop
+  minimum : ∀ R, allowed R → ∃ x, x ∘ boundary = R ∧ H.real (surface x) = entropy R ∧ valid x
   lower : ∀ x, valid x → entropy (x ∘ boundary) ≤ H.real (surface x)
 
 namespace SurfaceCuts
@@ -80,11 +81,11 @@ theorem submodular (hx : M.valid x) (hy : M.valid y) :
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_left (by exact_mod_cast ssa_bits i j) (hw i j)
 
-theorem strong_subadditivity (R S : B → Bool) :
+theorem strong_subadditivity {R S : B → Bool} (hR : M.allowed R) (hS : M.allowed S) :
     M.entropy (fun b => R b && S b) + M.entropy (fun b => R b || S b) ≤
       M.entropy R + M.entropy S := by
-  obtain ⟨x,rfl,hx,vx⟩ := M.minimum R
-  obtain ⟨y,rfl,hy,vy⟩ := M.minimum S
+  obtain ⟨x,rfl,hx,vx⟩ := M.minimum R hR
+  obtain ⟨y,rfl,hy,vy⟩ := M.minimum S hS
   rw [← hx,← hy]
   exact (add_le_add (M.lower _ (M.regroup vx vy vy meet))
     (M.lower _ (M.regroup vx vy vy join))).trans (M.submodular vx vy)

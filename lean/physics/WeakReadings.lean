@@ -54,17 +54,17 @@ variable {n : ℕ} {s : Finset (Fin n)} {T : Vec n →ₗ[ℂ] Vec n}
 
 theorem neutral_decay_model (h : NeutralCounts s T M c rate) :
     (amplitudes T)ᴴ * amplitudes T = 1 ∧
-    ∀ ε : ℝ, 0 < ε → ∀ i j, rate ε i j =
+    ∀ ε : ℝ, 0 < ε → ε < M → ∀ i j, rate ε i j =
       Complex.normSq (((amplitudes T)ᴴ * project s * amplitudes T) i j) * window M c ε := by
-  refine ⟨unitary h.preserve,fun ε he i j => ?_⟩
-  simpa only [isotropic onShell_axial] using h.counts ε he i j
+  refine ⟨unitary h.preserve,fun ε he hm i j => ?_⟩
+  simpa only [isotropic onShell_axial] using h.counts ε he hm i j
 
 theorem total_width (h : NeutralCounts s T M c rate) :
     Tendsto (fun ε => ∑ i, ∑ j, rate ε i j) (𝓝[>] 0) (𝓝 (s.card * width M c)) := by
   obtain ⟨hu,eq⟩ := neutral_decay_model h
   apply (InclusiveDecay.total_width s (amplitudes T) hu M c h.positive).congr'
-  filter_upwards [self_mem_nhdsWithin] with ε he
-  simp only [eq ε he,InclusiveDecay.inclusive]
+  filter_upwards [Ioo_mem_nhdsGT (show 0 < M from h.positive)] with ε he
+  simp only [eq ε he.1 he.2,InclusiveDecay.inclusive]
 end WeakReadings
 end
 end Theory

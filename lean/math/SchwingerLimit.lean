@@ -10,7 +10,9 @@ eventually. This constructs a cluster point and makes no uniqueness claim.
 
 D supplies the fixed space of tests, the sewing operation, and the vacuum
 label. The limiting functional replaces D.S. Only the regulated functions
-S enter the compactness estimate and the limit.
+S enter the compactness estimate and the limit. Positivity, the Hermitian
+property and the normalization need only hold in the limit, because a
+cutoff can break translations in time.
 -/
 namespace Theory.SchwingerLimit
 open SchwingerData SchwingerTime Filter Topology
@@ -43,11 +45,13 @@ structure Family (D : Data V B P Q) where
   p : D.laplace → ℝ
   small : Tendsto p (𝓝 0) (𝓝 0)
   estimate : ∀ b, ∀ᶠ i in l, ‖S i b‖ ≤ p b
-  positive : ∀ f : D.words, ∀ᶠ i in l,
-    0 ≤ (S i ⟨D.pair f.val f.val,D.ordered f f⟩).re
-  hermitian : ∀ f g : D.words, ∀ᶠ i in l,
-    conj (S i ⟨D.pair g.val f.val,D.ordered g f⟩) = S i ⟨D.pair f.val g.val,D.ordered f g⟩
-  normal : ∀ᶠ i in l, S i ⟨D.pair D.empty.val D.empty.val,D.ordered D.empty D.empty⟩ = 1
+  positive : ∀ (f : D.words) (ε : ℝ), 0 < ε → ∀ᶠ i in l,
+    -ε ≤ (S i ⟨D.pair f.val f.val,D.ordered f f⟩).re
+  hermitian : ∀ f g : D.words, Tendsto (fun i =>
+    conj (S i ⟨D.pair g.val f.val,D.ordered g f⟩) -
+      S i ⟨D.pair f.val g.val,D.ordered f g⟩) l (𝓝 0)
+  normal : Tendsto (fun i =>
+    S i ⟨D.pair D.empty.val D.empty.val,D.ordered D.empty D.empty⟩) l (𝓝 1)
 
 namespace Family
 variable {l} {D : Data V B P Q} (A : Family l D)
@@ -80,14 +84,13 @@ def functional : D.laplace →L[ℂ] ℂ where
 
 def result : Data V B P Q := { D with
   S := A.functional
-  positive := fun f => ge_of_tendsto
-    ((Complex.continuous_re.tendsto _).comp (A.tends _))
-    ((A.positive f).filter_mono (refines l))
-  hermitian := fun f g => tendsto_nhds_unique
-    (((continuous_star.tendsto _).comp (A.tends _)).congr'
-      ((A.hermitian f g).filter_mono (refines l))) (A.tends _)
-  normal := tendsto_nhds_unique (A.tends _)
-    (tendsto_const_nhds.congr' ((A.normal.filter_mono (refines l)).mono (fun _ h => h.symm))) }
+  positive := fun f => le_of_forall_pos_le_add fun ε he => neg_le_iff_add_nonneg.mp
+    (ge_of_tendsto ((Complex.continuous_re.tendsto _).comp (A.tends _))
+      ((A.positive f ε he).filter_mono (refines l)))
+  hermitian := fun f g => sub_eq_zero.mp (tendsto_nhds_unique
+    (((continuous_star.tendsto _).comp (A.tends _)).sub (A.tends _))
+    ((A.hermitian f g).mono_left (refines l)))
+  normal := tendsto_nhds_unique (A.tends _) (A.normal.mono_left (refines l)) }
 
 def regular (L : Regular D) : Regular A.result := { L with }
 

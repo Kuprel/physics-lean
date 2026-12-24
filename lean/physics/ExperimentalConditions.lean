@@ -584,18 +584,19 @@ def E61 (J : SpacelikeSmearing.Test) (l r : SpectralBoost.Mom → ℂ) : Prop :=
 /-- E62. Real smearing of a probe. -/
 def E62 (P : ComponentReadings.Panel ι F E n) (f : F) : Prop := P.reverse f = f
 
-/-- E63. Separation is checked on each pair of support points. -/
+/-- E63. Separation is checked on each pair of support points. The second region lies at larger position. -/
 def E63 (L : Lab A ι F) (f g : F) : Prop :=
   ∀ x ∈ L.support f, ∀ y ∈ L.support g,
     SpacelikeSmearing.box (y.2-x.2+(y.1-x.1), y.2-x.2-(y.1-x.1))
 
-/-- E64. A single probe contributes half the Gaussian exponent. -/
+/-- E64. A single probe contributes half the Gaussian exponent. The
+width uses the Euclidean length of the transverse momentum. -/
 def E64 (P : ComponentReadings.Panel ι F E n) (i : ι)
     (k : ℕ) (f : F) (l : SpectralBoost.Mom → ℂ) : Prop :=
   ∀ p : Four,
     let a := (1/((k:ℝ)+1)) • p.2
     let b := axis (up P i) (down P i) p
-    P.fourier f p = (Real.exp (-‖a‖^2/2) : ℝ) * l b
+    P.fourier f p = (Real.exp (-(a.1^2+a.2^2)/2) : ℝ) * l b
 
 /-- The same pair of probes satisfies the local tests at each resolution. -/
 def SpacelikeProbes (L : Lab A ι F) (z : State A)
@@ -643,11 +644,13 @@ structure PulseComparisons (φ : InteractingStatistics.Field ι F H n)
   difference : E66 φ ops
   sum : E67 φ ops
 
-/-- E68. A bound on the difference suffices. Separate time and distance
-estimates imply this by subtraction. An inactive port may have negative duration. -/
+/-- E68. For spacelike supports only. In one frame the recorded time and distance leave no more room for a signal
+at speed c than some pair of support points. Read both from one such pair, since the longest time and the shortest
+distance over all pairs can fail. A port with empty support may have a negative time, which allows no link. -/
 def E68 (S : FieldLocality.Experiment Frame (F × F) Link)
     (supp : F → Set (ℝ × ℝ)) (c : ℝ) : Prop :=
-  ∀ f a g b, ∃ i, S.elapsed i (f,a) (g,b) < 0 ∨
+  ∀ f a g b, (∀ p ∈ supp f ∪ supp a, ∀ q ∈ supp g ∪ supp b, |p.1 - q.1| < |p.2 - q.2|) →
+    ∃ i, S.elapsed i (f,a) (g,b) < 0 ∨
     ∃ p ∈ supp f ∪ supp a, ∃ q ∈ supp g ∪ supp b,
       c * S.elapsed i (f,a) (g,b) - (S.gap i (f,a) (g,b) : ℝ) ≤
         |p.1 - q.1| - |p.2 - q.2|
@@ -809,7 +812,7 @@ def E88 {W : Type*} [inst : NormedAddCommGroup W] (probe : ℝ → W → W) : Pr
 def E89 {W : Type*} [inst : NormedAddCommGroup W] (probe : ℝ → W → W) : Prop :=
   ∀ w, ∃ x, ∀ᶠ h in 𝓝[>] (0 : ℝ), ‖w - probe h x‖ ≤ ‖w‖ / 2
 
-/-- E90. The longitudinal readings are continuous at zero transfer. -/
+/-- E90. The current is continuous at zero transfer for every fixed polarization. -/
 def E90 (d : Data X Y) : Prop :=
   ∀ i a, ContinuousAt (fun l => d.J i l (vec a)) 0
 
@@ -1133,10 +1136,11 @@ def E130 (M : ℝ) : Prop :=
 def E131 {n : ℕ} (T : Vec n →ₗ[ℂ] Vec n) : Prop :=
   ∀ x, ‖T x‖ = ‖x‖
 
-/-- E132. Each neutral channel rate is weighted by its squared amplitude. -/
+/-- E132. Each neutral channel rate is weighted by its squared amplitude.
+The window from M − ε to M + ε contains only positive energies. -/
 def E132 {n : ℕ} (s : Finset (Fin n)) (T : Vec n →ₗ[ℂ] Vec n) (M c : ℝ)
     (rate : ℝ → Fin n → Fin n → ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∀ i j,
+  ∀ ε : ℝ, 0 < ε → ε < M → ∀ i j,
     rate ε i j = Complex.normSq (((amplitudes T)ᴴ * project s * amplitudes T) i j) * events M c ε axial
 
 /-- A common resolution and relativistic phase-space weights. Each
@@ -1252,36 +1256,39 @@ def E146 (ν : Measure (Channel P)) (f : Four → P → ℝ) (x : Four) : Prop :
   Integrable (fun a => event (f x) φ a + event (f x) φ a.swap) ν
 
 /-- E147. Weighted flight readings are measurable at each resolution. -/
-def E147 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
-    (f : Four → P → ℝ) (x : Four) : Prop :=
-  ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
-    Integrable (transfer (f x) φ) ν →
-    ∀ n, AEStronglyMeasurable (fun q => φ q * flight p f x n q) μ
+def E147 (μ : Measure P) (p : P → Four) (f : Four → P → ℝ) (x : Four)
+    (φ : P → ℝ) : Prop :=
+  ∀ n, AEStronglyMeasurable (fun q => φ q * flight p f x n q) μ
 
 /-- E148. One integrable envelope bounds all resolutions of the flight test. -/
-def E148 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
-    (f : Four → P → ℝ) (x : Four) : Prop :=
-  ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
-    Integrable (transfer (f x) φ) ν →
-    ∃ b : P → ℝ, Integrable b μ ∧ ∀ n, ∀ᵐ q ∂μ, ‖φ q * flight p f x n q‖ ≤ b q
+def E148 (μ : Measure P) (p : P → Four) (f : Four → P → ℝ) (x : Four)
+    (φ : P → ℝ) : Prop :=
+  ∃ b : P → ℝ, Integrable b μ ∧ ∀ n, ∀ᵐ q ∂μ, ‖φ q * flight p f x n q‖ ≤ b q
 
 /-- E149. Flight and collision counters agree in the fine-resolution limit. -/
 def E149 (μ : Measure P) (ν : Measure (Channel P)) (p : P → Four)
-    (f : Four → P → ℝ) (x : Four) : Prop :=
-  ∀ φ : P → ℝ, Integrable (fun q => φ q * streaming p f x q) μ →
-    Integrable (transfer (f x) φ) ν →
+    (f : Four → P → ℝ) (x : Four) (φ : P → ℝ) : Prop :=
+  Integrable (transfer (f x) φ) ν →
     Tendsto (fun n => (∫ q, φ q * flight p f x n q ∂μ) -
       ∫ a, event (f x) φ a + event (f x) φ a.swap ∂ν) atTop (𝓝 0)
 
+/-- A scan in which each cell is read with the weight φ. -/
+structure FlightScan (μ : Measure P) (ν : Measure (Channel P))
+    (p : P → Four) (f : Four → P → ℝ) (x : Four) (φ : P → ℝ) : Prop where
+  measurable : E147 μ p f x φ
+  bounded : E148 μ p f x φ
+  compare : E149 μ ν p f x φ
+
+/-- Five weights are scanned. They are the logarithm of the population
+and the four components of the momentum. -/
 structure FlightExperiment (μ : Measure P) (ν : Measure (Channel P))
     (p : P → Four) (f : Four → P → ℝ) (x : Four) : Prop where
   positive : E144 f x
   elastic : E145 ν p
   cells : ∀ i, CellReadings μ (fun q => p q i) (line f x i) 0
   logCounts : E146 ν f x
-  measurable : E147 μ ν p f x
-  bounded : E148 μ ν p f x
-  compare : E149 μ ν p f x
+  logScan : FlightScan μ ν p f x (fun q => -log (f x q))
+  momentumScan : ∀ i, FlightScan μ ν p f x (fun q => p q i)
 end
 
 section
@@ -1731,9 +1738,9 @@ def E214 (j : Current) : Prop :=
 def E215 (j : Current) : Prop :=
   ∀ t, Differentiable ℝ (fun x => j.v (t,x))
 
-/-- E216. Longitudinal entropy flows forward in the sampled triangle. -/
+/-- E216. The weighted current against the beam is at most the weighted density. -/
 def E216 (j : Current) (L : ℝ) : Prop :=
-  ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, 0 ≤ j.v (t,x)
+  ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, -j.u (t,x) ≤ j.v (t,x)
 
 /-- E217. The weighted current is at most the weighted density. -/
 def E217 (j : Current) (L : ℝ) : Prop :=
@@ -1761,7 +1768,7 @@ structure CurrentScan (j : Current) (B : Beam) (L : ℝ) : Prop where
   side : E213 j
   time : E214 j
   space : E215 j
-  forward : E216 j L
+  back : E216 j L
   speed : E217 j L
   probe : ∀ x ∈ Icc 0 L, ∀ t ∈ Icc 0 x, E200 (j.withRates.production (t,x))
   area : E218 j B L
@@ -1897,7 +1904,9 @@ def E239 (s u : X → Profile) (L : ℝ) : Prop :=
 def E240 (T : X → Stress) (B : X → Beam) (L : ℝ) : Prop :=
   ∀ y, ∀ x ∈ Icc 0 L, (B y).T x = T y (x,x)
 
-/-- E241. The reverse scan samples the same stress in reverse order. -/
+/-- E241. The reverse scan samples the same stress in reverse order. For a
+beam from the far end this needs a stress that does not change in time and
+has no momentum density along the slab. -/
 def E241 (T : X → Stress) (C : X → Beam) (L : ℝ) : Prop :=
   ∀ y, ∀ x ∈ Icc 0 L, (C y).T (L-x) = T y (x,x)
 

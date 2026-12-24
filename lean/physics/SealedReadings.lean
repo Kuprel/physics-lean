@@ -18,7 +18,7 @@ theorem ray {j : Current} {B : Beam} {L : ℝ} (scan : CurrentScan j B L) :
     RayTest j.withRates B L := by
   refine ⟨scan.length,⟨scan.density,scan.flow,scan.densityRate,scan.flowRate,scan.side⟩,
     fun t x => (scan.time x t).hasDerivAt,fun t x => (scan.space t x).hasDerivAt,
-    fun x hx t ht => streams_iff.mpr ⟨scan.forward x hx t ht,scan.speed x hx t ht⟩,
+    fun x hx t ht => streams_iff.mpr (abs_le.mpr ⟨scan.back x hx t ht,scan.speed x hx t ht⟩),
     fun x hx t ht => (gap_iff _).mpr (scan.probe x hx t ht),
     fun x hx => compare_iff.mpr ⟨scan.area x hx,scan.normal x hx⟩,
     fun t ht => mul_eq_zero.mp (scan.sealedEnd t ht)⟩

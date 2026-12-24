@@ -72,10 +72,16 @@ theorem regroup_area (hx : M.valid x) (hy : M.valid y) (hz : M.valid z) :
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_left (by exact_mod_cast mmi_bits i j) (hw i j)
 
-theorem monogamy : Monogamous M.entropy :=
-  monogamy_of_regrouping M.boundary M.entropy (fun x => M.H.real (M.surface x)) M.valid M.minimum
-    (fun _ _ _ hx hy hz f => M.lower _ (M.regroup hx hy hz f))
-    (fun _ _ _ hx hy hz => M.regroup_area hx hy hz)
+theorem monogamy {A B' C : B → Bool} (ab : ∀ i, (A i && B' i) = false)
+    (ac : ∀ i, (A i && C i) = false) (bc : ∀ i, (B' i && C i) = false)
+    (h₁ : M.allowed fun b => A b || B' b) (h₂ : M.allowed fun b => A b || C b)
+    (h₃ : M.allowed fun b => B' b || C b) :
+    M.entropy A + M.entropy B' + M.entropy C + M.entropy (fun b => A b || B' b || C b) ≤
+      M.entropy (fun b => A b || B' b) + M.entropy (fun b => A b || C b) +
+        M.entropy (fun b => B' b || C b) :=
+  monogamy_of_regrouping M.boundary M.entropy (fun x => M.H.real (M.surface x)) M.valid M.allowed
+    M.minimum (fun _ _ _ hx hy hz f => M.lower _ (M.regroup hx hy hz f))
+    (fun _ _ _ hx hy hz => M.regroup_area hx hy hz) ab ac bc h₁ h₂ h₃
 
 end
 end Theory.HomologyCuts.SurfaceCuts

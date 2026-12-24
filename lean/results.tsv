@@ -94,7 +94,7 @@ E64	Theory.ExperimentalConditions.E64	physics/ExperimentalConditions.lean	The Fo
 E65	Theory.ExperimentalConditions.E65	physics/ExperimentalConditions.lean	Paired pulse controls preserve inner products
 E66	Theory.ExperimentalConditions.E66	physics/ExperimentalConditions.lean	A paired scan resolves the difference of the two insertions
 E67	Theory.ExperimentalConditions.E67	physics/ExperimentalConditions.lean	A paired scan resolves the phase-shifted sum of the two insertions
-E68	Theory.ExperimentalConditions.E68	physics/ExperimentalConditions.lean	The measured spacelike margin dominates a pair of support points
+E68	Theory.ExperimentalConditions.E68	physics/ExperimentalConditions.lean	The recorded margin of two spacelike regions is at least that of one pair of their points
 E69	Theory.ExperimentalConditions.E69	physics/ExperimentalConditions.lean	A polynomial weight makes the scalar packet measure integrable
 E70	Theory.ExperimentalConditions.E70	physics/ExperimentalConditions.lean	Scalar intensity is the integrated squared amplitude
 E71	Theory.ExperimentalConditions.E71	physics/ExperimentalConditions.lean	Boosts preserve scalar intensity
@@ -116,7 +116,7 @@ E86	Theory.ExperimentalConditions.E86	physics/ExperimentalConditions.lean	Each p
 E87	Theory.ExperimentalConditions.E87	physics/ExperimentalConditions.lean	The external kinetic operator is twice smooth on the measured ray
 E88	Theory.ExperimentalConditions.E88	physics/ExperimentalConditions.lean	The probe has a positive sensitivity bound
 E89	Theory.ExperimentalConditions.E89	physics/ExperimentalConditions.lean	A probe correction can halve the error at any target
-E90	Theory.ExperimentalConditions.E90	physics/ExperimentalConditions.lean	The longitudinal readings are continuous at zero transfer
+E90	Theory.ExperimentalConditions.E90	physics/ExperimentalConditions.lean	The current is continuous at zero transfer for every fixed polarization
 E91	Theory.ExperimentalConditions.E91	physics/ExperimentalConditions.lean	The longitudinal current satisfies the measured Ward relation
 E92	Theory.ExperimentalConditions.E92	physics/ExperimentalConditions.lean	The polarized source is differentiable at zero transfer
 E93	Theory.ExperimentalConditions.E93	physics/ExperimentalConditions.lean	The measured branch solves the internal equation locally
@@ -242,7 +242,7 @@ E212	Theory.ExperimentalConditions.E212	physics/ExperimentalConditions.lean	The 
 E213	Theory.ExperimentalConditions.E213	physics/ExperimentalConditions.lean	The transverse entropy divergence is continuous
 E214	Theory.ExperimentalConditions.E214	physics/ExperimentalConditions.lean	The weighted density is differentiable in time
 E215	Theory.ExperimentalConditions.E215	physics/ExperimentalConditions.lean	The weighted current is differentiable along the beam
-E216	Theory.ExperimentalConditions.E216	physics/ExperimentalConditions.lean	Longitudinal entropy flows forward in the sampled triangle
+E216	Theory.ExperimentalConditions.E216	physics/ExperimentalConditions.lean	The weighted current against the beam is at most the weighted density
 E217	Theory.ExperimentalConditions.E217	physics/ExperimentalConditions.lean	The weighted current is at most the weighted density
 E218	Theory.ExperimentalConditions.E218	physics/ExperimentalConditions.lean	The cut and the transported beam have equal area
 E219	Theory.ExperimentalConditions.E219	physics/ExperimentalConditions.lean	The normal component agrees with the entropy flux on the cut
@@ -503,7 +503,7 @@ U18	UnsolvedTargets.yangMillsGap	math/UnsolvedTargets.lean	yang-mills-gap
 U19	UnsolvedTargets.protonDecayFormFactor	physics/UnsolvedTargets.lean	proton-decay-form-factor
 U20	UnsolvedTargets.qcd	math/UnsolvedTargets.lean	qcd-confinement
 U21	UnsolvedTargets.cosmologicalHorizon	math/UnsolvedTargets.lean	cosmological-horizon
-U22	UnsolvedTargets.evaporationForced	math/UnsolvedTargets.lean	black-hole-evaporation-unitarity
+U22	UnsolvedTargets.evaporationPossible	math/UnsolvedTargets.lean	black-hole-evaporation-unitarity
 U23	UnsolvedTargets.duality	math/UnsolvedTargets.lean	exact-ads-cft
 U24	UnsolvedTargets.oddWallLocalization	math/UnsolvedTargets.lean	odd-wall-localization
 U25	UnsolvedTargets.wilsonVolumeUniqueness	math/UnsolvedTargets.lean	wilson-volume-uniqueness

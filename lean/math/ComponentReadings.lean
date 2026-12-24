@@ -82,16 +82,25 @@ namespace ComponentReadings
 variable {P : Panel ι F E n} {z : State A}
   {J : Type*} {s : J → Set ℝ} {vac : ℝ} {prep : ι → ℝ → ℕ → ℝ → Prop}
 
-def transverse : SpacetimeFields.Profile :=
-  ⟨FieldPulses.gaussian,FieldPulses.profile.1,FieldPulses.profile.2.1,
-    FieldPulses.profile.2.2.1⟩
+/-- The Gaussian of the Euclidean length. The norm of a pair of reals
+in Mathlib is the larger absolute value, so the squares are written out. -/
+def transverse : SpacetimeFields.Profile where
+  w x := (Real.exp (-(x.1^2+x.2^2)) : ℝ)
+  continuous := by fun_prop
+  bound x := by
+    rw [Complex.norm_real,Real.norm_of_nonneg (Real.exp_pos _).le,Real.exp_le_one_iff]
+    exact neg_nonpos.mpr (by positivity)
+  normalized := by simp
 
 theorem product (x : SpectralBoost.Mom) (a b : ℂ) :
-    inner ℂ ((Real.exp (-‖x‖^2/2) : ℝ) * a) ((Real.exp (-‖x‖^2/2) : ℝ) * b) =
-    FieldPulses.gaussian x * (conj a * b) := by
-  have e : Real.exp (-‖x‖^2) = Real.exp (-‖x‖^2/2) * Real.exp (-‖x‖^2/2) := by
+    inner ℂ ((Real.exp (-(x.1^2+x.2^2)/2) : ℝ) * a) ((Real.exp (-(x.1^2+x.2^2)/2) : ℝ) * b) =
+    transverse.w x * (conj a * b) := by
+  have e : Real.exp (-(x.1^2+x.2^2)) =
+      Real.exp (-(x.1^2+x.2^2)/2) * Real.exp (-(x.1^2+x.2^2)/2) := by
     rw [← Real.exp_add]; congr 1; ring
-  rw [RCLike.inner_apply',FieldPulses.gaussian,e,Complex.ofReal_mul,map_mul,Complex.conj_ofReal]
+  rw [RCLike.inner_apply']
+  simp only [transverse]
+  rw [e,Complex.ofReal_mul,map_mul,Complex.conj_ofReal]
   ring
 end ComponentReadings
 end

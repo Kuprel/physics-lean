@@ -53,7 +53,7 @@ section Profiles
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A normalized nonconstant transverse profile whose narrowing
-preserves the bound at every finite width. -/
+preserves the bound at every finite width. On a pair of reals the norm is the larger absolute value. -/
 def gaussian (x : E) : ℂ := (Real.exp (-‖x‖^2) : ℝ)
 
 theorem profile :

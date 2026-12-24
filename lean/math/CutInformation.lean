@@ -6,8 +6,8 @@ import math.RegisterPurification
 /-!
 # Four-region entropy inequalities from holographic cuts
 
-Label four disjoint boundary regions. Unlabelled points may remain.
-Only one area functional and one common regulator are used.
+Label four disjoint boundary regions. Unlabelled points may remain. Only one area functional and one
+common regulator are used. In the continuum versions every union of labelled regions, also the empty one, must be allowed.
 -/
 
 namespace Theory.HomologyCuts
@@ -42,7 +42,8 @@ def cutProfile (H : (B → Bool) → ℝ) (label : B → Option ι) (s : Finset 
   H (region label s)
 
 theorem cut_submodular (H : (B → Bool) → ℝ) (label : B → Option ι)
-    (h : ∀ R S, H (fun b => R b && S b) + H (fun b => R b || S b) ≤ H R + H S) :
+    (h : ∀ s t, H (fun b => region label s b && region label t b) +
+      H (fun b => region label s b || region label t b) ≤ H (region label s) + H (region label t)) :
     Submodular (cutProfile H label) := by
   intro a b
   unfold cutProfile
@@ -50,13 +51,16 @@ theorem cut_submodular (H : (B → Bool) → ℝ) (label : B → Option ι)
   exact h _ _
 
 theorem four_regions (H : (B → Bool) → ℝ) (label : B → Option (Fin 4))
-    (pos : ∀ R, 0 ≤ H R)
-    (h : ∀ R S, H (fun b => R b && S b) + H (fun b => R b || S b) ≤ H R + H S)
-    (hm : Monogamous H) : zhangYeung (cutProfile H label) := by
+    (pos : ∀ s, 0 ≤ H (region label s))
+    (h : ∀ s t, H (fun b => region label s b && region label t b) +
+      H (fun b => region label s b || region label t b) ≤ H (region label s) + H (region label t))
+    (m : H (region label {0}) + H (region label {1}) + H (region label {2}) +
+        H (fun b => region label {0} b || region label {1} b || region label {2} b) ≤
+      H (fun b => region label {0} b || region label {1} b) +
+        H (fun b => region label {0} b || region label {2} b) +
+        H (fun b => region label {1} b || region label {2} b)) :
+    zhangYeung (cutProfile H label) := by
   apply of_monogamy (cut_submodular H label h) (pos _)
-  have m := hm (region label {0}) (region label {1}) (region label {2})
-    (region_disjoint _ (by decide)) (region_disjoint _ (by decide))
-    (region_disjoint _ (by decide))
   simp only [← region_union, Finset.singleton_union] at m
   rw [show (fun b => region label {0} b || region label {1} b || region label {2} b) =
       region label {0,1,2} by
@@ -76,27 +80,32 @@ private theorem nonnegative {a : (V → Bool) → ℝ} {x : V → Bool}
 
 theorem Model.zhang_yeung (M : Model V B) (label : B → Option (Fin 4)) :
     zhangYeung (cutProfile M.entropy label) := by
-  refine four_regions _ _ ?_ (strong_subadditivity M) (monogamy M)
-  intro R
-  obtain ⟨x,_,eq⟩ := M.minimum R
+  refine four_regions _ _ ?_ (fun _ _ => strong_subadditivity M _ _) (monogamy M _ _ _
+    (region_disjoint _ (by decide)) (region_disjoint _ (by decide)) (region_disjoint _ (by decide)))
+  intro s
+  obtain ⟨x,_,eq⟩ := M.minimum (region label s)
   rw [← eq]
   exact nonnegative (M.interfaces x x x)
 
 variable [MeasurableSpace V]
 
-theorem Regulated.zhang_yeung (M : Regulated V B) (label : B → Option (Fin 4)) :
-    zhangYeung (cutProfile M.entropy label) := by
-  refine four_regions _ _ ?_ M.strong_subadditivity M.monogamy
-  intro R
-  obtain ⟨x,_,eq,hx⟩ := M.minimum R
+theorem Regulated.zhang_yeung (M : Regulated V B) (label : B → Option (Fin 4))
+    (ok : ∀ s, M.allowed (region label s)) : zhangYeung (cutProfile M.entropy label) := by
+  refine four_regions _ _ ?_ (fun s t => M.strong_subadditivity (ok s) (ok t)) (M.monogamy
+    (region_disjoint _ (by decide)) (region_disjoint _ (by decide)) (region_disjoint _ (by decide))
+    (region_union label _ _ ▸ ok _) (region_union label _ _ ▸ ok _) (region_union label _ _ ▸ ok _))
+  intro s
+  obtain ⟨x,_,eq,hx⟩ := M.minimum _ (ok s)
   rw [← eq]
   exact nonnegative (M.interfaces hx hx hx)
 
-theorem SurfaceCuts.zhang_yeung (M : SurfaceCuts V B) (label : B → Option (Fin 4)) :
-    zhangYeung (cutProfile M.entropy label) := by
-  refine four_regions _ _ ?_ M.strong_subadditivity M.monogamy
-  intro R
-  obtain ⟨x,_,hx,_⟩ := M.minimum R
+theorem SurfaceCuts.zhang_yeung (M : SurfaceCuts V B) (label : B → Option (Fin 4))
+    (ok : ∀ s, M.allowed (region label s)) : zhangYeung (cutProfile M.entropy label) := by
+  refine four_regions _ _ ?_ (fun s t => M.strong_subadditivity (ok s) (ok t)) (M.monogamy
+    (region_disjoint _ (by decide)) (region_disjoint _ (by decide)) (region_disjoint _ (by decide))
+    (region_union label _ _ ▸ ok _) (region_union label _ _ ▸ ok _) (region_union label _ _ ▸ ok _))
+  intro s
+  obtain ⟨x,_,hx,_⟩ := M.minimum _ (ok s)
   rw [← hx]
   exact ENNReal.toReal_nonneg
 

@@ -98,9 +98,9 @@ theorem stationary_equations {A : H → H → ℂ} (ha : Herm A)
         P.matrixElement (u i) (u j) (u j) v)) =
         ∑ j, (∫ r, conj (P.φ (u j) r) * P.φ v r) * L i j := by
   apply P.hartree_fock ha ho hu
-  intro p hp hq hd
-  have h := stat p hp hq hd
-  simp_rw [fun t => P.energy_eq A (hq t)] at h
+  intro i z hz hn
+  have h := stat i z hz hn
+  simp_rw [fun t => P.energy_eq A (rotation hu i hz hn t)] at h
   exact h
 end
 end Theory.CoulombKernel.Orbitals

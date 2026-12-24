@@ -41,8 +41,7 @@ theorem localized_of_register (C : Cones X) (R : Register W)
   have fit : log W ≤ D.regionEntropy r := (bound R).trans_eq read.symm
   have law := Measure.ae_count_iff.mp D.localLaw
   have nn (y : X) (x : ℝ) (hx : x ∈ r y) : 0 ≤ (D.j y).u (0,x) := by
-    have h := (law y).future x (sub y hx) 0 (left_mem_Icc.mpr (sub y hx).1)
-    exact h.1.trans h.2
+    exact (abs_nonneg _).trans ((law y).future x (sub y hx) 0 (left_mem_Icc.mpr (sub y hx).1))
   have loc (y : X) : IntegrableOn (fun x => (D.j y).u (0,x)) (r y) := by
     have cont : Continuous (fun x => (D.j y).u (0,x)) :=
       (law y).time_cont.comp (continuous_const.prodMk continuous_id)

@@ -62,26 +62,21 @@ theorem rotation {u : ι → H} (hu : Orthonormal ℂ u) (i : ι) {z : H}
     simp [vary,circle,hj,inner_add_right,inner_smul_right,hz,hu.inner_eq_zero hj]
   · simpa [vary,hj,hk] using (orthonormal_iff_ite.mp hu j k)
 
+/-- The energy does not change to first order when a single orbital
+turns into a fixed unit vector orthogonal to all the occupied ones. -/
 def Stationary (E : (ι → H) → ℂ) (u : ι → H) :=
-  ∀ p : ℝ → ι → H, p 0 = u → (∀ t, Orthonormal ℂ (p t)) →
-    (∀ j, DifferentiableAt ℝ (fun t => p t j) 0) →
-    HasDerivAt (fun t => E (p t)) 0 0
+  ∀ (i : ι) (z : H), (∀ j, ⟪u j,z⟫_ℂ = 0) → ‖z‖ = 1 →
+    HasDerivAt (fun t => E (vary u i z t)) 0 0
 
-theorem variation {u : ι → H} (hu : Orthonormal ℂ u) (i : ι)
+omit [Fintype ι] in
+theorem variation {u : ι → H} (i : ι)
     {E : (ι → H) → ℂ} (stat : Stationary E u) {F : H → H → ℂ} (h : Herm F)
     (change : ∃ c, ∀ x, E (Function.update u i x) = c + F x x)
     {z : H} (hz : ∀ j, ⟪u j,z⟫_ℂ = 0) : F (u i) z = 0 := by
   obtain ⟨c,hc⟩ := change
   have aux (y : H) (hy : ∀ j, ⟪u j,y⟫_ℂ = 0) (hn : ‖y‖ = 1) :
       F (u i) y + conj (F (u i) y) = 0 := by
-    have hd (j : ι) : DifferentiableAt ℝ (fun t => vary u i y t j) 0 := by
-      by_cases hj : j = i
-      · subst j
-        simp only [vary,Function.update_self,circle]
-        fun_prop
-      · simp only [vary,Function.update_of_ne hj]
-        exact differentiableAt_const _
-    have e := stat (vary u i y) (by simp [vary,circle]) (rotation hu i hy hn) hd
+    have e := stat i y hy hn
     simp only [vary,hc] at e
     exact ((derivative h (u i) y).const_add c).unique e
   by_cases hn : z = 0

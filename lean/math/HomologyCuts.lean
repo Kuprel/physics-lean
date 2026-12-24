@@ -105,16 +105,19 @@ theorem regroup_of_interfaces {a : (V → Bool) → ℝ} {x y z : V → Bool}
 /-- The same comparison works for discrete weights, continuum regulators
 and geometric area. Only the proof of the regrouping estimate changes. -/
 theorem monogamy_of_regrouping (boundary : B → V) (S : (B → Bool) → ℝ)
-    (a : (V → Bool) → ℝ) (valid : (V → Bool) → Prop)
-    (minimum : ∀ R, ∃ x, x ∘ boundary = R ∧ a x = S R ∧ valid x)
+    (a : (V → Bool) → ℝ) (valid : (V → Bool) → Prop) (allowed : (B → Bool) → Prop)
+    (minimum : ∀ R, allowed R → ∃ x, x ∘ boundary = R ∧ a x = S R ∧ valid x)
     (lower : ∀ x y z, valid x → valid y → valid z → ∀ f : Bits → Bool,
       S ((f ∘ code x y z) ∘ boundary) ≤ a (f ∘ code x y z))
-    (bound : ∀ x y z, valid x → valid y → valid z → RegroupBound a x y z) :
-    Monogamous S := by
-  intro A B' C ab ac bc
-  obtain ⟨x,hxb,hx,vx⟩ := minimum (fun b => A b || B' b)
-  obtain ⟨y,hyb,hy,vy⟩ := minimum (fun b => A b || C b)
-  obtain ⟨z,hzb,hz,vz⟩ := minimum (fun b => B' b || C b)
+    (bound : ∀ x y z, valid x → valid y → valid z → RegroupBound a x y z)
+    {A B' C : B → Bool} (ab : ∀ i, (A i && B' i) = false) (ac : ∀ i, (A i && C i) = false)
+    (bc : ∀ i, (B' i && C i) = false) (h₁ : allowed fun b => A b || B' b)
+    (h₂ : allowed fun b => A b || C b) (h₃ : allowed fun b => B' b || C b) :
+    S A + S B' + S C + S (fun b => A b || B' b || C b) ≤
+      S (fun b => A b || B' b) + S (fun b => A b || C b) + S (fun b => B' b || C b) := by
+  obtain ⟨x,hxb,hx,vx⟩ := minimum _ h₁
+  obtain ⟨y,hyb,hy,vy⟩ := minimum _ h₂
+  obtain ⟨z,hzb,hz,vz⟩ := minimum _ h₃
   let p := code x y z
   have atBoundary (i : B) : aOnly (p (boundary i)) = A i ∧ bOnly (p (boundary i)) = B' i ∧
       cOnly (p (boundary i)) = C i ∧ union3 (p (boundary i)) = (A i || B' i || C i) := by
@@ -133,13 +136,13 @@ theorem monogamy_of_regrouping (boundary : B → V) (S : (B → Bool) → ℝ)
   rw [← hx,← hy,← hz]
   exact bnd.trans (bound x y z vx vy vz)
 
-theorem monogamy (M : Model V B) : Monogamous M.entropy :=
-  monogamy_of_regrouping M.boundary M.entropy M.area (fun _ => True)
-    (fun R => by
+theorem monogamy (M : Model V B) : Monogamous M.entropy := fun _ _ _ ab ac bc =>
+  monogamy_of_regrouping M.boundary M.entropy M.area (fun _ => True) (fun _ => True)
+    (fun R _ => by
       obtain ⟨x,p,q⟩ := M.minimum R
       exact ⟨x,p,q,trivial⟩)
     (fun _ _ _ _ _ _ _ => M.lower _)
-    (fun x y z _ _ _ => regroup_of_interfaces (M.interfaces x y z))
+    (fun x y z _ _ _ => regroup_of_interfaces (M.interfaces x y z)) ab ac bc trivial trivial trivial
 
 /-- Every finite weighted cell decomposition with marked boundary cells
 gives a model. Each edge counts one interface patch and has two endpoints. -/

@@ -36,16 +36,16 @@ theorem compare_iff {j : Current} {B : Beam} {x : ℝ} :
     exact ⟨scale01,scale01_injective,scale01_mem,congrArg _ a,congrArg _ b⟩
 
 theorem streams_iff {u v : ℝ} :
-    (∃ s a : ℝ, 0 ≤ s ∧ a ∈ Icc (0:ℝ) 1 ∧ u = s ∧ v = a*s) ↔
-    0 ≤ v ∧ v ≤ u := by
+    (∃ s a : ℝ, 0 ≤ s ∧ |a| ≤ 1 ∧ u = s ∧ v = a*s) ↔ |v| ≤ u := by
   constructor
   · rintro ⟨s,a,hs,ha,rfl,rfl⟩
-    exact ⟨mul_nonneg ha.1 hs,mul_le_of_le_one_left hs ha.2⟩
-  · rintro ⟨hv,h⟩
-    rcases (hv.trans h).eq_or_lt with hu|hu
-    · have hv0 : v = 0 := le_antisymm (h.trans hu.ge) hv
-      exact ⟨u,0,hu.le,⟨le_rfl,zero_le_one⟩,rfl,by rw [zero_mul,hv0]⟩
-    exact ⟨u,v/u,hu.le,⟨div_nonneg hv hu.le,(div_le_one hu).mpr h⟩,
+    rw [abs_mul,abs_of_nonneg hs]
+    exact mul_le_of_le_one_left hs ha
+  · intro h
+    rcases ((abs_nonneg v).trans h).eq_or_lt with hu|hu
+    · have hv : v = 0 := abs_nonpos_iff.mp (h.trans hu.ge)
+      exact ⟨u,0,hu.le,by simp,rfl,by rw [zero_mul,hv]⟩
+    exact ⟨u,v/u,hu.le,by rw [abs_div,abs_of_pos hu]; exact (div_le_one hu).mpr h,
       rfl,(div_mul_cancel₀ v hu.ne').symm⟩
 
 def temporal (f : Profile) : Profile := fun z => deriv (fun t => f (t,z.2)) z.1

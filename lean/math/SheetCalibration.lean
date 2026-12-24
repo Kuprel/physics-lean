@@ -54,14 +54,14 @@ theorem record_iff {C : Cones X} (past : C.Covers D.L r)
     simpa only [AreaCapacity.record_entropy hw] using rec.initial past
   · exact fun fit => ⟨localized D r positive meas nn loc finite hw fit⟩
 
-/-- Future orientation makes end flux nonnegative. It cannot be
-cancelled by positive end flux on a different ray. -/
-theorem sealed_iff :
+/-- Suppose that no entropy enters through the end faces. Then the end
+flux of one ray cannot be cancelled on a different ray. -/
+theorem sealed_iff
+    (outward : ∀ᵐ y ∂μ, ∀ t ∈ Icc 0 (D.L y), 0 ≤ (D.j y).v (t,D.L y)) :
     D.NoLeakage ↔ (∀ᵐ y ∂μ, face (D.j y).v (D.L y) = 0) ∧ D.sideFlux ≤ 0 := by
   have nn : 0 ≤ᵐ[μ] (fun y => face (D.j y).v (D.L y)) := by
-    filter_upwards [D.localLaw] with y law
-    exact intervalIntegral.integral_nonneg law.length
-      (fun t ht => (law.future _ (right_mem_Icc.mpr law.length) t ht).1)
+    filter_upwards [D.localLaw,outward] with y law out
+    exact intervalIntegral.integral_nonneg law.length out
   have eq := integral_eq_zero_iff_of_nonneg_ae nn D.finiteEnd
   exact and_congr_left' ⟨fun he => eq.mp (le_antisymm he (integral_nonneg_of_ae nn)),
     fun he => (eq.mpr he).le⟩
