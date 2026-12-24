@@ -4778,6 +4778,7 @@ import math.WightmanDomain
 import math.WightmanMixing
 import math.WightmanSchwartz
 import math.Wigner
+import math.WilsonAdjoint
 import math.WilsonAmplitude
 import math.WilsonAreaLaw
 import math.WilsonAttenuation
@@ -4809,6 +4810,8 @@ import math.WilsonBumpStep
 import math.WilsonBumpSum
 import math.WilsonCarrier
 import math.WilsonCayley
+import math.WilsonCentre
+import math.WilsonCentreTension
 import math.WilsonChain
 import math.WilsonCharacter
 import math.WilsonCharge
@@ -4822,6 +4825,7 @@ import math.WilsonCocycleBox
 import math.WilsonComb
 import math.WilsonComparison
 import math.WilsonContrast
+import math.WilsonCovariants
 import math.WilsonCoverCut
 import math.WilsonCovers
 import math.WilsonCritical
@@ -4833,6 +4837,7 @@ import math.WilsonDecay
 import math.WilsonDeepRoutes
 import math.WilsonDepth
 import math.WilsonDiffusion
+import math.WilsonDipole
 import math.WilsonDoubling
 import math.WilsonDual
 import math.WilsonDualBound
@@ -4876,6 +4881,7 @@ import math.WilsonHalfDecay
 import math.WilsonHalfSpace
 import math.WilsonHalves
 import math.WilsonHamiltonian
+import math.WilsonHandles
 import math.WilsonHankel
 import math.WilsonHarmonic
 import math.WilsonHolonomy
@@ -4891,6 +4897,7 @@ import math.WilsonLadder
 import math.WilsonLaplace
 import math.WilsonLayer
 import math.WilsonLayerLoss
+import math.WilsonLead
 import math.WilsonLegs
 import math.WilsonLetters
 import math.WilsonLevels
@@ -4913,6 +4920,7 @@ import math.WilsonMirror
 import math.WilsonMixture
 import math.WilsonMoments
 import math.WilsonMoves
+import math.WilsonNality
 import math.WilsonNear
 import math.WilsonNoise
 import math.WilsonNoiseBound
@@ -4960,6 +4968,7 @@ import math.WilsonQuartic
 import math.WilsonQuiet
 import math.WilsonRadial
 import math.WilsonRail
+import math.WilsonRare
 import math.WilsonRates
 import math.WilsonRatios
 import math.WilsonReach
@@ -4980,6 +4989,8 @@ import math.WilsonScaleLog
 import math.WilsonScaleStep
 import math.WilsonScaleSum
 import math.WilsonScore
+import math.WilsonScreening
+import math.WilsonScreens
 import math.WilsonSector
 import math.WilsonSeed
 import math.WilsonSelection
@@ -5007,12 +5018,14 @@ import math.WilsonSpatialFloor
 import math.WilsonSpatialRemainder
 import math.WilsonSpectrum
 import math.WilsonSpin
+import math.WilsonSplit
 import math.WilsonSpread
 import math.WilsonSquareSize
 import math.WilsonSquares
 import math.WilsonStaircase
 import math.WilsonStairs
 import math.WilsonSteps
+import math.WilsonStrict
 import math.WilsonString
 import math.WilsonStrip
 import math.WilsonStrongCoupling
@@ -5045,6 +5058,8 @@ import math.WilsonTwistF
 import math.WilsonTwistLevel
 import math.WilsonTwistNext
 import math.WilsonTwistNumber
+import math.WilsonTwoColours
+import math.WilsonTwoDecay
 import math.WilsonTwoPoint
 import math.WilsonTwoScales
 import math.WilsonTwoSided

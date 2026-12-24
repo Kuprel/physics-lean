@@ -458,6 +458,39 @@ perimeter law. For U(1) in three dimensions with the Villain action, Ito (Nucl.
 Phys. B 205, 1982) has a much smaller upper bound. For U(1) in four dimensions \(\sigma=0\) at weak
 coupling (Guth 1980, Fröhlich and Spencer 1982).
 
+## The string tension depends only on the centre
+
+Let \(d\ge3\) and \(\beta>0\), with any compact gauge group \(G\) and a faithful unitary representation in the
+action. Let \(P\) be any limit of cubic periodic lattices of even side. For a unitary representation \(S\) of
+\(G\) let \(\sigma_S\) be the string tension of the Wilson loops in \(S\).
+
+- If the centre of \(G\) acts in \(S\) and in \(S'\) by the same scalars, then \(\sigma_S=\sigma_{S'}\)
+  (`Limit.centre_tension`). If it acts trivially, then \(\sigma_S=0\).
+- If \(P\) also clusters in the mean along one axis, then
+  \(\sigma_{S\otimes S'}\le\sigma_S+\sigma_{S'}\) (`Limit.split_tension`). This holds if the translation along that
+  axis is ergodic (`clusters_ergodic`), and in four dimensions if \(\beta\le1/1152\)
+  (`Limit.clusters_strong`).
+
+For SU(n) the first statement says that the string tension \(\sigma_k\) depends only on the \(n\)-ality \(k\). The
+second one gives \(\sigma_{k+l}\le\sigma_k+\sigma_l\), so \(\sigma_k\le\min(k,n-k)\,\sigma_1\). If \(n\) is prime,
+then either all \(\sigma_k\) with \(k\not\equiv0\) are positive or all are zero.
+
+The full written proofs are in the draft [centre-charge.tex](centre-charge/centre-charge.tex), with the
+earlier work. The first statement was expected, because gluons can screen everything about a charge except the
+action of the centre. For a trivial action of the centre stronger results are known (Nissim 2026, and for
+adjoint loops already Evertz, Jansen, Kastrup, Fredenhagen and Marcu 1987). For a non-trivial action, and for
+the second statement, we found no earlier proof.
+
+**Nothing here shows that a string tension is positive**, and nothing is said about a continuum limit.
+
+The modules are in the namespace `Theory.WilsonScreening`. The last ones are
+[`WilsonCentreTension`](../lean/math/WilsonCentreTension.lean),
+[`WilsonSplit`](../lean/math/WilsonSplit.lean) and [`WilsonNality`](../lean/math/WilsonNality.lean).
+[`WilsonAdjoint`](../lean/math/WilsonAdjoint.lean) shows that the static potential of an adjoint charge is
+bounded at every \(\beta>0\). The checks are [`CheckWilsonCentre`](../lean/checks/CheckWilsonCentre.lean),
+[`CheckWilsonNality`](../lean/checks/CheckWilsonNality.lean) and
+[`CheckWilsonScreening`](../lean/checks/CheckWilsonScreening.lean).
+
 ## The mass gap at strong coupling
 
 [`WilsonInfinite`](../lean/math/WilsonInfinite.lean) shows that for

@@ -4,12 +4,68 @@ Updated 2026-12-24 UTC. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
-below). Rounds 4 to 9 are lattice Yang–Mills. On 22 December 2026 all code
+below). Rounds 4 to 10 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
 conductor. It ended on 24 December 2026 with all its work committed and pushed.
+Round 10 (24 December 2026) is committed and pushed too.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### Claude round 10 on 24 December 2026: the string tension depends only on the charge of the centre
+
+**State.** Lean modules, check files and a paper draft are on `main`. The user asked to
+"continue, we want original results". The paper is `docs/centre-charge/centre-charge.tex` (15 pages, tectonic).
+
+**Theorem B.** Let d ≥ 3, β > 0, G compact with a faithful ρ in the action, and P any limit of cubic periodic tori of even
+side. If the centre of G acts in S and S′ by the same scalars, then σ_S = σ_S′. For every T ≥ 0 and n ≥ 1
+W_S′(T+1,2n) ≤ exp(−σ_S(2T+1)n). For SU(n) the string tension depends only on the N-ality. It is 0 if the centre acts trivially.
+
+**Theorem C.** If P also clusters in the mean along the axis 2 (for example if this translation is ergodic, or d = 4 and
+β ≤ 1/1152), then σ(S⊗S′) ≤ σ(S) + σ(S′). So for SU(n) σ_k ≤ min(k,n−k) σ_1, σ_1 ≤ m σ_k if m k ≡ ±1 mod n, and for n prime either
+all σ_k with k ≢ 0 are positive or all are 0.
+
+**Neither U18 nor U23 is proved.** No string tension is shown to be positive, and there is no continuum limit.
+
+**Is it new?** Two literature searches and a citation review found no proof of Theorem B for a non-trivial central character and none
+of Theorem C. *The case of a trivial character is not new*: Evertz et al. 1987 (adjoint loops, one sentence), Nissim 2026 (perimeter law for
+all centre-neutral representations, if the limit is unique), Zhang, Chen and Eriksson (December and November 2026 preprints). Borgs
+and Seiler 1983 conjecture an equality which would imply Theorem B. Not read, because not accessible: Seiler, LNP 159 (1982).
+Read it before a submission, and also Borgs' thesis (Munich 1986) and Snyderman and Hung,
+"N-ality dependence of string tension" (LBL-15353, 1982, only the title is known to us).
+
+**Reviews.** Two reviewers went through the written proofs and found no error in a proof. One compared the paper with Lean, one checked
+the citations. Their corrections are in the paper. Two apparent counterexamples are discussed there: Nguyen–Tanizaki–Ünsal
+(flat S_N part, so the weight is not positive) and Armoni–Lucini (leading strong-coupling term, a fixed loop as β → 0).
+
+**Proof idea.** (1) In the axial gauge look at a long loop of S′ with rails in the direction of the axis 1 at the times 0 and
+T+1. Functions W*X between the rails, where W is a *handle* (a local function near the upper rail which changes S′ into S),
+grow at most like exp(−σ_S(T+½)n), because the rails with W are strings of S (`Handle.grow`). (2) Local functions Y_j which transform
+under S ⊗ S′* exist exactly because the centre acts by the same scalars (`exists_cover`). (3) Y_j may be small in the relevant
+state. So use translates along the axis 2: Σ Y_j*(Y_j adj B) = det B · 1, and the product of 1 − det/sup over many translates
+tends to 0 (`Limit.rare`). The growth bound does not depend on X, so 1 itself grows at most like this. (4) For Theorem C the
+handle is a parallel transport from 0 to m e₂, which is unitary. This bounds two parallel loops at every distance m
+(`Limit.pair_loops`), and the average over m gives the product of the two means.
+
+**Lean.** Namespace `Theory.WilsonScreening`, in import order: `WilsonTwoColours`, `WilsonTwoDecay`, `WilsonStrict`, `WilsonLead`,
+`WilsonDipole`, `WilsonRare`, `WilsonCovariants`, `WilsonHandles`, `WilsonCentre`, `WilsonCentreTension` (Theorem B),
+`WilsonSplit`, `WilsonNality` (Theorem C and SU(n)); and `WilsonScreening`, `WilsonScreens`, `WilsonAdjoint` (the static potential of a screened
+charge is bounded at every β; known since 1987, a different proof). Checks: `CheckWilsonCentre`, `CheckWilsonNality`,
+`CheckWilsonScreening`. `Final.centre_special` and `Final.nality_special` are the statements for SU(n) in plain terms.
+
+**What could come next.**
+- Remove the assumption of clustering from Theorem C. Reflection positivity alone is not enough: sums of fields which are constant along one
+  axis are reflection positive, symmetric and ergodic under ℤ^d, but not under one translation.
+- A lower bound: some σ_k > 0 at a β outside strong coupling. That would be real progress on U18, and nothing here gives it.
+- Relate σ to the 't Hooft tension (the conjecture of Borgs and Seiler).
+
+**Pitfall.** `Limit.string_decay` exists already in `WilsonString`. Names of the form `_root_.Theory.WilsonVacuum.Limit.x` are shared by
+all modules, so compare them with the whole library before a file goes into `All.lean`. `All.lean` itself was not compiled in this round.
+
+**Not done.** No proof-map box, essay text or index entry, and the public artifacts were not changed.
+
+Notes, scripts and the written proofs: `~/quantum-scratch/ym/screening/` (`planB.md`, `proofs.md`, `one.sh`, `replay.sh`, and the PDF in
+`paper/`). The build folder of this round was deleted.
 
 ### Claude round 9 on 22 to 24 December 2026: the string tension at weak coupling
 

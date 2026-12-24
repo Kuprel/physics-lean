@@ -1,0 +1,467 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{The string tension of lattice gauge theory depends only on the charge of the centre}
+\author{Brett Kuprel}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider lattice gauge theory with the Wilson action on $\Z^d$, $d\ge3$, for an arbitrary compact gauge group $G\subseteq U(N)$ and an arbitrary coupling $\beta>0$. We prove that the string tension between two
+static charges in a unitary representation $S$ of $G$ depends only on the character by which the centre of $G$ acts in $S$. For $SU(N)$ this says that the string tension depends only on the $N$-ality of the charge.
+This is expected, because gluons can screen all other properties of a charge. When the centre acts trivially, it says that the string tension is zero, and stronger results are known in this case, under slightly different assumptions. For the other characters we know of no earlier proof. We also prove that the string tension is a subadditive function of the character, in every infinite-volume limit
+which clusters in the mean along one axis. So for $SU(N)$ the tension $\sigma_k$ of $N$-ality $k$ satisfies $\sigma_k\le\min(k,N-k)\,\sigma_1$, and the characters with string tension zero form a group. The proofs use reflection
+positivity and the conditional distribution of one link, and no expansion. They do not show that a string tension is positive, and they say nothing about the continuum limit. All theorems have been checked in Lean.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $G\subseteq U(N)$ be a closed subgroup, $d\ge3$ and $\beta>0$. On the periodic torus $(\Z/H)^d$, $H$ even, attach $U_e\in G$ to each oriented edge, with $U_{-e}=U_e^{-1}$, and consider the probability measure with density proportional to
+\begin{equation}\label{eq:weight}
+\exp\Big(\beta\sum_p\re\Tr U_p\Big)
+\end{equation}
+with respect to product Haar measure, where the sum is over the unoriented plaquettes. Let $P$ be any weak limit of these measures along even $H\to\infty$, and $\E$ its expectation. Every compact Lie group is of this form. It is important that the
+representation in the action is faithful, see Remark \ref{rem:need}.
+
+A \emph{representation} is a continuous unitary representation $S$ of $G$ on a complex vector space of finite dimension $\dim S\ge1$. It need not be irreducible. For $R,T\ge0$ let
+\[
+W_S(R,T)=\frac1{\dim S}\,\E\re\Tr S(U_{\partial(R\times T)})
+\]
+be the normalised expectation of the rectangular Wilson loop. It does not depend on the coordinate plane, because $P$ is invariant under permutations of the axes. It is well known that $0<W_S(R,T)\le1$ and that $\log W_S$ is convex in each variable \cite{Seiler78,Bachas}. We include a proof in Section \ref{sec:rp}. As $W_S=1$ for $R=0$ or $T=0$,
+it follows that $-\frac1{RT}\log W_S(R,T)$ is non-increasing in $R$ and in $T$, and the string tension
+\[
+\sigma_S=\lim_{R,T\to\infty}-\frac1{RT}\log W_S(R,T)=\inf_{R,T\ge1}-\frac1{RT}\log W_S(R,T)\ge0
+\]
+exists. Let $Z(G)$ be the centre of $G$.
+
+\begin{theorem}\label{thm:centre}
+Let $d\ge3$ and $\beta>0$, and let $P$ be as above. Let $S$ and $S'$ be representations of $G$ such that every $z\in Z(G)$ acts in $S$ and in $S'$ as the same scalar. Then $\sigma_S=\sigma_{S'}$, and so $W_{S'}(R,T)\le e^{-\sigma_SRT}$ for all $R,T\ge0$. In particular $\sigma_S=0$ if $Z(G)$ acts trivially in $S$.
+\end{theorem}
+
+If $S$ is irreducible, then $Z(G)$ acts by scalars. Every character of $Z(G)$ occurs in some irreducible representation of $G$. So Theorem \ref{thm:centre} says that the string tension $\sigma_S=\sigma(\chi)$ is a function of the character $\chi$ of $Z(G)$. For the second theorem we need a property of the limit $P$. We say that $P$ \emph{clusters in the mean} if for all continuous
+functions $f$ and $g$ of finitely many links
+\begin{equation}\label{eq:cluster}
+\lim_{M\to\infty}\frac1M\sum_{m=0}^{M-1}\E f\cdot(g\circ s_2^m)=\E f\;\E g,
+\end{equation}
+where $s_2$ is the translation by one step along the axis $2$. By the mean ergodic theorem this holds if and only if $s_2$ is ergodic for $P$. It holds at strong coupling, where correlations decay exponentially \cite{OS}.
+
+\begin{theorem}\label{thm:split}
+Let $d\ge3$ and $\beta>0$, and let $P$ be as above. Suppose that $P$ clusters in the mean. Then for all representations $S$ and $S'$ of $G$
+\[
+\sigma_{S\otimes S'}\le\sigma_S+\sigma_{S'}.
+\]
+\end{theorem}
+
+We have $\sigma_{\bar S}=\sigma_S$ for the complex conjugate representation, because $\re\Tr\bar U=\re\Tr U$. So the two theorems together say that $\sigma$ behaves like a length on the group of the characters:
+\[
+\sigma(1)=0,\qquad\sigma(\bar\chi)=\sigma(\chi),\qquad\sigma(\chi\chi')\le\sigma(\chi)+\sigma(\chi').
+\]
+In particular the characters with string tension zero form a group. For $G=SU(N)$ the centre is generated by $\zeta1$, $\zeta=e^{2\pi i/N}$, and $S$ is said to have the $N$-ality $k$ if $\zeta1$ acts as $\zeta^k$.
+
+\begin{corollary}\label{cor:sun}
+Let $G=SU(N)$, $N\ge2$, $d\ge3$ and $\beta>0$.
+\begin{itemize}
+\item[(a)] All representations with the same $N$-ality $k$ modulo $N$ have the same string tension $\sigma_k$, and $\sigma_0=0$.
+\item[(b)] If $P$ clusters in the mean, then $\sigma_{k+l}\le\sigma_k+\sigma_l$, and so $\sigma_k\le\min(k,N-k)\,\sigma_1$ for $0\le k\le N$. If $mk\equiv\pm1$ modulo $N$ for some $m\ge1$, then also $\sigma_k\ge\sigma_1/m$.
+\item[(c)] If $P$ clusters in the mean and $N$ is prime, then either $\sigma_k>0$ for all $k\not\equiv0$, or $\sigma_k=0$ for all $k$.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+(a) is Theorem \ref{thm:centre}. For (b) take $S$ and $S'$ with $N$-alities $k$ and $l$. Then $S\otimes S'$ has the $N$-ality $k+l$. So $\sigma_k\le k\sigma_1$, and as $\sigma_{N-1}=\sigma_1$ also $\sigma_k=\sigma_{(N-k)(N-1)}\le(N-k)\sigma_1$. If $mk\equiv\pm1$, then $\sigma_1=\sigma_{mk}\le m\sigma_k$. (c) If $\sigma_k=0$ and $k$ is invertible modulo $N$, then every $l$ is a multiple $mk$ modulo $N$, and
+$\sigma_l\le m\sigma_k=0$.
+\end{proof}
+
+\paragraph{The idea of the proofs.} The usual argument is that a gluon can bind to a static charge and change $S$ into $S'$, at a finite cost of energy. To turn this into a proof one needs a local function $Y$ of the gauge field which transforms at one site under $S$ and under the conjugate of $S'$. Such functions exist exactly because the
+centre does not see the difference (Lemma \ref{lem:covariants}). But $Y(z)$ is a matrix which can vanish for some gauge fields $z$, and in the state of lowest energy the norm of $Y$ could be extremely small if the string is long. We avoid this as follows. Consider a very long loop of $S'$ with two sides in the direction
+of the axis $1$, at the times $0$ and $T+1$. We ask how fast the functions of the gauge field between these two rails grow under the transport by one step along the axis $1$. Functions of the form $Y^*X$, with $Y$ near the upper rail and with $X$ arbitrary, grow at most like $\exp(-\sigma_S(T+\frac12)n)$, because
+the string between the rails is then turned into a string of $S$ (Lemma \ref{lem:grow}). There is a lot of room in the direction of the axis $2$. So there are infinitely many disjoint places for $Y$. We use a finite family $Y_1,\dots,Y_r$, and with probability one $\sum_jY_j^*Y_j$ is invertible at some of these places. In this way the constant function $1$ is a limit of sums of functions
+$Y_j^*X$, with constants which are under control, because the bound for the growth does not depend on $X$. This is where $d\ge3$ is used. The proof of Theorem \ref{thm:split} is simpler. There we compare a loop of $S$ and a parallel loop of $S'$ at the distance $m$ with loops of $S\otimes S'$. The function $Y$ is then a parallel transport, which is always
+invertible, and the bound does not depend on $m$.
+
+\begin{remark}[What is needed]\label{rem:need}
+(i) \emph{Dimension.} In $d=2$ the plaquettes are independent, and $W_S(R,T)=w^{RT}$ for irreducible $S$, where $w=W_S(1,1)$. For the representation of $SU(2)$ with spin $1$ the string tension is positive. So Theorem \ref{thm:centre} is not true for $d=2$. Theorem \ref{thm:split} is not true for $d=2$ either. For $G=U(1)$ we have $\sigma_k=-\log(I_k(\beta)/I_0(\beta))$ with the modified Bessel functions $I_k$, and
+$I_1^2>I_0I_2$ gives $\sigma_2>2\sigma_1$.
+
+(ii) \emph{Faithful representation in the action.} Take a representation $\rho$ of $G$ and the weight $\exp(\beta\sum_p\re\Tr\rho(U_p))$. If $\rho$ is not faithful, then Theorem \ref{thm:centre} is not true in general. For example, let $G$ be the symmetric group $S_3$ and let $\rho$ be the sign. The centre of $S_3$ is trivial, but the sign of $U$ is a
+$\Z/2$ gauge field with the Wilson action, and it has a positive string tension for small $\beta$.
+
+(iii) \emph{Abelian groups.} If $G$ is abelian, then Theorem \ref{thm:centre} has no content, because $S$ and $S'$ are multiples of the same character. Theorem \ref{thm:split} has content also for abelian groups.
+
+(iv) \emph{Clustering.} A limit $P$ can be a mixture of several phases, for example at a phase transition of first order. The string tension of a mixture of two states is the smaller one of the two string tensions, and the minimum of two subadditive functions need not be subadditive. (The weaker inequalities $\sigma(\chi^m)\le m\,\sigma(\chi)$ are stable under the minimum.) So some condition like \eqref{eq:cluster} is natural in Theorem \ref{thm:split}. Theorem
+\ref{thm:centre} does not need it.
+
+(v) \emph{Positive weight.} We use that the conditional density of a link is positive on all of $G$. Nguyen, Tanizaki and \"Unsal \cite{NTU} studied a three-dimensional theory with the gauge group $U(1)^{N-1}\rtimes S_N\subset U(N)$, whose centre is $\Z/N$, in which the adjoint charge has a positive string tension. There the $S_N$ part of the gauge field is constrained to be flat, by a second term in
+the action with an infinite coefficient. So this does not contradict Theorem \ref{thm:centre}. With the weight \eqref{eq:weight} Theorem \ref{thm:centre} holds for this group, and the adjoint charge has string tension zero.
+\end{remark}
+
+\paragraph{What is not proved.} The theorems do not show that any $\sigma_S$ is positive. At strong coupling this is known if the centre acts non-trivially \cite{OS}. If $k$ and $N$ have a common factor, we have no lower bound for $\sigma_k/\sigma_1$. The theorems are statements about $R,T\to\infty$ at a fixed $\beta$. Numerical work shows that
+the potential of an adjoint charge rises linearly up to some distance before the string breaks \cite[Section 4.3]{Greensite}, and that at accessible distances representations with the same $N$-ality can have different slopes \cite{DPV,LP}. Nothing is said here about the distances at which the asymptotic behaviour begins.
+
+\paragraph{Earlier work.} The dependence of the string tension on the $N$-ality is folklore. In the review \cite{Greensite} it is derived from ``very general energetics arguments'', see also \cite{LT,DPV}. Anber and Pellizzani \cite{AP} wrote in 2017 that a direct proof is lacking. They gave an argument to leading order in a semiclassical regime, based on a conjectured continuity to supersymmetric Yang--Mills theory. Armoni and Lucini \cite{AL} found that the leading term of the strong coupling
+expansion gives different tensions for different representations with the same $N$-ality if $N$ is finite, and they interpreted this as an artefact. Theorem \ref{thm:centre} confirms this for the Wilson action, $d\ge3$ and every fixed $\beta$. The leading term describes a fixed loop as $\beta\to0$, and this limit cannot be exchanged with $R,T\to\infty$.
+
+\emph{The centre acts trivially.} In this case much more than $\sigma_S=0$ is known. Evertz, Jansen, Kastrup, Fredenhagen and Marcu \cite{Evertz} proved a perimeter law for charges which can be screened by matter fields, for all couplings, provided that the screened charge has finite energy and the state is reflection positive also in oblique planes. They remark that the matter field can be replaced by a function of the gauge field, and they give the
+adjoint representation in pure gauge theory as an example. Nissim \cite{Nissim} proved the perimeter law $W_S(R,T)\ge e^{-C(R+T)}$ for all compact Lie groups and all representations $S$ in which the centre acts trivially, for $d\ge3$ and every $\beta$ for which the measures on boxes elongated in any one of the $d$ directions converge to one common translation-invariant measure. This is known for small $\beta$. Zhang \cite{Zhang} and
+Chen \cite{Chen} have preprints in which they construct states with this property without the assumption, and improve the constant for large $\beta$, Zhang for connected groups and Chen for the defining representation of $SO(3)$. A preprint of Eriksson \cite{Eriksson} states a bound for the static potential of the adjoint representation of $SU(N)$ which is uniform in the distance and the volume, for all $\beta$ and $d\ge3$. At strong coupling Borgs proved a perimeter law in his thesis, as
+quoted in \cite{Evertz}, and Nissim \cite{NissimSO3} proved that the potential is bounded for $SO(3)$ and almost all small $\beta$. Casini, Huerta, Magan and Pontello \cite{Casini} gave an argument for a perimeter law of locally generated loop operators in the continuum. We have not checked the proofs in the preprints. The last statement of Theorem \ref{thm:centre} is weaker than a perimeter law, but it holds for all $G$ and $S$ and for all limits of even tori without further assumptions. For trivial $S'$ Lemma
+\ref{lem:covariants} follows from \cite[Lemma 2.5]{Nissim}. Such charged functions of the gauge field go back to Michael \cite{Michael}.
+
+\emph{The centre acts non-trivially.} Here we found only one-sided results. Osterwalder and Seiler \cite{OS} proved an area law at strong coupling. Fr\"ohlich \cite{Froehlich} proved that confinement in the gauge theory of the centre implies confinement. Borgs and Seiler \cite{BS} proved that a tension defined with the free energy of electric flux in a periodic box, which depends only on the character of the centre, is a lower bound for the string tension. They conjecture, for the
+fundamental representation, that the two are equal, and note that at strong coupling this follows from work of M\"unster. The same conjecture for all irreducible representations would imply Theorem \ref{thm:centre}. Kanazawa \cite{Kanazawa}, following Tomboulis and Yaffe, proved an upper bound for the normalised Wilson loops of $SU(N)$ in terms of the free energy of vortices, in which the representation enters only through its $N$-ality. Chatterjee \cite{Chatterjee} proved that unbroken centre
+symmetry implies that the potential is unbounded for every irreducible representation in which the centre acts non-trivially. The inequality $\sigma_k\le k\sigma_1$ is usually justified by the remark that a $k$-string can split into $k$ strings \cite{LT,AS}.
+
+We did not find a proof of Theorem \ref{thm:centre} for non-trivial characters, or of Theorem \ref{thm:split}, in the literature, but we cannot exclude that there is one. In particular we had no access to the monograph of Seiler \cite{Seiler}, to the thesis of Borgs, and to a preprint of Snyderman and Hung with the title ``$N$-ality dependence of string tension'' (LBL-15353, 1982). For small $\beta$ a proof by cluster expansion may be contained in work which we have not seen.
+
+\section{Reflection positivity}\label{sec:rp}
+
+Single out the axis $x_0$ as time. Fix the gauge by a transformation which is trivial in the slice $\{x_0=0\}$ and turns all time-like links into $1$. Let $Q$ be the law of the remaining spatial links $z$ if the original configuration has the law $P$, and write $\E_Q$ for its expectation. We write $z_t$ for the
+configuration of the links in the slice $\{x_0=t\}$, considered as a configuration in the slice $\{x_0=0\}$. All functions are continuous functions of finitely many links. We use the following facts.
+
+\begin{itemize}
+\item[(Q1)] $Q$ is invariant under translations and reflections of the coordinates $x_1,\dots,x_{d-1}$, and it is reflection positive in the plane of sites $x_1=0$: if $F$ is a function of the links in $\{x_1\ge0\}$ with values in matrices and $\theta$ is the reflection $x_1\mapsto-x_1$, then $\E_Q\re\Tr F(\theta z)^*F(z)\ge0$. This follows from
+the same statements for $P$, because the gauge transformation at a site depends only on the time-like links over the same point of space.
+\item[(Q2)] Let $x$ be the family of the spatial links in the slices $x_0=1,2,\dots$, and let $y$ be the family of the links in the slices $x_0=0,-1,\dots$, in this order, so that $y_e$ is the mirror image of $x_e$ under $x_0\mapsto1-x_0$. For functions $X$ and $Y$ the number $\E_QX(y)Y(x)$ is a limit of
+\[
+\frac1{\mathcal Z}\iint X(y)Y(x)\,\kappa(x,y)\exp\Big(\beta\sum_e\re\Tr x_ey_e^*\Big)\,\rho(dx)\rho(dy),
+\]
+where $e$ runs over the spatial edges in the slices $1$ and $0$, $\rho$ is a finite measure and $\kappa$ is a positive definite kernel. To see this, take a torus and turn all time-like links into $1$, except those which cross the plane
+$x_0=\frac{H+1}2$. For given time-like links this is a translation of the spatial links, which preserves Haar measure. The plaquettes at the plane give, after integration over the remaining time-like links $v$, the kernel $\int k(x^v,y)\,dv=\iint k(x^v,y^{v'})\,dv\,dv'$, where $k$ is the exponential of $\beta\sum_e\re\Tr x_ey_e^*$ over the
+edges next to the plane, and $x^v$ is the gauge transform of these links by $v$. The two sides are equal because $k(x^g,y^g)=k(x,y)$, and the right side is positive definite because $k$ is.
+\item[(Q3)] Given all other links, a spatial link $z_e$ has a density proportional to $\exp(\beta\re\Tr z_eY_e^*)$ with respect to Haar measure, where $Y_e$ is the sum, over the plaquettes at $e$, of the products of their other three links. This holds for $Q$, and in the obvious form also for the measures in (Q2).
+\end{itemize}
+
+We write $k_1\ll k_2$ for two kernels if $k_2-k_1$ is positive definite. By Schur's theorem products of positive definite kernels are positive definite. If $\xi$ is the real or imaginary part of a matrix entry of a link over $e$, then $\xi(x_e)\xi(y_e)\ll\re\Tr x_ey_e^*$. For a finite set $E$ of spatial edges put
+\[
+a_E(x,y)=\beta\sum_{e\in E}\re\Tr x_ey_e^*.
+\]
+If $\Phi$ is a product of $p$ real or imaginary parts of matrix entries of links over $E$, then
+\begin{equation}\label{eq:schur}
+\Phi(x)\Phi(y)\ll\beta^{-p}(a_E)^p\ll p!\,\beta^{-p}e^{a_E}.
+\end{equation}
+
+\paragraph{Charged functions.} Let $S$ be a representation of $G$ on $V$. Let $A$ be a function of the slice $\{x_0=0\}$ with values in $\End V$, and let $p$ and $q$ be two sites of this slice. We say that $A$ has the charge $S$ at $p$ and the opposite charge at $q$ if
+\[
+A(g\cdot x)=S(g(p))\,A(x)\,S(g(q))^*
+\]
+for all gauge transformations $g$. The transport $S(U_\gamma)$ along a path $\gamma$ from $p$ to $q$ is an example. For $n\ge0$ let
+\[
+c_A(n)=\E_Q\re\Tr A(z_n)^*A(z_0).
+\]
+This is the expectation of a gauge-invariant function of the original links, in which two lines of the representation $S$ in the time direction join $A$ and its translate. So $\E_Q\re\Tr A(z_s)^*A(z_t)=c_A(\abs{s-t})$ for all $s,t\in\Z$. If $A$ is the transport along a straight line with $R$ links, then $c_A(n)=\dim S\cdot W_S(R,n)$.
+
+\begin{lemma}\label{lem:convex}
+$c_A(n)\ge0$ and $c_A(n+1)^2\le c_A(n)\,c_A(n+2)$ for all $n\ge0$. If $A\not\equiv0$, then $c_A(1)>0$.
+\end{lemma}
+\begin{proof}
+Let $a,b\in\mathbb R$. The numbers
+\begin{align*}
+&\E_Q\re\Tr\big(aA(z_{-s})+bA(z_{-s-1})\big)^*\big(aA(z_s)+bA(z_{s+1})\big)\qquad(s\ge0),\\
+&\E_Q\re\Tr\big(aA(z_{1-s})+bA(z_{-s})\big)^*\big(aA(z_s)+bA(z_{s+1})\big)\qquad(s\ge1)
+\end{align*}
+are non-negative, the first because $P$ is reflection positive in the plane of sites $x_0=0$, and the second by (Q2). They are equal to
+$a^2c_A(n)+2ab\,c_A(n+1)+b^2c_A(n+2)$ with $n=2s$ and $n=2s-1$. This proves the first statement.
+
+Now suppose that $c_A(1)=0$. Let $E$ be the set of edges on which $A$ depends. By (Q2), $c_A(1)=\E_Q\re\Tr A(y)^*A(x)$, where $x$ and $y$ are the links over $E$ in the slices $1$ and $0$. Let $\Phi$ be a product of real and imaginary parts of matrix entries of links over $E$. By \eqref{eq:schur} and Schur's theorem
+\[
+0\le\E_Q\,e^{-a_E(x,y)}\re\Tr\big(\Phi(y)A(y)\big)^*\big(\Phi(x)A(x)\big)\le p!\,\beta^{-p}\,c_A(1)=0.
+\]
+The same expression with different products $\Phi$ and $\Phi'$ for $y$ and $x$ is then zero by the Cauchy--Schwarz inequality for the positive semidefinite form in (Q2). By the theorem of Stone and Weierstrass the linear combinations of the functions $\Phi(y)\Phi'(x)$ are dense in the continuous functions of the links over $E$ in the slices $0$ and $1$. So
+$\E_Qe^{-a_E}h\re\Tr A(y)^*A(x)=0$ for all such functions $h$, in particular for $h=\re\Tr A(y)^*A(x)$. By (Q3) every non-empty open set of configurations of finitely many links has positive probability. So $\re\Tr A(y)^*A(x)=0$ for all $x$ and $y$, and with $y=x$ we get $A\equiv0$.
+\end{proof}
+
+For the transport along a straight line with $R$ links we get $W_S(R,1)>0$. By log-convexity and $W_S(R,0)=1$ we have $W_S(R,T)\ge W_S(R,1)^T>0$. The bound $W_S\le1$ is clear. By the symmetry of $P$ under the exchange of two axes the function $W_S$ is log-convex also in $R$. So the statements about $\sigma_S$ in Section \ref{sec:results} hold. From now on we use only
+\begin{equation}\label{eq:area}
+W_S(R,T)\le e^{-\sigma_SRT}\qquad\text{for all }R,T\ge0 .
+\end{equation}
+
+\section{Growth between two rails}\label{sec:rails}
+
+Let $\Gamma$ be $G$ or $G\times G$, let $D$ be a representation of $\Gamma$ on $V'$, and let $R\ge1$. For each configuration $z$ of a slice let $u(z)\in\Gamma$ be the link from $0$ to $e_1$ if $\Gamma=G$. If $\Gamma=G\times G$, let $u(z)$ be the pair of the links from $0$ to $e_1$ and from $b$ to $b+e_1$, where $b$ is a fixed site with
+$b_0=b_1=0$. Let $s$ be the translation by $e_1$, so that $(sz)_e=z_{e+e_1}$, and $u^{(n)}(z)=u(z)u(sz)\cdots u(s^{n-1}z)$. For functions $F$ and $K$ with values in $\End V'$ put
+\[
+(ZF)(z)=D(u(z_R))\,F(sz)\,D(u(z_0))^*,\qquad\ip FK=\E_Q\re\Tr F(\theta z)^*K(z).
+\]
+The operator $Z$ transports $F$ by one step along two \emph{rails} at the times $R$ and $0$. As $u(\theta sz)=u(z)^{-1}$, $Z$ is symmetric for this form. So
+\begin{equation}\label{eq:norm}
+\ip{Z^nF}{Z^nF}=\ip F{Z^{2n}F}=\E_Q\re\Tr F(\theta z)^*\,D(u^{(2n)}(z_R))\,F(s^{2n}z)\,D(u^{(2n)}(z_0))^*.
+\end{equation}
+Let $0<\gamma\le1$. We say that $F$ has \emph{growth} $\gamma$ if there is a $K$ with $\abs{\ip{Z^nF}{Z^nF}}\le K\gamma^{2n}$ for all large $n$.
+
+\begin{itemize}
+\item[(S1)] If $F$ has growth $\gamma$ and depends only on links in $\{x_1\ge0\}$, then $\ip{Z^nF}{Z^nF}\le\gamma^{2n}\ip FF$ and $\abs{\ip F{Z^nF}}\le\gamma^n\ip FF$ for all $n\ge0$.
+\item[(S2)] The functions with growth $\gamma$ form a linear space, and it is closed under uniform convergence of functions of a fixed finite set of links.
+\end{itemize}
+In the situation of (S1) the form is positive semidefinite by (Q1), so $a_n=\ip{Z^nF}{Z^nF}=\ip F{Z^{2n}F}$ is log-convex. If $a_m=0$ for some $m\ge0$, then $a_n=0$ for all $n\ge1$, and there is nothing to prove. Otherwise $a_{n+1}/a_n$ is non-decreasing, its limit is at most $\gamma^2$, and $a_n\le\gamma^{2n}a_0$. The second inequality is the Cauchy--Schwarz inequality. For general $F$ there is a $j$, which depends only on the set
+of links, such that $Z^jF$ depends only on links in $\{x_1\ge0\}$. So if $F$ has growth $\gamma$, then $\ip{Z^nF}{Z^nF}\le\gamma^{2(n-j)}\dim V'\sup\norm F^2$ for $n\ge j$, where $\norm\cdot$ is the operator norm. This bound survives uniform limits, and sums are treated with the Cauchy--Schwarz inequality.
+
+\begin{lemma}\label{lem:lead}
+Let $\Psi$ be a function of the slice $R$ with values in $\End V'$. Suppose that there are matrix-valued functions $\alpha_n$ and $\beta_n$ of one slice and a constant $K$ such that for all large $n$
+\begin{equation}\label{eq:halves}
+\re\Tr\Psi(\theta z)^*D(u^{(2n)}(z_R))\Psi(s^{2n}z)D(u^{(2n)}(z_0))^*=\re\Tr\beta_n(z_0)^*\alpha_n(z_R),
+\end{equation}
+\begin{equation}\label{eq:product}
+\E_Q\re\Tr\alpha_n(z_{1-R})^*\alpha_n(z_R)\;\cdot\;\E_Q\re\Tr\beta_n(z_0)^*\beta_n(z_1)\le K\gamma^{4n}.
+\end{equation}
+Then $g\Psi$ has growth $\gamma$ for every real continuous function $g$ of finitely many links in the slices $0,\dots,R$.
+\end{lemma}
+
+The two expectations in \eqref{eq:product} are non-negative by (Q2), because the reflection $x_0\mapsto1-x_0$ exchanges the slices $R$ and $1-R$, and the slices $1$ and $0$.
+
+\begin{proof}
+\emph{Step 1: functions $g$ of the slices $0$ and $1$.} Let $g$ depend on the links over a finite set $E$ of spatial edges, in the slices $0$ and $1$. In the notation of (Q2), $ge^{a_E}$ is by the theorem of Stone and Weierstrass a uniform limit of linear combinations of functions $\varphi(y)\chi(x)$, where $\varphi$ and $\chi$ are products of real and
+imaginary parts of matrix entries of the links over $E$. So by (S2) we may assume that $g=\varphi(y)\chi(x)e^{-a_E}$. Let $n$ be so large that $\theta E$ and $E+2ne_1$ are disjoint, and let $E'$ be their union. By \eqref{eq:norm} and \eqref{eq:halves}
+\begin{align*}
+\ip{Z^n(g\Psi)}{Z^n(g\Psi)}&=\E_Q\,g(\theta z)\,g(s^{2n}z)\re\Tr\beta_n(z_0)^*\alpha_n(z_R)\\
+&=\E_Q\,e^{-a_{E'}(x,y)}\re\Tr\big(\Phi(y)\beta_n(y)\big)^*\big(\Phi'(x)\alpha_n(x)\big),
+\end{align*}
+where $\Phi$ and $\Phi'$ are products of real and imaginary parts of matrix entries of links over $E'$, whose numbers $p$ and $p'$ do not depend on $n$, and where $\beta_n(y)=\beta_n(z_0)$ and $\alpha_n(x)=\alpha_n(z_R)$. In (Q2) the factor $e^{-a_{E'}}$ cancels the coupling over the edges in $E'$. What remains is a positive definite kernel. So by the
+Cauchy--Schwarz inequality the square of the right side is at most
+\[
+\E_Qe^{-a_{E'}}\Phi(y)\Phi(x)\re\Tr\beta_n(y)^*\beta_n(x)\;\cdot\;\E_Qe^{-a_{E'}}\Phi'(y)\Phi'(x)\re\Tr\alpha_n(y)^*\alpha_n(x).
+\]
+Here $\beta_n(x)=\beta_n(z_1)$ and $\alpha_n(y)=\alpha_n(z_{1-R})$ are the mirror images. By \eqref{eq:schur} and Schur's theorem this is at most $p!\,p'!\,\beta^{-p-p'}$ times the left side of \eqref{eq:product}. So $g\Psi$ has growth $\gamma$.
+
+\emph{Step 2: the next slice.} Let $1\le j<R$, and suppose that $g\Psi$ has growth $\gamma$ for all functions $g$ of finitely many links in the slices $0,\dots,j$. Let $B$ be a finite set of links such that $g\Psi$ has growth $\gamma$ for all functions $g$ of $B$. Let $e\in B$ be a link in the slice $j$, let $\hat e$ be the link over it in the
+slice $j+1$, and suppose that $B$ contains all other links of the plaquettes at $e$ except $\hat e$. We show that then $g\Psi$ has growth $\gamma$ for all functions $g$ of $B\cup\{\hat e\}$. This suffices, because we can start with a large set $B$ in the slices $0,\dots,j$ and add any finite set of links in the slice $j+1$ one by one.
+
+The rails and $\Psi$ do not use links in the slice $j$, because $1\le j<R$. So for large $n$ the links $\theta e$ and $e+2ne_1$ occur only in one factor each of $\E_Qg(\theta z)g(s^{2n}z)\re\Tr\beta_n(z_0)^*\alpha_n(z_R)$, and this number does not change if $g$ is replaced by its conditional expectation $\bar g$ given all links except $z_e$. By (Q3)
+\[
+\bar g=\frac1{\Delta(z_{\hat e},Y)}\int_Gg\big|_{z_e=h}\,e^{\beta\re\Tr h(z_{\hat e}+Y)^*}dh,\quad\Delta(k,Y)=\int_Ge^{\beta\re\Tr h(k+Y)^*}dh,
+\]
+where $Y$ is a function of the links in $B\setminus\{e\}$. Take $g=b(z_e)\,c\,e^{-\beta\re\Tr z_eY^*}$, where $b$ is a real polynomial in the real and imaginary parts of the matrix entries and $c$ is a continuous function of $B\setminus\{e\}$. This is a function of $B$, so $g\Psi$ has growth $\gamma$, and hence $\bar g\Psi$ has, where $\bar g=(\mathcal Kb)(z_{\hat e})\,c/\Delta$
+and $(\mathcal Kb)(k)=\int_Gb(h)e^{\beta\re\Tr hk^*}dh$ for $k\in G$. Let $\mathcal P_p$ be the space of the restrictions to $G$ of real polynomials of degree at most $p$. As Haar measure is invariant, $\mathcal K$ maps $\mathcal P_p$ to itself. It is injective: if $\mathcal Kb=0$, then
+\[
+0=\iint b(k)\,b(h)\,e^{\beta\re\Tr hk^*}dh\,dk=\sum_i\frac{\beta^i}{i!}\Big\lVert\int b(h)\,h^{\otimes i}dh\Big\rVert^2
+\]
+with real tensor powers of $h\in M_N(\C)\cong\mathbb R^{2N^2}$. So $b$ is orthogonal to all polynomials, hence $b=0$ on $G$. So $\mathcal K\mathcal P_p=\mathcal P_p$, and $b(z_{\hat e})(c/\Delta)\Psi$ has growth $\gamma$ for all polynomials $b$ and all $c$. The function $\Delta$ is continuous and positive. By (S2) and the theorem of Stone and Weierstrass $g\Psi$ has
+growth $\gamma$ for all functions $g$ of $(B\setminus\{e\})\cup\{\hat e\}$. Finally, if $g$ is any function of $B\cup\{\hat e\}$, then $\bar g$ is a continuous function of $(B\setminus\{e\})\cup\{\hat e\}$. So $\bar g\Psi$ has growth $\gamma$, and therefore $g\Psi$ has growth $\gamma$.
+\end{proof}
+
+\section{Strings with handles}\label{sec:strings}
+
+\begin{lemma}\label{lem:string}
+Let $S$ be a representation of $G$ and $R\ge1$. Let $A$ be a function of the slice $\{x_0=0\}$ which has the charge $S$ at a site $p$ with $p_1=0$ and the opposite charge at $p+Re_1$, and which depends only on links between sites with $0\le x_1\le R$. Then $c_A(n)\le e^{-\sigma_SRn}c_A(0)$ for all $n\ge0$.
+\end{lemma}
+\begin{proof}
+We may assume that $p=0$. Exchange the axes $0$ and $1$. This does not change $P$. Then $F=A^*$ is a function of the links in the slices $0,\dots,R$ over the plane $\{x_1=0\}$, and $c_A(n)$ is the expectation of a gauge-invariant function in which the two lines which join $A$ and its translate run along the axis $1$, at the times $0$ and $R$. In the gauge of Section \ref{sec:rp} this is
+\[
+c_A(n)=\E_Q\re\Tr F(z)^*\,S(u^{(n)}(z_R))\,F(s^nz)\,S(u^{(n)}(z_0))^*=\ip F{Z^nF},
+\]
+with rails of $S$ at the times $0$ and $R$, because $F(\theta z)=F(z)$. By (S1) it suffices to show that $F$ has growth $\gamma=e^{-\sigma_SR}$. We write $F$ as a linear combination of real functions times constant matrices, and we may take matrix units $M=E_{ij}$ and $iE_{ij}$ in $\End V$. So we can use Lemma \ref{lem:lead} with $\Psi=M$. The factors $i$ and $-i$ cancel, and
+\eqref{eq:halves} holds with the scalar functions $\alpha_n=S(u^{(2n)})_{ii}$ and $\beta_n=S(u^{(2n)})_{jj}$. In \eqref{eq:product} we add the other matrix entries, whose terms are non-negative by (Q2). So the left side is at most $\dim S\cdot W_S(2n,2R-1)\cdot\dim S\cdot W_S(2n,1)$, and by \eqref{eq:area} this is at most $(\dim S)^2e^{-4n\sigma_SR}$.
+\end{proof}
+
+Let $D$ be a representation of $\Gamma$ on $V'$ as in Section \ref{sec:rails}. For a gauge transformation $g$ let $\hat g$ be $g(0)$ if $\Gamma=G$, and $(g(0),g(b))$ if $\Gamma=G\times G$. A \emph{handle} from $D$ to $S$ is a function $W$ of the slice $\{x_0=0\}$ with values in $\Hom(V',V)$ which depends only on links between sites with $0\le x_1\le1$, with
+\[
+W(g\cdot x)=S(g(e_1))\,W(x)\,D(\hat g)^{-1}.
+\]
+
+\begin{lemma}\label{lem:grow}
+Let $T\ge0$, and consider rails of $D$ at the times $0$ and $T+1$. Let $W$ be a handle from $D$ to $S$, and let $X$ be a continuous function of finitely many links in the slices $0,\dots,T+1$ with values in $\Hom(V',V)$. Then the function $W(z_{T+1})^*X(z)$ has growth $e^{-\sigma_S(T+\frac12)}$.
+\end{lemma}
+\begin{proof}
+For $m\ge0$ let
+\[
+A_m(x)=W(\theta x)\,D(u^{(m)}(x))\,W(s^mx)^*.
+\]
+This function has the charge $S$ at $-e_1$ and the opposite charge at $(m+1)e_1$, because the factors $D(\hat g)$ cancel. It depends only on links between sites with $-1\le x_1\le m+1$. By Lemma \ref{lem:string} we have $c_{A_m}(n)\le Ce^{-\sigma_S(m+2)n}\le Ce^{-\sigma_Smn}$ with $C=\dim S\cdot\sup\norm W^4$, because $\norm{A_m}\le\sup\norm W^2$. The constant $C$ does not depend on $m$.
+
+We write $X$ as a sum of real functions times constant matrices $M\in\Hom(V',V)$, and we use Lemma \ref{lem:lead} with $R=T+1$ and $\Psi(z)=W(z_{T+1})^*M$. We have
+\begin{align*}
+&\re\Tr M^*W(\theta z_R)\,D(u^{(2n)}(z_R))\,W(s^{2n}z_R)^*M\,D(u^{(2n)}(z_0))^*\\
+&\qquad=\re\Tr\big(MD(u^{(2n)}(z_0))M^*\big)^*A_{2n}(z_R).
+\end{align*}
+So \eqref{eq:halves} holds with $\alpha_n=A_{2n}$ and $\beta_n=MD(u^{(2n)})M^*$. The function $\beta_n$ is bounded, and $\E_Q\re\Tr A_{2n}(z_{1-R})^*A_{2n}(z_R)=c_{A_{2n}}(2T+1)\le Ce^{-2n\sigma_S(2T+1)}$. This is \eqref{eq:product} with $\gamma=e^{-\sigma_S(T+\frac12)}$.
+\end{proof}
+
+\section{Local functions which change the charge}\label{sec:covariants}
+
+\begin{lemma}\label{lem:covariants}
+Let $S$ and $S'$ be representations of $G$ on $V$ and $V'$ in which every $z\in Z(G)$ acts as the same scalar. Then there are $k\ge1$ and continuous functions $Y_1,\dots,Y_r:G^k\to\Hom(V',V)$, $r=\dim V'$, such that
+\[
+Y_j(hg_1h^{-1},\dots,hg_kh^{-1})=S(h)\,Y_j(g_1,\dots,g_k)\,S'(h)^{-1}\qquad(h\in G)
+\]
+and $\det\sum_jY_j^*Y_j$ is not identically zero.
+\end{lemma}
+\begin{proof}
+Let $v\in V$ be a unit vector, $(e_j)$ an orthonormal basis of $V'$ and $M_j=ve_j^*$. Then $\sum_jM_j^*M_j=1$. Let $\varepsilon>0$ and
+\[
+O=\{h\in G:\norm{S(h)^{-1}M_jS'(h)-M_j}<\varepsilon\text{ for all }j\}.
+\]
+This is an open set, and it contains $Z(G)$. For every $h\in G\setminus O$ there is a $u\in G$ with $huh^{-1}\ne u$, and then this holds also for all elements near $h$. As $G\setminus O$ is compact, there are $u_1,\dots,u_k$ such that for every $h\in G\setminus O$ we have $hu_ih^{-1}\ne u_i$ for some $i$. So the point $u=(u_1,\dots,u_k)$ is not in the compact set
+$\{huh^{-1}:h\in G\setminus O\}\subset G^k$, where $h$ acts on all components. Let $\varphi\ge0$ be a continuous function on $G^k$ with $\varphi(u)=1$ which is zero on this set, and put
+\[
+Y_j(g)=\int_G\varphi(hgh^{-1})\,S(h)^{-1}M_jS'(h)\,dh .
+\]
+The invariance of Haar measure gives the transformation law. At $g=u$ only $h\in O$ contribute. So $\norm{t^{-1}Y_j(u)-M_j}\le\varepsilon$ with $t=\int_G\varphi(huh^{-1})dh>0$. Hence $t^{-2}\sum_jY_j(u)^*Y_j(u)$ differs from $1$ by at most $r(2\varepsilon+\varepsilon^2)$ in norm. This is less than $1$ if $\varepsilon$ was chosen small enough at the start, depending only on $r$. So the determinant is not zero.
+\end{proof}
+
+Now we put these functions on the lattice. This is the place where we use $d\ge3$. For $0\le i<k$ let $g_{i+1}(x)$ be the holonomy of the following loop in the slice $\{x_0=0\}$: it goes from $0$ along the axis $2$ to $ie_2$, once around the plaquette with the corners $ie_2$, $ie_2+e_1$, $(i+1)e_2+e_1$, $(i+1)e_2$, and back. Then $g_i(h\cdot x)=h(0)g_i(x)h(0)^{-1}$. If all links in the direction of the axis $2$ are $1$ and
+the link from $ie_2$ to $ie_2+e_1$ is $a_i$, then $g_{i+1}=a_ia_{i+1}^{-1}$. So $(g_1,\dots,g_k)$ takes all values in $G^k$. Put $Y_j(x)=Y_j(g_1(x),\dots,g_k(x))$ and
+\[
+\delta(x)=\det\sum_jY_j(x)^*Y_j(x)\ge0 .
+\]
+This is a continuous gauge-invariant function which is not identically zero. For $m\ge0$ let $\tau_m(x)$ be the transport along the axis $2$ from $0$ to $me_2$, let $x_{01}$ be the link from $0$ to $e_1$, and let $s_2$ be the translation by $e_2$. Then
+\begin{equation}\label{eq:handles}
+W^{(m)}_j(x)=S(x_{01})^{-1}S(\tau_m(x))\,Y_j(s_2^mx)\,S'(\tau_m(x))^{-1}
+\end{equation}
+is a handle from $S'$ to $S$, and as $S$ and $S'$ are unitary,
+\begin{equation}\label{eq:det}
+\det\sum_jW^{(m)}_j(x)^*W^{(m)}_j(x)=\delta(s_2^mx).
+\end{equation}
+
+\section{Proof of Theorem \ref{thm:centre}}\label{sec:proof}
+
+\begin{lemma}\label{lem:rare}
+Let $f$ be a continuous function of the links over a finite set $E$ of spatial edges in one slice, with $0\le f\le1$ and $f\not\equiv0$. Let $m_1,m_2,\dots\ge0$ be such that the sets $E+m_ie_2$ are disjoint. Then
+\[
+\lim_{K\to\infty}\E_Q\prod_{i=1}^K\big(1-f\circ s_2^{m_i}\big)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $\bar f$ be the function which we get from $f$ by taking the conditional expectations with respect to the links over $E$, one after the other, each time given all other links. By (Q3) $\bar f$ is a continuous function of finitely many links. It is positive everywhere, because the densities in (Q3) are positive and every configuration can be changed on $E$ so that $f$
+becomes positive. By compactness $\bar f\ge\delta_0$ for some $\delta_0>0$. The law $Q$ and the conditional distributions are invariant under $s_2$. Put $\pi_K=\prod_{i\le K}(1-f\circ s_2^{m_i})$. The function $\pi_{K-1}$ does not use the links over $E+m_Ke_2$. So
+\[
+\E_Q\pi_K=\E_Q\pi_{K-1}\big(1-\bar f\circ s_2^{m_K}\big)\le(1-\delta_0)\,\E_Q\pi_{K-1}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:centre}]
+We show that for all $T\ge0$ and $n\ge1$
+\begin{equation}\label{eq:main}
+W_{S'}(T+1,2n)\le e^{-\sigma_S(2T+1)n}.
+\end{equation}
+Consider rails of $S'$ at the times $0$ and $T+1$. Put $\gamma=e^{-\sigma_S(T+\frac12)}$ and $f_m(z)=\delta(s_2^mz_{T+1})/\sup\delta$, so that $0\le f_m\le1$. We claim that for every real function $g$ of finitely many links in the slices $0,\dots,T+1$ the function $gf_m\cdot1$ has growth $\gamma$, where $1$ is the unit matrix. Indeed, let $W_j=W_j^{(m)}(z_{T+1})$ be the
+handles \eqref{eq:handles} and $B=\sum_jW_j^*W_j$. By \eqref{eq:det}
+\[
+\sum_jW_j^*\cdot\frac{g\,W_j\adj(B)}{\sup\delta}=\frac{g\,B\adj(B)}{\sup\delta}=gf_m\cdot1 ,
+\]
+and each term on the left has growth $\gamma$ by Lemma \ref{lem:grow}.
+
+Let $m_1<m_2<\dots$ be such that the functions $f_{m_i}$ use disjoint sets of links, and let $\pi_K=\prod_{i\le K}(1-f_{m_i})$. Then
+\[
+1-\pi_K=\sum_{i=1}^Kf_{m_i}\pi_{i-1}.
+\]
+So the function $(1-\pi_K)\cdot1$ has growth $\gamma$. It depends only on links in $\{x_1\ge0\}$. By (S1) and \eqref{eq:norm}, for all $n\ge0$,
+\begin{equation}\label{eq:limit}
+\E_Q\big(1-\pi_K(\theta z)\big)\big(1-\pi_K(s^{2n}z)\big)\re\Tr S'(u^{(2n)}(z_{T+1}))\,S'(u^{(2n)}(z_0))^*\le\gamma^{2n}\dim S'.
+\end{equation}
+The bound does not depend on $K$. This is the main point, because the growth of $f_m\cdot1$ was obtained with constants which we do not control. By Lemma \ref{lem:rare} and (Q1) the means of $\pi_K(\theta z)$ and $\pi_K(s^{2n}z)$ tend to $0$ as $K\to\infty$. The trace is bounded, so the left side of \eqref{eq:limit} tends to
+\[
+\E_Q\re\Tr S'(u^{(2n)}(z_{T+1}))\,S'(u^{(2n)}(z_0))^*=\dim S'\cdot W_{S'}(T+1,2n).
+\]
+This proves \eqref{eq:main}. Take the logarithm of \eqref{eq:main}, divide by $-2n(T+1)$, and let $n,T\to\infty$. We get $\sigma_{S'}\ge\sigma_S$. The assumption is symmetric in $S$ and $S'$, so $\sigma_S=\sigma_{S'}$. If $Z(G)$ acts trivially in $S$, we can take the trivial representation for $S'$, and $\sigma_{S'}=0$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:split}}\label{sec:split}
+
+Let $S$ and $S'$ be representations of $G$ on $V$ and $V'$, and let $\chi_S=\Tr S$. For $T\ge0$ and $n\ge1$ let $L$ be a rectangle with $2n$ links in the direction of the axis $1$ and $T+1$ links in the direction of the axis $0$, and let $U_L$ be its holonomy.
+
+\begin{proposition}\label{prop:pair}
+For all $m\ge0$
+\[
+\E\re\chi_S(U_L)\,\chi_{S'}(U_{L+me_2})\le\dim S\,\dim S'\,e^{-\sigma_{S\otimes S'}(2T+1)n}.
+\]
+\end{proposition}
+\begin{proof}
+Take $\Gamma=G\times G$, the representation $D(g,h)=S(g)\otimes S'(h)$ of $\Gamma$ on $V\otimes V'$, and $b=me_2$. Let
+\[
+W(x)=D\big(x_{01}^{-1},\,x_{01}^{-1}\tau_m(x)\big),
+\]
+where $x_{01}$ is the link from $0$ to $e_1$ and $\tau_m(x)$ is the transport from $0$ to $me_2$ along the axis $2$. For a gauge transformation $g$ we have
+\begin{align*}
+W(g\cdot x)&=D\big(g(e_1)x_{01}^{-1}g(0)^{-1},\,g(e_1)x_{01}^{-1}\tau_m(x)g(me_2)^{-1}\big)\\
+&=(S\otimes S')(g(e_1))\,W(x)\,D(g(0),g(me_2))^{-1}.
+\end{align*}
+So $W$ is a handle from $D$ to $S\otimes S'$. It is unitary. By Lemma \ref{lem:grow} with $X(z)=W(z_{T+1})$ the constant function $1=W^*W$ has growth $\gamma=e^{-\sigma_{S\otimes S'}(T+\frac12)}$, for rails of $D$ at the times $0$ and $T+1$. By (S1) and \eqref{eq:norm}
+\[
+\E_Q\re\Tr D(u^{(2n)}(z_{T+1}))\,D(u^{(2n)}(z_0))^*\le\gamma^{2n}\dim D.
+\]
+The trace of $D(g,h)$ is $\chi_S(g)\chi_{S'}(h)$. So the left side is the left side of the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:split}]
+The reflection $x_1\mapsto-x_1$ maps $U_L$ to a conjugate of the inverse of the holonomy of a translate of $L$. So $\E\chi_S(U_L)$ is real, and it is equal to $\dim S\cdot W_S(T+1,2n)$. The same holds for $S'$. Take the average of Proposition \ref{prop:pair} over $0\le m<M$ and let $M\to\infty$. As $P$ clusters in the mean, we get
+\[
+W_S(T+1,2n)\,W_{S'}(T+1,2n)\le e^{-\sigma_{S\otimes S'}(2T+1)n}.
+\]
+Take the logarithm, divide by $-2n(T+1)$, and let $n,T\to\infty$.
+\end{proof}
+
+\section{What has been checked in Lean}\label{sec:lean}
+
+Theorems \ref{thm:centre} and \ref{thm:split} and Corollary \ref{cor:sun} have been proved in Lean 4 with Mathlib, for all $d\ge3$ and for every limit $P$ of cubic periodic tori of even side, along any subsequence or ultrafilter. The gauge group is a compact, second countable Hausdorff group with an injective continuous
+unitary representation $\rho$, and the weight is $\exp(-\beta\sum_p(1-\frac1N\re\Tr\rho(U_p)))$. So $\beta$ in Lean is $N$ times the $\beta$ of this paper. The proofs use no axioms besides the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The files are in the repository \url{https://github.com/Kuprel/quantum}. The main statements for $SU(N)$ and the list of the axioms are in
+\begin{center}\small
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonCentre.lean},\\
+\url{https://github.com/Kuprel/quantum/blob/main/lean/checks/CheckWilsonNality.lean}.
+\end{center}
+The proof in Lean follows the proof above. The modules are in the folder \texttt{lean/math}, and the names of the main theorems are:
+\begin{itemize}\raggedright
+\item \texttt{WilsonCentreTension}: \texttt{Limit.colour\_pos}, \texttt{Limit.colour\_area} and \texttt{Limit.colour\_tendsto} say that $W_S>0$, that \eqref{eq:area} holds and that the string tension is the limit;
+\item \texttt{WilsonTwoColours}, \texttt{WilsonStrict}: \texttt{Limit.charged\_form} and \texttt{Limit.fold\_strict} are the parts of Lemma \ref{lem:convex} which are needed;
+\item \texttt{WilsonLead}: \texttt{Limit.lead\_all} is Lemma \ref{lem:lead};
+\item \texttt{WilsonTwoDecay}: \texttt{Limit.string\_power} gives Lemma \ref{lem:string} with the weaker exponent $\sigma_S(R-\frac12)$, which is enough for the theorems;
+\item \texttt{WilsonHandles}: \texttt{Handle.grow} is Lemma \ref{lem:grow};
+\item \texttt{WilsonCovariants}: \texttt{exists\_covariants} is Lemma \ref{lem:covariants}, and \texttt{exists\_cover} is its version on the lattice;
+\item \texttt{WilsonRare}: \texttt{Limit.rare} is Lemma \ref{lem:rare};
+\item \texttt{WilsonCentre}, \texttt{WilsonCentreTension}: \texttt{Limit.centre\_loops}, \texttt{Limit.centre\_tension} and \texttt{Limit.centre\_zero} are \eqref{eq:main} and Theorem \ref{thm:centre}, and \texttt{special\_zero} is the statement $\sigma_0=0$ of Corollary \ref{cor:sun};
+\item \texttt{WilsonSplit}: \texttt{Limit.pair\_loops}, \texttt{Limit.split\_loops} and \texttt{Limit.split\_tension} are Proposition \ref{prop:pair} and Theorem \ref{thm:split};
+\item \texttt{WilsonSplit}: \texttt{clusters\_ergodic} and \texttt{Limit.clusters\_strong} say that \eqref{eq:cluster} holds if $s_2$ is ergodic, and for $d=4$ if $\beta\le1/1152$, which is $\beta\le1/(1152N)$ in the notation of this paper;
+\item \texttt{WilsonNality}: \texttt{Limit.dual\_tension}, \texttt{Limit.fuse\_tension} and \texttt{Limit.power\_tension} are the properties of $\sigma(\chi)$, and \texttt{special\_nality}, \texttt{special\_fuse}, \texttt{special\_min}, \texttt{special\_lower} and \texttt{special\_prime} are the rest of Corollary \ref{cor:sun}.
+\end{itemize}
+The statements in Remark \ref{rem:need} have not been checked in Lean, and neither has the statement that every character of $Z(G)$ occurs in a representation of $G$. The modules \texttt{WilsonScreening}, \texttt{WilsonScreens} and \texttt{WilsonAdjoint} contain a proof, with similar methods, that the static potential $-\lim_T\frac1T\log W_S(R,T)$ is bounded in $R$ for every $\beta>0$ and every limit $P$ if $S$ is the adjoint representation of $SU(N)$ (\texttt{gluon\_bounded}), or if
+$S$ is the defining representation of $SO(3)$ and this is also the representation in the action (\texttt{rotation\_bounded}). As explained in Section \ref{sec:results}, stronger statements of this kind are known under slightly different assumptions.
+
+\section*{AI use}
+
+Brett Kuprel directed the project. Claude (Anthropic) found the theorems and the arguments, wrote the Lean files, checked the literature and wrote this manuscript. The Lean files build on earlier modules of the same library, which were written with Claude and OpenAI Codex.
+
+\begin{thebibliography}{99}
+\bibitem{AS} A. Armoni and M. Shifman, On $k$-string tensions and domain walls in $\mathcal N=1$ gluodynamics, \emph{Nucl. Phys. B} 664 (2003), 233--246, arXiv:hep-th/0304127.
+\bibitem{AL} A. Armoni and B. Lucini, Universality of $k$-string tensions from holography and the lattice, \emph{J. High Energy Phys.} 06 (2006), 036, arXiv:hep-th/0604055.
+\bibitem{AP} M. M. Anber and V. Pellizzani, Representation dependence of $k$-strings in pure Yang--Mills theory via supersymmetry, \emph{Phys. Rev. D} 96 (2017), 114015, arXiv:1710.06509.
+\bibitem{Bachas} C. Bachas, Concavity of the quarkonium potential, \emph{Phys. Rev. D} 33 (1986), 2723--2725.
+\bibitem{BS} C. Borgs and E. Seiler, Lattice Yang--Mills theory at nonzero temperature and the confinement problem, \emph{Comm. Math. Phys.} 91 (1983), 329--380.
+\bibitem{Casini} H. Casini, M. Huerta, J. M. Magan and D. Pontello, Entropic order parameters for the phases of QFT, \emph{J. High Energy Phys.} 04 (2021), 277, arXiv:2008.11748.
+\bibitem{Chatterjee} S. Chatterjee, A probabilistic mechanism for quark confinement, \emph{Comm. Math. Phys.} 385 (2021), 1007--1039, arXiv:2006.16229.
+\bibitem{Chen} B. Chen, Screening for the defining representation of lattice $SO(3)$, preprint, 20 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/4258}.
+\bibitem{DPV} L. Del Debbio, H. Panagopoulos and E. Vicari, Confining strings in representations with common $n$-ality, \emph{J. High Energy Phys.} 09 (2003), 034, arXiv:hep-lat/0308012.
+\bibitem{Eriksson} L. Eriksson, Exact all-coupling static potential concavity, plaquette-to-tension upper bounds $\sigma_{\rm fund}\le-\ln P_d$, and universal adjoint string breaking $\sigma_{\rm adj}=0$ in $d$-dimensional $SU(N)$ lattice Yang--Mills theory, preprint, 29 November 2026, \url{https://airr.science/papers/ARR-2026-5X5WNY29FY9HD9T9/versions/v1/}.
+\bibitem{Evertz} H. G. Evertz, K. Jansen, H. A. Kastrup, K. Fredenhagen and M. Marcu, Proof of universal perimeter law behaviour of the Wegner--Wilson loop in nonabelian lattice gauge theories with Higgs fields, \emph{Phys. Lett. B} 194 (1987), 277--282.
+\bibitem{Froehlich} J. Fr\"ohlich, Confinement in $Z_n$ lattice gauge theories implies confinement in $SU(n)$ lattice Higgs theories, \emph{Phys. Lett. B} 83 (1979), 195--198.
+\bibitem{Greensite} J. Greensite, The confinement problem in lattice gauge theory, \emph{Prog. Part. Nucl. Phys.} 51 (2003), 1--83, arXiv:hep-lat/0301023.
+\bibitem{Kanazawa} T. Kanazawa, Generalizing the Tomboulis--Yaffe inequality to $SU(N)$ lattice gauge theories and general classical spin systems, \emph{Ann. Physics} 324 (2009), 1634--1665, arXiv:0808.3442.
+\bibitem{LP} B. Lucini and M. Panero, $SU(N)$ gauge theories at large $N$, \emph{Phys. Rep.} 526 (2013), 93--163, arXiv:1210.4997.
+\bibitem{LT} B. Lucini and M. Teper, The $k=2$ string tension in four dimensional $SU(N)$ gauge theories, \emph{Phys. Lett. B} 501 (2001), 128--133, arXiv:hep-lat/0012025.
+\bibitem{Michael} C. Michael, Adjoint sources in lattice gauge theory, \emph{Nucl. Phys. B} 259 (1985), 58--76.
+\bibitem{NTU} M. Nguyen, Y. Tanizaki and M. \"Unsal, Semi-abelian gauge theories, non-invertible symmetries, and string tensions beyond $N$-ality, \emph{J. High Energy Phys.} 03 (2021), 238, arXiv:2101.02227.
+\bibitem{Nissim} R. Nissim, Perimeter law lower bound for center-neutral Yang--Mills theories, preprint, 2026, \url{https://github.com/rn9801/Perimeter-law-lower-bound-for-center-neutral-Yang-Mills-theories}.
+\bibitem{NissimSO3} R. Nissim, Deconfinement for $SO(3)$ lattice Yang--Mills at strong coupling, arXiv:2605.16162.
+\bibitem{OS} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, \emph{Ann. Physics} 110 (1978), 440--471.
+\bibitem{Seiler} E. Seiler, \emph{Gauge theories as a problem of constructive quantum field theory and statistical mechanics}, Lecture Notes in Physics 159, Springer, 1982.
+\bibitem{Seiler78} E. Seiler, Upper bound on the color-confining potential, \emph{Phys. Rev. D} 18 (1978), 482--483.
+\bibitem{Zhang} J. Zhang, A vanishing perimeter coefficient for center-neutral Wilson loops at weak coupling, preprint, 20 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/4243}.
+\end{thebibliography}
+
+\end{document}
