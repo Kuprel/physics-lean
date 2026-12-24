@@ -19,7 +19,8 @@ Update this file when a result lands, the plan changes or the session ends.
 (namespace `Theory.WilsonCopies`, 124 + 2 names, no clash with the library), `lean/checks/CheckWilsonPowerTension.lean`, six lines in
 `All.lean`, Theorem 5, Corollary 6 and Section 8 of `docs/centre-charge/centre-charge.tex` (20 pages), a paragraph in
 `docs/WilsonStrongCoupling.md`. All six compile, `leanchecker` passes on each, only the three standard axioms. `All.lean` was not compiled as a
-whole. The proof index and the public pages do not have the modules yet. No old module was changed.
+whole. No old module was changed. The code is commit `e384b1c6`. The proof index, the Wilson loop box of the map and step 9 of the essay have
+the theorem too.
 
 **Theorem.** d ≥ 3, G compact with a faithful ρ of dimension N in the action, *any* limit P of cubic even tori, l = N²/β (λ of the paper).
 Let every central z act as a scalar a(z) in ρ and as a(z)^m in S. If q = m²l ≤ 1/4, then
@@ -48,7 +49,7 @@ only through its normalised trace (`Limit.recolour`), so the old lemmas apply to
 
 **State.** New: `lean/math/WilsonWeakCharge.lean`, `lean/checks/CheckWilsonWeakCharge.lean`, Corollary 4 of
 `docs/centre-charge/centre-charge.tex`, a paragraph in `docs/WilsonStrongCoupling.md` and one line in `All.lean`. Compiled, only the three
-standard axioms, `leanchecker` passes on the module. The proof index and the public pages do not have the module yet.
+standard axioms, `leanchecker` passes on the module. It is in commit `e384b1c6` and in the proof index.
 
 **Result.** SU(n), action of the defining representation, any limit P of cubic even tori, S irreducible, l = n²/β (λ of the paper):
 - every S has an N-ality (`exists_nality`);
