@@ -6,12 +6,17 @@ row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
 below). Rounds 4 to 9 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
-conductor.
+conductor. It ended on 24 December 2026 with all its work committed and pushed.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
 
-### Claude round 9 on 22 and 23 December 2026: the string tension at weak coupling
+### Claude round 9 on 22 to 24 December 2026: the string tension at weak coupling
+
+**State at the end of the session.** Nothing is half done. The paper with Theorems 1 to 5 (41 pages) is on `main` since
+eb978527. All its theorems are proved in Lean with the three standard axioms. The proof map, the essay and both public
+artifacts state the bound for d = 3 and say that its written proof is in the paper. This session left no process and no
+build folder. Its notes are in `~/quantum-scratch/ym/tension/` on conductor.
 
 The user asked to continue and to "get to a publishable result". The paper
 draft is `docs/string-tension/string-tension.tex`. It is not about the gap theorem
@@ -137,12 +142,14 @@ Villain action, exponentially small (abstract read only). The paper draft says a
 **Next steps, in order.**
 
 1. The paper compiles (41 pages, tectonic) and has its author line and AI-use section since
-   186f0e7d. The arXiv submission is in the user's hands. Send no emails about it without the
-   user's go-ahead.
+   186f0e7d. The arXiv submission is in the user's hands. It needs the .tex file, not a PDF. Send no emails about it
+   without the user's go-ahead.
 2. Any copy of the paper without Theorem 5 (no logarithm for d = 3) is older. Use the current file.
-3. Done: the bound σ ≤ C λ² for d = 3 is Theorem 5 of the paper, with a full written proof in Sections 10 to 16. The
-   user chose the same paper over a second one.
-4. Optional: the logarithm in V(R) for SU(N) and d = 3, and the round 8 result for `wilsonLaw` in `CheckLatticeMass`.
+3. The user wants every statement of the paper proved in Lean first, with the three standard axioms only. After a change
+   compare each statement with its Lean version. Section 17 of the paper names the files.
+4. If the user wants a stronger result, there are two candidates, both without a proof so far: a constant for d = 3 that
+   does not depend on N, and the logarithm in V(R) for SU(N) and d = 3. The ideas are below.
+5. Optional: the round 8 result for `wilsonLaw` in `CheckLatticeMass`.
 
 **The logarithm in V(R) for SU(N), d = 3 (hand sketch, not proved).** Use `decay_of` with the comb frames. Its bound is
 the mean of Π_j J_j/(J_j + κλ), where J_j depends on the spatial links of the slice j + 1. For typical links J_j ≤ C/log M. The slices with
@@ -159,7 +166,7 @@ Lean accepts the theorem with the axioms `propext`, `Classical.choice` and `Quot
   statements for SU(n) and U(n) in dimension 3. They were built from scratch together with all library modules below them
   (the new ones with warnings as errors), and Lean's `leanchecker` was run on them. `release.py` was not run. The written
   proof in the paper (Sections 10 to 16) follows the Lean proof, and Section 17 lists the Lean file of every step. An older hand proof,
-  which differs in details, is in `/var/tmp/brett-jepa-ym.uyeYTxdF/notes/nolog`, a temporary folder.
+  which differs in details, is in `~/quantum-scratch/ym/tension/notes/nolog` on conductor.
 - *Idea.* Thin lines have a self-energy with a logarithm. So the string is made of fat lines. The lattice is divided into
   blocks of side B, and the line of the next level is a unitary average of B lines in a row over the sites of a block
   (`WilsonCayley`, `WilsonMesh`). This is repeated up to the width ≈ 1/λ.
@@ -188,6 +195,15 @@ Notes on what does not work (for later attempts on better constants or other bou
 
 Still open for d = 3: a lower bound on σ of the order λ², an explicit constant, and a constant that does not depend on N
 (the box theorem has one, with the logarithm).
+
+**A constant for d = 3 that does not depend on N (idea, not proved).** Use the normalised Schatten norms
+(E tr|F|^q)^(1/q) with tr = Tr/N. In them the Gaussian noise has the size C √(qλ) for every N. The one-step inequality
+(`Limit.one_step`) works for every norm on the matrices. The noise estimate should work with the Ball–Carlen–Lieb inequality
+in place of `two_point`, and the reflection gain (`Limit.fold_sub`) by interpolation between L² and L^∞. What is missing is
+the √T law for sums along an axis (`Limit.odd_sum`) in these norms: our proof gives it uniformly in N only for
+E (tr|S|²)^k. The Lyons–Zheng decomposition into a forward and a backward martingale would give it, but it needs the
+Markov property along the axis, which we cannot prove for limits of cubic tori. Details are in Part XXXIV of
+`~/quantum-scratch/ym/tension/notes/notes.md`.
 
 **Beyond λ^(d−1) for d ≥ 4 (open).** The box stops at w ≈ 1/λ because thin lines lose their mean there. Heuristically
 two lines with short jumps would give λ⁵ for d = 4 and σ = 0 for d ≥ 5 (the relative motion of two lines has no bound state
@@ -247,16 +263,17 @@ Data that is not in git (Erdős certificates, PDFs, CSV files,
 to its own repository, `github.com/Kuprel/erdos` (`~/erdos` on the Mac). Scratch files are in
 `~/quantum-scratch/ym/`: `thooft/` has the build scripts and logs, `lit/` has
 the preprints used in the search. They are untrusted downloads: run Python on
-them with `-I`. The compiled base for this round is kept in
-`/var/tmp/brett-jepa-ym.uyeYTxdF` (about 760 MB). Copy out `notes` and delete the rest when the work is done.
-Do not use the compiled files in `lanes/base`, or the script `remote_lc.sh`, which links them into other lanes. They are
-older than the dimension parameter, and Lean gives no error when old and new compiled files are mixed. To build
-everything below `WilsonQuadratic` from the last commit:
+them with `-I`. `tension/` has the notes of round 9 and a build script. The build folder of round 9 in `/var/tmp` was
+deleted on 24 December. Do not use the older scripts in `thooft/` for a final check: they link compiled files from
+before the dimension parameter, and Lean gives no error when old and new compiled files are mixed. Build in an empty
+folder instead. This compiles a file and everything it imports from the last commit, with three jobs at once:
 
 ```
-D=/var/tmp/brett-jepa-ym.uyeYTxdF
-rm -rf $D/lanes/final && python3 $D/fresh.py     # 188 modules, three at once, about 22 minutes
-$D/replay-final.sh WilsonQuadratic               # runs Lean's leanchecker on one module
+D=$(mktemp -d /var/tmp/brett-jepa-ym.XXXXXXXX)
+B=~/quantum-scratch/ym/tension/build.py
+python3 -B $B $D checks/CheckWilsonQuadratic                                   # 188 modules, about 22 minutes
+python3 -B $B $D checks/CheckWilsonQuadratic --replay math/WilsonQuadratic     # Lean's leanchecker on one module
+rm -rf $D
 ```
 
 ### Claude round 7 on 22 December 2026: the Hamiltonian at fixed spacing (committed as `fabf375f`)
@@ -2739,8 +2756,7 @@ from the sibling serves as an axiom here.
 
 - Rows 7c–7ac, the 21 December witnesses and the exact U32 solution have no `lean/results.tsv` code and no proof-map box, because another session edits those files. The
   proposed box for 7c is "Stable smooth responses", next to `euclidean-reconstruction` in `map/data-4.js`.
-- The two public artifacts (the proof map and the main page) were not republished, because this session's artifact
-  connector could not find them.
+- The two public artifacts (the proof map and the essay) are up to date with `main` as of 24 December 2026.
 
 ## Candidate next rungs
 
