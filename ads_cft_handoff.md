@@ -1,6 +1,6 @@
 # AdS/CFT (U23) handoff
 
-Updated 2026-12-24 UTC. Claude covered the work through 7o.
+Updated 2026-12-25. Claude covered the work through 7o.
 Codex continued through 7y and the U23–U32 work below. Claude added
 row 7z and two rounds on 21 December: U27/U30 witnesses and sharp
 moments, then an exact U32 solution and rows 7aa–7ac ("Claude round 2"
@@ -9,9 +9,44 @@ and notes in the working tree were committed, and the session moved to
 conductor. It ended on 24 December 2026 with all its work committed and pushed.
 Round 10 (24 December 2026) is committed and pushed too. Rounds 11 and 12 (the same day) are below
 and are committed. Round 13 (the same day) is committed too, and the proof index, the map and the essay have it.
+The session of 25 December 2026 moved the library towards Lean 4.38.0-rc2. That work is not finished.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
+
+### 25 December 2026: the move to Lean 4.38.0-rc2 (not finished)
+
+**State.** When the session ended, 1305 of 7235 compiled on Lean 4.38.0-rc2 and none was waiting for a repair. `main` stays on Lean 4.33.0 until
+all of them compile. The branch `lean-4.38-wip` holds a snapshot of the changes. It is not a release: most of its files have not been
+compiled yet. The session "Quantum-scratch lean audit" continues the work and does the release. At about 10 files a minute the first pass
+needs about 10 more hours.
+
+**Where.** The work happens in memory, in `/dev/shm/brett-jepa-lib438` on conductor, and is lost at a reboot.
+- `src` is a copy of `lean/`. Its `git diff` is the port. `build` has the compiled files (keep them), `status.txt` the progress and the failures,
+  `logs` the messages. A star in `status.txt` marks a file that waits for a person.
+- `ym/public` has the public Wilson definitions for 4.38. `src/math/yang-mills/matching.py` makes them from the original files.
+- Tools are in `~/quantum-scratch/lean438`: `start.sh a` starts the driver, `touch /dev/shm/brett-jepa-lib438/stop-a` stops it, `mine.py` and
+  `mine.py b` list the failures of the two halves, `one.py` checks single proofs, `save.sh` saves the port as `port.patch` and `public.patch`.
+- All compiles together use at most three slots (`slot.sh`).
+
+**Main cause of the failures.** Mathlib used to lock about 120 definitions with `irreducible_def`: real arithmetic, integrals, derivatives, limits and
+others. Now it hides them with `@[no_expose]`, which works only for files with a `module` header. Ours have none, so Lean unfolded real numbers down
+to Cauchy sequences. `math/Irreducible.lean` locks the ones we may need again. It has only attributes. The 292 base files with `import Mathlib`
+also import it, and most other files inherit it. After a new time-out, first check that the file inherits it, and only then raise a limit.
+
+**Statements with a new hypothesis.** `GaussianDisplacement.moment` and `.integrable` need `[BorelSpace E]`, and `WilsonSize.Small.mem` needs `1 ≤ q`,
+because two definitions of Mathlib changed for degenerate cases. Everything else keeps its meaning. The full list is `CHANGES.md` next to the tools.
+
+**What is left.**
+1. Let the driver finish and repair what fails.
+2. Run `medits.py write` once more if a file in `ym/public` changed, and complete `CHANGES.md`.
+3. Release: `release.py`, the 211 Wilson checks, the yang-mills checks, a new proof index and pages, then `main` with the new pin. Then republish
+   the two artifacts.
+4. Keep `build` until the release is done.
+
+`math/area-law` keeps its own pin.
+
+**Not in this file.** Some work is kept on the user's machine on purpose. Never push a local branch whose name starts with `private/`.
 
 ### Claude round 13 on 24 December 2026: for d = 3 the constant does not depend on N
 
