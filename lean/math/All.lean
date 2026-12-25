@@ -3915,6 +3915,7 @@ import math.ScatteringResponse
 import math.ScatteringSources
 import math.SchmidtArea
 import math.SchmidtConversion
+import math.SchmidtLocc
 import math.SchmidtProtocol
 import math.Schrodinger3
 import math.SchrodingerDomain

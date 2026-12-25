@@ -8,7 +8,7 @@ followed by a message giving its outcome. The unnormalized reduced matrix
 on the untouched side is D A† A D (up to transpose), with D = diag √p.
 Its eigenvalues are exactly the squared Schmidt coefficients of the branch,
 times its probability. Local basis changes are free. A protocol is a finite tree and every branch must give the target,
-with no postselection. Added systems, discarded parts and mixed states, which `Locc.LabReachable` allows, are left out.
+with no postselection. Added systems, discarded parts and mixed states, which `Locc.LabReachable` allows, are left out. `SchmidtLocc.nielsen_locc` proves the same condition with them.
 
 We use the doubly stochastic characterization of majorization. The forward
 proof retains every possible measurement basis. The reverse proof constructs

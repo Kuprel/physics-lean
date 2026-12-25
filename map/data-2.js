@@ -282,7 +282,7 @@ window.MAP_NODES = (window.MAP_NODES || []).concat([
       x: "A pair of laboratories can convert one bipartite pure state to another by local measurements and classical messages exactly when the target’s Schmidt probabilities majorize the source’s. The construction uses a diagonal measurement when the majorization test passes.",
       math: "\\begin{gathered}p\\xrightarrow{\\mathrm{LOCC}}q\\iff p\\prec q \\\\ p\\prec q\\iff\\exists D:\\quad p=Dq\\end{gathered}",
       notation: "\\(p,q\\) are squared Schmidt coefficients. \\(D\\) is a doubly stochastic matrix. Every branch of the finite protocol must reach \\(q\\).",
-      g: "Both systems have the same finite dimension. Lean writes each protocol step as a measurement by one party in the current Schmidt bases, followed by a message. Local changes of basis are free. Added systems, discarded parts and mixed intermediate states are left out.",
+      g: "Both systems have the same finite dimension. Lean writes each protocol step as a measurement by one party in the current Schmidt bases, followed by a message. Local changes of basis are free. A separate theorem, SchmidtLocc.nielsen_locc, also allows added systems, discarded parts and mixed intermediate states. The condition stays the same.",
       src: ["horodecki2009"],
       related: ["locc-entanglement","matrix-purification"],
       mainProof: "math/SchmidtProtocol:Theory.SchmidtProtocol.nielsen" },
