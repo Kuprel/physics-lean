@@ -8,7 +8,7 @@ below). Rounds 4 to 13 are lattice Yang–Mills. On 22 December 2026 all code
 and notes in the working tree were committed, and the session moved to
 conductor. It ended on 24 December 2026 with all its work committed and pushed.
 Round 10 (24 December 2026) is committed and pushed too. Rounds 11 and 12 (the same day) are below
-and are committed. Round 13 (the same day) is committed too, but the proof index, the map and the essay do not have it yet.
+and are committed. Round 13 (the same day) is committed too, and the proof index, the map and the essay have it.
 Update this file when a result lands, the plan changes or the session ends.
 
 ## Restart here
@@ -24,14 +24,8 @@ changed. The names of the new modules: `ls ~/quantum-scratch/ym/tension/notes/un
   the 759 new names exists elsewhere in the library. The paper compiles without undefined references.
 - *Not done:* `All.lean` was not compiled as a whole, and `release.py` was not run.
 
-**Still to do: index, map and essay.**
-1. Run `map/tools/reindex.py --revision HEAD`.
-2. The Wilson loop box M93 (`map/data-3.js`) and step 9 of the essay (`info/essay.html`) still state the older theorem, with a constant that
-   depends on N and d (`Limit.tension_quadratic`). That is true, but weaker. Change both to `Limit.tension_uniform` and "depends only on d".
-   The two public artifacts have the older statement too.
-
-*Shared tree:* the working copy of `All.lean` has the line `import math.ViennaTargets` of another session, whose file is not committed. Leave this
-line out of a commit (it is a hunk of its own in `git add -p`) as long as `lean/math/ViennaTargets.lean` is not in the repository.
+**Public pages.** The proof index of `977a0d92` contains the 41 modules. The Wilson loop box M93 (`map/data-3.js`) and step 9 of the essay
+(`tools/checked.html`, which `tools/insert_checked.py` copies into `info/essay.html`) state `Limit.tension_uniform` since the commit after it.
 
 **Theorem.** For every d ≥ 3 there is a constant C, which depends only on d, such that σ ≤ C λ² for all N, all closed G ⊂ U(N), all
 λ = N/β ≤ 1/4 and all limits of cubic even tori (`Limit.tension_uniform` in `WilsonUniform`). In Lean C is chosen before the group, the
